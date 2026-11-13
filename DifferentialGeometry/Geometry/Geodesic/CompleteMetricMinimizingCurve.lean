@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -68,4 +68,4 @@ theorem completeMetric_exists_minimizing_curve
     _ = riemannianEDistOf (I := I) g p q :=
       (riemannianEDistOf_eq_riemannianEDist g hEnorm p q).symm
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Riemannian.Geodesic

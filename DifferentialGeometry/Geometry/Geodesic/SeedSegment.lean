@@ -15,7 +15,7 @@ open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 universe u
 
@@ -59,4 +59,4 @@ theorem exists_seed_segment_of_compact
   intro a ha b hb
   rw [← hdistU, ← hfinite, hdist a ha b hb]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Geodesic

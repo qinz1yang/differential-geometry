@@ -11,7 +11,9 @@ noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+
+open DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential DifferentialGeometry.Geometry.Hyperbolic
 
@@ -245,4 +247,4 @@ theorem exists_CkSmall_transfer_field_with_isotopy_without_speed_finiteVolumeHyp
   withS99% Hm as hE,
     exists_CkSmall_transfer_field_with_isotopy_without_speed Hm.metric hE A hD hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Exponential

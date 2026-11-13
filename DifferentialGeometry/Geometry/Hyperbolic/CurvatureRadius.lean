@@ -13,7 +13,7 @@ open Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 variable (H : FiniteVolumeHyperbolicModel.{u})
 
@@ -37,4 +37,4 @@ theorem curvatureRadius_eq_two (y : H.Carrier) :
     (I := 𝓡 3) (M := H.Carrier) (by simp) H.metric
     (fun x X Y => by rw [metricRm_eq_neg_quarter H x X Y]; ring) y
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

@@ -17,7 +17,9 @@ noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+
+open DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -253,4 +255,4 @@ end Main
 
 end Ell
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Exponential

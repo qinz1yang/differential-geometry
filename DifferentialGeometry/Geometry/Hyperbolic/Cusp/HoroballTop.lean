@@ -9,7 +9,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
+
+open DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -151,4 +153,4 @@ theorem loop_false {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicCusp)
   simp at hv
   linarith
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

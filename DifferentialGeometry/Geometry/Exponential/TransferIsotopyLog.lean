@@ -72,8 +72,8 @@ theorem exists_contMDiffOn_minimizing_log_diagonal :
     fun p => standardDiagonalInverseBranch g hEnorm p
   have htube : ∀ p : M, ∃ W ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧
       ∀ u : TangentBundle I M, u.proj ∈ W →
-        DifferentialGeometry.RicciFlow.LongTime.tanLen g u < r → u ∈ (B p).hom.source :=
-    fun p => DifferentialGeometry.RicciFlow.LongTime.exists_short_vectors_subset g
+        tanLen g u < r → u ∈ (B p).hom.source :=
+    fun p => exists_short_vectors_subset g
       (B p).hom.open_source (B p).zero_mem
   choose W hW r hr htube using htube
   let V : M → Set (M × M) := fun p =>
@@ -128,7 +128,8 @@ theorem exists_contMDiffOn_minimizing_log_diagonal :
 
 end DifferentialGeometry.Geometry.Riemannian.Exponential
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -182,4 +183,4 @@ theorem exists_transferLog_domain :
     exists_contMDiffOn_minimizing_log_diagonal (I := I) (M := M) g hEnorm
   exact ⟨N, hN, hdiag, hsm, fun z hz w hexp hlen => huniq z hz w hexp hlen⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Exponential

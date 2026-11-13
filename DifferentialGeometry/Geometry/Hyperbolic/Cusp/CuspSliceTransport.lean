@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology
 open scoped ContinuousMap
 
@@ -77,4 +77,4 @@ theorem cuspFundamentalGroupEquiv_changeBasepoint (r s : EuclideanHalfSpace 1)
       FundamentalGroup.map (cuspSlice r) (1, 1) b at ht
   rw [ht, cuspFundamentalGroupEquiv_map, cuspFundamentalGroupEquiv_map]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

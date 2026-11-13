@@ -12,7 +12,9 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialG
   DifferentialGeometry.Geometry.Riemannian.Exponential Bundle Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+
+open DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section S99
@@ -281,4 +283,4 @@ theorem exists_CkSmall_transfer_field_finiteVolumeHyperbolic (Hm : FiniteVolumeH
   exists_CkSmall_transfer_field_edistOf Hm.metric hE A hD1 hD2 hD12 k
 
 end S99
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Exponential

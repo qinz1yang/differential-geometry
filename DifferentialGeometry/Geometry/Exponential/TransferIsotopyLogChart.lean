@@ -12,7 +12,9 @@ noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+
+open DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -161,4 +163,4 @@ theorem exists_cutoffLog_length_bound (c : M) {N : Set (M × M)} (hN : IsOpen N)
       exact hε⟩)
   exact ⟨δ, hδ, fun x hx w hw => hsub ⟨hx, by simpa only [mem_closedBall, dist_zero_right] using hw⟩⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Exponential

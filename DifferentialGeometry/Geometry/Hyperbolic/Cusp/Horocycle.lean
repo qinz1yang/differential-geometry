@@ -16,7 +16,9 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
+
+open DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Restrict
@@ -343,4 +345,4 @@ theorem horocycle_acceleration_restrictOpen (O : TopologicalSpace.Opens H.Carrie
 
 end Main
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

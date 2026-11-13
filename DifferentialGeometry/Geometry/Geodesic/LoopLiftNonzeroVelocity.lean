@@ -11,7 +11,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Bundle Set
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -57,4 +57,4 @@ theorem loopLift_velocity_ne_zero_of_isEmbedding
     norm_num at this
   exact this h01.symm
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Geodesic

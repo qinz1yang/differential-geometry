@@ -28,7 +28,10 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
+
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.RicciFlow.LongTime
 
 theorem exists_meridian_deepCusp (H : HyperbolicCusp) :
     ∃ loop : freeLoop Torus,
@@ -52,4 +55,4 @@ theorem exists_meridian_deepCusp (H : HyperbolicCusp) :
       _ = c₀ := Real.exp_log hc₀
   exact hc (Real.exp (-b)) (Real.exp_pos _) hle
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

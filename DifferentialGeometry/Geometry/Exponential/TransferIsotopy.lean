@@ -80,10 +80,10 @@ theorem exists_ambientIsotopy_of_smallDisplacement
 
 end DifferentialGeometry.Geometry.Riemannian.Exponential
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential
+  DifferentialGeometry.Geometry.Riemannian.Exponential DifferentialGeometry.RicciFlow.LongTime
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -241,4 +241,4 @@ theorem transfer_isotopy (A : CkAtlas I M) {D D1 D2 : Set M} (hD : IsCompact D)
     exact mul_le_mul_of_nonneg_right (hlen x hx) (by linarith)
 
 end Complete
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Exponential

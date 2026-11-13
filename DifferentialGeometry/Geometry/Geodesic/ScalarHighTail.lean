@@ -15,7 +15,9 @@ open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+open DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -60,4 +62,4 @@ theorem exists_scalar_high_tail_on_segment
     congr 2
     ring
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Geodesic
