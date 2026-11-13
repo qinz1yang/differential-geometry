@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridge
 public import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -242,7 +243,7 @@ theorem circle_block_budget
   have hζ : |mvfderiv 𝓘(ℝ, E3) (L.circle.cutoff j) x v| ≤
       cgpProfileBound * (2 / ρ j * Real.sqrt (g.inner x v v)) := by
     rw [mvfderiv_apply_congr (circle_cutoff_eventuallyEq L hj hxb) v,
-      mvfderiv_comp_hasFDerivAt hηd hψd v, ← Real.norm_eq_abs]
+      DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd hψd v, ← Real.norm_eq_abs]
     exact ((fderiv ℝ (circleCutoffBump : ℝ² → ℝ) (η x)).le_opNorm _).trans
       (mul_le_mul (hψ _) hη (norm_nonneg _) (by linarith))
   have hC : ‖η x‖ ≤ 9 :=

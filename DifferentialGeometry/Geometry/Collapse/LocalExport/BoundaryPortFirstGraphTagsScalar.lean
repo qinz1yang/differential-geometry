@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTags
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -102,7 +103,7 @@ theorem norm_scale_block_sub_le
       funext y
       rw [globalBlockMap_scaleBlock_eq, hJ]
     have hd : mvfderiv 𝓘(ℝ, E3) (fun y => J (ρ y)) x w = J (mvfderiv 𝓘(ℝ, E3) ρ x w) :=
-      mvfderiv_comp_hasFDerivAt hρd J.hasFDerivAt w
+      DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hρd J.hasFDerivAt w
     rw [hfun, hd, hJ, hsm, WithLp.norm_toLp_snd, Real.norm_eq_abs, abs_mul,
       abs_of_pos (inv_pos.mpr hri)]
     have hb := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hρd
@@ -180,7 +181,7 @@ theorem globalBlockMap_ownCircle_eq
   refine ⟨?_, fun w => ?_⟩
   · rw [hf.eq_of_nhds, smul_smul, inv_mul_cancel₀ hri.ne', one_smul, hG]
     exact scaledCutoffBlock_one_eq h8
-  · rw [mvfderiv_apply_congr hf w, mvfderiv_comp_hasFDerivAt hηd hφ w]
+  · rw [mvfderiv_apply_congr hf w, DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd hφ w]
     change (ρ j)⁻¹ • (ρ j • fderiv ℝ G (η x) (mvfderiv 𝓘(ℝ, E3) η x w)) = _
     rw [smul_smul, inv_mul_cancel₀ hri.ne', one_smul, hG, fderiv_scaledCutoffBlock_one_eq h8]
 

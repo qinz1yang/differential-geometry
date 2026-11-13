@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
 public import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 
 @[expose] public section
 
@@ -97,7 +98,7 @@ theorem tcpModelGraph_fderiv_scale_block
   have hd : ∀ t, Differentiable ℝ (modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t) := fun t
       =>
     (contDiff_modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)
-  rw [blockModelGraph, fderiv_orthogonalBlocks_apply hd a h (scaleBlockTag L Z)]
+  rw [blockModelGraph, DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hd a h (scaleBlockTag L Z)]
   change fderiv ℝ (fun _ : ℝ² => (WithLp.toLp 2 (0, 1) : WithLp 2 (ℝ² × ℝ))) a h = 0
   rw [fderiv_const_apply]
   rfl

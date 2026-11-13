@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFir
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphEdgeGroup
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -166,7 +167,7 @@ theorem mvfderiv_edgeInput_apply
     (w : TangentSpace 𝓘(ℝ, E3) x) (q : Option Se) :
     mvfderiv 𝓘(ℝ, E3) (edgeInput L Se τ) x w q =
       mvfderiv 𝓘(ℝ, E3) (fun y => edgeInput L Se τ y q) x w := by
-  have h := mvfderiv_comp_hasFDerivAt hV
+  have h := DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hV
     ((EuclideanSpace.proj q : EuclideanSpace ℝ (Option Se) →L[ℝ] ℝ).hasFDerivAt) w
   exact h.symm
 
@@ -314,7 +315,7 @@ theorem scale_ratio_derivative_bounds
     have := hlip x i
     nlinarith
   · have hd : mvfderiv 𝓘(ℝ, E3) (fun y => J (ρ y)) x w = J (mvfderiv 𝓘(ℝ, E3) ρ x w) :=
-      mvfderiv_comp_hasFDerivAt hρd J.hasFDerivAt w
+      DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hρd J.hasFDerivAt w
     rw [hfun, hd, hJ, abs_div, abs_of_pos hri, div_le_iff₀ hri]
     have hb := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hρd
       (fun y _ z _ => hlip y z) w

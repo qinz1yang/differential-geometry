@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphKernel
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -55,7 +56,7 @@ theorem tg_block_pointwise {G : F' → W} (hG : ContDiff ℝ 2 G) {A₁ A₂ : �
     (hGd (Vf x)).hasFDerivAt.const_smul R
   have hdf : ∀ w, mvfderiv I f x w = R • fderiv ℝ G (Vf x) (mvfderiv I Vf x w) := by
     intro w
-    rw [mvfderiv_apply_congr hf w, mvfderiv_comp_hasFDerivAt hV hφ w]
+    rw [mvfderiv_apply_congr hf w, DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hV hφ w]
     rfl
   have hc := fun w => comp_c1_pointwise hG h1 h2 (Vf x) (U (η x) + u₀) (mvfderiv I Vf x w)
     (U (mvfderiv I η x w)) hval (hder w) (hbd w)
@@ -89,7 +90,7 @@ theorem tg_scaled_block_pointwise {G : F' → W} (hG : ContDiff ℝ 2 G) {A₁ A
     (mdifferentiableAt_const (c := R)).mul hσ
   have hdGV : ∀ w, mvfderiv I (fun y => G (Vf y)) x w =
       fderiv ℝ G (Vf x) (mvfderiv I Vf x w) :=
-    fun w => mvfderiv_comp_hasFDerivAt hV (hGd (Vf x)).hasFDerivAt w
+    fun w => DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hV (hGd (Vf x)).hasFDerivAt w
   have hdRσ : ∀ w, mvfderiv I (fun y => R * σ y) x w = R * mvfderiv I σ x w := by
     intro w
     rw [Connection.mvfderiv_mul_apply mdifferentiableAt_const hσ, mvfderiv_const]

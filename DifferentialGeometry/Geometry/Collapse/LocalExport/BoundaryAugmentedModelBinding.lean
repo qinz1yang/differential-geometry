@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlimDifferential
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -52,7 +53,7 @@ theorem mvfderiv_smul_block (W : CompactCarrier.{0})
   have hblock : mvfderiv W.model (P.block b) x.val w =
       fderiv ℝ boundaryBlock (P.height b x) (mvfderiv W.model (P.height b) x.val w) := by
     rw [BoundaryCollar.mvfderiv_congr_of_eventuallyEq hev w]
-    exact mvfderiv_comp_hasFDerivAt hηd (differentiable_boundaryBlock _).hasFDerivAt w
+    exact DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd (differentiable_boundaryBlock _).hasFDerivAt w
   have hBdv : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ × ℝ)
       (fun y : W.pieceInterior ⊤ => P.block b y) x :=
     hBd.comp x (mdifferentiableAt_val W x)

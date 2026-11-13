@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 public import DifferentialGeometry.Analysis.Calculus.CompositionBounds
 public import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 
 @[expose] public section
 
@@ -25,21 +26,6 @@ section Blocks
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {κ : Type*} [Fintype κ]
   {V : κ → Type*} [∀ t, NormedAddCommGroup (V t)] [∀ t, InnerProductSpace ℝ (V t)]
 
-omit [Fintype κ] in
-theorem fderiv_orthogonalBlocks_apply [Finite κ] {φ : ∀ t, E → V t}
-    (hφ : ∀ t, Differentiable ℝ (φ t)) (a x : E) (t : κ) :
-    fderiv ℝ (orthogonalBlocks φ) a x t = fderiv ℝ (φ t) a x := by
-  have := Fintype.ofFinite κ
-  have hΦ : Differentiable ℝ (orthogonalBlocks φ) := by
-    have h : Differentiable ℝ (fun a => fun t => φ t a) := differentiable_pi.2 hφ
-    exact (PiLp.continuousLinearEquiv 2 ℝ V).symm.differentiable.comp h
-  let π : PiLp 2 V →L[ℝ] V t := PiLp.proj 2 V t
-  have h := π.hasFDerivAt.comp a (hΦ a).hasFDerivAt
-  have hfun : (π ∘ orthogonalBlocks φ) = φ t := rfl
-  rw [hfun] at h
-  rw [h.fderiv]
-  rfl
-
 theorem orthogonalBlocks_support_bounds {φ : ∀ t, E → V t} (hφ : ∀ t, ContDiff ℝ 2 (φ t))
     (s : Finset κ) {B : ℝ} (hB : 0 ≤ B) (hz : ∀ t, t ∉ s → φ t = 0)
     (h1 : ∀ t, t ∈ s → ∀ a, ‖fderiv ℝ (φ t) a‖ ≤ B)
@@ -60,7 +46,7 @@ theorem orthogonalBlocks_support_bounds {φ : ∀ t, E → V t} (hφ : ∀ t, Co
     have hfun : (Cπ ∘ fderiv ℝ (orthogonalBlocks φ)) = fderiv ℝ (φ t) := by
       funext b
       refine ContinuousLinearMap.ext fun z => ?_
-      exact fderiv_orthogonalBlocks_apply hφd b z t
+      exact DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hφd b z t
     have h := Cπ.hasFDerivAt.comp a (hDΦ a).hasFDerivAt
     rw [hfun] at h
     rw [h.fderiv]
@@ -77,10 +63,10 @@ theorem orthogonalBlocks_support_bounds {φ : ∀ t, E → V t} (hφ : ∀ t, Co
   constructor
   · refine ContinuousLinearMap.norm_le_sqrt_active_blocks _ s hB (fun x t ht => ?_)
       (fun x t ht => ?_)
-    · rw [fderiv_orthogonalBlocks_apply hφd]
+    · rw [DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hφd]
       exact ((fderiv ℝ (φ t) a).le_opNorm x).trans
         (mul_le_mul_of_nonneg_right (h1 t ht a) (norm_nonneg x))
-    · rw [fderiv_orthogonalBlocks_apply hφd, hzero1 t ht a]
+    · rw [DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hφd, hzero1 t ht a]
       rfl
   · refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun x => ?_
     have hBx : 0 ≤ B * ‖x‖ := mul_nonneg hB (norm_nonneg x)

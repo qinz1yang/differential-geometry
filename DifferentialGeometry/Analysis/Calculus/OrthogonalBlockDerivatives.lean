@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 public import Mathlib.Tactic.Linter.Style
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import Mathlib.Analysis.InnerProductSpace.Defs
 
 @[expose] public section
@@ -13,6 +14,8 @@ public import Mathlib.Analysis.InnerProductSpace.Defs
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis
+
+open scoped Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -111,5 +114,58 @@ theorem orthogonalBlocks_derivative_bounds {f : ∀ i, E → F i}
         exact (hDD i v w).symm]
       exact ((fderiv ℝ (fderiv ℝ (f i)) x).le_opNorm v).trans
         (mul_le_mul_of_nonneg_right (hsecond i x) (norm_nonneg v))
+
+section ManifoldBlock
+
+variable {κ : Type*} [Fintype κ] {W : κ → Type*} [∀ t, NormedAddCommGroup (W t)]
+  [∀ t, InnerProductSpace ℝ (W t)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {Ep : Type*} [NormedAddCommGroup Ep] [NormedSpace ℝ Ep]
+
+omit [Fintype κ] in
+theorem fderiv_orthogonalBlocks_apply [Finite κ] {φ : ∀ t, E → W t}
+    (hφ : ∀ t, Differentiable ℝ (φ t)) (a x : E) (t : κ) :
+    fderiv ℝ (orthogonalBlocks φ) a x t = fderiv ℝ (φ t) a x := by
+  have := Fintype.ofFinite κ
+  have hΦ : Differentiable ℝ (orthogonalBlocks φ) := by
+    have h : Differentiable ℝ (fun a => fun t => φ t a) := differentiable_pi.2 hφ
+    exact (PiLp.continuousLinearEquiv 2 ℝ W).symm.differentiable.comp h
+  let π : PiLp 2 W →L[ℝ] W t := PiLp.proj 2 W t
+  have h := π.hasFDerivAt.comp a (hΦ a).hasFDerivAt
+  have hfun : (π ∘ orthogonalBlocks φ) = φ t := rfl
+  rw [hfun] at h
+  rw [h.fderiv]
+  rfl
+
+theorem block {G : M → PiLp 2 W} {x : M}
+    (hG : MDifferentiableAt I 𝓘(ℝ, PiLp 2 W) G x) {φ : ∀ t, Ep → W t}
+    (hφ : ∀ t, Differentiable ℝ (φ t)) (η : M → Ep) (R : ℝ) (A : Finset κ) {b : ℝ}
+    (hb : 0 ≤ b) (ν : TangentSpace I x → ℝ) (hν : ∀ w, 0 ≤ ν w)
+    (hin : ∀ t ∈ A, ‖R⁻¹ • G x t - φ t (η x)‖ ≤ b ∧
+      ∀ w, ‖R⁻¹ • mvfderiv I (fun y => G y t) x w -
+        fderiv ℝ (φ t) (η x) (mvfderiv I η x w)‖ ≤ b * ν w)
+    (hout : ∀ t, t ∉ A → R⁻¹ • G x t - φ t (η x) = 0 ∧
+      ∀ w, R⁻¹ • mvfderiv I (fun y => G y t) x w -
+        fderiv ℝ (φ t) (η x) (mvfderiv I η x w) = 0) :
+    ‖R⁻¹ • G x - orthogonalBlocks φ (η x)‖ ≤ Real.sqrt (A.card : ℝ) * b ∧
+      ∀ w, ‖R⁻¹ • mvfderiv I G x w - fderiv ℝ (orthogonalBlocks φ) (η x) (mvfderiv I η x w)‖ ≤
+        Real.sqrt (A.card : ℝ) * (b * ν w) := by
+  refine ⟨?_, fun w => ?_⟩
+  · refine norm_le_of_active_blocks _ A hb (fun t ht => ?_) (fun t ht => ?_)
+    · rw [PiLp.sub_apply, PiLp.smul_apply]
+      exact (hin t ht).1
+    · rw [PiLp.sub_apply, PiLp.smul_apply]
+      exact (hout t ht).1
+  · refine norm_le_of_active_blocks _ A (mul_nonneg hb (hν w)) (fun t ht => ?_)
+      (fun t ht => ?_)
+    · rw [PiLp.sub_apply, PiLp.smul_apply, DifferentialGeometry.Analysis.mvfderiv_piLp_apply hG,
+        DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hφ]
+      exact (hin t ht).2 w
+    · rw [PiLp.sub_apply, PiLp.smul_apply, DifferentialGeometry.Analysis.mvfderiv_piLp_apply hG,
+        DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hφ]
+      exact (hout t ht).2 w
+
+end ManifoldBlock
 
 end DifferentialGeometry.Analysis

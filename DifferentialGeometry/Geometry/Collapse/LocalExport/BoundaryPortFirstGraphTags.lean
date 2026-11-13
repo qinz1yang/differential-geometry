@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlo
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTags
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -142,7 +143,7 @@ theorem globalBlockMap_circleBlock_close_scaledCutoffBlock
   have hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => sj • ηj y) x := hηd.const_smul sj
   have hdV : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
       mvfderiv 𝓘(ℝ, E3) (fun y => sj • ηj y) x w = sj • mvfderiv 𝓘(ℝ, E3) ηj x w := fun w =>
-    mvfderiv_comp_hasFDerivAt hηd (sj • ContinuousLinearMap.id ℝ ℝ²).hasFDerivAt w
+    DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd (sj • ContinuousLinearMap.id ℝ ℝ²).hasFDerivAt w
   have hb := circle_scaledBlock_bounds hs
   refine tg_block_pointwise (I := 𝓘(ℝ, E3))
     (contDiff_scaledCutoffBlock circleCutoffBump.contDiff sj) (fun y => (hb y).1)

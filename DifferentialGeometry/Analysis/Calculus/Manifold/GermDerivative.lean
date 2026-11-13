@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.Normed.Lp.PiLp
 
 @[expose] public section
 
@@ -94,5 +95,42 @@ theorem abs_mvfderiv_sub_of_germ_of_deriv_close
   rw [hnorm u] at h4
   rw [e1, e2, ← map_sub]
   exact (hM _).trans (mul_le_mul_of_nonneg_left h4 hM0)
+
+section Composition
+
+variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+  {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
+  {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
+  {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
+  {G' : Type*} [NormedAddCommGroup G'] [NormedSpace ℝ G']
+
+theorem mvfderiv_comp_hasFDerivAt {f : M' → F'} {x : M'}
+    (hf : MDifferentiableAt I' 𝓘(ℝ, F') f x) {φ : F' → G'} {φ' : F' →L[ℝ] G'}
+    (hφ : HasFDerivAt φ φ' (f x)) (v : TangentSpace I' x) :
+    mvfderiv I' (fun y => φ (f y)) x v = φ' (mvfderiv I' f x v) := by
+  have h := hφ.hasMFDerivAt.comp x hf.hasMFDerivAt
+  rw [DifferentialGeometry.Analysis.mvfderiv_apply,
+    DifferentialGeometry.Analysis.mvfderiv_apply]
+  change mfderiv I' 𝓘(ℝ, G') (φ ∘ f) x v = _
+  rw [h.mfderiv]
+  rfl
+
+end Composition
+
+section PiLp
+
+variable {κ : Type*} [Fintype κ] {W : κ → Type*} [∀ t, NormedAddCommGroup (W t)]
+  [∀ t, InnerProductSpace ℝ (W t)]
+  {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+  {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
+  {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
+
+theorem mvfderiv_piLp_apply {F : M' → PiLp 2 W} {x : M'}
+    (hF : MDifferentiableAt I' 𝓘(ℝ, PiLp 2 W) F x) (w : TangentSpace I' x) (t : κ) :
+    mvfderiv I' F x w t = mvfderiv I' (fun y => F y t) x w :=
+  (DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hF
+    (PiLp.proj 2 W t).hasFDerivAt w).symm
+
+end PiLp
 
 end DifferentialGeometry.Analysis

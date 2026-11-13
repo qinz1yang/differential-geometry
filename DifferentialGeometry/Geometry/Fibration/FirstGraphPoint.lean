@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphEdgeGroup
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
@@ -24,50 +26,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-section Generic
-
-variable {κ : Type*} [Fintype κ] {W : κ → Type*} [∀ t, NormedAddCommGroup (W t)]
-  [∀ t, InnerProductSpace ℝ (W t)]
-  {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  {Ep : Type*} [NormedAddCommGroup Ep] [NormedSpace ℝ Ep]
-
-theorem mvfderiv_piLp_apply {F : M → PiLp 2 W} {x : M}
-    (hF : MDifferentiableAt I 𝓘(ℝ, PiLp 2 W) F x) (w : TangentSpace I x) (t : κ) :
-    mvfderiv I F x w t = mvfderiv I (fun y => F y t) x w :=
-  (mvfderiv_comp_hasFDerivAt hF (PiLp.proj 2 W t).hasFDerivAt w).symm
-
-theorem block {F : M → PiLp 2 W} {x : M}
-    (hF : MDifferentiableAt I 𝓘(ℝ, PiLp 2 W) F x) {φ : ∀ t, Ep → W t}
-    (hφ : ∀ t, Differentiable ℝ (φ t)) (η : M → Ep) (R : ℝ) (A : Finset κ) {b : ℝ}
-    (hb : 0 ≤ b) (ν : TangentSpace I x → ℝ) (hν : ∀ w, 0 ≤ ν w)
-    (hin : ∀ t ∈ A, ‖R⁻¹ • F x t - φ t (η x)‖ ≤ b ∧
-      ∀ w, ‖R⁻¹ • mvfderiv I (fun y => F y t) x w -
-        fderiv ℝ (φ t) (η x) (mvfderiv I η x w)‖ ≤ b * ν w)
-    (hout : ∀ t, t ∉ A → R⁻¹ • F x t - φ t (η x) = 0 ∧
-      ∀ w, R⁻¹ • mvfderiv I (fun y => F y t) x w -
-        fderiv ℝ (φ t) (η x) (mvfderiv I η x w) = 0) :
-    ‖R⁻¹ • F x - orthogonalBlocks φ (η x)‖ ≤ Real.sqrt (A.card : ℝ) * b ∧
-      ∀ w, ‖R⁻¹ • mvfderiv I F x w - fderiv ℝ (orthogonalBlocks φ) (η x) (mvfderiv I η x w)‖ ≤
-        Real.sqrt (A.card : ℝ) * (b * ν w) := by
-  refine ⟨?_, fun w => ?_⟩
-  · refine norm_le_of_active_blocks _ A hb (fun t ht => ?_) (fun t ht => ?_)
-    · rw [PiLp.sub_apply, PiLp.smul_apply]
-      exact (hin t ht).1
-    · rw [PiLp.sub_apply, PiLp.smul_apply]
-      exact (hout t ht).1
-  · refine norm_le_of_active_blocks _ A (mul_nonneg hb (hν w)) (fun t ht => ?_)
-      (fun t ht => ?_)
-    · rw [PiLp.sub_apply, PiLp.smul_apply, mvfderiv_piLp_apply hF,
-        fderiv_orthogonalBlocks_apply hφ]
-      exact (hin t ht).2 w
-    · rw [PiLp.sub_apply, PiLp.smul_apply, mvfderiv_piLp_apply hF,
-        fderiv_orthogonalBlocks_apply hφ]
-      exact (hout t ht).2 w
-
-end Generic
 
 section Budget
 
@@ -974,11 +932,11 @@ theorem firstGraph_point
       (mul_nonneg hb (Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x w w)))
       (fun t ht => ?_) (fun t ht => ?_)
     · exact h
-    · rw [PiLp.sub_apply, PiLp.smul_apply, mvfderiv_piLp_apply hF,
-        fderiv_orthogonalBlocks_apply hφ]
+    · rw [PiLp.sub_apply, PiLp.smul_apply, DifferentialGeometry.Analysis.mvfderiv_piLp_apply hF,
+        DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hφ]
       exact (hin t ht).2 w
-    · rw [PiLp.sub_apply, PiLp.smul_apply, mvfderiv_piLp_apply hF,
-        fderiv_orthogonalBlocks_apply hφ]
+    · rw [PiLp.sub_apply, PiLp.smul_apply, DifferentialGeometry.Analysis.mvfderiv_piLp_apply hF,
+        DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hφ]
       exact (hout t ht).2 w
 
 end Point

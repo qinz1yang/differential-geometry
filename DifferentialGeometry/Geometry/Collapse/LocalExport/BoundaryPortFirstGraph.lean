@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTagsScalar
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphPoint
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -50,8 +52,8 @@ private theorem tcp05_plane_block_assembly
     ‖R⁻¹ • F x - orthogonalBlocks φ (η x)‖ ≤ Real.sqrt (A.card : ℝ) * b ∧
       ∀ w, ‖R⁻¹ • mvfderiv I F x w - fderiv ℝ (orthogonalBlocks φ) (η x) (mvfderiv I η x w)‖ ≤
         Real.sqrt (A.card : ℝ) * (b * ν w) := by
-  exact block (κ := κ) (W := fun _ : κ => WithLp 2 (ℝ² × ℝ)) (E := E) (H := H)
-    (I := I) (M := M) (Ep := ℝ²) (F := F) (x := x) hF hφ η R A hb ν hν hin hout
+  exact DifferentialGeometry.Analysis.block (κ := κ) (W := fun _ : κ => WithLp 2 (ℝ² × ℝ)) (E := E) (H := H)
+    (I := I) (M := M) (Ep := ℝ²) (G := F) (x := x) hF hφ η R A hb ν hν hin hout
 
 end Generic
 
@@ -834,11 +836,11 @@ theorem globalBlockMap_close_blockModelGraph
       (mul_nonneg hb (Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x w w)))
       (fun t ht => ?_) (fun t ht => ?_)
     · exact h
-    · rw [PiLp.sub_apply, PiLp.smul_apply, mvfderiv_piLp_apply hF,
-        fderiv_orthogonalBlocks_apply hφ]
+    · rw [PiLp.sub_apply, PiLp.smul_apply, DifferentialGeometry.Analysis.mvfderiv_piLp_apply hF,
+        DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hφ]
       exact (hin t ht).2 w
-    · rw [PiLp.sub_apply, PiLp.smul_apply, mvfderiv_piLp_apply hF,
-        fderiv_orthogonalBlocks_apply hφ]
+    · rw [PiLp.sub_apply, PiLp.smul_apply, DifferentialGeometry.Analysis.mvfderiv_piLp_apply hF,
+        DifferentialGeometry.Analysis.fderiv_orthogonalBlocks_apply hφ]
       exact (hout t ht).2 w
 
 end Point

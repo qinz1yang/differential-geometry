@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 @[expose] public section
 
@@ -73,7 +74,7 @@ theorem circle_block_derivative_bound
   have hζ : |mvfderiv 𝓘(ℝ, E3) (L.circle.cutoff j) x v| ≤
       cgpProfileBound * (2 / ρ j * Real.sqrt (g.inner x v v)) := by
     rw [mvfderiv_apply_congr (circleFamilyOn_cutoff_eventuallyEq L hj hxb) v,
-      mvfderiv_comp_hasFDerivAt hηd hψd v, ← Real.norm_eq_abs]
+      DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd hψd v, ← Real.norm_eq_abs]
     exact ((fderiv ℝ (circleCutoffBump : ℝ² → ℝ) (η x)).le_opNorm _).trans
       (mul_le_mul (hψ _) hη (norm_nonneg _) (by linarith))
   have hC : ‖η x‖ ≤ 9 :=

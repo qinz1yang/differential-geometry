@@ -31,19 +31,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem mvfderiv_comp_hasFDerivAt {f : M → F} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)
-    {φ : F → G} {φ' : F →L[ℝ] G} (hφ : HasFDerivAt φ φ' (f x)) (v : TangentSpace I x) :
-    mvfderiv I (fun y => φ (f y)) x v = φ' (mvfderiv I f x v) := by
-  have h := hφ.hasMFDerivAt.comp x hf.hasMFDerivAt
-  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply]
-  change mfderiv I 𝓘(ℝ, G) (φ ∘ f) x v = _
-  rw [h.mfderiv]
-  rfl
-
 theorem mvfderiv_comp_hasDerivAt {f : M → ℝ} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     {φ : ℝ → ℝ} {φ' : ℝ} (hφ : HasDerivAt φ φ' (f x)) (v : TangentSpace I x) :
     mvfderiv I (fun y => φ (f y)) x v = φ' * mvfderiv I f x v := by
-  rw [mvfderiv_comp_hasFDerivAt hf hφ.hasFDerivAt v]
+  rw [DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hf hφ.hasFDerivAt v]
   simp [mul_comm]
 
 end Chain
