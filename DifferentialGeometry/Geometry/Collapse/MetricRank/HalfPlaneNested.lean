@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.ProductIsometries
+public import DifferentialGeometry.Geometry.Metric.L2Product
 
 @[expose] public section
 

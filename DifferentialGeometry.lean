@@ -7355,7 +7355,6 @@ public import DifferentialGeometry.Geometry.Collapse.MetricRank.LineBallExclusio
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.NotSmallFactor
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarBallExclusion
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
-public import DifferentialGeometry.Geometry.Collapse.MetricRank.ProductIsometries
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdapters
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersBinding
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersExamples
@@ -19565,6 +19564,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottCrit
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottProductCoordinates
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRecentering
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRelaxation
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.LengthLimitExtraction
 public import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
@@ -19699,6 +19699,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.TargetBallIsome
 public import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
 public import DifferentialGeometry.Geometry.Metric.Approximation.TargetDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
+public import DifferentialGeometry.Geometry.Metric.Approximation.ThinProductSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 public import DifferentialGeometry.Geometry.Metric.Approximation.TwoFullProductLimits
 public import DifferentialGeometry.Geometry.Metric.Approximation.TwoStratumKernelModels
