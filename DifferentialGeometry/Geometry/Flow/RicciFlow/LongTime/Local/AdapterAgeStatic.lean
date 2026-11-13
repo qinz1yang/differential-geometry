@@ -64,7 +64,7 @@ variable {P Q D₀ N₀ : OrientedThreeStage.{u}}
 private local instance stageSecondCountable_P6M : SecondCountableTopology P.Carrier :=
   ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
 
-namespace TerminalStaticPresentation_P6M
+namespace TerminalStaticPresentation
 
 variable {X : SmoothCutCapTransition P Q D₀ N₀} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
   {b : {b : X.trace.tubes.Boundary //
@@ -138,7 +138,7 @@ private theorem castOpen_delta {U V : TopologicalSpace.Opens P.Carrier} (hUV : U
     {h : SmoothRiemannianMetric ThreeModel U} {h' : SmoothRiemannianMetric ThreeModel V}
     (hh : HEq h h') {g : Q.Metric}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) :
-    (TerminalStaticPresentation_P6M.castOpen hUV hh S).delta = S.delta := by
+    (TerminalStaticPresentation.castOpen hUV hh S).delta = S.delta := by
   subst hUV
   obtain rfl := eq_of_heq hh
   rfl
@@ -147,7 +147,7 @@ private theorem castOpen_scale {U V : TopologicalSpace.Opens P.Carrier} (hUV : U
     {h : SmoothRiemannianMetric ThreeModel U} {h' : SmoothRiemannianMetric ThreeModel V}
     (hh : HEq h h') {g : Q.Metric}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) :
-    (TerminalStaticPresentation_P6M.castOpen hUV hh S).neck.scale = S.neck.scale := by
+    (TerminalStaticPresentation.castOpen hUV hh S).neck.scale = S.neck.scale := by
   subst hUV
   obtain rfl := eq_of_heq hh
   rfl
@@ -156,7 +156,7 @@ private theorem castOpen_sphereMark {U V : TopologicalSpace.Opens P.Carrier} (hU
     {h : SmoothRiemannianMetric ThreeModel U} {h' : SmoothRiemannianMetric ThreeModel V}
     (hh : HEq h h') {g : Q.Metric}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) :
-    (TerminalStaticPresentation_P6M.castOpen hUV hh S).neck.sphereMark = S.neck.sphereMark := by
+    (TerminalStaticPresentation.castOpen hUV hh S).neck.sphereMark = S.neck.sphereMark := by
   subst hUV
   obtain rfl := eq_of_heq hh
   rfl
@@ -165,8 +165,8 @@ private theorem castOpen_chart_val {U V : TopologicalSpace.Opens P.Carrier} (hUV
     {h : SmoothRiemannianMetric ThreeModel U} {h' : SmoothRiemannianMetric ThreeModel V}
     (hh : HEq h h') {g : Q.Metric}
     (S : TerminalStaticPresentation X U h g fixed D m ε b)
-    (x : neckBuffer (TerminalStaticPresentation_P6M.castOpen hUV hh S).delta) (hx : x.1 ∈ neckBuffer S.delta) :
-    ((TerminalStaticPresentation_P6M.castOpen hUV hh S).neck.chart x).1 = (S.neck.chart ⟨x.1, hx⟩).1 := by
+    (x : neckBuffer (TerminalStaticPresentation.castOpen hUV hh S).delta) (hx : x.1 ∈ neckBuffer S.delta) :
+    ((TerminalStaticPresentation.castOpen hUV hh S).neck.chart x).1 = (S.neck.chart ⟨x.1, hx⟩).1 := by
   subst hUV
   obtain rfl := eq_of_heq hh
   rfl
@@ -175,7 +175,7 @@ private theorem castOpen_window {U V : TopologicalSpace.Opens P.Carrier} (hUV : 
     {h : SmoothRiemannianMetric ThreeModel U} {h' : SmoothRiemannianMetric ThreeModel V}
     (hh : HEq h h') {g : Q.Metric}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) :
-    (TerminalStaticPresentation_P6M.castOpen hUV hh S).inclusion.comp (TerminalStaticPresentation_P6M.castOpen hUV hh S).witness.window =
+    (TerminalStaticPresentation.castOpen hUV hh S).inclusion.comp (TerminalStaticPresentation.castOpen hUV hh S).witness.window =
       S.inclusion.comp S.witness.window := by
   subst hUV
   obtain rfl := eq_of_heq hh
@@ -200,7 +200,7 @@ private theorem castOpen_canonical {U V : TopologicalSpace.Opens P.Carrier} (hUV
     {h : SmoothRiemannianMetric ThreeModel U} {h' : SmoothRiemannianMetric ThreeModel V}
     (hh : HEq h h') {g : Q.Metric}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) (hS : S.Canonical) :
-    (TerminalStaticPresentation_P6M.castOpen hUV hh S).Canonical := by
+    (TerminalStaticPresentation.castOpen hUV hh S).Canonical := by
   subst hUV
   obtain rfl := eq_of_heq hh
   exact hS
@@ -212,7 +212,7 @@ private theorem real_rescale_mul_P6M {μ : ℝ} (hμ : 0 < μ) (s Y : ℝ) :
 private theorem rescale_canonical {U : TopologicalSpace.Opens P.Carrier}
     {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
     (S : TerminalStaticPresentation X U h g fixed D m ε b) (hS : S.Canonical)
-    (μ : ℝ) (hμ : 0 < μ) : (TerminalStaticPresentation_P6M.rescale S μ hμ).Canonical := by
+    (μ : ℝ) (hμ : 0 < μ) : (TerminalStaticPresentation.rescale S μ hμ).Canonical := by
   obtain ⟨x₀, δ, k, d, w, hscal, hwin, hcap⟩ := hS
   refine ⟨x₀, δ, k, d.rescaled μ⁻¹ (inv_pos.mpr hμ),
     w.rescale μ⁻¹ (inv_pos.mpr hμ) S.witness.radius_pos, ?_, ?_, hcap⟩
@@ -232,7 +232,7 @@ private theorem ofPresented_canonical {a s : ℝ} {E : MetricCutCapEvent P Q a s
     {b : E.RetainedBoundaryIndex} (S : E.PresentedStaticCap fixed D m ε b)
     (hS : S.hasCanonicalWindow) : (ofPresented S).Canonical := hS
 
-end TerminalStaticPresentation_P6M
+end TerminalStaticPresentation
 
 namespace MetricCutCapEvent.PresentedStaticCap
 
@@ -241,44 +241,44 @@ variable {a s : ℝ} {E : MetricCutCapEvent P Q a s} {fixed : StaticCapScaffold}
 
 def rescale (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
     (E.rescale μ hμ).PresentedStaticCap fixed D m ε b :=
-  TerminalStaticPresentation_P6M.toPresented
-    (TerminalStaticPresentation_P6M.castOpen
+  TerminalStaticPresentation.toPresented
+    (TerminalStaticPresentation.castOpen
       (E.incoming.rescale_terminalRegularOpen μ hμ).symm
       (E.terminal.rescale_metric_heq μ hμ).symm
-      (TerminalStaticPresentation_P6M.rescale (TerminalStaticPresentation_P6M.ofPresented S) μ hμ))
+      (TerminalStaticPresentation.rescale (TerminalStaticPresentation.ofPresented S) μ hμ))
 
 theorem rescale_delta (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
     (S.rescale μ hμ).delta = S.delta :=
-  TerminalStaticPresentation_P6M.castOpen_delta _ _ _
+  TerminalStaticPresentation.castOpen_delta _ _ _
 
 theorem rescale_scale (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
     (S.rescale μ hμ).neck.scale = μ * S.neck.scale :=
-  TerminalStaticPresentation_P6M.castOpen_scale _ _ _
+  TerminalStaticPresentation.castOpen_scale _ _ _
 
 theorem rescale_sphereMark (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ)
     (hμ : 0 < μ) : (S.rescale μ hμ).neck.sphereMark = S.neck.sphereMark :=
-  TerminalStaticPresentation_P6M.castOpen_sphereMark _ _ _
+  TerminalStaticPresentation.castOpen_sphereMark _ _ _
 
 theorem rescale_chart_val (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ)
     (x : neckBuffer (S.rescale μ hμ).delta) (hx : x.1 ∈ neckBuffer S.delta) :
     ((S.rescale μ hμ).neck.chart x).1 = (S.neck.chart ⟨x.1, hx⟩).1 :=
-  TerminalStaticPresentation_P6M.castOpen_chart_val _ _ _ x hx
+  TerminalStaticPresentation.castOpen_chart_val _ _ _ x hx
 
 theorem rescale_window (S : E.PresentedStaticCap fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
     (S.rescale μ hμ).window = S.window :=
-  TerminalStaticPresentation_P6M.castOpen_window _ _ _
+  TerminalStaticPresentation.castOpen_window _ _ _
 
 theorem hasCanonicalWindow_rescale (S : E.PresentedStaticCap fixed D m ε b)
     (hS : S.hasCanonicalWindow) (μ : ℝ) (hμ : 0 < μ) :
     (S.rescale μ hμ).hasCanonicalWindow := by
   unfold rescale
-  have h1 := TerminalStaticPresentation_P6M.ofPresented_canonical S hS
-  have h2 := TerminalStaticPresentation_P6M.rescale_canonical (TerminalStaticPresentation_P6M.ofPresented S) h1 μ hμ
-  have h3 := TerminalStaticPresentation_P6M.castOpen_canonical
+  have h1 := TerminalStaticPresentation.ofPresented_canonical S hS
+  have h2 := TerminalStaticPresentation.rescale_canonical (TerminalStaticPresentation.ofPresented S) h1 μ hμ
+  have h3 := TerminalStaticPresentation.castOpen_canonical
     (E.incoming.rescale_terminalRegularOpen μ hμ).symm
     (E.terminal.rescale_metric_heq μ hμ).symm
-    (TerminalStaticPresentation_P6M.rescale (TerminalStaticPresentation_P6M.ofPresented S) μ hμ) h2
-  exact TerminalStaticPresentation_P6M.toPresented_canonical _ h3
+    (TerminalStaticPresentation.rescale (TerminalStaticPresentation.ofPresented S) μ hμ) h2
+  exact TerminalStaticPresentation.toPresented_canonical _ h3
 
 end MetricCutCapEvent.PresentedStaticCap
 
