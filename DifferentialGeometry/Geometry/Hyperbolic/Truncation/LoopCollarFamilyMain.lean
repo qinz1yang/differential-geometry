@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Geometry.Hyperbolic
@@ -106,4 +106,4 @@ theorem injOn_sigmaFun : InjOn (sigmaFun T f c) (sigmaSource T) := by
 
 end FamilyMain
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

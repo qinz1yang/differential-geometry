@@ -101,9 +101,9 @@ theorem attachDiskAnnulus_area (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Measure
 
-open Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -113,16 +113,16 @@ abbrev Disk := Metric.closedBall (0 : ℂ) 1
 
 def diskCenter : Disk := ⟨0, by simp⟩
 
-def diskBoundary (θ : Surgery.Topology.Circle) : Disk :=
+def diskBoundary (θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) : Disk :=
   ⟨(AddCircle.toCircle θ : ℂ), by
     simpa only [Metric.mem_closedBall, dist_zero_right] using (AddCircle.toCircle θ).norm_coe.le⟩
 
 theorem diskBoundary_coe (t : ℝ) :
-    (diskBoundary (t : Surgery.Topology.Circle) : ℂ) =
+    (diskBoundary (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) : ℂ) =
       (_root_.Circle.exp (2 * Real.pi * t) : ℂ) := by
   simp [diskBoundary, AddCircle.toCircle_apply_mk]
 
-private theorem norm_toCircle_sub_one_le (x : Surgery.Topology.Circle) :
+private theorem norm_toCircle_sub_one_le (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
     ‖(AddCircle.toCircle x : ℂ) - 1‖ ≤ (2 * Real.pi) * ‖x‖ := by
   have hp : 0 < 2 * Real.pi := mul_pos (by norm_num) Real.pi_pos
   rw [mul_comm (2 * Real.pi), ← div_le_iff₀ hp]
@@ -156,7 +156,7 @@ private theorem diskBoundary_lipschitz :
   rw [halg, norm_mul, (AddCircle.toCircle y).norm_coe, mul_one, dist_eq_norm]
   exact norm_toCircle_sub_one_le (x - y)
 
-abbrev Annulus := Icc (0 : ℝ) 1 × Surgery.Topology.Circle
+abbrev Annulus := Icc (0 : ℝ) 1 × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle
 
 def annulusRectangle : Set ℂ :=
   {z | z.re ∈ Icc (0 : ℝ) 1 ∧ z.im ∈ Icc (0 : ℝ) 1}
@@ -194,7 +194,7 @@ def LipschitzDisk.changeMetric (g h : SmoothRiemannianMetric I Q)
       u.isLipschitz
 
 abbrev DiskCompetitor (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q) :=
-  {u : LipschitzDisk g // ∀ θ : Surgery.Topology.Circle, u.map (diskBoundary θ) = γ θ}
+  {u : LipschitzDisk g // ∀ θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, u.map (diskBoundary θ) = γ θ}
 
 def diskBasis (i : Fin 2) : ℂ := if i = 0 then 1 else Complex.I
 
@@ -215,13 +215,13 @@ def diskArea (g : SmoothRiemannianMetric I Q) (u : Disk → Q) : ℝ :=
 
 def annulusExtension (u : Annulus → Q) (z : ℂ) : Q := by
   classical
-  exact if hz : z.re ∈ Icc (0 : ℝ) 1 then u (⟨z.re, hz⟩, (z.im : Surgery.Topology.Circle))
-  else u (⟨0, by simp⟩, (z.im : Surgery.Topology.Circle))
+  exact if hz : z.re ∈ Icc (0 : ℝ) 1 then u (⟨z.re, hz⟩, (z.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+  else u (⟨0, by simp⟩, (z.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
 
 omit [TopologicalSpace Q] in
 theorem annulusExtension_agrees (u : Annulus → Q) {z : ℂ}
     (hz : z ∈ annulusRectangle) :
-    annulusExtension u z = u (⟨z.re, hz.1⟩, (z.im : Surgery.Topology.Circle)) := by
+    annulusExtension u z = u (⟨z.re, hz.1⟩, (z.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
   simp only [annulusExtension, dite_eq_left hz.1]
 
 def annulusArea (g : SmoothRiemannianMetric I Q) (u : Annulus → Q) : ℝ :=
@@ -451,19 +451,19 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
   let Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ c.Q := c.equiv
   let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q :=
     Diffeomorph.pullbackMetricCross g Φ.symm
-  let proj : ℝ × Surgery.Topology.Circle → Annulus :=
+  let proj : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle → Annulus :=
     fun p => (projIcc 0 1 zero_le_one p.1, p.2)
   let U : ℂ → c.Q := fun z => Φ (Geometry.diskExtension u.1.map z)
-  let H' : ℝ × Surgery.Topology.Circle → c.Q := fun p => Φ (A.map (proj p))
+  let H' : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle → c.Q := fun p => Φ (A.map (proj p))
   have hproj : LipschitzWith 1 proj := by
     have h := ((LipschitzWith.projIcc (zero_le_one : (0 : ℝ) ≤ 1)).comp
-      (LipschitzWith.prod_fst (α := ℝ) (β := Surgery.Topology.Circle))).prodMk
-        (LipschitzWith.prod_snd (α := ℝ) (β := Surgery.Topology.Circle))
+      (LipschitzWith.prod_fst (α := ℝ) (β := DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))).prodMk
+        (LipschitzWith.prod_snd (α := ℝ) (β := DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
     simpa only [proj, one_mul, max_self, Function.comp_apply] using h
-  have hproj_edist (p q : ℝ × Surgery.Topology.Circle) :
+  have hproj_edist (p q : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
       edist (proj p) (proj q) ≤ edist p q := by
     exact (hproj p q).trans_eq (one_mul _)
-  have hH' : ∀ p q : ℝ × Surgery.Topology.Circle,
+  have hH' : ∀ p q : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle,
       riemannianEDistOf g' (H' p) (H' q) ≤ (La : ℝ≥0∞) * edist p q := by
     intro p q
     rw [pullbackMetricCross_riemannianEDistOf g Φ.symm (H' p) (H' q)]
@@ -481,7 +481,7 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
           hLu (Geometry.diskRetraction z) (Geometry.diskRetraction w)
       _ ≤ (Lu : ℝ≥0∞) * edist z w :=
           mul_le_mul' le_rfl ((Geometry.diskRetraction_lipschitz z w).trans_eq (one_mul _))
-  have hglue : ∀ θ : Surgery.Topology.Circle,
+  have hglue : ∀ θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle,
       U (AddCircle.toCircle θ : ℂ) = H' (0, θ) := by
     intro θ
     let b : Disk := ⟨(AddCircle.toCircle θ : ℂ), by
@@ -515,7 +515,7 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
       (DifferentialGeometry.Topology.attachDiskAnnulus U H' (z : ℂ))
       (DifferentialGeometry.Topology.attachDiskAnnulus U H' (w : ℂ))]
     exact hKa (z : ℂ) (w : ℂ)
-  have hvtrace : ∀ θ : Surgery.Topology.Circle, vmap (diskBoundary θ) = γ₁ θ := by
+  have hvtrace : ∀ θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, vmap (diskBoundary θ) = γ₁ θ := by
     intro θ
     have hb : DifferentialGeometry.Topology.attachDiskAnnulus U H' (diskBoundary θ : ℂ) =
         H' (1, θ) :=
@@ -544,8 +544,8 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
     refine (Geometry.riemannianAreaDensity_congr g ?_).symm
     filter_upwards [isOpen_interior.mem_nhds hz] with w hw
     have hwmem : w ∈ annulusRectangle := interior_subset hw
-    have hp : proj (w.re, (w.im : Surgery.Topology.Circle)) =
-        ((⟨w.re, hwmem.1⟩ : Icc (0 : ℝ) 1), (w.im : Surgery.Topology.Circle)) := by
+    have hp : proj (w.re, (w.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) =
+        ((⟨w.re, hwmem.1⟩ : Icc (0 : ℝ) 1), (w.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
       simp only [proj, projIcc_of_mem zero_le_one hwmem.1]
     simp only [Geometry.cylinderLift, H', hp, Φ.symm_apply_apply]
     exact annulusExtension_agrees A.map hwmem
@@ -573,4 +573,4 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
     _ = diskArea g u.1.map + annulusArea g A.map := by rw [← hdisk, hann]
 
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Measure

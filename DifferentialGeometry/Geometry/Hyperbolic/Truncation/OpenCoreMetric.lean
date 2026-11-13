@@ -23,7 +23,7 @@ noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u v
 
@@ -60,4 +60,4 @@ theorem hyperbolicMetric_pullback (H : FiniteVolumeHyperbolicModel.{u})
   ext j
   fin_cases j <;> rfl
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

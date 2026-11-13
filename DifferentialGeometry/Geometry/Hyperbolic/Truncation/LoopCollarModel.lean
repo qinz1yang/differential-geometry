@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Geometry.Hyperbolic
@@ -88,7 +88,7 @@ theorem bcFun_injOn : InjOn (bcFun T q) bcSource := by
     exact Prod.ext (Prod.mk.inj h3).1 h4
 
 def bicollar : OpenPartialHomeomorph (Torus × ℝ) H.Carrier :=
-  ofInjOnTorusLine (bcFun T q) bcSource isOpen_bcSource
+  DifferentialGeometry.RicciFlow.LongTime.ofInjOnTorusLine (bcFun T q) bcSource isOpen_bcSource
     (continuousOn_bcFun T q) (bcFun_injOn T q)
 
 theorem bicollar_source : (bicollar T q).source = {p | -1 < p.2 ∧ p.2 < 1} := rfl
@@ -158,4 +158,4 @@ theorem bicollar_disjoint {q q' : Fin T.count} (hq : q ≠ q') :
   · rw [bcFun_of_pos T q (not_le.1 h1), bcFun_of_pos T q' (not_le.1 h2)] at h
     exact Set.disjoint_left.mp (T.cusp_disjoint hq) ⟨_, rfl⟩ ⟨_, h⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

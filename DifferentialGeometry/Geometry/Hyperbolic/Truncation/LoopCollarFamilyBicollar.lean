@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Geometry.Hyperbolic
@@ -74,7 +74,7 @@ theorem exists_family_bicollar [Finite I] [Nonempty (TorusIdx T)]
   obtain ⟨c, hc0, hc1, hcD⟩ := exists_uniform_scale T D hDo hr
   have : Nonempty ((TorusIdx T × Torus) × ℝ) := ⟨((Classical.arbitrary _, (1, 1)), 0)⟩
   let σ : OpenPartialHomeomorph ((TorusIdx T × Torus) × ℝ) M :=
-    ofInjOnSigma (sigmaFun T f c) (sigmaSource T) (isOpen_sigmaSource T)
+    DifferentialGeometry.RicciFlow.LongTime.ofInjOnSigma (sigmaFun T f c) (sigmaSource T) (isOpen_sigmaSource T)
       (continuousOn_sigmaFun hcont hc0 hc1 hcD)
       (injOn_sigmaFun hinj hdisj hc0 hc1 hcD)
   have hσ : ∀ p, σ p = sigmaFun T f c p := fun _ => rfl
@@ -113,4 +113,4 @@ theorem exists_family_bicollar [Finite I] [Nonempty (TorusIdx T)]
 
 end FamilyFinal
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

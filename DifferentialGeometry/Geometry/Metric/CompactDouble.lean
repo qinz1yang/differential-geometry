@@ -63,7 +63,9 @@ noncomputable section
 open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff InnerProductSpace Topology Pointwise
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+
+open DifferentialGeometry.RicciFlow.StandardCap
 abbrev CompactDouble.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDouble.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDouble.S3 := Metric.sphere (0 : CompactDouble.E4) 1
@@ -527,4 +529,4 @@ theorem compactDoubleCapMap_cover (north : CompactDouble.S3) (R : ℝ) (hR : 2 �
     change -(F x) = -(-p) at ha
     change -(F x) = p
     simpa only [neg_neg] using ha
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

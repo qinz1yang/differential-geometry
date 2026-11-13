@@ -9,7 +9,7 @@ noncomputable section
 open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 def halfSegment (b : ℝ) : Set (EuclideanHalfSpace 1) := {u | u.val 0 ≤ b}
 
@@ -137,4 +137,4 @@ theorem isConnected_deepSet {b : ℝ} (hb : 1 ≤ b) : IsConnected (deepSet T b)
     · exact hcore.isPreconnected
     · exact (hpiece i).isPreconnected
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

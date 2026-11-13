@@ -11,7 +11,7 @@ noncomputable section
 open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 def lam (s : ℝ) : ℝ := s * Real.smoothTransition (2 * s - 1)
 
@@ -42,19 +42,19 @@ def cuspW (i : Fin T.count) : Set H.Carrier :=
 
 def cuspChartOfTruncation (i : Fin T.count) :
     PartialDiffeomorph halfCollarModel (𝓡 3) CuspHalfSpace H.Carrier ∞ :=
-  Classical.choose (exists_interior_partialDiffeomorph (T.cuspEmbedding i))
+  Classical.choose (DifferentialGeometry.RicciFlow.LongTime.exists_interior_partialDiffeomorph (T.cuspEmbedding i))
 
 theorem cuspChart_source (i : Fin T.count) :
     (cuspChartOfTruncation T i).source = {q : CuspHalfSpace | 0 < q.2.val 0} :=
-  (Classical.choose_spec (exists_interior_partialDiffeomorph (T.cuspEmbedding i))).1
+  (Classical.choose_spec (DifferentialGeometry.RicciFlow.LongTime.exists_interior_partialDiffeomorph (T.cuspEmbedding i))).1
 
 theorem cuspChart_target (i : Fin T.count) :
     (cuspChartOfTruncation T i).target = cuspW T i :=
-  (Classical.choose_spec (exists_interior_partialDiffeomorph (T.cuspEmbedding i))).2.1
+  (Classical.choose_spec (DifferentialGeometry.RicciFlow.LongTime.exists_interior_partialDiffeomorph (T.cuspEmbedding i))).2.1
 
 theorem cuspChart_apply (i : Fin T.count) (q : CuspHalfSpace) :
     (cuspChartOfTruncation T i) q = T.cuspMap i q := by
-  have := (Classical.choose_spec (exists_interior_partialDiffeomorph (T.cuspEmbedding i))).2.2
+  have := (Classical.choose_spec (DifferentialGeometry.RicciFlow.LongTime.exists_interior_partialDiffeomorph (T.cuspEmbedding i))).2.2
   exact congrFun this q
 
 theorem isOpen_cuspW (i : Fin T.count) : IsOpen (cuspW T i) := by
@@ -156,4 +156,4 @@ theorem contMDiff_deepHeight (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) (
     contMDiffAt_finsetSum fun i _ => contMDiff_cuspBump T hclosed i p
   exact hs.sub contMDiffAt_const
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

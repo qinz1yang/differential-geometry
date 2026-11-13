@@ -39,7 +39,9 @@ noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+
+open DifferentialGeometry.RicciFlow.StandardCap
 abbrev CompactDoubleCharts.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDoubleCharts.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDoubleCharts.S3 := Metric.sphere (0 : CompactDoubleCharts.E4) 1
@@ -125,4 +127,4 @@ theorem compactDoubleCapPartialDiffeomorph_pullback (north : CompactDoubleCharts
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapPartialDiffeomorph north R) x v)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapPartialDiffeomorph north R) x w) = metric.inner x v w :=
   compactDoubleMetric_cap_pullback north R hR x hx v w
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

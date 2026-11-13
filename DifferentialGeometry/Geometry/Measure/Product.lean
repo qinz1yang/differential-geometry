@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Measure
 
 open MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -513,6 +513,6 @@ theorem _root_.DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_pro
 
 end Volume
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Measure
 
 end

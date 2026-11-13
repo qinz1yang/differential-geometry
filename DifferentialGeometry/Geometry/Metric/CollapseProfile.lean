@@ -9,7 +9,9 @@ set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory
 open scoped ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+
+open DifferentialGeometry.RicciFlow.StandardCap
 
 def joinHeight (A : ℝ) : ℝ := -2 * A
 
@@ -339,4 +341,4 @@ theorem collapseTip_mem_buffer {A δ : ℝ} (hA : 0 < A) (hδ : 0 < δ)
   rw [inv_inv] at hi
   exact ⟨(neg_le_neg hi).trans_lt (collapseTip_lower_bound hA), collapseTip_lt A⟩
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

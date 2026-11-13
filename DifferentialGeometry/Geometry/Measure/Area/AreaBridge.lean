@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
 noncomputable section
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -76,7 +76,7 @@ theorem eventuallyEq_const_of_subsingleton_model (I : ModelWithCorners ℝ E H)
     (Q : Type*) [TopologicalSpace Q] [ChartedSpace H Q] [Subsingleton E]
     {X : Type*} [TopologicalSpace X] {u : X → Q} {x : X} (hu : ContinuousAt u x) :
     u =ᶠ[𝓝 x] (fun _ => u x) := by
-  let _ : Subsingleton H := subsingleton_of_subsingleton_model I ‹Subsingleton E›
+  let _ : Subsingleton H := DifferentialGeometry.RicciFlow.Extinction.Width.subsingleton_of_subsingleton_model I ‹Subsingleton E›
   filter_upwards [hu ((chartAt H (u x)).open_source.mem_nhds (mem_chart_source H (u x)))]
     with y hy
   exact (chartAt H (u x)).injOn hy (mem_chart_source H (u x)) (Subsingleton.elim _ _)
@@ -98,4 +98,4 @@ theorem parametricJacobian_eq_zero_of_eventuallyEq_const (I : ModelWithCorners �
   rw [ite_eq_left hd.mdifferentiableWithinAt, hderiv]
   simp [Matrix.det_fin_two]
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Measure

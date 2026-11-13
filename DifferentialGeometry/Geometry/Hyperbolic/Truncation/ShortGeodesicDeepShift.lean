@@ -46,7 +46,7 @@ open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold Di
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 theorem coordImmersion :
     IsImmersion (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ (fun u : EuclideanHalfSpace 1 => u.val 0) := by
@@ -225,4 +225,4 @@ theorem mfderiv_shift {b : ℝ} (hb : 0 ≤ b) (p : CuspHalfSpace) :
   rw [mfderiv_id, mfderiv_halfShift hb] at this
   exact this
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

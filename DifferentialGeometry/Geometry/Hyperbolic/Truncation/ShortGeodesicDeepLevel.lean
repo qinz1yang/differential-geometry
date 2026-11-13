@@ -9,7 +9,7 @@ noncomputable section
 open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
@@ -131,4 +131,4 @@ theorem deepHeight_regular (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) {b 
   rw [hmeq, hcomp, hz', ContinuousLinearMap.zero_comp]
   rfl
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

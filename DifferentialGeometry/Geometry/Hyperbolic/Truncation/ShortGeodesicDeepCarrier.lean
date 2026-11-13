@@ -10,7 +10,7 @@ open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold Di
   DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
   (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) {b : ℝ} (hb : 2 ≤ b)
@@ -32,4 +32,4 @@ def deepCarrier : CompactCarrier.{u} :=
     Carrier := deepSet T b
     orientation := (deepAtlas T hclosed hb).orientation H.orientation }
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

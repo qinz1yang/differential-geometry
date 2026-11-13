@@ -138,7 +138,7 @@ theorem exists_ckCloseness_trans (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M]
@@ -174,4 +174,4 @@ theorem three_metric_closeness (m : ℕ) (ε : ℝ) (hε : 0 < ε) :
       ∀ x : M, ∀ j ≤ m, metricDerivNorm j k h h x < ε := by
   exact exists_ckCloseness_trans (I := 𝓡 3) (M := M) m hε
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric

@@ -18,7 +18,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Geometry.Hyperbolic
@@ -129,4 +129,4 @@ theorem continuousOn_bcFun : ContinuousOn (bcFun T q) bcSource := by
     have : {x : Torus × ℝ | 0 < x.2} ∈ 𝓝 p := (isOpen_lt continuous_const continuous_snd).mem_nhds h
     filter_upwards [this] with x hx using (bcFun_of_pos T q hx).symm
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

@@ -12,7 +12,7 @@ open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold Di
   DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 open DifferentialGeometry.Topology.Manifold in
 def reflect (b : ℝ) (q : Torus × EuclideanHalfSpace 1) : CuspHalfSpace :=
@@ -255,4 +255,4 @@ def deepBoundary : BoundaryTori (deepCarrier T hclosed hb) T.count where
 
 end Collar
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic
