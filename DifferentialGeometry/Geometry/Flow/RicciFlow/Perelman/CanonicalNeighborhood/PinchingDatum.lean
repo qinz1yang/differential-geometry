@@ -42,33 +42,6 @@ theorem admissiblePinchingFunction_const {c : Real} (hc : 0 < c) :
     nlinarith
   quotientTendsto := tendsto_const_nhds.div_atTop tendsto_id
 
-theorem AdmissiblePinchingFunction.add_const {Phi : Real → Real} {c : Real}
-    (hPhi : AdmissiblePinchingFunction Phi) (hc : 0 ≤ c) :
-    AdmissiblePinchingFunction (fun s => Phi s + c) where
-  contDiff := ContDiff.add hPhi.contDiff contDiff_const
-  pos := fun s => by linarith [hPhi.pos s]
-  mono := fun a b hab => by
-    have := hPhi.mono hab
-    dsimp only
-    linarith
-  quotientAntitoneOn := by
-    intro a ha b hb hab
-    have ha' : (0 : Real) < a := ha
-    have hb' : (0 : Real) < b := hb
-    have h1 := hPhi.quotientAntitoneOn ha hb hab
-    dsimp only at h1 ⊢
-    have h2 : c / b ≤ c / a := by
-      rw [div_le_div_iff₀ hb' ha']
-      nlinarith
-    rw [add_div, add_div]
-    linarith
-  quotientTendsto := by
-    have heq : (fun s : Real => (Phi s + c) / s) = fun s : Real => Phi s / s + c / s := by
-      funext s
-      rw [add_div]
-    rw [heq]
-    simpa using hPhi.quotientTendsto.add (tendsto_const_nhds.div_atTop tendsto_id)
-
 theorem eventually_neg_le_div_of_admissiblePinchingFunction {Phi : Real → Real}
     (hPhi : AdmissiblePinchingFunction Phi) {lam scal Q : Nat → Real} {C : Real}
     (hQpos : ∀ᶠ i in atTop, 0 < Q i) (hQ : Tendsto Q atTop atTop)
@@ -428,7 +401,7 @@ theorem exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
       simpa only [mul_zero, mul_div_assoc] using hlim)
   let C := 2 * K * Real.exp 3
   have hC : 0 ≤ C := by dsimp [C]; positivity
-  refine ⟨fun R => Phi₀ R + C, DifferentialGeometry.Analysis.AdmissiblePinchingFunction.add_const hPhi₀ hC, ?_⟩
+  refine ⟨fun R => Phi₀ R + C, hPhi₀.add_const hC, ?_⟩
   intro a ha R ν h
   have hb := half_neg_le_hamiltonIveyPinchingBound_of_fixedHamiltonIveyRegion ha₀ ha h
   change -ν / 2 ≤ hamiltonIveyPinchingBound K R at hb
@@ -486,7 +459,7 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_curvatureOpera
     (fun s _ => hamiltonIveyPinchingBound_nonneg (le_of_lt hK) s)
     (hamiltonIveyPinchingBound_quotient_tendsto (le_of_lt hK))
   have hKexp : (0 : Real) < K * Real.exp 3 := mul_pos hK (Real.exp_pos 3)
-  refine ⟨fun s => Phi0 s + K * Real.exp 3, DifferentialGeometry.Analysis.AdmissiblePinchingFunction.add_const hPhi0 (le_of_lt hKexp), ?_⟩
+  refine ⟨fun s => Phi0 s + K * Real.exp 3, hPhi0.add_const (le_of_lt hKexp), ?_⟩
   intro t ht x
   obtain ⟨basis, horth, _⟩ := hprop t ht x
   have hbound := neg_leastCurvatureOperatorEigenvalueAt_le_hamiltonIveyPinchingBound
@@ -555,7 +528,7 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
     (fun s _ => hamiltonIveyPinchingBound_nonneg hK.le s)
     (hamiltonIveyPinchingBound_quotient_tendsto hK.le)
   have hKexp : (0 : ℝ) < K * Real.exp 3 := mul_pos hK (Real.exp_pos 3)
-  refine ⟨fun s => Phi0 s + K * Real.exp 3, DifferentialGeometry.Analysis.AdmissiblePinchingFunction.add_const hPhi0 hKexp.le, ?_⟩
+  refine ⟨fun s => Phi0 s + K * Real.exp 3, hPhi0.add_const hKexp.le, ?_⟩
   apply (phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
     S (Ico a b) (fun s => Phi0 s + K * Real.exp 3) hdim).mpr
   intro t ht x

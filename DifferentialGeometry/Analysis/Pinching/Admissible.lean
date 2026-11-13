@@ -26,6 +26,33 @@ structure AdmissiblePinchingFunction (Phi : Real → Real) : Prop where
   quotientAntitoneOn : AntitoneOn (fun s : Real => Phi s / s) (Set.Ioi 0)
   quotientTendsto : Tendsto (fun s : Real => Phi s / s) atTop (nhds 0)
 
+theorem AdmissiblePinchingFunction.add_const {Phi : Real → Real} {c : Real}
+    (hPhi : AdmissiblePinchingFunction Phi) (hc : 0 ≤ c) :
+    AdmissiblePinchingFunction (fun s => Phi s + c) where
+  contDiff := ContDiff.add hPhi.contDiff contDiff_const
+  pos := fun s => by linarith [hPhi.pos s]
+  mono := fun a b hab => by
+    have := hPhi.mono hab
+    dsimp only
+    linarith
+  quotientAntitoneOn := by
+    intro a ha b hb hab
+    have ha' : (0 : Real) < a := ha
+    have hb' : (0 : Real) < b := hb
+    have h1 := hPhi.quotientAntitoneOn ha hb hab
+    dsimp only at h1 ⊢
+    have h2 : c / b ≤ c / a := by
+      rw [div_le_div_iff₀ hb' ha']
+      nlinarith
+    rw [add_div, add_div]
+    linarith
+  quotientTendsto := by
+    have heq : (fun s : Real => (Phi s + c) / s) = fun s : Real => Phi s / s + c / s := by
+      funext s
+      rw [add_div]
+    rw [heq]
+    simpa using hPhi.quotientTendsto.add (tendsto_const_nhds.div_atTop tendsto_id)
+
 def rescalePinchingFunction (Q : Real) (Phi : Real → Real) : Real → Real :=
   fun u => Q⁻¹ * Phi (Q * u)
 
