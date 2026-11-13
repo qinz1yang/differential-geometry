@@ -62,7 +62,8 @@ variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
   {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
 
 theorem embedding_isOpenEmbedding : Topology.IsOpenEmbedding W.embedding := by
-  apply smoothEmbedding_isOpenEmbedding_of_finrank_eq _ W.smooth_embedding
+  apply DifferentialGeometry.Geometry.smoothEmbedding_isOpenEmbedding_of_finrank_eq _
+    W.smooth_embedding
   simpa [Module.finrank_prod] using W.dimension_three.symm
 
 theorem compact_end_sides_of_homeomorph (e : N ≃ₜ E) :

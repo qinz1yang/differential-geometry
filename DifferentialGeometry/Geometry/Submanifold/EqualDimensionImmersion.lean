@@ -102,17 +102,13 @@ theorem isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq
       rw [hcsource]
       exact h.source_subset_preimage_source hy')).symm
 
-end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
 theorem smoothEmbedding_isOpenEmbedding_of_finrank_eq
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless]
     (hdim : Module.finrank ℝ E = Module.finrank ℝ F)
     {f : M → N} (hf : IsSmoothEmbedding I J ∞ f) :
     Topology.IsOpenEmbedding f := by
   have hlocal : IsLocalDiffeomorph I J ∞ f := fun x =>
-    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq hdim (hf.isImmersion.isImmersionAt x)
+    isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq hdim (hf.isImmersion.isImmersionAt x)
   exact hlocal.isLocalHomeomorph.isOpenEmbedding_of_injective hf.isEmbedding.injective
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry
