@@ -56,10 +56,13 @@ private lemma metricCovDeriv_symm_right
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X Y Z : Π b : M, TangentSpace I b) (x : M) :
     metricCovDeriv (I := I) g cov X Y Z x = metricCovDeriv (I := I) g cov X Z Y x := by
+  have hfun : (fun b : M => g.inner b (Z b) (Y b)) = (fun b : M => g.inner b (Y b) (Z b)) := by
+    funext b; rw [g.symm b (Z b) (Y b)]
+  have hD := congrArg
+    (fun f : M → ℝ => NormedSpace.fromTangentSpace (f x) (mfderiv I 𝓘(ℝ) f x (X x))) hfun
+  beta_reduce at hD
   unfold metricCovDeriv
-  rw [show (fun b : M => g.inner b (Z b) (Y b)) = (fun b : M => g.inner b (Y b) (Z b)) from by
-    funext b; rw [g.symm b (Z b) (Y b)]]
-  rw [g.symm x (cov.toFun Y x (X x)) (Z x), g.symm x (Y x) (cov.toFun Z x (X x))]
+  rw [hD, g.symm x (cov.toFun Y x (X x)) (Z x), g.symm x (Y x) (cov.toFun Z x (X x))]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
