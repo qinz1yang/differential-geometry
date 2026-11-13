@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -133,4 +133,4 @@ end MetricScalar
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature

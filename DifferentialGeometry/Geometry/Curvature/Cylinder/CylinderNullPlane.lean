@@ -13,7 +13,8 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Module
 open DifferentialGeometry.Geometry
@@ -87,6 +88,6 @@ theorem cylinderCover_exists_null_plane
     have hlift := UniversalCover.metricRm_lifted g (Psi p) a b b a
     exact hlift.symm.trans (hpull.symm.trans hzero)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

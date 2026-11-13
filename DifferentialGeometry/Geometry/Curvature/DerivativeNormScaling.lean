@@ -14,7 +14,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Curvature
 
 theorem capScale_le_of_scalar {q ρ C₀ R : ℝ} (hlow : q / 4 ≤ R)
     (hZ0 : R ≤ C₀ / ρ ^ 2) : q ≤ 4 * C₀ / ρ ^ 2 := by
@@ -64,4 +64,4 @@ theorem hptRight_of_capJets {M : Type*} [TopologicalSpace M]
   curvatureDerivativeNorm_le_of_capJets g y k q ρ C₀ (Bj k) hq hρ hC₀ (hB k) (hjets k)
     (capScale_le_of_scalar hlow hZ0)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Curvature

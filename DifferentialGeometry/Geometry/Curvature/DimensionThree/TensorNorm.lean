@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 
@@ -24,4 +24,4 @@ def curvatureNormSq {M : Type u} [TopologicalSpace M]
     (A : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M) x) : ℝ :=
   DifferentialGeometry.Tensor0SBundle.normSq0S (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := M) g x 4 A
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Curvature.DimensionThree

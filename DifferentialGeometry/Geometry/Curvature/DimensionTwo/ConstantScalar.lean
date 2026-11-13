@@ -15,7 +15,7 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -203,6 +203,6 @@ theorem complete_surface_constant_scalar_round_cover
       · exact (hanti ⟨gamma, hneg⟩).elim
   exact ⟨cover, hlocal, hquotient.isCoveringMap, hquotient.surjective, hmetricG, hfib⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

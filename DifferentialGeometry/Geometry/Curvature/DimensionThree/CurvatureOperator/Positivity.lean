@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Bundle Module
 open DifferentialGeometry.Geometry
@@ -118,11 +118,11 @@ theorem curvatureOperatorPositiveAt_of_leastCurvatureOperatorEigenvalueAt_pos
   have hquad := hbound n c v w
   exact lt_of_lt_of_le (mul_pos hleast hnorm) (by linarith [hquad])
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Manifold ContDiff
 
 theorem curvatureOperatorPositiveAt_or_exists_nullPlane

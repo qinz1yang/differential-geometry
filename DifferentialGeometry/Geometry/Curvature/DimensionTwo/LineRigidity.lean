@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciA
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -143,6 +143,6 @@ theorem not_intrinsic_line_of_surface_scalar_pos
 
 end IntrinsicLine
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

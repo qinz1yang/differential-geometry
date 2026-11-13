@@ -43,7 +43,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -82,6 +82,6 @@ theorem surfaceArea_scaleMetric
   rw [surfaceVolume_scaleMetric g hdim c hc, measureReal_ennreal_smul_apply,
     ENNReal.toReal_ofReal hc.le]
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

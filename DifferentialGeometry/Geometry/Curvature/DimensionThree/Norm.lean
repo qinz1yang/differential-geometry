@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 variable {M : Type*}
 
@@ -19,4 +19,4 @@ def traceFreeRicciNormSqOf
     (scalar ricciNormSq : Real -> M -> Real) (t : Real) (x : M) : Real :=
   traceFreeRicciNormSqAtOf (scalar t x) (ricciNormSq t x)
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature.DimensionThree

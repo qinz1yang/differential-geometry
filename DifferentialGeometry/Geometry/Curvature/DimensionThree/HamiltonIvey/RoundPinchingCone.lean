@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Matrix.PositiveSemidefinite
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Filter Set DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
@@ -325,4 +325,4 @@ theorem matrix_eq_scalar_of_roundTracePinchingCone_tendsto
             _ ≤ hi.1.eigenvalues j := hle
         simpa only [div_eq_mul_inv, mul_comm, Fintype.card_fin, Nat.cast_ofNat] using hbound)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature.DimensionThree

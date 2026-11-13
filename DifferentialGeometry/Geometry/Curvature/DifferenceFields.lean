@@ -17,7 +17,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -97,6 +97,6 @@ theorem rmDiffSq_def (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
 
 end Norms
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature
 
 end

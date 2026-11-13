@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
@@ -36,6 +36,6 @@ def surfaceEntropy (g : SmoothRiemannianMetric I M) : ℝ :=
     Real.log (metricScalarAt (I := I) g x * surfaceArea g)
       ∂(riemannianVolumeMeasure (I := I) (M := M) g)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

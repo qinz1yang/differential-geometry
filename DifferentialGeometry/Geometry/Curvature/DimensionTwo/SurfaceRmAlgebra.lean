@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciA
 
 @[expose] public section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -129,4 +129,4 @@ theorem sqrt_metricRm_normSq_eq_abs_scalar_of_finrank_two
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature

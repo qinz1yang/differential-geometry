@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.Sheaf.Basic
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Topology
@@ -47,6 +47,6 @@ attribute [instance] TerminalSurfaceProduct.topology TerminalSurfaceProduct.char
   TerminalSurfaceProduct.smooth TerminalSurfaceProduct.t2
   TerminalSurfaceProduct.sigmaCompact TerminalSurfaceProduct.connected
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 end

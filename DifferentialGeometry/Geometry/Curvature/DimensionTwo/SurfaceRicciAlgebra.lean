@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 
 @[expose] public section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -131,4 +131,4 @@ theorem two_mul_metricRicci_normSq_eq_scalar_sq_of_finrank_two
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature

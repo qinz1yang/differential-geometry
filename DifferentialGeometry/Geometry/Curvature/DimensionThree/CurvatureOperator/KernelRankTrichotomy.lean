@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Filter
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -95,6 +95,6 @@ theorem ker_eq_and_reaction_ker_of_eventually_const_ker
   exact ⟨hkernel, hnullb,
     curvatureOperator_rank_trichotomy_of_null_reaction (A b) hself hnullb⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 end
