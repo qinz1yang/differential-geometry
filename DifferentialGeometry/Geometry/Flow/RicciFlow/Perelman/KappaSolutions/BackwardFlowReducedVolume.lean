@@ -139,7 +139,7 @@ theorem lintegral_perelmanDensity_eq_asymptoticReducedVolume_of_backward_flow_li
   change (∫⁻ x in (riemannianBallOf (I := I) (M := F.M) (X.obj (phi i)).metric (q (phi i))
       (Real.sqrt theta * N))ᶜ, fs (phi i) x ∂μ (phi i)) ≤ ε
   dsimp only [μ, fs]
-  rw [hmetric, DifferentialGeometry.Geometry.Comparison.Volume.riemannianBallOf_scaleMetric]
+  rw [hmetric, DifferentialGeometry.riemannianBallOf_scaleMetric]
   have hscale := setLIntegral_perelmanDensity_scaleMetric (gs (phi i)) htheta zero_lt_one
     (fun y => redLength F.S 0 p y (sigma (phi i)))
     (riemannianBallOf (gs (phi i)) (q (phi i)) (N : ℝ))ᶜ
