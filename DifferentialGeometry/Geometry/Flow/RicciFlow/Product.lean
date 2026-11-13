@@ -160,7 +160,7 @@ theorem isSolutionOn_fst_of_prod
       (D.regular_isOpen.mem_nhds (hreg hp.1))).contMDiffWithinAt
   have hgram := chartGramMatrix_joint_contMDiffOn_of_pullback
     S.family.metric (Ioo α β) hmetric g Y hY hinner
-  have hjoint := metricCLMSection_jointContMDiffOn_of_chartGram_Ioo g α β hgram
+  have hjoint := DifferentialGeometry.Geometry.Metric.metricCLMSection_jointContMDiffOn_of_chartGram_Ioo g α β hgram
   apply isSolutionOn_of_joint_metric (RealTimeInterval.openInterval α β a ha)
     isOpen_Ioo.uniqueDiffOn g hjoint
   intro t ht x u v

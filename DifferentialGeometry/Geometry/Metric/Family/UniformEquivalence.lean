@@ -171,8 +171,9 @@ end DifferentialGeometry.Geometry.Curvature
 
 end
 
-
 namespace DifferentialGeometry.Geometry.Metric
+
+open scoped Manifold ContDiff
 
 theorem exists_uniform_metricEquiv_on_compact
     {X E : Type*} [TopologicalSpace X] [CompactSpace X]
@@ -321,4 +322,49 @@ theorem exists_uniform_metricEquiv_on_compact
     intro t ht
     exact absurd ht.1 (by linarith [not_le.mp hab, ht.2])
 
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+variable [IsManifold I ∞ M]
+
+theorem exists_metric_equivalence_bound_of_chartGram_continuousOn
+    [CompactSpace M] [T2Space M]
+    (g : ℝ → SmoothRiemannianMetric I M) {a b c : ℝ}
+    (_ : a < b) (hcb : c < b)
+    (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
+      ContinuousOn
+        (fun p : ℝ × M =>
+          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
+    ∃ Λ : ℝ, 1 ≤ Λ ∧
+      ∀ t ∈ Set.Icc a c, ∀ x : M, ∀ v : TangentSpace I x,
+        Λ⁻¹ * (g a).inner x v v ≤ (g t).inner x v v ∧
+          (g t).inner x v v ≤ Λ * (g a).inner x v v := by
+  have hG : DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
+      (Set.Ico a b)
+      (fun t x => DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I) (g t) x) := by
+    apply DifferentialGeometry.Geometry.Curvature.metricTensorCont_of_chartGram (K := Set.Ico a b) g
+    intro x₀ i j
+    have hincl : Continuous
+        (fun q : {t : ℝ // t ∈ Set.Ico a b} × M => ((q.1 : ℝ), q.2)) :=
+      (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+    have hcomp : ContinuousOn
+        ((fun p : ℝ × M =>
+            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j) ∘
+          (fun q : {t : ℝ // t ∈ Set.Ico a b} × M => ((q.1 : ℝ), q.2)))
+        {q : {t : ℝ // t ∈ Set.Ico a b} × M |
+          q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet} :=
+      (hcont x₀ i j).comp hincl.continuousOn (fun q hq => ⟨q.1.2, hq⟩)
+    exact hcomp.congr fun _ _ => rfl
+  have hK : Set.Icc a c ⊆ Set.Ico a b := by
+    intro t ht
+    exact ⟨ht.1, lt_of_le_of_lt ht.2 hcb⟩
+  have hGt : DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
+      (Set.Icc a c)
+      (fun t x => DifferentialGeometry.Tensor0SBundle.metricTensorField (I := I) (g t) x) :=
+    DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M) hG hK
+  exact DifferentialGeometry.Geometry.Curvature.exists_metric_equivalence_bound_on_compact_time
+    (I := I) (M := M) g isCompact_Icc hGt (g a)
 end DifferentialGeometry.Geometry.Metric

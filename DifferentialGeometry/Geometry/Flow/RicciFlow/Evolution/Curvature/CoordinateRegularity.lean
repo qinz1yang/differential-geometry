@@ -138,7 +138,7 @@ theorem chartRmSmoothAt
     Set.Ioo a b ×ˢ interior (extChartAt I x0).target
   have hG : ContDiffOn Real ∞ (Function.uncurry G) U := by
     refine contDiffOn_pi.mpr fun r => contDiffOn_pi.mpr fun s => ?_
-    exact (chartGramOnE_jointContDiffOn (I := I) g a b x0 hsmooth r s).congr
+    exact (DifferentialGeometry.Geometry.Metric.chartGramOnE_jointContDiffOn (I := I) g a b x0 hsmooth r s).congr
       fun _ _ => rfl
   have hD1 : ContDiffOn Real ∞
       (Function.uncurry (fun s z => fderiv Real (G s) z)) U :=
@@ -243,7 +243,7 @@ theorem coordRmSmoothInf
     refine ContDiffAt.sum fun l _ => (chartRmSmoothAt
       (I := I) S.base.metric alpha omega x0 hsmooth t.2 hy
       (idx 2) (idx 0) (idx 1) l).mul ?_
-    exact (chartGramOnE_jointContDiffOn
+    exact (DifferentialGeometry.Geometry.Metric.chartGramOnE_jointContDiffOn
       (I := I) S.base.metric alpha omega x0 hsmooth (idx 3) l).contDiffAt
         ((isOpen_Ioo.prod isOpen_interior).mem_nhds ⟨t.2, hy⟩)
   have hxsrc : x ∈ (extChartAt I x0).source :=

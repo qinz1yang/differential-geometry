@@ -120,7 +120,7 @@ theorem isSolution
     have htOpen : t ∈ Set.Ioo a b := by
       simpa only [hD, RealTimeInterval.openInterval] using ht
     simpa only [hD, RealTimeInterval.openInterval] using
-      (DifferentialGeometry.RicciFlow.scalarTime_interior_of_chartGram
+      (DifferentialGeometry.Geometry.Curvature.scalarTime_interior_of_chartGram
         (I := I) co.gInf a b hgram t htOpen x)
   have hricciCont : tensor0SFamilyContinuousOnSet (I := I) (M := P.M) 2 X.D.carrier
       (fun t x => metricRicciAt (I := I) (co.gInf t) x) := by

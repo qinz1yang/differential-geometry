@@ -118,7 +118,7 @@ theorem CurvatureExpression.eval_contDiffOn {s : ℕ} (A : CurvatureExpression s
   have hB (t : ℝ) (_ : t ∈ J) : MetricInverseInBasis (S.base.metric t) x basis (B t) :=
     gInvBasisAt (S.base.metric t) x (coordinateFrameAt_mem (I := I) x)
   have hBs (i j : CoordinateIdx (𝕜 := ℝ) E) : ContDiffOn ℝ ∞ (fun t => B t i j) J := by
-    have hh := inverseComponents_contMDiffOn S.base.metric J hgram x i j
+    have hh := DifferentialGeometry.Geometry.Metric.inverseComponents_contMDiffOn S.base.metric J hgram x i j
     have hs := hh.comp (contMDiffOn_id.prodMk (contMDiffOn_const (c := x)))
       (fun r hr => ⟨hr, self_mem_chartLeviCivitaGoodSet (I := I) x⟩)
     exact hs.contDiffOn
@@ -143,7 +143,7 @@ theorem CurvatureExpression.time_jet_contDiffOn {s : ℕ} (A : CurvatureExpressi
   have hB (t : ℝ) (_ : t ∈ J) : MetricInverseInBasis (S.base.metric t) x basis (B t) :=
     gInvBasisAt (S.base.metric t) x (coordinateFrameAt_mem (I := I) x)
   have hBs (i j : CoordinateIdx (𝕜 := ℝ) E) : ContDiffOn ℝ ∞ (fun t => B t i j) J := by
-    have hh := inverseComponents_contMDiffOn S.base.metric J hgram x i j
+    have hh := DifferentialGeometry.Geometry.Metric.inverseComponents_contMDiffOn S.base.metric J hgram x i j
     have hs := hh.comp (contMDiffOn_id.prodMk (contMDiffOn_const (c := x)))
       (fun r hr => ⟨hr, self_mem_chartLeviCivitaGoodSet (I := I) x⟩)
     exact hs.contDiffOn

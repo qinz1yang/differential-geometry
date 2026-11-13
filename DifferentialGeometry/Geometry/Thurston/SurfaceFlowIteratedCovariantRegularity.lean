@@ -53,7 +53,7 @@ theorem iterCov_family_components_contMDiffOn
     (fun t x => christoffelSymbolInFrame (leviCivitaConnection (g t))
       (coordinateFrameAt (I := I) x₀) (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x)
     (fun t => frameComp0S (A t) (coordinateFrameAt (I := I) x₀))
-    (fun i j l => connectionComponents_contMDiffOn g J hgram hJ x₀ i j l)
+    (fun i j l => DifferentialGeometry.Geometry.Metric.connectionComponents_contMDiffOn g J hgram hJ x₀ i j l)
     hbase k n
   apply hc.congr
   intro p hp
@@ -90,7 +90,7 @@ theorem family_normSq_contMDiffOn
     intro q hq
     refine ContMDiffWithinAt.sum fun ns _ => ContMDiffWithinAt.sum fun ms _ => ?_
     exact ((ContMDiffWithinAt.prod fun i _ =>
-      inverseComponents_contMDiffOn g J hgram p.2 (ns i) (ms i) q hq).mul
+      DifferentialGeometry.Geometry.Metric.inverseComponents_contMDiffOn g J hgram p.2 (ns i) (ms i) q hq).mul
         (hB p.2 ns q hq)).mul (hB p.2 ms q hq)
   have hn : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => normSq0S (g q.1) q.2 s (B q.1 q.2)) (J ×ˢ u) := by

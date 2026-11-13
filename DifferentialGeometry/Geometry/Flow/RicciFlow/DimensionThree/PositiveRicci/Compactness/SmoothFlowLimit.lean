@@ -964,7 +964,7 @@ theorem hamilton_limit_is_solution
     intro t ht x
     have htJ : t ∈ J := hcarrier ▸ ht
     have htime :=
-      DifferentialGeometry.RicciFlow.scalarTime_of_joint
+      DifferentialGeometry.Geometry.Curvature.scalarTime_of_joint
         (I := I) co.gInf J hJ hjoint t htJ x
     simpa only [hcarrier] using htime
   have hricciCont := DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint

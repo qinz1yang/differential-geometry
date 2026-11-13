@@ -63,9 +63,9 @@ theorem tracelessHess_frameComp_contMDiffOn
       simp only [frameComp0S_apply, Tensor0SField.fromScalarField_apply]) 2 n
   have hL := laplacian_family_contMDiffOn hS.smoothMetric isOpen_Ioo subset_rfl
     (u := fun s y => f s y) hf
-  have hG := coordinate_model_contMDiffOn (I := I) (Ioo 0 T) x₀
+  have hG := DifferentialGeometry.Geometry.Metric.coordinate_model_contMDiffOn (I := I) (Ioo 0 T) x₀
     (fun q : ℝ × E => metricFlatModelInChartComponent (S.family.metric q.1) x₀ (n 0) (n 1) q.2)
-    (((metricFlatModel_contDiffOn (fun t => S.family.metric t) (Ioo 0 T) hgram x₀).clm_apply
+    (((DifferentialGeometry.Geometry.Metric.metricFlatModel_contDiffOn (fun t => S.family.metric t) (Ioo 0 T) hgram x₀).clm_apply
       contDiffOn_const).clm_apply contDiffOn_const)
   refine (hH.sub (((hL.mono hsub).div_const 2).mul hG)).congr fun p hp => ?_
   have hx : p.2 ∈ coordinateFrameSet (I := I) x₀ := chartLeviCivitaGoodSet_mem_baseSet hp.2

@@ -60,7 +60,7 @@ private theorem tensor_iterCov_components_contMDiffOn
     (fun t x => christoffelSymbolInFrame (leviCivitaConnection (g t))
       (coordinateFrameAt (I := I) x₀) (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x)
     (fun _ => frameComp0S A (coordinateFrameAt (I := I) x₀))
-    (fun i j l => _root_.DifferentialGeometry.RicciFlow.connectionComponents_contMDiffOn g J hgram hJ x₀ i j l)
+    (fun i j l => _root_.DifferentialGeometry.Geometry.Metric.connectionComponents_contMDiffOn g J hgram hJ x₀ i j l)
     hbase k n
   apply hc.congr
   intro p hp
@@ -95,7 +95,7 @@ private theorem tensor_iterCov_normSq_contMDiffOn
     intro q hq
     refine ContMDiffWithinAt.sum fun ns _ => ContMDiffWithinAt.sum fun ms _ => ?_
     exact ((ContMDiffWithinAt.prod fun i _ =>
-      _root_.DifferentialGeometry.RicciFlow.inverseComponents_contMDiffOn g J hgram p.2 (ns i) (ms i) q hq).mul
+      _root_.DifferentialGeometry.Geometry.Metric.inverseComponents_contMDiffOn g J hgram p.2 (ns i) (ms i) q hq).mul
         (tensor_iterCov_components_contMDiffOn g J hJ hgram A p.2 k ns q hq)).mul
         (tensor_iterCov_components_contMDiffOn g J hJ hgram A p.2 k ms q hq)
   have hn : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞

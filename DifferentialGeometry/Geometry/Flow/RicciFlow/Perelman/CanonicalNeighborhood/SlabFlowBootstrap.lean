@@ -75,7 +75,7 @@ private theorem slabMetricCLM_Ioo
         (E := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) q.2
         ((g q.1).inner q.2))
       (Set.Ioo a b ×ˢ Set.univ) := by
-  exact metricCLMSection_jointContMDiffOn_of_chartGram_Ioo (I := I) g a b hgram
+  exact DifferentialGeometry.Geometry.Metric.metricCLMSection_jointContMDiffOn_of_chartGram_Ioo (I := I) g a b hgram
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
 private theorem slabMetricFrame_Ioo

@@ -111,7 +111,7 @@ theorem metricCLMSection_smooth
           (trivializationAt E (TangentSpace I) x₀).baseSet) :=
     fun x₀ i j => (gramSmooth (I := I) (Φ := Φ) co hreg x₀ i j).mono
       (Set.prod_mono (fun s hs => lt_of_lt_of_le hs.2 hhalf.le) Set.Subset.rfl)
-  have hlocal := metricCLMSection_jointContMDiffOn_of_chartGram_Ioo (I := I) co.gInf
+  have hlocal := DifferentialGeometry.Geometry.Metric.metricCLMSection_jointContMDiffOn_of_chartGram_Ioo (I := I) co.gInf
     (-(n : ℝ)) (q.1 / 2) hgram
   have hnhds : Set.Ioo (-(n : ℝ)) (q.1 / 2) ×ˢ (Set.univ : Set P.M) ∈ 𝓝 q :=
     prod_mem_nhds (Ioo_mem_nhds hβ hmemI) Filter.univ_mem
@@ -250,7 +250,7 @@ theorem metricSmooth
             (trivializationAt E (TangentSpace I) x₀).baseSet) :=
       fun x₀ i j => (gramSmooth (I := I) (Φ := Φ) co hreg x₀ i j).mono
         (Set.prod_mono (fun s hs => lt_of_lt_of_le hs.2 hhalf.le) Set.Subset.rfl)
-    refine (metricFrameComp_jointContMDiffOn_of_chartGram (I := I) co.gInf
+    refine (DifferentialGeometry.Geometry.Metric.metricFrameComp_jointContMDiffOn_of_chartGram (I := I) co.gInf
       (-(n : ℝ)) (p.1 / 2) hgram frame hframe i j).mono ?_
     rintro ⟨t, x⟩ ⟨⟨htR, hxu⟩, htI, _⟩
     exact ⟨htI, hxu⟩

@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology BigOperators
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric
 section ChartGram
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -185,7 +185,6 @@ theorem inverseComponents_contMDiffOn (x₀ : M) (i j : CoordinateIdx (𝕜 := �
       g J hgram x₀).clm_apply
       (contDiffOn_const (c := LinearMap.toContinuousLinearMap ((Module.finBasis ℝ E).coord j))))
 
-
 section ChartGramJoint
 universe u_1 u_2 u_3
 variable {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -208,4 +207,4 @@ theorem chartGramOnE_jointContDiffOn
 
 end ChartGramJoint
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric

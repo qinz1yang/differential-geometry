@@ -53,7 +53,7 @@ theorem PartialStandardSolution.curvature_time_jet_regular (S : PartialStandardS
   have hB (t : ℝ) (_ : t ∈ S.domain) : MetricInverseInBasis (S.metric t) x basis (B t) :=
     gInvBasisAt (S.metric t) x (coordinateFrameAt_mem (I := 𝓡 3) x)
   have hBs (i j : CoordinateIdx (𝕜 := ℝ) StandardTimeJets.E3) : ContDiffOn ℝ ∞ (fun t => B t i j) S.domain := by
-    have hh := inverseComponents_contMDiffOn S.metric S.domain hg x i j
+    have hh := DifferentialGeometry.Geometry.Metric.inverseComponents_contMDiffOn S.metric S.domain hg x i j
     have hs := hh.comp (contMDiffOn_id.prodMk (contMDiffOn_const (c := x)))
       (fun r hr => ⟨hr, self_mem_chartLeviCivitaGoodSet (I := 𝓡 3) x⟩)
     exact hs.contDiffOn

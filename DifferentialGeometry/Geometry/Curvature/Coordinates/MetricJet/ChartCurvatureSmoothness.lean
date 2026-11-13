@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open scoped Manifold ContDiff Topology
@@ -28,7 +28,7 @@ private theorem gramPi_full (x₀ : M) :
     ContDiffOn ℝ ∞ (fun p : ℝ × E => chartGramPi (g p.1) x₀ p.2)
       (J ×ˢ interior (extChartAt I x₀).target) := by
   refine contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j => ?_
-  exact chartGramOnE_set g J x₀ hgram i j
+  exact DifferentialGeometry.Geometry.Metric.chartGramOnE_set g J x₀ hgram i j
 
 include hgram in
 theorem chartMetricJets_contDiffOn (x₀ : M) (a : ℕ) :
@@ -67,6 +67,8 @@ private theorem gramPi_static (t : ℝ) (x₀ : M) :
   exact (chartGramOnE_contDiffOn (g t) x₀ i j).mono interior_subset
 
 end DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.Geometry.Curvature
 
