@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
+public import DifferentialGeometry.Analysis.Integration.Measure.MeasureCast
 public import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
@@ -34,8 +35,8 @@ theorem riemannianVolumeMeasure_roundCylinder_interval (a b : ℝ) :
       ((show EuclideanSpace ℝ (Fin 2) from v), r)
       ((show EuclideanSpace ℝ (Fin 2) from w), t) = _
     exact Metric.cylinderMetric_inner _ (y, s) _ _
-  rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_product_real_of_inner_eq
-    h _ hp, RicciFlow.Perelman.KappaSolutions.measure_cast_apply
+  rw [DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_product_real_of_inner_eq
+    h _ hp, DifferentialGeometry.Analysis.Integration.Measure.measure_cast_apply
       (@BorelSpace.measurable_eq (S2 × ℝ) _ (@Prod.instMeasurableSpace S2 ℝ _ _) inferInstance)]
   rw [Measure.prod_prod, Real.volume_Icc]
   congr 1

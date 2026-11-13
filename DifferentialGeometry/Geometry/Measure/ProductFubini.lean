@@ -39,7 +39,7 @@ theorem lintegral_riemannianVolumeMeasure_prod_real
         (M := M × ℝ) (h.prod (euclideanMetric (E := ℝ)))) =
       (∫⁻ x, A x ∂riemannianVolumeMeasure (I := I) (M := M) h) *
         ∫⁻ t, B t ∂(volume : Measure ℝ) := by
-  rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_product_real_of_inner_eq
+  rw [DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_product_real_of_inner_eq
     (I := I) (M := M) h (h.prod (euclideanMetric (E := ℝ))) (fun y s v w a c => by
       refine (SmoothRiemannianMetric.prod_inner (I := I) (J := 𝓘(ℝ, ℝ)) h
         (euclideanMetric (E := ℝ)) (y, s) (v, a) (w, c)).trans ?_

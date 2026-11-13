@@ -193,7 +193,7 @@ theorem adjustmentMap_comp_starProjection_eq_fiber_and_projection {E : Type*} [N
     (∀ y, Qᗮ.starProjection (Ψ y) = Qᗮ.starProjection y) ∧
     (∀ y, Q₂.starProjection (Ψ y) = adjustmentMap Q P ψ' (Q₂.starProjection y)) := by
   intro Ψ
-  refine ⟨fun p q hpq => comp_eq_comp_of_eq Ψ hpq, fun x Df DΨ hf hΨ =>
+  refine ⟨fun p q hpq => congrArg Ψ hpq, fun x Df DΨ hf hΨ =>
     ker_le_ker_of_hasFDerivAt_comp hf hΨ, fun hinj p q hpq => hinj hpq,
     starProjection_orthogonal_adjustmentMap Q hPQ _, ?_⟩
   exact starProjection_adjustmentMap_of_le Q h32 hPQ ψ'

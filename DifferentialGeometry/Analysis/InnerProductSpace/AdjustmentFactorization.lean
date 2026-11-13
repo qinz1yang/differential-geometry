@@ -16,10 +16,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
-theorem comp_eq_comp_of_eq {M X Z : Type*} (Ψ : X → Z) {f : M → X} {p q : M} (h : f p = f q) :
-    (Ψ ∘ f) p = (Ψ ∘ f) q := by
-  simp only [Function.comp_apply, h]
-
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 theorem adjustmentMap_apply_eq (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]

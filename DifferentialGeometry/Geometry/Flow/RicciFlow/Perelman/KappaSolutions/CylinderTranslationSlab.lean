@@ -4,6 +4,7 @@ public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Algebra.Order.Floor.Ring
 public import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
 public import DifferentialGeometry.Topology.Covering.DeckAction
+public import DifferentialGeometry.Analysis.Integration.Measure.MeasureCast
 public import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
 public import Mathlib.Geometry.Manifold.Instances.Sphere
@@ -165,8 +166,8 @@ theorem cylinderDeck_translation_total_volume_le
         (M := SphereTwo × ℝ) gP U := hvolume.symm
     _ = ENNReal.ofReal (2 * |c|) *
         riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ := by
-      simp only [riemannianVolumeMeasure_product_real_of_inner_eq h gP hprodSeparate,
-        measure_cast_apply
+      simp only [DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_product_real_of_inner_eq h gP hprodSeparate,
+        DifferentialGeometry.Analysis.Integration.Measure.measure_cast_apply
           (@BorelSpace.measurable_eq (SphereTwo × ℝ) _
             (@Prod.instMeasurableSpace SphereTwo ℝ _ _) inferInstance)]
       change ((riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h).prod

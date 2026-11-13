@@ -2422,6 +2422,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzSetTran
 public import DifferentialGeometry.Analysis.Integration.Measure.LocalRestriction
 public import DifferentialGeometry.Analysis.Integration.Measure.LocallyInjective
 public import DifferentialGeometry.Analysis.Integration.Measure.LowerSemicontinuity
+public import DifferentialGeometry.Analysis.Integration.Measure.MeasureCast
 public import DifferentialGeometry.Analysis.Integration.Measure.MetricConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.MetricTargetConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.MetricTargetRepresentative

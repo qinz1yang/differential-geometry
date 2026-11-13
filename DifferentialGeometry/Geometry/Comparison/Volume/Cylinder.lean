@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoti
 public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.PullbackBallVolume
+public import DifferentialGeometry.Analysis.Integration.Measure.MeasureCast
 public import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 
@@ -65,9 +66,9 @@ private theorem cylinderAvr_product_ball_volume_le
           (univ ×ˢ Ioo (p.2 - r) (p.2 + r)) := measure_mono hball
     _ = riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ *
         (volume : Measure ℝ) (Ioo (p.2 - r) (p.2 + r)) := by
-      rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_product_real_of_inner_eq
+      rw [DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_product_real_of_inner_eq
           h gP hproduct,
-        DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.measure_cast_apply
+        DifferentialGeometry.Analysis.Integration.Measure.measure_cast_apply
           (@BorelSpace.measurable_eq (SphereTwo × ℝ) _
             (@Prod.instMeasurableSpace SphereTwo ℝ _ _) inferInstance),
         Measure.prod_prod]

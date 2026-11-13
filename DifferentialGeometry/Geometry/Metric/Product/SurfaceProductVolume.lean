@@ -25,6 +25,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import Mathlib.Order.Hom.PowersetCard
 public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Analysis.Integration.Measure.MeasureCast
 public import DifferentialGeometry.Geometry.Metric.Product.ProductBall
 public import DifferentialGeometry.Geometry.Measure.Product
 
@@ -33,21 +34,6 @@ public import DifferentialGeometry.Geometry.Measure.Product
 set_option autoImplicit false
 
 noncomputable section
-
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
-open MeasureTheory Set
-open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff ENNReal
-
-theorem measure_cast_apply {X : Type*}
-    {m₁ m₂ : MeasurableSpace X} (hm : m₁ = m₂)
-    (μ : @Measure X m₁) (A : Set X) :
-    (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) A = μ A := by
-  cases hm
-  rfl
-
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -89,8 +75,8 @@ theorem volume_prod_ball_le
     _ = riemannianVolumeMeasure (I := I) (M := M) h
           {z : M | riemannianEDistOf (I := I) h y z < ENNReal.ofReal r} *
         (volume : Measure ℝ) (Set.Ioo (-r) r) := by
-      rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_product_real_of_inner_eq h gP hproduct,
-        DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.measure_cast_apply (BorelSpace.measurable_eq (α := M × ℝ)),
+      rw [DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_product_real_of_inner_eq h gP hproduct,
+        DifferentialGeometry.Analysis.Integration.Measure.measure_cast_apply (BorelSpace.measurable_eq (α := M × ℝ)),
         Measure.prod_prod]
     _ = ENNReal.ofReal (2 * r) * riemannianVolumeMeasure (I := I) (M := M) h
           {z : M | riemannianEDistOf (I := I) h y z < ENNReal.ofReal r} := by
@@ -98,7 +84,7 @@ theorem volume_prod_ball_le
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open MeasureTheory Set
 open DifferentialGeometry.Integral.Measure
@@ -146,6 +132,6 @@ theorem surfaceProduct_half_noncollapse_of_volume_lower
           {z : M | riemannianEDistOf (I := I) h y z < ENNReal.ofReal r} :=
       hlower.trans (DifferentialGeometry.Geometry.Metric.volume_prod_ball_le h gP hprod y r hr)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric
 
 end

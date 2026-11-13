@@ -447,7 +447,7 @@ private theorem chartLocalMeasure_prod_real_of_inner_eq
   rw [← Measure.map_congr (prodMap_ae_eq hae₁ hae₂), ← Measure.map_prod_map Q Q₂ hmeas₁ hmeas₂,
     Measure.map_congr hae₁, Measure.map_congr hae₂]
 
-theorem riemannianVolumeMeasure_product_real_of_inner_eq
+theorem _root_.DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_product_real_of_inner_eq
     (h : SmoothRiemannianMetric I M)
     (gP : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))
     (hproduct : ∀ (y : M) (s : ℝ) (v w : TangentSpace I y) (a c : ℝ),

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity.Li
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.EuclideanHalfSpace
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct.ExponentialProduct
 public import DifferentialGeometry.Geometry.Measure.ProductMetric
+public import DifferentialGeometry.Analysis.Integration.Measure.MeasureCast
 public import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
 
 @[expose] public section
@@ -133,7 +134,7 @@ theorem riemannianVolumeMeasure_exponentialWarpedEnd_prod [SigmaCompactSpace M]
     BorelSpace.measurable_eq (α := M × EuclideanHalfSpace 1)
   rw [hdens, SmoothRiemannianMetric.exponentialWarpedEnd_zero_eq_prod,
     riemannianVolumeMeasure_prod, RicciFlow.Perelman.KappaSolutions.cast_measure_withDensity hborel,
-    RicciFlow.Perelman.KappaSolutions.measure_cast_apply hborel, hset,
+    DifferentialGeometry.Analysis.Integration.Measure.measure_cast_apply hborel, hset,
     withDensity_prod_snd_apply_prod (riemannianVolumeMeasure I M g) ν fB hfB Set.univ T' hT']
   exact congrArg (fun x => riemannianVolumeMeasure I M g Set.univ * x) hmap.symm
 

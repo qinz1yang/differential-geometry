@@ -49,7 +49,7 @@ theorem surfaceProduct_tensor_half_noncollapsed
     ENNReal.ofReal (kappa / 2) * ENNReal.ofReal r ^ 2 ≤
       riemannianVolumeMeasure (I := I) (M := M) h
         {z : M | riemannianEDistOf (I := I) h y z < ENNReal.ofReal r} := by
-  apply surfaceProduct_half_noncollapse_of_volume_lower h gP hprod y r kappa hr hkappa
+  apply DifferentialGeometry.Geometry.Metric.surfaceProduct_half_noncollapse_of_volume_lower h gP hprod y r kappa hr hkappa
   apply hnoncollapse (y, 0) r hr
   intro z hz
   have hbase : riemannianEDistOf (I := I) h y z.1 < ENNReal.ofReal r :=
