@@ -7682,10 +7682,8 @@ public import DifferentialGeometry.Geometry.Collapse.ThresholdCapBounds
 public import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.ChainCentreRecords
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.ChainCirclePatch
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorus
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusEll
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusFlat
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusMetric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusPlaneChart
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusRank
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.NoEdgeOfSplitting
@@ -20307,6 +20305,7 @@ public import DifferentialGeometry.Geometry.Metric.EndTranslations
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+public import DifferentialGeometry.Geometry.Metric.Euclidean.EDist
 public import DifferentialGeometry.Geometry.Metric.EuclideanChart
 public import DifferentialGeometry.Geometry.Metric.EuclideanCone
 public import DifferentialGeometry.Geometry.Metric.EuclideanConeComplete
@@ -20417,8 +20416,10 @@ public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Chart
 public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Coefficient
 public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Curvature
 public import DifferentialGeometry.Geometry.Metric.FirstVariation
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.LatticeQuotient
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.RiemannianMetric
 public import DifferentialGeometry.Geometry.Metric.FoldDescent
 public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 public import DifferentialGeometry.Geometry.Metric.FullMarkerContributors

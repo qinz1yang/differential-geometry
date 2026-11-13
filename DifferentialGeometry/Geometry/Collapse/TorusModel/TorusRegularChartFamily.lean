@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusChartFamily
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
 
@@ -9,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
+open Set Function _root_.Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -20,7 +21,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torusMetricSpace
+attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 def ClosedStaticThresholds.withTorusCap {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
     ClosedStaticThresholds D :=
@@ -74,7 +75,7 @@ def torRegSide (β₂ : ℝ) : ℕ := ⌈8 / β₂⌉₊
 theorem torRegSide_pos {β₂ : ℝ} (hβ₂ : 0 < β₂) : 0 < torRegSide β₂ :=
   Nat.ceil_pos.mpr (by positivity)
 
-def torusRegularPeriods (β₂ : ℝ) (hβ₂ : 0 < β₂) : TorusPeriods where
+def torusRegularPeriods (β₂ : ℝ) (hβ₂ : 0 < β₂) : DifferentialGeometry.FlatTorus.LatticePeriods where
   L := ![(torRegSide β₂ : ℝ), (torRegSide β₂ : ℝ), β₂]
   pos := by
     have hN : (0 : ℝ) < torRegSide β₂ := Nat.cast_pos.mpr (torRegSide_pos hβ₂)
@@ -112,12 +113,12 @@ variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} (R : ClosedStaticR
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC D))
   (hlc : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0})
 
-abbrev torRegTorus : Type := Tor (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos)
+abbrev torRegTorus : Type := DifferentialGeometry.FlatTorus.Tor (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos)
 
 def torusRegularChartFamily (Kf : ℕ) (δ εr Λz : ℝ) :
     LocalChartFamilyWithZeroCurvatureAndEdgeSections (torRegTorus R)
-      (torMetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
-      (torusMetricSpace_riemannianEDist_eq_dist (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
+      (DifferentialGeometry.FlatTorus.torMetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
+      (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
       (fun _ => (1 : ℝ)) (fun _ => one_pos) R.later.scale.Λ R.β R.later.excl.Δ
       R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc
@@ -136,8 +137,8 @@ def torusRegularChartFamily (Kf : ℕ) (δ εr Λz : ℝ) :
 def torusRegularChartFamilyWithZeroSublevelTypes (Kf : ℕ) (δ εr Λz : ℝ)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (torRegTorus R) 3) :
     LocalChartFamilyWithZeroSublevelTypes (torRegTorus R)
-      (torMetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
-      (torusMetricSpace_riemannianEDist_eq_dist (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
+      (DifferentialGeometry.FlatTorus.torMetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
+      (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
       (fun _ => (1 : ℝ)) (fun _ => one_pos) R.later.scale.Λ R.β R.later.excl.Δ
       R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc
@@ -160,7 +161,7 @@ theorem torusRegularChartFamilyWithZeroSublevelTypes_to_local_chart_family {Kf :
   rfl
 
 def torRegOrigin : torRegTorus R :=
-  torPi (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos) (torNode 1 0 0)
+  DifferentialGeometry.FlatTorus.torPi (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos) (torNode 1 0 0)
 
 variable {Kf : ℕ} {δ εr Λz : ℝ}
 

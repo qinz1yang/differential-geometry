@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularWindow
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusClosedModel
 
@@ -20,7 +21,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torusMetricSpace
+attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 section Register
 
@@ -29,7 +30,7 @@ variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} (R : ClosedStaticR
   (hlc : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0})
 
 abbrev torRegModelF : ClosedModel (torCarrier (torRegPeriodsR R))
-    (torMetric (torRegPeriodsR R)) :=
+    (DifferentialGeometry.FlatTorus.torMetric (torRegPeriodsR R)) :=
   torClosedModel (torRegPeriodsR R)
 
 theorem torRegModelF_rhoBounds :
@@ -40,8 +41,8 @@ theorem torRegModelF_rhoBounds :
 
 def torusRegularWindowChartFamilyWithZeroSublevelTypes (Kf : ℕ) (δ εr Λz : ℝ)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (torRegTorusF R) 3) :
-    LocalChartFamilyWithZeroSublevelTypes (torRegTorusF R) (torMetric (torRegPeriodsR R))
-      (torusMetricSpace_riemannianEDist_eq_dist (torRegPeriodsR R)) (fun _ => (1 : ℝ)) (fun _ => one_pos)
+    LocalChartFamilyWithZeroSublevelTypes (torRegTorusF R) (DifferentialGeometry.FlatTorus.torMetric (torRegPeriodsR R))
+      (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist (torRegPeriodsR R)) (fun _ => (1 : ℝ)) (fun _ => one_pos)
       R.later.scale.Λ R.β R.later.excl.Δ R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ
       R.later.split.b R.later.err.s R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε
       R.later.circle.γc R.later.circle.βc R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr

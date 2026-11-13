@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularChartFamily
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
@@ -10,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
+open Set Function _root_.Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -53,7 +54,7 @@ theorem StageChainWithPlanes.circle_patch_centre (C : StageChainWithPlanes P Kj 
 
 end Patch
 
-attribute [local instance] torusMetricSpace
+attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC

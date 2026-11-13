@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusOrientation
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularChartFamily
 public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
@@ -22,51 +23,51 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torusMetricSpace
+attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
-abbrev torManifold (Λ : TorusPeriods) : ConnectedClosedOrientedManifold.{0} 3 where
-  Carrier := Tor Λ
+abbrev torManifold (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) : ConnectedClosedOrientedManifold.{0} 3 where
+  Carrier := DifferentialGeometry.FlatTorus.Tor Λ
   orientation := torOrientation Λ
   connected := inferInstance
 
-abbrev torCarrier (Λ : TorusPeriods) : CompactCarrier.{0} :=
+abbrev torCarrier (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) : CompactCarrier.{0} :=
   NoCuts.carrier (torManifold Λ)
 
-def torClosedModel (Λ : TorusPeriods) :
-    ClosedModel (torCarrier Λ) (torMetric Λ) where
-  X := Tor Λ
-  mX := torusMetricSpace Λ
-  ψ := Diffeomorph.refl 𝓘(ℝ, E3) (Tor Λ) ∞
-  gX := torMetric Λ
+def torClosedModel (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) :
+    ClosedModel (torCarrier Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) where
+  X := DifferentialGeometry.FlatTorus.Tor Λ
+  mX := DifferentialGeometry.FlatTorus.torusMetricSpace Λ
+  ψ := Diffeomorph.refl 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) ∞
+  gX := DifferentialGeometry.FlatTorus.torMetric Λ
   metric_eq := (Diffeomorph.pullbackMetricCross_refl _).symm
-  hmetric := torusMetricSpace_riemannianEDist_eq_dist Λ
+  hmetric := DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ
 
-theorem torCarrier_facts (Λ : TorusPeriods) : ClosedMemberFacts (torCarrier Λ) :=
+theorem torCarrier_facts (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) : ClosedMemberFacts (torCarrier Λ) :=
   ⟨closedCarrier_boundary_eq_empty (torManifold Λ), inferInstance⟩
 
-theorem torClosedModel_X (Λ : TorusPeriods) :
-    (torClosedModel Λ).X = Tor Λ :=
+theorem torClosedModel_X (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) :
+    (torClosedModel Λ).X = DifferentialGeometry.FlatTorus.Tor Λ :=
   rfl
 
-theorem torClosedModel_gX (Λ : TorusPeriods) :
-    (torClosedModel Λ).gX = torMetric Λ :=
+theorem torClosedModel_gX (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) :
+    (torClosedModel Λ).gX = DifferentialGeometry.FlatTorus.torMetric Λ :=
   rfl
 
-theorem torClosedModel_psi (Λ : TorusPeriods) (x : Tor Λ) :
+theorem torClosedModel_psi (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (x : DifferentialGeometry.FlatTorus.Tor Λ) :
     (torClosedModel Λ).ψ x = x :=
   rfl
 
-theorem torClosedModel_orientation (Λ : TorusPeriods) :
+theorem torClosedModel_orientation (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) :
     (torClosedModel Λ).orientation = torOrientation Λ := by
-  refine ManifoldOrientation.ext fun (x : Tor Λ) => ?_
+  refine ManifoldOrientation.ext fun (x : DifferentialGeometry.FlatTorus.Tor Λ) => ?_
   have h := (torClosedModel Λ).orientation_map_eq x
   have hrefl : (DifferentialGeometry.Topology.Manifold.differentialEquivOfBijective (𝓡 3)
-      (𝓡 3) (Diffeomorph.refl 𝓘(ℝ, E3) (Tor Λ) ∞)
-      (fun x => ((Diffeomorph.refl 𝓘(ℝ, E3) (Tor Λ) ∞).mfderivToContinuousLinearEquiv
+      (𝓡 3) (Diffeomorph.refl 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) ∞)
+      (fun x => ((Diffeomorph.refl 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) ∞).mfderivToContinuousLinearEquiv
         (by simp) x).bijective)
       x).toLinearEquiv = LinearEquiv.refl ℝ E3 := by
     refine LinearEquiv.ext fun v => ?_
-    change mfderiv (𝓡 3) (𝓡 3) (id : Tor Λ → Tor Λ) x v = v
+    change mfderiv (𝓡 3) (𝓡 3) (id : DifferentialGeometry.FlatTorus.Tor Λ → DifferentialGeometry.FlatTorus.Tor Λ) x v = v
     rw [mfderiv_id]
     rfl
   erw [hrefl, Orientation.map_refl] at h
@@ -80,7 +81,7 @@ variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} (R : ClosedStaticR
 
 abbrev torRegModel : ClosedModel
     (torCarrier (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
-    (torMetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos)) :=
+    (DifferentialGeometry.FlatTorus.torMetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos)) :=
   torClosedModel (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos)
 
 def torRegClosedFamily (Kf : ℕ) (δ εr Λz : ℝ) :

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusRank
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleChart
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleCount
@@ -13,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
+open Set Function _root_.Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal
@@ -26,24 +27,24 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torusMetricSpace
+attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 section Family
 
-variable (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
+variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
   (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ planePeriod Λ)
 
 include hR hβ2 hβ2s hL2 hLp in
-def torCutoff (j : Tor Λ) : Tor Λ → ℝ :=
-  letI := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
+def torCutoff (j : DifferentialGeometry.FlatTorus.Tor Λ) : DifferentialGeometry.FlatTorus.Tor Λ → ℝ :=
+  letI := (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
   (torChart Λ hR hβ2 hβ2s hL2 hLp j).formulaCutoff
 
 include hR hβ2 hβ2s hL2 hLp in
-theorem torCutoff_tsupport (j : Tor Λ) :
+theorem torCutoff_tsupport (j : DifferentialGeometry.FlatTorus.Tor Λ) :
     tsupport (torCutoff Λ hR hβ2 hβ2s hL2 hLp j) ⊆ ball j (200 * R) := by
   intro x hx
-  have key : @dist _ ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j ≤ 102 := by
-    let := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
+  have key : @dist _ ((DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist x j ≤ 102 := by
+    let := (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     have h := (CircleChart.formulaCutoff_spec
       (torChart Λ hR hβ2 hβ2s hL2 hLp j)).2.2.2.2.1 hx
     exact h.1
@@ -53,7 +54,7 @@ theorem torCutoff_tsupport (j : Tor Λ) :
   linarith
 
 include hR hβ2 hβ2s hL2 hLp in
-theorem torCutoff_plateau (j : Tor Λ) {x : Tor Λ} (hx : x ∈ ball j (2 * R)) :
+theorem torCutoff_plateau (j : DifferentialGeometry.FlatTorus.Tor Λ) {x : DifferentialGeometry.FlatTorus.Tor Λ} (hx : x ∈ ball j (2 * R)) :
     torCutoff Λ hR hβ2 hβ2s hL2 hLp j x = 1 := by
   have hx' : dist x j < 2 * R := mem_ball.mp hx
   have hRi := inv_pos.mpr hR
@@ -65,10 +66,10 @@ theorem torCutoff_plateau (j : Tor Λ) {x : Tor Λ} (hx : x ∈ ball j (2 * R)) 
     positivity)).1
   rw [torEta_center, sub_zero] at hb
   have hb8 : ‖torEta Λ R j x‖ ≤ 8 := by linarith
-  let := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
+  let := (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
   refine (CircleChart.formulaCutoff_spec (torChart Λ hR hβ2 hβ2s hL2 hLp j)).2.2.1 x
     ?_ hb8
-  change R⁻¹ * @dist _ (torusMetricSpace Λ).toDist x j < 200
+  change R⁻¹ * @dist _ (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).toDist x j < 200
   linarith
 
 variable (N : ℕ) (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R)
@@ -88,7 +89,7 @@ theorem torL2_le_half : Λ.L 2 ≤ R / 2 := by
   linarith
 
 include hL0 hL1 in
-theorem torCentres_dist_ge (hR : 0 < R) {j j' : Tor Λ} (hj : j ∈ torCentres Λ R N)
+theorem torCentres_dist_ge (hR : 0 < R) {j j' : DifferentialGeometry.FlatTorus.Tor Λ} (hj : j ∈ torCentres Λ R N)
     (hj' : j' ∈ torCentres Λ R N) (hne : j ≠ j') : R ≤ dist j j' := by
   rcases hj with ⟨⟨a, b⟩, ⟨ha, hb⟩, hj⟩
   rcases hj' with ⟨⟨a', b'⟩, ⟨ha', hb'⟩, hj'⟩
@@ -100,7 +101,7 @@ theorem torCentres_dist_ge (hR : 0 < R) {j j' : Tor Λ} (hj : j ∈ torCentres �
 
 include hR hβ2 hβ2s hL2 hLp hL0 hL1 in
 def torCircleFamily (hβ3 : β 3 ≤ 3 / 20) :
-    CircleFamily 𝓘(ℝ, E3) (Tor Λ) (fun _ => R) (fun _ => hR) β where
+    CircleFamily 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (fun _ => R) (fun _ => hR) β where
   centres := torCentres Λ R N
   finite_centres := torCentres_finite Λ N R
   centres_subset := by
@@ -121,19 +122,19 @@ def torCircleFamily (hβ3 : β 3 ≤ 3 / 20) :
   chart_center := fun _ _ => rfl
   cutoff := fun j => torCutoff Λ hR hβ2 hβ2s hL2 hLp j
   contMDiff_cutoff := fun j _ => by
-    let := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
+    let := (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     exact (CircleChart.formulaCutoff_spec (torChart Λ hR hβ2 hβ2s hL2 hLp j)).1
   cutoff_mem_Icc := fun j _ => by
-    let := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
+    let := (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     exact (CircleChart.formulaCutoff_spec (torChart Λ hR hβ2 hβ2s hL2 hLp j)).2.1
   cutoff_eq_one := fun j _ => by
-    let := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
+    let := (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     exact (CircleChart.formulaCutoff_spec (torChart Λ hR hβ2 hβ2s hL2 hLp j)).2.2.1
   coord_lt_of_cutoff_ne_zero := fun j _ => by
-    let := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
+    let := (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     exact (CircleChart.formulaCutoff_spec (torChart Λ hR hβ2 hβ2s hL2 hLp j)).2.2.2.1
   tsupport_subset_domain := fun j _ => by
-    let := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
+    let := (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     exact (CircleChart.formulaCutoff_spec (torChart Λ hR hβ2 hβ2s hL2 hLp j)).2.2.2.2.2
   plateau := fun j _ x hx => torCutoff_plateau Λ hR hβ2 hβ2s hL2 hLp j hx
   tsupport_subset_ball := fun j _ => torCutoff_tsupport Λ hR hβ2 hβ2s hL2 hLp j

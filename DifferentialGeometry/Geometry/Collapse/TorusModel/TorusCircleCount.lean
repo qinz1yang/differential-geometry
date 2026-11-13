@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleCentres
 
 @[expose] public section
@@ -8,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric
+open Set Function _root_.Metric
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -18,15 +19,15 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torusMetricSpace
+attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 section Count
 
-variable (Λ : TorusPeriods) {R : ℝ} (N : ℕ)
+variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (N : ℕ)
   (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R)
 
 include hL0 hL1 in
-theorem torCentres_ncard_le (hR : 0 < R) (x : Tor Λ) :
+theorem torCentres_ncard_le (hR : 0 < R) (x : DifferentialGeometry.FlatTorus.Tor Λ) :
     (torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 * 401 := by
   have h := DifferentialGeometry.FlatTorus.TorusPeriods.ncard_le
     (toFlatTorusPeriods Λ) hR N hL0 hL1 x

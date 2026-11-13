@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusMetric
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -59,28 +59,28 @@ theorem isGeodesic_euclidean_line (x v : E3) :
   · rw [DifferentialGeometry.Geometry.Connection.chartChristoffelContraction_euclideanMetric]
     simp
 
-theorem isGeodesic_torPi_line (Λ : TorusPeriods) {c : ℝ} (hc : 0 < c) (x v : E3) :
-    IsGeodesic (I := 𝓘(ℝ, E3)) (scaleMetric c hc (torMetric Λ))
-      (fun t : ℝ => torPi Λ (x + t • v)) := by
+theorem isGeodesic_torPi_line (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {c : ℝ} (hc : 0 < c) (x v : E3) :
+    IsGeodesic (I := 𝓘(ℝ, E3)) (scaleMetric c hc (DifferentialGeometry.FlatTorus.torMetric Λ))
+      (fun t : ℝ => DifferentialGeometry.FlatTorus.torPi Λ (x + t • v)) := by
   have hE : IsGeodesic (I := 𝓘(ℝ, E3)) (scaleMetric c hc (euclideanMetric (E := E3)))
       (fun t : ℝ => x + t • v) :=
     (isGeodesic_scaleMetric_iff c hc).mpr (isGeodesic_euclidean_line x v)
   have hpres : ∀ (y : E3) (a b : TangentSpace 𝓘(ℝ, E3) y),
       (scaleMetric c hc (euclideanMetric (E := E3))).inner y a b =
-        (scaleMetric c hc (torMetric Λ)).inner (torPi Λ y)
-          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) y a)
-          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) y b) := by
+        (scaleMetric c hc (DifferentialGeometry.FlatTorus.torMetric Λ)).inner (DifferentialGeometry.FlatTorus.torPi Λ y)
+          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) y a)
+          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) y b) := by
     intro y a b
     change c * (euclideanMetric (E := E3)).inner y a b =
-      c * (torMetric Λ).inner (torPi Λ y)
-        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) y a)
-        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) y b)
+      c * (DifferentialGeometry.FlatTorus.torMetric Λ).inner (DifferentialGeometry.FlatTorus.torPi Λ y)
+        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) y a)
+        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) y b)
     apply congrArg (fun r : ℝ => c * r)
-    rw [← localPullMetric_inner (torMetric Λ) (torPi Λ)
-      (torPi_isLocalDiffeomorph Λ), torMetric_localPull]
+    rw [← localPullMetric_inner (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torPi Λ)
+      (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ), DifferentialGeometry.FlatTorus.torMetric_localPull]
   have h := geoOn_map_localIso (I := 𝓘(ℝ, E3)) (J := 𝓘(ℝ, E3))
-    (scaleMetric c hc (euclideanMetric (E := E3))) (scaleMetric c hc (torMetric Λ))
-    (torPi_isLocalDiffeomorph Λ) hpres (γ := fun t : ℝ => x + t • v) (s := univ)
+    (scaleMetric c hc (euclideanMetric (E := E3))) (scaleMetric c hc (DifferentialGeometry.FlatTorus.torMetric Λ))
+    (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ) hpres (γ := fun t : ℝ => x + t • v) (s := univ)
     isOpen_univ
     (continuous_const.add (continuous_id.smul continuous_const)).continuousOn
     (hE.isGeodesicOn univ)

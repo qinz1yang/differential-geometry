@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusEll
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.NoEdgeOfSplitting
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -14,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric DifferentialGeometry.MetricGeometry
+open Set Function _root_.Metric DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -25,12 +26,12 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torusMetricSpace
+attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
-def torusPlaneKleinerLott (Λ : TorusPeriods) {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ < 1)
+def torusPlaneKleinerLott (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hL2 : Λ.L 2 ≤ 2 * (R * δ)) (hLp : 4 * (R * δ⁻¹) ≤ planePeriod Λ) (pt : E3) :
-    @KleinerLottApprox (Tor Λ) (WithLp 2 (ℝ² × PUnit.{1}))
-      ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) _ (torPi Λ pt)
+    @KleinerLottApprox (DifferentialGeometry.FlatTorus.Tor Λ) (WithLp 2 (ℝ² × PUnit.{1}))
+      ((DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) _ (DifferentialGeometry.FlatTorus.torPi Λ pt)
       (WithLp.toLp 2 ((0 : ℝ²), PUnit.unit)) δ := by
   refine kleinerLottApprox_of_thin_chart (D := Λ.L 2 / 2) hR hδ hδ1 (ell Λ pt)
     (ell_base Λ pt) (fun q hq q' hq' => ?_) (by linarith) (fun u hu => ?_)
@@ -40,11 +41,11 @@ def torusPlaneKleinerLott (Λ : TorusPeriods) {R δ : ℝ} (hR : 0 < R) (hδ : 0
     obtain ⟨q, hq, hd⟩ := exists_ell_eq Λ pt u (by linarith)
     exact ⟨q, by rw [mem_ball, dist_comm]; exact lt_of_le_of_lt hd hu, hq⟩
 
-theorem torRank_eq_two (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ}
+theorem torRank_eq_two (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ}
     (hβ2 : 0 < β 2) (hβ2' : β 2 ≤ 1 / 50) (hβ3 : β 3 ≤ 3 / 20) (hL2 : Λ.L 2 ≤ R * β 2)
-    (hLp : 8 * R / β 2 ≤ planePeriod Λ) (p : Tor Λ) :
-    scaledSplittingRank.{0, 0} (fun _ : Tor Λ => R) (fun _ => hR) β p = 2 := by
-  obtain ⟨pt, rfl⟩ := torPi_surjective Λ p
+    (hLp : 8 * R / β 2 ≤ planePeriod Λ) (p : DifferentialGeometry.FlatTorus.Tor Λ) :
+    scaledSplittingRank.{0, 0} (fun _ : DifferentialGeometry.FlatTorus.Tor Λ => R) (fun _ => hR) β p = 2 := by
+  obtain ⟨pt, rfl⟩ := DifferentialGeometry.FlatTorus.torPi_surjective Λ p
   have hδ : 0 < β 2 / 2 := half_pos hβ2
   have hδ1 : β 2 / 2 < 1 := by linarith
   have hinv : (β 2 / 2)⁻¹ = 2 / β 2 := by field_simp
@@ -55,36 +56,36 @@ theorem torRank_eq_two (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → 
   exact scaledSplittingRank_eq_two_of_thin_plane_only (D := 0) hf (fun _ _ => by simp)
     (by linarith) (by linarith) (by linarith) hβ3
 
-theorem torStratum_two_eq_univ (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ}
+theorem torStratum_two_eq_univ (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ}
     (hβ2 : 0 < β 2) (hβ2' : β 2 ≤ 1 / 50) (hβ3 : β 3 ≤ 3 / 20) (hL2 : Λ.L 2 ≤ R * β 2)
     (hLp : 8 * R / β 2 ≤ planePeriod Λ) :
-    scaledSplittingStratum.{0, 0} (fun _ : Tor Λ => R) (fun _ => hR) β 2 = univ :=
+    scaledSplittingStratum.{0, 0} (fun _ : DifferentialGeometry.FlatTorus.Tor Λ => R) (fun _ => hR) β 2 = univ :=
   eq_univ_of_forall fun p => torRank_eq_two Λ hR hβ2 hβ2' hβ3 hL2 hLp p
 
-theorem torStratum_ne_two_empty (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ}
+theorem torStratum_ne_two_empty (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ}
     (hβ2 : 0 < β 2) (hβ2' : β 2 ≤ 1 / 50) (hβ3 : β 3 ≤ 3 / 20) (hL2 : Λ.L 2 ≤ R * β 2)
     (hLp : 8 * R / β 2 ≤ planePeriod Λ) {k : Fin 4} (hk : k ≠ 2) :
-    scaledSplittingStratum.{0, 0} (fun _ : Tor Λ => R) (fun _ => hR) β k = ∅ := by
+    scaledSplittingStratum.{0, 0} (fun _ : DifferentialGeometry.FlatTorus.Tor Λ => R) (fun _ => hR) β k = ∅ := by
   refine eq_empty_of_forall_notMem fun p hp => hk (Fin.ext ?_)
-  change scaledSplittingRank.{0, 0} (fun _ : Tor Λ => R) (fun _ => hR) β p = k.val at hp
+  change scaledSplittingRank.{0, 0} (fun _ : DifferentialGeometry.FlatTorus.Tor Λ => R) (fun _ => hR) β p = k.val at hp
   rw [torRank_eq_two Λ hR hβ2 hβ2' hβ3 hL2 hLp p] at hp
   exact hp.symm
 
-theorem torHasSplitting_two (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ}
+theorem torHasSplitting_two (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ}
     (hβ2 : 0 < β 2) (hβ2' : β 2 ≤ 1 / 50) (hβ3 : β 3 ≤ 3 / 20) (hL2 : Λ.L 2 ≤ R * β 2)
-    (hLp : 8 * R / β 2 ≤ planePeriod Λ) (p : Tor Λ) :
-    @HasEuclideanSplitting.{0, 0} (Tor Λ) ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) p 2
+    (hLp : 8 * R / β 2 ≤ planePeriod Λ) (p : DifferentialGeometry.FlatTorus.Tor Λ) :
+    @HasEuclideanSplitting.{0, 0} (DifferentialGeometry.FlatTorus.Tor Λ) ((DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) p 2
       (β 2) :=
-  (((scaledSplittingRank_eq_iff (ρ := fun _ : Tor Λ => R) (hρ := fun _ => hR)).mp
+  (((scaledSplittingRank_eq_iff (ρ := fun _ : DifferentialGeometry.FlatTorus.Tor Λ => R) (hρ := fun _ => hR)).mp
     (torRank_eq_two Λ hR hβ2 hβ2' hβ3 hL2 hLp p)).2.1 (by norm_num))
 
-theorem torNotEdge (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ}
+theorem torNotEdge (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ}
     (hβ2 : 0 < β 2) (hβ2' : β 2 ≤ 1 / 50) (hβ3 : β 3 ≤ 3 / 20) (hL2 : Λ.L 2 ≤ R * β 2)
     (hLp : 8 * R / β 2 ≤ planePeriod Λ) {Δ b s : ℝ} (hb : b ≤ 1 / 6) (hs : s ≤ 1 / 7)
-    (hbs : b + s ≤ 1 / 100) (p : Tor Λ) :
-    ¬ @isEdgePoint.{0, 0} (Tor Λ) ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) p Δ b s :=
-  @not_isEdgePoint_of_hasEuclideanSplitting_two.{0, 0} (Tor Λ)
-    ((torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) p (β 2) Δ b s (by linarith)
+    (hbs : b + s ≤ 1 / 100) (p : DifferentialGeometry.FlatTorus.Tor Λ) :
+    ¬ @isEdgePoint.{0, 0} (DifferentialGeometry.FlatTorus.Tor Λ) ((DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) p Δ b s :=
+  @not_isEdgePoint_of_hasEuclideanSplitting_two.{0, 0} (DifferentialGeometry.FlatTorus.Tor Λ)
+    ((DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)) p (β 2) Δ b s (by linarith)
     (torHasSplitting_two Λ hR hβ2 hβ2' hβ3 hL2 hLp p) hb hs hbs
 
 end DifferentialGeometry.Geometry.Collapse

@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric DifferentialGeometry.Topology.ThreeManifold
+open Set Function _root_.Metric DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 
@@ -19,17 +19,17 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torusMetricSpace
+attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
-theorem torDiam_le (Λ : TorusPeriods) :
-    Metric.diam (univ : Set (Tor Λ)) ≤ 2 * (Λ.L 0 + Λ.L 1 + Λ.L 2) := by
+theorem torDiam_le (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) :
+    Metric.diam (univ : Set (DifferentialGeometry.FlatTorus.Tor Λ)) ≤ 2 * (Λ.L 0 + Λ.L 1 + Λ.L 2) := by
   have h := DifferentialGeometry.FlatTorus.diam_le_sum_periods
-    (ι := Fin 3) (X := Tor Λ) (L := Λ.L) Λ.pos (torPi Λ)
-    (fun x y => dist_le_of_edist_le Λ _ _ ‖x - y‖ (norm_nonneg _)
-      (edist_torPi_le Λ x y))
+    (ι := Fin 3) (X := DifferentialGeometry.FlatTorus.Tor Λ) (L := Λ.L) Λ.pos (DifferentialGeometry.FlatTorus.torPi Λ)
+    (fun x y => DifferentialGeometry.FlatTorus.dist_le_of_edist_le Λ _ _ ‖x - y‖ (norm_nonneg _)
+      (DifferentialGeometry.FlatTorus.edist_torPi_le Λ x y))
     (fun x => by
-      obtain ⟨a, rfl⟩ := torPi_surjective Λ x
-      obtain ⟨y, hy, hya⟩ := exists_mem_closedBall_torPi_eq Λ a
+      obtain ⟨a, rfl⟩ := DifferentialGeometry.FlatTorus.torPi_surjective Λ x
+      obtain ⟨y, hy, hya⟩ := DifferentialGeometry.FlatTorus.exists_mem_closedBall_torPi_eq Λ a
       exact ⟨y, by simpa [mem_closedBall, Fin.sum_univ_three] using hy, hya⟩)
   simpa [Fin.sum_univ_three] using h
 

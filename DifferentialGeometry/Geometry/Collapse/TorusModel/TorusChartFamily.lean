@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleAdapted
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusEmptyFamilies
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
@@ -10,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
+open Set Function _root_.Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -21,11 +22,11 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torusMetricSpace
+attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 section Packets
 
-variable (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
+variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
   (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ planePeriod Λ)
   (N : ℕ) (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R) (hβ3 : β 3 ≤ 3 / 20)
   {Lam Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
@@ -33,14 +34,14 @@ variable (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0
 
 include hR hβ2 hβ2s hL2 hLp hβ3 hL0 hL1 hγ hb hs hbs in
 def torusLocalChartFamily :
-    LocalChartFamilyWithZeroCurvatureAndEdgeSections (Tor Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
+    LocalChartFamilyWithZeroCurvatureAndEdgeSections (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
       (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz where
   toLocalChartFamilyE := torFamilyE Λ hR hβ2 hβ2s hL2 hLp hβ3 N hL0 hL1 hb hs hbs
   circleAdapted := fun j hj =>
     torCircleAdapted Λ hR hβ2 hβ2s hL2 hLp N hL0 hL1 hβ3 hγ j hj
-  N := fun _ => Tor Λ
+  N := fun _ => DifferentialGeometry.FlatTorus.Tor Λ
   C := fun _ => PUnit.{1}
-  instMetricN := fun _ => torusMetricSpace Λ
+  instMetricN := fun _ => DifferentialGeometry.FlatTorus.torusMetricSpace Λ
   instChartedN := fun _ => inferInstance
   instMetricC := fun _ => inferInstance
   o := fun _ => PUnit.unit
@@ -56,18 +57,18 @@ def torusLocalChartFamily :
 
 include hR hβ2 hβ2s hL2 hLp hβ3 hL0 hL1 hγ hb hs hbs in
 def torusChartFamilyWithWeakEdgeDensity :
-    LocalChartFamilyWithWeakEdgeDensity (Tor Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
+    LocalChartFamilyWithWeakEdgeDensity (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
       (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz where
   toLocalChartFamilyWithZeroCurvatureAndEdgeSections :=
     torusLocalChartFamily Λ hR hβ2 hβ2s hL2 hLp N hL0 hL1 hβ3 hγ hb hs hbs
   weak_edge_density := fun p hp => absurd hp
     (torNotMemStratum Λ hR hβ2 hβ2s hL2 hLp hβ3 (by decide : (1 : Fin 4) ≠ 2) p)
 
-variable (oM : ManifoldOrientation 𝓘(ℝ, E3) (Tor Λ) 3)
+variable (oM : ManifoldOrientation 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) 3)
 
 include hR hβ2 hβ2s hL2 hLp hβ3 hL0 hL1 hγ hb hs hbs in
 def torusChartFamilyWithZeroSublevelTypes :
-    LocalChartFamilyWithZeroSublevelTypes (Tor Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
+    LocalChartFamilyWithZeroSublevelTypes (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
       (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM where
   toLocalChartFamilyWithWeakEdgeDensity :=
     torusChartFamilyWithWeakEdgeDensity Λ hR hβ2 hβ2s hL2 hLp N hL0 hL1 hβ3 hγ hb hs hbs

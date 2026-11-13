@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorus
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.LatticeQuotient
+public import DifferentialGeometry.Geometry.Metric.Euclidean.EDist
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.DistancePullback
@@ -16,14 +17,14 @@ noncomputable section
 open Set Function Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.FlatTorus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem pullback_euclideanMetric_smul (Λ : TorusPeriods) (n : TorusGroup Λ) :
+theorem pullback_euclideanMetric_smul (Λ : LatticePeriods) (n : TorusGroup Λ) :
     Diffeomorph.pullbackMetric (euclideanMetric (E := E3))
       (MulAction.smulDiffeomorph (n := ∞) 𝓘(ℝ, E3) n) = euclideanMetric (E := E3) := by
   apply SmoothRiemannianMetric.ext_inner
@@ -32,12 +33,12 @@ theorem pullback_euclideanMetric_smul (Λ : TorusPeriods) (n : TorusGroup Λ) :
   have hd : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (MulAction.smulDiffeomorph (n := ∞) 𝓘(ℝ, E3) n) x =
       ContinuousLinearMap.id ℝ E3 := by
     rw [mfderiv_eq_fderiv]
-    change fderiv ℝ (fun y : E3 => y + latticeVec Λ n) x = _
-    exact ((hasFDerivAt_id x).add_const (latticeVec Λ n)).fderiv
+    change fderiv ℝ (fun y : E3 => y + LatticePeriods.latticeVec Λ n) x = _
+    exact ((hasFDerivAt_id x).add_const (LatticePeriods.latticeVec Λ n)).fderiv
   rw [hd]
   rfl
 
-theorem exists_torMetric (Λ : TorusPeriods) :
+theorem exists_torMetric (Λ : LatticePeriods) :
     ∃! h : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor Λ),
       localPullMetric h (torPi Λ) (torPi_isLocalDiffeomorph Λ) =
         euclideanMetric (E := E3) :=
@@ -46,30 +47,36 @@ theorem exists_torMetric (Λ : TorusPeriods) :
     (metricFiberCompatible_quotientMk_of_invariant (euclideanMetric (E := E3))
       (pullback_euclideanMetric_smul Λ))
 
-def torMetric (Λ : TorusPeriods) : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor Λ) :=
+def torMetric (Λ : LatticePeriods) : SmoothRiemannianMetric 𝓘(ℝ, E3) (Tor Λ) :=
   (exists_torMetric Λ).exists.choose
 
-theorem torMetric_localPull (Λ : TorusPeriods) :
+theorem torMetric_localPull (Λ : LatticePeriods) :
     localPullMetric (torMetric Λ) (torPi Λ) (torPi_isLocalDiffeomorph Λ) =
       euclideanMetric (E := E3) :=
   (exists_torMetric Λ).exists.choose_spec
 
-@[reducible] def torusMetricSpace (Λ : TorusPeriods) : MetricSpace (Tor Λ) :=
+@[reducible] def torusMetricSpace (Λ : LatticePeriods) : MetricSpace (Tor Λ) :=
   inducedMetricSpace (torMetric Λ)
 
-theorem torusMetricSpace_riemannianEDist_eq_dist (Λ : TorusPeriods) :
+attribute [local instance] torusMetricSpace
+
+theorem torusMetricSpace_riemannianEDist_eq_dist (Λ : LatticePeriods) :
     letI := torusMetricSpace Λ
     ∀ a b : Tor Λ,
       riemannianEDistOf (torMetric Λ) a b = ENNReal.ofReal (dist a b) :=
   inducedMetricSpace_hmetric (torMetric Λ)
 
-theorem riemannianEDistOf_euclid (x y : E3) :
-    riemannianEDistOf (euclideanMetric (E := E3)) x y = ENNReal.ofReal ‖x - y‖ := by
-  have h := Geometry.riemannianEDistOf_standardEuclideanMetric x y
-  rw [edist_dist, dist_eq_norm] at h
-  exact h
+theorem le_dist_of_ofReal_le (Λ : LatticePeriods) (a b : Tor Λ) (r : ℝ)
+    (h : ENNReal.ofReal r ≤ riemannianEDistOf (torMetric Λ) a b) : r ≤ dist a b := by
+  rw [torusMetricSpace_riemannianEDist_eq_dist Λ a b] at h
+  exact (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp h
 
-theorem edist_torPi_le (Λ : TorusPeriods) (x y : E3) :
+theorem dist_le_of_edist_le (Λ : LatticePeriods) (a b : Tor Λ) (r : ℝ) (hr : 0 ≤ r)
+    (h : riemannianEDistOf (torMetric Λ) a b ≤ ENNReal.ofReal r) : dist a b ≤ r := by
+  rw [torusMetricSpace_riemannianEDist_eq_dist Λ a b] at h
+  exact (ENNReal.ofReal_le_ofReal_iff hr).mp h
+
+theorem edist_torPi_le (Λ : LatticePeriods) (x y : E3) :
     riemannianEDistOf (torMetric Λ) (torPi Λ x) (torPi Λ y) ≤
       ENNReal.ofReal ‖x - y‖ := by
   have h := Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph (euclideanMetric (E := E3))
@@ -79,17 +86,17 @@ theorem edist_torPi_le (Λ : TorusPeriods) (x y : E3) :
         (torPi_isLocalDiffeomorph Λ) x v v
       rw [torMetric_localPull] at h1
       rw [← h1, one_mul]) x y
-  rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul, riemannianEDistOf_euclid] at h
+  rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul, DifferentialGeometry.riemannianEDistOf_euclid] at h
   exact h
 
-theorem le_edist_torPi (Λ : TorusPeriods) (x y : E3) (r : ℝ)
-    (h : ∀ n : TorusGroup Λ, r ≤ ‖x - (y + latticeVec Λ n)‖) :
+theorem le_edist_torPi (Λ : LatticePeriods) (x y : E3) (r : ℝ)
+    (h : ∀ n : TorusGroup Λ, r ≤ ‖x - (y + LatticePeriods.latticeVec Λ n)‖) :
     ENNReal.ofReal r ≤ riemannianEDistOf (torMetric Λ) (torPi Λ x) (torPi Λ y) := by
   refine le_edistOf_of_coveringMap_localPullMetric (euclideanMetric (E := E3))
     (torMetric Λ) (torPi_isLocalDiffeomorph Λ) (torPi_isCoveringMap Λ)
     (torMetric_localPull Λ) x (torPi Λ y) fun x' hx' => ?_
   obtain ⟨n, hn⟩ := torPi_eq_iff.mp hx'.symm
-  rw [riemannianEDistOf_euclid, hn]
+  rw [DifferentialGeometry.riemannianEDistOf_euclid, hn]
   exact ENNReal.ofReal_le_ofReal (h n)
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.FlatTorus

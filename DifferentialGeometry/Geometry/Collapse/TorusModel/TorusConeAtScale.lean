@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusFlat
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusBallChart
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
@@ -14,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold Bundle DifferentialGeometry.MetricGeometry Metric
+open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold Bundle DifferentialGeometry.MetricGeometry _root_.Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison.Toponogov DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry
@@ -29,7 +30,7 @@ local notation "gE3" => DifferentialGeometry.euclideanMetric (E := EuclideanSpac
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torusMetricSpace
+attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 def weakMetric {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
     (n : ℕ∞ω) (hn : n ≤ ∞) (g : SmoothRiemannianMetric I3 X) :
@@ -56,78 +57,78 @@ theorem isRiemannianManifold_weak {Y : Type} [MetricSpace Y] [ChartedSpace E3 Y]
   exact DifferentialGeometry.Geometry.Riemannian.isRiemannianManifold_weaken
     (I := I3) (X := Y) g n hn hmetric
 
-theorem torAtBig (Λ : TorusPeriods) (K : ℕ) {ε e δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
+theorem torAtBig (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (K : ℕ) {ε e δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
     (he : 0 < e) (he1 : e < 1 / 40) (hδ : 0 < δ) (hδ2 : δ < radialSmoothingConeError (ε / 4))
-    (p : Tor Λ) {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
-    (hdiam : Metric.diam (univ : Set (Tor Λ)) ≤ δ * (s * r)) :
-    radialConeWitnessAt (torMetric Λ) K ε e δ p r s hr hs := by
+    (p : DifferentialGeometry.FlatTorus.Tor Λ) {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
+    (hdiam : Metric.diam (univ : Set (DifferentialGeometry.FlatTorus.Tor Λ)) ≤ δ * (s * r)) :
+    radialConeWitnessAt (DifferentialGeometry.FlatTorus.torMetric Λ) K ε e δ p r s hr hs := by
   have hδ1 : δ < 1 := hδ2.trans_le ((min_le_left _ _).trans (by norm_num))
   have hn : ((K - 1 : ℕ) : ℕ∞ω) ≤ ∞ := by simp
   have hsr : 0 < s * r := mul_pos hs hr
-  have hsec : ∀ y, SectionalBoundedBelowAt (torMetric Λ) y 0 := fun y =>
+  have hsec : ∀ y, SectionalBoundedBelowAt (DifferentialGeometry.FlatTorus.torMetric Λ) y 0 := fun y =>
     torMetric_sectional Λ y le_rfl
   obtain ⟨φ⟩ := kleinerLottApprox_punit_of_diam_le p (isCompact_univ.isBounded) hδ hδ1 (s * r) hsr hdiam
-  have hF := exists_buffered_radial_cutoff_at_scale (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ)
+  have hF := exists_buffered_radial_cutoff_at_scale (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ)
     hsr φ RadialConeData.punit
     (fun y _ => torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))))
     hε hε1 hδ2 he he1
   have hδ5 : δ < 1 / 5 := hδ2.trans_le ((min_le_left _ _).trans (by norm_num))
-  have hΨ : ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (Tor Λ)
-      (Tor Λ) ∞, Ψ.source = Metric.ball p (ρ' * (s * r)) ∧ Ψ.target = univ := by
+  have hΨ : ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (DifferentialGeometry.FlatTorus.Tor Λ)
+      (DifferentialGeometry.FlatTorus.Tor Λ) ∞, Ψ.source = Metric.ball p (ρ' * (s * r)) ∧ Ψ.target = univ := by
     intro ρ' hρ'
-    refine ⟨(Diffeomorph.refl I3 (Tor Λ) ∞).toPartialDiffeomorph, ?_, rfl⟩
+    refine ⟨(Diffeomorph.refl I3 (DifferentialGeometry.FlatTorus.Tor Λ) ∞).toPartialDiffeomorph, ?_, rfl⟩
     symm
     refine eq_univ_of_forall fun x => ?_
     rw [Metric.mem_ball]
-    have h1 : dist x p ≤ Metric.diam (univ : Set (Tor Λ)) :=
+    have h1 : dist x p ≤ Metric.diam (univ : Set (DifferentialGeometry.FlatTorus.Tor Λ)) :=
       Metric.dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ x) (mem_univ p)
     exact h1.trans_lt (hdiam.trans_lt
       ((mul_lt_mul_of_pos_right hδ5 hsr).trans_le
         (mul_le_mul_of_nonneg_right hρ'.1 hsr.le)))
   have : NeZero (Module.finrank ℝ E3) := ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   unfold radialConeWitnessAt
-  refine ⟨Tor Λ, torusMetricSpace Λ, inferInstance, inferInstance,
-    weakMetric _ hn (torMetric Λ), p, inferInstance, inferInstance,
-    isRiemannianManifold_weak _ hn (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ),
-    weakMetric_sectional _ hn (torMetric Λ) hsec,
-    fourPointComparison_zero_univ_of_sectional_nonneg (torMetric Λ)
-      (torusMetricSpace_riemannianEDist_eq_dist Λ) hsec,
-    segments_of_riemannianEDistOf_eq (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ),
+  refine ⟨DifferentialGeometry.FlatTorus.Tor Λ, DifferentialGeometry.FlatTorus.torusMetricSpace Λ, inferInstance, inferInstance,
+    weakMetric _ hn (DifferentialGeometry.FlatTorus.torMetric Λ), p, inferInstance, inferInstance,
+    isRiemannianManifold_weak _ hn (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ),
+    weakMetric_sectional _ hn (DifferentialGeometry.FlatTorus.torMetric Λ) hsec,
+    fourPointComparison_zero_univ_of_sectional_nonneg (DifferentialGeometry.FlatTorus.torMetric Λ)
+      (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ) hsec,
+    segments_of_riemannianEDistOf_eq (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ),
     PUnit.{1}, inferInstance, PUnit.unit, ⟨RadialConeData.punit⟩, inferInstance,
     fun τ hτ hτ1 => exists_kleinerLottApprox_rescale_point_of_compactSpace p hτ hτ1,
-    Tor Λ, inferInstance, inferInstance, inferInstance, Homeomorph.refl _,
+    DifferentialGeometry.FlatTorus.Tor Λ, inferInstance, inferInstance, inferInstance, Homeomorph.refl _,
     fun y _ => torMetric_sectional Λ y (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) (sq_nonneg _))), ⟨φ⟩, hF, hΨ⟩
 
 theorem euclid_hmetric (a b : E3) :
     riemannianEDistOf (gE3) a b = ENNReal.ofReal (dist a b) := by
-  rw [riemannianEDistOf_euclid, dist_eq_norm]
+  rw [DifferentialGeometry.riemannianEDistOf_euclid, dist_eq_norm]
 
 theorem euclid_sec (x : E3) : SectionalBoundedBelowAt (gE3) x 0 := by
   intro v w
   simp only [zero_mul, metricRm04StandardAt_apply, euclideanMetric_metricRm04At_eq_zero,
     zero_apply, le_refl]
 
-theorem torAtSmall (Λ : TorusPeriods) {f : ℝ} (hf0 : 0 < f) (hf : ∀ i, f ≤ Λ.L i)
+theorem torAtSmall (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {f : ℝ} (hf0 : 0 < f) (hf : ∀ i, f ≤ Λ.L i)
     (K : ℕ) {ε e δ : ℝ} (hε : 0 < ε) (hε1 : ε < 1) (he : 0 < e) (he1 : e < 1 / 40) (hδ : 0 < δ)
-    (hδ2 : δ < radialSmoothingConeError (ε / 4)) (p : Tor Λ) {r s : ℝ} (hr : 0 < r)
+    (hδ2 : δ < radialSmoothingConeError (ε / 4)) (p : DifferentialGeometry.FlatTorus.Tor Λ) {r s : ℝ} (hr : 0 < r)
     (hs : 0 < s) (hsr : s * r ≤ δ * (f / 4)) :
-    radialConeWitnessAt (torMetric Λ) K ε e δ p r s hr hs := by
+    radialConeWitnessAt (DifferentialGeometry.FlatTorus.torMetric Λ) K ε e δ p r s hr hs := by
   have hδ1 : δ < 1 := hδ2.trans_le ((min_le_left _ _).trans (by norm_num))
   have hn : ((K - 1 : ℕ) : ℕ∞ω) ≤ ∞ := by simp
   have hsr0 : 0 < s * r := mul_pos hs hr
-  have hsec : ∀ y, SectionalBoundedBelowAt (torMetric Λ) y 0 := fun y =>
+  have hsec : ∀ y, SectionalBoundedBelowAt (DifferentialGeometry.FlatTorus.torMetric Λ) y 0 := fun y =>
     torMetric_sectional Λ y le_rfl
   have hbuf : ∀ y ∈ Metric.ball p (400 * (s * r)),
-      SectionalBoundedBelowAt (torMetric Λ) y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2)) :=
+      SectionalBoundedBelowAt (DifferentialGeometry.FlatTorus.torMetric Λ) y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2)) :=
     fun y _ => torMetric_sectional Λ y (by
       have : 0 ≤ ((1 / 60 : ℝ) ^ 2 * ((s * r)⁻¹) ^ 2) := by positivity
       linarith)
-  obtain ⟨pt, rfl⟩ := torPi_surjective Λ p
-  obtain ⟨φ⟩ := klSmall Λ hf0 hf (torPi Λ pt) hsr0 hδ hδ1 hsr
-  have hF := exists_buffered_radial_cutoff_at_scale (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ)
+  obtain ⟨pt, rfl⟩ := DifferentialGeometry.FlatTorus.torPi_surjective Λ p
+  obtain ⟨φ⟩ := klSmall Λ hf0 hf (DifferentialGeometry.FlatTorus.torPi Λ pt) hsr0 hδ hδ1 hsr
+  have hF := exists_buffered_radial_cutoff_at_scale (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ)
     hsr0 φ (RadialConeData.ofInnerProductSpace E3) hbuf hε hε1 hδ2 he he1
-  have hΨ : ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (Tor Λ) E3 ∞,
-      Ψ.source = Metric.ball (torPi Λ pt) (ρ' * (s * r)) ∧ Ψ.target = univ := by
+  have hΨ : ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (DifferentialGeometry.FlatTorus.Tor Λ) E3 ∞,
+      Ψ.source = Metric.ball (DifferentialGeometry.FlatTorus.torPi Λ pt) (ρ' * (s * r)) ∧ Ψ.target = univ := by
     intro ρ' hρ'
     refine exists_ballDiffeo Λ hf0 hf pt (mul_pos (by linarith [hρ'.1]) hsr0) ?_
     nlinarith [hρ'.2]

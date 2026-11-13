@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusMetric
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.Klein.Defs
 
 @[expose] public section
@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric
+open Set Function _root_.Metric
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -78,7 +78,7 @@ theorem edist_kleinPi_le (P : KleinPeriods) (x y : E3) :
         (kleinPi_isLocalDiffeomorph P) x v v
       rw [kleinMetric_localPull] at h1
       rw [← h1, one_mul]) x y
-  rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul, riemannianEDistOf_euclid] at h
+  rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul, DifferentialGeometry.riemannianEDistOf_euclid] at h
   exact h
 
 theorem le_edist_kleinPi (P : KleinPeriods) (x y : E3) (r : ℝ)
@@ -89,7 +89,7 @@ theorem le_edist_kleinPi (P : KleinPeriods) (x y : E3) (r : ℝ)
     (kleinMetric P) (kleinPi_isLocalDiffeomorph P) (kleinPi_isCoveringMap P)
     (kleinMetric_localPull P) x (kleinPi P y) fun x' hx' => ?_
   obtain ⟨g, hg⟩ := pi_eq_iff.mp hx'.symm
-  rw [riemannianEDistOf_euclid, hg]
+  rw [DifferentialGeometry.riemannianEDistOf_euclid, hg]
   exact ENNReal.ofReal_le_ofReal (h g)
 
 end DifferentialGeometry.Geometry.Collapse

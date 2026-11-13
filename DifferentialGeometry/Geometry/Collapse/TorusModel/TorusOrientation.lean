@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleChart
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
@@ -58,7 +59,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric
+open Set Function _root_.Metric
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold
 
@@ -69,32 +70,32 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-variable (Λ : TorusPeriods)
+variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods)
 
 def e3Orientation : Orientation ℝ E3 (Fin (Module.finrank ℝ E3)) :=
   (Module.finBasis ℝ E3).orientation
 
 def torPiDeriv (z : E3) : E3 ≃L[ℝ] E3 :=
-  (torPi_isLocalDiffeomorph Λ).mfderivToContinuousLinearEquiv (by simp) z
+  (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ).mfderivToContinuousLinearEquiv (by simp) z
 
 theorem torPiDeriv_coe (z : E3) :
-    (torPiDeriv Λ z : E3 →L[ℝ] E3) = mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) z :=
-  (torPi_isLocalDiffeomorph Λ).mfderivToContinuousLinearEquiv_coe (by simp) z
+    (torPiDeriv Λ z : E3 →L[ℝ] E3) = mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) z :=
+  (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ).mfderivToContinuousLinearEquiv_coe (by simp) z
 
-theorem torPiDeriv_add (z : E3) (n : TorusGroup Λ) :
-    torPiDeriv Λ (z + latticeVec Λ n) = torPiDeriv Λ z := by
+theorem torPiDeriv_add (z : E3) (n : DifferentialGeometry.FlatTorus.TorusGroup Λ) :
+    torPiDeriv Λ (z + DifferentialGeometry.FlatTorus.LatticePeriods.latticeVec Λ n) = torPiDeriv Λ z := by
   apply ContinuousLinearEquiv.coe_inj.mp
   rw [torPiDeriv_coe, torPiDeriv_coe]
-  have hcomp : torPi Λ ∘ (fun w : E3 => w + latticeVec Λ n) = torPi Λ := by
+  have hcomp : DifferentialGeometry.FlatTorus.torPi Λ ∘ (fun w : E3 => w + DifferentialGeometry.FlatTorus.LatticePeriods.latticeVec Λ n) = DifferentialGeometry.FlatTorus.torPi Λ := by
     funext w
-    exact (torPi_eq_iff.mpr ⟨n, rfl⟩).symm
-  have hd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) (z + latticeVec Λ n) :=
-    ((torPi_isLocalDiffeomorph Λ).contMDiff.mdifferentiable (by simp)) _
-  have ht : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (fun w : E3 => w + latticeVec Λ n) z :=
+    exact (DifferentialGeometry.FlatTorus.torPi_eq_iff.mpr ⟨n, rfl⟩).symm
+  have hd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) (z + DifferentialGeometry.FlatTorus.LatticePeriods.latticeVec Λ n) :=
+    ((DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ).contMDiff.mdifferentiable (by simp)) _
+  have ht : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (fun w : E3 => w + DifferentialGeometry.FlatTorus.LatticePeriods.latticeVec Λ n) z :=
     (differentiableAt_id.add_const _).mdifferentiableAt
   have h := mfderiv_comp z hd ht
   rw [hcomp] at h
-  have hτ : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (fun w : E3 => w + latticeVec Λ n) z =
+  have hτ : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (fun w : E3 => w + DifferentialGeometry.FlatTorus.LatticePeriods.latticeVec Λ n) z =
       ContinuousLinearMap.id ℝ E3 := by
     rw [mfderiv_eq_fderiv]
     exact ((hasFDerivAt_id z).add_const _).fderiv
@@ -102,55 +103,55 @@ theorem torPiDeriv_add (z : E3) (n : TorusGroup Λ) :
   rfl
 
 open scoped Classical in
-def torChartDeriv (p : Tor Λ) (z : E3) : E3 ≃L[ℝ] E3 :=
-  if hz : torPi Λ z ∈ (chartAt E3 p).source then
-    (torPiDeriv Λ z).trans (preferredChartTangentEquiv 𝓘(ℝ, E3) p (torPi Λ z) hz)
+def torChartDeriv (p : DifferentialGeometry.FlatTorus.Tor Λ) (z : E3) : E3 ≃L[ℝ] E3 :=
+  if hz : DifferentialGeometry.FlatTorus.torPi Λ z ∈ (chartAt E3 p).source then
+    (torPiDeriv Λ z).trans (preferredChartTangentEquiv 𝓘(ℝ, E3) p (DifferentialGeometry.FlatTorus.torPi Λ z) hz)
   else ContinuousLinearEquiv.refl ℝ E3
 
-theorem torChartDeriv_eq (p : Tor Λ) {z : E3}
-    (hz : torPi Λ z ∈ (chartAt E3 p).source) :
+theorem torChartDeriv_eq (p : DifferentialGeometry.FlatTorus.Tor Λ) {z : E3}
+    (hz : DifferentialGeometry.FlatTorus.torPi Λ z ∈ (chartAt E3 p).source) :
     (torChartDeriv Λ p z : E3 →L[ℝ] E3) =
-      fderiv ℝ (extChartAt 𝓘(ℝ, E3) p ∘ torPi Λ) z := by
-  have hc : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (extChartAt 𝓘(ℝ, E3) p) (torPi Λ z) :=
+      fderiv ℝ (extChartAt 𝓘(ℝ, E3) p ∘ DifferentialGeometry.FlatTorus.torPi Λ) z := by
+  have hc : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (extChartAt 𝓘(ℝ, E3) p) (DifferentialGeometry.FlatTorus.torPi Λ z) :=
     mdifferentiableAt_extChartAt hz
-  have hpi : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) z :=
-    ((contMDiff_torPi Λ) z).mdifferentiableAt (by simp)
+  have hpi : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) z :=
+    ((DifferentialGeometry.FlatTorus.contMDiff_torPi Λ) z).mdifferentiableAt (by simp)
   have h := mfderiv_comp z hc hpi
   ext v
-  have h1 : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (extChartAt 𝓘(ℝ, E3) p ∘ torPi Λ) z v =
-      fderiv ℝ (extChartAt 𝓘(ℝ, E3) p ∘ torPi Λ) z v := by
+  have h1 : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (extChartAt 𝓘(ℝ, E3) p ∘ DifferentialGeometry.FlatTorus.torPi Λ) z v =
+      fderiv ℝ (extChartAt 𝓘(ℝ, E3) p ∘ DifferentialGeometry.FlatTorus.torPi Λ) z v := by
     rw [mfderiv_eq_fderiv]
     rfl
   rw [← h1, h]
   simp only [torChartDeriv, hz, ↓reduceDIte]
   rfl
 
-theorem isOpen_torChartPre (p : Tor Λ) :
-    IsOpen (torPi Λ ⁻¹' (chartAt E3 p).source) :=
-  (chartAt E3 p).open_source.preimage (contMDiff_torPi Λ).continuous
+theorem isOpen_torChartPre (p : DifferentialGeometry.FlatTorus.Tor Λ) :
+    IsOpen (DifferentialGeometry.FlatTorus.torPi Λ ⁻¹' (chartAt E3 p).source) :=
+  (chartAt E3 p).open_source.preimage (DifferentialGeometry.FlatTorus.contMDiff_torPi Λ).continuous
 
-theorem continuousOn_torChartDeriv (p : Tor Λ) :
+theorem continuousOn_torChartDeriv (p : DifferentialGeometry.FlatTorus.Tor Λ) :
     ContinuousOn (fun z => (torChartDeriv Λ p z : E3 →L[ℝ] E3))
-      (torPi Λ ⁻¹' (chartAt E3 p).source) := by
-  have hφ : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (extChartAt 𝓘(ℝ, E3) p ∘ torPi Λ)
-      (torPi Λ ⁻¹' (chartAt E3 p).source) :=
-    (contMDiffOn_extChartAt).comp (contMDiff_torPi Λ).contMDiffOn (fun _ hz => hz)
+      (DifferentialGeometry.FlatTorus.torPi Λ ⁻¹' (chartAt E3 p).source) := by
+  have hφ : ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, E3) ∞ (extChartAt 𝓘(ℝ, E3) p ∘ DifferentialGeometry.FlatTorus.torPi Λ)
+      (DifferentialGeometry.FlatTorus.torPi Λ ⁻¹' (chartAt E3 p).source) :=
+    (contMDiffOn_extChartAt).comp (DifferentialGeometry.FlatTorus.contMDiff_torPi Λ).contMDiffOn (fun _ hz => hz)
   have hd := (contMDiffOn_iff_contDiffOn.mp hφ).continuousOn_fderiv_of_isOpen
     (isOpen_torChartPre Λ p) (by simp)
   exact hd.congr fun z hz => torChartDeriv_eq Λ p hz
 
-def torOrientationVal (y : Tor Λ) : Orientation ℝ E3 (Fin (Module.finrank ℝ E3)) :=
+def torOrientationVal (y : DifferentialGeometry.FlatTorus.Tor Λ) : Orientation ℝ E3 (Fin (Module.finrank ℝ E3)) :=
   Orientation.map _ (torPiDeriv Λ (torLift Λ y)).toLinearEquiv e3Orientation
 
-theorem torOrientationVal_chart (p : Tor Λ) (z : E3)
-    (hz : torPi Λ z ∈ (chartAt E3 p).source) :
+theorem torOrientationVal_chart (p : DifferentialGeometry.FlatTorus.Tor Λ) (z : E3)
+    (hz : DifferentialGeometry.FlatTorus.torPi Λ z ∈ (chartAt E3 p).source) :
     Orientation.map (Fin (Module.finrank ℝ E3))
-        (preferredChartTangentEquiv 𝓘(ℝ, E3) p (torPi Λ z) hz).toLinearEquiv
-        (torOrientationVal Λ (torPi Λ z)) =
+        (preferredChartTangentEquiv 𝓘(ℝ, E3) p (DifferentialGeometry.FlatTorus.torPi Λ z) hz).toLinearEquiv
+        (torOrientationVal Λ (DifferentialGeometry.FlatTorus.torPi Λ z)) =
       Orientation.map (Fin (Module.finrank ℝ E3)) (torChartDeriv Λ p z).toLinearEquiv
         e3Orientation := by
-  obtain ⟨m, hm⟩ := torPi_eq_iff.mp (torPi_torLift Λ (torPi Λ z)).symm
-  have hderiv : torPiDeriv Λ (torLift Λ (torPi Λ z)) =
+  obtain ⟨m, hm⟩ := DifferentialGeometry.FlatTorus.torPi_eq_iff.mp (torPi_torLift Λ (DifferentialGeometry.FlatTorus.torPi Λ z)).symm
+  have hderiv : torPiDeriv Λ (torLift Λ (DifferentialGeometry.FlatTorus.torPi Λ z)) =
       torPiDeriv Λ z :=
     (congrArg (torPiDeriv Λ) hm).trans (torPiDeriv_add Λ z m)
   rw [torOrientationVal, hderiv,
@@ -163,13 +164,13 @@ attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
 local instance instDiscreteOrientation :
     DiscreteTopology (Orientation ℝ E3 (Fin (Module.finrank ℝ E3))) := ⟨rfl⟩
 
-def torSmoothOrientation : SmoothOrientation 𝓘(ℝ, E3) (Tor Λ) :=
+def torSmoothOrientation : SmoothOrientation 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) :=
   ⟨torOrientationVal Λ, fun p => by
     rw [IsLocallyConstant.iff_eventually_eq]
     intro x
     obtain ⟨x, hx⟩ := x
-    have hxtπ : torPi Λ (torLift Λ x) = x := torPi_torLift Λ x
-    have hxO : torLift Λ x ∈ torPi Λ ⁻¹' (chartAt E3 p).source := by
+    have hxtπ : DifferentialGeometry.FlatTorus.torPi Λ (torLift Λ x) = x := torPi_torLift Λ x
+    have hxO : torLift Λ x ∈ DifferentialGeometry.FlatTorus.torPi Λ ⁻¹' (chartAt E3 p).source := by
       rw [Set.mem_preimage, hxtπ]
       exact hx
     let o₁ := Orientation.map (Fin (Module.finrank ℝ E3))
@@ -183,9 +184,9 @@ def torSmoothOrientation : SmoothOrientation 𝓘(ℝ, E3) (Tor Λ) :=
       ((isOpen_discrete {o₁}).mem_nhds rfl)
     have hW : {z | Orientation.map (Fin (Module.finrank ℝ E3))
         (torChartDeriv Λ p z).toLinearEquiv e3Orientation = o₁} ∩
-        torPi Λ ⁻¹' (chartAt E3 p).source ∈ 𝓝 (torLift Λ x) :=
+        DifferentialGeometry.FlatTorus.torPi Λ ⁻¹' (chartAt E3 p).source ∈ 𝓝 (torLift Λ x) :=
       Filter.inter_mem hGx ((isOpen_torChartPre Λ p).mem_nhds hxO)
-    have himg := (torPi_isLocalDiffeomorph Λ).isOpenMap.image_mem_nhds hW
+    have himg := (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ).isOpenMap.image_mem_nhds hW
     rw [hxtπ] at himg
     filter_upwards [(continuous_subtype_val.tendsto ⟨x, hx⟩) himg] with y hy
     obtain ⟨z, ⟨hzG, hzO⟩, hzy⟩ := hy
@@ -195,8 +196,8 @@ def torSmoothOrientation : SmoothOrientation 𝓘(ℝ, E3) (Tor Λ) :=
     rw [h1, h2]
     exact hzG⟩
 
-def torOrientation : ManifoldOrientation 𝓘(ℝ, E3) (Tor Λ) 3 :=
-  cast (congrArg (fun n : ℕ => ManifoldOrientation 𝓘(ℝ, E3) (Tor Λ) n)
+def torOrientation : ManifoldOrientation 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) 3 :=
+  cast (congrArg (fun n : ℕ => ManifoldOrientation 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) n)
       (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3)))
     (exists_manifoldOrientation_eq_of_smoothOrientation 𝓘(ℝ, E3)
       (torSmoothOrientation Λ)).choose

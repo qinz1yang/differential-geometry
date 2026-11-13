@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusFlat
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
@@ -11,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Bundle DifferentialGeometry.MetricGeometry
+open Set Function _root_.Metric Bundle DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open scoped Manifold ContDiff Topology ENNReal
@@ -23,7 +24,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torusMetricSpace
+attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 theorem multiplicity_ratio_nonneg (K r₁ r₂ : ℝ) (hK : K < 0) (h₁ : 0 < r₁)
     (h₂ : 0 < r₂) : 0 ≤ modelVolume K 3 r₁ / modelVolume K 3 r₂ :=
@@ -32,13 +33,13 @@ theorem multiplicity_ratio_nonneg (K r₁ r₂ : ℝ) (hK : K < 0) (h₁ : 0 < r
 
 section Families
 
-variable (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
+variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0 < β 2)
   (hβ2s : β 2 ≤ 1 / 10 ^ 7) (hL2 : Λ.L 2 ≤ R * β 2) (hLp : 8 * R / β 2 ≤ planePeriod Λ)
   (hβ3 : β 3 ≤ 3 / 20)
 
 include hR hβ2 hβ2s hL2 hLp hβ3 in
-theorem torNotMemStratum {k : Fin 4} (hk : k ≠ 2) (p : Tor Λ) :
-    p ∉ scaledSplittingStratum.{0, 0} (fun _ : Tor Λ => R) (fun _ => hR) β k := by
+theorem torNotMemStratum {k : Fin 4} (hk : k ≠ 2) (p : DifferentialGeometry.FlatTorus.Tor Λ) :
+    p ∉ scaledSplittingStratum.{0, 0} (fun _ : DifferentialGeometry.FlatTorus.Tor Λ => R) (fun _ => hR) β k := by
   rw [torStratum_ne_two_empty Λ hR hβ2 (hβ2s.trans (by norm_num)) hβ3 hL2 hLp hk]
   exact notMem_empty p
 
@@ -46,7 +47,7 @@ variable {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc : ℝ}
 
 include hR hβ2 hβ2s hL2 hLp hβ3 in
 def torSlim :
-    SlimFamily (Tor Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
+    SlimFamily (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
       (fun _ => hR) β Δ σs K where
   centres := ∅
   finite_centres := finite_empty
@@ -61,7 +62,7 @@ def torSlim :
 
 include hR hβ2 hβ2s hL2 hLp hβ3 in
 def torEdge (hb : b ≤ 1 / 6) (hs : s ≤ 1 / 7) (hbs : b + s ≤ 1 / 100) :
-    EdgeFamily (Tor Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
+    EdgeFamily (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
       (fun _ => hR) β Δ σc μ b s b' s' ε γc βc where
   centres := ∅
   finite_centres := finite_empty
@@ -85,8 +86,8 @@ variable {δ εr e T V : ℝ}
 
 include hR hβ2 hβ2s hL2 hLp hβ3 in
 def torZeroFamily :
-    ZeroModelFamily 𝓘(ℝ, E3) (Tor Λ) (torMetric Λ) (fun _ => R) (fun _ => hR) β
-      (fun _ : Tor Λ => Tor Λ) (fun _ : Tor Λ => PUnit.{1})
+    ZeroModelFamily 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (fun _ => R) (fun _ => hR) β
+      (fun _ : DifferentialGeometry.FlatTorus.Tor Λ => DifferentialGeometry.FlatTorus.Tor Λ) (fun _ : DifferentialGeometry.FlatTorus.Tor Λ => PUnit.{1})
       (fun _ => PUnit.unit) δ εr e T V where
   centres := ∅
   finite_centres := finite_empty
@@ -104,7 +105,7 @@ variable (N : ℕ) (hL0 : Λ.L 0 = N * R) (hL1 : Λ.L 1 = N * R)
 
 include hR hβ2 hβ2s hL2 hLp hβ3 hL0 hL1 in
 def torFamilyE (hb : b ≤ 1 / 6) (hs : s ≤ 1 / 7) (hbs : b + s ≤ 1 / 100) :
-    LocalChartFamilyE (Tor Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
+    LocalChartFamilyE (DifferentialGeometry.FlatTorus.Tor Λ) (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist Λ) (fun _ => R)
       (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ where
   contMDiff_scale := contMDiff_const
   lipschitz_scale := (LipschitzWith.const R).weaken zero_le

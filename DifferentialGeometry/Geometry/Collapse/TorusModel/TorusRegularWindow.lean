@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusBallVolume
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularChartFamily
 public import DifferentialGeometry.Geometry.Collapse.VolumeScaleWindow
@@ -11,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric
+open Set Function _root_.Metric
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -22,22 +23,22 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] torusMetricSpace
+attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
-theorem torWindowOne_of_numbers (Λ : TorusPeriods) {w w' : ℝ} (hw : 0 < w)
+theorem torWindowOne_of_numbers (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {w w' : ℝ} (hw : 0 < w)
     (hwc : w < 4 * Real.pi / 3) (hw' : 0 < w') (hw'1 : w' < 729 / 1000)
     (hw'f : w' < Λ.L 2) (hN0 : 1 ≤ Λ.L 0) (hN1 : 1 ≤ Λ.L 1) (hvol : 4 * Λ.L 2 ≤ w)
-    (p : Tor Λ) :
-    firstVolumeScale (torMetric Λ) p w / 2 < 1 ∧
-      1 < 2 * firstVolumeScale (torMetric Λ) p w' := by
+    (p : DifferentialGeometry.FlatTorus.Tor Λ) :
+    firstVolumeScale (DifferentialGeometry.FlatTorus.torMetric Λ) p w / 2 < 1 ∧
+      1 < 2 * firstVolumeScale (DifferentialGeometry.FlatTorus.torMetric Λ) p w' := by
   have hw'c : w' < 4 * Real.pi / 3 := by
     have := Real.pi_gt_three
     linarith
-  obtain ⟨x, rfl⟩ := torPi_surjective Λ p
+  obtain ⟨x, rfl⟩ := DifferentialGeometry.FlatTorus.torPi_surjective Λ p
   have hf := Λ.pos 2
-  refine (firstVolumeScale_window_one_iff (g := torMetric Λ) (p := torPi Λ x)
+  refine (firstVolumeScale_window_one_iff (g := DifferentialGeometry.FlatTorus.torMetric Λ) (p := DifferentialGeometry.FlatTorus.torPi Λ x)
     finrank_euclideanSpace_fin hw hwc hw' hw'c).mpr ⟨⟨1, one_pos, by norm_num, ?_⟩, ?_⟩
-  · have h := ballVolume_torMetric_toReal_le_slab Λ (torPi Λ x) one_pos
+  · have h := ballVolume_torMetric_toReal_le_slab Λ (DifferentialGeometry.FlatTorus.torPi Λ x) one_pos
     nlinarith
   · intro r hr hr2
     by_cases hrf : r ≤ Λ.L 2
@@ -55,21 +56,21 @@ theorem torWindowOne_of_numbers (Λ : TorusPeriods) {w w' : ℝ} (hw : 0 < w)
         _ < 729 / 1000 * Λ.L 2 * r ^ 2 := mul_lt_mul_of_pos_right h2 hr2'
         _ ≤ _ := h
 
-theorem torWindow_right_fibre (Λ : TorusPeriods) {w' : ℝ} (hw' : 0 < w')
-    (hw'c : w' < 4 * Real.pi / 3) (p : Tor Λ)
-    (hwin : 1 < 2 * firstVolumeScale (torMetric Λ) p w') : w' / 8 < Λ.L 2 := by
-  have h1 := (lt_firstVolumeScale_iff (g := torMetric Λ) (p := p) (c := 1 / 2)
+theorem torWindow_right_fibre (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {w' : ℝ} (hw' : 0 < w')
+    (hw'c : w' < 4 * Real.pi / 3) (p : DifferentialGeometry.FlatTorus.Tor Λ)
+    (hwin : 1 < 2 * firstVolumeScale (DifferentialGeometry.FlatTorus.torMetric Λ) p w') : w' / 8 < Λ.L 2 := by
+  have h1 := (lt_firstVolumeScale_iff (g := DifferentialGeometry.FlatTorus.torMetric Λ) (p := p) (c := 1 / 2)
     finrank_euclideanSpace_fin hw' hw'c).mp (by linarith) (1 / 2) (by norm_num) le_rfl
   have h2 := ballVolume_torMetric_toReal_le_slab Λ p (r := 1 / 2) (by norm_num)
   nlinarith
 
-theorem torWindow_left_fails (Λ : TorusPeriods) {w : ℝ} (hw : 0 < w)
+theorem torWindow_left_fails (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {w : ℝ} (hw : 0 < w)
     (hwc : w < 4 * Real.pi / 3) (hw7 : w ≤ 7 / 10) (hN0 : 2 ≤ Λ.L 0) (hN1 : 2 ≤ Λ.L 1)
-    (hf : 11 / 4 * w ≤ Λ.L 2) (p : Tor Λ) :
-    ¬ (firstVolumeScale (torMetric Λ) p w / 2 < 1) := by
-  obtain ⟨x, rfl⟩ := torPi_surjective Λ p
+    (hf : 11 / 4 * w ≤ Λ.L 2) (p : DifferentialGeometry.FlatTorus.Tor Λ) :
+    ¬ (firstVolumeScale (DifferentialGeometry.FlatTorus.torMetric Λ) p w / 2 < 1) := by
+  obtain ⟨x, rfl⟩ := DifferentialGeometry.FlatTorus.torPi_surjective Λ p
   have hf0 := Λ.pos 2
-  have hlt := (lt_firstVolumeScale_iff (g := torMetric Λ) (p := torPi Λ x)
+  have hlt := (lt_firstVolumeScale_iff (g := DifferentialGeometry.FlatTorus.torMetric Λ) (p := DifferentialGeometry.FlatTorus.torPi Λ x)
     (c := 2) finrank_euclideanSpace_fin hw hwc).mpr ?_
   · intro h
     linarith
@@ -94,7 +95,7 @@ section Register
 variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} {st : ClosedStage D}
   (L : ClosedStaticChoices D T st)
 
-def torusRegularWindowPeriods (β₂ w : ℝ) (hβ₂ : 0 < β₂) (hw : 0 < w) : TorusPeriods where
+def torusRegularWindowPeriods (β₂ w : ℝ) (hβ₂ : 0 < β₂) (hw : 0 < w) : DifferentialGeometry.FlatTorus.LatticePeriods where
   L := ![(torRegSide β₂ : ℝ), (torRegSide β₂ : ℝ), min β₂ (w / 4)]
   pos := by
     have hN : (0 : ℝ) < torRegSide β₂ := Nat.cast_pos.mpr (torRegSide_pos hβ₂)
@@ -131,12 +132,12 @@ theorem torRegPeriodsF_plane :
 
 end Periods
 
-theorem ClosedStaticChoices.torWindowF (p : Tor (torusRegularWindowPeriods L.excl.β₂ L.scale.w
+theorem ClosedStaticChoices.torWindowF (p : DifferentialGeometry.FlatTorus.Tor (torusRegularWindowPeriods L.excl.β₂ L.scale.w
     L.β₂_pos L.w_pos)) :
-    firstVolumeScale (torMetric (torusRegularWindowPeriods L.excl.β₂ L.scale.w L.β₂_pos L.w_pos))
+    firstVolumeScale (DifferentialGeometry.FlatTorus.torMetric (torusRegularWindowPeriods L.excl.β₂ L.scale.w L.β₂_pos L.w_pos))
         p L.scale.w / 2 < 1 ∧
       1 < 2 * firstVolumeScale
-        (torMetric (torusRegularWindowPeriods L.excl.β₂ L.scale.w L.β₂_pos L.w_pos)) p
+        (DifferentialGeometry.FlatTorus.torMetric (torusRegularWindowPeriods L.excl.β₂ L.scale.w L.β₂_pos L.w_pos)) p
         (closedWPrime L.scale) := by
   have hβ := L.β₂_pos
   have hβ1 : L.excl.β₂ < 1 := L.β₂_lt.trans_le ((min_le_right _ _).trans (by norm_num))
@@ -173,10 +174,10 @@ theorem ClosedStaticChoices.torWindowF (p : Tor (torusRegularWindowPeriods L.exc
     linarith
 
 theorem ClosedStaticChoices.torWindowOld_holds (hw4 : 4 * L.excl.β₂ ≤ L.scale.w)
-    (p : Tor (torusRegularPeriods L.excl.β₂ L.β₂_pos)) :
-    firstVolumeScale (torMetric (torusRegularPeriods L.excl.β₂ L.β₂_pos)) p L.scale.w / 2
+    (p : DifferentialGeometry.FlatTorus.Tor (torusRegularPeriods L.excl.β₂ L.β₂_pos)) :
+    firstVolumeScale (DifferentialGeometry.FlatTorus.torMetric (torusRegularPeriods L.excl.β₂ L.β₂_pos)) p L.scale.w / 2
         < 1 ∧
-      1 < 2 * firstVolumeScale (torMetric (torusRegularPeriods L.excl.β₂ L.β₂_pos)) p
+      1 < 2 * firstVolumeScale (DifferentialGeometry.FlatTorus.torMetric (torusRegularPeriods L.excl.β₂ L.β₂_pos)) p
         (closedWPrime L.scale) := by
   have hβ := L.β₂_pos
   have hβ1 : L.excl.β₂ < 1 := L.β₂_lt.trans_le ((min_le_right _ _).trans (by norm_num))
@@ -204,8 +205,8 @@ theorem ClosedStaticChoices.torWindowOld_holds (hw4 : 4 * L.excl.β₂ ≤ L.sca
   · simpa [torusRegularPeriods] using hw4
 
 theorem ClosedStaticChoices.torWindowOld_fails (hw3 : L.scale.w ≤ 3 / 10 * L.excl.β₂)
-    (p : Tor (torusRegularPeriods L.excl.β₂ L.β₂_pos)) :
-    ¬ (firstVolumeScale (torMetric (torusRegularPeriods L.excl.β₂ L.β₂_pos)) p L.scale.w / 2
+    (p : DifferentialGeometry.FlatTorus.Tor (torusRegularPeriods L.excl.β₂ L.β₂_pos)) :
+    ¬ (firstVolumeScale (DifferentialGeometry.FlatTorus.torMetric (torusRegularPeriods L.excl.β₂ L.β₂_pos)) p L.scale.w / 2
         < 1) := by
   have hβ := L.β₂_pos
   have hβ6 : L.excl.β₂ < 1 / 10 ^ 6 := L.β₂_lt.trans_le (min_le_right _ _)
@@ -232,16 +233,16 @@ variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} (R : ClosedStaticR
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC D))
   (hlc : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0})
 
-abbrev torRegPeriodsR : TorusPeriods :=
+abbrev torRegPeriodsR : DifferentialGeometry.FlatTorus.LatticePeriods :=
   torusRegularWindowPeriods R.later.excl.β₂ R.later.scale.w R.later.β₂_pos R.later.w_pos
 
 abbrev torRegTorusF : Type :=
-  Tor (torRegPeriodsR R)
+  DifferentialGeometry.FlatTorus.Tor (torRegPeriodsR R)
 
 def torusRegularWindowChartFamily (Kf : ℕ) (δ εr Λz : ℝ) :
     LocalChartFamilyWithZeroCurvatureAndEdgeSections (torRegTorusF R)
-      (torMetric (torRegPeriodsR R))
-      (torusMetricSpace_riemannianEDist_eq_dist (torRegPeriodsR R))
+      (DifferentialGeometry.FlatTorus.torMetric (torRegPeriodsR R))
+      (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist (torRegPeriodsR R))
       (fun _ => (1 : ℝ)) (fun _ => one_pos) R.later.scale.Λ R.β R.later.excl.Δ
       R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc
@@ -260,12 +261,12 @@ def torusRegularWindowChartFamily (Kf : ℕ) (δ εr Λz : ℝ) :
 include hT hlc in
 theorem torusRegularWindow_volumeScale_and_nonempty_chartFamily (Kf : ℕ) (δ εr Λz : ℝ) :
     (∀ p : torRegTorusF R,
-      firstVolumeScale (torMetric (torRegPeriodsR R)) p R.later.scale.w / 2 < 1 ∧
-        1 < 2 * firstVolumeScale (torMetric (torRegPeriodsR R)) p
+      firstVolumeScale (DifferentialGeometry.FlatTorus.torMetric (torRegPeriodsR R)) p R.later.scale.w / 2 < 1 ∧
+        1 < 2 * firstVolumeScale (DifferentialGeometry.FlatTorus.torMetric (torRegPeriodsR R)) p
           (closedWPrime R.later.scale)) ∧
       Nonempty (LocalChartFamilyWithZeroCurvatureAndEdgeSections (torRegTorusF R)
-        (torMetric (torRegPeriodsR R))
-        (torusMetricSpace_riemannianEDist_eq_dist (torRegPeriodsR R))
+        (DifferentialGeometry.FlatTorus.torMetric (torRegPeriodsR R))
+        (DifferentialGeometry.FlatTorus.torusMetricSpace_riemannianEDist_eq_dist (torRegPeriodsR R))
         (fun _ => (1 : ℝ)) (fun _ => one_pos) R.later.scale.Λ R.β R.later.excl.Δ
         R.later.err.co.qs Kf R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
         R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc
@@ -277,8 +278,8 @@ theorem torusRegularWindow_volumeScale_and_nonempty_chartFamily (Kf : ℕ) (δ �
 end Packets
 
 theorem exists_register_torWindowOld_fails (D : ClosedEarlyData) (T : ClosedStaticThresholds D) :
-    ∃ R : ClosedStaticRegister D T, ∀ p : Tor (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos),
-      ¬ (firstVolumeScale (torMetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos)) p
+    ∃ R : ClosedStaticRegister D T, ∀ p : DifferentialGeometry.FlatTorus.Tor (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos),
+      ¬ (firstVolumeScale (DifferentialGeometry.FlatTorus.torMetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos)) p
         R.later.scale.w / 2 < 1) := by
   obtain ⟨st⟩ := exists_closedStage D
   obtain ⟨la, hla⟩ := exists_closedLater_smallW D T st
