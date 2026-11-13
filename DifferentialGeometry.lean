@@ -33,7 +33,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.ReciprocalShortening
 public import DifferentialGeometry.Analysis.Asymptotics.RescaledLimit
 public import DifferentialGeometry.Analysis.Asymptotics.ScaleCover
 public import DifferentialGeometry.Analysis.Asymptotics.ScaleSeparation
-public import DifferentialGeometry.Analysis.Asymptotics.SelectionScaling
 public import DifferentialGeometry.Analysis.Asymptotics.SmallDrop
 public import DifferentialGeometry.Analysis.Asymptotics.SqrtStepBounds
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
@@ -21668,7 +21667,6 @@ public import DifferentialGeometry.Geometry.Neck.Orientation
 public import DifferentialGeometry.Geometry.Neck.Oscillation
 public import DifferentialGeometry.Geometry.Neck.OverlapBand
 public import DifferentialGeometry.Geometry.Neck.OverlapOrientation
-public import DifferentialGeometry.Geometry.Neck.PinchingDatum
 public import DifferentialGeometry.Geometry.Neck.PointedNormalizedDetection
 public import DifferentialGeometry.Geometry.Neck.PointwiseChart
 public import DifferentialGeometry.Geometry.Neck.PointwiseMetric

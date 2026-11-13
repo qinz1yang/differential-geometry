@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Analysis.Asymptotics.SelectionScaling
 public import DifferentialGeometry.Analysis.Calculus.SelectionScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
