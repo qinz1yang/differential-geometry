@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesSubmersion
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionSlim
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
@@ -111,7 +112,7 @@ theorem ambient_range_le (st : Fin 3)
       ‖(ContinuousLinearMap.id ℝ (BoundaryAmbient S.IntTag
         (Fin S.boundaryCollar.cusp.count))) v‖ := fun v _ => by simp
   have hε : Ξ st / 3 < 1 := by have := O.eps_le; linarith
-  obtain ⟨Tm, hTm, hdim, -⟩ := StageOutput.ambient_tangent_coframe
+  obtain ⟨Tm, hTm, hdim, -⟩ := _root_.DifferentialGeometry.MetricGeometry.CloudManifold.ambient_tangent_coframe
     (E := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) O ⟨x, hx⟩ hz
     (ContinuousLinearMap.id ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)))
     hid (m := 1) hmm hε

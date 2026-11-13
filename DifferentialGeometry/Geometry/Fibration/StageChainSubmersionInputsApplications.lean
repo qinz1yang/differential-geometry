@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
 public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
@@ -30,7 +31,7 @@ theorem StageOutput.ambient_injOn_tangent {H E : Type*} [NormedAddCommGroup H]
     ∃ Tm : Submodule ℝ H, LinearMap.range (fderiv ℝ O.ambient z : H →ₗ[ℝ] H) ≤ Tm ∧
       Module.finrank ℝ Tm = Module.finrank ℝ (P x) ∧ Set.InjOn u Tm := by
   obtain ⟨Tm, hle, hdim, hcf⟩ :=
-    Collapse.StageOutput.ambient_tangent_coframe O x hz u hu hm hεm
+    _root_.DifferentialGeometry.MetricGeometry.CloudManifold.ambient_tangent_coframe O x hz u hu hm hεm
   refine ⟨Tm, hle, hdim, fun a ha b hb hab => ?_⟩
   have hε := O.eps_pos
   have h := hcf (a - b) (Tm.sub_mem ha hb)

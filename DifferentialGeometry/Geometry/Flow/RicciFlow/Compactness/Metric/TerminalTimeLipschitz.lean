@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.So
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalCovariantBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.CovariantBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.TimeLipschitz
 public import DifferentialGeometry.Geometry.Metric.Family.UniformComparison
@@ -91,7 +92,7 @@ theorem exists_local_metric_time_lipschitz_before_terminal
     fun t ht => hslab ⟨had.le.trans (hdc.le.trans ht.1), ht.2⟩
   have hcbreg : Set.Ico c b ⊆ D.regular :=
     fun t ht => hreg ⟨had.trans (hdc.trans_le ht.1), ht.2⟩
-  have hbound := metric_covariant_bounds_of_local_curvature_bounds S hS hcbslab hcbreg
+  have hbound := _root_.DifferentialGeometry.PDE.RicciFlow.Estimates.metric_covariant_bounds_of_local_curvature_bounds S hS hcbslab hcbreg
     hV hVc (S.base.metric c) C₀
     (fun m t ht x hx => hcurv m t ⟨hdc.trans_le ht.1, ht.2⟩ x hx) hK₁ hK₁V
   choose C _hC0 hC using hbound

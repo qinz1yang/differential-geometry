@@ -9318,6 +9318,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Family.ParameterCo
 public import DifferentialGeometry.Geometry.Comparison.Volume.Family.SmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstScaleStrictAnti
+public import DifferentialGeometry.Geometry.Comparison.Volume.FlatNoncollapsed
 public import DifferentialGeometry.Geometry.Comparison.Volume.HalfEuclideanScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicGrowth
 public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
@@ -11737,6 +11738,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalMetricTimeLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalPullDistanceComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.CovariantBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.TimeDifference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.TimeLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
@@ -19792,6 +19794,7 @@ public import DifferentialGeometry.Geometry.Metric.CloudManifoldFlat
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldLocality
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldLocalityFlat
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldMarkedPoint
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
 public import DifferentialGeometry.Geometry.Metric.CloudNormalGraphJets
 public import DifferentialGeometry.Geometry.Metric.CloudNormalSpan
 public import DifferentialGeometry.Geometry.Metric.CloudNormalizedBallCutoffs
@@ -20793,6 +20796,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianModelCov
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.HamiltonNormalizationLimit
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Mass
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCurvatureRank
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification

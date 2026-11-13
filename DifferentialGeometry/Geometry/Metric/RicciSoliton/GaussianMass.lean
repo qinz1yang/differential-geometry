@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 
 @[expose] public section
 
@@ -110,5 +111,49 @@ theorem normalizedGradientRicciSoliton_lintegral_exp_neg_of_scalar_eq_zero
   isGaussianGradientRicciSoliton_lintegral_exp_neg_of_hamiltonNormalized
     (normalizedGradientRicciSoliton_isGaussian_of_scalar_eq_zero h hx)
     (normalizedGradientRicciSoliton_hamilton_normalized h)
+
+namespace Metric.RicciSoliton
+
+theorem normalizedShrinkerMass_gaussian :
+    normalizedShrinkerMass (I := 𝓘(ℝ, E)) (euclideanMetric (E := E))
+      (gaussianPotential (E := E)) = 1 := by
+  let q : E → ℝ := fun x => Real.exp (-(1 / 4 : ℝ) * ‖x‖ ^ 2)
+  have hi : (∫ x, q x) =
+      (4 * Real.pi) ^ ((Module.finrank ℝ E : ℝ) / 2) := by
+    have h := GaussianFourier.integral_rexp_neg_mul_sq_norm
+      (V := E) (b := (1 / 4 : ℝ)) (by norm_num)
+    rw [show Real.pi / (1 / 4 : ℝ) = 4 * Real.pi by ring] at h
+    exact h
+  have hqi : Integrable q := Integrable.of_integral_ne_zero (by
+    rw [hi]
+    exact (Real.rpow_pos_of_pos (by positivity) _).ne')
+  have hqpos : 0 ≤ᵐ[volume] q :=
+    Filter.Eventually.of_forall (fun x => Real.exp_nonneg _)
+  have hL : (∫⁻ x, ENNReal.ofReal (q x)) =
+      ENNReal.ofReal ((4 * Real.pi) ^ ((Module.finrank ℝ E : ℝ) / 2)) := by
+    rw [← ofReal_integral_eq_lintegral_ofReal hqi hqpos, hi]
+  let c : ℝ := ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)
+  have hpoint (x : E) : Real.exp (-gaussianPotential x - c) =
+      Real.exp (-c) * q x := by
+    rw [← Real.exp_add]
+    congr 1
+    rw [gaussianPotential_apply]
+    ring
+  have hfactor : Real.exp (-c) =
+      (4 * Real.pi) ^ (-((Module.finrank ℝ E : ℝ) / 2)) := by
+    rw [Real.rpow_def_of_pos (by positivity : (0 : ℝ) < 4 * Real.pi)]
+    congr 1
+    dsimp only [c]
+    ring
+  unfold normalizedShrinkerMass
+  rw [riemannianVolumeMeasure_euclideanMetric]
+  change (∫⁻ x, ENNReal.ofReal (Real.exp (-gaussianPotential x - c))) = 1
+  simp_rw [hpoint, ENNReal.ofReal_mul (Real.exp_nonneg _)]
+  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, hL,
+    ← ENNReal.ofReal_mul (Real.exp_nonneg _), hfactor,
+    ← Real.rpow_add (by positivity : (0 : ℝ) < 4 * Real.pi)]
+  simp
+
+end Metric.RicciSoliton
 
 end DifferentialGeometry.Geometry

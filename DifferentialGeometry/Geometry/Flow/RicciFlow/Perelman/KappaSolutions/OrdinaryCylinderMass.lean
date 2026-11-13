@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Asymptotic
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Mass
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 @[expose] public section
@@ -41,7 +42,8 @@ theorem normalizedShrinkerMass_eq_of_ordinary_cylinder
     (hmetric : Diffeomorph.pullbackMetricCross g d = scalarOneShrinkingCylinderMetric 0 (by norm_num))
     (hpotential : ∀ z : SpatialNeckCylinder, f (d z) = 1 + z.2 ^ 2 / 4) :
     normalizedShrinkerMass g f = ENNReal.ofReal (2 * Real.exp (-1)) := by
-  rw [normalizedShrinkerMass_pullbackMetricCross (L := P) (by simp) g f d,
+  rw [normalizedShrinkerMass_pullbackMetricCross (M := P.M) (N := SpatialNeckCylinder)
+    (by simp) g f d,
     hmetric, scalarOneShrinkingCylinderMetric_zero_eq_roundShrinker]
   convert normalizedShrinkerMass_roundThreeCylinderShrinker using 2
   funext z

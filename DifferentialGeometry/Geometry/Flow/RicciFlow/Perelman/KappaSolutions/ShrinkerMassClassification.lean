@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CompactRankReduction
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Mass
 public import DifferentialGeometry.Geometry.Operator.ModelChange
 
 @[expose] public section
@@ -259,37 +260,6 @@ theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompact_mass
     exact Or.inl ⟨hcompact, hround.1, hround.2⟩
   · exact Or.inr (hnoncompactMass hcompact)
 
-omit [CompleteSpace E] [I.Boundaryless] in
-theorem normalizedShrinkerMass_pullbackMetricCross
-    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
-    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
-    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
-    [T2Space N] [SigmaCompactSpace N]
-    (hfin : Module.finrank ℝ E = Module.finrank ℝ E')
-    (g : SmoothRiemannianMetric I L.M) (f : C^∞⟮I, L.M; ℝ⟯)
-    (e : N ≃ₘ⟮J, I⟯ L.M) :
-    normalizedShrinkerMass (I := I) (M := L.M) g f =
-      normalizedShrinkerMass (I := J) (M := N) (Diffeomorph.pullbackMetricCross g e)
-        (fun y => f (e y)) := by
-  let _ : MeasurableSpace L.M := borel L.M
-  let _ : BorelSpace L.M := ⟨rfl⟩
-  let _ : MeasurableSpace N := borel N
-  let _ : BorelSpace N := ⟨rfl⟩
-  unfold normalizedShrinkerMass
-  rw [hfin]
-  rw [DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_pullback_cross
-    (I := J) (J := I) (M := N) (N := L.M) g e]
-  have hmeas : Measurable (fun y : N => ENNReal.ofReal (Real.exp
-      (-(f (e y)) - ((Module.finrank ℝ E' : ℝ) / 2) * Real.log (4 * Real.pi)))) :=
-    ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp
-      (((f.contMDiff.continuous.measurable.comp e.contMDiff.continuous.measurable).neg).sub
-        measurable_const))
-  rw [MeasureTheory.lintegral_map
-    (μ := DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := L.M) g)
-    (g := (e.symm : L.M → N)) hmeas e.symm.contMDiff.continuous.measurable]
-  refine MeasureTheory.lintegral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  simp only [Diffeomorph.apply_symm_apply]
-
 def NoncompactShrinkerIsometryModels
     (g : SmoothRiemannianMetric I L.M) (f : C^∞⟮I, L.M; ℝ⟯) : Prop :=
   (∃ e : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) ≃ₘ⟮
@@ -341,7 +311,7 @@ theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompactModels
     calc normalizedShrinkerMass L.metric f
         = normalizedShrinkerMass (Diffeomorph.pullbackMetricCross L.metric e)
             (fun y => f (e y)) :=
-          normalizedShrinkerMass_pullbackMetricCross (I := I) (L := L)
+          normalizedShrinkerMass_pullbackMetricCross (I := I) (M := L.M)
             (J := (𝓡 2).prod 𝓘(ℝ, ℝ))
             (N := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)
             hfin L.metric f e
@@ -356,7 +326,7 @@ theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompactModels
     calc normalizedShrinkerMass L.metric f
         = normalizedShrinkerMass (Diffeomorph.pullbackMetricCross L.metric e)
             (fun y => f (e y)) :=
-          normalizedShrinkerMass_pullbackMetricCross (I := I) (L := L)
+          normalizedShrinkerMass_pullbackMetricCross (I := I) (M := L.M)
             (J := (𝓡 2).prod 𝓘(ℝ, ℝ)) (N := RealProjectivePlane × ℝ)
             hfin L.metric f e
       _ = normalizedShrinkerMass
@@ -372,7 +342,7 @@ theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompactModels
     calc normalizedShrinkerMass L.metric f
         = normalizedShrinkerMass (Diffeomorph.pullbackMetricCross L.metric e)
             (fun y => f (e y)) :=
-          normalizedShrinkerMass_pullbackMetricCross (I := I) (L := L)
+          normalizedShrinkerMass_pullbackMetricCross (I := I) (M := L.M)
             (J := (𝓡 2).prod 𝓘(ℝ, ℝ)) (N := CylinderDiagonalQuotient)
             hfin L.metric f e
       _ = normalizedShrinkerMass cylinderDiagonalQuotientMetric

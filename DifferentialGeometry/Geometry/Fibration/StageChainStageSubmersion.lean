@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
 public import DifferentialGeometry.Analysis.InnerProductSpace.StageRankComparison
 public import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
 public import DifferentialGeometry.Geometry.Fibration.StageChainChartEdge
@@ -134,7 +135,7 @@ theorem circle_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw
     have h := h06 v hv
     rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
     linarith
-  obtain ⟨Tm, hQT, hTdim, hcof⟩ := StageOutput.ambient_tangent_coframe O ⟨_, hx⟩ (mem_ball_self hrx)
+  obtain ⟨Tm, hQT, hTdim, hcof⟩ := _root_.DifferentialGeometry.MetricGeometry.CloudManifold.ambient_tangent_coframe O ⟨_, hx⟩ (mem_ball_self hrx)
     (gafCircleVector P.toLocalChartAtlas j) (norm_blockVectorCLM_le _) hm
     (R.eps_lt_margin 0).2
   have hm0 : 0 < 1 / (2 * gafGraphOmega) - Ξ 0 / 3 := by
@@ -302,7 +303,7 @@ theorem edge_stage_finish (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw
   have hεos := (R.os 1).1
   have he2 := (R.os 1).2.2
   have hQ := (O.ambient_value_deriv hx hz).2.2
-  refine (StageOutput.ambient_tangent_coframe O ⟨_, hx⟩ hz
+  refine (_root_.DifferentialGeometry.MetricGeometry.CloudManifold.ambient_tangent_coframe O ⟨_, hx⟩ hz
     (axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (norm_edgeAxis_le j) hm
     (R.eps_lt_margin 1).2).elim fun Tm hT => ?_
   have hm0 : 0 < 1 / (2 * gafGraphOmega) - Ξ 1 / 3 := by

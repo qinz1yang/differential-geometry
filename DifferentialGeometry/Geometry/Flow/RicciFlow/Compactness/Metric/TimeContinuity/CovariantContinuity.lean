@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalCovariantBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.CovariantBounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Convergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import all Mathlib.Algebra.Group.Basic
@@ -51,8 +52,7 @@ open _root_.Bundle Filter Set DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 open Perelman.CanonicalNeighborhood.FiniteHorn
-  (exists_local_curvature_derivative_bounds_before_terminal
-    metric_covariant_bounds_of_local_curvature_bounds)
+  (exists_local_curvature_derivative_bounds_before_terminal)
 
 section Regular
 
@@ -117,7 +117,7 @@ theorem solution_metricCovDeriv_component_continuousWithinAt_terminal
   let c := (d + b) / 2
   have hdc : d < c := by dsimp [c]; linarith
   have hcb : c < b := by dsimp [c]; linarith
-  have hbounds := metric_covariant_bounds_of_local_curvature_bounds
+  have hbounds := _root_.DifferentialGeometry.PDE.RicciFlow.Estimates.metric_covariant_bounds_of_local_curvature_bounds
     S hS (a := c) (b := b)
     (fun t ht => hslab ⟨had.le.trans (hdc.le.trans ht.1), ht.2⟩)
     (fun t ht => hregular ⟨had.trans (hdc.trans_le ht.1), ht.2⟩)
