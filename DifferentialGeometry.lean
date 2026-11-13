@@ -602,6 +602,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.LinearEquiv
 public import DifferentialGeometry.Analysis.Calculus.Manifold.LipschitzApproximation
 public import DifferentialGeometry.Analysis.Calculus.Manifold.MixedPartial
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ProductCurve
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Rademacher
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RicciChartDifference
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RiemannChartBounds
@@ -2407,6 +2408,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.HalfSpaceBall
 public import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
 public import DifferentialGeometry.Analysis.Integration.Measure.HausdorffImage
 public import DifferentialGeometry.Analysis.Integration.Measure.IntegralConvergence
+public import DifferentialGeometry.Analysis.Integration.Measure.IteratedIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
 public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
 public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.LipschitzImageIntegral
@@ -4019,6 +4021,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.Measur
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.QuasiMeasurePreserving
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.Transition
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
+public import DifferentialGeometry.Analysis.Sobolev.Chart.CompactSupport
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CovariantDerivativePeeling
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CovariantJetComparison
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartAe

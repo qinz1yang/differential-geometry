@@ -4,6 +4,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Support
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Rademacher
+public import DifferentialGeometry.Analysis.Integration.Measure.IteratedIntegral
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ChartLocality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityGlobalIntegrability
 
@@ -24,20 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 local instance instMeasurableSpacePoleEndpointDensityGlobalLipschitz : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-private theorem ae_mdifferentiableAt_slice_of_chart_locallyLipschitzOn
-    [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M]
-    {P : Type*} [PseudoEMetricSpace P]
-    (g : P → SmoothRiemannianMetric I M) {S : Set P} {ψ : P × M → ℝ}
-    (hψ : ∀ alpha : M, LocallyLipschitzOn (S ×ˢ (extChartAt I alpha).target)
-      (fun z : P × E => ψ (z.1, (extChartAt I alpha).symm z.2)))
-    {t : P} (ht : t ∈ S) :
-    ∀ᵐ x ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) (g t),
-      MDifferentiableAt I 𝓘(ℝ, ℝ) (fun x => ψ (t, x)) x := by
-  apply ae_iff.mpr
-  apply riemannianVolumeMeasure_nondiff_null
-  intro alpha
-  exact locallyLipschitzOn_slice (hψ alpha) ht
 
 private theorem locallyLipschitzOn_chart_mul
     [I.Boundaryless] {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -119,40 +107,6 @@ private theorem tsupport_time_spatial_residual_slice_subset
 
 end DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.Integral.Measure
-
-open Geometry.Operator MeasureTheory
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [SigmaCompactSpace M]
-  {μ : Measure ℝ} [Measure.IsAddHaarMeasure μ]
-
-local instance instMeasurableSpacePoleEndpointDensityGlobalLipschitz2 : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
-local instance instMeasurableSpacePoleEndpointDensityGlobalLipschitz3 : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
-
-private theorem integrable_and_integral_nonneg_of_ae_spatial_integral_eq
-    {T X Y : Type*} [MeasurableSpace T] [mX : MeasurableSpace X] [MeasurableSpace Y]
-    (μ : Measure T) (ν : Measure Y) [SFinite μ] [SFinite ν]
-    (σ : T → Measure X) (Q : T × Y → ℝ) (F : T → X → ℝ)
-    (hQ : Integrable Q (μ.prod ν)) (hQnonneg : 0 ≤ ∫ z, Q z ∂μ.prod ν)
-    (hF : ∀ᵐ t ∂μ, Integrable (F t) (σ t) ∧
-      (∫ x, F t x ∂σ t) = ∫ y, Q (t, y) ∂ν) :
-    (∀ᵐ t ∂μ, Integrable (F t) (σ t)) ∧
-      Integrable (fun t => ∫ x, F t x ∂σ t) μ ∧
-      0 ≤ ∫ t, ∫ x, F t x ∂σ t ∂μ := by
-  have hspatial : ∀ᵐ t ∂μ, Integrable (F t) (σ t) := hF.mono fun _ h => h.1
-  have hintegral : (fun t => ∫ x, F t x ∂σ t) =ᵐ[μ]
-      (fun t => ∫ y, Q (t, y) ∂ν) := hF.mono fun _ h => h.2
-  refine ⟨hspatial, hQ.integral_prod_left.congr hintegral.symm, ?_⟩
-  rw [integral_congr_ae hintegral, ← integral_prod Q hQ]
-  exact hQnonneg
-
-end DifferentialGeometry.Integral.Measure
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set TopologicalSpace MeasureTheory
@@ -396,7 +350,7 @@ private theorem integrable_and_integral_density_subsolution_of_chart_support
         (∫ y, intrinsic t y ∂Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t)) =
           ∫ y, Q (t, y) ∂ν :=
     (ae_restrict_iff' measurableSet_Ioo).mpr htransport
-  have hout := Integral.Measure.integrable_and_integral_nonneg_of_ae_spatial_integral_eq
+  have hout := DifferentialGeometry.Analysis.Integration.Measure.integrable_and_integral_nonneg_of_ae_spatial_integral_eq
     (mX := borel P.M)
     μ ν (fun t => Integral.Measure.riemannianVolumeMeasure (I := I) (M := P.M) (g t))
     Q intrinsic hQIntOpen hQNonnegativeOpen htransportOpen
@@ -537,7 +491,7 @@ theorem integral_poleEndpoint_redDensity_limit_subsolution_of_chart_logarithmic_
   have htest : ∀ᵐ t ∂μ, ∀ᵐ x ∂ν t,
       MDifferentiableAt I 𝓘(ℝ) (fun y => ψ (t, y)) x := by
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
-    exact Geometry.Measure.ae_mdifferentiableAt_slice_of_chart_locallyLipschitzOn
+    exact DifferentialGeometry.Analysis.Calculus.Manifold.ae_mdifferentiableAt_slice_of_chart_locallyLipschitzOn
       g hψ ⟨haa.trans ht.1, ht.2.trans_lt hcc⟩
   have hout := Analysis.integrable_and_integral_parabolic_residual_nonneg_of_chart_integrals
     ρ hρ g μ hK hψK htest density Aop hCfinite
