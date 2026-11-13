@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem seed_window_scale_of_constants
     {H M Δ γ k lam delta : ℝ} (hH : 4 ≤ H) (hM : 0 < M)
@@ -138,4 +138,4 @@ theorem exists_seed_window_scale
   exact seed_window_scale_of_constants hH hM Ctime Cgrad hlam hdelta hJ hHi
     hlamH hlamγ hgrad hkLam hdeltaH htimeDim hdrift
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

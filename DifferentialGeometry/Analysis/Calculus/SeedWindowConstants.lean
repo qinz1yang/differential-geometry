@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem exists_seed_window_constants
     {H M Δ γ : ℝ} (hH : 4 ≤ H) (hM : 0 < M)
@@ -98,4 +98,4 @@ theorem exists_seed_window_constants
     have hpos : 0 < lam * Δ * Real.sqrt H := mul_pos (mul_pos hlam hΔ) hsH
     nlinarith only [hdeltaDrift, hpos]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

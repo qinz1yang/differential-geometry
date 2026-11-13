@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Metric
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 section OneD
 
@@ -77,4 +77,4 @@ theorem landau_1d_lower {f f' f'' : ℝ → E} {a b M0 M2 c : ℝ} (hab : a < b)
 
 end OneD
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

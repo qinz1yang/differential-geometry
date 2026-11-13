@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Filter
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 def stretchCorrection (s : ℝ) : ℝ := Real.smoothTransition (4 * (s - 1/8))
 
@@ -154,9 +154,9 @@ theorem deriv_rho_pos (v : ℝ) : 0 < deriv collarStretchSymm v := by
     Real.smoothTransition.monotone.deriv_nonneg
   linarith
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem rho_neg_half : collarStretchSymm (-1/2) = -1 := by
   unfold collarStretchSymm
@@ -171,4 +171,4 @@ theorem rho_zero : collarStretchSymm 0 = -1/2 := by
   rw [show (1:ℝ) - 0 = 1 by norm_num, show stretchH 1 = 3/2 by
     rw [stretchH_of_ge (by norm_num)]; norm_num]; norm_num
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

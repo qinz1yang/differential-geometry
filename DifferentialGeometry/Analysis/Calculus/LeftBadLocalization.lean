@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Analysis.Calculus
 
 universe u v
 
@@ -104,4 +104,4 @@ theorem LeftLocalizedBadAt.exists_rerun_parameters {T : Type u} {X : T → Type 
   have hh := (lt_div_iff₀ hR).mp hhalf
   exact ⟨t, z, by linarith, hs, hb, by linarith, by linarith, hd⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Analysis.Calculus

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Metric Set
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem norm_fderiv_le_interp {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {g : E → F} {g' : E → E →L[ℝ] F}
@@ -56,4 +56,4 @@ theorem norm_fderiv_le_interp {E F : Type*} [NormedAddCommGroup E] [NormedSpace 
   calc ‖g' x v‖ ≤ (2 * S + M * t * t) * ‖v‖ / t := key
     _ = (2 * S / t + t * M) * ‖v‖ := by field_simp
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

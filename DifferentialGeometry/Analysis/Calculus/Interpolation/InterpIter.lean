@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem iterate_interp (N : ℕ) (a : ℕ → ℝ) {C B ε : ℝ} (hC : 0 ≤ C) (hε : 0 < ε)
     (hε1 : ε ≤ 1) (ha : ∀ j ≤ N + 1, 0 ≤ a j)
@@ -135,4 +135,4 @@ theorem iterate_interp (N : ℕ) (a : ℕ → ℝ) {C B ε : ℝ} (hC : 0 ≤ C)
     _ = lam * D ^ (q j) * ε ^ (1 - (j : ℝ) / (N + 1)) := rfl
     _ ≤ lam * D ^ ((N + 1) * (N + 2)) * ε ^ (1 - (j : ℝ) / (N + 1)) := by gcongr
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Set Filter Topology
 open scoped ContDiff NNReal Nat
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -225,4 +225,4 @@ theorem inverse_jets {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Com
           rw [this]; exact hpos.le
   linarith
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

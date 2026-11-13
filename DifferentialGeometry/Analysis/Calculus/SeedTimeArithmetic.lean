@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 open Filter
 open scoped Topology
@@ -74,4 +74,4 @@ theorem seed_time_normalized_kappa_scale {H t r : ℝ}
   rw [Real.sqrt_mul (half_pos ht).le, sqrt_seed_scale hH hr]
   field_simp [(Real.sqrt_pos.mpr (half_pos ht)).ne', hr.ne']
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

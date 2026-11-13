@@ -12,7 +12,7 @@ set_option autoImplicit false
 open scoped Topology
 open Set Metric Filter
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -157,4 +157,4 @@ theorem calc_C1_small {N : Set (E × E)} {T' : Set E} (hN : IsOpen N) (hT : IsOp
       _ ≤ _ := norm_sub_le _ _
   linarith
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

@@ -10,7 +10,7 @@ noncomputable section
 open Set Filter Topology DifferentialGeometry Manifold TopologicalSpace DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 universe u
 
 theorem local_curve {M D : Type u} [TopologicalSpace M]
@@ -24,4 +24,4 @@ theorem local_curve {M D : Type u} [TopologicalSpace M]
   exact DifferentialGeometry.Analysis.exists_smooth_curve_of_injective_partial_mfderiv
     (I := 𝓡 3) Θ U hΘ hx hinj
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

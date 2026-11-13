@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 open Set Metric
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -224,4 +224,4 @@ theorem landau_ball (N : ℕ) {f : E → F} {x₀ : E} {ρ : ℝ} (hρ : 0 < ρ)
         mul_le_mul_of_nonneg_right (key j hj) (pow_nonneg (div_nonneg (by norm_num) hρ.le) j)
     _ = _ := by ring
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

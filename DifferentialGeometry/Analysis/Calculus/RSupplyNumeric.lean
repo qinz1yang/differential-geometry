@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem rNext_ge_min_mul_rSupply {rSupply Qall cMax : ℝ} (hr : 0 < rSupply)
     (hQ : 0 < Qall) (hc : 0 < cMax) (hQr : Qall ≤ (rSupply ^ 2)⁻¹) :
@@ -33,4 +33,4 @@ theorem rNext_ge_min_mul_rSupply {rSupply Qall cMax : ℝ} (hr : 0 < rSupply)
       _ ≤ 100 * cMax * 1 := mul_le_mul_of_nonneg_left hprod (by positivity)
       _ = 100 * cMax := mul_one _
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Filter
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem seed_primary_aux_scale {Hbase Haux r : ℝ} (haux : 0 < Haux) :
     Hbase * (r ^ 2)⁻¹ = (Hbase / Haux) * (Haux * (r ^ 2)⁻¹) := by
@@ -52,4 +52,4 @@ theorem eventually_auxiliary_window_fits {χ C β0 βbase : ℝ}
   apply (div_le_iff₀ hden).mpr
   nlinarith only [hbound, hbase]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

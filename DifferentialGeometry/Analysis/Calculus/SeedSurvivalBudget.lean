@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem seed_survival_thresholds
     {H0 Kwin m r : ℝ} (hH : 4 ≤ H0) (hKw : 2 * Kwin ≤ H0)
@@ -64,4 +64,4 @@ theorem seed_survival_margin
           ring
         nlinarith only [hdrift']
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

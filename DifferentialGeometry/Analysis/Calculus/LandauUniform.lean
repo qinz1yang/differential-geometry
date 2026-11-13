@@ -9,11 +9,11 @@ public import Mathlib.Order.CompletePartialOrder
 set_option autoImplicit false
 
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 def landauD (C B : ℝ) : ℕ → ℝ
   | 0 => 1
-  | j + 1 => C * (Real.sqrt (LongTime.landauD C B j * B) + LongTime.landauD C B j)
+  | j + 1 => C * (Real.sqrt (landauD C B j * B) + landauD C B j)
 
 theorem one_le_landauD {C B : ℝ} (hC : 1 ≤ C) : ∀ j, 1 ≤ landauD C B j := by
   intro j
@@ -133,4 +133,4 @@ theorem landau_small_uniform (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (hR :
         exact mul_le_mul hDj (hexp.trans hpow) (by positivity) hDmpos.le
     _ = η * r := by field_simp
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Set Filter Topology
 open scoped ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -129,4 +129,4 @@ theorem fderiv_inverse_comp [CompleteSpace E] {u Φ : E → E} {V W : Set E} (hV
   rw [fderiv_comp (Φ x) (by rw [hΨy]; exact hΦd) hΨd, fderiv_id, hfd, hΨy] at h
   rwa [ContinuousLinearMap.one_def]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

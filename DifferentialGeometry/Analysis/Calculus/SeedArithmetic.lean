@@ -7,7 +7,7 @@ public import Mathlib.Tactic
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem seed_threshold_constants (Kb : ℝ) :
     0 < max 4 (2 * Kb) ∧ 3 < max 4 (2 * Kb) ∧
@@ -66,4 +66,4 @@ theorem scalar_le_seed_product {R H C r : ℝ}
     R ≤ C * (H * (r ^ 2)⁻¹) := hR
     _ = (H * C) * (r ^ 2)⁻¹ := by ring
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

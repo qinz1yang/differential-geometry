@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 open Filter
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem thNumericWitness :
     ∃ (c Tn Tno aS R Q σ L : ℕ → ℝ),
@@ -52,4 +52,4 @@ theorem thNumericWitness :
       lt_of_lt_of_le h2 (le_max_left _ _)
     nlinarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Analysis.Calculus

@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Metric Set
 open scoped ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem norm_iteratedFDeriv_succ_le_interp {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {u : E → F} {s : Set E}
@@ -84,4 +84,4 @@ theorem small_iteratedFDeriv_of_norm_le {E F : Type*} [NormedAddCommGroup E] [No
     rw [h3] at key
     linarith
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

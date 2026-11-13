@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Order.Archimedean.Basic
 
 @[expose] public section
 
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.Analysis.Calculus
 set_option autoImplicit false
 
 theorem separate_horizon_profiles :
@@ -32,4 +32,4 @@ theorem finite_horizon_choice_does_not_supply_one_profile :
       0 < δ t ∧ δ t ≤ 1 / B) :=
   ⟨separate_horizon_profiles, no_single_profile⟩
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.Analysis.Calculus

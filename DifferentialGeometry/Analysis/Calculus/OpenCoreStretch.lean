@@ -12,7 +12,7 @@ noncomputable section
 open Set Function DifferentialGeometry DifferentialGeometry.Analysis
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem exists_negative_stretch {r : ℝ} (hr : 0 < r) :
     ∃ D : Diffeomorph 𝓘(ℝ) 𝓘(ℝ)
@@ -107,4 +107,4 @@ theorem compressHeight_surjective_negative {r : ℝ} (hr : 0 < r)
     rwa [Diffeomorph.symm_apply_apply]
   · exact congrArg Subtype.val ((negativeStretch hr).symm_apply_apply x)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus
