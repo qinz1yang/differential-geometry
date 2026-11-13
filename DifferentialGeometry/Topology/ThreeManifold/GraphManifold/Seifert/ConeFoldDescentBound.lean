@@ -176,10 +176,8 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
           ((NormedSpace.fromTangentSpace p₀).symm w)
           ((NormedSpace.fromTangentSpace p₀).symm w)
         rw [mfderiv_eq_fderiv] at hcoord'
-        change coordinateInner .hyperbolicProduct (mobiusLogMap S 0 p₀)
-          (fderiv ℝ (mobiusLogMap S 0) p₀ w) (fderiv ℝ (mobiusLogMap S 0) p₀ w) =
-          coordinateInner .hyperbolicProduct p₀ w w at hcoord'
-        exact hcoord'
+        exact (coordinateModelMetric_inner _ _ _ _).symm.trans
+          (hcoord'.trans (coordinateModelMetric_inner _ _ _ _))
       rw [hcoord] at h
       exact h.trans (le_mul_of_one_le_left (hQ _ _) (le_max_left _ _))
     · push Not at ha hb

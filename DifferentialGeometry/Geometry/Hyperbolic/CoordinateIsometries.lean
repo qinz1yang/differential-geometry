@@ -220,11 +220,12 @@ theorem mobiusLogMap_isometry {g : GL (Fin 2) ℝ} (hg : 0 < g.det.val) (t : ℝ
       (mfderiv (𝓡 3) (𝓡 3) (mobiusLogMap g t) p w) =
       (coordinateModelMetric .hyperbolicProduct).inner p v w := by
   rw [mfderiv_eq_fderiv]
-  change coordinateInner .hyperbolicProduct (mobiusLogMap g t p)
+  change (coordinateModelMetric .hyperbolicProduct).inner (mobiusLogMap g t p)
     (fderiv ℝ (mobiusLogMap g t) p (show ModelCoordinates from v))
     (fderiv ℝ (mobiusLogMap g t) p (show ModelCoordinates from w)) =
-    coordinateInner .hyperbolicProduct p v w
-  exact mobiusLogMap_fderiv_inner hg t p (show ModelCoordinates from v)
-    (show ModelCoordinates from w)
+    (coordinateModelMetric .hyperbolicProduct).inner p v w
+  exact (coordinateModelMetric_inner _ _ _ _).trans
+    ((mobiusLogMap_fderiv_inner hg t p (show ModelCoordinates from v)
+      (show ModelCoordinates from w)).trans (coordinateModelMetric_inner _ p v w).symm)
 
 end DifferentialGeometry.Geometry.Hyperbolic

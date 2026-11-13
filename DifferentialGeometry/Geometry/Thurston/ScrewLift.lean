@@ -176,12 +176,12 @@ private theorem screwLiftCoordinateShift_isometry (k : CoordinateModel)
   change (coordinateModelMetric k).inner (coordinateShift k a b x)
     (fderiv ℝ (coordinateShift k a b) x v) (fderiv ℝ (coordinateShift k a b) x w) = _
   rw [(coordinateShift_hasFDerivAt k a b x).fderiv]
-  change coordinateBilinear k (coordinateShift k a b x)
+  change (coordinateModelMetric k).inner (coordinateShift k a b x)
     (coordinateShiftLinear k a b v) (coordinateShiftLinear k a b w) =
-      coordinateBilinear k x v w
-  exact (coordinateBilinear_apply k _ _ _).trans
+      (coordinateModelMetric k).inner x v w
+  exact (coordinateModelMetric_inner k _ _ _).trans
     ((coordinateShift_preserves_inner k a b x v w).trans
-      (coordinateBilinear_apply k x v w).symm)
+      (coordinateModelMetric_inner k x v w).symm)
 
 private theorem screwLiftNormalShift_isometry (m : ConnectionModel)
     (a b : ModelCoordinates) :

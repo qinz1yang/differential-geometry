@@ -203,6 +203,7 @@ theorem nilReflection_pullback_inner (p v w : E3) :
       v 0 * w 0 + v 1 * w 1 + (v 2 + p 0 * v 1) * (w 2 + p 0 * w 1) := by
   refine (Diffeomorph.pullbackMetricCross_inner _ _ p v w).trans ?_
   rw [mfderiv_nilReflection]
+  refine (coordinateModelMetric_inner .nil _ _ _).trans ?_
   change coordinateInner .nil (fibreFlipLinear p) (fibreFlipLinear v) (fibreFlipLinear w) = _
   simp [coordinateInner, coordinateCoframe, fibreFlipLinear_apply, Fin.sum_univ_three]
   ring
