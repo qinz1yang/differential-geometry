@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
 public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
@@ -30,95 +29,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 universe u
-
-variable {N W : Type u} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N]
-  [ProperSpace N] [ConnectedSpace N] [RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x)]
-  [IsRiemannianManifold 𝓘(ℝ, E3) N] [MetricSpace W] [CompactSpace W]
-  {M : ℕ → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace E3 (M i)]
-  [∀ i, IsManifold 𝓘(ℝ, E3) ∞ (M i)] [∀ i, SigmaCompactSpace (M i)]
-  [∀ i, RiemannianBundle (fun x : M i => TangentSpace 𝓘(ℝ, E3) x)]
-  [∀ i, IsRiemannianManifold 𝓘(ℝ, E3) (M i)] [∀ i, CompleteSpace (M i)]
-  [∀ i, IsContinuousRiemannianBundle E3 (fun x : M i => TangentSpace 𝓘(ℝ, E3) x)]
-
-theorem exists_sphere_or_torus_eventually_slimChart_zeroLevel {k : ℕ} (hk : 2 ≤ (k : ℕ∞))
-    (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) (((k : ℕ∞) : ℕ∞ω) + 1) E3
-      (TangentSpace 𝓘(ℝ, E3) : N → Type _))
-    (hGnorm : ∀ (x : N) (w : TangentSpace 𝓘(ℝ, E3) x),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
-    (hsec : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x), 0 ≤ G.sectionalCurvature x v w)
-    (oN : ManifoldOrientation (𝓡 3) N 3)
-    (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (M i)) (hEnorm : ∀ i, IsMetricNorm (g i))
-    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-    {K : ℕ} (hK : 2 ≤ K) (q : N) (j : ∀ i, PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) N (M i) K)
-    (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
-    (hconv : ∀ (x : N) (L : Set E3), IsCompact L → L ⊆ (extChartAt 𝓘(ℝ, E3) x).target →
-      MapCPConvergenceOn L 1
-        (fun i => pullbackMetricCoefficients (g i)
-          ((j i : N → M i) ∘ (extChartAt 𝓘(ℝ, E3) x).symm))
-        (chartCoeff G x))
-    (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
-      |dist (j i x) (j i y) - dist x y| < ε)
-    (hcover : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
-      ball (j i q) a ⊆ (j i : N → M i) '' ball q b)
-    (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 100)
-    (hD : ∀ a b : W, dist a b ≤ 10 ^ 3 * Δ)
-    {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)] {p : ∀ i, M i} {y₀ : ∀ i, Y i} {β : ℕ → ℝ}
-    (α : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 ((0 : ℝ), y₀ i)) (β i))
-    (c : ∀ i, SlimChart (g i) (hEnorm i) Δ σ (α i)) (hpt : ∀ i, j i q = p i)
-    (hU : ∀ C' : Set N, IsCompact C' →
-      TendstoUniformlyOn (fun i x => ((α i).toFun (j i x)).fst) (fun x => (Φ x).fst) atTop C') :
-    ∃ (S : Type u) (_ : MetricSpace S) (_ : ChartedSpace E2 S) (_ : IsManifold (𝓡 2) ∞ S),
-      CompactSpace S ∧ ConnectedSpace S ∧ Nonempty (ManifoldOrientation (𝓡 2) S 2) ∧
-      (Nonempty (S ≃ₘ⟮𝓡 2, 𝓡 2⟯ Metric.sphere (0 : E3) 1) ∨
-        Nonempty (S ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) ∧
-      ∀ᶠ i in atTop, Nonempty ({y // y ∈ ball (p i) (10 ^ 6 * Δ) ∧ (c i).coord y = 0} ≃ₜ S) := by
-  obtain ⟨S, mS, cS, iS, hc, hconn, ho, φ, -, -, κ, -, -, htype⟩ :=
-    surfaceFactor_smoothCarrier_oriented G hk hGnorm hsec oN hD Φ
-  refine ⟨S, mS, cS, iS, hc, hconn, ho, htype.imp id And.left, ?_⟩
-  filter_upwards [eventually_nonempty_homeomorph_zeroLevel_slimChart hk G hGnorm g hEnorm hmetric
-    hK q j hexh hconv hdist hcover Φ hΔ hσ hσ1 hD α c hpt hU] with i ⟨h⟩
-  exact ⟨h.trans φ.symm⟩
-
-theorem eventually_nonempty_slimFibreChart {k : ℕ} (hk : 2 ≤ (k : ℕ∞))
-    (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) (((k : ℕ∞) : ℕ∞ω) + 1) E3
-      (TangentSpace 𝓘(ℝ, E3) : N → Type _))
-    (hGnorm : ∀ (x : N) (w : TangentSpace 𝓘(ℝ, E3) x),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
-    (hsec : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x), 0 ≤ G.sectionalCurvature x v w)
-    (oN : ManifoldOrientation (𝓡 3) N 3)
-    (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E3) (M i)) (hEnorm : ∀ i, IsMetricNorm (g i))
-    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-    {K : ℕ} (hK : 2 ≤ K) (q : N) (j : ∀ i, PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) N (M i) K)
-    (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
-    (hconv : ∀ (x : N) (L : Set E3), IsCompact L → L ⊆ (extChartAt 𝓘(ℝ, E3) x).target →
-      MapCPConvergenceOn L 1
-        (fun i => pullbackMetricCoefficients (g i)
-          ((j i : N → M i) ∘ (extChartAt 𝓘(ℝ, E3) x).symm))
-        (chartCoeff G x))
-    (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
-      |dist (j i x) (j i y) - dist x y| < ε)
-    (hcover : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
-      ball (j i q) a ⊆ (j i : N → M i) '' ball q b)
-    (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 100)
-    (hD : ∀ a b : W, dist a b ≤ 10 ^ 3 * Δ)
-    {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)] {p : ∀ i, M i} {y₀ : ∀ i, Y i} {β : ℕ → ℝ}
-    (α : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 ((0 : ℝ), y₀ i)) (β i))
-    (c : ∀ i, SlimChart (g i) (hEnorm i) Δ σ (α i)) (hpt : ∀ i, j i q = p i)
-    (hU : ∀ C' : Set N, IsCompact C' →
-      TendstoUniformlyOn (fun i x => ((α i).toFun (j i x)).fst) (fun x => (Φ x).fst) atTop C') :
-    ∀ᶠ i in atTop, Nonempty (SlimZeroLevelChart (g i) (hEnorm i) Δ σ (α i)) := by
-  obtain ⟨S, mS, cS, iS, -, hconn, -, htype, hev⟩ :=
-    exists_sphere_or_torus_eventually_slimChart_zeroLevel hk G hGnorm hsec oN g hEnorm hmetric hK q
-      j hexh hconv hdist hcover Φ hΔ hσ hσ1 hD α c hpt hU
-  filter_upwards [hev] with i ⟨ψ⟩
-  refine ⟨{ c i with
-    zeroLevel_connected := ψ.connectedSpace_iff.mpr hconn
-    zeroLevel_type := ?_ }⟩
-  rcases htype with hs | ht
-  · obtain ⟨d⟩ := hs
-    exact Or.inl ⟨ψ.trans d.toHomeomorph⟩
-  · obtain ⟨d⟩ := ht
-    exact Or.inr ⟨ψ.trans d.toHomeomorph⟩
 
 section Consumer
 

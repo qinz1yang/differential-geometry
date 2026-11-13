@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Norm
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+public import DifferentialGeometry.Topology.Handle.Embedding
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapFlow
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimLevelFibreTypes
+public import DifferentialGeometry.Geometry.Fibration.SlimLevelFibreTypes
 
 @[expose] public section
 

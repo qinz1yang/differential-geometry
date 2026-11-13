@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SlimExitExistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimArcExitWithFreeEndCriterion
+public import DifferentialGeometry.Geometry.Collapse.SlimArcExitWithFreeEndCriterion
 
 @[expose] public section
 

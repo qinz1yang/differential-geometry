@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterClosedThreshold
 public import DifferentialGeometry.Geometry.Collapse.ClosedModelUniverseLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGateUniverse
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainGateUniverse
 
 @[expose] public section
 

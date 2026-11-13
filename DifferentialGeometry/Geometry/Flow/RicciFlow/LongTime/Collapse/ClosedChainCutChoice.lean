@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecomposition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainCutDecomposition
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoiceFacts
 
 @[expose] public section

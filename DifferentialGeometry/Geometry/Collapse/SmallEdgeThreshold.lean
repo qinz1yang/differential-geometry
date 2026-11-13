@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+public import DifferentialGeometry.Geometry.Operator.Pullback
 public import DifferentialGeometry.Topology.Manifold.SmallTransport
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

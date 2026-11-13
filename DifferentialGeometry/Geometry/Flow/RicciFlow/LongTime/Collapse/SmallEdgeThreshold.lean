@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowThreshold
 public import DifferentialGeometry.Geometry.Collapse.SmallEdgeRows
 public import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
 public import DifferentialGeometry.Geometry.Collapse.SmallEdgeThreshold

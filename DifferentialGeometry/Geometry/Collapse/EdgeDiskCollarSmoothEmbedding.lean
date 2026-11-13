@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSlice
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 import all Mathlib.Geometry.Manifold.Immersion

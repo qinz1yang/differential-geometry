@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
-public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamilySection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeDiskCollarFamilySection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 

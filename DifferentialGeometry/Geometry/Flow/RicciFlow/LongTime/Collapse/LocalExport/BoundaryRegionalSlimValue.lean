@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlim
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartValueTolerance
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections

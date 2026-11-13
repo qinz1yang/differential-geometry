@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.SlimArcEnds
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimDomainComponents74
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
+public import DifferentialGeometry.Geometry.Fibration.SlimBundle
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ClosedRowsConsequences
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsConsequences
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionAllRegisters
 
 @[expose] public section

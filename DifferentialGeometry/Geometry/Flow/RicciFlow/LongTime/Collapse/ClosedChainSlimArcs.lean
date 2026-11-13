@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
+public import DifferentialGeometry.Geometry.Fibration.SlimBundle
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSectionExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverResidual
-public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamilySection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeDiskCollarFamilySection
 
 @[expose] public section
 

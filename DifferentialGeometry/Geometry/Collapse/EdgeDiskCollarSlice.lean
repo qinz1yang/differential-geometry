@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
+public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelBoundaryRegular
 import all Mathlib.Geometry.Manifold.Submersion
 

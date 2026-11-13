@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.VectorBundle.LineSurfaceRows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.LineSurfaceRows
 public import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowSurface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.UnitMapClassification

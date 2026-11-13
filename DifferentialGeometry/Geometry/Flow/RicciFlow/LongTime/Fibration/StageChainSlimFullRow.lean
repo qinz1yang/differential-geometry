@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimLoopCircle
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimLoopCircle
 
 @[expose] public section
 

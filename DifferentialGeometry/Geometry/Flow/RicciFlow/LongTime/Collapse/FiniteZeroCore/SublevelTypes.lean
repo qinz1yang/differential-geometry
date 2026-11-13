@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierMetricSelectedZeroFamilies
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.FiniteZeroModelClassification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.FiniteZeroModelClassification
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

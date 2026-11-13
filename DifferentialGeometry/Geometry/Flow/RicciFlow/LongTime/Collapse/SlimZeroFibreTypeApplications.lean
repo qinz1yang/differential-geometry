@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreType
-public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SimultaneousSlimFibreType
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SimultaneousSlimFibreTypeApplications
 
 @[expose] public section
 

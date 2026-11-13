@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 public import DifferentialGeometry.Geometry.Collapse.SlimExitOfPieces
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimArcExitWithSmoothEnds
+public import DifferentialGeometry.Geometry.Collapse.SlimArcExitWithSmoothEnds
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
 public import DifferentialGeometry.Geometry.Collapse.SlimLoopExitCoordinates
