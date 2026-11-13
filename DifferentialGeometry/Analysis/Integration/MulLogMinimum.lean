@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Integration.Entropy.MulLogMinimum
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Analysis.Integration
 
 noncomputable section
 
@@ -60,4 +60,4 @@ end MetricScalar
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Analysis.Integration

@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Filter Set
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem abs_derivWithin_Iic_le_of_interior_bound
     (f : ℝ → ℝ) {a b C : ℝ} (hab : a < b) (hC : 0 ≤ C)
@@ -57,4 +57,4 @@ theorem derivWithin_parabolic_scalar_Iic
     _ = Q⁻¹ * (derivWithin f (Iic t) t * Q⁻¹) := hh
     _ = _ := by ring
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Analysis.Calculus

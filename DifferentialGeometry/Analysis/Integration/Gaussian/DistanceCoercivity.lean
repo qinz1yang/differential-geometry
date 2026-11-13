@@ -73,7 +73,7 @@ theorem sq_div_le_of_upper_dini_sqrt_sum_bound
 
 end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Analysis.Integration
 
 theorem two_point_coercivity_of_upper_dini_sum_bound_interval_scaled
     {d : ℝ → ℝ} {L₁ L₂ tau a : ℝ} (ha : Real.sqrt 3 ≤ a) (htau : 0 < tau)
@@ -172,4 +172,4 @@ theorem two_point_coercivity_of_upper_dini_bound
     (by norm_num : (0 : ℝ) < 1) hL₁ hL₂ hcont hac hzero hnonneg
     (by simpa only [Real.one_rpow, mul_one] using hdini)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Analysis.Integration

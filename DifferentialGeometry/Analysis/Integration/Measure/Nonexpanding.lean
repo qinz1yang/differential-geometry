@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory TopologicalSpace Manifold
 open scoped Manifold ContDiff ENNReal Topology NNReal
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Measure
 
 open DifferentialGeometry DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Metric
 
@@ -96,4 +96,4 @@ theorem riemannianVolumeMeasure_image_le_of_local_edist_le
         (measure_iUnion hBdisj hBmeas).symm
     _ = (normalizedHausdorffMeasure 3 : Measure X) A := by rw [← hAB]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Measure

@@ -12,7 +12,7 @@ noncomputable section
 
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
@@ -62,4 +62,4 @@ theorem exists_inner_eq (u : Fin 3 → F) (hu : ∀ j, ‖u j‖ = 1) {η : ℝ}
   norm_num at h ⊢
   exact h
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.InnerProductSpace

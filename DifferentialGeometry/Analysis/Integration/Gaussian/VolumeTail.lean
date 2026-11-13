@@ -9,7 +9,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Order
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Analysis.Integration
 
 open Filter Set
 open scoped Topology
@@ -185,4 +185,4 @@ theorem exists_collapsedVolumeTail_small (a : ℝ) :
   obtain ⟨theta, htheta, htheta1, htail⟩ := (hpos.and (hlt.and hsmall)).exists
   exact ⟨theta, htheta, htheta1.le, htail⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Analysis.Integration

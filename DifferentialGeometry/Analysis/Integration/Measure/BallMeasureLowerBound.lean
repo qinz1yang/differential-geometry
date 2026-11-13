@@ -13,7 +13,7 @@ open Set Metric MeasureTheory
 open scoped NNReal ENNReal
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Measure
 
 theorem volume_euclidean_ball_three (v : EuclideanSpace ℝ (Fin 3)) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     volume (ball v ρ) = ENNReal.ofReal (euclideanUnitBallVolume 3 * ρ ^ 3) := by
@@ -34,4 +34,4 @@ theorem ball_le_normalizedHausdorffMeasure_three
   exact DifferentialGeometry.Analysis.le_normalizedHausdorffMeasure_of_lipschitzOn_image
     (n := 3) (by norm_num) hf hK hρ himage
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Measure

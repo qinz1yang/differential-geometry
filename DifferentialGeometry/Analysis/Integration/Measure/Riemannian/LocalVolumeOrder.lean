@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Measure
 
 open Bundle Manifold Set MeasureTheory
 open DifferentialGeometry.Integral.Measure
@@ -48,6 +48,6 @@ theorem riemannianVolumeMeasure_restrict_le_of_inner_le_on
         (riemannianVolumeMeasure (I := I) (M := M) g).restrict U :=
   DifferentialGeometry.Integral.Measure.volumeMeasure_restrict_le g h hQ hU hcomp
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Measure
 
 end

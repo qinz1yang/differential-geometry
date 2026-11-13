@@ -53,7 +53,7 @@ public import DifferentialGeometry.Topology.PlanarJordan.Transport
 set_option autoImplicit false
 noncomputable section
 open Set Metric Schoenflies DifferentialGeometry.Topology DifferentialGeometry.Topology.PlanarJordan
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Complex
 
 def planeHomeo : ℂ ≃ₜ Plane := Complex.orthonormalBasisOneI.repr.toHomeomorph
 
@@ -124,4 +124,4 @@ theorem continuous_dirOf_comp {X : Type*} [TopologicalSpace X] {f : X → ℂ}
   exact hf.div (Complex.continuous_ofReal.comp hf.norm) (fun x => by
     exact_mod_cast norm_ne_zero_iff.mpr (h0 x))
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Complex

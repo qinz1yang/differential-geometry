@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Integration
 
 open Filter MeasureTheory Manifold Set Topology
 open scoped Manifold Topology ContDiff ENNReal
@@ -76,6 +76,6 @@ theorem tendsto_cutoff_lintegral_of_nonnegative
     (Filter.Eventually.of_forall hlower)
     (Filter.Eventually.of_forall hupper)
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Integration
 
 end

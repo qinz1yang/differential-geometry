@@ -95,7 +95,7 @@ theorem inner_deriv_deriv_eq_two_mul_inner_of_eventually_kernel
 
 end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 open Filter
 open scoped Topology
@@ -142,4 +142,4 @@ theorem inner_sum_second_deriv_pos_of_eventually_kernel
   exact Finset.sum_pos' (fun k _ => hnonneg (deriv (v k) x))
     ⟨j, Finset.mem_univ j, hj⟩
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.Analysis.InnerProductSpace

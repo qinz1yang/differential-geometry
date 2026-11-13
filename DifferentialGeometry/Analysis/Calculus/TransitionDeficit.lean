@@ -13,7 +13,9 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Analysis.Calculus
+
+open DifferentialGeometry.RicciFlow.StandardCap
 
 def terminalAngleDeficit (s : ℝ) : ℝ := Real.pi / 2 - angle (transitionEnd - s)
 
@@ -157,4 +159,4 @@ theorem terminalAngleDeficit_eq_integral_germ {s : ℝ} (hs : s < 1) :
   intro t ht
   exact deriv_terminalAngleDeficit_eq_germ (ht.2.trans_lt (max_lt zero_lt_one hs))
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Analysis.Calculus

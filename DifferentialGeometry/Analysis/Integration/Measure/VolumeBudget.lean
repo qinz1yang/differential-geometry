@@ -9,7 +9,7 @@ set_option autoImplicit false
 open MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Integration
 
 theorem card_mul_le {X : Type*} [MeasurableSpace X] (μ : Measure X) {ι : Type*}
     (s : Finset ι) (A : ι → Set X) (v V : ℝ≥0∞) (hA : ∀ i ∈ s, MeasurableSet (A i))
@@ -34,4 +34,4 @@ theorem card_le {X : Type*} [MeasurableSpace X] (μ : Measure X) {ι : Type*}
     ENNReal.ofReal_le_ofReal_iff hV0] at h
   rw [le_div_iff₀ hv0]
   nlinarith
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Integration

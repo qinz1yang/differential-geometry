@@ -8,7 +8,9 @@ set_option autoImplicit false
 
 open scoped NNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
+
+open DifferentialGeometry.RicciFlow.LongTime
 
 theorem exists_uniform_seed_window_constants
     {H Δ γ : ℝ} (hH : 4 ≤ H) (Ctime Cgrad : ℝ≥0) (hΔ : 0 < Δ) (hγ : 0 < γ) :
@@ -111,4 +113,4 @@ theorem exists_uniform_seed_window_scale
   exact seed_window_scale_of_constants hH (by linarith) Ctime Cgrad hlam hβ hJ hHi
     hlamH hlamγ hgrad hklam hβH htime hdrift r t hr ht
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

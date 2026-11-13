@@ -33,7 +33,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Heat
 
 open DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators
@@ -197,4 +197,4 @@ theorem multiReactionDown_eq_of_residual {r : ℕ}
 
 end Producer
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Heat

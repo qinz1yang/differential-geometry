@@ -11,7 +11,9 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Matrix
+
+open DifferentialGeometry.RicciFlow
 
 open scoped ContDiff Manifold _root_.Topology BigOperators RealInnerProductSpace
 open DifferentialGeometry.Integral.Measure
@@ -161,4 +163,4 @@ theorem frozenGram_inv_le {index : Type*}
   intro x
   exact (frozenGram_bounds (I := I) gBase gSeq D hD alpha hAlpha k b hb x).1
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Matrix

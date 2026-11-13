@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {M N : Type*}
 
@@ -290,4 +290,4 @@ theorem smoothingPieces_timeJets {W : Type*} [NormedAddCommGroup W] [NormedSpace
   filter_upwards [Ioo_mem_nhds hleft hright] with t ht
   exact congrArg χ (smoothingPieces_eqOn_seam hT θ hθ0 hθ1 f E U hE0 hjoin j ⟨ht, hp⟩)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

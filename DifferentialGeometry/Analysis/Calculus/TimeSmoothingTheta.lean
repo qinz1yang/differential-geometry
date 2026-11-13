@@ -11,7 +11,7 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem exists_smoothingTheta :
     ∃ (θ : ℝ → ℝ) (B : ℝ), 0 < B ∧ ContDiff ℝ ∞ θ ∧ Monotone θ ∧
@@ -117,4 +117,4 @@ theorem eventually_dyadic_speed_margin {T : ℝ} (hT : 0 < T) (B : ℝ)
   refine ⟨max S (T + 1), ?_, fun t ht => hS t ((le_max_left _ _).trans ht)⟩
   linarith [le_max_right S (T + 1)]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Calculus

@@ -15,7 +15,7 @@ noncomputable section
 
 open Set Filter
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.ODE
 
 theorem backward_barrier {f : ℝ → ℝ} {c b M C β σ0 : ℝ} (hC : 0 < C) (hβ : 0 < β)
     (hβM : β * M < 1) (hσ0 : 0 ≤ σ0) (hden : 0 < β - 2 * C * (σ0 + (b - c)))
@@ -107,4 +107,4 @@ theorem backward_barrier {f : ℝ → ℝ} {c b M C β σ0 : ℝ} (hC : 0 < C) (
   rw [this] at h1
   exact h1
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.ODE

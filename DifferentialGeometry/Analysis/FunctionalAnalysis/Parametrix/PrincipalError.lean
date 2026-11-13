@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parametrix
 
 open scoped ContDiff Manifold _root_.Topology BigOperators
 open DifferentialGeometry.CheegerGromovCompactness
@@ -291,4 +291,4 @@ theorem b2Error_quarter
 
 end PrincipalOperator
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parametrix

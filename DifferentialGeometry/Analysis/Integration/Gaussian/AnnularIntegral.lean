@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Integration.GaussianVolumeBound
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Analysis.Integration
 
 open MeasureTheory Set
 
@@ -85,4 +85,4 @@ theorem gaussian_lintegral_le_inner_add_cubic_tail
     (c := collapsedVolumeChi) mu d ell hr htheta collapsedVolumeChi_pos hA hW
     hnonneg hcoercive hinnerVolume houterVolume
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Analysis.Integration

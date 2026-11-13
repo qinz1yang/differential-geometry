@@ -33,7 +33,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.Invers
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.RicciFlow.Entropy
+namespace DifferentialGeometry.Analysis.Integration
 
 noncomputable section
 
@@ -183,4 +183,4 @@ def expWeightedIntegralVariationIntegrand
 
 end
 
-end DifferentialGeometry.RicciFlow.Entropy
+end DifferentialGeometry.Analysis.Integration
