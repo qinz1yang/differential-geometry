@@ -24,42 +24,42 @@ variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem exists_admissible_bigon_of_returning_arc
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hnc : ∀ t : CompactSimplexIndex K 3,
-      ¬ CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
-        (section34CompactSplitDiskImage src f₁) fbl fblBd t)
+      ¬ CompactCompression K K' (compactVertexBallImage srcBd f₁)
+        (compactSplitDiskImage src f₁) fbl fblBd t)
     (s : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
     (e₀ : CompactEdgeIndex K K') {B₀ : Set E3} {η : ℝ → E3}
     (hη : IsPLHomeomorphOn η (Icc 0 1) B₀) (hBP : B₀ ⊆ fblBd s)
-    (hBS : B₀ ⊆ section34CompactVertexBallImage srcBd f₁ w)
-    (hends : ({η 0, η 1} : Set E3) ⊆ section34CompactSplitDiskImage srcBd f₁ e₀)
-    (hmeet : B₀ ∩ (⋃ e, section34CompactSplitDiskImage src f₁ e) = {η 0, η 1}) :
+    (hBS : B₀ ⊆ compactVertexBallImage srcBd f₁ w)
+    (hends : ({η 0, η 1} : Set E3) ⊆ compactSplitDiskImage srcBd f₁ e₀)
+    (hmeet : B₀ ∩ (⋃ e, compactSplitDiskImage src f₁ e) = {η 0, η 1}) :
     ∃ t : CompactSimplexIndex K 3,
-      CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-        (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-        (section34CompactSplitDiskImage srcBd f₁) fblBd t := by
+      CompactBigonSlide K K' (compactVertexBallImage src f₁)
+        (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fblBd t := by
   classical
   have hf₁ := hgraph.2.1
-  have := finite_section34CompactSimplexIndex hcut.2.1 3
+  have := finite_compactSimplexIndex hcut.2.1 3
   let F := ⋃ t : CompactSimplexIndex K 3, fblBd t
   let P := fun (t : CompactSimplexIndex K 3) (v : CompactVertexIndex K K')
       (e : CompactEdgeIndex K K') (B R D : Set E3) (q : (Fin 3 → ℝ) → E3)
       (β δ : ℝ → E3) =>
     IsPLHomeomorphOn β (Icc 0 1) B ∧ B ⊆ fblBd t ∧
-      B ⊆ section34CompactVertexBallImage srcBd f₁ v ∧
-      ({β 0, β 1} : Set E3) ⊆ section34CompactSplitDiskImage srcBd f₁ e ∧
-      B ∩ (⋃ d, section34CompactSplitDiskImage src f₁ d) = {β 0, β 1} ∧
+      B ⊆ compactVertexBallImage srcBd f₁ v ∧
+      ({β 0, β 1} : Set E3) ⊆ compactSplitDiskImage srcBd f₁ e ∧
+      B ∩ (⋃ d, compactSplitDiskImage src f₁ d) = {β 0, β 1} ∧
       IsPLHomeomorphOn δ (Icc 0 1) R ∧ δ 0 = β 0 ∧ δ 1 = β 1 ∧
-      R ⊆ section34CompactSplitDiskImage srcBd f₁ e ∧ B ∩ R = {β 0, β 1} ∧
+      R ⊆ compactSplitDiskImage srcBd f₁ e ∧ B ∩ R = {β 0, β 1} ∧
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D ∧ q '' stdSimplexBoundary 2 = B ∪ R ∧
-      D ⊆ section34CompactVertexBallImage srcBd f₁ v ∩
-        frontier (⋃ u, section34CompactVertexBallImage src f₁ u) ∧
-      D ∩ section34CompactSplitDiskImage src f₁ e = R ∧
+      D ⊆ compactVertexBallImage srcBd f₁ v ∩
+        frontier (⋃ u, compactVertexBallImage src f₁ u) ∧
+      D ∩ compactSplitDiskImage src f₁ e = R ∧
       ∀ d : CompactEdgeIndex K K', d ≠ e →
-        Disjoint D (section34CompactSplitDiskImage src f₁ d)
+        Disjoint D (compactSplitDiskImage src f₁ d)
   obtain ⟨R₀, D₀, q₀, δ₀, hδ₀, hδ₀0, hδ₀1, hR₀γ, hB₀R₀, hq₀, hq₀B, hD₀, hD₀E, hforeign⟩ :=
     exists_vertex_return_disk_avoiding_split_disks hinv hcut hgraph s w e₀
       hη hBP hBS hends hmeet
@@ -103,7 +103,7 @@ theorem exists_admissible_bigon_of_returning_arc
   have hendsR' : ({α 0, α 1} : Set E3) ⊆ R' := by
     rw [← hδ'0, ← hδ'1]
     exact pair_subset (hδ'.bijOn.mapsTo (by norm_num)) (hδ'.bijOn.mapsTo (by norm_num))
-  have hS : IsPLSphere 2 (section34CompactVertexBallImage srcBd f₁ v) := by
+  have hS : IsPLSphere 2 (compactVertexBallImage srcBd f₁ v) := by
     rw [hV.boundary_eq_frontier]
     exact hV.isPLBall_three.isPLSphere_frontier
   obtain ⟨D', q', hq', hD'D, hq'A, hD'J⟩ :=
@@ -114,7 +114,7 @@ theorem exists_admissible_bigon_of_returning_arc
   have hD'R : D' ∩ R = R' := Subset.antisymm
     (fun y hy => hD'J.subset ⟨hy.1, Or.inr hy.2⟩)
     (fun y hy => ⟨(hD'J.symm.subset hy).1, hR'R hy⟩)
-  have hD'E : D' ∩ section34CompactSplitDiskImage src f₁ e = R' := Subset.antisymm
+  have hD'E : D' ∩ compactSplitDiskImage src f₁ e = R' := Subset.antisymm
     (fun y hy => hD'R.subset ⟨hy.1, hDE.subset ⟨hD'D hy.1, hy.2⟩⟩)
     (fun y hy => ⟨(hD'R.symm.subset hy).1, hE.boundary_subset (hRγ (hR'R hy))⟩)
   have hAD' : A ⊆ D' := by
@@ -125,7 +125,7 @@ theorem exists_admissible_bigon_of_returning_arc
     (fun y hy => hAL.subset ⟨hy.1, Or.inr (hR'R hy.2)⟩)
     (fun y hy => ⟨(pair_subset (hα.bijOn.mapsTo (by norm_num))
       (hα.bijOn.mapsTo (by norm_num))) hy, hendsR' hy⟩)
-  have hAE : A ∩ (⋃ d, section34CompactSplitDiskImage src f₁ d) = {α 0, α 1} := by
+  have hAE : A ∩ (⋃ d, compactSplitDiskImage src f₁ d) = {α 0, α 1} := by
     apply Subset.antisymm
     · rintro y ⟨hyA, hyE⟩
       obtain ⟨d, hyd⟩ := mem_iUnion.mp hyE
@@ -144,7 +144,7 @@ theorem exists_admissible_bigon_of_returning_arc
   obtain ⟨_, _, _, _, _, _, _, hfinite, _⟩ := id hinv
   have hZ : (⋃ b : CompactSimplexIndex K 3,
       fblBd b ∩ ⋃ d : CompactEdgeIndex K K',
-        section34CompactSplitDiskImage srcBd f₁ d).Finite := finite_iUnion hfinite
+        compactSplitDiskImage srcBd f₁ d).Finite := finite_iUnion hfinite
   have hfin : (R ∩ F).Finite := hZ.subset (by
     rintro y ⟨hyR, hyF⟩
     obtain ⟨b, hyb⟩ := mem_iUnion.mp hyF
@@ -164,23 +164,23 @@ theorem exists_admissible_bigon_of_returning_arc
 
 theorem CompactFaceBallInvariants.not_returning_arc_of_no_operation
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hnc : ∀ t : CompactSimplexIndex K 3,
-      ¬ CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
-        (section34CompactSplitDiskImage src f₁) fbl fblBd t)
+      ¬ CompactCompression K K' (compactVertexBallImage srcBd f₁)
+        (compactSplitDiskImage src f₁) fbl fblBd t)
     (hnb : ∀ t : CompactSimplexIndex K 3,
-      ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-        (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-        (section34CompactSplitDiskImage srcBd f₁) fblBd t)
+      ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+        (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fblBd t)
     (s : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
     (e₀ : CompactEdgeIndex K K') {B : Set E3} {η : ℝ → E3}
     (hη : IsPLHomeomorphOn η (Icc 0 1) B) (hBP : B ⊆ fblBd s)
-    (hBS : B ⊆ section34CompactVertexBallImage srcBd f₁ w)
-    (hends : ({η 0, η 1} : Set E3) ⊆ section34CompactSplitDiskImage srcBd f₁ e₀) :
-    B ∩ (⋃ e, section34CompactSplitDiskImage src f₁ e) ≠ {η 0, η 1} := by
+    (hBS : B ⊆ compactVertexBallImage srcBd f₁ w)
+    (hends : ({η 0, η 1} : Set E3) ⊆ compactSplitDiskImage srcBd f₁ e₀) :
+    B ∩ (⋃ e, compactSplitDiskImage src f₁ e) ≠ {η 0, η 1} := by
   intro hmeet
   obtain ⟨t, ht⟩ := exists_admissible_bigon_of_returning_arc hinv hcut hgraph hnc
     s w e₀ hη hBP hBS hends hmeet

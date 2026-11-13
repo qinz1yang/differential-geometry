@@ -45,7 +45,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_internal_band_subset_inner_tube
+theorem internal_band_subset_inner_tube
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -68,10 +68,10 @@ theorem section34_internal_band_subset_inner_tube
   have hBS := hB.trans (image_mono (hBb e).1)
   have hcc := lateral_band_component_subset hcell hf hfi hBS hends hempty
   obtain ⟨x, hx⟩ := hann.isConnected.nonempty
-  exact section34_region_subset_inner_tube_of_rim_avoidance hprep hpack e
+  exact region_subset_inner_tube_of_rim_avoidance hprep hpack e
     hann.isCompact.isClosed hann.isConnected.isPreconnected hBS ⟨x, hx, hB hx⟩ hcc hdis
 
-theorem section34_internal_band_subset_inner_tube_interior
+theorem internal_band_subset_inner_tube_interior
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -107,7 +107,7 @@ theorem section34_internal_band_subset_inner_tube_interior
   have hBS := hB.trans (image_mono (hBb e).1)
   have hcc := lateral_band_component_subset hcell hf hfi hBS hends hempty
   obtain ⟨x, hx⟩ := hann.isConnected.nonempty
-  exact section34_region_subset_inner_tube_interior_of_rim_avoidance hprep hpack e hanchors
+  exact region_subset_inner_tube_interior_of_rim_avoidance hprep hpack e hanchors
     hann.isCompact.isClosed hann.isConnected.isPreconnected hBS ⟨x, hx, hB hx⟩ hcc hdis
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -28,7 +28,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_current_carrier_band_filling
+theorem exists_current_carrier_band_filling
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -64,14 +64,14 @@ theorem exists_section34_current_carrier_band_filling
   have hcellB' := hcellB.image_of_supported_isPLOn Ψ hΨ isOpen_interior
     hK.isClosed hKP hfix
   have hAT : G (ends e).1 '' Aa e ⊆ interior (Sp e) := by
-    apply Subset.trans _ (section34_inner_tube_subset_interior_outer hprep hpack e)
+    apply Subset.trans _ (inner_tube_subset_interior_outer hprep hpack e)
     rw [(htube e).2]
     exact image_mono ((hAa e).1 ▸ inter_subset_right)
   have himageS : Ψ '' interior (Sp e) = interior (Sp e) :=
     image_eq_of_homeomorph_eqOn_compl_of_subset Ψ hfix hKS
   have hBT : Ψ '' (G (ends e).2 '' Bb e) ⊆ interior (Sp e) :=
     himageS ▸ image_mono (hBaS e).1
-  obtain ⟨hannA, hannB⟩ := section34_piercing_annuli hprep hpack e
+  obtain ⟨hannA, hannB⟩ := piercing_annuli hprep hpack e
   have hfixB : EqOn Ψ id (G (ends e).2 '' (Bb₀ e ∪ Bb₁ e)) :=
     fun _ hx => hfix (disjoint_right.mp hrim hx)
   have hB₀ : Ψ '' (G (ends e).2 '' Bb₀ e) = G (ends e).2 '' Bb₀ e :=
@@ -118,7 +118,7 @@ theorem exists_section34_current_carrier_band_filling
       filter_upwards [hK.isClosed.isOpen_compl.mem_nhds
         (disjoint_right.mp (hkeep i) hxi)] with y hy
       exact hfix hy
-    obtain ⟨c, -, hxc, hc⟩ := section34_current_boundary_chart_crossing hprep hpack e Ψ
+    obtain ⟨c, -, hxc, hc⟩ := current_boundary_chart_crossing hprep hpack e Ψ
       ⟨hAaB (hJA i.1 hxi), hBaB (hJB i.1 hxi)⟩ hnear
     exact ⟨c, hxc, hc⟩
   let r : I ≃ Fin (Nat.card I) := Nat.equivFinOfCardPos (by omega)
@@ -128,7 +128,7 @@ theorem exists_section34_current_carrier_band_filling
     htrace.trans (r.symm.surjective.iUnion_comp (fun i : I => Pg e i.1.val)).symm
   obtain ⟨i, j, hij, P, Q', u, v, f, g, -, hu, -, hf, hfP, hFA, hf₀, hf₁, hFempty,
       -, hv, -, hg, hgQ, hDB, hg₀, hg₁, hDempty⟩ :=
-    exists_section34_current_simultaneous_empty_bands hprep hpack e hcellA hcellB'
+    exists_current_simultaneous_empty_bands hprep hpack e hcellA hcellB'
       hannA hannB' hAaB (image_mono hBaB) hAT hBT hlt Γ
       (fun k => (hPg e (r.symm k).1.val (r.symm k).1.isLt).1)
       (fun k => hJA (r.symm k).1) (fun k => hJB' (r.symm k))
@@ -147,7 +147,7 @@ theorem exists_section34_current_carrier_band_filling
       G (ends e).1 '' Aa e := by rwa [← image_comp]
   have hDB' : v '' (g '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1)) ⊆
       Ψ '' (G (ends e).2 '' Bb e) := by rwa [← image_comp]
-  have hfill := exists_section34_outer_face_aligned_filling_of_empty_bands hprep hpack e
+  have hfill := exists_outer_face_aligned_filling_of_empty_bands hprep hpack e
     hcellA hannA hAaB hAT hcellB' hannB' (image_mono hBaB) hBT
     ((hPg e (r.symm i).1.val (r.symm i).1.isLt).1)
     ((hPg e (r.symm j).1.val (r.symm j).1.isLt).1)

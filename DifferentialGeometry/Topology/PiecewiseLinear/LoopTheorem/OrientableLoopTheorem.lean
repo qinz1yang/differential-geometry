@@ -14,12 +14,12 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DescentS
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem moise252 : OrientableLoopTheorem :=
-  moise252_of_lemmaTwoOrientable
+theorem orientable_loop_theorem : OrientableLoopTheorem :=
+  orientable_loop_theorem_of_lemma_two_orientable
     (lemmaTwoBufferedOrientableStatement_of_generalPosition_of_descentStepOrientable
       generalPositionInDoubleBuffered descentStepOrientableStatement)
 
-theorem moise264Orientable : orientableLoopTheorem :=
-  moise264_orientable moise252
+theorem orientable_loop_theorem_unbuffered : orientableLoopTheorem :=
+  orientable_loop_theorem_unbuffered_of_orientable_loop_theorem orientable_loop_theorem
 
 end DifferentialGeometry.Topology.PiecewiseLinear

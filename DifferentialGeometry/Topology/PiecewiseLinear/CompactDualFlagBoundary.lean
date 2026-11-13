@@ -35,7 +35,7 @@ theorem compactDualCutBoundary_eq_iUnion_step
     compactDualCutBoundary M K hKM l =
       ⋃ (m : CompactLabelOf K K) (_ : CompactCutStep m l),
         compactDualCutCell M K hKM m := by
-  rw [iUnion_section34BoundedLabel]
+  rw [iUnion_boundedLabel]
   cases l with
   | vertexBall w =>
     simpa only [CompactCutStep, iUnion_false, iUnion_empty, empty_union, union_empty]

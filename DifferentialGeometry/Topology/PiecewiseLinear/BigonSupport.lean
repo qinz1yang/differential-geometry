@@ -28,7 +28,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
   {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
-theorem section34Bigon_disjoint_other_faceBall
+theorem bigon_disjoint_other_faceBall
     (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
     {s s' : SimplexIndex 𝒦 3} (hss' : s ≠ s')
     {e : EdgeIndex 𝒦 𝒦'} {B B' Bb Dj Jd : Set M₂}
@@ -128,7 +128,7 @@ theorem Exterior.locallyFinite_faceBall
   apply locallyFinite_subtype_of_subset_carriers (h '' U) fbl
     (fun t : SimplexIndex 𝒦 4 => H t.1) ts hsub
   · intro t
-    refine (finite_setOf_section34Incident t).subset ?_
+    refine (finite_setOf_incident t).subset ?_
     intro s hs
     rw [← hs]
     exact hts s
@@ -138,7 +138,7 @@ theorem Exterior.locallyFinite_faceBall
     rintro t ⟨_, _, htV⟩
     exact ⟨t.2.1, htV⟩
 
-theorem exists_isOpen_section34FaceBall_avoiding
+theorem exists_isOpen_faceBall_avoiding
     (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {η : M₁ → ℝ}
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
@@ -184,18 +184,18 @@ private theorem isCompact_image_section34SimplexRim (hh : ContinuousOn h U)
     exact (t.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).image_of_continuousOn
       (hcont.mono (𝒦.complex.convexHull_subset_space htf))
 
-theorem exists_isOpen_section34BigonSupport
+theorem exists_isOpen_bigonSupport
     (hh : IsEmbedding (U.domRestrict h))
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {η : M₁ → ℝ}
     {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
-    {D : Set M₂} (hDw : D ⊆ section34VertexBallImage src f₁ w)
-    (hDS : D ⊆ frontier (⋃ v, section34VertexBallImage src f₁ v))
+    {D : Set M₂} (hDw : D ⊆ vertexBallImage src f₁ w)
+    (hDS : D ⊆ frontier (⋃ v, vertexBallImage src f₁ v))
     (havoid : ∀ s', s' ≠ s → Disjoint D (fbl s')) :
     ∃ O : Set M₂, IsOpen O ∧ D ⊆ O ∧ Disjoint O (⋃ s' ≠ s, fbl s') ∧
       Disjoint O (h '' simplexRim 𝒦 s.1) := by
@@ -204,12 +204,12 @@ theorem exists_isOpen_section34BigonSupport
   have hDU : D ⊆ h '' U := fun x hx =>
     hHU (cr w) (hcr w) (hcar w (Or.inr (hDw hx)))
   obtain ⟨O, hO, hDO, hOavoid⟩ :=
-    exists_isOpen_section34FaceBall_avoiding hinv hcut hctrl s hDU havoid
+    exists_isOpen_faceBall_avoiding hinv hcut hctrl s hDU havoid
   have hRclosed : IsClosed (h '' simplexRim 𝒦 s.1) :=
     (isCompact_image_section34SimplexRim
       (continuousOn_iff_continuous_domRestrict.mpr hh.continuous) s).isClosed
-  have hTY : section34FaceTorus (section34VertexBallImage src f₁) s ⊆
-      ⋃ v, section34VertexBallImage src f₁ v := by
+  have hTY : faceTorus (vertexBallImage src f₁) s ⊆
+      ⋃ v, vertexBallImage src f₁ v := by
     rintro x hx
     obtain ⟨a, _, hxa⟩ := mem_iUnion₂.mp hx
     exact mem_iUnion.mpr ⟨a.1.2, hxa⟩

@@ -96,7 +96,7 @@ private theorem unitTangentCoverMap_localTriv_snd_LFR54Q0 (h2 : finrank ℝ EB =
   exact hh.trans (congrArg (fun L : EB ≃L[ℝ] EB =>
       Orientation.map (Fin 2) L.toLinearEquiv (unitTangentOrientation (EB := EB) h2 h1 o z)) ht)
 
-theorem unitTangentOrientation_chart_isLocallyConstant_LFR54Q0 (h2 : finrank ℝ EB = 2)
+theorem unitTangentOrientation_chart_isLocallyConstant (h2 : finrank ℝ EB = 2)
     (h1 : finrank ℝ F = 1) (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (c : B) (U : Set {z : TotalSpace F V // ‖z.2‖ = 1})
     (hU : ∀ z ∈ U, z.val.proj ∈ (chartAt EB c).source) :
@@ -132,7 +132,7 @@ def unitSphereSmoothOrientation (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 
     fun p => ?_⟩
   have hU : ∀ z ∈ (chartAt EB p).source, z.val.proj ∈ (chartAt EB p.val.proj).source :=
     fun z hz => unitSphere_proj_mem_chart_source hp hz
-  have hlc := (unitTangentOrientation_chart_isLocallyConstant_LFR54Q0 h2 h1 o p.val.proj
+  have hlc := (unitTangentOrientation_chart_isLocallyConstant h2 h1 o p.val.proj
     (chartAt EB p).source hU).comp (Orientation.reindex ℝ EB (finCongr h2.symm))
   convert hlc using 1
   funext z

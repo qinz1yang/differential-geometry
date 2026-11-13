@@ -109,7 +109,7 @@ def PLApproximationFromGraphs (n : ℕ) : Prop :=
             ∀ x ∈ N, dist (f x) (h x) < ψ x) →
     ∃ f : M₁ → M₂, IsPLHomeomorphInto n f K ∧ ∀ x ∈ K, dist (f x) (h x) < φ x
 
-theorem moise352_of_inwardPush_of_skeletonExtension (hpush : PLInwardPush.{u} 3)
+theorem pl_approximation_of_inward_push_and_skeleton_extension (hpush : PLInwardPush.{u} 3)
     (h351 : RegularNeighborhoodPLApproximation.{u}) (hext : PLApproximationFromGraphs.{u} 3) : PLApproximationOfPolyhedralManifold.{u} 3 := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ K hK h hh φ hφ hpos
   refine hext hK hh φ hφ hpos (fun ψ hψ hψpos => hpush hK hh ψ hψ hψpos) ?_

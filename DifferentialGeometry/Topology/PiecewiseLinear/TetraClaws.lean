@@ -176,7 +176,7 @@ theorem CutFrame.mem_segment_of_mem_segment_of_ne_of_incident
   classical
   obtain ⟨-, hsub, hmap, -⟩ := id hcut
   obtain ⟨u', hu', v', hv', -, hconv⟩ :=
-    exists_segment_of_incident_section34EdgeIndex hsub hmap ht e het
+    exists_segment_of_incident_edgeIndex hsub hmap ht e het
   have hpseg : p ∈ segment ℝ u' v' := hconv (subset_convexHull ℝ _ hpe)
   have huv : u ≠ v := by
     rintro rfl

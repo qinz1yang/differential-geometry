@@ -91,7 +91,7 @@ theorem exists_section33HandleFrame (h323 : TubeHandleDecompositionRefinement) (
     fun v hv x hx y hy => (hV v hv).2 x (hsub v hv hx) y (hsub v hv hy)⟩
 
 open Classical in
-theorem moise331_of_moise323_of_moise324_of_moise264Orientable (h323 : TubeHandleDecompositionRefinement) (h324 : PseudoCellLocalDisk)
+theorem pl_graph_embedding_approximation_of_tube_handle_and_local_disk (h323 : TubeHandleDecompositionRefinement) (h324 : PseudoCellLocalDisk)
     (h264 : orientableLoopTheorem) : PLGraphEmbeddingApproximation := by
   intro L hfin hdim hedge hconn hend U hU hLU h hh ε hε
   obtain ⟨T, L', C, D, Dbd, hTfin, hsub, hLT, hT, hDN, hNU, hend', ht, -, hCsmall⟩ :=

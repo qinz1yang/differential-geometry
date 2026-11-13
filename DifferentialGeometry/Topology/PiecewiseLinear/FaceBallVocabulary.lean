@@ -52,69 +52,69 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁}
 
-def section34VertexBallImage {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+def vertexBallImage {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (c : CutLabelOf 𝒦 𝒦' → Set M₁) (g : M₁ → M₂)
     (w : VertexIndex 𝒦 𝒦') : Set M₂ :=
   g '' c (Label.vertexBall w)
 
-def section34SplitDiskImage {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+def splitDiskImage {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (c : CutLabelOf 𝒦 𝒦' → Set M₁) (g : M₁ → M₂)
     (e : EdgeIndex 𝒦 𝒦') : Set M₂ :=
   g '' c (Label.splitDisk e)
 
-def section34TraceComponents {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+def traceComponents {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
     (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) :
     Set (Set M₂) :=
   (fun y => connectedComponentIn (fblBd s ∩ frontier (⋃ w, tgtV w)) y) ''
     (fblBd s ∩ frontier (⋃ w, tgtV w))
 
-noncomputable def section34TraceCount {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+noncomputable def traceCount {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
     (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) : ℕ :=
-  (section34TraceComponents tgtV fblBd s).ncard
+  (traceComponents tgtV fblBd s).ncard
 
 noncomputable def section34CrossingCount {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
     (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) : ℕ :=
   (fblBd s ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtEBd e).ncard
 
-noncomputable def section34FaceBallRank {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+noncomputable def faceBallRank {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
     (tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
     (fblBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3) : ℕ :=
-  section34TraceCount tgtV fblBd s + section34CrossingCount tgtEBd fblBd s
+  traceCount tgtV fblBd s + section34CrossingCount tgtEBd fblBd s
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-theorem section34FaceBallRank_congr {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+theorem faceBallRank_congr {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
     {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     {fblBd fblBd' : SimplexIndex 𝒦 3 → Set M₂} {s : SimplexIndex 𝒦 3}
     (hs : fblBd s = fblBd' s) :
-    section34FaceBallRank tgtV tgtEBd fblBd s = section34FaceBallRank tgtV tgtEBd fblBd' s := by
-  simp only [section34FaceBallRank, section34TraceCount, section34CrossingCount,
-    section34TraceComponents, hs]
+    faceBallRank tgtV tgtEBd fblBd s = faceBallRank tgtV tgtEBd fblBd' s := by
+  simp only [faceBallRank, traceCount, section34CrossingCount,
+    traceComponents, hs]
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-theorem section34FaceBallRank_lt_of_compression {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+theorem faceBallRank_lt_of_compression {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
     {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     {fblBd fblBd' : SimplexIndex 𝒦 3 → Set M₂} {s : SimplexIndex 𝒦 3}
-    (hc : section34TraceCount tgtV fblBd' s + 1 ≤ section34TraceCount tgtV fblBd s)
+    (hc : traceCount tgtV fblBd' s + 1 ≤ traceCount tgtV fblBd s)
     (hp : section34CrossingCount tgtEBd fblBd' s ≤ section34CrossingCount tgtEBd fblBd s) :
-    section34FaceBallRank tgtV tgtEBd fblBd' s < section34FaceBallRank tgtV tgtEBd fblBd s := by
-  simp only [section34FaceBallRank]
+    faceBallRank tgtV tgtEBd fblBd' s < faceBallRank tgtV tgtEBd fblBd s := by
+  simp only [faceBallRank]
   omega
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-theorem section34FaceBallRank_lt_of_bigonSlide {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+theorem faceBallRank_lt_of_bigonSlide {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
     {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     {fblBd fblBd' : SimplexIndex 𝒦 3 → Set M₂} {s : SimplexIndex 𝒦 3}
-    (hc : section34TraceCount tgtV fblBd' s = section34TraceCount tgtV fblBd s)
+    (hc : traceCount tgtV fblBd' s = traceCount tgtV fblBd s)
     (hp : section34CrossingCount tgtEBd fblBd' s + 2 = section34CrossingCount tgtEBd fblBd s) :
-    section34FaceBallRank tgtV tgtEBd fblBd' s < section34FaceBallRank tgtV tgtEBd fblBd s := by
-  simp only [section34FaceBallRank]
+    faceBallRank tgtV tgtEBd fblBd' s < faceBallRank tgtV tgtEBd fblBd s := by
+  simp only [faceBallRank]
   omega
 
 def FaceBallInvariants (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
@@ -136,10 +136,10 @@ def FaceBallInvariants (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M�
       HasPLCurveCrossingOnAt (c '' (frontier (⋃ w, tgtV w) ∩ c.source))
         (c '' (fblBd s ∩ frontier (⋃ w, tgtV w) ∩ c.source))
         (c '' (tgtEBd e ∩ c.source)) (c y)) ∧
-  (∀ s, CarriesFirstHomologyOnto (fblBd s ∩ frontier (section34FaceTorus tgtV s))
-    (section34FaceTorus tgtV s)) ∧
+  (∀ s, CarriesFirstHomologyOnto (fblBd s ∩ frontier (faceTorus tgtV s))
+    (faceTorus tgtV s)) ∧
   (∀ s, (fblBd s ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtEBd e).Finite) ∧
-  (∀ s, (section34TraceComponents tgtV fblBd s).Finite) ∧
+  (∀ s, (traceComponents tgtV fblBd s).Finite) ∧
   Exterior 𝒦 𝒦' h H tgtV fbl
 
 def Compression (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)

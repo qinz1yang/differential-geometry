@@ -23,25 +23,25 @@ variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem CompactCutFrame.splitDiskBoundary_is_essential
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src)) (s : CompactSimplexIndex K 3)
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src)) (s : CompactSimplexIndex K 3)
     (e : CompactEdgeIndex K K') (he : Incident e.1 s.1) :
-    IsConnected (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) \
-      section34CompactSplitDiskImage srcBd f₁ e) ∧
+    IsConnected (frontier (compactFaceTorus (compactVertexBallImage src f₁) s) \
+      compactSplitDiskImage srcBd f₁ e) ∧
       ¬ ∃ (D : Set E3) (r : (Fin 3 → ℝ) → E3),
         IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D ∧
-          D ⊆ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) ∧
-          section34CompactSplitDiskImage srcBd f₁ e = r '' stdSimplexBoundary 2 := by
+          D ⊆ frontier (compactFaceTorus (compactVertexBallImage src f₁) s) ∧
+          compactSplitDiskImage srcBd f₁ e = r '' stdSimplexBoundary 2 := by
   obtain ⟨n, v, -, -, hadj, hnext, hedge, htriple, hU⟩ :=
     exists_cycle_order_compact_face_vertex_balls hcut hf₁ s
-  let B := fun i => section34CompactVertexBallImage src f₁ (v i)
+  let B := fun i => compactVertexBallImage src f₁ (v i)
   have hB : ∀ i, IsPLBall 3 (B i) :=
     fun i => (hcut.isPLCellOn_vertexBallImage hf₁ (v i)).isPLBall_three
   have hnextB : ∀ i j, (SimpleGraph.cycleGraph (n + 3)).Adj i j → IsPLBall 2 (B i ∩ B j) := by
     intro i j hij
     obtain ⟨d, -, hD⟩ := hnext i j hij
     obtain ⟨q, hq, -⟩ := (hcut.isPLCellOn_splitDiskImage hf₁ d).exists_isPLHomeomorphOn_stdSimplex
-    exact hD ▸ (show IsPLBall 2 (section34CompactSplitDiskImage src f₁ d) from ⟨q, hq⟩)
+    exact hD ▸ (show IsPLBall 2 (compactSplitDiskImage src f₁ d) from ⟨q, hq⟩)
   have hdisB : ∀ i j, i ≠ j → ¬ (SimpleGraph.cycleGraph (n + 3)).Adj i j →
       Disjoint (B i) (B j) := by
     intro i j hij hno
@@ -61,19 +61,19 @@ theorem split_disks_form_marked_meridian_system
       (p : {e : CompactEdgeIndex K K' // Incident e.1 s.1} → E3),
       IsPLSphere 1 J ∧ IsPLSphere 1 Q ∧
       IsPLHomeomorphOn f (J ×ˢ Q)
-        (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s)) ∧
+        (frontier (compactFaceTorus (compactVertexBallImage src f₁) s)) ∧
       (∀ e, p e ∈ Q) ∧ Function.Injective p ∧
-      (∀ e, section34CompactSplitDiskImage srcBd f₁ e.1 = f '' (J ×ˢ {p e})) ∧
+      (∀ e, compactSplitDiskImage srcBd f₁ e.1 = f '' (J ×ˢ {p e})) ∧
       ∀ e : {e : CompactEdgeIndex K K' // Incident e.1 s.1},
-        section34CompactSplitDiskImage src f₁ e.1 ⊆
-            section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s ∧
-          frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) ∩
-            section34CompactSplitDiskImage src f₁ e.1 =
-              section34CompactSplitDiskImage srcBd f₁ e.1 ∧
-          section34CompactSplitDiskImage src f₁ e.1 \ section34CompactSplitDiskImage srcBd f₁ e.1 ⊆
-            interior (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) := by
+        compactSplitDiskImage src f₁ e.1 ⊆
+            compactFaceTorus (compactVertexBallImage src f₁) s ∧
+          frontier (compactFaceTorus (compactVertexBallImage src f₁) s) ∩
+            compactSplitDiskImage src f₁ e.1 =
+              compactSplitDiskImage srcBd f₁ e.1 ∧
+          compactSplitDiskImage src f₁ e.1 \ compactSplitDiskImage srcBd f₁ e.1 ⊆
+            interior (compactFaceTorus (compactVertexBallImage src f₁) s) := by
   classical
-  have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 2
+  have := finite_compactGraphIndex hcut.2.2.1 (compactGraphSkeleton K) 2
   obtain ⟨-, hf₁, -, -, -, -, -, -, hnest, -⟩ := id hgraph
   obtain ⟨-, -, -, -, hT, -⟩ := hnest s
   let I := {e : CompactEdgeIndex K K' // Incident e.1 s.1}
@@ -81,18 +81,18 @@ theorem split_disks_form_marked_meridian_system
   obtain ⟨n, v, -, hv, -⟩ := exists_cycle_order_compact_face_vertex_balls hcut hf₁ s
   have hv0 := (hv (v 0)).mpr ⟨0, rfl⟩
   obtain ⟨e₁, e₂, hne, he₁, he₂, -⟩ :=
-    exists_section34CompactEdgeIndex_pair_of_incident hcut.2.2.2.2.1 hcut.2.2.1 s (v 0) hv0
+    exists_compactEdgeIndex_pair_of_incident hcut.2.2.2.2.1 hcut.2.2.1 s (v 0) hv0
   have hneI : (⟨e₁, he₁⟩ : I) ≠ ⟨e₂, he₂⟩ := fun h => hne (congrArg Subtype.val h)
   have hcard : 1 < Fintype.card I := by
     have hle := Finset.card_le_card (Finset.subset_univ ({⟨e₁, he₁⟩, ⟨e₂, he₂⟩} : Finset I))
     rw [Finset.card_pair hneI, Finset.card_univ] at hle
     omega
   let a := Fintype.equivFin I
-  let G := fun i => section34CompactSplitDiskImage srcBd f₁ (a.symm i).1
+  let G := fun i => compactSplitDiskImage srcBd f₁ (a.symm i).1
   have hG : ∀ i, IsPLSphere 1 (G i) :=
     fun i => (hcut.isPLCellOn_splitDiskImage hf₁ (a.symm i).1).isPLSphere_one_of_two
   have hGΘ : ∀ i, G i ⊆
-      frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) := by
+      frontier (compactFaceTorus (compactVertexBallImage src f₁) s) := by
     intro i x hx
     exact ((hcut.splitDiskImage_faceTorus_boundary hf₁ s (a.symm i).1
       (a.symm i).2).2.1.symm.subset hx).1

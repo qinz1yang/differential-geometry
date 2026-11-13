@@ -27,53 +27,53 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
   {H : Finset Ea → Set M₂} {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
-theorem exists_section34_model_return_disk_avoiding_split_disks
+theorem exists_model_return_disk_avoiding_split_disks
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     (e₀ : EdgeIndex 𝒦 𝒦') {P B : Set E3} {u : E3 → M₂} {η : ℝ → E3}
     (hu : IsPLHomeomorphInto 3 u P)
-    (hVP : section34VertexBallImage src f₁ w ⊆ u '' P)
+    (hVP : vertexBallImage src f₁ w ⊆ u '' P)
     (hη : IsPLHomeomorphOn η (Icc 0 1) B) (hBP : B ⊆ P)
-    (hBF : B ⊆ u ⁻¹' fblBd s) (hBS : B ⊆ u ⁻¹' section34VertexBallImage srcBd f₁ w)
-    (hBN : B ⊆ u ⁻¹' frontier (⋃ v, section34VertexBallImage src f₁ v))
-    (hends : ({η 0, η 1} : Set E3) ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e₀)
-    (hmeet : B ∩ u ⁻¹' (⋃ e, section34SplitDiskImage src f₁ e) = {η 0, η 1})
+    (hBF : B ⊆ u ⁻¹' fblBd s) (hBS : B ⊆ u ⁻¹' vertexBallImage srcBd f₁ w)
+    (hBN : B ⊆ u ⁻¹' frontier (⋃ v, vertexBallImage src f₁ v))
+    (hends : ({η 0, η 1} : Set E3) ⊆ u ⁻¹' splitDiskImage srcBd f₁ e₀)
+    (hmeet : B ∩ u ⁻¹' (⋃ e, splitDiskImage src f₁ e) = {η 0, η 1})
     (hfill : ∀ J : Set M₂,
       (∃ (J₀ : Set E3) (v : E3 → M₂), IsPLSphere 1 J₀ ∧
         IsPLHomeomorphInto 3 v J₀ ∧ J = v '' J₀) →
-      J ⊆ section34VertexBallImage src f₁ w →
-      J ⊆ frontier (⋃ v, section34VertexBallImage src f₁ v) →
+      J ⊆ vertexBallImage src f₁ w →
+      J ⊆ frontier (⋃ v, vertexBallImage src f₁ v) →
       ∀ t : SimplexIndex 𝒦 3, Incident w.1 t.1 →
         Disjoint J (fblBd t) →
         (∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
-          Disjoint J (section34SplitDiskImage srcBd f₁ e)) →
-        ∃ D : Set M₂, IsPLCellOn 2 D J ∧ D ⊆ section34VertexBallImage srcBd f₁ w ∧
+          Disjoint J (splitDiskImage srcBd f₁ e)) →
+        ∃ D : Set M₂, IsPLCellOn 2 D J ∧ D ⊆ vertexBallImage srcBd f₁ w ∧
           ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
-            Disjoint D (section34SplitDiskImage src f₁ e)) :
+            Disjoint D (splitDiskImage src f₁ e)) :
     ∃ (R D : Set E3) (q : (Fin 3 → ℝ) → E3) (δ : ℝ → E3),
       IsPLHomeomorphOn δ (Icc 0 1) R ∧ δ 0 = η 0 ∧ δ 1 = η 1 ∧
-      R ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e₀ ∧ B ∩ R = {η 0, η 1} ∧
+      R ⊆ u ⁻¹' splitDiskImage srcBd f₁ e₀ ∧ B ∩ R = {η 0, η 1} ∧
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D ∧
       q '' stdSimplexBoundary 2 = B ∪ R ∧ D ⊆ P ∧
-      D ⊆ u ⁻¹' (section34VertexBallImage srcBd f₁ w ∩
-        frontier (⋃ v, section34VertexBallImage src f₁ v)) ∧
-      D ∩ u ⁻¹' section34SplitDiskImage src f₁ e₀ = R ∧
+      D ⊆ u ⁻¹' (vertexBallImage srcBd f₁ w ∩
+        frontier (⋃ v, vertexBallImage src f₁ v)) ∧
+      D ∩ u ⁻¹' splitDiskImage src f₁ e₀ = R ∧
       ∀ e : EdgeIndex 𝒦 𝒦', e ≠ e₀ →
-        Disjoint D (u ⁻¹' section34SplitDiskImage src f₁ e) := by
+        Disjoint D (u ⁻¹' splitDiskImage src f₁ e) := by
   classical
   let g := Function.invFunOn u P
-  let S := g '' section34VertexBallImage srcBd f₁ w
-  let L := g '' section34SplitDiskImage src f₁ e₀
-  let Lb := g '' section34SplitDiskImage srcBd f₁ e₀
+  let S := g '' vertexBallImage srcBd f₁ w
+  let L := g '' splitDiskImage src f₁ e₀
+  let Lb := g '' splitDiskImage srcBd f₁ e₀
   have hV := hcut.isPLCellOn_vertexBallImage hf₁ w
   have hE := hcut.isPLCellOn_splitDiskImage hf₁ e₀
   have hleft : LeftInvOn g u P := hu.injOn.leftInvOn_invFunOn
   have hright : RightInvOn g u (u '' P) := hu.injOn.bijOn_image.invOn_invFunOn.2
   have hmap : MapsTo g (u '' P) P := hu.injOn.bijOn_image.surjOn.mapsTo_invFunOn
-  have hSmap : MapsTo u S (section34VertexBallImage srcBd f₁ w) := by
+  have hSmap : MapsTo u S (vertexBallImage srcBd f₁ w) := by
     rintro x ⟨y, hy, rfl⟩
     rwa [hright (hVP (hV.boundary_subset hy))]
   have hSP : S ⊆ P := image_subset_iff.mpr fun y hy => hmap (hVP (hV.boundary_subset hy))
@@ -86,18 +86,18 @@ theorem exists_section34_model_return_disk_avoiding_split_disks
     exact disjoint_left.mp (hinv.disjoint_splitDiskImage_of_not_incident hcut hf₁ s e₀ he)
       ((hinv.1 s).boundary_subset (hBF hη0)) (hE.boundary_subset (hends (by simp)))
   have hEV := hcut.splitDiskImage_subset_vertexBallBoundary hf₁ w e₀ hwe₀
-  have hEP : section34SplitDiskImage src f₁ e₀ ⊆ u '' P :=
+  have hEP : splitDiskImage src f₁ e₀ ⊆ u '' P :=
     hEV.trans (hV.boundary_subset.trans hVP)
-  have hLbP : section34SplitDiskImage srcBd f₁ e₀ ⊆ u '' P := hE.boundary_subset.trans hEP
+  have hLbP : splitDiskImage srcBd f₁ e₀ ⊆ u '' P := hE.boundary_subset.trans hEP
   obtain ⟨r, hr, hrS⟩ := hV.exists_isPLHomeomorphOn_invFunOn hu hVP
   have hS : IsPLSphere 2 S := by
-    change IsPLSphere 2 (g '' section34VertexBallImage srcBd f₁ w)
+    change IsPLSphere 2 (g '' vertexBallImage srcBd f₁ w)
     rw [hrS]
     exact hr.isPLSphere_image_stdSimplexBoundary
   obtain ⟨p, hp, hpLb⟩ := hE.exists_isPLHomeomorphOn_invFunOn hu hEP
   have hLS : L ⊆ S := image_mono hEV
   have hLbL : Lb ⊆ L := image_mono hE.boundary_subset
-  have hLbmap : MapsTo u Lb (section34SplitDiskImage srcBd f₁ e₀) := by
+  have hLbmap : MapsTo u Lb (splitDiskImage srcBd f₁ e₀) := by
     rintro x ⟨y, hy, rfl⟩
     rwa [hright (hLbP hy)]
   have hends' : ({η 0, η 1} : Set E3) ⊆ Lb := by
@@ -114,30 +114,30 @@ theorem exists_section34_model_return_disk_avoiding_split_disks
     · intro x hx
       exact ⟨(pair_subset hη0 (hη.bijOn.mapsTo (by norm_num))) hx, hLbL (hends' hx)⟩
   let F : {e : EdgeIndex 𝒦 𝒦' // e ≠ e₀} → Set E3 :=
-    fun e => u ⁻¹' section34SplitDiskImage src f₁ e.1
+    fun e => u ⁻¹' splitDiskImage src f₁ e.1
   have hconnect : ∀ R : Set E3, IsPLSphere 1 (B ∪ R) → R ⊆ Lb →
       ∃ Y : Set E3, IsConnected Y ∧ Y ⊆ S \ (B ∪ R) ∧ ∀ e, F e ∩ S ⊆ Y := by
     intro R hJ hRLb
     have hRP : R ⊆ P := hRLb.trans (hLbL.trans (hLS.trans hSP))
     have hJP : B ∪ R ⊆ P := union_subset hBP hRP
-    have hJV : u '' (B ∪ R) ⊆ section34VertexBallImage src f₁ w :=
+    have hJV : u '' (B ∪ R) ⊆ vertexBallImage src f₁ w :=
       image_subset_iff.mpr fun x hx => hV.boundary_subset
         (hSmap ((union_subset hBS' (hRLb.trans (hLbL.trans hLS))) hx))
-    have hRγ : R ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e₀ :=
+    have hRγ : R ⊆ u ⁻¹' splitDiskImage srcBd f₁ e₀ :=
       fun x hx => hLbmap (hRLb hx)
-    have hJN : u '' (B ∪ R) ⊆ frontier (⋃ v, section34VertexBallImage src f₁ v) := by
+    have hJN : u '' (B ∪ R) ⊆ frontier (⋃ v, vertexBallImage src f₁ v) := by
       apply image_subset_iff.mpr
       exact union_subset hBN fun x hx =>
         hcut.splitDiskBoundary_subset_frontier_vertexBallImages hf₁ e₀ (hRγ hx)
-    have hJF : u '' (B ∪ R) ⊆ fblBd s ∪ section34SplitDiskImage srcBd f₁ e₀ :=
+    have hJF : u '' (B ∪ R) ⊆ fblBd s ∪ splitDiskImage srcBd f₁ e₀ :=
       image_subset_iff.mpr (union_subset (fun x hx => Or.inl (hBF hx))
         (fun x hx => Or.inr (hRγ hx)))
     have hJE : ∀ e : EdgeIndex 𝒦 𝒦', e ≠ e₀ →
-        Disjoint (u '' (B ∪ R)) (section34SplitDiskImage src f₁ e) := by
+        Disjoint (u '' (B ∪ R)) (splitDiskImage src f₁ e) := by
       intro e he
       apply disjoint_left.mpr
       rintro y ⟨x, hx, rfl⟩ hxE
-      have hxE₀ : u x ∈ section34SplitDiskImage src f₁ e₀ := by
+      have hxE₀ : u x ∈ splitDiskImage src f₁ e₀ := by
         rcases hx with hxB | hxR
         · exact hE.boundary_subset (hends (hmeet.subset
             ⟨hxB, mem_iUnion.mpr ⟨e, hxE⟩⟩))
@@ -162,8 +162,8 @@ theorem exists_section34_model_return_disk_avoiding_split_disks
   obtain ⟨R, D, q, δ, hδ, hδ0, hδ1, hRLb, hBR, hq, hqB, hDS, hDL, hDF⟩ :=
     hS.exists_return_disk_avoiding_family hp hpLb.symm hLS hη hBS' hends' hBL F hconnect
   have hDP : D ⊆ P := hDS.trans hSP
-  have hRγ : R ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e₀ := fun x hx => hLbmap (hRLb hx)
-  have hDE : D ∩ u ⁻¹' section34SplitDiskImage src f₁ e₀ = R := by
+  have hRγ : R ⊆ u ⁻¹' splitDiskImage srcBd f₁ e₀ := fun x hx => hLbmap (hRLb hx)
+  have hDE : D ∩ u ⁻¹' splitDiskImage src f₁ e₀ = R := by
     apply Subset.antisymm
     · rintro x ⟨hxD, hxE⟩
       exact hDL.subset ⟨hxD, u x, hxE, hleft (hDP hxD)⟩
@@ -171,12 +171,12 @@ theorem exists_section34_model_return_disk_avoiding_split_disks
       have hxD := (hDL.symm.subset hx).1
       exact ⟨hxD, hE.boundary_subset (hRγ hx)⟩
   have hother : ∀ e : EdgeIndex 𝒦 𝒦', e ≠ e₀ →
-      Disjoint D (u ⁻¹' section34SplitDiskImage src f₁ e) := fun e he => hDF ⟨e, he⟩
+      Disjoint D (u ⁻¹' splitDiskImage src f₁ e) := fun e he => hDF ⟨e, he⟩
   refine ⟨R, D, q, δ, hδ, hδ0, hδ1, hRγ, hBR, hq, hqB, hDP, ?_, hDE, hother⟩
   intro x hxD
   have hxS := hSmap (hDS hxD)
   refine ⟨hxS, ?_⟩
-  by_cases hxE : u x ∈ section34SplitDiskImage src f₁ e₀
+  by_cases hxE : u x ∈ splitDiskImage src f₁ e₀
   · exact hcut.splitDiskBoundary_subset_frontier_vertexBallImages hf₁ e₀
       (hRγ (hDE.subset ⟨hxD, hxE⟩))
   · apply (hcut.frontier_eventually_eq_vertexBallBoundary hf₁ w

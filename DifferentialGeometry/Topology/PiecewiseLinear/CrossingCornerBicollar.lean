@@ -17,7 +17,7 @@ theorem IsCylindricalDiagram.exists_signed_crossing_ribbon_chart
     (i j : Fin 4) (hij : i ≠ j) :
     ∃ ρ : (Fin 3 → ℝ) × ℝ → E,
       IsPLHomeomorphOn ρ (stdSimplexBoundary 2 ×ˢ Icc (-1 : ℝ) 1)
-        (f '' section34MarkedRibbon j ∪ f '' section34MarkedRibbon i) ∧
+        (f '' markedRibbon j ∪ f '' markedRibbon i) ∧
       (∀ t ∈ Icc (0 : ℝ) 1, ∀ s ∈ Icc (0 : ℝ) 1,
         ρ (stdTriangleLoop s, t) = f (t • fourSpokeModelLeaf i, s)) ∧
       (∀ t ∈ Icc (-1 : ℝ) 0, ∀ s ∈ Icc (0 : ℝ) 1,
@@ -34,9 +34,9 @@ theorem IsCylindricalDiagram.exists_signed_crossing_ribbon_chart
       isPLHomeomorphOn_mul_add_Icc_of_neg (m := (-1 : ℝ)) (c := 0)
         (a := -1) (b := 0) (a' := 0) (b' := 1) (by norm_num) (by norm_num) (by norm_num)
   have hleft := (hS.isPLHomeomorphOn_id.prodMap hn).trans (hτ j)
-  have hinter : f '' section34MarkedRibbon j ∩ f '' section34MarkedRibbon i =
-      f '' section34MarkedAxis := by
-    rw [section34MarkedRibbon, section34MarkedRibbon,
+  have hinter : f '' markedRibbon j ∩ f '' markedRibbon i =
+      f '' markedAxis := by
+    rw [markedRibbon, markedRibbon,
       hf.inter_images_base_regions hends (segment_zero_fourSpokeModelLeaf_subset j)
         (segment_zero_fourSpokeModelLeaf_subset i), segment_zero_fourSpokeModelLeaf_inter hij.symm]
     rfl
@@ -50,7 +50,7 @@ theorem IsCylindricalDiagram.exists_signed_crossing_ribbon_chart
   have hsurj : SurjOn (τ j ∘ Prod.map id (fun t : ℝ => -t))
       ((stdSimplexBoundary 2 ×ˢ Icc (-1 : ℝ) 0) ∩
         (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1))
-      (f '' section34MarkedRibbon j ∩ f '' section34MarkedRibbon i) := by
+      (f '' markedRibbon j ∩ f '' markedRibbon i) := by
     intro y hy
     obtain ⟨⟨z, t⟩, ⟨hz, ht⟩, heq⟩ := (hτzero j).symm.subset (hinter.subset hy)
     have ht0 : t = 0 := ht

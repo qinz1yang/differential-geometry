@@ -22,26 +22,26 @@ variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem exists_admissible_bigon_of_returning_meridian_arc
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hnc : ∀ t, ¬ CompactCompression K K'
-      (section34CompactVertexBallImage srcBd f₁)
-      (section34CompactSplitDiskImage src f₁) fbl fblBd t)
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
     (s : CompactSimplexIndex K 3)
     (e : {e : CompactEdgeIndex K K' // Incident e.1 s.1})
     {B : Set E3} {η : ℝ → E3} (hη : IsPLHomeomorphOn η (Icc 0 1) B)
-    (hB : B ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
-    (hends : ({η 0, η 1} : Set E3) ⊆ section34CompactSplitDiskImage srcBd f₁ e.1)
+    (hB : B ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w))
+    (hends : ({η 0, η 1} : Set E3) ⊆ compactSplitDiskImage srcBd f₁ e.1)
     (hmeet : B ∩ (⋃ i : {i : CompactEdgeIndex K K' // Incident i.1 s.1},
-      section34CompactSplitDiskImage srcBd f₁ i.1) = {η 0, η 1}) :
+      compactSplitDiskImage srcBd f₁ i.1) = {η 0, η 1}) :
     ∃ t : CompactSimplexIndex K 3,
-      CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-        (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-        (section34CompactSplitDiskImage srcBd f₁) fblBd t := by
+      CompactBigonSlide K K' (compactVertexBallImage src f₁)
+        (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fblBd t := by
   have hf₁ := hgraph.2.1
-  have hBE : B ∩ (⋃ d, section34CompactSplitDiskImage src f₁ d) = {η 0, η 1} := by
+  have hBE : B ∩ (⋃ d, compactSplitDiskImage src f₁ d) = {η 0, η 1} := by
     apply Subset.antisymm
     · rintro x ⟨hxB, hxE⟩
       obtain ⟨d, hxd⟩ := mem_iUnion.mp hxE
@@ -50,7 +50,7 @@ theorem exists_admissible_bigon_of_returning_meridian_arc
         exact Set.disjoint_left.mp
           (hinv.disjoint_splitDiskImage_of_not_incident hcut hf₁ s d hd)
           ((hinv.1 s).boundary_subset (hB hxB).1) hxd
-      have hbd : x ∈ section34CompactSplitDiskImage srcBd f₁ d := by
+      have hbd : x ∈ compactSplitDiskImage srcBd f₁ d := by
         by_contra hx
         exact (hB hxB).2.2 (hcut.splitDiskImage_sdiff_subset_interior hf₁ d ⟨hxd, hx⟩)
       exact hmeet.subset ⟨hxB, mem_iUnion.mpr ⟨⟨d, hinc⟩, hbd⟩⟩

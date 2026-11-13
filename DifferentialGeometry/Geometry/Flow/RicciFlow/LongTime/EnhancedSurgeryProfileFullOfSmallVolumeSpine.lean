@@ -256,13 +256,13 @@ theorem exists_enhancedSurgeryProfileFull_of_small_volume_spine (P : OrientedThr
     fun n => ((T.extension n).accuracy_le_cap).trans (hQ n).2.2
   have hS17 := compatibleCapsSupply_of_eventDelta records
     (eventDelta_of_accuracy T.toChain (1 / 8646) hacc17 F q hdelta)
-  exact a12EnhancedFull_of_chain hP3 hprof ⟨T.toChain, F, q, κ, records, Γ.epsilon,
+  exact enhanced_surgery_full_existence_of_chain hP3 hprof ⟨T.toChain, F, q, κ, records, Γ.epsilon,
     max Γ.C1s Γ.Cbirth, max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ)), hTower, rfl,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ, hκanti, hδanti, hρanti, hcan, hnc, hδlim,
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17,
     frontierCollarSupplyFull F q⟩
 
-theorem a12EnhancedFull_of_gaps_noK (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_gaps_without_K (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
       (S : PreparedSpatialChain pB Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),

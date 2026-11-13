@@ -1122,7 +1122,7 @@ theorem enhanced_conclusion_of_footprint (P : OrientedThreeStage.{u}) (g : P.Met
   have hP6b : DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCoreTwoLevelTime.{u} P g :=
     exists_twoLevelCanonicalLateTimeCore_of_lateLinkedRecords P g kk εP6 hεP6 Csel T₀sel Qtsel hmono hgapJ hgapJ8 hgapJF
       hgapJF8 hcenE hfootE
-  exact DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v7two_contracts P g hspine hP6b
+  exact DifferentialGeometry.RicciFlow.LongTime.enhanced_surgery_full_existence_of_two_level_gap_contracts P g hspine hP6b
 
 end ObservedHistory
 

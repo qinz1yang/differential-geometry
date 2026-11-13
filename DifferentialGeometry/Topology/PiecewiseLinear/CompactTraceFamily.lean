@@ -21,23 +21,23 @@ variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem exists_finite_labelled_compact_trace_circles
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd) :
     ∃ (ι : Type) (_ : Finite ι) (label : ι → CompactSimplexIndex K 3) (J : ι → Set E3),
       (∀ i, IsPLSphere 1 (J i) ∧ J i ⊆ fblBd (label i) ∩
-        frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) ∧
+        frontier (⋃ w, compactVertexBallImage src f₁ w)) ∧
       (Pairwise fun i j => Disjoint (J i) (J j)) ∧
-      ∀ s, fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w) =
+      ∀ s, fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w) =
         ⋃ i ∈ {i | label i = s}, J i := by
   classical
-  have := finite_section34CompactSimplexIndex hcut.2.1 3
+  have := finite_compactSimplexIndex hcut.2.1 3
   have hlocal : ∀ s : CompactSimplexIndex K 3,
       ∃ (n : ℕ) (F : Fin n → Set E3), (∀ i, IsPLSphere 1 (F i)) ∧
         (Pairwise fun i j => Disjoint (F i) (F j)) ∧
-        fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w) = ⋃ i, F i := by
+        fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w) = ⋃ i, F i := by
     intro s
     obtain ⟨ι, hι, F, hF, hdis, htrace, -⟩ :=
       exists_finite_trace_circles_of_crossings hcut hf₁ hinv s
@@ -53,7 +53,7 @@ theorem exists_finite_labelled_compact_trace_circles
   let label : I → CompactSimplexIndex K 3 := Sigma.fst
   let J : I → Set E3 := fun i => F i.1 i.2
   have hdata : ∀ i, IsPLSphere 1 (J i) ∧ J i ⊆ fblBd (label i) ∩
-      frontier (⋃ w, section34CompactVertexBallImage src f₁ w) := by
+      frontier (⋃ w, compactVertexBallImage src f₁ w) := by
     intro i
     exact ⟨hF i.1 i.2, fun x hx => (htrace i.1).symm.subset (mem_iUnion.mpr ⟨i.2, hx⟩)⟩
   refine ⟨I, inferInstance, label, J, hdata, ?_, ?_⟩

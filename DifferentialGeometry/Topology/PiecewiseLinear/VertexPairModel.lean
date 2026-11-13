@@ -37,11 +37,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 theorem CutFrame.exists_vertex_pair_cell
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (a b : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
     (hinter : src (.vertexBall a) ∩ src (.vertexBall b) = src (.splitDisk e)) :
     ∃ B, IsPLCellOn 3
-      (section34VertexBallImage src f₁ a ∪ section34VertexBallImage src f₁ b) B := by
+      (vertexBallImage src f₁ a ∪ vertexBallImage src f₁ b) B := by
   obtain ⟨-, -, -, hcell, -, -, -, -, hcover, -⟩ := id hcut
   have hsrcU (l : CutLabelOf 𝒦 𝒦') : src l ⊆ U := by
     rw [← hcover]
@@ -76,7 +76,7 @@ theorem CutFrame.exists_vertex_pair_cell
         exact ⟨x, ⟨hx, by change 𝒦.map x ∈ src (.vertexBall w); rwa [hxy]⟩, hxy⟩
     rw [image_union, hpart a, hpart b]
   rw [himage] at hAB
-  have hN : src (.vertexBall a) ∪ src (.vertexBall b) ⊆ section34CutNeighborhood src :=
+  have hN : src (.vertexBall a) ∪ src (.vertexBall b) ⊆ cutNeighborhood src :=
     union_subset (subset_iUnion (fun w => src (.vertexBall w)) a)
       (subset_iUnion (fun w => src (.vertexBall w)) b)
   have htarget := hAB.image_of_subset hf₁ hN

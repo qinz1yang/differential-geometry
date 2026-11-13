@@ -49,7 +49,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_disk_motion_active_trace
+theorem disk_motion_active_trace
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -60,7 +60,7 @@ theorem section34_disk_motion_active_trace
     (hkeep : ∀ j : I, Disjoint K (Pg e j.1.val))
     (hcancel : G (ends e).1 '' CpBd (ends e).1 ∩ ψ '' (G (ends e).2 '' CpBd (ends e).2) =
       ⋃ j : I, Pg e j.1.val) :
-    let G' := section34VertexModification G (ends e).2 ψ
+    let G' := vertexModification G (ends e).2 ψ
     (G' (ends e).1 '' CpBd (ends e).1 ∩ G' (ends e).2 '' CpBd (ends e).2 ⊆
       G' (ends e).1 '' (Aa e \ (Ab₀ e ∪ Ab₁ e)) ∩
         G' (ends e).2 '' (Bb e \ (Bb₀ e ∪ Bb₁ e)) ∩ interior (Tp e)) ∧
@@ -75,14 +75,14 @@ theorem section34_disk_motion_active_trace
       ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, y ∈ c.source ∧
         HasPLCrossingAt (c '' (G' (ends e).1 '' Aa e ∩ c.source))
           (c '' (G' (ends e).2 '' Bb e ∩ c.source)) (c y) := by
-  let G' := section34VertexModification G (ends e).2 ψ
+  let G' := vertexModification G (ends e).2 ψ
   obtain ⟨-, -, -, -, -, -, -, -, hends, -, -, -, -, -, hAa, hBb, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, hmeetOld, hsideOld, hBbOld, -, -, -, -, -, -, -, -, hPg, hdis,
     hcross, -⟩ := hpack
   have hGa : G' (ends e).1 = G (ends e).1 :=
-    section34VertexModification_of_ne G (ends e).2 ψ (hends e).1
+    vertexModification_of_ne G (ends e).2 ψ (hends e).1
   have hGb : G' (ends e).2 = ψ ∘ G (ends e).2 :=
-    section34VertexModification_self G (ends e).2 ψ
+    vertexModification_self G (ends e).2 ψ
   have hAB : Aa e ⊆ CpBd (ends e).1 := (hAa e).1 ▸ inter_subset_left
   have hBB : Bb e ⊆ CpBd (ends e).2 := (hBb e).1
   have hfixPg (j : I) : EqOn ψ id (Pg e j.1.val) :=

@@ -46,7 +46,7 @@ abbrev facesAt3 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
       (S.cut_M₃_eq_circleRegion B hT hεr A (S.zeroDomainExit hεr) hNb hcw))
     Htail hNb hcw
 
-theorem closed_rows_gate7 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+theorem closed_rows_of_rows_certificate (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
     (hprim : ∀ e : (S.rows3At B hT hεr A hK hNb hcw Htail).edge.EdgeEnd,
       ∃ (b : (S.rows3At B hT hεr A hK hNb hcw Htail).edge.Base → ℝ)

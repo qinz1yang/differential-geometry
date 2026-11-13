@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Complex.OpenMapping
 public import Mathlib.Analysis.Complex.RemovableSingularity
 public import Mathlib.Analysis.Complex.AbsMax
 public import Mathlib.Analysis.Calculus.Deriv.Inverse
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniquenessR5
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.NormalizedUniqueness
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Automorphism
 
 @[expose] public section

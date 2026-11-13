@@ -22,19 +22,19 @@ open Classical in
 theorem compactDualNeighborhood_eq_derivedNeighborhood
     (M K : Geometry.SimplicialComplex ℝ E3) (hKM : K.faces ⊆ M.faces) :
     compactDualNeighborhood M K =
-      (derivedNeighborhood M (restrict K (section34CompactGraphSkeleton K))).space := by
+      (derivedNeighborhood M (restrict K (compactGraphSkeleton K))).space := by
   unfold compactDualNeighborhood
-  rw [vertices_eq_setOf_restrict_section34CompactGraphSkeleton]
+  rw [vertices_eq_setOf_restrict_compactGraphSkeleton]
   exact (iUnion_graphDualCell_space M _ ((restrict_faces_subset K _).trans hKM)).trans
     (congrArg (fun d : DecidableEq E3 => (@derivedNeighborhood E3 _ _ d M
-      (restrict K (section34CompactGraphSkeleton K))).space) (Subsingleton.elim _ _))
+      (restrict K (compactGraphSkeleton K))).space) (Subsingleton.elim _ _))
 
 open Classical in
 theorem exists_isPLHomeomorphOn_compactDualPatch_with_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (x : CompactPatchIndex K K) :
     let S := restrict M (convexHull ℝ (x.1.1.1 : Set E3))
-    let G := restrict (restrict K (section34CompactGraphSkeleton K)) S.space
+    let G := restrict (restrict K (compactGraphSkeleton K)) S.space
     let I := {e : Finset E3 // e ∈ G.faces ∧ e.card = 2 ∧ x.1.2.1.centroid ℝ id ∈ e}
     ∃ q : (Fin 3 → ℝ) → E3,
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (compactDualCutCell M K hKM (.patch x)) ∧
@@ -47,7 +47,7 @@ theorem exists_isPLHomeomorphOn_compactDualPatch_with_boundary
   let t := x.1.1
   let w := x.1.2
   let v := w.1.centroid ℝ id
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let S := restrict M (convexHull ℝ (t.1 : Set E3))
   let G := restrict L S.space
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
@@ -55,7 +55,7 @@ theorem exists_isPLHomeomorphOn_compactDualPatch_with_boundary
   have hGS : G.faces ⊆ S.faces := fun e he =>
     ((mem_restrict_faces_iff_of_faces_subset M L S hLM hSM).mp he).2
   have hGcard : ∀ e ∈ G.faces, e.card ≤ 2 :=
-    fun e he => card_le_two_of_mem_restrict_section34CompactGraphSkeleton he.1
+    fun e he => card_le_two_of_mem_restrict_compactGraphSkeleton he.1
   let _ : Finite S.faces := (restrict_faces_finite M _).to_subtype
   have hSsp : S.space = convexHull ℝ (t.1 : Set E3) := restrict_convexHull_space (hKM t.2.1)
   have hSball : IsPLBall 3 S.space := by
@@ -85,11 +85,11 @@ theorem exists_isPLHomeomorphOn_compactDualPatch_with_boundary
     ⟨hKM hvK, by simpa only [Finset.coe_singleton, convexHull_singleton, singleton_subset_iff]
       using hvt⟩
   have hvL : {v} ∈ L.faces :=
-    ⟨hvK, convexHull_subset_section34CompactGraphSkeleton hvK (by simp)⟩
+    ⟨hvK, convexHull_subset_compactGraphSkeleton hvK (by simp)⟩
   have hvG : {v} ∈ G.faces := ⟨hvL, S.convexHull_subset_space hvS⟩
   have hN : compactDualNeighborhood M K = (derivedNeighborhood M L).space := by
     change (⋃ v ∈ K.vertices, (graphDualCell M L v).space) = _
-    rw [vertices_eq_setOf_restrict_section34CompactGraphSkeleton]
+    rw [vertices_eq_setOf_restrict_compactGraphSkeleton]
     exact iUnion_graphDualCell_space M L hLM
   have hres : compactDualResidualCell M K t.1 =
       closure (S.space \ (derivedNeighborhood S G).space) := by

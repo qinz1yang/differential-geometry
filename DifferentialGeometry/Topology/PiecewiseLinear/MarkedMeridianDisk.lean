@@ -96,7 +96,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_marked_filling_meridian_disk
+theorem exists_marked_filling_meridian_disk
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -133,13 +133,13 @@ theorem exists_section34_marked_filling_meridian_disk
   classical
   have hC := hg.isCombinatorialSolidTorus hV (by simp)
   obtain ⟨J, Q', f, p, hJ, hQ, hf, hp, hinj, hPg₀, hPg₁⟩ :=
-    exists_section34_marked_filling_boundary_coordinates hprep hpack e hi hj hij hiess hjess
+    exists_marked_filling_boundary_coordinates hprep hpack e hi hj hij hiess hjess
       hF hu hC hRP hRT hfront
   have hgen : CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {p 0})) (Sp e) := by
     rw [← hPg₀]
-    exact (section34_piercing_generators_of_essential_second hprep hpack e hi hiess).1
+    exact (piercing_generators_of_essential_second hprep hpack e hi hiess).1
   have hRS := hRT.trans
-    ((section34_inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
+    ((inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
   obtain ⟨B, hBfin, hBspace⟩ := hV.isPolyhedron.exists_simplicialComplex
   let _ : Finite B.faces := hBfin.to_subtype
   have hB : IsPLBall 2 B.space := hBspace.symm ▸ hV
@@ -147,7 +147,7 @@ theorem exists_section34_marked_filling_meridian_disk
   have hendsB : ∀ z ∈ B.space, g (z, 0) = g (z, 1) := hBspace.symm ▸ hends
   obtain ⟨g', q, hg', hends', hq, hqfront, hqsub, hmark⟩ :=
     hu.exists_cylinder_with_marked_meridian B R hB hR hgB hendsB hRP hJ hQ hf ⟨p 0, hp 0⟩
-      (section34_tubes_are_topological_solid_tori hprep hpack e).1 hRS hgen
+      (tubes_are_topological_solid_tori hprep hpack e).1 hRS hgen
   rw [hBspace] at hg' hends' hq hqsub
   exact ⟨J, Q', f, p, g', q, hJ, hQ, hf, hp, hinj, hPg₀, hPg₁,
     hg', hends', hq, hqfront, hqsub, hmark⟩

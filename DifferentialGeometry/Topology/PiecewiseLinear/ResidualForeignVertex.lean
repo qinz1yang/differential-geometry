@@ -32,32 +32,32 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 omit [FiniteDimensional ℝ Ea] in
 theorem NormalPlus.residual_inter_vertexBallImage_eq_empty
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
-      (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
-      (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hdisk : FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
-      (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁)
+      (vertexBallImage src f₁) (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁) fbl fblBd)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (vertexBallImage src f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {t : SimplexIndex 𝒦 4} {R : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
     (hfr : frontier R ⊆ (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
-        section34VertexBallImage src f₁ w) ∪
+        vertexBallImage src f₁ w) ∪
       ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s)
     (hint : Disjoint (interior R) (⋃ (w : VertexIndex 𝒦 𝒦')
-      (_ : Incident w.1 t.1), section34VertexBallImage src f₁ w))
+      (_ : Incident w.1 t.1), vertexBallImage src f₁ w))
     (hRH : R ⊆ H t.1) {w' : VertexIndex 𝒦 𝒦'}
     (hw' : ¬ Incident w'.1 t.1) :
-    R ∩ section34VertexBallImage src f₁ w' = ∅ := by
+    R ∩ vertexBallImage src f₁ w' = ∅ := by
   have hcut := hdata.1
   have hf₁ := hdata.2.2.1.2.2.1
   obtain ⟨-, -, -, hext, -, -, -, -, -, -, -, -, hfbl, -⟩ := id hdata
   have hDfbl : ∀ s, tgtD s ⊆ fbl s := fun s =>
     (hdisk.2.1 s).trans (hfbl s).boundary_subset
   have hRc : IsClosed R := hR.isCompact.isClosed
-  have hVball : ∀ u, IsPLCellOn 3 (section34VertexBallImage src f₁ u)
-      (frontier (section34VertexBallImage src f₁ u)) := by
+  have hVball : ∀ u, IsPLCellOn 3 (vertexBallImage src f₁ u)
+      (frontier (vertexBallImage src f₁ u)) := by
     intro u
     have hu := hcut.isPLCellOn_vertexBallImage hf₁ u
     rwa [hu.boundary_eq_frontier] at hu
-  have hVconn : ∀ u, IsConnected (interior (section34VertexBallImage src f₁ u)) := by
+  have hVconn : ∀ u, IsConnected (interior (vertexBallImage src f₁ u)) := by
     intro u
     exact (hVball u).isConnected_of_sdiff_subset
       (by rw [(hVball u).sdiff_boundary_eq_interior]) interior_subset
@@ -67,9 +67,9 @@ theorem NormalPlus.residual_inter_vertexBallImage_eq_empty
       ¬ Incident w'.1 s.1 := fun s hs hws =>
     hw' fun z hz => convexHull_min hs (convex_convexHull ℝ _) (hws hz)
   have hDV : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
-      ∀ z ∈ section34VertexBallImage src f₁ w', z ∉ tgtD s := by
+      ∀ z ∈ vertexBallImage src f₁ w', z ∉ tgtD s := by
     intro s hs z hzV hzD
-    have h0 : z ∈ tgtD s ∩ section34VertexBallImage src f₁ w' := ⟨hzD, hzV⟩
+    have h0 : z ∈ tgtD s ∩ vertexBallImage src f₁ w' := ⟨hzD, hzV⟩
     rw [hD8 s w' (hnot s hs)] at h0
     exact h0
   obtain ⟨p, hp⟩ := Finset.card_eq_one.mp w'.2.2.1
@@ -79,9 +79,9 @@ theorem NormalPlus.residual_inter_vertexBallImage_eq_empty
   let y := h (𝒦'.map p)
   have hycore : y ∈ h '' simplexBody 𝒦' w'.1 :=
     ⟨𝒦'.map p, ⟨p, subset_convexHull ℝ _ hpw, rfl⟩, rfl⟩
-  have hyint : y ∈ interior (section34VertexBallImage src f₁ w') := hext.2.1 w' hycore
+  have hyint : y ∈ interior (vertexBallImage src f₁ w') := hext.2.1 w' hycore
   obtain ⟨O, hO⟩ : ∃ O : Set M₂,
-      O = section34TetraObstacle (section34VertexBallImage src f₁) fbl t :=
+      O = tetraObstacle (vertexBallImage src f₁) fbl t :=
     ⟨_, rfl⟩
   have hfrO : frontier R ⊆ O := by
     rw [hO]
@@ -112,8 +112,8 @@ theorem NormalPlus.residual_inter_vertexBallImage_eq_empty
       · exact (Set.disjoint_left.mp hboundary hqH (interior_subset (hsub hqC))).elim
       · exact hsub (mem_connectedComponentIn ⟨hyH, hyO⟩)
     · exact fun hyr => hyH (hRH hyr)
-  have hintV : interior (section34VertexBallImage src f₁ w') ⊆ Rᶜ := by
-    have hdisj : Disjoint (interior (section34VertexBallImage src f₁ w'))
+  have hintV : interior (vertexBallImage src f₁ w') ⊆ Rᶜ := by
+    have hdisj : Disjoint (interior (vertexBallImage src f₁ w'))
         (frontier R) := by
       refine Set.disjoint_left.mpr fun z hz hzR => ?_
       rcases hfr hzR with hz' | hz'
@@ -129,10 +129,10 @@ theorem NormalPlus.residual_inter_vertexBallImage_eq_empty
       (hVconn w').isPreconnected hdisj with hsub | hsub
     · exact absurd (interior_subset (hsub hyint)) hyR
     · exact hsub
-  have hRVfr : ∀ z ∈ R, z ∈ section34VertexBallImage src f₁ w' → z ∈ frontier R := by
+  have hRVfr : ∀ z ∈ R, z ∈ vertexBallImage src f₁ w' → z ∈ frontier R := by
     intro z hzR hzV
     refine ⟨subset_closure hzR, fun hzi => ?_⟩
-    have hzc : z ∈ closure (interior (section34VertexBallImage src f₁ w')) :=
+    have hzc : z ∈ closure (interior (vertexBallImage src f₁ w')) :=
       (hVball w').subset_closure_interior hzV
     obtain ⟨q, hqR, hqV⟩ := mem_closure_iff.mp hzc (interior R) isOpen_interior hzi
     exact hintV hqV (interior_subset hqR)
@@ -143,7 +143,7 @@ theorem NormalPlus.residual_inter_vertexBallImage_eq_empty
     have hne : u ≠ w' := by
       rintro rfl
       exact hw' hu
-    have hzfr : z ∈ frontier (section34VertexBallImage src f₁ u) :=
+    have hzfr : z ∈ frontier (vertexBallImage src f₁ u) :=
       ⟨subset_closure hzu, fun hzi =>
         Set.disjoint_left.mp (hcut.disjoint_interior_vertexBallImage hf₁ hne) hzi hzV⟩
     obtain ⟨U, hU, -, hUR⟩ := hdata.exists_mem_nhds_frontier_subset_residual hR hfr hint hDc
@@ -155,16 +155,16 @@ theorem NormalPlus.residual_inter_vertexBallImage_eq_empty
         · have hvw : v ≠ w' := by
             rintro rfl
             exact hw' hv
-          have h0 : z ∈ section34VertexBallImage src f₁ v ∩
-              section34VertexBallImage src f₁ u ∩
-              section34VertexBallImage src f₁ w' := ⟨⟨hzv, hzu⟩, hzV⟩
+          have h0 : z ∈ vertexBallImage src f₁ v ∩
+              vertexBallImage src f₁ u ∩
+              vertexBallImage src f₁ w' := ⟨⟨hzv, hzu⟩, hzV⟩
           rw [hcut.vertexBallImage_inter_inter_eq_empty hf₁.injOn hvu hvw hne] at h0
           exact h0.elim)
       (fun s hs => hDV s hs z hzV)
-    have hzc : z ∈ closure (interior (section34VertexBallImage src f₁ w')) :=
+    have hzc : z ∈ closure (interior (vertexBallImage src f₁ w')) :=
       (hVball w').subset_closure_interior hzV
     obtain ⟨q, hqU, hqV⟩ := mem_closure_iff_nhds.mp hzc U hU
-    have hqu : q ∉ section34VertexBallImage src f₁ u := fun hqu =>
+    have hqu : q ∉ vertexBallImage src f₁ u := fun hqu =>
       Set.disjoint_left.mp (hcut.disjoint_interior_vertexBallImage hf₁ hne.symm) hqV hqu
     exact hintV hqV (interior_subset (hUR ⟨hqU, hqu⟩))
   · obtain ⟨s, hs, hzs⟩ := mem_iUnion₂.mp hz'
@@ -173,12 +173,12 @@ theorem NormalPlus.residual_inter_vertexBallImage_eq_empty
 omit [FiniteDimensional ℝ Ea] [MetricSpace M₂] [ChartedSpace E3 M₂] in
 theorem CutFrame.residual_inter_splitDiskImage_eq_empty
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : InjOn f₁ (section34CutNeighborhood src))
+    (hf₁ : InjOn f₁ (cutNeighborhood src))
     {t : SimplexIndex 𝒦 4} {R : Set M₂}
     (h7 : ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
-      R ∩ section34VertexBallImage src f₁ w = ∅)
+      R ∩ vertexBallImage src f₁ w = ∅)
     {e : EdgeIndex 𝒦 𝒦'} (he : ¬ Incident e.1 t.1) :
-    R ∩ section34SplitDiskImage src f₁ e = ∅ := by
+    R ∩ splitDiskImage src f₁ e = ∅ := by
   obtain ⟨a, b, -, habe, hE⟩ := hcut.splitDiskImage_eq_inter hf₁ e
   rw [hE]
   by_cases ha : Incident a.1 t.1

@@ -27,7 +27,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Cp : VertexIndex 𝒦 𝒦' → Set M₁}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_vertex_marker_interior_of_deleted_family
+theorem vertex_marker_interior_of_deleted_family
     (hsep : ∀ w w', w ≠ w' →
       Disjoint (h '' simplexBody 𝒦' w.1) (G w' '' Cp w'))
     (hDvsub : ∀ w, Dv w ⊆ G w '' Cp w)

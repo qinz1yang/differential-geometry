@@ -87,7 +87,7 @@ theorem exists_essential_embedded_null_of_cut {E : Type} [NormedAddCommGroup E]
     refine (pathToCircle_nullhomotopic_iff (p.map ι.continuous)).mpr ?_
     exact Path.Homotopic.Quotient.eq.mp hgmap
   obtain ⟨Δ, r, hr, hΔ, hmeet, hb, hess⟩ :=
-    moise252 K hKfin hK hKo c hBK (pathToCircle p) hnull hnn
+    orientable_loop_theorem K hKfin hK hKo c hBK (pathToCircle p) hnull hnn
   obtain ⟨σ, hσc, hσi, hσball, hσsphere, -⟩ :=
     exists_continuous_injective_image_closedBall_eq_stdSimplex
   let R := Complex.orthonormalBasisOneI.repr

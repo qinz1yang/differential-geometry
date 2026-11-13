@@ -192,7 +192,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_crossing_connected_ambient_sides
+theorem crossing_connected_ambient_sides
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -202,8 +202,8 @@ theorem section34_crossing_connected_ambient_sides
     ∃ V : Set M₂, IsOpen V ∧ x ∈ V ∧ V ⊆ N ∧
       IsPreconnected (V ∩ interior (G (ends e).1 '' Cp (ends e).1)) ∧
       IsPreconnected (V ∩ (G (ends e).1 '' Cp (ends e).1)ᶜ) := by
-  have hAeq := section34_first_annulus_eq_boundary_inter_tube hprep hpack e
-  have hann := (section34_piercing_annuli hprep hpack e).2
+  have hAeq := first_annulus_eq_boundary_inter_tube hprep hpack e
+  have hann := (piercing_annuli hprep hpack e).2
   obtain ⟨-, -, hsub, -, hCp, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := id hprep
   obtain ⟨hG, -, -, -, -, -, hmeet, -, hBdis, -, hGp, -, -, -, -, -, -, -, -, hcross, -⟩ :=
     id hpack

@@ -27,7 +27,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_singleton_carrier_family_of_current_trace
+theorem exists_singleton_carrier_family_of_current_trace
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -57,7 +57,7 @@ theorem exists_section34_singleton_carrier_family_of_current_trace
   by_cases hlt : 1 < Nat.card I
   · obtain ⟨J, Φ, K₁, hdec, hK₁, hK₁S, hfix₁, hΦ, hArim₁, hBrim₁, hout₁,
         hkeep₁, -, htrace₁⟩ :=
-      exists_section34_current_carrier_band_step hprep hpack e I hlt Ψ hK hKS hfix hΨ
+      exists_current_carrier_band_step hprep hpack e I hlt Ψ hK hKS hfix hΨ
         hBrim hout hkeep hcarry htrace
     obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hSnCc, -⟩ := id hprep
     obtain ⟨-, -, -, htube, -⟩ := id hpack
@@ -77,13 +77,13 @@ theorem exists_section34_singleton_carrier_family_of_current_trace
     have hcarry' (i : Subtype.val '' J) :
         CarriesFundamentalGroupOnto (Pg e i.1.val) (Sp e) := hcarry ⟨i.1, hIsub i.2⟩
     obtain ⟨J', K', Φ', hJ', hrest⟩ :=
-      exists_section34_singleton_carrier_family_of_current_trace hprep hpack e
+      exists_singleton_carrier_family_of_current_trace hprep hpack e
         (Subtype.val '' J) (Ψ.trans Φ) hK' hK'S hfix' hPL' hArim' hBrim' hout'
         hkeep' hcarry' htrace'
     exact ⟨J', K', Φ', hJ'.trans hIsub, hrest⟩
   · have hfixA : EqOn Ψ id (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)) :=
       fun _ hx => hfix (disjoint_right.mp hArim hx)
-    have hne := section34_retained_trace_nonempty hprep hpack e Ψ hfixA
+    have hne := retained_trace_nonempty hprep hpack e Ψ hfixA
       (Γ := fun k : Fin (cnt e) => Pg e k.val) I htrace
     let _ : Nonempty I := hne.to_subtype
     have hpos : 0 < Nat.card I := Nat.card_pos
@@ -97,7 +97,7 @@ termination_by Nat.card I
 decreasing_by
   simpa only [Nat.card_image_of_injective Subtype.val_injective] using hdec
 
-theorem exists_section34_single_carrier_trace_of_current_family
+theorem exists_single_carrier_trace_of_current_family
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -125,7 +125,7 @@ theorem exists_section34_single_carrier_trace_of_current_family
         Pg e i.1.val := by
   obtain ⟨J, K', Φ, hJI, hcard, hK', hK'S, hfix', hΦ, hArim', hBrim', hout',
       hkeep', hgerm, htrace'⟩ :=
-    exists_section34_singleton_carrier_family_of_current_trace hprep hpack e I Ψ hK hKS
+    exists_singleton_carrier_family_of_current_trace hprep hpack e I Ψ hK hKS
       hfix hΨ hArim hBrim hout hkeep hcarry htrace
   obtain ⟨i, hi⟩ := Nat.card_eq_one_iff_exists.mp hcard
   refine ⟨⟨i.1, hJI i.2⟩, K', Φ, hK', hK'S, hfix', hΦ, hArim', hBrim', hout',

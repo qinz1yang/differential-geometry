@@ -59,11 +59,11 @@ theorem exists_auxiliary_scales_preserving_piercing_sides_of_connected_buffers
               (G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) y₀) := by
   choose K₀ K₁ R hK₀ hK₁ hR hK₀B hK₁B hRb hcover hinside houtside hRT using hbuffers
   obtain ⟨dC, hdC, hdCε, hcomp⟩ :=
-    exists_section34_component_stability_scales_of_connected_buffers hh hprep
+    exists_component_stability_scales_of_connected_buffers hh hprep
       hK₀ hK₁ hR hK₀B hK₁B hRb hcover hinside houtside hRT
-  obtain ⟨dT, hdT, -, htrace⟩ := exists_section34_trace_interior_stability_scales hh hprep
-  obtain ⟨dI, hdI, -, hinner⟩ := exists_section34_inner_end_stability_scales hh hprep
-  obtain ⟨dO, hdO, -, houter⟩ := exists_section34_outer_annulus_stability_scales hh hprep
+  obtain ⟨dT, hdT, -, htrace⟩ := exists_trace_interior_stability_scales hh hprep
+  obtain ⟨dI, hdI, -, hinner⟩ := exists_inner_end_stability_scales hh hprep
+  obtain ⟨dO, hdO, -, houter⟩ := exists_outer_annulus_stability_scales hh hprep
   refine ⟨fun w => min (dC w) (min (dT w) (min (dI w) (dO w))),
     fun w => lt_min (hdC w) (lt_min (hdT w) (lt_min (hdI w) (hdO w))),
     fun w => (min_le_left _ _).trans_lt (hdCε w), fun G hG hclose => ?_⟩
@@ -107,7 +107,7 @@ theorem exists_auxiliary_scales_preserving_piercing_sides
   apply exists_auxiliary_scales_preserving_piercing_sides_of_connected_buffers hh hprep
   intro e
   obtain ⟨K₀, K₁, R, hK₀, hK₁, hR, hK₀B, hK₁B, hRB, hcover, hi, ho, hRT⟩ :=
-    exists_section34_connected_buffers hprep e
+    exists_connected_buffers hprep e
   exact ⟨K₀, K₁, R, hK₀, hK₁, hR, hK₀B, hK₁B,
     hRB.trans ((hBb e).1.trans ((hCp _).boundary_subset.trans (hsubs _).2.1)),
     hcover, hi, ho, hRT⟩

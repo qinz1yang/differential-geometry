@@ -27,7 +27,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_inward_preparation_fixing_first
+theorem exists_inward_preparation_fixing_first
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -52,23 +52,23 @@ theorem exists_section34_inward_preparation_fixing_first
             closure (connectedComponentIn
               (G' (ends e).2 '' Bb e \ G' (ends e).1 '' Cp (ends e).1) y) ⊆ interior (Tp e) := by
   obtain ⟨O, ψ, -, -, hO, hfirst, hforeign, hrim, hfix, hψ, hcell, hTp, hpush, -⟩ :=
-    exists_section34_piercing_inward_motion hprep hpack e
-  let G' := section34VertexModification G (ends e).2 ψ
-  have hpack' := section34_piercing_conditions_after_inward_motion hprep hpack e ψ
+    exists_piercing_inward_motion hprep hpack e
+  let G' := vertexModification G (ends e).2 ψ
+  have hpack' := piercing_conditions_after_inward_motion hprep hpack e ψ
     hfix hO hfirst hforeign hrim hψ hcell hTp
   have hfixSp : EqOn ψ id (interior (Sp e))ᶜ := hfix.mono
     (compl_subset_compl.mpr fun x hx => (hO (subset_closure hx)).1.1)
   have hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e)} :=
-    fun w x hx => section34VertexModification_eqOn G (ends e).2 ψ hfixSp w hx.2
+    fun w x hx => vertexModification_eqOn G (ends e).2 ψ hfixSp w hx.2
   have hne : (ends e).1 ≠ (ends e).2 := by
     obtain ⟨-, -, -, -, -, -, -, -, he, -⟩ := hprep
     exact (he e).1
   have hGa : G' (ends e).1 = G (ends e).1 :=
-    section34VertexModification_of_ne G (ends e).2 ψ hne
+    vertexModification_of_ne G (ends e).2 ψ hne
   refine ⟨G', hpack', hoff,
-    section34Step_other_annulus_images hprep hpack G' e hoff, hGa, ?_⟩
-  obtain ⟨a, ha, b, hb, hin, hout⟩ := section34_piercing_components_trapped hprep hpack e
-  have hB := (section34_piercing_annuli hprep hpack e).2.isCompact.isClosed
+    step_other_annulus_images hprep hpack G' e hoff, hGa, ?_⟩
+  obtain ⟨a, ha, b, hb, hin, hout⟩ := piercing_components_trapped hprep hpack e
+  have hB := (piercing_annuli hprep hpack e).2.isCompact.isClosed
   have htrap := Homeomorph.exists_piercing_components_interior_trapped ψ hcell hB
     hTp hpush ha hb hin hout
   change ∃ a ∈ G' (ends e).2 '' Bb e ∩ G' (ends e).1 '' Cp (ends e).1,
@@ -83,10 +83,10 @@ theorem exists_section34_inward_preparation_fixing_first
           (G' (ends e).2 '' Bb e \ G' (ends e).1 '' Cp (ends e).1) b →
         closure (connectedComponentIn
           (G' (ends e).2 '' Bb e \ G' (ends e).1 '' Cp (ends e).1) y) ⊆ interior (Tp e)
-  simpa only [G', section34VertexModification_self,
-    section34VertexModification_of_ne G (ends e).2 ψ hne, image_comp] using htrap
+  simpa only [G', vertexModification_self,
+    vertexModification_of_ne G (ends e).2 ψ hne, image_comp] using htrap
 
-theorem exists_section34_inward_preparation
+theorem exists_inward_preparation
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -110,7 +110,7 @@ theorem exists_section34_inward_preparation
             closure (connectedComponentIn
               (G' (ends e).2 '' Bb e \ G' (ends e).1 '' Cp (ends e).1) y) ⊆ interior (Tp e) := by
   obtain ⟨G', hp, ho, hi, -, ha⟩ :=
-    exists_section34_inward_preparation_fixing_first hprep hpack e
+    exists_inward_preparation_fixing_first hprep hpack e
   exact ⟨G', hp, ho, hi, ha⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

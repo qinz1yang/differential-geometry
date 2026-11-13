@@ -152,7 +152,7 @@ omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
 theorem Exterior.mono {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
     {fbl fbl' : SimplexIndex 𝒦 3 → Set M₂} (hext : Exterior 𝒦 𝒦' h H tgtV fbl)
     (hsub : ∀ s, fbl' s ⊆ fbl s) : Exterior 𝒦 𝒦' h H tgtV fbl' := by
-  have hobs : ∀ t, section34TetraObstacle tgtV fbl' t ⊆ section34TetraObstacle tgtV fbl t :=
+  have hobs : ∀ t, tetraObstacle tgtV fbl' t ⊆ tetraObstacle tgtV fbl t :=
     fun t => union_subset_union Subset.rfl (iUnion₂_mono fun s _ => hsub s)
   obtain ⟨h1, h2, h3⟩ := hext
   refine ⟨fun t => (hobs t).trans (h1 t), h2, fun t w hw y hy hyH => ?_⟩
@@ -162,7 +162,7 @@ theorem Exterior.mono {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
 open Classical in
-theorem section34FaceBallInvariants_update_of_subset
+theorem faceBallInvariants_update_of_subset
     {tgtV : VertexIndex 𝒦 𝒦' → Set M₂} {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
     (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
@@ -175,8 +175,8 @@ theorem section34FaceBallInvariants_update_of_subset
       ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, y ∈ c.source ∧
         HasPLCurveCrossingOnAt (c '' (frontier (⋃ w, tgtV w) ∩ c.source))
           (c '' (Fb ∩ frontier (⋃ w, tgtV w) ∩ c.source)) (c '' (tgtEBd e ∩ c.source)) (c y))
-    (h7 : CarriesFirstHomologyOnto (Fb ∩ frontier (section34FaceTorus tgtV s))
-      (section34FaceTorus tgtV s))
+    (h7 : CarriesFirstHomologyOnto (Fb ∩ frontier (faceTorus tgtV s))
+      (faceTorus tgtV s))
     (h8 : (Fb ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtEBd e).Finite)
     (h9 : ((fun y => connectedComponentIn (Fb ∩ frontier (⋃ w, tgtV w)) y) ''
       (Fb ∩ frontier (⋃ w, tgtV w))).Finite) :
@@ -212,15 +212,15 @@ theorem section34FaceBallInvariants_update_of_subset
     · simpa only [Function.update_self] using h8
     · simpa only [Function.update_of_ne hs] using hc8 s'
   · rcases eq_or_ne s' s with rfl | hs
-    · simpa only [section34TraceComponents, Function.update_self] using h9
-    · simpa only [section34TraceComponents, Function.update_of_ne hs] using hc9 s'
+    · simpa only [traceComponents, Function.update_self] using h9
+    · simpa only [traceComponents, Function.update_of_ne hs] using hc9 s'
 
 omit [FiniteDimensional ℝ Ea] in
 theorem finite_setOf_vertexBallImage_inter_nonempty (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) {t : Finset Ea}
     (ht : t ∈ 𝒦.complex.faces) :
     {w : VertexIndex 𝒦 𝒦' |
-      (section34VertexBallImage src f₁ w ∩ H t).Nonempty}.Finite := by
+      (vertexBallImage src f₁ w ∩ H t).Nonempty}.Finite := by
   obtain ⟨-, hHU, hlf, -, hcell, -⟩ := hctrl
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hcrf, -, hcrfin, hcrH⟩ := hgraph
   have hK : IsCompact (H t) := (hcell t ht).isCompact

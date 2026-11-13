@@ -22,11 +22,11 @@ theorem isPLBall_compactDualTetra_union_vertexCells
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (t : CompactSimplexIndex K 4) :
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     IsPLBall 3 (compactDualResidualCell M K t.1 ∪
       ⋃ v ∈ (t.1 : Set E3), (graphDualCell M L v).space) := by
   dsimp only
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   have hR : compactDualResidualCell M K t.1 =
       closure (convexHull ℝ (t.1 : Set E3) \ (derivedNeighborhood M L).space) := by
     unfold compactDualResidualCell
@@ -38,11 +38,11 @@ open Classical in
 theorem compactDualTetra_union_vertexCells_eq
     (M K : Geometry.SimplicialComplex ℝ E3) (hKM : K.faces ⊆ M.faces)
     (t : CompactSimplexIndex K 4) :
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     compactDualResidualCell M K t.1 ∪ ⋃ v ∈ (t.1 : Set E3), (graphDualCell M L v).space =
       convexHull ℝ (t.1 : Set E3) ∪ ⋃ v ∈ (t.1 : Set E3), (graphDualCell M L v).space := by
   dsimp only
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   apply Subset.antisymm
   · exact union_subset_union
       (closure_minimal sdiff_subset (t.1.finite_toSet.isCompact_convexHull ℝ).isClosed) subset_rfl
@@ -63,7 +63,7 @@ theorem isPLBall_convexHull_union_graphDualCells
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (t : CompactSimplexIndex K 4) :
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     IsPLBall 3 (convexHull ℝ (t.1 : Set E3) ∪
       ⋃ v ∈ (t.1 : Set E3), (graphDualCell M L v).space) := by
   dsimp only
@@ -75,7 +75,7 @@ theorem exists_compactTetraExteriorBuffer
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
     (hKint : K.space ⊆ interior M.space) (t : CompactSimplexIndex K 4) :
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     ∃ B : Set E3, IsPLBall 3 B ∧ B ⊆ interior M.space ∧
       (convexHull ℝ (t.1 : Set E3) ∪
         ⋃ v ∈ (t.1 : Set E3), (graphDualCell M L v).space) ⊆ interior B ∧
@@ -83,7 +83,7 @@ theorem exists_compactTetraExteriorBuffer
   let : DecidableEq E3 := Classical.decEq E3
   dsimp only
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let A := convexHull ℝ (t.1 : Set E3) ∪
     ⋃ v ∈ (t.1 : Set E3), (graphDualCell M L v).space
   let F := K.vertices \ (t.1 : Set E3)

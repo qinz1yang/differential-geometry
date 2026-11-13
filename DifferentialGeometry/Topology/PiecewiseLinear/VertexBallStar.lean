@@ -55,7 +55,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem image_openStar_subset_section34CarrierSupport {a : Ea} {t : Finset Ea} (hat : a ∈ t) :
+theorem image_openStar_subset_carrierSupport {a : Ea} {t : Finset Ea} (hat : a ∈ t) :
     𝒦.map '' openStar 𝒦.complex a ⊆ CarrierSupport 𝒦 t := by
   rintro _ ⟨z, ⟨hzK, hzA⟩, rfl⟩
   obtain ⟨τ, hτ, hzτ⟩ := exists_face_mem_openSimplex 𝒦.complex hzK
@@ -79,7 +79,7 @@ theorem image_vertexBall_subset_image_openStar (hh : IsEmbedding (U.domRestrict 
     rw [hp]
     exact Finset.mem_coe.mpr (Finset.mem_singleton_self p)
   have hpa : p ∈ openStar 𝒦.complex a := hwa hpw
-  have hNV : src (.vertexBall w) ⊆ section34CutNeighborhood src :=
+  have hNV : src (.vertexBall w) ⊆ cutNeighborhood src :=
     subset_iUnion (fun w => src (Label.vertexBall w)) w
   have hVc : IsConnected (f₁ '' src (.vertexBall w)) :=
     (hcell (.vertexBall w)).isConnected.image f₁ (hf₁.continuousOn.mono hNV)
@@ -143,16 +143,16 @@ theorem image_vertexBall_subset_interior_of_incident (hh : IsEmbedding (U.domRes
       notMem_avoidingUnion_of_mem_openSimplex _ hσ hpσ haσ⟩
   have hsub := image_vertexBall_subset_image_openStar hh hcut hctrl hgraph w ha hwa
   obtain ⟨hcarrier, -⟩ := hctrl
-  exact hsub.trans ((image_mono (image_openStar_subset_section34CarrierSupport (hσt haσ))).trans
+  exact hsub.trans ((image_mono (image_openStar_subset_carrierSupport (hσt haσ))).trans
     (hcarrier t ht))
 
-theorem section34TetraObstacle_subset_interior (hh : IsEmbedding (U.domRestrict h))
+theorem tetraObstacle_subset_interior (hh : IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
     {fbl : SimplexIndex 𝒦 3 → Set M₂} (t : SimplexIndex 𝒦 4)
     (hfbl : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
       fbl s ⊆ interior (H t.1)) :
-    section34TetraObstacle (section34VertexBallImage src f₁) fbl t ⊆ interior (H t.1) := by
+    tetraObstacle (vertexBallImage src f₁) fbl t ⊆ interior (H t.1) := by
   refine union_subset (iUnion₂_subset fun x hx => ?_) (iUnion₂_subset fun s hs => hfbl s hs)
   have hinc : Incident x.1.2.1 t.1 := by
     rw [← hx]

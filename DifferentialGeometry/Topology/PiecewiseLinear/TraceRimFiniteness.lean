@@ -26,18 +26,18 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {H : Finset Ea → Set M₂} {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem finite_section34Trace_inter_vertex_rim
+theorem finite_trace_inter_vertex_rim
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦') {R : Set M₂}
-    (hRV : R ⊆ section34VertexBallImage src f₁ w)
-    (hRE : R ⊆ section34SplitDiskImage srcBd f₁ e) :
+    (hRV : R ⊆ vertexBallImage src f₁ w)
+    (hRE : R ⊆ splitDiskImage srcBd f₁ e) :
     (R ∩ ⋃ t : SimplexIndex 𝒦 3, fblBd t).Finite := by
-  have hfaces := finite_setOf_section34Faces_incident_vertex hcut.2.1 w 3
+  have hfaces := finite_setOf_faces_incident_vertex hcut.2.1 w 3
   have hfinite := hinv.2.2.2.2.2.2.2.1
   have hfin : (⋃ t ∈ {t : SimplexIndex 𝒦 3 | Incident w.1 t.1},
-      fblBd t ∩ ⋃ d : EdgeIndex 𝒦 𝒦', section34SplitDiskImage srcBd f₁ d).Finite :=
+      fblBd t ∩ ⋃ d : EdgeIndex 𝒦 𝒦', splitDiskImage srcBd f₁ d).Finite :=
     hfaces.biUnion fun t _ => hfinite t
   apply hfin.subset
   rintro x ⟨hxR, hxF⟩
@@ -49,16 +49,16 @@ theorem finite_section34Trace_inter_vertex_rim
   exact mem_iUnion₂.mpr ⟨t, hwt, hxt, mem_iUnion.mpr ⟨e, hRE hxR⟩⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem finite_section34Trace_inter_model_vertex_rim
+theorem finite_trace_inter_model_vertex_rim
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
     {P R : Set E3} {u : E3 → M₂} (hu : InjOn u P) (hRP : R ⊆ P)
-    (hRV : R ⊆ u ⁻¹' section34VertexBallImage src f₁ w)
-    (hRE : R ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e) :
+    (hRV : R ⊆ u ⁻¹' vertexBallImage src f₁ w)
+    (hRE : R ⊆ u ⁻¹' splitDiskImage srcBd f₁ e) :
     (R ∩ ⋃ t : SimplexIndex 𝒦 3, u ⁻¹' fblBd t).Finite := by
-  have hfin := finite_section34Trace_inter_vertex_rim hcut hinv w e
+  have hfin := finite_trace_inter_vertex_rim hcut hinv w e
     (image_subset_iff.mpr hRV) (image_subset_iff.mpr hRE)
   apply Set.Finite.of_finite_image (f := u) (hfin.subset ?_)
     (hu.mono (inter_subset_left.trans hRP))

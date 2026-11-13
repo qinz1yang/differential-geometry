@@ -26,32 +26,32 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 theorem CutFrame.intrinsic_disk_subset_vertexBall_of_boundary_subset
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     (hw : Incident w.1 s.1) {P : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
-    (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
+    (hUP : u '' P = faceTorus (vertexBallImage src f₁) s)
     {D : Set E3} {q : (Fin 3 → ℝ) → E3}
     (hq : IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D) (hDP : D ⊆ frontier P)
     (hJV : q '' stdSimplexBoundary 2 ⊆
-      Function.invFunOn u P '' section34VertexBallImage src f₁ w)
+      Function.invFunOn u P '' vertexBallImage src f₁ w)
     (hJdis : ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
       Disjoint (q '' stdSimplexBoundary 2)
-        (Function.invFunOn u P '' section34SplitDiskImage srcBd f₁ e)) :
-    D ⊆ Function.invFunOn u P '' section34VertexBallImage srcBd f₁ w ∧
+        (Function.invFunOn u P '' splitDiskImage srcBd f₁ e)) :
+    D ⊆ Function.invFunOn u P '' vertexBallImage srcBd f₁ w ∧
       ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
-        Disjoint D (Function.invFunOn u P '' section34SplitDiskImage src f₁ e) := by
+        Disjoint D (Function.invFunOn u P '' splitDiskImage src f₁ e) := by
   classical
   let g := Function.invFunOn u P
   have hDE : ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
-      Disjoint D (g '' section34SplitDiskImage src f₁ e) := by
+      Disjoint D (g '' splitDiskImage src f₁ e) := by
     intro e he
     obtain ⟨⟨r, hr, hrb⟩, -, hmeet, -, -, hess⟩ :=
       hcut.intrinsic_splitDisk_meridian hf₁ s hu hUP e he
-    have hG : IsPLSphere 1 (g '' section34SplitDiskImage srcBd f₁ e) := by
+    have hG : IsPLSphere 1 (g '' splitDiskImage srcBd f₁ e) := by
       rw [hrb]
       exact hr.isPLSphere_image_stdSimplexBoundary
-    have hGΘ : g '' section34SplitDiskImage srcBd f₁ e ⊆ frontier P :=
+    have hGΘ : g '' splitDiskImage srcBd f₁ e ⊆ frontier P :=
       fun x hx => (hmeet.symm.subset hx).1
     have hdis := hP.isPLTorus_frontier.disjoint_disk_of_essential_circle
       hq hDP hG hGΘ (hJdis e he).symm hess
@@ -59,7 +59,7 @@ theorem CutFrame.intrinsic_disk_subset_vertexBall_of_boundary_subset
       disjoint_left.mp hdis hxD (hmeet.subset ⟨hDP hxD, hxE⟩)
   obtain ⟨n, v, -, hv, hB, hnext, -, hfar, -, hcover⟩ :=
     exists_cycle_order_intrinsic_face_vertex_balls hcut hf₁ s hu hUP
-  let B := fun i => g '' section34VertexBallImage src f₁ (v i)
+  let B := fun i => g '' vertexBallImage src f₁ (v i)
   obtain ⟨i₀, hi₀⟩ := (hv w).mp hw
   let O := ⋃ j ∈ {j : Fin (n + 3) | j ≠ i₀}, B j
   have hO : IsClosed O := (Set.toFinite _).isClosed_biUnion fun j _ =>
@@ -81,7 +81,7 @@ theorem CutFrame.intrinsic_disk_subset_vertexBall_of_boundary_subset
       exact disjoint_left.mp (hfar i₀ j hji.symm hnot) hx₀ hxj
     obtain ⟨e, he, heq⟩ := hnext i₀ j hadj
     exact disjoint_left.mp (hDE e he) hxD (heq.symm.subset ⟨hx₀, hxj⟩)
-  have hDV : D ⊆ g '' section34VertexBallImage src f₁ w := by
+  have hDV : D ⊆ g '' vertexBallImage src f₁ w := by
     have hD : IsPLBall 2 D := ⟨q, hq⟩
     rcases isPreconnected_iff_subset_of_disjoint_closed.mp hD.isConnected.isPreconnected
         (B i₀) O (hB i₀).isPolyhedron.isClosed hO hDcover hinter with hd | hd
@@ -92,12 +92,12 @@ theorem CutFrame.intrinsic_disk_subset_vertexBall_of_boundary_subset
         exact hq.bijOn.mapsTo ha.1
       have hxV : x ∈ B i₀ := by simpa only [B, hi₀] using hJV hx
       exact (notMem_empty x (hinter ▸ ⟨hxD, hxV, hd hxD⟩)).elim
-  have hVT : section34VertexBallImage src f₁ w ⊆ u '' P := by
+  have hVT : vertexBallImage src f₁ w ⊆ u '' P := by
     rw [hUP]
     exact fun x hx => mem_iUnion₂.mpr ⟨⟨(s, w), hw⟩, rfl, hx⟩
   obtain ⟨r, hr, hrb⟩ :=
     (hcut.isPLCellOn_vertexBallImage hf₁ w).exists_isPLHomeomorphOn_invFunOn hu hVT
-  have hVP : g '' section34VertexBallImage src f₁ w ⊆ P := by
+  have hVP : g '' vertexBallImage src f₁ w ⊆ P := by
     rintro x ⟨y, hy, rfl⟩
     exact hu.injOn.bijOn_image.surjOn.mapsTo_invFunOn (hVT hy)
   refine ⟨?_, hDE⟩

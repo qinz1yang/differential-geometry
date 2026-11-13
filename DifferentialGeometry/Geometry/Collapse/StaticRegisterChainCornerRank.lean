@@ -67,7 +67,7 @@ theorem closed_rows_gate_prim3 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_gate6e B hT hεr A hK hNb hcw Htail faces rims fun e => by
+  S.closed_rows_of_slim_corner_descent B hT hεr A hK hNb hcw Htail faces rims fun e => by
     obtain ⟨b, U, heU, hb, hbreg, hCU, hN⟩ := hprim e
     exact CutRows.cornerRankDescended_of_prim
       (S.zero_piece_boundary_slim_relInt B hT hεr A (S.zeroDomainExit hεr)) e

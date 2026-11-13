@@ -29,11 +29,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 omit [FiniteDimensional ℝ Ea] in
 theorem CutFrame.splitDiskImage_subset_faceTorus
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (s : SimplexIndex 𝒦 3) (e : EdgeIndex 𝒦 𝒦')
     (he : Incident e.1 s.1) :
-    section34SplitDiskImage src f₁ e ⊆
-      section34FaceTorus (section34VertexBallImage src f₁) s := by
+    splitDiskImage src f₁ e ⊆
+      faceTorus (vertexBallImage src f₁) s := by
   obtain ⟨a, b, -, heab, hD⟩ := hcut.splitDiskImage_eq_inter hf₁.injOn e
   have ha : Incident a.1 s.1 := by
     apply Subset.trans ?_ he
@@ -44,20 +44,20 @@ theorem CutFrame.splitDiskImage_subset_faceTorus
 
 theorem exists_cycle_order_intrinsic_face_vertex_balls
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (s : SimplexIndex 𝒦 3) {P : Set E3} {u : E3 → M₂}
     (hu : IsPLHomeomorphInto 3 u P)
-    (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s) :
+    (hUP : u '' P = faceTorus (vertexBallImage src f₁) s) :
     ∃ (n : ℕ) (v : Fin (n + 3) → VertexIndex 𝒦 𝒦'),
       Function.Injective v ∧ (∀ w, Incident w.1 s.1 ↔ ∃ i, v i = w) ∧
-      let B := fun i => Function.invFunOn u P '' section34VertexBallImage src f₁ (v i)
+      let B := fun i => Function.invFunOn u P '' vertexBallImage src f₁ (v i)
       (∀ i, IsPLBall 3 (B i)) ∧
       (∀ i j, (SimpleGraph.cycleGraph (n + 3)).Adj i j →
         ∃ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 ∧
-          Function.invFunOn u P '' section34SplitDiskImage src f₁ e = B i ∩ B j) ∧
+          Function.invFunOn u P '' splitDiskImage src f₁ e = B i ∩ B j) ∧
       (∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
         ∃ i j, (SimpleGraph.cycleGraph (n + 3)).Adj i j ∧
-          Function.invFunOn u P '' section34SplitDiskImage src f₁ e = B i ∩ B j) ∧
+          Function.invFunOn u P '' splitDiskImage src f₁ e = B i ∩ B j) ∧
       (∀ i j, i ≠ j → ¬(SimpleGraph.cycleGraph (n + 3)).Adj i j →
         Disjoint (B i) (B j)) ∧
       (∀ i j k, i ≠ j → i ≠ k → j ≠ k → B i ∩ B j ∩ B k = ∅) ∧
@@ -70,18 +70,18 @@ theorem exists_cycle_order_intrinsic_face_vertex_balls
   have hends' : ∀ e, (e.1 : Set Ea) =
       (((ends e).1).1 : Set Ea) ∪ (((ends e).2).1 : Set Ea) := he
   obtain ⟨n, v, hv, hvinc, hadj⟩ :=
-    exists_section34Face_vertex_cycle hsubdiv hmap ends hends' s
+    exists_face_vertex_cycle hsubdiv hmap ends hends' s
   let g := Function.invFunOn u P
-  let B := fun i => g '' section34VertexBallImage src f₁ (v i)
+  let B := fun i => g '' vertexBallImage src f₁ (v i)
   have hVT (w : VertexIndex 𝒦 𝒦') (hw : Incident w.1 s.1) :
-      section34VertexBallImage src f₁ w ⊆ u '' P := by
+      vertexBallImage src f₁ w ⊆ u '' P := by
     rw [hUP]
     exact fun x hx => mem_iUnion₂.mpr ⟨⟨(s, w), hw⟩, rfl, hx⟩
-  have hVi (i : Fin (n + 3)) : section34VertexBallImage src f₁ (v i) ⊆ u '' P :=
+  have hVi (i : Fin (n + 3)) : vertexBallImage src f₁ (v i) ⊆ u '' P :=
     hVT (v i) ((hvinc _).mpr ⟨i, rfl⟩)
   have hginj : InjOn g (u '' P) := Function.invFunOn_injOn_image u P
   have hN (w : VertexIndex 𝒦 𝒦') :
-      src (.vertexBall w) ⊆ section34CutNeighborhood src :=
+      src (.vertexBall w) ⊆ cutNeighborhood src :=
     subset_iUnion (fun w => src (.vertexBall w)) w
   have hmeet (i j : Fin (n + 3)) : B i ∩ B j =
       g '' (f₁ '' (src (.vertexBall (v i)) ∩ src (.vertexBall (v j)))) := by
@@ -90,7 +90,7 @@ theorem exists_cycle_order_intrinsic_face_vertex_balls
   have hpair (e : EdgeIndex 𝒦 𝒦') (i j : Fin (n + 3))
       (hij : (v i = (ends e).1 ∧ v j = (ends e).2) ∨
         (v i = (ends e).2 ∧ v j = (ends e).1)) :
-      g '' section34SplitDiskImage src f₁ e = B i ∩ B j := by
+      g '' splitDiskImage src f₁ e = B i ∩ B j := by
     rw [hmeet]
     change g '' (f₁ '' src (.splitDisk e)) = _
     congr 2
@@ -139,7 +139,7 @@ theorem exists_cycle_order_intrinsic_face_vertex_balls
         (src (.vertexBall (v i)) ∩ src (.vertexBall (v j)))) :=
       (hmeet i j).subset ⟨hxi, hxj⟩
     obtain ⟨y, ⟨z, hz, -⟩, -⟩ := hx
-    obtain ⟨e, -, heij⟩ := exists_section34Edge_of_vertex_inter_nonempty hcut ends hends'
+    obtain ⟨e, -, heij⟩ := exists_edge_of_vertex_inter_nonempty hcut ends hends'
       (fun heq => hij (hv heq)) ⟨z, hz⟩
     exact hnot ((hadj i j hij).mpr ⟨e, heij⟩)
   · intro i j k hij hik hjk
@@ -154,8 +154,8 @@ theorem exists_cycle_order_intrinsic_face_vertex_balls
     subst w
     obtain ⟨e, hye⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁.injOn (hv.ne hij) hiy hjz
     obtain ⟨w, w', -, hew, -⟩ := hcut.splitDiskImage_eq_inter hf₁.injOn e
-    have hcases (l : Fin (n + 3)) (hyl : y ∈ section34VertexBallImage src f₁ (v l)) :
-        v l = w ∨ v l = w' := eq_or_eq_of_section34VertexIndex_subset e hew
+    have hcases (l : Fin (n + 3)) (hyl : y ∈ vertexBallImage src f₁ (v l)) :
+        v l = w ∨ v l = w' := eq_or_eq_of_vertexIndex_subset e hew
       (hcut.subset_of_mem_splitDiskImage hf₁.injOn hye hyl)
     rcases hcases i hiy with hi | hi <;> rcases hcases j hjz with hj | hj <;>
       rcases hcases k hkw with hk | hk
@@ -163,7 +163,7 @@ theorem exists_cycle_order_intrinsic_face_vertex_balls
       | exact hij (hv (hi.trans hj.symm))
       | exact hik (hv (hi.trans hk.symm))
       | exact hjk (hv (hj.trans hk.symm))
-  · have hcover : (⋃ i, section34VertexBallImage src f₁ (v i)) = u '' P := by
+  · have hcover : (⋃ i, vertexBallImage src f₁ (v i)) = u '' P := by
       rw [hUP]
       ext x
       constructor
@@ -175,7 +175,7 @@ theorem exists_cycle_order_intrinsic_face_vertex_balls
         have hia : Incident a.1.2.1 s.1 := ha ▸ a.2
         obtain ⟨i, hi⟩ := (hvinc _).mp hia
         exact mem_iUnion.mpr ⟨i, hi.symm ▸ hxa⟩
-    change (⋃ i, g '' section34VertexBallImage src f₁ (v i)) = P
+    change (⋃ i, g '' vertexBallImage src f₁ (v i)) = P
     rw [← image_iUnion, hcover]
     exact hu.injOn.invFunOn_image (Subset.refl P)
 

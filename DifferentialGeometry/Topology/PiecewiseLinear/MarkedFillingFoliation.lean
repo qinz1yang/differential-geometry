@@ -29,7 +29,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 open Classical in
-theorem exists_section34_marked_filling_longitude_family
+theorem exists_marked_filling_longitude_family
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -72,17 +72,17 @@ theorem exists_section34_marked_filling_longitude_family
   let _ : DecidableEq (EuclideanSpace ℝ (Fin 3)) := Classical.decEq _
   obtain ⟨J, Q', f, p, g₀, q, hJ, hQ, hf, hp, hpinj, hPg₀, hPg₁,
       hg₀, he₀, hq, hqfront, -, hmark⟩ :=
-    exists_section34_marked_filling_meridian_disk hprep hpack e hi hj hij hiess hjess
+    exists_marked_filling_meridian_disk hprep hpack e hi hj hij hiess hjess
       hB R hR hu hRP hg hends hF hRT hfront
   have hC := hg.isCombinatorialSolidTorus hB (by simp)
   have hRS := hRT.trans
-    ((section34_inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
+    ((inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
   have hgen : CarriesFundamentalGroupOnto ((u ∘ f) '' (J ×ˢ {p 0})) (Sp e) := by
     rw [← hPg₀]
-    exact (section34_piercing_generators_of_essential_second hprep hpack e hi hiess).1
+    exact (piercing_generators_of_essential_second hprep hpack e hi hiess).1
   have hlong (z : EuclideanSpace ℝ (Fin 3)) (hz : z ∈ Q') :=
     hu.not_nullhomotopic_all_model_product_fibers hC hRP hJ hQ hf
-      (section34_tubes_are_topological_solid_tori hprep hpack e).1 hRS (hp 0) hgen hz
+      (tubes_are_topological_solid_tori hprep hpack e).1 hRS (hp 0) hgen hz
   have hfrontR := frontier_space_eq_boundaryComplex_space_of_finrank (by simp) R hR
   have hfB : IsPLHomeomorphOn f (J ×ˢ Q') (boundaryComplex 3 R).space := hfrontR ▸ hf
   obtain ⟨g', hg', hends', hq', hseam, -⟩ :=

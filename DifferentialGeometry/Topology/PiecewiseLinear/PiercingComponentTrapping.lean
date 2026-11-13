@@ -43,7 +43,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_inner_tube_isCompact
+theorem inner_tube_isCompact
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -57,7 +57,7 @@ theorem section34_inner_tube_isCompact
       (hSnCc e _ (Or.inl rfl))))
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_outer_tube_isCompact
+theorem outer_tube_isCompact
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -70,7 +70,7 @@ theorem section34_outer_tube_isCompact
     ((hG _).continuousOn.mono (hSnCc e _ (Or.inl rfl)))
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_piercing_components_trapped
+theorem piercing_components_trapped
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -86,7 +86,7 @@ theorem section34_piercing_components_trapped
         y ∉ connectedComponentIn (G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) b →
         closure (connectedComponentIn
           (G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) y) ⊆ Tp e := by
-  have hclosed := (section34_inner_tube_isCompact hprep hpack e).isClosed
+  have hclosed := (inner_tube_isCompact hprep hpack e).isClosed
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hin, hout, -⟩ := hpack
   obtain ⟨a, ha, hsideA⟩ := hin e
   obtain ⟨b, hb, hsideB⟩ := hout e
@@ -95,7 +95,7 @@ theorem section34_piercing_components_trapped
     fun y hy hyb => closure_minimal (component_subset_of_outside_component hsideB hy hyb) hclosed⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_trace_free_component_side
+theorem trace_free_component_side
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -121,7 +121,7 @@ theorem section34_trace_free_component_side
     exact ⟨subset_closure hzC, hzint⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_trace_free_components_trapped
+theorem trace_free_components_trapped
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -134,10 +134,10 @@ theorem section34_trace_free_components_trapped
         y ∉ connectedComponentIn (G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) b →
         closure (connectedComponentIn
           (G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1) y) ⊆ Tp e := by
-  obtain ⟨a, ha, b, hb, hinside, houtside⟩ := section34_piercing_components_trapped hprep hpack e
+  obtain ⟨a, ha, b, hb, hinside, houtside⟩ := piercing_components_trapped hprep hpack e
   refine ⟨a, ha, b, hb, fun y hy hya hyb => ?_⟩
   have hycomp := mem_connectedComponentIn hy
-  rcases section34_trace_free_component_side hprep hpack e y with hin | hout
+  rcases trace_free_component_side hprep hpack e y with hin | hout
   · have hsub : connectedComponentIn
         (G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1) y ⊆
           G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1 :=

@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-theorem plApproximationManifold_three_of_moise352 (h352 : PLApproximationOfPolyhedralManifold.{u} 3) :
+theorem pl_approximation_manifold_three_of_polyhedral_manifold (h352 : PLApproximationOfPolyhedralManifold.{u} 3) :
     PLApproximationManifold.{u} 3 := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ h φ hφ hpos
   have hh : Topology.IsEmbedding (univ.domRestrict (h : M₁ → M₂)) :=

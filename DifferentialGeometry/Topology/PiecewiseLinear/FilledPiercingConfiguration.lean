@@ -66,7 +66,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_filled_cancellation_configuration_of_paired
+theorem filled_cancellation_configuration_of_paired
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -81,7 +81,7 @@ theorem section34_filled_cancellation_configuration_of_paired
   rcases hconfiguration with hD | ⟨i, hi, j, hj, hij, hiess, hjess, F, P, u, g,
     hF, hFA, hFempty, hP, hu, hg, hgP, hDT, hzero, hone, hempty⟩
   · exact Or.inl hD
-  · have hfill := exists_section34_empty_annular_filling_cylinder hprep hpack e hi hj hij
+  · have hfill := exists_empty_annular_filling_cylinder hprep hpack e hi hj hij
       hiess hjess hu hg hgP hDT hzero hone hempty hF hFA hFempty
     exact Or.inr ⟨i, hi, j, hj, hij, hiess, hjess, F, P, u, g, hF, hFA, hFempty, hP,
       hu, hg, hgP, hDT, hzero, hone, hempty, hfill⟩

@@ -30,8 +30,8 @@ theorem compactDualCutBoundary_splitDisk_eq_union
   let : DecidableEq E3 := Classical.decEq E3
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
   let _ : Finite (CompactSimplexIndex K 4) :=
-    finite_section34CompactSimplexIndex (Set.toFinite K.faces) 4
-  let L := restrict K (section34CompactGraphSkeleton K)
+    finite_compactSimplexIndex (Set.toFinite K.faces) 4
+  let L := restrict K (compactGraphSkeleton K)
   let G := splittingDisk M e.1 (hKM e.2.1)
   let D := compactDualSplitDisk M K hKM e
   let N := compactDualNeighborhood M K
@@ -41,10 +41,10 @@ theorem compactDualCutBoundary_splitDisk_eq_union
   have hLcard : ∀ s ∈ L.faces, s.card ≤ e.1.card := by
     intro s hs
     rw [e.2.2.1]
-    exact card_le_two_of_mem_restrict_section34CompactGraphSkeleton hs
+    exact card_le_two_of_mem_restrict_compactGraphSkeleton hs
   have hN : N = (derivedNeighborhood M L).space := by
     change (⋃ v ∈ K.vertices, (graphDualCell M L v).space) = _
-    rw [vertices_eq_setOf_restrict_section34CompactGraphSkeleton]
+    rw [vertices_eq_setOf_restrict_compactGraphSkeleton]
     exact iUnion_graphDualCell_space M L hLM
   have hNint : N ⊆ interior M.space := by
     rw [hN]

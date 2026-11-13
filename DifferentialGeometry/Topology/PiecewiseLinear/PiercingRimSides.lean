@@ -42,14 +42,14 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_second_rims_disjoint_first_boundary
+theorem second_rims_disjoint_first_boundary
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') :
     Disjoint (G (ends e).2 '' Bb₀ e ∪ G (ends e).2 '' Bb₁ e)
       (G (ends e).1 '' CpBd (ends e).1) := by
-  have hann := (section34_piercing_annuli hprep hpack e).2
+  have hann := (piercing_annuli hprep hpack e).2
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, hmeet, -, hdis, -⟩ := hpack
   have hRdis : Disjoint (G (ends e).2 '' Bb₀ e ∪ G (ends e).2 '' Bb₁ e) (Tp e) := by
@@ -60,7 +60,7 @@ theorem section34_second_rims_disjoint_first_boundary
   exact disjoint_left.mp hRdis hxR
     (interior_subset (hmeet e ⟨hxA, image_mono (hBb e).1 hxB⟩).2)
 
-theorem section34_opposite_second_rim_sides_of_essential_circle
+theorem opposite_second_rim_sides_of_essential_circle
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -71,9 +71,9 @@ theorem section34_opposite_second_rim_sides_of_essential_circle
     (G (ends e).2 '' Bb₀ e ⊆ (G (ends e).1 '' Cp (ends e).1)ᶜ ∧
       G (ends e).2 '' Bb₁ e ⊆ interior (G (ends e).1 '' Cp (ends e).1)) := by
   obtain ⟨D₀, D₁, hDU, hDI, hD₀, hD₁, hR₀, hR₁⟩ :=
-    (section34_piercing_circle_disk_or_separating_ends hprep hpack e hi).resolve_left hess
-  have hann := (section34_piercing_annuli hprep hpack e).2
-  have hRdis := section34_second_rims_disjoint_first_boundary hprep hpack e
+    (piercing_circle_disk_or_separating_ends hprep hpack e hi).resolve_left hess
+  have hann := (piercing_annuli hprep hpack e).2
+  have hRdis := second_rims_disjoint_first_boundary hprep hpack e
   obtain ⟨a, ha⟩ := hann.ends_nonempty.1
   obtain ⟨b, hb⟩ := hann.ends_nonempty.2
   have haT : a ∈ G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1 :=
@@ -88,9 +88,9 @@ theorem section34_opposite_second_rim_sides_of_essential_circle
       (G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1) b :=
     hann.isPreconnected_ends.2.subset_connectedComponentIn hb
       (fun _ hy => ⟨hann.second_subset hy, disjoint_left.mp hRdis (Or.inr hy)⟩)
-  have hside₀ := (section34_trace_free_component_side hprep hpack e a).imp
+  have hside₀ := (trace_free_component_side hprep hpack e a).imp
     (fun h => hR₀C.trans h) (fun h => hR₀C.trans h)
-  have hside₁ := (section34_trace_free_component_side hprep hpack e b).imp
+  have hside₁ := (trace_free_component_side hprep hpack e b).imp
     (fun h => hR₁C.trans h) (fun h => hR₁C.trans h)
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hAa, hBb, -⟩ := id hprep
   obtain ⟨-, -, -, -, -, -, -, -, hBdis, -, -, -, -, -, hinside, houtside, -, hPg, -⟩ :=
@@ -120,7 +120,7 @@ theorem section34_opposite_second_rim_sides_of_essential_circle
     have hba : b ∈ connectedComponentIn
         (G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1) a :=
       (connectedComponentIn_eq haC) ▸ hbC
-    exact hbNotD₀ (hcap ((section34_inside_component_closure_eq hprep hpack e a
+    exact hbNotD₀ (hcap ((inside_component_closure_eq hprep hpack e a
       ⟨haT.1, haA⟩).symm ▸ hba))
   have hnotout : ¬ (a ∈ (G (ends e).1 '' Cp (ends e).1)ᶜ ∧
       b ∈ (G (ends e).1 '' Cp (ends e).1)ᶜ) := by
@@ -132,14 +132,14 @@ theorem section34_opposite_second_rim_sides_of_essential_circle
         (G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) a :=
       (connectedComponentIn_eq haC) ▸ hbC
     exact hbNotD₀ (hcap (subset_closure
-      ((section34_trace_free_component_eq_outside hprep hpack e a ⟨haT.1, haA⟩).symm ▸ hba)))
+      ((trace_free_component_eq_outside hprep hpack e a ⟨haT.1, haA⟩).symm ▸ hba)))
   rcases hside₀ with h₀ | h₀ <;> rcases hside₁ with h₁ | h₁
   · exact False.elim (hnotin ⟨h₀ ha, h₁ hb⟩)
   · exact Or.inl ⟨h₀, h₁⟩
   · exact Or.inr ⟨h₀, h₁⟩
   · exact False.elim (hnotout ⟨h₀ ha, h₁ hb⟩)
 
-theorem section34_opposite_second_rim_sides
+theorem opposite_second_rim_sides
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -148,7 +148,7 @@ theorem section34_opposite_second_rim_sides
       G (ends e).2 '' Bb₁ e ⊆ (G (ends e).1 '' Cp (ends e).1)ᶜ) ∨
     (G (ends e).2 '' Bb₀ e ⊆ (G (ends e).1 '' Cp (ends e).1)ᶜ ∧
       G (ends e).2 '' Bb₁ e ⊆ interior (G (ends e).1 '' Cp (ends e).1)) := by
-  obtain ⟨i, hi, -, -, hess⟩ := exists_section34_piercing_circle_carrying_generators hprep hpack e
-  exact section34_opposite_second_rim_sides_of_essential_circle hprep hpack e hi hess
+  obtain ⟨i, hi, -, -, hess⟩ := exists_piercing_circle_carrying_generators hprep hpack e
+  exact opposite_second_rim_sides_of_essential_circle hprep hpack e hi hess
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -35,7 +35,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {ε : VertexIndex 𝒦 𝒦' → ℝ}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_vertex_chart [FiniteDimensional ℝ Ea]
+theorem exists_vertex_chart [FiniteDimensional ℝ Ea]
     {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
     {Sd : SimplexIndex 𝒦 3 → Set E3}
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
@@ -43,11 +43,11 @@ theorem exists_section34_vertex_chart [FiniteDimensional ℝ Ea]
     (w : VertexIndex 𝒦 𝒦') :
     ∃ c : OpenPartialHomeomorph M₂ E3,
       c ∈ (plGroupoid 3).maximalAtlas M₂ ∧ Q w ⊆ c.source := by
-  obtain ⟨s, hs⟩ := exists_section34Vertex_triangle hframe w
+  obtain ⟨s, hs⟩ := exists_vertex_triangle hframe w
   obtain ⟨hct, hsource⟩ := htor.1 s
   exact ⟨ct s, hct, fun y hy => hsource (mem_iUnion₂.mpr ⟨w, hs, hy⟩)⟩
 
-theorem section34_vertex_chart_transfer_eq
+theorem vertex_chart_transfer_eq
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends
@@ -64,10 +64,10 @@ theorem section34_vertex_chart_transfer_eq
     (hQc : Q w ⊆ c.source) (hQc' : Q w ⊆ c'.source)
     {x y : M₂} (hx : x ∈ h '' src (.vertexBall w)) (hy : y ∈ Dv w) :
     chartOrientationParity c c' x
-        (hQc (section34_image_vertexBall_subset_Q hprep w hx))
-        (hQc' (section34_image_vertexBall_subset_Q hprep w hx)) =
+        (hQc (image_vertexBall_subset_Q hprep w hx))
+        (hQc' (image_vertexBall_subset_Q hprep w hx)) =
       chartOrientationParity c c' y (hQc (hDvQ w hy)) (hQc' (hDvQ w hy)) := by
-  obtain ⟨hA, hAQ⟩ := section34_vertex_carrier_connected
+  obtain ⟨hA, hAQ⟩ := vertex_carrier_connected
     hU hh hframe hprep hsep hDvsub hDv hDvQ hQlf hDnbhd w
   exact chartOrientationParity_eq_of_isPreconnected c c' hA.isPreconnected
     (hAQ.trans hQc) (hAQ.trans hQc') (Or.inl hx) (Or.inr hy)

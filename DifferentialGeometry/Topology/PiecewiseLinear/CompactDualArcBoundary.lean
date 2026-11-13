@@ -107,7 +107,7 @@ theorem compactDualCutBoundary_faceArc_eq_iUnion_markedPoint
         (_ : CompactCutStep (.markedPoint p) (.faceArc a)),
           compactDualCutCell M K hKM (.markedPoint p) := by
   obtain ⟨e, f, hef, hes, hfs, hwe, hwf, hall⟩ :=
-    exists_section34CompactEdgeIndex_pair_of_incident (IsSubdivision.refl K)
+    exists_compactEdgeIndex_pair_of_incident (IsSubdivision.refl K)
       ((Set.toFinite M.faces).subset hKM) a.1.1 a.1.2 a.2
   let v := a.1.2.1.centroid ℝ id
   have hvw : v ∈ a.1.2.1 := by

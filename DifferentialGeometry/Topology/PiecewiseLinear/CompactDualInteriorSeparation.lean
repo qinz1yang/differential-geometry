@@ -40,45 +40,45 @@ theorem compactDualCutCell_inter_subset_boundaries
     exact (compactDualTetraBall_inter_cell_subset_boundary M K hKM hM t m hne).trans
       subset_union_left
   | faceDisk s =>
-    by_cases hm : section34BoundedDim m = 3
+    by_cases hm : boundedDim m = 3
     · exact compact_inter_boundary_symm
         ((compactDualCutCell_inter_subset_boundary_of_left_dim_eq_three M K hKM hM m
           (.faceDisk s) hm hne.symm).trans
         subset_union_left)
-    · have hm2 : section34BoundedDim m ≤ 2 := by
-        have hle := section34BoundedDim_le_three m
+    · have hm2 : boundedDim m ≤ 2 := by
+        have hle := boundedDim_le_three m
         omega
       exact (compactDualFaceDisk_inter_cell_subset_boundary M K hKM s m hm2 hne).trans
         subset_union_left
   | splitDisk e =>
-    by_cases hm : section34BoundedDim m = 3
+    by_cases hm : boundedDim m = 3
     · exact compact_inter_boundary_symm
         ((compactDualCutCell_inter_subset_boundary_of_left_dim_eq_three M K hKM hM m
           (.splitDisk e) hm hne.symm).trans
         subset_union_left)
-    · have hm2 : section34BoundedDim m ≤ 2 := by
-        have hle := section34BoundedDim_le_three m
+    · have hm2 : boundedDim m ≤ 2 := by
+        have hle := boundedDim_le_three m
         omega
       exact compactDualSplitDisk_inter_cell_subset_boundary M K hM hK hKM hint e m hm2 hne
   | outerFace o =>
-    by_cases hm : section34BoundedDim m = 3
+    by_cases hm : boundedDim m = 3
     · exact compact_inter_boundary_symm
         ((compactDualCutCell_inter_subset_boundary_of_left_dim_eq_three M K hKM hM m
           (.outerFace o) hm hne.symm).trans
         subset_union_left)
-    · have hm2 : section34BoundedDim m ≤ 2 := by
-        have hle := section34BoundedDim_le_three m
+    · have hm2 : boundedDim m ≤ 2 := by
+        have hle := boundedDim_le_three m
         omega
       exact (compactDualOuterFace_inter_cell_subset_boundary M K hM hK hKM hint o m hm2 hne).trans
         subset_union_left
   | outerArc q =>
-    by_cases hm : section34BoundedDim m = 3
+    by_cases hm : boundedDim m = 3
     · exact compact_inter_boundary_symm
         ((compactDualCutCell_inter_subset_boundary_of_left_dim_eq_three M K hKM hM m
           (.outerArc q) hm hne.symm).trans
         subset_union_left)
-    · have hm2 : section34BoundedDim m ≤ 2 := by
-        have hle := section34BoundedDim_le_three m
+    · have hm2 : boundedDim m ≤ 2 := by
+        have hle := boundedDim_le_three m
         omega
       exact compactDualOuterArc_inter_cell_subset_boundary M K hM hK hKM hint q m hm2 hne
   | patch p =>
@@ -96,21 +96,21 @@ theorem compactDualCutCell_inter_subset_boundaries
     | faceDisk s =>
       exact compact_inter_boundary_symm
         ((compactDualFaceDisk_inter_cell_subset_boundary M K hKM s
-        (.patch p) (by simp [section34BoundedDim]) hne.symm).trans
+        (.patch p) (by simp [boundedDim]) hne.symm).trans
         subset_union_left)
     | splitDisk e =>
       exact compact_inter_boundary_symm
         (compactDualSplitDisk_inter_cell_subset_boundary M K hM hK hKM hint e
-        (.patch p) (by simp [section34BoundedDim]) hne.symm)
+        (.patch p) (by simp [boundedDim]) hne.symm)
     | outerFace o =>
       exact compact_inter_boundary_symm
         ((compactDualOuterFace_inter_cell_subset_boundary M K hM hK hKM hint o
-        (.patch p) (by simp [section34BoundedDim]) hne.symm).trans
+        (.patch p) (by simp [boundedDim]) hne.symm).trans
         subset_union_left)
     | outerArc r =>
       exact compact_inter_boundary_symm
         (compactDualOuterArc_inter_cell_subset_boundary M K hM hK hKM hint r
-        (.patch p) (by simp [section34BoundedDim]) hne.symm)
+        (.patch p) (by simp [boundedDim]) hne.symm)
     | patch p' =>
       exact compactDualPatch_inter_patch_subset_boundary M K hKM hstep p p'
         (fun h => hne (congrArg BoundedLabel.patch h))
@@ -135,21 +135,21 @@ theorem compactDualCutCell_inter_subset_boundaries
     | faceDisk s =>
       exact compact_inter_boundary_symm
         ((compactDualFaceDisk_inter_cell_subset_boundary M K hKM s
-        (.faceArc a) (by simp [section34BoundedDim]) hne.symm).trans
+        (.faceArc a) (by simp [boundedDim]) hne.symm).trans
         subset_union_left)
     | splitDisk e =>
       exact compact_inter_boundary_symm
         (compactDualSplitDisk_inter_cell_subset_boundary M K hM hK hKM hint e
-        (.faceArc a) (by simp [section34BoundedDim]) hne.symm)
+        (.faceArc a) (by simp [boundedDim]) hne.symm)
     | outerFace o =>
       exact compact_inter_boundary_symm
         ((compactDualOuterFace_inter_cell_subset_boundary M K hM hK hKM hint o
-        (.faceArc a) (by simp [section34BoundedDim]) hne.symm).trans
+        (.faceArc a) (by simp [boundedDim]) hne.symm).trans
         subset_union_left)
     | outerArc r =>
       exact compact_inter_boundary_symm
         (compactDualOuterArc_inter_cell_subset_boundary M K hM hK hKM hint r
-        (.faceArc a) (by simp [section34BoundedDim]) hne.symm)
+        (.faceArc a) (by simp [boundedDim]) hne.symm)
     | patch p =>
       exact compact_inter_boundary_symm
         (compactDualPatch_inter_faceArc_subset_boundary M K hKM hstep p a)
@@ -175,21 +175,21 @@ theorem compactDualCutCell_inter_subset_boundaries
     | faceDisk s =>
       exact compact_inter_boundary_symm
         ((compactDualFaceDisk_inter_cell_subset_boundary M K hKM s
-        (.edgeArc i) (by simp [section34BoundedDim]) hne.symm).trans
+        (.edgeArc i) (by simp [boundedDim]) hne.symm).trans
         subset_union_left)
     | splitDisk e =>
       exact compact_inter_boundary_symm
         (compactDualSplitDisk_inter_cell_subset_boundary M K hM hK hKM hint e
-        (.edgeArc i) (by simp [section34BoundedDim]) hne.symm)
+        (.edgeArc i) (by simp [boundedDim]) hne.symm)
     | outerFace o =>
       exact compact_inter_boundary_symm
         ((compactDualOuterFace_inter_cell_subset_boundary M K hM hK hKM hint o
-        (.edgeArc i) (by simp [section34BoundedDim]) hne.symm).trans
+        (.edgeArc i) (by simp [boundedDim]) hne.symm).trans
         subset_union_left)
     | outerArc r =>
       exact compact_inter_boundary_symm
         (compactDualOuterArc_inter_cell_subset_boundary M K hM hK hKM hint r
-        (.edgeArc i) (by simp [section34BoundedDim]) hne.symm)
+        (.edgeArc i) (by simp [boundedDim]) hne.symm)
     | patch p =>
       exact compact_inter_boundary_symm
         (compactDualPatch_inter_edgeArc_subset_boundary M K hKM hstep p i)
@@ -216,21 +216,21 @@ theorem compactDualCutCell_inter_subset_boundaries
     | faceDisk s =>
       exact compact_inter_boundary_symm
         ((compactDualFaceDisk_inter_cell_subset_boundary M K hKM s
-        (.markedPoint q) (by simp [section34BoundedDim]) hne.symm).trans
+        (.markedPoint q) (by simp [boundedDim]) hne.symm).trans
         subset_union_left)
     | splitDisk e =>
       exact compact_inter_boundary_symm
         (compactDualSplitDisk_inter_cell_subset_boundary M K hM hK hKM hint e
-        (.markedPoint q) (by simp [section34BoundedDim]) hne.symm)
+        (.markedPoint q) (by simp [boundedDim]) hne.symm)
     | outerFace o =>
       exact compact_inter_boundary_symm
         ((compactDualOuterFace_inter_cell_subset_boundary M K hM hK hKM hint o
-        (.markedPoint q) (by simp [section34BoundedDim]) hne.symm).trans
+        (.markedPoint q) (by simp [boundedDim]) hne.symm).trans
         subset_union_left)
     | outerArc r =>
       exact compact_inter_boundary_symm
         (compactDualOuterArc_inter_cell_subset_boundary M K hM hK hKM hint r
-        (.markedPoint q) (by simp [section34BoundedDim]) hne.symm)
+        (.markedPoint q) (by simp [boundedDim]) hne.symm)
     | patch p =>
       exact compact_inter_boundary_symm
         (compactDualPatch_inter_markedPoint_subset_boundary M K hKM hstep p q)

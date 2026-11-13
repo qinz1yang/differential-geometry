@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {U : Set X}
 
-theorem exists_section34_graph_refinement_control
+theorem exists_graph_refinement_control
     {K T R : LocallyFinitePLPieceIn E 3 X U}
     (hT : IsSubdivision T.complex K.complex) (hTm : T.map = K.map)
     (hR : IsSubdivision R.complex T.complex) (hRm : R.map = T.map) :

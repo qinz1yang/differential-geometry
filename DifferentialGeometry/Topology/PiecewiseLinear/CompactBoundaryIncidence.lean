@@ -147,7 +147,7 @@ theorem CompactCutFrame.faceArc_subset_outerFace_iff
     obtain ⟨f, g, hfg, hdf, hdg, hAf, hf, hAg, hg, hall⟩ :=
       CompactSourceFaceProbe.vertex_ball_boundary_thin hcut a.1.2 (.faceArc a) rfl hABd
     obtain ⟨c, hcP, hdc, hAc, hcBd⟩ : ∃ c : CompactLabelOf K K',
-        c ≠ .patch (p t ht) ∧ section34BoundedDim c = 2 ∧
+        c ≠ .patch (p t ht) ∧ boundedDim c = 2 ∧
           src (.faceArc a) ⊆ src c ∧ src c ⊆ srcBd (.vertexBall a.1.2) := by
       rcases hall (.patch (p t ht)) rfl (hAp t ht) (hpBd t ht) with hPf | hPg
       · exact ⟨g, fun hgP => hfg (hPf.symm.trans hgP.symm), hdg, hAg, hg⟩
@@ -171,7 +171,7 @@ theorem CompactCutFrame.faceArc_subset_outerFace_iff
       have hoo : o' = o := Subtype.ext
         (((hcut.outerFace_subset_vertexBall_iff o' a.1.2).1 hcV).trans hwo)
       simpa only [hoo] using hAc
-    | _ => simp [section34BoundedDim] at hdc
+    | _ => simp [boundedDim] at hdc
 
 theorem CompactCutFrame.markedPoint_subset_outerArc_iff
     (hcut : CompactCutFrame C K K' src srcBd)
@@ -229,7 +229,7 @@ theorem CompactCutFrame.markedPoint_subset_outerArc_iff
     obtain ⟨f, g, hfg, hdf, hdg, hPf, hf, hPg, hg, hall⟩ :=
       CompactSourceFaceProbe.split_disk_boundary_thin hcut p.1.2 p ((hPi t ht).trans (hiBd t ht))
     obtain ⟨c, hci, hdc, hPc, hcBd⟩ : ∃ c : CompactLabelOf K K',
-        c ≠ .edgeArc (i t ht) ∧ section34BoundedDim c = 1 ∧
+        c ≠ .edgeArc (i t ht) ∧ boundedDim c = 1 ∧
           src (.markedPoint p) ⊆ src c ∧ src c ⊆ srcBd (.splitDisk p.1.2) := by
       rcases hall (.edgeArc (i t ht)) rfl (hPi t ht) (hiBd t ht) with hif | hig
       · exact ⟨g, fun hgi => hfg (hif.symm.trans hgi.symm), hdg, hPg, hg⟩

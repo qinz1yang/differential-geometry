@@ -71,7 +71,7 @@ theorem exists_rescaled_cubes_and_volume_on_original_sequence
   obtain ⟨_, _, _, _, _, _, _, a₀, A, r, _, _, _, hr, hrsmall, _, _, he, htail⟩ :=
     exists_uniform_rescaled_volume_cubes_of_dimH_gt_two (mZ := mZ)
       hdim g hmetric p hρ hL hsec hconv hdimY
-  obtain ⟨v, hv, hvol⟩ := eventually_rescaled_ballVolume_lower_of_localVolume_producer
+  obtain ⟨v, hv, hvol⟩ := eventually_rescaled_ballVolume_lower_of_localVolume
     (mZ := mZ) hdim g hmetric p hρ hL hsec hconv hdimY
   refine ⟨r, localVolumeCubeRadius a₀ A r, v, hr, hrsmall, he, hv, ?_⟩
   filter_upwards [htail, hvol] with n hn hnv

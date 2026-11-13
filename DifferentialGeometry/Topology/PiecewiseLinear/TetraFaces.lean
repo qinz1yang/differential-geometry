@@ -88,7 +88,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fi
   {U : Set M} {𝒦 : LocallyFinitePLPieceIn Ea 3 M U}
 
 open Classical in
-theorem section34SimplexIndex_eq_of_incident {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces)
+theorem simplexIndex_eq_of_incident {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces)
     {a b c d : Ea} (htabcd : t = {a, b, c, d}) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
     (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) (s : SimplexIndex 𝒦 3)
     (hs : Incident s.1 t) :

@@ -91,7 +91,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_piercing_circle_disk_or_separating_ends
+theorem piercing_circle_disk_or_separating_ends
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -100,7 +100,7 @@ theorem section34_piercing_circle_disk_or_separating_ends
     ∃ D₀ D₁ : Set M₂, D₀ ∪ D₁ = G (ends e).2 '' CpBd (ends e).2 ∧
       D₀ ∩ D₁ = Pg e i ∧ IsPLCellOn 2 D₀ (Pg e i) ∧ IsPLCellOn 2 D₁ (Pg e i) ∧
       G (ends e).2 '' Bb₀ e ⊆ D₀ ∧ G (ends e).2 '' Bb₁ e ⊆ D₁ := by
-  have hann := (section34_piercing_annuli hprep hpack e).2
+  have hann := (piercing_annuli hprep hpack e).2
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGcp, -, -, -, -, -, -, hPg, -⟩ := hpack
   have hBCp := (hBb e).1.trans (hCp (ends e).2).boundary_subset

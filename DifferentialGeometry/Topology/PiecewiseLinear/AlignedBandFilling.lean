@@ -57,7 +57,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_aligned_band_filling_of_solid
+theorem aligned_band_filling_of_solid
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -84,7 +84,7 @@ theorem section34_aligned_band_filling_of_solid
   have hgB : IsCylindricalDiagram g B.space R.space := hBspace.symm ▸ hg
   have hendsB : ∀ x ∈ B.space, g (x, 0) = g (x, 1) := hBspace.symm ▸ hends
   obtain ⟨g', -, a, hg', hends', -, -, hinj, hzero, hone⟩ :=
-    exists_section34_aligned_filling_cylinder hprep hpack e hi hj hij hiess hjess
+    exists_aligned_filling_cylinder hprep hpack e hi hj hij hiess hjess
       B R hB hR hu hRP hgB hendsB hF hT hfront
   have hBd : (boundaryComplex 2 B).space =
       frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) := by

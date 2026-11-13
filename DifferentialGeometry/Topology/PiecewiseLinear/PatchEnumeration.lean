@@ -189,7 +189,7 @@ theorem CutFrame.exists_patchEnum_of_vertex
     · exact iff_of_false i20 (by decide)
     · exact iff_of_true i21 (by decide)
     · exact iff_of_true i22 (by decide)
-  · rcases section34SimplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
+  · rcases simplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
       h | h | h | h
     · exact ⟨2, Subtype.ext h⟩
     · exact ⟨1, Subtype.ext h⟩
@@ -201,7 +201,7 @@ theorem CutFrame.exists_patchEnum_of_vertex
     · exact ⟨0, Subtype.ext h⟩
   · have hae : a ∈ e.1 := hwe (by rw [hwa]; exact Finset.mem_singleton_self a)
     obtain ⟨x, hx, y, hy, hxy, hexy⟩ :=
-      exists_segment_of_incident_section34EdgeIndex hsub hmap ht e he
+      exists_segment_of_incident_edgeIndex hsub hmap ht e he
     have hax : a ∈ segment ℝ x y := hexy (subset_convexHull ℝ _ hae)
     have ha' := SimplicialComplex.mem_convexHull_inter_of_mem_segment hvert (hpair hx hy) hax
       (by rw [Finset.coe_singleton, convexHull_singleton]; exact mem_singleton a)
@@ -387,7 +387,7 @@ theorem CutFrame.exists_patchEnum_of_edge
     · exact iff_of_true (hinc_all j (by omega) _ (by simp [sabd]) (by simp [sabd])) (by decide)
     · exact iff_of_true (hinc_all (j + 1) (by omega) _ (by simp [sabd]) (by simp [sabd]))
         (by decide)
-  · rcases section34SimplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
+  · rcases simplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
       h | h | h | h
     · refine absurd hws (SimplicialComplex.not_section34Incident_of_notMem_right
       s.2.1 (hpair ha hb) hpw hp hpa ?_)
@@ -404,7 +404,7 @@ theorem CutFrame.exists_patchEnum_of_edge
     · exact ⟨1, Subtype.ext h⟩
   · have hpe : p ∈ e.1 := hwe hpw
     obtain ⟨x, hx, y, hy, hxy, hexy⟩ :=
-      exists_segment_of_incident_section34EdgeIndex hsub hmap ht e he
+      exists_segment_of_incident_edgeIndex hsub hmap ht e he
     have hpxy : p ∈ segment ℝ x y := hexy (subset_convexHull ℝ _ hpe)
     have hpc :=
       SimplicialComplex.segment_inter_segment_subset (hpair hx hy) (hpair ha hb) ⟨hpxy, hp⟩
@@ -424,7 +424,7 @@ theorem CutFrame.exists_patchEnum_of_edge
     have hqK : ({q} : Finset Ea) ∈ 𝒦'.complex.faces :=
       𝒦'.complex.down_closed e.2.1 (Finset.singleton_subset_iff.mpr hq)
         (Finset.singleton_nonempty q)
-    obtain ⟨wq, hwq⟩ := exists_section34VertexIndex_eq_singleton hmap hqK (by
+    obtain ⟨wq, hwq⟩ := exists_vertexIndex_eq_singleton hmap hqK (by
       rw [← hmap]
       exact e.2.2.2 ⟨q, subset_convexHull ℝ _ hq, rfl⟩)
     obtain ⟨i', hi', rfl⟩ := hsurj wq ⟨q, hes (subset_convexHull ℝ _ hq), hwq⟩

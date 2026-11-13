@@ -31,7 +31,7 @@ def BicollaredNestedCellsContainPLBall : Prop :=
     IsBicollared (frontier C₂) →
     ∃ C, IsPLBall 3 C ∧ C₁ ⊆ interior C ∧ C ⊆ interior C₂
 
-theorem moise305_tame_of_moise304 (h304 : SphericalShellContainsSeparatingPLSphere) : BicollaredNestedCellsContainPLBall := by
+theorem bicollared_nested_cells_contain_pl_ball_of_spherical_shell (h304 : SphericalShellContainsSeparatingPLSphere) : BicollaredNestedCellsContainPLBall := by
   intro C₁ C₂ ⟨φ₁⟩ ⟨φ₂⟩ _ hshell hbi
   obtain ⟨B, hB, hBX, hsep⟩ := h304 _ _ _ hshell
   have hconn₁ : IsConnected C₁ := by

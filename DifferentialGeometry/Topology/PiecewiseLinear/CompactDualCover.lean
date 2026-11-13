@@ -25,7 +25,7 @@ theorem compact_cut_primary_cover {K : Geometry.SimplicialComplex ℝ E3}
 theorem IsCombinatorialManifoldWithBoundary.compact_dual_cut_cover
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite K.faces]
     (hK : IsCombinatorialManifoldWithBoundary 3 K) :
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     let N := ⋃ v ∈ K.vertices, (graphDualCell M L v).space
     N ∪ (⋃ t : CompactSimplexIndex K 4,
       closure (convexHull ℝ (t.1 : Set E3) \ N)) = K.space ∪ N := by

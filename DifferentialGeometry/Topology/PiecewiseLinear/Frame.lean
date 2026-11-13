@@ -73,7 +73,7 @@ inductive Label (Vx Tt Ed Fc Pa Ar Eg Mk : Type v) : Type v
   | edgeArc (i : Eg)
   | markedPoint (p : Mk)
 
-def section34Dim {Vx Tt Ed Fc Pa Ar Eg Mk : Type v} :
+def dim {Vx Tt Ed Fc Pa Ar Eg Mk : Type v} :
     Label Vx Tt Ed Fc Pa Ar Eg Mk → ℕ
   | .vertexBall _ => 3
   | .tetraBall _ => 3
@@ -100,18 +100,18 @@ def section34Cell {M : Type*} {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
 def section34Face {Λ : Type*} {M : Type*} (c : Λ → Set M) (l : Λ) : Set Λ :=
   {m | c m ⊆ c l}
 
-theorem section34Dim_eq_three {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
-    {l : Label Vx Tt Ed Fc Pa Ar Eg Mk} (hl : section34Dim l = 3) :
+theorem dim_eq_three {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
+    {l : Label Vx Tt Ed Fc Pa Ar Eg Mk} (hl : dim l = 3) :
     (∃ v, l = .vertexBall v) ∨ ∃ t, l = .tetraBall t := by
   cases l with
   | vertexBall v => exact Or.inl ⟨v, rfl⟩
   | tetraBall t => exact Or.inr ⟨t, rfl⟩
-  | splitDisk e => simp [section34Dim] at hl
-  | faceDisk s => simp [section34Dim] at hl
-  | patch x => simp [section34Dim] at hl
-  | faceArc a => simp [section34Dim] at hl
-  | edgeArc i => simp [section34Dim] at hl
-  | markedPoint p => simp [section34Dim] at hl
+  | splitDisk e => simp [dim] at hl
+  | faceDisk s => simp [dim] at hl
+  | patch x => simp [dim] at hl
+  | faceArc a => simp [dim] at hl
+  | edgeArc i => simp [dim] at hl
+  | markedPoint p => simp [dim] at hl
 
 section Generator
 
@@ -125,7 +125,7 @@ theorem carriesFundamentalGroupOnto_of_nestedSolidTorus {Y : Type*} [Topological
     CarriesFundamentalGroupOnto J T := by
   exact (DifferentialGeometry.Topology.carriesFundamentalGroupOnto_iff_of_homeomorph
     hJT hJe Φ hΦ).mpr ⟨hJe, fun hsub b =>
-      (moise308Nested S₁ Te S₂ Je hS₁ hS₂ hTe h₁T hT₂ hshell hspine hsub b).2⟩
+      (spine_inclusion_fundamental_group_bijective S₁ Te S₂ Je hS₁ hS₂ hTe h₁T hT₂ hshell hspine hsub b).2⟩
 
 end Generator
 
@@ -351,7 +351,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
 
-def section34LabelSimplex {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+def labelSimplex {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (cr : VertexIndex 𝒦 𝒦' → Finset Ea) :
     CutLabelOf 𝒦 𝒦' → Finset Ea
   | .vertexBall w => cr w
@@ -392,10 +392,10 @@ def CutFrame (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
   IsCombinatorialManifold 3 𝒦.complex ∧
   IsSubdivision 𝒦'.complex 𝒦.complex ∧
   𝒦'.map = 𝒦.map ∧
-  (∀ l, IsPLCellOn (section34Dim l) (src l) (srcBd l)) ∧
+  (∀ l, IsPLCellOn (dim l) (src l) (srcBd l)) ∧
   (∀ l, srcBd l = ⋃ m ∈ section34Face src l \ {l}, src m) ∧
   (∀ l m, src l ∩ src m = ⋃ k ∈ section34Face src l ∩ section34Face src m, src k) ∧
-  (∀ l m, src m ⊆ src l → m = l ∨ section34Dim m < section34Dim l) ∧
+  (∀ l m, src m ⊆ src l → m = l ∨ dim m < dim l) ∧
   (∀ x ∈ U, ∃ V ∈ 𝓝 x, {l | (src l ∩ V).Nonempty}.Finite) ∧
   (⋃ l, src l) = U ∧
   (∀ a : ArcIndex 𝒦 𝒦',
@@ -414,7 +414,7 @@ def CutFrame (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
     ¬ Incident w.1 t.1 → src (.tetraBall t) ∩ src (.vertexBall w) = ∅) ∧
   (∀ (t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦'),
     ¬ Incident e.1 t.1 → src (.tetraBall t) ∩ src (.splitDisk e) = ∅) ∧
-  (∀ l, ∃ m, section34Dim m = 3 ∧ src l ⊆ src m) ∧
+  (∀ l, ∃ m, dim m = 3 ∧ src l ⊆ src m) ∧
   (∀ s : SimplexIndex 𝒦 3, src (.faceDisk s) ⊆ simplexBody 𝒦 s.1) ∧
   (∀ t : SimplexIndex 𝒦 4, src (.tetraBall t) ⊆ CarrierSupport 𝒦 t.1) ∧
   (∀ w : VertexIndex 𝒦 𝒦', simplexBody 𝒦' w.1 ⊆ src (.vertexBall w)) ∧
@@ -429,7 +429,7 @@ def CutFrame (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
     Incident s.1 t.1
 
 omit [FiniteDimensional ℝ Ea] in
-theorem finite_splitDisk_of_section34CutFrame {U : Set M₁}
+theorem finite_splitDisk_of_cutFrame {U : Set M₁}
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
@@ -450,7 +450,7 @@ theorem finite_splitDisk_of_section34CutFrame {U : Set M₁}
     simpa using hab
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-theorem locallyFinite_support_of_section34CutFrame {U : Set M₁}
+theorem locallyFinite_support_of_cutFrame {U : Set M₁}
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {h : M₁ → M₂}
     {Q : VertexIndex 𝒦 𝒦' → Set M₂}
@@ -464,14 +464,14 @@ theorem locallyFinite_support_of_section34CutFrame {U : Set M₁}
     (hQlfU : LocallyFinite fun w => {y : h '' U | (y : M₂) ∈ Q w}) :
     LocallyFinite fun e => {y : h '' U | (y : M₂) ∈ Sp e} :=
   locallyFinite_subtype_of_subset_of_finite_fibers Sp Q (fun e => (ends e).1) hSpQ
-    (finite_splitDisk_of_section34CutFrame hframe (fun e => (ends e).1)
+    (finite_splitDisk_of_cutFrame hframe (fun e => (ends e).1)
       (fun e => by rw [hends e]; exact inter_subset_left)) hQlfU
 
-def section34CutNeighborhood {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+def cutNeighborhood {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (src : CutLabelOf 𝒦 𝒦' → Set M₁) : Set M₁ :=
   ⋃ w : VertexIndex 𝒦 𝒦', src (.vertexBall w)
 
-def section34FaceTorus {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+def faceTorus {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (V : VertexIndex 𝒦 𝒦' → Set M₂) (s : SimplexIndex 𝒦 3) : Set M₂ :=
   ⋃ (a : ArcIndex 𝒦 𝒦') (_ : a.1.1 = s), V a.1.2
 
@@ -479,12 +479,12 @@ def GraphFrame (U W : Set M₁) (h : M₁ → M₂) (ψ : M₁ → ℝ) (H : Fin
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
     (src : CutLabelOf 𝒦 𝒦' → Set M₁)
     (cr : VertexIndex 𝒦 𝒦' → Finset Ea) (f₁ : M₁ → M₂) : Prop :=
-  IsLocallyFiniteRegularNeighborhoodOf (n := 3) (section34CutNeighborhood src)
+  IsLocallyFiniteRegularNeighborhoodOf (n := 3) (cutNeighborhood src)
     (graphSkeletonSpace 𝒦) U ∧
-  section34CutNeighborhood src ⊆ W ∧
-  IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src) ∧
-  f₁ '' section34CutNeighborhood src ∈ nhdsSet (h '' graphSkeletonSpace 𝒦) ∧
-  (∀ x ∈ section34CutNeighborhood src, dist (f₁ x) (h x) < ψ x) ∧
+  cutNeighborhood src ⊆ W ∧
+  IsPLHomeomorphInto 3 f₁ (cutNeighborhood src) ∧
+  f₁ '' cutNeighborhood src ∈ nhdsSet (h '' graphSkeletonSpace 𝒦) ∧
+  (∀ x ∈ cutNeighborhood src, dist (f₁ x) (h x) < ψ x) ∧
   (∀ w : VertexIndex 𝒦 𝒦',
     h '' simplexBody 𝒦' w.1 ⊆ interior (f₁ '' src (.vertexBall w))) ∧
   (∀ (e : EdgeIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
@@ -494,9 +494,9 @@ def GraphFrame (U W : Set M₁) (h : M₁ → M₂) (ψ : M₁ → ℝ) (H : Fin
     (f₁ '' src (.vertexBall w) ∩ h '' simplexBody 𝒦 s.1).Nonempty →
       Incident w.1 s.1) ∧
   (∀ s : SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆
-    interior (section34FaceTorus (fun w => f₁ '' src (.vertexBall w)) s)) ∧
+    interior (faceTorus (fun w => f₁ '' src (.vertexBall w)) s)) ∧
   (∀ s : SimplexIndex 𝒦 3, CarriesFundamentalGroupOnto (h '' simplexRim 𝒦 s.1)
-    (section34FaceTorus (fun w => f₁ '' src (.vertexBall w)) s)) ∧
+    (faceTorus (fun w => f₁ '' src (.vertexBall w)) s)) ∧
   (∀ w : VertexIndex 𝒦 𝒦', cr w ∈ 𝒦.complex.faces) ∧
   (∀ w : VertexIndex 𝒦 𝒦',
     src (.vertexBall w) ⊆ CarrierSupport 𝒦 (cr w)) ∧
@@ -504,7 +504,7 @@ def GraphFrame (U W : Set M₁) (h : M₁ → M₂) (ψ : M₁ → ℝ) (H : Fin
   ∀ w : VertexIndex 𝒦 𝒦',
     h '' src (.vertexBall w) ∪ f₁ '' src (.vertexBall w) ⊆ H (cr w)
 
-def section34TetraObstacle {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+def tetraObstacle {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
     (fbl : SimplexIndex 𝒦 3 → Set M₂) (t : SimplexIndex 𝒦 4) : Set M₂ :=
   (⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.1 = t), tgtV x.1.2) ∪
@@ -514,12 +514,12 @@ def Exterior {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h
     (H : Finset Ea → Set M₂) (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
     (fbl : SimplexIndex 𝒦 3 → Set M₂) : Prop :=
   (∀ t : SimplexIndex 𝒦 4,
-    section34TetraObstacle tgtV fbl t ⊆ interior (H t.1)) ∧
+    tetraObstacle tgtV fbl t ⊆ interior (H t.1)) ∧
   (∀ w : VertexIndex 𝒦 𝒦', h '' simplexBody 𝒦' w.1 ⊆ interior (tgtV w)) ∧
   ∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
     ¬ Incident w.1 t.1 → ∀ y ∈ h '' simplexBody 𝒦' w.1, y ∈ H t.1 →
-      y ∉ section34TetraObstacle tgtV fbl t ∧
-        (connectedComponentIn (H t.1 \ section34TetraObstacle tgtV fbl t) y ∩
+      y ∉ tetraObstacle tgtV fbl t ∧
+        (connectedComponentIn (H t.1 \ tetraObstacle tgtV fbl t) y ∩
           frontier (H t.1)).Nonempty
 
 def Trace {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
@@ -533,7 +533,7 @@ def Trace {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
     (∀ s, ∀ i < r s, ∀ j < r s, i ≠ j → Disjoint (J s i) (J s j)) ∧
     (∀ s, fblBd s ∩ frontier (⋃ w : VertexIndex 𝒦 𝒦', tgtV w) =
       ⋃ i < r s, J s i) ∧
-    (∀ s, fblBd s ∩ frontier (section34FaceTorus tgtV s) = ⋃ i < r s, J s i) ∧
+    (∀ s, fblBd s ∩ frontier (faceTorus tgtV s) = ⋃ i < r s, J s i) ∧
     ∀ s, ∀ i < r s, ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
       ∃ p, J s i ∩ tgtEBd e = {p}
 
@@ -657,7 +657,7 @@ def OuterTorus {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) 
     B = h '' simplexRim 𝒦 s.1 →
     ¬ D ⊆ ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w
 
-def section34CellThickening {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+def cellThickening {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (h : M₁ → M₂) (Cp : VertexIndex 𝒦 𝒦' → Set M₁)
     (ε : VertexIndex 𝒦 𝒦' → ℝ) (w : VertexIndex 𝒦 𝒦') : Set M₂ :=
   ⋃ x ∈ Cp w, Metric.ball (h x) (ε w)
@@ -742,10 +742,10 @@ def VertexPreparation (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M
       (w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1)) →
     Disjoint (Cp w) (Cp w')) ∧
   ∀ e d, e ≠ d →
-    Disjoint (section34CellThickening h Cp ε (ends e).1 ∩
-        section34CellThickening h Cp ε (ends e).2)
-      (section34CellThickening h Cp ε (ends d).1 ∩
-        section34CellThickening h Cp ε (ends d).2)
+    Disjoint (cellThickening h Cp ε (ends e).1 ∩
+        cellThickening h Cp ε (ends e).2)
+      (cellThickening h Cp ε (ends d).1 ∩
+        cellThickening h Cp ε (ends d).2)
 
 def PiercingConditions (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
     (h : M₁ → M₂) (Q : VertexIndex 𝒦 𝒦' → Set M₂)
@@ -809,22 +809,22 @@ variable {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {h : M
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34FaceTorus_subset_outerTorus (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
+theorem faceTorus_subset_outerTorus (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
     (D : VertexIndex 𝒦 𝒦' → Set M₂) (hD : ∀ w, D w ⊆ Q w)
     (s : SimplexIndex 𝒦 3) :
-    section34FaceTorus D s ⊆ (ct s).source ∧
-      ct s '' section34FaceTorus D s ⊆ interior (Sd s) := by
+    faceTorus D s ⊆ (ct s).source ∧
+      ct s '' faceTorus D s ⊆ interior (Sd s) := by
   obtain ⟨hsrc, -, -, hbuf, -⟩ := htor
-  have hsub : section34FaceTorus D s ⊆
+  have hsub : faceTorus D s ⊆
       ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w := by
-    simp only [section34FaceTorus]
+    simp only [faceTorus]
     refine iUnion₂_subset fun a ha => ?_
     subst ha
     exact fun y hy => mem_iUnion₂.mpr ⟨a.1.2, a.2, hD _ hy⟩
   exact ⟨hsub.trans (hsrc s).2, (image_mono hsub).trans (hbuf s)⟩
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-theorem mem_nhdsSet_iUnion_image_of_section34Core
+theorem mem_nhdsSet_iUnion_image_of_core
     (hcov : graphSkeletonSpace 𝒦 ⊆ ⋃ w, Kcore w)
     (hcore : ∀ w, h '' Kcore w ⊆ interior (G w '' Cp w)) :
     (⋃ w, G w '' Cp w) ∈ nhdsSet (h '' graphSkeletonSpace 𝒦) := by
@@ -835,7 +835,7 @@ theorem mem_nhdsSet_iUnion_image_of_section34Core
     (interior_mono (subset_iUnion (fun v => G v '' Cp v) w) (hcore w ⟨x, hw, rfl⟩))
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34MarkerConditions
+theorem markerConditions
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hGp : ∀ w, IsPLHomeomorphInto 3 (G w) (Cp w))
@@ -866,7 +866,7 @@ theorem section34MarkerConditions
     linarith [hvmar w w' hne x hx y hy]
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34OverlapConditions
+theorem overlapConditions
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hGdist : ∀ w, ∀ z ∈ Cp w, dist (h z) (G w z) < ε w) :
@@ -875,14 +875,14 @@ theorem section34OverlapConditions
         (G (ends d).1 '' Cp (ends d).1 ∩ G (ends d).2 '' Cp (ends d).2) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hover⟩ := hprep
-  have himg : ∀ w, G w '' Cp w ⊆ section34CellThickening h Cp ε w := by
+  have himg : ∀ w, G w '' Cp w ⊆ cellThickening h Cp ε w := by
     rintro w _ ⟨z, hz, rfl⟩
     exact mem_biUnion hz (Metric.mem_ball'.mpr (hGdist w z hz))
   exact fun e d hne => (hover e d hne).mono (inter_subset_inter (himg _) (himg _))
     (inter_subset_inter (himg _) (himg _))
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34MarginConditions
+theorem marginConditions
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hGdist : ∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < ε w) :

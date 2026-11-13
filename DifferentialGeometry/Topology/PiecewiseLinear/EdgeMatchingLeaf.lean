@@ -36,11 +36,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34EdgeMatching [T2Space M₁] [SecondCountableTopology M₁]
+theorem exists_edgeMatching [T2Space M₁] [SecondCountableTopology M₁]
     [SecondCountableTopology M₂] [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
-    (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (section34CutNeighborhood src)
+    (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (cutNeighborhood src)
       (graphSkeletonSpace 𝒦) U)
     (hQsep : ∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
       (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty → Incident w.1 s.1)
@@ -71,14 +71,14 @@ theorem exists_section34EdgeMatching [T2Space M₁] [SecondCountableTopology M�
         (∀ w w', G' w '' (src (.vertexBall w) ∩ src (.vertexBall w')) =
           G' w '' src (.vertexBall w) ∩ G' w' '' src (.vertexBall w')) ∧
         (∀ s : SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆
-          interior (section34FaceTorus (fun w => G' w '' src (.vertexBall w)) s)) ∧
+          interior (faceTorus (fun w => G' w '' src (.vertexBall w)) s)) ∧
         ∀ s : SimplexIndex 𝒦 3,
           ∃ (S₁ Te : Set (EuclideanSpace ℝ (Fin 3)))
-            (Φ : section34FaceTorus (fun w => G' w '' src (.vertexBall w)) s ≃ₜ Te),
-            section34FaceTorus (fun w => G' w '' src (.vertexBall w)) s ⊆ (ct s).source ∧
-              (∀ y : section34FaceTorus (fun w => G' w '' src (.vertexBall w)) s,
+            (Φ : faceTorus (fun w => G' w '' src (.vertexBall w)) s ≃ₜ Te),
+            faceTorus (fun w => G' w '' src (.vertexBall w)) s ⊆ (ct s).source ∧
+              (∀ y : faceTorus (fun w => G' w '' src (.vertexBall w)) s,
                 (Φ y : EuclideanSpace ℝ (Fin 3)) = ct s (y : M₂)) ∧
-              (∀ y : section34FaceTorus (fun w => G' w '' src (.vertexBall w)) s,
+              (∀ y : faceTorus (fun w => G' w '' src (.vertexBall w)) s,
                 (y : M₂) ∈ h '' simplexRim 𝒦 s.1 ↔
                   (Φ y : EuclideanSpace ℝ (Fin 3)) ∈ ct s '' (h '' simplexRim 𝒦 s.1)) ∧
               IsTopologicalSolidTorus S₁ ∧ IsCombinatorialSolidTorus Te ∧
@@ -89,7 +89,7 @@ theorem exists_section34EdgeMatching [T2Space M₁] [SecondCountableTopology M�
   let _ := hN
   let _ := (inferInstance : SecondCountableTopology M₁)
   let _ := (inferInstance : SecondCountableTopology M₂)
-  obtain ⟨F, hF, hFim, hcompat, hinter, -⟩ := exists_section34_joint_cell_matching
+  obtain ⟨F, hF, hFim, hcompat, hinter, -⟩ := exists_joint_cell_matching
     hU hh hframe htor hprep hpack hDvdef hDv hDd hDmeet hDdBd hDadj hDddisj hDvQ hQlf hDnbhd
   have himages : (fun w => F w '' src (.vertexBall w)) = Dv := funext hFim
   refine ⟨F, hF, hFim, hcompat, ?_, ?_, ?_⟩

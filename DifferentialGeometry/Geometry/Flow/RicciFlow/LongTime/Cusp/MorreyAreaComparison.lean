@@ -19,11 +19,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem cutoff_eq_one_of_nonpos {a r : ℝ} (ha : 0 < a) (hr : r ≤ 0) :
-    cutoff_P2A a r = 1 := by
+    smoothCutoff a r = 1 := by
   have h : 2 * r / a - 1 ≤ 0 := by
     have : 2 * r / a ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) ha.le
     linarith
-  simp only [cutoff_P2A, Real.smoothTransition.zero_of_nonpos h, sub_zero]
+  simp only [smoothCutoff, Real.smoothTransition.zero_of_nonpos h, sub_zero]
 
 section Metric
 
@@ -35,9 +35,9 @@ theorem canonicalPositiveDomainMetric_inner_eq_of_nonpos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
     {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : M → ℝ := fun x => cutoff_P2A a (ρ x)
+    let δ : M → ℝ := fun x => smoothCutoff a (ρ x)
     let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
-    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
+    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
     ∀ x : U, ρ (x : M) ≤ 0 →
       (canonicalPositiveDomainMetric g hδ U hU).inner x = (g.restrictOpen U).inner x := by
   intro U δ hδ hU x hx
@@ -57,11 +57,11 @@ theorem morreyAreaS_eq_area (O : ObservationTower P g)
     (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) (hW : W t = {x | ρ x ≤ 0}) :
     let U : Opens (postStage O t).Carrier :=
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : (postStage O t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
+    let δ : (postStage O t).Carrier → ℝ := fun x => smoothCutoff a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
       (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage O t).Carrier, x ∈ U ↔ 0 < δ x :=
-      fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
+      fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric (postMetric O t) hδ U hU
     let ι : C(U, (postStage O t).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩
@@ -89,11 +89,11 @@ theorem riemannianDiskArea_le_competitor_of_isMorreyDisk (O : ObservationTower P
     (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) (hW : W t = {x | ρ x ≤ 0}) :
     let U : Opens (postStage O t).Carrier :=
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : (postStage O t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
+    let δ : (postStage O t).Carrier → ℝ := fun x => smoothCutoff a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
       (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage O t).Carrier, x ∈ U ↔ 0 < δ x :=
-      fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
+      fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric (postMetric O t) hδ U hU
     let ι : C(U, (postStage O t).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩

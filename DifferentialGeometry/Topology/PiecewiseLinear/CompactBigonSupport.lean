@@ -22,7 +22,7 @@ variable {K K' : Geometry.SimplicialComplex ℝ E3} {h : E3 → E3}
   {tgtEBd : CompactEdgeIndex K K' → Set E3}
   {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
 
-theorem section34CompactBigon_disjoint_other_faceBall
+theorem compactBigon_disjoint_other_faceBall
     (hinv : CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
     {s s' : CompactSimplexIndex K 3} (hss' : s ≠ s')
     {e : CompactEdgeIndex K K'} {B B' Bb Dj Jd : Set E3}

@@ -118,7 +118,7 @@ theorem BicollaredNestedCellsContainPLBall.exists_isPLCellOn_of_mem_maximalAtlas
   have hsub : c '' C₁ ⊆ interior (c '' C₂) :=
     (image_mono hC₁₂).trans (interior_maximal (image_mono interior_subset)
       (c.isOpen_image_of_subset_source isOpen_interior hint))
-  obtain ⟨D, hD, hD₁, hD₂⟩ := moise305Tame _ _ hcell₁ hcell₂ hsub hshell hbi
+  obtain ⟨D, hD, hD₁, hD₂⟩ := bicollared_nested_cells_contain_pl_ball _ _ hcell₁ hcell₂ hsub hshell hbi
   have hDt : D ⊆ c.target := by
     refine (hD₂.trans interior_subset).trans ?_
     rintro _ ⟨x, hx, rfl⟩

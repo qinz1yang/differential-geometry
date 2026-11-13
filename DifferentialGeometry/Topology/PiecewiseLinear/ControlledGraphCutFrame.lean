@@ -36,7 +36,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34CutFrame [T2Space M₁] [SecondCountableTopology M₁]
+theorem exists_cutFrame [T2Space M₁] [SecondCountableTopology M₁]
     [SecondCountableTopology M₂] [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) (h𝒦 : IsCombinatorialManifold 3 𝒦.complex)
@@ -50,9 +50,9 @@ theorem exists_section34CutFrame [T2Space M₁] [SecondCountableTopology M₁]
       (ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3)))
       (Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))),
       CutFrame U 𝒦 𝒦' src srcBd ∧
-        IsLocallyFiniteRegularNeighborhoodOf (n := 3) (section34CutNeighborhood src)
+        IsLocallyFiniteRegularNeighborhoodOf (n := 3) (cutNeighborhood src)
           (graphSkeletonSpace 𝒦) U ∧
-        section34CutNeighborhood src ⊆ W ∧
+        cutNeighborhood src ⊆ W ∧
         (∀ w, car w ∈ 𝒦.complex.faces) ∧
         (∀ w, src (.vertexBall w) ⊆ CarrierSupport 𝒦 (car w)) ∧
         (∀ t : Finset Ea, {w | car w = t}.Finite) ∧
@@ -70,13 +70,13 @@ theorem exists_section34CutFrame [T2Space M₁] [SecondCountableTopology M₁]
   let _ : HasGroupoid M₂ (plGroupoid 3) := inferInstance
   obtain ⟨𝒦', car, Q, ct, Sd, hsub, hmap, hman, hcell, hN, hNW, hlf, hmarker, hcar,
     hsupport, hfinite, hQint, hQH, hdiam, hmeet, hincident, htorus⟩ :=
-    exists_section34_controlled_graph_neighborhood_with_outer_tori hU hh 𝒦 h𝒦 hH
+    exists_controlled_graph_neighborhood_with_outer_tori hU hh 𝒦 h𝒦 hH
       (hW.inter hU) (fun x hx => ⟨hΓW hx, hWU (hΓW hx)⟩) ψ hψc hψpos
-  let src := section34GraphCutFamily 𝒦 𝒦'
+  let src := graphCutFamily 𝒦 𝒦'
   let srcBd := fun l => ⋃ m ∈ section34Face src l \ {l}, src m
   have hcut : CutFrame U 𝒦 𝒦' src srcBd :=
-    section34GraphCutFamily_isCutFrame hU h𝒦 hsub hmap hman
-  have hNeq : section34CutNeighborhood src = ⋃ w, section34GraphVertexCell 𝒦 𝒦' w := rfl
+    graphCutFamily_isCutFrame hU h𝒦 hsub hmap hman
+  have hNeq : cutNeighborhood src = ⋃ w, graphVertexCell 𝒦 𝒦' w := rfl
   exact ⟨𝒦', src, srcBd, car, Q, ct, Sd, hcut, hNeq.symm ▸ hN,
     hNeq.symm ▸ hNW.trans inter_subset_left, hcar, hsupport, hfinite, hQint, hQH, hdiam,
     fun w s => (hmeet w s).mp, fun w s hws => (hincident w s hws).trans interior_subset,

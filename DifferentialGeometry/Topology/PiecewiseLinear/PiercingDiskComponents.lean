@@ -107,7 +107,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_innermost_disk_component
+theorem exists_innermost_disk_component
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -123,7 +123,7 @@ theorem exists_section34_innermost_disk_component
         connectedComponentIn (G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1) x =
           D \ Pg e i := by
   obtain ⟨i, D, hi, hD, hDA, hmeet, hconn, hside⟩ :=
-    exists_section34_innermost_disk_in_annulus hprep hpack e hexists
+    exists_innermost_disk_in_annulus hprep hpack e hexists
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGcp, -⟩ := hpack
   refine ⟨i, D, hi, hD, hDA, hmeet, hconn, hside, ?_⟩

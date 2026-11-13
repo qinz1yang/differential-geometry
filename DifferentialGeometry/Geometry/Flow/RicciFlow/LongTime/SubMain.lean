@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularInterchange
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84TopScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeckTopScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubConsts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubWindow
 

@@ -40,6 +40,6 @@ theorem exists_controlled_cell_decomposition
       (⋃ l, sourceCell l) = U ∧
       (∀ l, h '' sourceCell l ∪ targetCell l ⊆ carrier l) ∧
       ∀ l, ∀ x ∈ sourceCell l, ∀ y ∈ carrier l, ∀ z ∈ carrier l, dist y z < η x :=
-  section34CellDiagram hU hh η hηc hηpos
+  cellDiagram hU hh η hηc hηpos
 
 end DifferentialGeometry.Topology.PiecewiseLinear

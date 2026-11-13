@@ -335,7 +335,7 @@ def plApproximationTower (n : ℕ) : Prop :=
       (∀ i, IsPLHomeomorphInto n (f i) (T.coreSpace i)) ∧
       ∀ i, ∀ x ∈ T.coreSpace i, dist (f i x) (h x) < ε i
 
-theorem moise352_of_stages {n : ℕ} (H : plApproximationTower.{u} n) : PLApproximationOfPolyhedralManifold.{u} n := by
+theorem pl_approximation_of_tower {n : ℕ} (H : plApproximationTower.{u} n) : PLApproximationOfPolyhedralManifold.{u} n := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ K hK h hh φ hφ hpos
   obtain ⟨T, hT⟩ := hK
   exact T.exists_isPLHomeomorphInto_dist_lt_of_stages hh hφ hpos (H T hT hh)

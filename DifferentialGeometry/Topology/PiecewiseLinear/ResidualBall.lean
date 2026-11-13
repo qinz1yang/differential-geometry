@@ -31,25 +31,25 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 theorem NormalPlus.exists_residualBall
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
-      (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
-      (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hdisk : FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
-      (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁)
+      (vertexBallImage src f₁) (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁) fbl fblBd)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (vertexBallImage src f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP) (t : SimplexIndex 𝒦 4) :
     ∃ R : Set M₂, IsPLCellOn 3 R (frontier R) ∧
       (∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 → tgtD s ⊆ frontier R) ∧
       frontier R ⊆ (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
-          section34VertexBallImage src f₁ w) ∪
+          vertexBallImage src f₁ w) ∪
         ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s ∧
       Disjoint (interior R) (⋃ (w : VertexIndex 𝒦 𝒦')
-        (_ : Incident w.1 t.1), section34VertexBallImage src f₁ w) ∧
+        (_ : Incident w.1 t.1), vertexBallImage src f₁ w) ∧
       R ⊆ H t.1 ∧
       ∀ arc : ArcIndex 𝒦 𝒦', Incident arc.1.1.1 t.1 → ∀ y ∈ tgtA arc,
-        (∀ e : EdgeIndex 𝒦 𝒦', y ∉ section34SplitDiskImage src f₁ e) →
+        (∀ e : EdgeIndex 𝒦 𝒦', y ∉ splitDiskImage src f₁ e) →
         ∀ W ∈ 𝓝 y,
-          (∃ z ∈ W, z ∈ frontier (section34VertexBallImage src f₁ arc.1.2) ∧ z ∈ R ∧
+          (∃ z ∈ W, z ∈ frontier (vertexBallImage src f₁ arc.1.2) ∧ z ∈ R ∧
             z ∉ tgtD arc.1.1) ∧
-          ∃ z ∈ W, z ∈ frontier (section34VertexBallImage src f₁ arc.1.2) ∧ z ∉ R := by
+          ∃ z ∈ W, z ∈ frontier (vertexBallImage src f₁ arc.1.2) ∧ z ∉ R := by
   classical
   have hcut := hdata.1
   have hf₁ := hdata.2.2.1.2.2.1
@@ -94,9 +94,9 @@ theorem NormalPlus.exists_residualBall
     hdata.exists_isPLBall_of_tetra_in_chart hdisk ht htabcd hab hac had hbc hbd hcd hea₁
       hea₂ hea heb₁ heb₂ heb hec₁ hec₂ hec hed₁ hed₂ hed hsacd hsabc hsbcd hsabd
       hchart hVchart hDchart
-  set V := section34VertexBallImage src f₁
-  set B₁ := section34ClawBall V a b c d
-  set B₂ := section34ClawBall V d c a b
+  set V := vertexBallImage src f₁
+  set B₁ := clawBall V a b c d
+  set B₂ := clawBall V d c a b
   let C₁ := chart '' B₁
   let C₂ := chart '' B₂
   let F : Fin 4 → SimplexIndex 𝒦 3 := ![sacd, sabc, sbcd, sabd]
@@ -105,7 +105,7 @@ theorem NormalPlus.exists_residualBall
   have hfaces : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
       s = sacd ∨ s = sabc ∨ s = sbcd ∨ s = sabd := by
     intro s hs
-    rcases section34SimplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
+    rcases simplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
       h | h | h | h
     · exact Or.inl (Subtype.ext (h.trans hsacd.symm))
     · exact Or.inr (Or.inl (Subtype.ext (h.trans hsabc.symm)))
@@ -160,9 +160,9 @@ theorem NormalPlus.exists_residualBall
   have hDsSrc : Ds ⊆ chart.source := hDsH.trans hHsrc
   have hB₁src : B₁ ⊆ chart.source := hB₁inc.trans hVsSrc
   have hB₂src : B₂ ⊆ chart.source := hB₂inc.trans hVsSrc
-  have hB₁M := hcut.isPLCellOn_section34ClawBall hf₁ ht ha hb hc hd hab hac hbd had hbc hcd
+  have hB₁M := hcut.isPLCellOn_clawBall hf₁ ht ha hb hc hd hab hac hbd had hbc hcd
     hchart hVchart
-  have hB₂M := hcut.isPLCellOn_section34ClawBall hf₁ ht hd hc ha hb hcd.symm had.symm hbc.symm
+  have hB₂M := hcut.isPLCellOn_clawBall hf₁ ht hd hc ha hb hcd.symm had.symm hbc.symm
     hbd.symm hac.symm hab hchart hVchart
   obtain ⟨hB₁, hfr₁⟩ := hB₁M.isPLBall_image_chart hchart hB₁src
   obtain ⟨hB₂, hfr₂⟩ := hB₂M.isPLBall_image_chart hchart hB₂src
@@ -276,7 +276,7 @@ theorem NormalPlus.exists_residualBall
     let C : VertexIndex 𝒦 𝒦' → Set E3 := fun w => chart '' V w
     let O := (⋃ u ∈ {u : VertexIndex 𝒦 𝒦' |
       Incident u.1 t.1 ∧ u ≠ arc.1.2}, C u)ᶜ
-    have hfin := finite_setOf_section34Incident_graphIndex hcut.2.1 (graphSkeletonSpace 𝒦)
+    have hfin := finite_setOf_incident_graphIndex hcut.2.1 (graphSkeletonSpace 𝒦)
       1 t.2.1
     have hfin' : {u : VertexIndex 𝒦 𝒦' |
         Incident u.1 t.1 ∧ u ≠ arc.1.2}.Finite := hfin.subset fun u hu => hu.1

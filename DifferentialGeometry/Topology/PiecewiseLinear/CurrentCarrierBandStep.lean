@@ -28,7 +28,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_current_carrier_band_step
+theorem exists_current_carrier_band_step
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -54,7 +54,7 @@ theorem exists_section34_current_carrier_band_step
       G (ends e).1 '' CpBd (ends e).1 ∩ Φ '' (Ψ '' (G (ends e).2 '' CpBd (ends e).2)) =
         ⋃ j : J, Pg e j.1.1.val := by
   obtain ⟨i, j, hij, D, F, hFA, hDB, hfill⟩ :=
-    exists_section34_current_carrier_band_filling hprep hpack e I hlt Ψ hK hKS hfix hΨ
+    exists_current_carrier_band_filling hprep hpack e I hlt Ψ hK hKS hfix hΨ
       hrim hkeep hcarry htrace
   obtain ⟨-, -, hCpCc, -, hCp, -, -, -, -, -, -, -, hSnCc, -⟩ := id hprep
   obtain ⟨-, -, -, htube, -, -, -, -, -, -, hGp, -, -, -, -, -, -, hPg, hdis, -⟩ := id hpack
@@ -71,9 +71,9 @@ theorem exists_section34_current_carrier_band_step
       (disjoint_right.mp hseams hx)] with y hy
     exact hfix hy
   have hij' : i.1.val ≠ j.1.val := fun heq => hij (Subtype.ext (Fin.ext heq))
-  have hmarked := section34_current_seam_marked_band_filling hprep hpack e
+  have hmarked := current_seam_marked_band_filling hprep hpack e
     i.1.isLt j.1.isLt hij' Ψ hnear hcellB hfill
-  obtain ⟨hZ, hZsheet, hZfaces⟩ := section34_current_band_forbidden_boundary hprep hpack e
+  obtain ⟨hZ, hZsheet, hZfaces⟩ := current_band_forbidden_boundary hprep hpack e
     i.1.isLt j.1.isLt Ψ (fun _ hx => hfix (disjoint_right.mp hseams hx))
     hcellB hfill hFA hDB
   have hBrim : Ψ '' (G (ends e).2 '' (Bb₀ e ∪ Bb₁ e)) =

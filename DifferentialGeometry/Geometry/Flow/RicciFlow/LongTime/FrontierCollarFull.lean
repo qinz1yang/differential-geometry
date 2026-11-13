@@ -216,12 +216,12 @@ theorem hasEnhancedAdmissibilityFull_iff {P : OrientedThreeStage.{u}} {g : P.Met
     hasEnhancedAdmissibilityFull F δ ↔ hasEnhancedAdmissibility F δ :=
   ⟨hasEnhancedAdmissibility_of_full, hasEnhancedAdmissibilityFull_of_enhanced⟩
 
-theorem a12EnhancedFull_iff {P : OrientedThreeStage.{u}} {g : P.Metric} :
+theorem enhanced_surgery_full_existence_iff {P : OrientedThreeStage.{u}} {g : P.Metric} :
     enhancedSurgeryFullExistence P g ↔ enhancedSurgeryExistence P g :=
   ⟨a12EnhancedConclusion_of_full, fun ⟨δ, F, ha, hd, hE⟩ =>
     ⟨δ, F, ha, hd, hasEnhancedAdmissibilityFull_of_enhanced hE⟩⟩
 
-theorem a12EnhancedFull_of_chain_noRFCa {pBase : CutoffParameters}
+theorem enhanced_surgery_full_existence_of_chain_without_RFCa {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
@@ -245,7 +245,7 @@ theorem a12EnhancedFull_of_chain_noRFCa {pBase : CutoffParameters}
     enhancedSurgeryFullExistence P g := by
   obtain ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,
     h13, h14, h15, h16, h17, h18, h19⟩ := hext
-  exact a12EnhancedFull_of_chain hP3 hprof ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3,
+  exact enhanced_surgery_full_existence_of_chain hP3 hprof ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3,
     h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19,
     frontierCollarSupplyFull F q⟩
 

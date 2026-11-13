@@ -22,7 +22,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 omit [FiniteDimensional ℝ Ea] in
 open Classical in
-theorem exists_coarse_edge_of_section34_edge (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
+theorem exists_coarse_edge_of_edge (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
     (hmap : 𝒦'.map = 𝒦.map) (e : EdgeIndex 𝒦 𝒦') :
     ∃ E ∈ 𝒦.complex.faces, E.card = 2 ∧ Incident e.1 E := by
   let Γ : Set Ea := ⋃ t ∈ {t : Finset Ea | t ∈ 𝒦.complex.faces ∧ t.card ≤ 2},
@@ -60,7 +60,7 @@ theorem exists_coarse_edge_of_section34_edge (hsub : IsSubdivision 𝒦'.complex
 
 omit [FiniteDimensional ℝ Ea] in
 open Classical in
-theorem exists_unique_section34_edge_at_coarse_edge
+theorem exists_unique_edge_at_coarse_edge
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (w : VertexIndex 𝒦 𝒦') {a : Ea} (hwa : w.1 = {a}) {E : Finset Ea}
     (hE : E ∈ 𝒦.complex.faces) (hcard : E.card = 2) (ha : a ∈ E) :

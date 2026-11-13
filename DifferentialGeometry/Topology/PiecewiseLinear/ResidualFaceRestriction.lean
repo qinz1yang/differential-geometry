@@ -99,11 +99,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M3 V}
 
 open Classical in
-theorem section34GraphResidualCell_inter_simplexBody
+theorem graphResidualCell_inter_simplexBody
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     {s t : Finset Ea} (hs : s ∈ 𝒦.complex.faces) (ht : t ∈ 𝒦.complex.faces) (hst : s ⊆ t) :
-    section34GraphResidualCell 𝒦 𝒦' t ∩ simplexBody 𝒦 s =
-      section34GraphResidualCell 𝒦 𝒦' s := by
+    graphResidualCell 𝒦 𝒦' t ∩ simplexBody 𝒦 s =
+      graphResidualCell 𝒦 𝒦' s := by
   let L := restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦)
   have hcl : closure (convexHull ℝ (t : Set Ea) \ (derivedNeighborhood 𝒦'.complex L).space) ⊆
       𝒦'.complex.space :=
@@ -114,25 +114,25 @@ theorem section34GraphResidualCell_inter_simplexBody
   have hbody : simplexBody 𝒦 s = 𝒦'.map '' convexHull ℝ (s : Set Ea) := by
     rw [hmap]
     rfl
-  rw [← image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell hsub hmap ht,
-    ← image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell hsub hmap hs, hbody,
+  rw [← image_closure_sdiff_derivedNeighborhood_eq_graphResidualCell hsub hmap ht,
+    ← image_closure_sdiff_derivedNeighborhood_eq_graphResidualCell hsub hmap hs, hbody,
     ← 𝒦'.bijOn.injOn.image_inter hcl hHs,
     𝒦'.closure_residual_inter_coarse_face hsub (restrict_faces_subset _ _) hs ht hst]
 
 open Classical in
-theorem section34GraphResidualCell_inter
+theorem graphResidualCell_inter
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     {s t : Finset Ea} (hs : s ∈ 𝒦.complex.faces) (ht : t ∈ 𝒦.complex.faces) :
-    section34GraphResidualCell 𝒦 𝒦' s ∩ section34GraphResidualCell 𝒦 𝒦' t =
-      section34GraphResidualCell 𝒦 𝒦' (s ∩ t) := by
+    graphResidualCell 𝒦 𝒦' s ∩ graphResidualCell 𝒦 𝒦' t =
+      graphResidualCell 𝒦 𝒦' (s ∩ t) := by
   have hbody : simplexBody 𝒦 (s ∩ t) = simplexBody 𝒦 s ∩ simplexBody 𝒦 t := by
     simp only [simplexBody, Finset.coe_inter]
     rw [← 𝒦.complex.convexHull_inter_convexHull hs ht]
     exact 𝒦.bijOn.injOn.image_inter (𝒦.complex.convexHull_subset_space hs)
       (𝒦.complex.convexHull_subset_space ht)
   rcases (s ∩ t).eq_empty_or_nonempty with hem | hne
-  · have hR : section34GraphResidualCell 𝒦 𝒦' ∅ = ∅ := by
-      simp [section34GraphResidualCell, simplexBody]
+  · have hR : graphResidualCell 𝒦 𝒦' ∅ = ∅ := by
+      simp [graphResidualCell, simplexBody]
     have hB : simplexBody 𝒦 s ∩ simplexBody 𝒦 t = ∅ := by
       rw [← hbody, hem]
       simp [simplexBody]
@@ -140,27 +140,27 @@ theorem section34GraphResidualCell_inter
     apply eq_empty_iff_forall_notMem.mpr
     rintro x ⟨hxS, hxT⟩
     have hx : x ∈ simplexBody 𝒦 s ∩ simplexBody 𝒦 t :=
-      ⟨section34GraphResidualCell_subset_simplexBody hs hxS,
-        section34GraphResidualCell_subset_simplexBody ht hxT⟩
+      ⟨graphResidualCell_subset_simplexBody hs hxS,
+        graphResidualCell_subset_simplexBody ht hxT⟩
     simp only [hB, mem_empty_iff_false] at hx
   · have hi := 𝒦.complex.down_closed hs Finset.inter_subset_left hne
-    have htraceS := section34GraphResidualCell_inter_simplexBody hsub hmap hi hs
+    have htraceS := graphResidualCell_inter_simplexBody hsub hmap hi hs
       Finset.inter_subset_left
-    have htraceT := section34GraphResidualCell_inter_simplexBody hsub hmap hi ht
+    have htraceT := graphResidualCell_inter_simplexBody hsub hmap hi ht
       Finset.inter_subset_right
     apply Subset.antisymm
     · rintro x ⟨hxS, hxT⟩
       exact htraceS.subset ⟨hxS, hbody.symm.subset
-        ⟨section34GraphResidualCell_subset_simplexBody hs hxS,
-          section34GraphResidualCell_subset_simplexBody ht hxT⟩⟩
+        ⟨graphResidualCell_subset_simplexBody hs hxS,
+          graphResidualCell_subset_simplexBody ht hxT⟩⟩
     · intro x hx
       exact ⟨(htraceS.symm.subset hx).1, (htraceT.symm.subset hx).1⟩
 
 omit [T2Space M3] in
-theorem section34GraphResidualCell_eq_empty_of_card_le_two
+theorem graphResidualCell_eq_empty_of_card_le_two
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) (hcard : t.card ≤ 2) :
-    section34GraphResidualCell 𝒦 𝒦' t = ∅ := by
+    graphResidualCell 𝒦 𝒦' t = ∅ := by
   classical
   let L := restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦)
   have hLN : L.space ⊆ (derivedNeighborhood 𝒦'.complex L).space := by
@@ -172,26 +172,26 @@ theorem section34GraphResidualCell_eq_empty_of_card_le_two
   have hbody : simplexBody 𝒦 t ⊆ graphSkeletonSpace 𝒦 :=
     fun x hx => mem_iUnion₂.mpr ⟨t, ⟨ht, hcard⟩, hx⟩
   have hN : graphSkeletonSpace 𝒦 ⊆
-      ⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w := by
+      ⋃ w : VertexIndex 𝒦 𝒦', graphVertexCell 𝒦 𝒦' w := by
     calc
       graphSkeletonSpace 𝒦 = 𝒦'.map '' L.space := hcore.symm
       _ ⊆ 𝒦'.map '' (derivedNeighborhood 𝒦'.complex L).space := image_mono hLN
-      _ = ⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w :=
-        (iUnion_section34GraphVertexCell 𝒦 𝒦').symm
-  rw [section34GraphResidualCell, sdiff_eq_empty.mpr (hbody.trans hN), closure_empty]
+      _ = ⋃ w : VertexIndex 𝒦 𝒦', graphVertexCell 𝒦 𝒦' w :=
+        (iUnion_graphVertexCell 𝒦 𝒦').symm
+  rw [graphResidualCell, sdiff_eq_empty.mpr (hbody.trans hN), closure_empty]
 
-theorem pairwiseDisjoint_section34GraphResidualTriangle
+theorem pairwiseDisjoint_graphResidualTriangle
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map) :
     Pairwise fun s t : SimplexIndex 𝒦 3 =>
-      Disjoint (section34GraphResidualCell 𝒦 𝒦' s.1)
-        (section34GraphResidualCell 𝒦 𝒦' t.1) := by
+      Disjoint (graphResidualCell 𝒦 𝒦' s.1)
+        (graphResidualCell 𝒦 𝒦' t.1) := by
   classical
   intro s t hst
   apply disjoint_iff_inter_eq_empty.mpr
-  rw [section34GraphResidualCell_inter hsub hmap s.2.1 t.2.1]
+  rw [graphResidualCell_inter hsub hmap s.2.1 t.2.1]
   rcases (s.1 ∩ t.1).eq_empty_or_nonempty with hem | hne
-  · simp [hem, section34GraphResidualCell, simplexBody]
-  · apply section34GraphResidualCell_eq_empty_of_card_le_two hsub hmap
+  · simp [hem, graphResidualCell, simplexBody]
+  · apply graphResidualCell_eq_empty_of_card_le_two hsub hmap
       (𝒦.complex.down_closed s.2.1 Finset.inter_subset_left hne)
     by_contra hcard
     have h3 : (s.1 ∩ t.1).card = 3 :=

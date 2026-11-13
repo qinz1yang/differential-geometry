@@ -48,7 +48,7 @@ local instance instMetricCC14_GAFCA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-def selVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+def selectedVector {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -61,7 +61,7 @@ def selVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) → X :=
   ![A₀.rsel x₀, A₁.rsel x₀, A₂.rsel x₀]
 
-def planeVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+def planeVector {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -73,7 +73,7 @@ def planeVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) → Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)) :=
   ![A₀.plane, A₁.plane, A₂.plane]
 
-theorem selVec_mem_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem selectedVector_mem {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -86,7 +86,7 @@ theorem selVec_mem_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     ∀ st, ∀ x ∈ gafCloudEnlarged P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero st,
       cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
         (gafStageTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero st)
-        (selVec_GAFC x₀ A₀ A₁ A₂ st x) = x := by
+        (selectedVector x₀ A₀ A₁ A₂ st x) = x := by
   intro st
   fin_cases st
   · exact (A₀.stage_plane_inputs x₀).1
@@ -104,8 +104,8 @@ private theorem test0Dim_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (A₁ : EdgeStagePlanes P (Γ 1) (S 1) (eg 1))
     (A₂ : SlimStagePlanes P (Γ 2) (S 2) (eg 2))  :
   (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0,
-        Module.finrank ℝ (planeVec_GAFC A₀ A₁ A₂ 0 x) = gafStageDim 0 ∧
-          planeVec_GAFC A₀ A₁ A₂ 0 x ≤ gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0) := by
+        Module.finrank ℝ (planeVector A₀ A₁ A₂ 0 x) = gafStageDim 0 ∧
+          planeVector A₀ A₁ A₂ 0 x ≤ gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0) := by
   exact A₀.dimension
 
 private theorem test0Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -125,7 +125,7 @@ private theorem test0Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         ∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0,
           hausdorffEDist (gafCloudEnlarged P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0 ∩
               ball x (S 0 * ρ (sel' x) / Γ 0))
-            ((AffineSubspace.mk' x (planeVec_GAFC A₀ A₁ A₂ 0 x) :
+            ((AffineSubspace.mk' x (planeVector A₀ A₁ A₂ 0 x) :
                 Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²))) ∩
               ball x (S 0 * ρ (sel' x) / Γ 0)) ≤ ENNReal.ofReal (Γ 0 * (S 0 * ρ (sel' x)))) := by
   exact A₀.cloudy
@@ -143,7 +143,7 @@ private theorem test0Normal_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0,
         ∃ i : P.toLocalChartAtlas.toLocalChartFamily.circle.finite_centres.toFinset,
         ∀ q, cgpGlobalMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero q = x →
-        let Pq := (planeVec_GAFC A₀ A₁ A₂ 0 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+        let Pq := (planeVector A₀ A₁ A₂ 0 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
           (cgpGlobalMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero) q)
         Function.Surjective Pq ∧
         (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero) q v -
@@ -168,7 +168,7 @@ private theorem test0Scale_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (A₁ : EdgeStagePlanes P (Γ 1) (S 1) (eg 1))
     (A₂ : SlimStagePlanes P (Γ 2) (S 2) (eg 2))  :
   (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0,
-        planeVec_GAFC A₀ A₁ A₂ 0 x ≤ LinearMap.ker ((blockMarkerCLM
+        planeVector A₀ A₁ A₂ 0 x ≤ LinearMap.ker ((blockMarkerCLM
           (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)
           (cgpScaleTag P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero) :
             BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →L[ℝ] ℝ) :
@@ -190,14 +190,14 @@ private theorem test0PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           x →
         ∀ a : RetainedMarkerIndex P.toLocalChartAtlas.toLocalChartFamily,
           ρ (cgpMarkerCentre P.toLocalChartAtlas.toLocalChartFamily a) < ρ q / 5 →
-          planeVec_GAFC A₀ A₁ A₂ 0 x ≤ LinearMap.ker ((blockMarkerCLM
+          planeVector A₀ A₁ A₂ 0 x ≤ LinearMap.ker ((blockMarkerCLM
             (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)
             (cgpMarkerTag P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero a) :
               BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →L[ℝ] ℝ) :
             BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
   exact A₀.small_pp
 
-theorem test0OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem plane_test_zero {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -208,8 +208,8 @@ theorem test0OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (A₁ : EdgeStagePlanes P (Γ 1) (S 1) (eg 1))
     (A₂ : SlimStagePlanes P (Γ 2) (S 2) (eg 2)) :
     (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0,
-        Module.finrank ℝ (planeVec_GAFC A₀ A₁ A₂ 0 x) = gafStageDim 0 ∧
-          planeVec_GAFC A₀ A₁ A₂ 0 x ≤ gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0) ∧
+        Module.finrank ℝ (planeVector A₀ A₁ A₂ 0 x) = gafStageDim 0 ∧
+          planeVector A₀ A₁ A₂ 0 x ≤ gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0) ∧
       (∀ sel' : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) → X,
         (∀ x ∈ gafCloudEnlarged P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0,
           cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
@@ -217,13 +217,13 @@ theorem test0OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         ∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0,
           hausdorffEDist (gafCloudEnlarged P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0 ∩
               ball x (S 0 * ρ (sel' x) / Γ 0))
-            ((AffineSubspace.mk' x (planeVec_GAFC A₀ A₁ A₂ 0 x) :
+            ((AffineSubspace.mk' x (planeVector A₀ A₁ A₂ 0 x) :
                 Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²))) ∩
               ball x (S 0 * ρ (sel' x) / Γ 0)) ≤ ENNReal.ofReal (Γ 0 * (S 0 * ρ (sel' x)))) ∧
       (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0,
         ∃ i : P.toLocalChartAtlas.toLocalChartFamily.circle.finite_centres.toFinset,
         ∀ q, cgpGlobalMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero q = x →
-        let Pq := (planeVec_GAFC A₀ A₁ A₂ 0 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+        let Pq := (planeVector A₀ A₁ A₂ 0 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
           (cgpGlobalMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero) q)
         Function.Surjective Pq ∧
         (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero) q v -
@@ -232,7 +232,7 @@ theorem test0OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
         ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
       (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 0,
-        planeVec_GAFC A₀ A₁ A₂ 0 x ≤ LinearMap.ker ((blockMarkerCLM
+        planeVector A₀ A₁ A₂ 0 x ≤ LinearMap.ker ((blockMarkerCLM
           (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)
           (cgpScaleTag P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero) :
             BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →L[ℝ] ℝ) :
@@ -242,7 +242,7 @@ theorem test0OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           x →
         ∀ a : RetainedMarkerIndex P.toLocalChartAtlas.toLocalChartFamily,
           ρ (cgpMarkerCentre P.toLocalChartAtlas.toLocalChartFamily a) < ρ q / 5 →
-          planeVec_GAFC A₀ A₁ A₂ 0 x ≤ LinearMap.ker ((blockMarkerCLM
+          planeVector A₀ A₁ A₂ 0 x ≤ LinearMap.ker ((blockMarkerCLM
             (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)
             (cgpMarkerTag P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero a) :
               BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →L[ℝ] ℝ) :
@@ -262,8 +262,8 @@ private theorem test1Dim_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (A₁ : EdgeStagePlanes P (Γ 1) (S 1) (eg 1))
     (A₂ : SlimStagePlanes P (Γ 2) (S 2) (eg 2))  :
   (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1,
-        Module.finrank ℝ (planeVec_GAFC A₀ A₁ A₂ 1 x) = gafStageDim 1 ∧
-          planeVec_GAFC A₀ A₁ A₂ 1 x ≤ gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1) := by
+        Module.finrank ℝ (planeVector A₀ A₁ A₂ 1 x) = gafStageDim 1 ∧
+          planeVector A₀ A₁ A₂ 1 x ≤ gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1) := by
   exact A₁.dimension
 
 private theorem test1Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -283,7 +283,7 @@ private theorem test1Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         ∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1,
           hausdorffEDist (gafCloudEnlarged P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1 ∩
               ball x (S 1 * ρ (sel' x) / Γ 1))
-            ((AffineSubspace.mk' x (planeVec_GAFC A₀ A₁ A₂ 1 x) :
+            ((AffineSubspace.mk' x (planeVector A₀ A₁ A₂ 1 x) :
                 Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²))) ∩
               ball x (S 1 * ρ (sel' x) / Γ 1)) ≤ ENNReal.ofReal (Γ 1 * (S 1 * ρ (sel' x)))) := by
   exact A₁.cloudy
@@ -304,19 +304,19 @@ private theorem test1Normal_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
             ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                 (cgpEdgeProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero)) q w -
-              (planeVec_GAFC A₀ A₁ A₂ 1 x).starProjection
+              (planeVector A₀ A₁ A₂ 1 x).starProjection
                 ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                   (cgpEdgeProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero)) q w)‖ < eg 1) ∧
           (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
-            ‖(planeVec_GAFC A₀ A₁ A₂ 1 x).starProjection
+            ‖(planeVector A₀ A₁ A₂ 1 x).starProjection
                 ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                   (cgpEdgeProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero)) q w)‖ ≤ 3 * egpGraphConst) ∧
           (∃ w₀ : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w₀ w₀ = 1 ∧
-            1 / 2 ≤ ‖(planeVec_GAFC A₀ A₁ A₂ 1 x).starProjection ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+            1 / 2 ≤ ‖(planeVector A₀ A₁ A₂ 1 x).starProjection ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
                   (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                     (cgpEdgeProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero)) q w₀)‖) ∧
-          (∀ k ∈ planeVec_GAFC A₀ A₁ A₂ 1 x, ∃ w : TangentSpace 𝓘(ℝ, E3) q,
-              (planeVec_GAFC A₀ A₁ A₂ 1 x).starProjection
+          (∀ k ∈ planeVector A₀ A₁ A₂ 1 x, ∃ w : TangentSpace 𝓘(ℝ, E3) q,
+              (planeVector A₀ A₁ A₂ 1 x).starProjection
                 ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                   (cgpEdgeProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero)) q w) = k)) := by
   intro x hx
@@ -341,14 +341,14 @@ private theorem test1PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           x →
         ∀ a : RetainedMarkerIndex P.toLocalChartAtlas.toLocalChartFamily,
           ρ (cgpMarkerCentre P.toLocalChartAtlas.toLocalChartFamily a) < ρ q / 5 →
-          planeVec_GAFC A₀ A₁ A₂ 1 x ≤ LinearMap.ker ((blockMarkerCLM
+          planeVector A₀ A₁ A₂ 1 x ≤ LinearMap.ker ((blockMarkerCLM
             (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)
             (cgpMarkerTag P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero a) :
               BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →L[ℝ] ℝ) :
             BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
   exact A₁.small_pp
 
-theorem test1OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem plane_test_one {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -359,8 +359,8 @@ theorem test1OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (A₁ : EdgeStagePlanes P (Γ 1) (S 1) (eg 1))
     (A₂ : SlimStagePlanes P (Γ 2) (S 2) (eg 2)) :
     (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1,
-        Module.finrank ℝ (planeVec_GAFC A₀ A₁ A₂ 1 x) = gafStageDim 1 ∧
-          planeVec_GAFC A₀ A₁ A₂ 1 x ≤ gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1) ∧
+        Module.finrank ℝ (planeVector A₀ A₁ A₂ 1 x) = gafStageDim 1 ∧
+          planeVector A₀ A₁ A₂ 1 x ≤ gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1) ∧
       (∀ sel' : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) → X,
         (∀ x ∈ gafCloudEnlarged P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1,
           cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
@@ -368,7 +368,7 @@ theorem test1OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         ∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1,
           hausdorffEDist (gafCloudEnlarged P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1 ∩
               ball x (S 1 * ρ (sel' x) / Γ 1))
-            ((AffineSubspace.mk' x (planeVec_GAFC A₀ A₁ A₂ 1 x) :
+            ((AffineSubspace.mk' x (planeVector A₀ A₁ A₂ 1 x) :
                 Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²))) ∩
               ball x (S 1 * ρ (sel' x) / Γ 1)) ≤ ENNReal.ofReal (Γ 1 * (S 1 * ρ (sel' x)))) ∧
       (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1, ∃ i ∈ P.edge.centres,
@@ -377,19 +377,19 @@ theorem test1OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
             ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                 (cgpEdgeProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero)) q w -
-              (planeVec_GAFC A₀ A₁ A₂ 1 x).starProjection
+              (planeVector A₀ A₁ A₂ 1 x).starProjection
                 ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                   (cgpEdgeProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero)) q w)‖ < eg 1) ∧
           (∀ w : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 →
-            ‖(planeVec_GAFC A₀ A₁ A₂ 1 x).starProjection
+            ‖(planeVector A₀ A₁ A₂ 1 x).starProjection
                 ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                   (cgpEdgeProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero)) q w)‖ ≤ 3 * egpGraphConst) ∧
           (∃ w₀ : TangentSpace 𝓘(ℝ, E3) q, (ρ i)⁻¹ ^ 2 * g.inner q w₀ w₀ = 1 ∧
-            1 / 2 ≤ ‖(planeVec_GAFC A₀ A₁ A₂ 1 x).starProjection ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+            1 / 2 ≤ ‖(planeVector A₀ A₁ A₂ 1 x).starProjection ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
                   (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                     (cgpEdgeProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero)) q w₀)‖) ∧
-          (∀ k ∈ planeVec_GAFC A₀ A₁ A₂ 1 x, ∃ w : TangentSpace 𝓘(ℝ, E3) q,
-              (planeVec_GAFC A₀ A₁ A₂ 1 x).starProjection
+          (∀ k ∈ planeVector A₀ A₁ A₂ 1 x, ∃ w : TangentSpace 𝓘(ℝ, E3) q,
+              (planeVector A₀ A₁ A₂ 1 x).starProjection
                 ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
                   (cgpEdgeProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero)) q w) = k)) ∧
       (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 1, ∀ q,
@@ -397,7 +397,7 @@ theorem test1OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           x →
         ∀ a : RetainedMarkerIndex P.toLocalChartAtlas.toLocalChartFamily,
           ρ (cgpMarkerCentre P.toLocalChartAtlas.toLocalChartFamily a) < ρ q / 5 →
-          planeVec_GAFC A₀ A₁ A₂ 1 x ≤ LinearMap.ker ((blockMarkerCLM
+          planeVector A₀ A₁ A₂ 1 x ≤ LinearMap.ker ((blockMarkerCLM
             (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)
             (cgpMarkerTag P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero a) :
               BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →L[ℝ] ℝ) :
@@ -416,8 +416,8 @@ private theorem test2Dim_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (A₁ : EdgeStagePlanes P (Γ 1) (S 1) (eg 1))
     (A₂ : SlimStagePlanes P (Γ 2) (S 2) (eg 2))  :
   (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 2,
-        Module.finrank ℝ (planeVec_GAFC A₀ A₁ A₂ 2 x) = gafStageDim 2 ∧
-          planeVec_GAFC A₀ A₁ A₂ 2 x ≤ gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 2) := by
+        Module.finrank ℝ (planeVector A₀ A₁ A₂ 2 x) = gafStageDim 2 ∧
+          planeVector A₀ A₁ A₂ 2 x ≤ gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 2) := by
   exact A₂.dimension
 
 private theorem test2Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -437,7 +437,7 @@ private theorem test2Cloudy_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         ∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 2,
           hausdorffEDist (gafCloudEnlarged P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 2 ∩
               ball x (S 2 * ρ (sel' x) / Γ 2))
-            ((AffineSubspace.mk' x (planeVec_GAFC A₀ A₁ A₂ 2 x) :
+            ((AffineSubspace.mk' x (planeVector A₀ A₁ A₂ 2 x) :
                 Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²))) ∩
               ball x (S 2 * ρ (sel' x) / Γ 2)) ≤ ENNReal.ofReal (Γ 2 * (S 2 * ρ (sel' x)))) := by
   exact A₂.cloudy
@@ -456,7 +456,7 @@ private theorem test2Normal_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         ∃ i : P.toLocalChartAtlas.toLocalChartFamily.slim.finite_centres.toFinset,
         ∀ q, cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero (cgpSlimProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero) q =
           x →
-        let Pq := (planeVec_GAFC A₀ A₁ A₂ 2 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+        let Pq := (planeVector A₀ A₁ A₂ 2 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
           (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero (cgpSlimProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero)) q)
         Function.Surjective Pq ∧
         (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
@@ -486,14 +486,14 @@ private theorem test2PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           x →
         ∀ a : RetainedMarkerIndex P.toLocalChartAtlas.toLocalChartFamily,
           ρ (cgpMarkerCentre P.toLocalChartAtlas.toLocalChartFamily a) < ρ q / 5 →
-          planeVec_GAFC A₀ A₁ A₂ 2 x ≤ LinearMap.ker ((blockMarkerCLM
+          planeVector A₀ A₁ A₂ 2 x ≤ LinearMap.ker ((blockMarkerCLM
             (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)
             (cgpMarkerTag P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero a) :
               BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →L[ℝ] ℝ) :
             BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
   exact A₂.small_pp
 
-theorem test2OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem plane_test_two {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -504,8 +504,8 @@ theorem test2OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (A₁ : EdgeStagePlanes P (Γ 1) (S 1) (eg 1))
     (A₂ : SlimStagePlanes P (Γ 2) (S 2) (eg 2)) :
     (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 2,
-        Module.finrank ℝ (planeVec_GAFC A₀ A₁ A₂ 2 x) = gafStageDim 2 ∧
-          planeVec_GAFC A₀ A₁ A₂ 2 x ≤ gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 2) ∧
+        Module.finrank ℝ (planeVector A₀ A₁ A₂ 2 x) = gafStageDim 2 ∧
+          planeVector A₀ A₁ A₂ 2 x ≤ gafStageQ P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 2) ∧
       (∀ sel' : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) → X,
         (∀ x ∈ gafCloudEnlarged P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 2,
           cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
@@ -513,14 +513,14 @@ theorem test2OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         ∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 2,
           hausdorffEDist (gafCloudEnlarged P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 2 ∩
               ball x (S 2 * ρ (sel' x) / Γ 2))
-            ((AffineSubspace.mk' x (planeVec_GAFC A₀ A₁ A₂ 2 x) :
+            ((AffineSubspace.mk' x (planeVector A₀ A₁ A₂ 2 x) :
                 Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²))) ∩
               ball x (S 2 * ρ (sel' x) / Γ 2)) ≤ ENNReal.ofReal (Γ 2 * (S 2 * ρ (sel' x)))) ∧
       (∀ x ∈ gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero 2,
         ∃ i : P.toLocalChartAtlas.toLocalChartFamily.slim.finite_centres.toFinset,
         ∀ q, cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero (cgpSlimProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero) q =
           x →
-        let Pq := (planeVec_GAFC A₀ A₁ A₂ 2 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+        let Pq := (planeVector A₀ A₁ A₂ 2 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
           (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero (cgpSlimProjectionTags P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero)) q)
         Function.Surjective Pq ∧
         (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero
@@ -534,7 +534,7 @@ theorem test2OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           x →
         ∀ a : RetainedMarkerIndex P.toLocalChartAtlas.toLocalChartFamily,
           ρ (cgpMarkerCentre P.toLocalChartAtlas.toLocalChartFamily a) < ρ q / 5 →
-          planeVec_GAFC A₀ A₁ A₂ 2 x ≤ LinearMap.ker ((blockMarkerCLM
+          planeVector A₀ A₁ A₂ 2 x ≤ LinearMap.ker ((blockMarkerCLM
             (V := fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)
             (cgpMarkerTag P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero a) :
               BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →L[ℝ] ℝ) :
@@ -542,7 +542,7 @@ theorem test2OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   ⟨test2Dim_GAFC Γ S eg A₀ A₁ A₂, test2Cloudy_GAFC Γ S eg A₀ A₁ A₂,
     test2Normal_GAFC Γ S eg A₀ A₁ A₂, test2PP_GAFC Γ S eg A₀ A₁ A₂⟩
 
-def outputsOfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+def plane_outputs {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -561,14 +561,14 @@ def outputsOfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (st : Fin 3) → CloudManifold (gafStageDim st) Kj (Ξ st) (cw st)
       (gafCloud P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero st)
       (gafCloudEnlarged P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero st)
-      (fun x => S st * ρ (selVec_GAFC x₀ A₀ A₁ A₂ st x)) (planeVec_GAFC A₀ A₁ A₂ st) :=
+      (fun x => S st * ρ (selectedVector x₀ A₀ A₁ A₂ st x)) (planeVector A₀ A₁ A₂ st) :=
   fun st => match st with
     | ⟨0, _⟩ => O₀
     | ⟨1, _⟩ => O₁
     | ⟨2, _⟩ => O₂
     | ⟨k + 3, hk⟩ => absurd hk (Nat.not_lt.mpr (Nat.le_add_left 3 k))
 
-def chainOfOutputs_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+def output_chain {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -599,10 +599,10 @@ def chainOfOutputs_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (O₂ : CloudManifold (gafStageDim 2) Kj (Ξ 2) (cw 2) (gafCloud P.toLocalChartFamily P.zero 2)
       (gafCloudEnlarged P.toLocalChartFamily P.zero 2) (fun x => S 2 * ρ (A₂.rsel x₀ x)) A₂.plane)
     : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw :=
-  StageChain.ofOutputs hstd hnum (selVec_GAFC x₀ A₀ A₁ A₂) (selVec_mem_GAFC x₀ A₀ A₁ A₂)
-    (planeVec_GAFC A₀ A₁ A₂) (test0OfPlanes_GAFC Γ S eg A₀ A₁ A₂)
-    (test1OfPlanes_GAFC Γ S eg A₀ A₁ A₂) (test2OfPlanes_GAFC Γ S eg A₀ A₁ A₂)
-    (outputsOfPlanes_GAFC x₀ A₀ A₁ A₂ O₀ O₁ O₂)
+  StageChain.ofOutputs hstd hnum (selectedVector x₀ A₀ A₁ A₂) (selectedVector_mem x₀ A₀ A₁ A₂)
+    (planeVector A₀ A₁ A₂) (plane_test_zero Γ S eg A₀ A₁ A₂)
+    (plane_test_one Γ S eg A₀ A₁ A₂) (plane_test_two Γ S eg A₀ A₁ A₂)
+    (plane_outputs x₀ A₀ A₁ A₂ O₀ O₁ O₂)
 
 def StageChainWithPlanes.ofOutputs {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -644,7 +644,7 @@ def StageChainWithPlanes.ofOutputs {X : Type} [MetricSpace X] [ChartedSpace E3 X
     (hrank : ∀ j (ν : ℝ), ν ≤ eg j → ν + eg j ≤ 1 / (48 * gafGraphOmega))
     (hsig : ∀ j, S j < Ξ j / 10000) (hcw : ∀ j, 0 ≤ cw j)
     : StageChainWithPlanes P Kj Ξ Γ S eg c cw :=
-  { toChain := chainOfOutputs_GAFC P hstd hnum x₀ A₀ A₁ A₂ O₀ O₁ O₂
+  { toChain := output_chain P hstd hnum x₀ A₀ A₁ A₂ O₀ O₁ O₂
     x₀ := x₀
     planes₀ := A₀
     planes₁ := A₁

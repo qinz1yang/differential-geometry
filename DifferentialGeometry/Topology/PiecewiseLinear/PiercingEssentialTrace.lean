@@ -111,7 +111,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_piercing_circle_essential_in_first_annulus
+theorem exists_piercing_circle_essential_in_first_annulus
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -121,10 +121,10 @@ theorem exists_section34_piercing_circle_essential_in_first_annulus
       (Subtype.val ⁻¹' (G (ends e).1 '' Ab₀ e))
       (Subtype.val ⁻¹' (G (ends e).1 '' Ab₁ e)) ∧
       ¬ ∃ D : Set M₂, IsPLCellOn 2 D (Pg e i) ∧ D ⊆ G (ends e).1 '' Aa e := by
-  obtain ⟨i, hi, hsep⟩ := exists_section34_piercing_circle_separating_first_ends hprep hpack e
-  have hann := (section34_piercing_annuli hprep hpack e).1
+  obtain ⟨i, hi, hsep⟩ := exists_piercing_circle_separating_first_ends hprep hpack e
+  have hann := (piercing_annuli hprep hpack e).1
   have hends {D : Set M₂} (hD : IsPLCellOn 2 D (Pg e i)) (hDT : D ⊆ Tp e) :=
-    section34_piercing_ends_not_in_inner_cell hprep hpack e hD hDT
+    piercing_ends_not_in_inner_cell hprep hpack e hD hDT
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAa, -⟩ := hprep
   obtain ⟨-, -, -, hEq, -, -, -, -, -, -, hG, -⟩ := hpack
   have hAS : G (ends e).1 '' Aa e ⊆ G (ends e).1 '' CpBd (ends e).1 :=

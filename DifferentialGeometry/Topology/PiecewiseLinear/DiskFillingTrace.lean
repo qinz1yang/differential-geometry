@@ -105,7 +105,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_filling_with_exact_first_trace
+theorem exists_filling_with_exact_first_trace
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -119,11 +119,11 @@ theorem exists_section34_filling_with_exact_first_trace
       closure (frontier B \ G (ends e).1 '' CpBd (ends e).1) = D ∧
       (B ⊆ G (ends e).1 '' Cp (ends e).1 ∨ B ∩ G (ends e).1 '' Cp (ends e).1 = F) := by
   obtain ⟨F, hF, hFA, hFD, hFT, -⟩ :=
-    exists_section34_matching_disk_pair hprep hpack e hi hD hDT htrace
-  obtain ⟨B, hB, hBT⟩ := exists_section34_filling_of_disk_pair hprep hpack e hD hF
+    exists_matching_disk_pair hprep hpack e hi hD hDT htrace
+  obtain ⟨B, hB, hBT⟩ := exists_filling_of_disk_pair hprep hpack e hD hF
     (hDT.trans inter_subset_right) (subset_union_left.trans hFT) (inter_comm D F ▸ hFD)
-  obtain ⟨k, hk, -, hgen, -⟩ := exists_section34_piercing_circle_carrying_generators hprep hpack e
-  have htor := (section34_tubes_are_topological_solid_tori hprep hpack e).2
+  obtain ⟨k, hk, -, hgen, -⟩ := exists_piercing_circle_carrying_generators hprep hpack e
+  have htor := (tubes_are_topological_solid_tori hprep hpack e).2
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAa, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hG, -, -, -, -, -, -, hPg, -⟩ := hpack
   have hFA' : F ⊆ G (ends e).1 '' CpBd (ends e).1 :=

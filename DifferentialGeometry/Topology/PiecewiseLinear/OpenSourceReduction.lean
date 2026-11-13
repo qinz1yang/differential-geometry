@@ -222,12 +222,12 @@ def PLApproximationOfOpenSetEmbedding (n : ℕ) : Prop :=
     ∀ φ : M₁ → ℝ, ContinuousOn φ U → (∀ x ∈ U, 0 < φ x) →
     ∃ f : M₁ → M₂, IsPLHomeomorphInto n f U ∧ ∀ x ∈ U, dist (f x) (h x) < φ x
 
-theorem moise352Open_of_moise352 {m : ℕ} (h352 : PLApproximationOfPolyhedralManifold.{u} (m + 1)) :
+theorem pl_approximation_of_open_set_embedding_of_polyhedral_manifold {m : ℕ} (h352 : PLApproximationOfPolyhedralManifold.{u} (m + 1)) :
     PLApproximationOfOpenSetEmbedding.{u} (m + 1) := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ U hU h hh φ hφ hpos
   exact h352.exists_approx_of_isOpen hU hh φ hφ hpos
 
-theorem moise352_of_inwardPush_of_open {n : ℕ} (hpush : PLInwardPush.{u} n)
+theorem pl_approximation_of_inward_push_and_open_embedding {n : ℕ} (hpush : PLInwardPush.{u} n)
     (hopen : PLApproximationOfOpenSetEmbedding.{u} n) : PLApproximationOfPolyhedralManifold.{u} n := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ K hK h hh φ hφ hpos
   obtain ⟨p, q, W, hW, hWint, hpmaps, hppl, hpinj, hqpl, hqmaps, hqp, hclose⟩ :=

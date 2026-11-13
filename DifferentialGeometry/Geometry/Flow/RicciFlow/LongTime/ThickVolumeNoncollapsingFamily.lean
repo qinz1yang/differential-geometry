@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovHyperbolicModel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NewLimCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeFam
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

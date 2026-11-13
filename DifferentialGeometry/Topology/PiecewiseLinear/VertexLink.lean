@@ -20,7 +20,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem coarse_edge_subset_of_incident_section34_edge (e : EdgeIndex 𝒦 𝒦')
+theorem coarse_edge_subset_of_incident_edge (e : EdgeIndex 𝒦 𝒦')
     {E F : Finset Ea} (hE : E ∈ 𝒦.complex.faces) (hF : F ∈ 𝒦.complex.faces) (hEcard : E.card = 2)
     (heE : Incident e.1 E) (heF : Incident e.1 F) : E ⊆ F := by
   classical
@@ -37,12 +37,12 @@ theorem coarse_edge_subset_of_incident_section34_edge (e : EdgeIndex 𝒦 𝒦')
   exact Finset.inter_eq_left.mp hleft
 
 omit [FiniteDimensional ℝ Ea] in
-theorem coarse_edges_eq_of_section34_edge (e : EdgeIndex 𝒦 𝒦')
+theorem coarse_edges_eq_of_edge (e : EdgeIndex 𝒦 𝒦')
     {E F : Finset Ea} (hE : E ∈ 𝒦.complex.faces) (hF : F ∈ 𝒦.complex.faces)
     (hEcard : E.card = 2) (hFcard : F.card = 2)
     (heE : Incident e.1 E) (heF : Incident e.1 F) : E = F :=
   Finset.eq_of_subset_of_card_le
-    (coarse_edge_subset_of_incident_section34_edge e hE hF hEcard heE heF)
+    (coarse_edge_subset_of_incident_edge e hE hF hEcard heE heF)
     (by rw [hEcard, hFcard])
 
 omit [FiniteDimensional ℝ Ea] in
@@ -54,7 +54,7 @@ theorem exists_coarse_edge_at_section34_subdivision_vertex
     ∃ E ∈ 𝒦.complex.faces, E.card = 2 ∧ v ∈ openSimplex E ∧
       ∀ d : EdgeIndex 𝒦 𝒦', w.1 ⊆ d.1 → Incident d.1 E := by
   classical
-  obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_section34_edge hsub hmap e
+  obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_edge hsub hmap e
   have hvw : v ∈ w.1 := hwv.symm ▸ Finset.mem_singleton_self v
   obtain ⟨σ, hσ, hvσ⟩ := exists_face_mem_openSimplex 𝒦.complex
     (𝒦.complex.convexHull_subset_space hE (heE (hwe hvw)))
@@ -71,12 +71,12 @@ theorem exists_coarse_edge_at_section34_subdivision_vertex
       exact hv (by simpa only [ha, hva] using hσ)
     omega
   refine ⟨σ, hσ, hσcard, hvσ, fun d hwd => ?_⟩
-  obtain ⟨D, hD, hDcard, hdD⟩ := exists_coarse_edge_of_section34_edge hsub hmap d
+  obtain ⟨D, hD, hDcard, hdD⟩ := exists_coarse_edge_of_edge hsub hmap d
   have hσD := face_subset_of_mem_openSimplex_of_mem_convexHull 𝒦.complex hσ hD hvσ (hdD (hwd hvw))
   have heq : σ = D := Finset.eq_of_subset_of_card_le hσD (by rw [hσcard, hDcard])
   rwa [← heq] at hdD
 omit [FiniteDimensional ℝ Ea] in
-theorem exists_section34_edge_parametrization_of_vertex_link [DecidableEq Ea]
+theorem exists_edge_parametrization_of_vertex_link [DecidableEq Ea]
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (w : VertexIndex 𝒦 𝒦') {v : Ea} (hwv : w.1 = {v})
     (hv : ({v} : Finset Ea) ∈ 𝒦.complex.faces) :
@@ -93,11 +93,11 @@ theorem exists_section34_edge_parametrization_of_vertex_link [DecidableEq Ea]
       (SimplicialComplex.mem_geometricLink_singleton 𝒦.complex v {(x : Ea)}).mp x.2
     exact ⟨fun h => hvx (by simp [h]), by simpa using hpair⟩
   choose f hfw hfE hfuniq using fun x : L.vertices =>
-    exists_unique_section34_edge_at_coarse_edge hsub hmap w hwv
+    exists_unique_edge_at_coarse_edge hsub hmap w hwv
       (hneighbor x).2 (Finset.card_pair (hneighbor x).1.symm) (by simp)
   refine ⟨f, hfw, hfE, ?_, ?_⟩
   · intro x y hxy
-    have heq := coarse_edges_eq_of_section34_edge (f x) (hneighbor x).2 (hneighbor y).2
+    have heq := coarse_edges_eq_of_edge (f x) (hneighbor x).2 (hneighbor y).2
       (Finset.card_pair (hneighbor x).1.symm) (Finset.card_pair (hneighbor y).1.symm)
       (hfE x) (by rw [hxy]; exact hfE y)
     have hset : ({v, (x : Ea)} : Set Ea) = {v, (y : Ea)} := by
@@ -106,7 +106,7 @@ theorem exists_section34_edge_parametrization_of_vertex_link [DecidableEq Ea]
     · exact Subtype.ext hxy
     · exact ((hneighbor y).1 hvy.symm).elim
   · intro e hwe
-    obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_section34_edge hsub hmap e
+    obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_edge hsub hmap e
     have hvE : v ∈ E := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := 𝒦.complex) hv hE).mp
       (heE (hwe (hwv.symm ▸ Finset.mem_singleton_self v)))
     have hcard : (E.erase v).card = 1 := by rw [Finset.card_erase_of_mem hvE, hEcard]

@@ -89,7 +89,7 @@ def CellDiagram : Prop :=
       (∀ l, h '' sourceCell l ∪ targetCell l ⊆ carrier l) ∧
       ∀ l, ∀ x ∈ sourceCell l, ∀ y ∈ carrier l, ∀ z ∈ carrier l, dist y z < η x
 
-theorem moise352Open_of_section34CellDiagram (hdiagram : CellDiagram.{u}) :
+theorem pl_approximation_of_open_set_embedding_of_cell_diagram (hdiagram : CellDiagram.{u}) :
     PLApproximationOfOpenSetEmbedding.{u} 3 := by
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ U hU h hh η hηc hηpos
   rcases isEmpty_or_nonempty M₁ with hM | hM

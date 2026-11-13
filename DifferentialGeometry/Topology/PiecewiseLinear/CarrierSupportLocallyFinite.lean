@@ -19,7 +19,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M₁ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] {U : Set M₁}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem locallyFinite_section34CarrierSupport (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) :
+theorem locallyFinite_carrierSupport (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) :
     (∀ t : Finset Ea, CarrierSupport 𝒦 t ⊆ U) ∧
       ∀ x ∈ U, ∃ V ∈ 𝓝 x, {t : Finset Ea | t ∈ 𝒦.complex.faces ∧
         (CarrierSupport 𝒦 t ∩ V).Nonempty}.Finite := by

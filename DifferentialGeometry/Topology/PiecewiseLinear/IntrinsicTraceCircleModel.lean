@@ -26,26 +26,26 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
   {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
-theorem exists_section34Trace_circle_intrinsic_model
+theorem exists_trace_circle_intrinsic_model
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (s : SimplexIndex 𝒦 3) {J : Set M₂}
     (hJ : IsPolyhedralSphere (n := 3) 1 J)
-    (hJT : J ⊆ fblBd s ∩ frontier (⋃ v, section34VertexBallImage src f₁ v)) :
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ v, vertexBallImage src f₁ v)) :
     ∃ (P C : Set E3) (u : E3 → M₂), IsCombinatorialSolidTorus P ∧
       IsPLHomeomorphInto 3 u P ∧
-      u '' P = section34FaceTorus (section34VertexBallImage src f₁) s ∧
-      u '' frontier P = frontier (section34FaceTorus (section34VertexBallImage src f₁) s) ∧
+      u '' P = faceTorus (vertexBallImage src f₁) s ∧
+      u '' frontier P = frontier (faceTorus (vertexBallImage src f₁) s) ∧
       IsPLSphere 1 C ∧ C ⊆ frontier P ∧ u '' C = J := by
   obtain ⟨P, u, hP, hu, hUP, hfront⟩ :=
-    exists_section34FaceTorus_intrinsic_model hcut hgraph s
+    exists_faceTorus_intrinsic_model hcut hgraph s
   have hJT' : J ⊆ u '' P := by
     rw [hUP]
-    exact hJT.trans (section34Trace_subset_faceTorus hcut hgraph.2.2.1 hinv s)
-  have hJΘ : J ⊆ frontier (section34FaceTorus (section34VertexBallImage src f₁) s) :=
-    fun x hx => ((section34Trace_eq_inter_frontier_faceTorus hcut hgraph.2.2.1 hinv s).subset
+    exact hJT.trans (trace_subset_faceTorus hcut hgraph.2.2.1 hinv s)
+  have hJΘ : J ⊆ frontier (faceTorus (vertexBallImage src f₁) s) :=
+    fun x hx => ((trace_eq_inter_frontier_faceTorus hcut hgraph.2.2.1 hinv s).subset
       (hJT hx)).2
   let g := Function.invFunOn u P
   let C := g '' J

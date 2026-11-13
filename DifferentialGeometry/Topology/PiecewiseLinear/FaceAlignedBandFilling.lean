@@ -102,7 +102,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_face_aligned_band_filling_of_solid
+theorem face_aligned_band_filling_of_solid
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -119,7 +119,7 @@ theorem section34_face_aligned_band_filling_of_solid
       (G (ends e).1 '' Cc (ends e).1) (G (ends e).1 '' Cp (ends e).1)
       (G (ends e).1 '' CpBd (ends e).1) (G (ends e).2 '' CpBd (ends e).2) (Tp e) D F
       (Pg e i) (Pg e j) := by
-  have haligned := section34_aligned_band_filling_of_solid hprep hpack e hi hj hij
+  have haligned := aligned_band_filling_of_solid hprep hpack e hi hj hij
     hiess hjess hF hfill
   exact haligned.toFaceAlignedBandFilling hF hD hDF
 

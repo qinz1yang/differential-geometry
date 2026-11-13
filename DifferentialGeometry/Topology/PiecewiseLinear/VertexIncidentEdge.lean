@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
 
 open Classical in
-theorem exists_section34Vertex_triangle
+theorem exists_vertex_triangle
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (w : VertexIndex 𝒦 𝒦') :
     ∃ s : SimplexIndex 𝒦 3, Incident w.1 s.1 := by
@@ -61,16 +61,16 @@ theorem exists_section34Vertex_triangle
     (heq.trans (convexHull_mono (Finset.coe_subset.mpr hqs)))
 
 open Classical in
-theorem exists_section34Vertex_incident_edge
+theorem exists_vertex_incident_edge
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hends : ∀ e, (e.1 : Set Ea) =
       ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
     (w : VertexIndex 𝒦 𝒦') :
     ∃ e : EdgeIndex 𝒦 𝒦',
       w = (ends e).1 ∨ w = (ends e).2 := by
-  obtain ⟨s, hs⟩ := exists_section34Vertex_triangle hframe w
+  obtain ⟨s, hs⟩ := exists_vertex_triangle hframe w
   obtain ⟨e, -, -, -, -, hwe, -, -⟩ :=
-    exists_section34EdgeIndex_pair_of_incident hframe.2.1 hframe.2.2.1 s w hs
-  exact ⟨e, eq_or_eq_of_section34VertexIndex_subset e (hends e) hwe⟩
+    exists_edgeIndex_pair_of_incident hframe.2.1 hframe.2.2.1 s w hs
+  exact ⟨e, eq_or_eq_of_vertexIndex_subset e (hends e) hwe⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -49,7 +49,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_interior_innermost_disk
+theorem exists_interior_innermost_disk
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -72,8 +72,8 @@ theorem exists_section34_interior_innermost_disk
       D ⊆ G (ends e).2 '' Bb e ∩ interior (Tp e) ∧
       D ∩ G (ends e).1 '' CpBd (ends e).1 = Pg e i ∧ IsConnected (D \ Pg e i) := by
   obtain ⟨i, D, hi, hD, hDB, htrace, hconn, -, -⟩ :=
-    exists_section34_innermost_disk_component hprep hpack e hexists
-  have hann := (section34_piercing_annuli hprep hpack e).2
+    exists_innermost_disk_component hprep hpack e hexists
+  have hann := (piercing_annuli hprep hpack e).2
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := id hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGp, -, -, -, -, -, -, hPg, -⟩ := id hpack
   have hcell := (hCp (ends e).2).image (hGp (ends e).2)
@@ -104,7 +104,7 @@ theorem exists_section34_interior_innermost_disk
     exact sdiff_subset
   obtain ⟨x, hx⟩ := hD.nonempty
   exact ⟨i, D, hi, hD,
-    section34_region_subset_inner_tube_interior_of_rim_avoidance hprep hpack e hanchors
+    region_subset_inner_tube_interior_of_rim_avoidance hprep hpack e hanchors
       hD.isCompact.isClosed hDconn hDS ⟨x, hx, hDB hx⟩ hcomponent hdis, htrace, hconn⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

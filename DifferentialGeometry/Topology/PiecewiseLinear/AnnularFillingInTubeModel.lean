@@ -84,7 +84,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_annular_filling_boundary_carries_generators
+theorem annular_filling_boundary_carries_generators
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -105,13 +105,13 @@ theorem section34_annular_filling_boundary_carries_generators
     exact hF.first_subset.trans subset_union_right
   have hpath := hT.isPathConnected.image'
     (hu.continuousOn.mono (hclosed.frontier_subset.trans hRP))
-  have hgen := section34_piercing_generators_of_essential_second hprep hpack e hi hess
+  have hgen := piercing_generators_of_essential_second hprep hpack e hi hess
   have hFS := hFT.trans
-    ((section34_inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
+    ((inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
   exact ⟨hgen.2.1.mono_of_isPathConnected hF.ends_nonempty.1 hJF hFT hpath,
     hgen.1.mono_of_isPathConnected hF.ends_nonempty.1 hJF hFS hpath⟩
 
-theorem exists_section34_empty_annular_filling_in_tube_model
+theorem exists_empty_annular_filling_in_tube_model
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -154,11 +154,11 @@ theorem exists_section34_empty_annular_filling_in_tube_model
         u '' R.space ∩ G (ends e).1 '' Cp (ends e).1 = F) := by
   obtain ⟨P₀, u₀, R₀, hDF, -, hu₀, -, hR₀fin, hR₀, hfront₀, -, -, -, hR₀P,
     hR₀T, hcontact, -, -, hfirst, hsecond, hside⟩ :=
-    exists_section34_empty_annular_region hprep hpack e hi hj hij hiess hjess
+    exists_empty_annular_region hprep hpack e hi hj hij hiess hjess
       huD hφ hφP hDT hzero hone hempty hF hFA hFempty
   let _ : Finite R₀.faces := hR₀fin.to_subtype
   obtain ⟨P, u, S, f, hP, hu, hcell, hSfin, hSP, hSimage, hS, hf, hends⟩ :=
-    exists_section34_outer_tube_cylindrical_model hprep hpack e
+    exists_outer_tube_cylindrical_model hprep hpack e
   let _ : Finite S.faces := hSfin.to_subtype
   have huS : IsPLHomeomorphInto 3 u S.space :=
     (hu.isPLOn.mono_of_isPolyhedron (isPolyhedron_space S) hSP).isPLHomeomorphInto_model
@@ -168,16 +168,16 @@ theorem exists_section34_empty_annular_filling_in_tube_model
       (isPolyhedron_space R₀).isCompact (hu₀.injOn.mono hR₀P)
   have hR₀S : u₀ '' R₀.space ⊆ interior (u '' S.space) := by
     rw [hSimage]
-    exact hR₀T.trans (section34_inner_tube_subset_interior_outer hprep hpack e)
+    exact hR₀T.trans (inner_tube_subset_interior_outer hprep hpack e)
   obtain ⟨R, hRfin, hR, hRS, hRimage, hfrontimage⟩ :=
     huS.exists_recharted_manifold_interior S R₀ huR₀ hR₀ hR₀S
   let _ : Finite R.faces := hRfin.to_subtype
   have hRP : R.space ⊆ P := hRS.trans (interior_subset.trans hSP)
   have hfront := hfrontimage.trans hfront₀
   have hRT : u '' R.space ⊆ Tp e := hRimage ▸ hR₀T
-  have htor := section34_annular_filling_frontier_isPLTorus hprep hpack e hi hj hij
+  have htor := annular_filling_frontier_isPLTorus hprep hpack e hi hj hij
     hiess hjess huD hφ hφP hzero hone hF hFA hDF hu R hRP hfront
-  have hgen := (section34_annular_filling_boundary_carries_generators hprep hpack e hi
+  have hgen := (annular_filling_boundary_carries_generators hprep hpack e hi
     hiess hF hu R hRP htor hfront hRT).2
   rw [← hSimage] at hgen
   have hgenmodel := huS.carriesFundamentalGroupOnto_of_image_of_subset (isPolyhedron_space S).isCompact

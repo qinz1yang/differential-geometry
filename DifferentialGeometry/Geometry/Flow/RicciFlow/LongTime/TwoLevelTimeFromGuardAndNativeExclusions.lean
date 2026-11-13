@@ -120,7 +120,7 @@ theorem hspineTwoLevelTime (P : OrientedThreeStage.{u}) (g : P.Metric)
   · exact hn S F q hTower hdiag haccn hrad hord hcore Γ.epsilon_cone hC1 hC2 A hA0 idx t p x r
       h2r hsmall hvol hx htime hesc hnat hratio
 
-theorem a12EnhancedFull_of_regimes (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_regimes (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hglue : ∀ {pB : CutoffParameters} {Γf : ClosedBirthConstants}
       (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (q : CutoffParameters), F.tower = S.tower →
@@ -202,7 +202,7 @@ theorem a12EnhancedFull_of_regimes (P : OrientedThreeStage.{u}) (g : P.Metric)
         False)
     (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_v7two_contracts P g
+  enhanced_surgery_full_existence_of_two_level_gap_contracts P g
     (hspineTwoLevelTime P g hglue hguard hnative) hp
 
 end DifferentialGeometry.RicciFlow.LongTime

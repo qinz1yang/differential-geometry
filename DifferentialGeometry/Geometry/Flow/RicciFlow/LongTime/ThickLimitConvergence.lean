@@ -30,7 +30,7 @@ theorem thickTransport {A B : OrientedThreeStage.{u}} (h : A = B) (mA : A.Metric
   obtain rfl := eq_of_heq hm
   exact ⟨rfl, rfl⟩
 
-theorem newLimCore {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thick_limit_convergence {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)

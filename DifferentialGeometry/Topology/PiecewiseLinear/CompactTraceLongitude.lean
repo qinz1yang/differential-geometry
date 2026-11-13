@@ -24,28 +24,28 @@ namespace CompactFaceBallInvariants
 
 theorem exists_primitive_marked_meridian_coordinates_of_no_operation
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hnc : ∀ t, ¬ CompactCompression K K'
-      (section34CompactVertexBallImage srcBd f₁)
-      (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (hnb : ∀ t, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fblBd t)
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd t)
     (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
-    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) :
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w)) :
     ∃ (M Q : Set E3) (f : E3 × E3 → E3)
       (hf : IsPLHomeomorphOn f (M ×ˢ Q)
-        (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s)))
+        (frontier (compactFaceTorus (compactVertexBallImage src f₁) s)))
       (p : {e : CompactEdgeIndex K K' // Incident e.1 s.1} → Q)
       (hJΘ : J ⊆ frontier
-        (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
+        (compactFaceTorus (compactVertexBallImage src f₁) s))
       (eJ : integralSingularHomology 1 J ≃ₗ[ℤ] ℤ)
       (eQ : integralSingularHomology 1 Q ≃ₗ[ℤ] ℤ),
       IsPLSphere 1 M ∧ IsPLSphere 1 Q ∧ Function.Injective p ∧
-        (∀ e, section34CompactSplitDiskImage srcBd f₁ e.1 =
+        (∀ e, compactSplitDiskImage srcBd f₁ e.1 =
           f '' (M ×ˢ {(p e : E3)})) ∧
         let φ := (Homeomorph.Set.prod M Q).symm.trans hf.homeomorph
         let ρ := ContinuousMap.snd.comp ((φ.symm : C(_, M × Q)).comp
@@ -55,7 +55,7 @@ theorem exists_primitive_marked_meridian_coordinates_of_no_operation
             eQ (integralSingularHomologyMap 1 ρ (eJ.symm 1)) = -1) := by
   obtain ⟨M, Q, f, p, hM, hQ, hf, hp, hpinj, hmarked, hdisks⟩ :=
     split_disks_form_marked_meridian_system hcut hgraph s
-  let T := section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s
+  let T := compactFaceTorus (compactVertexBallImage src f₁) s
   have hJΘ : J ⊆ frontier T := by
     intro x hx
     exact ((hinv.inter_frontier_faceTorus_eq hcut hgraph.2.1 s).symm.subset (hJT hx)).2
@@ -69,9 +69,9 @@ theorem exists_primitive_marked_meridian_coordinates_of_no_operation
   obtain ⟨n, v, -, hv, -⟩ := exists_cycle_order_compact_face_vertex_balls hcut hgraph.2.1 s
   have hv0 := (hv (v 0)).mpr ⟨0, rfl⟩
   obtain ⟨e, _, _, he, _, _⟩ :=
-    exists_section34CompactEdgeIndex_pair_of_incident hcut.2.2.2.2.1 hcut.2.2.1 s (v 0) hv0
+    exists_compactEdgeIndex_pair_of_incident hcut.2.2.2.2.1 hcut.2.2.1 s (v 0) hv0
   let i : {e : CompactEdgeIndex K K' // Incident e.1 s.1} := ⟨e, he⟩
-  let D := section34CompactSplitDiskImage src f₁ e
+  let D := compactSplitDiskImage src f₁ e
   have hcell := hcut.isPLCellOn_splitDiskImage hgraph.2.1 e
   obtain ⟨r, hr, -⟩ := hcell.exists_isPLHomeomorphOn_stdSimplex
   have hD : IsPLBall 2 D := ⟨r, hr⟩

@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDisk
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.BranchAreaR5
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetLocalFactorR5
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.BranchArea
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetLocalFactor
 public import DifferentialGeometry.Topology.LocallyFinite.DiscreteSet
 
 @[expose] public section

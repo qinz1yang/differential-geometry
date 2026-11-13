@@ -64,7 +64,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₂ : Type u} [MetricSpace M₂]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
 
-theorem exists_section34_vertex_scales_with_isolated_overlaps
+theorem exists_vertex_scales_with_isolated_overlaps
     (h : M₁ → M₂) (Cp : VertexIndex 𝒦 𝒦' → Set M₁)
     (ends : EdgeIndex 𝒦 𝒦' →
       VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
@@ -83,10 +83,10 @@ theorem exists_section34_vertex_scales_with_isolated_overlaps
       (∀ w, 0 < ε w) ∧ (∀ w, ε w < cap w) ∧
       (∀ e, ε (ends e).1 + ε (ends e).2 < margin e) ∧
       ∀ e d, e ≠ d →
-        Disjoint (section34CellThickening h Cp ε (ends e).1 ∩
-          section34CellThickening h Cp ε (ends e).2)
-        (section34CellThickening h Cp ε (ends d).1 ∩
-          section34CellThickening h Cp ε (ends d).2) := by
+        Disjoint (cellThickening h Cp ε (ends e).1 ∩
+          cellThickening h Cp ε (ends e).2)
+        (cellThickening h Cp ε (ends d).1 ∩
+          cellThickening h Cp ε (ends d).2) := by
   obtain ⟨O, δ, -, -, -, -, hOd, hδ, hδO⟩ :=
     exists_locallyFinite_disjoint_cthickening_intersections
       (fun w => h '' Cp w) ends hA hΩ hAΩ hlf hdisj
@@ -94,14 +94,14 @@ theorem exists_section34_vertex_scales_with_isolated_overlaps
     hends cap hcap (fun e => min (margin e) (δ e))
     (fun e => lt_min (hmargin e) (hδ e))
   have hthick (w : VertexIndex 𝒦 𝒦') (r : ℝ) (hr : ε w ≤ r) :
-      section34CellThickening h Cp ε w ⊆ cthickening r (h '' Cp w) := by
+      cellThickening h Cp ε w ⊆ cthickening r (h '' Cp w) := by
     intro y hy
     obtain ⟨x, hx, hxy⟩ := mem_iUnion₂.mp hy
     exact thickening_subset_cthickening r _
       (thickening_mono hr _ (ball_subset_thickening (mem_image_of_mem h hx) _ hxy))
   have hinside (e : EdgeIndex 𝒦 𝒦') :
-      section34CellThickening h Cp ε (ends e).1 ∩
-        section34CellThickening h Cp ε (ends e).2 ⊆ O e := by
+      cellThickening h Cp ε (ends e).1 ∩
+        cellThickening h Cp ε (ends e).2 ⊆ O e := by
     have hsum : ε (ends e).1 + ε (ends e).2 < δ e :=
       (hεsum e).trans_le (min_le_right _ _)
     apply (inter_subset_inter (hthick (ends e).1 (δ e) ?_)

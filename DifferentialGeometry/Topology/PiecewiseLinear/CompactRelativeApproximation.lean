@@ -95,7 +95,7 @@ end Obligation
 
 section Reduction
 
-theorem moise352_of_stageStep {n : ℕ} (H : plApproximationTowerStep.{u} n) : PLApproximationOfPolyhedralManifold.{u} n := by
+theorem plApproximation_of_towerStep {n : ℕ} (H : plApproximationTowerStep.{u} n) : PLApproximationOfPolyhedralManifold.{u} n := by
   classical
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ K hK h hh φ hφ hpos
   obtain ⟨T, hT⟩ := hK

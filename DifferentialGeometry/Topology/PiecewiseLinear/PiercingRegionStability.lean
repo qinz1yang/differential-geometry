@@ -30,7 +30,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
   {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
 
-theorem exists_section34_region_image_stability_scales
+theorem exists_region_image_stability_scales
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hCc : ∀ w, IsPLCellOn 3 (Cc w) (CcBd w)) (hCcU : ∀ w, Cc w ⊆ U)
     (hends : ∀ e, (e.1 : Set Ea) =
@@ -62,7 +62,7 @@ theorem exists_section34_region_image_stability_scales
       ∃ r : ℝ, 0 < r ∧ r < ε w ∧
         ∀ e, w = (ends e).1 ∨ w = (ends e).2 → r < d e := by
     let I := {e : EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
-    let _ : Finite I := section34_incident_edges_finite hends w
+    let _ : Finite I := incident_edges_finite hends w
     let b : Option I → ℝ := fun i => i.elim (ε w) (fun e => d e.1)
     have hb : ∀ i, 0 < b i := by
       intro i
@@ -85,7 +85,7 @@ theorem exists_section34_region_image_stability_scales
   exact Metric.mem_thickening_iff.mpr ⟨h x, mem_image_of_mem h hx,
     (hclose _ x (hKb e hx)).trans (hδd _ e (Or.inr rfl))⟩
 
-theorem exists_section34_outer_annulus_stability_scales
+theorem exists_outer_annulus_stability_scales
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :
@@ -97,7 +97,7 @@ theorem exists_section34_outer_annulus_stability_scales
         ∀ e, G (ends e).2 '' Bb e ⊆ interior (G (ends e).1 '' Sn e) := by
   obtain ⟨hε, hCc, hsubs, -, hCp, -, -, -, hends, -, -, -, hSn, -, -, hBb, -, hBbSn, -⟩ :=
     id hprep
-  exact exists_section34_region_image_stability_scales hh hCc (fun w => (hsubs w).2.2)
+  exact exists_region_image_stability_scales hh hCc (fun w => (hsubs w).2.2)
     (fun e => (hends e).2.1) hε (fun e => (hBb e).2.isCompact)
     (fun e => (hBb e).1.trans ((hCp _).boundary_subset.trans (hsubs _).2.1))
     (fun e => hSn e _ (Or.inl rfl)) (fun e => (hBbSn e).1)

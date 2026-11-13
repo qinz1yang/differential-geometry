@@ -377,7 +377,7 @@ private theorem fundamentalGroup_map_inclusion_bijective_of_nested
     exact hiJ₂
   exact hfg.1
 
-theorem moise308Nested : spineInclusionFundamentalGroupBijective := by
+theorem spine_inclusion_fundamental_group_bijective : spineInclusionFundamentalGroupBijective := by
   intro S₁ S S₂ J hS₁ hS₂ hS hS₁S hSS₂ hshell hJ
   exact fundamentalGroup_map_inclusion_bijective_of_nested hS₁ hS₂ hS hS₁S hSS₂
     hshell hJ

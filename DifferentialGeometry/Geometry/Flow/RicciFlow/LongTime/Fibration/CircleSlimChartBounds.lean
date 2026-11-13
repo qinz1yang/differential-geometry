@@ -37,7 +37,7 @@ theorem StageChainWithAdjustmentBound.circle_slim_chart_bounds {X : Type} [Metri
     type_of% (StageChainWithAdjustmentBound.circle_and_slim_rows C hβ hd hK oM) :=
   by exact C.circle_and_slim_rows hβ hd hK oM
 
-theorem exists_closedChainEZRowsSource_tcp01 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_closedChainRowsSource_of_closedCollapseHypotheses (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
@@ -73,7 +73,7 @@ theorem eventually_exists_chain_with_circle_slim_chart_bounds (K : ℕ) (hK : 10
           ∃ S : ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
             ∃ (hβ : R.β 2 ≤ 1 / 10000000) (hd : R.later.circle.γ + R.β 2 < 1 / 10) (h5 : 5 ≤ K),
               type_of% (StageChainWithAdjustmentBound.circle_and_slim_rows S.chain hβ hd h5 M.orientation) := by
-  have key := exists_closedChainEZRowsSource_tcp01 K hK A hA Wseq gseq hf hg
+  have key := exists_closedChainRowsSource_of_closedCollapseHypotheses K hK A hA Wseq gseq hf hg
   have h5 : 5 ≤ K := by omega
   refine key.imp fun T hT => ⟨hT.1, hT.2.1, fun R => ?_⟩
   exact (hT.2.2 R).2.imp fun εr h => h.imp fun δ h => h.imp fun Λz ht =>

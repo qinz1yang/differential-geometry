@@ -22,7 +22,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M₁} {h : M₁ → M₂} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
   {H : Finset Ea → Set M₂}
 
-theorem exists_isOpen_section34BigonCarrierInterior [FiniteDimensional ℝ Ea]
+theorem exists_isOpen_bigonCarrierInterior [FiniteDimensional ℝ Ea]
     (hh : IsEmbedding (U.domRestrict h))
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {η : M₁ → ℝ}
     {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
@@ -31,7 +31,7 @@ theorem exists_isOpen_section34BigonCarrierInterior [FiniteDimensional ℝ Ea]
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
     {s : SimplexIndex 𝒦 3} {w : VertexIndex 𝒦 𝒦'}
     (hwi : Incident w.1 s.1) {D : Set M₂}
-    (hDw : D ⊆ section34VertexBallImage src f₁ w) :
+    (hDw : D ⊆ vertexBallImage src f₁ w) :
     ∃ O : Set M₂, IsOpen O ∧ D ⊆ O ∧
       ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
         O ⊆ interior (H t.1) := by
@@ -123,13 +123,13 @@ theorem Exterior.update_image_of_supported
         rfl
       rw [hxi]
   have hobs : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
-      Ψ '' section34TetraObstacle tgtV fbl t = section34TetraObstacle tgtV fbl' t := by
+      Ψ '' tetraObstacle tgtV fbl t = tetraObstacle tgtV fbl' t := by
     intro t hst
-    simp only [section34TetraObstacle, image_union, image_iUnion, hverts t hst, hface]
+    simp only [tetraObstacle, image_union, image_iUnion, hverts t hst, hface]
   have hunchanged : ∀ t : SimplexIndex 𝒦 4, ¬ Incident s.1 t.1 →
-      section34TetraObstacle tgtV fbl' t = section34TetraObstacle tgtV fbl t := by
+      tetraObstacle tgtV fbl' t = tetraObstacle tgtV fbl t := by
     intro t hst
-    unfold section34TetraObstacle
+    unfold tetraObstacle
     congr 1
     apply iUnion₂_congr
     intro s' hs'
@@ -163,8 +163,8 @@ theorem Exterior.update_image_of_supported
       have hH : Ψ '' H t.1 = H t.1 :=
         image_eq_of_homeomorph_eqOn_compl_of_subset Ψ hfix
           ((hOH t hst).trans interior_subset)
-      have hcomp : Ψ '' (H t.1 \ section34TetraObstacle tgtV fbl t) =
-          H t.1 \ section34TetraObstacle tgtV fbl' t := by
+      have hcomp : Ψ '' (H t.1 \ tetraObstacle tgtV fbl t) =
+          H t.1 \ tetraObstacle tgtV fbl' t := by
         rw [image_sdiff Ψ.injective, hH, hobs t hst]
       refine ⟨?_, Ψ x, ?_, ?_⟩
       · intro hyobs'
@@ -172,7 +172,7 @@ theorem Exterior.update_image_of_supported
         obtain ⟨a, ha, hay⟩ := hyobs'
         exact hyobs (Ψ.injective (hay.trans hyfix.symm) ▸ ha)
       · have himg := Ψ.continuous.continuousOn.image_connectedComponentIn_subset
-          (show y ∈ H t.1 \ section34TetraObstacle tgtV fbl t from ⟨hyH, hyobs⟩)
+          (show y ∈ H t.1 \ tetraObstacle tgtV fbl t from ⟨hyH, hyobs⟩)
         rw [hcomp, hyfix] at himg
         exact himg (mem_image_of_mem Ψ hxcomp)
       · rw [← hH, ← Ψ.image_frontier]

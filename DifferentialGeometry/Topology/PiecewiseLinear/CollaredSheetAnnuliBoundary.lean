@@ -31,19 +31,19 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem section34_square_shell_top_frontier {c : ℝ} (hc : 0 ≤ c) :
-    (fun p : ℝ × ℝ => section34SquareShellFlatten c (p, c)) ''
+theorem square_shell_top_frontier {c : ℝ} (hc : 0 ≤ c) :
+    (fun p : ℝ × ℝ => squareShellFlatten c (p, c)) ''
       frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) =
         frontier (Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)) := by
   let η := fun t : ℝ => (1 + 2 * c) * t + -c
   have hη : IsPLHomeomorphOn η (Icc (0 : ℝ) 1) (Icc (-c) (1 + c)) :=
     isPLHomeomorphOn_mul_add_Icc (by linarith) (by ring) (by ring)
-  have htop (x : ℝ) (hx : 0 ≤ x) : section34SquareShellScalar c x c = η x := by
-    unfold section34SquareShellScalar
+  have htop (x : ℝ) (hx : 0 ≤ x) : squareShellScalar c x c = η x := by
+    unfold squareShellScalar
     rw [max_eq_right (by nlinarith [mul_nonneg hc hx])]
     dsimp only [η]
     ring
-  have heq : EqOn (fun p : ℝ × ℝ => section34SquareShellFlatten c (p, c))
+  have heq : EqOn (fun p : ℝ × ℝ => squareShellFlatten c (p, c))
       (Prod.map η η) (frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)) := by
     intro p hp
     have hp' := (isClosed_Icc.prod isClosed_Icc).frontier_subset hp
@@ -60,22 +60,22 @@ theorem IsCylindricalDiagram.frontier_eq_top_collar
     (hfront : frontier R = g ''
       (frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) ×ˢ Icc (0 : ℝ) 1))
     (hshell : ∀ p ∈ frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1),
-      ∀ s ∈ Icc (0 : ℝ) 1, H (section34SquareShellFlatten c (p, c), s) = ρ (g (p, s), c)) :
+      ∀ s ∈ Icc (0 : ℝ) 1, H (squareShellFlatten c (p, c), s) = ρ (g (p, s), c)) :
     frontier V = ρ '' (frontier R ×ˢ {c}) := by
   have hbase : IsPLBall 2 (Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)) :=
     isPLBall_two_prod (isPLBall_Icc (by linarith)) (isPLBall_Icc (by linarith))
   rw [hH.frontier_eq_image_base_frontier hbase (by simp) (by simp)]
   apply Subset.antisymm
   · rintro _ ⟨⟨q, s⟩, ⟨hq, hs⟩, rfl⟩
-    obtain ⟨p, hp, rfl⟩ := (section34_square_shell_top_frontier hc.le).symm.subset hq
+    obtain ⟨p, hp, rfl⟩ := (square_shell_top_frontier hc.le).symm.subset hq
     exact ⟨(g (p, s), c), ⟨hfront.symm.subset ⟨(p, s), ⟨hp, hs⟩, rfl⟩, rfl⟩,
       (hshell p hp s hs).symm⟩
   · rintro _ ⟨⟨x, t⟩, ⟨hx, ht⟩, rfl⟩
     change t = c at ht
     subst t
     obtain ⟨⟨p, s⟩, ⟨hp, hs⟩, rfl⟩ := hfront.subset hx
-    exact ⟨(section34SquareShellFlatten c (p, c), s),
-      ⟨(section34_square_shell_top_frontier hc.le).subset (mem_image_of_mem _ hp), hs⟩,
+    exact ⟨(squareShellFlatten c (p, c), s),
+      ⟨(square_shell_top_frontier hc.le).subset (mem_image_of_mem _ hp), hs⟩,
       hshell p hp s hs⟩
 
 theorem inter_frontier_of_image_trace

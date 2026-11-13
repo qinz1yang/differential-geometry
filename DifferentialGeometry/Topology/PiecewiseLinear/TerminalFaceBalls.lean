@@ -22,7 +22,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂} {f₁ : M₁ → M₂}
 
 omit [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-theorem finite_setOf_section34Incident (t : SimplexIndex 𝒦 4) :
+theorem finite_setOf_incident (t : SimplexIndex 𝒦 4) :
     {s : SimplexIndex 𝒦 3 | Incident s.1 t.1}.Finite := by
   have hsub : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 → s.1 ⊆ t.1 :=
     fun s hs v hv => (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := 𝒦.complex) (𝒦.complex.down_closed s.2.1 (Finset.singleton_subset_iff.mpr hv)
@@ -30,7 +30,7 @@ theorem finite_setOf_section34Incident (t : SimplexIndex 𝒦 4) :
   exact (t.1.powerset.finite_toSet.preimage Subtype.val_injective.injOn).subset
     fun s hs => Finset.mem_coe.mpr (Finset.mem_powerset.mpr (hsub s hs))
 
-theorem exists_section34FaceBallInvariants_forall_not_rank_lt
+theorem exists_faceBallInvariants_forall_not_rank_lt
     {tgtV : VertexIndex 𝒦 𝒦' → Set M₂} {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
     (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd) :
@@ -39,17 +39,17 @@ theorem exists_section34FaceBallInvariants_forall_not_rank_lt
       ∀ (g gBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3),
         FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd g gBd →
         (∀ s', s' ≠ s → g s' = fbl' s' ∧ gBd s' = fblBd' s') →
-        ¬ section34FaceBallRank tgtV tgtEBd gBd s <
-          section34FaceBallRank tgtV tgtEBd fblBd' s := by
+        ¬ faceBallRank tgtV tgtEBd gBd s <
+          faceBallRank tgtV tgtEBd fblBd' s := by
   classical
   let P := {x : (SimplexIndex 𝒦 3 → Set M₂) × (SimplexIndex 𝒦 3 → Set M₂) //
     FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd x.1 x.2}
   let rk : P → SimplexIndex 𝒦 3 → ℕ := fun p s =>
-    section34FaceBallRank tgtV tgtEBd p.1.2 s
+    faceBallRank tgtV tgtEBd p.1.2 s
   let r : P → P → Prop := fun p q => ∀ s,
     (q.1.1 s = p.1.1 s ∧ q.1.2 s = p.1.2 s) ∨ rk q s < rk p s
   have hrk : ∀ (p q : P) (s : SimplexIndex 𝒦 3), p.1.2 s = q.1.2 s → rk p s = rk q s :=
-    fun p q s hs => section34FaceBallRank_congr hs
+    fun p q s hs => faceBallRank_congr hs
   have htrans : ∀ {a b d : P}, r a b → r b d → r a d := by
     intro a b d hab hbd s
     rcases hab s with ⟨h1, h2⟩ | h1 <;> rcases hbd s with ⟨h3, h4⟩ | h3
@@ -151,10 +151,10 @@ theorem exists_section34FaceBallInvariants_forall_not_rank_lt
       · obtain ⟨q, hq⟩ := hget {s}
         obtain ⟨-, h2⟩ := hq s (Finset.mem_singleton_self s)
         have hfin := q.2.2.2.2.2.2.2.2.2.1 s
-        simp only [section34TraceComponents] at hfin ⊢
+        simp only [traceComponents] at hfin ⊢
         rwa [← h2]
       · intro t y hy
-        rw [section34TetraObstacle, mem_union] at hy
+        rw [tetraObstacle, mem_union] at hy
         rcases hy with hy | hy
         · obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp hy
           exact q₀.2.2.2.2.2.2.2.2.2.2.1 t (Or.inl (mem_iUnion₂.mpr ⟨x, hx, hyx⟩))
@@ -164,10 +164,10 @@ theorem exists_section34FaceBallInvariants_forall_not_rank_lt
           rw [← h1] at hys
           exact q.2.2.2.2.2.2.2.2.2.2.1 t (Or.inr (mem_iUnion₂.mpr ⟨s, hs, hys⟩))
       · intro t w hw y hy hyH
-        have hfin := finite_setOf_section34Incident (𝒦 := 𝒦) t
+        have hfin := finite_setOf_incident (𝒦 := 𝒦) t
         obtain ⟨q, hq⟩ := hget hfin.toFinset
-        have hobs : section34TetraObstacle tgtV ub1 t = section34TetraObstacle tgtV q.1.1 t := by
-          simp only [section34TetraObstacle]
+        have hobs : tetraObstacle tgtV ub1 t = tetraObstacle tgtV q.1.1 t := by
+          simp only [tetraObstacle]
           congr 1
           exact iUnion₂_congr fun s hs => (hq s (hfin.mem_toFinset.mpr hs)).1.symm
         rw [hobs]
@@ -196,46 +196,46 @@ theorem exists_section34FaceBallInvariants_forall_not_rank_lt
   · exact absurd (hrk m ⟨(g, gBd), hg⟩ s h2) (ne_of_lt hlt).symm
   · exact lt_asymm hlt h1
 
-theorem exists_section34TerminalFaceBalls
+theorem exists_terminalFaceBalls
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (hcomp : ∀ (g gBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3),
-      FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-        (section34SplitDiskImage srcBd f₁) g gBd →
-      Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
-        (section34SplitDiskImage src f₁) g gBd s →
+      FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+        (splitDiskImage srcBd f₁) g gBd →
+      Compression 𝒦 𝒦' (vertexBallImage srcBd f₁)
+        (splitDiskImage src f₁) g gBd s →
       ∃ g' gBd' : SimplexIndex 𝒦 3 → Set M₂,
-        FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-          (section34SplitDiskImage srcBd f₁) g' gBd' ∧
+        FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+          (splitDiskImage srcBd f₁) g' gBd' ∧
         (∀ s', s' ≠ s → g' s' = g s' ∧ gBd' s' = gBd s') ∧
-        section34FaceBallRank (section34VertexBallImage src f₁)
-            (section34SplitDiskImage srcBd f₁) gBd' s <
-          section34FaceBallRank (section34VertexBallImage src f₁)
-            (section34SplitDiskImage srcBd f₁) gBd s)
+        faceBallRank (vertexBallImage src f₁)
+            (splitDiskImage srcBd f₁) gBd' s <
+          faceBallRank (vertexBallImage src f₁)
+            (splitDiskImage srcBd f₁) gBd s)
     (hslide : ∀ (g gBd : SimplexIndex 𝒦 3 → Set M₂) (s : SimplexIndex 𝒦 3),
-      FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-        (section34SplitDiskImage srcBd f₁) g gBd →
-      BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
-        (section34VertexBallImage srcBd f₁) (section34SplitDiskImage src f₁)
-        (section34SplitDiskImage srcBd f₁) gBd s →
+      FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+        (splitDiskImage srcBd f₁) g gBd →
+      BigonSlide 𝒦 𝒦' (vertexBallImage src f₁)
+        (vertexBallImage srcBd f₁) (splitDiskImage src f₁)
+        (splitDiskImage srcBd f₁) gBd s →
       ∃ g' gBd' : SimplexIndex 𝒦 3 → Set M₂,
-        FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-          (section34SplitDiskImage srcBd f₁) g' gBd' ∧
+        FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+          (splitDiskImage srcBd f₁) g' gBd' ∧
         (∀ s', s' ≠ s → g' s' = g s' ∧ gBd' s' = gBd s') ∧
-        section34FaceBallRank (section34VertexBallImage src f₁)
-            (section34SplitDiskImage srcBd f₁) gBd' s <
-          section34FaceBallRank (section34VertexBallImage src f₁)
-            (section34SplitDiskImage srcBd f₁) gBd s) :
+        faceBallRank (vertexBallImage src f₁)
+            (splitDiskImage srcBd f₁) gBd' s <
+          faceBallRank (vertexBallImage src f₁)
+            (splitDiskImage srcBd f₁) gBd s) :
     ∃ fbl' fblBd' : SimplexIndex 𝒦 3 → Set M₂,
-      FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-        (section34SplitDiskImage srcBd f₁) fbl' fblBd' ∧
-      (∀ s, ¬ Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
-        (section34SplitDiskImage src f₁) fbl' fblBd' s) ∧
-      ∀ s, ¬ BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
-        (section34VertexBallImage srcBd f₁) (section34SplitDiskImage src f₁)
-        (section34SplitDiskImage srcBd f₁) fblBd' s := by
-  obtain ⟨fbl', fblBd', hinv', hmax⟩ := exists_section34FaceBallInvariants_forall_not_rank_lt hinv
+      FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+        (splitDiskImage srcBd f₁) fbl' fblBd' ∧
+      (∀ s, ¬ Compression 𝒦 𝒦' (vertexBallImage srcBd f₁)
+        (splitDiskImage src f₁) fbl' fblBd' s) ∧
+      ∀ s, ¬ BigonSlide 𝒦 𝒦' (vertexBallImage src f₁)
+        (vertexBallImage srcBd f₁) (splitDiskImage src f₁)
+        (splitDiskImage srcBd f₁) fblBd' s := by
+  obtain ⟨fbl', fblBd', hinv', hmax⟩ := exists_faceBallInvariants_forall_not_rank_lt hinv
   refine ⟨fbl', fblBd', hinv', fun s hop => ?_, fun s hop => ?_⟩
   · obtain ⟨g', gBd', hg', hoff, hlt⟩ := hcomp fbl' fblBd' s hinv' hop
     exact hmax g' gBd' s hg' hoff hlt

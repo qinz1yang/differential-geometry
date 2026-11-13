@@ -31,53 +31,53 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 omit [FiniteDimensional ℝ Ea] in
 theorem NormalPlus.exists_mem_nhds_frontier_subset_union
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
-      (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
-      (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hdisk : FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
-      (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁)
+      (vertexBallImage src f₁) (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁) fbl fblBd)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (vertexBallImage src f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {Rf : SimplexIndex 𝒦 4 → Set M₂} (hR : ∀ t, IsPLCellOn 3 (Rf t) (frontier (Rf t)))
     (hDR : ∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
       Incident s.1 t.1 → tgtD s ⊆ frontier (Rf t))
     (hfr : ∀ t : SimplexIndex 𝒦 4, frontier (Rf t) ⊆
       (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
-        section34VertexBallImage src f₁ w) ∪
+        vertexBallImage src f₁ w) ∪
       ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s)
     (hint : ∀ t : SimplexIndex 𝒦 4, Disjoint (interior (Rf t))
       (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
-        section34VertexBallImage src f₁ w))
+        vertexBallImage src f₁ w))
     (h7 : ∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
-      ¬ Incident w.1 t.1 → Rf t ∩ section34VertexBallImage src f₁ w = ∅)
+      ¬ Incident w.1 t.1 → Rf t ∩ vertexBallImage src f₁ w = ∅)
     (h9 : ∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
       ¬ Incident s.1 t.1 → Rf t ∩ tgtD s = ∅)
     {t₁ t₂ : SimplexIndex 𝒦 4} (ht : t₁ ≠ t₂)
     {s : SimplexIndex 𝒦 3} (hs₁ : Incident s.1 t₁.1)
     (hs₂ : Incident s.1 t₂.1) {W : Set M₂}
     (hWt : W ⊆ ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t₂.1),
-      section34VertexBallImage src f₁ w)
+      vertexBallImage src f₁ w)
     (hRW : IsPLCellOn 3 (Rf t₁ ∪ W) (frontier (Rf t₁ ∪ W)))
     {c : OpenPartialHomeomorph M₂ E3} (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
     (hRWc : Rf t₁ ∪ W ⊆ c.source) {z : M₂} (hzD : z ∈ tgtD s)
-    (hzV : ∀ w, z ∈ section34VertexBallImage src f₁ w →
-      section34VertexBallImage src f₁ w ⊆ W) :
+    (hzV : ∀ w, z ∈ vertexBallImage src f₁ w →
+      vertexBallImage src f₁ w ⊆ W) :
     ∃ U ∈ 𝓝 z, U ∩ frontier W ⊆ Rf t₁ ∪ Rf t₂ := by
   have hcut := hdata.1
   have hf₁ := hdata.2.2.1.2.2.1
   obtain ⟨hD1, -, -, -, hD5, -⟩ := id hdisk
-  have hVc : ∀ u, IsClosed (section34VertexBallImage src f₁ u) := fun u =>
+  have hVc : ∀ u, IsClosed (vertexBallImage src f₁ u) := fun u =>
     (hcut.isPLCellOn_vertexBallImage hf₁ u).isCompact.isClosed
   have hDc : ∀ s, IsClosed (tgtD s) := fun s => (hD1 s).isCompact.isClosed
   have hR₁c : IsClosed (Rf t₁) := (hR t₁).isCompact.isClosed
   have hR₂c : IsClosed (Rf t₂) := (hR t₂).isCompact.isClosed
   have hb := hdisk.interior_residual_inter_residual_eq_empty hR hDR hfr hint h7 h9 ht
   let V := {u : VertexIndex 𝒦 𝒦' |
-    Incident u.1 t₂.1 ∧ z ∉ section34VertexBallImage src f₁ u}
+    Incident u.1 t₂.1 ∧ z ∉ vertexBallImage src f₁ u}
   let D := {s' : SimplexIndex 𝒦 3 |
     Incident s'.1 t₂.1 ∧ z ∉ tgtD s'}
-  let F := (⋃ u ∈ V, section34VertexBallImage src f₁ u) ∪ ⋃ s' ∈ D, tgtD s'
-  have hVfin : V.Finite := (finite_setOf_section34Incident_graphIndex
+  let F := (⋃ u ∈ V, vertexBallImage src f₁ u) ∪ ⋃ s' ∈ D, tgtD s'
+  have hVfin : V.Finite := (finite_setOf_incident_graphIndex
     hcut.2.1 (graphSkeletonSpace 𝒦) 1 t₂.2.1).subset fun u hu => hu.1
-  have hDfin : D.Finite := (finite_setOf_section34Incident t₂).subset fun s' hs' => hs'.1
+  have hDfin : D.Finite := (finite_setOf_incident t₂).subset fun s' hs' => hs'.1
   have hFc : IsClosed F := (hVfin.isClosed_biUnion fun u _ => hVc u).union
     (hDfin.isClosed_biUnion fun s' _ => hDc s')
   have hzF : z ∉ F := by
@@ -91,7 +91,7 @@ theorem NormalPlus.exists_mem_nhds_frontier_subset_union
     rintro q ⟨hqF, hqR⟩
     rcases hfr t₂ hqR with hq | hq
     · obtain ⟨u, hut, hqu⟩ := mem_iUnion₂.mp hq
-      by_cases hzu : z ∈ section34VertexBallImage src f₁ u
+      by_cases hzu : z ∈ vertexBallImage src f₁ u
       · exact Or.inr (hzV u hzu hqu)
       · exact (hqF (Or.inl (mem_iUnion₂.mpr ⟨u, ⟨hut, hzu⟩, hqu⟩))).elim
     · obtain ⟨s', hst, hqs'⟩ := mem_iUnion₂.mp hq

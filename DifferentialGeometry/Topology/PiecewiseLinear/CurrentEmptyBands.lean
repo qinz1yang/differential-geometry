@@ -42,7 +42,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_current_simultaneous_empty_bands
+theorem exists_current_simultaneous_empty_bands
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -84,7 +84,7 @@ theorem exists_section34_current_simultaneous_empty_bands
       (v ∘ g) '' (stdSimplexBoundary 2 ×ˢ {1}) = Γ j ∧
       Disjoint ((v ∘ g) '' (stdSimplexBoundary 2 ×ˢ Ioo (0 : ℝ) 1)) As := by
   classical
-  have htor := (section34_tubes_are_topological_solid_tori hprep hpack e).1
+  have htor := (tubes_are_topological_solid_tori hprep hpack e).1
   have hess (Z : Set M₂) (hZS : Z ⊆ Sp e) (i : Fin n) :
       ¬ ∃ D : Set M₂, IsPLCellOn 2 D (Γ i) ∧ D ⊆ Z := by
     rintro ⟨D, hD, hDZ⟩
@@ -161,7 +161,7 @@ theorem exists_section34_current_simultaneous_empty_bands
     have hFfull : w '' (f '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1)) =
         (w ∘ f) '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) := (image_comp _ _ _).symm
     obtain ⟨P', v, R, -, -, -, -, -, -, -, -, -, -, -, -, hreg, -, hfront, hfirst, hside⟩ :=
-      exists_section34_outer_region_of_empty_second_band hprep hpack e hX hA hAAs hAS
+      exists_outer_region_of_empty_second_band hprep hpack e hX hA hAAs hAS
         (hΓ (σB i)) (hΓ (σB j)) (hΓdis (σB.injective.ne hij))
         (hΓAend (σB i)) (hΓAend (σB j)) (hcarry (σB i)) (hcarry (σB j))
         (lateral_image_homeomorphInto hu hg hgP) (lateral_image_homeomorphInto hw hf hfQ)

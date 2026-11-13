@@ -66,10 +66,10 @@ theorem compactDualFaceDisk_inter_neighborhood_subset_boundary
   have hvs : v ∈ s.1 := by
     by_contra hvs
     have hzero := graphDualCell_space_inter_convexHull_eq_empty
-      (restrict K (section34CompactGraphSkeleton K)) (hKM hv) (hKM s.2.1) hvs
+      (restrict K (compactGraphSkeleton K)) (hKM hv) (hKM s.2.1) hvs
     exact (eq_empty_iff_forall_notMem.mp hzero) x ⟨hxV, hxS⟩
   let w : CompactVertexIndex K K := ⟨{v}, hv, Finset.card_singleton v,
-    convexHull_subset_section34CompactGraphSkeleton hv (by simp)⟩
+    convexHull_subset_compactGraphSkeleton hv (by simp)⟩
   have hinc : Incident w.1 s.1 := by
     intro y hy
     have hyv : y = v := Finset.mem_singleton.mp hy
@@ -85,14 +85,14 @@ theorem compactDualFaceDisk_inter_neighborhood_subset_boundary
 theorem compactDualFaceDisk_inter_cell_subset_boundary
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (s : CompactSimplexIndex K 3)
-    (l : CompactLabelOf K K) (hl : section34BoundedDim l ≤ 2)
+    (l : CompactLabelOf K K) (hl : boundedDim l ≤ 2)
     (hne : .faceDisk s ≠ l) :
     compactDualResidualCell M K s.1 ∩ compactDualCutCell M K hKM l ⊆
       compactDualCutBoundary M K hKM (.faceDisk s) := by
   have hN := compactDualFaceDisk_inter_neighborhood_subset_boundary M K hKM s
   cases l with
-  | vertexBall w => simp [section34BoundedDim] at hl
-  | tetraBall t => simp [section34BoundedDim] at hl
+  | vertexBall w => simp [boundedDim] at hl
+  | tetraBall t => simp [boundedDim] at hl
   | splitDisk e =>
     exact (inter_subset_inter_right _
       (compactDualSplitDisk_subset_neighborhood M K hKM e)).trans hN

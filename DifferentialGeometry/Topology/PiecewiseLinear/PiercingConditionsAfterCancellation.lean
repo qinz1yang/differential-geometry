@@ -77,7 +77,7 @@ theorem piercing_conditions_after_cancellation
   obtain ⟨-, -, hsub, -, hCp, -, -, -, -, -, -, -, -, -, hAaSource, hBbSource, -⟩ := id hprep
   have hGp' : ∀ w, IsPLHomeomorphInto 3 (G' w) (Cp w) :=
     fun w => (hG' w).mono_of_isPLCellOn (hCp w) (hsub w).2.1
-  have hnonempty := section34_piercing_trace_nonempty_of_sides hprep hGp' e₀
+  have hnonempty := piercing_trace_nonempty_of_sides hprep hGp' e₀
     (fun _ hx => image_mono sdiff_subset (hmeet hx).1.2)
     ⟨fun _ hx => interior_subset (hside.1 hx), hside.2⟩
   rw [hCtrace] at hnonempty
@@ -92,14 +92,14 @@ theorem piercing_conditions_after_cancellation
     have htrace : x ∈ G' (ends e₀).1 '' Aa e₀ ∩ G' (ends e₀).2 '' Bb e₀ :=
       hCtrace ▸ mem_iUnion_of_mem i hx
     exact (hmeet ⟨image_mono hAsub htrace.1, image_mono (hBbSource e₀).1 htrace.2⟩).1
-  have hforeign := section34Step_other_annulus_images hprep hpack G' e₀ hoff
+  have hforeign := step_other_annulus_images hprep hpack G' e₀ hoff
   have hforeignInterior : ∀ e, e ≠ e₀ →
       G' (ends e).1 '' (Aa e \ (Ab₀ e ∪ Ab₁ e)) ∩
           G' (ends e).2 '' (Bb e \ (Bb₀ e ∪ Bb₁ e)) =
         G (ends e).1 '' (Aa e \ (Ab₀ e ∪ Ab₁ e)) ∩
           G (ends e).2 '' (Bb e \ (Bb₀ e ∪ Bb₁ e)) := by
     intro e he
-    obtain ⟨hA, hB⟩ := section34Step_eqOn_other_annuli hprep hpack G' e₀ hoff e he
+    obtain ⟨hA, hB⟩ := step_eqOn_other_annuli hprep hpack G' e₀ hoff e he
     rw [(hA.mono sdiff_subset).image_eq, (hB.mono sdiff_subset).image_eq]
   obtain ⟨-, -, -, -, hlf, hdisj, -, -, -, hgraph, -, hmark, -, -, -, -, htrace,
     hsphere, hdisjtrace, hcross, -⟩ := id hpack
@@ -118,8 +118,8 @@ theorem piercing_conditions_after_cancellation
     intro e
     by_cases he : e = e₀
     · exact he ▸ htube
-    · exact section34Step_other_tube_images hprep hpack G' e₀ hoff e he
-  have hmarkers := (section34Step_eqOn_marker_and_boundary hprep hpack G' e₀ hoff).1
+    · exact step_other_tube_images hprep hpack G' e₀ hoff e he
+  have hmarkers := (step_eqOn_marker_and_boundary hprep hpack G' e₀ hoff).1
   have hmark' : ∀ w e, Disjoint (G' w '' simplexBody 𝒦' w.1) (Sp e) := by
     intro w e
     rw [(hmarkers w).image_eq]
@@ -128,18 +128,18 @@ theorem piercing_conditions_after_cancellation
     hcompOutOld, -⟩ := id hpack
   refine ⟨cnt', Pg', ?_, hlt', fun e he => (hother e he).1, hforeign⟩
   refine ⟨hG', hQ', hSn', htubes, hlf, hdisj, ?_, ?_, ?_, hgraph, hGp', hmark',
-    section34Step_support_disjoint_other_boundaries hprep hpack G' e₀ hoff hin,
-    section34Step_disjoint_cells hprep hpack G' e₀ hoff hin, ?_, ?_, htrace', hsphere',
-    hdisjtrace', hcross', section34Step_lenses_disjoint hprep hpack G' e₀ hoff hin,
-    section34Step_marker_exclusion hprep hpack G' e₀ hoff hin⟩
+    step_support_disjoint_other_boundaries hprep hpack G' e₀ hoff hin,
+    step_disjoint_cells hprep hpack G' e₀ hoff hin, ?_, ?_, htrace', hsphere',
+    hdisjtrace', hcross', step_lenses_disjoint hprep hpack G' e₀ hoff hin,
+    step_marker_exclusion hprep hpack G' e₀ hoff hin⟩
   · intro e
     by_cases he : e = e₀
     · exact he ▸ hmeet
-    · exact section34Step_other_boundary_containment hprep hpack G' e₀ hoff hin e he
+    · exact step_other_boundary_containment hprep hpack G' e₀ hoff hin e he
   · intro e
     by_cases he : e = e₀
     · exact he ▸ hside
-    · exact section34Step_other_piercing_sides hprep hpack G' e₀ hoff hin hGp' e he
+    · exact step_other_piercing_sides hprep hpack G' e₀ hoff hin hGp' e he
   · intro e
     by_cases he : e = e₀
     · subst e
@@ -147,19 +147,19 @@ theorem piercing_conditions_after_cancellation
       rintro _ ⟨x, hx, rfl⟩
       exact hin _ x ((hCp _).boundary_subset ((hBbSource e₀).1 hx))
         ((hBbOld e₀).1 ⟨x, hx, rfl⟩)
-    · have hB := (section34Step_eqOn_other_annuli hprep hpack G' e₀ hoff e he).2
+    · have hB := (step_eqOn_other_annuli hprep hpack G' e₀ hoff e he).2
       rw [hB.image_eq, (hB.mono (union_subset (hBbSource e).2.first_subset
         (hBbSource e).2.second_subset)).image_eq]
       exact hBbOld e
   · intro e
     by_cases he : e = e₀
     · exact he ▸ hcompIn
-    · rw [(section34Step_other_component_sets hprep hpack G' e₀ hoff hin e he).1]
+    · rw [(step_other_component_sets hprep hpack G' e₀ hoff hin e he).1]
       exact hcompInOld e
   · intro e
     by_cases he : e = e₀
     · exact he ▸ hcompOut
-    · rw [(section34Step_other_component_sets hprep hpack G' e₀ hoff hin e he).2]
+    · rw [(step_other_component_sets hprep hpack G' e₀ hoff hin e he).2]
       exact hcompOutOld e
 
 end DifferentialGeometry.Topology.PiecewiseLinear

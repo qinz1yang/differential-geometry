@@ -32,7 +32,7 @@ private theorem section34_incident_edges_share_other_face
   classical
   have hsub := hcut.2.1
   have hmap := hcut.2.2.1
-  obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_section34_edge hsub hmap e
+  obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_edge hsub hmap e
   have hvw : v ∈ w.1 := hwv.symm ▸ Finset.mem_singleton_self v
   obtain ⟨σ, hσ, hvσ⟩ := exists_face_mem_openSimplex 𝒦.complex
     (𝒦.complex.convexHull_subset_space hE (heE (hwe hvw)))
@@ -51,7 +51,7 @@ private theorem section34_incident_edges_share_other_face
   have hσs := face_subset_of_mem_openSimplex_of_mem_convexHull 𝒦.complex hσ s.2.1 hvσ (hws hvw)
   obtain ⟨t, hts, hσt⟩ := exists_other_section34_face_of_edge_subset hcut s hσcard hσs
   refine ⟨t, hts, fun d hwd => ?_⟩
-  obtain ⟨D, hD, hDcard, hdD⟩ := exists_coarse_edge_of_section34_edge hsub hmap d
+  obtain ⟨D, hD, hDcard, hdD⟩ := exists_coarse_edge_of_edge hsub hmap d
   have hσD := face_subset_of_mem_openSimplex_of_mem_convexHull 𝒦.complex hσ hD hvσ (hdD (hwd hvw))
   have heq : σ = D := Finset.eq_of_subset_of_card_le hσD (by rw [hσcard, hDcard])
   rw [← heq] at hdD
@@ -87,11 +87,11 @@ theorem CutFrame.eq_on_incident_edges_of_eq_on_other_faces
       (SimplicialComplex.mem_geometricLink_singleton 𝒦.complex v {(x : Ea)}).mp x.2
     exact ⟨fun h => hvx (by simp [h]), by simpa using hpair⟩
   choose f hfw hfE hfuniq using fun x : L.vertices =>
-    exists_unique_section34_edge_at_coarse_edge hsub hmap w hwv
+    exists_unique_edge_at_coarse_edge hsub hmap w hwv
       (hneighbor x).2 (Finset.card_pair (hneighbor x).1.symm) (by simp)
   have hsurj : ∀ e : EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 → ∃ x, e = f x := by
     intro e hwe
-    obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_section34_edge hsub hmap e
+    obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_edge hsub hmap e
     have hvE : v ∈ E := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := 𝒦.complex) hv hE).mp
       (heE (hwe (hwv.symm ▸ Finset.mem_singleton_self v)))
     have hcard : (E.erase v).card = 1 := by rw [Finset.card_erase_of_mem hvE, hEcard]

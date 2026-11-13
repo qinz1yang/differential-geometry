@@ -96,14 +96,14 @@ theorem CompactExterior.update_image_of_supported
         rfl
       rw [hxi]
   have hobs : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
-      Ψ '' section34CompactTetraObstacle tgtV fbl t =
-        section34CompactTetraObstacle tgtV fbl' t := by
+      Ψ '' compactTetraObstacle tgtV fbl t =
+        compactTetraObstacle tgtV fbl' t := by
     intro t hst
-    simp only [section34CompactTetraObstacle, image_union, image_iUnion, hverts t hst, hface]
+    simp only [compactTetraObstacle, image_union, image_iUnion, hverts t hst, hface]
   have hunchanged : ∀ t : CompactSimplexIndex K 4, ¬ Incident s.1 t.1 →
-      section34CompactTetraObstacle tgtV fbl' t = section34CompactTetraObstacle tgtV fbl t := by
+      compactTetraObstacle tgtV fbl' t = compactTetraObstacle tgtV fbl t := by
     intro t hst
-    unfold section34CompactTetraObstacle
+    unfold compactTetraObstacle
     congr 1
     apply iUnion₂_congr
     intro s' hs'
@@ -112,7 +112,7 @@ theorem CompactExterior.update_image_of_supported
   intro t z hzt y hy
   have hunbounded := hext t z hzt y hy
   by_cases hst : Incident s.1 t.1
-  · have hyobs : y ∈ (section34CompactTetraObstacle tgtV fbl t)ᶜ := by
+  · have hyobs : y ∈ (compactTetraObstacle tgtV fbl t)ᶜ := by
       by_contra hyobs
       rw [connectedComponentIn_eq_empty hyobs] at hunbounded
       exact hunbounded Bornology.isBounded_empty
@@ -130,11 +130,11 @@ theorem CompactExterior.update_image_of_supported
     have hcomp := Ψ.image_connectedComponentIn hyobs
     rw [Ψ.image_compl, hobs t hst, hfix hyO, id_eq] at hcomp
     change ¬ Bornology.IsBounded (connectedComponentIn
-      (section34CompactTetraObstacle tgtV fbl' t)ᶜ y)
+      (compactTetraObstacle tgtV fbl' t)ᶜ y)
     rw [← hcomp]
     exact not_isBounded_image_homeomorph Ψ hunbounded
   · change ¬ Bornology.IsBounded (connectedComponentIn
-      (section34CompactTetraObstacle tgtV fbl' t)ᶜ y)
+      (compactTetraObstacle tgtV fbl' t)ᶜ y)
     rw [hunchanged t hst]
     exact hunbounded
 

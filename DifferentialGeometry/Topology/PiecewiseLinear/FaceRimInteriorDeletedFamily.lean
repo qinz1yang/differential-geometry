@@ -85,7 +85,7 @@ theorem face_rim_subset_interior_of_deleted_family
     (hDvQ : ∀ w, Dv w ⊆ Q w)
     (hDnbhd : (⋃ w, Dv w) ∈ nhdsSet (h '' graphSkeletonSpace 𝒦)) :
     ∀ s : SimplexIndex 𝒦 3,
-      h '' simplexRim 𝒦 s.1 ⊆ interior (section34FaceTorus Dv s) := by
+      h '' simplexRim 𝒦 s.1 ⊆ interior (faceTorus Dv s) := by
   intro s x hx
   obtain ⟨z, hz, rfl⟩ := hx
   have hzgraph : z ∈ graphSkeletonSpace 𝒦 :=
@@ -109,7 +109,7 @@ theorem face_rim_subset_interior_of_deleted_family
     (D := Dv) (Q := Q) (P := fun w => Incident w.1 s.1)
     (fun w => (hDv w).isCompact.isClosed) hDvQ (hQlf (h z) hQz) hnot hnear
   have hfamily : (⋃ w, ⋃ (_ : Incident w.1 s.1), Dv w) =
-      section34FaceTorus Dv s := by
+      faceTorus Dv s := by
     ext y
     constructor
     · intro hy

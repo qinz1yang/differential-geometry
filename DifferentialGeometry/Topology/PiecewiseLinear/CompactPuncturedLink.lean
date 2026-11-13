@@ -52,7 +52,7 @@ theorem CompactCutFrame.eq_on_other_edges_of_eq_on_faces_avoiding_edge
           (convexHull_mono (Finset.coe_subset.mpr (Finset.subset_insert a E)))
     have hwt : Incident w.1 t.1 := (Finset.coe_subset.mpr hwe₀).trans (hall e₀ hwe₀)
     obtain ⟨e₁, e₂, -, -, -, -, -, honly⟩ :=
-      exists_section34CompactEdgeIndex_pair_of_incident hsub hK'fin t w hwt
+      exists_compactEdgeIndex_pair_of_incident hsub hK'fin t w hwt
     intro e d hwe hwd he₀ hd₀
     rcases honly e₀ (hall e₀ hwe₀) hwe₀ with h₀ | h₀
     · have he₂ : e = e₂ := (honly e (hall e hwe) hwe).resolve_left

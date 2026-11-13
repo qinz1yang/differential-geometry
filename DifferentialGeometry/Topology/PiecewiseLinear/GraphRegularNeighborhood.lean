@@ -21,13 +21,13 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {U : Set M}
 
 open Classical in
-theorem isLocallyFiniteRegularNeighborhoodOf_section34GraphVertexCells
+theorem isLocallyFiniteRegularNeighborhoodOf_graphVertexCells
     {𝒦 𝒦₀ 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
     (hU : IsOpen U) (h𝒦₀ : IsCombinatorialManifoldWithBoundary 3 𝒦₀.complex)
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hderived : 𝒦'.complex = secondDerived 𝒦₀.complex) (hmap₀ : 𝒦'.map = 𝒦₀.map) :
     IsLocallyFiniteRegularNeighborhoodOf (n := 3)
-      (⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w)
+      (⋃ w : VertexIndex 𝒦 𝒦', graphVertexCell 𝒦 𝒦' w)
       (graphSkeletonSpace 𝒦) U := by
   let L := restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦)
   have hL : L.faces ⊆ (secondDerived 𝒦₀.complex).faces := by
@@ -41,7 +41,7 @@ theorem isLocallyFiniteRegularNeighborhoodOf_section34GraphVertexCells
       from hcore.space_eq, hmap, image_restrict_preimage_graphSkeletonSpace]
   have hN := 𝒦₀.isLocallyFiniteRegularNeighborhoodOf_secondDerived hU h𝒦₀ L hL hcard
   rw [← hderived, ← hmap₀, himage] at hN
-  rw [iUnion_section34GraphVertexCell]
+  rw [iUnion_graphVertexCell]
   exact hN
 
 end DifferentialGeometry.Topology.PiecewiseLinear

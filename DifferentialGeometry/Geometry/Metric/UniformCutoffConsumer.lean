@@ -68,7 +68,7 @@ variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
   {Hq : Type*} [NormedAddCommGroup Hq] [NormedSpace ℝ Hq]
 
-theorem edge_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem bufferedEdgeCutoff_properties {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (hχmono : Monotone χ)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ)
@@ -169,7 +169,7 @@ theorem edge_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 :
           (fun z => z + cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2 z • k z) id) id
         (V \ cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * Δ ∧ t p < 7 * Δ}
           (fun p => σ * ρ (sel p))) := by
-  obtain ⟨hsmooth, -, -, hseg, hloc⟩ := edge_consumer hχ hχ0 hχ1 hχI hχmono hP1 hP N u v
+  obtain ⟨hsmooth, -, -, hseg, hloc⟩ := bufferedEdgeCutoff_properties hχ hχ0 hχ1 hχI hχmono hP1 hP N u v
     xρ x1 x2 hu hv hxρ hx1 hx2 hΔ R hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp π hπ m hm sel
     hsel hσ he4 he3 herr hZM t h hhI hhg hxρF hedgeblock hedge
   have hfO : ∀ p, f p ∈ {z | 0 < xρ z} := fun p => by
@@ -182,7 +182,7 @@ theorem edge_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 :
   rw [mem_ball, dist_eq_norm]
   linarith
 
-theorem slim_consumer {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem bufferedSlimCutoff_properties {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i) (v : I → H →L[ℝ] ℝ)
     (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1) {X : Type*} {ℓ : ℝ} (hℓ : 1 ≤ ℓ) (R : I → ℝ)
@@ -263,7 +263,7 @@ theorem slim_neighborhood {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 :
           (fun z => z + cfsUniformAxisCutoff χ ℓ R u v z • k z) id) id
         (V \ cfsProjectedTube π F {p | ∃ i, p ∈ U i ∧ ‖η i p‖ < 7 * ℓ}
           (fun p => σ * ρ (sel p))) := by
-  obtain ⟨hsmooth, -, -, -, hloc⟩ := slim_consumer hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R
+  obtain ⟨hsmooth, -, -, -, hloc⟩ := bufferedSlimCutoff_properties hχ hχ0 hχ1 hχI hP1 hP N u v hu hv hℓ R
     hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp hplateau π hπ m hm hfull sel hsel hσ he4 he3
     herr hZM
   refine closedSupport_neighborhood π F f _ _ isOpen_univ (fun _ => mem_univ _)

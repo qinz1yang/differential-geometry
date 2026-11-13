@@ -22,7 +22,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M₁} {h : M₁ → M₂} {H : Finset Ea → Set M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
 
-theorem exists_section34_graph_cell_carrier_neighborhoods
+theorem exists_graph_cell_carrier_neighborhoods
     (hU : IsOpen U) (hh : IsEmbedding (U.domRestrict h))
     (hH : ∀ t ∈ 𝒦.complex.faces, h '' CarrierSupport 𝒦 t ⊆ interior (H t))
     (C : VertexIndex 𝒦 𝒦' → Set M₁)

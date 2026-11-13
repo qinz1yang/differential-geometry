@@ -19,7 +19,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
-theorem exists_section34Face_vertex_cycle
+theorem exists_face_vertex_cycle
     (hsubdiv : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
@@ -126,8 +126,8 @@ theorem exists_section34Face_vertex_cycle
       have hv'e : (wv v').1 ⊆ e.1 := by
         change ({(v' : Ea)} : Finset Ea) ⊆ {(v : Ea), (v' : Ea)}
         simp
-      have h₁ := eq_or_eq_of_section34VertexIndex_subset e (hends e) hve
-      have h₂ := eq_or_eq_of_section34VertexIndex_subset e (hends e) hv'e
+      have h₁ := eq_or_eq_of_vertexIndex_subset e (hends e) hve
+      have h₂ := eq_or_eq_of_vertexIndex_subset e (hends e) hv'e
       refine ⟨e, ?_⟩
       rcases h₁ with h₁ | h₁ <;> rcases h₂ with h₂ | h₂
       · exact (hww (h₁.trans h₂.symm)).elim

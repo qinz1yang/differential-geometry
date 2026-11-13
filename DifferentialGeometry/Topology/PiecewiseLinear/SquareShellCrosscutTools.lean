@@ -35,11 +35,11 @@ theorem square_shell_paths_disjoint_of_disjoint_base_images {c : ℝ} (hc : 0 < 
     (hγ : MapsTo γ (Icc 0 c) (frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)))
     (hδ : MapsTo δ (Icc 0 c) (frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)))
     (hdis : Disjoint (γ '' Icc 0 c) (δ '' Icc 0 c)) :
-    Disjoint ((fun t : ℝ => section34SquareShellFlatten c (γ t, t)) '' Icc 0 c)
-      ((fun t : ℝ => section34SquareShellFlatten c (δ t, t)) '' Icc 0 c) := by
+    Disjoint ((fun t : ℝ => squareShellFlatten c (γ t, t)) '' Icc 0 c)
+      ((fun t : ℝ => squareShellFlatten c (δ t, t)) '' Icc 0 c) := by
   apply disjoint_left.mpr
   rintro y ⟨s, hs, hsy⟩ ⟨t, ht, hty⟩
-  have heq := (isPLHomeomorphOn_section34SquareShellFlatten hc).bijOn.injOn
+  have heq := (isPLHomeomorphOn_squareShellFlatten hc).bijOn.injOn
     (Or.inr ⟨hγ hs, hs⟩) (Or.inr ⟨hδ ht, ht⟩) (hsy.trans hty.symm)
   exact disjoint_left.mp hdis (mem_image_of_mem _ hs)
     ⟨t, ht, (congrArg Prod.fst heq).symm⟩

@@ -39,7 +39,7 @@ def edgeExitAt2
     EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero) :=
   S.edgeExitAt B hT hεr A zero facts (S.goodCut_edgeSet_eq B hT hεr hNb hcw)
 
-theorem closed_rows_gate2
+theorem closed_rows_of_cut_facts_and_junction_rims
     (X : SlimExit (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
     (facts : EdgeCutFacts (S.closedStagesAt B hT hεr A zero).A

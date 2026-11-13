@@ -32,37 +32,37 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 theorem exists_intrinsic_returning_arc_of_excess_meridian_crossings
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
     (s : SimplexIndex 𝒦 3) {P J : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
-    (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
+    (hUP : u '' P = faceTorus (vertexBallImage src f₁) s)
     (hJ : IsPLSphere 1 J) (hJΘ : J ⊆ frontier P)
     (hJu : IsPolyhedralSphere (n := 3) 1 (u '' J))
-    (hJT : u '' J ⊆ fblBd s ∩ frontier (⋃ v, section34VertexBallImage src f₁ v))
+    (hJT : u '' J ⊆ fblBd s ∩ frontier (⋃ v, vertexBallImage src f₁ v))
     (hcarry : CarriesFirstHomologyOnto (u '' J)
-      (section34FaceTorus (section34VertexBallImage src f₁) s))
+      (faceTorus (vertexBallImage src f₁) s))
     (hmore : ∃ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 ∧
-      ((u '' J) ∩ section34SplitDiskImage srcBd f₁ e).Nontrivial) :
+      ((u '' J) ∩ splitDiskImage srcBd f₁ e).Nontrivial) :
     ∃ (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
       (B : Set E3) (α : ℝ → E3),
       Incident w.1 s.1 ∧ Incident e.1 s.1 ∧
       IsPLHomeomorphOn α (Icc 0 1) B ∧ B ⊆ J ∧
-      B ⊆ u ⁻¹' section34VertexBallImage srcBd f₁ w ∧
-      ({α 0, α 1} : Set E3) ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e ∧
-      B ∩ u ⁻¹' (⋃ d, section34SplitDiskImage src f₁ d) = {α 0, α 1} := by
+      B ⊆ u ⁻¹' vertexBallImage srcBd f₁ w ∧
+      ({α 0, α 1} : Set E3) ⊆ u ⁻¹' splitDiskImage srcBd f₁ e ∧
+      B ∩ u ⁻¹' (⋃ d, splitDiskImage src f₁ d) = {α 0, α 1} := by
   classical
   have hf₁ := hgraph.2.2.1
   let I := {e : EdgeIndex 𝒦 𝒦' // Incident e.1 s.1}
   have hIfin : ({e : EdgeIndex 𝒦 𝒦' | Incident e.1 s.1}).Finite :=
-    finite_setOf_section34Incident_graphIndex hcut.2.1 (graphSkeletonSpace 𝒦) 2 s.2.1
+    finite_setOf_incident_graphIndex hcut.2.1 (graphSkeletonSpace 𝒦) 2 s.2.1
   let _ : Finite I := hIfin.to_subtype
   have hΘP : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
   have hJP : J ⊆ P := hJΘ.trans hΘP
   have hfront : u '' frontier P =
-      frontier (section34FaceTorus (section34VertexBallImage src f₁) s) := by
+      frontier (faceTorus (vertexBallImage src f₁) s) := by
     rw [hu.image_frontier_of_isCompact hP.isPolyhedron.isCompact, hUP]
   obtain ⟨M, Q, f, hf, p, _, _, _, hQ, _, hmarked, honto, -⟩ :=
     exists_primitive_intrinsic_marked_meridian_coordinates hcut hf₁ s hP hu hUP
@@ -71,7 +71,7 @@ theorem exists_intrinsic_returning_arc_of_excess_meridian_crossings
   let g := Function.invFunOn u P
   have hleft : LeftInvOn g u P := hu.injOn.leftInvOn_invFunOn
   have hfiber (i : I) : range (fun m : M => (φ (m, p i) : E3)) =
-      g '' section34SplitDiskImage srcBd f₁ i.1 := by
+      g '' splitDiskImage srcBd f₁ i.1 := by
     rw [hmarked i]
     ext x
     constructor
@@ -81,12 +81,12 @@ theorem exists_intrinsic_returning_arc_of_excess_meridian_crossings
       have hq' : q = (p i : E3) := mem_singleton_iff.mp hq
       subst q
       exact ⟨⟨m, hm⟩, rfl⟩
-  have hrimP (i : I) : section34SplitDiskImage srcBd f₁ i.1 ⊆ u '' P := by
+  have hrimP (i : I) : splitDiskImage srcBd f₁ i.1 ⊆ u '' P := by
     rw [hUP]
     exact (hcut.isPLCellOn_splitDiskImage hf₁ i.1).boundary_subset.trans
       (hcut.splitDiskImage_subset_faceTorus hf₁ s i.1 i.2)
   have himage (i : I) : u '' range (fun m : M => (φ (m, p i) : E3)) =
-      section34SplitDiskImage srcBd f₁ i.1 := by
+      splitDiskImage srcBd f₁ i.1 := by
     rw [hfiber]
     apply Subset.antisymm
     · rintro _ ⟨z, ⟨y, hy, rfl⟩, rfl⟩
@@ -119,12 +119,12 @@ theorem exists_intrinsic_returning_arc_of_excess_meridian_crossings
     exists_returning_arc_of_primitive_longitude_in_charts hJ hQ
       hP.isPLTorus_frontier.1 hu hΘP φ hJΘ p hcross honto hmore'
   have hends' : ({α 0, α 1} : Set E3) ⊆
-      u ⁻¹' section34SplitDiskImage srcBd f₁ i.1 := by
+      u ⁻¹' splitDiskImage srcBd f₁ i.1 := by
     intro x hx
     exact (himage i).subset (mem_image_of_mem u (hends hx))
-  have hBtrace : B ⊆ u ⁻¹' (fblBd s ∩ frontier (⋃ v, section34VertexBallImage src f₁ v)) :=
+  have hBtrace : B ⊆ u ⁻¹' (fblBd s ∩ frontier (⋃ v, vertexBallImage src f₁ v)) :=
     fun x hx => hJT (mem_image_of_mem u (hBJ hx))
-  have hBE : B ∩ u ⁻¹' (⋃ d, section34SplitDiskImage src f₁ d) = {α 0, α 1} := by
+  have hBE : B ∩ u ⁻¹' (⋃ d, splitDiskImage src f₁ d) = {α 0, α 1} := by
     apply Subset.antisymm
     · rintro x ⟨hxB, hxE⟩
       obtain ⟨d, hxd⟩ := mem_iUnion.mp hxE
@@ -132,7 +132,7 @@ theorem exists_intrinsic_returning_arc_of_excess_meridian_crossings
         by_contra hd
         exact disjoint_left.mp (hinv.disjoint_splitDiskImage_of_not_incident hcut hf₁ s d hd)
           ((hinv.1 s).boundary_subset (hBtrace hxB).1) hxd
-      have hbd : u x ∈ section34SplitDiskImage srcBd f₁ d := by
+      have hbd : u x ∈ splitDiskImage srcBd f₁ d := by
         by_contra hx
         exact (hBtrace hxB).2.2
           (hcut.splitDiskImage_sdiff_subset_interior_vertexBallImages hf₁ d ⟨hxd, hx⟩)

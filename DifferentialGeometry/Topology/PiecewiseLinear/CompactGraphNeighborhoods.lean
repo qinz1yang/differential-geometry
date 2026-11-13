@@ -22,7 +22,7 @@ theorem exists_compactGraphNeighborhoods
     (hKM : K.faces ⊆ M.faces) {h : E3 → E3} (hh : ContinuousOn h M.space)
     (hinj : InjOn h M.space) {ε : ℝ} (hε : 0 < ε)
     (hstar : ∀ v ∈ K.vertices, ∀ x ∈ closedStar M v, dist (h x) (h v) < ε / 100) :
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     ∃ (H : Finset E3 → Set E3) (W : E3 → Set E3),
       CompactCarrierControl K h ε H ∧
       (∀ t ∈ K.faces, ∀ v ∈ t, h '' (graphDualCell M L v).space ⊆ interior (H t)) ∧
@@ -34,7 +34,7 @@ theorem exists_compactGraphNeighborhoods
   classical
   let : DecidableEq E3 := Classical.decEq E3
   dsimp only
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
   obtain ⟨H, hH, hHC⟩ := exists_compactGraphCarriers M K hKM hh hε hstar
   let W (v : E3) := Metric.ball (h v) (ε / 50) ∩

@@ -15,25 +15,25 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-def cutoff_P2A (a r : ℝ) : ℝ := 1 - Real.smoothTransition (2 * r / a - 1)
+def smoothCutoff (a r : ℝ) : ℝ := 1 - Real.smoothTransition (2 * r / a - 1)
 
-def logWeight (a r : ℝ) : ℝ := -Real.log (cutoff_P2A a r)
+def logWeight (a r : ℝ) : ℝ := -Real.log (smoothCutoff a r)
 
-def barrier (a r : ℝ) : ℝ := ∫ s in (0 : ℝ)..r, (cutoff_P2A a s)⁻¹ ^ 2
+def barrier (a r : ℝ) : ℝ := ∫ s in (0 : ℝ)..r, (smoothCutoff a s)⁻¹ ^ 2
 
-theorem cutoff_smooth (a : ℝ) : ContDiff ℝ ∞ (cutoff_P2A a) := by
-  unfold cutoff_P2A
+theorem cutoff_smooth (a : ℝ) : ContDiff ℝ ∞ (smoothCutoff a) := by
+  unfold smoothCutoff
   fun_prop
 
-theorem cutoff_pos_iff_P2A {a : ℝ} (ha : 0 < a) (r : ℝ) :
-    0 < cutoff_P2A a r ↔ r < a := by
+theorem smoothCutoff_pos_iff {a : ℝ} (ha : 0 < a) (r : ℝ) :
+    0 < smoothCutoff a r ↔ r < a := by
   constructor
   · intro h
     by_contra hn
     have hh : 1 ≤ 2 * r / a - 1 := by
       have hh : 2 ≤ 2 * r / a := (le_div_iff₀ ha).2 (by linarith)
       linarith
-    simp only [cutoff_P2A, Real.smoothTransition.one_of_one_le hh, sub_self] at h
+    simp only [smoothCutoff, Real.smoothTransition.one_of_one_le hh, sub_self] at h
     exact lt_irrefl _ h
   · intro hr
     have hh : 2 * r / a - 1 < 1 := by
@@ -44,7 +44,7 @@ theorem cutoff_pos_iff_P2A {a : ℝ} (ha : 0 < a) (r : ℝ) :
 theorem logWeight_smoothOn {a : ℝ} (ha : 0 < a) :
     ContDiffOn ℝ ∞ (logWeight a) (Iio a) :=
   ((cutoff_smooth a).contDiffOn.log
-    (fun r hr => ((cutoff_pos_iff_P2A ha r).2 hr).ne')).neg
+    (fun r hr => ((smoothCutoff_pos_iff ha r).2 hr).ne')).neg
 
 section Geometry
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

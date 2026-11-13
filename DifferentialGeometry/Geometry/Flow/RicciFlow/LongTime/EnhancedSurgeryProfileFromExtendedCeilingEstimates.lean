@@ -31,7 +31,7 @@ namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.Surgery (PreparedSpatialChain)
 open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
-theorem a12EnhancedFull_v11p
+theorem enhanced_surgery_full_existence_of_extended_ceiling_estimates
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∀ (_hresJ :
       ∀ (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ),

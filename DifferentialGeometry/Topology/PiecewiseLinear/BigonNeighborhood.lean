@@ -26,30 +26,30 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "Plane" => EuclideanSpace ℝ (Fin 2)
 
-theorem exists_section34BigonCrosscutNeighborhood (hh : IsEmbedding (U.domRestrict h))
+theorem exists_bigonCrosscutNeighborhood (hh : IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (s : SimplexIndex 𝒦 3) {e : EdgeIndex 𝒦 𝒦'}
     {B B' Bb Dj Jd : Set M₂} (hB : IsPLCellOn 1 B Bb) (hB' : IsPLCellOn 1 B' Bb)
     (hD : IsPLCellOn 2 Dj Jd) (hDB : Dj ∩ fblBd s = B)
-    (hDB' : Dj ∩ section34SplitDiskImage srcBd f₁ e = B') (hBB' : B ∩ B' = Bb)
-    (hDS : Dj ⊆ frontier (⋃ w, section34VertexBallImage src f₁ w))
+    (hDB' : Dj ∩ splitDiskImage srcBd f₁ e = B') (hBB' : B ∩ B' = Bb)
+    (hDS : Dj ⊆ frontier (⋃ w, vertexBallImage src f₁ w))
     {c : OpenPartialHomeomorph M₂ E3} (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
     (hfc : fbl s ⊆ c.source)
-    (hTc : section34FaceTorus (section34VertexBallImage src f₁) s ⊆ c.source)
-    (hEc : section34SplitDiskImage src f₁ e ⊆ c.source) (hDc : Dj ⊆ c.source)
+    (hTc : faceTorus (vertexBallImage src f₁) s ⊆ c.source)
+    (hEc : splitDiskImage src f₁ e ⊆ c.source) (hDc : Dj ⊆ c.source)
     (k : OpenPartialHomeomorph E3 (Plane × ℝ))
     (hk : IsPiecewiseAffineOn k k.source) (hki : IsPiecewiseAffineOn k.symm k.target)
     (hDk : c '' Dj ⊆ k.source)
     (hS : ∀ x ∈ k.source,
-      x ∈ c '' (frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ c.source) ↔
+      x ∈ c '' (frontier (⋃ w, vertexBallImage src f₁ w) ∩ c.source) ↔
         (k x).2 = 0)
-    (hEs : ∀ x ∈ (c '' section34SplitDiskImage srcBd f₁ e) ∩ k.source,
-      x ∈ c '' (frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ c.source))
+    (hEs : ∀ x ∈ (c '' splitDiskImage srcBd f₁ e) ∩ k.source,
+      x ∈ c '' (frontier (⋃ w, vertexBallImage src f₁ w) ∩ c.source))
     {V : Set Plane} (hV : IsOpen V) (hDV : (fun x => (k x).1) '' (c '' Dj) ⊆ V) :
     ∃ (Q A C : Set Plane) (α β : ℝ → Plane) (p q : Plane),
       IsPLBall 2 Q ∧ (fun x => (k x).1) '' (c '' Dj) ⊆ interior Q ∧ Q ⊆ V ∧
@@ -64,14 +64,14 @@ theorem exists_section34BigonCrosscutNeighborhood (hh : IsEmbedding (U.domRestri
       (fun x => (k x).1) '' (c '' Bb) = {p, q} ∧
       ∀ z ∈ Q, (z, (0 : ℝ)) ∈ k.target ∧
         (k.symm (z, 0) ∈ c ''
-          (fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w)) ↔ z ∈ A) ∧
-        (k.symm (z, 0) ∈ c '' section34SplitDiskImage srcBd f₁ e ↔ z ∈ C) := by
+          (fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w)) ↔ z ∈ A) ∧
+        (k.symm (z, 0) ∈ c '' splitDiskImage srcBd f₁ e ↔ z ∈ C) := by
   classical
   obtain ⟨hfcell, -, -, -, -, hcross, -, hfinite, -, -⟩ := id hinv
   obtain ⟨-, -, hf₁, -, -, -, -, -, -, -, -, -, -, -⟩ := id hgraph
-  let S := c '' (frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ c.source)
-  let T := c '' (fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w))
-  let E := c '' section34SplitDiskImage srcBd f₁ e
+  let S := c '' (frontier (⋃ w, vertexBallImage src f₁ w) ∩ c.source)
+  let T := c '' (fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w))
+  let E := c '' splitDiskImage srcBd f₁ e
   let D := c '' Dj
   let f : E3 → Plane := fun x => (k x).1
   have hfbc := (hfcell s).boundary_subset.trans hfc
@@ -92,10 +92,10 @@ theorem exists_section34BigonCrosscutNeighborhood (hh : IsEmbedding (U.domRestri
   have hγne : γ 0 ≠ γ 1 := fun h => zero_ne_one
     (hγ.bijOn.injOn ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩ h)
   obtain ⟨A₀, r, O₁, hr, hA₀, hDA₀, hrends, hO₁, hDO₁, hO₁k, hO₁T⟩ :=
-    exists_section34BigonTraceArc hh hcut hctrl hgraph hinv s hB hDB hDS hc hfc hTc hDc
+    exists_bigonTraceArc hh hcut hctrl hgraph hinv s hB hDB hDS hc hfc hTc hDc
       k.open_source hDk
   obtain ⟨C₀, t, O₂, ht, hC₀, hDC₀, htends, hO₂, hDO₂, hO₂k, hO₂E⟩ :=
-    exists_section34BigonSplittingArc hcut hgraph hB' hDB' hc hEc hDc k.open_source hDk
+    exists_bigonSplittingArc hcut hgraph hB' hDB' hc hEc hDc k.open_source hDk
   have hDz : ∀ x ∈ D, (k x).2 = 0 := by
     rintro _ ⟨y, hy, rfl⟩
     exact (hS _ (hDk ⟨y, hy, rfl⟩)).mp ⟨y, ⟨hDS hy, hDc hy⟩, rfl⟩
@@ -167,7 +167,7 @@ theorem exists_section34BigonCrosscutNeighborhood (hh : IsEmbedding (U.domRestri
     have hyE := (hDB'.symm ▸ hyB').2
     obtain ⟨c', hc', hyc', hcr⟩ := hcross s e y ⟨hyF, hyE⟩
     have hcr' := hcr.image_chart_of_mem_maximalAtlas hc hc' (hDc (hBbD hy)) hyc'
-    have hTc' : fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w) ⊆
+    have hTc' : fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w) ⊆
         c.source := inter_subset_left.trans hfbc
     rw [inter_eq_left.mpr hTc', inter_eq_left.mpr hEbc, hyx] at hcr'
     have hcr'' : HasPLCurveCrossingOnAt S A₀ C₀ x := by

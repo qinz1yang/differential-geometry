@@ -139,7 +139,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_piercing_empty_band_components
+theorem exists_piercing_empty_band_components
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -168,7 +168,7 @@ theorem exists_section34_piercing_empty_band_components
           (G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1) x) =
           (u ∘ φ) '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) := by
   obtain ⟨i, hi, j, hj, hij, P, u, φ, hP, hu, hφ, hφP, hφA, hφ₀, hφ₁, hempty⟩ :=
-    exists_section34_piercing_empty_annular_band hprep hpack e hlt hess
+    exists_piercing_empty_annular_band hprep hpack e hlt hess
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAa, hBb, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, hboundary, -, -, -, hGcp, -, -, -, -, -, -, hPg, -⟩ := hpack
   have hmaps : MapsTo φ (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) P :=

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGate6d
+public import DifferentialGeometry.Geometry.Collapse.ClosedRowsOfSlimExitAt3
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesHorizontal
 
 @[expose] public section
@@ -55,7 +55,7 @@ def cornerDescent_at3
       obtain ⟨_, p, hp, rfl⟩ := Rw.fibre_nonempty (G.rimBase e.1)
       exact ⟨p, hp⟩)
 
-theorem closed_rows_gate6e (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+theorem closed_rows_of_slim_corner_descent (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
     (faces : JunctionFaceExitWithCharts (S.stagesAtZ B hT hεr A)
       (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
@@ -74,7 +74,7 @@ theorem closed_rows_gate6e (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_gate6d B hT hNb hcw hεr A Htail hK faces rims
+  S.closed_rows_of_slim_exit_three B hT hNb hcw hεr A Htail hK faces rims
     (fun e => S.cornerDescent_at3 B hT hεr A hK _ _ _ rfl faces.facts rims e) hrank
 
 end At

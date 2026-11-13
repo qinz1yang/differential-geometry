@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_distinguished_interior_anchors
+theorem exists_distinguished_interior_anchors
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -36,8 +36,8 @@ theorem exists_section34_distinguished_interior_anchors
         z ∈ connectedComponentIn (G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1) a) ∧
       ∀ z ∈ G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1, z ∉ Tp e →
         z ∈ connectedComponentIn (G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) b := by
-  have hlocal := section34_inside_local_sides hprep hpack e
-  have hBclosed := (section34_second_annulus_isCompact hprep hpack e).isClosed
+  have hlocal := inside_local_sides hprep hpack e
+  have hBclosed := (second_annulus_isCompact hprep hpack e).isClosed
   obtain ⟨-, -, -, -, hCp, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hG, -, -, -, hin, hout, -⟩ := hpack
   obtain ⟨a, ha, hside⟩ := hin e
@@ -56,7 +56,7 @@ theorem exists_section34_distinguished_interior_anchors
   rw [← connectedComponentIn_eq hza]
   exact hside w hw hwT
 
-theorem section34_trace_free_component_trapped_of_anchor_avoidance
+theorem trace_free_component_trapped_of_anchor_avoidance
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -74,15 +74,15 @@ theorem section34_trace_free_component_trapped_of_anchor_avoidance
       (G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1) y)) :
     closure (connectedComponentIn
       (G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1) y) ⊆ Tp e := by
-  have hclosed := (section34_inner_tube_isCompact hprep hpack e).isClosed
+  have hclosed := (inner_tube_isCompact hprep hpack e).isClosed
   apply closure_minimal ?_ hclosed
   intro z hz
   by_contra hzT
   have hzB := (connectedComponentIn_subset _ _ hz).1
-  rcases section34_trace_free_component_side hprep hpack e y with hin | hout
+  rcases trace_free_component_side hprep hpack e y with hin | hout
   · have hyi := hin (mem_connectedComponentIn hy)
     have hzclosed := hinside z ⟨hzB, interior_subset (hin hz)⟩ hzT
-    have heq := section34_inside_component_closure_eq hprep hpack e y ⟨hy.1, hyi⟩
+    have heq := inside_component_closure_eq hprep hpack e y ⟨hy.1, hyi⟩
     have hzcomp := heq ▸ subset_closure hz
     have hacomp : a ∈ connectedComponentIn
         (G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1) y := by
@@ -91,7 +91,7 @@ theorem section34_trace_free_component_trapped_of_anchor_avoidance
     exact havoidA (heq.symm ▸ hacomp)
   · have hyo := hout (mem_connectedComponentIn hy)
     have hzclosed := houtside z ⟨hzB, hout hz⟩ hzT
-    have heq := section34_trace_free_component_eq_outside hprep hpack e y ⟨hy.1, hyo⟩
+    have heq := trace_free_component_eq_outside hprep hpack e y ⟨hy.1, hyo⟩
     have hzcomp := heq ▸ hz
     have hbcomp : b ∈ connectedComponentIn
         (G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) y := by
@@ -99,7 +99,7 @@ theorem section34_trace_free_component_trapped_of_anchor_avoidance
       exact mem_connectedComponentIn hb
     exact havoidB (subset_closure (heq.symm ▸ hbcomp))
 
-theorem section34_region_subset_inner_tube_of_anchor_avoidance
+theorem region_subset_inner_tube_of_anchor_avoidance
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -117,9 +117,9 @@ theorem section34_region_subset_inner_tube_of_anchor_avoidance
       connectedComponentIn
         (G (ends e).2 '' CpBd (ends e).2 \ G (ends e).1 '' CpBd (ends e).1) z ⊆ R)
     (haR : a ∉ R) (hbR : b ∉ R) : R ⊆ G (ends e).2 '' Bb e ∩ Tp e := by
-  have hinsideEq := section34_inside_component_closure_eq hprep hpack e
-  have houtsideEq := section34_trace_free_component_eq_outside hprep hpack e
-  have hann := (section34_piercing_annuli hprep hpack e).2
+  have hinsideEq := inside_component_closure_eq hprep hpack e
+  have houtsideEq := trace_free_component_eq_outside hprep hpack e
+  have hann := (piercing_annuli hprep hpack e).2
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, htrace, -, hends, -, hG, -⟩ := hpack
   have hBbB : G (ends e).2 '' Bb e ⊆ G (ends e).2 '' CpBd (ends e).2 :=

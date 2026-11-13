@@ -21,10 +21,10 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M}
 
-noncomputable def section34GraphResidualCell (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
+noncomputable def graphResidualCell (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
     (t : Finset Ea) : Set M :=
   closure (simplexBody 𝒦 t \ ⋃ w : VertexIndex 𝒦 𝒦',
-    section34GraphVertexCell 𝒦 𝒦' w)
+    graphVertexCell 𝒦 𝒦' w)
 
 variable [T2Space M] {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
@@ -34,25 +34,25 @@ private theorem isCompact_simplexBody_of_mem_faces {t : Finset Ea}
   (t.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).image_of_continuousOn
     (𝒦.continuousOn.mono (𝒦.complex.convexHull_subset_space ht))
 
-theorem section34GraphResidualCell_subset_simplexBody {t : Finset Ea}
-    (ht : t ∈ 𝒦.complex.faces) : section34GraphResidualCell 𝒦 𝒦' t ⊆ simplexBody 𝒦 t :=
+theorem graphResidualCell_subset_simplexBody {t : Finset Ea}
+    (ht : t ∈ 𝒦.complex.faces) : graphResidualCell 𝒦 𝒦' t ⊆ simplexBody 𝒦 t :=
   closure_minimal sdiff_subset (isCompact_simplexBody_of_mem_faces ht).isClosed
 
-theorem isCompact_section34GraphResidualCell {t : Finset Ea}
-    (ht : t ∈ 𝒦.complex.faces) : IsCompact (section34GraphResidualCell 𝒦 𝒦' t) :=
+theorem isCompact_graphResidualCell {t : Finset Ea}
+    (ht : t ∈ 𝒦.complex.faces) : IsCompact (graphResidualCell 𝒦 𝒦' t) :=
   (isCompact_simplexBody_of_mem_faces ht).of_isClosed_subset isClosed_closure
-    (section34GraphResidualCell_subset_simplexBody ht)
+    (graphResidualCell_subset_simplexBody ht)
 
-theorem section34GraphResidualCell_subset {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) :
-    section34GraphResidualCell 𝒦 𝒦' t ⊆ U := by
+theorem graphResidualCell_subset {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) :
+    graphResidualCell 𝒦 𝒦' t ⊆ U := by
   rintro x hx
-  obtain ⟨y, hy, rfl⟩ := section34GraphResidualCell_subset_simplexBody ht hx
+  obtain ⟨y, hy, rfl⟩ := graphResidualCell_subset_simplexBody ht hx
   exact 𝒦.bijOn.mapsTo (𝒦.complex.convexHull_subset_space ht hy)
 
-theorem locallyFinite_section34GraphResidualCell
+theorem locallyFinite_graphResidualCell
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) (k : ℕ) :
     ∀ x ∈ U, ∃ V ∈ 𝓝 x, {s : SimplexIndex 𝒦 k |
-      (section34GraphResidualCell 𝒦 𝒦' s.1 ∩ V).Nonempty}.Finite := by
+      (graphResidualCell 𝒦 𝒦' s.1 ∩ V).Nonempty}.Finite := by
   have hlf : LocallyFinite fun s : SimplexIndex 𝒦 k =>
       (Subtype.val : U → M) ⁻¹' simplexBody 𝒦 s.1 := by
     let f : SimplexIndex 𝒦 k → 𝒦.complex.faces := fun s => ⟨s.1, s.2.1⟩
@@ -65,17 +65,17 @@ theorem locallyFinite_section34GraphResidualCell
   obtain ⟨W, hW, hWV⟩ := Filter.mem_comap.mp hV
   refine ⟨W, hW, hfin.subset ?_⟩
   rintro s ⟨y, hy, hyW⟩
-  exact ⟨⟨y, section34GraphResidualCell_subset s.2.1 hy⟩,
-    section34GraphResidualCell_subset_simplexBody s.2.1 hy, hWV hyW⟩
+  exact ⟨⟨y, graphResidualCell_subset s.2.1 hy⟩,
+    graphResidualCell_subset_simplexBody s.2.1 hy, hWV hyW⟩
 
-theorem eq_iUnion_section34GraphVertexCell_union_residuals [FiniteDimensional ℝ Ea]
+theorem eq_iUnion_graphVertexCell_union_residuals [FiniteDimensional ℝ Ea]
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex) :
-    U = (⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w) ∪
-      ⋃ t : SimplexIndex 𝒦 4, section34GraphResidualCell 𝒦 𝒦' t.1 := by
+    U = (⋃ w : VertexIndex 𝒦 𝒦', graphVertexCell 𝒦 𝒦' w) ∪
+      ⋃ t : SimplexIndex 𝒦 4, graphResidualCell 𝒦 𝒦' t.1 := by
   apply Subset.antisymm
   · intro x hx
-    by_cases hxN : x ∈ ⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w
+    by_cases hxN : x ∈ ⋃ w : VertexIndex 𝒦 𝒦', graphVertexCell 𝒦 𝒦' w
     · exact Or.inl hxN
     · obtain ⟨p, hp, rfl⟩ := 𝒦.bijOn.surjOn hx
       obtain ⟨s, hs, hps⟩ := 𝒦.complex.mem_space_iff.mp hp
@@ -83,18 +83,18 @@ theorem eq_iUnion_section34GraphVertexCell_union_residuals [FiniteDimensional �
       refine Or.inr (mem_iUnion.mpr ⟨⟨t, ht, hcard⟩, subset_closure ⟨?_, hxN⟩⟩)
       exact ⟨p, convexHull_mono (Finset.coe_subset.mpr hst) hps, rfl⟩
   · refine union_subset (iUnion_subset fun w => ?_)
-      (iUnion_subset fun t => section34GraphResidualCell_subset t.2.1)
-    exact (section34GraphVertexCell_subset_carrierSupport w).trans
-      ((locallyFinite_section34CarrierSupport 𝒦').1 w.1)
+      (iUnion_subset fun t => graphResidualCell_subset t.2.1)
+    exact (graphVertexCell_subset_carrierSupport w).trans
+      ((locallyFinite_carrierSupport 𝒦').1 w.1)
 
 open Classical in
-theorem image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell
+theorem image_closure_sdiff_derivedNeighborhood_eq_graphResidualCell
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) :
     𝒦'.map '' closure (convexHull ℝ (t : Set Ea) \
       (derivedNeighborhood 𝒦'.complex
         (restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦))).space) =
-      section34GraphResidualCell 𝒦 𝒦' t := by
+      graphResidualCell 𝒦 𝒦' t := by
   let P := convexHull ℝ (t : Set Ea)
   let N := (derivedNeighborhood 𝒦'.complex
     (restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦))).space
@@ -117,12 +117,12 @@ theorem image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell
       have hxy' : 𝒦'.map x = y := by simpa only [hmap] using hxy
       exact ⟨x, ⟨hxP, fun hxN => hyN ⟨x, hxN, hxy'⟩⟩, hxy'⟩
   change 𝒦'.map '' closure (P \ N) = _
-  rw [himage, hdiff, section34GraphResidualCell, iUnion_section34GraphVertexCell]
+  rw [himage, hdiff, graphResidualCell, iUnion_graphVertexCell]
 
-theorem exists_isPLCellOn_section34GraphResidualTriangle [FiniteDimensional ℝ Ea]
+theorem exists_isPLCellOn_graphResidualTriangle [FiniteDimensional ℝ Ea]
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (s : SimplexIndex 𝒦 3) :
-    ∃ B, IsPLCellOn 2 (section34GraphResidualCell 𝒦 𝒦' s.1) B := by
+    ∃ B, IsPLCellOn 2 (graphResidualCell 𝒦 𝒦' s.1) B := by
   classical
   let N := (derivedNeighborhood 𝒦'.complex
     (restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦))).space
@@ -133,7 +133,7 @@ theorem exists_isPLCellOn_section34GraphResidualTriangle [FiniteDimensional ℝ 
   obtain ⟨B, hB⟩ := 𝒦'.exists_isPLCellOn_image
     (hcl.trans ((𝒦.complex.convexHull_subset_space s.2.1).trans hsub.space_eq.symm.subset))
     (by omega) hball
-  rw [image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell hsub hmap s.2.1] at hB
+  rw [image_closure_sdiff_derivedNeighborhood_eq_graphResidualCell hsub hmap s.2.1] at hB
   exact ⟨B, hB⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

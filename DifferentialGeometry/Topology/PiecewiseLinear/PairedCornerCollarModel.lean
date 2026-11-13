@@ -27,7 +27,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_paired_filling_model_regions
+theorem paired_filling_model_regions
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -47,12 +47,12 @@ theorem section34_paired_filling_model_regions
     {f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
     (hC : ∀ k, IsPolyhedron (C k)) (hCP : ∀ k, C k ⊆ interior P)
     (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
-    (haxis : ∀ k, u '' (f k '' section34MarkedAxis) = ![Pg e i, Pg e j] k)
-    (hfirst : ∀ k, u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
+    (haxis : ∀ k, u '' (f k '' markedAxis) = ![Pg e i, Pg e j] k)
+    (hfirst : ∀ k, u '' (f k '' (markedRibbon 0 ∪ markedRibbon 2)) =
       u '' C k ∩ G (ends e).1 '' CpBd (ends e).1)
-    (hsecond : ∀ k, u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+    (hsecond : ∀ k, u '' (f k '' (markedRibbon 1 ∪ markedRibbon 3)) =
       u '' C k ∩ G (ends e).2 '' CpBd (ends e).2)
-    (hpages : ∀ k, ∀ l : Fin 4, u '' (f k '' section34MarkedRibbon l) = u '' C k ∩
+    (hpages : ∀ k, ∀ l : Fin 4, u '' (f k '' markedRibbon l) = u '' C k ∩
       ![G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' Cp (ends e).2,
         G (ends e).2 '' CpBd (ends e).2 ∩ G (ends e).1 '' Cp (ends e).1,
         G (ends e).1 '' CpBd (ends e).1 \ interior (G (ends e).2 '' Cp (ends e).2),
@@ -60,7 +60,7 @@ theorem section34_paired_filling_model_regions
     (hJC : ∀ k, ![Pg e i, Pg e j] k ⊆ interior (u '' C k)) :
     let X := closure (interior (P ∩ u ⁻¹' (G (ends e).1 '' Cp (ends e).1)))
     let Y := closure (interior (P ∩ u ⁻¹' (G (ends e).2 '' Cp (ends e).2)))
-    let Z := (f 0 '' section34MarkedAxis) ∪ (f 1 '' section34MarkedAxis)
+    let Z := (f 0 '' markedAxis) ∪ (f 1 '' markedAxis)
     R.space ⊆ interior P ∧ IsClosed X ∧ IsClosed Y ∧
       closure (interior X) = X ∧ closure (interior Y) = Y ∧
       IsClosed R.space ∧ closure (interior R.space) = R.space ∧
@@ -68,11 +68,11 @@ theorem section34_paired_filling_model_regions
       R.space ∩ frontier X ⊆ frontier R.space ∧
       R.space ∩ frontier Y ⊆ frontier R.space ∧
       frontier R.space ⊆ frontier X ∪ frontier Y ∧
-      (∀ k, f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C k ∩ frontier X ∧
-        f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C k ∩ frontier Y ∧
-        (∀ l : Fin 4, f k '' section34MarkedRibbon l = C k ∩
+      (∀ k, f k '' (markedRibbon 0 ∪ markedRibbon 2) = C k ∩ frontier X ∧
+        f k '' (markedRibbon 1 ∪ markedRibbon 3) = C k ∩ frontier Y ∧
+        (∀ l : Fin 4, f k '' markedRibbon l = C k ∩
           ![frontier X ∩ Y, frontier Y ∩ X, frontier X \ interior Y,
-            frontier Y \ interior X] l) ∧ f k '' section34MarkedAxis ⊆ interior (C k)) ∧
+            frontier Y \ interior X] l) ∧ f k '' markedAxis ⊆ interior (C k)) ∧
       IsPolyhedron Z ∧ Z ⊆ frontier R.space ∧
       Z = Function.invFunOn u P '' (Pg e i ∪ Pg e j) := by
   let X := closure (interior (P ∩ u ⁻¹' (G (ends e).1 '' Cp (ends e).1)))
@@ -80,7 +80,7 @@ theorem section34_paired_filling_model_regions
   let τ := Function.invFunOn u P
   have hleft : LeftInvOn τ u P := hu.injOn.leftInvOn_invFunOn
   obtain ⟨hRint, hX, hY, hregX, hregY, -, hclosedR, hregR, hconnR, -, -, hRX, hRY, hFR, -⟩ :=
-    section34_filling_regions hprep hpack e hu hmodel R hR hsolid hRP hRT
+    filling_regions hprep hpack e hu hmodel R hR hsolid hRP hRT
       hfront hcontactA hcontactB (subset_union_left.trans hJDF)
   obtain ⟨-, -, -, -, hCp, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGp, -⟩ := hpack
@@ -95,9 +95,9 @@ theorem section34_paired_filling_model_regions
     rw [← hcellB.sdiff_boundary_eq_interior]
     exact hcellB.closure_sdiff_boundary
   have hcanonical (k : Fin 2) :
-      f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C k ∩ frontier X ∧
-      f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C k ∩ frontier Y ∧
-      ∀ l : Fin 4, f k '' section34MarkedRibbon l = C k ∩
+      f k '' (markedRibbon 0 ∪ markedRibbon 2) = C k ∩ frontier X ∧
+      f k '' (markedRibbon 1 ∪ markedRibbon 3) = C k ∩ frontier Y ∧
+      ∀ l : Fin 4, f k '' markedRibbon l = C k ∩
         ![frontier X ∩ Y, frontier Y ∩ X, frontier X \ interior Y, frontier Y \ interior X] l := by
     have hA := hfirst k
     have hB := hsecond k
@@ -106,23 +106,23 @@ theorem section34_paired_filling_model_regions
     rw [hcellB.boundary_eq_frontier] at hB hpg
     exact hu.crossing_traces_of_image hP.isPolyhedron.isClosed (hCP k) (hf k)
       hcellA.isCompact.isClosed hcellB.isCompact.isClosed hregA hregB hA hB hpg
-  have haxisSub : section34MarkedAxis ⊆ spliceCylinder :=
-    (section34_marked_axis_subset_ribbon 0).trans (section34_marked_ribbon_subset_cylinder 0)
-  have haxisIn (k : Fin 2) : f k '' section34MarkedAxis ⊆ C k :=
+  have haxisSub : markedAxis ⊆ spliceCylinder :=
+    (marked_axis_subset_ribbon 0).trans (marked_ribbon_subset_cylinder 0)
+  have haxisIn (k : Fin 2) : f k '' markedAxis ⊆ C k :=
     (image_mono haxisSub).trans (hf k).image_eq.subset
-  have haxisInt (k : Fin 2) : f k '' section34MarkedAxis ⊆ interior (C k) := by
+  have haxisInt (k : Fin 2) : f k '' markedAxis ⊆ interior (C k) := by
     intro x hx
     have hux := hJC k ((haxis k).subset (mem_image_of_mem u hx))
     rw [← hu.image_interior_of_isCompact_subset_interior (hC k).isCompact (hCP k)] at hux
     obtain ⟨y, hy, heq⟩ := hux
     exact hu.injOn (interior_subset (hCP k (interior_subset hy)))
       (interior_subset (hCP k (haxisIn k hx))) heq ▸ hy
-  have haxisBack (k : Fin 2) : f k '' section34MarkedAxis = τ '' (![Pg e i, Pg e j] k) := by
+  have haxisBack (k : Fin 2) : f k '' markedAxis = τ '' (![Pg e i, Pg e j] k) := by
     rw [← haxis k, image_image]
     symm
     exact (image_congr fun x hx => hleft (interior_subset (hCP k (haxisIn k hx)))).trans
       (image_id' _)
-  have haxisFront (k : Fin 2) : f k '' section34MarkedAxis ⊆ frontier R.space := by
+  have haxisFront (k : Fin 2) : f k '' markedAxis ⊆ frontier R.space := by
     intro x hx
     have hux := (haxis k).subset (mem_image_of_mem u hx)
     have hJ : ![Pg e i, Pg e j] k ⊆ D ∩ F := by
@@ -133,10 +133,10 @@ theorem section34_paired_filling_model_regions
     have hyx' : y = x := hu.injOn (hRP hy) (interior_subset (hCP k (haxisIn k hx))) hyx
     have hxR : x ∈ R.space := hyx' ▸ hy
     have hxX : x ∈ frontier X := ((hcanonical k).1.subset
-      (image_mono ((section34_marked_axis_subset_ribbon 0).trans subset_union_left) hx)).2
+      (image_mono ((marked_axis_subset_ribbon 0).trans subset_union_left) hx)).2
     exact hRX ⟨hxR, hxX⟩
-  have haxisPoly (k : Fin 2) : IsPolyhedron (f k '' section34MarkedAxis) := by
-    have hp : IsPolyhedron section34MarkedAxis :=
+  have haxisPoly (k : Fin 2) : IsPolyhedron (f k '' markedAxis) := by
+    have hp : IsPolyhedron markedAxis :=
       (isHPolytope_singleton (0 : ℝ × ℝ)).isPolyhedron.prod isHPolytope_Icc.isPolyhedron
     exact ((hf k).isPiecewiseAffineOn.mono_of_isPolyhedron hp haxisSub).isPolyhedron_image hp
   refine ⟨hRint, hX, hY, hregX, hregY, hclosedR, hregR, hconnR, hRX, hRY, hFR,

@@ -31,7 +31,7 @@ namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.Surgery (PreparedSpatialChain)
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
 
-theorem a12EnhancedFull_v11m_hpc_hcol
+theorem enhanced_surgery_full_existence_of_three_residual_estimates
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∀ (_hresJF :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
@@ -610,7 +610,7 @@ theorem a12EnhancedFull_v11m_hpc_hcol
     lt_min (lt_min (lt_min (εSel_pos.{u} Γ Γf) hε₀G) hε₁)
       (lt_min DifferentialGeometry.RicciFlow.LongTime.εProf_pos.{u} (DifferentialGeometry.RicciFlow.LongTime.epsilon0_pos.{u} _ _ _ _))
   obtain ⟨Rn, mn, hslot⟩ := DifferentialGeometry.RicciFlow.LongTime.largerBallScalarAt_of_recentData.{u} P g
-  exact DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_collar_hcap P g Rn mn hslot
+  exact DifferentialGeometry.RicciFlow.LongTime.enhanced_surgery_full_existence_of_capped_collar P g Rn mn hslot
     (canonicalLateTimeCore_of_joint_gap_resolvents_collar P g e' hpos
       (fun _ _ => 4) (fun _ _ => le_rfl)
       (fun {pB Γ Γf} hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc =>

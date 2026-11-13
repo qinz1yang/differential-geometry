@@ -47,10 +47,10 @@ theorem exists_nested_torus_of_deleted_family
     (hDvQ : ∀ w, Dv w ⊆ Q w)
     (hDnbhd : (⋃ w, Dv w) ∈ nhdsSet (h '' graphSkeletonSpace 𝒦)) :
     ∀ s : SimplexIndex 𝒦 3,
-      ∃ (S₁ Te : Set E3) (Φ : section34FaceTorus Dv s ≃ₜ Te),
-        section34FaceTorus Dv s ⊆ (ct s).source ∧
-        (∀ y : section34FaceTorus Dv s, (Φ y : E3) = ct s (y : M₂)) ∧
-        (∀ y : section34FaceTorus Dv s, (y : M₂) ∈ h '' simplexRim 𝒦 s.1 ↔
+      ∃ (S₁ Te : Set E3) (Φ : faceTorus Dv s ≃ₜ Te),
+        faceTorus Dv s ⊆ (ct s).source ∧
+        (∀ y : faceTorus Dv s, (Φ y : E3) = ct s (y : M₂)) ∧
+        (∀ y : faceTorus Dv s, (y : M₂) ∈ h '' simplexRim 𝒦 s.1 ↔
           (Φ y : E3) ∈ ct s '' (h '' simplexRim 𝒦 s.1)) ∧
         IsTopologicalSolidTorus S₁ ∧ IsCombinatorialSolidTorus Te ∧
         S₁ ⊆ interior Te ∧ Te ⊆ interior (Sd s) ∧
@@ -59,28 +59,28 @@ theorem exists_nested_torus_of_deleted_family
         ct s '' (h '' simplexRim 𝒦 s.1) ⊆ Te := by
   intro s
   obtain ⟨hct, hQc⟩ := htor.1 s
-  have hTQ : section34FaceTorus Dv s ⊆
+  have hTQ : faceTorus Dv s ⊆
       ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w := by
     intro y hy
-    obtain ⟨w, hw, hyw⟩ := mem_section34FaceTorus_iff.mp hy
+    obtain ⟨w, hw, hyw⟩ := mem_faceTorus_iff.mp hy
     exact mem_iUnion₂.mpr ⟨w, hw, hDvQ w hyw⟩
   have hTc := hTQ.trans hQc
-  let Te := ct s '' section34FaceTorus Dv s
+  let Te := ct s '' faceTorus Dv s
   have hTe : IsCombinatorialSolidTorus Te :=
     isCombinatorialSolidTorus_image_face_of_deleted_family hsubdiv hmap hends
       hDv hDd hDmeet hDadj hDddisj s hct hTc
   have hTeSd : Te ⊆ interior (Sd s) := (image_mono hTQ).trans (htor.2.2.2.1 s)
-  have hJT : h '' simplexRim 𝒦 s.1 ⊆ interior (section34FaceTorus Dv s) :=
+  have hJT : h '' simplexRim 𝒦 s.1 ⊆ interior (faceTorus Dv s) :=
     face_rim_subset_interior_of_deleted_family hQsep hQlf htor hDv hDvQ hDnbhd s
   have hJc : h '' simplexRim 𝒦 s.1 ⊆ (ct s).source :=
     hJT.trans (interior_subset.trans hTc)
   have hJTe : ct s '' (h '' simplexRim 𝒦 s.1) ⊆ interior Te := by
-    change ct s '' (h '' simplexRim 𝒦 s.1) ⊆ interior (ct s '' section34FaceTorus Dv s)
+    change ct s '' (h '' simplexRim 𝒦 s.1) ⊆ interior (ct s '' faceTorus Dv s)
     rw [← (ct s).image_interior_of_subset_source hTc]
     exact image_mono hJT
   obtain ⟨S₁, hS₁, hS₁Te, -, hshell, hspine⟩ :=
     (htor.2.2.1 s).2.exists_inner_torus_of_isOpen isOpen_interior hJTe
-  let Φ : section34FaceTorus Dv s ≃ₜ Te :=
+  let Φ : faceTorus Dv s ≃ₜ Te :=
     (ct s).homeomorphOfImageSubsetSource hTc rfl
   refine ⟨S₁, Te, Φ, hTc, fun _ => rfl, ?_, hS₁, hTe, hS₁Te, hTeSd, hshell, hspine,
     hJTe.trans interior_subset⟩

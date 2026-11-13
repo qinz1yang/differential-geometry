@@ -37,7 +37,7 @@ end At
 
 end ClosedChainOrientedRowsSource
 
-theorem register_yields_closed_rows_gate4 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem register_yields_closed_rows_of_face_descent_and_junction_rims (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
@@ -80,7 +80,7 @@ theorem register_yields_closed_rows_gate4 (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
           ⟨M, hM.1, fun x₀ => (hM.2 x₀).elim fun S hS =>
             hS.2.1.elim fun N =>
               ⟨S, hS.1, N, hS.2.2, fun B Ab X hsat faces rims hdesc hrank =>
-                @ClosedChainOrientedRowsSource.closed_rows_gate4 K T R (Wseq m)
+                @ClosedChainOrientedRowsSource.closed_rows_of_face_descent_and_junction_rims K T R (Wseq m)
                   (gseq m) M δ εr Λz S B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
                   ((hS.2.2 B).facts (S.goodCut B N.strategy_below N.eps_lt)) X hsat
                   faces rims hdesc hrank⟩⟩⟩⟩⟩

@@ -65,19 +65,19 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 theorem FaceBallInvariants.curve_crossing_trace_circle_in_chart
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
     (s : SimplexIndex 𝒦 3) {J : Set M₂}
     (hJ : IsPolyhedralSphere (n := 3) 1 J)
-    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w))
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w))
     (e : EdgeIndex 𝒦 𝒦') {x : M₂}
-    (hx : x ∈ J ∩ section34SplitDiskImage srcBd f₁ e) :
+    (hx : x ∈ J ∩ splitDiskImage srcBd f₁ e) :
     ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, x ∈ c.source ∧
       HasPLCurveCrossingOnAt
-        (c '' (frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ c.source))
-        (c '' (J ∩ c.source)) (c '' (section34SplitDiskImage srcBd f₁ e ∩ c.source)) (c x) := by
+        (c '' (frontier (⋃ w, vertexBallImage src f₁ w) ∩ c.source))
+        (c '' (J ∩ c.source)) (c '' (splitDiskImage srcBd f₁ e ∩ c.source)) (c x) := by
   obtain ⟨ι, hι, F, hF, hdis, htrace, -⟩ :=
     exists_finite_section34Trace_circles_of_crossings hcut hgraph hinv s
   have : Finite ι := hι
@@ -90,24 +90,24 @@ theorem FaceBallInvariants.curve_crossing_trace_circle_in_chart
   exact OpenPartialHomeomorph.eventually_mem_image_inter_source_of_eventually c hxc hloc
 
 theorem FaceBallInvariants.curve_crossing_face_torus_in_chart
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
     (s : SimplexIndex 𝒦 3) {J : Set M₂}
     (hJ : IsPolyhedralSphere (n := 3) 1 J)
-    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w))
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w))
     (e : EdgeIndex 𝒦 𝒦') {x : M₂}
-    (hx : x ∈ J ∩ section34SplitDiskImage srcBd f₁ e) :
+    (hx : x ∈ J ∩ splitDiskImage srcBd f₁ e) :
     ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, x ∈ c.source ∧
       HasPLCurveCrossingOnAt
-        (c '' (frontier (section34FaceTorus (section34VertexBallImage src f₁) s) ∩ c.source))
-        (c '' (J ∩ c.source)) (c '' (section34SplitDiskImage srcBd f₁ e ∩ c.source)) (c x) := by
+        (c '' (frontier (faceTorus (vertexBallImage src f₁) s) ∩ c.source))
+        (c '' (J ∩ c.source)) (c '' (splitDiskImage srcBd f₁ e ∩ c.source)) (c x) := by
   obtain ⟨c, hc, hxc, hcross⟩ :=
     hinv.curve_crossing_trace_circle_in_chart hcut hgraph s hJ hJT e hx
-  have hT := section34Trace_subset_faceTorus hcut hgraph.2.2.1 hinv s (hJT hx.1)
-  have hN : x ∈ ⋃ w, section34VertexBallImage src f₁ w := by
-    obtain ⟨w, -, hxw⟩ := mem_section34FaceTorus_iff.mp hT
+  have hT := trace_subset_faceTorus hcut hgraph.2.2.1 hinv s (hJT hx.1)
+  have hN : x ∈ ⋃ w, vertexBallImage src f₁ w := by
+    obtain ⟨w, -, hxw⟩ := mem_faceTorus_iff.mp hT
     exact mem_iUnion.mpr ⟨w, hxw⟩
   have hlocal := eventually_mem_frontier_vertexUnion_iff_faceTorus hcut hgraph.2.2.1 hinv s
     ⟨(hinv.1 s).boundary_subset (hJT hx.1).1, hN⟩

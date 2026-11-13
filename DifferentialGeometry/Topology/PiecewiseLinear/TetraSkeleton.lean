@@ -67,7 +67,7 @@ theorem map_mem_graphSkeletonSpace_of_mem_segment {x y p : Ea}
   refine mem_iUnion₂.mpr ⟨{x, y}, ⟨h, Finset.card_le_two⟩, p, ?_, rfl⟩
   rwa [Finset.coe_pair, convexHull_pair]
 
-theorem exists_section34VertexIndex_eq_singleton (hmap : 𝒦'.map = 𝒦.map) {p : Ea}
+theorem exists_vertexIndex_eq_singleton (hmap : 𝒦'.map = 𝒦.map) {p : Ea}
     (hp : ({p} : Finset Ea) ∈ 𝒦'.complex.faces) (hpg : 𝒦.map p ∈ graphSkeletonSpace 𝒦) :
     ∃ w : VertexIndex 𝒦 𝒦', w.1 = {p} := by
   refine ⟨⟨{p}, hp, Finset.card_singleton p, ?_⟩, rfl⟩
@@ -75,7 +75,7 @@ theorem exists_section34VertexIndex_eq_singleton (hmap : 𝒦'.map = 𝒦.map) {
     singleton_subset_iff, hmap] using hpg
 
 open Classical in
-theorem exists_section34EdgeIndex_eq_pair (hmap : 𝒦'.map = 𝒦.map) {p q : Ea}
+theorem exists_edgeIndex_eq_pair (hmap : 𝒦'.map = 𝒦.map) {p q : Ea}
     (hpq : p ≠ q) (h : ({p, q} : Finset Ea) ∈ 𝒦'.complex.faces)
     (hg : ∀ z ∈ segment ℝ p q, 𝒦.map z ∈ graphSkeletonSpace 𝒦) :
     ∃ e : EdgeIndex 𝒦 𝒦', e.1 = {p, q} := by
@@ -84,7 +84,7 @@ theorem exists_section34EdgeIndex_eq_pair (hmap : 𝒦'.map = 𝒦.map) {p q : E
   rw [hmap]
   exact hg z (by simpa only [Finset.coe_pair, convexHull_pair] using hz)
 
-theorem exists_segment_of_incident_section34EdgeIndex
+theorem exists_segment_of_incident_edgeIndex
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) (e : EdgeIndex 𝒦 𝒦')
     (he : Incident e.1 t) :

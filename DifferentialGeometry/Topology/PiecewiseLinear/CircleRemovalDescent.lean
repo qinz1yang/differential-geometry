@@ -54,7 +54,7 @@ abbrev RemovalLe {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U
   S₁ ⊆ S₂ ∧ ∀ w, (∀ e ∈ S₂ \ S₁, ¬ (Sp e ∩ K w).Nonempty) → G₂ w = G₁ w
 
 omit [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-theorem section34RemovalLe_trans {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+theorem removalLe_trans {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     {Sp : EdgeIndex 𝒦 𝒦' → Set M₂} {K : VertexIndex 𝒦 𝒦' → Set M₂}
     {S₁ S₂ S₃ : Set (EdgeIndex 𝒦 𝒦')}
     {G₁ G₂ G₃ : VertexIndex 𝒦 𝒦' → M₁ → M₂}
@@ -77,7 +77,7 @@ variable {U : Set M₁} {h : M₁ → M₂}
   {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
   {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂}
 
-theorem section34PiercingConditions_congr_of_eqOn
+theorem piercingConditions_congr_of_eqOn
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     {cnt : EdgeIndex 𝒦 𝒦' → ℕ} {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
@@ -148,7 +148,7 @@ theorem section34PiercingConditions_congr_of_eqOn
   · rw [him _ _ (hCp w')]
     exact p22 w w' hww'
 
-theorem exists_section34PiercingConditions_count_le_one_of_step
+theorem exists_piercingConditions_count_le_one_of_step
     (hstep : ∀ (G : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : EdgeIndex 𝒦 𝒦' → ℕ)
       (Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
       PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
@@ -194,7 +194,7 @@ theorem exists_section34PiercingConditions_count_le_one_of_step
           exact hx.2
         exact (hoff₂ w hx2).trans hx1
 
-theorem exists_section34RemovalGood_upperBound (K : VertexIndex 𝒦 𝒦' → Set M₂)
+theorem exists_removalGood_upperBound (K : VertexIndex 𝒦 𝒦' → Set M₂)
     (hKfin : ∀ w, {e | (Sp e ∩ K w).Nonempty}.Finite)
     (cnt₀ : EdgeIndex 𝒦 𝒦' → ℕ) (G₀ : VertexIndex 𝒦 𝒦' → M₁ → M₂)
     (c : Set (Set (EdgeIndex 𝒦 𝒦') × (VertexIndex 𝒦 𝒦' → M₁ → M₂) ×
@@ -341,7 +341,7 @@ theorem exists_section34RemovalGood_upperBound (K : VertexIndex 𝒦 𝒦' → S
     by_contra hea
     exact hw e ⟨he, hea⟩ hne
 
-theorem exists_section34RemovalGood_insert
+theorem exists_removalGood_insert
     (hstep : ∀ (G : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : EdgeIndex 𝒦 𝒦' → ℕ)
       (Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
       PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
@@ -372,7 +372,7 @@ theorem exists_section34RemovalGood_insert
   classical
   obtain ⟨hpc, hone, hzero, hoff, hbody⟩ := hgood
   obtain ⟨G₁, cnt₁, Pg₁, hpc₁, hle₁, hfix₁, hoff₁⟩ :=
-    exists_section34PiercingConditions_count_le_one_of_step hstep e₀ (cnt e₀) G cnt Pg hpc le_rfl
+    exists_piercingConditions_count_le_one_of_step hstep e₀ (cnt e₀) G cnt Pg hpc le_rfl
   obtain ⟨-, hGQ, -, -, -, -, -, -, -, -, -, hmark, -⟩ := hpc
   let G₂ : VertexIndex 𝒦 𝒦' → M₁ → M₂ :=
     fun w => if (Sp e₀ ∩ K w).Nonempty then G₁ w else G w
@@ -383,7 +383,7 @@ theorem exists_section34RemovalGood_insert
     · simp only [G₂, ite_eq_right hw]
       exact hoff₁ w ⟨hx, fun hint =>
         hw ⟨G w x, interior_subset hint, hQK w (hGQ w ⟨x, hx, rfl⟩)⟩⟩
-  have hpc₂ := section34PiercingConditions_congr_of_eqOn hprep hG₂ hpc₁
+  have hpc₂ := piercingConditions_congr_of_eqOn hprep hG₂ hpc₁
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, h17, -⟩ := hpc₁
   have hcnt₁ : cnt₁ e₀ = 1 := le_antisymm hle₁ (h17 e₀).1
   refine ⟨G₂, cnt₁, Pg₁, ⟨hpc₂, fun e he => ?_, fun e he => ?_, fun w x hx => ?_,
@@ -408,7 +408,7 @@ theorem exists_section34RemovalGood_insert
   · have hno : ¬ (Sp e₀ ∩ K w).Nonempty := hw e₀ ⟨mem_insert e₀ S, he₀⟩
     exact ite_eq_right hno
 
-theorem exists_section34ProtectedCircleRemoval_of_step
+theorem exists_protectedCircleRemoval_of_step
     (hstep : ∀ (G : VertexIndex 𝒦 𝒦' → M₁ → M₂) (cnt : EdgeIndex 𝒦 𝒦' → ℕ)
       (Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂),
       PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
@@ -467,18 +467,18 @@ theorem exists_section34ProtectedCircleRemoval_of_step
     (fun c hc => by
       rcases c.eq_empty_or_nonempty with hce | hce
       · exact ⟨⟨(∅, G, cnt, Pg), hinit⟩, fun a ha => by rw [hce] at ha; exact ha.elim⟩
-      · obtain ⟨S, G', cnt', Pg', hgood', hub⟩ := exists_section34RemovalGood_upperBound K hKfin
+      · obtain ⟨S, G', cnt', Pg', hgood', hub⟩ := exists_removalGood_upperBound K hKfin
           cnt G (Subtype.val '' c) (hce.image _)
           (by rintro _ ⟨a, -, rfl⟩; exact a.2)
           (by
             rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ hab
             exact hc ha hb fun h => hab (congrArg Subtype.val h))
         exact ⟨⟨(S, G', cnt', Pg'), hgood'⟩, fun a ha => hub a.1 ⟨a, ha, rfl⟩⟩)
-    (fun h₁ h₂ => section34RemovalLe_trans h₁ h₂)
+    (fun h₁ h₂ => removalLe_trans h₁ h₂)
   have hall : ∀ e, e ∈ m.1.1 := by
     intro e
     by_contra he
-    obtain ⟨G', cnt', Pg', hgood', hle⟩ := exists_section34RemovalGood_insert hstep hprep K
+    obtain ⟨G', cnt', Pg', hgood', hle⟩ := exists_removalGood_insert hstep hprep K
       (fun w => (hK w).2.1) cnt G m.2 he
     have hback := hm ⟨(insert e m.1.1, G', cnt', Pg'), hgood'⟩ hle
     exact he (hback.1 (mem_insert e m.1.1))

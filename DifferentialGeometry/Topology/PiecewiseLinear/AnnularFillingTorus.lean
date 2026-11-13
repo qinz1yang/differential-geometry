@@ -47,7 +47,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_annular_filling_frontier_isPLTorus
+theorem annular_filling_frontier_isPLTorus
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -75,7 +75,7 @@ theorem section34_annular_filling_frontier_isPLTorus
       (uD ∘ φ) '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) ∪ F) :
     IsPLTorus (frontier R.space) := by
   obtain ⟨PF, uF, ψ, -, huF, hψ, hψP, hψA, hψ₀, hψ₁, -⟩ :=
-    exists_section34_first_annular_band_of_essential_second_pair hprep hpack e
+    exists_first_annular_band_of_essential_second_pair hprep hpack e
       hi hj hij hiess hjess
   let L := stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1
   have hmaps : MapsTo ψ L PF := fun x hx => hψP ⟨x, hx, rfl⟩
@@ -83,7 +83,7 @@ theorem section34_annular_filling_frontier_isPLTorus
     (huF.continuousOn.comp hψ.isPiecewiseAffineOn.continuousOn hmaps)
     (huF.injOn.comp hψ.bijOn.injOn hmaps)
   rw [hψ₀, hψ₁] at hFann
-  have hFeq := section34_first_band_eq_of_same_essential_ends hprep hpack e hi hj hij
+  have hFeq := first_band_eq_of_same_essential_ends hprep hpack e hi hj hij
     hiess hjess hFann hF hψA hFA
   have hFimage : uF '' (ψ '' L) = F := by rw [← image_comp]; exact hFeq
   have hcircle : IsPLSphere 1 (stdSimplexBoundary 2) := by

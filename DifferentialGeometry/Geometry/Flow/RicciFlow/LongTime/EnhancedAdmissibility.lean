@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem a12EnhancedFull_of_gaps_v7two_collar (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_two_level_gap_collar (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ → ∀
@@ -68,7 +68,7 @@ theorem a12EnhancedFull_of_gaps_v7two_collar (P : OrientedThreeStage.{u}) (g : P
       CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
         (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) (p6Ctime.{u} Γ)) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_gaps_v7twoCollar_gen P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u}
+  enhanced_surgery_full_existence_of_two_level_collar_gaps_general P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u}
     p6Ctime.{u} hspine hP6b
 
 end DifferentialGeometry.RicciFlow.LongTime

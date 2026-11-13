@@ -23,7 +23,7 @@ def EnhancedSurgeryProfile.toFull {P : OrientedThreeStage.{u}} {g : P.Metric}
   { toEnhancedSurgeryProfile := E
     frontier_collar_full := h }
 
-theorem a12EnhancedFull_of_chain {pBase : CutoffParameters}
+theorem enhanced_surgery_full_existence_of_chain {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})

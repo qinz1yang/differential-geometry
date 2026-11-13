@@ -66,7 +66,7 @@ theorem CutFrame.mem_segment_of_mem_claw_of_mem_claw
     · rw [Finset.mem_singleton.mp hz]
       exact hp't
   obtain ⟨x, hx, y, hy, hxy, hconv⟩ :=
-    exists_segment_of_incident_section34EdgeIndex hsub hmap ht e hinc
+    exists_segment_of_incident_edgeIndex hsub hmap ht e hinc
   have hq : ∀ {q : Ea}, q ∈ e.1 → ∀ {u v : Ea}, convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ u v →
       q ∈ segment ℝ u v := fun hq _ _ h => h (subset_convexHull ℝ _ hq)
   have hnot : ∀ {q : Ea},

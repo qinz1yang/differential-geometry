@@ -78,7 +78,7 @@ theorem compactDualPatch_inter_tetraBoundary
   let t := x.1.1
   let w := x.1.2
   let v := w.1.centroid ℝ id
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   have hvM : {v} ∈ M.faces := by
     rw [show ({v} : Finset E3) = w.1 from singleton_centroid_eq_compactVertexIndex w]
     exact hKM w.2.1
@@ -126,14 +126,14 @@ theorem compactDualCutBoundary_patch_eq_union
   let t := x.1.1
   let w := x.1.2
   let v := w.1.centroid ℝ id
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let S := restrict M (convexHull ℝ (t.1 : Set E3))
   let G := restrict L S.space
   let I := {e : Finset E3 // e ∈ G.faces ∧ e.card = 2 ∧ v ∈ e}
   have hSsp : S.space = convexHull ℝ (t.1 : Set E3) := restrict_convexHull_space (hKM t.2.1)
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
   have hLc : ∀ e ∈ L.faces, e.card ≤ 2 :=
-    fun e he => card_le_two_of_mem_restrict_section34CompactGraphSkeleton he
+    fun e he => card_le_two_of_mem_restrict_compactGraphSkeleton he
   have hvw : v ∈ w.1 := by
     rw [← singleton_centroid_eq_compactVertexIndex w]
     exact Finset.mem_singleton_self _

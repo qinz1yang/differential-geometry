@@ -26,6 +26,6 @@ theorem exists_compressing_disk_of_twoSided_surface
       Δ ∩ L.space = r '' stdSimplexBoundary 2 ∧
       ∃ hb : r '' stdSimplexBoundary 2 ⊆ L.space,
         ¬ (⟨Set.inclusion hb, continuous_inclusion hb⟩ : C(r '' stdSimplexBoundary 2, L.space)).Nullhomotopic :=
-  moise264Orientable K hKfin hK hKo L hLfin hL hLK htwo x g hg hgin
+  orientable_loop_theorem_unbuffered K hKfin hK hKo L hLfin hL hLK htwo x g hg hgin
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -12,8 +12,8 @@ theorem exists_common_seam_collar_radius
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : Fin 2 → (ℝ × ℝ) × ℝ → E} {C : Fin 2 → Set E} {S L : Set E}
     (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k)) (a b : Fin 2 → Bool)
-    (hbase : ∀ k, f k '' (section34CornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1) ⊆ S)
-    (hL : ∀ k, L ∈ 𝓝ˢ[S] (f k '' section34MarkedAxis))
+    (hbase : ∀ k, f k '' (cornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1) ⊆ S)
+    (hL : ∀ k, L ∈ 𝓝ˢ[S] (f k '' markedAxis))
     {c : ℝ} (hc : 0 < c) (e : Fin 2 → ℝ) (he : ∀ k, 0 < e k) :
     ∃ d : ℝ, 0 < d ∧ d ≤ c ∧ d ≤ 1 ∧ (∀ k, d / 2 ≤ e k) ∧
       ∀ k r, r ∈ Icc (0 : ℝ) d → ∀ s ∈ Icc (0 : ℝ) 1,
@@ -42,11 +42,11 @@ theorem exists_common_seam_collar_radius
   refine ⟨d, hd, hdc, (hdδ 0).trans (hδ1 0), hde, ?_⟩
   intro k r hr s hs
   have hp₀ : (0, if b k then (1 : ℝ) / 2 else -1 / 2) ∈
-      section34CornerBase (a k) (b k) := by
+      cornerBase (a k) (b k) := by
     right
     cases b k <;> norm_num
   have hp₁ : (if a k then (1 : ℝ) / 2 else -1 / 2, 0) ∈
-      section34CornerBase (a k) (b k) := by
+      cornerBase (a k) (b k) := by
     left
     cases a k <;> norm_num
   have hh₀ := hshort k _ hp₀ s hs r ⟨hr.1, hr.2.trans (hdδ k)⟩

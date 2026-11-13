@@ -23,9 +23,9 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] {M₁ : Type u
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
 
-theorem section34_faceDisk_inter_interior_cutNeighborhood_eq_empty
+theorem faceDisk_inter_interior_cutNeighborhood_eq_empty
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) (s : SimplexIndex 𝒦 3) :
-    src (Label.faceDisk s) ∩ interior (section34CutNeighborhood src) = ∅ := by
+    src (Label.faceDisk s) ∩ interior (cutNeighborhood src) = ∅ := by
   have hcell := hcut.2.2.2.1
   have hLF := hcut.2.2.2.2.2.2.2.1
   have hcover := hcut.2.2.2.2.2.2.2.2.1
@@ -54,7 +54,7 @@ theorem section34_faceDisk_inter_interior_cutNeighborhood_eq_empty
     fun a => by
       rw [harc a.1, a.2]
       exact inter_subset_right
-  have hcov : interior (section34CutNeighborhood src) ∩ src (Label.faceDisk s) ⊆
+  have hcov : interior (cutNeighborhood src) ∩ src (Label.faceDisk s) ⊆
       ⋃ a : ↥{a : ArcIndex 𝒦 𝒦' | a.1.1 = s},
         src (Label.faceArc a.1) := by
     intro x hx
@@ -78,22 +78,22 @@ theorem section34_faceDisk_inter_interior_cutNeighborhood_eq_empty
       (C := fun a => src (Label.faceArc a.1)) hC (fun _ => le_rfl) hCS
       isOpen_interior hcov)
 
-theorem section34_faceDisk_disjoint_graphSkeleton
+theorem faceDisk_disjoint_graphSkeleton
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hnbhd : section34CutNeighborhood src ∈ nhdsSet (graphSkeletonSpace 𝒦))
+    (hnbhd : cutNeighborhood src ∈ nhdsSet (graphSkeletonSpace 𝒦))
     (s : SimplexIndex 𝒦 3) :
     Disjoint (src (Label.faceDisk s)) (graphSkeletonSpace 𝒦) := by
-  have hint : graphSkeletonSpace 𝒦 ⊆ interior (section34CutNeighborhood src) :=
+  have hint : graphSkeletonSpace 𝒦 ⊆ interior (cutNeighborhood src) :=
     subset_interior_iff_mem_nhdsSet.mpr hnbhd
   refine Set.disjoint_left.mpr fun x hxd hxΓ => ?_
-  have hx : x ∈ src (Label.faceDisk s) ∩ interior (section34CutNeighborhood src) :=
+  have hx : x ∈ src (Label.faceDisk s) ∩ interior (cutNeighborhood src) :=
     ⟨hxd, hint hxΓ⟩
-  rw [section34_faceDisk_inter_interior_cutNeighborhood_eq_empty hcut s] at hx
+  rw [faceDisk_inter_interior_cutNeighborhood_eq_empty hcut s] at hx
   exact hx
 
-theorem section34_faceDisk_disjoint_of_ne
+theorem faceDisk_disjoint_of_ne
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hnbhd : section34CutNeighborhood src ∈ nhdsSet (graphSkeletonSpace 𝒦))
+    (hnbhd : cutNeighborhood src ∈ nhdsSet (graphSkeletonSpace 𝒦))
     {s s' : SimplexIndex 𝒦 3} (hss : s ≠ s') :
     Disjoint (src (Label.faceDisk s)) (src (Label.faceDisk s')) := by
   classical
@@ -132,11 +132,11 @@ theorem section34_faceDisk_disjoint_of_ne
     Set.mem_biUnion (t := fun t => simplexBody 𝒦 t)
       (show s.1 ∩ s'.1 ∈ {t : Finset Ea | t ∈ 𝒦.complex.faces ∧ t.card ≤ 2} from
         ⟨huface, hcard⟩) hxbody
-  exact Set.disjoint_left.mp (section34_faceDisk_disjoint_graphSkeleton hcut hnbhd s) hxs hxΓ
+  exact Set.disjoint_left.mp (faceDisk_disjoint_graphSkeleton hcut hnbhd s) hxs hxΓ
 
-theorem section34_faceArc_subset_faceDisk_iff
+theorem faceArc_subset_faceDisk_iff
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hnbhd : section34CutNeighborhood src ∈ nhdsSet (graphSkeletonSpace 𝒦))
+    (hnbhd : cutNeighborhood src ∈ nhdsSet (graphSkeletonSpace 𝒦))
     (a : ArcIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3) :
     src (Label.faceArc a) ⊆ src (Label.faceDisk s) ↔ a.1.1 = s := by
   have hcell := hcut.2.2.2.1
@@ -147,7 +147,7 @@ theorem section34_faceArc_subset_faceDisk_iff
   refine ⟨fun hsub => ?_, fun hEq => ?_⟩
   · by_contra hne
     obtain ⟨x, hx⟩ := (hcell (Label.faceArc a)).nonempty
-    exact Set.disjoint_left.mp (section34_faceDisk_disjoint_of_ne hcut hnbhd hne)
+    exact Set.disjoint_left.mp (faceDisk_disjoint_of_ne hcut hnbhd hne)
       (hown hx) (hsub hx)
   · rw [harc a, hEq]
     exact inter_subset_right

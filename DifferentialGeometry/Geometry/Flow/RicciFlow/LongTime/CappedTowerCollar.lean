@@ -23,7 +23,7 @@ open scoped NNReal Topology ContDiff Manifold ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
 
-theorem a12EnhancedFull_of_collar_hcap (P : OrientedThreeStage.{u})
+theorem enhanced_surgery_full_existence_of_capped_collar (P : OrientedThreeStage.{u})
     (g : P.Metric)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
@@ -79,7 +79,7 @@ theorem a12EnhancedFull_of_collar_hcap (P : OrientedThreeStage.{u})
         CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ)
           (secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ) (retainedTimeCeiling.{u} Γ)) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_gaps_v8Collar_hcap P g retainedFirstParameter.{u} retainedSecondParameter.{u}
+  enhanced_surgery_full_existence_of_gaps_and_capped_collar P g retainedFirstParameter.{u} retainedSecondParameter.{u}
     retainedTimeCeiling.{u} Rn mn hspine hp
 
 end DifferentialGeometry.RicciFlow.LongTime

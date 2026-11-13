@@ -27,7 +27,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_hasPLCrossingAt_boundary_preimages
+theorem hasPLCrossingAt_boundary_preimages
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -46,8 +46,8 @@ theorem section34_hasPLCrossingAt_boundary_preimages
   obtain ⟨c, hc, hxc, hcross⟩ := hcross e (u x) hxtrace
   have hpull := hu.hasPLCrossingAt_preimage_of_chart hx hc hxc hcross
   have huc := hu.continuousOn.continuousAt (mem_interior_iff_mem_nhds.mp hx)
-  have hAeq := section34_first_annulus_eq_boundary_inter_tube hprep hpack e
-  have hann := (section34_piercing_annuli hprep hpack e).2
+  have hAeq := first_annulus_eq_boundary_inter_tube hprep hpack e
+  have hann := (piercing_annuli hprep hpack e).2
   have hcellB := (hCp (ends e).2).image (hGp (ends e).2)
   have hBn := hcellB.annulus_mem_nhdsWithin_of_not_mem_ends
     hann (image_mono (hBb e).1) hxtrace.2

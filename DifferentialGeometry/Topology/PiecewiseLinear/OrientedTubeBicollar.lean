@@ -174,7 +174,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
   {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
 
-theorem exists_section34_oriented_inner_tube_bicollar
+theorem exists_oriented_inner_tube_bicollar
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) (e : EdgeIndex 𝒦 𝒦') :
     ∃ (P : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M₁)
@@ -188,7 +188,7 @@ theorem exists_section34_oriented_inner_tube_bicollar
       (∀ x ∈ frontier (Function.invFunOn u P '' Tn e), ρ (x, 0) = x) ∧
       ρ '' (frontier (Function.invFunOn u P '' Tn e) ×ˢ Icc (0 : ℝ) 1) =
         W ∩ (Function.invFunOn u P '' Tn e) := by
-  obtain ⟨P, u, _, _, hP, hu, hCc, hN, -⟩ := exists_section34_inner_tube_bicollar hprep e
+  obtain ⟨P, u, _, _, hP, hu, hCc, hN, -⟩ := exists_inner_tube_bicollar hprep e
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, htor, hSnCc, -⟩ := hprep
   have hNP : Tn e ⊆ interior (u '' P) := by
     rw [← hCc]

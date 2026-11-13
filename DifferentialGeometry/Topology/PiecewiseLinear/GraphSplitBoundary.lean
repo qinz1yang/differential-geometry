@@ -152,12 +152,12 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
 open Classical in
-theorem section34GraphSplitCell_inter_residual_eq_boundary_inter_simplexBody
+theorem graphSplitCell_inter_residual_eq_boundary_inter_simplexBody
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (e : EdgeIndex 𝒦 𝒦')
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) :
-    section34GraphSplitCell 𝒦 𝒦' e ∩ section34GraphResidualCell 𝒦 𝒦' t =
-      section34GraphSplitBoundary 𝒦 𝒦' e ∩ simplexBody 𝒦 t := by
+    graphSplitCell 𝒦 𝒦' e ∩ graphResidualCell 𝒦 𝒦' t =
+      graphSplitBoundary 𝒦 𝒦' e ∩ simplexBody 𝒦 t := by
   classical
   let S := restrict 𝒦'.complex (convexHull ℝ (t : Set Ea))
   let L := restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦)
@@ -189,20 +189,20 @@ theorem section34GraphSplitCell_inter_residual_eq_boundary_inter_simplexBody
     (boundaryComplex_faces_subset 2 (splittingDisk 𝒦'.complex e.1 e.2.1))).trans hD
   change (𝒦'.map '' (splittingDisk 𝒦'.complex e.1 e.2.1).space) ∩ _ =
     (𝒦'.map '' (boundaryComplex 2 (splittingDisk 𝒦'.complex e.1 e.2.1)).space) ∩ _
-  rw [← image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell hsub hmap ht,
+  rw [← image_closure_sdiff_derivedNeighborhood_eq_graphResidualCell hsub hmap ht,
     show simplexBody 𝒦 t = 𝒦'.map '' convexHull ℝ (t : Set Ea) by rw [hmap]; rfl,
     ← 𝒦'.bijOn.injOn.image_inter hD hcl, ← 𝒦'.bijOn.injOn.image_inter hB hbody, hraw]
 
-theorem section34GraphSplitBoundary_eq_iUnion_edgeArcs
+theorem graphSplitBoundary_eq_iUnion_edgeArcs
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (e : EdgeIndex 𝒦 𝒦') :
-    section34GraphSplitBoundary 𝒦 𝒦' e =
+    graphSplitBoundary 𝒦 𝒦' e =
       ⋃ t : SimplexIndex 𝒦 4, ⋃ (_ : Incident e.1 t.1),
-        section34GraphResidualCell 𝒦 𝒦' t.1 ∩ section34GraphSplitCell 𝒦 𝒦' e := by
+        graphResidualCell 𝒦 𝒦' t.1 ∩ graphSplitCell 𝒦 𝒦' e := by
   apply Subset.antisymm
   · intro x hx
-    have hxE := (isPLCellOn_section34GraphSplitCell hK' e).boundary_subset hx
+    have hxE := (isPLCellOn_graphSplitCell hK' e).boundary_subset hx
     obtain ⟨z, hz, hzx⟩ := hxE
     have hzK := hsub.space_eq ▸ splittingDisk_space_subset 𝒦'.complex e.2.1 hz
     obtain ⟨s, hs, hzs⟩ := 𝒦.complex.mem_space_iff.mp hzK
@@ -210,64 +210,64 @@ theorem section34GraphSplitBoundary_eq_iUnion_edgeArcs
     let ti : SimplexIndex 𝒦 4 := ⟨t, ht, hcard⟩
     have hxt : x ∈ simplexBody 𝒦 t :=
       ⟨z, convexHull_mono (Finset.coe_subset.mpr hst) hzs, hmap ▸ hzx⟩
-    have hxE' : x ∈ section34GraphSplitCell 𝒦 𝒦' e := ⟨z, hz, hzx⟩
-    have het := (section34GraphSplitCell_inter_simplexBody_nonempty_iff
+    have hxE' : x ∈ graphSplitCell 𝒦 𝒦' e := ⟨z, hz, hzx⟩
+    have het := (graphSplitCell_inter_simplexBody_nonempty_iff
       hsub hmap e ht).mp ⟨x, hxE', hxt⟩
-    have hxR := ((section34GraphSplitCell_inter_residual_eq_boundary_inter_simplexBody
+    have hxR := ((graphSplitCell_inter_residual_eq_boundary_inter_simplexBody
       hsub hmap hK' e ht).symm.subset ⟨hx, hxt⟩).2
     exact mem_iUnion₂.mpr ⟨ti, het, hxR, hxE'⟩
   · refine iUnion₂_subset fun t _ => ?_
     intro x hx
-    exact ((section34GraphSplitCell_inter_residual_eq_boundary_inter_simplexBody
+    exact ((graphSplitCell_inter_residual_eq_boundary_inter_simplexBody
       hsub hmap hK' e t.2.1).subset ⟨hx.2, hx.1⟩).1
 
-theorem section34GraphSplitBoundary_eq_iUnion_proper_faces
+theorem graphSplitBoundary_eq_iUnion_proper_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (e : EdgeIndex 𝒦 𝒦') :
-    section34GraphSplitBoundary 𝒦 𝒦' e =
-      ⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.splitDisk e) \ {.splitDisk e},
-        section34GraphCutFamily 𝒦 𝒦' m := by
+    graphSplitBoundary 𝒦 𝒦' e =
+      ⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.splitDisk e) \ {.splitDisk e},
+        graphCutFamily 𝒦 𝒦' m := by
   classical
-  have hE := isPLCellOn_section34GraphSplitCell hK' e
+  have hE := isPLCellOn_graphSplitCell hK' e
   apply Subset.antisymm
   · intro x hx
-    rw [section34GraphSplitBoundary_eq_iUnion_edgeArcs hsub hmap hK hK'] at hx
+    rw [graphSplitBoundary_eq_iUnion_edgeArcs hsub hmap hK hK'] at hx
     obtain ⟨t, het, hxt⟩ := mem_iUnion₂.mp hx
     let i : EdgeArcIndex 𝒦 𝒦' := ⟨(t, e), het⟩
     exact mem_iUnion₂.mpr ⟨.edgeArc i, ⟨inter_subset_right, by simp⟩, hxt⟩
   · refine iUnion₂_subset fun l hl => ?_
-    have hsubE : section34GraphCutFamily 𝒦 𝒦' l ⊆ section34GraphSplitCell 𝒦 𝒦' e := hl.1
+    have hsubE : graphCutFamily 𝒦 𝒦' l ⊆ graphSplitCell 𝒦 𝒦' e := hl.1
     have hR : ∀ t, t ∈ 𝒦.complex.faces → ∀ x,
-        x ∈ section34GraphResidualCell 𝒦 𝒦' t → x ∈ section34GraphSplitCell 𝒦 𝒦' e →
-        x ∈ section34GraphSplitBoundary 𝒦 𝒦' e := fun t ht x hxR hxE =>
-      ((section34GraphSplitCell_inter_residual_eq_boundary_inter_simplexBody
+        x ∈ graphResidualCell 𝒦 𝒦' t → x ∈ graphSplitCell 𝒦 𝒦' e →
+        x ∈ graphSplitBoundary 𝒦 𝒦' e := fun t ht x hxR hxE =>
+      ((graphSplitCell_inter_residual_eq_boundary_inter_simplexBody
         hsub hmap hK' e ht).subset ⟨hxE, hxR⟩).1
     cases l with
     | vertexBall w =>
-        exact ((isPLCellOn_section34GraphVertexCell hsub hmap
+        exact ((isPLCellOn_graphVertexCell hsub hmap
           hK'.isCombinatorialManifoldWithBoundary w).not_subset_of_lower_dimension
             hE (by omega) hsubE).elim
     | tetraBall t =>
-        obtain ⟨B, hB⟩ := exists_isPLCellOn_section34GraphResidualTetrahedron hsub hmap t
+        obtain ⟨B, hB⟩ := exists_isPLCellOn_graphResidualTetrahedron hsub hmap t
         exact (hB.not_subset_of_lower_dimension hE (by omega) hsubE).elim
     | splitDisk d =>
         exact (hl.2 (congrArg Label.splitDisk
-          ((section34GraphSplitCell_subset_iff d e).mp hsubE))).elim
+          ((graphSplitCell_subset_iff d e).mp hsubE))).elim
     | faceDisk s => exact fun x hx => hR s.1 s.2.1 x hx (hsubE hx)
     | patch p => exact fun x hx => hR p.1.1.1 p.1.1.2.1 x hx.1 (hsubE hx)
     | faceArc a => exact fun x hx => hR a.1.1.1 a.1.1.2.1 x hx.2 (hsubE hx)
     | edgeArc i => exact fun x hx => hR i.1.1.1 i.1.1.2.1 x hx.1 (hsubE hx)
     | markedPoint p => exact fun x hx => hR p.1.1.1 p.1.1.2.1 x hx.2 (hsubE hx)
 
-theorem isPLCellOn_section34GraphSplitCell_proper_faces
+theorem isPLCellOn_graphSplitCell_proper_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (e : EdgeIndex 𝒦 𝒦') :
-    IsPLCellOn 2 (section34GraphSplitCell 𝒦 𝒦' e)
-      (⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.splitDisk e) \ {.splitDisk e},
-        section34GraphCutFamily 𝒦 𝒦' m) := by
-  rw [← section34GraphSplitBoundary_eq_iUnion_proper_faces hsub hmap hK hK']
-  exact isPLCellOn_section34GraphSplitCell hK' e
+    IsPLCellOn 2 (graphSplitCell 𝒦 𝒦' e)
+      (⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.splitDisk e) \ {.splitDisk e},
+        graphCutFamily 𝒦 𝒦' m) := by
+  rw [← graphSplitBoundary_eq_iUnion_proper_faces hsub hmap hK hK']
+  exact isPLCellOn_graphSplitCell hK' e
 
 end DifferentialGeometry.Topology.PiecewiseLinear

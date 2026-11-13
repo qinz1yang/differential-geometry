@@ -130,7 +130,7 @@ theorem CompactCutFrame.exists_outerEnum_of_vertex
     exact subset_convexHull ℝ _ (hsKu k)
   · rw [hwu]
     exact Finset.singleton_subset_iff.mpr (hueK k)
-  · rw [section34Incident_iff_mem_of_subset_segment (sK k).2.1 (huv l) (hcard2 (eK l))
+  · rw [incident_iff_mem_of_subset_segment (sK k).2.1 (huv l) (hcard2 (eK l))
       (heKseg l) (hsKu k)]
     simp only [sK, Finset.mem_insert, Finset.mem_singleton]
     constructor
@@ -155,7 +155,7 @@ theorem CompactCutFrame.exists_outerEnum_of_vertex
   · have hue : u ∈ e.1 := hwe (by rw [hwu]; exact Finset.mem_singleton_self u)
     obtain ⟨s₁, s₂, -, hs1b, -, hes1, -, -⟩ := hcut.exists_boundaryTriangle_pair e he
     obtain ⟨x, hx, y, hy, hxy, hexy⟩ :=
-      exists_segment_of_incident_section34CompactEdgeIndex hsub s₁.2.1 e hes1
+      exists_segment_of_incident_compactEdgeIndex hsub s₁.2.1 e hes1
     have hxyK : ({x, y} : Finset E3) ∈ K.faces :=
       K.down_closed s₁.2.1 (Finset.insert_subset hx (Finset.singleton_subset_iff.mpr hy))
         (Finset.insert_nonempty _ _)
@@ -253,7 +253,7 @@ theorem CompactCutFrame.exists_edgePair_of_mem_segment
   obtain ⟨q, hq, hqp⟩ := Finset.exists_mem_ne (hcard2 e) p
   have hqK : ({q} : Finset E3) ∈ K'.faces :=
     K'.down_closed e.2.1 (Finset.singleton_subset_iff.mpr hq) (Finset.singleton_nonempty q)
-  obtain ⟨wq, hwq⟩ := exists_section34CompactVertexIndex_eq_singleton hqK
+  obtain ⟨wq, hwq⟩ := exists_compactVertexIndex_eq_singleton hqK
     (e.2.2.2 (subset_convexHull ℝ _ hq))
   obtain ⟨i', hi', rfl⟩ := hsurj wq ⟨q, hes (subset_convexHull ℝ _ hq), hwq⟩
   have hqe : (wv i').1 ⊆ e.1 := by
@@ -353,7 +353,7 @@ theorem CompactCutFrame.exists_outerEnum_of_edge
     · exact ⟨1, h⟩
   · obtain ⟨s', s'', -, -, -, hes', -, -⟩ := hcut.exists_boundaryTriangle_pair e he
     obtain ⟨x, hx, y, hy, -, hexy⟩ :=
-      exists_segment_of_incident_section34CompactEdgeIndex hsub s'.2.1 e hes'
+      exists_segment_of_incident_compactEdgeIndex hsub s'.2.1 e hes'
     have hxyK : ({x, y} : Finset E3) ∈ K.faces :=
       K.down_closed s'.2.1 (Finset.insert_subset hx (Finset.singleton_subset_iff.mpr hy))
         (Finset.insert_nonempty _ _)

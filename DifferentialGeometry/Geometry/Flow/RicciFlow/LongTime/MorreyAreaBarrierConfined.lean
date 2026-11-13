@@ -49,11 +49,11 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_conf
     (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) (hW : W t₀ = {x | ρ x ≤ 0}) :
     let U : Opens (postStage F.observation t₀).Carrier :=
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
+    let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => smoothCutoff a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
       (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t₀).Carrier, x ∈ U ↔ 0 < δ x :=
-      fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
+      fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
     let ι : C(U, (postStage F.observation t₀).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩

@@ -24,15 +24,15 @@ variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 private theorem compact_boundary_thin
     (hcut : CompactCutFrame C K K' src srcBd)
     {r l : CompactLabelOf K K'} {n : ℕ}
-    (hr : section34BoundedDim r = n) (hl : section34BoundedDim l = n + 2)
+    (hr : boundedDim r = n) (hl : boundedDim l = n + 2)
     (hrl : src r ⊆ srcBd l) :
     ∃ a b : CompactLabelOf K K', a ≠ b ∧
-      section34BoundedDim a = n + 1 ∧ section34BoundedDim b = n + 1 ∧
+      boundedDim a = n + 1 ∧ boundedDim b = n + 1 ∧
       src r ⊆ src a ∧ src a ⊆ srcBd l ∧ src r ⊆ src b ∧ src b ⊆ srcBd l ∧
-      ∀ c : CompactLabelOf K K', section34BoundedDim c = n + 1 →
+      ∀ c : CompactLabelOf K K', boundedDim c = n + 1 →
         src r ⊆ src c → src c ⊆ srcBd l → c = a ∨ c = b := by
   obtain ⟨-, hK, hK', -, -, -, hcell, hboundary, hinter, hstrict, -⟩ := hcut
-  let _ : Finite (CompactLabelOf K K') := finite_section34CompactLabelOf hK hK'
+  let _ : Finite (CompactLabelOf K K') := finite_compactLabelOf hK hK'
   have hcelll : IsPLCellOn (n + 2) (src l) (srcBd l) := hl ▸ hcell l
   obtain ⟨q, hq, hqB⟩ := hcelll.exists_isPLHomeomorphOn_stdSimplex
   have hB : IsPLSphere (n + 1) (srcBd l) := hqB.symm ▸
@@ -51,22 +51,22 @@ theorem split_disk_boundary_thin
     (e : CompactEdgeIndex K K') (p : CompactMarkIndex K K')
     (hp : src (.markedPoint p) ⊆ srcBd (.splitDisk e)) :
     ∃ a b : CompactLabelOf K K', a ≠ b ∧
-      section34BoundedDim a = 1 ∧ section34BoundedDim b = 1 ∧
+      boundedDim a = 1 ∧ boundedDim b = 1 ∧
       src (.markedPoint p) ⊆ src a ∧ src a ⊆ srcBd (.splitDisk e) ∧
       src (.markedPoint p) ⊆ src b ∧ src b ⊆ srcBd (.splitDisk e) ∧
-      ∀ c : CompactLabelOf K K', section34BoundedDim c = 1 →
+      ∀ c : CompactLabelOf K K', boundedDim c = 1 →
         src (.markedPoint p) ⊆ src c → src c ⊆ srcBd (.splitDisk e) → c = a ∨ c = b := by
   exact compact_boundary_thin hcut (n := 0) rfl rfl hp
 
 theorem vertex_ball_boundary_thin
     (hcut : CompactCutFrame C K K' src srcBd)
     (w : CompactVertexIndex K K') (r : CompactLabelOf K K')
-    (hr : section34BoundedDim r = 1) (hrw : src r ⊆ srcBd (.vertexBall w)) :
+    (hr : boundedDim r = 1) (hrw : src r ⊆ srcBd (.vertexBall w)) :
     ∃ a b : CompactLabelOf K K', a ≠ b ∧
-      section34BoundedDim a = 2 ∧ section34BoundedDim b = 2 ∧
+      boundedDim a = 2 ∧ boundedDim b = 2 ∧
       src r ⊆ src a ∧ src a ⊆ srcBd (.vertexBall w) ∧
       src r ⊆ src b ∧ src b ⊆ srcBd (.vertexBall w) ∧
-      ∀ c : CompactLabelOf K K', section34BoundedDim c = 2 →
+      ∀ c : CompactLabelOf K K', boundedDim c = 2 →
         src r ⊆ src c → src c ⊆ srcBd (.vertexBall w) → c = a ∨ c = b := by
   exact compact_boundary_thin hcut hr rfl hrw
 

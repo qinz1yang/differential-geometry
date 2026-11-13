@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_both_sides_nonempty_of_first_motion_fixed_near_crossing
+theorem both_sides_nonempty_of_first_motion_fixed_near_crossing
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -36,16 +36,16 @@ theorem section34_both_sides_nonempty_of_first_motion_fixed_near_crossing
     (G (ends e).2 '' Bb e ∩ φ '' (G (ends e).1 '' Cp (ends e).1)).Nonempty ∧
       (G (ends e).2 '' Bb e \ φ '' (G (ends e).1 '' Cp (ends e).1)).Nonempty := by
   obtain ⟨O, hOeq, hO, hxO⟩ := eventually_nhds_iff.mp hfix
-  obtain ⟨V, -, -, -, hxin⟩ := section34_crossing_inside_slice hprep hpack e hx
+  obtain ⟨V, -, -, -, hxin⟩ := crossing_inside_slice hprep hpack e hx
   obtain ⟨z, hzO, hz⟩ := mem_closure_iff.mp hxin O hO hxO
-  obtain ⟨W, -, -, -, hxout⟩ := section34_crossing_outside_slice hprep hpack e hx
+  obtain ⟨W, -, -, -, hxout⟩ := crossing_outside_slice hprep hpack e hx
   obtain ⟨w, hwO, hw⟩ := mem_closure_iff.mp hxout O hO hxO
   refine ⟨⟨z, hz.1.1, z, interior_subset hz.1.2, hOeq z hzO⟩, ⟨w, hw.1.1, ?_⟩⟩
   rintro ⟨y, hy, hyw⟩
   have hyw' : y = w := φ.injective (hyw.trans (hOeq w hwO).symm)
   exact hw.1.2 (hyw' ▸ hy)
 
-theorem section34_piercing_components_of_inner_first_motion
+theorem piercing_components_of_inner_first_motion
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -64,12 +64,12 @@ theorem section34_piercing_components_of_inner_first_motion
         z ∈ connectedComponentIn
           (G (ends e).2 '' Bb e \ φ '' (G (ends e).1 '' Cp (ends e).1)) b := by
   obtain ⟨x, hx, hgerm⟩ := hnear
-  have hne := section34_both_sides_nonempty_of_first_motion_fixed_near_crossing
+  have hne := both_sides_nonempty_of_first_motion_fixed_near_crossing
     hprep hpack e φ hx hgerm
   obtain ⟨-, -, -, -, hCp, -⟩ := id hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hG, -⟩ := id hpack
   have hA := (hCp (ends e).1).image (hG (ends e).1)
-  apply section34_piercing_components_after_first_trace_deletion hprep hpack e
+  apply piercing_components_after_first_trace_deletion hprep hpack e
     (hA.isCompact.image φ.continuous).isClosed ?_ ?_ hne.1 hne.2
   · rw [← φ.image_frontier, ← hA.boundary_eq_frontier]
     exact htrace

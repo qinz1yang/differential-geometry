@@ -21,11 +21,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
 
-theorem section34_splitDisks_pairwise_disjoint
+theorem splitDisks_pairwise_disjoint
     (hframe : CutFrame U 𝒦 𝒦' src srcBd) :
     Pairwise fun e d : EdgeIndex 𝒦 𝒦' =>
       Disjoint (src (.splitDisk e)) (src (.splitDisk d)) := by
-  obtain ⟨ends, hends⟩ := exists_section34_edge_ends hframe
+  obtain ⟨ends, hends⟩ := exists_edge_ends hframe
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hinc, -⟩ :=
     hframe
   intro e d hed
@@ -43,7 +43,7 @@ theorem section34_splitDisks_pairwise_disjoint
   apply Subtype.ext
   exact Finset.eq_of_subset_of_card_le hesub (by rw [e.2.2.1, d.2.2.1])
 
-theorem exists_section34_splitDisk_neighborhoods [T2Space M₁]
+theorem exists_splitDisk_neighborhoods [T2Space M₁]
     {M₂ : Type*} [MetricSpace M₂] {h : M₁ → M₂}
     (hU : IsOpen U) (hh : IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd) :
@@ -55,7 +55,7 @@ theorem exists_section34_splitDisk_neighborhoods [T2Space M₁]
       Pairwise fun e d => Disjoint (O e) (O d) := by
   have : TopologicalSpace.MetrizableSpace U := hh.metrizableSpace
   let : MetricSpace U := TopologicalSpace.metrizableSpaceMetric U
-  have hdis := section34_splitDisks_pairwise_disjoint hframe
+  have hdis := splitDisks_pairwise_disjoint hframe
   obtain ⟨-, -, -, hcell, -, -, -, hLF, hcover, -⟩ := hframe
   have hsrcU : ∀ l, src l ⊆ U := fun l => (subset_iUnion src l).trans hcover.subset
   let F : CutLabelOf 𝒦 𝒦' → Set U := fun l =>

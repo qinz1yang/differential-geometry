@@ -42,10 +42,10 @@ theorem IsCylindricalDiagram.exists_crossing_ribbon_charts_with_prescribed_core
     {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f spliceSquare C)
     (hends : ∀ x ∈ spliceSquare, f (x, 0) = f (x, 1))
     {σ : (Fin 3 → ℝ) → E}
-    (hσ : IsPLHomeomorphOn σ (stdSimplexBoundary 2) (f '' section34MarkedAxis)) :
+    (hσ : IsPLHomeomorphOn σ (stdSimplexBoundary 2) (f '' markedAxis)) :
     ∃ ρ : Fin 4 → (Fin 3 → ℝ) × ℝ → E,
       (∀ i, IsPLHomeomorphOn (ρ i) (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1)
-        (f '' section34MarkedRibbon i)) ∧
+        (f '' markedRibbon i)) ∧
       (∀ i z, z ∈ stdSimplexBoundary 2 → ρ i (z, 0) = σ z) ∧
       ∀ i r s, 0 ≤ r → s ≤ 1 →
         IsPLHomeomorphOn (ρ i) (stdSimplexBoundary 2 ×ˢ Icc r s)
@@ -68,10 +68,10 @@ theorem IsCylindricalDiagram.exists_ribbon_charts_matching_cylindrical_core
     {g : A × ℝ → E} {P B : Set A} {S : Set E} (hg : IsCylindricalDiagram g P S)
     (hgends : ∀ x ∈ P, g (x, 0) = g (x, 1)) {γ : ℝ → A}
     (hγ : IsPLHomeomorphOn γ (Icc 0 1) B) (hBP : B ⊆ P)
-    (haxis : f '' section34MarkedAxis = g '' ({γ 0} ×ˢ Icc (0 : ℝ) 1)) :
+    (haxis : f '' markedAxis = g '' ({γ 0} ×ˢ Icc (0 : ℝ) 1)) :
     ∃ ρ : Fin 4 → (Fin 3 → ℝ) × ℝ → E,
       (∀ i, IsPLHomeomorphOn (ρ i) (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1)
-        (f '' section34MarkedRibbon i)) ∧
+        (f '' markedRibbon i)) ∧
       (∀ i t, t ∈ Icc (0 : ℝ) 1 → ρ i (stdTriangleLoop t, 0) = g (γ 0, t)) ∧
       ∀ i r s, 0 ≤ r → s ≤ 1 →
         IsPLHomeomorphOn (ρ i) (stdSimplexBoundary 2 ×ˢ Icc r s)
@@ -79,7 +79,7 @@ theorem IsCylindricalDiagram.exists_ribbon_charts_matching_cylindrical_core
   obtain ⟨τ, hτ, hconj, hlevels⟩ :=
     hg.exists_annulus_chart_of_base_arc_with_levels hgends hγ hBP
   have hσ : IsPLHomeomorphOn (fun z => τ (z, 0)) (stdSimplexBoundary 2)
-      (f '' section34MarkedAxis) := by
+      (f '' markedAxis) := by
     have h := (isPolyhedron_stdSimplexBoundary_two.isPLHomeomorphOn_prod_const (0 : ℝ)).trans
       (hτ.restrict (isPolyhedron_stdSimplexBoundary_two.prod
         (isHPolytope_singleton (0 : ℝ)).isPolyhedron)

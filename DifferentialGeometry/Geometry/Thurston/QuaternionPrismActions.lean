@@ -369,7 +369,7 @@ def hom (n : ℕ) [NeZero n] : QuaternionGroup n →* UQ where
           rw [← characterQ_add, ← characterQ_add]
         _ = characterQ n (n + k - i) := by congr 2; abel
 
-instance instHomRangeFinite_X127 (n : ℕ) [NeZero n] :
+instance instFiniteHomRange (n : ℕ) [NeZero n] :
     Finite (hom n).range :=
   Finite.of_surjective (hom n).rangeRestrict (hom n).rangeRestrict_surjective
 

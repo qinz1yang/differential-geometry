@@ -32,27 +32,27 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 open Classical in
-theorem exists_section34_vertex_circle_or_return_arc_of_model_disk
+theorem exists_vertex_circle_or_return_arc_of_model_disk
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (s : SimplexIndex 𝒦 3) {P J Δ : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
-    (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
+    (hUP : u '' P = faceTorus (vertexBallImage src f₁) s)
     (hfront : u '' frontier P =
-      frontier (section34FaceTorus (section34VertexBallImage src f₁) s))
+      frontier (faceTorus (vertexBallImage src f₁) s))
     (hJ : IsPLSphere 1 J) (hJF : J ⊆ u ⁻¹' fblBd s)
     {q : (Fin 3 → ℝ) → E3} (hq : IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ)
     (hqJ : q '' stdSimplexBoundary 2 = J) (hΔP : Δ ⊆ frontier P) :
     (∃ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 ∧
-      u '' J ⊆ section34VertexBallImage src f₁ w) ∨
+      u '' J ⊆ vertexBallImage src f₁ w) ∨
     ∃ (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
       (B : Set E3) (β : ℝ → E3), Incident w.1 s.1 ∧
       IsPLHomeomorphOn β (Icc 0 1) B ∧ B ⊆ J ∧
-      B ⊆ u ⁻¹' section34VertexBallImage srcBd f₁ w ∧
-      ({β 0, β 1} : Set E3) ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e ∧
-      B ∩ u ⁻¹' (⋃ d, section34SplitDiskImage src f₁ d) = {β 0, β 1} := by
+      B ⊆ u ⁻¹' vertexBallImage srcBd f₁ w ∧
+      ({β 0, β 1} : Set E3) ⊆ u ⁻¹' splitDiskImage srcBd f₁ e ∧
+      B ∩ u ⁻¹' (⋃ d, splitDiskImage src f₁ d) = {β 0, β 1} := by
   have hf₁ := hgraph.2.2.1
   have hfrP : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
   have hJΔ : J ⊆ Δ := by
@@ -60,9 +60,9 @@ theorem exists_section34_vertex_circle_or_return_arc_of_model_disk
     exact image_mono fun x hx => hx.1
   have hJfr : J ⊆ frontier P := hJΔ.trans hΔP
   have hJP : J ⊆ P := hJfr.trans hfrP
-  have hactual : u '' J ⊆ fblBd s ∩ frontier (⋃ v, section34VertexBallImage src f₁ v) := by
+  have hactual : u '' J ⊆ fblBd s ∩ frontier (⋃ v, vertexBallImage src f₁ v) := by
     rintro _ ⟨x, hx, rfl⟩
-    apply (section34Trace_eq_inter_frontier_faceTorus hcut hf₁ hinv s).symm.subset
+    apply (trace_eq_inter_frontier_faceTorus hcut hf₁ hinv s).symm.subset
     exact ⟨hJF hx, hfront.subset ⟨x, hJfr hx, rfl⟩⟩
   have hJactual : IsPolyhedralSphere (n := 3) 1 (u '' J) :=
     hJ.isPolyhedralSphere_image_of_maximalAtlas_cover hu hJP (by
@@ -73,7 +73,7 @@ theorem exists_section34_vertex_circle_or_return_arc_of_model_disk
   have hleft : LeftInvOn g u P := hu.injOn.leftInvOn_invFunOn
   have hright : RightInvOn g u (u '' P) := hu.injOn.bijOn_image.invOn_invFunOn.2
   let I := {e : EdgeIndex 𝒦 𝒦' // Incident e.1 s.1}
-  let G : I → Set E3 := fun e => g '' section34SplitDiskImage srcBd f₁ e.1
+  let G : I → Set E3 := fun e => g '' splitDiskImage srcBd f₁ e.1
   have hmer := fun e : I => hcut.intrinsic_splitDisk_meridian hf₁ s hu hUP e.1 e.2
   have hG : ∀ i, IsPLSphere 1 (G i) := by
     intro i
@@ -83,27 +83,27 @@ theorem exists_section34_vertex_circle_or_return_arc_of_model_disk
   have hGfr : ∀ i, G i ⊆ frontier P :=
     fun i x hx => (((hmer i).2.2.1).symm.subset hx).1
   have hGP : ∀ i, G i ⊆ P := fun i => (hGfr i).trans hfrP
-  have hEUP (i : I) : section34SplitDiskImage srcBd f₁ i.1 ⊆ u '' P := by
+  have hEUP (i : I) : splitDiskImage srcBd f₁ i.1 ⊆ u '' P := by
     rw [hUP]
     exact (hcut.isPLCellOn_splitDiskImage hf₁ i.1).boundary_subset.trans
       (hcut.splitDiskImage_subset_faceTorus hf₁ s i.1 i.2)
-  have hGimage : ∀ i, u '' G i = section34SplitDiskImage srcBd f₁ i.1 := by
+  have hGimage : ∀ i, u '' G i = splitDiskImage srcBd f₁ i.1 := by
     intro i
-    change u '' (g '' section34SplitDiskImage srcBd f₁ i.1) = _
+    change u '' (g '' splitDiskImage srcBd f₁ i.1) = _
     rw [image_image]
     calc
-      (u ∘ g) '' section34SplitDiskImage srcBd f₁ i.1 =
-          id '' section34SplitDiskImage srcBd f₁ i.1 :=
+      (u ∘ g) '' splitDiskImage srcBd f₁ i.1 =
+          id '' splitDiskImage srcBd f₁ i.1 :=
         image_congr fun y hy => hright (hEUP i hy)
       _ = _ := image_id _
   have hinc : ∀ x ∈ J, ∀ e : EdgeIndex 𝒦 𝒦',
-      u x ∈ section34SplitDiskImage src f₁ e → Incident e.1 s.1 := by
+      u x ∈ splitDiskImage src f₁ e → Incident e.1 s.1 := by
     intro x hx e hxe
     by_contra he
     exact disjoint_left.mp (hinv.disjoint_splitDiskImage_of_not_incident hcut hf₁ s e he)
       ((hinv.1 s).boundary_subset (hJF hx)) hxe
   have hγ : ∀ x ∈ J, ∀ e : EdgeIndex 𝒦 𝒦',
-      (he : Incident e.1 s.1) → u x ∈ section34SplitDiskImage src f₁ e →
+      (he : Incident e.1 s.1) → u x ∈ splitDiskImage src f₁ e →
       x ∈ G ⟨e, he⟩ := by
     intro x hx e he hxe
     exact ((hmer ⟨e, he⟩).2.2.1).subset
@@ -151,7 +151,7 @@ theorem exists_section34_vertex_circle_or_return_arc_of_model_disk
       exists_boundary_arc_avoiding_disjoint_circles_of_disk_accumulation L hL hq hqJ
         (hΔP.trans hLfr.symm.subset) hJ hG
         (fun i => (hGfr i).trans hLfr.symm.subset) hGdis hfin hno hacc hmeet
-    have hBE : B ∩ u ⁻¹' (⋃ e, section34SplitDiskImage src f₁ e) = {β 0, β 1} := by
+    have hBE : B ∩ u ⁻¹' (⋃ e, splitDiskImage src f₁ e) = {β 0, β 1} := by
       apply Subset.antisymm
       · rintro x ⟨hxB, hxE⟩
         obtain ⟨e, hxe⟩ := mem_iUnion.mp hxE
@@ -173,7 +173,7 @@ theorem exists_section34_vertex_circle_or_return_arc_of_model_disk
       fun x hx => (hGimage i).subset ⟨x, hends hx, rfl⟩, hBE⟩
   · left
     have hJE : ∀ e : EdgeIndex 𝒦 𝒦',
-        Disjoint (u '' J) (section34SplitDiskImage src f₁ e) := by
+        Disjoint (u '' J) (splitDiskImage src f₁ e) := by
       intro e
       apply disjoint_left.mpr
       rintro _ ⟨x, hx, rfl⟩ hxe

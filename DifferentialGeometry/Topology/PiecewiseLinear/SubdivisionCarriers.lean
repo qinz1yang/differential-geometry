@@ -19,7 +19,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M₁ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
 
-theorem section34CarrierSupport_subset_of_subdivision
+theorem carrierSupport_subset_of_subdivision
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     {s t : Finset Ea} (ht : t ∈ 𝒦.complex.faces)
     (hst : convexHull ℝ (s : Set Ea) ⊆ convexHull ℝ (t : Set Ea)) :
@@ -83,7 +83,7 @@ theorem exists_finite_subdivision_carrier_assignment
   classical
   choose car hcar hcontain using fun s : 𝒦'.complex.faces => hsub.exists_face_subset s.2
   exact ⟨car, hcar, hcontain,
-    fun s => section34CarrierSupport_subset_of_subdivision hsub hmap (hcar s) (hcontain s),
+    fun s => carrierSupport_subset_of_subdivision hsub hmap (hcar s) (hcontain s),
     finite_subdivision_carrier_fibers hsub id Function.injective_id car hcar hcontain⟩
 
 theorem exists_subdivision_with_finite_carrier_assignment [FiniteDimensional ℝ Ea] [T2Space M₁]
@@ -101,7 +101,7 @@ theorem exists_subdivision_with_finite_carrier_assignment [FiniteDimensional ℝ
       ∀ t : Finset Ea, {w | car w = t}.Finite := by
   classical
   obtain ⟨𝒦', hsub, hmap, hman, hsmall⟩ :=
-    exists_isSubdivision_section34CarrierSupport_subset hU 𝒦 h𝒦 O hO hcover
+    exists_isSubdivision_carrierSupport_subset hU 𝒦 h𝒦 O hO hcover
   obtain ⟨car, hcar, hcontain, hsupport, hfinite⟩ :=
     exists_finite_subdivision_carrier_assignment hsub hmap
   let f : VertexIndex 𝒦 𝒦' → 𝒦'.complex.faces := fun w => ⟨w.1, w.2.1⟩

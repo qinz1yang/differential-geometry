@@ -27,7 +27,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_essential_subfamily_motion
+theorem exists_essential_subfamily_motion
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -45,13 +45,13 @@ theorem exists_section34_essential_subfamily_motion
         G (ends e).1 '' CpBd (ends e).1 ∩ ψ '' (G (ends e).2 '' CpBd (ends e).2) =
           ⋃ j : I, Pg e j.1.val := by
   obtain ⟨k, hk, hcarry, -, -⟩ :=
-    exists_section34_piercing_circle_carrying_generators hprep hpack e
+    exists_piercing_circle_carrying_generators hprep hpack e
   obtain ⟨P, u, R, f, hP, hu, huP, hRfin, hRP, huR, hR, hf, hfends⟩ :=
-    exists_section34_outer_tube_cylindrical_model hprep hpack e
+    exists_outer_tube_cylindrical_model hprep hpack e
   let _ : Finite R.faces := hRfin.to_subtype
   have hRT := hf.isTopologicalSolidTorus_of_eq_ends (isPLBall_stdSimplex 2) hfends
-  have hTS := section34_inner_tube_subset_interior_outer hprep hpack e
-  have hann := section34_piercing_annuli hprep hpack e
+  have hTS := inner_tube_subset_interior_outer hprep hpack e
+  have hann := piercing_annuli hprep hpack e
   obtain ⟨-, -, hCpCc, -, hCp, -, -, -, -, -, -, -, -, -, hAa, hBb, -⟩ := id hprep
   obtain ⟨-, -, -, htube, -, -, hbound, -, hBaS, -, hGp, -, -, -, -, -, hcount,
     hPg, hdis, -⟩ := id hpack
@@ -116,7 +116,7 @@ theorem exists_section34_essential_subfamily_motion
   refine ⟨I, ⟨⟨k, hk⟩, hkI⟩, hcarriers, ?_, K, ψ, hK, hKS, hfix, hψ,
     hKA, hKB, hout, hkeep, hnear, hcancel⟩
   intro j
-  exact (section34_piercing_generators_of_essential_first hprep hpack e j.1.isLt
+  exact (piercing_generators_of_essential_first hprep hpack e j.1.isLt
     (hess j)).1
 
 end DifferentialGeometry.Topology.PiecewiseLinear

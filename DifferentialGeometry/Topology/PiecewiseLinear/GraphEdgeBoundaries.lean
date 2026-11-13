@@ -127,15 +127,15 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [T2Space M] {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
 open Classical in
-theorem isPLCellOn_section34GraphEdgeArc_with_rim_boundary
+theorem isPLCellOn_graphEdgeArc_with_rim_boundary
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex)
     (t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦')
     (het : Incident e.1 t.1) :
-    IsPLCellOn 1 (section34GraphSplitCell 𝒦 𝒦' e ∩
-      section34GraphResidualCell 𝒦 𝒦' t.1)
-      ((section34GraphSplitCell 𝒦 𝒦' e ∩ section34GraphResidualCell 𝒦 𝒦' t.1) ∩
+    IsPLCellOn 1 (graphSplitCell 𝒦 𝒦' e ∩
+      graphResidualCell 𝒦 𝒦' t.1)
+      ((graphSplitCell 𝒦 𝒦' e ∩ graphResidualCell 𝒦 𝒦' t.1) ∩
         simplexRim 𝒦 t.1) := by
   classical
   let S₀ := simplexComplex t.1 (𝒦.complex.indep t.2.1)
@@ -287,10 +287,10 @@ theorem isPLCellOn_section34GraphEdgeArc_with_rim_boundary
       obtain ⟨q, hq, hxq⟩ := B₀.mem_space_iff.mp hx
       exact convexHull_mono (Finset.coe_subset.mpr hq.1) hxq).trans
       ((𝒦.complex.convexHull_subset_space t.2.1).trans hsub.space_eq.symm.subset)
-  have himage : 𝒦'.map '' A.space = section34GraphSplitCell 𝒦 𝒦' e ∩
-      section34GraphResidualCell 𝒦 𝒦' t.1 := by
+  have himage : 𝒦'.map '' A.space = graphSplitCell 𝒦 𝒦' e ∩
+      graphResidualCell 𝒦 𝒦' t.1 := by
     rw [hAraw, 𝒦'.bijOn.injOn.image_inter (splittingDisk_space_subset _ e.2.1) hCK,
-      image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell hsub hmap t.2.1]
+      image_closure_sdiff_derivedNeighborhood_eq_graphResidualCell hsub hmap t.2.1]
     rfl
   have hrim : 𝒦'.map '' B₀.space = simplexRim 𝒦 t.1 := by
     rw [hmap]
@@ -310,24 +310,24 @@ theorem isPLCellOn_section34GraphEdgeArc_with_rim_boundary
   rwa [hbd, 𝒦'.bijOn.injOn.image_inter hAK hB₀K, himage, hrim] at hcell
 
 open Classical in
-theorem isPLCellOn_section34GraphEdgeArc_proper_faces
+theorem isPLCellOn_graphEdgeArc_proper_faces
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex)
     (hK' : IsCombinatorialManifold 3 𝒦'.complex) (a : EdgeArcIndex 𝒦 𝒦') :
-    IsPLCellOn 1 (section34GraphCutFamily 𝒦 𝒦' (.edgeArc a))
-      (⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.edgeArc a) \ {.edgeArc a},
-        section34GraphCutFamily 𝒦 𝒦' m) := by
+    IsPLCellOn 1 (graphCutFamily 𝒦 𝒦' (.edgeArc a))
+      (⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.edgeArc a) \ {.edgeArc a},
+        graphCutFamily 𝒦 𝒦' m) := by
   classical
-  have hA := isPLCellOn_section34GraphEdgeArc_with_rim_boundary hsub hmap hK hK'
+  have hA := isPLCellOn_graphEdgeArc_with_rim_boundary hsub hmap hK hK'
     a.1.1 a.1.2 a.2
-  have hcell : IsPLCellOn 1 (section34GraphCutFamily 𝒦 𝒦' (.edgeArc a))
-      ((section34GraphSplitCell 𝒦 𝒦' a.1.2 ∩
-        section34GraphResidualCell 𝒦 𝒦' a.1.1.1) ∩ simplexRim 𝒦 a.1.1.1) := by
-    simpa only [section34GraphCutFamily, inter_comm] using hA
-  suffices ((section34GraphSplitCell 𝒦 𝒦' a.1.2 ∩
-      section34GraphResidualCell 𝒦 𝒦' a.1.1.1) ∩ simplexRim 𝒦 a.1.1.1) =
-      ⋃ m ∈ section34Face (section34GraphCutFamily 𝒦 𝒦') (.edgeArc a) \ {.edgeArc a},
-        section34GraphCutFamily 𝒦 𝒦' m by rw [← this]; exact hcell
+  have hcell : IsPLCellOn 1 (graphCutFamily 𝒦 𝒦' (.edgeArc a))
+      ((graphSplitCell 𝒦 𝒦' a.1.2 ∩
+        graphResidualCell 𝒦 𝒦' a.1.1.1) ∩ simplexRim 𝒦 a.1.1.1) := by
+    simpa only [graphCutFamily, inter_comm] using hA
+  suffices ((graphSplitCell 𝒦 𝒦' a.1.2 ∩
+      graphResidualCell 𝒦 𝒦' a.1.1.1) ∩ simplexRim 𝒦 a.1.1.1) =
+      ⋃ m ∈ section34Face (graphCutFamily 𝒦 𝒦') (.edgeArc a) \ {.edgeArc a},
+        graphCutFamily 𝒦 𝒦' m by rw [← this]; exact hcell
   apply Subset.antisymm
   · rintro x ⟨⟨hxE, hxR⟩, hxrim⟩
     obtain ⟨q, hq, hxq⟩ := mem_iUnion₂.mp hxrim
@@ -336,66 +336,66 @@ theorem isPLCellOn_section34GraphEdgeArc_proper_faces
       by_contra h
       simp [Finset.not_nonempty_iff_eq_empty.mp h, simplexBody] at hxq
     have hqK := 𝒦.complex.down_closed a.1.1.2.1 hq.subset hqne
-    have hxRq : x ∈ section34GraphResidualCell 𝒦 𝒦' q :=
-      (section34GraphResidualCell_inter_simplexBody hsub hmap hqK a.1.1.2.1
+    have hxRq : x ∈ graphResidualCell 𝒦 𝒦' q :=
+      (graphResidualCell_inter_simplexBody hsub hmap hqK a.1.1.2.1
         hq.subset).subset ⟨hxR, hxq⟩
     have hqcard : q.card = 3 := by
       have hlt := Finset.card_lt_card hq
       rw [a.1.1.2.2] at hlt
       by_contra h3
       have hsmall : q.card ≤ 2 := by omega
-      have hem := section34GraphResidualCell_eq_empty_of_card_le_two hsub hmap hqK hsmall
+      have hem := graphResidualCell_eq_empty_of_card_le_two hsub hmap hqK hsmall
       exact Set.notMem_empty x (hem ▸ hxRq)
     let s : SimplexIndex 𝒦 3 := ⟨q, hqK, hqcard⟩
-    have hes := (section34GraphSplitCell_inter_simplexBody_nonempty_iff
+    have hes := (graphSplitCell_inter_simplexBody_nonempty_iff
       hsub hmap a.1.2 hqK).mp ⟨x, hxE, hxq⟩
     let p : MarkIndex 𝒦 𝒦' := ⟨(s, a.1.2), hes⟩
-    have hsubR : section34GraphResidualCell 𝒦 𝒦' q ⊆
-        section34GraphResidualCell 𝒦 𝒦' a.1.1.1 :=
-      section34GraphResidualCell_mono_of_incident
+    have hsubR : graphResidualCell 𝒦 𝒦' q ⊆
+        graphResidualCell 𝒦 𝒦' a.1.1.1 :=
+      graphResidualCell_mono_of_incident
         fun y hy => subset_convexHull ℝ _ (hq.subset hy)
     exact mem_iUnion₂.mpr ⟨.markedPoint p,
       ⟨fun y hy => ⟨hsubR hy.2, hy.1⟩, by simp⟩, hxE, hxRq⟩
   · refine iUnion₂_subset fun l hl => ?_
-    have hLA : section34GraphCutFamily 𝒦 𝒦' l ⊆
-        section34GraphCutFamily 𝒦 𝒦' (.edgeArc a) := hl.1
+    have hLA : graphCutFamily 𝒦 𝒦' l ⊆
+        graphCutFamily 𝒦 𝒦' (.edgeArc a) := hl.1
     have hne : l ≠ .edgeArc a := hl.2
     cases l with
     | vertexBall w =>
-        have hd := (isPLCellOn_section34GraphVertexCell hsub hmap
+        have hd := (isPLCellOn_graphVertexCell hsub hmap
           hK'.isCombinatorialManifoldWithBoundary w).dim_le_of_subset hcell hLA
         omega
     | tetraBall t =>
-        cases section34GraphCutFamily_subset_strict_on_tetrahedra hsub hmap t (.edgeArc a) hLA
+        cases graphCutFamily_subset_strict_on_tetrahedra hsub hmap t (.edgeArc a) hLA
     | splitDisk e =>
-        have hd := (isPLCellOn_section34GraphSplitCell hK' e).dim_le_of_subset hcell hLA
+        have hd := (isPLCellOn_graphSplitCell hK' e).dim_le_of_subset hcell hLA
         omega
     | faceDisk s =>
-        obtain ⟨B, hB⟩ := exists_isPLCellOn_section34GraphResidualTriangle hsub hmap s
+        obtain ⟨B, hB⟩ := exists_isPLCellOn_graphResidualTriangle hsub hmap s
         have hd := hB.dim_le_of_subset hcell hLA
         omega
     | patch p =>
-        rcases section34GraphCutFamily_subset_strict_on_patches hsub hmap p (.edgeArc a) hLA
+        rcases graphCutFamily_subset_strict_on_patches hsub hmap p (.edgeArc a) hLA
           with heq | hdim
         · cases heq
-        · simp only [section34Dim] at hdim
+        · simp only [dim] at hdim
           omega
     | faceArc b =>
-        rcases (section34GraphCutFamily_subset_strict_on_arcs hsub hmap).1 b (.edgeArc a) hLA
+        rcases (graphCutFamily_subset_strict_on_arcs hsub hmap).1 b (.edgeArc a) hLA
           with heq | hdim
         · cases heq
-        · simp only [section34Dim] at hdim
+        · simp only [dim] at hdim
           omega
     | edgeArc i =>
-        rcases (section34GraphCutFamily_subset_strict_on_arcs hsub hmap).2 i (.edgeArc a) hLA
+        rcases (graphCutFamily_subset_strict_on_arcs hsub hmap).2 i (.edgeArc a) hLA
           with heq | hdim
         · exact (hne heq).elim
-        · simp only [section34Dim] at hdim
+        · simp only [dim] at hdim
           omega
     | markedPoint p =>
         intro x hx
         have hxA := hLA hx
-        have hxI := (section34GraphResidualCell_inter hsub hmap
+        have hxI := (graphResidualCell_inter hsub hmap
           p.1.1.2.1 a.1.1.2.1).subset ⟨hx.2, hxA.1⟩
         have hst : p.1.1.1 ⊆ a.1.1.1 := by
           by_contra hn
@@ -407,8 +407,8 @@ theorem isPLCellOn_section34GraphEdgeArc_proper_faces
             rw [p.1.1.2.2] at hlt
             omega
           rcases (p.1.1.1 ∩ a.1.1.1).eq_empty_or_nonempty with hem | hnon
-          · simp [hem, section34GraphResidualCell, simplexBody] at hxI
-          · rw [section34GraphResidualCell_eq_empty_of_card_le_two hsub hmap
+          · simp [hem, graphResidualCell, simplexBody] at hxI
+          · rw [graphResidualCell_eq_empty_of_card_le_two hsub hmap
               (𝒦.complex.down_closed p.1.1.2.1 Finset.inter_subset_left hnon) hc] at hxI
             exact hxI
         have hproper : p.1.1.1 ⊂ a.1.1.1 :=
@@ -417,6 +417,6 @@ theorem isPLCellOn_section34GraphEdgeArc_proper_faces
             rw [p.1.1.2.2, a.1.1.2.2] at this
             omega⟩
         exact ⟨⟨hxA.2, hxA.1⟩, mem_iUnion₂.mpr ⟨p.1.1.1, hproper,
-          section34GraphResidualCell_subset_simplexBody p.1.1.2.1 hx.2⟩⟩
+          graphResidualCell_subset_simplexBody p.1.1.2.1 hx.2⟩⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

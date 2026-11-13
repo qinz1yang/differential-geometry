@@ -42,7 +42,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ n, ChartedSpace H (Z n)] [∀ n, IsManifold I ∞ (Z n)]
   [∀ n, SigmaCompactSpace (Z n)] [∀ n, CompleteSpace (Z n)]
 
-theorem eventually_rescaled_ballVolume_lower_of_localVolume_producer
+theorem eventually_rescaled_ballVolume_lower_of_localVolume
     (hdim : Module.finrank ℝ E = 3)
     (g : ∀ n, SmoothRiemannianMetric I (Z n))
     (hmetric : ∀ n a b, riemannianEDistOf (g n) a b = ENNReal.ofReal (dist a b))

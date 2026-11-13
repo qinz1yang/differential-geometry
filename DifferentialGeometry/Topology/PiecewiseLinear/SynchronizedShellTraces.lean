@@ -37,7 +37,7 @@ theorem synchronized_exterior_shell_ribbon_formulas
     (hγ : MapsTo γ (Icc (-e) e) (frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)))
     (hshell : ∀ p ∈ frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1),
       ∀ r ∈ Icc (0 : ℝ) c, ∀ s ∈ Icc (0 : ℝ) 1,
-        H (section34SquareShellFlatten c (p, r), s) = ρ (g (p, s), r))
+        H (squareShellFlatten c (p, r), s) = ρ (g (p, s), r))
     (hpos : ∀ s ∈ Icc (0 : ℝ) 1, ∀ q ∈ Icc (0 : ℝ) 1,
       ν (stdTriangleLoop s) = stdTriangleLoop q →
       ∀ t ∈ Icc (0 : ℝ) e, g (γ t, s) = f (t • fourSpokeModelLeaf (if a then 0 else 2), q))
@@ -47,24 +47,24 @@ theorem synchronized_exterior_shell_ribbon_formulas
     (hfeet : ∀ r ∈ Icc (0 : ℝ) c, ∀ q ∈ Icc (0 : ℝ) 1,
       f ((0, if b then r / 2 else -r / 2), q) ∈ L ∧
         f ((if a then r / 2 else -r / 2, 0), q) ∈ L)
-    (hread : ∀ p ∈ section34CornerBase a b, ∀ q ∈ Icc (0 : ℝ) 1,
+    (hread : ∀ p ∈ cornerBase a b, ∀ q ∈ Icc (0 : ℝ) 1,
       f (p, q) ∈ L → ∀ r ∈ Icc (0 : ℝ) c,
-        ρ (f (p, q), r) = f (section34CornerExteriorPush a b (p, r), q)) :
+        ρ (f (p, q), r) = f (cornerExteriorPush a b (p, r), q)) :
     ∀ r ∈ Icc (0 : ℝ) c, ∀ s ∈ Icc (0 : ℝ) 1, ∀ q ∈ Icc (0 : ℝ) 1,
       ν (stdTriangleLoop s) = stdTriangleLoop q →
-      H (section34SquareShellFlatten c (γ (-r / 2), r), s) =
+      H (squareShellFlatten c (γ (-r / 2), r), s) =
         f ((if a then -r / 2 else r / 2, 0), q) ∧
-      H (section34SquareShellFlatten c (γ (r / 2), r), s) =
+      H (squareShellFlatten c (γ (r / 2), r), s) =
         f ((0, if b then -r / 2 else r / 2), q) := by
   intro r hr s hs q hq heq
   have he : 0 ≤ e := (div_nonneg hc (by norm_num)).trans hce
   have htp : r / 2 ∈ Icc (0 : ℝ) e := ⟨by linarith [hr.1], by linarith [hr.2]⟩
   have htn : -r / 2 ∈ Icc (-e) 0 := ⟨by linarith [hr.2], by linarith [hr.1]⟩
-  have hp : (0, if b then r / 2 else -r / 2) ∈ section34CornerBase a b := by
+  have hp : (0, if b then r / 2 else -r / 2) ∈ cornerBase a b := by
     right
     cases b <;> simp only [Bool.false_eq_true, ↓reduceIte, mem_prod,
       mem_singleton_iff, mem_Icc, true_and] <;> constructor <;> linarith [hr.1, hr.2]
-  have hn : (if a then r / 2 else -r / 2, 0) ∈ section34CornerBase a b := by
+  have hn : (if a then r / 2 else -r / 2, 0) ∈ cornerBase a b := by
     left
     cases a <;> simp only [Bool.false_eq_true, ↓reduceIte, mem_prod,
       mem_singleton_iff, mem_Icc, and_true] <;> constructor <;> linarith [hr.1, hr.2]
@@ -82,14 +82,14 @@ theorem synchronized_exterior_shell_ribbon_formulas
     congr 1
     apply Prod.ext
     · apply Prod.ext <;> cases a <;> cases b <;>
-        simp [section34CornerExteriorPush, section34CornerPush] <;> ring
+        simp [cornerExteriorPush, cornerPush] <;> ring
     · rfl
   · rw [hshell _ (hγ ⟨(neg_nonpos.mpr he).trans htp.1, htp.2⟩) r hr s hs,
       hpos s hs q hq heq _ htp, hposFoot, hread _ hn q hq (hfeet r hr q hq).2 r hr]
     congr 1
     apply Prod.ext
     · apply Prod.ext <;> cases a <;> cases b <;>
-        simp [section34CornerExteriorPush, section34CornerPush] <;> ring
+        simp [cornerExteriorPush, cornerPush] <;> ring
     · rfl
 
 end DifferentialGeometry.Topology.PiecewiseLinear

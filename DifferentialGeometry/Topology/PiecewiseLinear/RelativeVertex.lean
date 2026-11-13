@@ -62,7 +62,7 @@ theorem exists_pl_surface_general_position
   classical
   obtain ⟨-, hCc, hsub, -, hCp, -, -, -, hends, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hdis⟩ := hprep
-  let V := section34CellThickening h Cp ε
+  let V := cellThickening h Cp ε
   let Ω (e : EdgeIndex 𝒦 𝒦') :=
     (V (ends e).1 ∩ V (ends e).2) ∩ (c (ends e).1).source
   let A (w : VertexIndex 𝒦 𝒦') := G₀ w '' CpBd w
@@ -89,7 +89,7 @@ theorem exists_pl_surface_general_position
       (hκ (ends e).1)
   choose φ hφ hφinv hφclose hφfix hφchart hφtrace hφcross using hmove
   obtain ⟨Φ, hΦ, -, hΦclose, hΦeq, hΦid, hΦimage, hΦfix⟩ :=
-    exists_section34_vertex_supported_moves (fun e => (hends e).2.1) hΩdis hκ hφ hφinv
+    exists_vertex_supported_moves (fun e => (hends e).2.1) hΩdis hκ hφ hφinv
       hφfix (fun e y _ => hφclose e y)
   let G (w : VertexIndex 𝒦 𝒦') := Φ w ∘ G₀ w
   have hGimage (w : VertexIndex 𝒦 𝒦') : G w '' CpBd w = Φ w '' A w :=

@@ -51,7 +51,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
   {Cp : VertexIndex 𝒦 𝒦' → Set M₁}
 
-theorem section34_lens_images [TopologicalSpace M₂] (hh : IsEmbedding (U.domRestrict h))
+theorem lens_images [TopologicalSpace M₂] (hh : IsEmbedding (U.domRestrict h))
     (hends : ∀ e, (e.1 : Set Ea) =
       ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
     (hcompact : ∀ w, IsCompact (Cp w)) (hCpU : ∀ w, Cp w ⊆ U)
@@ -71,7 +71,7 @@ theorem section34_lens_images [TopologicalSpace M₂] (hh : IsEmbedding (U.domRe
   have hfib : ∀ w, {e | (ends e).1 = w}.Finite := by
     intro w
     have hfin : {e | w = (ends e).1 ∨ w = (ends e).2}.Finite :=
-      finite_coe_iff.mp (section34_incident_edges_finite hends w)
+      finite_coe_iff.mp (incident_edges_finite hends w)
     exact hfin.subset fun e he => Or.inl he.symm
   have heq : ∀ e, h '' (Cp (ends e).1 ∩ Cp (ends e).2) =
       (h '' Cp (ends e).1) ∩ (h '' Cp (ends e).2) := fun e =>
@@ -89,7 +89,7 @@ theorem section34_lens_images [TopologicalSpace M₂] (hh : IsEmbedding (U.domRe
       (hxy.trans hzy.symm)
     exact Set.disjoint_left.mp (hdisj e d hed) hx (hxz.symm ▸ hz)
 
-theorem exists_section34_overlap_isolation_scales [MetricSpace M₂]
+theorem exists_overlap_isolation_scales [MetricSpace M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
     (hU : IsOpen U) (hh : IsEmbedding (U.domRestrict h))
     (hends : ∀ e, (e.1 : Set Ea) =
@@ -102,18 +102,18 @@ theorem exists_section34_overlap_isolation_scales [MetricSpace M₂]
     ∃ ε : VertexIndex 𝒦 𝒦' → ℝ,
       (∀ w, 0 < ε w) ∧ (∀ w, ε w < cap w) ∧
       ∀ e d, e ≠ d →
-        Disjoint (section34CellThickening h Cp ε (ends e).1 ∩
-          section34CellThickening h Cp ε (ends e).2)
-        (section34CellThickening h Cp ε (ends d).1 ∩
-          section34CellThickening h Cp ε (ends d).2) := by
-  obtain ⟨hA, hAU, hAlf, hAd⟩ := section34_lens_images hh hends hcompact hCpU hlf hdisj
+        Disjoint (cellThickening h Cp ε (ends e).1 ∩
+          cellThickening h Cp ε (ends e).2)
+        (cellThickening h Cp ε (ends d).1 ∩
+          cellThickening h Cp ε (ends d).2) := by
+  obtain ⟨hA, hAU, hAlf, hAd⟩ := lens_images hh hends hcompact hCpU hlf hdisj
   have hcont : ContinuousOn h U := continuousOn_iff_continuous_domRestrict.mpr hh.continuous
   have hinj : InjOn h U := fun x hx y hy hxy =>
     congrArg Subtype.val (@hh.injective ⟨x, hx⟩ ⟨y, hy⟩ hxy)
   have hΩ : IsOpen (h '' U) :=
     isOpen_image_of_continuousOn_injOn (E := EuclideanSpace ℝ (Fin 3)) hU hcont hinj
   obtain ⟨ε, hε, hεcap, -, hεdisj⟩ :=
-    exists_section34_vertex_scales_with_isolated_overlaps h Cp ends hends hA hΩ hAU hAlf hAd
+    exists_vertex_scales_with_isolated_overlaps h Cp ends hends hA hΩ hAU hAlf hAd
       cap hcap (fun _ => 1) (fun _ => zero_lt_one)
   exact ⟨ε, hε, hεcap, hεdisj⟩
 

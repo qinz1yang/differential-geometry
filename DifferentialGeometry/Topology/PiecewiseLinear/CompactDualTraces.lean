@@ -38,7 +38,7 @@ theorem exists_subcomplex_compactDualFaceArc
   let w := a.1.2
   let v := w.1.centroid ℝ id
   let S := restrict M (convexHull ℝ (s.1 : Set E3))
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let H := restrict L S.space
   have hsM : s.1 ∈ M.faces := hKM s.2.1
   have hSM : S.faces ⊆ M.faces := restrict_faces_subset _ _
@@ -59,7 +59,7 @@ theorem exists_subcomplex_compactDualFaceArc
     · intro hr
       have hrS : r ∈ S.faces :=
         ((mem_restrict_faces_iff_of_faces_subset M L S hLM hSM).mp hr).2
-      have hrc := card_le_two_of_mem_restrict_section34CompactGraphSkeleton hr.1
+      have hrc := card_le_two_of_mem_restrict_compactGraphSkeleton hr.1
       refine ⟨hrS, fun heq => ?_⟩
       rw [heq, s.2.2] at hrc
       omega
@@ -70,7 +70,7 @@ theorem exists_subcomplex_compactDualFaceArc
         have hlt := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hrs, hrne⟩)
         rw [s.2.2] at hlt
         omega
-      exact ⟨⟨hrK, convexHull_subset_section34CompactGraphSkeleton hrK hrc⟩,
+      exact ⟨⟨hrK, convexHull_subset_compactGraphSkeleton hrK hrc⟩,
         S.convexHull_subset_space hrS⟩
   let G := @upperLink E3 _ _ (Classical.decEq E3) (dualCell S {v} hvS)
     {s.1.centroid ℝ id}

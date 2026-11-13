@@ -26,34 +26,34 @@ theorem exists_admissible_operation_of_separating_trace
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fbl fblBd)
+      (compactVertexBallImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fbl fblBd)
     (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
-    (hJcomp : J ∈ section34CompactTraceComponents
-      (section34CompactVertexBallImage src f₁) fblBd s)
+    (hJcomp : J ∈ compactTraceComponents
+      (compactVertexBallImage src f₁) fblBd s)
     (hsep : ¬ IsPreconnected
-      (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) \ J)) :
+      (frontier (compactFaceTorus (compactVertexBallImage src f₁) s) \ J)) :
     ∃ t : CompactSimplexIndex K 3,
-      CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
-        (section34CompactSplitDiskImage src f₁) fbl fblBd t ∨
-      CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-        (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-        (section34CompactSplitDiskImage srcBd f₁) fblBd t := by
+      CompactCompression K K' (compactVertexBallImage srcBd f₁)
+        (compactSplitDiskImage src f₁) fbl fblBd t ∨
+      CompactBigonSlide K K' (compactVertexBallImage src f₁)
+        (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fblBd t := by
   classical
   by_cases hcomp : ∃ t, CompactCompression K K'
-      (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁) fbl fblBd t
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁) fbl fblBd t
   · obtain ⟨t, ht⟩ := hcomp
     exact ⟨t, Or.inl ht⟩
   have hnc : ∀ t, ¬ CompactCompression K K'
-      (section34CompactVertexBallImage srcBd f₁)
-      (section34CompactSplitDiskImage src f₁) fbl fblBd t :=
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t :=
     fun t ht => hcomp ⟨t, ht⟩
-  have hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w) := by
+  have hJT : J ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w) := by
     obtain ⟨x, _, hxJ⟩ := hJcomp
     rw [← hxJ]
     exact connectedComponentIn_subset _ _
   have hJΘ : J ⊆ frontier
-      (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) :=
+      (compactFaceTorus (compactVertexBallImage src f₁) s) :=
     fun x hx => ((hinv.inter_frontier_faceTorus_eq hcut hgraph.2.1 s).symm.subset (hJT hx)).2
   obtain ⟨_, _, _, _, _, _, _, _, hnest, _⟩ := id hgraph
   obtain ⟨_, _, _, _, hT, _⟩ := hnest s
@@ -70,21 +70,21 @@ theorem exists_admissible_operation_of_separating_trace
 
 theorem CompactFaceBallInvariants.trace_circle_nonseparating_of_no_operation
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fbl fblBd)
+      (compactVertexBallImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hnc : ∀ t, ¬ CompactCompression K K'
-      (section34CompactVertexBallImage srcBd f₁)
-      (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (hnb : ∀ t, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fblBd t)
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd t)
     (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
-    (hJcomp : J ∈ section34CompactTraceComponents
-      (section34CompactVertexBallImage src f₁) fblBd s) :
+    (hJcomp : J ∈ compactTraceComponents
+      (compactVertexBallImage src f₁) fblBd s) :
     IsPreconnected
-      (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) \ J) := by
+      (frontier (compactFaceTorus (compactVertexBallImage src f₁) s) \ J) := by
   by_contra hsep
   obtain ⟨t, ht | ht⟩ :=
     exists_admissible_operation_of_separating_trace hcut hgraph hinv s hJ hJcomp hsep

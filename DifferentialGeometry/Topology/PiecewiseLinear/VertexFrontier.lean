@@ -29,19 +29,19 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 omit [FiniteDimensional ℝ Ea] in
 theorem CutFrame.frontier_eventually_eq_vertex_pair
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (a b : VertexIndex 𝒦 𝒦') {x : M₂}
-    (hx : x ∈ ⋃ w, section34VertexBallImage src f₁ w)
-    (hother : ∀ w, w ≠ a → w ≠ b → x ∉ section34VertexBallImage src f₁ w) :
-    ∀ᶠ y in 𝓝 x, y ∈ frontier (⋃ w, section34VertexBallImage src f₁ w) ↔
-      y ∈ frontier (section34VertexBallImage src f₁ a ∪
-        section34VertexBallImage src f₁ b) := by
-  have hximage : x ∈ f₁ '' section34CutNeighborhood src := by
+    (hx : x ∈ ⋃ w, vertexBallImage src f₁ w)
+    (hother : ∀ w, w ≠ a → w ≠ b → x ∉ vertexBallImage src f₁ w) :
+    ∀ᶠ y in 𝓝 x, y ∈ frontier (⋃ w, vertexBallImage src f₁ w) ↔
+      y ∈ frontier (vertexBallImage src f₁ a ∪
+        vertexBallImage src f₁ b) := by
+  have hximage : x ∈ f₁ '' cutNeighborhood src := by
     change x ∈ f₁ '' (⋃ w, src (.vertexBall w))
     rw [image_iUnion]
     exact hx
   obtain ⟨O, hO, hxO, hfin⟩ :=
-    exists_section34VertexBallImage_finite_neighborhood hcut hf₁ hximage
+    exists_vertexBallImage_finite_neighborhood hcut hf₁ hximage
   exact eventually_mem_frontier_iUnion_iff_pair_of_finite_neighborhood
     (fun w => (hcut.isPLCellOn_vertexBallImage hf₁ w).isCompact.isClosed)
     hO hxO hfin a b hother
@@ -49,12 +49,12 @@ theorem CutFrame.frontier_eventually_eq_vertex_pair
 omit [FiniteDimensional ℝ Ea] in
 theorem CutFrame.frontier_eventually_eq_vertexBallBoundary
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (w : VertexIndex 𝒦 𝒦') {x : M₂}
-    (hxw : x ∈ section34VertexBallImage src f₁ w)
-    (hxE : ∀ e : EdgeIndex 𝒦 𝒦', x ∉ section34SplitDiskImage src f₁ e) :
-    ∀ᶠ y in 𝓝 x, y ∈ frontier (⋃ v, section34VertexBallImage src f₁ v) ↔
-      y ∈ section34VertexBallImage srcBd f₁ w := by
+    (hxw : x ∈ vertexBallImage src f₁ w)
+    (hxE : ∀ e : EdgeIndex 𝒦 𝒦', x ∉ splitDiskImage src f₁ e) :
+    ∀ᶠ y in 𝓝 x, y ∈ frontier (⋃ v, vertexBallImage src f₁ v) ↔
+      y ∈ vertexBallImage srcBd f₁ w := by
   have hlocal := hcut.frontier_eventually_eq_vertex_pair hf₁ w w
     (mem_iUnion.mpr ⟨w, hxw⟩) (by
       intro v hvw _ hxv
@@ -65,18 +65,18 @@ theorem CutFrame.frontier_eventually_eq_vertexBallBoundary
 
 theorem CutFrame.splitDiskBoundary_subset_frontier_vertexBallImages
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (e : EdgeIndex 𝒦 𝒦') :
-    section34SplitDiskImage srcBd f₁ e ⊆ frontier (⋃ w, section34VertexBallImage src f₁ w) := by
+    splitDiskImage srcBd f₁ e ⊆ frontier (⋃ w, vertexBallImage src f₁ w) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -, -⟩ :=
     id hcut
   obtain ⟨a, b, -, heab, heq⟩ := hends e
   obtain ⟨Bd, hpair⟩ := hcut.exists_vertex_pair_cell hf₁ a b e heq.symm
   have hN (w : VertexIndex 𝒦 𝒦') :
-      src (.vertexBall w) ⊆ section34CutNeighborhood src :=
+      src (.vertexBall w) ⊆ cutNeighborhood src :=
     subset_iUnion (fun w => src (.vertexBall w)) w
-  have hinter : section34VertexBallImage src f₁ a ∩ section34VertexBallImage src f₁ b =
-      section34SplitDiskImage src f₁ e := by
+  have hinter : vertexBallImage src f₁ a ∩ vertexBallImage src f₁ b =
+      splitDiskImage src f₁ e := by
     change f₁ '' src (.vertexBall a) ∩ f₁ '' src (.vertexBall b) = f₁ '' src (.splitDisk e)
     rw [← hf₁.injOn.image_inter (hN a) (hN b), ← heq]
   have hD := hcut.isPLCellOn_splitDiskImage hf₁ e
@@ -86,11 +86,11 @@ theorem CutFrame.splitDiskBoundary_subset_frontier_vertexBallImages
     (hcut.isPLCellOn_vertexBallImage hf₁ b) hD' hpair
   intro x hx
   have hxE := hD.boundary_subset hx
-  have hxN : x ∈ ⋃ w, section34VertexBallImage src f₁ w :=
+  have hxN : x ∈ ⋃ w, vertexBallImage src f₁ w :=
     mem_iUnion.mpr ⟨a, (hinter.symm.subset hxE).1⟩
   have hlocal := hcut.frontier_eventually_eq_vertex_pair hf₁ a b hxN (by
     intro w hwa hwb hxw
-    rcases eq_or_eq_of_section34VertexIndex_subset e heab
+    rcases eq_or_eq_of_vertexIndex_subset e heab
         (hcut.subset_of_mem_splitDiskImage hf₁.injOn hxE hxw) with hw | hw
     · exact hwa hw
     · exact hwb hw)
@@ -98,19 +98,19 @@ theorem CutFrame.splitDiskBoundary_subset_frontier_vertexBallImages
 
 theorem CutFrame.splitDiskImage_sdiff_subset_interior_vertexBallImages
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (e : EdgeIndex 𝒦 𝒦') :
-    section34SplitDiskImage src f₁ e \ section34SplitDiskImage srcBd f₁ e ⊆
-      interior (⋃ w, section34VertexBallImage src f₁ w) := by
+    splitDiskImage src f₁ e \ splitDiskImage srcBd f₁ e ⊆
+      interior (⋃ w, vertexBallImage src f₁ w) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -, -⟩ :=
     id hcut
   obtain ⟨a, b, -, -, heq⟩ := hends e
   obtain ⟨Bd, hpair⟩ := hcut.exists_vertex_pair_cell hf₁ a b e heq.symm
   have hN (w : VertexIndex 𝒦 𝒦') :
-      src (.vertexBall w) ⊆ section34CutNeighborhood src :=
+      src (.vertexBall w) ⊆ cutNeighborhood src :=
     subset_iUnion (fun w => src (.vertexBall w)) w
-  have hinter : section34VertexBallImage src f₁ a ∩ section34VertexBallImage src f₁ b =
-      section34SplitDiskImage src f₁ e := by
+  have hinter : vertexBallImage src f₁ a ∩ vertexBallImage src f₁ b =
+      splitDiskImage src f₁ e := by
     change f₁ '' src (.vertexBall a) ∩ f₁ '' src (.vertexBall b) = f₁ '' src (.splitDisk e)
     rw [← hf₁.injOn.image_inter (hN a) (hN b), ← heq]
   have hD := hcut.isPLCellOn_splitDiskImage hf₁ e

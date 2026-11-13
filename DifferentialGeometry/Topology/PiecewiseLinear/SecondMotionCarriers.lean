@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_second_motion_cross_carriers
+theorem second_motion_cross_carriers
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -34,16 +34,16 @@ theorem section34_second_motion_cross_carriers
     (hforeign : ∀ e, e ≠ e₀ →
       ((ends e₀).2 = (ends e).1 ∨ (ends e₀).2 = (ends e).2) →
         EqOn ψ id (G (ends e₀).2 '' Sn e)) :
-    let G' := section34VertexModification G (ends e₀).2 ψ
+    let G' := vertexModification G (ends e₀).2 ψ
     ∀ e, G' (ends e).2 '' Sn e ⊆ Q (ends e).1 ∧
       G' (ends e).1 '' Sn e ⊆ Q (ends e).2 := by
   let a := (ends e₀).1
   let b := (ends e₀).2
-  let G' := section34VertexModification G b ψ
+  let G' := vertexModification G b ψ
   obtain ⟨-, -, -, -, -, -, -, -, hends, -, -, -, hSnCc, -⟩ := hprep
   obtain ⟨-, hQ, hSn, htube, -⟩ := hpack
-  have hGa : G' a = G a := section34VertexModification_of_ne G b ψ (hends e₀).1
-  have hGb : G' b = ψ ∘ G b := section34VertexModification_self G b ψ
+  have hGa : G' a = G a := vertexModification_of_ne G b ψ (hends e₀).1
+  have hGb : G' b = ψ ∘ G b := vertexModification_self G b ψ
   have hSpQa : interior (Sp e₀) ⊆ Q a := by
     rw [(htube e₀).1]
     exact interior_subset.trans ((image_mono (hSnCc e₀ a (Or.inl rfl))).trans (hQ a))
@@ -56,7 +56,7 @@ theorem section34_second_motion_cross_carriers
     · subst w
       rw [hGb, image_comp]
       exact ((hforeign e he hw).image_eq).trans (image_id' _)
-    · have heq : G' w = G w := section34VertexModification_of_ne G b ψ hwb
+    · have heq : G' w = G w := vertexModification_of_ne G b ψ hwb
       rw [heq]
   change ∀ e, G' (ends e).2 '' Sn e ⊆ Q (ends e).1 ∧
     G' (ends e).1 '' Sn e ⊆ Q (ends e).2

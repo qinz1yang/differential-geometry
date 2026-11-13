@@ -3105,7 +3105,7 @@ theorem exists_enhancedSurgeryProfile_of_eventSlabEstimates (P : OrientedThreeSt
       DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength
         pB.fixed.collar_pos) :
     DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g :=
-  DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v7two_contracts P g
+  DifferentialGeometry.RicciFlow.LongTime.enhanced_surgery_full_existence_of_two_level_gap_contracts P g
     (DifferentialGeometry.RicciFlow.LongTime.hspineTwoLevelTime P g hglue hguard hnative)
     (exists_canonicalLateTimeCore_of_eventSlabEstimates P g hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel Qtsel
         hmono Cgsel hgapJ hgapJ8

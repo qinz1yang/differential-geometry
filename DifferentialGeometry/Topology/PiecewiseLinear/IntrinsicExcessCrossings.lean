@@ -26,37 +26,37 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
   {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
-theorem exists_section34BigonSlide_of_excess_meridian_crossings
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+theorem exists_bigonSlide_of_excess_meridian_crossings
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (hnc : ∀ t, ¬ Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
-      (section34SplitDiskImage src f₁) fbl fblBd t)
+    (hnc : ∀ t, ¬ Compression 𝒦 𝒦' (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) fbl fblBd t)
     (s : SimplexIndex 𝒦 3) {P J : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
-    (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
+    (hUP : u '' P = faceTorus (vertexBallImage src f₁) s)
     (hJ : IsPLSphere 1 J) (hJΘ : J ⊆ frontier P)
     (hJu : IsPolyhedralSphere (n := 3) 1 (u '' J))
-    (hJT : u '' J ⊆ fblBd s ∩ frontier (⋃ v, section34VertexBallImage src f₁ v))
+    (hJT : u '' J ⊆ fblBd s ∩ frontier (⋃ v, vertexBallImage src f₁ v))
     (hcarry : CarriesFirstHomologyOnto (u '' J)
-      (section34FaceTorus (section34VertexBallImage src f₁) s))
+      (faceTorus (vertexBallImage src f₁) s))
     (hmore : ∃ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 ∧
-      ((u '' J) ∩ section34SplitDiskImage srcBd f₁ e).Nontrivial) :
+      ((u '' J) ∩ splitDiskImage srcBd f₁ e).Nontrivial) :
     ∃ t : SimplexIndex 𝒦 3,
-      BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
-        (section34VertexBallImage srcBd f₁) (section34SplitDiskImage src f₁)
-        (section34SplitDiskImage srcBd f₁) fblBd t := by
+      BigonSlide 𝒦 𝒦' (vertexBallImage src f₁)
+        (vertexBallImage srcBd f₁) (splitDiskImage src f₁)
+        (splitDiskImage srcBd f₁) fblBd t := by
   obtain ⟨w, e, B, α, hwinc, _, hα, hBJ, hBS, hends, hmeet⟩ :=
     exists_intrinsic_returning_arc_of_excess_meridian_crossings hinv hcut hgraph s
       hP hu hUP hJ hJΘ hJu hJT hcarry hmore
-  have hVP : section34VertexBallImage src f₁ w ⊆ u '' P := by
+  have hVP : vertexBallImage src f₁ w ⊆ u '' P := by
     rw [hUP]
-    exact fun x hx => mem_section34FaceTorus_iff.mpr ⟨w, hwinc, hx⟩
+    exact fun x hx => mem_faceTorus_iff.mpr ⟨w, hwinc, hx⟩
   have hBP : B ⊆ P := hBJ.trans (hJΘ.trans hP.isPolyhedron.isClosed.frontier_subset)
-  have hBtrace : B ⊆ u ⁻¹' (fblBd s ∩ frontier (⋃ v, section34VertexBallImage src f₁ v)) :=
+  have hBtrace : B ⊆ u ⁻¹' (fblBd s ∩ frontier (⋃ v, vertexBallImage src f₁ v)) :=
     fun x hx => hJT (mem_image_of_mem u (hBJ hx))
-  exact exists_section34BigonSlide_of_returning_model_trace_arc hcut hgraph hinv hnc s w e
+  exact exists_bigonSlide_of_returning_model_trace_arc hcut hgraph hinv hnc s w e
     hu hVP hα hBP (fun x hx => (hBtrace hx).1) hBS (fun x hx => (hBtrace hx).2) hends hmeet
 
 end DifferentialGeometry.Topology.PiecewiseLinear

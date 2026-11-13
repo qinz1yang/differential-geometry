@@ -14,29 +14,29 @@ theorem exists_paired_crossing_corner_exterior_collar
     {f : Fin 2 → (ℝ × ℝ) × ℝ → E} {C : Fin 2 → Set E} {X Y R : Set E}
     (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
     (hends : ∀ k, ∀ p ∈ spliceSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
-    (hfirst : ∀ k, f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) =
+    (hfirst : ∀ k, f k '' (markedRibbon 0 ∪ markedRibbon 2) =
       C k ∩ frontier X)
-    (hsecond : ∀ k, f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) =
+    (hsecond : ∀ k, f k '' (markedRibbon 1 ∪ markedRibbon 3) =
       C k ∩ frontier Y)
-    (hpages : ∀ k, ∀ i : Fin 4, f k '' section34MarkedRibbon i = C k ∩
+    (hpages : ∀ k, ∀ i : Fin 4, f k '' markedRibbon i = C k ∩
       ![frontier X ∩ Y, frontier Y ∩ X, frontier X \ interior Y, frontier Y \ interior X] i)
     (hX : IsClosed X) (hY : IsClosed Y) (hR : IsClosed R)
-    (hquad : ∀ k, f k '' (section34CrossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R)
+    (hquad : ∀ k, f k '' (crossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R)
     (hcontactX : R ∩ frontier X ⊆ frontier R)
     (hcontactY : R ∩ frontier Y ⊆ frontier R)
     (hfrontR : frontier R ⊆ frontier X ∪ frontier Y)
-    (haxisC : ∀ k, f k '' section34MarkedAxis ⊆ interior (C k))
+    (haxisC : ∀ k, f k '' markedAxis ⊆ interior (C k))
     (hdis : Disjoint (C 0) (C 1)) :
-    let L := fun k => section34CornerBase (a k) (b k)
+    let L := fun k => cornerBase (a k) (b k)
     let B := fun k => f k '' (L k ×ˢ Icc (0 : ℝ) 1)
-    let Q := fun k => section34CornerExteriorPush (a k) (b k) '' (L k ×ˢ Icc (0 : ℝ) 1)
+    let Q := fun k => cornerExteriorPush (a k) (b k) '' (L k ×ˢ Icc (0 : ℝ) 1)
     let W := fun k => f k '' (Q k ×ˢ Icc (0 : ℝ) 1)
     ∃ ρ : E × ℝ → E,
       IsPLHomeomorphOn ρ ((B 0 ∪ B 1) ×ˢ Icc (0 : ℝ) 1) (W 0 ∪ W 1) ∧
       IsPolyhedron (B 0 ∪ B 1) ∧ IsPolyhedron (W 0 ∪ W 1) ∧
       (∀ y ∈ B 0 ∪ B 1, ρ (y, 0) = y) ∧
       (∀ k, ∀ p ∈ L k, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
-        ρ (f k (p, s), t) = f k (section34CornerExteriorPush (a k) (b k) (p, t), s)) ∧
+        ρ (f k (p, s), t) = f k (cornerExteriorPush (a k) (b k) (p, t), s)) ∧
       (∀ k, ρ '' (B k ×ˢ Icc (0 : ℝ) 1) = W k) ∧
       W 0 ∪ W 1 ⊆ (C 0 ∪ C 1) ∩ closure Rᶜ ∧ B 0 ∪ B 1 ⊆ frontier R ∧
       (W 0 ∪ W 1) ∩ R = B 0 ∪ B 1 ∧
@@ -46,10 +46,10 @@ theorem exists_paired_crossing_corner_exterior_collar
         (ρ (f k (p, s), t) ∈ frontier X ↔ p.2 = (if b k then t / 2 else -t / 2)) ∧
         (ρ (f k (p, s), t) ∈ frontier Y ↔ p.1 = (if a k then t / 2 else -t / 2))) ∧
       B 0 ∪ B 1 ∈ 𝓝ˢ[frontier R]
-        ((f 0 '' section34MarkedAxis) ∪ (f 1 '' section34MarkedAxis)) := by
-  let L := fun k => section34CornerBase (a k) (b k)
+        ((f 0 '' markedAxis) ∪ (f 1 '' markedAxis)) := by
+  let L := fun k => cornerBase (a k) (b k)
   let B := fun k => f k '' (L k ×ˢ Icc (0 : ℝ) 1)
-  let Q := fun k => section34CornerExteriorPush (a k) (b k) '' (L k ×ˢ Icc (0 : ℝ) 1)
+  let Q := fun k => cornerExteriorPush (a k) (b k) '' (L k ×ˢ Icc (0 : ℝ) 1)
   let W := fun k => f k '' (Q k ×ˢ Icc (0 : ℝ) 1)
   have hex (k : Fin 2) := (hf k).exists_crossing_corner_collar_outside_filling (hends k)
     (a k) (b k) (hfirst k) (hsecond k) (hpages k) hX hY hR (hquad k)
@@ -57,11 +57,11 @@ theorem exists_paired_crossing_corner_exterior_collar
   choose η hη hzero hconj hWC hWR hWbd hread using hex
   have hBpoly (k : Fin 2) : IsPolyhedron (B k) := by
     have hp : IsPolyhedron (L k ×ˢ Icc (0 : ℝ) 1) :=
-      (section34_corner_base_isPolyhedron (a k) (b k)).prod
+      (corner_base_isPolyhedron (a k) (b k)).prod
       isHPolytope_Icc.isPolyhedron
     have hsub : L k ×ˢ Icc (0 : ℝ) 1 ⊆ spliceCylinder :=
-      prod_mono_left ((section34_corner_base_subset (a k) (b k)).trans
-        (section34_crossing_quadrant_subset_square (a k) (b k)))
+      prod_mono_left ((corner_base_subset (a k) (b k)).trans
+        (crossing_quadrant_subset_square (a k) (b k)))
     exact ((hf k).isPiecewiseAffineOn.mono_of_isPolyhedron hp hsub).isPolyhedron_image hp
   have hBW (k : Fin 2) : B k ⊆ W k := by
     intro y hy

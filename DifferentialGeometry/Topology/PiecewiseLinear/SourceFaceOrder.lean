@@ -28,7 +28,7 @@ theorem CutFrame.cutLe_iff_source_subset
     CutLe m l ↔ src m ⊆ src l := by
   refine ⟨hcut.src_subset_of_cutLe, ?_⟩
   have aux : ∀ d, ∀ l : CutLabelOf 𝒦 𝒦',
-      section34Dim l = d → ∀ m, src m ⊆ src l → CutLe m l := by
+      dim l = d → ∀ m, src m ⊆ src l → CutLe m l := by
     intro d
     induction d using Nat.strong_induction_on with
     | h d ih =>
@@ -37,7 +37,7 @@ theorem CutFrame.cutLe_iff_source_subset
         · subst m
           exact Relation.ReflTransGen.refl
         obtain ⟨k, hkd, hmk, hkl⟩ := hcut.exists_facet_above_of_source_subset hml h
-        have hklt : section34Dim k < d := by omega
+        have hklt : dim k < d := by omega
         have hstep : CutStep k l :=
           (hcut.cutStep_iff_codimension_one_source_subset (by omega)).2 hkl
         exact Relation.ReflTransGen.tail (ih _ hklt k rfl m hmk) hstep
@@ -59,7 +59,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
   {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
-theorem section34SourceFace_iff_cutLe
+theorem sourceFace_iff_cutLe
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd
       fbl fblBd) :
     ∀ l m : CutLabelOf 𝒦 𝒦', src m ⊆ src l ↔ CutLe m l := by

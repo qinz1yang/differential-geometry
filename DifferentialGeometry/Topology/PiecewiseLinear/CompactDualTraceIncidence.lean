@@ -30,7 +30,7 @@ theorem subset_of_nonempty_compactDualSplitDisk_inter_convexHull
   exact subset_of_mem_dualCell_of_mem_convexHull M (hKM e.2.1) (hKM hs) hxA hxs
 
 open Classical in
-theorem section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
+theorem incident_of_nonempty_compactDualSplitDisk_inter_residual
     (M K : Geometry.SimplicialComplex ℝ E3) (hKM : K.faces ⊆ M.faces)
     (e : CompactEdgeIndex K K) {s : Finset E3} (hs : s ∈ K.faces)
     (hinter : (compactDualSplitDisk M K hKM e ∩ compactDualResidualCell M K s).Nonempty) :
@@ -42,7 +42,7 @@ theorem section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
     (s.finite_toSet.isCompact_convexHull ℝ).isClosed hxR⟩
 
 open Classical in
-theorem section34Incident_of_nonempty_compactDualFaceDisk_inter_residual
+theorem incident_of_nonempty_compactDualFaceDisk_inter_residual
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (s : CompactSimplexIndex K 3)
     {t : Finset E3} (ht : t ∈ K.faces)
@@ -55,7 +55,7 @@ theorem section34Incident_of_nonempty_compactDualFaceDisk_inter_residual
     s.2.1 ht (compactDualFaceDisk_subset_openSimplex M K hKM s hxS) hxt)
 
 open Classical in
-theorem section34Incident_of_nonempty_compactDualVertexBall_inter_faceDisk
+theorem incident_of_nonempty_compactDualVertexBall_inter_faceDisk
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (w : CompactVertexIndex K K)
     (s : CompactSimplexIndex K 3)
@@ -67,7 +67,7 @@ theorem section34Incident_of_nonempty_compactDualVertexBall_inter_faceDisk
   have hvs : w.1.centroid ℝ id ∈ s.1 := by
     by_contra hvs
     have hzero := graphDualCell_space_inter_convexHull_eq_empty
-      (restrict K (section34CompactGraphSkeleton K))
+      (restrict K (compactGraphSkeleton K))
       (hKM (centroid_mem_vertices_compactVertexIndex w)) (hKM s.2.1) hvs
     exact (eq_empty_iff_forall_notMem.mp hzero) x ⟨hxV, hxS⟩
   apply compact_incident_of_subset

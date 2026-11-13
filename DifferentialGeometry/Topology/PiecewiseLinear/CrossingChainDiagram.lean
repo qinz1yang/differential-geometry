@@ -40,11 +40,11 @@ theorem CrossingCellChain.exists_untwisted_page_diagram
     ∃ f : (ℝ × ℝ) × ℝ → E,
       IsCylindricalDiagram f spliceSquare (derivedNeighborhood R Γ).space ∧
       (∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) ∧
-      (∀ i, f '' section34MarkedRibbon i = (derivedNeighborhood R Γ).space ∩ P i) ∧
-      f '' section34MarkedAxis = Γ.space ∧
-      f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) =
+      (∀ i, f '' markedRibbon i = (derivedNeighborhood R Γ).space ∩ P i) ∧
+      f '' markedAxis = Γ.space ∧
+      f '' (markedRibbon 0 ∪ markedRibbon 2) =
         (derivedNeighborhood R Γ).space ∩ S₀ ∧
-      f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) =
+      f '' (markedRibbon 1 ∪ markedRibbon 3) =
         (derivedNeighborhood R Γ).space ∩ S₁ ∧
       (derivedNeighborhood R Γ).space ⊆ N ∧
       Γ.space ⊆ interior (derivedNeighborhood R Γ).space := by
@@ -56,7 +56,7 @@ theorem CrossingCellChain.exists_untwisted_page_diagram
       IsPLHomeomorphOn H spliceCylinder (derivedNeighborhoodCell R (chain.face k)).space ∧
       (∀ t, H (0, t) = chain.cellMap k (0, t)) ∧
       (∀ T : Set ℝ, H '' (spliceSquare ×ˢ T) = chain.cellMap k '' (spliceSquare ×ˢ T)) ∧
-      ∀ i, H '' section34MarkedRibbon i =
+      ∀ i, H '' markedRibbon i =
         (derivedNeighborhoodCell R (chain.face k)).space ∩ P i := by
     exact exists_marked_cell_page_alignment (chain.cellChart k)
       (chain.firstSheet k) (chain.secondSheet k)
@@ -66,7 +66,7 @@ theorem CrossingCellChain.exists_untwisted_page_diagram
       (hball₀ _ (hcenter k)) (hball₁ _ (hcenter k)) hX hY hregX hregY
       (chain.cellInside k) hNW₀ hNW₁ hP₀ hP₂ hP₁ hP₃
   choose H hH haxis hfaces hpages using hlocal
-  have hcore (k : ℕ) : H k '' section34MarkedAxis =
+  have hcore (k : ℕ) : H k '' markedAxis =
       (derivedNeighborhoodCell R (chain.face k)).space ∩ Γ.space := by
     rw [← chain.coreTrace]
     apply image_congr
@@ -112,9 +112,9 @@ theorem CrossingCellChain.exists_untwisted_page_diagram
       · exact Or.inl ⟨hx, interior_subset hxi⟩
       · exact Or.inr ⟨hx, hxi⟩
   rw [chain.cellCover] at hf hcoref
-  have hstrips' (i : Fin 4) : f '' section34MarkedRibbon i =
+  have hstrips' (i : Fin 4) : f '' markedRibbon i =
       (derivedNeighborhood R Γ).space ∩ P i := by
-    simpa only [section34MarkedRibbon, chain.cellCover] using hstrips i
+    simpa only [markedRibbon, chain.cellCover] using hstrips i
   refine ⟨f, hf, hends, hstrips', ?_, ?_, ?_, hRN, hΓRN⟩
   · exact hcoref.trans (inter_eq_right.mpr (hΓRN.trans interior_subset))
   · rw [image_union, hstrips' 0, hstrips' 2, ← inter_union_distrib_left, hW₀]

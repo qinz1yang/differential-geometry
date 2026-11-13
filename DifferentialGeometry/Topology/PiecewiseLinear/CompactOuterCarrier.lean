@@ -176,7 +176,7 @@ theorem compactDualOuterFace_eq_inter_frontier_complement
   let dNative : DecidableEq E3 := inferInstance
   let : DecidableEq E3 := Classical.decEq E3
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let Q := subcomplexGeneratedBy M K.facesᶜ
   let G := restrict L Q.space
   let v := o.1.1.centroid ℝ id
@@ -215,7 +215,7 @@ theorem compactDualOuterFace_eq_inter_frontier_complement
   have hvBNative : {v} ∈ (@boundaryComplex E3 _ _ dNative 3 K).faces := hBTransport.symm ▸ hvB
   have hgen := graphDualCell_outer_boundary_eq_residual M K L hM hK hKM
     (restrict_faces_subset K _)
-    (fun _ hs => card_le_two_of_mem_restrict_section34CompactGraphSkeleton hs)
+    (fun _ hs => card_le_two_of_mem_restrict_compactGraphSkeleton hs)
     hint hvL hvBNative
   have hU : (⋃ e : {e : Finset E3 // e ∈ L.faces ∧ e.card = 2},
       (splittingDisk M e.1 (hKM ((restrict_faces_subset K _) e.2.1))).space) =
@@ -239,7 +239,7 @@ theorem compactDualOuterFace_eq_inter_frontier_complement
     graphDualCell_space_inter_subcomplex_restrict M Q L hQM hLM hvQ
   have hN : N = (derivedNeighborhood M L).space := by
     change (⋃ v ∈ K.vertices, (graphDualCell M L v).space) = _
-    rw [vertices_eq_setOf_restrict_section34CompactGraphSkeleton]
+    rw [vertices_eq_setOf_restrict_compactGraphSkeleton]
     exact iUnion_graphDualCell_space M L hLM
   have hres := closure_sdiff_derivedNeighborhood_inter_subcomplex M M Q L
     Subset.rfl hQM hLM

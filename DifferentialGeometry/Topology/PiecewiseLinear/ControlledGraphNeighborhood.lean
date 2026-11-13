@@ -42,7 +42,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Marker_of_dist_lt
+theorem marker_of_dist_lt
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hGp : ∀ w, IsPLHomeomorphInto 3 (G w) (Cp w))
@@ -50,7 +50,7 @@ theorem section34Marker_of_dist_lt
     h '' simplexBody 𝒦' w.1 ⊆ interior (G w '' Cp w) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     -, -, -, -, -, -, -, -, -, -, hkc, -⟩ := id hprep
-  exact (image_mono (hkc w).2.1).trans ((section34MarkerConditions hprep hGp hGdist).1 w)
+  exact (image_mono (hkc w).2.1).trans ((markerConditions hprep hGp hGdist).1 w)
 
 end Leaves
 
@@ -60,7 +60,7 @@ theorem controlledGraphNeighborhood (h341 : PLBallEmbeddingApproximation) :
   obtain ⟨-, hHsub, hHlf, -, -, hHchart⟩ := id hH
   obtain ⟨𝒦', src, srcBd, car, Q, ct, Sd, hframe, hN, hNW, hcarF, hcarS, hcarfib, hQint, hQH,
       hQsmall, hQsep, -, htorus⟩ :=
-    exists_section34CutFrame hU hh 𝒦 h𝒦 η H hH hW hΓW hWU ψ hψc hψpos
+    exists_cutFrame hU hh 𝒦 h𝒦 η H hH hW hΓW hWU ψ hψc hψpos
   have hHfib : ∀ y ∈ h '' U, ∃ V ∈ 𝓝[h '' U] y,
       {t | ∃ w : VertexIndex 𝒦 𝒦', car w = t ∧ (H t ∩ V).Nonempty}.Finite := by
     intro y hy
@@ -77,28 +77,28 @@ theorem controlledGraphNeighborhood (h341 : PLBallEmbeddingApproximation) :
       {y : h '' U | (y : M₂) ∈ Q w} :=
     locallyFinite_subtype_of_subset_carriers (h '' U) Q H car hQH hcarfib hHfib
   obtain ⟨Cp, CpBd, Cc, CcBd, Kcore, ends, Sn, Tn, Aa, Ab₀, Ab₁, Bb, Bb₀, Bb₁, Bc, Bc₀, Bc₁, ε,
-      hprep⟩ := exists_section34VertexPreparation hU hh hframe hN hQint fun w => by
+      hprep⟩ := exists_vertexPreparation hU hh hframe hN hQint fun w => by
     obtain ⟨c, hc, hcs⟩ := hHchart _ (hcarF w)
     exact ⟨c, hc, (((hQint w).trans interior_subset).trans (hQH w)).trans hcs⟩
   obtain ⟨-, -, hsubs, -, hcpcell, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hnonadj, -⟩ := id hprep
   obtain ⟨Sp, Tp, cnt, Pg, G₁, hpack, hG₁dist⟩ :=
-    exists_section34PiercingPackage h341 hU hh hframe hN hQsub hQlfU hprep
+    exists_piercingPackage h341 hU hh hframe hN hQsub hQlfU hprep
   obtain ⟨-, -, -, hSpdef, -, -, -, -, -, -, hGp₁, -⟩ := id hpack
-  obtain ⟨hcore₁, hkdisj₁, -⟩ := section34MarkerConditions hprep hGp₁ hG₁dist
+  obtain ⟨hcore₁, hkdisj₁, -⟩ := markerConditions hprep hGp₁ hG₁dist
   have hSpK : ∀ w e, Disjoint (h '' Kcore w) (Sp e) := by
     intro w e
     rw [(hSpdef e).1]
     exact hkdisj₁ w e
   obtain ⟨G₂, cnt₂, Pg₂, hpack₂, hone, hoff₂, -⟩ :=
-    exists_section34ConfinedTubePiercingConditions_count_eq_one hprep hpack
+    exists_confinedTubePiercingConditions_count_eq_one hprep hpack
   obtain ⟨-, hGQ₂, -, -, -, -, -, -, -, -, hGp₂, -, -, hCpdisj₂, -, -, -, -, -, -, hLdisj₂,
     -⟩ := id hpack₂
   have hcore₂ : ∀ w, h '' Kcore w ⊆ interior (G₂ w '' Cp w) :=
-    section34Core_of_eqOn_off_support G₂ hcpcell (fun w => (hsubs w).2.1) hGp₁ hGp₂ hcore₁
+    core_of_eqOn_off_support G₂ hcpcell (fun w => (hsubs w).2.1) hGp₁ hGp₂ hcore₁
       hSpK hoff₂
   obtain ⟨Dv, DvBd, Dd, DdBd, hDvdef, hDv, hDd, hDmeet, hDdBd, hDmark, hDnbhd⟩ :=
-    exists_section34DeletedBalls hU hh hframe hN hQlf hprep hpack₂ hone hcore₂
+    exists_deletedBalls hU hh hframe hN hQlf hprep hpack₂ hone hcore₂
   have hDvP : ∀ w, Dv w ⊆ G₂ w '' Cp w := by
     intro w
     rw [hDvdef w]
@@ -118,7 +118,7 @@ theorem controlledGraphNeighborhood (h341 : PLBallEmbeddingApproximation) :
     exact (hLdisj₂ e d hne).mono (inter_subset_inter (hDvP _) (hDvP _))
       (inter_subset_inter (hDvP _) (hDvP _))
   obtain ⟨G, hG, hGD, hcompat, hmeet, hrim, hcert⟩ :=
-    exists_section34EdgeMatching hU hh hframe hN hQsep hQlf htorus hprep hpack₂ Dv DvBd Dd
+    exists_edgeMatching hU hh hframe hN hQsep hQlf htorus hprep hpack₂ Dv DvBd Dd
       DdBd hDvdef hDv hDd hDmeet hDdBd hDadj hDddisj hDvQ hDnbhd
   have hGQ : ∀ w, G w '' src (Label.vertexBall w) ⊆ Q w := by
     intro w
@@ -176,14 +176,14 @@ theorem controlledGraphNeighborhood (h341 : PLBallEmbeddingApproximation) :
     intro w
     rw [himg w]
     exact hGQ w
-  have hnbhd : f₁ '' section34CutNeighborhood src ∈ nhdsSet (h '' graphSkeletonSpace 𝒦) := by
-    have hrw : f₁ '' section34CutNeighborhood src =
+  have hnbhd : f₁ '' cutNeighborhood src ∈ nhdsSet (h '' graphSkeletonSpace 𝒦) := by
+    have hrw : f₁ '' cutNeighborhood src =
         ⋃ w, G w '' src (Label.vertexBall w) := hf₁im
     rw [hrw]
     exact hGnbhd
   have hmer : ∀ s : SimplexIndex 𝒦 3,
       CarriesFundamentalGroupOnto (h '' simplexRim 𝒦 s.1)
-        (section34FaceTorus (fun w => G w '' src (Label.vertexBall w)) s) := by
+        (faceTorus (fun w => G w '' src (Label.vertexBall w)) s) := by
     intro s
     obtain ⟨S₁, Te, Φ, -, -, hΦ, hS₁, hTe, h₁T, hT₂, hshell, hspine, hJe⟩ := hcert s
     exact carriesFundamentalGroupOnto_of_nestedSolidTorus
@@ -229,6 +229,6 @@ theorem controlledGraphNeighborhood (h341 : PLBallEmbeddingApproximation) :
     exact fun y hy => hQH w (interior_subset (hQint w hy))
 
 theorem controlledGraphNeighborhoodStatement : ControlledGraphNeighborhoodStatement.{u} :=
-  controlledGraphNeighborhood moise341
+  controlledGraphNeighborhood pl_ball_embedding_approximation
 
 end DifferentialGeometry.Topology.PiecewiseLinear

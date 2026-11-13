@@ -29,13 +29,13 @@ variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem CompactCutFrame.eq_of_subset_of_dim_le
     (hcut : CompactCutFrame C K K' src srcBd) {l m : CompactLabelOf K K'}
-    (hsub : src l ⊆ src m) (hd : section34BoundedDim m ≤ section34BoundedDim l) : l = m := by
+    (hsub : src l ⊆ src m) (hd : boundedDim m ≤ boundedDim l) : l = m := by
   obtain ⟨-, -, -, -, -, -, -, -, -, hdim, -⟩ := hcut
   rcases hdim m l hsub with heq | hlt
   · exact heq
   · omega
 
-theorem eq_or_eq_of_section34CompactVertexIndex_subset (e : CompactEdgeIndex K K')
+theorem eq_or_eq_of_compactVertexIndex_subset (e : CompactEdgeIndex K K')
     {a b v : CompactVertexIndex K K'}
     (hab : (e.1 : Set E3) = (a.1 : Set E3) ∪ (b.1 : Set E3)) (hve : v.1 ⊆ e.1) :
     v = a ∨ v = b := by
@@ -62,8 +62,8 @@ theorem CompactCutFrame.splitDisk_eq_inter_vertexBall
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     hvertexEdge, hends, -, -⟩ := id hcut
   obtain ⟨a, b, -, hab, he⟩ := hends e
-  rcases eq_or_eq_of_section34CompactVertexIndex_subset e hab (hvertexEdge v e hv) with h1 | h1 <;>
-    rcases eq_or_eq_of_section34CompactVertexIndex_subset e hab (hvertexEdge v' e hv') with h2 | h2
+  rcases eq_or_eq_of_compactVertexIndex_subset e hab (hvertexEdge v e hv) with h1 | h1 <;>
+    rcases eq_or_eq_of_compactVertexIndex_subset e hab (hvertexEdge v' e hv') with h2 | h2
   · exact (hvv (h1.trans h2.symm)).elim
   · rw [h1, h2]
     exact he
@@ -133,7 +133,7 @@ theorem CompactCutFrame.not_faceDisk_subset_vertexBall
   have hsubArc : src (.faceDisk s) ⊆ src (.faceArc a) := by
     rw [harc a]
     exact fun y hy => ⟨hsub hy, hy⟩
-  have := hcut.eq_of_subset_of_dim_le hsubArc (by simp [section34BoundedDim])
+  have := hcut.eq_of_subset_of_dim_le hsubArc (by simp [boundedDim])
   simp at this
 
 theorem CompactCutFrame.outerArc_subset_splitDisk
@@ -167,17 +167,17 @@ theorem CompactCutFrame.not_outerFace_subset_inter_vertexBall
   have hmne : m ≠ .outerFace o := hm.2
   cases m with
   | vertexBall u =>
-    exact hmne (hcut.eq_of_subset_of_dim_le hmsub (by simp [section34BoundedDim]))
+    exact hmne (hcut.eq_of_subset_of_dim_le hmsub (by simp [boundedDim]))
   | tetraBall t =>
-    exact hmne (hcut.eq_of_subset_of_dim_le hmsub (by simp [section34BoundedDim]))
+    exact hmne (hcut.eq_of_subset_of_dim_le hmsub (by simp [boundedDim]))
   | splitDisk e =>
-    exact hmne (hcut.eq_of_subset_of_dim_le hmsub (by simp [section34BoundedDim]))
+    exact hmne (hcut.eq_of_subset_of_dim_le hmsub (by simp [boundedDim]))
   | faceDisk s =>
-    exact hmne (hcut.eq_of_subset_of_dim_le hmsub (by simp [section34BoundedDim]))
+    exact hmne (hcut.eq_of_subset_of_dim_le hmsub (by simp [boundedDim]))
   | patch x =>
-    exact hmne (hcut.eq_of_subset_of_dim_le hmsub (by simp [section34BoundedDim]))
+    exact hmne (hcut.eq_of_subset_of_dim_le hmsub (by simp [boundedDim]))
   | outerFace o' =>
-    exact hmne (hcut.eq_of_subset_of_dim_le hmsub (by simp [section34BoundedDim]))
+    exact hmne (hcut.eq_of_subset_of_dim_le hmsub (by simp [boundedDim]))
   | faceArc a =>
     exact hvv ((hcut.faceArc_eq_of_subset_vertexBall a v (hmsub.trans hv)).symm.trans
       (hcut.faceArc_eq_of_subset_vertexBall a v' (hmsub.trans hv')))

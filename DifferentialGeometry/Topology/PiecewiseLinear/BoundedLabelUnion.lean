@@ -17,7 +17,7 @@ universe u v
 
 variable {Vx Tt Ed Fc Pa Ar Eg Mk Ov Oe : Type u} {X : Type v}
 
-theorem iUnion_section34BoundedLabel
+theorem iUnion_boundedLabel
     (f : BoundedLabel Vx Tt Ed Fc Pa Ar Eg Mk Ov Oe → Set X) :
     (⋃ l, f l) =
       (⋃ v, f (.vertexBall v)) ∪ (⋃ t, f (.tetraBall t)) ∪

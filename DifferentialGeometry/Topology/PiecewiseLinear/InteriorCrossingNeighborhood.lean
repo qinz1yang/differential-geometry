@@ -35,10 +35,10 @@ theorem exists_interior_crossing_circle_neighborhood
       let C := (derivedNeighborhood R (PiecewiseLinear.restrict R J)).space
       IsCylindricalDiagram f spliceSquare C ∧
       (∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) ∧
-      f '' section34MarkedAxis = J ∧
-      f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C ∩ frontier X ∧
-      f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C ∩ frontier Y ∧
-      (∀ i, f '' section34MarkedRibbon i = C ∩
+      f '' markedAxis = J ∧
+      f '' (markedRibbon 0 ∪ markedRibbon 2) = C ∩ frontier X ∧
+      f '' (markedRibbon 1 ∪ markedRibbon 3) = C ∩ frontier Y ∧
+      (∀ i, f '' markedRibbon i = C ∩
         ![frontier X ∩ Y, frontier Y ∩ X, frontier X \ interior Y, frontier Y \ interior X] i) ∧
       C ⊆ U ∧ J ⊆ interior C := by
   obtain ⟨N, W₀, W₁, P, hN, hJN, hNU, -, -, -, -, -, -, -, hNW₀, hNW₁,

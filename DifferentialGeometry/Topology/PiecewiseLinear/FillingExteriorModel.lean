@@ -39,7 +39,7 @@ theorem closure_sdiff_topology_of_regular_closed
   tauto
 
 open Classical in
-theorem exists_section34_filling_exterior_model
+theorem exists_filling_exterior_model
     {P : Set (EuclideanSpace ℝ (Fin 3))} (hP : IsPLBall 3 P)
     (R : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) [Finite R.faces]
     (hR : IsCombinatorialManifoldWithBoundary 3 R) (hRP : R.space ⊆ interior P) :

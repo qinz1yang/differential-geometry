@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_first_band_eq_of_same_essential_ends
+theorem first_band_eq_of_same_essential_ends
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -37,9 +37,9 @@ theorem section34_first_band_eq_of_same_essential_ends
     {D F : Set M₂} (hD : IsAnnulusOn D (Pg e i) (Pg e j))
     (hF : IsAnnulusOn F (Pg e i) (Pg e j))
     (hDA : D ⊆ G (ends e).1 '' Aa e) (hFA : F ⊆ G (ends e).1 '' Aa e) : D = F := by
-  have hiA := (section34_piercing_generators_of_essential_second hprep hpack e hi hiess).2.2
-  have hjA := (section34_piercing_generators_of_essential_second hprep hpack e hj hjess).2.2
-  have hann := (section34_piercing_annuli hprep hpack e).1
+  have hiA := (piercing_generators_of_essential_second hprep hpack e hi hiess).2.2
+  have hjA := (piercing_generators_of_essential_second hprep hpack e hj hjess).2.2
+  have hann := (piercing_annuli hprep hpack e).1
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAa, -⟩ := id hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGcp, -, -, -, -, -, -, hPg, hdisj, -⟩ := id hpack
   have hAB : Aa e ⊆ CpBd (ends e).1 := (hAa e).1 ▸ inter_subset_left
@@ -59,7 +59,7 @@ theorem section34_first_band_eq_of_same_essential_ends
       (hF.first_subset.trans hFA) (hF.second_subset.trans hFA)
       (hdisj e i hi j hj hij) (hends i hi) (hends j hj) hiA hjA hD hF hDA hFA
 
-theorem exists_section34_annular_region_of_matching_band
+theorem exists_annular_region_of_matching_band
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -90,9 +90,9 @@ theorem exists_section34_annular_region_of_matching_band
       (C ⊆ G (ends e).1 '' Cp (ends e).1 ∨ C ∩ G (ends e).1 '' Cp (ends e).1 = F) := by
   obtain ⟨F', P, u, R, hF', hF'A, -, -, hu, -, hRfin, -, hfront, hreg,
     hint, -, hRP, hRT, hcontact, hsecond, -, hfirst, hside⟩ :=
-    exists_section34_matched_annular_region hprep hpack e hi hj hij hiess hjess
+    exists_matched_annular_region hprep hpack e hi hj hij hiess hjess
       huD hφ hφP hDT hzero hone hempty
-  have hFeq := section34_first_band_eq_of_same_essential_ends hprep hpack e hi hj hij
+  have hFeq := first_band_eq_of_same_essential_ends hprep hpack e hi hj hij
     hiess hjess hF' hF hF'A hFA
   rw [hFeq] at hfront hcontact hfirst hside
   let _ : Finite R.faces := hRfin.to_subtype

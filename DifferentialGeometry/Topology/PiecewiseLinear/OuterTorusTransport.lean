@@ -74,7 +74,7 @@ theorem IsPLCellOn.not_subset_of_isSpine_image_chart
   exact hspine.not_subset_of_isPLBall ⟨q, hq⟩ ((image_mono hDA).trans hAS)
     (image_mono hD.boundary_subset)
 
-theorem section34OuterTorus_of_isSpine
+theorem outerTorus_of_isSpine
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
     [MetricSpace M₂] [ChartedSpace E3 M₂]

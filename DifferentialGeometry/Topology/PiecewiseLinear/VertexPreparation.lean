@@ -43,11 +43,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34VertexPreparation [T2Space M₁] [SecondCountableTopology M₁]
+theorem exists_vertexPreparation [T2Space M₁] [SecondCountableTopology M₁]
     [SecondCountableTopology M₂] [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
-    (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (section34CutNeighborhood src)
+    (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (cutNeighborhood src)
       (graphSkeletonSpace 𝒦) U)
     (hQint : ∀ w, h '' src (Label.vertexBall w) ⊆ interior (Q w))
     (hCchart : ∀ w : VertexIndex 𝒦 𝒦', ∃ c ∈ (plGroupoid 3).maximalAtlas M₂,
@@ -62,10 +62,10 @@ theorem exists_section34VertexPreparation [T2Space M₁] [SecondCountableTopolog
   let _ := (inferInstance : SecondCountableTopology M₂)
   let _ := (inferInstance : HasGroupoid M₂ (plGroupoid 3))
   let _ := (inferInstance : FiniteDimensional ℝ Ea)
-  obtain ⟨ends, hends⟩ := exists_section34_edge_ends hframe
-  obtain ⟨diskO, hdiskO⟩ := exists_section34_splitDisk_neighborhoods hU hh hframe
+  obtain ⟨ends, hends⟩ := exists_edge_ends hframe
+  obtain ⟨diskO, hdiskO⟩ := exists_splitDisk_neighborhoods hU hh hframe
   obtain ⟨Cc, hcc, hsrcCc, hCcU, hQ, hchart, hLFU⟩ :=
-    exists_section34_chart_local_enlargements hU
+    exists_chart_local_enlargements hU
       (continuousOn_iff_continuous_domRestrict.mpr hh.continuous) hframe hQint hCchart
   let CcBd := fun w => frontier (Cc w)
   have hLF : ∀ x ∈ ⋃ w, Cc w, ∃ V ∈ 𝓝 x, {w | (Cc w ∩ V).Nonempty}.Finite := by
@@ -79,7 +79,7 @@ theorem exists_section34VertexPreparation [T2Space M₁] [SecondCountableTopolog
     rintro w ⟨y, hyC, hyV⟩
     exact ⟨y, hyC, hyV⟩
   obtain ⟨Cp, hcp, hcircle, hnonadj, hCpCc, hcover, hCpLF, hlensO, -, hcross, hvertex, hvdisj⟩ :=
-    exists_section34_crossing_pierced_vertex_cells hU hframe hN ends hends Cc hsrcCc hCcLF
+    exists_crossing_pierced_vertex_cells hU hframe hN ends hends Cc hsrcCc hCcLF
       diskO hdiskO.1 hdiskO.2.1 hdiskO.2.2.2.2
   let CpBd := fun w => frontier (Cp w)
   have hsub : ∀ w, src (.vertexBall w) ⊆ Cc w ∧ Cp w ⊆ Cc w ∧ Cc w ⊆ U :=
@@ -89,13 +89,13 @@ theorem exists_section34VertexPreparation [T2Space M₁] [SecondCountableTopolog
     (hdiskO.2.2.2.2 hed).mono (hlensO e) (hlensO d)
   have hCpU : ∀ w, Cp w ⊆ U := fun w => (hsub w).2.1.trans (hsub w).2.2
   obtain ⟨Kcore, hcore, hcoreCover⟩ :=
-    exists_section34_graph_cores_of_isPLCellOn hcp hCpU hvertex hcover
+    exists_graph_cores_of_isPLCellOn hcp hCpU hvertex hcover
   have hcoreI (w) : IsCompact (Kcore w) ∧ Kcore w ⊆ interior (Cp w) := by
     refine ⟨(hcore w).1, ?_⟩
     rw [← (hcp w).sdiff_boundary_eq_interior]
     exact (hcore w).2.2
   obtain ⟨tubeO, htubeOpen, hcircleO, htubeCc, htubeU, htubeLF, htubeDisj,
-    htubeGraph, htubeCore, htubeForeign⟩ := exists_section34_piercing_circle_neighborhoods
+    htubeGraph, htubeCore, htubeForeign⟩ := exists_piercing_circle_neighborhoods
       hU ends Cp CpBd Cc Kcore hcp hCpU hCpCc hcover hCpLF hcoreI hnonadj
       diskO hdiskO.1 hdiskO.2.2.2.1 hdiskO.2.2.2.2 hlensO
   have exists_marked_nested_piercing_annuli :
@@ -212,7 +212,7 @@ theorem exists_section34VertexPreparation [T2Space M₁] [SecondCountableTopolog
       (∀ e w, ∀ x ∈ Sn e, ∀ y ∈ Kcore w, μ (ends e).1 + μ w < dist (h x) (h y)) ∧
       (∀ w w', w ≠ w' → ∀ x ∈ Cp w', ∀ y ∈ simplexBody 𝒦' w.1, μ w' < dist (h x) (h y)) := by
     obtain ⟨cap, margin, hcap, hmargin, hball, hballSum, hccDist, hcpDist, hbbDist,
-      haaDist, hbbDist', habDist, hbccDist, hbcsDist⟩ := exists_section34_local_margins
+      haaDist, hbbDist', habDist, hbccDist, hbcsDist⟩ := exists_local_margins
       hh hcc hcp (fun w => (hsub w).2.2) hCpCc hvertex hQ
       (fun e => (htorus e).2.1) (fun e => (htorus e).2.2.1)
       (fun e => (htorus e).1) hincident haa hbb htb hbs hbc hcirclebc hab
@@ -223,7 +223,7 @@ theorem exists_section34VertexPreparation [T2Space M₁] [SecondCountableTopolog
     have hSnU (e) : Sn e ⊆ U :=
       (hincident e _ (Or.inl rfl)).trans (hsub _).2.2
     obtain ⟨μ, hμ, hμcap, hμmargin, hgraph, hmarks, hforeign, hcells, htubedist,
-      hcoredist, hvertexdist⟩ := exists_section34_separation_margins hh
+      hcoredist, hvertexdist⟩ := exists_separation_margins hh
       (fun e => (hends e).2.1) hcp hCpU hCpLF hSnCompact hSnU hSnLF hcore hcoreCover
       hSnK hSnBd htubes hvdisj cap hcap margin hmargin
     refine ⟨μ, hμ, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, hgraph, hmarks,
@@ -254,7 +254,7 @@ theorem exists_section34VertexPreparation [T2Space M₁] [SecondCountableTopolog
   obtain ⟨δ, hδ, hδμ, hstable⟩ := exists_core_stability_scales_lt hh hcp hCpU
     (fun w => (hcore w).1) (fun w => (hcore w).2.2) hμ
   obtain ⟨ε, hε, hεδ, hoverlap⟩ :=
-    exists_section34_overlap_isolation_scales hU hh (fun e => (hends e).2.1)
+    exists_overlap_isolation_scales hU hh (fun e => (hends e).2.1)
       (fun w => (hcp w).isCompact) hCpU hCpLF hlens δ hδ
   have hεμ (w : VertexIndex 𝒦 𝒦') : ε w ≤ μ w :=
     (hεδ w).le.trans (hδμ w).le

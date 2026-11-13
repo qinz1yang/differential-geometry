@@ -39,7 +39,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_removal_step_of_interior_disk_filling
+theorem exists_removal_step_of_interior_disk_filling
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -59,7 +59,7 @@ theorem exists_section34_removal_step_of_interior_disk_filling
           G' (ends e).2 '' Bb e = G (ends e).2 '' Bb e := by
   obtain ⟨I, -, hcard, hsubtrace, -, hclosed⟩ :=
     exists_section34_strict_trace_subfamily_after_disk hprep hpack e₀ hi hF hFA
-  have hTS := section34_inner_tube_subset_interior_outer hprep hpack e₀
+  have hTS := inner_tube_subset_interior_outer hprep hpack e₀
   obtain ⟨-, hCc, hCpCc, -, hCp, -, -, -, -, -, -, -, hSnCc, -⟩ := id hprep
   obtain ⟨hG, -, -, htube, -, -, -, -, -, -, hGCp, -⟩ := id hpack
   obtain ⟨P, r, u, hr, hu, hCcEq, -⟩ := (hCc (ends e₀).1).image (hG (ends e₀).1)
@@ -85,11 +85,11 @@ theorem exists_section34_removal_step_of_interior_disk_filling
       isOpen_interior hCT hΩP
   rw [← hCcEq] at hφ
   rw [hR, hsubtrace] at hKR hcancel
-  exact section34_removal_step_of_inner_first_motion hprep hpack e₀ I hcard φ hK
+  exact removal_step_of_inner_first_motion hprep hpack e₀ I hcard φ hK
     hKT hfix hφ
     (fun j => hKR.mono_right (subset_iUnion (fun k : I => Pg e₀ k.1.val) j)) hcancel
 
-theorem exists_section34_removal_step_of_interior_disk_pair
+theorem exists_removal_step_of_interior_disk_pair
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -113,13 +113,13 @@ theorem exists_section34_removal_step_of_interior_disk_pair
   have hDF : D ∩ F = Pg e₀ i := Subset.antisymm
     (fun _ hx => htrace.subset ⟨hx.1, hFA' hx.2⟩)
     (fun _ hx => ⟨hD.boundary_subset hx, hF.boundary_subset hx⟩)
-  obtain ⟨C, hC, hCT⟩ := exists_section34_filling_of_disk_pair hprep hpack e₀ hD hF
+  obtain ⟨C, hC, hCT⟩ := exists_filling_of_disk_pair hprep hpack e₀ hD hF
     ((hDT.trans inter_subset_right).trans interior_subset)
     ((hFT.trans inter_subset_right).trans interior_subset) hDF
   have hCint := hC.subset_interior_of_boundary_subset hCT
     (union_subset (hDT.trans inter_subset_right) (hFT.trans inter_subset_right))
-  obtain ⟨k, hk, -, hgen, -⟩ := exists_section34_piercing_circle_carrying_generators hprep hpack e₀
-  have htor := (section34_tubes_are_topological_solid_tori hprep hpack e₀).2
+  obtain ⟨k, hk, -, hgen, -⟩ := exists_piercing_circle_carrying_generators hprep hpack e₀
+  have htor := (tubes_are_topological_solid_tori hprep hpack e₀).2
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAa, hBb, -⟩ := id hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hG, -, -, -, -, -, -, hPg, -⟩ := id hpack
   have hJne : (Pg e₀ k).Nonempty := by
@@ -138,7 +138,7 @@ theorem exists_section34_removal_step_of_interior_disk_pair
     · exact hxF
   have hmeet := ((hCp _).image (hG _)).inter_eq_disk_of_frontier_inter_subset hF hFA'
     (fun _ hxF => hC.boundary_subset (Or.inr hxF)) hfront ⟨z, hzA, hzC⟩
-  exact exists_section34_removal_step_of_interior_disk_filling hprep hpack e₀ hi hD hF hFA
+  exact exists_removal_step_of_interior_disk_filling hprep hpack e₀ hi hD hF hFA
     hC hCint hmeet htrace ((hDT.trans inter_subset_left).trans (image_mono (hBb e₀).1))
 
 end DifferentialGeometry.Topology.PiecewiseLinear

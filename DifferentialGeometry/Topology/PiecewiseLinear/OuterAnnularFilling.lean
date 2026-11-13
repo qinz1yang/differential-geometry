@@ -28,7 +28,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_filling_of_annulus_pair_in_outer_interior
+theorem exists_filling_of_annulus_pair_in_outer_interior
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -51,7 +51,7 @@ theorem exists_section34_filling_of_annulus_pair_in_outer_interior
       IsConnected (interior R.space) ∧ IsConnected R.spaceᶜ ∧ R.space ⊆ P ∧
       u '' R.space ⊆ interior (Sp e) := by
   obtain ⟨P, u, K, g, hP, hu, hCc, hKfin, hKP, hKimage, hK, hg, hgends⟩ :=
-    exists_section34_outer_tube_cylindrical_model hprep hpack e
+    exists_outer_tube_cylindrical_model hprep hpack e
   let _ : Finite K.faces := hKfin.to_subtype
   have hsolid := hg.isTopologicalSolidTorus_of_eq_ends (isPLBall_stdSimplex 2) hgends
   have hcircle : IsPLSphere 1 (stdSimplexBoundary 2) := by

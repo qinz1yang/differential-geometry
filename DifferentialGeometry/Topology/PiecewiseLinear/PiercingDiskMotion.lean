@@ -29,7 +29,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_piercing_disk_cancellation_motion
+theorem exists_piercing_disk_cancellation_motion
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -46,18 +46,18 @@ theorem exists_section34_piercing_disk_cancellation_motion
         G (ends e).1 '' CpBd (ends e).1 ∩ ψ '' (G (ends e).2 '' CpBd (ends e).2) =
           ⋃ j : I, Pg e j.1.val := by
   obtain ⟨F, C, hF, hFA, hC, hCT, hmeet, -, -⟩ :=
-    exists_section34_filling_with_exact_first_trace hprep hpack e hi hD hDT htrace
+    exists_filling_with_exact_first_trace hprep hpack e hi hD hDT htrace
   obtain ⟨I, hne, hcard, hsubtrace, -, hclosed⟩ :=
     exists_section34_strict_trace_subfamily_after_disk hprep hpack e hi hF hFA
-  have hFrim := section34_piercing_disk_disjoint_first_rims hprep hpack e hi hF hFA
+  have hFrim := piercing_disk_disjoint_first_rims hprep hpack e hi hF hFA
   have hArimclosed : IsClosed (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)) := by
     rw [image_union]
-    have hends := (section34_piercing_annuli hprep hpack e).1.ends_isCompact
+    have hends := (piercing_annuli hprep hpack e).1.ends_isCompact
     exact (hends.1.union hends.2).isClosed
-  have hTS := section34_inner_tube_subset_interior_outer hprep hpack e
+  have hTS := inner_tube_subset_interior_outer hprep hpack e
   have hrimclosed : IsClosed (G (ends e).2 '' (Bb₀ e ∪ Bb₁ e)) := by
     rw [image_union]
-    have hends := (section34_piercing_annuli hprep hpack e).2.ends_isCompact
+    have hends := (piercing_annuli hprep hpack e).2.ends_isCompact
     exact (hends.1.union hends.2).isClosed
   obtain ⟨-, hCc, hCpCc, -, hCp, -, -, -, -, -, -, -, hSnCc, -, hAa, hBb, -⟩ := hprep
   obtain ⟨hG, -, -, htube, -, -, -, -, hBrim, -, hGCp, -⟩ := hpack

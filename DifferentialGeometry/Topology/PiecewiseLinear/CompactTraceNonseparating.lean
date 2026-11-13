@@ -21,14 +21,14 @@ variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem CompactFaceBallInvariants.trace_circle_mem_components
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
-    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) :
-    J ∈ section34CompactTraceComponents (section34CompactVertexBallImage src f₁) fblBd s := by
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w)) :
+    J ∈ compactTraceComponents (compactVertexBallImage src f₁) fblBd s := by
   obtain ⟨ι, hι, F, hF, hdis, htrace, -⟩ :=
     exists_finite_trace_circles_of_crossings hcut hf₁ hinv s
   have : Finite ι := hι
@@ -43,13 +43,13 @@ theorem CompactFaceBallInvariants.trace_circle_mem_components
   have hxT := hJT hx
   have hxcomp := isConnected_connectedComponentIn_iff.mpr hxT
   have hcover : connectedComponentIn
-      (fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) x ⊆
+      (fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w)) x ⊆
         ⋃₀ range F := by
     simpa only [sUnion_range, ← htrace] using connectedComponentIn_subset
-      (fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) x
+      (fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w)) x
   let _ : Finite {T : Set E3 // T ∈ range F} := (finite_range F).to_subtype
   have hcover' : connectedComponentIn
-      (fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) x ⊆
+      (fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w)) x ⊆
         ⋃ T : {T : Set E3 // T ∈ range F}, (T : Set E3) := by
     intro y hy
     obtain ⟨T, hT, hyT⟩ := mem_sUnion.mp (hcover hy)
@@ -74,41 +74,41 @@ theorem CompactFaceBallInvariants.trace_circle_mem_components
 
 theorem CompactFaceBallInvariants.trace_circle_nonseparating_of_subset_of_no_operation
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hnc : ∀ t, ¬ CompactCompression K K'
-      (section34CompactVertexBallImage srcBd f₁)
-      (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (hnb : ∀ t, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fblBd t)
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd t)
     (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
-    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) :
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w)) :
     IsPreconnected
-      (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) \ J) := by
+      (frontier (compactFaceTorus (compactVertexBallImage src f₁) s) \ J) := by
   exact hinv.trace_circle_nonseparating_of_no_operation hcut hgraph hnc hnb s hJ
     (hinv.trace_circle_mem_components hcut hgraph.2.1 s hJ hJT)
 
 theorem CompactFaceBallInvariants.trace_circle_homologyMap_ne_zero_of_no_operation
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hnc : ∀ t, ¬ CompactCompression K K'
-      (section34CompactVertexBallImage srcBd f₁)
-      (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (hnb : ∀ t, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fblBd t)
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd t)
     (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
-    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
-    (hsub : J ⊆ section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) :
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w))
+    (hsub : J ⊆ compactFaceTorus (compactVertexBallImage src f₁) s) :
     integralSingularHomologyMap 1
       (⟨inclusion hsub, continuous_inclusion hsub⟩ :
-        C(J, section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s)) ≠ 0 := by
+        C(J, compactFaceTorus (compactVertexBallImage src f₁) s)) ≠ 0 := by
   have hnonsep :=
     hinv.trace_circle_nonseparating_of_subset_of_no_operation hcut hgraph hnc hnb s hJ hJT
   obtain ⟨n, F, -, hF, hdis, hFN, hFΘ, hcarry, -⟩ :=
@@ -124,7 +124,7 @@ theorem CompactFaceBallInvariants.trace_circle_homologyMap_ne_zero_of_no_operati
   obtain ⟨-, -, -, -, -, -, -, -, hnest, -⟩ := id hgraph
   obtain ⟨-, -, -, -, hT, -⟩ := hnest s
   have hFsub : ∀ k, F k ⊆
-      frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) := by
+      frontier (compactFaceTorus (compactVertexBallImage src f₁) s) := by
     intro k x hx
     exact (hFΘ.symm.subset (mem_iUnion.mpr ⟨k, hx⟩)).2
   intro hzero

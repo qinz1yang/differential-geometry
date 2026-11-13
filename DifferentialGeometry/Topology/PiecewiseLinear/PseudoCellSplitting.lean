@@ -38,7 +38,7 @@ end Leaves
 section Assemblies
 
 open Classical in
-theorem moise322_of_moise307 (h307 : NestedSolidToriContainCylindricalSolidTorus) : PseudoCellSplitsDualCells := by
+theorem pseudo_cell_splits_dual_cells_of_nested_solid_tori (h307 : NestedSolidToriContainCylindricalSolidTorus) : PseudoCellSplitsDualCells := by
   intro K N C D Dbd h N' ht u hu v hv huv he W hW hWint hWsub hWfr hWK
   set P' : E3 := h (({u, v} : Finset E3).centroid ℝ id) with hP'
   have hcard : ({u, v} : Finset E3).card = 2 := Finset.card_pair huv
@@ -55,8 +55,8 @@ theorem moise322_of_moise307 (h307 : NestedSolidToriContainCylindricalSolidTorus
       ⟨mem_union_left _ hBuu, singleton_subset_iff.mpr (mem_union_right _ hBvv)⟩)
   obtain ⟨hcl₁, hsep₁⟩ := separates_initialSurface ht hu hv huv he hP' htw havoid
   obtain ⟨H, B, Jlo, Jhi, M, hch, -, hMcl, hMsep, hMP, hLcl, hloc⟩ :=
-    exists_descentSequence ht hu hv huv he hP' htw havoid hcl₁ hsep₁ moise303 moise286 moise267
-      moise314
+    exists_descentSequence ht hu hv huv he hP' htw havoid hcl₁ hsep₁ separation_preserving_annular_split annular_component_between_pl_spheres unbounded_complement_frontier_of_three_surfaces
+      pl_sphere_on_common_boundary_surjective_or_bounds_disk
   have hP'U : P' ∈ annularChain H B P' := by
     change P' ∈ (⋃ i, H i ∪ B i) ∪ {P'}
     exact mem_union_right _ (mem_singleton _)
@@ -145,15 +145,15 @@ theorem moise322_of_moise307 (h307 : NestedSolidToriContainCylindricalSolidTorus
   exact ⟨_, _, _, U₁, U₂, hE, rfl, hUW, hsepU, hEK, hU₁, hU₂, hc₁, hc₂, hd, hcover, hpre,
     hf₁, hf₂, hF₁, hF₂⟩
 
-theorem moise321_of_moise307 (h307 : NestedSolidToriContainCylindricalSolidTorus) : PseudoCellSeparatesDualCells := by
+theorem pseudo_cell_separates_dual_cells_of_nested_solid_tori (h307 : NestedSolidToriContainCylindricalSolidTorus) : PseudoCellSeparatesDualCells := by
   intro K N C D Dbd h N' ht u hu v hv huv he W hW hWint hWsub hWfr hWK
   obtain ⟨Ec, Eint, Ebd, -, -, hpc, hbd, hsub, hsep, hK, -⟩ :=
-    moise322_of_moise307 h307 K N C D Dbd h N' ht u hu v hv huv he W hW hWint hWsub
+    pseudo_cell_splits_dual_cells_of_nested_solid_tori h307 K N C D Dbd h N' ht u hu v hv huv he W hW hWint hWsub
       hWfr hWK
   exact ⟨Ec, Eint, Ebd, hpc, hbd, hsub, hsep, hK⟩
 
 open Classical in
-theorem moise323_of_moise307 (h307 : NestedSolidToriContainCylindricalSolidTorus) : TubeHandleDecompositionRefinement := by
+theorem tube_handle_decomposition_refinement_of_nested_solid_tori (h307 : NestedSolidToriContainCylindricalSolidTorus) : TubeHandleDecompositionRefinement := by
   intro K N C D Dbd h N' ht V hV
   obtain ⟨W, hW⟩ := exists_edgeCollarFamily ht V hV
   have hall : ∀ e : Finset E3, ∃ Ec Eint Ebd : Set E3, e ∈ K.faces → e.card = 2 →
@@ -174,7 +174,7 @@ theorem moise323_of_moise307 (h307 : NestedSolidToriContainCylindricalSolidTorus
       obtain ⟨hWsub, hWfr⟩ := hWpair u (Finset.mem_insert_self u {v}) v
         (Finset.mem_insert_of_mem (Finset.mem_singleton_self v)) huv
       obtain ⟨Ec, Eint, Ebd, hS⟩ :=
-        (moise322_of_moise307 h307).exists_splitsDualCellsAlong ht hu hv huv he hWcl
+        (pseudo_cell_splits_dual_cells_of_nested_solid_tori h307).exists_splitsDualCellsAlong ht hu hv huv he hWcl
           hWint hWsub hWfr hWK
       exact ⟨Ec, Eint, Ebd, fun _ _ => ⟨u, v, hu, hv, huv, rfl, hS⟩⟩
     · exact ⟨∅, ∅, ∅, fun he hc => absurd ⟨he, hc⟩ hedge⟩
@@ -239,7 +239,7 @@ theorem moise323_of_moise307 (h307 : NestedSolidToriContainCylindricalSolidTorus
     obtain ⟨-, -, -, -, hVe, -⟩ := hW e he₁ he₂
     exact (hVe v he₃).2
 
-theorem moise324 : PseudoCellLocalDisk := by
+theorem pseudo_cell_local_disk : PseudoCellLocalDisk := by
   intro Ec Eint Ebd P hE δ hδ
   obtain ⟨Bl, Dc, Dcint, hBl, hBδ, hPB, hDc, hDcE, hDcδ, hPDc, hBE, hgp⟩ :=
     exists_generalPosition_ball_pseudoCell hE hδ
@@ -248,14 +248,14 @@ theorem moise324 : PseudoCellLocalDisk := by
       Metric.isOpen_ball hBδ hDcδ
   exact ⟨Δ, Δbd, r, hr, hΔbd, hΔδ, hΔE, DJ, DJint, hDJ, hDJE, hDJbd, hPDJ⟩
 
-theorem moise322 : PseudoCellSplitsDualCells :=
-  moise322_of_moise307 moise307
+theorem pseudo_cell_splits_dual_cells : PseudoCellSplitsDualCells :=
+  pseudo_cell_splits_dual_cells_of_nested_solid_tori nested_solid_tori_contain_cylindrical_solid_torus
 
-theorem moise321 : PseudoCellSeparatesDualCells :=
-  moise321_of_moise307 moise307
+theorem pseudo_cell_separates_dual_cells : PseudoCellSeparatesDualCells :=
+  pseudo_cell_separates_dual_cells_of_nested_solid_tori nested_solid_tori_contain_cylindrical_solid_torus
 
-theorem moise323 : TubeHandleDecompositionRefinement :=
-  moise323_of_moise307 moise307
+theorem tube_handle_decomposition_refinement : TubeHandleDecompositionRefinement :=
+  tube_handle_decomposition_refinement_of_nested_solid_tori nested_solid_tori_contain_cylindrical_solid_torus
 
 end Assemblies
 

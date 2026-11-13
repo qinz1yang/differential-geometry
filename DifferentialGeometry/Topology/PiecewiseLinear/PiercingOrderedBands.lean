@@ -111,7 +111,7 @@ private theorem piercing_sphere_trace_subset
   refine mem_iUnion.mpr ⟨σ.symm ⟨k, hk⟩, ?_⟩
   simpa only [σ.apply_symm_apply] using hxk
 
-theorem exists_section34_piercing_first_ordered_bands
+theorem exists_piercing_first_ordered_bands
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -145,8 +145,8 @@ theorem exists_section34_piercing_first_ordered_bands
           Disjoint ((u ∘ f) '' (stdSimplexBoundary 2 ×ˢ Ioo (0 : ℝ) 1))
             (G (ends e).2 '' CpBd (ends e).2)) := by
   obtain ⟨σ, D₀, D₁, hcap, hmono, hanti, hdis, hleft, hright⟩ :=
-    exists_section34_piercing_first_circle_order hprep hpack e hess
-  have hann := (section34_piercing_annuli hprep hpack e).1
+    exists_piercing_first_circle_order hprep hpack e hess
+  have hann := (piercing_annuli hprep hpack e).1
   have htrace := piercing_sphere_trace_subset hpack e σ
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAnn, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGcp, -, -, -, -, -, -, hPg, -⟩ := hpack
@@ -169,7 +169,7 @@ theorem exists_section34_piercing_first_ordered_bands
   intro i x hx
   exact image_mono sdiff_subset ((hPg e (σ i).val (σ i).isLt).2 hx).1
 
-theorem exists_section34_piercing_second_ordered_bands
+theorem exists_piercing_second_ordered_bands
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -203,8 +203,8 @@ theorem exists_section34_piercing_second_ordered_bands
           Disjoint ((u ∘ f) '' (stdSimplexBoundary 2 ×ˢ Ioo (0 : ℝ) 1))
             (G (ends e).1 '' CpBd (ends e).1)) := by
   obtain ⟨σ, D₀, D₁, hcap, hmono, hanti, hdis, hleft, hright⟩ :=
-    exists_section34_piercing_second_circle_order hprep hpack e hess
-  have hann := (section34_piercing_annuli hprep hpack e).2
+    exists_piercing_second_circle_order hprep hpack e hess
+  have hann := (piercing_annuli hprep hpack e).2
   have htrace := piercing_sphere_trace_subset hpack e σ
   rw [inter_comm] at htrace
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, -, hAnn, -⟩ := hprep

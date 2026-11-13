@@ -33,18 +33,18 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 omit [FiniteDimensional ℝ Ea] [MetricSpace M₂] [ChartedSpace E3 M₂] in
 theorem CutFrame.vertexBallImage_inter_inter_eq_empty
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : InjOn f₁ (section34CutNeighborhood src))
+    (hf₁ : InjOn f₁ (cutNeighborhood src))
     {w₁ w₂ w₃ : VertexIndex 𝒦 𝒦'} (h₁₂ : w₁ ≠ w₂) (h₁₃ : w₁ ≠ w₃)
     (h₂₃ : w₂ ≠ w₃) :
-    section34VertexBallImage src f₁ w₁ ∩ section34VertexBallImage src f₁ w₂ ∩
-      section34VertexBallImage src f₁ w₃ = ∅ := by
+    vertexBallImage src f₁ w₁ ∩ vertexBallImage src f₁ w₂ ∩
+      vertexBallImage src f₁ w₃ = ∅ := by
   refine eq_empty_iff_forall_notMem.mpr fun x hx => ?_
   obtain ⟨⟨hx₁, hx₂⟩, hx₃⟩ := hx
   obtain ⟨e, hxe⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁ h₁₂ hx₁ hx₂
   obtain ⟨a, b, -, habe, -⟩ := hcut.splitDiskImage_eq_inter hf₁ e
   have hw : ∀ w : VertexIndex 𝒦 𝒦',
-      x ∈ section34VertexBallImage src f₁ w → w = a ∨ w = b := fun w hxw =>
-    eq_or_eq_of_section34VertexIndex_subset e habe
+      x ∈ vertexBallImage src f₁ w → w = a ∨ w = b := fun w hxw =>
+    eq_or_eq_of_vertexIndex_subset e habe
       (hcut.subset_of_mem_splitDiskImage hf₁ hxe hxw)
   rcases hw w₁ hx₁ with h1 | h1 <;> rcases hw w₂ hx₂ with h2 | h2 <;>
     rcases hw w₃ hx₃ with h3 | h3
@@ -56,38 +56,38 @@ theorem CutFrame.vertexBallImage_inter_inter_eq_empty
 omit [FiniteDimensional ℝ Ea] in
 theorem NormalPlus.exists_mem_nhds_frontier_subset_residual
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
-      (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
-      (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
+      (vertexBallImage src f₁) (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁) fbl fblBd)
     {t : SimplexIndex 𝒦 4} {R W : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
     (hfr : frontier R ⊆ (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
-        section34VertexBallImage src f₁ w) ∪
+        vertexBallImage src f₁ w) ∪
       ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s)
     (hint : Disjoint (interior R) (⋃ (w : VertexIndex 𝒦 𝒦')
-      (_ : Incident w.1 t.1), section34VertexBallImage src f₁ w))
+      (_ : Incident w.1 t.1), vertexBallImage src f₁ w))
     (hDc : ∀ s, IsClosed (tgtD s)) (hW : IsPLCellOn 3 W (frontier W))
     (hWt : W ⊆ ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
-      section34VertexBallImage src f₁ w)
+      vertexBallImage src f₁ w)
     {y : M₂} (hyR : y ∈ R) (hyW : y ∈ frontier W)
     (hyV : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 t.1 →
-      y ∈ section34VertexBallImage src f₁ w → section34VertexBallImage src f₁ w ⊆ W)
+      y ∈ vertexBallImage src f₁ w → vertexBallImage src f₁ w ⊆ W)
     (hyD : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 → y ∉ tgtD s) :
     ∃ U ∈ 𝓝 y, U ∩ frontier W ⊆ R ∧ U \ W ⊆ interior R := by
   have hcut := hdata.1
   have hf₁ := hdata.2.2.1.2.2.1
-  have hVfin := finite_setOf_section34Incident_graphIndex hcut.2.1 (graphSkeletonSpace 𝒦)
+  have hVfin := finite_setOf_incident_graphIndex hcut.2.1 (graphSkeletonSpace 𝒦)
     1 t.2.1
-  have hVc : ∀ u, IsClosed (section34VertexBallImage src f₁ u) := fun u =>
+  have hVc : ∀ u, IsClosed (vertexBallImage src f₁ u) := fun u =>
     (hcut.isPLCellOn_vertexBallImage hf₁ u).isCompact.isClosed
   have hfin : {u : VertexIndex 𝒦 𝒦' |
-      Incident u.1 t.1 ∧ y ∉ section34VertexBallImage src f₁ u}.Finite :=
+      Incident u.1 t.1 ∧ y ∉ vertexBallImage src f₁ u}.Finite :=
     hVfin.subset fun u hu => hu.1
   let F := (⋃ u ∈ {u : VertexIndex 𝒦 𝒦' |
-      Incident u.1 t.1 ∧ y ∉ section34VertexBallImage src f₁ u},
-        section34VertexBallImage src f₁ u) ∪
+      Incident u.1 t.1 ∧ y ∉ vertexBallImage src f₁ u},
+        vertexBallImage src f₁ u) ∪
       ⋃ s ∈ {s : SimplexIndex 𝒦 3 | Incident s.1 t.1}, tgtD s
   have hFc : IsClosed F :=
     (hfin.isClosed_biUnion fun u _ => hVc u).union
-      ((finite_setOf_section34Incident t).isClosed_biUnion fun s _ => hDc s)
+      ((finite_setOf_incident t).isClosed_biUnion fun s _ => hDc s)
   obtain ⟨chart, hchart, -, hVchart, -⟩ := hdata.exists_chart_tetrahedron t
   have hWsrc : W ⊆ chart.source := hWt.trans (iUnion₂_subset fun w hw => hVchart w hw)
   refine hW.exists_mem_nhds_of_inter_frontier_subset_in_chart hR hchart hWsrc
@@ -95,7 +95,7 @@ theorem NormalPlus.exists_mem_nhds_frontier_subset_residual
   · rintro z ⟨hzF, hzR⟩
     rcases hfr hzR with hz | hz
     · obtain ⟨u, hu, hzu⟩ := mem_iUnion₂.mp hz
-      by_cases hyu : y ∈ section34VertexBallImage src f₁ u
+      by_cases hyu : y ∈ vertexBallImage src f₁ u
       · exact hyV u hu hyu hzu
       · exact (hzF (Or.inl (mem_iUnion₂.mpr ⟨u, ⟨hu, hyu⟩, hzu⟩))).elim
     · exact (hzF (Or.inr hz)).elim

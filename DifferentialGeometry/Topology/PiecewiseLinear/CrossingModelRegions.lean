@@ -17,17 +17,17 @@ theorem IsPLHomeomorphInto.crossing_traces_of_image {M : Type*} [TopologicalSpac
     (hf : IsCylindricalDiagram f spliceSquare C) {A B : Set M}
     (hA : IsClosed A) (hB : IsClosed B)
     (hregA : closure (interior A) = A) (hregB : closure (interior B) = B)
-    (hfirst : u '' (f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
+    (hfirst : u '' (f '' (markedRibbon 0 ∪ markedRibbon 2)) =
       u '' C ∩ frontier A)
-    (hsecond : u '' (f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+    (hsecond : u '' (f '' (markedRibbon 1 ∪ markedRibbon 3)) =
       u '' C ∩ frontier B)
-    (hpages : ∀ j : Fin 4, u '' (f '' section34MarkedRibbon j) = u '' C ∩
+    (hpages : ∀ j : Fin 4, u '' (f '' markedRibbon j) = u '' C ∩
       ![frontier A ∩ B, frontier B ∩ A, frontier A \ interior B, frontier B \ interior A] j) :
     let X := closure (interior (P ∩ u ⁻¹' A))
     let Y := closure (interior (P ∩ u ⁻¹' B))
-    f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C ∩ frontier X ∧
-      f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C ∩ frontier Y ∧
-      ∀ j : Fin 4, f '' section34MarkedRibbon j = C ∩
+    f '' (markedRibbon 0 ∪ markedRibbon 2) = C ∩ frontier X ∧
+      f '' (markedRibbon 1 ∪ markedRibbon 3) = C ∩ frontier Y ∧
+      ∀ j : Fin 4, f '' markedRibbon j = C ∩
         ![frontier X ∩ Y, frontier Y ∩ X, frontier X \ interior Y, frontier Y \ interior X] j := by
   let X := closure (interior (P ∩ u ⁻¹' A))
   let Y := closure (interior (P ∩ u ⁻¹' B))
@@ -42,8 +42,8 @@ theorem IsPLHomeomorphInto.crossing_traces_of_image {M : Type*} [TopologicalSpac
       exact ⟨x, ⟨hxC, (hST x hxC).mpr hxT⟩, rfl⟩
     · rintro _ ⟨x, ⟨hxC, hxS⟩, rfl⟩
       exact ⟨⟨x, hxC, rfl⟩, (hST x hxC).mp hxS⟩
-  have hD (j : Fin 4) : f '' section34MarkedRibbon j ⊆ C :=
-    (image_mono (section34_marked_ribbon_subset_cylinder j)).trans hf.image_eq.subset
+  have hD (j : Fin 4) : f '' markedRibbon j ⊆ C :=
+    (image_mono (marked_ribbon_subset_cylinder j)).trans hf.image_eq.subset
   have hAX (x : EuclideanSpace ℝ (Fin 3)) (hx : x ∈ C) :
       x ∈ frontier X ↔ u x ∈ frontier A :=
     (hu.regularized_clipped_region_frontier hregA (hCP hx)).1

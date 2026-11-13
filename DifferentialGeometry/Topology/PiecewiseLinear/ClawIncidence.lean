@@ -23,18 +23,18 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
-def section34ClawBall (V : VertexIndex 𝒦 𝒦' → Set M₂)
+def clawBall (V : VertexIndex 𝒦 𝒦' → Set M₂)
     (x y x' y' : Ea) : Set M₂ :=
   ⋃ (w : VertexIndex 𝒦 𝒦') (_ : ∃ p, w.1 = {p} ∧ (p ∈ segment ℝ x y ∨
     (p ∈ segment ℝ x x' ∧ p ≠ x') ∨ (p ∈ segment ℝ y y' ∧ p ≠ y'))), V w
 
 theorem CutFrame.splitDiskImage_subset_frontier
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     {e : EdgeIndex 𝒦 𝒦'} {w : VertexIndex 𝒦 𝒦'}
     (hwe : w.1 ⊆ e.1) :
-    section34SplitDiskImage src f₁ e ⊆
-      frontier (section34VertexBallImage src f₁ w) := by
+    splitDiskImage src f₁ e ⊆
+      frontier (vertexBallImage src f₁ w) := by
   obtain ⟨-, -, -, hcell, hbd, -⟩ := id hcut
   have hG := hf₁.mono_of_isPLCellOn (hcell (.vertexBall w))
     (subset_iUnion (fun v => src (.vertexBall v)) w)
@@ -50,14 +50,14 @@ theorem CutFrame.splitDiskImage_subset_frontier
 
 theorem CutFrame.vertexBallImage_inter_eq_splitDiskImage
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     {e : EdgeIndex 𝒦 𝒦'} {w w' : VertexIndex 𝒦 𝒦'}
     (hww : w ≠ w') (hw : w.1 ⊆ e.1) (hw' : w'.1 ⊆ e.1) :
-    section34VertexBallImage src f₁ w ∩ section34VertexBallImage src f₁ w' =
-      section34SplitDiskImage src f₁ e := by
+    vertexBallImage src f₁ w ∩ vertexBallImage src f₁ w' =
+      splitDiskImage src f₁ e := by
   obtain ⟨a, b, -, hab, hE⟩ := hcut.splitDiskImage_eq_inter hf₁.injOn e
-  rcases eq_or_eq_of_section34VertexIndex_subset e hab hw with rfl | rfl <;>
-    rcases eq_or_eq_of_section34VertexIndex_subset e hab hw' with rfl | rfl
+  rcases eq_or_eq_of_vertexIndex_subset e hab hw with rfl | rfl <;>
+    rcases eq_or_eq_of_vertexIndex_subset e hab hw' with rfl | rfl
   · exact absurd rfl hww
   · exact hE.symm
   · rw [inter_comm]
@@ -66,11 +66,11 @@ theorem CutFrame.vertexBallImage_inter_eq_splitDiskImage
 
 theorem CutFrame.disjoint_vertexBallImage_of_forall_not_subset
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     {w w' : VertexIndex 𝒦 𝒦'} (hww : w ≠ w')
     (hnot : ∀ e : EdgeIndex 𝒦 𝒦', w.1 ⊆ e.1 → w'.1 ⊆ e.1 → False) :
-    Disjoint (section34VertexBallImage src f₁ w)
-      (section34VertexBallImage src f₁ w') := by
+    Disjoint (vertexBallImage src f₁ w)
+      (vertexBallImage src f₁ w') := by
   refine Set.disjoint_left.mpr fun x hx hx' => ?_
   obtain ⟨e, hxe⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁.injOn hww hx hx'
   exact hnot e (hcut.subset_of_mem_splitDiskImage hf₁.injOn hxe hx)
@@ -79,24 +79,24 @@ theorem CutFrame.disjoint_vertexBallImage_of_forall_not_subset
 open Classical in
 theorem CutFrame.path_attach_meet
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     {n k : ℕ} (hk : k ≤ n) {w : ℕ → VertexIndex 𝒦 𝒦'}
     {e : ℕ → EdgeIndex 𝒦 𝒦'}
     (he : ∀ i < n, (e i).1 = (w i).1 ∪ (w (i + 1)).1)
     (hinj : ∀ i ≤ n, ∀ j ≤ n, w i = w j → i = j)
     (hfar : ∀ i ≤ n, ∀ j ≤ n, i + 1 < j → ∀ e' : EdgeIndex 𝒦 𝒦',
       (w i).1 ⊆ e'.1 → (w j).1 ⊆ e'.1 → False)
-    {B : Set M₂} (hB : ∀ z ∈ B ∩ section34VertexBallImage src f₁ (w 1),
-      z ∈ section34VertexBallImage src f₁ (w 0))
+    {B : Set M₂} (hB : ∀ z ∈ B ∩ vertexBallImage src f₁ (w 1),
+      z ∈ vertexBallImage src f₁ (w 0))
     (hB' : ∀ j, 0 < j → j < k →
-      Disjoint B (section34VertexBallImage src f₁ (w (j + 1))))
-    (hB0 : section34VertexBallImage src f₁ (w 0) ⊆ B) {j : ℕ} (hj : j < k) :
-    (B ∪ ⋃ m ∈ Finset.range j, section34VertexBallImage src f₁ (w (m + 1))) ∩
-      section34VertexBallImage src f₁ (w (j + 1)) =
-        section34SplitDiskImage src f₁ (e j) := by
-  have hcons : ∀ i < n, section34VertexBallImage src f₁ (w i) ∩
-      section34VertexBallImage src f₁ (w (i + 1)) =
-        section34SplitDiskImage src f₁ (e i) := by
+      Disjoint B (vertexBallImage src f₁ (w (j + 1))))
+    (hB0 : vertexBallImage src f₁ (w 0) ⊆ B) {j : ℕ} (hj : j < k) :
+    (B ∪ ⋃ m ∈ Finset.range j, vertexBallImage src f₁ (w (m + 1))) ∩
+      vertexBallImage src f₁ (w (j + 1)) =
+        splitDiskImage src f₁ (e j) := by
+  have hcons : ∀ i < n, vertexBallImage src f₁ (w i) ∩
+      vertexBallImage src f₁ (w (i + 1)) =
+        splitDiskImage src f₁ (e i) := by
     intro i hi
     refine hcut.vertexBallImage_inter_eq_splitDiskImage hf₁ (fun h => ?_) ?_ ?_
     · exact absurd (hinj i hi.le (i + 1) hi h) (by omega)
@@ -105,8 +105,8 @@ theorem CutFrame.path_attach_meet
     · rw [he i hi]
       exact Finset.subset_union_right
   have hdisj : ∀ i ≤ n, ∀ l ≤ n, i + 1 < l → Disjoint
-      (section34VertexBallImage src f₁ (w i))
-      (section34VertexBallImage src f₁ (w l)) :=
+      (vertexBallImage src f₁ (w i))
+      (vertexBallImage src f₁ (w l)) :=
     fun i hi l hl hil => hcut.disjoint_vertexBallImage_of_forall_not_subset hf₁
       (fun h => absurd (hinj i hi l hl h) (by omega)) (hfar i hi l hl hil)
   apply Subset.antisymm
@@ -136,10 +136,10 @@ theorem CutFrame.path_attach_meet
 
 theorem CutFrame.disjoint_interior_vertexBallImage
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     {w u : VertexIndex 𝒦 𝒦'} (hwu : w ≠ u) :
-    Disjoint (interior (section34VertexBallImage src f₁ w))
-      (section34VertexBallImage src f₁ u) := by
+    Disjoint (interior (vertexBallImage src f₁ w))
+      (vertexBallImage src f₁ u) := by
   refine Set.disjoint_left.mpr fun z hz hzu => ?_
   obtain ⟨e, hze⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁.injOn hwu (interior_subset hz) hzu
   have hwe := hcut.subset_of_mem_splitDiskImage hf₁.injOn hze (interior_subset hz)

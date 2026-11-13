@@ -26,7 +26,7 @@ open scoped NNReal Topology ContDiff Manifold ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
-theorem a12EnhancedFull_of_gaps_v8Collar_hcap (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_gaps_and_capped_collar (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ) (Ct : ClosedBirthConstants → ℝ≥0)
     (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
@@ -207,7 +207,7 @@ theorem a12EnhancedFull_of_gaps_v8Collar_hcap (P : OrientedThreeStage.{u}) (g : 
     fun n => ((T.extension n).accuracy_le_cap).trans (hQ n).2.2
   have hS17 := compatibleCapsSupply_of_eventDelta records
     (eventDelta_of_accuracy T.toChain (1 / 8646) hacc17 F q hdelta)
-  exact a12EnhancedFull_of_chain_cone hP3 hprof ⟨T.toChain, F, q,
+  exact enhanced_surgery_full_existence_of_chain_and_cone hP3 hprof ⟨T.toChain, F, q,
     fun t => κ t * (Γf.epsilon / Γ.epsilon) ^ 3, records, Γ.epsilon,
     firstClosedTermCeiling.{u} X1 Γ, secondClosedTermCeiling.{u} X2 Γ, hTower, Γ.epsilon_cone,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ', hκ'anti, hδanti, hρanti, hcanP6, hnc', hδlim,
@@ -269,7 +269,7 @@ theorem enhancedSurgeryProfile_of_gaps_and_collar_with_accuracyCap (P : Oriented
         CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ)
           (secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ) (extendedTimeCeiling.{u} Γ)) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_gaps_v8Collar_hcap P g extendedFirstCeilingTerm.{u} extendedSecondCeilingTerm.{u}
+  enhanced_surgery_full_existence_of_gaps_and_capped_collar P g extendedFirstCeilingTerm.{u} extendedSecondCeilingTerm.{u}
     extendedTimeCeiling.{u} Rn mn hspine hp
 
 end DifferentialGeometry.RicciFlow.LongTime

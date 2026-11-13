@@ -28,7 +28,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 open Classical in
-theorem exists_section34_aligned_filling_cylinder
+theorem exists_aligned_filling_cylinder
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -59,7 +59,7 @@ theorem exists_section34_aligned_filling_cylinder
       (u ∘ g') '' ({(a 1 : E)} ×ˢ Icc (0 : ℝ) 1) = Pg e j := by
   obtain ⟨g₀, q, a, γ, hg₀, hends₀, hq, hqfront, hinj, hPg₀, hPg₁,
     hdis, hcover, hγ⟩ :=
-    exists_section34_marked_filling_longitude_family hprep hpack e hi hj hij hiess hjess
+    exists_marked_filling_longitude_family hprep hpack e hi hj hij hiess hjess
       B R hB hR hu hRP hg hends hF hRT hfront
   have hxy : a 0 ≠ a 1 := fun h => (by decide : (0 : Fin 2) ≠ 1) (hinj h)
   obtain ⟨Φ, hΦ, hfix, hmap⟩ :=

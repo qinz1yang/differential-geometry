@@ -56,7 +56,7 @@ theorem closed_rows_and_certificate_of_junction_data (hK : 5 ≤ K)
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_gate4 B hT hNb hcw hεr A Htail (S.slimExit B hT hεr A hK) hsat faces
+  S.closed_rows_of_face_descent_and_junction_rims B hT hNb hcw hεr A Htail (S.slimExit B hT hεr A hK) hsat faces
     rims hdesc hrank
 
 end At

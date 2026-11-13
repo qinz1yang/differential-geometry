@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TwoMapGermClosure
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetContinuationLocalR5
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetContinuationLocal
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
 
 @[expose] public section

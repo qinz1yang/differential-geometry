@@ -27,7 +27,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_ordered_matching_band_not_interleaved
+theorem ordered_matching_band_not_interleaved
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -81,11 +81,11 @@ theorem section34_ordered_matching_band_not_interleaved
   have hcell := (hCp (ends e).1).image (hGp (ends e).1)
   have hF := hcell.isAnnulusOn_inter_of_disk_caps (hcap i).1 (hcap j).2.1
     (hcap i).2.2.1 (hcap i).2.2.2 (hcap j).2.2.1 (hcap j).2.2.2 (hdis i j hij)
-  exact section34_annular_not_interleaved_of_matching_bands hprep hpack e hσ hiess hjess
+  exact annular_not_interleaved_of_matching_bands hprep hpack e hσ hiess hjess
     hu hg hgP hgT hg₀ hg₁ hgempty hf hfi hfB hf₀ hf₁ hfempty hF (hbandA i j hij)
     (fun r => subset_inter_of_ordered_caps_iff hleft hright i j r) hbands hcross
 
-theorem section34_sorted_matching_bands_not_interleaved
+theorem sorted_matching_bands_not_interleaved
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -167,7 +167,7 @@ theorem section34_sorted_matching_bands_not_interleaved
       exact ⟨f', hf', hfi', hfc, hfo,
         by simpa only [min_eq_right hlk] using hfz.trans hf₁,
         by simpa only [max_eq_left hlk] using hfon.trans hf₀⟩
-  exact section34_ordered_matching_band_not_interleaved hprep hpack e hσ
+  exact ordered_matching_band_not_interleaved hprep hpack e hσ
     (hess (min i j)) (hess (max i j)) hu hg' hgP' (hgclosed ▸ hgT) hgzero hgone
     (hgopen ▸ hgempty) hf' hfi' (hfclosed ▸ hfB) hfzero hfone (hfopen ▸ hfempty)
     hcap hdis hleft hright hbandA (by rwa [hgopen, hfopen])

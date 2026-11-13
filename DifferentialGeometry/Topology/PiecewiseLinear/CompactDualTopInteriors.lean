@@ -39,10 +39,10 @@ theorem compactDualSplitDisk_inter_vertex_subset_boundary
       compactDualCutBoundary M K hKM (.vertexBall w) := by
   classical
   let v := w.1.centroid ℝ id
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
   have hcard : ∀ s ∈ L.faces, s.card ≤ 2 :=
-    fun _ hs => card_le_two_of_mem_restrict_section34CompactGraphSkeleton hs
+    fun _ hs => card_le_two_of_mem_restrict_compactGraphSkeleton hs
   have hvM : {v} ∈ M.faces := hKM (centroid_mem_vertices_compactVertexIndex w)
   have heL : e.1 ∈ L.faces := ⟨e.2.1, e.2.2.2⟩
   rw [compactDualCutBoundary_vertexBall_eq_frontier M K hKM hM w]
@@ -54,7 +54,7 @@ theorem compactDualSplitDisk_inter_vertex_subset_boundary
   have huK : {u} ∈ K.faces := K.down_closed e.2.1
     (Finset.singleton_subset_iff.mpr hue) (Finset.singleton_nonempty u)
   have huL : {u} ∈ L.faces :=
-    ⟨huK, convexHull_subset_section34CompactGraphSkeleton huK (by simp)⟩
+    ⟨huK, convexHull_subset_compactGraphSkeleton huK (by simp)⟩
   have hEq := graphDualCell_space_inter_of_mem M L hLM hcard heL hve hue huv.symm
   have hI : IsPLBall 2 ((graphDualCell M L v).space ∩ (graphDualCell M L u).space) := by
     rw [hEq]
@@ -176,10 +176,10 @@ theorem compactDualTetraBall_inter_cell_subset_boundary
 theorem compactDualCutCell_inter_subset_boundary_of_left_dim_eq_three
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
-    (l m : CompactLabelOf K K) (hl : section34BoundedDim l = 3) (hlm : l ≠ m) :
+    (l m : CompactLabelOf K K) (hl : boundedDim l = 3) (hlm : l ≠ m) :
     compactDualCutCell M K hKM l ∩ compactDualCutCell M K hKM m ⊆
       compactDualCutBoundary M K hKM l := by
-  rcases section34BoundedDim_eq_three hl with ⟨w, rfl⟩ | ⟨t, rfl⟩
+  rcases boundedDim_eq_three hl with ⟨w, rfl⟩ | ⟨t, rfl⟩
   · exact compactDualVertexBall_inter_cell_subset_boundary M K hKM hM w m hlm
   · exact compactDualTetraBall_inter_cell_subset_boundary M K hKM hM t m hlm
 

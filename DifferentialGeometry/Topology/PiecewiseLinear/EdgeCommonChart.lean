@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
 
 open Classical in
-theorem exists_section34Edge_triangle
+theorem exists_edge_triangle
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (e : EdgeIndex 𝒦 𝒦') :
@@ -62,7 +62,7 @@ theorem exists_section34Edge_triangle
     (heq.trans (convexHull_mono (Finset.coe_subset.mpr hqs)))
 
 open Classical in
-theorem exists_section34Edge_common_chart
+theorem exists_edge_common_chart
     {h : M₁ → M₂} {Q : VertexIndex 𝒦 𝒦' → Set M₂}
     {ct : SimplexIndex 𝒦 3 →
       OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
@@ -81,7 +81,7 @@ theorem exists_section34Edge_common_chart
       Incident (ends e).2.1 s.1 ∧
       ct s ∈ (plGroupoid 3).maximalAtlas M₂ ∧
       Q (ends e).1 ∪ Q (ends e).2 ⊆ (ct s).source := by
-  obtain ⟨s, hse⟩ := exists_section34Edge_triangle hframe e
+  obtain ⟨s, hse⟩ := exists_edge_triangle hframe e
   have hs₁ : Incident (ends e).1.1 s.1 := by
     change ((ends e).1.1 : Set Ea) ⊆ convexHull ℝ (s.1 : Set Ea)
     have hsub : ((ends e).1.1 : Set Ea) ⊆ (e.1 : Set Ea) := by

@@ -71,7 +71,7 @@ theorem SeamMarkedBandFilling.exists_enlargement_with_sheet_annuli
       IsCylindricalDiagram H (Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)) V ∧
       (∀ z ∈ Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c), H (z, 0) = H (z, 1)) ∧
       (∀ k, IsCylindricalDiagram (f k) spliceSquare (C k) ∧ C k ⊆ P ∧
-        u '' (f k '' section34MarkedAxis) = ![J₀, J₁] k) ∧
+        u '' (f k '' markedAxis) = ![J₀, J₁] k) ∧
       IsPLAnnulusWithEnds X
         (f 0 '' ({(if α 0 then -c / 2 else c / 2, 0)} ×ˢ Icc (0 : ℝ) 1))
         (f 1 '' ({(if α 1 then -c / 2 else c / 2, 0)} ×ˢ Icc (0 : ℝ) 1)) ∧
@@ -99,11 +99,11 @@ theorem SeamMarkedBandFilling.exists_enlargement_with_sheet_annuli
     (subset_union_right.trans hcover.subset).trans (isClosed_Icc.prod isClosed_Icc).frontier_subset
   have hX₀R : X₀ ⊆ R.space := (image_mono (prod_mono_left hA₀)).trans hg.image_eq.subset
   have hX₁R : X₁ ⊆ R.space := (image_mono (prod_mono_left hA₁)).trans hg.image_eq.subset
-  have haxisP (k : Fin 2) : f k '' section34MarkedAxis ⊆ P :=
+  have haxisP (k : Fin 2) : f k '' markedAxis ⊆ P :=
     ((image_mono (prod_mono_left (singleton_subset_iff.mpr
       (by norm_num [spliceSquare, Prod.le_def])))).trans (hfamily k).2.2.1.image_eq.subset).trans
       ((hfamily k).2.1.trans interior_subset)
-  have haxis (k : Fin 2) : g '' ({a k} ×ˢ I) = f k '' section34MarkedAxis := by
+  have haxis (k : Fin 2) : g '' ({a k} ×ˢ I) = f k '' markedAxis := by
     apply (hu.injOn.image_eq_image_iff
       (((image_mono (prod_mono_left (singleton_subset_iff.mpr
         ((isClosed_Icc.prod isClosed_Icc).frontier_subset (ha k))))).trans
@@ -115,11 +115,11 @@ theorem SeamMarkedBandFilling.exists_enlargement_with_sheet_annuli
   have hX₁ := hg.isPLAnnulusWithEnds_base_arc hends hδ₁ hA₁
   rw [hδ₀₀, hδ₀₁, haxis 0, haxis 1] at hX₀
   rw [hδ₁₀, hδ₁₁, haxis 0, haxis 1] at hX₁
-  have haxisX₀ (k : Fin 2) : f k '' section34MarkedAxis ⊆ X₀ :=
-    fin_two_cases (p := fun k => f k '' section34MarkedAxis ⊆ X₀)
+  have haxisX₀ (k : Fin 2) : f k '' markedAxis ⊆ X₀ :=
+    fin_two_cases (p := fun k => f k '' markedAxis ⊆ X₀)
       hX₀.rims_subset.1 hX₀.rims_subset.2 k
-  have haxisX₁ (k : Fin 2) : f k '' section34MarkedAxis ⊆ X₁ :=
-    fin_two_cases (p := fun k => f k '' section34MarkedAxis ⊆ X₁)
+  have haxisX₁ (k : Fin 2) : f k '' markedAxis ⊆ X₁ :=
+    fin_two_cases (p := fun k => f k '' markedAxis ⊆ X₁)
       hX₁.rims_subset.1 hX₁.rims_subset.2 k
   have hribbons (k : Fin 2) := (hfamily k).2.2.1.outgoing_ribbon_annuli (d := c / 2)
     (hfamily k).2.2.2.1 (div_pos hc (by norm_num)) (by linarith only [hc1])

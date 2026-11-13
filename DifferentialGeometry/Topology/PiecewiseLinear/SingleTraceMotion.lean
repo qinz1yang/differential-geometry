@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_single_trace_motion
+theorem exists_single_trace_motion
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -40,9 +40,9 @@ theorem exists_section34_single_trace_motion
       Disjoint K (Pg e k.val) ∧
       G (ends e).1 '' CpBd (ends e).1 ∩ ψ '' (G (ends e).2 '' CpBd (ends e).2) = Pg e k.val := by
   obtain ⟨I, -, -, hcarry, K₀, Ψ, hK₀, hK₀S, hfix₀, hΨ, hArim₀, hBrim₀, hout₀,
-      hkeep₀, -, htrace₀⟩ := exists_section34_essential_subfamily_motion hprep hpack e
+      hkeep₀, -, htrace₀⟩ := exists_essential_subfamily_motion hprep hpack e
   obtain ⟨k, K, Φ, hK, hKS, hfix, hΦ, hArim, hBrim, hout, hkeep, -, -, htrace⟩ :=
-    exists_section34_single_carrier_trace_of_current_family hprep hpack e I Ψ hK₀ hK₀S
+    exists_single_carrier_trace_of_current_family hprep hpack e I Ψ hK₀ hK₀S
       hfix₀ hΨ hArim₀ hBrim₀ hout₀ hkeep₀ hcarry htrace₀
   exact ⟨k.1, K, Φ, hK, hKS, hfix, hΦ, hArim, hBrim, hout, hkeep, htrace⟩
 

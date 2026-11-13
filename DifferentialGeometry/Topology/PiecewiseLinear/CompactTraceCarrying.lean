@@ -24,24 +24,24 @@ theorem exists_positive_finite_compact_trace_circles
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd) (s : CompactSimplexIndex K 3) :
     ∃ (n : ℕ) (J : Fin n → Set E3), 0 < n ∧ (∀ i, IsPLSphere 1 (J i)) ∧
       (Pairwise fun i j => Disjoint (J i) (J j)) ∧
-      fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w) = ⋃ i, J i ∧
+      fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w) = ⋃ i, J i ∧
       fblBd s ∩ frontier
-        (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) = ⋃ i, J i ∧
+        (compactFaceTorus (compactVertexBallImage src f₁) s) = ⋃ i, J i ∧
       CarriesFirstHomologyOnto (⋃ i, J i)
-        (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) ∧
+        (compactFaceTorus (compactVertexBallImage src f₁) s) ∧
       ∃ i, IsPreconnected
-          (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) \ J i) ∧
+          (frontier (compactFaceTorus (compactVertexBallImage src f₁) s) \ J i) ∧
         CarriesFirstHomologyOnto (J i)
-          (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) := by
+          (compactFaceTorus (compactVertexBallImage src f₁) s) := by
   classical
   obtain ⟨-, hf₁, -, -, -, -, -, -, hnest, -⟩ := id hgraph
   obtain ⟨ι, hι, J, hJ, hdisj, hJN, hJT⟩ :=
     exists_finite_trace_circles_of_crossings hcut hf₁ hinv s
-  let T := section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s
+  let T := compactFaceTorus (compactVertexBallImage src f₁) s
   have hJΘ : ∀ i, J i ⊆ frontier T := by
     intro i x hx
     exact (hJT.symm.subset (mem_iUnion.mpr ⟨i, hx⟩)).2

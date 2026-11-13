@@ -30,7 +30,7 @@ private theorem exists_parametrization_compact_outerFace
   let dNative : DecidableEq E3 := inferInstance
   let : DecidableEq E3 := Classical.decEq E3
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let v := o.1.1.centroid ℝ id
   have hvs : {v} = o.1.1 := singleton_centroid_eq_compactVertexIndex o.1
   have hvL : {v} ∈ L.faces := by
@@ -49,7 +49,7 @@ private theorem exists_parametrization_compact_outerFace
   have hvBNative : {v} ∈ (@boundaryComplex E3 _ _ dNative 3 K).faces := hBTransport.symm ▸ hvB
   obtain ⟨r, hr, hrb⟩ := exists_isPLHomeomorphOn_graphDualCell_outer_boundary M K L hM hK hKM
     (restrict_faces_subset K _)
-    (fun _ hs => card_le_two_of_mem_restrict_section34CompactGraphSkeleton hs)
+    (fun _ hs => card_le_two_of_mem_restrict_compactGraphSkeleton hs)
     hint hvL hvBNative
   have hU : (⋃ e : {e : Finset E3 // e ∈ L.faces ∧ e.card = 2},
       (splittingDisk M e.1 (hKM ((restrict_faces_subset K _) e.2.1))).space) =

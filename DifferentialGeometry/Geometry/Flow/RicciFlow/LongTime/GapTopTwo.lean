@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem a12EnhancedFull_of_gaps_v7two_gen (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_two_level_gaps_general (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ) (Ct : ClosedBirthConstants → ℝ≥0)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
@@ -192,13 +192,13 @@ theorem a12EnhancedFull_of_gaps_v7two_gen (P : OrientedThreeStage.{u}) (g : P.Me
     fun n => ((T.extension n).accuracy_le_cap).trans (hQ n).2.2
   have hS17 := compatibleCapsSupply_of_eventDelta records
     (eventDelta_of_accuracy T.toChain (1 / 8646) hacc17 F q hdelta)
-  exact a12EnhancedFull_of_chain_cone hP3 hprof ⟨T.toChain, F, q,
+  exact enhanced_surgery_full_existence_of_chain_and_cone hP3 hprof ⟨T.toChain, F, q,
     fun t => κ t * (Γf.epsilon / Γ.epsilon) ^ 3, records, Γ.epsilon,
     firstClosedTermCeiling.{u} X1 Γ, secondClosedTermCeiling.{u} X2 Γ, hTower, Γ.epsilon_cone,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ', hκ'anti, hδanti, hρanti, hcanP6, hnc', hδlim,
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull F q⟩
 
-theorem a12EnhancedFull_of_gaps_v7two (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_two_level_gaps (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ → ∀
@@ -246,7 +246,7 @@ theorem a12EnhancedFull_of_gaps_v7two (P : OrientedThreeStage.{u}) (g : P.Metric
       CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
         (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) (p6Ctime.{u} Γ)) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_gaps_v7two_gen P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u}
+  enhanced_surgery_full_existence_of_two_level_gaps_general P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u}
     p6Ctime.{u} hspine hP6b
 
 def HSpineTwoLevelTime (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
@@ -299,10 +299,10 @@ def CanonicalLateCoreTwoLevelTime (P : OrientedThreeStage.{u}) (g : P.Metric) : 
     CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
       (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) (p6Ctime.{u} Γ)
 
-theorem a12EnhancedFull_of_v7two_contracts (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_two_level_gap_contracts (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hs : HSpineTwoLevelTime.{u} P g) (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_gaps_v7two P g hs hp
+  enhanced_surgery_full_existence_of_two_level_gaps P g hs hp
 
 theorem hspineTime_of_hspineTwoLevel (P : OrientedThreeStage.{u}) (g : P.Metric)
     (h : HSpineTwoLevel.{u} P g) : HSpineTwoLevelTime.{u} P g := by
@@ -318,7 +318,7 @@ theorem canonicalLateCoreTwoLevel_of_time (P : OrientedThreeStage.{u}) (g : P.Me
     canonicalLateCore_of_timeCore
       (hp hfine hs hW Cdist εReserve T hB hS F q hF hq hacc hrad hord)⟩
 
-theorem a12EnhancedFull_of_gaps_v7two5 (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_two_level_gaps_five (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ → ∀
       (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
@@ -366,7 +366,7 @@ theorem a12EnhancedFull_of_gaps_v7two5 (P : OrientedThreeStage.{u}) (g : P.Metri
     enhancedSurgeryFullExistence P g := by
   obtain ⟨εsp, hεsp, hs⟩ := hspine
   obtain ⟨εP6, hεP6, hp⟩ := hP6b
-  exact a12EnhancedFull_of_gaps_v7two P g ⟨fun Γ _ => εsp Γ, fun Γ _ => hεsp Γ, hs⟩
+  exact enhanced_surgery_full_existence_of_two_level_gaps P g ⟨fun Γ _ => εsp Γ, fun Γ _ => hεsp Γ, hs⟩
     ⟨fun Γ _ => εP6 Γ, fun Γ _ => hεP6 Γ, hp⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

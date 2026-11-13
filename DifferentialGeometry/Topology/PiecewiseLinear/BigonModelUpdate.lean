@@ -28,7 +28,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem exists_section34BigonSlide_of_model_move
+theorem exists_bigonSlide_of_model_move
     {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
     {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
@@ -36,10 +36,10 @@ theorem exists_section34BigonSlide_of_model_move
     (s : SimplexIndex 𝒦 3) {w v : VertexIndex 𝒦 𝒦'}
     (hwi : Incident w.1 s.1) (hvi : Incident v.1 s.1)
     {c : OpenPartialHomeomorph M₂ E3} (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
-    (hfc : fbl s ⊆ c.source) (hTc : section34FaceTorus tgtV s ⊆ c.source)
+    (hfc : fbl s ⊆ c.source) (hTc : faceTorus tgtV s ⊆ c.source)
     {O : Set M₂} (hOc : O ⊆ c.source)
     (hOV : O ∩ (⋃ z, tgtV z) = O ∩ (tgtV w ∪ tgtV v))
-    (hOT : O ∩ section34FaceTorus tgtV s = O ∩ (tgtV w ∪ tgtV v))
+    (hOT : O ∩ faceTorus tgtV s = O ∩ (tgtV w ∪ tgtV v))
     (hOH : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 →
       O ⊆ interior (H t.1))
     (hOf : Disjoint O (⋃ s' ≠ s, fbl s'))
@@ -48,14 +48,14 @@ theorem exists_section34BigonSlide_of_model_move
       Disjoint O (tgtV z))
     (Φ : E3 ≃ₜ E3) (hΦ : IsPLHomeomorphOn Φ univ univ)
     {K : Set E3} (hK : IsCompact K) (hKO : K ⊆ c '' O) (hfix : EqOn Φ id Kᶜ)
-    (hΦT : ∀ z, Φ z ∈ c '' section34FaceTorus tgtV s ↔
-      z ∈ c '' section34FaceTorus tgtV s)
+    (hΦT : ∀ z, Φ z ∈ c '' faceTorus tgtV s ↔
+      z ∈ c '' faceTorus tgtV s)
     (G : E3 × unitInterval → E3) (hG : Continuous G)
     (hG0 : ∀ z, G (z, 0) = z) (hG1 : ∀ z, G (z, 1) = Φ z)
     (hGfix : ∀ t, EqOn (fun z => G (z, t)) id Kᶜ)
     (hGK : ∀ t, MapsTo (fun z => G (z, t)) K K)
-    (hGT : ∀ z t, z ∈ c '' section34FaceTorus tgtV s →
-      G (z, t) ∈ c '' section34FaceTorus tgtV s)
+    (hGT : ∀ z t, z ∈ c '' faceTorus tgtV s →
+      G (z, t) ∈ c '' faceTorus tgtV s)
     (hdelete : (Φ '' (c '' fblBd s)) ∩ (c '' ((⋃ e, tgtEBd e) ∩ c.source)) =
       ((c '' fblBd s) ∩ (c '' ((⋃ e, tgtEBd e) ∩ c.source))) \ K)
     (hdrop : ((Φ '' (c '' fblBd s)) ∩ (c '' ((⋃ e, tgtEBd e) ∩ c.source))).ncard + 2 =
@@ -63,7 +63,7 @@ theorem exists_section34BigonSlide_of_model_move
     ∃ fbl' fblBd' : SimplexIndex 𝒦 3 → Set M₂,
       FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
-      section34TraceCount tgtV fblBd' s = section34TraceCount tgtV fblBd s ∧
+      traceCount tgtV fblBd' s = traceCount tgtV fblBd s ∧
       section34CrossingCount tgtEBd fblBd' s + 2 =
         section34CrossingCount tgtEBd fblBd s := by
   classical
@@ -85,12 +85,12 @@ theorem exists_section34BigonSlide_of_model_move
     rwa [c.left_inv (hOc hx)]
   have hΨfix : EqOn Ψ id (c.symm '' K)ᶜ := c.conjugateMap_eqOn_compl hfix
   have hΨfixO : EqOn Ψ id Oᶜ := hΨfix.mono (compl_subset_compl.mpr hKO')
-  have hTcoord : ∀ x ∈ c.source, x ∈ section34FaceTorus tgtV s ↔
-      c x ∈ c '' section34FaceTorus tgtV s :=
+  have hTcoord : ∀ x ∈ c.source, x ∈ faceTorus tgtV s ↔
+      c x ∈ c '' faceTorus tgtV s :=
     fun _ hx => (c.injOn.mem_image_iff hTc hx).symm
-  have hΨT : ∀ x, Ψ x ∈ section34FaceTorus tgtV s ↔ x ∈ section34FaceTorus tgtV s :=
+  have hΨT : ∀ x, Ψ x ∈ faceTorus tgtV s ↔ x ∈ faceTorus tgtV s :=
     c.conjugateMap_mem_iff hmap hTcoord (fun z _ => hΦT z)
-  have hTimage : Ψ '' section34FaceTorus tgtV s = section34FaceTorus tgtV s := by
+  have hTimage : Ψ '' faceTorus tgtV s = faceTorus tgtV s := by
     ext x
     rw [Ψ.image_eq_preimage_symm]
     simpa only [mem_preimage, Ψ.apply_symm_apply] using (hΨT (Ψ.symm x)).symm
@@ -100,7 +100,7 @@ theorem exists_section34BigonSlide_of_model_move
     intro x
     conv_lhs => rw [← hOimage]
     exact Ψ.injective.mem_set_image
-  have hlocal : ∀ x ∈ O, x ∈ (⋃ z, tgtV z) ↔ x ∈ section34FaceTorus tgtV s := by
+  have hlocal : ∀ x ∈ O, x ∈ (⋃ z, tgtV z) ↔ x ∈ faceTorus tgtV s := by
     intro x hx
     have heq := Set.ext_iff.mp (hOV.trans hOT.symm) x
     exact ⟨fun hxV => (heq.mp ⟨hx, hxV⟩).2, fun hxT => (heq.mpr ⟨hx, hxT⟩).2⟩
@@ -165,16 +165,16 @@ theorem exists_section34BigonSlide_of_model_move
   have h7 := (hf7 s).conjugate_image_of_supported_homotopy c Φ hK hKc hfix
     G hG hG0 hG1 hGfix hGK hTcoord hGT
   rw [image_inter Ψ.injective, Ψ.image_frontier, hTimage] at h7
-  have h9 : (section34TraceComponents tgtV
+  have h9 : (traceComponents tgtV
       (Function.update fblBd s (Ψ '' fblBd s)) s).Finite := by
-    rw [section34TraceComponents_update_image tgtV fblBd s Ψ hSf]
+    rw [traceComponents_update_image tgtV fblBd s Ψ hSf]
     exact (hf9 s).image _
   refine ⟨Function.update fbl s (Ψ '' fbl s), Function.update fblBd s (Ψ '' fblBd s),
-    section34FaceBallInvariants_update_of_supported_image hinv hwi hvi Ψ hΨfixO hV hOV
+    faceBallInvariants_update_of_supported_image hinv hwi hvi Ψ hΨfixO hV hOV
       hOH hOf hOrim hforeign ((hf1 s).image_conjugateHomeomorph hc hfc Φ hΦ hK hKc hfix)
       (exists_chart_hasPLCrossingAt_conjugate_image hc hBsrc Φ hΦ hK hKc hfix hSf (hf5 s))
-      h6 h7 h8 ?_, ?_, section34TraceCount_update_image tgtV fblBd s Ψ hSf, ?_⟩
-  · simpa only [section34TraceComponents, Function.update_self] using h9
+      h6 h7 h8 ?_, ?_, traceCount_update_image tgtV fblBd s Ψ hSf, ?_⟩
+  · simpa only [traceComponents, Function.update_self] using h9
   · intro s' hs'
     simp only [Function.update_of_ne hs', and_self]
   · simpa only [section34CrossingCount, Function.update_self] using hcount

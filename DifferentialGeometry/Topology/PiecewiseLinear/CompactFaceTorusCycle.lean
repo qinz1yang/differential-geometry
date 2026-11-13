@@ -18,13 +18,13 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 open Classical in
-theorem section34CompactFaceTorus_compactDual_eq
+theorem compactFaceTorus_compactDual_eq
     (M K : Geometry.SimplicialComplex ℝ E3) (hKM : K.faces ⊆ M.faces)
     (f : E3 → E3) (s : CompactSimplexIndex K 3) :
-    section34CompactFaceTorus
-      (section34CompactVertexBallImage (compactDualCutCell M K hKM) f) s =
+    compactFaceTorus
+      (compactVertexBallImage (compactDualCutCell M K hKM) f) s =
         f '' (⋃ v ∈ (s.1 : Set E3),
-          (graphDualCell M (restrict K (section34CompactGraphSkeleton K)) v).space) := by
+          (graphDualCell M (restrict K (compactGraphSkeleton K)) v).space) := by
   let : DecidableEq E3 := Classical.decEq E3
   apply Subset.antisymm
   · intro y hy
@@ -42,7 +42,7 @@ theorem section34CompactFaceTorus_compactDual_eq
     have hvK : {v} ∈ K.faces := K.down_closed s.2.1
       (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)
     let w : CompactVertexIndex K K := ⟨{v}, hvK, by simp,
-      convexHull_subset_section34CompactGraphSkeleton hvK (by simp)⟩
+      convexHull_subset_compactGraphSkeleton hvK (by simp)⟩
     let a : CompactArcIndex K K := ⟨(s, w), by
       change (({v} : Finset E3) : Set E3) ⊆ convexHull ℝ (s.1 : Set E3)
       rw [Finset.coe_singleton, singleton_subset_iff]
@@ -59,9 +59,9 @@ theorem isCombinatorialSolidTorus_image_iUnion_graphDualCells
     (hf : IsPLHomeomorphOn f (compactDualNeighborhood M K)
       (f '' compactDualNeighborhood M K)) :
     IsCombinatorialSolidTorus (f '' (⋃ v ∈ (s.1 : Set E3),
-      (graphDualCell M (restrict K (section34CompactGraphSkeleton K)) v).space)) := by
+      (graphDualCell M (restrict K (compactGraphSkeleton K)) v).space)) := by
   let : DecidableEq E3 := Classical.decEq E3
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let e : Fin 3 ≃ s.1 := (Fintype.equivFinOfCardEq (by simpa using s.2.2)).symm
   let v (i : Fin 3) : E3 := e i
   let C (i : Fin 3) := (graphDualCell M L (v i)).space
@@ -69,11 +69,11 @@ theorem isCombinatorialSolidTorus_image_iUnion_graphDualCells
   have hvK (i : Fin 3) : {v i} ∈ K.faces := K.down_closed s.2.1
     (Finset.singleton_subset_iff.mpr (hv i)) (Finset.singleton_nonempty _)
   have hvL (i : Fin 3) : {v i} ∈ L.faces :=
-    ⟨hvK i, convexHull_subset_section34CompactGraphSkeleton (hvK i) (by simp)⟩
+    ⟨hvK i, convexHull_subset_compactGraphSkeleton (hvK i) (by simp)⟩
   have hinj : Function.Injective v := fun i j hij => e.injective (Subtype.ext hij)
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
   have hcard : ∀ t ∈ L.faces, t.card ≤ 2 :=
-    fun _ ht => card_le_two_of_mem_restrict_section34CompactGraphSkeleton ht
+    fun _ ht => card_le_two_of_mem_restrict_compactGraphSkeleton ht
   have hCN (i : Fin 3) : C i ⊆ compactDualNeighborhood M K :=
     subset_iUnion₂_of_subset (v i) (hvK i) subset_rfl
   have hC (i : Fin 3) : IsPLBall 3 (C i) :=
@@ -88,7 +88,7 @@ theorem isCombinatorialSolidTorus_image_iUnion_graphDualCells
       · exact hv j
     have heK := K.down_closed s.2.1 hpair (Finset.insert_nonempty _ _)
     have heL : {v i, v j} ∈ L.faces := ⟨heK,
-      convexHull_subset_section34CompactGraphSkeleton heK (by rw [Finset.card_pair hne])⟩
+      convexHull_subset_compactGraphSkeleton heK (by rw [Finset.card_pair hne])⟩
     rw [show C i ∩ C j = (splittingDisk M {v i, v j} (hKM heK)).space from
       graphDualCell_space_inter M L hLM hcard hne heL]
     exact hM.isPLBall_splittingDisk M (hKM heK) (k := 1) (Finset.card_pair hne) (by decide)
@@ -162,9 +162,9 @@ theorem isCombinatorialSolidTorus_compactFaceTorus_of_cycle
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
     {f : E3 → E3} (hf : IsPLHomeomorphOn f (compactDualNeighborhood M K)
       (f '' compactDualNeighborhood M K)) (s : CompactSimplexIndex K 3) :
-    IsCombinatorialSolidTorus (section34CompactFaceTorus
-      (section34CompactVertexBallImage (compactDualCutCell M K hKM) f) s) := by
-  rw [section34CompactFaceTorus_compactDual_eq M K hKM f s]
+    IsCombinatorialSolidTorus (compactFaceTorus
+      (compactVertexBallImage (compactDualCutCell M K hKM) f) s) := by
+  rw [compactFaceTorus_compactDual_eq M K hKM f s]
   exact isCombinatorialSolidTorus_image_iUnion_graphDualCells M K hM hKM s hf
 
 end DifferentialGeometry.Topology.PiecewiseLinear

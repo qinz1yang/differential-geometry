@@ -71,9 +71,9 @@ theorem exists_isPLCellOn_frontier_subset_interior_of_diam_lt {S : Set E3}
   calc dist y z ≤ dist y c + dist z c := dist_triangle_right y z c
     _ < ε := by linarith
 
-theorem exists_section34CompactCarrierControl (K : Geometry.SimplicialComplex ℝ E3)
+theorem exists_compactCarrierControl (K : Geometry.SimplicialComplex ℝ E3)
     {h : E3 → E3} {ε : ℝ} (hε : 0 < ε) {X : Finset E3 → Set E3}
-    (hX : ∀ t ∈ K.faces, h '' section34CompactCarrierSupport K t ⊆ X t)
+    (hX : ∀ t ∈ K.faces, h '' compactCarrierSupport K t ⊆ X t)
     (hXb : ∀ t ∈ K.faces, Bornology.IsBounded (X t))
     (hXd : ∀ t ∈ K.faces, Metric.diam (X t) < ε / 4) :
     ∃ H : Finset E3 → Set E3, CompactCarrierControl K h ε H ∧

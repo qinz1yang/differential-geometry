@@ -54,7 +54,7 @@ theorem CutFrame.exists_vertexIndex_path
   have hgraph : ∀ {p}, p ∈ segment ℝ u v → 𝒦.map p ∈ graphSkeletonSpace 𝒦 :=
     fun hp => map_mem_graphSkeletonSpace_of_mem_segment huvK hp
   have hw : ∀ i ≤ n, ∃ w' : VertexIndex 𝒦 𝒦', w'.1 = {L (c i)} := fun i hi =>
-    exists_section34VertexIndex_eq_singleton hmap (hvert i hi) (hgraph (hpt i hi))
+    exists_vertexIndex_eq_singleton hmap (hvert i hi) (hgraph (hpt i hi))
   set w : ℕ → VertexIndex 𝒦 𝒦' := fun i =>
     if h : i ≤ n then Classical.choose (hw i h) else Classical.choose (hw 0 (Nat.zero_le n))
   have hwspec : ∀ i ≤ n, (w i).1 = {L (c i)} := fun i hi => by
@@ -67,7 +67,7 @@ theorem CutFrame.exists_vertexIndex_path
   have hne : ∀ i < n, L (c i) ≠ L (c (i + 1)) := fun i hi h =>
     absurd (hinj i hi.le (i + 1) hi (hLinj h)) (by omega)
   have he : ∀ i < n, ∃ e' : EdgeIndex 𝒦 𝒦', e'.1 = {L (c i), L (c (i + 1))} :=
-    fun i hi => exists_section34EdgeIndex_eq_pair hmap (hne i hi) (hedge i hi)
+    fun i hi => exists_edgeIndex_eq_pair hmap (hne i hi) (hedge i hi)
       (fun z hz => hgraph ((convex_segment u v).segment_subset
         (hpt i hi.le) (hpt (i + 1) hi) hz))
   set e : ℕ → EdgeIndex 𝒦 𝒦' := fun i =>
@@ -158,7 +158,7 @@ theorem CutFrame.exists_edgeIndex_mem_subset_segment
   have heconv : convexHull ℝ ({L (c 0), L (c 1)} : Set Ea) ⊆ segment ℝ u v := by
     rw [convexHull_pair]
     exact (convex_segment u v).segment_subset (hpt 0 (Nat.zero_le n)) (hpt 1 hn)
-  obtain ⟨e, he⟩ := exists_section34EdgeIndex_eq_pair hmap hne (hedge 0 hn)
+  obtain ⟨e, he⟩ := exists_edgeIndex_eq_pair hmap hne (hedge 0 hn)
     (fun z hz => map_mem_graphSkeletonSpace_of_mem_segment huvK
       ((convex_segment u v).segment_subset (hpt 0 (Nat.zero_le n)) (hpt 1 hn) hz))
   have hL0 : L (c 0) = u := by rw [hc0]; exact AffineMap.lineMap_apply_zero u v

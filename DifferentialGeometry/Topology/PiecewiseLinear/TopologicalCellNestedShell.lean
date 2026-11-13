@@ -478,7 +478,7 @@ theorem BicollaredNestedCellsContainPLBall.exists_isPLBall_of_isTopologicalCell 
     ∃ C, IsPLBall 3 C ∧ K ⊆ interior C ∧ C ⊆ interior Y := by
   obtain ⟨C₁, C₂, h₁, h₂, hK₁, h₁₂, h₂Y, hshell, hbi⟩ :=
     hY.exists_nested_isSphericalShell_isBicollared hK hKY
-  obtain ⟨C, hC, hC₁, hC₂⟩ := moise305Tame C₁ C₂ h₁ h₂ h₁₂ hshell hbi
+  obtain ⟨C, hC, hC₁, hC₂⟩ := bicollared_nested_cells_contain_pl_ball C₁ C₂ h₁ h₂ h₁₂ hshell hbi
   exact ⟨C, hC, hK₁.trans (interior_subset.trans hC₁), hC₂.trans (interior_subset.trans h₂Y)⟩
 
 theorem BicollaredNestedCellsContainPLBall.exists_isPLCellOn_of_isTopologicalCell

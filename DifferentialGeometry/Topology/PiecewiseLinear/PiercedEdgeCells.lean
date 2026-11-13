@@ -14,7 +14,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem exists_section34_pierced_edge_cells
+theorem exists_pierced_edge_cells
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
@@ -47,8 +47,8 @@ theorem exists_section34_pierced_edge_cells
     hframe.2.2.2.1 (.vertexBall (ends e).2)
   have hD : IsPLCellOn 2 (src (.splitDisk e)) (srcBd (.splitDisk e)) :=
     hframe.2.2.2.1 (.splitDisk e)
-  have hD₀ := section34_splitDisk_subset_vertex_boundary hframe hends (ends e).1 e (Or.inl rfl)
-  have hD₁ := section34_splitDisk_subset_vertex_boundary hframe hends (ends e).2 e (Or.inr rfl)
+  have hD₀ := splitDisk_subset_vertex_boundary hframe hends (ends e).1 e (Or.inl rfl)
+  have hD₁ := splitDisk_subset_vertex_boundary hframe hends (ends e).2 e (Or.inr rfl)
   rw [h₀.boundary_eq_frontier] at hD₀
   rw [h₁.boundary_eq_frontier] at hD₁
   obtain ⟨A, B, hA, hB, hnonempty, hcircle, hmid, hlens, hAB, hcover, hAeq, hBeq, hmaps, -⟩ :=

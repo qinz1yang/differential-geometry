@@ -22,9 +22,9 @@ variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 private theorem space_restrict_section34CompactSimplexRim (hsub : IsSubdivision K' K)
     (s : CompactSimplexIndex K 3) :
-    (restrict K' (section34CompactSimplexRim s.1)).space = section34CompactSimplexRim s.1 := by
-  have hRK : (restrict K (section34CompactSimplexRim s.1)).space =
-      section34CompactSimplexRim s.1 := by
+    (restrict K' (compactSimplexRim s.1)).space = compactSimplexRim s.1 := by
+  have hRK : (restrict K (compactSimplexRim s.1)).space =
+      compactSimplexRim s.1 := by
     apply restrict_space_of_eq_biUnion
     apply Subset.antisymm
     · intro x hx
@@ -38,48 +38,48 @@ private theorem space_restrict_section34CompactSimplexRim (hsub : IsSubdivision 
       have huK := K.down_closed s.2.1 (Finset.ssubset_iff_subset_ne.mp hut).1 hne
       exact mem_iUnion₂.mpr ⟨u, ⟨huK, fun y hy => mem_iUnion₂.mpr ⟨u, hu, hy⟩⟩, hxu⟩
     · exact iUnion₂_subset fun u hu => hu.2
-  have h := (hsub.restrict (restrict K (section34CompactSimplexRim s.1))
+  have h := (hsub.restrict (restrict K (compactSimplexRim s.1))
     (restrict_faces_subset K _)).1
   rwa [hRK] at h
 
 theorem exists_cycle_order_compact_face_vertex_balls
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src)) (s : CompactSimplexIndex K 3) :
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src)) (s : CompactSimplexIndex K 3) :
     ∃ (n : ℕ) (v : Fin (n + 3) → CompactVertexIndex K K'),
       Function.Injective v ∧
       (∀ w, Incident w.1 s.1 ↔ ∃ i, v i = w) ∧
       (∀ i j, i ≠ j → ((SimpleGraph.cycleGraph (n + 3)).Adj i j ↔
-        (section34CompactVertexBallImage src f₁ (v i) ∩
-          section34CompactVertexBallImage src f₁ (v j)).Nonempty)) ∧
+        (compactVertexBallImage src f₁ (v i) ∩
+          compactVertexBallImage src f₁ (v j)).Nonempty)) ∧
       (∀ i j, (SimpleGraph.cycleGraph (n + 3)).Adj i j →
         ∃ e : CompactEdgeIndex K K', Incident e.1 s.1 ∧
-          section34CompactSplitDiskImage src f₁ e =
-            section34CompactVertexBallImage src f₁ (v i) ∩
-              section34CompactVertexBallImage src f₁ (v j)) ∧
+          compactSplitDiskImage src f₁ e =
+            compactVertexBallImage src f₁ (v i) ∩
+              compactVertexBallImage src f₁ (v j)) ∧
       (∀ e : CompactEdgeIndex K K', Incident e.1 s.1 →
         ∃ i j, (SimpleGraph.cycleGraph (n + 3)).Adj i j ∧
-          section34CompactSplitDiskImage src f₁ e =
-            section34CompactVertexBallImage src f₁ (v i) ∩
-              section34CompactVertexBallImage src f₁ (v j)) ∧
+          compactSplitDiskImage src f₁ e =
+            compactVertexBallImage src f₁ (v i) ∩
+              compactVertexBallImage src f₁ (v j)) ∧
       (∀ i j k, i ≠ j → i ≠ k → j ≠ k →
-        section34CompactVertexBallImage src f₁ (v i) ∩
-          section34CompactVertexBallImage src f₁ (v j) ∩
-            section34CompactVertexBallImage src f₁ (v k) = ∅) ∧
-      (⋃ i, section34CompactVertexBallImage src f₁ (v i)) =
-        section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s := by
+        compactVertexBallImage src f₁ (v i) ∩
+          compactVertexBallImage src f₁ (v j) ∩
+            compactVertexBallImage src f₁ (v k) = ∅) ∧
+      (⋃ i, compactVertexBallImage src f₁ (v i)) =
+        compactFaceTorus (compactVertexBallImage src f₁) s := by
   classical
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
   obtain ⟨-, -, hK'fin, -, hsub, -, hcell, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     hvertexEdge, hends, -⟩ := id hcut
-  let L := restrict K' (section34CompactSimplexRim s.1)
-  have hLsp : L.space = section34CompactSimplexRim s.1 :=
+  let L := restrict K' (compactSimplexRim s.1)
+  have hLsp : L.space = compactSimplexRim s.1 :=
     space_restrict_section34CompactSimplexRim hsub s
   have : Finite K'.faces := hK'fin.to_subtype
   have : Finite L.faces := (restrict_faces_finite K' _).to_subtype
   have hLsph : IsPLSphere 1 L.space := by
     rw [hLsp]
-    exact isPLSphere_one_section34CompactSimplexRim s.2.1 s.2.2
+    exact isPLSphere_one_compactSimplexRim s.2.1 s.2.2
   have hLman : IsCombinatorialManifold 1 L := IsPLSphere.isCombinatorialManifold hLsph
   have hconn := edgeGraph_connected_of_isConnected_space L hLsph.isConnected
   let _ : Fintype L.vertices := (SimplicialComplex.finite_vertices L).fintype
@@ -87,7 +87,7 @@ theorem exists_cycle_order_compact_face_vertex_balls
     ncard_neighborSet_edgeGraph_eq_two hLman
   let wv : L.vertices → CompactVertexIndex K K' := fun v =>
     ⟨{(v : E3)}, v.2.1, Finset.card_singleton _,
-      v.2.2.trans (section34CompactSimplexRim_subset_graphSkeleton s.2.1 s.2.2.le)⟩
+      v.2.2.trans (compactSimplexRim_subset_graphSkeleton s.2.1 s.2.2.le)⟩
   have hwvinj : Function.Injective wv := by
     intro a b hab
     apply Subtype.ext
@@ -98,31 +98,31 @@ theorem exists_cycle_order_compact_face_vertex_balls
     change (({(v : E3)} : Finset E3) : Set E3) ⊆ convexHull ℝ (s.1 : Set E3)
     rw [Finset.coe_singleton]
     exact singleton_subset_iff.mpr
-      (section34CompactSimplexRim_subset s.1 (v.2.2 (subset_convexHull ℝ _ (by simp))))
+      (compactSimplexRim_subset s.1 (v.2.2 (subset_convexHull ℝ _ (by simp))))
   have hwvsurj : ∀ w : CompactVertexIndex K K', Incident w.1 s.1 →
       ∃ v, wv v = w := by
     intro w hw
     obtain ⟨a, ha⟩ := Finset.card_eq_one.mp w.2.2.1
-    have haR : a ∈ section34CompactSimplexRim s.1 :=
-      convexHull_inter_section34CompactGraphSkeleton_subset_rim s.2.1 s.2.2.ge
+    have haR : a ∈ compactSimplexRim s.1 :=
+      convexHull_inter_compactGraphSkeleton_subset_rim s.2.1 s.2.2.ge
         ⟨hw (ha.symm ▸ Finset.mem_singleton_self a),
           w.2.2.2 (subset_convexHull ℝ _ (ha.symm ▸ Finset.mem_singleton_self a))⟩
     have haL : ({a} : Finset E3) ∈ L.faces := by
       refine ⟨ha ▸ w.2.1, ?_⟩
       simpa only [Finset.coe_singleton, convexHull_singleton, singleton_subset_iff] using haR
     exact ⟨⟨a, haL⟩, Subtype.ext ha.symm⟩
-  have hN : ∀ w, src (.vertexBall w) ⊆ section34CompactCutNeighborhood src :=
+  have hN : ∀ w, src (.vertexBall w) ⊆ compactCutNeighborhood src :=
     fun w => subset_iUnion (fun w => src (.vertexBall w)) w
   have hmeet : ∀ v v',
-      section34CompactVertexBallImage src f₁ (wv v) ∩
-        section34CompactVertexBallImage src f₁ (wv v') =
+      compactVertexBallImage src f₁ (wv v) ∩
+        compactVertexBallImage src f₁ (wv v') =
           f₁ '' (src (.vertexBall (wv v)) ∩ src (.vertexBall (wv v'))) := by
     intro v v'
     exact (hf₁.bijOn.injOn.image_inter (hN _) (hN _)).symm
   have hadj : ∀ v v' : L.vertices, v ≠ v' →
       ((SimplicialComplex.edgeGraph L).Adj v v' ↔
-        (section34CompactVertexBallImage src f₁ (wv v) ∩
-          section34CompactVertexBallImage src f₁ (wv v')).Nonempty) := by
+        (compactVertexBallImage src f₁ (wv v) ∩
+          compactVertexBallImage src f₁ (wv v')).Nonempty) := by
     intro v v' hvv
     rw [hmeet, Set.image_nonempty]
     constructor
@@ -130,7 +130,7 @@ theorem exists_cycle_order_compact_face_vertex_balls
       let e : CompactEdgeIndex K K' :=
         ⟨{(v : E3), (v' : E3)}, hvL.1,
           Finset.card_pair (fun h => hvv (Subtype.ext h)),
-          hvL.2.trans (section34CompactSimplexRim_subset_graphSkeleton s.2.1 s.2.2.le)⟩
+          hvL.2.trans (compactSimplexRim_subset_graphSkeleton s.2.1 s.2.2.le)⟩
       obtain ⟨u, u', huu, heu, hDu⟩ := hends e
       have hepair : (e.1 : Set E3) = ((wv v).1 : Set E3) ∪ ((wv v').1 : Set E3) := by
         simp only [e, wv, Finset.coe_pair, Finset.coe_singleton, singleton_union]
@@ -142,8 +142,8 @@ theorem exists_cycle_order_compact_face_vertex_balls
         exact subset_union_right
       obtain ⟨x, hx⟩ := (hcell (.splitDisk e)).nonempty
       rw [hDu] at hx
-      rcases eq_or_eq_of_section34CompactVertexIndex_subset e hepair hu with rfl | rfl <;>
-        rcases eq_or_eq_of_section34CompactVertexIndex_subset e hepair hu' with rfl | rfl
+      rcases eq_or_eq_of_compactVertexIndex_subset e hepair hu with rfl | rfl <;>
+        rcases eq_or_eq_of_compactVertexIndex_subset e hepair hu' with rfl | rfl
       · exact (huu rfl).elim
       · exact ⟨x, hx⟩
       · exact ⟨x, hx.2, hx.1⟩
@@ -163,13 +163,13 @@ theorem exists_cycle_order_compact_face_vertex_balls
       refine ⟨hvv, ?_⟩
       rw [heq]
       refine ⟨e.2.1, fun y hy => ?_⟩
-      apply convexHull_inter_section34CompactGraphSkeleton_subset_rim s.2.1 s.2.2.ge
+      apply convexHull_inter_compactGraphSkeleton_subset_rim s.2.1 s.2.2.ge
       refine ⟨convexHull_min ?_ (convex_convexHull ℝ _) hy, e.2.2.2 hy⟩
       rw [← heq, Finset.coe_pair]
       exact insert_subset_iff.mpr
         ⟨(hwvinc v) (by simp [wv]),
           singleton_subset_iff.mpr ((hwvinc v') (by simp [wv]))⟩
-  let B : L.vertices → Set E3 := fun v => section34CompactVertexBallImage src f₁ (wv v)
+  let B : L.vertices → Set E3 := fun v => compactVertexBallImage src f₁ (wv v)
   have hB : ∀ v, IsPLBall 3 (B v) := fun v =>
     (hcut.isPLCellOn_vertexBallImage hf₁ (wv v)).isPLBall_three
   have htripleB : ∀ i j k : L.vertices, i ≠ j → i ≠ k → j ≠ k → B i ∩ B j ∩ B k = ∅ := by
@@ -179,8 +179,8 @@ theorem exists_cycle_order_compact_face_vertex_balls
     obtain ⟨e, hxe⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁ (hwvinj.ne hij) hxi hxj
     obtain ⟨a, b, -, hab, -⟩ := hcut.splitDiskImage_eq_inter hf₁ e
     have hcases : ∀ w : CompactVertexIndex K K',
-        x ∈ section34CompactVertexBallImage src f₁ w → w = a ∨ w = b :=
-      fun w hx => eq_or_eq_of_section34CompactVertexIndex_subset e hab
+        x ∈ compactVertexBallImage src f₁ w → w = a ∨ w = b :=
+      fun w hx => eq_or_eq_of_compactVertexIndex_subset e hab
         (hcut.subset_of_mem_splitDiskImage hf₁ hxe hx)
     rcases hcases (wv i) hxi with hi | hi <;> rcases hcases (wv j) hxj with hj | hj <;>
       rcases hcases (wv k) hxk with hk | hk
@@ -189,7 +189,7 @@ theorem exists_cycle_order_compact_face_vertex_balls
       | exact hik (hwvinj (hi.trans hk.symm))
       | exact hjk (hwvinj (hj.trans hk.symm))
   have hBcover : (⋃ v : L.vertices, B v) =
-      section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s := by
+      compactFaceTorus (compactVertexBallImage src f₁) s := by
     apply Subset.antisymm
     · refine iUnion_subset fun v x hx => ?_
       exact mem_iUnion₂.mpr ⟨⟨(s, wv v), hwvinc v⟩, rfl, hx⟩
@@ -286,14 +286,14 @@ theorem exists_cycle_order_compact_face_vertex_balls
     · rintro ⟨i, rfl⟩
       exact hwvinc (eL (σ i))
   have hadjv : ∀ i j, i ≠ j → ((SimpleGraph.cycleGraph (n + 3)).Adj i j ↔
-      (section34CompactVertexBallImage src f₁ (v i) ∩
-        section34CompactVertexBallImage src f₁ (v j)).Nonempty) := by
+      (compactVertexBallImage src f₁ (v i) ∩
+        compactVertexBallImage src f₁ (v j)).Nonempty) := by
     intro i j hij
     simpa only [v, B', Function.comp_apply] using (hσ i j hij).symm
   have heinc : ∀ e : CompactEdgeIndex K K',
-      ∀ i j, i ≠ j → section34CompactSplitDiskImage src f₁ e =
-        section34CompactVertexBallImage src f₁ (v i) ∩
-          section34CompactVertexBallImage src f₁ (v j) → Incident e.1 s.1 := by
+      ∀ i j, i ≠ j → compactSplitDiskImage src f₁ e =
+        compactVertexBallImage src f₁ (v i) ∩
+          compactVertexBallImage src f₁ (v j) → Incident e.1 s.1 := by
     intro e i j hij heq
     obtain ⟨x, hx⟩ := (hcut.isPLCellOn_splitDiskImage hf₁ e).nonempty
     have hxij := heq.subset hx
@@ -320,9 +320,9 @@ theorem exists_cycle_order_compact_face_vertex_balls
     rw [hmeet] at hnon
     obtain ⟨e, he⟩ := hcut.exists_splitDisk_eq_inter_vertexBall
       (fun h => hij.ne (hvinj h)) (Set.image_nonempty.mp hnon)
-    have heq : section34CompactSplitDiskImage src f₁ e =
-        section34CompactVertexBallImage src f₁ (v i) ∩
-          section34CompactVertexBallImage src f₁ (v j) := by
+    have heq : compactSplitDiskImage src f₁ e =
+        compactVertexBallImage src f₁ (v i) ∩
+          compactVertexBallImage src f₁ (v j) := by
       change f₁ '' src (.splitDisk e) = _
       rw [he]
       exact hf₁.bijOn.injOn.image_inter (hN _) (hN _)
@@ -348,8 +348,8 @@ theorem exists_cycle_order_compact_face_vertex_balls
     rintro x ⟨⟨hxi, hxj⟩, hxk⟩
     obtain ⟨e, hxe⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁ (hvinj.ne hij) hxi hxj
     obtain ⟨a, b, -, hab, -⟩ := hcut.splitDiskImage_eq_inter hf₁ e
-    have hcases : ∀ w, x ∈ section34CompactVertexBallImage src f₁ w → w = a ∨ w = b :=
-      fun w hx => eq_or_eq_of_section34CompactVertexIndex_subset e hab
+    have hcases : ∀ w, x ∈ compactVertexBallImage src f₁ w → w = a ∨ w = b :=
+      fun w hx => eq_or_eq_of_compactVertexIndex_subset e hab
         (hcut.subset_of_mem_splitDiskImage hf₁ hxe hx)
     rcases hcases _ hxi with hi | hi <;> rcases hcases _ hxj with hj | hj <;>
       rcases hcases _ hxk with hk | hk

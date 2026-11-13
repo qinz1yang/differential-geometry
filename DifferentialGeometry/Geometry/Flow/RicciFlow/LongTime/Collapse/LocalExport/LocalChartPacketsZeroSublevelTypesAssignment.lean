@@ -1,8 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
-
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsZeroSublevelTypesProducer
 @[expose] public section
 
 set_option autoImplicit false
@@ -32,7 +31,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem exists_c14z_staged_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
+theorem exists_localChartFamilyParameters_with_zero_sublevel_types (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : LocalChartFamilyTolerances)
     (Rq : LocalChartFamilyCollarScaleToleranceBounds) :
     ∃ P : LocalChartFamilyParameters, P.toLocalChartFamilyTolerances = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧

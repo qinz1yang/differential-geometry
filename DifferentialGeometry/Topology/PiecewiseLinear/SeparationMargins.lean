@@ -24,7 +24,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
   {Sn : EdgeIndex 𝒦 𝒦' → Set M₁}
 
-theorem exists_section34_separation_margins
+theorem exists_separation_margins
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hends : ∀ e, (e.1 : Set Ea) =
       ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))

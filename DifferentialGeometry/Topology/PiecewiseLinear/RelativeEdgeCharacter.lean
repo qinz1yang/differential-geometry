@@ -40,7 +40,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
   {Sd : SimplexIndex 𝒦 3 → Set E3}
 
-theorem exists_section34_relative_edge_character
+theorem exists_relative_edge_character
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
@@ -72,7 +72,7 @@ theorem exists_section34_relative_edge_character
       circleOrientationParity (ct (s e) '' DdBd e)
         (ct (s e) ∘ K e ∘ (ct (s e)).symm) = σ (ends e).1 + σ (ends e).2 := by
   obtain ⟨H, F, σ, hHs, hFs, -, -, hH, hF, hsign⟩ :=
-    exists_section34_relative_vertex_signs hU hh hframe htor hprep hsep hDvsub
+    exists_relative_vertex_signs hU hh hframe htor hprep hsep hDvsub
       hDv hDvQ hQlf hDnbhd hR hRim
   obtain ⟨-, -, -, hcell, -, -, -, -, hcover, -⟩ := id hframe
   obtain ⟨-, -, -, -, -, -, -, -, hends, -⟩ := id hprep
@@ -80,7 +80,7 @@ theorem exists_section34_relative_edge_character
       ∃ s : SimplexIndex 𝒦 3, ct s ∈ (plGroupoid 3).maximalAtlas M₂ ∧
         Q (ends e).1 ∪ Q (ends e).2 ⊆ (ct s).source := by
     obtain ⟨s, -, -, -, hc, hcs⟩ :=
-      exists_section34Edge_common_chart hframe htor (fun e => (hends e).2.1) e
+      exists_edge_common_chart hframe htor (fun e => (hends e).2.1) e
     exact ⟨s, hc, hcs⟩
   choose s hct hcs using hcharts
   have hsrcU (w : VertexIndex 𝒦 𝒦') : src (.vertexBall w) ⊆ U :=
@@ -99,14 +99,14 @@ theorem exists_section34_relative_edge_character
         circleOrientationParity (ct (s e) '' DdBd e)
           (ct (s e) ∘ K ∘ (ct (s e)).symm) = σ (ends e).1 + σ (ends e).2 := by
     have hsourceU := union_subset (hsrcU (ends e).1) (hsrcU (ends e).2)
-    have hDP := section34_splitDisk_subset_vertex_boundary hframe
+    have hDP := splitDisk_subset_vertex_boundary hframe
       (fun e => (hends e).2.2) (ends e).1 e (Or.inl rfl)
-    have hDQ := section34_splitDisk_subset_vertex_boundary hframe
+    have hDQ := splitDisk_subset_vertex_boundary hframe
       (fun e => (hends e).2.2) (ends e).2 e (Or.inr rfl)
     have hPh : h '' src (.vertexBall (ends e).1) ⊆ (ct (s e)).source :=
-      (section34_image_vertexBall_subset_Q hprep _).trans (subset_union_left.trans (hcs e))
+      (image_vertexBall_subset_Q hprep _).trans (subset_union_left.trans (hcs e))
     have hQh : h '' src (.vertexBall (ends e).2) ⊆ (ct (s e)).source :=
-      (section34_image_vertexBall_subset_Q hprep _).trans (subset_union_right.trans (hcs e))
+      (image_vertexBall_subset_Q hprep _).trans (subset_union_right.trans (hcs e))
     have hPc := (hDvQ (ends e).1).trans (subset_union_left.trans (hcs e))
     have hQc := (hDvQ (ends e).2).trans (subset_union_right.trans (hcs e))
     have hhc : h '' (src (.vertexBall (ends e).1) ∪ src (.vertexBall (ends e).2)) ⊆

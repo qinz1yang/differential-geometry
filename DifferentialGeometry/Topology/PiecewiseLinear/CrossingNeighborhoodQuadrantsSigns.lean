@@ -96,19 +96,19 @@ theorem IsCylindricalDiagram.crossing_neighborhood_sign_readings
     {f : (ℝ × ℝ) × ℝ → E} {C X Y : Set E}
     (hf : IsCylindricalDiagram f spliceSquare C)
     (hends : ∀ x ∈ spliceSquare, f (x, 0) = f (x, 1))
-    (hfirst : f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C ∩ frontier X)
-    (hsecond : f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C ∩ frontier Y)
-    (hpages : ∀ i : Fin 4, f '' section34MarkedRibbon i = C ∩
+    (hfirst : f '' (markedRibbon 0 ∪ markedRibbon 2) = C ∩ frontier X)
+    (hsecond : f '' (markedRibbon 1 ∪ markedRibbon 3) = C ∩ frontier Y)
+    (hpages : ∀ i : Fin 4, f '' markedRibbon i = C ∩
       ![frontier X ∩ Y, frontier Y ∩ X, frontier X \ interior Y, frontier Y \ interior X] i)
     (hX : IsClosed X) (hY : IsClosed Y) :
     ∀ p ∈ spliceCylinder,
       (f p ∈ interior X ↔ 0 < p.1.2) ∧ (f p ∈ X ↔ 0 ≤ p.1.2) ∧
       (f p ∈ interior Y ↔ 0 < p.1.1) ∧ (f p ∈ Y ↔ 0 ≤ p.1.1) := by
   have hreading (i j : Fin 4) (p : (ℝ × ℝ) × ℝ) (hp : p ∈ spliceCylinder) :
-      f p ∈ f '' (section34MarkedRibbon i ∪ section34MarkedRibbon j) ↔
+      f p ∈ f '' (markedRibbon i ∪ markedRibbon j) ↔
         p.1 ∈ segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ∪
           segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf j) := by
-    rw [section34MarkedRibbon, section34MarkedRibbon, ← union_prod]
+    rw [markedRibbon, markedRibbon, ← union_prod]
     exact hf.mem_image_base_iff_of_equal_ends hends hp (union_subset
       (segment_zero_fourSpokeModelLeaf_subset i) (segment_zero_fourSpokeModelLeaf_subset j))
   have hzeroX (p) (hp : p ∈ spliceCylinder) : f p ∈ frontier X ↔ p.1.2 = 0 := by
@@ -118,9 +118,9 @@ theorem IsCylindricalDiagram.crossing_neighborhood_sign_readings
     have h := (hreading 1 3 p hp).trans (vertical_spokes_iff hp.1)
     rwa [hsecond, mem_inter_iff, and_iff_right (hf.image_eq ▸ mem_image_of_mem f hp)] at h
   have hpoint (i : Fin 4) : (fourSpokeModelLeaf i, (1 / 2 : ℝ)) ∈
-      section34MarkedRibbon i := ⟨right_mem_segment ℝ _ _, by norm_num, by norm_num⟩
+      markedRibbon i := ⟨right_mem_segment ℝ _ _, by norm_num, by norm_num⟩
   have hpointC (i : Fin 4) : (fourSpokeModelLeaf i, (1 / 2 : ℝ)) ∈ spliceCylinder :=
-    section34_marked_ribbon_subset_cylinder i (hpoint i)
+    marked_ribbon_subset_cylinder i (hpoint i)
   have hpointP (i : Fin 4) := (hpages i).subset (mem_image_of_mem f (hpoint i))
   have hconvex : Convex ℝ spliceCylinder :=
     (convex_Icc _ _ |>.prod (convex_Icc _ _)).prod (convex_Icc _ _)

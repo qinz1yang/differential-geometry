@@ -36,7 +36,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     EdgeIndex 𝒦 𝒦' → Set M₁}
   {ε : VertexIndex 𝒦 𝒦' → ℝ}
 
-theorem exists_section34_reference_sphere_maps
+theorem exists_reference_sphere_maps
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends
       Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
@@ -59,14 +59,14 @@ theorem exists_section34_reference_sphere_maps
           b '' src (.splitDisk e) = Dd e := by
     let I := {e : EdgeIndex 𝒦 𝒦' //
       w = (ends e).1 ∨ w = (ends e).2}
-    have _ : Finite I := section34_incident_edges_finite (fun e => (hends e).2.1) w
+    have _ : Finite I := incident_edges_finite (fun e => (hends e).2.1) w
     obtain ⟨e₀, he₀⟩ :=
-      exists_section34Vertex_incident_edge hframe (fun e => (hends e).2.1) w
+      exists_vertex_incident_edge hframe (fun e => (hends e).2.1) w
     let i₀ : I := ⟨e₀, he₀⟩
     obtain ⟨hsD, hsDB, hsdis⟩ :=
-      section34_source_vertex_boundary_disks hframe (fun e => (hends e).2.2) w
+      source_vertex_boundary_disks hframe (fun e => (hends e).2.2) w
     obtain ⟨htD, htDB, htdis⟩ :=
-      section34_target_vertex_boundary_disks hDd hDdBd hDddisj w
+      target_vertex_boundary_disks hDd hDdBd hDddisj w
     obtain ⟨b, hb, hbBd, hbD⟩ :=
       exists_isPLHomeomorphInto_boundary_disk_family
         (hframe.2.2.2.1 (.vertexBall w)) (hDv w)

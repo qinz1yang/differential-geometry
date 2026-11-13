@@ -42,11 +42,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34PiercingPackage [T2Space M₁] [SecondCountableTopology M₁]
+theorem exists_piercingPackage [T2Space M₁] [SecondCountableTopology M₁]
     [SecondCountableTopology M₂] [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
     (h341 : PLBallEmbeddingApproximation) (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
-    (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (section34CutNeighborhood src)
+    (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (cutNeighborhood src)
       (graphSkeletonSpace 𝒦) U)
     (hQsub : ∀ w, Q w ⊆ h '' U)
     (hQlfU : LocallyFinite fun w => {y : h '' U | (y : M₂) ∈ Q w})
@@ -66,9 +66,9 @@ theorem exists_section34PiercingPackage [T2Space M₁] [SecondCountableTopology 
   let _ := hQsub
   obtain ⟨δs, hδs, hδsε, hsides⟩ := exists_auxiliary_scales_preserving_piercing_sides hh hprep
   obtain ⟨c, δc, hc, hδc, -, hcharts⟩ :=
-    exists_section34_vertex_chart_stability_scales hh hprep
+    exists_vertex_chart_stability_scales hh hprep
   obtain ⟨δr, hδr, -, hright⟩ :=
-    exists_section34_second_trace_interior_stability_scales hh hprep
+    exists_second_trace_interior_stability_scales hh hprep
   let δ (w : VertexIndex 𝒦 𝒦') := min (δs w) (min (δc w) (δr w))
   have hδ (w : VertexIndex 𝒦 𝒦') : 0 < δ w :=
     lt_min (hδs w) (lt_min (hδc w) (hδr w))
@@ -102,7 +102,7 @@ theorem exists_section34PiercingPackage [T2Space M₁] [SecondCountableTopology 
     (hGδ w x hx).trans_le ((min_le_right _ _).trans (min_le_left _ _)))
   have htraceRight := hright G hG (fun w x hx =>
     (hGδ w x hx).trans_le ((min_le_right _ _).trans (min_le_right _ _)))
-  have htraceCharts := section34_piercing_annular_crossings hprep hG htraceInside htraceRight
+  have htraceCharts := piercing_annular_crossings hprep hG htraceInside htraceRight
     (fun e => c (ends e).1) (fun e y hy _ => hboundaryCross e y hy)
   obtain ⟨-, -, -, -, hcp, -, -, -, -, -, -, -, -, -, haa, hbb, -⟩ := id hprep
   have hAaCc (e : EdgeIndex 𝒦 𝒦') : Aa e ⊆ Cc (ends e).1 := by
@@ -110,7 +110,7 @@ theorem exists_section34PiercingPackage [T2Space M₁] [SecondCountableTopology 
     exact inter_subset_left.trans ((hcp _).boundary_subset.trans (hsubs _).2.1)
   have hGp : ∀ w, IsPLHomeomorphInto 3 (G w) (Cp w) := fun w =>
     (hG w).mono_of_isPLCellOn (hcp w) (hsubs w).2.1
-  have hne := section34_piercing_trace_nonempty hprep hGp hGdist hAb₀Inside
+  have hne := piercing_trace_nonempty hprep hGp hGdist hAb₀Inside
   have hfamily (e : EdgeIndex 𝒦 𝒦') :
       ∃ (cnt : ℕ) (Pg : ℕ → Set M₂), 0 < cnt ∧ A G e ∩ B G e = ⋃ i < cnt, Pg i ∧
         (∀ i < cnt, IsPolyhedralSphere (n := 3) 1 (Pg i) ∧ Pg i ⊆ A G e ∩ B G e) ∧

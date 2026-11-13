@@ -2472,7 +2472,7 @@ theorem two_level_time_of_slots_records (P : OrientedThreeStage.{u}) (g : P.Metr
   canonicalLateTimeCore_of_gapEstimates P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hgapJ hgapJ8 hgapJF
     hgapJF8 hmargin (hrecords_slot P g εP6) hpinch hderivL hgradL hdistLA hscaleSep hcollar
 
-theorem a12EnhancedFull_of_slots_records (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_slots_and_records (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hnzero :
         ∃ ε₀ : ℝ, 0 < ε₀ ∧
           ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}

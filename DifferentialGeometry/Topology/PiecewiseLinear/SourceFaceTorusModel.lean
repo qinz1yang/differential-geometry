@@ -23,7 +23,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
 open Classical in
-theorem exists_section34SourceFaceTorus_cycle
+theorem exists_sourceFaceTorus_cycle
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) (s : SimplexIndex 𝒦 3) :
     ∃ (n : ℕ) (v : Fin (n + 3) → VertexIndex 𝒦 𝒦'),
       Function.Injective v ∧ (∀ w, Incident w.1 s.1 ↔ ∃ i, v i = w) ∧
@@ -35,7 +35,7 @@ theorem exists_section34SourceFaceTorus_cycle
         Disjoint (C i) (C j)) ∧
       (∀ i j k, i ≠ j → i ≠ k → j ≠ k → C i ∩ C j ∩ C k = ∅) ∧
       (⋃ i, C i) = 𝒦.complex.space ∩
-        𝒦.map ⁻¹' section34FaceTorus (fun w => src (.vertexBall w)) s := by
+        𝒦.map ⁻¹' faceTorus (fun w => src (.vertexBall w)) s := by
   classical
   obtain ⟨-, hsubdiv, hmap, hcell, -, -, -, -, hcover, -, -, -, -, -, -, -, -, -, -, -, -,
     hvertexEdge, hends, -, -⟩ := id hcut
@@ -44,7 +44,7 @@ theorem exists_section34SourceFaceTorus_cycle
   have hends' : ∀ e, (e.1 : Set Ea) =
       (((ends e).1).1 : Set Ea) ∪ (((ends e).2).1 : Set Ea) := he
   obtain ⟨n, v, hv, hvinc, hadj⟩ :=
-    exists_section34Face_vertex_cycle hsubdiv hmap ends hends' s
+    exists_face_vertex_cycle hsubdiv hmap ends hends' s
   let C : Fin (n + 3) → Set Ea := fun i =>
     𝒦.complex.space ∩ 𝒦.map ⁻¹' src (.vertexBall (v i))
   have hsrcU (l : CutLabelOf 𝒦 𝒦') : src l ⊆ U := by
@@ -78,18 +78,18 @@ theorem exists_section34SourceFaceTorus_cycle
     intro x hxi hxj
     have hmeet : (src (.vertexBall (v i)) ∩ src (.vertexBall (v j))).Nonempty :=
       ⟨𝒦.map x, hxi.2, hxj.2⟩
-    obtain ⟨e, -, heij⟩ := exists_section34Edge_of_vertex_inter_nonempty hcut ends hends'
+    obtain ⟨e, -, heij⟩ := exists_edge_of_vertex_inter_nonempty hcut ends hends'
       (fun heq => hij (hv heq)) hmeet
     exact hnot ((hadj i j hij).mpr ⟨e, heij⟩)
   · intro i j k hij hik hjk
     apply eq_empty_iff_forall_notMem.mpr
     rintro x ⟨⟨hxi, hxj⟩, hxk⟩
-    obtain ⟨e, heij, -⟩ := exists_section34Edge_of_vertex_inter_nonempty hcut ends hends'
+    obtain ⟨e, heij, -⟩ := exists_edge_of_vertex_inter_nonempty hcut ends hends'
       (fun heq => hij (hv heq)) ⟨𝒦.map x, hxi.2, hxj.2⟩
     have hxD : 𝒦.map x ∈ src (.splitDisk e) := heij.symm ▸ ⟨hxi.2, hxj.2⟩
     have hsub (l : Fin (n + 3)) (hxl : 𝒦.map x ∈ src (.vertexBall (v l))) :
         v l = a e ∨ v l = b e :=
-      eq_or_eq_of_section34VertexIndex_subset e (he e) (hvertexEdge (v l) e ⟨_, hxl, hxD⟩)
+      eq_or_eq_of_vertexIndex_subset e (he e) (hvertexEdge (v l) e ⟨_, hxl, hxD⟩)
     rcases hsub i hxi.2 with hi | hi <;> rcases hsub j hxj.2 with hj | hj <;>
       rcases hsub k hxk.2 with hk | hk
     all_goals first
@@ -110,11 +110,11 @@ theorem exists_section34SourceFaceTorus_cycle
       obtain ⟨i, hi⟩ := (hvinc _).mp hia
       exact mem_iUnion.mpr ⟨i, hxK, hi.symm ▸ hxa⟩
 
-theorem isPolyhedron_section34SourceFaceTorus_model
+theorem isPolyhedron_sourceFaceTorus_model
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) (s : SimplexIndex 𝒦 3) :
     IsPolyhedron (𝒦.complex.space ∩
-      𝒦.map ⁻¹' section34FaceTorus (fun w => src (.vertexBall w)) s) := by
-  obtain ⟨n, v, -, -, hC, -, -, -, hcover⟩ := exists_section34SourceFaceTorus_cycle hcut s
+      𝒦.map ⁻¹' faceTorus (fun w => src (.vertexBall w)) s) := by
+  obtain ⟨n, v, -, -, hC, -, -, -, hcover⟩ := exists_sourceFaceTorus_cycle hcut s
   rw [← hcover]
   exact IsPolyhedron.iUnion fun i => (hC i).isPolyhedron
 

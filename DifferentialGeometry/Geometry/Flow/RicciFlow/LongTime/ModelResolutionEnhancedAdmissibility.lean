@@ -23,7 +23,7 @@ open scoped NNReal Topology ContDiff Manifold ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem a12EnhancedFull_of_gaps_v8Collar_gen (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_gaps_and_collar_general (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ) (Ct : ClosedBirthConstants → ℝ≥0)
     (Rmod : ℝ) (mmod : ℕ)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
@@ -198,13 +198,13 @@ theorem a12EnhancedFull_of_gaps_v8Collar_gen (P : OrientedThreeStage.{u}) (g : P
     fun n => ((T.extension n).accuracy_le_cap).trans (hQ n).2.2
   have hS17 := compatibleCapsSupply_of_eventDelta.{u} records
     (eventDelta_of_accuracy.{u} T.toChain (1 / 8646) hacc17 F q hdelta)
-  exact a12EnhancedFull_of_chain_cone.{u} hP3 hprof ⟨T.toChain, F, q,
+  exact enhanced_surgery_full_existence_of_chain_and_cone.{u} hP3 hprof ⟨T.toChain, F, q,
     fun t => κ t * (Γf.epsilon / Γ.epsilon) ^ 3, records, Γ.epsilon,
     firstClosedTermCeiling.{u} X1 Γ, secondClosedTermCeiling.{u} X2 Γ, hTower, Γ.epsilon_cone,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ', hκ'anti, hδanti, hρanti, hcanP6, hnc', hδlim,
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull.{u} F q⟩
 
-theorem a12EnhancedFull_of_collar_contracts (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_collar_contracts (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Rmod : ℝ) (mmod : ℕ)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
@@ -239,7 +239,7 @@ theorem a12EnhancedFull_of_collar_contracts (P : OrientedThreeStage.{u}) (g : P.
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A)
     (hp : hasTwoLevelCanonicalLateTimeCoreWithCollar.{u} P g) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_gaps_v8Collar_gen.{u} P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u}
+  enhanced_surgery_full_existence_of_gaps_and_collar_general.{u} P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u}
     p6Ctime.{u} Rmod mmod hspine hp
 
 end DifferentialGeometry.RicciFlow.LongTime
@@ -1513,7 +1513,7 @@ theorem exists_model_resolution_and_enhanced_admissibility (P : OrientedThreeSta
   refine ⟨Rmod, mmod, εX, hεX, fun hX hCE => ?_⟩
   exact fun hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hCg4 hgapJ hgapJ8
       hgapJF hgapJF8 hinit hrecT hstaySlot hdistLA hS14 =>
-    DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_collar_contracts.{u} P g Rmod mmod
+    DifferentialGeometry.RicciFlow.LongTime.enhanced_surgery_full_existence_of_collar_contracts.{u} P g Rmod mmod
       (hslot hX hCE)
       (twoLevelTimeCollar_of_canonicalEstimates.{u} P g hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel
         T₀sel Qtsel hmono Cgsel hCg4 hgapJ hgapJ8 hgapJF hgapJF8 hinit hrecT hstaySlot hdistLA hS14)

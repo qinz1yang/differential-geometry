@@ -28,25 +28,25 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
   {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
-theorem exists_section34_model_trace_crosscut_in_return_disk
+theorem exists_model_trace_crosscut_in_return_disk
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hnc : ∀ t, ¬ Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
-      (section34SplitDiskImage src f₁) fbl fblBd t)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
+    (hnc : ∀ t, ¬ Compression 𝒦 𝒦' (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) fbl fblBd t)
     (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     (e : EdgeIndex 𝒦 𝒦') {P B R D : Set E3} {u : E3 → M₂}
     {β : ℝ → E3} {q : (Fin 3 → ℝ) → E3}
     (hu : IsPLHomeomorphInto 3 u P) (hβ : IsPLHomeomorphOn β (Icc 0 1) B)
-    (hBF : B ⊆ u ⁻¹' fblBd s) (hR : R ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e)
+    (hBF : B ⊆ u ⁻¹' fblBd s) (hR : R ⊆ u ⁻¹' splitDiskImage srcBd f₁ e)
     (hBR : B ∩ R = {β 0, β 1})
     (hq : IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D)
     (hqB : q '' stdSimplexBoundary 2 = B ∪ R) (hDP : D ⊆ P)
-    (hDloc : D ⊆ u ⁻¹' (section34VertexBallImage srcBd f₁ w ∩
-      frontier (⋃ v, section34VertexBallImage src f₁ v)))
+    (hDloc : D ⊆ u ⁻¹' (vertexBallImage srcBd f₁ w ∩
+      frontier (⋃ v, vertexBallImage src f₁ v)))
     (hother : ∀ d : EdgeIndex 𝒦 𝒦', d ≠ e →
-      Disjoint D (u ⁻¹' section34SplitDiskImage src f₁ d))
+      Disjoint D (u ⁻¹' splitDiskImage src f₁ d))
     (hdirty : ((D \ (B ∪ R)) ∩ ⋃ t : SimplexIndex 𝒦 3,
       u ⁻¹' fblBd t).Nonempty) :
     ∃ (t : SimplexIndex 𝒦 3) (A : Set E3) (α : ℝ → E3),
@@ -63,19 +63,19 @@ theorem exists_section34_model_trace_crosscut_in_return_disk
   have hRD : R ⊆ D := subset_union_right.trans hboundaryD
   have hBP : B ⊆ P := hBD.trans hDP
   have hRP : R ⊆ P := hRD.trans hDP
-  have hBN : B ⊆ u ⁻¹' frontier (⋃ v, section34VertexBallImage src f₁ v) :=
+  have hBN : B ⊆ u ⁻¹' frontier (⋃ v, vertexBallImage src f₁ v) :=
     fun x hx => (hDloc (hBD hx)).2
   obtain ⟨x, hxD, hxF⟩ := hdirty
   obtain ⟨t, hxt⟩ := mem_iUnion.mp hxF
   obtain ⟨Q, v, hQ, hv, himageQ, hfrontQ⟩ :=
-    exists_section34FaceTorus_intrinsic_model hcut hgraph t
+    exists_faceTorus_intrinsic_model hcut hgraph t
   obtain ⟨ι, hι, F, hF, -, hmodeltrace, hactual, hdis, htrace, -⟩ :=
-    exists_finite_section34Trace_model_circles hcut hf₁ hinv t hQ hv himageQ hfrontQ
+    exists_finite_trace_model_circles hcut hf₁ hinv t hQ hv himageQ hfrontQ
   let _ := hι
   have hFQ : ∀ i, F i ⊆ Q := fun i y hy => hQ.isPolyhedron.isClosed.frontier_subset
     ((hmodeltrace.symm.subset (mem_iUnion.mpr ⟨i, hy⟩)).1)
   have hFT : ∀ i, v '' F i ⊆ fblBd t ∩
-      frontier (⋃ z, section34VertexBallImage src f₁ z) :=
+      frontier (⋃ z, vertexBallImage src f₁ z) :=
     fun i y hy => htrace.symm.subset (mem_iUnion.mpr ⟨i, hy⟩)
   obtain ⟨j, hxj⟩ := mem_iUnion.mp (htrace.subset ⟨hxt, (hDloc hxD.1).2⟩)
   have hjno : ¬ v '' F j ⊆ u '' D := by
@@ -120,7 +120,7 @@ theorem exists_section34_model_trace_crosscut_in_return_disk
     ((hcut.isPLCellOn_splitDiskImage hf₁ e).boundary_subset (hR hβ0R))
     (hV.boundary_subset (hDloc (hBD hβ0)).1)
   have hboundary : u '' D ∩ closure
-      (frontier (⋃ z, section34VertexBallImage src f₁ z) \ u '' D) = u '' (B ∪ R) :=
+      (frontier (⋃ z, vertexBallImage src f₁ z) \ u '' D) = u '' (B ∪ R) :=
     hcut.inter_closure_frontier_sdiff_return_disk hf₁ w e hwe hcell
       (image_subset_iff.mpr hDloc) (fun d hd => disjoint_left.mpr (by
         rintro y ⟨z, hz, rfl⟩ hy
@@ -149,14 +149,14 @@ theorem exists_section34_model_trace_crosscut_in_return_disk
     have hAB : A ∩ B ⊆ {γ 0, γ 1} :=
       fun y hy => hγends.symm.subset (hAL.subset ⟨hy.1, Or.inl hy.2⟩)
     have hAJ : A ⊆ u ⁻¹' (fblBd t ∩
-        frontier (⋃ z, section34VertexBallImage src f₁ z)) :=
+        frontier (⋃ z, vertexBallImage src f₁ z)) :=
       fun y hy => hFT j (hAF ⟨y, hy, rfl⟩)
     have hBJ : B ⊆ u ⁻¹' (fblBd t ∩
-        frontier (⋃ z, section34VertexBallImage src f₁ z)) :=
+        frontier (⋃ z, vertexBallImage src f₁ z)) :=
       fun y hy => hFT j (hBFj ⟨y, hy, rfl⟩)
-    have hAV : A ⊆ u ⁻¹' section34VertexBallImage src f₁ w :=
+    have hAV : A ⊆ u ⁻¹' vertexBallImage src f₁ w :=
       fun y hy => hV.boundary_subset (hDloc (hAD hy)).1
-    have hBV : B ⊆ u ⁻¹' section34VertexBallImage src f₁ w :=
+    have hBV : B ⊆ u ⁻¹' vertexBallImage src f₁ w :=
       fun y hy => hV.boundary_subset (hDloc (hBD hy)).1
     rcases hp with hp0 | hp1
     · exact hcut.ne_initial_points_of_model_arcs_in_vertex_ball hf₁ w e hu hγ hβ

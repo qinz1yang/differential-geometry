@@ -41,21 +41,21 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 omit [FiniteDimensional ℝ Ea] in
 theorem NormalPlus.residual_inter_splitDiskImage_subset
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
-      (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
-      (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
+      (vertexBallImage src f₁) (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁) fbl fblBd)
     {t : SimplexIndex 𝒦 4} {R : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
     (hint : Disjoint (interior R) (⋃ (w : VertexIndex 𝒦 𝒦')
-      (_ : Incident w.1 t.1), section34VertexBallImage src f₁ w))
+      (_ : Incident w.1 t.1), vertexBallImage src f₁ w))
     (h7 : ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
-      R ∩ section34VertexBallImage src f₁ w = ∅)
+      R ∩ vertexBallImage src f₁ w = ∅)
     (e : EdgeIndex 𝒦 𝒦') :
-    R ∩ section34SplitDiskImage src f₁ e ⊆ section34SplitDiskImage srcBd f₁ e := by
+    R ∩ splitDiskImage src f₁ e ⊆ splitDiskImage srcBd f₁ e := by
   have hcut := hdata.1
   have hf₁ := hdata.2.2.1.2.2.1
   by_cases he : Incident e.1 t.1
   · obtain ⟨c, hc, -, hVc, -⟩ := hdata.exists_chart_tetrahedron t
     have hends : ∀ w : VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
-        section34VertexBallImage src f₁ w ⊆ c.source :=
+        vertexBallImage src f₁ w ⊆ c.source :=
       fun w hw => hVc w (fun x hx => he (hw hx))
     intro y hy
     by_contra hyb

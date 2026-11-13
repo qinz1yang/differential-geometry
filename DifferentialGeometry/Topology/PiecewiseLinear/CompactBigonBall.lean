@@ -19,36 +19,36 @@ variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
   {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
   {H : Finset E3 → Set E3}
 
-theorem exists_section34CompactBigonBall
+theorem exists_compactBigonBall
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd) (s : CompactSimplexIndex K 3)
-    (hop : CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fblBd s) :
+    (hop : CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd s) :
     ∃ (w v : CompactVertexIndex K K') (e : CompactEdgeIndex K K')
       (B B' Bb Dj Jd : Set E3),
-      IsPLCellOn 1 B Bb ∧ B ⊆ fblBd s ∧ B ⊆ section34CompactVertexBallImage srcBd f₁ w ∧
-      Bb ⊆ section34CompactSplitDiskImage srcBd f₁ e ∧
-      B ∩ (⋃ e', section34CompactSplitDiskImage src f₁ e') = Bb ∧
-      IsPLCellOn 1 B' Bb ∧ B' ⊆ section34CompactSplitDiskImage srcBd f₁ e ∧ B ∩ B' = Bb ∧
-      IsPLCellOn 2 Dj Jd ∧ Dj ⊆ section34CompactVertexBallImage srcBd f₁ w ∩
-        frontier (⋃ z, section34CompactVertexBallImage src f₁ z) ∧ Jd = B ∪ B' ∧
+      IsPLCellOn 1 B Bb ∧ B ⊆ fblBd s ∧ B ⊆ compactVertexBallImage srcBd f₁ w ∧
+      Bb ⊆ compactSplitDiskImage srcBd f₁ e ∧
+      B ∩ (⋃ e', compactSplitDiskImage src f₁ e') = Bb ∧
+      IsPLCellOn 1 B' Bb ∧ B' ⊆ compactSplitDiskImage srcBd f₁ e ∧ B ∩ B' = Bb ∧
+      IsPLCellOn 2 Dj Jd ∧ Dj ⊆ compactVertexBallImage srcBd f₁ w ∩
+        frontier (⋃ z, compactVertexBallImage src f₁ z) ∧ Jd = B ∪ B' ∧
       (∀ s', Disjoint (Dj \ Jd) (fblBd s')) ∧ w ≠ v ∧
       (e.1 : Set E3) = (w.1 : Set E3) ∪ (v.1 : Set E3) ∧
       Incident w.1 s.1 ∧ Incident v.1 s.1 ∧ Incident e.1 s.1 ∧
-      section34CompactSplitDiskImage src f₁ e =
-        section34CompactVertexBallImage src f₁ w ∩ section34CompactVertexBallImage src f₁ v ∧
-      IsPLBall 3 (section34CompactVertexBallImage src f₁ w ∪
-        section34CompactVertexBallImage src f₁ v) ∧ IsPLBall 2 Dj ∧
-      Dj ⊆ frontier (section34CompactVertexBallImage src f₁ w ∪
-        section34CompactVertexBallImage src f₁ v) ∧
-      section34CompactSplitDiskImage srcBd f₁ e ⊆
-        frontier (section34CompactVertexBallImage src f₁ w ∪
-          section34CompactVertexBallImage src f₁ v) := by
+      compactSplitDiskImage src f₁ e =
+        compactVertexBallImage src f₁ w ∩ compactVertexBallImage src f₁ v ∧
+      IsPLBall 3 (compactVertexBallImage src f₁ w ∪
+        compactVertexBallImage src f₁ v) ∧ IsPLBall 2 Dj ∧
+      Dj ⊆ frontier (compactVertexBallImage src f₁ w ∪
+        compactVertexBallImage src f₁ v) ∧
+      compactSplitDiskImage srcBd f₁ e ⊆
+        frontier (compactVertexBallImage src f₁ w ∪
+          compactVertexBallImage src f₁ v) := by
   obtain ⟨-, hf₁, -, -, -, -, -, -, -, -, -⟩ := hgraph
   obtain ⟨hfcell, -, hfavoid, -, -, -, -, -, -, -, -⟩ := hinv
   obtain ⟨w, e, B, B', Bb, Dj, Jd, hB, hBf, hBw, hBbe, hBsplit, hB', hB'e,
@@ -66,14 +66,14 @@ theorem exists_section34CompactBigonBall
   obtain ⟨a, d, had, head, hEad⟩ := hcut.splitDiskImage_eq_inter hf₁ e
   have hp : ∃ v : CompactVertexIndex K K', w ≠ v ∧
       (e.1 : Set E3) = (w.1 : Set E3) ∪ (v.1 : Set E3) ∧
-      section34CompactSplitDiskImage src f₁ e =
-        section34CompactVertexBallImage src f₁ w ∩ section34CompactVertexBallImage src f₁ v := by
-    rcases eq_or_eq_of_section34CompactVertexIndex_subset e head hwe with rfl | rfl
+      compactSplitDiskImage src f₁ e =
+        compactVertexBallImage src f₁ w ∩ compactVertexBallImage src f₁ v := by
+    rcases eq_or_eq_of_compactVertexIndex_subset e head hwe with rfl | rfl
     · exact ⟨d, had, head, hEad⟩
     · exact ⟨a, had.symm, head.trans (union_comm _ _), hEad.trans (inter_comm _ _)⟩
   obtain ⟨v, hwv, hewv, hinter⟩ := hp
   have hinc : ∀ z : CompactVertexIndex K K',
-      x ∈ section34CompactVertexBallImage src f₁ z → Incident z.1 s.1 := by
+      x ∈ compactVertexBallImage src f₁ z → Incident z.1 s.1 := by
     intro z hxz
     by_contra hz
     exact notMem_empty x ((hfavoid s z hz) ▸ ⟨hxF, hxz⟩)
@@ -84,9 +84,9 @@ theorem exists_section34CompactBigonBall
     rw [hewv]
     exact union_subset hwi hvi
   have hEbd : ∀ z : CompactVertexIndex K K',
-      section34CompactSplitDiskImage src f₁ e ⊆ section34CompactVertexBallImage src f₁ z →
-      section34CompactSplitDiskImage src f₁ e ⊆
-        frontier (section34CompactVertexBallImage src f₁ z) := by
+      compactSplitDiskImage src f₁ e ⊆ compactVertexBallImage src f₁ z →
+      compactSplitDiskImage src f₁ e ⊆
+        frontier (compactVertexBallImage src f₁ z) := by
     intro z hz
     have hsrc : src (.splitDisk e) ⊆ src (.vertexBall z) := by
       intro y hy
@@ -103,13 +103,13 @@ theorem exists_section34CompactBigonBall
   have hV := (hcut.isPLCellOn_vertexBallImage hf₁ v).isPLBall_three
   obtain ⟨q, hq, -⟩ :=
     (hcut.isPLCellOn_splitDiskImage hf₁ e).exists_isPLHomeomorphOn_stdSimplex
-  have hY : IsPLBall 3 (section34CompactVertexBallImage src f₁ w ∪
-      section34CompactVertexBallImage src f₁ v) :=
+  have hY : IsPLBall 3 (compactVertexBallImage src f₁ w ∪
+      compactVertexBallImage src f₁ v) :=
     isPLBall_union_of_inter_isPLBall_two hW hV (hinter ▸ ⟨q, hq⟩)
       (hinter ▸ hEw) (hinter ▸ hEv)
   obtain ⟨r, hr, -⟩ := hD.exists_isPLHomeomorphOn_stdSimplex
-  have hDF : Dj ⊆ frontier (section34CompactVertexBallImage src f₁ w ∪
-      section34CompactVertexBallImage src f₁ v) := by
+  have hDF : Dj ⊆ frontier (compactVertexBallImage src f₁ w ∪
+      compactVertexBallImage src f₁ v) := by
     intro y hy
     refine ⟨subset_closure (Or.inl
       ((hcut.isPLCellOn_vertexBallImage hf₁ w).boundary_subset (hDS hy).1)), ?_⟩

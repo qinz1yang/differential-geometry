@@ -21,8 +21,8 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
 theorem CutStep.dim_succ {m l : CutLabelOf 𝒦 𝒦'}
-    (h : CutStep m l) : section34Dim l = section34Dim m + 1 := by
-  cases m <;> cases l <;> simp_all [CutStep, section34Dim]
+    (h : CutStep m l) : dim l = dim m + 1 := by
+  cases m <;> cases l <;> simp_all [CutStep, dim]
 
 theorem CutFrame.src_subset_of_cutStep
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)

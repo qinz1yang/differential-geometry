@@ -1,8 +1,7 @@
 module
 
 public import Mathlib.Analysis.Complex.RemovableSingularity
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetPartnerR5
-
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetPartner
 @[expose] public section
 
 set_option autoImplicit false

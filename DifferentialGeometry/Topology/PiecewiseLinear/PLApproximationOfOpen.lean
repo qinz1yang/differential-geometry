@@ -15,11 +15,11 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-theorem moise352_three_of_open : PLApproximationOfOpenSetEmbedding.{u} 3 → PLApproximationOfPolyhedralManifold.{u} 3 :=
-  moise352_of_inwardPush_of_open moise352InwardPush_three
+theorem pl_approximation_three_of_open_set_embedding : PLApproximationOfOpenSetEmbedding.{u} 3 → PLApproximationOfPolyhedralManifold.{u} 3 :=
+  pl_approximation_of_inward_push_and_open_embedding pl_inward_push_three
 
 theorem plApproximationManifold_three_of_open :
     PLApproximationOfOpenSetEmbedding.{u} 3 → PLApproximationManifold.{u} 3 :=
-  fun hopen => plApproximationManifold_three_of_moise352 (moise352_three_of_open hopen)
+  fun hopen => pl_approximation_manifold_three_of_polyhedral_manifold (pl_approximation_three_of_open_set_embedding hopen)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

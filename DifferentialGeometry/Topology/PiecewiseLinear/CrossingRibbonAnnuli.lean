@@ -59,11 +59,11 @@ theorem IsCylindricalDiagram.exists_crossing_ribbon_annulus_charts
     (hends : ∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) :
     ∃ ρ : Fin 4 → (Fin 3 → ℝ) × ℝ → E,
       (∀ i, IsPLHomeomorphOn (ρ i) (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1)
-        (f '' section34MarkedRibbon i)) ∧
+        (f '' markedRibbon i)) ∧
       (∀ i r, r ∈ Icc (0 : ℝ) 1 → ∀ t ∈ Icc (0 : ℝ) 1,
         ρ i (stdTriangleLoop t, r) = f (r • fourSpokeModelLeaf i, t)) ∧
       (∀ i j z, z ∈ stdSimplexBoundary 2 → ρ i (z, 0) = ρ j (z, 0)) ∧
-      (∀ i, ρ i '' (stdSimplexBoundary 2 ×ˢ {0}) = f '' section34MarkedAxis) ∧
+      (∀ i, ρ i '' (stdSimplexBoundary 2 ×ˢ {0}) = f '' markedAxis) ∧
       (∀ i, ρ i '' (stdSimplexBoundary 2 ×ˢ {1}) =
         f '' ({fourSpokeModelLeaf i} ×ˢ Icc (0 : ℝ) 1)) ∧
       ∀ i r s, 0 ≤ r → s ≤ 1 →
@@ -78,7 +78,7 @@ theorem IsCylindricalDiagram.exists_crossing_ribbon_annulus_charts
     rw [hconj i 0 (by norm_num) t ht, hconj j 0 (by norm_num) t ht]
     simp
   · intro i
-    simpa [section34MarkedAxis] using hlevels i {0} (by norm_num)
+    simpa [markedAxis] using hlevels i {0} (by norm_num)
   · intro i
     simpa using hlevels i {1} (by norm_num)
   · intro i r s hr hs

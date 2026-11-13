@@ -33,10 +33,10 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 open Classical in
 theorem NormalPlus.exists_isPLBall_of_tetra_in_chart
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
-      (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
-      (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hdisk : FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
-      (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁)
+      (vertexBallImage src f₁) (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁) fbl fblBd)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (vertexBallImage src f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (htabcd : t = {a, b, c, d})
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
@@ -58,11 +58,11 @@ theorem NormalPlus.exists_isPLBall_of_tetra_in_chart
     {chart : OpenPartialHomeomorph M₂ E3}
     (hchart : chart ∈ (plGroupoid 3).maximalAtlas M₂)
     (hVchart : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 t →
-      section34VertexBallImage src f₁ w ⊆ chart.source)
+      vertexBallImage src f₁ w ⊆ chart.source)
     (hDchart : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t →
       tgtD s ⊆ chart.source) :
-    let C₁ := chart '' section34ClawBall (section34VertexBallImage src f₁) a b c d
-    let C₂ := chart '' section34ClawBall (section34VertexBallImage src f₁) d c a b
+    let C₁ := chart '' clawBall (vertexBallImage src f₁) a b c d
+    let C₂ := chart '' clawBall (vertexBallImage src f₁) d c a b
     let D : Fin 4 → Set E3 := fun k => chart '' tgtD (![sacd, sabc, sbcd, sabd] k)
     ∃ R A Ω : Set E3, IsPLBall 3 R ∧ frontier R = A ∪ (⋃ k, D k) ∪ Ω ∧
       A ⊆ frontier C₁ ∧ Ω ⊆ frontier C₂ ∧
@@ -79,15 +79,15 @@ theorem NormalPlus.exists_isPLBall_of_tetra_in_chart
   obtain ⟨pin, pout, γ₁, γ₂, hp, hq, hDi, hDj, hDo, hDbM, hintM, hg₁, hg₂⟩ :=
     hdisk.exists_faceRuns_of_tetra hdata ht htabcd hab hac had hbc hbd hcd hea₁ hea₂ heb₁
       heb₂ hec₁ hec₂ hed₁ hed₂ hinj h12M hsacd hsabc hsbcd hsabd hchart hVchart hDchart
-  set V := section34VertexBallImage src f₁
-  set B₁ := section34ClawBall V a b c d
-  set B₂ := section34ClawBall V d c a b
+  set V := vertexBallImage src f₁
+  set B₁ := clawBall V a b c d
+  set B₂ := clawBall V d c a b
   let C₁ := chart '' B₁
   let C₂ := chart '' B₂
   let eH : Fin 4 → EdgeIndex 𝒦 𝒦' := ![ec, eb, ed, ea]
   let F : Fin 4 → SimplexIndex 𝒦 3 := ![sacd, sabc, sbcd, sabd]
-  let E : Fin 4 → Set M₂ := fun k => section34SplitDiskImage src f₁ (eH k)
-  let Eb : Fin 4 → Set M₂ := fun k => section34SplitDiskImage srcBd f₁ (eH k)
+  let E : Fin 4 → Set M₂ := fun k => splitDiskImage src f₁ (eH k)
+  let Eb : Fin 4 → Set M₂ := fun k => splitDiskImage srcBd f₁ (eH k)
   let DH : Fin 4 → Set E3 := fun k => chart '' E k
   let D : Fin 4 → Set E3 := fun k => chart '' tgtD (F k)
   have ha : a ∈ t := by rw [htabcd]; simp
@@ -98,7 +98,7 @@ theorem NormalPlus.exists_isPLBall_of_tetra_in_chart
     fun hx hy => (convex_convexHull ℝ _).segment_subset (subset_convexHull ℝ _ hx)
       (subset_convexHull ℝ _ hy)
   have hBc : ∀ x y x' y' : Ea, x ∈ t → y ∈ t → x' ∈ t → y' ∈ t →
-      section34ClawBall V x y x' y' ⊆ chart.source := by
+      clawBall V x y x' y' ⊆ chart.source := by
     intro x y x' y' hx hy hx' hy' z hz
     obtain ⟨w, ⟨p, hwp, hpc⟩, hzw⟩ := mem_iUnion₂.mp hz
     refine hVchart w ?_ hzw
@@ -109,9 +109,9 @@ theorem NormalPlus.exists_isPLBall_of_tetra_in_chart
     · exact hsegt hy hy' h
   have hB₁src : B₁ ⊆ chart.source := hBc a b c d ha hb hc hd
   have hB₂src : B₂ ⊆ chart.source := hBc d c a b hd hc ha hb
-  have hB₁M := hcut.isPLCellOn_section34ClawBall hf₁ ht ha hb hc hd hab hac hbd had hbc hcd
+  have hB₁M := hcut.isPLCellOn_clawBall hf₁ ht ha hb hc hd hab hac hbd had hbc hcd
     hchart hVchart
-  have hB₂M := hcut.isPLCellOn_section34ClawBall hf₁ ht hd hc ha hb hcd.symm had.symm hbc.symm
+  have hB₂M := hcut.isPLCellOn_clawBall hf₁ ht hd hc ha hb hcd.symm had.symm hbc.symm
     hbd.symm hac.symm hab hchart hVchart
   have hB₁closed : IsClosed B₁ := hB₁M.isCompact.isClosed
   obtain ⟨hB₁, hfr₁⟩ := hB₁M.isPLBall_image_chart hchart hB₁src
@@ -230,7 +230,7 @@ theorem NormalPlus.exists_isPLBall_of_tetra_in_chart
     rw [← hinter (hDsrc k) hB₁src, ← hinter (hDsrc k) hB₂src,
       ← hinter (inter_subset_left.trans (hDsrc k)) (inter_subset_left.trans (hDsrc k)),
       hintM k, image_pair]
-  have hBV : ∀ x y x' y' : Ea, section34ClawBall V x y x' y' ⊆ ⋃ w, V w :=
+  have hBV : ∀ x y x' y' : Ea, clawBall V x y x' y' ⊆ ⋃ w, V w :=
     fun _ _ _ _ => iUnion₂_subset fun w _ => subset_iUnion V w
   have hDfrM : ∀ (s : SimplexIndex 𝒦 3) {B : Set M₂}, B ⊆ ⋃ w, V w →
       tgtD s ∩ B ⊆ frontier B := by

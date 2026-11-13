@@ -23,12 +23,12 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
   {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
-theorem section34_trace_of_intrinsic_operation_dichotomies
+theorem trace_of_intrinsic_operation_dichotomies
     (hcircles : ∀ s : SimplexIndex 𝒦 3, ∃ (r : ℕ) (J : Fin r → Set M₂),
       0 < r ∧ (∀ i, IsPolyhedralSphere (n := 3) 1 (J i)) ∧
       Pairwise (fun i j => Disjoint (J i) (J j)) ∧
       fblBd s ∩ frontier (⋃ w, tgtV w) = ⋃ i, J i ∧
-      fblBd s ∩ frontier (section34FaceTorus tgtV s) = ⋃ i, J i)
+      fblBd s ∩ frontier (faceTorus tgtV s) = ⋃ i, J i)
     (hmeet : ∀ (s : SimplexIndex 𝒦 3) (J : Set M₂),
       IsPolyhedralSphere (n := 3) 1 J → J ⊆ fblBd s ∩ frontier (⋃ w, tgtV w) →
       ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →

@@ -24,20 +24,20 @@ namespace CompactFaceBallInvariants
 
 theorem trace_circle_carriesFirstHomologyOnto_of_no_operation
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hnc : ∀ t, ¬ CompactCompression K K'
-      (section34CompactVertexBallImage srcBd f₁)
-      (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (hnb : ∀ t, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fblBd t)
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd t)
     (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
-    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) :
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w)) :
     CarriesFirstHomologyOnto J
-      (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) := by
+      (compactFaceTorus (compactVertexBallImage src f₁) s) := by
   have hnonsep :=
     hinv.trace_circle_nonseparating_of_subset_of_no_operation hcut hgraph hnc hnb s hJ hJT
   obtain ⟨n, F, -, hF, hdis, hFN, hFΘ, hcarry, -⟩ :=
@@ -53,7 +53,7 @@ theorem trace_circle_carriesFirstHomologyOnto_of_no_operation
   obtain ⟨-, -, -, -, -, -, -, -, hnest, -⟩ := id hgraph
   obtain ⟨-, -, -, -, hT, -⟩ := hnest s
   have hFsub : ∀ k, F k ⊆
-      frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) := by
+      frontier (compactFaceTorus (compactVertexBallImage src f₁) s) := by
     intro k x hx
     exact (hFΘ.symm.subset (mem_iUnion.mpr ⟨k, hx⟩)).2
   exact carriesFirstHomologyOnto_trace_circle_of_isPreconnected
@@ -61,29 +61,29 @@ theorem trace_circle_carriesFirstHomologyOnto_of_no_operation
 
 theorem trace_circle_exists_primitive_homology_coordinates_of_no_operation
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hnc : ∀ t, ¬ CompactCompression K K'
-      (section34CompactVertexBallImage srcBd f₁)
-      (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (hnb : ∀ t, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fblBd t)
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd t)
     (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
-    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) :
-    ∃ (hsub : J ⊆ section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s)
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w)) :
+    ∃ (hsub : J ⊆ compactFaceTorus (compactVertexBallImage src f₁) s)
       (eJ : integralSingularHomology 1 J ≃ₗ[ℤ] ℤ)
       (eT : integralSingularHomology 1
-        (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) ≃ₗ[ℤ] ℤ),
+        (compactFaceTorus (compactVertexBallImage src f₁) s) ≃ₗ[ℤ] ℤ),
       eT (integralSingularHomologyMap 1
           (⟨inclusion hsub, continuous_inclusion hsub⟩ :
-            C(J, section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
+            C(J, compactFaceTorus (compactVertexBallImage src f₁) s))
           (eJ.symm 1)) = 1 ∨
         eT (integralSingularHomologyMap 1
           (⟨inclusion hsub, continuous_inclusion hsub⟩ :
-            C(J, section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
+            C(J, compactFaceTorus (compactVertexBallImage src f₁) s))
           (eJ.symm 1)) = -1 := by
   have hcarry :=
     hinv.trace_circle_carriesFirstHomologyOnto_of_no_operation hcut hgraph hnc hnb s hJ hJT

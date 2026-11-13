@@ -16,13 +16,13 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem cutoff_eq_one_of_le_half {a r : ℝ} (ha : 0 < a) (hr : r ≤ a / 2) :
-    cutoff_P2A a r = 1 := by
+    smoothCutoff a r = 1 := by
   have h : 2 * r / a - 1 ≤ 0 := by
     have h2 : 2 * r / a ≤ 1 := by
       rw [div_le_one ha]
       linarith
     linarith
-  simp only [cutoff_P2A, Real.smoothTransition.zero_of_nonpos h, sub_zero]
+  simp only [smoothCutoff, Real.smoothTransition.zero_of_nonpos h, sub_zero]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
@@ -31,9 +31,9 @@ theorem canonicalPositiveDomainMetric_inner_eq_of_le_half
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
     {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : M → ℝ := fun x => cutoff_P2A a (ρ x)
+    let δ : M → ℝ := fun x => smoothCutoff a (ρ x)
     let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
-    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
+    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
     ∀ x : U, ρ (x : M) ≤ a / 2 →
       (canonicalPositiveDomainMetric g hδ U hU).inner x =
         (g.restrictOpen U).inner x := by
@@ -47,9 +47,9 @@ theorem canonicalPositiveDomainMetric_inner_eventuallyEq_of_nonpos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
     {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : M → ℝ := fun x => cutoff_P2A a (ρ x)
+    let δ : M → ℝ := fun x => smoothCutoff a (ρ x)
     let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
-    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
+    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
     ∀ x : U, ρ (x : M) ≤ 0 → ∀ᶠ y : U in 𝓝 x,
       (canonicalPositiveDomainMetric g hδ U hU).inner y =
         (g.restrictOpen U).inner y := by
@@ -66,9 +66,9 @@ theorem riemannianDiskArea_canonicalPositiveDomainMetric_eq_of_range_le_half
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
     {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : M → ℝ := fun x => cutoff_P2A a (ρ x)
+    let δ : M → ℝ := fun x => smoothCutoff a (ρ x)
     let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ := (cutoff_smooth a).contMDiff.comp hρ
-    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
+    let hU : ∀ x : M, x ∈ U ↔ 0 < δ x := fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
     ∀ u : closedDisk → U, (∀ z, ρ (u z : M) ≤ a / 2) →
       riemannianDiskArea (canonicalPositiveDomainMetric g hδ U hU) u =
         riemannianDiskArea g (Subtype.val ∘ u) := by

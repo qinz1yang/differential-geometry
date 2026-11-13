@@ -36,7 +36,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {tgtX tgtXBd : PatchIndex 𝒦 𝒦' → Set M₂}
   {tgtI tgtIBd : EdgeArcIndex 𝒦 𝒦' → Set M₂}
 
-theorem exists_section34FaceDisks
+theorem exists_faceDisks
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd
       fbl fblBd) :
     ∃ (tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂)
@@ -48,13 +48,13 @@ theorem exists_section34FaceDisks
     hfover, -, -⟩ := hdata
   obtain ⟨-, hsub, hmap, -⟩ := id hcut
   obtain ⟨-, -, hf₁, -⟩ := id hgraph
-  have hinj : InjOn f₁ (section34CutNeighborhood src) := hf₁.injOn
-  have hEc' : ∀ e, IsPLCellOn 2 (tgtE e) (section34SplitDiskImage srcBd f₁ e) := fun e => by
+  have hinj : InjOn f₁ (cutNeighborhood src) := hf₁.injOn
+  have hEc' : ∀ e, IsPLCellOn 2 (tgtE e) (splitDiskImage srcBd f₁ e) := fun e => by
     rw [htgtE e]
     exact hcut.isPLCellOn_splitDiskImage hf₁ e
-  have hV : tgtV = section34VertexBallImage src f₁ := funext htgtV
-  have hE : tgtE = section34SplitDiskImage src f₁ := funext htgtE
-  have hEBd : tgtEBd = section34SplitDiskImage srcBd f₁ :=
+  have hV : tgtV = vertexBallImage src f₁ := funext htgtV
+  have hE : tgtE = splitDiskImage src f₁ := funext htgtE
+  have hEBd : tgtEBd = splitDiskImage srcBd f₁ :=
     funext fun e => (hEcell e).boundary_eq (hEc' e)
   subst hV hE hEBd
   obtain ⟨r, J, hr, hJs, hJd, hJU, hJT, hJe⟩ := htrace
@@ -63,38 +63,38 @@ theorem exists_section34FaceDisks
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hcof⟩ :=
     id hcut
   have hchartS : ∀ s : SimplexIndex 𝒦 3, ∃ c ∈ (plGroupoid 3).maximalAtlas M₂,
-      fbl s ⊆ c.source ∧ section34FaceTorus (section34VertexBallImage src f₁) s ⊆ c.source := by
+      fbl s ⊆ c.source ∧ faceTorus (vertexBallImage src f₁) s ⊆ c.source := by
     intro s
     obtain ⟨t, hst⟩ := hcof s
     obtain ⟨c, hc, hHc⟩ := hchart t.1 t.2.1
     refine ⟨c, hc, fun x hx => hHc (interior_subset (hext1 t ?_)),
       fun x hx => hHc (interior_subset (hext1 t ?_))⟩
     · exact Or.inr (mem_iUnion₂.mpr ⟨s, hst, hx⟩)
-    · obtain ⟨w, hw, hxw⟩ := mem_section34FaceTorus_iff.mp hx
+    · obtain ⟨w, hw, hxw⟩ := mem_faceTorus_iff.mp hx
       have hwt : Incident w.1 t.1 :=
         Subset.trans hw (convexHull_min hst (convex_convexHull ℝ _))
       exact Or.inl (mem_iUnion₂.mpr ⟨⟨(t, w), hwt⟩, rfl, hxw⟩)
   choose c hc hfc hTc using hchartS
   have hfsub : ∀ s, fblBd s ⊆ fbl s := fun s => (hfcell s).boundary_subset
   have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
-  have hVcl : ∀ w, IsClosed (section34VertexBallImage src f₁ w) :=
+  have hVcl : ∀ w, IsClosed (vertexBallImage src f₁ w) :=
     fun w => (hVcell w).isCompact.isClosed
   have hEbdE : ∀ e : EdgeIndex 𝒦 𝒦',
-      section34SplitDiskImage srcBd f₁ e ⊆ section34SplitDiskImage src f₁ e :=
+      splitDiskImage srcBd f₁ e ⊆ splitDiskImage src f₁ e :=
     fun e => (hcut.isPLCellOn_splitDiskImage hf₁ e).boundary_subset
   have hJS : ∀ s, ∀ i < r s,
-      J s i ⊆ fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w) := by
+      J s i ⊆ fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w) := by
     intro s i hi
     rw [hJU s]
     exact subset_iUnion₂ (s := fun i (_ : i < r s) => J s i) i hi
   have hJT' : ∀ s, ∀ i < r s,
-      J s i ⊆ frontier (section34FaceTorus (section34VertexBallImage src f₁) s) := by
+      J s i ⊆ frontier (faceTorus (vertexBallImage src f₁) s) := by
     intro s i hi
     have hsubJ := subset_iUnion₂ (s := fun i (_ : i < r s) => J s i) i hi
     rw [← hJT s] at hsubJ
     exact hsubJ.trans inter_subset_right
-  have hJTs : ∀ s, ∀ i < r s, J s i ⊆ section34FaceTorus (section34VertexBallImage src f₁) s :=
-    fun s i hi => (hJT' s i hi).trans (isClosed_section34FaceTorus hsub hVcl s).frontier_subset
+  have hJTs : ∀ s, ∀ i < r s, J s i ⊆ faceTorus (vertexBallImage src f₁) s :=
+    fun s i hi => (hJT' s i hi).trans (isClosed_faceTorus hsub hVcl s).frontier_subset
   have hJc : ∀ s, ∀ i < r s, J s i ⊆ (c s).source := fun s i hi => (hJTs s i hi).trans (hTc s)
   have hJf : ∀ s, ∀ i < r s, J s i ⊆ fbl s :=
     fun s i hi => ((hJS s i hi).trans inter_subset_left).trans (hfsub s)
@@ -111,24 +111,24 @@ theorem exists_section34FaceDisks
       (hft s) fun x hx => ?_
     exact ⟨c s x, mem_image_of_mem _ (hJf s i hi hx), (c s).left_inv (hfc s (hJf s i hi hx))⟩
   have harcs : ∀ s, ∀ i < r s, ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 →
-      IsPLCellOn 1 (J s i ∩ section34VertexBallImage src f₁ w)
-          (J s i ∩ section34VertexBallImage src f₁ w ∩ ⋃ e, section34SplitDiskImage src f₁ e) ∧
+      IsPLCellOn 1 (J s i ∩ vertexBallImage src f₁ w)
+          (J s i ∩ vertexBallImage src f₁ w ∩ ⋃ e, splitDiskImage src f₁ e) ∧
         IsPreconnected (J s i ∩ ⋃ (u : VertexIndex 𝒦 𝒦')
-          (_ : Incident u.1 s.1 ∧ u ≠ w), section34VertexBallImage src f₁ u) :=
+          (_ : Incident u.1 s.1 ∧ u ≠ w), vertexBallImage src f₁ u) :=
     fun s i hi w hw => hcut.isPLCellOn_inter_vertexBallImage_of_chart hf₁ (hc s) (hTc s)
       (hJsph s i hi) (hJf s i hi) (fun w hw => hfavoid s w hw) (hJT' s i hi) (hJe s i hi) hw
   have hmemV : ∀ (e : EdgeIndex 𝒦 𝒦') (u : VertexIndex 𝒦 𝒦') (x : M₂),
-      x ∈ section34SplitDiskImage src f₁ e → u.1 ⊆ e.1 → x ∈ section34VertexBallImage src f₁ u := by
+      x ∈ splitDiskImage src f₁ e → u.1 ⊆ e.1 → x ∈ vertexBallImage src f₁ u := by
     intro e u x hx hu
     obtain ⟨a, b, -, hab, hEeq⟩ := hcut.splitDiskImage_eq_inter hinj e
     rw [hEeq] at hx
-    rcases eq_or_eq_of_section34VertexIndex_subset e hab hu with h | h
+    rcases eq_or_eq_of_vertexIndex_subset e hab hu with h | h
     · rw [h]
       exact hx.1
     · rw [h]
       exact hx.2
   have hdisk : ∀ s : SimplexIndex 𝒦 3, ∃ i < r s, ∃ D : Set M₂, IsPLCellOn 2 D (J s i) ∧
-      D ⊆ fblBd s ∧ D ∩ ⋃ w, section34VertexBallImage src f₁ w = J s i := by
+      D ⊆ fblBd s ∧ D ∩ ⋃ w, vertexBallImage src f₁ w = J s i := by
     intro s
     have _ : Nonempty (Fin (r s)) := ⟨⟨0, hr s⟩⟩
     have hS' : IsPLSphere 2 ((c s) '' fblBd s) := by
@@ -168,7 +168,7 @@ theorem exists_section34FaceDisks
       have h3 := h2.image (c s).symm ((c s).continuousOn_symm.mono (sdiff_subset.trans hD't))
       rwa [hinjD'.image_sdiff_subset hJ'D', hsi s (hJc s k k.2)] at h3
     have hfr : Disjoint ((c s).symm '' D' \ J s k)
-        (frontier (⋃ w, section34VertexBallImage src f₁ w)) := by
+        (frontier (⋃ w, vertexBallImage src f₁ w)) := by
       refine Set.disjoint_left.mpr fun y hy hyU => ?_
       have hyJ : y ∈ ⋃ i < r s, J s i := by
         rw [← hJU s]
@@ -180,48 +180,48 @@ theorem exists_section34FaceDisks
       · obtain ⟨z, hz, hzy⟩ := hy.1
         have hz' : z ∈ (c s) '' J s i := ⟨y, hyi, by rw [← hzy]; exact (c s).right_inv (hD't hz)⟩
         exact Set.disjoint_left.mp (hD'k ⟨i, hi⟩ fun h => hik (congrArg Fin.val h)) hz hz'
-    have hJU' : J s k ⊆ ⋃ w, section34VertexBallImage src f₁ w := fun x hx => by
-      obtain ⟨w, -, hxw⟩ := mem_section34FaceTorus_iff.mp (hJTs s k k.2 hx)
+    have hJU' : J s k ⊆ ⋃ w, vertexBallImage src f₁ w := fun x hx => by
+      obtain ⟨w, -, hxw⟩ := mem_faceTorus_iff.mp (hJTs s k k.2 hx)
       exact mem_iUnion.mpr ⟨w, hxw⟩
     refine ⟨k, k.2, (c s).symm '' D', hDcell, hDS,
       Subset.antisymm (fun y hy => ?_) (subset_inter hJD hJU')⟩
     by_contra hyk
-    have hDU : (c s).symm '' D' \ J s k ⊆ ⋃ w, section34VertexBallImage src f₁ w :=
+    have hDU : (c s).symm '' D' \ J s k ⊆ ⋃ w, vertexBallImage src f₁ w :=
       IsPreconnected.subset_of_disjoint_frontier hpre ⟨y, ⟨hy.1, hyk⟩, hy.2⟩ hfr
     have hDinc : ∀ z ∈ (c s).symm '' D', ∃ w : VertexIndex 𝒦 𝒦',
-        Incident w.1 s.1 ∧ z ∈ section34VertexBallImage src f₁ w := by
+        Incident w.1 s.1 ∧ z ∈ vertexBallImage src f₁ w := by
       intro z hz
-      have hzU : z ∈ ⋃ w, section34VertexBallImage src f₁ w := by
+      have hzU : z ∈ ⋃ w, vertexBallImage src f₁ w := by
         by_cases hzk : z ∈ J s k
         · exact hJU' hzk
         · exact hDU ⟨hz, hzk⟩
       obtain ⟨w, hzw⟩ := mem_iUnion.mp hzU
       refine ⟨w, ?_, hzw⟩
       by_contra hn
-      have hmem : z ∈ fbl s ∩ section34VertexBallImage src f₁ w := ⟨hfsub s (hDS hz), hzw⟩
+      have hmem : z ∈ fbl s ∩ vertexBallImage src f₁ w := ⟨hfsub s (hDS hz), hzw⟩
       rw [hfavoid s w hn] at hmem
       exact hmem
     obtain ⟨x₀, hx₀⟩ : (J s k).Nonempty := by
       obtain ⟨_, x₀, hx₀, -⟩ := (hJsph s k k.2).nonempty
       exact ⟨x₀, hx₀⟩
-    obtain ⟨a, ha, -⟩ := mem_section34FaceTorus_iff.mp (hJTs s k k.2 hx₀)
+    obtain ⟨a, ha, -⟩ := mem_faceTorus_iff.mp (hJTs s k k.2 hx₀)
     obtain ⟨e₀, e₁, he, hi₀, hi₁, ha₀, ha₁, huniq⟩ :=
-      exists_section34EdgeIndex_pair_of_incident hsub hmap s a ha
+      exists_edgeIndex_pair_of_incident hsub hmap s a ha
     obtain ⟨hcellA, hpreB⟩ := harcs s k k.2 a ha
     obtain ⟨p₀, hp₀⟩ := hJe s k k.2 e₀ hi₀
     obtain ⟨p₁, hp₁⟩ := hJe s k k.2 e₁ hi₁
-    have hp₀J : p₀ ∈ J s k ∩ section34SplitDiskImage srcBd f₁ e₀ := by
+    have hp₀J : p₀ ∈ J s k ∩ splitDiskImage srcBd f₁ e₀ := by
       rw [hp₀]
       exact mem_singleton _
-    have hp₁J : p₁ ∈ J s k ∩ section34SplitDiskImage srcBd f₁ e₁ := by
+    have hp₁J : p₁ ∈ J s k ∩ splitDiskImage srcBd f₁ e₁ := by
       rw [hp₁]
       exact mem_singleton _
     have hsubinc : ∀ (e : EdgeIndex 𝒦 𝒦') (u : VertexIndex 𝒦 𝒦'),
         Incident e.1 s.1 → u.1 ⊆ e.1 → Incident u.1 s.1 :=
       fun _ _ he hu => (Finset.coe_subset.mpr hu).trans he
     have hother : ∀ (e : EdgeIndex 𝒦 𝒦'), Incident e.1 s.1 → a.1 ⊆ e.1 →
-        ∀ x ∈ section34SplitDiskImage src f₁ e, x ∈ ⋃ (u : VertexIndex 𝒦 𝒦')
-          (_ : Incident u.1 s.1 ∧ u ≠ a), section34VertexBallImage src f₁ u := by
+        ∀ x ∈ splitDiskImage src f₁ e, x ∈ ⋃ (u : VertexIndex 𝒦 𝒦')
+          (_ : Incident u.1 s.1 ∧ u ≠ a), vertexBallImage src f₁ u := by
       intro e he hae x hx
       obtain ⟨u, u', huu, heu, hEeq⟩ := hcut.splitDiskImage_eq_inter hinj e
       have hue : u.1 ⊆ e.1 := Finset.coe_subset.mp (heu ▸ subset_union_left)
@@ -232,9 +232,9 @@ theorem exists_section34FaceDisks
           hx.2⟩
       · exact mem_iUnion₂.mpr ⟨u, ⟨hsubinc e u he hue, hua⟩, hx.1⟩
     set T' := ⋃ (u : VertexIndex 𝒦 𝒦') (_ : Incident u.1 s.1 ∧ u ≠ a),
-      section34VertexBallImage src f₁ u
-    have hmeetA : section34VertexBallImage src f₁ a ∩ T' ⊆
-        section34SplitDiskImage src f₁ e₀ ∪ section34SplitDiskImage src f₁ e₁ := by
+      vertexBallImage src f₁ u
+    have hmeetA : vertexBallImage src f₁ a ∩ T' ⊆
+        splitDiskImage src f₁ e₀ ∪ splitDiskImage src f₁ e₁ := by
       rintro x ⟨hxa, hxT⟩
       obtain ⟨u, ⟨hu, hua⟩, hxu⟩ := mem_iUnion₂.mp hxT
       obtain ⟨f, hxf⟩ := hcut.exists_mem_splitDiskImage_of_ne hinj (Ne.symm hua) hxa hxu
@@ -244,8 +244,8 @@ theorem exists_section34FaceDisks
       have hfinc : Incident f.1 s.1 := by
         change (f.1 : Set Ea) ⊆ convexHull ℝ (s.1 : Set Ea)
         rw [hab']
-        rcases eq_or_eq_of_section34VertexIndex_subset f hab' haf with h1 | h1 <;>
-          rcases eq_or_eq_of_section34VertexIndex_subset f hab' huf with h2 | h2
+        rcases eq_or_eq_of_vertexIndex_subset f hab' haf with h1 | h1 <;>
+          rcases eq_or_eq_of_vertexIndex_subset f hab' huf with h2 | h2
         · exact absurd (h2.trans h1.symm) hua
         · rw [← h1, ← h2]
           exact union_subset ha hu
@@ -257,21 +257,21 @@ theorem exists_section34FaceDisks
         exact Or.inl hxf
       · rw [h] at hxf
         exact Or.inr hxf
-    have hfinW := finite_setOf_section34Incident_graphIndex hsub (graphSkeletonSpace 𝒦) 1 s.2.1
+    have hfinW := finite_setOf_incident_graphIndex hsub (graphSkeletonSpace 𝒦) 1 s.2.1
     have hfin' : {u : VertexIndex 𝒦 𝒦' | Incident u.1 s.1 ∧ u ≠ a}.Finite :=
       hfinW.subset fun _ hu => hu.1
     have hT'cpt : IsCompact T' := hfin'.isCompact_biUnion fun u _ => (hVcell u).isCompact
-    have hVas : section34VertexBallImage src f₁ a ⊆ (c s).source := fun x hx =>
-      hTc s (mem_section34FaceTorus_iff.mpr ⟨a, ha, hx⟩)
+    have hVas : vertexBallImage src f₁ a ⊆ (c s).source := fun x hx =>
+      hTc s (mem_faceTorus_iff.mpr ⟨a, ha, hx⟩)
     have hT's : T' ⊆ (c s).source := by
       intro x hx
       obtain ⟨u, ⟨hu, -⟩, hxu⟩ := mem_iUnion₂.mp hx
-      exact hTc s (mem_section34FaceTorus_iff.mpr ⟨u, hu, hxu⟩)
+      exact hTc s (mem_faceTorus_iff.mpr ⟨u, hu, hxu⟩)
     have hEa : ∀ e : EdgeIndex 𝒦 𝒦', a.1 ⊆ e.1 →
-        section34SplitDiskImage src f₁ e ⊆ section34VertexBallImage src f₁ a :=
+        splitDiskImage src f₁ e ⊆ vertexBallImage src f₁ a :=
       fun e hae x hx => hmemV e a x hx hae
-    have hp₀a : p₀ ∈ section34VertexBallImage src f₁ a := hEa e₀ ha₀ (hEbdE e₀ hp₀J.2)
-    have hp₁a : p₁ ∈ section34VertexBallImage src f₁ a := hEa e₁ ha₁ (hEbdE e₁ hp₁J.2)
+    have hp₀a : p₀ ∈ vertexBallImage src f₁ a := hEa e₀ ha₀ (hEbdE e₀ hp₀J.2)
+    have hp₁a : p₁ ∈ vertexBallImage src f₁ a := hEa e₁ ha₁ (hEbdE e₁ hp₁J.2)
     have hp₀T : p₀ ∈ T' := hother e₀ hi₀ ha₀ p₀ (hEbdE e₀ hp₀J.2)
     have hp₁T : p₁ ∈ T' := hother e₁ hi₁ ha₁ p₁ (hEbdE e₁ hp₁J.2)
     have hcpt : ∀ {X : Set M₂}, IsCompact X → X ⊆ (c s).source → IsClosed ((c s) '' X) :=
@@ -309,16 +309,16 @@ theorem exists_section34FaceDisks
       · exact Or.inr (mem_iUnion₂.mpr ⟨w, ⟨hw, hwa⟩, hzw⟩)
   choose ι hι D hDcell hDS hDU using hdisk
   refine ⟨D, fun s => J s (ι s),
-    fun a => J a.1.1 (ι a.1.1) ∩ section34VertexBallImage src f₁ a.1.2,
-    fun a => J a.1.1 (ι a.1.1) ∩ section34VertexBallImage src f₁ a.1.2 ∩
-      ⋃ e, section34SplitDiskImage src f₁ e,
-    fun p => J p.1.1 (ι p.1.1) ∩ section34SplitDiskImage srcBd f₁ p.1.2,
+    fun a => J a.1.1 (ι a.1.1) ∩ vertexBallImage src f₁ a.1.2,
+    fun a => J a.1.1 (ι a.1.1) ∩ vertexBallImage src f₁ a.1.2 ∩
+      ⋃ e, splitDiskImage src f₁ e,
+    fun p => J p.1.1 (ι p.1.1) ∩ splitDiskImage srcBd f₁ p.1.2,
     hDcell, hDS, hDU, fun s => (hJS s _ (hι s)).trans inter_subset_right, ?_,
     fun a => (harcs a.1.1 _ (hι a.1.1) a.1.2 a.2).1, fun _ => rfl, ?_, ?_, fun _ => rfl, ?_,
     fun _ => rfl⟩
   · intro s s' hss
     refine Set.disjoint_left.mpr fun y hy hy' => ?_
-    have hyi : y ∈ interior (⋃ w, section34VertexBallImage src f₁ w) :=
+    have hyi : y ∈ interior (⋃ w, vertexBallImage src f₁ w) :=
       hfover s s' hss ⟨hfsub s (hDS s hy), hfsub s' (hDS s' hy')⟩
     have hyJ : y ∈ J s (ι s) := by
       rw [← hDU s]
@@ -332,7 +332,7 @@ theorem exists_section34FaceDisks
   · intro p
     obtain ⟨x, hx⟩ := hJe p.1.1 _ (hι p.1.1) p.1.2 p.2
     have hxJ : x ∈ J p.1.1 (ι p.1.1) := by
-      have hx' : x ∈ J p.1.1 (ι p.1.1) ∩ section34SplitDiskImage srcBd f₁ p.1.2 := by
+      have hx' : x ∈ J p.1.1 (ι p.1.1) ∩ splitDiskImage srcBd f₁ p.1.2 := by
         rw [hx]
         exact mem_singleton x
       exact hx'.1
@@ -344,7 +344,7 @@ theorem exists_section34FaceDisks
     have hcell := hc0.image_chart_symm (hc p.1.1)
       (singleton_subset_iff.mpr ((c p.1.1).map_source hxc))
     rw [image_singleton, (c p.1.1).left_inv hxc, image_empty] at hcell
-    change IsPLCellOn 0 (J p.1.1 (ι p.1.1) ∩ section34SplitDiskImage srcBd f₁ p.1.2) ∅
+    change IsPLCellOn 0 (J p.1.1 (ι p.1.1) ∩ splitDiskImage srcBd f₁ p.1.2) ∅
     rw [hx]
     exact hcell
   · intro s e he
@@ -357,7 +357,7 @@ theorem exists_section34FaceDisks
         exact union_subset ha hb
       · exact Or.inl ha
     refine eq_empty_of_subset_empty fun y hy => ?_
-    have hyE : y ∈ section34SplitDiskImage src f₁ e := hEbdE e hy.2
+    have hyE : y ∈ splitDiskImage src f₁ e := hEbdE e hy.2
     rw [hEeq] at hyE
     have hyf : y ∈ fbl s := hJf s _ (hι s) hy.1
     rcases hn with hn | hn

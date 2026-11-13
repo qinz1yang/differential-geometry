@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_adjacent_band_family_interior
+theorem exists_adjacent_band_family_interior
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -88,7 +88,7 @@ theorem exists_section34_adjacent_band_family_interior
               (G (ends e).1 '' Cp (ends e).1)ᶜ)) := by
   classical
   obtain ⟨σ, D₀, D₁, hcap, hmono, hanti, hdis, hleft, hright, hbands⟩ :=
-    exists_section34_piercing_second_ordered_bands_interior hprep hpack e hanchors hess
+    exists_piercing_second_ordered_bands_interior hprep hpack e hanchors hess
   have hex (r : Fin (cnt e - 1)) :=
     hbands ⟨r.val, by omega⟩ ⟨r.val + 1, by omega⟩ (by exact_mod_cast Nat.lt_succ_self r.val)
   choose P u g hcert using hex
@@ -129,7 +129,7 @@ theorem exists_section34_adjacent_band_family_interior
   refine ⟨σ, D₀, D₁, hcap, hmono, hanti, hdis, hleft, hright,
     P', u', g', hchosen, ?_⟩
   intro i j hi hj hpar
-  apply section34_ordered_band_sides_eq_of_parity hprep hpack e σ.injective
+  apply ordered_band_sides_eq_of_parity hprep hpack e σ.injective
     (fun r => ⟨(hcap r).1, (hcap r).2.1, (hcap r).2.2.1, (hcap r).2.2.2.1⟩)
     hmono.monotone hanti.antitone hdis ?_ hi hj hpar
   intro r hr

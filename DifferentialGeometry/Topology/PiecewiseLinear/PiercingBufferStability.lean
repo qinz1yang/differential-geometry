@@ -29,7 +29,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
   {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
 
-theorem exists_section34_component_stability_scales_of_connected_buffers
+theorem exists_component_stability_scales_of_connected_buffers
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
@@ -62,10 +62,10 @@ theorem exists_section34_component_stability_scales_of_connected_buffers
     id hprep
   have hBbb : ∀ e, Bb e ⊆ Cc (ends e).2 := fun e =>
     (hBb e).1.trans ((hCp _).boundary_subset.trans (hsubs _).2.1)
-  obtain ⟨d₀, hd₀, hd₀ε, hstable₀⟩ := exists_section34_region_image_stability_scales hh hCc
+  obtain ⟨d₀, hd₀, hd₀ε, hstable₀⟩ := exists_region_image_stability_scales hh hCc
     (fun w => (hsubs w).2.2) (fun e => (hends e).2.1) hε (fun e => (hK₀ e).1)
     (fun e => (hK₀B e).trans (hBbb e)) (fun _ => (hsubs _).2.1) hinside
-  obtain ⟨dR, hdR, -, hstableR⟩ := exists_section34_region_image_stability_scales hh hCc
+  obtain ⟨dR, hdR, -, hstableR⟩ := exists_region_image_stability_scales hh hCc
     (fun w => (hsubs w).2.2) (fun e => (hends e).2.1) hε hR hRb
     (fun e => (hTS e).1.trans (interior_subset.trans (hSn e _ (Or.inl rfl)))) hRT
   have hK₁region : ∀ e, K₁ e ⊆ interior (Cc (ends e).1 \ Cp (ends e).1) := by
@@ -74,7 +74,7 @@ theorem exists_section34_component_stability_scales_of_connected_buffers
       (isOpen_interior.sdiff (hCp _).isCompact.isClosed)
     exact ⟨interior_mono (hSn e _ (Or.inl rfl)) ((hBbSn e).1 (hK₁B e hx)),
       Set.disjoint_left.mp (houtside e) hx⟩
-  obtain ⟨d₁, hd₁, -, hstable₁⟩ := exists_section34_region_image_stability_scales hh hCc
+  obtain ⟨d₁, hd₁, -, hstable₁⟩ := exists_region_image_stability_scales hh hCc
     (fun w => (hsubs w).2.2) (fun e => (hends e).2.1) hε (fun e => (hK₁ e).1)
     (fun e => (hK₁B e).trans (hBbb e)) (fun _ => sdiff_subset) hK₁region
   refine ⟨fun w => min (d₀ w) (min (dR w) (d₁ w)),

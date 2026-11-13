@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_outer_region_of_empty_annular_bands
+theorem exists_outer_region_of_empty_annular_bands
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -67,7 +67,7 @@ theorem exists_section34_outer_region_of_empty_annular_bands
       (u '' R.space ⊆ X ∨ u '' R.space ∩ X = w '' F) := by
   obtain ⟨P, u, R, hP, hu, hCc, hRfin, hR, hfront, hreg, hint, hext, hRP, hRS,
     hcompact, hreg', hint', htarget, hfirst, hside⟩ :=
-    exists_section34_outer_region_of_empty_second_band hprep hpack e hX hA hAAs hAS
+    exists_outer_region_of_empty_second_band hprep hpack e hX hA hAAs hAS
       hJ hL hJL hJend hLend hJcarry hLcarry hv hw hφ hψ (hDB.trans hBS) hFA
       hφ₀ hφ₁ hψ₀ hψ₁ hempty
   have hφfull : (v ∘ φ) '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) = v '' D := by
@@ -92,7 +92,7 @@ theorem exists_section34_outer_region_of_empty_annular_bands
         exact disjoint_left.mp hFempty (hopen.symm ▸ And.intro hxF hn) hxBs
       exact union_subset hannD.first_subset hannD.second_subset hxends
   have hsecond := hY.inter_eq_annulus_of_carrier_ends hB hBBs hJ hL hJL hJendB hLendB
-    (section34_tubes_are_topological_solid_tori hprep hpack e).1
+    (tubes_are_topological_solid_tori hprep hpack e).1
     (hBS.trans interior_subset) hJcarry hLcarry hannD hDB hDC hfrontBs
     (hRS.trans interior_subset)
   exact ⟨P, u, R, hP, hu, hCc, hRfin, hR, hfront, hreg, hint, hext, hRP, hRS,

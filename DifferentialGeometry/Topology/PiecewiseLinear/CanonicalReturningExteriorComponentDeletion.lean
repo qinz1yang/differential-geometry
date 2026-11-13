@@ -20,7 +20,7 @@ variable {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T S'' T'' : ℤ → 
   {Dimg Dbdimg W I : Set E3} {P' a b : E3}
 
 open Classical in
-theorem IsCanonicalAnnularWindow.exists_returning_component_deletion_of_moise267
+theorem IsCanonicalAnnularWindow.exists_returning_component_deletion_of_unbounded_complement
     [d : DecidableEq E3]
     {X : ℤ → Geometry.SimplicialComplex ℝ E3} {rows : Finset ℤ}
     (hX : IsCanonicalAnnularWindow X (fun j => φ '' S j) S'' T'' I P' a b rows)

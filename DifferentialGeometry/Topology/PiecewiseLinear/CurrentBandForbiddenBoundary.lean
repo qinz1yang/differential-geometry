@@ -74,7 +74,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_current_band_forbidden_boundary
+theorem current_band_forbidden_boundary
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -98,7 +98,7 @@ theorem section34_current_band_forbidden_boundary
     hsecond, -⟩ := hfill
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAa, hBb, -⟩ := id hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGp, -, -, -, -, -, -, hPg, -⟩ := id hpack
-  obtain ⟨hannA, hannB⟩ := section34_piercing_annuli hprep hpack e
+  obtain ⟨hannA, hannB⟩ := piercing_annuli hprep hpack e
   have hAsub : Aa e ⊆ CpBd (ends e).1 := (hAa e).1 ▸ inter_subset_left
   have hAcp := hAsub.trans (hCp (ends e).1).boundary_subset
   have hBcp := (hBb e).1.trans (hCp (ends e).2).boundary_subset

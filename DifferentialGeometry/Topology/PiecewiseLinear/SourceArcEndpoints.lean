@@ -72,7 +72,7 @@ theorem CutFrame.markedPoint_subset_edgeArc_iff
         (hqr : src (.markedPoint q) = src (.markedPoint r)) : q = r := by
       rcases hdim (.markedPoint r) (.markedPoint q) hqr.subset with heq | hlt
       · exact Label.markedPoint.inj heq
-      · simp only [section34Dim, lt_self_iff_false] at hlt
+      · simp only [dim, lt_self_iff_false] at hlt
     obtain ⟨p₁, p₂, hp₁₂, hs₁, hs₂⟩ := exists_pair_markedPoint_cutStep_edgeArc hcut i
     have hchoice := (hcell (.edgeArc i)).eq_or_eq_of_subset_boundary
       (hcell (.markedPoint p)) (hcell (.markedPoint p₁)) (hcell (.markedPoint p₂))

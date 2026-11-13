@@ -28,20 +28,20 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 theorem exists_primitive_intrinsic_marked_meridian_coordinates
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (s : SimplexIndex 𝒦 3) {P J : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
-    (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
+    (hUP : u '' P = faceTorus (vertexBallImage src f₁) s)
     (hJ : IsPLSphere 1 J) (hJΘ : J ⊆ frontier P)
     (hcarry : CarriesFirstHomologyOnto (u '' J)
-      (section34FaceTorus (section34VertexBallImage src f₁) s)) :
+      (faceTorus (vertexBallImage src f₁) s)) :
     ∃ (M Q : Set E3) (f : E3 × E3 → E3)
       (hf : IsPLHomeomorphOn f (M ×ˢ Q) (frontier P))
       (p : {e : EdgeIndex 𝒦 𝒦' // Incident e.1 s.1} → Q)
       (eJ : integralSingularHomology 1 J ≃ₗ[ℤ] ℤ)
       (eQ : integralSingularHomology 1 Q ≃ₗ[ℤ] ℤ),
       IsPLSphere 1 M ∧ IsPLSphere 1 Q ∧ Function.Injective p ∧
-        (∀ e, Function.invFunOn u P '' section34SplitDiskImage srcBd f₁ e.1 =
+        (∀ e, Function.invFunOn u P '' splitDiskImage srcBd f₁ e.1 =
           f '' (M ×ˢ {(p e : E3)})) ∧
         let φ := (Homeomorph.Set.prod M Q).symm.trans hf.homeomorph
         let ρ := ContinuousMap.snd.comp ((φ.symm : C(_, M × Q)).comp
@@ -62,9 +62,9 @@ theorem exists_primitive_intrinsic_marked_meridian_coordinates
   obtain ⟨n, v, -, hv, -⟩ :=
     exists_cycle_order_intrinsic_face_vertex_balls hcut hf₁ s hu hUP
   obtain ⟨e, _, _, he, _, _⟩ :=
-    exists_section34EdgeIndex_pair_of_incident hsubdiv hmap s (v 0) ((hv _).mpr ⟨0, rfl⟩)
+    exists_edgeIndex_pair_of_incident hsubdiv hmap s (v 0) ((hv _).mpr ⟨0, rfl⟩)
   let i : {e : EdgeIndex 𝒦 𝒦' // Incident e.1 s.1} := ⟨e, he⟩
-  let D := Function.invFunOn u P '' section34SplitDiskImage src f₁ e
+  let D := Function.invFunOn u P '' splitDiskImage src f₁ e
   obtain ⟨r, hr, -⟩ := (hcut.intrinsic_splitDisk_meridian hf₁ s hu hUP e he).1
   have hD : IsPLBall 2 D := ⟨r, hr⟩
   have hDP : D ⊆ P := (hdisks i).1

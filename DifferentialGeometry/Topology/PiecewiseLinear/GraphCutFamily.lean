@@ -19,38 +19,38 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M}
 
-noncomputable def section34GraphCutFamily (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) :
+noncomputable def graphCutFamily (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) :
     CutLabelOf 𝒦 𝒦' → Set M
-  | .vertexBall w => section34GraphVertexCell 𝒦 𝒦' w
-  | .tetraBall t => section34GraphResidualCell 𝒦 𝒦' t.1
-  | .splitDisk e => section34GraphSplitCell 𝒦 𝒦' e
-  | .faceDisk s => section34GraphResidualCell 𝒦 𝒦' s.1
-  | .patch x => section34GraphResidualCell 𝒦 𝒦' x.1.1.1 ∩
-      section34GraphVertexCell 𝒦 𝒦' x.1.2
-  | .faceArc a => section34GraphVertexCell 𝒦 𝒦' a.1.2 ∩
-      section34GraphResidualCell 𝒦 𝒦' a.1.1.1
-  | .edgeArc i => section34GraphResidualCell 𝒦 𝒦' i.1.1.1 ∩
-      section34GraphSplitCell 𝒦 𝒦' i.1.2
-  | .markedPoint p => section34GraphSplitCell 𝒦 𝒦' p.1.2 ∩
-      section34GraphResidualCell 𝒦 𝒦' p.1.1.1
+  | .vertexBall w => graphVertexCell 𝒦 𝒦' w
+  | .tetraBall t => graphResidualCell 𝒦 𝒦' t.1
+  | .splitDisk e => graphSplitCell 𝒦 𝒦' e
+  | .faceDisk s => graphResidualCell 𝒦 𝒦' s.1
+  | .patch x => graphResidualCell 𝒦 𝒦' x.1.1.1 ∩
+      graphVertexCell 𝒦 𝒦' x.1.2
+  | .faceArc a => graphVertexCell 𝒦 𝒦' a.1.2 ∩
+      graphResidualCell 𝒦 𝒦' a.1.1.1
+  | .edgeArc i => graphResidualCell 𝒦 𝒦' i.1.1.1 ∩
+      graphSplitCell 𝒦 𝒦' i.1.2
+  | .markedPoint p => graphSplitCell 𝒦 𝒦' p.1.2 ∩
+      graphResidualCell 𝒦 𝒦' p.1.1.1
 
 variable [T2Space M] {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
 private theorem section34GraphCutFamily_subset (l : CutLabelOf 𝒦 𝒦') :
-    section34GraphCutFamily 𝒦 𝒦' l ⊆ U := by
-  have hV : ∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ U := fun w =>
-    (section34GraphVertexCell_subset_carrierSupport w).trans
-      ((locallyFinite_section34CarrierSupport 𝒦').1 w.1)
-  have hE : ∀ e, section34GraphSplitCell 𝒦 𝒦' e ⊆ U := by
+    graphCutFamily 𝒦 𝒦' l ⊆ U := by
+  have hV : ∀ w, graphVertexCell 𝒦 𝒦' w ⊆ U := fun w =>
+    (graphVertexCell_subset_carrierSupport w).trans
+      ((locallyFinite_carrierSupport 𝒦').1 w.1)
+  have hE : ∀ e, graphSplitCell 𝒦 𝒦' e ⊆ U := by
     intro e
     rintro _ ⟨x, hx, rfl⟩
     exact 𝒦'.bijOn.mapsTo (splittingDisk_space_subset 𝒦'.complex e.2.1 hx)
   cases l with
   | vertexBall w => exact hV w
-  | tetraBall t => exact section34GraphResidualCell_subset t.2.1
+  | tetraBall t => exact graphResidualCell_subset t.2.1
   | splitDisk e => exact hE e
-  | faceDisk s => exact section34GraphResidualCell_subset s.2.1
-  | patch x => exact inter_subset_left.trans (section34GraphResidualCell_subset x.1.1.2.1)
+  | faceDisk s => exact graphResidualCell_subset s.2.1
+  | patch x => exact inter_subset_left.trans (graphResidualCell_subset x.1.1.2.1)
   | faceArc a => exact inter_subset_left.trans (hV a.1.2)
   | edgeArc i => exact inter_subset_right.trans (hE i.1.2)
   | markedPoint p => exact inter_subset_left.trans (hE p.1.2)
@@ -58,21 +58,21 @@ private theorem section34GraphCutFamily_subset (l : CutLabelOf 𝒦 𝒦') :
 private theorem locallyFinite_section34GraphCutFamily
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) :
     ∀ x ∈ U, ∃ V ∈ 𝓝 x, {l : CutLabelOf 𝒦 𝒦' |
-      (section34GraphCutFamily 𝒦 𝒦' l ∩ V).Nonempty}.Finite := by
+      (graphCutFamily 𝒦 𝒦' l ∩ V).Nonempty}.Finite := by
   classical
   intro x hx
-  obtain ⟨Vv, hVv, hfv⟩ := locallyFinite_section34GraphVertexCell 𝒦 𝒦' x hx
-  obtain ⟨Ve, hVe, hfe⟩ := locallyFinite_section34GraphSplitCell 𝒦 𝒦' x hx
-  obtain ⟨Vf, hVf, hff⟩ := locallyFinite_section34GraphResidualCell 𝒦 𝒦' 3 x hx
-  obtain ⟨Vt, hVt, hft⟩ := locallyFinite_section34GraphResidualCell 𝒦 𝒦' 4 x hx
+  obtain ⟨Vv, hVv, hfv⟩ := locallyFinite_graphVertexCell 𝒦 𝒦' x hx
+  obtain ⟨Ve, hVe, hfe⟩ := locallyFinite_graphSplitCell 𝒦 𝒦' x hx
+  obtain ⟨Vf, hVf, hff⟩ := locallyFinite_graphResidualCell 𝒦 𝒦' 3 x hx
+  obtain ⟨Vt, hVt, hft⟩ := locallyFinite_graphResidualCell 𝒦 𝒦' 4 x hx
   let Av := {w : VertexIndex 𝒦 𝒦' |
-    (section34GraphVertexCell 𝒦 𝒦' w ∩ Vv).Nonempty}
+    (graphVertexCell 𝒦 𝒦' w ∩ Vv).Nonempty}
   let Ae := {e : EdgeIndex 𝒦 𝒦' |
-    (section34GraphSplitCell 𝒦 𝒦' e ∩ Ve).Nonempty}
+    (graphSplitCell 𝒦 𝒦' e ∩ Ve).Nonempty}
   let Af := {s : SimplexIndex 𝒦 3 |
-    (section34GraphResidualCell 𝒦 𝒦' s.1 ∩ Vf).Nonempty}
+    (graphResidualCell 𝒦 𝒦' s.1 ∩ Vf).Nonempty}
   let At := {t : SimplexIndex 𝒦 4 |
-    (section34GraphResidualCell 𝒦 𝒦' t.1 ∩ Vt).Nonempty}
+    (graphResidualCell 𝒦 𝒦' t.1 ∩ Vt).Nonempty}
   have hfp : {p : PatchIndex 𝒦 𝒦' | p.1 ∈ At ×ˢ Av}.Finite :=
     (hft.prod hfv).preimage Subtype.val_injective.injOn
   have hfa : {a : ArcIndex 𝒦 𝒦' | a.1 ∈ Af ×ˢ Av}.Finite :=
@@ -123,17 +123,17 @@ private theorem locallyFinite_section34GraphCutFamily
 private theorem iUnion_section34GraphCutFamily [FiniteDimensional ℝ Ea]
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex) :
-    (⋃ l, section34GraphCutFamily 𝒦 𝒦' l) = U := by
+    (⋃ l, graphCutFamily 𝒦 𝒦' l) = U := by
   apply Subset.antisymm (iUnion_subset section34GraphCutFamily_subset)
-  apply (eq_iUnion_section34GraphVertexCell_union_residuals 𝒦 𝒦' hK).subset.trans
+  apply (eq_iUnion_graphVertexCell_union_residuals 𝒦 𝒦' hK).subset.trans
   refine union_subset (iUnion_subset fun w => ?_) (iUnion_subset fun t => ?_)
-  · exact subset_iUnion (section34GraphCutFamily 𝒦 𝒦') (.vertexBall w)
-  · exact subset_iUnion (section34GraphCutFamily 𝒦 𝒦') (.tetraBall t)
+  · exact subset_iUnion (graphCutFamily 𝒦 𝒦') (.vertexBall w)
+  · exact subset_iUnion (graphCutFamily 𝒦 𝒦') (.tetraBall t)
 
-theorem section34GraphCutFamily_source_clauses [FiniteDimensional ℝ Ea]
+theorem graphCutFamily_source_clauses [FiniteDimensional ℝ Ea]
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hK : IsCombinatorialManifoldWithBoundary 3 𝒦.complex) :
-    let src := section34GraphCutFamily 𝒦 𝒦'
+    let src := graphCutFamily 𝒦 𝒦'
     (∀ x ∈ U, ∃ V ∈ 𝓝 x, {l | (src l ∩ V).Nonempty}.Finite) ∧
     (⋃ l, src l) = U ∧
     (∀ a : ArcIndex 𝒦 𝒦',
@@ -152,7 +152,7 @@ theorem section34GraphCutFamily_source_clauses [FiniteDimensional ℝ Ea]
       ¬ Incident w.1 t.1 → src (.tetraBall t) ∩ src (.vertexBall w) = ∅) ∧
     (∀ (t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦'),
       ¬ Incident e.1 t.1 → src (.tetraBall t) ∩ src (.splitDisk e) = ∅) ∧
-    (∀ l, ∃ m, section34Dim m = 3 ∧ src l ⊆ src m) ∧
+    (∀ l, ∃ m, dim m = 3 ∧ src l ⊆ src m) ∧
     (∀ s : SimplexIndex 𝒦 3, src (.faceDisk s) ⊆ simplexBody 𝒦 s.1) ∧
     (∀ t : SimplexIndex 𝒦 4, src (.tetraBall t) ⊆ CarrierSupport 𝒦 t.1) ∧
     (∀ w : VertexIndex 𝒦 𝒦', simplexBody 𝒦' w.1 ⊆ src (.vertexBall w)) ∧
@@ -171,12 +171,12 @@ theorem section34GraphCutFamily_source_clauses [FiniteDimensional ℝ Ea]
     obtain ⟨t, ht, hst, hcard⟩ := 𝒦.exists_face_superset_card_eq hK s.2.1
     exact ⟨⟨t, ht, hcard⟩, fun p hp => subset_convexHull ℝ _ (hst hp)⟩
   have hsplit : ∀ e : EdgeIndex 𝒦 𝒦', ∃ w : VertexIndex 𝒦 𝒦',
-      section34GraphSplitCell 𝒦 𝒦' e ⊆ section34GraphVertexCell 𝒦 𝒦' w := by
+      graphSplitCell 𝒦 𝒦' e ⊆ graphVertexCell 𝒦 𝒦' w := by
     intro e
-    obtain ⟨w, w', -, -, heq⟩ := exists_section34GraphSplitCell_endpoints hsub hmap e
+    obtain ⟨w, w', -, -, heq⟩ := exists_graphSplitCell_endpoints hsub hmap e
     exact ⟨w, heq.subset.trans inter_subset_left⟩
-  have hdim : ∀ l : CutLabelOf 𝒦 𝒦', ∃ m, section34Dim m = 3 ∧
-      section34GraphCutFamily 𝒦 𝒦' l ⊆ section34GraphCutFamily 𝒦 𝒦' m := by
+  have hdim : ∀ l : CutLabelOf 𝒦 𝒦', ∃ m, dim m = 3 ∧
+      graphCutFamily 𝒦 𝒦' l ⊆ graphCutFamily 𝒦 𝒦' m := by
     intro l
     cases l with
     | vertexBall w => exact ⟨.vertexBall w, rfl, subset_rfl⟩
@@ -186,7 +186,7 @@ theorem section34GraphCutFamily_source_clauses [FiniteDimensional ℝ Ea]
       exact ⟨.vertexBall w, rfl, hw⟩
     | faceDisk s =>
       obtain ⟨t, ht⟩ := htop s
-      exact ⟨.tetraBall t, rfl, section34GraphResidualCell_mono_of_incident ht⟩
+      exact ⟨.tetraBall t, rfl, graphResidualCell_mono_of_incident ht⟩
     | patch x => exact ⟨.tetraBall x.1.1, rfl, inter_subset_left⟩
     | faceArc a => exact ⟨.vertexBall a.1.2, rfl, inter_subset_left⟩
     | edgeArc i => exact ⟨.tetraBall i.1.1, rfl, inter_subset_left⟩
@@ -195,19 +195,19 @@ theorem section34GraphCutFamily_source_clauses [FiniteDimensional ℝ Ea]
       exact ⟨.vertexBall w, rfl, inter_subset_left.trans hw⟩
   exact ⟨locallyFinite_section34GraphCutFamily 𝒦 𝒦', iUnion_section34GraphCutFamily 𝒦 𝒦' hK,
     fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl,
-    fun s w => section34GraphResidualCell_inter_vertex_eq_empty_of_not_incident
+    fun s w => graphResidualCell_inter_vertex_eq_empty_of_not_incident
       hsub hmap s.2.1 w,
-    fun s e => section34GraphResidualCell_inter_split_eq_empty_of_not_incident
+    fun s e => graphResidualCell_inter_split_eq_empty_of_not_incident
       hsub hmap s.2.1 e,
-    fun t w => section34GraphResidualCell_inter_vertex_eq_empty_of_not_incident
+    fun t w => graphResidualCell_inter_vertex_eq_empty_of_not_incident
       hsub hmap t.2.1 w,
-    fun t e => section34GraphResidualCell_inter_split_eq_empty_of_not_incident
+    fun t e => graphResidualCell_inter_split_eq_empty_of_not_incident
       hsub hmap t.2.1 e,
-    hdim, fun s => section34GraphResidualCell_subset_simplexBody s.2.1,
-    fun t => section34GraphResidualCell_subset_carrierSupport t.2.1,
-    simplexBody_subset_section34GraphVertexCell,
-    vertex_subset_edge_of_section34GraphVertexCell_inter_splitCell_nonempty hsub hmap,
-    exists_section34GraphSplitCell_endpoints hsub hmap,
-    fun _ _ => section34GraphResidualCell_mono_of_incident, htop⟩
+    hdim, fun s => graphResidualCell_subset_simplexBody s.2.1,
+    fun t => graphResidualCell_subset_carrierSupport t.2.1,
+    simplexBody_subset_graphVertexCell,
+    vertex_subset_edge_of_graphVertexCell_inter_splitCell_nonempty hsub hmap,
+    exists_graphSplitCell_endpoints hsub hmap,
+    fun _ _ => graphResidualCell_mono_of_incident, htop⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

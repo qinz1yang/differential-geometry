@@ -36,7 +36,7 @@ theorem exists_splitDisk_src_eq_inter_vertexBall
   obtain ⟨-, -, -, hcell, -, hinter, hdim, -, -, harc, hmark, hpatch, hedge,
     hfaceVertex, -, htetraVertex, -, -, -, -, -, hvertexEdge, hends, -, -⟩ := id hcut
   have hsameDim (l m : CutLabelOf 𝒦 𝒦')
-      (hd : section34Dim l = section34Dim m) (hsub : src l ⊆ src m) : l = m := by
+      (hd : dim l = dim m) (hsub : src l ⊆ src m) : l = m := by
     rcases hdim m l hsub with heq | hlt
     · exact heq
     · rw [hd] at hlt
@@ -58,7 +58,7 @@ theorem exists_splitDisk_src_eq_inter_vertexBall
       exact fun y hy => ⟨hsub hy, hy⟩
     rcases hdim (Label.faceArc a) (Label.faceDisk s) hsubArc with heq | hlt
     · cases heq
-    · simp only [section34Dim] at hlt
+    · simp only [dim] at hlt
       omega
   have hpatchVertex (p : PatchIndex 𝒦 𝒦')
       (v : VertexIndex 𝒦 𝒦')

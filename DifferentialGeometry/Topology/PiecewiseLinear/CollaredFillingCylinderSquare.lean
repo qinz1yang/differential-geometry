@@ -8,46 +8,46 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-noncomputable def section34SquareShellScalar (c x t : ℝ) : ℝ :=
+noncomputable def squareShellScalar (c x t : ℝ) : ℝ :=
   max (x - t) ((1 + 2 * c) * x + t - 2 * c)
 
-noncomputable def section34SquareShellFlatten (c : ℝ) (z : (ℝ × ℝ) × ℝ) : ℝ × ℝ :=
-  (section34SquareShellScalar c z.1.1 z.2, section34SquareShellScalar c z.1.2 z.2)
+noncomputable def squareShellFlatten (c : ℝ) (z : (ℝ × ℝ) × ℝ) : ℝ × ℝ :=
+  (squareShellScalar c z.1.1 z.2, squareShellScalar c z.1.2 z.2)
 
 private theorem scalar_zero {c x : ℝ} (hc : 0 ≤ c) (hx : x ∈ Icc (0 : ℝ) 1) :
-    section34SquareShellScalar c x 0 = x := by
-  unfold section34SquareShellScalar
+    squareShellScalar c x 0 = x := by
+  unfold squareShellScalar
   rw [sub_zero, add_zero, max_eq_left]
   nlinarith [hx.2]
 
 private theorem scalar_endpoints {c t : ℝ} (ht : t ∈ Icc (0 : ℝ) c) :
-    section34SquareShellScalar c 0 t = -t ∧
-      section34SquareShellScalar c 1 t = 1 + t := by
-  unfold section34SquareShellScalar
+    squareShellScalar c 0 t = -t ∧
+      squareShellScalar c 1 t = 1 + t := by
+  unfold squareShellScalar
   constructor
   · rw [zero_sub, mul_zero, zero_add, max_eq_left (by linarith [ht.2])]
   · rw [mul_one, max_eq_right (by linarith [ht.1])]
     ring
 
 private theorem scalar_strictMono {c t : ℝ} (hc : 0 ≤ c) :
-    StrictMono (fun x => section34SquareShellScalar c x t) := by
+    StrictMono (fun x => squareShellScalar c x t) := by
   intro x y hxy
-  unfold section34SquareShellScalar
+  unfold squareShellScalar
   exact max_lt_max (by linarith) (by nlinarith)
 
 private theorem scalar_bounds {c t x : ℝ} (hc : 0 ≤ c) (ht : t ∈ Icc (0 : ℝ) c)
     (hx : x ∈ Icc (0 : ℝ) 1) :
-    section34SquareShellScalar c x t ∈ Icc (-t) (1 + t) := by
+    squareShellScalar c x t ∈ Icc (-t) (1 + t) := by
   obtain ⟨hzero, hone⟩ := scalar_endpoints ht
   exact ⟨hzero ▸ (scalar_strictMono hc).monotone hx.1,
     hone ▸ (scalar_strictMono hc).monotone hx.2⟩
 
 private theorem scalar_surj {c t : ℝ} (ht : t ∈ Icc (0 : ℝ) c) :
-    SurjOn (fun x => section34SquareShellScalar c x t) (Icc (0 : ℝ) 1)
+    SurjOn (fun x => squareShellScalar c x t) (Icc (0 : ℝ) 1)
       (Icc (-t) (1 + t)) := by
   obtain ⟨hzero, hone⟩ := scalar_endpoints ht
-  have hcont : Continuous (fun x => section34SquareShellScalar c x t) := by
-    unfold section34SquareShellScalar
+  have hcont : Continuous (fun x => squareShellScalar c x t) := by
+    unfold squareShellScalar
     fun_prop
   have h := intermediate_value_Icc (by norm_num : (0 : ℝ) ≤ 1) hcont.continuousOn
   rw [hzero, hone] at h
@@ -68,15 +68,15 @@ private theorem frontier_square {p : ℝ × ℝ} :
     · exact Or.inl ⟨hx, Or.inl h⟩
     · exact Or.inl ⟨hx, Or.inr h⟩
 
-theorem isPiecewiseAffineOn_section34SquareShellFlatten (c : ℝ) :
-    IsPiecewiseAffineOn (section34SquareShellFlatten c) univ := by
+theorem isPiecewiseAffineOn_squareShellFlatten (c : ℝ) :
+    IsPiecewiseAffineOn (squareShellFlatten c) univ := by
   let X : ((ℝ × ℝ) × ℝ) →ₗ[ℝ] ℝ :=
     (LinearMap.fst ℝ ℝ ℝ).comp (LinearMap.fst ℝ (ℝ × ℝ) ℝ)
   let Y : ((ℝ × ℝ) × ℝ) →ₗ[ℝ] ℝ :=
     (LinearMap.snd ℝ ℝ ℝ).comp (LinearMap.fst ℝ (ℝ × ℝ) ℝ)
   let T : ((ℝ × ℝ) × ℝ) →ₗ[ℝ] ℝ := LinearMap.snd ℝ (ℝ × ℝ) ℝ
   have h (Z : ((ℝ × ℝ) × ℝ) →ₗ[ℝ] ℝ) :
-      IsPiecewiseAffineOn (fun z => section34SquareShellScalar c (Z z) z.2) univ := by
+      IsPiecewiseAffineOn (fun z => squareShellScalar c (Z z) z.2) univ := by
     let L : ((ℝ × ℝ) × ℝ) →ᵃ[ℝ] ℝ := Z.toAffineMap - T.toAffineMap
     let R : ((ℝ × ℝ) × ℝ) →ᵃ[ℝ] ℝ :=
       (1 + 2 * c) • Z.toAffineMap + T.toAffineMap - AffineMap.const ℝ _ (2 * c)
@@ -84,37 +84,37 @@ theorem isPiecewiseAffineOn_section34SquareShellFlatten (c : ℝ) :
       (isPiecewiseAffineOn_of_affine R isOpen_univ)
   exact (h X).prod_mk (h Y)
 
-theorem section34_square_shell_flatten_zero {c : ℝ} (hc : 0 ≤ c) {p : ℝ × ℝ}
+theorem square_shell_flatten_zero {c : ℝ} (hc : 0 ≤ c) {p : ℝ × ℝ}
     (hp : p ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) :
-    section34SquareShellFlatten c (p, 0) = p :=
+    squareShellFlatten c (p, 0) = p :=
   Prod.ext (scalar_zero hc hp.1) (scalar_zero hc hp.2)
 
 private theorem boundary_height_le {c t s : ℝ} {p : ℝ × ℝ}
     (hp : p ∈ frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1))
     (ht : t ∈ Icc (0 : ℝ) c)
-    (hbound : section34SquareShellFlatten c (p, t) ∈ Icc (-s) (1 + s) ×ˢ Icc (-s) (1 + s)) :
+    (hbound : squareShellFlatten c (p, t) ∈ Icc (-s) (1 + s) ×ˢ Icc (-s) (1 + s)) :
     t ≤ s := by
   obtain ⟨hzero, hone⟩ := scalar_endpoints ht
   rcases frontier_square.mp hp with ⟨_, h | h | h | h⟩
   · have hx := hbound.1.1
-    change -s ≤ section34SquareShellScalar c p.1 t at hx
+    change -s ≤ squareShellScalar c p.1 t at hx
     rw [h, hzero] at hx
     linarith
   · have hx := hbound.1.2
-    change section34SquareShellScalar c p.1 t ≤ 1 + s at hx
+    change squareShellScalar c p.1 t ≤ 1 + s at hx
     rw [h, hone] at hx
     linarith
   · have hy := hbound.2.1
-    change -s ≤ section34SquareShellScalar c p.2 t at hy
+    change -s ≤ squareShellScalar c p.2 t at hy
     rw [h, hzero] at hy
     linarith
   · have hy := hbound.2.2
-    change section34SquareShellScalar c p.2 t ≤ 1 + s at hy
+    change squareShellScalar c p.2 t ≤ 1 + s at hy
     rw [h, hone] at hy
     linarith
 
-theorem isPLHomeomorphOn_section34SquareShellFlatten {c : ℝ} (hc : 0 < c) :
-    IsPLHomeomorphOn (section34SquareShellFlatten c)
+theorem isPLHomeomorphOn_squareShellFlatten {c : ℝ} (hc : 0 < c) :
+    IsPLHomeomorphOn (squareShellFlatten c)
       (((Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) ×ˢ {(0 : ℝ)}) ∪
         frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) ×ˢ Icc 0 c)
       (Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)) := by
@@ -129,37 +129,37 @@ theorem isPLHomeomorphOn_section34SquareShellFlatten {c : ℝ} (hc : 0 < c) :
       exact ⟨le_rfl, hc.le⟩
     · exact ⟨isPLBall_unit_square.isPolyhedron.isClosed.frontier_subset hz.1, hz.2⟩
   have hbounds {z : (ℝ × ℝ) × ℝ} (hz : z ∈ D) :
-      section34SquareShellFlatten c z ∈ Icc (-z.2) (1 + z.2) ×ˢ Icc (-z.2) (1 + z.2) :=
+      squareShellFlatten c z ∈ Icc (-z.2) (1 + z.2) ×ˢ Icc (-z.2) (1 + z.2) :=
     ⟨scalar_bounds hc.le (hmem hz).2 (hmem hz).1.1,
       scalar_bounds hc.le (hmem hz).2 (hmem hz).1.2⟩
   have hheight {z w : (ℝ × ℝ) × ℝ} (hz : z ∈ D) (hw : w ∈ D)
-      (heq : section34SquareShellFlatten c z = section34SquareShellFlatten c w) :
+      (heq : squareShellFlatten c z = squareShellFlatten c w) :
       z.2 ≤ w.2 := by
     rcases hz with hz | hz
     · rw [show z.2 = 0 from hz.2]
       exact (hmem hw).2.1
     · exact boundary_height_le hz.1 hz.2 (heq ▸ hbounds hw)
-  have hinj : InjOn (section34SquareShellFlatten c) D := by
+  have hinj : InjOn (squareShellFlatten c) D := by
     intro z hz w hw heq
     have ht := le_antisymm (hheight hz hw heq) (hheight hw hz heq.symm)
     apply Prod.ext _ ht
     apply Prod.ext
     · apply (scalar_strictMono hc.le (t := z.2)).injective
-      simpa only [section34SquareShellFlatten, ht] using congrArg Prod.fst heq
+      simpa only [squareShellFlatten, ht] using congrArg Prod.fst heq
     · apply (scalar_strictMono hc.le (t := z.2)).injective
-      simpa only [section34SquareShellFlatten, ht] using congrArg Prod.snd heq
-  have hmaps : MapsTo (section34SquareShellFlatten c) D
+      simpa only [squareShellFlatten, ht] using congrArg Prod.snd heq
+  have hmaps : MapsTo (squareShellFlatten c) D
       (Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)) := by
     intro z hz
     have hb := hbounds hz
     have ht := (hmem hz).2.2
     exact ⟨⟨by linarith [hb.1.1], by linarith [hb.1.2]⟩,
       by linarith [hb.2.1], by linarith [hb.2.2]⟩
-  have hsurj : SurjOn (section34SquareShellFlatten c) D
+  have hsurj : SurjOn (squareShellFlatten c) D
       (Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)) := by
     rintro ⟨x, y⟩ hxy
     by_cases hp : (x, y) ∈ P
-    · exact ⟨((x, y), 0), Or.inl ⟨hp, rfl⟩, section34_square_shell_flatten_zero hc.le hp⟩
+    · exact ⟨((x, y), 0), Or.inl ⟨hp, rfl⟩, square_shell_flatten_zero hc.le hp⟩
     · let t := max (max (-x) (x - 1)) (max (-y) (y - 1))
       have hx₀ : -x ≤ t := (le_max_left _ _).trans (le_max_left _ _)
       have hx₁ : x - 1 ≤ t := (le_max_right _ _).trans (le_max_left _ _)
@@ -194,7 +194,7 @@ theorem isPLHomeomorphOn_section34SquareShellFlatten {c : ℝ} (hc : 0 < c) :
               (hin (hvy.trans (by dsimp only; rw [hone]; change t = _ at ht; linarith)))))
       exact ⟨((u, v), t), Or.inr ⟨hbd, ht₀, ht₁⟩, Prod.ext hux hvy⟩
   exact isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hD.isPolyhedron
-    ((isPiecewiseAffineOn_section34SquareShellFlatten c).mono_of_isPolyhedron
+    ((isPiecewiseAffineOn_squareShellFlatten c).mono_of_isPolyhedron
       hD.isPolyhedron (subset_univ _)) ⟨hmaps, hinj, hsurj⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

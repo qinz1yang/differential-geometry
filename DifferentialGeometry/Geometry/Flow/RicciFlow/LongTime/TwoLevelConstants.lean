@@ -282,7 +282,7 @@ theorem hpbaseTwoLevel (P : OrientedThreeStage.{u}) (g : P.Metric) :
   hpbaseTwoLevel_of_accuracy P g (hpbase_accuracy P g) epsW.{u}
     epsW_pos.{u}
 
-theorem a12EnhancedFull_of_chain_cone {pBase : CutoffParameters}
+theorem enhanced_surgery_full_existence_of_chain_and_cone {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})

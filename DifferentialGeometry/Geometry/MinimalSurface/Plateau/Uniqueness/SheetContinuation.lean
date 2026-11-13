@@ -4,8 +4,7 @@ public import DifferentialGeometry.Analysis.Complex.StrictRadius
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicConformalOrientation
 public import DifferentialGeometry.Geometry.Measure.Area.Positivity
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetCoverR5
-
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.SheetCover
 @[expose] public section
 
 set_option autoImplicit false

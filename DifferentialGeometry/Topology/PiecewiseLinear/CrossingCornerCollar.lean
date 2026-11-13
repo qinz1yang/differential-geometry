@@ -98,23 +98,23 @@ theorem IsCylindricalDiagram.exists_crossing_corner_collar
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f spliceSquare C)
     (hends : ∀ p ∈ spliceSquare, f (p, 0) = f (p, 1)) (a b : Bool) :
-    let L := section34CornerBase a b
+    let L := cornerBase a b
     let B := f '' (L ×ˢ Icc (0 : ℝ) 1)
-    let Q := section34CornerPush a b '' (L ×ˢ Icc (0 : ℝ) 1)
+    let Q := cornerPush a b '' (L ×ˢ Icc (0 : ℝ) 1)
     ∃ ρ : E × ℝ → E,
       IsPLHomeomorphOn ρ (B ×ˢ Icc (0 : ℝ) 1) (f '' (Q ×ˢ Icc (0 : ℝ) 1)) ∧
       (∀ y ∈ B, ρ (y, 0) = y) ∧
       (∀ p ∈ L, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
-        ρ (f (p, s), t) = f (section34CornerPush a b (p, t), s)) ∧
+        ρ (f (p, s), t) = f (cornerPush a b (p, t), s)) ∧
       f '' (Q ×ˢ Icc (0 : ℝ) 1) ⊆ C := by
   dsimp only
-  have hL := section34_corner_base_isPolyhedron a b
-  have hLP := (section34_corner_base_subset a b).trans
-    (section34_crossing_quadrant_subset_square a b)
-  have hpush := section34_corner_push_isPLHomeomorphOn a b
+  have hL := corner_base_isPolyhedron a b
+  have hLP := (corner_base_subset a b).trans
+    (crossing_quadrant_subset_square a b)
+  have hpush := corner_push_isPLHomeomorphOn a b
   apply hf.exists_collar_of_base_embedding hends hL hLP hpush
   · rintro _ ⟨z, hz, rfl⟩
-    exact section34_crossing_quadrant_subset_square a b (section34_corner_push_mapsTo a b hz)
-  · exact fun p _ => section34_corner_push_zero a b p
+    exact crossing_quadrant_subset_square a b (corner_push_mapsTo a b hz)
+  · exact fun p _ => corner_push_zero a b p
 
 end DifferentialGeometry.Topology.PiecewiseLinear

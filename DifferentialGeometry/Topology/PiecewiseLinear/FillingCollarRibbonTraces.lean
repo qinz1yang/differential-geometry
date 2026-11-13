@@ -12,13 +12,13 @@ open scoped Pointwise
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 private theorem corner_smul_mem (a b : Bool) {p : ℝ × ℝ} {t : ℝ}
-    (hp : p ∈ section34CornerBase a b) (ht : t ∈ Icc (0 : ℝ) 1) :
-    t • p ∈ section34CornerBase a b := by
+    (hp : p ∈ cornerBase a b) (ht : t ∈ Icc (0 : ℝ) 1) :
+    t • p ∈ cornerBase a b := by
   rcases p with ⟨x, y⟩
   cases a <;> cases b <;> rcases hp with ⟨hx, hy⟩ | ⟨hx, hy⟩
   all_goals
     simp only [Bool.false_eq_true, ↓reduceIte, mem_Icc, mem_singleton_iff] at hx hy
-    simp only [section34CornerBase, Bool.false_eq_true, ↓reduceIte, Prod.smul_mk,
+    simp only [cornerBase, Bool.false_eq_true, ↓reduceIte, Prod.smul_mk,
       smul_eq_mul, mem_union, mem_prod, mem_Icc, mem_singleton_iff]
     first
     | left; refine ⟨⟨?_, ?_⟩, ?_⟩ <;> nlinarith [ht.1, ht.2]
@@ -28,25 +28,25 @@ theorem IsCylindricalDiagram.exists_short_corner_strip_in_neighborhood
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : (ℝ × ℝ) × ℝ → E} {C S L : Set E}
     (hf : IsCylindricalDiagram f spliceSquare C) (a b : Bool)
-    (hB : f '' (section34CornerBase a b ×ˢ Icc (0 : ℝ) 1) ⊆ S)
-    (hL : L ∈ 𝓝ˢ[S] (f '' section34MarkedAxis)) :
+    (hB : f '' (cornerBase a b ×ˢ Icc (0 : ℝ) 1) ⊆ S)
+    (hL : L ∈ 𝓝ˢ[S] (f '' markedAxis)) :
     ∃ d : ℝ, 0 < d ∧ d ≤ 1 ∧
-      ∀ p ∈ section34CornerBase a b, ∀ s ∈ Icc (0 : ℝ) 1,
+      ∀ p ∈ cornerBase a b, ∀ s ∈ Icc (0 : ℝ) 1,
         ∀ t ∈ Icc (0 : ℝ) d, f (t • p, s) ∈ L := by
   classical
-  let C : Set (ℝ × ℝ) := section34CornerBase a b
+  let C : Set (ℝ × ℝ) := cornerBase a b
   let Z : Type _ := ↥(Icc (0 : ℝ) 1)
   let _ : CompactSpace Z := isCompact_iff_compactSpace.mp isCompact_Icc
   let F : (ℝ × ℝ) × Z → E := fun q => f (q.1, q.2.1)
-  have hC : IsCompact C := (section34_corner_base_isPolyhedron a b).isCompact
+  have hC : IsCompact C := (corner_base_isPolyhedron a b).isCompact
   have hstar : ∀ t ∈ Icc (0 : ℝ) 1, t • C ⊆ C := by
     intro t ht p hp
     obtain ⟨y, hyC, rfl⟩ := mem_smul_set.mp hp
     exact corner_smul_mem a b hyC ht
   have h0C : (0 : ℝ × ℝ) ∈ C := by
-    cases a <;> cases b <;> norm_num [C, section34CornerBase]
+    cases a <;> cases b <;> norm_num [C, cornerBase]
   have hKC : C ×ˢ Icc (0 : ℝ) 1 ⊆ spliceCylinder := prod_mono
-    ((section34_corner_base_subset a b).trans (section34_crossing_quadrant_subset_square a b))
+    ((corner_base_subset a b).trans (crossing_quadrant_subset_square a b))
     subset_rfl
   have hcont : ContinuousOn F (C ×ˢ (Set.univ : Set Z)) := by
     have hmap : ContinuousOn (fun q : (ℝ × ℝ) × Z => ((q.1 : ℝ × ℝ), (q.2 : ℝ)))
@@ -59,7 +59,7 @@ theorem IsCylindricalDiagram.exists_short_corner_strip_in_neighborhood
     rintro _ ⟨⟨p, s⟩, ⟨hp, hs⟩, rfl⟩
     exact hB (mem_image_of_mem f ⟨hp, s.2⟩)
   have himg : F '' (({0} : Set (ℝ × ℝ)) ×ˢ (Set.univ : Set Z)) =
-      f '' section34MarkedAxis := by
+      f '' markedAxis := by
     ext y
     constructor
     · rintro ⟨⟨p, s⟩, ⟨hp, hs⟩, rfl⟩
@@ -69,7 +69,7 @@ theorem IsCylindricalDiagram.exists_short_corner_strip_in_neighborhood
     · rintro ⟨x, hx, rfl⟩
       rcases x with ⟨p, t⟩
       obtain ⟨hp0, ht⟩ : p = 0 ∧ t ∈ Icc (0 : ℝ) 1 := by
-        simpa [section34MarkedAxis] using hx
+        simpa [markedAxis] using hx
       subst hp0
       exact ⟨(0, ⟨t, ht⟩), ⟨rfl, mem_univ _⟩, rfl⟩
   have hL : L ∈ 𝓝ˢ[S] (F '' (({0} : Set (ℝ × ℝ)) ×ˢ (Set.univ : Set Z))) := by
@@ -91,8 +91,8 @@ theorem IsCylindricalDiagram.exists_short_corner_strip_in_neighborhood
   simpa [F] using h
 
 private theorem corner_feet (a b : Bool) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    (0, if b then t / 2 else -t / 2) ∈ section34CornerBase a b ∧
-      (if a then t / 2 else -t / 2, 0) ∈ section34CornerBase a b := by
+    (0, if b then t / 2 else -t / 2) ∈ cornerBase a b ∧
+      (if a then t / 2 else -t / 2, 0) ∈ cornerBase a b := by
   constructor
   · right
     cases b <;> simp only [Bool.false_eq_true, ↓reduceIte, mem_prod, mem_singleton_iff,
@@ -102,7 +102,7 @@ private theorem corner_feet (a b : Bool) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) 
       mem_Icc, and_true] <;> constructor <;> linarith [ht.1, ht.2]
 
 private theorem corner_first_foot (a b : Bool) {p : ℝ × ℝ} {t : ℝ}
-    (hp : p ∈ section34CornerBase a b) (ht : 0 < t)
+    (hp : p ∈ cornerBase a b) (ht : 0 < t)
     (hy : p.2 = (if b then t / 2 else -t / 2)) :
     p = (0, if b then t / 2 else -t / 2) := by
   apply Prod.ext
@@ -113,7 +113,7 @@ private theorem corner_first_foot (a b : Bool) {p : ℝ × ℝ} {t : ℝ}
   · exact hy
 
 private theorem corner_second_foot (a b : Bool) {p : ℝ × ℝ} {t : ℝ}
-    (hp : p ∈ section34CornerBase a b) (ht : 0 < t)
+    (hp : p ∈ cornerBase a b) (ht : 0 < t)
     (hx : p.1 = (if a then t / 2 else -t / 2)) :
     p = (if a then t / 2 else -t / 2, 0) := by
   apply Prod.ext
@@ -124,30 +124,30 @@ private theorem corner_second_foot (a b : Bool) {p : ℝ × ℝ} {t : ℝ}
       cases a <;> simp only [Bool.false_eq_true, ↓reduceIte] at hx <;> linarith
 
 private theorem exterior_feet (a b : Bool) (t : ℝ) :
-    section34CornerExteriorPush a b ((0, if b then t / 2 else -t / 2), t) =
+    cornerExteriorPush a b ((0, if b then t / 2 else -t / 2), t) =
       ((if a then -t / 2 else t / 2), 0) ∧
-    section34CornerExteriorPush a b ((if a then t / 2 else -t / 2, 0), t) =
+    cornerExteriorPush a b ((if a then t / 2 else -t / 2, 0), t) =
       (0, if b then -t / 2 else t / 2) := by
   cases a <;> cases b <;>
-    simp [section34CornerExteriorPush, section34CornerPush, neg_div]
+    simp [cornerExteriorPush, cornerPush, neg_div]
 
-theorem section34_whole_collar_level_ribbon_traces
+theorem whole_collar_level_ribbon_traces
     {E M : Type*} {u : E → M} {ρ : E × ℝ → E}
     {f : Fin 2 → (ℝ × ℝ) × ℝ → E} {S L : Set E} {A B : Set M}
     (a b : Fin 2 → Bool) {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1)
-    (hbase : ∀ k, f k '' (section34CornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1) ⊆ S)
+    (hbase : ∀ k, f k '' (cornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1) ⊆ S)
     (hfeet : ∀ k, ∀ s ∈ Icc (0 : ℝ) 1,
       f k ((0, if b k then t / 2 else -t / 2), s) ∈ L ∧
       f k ((if a k then t / 2 else -t / 2, 0), s) ∈ L)
-    (hformula : ∀ k, ∀ p ∈ section34CornerBase (a k) (b k), ∀ s ∈ Icc (0 : ℝ) 1,
+    (hformula : ∀ k, ∀ p ∈ cornerBase (a k) (b k), ∀ s ∈ Icc (0 : ℝ) 1,
       f k (p, s) ∈ L →
-        ρ (f k (p, s), t) = f k (section34CornerExteriorPush (a k) (b k) (p, t), s))
+        ρ (f k (p, s), t) = f k (cornerExteriorPush (a k) (b k) (p, t), s))
     (hfull : ∀ x ∈ S,
       (u (ρ (x, t)) ∈ A ↔
-        ∃ k p s, p ∈ section34CornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
+        ∃ k p s, p ∈ cornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
           x = f k (p, s) ∧ x ∈ L ∧ p.2 = (if b k then t / 2 else -t / 2)) ∧
       (u (ρ (x, t)) ∈ B ↔
-        ∃ k p s, p ∈ section34CornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
+        ∃ k p s, p ∈ cornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
           x = f k (p, s) ∧ x ∈ L ∧ p.1 = (if a k then t / 2 else -t / 2))) :
     (u ∘ ρ) '' (S ×ˢ {t}) ∩ A =
       ⋃ k, (u ∘ f k) '' ({((if a k then -t / 2 else t / 2), 0)} ×ˢ Icc (0 : ℝ) 1) ∧
@@ -174,7 +174,7 @@ theorem section34_whole_collar_level_ribbon_traces
       subst p
       let q : ℝ × ℝ := (0, if b k then t / 2 else -t / 2)
       have hx := hbase k (mem_image_of_mem (f k)
-        (show (q, s) ∈ section34CornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1 from
+        (show (q, s) ∈ cornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1 from
           ⟨(hmem k).1, hs⟩))
       have heq : (u ∘ f k) (((if a k then -t / 2 else t / 2), 0), s) =
           u (ρ (f k (q, s), t)) := by
@@ -203,7 +203,7 @@ theorem section34_whole_collar_level_ribbon_traces
       subst p
       let q : ℝ × ℝ := (if a k then t / 2 else -t / 2, 0)
       have hx := hbase k (mem_image_of_mem (f k)
-        (show (q, s) ∈ section34CornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1 from
+        (show (q, s) ∈ cornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1 from
           ⟨(hmem k).2, hs⟩))
       have heq : (u ∘ f k) ((0, if b k then -t / 2 else t / 2), s) =
           u (ρ (f k (q, s), t)) := by
@@ -214,15 +214,15 @@ theorem section34_whole_collar_level_ribbon_traces
       exact ⟨⟨(f k (q, s), t), ⟨hx, rfl⟩, rfl⟩,
         (hfull _ hx).2.mpr ⟨k, q, s, (hmem k).2, hs, rfl, (hfeet k s hs).2, rfl⟩⟩
 
-theorem section34_positive_collar_disjoint_sheet_intersection
+theorem positive_collar_disjoint_sheet_intersection
     {E M : Type*} {u : E → M} {ρ : E × ℝ → E}
     {f : Fin 2 → (ℝ × ℝ) × ℝ → E} {S L : Set E} {A B : Set M}
     (a b : Fin 2 → Bool) {c : ℝ}
-    (hsecond : ∀ k, ∀ p ∈ section34CornerBase (a k) (b k), ∀ s ∈ Icc (0 : ℝ) 1,
+    (hsecond : ∀ k, ∀ p ∈ cornerBase (a k) (b k), ∀ s ∈ Icc (0 : ℝ) 1,
       f k (p, s) ∈ L → ∀ t ∈ Ioc (0 : ℝ) c,
         u (ρ (f k (p, s), t)) ∈ B → p.1 = (if a k then t / 2 else -t / 2))
     (hfirst : ∀ x ∈ S, ∀ t ∈ Ioc (0 : ℝ) c, u (ρ (x, t)) ∈ A →
-      ∃ k p s, p ∈ section34CornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
+      ∃ k p s, p ∈ cornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
         x = f k (p, s) ∧ x ∈ L ∧ p.2 = (if b k then t / 2 else -t / 2)) :
     Disjoint ((u ∘ ρ) '' (S ×ˢ Ioc (0 : ℝ) c)) (A ∩ B) := by
   apply disjoint_left.mpr

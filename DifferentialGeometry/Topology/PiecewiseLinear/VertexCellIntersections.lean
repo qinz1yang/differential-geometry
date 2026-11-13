@@ -22,7 +22,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 private theorem eq_of_source_subset_of_dim_le
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) {m l : CutLabelOf 𝒦 𝒦'}
-    (hml : src m ⊆ src l) (hd : section34Dim l ≤ section34Dim m) : m = l := by
+    (hml : src m ⊆ src l) (hd : dim l ≤ dim m) : m = l := by
   obtain ⟨-, -, -, -, -, -, hdim, -⟩ := hcut
   rcases hdim l m hml with heq | hlt
   · exact heq
@@ -85,7 +85,7 @@ private theorem not_faceDisk_subset_vertexBall
   have hsa : src (.faceDisk s) ⊆ src (.faceArc a) := by
     rw [harc a]
     exact fun y hy => ⟨hsub hy, hy⟩
-  have heq := eq_of_source_subset_of_dim_le hcut hsa (by simp [section34Dim])
+  have heq := eq_of_source_subset_of_dim_le hcut hsa (by simp [dim])
   cases heq
 
 theorem CutFrame.exists_edge_of_vertex_intersection
@@ -129,7 +129,7 @@ theorem CutFrame.exists_edge_of_vertex_intersection
     exact ⟨p.1.2, hvertexEdge w p.1.2 ⟨x, hx.1, hxD⟩,
       hvertexEdge w' p.1.2 ⟨x, hx.2, hxD⟩⟩
 
-theorem section34_vertex_cells_intersection_of_ne
+theorem vertex_cells_intersection_of_ne
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (ends : EdgeIndex 𝒦 𝒦' →
       VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
@@ -141,15 +141,15 @@ theorem section34_vertex_cells_intersection_of_ne
       ((w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1)) ∧
       src (.vertexBall w) ∩ src (.vertexBall w') = src (.splitDisk e) := by
   obtain ⟨e, hw, hw'⟩ := hcut.exists_edge_of_vertex_intersection hne hmeet
-  have hwends := eq_or_eq_of_section34VertexIndex_subset e (hends e).1 hw
-  have hwends' := eq_or_eq_of_section34VertexIndex_subset e (hends e).1 hw'
+  have hwends := eq_or_eq_of_vertexIndex_subset e (hends e).1 hw
+  have hwends' := eq_or_eq_of_vertexIndex_subset e (hends e).1 hw'
   rcases hwends with rfl | rfl <;> rcases hwends' with rfl | rfl
   · exact (hne rfl).elim
   · exact ⟨e, Or.inl ⟨rfl, rfl⟩, (hends e).2.symm⟩
   · exact ⟨e, Or.inr ⟨rfl, rfl⟩, (inter_comm _ _).trans (hends e).2.symm⟩
   · exact (hne rfl).elim
 
-theorem section34_vertex_cells_disjoint_of_nonadjacent
+theorem vertex_cells_disjoint_of_nonadjacent
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (ends : EdgeIndex 𝒦 𝒦' →
       VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
@@ -161,10 +161,10 @@ theorem section34_vertex_cells_disjoint_of_nonadjacent
     Disjoint (src (.vertexBall w)) (src (.vertexBall w')) := by
   apply Set.disjoint_left.mpr
   intro x hx hx'
-  obtain ⟨e, he, -⟩ := section34_vertex_cells_intersection_of_ne hcut ends hends hne ⟨x, hx, hx'⟩
+  obtain ⟨e, he, -⟩ := vertex_cells_intersection_of_ne hcut ends hends hne ⟨x, hx, hx'⟩
   exact hnadj ⟨e, he⟩
 
-theorem section34_vertex_cells_triple_inter_eq_empty
+theorem vertex_cells_triple_inter_eq_empty
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (ends : EdgeIndex 𝒦 𝒦' →
       VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
@@ -175,26 +175,26 @@ theorem section34_vertex_cells_triple_inter_eq_empty
     src (.vertexBall w₀) ∩ src (.vertexBall w₁) ∩ src (.vertexBall w₂) = ∅ := by
   apply eq_empty_iff_forall_notMem.mpr
   intro x hx
-  obtain ⟨e, he, heq⟩ := section34_vertex_cells_intersection_of_ne hcut ends hends h₀₁
+  obtain ⟨e, he, heq⟩ := vertex_cells_intersection_of_ne hcut ends hends h₀₁
     ⟨x, hx.1.1, hx.1.2⟩
-  obtain ⟨f, hf, hfq⟩ := section34_vertex_cells_intersection_of_ne hcut ends hends h₀₂
+  obtain ⟨f, hf, hfq⟩ := vertex_cells_intersection_of_ne hcut ends hends h₀₂
     ⟨x, hx.1.1, hx.2⟩
   have hef : e = f := by
     by_contra hne
-    exact Set.disjoint_left.mp (section34_splitDisks_disjoint hcut hne)
+    exact Set.disjoint_left.mp (splitDisks_disjoint hcut hne)
       (heq.subset hx.1) (hfq.subset ⟨hx.1.1, hx.2⟩)
   subst f
   apply h₁₂
   rcases he with ⟨he₀, he₁⟩ | ⟨he₀, he₁⟩ <;>
     rcases hf with ⟨hf₀, hf₁⟩ | ⟨hf₀, hf₁⟩ <;> simp_all
 
-theorem section34_graph_subset_vertex_interiors_union_splitDisks [T2Space M]
+theorem graph_subset_vertex_interiors_union_splitDisks [T2Space M]
     (hU : IsOpen U) (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
-      (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U) :
+      (cutNeighborhood src) (graphSkeletonSpace 𝒦) U) :
     graphSkeletonSpace 𝒦 ⊆ (⋃ w, interior (src (.vertexBall w))) ∪ ⋃ e, src (.splitDisk e) := by
   obtain ⟨-, -, -, hcell, -, -, -, hLF, -⟩ := id hcut
-  obtain ⟨ends, hends⟩ := exists_section34_edge_ends hcut
+  obtain ⟨ends, hends⟩ := exists_edge_ends hcut
   let F : VertexIndex 𝒦 𝒦' → Set U := fun w => Subtype.val ⁻¹' src (.vertexBall w)
   have hF : LocallyFinite F := by
     have hl : LocallyFinite (fun l : CutLabelOf 𝒦 𝒦' =>
@@ -207,7 +207,7 @@ theorem section34_graph_subset_vertex_interiors_union_splitDisks [T2Space M]
     exact hl.comp_injective (fun _ _ heq => Label.vertexBall.inj heq)
   have hFc (w) : IsClosed (F w) :=
     (hcell (.vertexBall w)).isCompact.isClosed.preimage continuous_subtype_val
-  have hgraphI : graphSkeletonSpace 𝒦 ⊆ interior (section34CutNeighborhood src) :=
+  have hgraphI : graphSkeletonSpace 𝒦 ⊆ interior (cutNeighborhood src) :=
     subset_interior_iff_mem_nhdsSet.mpr hN.mem_nhdsSet
   intro x hx
   by_cases hxD : x ∈ ⋃ e, src (.splitDisk e)
@@ -215,7 +215,7 @@ theorem section34_graph_subset_vertex_interiors_union_splitDisks [T2Space M]
   · obtain ⟨w, hxw⟩ := mem_iUnion.mp (interior_subset (hgraphI hx))
     have huniq (v) (hxv : x ∈ src (.vertexBall v)) : v = w := by
       by_contra hvw
-      obtain ⟨e, -, heq⟩ := section34_vertex_cells_intersection_of_ne hcut ends
+      obtain ⟨e, -, heq⟩ := vertex_cells_intersection_of_ne hcut ends
         (fun e => (hends e).2) hvw ⟨x, hxv, hxw⟩
       exact hxD (mem_iUnion.mpr ⟨e, heq.subset ⟨hxv, hxw⟩⟩)
     let J := {v : VertexIndex 𝒦 𝒦' // v ≠ w}
@@ -229,7 +229,7 @@ theorem section34_graph_subset_vertex_interiors_union_splitDisks [T2Space M]
       intro hxB
       obtain ⟨v, hxv⟩ := mem_iUnion.mp hxB
       exact v.2 (huniq v.1 hxv)
-    have hVC : V ∩ interior (section34CutNeighborhood src) ⊆ src (.vertexBall w) := by
+    have hVC : V ∩ interior (cutNeighborhood src) ⊆ src (.vertexBall w) := by
       rintro y ⟨⟨z, hz, rfl⟩, hyN⟩
       obtain ⟨v, hv⟩ := mem_iUnion.mp (interior_subset hyN)
       by_cases hvw : v = w

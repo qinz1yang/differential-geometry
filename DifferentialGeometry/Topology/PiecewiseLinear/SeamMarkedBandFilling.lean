@@ -43,15 +43,15 @@ def SeamMarkedBandFilling {M : Type*}
           IsPolyhedron (C k) ∧ C k ⊆ interior P ∧
           IsCylindricalDiagram (f k) spliceSquare (C k) ∧
           (∀ x ∈ spliceSquare, f k (x, 0) = f k (x, 1)) ∧
-          u '' (f k '' section34MarkedAxis) = ![J₀, J₁] k ∧
-          u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) = u '' C k ∩ As ∧
-          u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) = u '' C k ∩ Bs ∧
-          (∀ l : Fin 4, u '' (f k '' section34MarkedRibbon l) = u '' C k ∩
+          u '' (f k '' markedAxis) = ![J₀, J₁] k ∧
+          u '' (f k '' (markedRibbon 0 ∪ markedRibbon 2)) = u '' C k ∩ As ∧
+          u '' (f k '' (markedRibbon 1 ∪ markedRibbon 3)) = u '' C k ∩ Bs ∧
+          (∀ l : Fin 4, u '' (f k '' markedRibbon l) = u '' C k ∩
             ![As ∩ Cq, Bs ∩ Cp, As \ interior Cq, Bs \ interior Cp] l) ∧
           u '' C k ⊆ interior S ∧ ![J₀, J₁] k ⊆ interior (u '' C k) ∧
-          f k '' (section34CrossingQuadrant (α k) (β k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R.space) ∧
-        let J := (f 0 '' section34MarkedAxis) ∪ (f 1 '' section34MarkedAxis)
-        let B := fun k => f k '' (section34CornerBase (α k) (β k) ×ˢ Icc (0 : ℝ) 1)
+          f k '' (crossingQuadrant (α k) (β k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R.space) ∧
+        let J := (f 0 '' markedAxis) ∪ (f 1 '' markedAxis)
+        let B := fun k => f k '' (cornerBase (α k) (β k) ×ˢ Icc (0 : ℝ) 1)
         ∃ (c : ℝ) (L : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
           (W : Set (EuclideanSpace ℝ (Fin 3)))
           (ρ : EuclideanSpace ℝ (Fin 3) × ℝ → EuclideanSpace ℝ (Fin 3))
@@ -62,7 +62,7 @@ def SeamMarkedBandFilling {M : Type*}
           (∀ z ∈ V', H (z, 0) = H (z, 1)) ∧
           EqOn H g (V ×ˢ Icc (0 : ℝ) 1) ∧
           (∀ p ∈ frontier V, ∀ t ∈ Icc (0 : ℝ) c, ∀ s ∈ Icc (0 : ℝ) 1,
-            H (section34SquareShellFlatten c (p, t), s) = ρ (g (p, s), t)) ∧
+            H (squareShellFlatten c (p, t), s) = ρ (g (p, s), t)) ∧
           u '' (R.space ∪ W) ⊆ interior S ∧
           0 < c ∧ c ≤ 1 ∧ L.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 2 L ∧
           L.space ⊆ frontier R.space ∩ (B 0 ∪ B 1) ∧ J ⊆ L.space ∧
@@ -72,19 +72,19 @@ def SeamMarkedBandFilling {M : Type*}
           IsPLHomeomorphOn ρ (frontier R.space ×ˢ Icc (0 : ℝ) c) W ∧
           (∀ x ∈ frontier R.space, ρ (x, 0) = x) ∧ W ∩ R.space = frontier R.space ∧
           MapsTo ρ (frontier R.space ×ˢ Ioc (0 : ℝ) c) (interior P \ R.space) ∧
-          (∀ k, ∀ p ∈ section34CornerBase (α k) (β k), ∀ s ∈ Icc (0 : ℝ) 1,
+          (∀ k, ∀ p ∈ cornerBase (α k) (β k), ∀ s ∈ Icc (0 : ℝ) 1,
             f k (p, s) ∈ L.space → ∀ t ∈ Icc (0 : ℝ) c,
-              ρ (f k (p, s), t) = f k (section34CornerExteriorPush (α k) (β k) (p, t), s) ∧
+              ρ (f k (p, s), t) = f k (cornerExteriorPush (α k) (β k) (p, t), s) ∧
               (u (ρ (f k (p, s), t)) ∈ As ↔
                 p.2 = (if β k then t / 2 else -t / 2)) ∧
               (u (ρ (f k (p, s), t)) ∈ Bs ↔
                 p.1 = (if α k then t / 2 else -t / 2))) ∧
           (∀ x ∈ frontier R.space, ∀ t ∈ Ioc (0 : ℝ) c,
             (u (ρ (x, t)) ∈ As ↔
-              ∃ k p s, p ∈ section34CornerBase (α k) (β k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
+              ∃ k p s, p ∈ cornerBase (α k) (β k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
                 x = f k (p, s) ∧ x ∈ L.space ∧ p.2 = (if β k then t / 2 else -t / 2)) ∧
             (u (ρ (x, t)) ∈ Bs ↔
-              ∃ k p s, p ∈ section34CornerBase (α k) (β k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
+              ∃ k p s, p ∈ cornerBase (α k) (β k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
                 x = f k (p, s) ∧ x ∈ L.space ∧ p.1 = (if α k then t / 2 else -t / 2))) ∧
           (∀ t ∈ Ioc (0 : ℝ) c,
             (u ∘ ρ) '' (frontier R.space ×ˢ {t}) ∩ As =
@@ -143,7 +143,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_seam_marked_band_filling
+theorem seam_marked_band_filling
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -165,34 +165,34 @@ theorem section34_seam_marked_band_filling
   let _ : Finite R.faces := hRfin.to_subtype
   have hJO : Pg e i ∪ Pg e j ⊆ interior (Sp e) := by
     intro x hx
-    exact section34_inner_tube_subset_interior_outer hprep hpack e
+    exact inner_tube_subset_interior_outer hprep hpack e
       (hT (hsecond.symm.subset (hseams hx).1).2)
   obtain ⟨N, C, f, α, β, hN, -, hCdis, htarget, hcf⟩ :=
-    exists_section34_paired_filling_seam_neighborhoods hprep hpack e hi hj hij hP hu
+    exists_paired_filling_seam_neighborhoods hprep hpack e hi hj hij hP hu
       hcell R hR hsolid.1 hRP hT hfront hfirst hsecond hseams isOpen_interior hJO
   have hfamily : ∀ k,
       IsPolyhedron (C k) ∧ C k ⊆ interior P ∧
       IsCylindricalDiagram (f k) spliceSquare (C k) ∧
       (∀ x ∈ spliceSquare, f k (x, 0) = f k (x, 1)) ∧
-      u '' (f k '' section34MarkedAxis) = ![Pg e i, Pg e j] k ∧
-      u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
+      u '' (f k '' markedAxis) = ![Pg e i, Pg e j] k ∧
+      u '' (f k '' (markedRibbon 0 ∪ markedRibbon 2)) =
         u '' C k ∩ G (ends e).1 '' CpBd (ends e).1 ∧
-      u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+      u '' (f k '' (markedRibbon 1 ∪ markedRibbon 3)) =
         u '' C k ∩ G (ends e).2 '' CpBd (ends e).2 ∧
-      (∀ l : Fin 4, u '' (f k '' section34MarkedRibbon l) = u '' C k ∩
+      (∀ l : Fin 4, u '' (f k '' markedRibbon l) = u '' C k ∩
         ![G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' Cp (ends e).2,
           G (ends e).2 '' CpBd (ends e).2 ∩ G (ends e).1 '' Cp (ends e).1,
           G (ends e).1 '' CpBd (ends e).1 \ interior (G (ends e).2 '' Cp (ends e).2),
           G (ends e).2 '' CpBd (ends e).2 \ interior (G (ends e).1 '' Cp (ends e).1)] l) ∧
       u '' C k ⊆ interior (Sp e) ∧ ![Pg e i, Pg e j] k ⊆ interior (u '' C k) ∧
-      f k '' (section34CrossingQuadrant (α k) (β k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R.space := by
+      f k '' (crossingQuadrant (α k) (β k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R.space := by
     intro k
     have hindex : Pg e (![i, j] k) = ![Pg e i, Pg e j] k := by fin_cases k <;> rfl
     obtain ⟨hC, hCP, hf, hfends, haxis, hA, hB, hpages, hCN, hJC, hquad⟩ := hcf k
     rw [hindex] at haxis hJC
     exact ⟨hC, hCP, hf, hfends, haxis, hA, hB, hpages, hCN.trans (hN k).2.2, hJC, hquad⟩
   obtain ⟨c, L, W, ρ, H, hcollar⟩ :=
-    exists_section34_collared_filling_cylinder hprep hpack e hP hu hcell R hR
+    exists_collared_filling_cylinder hprep hpack e hP hu hcell R hR
       hsolid.1 hRP hT hfront hfirst hsecond hseams hfill
       (fun k => (hfamily k).1) (fun k => (hfamily k).2.1)
       (fun k => (hfamily k).2.2.1) (fun k => (hfamily k).2.2.2.2.1)

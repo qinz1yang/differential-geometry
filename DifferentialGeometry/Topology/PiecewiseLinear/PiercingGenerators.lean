@@ -112,7 +112,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_piercing_annuli
+theorem piercing_annuli
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -131,7 +131,7 @@ theorem section34_piercing_annuli
     (hBb e).2.image_of_continuousOn_injOn
       ((hG _).continuousOn.mono hBCc) ((hG _).injOn.mono hBCc)⟩
 
-theorem section34_tubes_are_topological_solid_tori
+theorem tubes_are_topological_solid_tori
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -147,7 +147,7 @@ theorem section34_tubes_are_topological_solid_tori
     (htor e).2.2.1.image_of_continuousOn_injOn
       ((hG _).continuousOn.mono hT) ((hG _).injOn.mono hT)⟩
 
-theorem section34_inner_tube_subset_interior_outer
+theorem inner_tube_subset_interior_outer
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -163,7 +163,7 @@ theorem section34_inner_tube_subset_interior_outer
   exact (image_mono (htor e).1).trans
     (interior_maximal (image_mono interior_subset) hopen)
 
-theorem section34_piercing_generators
+theorem piercing_generators
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -187,15 +187,15 @@ theorem section34_piercing_generators
     (hgen e).2.2.image_of_compact (hcpt (htor e).2.1)
       ((hG _).continuousOn.mono hS) ((hG _).injOn.mono hS)⟩
 
-theorem section34_piercing_ends_not_in_inner_cell
+theorem piercing_ends_not_in_inner_cell
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦')
     {d : ℕ} {D B : Set M₂} (hD : IsPLCellOn d D B) (hDT : D ⊆ Tp e) :
     ¬ G (ends e).1 '' Ab₀ e ⊆ D ∧ ¬ G (ends e).1 '' Ab₁ e ⊆ D := by
-  have htor := (section34_tubes_are_topological_solid_tori hprep hpack e).2
-  have hgen := section34_piercing_generators hprep hpack e
+  have htor := (tubes_are_topological_solid_tori hprep hpack e).2
+  have hgen := piercing_generators hprep hpack e
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hAa, -⟩ := hprep
   obtain ⟨h₀, h₁⟩ := (hAa e).2.ends_nonempty
   exact ⟨fun hsub => htor.not_carriesFundamentalGroupOnto_of_subset_isPLCellOn hD hDT

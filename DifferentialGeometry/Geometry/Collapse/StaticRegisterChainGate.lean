@@ -37,7 +37,7 @@ theorem closed_rows_and_certificate (A : SmoothStageBases S) (hK : 5 ≤ K)
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_gate7 B hT hεr A hK hNb hcw Htail (S.edge_end_has_local_model B hT hεr A hK hNb hcw Htail)
+  S.closed_rows_of_rows_certificate B hT hεr A hK hNb hcw Htail (S.edge_end_has_local_model B hT hεr A hK hNb hcw Htail)
 
 end At
 

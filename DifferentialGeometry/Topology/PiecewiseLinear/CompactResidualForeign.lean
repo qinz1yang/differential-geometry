@@ -26,19 +26,19 @@ variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem CompactCutFrame.vertexBallImage_inter_inter_eq_empty
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     {w₁ w₂ w₃ : CompactVertexIndex K K'} (h₁₂ : w₁ ≠ w₂) (h₁₃ : w₁ ≠ w₃)
     (h₂₃ : w₂ ≠ w₃) :
-    section34CompactVertexBallImage src f₁ w₁ ∩ section34CompactVertexBallImage src f₁ w₂ ∩
-      section34CompactVertexBallImage src f₁ w₃ = ∅ := by
+    compactVertexBallImage src f₁ w₁ ∩ compactVertexBallImage src f₁ w₂ ∩
+      compactVertexBallImage src f₁ w₃ = ∅ := by
   refine eq_empty_iff_forall_notMem.mpr fun x hx => ?_
   obtain ⟨⟨hx₁, hx₂⟩, hx₃⟩ := hx
   obtain ⟨e, hxe⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁ h₁₂ hx₁ hx₂
   obtain ⟨a, b, -, habe, -⟩ := hcut.splitDiskImage_eq_inter hf₁ e
   have hw : ∀ w : CompactVertexIndex K K',
-      x ∈ section34CompactVertexBallImage src f₁ w → w = a ∨ w = b := fun w hxw =>
-    eq_or_eq_of_section34CompactVertexIndex_subset e habe
+      x ∈ compactVertexBallImage src f₁ w → w = a ∨ w = b := fun w hxw =>
+    eq_or_eq_of_compactVertexIndex_subset e habe
       (hcut.subset_of_mem_splitDiskImage hf₁ hxe hxw)
   rcases hw w₁ hx₁ with h1 | h1 <;> rcases hw w₂ hx₂ with h2 | h2 <;>
     rcases hw w₃ hx₃ with h3 | h3
@@ -49,30 +49,30 @@ theorem CompactCutFrame.vertexBallImage_inter_inter_eq_empty
 
 theorem CompactCutFrame.exists_mem_nhds_frontier_subset_residual
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     {t : CompactSimplexIndex K 4} {R W : Set E3} (hR : IsPLBall 3 R)
     (hfr : frontier R ⊆ (⋃ (w : CompactVertexIndex K K') (_ : Incident w.1 t.1),
-        section34CompactVertexBallImage src f₁ w) ∪
+        compactVertexBallImage src f₁ w) ∪
       ⋃ (s : CompactSimplexIndex K 3) (_ : Incident s.1 t.1), tgtD s)
     (hint : Disjoint (interior R) (⋃ (w : CompactVertexIndex K K')
-      (_ : Incident w.1 t.1), section34CompactVertexBallImage src f₁ w))
+      (_ : Incident w.1 t.1), compactVertexBallImage src f₁ w))
     (hDc : ∀ s, IsClosed (tgtD s)) (hW : IsPLBall 3 W)
     (hWt : W ⊆ ⋃ (w : CompactVertexIndex K K') (_ : Incident w.1 t.1),
-      section34CompactVertexBallImage src f₁ w)
+      compactVertexBallImage src f₁ w)
     {y : E3} (hyR : y ∈ R) (hyW : y ∈ frontier W)
     (hyV : ∀ w : CompactVertexIndex K K', Incident w.1 t.1 →
-      y ∈ section34CompactVertexBallImage src f₁ w → section34CompactVertexBallImage src f₁ w ⊆ W)
+      y ∈ compactVertexBallImage src f₁ w → compactVertexBallImage src f₁ w ⊆ W)
     (hyD : ∀ s : CompactSimplexIndex K 3, Incident s.1 t.1 → y ∉ tgtD s) :
     ∃ U ∈ 𝓝 y, U ∩ frontier W ⊆ R ∧ U \ W ⊆ interior R := by
   obtain ⟨-, hKfin, hK'fin, -⟩ := id hcut
-  have _ := finite_section34CompactGraphIndex hK'fin (section34CompactGraphSkeleton K) 1
-  have _ := finite_section34CompactSimplexIndex hKfin 3
-  have hVc : ∀ u, IsClosed (section34CompactVertexBallImage src f₁ u) := fun u =>
+  have _ := finite_compactGraphIndex hK'fin (compactGraphSkeleton K) 1
+  have _ := finite_compactSimplexIndex hKfin 3
+  have hVc : ∀ u, IsClosed (compactVertexBallImage src f₁ u) := fun u =>
     (hcut.isPLCellOn_vertexBallImage hf₁ u).isCompact.isClosed
   have hFc : IsClosed ((⋃ (u : CompactVertexIndex K K')
-      (_ : y ∉ section34CompactVertexBallImage src f₁ u),
-        section34CompactVertexBallImage src f₁ u) ∪
+      (_ : y ∉ compactVertexBallImage src f₁ u),
+        compactVertexBallImage src f₁ u) ∪
       ⋃ (s : CompactSimplexIndex K 3) (_ : Incident s.1 t.1), tgtD s) :=
     (isClosed_iUnion_of_finite fun u => isClosed_iUnion_of_finite fun _ => hVc u).union
       (isClosed_iUnion_of_finite fun s => isClosed_iUnion_of_finite fun _ => hDc s)
@@ -81,7 +81,7 @@ theorem CompactCutFrame.exists_mem_nhds_frontier_subset_residual
   · rintro z ⟨hzF, hzR⟩
     rcases hfr hzR with hz | hz
     · obtain ⟨u, hu, hzu⟩ := mem_iUnion₂.mp hz
-      by_cases hyu : y ∈ section34CompactVertexBallImage src f₁ u
+      by_cases hyu : y ∈ compactVertexBallImage src f₁ u
       · exact hyV u hu hyu hzu
       · exact (hzF (Or.inl (mem_iUnion₂.mpr ⟨u, hyu, hzu⟩))).elim
     · exact (hzF (Or.inr hz)).elim
@@ -93,27 +93,27 @@ theorem CompactCutFrame.exists_mem_nhds_frontier_subset_residual
 
 theorem CompactCutFrame.residual_inter_vertexBallImage_eq_empty
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {h : E3 → E3} {fbl : CompactSimplexIndex K 3 → Set E3}
-    (hext : CompactExterior K K' h (section34CompactVertexBallImage src f₁) fbl)
+    (hext : CompactExterior K K' h (compactVertexBallImage src f₁) fbl)
     (hDfbl : ∀ s, tgtD s ⊆ fbl s)
     (hcore : ∀ w : CompactVertexIndex K K',
-      h '' (w.1 : Set E3) ⊆ interior (section34CompactVertexBallImage src f₁ w))
+      h '' (w.1 : Set E3) ⊆ interior (compactVertexBallImage src f₁ w))
     {t : CompactSimplexIndex K 4} {R : Set E3} (hR : IsPLBall 3 R)
     (hfr : frontier R ⊆ (⋃ (w : CompactVertexIndex K K') (_ : Incident w.1 t.1),
-        section34CompactVertexBallImage src f₁ w) ∪
+        compactVertexBallImage src f₁ w) ∪
       ⋃ (s : CompactSimplexIndex K 3) (_ : Incident s.1 t.1), tgtD s)
     (hint : Disjoint (interior R) (⋃ (w : CompactVertexIndex K K')
-      (_ : Incident w.1 t.1), section34CompactVertexBallImage src f₁ w))
+      (_ : Incident w.1 t.1), compactVertexBallImage src f₁ w))
     {w' : CompactVertexIndex K K'} (hw' : ¬ Incident w'.1 t.1) :
-    R ∩ section34CompactVertexBallImage src f₁ w' = ∅ := by
+    R ∩ compactVertexBallImage src f₁ w' = ∅ := by
   have hdim : Module.finrank ℝ E3 = 2 + 1 := by simp
   have hRc : IsClosed R := hR.isPolyhedron.isClosed
-  have hVball : ∀ u, IsPLBall 3 (section34CompactVertexBallImage src f₁ u) := fun u =>
+  have hVball : ∀ u, IsPLBall 3 (compactVertexBallImage src f₁ u) := fun u =>
     (hcut.isPLCellOn_vertexBallImage hf₁ u).isPLBall_three
   obtain ⟨hD1, -, -, -, -, -, -, hD8, -⟩ := hdisk
   have hDc : ∀ s, IsClosed (tgtD s) := fun s => (hD1 s).isCompact.isClosed
@@ -121,19 +121,19 @@ theorem CompactCutFrame.residual_inter_vertexBallImage_eq_empty
       ¬ Incident w'.1 s.1 := fun s hs hws =>
     hw' fun z hz => convexHull_min hs (convex_convexHull ℝ _) (hws hz)
   have hDV : ∀ s : CompactSimplexIndex K 3, Incident s.1 t.1 →
-      ∀ z ∈ section34CompactVertexBallImage src f₁ w', z ∉ tgtD s := by
+      ∀ z ∈ compactVertexBallImage src f₁ w', z ∉ tgtD s := by
     intro s hs z hzV hzD
-    have h0 : z ∈ tgtD s ∩ section34CompactVertexBallImage src f₁ w' := ⟨hzD, hzV⟩
+    have h0 : z ∈ tgtD s ∩ compactVertexBallImage src f₁ w' := ⟨hzD, hzV⟩
     rw [hD8 s w' (hnot s hs)] at h0
     exact h0
   obtain ⟨p, hp⟩ := Finset.card_eq_one.mp w'.2.2.1
   have hpw : p ∈ (w'.1 : Set E3) := by
     rw [hp]
     exact Finset.mem_coe.mpr (Finset.mem_singleton_self p)
-  have hyint : h p ∈ interior (section34CompactVertexBallImage src f₁ w') :=
+  have hyint : h p ∈ interior (compactVertexBallImage src f₁ w') :=
     hcore w' ⟨p, hpw, rfl⟩
   obtain ⟨O, hO⟩ : ∃ O : Set E3,
-      O = section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t :=
+      O = compactTetraObstacle (compactVertexBallImage src f₁) fbl t :=
     ⟨_, rfl⟩
   have hfrO : frontier R ⊆ O := by
     rw [hO]
@@ -159,8 +159,8 @@ theorem CompactCutFrame.residual_inter_vertexBallImage_eq_empty
     · exact absurd (hR.isPolyhedron.isCompact.isBounded.subset
         (hsub.trans interior_subset)) hunb
     · exact hsub (mem_connectedComponentIn hyO)
-  have hintV : interior (section34CompactVertexBallImage src f₁ w') ⊆ Rᶜ := by
-    have hdisj : Disjoint (interior (section34CompactVertexBallImage src f₁ w'))
+  have hintV : interior (compactVertexBallImage src f₁ w') ⊆ Rᶜ := by
+    have hdisj : Disjoint (interior (compactVertexBallImage src f₁ w'))
         (frontier R) := by
       refine Set.disjoint_left.mpr fun z hz hzR => ?_
       rcases hfr hzR with hz' | hz'
@@ -175,10 +175,10 @@ theorem CompactCutFrame.residual_inter_vertexBallImage_eq_empty
       ((hVball w').isConnected_interior_of_finrank hdim).isPreconnected hdisj with hsub | hsub
     · exact absurd (interior_subset (hsub hyint)) hyR
     · exact hsub
-  have hRVfr : ∀ z ∈ R, z ∈ section34CompactVertexBallImage src f₁ w' → z ∈ frontier R := by
+  have hRVfr : ∀ z ∈ R, z ∈ compactVertexBallImage src f₁ w' → z ∈ frontier R := by
     intro z hzR hzV
     refine ⟨subset_closure hzR, fun hzi => ?_⟩
-    have hzc : z ∈ closure (interior (section34CompactVertexBallImage src f₁ w')) := by
+    have hzc : z ∈ closure (interior (compactVertexBallImage src f₁ w')) := by
       rw [(hVball w').closure_interior_of_finrank hdim]
       exact hzV
     obtain ⟨q, hqR, hqV⟩ := mem_closure_iff.mp hzc (interior R) isOpen_interior hzi
@@ -190,7 +190,7 @@ theorem CompactCutFrame.residual_inter_vertexBallImage_eq_empty
     have hne : u ≠ w' := by
       rintro rfl
       exact hw' hu
-    have hzfr : z ∈ frontier (section34CompactVertexBallImage src f₁ u) :=
+    have hzfr : z ∈ frontier (compactVertexBallImage src f₁ u) :=
       ⟨subset_closure hzu, fun hzi =>
         Set.disjoint_left.mp (hcut.disjoint_interior_vertexBallImage hf₁ hne) hzi hzV⟩
     obtain ⟨U, hU, -, hUR⟩ := hcut.exists_mem_nhds_frontier_subset_residual hf₁ hR hfr hint hDc
@@ -202,17 +202,17 @@ theorem CompactCutFrame.residual_inter_vertexBallImage_eq_empty
         · have hvw : v ≠ w' := by
             rintro rfl
             exact hw' hv
-          have h0 : z ∈ section34CompactVertexBallImage src f₁ v ∩
-              section34CompactVertexBallImage src f₁ u ∩
-              section34CompactVertexBallImage src f₁ w' := ⟨⟨hzv, hzu⟩, hzV⟩
+          have h0 : z ∈ compactVertexBallImage src f₁ v ∩
+              compactVertexBallImage src f₁ u ∩
+              compactVertexBallImage src f₁ w' := ⟨⟨hzv, hzu⟩, hzV⟩
           rw [hcut.vertexBallImage_inter_inter_eq_empty hf₁ hvu hvw hne] at h0
           exact h0.elim)
       (fun s hs => hDV s hs z hzV)
-    have hzc : z ∈ closure (interior (section34CompactVertexBallImage src f₁ w')) := by
+    have hzc : z ∈ closure (interior (compactVertexBallImage src f₁ w')) := by
       rw [(hVball w').closure_interior_of_finrank hdim]
       exact hzV
     obtain ⟨q, hqU, hqV⟩ := mem_closure_iff_nhds.mp hzc U hU
-    have hqu : q ∉ section34CompactVertexBallImage src f₁ u := fun hqu =>
+    have hqu : q ∉ compactVertexBallImage src f₁ u := fun hqu =>
       Set.disjoint_left.mp (hcut.disjoint_interior_vertexBallImage hf₁ hne.symm) hqV hqu
     exact hintV hqV (interior_subset (hUR ⟨hqU, hqu⟩))
   · obtain ⟨s, hs, hzs⟩ := mem_iUnion₂.mp hz'
@@ -220,13 +220,13 @@ theorem CompactCutFrame.residual_inter_vertexBallImage_eq_empty
 
 theorem CompactCutFrame.residual_inter_splitDiskImage_eq_empty
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     {t : CompactSimplexIndex K 4} {R : Set E3}
     (h7 : ∀ w : CompactVertexIndex K K', ¬ Incident w.1 t.1 →
-      R ∩ section34CompactVertexBallImage src f₁ w = ∅)
+      R ∩ compactVertexBallImage src f₁ w = ∅)
     {e : CompactEdgeIndex K K'} (he : ¬ Incident e.1 t.1) :
-    R ∩ section34CompactSplitDiskImage src f₁ e = ∅ := by
+    R ∩ compactSplitDiskImage src f₁ e = ∅ := by
   obtain ⟨a, b, -, habe, hE⟩ := hcut.splitDiskImage_eq_inter hf₁ e
   rw [hE]
   by_cases ha : Incident a.1 t.1
@@ -240,38 +240,38 @@ theorem CompactCutFrame.residual_inter_splitDiskImage_eq_empty
 
 theorem CompactCutFrame.exists_mem_nhds_sdiff_iUnion_subset_residual
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     {t : CompactSimplexIndex K 4} {R : Set E3} (hR : IsPLBall 3 R)
     (hfr : frontier R ⊆ (⋃ (w : CompactVertexIndex K K') (_ : Incident w.1 t.1),
-        section34CompactVertexBallImage src f₁ w) ∪
+        compactVertexBallImage src f₁ w) ∪
       ⋃ (s : CompactSimplexIndex K 3) (_ : Incident s.1 t.1), tgtD s)
     (hint : Disjoint (interior R) (⋃ (w : CompactVertexIndex K K')
-      (_ : Incident w.1 t.1), section34CompactVertexBallImage src f₁ w))
+      (_ : Incident w.1 t.1), compactVertexBallImage src f₁ w))
     (hDc : ∀ s, IsClosed (tgtD s))
     (h7 : ∀ w : CompactVertexIndex K K', ¬ Incident w.1 t.1 →
-      R ∩ section34CompactVertexBallImage src f₁ w = ∅)
+      R ∩ compactVertexBallImage src f₁ w = ∅)
     {z : E3} (hzR : z ∈ R)
-    (hzfr : z ∈ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
+    (hzfr : z ∈ frontier (⋃ w, compactVertexBallImage src f₁ w))
     (hzD : ∀ s : CompactSimplexIndex K 3, Incident s.1 t.1 → z ∉ tgtD s) :
-    ∃ U ∈ 𝓝 z, U \ ⋃ w, section34CompactVertexBallImage src f₁ w ⊆ interior R := by
+    ∃ U ∈ 𝓝 z, U \ ⋃ w, compactVertexBallImage src f₁ w ⊆ interior R := by
   obtain ⟨-, -, hK'fin, -⟩ := id hcut
-  have _ := finite_section34CompactGraphIndex hK'fin (section34CompactGraphSkeleton K) 1
-  have hVball : ∀ u, IsPLBall 3 (section34CompactVertexBallImage src f₁ u) := fun u =>
+  have _ := finite_compactGraphIndex hK'fin (compactGraphSkeleton K) 1
+  have hVball : ∀ u, IsPLBall 3 (compactVertexBallImage src f₁ u) := fun u =>
     (hcut.isPLCellOn_vertexBallImage hf₁ u).isPLBall_three
-  have hUc : IsClosed (⋃ w, section34CompactVertexBallImage src f₁ w) :=
+  have hUc : IsClosed (⋃ w, compactVertexBallImage src f₁ w) :=
     isClosed_iUnion_of_finite fun u => (hVball u).isPolyhedron.isClosed
-  have hinc : ∀ u, z ∈ section34CompactVertexBallImage src f₁ u → Incident u.1 t.1 := by
+  have hinc : ∀ u, z ∈ compactVertexBallImage src f₁ u → Incident u.1 t.1 := by
     intro u hzu
     by_contra hu
-    have h0 : z ∈ R ∩ section34CompactVertexBallImage src f₁ u := ⟨hzR, hzu⟩
+    have h0 : z ∈ R ∩ compactVertexBallImage src f₁ u := ⟨hzR, hzu⟩
     rw [h7 u hu] at h0
     exact h0
-  have hfrW : ∀ {W : Set E3}, W ⊆ ⋃ w, section34CompactVertexBallImage src f₁ w → z ∈ W →
+  have hfrW : ∀ {W : Set E3}, W ⊆ ⋃ w, compactVertexBallImage src f₁ w → z ∈ W →
       z ∈ frontier W := fun hW hzW => ⟨subset_closure hzW, fun hzi => hzfr.2 (interior_mono hW hzi)⟩
   obtain ⟨u, hzu⟩ := mem_iUnion.mp (hUc.frontier_subset hzfr)
   have hu := hinc u hzu
-  by_cases h2 : ∃ u', u' ≠ u ∧ z ∈ section34CompactVertexBallImage src f₁ u'
+  by_cases h2 : ∃ u', u' ≠ u ∧ z ∈ compactVertexBallImage src f₁ u'
   · obtain ⟨u', hu'u, hzu'⟩ := h2
     have hu' := hinc u' hzu'
     obtain ⟨e, hze⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁ hu'u.symm hzu hzu'
@@ -279,12 +279,12 @@ theorem CompactCutFrame.exists_mem_nhds_sdiff_iUnion_subset_residual
     have hu'e := hcut.subset_of_mem_splitDiskImage hf₁ hze hzu'
     have hinter := hcut.vertexBallImage_inter_eq_splitDiskImage hf₁ hu'u.symm hue hu'e
     obtain ⟨q, hq, -⟩ := (hcut.isPLCellOn_splitDiskImage hf₁ e).exists_isPLHomeomorphOn_stdSimplex
-    have hWball : IsPLBall 3 (section34CompactVertexBallImage src f₁ u ∪
-        section34CompactVertexBallImage src f₁ u') :=
+    have hWball : IsPLBall 3 (compactVertexBallImage src f₁ u ∪
+        compactVertexBallImage src f₁ u') :=
       isPLBall_union_of_inter_eq_of_subset_frontier (hVball u) (hVball u') ⟨q, hq⟩ hinter
         (hcut.splitDiskImage_subset_frontier hf₁ hu'e)
-    have hWU : section34CompactVertexBallImage src f₁ u ∪
-        section34CompactVertexBallImage src f₁ u' ⊆ ⋃ w, section34CompactVertexBallImage src f₁ w :=
+    have hWU : compactVertexBallImage src f₁ u ∪
+        compactVertexBallImage src f₁ u' ⊆ ⋃ w, compactVertexBallImage src f₁ w :=
       union_subset (subset_iUnion _ u) (subset_iUnion _ u')
     obtain ⟨U, hU, -, hUR⟩ := hcut.exists_mem_nhds_frontier_subset_residual hf₁ hR hfr hint hDc
       hWball (union_subset (subset_iUnion₂_of_subset u hu subset_rfl)
@@ -296,9 +296,9 @@ theorem CompactCutFrame.exists_mem_nhds_sdiff_iUnion_subset_residual
         · by_cases hvu' : v = u'
           · subst hvu'
             exact subset_union_right
-          · have h0 : z ∈ section34CompactVertexBallImage src f₁ v ∩
-                section34CompactVertexBallImage src f₁ u ∩
-                section34CompactVertexBallImage src f₁ u' := ⟨⟨hzv, hzu⟩, hzu'⟩
+          · have h0 : z ∈ compactVertexBallImage src f₁ v ∩
+                compactVertexBallImage src f₁ u ∩
+                compactVertexBallImage src f₁ u' := ⟨⟨hzv, hzu⟩, hzu'⟩
             rw [hcut.vertexBallImage_inter_inter_eq_empty hf₁ hvu hvu' hu'u.symm] at h0
             exact h0.elim)
       hzD
@@ -315,19 +315,19 @@ theorem CompactCutFrame.exists_mem_nhds_sdiff_iUnion_subset_residual
 
 theorem CompactCutFrame.residual_inter_faceDisk_eq_empty
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {t : CompactSimplexIndex K 4} {R : Set E3} (hR : IsPLBall 3 R)
     (hfr : frontier R ⊆ (⋃ (w : CompactVertexIndex K K') (_ : Incident w.1 t.1),
-        section34CompactVertexBallImage src f₁ w) ∪
+        compactVertexBallImage src f₁ w) ∪
       ⋃ (s : CompactSimplexIndex K 3) (_ : Incident s.1 t.1), tgtD s)
     (hint : Disjoint (interior R) (⋃ (w : CompactVertexIndex K K')
-      (_ : Incident w.1 t.1), section34CompactVertexBallImage src f₁ w))
+      (_ : Incident w.1 t.1), compactVertexBallImage src f₁ w))
     (h7 : ∀ w : CompactVertexIndex K K', ¬ Incident w.1 t.1 →
-      R ∩ section34CompactVertexBallImage src f₁ w = ∅)
+      R ∩ compactVertexBallImage src f₁ w = ∅)
     {s : CompactSimplexIndex K 3} (hs : ¬ Incident s.1 t.1) :
     R ∩ tgtD s = ∅ := by
   classical
@@ -351,7 +351,7 @@ theorem CompactCutFrame.residual_inter_faceDisk_eq_empty
   obtain ⟨z₀, hz₀⟩ := (hdisk.2.2.2.2.2.1 ⟨(s, w 0), hw0s⟩).nonempty
   rw [← hdisk.faceDisk_inter_vertexBallImage_eq ⟨(s, w 0), hw0s⟩] at hz₀
   have hz₀R : z₀ ∉ R := fun hz₀R => by
-    have h0 : z₀ ∈ R ∩ section34CompactVertexBallImage src f₁ (w 0) := ⟨hz₀R, hz₀.2⟩
+    have h0 : z₀ ∈ R ∩ compactVertexBallImage src f₁ (w 0) := ⟨hz₀R, hz₀.2⟩
     rw [h7 (w 0) hw0t] at h0
     exact h0
   obtain ⟨q, hq, hqb⟩ := (hD1 s).exists_isPLHomeomorphOn_stdSimplex
@@ -361,7 +361,7 @@ theorem CompactCutFrame.residual_inter_faceDisk_eq_empty
   have hcl : closure (tgtD s \ tgtDBd s) = tgtD s := by
     rw [hqb]
     exact hq.closure_sdiff_image_stdSimplexBoundary (n := 1)
-  have hDsV : ∀ z ∈ tgtD s \ tgtDBd s, z ∉ ⋃ w, section34CompactVertexBallImage src f₁ w :=
+  have hDsV : ∀ z ∈ tgtD s \ tgtDBd s, z ∉ ⋃ w, compactVertexBallImage src f₁ w :=
     fun z hz hzV => hz.2 (by rw [← hD3 s]; exact ⟨hz.1, hzV⟩)
   have hdisj : Disjoint (tgtD s \ tgtDBd s) (frontier R) := by
     refine Set.disjoint_left.mpr fun z hz hzR => ?_

@@ -26,7 +26,7 @@ theorem compactDualResidualCell_inter_convexHull
   let : DecidableEq E3 := Classical.decEq E3
   let A := restrict M (convexHull ℝ (t : Set E3))
   let B := restrict M (convexHull ℝ (s : Set E3))
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   have hAM : A.faces ⊆ M.faces := restrict_faces_subset M _
   have hBM : B.faces ⊆ M.faces := restrict_faces_subset M _
   have hBA : B.faces ⊆ A.faces := by
@@ -49,7 +49,7 @@ theorem compactDualResidualCell_inter_convexHull
     tauto
   have hN : compactDualNeighborhood M K = (derivedNeighborhood M L).space := by
     change (⋃ v ∈ K.vertices, (graphDualCell M L v).space) = _
-    rw [vertices_eq_setOf_restrict_section34CompactGraphSkeleton]
+    rw [vertices_eq_setOf_restrict_compactGraphSkeleton]
     exact iUnion_graphDualCell_space M L hLM
   have h := closure_sdiff_derivedNeighborhood_inter_subcomplex M A B L hAM hBA hLM
   rw [hdiffA, hdiffB, hBsp, ← hN] at h
@@ -86,19 +86,19 @@ theorem exists_compact_faceDisk_of_tetra_inter
   have hrge : 3 ≤ r.card := by
     by_contra hn
     have hr2 : r.card ≤ 2 := by omega
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
     have hconvN : convexHull ℝ (r : Set E3) ⊆ compactDualNeighborhood M K := by
       have hN : compactDualNeighborhood M K = (derivedNeighborhood M L).space := by
         change (⋃ v ∈ K.vertices, (graphDualCell M L v).space) = _
-        rw [vertices_eq_setOf_restrict_section34CompactGraphSkeleton]
+        rw [vertices_eq_setOf_restrict_compactGraphSkeleton]
         exact iUnion_graphDualCell_space M L hLM
       rw [hN]
       intro y hy
       apply subcomplex_space_subset_derivedNeighborhood hLM
-      change y ∈ (restrict K (section34CompactGraphSkeleton K)).space
-      rw [restrict_section34CompactGraphSkeleton_space K]
-      exact convexHull_subset_section34CompactGraphSkeleton hrK hr2 hy
+      change y ∈ (restrict K (compactGraphSkeleton K)).space
+      rw [restrict_compactGraphSkeleton_space K]
+      exact convexHull_subset_compactGraphSkeleton hrK hr2 hy
     change x ∈ closure (convexHull ℝ (r : Set E3) \ compactDualNeighborhood M K) at hxR
     rw [sdiff_eq_empty.mpr hconvN, closure_empty] at hxR
     exact hxR
@@ -120,12 +120,12 @@ theorem compactDualCutBoundary_tetraBall_eq_union
   let R := compactDualResidualCell M K t.1
   let N := compactDualNeighborhood M K
   let T := convexHull ℝ (t.1 : Set E3)
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let _ : Finite (derivedNeighborhood M L).faces :=
     (derivedNeighborhood_faces_finite M L).to_subtype
   have hN : N = (derivedNeighborhood M L).space := by
     change (⋃ v ∈ K.vertices, (graphDualCell M L v).space) = _
-    rw [vertices_eq_setOf_restrict_section34CompactGraphSkeleton]
+    rw [vertices_eq_setOf_restrict_compactGraphSkeleton]
     exact iUnion_graphDualCell_space M L ((restrict_faces_subset K _).trans hKM)
   have hNc : IsClosed N := by
     rw [hN]

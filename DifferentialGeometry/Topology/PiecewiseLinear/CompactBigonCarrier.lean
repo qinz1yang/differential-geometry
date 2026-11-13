@@ -19,7 +19,7 @@ variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
   {src srcBd : CompactLabelOf K K' → Set E3} {h f₁ : E3 → E3} {ε : ℝ}
   {H : Finset E3 → Set E3}
 
-theorem exists_section34CompactBigonCarrier
+theorem exists_compactBigonCarrier
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {s : CompactSimplexIndex K 3} {w v : CompactVertexIndex K K'}
@@ -27,66 +27,66 @@ theorem exists_section34CompactBigonCarrier
     (hewv : (e.1 : Set E3) = (w.1 : Set E3) ∪ (v.1 : Set E3))
     (hwi : Incident w.1 s.1) (hvi : Incident v.1 s.1)
     (hD : IsPLCellOn 2 Dj Jd)
-    (hDS : Dj ⊆ section34CompactVertexBallImage srcBd f₁ w ∩
-      frontier (⋃ z, section34CompactVertexBallImage src f₁ z))
-    (hJ : Jd = B ∪ B') (hBbe : Bb ⊆ section34CompactSplitDiskImage srcBd f₁ e)
-    (hBsplit : B ∩ (⋃ e', section34CompactSplitDiskImage src f₁ e') = Bb)
-    (hB'e : B' ⊆ section34CompactSplitDiskImage srcBd f₁ e) :
+    (hDS : Dj ⊆ compactVertexBallImage srcBd f₁ w ∩
+      frontier (⋃ z, compactVertexBallImage src f₁ z))
+    (hJ : Jd = B ∪ B') (hBbe : Bb ⊆ compactSplitDiskImage srcBd f₁ e)
+    (hBsplit : B ∩ (⋃ e', compactSplitDiskImage src f₁ e') = Bb)
+    (hB'e : B' ⊆ compactSplitDiskImage srcBd f₁ e) :
     ∃ O : Set E3, IsOpen O ∧ Dj ⊆ O ∧
-      O ∩ (⋃ z, section34CompactVertexBallImage src f₁ z) =
-        O ∩ (section34CompactVertexBallImage src f₁ w ∪
-          section34CompactVertexBallImage src f₁ v) ∧
-      (∀ e', e' ≠ e → Disjoint O (section34CompactSplitDiskImage src f₁ e')) ∧
+      O ∩ (⋃ z, compactVertexBallImage src f₁ z) =
+        O ∩ (compactVertexBallImage src f₁ w ∪
+          compactVertexBallImage src f₁ v) ∧
+      (∀ e', e' ≠ e → Disjoint O (compactSplitDiskImage src f₁ e')) ∧
       (∀ z : CompactVertexIndex K K', ¬ Incident z.1 s.1 →
-        Disjoint O (section34CompactVertexBallImage src f₁ z)) := by
+        Disjoint O (compactVertexBallImage src f₁ z)) := by
   classical
   obtain ⟨-, -, hK'fin, -, -, -, -, hbd, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     hends, -⟩ := id hcut
   obtain ⟨-, hf₁, -, -, -, -, -, -, -, -, -⟩ := hgraph
   have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
   have hEcell := hcut.isPLCellOn_splitDiskImage hf₁
-  have hDw : Dj ⊆ section34CompactVertexBallImage src f₁ w :=
+  have hDw : Dj ⊆ compactVertexBallImage src f₁ w :=
     fun x hx => (hVcell w).boundary_subset (hDS hx).1
   have hW := (hVcell w).isPLBall_three
   obtain ⟨p, hp, hpb⟩ := hD.exists_isPLHomeomorphOn_stdSimplex
-  have hDsurface : Dj ⊆ frontier (section34CompactVertexBallImage src f₁ w) := by
+  have hDsurface : Dj ⊆ frontier (compactVertexBallImage src f₁ w) := by
     rw [← (hVcell w).boundary_eq_frontier]
     exact fun x hx => (hDS hx).1
-  have hDinter : ∀ e', Dj ∩ section34CompactSplitDiskImage src f₁ e' ⊆ Jd := by
+  have hDinter : ∀ e', Dj ∩ compactSplitDiskImage src f₁ e' ⊆ Jd := by
     intro e' x hx
     have hwe := hcut.subset_of_mem_splitDiskImage hf₁ hx.2 (hDw hx.1)
     obtain ⟨a, b, -, heab, hEab⟩ := hends e'
     have hEwsrc : src (.splitDisk e') ⊆ src (.vertexBall w) := by
-      rcases eq_or_eq_of_section34CompactVertexIndex_subset e' heab hwe with rfl | rfl
+      rcases eq_or_eq_of_compactVertexIndex_subset e' heab hwe with rfl | rfl
       · rw [hEab]
         exact inter_subset_left
       · rw [hEab]
         exact inter_subset_right
-    have hEw : section34CompactSplitDiskImage src f₁ e' ⊆
-        frontier (section34CompactVertexBallImage src f₁ w) := by
+    have hEw : compactSplitDiskImage src f₁ e' ⊆
+        frontier (compactVertexBallImage src f₁ w) := by
       rw [← (hVcell w).boundary_eq_frontier]
       refine image_mono fun y hy => ?_
       rw [hbd (.vertexBall w)]
       exact mem_iUnion₂.mpr ⟨.splitDisk e', ⟨hEwsrc, by simp⟩, hy⟩
     obtain ⟨q, hq, hqb⟩ := (hEcell e').exists_isPLHomeomorphOn_stdSimplex
-    have hcore : section34CompactSplitDiskImage src f₁ e' \ q '' stdSimplexBoundary 2 ⊆
-        frontier (section34CompactVertexBallImage src f₁ w) \ Dj := by
+    have hcore : compactSplitDiskImage src f₁ e' \ q '' stdSimplexBoundary 2 ⊆
+        frontier (compactVertexBallImage src f₁ w) \ Dj := by
       rintro y ⟨hy, hyb⟩
       refine ⟨hEw hy, fun hyD => ?_⟩
       exact (hDS hyD).2.2 (hcut.splitDiskImage_sdiff_subset_interior hf₁ e'
         ⟨hy, fun h => hyb (hqb ▸ h)⟩)
-    have hEcl : section34CompactSplitDiskImage src f₁ e' ⊆
-        closure (frontier (section34CompactVertexBallImage src f₁ w) \ Dj) := by
+    have hEcl : compactSplitDiskImage src f₁ e' ⊆
+        closure (frontier (compactVertexBallImage src f₁ w) \ Dj) := by
       rw [← hq.closure_sdiff_image_stdSimplexBoundary]
       exact closure_mono hcore
     rw [hpb, ← hW.isPLSphere_frontier.inter_closure_sdiff_eq_image_stdSimplexBoundary
       hp hDsurface]
     exact ⟨hx.1, hEcl hx.2⟩
-  have hDavoid : ∀ e', e' ≠ e → Disjoint Dj (section34CompactSplitDiskImage src f₁ e') := by
+  have hDavoid : ∀ e', e' ≠ e → Disjoint Dj (compactSplitDiskImage src f₁ e') := by
     intro e' he
     refine disjoint_left.mpr fun x hxD hxe' => ?_
     have hxJ := hDinter e' ⟨hxD, hxe'⟩
-    have hxe : x ∈ section34CompactSplitDiskImage src f₁ e := by
+    have hxe : x ∈ compactSplitDiskImage src f₁ e := by
       apply (hEcell e).boundary_subset
       rw [hJ] at hxJ
       rcases hxJ with hxB | hxB'
@@ -94,7 +94,7 @@ theorem exists_section34CompactBigonCarrier
       · exact hB'e hxB'
     exact disjoint_left.mp (hcut.disjoint_splitDiskImage hf₁ he) hxe' hxe
   have hDvertices : ∀ z, z ≠ w → z ≠ v → Disjoint Dj
-      (section34CompactVertexBallImage src f₁ z) := by
+      (compactVertexBallImage src f₁ z) := by
     intro z hzw hzv
     refine disjoint_left.mpr fun x hxD hxz => ?_
     obtain ⟨e', hxe'⟩ :=
@@ -103,18 +103,18 @@ theorem exists_section34CompactBigonCarrier
       by_contra he
       exact disjoint_left.mp (hDavoid e' he) hxD hxe'
     subst e'
-    rcases eq_or_eq_of_section34CompactVertexIndex_subset e hewv
+    rcases eq_or_eq_of_compactVertexIndex_subset e hewv
       (hcut.subset_of_mem_splitDiskImage hf₁ hxe' hxz) with hzw' | hzv'
     · exact hzw hzw'
     · exact hzv hzv'
   let _ : Finite (CompactVertexIndex K K') :=
-    finite_section34CompactGraphIndex hK'fin _ 1
+    finite_compactGraphIndex hK'fin _ 1
   let _ : Finite (CompactEdgeIndex K K') :=
-    finite_section34CompactGraphIndex hK'fin _ 2
+    finite_compactGraphIndex hK'fin _ 2
   let A := ⋃ z ∈ {z : CompactVertexIndex K K' | z ≠ w ∧ z ≠ v},
-    section34CompactVertexBallImage src f₁ z
+    compactVertexBallImage src f₁ z
   let E := ⋃ e' ∈ {e' : CompactEdgeIndex K K' | e' ≠ e},
-    section34CompactSplitDiskImage src f₁ e'
+    compactSplitDiskImage src f₁ e'
   have hAc : IsClosed A := (Set.toFinite _).isClosed_biUnion fun z _ =>
     (hVcell z).isCompact.isClosed
   have hEc : IsClosed E := (Set.toFinite _).isClosed_biUnion fun e' _ =>
@@ -127,7 +127,7 @@ theorem exists_section34CompactBigonCarrier
       exact disjoint_left.mp (hDvertices z hz.1 hz.2) hx hxz
     · obtain ⟨e', he', hxe'⟩ := mem_iUnion₂.mp hxE
       exact disjoint_left.mp (hDavoid e' he') hx hxe'
-  have hOvertices : ∀ x ∈ O, ∀ z, x ∈ section34CompactVertexBallImage src f₁ z →
+  have hOvertices : ∀ x ∈ O, ∀ z, x ∈ compactVertexBallImage src f₁ z →
       z = w ∨ z = v := by
     intro x hx z hxz
     by_contra hz

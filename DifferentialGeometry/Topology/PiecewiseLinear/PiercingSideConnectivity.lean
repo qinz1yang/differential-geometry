@@ -31,7 +31,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_first_annulus_eq_boundary_inter_tube
+theorem first_annulus_eq_boundary_inter_tube
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -43,7 +43,7 @@ theorem section34_first_annulus_eq_boundary_inter_tube
     ((hCp _).boundary_subset.trans (hsub _).2.1)
     (((htor e).1.trans interior_subset).trans (hSnCc e _ (Or.inl rfl))), ← (htube e).2]
 
-theorem section34_crossing_inside_slice
+theorem crossing_inside_slice
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -54,8 +54,8 @@ theorem section34_crossing_inside_slice
         interior (G (ends e).1 '' Cp (ends e).1) ∩ V) ∧
       x ∈ closure (G (ends e).2 '' Bb e ∩
         interior (G (ends e).1 '' Cp (ends e).1) ∩ V) := by
-  have hAeq := section34_first_annulus_eq_boundary_inter_tube hprep hpack e
-  have hann := (section34_piercing_annuli hprep hpack e).2
+  have hAeq := first_annulus_eq_boundary_inter_tube hprep hpack e
+  have hann := (piercing_annuli hprep hpack e).2
   obtain ⟨-, -, hsub, -, hCp, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := id hprep
   obtain ⟨hG, -, -, -, -, -, hmeet, -, hBdis, -, hGp, -, -, -, -, -, -, -, -, hcross, -⟩ :=
     id hpack
@@ -93,7 +93,7 @@ theorem section34_crossing_inside_slice
     rw [← image_union] at hxends
     exact disjoint_left.mp (hBdis e).2 hxends (interior_subset hxmeet.2)
 
-theorem section34_inside_local_sides
+theorem inside_local_sides
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -106,7 +106,7 @@ theorem section34_inside_local_sides
           interior (G (ends e).1 '' Cp (ends e).1) ∩ V) := by
   intro x hx
   by_cases hxi : x ∈ interior (G (ends e).1 '' Cp (ends e).1)
-  · let _ := (section34_piercing_annuli hprep hpack e).2.locallyConnectedSpace
+  · let _ := (piercing_annuli hprep hpack e).2.locallyConnectedSpace
     obtain ⟨V, hV, hxV, hVA, hconn⟩ :=
       exists_open_connected_inter_of_locallyConnectedSpace isOpen_interior hx.1 hxi
     have heq : G (ends e).2 '' Bb e ∩ interior (G (ends e).1 '' Cp (ends e).1) ∩ V =
@@ -119,10 +119,10 @@ theorem section34_inside_local_sides
       obtain ⟨-, -, -, -, hCp, -⟩ := hprep
       obtain ⟨-, -, -, -, -, -, -, -, -, -, hG, -⟩ := hpack
       exact ((hCp _).image_boundary_interior (hG _)).1
-    exact section34_crossing_inside_slice hprep hpack e
+    exact crossing_inside_slice hprep hpack e
       ⟨hfront.symm ▸ And.intro (subset_closure hx.2) hxi, hx.1⟩
 
-theorem section34_inside_component_closure_eq
+theorem inside_component_closure_eq
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -131,8 +131,8 @@ theorem section34_inside_component_closure_eq
     closure (connectedComponentIn
       (G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1) y) =
       connectedComponentIn (G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1) y := by
-  have hlocal := section34_inside_local_sides hprep hpack e
-  apply section34_inside_component_closure_eq_of_local_sides hprep hpack e ?_ ?_ y hy
+  have hlocal := inside_local_sides hprep hpack e
+  apply inside_component_closure_eq_of_local_sides hprep hpack e ?_ ?_ y hy
   · intro x hx
     obtain ⟨V, -, -, -, hxV⟩ := hlocal x hx
     exact closure_mono inter_subset_left hxV

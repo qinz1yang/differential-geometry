@@ -91,7 +91,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_marked_filling_boundary_coordinates
+theorem exists_marked_filling_boundary_coordinates
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -132,13 +132,13 @@ theorem exists_section34_marked_filling_boundary_coordinates
   have hgen : ∀ k, CarriesFundamentalGroupOnto (L k) (Sp e) := by
     intro k
     fin_cases k
-    · exact (section34_piercing_generators_of_essential_second hprep hpack e hi hiess).1
-    · exact (section34_piercing_generators_of_essential_second hprep hpack e hj hjess).1
+    · exact (piercing_generators_of_essential_second hprep hpack e hi hiess).1
+    · exact (piercing_generators_of_essential_second hprep hpack e hj hjess).1
   have hCS := hCT.trans
-    ((section34_inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
+    ((inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
   obtain ⟨J, Q, f, q, hJ, hQ, hf, hq, hinj, hfamily⟩ :=
     hu.exists_boundary_product_coordinates_of_carrying_rims hC hCP
-      (section34_tubes_are_topological_solid_tori hprep hpack e).1 hCS L (by norm_num)
+      (tubes_are_topological_solid_tori hprep hpack e).1 hCS L (by norm_num)
       hL hLC hdisL hgen
   exact ⟨J, Q, f, q, hJ, hQ, hf, hq, hinj, hfamily 0, hfamily 1⟩
 

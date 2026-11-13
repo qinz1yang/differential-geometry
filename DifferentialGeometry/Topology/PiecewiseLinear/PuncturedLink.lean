@@ -55,7 +55,7 @@ theorem CutFrame.eq_on_other_edges_of_eq_on_faces_avoiding_edge
           (convexHull_mono (Finset.coe_subset.mpr (Finset.subset_insert a E)))
     have hwt : Incident w.1 t.1 := (Finset.coe_subset.mpr hwe₀).trans (hall e₀ hwe₀)
     obtain ⟨e₁, e₂, -, -, -, -, -, honly⟩ :=
-      exists_section34EdgeIndex_pair_of_incident hsub hmap t w hwt
+      exists_edgeIndex_pair_of_incident hsub hmap t w hwt
     intro e d hwe hwd he₀ hd₀
     rcases honly e₀ (hall e₀ hwe₀) hwe₀ with h₀ | h₀
     · have he₂ : e = e₂ := (honly e (hall e hwe) hwe).resolve_left
@@ -74,7 +74,7 @@ theorem CutFrame.eq_on_other_edges_of_eq_on_faces_avoiding_edge
     have hS := hKm v hv
     exact ⟨hS.isCombinatorialManifold.isCombinatorialManifoldWithBoundary, hS.isConnected⟩
   obtain ⟨f, hfw, hfE, -, hsurj⟩ :=
-    exists_section34_edge_parametrization_of_vertex_link hsub hmap w hwv hv
+    exists_edge_parametrization_of_vertex_link hsub hmap w hwv hv
   obtain ⟨z, hz⟩ := hsurj e₀ hwe₀
   have hneighbor : ∀ x : L.vertices, (x : Ea) ≠ v ∧
       ({v, (x : Ea)} : Finset Ea) ∈ 𝒦.complex.faces := by
@@ -96,7 +96,7 @@ theorem CutFrame.eq_on_other_edges_of_eq_on_faces_avoiding_edge
         by rw [Finset.card_insert_of_notMem hvpq, Finset.card_pair hpq']⟩
     have hnot : ¬ Incident e₀.1 t.1 := by
       intro he₀t
-      have hzt := coarse_edge_subset_of_incident_section34_edge e₀ (hneighbor z).2 htri
+      have hzt := coarse_edge_subset_of_incident_edge e₀ (hneighbor z).2 htri
         (Finset.card_pair (hneighbor z).1.symm) (by rw [← hz]; exact hfE z) he₀t
       have hzmem := hzt (Finset.mem_insert_of_mem (Finset.mem_singleton_self (z : Ea)))
       simp only [Finset.mem_insert, Finset.mem_singleton] at hzmem

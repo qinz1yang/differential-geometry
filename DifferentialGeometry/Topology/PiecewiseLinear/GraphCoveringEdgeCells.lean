@@ -15,7 +15,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem exists_section34_graph_covering_edge_cells
+theorem exists_graph_covering_edge_cells
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
@@ -23,7 +23,7 @@ theorem exists_section34_graph_covering_edge_cells
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
     (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
-      (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
+      (cutNeighborhood src) (graphSkeletonSpace 𝒦) U)
     (ends : EdgeIndex 𝒦 𝒦' →
       VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea) ∧
@@ -46,14 +46,14 @@ theorem exists_section34_graph_covering_edge_cells
         φ₀ '' src (.vertexBall (ends e).1) = A ∧ φ₁ '' src (.vertexBall (ends e).2) = B ∧
         EqOn φ₀ id Dᶜ ∧ EqOn φ₁ id Dᶜ := by
   obtain ⟨V, G, hV, hDV, hVO, hG, -, hGP, hGV, hforeign⟩ :=
-    exists_section34_compact_edge_graph_region hU hframe hN ends (fun e => (hends e).1)
+    exists_compact_edge_graph_region hU hframe hN ends (fun e => (hends e).1)
       e hO hDO
   obtain ⟨A, B, hA, hB, hn, hs, hm, hl, hu, hc, hdA, hdB, hmaps⟩ :=
-    exists_section34_pierced_edge_cells hframe (fun e => (hends e).2) e hV hDV hG hGP
+    exists_pierced_edge_cells hframe (fun e => (hends e).2) e hV hDV hG hGP
   exact ⟨V, A, B, hV, hDV, hVO, hforeign, hA, hB, hn, hs, hm, hl, hu,
     hGV.trans hc, hdA, hdB, hmaps⟩
 
-theorem exists_section34_crossing_marked_edge_cells
+theorem exists_crossing_marked_edge_cells
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
@@ -61,7 +61,7 @@ theorem exists_section34_crossing_marked_edge_cells
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
     (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
-      (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
+      (cutNeighborhood src) (graphSkeletonSpace 𝒦) U)
     (ends : EdgeIndex 𝒦 𝒦' →
       VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea) ∧
@@ -93,7 +93,7 @@ theorem exists_section34_crossing_marked_edge_cells
         φ₀ '' src (.vertexBall (ends e).1) = A ∧ φ₁ '' src (.vertexBall (ends e).2) = B ∧
         EqOn φ₀ id Dᶜ ∧ EqOn φ₁ id Dᶜ := by
   obtain ⟨V, G, hV, hDV, hVO, hG, -, hGP, hGV, hforeign⟩ :=
-    exists_section34_compact_edge_graph_region hU hframe hN ends (fun e => (hends e).1)
+    exists_compact_edge_graph_region hU hframe hN ends (fun e => (hends e).1)
       e hO hDO
   have h₀ : IsPLCellOn 3 (src (.vertexBall (ends e).1)) (srcBd (.vertexBall (ends e).1)) :=
     hframe.2.2.2.1 (.vertexBall (ends e).1)
@@ -101,9 +101,9 @@ theorem exists_section34_crossing_marked_edge_cells
     hframe.2.2.2.1 (.vertexBall (ends e).2)
   have hD : IsPLCellOn 2 (src (.splitDisk e)) (srcBd (.splitDisk e)) :=
     hframe.2.2.2.1 (.splitDisk e)
-  have hD₀ := section34_splitDisk_subset_vertex_boundary hframe
+  have hD₀ := splitDisk_subset_vertex_boundary hframe
     (fun e => (hends e).2) (ends e).1 e (Or.inl rfl)
-  have hD₁ := section34_splitDisk_subset_vertex_boundary hframe
+  have hD₁ := splitDisk_subset_vertex_boundary hframe
     (fun e => (hends e).2) (ends e).2 e (Or.inr rfl)
   rw [h₀.boundary_eq_frontier] at hD₀
   rw [h₁.boundary_eq_frontier] at hD₁
@@ -121,7 +121,7 @@ theorem exists_section34_crossing_marked_edge_cells
     hm.trans (hends e).2.symm.subset, hl, hu, hGV.trans hc, hdA, hdB, hn₀, hn₁,
     hinA, houtA, hinB, houtB, hmaps⟩
 
-theorem exists_section34_marked_graph_covering_edge_cells
+theorem exists_marked_graph_covering_edge_cells
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
@@ -129,7 +129,7 @@ theorem exists_section34_marked_graph_covering_edge_cells
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
     (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
-      (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
+      (cutNeighborhood src) (graphSkeletonSpace 𝒦) U)
     (ends : EdgeIndex 𝒦 𝒦' →
       VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea) ∧
@@ -158,7 +158,7 @@ theorem exists_section34_marked_graph_covering_edge_cells
         EqOn φ₀ id Dᶜ ∧ EqOn φ₁ id Dᶜ := by
   obtain ⟨V, A, B, hV, hDV, hVO, hforeign, hA, hB, hn, hs, hm, hl, hu,
     hc, hdA, hdB, hn₀, hn₁, -, -, -, -, hmaps⟩ :=
-    exists_section34_crossing_marked_edge_cells hU hframe hN ends hends p hpinj hp hpg hne
+    exists_crossing_marked_edge_cells hU hframe hN ends hends p hpinj hp hpg hne
       e hO hDO
   exact ⟨V, A, B, hV, hDV, hVO, hforeign, hA, hB, hn, hs, hm, hl, hu,
     hc, hdA, hdB, hn₀, hn₁, hmaps⟩

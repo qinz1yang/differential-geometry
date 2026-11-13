@@ -30,7 +30,7 @@ theorem CompactCutFrame.splitDisk_subset_vertexBall_iff
     exact hmeet w e ⟨x, hsub hx, hx⟩
   · intro hwe
     obtain ⟨a, b, -, hab, he⟩ := hends e
-    rcases eq_or_eq_of_section34CompactVertexIndex_subset e hab hwe with rfl | rfl
+    rcases eq_or_eq_of_compactVertexIndex_subset e hab hwe with rfl | rfl
     · rw [he]
       exact inter_subset_left
     · rw [he]
@@ -54,7 +54,7 @@ theorem CompactCutFrame.outerFace_subset_vertexBall_iff
 theorem CompactCutFrame.cutStep_iff_source_subset_vertexBall
     (hcut : CompactCutFrame C K K' src srcBd)
     {m : CompactLabelOf K K'} (w : CompactVertexIndex K K')
-    (hd : section34BoundedDim m = 2) :
+    (hd : boundedDim m = 2) :
     CompactCutStep m (.vertexBall w) ↔ src m ⊆ src (.vertexBall w) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, hpatch, -⟩ := id hcut
   cases m with
@@ -69,7 +69,7 @@ theorem CompactCutFrame.cutStep_iff_source_subset_vertexBall
       exact inter_subset_right
     · exact hcut.patch_eq_of_subset_vertexBall x w
   | outerFace o => exact (hcut.outerFace_subset_vertexBall_iff o w).symm
-  | _ => simp [section34BoundedDim] at hd
+  | _ => simp [boundedDim] at hd
 
 theorem CompactCutFrame.disjoint_splitDisk
     (hcut : CompactCutFrame C K K' src srcBd)
@@ -133,12 +133,12 @@ theorem CompactCutFrame.not_splitDisk_subset_tetraBall
   have hsi : src (.splitDisk e) ⊆ src (.edgeArc i) := by
     rw [hedge i]
     exact subset_inter hsub subset_rfl
-  have heq := hcut.eq_of_subset_of_dim_le hsi (by simp [section34BoundedDim])
+  have heq := hcut.eq_of_subset_of_dim_le hsi (by simp [boundedDim])
   simp at heq
 
 private theorem not_one_cell_subset_splitDisk_inter_faceDisk
     (hcut : CompactCutFrame C K K' src srcBd)
-    {m : CompactLabelOf K K'} (hm : section34BoundedDim m = 1)
+    {m : CompactLabelOf K K'} (hm : boundedDim m = 1)
     (e : CompactEdgeIndex K K') (s : CompactSimplexIndex K 3)
     (he : src m ⊆ src (.splitDisk e)) (hs : src m ⊆ src (.faceDisk s)) : False := by
   obtain ⟨-, -, -, -, -, -, hcell, -, -, -, -, -, hmark, -, -, -, -, -, -, -,
@@ -154,14 +154,14 @@ private theorem not_one_cell_subset_splitDisk_inter_faceDisk
     rw [hmark p]
     exact subset_inter he hs
   have heq := hcut.eq_of_subset_of_dim_le hmp (Nat.zero_le _)
-  have hd := congrArg section34BoundedDim heq
-  change section34BoundedDim m = 0 at hd
+  have hd := congrArg boundedDim heq
+  change boundedDim m = 0 at hd
   omega
 
 theorem CompactCutFrame.cutStep_iff_source_subset_splitDisk
     (hcut : CompactCutFrame C K K' src srcBd)
     {m : CompactLabelOf K K'} (e : CompactEdgeIndex K K')
-    (hd : section34BoundedDim m = 1) :
+    (hd : boundedDim m = 1) :
     CompactCutStep m (.splitDisk e) ↔ src m ⊆ src (.splitDisk e) := by
   obtain ⟨-, -, -, -, -, -, hcell, -, -, -, -, harc, -, -, hedge, -⟩ := id hcut
   have heq (e' : CompactEdgeIndex K K') (l : CompactLabelOf K K')
@@ -184,12 +184,12 @@ theorem CompactCutFrame.cutStep_iff_source_subset_splitDisk
   | outerArc q =>
     have hq := hcut.outerArc_subset_splitDisk q
     exact ⟨fun h => h ▸ hq, heq q.1 (.outerArc q) hq⟩
-  | _ => simp [section34BoundedDim] at hd
+  | _ => simp [boundedDim] at hd
 
 theorem CompactCutFrame.cutStep_iff_source_subset_faceDisk
     (hcut : CompactCutFrame C K K' src srcBd)
     {m : CompactLabelOf K K'} (s : CompactSimplexIndex K 3)
-    (hd : section34BoundedDim m = 1) :
+    (hd : boundedDim m = 1) :
     CompactCutStep m (.faceDisk s) ↔ src m ⊆ src (.faceDisk s) := by
   obtain ⟨-, -, -, -, -, -, hcell, -, -, -, -, harc, -, -, hedge, -, -, -, -,
     havoid, -⟩ := id hcut
@@ -226,16 +226,16 @@ theorem CompactCutFrame.cutStep_iff_source_subset_faceDisk
   | outerArc q =>
     exact ⟨False.elim, fun hsub => not_one_cell_subset_splitDisk_inter_faceDisk hcut rfl
       q.1 s (hcut.outerArc_subset_splitDisk q) hsub⟩
-  | _ => simp [section34BoundedDim] at hd
+  | _ => simp [boundedDim] at hd
 
 theorem CompactCutFrame.cutStep_iff_source_subset_faceArc
     (hcut : CompactCutFrame C K K' src srcBd)
     {m : CompactLabelOf K K'} (a : CompactArcIndex K K')
-    (hd : section34BoundedDim m = 0) :
+    (hd : boundedDim m = 0) :
     CompactCutStep m (.faceArc a) ↔ src m ⊆ src (.faceArc a) := by
   obtain ⟨-, -, -, -, -, -, hcell, -, -, -, -, harc, hmark, -, -, -, -, -, -, -,
     havoid, -, -, -, -, hmeet, -⟩ := id hcut
-  cases m <;> simp only [section34BoundedDim, Nat.reduceEqDiff] at hd
+  cases m <;> simp only [boundedDim, Nat.reduceEqDiff] at hd
   rename_i p
   constructor
   · rintro ⟨hs, hw⟩

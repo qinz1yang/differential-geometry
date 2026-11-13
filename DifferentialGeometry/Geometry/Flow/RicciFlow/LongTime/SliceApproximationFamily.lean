@@ -79,7 +79,7 @@ theorem exists_slice_approximation_family {P : OrientedThreeStage.{u}} {g : P.Me
         ∃ e : H.Carrier ≃ (Hold i).Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
           ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
           ∀ p, localPullInner (Hold i).metric e p = H.metric.inner p)
-    (hNewLim : ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
+    (exists_thick_limit_with_ck_close_embedding : ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
       ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
       ∀ (q : (m : ℕ) → H.Carrier → (postStage F.observation (t m)).Carrier),
       (∀ m, ∃ R'' : ℝ, R ≤ R'' ∧
@@ -175,7 +175,7 @@ theorem exists_slice_approximation_family {P : OrientedThreeStage.{u}} {g : P.Me
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r) :=
   hEnd F H wstar a S Φ C hcan hHG06 exists_near_isometry_inverse (hHG03 H).some hthickW
-    (hanchor F H wstar old Hold sold mold hHG03 hHG06 hMIN hold hNewLim)
+    (hanchor F H wstar old Hold sold mold hHG03 hHG06 hMIN hold exists_thick_limit_with_ck_close_embedding)
 
 end CX3
 

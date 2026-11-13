@@ -73,7 +73,7 @@ theorem enhancedSurgeryProfile_of_gaps_and_collar_with_witnessCeilings (P : Orie
         CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ)
           (secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ) (retainedTimeCeiling.{u} Γ)) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_gaps_v8Collar P g retainedFirstParameter.{u} retainedSecondParameter.{u}
+  enhanced_surgery_full_existence_of_gaps_and_collar P g retainedFirstParameter.{u} retainedSecondParameter.{u}
     retainedTimeCeiling.{u} Rn mn hspine hp
 end DifferentialGeometry.RicciFlow.LongTime
 end V8Engine

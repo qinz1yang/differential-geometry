@@ -28,51 +28,51 @@ theorem exists_compactBigonSlide (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {fbl fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (s : CompactSimplexIndex K 3)
-    (hop : CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fblBd s) :
+    (hop : CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd s) :
     ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
-      CompactFaceBallInvariants K K' h H (section34CompactVertexBallImage src f₁)
-        (section34CompactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
+      CompactFaceBallInvariants K K' h H (compactVertexBallImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
-      section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd' s =
-        section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd s ∧
-      section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd' s + 2 =
-        section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd s := by
+      compactTraceCount (compactVertexBallImage src f₁) fblBd' s =
+        compactTraceCount (compactVertexBallImage src f₁) fblBd s ∧
+      compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd' s + 2 =
+        compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd s := by
   let _ := hcar
   classical
   obtain ⟨w, v, e, B, B', Bb, Dj, Jd, O, k, hB, hBf, hBw, hBbe, hBsplit,
     hB', hB'e, hBB', hD, hDS, hJ, hclean, hwv, hewv, hwi, hvi, hei, hinter, hY,
     hDball, hDF, hEfront, hO, hDO, hOV, hOT, hOf, hOrim, hOE, hOH, hforeign,
     hDk, hkO, hk, hki, hSf, hVu, hT, hEz⟩ :=
-    exists_section34CompactBigonChart hcut hgraph hinv s hop
+    exists_compactBigonChart hcut hgraph hinv s hop
   obtain ⟨-, -, -, -, -, -, -, hfinite, -⟩ := id hinv
   obtain ⟨-, hf₁, -, -, hmarkers, -⟩ := id hgraph
-  have hDSg : Dj ⊆ frontier (⋃ z, section34CompactVertexBallImage src f₁ z) :=
+  have hDSg : Dj ⊆ frontier (⋃ z, compactVertexBallImage src f₁ z) :=
     fun x hx => (hDS hx).2
   have hDB := compactBigon_inter_faceBall_boundary hinv hB hBf hB' hB'e hBB' hD
     hDSg hJ (hclean s)
   have hDB' := compactBigon_inter_splitDisk_boundary hcut hgraph
     hBsplit hB' hB'e hD hDS hJ
-  have hEs : ∀ x ∈ section34CompactSplitDiskImage srcBd f₁ e ∩ k.source,
-      x ∈ frontier (⋃ z, section34CompactVertexBallImage src f₁ z) :=
+  have hEs : ∀ x ∈ compactSplitDiskImage srcBd f₁ e ∩ k.source,
+      x ∈ frontier (⋃ z, compactVertexBallImage src f₁ z) :=
     fun x hx => (hSf x hx.2).mpr (hEz x hx.2 hx.1)
   obtain ⟨Q, A, C, α, β, p, q, hQ, hDQ, -, hα, hβ, hαc, hβc,
     hpq, hAC, hp, hq, hcp, hcq, hBb, hlocal⟩ :=
     exists_compactBigonCrosscutNeighborhood hcut hgraph hinv s hB hB' hD
       hDB hDB' hBB' hDSg k hk hki hDk hSf hEs isOpen_univ (subset_univ _)
-  let S := frontier (⋃ z, section34CompactVertexBallImage src f₁ z)
-  let T := section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s
-  let E := ⋃ e', section34CompactSplitDiskImage srcBd f₁ e'
+  let S := frontier (⋃ z, compactVertexBallImage src f₁ z)
+  let T := compactFaceTorus (compactVertexBallImage src f₁) s
+  let E := ⋃ e', compactSplitDiskImage srcBd f₁ e'
   have hQtarget : Q ×ˢ {(0 : ℝ)} ⊆ k.target := by
     rintro ⟨z, t⟩ ⟨hz, ht⟩
     rcases ht with rfl
     exact (hlocal z hz).1
   have hEmem : ∀ x ∈ k.source,
-      x ∈ E ↔ x ∈ section34CompactSplitDiskImage srcBd f₁ e := by
+      x ∈ E ↔ x ∈ compactSplitDiskImage srcBd f₁ e := by
     intro x hx
     constructor
     · intro hxE

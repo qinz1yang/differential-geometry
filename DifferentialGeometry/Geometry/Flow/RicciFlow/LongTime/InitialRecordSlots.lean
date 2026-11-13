@@ -71,7 +71,7 @@ theorem hrecT_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
       DifferentialGeometry.RicciFlow.LongTime.exists_records_of_prepared_chain T.toChain F hF q hq
     exact fun n => ⟨params, ⟨records n⟩⟩
 
-theorem a12EnhancedFull_of_slots_hi (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem enhanced_surgery_full_existence_of_slots_and_initial_record (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ C : ℝ≥0, ∃ (Rmod : ℝ) (mmod : ℕ) (εX : ℝ), 0 < εX ∧
     ((
       ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}

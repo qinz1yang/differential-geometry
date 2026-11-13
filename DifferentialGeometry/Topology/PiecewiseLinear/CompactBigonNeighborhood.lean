@@ -26,20 +26,20 @@ theorem exists_compactBigonCrosscutNeighborhood
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (s : CompactSimplexIndex K 3) {e : CompactEdgeIndex K K'}
     {B B' Bb Dj Jd : Set E3} (hB : IsPLCellOn 1 B Bb) (hB' : IsPLCellOn 1 B' Bb)
     (hD : IsPLCellOn 2 Dj Jd) (hDB : Dj ∩ fblBd s = B)
-    (hDB' : Dj ∩ section34CompactSplitDiskImage srcBd f₁ e = B') (hBB' : B ∩ B' = Bb)
-    (hDS : Dj ⊆ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
+    (hDB' : Dj ∩ compactSplitDiskImage srcBd f₁ e = B') (hBB' : B ∩ B' = Bb)
+    (hDS : Dj ⊆ frontier (⋃ w, compactVertexBallImage src f₁ w))
     (k : OpenPartialHomeomorph E3 (Plane × ℝ))
     (hk : IsPiecewiseAffineOn k k.source) (hki : IsPiecewiseAffineOn k.symm k.target)
     (hDk : Dj ⊆ k.source)
     (hS : ∀ x ∈ k.source,
-      x ∈ frontier (⋃ w, section34CompactVertexBallImage src f₁ w) ↔ (k x).2 = 0)
-    (hEs : ∀ x ∈ section34CompactSplitDiskImage srcBd f₁ e ∩ k.source,
-      x ∈ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
+      x ∈ frontier (⋃ w, compactVertexBallImage src f₁ w) ↔ (k x).2 = 0)
+    (hEs : ∀ x ∈ compactSplitDiskImage srcBd f₁ e ∩ k.source,
+      x ∈ frontier (⋃ w, compactVertexBallImage src f₁ w))
     {N : Set Plane} (hN : IsOpen N) (hDN : (fun x => (k x).1) '' Dj ⊆ N) :
     ∃ (Q A C : Set Plane) (α β : ℝ → Plane) (p q : Plane),
       IsPLBall 2 Q ∧ (fun x => (k x).1) '' Dj ⊆ interior Q ∧ Q ⊆ N ∧
@@ -54,13 +54,13 @@ theorem exists_compactBigonCrosscutNeighborhood
       (fun x => (k x).1) '' Bb = {p, q} ∧
       ∀ z ∈ Q, (z, (0 : ℝ)) ∈ k.target ∧
         (k.symm (z, 0) ∈ fblBd s ∩
-          frontier (⋃ w, section34CompactVertexBallImage src f₁ w) ↔ z ∈ A) ∧
-        (k.symm (z, 0) ∈ section34CompactSplitDiskImage srcBd f₁ e ↔ z ∈ C) := by
+          frontier (⋃ w, compactVertexBallImage src f₁ w) ↔ z ∈ A) ∧
+        (k.symm (z, 0) ∈ compactSplitDiskImage srcBd f₁ e ↔ z ∈ C) := by
   classical
   obtain ⟨-, -, -, -, -, hcross, -, hfinite, -⟩ := id hinv
-  let S := frontier (⋃ w, section34CompactVertexBallImage src f₁ w)
+  let S := frontier (⋃ w, compactVertexBallImage src f₁ w)
   let T := fblBd s ∩ S
-  let E := section34CompactSplitDiskImage srcBd f₁ e
+  let E := compactSplitDiskImage srcBd f₁ e
   let f : E3 → Plane := fun x => (k x).1
   have hBD : B ⊆ Dj := fun x hx => (hDB.symm ▸ hx).1
   have hB'D : B' ⊆ Dj := fun x hx => (hDB'.symm ▸ hx).1

@@ -34,18 +34,18 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem exists_section34VertexBallImage_finite_neighborhood
+theorem exists_vertexBallImage_finite_neighborhood
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    {y : M₂} (hy : y ∈ f₁ '' section34CutNeighborhood src) :
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
+    {y : M₂} (hy : y ∈ f₁ '' cutNeighborhood src) :
     ∃ O : Set M₂, IsOpen O ∧ y ∈ O ∧
       {w : VertexIndex 𝒦 𝒦' |
-        (section34VertexBallImage src f₁ w ∩ O).Nonempty}.Finite := by
+        (vertexBallImage src f₁ w ∩ O).Nonempty}.Finite := by
   classical
   obtain ⟨x, hx, rfl⟩ := hy
   have : Nonempty M₁ := ⟨x⟩
   obtain ⟨-, -, -, -, -, -, -, hLF, hcover, -⟩ := id hcut
-  have hNU : section34CutNeighborhood src ⊆ U := by
+  have hNU : cutNeighborhood src ⊆ U := by
     rintro z hz
     obtain ⟨w, hw⟩ := mem_iUnion.mp hz
     rw [← hcover]
@@ -60,15 +60,15 @@ theorem exists_section34VertexBallImage_finite_neighborhood
       exact hw
     · intro a _ b _ hab
       simpa only [Label.vertexBall.injEq] using hab
-  have hpre : Function.invFunOn f₁ (section34CutNeighborhood src) ⁻¹' V ∈
-      𝓝[f₁ '' section34CutNeighborhood src] (f₁ x) :=
+  have hpre : Function.invFunOn f₁ (cutNeighborhood src) ⁻¹' V ∈
+      𝓝[f₁ '' cutNeighborhood src] (f₁ x) :=
     (hf₁.isPLOn_inverse hf₁.injOn.leftInvOn_invFunOn (f₁ x) ⟨x, hx, rfl⟩).continuousWithinAt
       |>.preimage_mem_nhdsWithin (by
         simpa only [hf₁.injOn.leftInvOn_invFunOn hx] using hV)
   obtain ⟨O, hO, hxO, hOV⟩ := mem_nhdsWithin.mp hpre
   refine ⟨O, hO, hxO, hfinV.subset ?_⟩
   rintro w ⟨z, ⟨a, ha, rfl⟩, hzO⟩
-  have haN : a ∈ section34CutNeighborhood src := mem_iUnion.mpr ⟨w, ha⟩
+  have haN : a ∈ cutNeighborhood src := mem_iUnion.mpr ⟨w, ha⟩
   have haV := hOV ⟨hzO, ⟨a, haN, rfl⟩⟩
   refine ⟨a, ha, ?_⟩
   simpa only [mem_preimage, hf₁.injOn.leftInvOn_invFunOn haN] using haV

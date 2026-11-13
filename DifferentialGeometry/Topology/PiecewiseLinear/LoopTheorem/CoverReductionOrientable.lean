@@ -162,7 +162,7 @@ theorem exists_embeddedDisk_of_stallings_induction_general_orientable_buffered
       (lemmaTwo reduction hor hproperT hbaseT hbufferT hdiskT)
 
 open Classical in
-theorem moise252_of_normalSystemDiskOfProperOfOrientable
+theorem orientable_loop_theorem_of_normal_system_disk_orientable
     (hdisk : ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
       (S : NormalSystem E), S.IsOrientableManifold →
       S.sourceComplex.space ∩ S.singularMap ⁻¹' S.boundaryComplex.space =
@@ -205,28 +205,28 @@ theorem moise252_of_normalSystemDiskOfProperOfOrientable
   exact exists_polyhedralDisk_of_embeddedDisk K hK (Classical.choice (hdisk S horS hproper)) hSK
     (fun z hz => (hSB hz).1) β hβ hbase hNcomap
 
-theorem moise252_of_lemmaTwoBufferedOrientable
+theorem orientable_loop_theorem_of_lemma_two_buffered_orientable
     (coverStep : OrientableCoverReductionStatement)
     (lemmaTwo : LemmaTwoBufferedOrientableStatement) : OrientableLoopTheorem :=
-  moise252_of_normalSystemDiskOfProperOfOrientable fun S hor hproper =>
+  orientable_loop_theorem_of_normal_system_disk_orientable fun S hor hproper =>
     exists_embeddedDisk_of_stallings_induction_general_orientable_buffered coverStep lemmaTwo S
       hor hproper
 
-theorem moise304_of_lemmaTwoBufferedOrientable
+theorem spherical_shell_contains_separating_pl_sphere_of_lemma_two_buffered_orientable
     (coverStep : OrientableCoverReductionStatement)
     (lemmaTwo : LemmaTwoBufferedOrientableStatement) : SphericalShellContainsSeparatingPLSphere :=
-  moise304_of_moise252 (moise252_of_lemmaTwoBufferedOrientable coverStep lemmaTwo)
+  spherical_shell_contains_separating_pl_sphere_of_orientable_loop_theorem (orientable_loop_theorem_of_lemma_two_buffered_orientable coverStep lemmaTwo)
 
-theorem moise305_tame_of_lemmaTwoBufferedOrientable
+theorem bicollared_nested_cells_contain_pl_ball_of_lemma_two_buffered_orientable
     (coverStep : OrientableCoverReductionStatement)
     (lemmaTwo : LemmaTwoBufferedOrientableStatement) : BicollaredNestedCellsContainPLBall :=
-  moise305_tame_of_moise304 (moise304_of_lemmaTwoBufferedOrientable coverStep lemmaTwo)
+  bicollared_nested_cells_contain_pl_ball_of_spherical_shell (spherical_shell_contains_separating_pl_sphere_of_lemma_two_buffered_orientable coverStep lemmaTwo)
 
-theorem moise304_of_generalPosition_of_descentStepOrientable
+theorem spherical_shell_contains_separating_pl_sphere_of_general_position_and_descent
     (coverStep : OrientableCoverReductionStatement)
     (generalPosition : GeneralPositionInDoubleBufferedStatement)
     (descentStep : DescentStepOrientableStatement) : SphericalShellContainsSeparatingPLSphere :=
-  moise304_of_lemmaTwoBufferedOrientable coverStep
+  spherical_shell_contains_separating_pl_sphere_of_lemma_two_buffered_orientable coverStep
     (lemmaTwoBufferedOrientableStatement_of_generalPosition_of_descentStepOrientable
       generalPosition descentStep)
 

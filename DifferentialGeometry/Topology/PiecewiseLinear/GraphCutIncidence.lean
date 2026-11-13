@@ -19,27 +19,27 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M}
 
-noncomputable def section34GraphSplitCell (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
+noncomputable def graphSplitCell (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
     (e : EdgeIndex 𝒦 𝒦') : Set M := by
   classical
   exact 𝒦'.map '' (splittingDisk 𝒦'.complex e.1 e.2.1).space
 
-noncomputable def section34GraphSplitBoundary (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
+noncomputable def graphSplitBoundary (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U)
     (e : EdgeIndex 𝒦 𝒦') : Set M := by
   classical
   exact 𝒦'.map '' (boundaryComplex 2 (splittingDisk 𝒦'.complex e.1 e.2.1)).space
 
-theorem isPLCellOn_section34GraphSplitCell [FiniteDimensional ℝ Ea]
+theorem isPLCellOn_graphSplitCell [FiniteDimensional ℝ Ea]
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
     (hK : IsCombinatorialManifold 3 𝒦'.complex) (e : EdgeIndex 𝒦 𝒦') :
-    IsPLCellOn 2 (section34GraphSplitCell 𝒦 𝒦' e)
-      (section34GraphSplitBoundary 𝒦 𝒦' e) :=
+    IsPLCellOn 2 (graphSplitCell 𝒦 𝒦' e)
+      (graphSplitBoundary 𝒦 𝒦' e) :=
   𝒦'.isPLCellOn_splittingDisk hK ⟨e.1, e.2.1, e.2.2.1⟩
 
-theorem locallyFinite_section34GraphSplitCell
+theorem locallyFinite_graphSplitCell
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) :
     ∀ x ∈ U, ∃ V ∈ 𝓝 x, {e : EdgeIndex 𝒦 𝒦' |
-      (section34GraphSplitCell 𝒦 𝒦' e ∩ V).Nonempty}.Finite := by
+      (graphSplitCell 𝒦 𝒦' e ∩ V).Nonempty}.Finite := by
   classical
   let f : EdgeIndex 𝒦 𝒦' →
       {s : Finset Ea // s ∈ 𝒦'.complex.faces ∧ s.card = 2} :=
@@ -52,20 +52,20 @@ theorem locallyFinite_section34GraphSplitCell
   obtain ⟨V, hV, hfin⟩ := 𝒦'.locallyFinite_image_splittingDisk x hx
   exact ⟨V, hV, hfin.preimage (f := f) hf.injOn⟩
 
-theorem pairwise_disjoint_section34GraphSplitCell
+theorem pairwise_disjoint_graphSplitCell
     (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U) :
-    Pairwise (Disjoint on section34GraphSplitCell 𝒦 𝒦') := by
+    Pairwise (Disjoint on graphSplitCell 𝒦 𝒦') := by
   intro e f hef
   apply 𝒦'.pairwise_disjoint_image_splittingDisk
     (i := ⟨e.1, e.2.1, e.2.2.1⟩) (j := ⟨f.1, f.2.1, f.2.2.1⟩)
   exact fun h => hef (Subtype.ext (congrArg
     (fun s : {s : Finset Ea // s ∈ 𝒦'.complex.faces ∧ s.card = 2} => s.1) h))
 
-theorem section34GraphSplitCell_inter_simplexBody_nonempty_iff
+theorem graphSplitCell_inter_simplexBody_nonempty_iff
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (e : EdgeIndex 𝒦 𝒦') {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) :
-    (section34GraphSplitCell 𝒦 𝒦' e ∩ simplexBody 𝒦 t).Nonempty ↔
+    (graphSplitCell 𝒦 𝒦' e ∩ simplexBody 𝒦 t).Nonempty ↔
       Incident e.1 t := by
   classical
   constructor
@@ -89,11 +89,11 @@ theorem section34GraphSplitCell_inter_simplexBody_nonempty_iff
       e.1.centroid ℝ id, hsubhull hcenter, ?_⟩
     rw [hmap]
 
-theorem vertex_subset_edge_of_section34GraphVertexCell_inter_splitCell_nonempty
+theorem vertex_subset_edge_of_graphVertexCell_inter_splitCell_nonempty
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
-    (hne : (section34GraphVertexCell 𝒦 𝒦' w ∩ section34GraphSplitCell 𝒦 𝒦' e).Nonempty) :
+    (hne : (graphVertexCell 𝒦 𝒦' w ∩ graphSplitCell 𝒦 𝒦' e).Nonempty) :
     w.1 ⊆ e.1 := by
   classical
   let L := restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦)
@@ -106,19 +106,19 @@ theorem vertex_subset_edge_of_section34GraphVertexCell_inter_splitCell_nonempty
   have hcard : ∀ s ∈ L.faces, s.card ≤ 2 := fun s hs => hcore.card_le
     (fun t ht => ((mem_restrict_preimage_graphSkeletonSpace_iff 𝒦).mp ht).2) hs
   have hv := vertex_mem_of_graphDualCell_inter_splittingDisk_nonempty 𝒦'.complex L
-    (restrict_faces_subset _ _) hcard (singleton_centroid_mem_section34GraphCore w)
+    (restrict_faces_subset _ _) hcard (singleton_centroid_mem_graphCore w)
     e.2.1 e.2.2.1 ⟨a, ha, hab.symm ▸ hb⟩
-  rw [section34VertexIndex_eq_singleton_centroid w]
+  rw [vertexIndex_eq_singleton_centroid w]
   exact Finset.singleton_subset_iff.mpr hv
 
-theorem exists_section34GraphSplitCell_endpoints
+theorem exists_graphSplitCell_endpoints
     {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (e : EdgeIndex 𝒦 𝒦') :
     ∃ w w' : VertexIndex 𝒦 𝒦', w ≠ w' ∧
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (w'.1 : Set Ea) ∧
-      section34GraphSplitCell 𝒦 𝒦' e =
-        section34GraphVertexCell 𝒦 𝒦' w ∩ section34GraphVertexCell 𝒦 𝒦' w' := by
+      graphSplitCell 𝒦 𝒦' e =
+        graphVertexCell 𝒦 𝒦' w ∩ graphVertexCell 𝒦 𝒦' w' := by
   classical
   let L := restrict 𝒦'.complex (𝒦'.map ⁻¹' graphSkeletonSpace 𝒦)
   have heL : e.1 ∈ L.faces := ⟨e.2.1, fun x hx => e.2.2.2 (mem_image_of_mem _ hx)⟩
@@ -139,7 +139,7 @@ theorem exists_section34GraphSplitCell_endpoints
   · simp only [he, w, w', Finset.coe_pair, Finset.coe_singleton, singleton_union]
   · have hinter := 𝒦'.image_graphDualCell_inter L (restrict_faces_subset _ _) hcard hvz
       (he ▸ heL)
-    simpa only [section34GraphVertexCell, section34GraphSplitCell, w, w',
+    simpa only [graphVertexCell, graphSplitCell, w, w',
       Finset.centroid_singleton, id_eq, he] using hinter.symm
 
 end DifferentialGeometry.Topology.PiecewiseLinear

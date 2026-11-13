@@ -89,7 +89,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_piercing_components_after_first_trace_deletion
+theorem piercing_components_after_first_trace_deletion
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -103,13 +103,13 @@ theorem section34_piercing_components_after_first_trace_deletion
       z ∈ connectedComponentIn (G (ends e).2 '' Bb e ∩ A') a) ∧
     ∃ b ∈ G (ends e).2 '' Bb e \ A', ∀ z ∈ G (ends e).2 '' Bb e \ A', z ∉ Tp e →
       z ∈ connectedComponentIn (G (ends e).2 '' Bb e \ A') b := by
-  have hB := (section34_second_annulus_isCompact hprep hpack e).isClosed
+  have hB := (second_annulus_isCompact hprep hpack e).isClosed
   have hclosure (z : M₂) (hz : z ∈ G (ends e).2 '' Bb e ∩
       interior (G (ends e).1 '' Cp (ends e).1)) :=
-    section34_inside_component_closure_eq hprep hpack e z hz
+    inside_component_closure_eq hprep hpack e z hz
   have hcomponent (z : M₂) (hz : z ∈ G (ends e).2 '' Bb e ∩
       interior (G (ends e).1 '' Cp (ends e).1)) :=
-    section34_trace_free_component_eq_inside hprep hpack e z hz
+    trace_free_component_eq_inside hprep hpack e z hz
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, hmeet, -, -, -, hG, -, -, -, hinside, houtside, -⟩ := hpack
   have hA := (hCp (ends e).1).image (hG (ends e).1)

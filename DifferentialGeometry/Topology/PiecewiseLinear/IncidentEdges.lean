@@ -20,7 +20,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem eq_or_eq_of_section34VertexIndex_subset (e : EdgeIndex 𝒦 𝒦')
+theorem eq_or_eq_of_vertexIndex_subset (e : EdgeIndex 𝒦 𝒦')
     {a b w : VertexIndex 𝒦 𝒦'} (hab : (e.1 : Set Ea) = (a.1 : Set Ea) ∪ (b.1 : Set Ea))
     (hwe : w.1 ⊆ e.1) : w = a ∨ w = b := by
   have h : ((w.1 : Finset Ea) : Set Ea) ⊆ (a.1 : Set Ea) ∪ (b.1 : Set Ea) := by
@@ -30,7 +30,7 @@ theorem eq_or_eq_of_section34VertexIndex_subset (e : EdgeIndex 𝒦 𝒦')
   · exact Or.inl (Subtype.ext h')
   · exact Or.inr (Subtype.ext h')
 
-theorem exists_section34EdgeIndex_pair_of_incident (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
+theorem exists_edgeIndex_pair_of_incident (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
     (hmap : 𝒦'.map = 𝒦.map) (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     (hw : Incident w.1 s.1) :
     ∃ e₁ e₂ : EdgeIndex 𝒦 𝒦', e₁ ≠ e₂ ∧ Incident e₁.1 s.1 ∧
@@ -141,14 +141,14 @@ theorem exists_section34EdgeIndex_pair_of_incident (hsub : IsSubdivision 𝒦'.c
       apply Subtype.ext
       rw [hez, he₂, mem_singleton_iff.mp hz]
 
-theorem exists_section34EdgeIndex_incident_not_subset
+theorem exists_edgeIndex_incident_not_subset
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     (hw : Incident w.1 s.1) :
     ∃ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 ∧ ¬ w.1 ⊆ e.1 := by
   classical
   obtain ⟨e₁, -, -, hi₁, -, hw₁, -, -⟩ :=
-    exists_section34EdgeIndex_pair_of_incident hsub hmap s w hw
+    exists_edgeIndex_pair_of_incident hsub hmap s w hw
   obtain ⟨v, hv⟩ := Finset.card_eq_one.mp w.2.2.1
   have hve₁ : v ∈ e₁.1 := hw₁ (by rw [hv]; exact Finset.mem_singleton_self v)
   obtain ⟨a, hav, hae₁, he₁eq⟩ : ∃ a, a ≠ v ∧ a ∈ e₁.1 ∧ e₁.1 = {v, a} := by
@@ -172,7 +172,7 @@ theorem exists_section34EdgeIndex_incident_not_subset
   have hwa : Incident wa.1 s.1 :=
     (Finset.coe_subset.mpr hae).trans hi₁
   obtain ⟨f₁, f₂, hf, hfi₁, hfi₂, hfa₁, hfa₂, -⟩ :=
-    exists_section34EdgeIndex_pair_of_incident hsub hmap s wa hwa
+    exists_edgeIndex_pair_of_incident hsub hmap s wa hwa
   obtain ⟨f, hfi, hfa, hfe⟩ : ∃ f : EdgeIndex 𝒦 𝒦', Incident f.1 s.1 ∧
       wa.1 ⊆ f.1 ∧ f ≠ e₁ := by
     by_cases h : f₁ = e₁

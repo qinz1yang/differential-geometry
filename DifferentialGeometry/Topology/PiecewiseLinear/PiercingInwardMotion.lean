@@ -28,7 +28,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_piercing_inward_motion
+theorem exists_piercing_inward_motion
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -46,10 +46,10 @@ theorem exists_section34_piercing_inward_motion
       MapsTo ψ (frontier (Tp e) ∩ G (ends e).2 '' Bb e) (interior (Tp e)) ∧
       ∀ x ∈ Tp e, ψ x ∈ frontier (Tp e) → ψ x = x := by
   have hZ : IsCompact (frontier (Tp e) ∩ G (ends e).2 '' Bb e) :=
-    ((section34_piercing_annuli hprep hpack e).2.isCompact).inter_left isClosed_frontier
+    ((piercing_annuli hprep hpack e).2.isCompact).inter_left isClosed_frontier
   obtain ⟨O, hO, hOc, hZO, hOsub, hOfirst, hOforeign, hOrim⟩ :=
-    exists_section34_contact_support hprep hpack e
-  obtain ⟨P, u, _, _, hP, hu, hCc, hN, -⟩ := exists_section34_inner_tube_bicollar hprep e
+    exists_contact_support hprep hpack e
+  obtain ⟨P, u, _, _, hP, hu, hCc, hN, -⟩ := exists_inner_tube_bicollar hprep e
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, htor, hSnCc, -⟩ := hprep
   obtain ⟨hG, -, -, htube, -, -, -, -, -, -, hGp, -⟩ := hpack
   have hNP : Tn e ⊆ interior (u '' P) := by

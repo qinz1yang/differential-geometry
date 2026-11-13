@@ -37,7 +37,7 @@ end At
 
 end ClosedChainOrientedRowsSource
 
-theorem register_yields_closed_rows_gate2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem register_yields_closed_rows_of_cut_facts_and_junction_rims (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
@@ -85,6 +85,6 @@ theorem register_yields_closed_rows_gate2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
   refine ⟨M, hne, fun x₀ => ?_⟩
   obtain ⟨S, hx, N, hB⟩ := hS x₀
   exact ⟨S, hx, N, fun B Ab zero =>
-    S.closed_rows_gate2 B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab zero⟩
+    S.closed_rows_of_cut_facts_and_junction_rims B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab zero⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -83,7 +83,7 @@ theorem hspineTwoLevelTime_of_regimes (P : OrientedThreeStage.{u}) (g : P.Metric
     (fun S F q hTower hdiag A hA hnot => regime_glue S F q hTower hdiag A hA hnot)
     hguard hnative
 
-theorem a12EnhancedFull_of_twoRegimes (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_two_regimes (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hguard :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
@@ -143,7 +143,7 @@ theorem a12EnhancedFull_of_twoRegimes (P : OrientedThreeStage.{u}) (g : P.Metric
         False)
     (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_v7two_contracts P g
+  enhanced_surgery_full_existence_of_two_level_gap_contracts P g
     (hspineTwoLevelTime_of_regimes P g hguard hnative) hp
 
 end DifferentialGeometry.RicciFlow.LongTime

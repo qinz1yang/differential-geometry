@@ -37,13 +37,13 @@ theorem exists_paired_seam_correction
     {f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
     (hCP : ∀ k, C k ⊆ P) (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
     (hfends : ∀ k p, p ∈ spliceSquare → f k (p, 0) = f k (p, 1))
-    (haxis : ∀ k, u '' (f k '' section34MarkedAxis) = J k)
-    (hA : ∀ k, u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
+    (haxis : ∀ k, u '' (f k '' markedAxis) = J k)
+    (hA : ∀ k, u '' (f k '' (markedRibbon 0 ∪ markedRibbon 2)) =
       u '' C k ∩ As)
-    (hB : ∀ k, u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+    (hB : ∀ k, u '' (f k '' (markedRibbon 1 ∪ markedRibbon 3)) =
       u '' C k ∩ Bs)
     (α β : Fin 2 → Bool)
-    (hquad : ∀ k, f k '' (section34CrossingQuadrant (α k) (β k) ×ˢ Icc (0 : ℝ) 1) =
+    (hquad : ∀ k, f k '' (crossingQuadrant (α k) (β k) ×ˢ Icc (0 : ℝ) 1) =
       C k ∩ R.space) :
     ∃ (H : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
       (θ : Fin 2 → ℝ × ℝ → ℝ × ℝ) (e : Fin 2 → ℝ)
@@ -95,14 +95,14 @@ theorem exists_paired_seam_correction
       rw [← image_comp, hface₁, inter_comm, hsecond]
     exact (hmodel (hgP hA₁Q) hRP hh).trans (inter_comm _ _)
   have hsheet (k : Fin 2) (i j : Fin 4) :
-      f k '' (section34MarkedRibbon i ∪ section34MarkedRibbon j) ⊆ C k :=
-    (image_mono (union_subset (section34_marked_ribbon_subset_cylinder i)
-      (section34_marked_ribbon_subset_cylinder j))).trans (hf k).image_eq.subset
-  have haxisModel (k : Fin 2) : f k '' section34MarkedAxis =
+      f k '' (markedRibbon i ∪ markedRibbon j) ⊆ C k :=
+    (image_mono (union_subset (marked_ribbon_subset_cylinder i)
+      (marked_ribbon_subset_cylinder j))).trans (hf k).image_eq.subset
+  have haxisModel (k : Fin 2) : f k '' markedAxis =
       g '' ({a k} ×ˢ Icc (0 : ℝ) 1) := by
     apply (hu.image_eq_image_iff
-      (((image_mono ((section34_marked_axis_subset_ribbon 0).trans
-        (section34_marked_ribbon_subset_cylinder 0))).trans (hf k).image_eq.subset).trans
+      (((image_mono ((marked_axis_subset_ribbon 0).trans
+        (marked_ribbon_subset_cylinder 0))).trans (hf k).image_eq.subset).trans
           (hCP k)) (hgP (singleton_subset_iff.mpr (haQ k)))).mp
     rw [haxis k, ← image_comp, hPg k]
   let γ : Fin 2 → ℝ → ℝ × ℝ := ![δ₀, fun t => δ₀ (1 - t)]

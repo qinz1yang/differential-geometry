@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_outer_region_of_empty_second_band
+theorem exists_outer_region_of_empty_second_band
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -95,7 +95,7 @@ theorem exists_section34_outer_region_of_empty_second_band
     rw [show ({(0 : ℝ), 1} : Set ℝ) = {0} ∪ {1} from rfl,
       prod_union, image_union, hψ₀, hψ₁]
   obtain ⟨P, u, R, hP, hu, hCc, hRfin, hR, hfront, hreg, hint, hext, hRP, hRS⟩ :=
-    exists_section34_filling_of_annulus_pair_in_outer_interior hprep hpack e hv hw hφ hψ
+    exists_filling_of_annulus_pair_in_outer_interior hprep hpack e hv hw hφ hψ
       hDS (hFA.trans hAS) (hDF.trans hφends.symm) (hφends.trans hψends.symm)
   let _ : Finite R.faces := hRfin.to_subtype
   have hRpoly : IsPolyhedron R.space := isPolyhedron_space R
@@ -122,7 +122,7 @@ theorem exists_section34_outer_region_of_empty_second_band
     · exact hJF (htrace.subset ⟨hxD, hxAs⟩)
     · exact hxF
   have hfirst := hX.inter_eq_annulus_of_carrier_ends hA hAAs hJ hL hJL hJend hLend
-    (section34_tubes_are_topological_solid_tori hprep hpack e).1
+    (tubes_are_topological_solid_tori hprep hpack e).1
     (hAS.trans interior_subset) hJcarry hLcarry hannF hFA hFC hfrontAs
     (hRS.trans interior_subset)
   have hside := subset_or_inter_eq_of_connected_interior hX.isCompact.isClosed hreg'

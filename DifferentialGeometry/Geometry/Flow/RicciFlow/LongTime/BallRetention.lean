@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDd4
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfUniformDistanceBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hdist
 
 @[expose] public section

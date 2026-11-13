@@ -138,12 +138,12 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [T2Space M] {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
 open Classical in
-theorem exists_singleton_section34GraphSplitCell_inter_residualTriangle
+theorem exists_singleton_graphSplitCell_inter_residualTriangle
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (s : SimplexIndex 𝒦 3) (e : EdgeIndex 𝒦 𝒦')
     (hes : Incident e.1 s.1) :
-    ∃ p : M, section34GraphSplitCell 𝒦 𝒦' e ∩
-      section34GraphResidualCell 𝒦 𝒦' s.1 = {p} := by
+    ∃ p : M, graphSplitCell 𝒦 𝒦' e ∩
+      graphResidualCell 𝒦 𝒦' s.1 = {p} := by
   classical
   let S₀ := simplexComplex s.1 (𝒦.complex.indep s.2.1)
   let B₀ := simplexBoundary s.1 (𝒦.complex.indep s.2.1)
@@ -213,7 +213,7 @@ theorem exists_singleton_section34GraphSplitCell_inter_residualTriangle
       splittingDisk_space_inter_subcomplex 𝒦'.complex S (restrict_faces_subset _ _) heS]
     simpa only [C, hres] using hp
   refine ⟨𝒦'.map p, ?_⟩
-  rw [← image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell
+  rw [← image_closure_sdiff_derivedNeighborhood_eq_graphResidualCell
     hsub hmap s.2.1]
   change 𝒦'.map '' (splittingDisk 𝒦'.complex e.1 e.2.1).space ∩ 𝒦'.map '' C = _
   rw [← 𝒦'.bijOn.injOn.image_inter (splittingDisk_space_subset _ e.2.1) hCK,

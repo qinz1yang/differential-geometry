@@ -20,7 +20,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
-theorem exists_section34Edge_of_vertex_inter_nonempty
+theorem exists_edge_of_vertex_inter_nonempty
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
@@ -33,8 +33,8 @@ theorem exists_section34Edge_of_vertex_inter_nonempty
   obtain ⟨x, hxw, hxw'⟩ := hmeet
   have hxe : x ∈ src (.splitDisk e) := he.symm ▸ ⟨hxw, hxw'⟩
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hve, -⟩ := id hframe
-  have hw := eq_or_eq_of_section34VertexIndex_subset e (hends e) (hve w e ⟨x, hxw, hxe⟩)
-  have hw' := eq_or_eq_of_section34VertexIndex_subset e (hends e) (hve w' e ⟨x, hxw', hxe⟩)
+  have hw := eq_or_eq_of_vertexIndex_subset e (hends e) (hve w e ⟨x, hxw, hxe⟩)
+  have hw' := eq_or_eq_of_vertexIndex_subset e (hends e) (hve w' e ⟨x, hxw', hxe⟩)
   refine ⟨e, he, ?_⟩
   rcases hw with hw | hw <;> rcases hw' with hw' | hw'
   · exact (hne (hw.trans hw'.symm)).elim

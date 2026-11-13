@@ -33,7 +33,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Sd : SimplexIndex 𝒦 3 → Set E3}
 
 open Classical in
-theorem exists_section34_edge_target_centered_prism
+theorem exists_edge_target_centered_prism
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
     (hends : ∀ e, (e.1 : Set Ea) =
@@ -59,7 +59,7 @@ theorem exists_section34_edge_target_centered_prism
       ρ '' (Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ Icc (0 : ℝ) 1) =
         ct s '' Dv (ends e).2 := by
   obtain ⟨s, hse, hs₁, hs₂, hct, hsource⟩ :=
-    exists_section34Edge_common_chart hframe htor hends e
+    exists_edge_common_chart hframe htor hends e
   have hC₁ : Dv (ends e).1 ⊆ (ct s).source :=
     (hDvQ _).trans (subset_union_left.trans hsource)
   have hC₂ : Dv (ends e).2 ⊆ (ct s).source :=

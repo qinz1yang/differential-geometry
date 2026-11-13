@@ -126,7 +126,7 @@ theorem eventually_rescaled_ballVolume_lower_of_dimH_gt_two (hdim : Module.finra
     (hdimY : 2 < dimH (univ : Set Y)) :
     ∃ v : ℝ, 0 < v ∧ ∀ᶠ i in atTop, ENNReal.ofReal v ≤
       ballVolume (scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ i)) 2) (g i)) (p i) 2 := by
-  exact eventually_rescaled_ballVolume_lower_of_localVolume_producer
+  exact eventually_rescaled_ballVolume_lower_of_localVolume
     (mZ := mX) hdim g hmetric p hρ hL hsec hconv hdimY
 
 end Sequence

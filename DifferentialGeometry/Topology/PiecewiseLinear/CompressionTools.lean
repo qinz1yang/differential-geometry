@@ -157,7 +157,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-theorem finite_setOf_section34Incident_graphIndex
+theorem finite_setOf_incident_graphIndex
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (Γ : Set M₁) (k : ℕ) {σ : Finset Ea}
     (hσ : σ ∈ 𝒦.complex.faces) :
     {w : GraphIndex 𝒦' Γ k | Incident w.1 σ}.Finite := by
@@ -171,20 +171,20 @@ theorem finite_setOf_section34Incident_graphIndex
   obtain ⟨q, hq⟩ := 𝒦'.complex.nonempty_of_mem_faces w.2.1
   exact ⟨w.2.1, q, subset_convexHull ℝ _ (Finset.mem_coe.mpr hq), hw (Finset.mem_coe.mpr hq)⟩
 
-theorem exists_chart_section34FaceBall (hh : IsEmbedding (U.domRestrict h))
+theorem exists_chart_faceBall (hh : IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
     {fbl : SimplexIndex 𝒦 3 → Set M₂}
-    (hext : Exterior 𝒦 𝒦' h H (section34VertexBallImage src f₁) fbl)
+    (hext : Exterior 𝒦 𝒦' h H (vertexBallImage src f₁) fbl)
     (s : SimplexIndex 𝒦 3)
     (hfV : ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 s.1 →
-      fbl s ∩ section34VertexBallImage src f₁ w = ∅) :
+      fbl s ∩ vertexBallImage src f₁ w = ∅) :
     ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, fbl s ⊆ c.source ∧
-      section34FaceTorus (section34VertexBallImage src f₁) s ⊆ c.source ∧
-      IsCompact (section34FaceTorus (section34VertexBallImage src f₁) s) ∧
+      faceTorus (vertexBallImage src f₁) s ⊆ c.source ∧
+      IsCompact (faceTorus (vertexBallImage src f₁) s) ∧
       ∃ O₀ : Set M₂, IsOpen O₀ ∧ fbl s ⊆ O₀ ∧
-        frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ O₀ =
-          frontier (section34FaceTorus (section34VertexBallImage src f₁) s) ∩ O₀ := by
+        frontier (⋃ w, vertexBallImage src f₁ w) ∩ O₀ =
+          frontier (faceTorus (vertexBallImage src f₁) s) ∩ O₀ := by
   obtain ⟨hext1, -, -⟩ := hext
   obtain ⟨-, hsubdiv, -, hcell, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     hcof⟩ := id hcut
@@ -193,19 +193,19 @@ theorem exists_chart_section34FaceBall (hh : IsEmbedding (U.domRestrict h))
   obtain ⟨t, hst⟩ := hcof s
   obtain ⟨c, hc, hHc⟩ := hchart t.1 t.2.1
   have hNV : ∀ v : VertexIndex 𝒦 𝒦',
-      src (.vertexBall v) ⊆ section34CutNeighborhood src :=
+      src (.vertexBall v) ⊆ cutNeighborhood src :=
     fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
   have hVcell : ∀ w' : VertexIndex 𝒦 𝒦',
-      IsPLCellOn 3 (section34VertexBallImage src f₁ w') (section34VertexBallImage srcBd f₁ w') :=
+      IsPLCellOn 3 (vertexBallImage src f₁ w') (vertexBallImage srcBd f₁ w') :=
     fun w' => (hcell (.vertexBall w')).image
       (hf₁.mono_of_isPLCellOn (hcell (.vertexBall w')) (hNV w'))
   have hVt : ∀ w' : VertexIndex 𝒦 𝒦', Incident w'.1 s.1 →
-      section34VertexBallImage src f₁ w' ⊆ interior (H t.1) := fun w' hw =>
+      vertexBallImage src f₁ w' ⊆ interior (H t.1) := fun w' hw =>
     image_vertexBall_subset_interior_of_incident hh hcut hctrl hgraph w' t.2.1
       (Subset.trans hw (convexHull_min hst (convex_convexHull ℝ _)))
-  have hTeq : section34FaceTorus (section34VertexBallImage src f₁) s =
+  have hTeq : faceTorus (vertexBallImage src f₁) s =
       ⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' | Incident w'.1 s.1},
-        section34VertexBallImage src f₁ w' := by
+        vertexBallImage src f₁ w' := by
     apply Subset.antisymm
     · intro z hz
       obtain ⟨a, ha, hza⟩ := mem_iUnion₂.mp hz
@@ -216,23 +216,23 @@ theorem exists_chart_section34FaceBall (hh : IsEmbedding (U.domRestrict h))
     · exact iUnion₂_subset fun w' hw' z hz => mem_iUnion₂.mpr ⟨⟨(s, w'), hw'⟩, rfl, hz⟩
   have hfsH : fbl s ⊆ interior (H t.1) := by
     refine Subset.trans ?_ (hext1 t)
-    unfold section34TetraObstacle
+    unfold tetraObstacle
     exact subset_union_of_subset_right
       (subset_iUnion₂ (s := fun s' (_ : Incident s'.1 t.1) => fbl s') s hst) _
-  have hTH : section34FaceTorus (section34VertexBallImage src f₁) s ⊆ interior (H t.1) := by
+  have hTH : faceTorus (vertexBallImage src f₁) s ⊆ interior (H t.1) := by
     rw [hTeq]
     exact iUnion₂_subset fun w' hw' => hVt w' hw'
   have hQc : IsClosed (⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' |
-      (section34VertexBallImage src f₁ w' ∩ H t.1).Nonempty ∧ ¬ Incident w'.1 s.1},
-      section34VertexBallImage src f₁ w') :=
+      (vertexBallImage src f₁ w' ∩ H t.1).Nonempty ∧ ¬ Incident w'.1 s.1},
+      vertexBallImage src f₁ w') :=
     ((finite_setOf_vertexBallImage_inter_nonempty hctrl hgraph t.2.1).subset
       fun w' hw' => hw'.1).isClosed_biUnion fun w' _ => (hVcell w').isCompact.isClosed
   have hO₀o := isOpen_interior (s := H t.1) |>.sdiff hQc
   have hUO₀ : ∀ Y : Set M₂, Y = interior (H t.1) \ ⋃ w' ∈ {w' : VertexIndex 𝒦 𝒦' |
-      (section34VertexBallImage src f₁ w' ∩ H t.1).Nonempty ∧ ¬ Incident w'.1 s.1},
-      section34VertexBallImage src f₁ w' →
-      (⋃ w', section34VertexBallImage src f₁ w') ∩ Y =
-        section34FaceTorus (section34VertexBallImage src f₁) s ∩ Y := by
+      (vertexBallImage src f₁ w' ∩ H t.1).Nonempty ∧ ¬ Incident w'.1 s.1},
+      vertexBallImage src f₁ w' →
+      (⋃ w', vertexBallImage src f₁ w') ∩ Y =
+        faceTorus (vertexBallImage src f₁) s ∩ Y := by
     rintro Y rfl
     apply Subset.antisymm
     · rintro z ⟨hz, hzH, hzQ⟩
@@ -246,12 +246,12 @@ theorem exists_chart_section34FaceBall (hh : IsEmbedding (U.domRestrict h))
   refine ⟨c, hc, hfsH.trans (interior_subset.trans hHc),
     hTH.trans (interior_subset.trans hHc), ?_, _, hO₀o, ?_, ?_⟩
   · rw [hTeq]
-    exact (finite_setOf_section34Incident_graphIndex hsubdiv _ 1 s.2.1).isCompact_biUnion
+    exact (finite_setOf_incident_graphIndex hsubdiv _ 1 s.2.1).isCompact_biUnion
       fun w' _ => (hVcell w').isCompact
   · intro z hz
     refine ⟨hfsH hz, fun hzQ => ?_⟩
     obtain ⟨w', ⟨-, hw'⟩, hzw'⟩ := mem_iUnion₂.mp hzQ
-    have hmem : z ∈ fbl s ∩ section34VertexBallImage src f₁ w' := ⟨hz, hzw'⟩
+    have hmem : z ∈ fbl s ∩ vertexBallImage src f₁ w' := ⟨hz, hzw'⟩
     rw [hfV w' hw'] at hmem
     exact hmem
   · rw [← frontier_inter_open_inter hO₀o, hUO₀ _ rfl, frontier_inter_open_inter hO₀o]
@@ -265,7 +265,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U : Set M₁} {h : M₁ → M₂} {H : Finset Ea → Set M₂} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
 
-theorem section34FaceBall_fields_of_inter_eq
+theorem faceBall_fields_of_inter_eq
     {tgtV : VertexIndex 𝒦 𝒦' → Set M₂} {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
     (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)

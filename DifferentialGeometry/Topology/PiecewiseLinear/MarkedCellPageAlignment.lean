@@ -12,8 +12,8 @@ theorem exists_marked_cell_page_alignment
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {S₀ S₁ X Y C N W₀ W₁ : Set E} {P : Fin 4 → Set E}
     {G : (ℝ × ℝ) × ℝ → E} (hG : IsPLHomeomorphOn G spliceCylinder C)
-    (hS₀ : G '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C ∩ S₀)
-    (hS₁ : G '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C ∩ S₁)
+    (hS₀ : G '' (markedRibbon 0 ∪ markedRibbon 2) = C ∩ S₀)
+    (hS₁ : G '' (markedRibbon 1 ∪ markedRibbon 3) = C ∩ S₁)
     (hFX : C ∩ S₀ = C ∩ frontier X) (hFY : C ∩ S₁ = C ∩ frontier Y)
     (hc : G (0, 1 / 2) ∈ interior C)
     (hcross : HasPLCrossingAt S₀ S₁ (G (0, 1 / 2)))
@@ -33,7 +33,7 @@ theorem exists_marked_cell_page_alignment
     ∃ H : (ℝ × ℝ) × ℝ → E, IsPLHomeomorphOn H spliceCylinder C ∧
       (∀ t, H (0, t) = G (0, t)) ∧
       (∀ T : Set ℝ, H '' (spliceSquare ×ˢ T) = G '' (spliceSquare ×ˢ T)) ∧
-      ∀ i, H '' section34MarkedRibbon i = C ∩ P i := by
+      ∀ i, H '' markedRibbon i = C ∩ P i := by
   have hCW₀ : C ∩ S₀ = C ∩ W₀ := by
     have h := congrArg (fun A => C ∩ A) hNW₀
     rwa [← inter_assoc, inter_eq_left.mpr hCN, ← inter_assoc, inter_eq_left.mpr hCN] at h
@@ -45,13 +45,13 @@ theorem exists_marked_cell_page_alignment
   refine ⟨H, hH, haxis, hfaces, ?_⟩
   intro i
   fin_cases i
-  · change H '' section34MarkedRibbon 0 = C ∩ P 0
+  · change H '' markedRibbon 0 = C ∩ P 0
     simpa only [hP₀, hCW₀, inter_assoc] using h₀
-  · change H '' section34MarkedRibbon 1 = C ∩ P 1
+  · change H '' markedRibbon 1 = C ∩ P 1
     simpa only [hP₁, hCW₁, inter_assoc] using h₁
-  · change H '' section34MarkedRibbon 2 = C ∩ P 2
+  · change H '' markedRibbon 2 = C ∩ P 2
     simpa only [hP₂, hCW₀, inter_sdiff_assoc] using h₂
-  · change H '' section34MarkedRibbon 3 = C ∩ P 3
+  · change H '' markedRibbon 3 = C ∩ P 3
     simpa only [hP₃, hCW₁, inter_sdiff_assoc] using h₃
 
 end DifferentialGeometry.Topology.PiecewiseLinear

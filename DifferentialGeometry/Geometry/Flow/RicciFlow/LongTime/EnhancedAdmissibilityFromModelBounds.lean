@@ -193,7 +193,7 @@ theorem exists_enhancedSurgeryProfile_of_modelBounds (P : OrientedThreeStage.{u}
     fun n => ((T.extension n).accuracy_le_cap).trans (hQ n).2.2
   have hS17 := compatibleCapsSupply_of_eventDelta records
     (eventDelta_of_accuracy T.toChain (1 / 8646) hacc17 F q hdelta)
-  exact a12EnhancedFull_of_chain_cone hP3 hprof ⟨T.toChain, F, q,
+  exact enhanced_surgery_full_existence_of_chain_and_cone hP3 hprof ⟨T.toChain, F, q,
     fun t => κ t * (Γf.epsilon / Γ.epsilon) ^ 3, records, Γ.epsilon,
     firstClosedTermCeiling.{u} X1 Γ, secondClosedTermCeiling.{u} X2 Γ, hTower, Γ.epsilon_cone,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ', hκ'anti, hδanti, hρanti, hcanP6, hnc', hδlim,
@@ -251,7 +251,7 @@ theorem enhancedSurgeryProfile_of_gaps_and_modelBounds (P : OrientedThreeStage.{
   exists_enhancedSurgeryProfile_of_modelBounds P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u}
     p6Ctime.{u} Rmod mmod hspine hP6b
 
-theorem a12EnhancedFull_of_gaps_v8ex (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_model_bounds (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hspine : ∃ (Rmod : ℝ) (mmod : ℕ),
       ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧

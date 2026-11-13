@@ -27,50 +27,50 @@ theorem exists_compactCompression_of_subset
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd) (s : CompactSimplexIndex K 3)
     {w : CompactVertexIndex K K'} {Dj Jd : Set E3}
-    (hDcell : IsPLCellOn 2 Dj Jd) (hDw : Dj ⊆ section34CompactVertexBallImage srcBd f₁ w)
+    (hDcell : IsPLCellOn 2 Dj Jd) (hDw : Dj ⊆ compactVertexBallImage srcBd f₁ w)
     (hDJ : Dj ∩ fblBd s = Jd)
-    (hDE : ∀ e, Disjoint Dj (section34CompactSplitDiskImage src f₁ e)) (hDs : Dj ⊆ fbl s) :
+    (hDE : ∀ e, Disjoint Dj (compactSplitDiskImage src f₁ e)) (hDs : Dj ⊆ fbl s) :
     ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set E3,
-      CompactFaceBallInvariants K K' h H (section34CompactVertexBallImage src f₁)
-        (section34CompactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
+      CompactFaceBallInvariants K K' h H (compactVertexBallImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
-      section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd' s + 1 ≤
-        section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd s ∧
-      section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd' s ≤
-        section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd s := by
+      compactTraceCount (compactVertexBallImage src f₁) fblBd' s + 1 ≤
+        compactTraceCount (compactVertexBallImage src f₁) fblBd s ∧
+      compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd' s ≤
+        compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd s := by
   classical
   obtain ⟨hfcell, hfrim, -, -, hf5, -, hf7, -, -, -, -⟩ := id hinv
   obtain ⟨-, hf₁, -, -, -, -, -, hrimT, hnest, -⟩ := id hgraph
   let _ : Finite (CompactEdgeIndex K K') :=
-    finite_section34CompactGraphIndex hcut.2.2.1 _ 2
+    finite_compactGraphIndex hcut.2.2.1 _ 2
   have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
   have hEcell := hcut.isPLCellOn_splitDiskImage hf₁
   obtain ⟨O₀, hO₀, hfO₀, hSgO₀, -⟩ := hinv.exists_isOpen_frontier_eq hcut.2.2.1
     (fun v => (hVcell v).isCompact.isClosed) s
   obtain ⟨Oo, hOo, hDO, hSgOo, -, -⟩ := hcut.exists_isOpen_compression_disk hf₁ hDw hDE
-  set T := section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s
-  set Sg := frontier (⋃ v, section34CompactVertexBallImage src f₁ v)
+  set T := compactFaceTorus (compactVertexBallImage src f₁) s
+  set Sg := frontier (⋃ v, compactVertexBallImage src f₁ v)
   set Θ := frontier T
   have hSgT : ∀ x ∈ O₀, (x ∈ Sg ↔ x ∈ Θ) := by
     intro x hx
     have he := Iff.of_eq (congrArg (fun A => x ∈ A) hSgO₀)
     simpa only [mem_inter_iff, hx, and_true] using he
   have hVfr := (hVcell w).boundary_eq_frontier
-  have hDV : Dj ⊆ frontier (section34CompactVertexBallImage src f₁ w) := hDw.trans hVfr.subset
+  have hDV : Dj ⊆ frontier (compactVertexBallImage src f₁ w) := hDw.trans hVfr.subset
   have hDjSg : Dj ⊆ Sg := by
     intro x hx
-    have hmem : x ∈ frontier (section34CompactVertexBallImage src f₁ w) ∩ Oo := ⟨hDV hx, hDO hx⟩
+    have hmem : x ∈ frontier (compactVertexBallImage src f₁ w) ∩ Oo := ⟨hDV hx, hDO hx⟩
     rw [← hSgOo] at hmem
     exact hmem.1
   have hDjT : Dj ⊆ Θ := fun x hx => (hSgT x (hfO₀ (hDs hx))).mp (hDjSg hx)
   have hOΘ : (Oo ∩ O₀) ∩ Θ = (Oo ∩ O₀) ∩
-      frontier (section34CompactVertexBallImage src f₁ w) := by
+      frontier (compactVertexBallImage src f₁ w) := by
     ext x
     by_cases hx : x ∈ Oo ∩ O₀
-    · have hv : x ∈ Sg ↔ x ∈ frontier (section34CompactVertexBallImage src f₁ w) := by
+    · have hv : x ∈ Sg ↔ x ∈ frontier (compactVertexBallImage src f₁ w) := by
         have he := congrArg (fun A => x ∈ A) hSgOo
         simpa only [mem_inter_iff, hx.1, and_true] using Iff.of_eq he
       simp only [mem_inter_iff, hx, true_and]
@@ -94,13 +94,13 @@ theorem exists_compactCompression_of_subset
   have hJdb : Jd ⊆ fblBd s := hDJ.symm.subset.trans inter_subset_right
   have htrace : Dj ∩ frontier (fbl s) = q '' stdSimplexBoundary 2 := by
     rw [← hPfr, hDJ, hqJ]
-  have hEc : IsClosed (⋃ e, section34CompactSplitDiskImage src f₁ e) :=
+  have hEc : IsClosed (⋃ e, compactSplitDiskImage src f₁ e) :=
     isClosed_iUnion_of_finite fun e => (hEcell e).isCompact.isClosed
-  have hDEc : Disjoint Dj (⋃ e, section34CompactSplitDiskImage src f₁ e) := by
+  have hDEc : Disjoint Dj (⋃ e, compactSplitDiskImage src f₁ e) := by
     refine disjoint_left.mpr fun x hx hxe => ?_
     obtain ⟨e, he⟩ := mem_iUnion.mp hxe
     exact disjoint_left.mp (hDE e) hx he
-  have hKD : Disjoint (h '' section34CompactSimplexRim s.1) Dj :=
+  have hKD : Disjoint (h '' compactSimplexRim s.1) Dj :=
     disjoint_left.mpr fun x hx hxD => (hDjT hxD).2 (hrimT s hx)
   obtain ⟨G, Oc, hG, hGP, hrimG, hGD, hOc, hfrO, hk2, hk4, hk3⟩ :=
     hPb.exists_compression_trace hq hDs htrace (hVcell w).isPLBall_three.isPLSphere_frontier
@@ -116,7 +116,7 @@ theorem exists_compactCompression_of_subset
   have hTreg : ∀ x ∈ Θ, x ∈ closure (interior T) := by
     intro x hx
     obtain ⟨a, ha, hxa⟩ := mem_iUnion₂.mp (hTcl.frontier_subset hx)
-    have hv : section34CompactVertexBallImage src f₁ a.1.2 ⊆ T :=
+    have hv : compactVertexBallImage src f₁ a.1.2 ⊆ T :=
       fun y hy => mem_iUnion₂.mpr ⟨a, ha, hy⟩
     have hcl := (hVcell a.1.2).isPLBall_three.closure_interior_of_finrank (by simp)
     exact closure_mono (interior_mono hv) (hcl.symm ▸ hxa)
@@ -172,12 +172,12 @@ theorem exists_compactCompression_of_subset
   have hy₀G : y₀ ∉ G := fun hy => disjoint_left.mp hGD hy (hJdD hy₀)
   have hr : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       ∃ (r : E3 → E3) (Y B : Set E3), IsCompact Y ∧ Bornology.IsBounded B ∧
-        frontier Y ⊆ section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t ∧
-        ContinuousOn r ((section34CompactTetraObstacle
-          (section34CompactVertexBallImage src f₁) fbl t)ᶜ \ Y) ∧
-        MapsTo r ((section34CompactTetraObstacle (section34CompactVertexBallImage src f₁)
+        frontier Y ⊆ compactTetraObstacle (compactVertexBallImage src f₁) fbl t ∧
+        ContinuousOn r ((compactTetraObstacle
+          (compactVertexBallImage src f₁) fbl t)ᶜ \ Y) ∧
+        MapsTo r ((compactTetraObstacle (compactVertexBallImage src f₁)
           fbl t)ᶜ \ Y)
-          (section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t ∪ ∅)ᶜ ∧
+          (compactTetraObstacle (compactVertexBallImage src f₁) fbl t ∪ ∅)ᶜ ∧
         (∀ x ∉ B, r x = x) ∧
         ∀ v : CompactVertexIndex K K', ¬ Incident v.1 t.1 →
           ∀ y ∈ h '' (v.1 : Set E3), r y = y := by

@@ -103,9 +103,9 @@ theorem exists_axis_charts_of_exterior_collar_paths
       intro heq
       exfalso
       linarith [le_max_right t 0]
-  let F := section34ShellCrossingFan
+  let F := shellCrossingFan
   let e' := F.toOpenPartialHomeomorph.trans e
-  have hFzero : F (0, 0) = (0, 0) := by norm_num [F, section34ShellCrossingFan]
+  have hFzero : F (0, 0) = (0, 0) := by norm_num [F, shellCrossingFan]
   have h0source : (0, 0) ∈ e'.source := by
     change (0, 0) ∈ univ ∩ F ⁻¹' e.source
     exact ⟨mem_univ _, by rw [mem_preimage, hFzero, hesrc]; exact ⟨by constructor <;> linarith,
@@ -120,28 +120,28 @@ theorem exists_axis_charts_of_exterior_collar_paths
       F p ∈ Ioo (-d) d ×ˢ Ioo (-1 : ℝ) c := hesrc ▸ hp.2
   have he'pl : IsPiecewiseAffineOn e' e'.source := by
     exact hepl.isPiecewiseAffineOn.comp
-      isPLHomeomorphOn_section34ShellCrossingFan.isPiecewiseAffineOn
+      isPLHomeomorphOn_shellCrossingFan.isPiecewiseAffineOn
   refine ⟨e', ε, hε, isPLHomeomorphOn_openPartialHomeomorph e' he'pl, ?_, hbox, ?_, ?_⟩
   · change e (F (0, 0)) = γ k 0
     rw [hFzero, hezero 0 (by constructor <;> linarith)]
   · intro p hp
     change e (F p) ∈ Y ↔ p.2 = 0
     exact (hpre (hsource (hbox hp)).1 (hsource (hbox hp)).2).trans
-      (section34ShellCrossingFan_horizontal_iff p)
+      (shellCrossingFan_horizontal_iff p)
   · intro s hs
     have hp := hsource (hbox (show (0, s) ∈ Ioo (-ε) ε ×ˢ Ioo (-ε) ε from
       ⟨⟨neg_neg_of_pos hε, hε⟩, hs⟩))
     change e (F (0, s)) ∈ A ∪ _
     by_cases hs0 : 0 ≤ s
     · have hform : F (0, s) = (-s / 2, s) := by
-        dsimp [F, section34ShellCrossingFan]
+        dsimp [F, shellCrossingFan]
         rw [max_eq_right (by linarith : (0 : ℝ) - s / 2 ≤ 0)]
         ext <;> dsimp <;> ring
       rw [hform] at hp ⊢
       rw [heout (-s / 2) hp.1 s ⟨hs0, hp.2.2⟩]
       exact Or.inr (mem_iUnion.mpr ⟨k, s, ⟨hs0, hp.2.2.le⟩, rfl⟩)
     · have hform : F (0, s) = (-s / 2, 0) := by
-        dsimp [F, section34ShellCrossingFan]
+        dsimp [F, shellCrossingFan]
         rw [max_eq_left (by linarith : (0 : ℝ) ≤ 0 - s / 2)]
         ext <;> dsimp <;> ring
       rw [hform] at hp ⊢

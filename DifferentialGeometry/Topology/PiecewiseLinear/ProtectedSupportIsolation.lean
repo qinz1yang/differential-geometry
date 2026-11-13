@@ -40,7 +40,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_lens_disjoint_other_cell
+theorem lens_disjoint_other_cell
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -73,7 +73,7 @@ theorem section34_lens_disjoint_other_cell
   · exact Set.disjoint_left.mp (hsep _ _ (hnonedge _ _ hw₁.symm hed)) hy.1 hyw
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_support_isConnected
+theorem support_isConnected
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -86,7 +86,7 @@ theorem section34_support_isConnected
     ((hG _).continuousOn.mono (hSnCc e _ (Or.inl rfl)))
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_support_inter_lens_nonempty
+theorem support_inter_lens_nonempty
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -100,16 +100,16 @@ theorem section34_support_inter_lens_nonempty
     image_mono ((hBb e).1.trans (hCp _).boundary_subset) hy.1⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_support_disjoint_other_cell
+theorem support_disjoint_other_cell
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G)
     (e : EdgeIndex 𝒦 𝒦') (w : VertexIndex 𝒦 𝒦')
     (hw₁ : w ≠ (ends e).1) (hw₂ : w ≠ (ends e).2) : Disjoint (Sp e) (G w '' Cp w) := by
-  have hconn := (section34_support_isConnected hprep hpack e).isPreconnected
-  have hlens := section34_lens_disjoint_other_cell hprep hpack e w hw₁ hw₂
-  obtain ⟨y, hySp, hyLens⟩ := section34_support_inter_lens_nonempty hprep hpack e
+  have hconn := (support_isConnected hprep hpack e).isPreconnected
+  have hlens := lens_disjoint_other_cell hprep hpack e w hw₁ hw₂
+  obtain ⟨y, hySp, hyLens⟩ := support_inter_lens_nonempty hprep hpack e
   obtain ⟨-, -, -, -, hCp, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hG, -, hbd, -⟩ := hpack
   have hclosed : IsClosed (G w '' Cp w) := ((hCp w).image (hG w)).isCompact.isClosed
@@ -128,7 +128,7 @@ theorem section34_support_disjoint_other_cell
   · exact Set.disjoint_left.mpr fun x hxSp hxG => houtside hxSp hxG
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_support_disjoint_other_lens
+theorem support_disjoint_other_lens
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -136,7 +136,7 @@ theorem section34_support_disjoint_other_lens
     (e d : EdgeIndex 𝒦 𝒦') (hed : e ≠ d) :
     Disjoint (Sp e)
       (G (ends d).1 '' Cp (ends d).1 ∩ G (ends d).2 '' Cp (ends d).2) := by
-  have hisolate := section34_support_disjoint_other_cell hprep hpack e
+  have hisolate := support_disjoint_other_cell hprep hpack e
   obtain ⟨-, -, -, -, -, -, -, -, hends, -⟩ := hprep
   by_cases hda : (ends d).1 = (ends e).1 ∨ (ends d).1 = (ends e).2
   · by_cases hdb : (ends d).2 = (ends e).1 ∨ (ends d).2 = (ends e).2

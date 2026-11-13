@@ -23,7 +23,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U W : Set M₁} {h : M₁ → M₂} {H : Finset Ea → Set M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
 
-theorem exists_section34_vertex_carrier_balls
+theorem exists_vertex_carrier_balls
     (hU : IsOpen U) (hh : IsEmbedding (U.domRestrict h))
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hH : ∀ t ∈ 𝒦.complex.faces, h '' CarrierSupport 𝒦 t ⊆ interior (H t))

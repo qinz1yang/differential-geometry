@@ -20,13 +20,13 @@ open Classical in
 theorem compactDualCutBoundary_vertexBall (M K : Geometry.SimplicialComplex ℝ E3)
     (hKM : K.faces ⊆ M.faces) (w : CompactVertexIndex K K) :
     compactDualCutBoundary M K hKM (.vertexBall w) =
-      (boundaryComplex 3 (graphDualCell M (restrict K (section34CompactGraphSkeleton K))
+      (boundaryComplex 3 (graphDualCell M (restrict K (compactGraphSkeleton K))
         (w.1.centroid ℝ id))).space := by
   classical
   change (boundaryComplex 3 (restrict (secondDerived M)
-    (graphDualCell M (restrict K (section34CompactGraphSkeleton K))
+    (graphDualCell M (restrict K (compactGraphSkeleton K))
       (w.1.centroid ℝ id)).space)).space = _
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let G := graphDualCell M L (w.1.centroid ℝ id)
   have hGRc : G.faces ⊆ (@secondDerived E3 _ _ (Classical.decEq E3) M).faces :=
     (graphDualCell_faces_subset M L (w.1.centroid ℝ id)).trans
@@ -65,7 +65,7 @@ theorem isPLCellOn_compactDualVertexBall (M K : Geometry.SimplicialComplex ℝ E
     IsPLCellOn 3 (compactDualVertexBall M K w)
       (compactDualCutBoundary M K hKM (.vertexBall w)) := by
   classical
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let G := graphDualCell M L (w.1.centroid ℝ id)
   let _ : Finite G.faces := (graphDualCell_faces_finite M L _).to_subtype
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
@@ -73,7 +73,7 @@ theorem isPLCellOn_compactDualVertexBall (M K : Geometry.SimplicialComplex ℝ E
     rw [singleton_centroid_eq_compactVertexIndex w]
     exact ⟨w.2.1, w.2.2.2⟩
   have hball : IsPLBall 3 G.space := hM.isPLBall_graphDualCell M L hLM
-    (fun _ hs => card_le_two_of_mem_restrict_section34CompactGraphSkeleton hs) hwL
+    (fun _ hs => card_le_two_of_mem_restrict_compactGraphSkeleton hs) hwL
   obtain ⟨r, hr⟩ := hball
   have hcell := isPLCellOn_id_of_isPLBall hr
   rw [hr.image_stdSimplexBoundary_eq_boundaryComplex G rfl] at hcell

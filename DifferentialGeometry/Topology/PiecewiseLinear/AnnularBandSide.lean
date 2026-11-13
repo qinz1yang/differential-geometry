@@ -40,7 +40,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_annular_not_interleaved_of_same_band_side
+theorem annular_not_interleaved_of_same_band_side
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -96,7 +96,7 @@ theorem section34_annular_not_interleaved_of_same_band_side
       have hxF := hCA.subset hx
       exact hcell.boundary_eq_frontier ▸ (hfirst.superset hxF).1
   have hsides := same_side_of_nonempty_subset hCside' hOD hODC hbands
-  apply section34_annular_not_interleaved_of_ordered_caps hprep hpack e hC hD hfront
+  apply annular_not_interleaved_of_ordered_caps hprep hpack e hC hD hfront
     hfirst hf hfB hempty hdis ?_ hzero hone hleft hright
   rcases hsides with hsides | ⟨hCA, hfA⟩
   · exact Or.inl hsides

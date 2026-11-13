@@ -22,7 +22,7 @@ theorem compactDualCutBoundary_splitDisk_eq_inter_frontier
     (hint : K.space ⊆ interior M.space) (e : CompactEdgeIndex K K) :
     compactDualCutBoundary M K hKM (.splitDisk e) =
       compactDualSplitDisk M K hKM e ∩ frontier (compactDualNeighborhood M K) := by
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
   have heL : e.1 ∈ L.faces := ⟨e.2.1, e.2.2.2⟩
   have hLi : ∀ v ∈ L.vertices, v ∈ interior M.space := by
@@ -34,12 +34,12 @@ theorem compactDualCutBoundary_splitDisk_eq_inter_frontier
       (show Module.finrank ℝ E3 = 2 + 1 from finrank_euclideanSpace_fin)
       hLM hLi heL e.2.2.1 (by decide) (fun s hs => by
         rw [e.2.2.1]
-        exact card_le_two_of_mem_restrict_section34CompactGraphSkeleton hs)
+        exact card_le_two_of_mem_restrict_compactGraphSkeleton hs)
   have hlocal : IsPLCellOn 2 (compactDualSplitDisk M K hKM e)
       (r '' stdSimplexBoundary 2) := isPLCellOn_id_of_isPLBall hr
   have hbd := (isPLCellOn_compactDualSplitDisk M K hKM hM e).boundary_eq hlocal
   have hverts : L.vertices = K.vertices :=
-    vertices_eq_setOf_restrict_section34CompactGraphSkeleton.symm
+    vertices_eq_setOf_restrict_compactGraphSkeleton.symm
   rw [hbd]
   rw [hverts] at hrim
   exact hrim.symm
@@ -67,14 +67,14 @@ theorem compactDualSplitDisk_inter_cell_subset_boundary
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
     (hint : K.space ⊆ interior M.space) (e : CompactEdgeIndex K K)
-    (l : CompactLabelOf K K) (hl : section34BoundedDim l ≤ 2)
+    (l : CompactLabelOf K K) (hl : boundedDim l ≤ 2)
     (hne : .splitDisk e ≠ l) :
     compactDualSplitDisk M K hKM e ∩ compactDualCutCell M K hKM l ⊆
       compactDualCutBoundary M K hKM (.splitDisk e) ∪ compactDualCutBoundary M K hKM l := by
   intro x hx
   cases l with
-  | vertexBall w => simp [section34BoundedDim] at hl
-  | tetraBall t => simp [section34BoundedDim] at hl
+  | vertexBall w => simp [boundedDim] at hl
+  | tetraBall t => simp [boundedDim] at hl
   | splitDisk f =>
     exact (Set.disjoint_left.mp (disjoint_compactDualSplitDisk M K hKM e f
       (fun h => hne (congrArg BoundedLabel.splitDisk h))) hx.1 hx.2).elim
@@ -94,7 +94,7 @@ theorem compactDualSplitDisk_inter_cell_subset_boundary
       p.1.1.1 ⟨hx.1, hx.2.2⟩)
   | outerFace o =>
     exact Or.inr (compactDualOuterFace_inter_cell_subset_boundary M K hM hK hKM hint o
-      (.splitDisk e) (by simp [section34BoundedDim]) (by simp) ⟨hx.2, hx.1⟩)
+      (.splitDisk e) (by simp [boundedDim]) (by simp) ⟨hx.2, hx.1⟩)
   | outerArc q =>
     by_cases heq : e = q.1
     · subst e

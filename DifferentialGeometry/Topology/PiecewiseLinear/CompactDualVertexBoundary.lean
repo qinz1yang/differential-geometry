@@ -131,14 +131,14 @@ theorem compactDualCutBoundary_vertexBall_eq_union
   let : DecidableEq E3 := Classical.decEq E3
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
   let _ : Finite (CompactSimplexIndex K 4) :=
-    finite_section34CompactSimplexIndex (Set.toFinite K.faces) 4
-  let L := restrict K (section34CompactGraphSkeleton K)
+    finite_compactSimplexIndex (Set.toFinite K.faces) 4
+  let L := restrict K (compactGraphSkeleton K)
   let v := w.1.centroid ℝ id
   let C := compactDualVertexBall M K w
   let N := compactDualNeighborhood M K
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
   have hLcard : ∀ s ∈ L.faces, s.card ≤ 2 :=
-    fun _ hs => card_le_two_of_mem_restrict_section34CompactGraphSkeleton hs
+    fun _ hs => card_le_two_of_mem_restrict_compactGraphSkeleton hs
   have hws : {v} = w.1 := singleton_centroid_eq_compactVertexIndex w
   have hvL : {v} ∈ L.faces := by
     rw [hws]
@@ -147,7 +147,7 @@ theorem compactDualCutBoundary_vertexBall_eq_union
   have hCN : C ⊆ N := compactDualVertexBall_subset_neighborhood M K w
   have hN : N = (derivedNeighborhood M L).space := by
     change (⋃ v ∈ K.vertices, (graphDualCell M L v).space) = _
-    rw [vertices_eq_setOf_restrict_section34CompactGraphSkeleton]
+    rw [vertices_eq_setOf_restrict_compactGraphSkeleton]
     exact iUnion_graphDualCell_space M L hLM
   have hNint : N ⊆ interior M.space := by
     rw [hN]

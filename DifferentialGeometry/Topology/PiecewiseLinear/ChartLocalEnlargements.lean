@@ -16,7 +16,7 @@ open scoped Manifold
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem exists_section34_chart_local_enlargements
+theorem exists_chart_local_enlargements
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M₁ M₂ : Type*} [TopologicalSpace M₁] [T2Space M₁] [SecondCountableTopology M₁]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] [HasGroupoid M₁ (plGroupoid 3)]

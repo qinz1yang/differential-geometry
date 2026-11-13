@@ -24,26 +24,26 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
-theorem CutFrame.isPLCellOn_section34ClawBall
+theorem CutFrame.isPLCellOn_clawBall
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {x y x' y' : Ea} (hx : x ∈ t) (hy : y ∈ t)
     (hx' : x' ∈ t) (hy' : y' ∈ t) (hxy : x ≠ y) (hxx' : x ≠ x') (hyy' : y ≠ y')
     (hxy' : x ≠ y') (hyx' : y ≠ x') (hx'y' : x' ≠ y')
     {c : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
     (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
     (hVc : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 t →
-      section34VertexBallImage src f₁ w ⊆ c.source) :
-    IsPLCellOn 3 (section34ClawBall (section34VertexBallImage src f₁) x y x' y')
-      (frontier (section34ClawBall (section34VertexBallImage src f₁) x y x' y')) := by
+      vertexBallImage src f₁ w ⊆ c.source) :
+    IsPLCellOn 3 (clawBall (vertexBallImage src f₁) x y x' y')
+      (frontier (clawBall (vertexBallImage src f₁) x y x' y')) := by
   classical
   have hface : ∀ {a b : Ea}, a ∈ t → b ∈ t → ({a, b} : Finset Ea) ∈ 𝒦.complex.faces := fun ha hb =>
     𝒦.complex.down_closed ht (Finset.insert_subset ha (Finset.singleton_subset_iff.mpr hb))
       (Finset.insert_nonempty _ _)
-  have hVball : ∀ w, IsPLCellOn 3 (section34VertexBallImage src f₁ w)
-      (section34VertexBallImage srcBd f₁ w) := hcut.isPLCellOn_vertexBallImage hf₁
-  have hEball : ∀ e, IsPLCellOn 2 (section34SplitDiskImage src f₁ e)
-      (section34SplitDiskImage srcBd f₁ e) := hcut.isPLCellOn_splitDiskImage hf₁
+  have hVball : ∀ w, IsPLCellOn 3 (vertexBallImage src f₁ w)
+      (vertexBallImage srcBd f₁ w) := hcut.isPLCellOn_vertexBallImage hf₁
+  have hEball : ∀ e, IsPLCellOn 2 (splitDiskImage src f₁ e)
+      (splitDiskImage srcBd f₁ e) := hcut.isPLCellOn_splitDiskImage hf₁
   have hsegt : ∀ {a b : Ea}, a ∈ t → b ∈ t → segment ℝ a b ⊆ convexHull ℝ (t : Set Ea) :=
     fun ha hb => (convex_convexHull ℝ _).segment_subset (subset_convexHull ℝ _ ha)
       (subset_convexHull ℝ _ hb)
@@ -111,7 +111,7 @@ theorem CutFrame.isPLCellOn_section34ClawBall
     hcut.exists_vertexIndex_path hxx' (hface hx hx')
   obtain ⟨n₂, w₂, e₂, -, hw₂0, hw₂n, hw₂pt, he₂, hw₂inj, hw₂surj, hw₂far⟩ :=
     hcut.exists_vertexIndex_path hyy' (hface hy hy')
-  set V := section34VertexBallImage src f₁
+  set V := vertexBallImage src f₁
   have hVseg : ∀ {a b : Ea}, a ∈ t → b ∈ t →
       ∀ {w : VertexIndex 𝒦 𝒦'} {p : Ea}, w.1 = {p} →
         p ∈ segment ℝ a b → V w ⊆ c.source := by
@@ -132,7 +132,7 @@ theorem CutFrame.isPLCellOn_section34ClawBall
     obtain ⟨p, hp, hwp, -⟩ := hw₂pt i hi
     exact hVseg hy hy' hwp hp
   have hfront : ∀ {e : EdgeIndex 𝒦 𝒦'} {w w' : VertexIndex 𝒦 𝒦'},
-      e.1 = w.1 ∪ w'.1 → section34SplitDiskImage src f₁ e ⊆ frontier (V w') :=
+      e.1 = w.1 ∪ w'.1 → splitDiskImage src f₁ e ⊆ frontier (V w') :=
     fun h => hcut.splitDiskImage_subset_frontier hf₁ (by rw [h]; exact Finset.subset_union_right)
   have hw₁₀ : w₁ 0 = w₀ 0 := Subtype.ext (hw₁0.trans hw₀0.symm)
   have hw₂₀ : w₂ 0 = w₀ n₀ := Subtype.ext (hw₂0.trans hw₀n.symm)
@@ -178,8 +178,8 @@ theorem CutFrame.isPLCellOn_section34ClawBall
   have hB₀ball : IsPLCellOn 3 B₀ (frontier B₀) := by
     rw [hB₀]
     refine IsPLCellOn.union_biUnion_range_of_attach_in_chart (W := fun i => V (w₀ i))
-      (WBd := fun i => section34VertexBallImage srcBd f₁ (w₀ i))
-      (S := fun i => section34SplitDiskImage src f₁ (e₀ i)) (hVball _) n₀
+      (WBd := fun i => vertexBallImage srcBd f₁ (w₀ i))
+      (S := fun i => splitDiskImage src f₁ (e₀ i)) (hVball _) n₀
       (fun i _ => hVball _) (fun i _ => hEball (e₀ i))
       (fun i hi => hfront (he₀ i hi)) (fun j hj => ?_) hc
       (hW₀c 0 (Nat.zero_le _)) (fun i hi => hW₀c (i + 1) hi)
@@ -262,8 +262,8 @@ theorem CutFrame.isPLCellOn_section34ClawBall
   have hB₁ball : IsPLCellOn 3 B₁ (frontier B₁) := by
     rw [hB₁]
     refine IsPLCellOn.union_biUnion_range_of_attach_in_chart (W := fun i => V (w₁ i))
-      (WBd := fun i => section34VertexBallImage srcBd f₁ (w₁ i))
-      (S := fun i => section34SplitDiskImage src f₁ (e₁ i)) hB₀ball (n₁ - 1)
+      (WBd := fun i => vertexBallImage srcBd f₁ (w₁ i))
+      (S := fun i => splitDiskImage src f₁ (e₁ i)) hB₀ball (n₁ - 1)
       (fun i _ => hVball _) (fun i _ => hEball (e₁ i))
       (fun i hi => hfront (he₁ i (by omega))) (fun j hj => ?_) hc
       hB₀c (fun i hi => hW₁c (i + 1) (by omega))
@@ -302,8 +302,8 @@ theorem CutFrame.isPLCellOn_section34ClawBall
   have hB₂ball : IsPLCellOn 3 B₂ (frontier B₂) := by
     rw [hB₂]
     refine IsPLCellOn.union_biUnion_range_of_attach_in_chart (W := fun i => V (w₂ i))
-      (WBd := fun i => section34VertexBallImage srcBd f₁ (w₂ i))
-      (S := fun i => section34SplitDiskImage src f₁ (e₂ i)) hB₁ball (n₂ - 1)
+      (WBd := fun i => vertexBallImage srcBd f₁ (w₂ i))
+      (S := fun i => splitDiskImage src f₁ (e₂ i)) hB₁ball (n₂ - 1)
       (fun i _ => hVball _) (fun i _ => hEball (e₂ i))
       (fun i hi => hfront (he₂ i (by omega))) (fun j hj => ?_) hc
       hB₁c (fun i hi => hW₂c (i + 1) (by omega))
@@ -323,7 +323,7 @@ theorem CutFrame.isPLCellOn_section34ClawBall
           hzj'' hz'
     · rw [hw₂₀]
       exact (hB₀sub n₀ le_rfl).trans hB₁sub₀
-  have hclaw : section34ClawBall V x y x' y' = B₂ := by
+  have hclaw : clawBall V x y x' y' = B₂ := by
     apply Subset.antisymm
     · intro z hz
       obtain ⟨w, ⟨p, hwp, hp⟩, hzw⟩ := mem_iUnion₂.mp hz
@@ -350,7 +350,7 @@ theorem CutFrame.isPLCellOn_section34ClawBall
           exact hB₂sub i hi0 (by omega) hzw
     · have hsubclaw : ∀ (w : VertexIndex 𝒦 𝒦') (p : Ea), w.1 = {p} →
           (p ∈ segment ℝ x y ∨ (p ∈ segment ℝ x x' ∧ p ≠ x') ∨
-            (p ∈ segment ℝ y y' ∧ p ≠ y')) → V w ⊆ section34ClawBall V x y x' y' :=
+            (p ∈ segment ℝ y y' ∧ p ≠ y')) → V w ⊆ clawBall V x y x' y' :=
         fun w p hwp hp z hz => mem_iUnion₂.mpr ⟨w, ⟨p, hwp, hp⟩, hz⟩
       intro z hz
       rcases hB₂mem z hz with ⟨i, hi, hzi⟩ | ⟨j, hj0, hjn, hzj⟩ | ⟨j, hj0, hjn, hzj⟩

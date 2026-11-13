@@ -21,7 +21,7 @@ theorem compact_vertex_split_incidence
     {M K : Geometry.SimplicialComplex ℝ E3} (hKM : K.faces ⊆ M.faces)
     (w : CompactVertexIndex K K) (e : CompactEdgeIndex K K)
     {v : E3} (hw : w.1 = {v})
-    (hinter : ((graphDualCell M (restrict K (section34CompactGraphSkeleton K)) v).space ∩
+    (hinter : ((graphDualCell M (restrict K (compactGraphSkeleton K)) v).space ∩
       (splittingDisk M e.1 (hKM e.2.1)).space).Nonempty) :
     w.1 ⊆ e.1 := by
   have hv : {v} ∈ M.faces := hw ▸ hKM w.2.1

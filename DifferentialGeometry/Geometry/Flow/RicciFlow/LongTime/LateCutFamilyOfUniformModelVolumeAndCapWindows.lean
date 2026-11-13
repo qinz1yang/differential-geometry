@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoresBranchPersist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileK
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthReduce
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDdPatch
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfPatch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDrift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndSfamSlack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionGluing
@@ -358,7 +358,7 @@ theorem exists_lateCutFamily_of_uniform_model_volume_and_cap_windows {P : Orient
         Hp hscale hdec (LongTime.hneg F)
         (end_family_accuracy_of_slack_thick F Kth hHG03 hHG06 hthickW'F holdF hNewLimF))
       (fun wstar _hw count model start α Ω map hb Rold H S _hW Φ L hL =>
-        hDd_of_patch F wstar 1 count model start map Rold H S Φ
+        smoothedPhysicalMap_mem_image_ball_of_patch F wstar 1 count model start map Rold H S Φ
           (fun i' => ⟨K + 4, α i', Ω i', hb.1 i', fun t ht => hb.2.1 i' t ht, hb.2.2.1 i',
             fun ε hε => hb.2.2.2.1 i' ε hε, fun t ht => hb.2.2.2.2.1 i' t ht,
             fun t ht => hb.2.2.2.2.2.1 i' t ht, fun t ht => hb.2.2.2.2.2.2.1 i' t ht,

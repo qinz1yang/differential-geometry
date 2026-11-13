@@ -15,15 +15,15 @@ theorem IsCylindricalDiagram.exists_filling_corner_chart_matching_core
     {f : (ℝ × ℝ) × ℝ → E} {C R X Y F D : Set E}
     (hf : IsCylindricalDiagram f spliceSquare C)
     (hends : ∀ p ∈ spliceSquare, f (p, 0) = f (p, 1))
-    (hfirst : f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C ∩ X)
-    (hsecond : f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C ∩ Y)
+    (hfirst : f '' (markedRibbon 0 ∪ markedRibbon 2) = C ∩ X)
+    (hsecond : f '' (markedRibbon 1 ∪ markedRibbon 3) = C ∩ Y)
     {a b : Bool}
-    (hquadrant : f '' (section34CrossingQuadrant a b ×ˢ Icc (0 : ℝ) 1) = C ∩ R)
+    (hquadrant : f '' (crossingQuadrant a b ×ˢ Icc (0 : ℝ) 1) = C ∩ R)
     (hF : X ∩ R = F) (hD : Y ∩ R = D)
     {g : A × ℝ → E} {P B : Set A} {S : Set E} (hg : IsCylindricalDiagram g P S)
     (hgends : ∀ p ∈ P, g (p, 0) = g (p, 1)) {γ : ℝ → A}
     (hγ : IsPLHomeomorphOn γ (Icc 0 1) B) (hBP : B ⊆ P)
-    (haxis : f '' section34MarkedAxis = g '' ({γ 0} ×ˢ Icc (0 : ℝ) 1)) :
+    (haxis : f '' markedAxis = g '' ({γ 0} ×ˢ Icc (0 : ℝ) 1)) :
     ∃ (ρ : (Fin 3 → ℝ) × ℝ → E) (ν : (Fin 3 → ℝ) → (Fin 3 → ℝ)) (W : Set E),
       IsPLHomeomorphOn ρ (stdSimplexBoundary 2 ×ˢ Icc (-(1 / 2) : ℝ) (1 / 2)) W ∧
       IsPLHomeomorphOn ν (stdSimplexBoundary 2) (stdSimplexBoundary 2) ∧ W ⊆ F ∪ D ∧
@@ -49,8 +49,8 @@ theorem IsCylindricalDiagram.exists_filling_corner_chart_matching_core
     hf.exists_signed_ribbon_chart_matching_cylindrical_core hends i j hij hg hgends
       hγ hBP haxis
   obtain ⟨hFi, hDj⟩ := hf.filling_face_ribbon_contacts hends hfirst hsecond hquadrant hF hD
-  have hiF : f '' section34MarkedRibbon i ⊆ F := hFi.symm.subset.trans inter_subset_right
-  have hjD : f '' section34MarkedRibbon j ⊆ D := hDj.symm.subset.trans inter_subset_right
+  have hiF : f '' markedRibbon i ⊆ F := hFi.symm.subset.trans inter_subset_right
+  have hjD : f '' markedRibbon j ⊆ D := hDj.symm.subset.trans inter_subset_right
   have hp : Icc (0 : ℝ) (1 / 2) ⊆ Icc (0 : ℝ) 1 :=
     Icc_subset_Icc le_rfl (by norm_num)
   have hn : Icc (-(1 / 2) : ℝ) 0 ⊆ Icc (-1 : ℝ) 0 :=

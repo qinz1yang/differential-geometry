@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {ends : EdgeIndex 𝒦 𝒦' →
     VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
 
-theorem section34_edge_eq_of_ends_eq
+theorem edge_eq_of_ends_eq
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
     {e d : EdgeIndex 𝒦 𝒦'} (h₁ : (ends e).1 = (ends d).1)
     (h₂ : (ends e).2 = (ends d).2) : e = d := by
@@ -34,7 +34,7 @@ theorem section34_edge_eq_of_ends_eq
   apply Finset.coe_injective
   rw [hends e, hends d, h₁, h₂]
 
-theorem section34_edge_eq_of_ends_swap
+theorem edge_eq_of_ends_swap
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
     {e d : EdgeIndex 𝒦 𝒦'} (h₁ : (ends e).1 = (ends d).2)
     (h₂ : (ends e).2 = (ends d).1) : e = d := by
@@ -44,7 +44,7 @@ theorem section34_edge_eq_of_ends_swap
 
 variable {M₂ : Type u} [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
 
-theorem exists_section34_vertex_supported_motions
+theorem exists_vertex_supported_motions
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
     (K O : EdgeIndex 𝒦 𝒦' → Set M₂) (ψ : EdgeIndex 𝒦 𝒦' → M₂ ≃ₜ M₂)
     (hdis : Pairwise (Disjoint on K)) (hfix : ∀ e, EqOn (ψ e) id (K e)ᶜ)
@@ -59,7 +59,7 @@ theorem exists_section34_vertex_supported_motions
   have hfinite (w : VertexIndex 𝒦 𝒦') :
       {e : EdgeIndex 𝒦 𝒦' | (ends e).2 = w}.Finite := by
     have hi : {e : EdgeIndex 𝒦 𝒦' | w = (ends e).1 ∨ w = (ends e).2}.Finite :=
-      Set.finite_coe_iff.mp (section34_incident_edges_finite hends w)
+      Set.finite_coe_iff.mp (incident_edges_finite hends w)
     exact hi.subset fun _ he => Or.inr he.symm
   have hw (w : VertexIndex 𝒦 𝒦') :=
     exists_homeomorph_of_finite_disjoint_supported_isPLOn (M := M₁) (hfinite w).toFinset K O ψ
@@ -92,7 +92,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
+theorem confinedTubePiercingConditions_of_single_trace_motions
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -152,7 +152,7 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
   have hincFin : ∀ w, {d : EdgeIndex 𝒦 𝒦' | (ends d).2 = w}.Finite := by
     intro w
     have hi : {d : EdgeIndex 𝒦 𝒦' | w = (ends d).1 ∨ w = (ends d).2}.Finite :=
-      Set.finite_coe_iff.mp (section34_incident_edges_finite hends' w)
+      Set.finite_coe_iff.mp (incident_edges_finite hends' w)
     exact hi.subset fun _ hd => Or.inr hd.symm
   have hnotEnd₂ : ∀ e d, (ends d).2 = (ends e).1 →
       (ends e).2 ≠ (ends d).1 ∧ (ends e).2 ≠ (ends d).2 := by
@@ -160,12 +160,12 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
     have hde : d ≠ e := fun h => by
       subst h
       exact hne _ hd.symm
-    exact ⟨fun h => hde (section34_edge_eq_of_ends_swap hends' hd.symm h).symm,
+    exact ⟨fun h => hde (edge_eq_of_ends_swap hends' hd.symm h).symm,
       fun h => hne e (h.trans hd).symm⟩
   have hnotEnd₁ : ∀ e d, (ends d).2 = (ends e).2 → d ≠ e →
       (ends e).1 ≠ (ends d).1 ∧ (ends e).1 ≠ (ends d).2 := by
     intro e d hd hde
-    exact ⟨fun h => hde (section34_edge_eq_of_ends_eq hends' h hd.symm).symm,
+    exact ⟨fun h => hde (edge_eq_of_ends_eq hends' h hd.symm).symm,
       fun h => hne e (h.trans hd)⟩
   have hΨid : ∀ w y, (∀ d, (ends d).2 = w → y ∉ K d) → Ψ w y = y :=
     fun w y hy => SupportedHomeomorphFamily.apply_of_forall_notMem
@@ -232,7 +232,7 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
       exact ⟨hy1, fun hy => hy2 (hI.symm.subset ⟨hy, hX hy1⟩).1⟩
     · rintro ⟨hy1, hy2⟩
       exact ⟨hy1, fun hy => hy2 (hI.subset ⟨hy, hX hy1⟩).1⟩
-  have hout := fun e => section34_single_trace_carrier_motion_conditions hprep hpack e (k e)
+  have hout := fun e => single_trace_carrier_motion_conditions hprep hpack e (k e)
     (ψ e) (hK e) (hKS e) (hfix e) (hψ e) (hrimA e) (hrimB e) (hkeep e) (hcancel e)
   have hsphereInter : ∀ e, Ψ (ends e).1 '' (G (ends e).1 '' CpBd (ends e).1) ∩
       Ψ (ends e).2 '' (G (ends e).2 '' CpBd (ends e).2) =
@@ -278,7 +278,7 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
       hΨid w y fun d _ hyd => disjoint_left.mp (hmark w d) hy (hKSp d hyd)
     rw [hEq.image_eq, image_id]
   have htraceNonempty : ∀ d, (G (ends d).1 '' Aa d ∩ G (ends d).2 '' Bb d).Nonempty :=
-    fun d => section34_piercing_trace_nonempty_of_sides hprep hGp d
+    fun d => piercing_trace_nonempty_of_sides hprep hGp d
       (fun _ hx => image_mono sdiff_subset (hmeet d hx).1.2)
       ⟨fun _ hx => interior_subset ((hside d).1 hx), (hside d).2⟩
   refine ⟨⟨fun w => ?_, fun w => ?_, hSpQ, fun e => ?_, hlf, hdisj, fun e => ?_, fun e => ?_,
@@ -372,12 +372,12 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
       · obtain ⟨d', hd', hyd'⟩ := mem_iUnion₂.mp hy'
         have h1 : w ≠ (ends d').1 := fun h => hnoedge d' (Or.inl ⟨h, hd'.symm⟩)
         have h2 : w ≠ (ends d').2 := fun h => hww' (h.trans hd')
-        exact disjoint_left.mp (section34_support_disjoint_other_cell hprep hpack d' w h1 h2)
+        exact disjoint_left.mp (support_disjoint_other_cell hprep hpack d' w h1 h2)
           (hKSp d' hyd') hy
       · obtain ⟨d, hd, hyd⟩ := mem_iUnion₂.mp hy
         have h1 : w' ≠ (ends d).1 := fun h => hnoedge d (Or.inr ⟨hd.symm, h⟩)
         have h2 : w' ≠ (ends d).2 := fun h => hww' (hd.symm.trans h.symm)
-        exact disjoint_left.mp (section34_support_disjoint_other_cell hprep hpack d w' h1 h2)
+        exact disjoint_left.mp (support_disjoint_other_cell hprep hpack d w' h1 h2)
           (hKSp d hyd) hy'
       · obtain ⟨d, hd, hyd⟩ := mem_iUnion₂.mp hy
         obtain ⟨d', hd', hyd'⟩ := mem_iUnion₂.mp hy'
@@ -426,11 +426,11 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
         rcases eq_or_ne d' e with hde | hde
         · subst hde
           exact Or.inr (hKSp _ hyd')
-        · exact (disjoint_left.mp (section34_support_disjoint_other_cell hprep hpack d'
+        · exact (disjoint_left.mp (support_disjoint_other_cell hprep hpack d'
             (ends e).1 (hnotEnd₁ e d' hd' hde).1 (hnotEnd₁ e d' hd' hde).2) (hKSp d' hyd')
             hy1).elim
       · obtain ⟨d', hd', hyd'⟩ := mem_iUnion₂.mp hy1
-        exact (disjoint_left.mp (section34_support_disjoint_other_cell hprep hpack d'
+        exact (disjoint_left.mp (support_disjoint_other_cell hprep hpack d'
           (ends e).2 (hnotEnd₂ e d' hd').1 (hnotEnd₂ e d' hd').2) (hKSp d' hyd') hy2).elim
       · obtain ⟨d₁, hd₁, hyd₁⟩ := mem_iUnion₂.mp hy1
         obtain ⟨d₂, hd₂, hyd₂⟩ := mem_iUnion₂.mp hy2
@@ -440,8 +440,8 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
         exact (disjoint_left.mp (hKK d₁ d₂ h12) hyd₁ hyd₂).elim
     refine disjoint_of_subset (hL e) (hL d) ?_
     rw [Set.disjoint_union_left, Set.disjoint_union_right, Set.disjoint_union_right]
-    exact ⟨⟨hlens e d hed, (section34_support_disjoint_other_lens hprep hpack d e hed.symm).symm⟩,
-      ⟨section34_support_disjoint_other_lens hprep hpack e d hed, hdisj e d hed⟩⟩
+    exact ⟨⟨hlens e d hed, (support_disjoint_other_lens hprep hpack d e hed.symm).symm⟩,
+      ⟨support_disjoint_other_lens hprep hpack e d hed, hdisj e d hed⟩⟩
   · rw [hG' w', image_comp]
     refine Disjoint.mono_right (hΨsub w' _) ?_
     rw [Set.disjoint_union_right]
@@ -453,7 +453,7 @@ theorem section34ConfinedTubePiercingConditions_of_single_trace_motions
   · rw [hG' w, Function.comp_apply]
     exact hΨid w (G w x) fun d _ hxd => disjoint_left.mp (hmark w d) ⟨x, hx, rfl⟩ (hKSp d hxd)
 
-theorem exists_section34ConfinedTubePiercingConditions_count_eq_one
+theorem exists_confinedTubePiercingConditions_count_eq_one
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -467,7 +467,7 @@ theorem exists_section34ConfinedTubePiercingConditions_count_eq_one
         ∀ w, EqOn (G' w) (G w) (simplexBody 𝒦' w.1) := by
   classical
   choose k K ψ hK hKS hfix hψ hrimA hrimB _hout hkeep hcancel using
-    fun e => exists_section34_single_trace_motion hprep hpack e
+    fun e => exists_single_trace_motion hprep hpack e
   obtain ⟨-, hCc, -, -, -, -, -, -, hends, -, -, -, hSnCc, -⟩ := id hprep
   obtain ⟨hG, -, -, htube, -, hdisj, -⟩ := id hpack
   have hends' : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea) :=
@@ -479,10 +479,10 @@ theorem exists_section34ConfinedTubePiercingConditions_count_eq_one
     refine (hKS e).trans (interior_mono ?_)
     rw [(htube e).1]
     exact image_mono (hSnCc e _ (Or.inl rfl))
-  obtain ⟨Ψ, hΨeq, hΨfix, hΨpl⟩ := exists_section34_vertex_supported_motions hends' K
+  obtain ⟨Ψ, hΨeq, hΨfix, hΨpl⟩ := exists_vertex_supported_motions hends' K
     (fun e => interior (G (ends e).1 '' Cc (ends e).1)) ψ hKdis hfix (fun e => (hK e).isClosed)
     (fun _ => isOpen_interior) hKO hψ
-  obtain ⟨hP, hoff, hmarker⟩ := section34ConfinedTubePiercingConditions_of_single_trace_motions
+  obtain ⟨hP, hoff, hmarker⟩ := confinedTubePiercingConditions_of_single_trace_motions
     hprep hpack k K ψ hK hKS hfix hψ hrimA hrimB hkeep hcancel Ψ hΨeq hΨfix
     (fun w => hΨpl w (G w) (hG w) (hCc w)) (fun w => Ψ w ∘ G w) (fun _ => rfl) (fun _ => 1)
     (fun _ => rfl) (fun e _ => Pg e (k e).val) (fun _ _ => rfl)

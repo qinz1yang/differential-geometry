@@ -39,7 +39,7 @@ theorem FaceDiskFamily.faceDisk_inter_splitDisk_subset
   have hf₁ := hgraph.2.2.1
   obtain ⟨-, -, hD3, hD4, -⟩ := id hdisk
   rintro z ⟨hzD, hzE⟩
-  have hzE' : z ∈ section34SplitDiskImage src f₁ e := by rwa [hE e] at hzE
+  have hzE' : z ∈ splitDiskImage src f₁ e := by rwa [hE e] at hzE
   obtain ⟨w, w', -, -, he⟩ := hcut.splitDiskImage_eq_inter hf₁.injOn e
   have hzV : z ∈ ⋃ v, tgtV v := by
     rw [he] at hzE'
@@ -51,16 +51,16 @@ theorem FaceDiskFamily.faceDisk_inter_splitDisk_subset
   by_contra hzb
   obtain ⟨c, hc, hVc⟩ := hdata.exists_chart_vertexBalls_of_edge e
   have hVci : ∀ w : VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
-      section34VertexBallImage src f₁ w ⊆ c.source := by
+      vertexBallImage src f₁ w ⊆ c.source := by
     intro w hw
-    rw [section34VertexBallImage, ← hV w]
+    rw [vertexBallImage, ← hV w]
     exact hVc w hw
-  have hznot : z ∉ section34SplitDiskImage srcBd f₁ e := by
+  have hznot : z ∉ splitDiskImage srcBd f₁ e := by
     rwa [← hdata.splitDisk_boundary_eq_image e]
   have hzint := hcut.splitDiskImage_sdiff_subset_interior hf₁ e hc hVci ⟨hzE', hznot⟩
   apply (hD4 s hzDb).2
   refine interior_mono (iUnion₂_subset fun w _ => ?_) hzint
-  rw [section34VertexBallImage, ← hV w]
+  rw [vertexBallImage, ← hV w]
   exact subset_iUnion tgtV w
 
 theorem FaceDiskFamily.faceDisk_inter_splitDisk_eq

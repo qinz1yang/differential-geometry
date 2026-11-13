@@ -25,24 +25,24 @@ theorem exists_marked_graphDualCell_prisms_triangle
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
     (hKint : K.space ⊆ interior M.space) (s : CompactSimplexIndex K 3)
     (v : Fin 3 → E3) (hv : ∀ i, v i ∈ s.1) (hinj : Function.Injective v) :
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     let C := fun i => (graphDualCell M L (v i)).space
     ∃ ρ : Fin 3 → (Fin 3 → ℝ) × ℝ → E3,
       (∀ i, IsPLHomeomorphOn (ρ i) (Δ ×ˢ Icc (0 : ℝ) 1) (C i)) ∧
       (∀ i, ρ i '' (Δ ×ˢ {(0 : ℝ)}) = C (i + 2) ∩ C i) ∧
       (∀ i, ρ i '' (Δ ×ˢ {(1 : ℝ)}) = C i ∩ C (i + 1)) ∧
       (∀ i, ρ i (p, 1) = ρ (i + 1) (p, 0)) ∧
-      ∀ i, ρ i '' ({p} ×ˢ Icc (0 : ℝ) 1) = section34CompactSimplexRim s.1 ∩ C i := by
+      ∀ i, ρ i '' ({p} ×ˢ Icc (0 : ℝ) 1) = compactSimplexRim s.1 ∩ C i := by
   classical
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let C := fun i => (graphDualCell M L (v i)).space
   have hvK (i : Fin 3) : {v i} ∈ K.faces := K.down_closed s.2.1
     (Finset.singleton_subset_iff.mpr (hv i)) (Finset.singleton_nonempty _)
   have hvL (i : Fin 3) : {v i} ∈ L.faces :=
-    ⟨hvK i, convexHull_subset_section34CompactGraphSkeleton (hvK i) (by simp)⟩
+    ⟨hvK i, convexHull_subset_compactGraphSkeleton (hvK i) (by simp)⟩
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
   have hcard : ∀ t ∈ L.faces, t.card ≤ 2 :=
-    fun _ ht => card_le_two_of_mem_restrict_section34CompactGraphSkeleton ht
+    fun _ ht => card_le_two_of_mem_restrict_compactGraphSkeleton ht
   have hC (i : Fin 3) : IsPLBall 3 (C i) :=
     hM.isPLBall_graphDualCell M L hLM hcard (hvL i)
   have hprev (i : Fin 3) : i + 2 ≠ i := by decide +revert
@@ -79,15 +79,15 @@ theorem exists_compactRimCoreBuffer
     {M K : Geometry.SimplicialComplex ℝ E3} [Finite M.faces]
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
     (hKint : K.space ⊆ interior M.space) (s : CompactSimplexIndex K 3) :
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     let Ns := ⋃ v ∈ (s.1 : Set E3), (graphDualCell M L v).space
     ∃ P : Set E3, P ⊆ interior M.space ∧ Ns ⊆ interior P ∧
       ∃ Φ : (Metric.closedBall (0 : E2) 1 × Metric.sphere (0 : E2) 1) ≃ₜ P,
-        section34CompactSimplexRim s.1 =
+        compactSimplexRim s.1 =
           Subtype.val '' (Φ '' {q | (q.1 : E2) = 0}) := by
   classical
   let : DecidableEq E3 := Classical.decEq E3
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let e : Fin 3 ≃ s.1 := (Fintype.equivFinOfCardEq (by simpa using s.2.2)).symm
   let v (i : Fin 3) : E3 := e i
   let C (i : Fin 3) := (graphDualCell M L (v i)).space
@@ -118,11 +118,11 @@ theorem exists_compactRimCoreBuffer
       obtain ⟨i, hi⟩ := e.surjective ⟨z, hz⟩
       have hiz : v i = z := congrArg Subtype.val hi
       exact subset_iUnion_of_subset i (by rw [← hiz])
-  have hrim : section34CompactSimplexRim s.1 ⊆ ⋃ i, C i := by
+  have hrim : compactSimplexRim s.1 ⊆ ⋃ i, C i := by
     rw [heq]
-    exact section34CompactSimplexRim_subset_iUnion_graphDualCells M K hKM s
+    exact compactSimplexRim_subset_iUnion_graphDualCells M K hKM s
   have haxes : (⋃ i, ρ i '' ({p} ×ˢ Icc (0 : ℝ) 1)) =
-      section34CompactSimplexRim s.1 := by
+      compactSimplexRim s.1 := by
     simp_rw [haxis]
     rw [← inter_iUnion, inter_eq_left.mpr hrim]
   exact ⟨P, hPM, heq ▸ hCP, Φ, haxes.symm.trans hΦ⟩

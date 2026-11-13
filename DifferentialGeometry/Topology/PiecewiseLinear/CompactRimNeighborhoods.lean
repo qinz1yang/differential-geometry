@@ -21,12 +21,12 @@ theorem exists_compactRimNeighborhoods
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
     (hKint : K.space ⊆ interior M.space) {V : Set E3} (hV : IsOpen V)
     (hMV : M.space ⊆ V) {h : E3 → E3} (hh : ContinuousOn h V) (hinj : InjOn h V) :
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     ∃ P : CompactSimplexIndex K 3 → Set E3,
       (∀ s, P s ⊆ interior M.space) ∧
       (∀ s, (⋃ v ∈ (s.1 : Set E3), (graphDualCell M L v).space) ⊆ interior (P s)) ∧
       ∃ Φ : ∀ s, (Metric.closedBall (0 : E2) 1 × Metric.sphere (0 : E2) 1) ≃ₜ P s,
-        (∀ s, section34CompactSimplexRim s.1 =
+        (∀ s, compactSimplexRim s.1 =
           Subtype.val '' (Φ s '' {q | (q.1 : E2) = 0})) ∧
         ∃ W : E3 → Set E3, (∀ v, IsOpen (W v)) ∧
           (∀ v ∈ K.vertices, h '' (graphDualCell M L v).space ⊆ W v) ∧
@@ -35,9 +35,9 @@ theorem exists_compactRimNeighborhoods
   classical
   let : DecidableEq E3 := Classical.decEq E3
   dsimp only
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let _ : Finite (CompactSimplexIndex K 3) :=
-    finite_section34CompactSimplexIndex ((Set.toFinite M.faces).subset hKM) 3
+    finite_compactSimplexIndex ((Set.toFinite M.faces).subset hKM) 3
   choose P hPM hNP Φ hΦ using fun s => exists_compactRimCoreBuffer hM hKM hKint s
   have hPV (s : CompactSimplexIndex K 3) : P s ⊆ V :=
     (hPM s).trans (interior_subset.trans hMV)

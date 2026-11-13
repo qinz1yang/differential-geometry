@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_piercing_circle_annulus_neighborhood
+theorem piercing_circle_annulus_neighborhood
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -34,7 +34,7 @@ theorem section34_piercing_circle_annulus_neighborhood
     G (ends e).2 '' Bb e ∈ 𝓝ˢ[G (ends e).2 '' CpBd (ends e).2] (Pg e i) ∧
       G (ends e).2 '' Bb e ⊆ interior (G (ends e).1 '' Cc (ends e).1) ∧
       Pg e i ⊆ G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' CpBd (ends e).2 := by
-  have hann := (section34_piercing_annuli hprep hpack e).2
+  have hann := (piercing_annuli hprep hpack e).2
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, hSnCc, -, hAa, hBb, -⟩ := hprep
   obtain ⟨-, -, -, hEq, -, -, -, -, hBB, -, hGcp, -, -, -, -, -, -, hPg, -⟩ := hpack
   have hBCp := (hBb e).1.trans (hCp (ends e).2).boundary_subset
@@ -68,7 +68,7 @@ theorem section34_piercing_circle_annulus_neighborhood
     ((hPg e i hi).2 hx).1, hJS hx⟩
 
 open Classical in
-theorem exists_section34_crossing_surfaces_in_model
+theorem exists_crossing_surfaces_in_model
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -95,7 +95,7 @@ theorem exists_section34_crossing_surfaces_in_model
       (K₀.space ∩ K₁.space) ∩ N ⊆ Function.invFunOn u P '' Pg e i := by
   let _ : DecidableEq (EuclideanSpace ℝ (Fin 3)) := Classical.decEq _
   obtain ⟨hnear, hBint, hJboth⟩ :=
-    section34_piercing_circle_annulus_neighborhood hprep hpack e hi
+    piercing_circle_annulus_neighborhood hprep hpack e hi
   obtain ⟨-, -, hsub, -, hCp, -, -, -, -, -, -, -, -, -, hAa, hBb, -⟩ := hprep
   obtain ⟨hG, -, -, -, -, -, hbound, -, -, -, hGcp, -, -, -, -, -, htrace, hPg,
     hdisj, -⟩ := hpack
@@ -174,7 +174,7 @@ theorem exists_section34_crossing_surfaces_in_model
     exact ⟨u x, hji ▸ hxj, hleft (interior_subset (hNP hxN))⟩
 
 open Classical in
-theorem exists_section34_crossing_surfaces
+theorem exists_crossing_surfaces
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -204,7 +204,7 @@ theorem exists_section34_crossing_surfaces
   obtain ⟨hG, -⟩ := id hpack
   obtain ⟨P, r, u, hr, hu, hmodel, -⟩ := (hCc (ends e).1).image (hG (ends e).1)
   obtain ⟨K₀, K₁, N, hfin₀, hfin₁, hK⟩ :=
-    exists_section34_crossing_surfaces_in_model hprep hpack e hi hu hmodel.symm
+    exists_crossing_surfaces_in_model hprep hpack e hi hu hmodel.symm
   exact ⟨P, u, K₀, K₁, N, hfin₀, hfin₁, ⟨r, hr⟩, hu, hmodel.symm, hK⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

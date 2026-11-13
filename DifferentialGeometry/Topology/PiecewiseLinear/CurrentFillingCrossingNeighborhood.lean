@@ -29,7 +29,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_current_filling_seam_neighborhood
+theorem exists_current_filling_seam_neighborhood
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -52,35 +52,35 @@ theorem exists_section34_current_filling_seam_neighborhood
       (f : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)) (a b : Bool),
       IsPolyhedron C ∧ C ⊆ interior P ∧ IsCylindricalDiagram f spliceSquare C ∧
       (∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) ∧
-      u '' (f '' section34MarkedAxis) = Pg e i ∧
-      u '' (f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
+      u '' (f '' markedAxis) = Pg e i ∧
+      u '' (f '' (markedRibbon 0 ∪ markedRibbon 2)) =
         u '' C ∩ G (ends e).1 '' CpBd (ends e).1 ∧
-      u '' (f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+      u '' (f '' (markedRibbon 1 ∪ markedRibbon 3)) =
         u '' C ∩ Ψ '' (G (ends e).2 '' CpBd (ends e).2) ∧
-      (∀ j : Fin 4, u '' (f '' section34MarkedRibbon j) = u '' C ∩
+      (∀ j : Fin 4, u '' (f '' markedRibbon j) = u '' C ∩
         ![G (ends e).1 '' CpBd (ends e).1 ∩ Ψ '' (G (ends e).2 '' Cp (ends e).2),
           Ψ '' (G (ends e).2 '' CpBd (ends e).2) ∩ G (ends e).1 '' Cp (ends e).1,
           G (ends e).1 '' CpBd (ends e).1 \ interior (Ψ '' (G (ends e).2 '' Cp (ends e).2)),
           Ψ '' (G (ends e).2 '' CpBd (ends e).2) \ interior (G (ends e).1 '' Cp (ends e).1)] j) ∧
       u '' C ⊆ O ∧ Pg e i ⊆ interior (u '' C) ∧
-      f '' (section34CrossingQuadrant a b ×ˢ Icc (0 : ℝ) 1) = C ∩ R := by
+      f '' (crossingQuadrant a b ×ˢ Icc (0 : ℝ) 1) = C ∩ R := by
   let V : Set M₂ := interior {x | Ψ x = x}
   have hJV : Pg e i ⊆ V := fun x hx => mem_interior_iff_mem_nhds.mpr (hfix x hx)
   have hVfix : EqOn Ψ id V := fun _ hx =>
     interior_subset (s := {x | Ψ x = x}) hx
   obtain ⟨C, f, hC, hCP, hf, hends, haxis, hfirst, hsecond, hpages, hCV, hJC⟩ :=
-    exists_section34_crossing_neighborhood_in_model hprep hpack e hi hP hu hmodel
+    exists_crossing_neighborhood_in_model hprep hpack e hi hP hu hmodel
       (hO.inter isOpen_interior) (subset_inter hJO hJV)
   have hmem (B : Set M₂) {x : M₂} (hx : x ∈ u '' C) : x ∈ Ψ '' B ↔ x ∈ B := by
     have heq := Set.ext_iff.mp (Homeomorph.image_inter_of_eqOn Ψ (B := B) hVfix) x
     exact ⟨fun h => (heq.mp ⟨h, (hCV hx).2⟩).1,
       fun h => (heq.mpr ⟨h, (hCV hx).2⟩).1⟩
-  have hsecondCurrent : u '' (f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+  have hsecondCurrent : u '' (f '' (markedRibbon 1 ∪ markedRibbon 3)) =
       u '' C ∩ Ψ '' (G (ends e).2 '' CpBd (ends e).2) := by
     rw [hsecond]
     ext x
     exact and_congr_right (fun hx => (hmem _ hx).symm)
-  have hpagesCurrent (j : Fin 4) : u '' (f '' section34MarkedRibbon j) = u '' C ∩
+  have hpagesCurrent (j : Fin 4) : u '' (f '' markedRibbon j) = u '' C ∩
       ![G (ends e).1 '' CpBd (ends e).1 ∩ Ψ '' (G (ends e).2 '' Cp (ends e).2),
         Ψ '' (G (ends e).2 '' CpBd (ends e).2) ∩ G (ends e).1 '' Cp (ends e).1,
         G (ends e).1 '' CpBd (ends e).1 \ interior (Ψ '' (G (ends e).2 '' Cp (ends e).2)),
@@ -119,15 +119,15 @@ theorem exists_section34_current_filling_seam_neighborhood
   obtain ⟨hmfirst, hmsecond, hmpages⟩ := hu.crossing_traces_of_image hP.isPolyhedron.isClosed
     hCP hf hcellA.isCompact.isClosed hcellB.isCompact.isClosed hregA hregB
     hfirst' hsecond' hpages'
-  have haxisC : f '' section34MarkedAxis ⊆ C :=
-    (image_mono ((section34_marked_axis_subset_ribbon 0).trans
-      (section34_marked_ribbon_subset_cylinder 0))).trans hf.image_eq.subset
-  have haxisR : f '' section34MarkedAxis ⊆ R := by
+  have haxisC : f '' markedAxis ⊆ C :=
+    (image_mono ((marked_axis_subset_ribbon 0).trans
+      (marked_ribbon_subset_cylinder 0))).trans hf.image_eq.subset
+  have haxisR : f '' markedAxis ⊆ R := by
     intro x hx
     have hux := haxis.subset (mem_image_of_mem u hx)
     have hxR := hJR (mem_image_of_mem (Function.invFunOn u P) hux)
     rwa [hu.injOn.leftInvOn_invFunOn (interior_subset (hCP (haxisC hx)))] at hxR
-  have haxisInt : f '' section34MarkedAxis ⊆ interior C := by
+  have haxisInt : f '' markedAxis ⊆ interior C := by
     intro x hx
     have hux := hJC (haxis.subset (mem_image_of_mem u hx))
     rw [← hu.image_interior_of_isCompact_subset_interior hC.isCompact hCP] at hux

@@ -53,9 +53,9 @@ theorem nonempty_simplexRim {t : Finset Ea} (ht : 2 ≤ t.card) : (simplexRim �
     ⟨v, subset_convexHull ℝ _ (by simp), rfl⟩⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem nonempty_section34FaceTorus
+theorem nonempty_faceTorus
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁) (s : SimplexIndex 𝒦 3) :
-    (section34FaceTorus (section34VertexBallImage src f₁) s).Nonempty := by
+    (faceTorus (vertexBallImage src f₁) s).Nonempty := by
   obtain ⟨-, -, -, -, -,
     -, -, -, hrim, -,
     -, -, -, -⟩ := id hgraph
@@ -83,7 +83,7 @@ def NormalFamilyStatement : Prop :=
       (fbl fblBd : SimplexIndex 𝒦 3 → Set M₂),
       NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd fbl fblBd
 
-theorem section34NormalFamily (hP0 : ControlStatement.{u})
+theorem normalFamily (hP0 : ControlStatement.{u})
     (h351 : ControlledGraphNeighborhoodStatement.{u}) : NormalFamilyStatement.{u} := by
   intro M₁ M₂ _ _ _ _ U h η _ _ _ _ _ _ hU hh hηc hηpos
   obtain ⟨N, 𝒦, H, hcm, hctrl⟩ := hP0 hU hh η hηc hηpos
@@ -99,44 +99,44 @@ theorem section34NormalFamily (hP0 : ControlStatement.{u})
     -, -, -, -, hsupT,
     -, -, hends, -, -⟩ := id hcut
   obtain ⟨hsup, -, -, -, -, -⟩ := id hctrl
-  obtain ⟨fbl₀, fblBd₀, hinv₀⟩ := exists_section34FaceBalls hU hh hcut hctrl hgraph
+  obtain ⟨fbl₀, fblBd₀, hinv₀⟩ := exists_faceBalls hU hh hcut hctrl hgraph
   obtain ⟨fbl, fblBd, hinv, hnc, hnb⟩ :=
-    exists_section34TerminalFaceBalls hinv₀
+    exists_terminalFaceBalls hinv₀
       (fun _ _ s hg hop => by
         obtain ⟨g', gBd', hinv', hoff, hc, hp⟩ :=
           exists_section34Compression hU hh hcut hctrl hgraph hg s hop
-        exact ⟨g', gBd', hinv', hoff, section34FaceBallRank_lt_of_compression hc hp⟩)
+        exact ⟨g', gBd', hinv', hoff, faceBallRank_lt_of_compression hc hp⟩)
       (fun _ _ s hg hop => by
         obtain ⟨g', gBd', hinv', hoff, hc, hp⟩ :=
-          exists_section34BigonSlide hU hh hcut hctrl hgraph hg s hop
-        exact ⟨g', gBd', hinv', hoff, section34FaceBallRank_lt_of_bigonSlide hc hp⟩)
+          exists_bigonSlide hU hh hcut hctrl hgraph hg s hop
+        exact ⟨g', gBd', hinv', hoff, faceBallRank_lt_of_bigonSlide hc hp⟩)
   obtain ⟨hfblcell, -, hfblV, hfblfbl, -, -, -, -, -, hext⟩ := id hinv
-  have htrace := section34Trace_of_noOperation hU hh hcut hgraph hinv hnc hnb
+  have htrace := trace_of_noOperation hU hh hcut hgraph hinv hnc hnb
   have hsubV : ∀ w : VertexIndex 𝒦 𝒦',
-      src (Label.vertexBall w) ⊆ section34CutNeighborhood src := by
+      src (Label.vertexBall w) ⊆ cutNeighborhood src := by
     intro w
-    simp only [section34CutNeighborhood]
+    simp only [cutNeighborhood]
     exact subset_iUnion
       (fun v : VertexIndex 𝒦 𝒦' => src (Label.vertexBall v)) w
   have hsubE : ∀ e : EdgeIndex 𝒦 𝒦',
-      src (Label.splitDisk e) ⊆ section34CutNeighborhood src := by
+      src (Label.splitDisk e) ⊆ cutNeighborhood src := by
     intro e
     obtain ⟨w, w', -, -, heq⟩ := hends e
     rw [heq]
     exact inter_subset_left.trans (hsubV w)
-  have hVcell : ∀ w, IsPLCellOn 3 (section34VertexBallImage src f₁ w)
-      (section34VertexBallImage srcBd f₁ w) := fun w =>
+  have hVcell : ∀ w, IsPLCellOn 3 (vertexBallImage src f₁ w)
+      (vertexBallImage srcBd f₁ w) := fun w =>
     (hcell (Label.vertexBall w)).image
       (hpl.mono_of_isPLCellOn (hcell (Label.vertexBall w)) (hsubV w))
-  have hEcell : ∀ e, IsPLCellOn 2 (section34SplitDiskImage src f₁ e)
-      (section34SplitDiskImage srcBd f₁ e) := fun e =>
+  have hEcell : ∀ e, IsPLCellOn 2 (splitDiskImage src f₁ e)
+      (splitDiskImage srcBd f₁ e) := fun e =>
     (hcell (Label.splitDisk e)).image
       (hpl.mono_of_isPLCellOn (hcell (Label.splitDisk e)) (hsubE e))
   have hEV : ∀ (e : EdgeIndex 𝒦 𝒦') (w : VertexIndex 𝒦 𝒦'),
       src (Label.splitDisk e) ⊆ src (Label.vertexBall w) →
-        section34SplitDiskImage src f₁ e ⊆ section34VertexBallImage srcBd f₁ w := by
+        splitDiskImage src f₁ e ⊆ vertexBallImage srcBd f₁ w := by
     intro e w hsube
-    simp only [section34SplitDiskImage, section34VertexBallImage]
+    simp only [splitDiskImage, vertexBallImage]
     refine image_mono ?_
     rw [hbd (Label.vertexBall w)]
     exact subset_biUnion_of_mem (u := src)
@@ -144,10 +144,10 @@ theorem section34NormalFamily (hP0 : ControlStatement.{u})
         section34Face src (Label.vertexBall w) \ {Label.vertexBall w} from
         ⟨hsube, by simp⟩)
   have hVV : ∀ w w' : VertexIndex 𝒦 𝒦', w ≠ w' →
-      section34VertexBallImage src f₁ w ∩ section34VertexBallImage src f₁ w' ⊆
-        ⋃ e, section34SplitDiskImage src f₁ e := by
+      vertexBallImage src f₁ w ∩ vertexBallImage src f₁ w' ⊆
+        ⋃ e, splitDiskImage src f₁ e := by
     intro w w' hww
-    simp only [section34VertexBallImage, section34SplitDiskImage]
+    simp only [vertexBallImage, splitDiskImage]
     rintro y ⟨⟨a, ha, rfl⟩, b, hb, hab⟩
     have hEq : b = a := hpl.injOn (hsubV w' hb) (hsubV w ha) hab
     have hb' : a ∈ src (Label.vertexBall w') := hEq ▸ hb
@@ -156,15 +156,15 @@ theorem section34NormalFamily (hP0 : ControlStatement.{u})
   have htetraH : ∀ t : SimplexIndex 𝒦 4,
       h '' src (Label.tetraBall t) ⊆ H t.1 := fun t =>
     (image_mono (hsupT t)).trans ((hsup t.1 t.2.1).trans interior_subset)
-  exact ⟨N, 𝒦, 𝒦', src, srcBd, H, cr, f₁, section34VertexBallImage src f₁,
-    section34VertexBallImage srcBd f₁, section34SplitDiskImage src f₁,
-    section34SplitDiskImage srcBd f₁, fbl, fblBd, hcut, hctrl, hgraph, hext, htrace,
+  exact ⟨N, 𝒦, 𝒦', src, srcBd, H, cr, f₁, vertexBallImage src f₁,
+    vertexBallImage srcBd f₁, splitDiskImage src f₁,
+    splitDiskImage srcBd f₁, fbl, fblBd, hcut, hctrl, hgraph, hext, htrace,
     fun _ => rfl, fun _ => rfl, hVcell, hEcell, hEV, hVV, htetraH, hfblcell, hfblV, hfblfbl,
     fun s w Dj Jd h1 h2 h3 h4 h5 h6 => hnc s ⟨w, Dj, Jd, h1, h2, h3, h4, h5, h6⟩,
     fun s w e B B' Bb Dj Jd h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 =>
       hnb s ⟨w, e, B, B', Bb, Dj, Jd, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩⟩
 
-theorem section34NormalFamilyStatement : NormalFamilyStatement.{u} :=
-  section34NormalFamily section34Control controlledGraphNeighborhoodStatement
+theorem normalFamilyStatement : NormalFamilyStatement.{u} :=
+  normalFamily control controlledGraphNeighborhoodStatement
 
 end DifferentialGeometry.Topology.PiecewiseLinear

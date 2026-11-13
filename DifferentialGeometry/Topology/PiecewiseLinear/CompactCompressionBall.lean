@@ -104,8 +104,8 @@ theorem frontier_iUnion_inter_eq_faceTorus_inter
     {O : Set E3} (hO : IsOpen O)
     (hOV : ∀ w : CompactVertexIndex K K', ¬ Incident w.1 s.1 →
       Disjoint O (tgtV w)) :
-    frontier (⋃ w, tgtV w) ∩ O = frontier (section34CompactFaceTorus tgtV s) ∩ O := by
-  have heq : (⋃ w, tgtV w) ∩ O = section34CompactFaceTorus tgtV s ∩ O := by
+    frontier (⋃ w, tgtV w) ∩ O = frontier (compactFaceTorus tgtV s) ∩ O := by
+  have heq : (⋃ w, tgtV w) ∩ O = compactFaceTorus tgtV s ∩ O := by
     apply Subset.antisymm
     · rintro x ⟨hx, hxO⟩
       obtain ⟨w, hxw⟩ := mem_iUnion.mp hx
@@ -136,14 +136,14 @@ variable {C : Set E3} {src srcBd : CompactLabelOf K K' → Set E3} {f₁ : E3 �
 
 theorem CompactCutFrame.interior_vertexBallImage_inter
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     {w w' : CompactVertexIndex K K'} (hww : w ≠ w') :
-    interior (section34CompactVertexBallImage src f₁ w) ∩
-      section34CompactVertexBallImage src f₁ w' = ∅ := by
+    interior (compactVertexBallImage src f₁ w) ∩
+      compactVertexBallImage src f₁ w' = ∅ := by
   obtain ⟨-, -, -, -, -, -, hcell, hbd, -⟩ := id hcut
   have hN : ∀ v : CompactVertexIndex K K',
-      src (.vertexBall v) ⊆ section34CompactCutNeighborhood src :=
+      src (.vertexBall v) ⊆ compactCutNeighborhood src :=
     fun v => subset_iUnion (fun v => src (.vertexBall v)) v
   have hG := isPLHomeomorphInto_of_isPLHomeomorphOn_of_subset hf₁
     (hcell (.vertexBall w)).isPolyhedron (hN w)
@@ -172,12 +172,12 @@ section Exterior
 variable {K K' : Geometry.SimplicialComplex ℝ E3} {h : E3 → E3}
 
 open Classical in
-theorem section34CompactTetraObstacle_update_subset
+theorem compactTetraObstacle_update_subset
     {tgtV : CompactVertexIndex K K' → Set E3}
     {fbl : CompactSimplexIndex K 3 → Set E3} {s : CompactSimplexIndex K 3}
     {F Z : Set E3} (hFZ : F ⊆ fbl s ∪ Z) (t : CompactSimplexIndex K 4) :
-    section34CompactTetraObstacle tgtV (Function.update fbl s F) t ⊆
-      section34CompactTetraObstacle tgtV fbl t ∪ Z := by
+    compactTetraObstacle tgtV (Function.update fbl s F) t ⊆
+      compactTetraObstacle tgtV fbl t ∪ Z := by
   rintro x (hx | hx)
   · exact Or.inl (Or.inl hx)
   · obtain ⟨s', hs', hx'⟩ := mem_iUnion₂.mp hx
@@ -190,13 +190,13 @@ theorem section34CompactTetraObstacle_update_subset
       exact Or.inl (Or.inr (mem_iUnion₂.mpr ⟨s', hs', hx'⟩))
 
 open Classical in
-theorem section34CompactTetraObstacle_update_of_not_incident
+theorem compactTetraObstacle_update_of_not_incident
     {tgtV : CompactVertexIndex K K' → Set E3}
     {fbl : CompactSimplexIndex K 3 → Set E3} {s : CompactSimplexIndex K 3}
     (F : Set E3) {t : CompactSimplexIndex K 4} (hst : ¬ Incident s.1 t.1) :
-    section34CompactTetraObstacle tgtV (Function.update fbl s F) t =
-      section34CompactTetraObstacle tgtV fbl t := by
-  simp only [section34CompactTetraObstacle]
+    compactTetraObstacle tgtV (Function.update fbl s F) t =
+      compactTetraObstacle tgtV fbl t := by
+  simp only [compactTetraObstacle]
   congr 1
   refine iUnion₂_congr fun s' hs' => ?_
   have hne : s' ≠ s := by
@@ -212,10 +212,10 @@ theorem CompactExterior.update_of_subset_union
     {F Z : Set E3} (hFZ : F ⊆ fbl s ∪ Z)
     (hr : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       ∃ (r : E3 → E3) (Y B : Set E3), IsCompact Y ∧ Bornology.IsBounded B ∧
-        frontier Y ⊆ section34CompactTetraObstacle tgtV fbl t ∧
-        ContinuousOn r ((section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y) ∧
-        MapsTo r ((section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y)
-          (section34CompactTetraObstacle tgtV fbl t ∪ Z)ᶜ ∧
+        frontier Y ⊆ compactTetraObstacle tgtV fbl t ∧
+        ContinuousOn r ((compactTetraObstacle tgtV fbl t)ᶜ \ Y) ∧
+        MapsTo r ((compactTetraObstacle tgtV fbl t)ᶜ \ Y)
+          (compactTetraObstacle tgtV fbl t ∪ Z)ᶜ ∧
         (∀ x ∉ B, r x = x) ∧
         ∀ w : CompactVertexIndex K K', ¬ Incident w.1 t.1 →
           ∀ y ∈ h '' (w.1 : Set E3), r y = y) :
@@ -224,30 +224,30 @@ theorem CompactExterior.update_of_subset_union
   have hunb := hext t w hw y hy
   by_cases hst : Incident s.1 t.1
   · obtain ⟨r, Y, B, hY, hB, hYfr, hrc, hrm, hrB, hrw⟩ := hr t hst
-    have hyO : y ∈ (section34CompactTetraObstacle tgtV fbl t)ᶜ := by
+    have hyO : y ∈ (compactTetraObstacle tgtV fbl t)ᶜ := by
       by_contra hyO
       rw [connectedComponentIn_eq_empty hyO] at hunb
       exact hunb Bornology.isBounded_empty
-    have hCO : connectedComponentIn (section34CompactTetraObstacle tgtV fbl t)ᶜ y ⊆
-        (section34CompactTetraObstacle tgtV fbl t)ᶜ := connectedComponentIn_subset _ _
+    have hCO : connectedComponentIn (compactTetraObstacle tgtV fbl t)ᶜ y ⊆
+        (compactTetraObstacle tgtV fbl t)ᶜ := connectedComponentIn_subset _ _
     have hCpc : IsPreconnected
-        (connectedComponentIn (section34CompactTetraObstacle tgtV fbl t)ᶜ y) :=
+        (connectedComponentIn (compactTetraObstacle tgtV fbl t)ᶜ y) :=
       isPreconnected_connectedComponentIn
-    have hCY : connectedComponentIn (section34CompactTetraObstacle tgtV fbl t)ᶜ y ⊆ Yᶜ := by
-      have hdis : Disjoint (connectedComponentIn (section34CompactTetraObstacle tgtV fbl t)ᶜ y)
+    have hCY : connectedComponentIn (compactTetraObstacle tgtV fbl t)ᶜ y ⊆ Yᶜ := by
+      have hdis : Disjoint (connectedComponentIn (compactTetraObstacle tgtV fbl t)ᶜ y)
           (frontier Y) := Set.disjoint_left.mpr fun x hx hxY => hCO hx (hYfr hxY)
       rcases subset_interior_or_subset_compl_of_disjoint_frontier hY.isClosed hCpc hdis with
         h1 | h1
       · exact absurd (hY.isBounded.subset (h1.trans interior_subset)) hunb
       · exact h1
-    have hCdom : connectedComponentIn (section34CompactTetraObstacle tgtV fbl t)ᶜ y ⊆
-        (section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y := fun x hx => ⟨hCO hx, hCY hx⟩
-    have hobs := section34CompactTetraObstacle_update_subset (tgtV := tgtV) hFZ t
-    have hsub : r '' connectedComponentIn (section34CompactTetraObstacle tgtV fbl t)ᶜ y ⊆
-        (section34CompactTetraObstacle tgtV (Function.update fbl s F) t)ᶜ := by
+    have hCdom : connectedComponentIn (compactTetraObstacle tgtV fbl t)ᶜ y ⊆
+        (compactTetraObstacle tgtV fbl t)ᶜ \ Y := fun x hx => ⟨hCO hx, hCY hx⟩
+    have hobs := compactTetraObstacle_update_subset (tgtV := tgtV) hFZ t
+    have hsub : r '' connectedComponentIn (compactTetraObstacle tgtV fbl t)ᶜ y ⊆
+        (compactTetraObstacle tgtV (Function.update fbl s F) t)ᶜ := by
       rintro _ ⟨x, hx, rfl⟩ hxo
       exact hrm (hCdom hx) (hobs hxo)
-    have hyimg : y ∈ r '' connectedComponentIn (section34CompactTetraObstacle tgtV fbl t)ᶜ y :=
+    have hyimg : y ∈ r '' connectedComponentIn (compactTetraObstacle tgtV fbl t)ᶜ y :=
       ⟨y, mem_connectedComponentIn hyO, hrw w hw y hy⟩
     have hsubC := (hCpc.image r (hrc.mono hCdom)).subset_connectedComponentIn hyimg hsub
     intro hbdd
@@ -257,8 +257,8 @@ theorem CompactExterior.update_of_subset_union
     · exact Or.inr hxB
     · exact Or.inl ⟨x, hx, hrB x hxB⟩
   · change ¬ Bornology.IsBounded (connectedComponentIn
-      (section34CompactTetraObstacle tgtV (Function.update fbl s F) t)ᶜ y)
-    rw [section34CompactTetraObstacle_update_of_not_incident F hst]
+      (compactTetraObstacle tgtV (Function.update fbl s F) t)ᶜ y)
+    rw [compactTetraObstacle_update_of_not_incident F hst]
     exact hunb
 
 end Exterior
@@ -268,13 +268,13 @@ section Invariants
 variable {K K' : Geometry.SimplicialComplex ℝ E3} {h : E3 → E3} {H : Finset E3 → Set E3}
 
 open Classical in
-theorem section34CompactFaceBallInvariants_update_of_overlap
+theorem compactFaceBallInvariants_update_of_overlap
     {tgtV : CompactVertexIndex K K' → Set E3}
     {tgtEBd : CompactEdgeIndex K K' → Set E3}
     {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
     (hinv : CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
     {s : CompactSimplexIndex K 3} {F Fb Z : Set E3} (hF : IsPLCellOn 3 F Fb)
-    (hrim : h '' section34CompactSimplexRim s.1 ⊆ interior F) (hFZ : F ⊆ fbl s ∪ Z)
+    (hrim : h '' compactSimplexRim s.1 ⊆ interior F) (hFZ : F ⊆ fbl s ∪ Z)
     (hZV : ∀ w : CompactVertexIndex K K', ¬ Incident w.1 s.1 →
       Disjoint Z (tgtV w))
     (hZs : ∀ s', s' ≠ s → Z ∩ fbl s' ⊆ interior (⋃ w, tgtV w))
@@ -282,10 +282,10 @@ theorem section34CompactFaceBallInvariants_update_of_overlap
       Z ⊆ interior (H t.1))
     (hr : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       ∃ (r : E3 → E3) (Y B : Set E3), IsCompact Y ∧ Bornology.IsBounded B ∧
-        frontier Y ⊆ section34CompactTetraObstacle tgtV fbl t ∧
-        ContinuousOn r ((section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y) ∧
-        MapsTo r ((section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y)
-          (section34CompactTetraObstacle tgtV fbl t ∪ Z)ᶜ ∧
+        frontier Y ⊆ compactTetraObstacle tgtV fbl t ∧
+        ContinuousOn r ((compactTetraObstacle tgtV fbl t)ᶜ \ Y) ∧
+        MapsTo r ((compactTetraObstacle tgtV fbl t)ᶜ \ Y)
+          (compactTetraObstacle tgtV fbl t ∪ Z)ᶜ ∧
         (∀ x ∉ B, r x = x) ∧
         ∀ w : CompactVertexIndex K K', ¬ Incident w.1 t.1 →
           ∀ y ∈ h '' (w.1 : Set E3), r y = y)
@@ -293,8 +293,8 @@ theorem section34CompactFaceBallInvariants_update_of_overlap
     (h6 : ∀ (e : CompactEdgeIndex K K'), ∀ y ∈ Fb ∩ tgtEBd e,
       HasPLSurfaceCurveCrossingAt (frontier (⋃ w, tgtV w)) (Fb ∩ frontier (⋃ w, tgtV w))
         (tgtEBd e) y)
-    (h7 : CarriesIntegralFirstHomologyOnto (Fb ∩ frontier (section34CompactFaceTorus tgtV s))
-      (section34CompactFaceTorus tgtV s))
+    (h7 : CarriesIntegralFirstHomologyOnto (Fb ∩ frontier (compactFaceTorus tgtV s))
+      (compactFaceTorus tgtV s))
     (h8 : (Fb ∩ ⋃ e : CompactEdgeIndex K K', tgtEBd e).Finite)
     (h9 : ((fun y => connectedComponentIn (Fb ∩ frontier (⋃ w, tgtV w)) y) ''
       (Fb ∩ frontier (⋃ w, tgtV w))).Finite) :
@@ -348,8 +348,8 @@ theorem section34CompactFaceBallInvariants_update_of_overlap
     · simpa only [Function.update_self] using h8
     · simpa only [Function.update_of_ne hs] using hc8 s'
   · rcases eq_or_ne s' s with rfl | hs
-    · simpa only [section34CompactTraceComponents, Function.update_self] using h9
-    · simpa only [section34CompactTraceComponents, Function.update_of_ne hs] using hc9 s'
+    · simpa only [compactTraceComponents, Function.update_self] using h9
+    · simpa only [compactTraceComponents, Function.update_of_ne hs] using hc9 s'
   · rcases eq_or_ne s' s with rfl | hs
     · rw [Function.update_self]
       intro x hx
@@ -359,7 +359,7 @@ theorem section34CompactFaceBallInvariants_update_of_overlap
     · rw [Function.update_of_ne hs]
       exact hc10 s' t hst
 
-theorem section34CompactFaceBall_fields_of_inter_eq
+theorem compactFaceBall_fields_of_inter_eq
     {tgtV : CompactVertexIndex K K' → Set E3}
     {tgtEBd : CompactEdgeIndex K K' → Set E3}
     {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
@@ -434,9 +434,9 @@ theorem exists_compactCompression_of_ball
     {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
     (hinv : CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd)
     (s : CompactSimplexIndex K 3) {O₀ : Set E3} (hfO₀ : fbl s ⊆ O₀)
-    (hSgO₀ : frontier (⋃ w, tgtV w) ∩ O₀ = frontier (section34CompactFaceTorus tgtV s) ∩ O₀)
+    (hSgO₀ : frontier (⋃ w, tgtV w) ∩ O₀ = frontier (compactFaceTorus tgtV s) ∩ O₀)
     {G Z Oc Sel : Set E3} (hG : IsPLBall 3 G) (hGO₀ : G ⊆ O₀)
-    (hrim : h '' section34CompactSimplexRim s.1 ⊆ interior G) (hGZ : G ⊆ fbl s ∪ Z)
+    (hrim : h '' compactSimplexRim s.1 ⊆ interior G) (hGZ : G ⊆ fbl s ∪ Z)
     (hZV : ∀ w : CompactVertexIndex K K', ¬ Incident w.1 s.1 →
       Disjoint Z (tgtV w))
     (hZs : ∀ s', s' ≠ s → Z ∩ fbl s' ⊆ interior (⋃ w, tgtV w))
@@ -444,36 +444,36 @@ theorem exists_compactCompression_of_ball
       Z ⊆ interior (H t.1))
     (hr : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       ∃ (r : E3 → E3) (Y B : Set E3), IsCompact Y ∧ Bornology.IsBounded B ∧
-        frontier Y ⊆ section34CompactTetraObstacle tgtV fbl t ∧
-        ContinuousOn r ((section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y) ∧
-        MapsTo r ((section34CompactTetraObstacle tgtV fbl t)ᶜ \ Y)
-          (section34CompactTetraObstacle tgtV fbl t ∪ Z)ᶜ ∧
+        frontier Y ⊆ compactTetraObstacle tgtV fbl t ∧
+        ContinuousOn r ((compactTetraObstacle tgtV fbl t)ᶜ \ Y) ∧
+        MapsTo r ((compactTetraObstacle tgtV fbl t)ᶜ \ Y)
+          (compactTetraObstacle tgtV fbl t ∪ Z)ᶜ ∧
         (∀ x ∉ B, r x = x) ∧
         ∀ w : CompactVertexIndex K K', ¬ Incident w.1 t.1 →
           ∀ y ∈ h '' (w.1 : Set E3), r y = y)
     (hOc : IsOpen Oc) (hfrO : frontier G ∩ Oc = fblBd s ∩ Oc)
-    (hk2 : frontier G ∩ frontier (section34CompactFaceTorus tgtV s) ⊆ Oc)
+    (hk2 : frontier G ∩ frontier (compactFaceTorus tgtV s) ⊆ Oc)
     (hk4 : ∀ e : CompactEdgeIndex K K', frontier G ∩ tgtEBd e ⊆ Oc)
-    (hk3 : frontier G ∩ frontier (section34CompactFaceTorus tgtV s) =
-      fblBd s ∩ frontier (section34CompactFaceTorus tgtV s) ∩ Sel)
+    (hk3 : frontier G ∩ frontier (compactFaceTorus tgtV s) =
+      fblBd s ∩ frontier (compactFaceTorus tgtV s) ∩ Sel)
     (hSel : IsClosed Sel) {y₀ : E3} (hy₀ : y₀ ∈ fblBd s ∩ frontier (⋃ w, tgtV w))
     (hy₀S : y₀ ∉ Sel)
     (h7 : CarriesIntegralFirstHomologyOnto
-      (frontier G ∩ frontier (section34CompactFaceTorus tgtV s))
-      (section34CompactFaceTorus tgtV s)) :
+      (frontier G ∩ frontier (compactFaceTorus tgtV s))
+      (compactFaceTorus tgtV s)) :
     ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set E3,
       CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
-      section34CompactTraceCount tgtV fblBd' s + 1 ≤ section34CompactTraceCount tgtV fblBd s ∧
-      section34CompactCrossingCount tgtEBd fblBd' s ≤
-        section34CompactCrossingCount tgtEBd fblBd s := by
+      compactTraceCount tgtV fblBd' s + 1 ≤ compactTraceCount tgtV fblBd s ∧
+      compactCrossingCount tgtEBd fblBd' s ≤
+        compactCrossingCount tgtEBd fblBd s := by
   classical
   obtain ⟨hfcell, -⟩ := id hinv
   have hfbs : fblBd s ⊆ fbl s := (hfcell s).boundary_subset
   have hGc : IsClosed G := hG.isPolyhedron.isClosed
   have hfrGG : frontier G ⊆ G := hGc.frontier_subset
   have hSgT : ∀ y ∈ O₀, (y ∈ frontier (⋃ w, tgtV w) ↔
-      y ∈ frontier (section34CompactFaceTorus tgtV s)) := by
+      y ∈ frontier (compactFaceTorus tgtV s)) := by
     intro y hy
     constructor
     · intro h1
@@ -481,7 +481,7 @@ theorem exists_compactCompression_of_ball
       rw [hSgO₀] at h2
       exact h2.1
     · intro h1
-      have h2 : y ∈ frontier (section34CompactFaceTorus tgtV s) ∩ O₀ := ⟨h1, hy⟩
+      have h2 : y ∈ frontier (compactFaceTorus tgtV s) ∩ O₀ := ⟨h1, hy⟩
       rw [← hSgO₀] at h2
       exact h2.1
   have hZO : frontier G ∩ frontier (⋃ w, tgtV w) ⊆ Oc := fun y hy =>
@@ -491,24 +491,24 @@ theorem exists_compactCompression_of_ball
     ext y
     constructor
     · rintro ⟨hy, hySg⟩
-      have hx : y ∈ frontier G ∩ frontier (section34CompactFaceTorus tgtV s) :=
+      have hx : y ∈ frontier G ∩ frontier (compactFaceTorus tgtV s) :=
         ⟨hy, (hSgT y (hGO₀ (hfrGG hy))).mp hySg⟩
       rw [hk3] at hx
       exact ⟨⟨hx.1.1, hySg⟩, hx.2⟩
     · rintro ⟨⟨hy, hySg⟩, hyS⟩
-      have hx : y ∈ fblBd s ∩ frontier (section34CompactFaceTorus tgtV s) ∩ Sel :=
+      have hx : y ∈ fblBd s ∩ frontier (compactFaceTorus tgtV s) ∩ Sel :=
         ⟨⟨hy, (hSgT y (hfO₀ (hfbs hy))).mp hySg⟩, hyS⟩
       rw [← hk3] at hx
       exact ⟨hx.1, hySg⟩
-  obtain ⟨h5, h6, h8, h9, hcount, hpcount⟩ := section34CompactFaceBall_fields_of_inter_eq hinv hOc
+  obtain ⟨h5, h6, h8, h9, hcount, hpcount⟩ := compactFaceBall_fields_of_inter_eq hinv hOc
     hSel hfrO hZO hk4 hZF hy₀ hy₀S
   refine ⟨Function.update fbl s G, Function.update fblBd s (frontier G),
-    section34CompactFaceBallInvariants_update_of_overlap hinv hG.isPLCellOn_frontier hrim hGZ
+    compactFaceBallInvariants_update_of_overlap hinv hG.isPLCellOn_frontier hrim hGZ
       hZV hZs hZH hr h5 h6 h7 h8 h9,
     fun s' hs' => ⟨Function.update_of_ne hs' _ _, Function.update_of_ne hs' _ _⟩, ?_, ?_⟩
-  · simp only [section34CompactTraceCount, section34CompactTraceComponents, Function.update_self]
+  · simp only [compactTraceCount, compactTraceComponents, Function.update_self]
     exact hcount
-  · simp only [section34CompactCrossingCount, Function.update_self]
+  · simp only [compactCrossingCount, Function.update_self]
     exact hpcount
 
 end Invariants

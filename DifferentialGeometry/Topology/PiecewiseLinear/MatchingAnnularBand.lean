@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_first_annular_band_of_essential_second_pair
+theorem exists_first_annular_band_of_essential_second_pair
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -49,9 +49,9 @@ theorem exists_section34_first_annular_band_of_essential_second_pair
         Disjoint C (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)) →
           G (ends e).1 '' CpBd (ends e).1 ∩ C =
             (u ∘ φ) '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) := by
-  have hiA := (section34_piercing_generators_of_essential_second hprep hpack e hi hiess).2.2
-  have hjA := (section34_piercing_generators_of_essential_second hprep hpack e hj hjess).2.2
-  have hann := (section34_piercing_annuli hprep hpack e).1
+  have hiA := (piercing_generators_of_essential_second hprep hpack e hi hiess).2.2
+  have hjA := (piercing_generators_of_essential_second hprep hpack e hj hjess).2.2
+  have hann := (piercing_annuli hprep hpack e).1
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAa, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGcp, -, -, -, -, -, -, hPg, hdisj, -⟩ := hpack
   have hAB : Aa e ⊆ CpBd (ends e).1 := (hAa e).1 ▸ inter_subset_left
@@ -74,7 +74,7 @@ theorem exists_section34_first_annular_band_of_essential_second_pair
     hann (image_mono hAB) (hPg e i hi).1 (hPg e j hj).1 (hsub i hi) (hsub j hj)
     (hdisj e i hi j hj hij) (hends i hi) (hends j hj) hiA hjA
 
-theorem exists_section34_matching_annular_band
+theorem exists_matching_annular_band
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -102,7 +102,7 @@ theorem exists_section34_matching_annular_band
           G (ends e).1 '' CpBd (ends e).1 ∩ C =
             (u ∘ φ) '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) := by
   obtain ⟨P, u, φ, hP, hu, hφ, hφP, hband, hzero, hone, hcert⟩ :=
-    exists_section34_first_annular_band_of_essential_second_pair hprep hpack e
+    exists_first_annular_band_of_essential_second_pair hprep hpack e
       hi hj hij hiess hjess
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hAa, -⟩ := hprep
   obtain ⟨-, -, -, htube, -⟩ := hpack

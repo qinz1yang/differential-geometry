@@ -24,7 +24,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 private theorem eq_of_source_subset_of_dim_le
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) {m l : CutLabelOf 𝒦 𝒦'}
-    (hml : src m ⊆ src l) (hd : section34Dim l ≤ section34Dim m) : m = l := by
+    (hml : src m ⊆ src l) (hd : dim l ≤ dim m) : m = l := by
   obtain ⟨-, -, -, -, -, -, hdim, -⟩ := hcut
   rcases hdim l m hml with heq | hlt
   · exact heq
@@ -191,7 +191,7 @@ private theorem not_faceDisk_subset_vertexBall
   have hsa : src (.faceDisk s) ⊆ src (.faceArc a) := by
     rw [harc a]
     exact fun y hy => ⟨hsub hy, hy⟩
-  have heq := eq_of_source_subset_of_dim_le hcut hsa (by simp [section34Dim])
+  have heq := eq_of_source_subset_of_dim_le hcut hsa (by simp [dim])
   cases heq
 
 private theorem not_splitDisk_subset_tetraBall
@@ -209,7 +209,7 @@ private theorem not_splitDisk_subset_tetraBall
   have hei : src (.splitDisk e) ⊆ src (.edgeArc i) := by
     rw [hedge i]
     exact fun y hy => ⟨hsub hy, hy⟩
-  have heq := eq_of_source_subset_of_dim_le hcut hei (by simp [section34Dim])
+  have heq := eq_of_source_subset_of_dim_le hcut hei (by simp [dim])
   cases heq
 
 private theorem not_faceArc_subset_splitDisk
@@ -230,7 +230,7 @@ private theorem not_faceArc_subset_splitDisk
   have hap : src (.faceArc a) ⊆ src (.markedPoint p) := by
     rw [hmark p]
     exact fun y hy => ⟨hsub hy, hsf hy⟩
-  have heq := eq_of_source_subset_of_dim_le hcut hap (by simp [section34Dim])
+  have heq := eq_of_source_subset_of_dim_le hcut hap (by simp [dim])
   cases heq
 
 private theorem not_edgeArc_subset_faceDisk
@@ -251,7 +251,7 @@ private theorem not_edgeArc_subset_faceDisk
   have hip : src (.edgeArc i) ⊆ src (.markedPoint p) := by
     rw [hmark p]
     exact fun y hy => ⟨hse hy, hsub hy⟩
-  have heq := eq_of_source_subset_of_dim_le hcut hip (by simp [section34Dim])
+  have heq := eq_of_source_subset_of_dim_le hcut hip (by simp [dim])
   cases heq
 
 variable [FiniteDimensional ℝ Ea]
@@ -262,7 +262,7 @@ private theorem faceArc_tetra_incident
     Incident a.1.1.1 t.1 := by
   obtain ⟨-, hdiv, hmap, -⟩ := id hcut
   obtain ⟨e, -, -, hes, -, hwe, -, -⟩ :=
-    exists_section34EdgeIndex_pair_of_incident hdiv hmap a.1.1 a.1.2 a.2
+    exists_edgeIndex_pair_of_incident hdiv hmap a.1.1 a.1.2 a.2
   let p : MarkIndex 𝒦 𝒦' := ⟨(a.1.1, e), hes⟩
   have hpa : CutStep (.markedPoint p) (.faceArc a) := ⟨rfl, hwe⟩
   exact markedPoint_tetra_incident hcut p t ((hcut.src_subset_of_cutStep hpa).trans hsub)
@@ -283,7 +283,7 @@ private theorem exists_markedPoint_of_face
       exact mem_iUnion₂.mpr ⟨{v}, ⟨hvK, by simp⟩, x, hx, rfl⟩⟩
   have hws : Incident w.1 s.1 :=
     (Finset.coe_subset.mpr (Finset.singleton_subset_iff.mpr hv)).trans (subset_convexHull ℝ _)
-  obtain ⟨e, -, -, hes, -⟩ := exists_section34EdgeIndex_pair_of_incident hdiv hmap s w hws
+  obtain ⟨e, -, -, hes, -⟩ := exists_edgeIndex_pair_of_incident hdiv hmap s w hws
   exact ⟨⟨(s, e), hes⟩, rfl⟩
 
 private theorem faceDisk_tetra_incident
@@ -300,12 +300,12 @@ private theorem faceDisk_tetra_incident
 
 theorem CutFrame.cutStep_iff_codimension_one_source_subset
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) {m l : CutLabelOf 𝒦 𝒦'}
-    (hd : section34Dim l = section34Dim m + 1) : CutStep m l ↔ src m ⊆ src l := by
+    (hd : dim l = dim m + 1) : CutStep m l ↔ src m ⊆ src l := by
   refine ⟨hcut.src_subset_of_cutStep, ?_⟩
   intro hsub
   obtain ⟨-, -, -, hcell, -, -, -, -, -, harc, hmark, hpatch, hedge, -, -, -, -, -, -, -, -,
     hvertexEdge, -⟩ := id hcut
-  cases m <;> cases l <;> simp [section34Dim] at hd
+  cases m <;> cases l <;> simp [dim] at hd
   · rename_i e w
     obtain ⟨x, hx⟩ := (hcell (.splitDisk e)).nonempty
     exact hvertexEdge w e ⟨x, hsub hx, hx⟩
@@ -339,7 +339,7 @@ theorem CutFrame.cutStep_iff_codimension_one_source_subset
     have hxe : x ∈ src (.splitDisk i.1.2) := by
       rw [hedge i] at hx
       exact hx.2
-    exact disjoint_left.mp (section34_splitDisks_disjoint hcut hne) hxe (hsub hx)
+    exact disjoint_left.mp (splitDisks_disjoint hcut hne) hxe (hsub hx)
   · rename_i i s
     exact (not_edgeArc_subset_faceDisk hcut i s hsub).elim
   · rename_i i p

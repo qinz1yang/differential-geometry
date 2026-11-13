@@ -22,15 +22,15 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
 open Classical in
-theorem isPLBall_section34SourceTetra_union_faceTorus_model
+theorem isPLBall_sourceTetra_union_faceTorus_model
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (s : SimplexIndex 𝒦 3) (t : SimplexIndex 𝒦 4)
     (hst : Incident s.1 t.1) :
     IsPLBall 3 (𝒦.complex.space ∩ 𝒦.map ⁻¹'
-      (src (.tetraBall t) ∪ section34FaceTorus (fun w => src (.vertexBall w)) s)) := by
+      (src (.tetraBall t) ∪ faceTorus (fun w => src (.vertexBall w)) s)) := by
   classical
   obtain ⟨n, v, hv, hvinc, hC, hnext, hdis, htriple, hcover⟩ :=
-    exists_section34SourceFaceTorus_cycle hcut s
+    exists_sourceFaceTorus_cycle hcut s
   obtain ⟨-, -, -, hcell, -, -, -, -, hcoverU, -, -, hpatch, hedge, -, -, -, -, -, -, -, -,
     -, hends, -, -⟩ := id hcut
   choose a b hab he hsplit using hends
@@ -65,7 +65,7 @@ theorem isPLBall_section34SourceTetra_union_faceTorus_model
   have hCRC (i j : Fin (n + 3)) (hne : i ≠ j) (hmeet : (C i ∩ C j).Nonempty) :
       IsPLBall 1 ((C i ∩ R) ∩ C j) := by
     obtain ⟨x, hxi, hxj⟩ := hmeet
-    obtain ⟨e, heij, hend⟩ := exists_section34Edge_of_vertex_inter_nonempty hcut ends hends'
+    obtain ⟨e, heij, hend⟩ := exists_edge_of_vertex_inter_nonempty hcut ends hends'
       (fun heq => hne (hv heq)) ⟨𝒦.map x, hxi.2, hxj.2⟩
     have het : Incident e.1 t.1 := by
       change (e.1 : Set Ea) ⊆ convexHull ℝ (t.1 : Set Ea)
@@ -91,7 +91,7 @@ theorem isPLBall_section34SourceTetra_union_faceTorus_model
     (fun i _ j _ k _ hij hik hjk => htriple i j k hij hik hjk)
   have hset : R ∪ ⋃ i ∈ (Finset.univ : Finset (Fin (n + 3))), C i =
       𝒦.complex.space ∩ 𝒦.map ⁻¹'
-        (src (.tetraBall t) ∪ section34FaceTorus (fun w => src (.vertexBall w)) s) := by
+        (src (.tetraBall t) ∪ faceTorus (fun w => src (.vertexBall w)) s) := by
     simp only [Finset.mem_univ, iUnion_true]
     rw [hcover]
     ext x

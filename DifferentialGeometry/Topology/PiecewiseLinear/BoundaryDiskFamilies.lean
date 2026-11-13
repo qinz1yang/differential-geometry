@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {ends : EdgeIndex 𝒦 𝒦' →
     VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
 
-theorem section34_splitDisk_subset_vertex_boundary
+theorem splitDisk_subset_vertex_boundary
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hends : ∀ e, src (.splitDisk e) =
       src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
@@ -43,7 +43,7 @@ theorem section34_splitDisk_subset_vertex_boundary
   rw [hframe.2.2.2.2.1 (.vertexBall w)]
   exact subset_iUnion₂_of_subset (.splitDisk e) ⟨hsub, by simp⟩ Subset.rfl
 
-theorem section34_source_vertex_boundary_disks
+theorem source_vertex_boundary_disks
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hends : ∀ e, src (.splitDisk e) =
       src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
@@ -58,13 +58,13 @@ theorem section34_source_vertex_boundary_disks
         w = (ends e).1 ∨ w = (ends e).2} =>
       Disjoint (src (.splitDisk i.1)) (src (.splitDisk j.1))) := by
   refine ⟨fun i => hframe.2.2.2.1 (.splitDisk i.1),
-    fun i => section34_splitDisk_subset_vertex_boundary hframe hends w i.1 i.2, ?_⟩
+    fun i => splitDisk_subset_vertex_boundary hframe hends w i.1 i.2, ?_⟩
   intro i j hij
-  apply section34_splitDisks_disjoint hframe
+  apply splitDisks_disjoint hframe
   intro h
   exact hij (Subtype.ext h)
 
-theorem section34_target_vertex_boundary_disks
+theorem target_vertex_boundary_disks
     {DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
     {Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     (hDd : ∀ e, IsPLCellOn 2 (Dd e) (DdBd e))

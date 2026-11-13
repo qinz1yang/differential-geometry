@@ -23,20 +23,20 @@ variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
   {tgtP : CompactMarkIndex K K' → Set E3}
 
 theorem CompactFaceDiskFamily.exists_arcs_of_holes
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {B₁ B₂ : Set E3} (hB₁ : IsClosed B₁) (hB₂ : IsClosed B₂)
-    (hsub : B₁ ∪ B₂ ⊆ ⋃ w, section34CompactVertexBallImage src f₁ w) {H : Fin 4 → Set E3}
-    (hHE : ∀ k, ∃ e : CompactEdgeIndex K K', H k = section34CompactSplitDiskImage src f₁ e)
+    (hsub : B₁ ∪ B₂ ⊆ ⋃ w, compactVertexBallImage src f₁ w) {H : Fin 4 → Set E3}
+    (hHE : ∀ k, ∃ e : CompactEdgeIndex K K', H k = compactSplitDiskImage src f₁ e)
     (h12 : B₁ ∩ B₂ = ⋃ k, H k) (s : CompactSimplexIndex K 3)
     (hcov : ∀ w : CompactVertexIndex K K', Incident w.1 s.1 →
-      section34CompactVertexBallImage src f₁ w ⊆ B₁ ∪ B₂)
+      compactVertexBallImage src f₁ w ⊆ B₁ ∪ B₂)
     {i j : Fin 4} {p q : E3} (hHi : tgtD s ∩ H i = {p}) (hHj : tgtD s ∩ H j = {q})
     (hHij : Disjoint (H i) (H j)) (hHo : ∀ k, k ≠ i → k ≠ j → tgtD s ∩ H k = ∅)
     {w₁ w₂ : CompactVertexIndex K K'} (hw₁ : Incident w₁.1 s.1)
-    (hw₂ : Incident w₂.1 s.1) (hV₁ : section34CompactVertexBallImage src f₁ w₁ ⊆ B₁)
-    (hV₂ : section34CompactVertexBallImage src f₁ w₂ ⊆ B₂) :
+    (hw₂ : Incident w₂.1 s.1) (hV₁ : compactVertexBallImage src f₁ w₁ ⊆ B₁)
+    (hV₂ : compactVertexBallImage src f₁ w₂ ⊆ B₂) :
     p ≠ q ∧ tgtDBd s = tgtD s ∩ B₁ ∪ tgtD s ∩ B₂ ∧ tgtD s ∩ B₁ ∩ (tgtD s ∩ B₂) = {p, q} ∧
       (∃ γ₁ : ℝ → E3, IsPLHomeomorphOn γ₁ (Icc 0 1) (tgtD s ∩ B₁) ∧ γ₁ 0 = p ∧ γ₁ 1 = q) ∧
       ∃ γ₂ : ℝ → E3, IsPLHomeomorphOn γ₂ (Icc 0 1) (tgtD s ∩ B₂) ∧ γ₂ 0 = p ∧ γ₂ 1 = q := by
@@ -73,11 +73,11 @@ theorem CompactFaceDiskFamily.exists_arcs_of_holes
     obtain ⟨w, hzw⟩ := mem_iUnion.mp hz.2
     refine hcov w ?_ hzw
     by_contra hns
-    have h0 : z ∈ tgtD s ∩ section34CompactVertexBallImage src f₁ w := ⟨hz.1, hzw⟩
+    have h0 : z ∈ tgtD s ∩ compactVertexBallImage src f₁ w := ⟨hz.1, hzw⟩
     rw [hD8 s w hns] at h0
     exact h0
   have hne : ∀ {B : Set E3} {w : CompactVertexIndex K K'},
-      Incident w.1 s.1 → section34CompactVertexBallImage src f₁ w ⊆ B →
+      Incident w.1 s.1 → compactVertexBallImage src f₁ w ⊆ B →
       ((tgtD s ∩ B) \ {p, q}).Nonempty := by
     intro B w hw hVB
     obtain ⟨z, hzA, hzE⟩ := hdisk.exists_mem_faceArc_notMem_splitDiskImage ⟨(s, w), hw⟩

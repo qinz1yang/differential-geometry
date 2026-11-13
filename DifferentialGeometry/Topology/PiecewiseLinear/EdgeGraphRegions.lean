@@ -40,7 +40,7 @@ theorem isCompact_inter_graphSkeletonSpace {C : Set M} (hC : IsCompact C) (hCU :
       rwa [hzx]
   exact heq ▸ hpre.image 𝒦.isEmbedding.continuous
 
-theorem exists_section34_splitDisk_vertex_neighborhood [T2Space M]
+theorem exists_splitDisk_vertex_neighborhood [T2Space M]
     (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (ends : EdgeIndex 𝒦 𝒦' →
       VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
@@ -72,7 +72,7 @@ theorem exists_section34_splitDisk_vertex_neighborhood [T2Space M]
     intro hxB
     obtain ⟨w, hxw⟩ := mem_iUnion.mp hxB
     have hwe := hinc w.1 e ⟨x, hxw, hx⟩
-    exact (eq_or_eq_of_section34VertexIndex_subset e (hends e) hwe).elim w.2.1 w.2.2
+    exact (eq_or_eq_of_vertexIndex_subset e (hends e) hwe).elim w.2.1 w.2.2
   · rintro x ⟨⟨y, -, rfl⟩, hxO⟩
     exact ⟨hxO, y.2⟩
   · intro w hw₀ hw₁
@@ -80,10 +80,10 @@ theorem exists_section34_splitDisk_vertex_neighborhood [T2Space M]
     rintro x ⟨⟨y, hy, rfl⟩, -⟩ hx
     exact hy (mem_iUnion.mpr ⟨⟨w, hw₀, hw₁⟩, hx⟩)
 
-theorem exists_section34_compact_edge_graph_region [T2Space M]
+theorem exists_compact_edge_graph_region [T2Space M]
     (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
-      (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
+      (cutNeighborhood src) (graphSkeletonSpace 𝒦) U)
     (ends : EdgeIndex 𝒦 𝒦' →
       VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
@@ -96,11 +96,11 @@ theorem exists_section34_compact_edge_graph_region [T2Space M]
       ∀ w, w ≠ (ends e).1 → w ≠ (ends e).2 → Disjoint V (src (.vertexBall w)) := by
   let : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 3)) M
   obtain ⟨W, hW, hDW, hWO, hforeign⟩ :=
-    exists_section34_splitDisk_vertex_neighborhood hU hframe ends hends e hO hDO
+    exists_splitDisk_vertex_neighborhood hU hframe ends hends e hO hDO
   have hD : IsCompact (src (.splitDisk e)) := (hframe.2.2.2.1 (.splitDisk e)).isCompact
   obtain ⟨L, hL, hDL, hLW⟩ := exists_compact_between hD hW hDW
   have hLU : L ⊆ U := hLW.trans (hWO.trans inter_subset_right)
-  have hpair : W ∩ interior (section34CutNeighborhood src) ⊆
+  have hpair : W ∩ interior (cutNeighborhood src) ⊆
       src (.vertexBall (ends e).1) ∪ src (.vertexBall (ends e).2) := by
     intro x hx
     obtain ⟨w, hxw⟩ := mem_iUnion.mp (interior_subset hx.2)
@@ -110,7 +110,7 @@ theorem exists_section34_compact_edge_graph_region [T2Space M]
       · exact Or.inr (hw₁ ▸ hxw)
       · exact (Set.disjoint_left.mp (hforeign w hw₀ hw₁) hx.1 hxw).elim
   have hpairI := interior_maximal hpair (hW.inter isOpen_interior)
-  have hgraphI : graphSkeletonSpace 𝒦 ⊆ interior (section34CutNeighborhood src) :=
+  have hgraphI : graphSkeletonSpace 𝒦 ⊆ interior (cutNeighborhood src) :=
     subset_interior_iff_mem_nhdsSet.mpr hN.mem_nhdsSet
   refine ⟨interior L, L ∩ graphSkeletonSpace 𝒦, isOpen_interior, hDL,
     interior_subset.trans (hLW.trans hWO), isCompact_inter_graphSkeletonSpace hL hLU,

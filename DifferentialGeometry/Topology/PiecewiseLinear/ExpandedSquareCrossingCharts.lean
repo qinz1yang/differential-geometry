@@ -19,8 +19,8 @@ theorem exists_axis_charts_of_expanded_square_paths
     (hB : B ⊆ frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1))
     (hAB : A ∩ B = {γ 0 0, γ 1 0})
     (hpos : ∀ k, γ k '' Icc 0 d ⊆ A) (hneg : ∀ k, γ k '' Icc (-d) 0 ⊆ B) :
-    let ηX := fun (k : Fin 2) (r : ℝ) => section34SquareShellFlatten c (γ k (-r / 2), r)
-    let ηY := fun (k : Fin 2) (r : ℝ) => section34SquareShellFlatten c (γ k (r / 2), r)
+    let ηX := fun (k : Fin 2) (r : ℝ) => squareShellFlatten c (γ k (-r / 2), r)
+    let ηY := fun (k : Fin 2) (r : ℝ) => squareShellFlatten c (γ k (r / 2), r)
     let X := A ∪ (ηX 0 '' Icc 0 c ∪ ηX 1 '' Icc 0 c)
     let Y := B ∪ (ηY 0 '' Icc 0 c ∪ ηY 1 '' Icc 0 c)
     ∀ k, ∃ (e : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ)) (ε : ℝ),
@@ -29,27 +29,27 @@ theorem exists_axis_charts_of_expanded_square_paths
       (∀ p ∈ Ioo (-ε) ε ×ˢ Ioo (-ε) ε, e p ∈ Y ↔ p.2 = 0) ∧
       ∀ s ∈ Ioo (-ε) ε, e (0, s) ∈ X := by
   let P := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1
-  let ρ := section34SquareShellFlatten c
+  let ρ := squareShellFlatten c
   let W := ρ '' (frontier P ×ˢ Icc 0 c)
   have hP : IsPLBall 2 P := isPLBall_unit_square
   obtain ⟨q, hq⟩ := hP
   have hfront : q '' stdSimplexBoundary 2 = frontier P :=
     hq.image_stdSimplexBoundary_eq_frontier_real_prod
   have hBD : frontier P ⊆ P := (isClosed_Icc.prod isClosed_Icc).frontier_subset
-  have hf := isPLHomeomorphOn_section34SquareShellFlatten hc
+  have hf := isPLHomeomorphOn_squareShellFlatten hc
   have hBDpoly : IsPolyhedron (frontier P) := by
     rw [← hfront]
     exact hq.isPLSphere_image_stdSimplexBoundary.isPolyhedron
   have hρ : IsPLHomeomorphOn ρ (frontier P ×ˢ Icc 0 c) W :=
     hf.restrict (hBDpoly.prod isHPolytope_Icc.isPolyhedron) subset_union_right
   have hzero (x) (hx : x ∈ frontier P) : ρ (x, 0) = x :=
-    section34_square_shell_flatten_zero hc.le (hBD hx)
+    square_shell_flatten_zero hc.le (hBD hx)
   have hWD : W ∩ P = frontier P := by
     apply Subset.antisymm
     · rintro x ⟨⟨⟨p, r⟩, ⟨hp, hr⟩, heq⟩, hx⟩
       have hx0 : (x, (0 : ℝ)) ∈ P ×ˢ {(0 : ℝ)} := ⟨hx, rfl⟩
       have heq' := hf.bijOn.injOn (Or.inr ⟨hp, hr⟩) (Or.inl hx0)
-        (heq.trans (section34_square_shell_flatten_zero hc.le hx).symm)
+        (heq.trans (square_shell_flatten_zero hc.le hx).symm)
       have hpx : p = x := congrArg Prod.fst heq'
       exact hpx ▸ hp
     · intro x hx

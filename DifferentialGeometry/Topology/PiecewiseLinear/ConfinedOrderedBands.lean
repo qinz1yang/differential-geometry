@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_piercing_second_ordered_bands_interior
+theorem exists_piercing_second_ordered_bands_interior
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -74,8 +74,8 @@ theorem exists_section34_piercing_second_ordered_bands_interior
           (u ∘ f) '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) ⊆
             G (ends e).2 '' Bb e ∩ interior (Tp e)) := by
   obtain ⟨σ, D₀, D₁, hcap, hmono, hanti, hdis, hleft, hright, hbands⟩ :=
-    exists_section34_piercing_second_ordered_bands hprep hpack e hess
-  have hRdis := section34_second_rims_disjoint_first_boundary hprep hpack e
+    exists_piercing_second_ordered_bands hprep hpack e hess
+  have hRdis := second_rims_disjoint_first_boundary hprep hpack e
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hAa, -⟩ := id hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hPg, -⟩ := id hpack
   have hAaBd : Aa e ⊆ CpBd (ends e).1 := by
@@ -107,7 +107,7 @@ theorem exists_section34_piercing_second_ordered_bands_interior
       exact disjoint_left.mp hRdis (Or.inl hx₀) (hPgBd i hxJ)
     · have hxJ := (hcap j).2.2.2.1.subset ⟨hxcap.2, (hcap j).2.2.2.2.2 hx₁⟩
       exact disjoint_left.mp hRdis (Or.inr hx₁) (hPgBd j hxJ)
-  exact ⟨hempty hadj, section34_internal_band_subset_inner_tube_interior hprep hpack e
+  exact ⟨hempty hadj, internal_band_subset_inner_tube_interior hprep hpack e
     hanchors hcont hinj hsub hends (hempty hadj) havoid⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

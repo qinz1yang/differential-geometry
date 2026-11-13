@@ -69,7 +69,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_disk_filling_second_contact_subset_annulus
+theorem disk_filling_second_contact_subset_annulus
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -79,7 +79,7 @@ theorem section34_disk_filling_second_contact_subset_annulus
     C ∩ G (ends e).2 '' CpBd (ends e).2 ⊆ G (ends e).2 '' Bb e := by
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAa, hBb, -⟩ := id hprep
   obtain ⟨-, -, -, -, -, -, hcross, -, hBrim, -, hGp, -⟩ := id hpack
-  have hann := (section34_piercing_annuli hprep hpack e).2
+  have hann := (piercing_annuli hprep hpack e).2
   apply ((hCp _).image (hGp _)).inter_subset_annulus_of_frontier_inter_subset hann
     (image_mono (hBb e).1) hC.isCompact.isClosed
   · rw [← hC.boundary_eq_frontier]
@@ -90,7 +90,7 @@ theorem section34_disk_filling_second_contact_subset_annulus
   · rw [← image_union]
     exact (hBrim e).2.symm.mono_left hCT
 
-theorem exists_section34_disk_filling_second_contact_support
+theorem exists_disk_filling_second_contact_support
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -111,13 +111,13 @@ theorem exists_section34_disk_filling_second_contact_support
   have hBclosed : IsClosed (G (ends e).2 '' CpBd (ends e).2) := by
     rw [((hCp _).image (hGp _)).boundary_eq_frontier]
     exact isClosed_frontier
-  have hcontact := section34_disk_filling_second_contact_subset_annulus hprep hpack e hC hCT
+  have hcontact := disk_filling_second_contact_subset_annulus hprep hpack e hC hCT
     (hDT.trans inter_subset_left) hFA
   have hinner : C ∩ G (ends e).2 '' CpBd (ends e).2 ⊆ interior (Tp e) :=
     hC.inter_subset_interior_of_boundary_inter_subset hCT (hDT.trans inter_subset_right)
       (fun x hx => (hcross e
         ⟨image_mono ((hAa e).1 ▸ inter_subset_left) (hFA hx.1), hx.2⟩).2)
-  exact exists_section34_inner_sheet_support hprep hpack e (hC.isCompact.inter_right hBclosed)
+  exact exists_inner_sheet_support hprep hpack e (hC.isCompact.inter_right hBclosed)
     (subset_inter hcontact hinner)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

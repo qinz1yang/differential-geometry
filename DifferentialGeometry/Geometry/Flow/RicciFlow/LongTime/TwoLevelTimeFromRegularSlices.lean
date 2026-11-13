@@ -56,7 +56,7 @@ theorem hspineTwoLevelTime_of_hnreg (P : OrientedThreeStage.{u}) (g : P.Metric)
   hspineTwoLevelTime_of_regimes P g (no_bad_sequence_of_neck_radius_le_radius P g)
     (native_regime_false P g (no_bad_sequence_of_neck_radius_le_radius P g) hnreg)
 
-theorem a12EnhancedFull_of_hnreg (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_regular_slices (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hnreg :
         ∃ ε₀ : ℝ, 0 < ε₀ ∧
           ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
@@ -89,6 +89,6 @@ theorem a12EnhancedFull_of_hnreg (P : OrientedThreeStage.{u}) (g : P.Metric)
           False)
     (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_v7two_contracts P g (hspineTwoLevelTime_of_hnreg P g hnreg) hp
+  enhanced_surgery_full_existence_of_two_level_gap_contracts P g (hspineTwoLevelTime_of_hnreg P g hnreg) hp
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -62,15 +62,15 @@ theorem not_section34Incident_of_notMem_right {e s : Finset E3} (hs : s ∈ K.fa
 
 theorem CompactFaceDiskFamily.exists_faceDisk_inter_splitDiskImage_eq_singleton
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (s : CompactSimplexIndex K 3) (e : CompactEdgeIndex K K')
     (hse : Incident e.1 s.1) :
-    ∃ P : E3, tgtD s ∩ section34CompactSplitDiskImage src f₁ e = {P} ∧
-      P ∈ section34CompactSplitDiskImage srcBd f₁ e := by
+    ∃ P : E3, tgtD s ∩ compactSplitDiskImage src f₁ e = {P} ∧
+      P ∈ compactSplitDiskImage srcBd f₁ e := by
   have heq := hdisk.faceDisk_inter_splitDiskImage_eq hcut hf₁ ⟨(s, e), hse⟩
   obtain ⟨-, -, -, -, -, -, -, -, hP9, hP10, -⟩ := hdisk
   obtain ⟨P, hP⟩ := (hP9 ⟨(s, e), hse⟩).exists_eq_singleton
@@ -83,36 +83,36 @@ theorem CompactFaceDiskFamily.exists_faceDisk_inter_splitDiskImage_eq_singleton
 
 theorem CompactFaceDiskFamily.exists_runs_of_face
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {B₁ B₂ : Set E3} (hB₁ : IsClosed B₁) (hB₂ : IsClosed B₂)
-    (hsub : B₁ ∪ B₂ ⊆ ⋃ w, section34CompactVertexBallImage src f₁ w)
+    (hsub : B₁ ∪ B₂ ⊆ ⋃ w, compactVertexBallImage src f₁ w)
     {eH : Fin 4 → CompactEdgeIndex K K'}
-    (h12 : B₁ ∩ B₂ = ⋃ k, section34CompactSplitDiskImage src f₁ (eH k))
+    (h12 : B₁ ∩ B₂ = ⋃ k, compactSplitDiskImage src f₁ (eH k))
     (s : CompactSimplexIndex K 3)
     (hcov : ∀ w : CompactVertexIndex K K', Incident w.1 s.1 →
-      section34CompactVertexBallImage src f₁ w ⊆ B₁ ∪ B₂)
+      compactVertexBallImage src f₁ w ⊆ B₁ ∪ B₂)
     {i j : Fin 4} (hij : eH i ≠ eH j) (hsi : Incident (eH i).1 s.1)
     (hsj : Incident (eH j).1 s.1)
     (hso : ∀ k, k ≠ i → k ≠ j → ¬ Incident (eH k).1 s.1)
     {w₁ w₂ : CompactVertexIndex K K'} (hw₁ : Incident w₁.1 s.1)
-    (hw₂ : Incident w₂.1 s.1) (hV₁ : section34CompactVertexBallImage src f₁ w₁ ⊆ B₁)
-    (hV₂ : section34CompactVertexBallImage src f₁ w₂ ⊆ B₂) :
-    ∃ p q : E3, p ∈ section34CompactSplitDiskImage srcBd f₁ (eH i) ∧
-      q ∈ section34CompactSplitDiskImage srcBd f₁ (eH j) ∧
-      tgtD s ∩ section34CompactSplitDiskImage src f₁ (eH i) = {p} ∧
-      tgtD s ∩ section34CompactSplitDiskImage src f₁ (eH j) = {q} ∧
-      (∀ k, k ≠ i → k ≠ j → tgtD s ∩ section34CompactSplitDiskImage src f₁ (eH k) = ∅) ∧
+    (hw₂ : Incident w₂.1 s.1) (hV₁ : compactVertexBallImage src f₁ w₁ ⊆ B₁)
+    (hV₂ : compactVertexBallImage src f₁ w₂ ⊆ B₂) :
+    ∃ p q : E3, p ∈ compactSplitDiskImage srcBd f₁ (eH i) ∧
+      q ∈ compactSplitDiskImage srcBd f₁ (eH j) ∧
+      tgtD s ∩ compactSplitDiskImage src f₁ (eH i) = {p} ∧
+      tgtD s ∩ compactSplitDiskImage src f₁ (eH j) = {q} ∧
+      (∀ k, k ≠ i → k ≠ j → tgtD s ∩ compactSplitDiskImage src f₁ (eH k) = ∅) ∧
       tgtDBd s = tgtD s ∩ B₁ ∪ tgtD s ∩ B₂ ∧ tgtD s ∩ B₁ ∩ (tgtD s ∩ B₂) = {p, q} ∧
       (∃ γ₁ : ℝ → E3, IsPLHomeomorphOn γ₁ (Icc 0 1) (tgtD s ∩ B₁) ∧ γ₁ 0 = p ∧ γ₁ 1 = q) ∧
       ∃ γ₂ : ℝ → E3, IsPLHomeomorphOn γ₂ (Icc 0 1) (tgtD s ∩ B₂) ∧ γ₂ 0 = p ∧ γ₂ 1 = q := by
   obtain ⟨p, hp, hpb⟩ := hdisk.exists_faceDisk_inter_splitDiskImage_eq_singleton hcut hf₁ s _ hsi
   obtain ⟨q, hq, hqb⟩ := hdisk.exists_faceDisk_inter_splitDiskImage_eq_singleton hcut hf₁ s _ hsj
   have hso' : ∀ k, k ≠ i → k ≠ j →
-      tgtD s ∩ section34CompactSplitDiskImage src f₁ (eH k) = ∅ := fun k hki hkj =>
+      tgtD s ∩ compactSplitDiskImage src f₁ (eH k) = ∅ := fun k hki hkj =>
     hdisk.faceDisk_inter_splitDiskImage_eq_empty hcut hf₁ (hso k hki hkj)
   obtain ⟨-, hDb, hinter, hγ₁, hγ₂⟩ := hdisk.exists_arcs_of_holes hB₁ hB₂ hsub
     (fun k => ⟨eH k, rfl⟩) h12 s hcov hp hq (hcut.disjoint_splitDiskImage hf₁ hij) hso' hw₁ hw₂
@@ -121,8 +121,8 @@ theorem CompactFaceDiskFamily.exists_runs_of_face
 
 theorem CompactCutFrame.clawBall_holes
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     {t : Finset E3} (ht : t ∈ K.faces) {a b c d : E3} (htabcd : t = {a, b, c, d})
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
     {ea eb ec ed : CompactEdgeIndex K K'}
@@ -139,17 +139,17 @@ theorem CompactCutFrame.clawBall_holes
     (hed : ∀ e : CompactEdgeIndex K K', d ∈ e.1 →
       convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ d b → e = ed) :
     (∀ k l : Fin 4, k ≠ l → ![ec, eb, ed, ea] k ≠ ![ec, eb, ed, ea] l) ∧
-      section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d ∩
-          section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b =
-        ⋃ k, section34CompactSplitDiskImage src f₁ (![ec, eb, ed, ea] k) ∧
-      (∀ k, section34CompactSplitDiskImage src f₁ (![ec, eb, ed, ea] k) ⊆
-        frontier (section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d)) ∧
-      (∀ k, section34CompactSplitDiskImage src f₁ (![ec, eb, ed, ea] k) ⊆
-        frontier (section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b)) ∧
-      ∀ k, section34CompactSplitDiskImage src f₁ (![ec, eb, ed, ea] k) \
-          section34CompactSplitDiskImage srcBd f₁ (![ec, eb, ed, ea] k) ⊆
-        interior (section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d ∪
-          section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b) := by
+      compactClawBall (compactVertexBallImage src f₁) a b c d ∩
+          compactClawBall (compactVertexBallImage src f₁) d c a b =
+        ⋃ k, compactSplitDiskImage src f₁ (![ec, eb, ed, ea] k) ∧
+      (∀ k, compactSplitDiskImage src f₁ (![ec, eb, ed, ea] k) ⊆
+        frontier (compactClawBall (compactVertexBallImage src f₁) a b c d)) ∧
+      (∀ k, compactSplitDiskImage src f₁ (![ec, eb, ed, ea] k) ⊆
+        frontier (compactClawBall (compactVertexBallImage src f₁) d c a b)) ∧
+      ∀ k, compactSplitDiskImage src f₁ (![ec, eb, ed, ea] k) \
+          compactSplitDiskImage srcBd f₁ (![ec, eb, ed, ea] k) ⊆
+        interior (compactClawBall (compactVertexBallImage src f₁) a b c d ∪
+          compactClawBall (compactVertexBallImage src f₁) d c a b) := by
   have ha : a ∈ t := by rw [htabcd]; simp
   have hb : b ∈ t := by rw [htabcd]; simp
   have hc : c ∈ t := by rw [htabcd]; simp
@@ -239,10 +239,10 @@ theorem CompactCutFrame.clawBall_holes
 
 theorem CompactFaceDiskFamily.exists_faceRuns_of_tetra
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {t : Finset E3} (ht : t ∈ K.faces) {a b c d : E3} (htabcd : t = {a, b, c, d})
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
@@ -252,40 +252,40 @@ theorem CompactFaceDiskFamily.exists_faceRuns_of_tetra
     (hec₁ : c ∈ ec.1) (hec₂ : convexHull ℝ (ec.1 : Set E3) ⊆ segment ℝ c a)
     (hed₁ : d ∈ ed.1) (hed₂ : convexHull ℝ (ed.1 : Set E3) ⊆ segment ℝ d b)
     (hinj : ∀ k l : Fin 4, k ≠ l → ![ec, eb, ed, ea] k ≠ ![ec, eb, ed, ea] l)
-    (h12 : section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d ∩
-        section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b =
-      ⋃ k, section34CompactSplitDiskImage src f₁ (![ec, eb, ed, ea] k))
+    (h12 : compactClawBall (compactVertexBallImage src f₁) a b c d ∩
+        compactClawBall (compactVertexBallImage src f₁) d c a b =
+      ⋃ k, compactSplitDiskImage src f₁ (![ec, eb, ed, ea] k))
     {sacd sabc sbcd sabd : CompactSimplexIndex K 3} (hsacd : sacd.1 = {a, c, d})
     (hsabc : sabc.1 = {a, b, c}) (hsbcd : sbcd.1 = {b, c, d}) (hsabd : sabd.1 = {a, b, d}) :
     ∃ (pin pout : Fin 4 → E3) (γ₁ γ₂ : Fin 4 → ℝ → E3),
-      (∀ k, pin k ∈ section34CompactSplitDiskImage srcBd f₁ (![ec, eb, ed, ea] (k - 1))) ∧
-      (∀ k, pout k ∈ section34CompactSplitDiskImage srcBd f₁ (![ec, eb, ed, ea] k)) ∧
+      (∀ k, pin k ∈ compactSplitDiskImage srcBd f₁ (![ec, eb, ed, ea] (k - 1))) ∧
+      (∀ k, pout k ∈ compactSplitDiskImage srcBd f₁ (![ec, eb, ed, ea] k)) ∧
       (∀ k, tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-        section34CompactSplitDiskImage src f₁ (![ec, eb, ed, ea] (k - 1)) = {pin k}) ∧
+        compactSplitDiskImage src f₁ (![ec, eb, ed, ea] (k - 1)) = {pin k}) ∧
       (∀ k, tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-        section34CompactSplitDiskImage src f₁ (![ec, eb, ed, ea] k) = {pout k}) ∧
+        compactSplitDiskImage src f₁ (![ec, eb, ed, ea] k) = {pout k}) ∧
       (∀ k l, l ≠ k - 1 → l ≠ k → tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-        section34CompactSplitDiskImage src f₁ (![ec, eb, ed, ea] l) = ∅) ∧
+        compactSplitDiskImage src f₁ (![ec, eb, ed, ea] l) = ∅) ∧
       (∀ k, tgtDBd (![sacd, sabc, sbcd, sabd] k) =
         tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-            section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d ∪
+            compactClawBall (compactVertexBallImage src f₁) a b c d ∪
           tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-            section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b) ∧
+            compactClawBall (compactVertexBallImage src f₁) d c a b) ∧
       (∀ k, tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-          section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d ∩
+          compactClawBall (compactVertexBallImage src f₁) a b c d ∩
         (tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-          section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b) =
+          compactClawBall (compactVertexBallImage src f₁) d c a b) =
         {pin k, pout k}) ∧
       (∀ k, IsPLHomeomorphOn (γ₁ k) (Icc 0 1) (tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-          section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d) ∧
+          compactClawBall (compactVertexBallImage src f₁) a b c d) ∧
         γ₁ k 0 = pin k ∧ γ₁ k 1 = pout k) ∧
       ∀ k, IsPLHomeomorphOn (γ₂ k) (Icc 0 1) (tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-          section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b) ∧
+          compactClawBall (compactVertexBallImage src f₁) d c a b) ∧
         γ₂ k 0 = pin k ∧ γ₂ k 1 = pout k := by
   classical
-  set V := section34CompactVertexBallImage src f₁
-  set B₁ := section34CompactClawBall V a b c d
-  set B₂ := section34CompactClawBall V d c a b
+  set V := compactVertexBallImage src f₁
+  set B₁ := compactClawBall V a b c d
+  set B₂ := compactClawBall V d c a b
   have ha : a ∈ t := by rw [htabcd]; simp
   have hb : b ∈ t := by rw [htabcd]; simp
   have hc : c ∈ t := by rw [htabcd]; simp
@@ -296,10 +296,10 @@ theorem CompactFaceDiskFamily.exists_faceRuns_of_tetra
     K.down_closed ht (Finset.insert_subset hu (Finset.singleton_subset_iff.mpr hv))
       (Finset.insert_nonempty _ _)
   have hB₁c : IsClosed B₁ :=
-    (hcut.isPLBall_section34CompactClawBall hf₁ ht ha hb hc hd hab hac hbd had hbc
+    (hcut.isPLBall_compactClawBall hf₁ ht ha hb hc hd hab hac hbd had hbc
       hcd).isPolyhedron.isClosed
   have hB₂c : IsClosed B₂ :=
-    (hcut.isPLBall_section34CompactClawBall hf₁ ht hd hc ha hb hcd.symm had.symm hbc.symm
+    (hcut.isPLBall_compactClawBall hf₁ ht hd hc ha hb hcd.symm had.symm hbc.symm
       hbd.symm hac.symm hab).isPolyhedron.isClosed
   have hsub : B₁ ∪ B₂ ⊆ ⋃ w, V w := by
     refine union_subset (iUnion₂_subset fun w _ => subset_iUnion V w)
@@ -354,14 +354,14 @@ theorem CompactFaceDiskFamily.exists_faceRuns_of_tetra
     · exact hy h
     · exact hz h
   have hface : ∀ k : Fin 4, ∃ (p q : E3) (g₁ g₂ : ℝ → E3),
-      p ∈ section34CompactSplitDiskImage srcBd f₁ (![ec, eb, ed, ea] (k - 1)) ∧
-      q ∈ section34CompactSplitDiskImage srcBd f₁ (![ec, eb, ed, ea] k) ∧
+      p ∈ compactSplitDiskImage srcBd f₁ (![ec, eb, ed, ea] (k - 1)) ∧
+      q ∈ compactSplitDiskImage srcBd f₁ (![ec, eb, ed, ea] k) ∧
       tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-        section34CompactSplitDiskImage src f₁ (![ec, eb, ed, ea] (k - 1)) = {p} ∧
+        compactSplitDiskImage src f₁ (![ec, eb, ed, ea] (k - 1)) = {p} ∧
       tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-        section34CompactSplitDiskImage src f₁ (![ec, eb, ed, ea] k) = {q} ∧
+        compactSplitDiskImage src f₁ (![ec, eb, ed, ea] k) = {q} ∧
       (∀ l, l ≠ k - 1 → l ≠ k → tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-        section34CompactSplitDiskImage src f₁ (![ec, eb, ed, ea] l) = ∅) ∧
+        compactSplitDiskImage src f₁ (![ec, eb, ed, ea] l) = ∅) ∧
       tgtDBd (![sacd, sabc, sbcd, sabd] k) =
         tgtD (![sacd, sabc, sbcd, sabd] k) ∩ B₁ ∪ tgtD (![sacd, sabc, sbcd, sabd] k) ∩ B₂ ∧
       tgtD (![sacd, sabc, sbcd, sabd] k) ∩ B₁ ∩ (tgtD (![sacd, sabc, sbcd, sabd] k) ∩ B₂) =
@@ -465,10 +465,10 @@ theorem iUnion_fin_four (f : Fin 4 → Set E3) : ⋃ k, f k = f 0 ∪ f 1 ∪ f 
 
 theorem CompactCutFrame.exists_isPLBall_of_tetra
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {t : Finset E3} (ht : t ∈ K.faces) {a b c d : E3} (htabcd : t = {a, b, c, d})
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
@@ -489,30 +489,30 @@ theorem CompactCutFrame.exists_isPLBall_of_tetra
     (hsabc : sabc.1 = {a, b, c}) (hsbcd : sbcd.1 = {b, c, d}) (hsabd : sabd.1 = {a, b, d}) :
     ∃ (R A Ω : Set E3), IsPLBall 3 R ∧
       frontier R = A ∪ (tgtD sacd ∪ tgtD sabc ∪ tgtD sbcd ∪ tgtD sabd) ∪ Ω ∧
-      A ⊆ frontier (section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d) ∧
-      Ω ⊆ frontier (section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b) ∧
+      A ⊆ frontier (compactClawBall (compactVertexBallImage src f₁) a b c d) ∧
+      Ω ⊆ frontier (compactClawBall (compactVertexBallImage src f₁) d c a b) ∧
       (∃ qA : (Fin 3 → ℝ) → E3, IsPLHomeomorphOn qA (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) A ∧
         ∀ k, tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-          section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d ⊆
+          compactClawBall (compactVertexBallImage src f₁) a b c d ⊆
             qA '' stdSimplexBoundary 2) ∧
       (∃ qΩ : (Fin 3 → ℝ) → E3, IsPLHomeomorphOn qΩ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Ω ∧
         ∀ k, tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-          section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b ⊆
+          compactClawBall (compactVertexBallImage src f₁) d c a b ⊆
             qΩ '' stdSimplexBoundary 2) ∧
-      Ω ∩ section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d ⊆ A ∧
-      A ∩ section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b ⊆ Ω ∧
+      Ω ∩ compactClawBall (compactVertexBallImage src f₁) a b c d ⊆ A ∧
+      A ∩ compactClawBall (compactVertexBallImage src f₁) d c a b ⊆ Ω ∧
       Disjoint (interior R)
-        (section34CompactClawBall (section34CompactVertexBallImage src f₁) a b c d ∪
-          section34CompactClawBall (section34CompactVertexBallImage src f₁) d c a b) := by
+        (compactClawBall (compactVertexBallImage src f₁) a b c d ∪
+          compactClawBall (compactVertexBallImage src f₁) d c a b) := by
   classical
   obtain ⟨hinj, h12, hH₁, hH₂, hHint⟩ := hcut.clawBall_holes hf₁ ht htabcd hab hac had hbc hbd
     hcd hea₁ hea₂ hea heb₁ heb₂ heb hec₁ hec₂ hec hed₁ hed₂ hed
   obtain ⟨pin, pout, γ₁, γ₂, hp, hq, hDi, hDj, hDo, hDb, hint, hg₁, hg₂⟩ :=
     hdisk.exists_faceRuns_of_tetra hcut hf₁ ht htabcd hab hac had hbc hbd hcd hea₁ hea₂ heb₁
       heb₂ hec₁ hec₂ hed₁ hed₂ hinj h12 hsacd hsabc hsbcd hsabd
-  set V := section34CompactVertexBallImage src f₁
-  set B₁ := section34CompactClawBall V a b c d
-  set B₂ := section34CompactClawBall V d c a b
+  set V := compactVertexBallImage src f₁
+  set B₁ := compactClawBall V a b c d
+  set B₂ := compactClawBall V d c a b
   set eH : Fin 4 → CompactEdgeIndex K K' := ![ec, eb, ed, ea]
   set F : Fin 4 → CompactSimplexIndex K 3 := ![sacd, sabc, sbcd, sabd]
   have ha : a ∈ t := by rw [htabcd]; simp
@@ -520,13 +520,13 @@ theorem CompactCutFrame.exists_isPLBall_of_tetra
   have hc : c ∈ t := by rw [htabcd]; simp
   have hd : d ∈ t := by rw [htabcd]; simp
   have hB₁ : IsPLBall 3 B₁ :=
-    hcut.isPLBall_section34CompactClawBall hf₁ ht ha hb hc hd hab hac hbd had hbc hcd
+    hcut.isPLBall_compactClawBall hf₁ ht ha hb hc hd hab hac hbd had hbc hcd
   have hB₂ : IsPLBall 3 B₂ :=
-    hcut.isPLBall_section34CompactClawBall hf₁ ht hd hc ha hb hcd.symm had.symm hbc.symm
+    hcut.isPLBall_compactClawBall hf₁ ht hd hc ha hb hcd.symm had.symm hbc.symm
       hbd.symm hac.symm hab
   have hB₁c : IsClosed B₁ := hB₁.isPolyhedron.isClosed
   obtain ⟨hD1, -, hD3, hD4, hD5, -⟩ := id hdisk
-  have hBV : ∀ x y x' y' : E3, section34CompactClawBall V x y x' y' ⊆ ⋃ w, V w :=
+  have hBV : ∀ x y x' y' : E3, compactClawBall V x y x' y' ⊆ ⋃ w, V w :=
     fun _ _ _ _ => iUnion₂_subset fun w _ => subset_iUnion V w
   have hDfr : ∀ (s : CompactSimplexIndex K 3) {B : Set E3}, B ⊆ ⋃ w, V w →
       tgtD s ∩ B ⊆ frontier B := by
@@ -536,8 +536,8 @@ theorem CompactCutFrame.exists_isPLBall_of_tetra
       exact ⟨hz.1, hB hz.2⟩
     exact ⟨subset_closure hz.2, fun hzi => (hD4 s hzDb).2 (interior_mono hB hzi)⟩
   have hrHex : ∀ k, ∃ q : (Fin 3 → ℝ) → E3,
-      IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (section34CompactSplitDiskImage src f₁ (eH k)) ∧
-        section34CompactSplitDiskImage srcBd f₁ (eH k) = q '' stdSimplexBoundary 2 := fun k =>
+      IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (compactSplitDiskImage src f₁ (eH k)) ∧
+        compactSplitDiskImage srcBd f₁ (eH k) = q '' stdSimplexBoundary 2 := fun k =>
     (hcut.isPLCellOn_splitDiskImage hf₁ (eH k)).exists_isPLHomeomorphOn_stdSimplex
   choose rH hrH hrHb using hrHex
   have hqDex : ∀ k, ∃ q : (Fin 3 → ℝ) → E3,
@@ -545,10 +545,10 @@ theorem CompactCutFrame.exists_isPLBall_of_tetra
         tgtDBd (F k) = q '' stdSimplexBoundary 2 := fun k =>
     (hD1 (F k)).exists_isPLHomeomorphOn_stdSimplex
   choose qD hqD hqDb using hqDex
-  have hHdisj : Pairwise fun k l => Disjoint (section34CompactSplitDiskImage src f₁ (eH k))
-      (section34CompactSplitDiskImage src f₁ (eH l)) := fun k l hkl =>
+  have hHdisj : Pairwise fun k l => Disjoint (compactSplitDiskImage src f₁ (eH k))
+      (compactSplitDiskImage src f₁ (eH l)) := fun k l hkl =>
     hcut.disjoint_splitDiskImage hf₁ (hinj k l hkl)
-  have hHB₁ : ∀ k, section34CompactSplitDiskImage src f₁ (eH k) ⊆ B₁ := fun k =>
+  have hHB₁ : ∀ k, compactSplitDiskImage src f₁ (eH k) ⊆ B₁ := fun k =>
     (hH₁ k).trans hB₁c.frontier_subset
   have hne : ∀ {s s' : CompactSimplexIndex K 3} {u : E3}, u ∈ s.1 → u ∉ s'.1 →
       s ≠ s' := fun hu hu' h => hu' (h ▸ hu)
@@ -588,7 +588,7 @@ theorem CompactCutFrame.exists_isPLBall_of_tetra
     hD5 (F k) (F l) (hFinj k l hkl)
   have hsub1 : ∀ k : Fin 4, k + 1 - 1 = k := fun k => add_sub_cancel_right k 1
   obtain ⟨X, Y, qX, qY, β, σ, hqX, hqY, hXY, hXYi, hσ, hβb, hXH, hqXb, hqYb⟩ :=
-    exists_split_of_four_runs (H := fun k => section34CompactSplitDiskImage src f₁ (eH k))
+    exists_split_of_four_runs (H := fun k => compactSplitDiskImage src f₁ (eH k))
       (r := fun k => tgtD (F k) ∩ B₁) hB₁ hrH hH₁ hHdisj (fun k => (hg₁ k).1)
       (fun k => hDfr (F k) (hBV _ _ _ _)) (fun k l hkl => (hDdisj hkl).mono inter_subset_left
         inter_subset_left)

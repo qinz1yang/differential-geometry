@@ -25,32 +25,32 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {H : Finset Ea → Set M₂} {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34FaceBall_inter_vertexUnion_subset_faceTorus
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd) (s : SimplexIndex 𝒦 3) :
-    fbl s ∩ (⋃ w, section34VertexBallImage src f₁ w) ⊆
-      section34FaceTorus (section34VertexBallImage src f₁) s := by
+theorem faceBall_inter_vertexUnion_subset_faceTorus
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd) (s : SimplexIndex 𝒦 3) :
+    fbl s ∩ (⋃ w, vertexBallImage src f₁ w) ⊆
+      faceTorus (vertexBallImage src f₁) s := by
   rintro x ⟨hxF, hxN⟩
   obtain ⟨w, hxw⟩ := mem_iUnion.mp hxN
   by_cases hws : Incident w.1 s.1
-  · exact mem_section34FaceTorus_iff.mpr ⟨w, hws, hxw⟩
+  · exact mem_faceTorus_iff.mpr ⟨w, hws, hxw⟩
   · have hbad := hinv.2.2.1 s w hws
     exact (show x ∈ (∅ : Set M₂) from hbad ▸ ⟨hxF, hxw⟩).elim
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Trace_subset_faceTorus
+theorem trace_subset_faceTorus
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd) (s : SimplexIndex 𝒦 3) :
-    fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w) ⊆
-      section34FaceTorus (section34VertexBallImage src f₁) s := by
-  let N := ⋃ w, section34VertexBallImage src f₁ w
-  let T := section34FaceTorus (section34VertexBallImage src f₁) s
-  have hTc : IsClosed T := isClosed_section34FaceTorus hcut.2.1
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd) (s : SimplexIndex 𝒦 3) :
+    fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w) ⊆
+      faceTorus (vertexBallImage src f₁) s := by
+  let N := ⋃ w, vertexBallImage src f₁ w
+  let T := faceTorus (vertexBallImage src f₁) s
+  have hTc : IsClosed T := isClosed_faceTorus hcut.2.1
     (fun w => (hcut.isPLCellOn_vertexBallImage hf₁ w).isCompact.isClosed) s
   have hFT : fbl s ∩ N ⊆ T :=
-    section34FaceBall_inter_vertexUnion_subset_faceTorus hinv s
+    faceBall_inter_vertexUnion_subset_faceTorus hinv s
   have hsub : frontier N ∩ interior (fbl s) ⊆ T := by
     rintro z ⟨hzN, hzF⟩
     by_contra hzT
@@ -73,20 +73,20 @@ open Classical in
 omit [FiniteDimensional ℝ Ea] in
 theorem eventually_mem_frontier_vertexUnion_iff_faceTorus
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd) (s : SimplexIndex 𝒦 3)
-    {y : M₂} (hy : y ∈ fbl s ∩ (⋃ w, section34VertexBallImage src f₁ w)) :
-    ∀ᶠ z in 𝓝 y, z ∈ frontier (⋃ w, section34VertexBallImage src f₁ w) ↔
-      z ∈ frontier (section34FaceTorus (section34VertexBallImage src f₁) s) := by
-  let V := section34VertexBallImage src f₁
-  let T := section34FaceTorus V s
-  have hyimage : y ∈ f₁ '' section34CutNeighborhood src := by
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd) (s : SimplexIndex 𝒦 3)
+    {y : M₂} (hy : y ∈ fbl s ∩ (⋃ w, vertexBallImage src f₁ w)) :
+    ∀ᶠ z in 𝓝 y, z ∈ frontier (⋃ w, vertexBallImage src f₁ w) ↔
+      z ∈ frontier (faceTorus (vertexBallImage src f₁) s) := by
+  let V := vertexBallImage src f₁
+  let T := faceTorus V s
+  have hyimage : y ∈ f₁ '' cutNeighborhood src := by
     change y ∈ f₁ '' (⋃ w, src (.vertexBall w))
     rw [image_iUnion]
     exact hy.2
   obtain ⟨O, hO, hyO, hfin⟩ :=
-    exists_section34VertexBallImage_finite_neighborhood hcut hf₁ hyimage
+    exists_vertexBallImage_finite_neighborhood hcut hf₁ hyimage
   let F : Set (VertexIndex 𝒦 𝒦') :=
     {w | (V w ∩ O).Nonempty ∧ ¬ Incident w.1 s.1}
   have hFfin : F.Finite := hfin.subset fun _ hw => hw.1
@@ -107,10 +107,10 @@ theorem eventually_mem_frontier_vertexUnion_iff_faceTorus
       obtain ⟨w, hzw⟩ := mem_iUnion.mp hzN
       refine ⟨?_, hzW⟩
       by_cases hws : Incident w.1 s.1
-      · exact mem_section34FaceTorus_iff.mpr ⟨w, hws, hzw⟩
+      · exact mem_faceTorus_iff.mpr ⟨w, hws, hzw⟩
       · exact (hzW.2 (mem_iUnion₂.mpr ⟨w, ⟨⟨z, hzw, hzW.1⟩, hws⟩, hzw⟩)).elim
     · rintro ⟨hzT, hzW⟩
-      obtain ⟨w, -, hzw⟩ := mem_section34FaceTorus_iff.mp hzT
+      obtain ⟨w, -, hzw⟩ := mem_faceTorus_iff.mp hzT
       exact ⟨mem_iUnion.mpr ⟨w, hzw⟩, hzW⟩
   have hfr : frontier (⋃ w, V w) ∩ W = frontier T ∩ W := by
     rw [← frontier_inter_open_inter hW, heq, frontier_inter_open_inter hW]
@@ -118,24 +118,24 @@ theorem eventually_mem_frontier_vertexUnion_iff_faceTorus
   exact ⟨fun h => (hfr.subset ⟨h, hz⟩).1, fun h => (hfr.symm.subset ⟨h, hz⟩).1⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Trace_eq_inter_frontier_faceTorus
+theorem trace_eq_inter_frontier_faceTorus
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd) (s : SimplexIndex 𝒦 3) :
-    fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w) =
-      fblBd s ∩ frontier (section34FaceTorus (section34VertexBallImage src f₁) s) := by
-  have hTc := isClosed_section34FaceTorus hcut.2.1
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd) (s : SimplexIndex 𝒦 3) :
+    fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w) =
+      fblBd s ∩ frontier (faceTorus (vertexBallImage src f₁) s) := by
+  have hTc := isClosed_faceTorus hcut.2.1
     (fun w => (hcut.isPLCellOn_vertexBallImage hf₁ w).isCompact.isClosed) s
-  have hTN : section34FaceTorus (section34VertexBallImage src f₁) s ⊆
-      ⋃ w, section34VertexBallImage src f₁ w := by
+  have hTN : faceTorus (vertexBallImage src f₁) s ⊆
+      ⋃ w, vertexBallImage src f₁ w := by
     intro z hz
-    obtain ⟨w, -, hzw⟩ := mem_section34FaceTorus_iff.mp hz
+    obtain ⟨w, -, hzw⟩ := mem_faceTorus_iff.mp hz
     exact mem_iUnion.mpr ⟨w, hzw⟩
   ext y
   constructor
   · intro hy
-    have hyT := section34Trace_subset_faceTorus hcut hf₁ hinv s hy
+    have hyT := trace_subset_faceTorus hcut hf₁ hinv s hy
     have hlocal := eventually_mem_frontier_vertexUnion_iff_faceTorus hcut hf₁ hinv s
       ⟨(hinv.1 s).boundary_subset hy.1, hTN hyT⟩
     exact ⟨hy.1, (Filter.Eventually.self_of_nhds hlocal).mp hy.2⟩

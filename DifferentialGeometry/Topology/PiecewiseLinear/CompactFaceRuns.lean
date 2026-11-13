@@ -33,20 +33,20 @@ theorem mem_convexHull_inter_of_mem_segment {s : Finset E3} (hs : s ∈ K.faces)
 
 theorem CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_subset
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (s : CompactSimplexIndex K 3) (e : CompactEdgeIndex K K') :
-    tgtD s ∩ section34CompactSplitDiskImage src f₁ e ⊆
-      tgtDBd s ∩ section34CompactSplitDiskImage srcBd f₁ e := by
+    tgtD s ∩ compactSplitDiskImage src f₁ e ⊆
+      tgtDBd s ∩ compactSplitDiskImage srcBd f₁ e := by
   obtain ⟨-, -, hD3, hD4, -⟩ := hdisk
   rintro z ⟨hzD, hzE⟩
   obtain ⟨w, w', -, -, hE⟩ := hcut.splitDiskImage_eq_inter hf₁ e
   have hzE' := hzE
   rw [hE] at hzE'
-  have hzV : z ∈ ⋃ u, section34CompactVertexBallImage src f₁ u := mem_iUnion.mpr ⟨w, hzE'.1⟩
+  have hzV : z ∈ ⋃ u, compactVertexBallImage src f₁ u := mem_iUnion.mpr ⟨w, hzE'.1⟩
   have hzDb : z ∈ tgtDBd s := by
     rw [← hD3 s]
     exact ⟨hzD, hzV⟩
@@ -56,13 +56,13 @@ theorem CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_subset
 
 theorem CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_eq
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (p : CompactMarkIndex K K') :
-    tgtD p.1.1 ∩ section34CompactSplitDiskImage src f₁ p.1.2 = tgtP p := by
+    tgtD p.1.1 ∩ compactSplitDiskImage src f₁ p.1.2 = tgtP p := by
   have hsub := hdisk.faceDisk_inter_splitDiskImage_subset hcut hf₁ p.1.1 p.1.2
   obtain ⟨hD1, -, -, -, -, -, -, -, -, hP10, -⟩ := hdisk
   apply Subset.antisymm
@@ -74,24 +74,24 @@ theorem CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_eq
 
 theorem CompactFaceDiskFamily.faceDisk_inter_splitDiskImage_eq_empty
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {s : CompactSimplexIndex K 3} {e : CompactEdgeIndex K K'}
     (hse : ¬ Incident e.1 s.1) :
-    tgtD s ∩ section34CompactSplitDiskImage src f₁ e = ∅ := by
+    tgtD s ∩ compactSplitDiskImage src f₁ e = ∅ := by
   have hsub := hdisk.faceDisk_inter_splitDiskImage_subset hcut hf₁ s e
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hP11, -⟩ := hdisk
   exact subset_eq_empty hsub (hP11 s e hse)
 
 theorem CompactFaceDiskFamily.faceDisk_inter_vertexBallImage_eq
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (a : CompactArcIndex K K') :
-    tgtD a.1.1 ∩ section34CompactVertexBallImage src f₁ a.1.2 = tgtA a := by
+    tgtD a.1.1 ∩ compactVertexBallImage src f₁ a.1.2 = tgtA a := by
   obtain ⟨hD1, -, hD3, -, -, -, hA7, -⟩ := hdisk
   rw [← hA7 a]
   apply Subset.antisymm
@@ -102,12 +102,12 @@ theorem CompactFaceDiskFamily.faceDisk_inter_vertexBallImage_eq
   · exact inter_subset_inter_left _ (hD1 a.1.1).boundary_subset
 
 theorem CompactFaceDiskFamily.exists_mem_faceArc_notMem_splitDiskImage
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (a : CompactArcIndex K K') :
     ∃ z ∈ tgtA a, ∀ e : CompactEdgeIndex K K',
-      z ∉ section34CompactSplitDiskImage src f₁ e := by
+      z ∉ compactSplitDiskImage src f₁ e := by
   obtain ⟨-, -, -, -, -, hA6, -, -, -, -, -, hA12⟩ := hdisk
   obtain ⟨γ, hγ, hγb⟩ := (hA6 a).exists_isPLHomeomorphOn_Icc
   have hhalf : (1 / 2 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
@@ -123,12 +123,12 @@ theorem CompactFaceDiskFamily.exists_mem_faceArc_notMem_splitDiskImage
     norm_num at this
 
 theorem CompactFaceDiskFamily.exists_arcs_of_inter_eq_pair
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (s : CompactSimplexIndex K 3) {B₁ B₂ : Set E3} (hB₁ : IsClosed B₁)
     (hB₂ : IsClosed B₂) (hcover : tgtDBd s ⊆ B₁ ∪ B₂)
-    (hsub : B₁ ∪ B₂ ⊆ ⋃ w, section34CompactVertexBallImage src f₁ w) {p q : E3} (hpq : p ≠ q)
+    (hsub : B₁ ∪ B₂ ⊆ ⋃ w, compactVertexBallImage src f₁ w) {p q : E3} (hpq : p ≠ q)
     (hinter : tgtD s ∩ B₁ ∩ B₂ = {p, q}) (hne₁ : ((tgtD s ∩ B₁) \ {p, q}).Nonempty)
     (hne₂ : ((tgtD s ∩ B₂) \ {p, q}).Nonempty) :
     tgtDBd s = tgtD s ∩ B₁ ∪ tgtD s ∩ B₂ ∧

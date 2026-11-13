@@ -69,18 +69,18 @@ theorem piercing_conditions_of_crossings_and_margins
   have hGp : ∀ w, IsPLHomeomorphInto 3 (G w) (Cp w) := fun w =>
     (hG w).mono_of_isPLCellOn (hcpcell w) (hCpCc w)
   obtain ⟨hcellQ, htubeQ, hBbDisjoint, hgraph, htubes, hannuli, hAb₁Disjoint,
-    hmarkers, hforeign, hcells⟩ := section34MarginConditions hprep hGdist
+    hmarkers, hforeign, hcells⟩ := marginConditions hprep hGdist
   have hSpQ : ∀ e, Sp e ⊆ Q (ends e).1 := by
     intro e
     rw [(himages e).1]
     exact (image_mono (hsncc e _ (Or.inl rfl))).trans (hcellQ _)
   have hlocal : LocallyFinite fun e => {y : h '' U | (y : M₂) ∈ Sp e} :=
-    locallyFinite_support_of_section34CutFrame Sp hframe (fun e => (hends e).2.2)
+    locallyFinite_support_of_cutFrame Sp hframe (fun e => (hends e).2.2)
       hSpQ hQlfU
-  have hoverlap := section34OverlapConditions hprep (G := G) (fun w z hz => by
+  have hoverlap := overlapConditions hprep (G := G) (fun w z hz => by
     rw [dist_comm]
     exact hGdist w z (hCpCc w hz))
-  have hmarker := (section34MarkerConditions hprep hGp hGdist).2.2
+  have hmarker := (markerConditions hprep hGp hGdist).2.2
   refine ⟨hG, hcellQ, htubeQ, himages, hlocal, ?_, ?_, ?_, ?_, ?_, hGp, ?_, ?_, hcells,
     hcomponentInside, hcomponentOutside, hcircles, ?_, hcirclesDisjoint,
     hcrossing, hoverlap, hmarker⟩

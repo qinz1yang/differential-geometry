@@ -33,11 +33,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 
 omit [MetricSpace M₂] in
 open Classical in
-theorem section34TetraObstacle_update_subset {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
+theorem tetraObstacle_update_subset {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
     {fbl : SimplexIndex 𝒦 3 → Set M₂} {s : SimplexIndex 𝒦 3} {F Z : Set M₂}
     (hFZ : F ⊆ fbl s ∪ Z) (t : SimplexIndex 𝒦 4) :
-    section34TetraObstacle tgtV (Function.update fbl s F) t ⊆
-      section34TetraObstacle tgtV fbl t ∪ Z := by
+    tetraObstacle tgtV (Function.update fbl s F) t ⊆
+      tetraObstacle tgtV fbl t ∪ Z := by
   classical
   rintro x (hx | hx)
   · exact Or.inl (Or.inl hx)
@@ -52,14 +52,14 @@ theorem section34TetraObstacle_update_subset {tgtV : VertexIndex 𝒦 𝒦' → 
 
 omit [MetricSpace M₂] in
 open Classical in
-theorem section34TetraObstacle_update_of_not_incident
+theorem tetraObstacle_update_of_not_incident
     {tgtV : VertexIndex 𝒦 𝒦' → Set M₂} {fbl : SimplexIndex 𝒦 3 → Set M₂}
     {s : SimplexIndex 𝒦 3} (F : Set M₂) {t : SimplexIndex 𝒦 4}
     (hst : ¬ Incident s.1 t.1) :
-    section34TetraObstacle tgtV (Function.update fbl s F) t =
-      section34TetraObstacle tgtV fbl t := by
+    tetraObstacle tgtV (Function.update fbl s F) t =
+      tetraObstacle tgtV fbl t := by
   classical
-  simp only [section34TetraObstacle]
+  simp only [tetraObstacle]
   congr 1
   refine iUnion₂_congr fun s' hs' => ?_
   have hne : s' ≠ s := by
@@ -73,9 +73,9 @@ theorem Exterior.update_of_subset_union {tgtV : VertexIndex 𝒦 𝒦' → Set M
     {s : SimplexIndex 𝒦 3} {F Z : Set M₂} (hFZ : F ⊆ fbl s ∪ Z)
     (hZH : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 → Z ⊆ interior (H t.1))
     (hr : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 → ∃ r : M₂ → M₂,
-      ContinuousOn r (H t.1 \ section34TetraObstacle tgtV fbl t) ∧
-      MapsTo r (H t.1 \ section34TetraObstacle tgtV fbl t)
-        (H t.1 \ (section34TetraObstacle tgtV fbl t ∪ Z)) ∧
+      ContinuousOn r (H t.1 \ tetraObstacle tgtV fbl t) ∧
+      MapsTo r (H t.1 \ tetraObstacle tgtV fbl t)
+        (H t.1 \ (tetraObstacle tgtV fbl t ∪ Z)) ∧
       (∀ z ∈ frontier (H t.1), r z = z) ∧
       ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
         ∀ y ∈ h '' simplexBody 𝒦' w.1, r y = y) :
@@ -84,32 +84,32 @@ theorem Exterior.update_of_subset_union {tgtV : VertexIndex 𝒦 𝒦' → Set M
   obtain ⟨h1, h2, h3⟩ := hext
   refine ⟨fun t => ?_, h2, fun t w hw y hy hyH => ?_⟩
   · by_cases hst : Incident s.1 t.1
-    · exact (section34TetraObstacle_update_subset hFZ t).trans (union_subset (h1 t) (hZH t hst))
-    · rw [section34TetraObstacle_update_of_not_incident F hst]
+    · exact (tetraObstacle_update_subset hFZ t).trans (union_subset (h1 t) (hZH t hst))
+    · rw [tetraObstacle_update_of_not_incident F hst]
       exact h1 t
   · by_cases hst : Incident s.1 t.1
     · obtain ⟨r, hrc, hrm, hrfr, hrw⟩ := hr t hst
       obtain ⟨hyo, z, hzC, hzfr⟩ := h3 t w hw y hy hyH
-      have hyC : y ∈ H t.1 \ section34TetraObstacle tgtV fbl t := ⟨hyH, hyo⟩
+      have hyC : y ∈ H t.1 \ tetraObstacle tgtV fbl t := ⟨hyH, hyo⟩
       have hyr := hrw w hw y hy
       have hmem := hrm hyC
       rw [hyr] at hmem
-      have hobs := section34TetraObstacle_update_subset (tgtV := tgtV) hFZ t
+      have hobs := tetraObstacle_update_subset (tgtV := tgtV) hFZ t
       refine ⟨fun hyo' => hmem.2 (hobs hyo'), ?_⟩
-      have hCsub : connectedComponentIn (H t.1 \ section34TetraObstacle tgtV fbl t) y ⊆
-          H t.1 \ section34TetraObstacle tgtV fbl t := connectedComponentIn_subset _ _
+      have hCsub : connectedComponentIn (H t.1 \ tetraObstacle tgtV fbl t) y ⊆
+          H t.1 \ tetraObstacle tgtV fbl t := connectedComponentIn_subset _ _
       have hpc : IsPreconnected
-          (r '' connectedComponentIn (H t.1 \ section34TetraObstacle tgtV fbl t) y) :=
+          (r '' connectedComponentIn (H t.1 \ tetraObstacle tgtV fbl t) y) :=
         isPreconnected_connectedComponentIn.image r (hrc.mono hCsub)
-      have hsub : r '' connectedComponentIn (H t.1 \ section34TetraObstacle tgtV fbl t) y ⊆
-          H t.1 \ section34TetraObstacle tgtV (Function.update fbl s F) t := by
+      have hsub : r '' connectedComponentIn (H t.1 \ tetraObstacle tgtV fbl t) y ⊆
+          H t.1 \ tetraObstacle tgtV (Function.update fbl s F) t := by
         rintro _ ⟨x, hx, rfl⟩
         have hx' := hrm (hCsub hx)
         exact ⟨hx'.1, fun hxo => hx'.2 (hobs hxo)⟩
-      have hyimg : y ∈ r '' connectedComponentIn (H t.1 \ section34TetraObstacle tgtV fbl t) y :=
+      have hyimg : y ∈ r '' connectedComponentIn (H t.1 \ tetraObstacle tgtV fbl t) y :=
         ⟨y, mem_connectedComponentIn hyC, hyr⟩
       exact ⟨z, hpc.subset_connectedComponentIn hyimg hsub ⟨z, hzC, hrfr z hzfr⟩, hzfr⟩
-    · rw [section34TetraObstacle_update_of_not_incident F hst]
+    · rw [tetraObstacle_update_of_not_incident F hst]
       exact h3 t w hw y hy hyH
 
 end Exterior
@@ -123,7 +123,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
 
 open Classical in
-theorem section34FaceBallInvariants_update_of_subset_union
+theorem faceBallInvariants_update_of_subset_union
     {tgtV : VertexIndex 𝒦 𝒦' → Set M₂} {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
     (hinv : FaceBallInvariants 𝒦 𝒦' h H tgtV tgtEBd fbl fblBd)
@@ -133,9 +133,9 @@ theorem section34FaceBallInvariants_update_of_subset_union
     (hZs : ∀ s', s' ≠ s → Disjoint Z (fbl s'))
     (hZH : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 → Z ⊆ interior (H t.1))
     (hr : ∀ t : SimplexIndex 𝒦 4, Incident s.1 t.1 → ∃ r : M₂ → M₂,
-      ContinuousOn r (H t.1 \ section34TetraObstacle tgtV fbl t) ∧
-      MapsTo r (H t.1 \ section34TetraObstacle tgtV fbl t)
-        (H t.1 \ (section34TetraObstacle tgtV fbl t ∪ Z)) ∧
+      ContinuousOn r (H t.1 \ tetraObstacle tgtV fbl t) ∧
+      MapsTo r (H t.1 \ tetraObstacle tgtV fbl t)
+        (H t.1 \ (tetraObstacle tgtV fbl t ∪ Z)) ∧
       (∀ z ∈ frontier (H t.1), r z = z) ∧
       ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
         ∀ y ∈ h '' simplexBody 𝒦' w.1, r y = y)
@@ -146,8 +146,8 @@ theorem section34FaceBallInvariants_update_of_subset_union
       ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, y ∈ c.source ∧
         HasPLCurveCrossingOnAt (c '' (frontier (⋃ w, tgtV w) ∩ c.source))
           (c '' (Fb ∩ frontier (⋃ w, tgtV w) ∩ c.source)) (c '' (tgtEBd e ∩ c.source)) (c y))
-    (h7 : CarriesFirstHomologyOnto (Fb ∩ frontier (section34FaceTorus tgtV s))
-      (section34FaceTorus tgtV s))
+    (h7 : CarriesFirstHomologyOnto (Fb ∩ frontier (faceTorus tgtV s))
+      (faceTorus tgtV s))
     (h8 : (Fb ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtEBd e).Finite)
     (h9 : ((fun y => connectedComponentIn (Fb ∩ frontier (⋃ w, tgtV w)) y) ''
       (Fb ∩ frontier (⋃ w, tgtV w))).Finite) :
@@ -203,8 +203,8 @@ theorem section34FaceBallInvariants_update_of_subset_union
     · simpa only [Function.update_self] using h8
     · simpa only [Function.update_of_ne hs] using hc8 s'
   · rcases eq_or_ne s' s with rfl | hs
-    · simpa only [section34TraceComponents, Function.update_self] using h9
-    · simpa only [section34TraceComponents, Function.update_of_ne hs] using hc9 s'
+    · simpa only [traceComponents, Function.update_self] using h9
+    · simpa only [traceComponents, Function.update_of_ne hs] using hc9 s'
 
 end Invariants
 

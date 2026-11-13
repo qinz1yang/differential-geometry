@@ -51,8 +51,8 @@ theorem exists_compactTerminalFaceBalls (hK : K.faces.Finite)
       ∃ g' gBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
         CompactFaceBallInvariants K K' h H tgtV tgtEBd g' gBd' ∧
         (∀ s', s' ≠ s → g' s' = g s' ∧ gBd' s' = gBd s') ∧
-        section34CompactFaceBallRank tgtV tgtEBd gBd' s <
-          section34CompactFaceBallRank tgtV tgtEBd gBd s)
+        compactFaceBallRank tgtV tgtEBd gBd' s <
+          compactFaceBallRank tgtV tgtEBd gBd s)
     (hslide : ∀ (g gBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
       (s : CompactSimplexIndex K 3),
       CompactFaceBallInvariants K K' h H tgtV tgtEBd g gBd →
@@ -60,30 +60,30 @@ theorem exists_compactTerminalFaceBalls (hK : K.faces.Finite)
       ∃ g' gBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
         CompactFaceBallInvariants K K' h H tgtV tgtEBd g' gBd' ∧
         (∀ s', s' ≠ s → g' s' = g s' ∧ gBd' s' = gBd s') ∧
-        section34CompactFaceBallRank tgtV tgtEBd gBd' s <
-          section34CompactFaceBallRank tgtV tgtEBd gBd s) :
+        compactFaceBallRank tgtV tgtEBd gBd' s <
+          compactFaceBallRank tgtV tgtEBd gBd s) :
     ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
       CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl' fblBd' ∧
       (∀ s, ¬ CompactCompression K K' tgtVBd tgtE fbl' fblBd' s) ∧
       ∀ s, ¬ CompactBigonSlide K K' tgtV tgtVBd tgtE tgtEBd fblBd' s := by
   classical
-  have hfin := finite_section34CompactSimplexIndex hK 3
+  have hfin := finite_compactSimplexIndex hK 3
   let _ : Fintype (CompactSimplexIndex K 3) := Fintype.ofFinite _
   have hdrop : ∀ (gBd gBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
       (s : CompactSimplexIndex K 3), (∀ s', s' ≠ s → gBd' s' = gBd s') →
-      section34CompactFaceBallRank tgtV tgtEBd gBd' s <
-        section34CompactFaceBallRank tgtV tgtEBd gBd s →
-      ∑ s', section34CompactFaceBallRank tgtV tgtEBd gBd' s' <
-        ∑ s', section34CompactFaceBallRank tgtV tgtEBd gBd s' := by
+      compactFaceBallRank tgtV tgtEBd gBd' s <
+        compactFaceBallRank tgtV tgtEBd gBd s →
+      ∑ s', compactFaceBallRank tgtV tgtEBd gBd' s' <
+        ∑ s', compactFaceBallRank tgtV tgtEBd gBd s' := by
     intro gBd gBd' s hoff hlt
     refine Finset.sum_lt_sum (fun s' _ => ?_) ⟨s, Finset.mem_univ s, hlt⟩
     by_cases hs : s' = s
     · subst hs
       exact hlt.le
-    · exact (section34CompactFaceBallRank_congr (hoff s' hs)).le
+    · exact (compactFaceBallRank_congr (hoff s' hs)).le
   suffices key : ∀ n : ℕ,
       ∀ g gBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
-        ∑ s', section34CompactFaceBallRank tgtV tgtEBd gBd s' = n →
+        ∑ s', compactFaceBallRank tgtV tgtEBd gBd s' = n →
         CompactFaceBallInvariants K K' h H tgtV tgtEBd g gBd →
         ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
           CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl' fblBd' ∧
@@ -114,21 +114,21 @@ variable {K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
 
 theorem exists_compactApproximation_of_cellDiagram (hK : K.faces.Finite)
     (hK' : K'.faces.Finite)
-    (hsc : ∀ l, IsPLCellOn (section34BoundedDim l) (src l) (srcBd l))
+    (hsc : ∀ l, IsPLCellOn (boundedDim l) (src l) (srcBd l))
     (hsbd : ∀ l, srcBd l = ⋃ m ∈ section34Face src l \ {l}, src m)
     (hsinter : ∀ l m, src l ∩ src m = ⋃ k ∈ section34Face src l ∩ section34Face src m, src k)
-    (hsdim : ∀ l m, src m ⊆ src l → m = l ∨ section34BoundedDim m < section34BoundedDim l)
+    (hsdim : ∀ l m, src m ⊆ src l → m = l ∨ boundedDim m < boundedDim l)
     {tc tcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    (htcell : ∀ l, IsPLCellOn (section34BoundedDim l) (tc l) (tcBd l))
+    (htcell : ∀ l, IsPLCellOn (boundedDim l) (tc l) (tcBd l))
     (htbd : ∀ l, tcBd l = ⋃ m ∈ section34Face src l \ {l}, tc m)
     (htinter : ∀ l m, tc l ∩ tc m = ⋃ k ∈ section34Face src l ∩ section34Face src m, tc k) :
     ∃ F : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
       IsPLHomeomorphInto 3 F (⋃ l, src l) ∧ ∀ l, F '' src l = tc l := by
-  have hfin := finite_section34CompactLabelOf hK hK'
+  have hfin := finite_compactLabelOf hK hK'
   choose Pp rr uu hrr huu hsceq hsbdeq using hsc
   choose Qq ss vv hss hvv htceq htbdeq using htcell
-  refine exists_isPLHomeomorphInto_of_labelledCells section34BoundedDim (section34Face src) Pp Qq
-    rr ss uu vv src tc section34BoundedDim_le_three hrr hss huu hvv hsceq htceq
+  refine exists_isPLHomeomorphInto_of_labelledCells boundedDim (section34Face src) Pp Qq
+    rr ss uu vv src tc boundedDim_le_three hrr hss huu hvv hsceq htceq
     (fun l m hm => hsdim l m hm) ?_ ?_ hsinter htinter ?_ ?_
   · intro l
     rw [← hsbdeq l]
@@ -151,7 +151,7 @@ def plHomeomorphApproximationOnNeighborhood : Prop :=
       ∃ f : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
         IsPLHomeomorphOn f C (f '' C) ∧ ∀ x ∈ C, dist (f x) (h x) < ε
 
-theorem moise341OnNeighborhood (h331 : PLTubeApproximationExtension) :
+theorem pl_ball_embedding_approximation_of_tube_extension (h331 : PLTubeApproximationExtension) :
     plHomeomorphApproximationOnNeighborhood := by
   classical
   intro C V hC hV hCV h hh ε hε
@@ -168,10 +168,10 @@ theorem moise341OnNeighborhood (h331 : PLTubeApproximationExtension) :
   obtain ⟨-, hf₁, -, -, -, -, -, -, -, hcarV, -⟩ := id hgraph
   obtain ⟨-, -, henvAvoid, henvOverlap, henvCar, -, henvExt⟩ := id henv
   have hrim : ∀ s : CompactSimplexIndex K 3,
-      h '' section34CompactSimplexRim s.1 ⊆ interior (fbl₁ s) := fun s =>
-    (image_mono (section34CompactSimplexRim_subset s.1)).trans (hfam₁ s).2.1
+      h '' compactSimplexRim s.1 ⊆ interior (fbl₁ s) := fun s =>
+    (image_mono (compactSimplexRim_subset s.1)).trans (hfam₁ s).2.1
   have hinv₁ : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl₁ fblBd₁ := by
     refine ⟨fun s => (hfam₁ s).1, hrim, fun s w hw => ?_, fun s s' hss => ?_, hgp₁, hgp₂,
       fun s => ?_, hfin₁, hfin₂, fun s t hst => ?_, ?_⟩
@@ -181,18 +181,18 @@ theorem moise341OnNeighborhood (h331 : PLTubeApproximationExtension) :
     · exact compactTraceHomology hgraph henv s (hgen s) (hfam₁ s).1 (hrim s)
         (hfam₁ s).2.2
     · exact (hfam₁ s).2.2.trans (henvCar s t hst)
-    · exact section34CompactExterior_mono (fun s => (hfam₁ s).2.2.trans subset_closure) henvExt
+    · exact compactExterior_mono (fun s => (hfam₁ s).2.2.trans subset_closure) henvExt
   obtain ⟨fbl, fblBd, hinv, hnc, hnb⟩ :=
-    exists_compactTerminalFaceBalls (tgtVBd := section34CompactVertexBallImage srcBd f₁)
-      (tgtE := section34CompactSplitDiskImage src f₁) hKfin hinv₁
+    exists_compactTerminalFaceBalls (tgtVBd := compactVertexBallImage srcBd f₁)
+      (tgtE := compactSplitDiskImage src f₁) hKfin hinv₁
       (fun _ _ s hg hop => by
         obtain ⟨g', gBd', hinv', hoff, hc, hp⟩ :=
           exists_compactCompression hcut hcar hgraph hg s hop
-        exact ⟨g', gBd', hinv', hoff, section34CompactFaceBallRank_lt_of_compression hc hp⟩)
+        exact ⟨g', gBd', hinv', hoff, compactFaceBallRank_lt_of_compression hc hp⟩)
       (fun _ _ s hg hop => by
         obtain ⟨g', gBd', hinv', hoff, hc, hp⟩ :=
           exists_compactBigonSlide hcut hcar hgraph hg s hop
-        exact ⟨g', gBd', hinv', hoff, section34CompactFaceBallRank_lt_of_bigonSlide hc hp⟩)
+        exact ⟨g', gBd', hinv', hoff, compactFaceBallRank_lt_of_bigonSlide hc hp⟩)
   have htrace := compactTrace_of_noOperation hcut hgraph hinv hnc hnb
   obtain ⟨tgtD, tgtDBd, tgtA, tgtABd, tgtP, hdisk⟩ :=
     exists_compactFaceDisks hcut hgraph hinv htrace
@@ -200,11 +200,11 @@ theorem moise341OnNeighborhood (h331 : PLTubeApproximationExtension) :
     exists_compactResidualBalls hcut hcar hgraph hinv htrace hdisk
   have hface := compactSourceFace_iff_cutLe hcut
   set tc : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)) :=
-    section34BoundedCell (section34CompactVertexBallImage src f₁) tgtR
-      (section34CompactSplitDiskImage src f₁) tgtD tgtX tgtA tgtI tgtP tgtO tgtQ with htcdef
+    boundedCell (compactVertexBallImage src f₁) tgtR
+      (compactSplitDiskImage src f₁) tgtD tgtX tgtA tgtI tgtP tgtO tgtQ with htcdef
   set tcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)) :=
-    section34BoundedCell (section34CompactVertexBallImage srcBd f₁) tgtRBd
-      (section34CompactSplitDiskImage srcBd f₁) tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅)
+    boundedCell (compactVertexBallImage srcBd f₁) tgtRBd
+      (compactSplitDiskImage srcBd f₁) tgtDBd tgtXBd tgtABd tgtIBd (fun _ => ∅)
       tgtOBd tgtQBd with htcbddef
   obtain ⟨htbd, htinter⟩ :=
     compactTargetRecognition hcut hgraph hdisk hres hface tc tcBd htcdef htcbddef
@@ -212,23 +212,23 @@ theorem moise341OnNeighborhood (h331 : PLTubeApproximationExtension) :
   obtain ⟨hRcell, hXcell, hIcell, hOcell, hQcell, -, -, -, -, -, -, -, -, -, -, -, -, hresCar,
     -, -, -, -, -, -⟩ := id hres
   have hsubV : ∀ w : CompactVertexIndex K K',
-      src (.vertexBall w) ⊆ section34CompactCutNeighborhood src := fun w =>
+      src (.vertexBall w) ⊆ compactCutNeighborhood src := fun w =>
     subset_iUnion (fun v : CompactVertexIndex K K' => src (.vertexBall v)) w
   have hsubE : ∀ e : CompactEdgeIndex K K',
-      src (.splitDisk e) ⊆ section34CompactCutNeighborhood src := by
+      src (.splitDisk e) ⊆ compactCutNeighborhood src := by
     intro e
     obtain ⟨w, w', -, -, heq⟩ := hends e
     rw [heq]
     exact inter_subset_left.trans (hsubV w)
-  have hVcell : ∀ w, IsPLCellOn 3 (section34CompactVertexBallImage src f₁ w)
-      (section34CompactVertexBallImage srcBd f₁ w) := fun w =>
+  have hVcell : ∀ w, IsPLCellOn 3 (compactVertexBallImage src f₁ w)
+      (compactVertexBallImage srcBd f₁ w) := fun w =>
     (hscell (.vertexBall w)).image (isPLHomeomorphInto_of_isPLHomeomorphOn_of_subset hf₁
       (hscell (.vertexBall w)).isPolyhedron (hsubV w))
-  have hEcell : ∀ e, IsPLCellOn 2 (section34CompactSplitDiskImage src f₁ e)
-      (section34CompactSplitDiskImage srcBd f₁ e) := fun e =>
+  have hEcell : ∀ e, IsPLCellOn 2 (compactSplitDiskImage src f₁ e)
+      (compactSplitDiskImage srcBd f₁ e) := fun e =>
     (hscell (.splitDisk e)).image (isPLHomeomorphInto_of_isPLHomeomorphOn_of_subset hf₁
       (hscell (.splitDisk e)).isPolyhedron (hsubE e))
-  have htcell : ∀ l, IsPLCellOn (section34BoundedDim l) (tc l) (tcBd l) := by
+  have htcell : ∀ l, IsPLCellOn (boundedDim l) (tc l) (tcBd l) := by
     intro l
     cases l with
     | vertexBall w => exact hVcell w
@@ -260,8 +260,8 @@ theorem moise341OnNeighborhood (h331 : PLTubeApproximationExtension) :
         exact hmem.2
       exact h2 h1
     have hhx : h x ∈ h '' src m := ⟨x, hlm hl, rfl⟩
-    rcases section34BoundedDim_eq_three hm3 with ⟨w, rfl⟩ | ⟨t, rfl⟩
-    · obtain ⟨t₀, ht₀, hwt₀⟩ := exists_face_of_section34CompactVertexIndex w
+    rcases boundedDim_eq_three hm3 with ⟨w, rfl⟩ | ⟨t, rfl⟩
+    · obtain ⟨t₀, ht₀, hwt₀⟩ := exists_face_of_compactVertexIndex w
       have hcarw := hcarV w t₀ ht₀ hwt₀
       exact hcarDiam t₀ ht₀ (F x) (interior_subset (hcarw (Or.inr hFx))) (h x)
         (interior_subset (hcarw (Or.inl hhx)))
@@ -269,7 +269,7 @@ theorem moise341OnNeighborhood (h331 : PLTubeApproximationExtension) :
         rw [htetra t]
         exact closure_minimal sdiff_subset (t.1.finite_toSet.isClosed_convexHull ℝ)
       have hstar : convexHull ℝ (t.1 : Set (EuclideanSpace ℝ (Fin 3))) ⊆
-          section34CompactCarrierSupport K t.1 := by
+          compactCarrierSupport K t.1 := by
         obtain ⟨w, hw⟩ : ∃ w, w ∈ t.1 := Finset.card_pos.mp (by rw [t.2.2]; norm_num)
         intro y hy
         exact mem_iUnion₂.mpr ⟨w, Finset.mem_coe.mpr hw, mem_iUnion₂.mpr ⟨t.1, ⟨t.2.1, hw⟩, hy⟩⟩
@@ -280,13 +280,13 @@ theorem moise341OnNeighborhood (h331 : PLTubeApproximationExtension) :
   exact ⟨F, isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hC.isPolyhedron hpl
     (hF.injOn.mono hCsub).bijOn_image, hdist⟩
 
-theorem moise341_of_onNeighborhood (h331 : PLTubeApproximationExtension) : PLBallEmbeddingApproximation := by
+theorem pl_ball_embedding_approximation_of_neighborhood (h331 : PLTubeApproximationExtension) : PLBallEmbeddingApproximation := by
   intro C hC h hcont hinj ε hε
   obtain ⟨p, hp, hpC, hpdist⟩ := exists_isPLBall_subset_interior_dist_lt hC hcont (half_pos hε)
   have hpball : IsPLBall 3 (p '' C) := hC.of_isPLHomeomorphOn hp
   have hemb := isEmbedding_domRestrict_interior_of_continuousOn_injOn
     hC.isPolyhedron.isCompact hcont hinj
-  obtain ⟨g, hg, hgdist⟩ := moise341OnNeighborhood h331 (p '' C) (interior C) hpball
+  obtain ⟨g, hg, hgdist⟩ := pl_ball_embedding_approximation_of_tube_extension h331 (p '' C) (interior C) hpball
     isOpen_interior hpC h hemb (ε / 2) (half_pos hε)
   refine ⟨g ∘ p, ?_, fun x hx => ?_⟩
   · rw [image_comp]

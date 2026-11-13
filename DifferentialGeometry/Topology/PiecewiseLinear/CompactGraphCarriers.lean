@@ -52,7 +52,7 @@ theorem exists_compactGraphCarriers
     (hstar : ∀ v ∈ K.vertices, ∀ x ∈ closedStar M v, dist (h x) (h v) < ε / 100) :
     ∃ H : Finset E3 → Set E3, CompactCarrierControl K h ε H ∧
       ∀ t ∈ K.faces, ∀ v ∈ t,
-        h '' (graphDualCell M (restrict K (section34CompactGraphSkeleton K)) v).space ⊆
+        h '' (graphDualCell M (restrict K (compactGraphSkeleton K)) v).space ⊆
           interior (H t) := by
   classical
   let : DecidableEq E3 := Classical.decEq E3
@@ -79,14 +79,14 @@ theorem exists_compactGraphCarriers
         (dist_triangle_right y z (h c)).trans (by linarith [hrad y hy, hrad z hz])
     exact hdiam.trans_lt (by linarith)
   have hsupport (t : Finset E3) (_ht : t ∈ K.faces) :
-      h '' section34CompactCarrierSupport K t ⊆ X t := by
+      h '' compactCarrierSupport K t ⊆ X t := by
     apply image_mono
     rintro x hx
     obtain ⟨v, hvt, hx⟩ := mem_iUnion₂.mp hx
     obtain ⟨s, hs, hxs⟩ := mem_iUnion₂.mp hx
     exact mem_iUnion₂.mpr ⟨v, hvt, mem_iUnion₂.mpr
       ⟨s, ⟨hKM hs.1, subset_convexHull ℝ _ hs.2⟩, hxs⟩⟩
-  obtain ⟨H, hH, hXH⟩ := exists_section34CompactCarrierControl K hε hsupport
+  obtain ⟨H, hH, hXH⟩ := exists_compactCarrierControl K hε hsupport
     (fun t _ => hXb t) hXd
   refine ⟨H, hH, fun t ht v hv => (image_mono ?_).trans (hXH t ht)⟩
   exact (graphDualCell_space_subset_closedStar M _ v).trans

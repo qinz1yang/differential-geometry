@@ -26,15 +26,15 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 theorem intrinsic_trace_circle_inter_splitDiskBoundary_nonempty
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (s : SimplexIndex 𝒦 3) {P J : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
-    (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
+    (hUP : u '' P = faceTorus (vertexBallImage src f₁) s)
     (hJ : IsPLSphere 1 J) (hJΘ : J ⊆ frontier P)
     (hcarry : CarriesFirstHomologyOnto (u '' J)
-      (section34FaceTorus (section34VertexBallImage src f₁) s))
+      (faceTorus (vertexBallImage src f₁) s))
     (e : EdgeIndex 𝒦 𝒦') (he : Incident e.1 s.1) :
-    ((u '' J) ∩ section34SplitDiskImage srcBd f₁ e).Nonempty := by
+    ((u '' J) ∩ splitDiskImage srcBd f₁ e).Nonempty := by
   obtain ⟨M, Q, f, hf, p, eJ, eQ, -, hQ, -, hmarked, honto, -⟩ :=
     exists_primitive_intrinsic_marked_meridian_coordinates hcut hf₁ s hP hu hUP hJ hJΘ hcarry
   let φ := (Homeomorph.Set.prod M Q).symm.trans hf.homeomorph
@@ -44,7 +44,7 @@ theorem intrinsic_trace_circle_inter_splitDiskBoundary_nonempty
   have hρ : Function.Surjective ρ :=
     hQ.surjective_of_fundamentalGroup_map_surjective ρ ⟨a, ha⟩ (honto ⟨a, ha⟩)
   obtain ⟨x, hx⟩ := hρ (p ⟨e, he⟩)
-  have hxg : (x : E3) ∈ Function.invFunOn u P '' section34SplitDiskImage srcBd f₁ e := by
+  have hxg : (x : E3) ∈ Function.invFunOn u P '' splitDiskImage srcBd f₁ e := by
     rw [hmarked ⟨e, he⟩]
     let z := (⟨(x : E3), hJΘ x.property⟩ : frontier P)
     have hx' : (φ.symm z).2 = p ⟨e, he⟩ := hx

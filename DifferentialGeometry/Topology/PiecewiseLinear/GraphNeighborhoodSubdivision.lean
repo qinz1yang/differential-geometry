@@ -24,7 +24,7 @@ theorem locallyFinite_simplexBody_subtype (𝒦 : LocallyFinitePLPieceIn Ea 3 M 
     LocallyFinite fun s : 𝒦.complex.faces =>
       (Subtype.val : U → M) ⁻¹' simplexBody 𝒦 s.1 := by
   intro x
-  obtain ⟨V, hV, hfin⟩ := (locallyFinite_section34CarrierSupport 𝒦).2 x.1 x.2
+  obtain ⟨V, hV, hfin⟩ := (locallyFinite_carrierSupport 𝒦).2 x.1 x.2
   refine ⟨Subtype.val ⁻¹' V, continuous_subtype_val.continuousAt.preimage_mem_nhds hV, ?_⟩
   refine (hfin.preimage Subtype.val_injective.injOn).subset ?_
   rintro s ⟨y, hy, hyV⟩

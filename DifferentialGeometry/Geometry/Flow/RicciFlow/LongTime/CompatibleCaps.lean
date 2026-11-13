@@ -126,7 +126,7 @@ theorem enhancedConclusion_of_chain_compatible {pBase : CutoffParameters}
     h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18,
     compatibleCapsSupply_of_astra records h7 hδ0, h20⟩
 
-theorem a12EnhancedFull_of_chain_with_delta_le {pBase : CutoffParameters}
+theorem enhanced_surgery_full_existence_of_chain_with_delta_le {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})
@@ -150,7 +150,7 @@ theorem a12EnhancedFull_of_chain_with_delta_le {pBase : CutoffParameters}
     enhancedSurgeryFullExistence P g := by
   obtain ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,
     h13, h14, h15, h16, h17, h18, hδ0, h20⟩ := hext
-  exact a12EnhancedFull_of_chain hP3 hprof ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3,
+  exact enhanced_surgery_full_existence_of_chain hP3 hprof ⟨S, F, q, κ, records, ε, C1, C2, h1, h2, h3,
     h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18,
     compatibleCapsSupply_of_astra records h7 hδ0, h20⟩
 

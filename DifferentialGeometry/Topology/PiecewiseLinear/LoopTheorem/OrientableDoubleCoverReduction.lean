@@ -218,22 +218,22 @@ theorem orientableCoverReductionStatement : OrientableCoverReductionStatement :=
   rw [← (ε.finite_fiber y).cast_ncard_eq, ← Nat.card_coe_set_eq, ε.card_fiber]
   rfl
 
-theorem moise252_of_lemmaTwoOrientable (lemmaTwo : LemmaTwoBufferedOrientableStatement) :
+theorem orientable_loop_theorem_of_lemma_two_orientable (lemmaTwo : LemmaTwoBufferedOrientableStatement) :
     OrientableLoopTheorem :=
-  moise252_of_lemmaTwoBufferedOrientable orientableCoverReductionStatement lemmaTwo
+  orientable_loop_theorem_of_lemma_two_buffered_orientable orientableCoverReductionStatement lemmaTwo
 
-theorem moise304_of_lemmaTwoOrientable (lemmaTwo : LemmaTwoBufferedOrientableStatement) :
+theorem spherical_shell_contains_separating_pl_sphere_of_lemma_two_orientable (lemmaTwo : LemmaTwoBufferedOrientableStatement) :
     SphericalShellContainsSeparatingPLSphere :=
-  moise304_of_lemmaTwoBufferedOrientable orientableCoverReductionStatement lemmaTwo
+  spherical_shell_contains_separating_pl_sphere_of_lemma_two_buffered_orientable orientableCoverReductionStatement lemmaTwo
 
-theorem moise305_tame_of_lemmaTwoOrientable (lemmaTwo : LemmaTwoBufferedOrientableStatement) :
+theorem bicollared_nested_cells_contain_pl_ball_of_lemma_two_orientable (lemmaTwo : LemmaTwoBufferedOrientableStatement) :
     BicollaredNestedCellsContainPLBall :=
-  moise305_tame_of_lemmaTwoBufferedOrientable orientableCoverReductionStatement lemmaTwo
+  bicollared_nested_cells_contain_pl_ball_of_lemma_two_buffered_orientable orientableCoverReductionStatement lemmaTwo
 
-theorem moise304_of_generalPositionBuffered_of_descentStepOrientable
+theorem spherical_shell_contains_separating_pl_sphere_of_general_position_buffered_and_descent
     (generalPosition : GeneralPositionInDoubleBufferedStatement)
     (descentStep : DescentStepOrientableStatement) : SphericalShellContainsSeparatingPLSphere :=
-  moise304_of_generalPosition_of_descentStepOrientable orientableCoverReductionStatement
+  spherical_shell_contains_separating_pl_sphere_of_general_position_and_descent orientableCoverReductionStatement
     generalPosition descentStep
 
 end DifferentialGeometry.Topology.PiecewiseLinear

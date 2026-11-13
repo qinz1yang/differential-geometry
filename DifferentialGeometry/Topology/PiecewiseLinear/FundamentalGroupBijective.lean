@@ -233,7 +233,7 @@ theorem section33_fundamentalGroup_map_bijective_of_isTube
     refine Eq.trans ?_ hγ
     exact (Path.Homotopic.Quotient.eq.mpr hσ).symm
   have hinjSW : Function.Injective (FundamentalGroup.map ιSW x) :=
-    injective_fundamentalGroup_map_of_moise264Orientable h264 finrank_euclideanSpace_fin hBman
+    injective_fundamentalGroup_map_of_unbuffered_orientable_loop_theorem h264 finrank_euclideanSpace_fin hBman
       (hFr ▸ hXc) hFr.symm hWo hSW (fun Δ r hr hΔ hmeet hb => by
         by_contra hnn
         exact hnoLTD Δ ⟨r, hr, hΔ, hmeet, hb, hnn⟩) x

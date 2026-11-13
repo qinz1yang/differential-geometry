@@ -101,7 +101,7 @@ theorem exists_initialControl (P : OrientedThreeStage.{u}) (g : P.Metric) :
   obtain ⟨a₀, -, hctrl, -⟩ := makeInitial P g
   exact ⟨a₀, hctrl⟩
 
-theorem a12EnhancedFull_of_gaps (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_gaps (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εK : ClosedBirthConstants → ℝ) (hεK : ∀ Γ, 0 < εK Γ)
     (hpbase : ∃ (Cdist : ℝ≥0) (Γ : ClosedBirthConstants), ∀ εReserve : ℝ, 0 < εReserve →
       ∃ (pB : CutoffParameters) (prepared : ClosedBirthPreparedClass pB Γ P g 1),
@@ -235,7 +235,7 @@ theorem a12EnhancedFull_of_gaps (P : OrientedThreeStage.{u}) (g : P.Metric)
     fun n => ((T.extension n).accuracy_le_cap).trans (hQ n).2
   have hS17 := compatibleCapsSupply_of_eventDelta records
     (eventDelta_of_accuracy T.toChain (1 / 8646) hacc17 F q hdelta)
-  exact a12EnhancedFull_of_chain hP3 hprof ⟨T.toChain, F, q, κ, records, Γ.epsilon,
+  exact enhanced_surgery_full_existence_of_chain hP3 hprof ⟨T.toChain, F, q, κ, records, Γ.epsilon,
     max Γ.C1s Γ.Cbirth, max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ)), hTower, rfl,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ, hκanti, hδanti, hρanti, hcan, hnc, hδlim,
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17,

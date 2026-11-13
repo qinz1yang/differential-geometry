@@ -24,11 +24,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {U : Set M}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
-theorem section34GraphResidualCell_subset_iff
+theorem graphResidualCell_subset_iff
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     {s t : Finset Ea} (hs : s ∈ 𝒦.complex.faces) (ht : t ∈ 𝒦.complex.faces)
     (hcard : 3 ≤ s.card) :
-    section34GraphResidualCell 𝒦 𝒦' s ⊆ section34GraphResidualCell 𝒦 𝒦' t ↔ s ⊆ t := by
+    graphResidualCell 𝒦 𝒦' s ⊆ graphResidualCell 𝒦 𝒦' t ↔ s ⊆ t := by
   classical
   constructor
   · intro hst v hvs
@@ -37,8 +37,8 @@ theorem section34GraphResidualCell_subset_iff
       (Finset.singleton_subset_iff.mpr hvs) (by simp : ({v} : Finset Ea).card ≤ 3) hcard
     have hqne : q.Nonempty := Finset.card_pos.mp (by omega)
     have hq := 𝒦.complex.down_closed hs hqs hqne
-    have hqR : section34GraphResidualCell 𝒦 𝒦' q ⊆ section34GraphResidualCell 𝒦 𝒦' s :=
-      section34GraphResidualCell_mono_of_incident fun x hx =>
+    have hqR : graphResidualCell 𝒦 𝒦' q ⊆ graphResidualCell 𝒦 𝒦' s :=
+      graphResidualCell_mono_of_incident fun x hx =>
         subset_convexHull ℝ _ (hqs hx)
     have hqIt : (q ∩ t).card ≤ 2 := by
       have hne : q ∩ t ≠ q := fun heq =>
@@ -46,66 +46,66 @@ theorem section34GraphResidualCell_subset_iff
       have hlt := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr
         ⟨Finset.inter_subset_left, hne⟩)
       omega
-    have hem : section34GraphResidualCell 𝒦 𝒦' (q ∩ t) = ∅ := by
+    have hem : graphResidualCell 𝒦 𝒦' (q ∩ t) = ∅ := by
       rcases (q ∩ t).eq_empty_or_nonempty with hqt | hqt
-      · simp [hqt, section34GraphResidualCell, simplexBody]
-      · exact section34GraphResidualCell_eq_empty_of_card_le_two hsub hmap
+      · simp [hqt, graphResidualCell, simplexBody]
+      · exact graphResidualCell_eq_empty_of_card_le_two hsub hmap
           (𝒦.complex.down_closed hq Finset.inter_subset_left hqt) hqIt
-    obtain ⟨B, hB⟩ := exists_isPLCellOn_section34GraphResidualTriangle hsub hmap
+    obtain ⟨B, hB⟩ := exists_isPLCellOn_graphResidualTriangle hsub hmap
       (⟨q, hq, hqcard⟩ : SimplexIndex 𝒦 3)
     obtain ⟨x, hx⟩ := hB.nonempty
-    have hxI : x ∈ section34GraphResidualCell 𝒦 𝒦' q ∩ section34GraphResidualCell 𝒦 𝒦' t :=
+    have hxI : x ∈ graphResidualCell 𝒦 𝒦' q ∩ graphResidualCell 𝒦 𝒦' t :=
       ⟨hx, hst (hqR hx)⟩
-    rw [section34GraphResidualCell_inter hsub hmap hq ht, hem] at hxI
+    rw [graphResidualCell_inter hsub hmap hq ht, hem] at hxI
     exact hxI
   · intro hst
-    exact section34GraphResidualCell_mono_of_incident fun x hx =>
+    exact graphResidualCell_mono_of_incident fun x hx =>
       subset_convexHull ℝ _ (hst hx)
 
-theorem section34GraphResidualCell_not_subset_vertex_union
+theorem graphResidualCell_not_subset_vertex_union
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) (hcard : 3 ≤ t.card) :
-    ¬ section34GraphResidualCell 𝒦 𝒦' t ⊆
-      ⋃ w : VertexIndex 𝒦 𝒦', section34GraphVertexCell 𝒦 𝒦' w := by
+    ¬ graphResidualCell 𝒦 𝒦' t ⊆
+      ⋃ w : VertexIndex 𝒦 𝒦', graphVertexCell 𝒦 𝒦' w := by
   obtain ⟨s, hst, hscard⟩ := Finset.exists_subset_card_eq hcard
   have hs := 𝒦.complex.down_closed ht hst (Finset.card_pos.mp (by omega : 0 < s.card))
-  have hRs : section34GraphResidualCell 𝒦 𝒦' s ⊆ section34GraphResidualCell 𝒦 𝒦' t :=
-    section34GraphResidualCell_mono_of_incident fun x hx =>
+  have hRs : graphResidualCell 𝒦 𝒦' s ⊆ graphResidualCell 𝒦 𝒦' t :=
+    graphResidualCell_mono_of_incident fun x hx =>
       subset_convexHull ℝ _ (hst hx)
-  obtain ⟨B, hB⟩ := exists_isPLCellOn_section34GraphResidualTriangle hsub hmap
+  obtain ⟨B, hB⟩ := exists_isPLCellOn_graphResidualTriangle hsub hmap
     (⟨s, hs, hscard⟩ : SimplexIndex 𝒦 3)
   obtain ⟨x, hx⟩ := closure_nonempty_iff.mp hB.nonempty
   intro h
   exact hx.2 (h (hRs (subset_closure hx)))
 
-theorem section34GraphResidualTetrahedron_subset_iff
+theorem graphResidualTetrahedron_subset_iff
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (s t : SimplexIndex 𝒦 4) :
-    section34GraphResidualCell 𝒦 𝒦' s.1 ⊆ section34GraphResidualCell 𝒦 𝒦' t.1 ↔ s = t := by
-  rw [section34GraphResidualCell_subset_iff hsub hmap s.2.1 t.2.1 (by omega)]
+    graphResidualCell 𝒦 𝒦' s.1 ⊆ graphResidualCell 𝒦 𝒦' t.1 ↔ s = t := by
+  rw [graphResidualCell_subset_iff hsub hmap s.2.1 t.2.1 (by omega)]
   exact ⟨fun h => Subtype.ext (Finset.eq_of_subset_of_card_le h (by rw [s.2.2, t.2.2])),
     fun h => h ▸ subset_rfl⟩
 
-theorem section34GraphCutFamily_subset_strict_on_tetrahedra
+theorem graphCutFamily_subset_strict_on_tetrahedra
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (t : SimplexIndex 𝒦 4) (l : CutLabelOf 𝒦 𝒦')
-    (h : section34GraphCutFamily 𝒦 𝒦' (.tetraBall t) ⊆ section34GraphCutFamily 𝒦 𝒦' l) :
+    (h : graphCutFamily 𝒦 𝒦' (.tetraBall t) ⊆ graphCutFamily 𝒦 𝒦' l) :
     (.tetraBall t : CutLabelOf 𝒦 𝒦') = l := by
-  let C := section34GraphVertexCell 𝒦 𝒦'
+  let C := graphVertexCell 𝒦 𝒦'
   let N := ⋃ w, C w
-  have hRN : ¬ section34GraphResidualCell 𝒦 𝒦' t.1 ⊆ N :=
-    section34GraphResidualCell_not_subset_vertex_union hsub hmap t.2.1 (by omega)
-  have hEN (e : EdgeIndex 𝒦 𝒦') : section34GraphSplitCell 𝒦 𝒦' e ⊆ N := by
-    obtain ⟨w, z, -, -, heq⟩ := exists_section34GraphSplitCell_endpoints hsub hmap e
+  have hRN : ¬ graphResidualCell 𝒦 𝒦' t.1 ⊆ N :=
+    graphResidualCell_not_subset_vertex_union hsub hmap t.2.1 (by omega)
+  have hEN (e : EdgeIndex 𝒦 𝒦') : graphSplitCell 𝒦 𝒦' e ⊆ N := by
+    obtain ⟨w, z, -, -, heq⟩ := exists_graphSplitCell_endpoints hsub hmap e
     exact (heq.subset.trans inter_subset_left).trans (subset_iUnion C w)
   cases l with
   | vertexBall w => exact (hRN (h.trans (subset_iUnion C w))).elim
   | tetraBall s =>
       exact congrArg Label.tetraBall
-        ((section34GraphResidualTetrahedron_subset_iff hsub hmap t s).mp h)
+        ((graphResidualTetrahedron_subset_iff hsub hmap t s).mp h)
   | splitDisk e => exact (hRN (h.trans (hEN e))).elim
   | faceDisk s =>
-      have hts := (section34GraphResidualCell_subset_iff hsub hmap t.2.1 s.2.1
+      have hts := (graphResidualCell_subset_iff hsub hmap t.2.1 s.2.1
         (by omega)).mp h
       have hle := Finset.card_le_card hts
       rw [t.2.2, s.2.2] at hle

@@ -23,7 +23,7 @@ variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 private theorem mem_section34CompactFaceTorus_iff
     {tgtV : CompactVertexIndex K K' → Set E3}
     {s : CompactSimplexIndex K 3} {y : E3} :
-    y ∈ section34CompactFaceTorus tgtV s ↔
+    y ∈ compactFaceTorus tgtV s ↔
       ∃ w, Incident w.1 s.1 ∧ y ∈ tgtV w := by
   constructor
   · intro hy
@@ -36,17 +36,17 @@ private theorem mem_section34CompactFaceTorus_iff
 
 theorem CompactFaceBallInvariants.inter_frontier_faceTorus_eq
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src)) (s : CompactSimplexIndex K 3) :
-    fblBd s ∩ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) =
-      fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w) := by
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src)) (s : CompactSimplexIndex K 3) :
+    fblBd s ∩ frontier (compactFaceTorus (compactVertexBallImage src f₁) s) =
+      fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w) := by
   classical
-  have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 1
+  have := finite_compactGraphIndex hcut.2.2.1 (compactGraphSkeleton K) 1
   let O := (⋃ w ∈ {w : CompactVertexIndex K K' | ¬ Incident w.1 s.1},
-    section34CompactVertexBallImage src f₁ w)ᶜ
+    compactVertexBallImage src f₁ w)ᶜ
   have hO : IsOpen O :=
     ((Set.toFinite _).isClosed_biUnion fun w _ =>
       (hcut.isPLCellOn_vertexBallImage hf₁ w).isCompact.isClosed).isOpen_compl
@@ -55,8 +55,8 @@ theorem CompactFaceBallInvariants.inter_frontier_faceTorus_eq
     obtain ⟨w, hw, hyw⟩ := mem_iUnion₂.mp hbad
     have hyP := (hinv.1 s).boundary_subset hy
     exact Set.notMem_empty y (hinv.2.2.1 s w hw ▸ ⟨hyP, hyw⟩)
-  have hNO : (⋃ w, section34CompactVertexBallImage src f₁ w) ∩ O =
-      section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s ∩ O := by
+  have hNO : (⋃ w, compactVertexBallImage src f₁ w) ∩ O =
+      compactFaceTorus (compactVertexBallImage src f₁) s ∩ O := by
     ext y
     constructor
     · rintro ⟨hy, hyO⟩
@@ -67,8 +67,8 @@ theorem CompactFaceBallInvariants.inter_frontier_faceTorus_eq
     · rintro ⟨hy, hyO⟩
       obtain ⟨w, -, hyw⟩ := mem_section34CompactFaceTorus_iff.mp hy
       exact ⟨mem_iUnion.mpr ⟨w, hyw⟩, hyO⟩
-  have hfront : frontier (⋃ w, section34CompactVertexBallImage src f₁ w) ∩ O =
-      frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) ∩ O := by
+  have hfront : frontier (⋃ w, compactVertexBallImage src f₁ w) ∩ O =
+      frontier (compactFaceTorus (compactVertexBallImage src f₁) s) ∩ O := by
     rw [← frontier_inter_open_inter hO, hNO, frontier_inter_open_inter hO]
   ext y
   constructor
@@ -79,29 +79,29 @@ theorem CompactFaceBallInvariants.inter_frontier_faceTorus_eq
 
 theorem exists_finite_trace_circles_of_crossings
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd) (s : CompactSimplexIndex K 3) :
     ∃ (ι : Type) (_ : Finite ι) (J : ι → Set E3), (∀ i, IsPLSphere 1 (J i)) ∧
       (Pairwise fun i j => Disjoint (J i) (J j)) ∧
-      fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w) = ⋃ i, J i ∧
+      fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w) = ⋃ i, J i ∧
       fblBd s ∩ frontier
-        (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) = ⋃ i, J i := by
-  have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 1
-  have hV : ∀ w, IsPLBall 3 (section34CompactVertexBallImage src f₁ w) :=
+        (compactFaceTorus (compactVertexBallImage src f₁) s) = ⋃ i, J i := by
+  have := finite_compactGraphIndex hcut.2.2.1 (compactGraphSkeleton K) 1
+  have hV : ∀ w, IsPLBall 3 (compactVertexBallImage src f₁ w) :=
     fun w => (hcut.isPLCellOn_vertexBallImage hf₁ w).isPLBall_three
-  have hN : IsPolyhedron (⋃ w, section34CompactVertexBallImage src f₁ w) :=
+  have hN : IsPolyhedron (⋃ w, compactVertexBallImage src f₁ w) :=
     IsPolyhedron.iUnion fun w => (hV w).isPolyhedron
   have hP : IsPLSphere 2 (fblBd s) := by
     rw [(hinv.1 s).boundary_eq_frontier]
     exact (hinv.1 s).isPLBall_three.isPLSphere_frontier
-  have hreg : ∀ x ∈ frontier (⋃ w, section34CompactVertexBallImage src f₁ w),
-      x ∈ closure (interior (⋃ w, section34CompactVertexBallImage src f₁ w)) := by
+  have hreg : ∀ x ∈ frontier (⋃ w, compactVertexBallImage src f₁ w),
+      x ∈ closure (interior (⋃ w, compactVertexBallImage src f₁ w)) := by
     intro x hx
     obtain ⟨w, hxw⟩ := mem_iUnion.mp (hN.isClosed.frontier_subset hx)
-    have hxcl : x ∈ closure (interior (section34CompactVertexBallImage src f₁ w)) := by
+    have hxcl : x ∈ closure (interior (compactVertexBallImage src f₁ w)) := by
       rw [(hV w).closure_interior]
       exact hxw
     exact closure_mono (interior_mono (subset_iUnion _ w)) hxcl

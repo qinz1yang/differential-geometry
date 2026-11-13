@@ -18,8 +18,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 theorem CompactCutStep.dim_succ
     {K K' : Geometry.SimplicialComplex ℝ E3}
     {m l : CompactLabelOf K K'} (h : CompactCutStep m l) :
-    section34BoundedDim l = section34BoundedDim m + 1 := by
-  cases m <;> cases l <;> simp_all [CompactCutStep, section34BoundedDim]
+    boundedDim l = boundedDim m + 1 := by
+  cases m <;> cases l <;> simp_all [CompactCutStep, boundedDim]
 
 section Frame
 
@@ -34,7 +34,7 @@ theorem CompactCutFrame.srcBd_subset_src
 
 theorem CompactCutFrame.srcBd_eq_frontier_of_dim_three
     (hcut : CompactCutFrame C K K' src srcBd)
-    {l : CompactLabelOf K K'} (hl : section34BoundedDim l = 3) :
+    {l : CompactLabelOf K K'} (hl : boundedDim l = 3) :
     srcBd l = frontier (src l) := by
   obtain ⟨_, _, _, _, _, _, hcell, _⟩ := hcut
   have h3 : IsPLCellOn 3 (src l) (srcBd l) := by simpa only [hl] using hcell l
@@ -45,8 +45,8 @@ theorem CompactCutFrame.eq_of_src_eq
     {l m : CompactLabelOf K K'} (h : src l = src m) : l = m := by
   have hcut' := hcut
   obtain ⟨_, _, _, _, _, _, hcell, _⟩ := hcut
-  have hm : IsPLCellOn (section34BoundedDim m) (src l) (srcBd m) := h ▸ hcell m
-  have hdim : section34BoundedDim l = section34BoundedDim m := (hcell l).dim_eq hm
+  have hm : IsPLCellOn (boundedDim m) (src l) (srcBd m) := h ▸ hcell m
+  have hdim : boundedDim l = boundedDim m := (hcell l).dim_eq hm
   exact hcut'.eq_of_subset_of_dim_le (by rw [h]) (le_of_eq hdim.symm)
 
 end Frame

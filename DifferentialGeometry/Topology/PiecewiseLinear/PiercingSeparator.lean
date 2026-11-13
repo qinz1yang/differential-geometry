@@ -92,7 +92,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_piercing_circle_separating_first_ends
+theorem exists_piercing_circle_separating_first_ends
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -101,7 +101,7 @@ theorem exists_section34_piercing_circle_separating_first_ends
       ((Subtype.val : (G (ends e).1 '' CpBd (ends e).1) → M₂) ⁻¹' Pg e i)
       (Subtype.val ⁻¹' (G (ends e).1 '' Ab₀ e))
       (Subtype.val ⁻¹' (G (ends e).1 '' Ab₁ e)) := by
-  have hann := (section34_piercing_annuli hprep hpack e).1
+  have hann := (piercing_annuli hprep hpack e).1
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAa, hBb, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, hbound, hside, -, -, hG, -, -, -, -, -, htrace, hPg,
     hdisj, -⟩ := hpack

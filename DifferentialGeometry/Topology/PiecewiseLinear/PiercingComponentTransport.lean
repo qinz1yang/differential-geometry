@@ -51,7 +51,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_piercing_components_of_preserving_first_cell
+theorem piercing_components_of_preserving_first_cell
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') (φ : M₂ ≃ₜ M₂)
     (hcell : φ '' (G (ends e).1 '' Cp (ends e).1) = G (ends e).1 '' Cp (ends e).1)

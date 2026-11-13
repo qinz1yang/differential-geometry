@@ -183,7 +183,7 @@ namespace ObservedHistory
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
 
-theorem rescale_left_lt_iff_P6N {μ T r b : ℝ} (hμ : 0 < μ) :
+theorem rescale_left_lt_iff {μ T r b : ℝ} (hμ : 0 < μ) :
     T / μ - (r / Real.sqrt μ) ^ 2 < b / μ ↔ T - r ^ 2 < b := by
   rw [div_pow, Real.sq_sqrt hμ.le, ← sub_div]
   exact div_lt_div_iff_of_pos_right hμ
@@ -218,7 +218,7 @@ def IncomingBackwardNeck.rescale {δ : ℝ} {k : ℕ}
     change 0 ≤ H.time i.succ / μ - (r / Real.sqrt μ) ^ 2
     rw [div_pow, Real.sq_sqrt hμ.le, ← sub_div]
     exact div_nonneg B.left_nonneg hμ.le
-  stageChart := fun j hj ha => B.stageChart j hj ((rescale_left_lt_iff_P6N hμ).mp ha)
+  stageChart := fun j hj ha => B.stageChart j hj ((rescale_left_lt_iff hμ).mp ha)
   stageChart_smooth := fun j hj ha => B.stageChart_smooth j hj _
   terminal_chart := by
     intro ha x
@@ -226,8 +226,8 @@ def IncomingBackwardNeck.rescale {δ : ℝ} {k : ℕ}
       (OrientedThreeStage.IncomingSlab.TerminalLimitMetric.rescaleNeck_chart_val _ _ _ _ x).symm
   crossing := by
     intro j hj next ha hn x
-    exact B.crossing j hj ((rescale_left_lt_iff_P6N hμ).mp ha)
-      ((rescale_left_lt_iff_P6N hμ).mp hn) x
+    exact B.crossing j hj ((rescale_left_lt_iff hμ).mp ha)
+      ((rescale_left_lt_iff hμ).mp hn) x
   metric := B.metric
   terminal_metric := by
     rw [B.terminal_metric]
@@ -237,7 +237,7 @@ def IncomingBackwardNeck.rescale {δ : ℝ} {k : ℕ}
     intro j hj ha v hv h1 h2 x V W
     have h1' := (rescale_le_iff_P6N hμ).mp h1
     have h2' := (rescale_lt_iff_P6N hμ).mp h2
-    rw [B.metric_on_slab j hj ((rescale_left_lt_iff_P6N hμ).mp ha) v hv h1' h2' x V W]
+    rw [B.metric_on_slab j hj ((rescale_left_lt_iff hμ).mp ha) v hv h1' h2' x V W]
     change _ = ((r / Real.sqrt μ) ^ 2)⁻¹ *
       (((H.event j).rescale μ hμ).incoming.flow.base.metric
         (H.time i.succ / μ + (r / Real.sqrt μ) ^ 2 * v)).inner _ _ _

@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_modified_second_boundary_trace_nonempty
+theorem modified_second_boundary_trace_nonempty
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -37,12 +37,12 @@ theorem section34_modified_second_boundary_trace_nonempty
     have heq := congrArg Ψ.symm (hfix hx)
     simpa only [Homeomorph.symm_apply_apply, id_eq] using heq.symm
   obtain ⟨x, ⟨y, hy, hyx⟩, hxB⟩ :=
-    section34_modified_first_boundary_trace_nonempty hprep hpack e Ψ.symm hinv
+    modified_first_boundary_trace_nonempty hprep hpack e Ψ.symm hinv
   refine ⟨Ψ x, ?_, mem_image_of_mem Ψ hxB⟩
   rw [← hyx, Ψ.apply_symm_apply]
   exact hy
 
-theorem section34_retained_trace_nonempty
+theorem retained_trace_nonempty
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -52,7 +52,7 @@ theorem section34_retained_trace_nonempty
     (htrace : G (ends e).1 '' CpBd (ends e).1 ∩
       Ψ '' (G (ends e).2 '' CpBd (ends e).2) = ⋃ k : I, Γ k.1) :
     I.Nonempty := by
-  obtain ⟨x, hx⟩ := section34_modified_second_boundary_trace_nonempty hprep hpack e Ψ hfix
+  obtain ⟨x, hx⟩ := modified_second_boundary_trace_nonempty hprep hpack e Ψ hfix
   obtain ⟨k, -⟩ := mem_iUnion.mp (htrace.subset hx)
   exact ⟨k.1, k.2⟩
 

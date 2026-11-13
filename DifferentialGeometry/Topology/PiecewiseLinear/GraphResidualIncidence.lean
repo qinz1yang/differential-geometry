@@ -20,41 +20,41 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
-theorem section34GraphResidualCell_mono_of_incident {s t : Finset Ea}
+theorem graphResidualCell_mono_of_incident {s t : Finset Ea}
     (hst : Incident s t) :
-    section34GraphResidualCell 𝒦 𝒦' s ⊆ section34GraphResidualCell 𝒦 𝒦' t := by
+    graphResidualCell 𝒦 𝒦' s ⊆ graphResidualCell 𝒦 𝒦' t := by
   apply closure_mono
   apply sdiff_subset_sdiff_left
   exact image_mono (convexHull_min hst (convex_convexHull ℝ (t : Set Ea)))
 
 variable [T2Space M]
 
-theorem section34GraphResidualCell_subset_carrierSupport {t : Finset Ea}
+theorem graphResidualCell_subset_carrierSupport {t : Finset Ea}
     (ht : t ∈ 𝒦.complex.faces) :
-    section34GraphResidualCell 𝒦 𝒦' t ⊆ CarrierSupport 𝒦 t := by
+    graphResidualCell 𝒦 𝒦' t ⊆ CarrierSupport 𝒦 t := by
   obtain ⟨a, ha⟩ := 𝒦.complex.nonempty_of_mem_faces ht
   intro x hx
   exact mem_iUnion₂.mpr ⟨a, ha, mem_iUnion₂.mpr
-    ⟨t, ⟨ht, ha⟩, section34GraphResidualCell_subset_simplexBody ht hx⟩⟩
+    ⟨t, ⟨ht, ha⟩, graphResidualCell_subset_simplexBody ht hx⟩⟩
 
-theorem section34GraphResidualCell_inter_vertex_eq_empty_of_not_incident
+theorem graphResidualCell_inter_vertex_eq_empty_of_not_incident
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) (w : VertexIndex 𝒦 𝒦')
     (hnot : ¬ Incident w.1 t) :
-    section34GraphResidualCell 𝒦 𝒦' t ∩ section34GraphVertexCell 𝒦 𝒦' w = ∅ := by
+    graphResidualCell 𝒦 𝒦' t ∩ graphVertexCell 𝒦 𝒦' w = ∅ := by
   apply eq_empty_iff_forall_notMem.mpr
   rintro x ⟨hxR, hxC⟩
-  exact hnot ((section34GraphVertexCell_inter_simplexBody_nonempty_iff hsub hmap w ht).mp
-    ⟨x, hxC, section34GraphResidualCell_subset_simplexBody ht hxR⟩)
+  exact hnot ((graphVertexCell_inter_simplexBody_nonempty_iff hsub hmap w ht).mp
+    ⟨x, hxC, graphResidualCell_subset_simplexBody ht hxR⟩)
 
-theorem section34GraphResidualCell_inter_split_eq_empty_of_not_incident
+theorem graphResidualCell_inter_split_eq_empty_of_not_incident
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) (e : EdgeIndex 𝒦 𝒦')
     (hnot : ¬ Incident e.1 t) :
-    section34GraphResidualCell 𝒦 𝒦' t ∩ section34GraphSplitCell 𝒦 𝒦' e = ∅ := by
+    graphResidualCell 𝒦 𝒦' t ∩ graphSplitCell 𝒦 𝒦' e = ∅ := by
   apply eq_empty_iff_forall_notMem.mpr
   rintro x ⟨hxR, hxC⟩
-  exact hnot ((section34GraphSplitCell_inter_simplexBody_nonempty_iff hsub hmap e ht).mp
-    ⟨x, hxC, section34GraphResidualCell_subset_simplexBody ht hxR⟩)
+  exact hnot ((graphSplitCell_inter_simplexBody_nonempty_iff hsub hmap e ht).mp
+    ⟨x, hxC, graphResidualCell_subset_simplexBody ht hxR⟩)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

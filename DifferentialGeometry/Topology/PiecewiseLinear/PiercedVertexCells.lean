@@ -36,7 +36,7 @@ private theorem exists_vertex_points
   apply Subtype.ext
   rw [hv w, hv z, hvz]
 
-theorem exists_section34_crossing_pierced_vertex_cells
+theorem exists_crossing_pierced_vertex_cells
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
@@ -44,7 +44,7 @@ theorem exists_section34_crossing_pierced_vertex_cells
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
     (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
-      (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
+      (cutNeighborhood src) (graphSkeletonSpace 𝒦) U)
     (ends : EdgeIndex 𝒦 𝒦' →
       VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (ends e).1 ≠ (ends e).2 ∧
@@ -94,12 +94,12 @@ theorem exists_section34_crossing_pierced_vertex_cells
   choose V A B hV hDV hVO hforeign hA hB hmeet hcircle hcircleD hlens hpair hgraph
     hdiffA hdiffB hmark₀ hmark₁ hinA houtA hinB houtB
     K φ₀ φ₁ hK hKV hφ₀ hφ₁ himage₀ himage₁ hfix₀ hfix₁ using
-    fun e => exists_section34_crossing_marked_edge_cells hU hframe hN ends
+    fun e => exists_crossing_marked_edge_cells hU hframe hN ends
       (fun e => (hends e).2) p hpinj hp hpg (fun e => (hends e).1) e (hO' e) (hDO' e)
   have hVO' (e) : V e ⊆ O e := fun x hx => (hVO e hx).1.1
   have hdisV : Pairwise (Disjoint on V) := fun e d hed =>
     (hdisj hed).mono (hVO' e) (hVO' d)
-  obtain ⟨Φ, hΦ, -, himage, hforeignFix, hfix⟩ := exists_section34_vertex_embeddings
+  obtain ⟨Φ, hΦ, -, himage, hforeignFix, hfix⟩ := exists_vertex_embeddings
     hframe ends (fun e => (hends e).1) (fun e => (hends e).2.2)
     V K φ₀ φ₁ hV (fun e => (hK e).isClosed) hKV hdisV hφ₀ hφ₁ hfix₀ hfix₁
   let Cp := fun w => Φ w '' src (.vertexBall w)
@@ -179,7 +179,7 @@ theorem exists_section34_crossing_pierced_vertex_cells
       · exact hmark₀ e (hw ▸ ((hlocal e).2.subset ⟨hw' ▸ hx, he⟩).1)
       · exact hmark₁ e (hw ▸ ((hlocal e).1.subset ⟨hw' ▸ hx, he⟩).1)
       · exact hne (hw.trans hw'.symm)
-    · obtain ⟨e, -, heq⟩ := section34_vertex_cells_intersection_of_ne hframe ends
+    · obtain ⟨e, -, heq⟩ := vertex_cells_intersection_of_ne hframe ends
         (fun e => (hends e).2) hne ⟨p w, hp w, (hout w' hv).mp hx⟩
       exact hv (mem_iUnion.mpr ⟨e, hDV e (heq.subset ⟨hp w, (hout w' hv).mp hx⟩)⟩)
   have hcircleEq (e) : frontier (Cp (ends e).1) ∩ frontier (Cp (ends e).2) =
@@ -214,7 +214,7 @@ theorem exists_section34_crossing_pierced_vertex_cells
         · exact Or.inr ⟨hw, hw'⟩
         · exact (hne (hw.trans hw'.symm)).elim
       · exact Set.disjoint_left.mp
-          (section34_vertex_cells_disjoint_of_nonadjacent hframe ends (fun e => (hends e).2)
+          (vertex_cells_disjoint_of_nonadjacent hframe ends (fun e => (hends e).2)
             hne hn) ((hout w hv).mp hx) ((hout w' hv).mp hx')
     · exact hCcLF.subset (fun w x hx =>
         (interior_subset : interior (Cc w) ⊆ Cc w) (hCpCc w hx))
@@ -257,12 +257,12 @@ theorem exists_section34_crossing_pierced_vertex_cells
       obtain ⟨e, he⟩ := mem_iUnion.mp hxD
       exact hv (mem_iUnion.mpr ⟨e, hDV e he⟩)
     obtain ⟨w, hw⟩ := mem_iUnion.mp
-      ((section34_graph_subset_vertex_interiors_union_splitDisks hU hframe hN hx).resolve_right
+      ((graph_subset_vertex_interiors_union_splitDisks hU hframe hN hx).resolve_right
         hnotD)
     have hfin : {e | w = (ends e).1 ∨ w = (ends e).2}.Finite := by
-      have h₀ := finite_splitDisk_of_section34CutFrame hframe (fun e => (ends e).1)
+      have h₀ := finite_splitDisk_of_cutFrame hframe (fun e => (ends e).1)
         (fun e => (hends e).2.2.subset.trans inter_subset_left) w
-      have h₁ := finite_splitDisk_of_section34CutFrame hframe (fun e => (ends e).2)
+      have h₁ := finite_splitDisk_of_cutFrame hframe (fun e => (ends e).2)
         (fun e => (hends e).2.2.subset.trans inter_subset_right) w
       convert h₀.union h₁ using 1
       ext e
@@ -278,7 +278,7 @@ theorem exists_section34_crossing_pierced_vertex_cells
     rintro y ⟨hy, hyL⟩
     exact ⟨y, interior_subset hy, hfix w hyL⟩
 
-theorem exists_section34_pierced_vertex_cells
+theorem exists_pierced_vertex_cells
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
@@ -286,7 +286,7 @@ theorem exists_section34_pierced_vertex_cells
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
     (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
-      (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
+      (cutNeighborhood src) (graphSkeletonSpace 𝒦) U)
     (ends : EdgeIndex 𝒦 𝒦' →
       VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (ends e).1 ≠ (ends e).2 ∧
@@ -314,11 +314,11 @@ theorem exists_section34_pierced_vertex_cells
       (∀ w, simplexBody 𝒦' w.1 ⊆ interior (Cp w)) ∧
       ∀ w w', w ≠ w' → Disjoint (Cp w') (simplexBody 𝒦' w.1) := by
   obtain ⟨Cp, hCp, hc, hn, hC, hg, hLF, hl, hm, -, hp, hforeign⟩ :=
-    exists_section34_crossing_pierced_vertex_cells hU hframe hN ends hends Cc hCc hCcLF
+    exists_crossing_pierced_vertex_cells hU hframe hN ends hends Cc hCc hCcLF
       O hO hDO hdisj
   exact ⟨Cp, hCp, hc, hn, hC, hg, hLF, hl, hm, hp, hforeign⟩
 
-theorem exists_section34_unmarked_vertex_cells
+theorem exists_unmarked_vertex_cells
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
@@ -326,7 +326,7 @@ theorem exists_section34_unmarked_vertex_cells
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
     (hU : IsOpen U) (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3)
-      (section34CutNeighborhood src) (graphSkeletonSpace 𝒦) U)
+      (cutNeighborhood src) (graphSkeletonSpace 𝒦) U)
     (ends : EdgeIndex 𝒦 𝒦' →
       VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
     (hends : ∀ e, (ends e).1 ≠ (ends e).2 ∧
@@ -352,7 +352,7 @@ theorem exists_section34_unmarked_vertex_cells
       (∀ e, Cp (ends e).1 ∩ Cp (ends e).2 ⊆ O e) ∧
       ∀ e, (interior (Cp (ends e).1) ∩ interior (Cp (ends e).2)).Nonempty := by
   obtain ⟨Cp, hCp, hc, hn, hC, hg, hLF, hl, hm, -, -⟩ :=
-    exists_section34_pierced_vertex_cells hU hframe hN ends hends Cc hCc hCcLF O hO hDO hdisj
+    exists_pierced_vertex_cells hU hframe hN ends hends Cc hCc hCcLF O hO hDO hdisj
   exact ⟨Cp, hCp, hc, hn, hC, hg, hLF, hl, hm⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

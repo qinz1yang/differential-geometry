@@ -17,10 +17,10 @@ theorem IsCylindricalDiagram.exists_signed_ribbon_chart_matching_cylindrical_cor
     {g : A × ℝ → E} {P B : Set A} {R : Set E} (hg : IsCylindricalDiagram g P R)
     (hgends : ∀ p ∈ P, g (p, 0) = g (p, 1)) {γ : ℝ → A}
     (hγ : IsPLHomeomorphOn γ (Icc 0 1) B) (hBP : B ⊆ P)
-    (haxis : f '' section34MarkedAxis = g '' ({γ 0} ×ˢ Icc (0 : ℝ) 1)) :
+    (haxis : f '' markedAxis = g '' ({γ 0} ×ˢ Icc (0 : ℝ) 1)) :
     ∃ (ρ : (Fin 3 → ℝ) × ℝ → E) (ν : (Fin 3 → ℝ) → (Fin 3 → ℝ)),
       IsPLHomeomorphOn ρ (stdSimplexBoundary 2 ×ˢ Icc (-1 : ℝ) 1)
-        (f '' section34MarkedRibbon j ∪ f '' section34MarkedRibbon i) ∧
+        (f '' markedRibbon j ∪ f '' markedRibbon i) ∧
       IsPLHomeomorphOn ν (stdSimplexBoundary 2) (stdSimplexBoundary 2) ∧
       (∀ s ∈ Icc (0 : ℝ) 1, ρ (stdTriangleLoop s, 0) = g (γ 0, s)) ∧
       (∀ s, ∀ q ∈ Icc (0 : ℝ) 1,
@@ -41,14 +41,14 @@ theorem IsCylindricalDiagram.exists_signed_ribbon_chart_matching_cylindrical_cor
     hg.exists_annulus_chart_of_base_arc_with_levels hgends hγ hBP
   have hS := isPolyhedron_stdSimplexBoundary_two
   have hσ : IsPLHomeomorphOn (fun z => ψ (z, 0)) (stdSimplexBoundary 2)
-      (f '' section34MarkedAxis) := by
+      (f '' markedAxis) := by
     have h := (hS.isPLHomeomorphOn_prod_const (0 : ℝ)).trans
       (hψ.restrict (hS.prod (isHPolytope_singleton (0 : ℝ)).isPolyhedron)
         (prod_mono_right (by norm_num : ({0} : Set ℝ) ⊆ Icc 0 1)))
     rw [hψlevels {0} (by norm_num), image_singleton, ← haxis] at h
     exact h
   let r : (Fin 3 → ℝ) → E := fun z => τ (z, 0)
-  have hr : IsPLHomeomorphOn r (stdSimplexBoundary 2) (f '' section34MarkedAxis) := by
+  have hr : IsPLHomeomorphOn r (stdSimplexBoundary 2) (f '' markedAxis) := by
     have h := (hS.isPLHomeomorphOn_prod_const (0 : ℝ)).trans
       (hτ.restrict (hS.prod (isHPolytope_singleton (0 : ℝ)).isPolyhedron)
         (prod_mono_right (by norm_num : ({0} : Set ℝ) ⊆ Icc (-1) 1)))

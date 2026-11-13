@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_outer_solid_band_filling_of_region
+theorem exists_outer_solid_band_filling_of_region
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -52,7 +52,7 @@ theorem exists_section34_outer_solid_band_filling_of_region
     SolidBandFilling (G (ends e).1 '' Cc (ends e).1) X As Bs
       (interior (Sp e)) (v '' D) (w '' F) := by
   obtain ⟨P, u, S, f, hP, hu, hcell, hSfin, hSP, hSimage, hS, hf, hendsS⟩ :=
-    exists_section34_outer_tube_cylindrical_model hprep hpack e
+    exists_outer_tube_cylindrical_model hprep hpack e
   let _ : Finite S.faces := hSfin.to_subtype
   have huS : IsPLHomeomorphInto 3 u S.space :=
     (hu.isPLOn.mono_of_isPolyhedron (isPolyhedron_space S) hSP).isPLHomeomorphInto_model

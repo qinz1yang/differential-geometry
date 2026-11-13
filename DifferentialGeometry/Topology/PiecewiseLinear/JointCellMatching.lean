@@ -57,7 +57,7 @@ private theorem isPLHomeomorphInto_id_of_cell {M : Type*} [TopologicalSpace M]
   change ChartedSpace.LiftPropWithinAt (piecewiseAffineProperty 3 3) id (u '' P) y
   exact hid y hy'
 
-theorem exists_section34_joint_cell_matching
+theorem exists_joint_cell_matching
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
@@ -86,10 +86,10 @@ theorem exists_section34_joint_cell_matching
       (∀ w w', F w '' (src (.vertexBall w) ∩ src (.vertexBall w')) = Dv w ∩ Dv w') ∧
       ∀ w e, (w = (ends e).1 ∨ w = (ends e).2) → F w '' src (.splitDisk e) = Dd e := by
   classical
-  obtain ⟨R, δ, hR, hRim, hRD, hδ⟩ := exists_section34_positive_reference_maps
+  obtain ⟨R, δ, hR, hRim, hRD, hδ⟩ := exists_positive_reference_maps
     hU hh hframe htor hprep hpack hDvdef hDv hDd hDmeet hDdBd hDddisj hDvQ hQlf hDnbhd
   obtain ⟨-, -, -, -, -, -, -, -, hends, -⟩ := id hprep
-  choose b hb hbQ using exists_section34_vertex_chart hframe htor
+  choose b hb hbQ using exists_vertex_chart hframe htor
   let θ := fun (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦') =>
     if w = (ends e).1 then id else δ e
   have hθ (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦') :
@@ -103,8 +103,8 @@ theorem exists_section34_joint_cell_matching
       ∃ N : M₂ → M₂, IsPLHomeomorphInto 3 N (Dv w) ∧ N '' Dv w = Dv w ∧
         ∀ e, (w = (ends e).1 ∨ w = (ends e).2) → EqOn N (θ w e) (Dd e) := by
     let I := {e : EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
-    have _ : Finite I := section34_incident_edges_finite (fun e => (hends e).2.1) w
-    obtain ⟨hDi, hDBi, hdisi⟩ := section34_target_vertex_boundary_disks hDd hDdBd hDddisj w
+    have _ : Finite I := incident_edges_finite (fun e => (hends e).2.1) w
+    obtain ⟨hDi, hDBi, hdisi⟩ := target_vertex_boundary_disks hDd hDdBd hDddisj w
     have hpos (i : I) : IsPLCirclePositive (b w '' DdBd i.1) (b w ∘ θ w i.1 ∘ (b w).symm) := by
       have hDib : Dd i.1 ⊆ (b w).source :=
         ((hDBi i).trans (hDv w).boundary_subset).trans ((hDvQ w).trans (hbQ w))
@@ -154,7 +154,7 @@ theorem exists_section34_joint_cell_matching
     · subst w'
       exact eqOn_refl _ _
     · intro x hx
-      obtain ⟨e, he, horder⟩ := exists_section34Edge_of_vertex_inter_nonempty
+      obtain ⟨e, he, horder⟩ := exists_edge_of_vertex_inter_nonempty
         hframe ends (fun e => (hends e).2.1) hww ⟨x, hx⟩
       have hxD : x ∈ src (.splitDisk e) := he.symm ▸ hx
       rcases horder with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩

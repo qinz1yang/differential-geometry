@@ -38,7 +38,7 @@ private theorem lens_disjoint_nonincident {X V E : Type*} (C : V → Set X) (end
     · exact ⟨hb ▸ hxw, ha ▸ hx.1⟩
   exact Set.disjoint_left.mp (hdisj hde) hxd hx
 
-theorem exists_section34_piercing_circle_neighborhoods
+theorem exists_piercing_circle_neighborhoods
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]

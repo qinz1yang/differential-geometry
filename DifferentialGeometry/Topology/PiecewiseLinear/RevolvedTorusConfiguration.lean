@@ -263,7 +263,7 @@ end Inhabitants
 
 section Assemblies
 
-theorem moise313 : canonicalConfigurationSolidToriZeroTwoDisjoint := by
+theorem canonical_configuration_solid_tori_zero_two_disjoint : canonicalConfigurationSolidToriZeroTwoDisjoint := by
   intro P D Dint J A S T N h S'' T'' hc
   have hinj : InjOn h N := Set.injOn_iff_injective.mpr hc.isEmbedding.injective
   have hSN : ∀ j, S j ⊆ N := fun j => by
@@ -280,7 +280,7 @@ theorem moise313 : canonicalConfigurationSolidToriZeroTwoDisjoint := by
           ((hc.innerSubset 2).trans interior_subset)
     _ = ∅ := himg
 
-theorem moise312 : canonicalConfigurationCircleInclusionFundamentalGroupSurjective := by
+theorem canonical_configuration_circle_inclusion_fundamental_group_surjective : canonicalConfigurationCircleInclusionFundamentalGroupSurjective := by
   intro P D Dint J A S T N h S'' T'' hc j k hk hsub x
   have hSN : S j ⊆ N := by
     rw [hc.unionEq]
@@ -300,7 +300,7 @@ theorem moise312 : canonicalConfigurationCircleInclusionFundamentalGroupSurjecti
     (hc.isPolyhedralSolidTorus j).1 hT (hc.innerSubset j)
     (isSpine_image_of_isEmbedding hemb hspine) hsub x).2
 
-theorem moise311 (h307 : NestedSolidToriContainCylindricalSolidTorus) : existsCanonicalConfigurationOfRevolvedTorusChain := by
+theorem exists_canonical_configuration_of_revolved_torus_chain (h307 : NestedSolidToriContainCylindricalSolidTorus) : existsCanonicalConfigurationOfRevolvedTorusChain := by
   intro P D Dint J A S T N h hc hN hh
   have hSN : ∀ j, S j ⊆ N := fun j => by
     rw [hN]
@@ -338,7 +338,7 @@ theorem exists_isCanonicalConfiguration_standard (h307 : NestedSolidToriContainC
         (fun j => revolutionOf (standardChainCell j))
         (fun j => frontier (revolutionOf (standardChainCell j)))
         (⋃ j, revolutionOf (standardChainCell j)) id S'' T'' :=
-  moise311 h307 _ _ _ _ _ _ _ _ id isRevolvedTorusChain_standard rfl IsEmbedding.subtypeVal
+  exists_canonical_configuration_of_revolved_torus_chain h307 _ _ _ _ _ _ _ _ id isRevolvedTorusChain_standard rfl IsEmbedding.subtypeVal
 
 theorem polygon_dichotomy_of_carrier {Sa Sb U K Z G : Set (EuclideanSpace ℝ (Fin 3))}
     (hSa : IsCombinatorialSolidTorus Sa) (hSb : IsCombinatorialSolidTorus Sb)
@@ -384,7 +384,7 @@ theorem polygon_dichotomy_of_carrier {Sa Sb U K Z G : Set (EuclideanSpace ℝ (F
     exact exists_isPLCell_frontier_of_polygon_nullhomotopic hSb hGb hr hGΔ hΔZ hZ hZb hZgen
       fun _ x g => (htransfer x).2.mp (hnull x) g
 
-theorem moise314_pair {P : Fin 4 → EuclideanSpace ℝ (Fin 3)}
+theorem pl_sphere_pair_on_common_boundary {P : Fin 4 → EuclideanSpace ℝ (Fin 3)}
     {D Dint : Fin 3 → Set (EuclideanSpace ℝ (Fin 3))} {J : Fin 4 → Set (EuclideanSpace ℝ (Fin 3))}
     {A S T : Fin 3 → Set (EuclideanSpace ℝ (Fin 3))} {N : Set (EuclideanSpace ℝ (Fin 3))}
     {h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
@@ -508,7 +508,7 @@ theorem moise314_pair {P : Fin 4 → EuclideanSpace ℝ (Fin 3)}
     hSaU hSbU hUa hUb hK (hKsub.trans inter_subset_left) (hKsub.trans inter_subset_right) hKgen
     ⟨y, hy⟩ hZa hZb (hgen b m hmb) hG hGa hGb
 
-theorem moise314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk := by
+theorem pl_sphere_on_common_boundary_surjective_or_bounds_disk : plSphereOnCommonBoundarySurjectiveOrBoundsDisk := by
   intro P D Dint J A S T N h S'' T'' hc j G hG hGsub
   have hP1 : P 1 ∈ D 0 :=
     hc.base.chain.interiorSubset 0 (hc.base.chain.segmentSubset 0 (right_mem_segment ℝ _ _))
@@ -528,7 +528,7 @@ theorem moise314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk := by
     have hunion : ∃ Eint : Set (EuclideanSpace ℝ (Fin 3)),
         IsTopologicalCellWithInterior 2 (D 0 ∪ D 1) Eint ∧ P 1 ∈ Eint :=
       ⟨Eint, hE, hE0 (hc.base.chain.segmentSubset 0 (right_mem_segment ℝ _ _))⟩
-    rcases moise314_pair hc 0 1 1 2 (Or.inr rfl) (Or.inl rfl) (Or.inr rfl) hP2not hunion hG
+    rcases pl_sphere_pair_on_common_boundary hc 0 1 1 2 (Or.inr rfl) (Or.inl rfl) (Or.inr rfl) hP2not hunion hG
       (hGsub.trans inter_subset_left) (hGsub.trans inter_subset_right) with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · left
       intro k hk
@@ -546,7 +546,7 @@ theorem moise314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk := by
         IsTopologicalCellWithInterior 2 (D 2 ∪ D 1) Eint ∧ P 2 ∈ Eint := by
       rw [union_comm]
       exact ⟨Eint, hE, hE1 (hc.base.chain.segmentSubset 1 (right_mem_segment ℝ _ _))⟩
-    rcases moise314_pair hc 2 1 2 1 (Or.inl rfl) (Or.inr rfl) (Or.inl rfl) hP1not hunion hG
+    rcases pl_sphere_pair_on_common_boundary hc 2 1 2 1 (Or.inl rfl) (Or.inr rfl) (Or.inl rfl) hP1not hunion hG
       (hGsub.trans inter_subset_right) (hGsub.trans inter_subset_left) with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · left
       intro k hk

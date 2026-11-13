@@ -29,15 +29,15 @@ theorem compactTrace_of_noOperation (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {fbl fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
-    (hnc : ∀ s, ¬ CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
-      (section34CompactSplitDiskImage src f₁) fbl fblBd s)
-    (hnb : ∀ s, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fblBd s) :
-    CompactTrace K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fblBd := by
+    (hnc : ∀ s, ¬ CompactCompression K K' (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd s)
+    (hnb : ∀ s, ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd s) :
+    CompactTrace K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd := by
   classical
   choose r F hr hF hdis hFN hFΘ hcarry hsurj using
     fun s => exists_positive_finite_compact_trace_circles hcut hgraph hinv s
@@ -52,7 +52,7 @@ theorem compactTrace_of_noOperation (hcut : CompactCutFrame C K K' src srcBd)
     · rintro ⟨i, hx⟩
       exact ⟨i, i.isLt, by rwa [hJi s i i.isLt]⟩
   have hFT (s) (i : Fin (r s)) : F s i ⊆
-      fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w) := by
+      fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w) := by
     intro x hx
     exact (hFN s).symm.subset (mem_iUnion.mpr ⟨i, hx⟩)
   refine ⟨r, J, hr, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -74,7 +74,7 @@ theorem compactTrace_of_noOperation (hcut : CompactCutFrame C K K' src srcBd)
     intro x hx
     apply mem_singleton_iff.mpr
     by_contra hxp
-    have hmore : (F s ⟨i, hi⟩ ∩ section34CompactSplitDiskImage srcBd f₁ e).Nontrivial :=
+    have hmore : (F s ⟨i, hi⟩ ∩ compactSplitDiskImage srcBd f₁ e).Nontrivial :=
       ⟨x, hx, p, hp, hxp⟩
     obtain ⟨t, ht⟩ := exists_admissible_bigon_of_excess_meridian_crossings
       hinv hcut hgraph hnc hnb s (hF s ⟨i, hi⟩) (hFT s ⟨i, hi⟩) ⟨e, he, hmore⟩

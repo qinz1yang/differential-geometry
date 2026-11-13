@@ -40,29 +40,29 @@ variable {C V : Set (EuclideanSpace ℝ (Fin 3))}
 
 theorem compactTraceHomology
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
-    (henv : CompactFaceEnvelopes K K' h H (section34CompactVertexBallImage src f₁)
+    (henv : CompactFaceEnvelopes K K' h H (compactVertexBallImage src f₁)
       env)
     (s : CompactSimplexIndex K 3)
-    (hgen : CarriesFundamentalGroupOnto (h '' section34CompactSimplexRim s.1)
-      (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
+    (hgen : CarriesFundamentalGroupOnto (h '' compactSimplexRim s.1)
+      (compactFaceTorus (compactVertexBallImage src f₁) s))
     {B BBd : Set (EuclideanSpace ℝ (Fin 3))}
-    (hB : IsPLCellOn 3 B BBd) (hrim : h '' section34CompactSimplexRim s.1 ⊆ interior B)
+    (hB : IsPLCellOn 3 B BBd) (hrim : h '' compactSimplexRim s.1 ⊆ interior B)
     (hBenv : B ⊆ env s) :
     CarriesIntegralFirstHomologyOnto
-      (BBd ∩ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
-      (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) := by
+      (BBd ∩ frontier (compactFaceTorus (compactVertexBallImage src f₁) s))
+      (compactFaceTorus (compactVertexBallImage src f₁) s) := by
   obtain ⟨-, -, -, -, -, -, -, -, hnest, -, -⟩ := hgraph
   obtain ⟨S₁, S₂, -, -, hT, -⟩ := hnest s
   obtain ⟨-, -, -, -, -, haux, -⟩ := henv
   obtain ⟨A, hA, hRA, hAT⟩ := haux s
   have hTpoly := hT.isPolyhedron
-  have hR : CarriesFirstHomologyOnto (h '' section34CompactSimplexRim s.1)
-      (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) :=
+  have hR : CarriesFirstHomologyOnto (h '' compactSimplexRim s.1)
+      (compactFaceTorus (compactVertexBallImage src f₁) s) :=
     hgen.carriesFirstHomologyOnto
-      ((section34CompactSimplexRim_nonempty (by rw [s.2.2]; norm_num)).image h)
+      ((compactSimplexRim_nonempty (by rw [s.2.2]; norm_num)).image h)
       hT.1.isPathConnected
   have hBA : B ∩ A ⊆
-      interior (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) :=
+      interior (compactFaceTorus (compactVertexBallImage src f₁) s) :=
     fun y hy => hAT ⟨hBenv hy.1, hy.2⟩
   have hint := hB.carriesFirstHomologyOnto_inter_interior hA.isPLCellOn_frontier.isCompact
     hA.isPLCellOn_frontier.subsingleton_integralSingularHomology_one

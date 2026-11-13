@@ -30,7 +30,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_second_annulus_isCompact
+theorem second_annulus_isCompact
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -44,7 +44,7 @@ theorem section34_second_annulus_isCompact
     (((hBb e).1.trans (hCp _).boundary_subset).trans (hsub _).2.1))
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_trace_free_component_eq_inside
+theorem trace_free_component_eq_inside
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -54,7 +54,7 @@ theorem section34_trace_free_component_eq_inside
     connectedComponentIn (G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1) y =
       connectedComponentIn
         (G (ends e).2 '' Bb e ∩ interior (G (ends e).1 '' Cp (ends e).1)) y := by
-  have hside := section34_trace_free_component_side hprep hpack e y
+  have hside := trace_free_component_side hprep hpack e y
   obtain ⟨-, -, -, -, hCp, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hG, -⟩ := hpack
   have hfront := ((hCp (ends e).1).image_boundary_interior (hG (ends e).1)).1
@@ -73,7 +73,7 @@ theorem section34_trace_free_component_eq_inside
   · exact connectedComponentIn_mono y hsub
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_trace_free_component_eq_outside
+theorem trace_free_component_eq_outside
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -82,7 +82,7 @@ theorem section34_trace_free_component_eq_outside
     (hy : y ∈ G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) :
     connectedComponentIn (G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1) y =
       connectedComponentIn (G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) y := by
-  have hside := section34_trace_free_component_side hprep hpack e y
+  have hside := trace_free_component_side hprep hpack e y
   obtain ⟨-, -, -, -, hCp, -⟩ := hprep
   have hsub : G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1 ⊆
       G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1 :=
@@ -96,7 +96,7 @@ theorem section34_trace_free_component_eq_outside
   · exact connectedComponentIn_mono y hsub
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34_inside_component_closure_eq_of_local_sides
+theorem inside_component_closure_eq_of_local_sides
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -111,8 +111,8 @@ theorem section34_inside_component_closure_eq_of_local_sides
     closure (connectedComponentIn
       (G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1) y) =
       connectedComponentIn (G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1) y := by
-  rw [section34_trace_free_component_eq_inside hprep hpack e y hy]
-  have hBclosed := (section34_second_annulus_isCompact hprep hpack e).isClosed
+  rw [trace_free_component_eq_inside hprep hpack e y hy]
+  have hBclosed := (second_annulus_isCompact hprep hpack e).isClosed
   obtain ⟨-, -, -, -, hCp, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hG, -⟩ := hpack
   have hCclosed := ((hCp (ends e).1).image (hG (ends e).1)).isCompact.isClosed

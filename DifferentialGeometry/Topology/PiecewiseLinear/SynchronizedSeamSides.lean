@@ -20,8 +20,8 @@ theorem IsCylindricalDiagram.image_base_arc_sides_of_signed_seam_formulas
     (hface₁ : (u ∘ g) '' (A₁ ×ˢ Icc (0 : ℝ) 1) = D)
     (hcontact₀ : As ∩ u '' R = F) (hcontact₁ : Bs ∩ u '' R = D)
     {f : (ℝ × ℝ) × ℝ → E}
-    (hfirst : u '' (f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) = u '' C ∩ As)
-    (hsecond : u '' (f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) = u '' C ∩ Bs)
+    (hfirst : u '' (f '' (markedRibbon 0 ∪ markedRibbon 2)) = u '' C ∩ As)
+    (hsecond : u '' (f '' (markedRibbon 1 ∪ markedRibbon 3)) = u '' C ∩ Bs)
     {γ : ℝ → V} {e : ℝ} (he : e ≤ 1) (hγ : MapsTo γ (Icc (-e) e) Q)
     {ν : (Fin 3 → ℝ) → Fin 3 → ℝ}
     (hν : MapsTo ν (stdSimplexBoundary 2) (stdSimplexBoundary 2)) {a b : Bool}
@@ -48,7 +48,7 @@ theorem IsCylindricalDiagram.image_base_arc_sides_of_signed_seam_formulas
   obtain ⟨q, hq, heq⟩ := stdTriangleLoop_image.symm.subset
     (hν (stdTriangleLoop_image.subset (mem_image_of_mem _ (show (0 : ℝ) ∈ Icc 0 1 by norm_num))))
   have hribbon (r : ℝ) (hr : r ∈ Icc (0 : ℝ) 1) (i : Fin 4) :
-      (r • fourSpokeModelLeaf i, q) ∈ section34MarkedRibbon i := by
+      (r • fourSpokeModelLeaf i, q) ∈ markedRibbon i := by
     refine ⟨?_, hq⟩
     rw [segment_eq_image]
     exact ⟨r, hr, by simp⟩

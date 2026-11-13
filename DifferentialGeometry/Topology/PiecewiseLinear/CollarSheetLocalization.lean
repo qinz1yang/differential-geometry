@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_collar_sheet_localization
+theorem exists_collar_sheet_localization
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -61,7 +61,7 @@ theorem exists_section34_collar_sheet_localization
     rintro y ⟨x, hx, rfl⟩ hy
     exact hx.2 (hJV ⟨hx.1, hy⟩)
   obtain ⟨O₀, O₁, hO₀, hO₁, hK₀, hK₁, -, -, -, hO₀A, hO₀B, hO₁B, hO₁A⟩ :=
-    exists_section34_filling_face_isolation hprep hpack e hfill
+    exists_filling_face_isolation hprep hpack e hfill
       (huK.inter_right hF.isCompact.isClosed) (huK.inter_right hD.isCompact.isClosed)
       (fun x hx => ⟨hx.2, fun hj => disjoint_left.mp hnoJ hx.1 hj⟩)
       (fun x hx => ⟨hx.2, fun hj => disjoint_left.mp hnoJ hx.1 hj⟩)

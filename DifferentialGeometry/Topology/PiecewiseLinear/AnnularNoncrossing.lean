@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_annular_endpoints_mem_interval_iff
+theorem annular_endpoints_mem_interval_iff
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -63,7 +63,7 @@ theorem section34_annular_endpoints_mem_interval_iff
     rw [← hone]
     exact ((isConnected_stdSimplexBoundary 0).nonempty.prod (singleton_nonempty 1)).image f
   have hprop (hx : (f '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) ∩ F).Nonempty) :=
-    section34_annular_endpoints_subset_of_same_side hprep hpack e hC hD hfront hfirst
+    annular_endpoints_subset_of_same_side hprep hpack e hC hD hfront hfirst
       hf hfB hempty hdis hside (σ k).isLt (σ l).isLt hzero hone hx
   constructor
   · intro hk
@@ -75,7 +75,7 @@ theorem section34_annular_endpoints_mem_interval_iff
     have hall := hprop ⟨x, hends (Or.inr hx), (hinterval l).mpr hl hx⟩
     exact (hinterval k).mp (fun _ hy => hall (Or.inl hy))
 
-theorem section34_annular_not_interleaved_of_interval_trace
+theorem annular_not_interleaved_of_interval_trace
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -101,11 +101,11 @@ theorem section34_annular_not_interleaved_of_interval_trace
     (hinterval : ∀ r, Pg e (σ r) ⊆ F ↔ i ≤ r ∧ r ≤ j) :
     ¬ (i < k ∧ k < j ∧ j < l) := by
   rintro ⟨hik, hkj, hjl⟩
-  have hiff := section34_annular_endpoints_mem_interval_iff hprep hpack e hC hD hfront
+  have hiff := annular_endpoints_mem_interval_iff hprep hpack e hC hD hfront
     hfirst hf hfB hempty hdis hside hzero hone hinterval
   exact hjl.not_ge (hiff.mp ⟨hik.le, hkj.le⟩).2
 
-theorem section34_annular_not_interleaved_of_ordered_caps
+theorem annular_not_interleaved_of_ordered_caps
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -131,7 +131,7 @@ theorem section34_annular_not_interleaved_of_ordered_caps
     (hleft : ∀ r s, Pg e (σ r) ⊆ D₀ s ↔ r ≤ s)
     (hright : ∀ r s, Pg e (σ r) ⊆ D₁ s ↔ s ≤ r) :
     ¬ (i < k ∧ k < j ∧ j < l) := by
-  apply section34_annular_not_interleaved_of_interval_trace hprep hpack e hC hD hfront
+  apply annular_not_interleaved_of_interval_trace hprep hpack e hC hD hfront
     hfirst hf hfB hempty hdis hside hzero hone
   exact fun r => subset_inter_of_ordered_caps_iff hleft hright i j r
 

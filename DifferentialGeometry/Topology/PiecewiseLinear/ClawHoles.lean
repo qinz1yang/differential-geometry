@@ -24,7 +24,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 open Classical in
 theorem CutFrame.clawBall_holes
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (htabcd : t = {a, b, c, d})
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
     {ea eb ec ed : EdgeIndex 𝒦 𝒦'}
@@ -43,19 +43,19 @@ theorem CutFrame.clawBall_holes
     {chart : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
     (hchart : chart ∈ (plGroupoid 3).maximalAtlas M₂)
     (hVc : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 t →
-      section34VertexBallImage src f₁ w ⊆ chart.source) :
+      vertexBallImage src f₁ w ⊆ chart.source) :
     (∀ k l : Fin 4, k ≠ l → ![ec, eb, ed, ea] k ≠ ![ec, eb, ed, ea] l) ∧
-      section34ClawBall (section34VertexBallImage src f₁) a b c d ∩
-          section34ClawBall (section34VertexBallImage src f₁) d c a b =
-        ⋃ k, section34SplitDiskImage src f₁ (![ec, eb, ed, ea] k) ∧
-      (∀ k, section34SplitDiskImage src f₁ (![ec, eb, ed, ea] k) ⊆
-        frontier (section34ClawBall (section34VertexBallImage src f₁) a b c d)) ∧
-      (∀ k, section34SplitDiskImage src f₁ (![ec, eb, ed, ea] k) ⊆
-        frontier (section34ClawBall (section34VertexBallImage src f₁) d c a b)) ∧
-      ∀ k, section34SplitDiskImage src f₁ (![ec, eb, ed, ea] k) \
-          section34SplitDiskImage srcBd f₁ (![ec, eb, ed, ea] k) ⊆
-        interior (section34ClawBall (section34VertexBallImage src f₁) a b c d ∪
-          section34ClawBall (section34VertexBallImage src f₁) d c a b) := by
+      clawBall (vertexBallImage src f₁) a b c d ∩
+          clawBall (vertexBallImage src f₁) d c a b =
+        ⋃ k, splitDiskImage src f₁ (![ec, eb, ed, ea] k) ∧
+      (∀ k, splitDiskImage src f₁ (![ec, eb, ed, ea] k) ⊆
+        frontier (clawBall (vertexBallImage src f₁) a b c d)) ∧
+      (∀ k, splitDiskImage src f₁ (![ec, eb, ed, ea] k) ⊆
+        frontier (clawBall (vertexBallImage src f₁) d c a b)) ∧
+      ∀ k, splitDiskImage src f₁ (![ec, eb, ed, ea] k) \
+          splitDiskImage srcBd f₁ (![ec, eb, ed, ea] k) ⊆
+        interior (clawBall (vertexBallImage src f₁) a b c d ∪
+          clawBall (vertexBallImage src f₁) d c a b) := by
   have ha : a ∈ t := by rw [htabcd]; simp
   have hb : b ∈ t := by rw [htabcd]; simp
   have hc : c ∈ t := by rw [htabcd]; simp
@@ -63,7 +63,7 @@ theorem CutFrame.clawBall_holes
   have hVce : ∀ {e : EdgeIndex 𝒦 𝒦'} {u v : Ea}, u ∈ t → v ∈ t →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ u v →
       ∀ w : VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
-        section34VertexBallImage src f₁ w ⊆ chart.source := by
+        vertexBallImage src f₁ w ⊆ chart.source := by
     intro e u v hu hv he w hw
     apply hVc w
     intro z hz

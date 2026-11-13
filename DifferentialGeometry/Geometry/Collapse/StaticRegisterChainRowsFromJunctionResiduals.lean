@@ -47,7 +47,7 @@ theorem closed_rowsAt_of_residuals {K : ℕ} {T : ClosedStaticThresholds (earlyD
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw := by
   obtain ⟨Ab, X, hsat, faces, rims, ⟨hdesc⟩, hrank⟩ := hres
-  obtain ⟨Rw, L, -⟩ := S.closed_rows_gate4 B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
+  obtain ⟨Rw, L, -⟩ := S.closed_rows_of_face_descent_and_junction_rims B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
     Htail X hsat faces rims hdesc hrank
   exact ⟨Rw, L⟩
 

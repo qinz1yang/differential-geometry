@@ -24,64 +24,64 @@ namespace CompactSourceFaceProbe
 private theorem cutStep_iff_source_subset_outerFace
     (hcut : CompactCutFrame C K K' src srcBd)
     {m : CompactLabelOf K K'} (o : CompactOuterVertexIndex K K')
-    (hd : section34BoundedDim m = 1) :
+    (hd : boundedDim m = 1) :
     CompactCutStep m (.outerFace o) ↔ src m ⊆ src (.outerFace o) := by
   cases m with
   | faceArc a => exact (hcut.faceArc_subset_outerFace_iff a o).symm
   | edgeArc i => exact ⟨False.elim, hcut.not_edgeArc_subset_outerFace i o⟩
   | outerArc q => exact (hcut.outerArc_subset_outerFace_iff q o).symm
-  | _ => simp [section34BoundedDim] at hd
+  | _ => simp [boundedDim] at hd
 
 private theorem cutStep_iff_source_subset_outerArc
     (hcut : CompactCutFrame C K K' src srcBd)
     {m : CompactLabelOf K K'} (q : CompactOuterEdgeIndex K K')
-    (hd : section34BoundedDim m = 0) :
+    (hd : boundedDim m = 0) :
     CompactCutStep m (.outerArc q) ↔ src m ⊆ src (.outerArc q) := by
   cases m with
   | markedPoint p => exact (hcut.markedPoint_subset_outerArc_iff p q).symm
-  | _ => simp [section34BoundedDim] at hd
+  | _ => simp [boundedDim] at hd
 
 theorem cut_step_iff_codimension_one_source_subset
     (hcut : CompactCutFrame C K K' src srcBd)
     {m l : CompactLabelOf K K'}
-    (hd : section34BoundedDim l = section34BoundedDim m + 1) :
+    (hd : boundedDim l = boundedDim m + 1) :
     CompactCutStep m l ↔ src m ⊆ src l := by
   cases l with
   | vertexBall w =>
     exact hcut.cutStep_iff_source_subset_vertexBall w
-      (by change 3 = section34BoundedDim m + 1 at hd; omega)
+      (by change 3 = boundedDim m + 1 at hd; omega)
   | tetraBall t =>
     exact hcut.cutStep_iff_source_subset_tetraBall t
-      (by change 3 = section34BoundedDim m + 1 at hd; omega)
+      (by change 3 = boundedDim m + 1 at hd; omega)
   | splitDisk e =>
     exact hcut.cutStep_iff_source_subset_splitDisk e
-      (by change 2 = section34BoundedDim m + 1 at hd; omega)
+      (by change 2 = boundedDim m + 1 at hd; omega)
   | faceDisk s =>
     exact hcut.cutStep_iff_source_subset_faceDisk s
-      (by change 2 = section34BoundedDim m + 1 at hd; omega)
+      (by change 2 = boundedDim m + 1 at hd; omega)
   | patch x =>
     exact hcut.cutStep_iff_source_subset_patch x
-      (by change 2 = section34BoundedDim m + 1 at hd; omega)
+      (by change 2 = boundedDim m + 1 at hd; omega)
   | outerFace o =>
     exact cutStep_iff_source_subset_outerFace hcut o
-      (by change 2 = section34BoundedDim m + 1 at hd; omega)
+      (by change 2 = boundedDim m + 1 at hd; omega)
   | faceArc a =>
     exact hcut.cutStep_iff_source_subset_faceArc a
-      (by change 1 = section34BoundedDim m + 1 at hd; omega)
+      (by change 1 = boundedDim m + 1 at hd; omega)
   | edgeArc i =>
     exact hcut.cutStep_iff_source_subset_edgeArc i
-      (by change 1 = section34BoundedDim m + 1 at hd; omega)
+      (by change 1 = boundedDim m + 1 at hd; omega)
   | outerArc q =>
     exact cutStep_iff_source_subset_outerArc hcut q
-      (by change 1 = section34BoundedDim m + 1 at hd; omega)
-  | markedPoint p => simp [section34BoundedDim] at hd
+      (by change 1 = boundedDim m + 1 at hd; omega)
+  | markedPoint p => simp [boundedDim] at hd
 
 theorem cut_order_of_source_subset
     (hcut : CompactCutFrame C K K' src srcBd)
     {m l : CompactLabelOf K K'} (hml : src m ⊆ src l) :
     CompactCutLe m l := by
   have aux : ∀ d, ∀ l : CompactLabelOf K K',
-      section34BoundedDim l = d → ∀ m, src m ⊆ src l → CompactCutLe m l := by
+      boundedDim l = d → ∀ m, src m ⊆ src l → CompactCutLe m l := by
     intro d
     induction d using Nat.strong_induction_on with
     | h d ih =>
@@ -90,7 +90,7 @@ theorem cut_order_of_source_subset
         · subst m
           exact Relation.ReflTransGen.refl
         obtain ⟨k, hkd, hmk, hkl⟩ := exists_facet_above_of_source_subset hcut hml h
-        have hklt : section34BoundedDim k < d := by omega
+        have hklt : boundedDim k < d := by omega
         have hstep : CompactCutStep k l :=
           (cut_step_iff_codimension_one_source_subset hcut (by omega)).2 hkl
         exact Relation.ReflTransGen.tail (ih _ hklt k rfl m hmk) hstep

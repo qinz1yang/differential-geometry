@@ -27,19 +27,19 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 theorem FaceBallInvariants.disjoint_splitDiskImage_of_circle_subset_vertexBall
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
     (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     {J : Set M₂} (hJ : IsPolyhedralSphere (n := 3) 1 J) (hJP : J ⊆ fblBd s)
-    (hJV : J ⊆ section34VertexBallImage src f₁ w)
-    (hJN : J ⊆ frontier (⋃ v, section34VertexBallImage src f₁ v))
+    (hJV : J ⊆ vertexBallImage src f₁ w)
+    (hJN : J ⊆ frontier (⋃ v, vertexBallImage src f₁ v))
     (e : EdgeIndex 𝒦 𝒦') :
-    Disjoint J (section34SplitDiskImage src f₁ e) := by
+    Disjoint J (splitDiskImage src f₁ e) := by
   apply disjoint_left.mpr
   intro x hxJ hxE
-  have hxγ : x ∈ section34SplitDiskImage srcBd f₁ e := by
+  have hxγ : x ∈ splitDiskImage srcBd f₁ e := by
     by_contra hnot
     exact (hJN hxJ).2
       (hcut.splitDiskImage_sdiff_subset_interior_vertexBallImages hgraph.2.2.1 e ⟨hxE, hnot⟩)

@@ -119,7 +119,7 @@ private theorem nonneg_of_scaled_lower_O59 {s P : ℝ} (hP : 0 ≤ P)
     simpa only [mul_one] using mul_le_mul_of_nonneg_left hratio hδ.le
   linarith only [h1, h2]
 
-theorem sliceLocalCGv3 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
+theorem sliceLocalCompactness (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     [∀ n, ChartedSpace ThreeSpace (M n)] [∀ n, IsManifold ThreeModel ∞ (M n)]
     [∀ n, SigmaCompactSpace (M n)] [∀ n, T2Space (M n)]
     [∀ n, T2Space (TangentBundle ThreeModel (M n))]

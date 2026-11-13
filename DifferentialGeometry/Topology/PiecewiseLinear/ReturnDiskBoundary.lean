@@ -26,27 +26,27 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 theorem CutFrame.inter_closure_frontier_sdiff_return_disk
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
     (hwe : w.1 ⊆ e.1) {D Db : Set M₂} (hD : IsPLCellOn 2 D Db)
-    (hDloc : D ⊆ section34VertexBallImage srcBd f₁ w ∩
-      frontier (⋃ v, section34VertexBallImage src f₁ v))
+    (hDloc : D ⊆ vertexBallImage srcBd f₁ w ∩
+      frontier (⋃ v, vertexBallImage src f₁ v))
     (hother : ∀ d : EdgeIndex 𝒦 𝒦', d ≠ e →
-      Disjoint D (section34SplitDiskImage src f₁ d)) :
-    D ∩ closure (frontier (⋃ v, section34VertexBallImage src f₁ v) \ D) = Db := by
+      Disjoint D (splitDiskImage src f₁ d)) :
+    D ∩ closure (frontier (⋃ v, vertexBallImage src f₁ v) \ D) = Db := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -, -⟩ :=
     id hcut
   obtain ⟨v, hends, hinter⟩ : ∃ v : VertexIndex 𝒦 𝒦',
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (v.1 : Set Ea) ∧
       src (.vertexBall w) ∩ src (.vertexBall v) = src (.splitDisk e) := by
     obtain ⟨a, b, -, heab, heq⟩ := hends e
-    rcases eq_or_eq_of_section34VertexIndex_subset e heab hwe with rfl | rfl
+    rcases eq_or_eq_of_vertexIndex_subset e heab hwe with rfl | rfl
     · exact ⟨b, heab, heq.symm⟩
     · exact ⟨a, heab.trans (union_comm _ _), (inter_comm _ _).trans heq.symm⟩
   obtain ⟨S, hpair⟩ := hcut.exists_vertex_pair_cell hf₁ w v e hinter
   have hV := hcut.isPLCellOn_vertexBallImage hf₁ w
   have hlocal : ∀ x ∈ D, ∀ᶠ y in 𝓝 x,
-      y ∈ frontier (⋃ z, section34VertexBallImage src f₁ z) ↔ y ∈ S := by
+      y ∈ frontier (⋃ z, vertexBallImage src f₁ z) ↔ y ∈ S := by
     intro x hx
     have hloc := hcut.frontier_eventually_eq_vertex_pair hf₁ w v
       (mem_iUnion.mpr ⟨w, hV.boundary_subset (hDloc hx).1⟩) (by
@@ -55,7 +55,7 @@ theorem CutFrame.inter_closure_frontier_sdiff_return_disk
           (hV.boundary_subset (hDloc hx).1)
         by_cases hde : d = e
         · rw [hde] at hxd
-          rcases eq_or_eq_of_section34VertexIndex_subset e hends
+          rcases eq_or_eq_of_vertexIndex_subset e hends
               (hcut.subset_of_mem_splitDiskImage hf₁.injOn hxd hxz) with hz | hz
           · exact hzw hz
           · exact hzv hz

@@ -30,7 +30,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 open Classical in
-theorem exists_section34_crossing_neighborhood_in_model
+theorem exists_crossing_neighborhood_in_model
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -43,12 +43,12 @@ theorem exists_section34_crossing_neighborhood_in_model
       (f : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)),
       IsPolyhedron C ∧ C ⊆ interior P ∧ IsCylindricalDiagram f spliceSquare C ∧
       (∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) ∧
-      u '' (f '' section34MarkedAxis) = Pg e i ∧
-      u '' (f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
+      u '' (f '' markedAxis) = Pg e i ∧
+      u '' (f '' (markedRibbon 0 ∪ markedRibbon 2)) =
         u '' C ∩ G (ends e).1 '' CpBd (ends e).1 ∧
-      u '' (f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+      u '' (f '' (markedRibbon 1 ∪ markedRibbon 3)) =
         u '' C ∩ G (ends e).2 '' CpBd (ends e).2 ∧
-      (∀ j : Fin 4, u '' (f '' section34MarkedRibbon j) = u '' C ∩
+      (∀ j : Fin 4, u '' (f '' markedRibbon j) = u '' C ∩
         ![G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' Cp (ends e).2,
           G (ends e).2 '' CpBd (ends e).2 ∩ G (ends e).1 '' Cp (ends e).1,
           G (ends e).1 '' CpBd (ends e).1 \ interior (G (ends e).2 '' Cp (ends e).2),
@@ -57,7 +57,7 @@ theorem exists_section34_crossing_neighborhood_in_model
   let _ : DecidableEq (EuclideanSpace ℝ (Fin 3)) := Classical.decEq _
   obtain ⟨K₀, K₁, N, hfin₀, hfin₁, hK₀, hK₁, hor₀, hor₁,
       -, -, -, -, hJ, hJK, hBd₀, hBd₁, hN, hJN, hNP, hNX, hNY, htrace⟩ :=
-    exists_section34_crossing_surfaces_in_model hprep hpack e hi hu hmodel
+    exists_crossing_surfaces_in_model hprep hpack e hi hu hmodel
   let _ : Finite K₀.faces := hfin₀.to_subtype
   let _ : Finite K₁.faces := hfin₁.to_subtype
   let τ := Function.invFunOn u P
@@ -79,7 +79,7 @@ theorem exists_section34_crossing_neighborhood_in_model
   have hright : RightInvOn τ u (u '' P) := hu.injOn.bijOn_image.invOn_invFunOn.2
   have hJP : Pg e i ⊆ u '' P := by
     obtain ⟨hnear, hBint, hJboth⟩ :=
-      section34_piercing_circle_annulus_neighborhood hprep hpack e hi
+      piercing_circle_annulus_neighborhood hprep hpack e hi
     obtain ⟨W, -, hJW, hWB⟩ := mem_nhdsSetWithin.mp hnear
     intro y hy
     exact hmodel.symm ▸ interior_subset (hBint (hWB ⟨hJW hy, (hJboth hy).2⟩))
@@ -118,7 +118,7 @@ theorem exists_section34_crossing_neighborhood_in_model
   have hcross : ∀ x ∈ J, HasPLCrossingAt K₀.space K₁.space x := by
     intro x hx
     have hxN := hJN hx
-    have hc := section34_hasPLCrossingAt_boundary_preimages hprep hpack e hu (hNP hxN)
+    have hc := hasPLCrossingAt_boundary_preimages hprep hpack e hu (hNP hxN)
       ⟨(hNX.subset ⟨hxN, (hJK hx).1⟩).2, (hNY.subset ⟨hxN, (hJK hx).2⟩).2⟩
     apply hc.congr
     · filter_upwards [hN.mem_nhds hxN] with y hy
@@ -180,7 +180,7 @@ theorem exists_section34_crossing_neighborhood_in_model
     exact image_mono hJint
 
 open Classical in
-theorem exists_section34_crossing_neighborhood
+theorem exists_crossing_neighborhood
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -191,12 +191,12 @@ theorem exists_section34_crossing_neighborhood
       IsPLBall 3 P ∧ IsPLHomeomorphInto 3 u P ∧ u '' P = G (ends e).1 '' Cc (ends e).1 ∧
       IsPolyhedron C ∧ C ⊆ interior P ∧ IsCylindricalDiagram f spliceSquare C ∧
       (∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) ∧
-      u '' (f '' section34MarkedAxis) = Pg e i ∧
-      u '' (f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
+      u '' (f '' markedAxis) = Pg e i ∧
+      u '' (f '' (markedRibbon 0 ∪ markedRibbon 2)) =
         u '' C ∩ G (ends e).1 '' CpBd (ends e).1 ∧
-      u '' (f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+      u '' (f '' (markedRibbon 1 ∪ markedRibbon 3)) =
         u '' C ∩ G (ends e).2 '' CpBd (ends e).2 ∧
-      (∀ j : Fin 4, u '' (f '' section34MarkedRibbon j) = u '' C ∩
+      (∀ j : Fin 4, u '' (f '' markedRibbon j) = u '' C ∩
         ![G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' Cp (ends e).2,
           G (ends e).2 '' CpBd (ends e).2 ∩ G (ends e).1 '' Cp (ends e).1,
           G (ends e).1 '' CpBd (ends e).1 \ interior (G (ends e).2 '' Cp (ends e).2),
@@ -205,7 +205,7 @@ theorem exists_section34_crossing_neighborhood
   obtain ⟨-, hCc, -⟩ := id hprep
   obtain ⟨hG, -⟩ := id hpack
   obtain ⟨P, r, u, hr, hu, hmodel, -⟩ := (hCc (ends e).1).image (hG (ends e).1)
-  obtain ⟨C, f, hC⟩ := exists_section34_crossing_neighborhood_in_model
+  obtain ⟨C, f, hC⟩ := exists_crossing_neighborhood_in_model
     hprep hpack e hi ⟨r, hr⟩ hu hmodel.symm hO hJO
   exact ⟨P, C, u, f, ⟨r, hr⟩, hu, hmodel.symm, hC⟩
 

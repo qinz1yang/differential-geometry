@@ -23,7 +23,7 @@ theorem isPLCellOn_compactDualCutCell
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hint : K.space ⊆ interior M.space)
     (l : CompactLabelOf K K) :
-    IsPLCellOn (section34BoundedDim l) (compactDualCutCell M K hKM l)
+    IsPLCellOn (boundedDim l) (compactDualCutCell M K hKM l)
       (compactDualCutBoundary M K hKM l) := by
   cases l with
   | vertexBall w => exact isPLCellOn_compactDualVertexBall M K hKM hM w

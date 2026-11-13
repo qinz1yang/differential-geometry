@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSaturation
-public import DifferentialGeometry.Geometry.Collapse.SlimExitChoice
+public import DifferentialGeometry.Geometry.Collapse.SlimExitChoiceWithFreeEnds
 
 @[expose] public section
 
@@ -33,17 +33,17 @@ variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBa
   (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2)
   (A : SmoothStageBases S) (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
 
-theorem closed_rows_gate6b (hK : 5 ≤ K)
+theorem closed_rows_of_slim_exit_three (hK : 5 ≤ K)
     (faces : JunctionFaceExitWithCharts (S.stagesAtZ B hT hεr A)
       (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-        (S.slimExitAt2 B hT hεr A hK))
+        (S.slimExitAt3 B hT hεr A hK))
       (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
       (S.finalExitAtZ B hT hNb hcw hεr A Htail
         (S.cut_M₃_eq_circleRegion B hT hεr A (S.zeroDomainExit hεr) hNb hcw)))
     (rims : JunctionRimFacts (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut
       ((S.stagesAtZ B hT hεr A).rows
         (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
-          (S.slimExitAt2 B hT hεr A hK))
+          (S.slimExitAt3 B hT hεr A hK))
         (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
         (S.finalExitAtZ B hT hNb hcw hεr A Htail
           (S.cut_M₃_eq_circleRegion B hT hεr A (S.zeroDomainExit hεr) hNb hcw))))
@@ -52,7 +52,7 @@ theorem closed_rows_gate6b (hK : 5 ≤ K)
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_gate4 B hT hNb hcw hεr A Htail (S.slimExitAt2 B hT hεr A hK)
+  S.closed_rows_of_face_descent_and_junction_rims B hT hNb hcw hεr A Htail (S.slimExitAt3 B hT hεr A hK)
     (S.cut_M₃_eq_circleRegion B hT hεr A (S.zeroDomainExit hεr) hNb hcw) faces rims
     hdesc hrank
 

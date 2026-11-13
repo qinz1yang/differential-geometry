@@ -107,7 +107,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_innermost_disk_in_annulus
+theorem exists_innermost_disk_in_annulus
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -163,7 +163,7 @@ theorem exists_section34_innermost_disk_in_annulus
       (hA.isCompact.isClosed.frontier_eq ▸ ⟨hsub hx, hnot⟩)
   · exact Or.inr (disjoint_iff_inter_eq_empty.mpr (not_nonempty_iff_eq_empty.mp hnonempty))
 
-theorem exists_section34_innermost_disk_or_separating_family
+theorem exists_innermost_disk_or_separating_family
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -179,9 +179,9 @@ theorem exists_section34_innermost_disk_or_separating_family
   classical
   by_cases hexists : ∃ i < cnt e, ∃ D : Set M₂, IsPLCellOn 2 D (Pg e i) ∧
       D ⊆ G (ends e).2 '' Bb e
-  · exact Or.inl (exists_section34_innermost_disk_in_annulus hprep hpack e hexists)
+  · exact Or.inl (exists_innermost_disk_in_annulus hprep hpack e hexists)
   · refine Or.inr fun i hi => ?_
-    rcases section34_piercing_circle_disk_or_separating_ends hprep hpack e hi with
+    rcases piercing_circle_disk_or_separating_ends hprep hpack e hi with
       ⟨D, hD, hDA⟩ | hsep
     · exact (hexists ⟨i, hi, D, hD, hDA⟩).elim
     · exact hsep

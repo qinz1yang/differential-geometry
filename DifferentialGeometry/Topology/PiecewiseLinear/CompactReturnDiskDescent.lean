@@ -29,33 +29,33 @@ theorem exists_compact_trace_crosscut_in_return_disk
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fbl fblBd)
+      (compactVertexBallImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fbl fblBd)
     (hnc : ∀ t, ¬ CompactCompression K K'
-      (section34CompactVertexBallImage srcBd f₁)
-      (section34CompactSplitDiskImage src f₁) fbl fblBd t)
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
     (s : CompactSimplexIndex K 3)
     (w : CompactVertexIndex K K')
     (e : CompactEdgeIndex K K')
     {B R D : Set E3} {η δ : ℝ → E3}
     (hη : IsPLHomeomorphOn η (Icc 0 1) B)
     (hBP : B ⊆ fblBd s)
-    (hBS : B ⊆ section34CompactVertexBallImage srcBd f₁ w)
+    (hBS : B ⊆ compactVertexBallImage srcBd f₁ w)
     (hends : ({η 0, η 1} : Set E3) ⊆
-      section34CompactSplitDiskImage srcBd f₁ e)
+      compactSplitDiskImage srcBd f₁ e)
     (hmeet : B ∩ (⋃ e' : CompactEdgeIndex K K',
-      section34CompactSplitDiskImage src f₁ e') = {η 0, η 1})
+      compactSplitDiskImage src f₁ e') = {η 0, η 1})
     (hδ : IsPLHomeomorphOn δ (Icc 0 1) R)
     (hδ0 : δ 0 = η 0) (hδ1 : δ 1 = η 1)
-    (hR : R ⊆ section34CompactSplitDiskImage srcBd f₁ e)
+    (hR : R ⊆ compactSplitDiskImage srcBd f₁ e)
     (hBR : B ∩ R = {η 0, η 1})
     (hD : IsPLCellOn 2 D (B ∪ R))
-    (hDloc : D ⊆ section34CompactVertexBallImage srcBd f₁ w ∩
+    (hDloc : D ⊆ compactVertexBallImage srcBd f₁ w ∩
       frontier (⋃ v : CompactVertexIndex K K',
-        section34CompactVertexBallImage src f₁ v))
-    (hDE : D ∩ section34CompactSplitDiskImage src f₁ e = R)
+        compactVertexBallImage src f₁ v))
+    (hDE : D ∩ compactSplitDiskImage src f₁ e = R)
     (hother : ∀ e' : CompactEdgeIndex K K', e' ≠ e →
-      Disjoint D (section34CompactSplitDiskImage src f₁ e'))
+      Disjoint D (compactSplitDiskImage src f₁ e'))
     (hdirty : ((D \ (B ∪ R)) ∩
       (⋃ t : CompactSimplexIndex K 3, fblBd t)).Nonempty) :
     ∃ (t : CompactSimplexIndex K 3) (A : Set E3) (α : ℝ → E3),
@@ -67,7 +67,7 @@ theorem exists_compact_trace_crosscut_in_return_disk
   have hf₁ := hgraph.2.1
   have hV := hcut.isPLCellOn_vertexBallImage hf₁ w
   obtain ⟨q, hq, hqB⟩ := hD.exists_isPLHomeomorphOn_stdSimplex
-  have hBN : B ⊆ frontier (⋃ v, section34CompactVertexBallImage src f₁ v) :=
+  have hBN : B ⊆ frontier (⋃ v, compactVertexBallImage src f₁ v) :=
     fun x hx => (hDloc (hD.boundary_subset (Or.inl hx))).2
   obtain ⟨ι, hι, label, F, hF, hdis, htrace⟩ :=
     exists_finite_labelled_compact_trace_circles hcut hf₁ hinv
@@ -98,7 +98,7 @@ theorem exists_compact_trace_crosscut_in_return_disk
     · exact Or.inr (hji.symm ▸ hBG)
     · exact Or.inl ((hdis hji).mono_right hBG)
   obtain ⟨_, _, _, _, _, _, _, hfinite, _⟩ := id hinv
-  have hDall : D ∩ (⋃ d, section34CompactSplitDiskImage src f₁ d) = R := by
+  have hDall : D ∩ (⋃ d, compactSplitDiskImage src f₁ d) = R := by
     apply Subset.antisymm
     · rintro y ⟨hyD, hyE⟩
       obtain ⟨d, hyd⟩ := mem_iUnion.mp hyE
@@ -112,12 +112,12 @@ theorem exists_compact_trace_crosscut_in_return_disk
     rintro y ⟨hyF, hyR⟩
     obtain ⟨hyD, hyE⟩ := hDall.symm.subset hyR
     obtain ⟨d, hyd⟩ := mem_iUnion.mp hyE
-    have hyγ : y ∈ section34CompactSplitDiskImage srcBd f₁ d := by
+    have hyγ : y ∈ compactSplitDiskImage srcBd f₁ d := by
       by_contra hyγ
       exact (hDloc hyD).2.2 (hcut.splitDiskImage_sdiff_subset_interior hf₁ d ⟨hyd, hyγ⟩)
     exact ⟨((hF j).2 hyF).1, mem_iUnion.mpr ⟨d, hyγ⟩⟩)
   have hboundary : D ∩ closure
-      (frontier (⋃ v, section34CompactVertexBallImage src f₁ v) \ D) = B ∪ R :=
+      (frontier (⋃ v, compactVertexBallImage src f₁ v) \ D) = B ∪ R :=
     (hcut.inter_closure_sdiff_disk_on_frontier hf₁ hq (fun y hy => (hDloc hy).2)).trans hqB.symm
   obtain ⟨A, α, hα, hAFD, hα0R, hα1R, _, hopen, _⟩ :=
     exists_crossing_subarc_ending_on_boundary_arc (hF j).1 (fun y hy => ((hF j).2 hy).2)
@@ -149,9 +149,9 @@ theorem exists_compact_trace_crosscut_in_return_disk
       ⟨hpF, hpγ⟩
     have hAB : A ∩ B ⊆ {γ 0, γ 1} :=
       fun y hy => hγends.symm.subset (hAL.subset ⟨hy.1, Or.inl hy.2⟩)
-    have hAV : A ⊆ section34CompactVertexBallImage src f₁ w :=
+    have hAV : A ⊆ compactVertexBallImage src f₁ w :=
       fun y hy => hV.boundary_subset (hDloc (hAFD hy).2).1
-    have hBV : B ⊆ section34CompactVertexBallImage src f₁ w := hBS.trans hV.boundary_subset
+    have hBV : B ⊆ compactVertexBallImage src f₁ w := hBS.trans hV.boundary_subset
     rcases hp with hp0 | hp1
     · exact hcut.ne_initial_points_of_arcs_in_vertex_ball hf₁ w e hγ hη
         (fun y hy => (hAFD hy).1) hBFj hAV hBV hAB hpγ hc hp0

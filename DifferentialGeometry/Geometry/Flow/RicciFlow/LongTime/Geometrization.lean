@@ -1,7 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RouteWLateSequence
-
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryLateSequence
 @[expose] public section
 
 set_option autoImplicit false
@@ -15,7 +14,7 @@ theorem geometrization_certificate (M : ConnectedClosedOrientedManifold.{u} 3) :
     Nonempty (GeometrizationCertificate M) := by
   obtain ⟨g⟩ := Geometry.nonempty_smoothRiemannianMetric_of_compact (𝓡 3) (M := M.Carrier)
   exact DifferentialGeometry.RicciFlow.LongTime.geometrizes_of_metric
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.a12EnhancedFull_v11fin0 M g
+    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.enhanced_surgery_full_existence_of_recent_spine M g
 
 theorem _root_.DifferentialGeometry.Topology.geometrization_conjecture (M : ConnectedClosedOrientedManifold.{u} 3) :
     ∃ factors : List (ConnectedClosedOrientedManifold.{u} 3),

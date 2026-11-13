@@ -31,19 +31,19 @@ theorem exists_compactCompression (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {fbl fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (s : CompactSimplexIndex K 3)
-    (hop : CompactCompression K K' (section34CompactVertexBallImage srcBd f₁)
-      (section34CompactSplitDiskImage src f₁) fbl fblBd s) :
+    (hop : CompactCompression K K' (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd s) :
     ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
-      CompactFaceBallInvariants K K' h H (section34CompactVertexBallImage src f₁)
-        (section34CompactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
+      CompactFaceBallInvariants K K' h H (compactVertexBallImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
-      section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd' s + 1 ≤
-        section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd s ∧
-      section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd' s ≤
-        section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd s := by
+      compactTraceCount (compactVertexBallImage src f₁) fblBd' s + 1 ≤
+        compactTraceCount (compactVertexBallImage src f₁) fblBd s ∧
+      compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd' s ≤
+        compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd s := by
   obtain ⟨w, Dj, Jd, hDcell, hDw, hJdb, hDJ, hDE, hDo⟩ := hop
   have hc := StructureGroupoid.chart_mem_maximalAtlas (plGroupoid 3)
     (0 : EuclideanSpace ℝ (Fin 3))

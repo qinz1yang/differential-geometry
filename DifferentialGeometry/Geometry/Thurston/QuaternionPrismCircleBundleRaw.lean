@@ -483,23 +483,23 @@ attribute [local instance] projectivePlaneSurfaceChartedSpace
   projectivePlaneSurfaceManifold projectivePlaneSurfaceBoundaryless
   projectivePlaneProductChartedSpace
 
-def prismProjectedHopfTopMap_X127 (n : ℕ) [NeZero n] :
+def prismProjectedHopfTopMap (n : ℕ) [NeZero n] :
     C((⊤ : TopologicalSpace.Opens (spaceForm n).Orbit),
       RealProjectivePlane) :=
   ⟨fun x => prismProjectedHopf n x.val,
     (prismProjectedHopf_smooth n).continuous.comp
       continuous_subtype_val⟩
 
-abbrev prismProjectedHopfFullPreimage_X127 (n : ℕ) [NeZero n]
+abbrev prismProjectedHopfFullPreimage (n : ℕ) [NeZero n]
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
     TopologicalSpace.Opens (spaceForm n).Orbit :=
   ⟨prismProjectedHopf n ⁻¹' Q,
     Q.isOpen.preimage (prismProjectedHopf_smooth n).continuous⟩
 
-def prismProjectedHopfOpenTransport_X127 (n : ℕ) [NeZero n]
+def prismProjectedHopfOpenTransport (n : ℕ) [NeZero n]
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
-    TopologicalSpace.Opens.comap (prismProjectedHopfTopMap_X127 n) Q ≃ₘ⟮
-      𝓡 3, 𝓡 3⟯ prismProjectedHopfFullPreimage_X127 n Q where
+    TopologicalSpace.Opens.comap (prismProjectedHopfTopMap n) Q ≃ₘ⟮
+      𝓡 3, 𝓡 3⟯ prismProjectedHopfFullPreimage n Q where
   toEquiv :=
     { toFun := fun x => ⟨x.val.val, x.property⟩
       invFun := fun x => ⟨⟨x.val, by simp⟩, x.property⟩
@@ -507,17 +507,17 @@ def prismProjectedHopfOpenTransport_X127 (n : ℕ) [NeZero n]
       right_inv := fun x => by ext; rfl }
   contMDiff_toFun := by
     apply (ContMDiff.subtypeVal_comp_iff
-      (prismProjectedHopfFullPreimage_X127 n Q) _).mp
+      (prismProjectedHopfFullPreimage n Q) _).mp
     change ContMDiff (𝓡 3) (𝓡 3) ∞
       ((Subtype.val : (⊤ : TopologicalSpace.Opens
         (spaceForm n).Orbit) → (spaceForm n).Orbit) ∘
         (Subtype.val : TopologicalSpace.Opens.comap
-          (prismProjectedHopfTopMap_X127 n) Q →
+          (prismProjectedHopfTopMap n) Q →
           (⊤ : TopologicalSpace.Opens (spaceForm n).Orbit)))
     exact contMDiff_subtype_val.comp contMDiff_subtype_val
   contMDiff_invFun := by
     apply (ContMDiff.subtypeVal_comp_iff
-      (TopologicalSpace.Opens.comap (prismProjectedHopfTopMap_X127 n) Q) _).mp
+      (TopologicalSpace.Opens.comap (prismProjectedHopfTopMap n) Q) _).mp
     apply (ContMDiff.subtypeVal_comp_iff
       (⊤ : TopologicalSpace.Opens (spaceForm n).Orbit) _).mp
     exact contMDiff_subtype_val
@@ -556,7 +556,7 @@ noncomputable def prismHopfCircleFibration (n : ℕ) [NeZero n] :
   choose Q hQ Ψ hΨ using hlocal
   exact
     { base := realProjectivePlaneSurface
-      projection := prismProjectedHopfTopMap_X127 n
+      projection := prismProjectedHopfTopMap n
       surjective := by
         intro y
         obtain ⟨x, hx⟩ := prismProjectedHopf_surjective n y
@@ -570,10 +570,10 @@ noncomputable def prismHopfCircleFibration (n : ℕ) [NeZero n] :
             (ModelProd (SurfaceModel.Space realProjectivePlaneSurface.kind)
               (EuclideanSpace ℝ (Fin 1))) (Q y × Circle) :=
           projectivePlaneProductChartedSpace (Q y)
-        exact (prismProjectedHopfOpenTransport_X127 n (Q y)).trans (Ψ y)
+        exact (prismProjectedHopfOpenTransport n (Q y)).trans (Ψ y)
       projection_trivialization := by
         intro y x
-        exact hΨ y (prismProjectedHopfOpenTransport_X127 n (Q y) x) }
+        exact hΨ y (prismProjectedHopfOpenTransport n (Q y) x) }
 
 noncomputable def prismHopfRawPresentation (n : ℕ) [NeZero n] :
     RawGraphPresentation (NoCuts.carrier (spaceForm n).manifold) :=

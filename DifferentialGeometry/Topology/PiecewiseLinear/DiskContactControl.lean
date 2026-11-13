@@ -50,7 +50,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_filling_with_interior_second_contact
+theorem exists_filling_with_interior_second_contact
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -66,7 +66,7 @@ theorem exists_section34_filling_with_interior_second_contact
       C ∩ frontier (Tp e) = F ∩ frontier (Tp e) ∧
       C ∩ G (ends e).2 '' CpBd (ends e).2 ⊆ interior (Tp e) := by
   obtain ⟨F, C, hF, hFA, hC, hCT, hmeet, hcap, hside⟩ :=
-    exists_section34_filling_with_exact_first_trace hprep hpack e hi hD
+    exists_filling_with_exact_first_trace hprep hpack e hi hD
       (hDT.trans (inter_subset_inter_right _ interior_subset)) htrace
   obtain ⟨-, -, -, -, -, -, hcross, -⟩ := hpack
   have hFB : F ∩ G (ends e).2 '' CpBd (ends e).2 ⊆ interior (Tp e) := by

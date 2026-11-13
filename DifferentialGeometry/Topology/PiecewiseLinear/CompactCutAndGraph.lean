@@ -50,11 +50,11 @@ theorem exists_compactCutAndGraph (h331 : PLTubeApproximationExtension) (hC : Is
     exists_compactGraphApproximation h331 hC isOpen_interior hCB hBemb hδ
   let _ : Finite M.faces := hMfin.to_subtype
   let K := restrict M C
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   have hKM : K.faces ⊆ M.faces := restrict_faces_subset M C
   let _ : Finite K.faces := (hMfin.subset hKM).to_subtype
   let _ : Finite (CompactSimplexIndex K 3) :=
-    finite_section34CompactSimplexIndex (hMfin.subset hKM) 3
+    finite_compactSimplexIndex (hMfin.subset hKM) 3
   have hKspace : K.space = C := hKC
   have hK : IsCombinatorialManifoldWithBoundary 3 K :=
     (show IsPLBall 3 K.space from hKspace.symm ▸ hC).isCombinatorialManifoldWithBoundary
@@ -89,11 +89,11 @@ theorem exists_compactCutAndGraph (h331 : PLTubeApproximationExtension) (hC : Is
       Disjoint (f₁ '' (graphDualCell M L v).space) (h '' convexHull ℝ (t : Set E3)) :=
     fun v hv t ht hvt => (hW₀avoid v t ht hvt).mono_left (hf₁W₀ v hv)
   obtain ⟨hvertex, hsplit, hincident, hrim⟩ :=
-    section34CompactGraphRecognition M K hKM
+    compactGraphRecognition M K hKM
       hf₁.2.1.continuousOn hf₁N havoid
-  have hcut := section34CompactCutFrame_compactDual M K hKM hM hK hKint
+  have hcut := compactCutFrame_compactDual M K hKM hM hK hKint
   have hN : compactDualNeighborhood M K =
-      section34CompactCutNeighborhood (compactDualCutCell M K hKM) :=
+      compactCutNeighborhood (compactDualCutCell M K hKM) :=
     compactDualNeighborhood_eq_cutNeighborhood M K hKM
   refine ⟨K, K, compactDualCutCell M K hKM, compactDualCutBoundary M K hKM, H, f₁,
     hKspace ▸ hcut, hH, ?_⟩
@@ -112,10 +112,10 @@ theorem exists_compactCutAndGraph (h331 : PLTubeApproximationExtension) (hC : Is
       (barycentricSubdivision_isSubdivision M) v) (graphDualCell_space_subset_closedStar M L v hxv))
     exact (dist_triangle_right (f₁ x) (h x) (h v)).trans_lt (by linarith)
   · intro s
-    have hTP : section34CompactFaceTorus
-        (section34CompactVertexBallImage (compactDualCutCell M K hKM) f₁) s ⊆
+    have hTP : compactFaceTorus
+        (compactVertexBallImage (compactDualCutCell M K hKM) f₁) s ⊆
           interior (h '' P s) := by
-      rw [section34CompactFaceTorus_compactDual_eq M K hKM f₁ s]
+      rw [compactFaceTorus_compactDual_eq M K hKM f₁ s]
       rintro y ⟨x, hx, rfl⟩
       obtain ⟨v, hv, hxv⟩ := mem_iUnion₂.mp hx
       have hvK : v ∈ K.vertices := K.down_closed s.2.1

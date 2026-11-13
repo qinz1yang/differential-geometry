@@ -26,7 +26,7 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-theorem closed_rows_gate3 (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+theorem closed_rows_of_junction_edge (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (B : ClosedStageBases S)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2)
@@ -63,7 +63,7 @@ theorem closed_rows_gate3 (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_gate2 B hT hNb hcw hεr A zero X
+  S.closed_rows_of_cut_facts_and_junction_rims B hT hNb hcw hεr A zero X
     (S.edgeCutFactsAt2 B hT hεr A zero hNb hcw Htail rank_two)
     cf faces rims hdesc hrank
 

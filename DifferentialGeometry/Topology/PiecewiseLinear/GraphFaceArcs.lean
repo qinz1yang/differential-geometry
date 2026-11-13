@@ -265,12 +265,12 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [T2Space M] {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
 open Classical in
-theorem exists_isPLCellOn_section34GraphVertexCell_inter_residualTriangle
+theorem exists_isPLCellOn_graphVertexCell_inter_residualTriangle
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     (hws : Incident w.1 s.1) :
-    ∃ B, IsPLCellOn 1 (section34GraphVertexCell 𝒦 𝒦' w ∩
-      section34GraphResidualCell 𝒦 𝒦' s.1) B := by
+    ∃ B, IsPLCellOn 1 (graphVertexCell 𝒦 𝒦' w ∩
+      graphResidualCell 𝒦 𝒦' s.1) B := by
   classical
   let S₀ := simplexComplex s.1 (𝒦.complex.indep s.2.1)
   let B₀ := simplexBoundary s.1 (𝒦.complex.indep s.2.1)
@@ -311,9 +311,9 @@ theorem exists_isPLCellOn_section34GraphVertexCell_inter_residualTriangle
         (restrict_faces_subset _ _) (restrict_faces_subset _ _)).trans hcore)
   let v := w.1.centroid ℝ id
   have hvS : {v} ∈ S.faces := by
-    rw [show ({v} : Finset Ea) = w.1 from (section34VertexIndex_eq_singleton_centroid w).symm]
+    rw [show ({v} : Finset Ea) = w.1 from (vertexIndex_eq_singleton_centroid w).symm]
     exact ⟨w.2.1, convexHull_min hws (convex_convexHull ℝ (s.1 : Set Ea))⟩
-  have hvL : {v} ∈ L.faces := singleton_centroid_mem_section34GraphCore w
+  have hvL : {v} ∈ L.faces := singleton_centroid_mem_graphCore w
   have hvB : {v} ∈ (boundaryComplex 2 S).faces := by
     rw [← hLS]
     exact ⟨hvL, hSspace.symm ▸ hvS.2⟩
@@ -350,7 +350,7 @@ theorem exists_isPLCellOn_section34GraphVertexCell_inter_residualTriangle
   obtain ⟨Bd, hBd⟩ := 𝒦'.exists_isPLCellOn_image
     (inter_subset_left.trans hGsub) (by omega) hball
   rw [𝒦'.bijOn.injOn.image_inter hGsub hCK,
-    image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell hsub hmap s.2.1] at hBd
+    image_closure_sdiff_derivedNeighborhood_eq_graphResidualCell hsub hmap s.2.1] at hBd
   exact ⟨Bd, hBd⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

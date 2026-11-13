@@ -89,12 +89,12 @@ theorem exists_embeddedDisk_of_stallings_induction_general_buffered
   exact NormalSystem.nonempty_embeddedDisk_of_atBoundaryLoop
     (normalised S.atBoundaryLoop hproper rfl)
 
-theorem moise252_of_lemmaTwoBuffered (lemmaTwo : LemmaTwoBufferedStatement) : OrientableLoopTheorem :=
-  moise252_of_normalSystemDiskOfProper fun S hproper =>
+theorem orientable_loop_theorem_of_lemma_two_buffered (lemmaTwo : LemmaTwoBufferedStatement) : OrientableLoopTheorem :=
+  orientable_loop_theorem_of_normal_system_disk fun S hproper =>
     exists_embeddedDisk_of_stallings_induction_general_buffered lemmaTwo S hproper
 
-theorem moise304_of_lemmaTwoBuffered (lemmaTwo : LemmaTwoBufferedStatement) : SphericalShellContainsSeparatingPLSphere :=
-  moise304_of_moise252 (moise252_of_lemmaTwoBuffered lemmaTwo)
+theorem spherical_shell_contains_separating_pl_sphere_of_lemma_two_buffered (lemmaTwo : LemmaTwoBufferedStatement) : SphericalShellContainsSeparatingPLSphere :=
+  spherical_shell_contains_separating_pl_sphere_of_orientable_loop_theorem (orientable_loop_theorem_of_lemma_two_buffered lemmaTwo)
 
 open Classical in
 def GeneralPositionInDoubleBufferedStatement : Prop :=

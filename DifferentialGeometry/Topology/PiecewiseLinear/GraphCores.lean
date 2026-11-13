@@ -67,7 +67,7 @@ theorem isClosed_graphSkeletonSpace_in_domain (𝒦 : LocallyFinitePLPieceIn Ea 
     rwa [hmap] at he
   exact heq ▸ hC.preimage continuous_subtype_val
 
-theorem exists_section34_graph_cores
+theorem exists_graph_cores
     {Cp : VertexIndex 𝒦 𝒦' → Set M₁}
     (hcompact : ∀ w, IsCompact (Cp w)) (hCpU : ∀ w, Cp w ⊆ U)
     (hvertex : ∀ w, simplexBody 𝒦' w.1 ⊆ interior (Cp w))
@@ -117,7 +117,7 @@ theorem exists_section34_graph_cores
     obtain ⟨w, hw⟩ := mem_iUnion.mp (hSO (show (⟨x, hx⟩ : 𝒦.complex.space) ∈ S from hy))
     exact mem_iUnion.mpr ⟨w, Or.inl ⟨⟨x, hx⟩, subset_closure hw, rfl⟩⟩
 
-theorem exists_section34_graph_cores_of_isPLCellOn
+theorem exists_graph_cores_of_isPLCellOn
     {Cp CpBd : VertexIndex 𝒦 𝒦' → Set M₁}
     (hcell : ∀ w, IsPLCellOn 3 (Cp w) (CpBd w)) (hCpU : ∀ w, Cp w ⊆ U)
     (hvertex : ∀ w, simplexBody 𝒦' w.1 ⊆ interior (Cp w))
@@ -125,7 +125,7 @@ theorem exists_section34_graph_cores_of_isPLCellOn
     ∃ Kcore : VertexIndex 𝒦 𝒦' → Set M₁,
       (∀ w, IsCompact (Kcore w) ∧ simplexBody 𝒦' w.1 ⊆ Kcore w ∧
         Kcore w ⊆ Cp w \ CpBd w) ∧ graphSkeletonSpace 𝒦 ⊆ ⋃ w, Kcore w := by
-  obtain ⟨Kcore, hKcore, hcover⟩ := exists_section34_graph_cores
+  obtain ⟨Kcore, hKcore, hcover⟩ := exists_graph_cores
     (fun w => (hcell w).isCompact) hCpU hvertex hcover
   refine ⟨Kcore, fun w => ⟨(hKcore w).1, (hKcore w).2.1, ?_⟩, hcover⟩
   rw [(hcell w).sdiff_boundary_eq_interior]

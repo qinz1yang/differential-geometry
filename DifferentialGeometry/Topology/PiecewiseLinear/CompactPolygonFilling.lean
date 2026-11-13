@@ -22,26 +22,26 @@ variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem exists_vertex_disk_of_disjoint_face_trace
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (t : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
     (hwt : Incident w.1 t.1) {J : Set E3} (hJ : IsPLSphere 1 J)
-    (hJV : J ⊆ section34CompactVertexBallImage src f₁ w)
-    (hJN : J ⊆ frontier (⋃ v, section34CompactVertexBallImage src f₁ v))
+    (hJV : J ⊆ compactVertexBallImage src f₁ w)
+    (hJN : J ⊆ frontier (⋃ v, compactVertexBallImage src f₁ v))
     (hJP : Disjoint J (fblBd t))
     (hJγ : ∀ e : CompactEdgeIndex K K', Incident e.1 t.1 →
-      Disjoint J (section34CompactSplitDiskImage srcBd f₁ e)) :
+      Disjoint J (compactSplitDiskImage srcBd f₁ e)) :
     ∃ (D : Set E3) (q : (Fin 3 → ℝ) → E3),
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D ∧ q '' stdSimplexBoundary 2 = J ∧
-        D ⊆ section34CompactVertexBallImage srcBd f₁ w ∧
+        D ⊆ compactVertexBallImage srcBd f₁ w ∧
         ∀ e : CompactEdgeIndex K K', Incident e.1 t.1 →
-          Disjoint D (section34CompactSplitDiskImage src f₁ e) := by
-  let T := section34CompactFaceTorus (section34CompactVertexBallImage src f₁) t
-  have hVT : section34CompactVertexBallImage src f₁ w ⊆ T :=
+          Disjoint D (compactSplitDiskImage src f₁ e) := by
+  let T := compactFaceTorus (compactVertexBallImage src f₁) t
+  have hVT : compactVertexBallImage src f₁ w ⊆ T :=
     fun x hx => mem_iUnion₂.mpr ⟨⟨(t, w), hwt⟩, rfl, hx⟩
-  have hTN : T ⊆ ⋃ v, section34CompactVertexBallImage src f₁ v := by
+  have hTN : T ⊆ ⋃ v, compactVertexBallImage src f₁ v := by
     intro x hx
     obtain ⟨a, -, hxa⟩ := mem_iUnion₂.mp hx
     exact mem_iUnion.mpr ⟨a.1.2, hxa⟩

@@ -26,15 +26,15 @@ theorem exists_facet_above_of_source_subset
     (hcut : CompactCutFrame C K K' src srcBd)
     {m l : CompactLabelOf K K'} (hml : src m ⊆ src l) (hne : m ≠ l) :
     ∃ k : CompactLabelOf K K',
-      section34BoundedDim k + 1 = section34BoundedDim l ∧
+      boundedDim k + 1 = boundedDim l ∧
         src m ⊆ src k ∧ src k ⊆ src l := by
   classical
   obtain ⟨_, hKfin, hK'fin, _, _, _, hcell, hboundary, hinter, hdim, _⟩ := hcut
   let : Finite (CompactLabelOf K K') :=
-    finite_section34CompactLabelOf hKfin hK'fin
+    finite_compactLabelOf hKfin hK'fin
   have hmlt := (hdim l m hml).resolve_left hne
-  obtain ⟨n, hln⟩ : ∃ n, section34BoundedDim l = n + 1 :=
-    ⟨section34BoundedDim l - 1, by omega⟩
+  obtain ⟨n, hln⟩ : ∃ n, boundedDim l = n + 1 :=
+    ⟨boundedDim l - 1, by omega⟩
   have hlcell : IsPLCellOn (n + 1) (src l) (srcBd l) := hln ▸ hcell l
   obtain ⟨q, hq, hqboundary⟩ := hlcell.exists_isPLHomeomorphOn_stdSimplex
   have hlsphere : IsPLSphere n (srcBd l) := by
@@ -43,11 +43,11 @@ theorem exists_facet_above_of_source_subset
   let F := section34Face src l \ {l}
   have hcover : srcBd l = ⋃ i : F, src i.1 := by
     simpa only [F, iUnion_subtype] using hboundary l
-  have hFball : ∀ i : F, IsPLBall (section34BoundedDim i.1) (src i.1) := by
+  have hFball : ∀ i : F, IsPLBall (boundedDim i.1) (src i.1) := by
     intro i
     obtain ⟨r, hr, _⟩ := (hcell i.1).exists_isPLHomeomorphOn_stdSimplex
     exact ⟨r, hr⟩
-  have hFdim : ∀ i : F, section34BoundedDim i.1 ≤ n := by
+  have hFdim : ∀ i : F, boundedDim i.1 ≤ n := by
     intro i
     have hneil : i.1 ≠ l := i.2.2
     have hlt := (hdim l i.1 i.2.1).resolve_left hneil
@@ -57,7 +57,7 @@ theorem exists_facet_above_of_source_subset
     rw [hboundary l]
     exact mem_iUnion₂.mpr ⟨m, ⟨hml, hne⟩, hxm⟩
   obtain ⟨k, hkdim, hxk⟩ := exists_cell_dim_eq_of_sphere_cover
-    (fun i : F => section34BoundedDim i.1) (fun i : F => src i.1)
+    (fun i : F => boundedDim i.1) (fun i : F => src i.1)
     hFball hcover hlsphere hFdim hxB
   have hxinter : x ∈ src m ∩ src k.1 := ⟨hxm, hxk⟩
   rw [hinter m k.1] at hxinter

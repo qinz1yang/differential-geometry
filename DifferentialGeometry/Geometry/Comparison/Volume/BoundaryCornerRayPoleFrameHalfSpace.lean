@@ -24,13 +24,13 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace
 
-def halfMetric_OX124 : SmoothRiemannianMetric (𝓡∂ 3) (EuclideanHalfSpace 3) :=
+def halfSpaceMetric : SmoothRiemannianMetric (𝓡∂ 3) (EuclideanHalfSpace 3) :=
   (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin 3))).pullback
     (𝓡∂ 3) (𝓡∂ 3).contMDiff (fun p => by
       rw [(𝓡∂ 3).hasMFDerivAt.mfderiv]
       exact Function.injective_id)
 
-abbrev halfInterior_OX124 : Opens (EuclideanHalfSpace 3) :=
+abbrev halfSpaceInterior : Opens (EuclideanHalfSpace 3) :=
   Manifold.intrinsicInterior (𝓡∂ 3) ∞ (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
 
 private abbrev halfY_OX124 : EuclideanSpace ℝ (Fin 3) :=
@@ -40,11 +40,11 @@ private abbrev halfV_OX124 : EuclideanSpace ℝ (Fin 3) :=
   HasSmoothBoundary.inwardCoordE (𝓡∂ 3)
 
 theorem halfSpace_corner_ray_pole_frame :
-    let := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := halfInterior_OX124)
-    let := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := halfInterior_OX124)
-    let k := boundaryInteriorAtlasMetric halfMetric_OX124
+    let := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := halfSpaceInterior)
+    let := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := halfSpaceInterior)
+    let k := boundaryInteriorAtlasMetric halfSpaceMetric
     ∃ a L : ℝ, 0 < a ∧ a < L ∧
-    ∃ σ : EuclideanSpace ℝ (Fin 3) → TangentBundle (𝓡 3) halfInterior_OX124,
+    ∃ σ : EuclideanSpace ℝ (Fin 3) → TangentBundle (𝓡 3) halfSpaceInterior,
     ∃ v : EuclideanSpace ℝ (Fin 3),
     ∃ F : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - 1) → ∀ r : ℝ,
       TangentSpace (𝓡 3) (boundaryPhasePoint k σ v r),
@@ -56,9 +56,9 @@ theorem halfSpace_corner_ray_pole_frame :
       (∀ r, r ∈ Ioo (-a) (L - a) → ∀ i,
         k.inner (boundaryPhasePoint k σ v r) (F i r)
           (curveVelocity (I := 𝓡 3) (fun q => boundaryPhasePoint k σ v q) r) = 0) := by
-  let := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := halfInterior_OX124)
-  let := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := halfInterior_OX124)
-  let k := boundaryInteriorAtlasMetric halfMetric_OX124
+  let := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := halfSpaceInterior)
+  let := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := halfSpaceInterior)
+  let k := boundaryInteriorAtlasMetric halfSpaceMetric
   dsimp only
   have hp : (𝓡∂ 3).IsBoundaryPoint (0 : EuclideanHalfSpace 3) := by
     simp [ModelWithCorners.IsBoundaryPoint, extChartAt,
@@ -69,7 +69,7 @@ theorem halfSpace_corner_ray_pole_frame :
     exact hp
   obtain ⟨b, hb⟩ := hparam
   obtain ⟨G, _hcomplete, O, _hpO, _hG, V, ρ, _hρ, _hall, hlaunch⟩ :=
-    exists_boundary_corner_ray_pole_frame halfMetric_OX124 0 b hb.symm
+    exists_boundary_corner_ray_pole_frame halfSpaceMetric 0 b hb.symm
   have hVne : halfV_OX124 ≠ 0 := by
     intro hz
     have hh := congrArg (fun x : EuclideanSpace ℝ (Fin 3) => x 0) hz
@@ -107,7 +107,7 @@ theorem halfSpace_corner_ray_pole_frame :
     hframe hunit (fun i => e i) heON
       (fun i => (G.symm halfY_OX124 v (e i)).trans (heperp i))
   exact ⟨a, L, ha.1, haL, σ, v,
-    fun i r => mfderiv (𝓡 3) (𝓡 3) (Φ.symm : EuclideanSpace ℝ (Fin 3) → halfInterior_OX124)
+    fun i r => mfderiv (𝓡 3) (𝓡 3) (Φ.symm : EuclideanSpace ℝ (Fin 3) → halfSpaceInterior)
       (boundaryPoleFlowFamily G halfY_OX124 v (r + a)) (Z i (r + a)),
     fun r hr => (hdom r hr).1, hFpar, hFON, hFperp⟩
 

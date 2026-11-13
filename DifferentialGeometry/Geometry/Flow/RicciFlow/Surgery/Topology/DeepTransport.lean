@@ -27,7 +27,7 @@ section Pullback
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
     {N N' : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
 
-theorem deep_pullback_metric_smooth_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+theorem deep_pullback_metric_smooth (D : IncomingBackwardNeckDeep H i N r θ)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ) :
     ∀ p : neckBuffer δ, ∀ t ∈ Icc (-θ) 0,
       ∃ U : Set (neckBuffer δ), IsOpen U ∧ p ∈ U ∧
@@ -58,7 +58,7 @@ theorem deep_pullback_metric_smooth_C12X (D : IncomingBackwardNeckDeep H i N r �
   exact ⟨U, hU, hp, hUb, univ, isOpen_univ, mem_univ t, A, hA,
     fun u hu x hx v w => heq u hu.2 x hx v w⟩
 
-theorem deep_pullback_metric_on_slab_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+theorem deep_pullback_metric_on_slab (D : IncomingBackwardNeckDeep H i N r θ)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ)
     (j : Fin H.eventCount) (hj : j.val ≤ i.val)
     (ha : H.time i.succ - θ * r ^ 2 < H.time j.succ) (v : ℝ) (hv : v ∈ Ico (-θ) 0)
@@ -122,11 +122,11 @@ def IncomingBackwardNeckDeep.pullback (D : IncomingBackwardNeckDeep H i N r θ)
     deepChart_smooth := ?_
     deepChart_eq := ?_
     deep_crossing := fun j hj ha hn x => D.deep_crossing j hj ha hn (Φ x)
-    deep_metric_on_slab := deep_pullback_metric_on_slab_C12X D Φ
+    deep_metric_on_slab := deep_pullback_metric_on_slab D Φ
     deepJet := fun b v => pullbackTensor02FieldCross Φ (D.deepJet b v)
     deepJet_eq := ?_
     deep_closeness := ?_
-    deep_metric_smooth := deep_pullback_metric_smooth_C12X D Φ }
+    deep_metric_smooth := deep_pullback_metric_smooth D Φ }
   · intro j hj ha
     change IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ ((D.deepChart j hj ha) ∘ Φ)
     exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp
@@ -195,7 +195,7 @@ section Restriction
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ δ' : ℝ} {k : ℕ}
     {N : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
 
-theorem deep_restricted_jet_eq_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+theorem deep_restricted_jet_eq (D : IncomingBackwardNeckDeep H i N r θ)
     (h : δ ≤ δ') (b : ℕ) (v : Icc (-θ) 0) (x : neckBuffer δ') :
     restrictOpenTensor02FieldOfSubset (neckBuffer_le_of_le N.delta_pos h)
       (D.deepJet b v) x =
@@ -222,7 +222,7 @@ theorem deep_restricted_jet_eq_C12X (D : IncomingBackwardNeckDeep H i N r θ)
       (uniqueDiffOn_Icc hθ) v.2]
   exact D.deepJet_eq b v (TopologicalSpace.Opens.inclusion hle x)
 
-theorem deep_restricted_closeness_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+theorem deep_restricted_closeness (D : IncomingBackwardNeckDeep H i N r θ)
     (h : δ ≤ δ') :
     ∃ η : ℝ, η < δ' ∧ ∀ a b : ℕ, a + 2 * b ≤ k →
       ∀ v : Icc (-θ) 0, ∀ x ∈ neckClosedTest δ',
@@ -275,8 +275,8 @@ def IncomingBackwardNeckDeep.monoDelta (D : IncomingBackwardNeckDeep H i N r θ)
     deep_crossing := fun j hj ha hn x => D.deep_crossing j hj ha hn (incl x)
     deep_metric_on_slab := ?_
     deepJet := fun b v => restrictOpenTensor02FieldOfSubset hle (D.deepJet b v)
-    deepJet_eq := deep_restricted_jet_eq_C12X D h
-    deep_closeness := deep_restricted_closeness_C12X D h
+    deepJet_eq := deep_restricted_jet_eq D h
+    deep_closeness := deep_restricted_closeness D h
     deep_metric_smooth := ?_ }
   · intro j hj ha ha'
     ext x

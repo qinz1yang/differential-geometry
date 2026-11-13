@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_annular_not_interleaved_of_matching_bands
+theorem annular_not_interleaved_of_matching_bands
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -70,7 +70,7 @@ theorem section34_annular_not_interleaved_of_matching_bands
   rintro ⟨hik, hkj, hjl⟩
   have hij := hik.trans hkj
   obtain ⟨C, hCcompact, hCreg, -, hfront, -, -, -, hfirst, hCside⟩ :=
-    exists_section34_annular_region_of_matching_band hprep hpack e (σ i).isLt (σ j).isLt
+    exists_annular_region_of_matching_band hprep hpack e (σ i).isLt (σ j).isLt
       (fun h => hij.ne (hσ (Fin.ext h))) hiess hjess hu hg hgP hgT hg₀ hg₁ hgempty hF hFA
   have hgmap : MapsTo g (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) P :=
     fun x hx => hgP ⟨x, hx, rfl⟩
@@ -116,7 +116,7 @@ theorem section34_annular_not_interleaved_of_matching_bands
     fun _ hx => hcellA.boundary_eq_frontier ▸ (hfirst.superset hx).1
   have hCside' := hCside.imp id (fun h => h.subset.trans hFfront)
   have hsides := same_side_of_nonempty_subset hCside' hOD hODC hbands
-  apply section34_annular_not_interleaved_of_interval_trace hprep hpack e hCreg
+  apply annular_not_interleaved_of_interval_trace hprep hpack e hCreg
     hDclosed hfront hfirst hf hfB hfempty hdis.symm ?_ hf₀ hf₁ hinterval
     ⟨hik, hkj, hjl⟩
   exact hsides.imp id (fun h => ⟨fun x hx => hcellA.boundary_eq_frontier.symm ▸ h.1 hx, h.2⟩)

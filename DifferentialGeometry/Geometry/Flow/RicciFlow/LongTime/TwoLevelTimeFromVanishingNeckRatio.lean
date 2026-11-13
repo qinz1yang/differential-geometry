@@ -55,7 +55,7 @@ theorem hspineTwoLevelTime_of_hnzero (P : OrientedThreeStage.{u}) (g : P.Metric)
     HSpineTwoLevelTime.{u} P g :=
   hspineTwoLevelTime_of_hnreg P g (native_hnreg_of_hnzero P g hnzero)
 
-theorem a12EnhancedFull_of_hnzero (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_vanishing_neck_ratio (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hnzero :
         ∃ ε₀ : ℝ, 0 < ε₀ ∧
           ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
@@ -89,6 +89,6 @@ theorem a12EnhancedFull_of_hnzero (P : OrientedThreeStage.{u}) (g : P.Metric)
           False)
     (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_v7two_contracts P g (hspineTwoLevelTime_of_hnzero P g hnzero) hp
+  enhanced_surgery_full_existence_of_two_level_gap_contracts P g (hspineTwoLevelTime_of_hnzero P g hnzero) hp
 
 end DifferentialGeometry.RicciFlow.LongTime

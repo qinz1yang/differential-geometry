@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
 open Classical in
 theorem CutFrame.splitDiskImage_subset_frontier_clawBall
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (ha : a ∈ t) (hb : b ∈ t) (hc : c ∈ t)
     (hd : d ∈ t) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d)
     (hcd : c ≠ d) {e : EdgeIndex 𝒦 𝒦'} {w w' : VertexIndex 𝒦 𝒦'}
@@ -37,20 +37,20 @@ theorem CutFrame.splitDiskImage_subset_frontier_clawBall
     {chart : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
     (hchart : chart ∈ (plGroupoid 3).maximalAtlas M₂)
     (hVc : ∀ v : VertexIndex 𝒦 𝒦', v.1 ⊆ e.1 →
-      section34VertexBallImage src f₁ v ⊆ chart.source) :
-    section34SplitDiskImage src f₁ e ⊆
-        section34ClawBall (section34VertexBallImage src f₁) a b c d ∩
-          section34ClawBall (section34VertexBallImage src f₁) d c a b ∧
-      section34SplitDiskImage src f₁ e ⊆
-        frontier (section34ClawBall (section34VertexBallImage src f₁) a b c d) ∧
-      section34SplitDiskImage src f₁ e ⊆
-        frontier (section34ClawBall (section34VertexBallImage src f₁) d c a b) ∧
-      section34SplitDiskImage src f₁ e \ section34SplitDiskImage srcBd f₁ e ⊆
-        interior (section34ClawBall (section34VertexBallImage src f₁) a b c d ∪
-          section34ClawBall (section34VertexBallImage src f₁) d c a b) := by
-  set V := section34VertexBallImage src f₁
-  set B₁ := section34ClawBall V a b c d
-  set B₂ := section34ClawBall V d c a b
+      vertexBallImage src f₁ v ⊆ chart.source) :
+    splitDiskImage src f₁ e ⊆
+        clawBall (vertexBallImage src f₁) a b c d ∩
+          clawBall (vertexBallImage src f₁) d c a b ∧
+      splitDiskImage src f₁ e ⊆
+        frontier (clawBall (vertexBallImage src f₁) a b c d) ∧
+      splitDiskImage src f₁ e ⊆
+        frontier (clawBall (vertexBallImage src f₁) d c a b) ∧
+      splitDiskImage src f₁ e \ splitDiskImage srcBd f₁ e ⊆
+        interior (clawBall (vertexBallImage src f₁) a b c d ∪
+          clawBall (vertexBallImage src f₁) d c a b) := by
+  set V := vertexBallImage src f₁
+  set B₁ := clawBall V a b c d
+  set B₂ := clawBall V d c a b
   have hnot : ∀ {q : Ea},
       (q ∈ segment ℝ a b ∨ (q ∈ segment ℝ a c ∧ q ≠ c) ∨ (q ∈ segment ℝ b d ∧ q ≠ d)) →
       (q ∈ segment ℝ d c ∨ (q ∈ segment ℝ d a ∧ q ≠ a) ∨ (q ∈ segment ℝ c b ∧ q ≠ b)) →
@@ -65,7 +65,7 @@ theorem CutFrame.splitDiskImage_subset_frontier_clawBall
     exact hnot hp hp'
   have hwB₁ : V w ⊆ B₁ := fun z hz => mem_iUnion₂.mpr ⟨w, ⟨p, hw, hp⟩, hz⟩
   have hw'B₂ : V w' ⊆ B₂ := fun z hz => mem_iUnion₂.mpr ⟨w', ⟨p', hw', hp'⟩, hz⟩
-  have hE : V w ∩ V w' = section34SplitDiskImage src f₁ e :=
+  have hE : V w ∩ V w' = splitDiskImage src f₁ e :=
     hcut.vertexBallImage_inter_eq_splitDiskImage hf₁ hww hwe hw'e
   have hint₁ : Disjoint (interior (V w')) B₁ := by
     refine Set.disjoint_left.mpr fun z hz hzB => ?_
@@ -99,14 +99,14 @@ theorem CutFrame.splitDiskImage_subset_frontier_clawBall
     exact Set.disjoint_left.mp hWB hyW (interior_subset hyo)
   have hVw := hcut.isPLCellOn_vertexBallImage hf₁ w
   have hVw' := hcut.isPLCellOn_vertexBallImage hf₁ w'
-  have hEfw : section34SplitDiskImage src f₁ e ⊆ frontier (V w) :=
+  have hEfw : splitDiskImage src f₁ e ⊆ frontier (V w) :=
     hcut.splitDiskImage_subset_frontier hf₁ hwe
-  have hEfw' : section34SplitDiskImage src f₁ e ⊆ frontier (V w') :=
+  have hEfw' : splitDiskImage src f₁ e ⊆ frontier (V w') :=
     hcut.splitDiskImage_subset_frontier hf₁ hw'e
   have hcl : ∀ (W Wb : Set M₂), IsPLCellOn 3 W Wb →
       frontier W ⊆ closure (interior W) := fun _ _ hW =>
     hW.isCompact.isClosed.frontier_subset.trans hW.subset_closure_interior
-  have hEB : section34SplitDiskImage src f₁ e ⊆ B₁ ∩ B₂ := by
+  have hEB : splitDiskImage src f₁ e ⊆ B₁ ∩ B₂ := by
     rw [← hE]
     exact inter_subset_inter hwB₁ hw'B₂
   refine ⟨hEB, hfr (hEfw'.trans (hcl _ _ hVw')) hint₁ (hEB.trans inter_subset_left),
@@ -125,14 +125,14 @@ theorem CutFrame.splitDiskImage_subset_frontier_clawBall
     simp only [Finset.coe_pair, Finset.coe_singleton, singleton_union]
   refine (hcut.splitDiskImage_sdiff_subset_interior hf₁ e hchart hVc).trans
     (interior_mono (iUnion₂_subset fun v hv => ?_))
-  rcases eq_or_eq_of_section34VertexIndex_subset e hends hv with rfl | rfl
+  rcases eq_or_eq_of_vertexIndex_subset e hends hv with rfl | rfl
   · exact hwB₁.trans subset_union_left
   · exact hw'B₂.trans subset_union_right
 
 open Classical in
 theorem CutFrame.clawBall_inter_clawBall
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (htabcd : t = {a, b, c, d})
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
     {ea eb ec ed : EdgeIndex 𝒦 𝒦'}
@@ -144,10 +144,10 @@ theorem CutFrame.clawBall_inter_clawBall
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ c a → e = ec)
     (hed : ∀ e : EdgeIndex 𝒦 𝒦', d ∈ e.1 →
       convexHull ℝ (e.1 : Set Ea) ⊆ segment ℝ d b → e = ed) :
-    section34ClawBall (section34VertexBallImage src f₁) a b c d ∩
-        section34ClawBall (section34VertexBallImage src f₁) d c a b ⊆
-      section34SplitDiskImage src f₁ ea ∪ section34SplitDiskImage src f₁ eb ∪
-        section34SplitDiskImage src f₁ ec ∪ section34SplitDiskImage src f₁ ed := by
+    clawBall (vertexBallImage src f₁) a b c d ∩
+        clawBall (vertexBallImage src f₁) d c a b ⊆
+      splitDiskImage src f₁ ea ∪ splitDiskImage src f₁ eb ∪
+        splitDiskImage src f₁ ec ∪ splitDiskImage src f₁ ed := by
   have ha : a ∈ t := by rw [htabcd]; simp
   have hb : b ∈ t := by rw [htabcd]; simp
   have hc : c ∈ t := by rw [htabcd]; simp
@@ -181,9 +181,9 @@ open Classical in
 theorem section34VertexBallImage_subset_clawBall_union (hmap : 𝒦'.map = 𝒦.map)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (htabcd : t = {a, b, c, d})
     {w : VertexIndex 𝒦 𝒦'} (hw : Incident w.1 t) :
-    section34VertexBallImage src f₁ w ⊆
-      section34ClawBall (section34VertexBallImage src f₁) a b c d ∪
-        section34ClawBall (section34VertexBallImage src f₁) d c a b := by
+    vertexBallImage src f₁ w ⊆
+      clawBall (vertexBallImage src f₁) a b c d ∪
+        clawBall (vertexBallImage src f₁) d c a b := by
   obtain ⟨p, hp⟩ := Finset.card_eq_one.mp w.2.2.1
   have hpw : p ∈ (w.1 : Set Ea) := by
     rw [hp]

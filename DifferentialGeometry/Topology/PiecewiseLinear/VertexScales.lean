@@ -33,7 +33,7 @@ theorem exists_section34_vertex_scales_with_sum_margins
       ∀ e, ε (ends e).1 + ε (ends e).2 < margin e := by
   classical
   exact DifferentialGeometry.Topology.exists_vertex_scales_with_sum_margins ends
-    (fun w => section34_incident_edges_finite hends w) cap hcap margin hmargin
+    (fun w => incident_edges_finite hends w) cap hcap margin hmargin
 
 variable {M₂ : Type u} [MetricSpace M₂]
   {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
@@ -42,9 +42,9 @@ variable {M₂ : Type u} [MetricSpace M₂]
   {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
   {ε δ : VertexIndex 𝒦 𝒦' → ℝ}
 
-theorem section34CellThickening_mono (hδε : ∀ w, δ w ≤ ε w)
+theorem cellThickening_mono (hδε : ∀ w, δ w ≤ ε w)
     (w : VertexIndex 𝒦 𝒦') :
-    section34CellThickening h Cp δ w ⊆ section34CellThickening h Cp ε w := by
+    cellThickening h Cp δ w ⊆ cellThickening h Cp ε w := by
   intro y hy
   obtain ⟨x, hx, hxy⟩ := mem_iUnion₂.mp hy
   exact mem_iUnion₂.mpr ⟨x, hx, Metric.ball_subset_ball (hδε w) hxy⟩
@@ -107,9 +107,9 @@ theorem VertexPreparation.mono
     exact (hδε w').trans_lt (hvertexDist w w' hww' x hx y hy)
   · intro e d hed
     exact (hoverlap e d hed).mono
-      (inter_subset_inter (section34CellThickening_mono hδε _)
-        (section34CellThickening_mono hδε _))
-      (inter_subset_inter (section34CellThickening_mono hδε _)
-        (section34CellThickening_mono hδε _))
+      (inter_subset_inter (cellThickening_mono hδε _)
+        (cellThickening_mono hδε _))
+      (inter_subset_inter (cellThickening_mono hδε _)
+        (cellThickening_mono hδε _))
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -41,7 +41,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
 
-theorem exists_section34_positive_reference_maps
+theorem exists_positive_reference_maps
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
@@ -74,19 +74,19 @@ theorem exists_section34_positive_reference_maps
     rw [hDvdef w]
     exact sdiff_subset
   obtain ⟨R, hR, hRim, -, hRD⟩ :=
-    exists_section34_reference_ball_maps hframe hprep hDv hDd hDdBd hDddisj
-  obtain ⟨σ, s, K, hKdata⟩ := exists_section34_relative_edge_character
+    exists_reference_ball_maps hframe hprep hDv hDd hDdBd hDddisj
+  obtain ⟨σ, s, K, hKdata⟩ := exists_relative_edge_character
     hU hh hframe htor hprep hsep hDvsub hDv hDd hDmeet hDdBd hDvQ hQlf hDnbhd hR hRim hRD
   obtain ⟨-, -, -, -, -, -, -, -, hends, -⟩ := id hprep
-  choose b hb hbQ using exists_section34_vertex_chart hframe htor
+  choose b hb hbQ using exists_vertex_chart hframe htor
   have hNpoint (w : VertexIndex 𝒦 𝒦') :
       ∃ N : M₂ → M₂, IsPLHomeomorphInto 3 N (Dv w) ∧ N '' Dv w = Dv w ∧
         ∀ e, (w = (ends e).1 ∨ w = (ends e).2) → N '' Dd e = Dd e ∧
           ∀ c : OpenPartialHomeomorph M₂ E3, DdBd e ⊆ c.source →
             circleOrientationParity (c '' DdBd e) (c ∘ N ∘ c.symm) = σ w := by
     let I := {e : EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
-    have _ : Finite I := section34_incident_edges_finite (fun e => (hends e).2.1) w
-    obtain ⟨hDi, hDBi, hdisi⟩ := section34_target_vertex_boundary_disks hDd hDdBd hDddisj w
+    have _ : Finite I := incident_edges_finite (fun e => (hends e).2.1) w
+    obtain ⟨hDi, hDBi, hdisi⟩ := target_vertex_boundary_disks hDd hDdBd hDddisj w
     obtain ⟨N, hN, hNim, hND, -, hNσ⟩ :=
       (hDv w).exists_disk_family_map_with_circle_parity
         (fun i : I => hDi i) (fun i : I => hDBi i) (fun i j hij => hdisi hij)

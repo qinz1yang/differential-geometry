@@ -20,7 +20,7 @@ theorem exists_annular_collar_extension_of_surface_initial_cells
     (hL : IsCombinatorialManifoldWithBoundary 2 L)
     (hHK : H.space ⊆ (boundaryComplex 3 K).space)
     (d₀ : Finset {v : E // ({v} : Finset E) ∈ H.faces})
-    (hLspace : L.space = section34AnnularCollarBase H d₀)
+    (hLspace : L.space = annularCollarBase H d₀)
     {a b : ℝ} (hab : a < b) {W₀ : Set E} {ρ₀ : E × ℝ → E}
     (hW₀K : W₀ ⊆ K.space) (hρ₀ : IsPLHomeomorphOn ρ₀ (L.space ×ˢ Icc a b) W₀)
     (hbottom₀ : ∀ x ∈ L.space, ρ₀ (x, a) = x)
@@ -63,7 +63,7 @@ theorem exists_annular_collar_extension_of_surface_initial_cells
     obtain ⟨e, -, hE, hcover⟩ :=
       hH.exists_boundary_arcs_cover_inter_dualCell_iUnion H d₀ hv
     have hmeet : D.space ∩ L.space ⊆ (boundaryComplex 2 D).space := by
-      rw [hLspace, section34AnnularCollarBase, ← hcover]
+      rw [hLspace, annularCollarBase, ← hcover]
       exact iUnion₂_subset fun w hw => (hE w hw).2
     have hdense : D.space ⊆ closure (H.space \ L.space) :=
       hD.isCombinatorialManifoldWithBoundary.space_subset_closure_sdiff_boundaryComplex_space.trans
@@ -95,24 +95,24 @@ theorem exists_annular_collar_extension_of_surface_initial_cells
       (prod_mono inter_subset_right Ioc_subset_Icc_self)).mem_closure_image hzcl
     rw [hfrontR]
     exact Or.inr (closure_mono hpositive hc)
-  have hρ₀' : IsPLHomeomorphOn ρ₀ (section34AnnularCollarBase H d₀ ×ˢ Icc a b) W₀ := by
+  have hρ₀' : IsPLHomeomorphOn ρ₀ (annularCollarBase H d₀ ×ˢ Icc a b) W₀ := by
     rwa [← hLspace]
-  have hbottom₀' : ∀ x ∈ section34AnnularCollarBase H d₀, ρ₀ (x, a) = x := by
+  have hbottom₀' : ∀ x ∈ annularCollarBase H d₀, ρ₀ (x, a) = x := by
     rwa [← hLspace]
-  have htrace₀' : W₀ ∩ (boundaryComplex 3 K).space = section34AnnularCollarBase H d₀ :=
+  have htrace₀' : W₀ ∩ (boundaryComplex 3 K).space = annularCollarBase H d₀ :=
     htrace₀.trans hLspace
   have hattach' : ∀ v ∉ d₀, (dualCell H {v.1} v.2).space ∪
-      ρ₀ '' (((dualCell H {v.1} v.2).space ∩ section34AnnularCollarBase H d₀) ×ˢ Icc a b) ⊆
+      ρ₀ '' (((dualCell H {v.1} v.2).space ∩ annularCollarBase H d₀) ×ˢ Icc a b) ⊆
         (boundaryComplex 3 R₀).space := by
     rwa [← hLspace]
   obtain ⟨W, ρ, R, hW, hW₀W, hWK, hρ, hfix, hbottom, htrace, hpos,
     hRfin, hR, hRspace, hWR, hBR⟩ :=
     (IsCombinatorialManifoldWithBoundary.exists_collar_extension K H R₀ hH hHK d₀ hab hW₀K
-      (by simpa only [section34AnnularCollarBase] using hρ₀')
-      (by simpa only [section34AnnularCollarBase] using hbottom₀')
-      (by simpa only [section34AnnularCollarBase] using htrace₀')
+      (by simpa only [annularCollarBase] using hρ₀')
+      (by simpa only [annularCollarBase] using hbottom₀')
+      (by simpa only [annularCollarBase] using htrace₀')
       hR₀ hR₀space hW₀R₀ hBR₀
-      (by simpa only [section34AnnularCollarBase] using hattach'))
+      (by simpa only [annularCollarBase] using hattach'))
   exact ⟨W, ρ, R, hW, hW₀W, hWK, hρ, hLspace ▸ hfix, hbottom, htrace, hpos,
     hRfin, hR, hRspace, hWR, hBR⟩
 

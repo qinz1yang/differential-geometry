@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_inner_sheet_support
+theorem exists_inner_sheet_support
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -38,9 +38,9 @@ theorem exists_section34_inner_sheet_support
       Disjoint (closure O) (G (ends e).2 '' (Bb₀ e ∪ Bb₁ e)) ∧
       ∀ d, d ≠ e → ((ends e).2 = (ends d).1 ∨ (ends e).2 = (ends d).2) →
         Disjoint (closure O) (G (ends e).2 '' Sn d) := by
-  have hTp := section34_inner_tube_isCompact hprep hpack e
-  have hTS := section34_inner_tube_subset_interior_outer hprep hpack e
-  have hArim := section34_first_rims_subset_inner_frontier hprep hpack e
+  have hTp := inner_tube_isCompact hprep hpack e
+  have hTS := inner_tube_subset_interior_outer hprep hpack e
+  have hArim := first_rims_subset_inner_frontier hprep hpack e
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hSnCc, hSnDis, -, -, -, hBbSn, -⟩ :=
     hprep
   obtain ⟨hG, hQ, hcross, -, -, -, -, -, hBrim, -⟩ := hpack

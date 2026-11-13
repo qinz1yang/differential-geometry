@@ -28,14 +28,14 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_second_vertex_motion_properties
+theorem second_vertex_motion_properties
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) (e₀ : EdgeIndex 𝒦 𝒦') (ψ : M₂ ≃ₜ M₂) {K : Set M₂}
     (hK : IsCompact K) (hKS : K ⊆ interior (Sp e₀)) (hfix : EqOn ψ id Kᶜ)
     (hψ : IsPLOn 3 3 ψ (interior (G (ends e₀).1 '' Cc (ends e₀).1))) :
-    let G' := section34VertexModification G (ends e₀).2 ψ
+    let G' := vertexModification G (ends e₀).2 ψ
     (∀ w, IsPLHomeomorphInto 3 (G' w) (Cc w)) ∧
     (∀ w, IsPLHomeomorphInto 3 (G' w) (Cp w)) ∧
     (∀ w, G' w '' Cc w ⊆ Q w) ∧
@@ -46,19 +46,19 @@ theorem section34_second_vertex_motion_properties
       G' (ends e).2 '' Bb e = G (ends e).2 '' Bb e := by
   let a := (ends e₀).1
   let b := (ends e₀).2
-  let G' := section34VertexModification G b ψ
+  let G' := vertexModification G b ψ
   obtain ⟨-, hCc, hsub, -, hCp, -, -, -, hends, -, -, -, hSnCc, -⟩ := id hprep
   obtain ⟨hG, hQ, hSn, htubes, -⟩ := id hpack
-  have hGa : G' a = G a := section34VertexModification_of_ne G b ψ (hends e₀).1
-  have hGb : G' b = ψ ∘ G b := section34VertexModification_self G b ψ
+  have hGa : G' a = G a := vertexModification_of_ne G b ψ (hends e₀).1
+  have hGb : G' b = ψ ∘ G b := vertexModification_self G b ψ
   have hGother {w : VertexIndex 𝒦 𝒦'} (hw : w ≠ b) : G' w = G w :=
-    section34VertexModification_of_ne G b ψ hw
+    vertexModification_of_ne G b ψ hw
   have hfixS : EqOn ψ id (interior (Sp e₀))ᶜ :=
     hfix.mono (compl_subset_compl.mpr hKS)
   have hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)} :=
-    fun w x hx => section34VertexModification_eqOn G b ψ hfixS w hx.2
+    fun w x hx => vertexModification_eqOn G b ψ hfixS w hx.2
   have hin : ∀ w, ∀ x ∈ Cp w, G w x ∈ interior (Sp e₀) → G' w x ∈ interior (Sp e₀) :=
-    fun w x _ hx => (section34VertexModification_mem_iff G b ψ hfixS w x).mpr hx
+    fun w x _ hx => (vertexModification_mem_iff G b ψ hfixS w x).mpr hx
   have hSpCc : Sp e₀ ⊆ G a '' Cc a := by
     rw [(htubes e₀).1]
     exact image_mono (hSnCc e₀ a (Or.inl rfl))
@@ -89,8 +89,8 @@ theorem section34_second_vertex_motion_properties
       change Sp e₀ = G' a '' Sn e₀ ∧ Tp e₀ = G' a '' Tn e₀
       rw [hGa]
       exact htubes e₀
-    · exact section34Step_other_tube_images hprep hpack G' e₀ hoff e he
+    · exact step_other_tube_images hprep hpack G' e₀ hoff e he
   exact ⟨hG', fun w => (hG' w).mono_of_isPLCellOn (hCp w) (hsub w).2.1,
-    hQ', htubes', hoff, hin, section34Step_other_annulus_images hprep hpack G' e₀ hoff⟩
+    hQ', htubes', hoff, hin, step_other_annulus_images hprep hpack G' e₀ hoff⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

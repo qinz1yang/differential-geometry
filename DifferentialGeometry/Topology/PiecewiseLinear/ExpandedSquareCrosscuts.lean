@@ -43,8 +43,8 @@ theorem exists_expanded_square_crosscuts
     (hγbd : ∀ k, γ k '' Icc (-d) d ⊆ frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1))
     (hγzero : γ 0 0 = δ 0) (hγone : γ 1 0 = δ 1)
     (hdis : Disjoint (γ 0 '' Icc (-d) d) (γ 1 '' Icc (-d) d)) :
-    let ηX := fun (k : Fin 2) (r : ℝ) => section34SquareShellFlatten c (γ k (-r / 2), r)
-    let ηY := fun (k : Fin 2) (r : ℝ) => section34SquareShellFlatten c (γ k (r / 2), r)
+    let ηX := fun (k : Fin 2) (r : ℝ) => squareShellFlatten c (γ k (-r / 2), r)
+    let ηY := fun (k : Fin 2) (r : ℝ) => squareShellFlatten c (γ k (r / 2), r)
     let X := A ∪ (ηX 0 '' Icc 0 c ∪ ηX 1 '' Icc 0 c)
     let Y := B ∪ (ηY 0 '' Icc 0 c ∪ ηY 1 '' Icc 0 c)
     let Q := Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)
@@ -60,7 +60,7 @@ theorem exists_expanded_square_crosscuts
   let Q := Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)
   let σ := fun (b : Bool) (r : ℝ) => if b then -r / 2 else r / 2
   let η := fun (b : Bool) (k : Fin 2) (r : ℝ) =>
-    section34SquareShellFlatten c (γ k (σ b r), r)
+    squareShellFlatten c (γ k (σ b r), r)
   let T := fun b k => η b k '' Icc 0 c
   have hhalf (b : Bool) (k : Fin 2) :=
     half_path_data hcd (hγ k).isPiecewiseAffineOn (hγbd k) b

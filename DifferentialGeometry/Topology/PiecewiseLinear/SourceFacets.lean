@@ -29,7 +29,7 @@ theorem CutFrame.exists_facet_above_of_source_subset
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     {m l : CutLabelOf 𝒦 𝒦'} (hml : src m ⊆ src l) (hne : m ≠ l) :
     ∃ k : CutLabelOf 𝒦 𝒦',
-      section34Dim k + 1 = section34Dim l ∧ src m ⊆ src k ∧ src k ⊆ src l := by
+      dim k + 1 = dim l ∧ src m ⊆ src k ∧ src k ⊆ src l := by
   classical
   obtain ⟨_, _, _, hcell, hboundary, hinter, hdim, hLF, hcover, _⟩ := hcut
   have hsrcU (i : CutLabelOf 𝒦 𝒦') : src i ⊆ U :=
@@ -39,7 +39,7 @@ theorem CutFrame.exists_facet_above_of_source_subset
   let F := section34Face src l \ {l}
   let _ : Finite F := (hfin.sdiff (t := {l})).to_subtype
   have hmlt := (hdim l m hml).resolve_left hne
-  obtain ⟨n, hln⟩ : ∃ n, section34Dim l = n + 1 := ⟨section34Dim l - 1, by omega⟩
+  obtain ⟨n, hln⟩ : ∃ n, dim l = n + 1 := ⟨dim l - 1, by omega⟩
   have hlcell : IsPLCellOn (n + 1) (src l) (srcBd l) := hln ▸ hcell l
   obtain ⟨P, r, u, hr, hu, hlP, hlBd⟩ := hlcell
   let g : M → E3 := Function.invFunOn u P
@@ -58,12 +58,12 @@ theorem CutFrame.exists_facet_above_of_source_subset
   have hFcover : g '' srcBd l = ⋃ i : F, g '' src i.1 := by
     rw [hboundary l]
     simp only [F, image_iUnion, iUnion_subtype]
-  have hFball : ∀ i : F, IsPLBall (section34Dim i.1) (g '' src i.1) := by
+  have hFball : ∀ i : F, IsPLBall (dim i.1) (g '' src i.1) := by
     intro i
     obtain ⟨q, hq, _⟩ := (hcell i.1).exists_isPLHomeomorphOn_invFunOn hu
       (i.2.1.trans hlP.subset)
     exact ⟨q, hq⟩
-  have hFdim : ∀ i : F, section34Dim i.1 ≤ n := by
+  have hFdim : ∀ i : F, dim i.1 ≤ n := by
     intro i
     have hil : i.1 ≠ l := i.2.2
     have hlt := (hdim l i.1 i.2.1).resolve_left hil
@@ -73,7 +73,7 @@ theorem CutFrame.exists_facet_above_of_source_subset
     rw [hboundary l]
     exact mem_iUnion₂.mpr ⟨m, ⟨hml, hne⟩, hxm⟩
   obtain ⟨k, hkdim, hxk⟩ := exists_cell_dim_eq_of_sphere_cover
-    (fun i : F => section34Dim i.1) (fun i : F => g '' src i.1)
+    (fun i : F => dim i.1) (fun i : F => g '' src i.1)
     hFball hFcover hBsphere hFdim (mem_image_of_mem g hxB)
   obtain ⟨y, hyk, hyx⟩ := hxk
   have hyxeq : y = x := hginj (k.2.1 hyk) (hml hxm) hyx

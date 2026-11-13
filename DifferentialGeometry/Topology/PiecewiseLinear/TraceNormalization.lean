@@ -28,27 +28,27 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
   {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
-theorem section34Trace_of_noOperation (hU : IsOpen U)
+theorem trace_of_noOperation (hU : IsOpen U)
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hnc : ∀ s, ¬ Compression 𝒦 𝒦' (section34VertexBallImage srcBd f₁)
-      (section34SplitDiskImage src f₁) fbl fblBd s)
-    (hnb : ∀ s, ¬ BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
-      (section34VertexBallImage srcBd f₁) (section34SplitDiskImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fblBd s) :
-    Trace 𝒦 𝒦' (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fblBd := by
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
+    (hnc : ∀ s, ¬ Compression 𝒦 𝒦' (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) fbl fblBd s)
+    (hnb : ∀ s, ¬ BigonSlide 𝒦 𝒦' (vertexBallImage src f₁)
+      (vertexBallImage srcBd f₁) (splitDiskImage src f₁)
+      (splitDiskImage srcBd f₁) fblBd s) :
+    Trace 𝒦 𝒦' (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fblBd := by
   let _ := hU
   let _ := hh
-  apply section34_trace_of_intrinsic_operation_dichotomies
-    (fun s => exists_positive_finite_section34Trace_circles hcut hgraph hinv s) ?_ ?_ hnc hnb
+  apply trace_of_intrinsic_operation_dichotomies
+    (fun s => exists_positive_finite_trace_circles hcut hgraph hinv s) ?_ ?_ hnc hnb
   · intro s J hJ hJT e he
     obtain ⟨P, C, u, hP, hu, hUP, hfront, hC, hCfr, hUC⟩ :=
-      exists_section34Trace_circle_intrinsic_model hcut hgraph hinv s hJ hJT
+      exists_trace_circle_intrinsic_model hcut hgraph hinv s hJ hJT
     have hCF : C ⊆ u ⁻¹' fblBd s :=
       fun x hx => (hJT (hUC.subset ⟨x, hx, rfl⟩)).1
     have hcarry := hinv.model_trace_circle_carriesFirstHomologyOnto_of_no_operation
@@ -59,12 +59,12 @@ theorem section34Trace_of_noOperation (hU : IsOpen U)
       s hP hu hUP hC hCfr hcarry e he
   · intro s J hJ hJT e he hmore
     obtain ⟨P, C, u, hP, hu, hUP, hfront, hC, hCfr, hUC⟩ :=
-      exists_section34Trace_circle_intrinsic_model hcut hgraph hinv s hJ hJT
+      exists_trace_circle_intrinsic_model hcut hgraph hinv s hJ hJT
     have hCF : C ⊆ u ⁻¹' fblBd s :=
       fun x hx => (hJT (hUC.subset ⟨x, hx, rfl⟩)).1
     have hcarry := hinv.model_trace_circle_carriesFirstHomologyOnto_of_no_operation
       hcut hgraph hnc hnb s hP hu hUP hfront hC hCfr hCF
-    obtain ⟨t, ht⟩ := exists_section34BigonSlide_of_excess_meridian_crossings hinv hcut hgraph
+    obtain ⟨t, ht⟩ := exists_bigonSlide_of_excess_meridian_crossings hinv hcut hgraph
       hnc s hP hu hUP hC hCfr (by rwa [hUC]) (by rwa [hUC]) hcarry
         ⟨e, he, by rwa [hUC]⟩
     exact ⟨t, Or.inr ht⟩

@@ -28,7 +28,7 @@ open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf 
 
 namespace ObservedHistory
 
-theorem a12EnhancedFull_of_slots (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_slots (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hglue : ∀ {pB : CutoffParameters} {Γf : ClosedBirthConstants}
       (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (q : CutoffParameters), F.tower = S.tower →

@@ -58,14 +58,14 @@ theorem compactDualPatch_inter_patch_subset_boundary
     obtain ⟨e, hxE⟩ := mem_iUnion.mp
       (compactDualVertexBall_inter_subset_splitDisks M K hKM p.1.2 q.1.2 hw
         ⟨hx.1.2, hx.2.2⟩)
-    have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
+    have hinc := incident_of_nonempty_compactDualSplitDisk_inter_residual
       M K hKM e p.1.1.2.1 ⟨x, hxE, hx.1.1⟩
     let i : CompactEdgeArcIndex K K := ⟨(p.1.1, e), hinc⟩
     have hwe := compact_vertex_subset_edge_of_mem M K hKM p.1.2 e hx.1.2 hxE
     exact Or.inl (hstep (.edgeArc i) (.patch p) ⟨rfl, hwe⟩ ⟨hx.1.1, hxE⟩)
   · obtain ⟨s, hs, -, hxS⟩ := exists_compact_faceDisk_of_tetra_inter M K hKM
       p.1.1 q.1.1 ht ⟨hx.1.1, hx.2.1⟩
-    have hinc := section34Incident_of_nonempty_compactDualVertexBall_inter_faceDisk
+    have hinc := incident_of_nonempty_compactDualVertexBall_inter_faceDisk
       M K hKM p.1.2 s ⟨x, hx.1.2, hxS⟩
     let a : CompactArcIndex K K := ⟨(s, p.1.2), hinc⟩
     exact Or.inl (hstep (.faceArc a) (.patch p) ⟨rfl, hs⟩ ⟨hx.1.2, hxS⟩)
@@ -82,13 +82,13 @@ theorem compactDualPatch_inter_faceArc_subset_boundary
         compactDualCutBoundary M K hKM (.faceArc a) := by
   intro x hx
   by_cases hw : p.1.2 = a.1.2
-  · have hinc := section34Incident_of_nonempty_compactDualFaceDisk_inter_residual
+  · have hinc := incident_of_nonempty_compactDualFaceDisk_inter_residual
       M K hKM a.1.1 p.1.1.2.1 ⟨x, hx.2.2, hx.1.1⟩
     exact Or.inl (hstep (.faceArc a) (.patch p) ⟨hw.symm, hinc⟩ hx.2)
   · obtain ⟨e, hxE⟩ := mem_iUnion.mp
       (compactDualVertexBall_inter_subset_splitDisks M K hKM p.1.2 a.1.2 hw
         ⟨hx.1.2, hx.2.1⟩)
-    have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
+    have hinc := incident_of_nonempty_compactDualSplitDisk_inter_residual
       M K hKM e a.1.1.2.1 ⟨x, hxE, hx.2.2⟩
     let q : CompactMarkIndex K K := ⟨(a.1.1, e), hinc⟩
     have hwe := compact_vertex_subset_edge_of_mem M K hKM a.1.2 e hx.2.1 hxE
@@ -110,7 +110,7 @@ theorem compactDualPatch_inter_edgeArc_subset_boundary
     exact Or.inl (hstep (.edgeArc i) (.patch p) ⟨ht.symm, hwe⟩ hx.2)
   · obtain ⟨s, -, hs, hxS⟩ := exists_compact_faceDisk_of_tetra_inter M K hKM
       p.1.1 i.1.1 ht ⟨hx.1.1, hx.2.1⟩
-    have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
+    have hinc := incident_of_nonempty_compactDualSplitDisk_inter_residual
       M K hKM i.1.2 s.2.1 ⟨x, hx.2.2, hxS⟩
     let q : CompactMarkIndex K K := ⟨(s, i.1.2), hinc⟩
     exact Or.inr (hstep (.markedPoint q) (.edgeArc i) ⟨rfl, hs⟩ ⟨hx.2.2, hxS⟩)
@@ -126,7 +126,7 @@ theorem compactDualPatch_inter_markedPoint_subset_boundary
       compactDualCutBoundary M K hKM (.patch p) ∪
         compactDualCutBoundary M K hKM (.markedPoint q) := by
   intro x hx
-  have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
+  have hinc := incident_of_nonempty_compactDualSplitDisk_inter_residual
     M K hKM q.1.2 p.1.1.2.1 ⟨x, hx.2.1, hx.1.1⟩
   let i : CompactEdgeArcIndex K K := ⟨(p.1.1, q.1.2), hinc⟩
   have hwe := compact_vertex_subset_edge_of_mem M K hKM p.1.2 q.1.2 hx.1.2 hx.2.1
@@ -148,7 +148,7 @@ theorem compactDualFaceArc_inter_faceArc_subset_boundary
   obtain ⟨e, hxE⟩ := mem_iUnion.mp
     (compactDualVertexBall_inter_subset_splitDisks M K hKM a.1.2 b.1.2 hw
       ⟨hx.1.1, hx.2.1⟩)
-  have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
+  have hinc := incident_of_nonempty_compactDualSplitDisk_inter_residual
     M K hKM e a.1.1.2.1 ⟨x, hxE, hx.1.2⟩
   let p : CompactMarkIndex K K := ⟨(a.1.1, e), hinc⟩
   have hwe := compact_vertex_subset_edge_of_mem M K hKM a.1.2 e hx.1.1 hxE
@@ -165,7 +165,7 @@ theorem compactDualFaceArc_inter_edgeArc_subset_boundary
       compactDualCutBoundary M K hKM (.faceArc a) ∪
         compactDualCutBoundary M K hKM (.edgeArc i) := by
   intro x hx
-  have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
+  have hinc := incident_of_nonempty_compactDualSplitDisk_inter_residual
     M K hKM i.1.2 a.1.1.2.1 ⟨x, hx.2.2, hx.1.2⟩
   let p : CompactMarkIndex K K := ⟨(a.1.1, i.1.2), hinc⟩
   have hwe := compact_vertex_subset_edge_of_mem M K hKM a.1.2 i.1.2 hx.1.1 hx.2.2
@@ -201,7 +201,7 @@ theorem compactDualEdgeArc_inter_edgeArc_subset_boundary
   have ht : i.1.1 ≠ j.1.1 := fun h => hij (Subtype.ext (Prod.ext h he))
   obtain ⟨s, hs, -, hxS⟩ := exists_compact_faceDisk_of_tetra_inter M K hKM
     i.1.1 j.1.1 ht ⟨hx.1.1, hx.2.1⟩
-  have hinc := section34Incident_of_nonempty_compactDualSplitDisk_inter_residual
+  have hinc := incident_of_nonempty_compactDualSplitDisk_inter_residual
     M K hKM i.1.2 s.2.1 ⟨x, hx.1.2, hxS⟩
   let p : CompactMarkIndex K K := ⟨(s, i.1.2), hinc⟩
   exact Or.inl (hstep (.markedPoint p) (.edgeArc i) ⟨rfl, hs⟩ ⟨hx.1.2, hxS⟩)
@@ -218,7 +218,7 @@ theorem compactDualEdgeArc_inter_markedPoint_subset_boundary
         compactDualCutBoundary M K hKM (.markedPoint p) := by
   intro x hx
   have he := compact_edge_eq_of_mem M K hKM p.1.2 i.1.2 hx.2.1 hx.1.2
-  have hinc := section34Incident_of_nonempty_compactDualFaceDisk_inter_residual
+  have hinc := incident_of_nonempty_compactDualFaceDisk_inter_residual
     M K hKM p.1.1 i.1.1.2.1 ⟨x, hx.2.2, hx.1.1⟩
   exact Or.inl (hstep (.markedPoint p) (.edgeArc i) ⟨he, hinc⟩ hx.2)
 

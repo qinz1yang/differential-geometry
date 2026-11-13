@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.MeridianTopBasic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAdapterPersistent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PresentationOfCutPorts
 public import DifferentialGeometry.Topology.ThreeManifold.PrimitiveCurveJordan
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Producer1Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SeamDecompositionPresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
 
 @[expose] public section

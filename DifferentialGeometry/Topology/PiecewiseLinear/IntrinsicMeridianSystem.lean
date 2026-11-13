@@ -26,13 +26,13 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 
 theorem CutFrame.intrinsic_splitDisk_meridian
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (s : SimplexIndex 𝒦 3) {P : Set E3} {u : E3 → M₂}
     (hu : IsPLHomeomorphInto 3 u P)
-    (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
+    (hUP : u '' P = faceTorus (vertexBallImage src f₁) s)
     (e : EdgeIndex 𝒦 𝒦') (he : Incident e.1 s.1) :
-    let D := Function.invFunOn u P '' section34SplitDiskImage src f₁ e
-    let G := Function.invFunOn u P '' section34SplitDiskImage srcBd f₁ e
+    let D := Function.invFunOn u P '' splitDiskImage src f₁ e
+    let G := Function.invFunOn u P '' splitDiskImage srcBd f₁ e
     (∃ q : (Fin 3 → ℝ) → E3,
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D ∧ G = q '' stdSimplexBoundary 2) ∧
       D ⊆ P ∧ frontier P ∩ D = G ∧ D \ G ⊆ interior P ∧
@@ -45,8 +45,8 @@ theorem CutFrame.intrinsic_splitDisk_meridian
   let g := Function.invFunOn u P
   obtain ⟨n, v, -, -, hB, hnext, hedge, hdis, htriple, hcover⟩ :=
     exists_cycle_order_intrinsic_face_vertex_balls hcut hf₁ s hu hUP
-  let B := fun i => g '' section34VertexBallImage src f₁ (v i)
-  have hDT : section34SplitDiskImage src f₁ e ⊆ u '' P := by
+  let B := fun i => g '' vertexBallImage src f₁ (v i)
+  have hDT : splitDiskImage src f₁ e ⊆ u '' P := by
     rw [hUP]
     exact hcut.splitDiskImage_subset_faceTorus hf₁ s e he
   obtain ⟨q, hq, hqb⟩ :=
@@ -63,20 +63,20 @@ theorem CutFrame.intrinsic_splitDisk_meridian
   have h3 : ∀ i j k, i ≠ j → k ≠ i → k ≠ j → Disjoint (B i ∩ B j) (B k) := by
     intro i j k hij hki hkj
     exact disjoint_iff_inter_eq_empty.mpr (htriple i j k hij hki.symm hkj.symm)
-  have hGP : g '' section34SplitDiskImage srcBd f₁ e ⊆ frontier P := by
+  have hGP : g '' splitDiskImage srcBd f₁ e ⊆ frontier P := by
     rw [hqb, ← hcover]
     exact image_stdSimplexBoundary_subset_frontier_iUnion hB h3 hij.ne hqij hDi
-  have hDP : g '' section34SplitDiskImage src f₁ e ⊆ P := by
+  have hDP : g '' splitDiskImage src f₁ e ⊆ P := by
     rw [hD]
     exact inter_subset_left.trans ((subset_iUnion B i).trans hcover.subset)
-  have hDint : g '' section34SplitDiskImage src f₁ e \
-      g '' section34SplitDiskImage srcBd f₁ e ⊆ interior P := by
+  have hDint : g '' splitDiskImage src f₁ e \
+      g '' splitDiskImage srcBd f₁ e ⊆ interior P := by
     rw [hD, hqb]
     have hpair := sdiff_subset_interior_union_of_inter_eq (hB i) (hB j) hqij rfl hDi hDj
     exact hpair.trans (interior_mono (union_subset
       ((subset_iUnion B i).trans hcover.subset) ((subset_iUnion B j).trans hcover.subset)))
-  have hmeet : frontier P ∩ g '' section34SplitDiskImage src f₁ e =
-      g '' section34SplitDiskImage srcBd f₁ e := by
+  have hmeet : frontier P ∩ g '' splitDiskImage src f₁ e =
+      g '' splitDiskImage srcBd f₁ e := by
     apply Subset.antisymm
     · rintro x ⟨hxfr, hxD⟩
       by_contra hxG
@@ -87,7 +87,7 @@ theorem CutFrame.intrinsic_splitDisk_meridian
       IsPLBall 2 (B i ∩ B j) := by
     intro i j hij
     obtain ⟨d, hd, hDd⟩ := hnext i j hij
-    have hdP : section34SplitDiskImage src f₁ d ⊆ u '' P := by
+    have hdP : splitDiskImage src f₁ d ⊆ u '' P := by
       rw [hUP]
       exact hcut.splitDiskImage_subset_faceTorus hf₁ s d hd
     obtain ⟨r, hr, -⟩ :=
@@ -99,32 +99,32 @@ theorem CutFrame.intrinsic_splitDisk_meridian
 
 theorem split_disks_form_intrinsic_marked_meridian_system
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (s : SimplexIndex 𝒦 3) {P : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
-    (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s) :
+    (hUP : u '' P = faceTorus (vertexBallImage src f₁) s) :
     ∃ (J Q : Set E3) (f : E3 × E3 → E3)
       (p : {e : EdgeIndex 𝒦 𝒦' // Incident e.1 s.1} → E3),
       IsPLSphere 1 J ∧ IsPLSphere 1 Q ∧ IsPLHomeomorphOn f (J ×ˢ Q) (frontier P) ∧
       (∀ e, p e ∈ Q) ∧ Function.Injective p ∧
-      (∀ e, Function.invFunOn u P '' section34SplitDiskImage srcBd f₁ e.1 =
+      (∀ e, Function.invFunOn u P '' splitDiskImage srcBd f₁ e.1 =
         f '' (J ×ˢ {p e})) ∧
       ∀ e : {e : EdgeIndex 𝒦 𝒦' // Incident e.1 s.1},
-        Function.invFunOn u P '' section34SplitDiskImage src f₁ e.1 ⊆ P ∧
-          frontier P ∩ Function.invFunOn u P '' section34SplitDiskImage src f₁ e.1 =
-            Function.invFunOn u P '' section34SplitDiskImage srcBd f₁ e.1 ∧
-          Function.invFunOn u P '' section34SplitDiskImage src f₁ e.1 \
-            Function.invFunOn u P '' section34SplitDiskImage srcBd f₁ e.1 ⊆ interior P := by
+        Function.invFunOn u P '' splitDiskImage src f₁ e.1 ⊆ P ∧
+          frontier P ∩ Function.invFunOn u P '' splitDiskImage src f₁ e.1 =
+            Function.invFunOn u P '' splitDiskImage srcBd f₁ e.1 ∧
+          Function.invFunOn u P '' splitDiskImage src f₁ e.1 \
+            Function.invFunOn u P '' splitDiskImage srcBd f₁ e.1 ⊆ interior P := by
   classical
   obtain ⟨-, hsubdiv, hmap, -⟩ := id hcut
   let I := {e : EdgeIndex 𝒦 𝒦' // Incident e.1 s.1}
-  have hIfin := finite_setOf_section34Incident_graphIndex hsubdiv (graphSkeletonSpace 𝒦) 2 s.2.1
+  have hIfin := finite_setOf_incident_graphIndex hsubdiv (graphSkeletonSpace 𝒦) 2 s.2.1
   let _ : Finite I := hIfin.to_subtype
   let _ : Fintype I := Fintype.ofFinite I
   obtain ⟨n, v, -, hv, -⟩ :=
     exists_cycle_order_intrinsic_face_vertex_balls hcut hf₁ s hu hUP
   obtain ⟨e₁, e₂, hne, he₁, he₂, -⟩ :=
-    exists_section34EdgeIndex_pair_of_incident hsubdiv hmap s (v 0) ((hv _).mpr ⟨0, rfl⟩)
+    exists_edgeIndex_pair_of_incident hsubdiv hmap s (v 0) ((hv _).mpr ⟨0, rfl⟩)
   have hneI : (⟨e₁, he₁⟩ : I) ≠ ⟨e₂, he₂⟩ := fun h => hne (congrArg Subtype.val h)
   have hcard : 1 < Fintype.card I := by
     have hle := Finset.card_le_card (Finset.subset_univ ({⟨e₁, he₁⟩, ⟨e₂, he₂⟩} : Finset I))
@@ -132,18 +132,18 @@ theorem split_disks_form_intrinsic_marked_meridian_system
     omega
   let a := Fintype.equivFin I
   let g := Function.invFunOn u P
-  let G := fun i => g '' section34SplitDiskImage srcBd f₁ (a.symm i).1
+  let G := fun i => g '' splitDiskImage srcBd f₁ (a.symm i).1
   have hmer := fun e : I => hcut.intrinsic_splitDisk_meridian hf₁ s hu hUP e.1 e.2
   have hG : ∀ i, IsPLSphere 1 (G i) := by
     intro i
     obtain ⟨q, hq, hqb⟩ := (hmer (a.symm i)).1
     change IsPLSphere 1 (Function.invFunOn u P ''
-      section34SplitDiskImage srcBd f₁ (a.symm i).1)
+      splitDiskImage srcBd f₁ (a.symm i).1)
     rw [hqb]
     exact hq.isPLSphere_image_stdSimplexBoundary
   have hGΘ : ∀ i, G i ⊆ frontier P := fun i x hx =>
     (((hmer (a.symm i)).2.2.1).symm.subset hx).1
-  have hGUP (e : I) : section34SplitDiskImage srcBd f₁ e.1 ⊆ u '' P := by
+  have hGUP (e : I) : splitDiskImage srcBd f₁ e.1 ⊆ u '' P := by
     rw [hUP]
     exact (hcut.isPLCellOn_splitDiskImage hf₁ e.1).boundary_subset.trans
       (hcut.splitDiskImage_subset_faceTorus hf₁ s e.1 e.2)

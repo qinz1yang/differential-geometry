@@ -34,7 +34,7 @@ abbrev metricScalarAt {M : Type u} [TopologicalSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (x : M) : ℝ :=
   DifferentialGeometry.Geometry.Curvature.metricScalarAt g x
 
-theorem a12EnhancedFull_of_slots_v6a (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_slots_and_nonblowup_collar (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hnzero :
         ∃ ε₀ : ℝ, 0 < ε₀ ∧
           ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
@@ -1501,7 +1501,7 @@ theorem a12EnhancedFull_of_slots_v6a (P : OrientedThreeStage.{u}) (g : P.Metric)
           (∀ j, Rc.delta j ≤ 1 / 2) ∧
           ∀ j, QA * R k < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale) :
     DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g := by
-  apply DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v7twoCollar_contracts P g
+  apply DifferentialGeometry.RicciFlow.LongTime.enhanced_surgery_full_existence_of_two_level_collar_contracts P g
   · exact DifferentialGeometry.RicciFlow.LongTime.hspineTwoLevelTime_of_hnzero P g hnzero
   · exact exists_twoLevelCanonicalLateTimeCoreWithCollar_of_gaps P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel
       hgapJ hgapJ8 hgapJF hgapJF8 hmargin hrecords hpinch hderivL hgradL hdistLA hscaleSep

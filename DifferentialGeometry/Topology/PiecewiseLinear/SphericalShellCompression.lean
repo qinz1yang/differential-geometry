@@ -87,7 +87,7 @@ theorem IsSphericalShell.exists_separating_component_bettiOne_lt_of_loop_theorem
       isOpen_interior hDX
   exact ⟨P, hPfin, hP, hPc, hPo, hPt, hPX, hPsep, hβ⟩
 
-theorem moise304_of_moise252 (h252 : OrientableLoopTheorem) : SphericalShellContainsSeparatingPLSphere := by
+theorem spherical_shell_contains_separating_pl_sphere_of_orientable_loop_theorem (h252 : OrientableLoopTheorem) : SphericalShellContainsSeparatingPLSphere := by
   intro X B₀ B₁ hX
   obtain ⟨S, hSfin, hS, hSc, _, _, hSX, hsep, hmin⟩ :=
     hX.exists_connected_separating_surface_bettiOne_min

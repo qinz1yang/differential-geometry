@@ -79,7 +79,7 @@ theorem edge_tube_mem {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀
     (hp : f p ∈ tsupport (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2)) :
     f p ∈ cfsProjectedTube π F {q | ∃ i, q ∈ U i ∧ ‖η i q‖ < 7 * Δ ∧ t q < 7 * Δ}
       (fun q => σ * ρ (sel q)) := by
-  obtain ⟨-, -, -, -, hloc⟩ := edge_consumer (χ := χ) (P := P) (X := X) (Δ := Δ)
+  obtain ⟨-, -, -, -, hloc⟩ := bufferedEdgeCutoff_properties (χ := χ) (P := P) (X := X) (Δ := Δ)
     (σ := σ) (e := e) hχ hχ0 hχ1 hχI hχmono hP1 hP N u v xρ x1 x2
     hu hv hxρ hx1 hx2 hΔ R hR ρ hρ U η ζ hζI F f hζU hblock hcount hcomp π hπ m hm sel hsel hσ
     he4 he3 herr hZM t h hhI hhg hxρF hedgeblock hedge

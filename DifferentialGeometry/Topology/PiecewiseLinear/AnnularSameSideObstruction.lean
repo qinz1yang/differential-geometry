@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_annular_band_subset_of_same_side
+theorem annular_band_subset_of_same_side
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -53,7 +53,7 @@ theorem section34_annular_band_subset_of_same_side
   obtain ⟨x, hxf, hxF⟩ := hmeet
   have hxfirst : x ∈ G (ends e).1 '' CpBd (ends e).1 ∩ C := hfirst.symm ▸ hxF
   have hxD : x ∉ D := fun hxD => disjoint_left.mp hdis hxf hxD
-  obtain ⟨V, hV, hxV, hVD, hin, hout⟩ := section34_crossing_connected_ambient_sides
+  obtain ⟨V, hV, hxV, hVD, hin, hout⟩ := crossing_connected_ambient_sides
     hprep hpack e ⟨hxfirst.1, hfB hxf⟩ (hD.isOpen_compl.mem_nhds hxD)
   obtain ⟨-, -, -, -, hCp, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGp, -⟩ := hpack
@@ -83,7 +83,7 @@ theorem section34_annular_band_subset_of_same_side
     · exact Or.inr ⟨fun y hy => hcell.boundary_eq_frontier ▸ hCA hy, hfA⟩
   exact ⟨hsub, fun _ hy => hfirst ▸ ⟨hy.1, hsub hy.2⟩⟩
 
-theorem section34_annular_endpoints_subset_of_same_side
+theorem annular_endpoints_subset_of_same_side
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -108,7 +108,7 @@ theorem section34_annular_endpoints_subset_of_same_side
     (hone : f '' (stdSimplexBoundary 2 ×ˢ {1}) = Pg e j)
     (hmeet : (f '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) ∩ F).Nonempty) :
     Pg e i ∪ Pg e j ⊆ F := by
-  have hsub := (section34_annular_band_subset_of_same_side hprep hpack e hC hD hfront hfirst
+  have hsub := (annular_band_subset_of_same_side hprep hpack e hC hD hfront hfirst
     hf hfB hempty hdis hside hmeet).2
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hAa, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hPg, -⟩ := hpack
@@ -149,7 +149,7 @@ theorem annular_band_disjoint_of_boundary_circles_not_subset
     (houtside : ¬ Pg e i ∪ Pg e j ⊆ F) :
     Disjoint (f '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1)) F := by
   refine disjoint_left.mpr fun x hxf hxF => houtside ?_
-  exact section34_annular_endpoints_subset_of_same_side hprep hpack e hC hD hfront hfirst
+  exact annular_endpoints_subset_of_same_side hprep hpack e hC hD hfront hfirst
     hf hfB hempty hdis hside hi hj hzero hone ⟨x, hxf, hxF⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

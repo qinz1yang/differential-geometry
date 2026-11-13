@@ -26,45 +26,45 @@ private theorem compact_compression_of_shell_fill
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd) (s : CompactSimplexIndex K 3)
     {w : CompactVertexIndex K K'} {Dj Jd : Set E3}
     {q : (Fin 3 → ℝ) → E3}
-    (hDw : Dj ⊆ section34CompactVertexBallImage srcBd f₁ w)
+    (hDw : Dj ⊆ compactVertexBallImage srcBd f₁ w)
     (hDJ : Dj ∩ fblBd s = Jd) (hqJ : Jd = q '' stdSimplexBoundary 2)
     (hDP : Dj ∩ fbl s = q '' stdSimplexBoundary 2)
     (hwinc : Incident w.1 s.1)
-    (hDjT : Dj ⊆ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
+    (hDjT : Dj ⊆ frontier (compactFaceTorus (compactVertexBallImage src f₁) s))
     {yJ : E3} (hyJ : yJ ∈ Jd)
     {Wc Xc Ein Eout Bin Bout Ain Aout Lin Lout Tin Tout O O₀ : Set E3}
     (hDO : Dj ⊆ O)
     (hfO₀ : fbl s ⊆ O₀)
-    (hSgO₀ : frontier (⋃ u, section34CompactVertexBallImage src f₁ u) ∩ O₀ =
-      frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) ∩ O₀)
+    (hSgO₀ : frontier (⋃ u, compactVertexBallImage src f₁ u) ∩ O₀ =
+      frontier (compactFaceTorus (compactVertexBallImage src f₁) s) ∩ O₀)
     (hOO₀ : O ⊆ O₀)
     (hOMH : ∀ x ∈ O, ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       x ∈ interior (H t.1))
-    (hOMV : ∀ x ∈ O, ∀ u, u ≠ w → x ∉ section34CompactVertexBallImage src f₁ u)
+    (hOMV : ∀ x ∈ O, ∀ u, u ≠ w → x ∉ compactVertexBallImage src f₁ u)
     (hOMf : ∀ x ∈ O, ∀ s', s' ≠ s → x ∉ fbl s')
-    (hOsplit : ∀ x ∈ O, ∀ e, x ∉ section34CompactSplitDiskImage srcBd f₁ e)
+    (hOsplit : ∀ x ∈ O, ∀ e, x ∉ compactSplitDiskImage srcBd f₁ e)
     (hLΘ : ∀ x ∈ Lin ∪ Lout,
-      x ∉ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
+      x ∉ frontier (compactFaceTorus (compactVertexBallImage src f₁) s))
     (hAΘ : ∀ x ∈ Ain ∪ Aout,
-      x ∈ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) →
+      x ∈ frontier (compactFaceTorus (compactVertexBallImage src f₁) s) →
         x ∈ q '' stdSimplexBoundary 2)
     (hcarry : CarriesFirstHomologyOnto
       ((frontier (fbl s) ∩ frontier
-        (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s)) \
+        (compactFaceTorus (compactVertexBallImage src f₁) s)) \
           q '' stdSimplexBoundary 2)
-      (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
+      (compactFaceTorus (compactVertexBallImage src f₁) s))
     (hcrossPΘ : ∀ x ∈ frontier (fbl s) ∩ frontier
-        (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s),
+        (compactFaceTorus (compactVertexBallImage src f₁) s),
       HasPLCrossingAt (frontier (fbl s))
-        (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s)) x)
-    (hcTreg : ∀ x ∈ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s),
-      x ∈ closure (interior (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s)))
+        (frontier (compactFaceTorus (compactVertexBallImage src f₁) s)) x)
+    (hcTreg : ∀ x ∈ frontier (compactFaceTorus (compactVertexBallImage src f₁) s),
+      x ∈ closure (interior (compactFaceTorus (compactVertexBallImage src f₁) s)))
     (hO₀def : O₀ = (⋃ u ∈ {u : CompactVertexIndex K K' |
-      ¬ Incident u.1 s.1}, section34CompactVertexBallImage src f₁ u)ᶜ)
+      ¬ Incident u.1 s.1}, compactVertexBallImage src f₁ u)ᶜ)
     (hShell :
       IsPLBall 3 Wc ∧ IsPLBall 3 Xc ∧ Xc ⊆ interior Wc ∧ Disjoint (interior (fbl s)) Xc ∧
       Wc = (fbl s) ∪ Xc ∪ Tin ∪ Tout ∧ frontier Wc = Lout ∪ Bout ∧ frontier Xc = Lin ∪ Bin ∧
@@ -73,46 +73,46 @@ private theorem compact_compression_of_shell_fill
       Disjoint Bin (q '' stdSimplexBoundary 2) ∧ Disjoint Bout (q '' stdSimplexBoundary 2) ∧
       IsClosed Ein ∧ IsClosed Eout ∧ IsClosed Ain ∧ IsClosed Aout ∧ IsClosed Lin ∧
       IsClosed Lout ∧ IsClosed Bin ∧ IsClosed Bout ∧ Ain ∪ Aout ∪ Lin ∪ Lout ∪ Tin ∪ Tout ⊆ O ∧
-      (Ain ∪ Aout) ∩ (frontier (section34CompactVertexBallImage src f₁ w) ∪ (⋃ e,
-        section34CompactSplitDiskImage src f₁ e)) ⊆ q '' stdSimplexBoundary 2 ∧
-      Disjoint (Lin ∪ Lout) (frontier (section34CompactVertexBallImage src f₁ w) ∪ (⋃ e,
-        section34CompactSplitDiskImage src f₁ e)) ∧ Lin ∩ (fbl s) ⊆ Bin ∧ Lout ∩ (fbl s) ⊆ Bout ∧
+      (Ain ∪ Aout) ∩ (frontier (compactVertexBallImage src f₁ w) ∪ (⋃ e,
+        compactSplitDiskImage src f₁ e)) ⊆ q '' stdSimplexBoundary 2 ∧
+      Disjoint (Lin ∪ Lout) (frontier (compactVertexBallImage src f₁ w) ∪ (⋃ e,
+        compactSplitDiskImage src f₁ e)) ∧ Lin ∩ (fbl s) ⊆ Bin ∧ Lout ∩ (fbl s) ⊆ Bout ∧
       IsPLBall 3 (Xc ∪ Tin) ∧ frontier (Xc ∪ Tin) = Dj ∪ Ein ∧
       ∃ (R Lr : Set E3) (g : E3 → E3), IsOpen R ∧ R ⊆ O ∧ Lr ⊆ O ∧
         Tout ⊆ R ∪ (Dj ∪ Aout) ∧ closure R ⊆ R ∪ (Dj ∪ Aout) ∪ Lr ∧ ContinuousOn g (R ∪ Lr) ∧
         (∀ y ∈ Lr, g y = y) ∧ MapsTo g R R ∧ (∀ y ∈ R, g y ∉ Tout) ∧ Disjoint R (fbl s) ∧
-        Disjoint R (frontier (section34CompactVertexBallImage src f₁ w) ∪ (⋃ e,
-          section34CompactSplitDiskImage src f₁ e)) ∧ (R ⊆ (section34CompactVertexBallImage src f₁
-          w) ∨ Disjoint R (section34CompactVertexBallImage src f₁ w)) ∧ Disjoint R (Xc ∪ Tin) ∧
+        Disjoint R (frontier (compactVertexBallImage src f₁ w) ∪ (⋃ e,
+          compactSplitDiskImage src f₁ e)) ∧ (R ⊆ (compactVertexBallImage src f₁
+          w) ∨ Disjoint R (compactVertexBallImage src f₁ w)) ∧ Disjoint R (Xc ∪ Tin) ∧
         Disjoint (closure R) (interior (Xc ∪ Tin)) ∧
       ∃ (R' Lr' : Set E3) (g' : E3 → E3), IsOpen R' ∧ R' ⊆ O ∧ Lr' ⊆ O ∧
         Tin ⊆ R' ∪ (Dj ∪ Ain) ∧ closure R' ⊆ R' ∪ (Dj ∪ Ain) ∪ Lr' ∧ ContinuousOn g' (R' ∪ Lr') ∧
         (∀ y ∈ Lr', g' y = y) ∧ MapsTo g' R' R' ∧ (∀ y ∈ R', g' y ∉ Tin) ∧ Disjoint R' (fbl s) ∧
-        Disjoint R' (frontier (section34CompactVertexBallImage src f₁ w) ∪ (⋃ e,
-          section34CompactSplitDiskImage src f₁ e)) ∧ (R' ⊆ (section34CompactVertexBallImage src
-          f₁ w) ∨ Disjoint R' (section34CompactVertexBallImage src f₁ w)) ∧ R' ⊆ interior (Xc ∪
+        Disjoint R' (frontier (compactVertexBallImage src f₁ w) ∪ (⋃ e,
+          compactSplitDiskImage src f₁ e)) ∧ (R' ⊆ (compactVertexBallImage src
+          f₁ w) ∨ Disjoint R' (compactVertexBallImage src f₁ w)) ∧ R' ⊆ interior (Xc ∪
           Tin) ∧
         Disjoint Tout (interior (Xc ∪ Tin)) ∧ IsPLBall 3 Tout ∧ frontier Tout = Dj ∪ Aout ∪ Lout ∧
         Tout ∩ (fbl s) = Aout ∧ Lin ⊆ Tin)
     (hclean : Disjoint (interior (Xc ∪ Tin))
-      (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s)) ∧
+      (frontier (compactFaceTorus (compactVertexBallImage src f₁) s)) ∧
       ∀ u : CompactVertexIndex K K', ¬ Incident u.1 s.1 →
-        Disjoint (Xc ∪ Tin) (section34CompactVertexBallImage src f₁ u)) :
+        Disjoint (Xc ∪ Tin) (compactVertexBallImage src f₁ u)) :
     ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set E3,
-      CompactFaceBallInvariants K K' h H (section34CompactVertexBallImage src f₁)
-        (section34CompactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
+      CompactFaceBallInvariants K K' h H (compactVertexBallImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
-      section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd' s + 1 ≤
-        section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd s ∧
-      section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd' s ≤
-        section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd s := by
+      compactTraceCount (compactVertexBallImage src f₁) fblBd' s + 1 ≤
+        compactTraceCount (compactVertexBallImage src f₁) fblBd s ∧
+      compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd' s ≤
+        compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd s := by
   classical
   obtain ⟨hfcell, hfrim, hfV, hf4, -, -, -, -, -, hsTs, -⟩ := id hinv
   obtain ⟨-, hf₁, -, -, hmark, -, -, hrimT, hnest, hVcar, -⟩ := id hgraph
   have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
   have hEcell := hcut.isPLCellOn_splitDiskImage hf₁
-  set T := section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s
-  set Sg := frontier (⋃ u, section34CompactVertexBallImage src f₁ u)
+  set T := compactFaceTorus (compactVertexBallImage src f₁) s
+  set Sg := frontier (⋃ u, compactVertexBallImage src f₁ u)
   set Θ := frontier T
   obtain ⟨S₁, S₂, -, -, hTsolid, -⟩ := hnest s
   have hTcomp := hTsolid.isPolyhedron.isCompact
@@ -131,10 +131,10 @@ private theorem compact_compression_of_shell_fill
   have hwne : ∀ u : CompactVertexIndex K K', ¬ Incident u.1 s.1 → u ≠ w :=
     fun u hu he => hu (he ▸ hwinc)
   have hVT : ∀ u : CompactVertexIndex K K', Incident u.1 s.1 →
-      section34CompactVertexBallImage src f₁ u ⊆ T := fun u hu x hx =>
+      compactVertexBallImage src f₁ u ⊆ T := fun u hu x hx =>
     mem_iUnion₂.mpr ⟨⟨(s, u), hu⟩, rfl, hx⟩
   have hTinc : ∀ x ∈ T, ∃ u : CompactVertexIndex K K', Incident u.1 s.1 ∧
-      x ∈ section34CompactVertexBallImage src f₁ u := by
+      x ∈ compactVertexBallImage src f₁ u := by
     intro x hx
     obtain ⟨a, ha, hxa⟩ := mem_iUnion₂.mp hx
     exact ⟨a.1.2, ha ▸ a.2, hxa⟩
@@ -142,9 +142,9 @@ private theorem compact_compression_of_shell_fill
       Incident w.1 t.1 :=
     fun t ht => hwinc.trans (convexHull_min ht (convex_convexHull ℝ _))
   have hVwt : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
-      section34CompactVertexBallImage src f₁ w ⊆ interior (H t.1) :=
+      compactVertexBallImage src f₁ w ⊆ interior (H t.1) :=
     fun t ht x hx => hVcar w t.1 t.2.1 (hwt t ht) (Or.inr hx)
-  have hDjV : ∀ u, u ≠ w → Disjoint Dj (section34CompactVertexBallImage src f₁ u) :=
+  have hDjV : ∀ u, u ≠ w → Disjoint Dj (compactVertexBallImage src f₁ u) :=
     fun u hu => disjoint_left.mpr fun x hx hxV => hOMV x (hDO hx) u hu hxV
   have hy₀ : yJ ∈ fblBd s ∩ Sg := by
     refine ⟨hJdb hyJ, ?_⟩
@@ -170,11 +170,11 @@ private theorem compact_compression_of_shell_fill
   have hPfrE : frontier (fbl s) = Bin ∪ Ain ∪ (Bout ∪ Aout) := by
     rw [← hEu, hEinB, hEoutB]
   have hVobs : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
-      section34CompactVertexBallImage src f₁ w ⊆
-        section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t :=
+      compactVertexBallImage src f₁ w ⊆
+        compactTetraObstacle (compactVertexBallImage src f₁) fbl t :=
     fun t ht x hx => Or.inl (mem_iUnion₂.mpr ⟨⟨(t, w), hwt t ht⟩, rfl, hx⟩)
   have hfobs : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
-      fbl s ⊆ section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t :=
+      fbl s ⊆ compactTetraObstacle (compactVertexBallImage src f₁) fbl t :=
     fun t ht x hx => Or.inr (mem_iUnion₂.mpr ⟨s, ht, hx⟩)
   have hYfr : frontier (Xc ∪ Tin) ⊆ Dj ∪ fblBd s := by
     rw [hYsf]
@@ -192,7 +192,7 @@ private theorem compact_compression_of_shell_fill
     · exact hfrY ⟨subset_closure hx, hxi⟩
   have hPkfr : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       frontier (Xc ∪ Tin) ⊆
-        section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t :=
+        compactTetraObstacle (compactVertexBallImage src f₁) fbl t :=
     fun t ht => hYfr.trans (union_subset (hDwV.trans (hVobs t ht)) (hfbs.trans (hfobs t ht)))
   have hTinP : Disjoint Tin (interior (fbl s)) := by
     refine Set.disjoint_left.mpr fun x hxT hxi => ?_
@@ -210,10 +210,10 @@ private theorem compact_compression_of_shell_fill
     exact Or.inl (Or.inl (Or.inl hx))
   have hRobsG : ∀ (t : CompactSimplexIndex K 4), Incident s.1 t.1 →
       ∀ A : Set E3, A ⊆ O → Disjoint A (fbl s) →
-        (A ⊆ section34CompactVertexBallImage src f₁ w ∨
-          Disjoint A (section34CompactVertexBallImage src f₁ w)) →
-        A ⊆ section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t ∨
-          Disjoint A (section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t)
+        (A ⊆ compactVertexBallImage src f₁ w ∨
+          Disjoint A (compactVertexBallImage src f₁ w)) →
+        A ⊆ compactTetraObstacle (compactVertexBallImage src f₁) fbl t ∨
+          Disjoint A (compactTetraObstacle (compactVertexBallImage src f₁) fbl t)
       := by
     intro t ht A hAO hAP hAV
     rcases hAV with hAV | hAV
@@ -231,7 +231,7 @@ private theorem compact_compression_of_shell_fill
         · exact hOMf x (hAO hx) s' hs' hxs'
   have hBhG : ∀ (t : CompactSimplexIndex K 4), Incident s.1 t.1 →
       ∀ A : Set E3, A ⊆ frontier (fbl s) → Dj ∪ A ⊆
-        section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t :=
+        compactTetraObstacle (compactVertexBallImage src f₁) fbl t :=
     fun t ht A hA => union_subset (hDwV.trans (hVobs t ht))
       (hA.trans (hPcl.frontier_subset.trans (hfobs t ht)))
   have hAinP : Ain ⊆ frontier (fbl s) :=
@@ -251,7 +251,7 @@ private theorem compact_compression_of_shell_fill
   have hfillΘ : Disjoint Θ (interior Xc) :=
     hclean.1.symm.mono_right (interior_mono subset_union_left)
   have hfillV : ∀ u : CompactVertexIndex K K', ¬ Incident u.1 s.1 →
-      Disjoint Xc (section34CompactVertexBallImage src f₁ u) :=
+      Disjoint Xc (compactVertexBallImage src f₁ u) :=
     fun u hu => (hclean.2 u hu).mono_left subset_union_left
   have hLinΘ : Disjoint Lin Θ := Set.disjoint_left.mpr fun x hx => hLΘ x (Or.inl hx)
   have hBinΘ : Disjoint Bin Θ := by
@@ -288,16 +288,16 @@ private theorem compact_compression_of_shell_fill
       · exact hLΘ x (Or.inl hxL) hxΘ
       · exact Set.disjoint_left.mp hBinΘ hxB hxΘ
   have hXN : ∀ s', s' ≠ s → Xc ∩ fbl s' ⊆
-      interior (⋃ u, section34CompactVertexBallImage src f₁ u) := by
+      interior (⋃ u, compactVertexBallImage src f₁ u) := by
     intro s' hs'
-    have hTN : interior T ⊆ interior (⋃ u, section34CompactVertexBallImage src f₁ u) :=
+    have hTN : interior T ⊆ interior (⋃ u, compactVertexBallImage src f₁ u) :=
       interior_mono fun x hx => by
         obtain ⟨u, -, hxu⟩ := hTinc x hx
         exact mem_iUnion.mpr ⟨u, hxu⟩
     rcases subset_interior_or_subset_compl_of_disjoint_frontier hTcl
       hX.isConnected.isPreconnected hXΘ with hXT | hXT
     · exact fun x hx => hTN (hXT hx.1)
-    · have hXNd : ∀ x ∈ Xc, ∀ u, x ∉ section34CompactVertexBallImage src f₁ u := by
+    · have hXNd : ∀ x ∈ Xc, ∀ u, x ∉ compactVertexBallImage src f₁ u := by
         intro x hx u hxu
         by_cases hu : Incident u.1 s.1
         · exact hXT hx (hVT u hu hxu)
@@ -321,7 +321,7 @@ private theorem compact_compression_of_shell_fill
       obtain ⟨a, -, hza⟩ := mem_iUnion₂.mp (interior_subset (hrimT s' hz))
       exact hXNd z (hsub (interior_subset (hfrim s' hz))) a.1.2 hza
   have hZV : ∀ u : CompactVertexIndex K K', ¬ Incident u.1 s.1 →
-      Disjoint (Xc ∪ Tin ∪ Tout) (section34CompactVertexBallImage src f₁ u) := by
+      Disjoint (Xc ∪ Tin ∪ Tout) (compactVertexBallImage src f₁ u) := by
     intro u hu
     refine disjoint_left.mpr fun x hx hxu => ?_
     rcases hx with (hx | hx) | hx
@@ -329,7 +329,7 @@ private theorem compact_compression_of_shell_fill
     · exact hOMV x (hTinO hx) u (hwne u hu) hxu
     · exact hOMV x (hToutO hx) u (hwne u hu) hxu
   have hZs : ∀ s', s' ≠ s → (Xc ∪ Tin ∪ Tout) ∩ fbl s' ⊆
-      interior (⋃ u, section34CompactVertexBallImage src f₁ u) := by
+      interior (⋃ u, compactVertexBallImage src f₁ u) := by
     rintro s' hs' x ⟨(hx | hx) | hx, hxs'⟩
     · exact hXN s' hs' ⟨hx, hxs'⟩
     · exact False.elim (hOMf x (hTinO hx) s' hs' hxs')
@@ -360,12 +360,12 @@ private theorem compact_compression_of_shell_fill
   have hr : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       ∃ (r : E3 → E3) (Y B : Set E3), IsCompact Y ∧ Bornology.IsBounded B ∧
         frontier Y ⊆
-          section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t ∧
-        ContinuousOn r ((section34CompactTetraObstacle
-          (section34CompactVertexBallImage src f₁) fbl t)ᶜ \ Y) ∧
-        MapsTo r ((section34CompactTetraObstacle (section34CompactVertexBallImage src f₁)
+          compactTetraObstacle (compactVertexBallImage src f₁) fbl t ∧
+        ContinuousOn r ((compactTetraObstacle
+          (compactVertexBallImage src f₁) fbl t)ᶜ \ Y) ∧
+        MapsTo r ((compactTetraObstacle (compactVertexBallImage src f₁)
           fbl t)ᶜ \ Y)
-          (section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t ∪
+          (compactTetraObstacle (compactVertexBallImage src f₁) fbl t ∪
             (Xc ∪ Tin ∪ Tout))ᶜ ∧
         (∀ x ∉ B, r x = x) ∧
         ∀ u : CompactVertexIndex K K', ¬ Incident u.1 t.1 →
@@ -410,7 +410,7 @@ private theorem compact_compression_of_shell_fill
       · exact hxJ (hAΘ x (Or.inl hxA) hxΘ)
     · exact hxJ (hAΘ x (Or.inr hxA) hxΘ)
   have hk4 : ∀ e : CompactEdgeIndex K K',
-      frontier Wc ∩ section34CompactSplitDiskImage srcBd f₁ e ⊆ (Lout ∪ Ein ∪ Aout)ᶜ := by
+      frontier Wc ∩ compactSplitDiskImage srcBd f₁ e ⊆ (Lout ∪ Ein ∪ Aout)ᶜ := by
     rintro e x ⟨hxW, hxE⟩ ((hxL | hxI) | hxA)
     · exact hOsplit x (hLoutO hxL) e hxE
     · rw [hWf] at hxW
@@ -448,37 +448,37 @@ private theorem compact_compression_of_shell_tube
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd) (s : CompactSimplexIndex K 3)
     {w : CompactVertexIndex K K'} {Dj Jd : Set E3}
     {q : (Fin 3 → ℝ) → E3}
-    (hDw : Dj ⊆ section34CompactVertexBallImage srcBd f₁ w)
+    (hDw : Dj ⊆ compactVertexBallImage srcBd f₁ w)
     (hDJ : Dj ∩ fblBd s = Jd) (hqJ : Jd = q '' stdSimplexBoundary 2)
     (hDP : Dj ∩ fbl s = q '' stdSimplexBoundary 2)
     (hwinc : Incident w.1 s.1)
-    (hDjT : Dj ⊆ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
+    (hDjT : Dj ⊆ frontier (compactFaceTorus (compactVertexBallImage src f₁) s))
     {yJ : E3} (hyJ : yJ ∈ Jd)
     {Wc Xc Ein Eout Bin Bout Ain Aout Lin Lout Tin Tout O O₀ : Set E3}
     (hDO : Dj ⊆ O)
     (hfO₀ : fbl s ⊆ O₀)
-    (hSgO₀ : frontier (⋃ u, section34CompactVertexBallImage src f₁ u) ∩ O₀ =
-      frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) ∩ O₀)
+    (hSgO₀ : frontier (⋃ u, compactVertexBallImage src f₁ u) ∩ O₀ =
+      frontier (compactFaceTorus (compactVertexBallImage src f₁) s) ∩ O₀)
     (hOO₀ : O ⊆ O₀)
     (hOMH : ∀ x ∈ O, ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       x ∈ interior (H t.1))
-    (hOMV : ∀ x ∈ O, ∀ u, u ≠ w → x ∉ section34CompactVertexBallImage src f₁ u)
+    (hOMV : ∀ x ∈ O, ∀ u, u ≠ w → x ∉ compactVertexBallImage src f₁ u)
     (hOMf : ∀ x ∈ O, ∀ s', s' ≠ s → x ∉ fbl s')
-    (hOsplit : ∀ x ∈ O, ∀ e, x ∉ section34CompactSplitDiskImage srcBd f₁ e)
+    (hOsplit : ∀ x ∈ O, ∀ e, x ∉ compactSplitDiskImage srcBd f₁ e)
     (hLΘ : ∀ x ∈ Lin ∪ Lout,
-      x ∉ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
+      x ∉ frontier (compactFaceTorus (compactVertexBallImage src f₁) s))
     (hAΘ : ∀ x ∈ Ain ∪ Aout,
-      x ∈ frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) →
+      x ∈ frontier (compactFaceTorus (compactVertexBallImage src f₁) s) →
         x ∈ q '' stdSimplexBoundary 2)
     (hcarry : CarriesFirstHomologyOnto
       ((frontier (fbl s) ∩ frontier
-        (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s)) \
+        (compactFaceTorus (compactVertexBallImage src f₁) s)) \
           q '' stdSimplexBoundary 2)
-      (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
+      (compactFaceTorus (compactVertexBallImage src f₁) s))
     (hShell :
       IsPLBall 3 Wc ∧ IsPLBall 3 Xc ∧ Xc ⊆ interior Wc ∧ Disjoint (interior (fbl s)) Xc ∧
       Wc = (fbl s) ∪ Xc ∪ Tin ∪ Tout ∧ frontier Wc = Lout ∪ Bout ∧ frontier Xc = Lin ∪ Bin ∧
@@ -487,46 +487,46 @@ private theorem compact_compression_of_shell_tube
       Disjoint Bin (q '' stdSimplexBoundary 2) ∧ Disjoint Bout (q '' stdSimplexBoundary 2) ∧
       IsClosed Ein ∧ IsClosed Eout ∧ IsClosed Ain ∧ IsClosed Aout ∧ IsClosed Lin ∧
       IsClosed Lout ∧ IsClosed Bin ∧ IsClosed Bout ∧ Ain ∪ Aout ∪ Lin ∪ Lout ∪ Tin ∪ Tout ⊆ O ∧
-      (Ain ∪ Aout) ∩ (frontier (section34CompactVertexBallImage src f₁ w) ∪ (⋃ e,
-        section34CompactSplitDiskImage src f₁ e)) ⊆ q '' stdSimplexBoundary 2 ∧
-      Disjoint (Lin ∪ Lout) (frontier (section34CompactVertexBallImage src f₁ w) ∪ (⋃ e,
-        section34CompactSplitDiskImage src f₁ e)) ∧ Lin ∩ (fbl s) ⊆ Bin ∧ Lout ∩ (fbl s) ⊆ Bout ∧
+      (Ain ∪ Aout) ∩ (frontier (compactVertexBallImage src f₁ w) ∪ (⋃ e,
+        compactSplitDiskImage src f₁ e)) ⊆ q '' stdSimplexBoundary 2 ∧
+      Disjoint (Lin ∪ Lout) (frontier (compactVertexBallImage src f₁ w) ∪ (⋃ e,
+        compactSplitDiskImage src f₁ e)) ∧ Lin ∩ (fbl s) ⊆ Bin ∧ Lout ∩ (fbl s) ⊆ Bout ∧
       IsPLBall 3 (Xc ∪ Tin) ∧ frontier (Xc ∪ Tin) = Dj ∪ Ein ∧
       ∃ (R Lr : Set E3) (g : E3 → E3), IsOpen R ∧ R ⊆ O ∧ Lr ⊆ O ∧
         Tout ⊆ R ∪ (Dj ∪ Aout) ∧ closure R ⊆ R ∪ (Dj ∪ Aout) ∪ Lr ∧ ContinuousOn g (R ∪ Lr) ∧
         (∀ y ∈ Lr, g y = y) ∧ MapsTo g R R ∧ (∀ y ∈ R, g y ∉ Tout) ∧ Disjoint R (fbl s) ∧
-        Disjoint R (frontier (section34CompactVertexBallImage src f₁ w) ∪ (⋃ e,
-          section34CompactSplitDiskImage src f₁ e)) ∧ (R ⊆ (section34CompactVertexBallImage src f₁
-          w) ∨ Disjoint R (section34CompactVertexBallImage src f₁ w)) ∧ Disjoint R (Xc ∪ Tin) ∧
+        Disjoint R (frontier (compactVertexBallImage src f₁ w) ∪ (⋃ e,
+          compactSplitDiskImage src f₁ e)) ∧ (R ⊆ (compactVertexBallImage src f₁
+          w) ∨ Disjoint R (compactVertexBallImage src f₁ w)) ∧ Disjoint R (Xc ∪ Tin) ∧
         Disjoint (closure R) (interior (Xc ∪ Tin)) ∧
       ∃ (R' Lr' : Set E3) (g' : E3 → E3), IsOpen R' ∧ R' ⊆ O ∧ Lr' ⊆ O ∧
         Tin ⊆ R' ∪ (Dj ∪ Ain) ∧ closure R' ⊆ R' ∪ (Dj ∪ Ain) ∪ Lr' ∧ ContinuousOn g' (R' ∪ Lr') ∧
         (∀ y ∈ Lr', g' y = y) ∧ MapsTo g' R' R' ∧ (∀ y ∈ R', g' y ∉ Tin) ∧ Disjoint R' (fbl s) ∧
-        Disjoint R' (frontier (section34CompactVertexBallImage src f₁ w) ∪ (⋃ e,
-          section34CompactSplitDiskImage src f₁ e)) ∧ (R' ⊆ (section34CompactVertexBallImage src
-          f₁ w) ∨ Disjoint R' (section34CompactVertexBallImage src f₁ w)) ∧ R' ⊆ interior (Xc ∪
+        Disjoint R' (frontier (compactVertexBallImage src f₁ w) ∪ (⋃ e,
+          compactSplitDiskImage src f₁ e)) ∧ (R' ⊆ (compactVertexBallImage src
+          f₁ w) ∨ Disjoint R' (compactVertexBallImage src f₁ w)) ∧ R' ⊆ interior (Xc ∪
           Tin) ∧
         Disjoint Tout (interior (Xc ∪ Tin)) ∧ IsPLBall 3 Tout ∧ frontier Tout = Dj ∪ Aout ∪ Lout ∧
         Tout ∩ (fbl s) = Aout ∧ Lin ⊆ Tin)
     (hclean : ¬ (Disjoint (interior (Xc ∪ Tin))
-      (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s)) ∧
+      (frontier (compactFaceTorus (compactVertexBallImage src f₁) s)) ∧
       ∀ u : CompactVertexIndex K K', ¬ Incident u.1 s.1 →
-        Disjoint (Xc ∪ Tin) (section34CompactVertexBallImage src f₁ u))) :
+        Disjoint (Xc ∪ Tin) (compactVertexBallImage src f₁ u))) :
     ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set E3,
-      CompactFaceBallInvariants K K' h H (section34CompactVertexBallImage src f₁)
-        (section34CompactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
+      CompactFaceBallInvariants K K' h H (compactVertexBallImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
-      section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd' s + 1 ≤
-        section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd s ∧
-      section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd' s ≤
-        section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd s := by
+      compactTraceCount (compactVertexBallImage src f₁) fblBd' s + 1 ≤
+        compactTraceCount (compactVertexBallImage src f₁) fblBd s ∧
+      compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd' s ≤
+        compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd s := by
   classical
   obtain ⟨hfcell, hfrim, hfV, -, -, -, -, -, -, -, -⟩ := id hinv
   obtain ⟨-, hf₁, -, -, hmark, -, -, hrimT, hnest, -, -⟩ := id hgraph
   have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
   have hEcell := hcut.isPLCellOn_splitDiskImage hf₁
-  set T := section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s
-  set Sg := frontier (⋃ u, section34CompactVertexBallImage src f₁ u)
+  set T := compactFaceTorus (compactVertexBallImage src f₁) s
+  set Sg := frontier (⋃ u, compactVertexBallImage src f₁ u)
   set Θ := frontier T
   obtain ⟨S₁, S₂, -, -, hTsolid, -⟩ := hnest s
   have hTcomp := hTsolid.isPolyhedron.isCompact
@@ -545,17 +545,17 @@ private theorem compact_compression_of_shell_tube
   have hwne : ∀ u : CompactVertexIndex K K', ¬ Incident u.1 s.1 → u ≠ w :=
     fun u hu he => hu (he ▸ hwinc)
   have hVT : ∀ u : CompactVertexIndex K K', Incident u.1 s.1 →
-      section34CompactVertexBallImage src f₁ u ⊆ T := fun u hu x hx =>
+      compactVertexBallImage src f₁ u ⊆ T := fun u hu x hx =>
     mem_iUnion₂.mpr ⟨⟨(s, u), hu⟩, rfl, hx⟩
   have hTinc : ∀ x ∈ T, ∃ u : CompactVertexIndex K K', Incident u.1 s.1 ∧
-      x ∈ section34CompactVertexBallImage src f₁ u := by
+      x ∈ compactVertexBallImage src f₁ u := by
     intro x hx
     obtain ⟨a, ha, hxa⟩ := mem_iUnion₂.mp hx
     exact ⟨a.1.2, ha ▸ a.2, hxa⟩
   have hwt : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       Incident w.1 t.1 :=
     fun t ht => hwinc.trans (convexHull_min ht (convex_convexHull ℝ _))
-  have hDjV : ∀ u, u ≠ w → Disjoint Dj (section34CompactVertexBallImage src f₁ u) :=
+  have hDjV : ∀ u, u ≠ w → Disjoint Dj (compactVertexBallImage src f₁ u) :=
     fun u hu => disjoint_left.mpr fun x hx hxV => hOMV x (hDO hx) u hu hxV
   have hy₀ : yJ ∈ fblBd s ∩ Sg := by
     refine ⟨hJdb hyJ, ?_⟩
@@ -618,11 +618,11 @@ private theorem compact_compression_of_shell_tube
   have hPfrE : frontier (fbl s) = Bin ∪ Ain ∪ (Bout ∪ Aout) := by
     rw [← hEu, hEinB, hEoutB]
   have hVobs : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
-      section34CompactVertexBallImage src f₁ w ⊆
-        section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t :=
+      compactVertexBallImage src f₁ w ⊆
+        compactTetraObstacle (compactVertexBallImage src f₁) fbl t :=
     fun t ht x hx => Or.inl (mem_iUnion₂.mpr ⟨⟨(t, w), hwt t ht⟩, rfl, hx⟩)
   have hfobs : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
-      fbl s ⊆ section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t :=
+      fbl s ⊆ compactTetraObstacle (compactVertexBallImage src f₁) fbl t :=
     fun t ht x hx => Or.inr (mem_iUnion₂.mpr ⟨s, ht, hx⟩)
   have hYfr : frontier (Xc ∪ Tin) ⊆ Dj ∪ fblBd s := by
     rw [hYsf]
@@ -643,10 +643,10 @@ private theorem compact_compression_of_shell_tube
     exact Or.inl (Or.inl (Or.inl hx))
   have hRobsG : ∀ (t : CompactSimplexIndex K 4), Incident s.1 t.1 →
       ∀ A : Set E3, A ⊆ O → Disjoint A (fbl s) →
-        (A ⊆ section34CompactVertexBallImage src f₁ w ∨
-          Disjoint A (section34CompactVertexBallImage src f₁ w)) →
-        A ⊆ section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t ∨
-          Disjoint A (section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t)
+        (A ⊆ compactVertexBallImage src f₁ w ∨
+          Disjoint A (compactVertexBallImage src f₁ w)) →
+        A ⊆ compactTetraObstacle (compactVertexBallImage src f₁) fbl t ∨
+          Disjoint A (compactTetraObstacle (compactVertexBallImage src f₁) fbl t)
       := by
     intro t ht A hAO hAP hAV
     rcases hAV with hAV | hAV
@@ -664,7 +664,7 @@ private theorem compact_compression_of_shell_tube
         · exact hOMf x (hAO hx) s' hs' hxs'
   have hBhG : ∀ (t : CompactSimplexIndex K 4), Incident s.1 t.1 →
       ∀ A : Set E3, A ⊆ frontier (fbl s) → Dj ∪ A ⊆
-        section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t :=
+        compactTetraObstacle (compactVertexBallImage src f₁) fbl t :=
     fun t ht A hA => union_subset (hDwV.trans (hVobs t ht))
       (hA.trans (hPcl.frontier_subset.trans (hfobs t ht)))
   have hAinP : Ain ⊆ frontier (fbl s) :=
@@ -734,7 +734,7 @@ private theorem compact_compression_of_shell_tube
         · exact h
         · exact False.elim (hzD h)
         · exact False.elim (hzA h)
-      have hR'V' : Disjoint R' (section34CompactVertexBallImage src f₁ w) := by
+      have hR'V' : Disjoint R' (compactVertexBallImage src f₁ w) := by
         rcases hR'V with h | h
         · exact False.elim (hzT (hVT w hwinc (h hzR)))
         · exact h
@@ -862,11 +862,11 @@ private theorem compact_compression_of_shell_tube
       · exact Set.disjoint_left.mp hBinJ hxB hxJ
       · exact Set.disjoint_left.mp hBoutJ hxB hxJ
   have hk4 : ∀ e : CompactEdgeIndex K K',
-      frontier G ∩ section34CompactSplitDiskImage srcBd f₁ e ⊆ Oc := by
+      frontier G ∩ compactSplitDiskImage srcBd f₁ e ⊆ Oc := by
     rintro e x ⟨hxf, hxE⟩ ((hxN | hxL | hxL) | hxA | hxA)
     · rcases hGsub (hGcl.frontier_subset hxf) with hxP | hxT | hxT
       · obtain ⟨u, v, -, -, he⟩ := hcut.splitDiskImage_eq_inter hf₁ e
-        have hxu : x ∈ section34CompactVertexBallImage src f₁ u :=
+        have hxu : x ∈ compactVertexBallImage src f₁ u :=
           (he ▸ (hEcell e).boundary_subset hxE).1
         have hui : Incident u.1 s.1 := by
           by_contra hn
@@ -893,7 +893,7 @@ private theorem compact_compression_of_shell_tube
     change CarriesFirstHomologyOnto (frontier G ∩ Θ) T
     rw [hGΘ, hBΘ]
     exact hcarry
-  have hrimG : h '' section34CompactSimplexRim s.1 ⊆ interior G := by
+  have hrimG : h '' compactSimplexRim s.1 ⊆ interior G := by
     intro x hx
     have hxP := hfrim s hx
     have hxT := interior_subset (hrimT s hx)
@@ -912,14 +912,14 @@ private theorem compact_compression_of_shell_tube
     · exact hOO₀ (hTinO hx)
     · exact hOO₀ (hToutO hx)
   have hZV : ∀ u : CompactVertexIndex K K', ¬ Incident u.1 s.1 →
-      Disjoint (Tin ∪ Tout) (section34CompactVertexBallImage src f₁ u) := by
+      Disjoint (Tin ∪ Tout) (compactVertexBallImage src f₁ u) := by
     intro u hu
     refine disjoint_left.mpr fun x hx hxu => ?_
     rcases hx with hx | hx
     · exact hOMV x (hTinO hx) u (hwne u hu) hxu
     · exact hOMV x (hToutO hx) u (hwne u hu) hxu
   have hZs : ∀ s', s' ≠ s → (Tin ∪ Tout) ∩ fbl s' ⊆
-      interior (⋃ u, section34CompactVertexBallImage src f₁ u) := by
+      interior (⋃ u, compactVertexBallImage src f₁ u) := by
     rintro s' hs' x ⟨hx | hx, hxs'⟩
     · exact False.elim (hOMf x (hTinO hx) s' hs' hxs')
     · exact False.elim (hOMf x (hToutO hx) s' hs' hxs')
@@ -932,19 +932,19 @@ private theorem compact_compression_of_shell_tube
   have hr : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       ∃ (r : E3 → E3) (Y B : Set E3), IsCompact Y ∧ Bornology.IsBounded B ∧
         frontier Y ⊆
-          section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t ∧
-        ContinuousOn r ((section34CompactTetraObstacle
-          (section34CompactVertexBallImage src f₁) fbl t)ᶜ \ Y) ∧
-        MapsTo r ((section34CompactTetraObstacle (section34CompactVertexBallImage src f₁)
+          compactTetraObstacle (compactVertexBallImage src f₁) fbl t ∧
+        ContinuousOn r ((compactTetraObstacle
+          (compactVertexBallImage src f₁) fbl t)ᶜ \ Y) ∧
+        MapsTo r ((compactTetraObstacle (compactVertexBallImage src f₁)
           fbl t)ᶜ \ Y)
-          (section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t ∪
+          (compactTetraObstacle (compactVertexBallImage src f₁) fbl t ∪
             (Tin ∪ Tout))ᶜ ∧
         (∀ x ∉ B, r x = x) ∧
         ∀ u : CompactVertexIndex K K', ¬ Incident u.1 t.1 →
           ∀ y ∈ h '' (u.1 : Set E3), r y = y := by
     as_aux_lemma =>
       intro t ht
-      set Obs := section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t
+      set Obs := compactTetraObstacle (compactVertexBallImage src f₁) fbl t
       obtain ⟨ri, hric, hrim, hriid, -⟩ := exists_compactPush hR'o hclR' (hBhG t ht Ain hAinP)
         hg'c hg'Lr hg'R hg'T hTinR' (hRobsG t ht R' hR'O hR'P hR'V)
       obtain ⟨ro, hroc, hrom, hroid, hroR⟩ := exists_compactPush hRo hclR (hBhG t ht Aout hAoutP)
@@ -982,22 +982,22 @@ theorem exists_compactCompression_of_disjoint
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd) (s : CompactSimplexIndex K 3)
     {w : CompactVertexIndex K K'} {Dj Jd : Set E3}
-    (hDcell : IsPLCellOn 2 Dj Jd) (hDw : Dj ⊆ section34CompactVertexBallImage srcBd f₁ w)
+    (hDcell : IsPLCellOn 2 Dj Jd) (hDw : Dj ⊆ compactVertexBallImage srcBd f₁ w)
     (hDJ : Dj ∩ fblBd s = Jd)
-    (hDE : ∀ e, Disjoint Dj (section34CompactSplitDiskImage src f₁ e))
+    (hDE : ∀ e, Disjoint Dj (compactSplitDiskImage src f₁ e))
     (hDo : ∀ s', s' ≠ s → Disjoint (Dj \ Jd) (fbl s'))
     (hout : Disjoint (Dj \ Jd) (fbl s)) :
     ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set E3,
-      CompactFaceBallInvariants K K' h H (section34CompactVertexBallImage src f₁)
-        (section34CompactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
+      CompactFaceBallInvariants K K' h H (compactVertexBallImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
-      section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd' s + 1 ≤
-        section34CompactTraceCount (section34CompactVertexBallImage src f₁) fblBd s ∧
-      section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd' s ≤
-        section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd s := by
+      compactTraceCount (compactVertexBallImage src f₁) fblBd' s + 1 ≤
+        compactTraceCount (compactVertexBallImage src f₁) fblBd s ∧
+      compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd' s ≤
+        compactCrossingCount (compactSplitDiskImage srcBd f₁) fblBd s := by
   classical
   have hfcell := hinv.1
   have hfV := hinv.2.2.1
@@ -1010,15 +1010,15 @@ theorem exists_compactCompression_of_disjoint
   have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
   have hEcell := hcut.isPLCellOn_splitDiskImage hf₁
   let _ : Finite (CompactVertexIndex K K') :=
-    finite_section34CompactGraphIndex hcut.2.2.1 _ 1
+    finite_compactGraphIndex hcut.2.2.1 _ 1
   let _ : Finite (CompactEdgeIndex K K') :=
-    finite_section34CompactGraphIndex hcut.2.2.1 _ 2
+    finite_compactGraphIndex hcut.2.2.1 _ 2
   let _ : Finite (CompactSimplexIndex K 3) :=
-    finite_section34CompactSimplexIndex hcut.2.1 3
+    finite_compactSimplexIndex hcut.2.1 3
   let _ : Finite (CompactSimplexIndex K 4) :=
-    finite_section34CompactSimplexIndex hcut.2.1 4
-  set T := section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s
-  set Sg := frontier (⋃ u, section34CompactVertexBallImage src f₁ u)
+    finite_compactSimplexIndex hcut.2.1 4
+  set T := compactFaceTorus (compactVertexBallImage src f₁) s
+  set Sg := frontier (⋃ u, compactVertexBallImage src f₁ u)
   set Θ := frontier T
   obtain ⟨S₁, S₂, -, -, hTsolid, -⟩ := hnest s
   have hTcomp := hTsolid.isPolyhedron.isCompact
@@ -1030,7 +1030,7 @@ theorem exists_compactCompression_of_disjoint
   have hfbs := (hfcell s).boundary_subset
   have hVwb := (hVcell w).isPLBall_three
   have hVwfr := (hVcell w).boundary_eq_frontier
-  have hDV : Dj ⊆ frontier (section34CompactVertexBallImage src f₁ w) := hDw.trans hVwfr.subset
+  have hDV : Dj ⊆ frontier (compactVertexBallImage src f₁ w) := hDw.trans hVwfr.subset
   have hDwV := hDw.trans (hVcell w).boundary_subset
   obtain ⟨q, hq, hqJ⟩ := hDcell.exists_isPLHomeomorphOn_stdSimplex
   have hJdD := hDcell.boundary_subset
@@ -1044,27 +1044,27 @@ theorem exists_compactCompression_of_disjoint
   have hwne : ∀ u : CompactVertexIndex K K', ¬ Incident u.1 s.1 → u ≠ w :=
     fun u hu he => hu (he ▸ hwinc)
   have hVT : ∀ u : CompactVertexIndex K K', Incident u.1 s.1 →
-      section34CompactVertexBallImage src f₁ u ⊆ T := fun u hu x hx =>
+      compactVertexBallImage src f₁ u ⊆ T := fun u hu x hx =>
     mem_iUnion₂.mpr ⟨⟨(s, u), hu⟩, rfl, hx⟩
   have hTinc : ∀ x ∈ T, ∃ u : CompactVertexIndex K K', Incident u.1 s.1 ∧
-      x ∈ section34CompactVertexBallImage src f₁ u := by
+      x ∈ compactVertexBallImage src f₁ u := by
     intro x hx
     obtain ⟨a, ha, hxa⟩ := mem_iUnion₂.mp hx
     exact ⟨a.1.2, ha ▸ a.2, hxa⟩
   obtain ⟨Ov, hOv, hDOv, hSgOv, hOvV, hOvE⟩ := hcut.exists_isOpen_compression_disk hf₁ hDw hDE
-  have hDjV : ∀ u, u ≠ w → Disjoint Dj (section34CompactVertexBallImage src f₁ u) :=
+  have hDjV : ∀ u, u ≠ w → Disjoint Dj (compactVertexBallImage src f₁ u) :=
     fun u hu => (hOvV u hu).mono_left hDOv
   have hDjSg : Dj ⊆ Sg := by
     intro x hx
-    have hm : x ∈ frontier (section34CompactVertexBallImage src f₁ w) ∩ Ov := ⟨hDV hx, hDOv hx⟩
+    have hm : x ∈ frontier (compactVertexBallImage src f₁ w) ∩ Ov := ⟨hDV hx, hDOv hx⟩
     rw [← hSgOv] at hm
     exact hm.1
   set O₀ := (⋃ u ∈ {u : CompactVertexIndex K K' | ¬ Incident u.1 s.1},
-    section34CompactVertexBallImage src f₁ u)ᶜ
+    compactVertexBallImage src f₁ u)ᶜ
   have hO₀ : IsOpen O₀ := ((Set.toFinite _).isClosed_biUnion fun u _ =>
     (hVcell u).isCompact.isClosed).isOpen_compl
   have hO₀V : ∀ u, ¬ Incident u.1 s.1 →
-      Disjoint O₀ (section34CompactVertexBallImage src f₁ u) :=
+      Disjoint O₀ (compactVertexBallImage src f₁ u) :=
     fun u hu => disjoint_left.mpr fun x hx hxv => hx (mem_iUnion₂.mpr ⟨u, hu, hxv⟩)
   have hfO₀ : fbl s ⊆ O₀ := by
     intro x hx hxO
@@ -1093,10 +1093,10 @@ theorem exists_compactCompression_of_disjoint
   set Oo := Ov ∩ O₀
   have hOo : IsOpen Oo := hOv.inter hO₀
   have hDO : Dj ⊆ Oo := fun x hx => ⟨hDOv hx, hDO₀ hx⟩
-  have hΘO : Oo ∩ Θ = Oo ∩ frontier (section34CompactVertexBallImage src f₁ w) := by
+  have hΘO : Oo ∩ Θ = Oo ∩ frontier (compactVertexBallImage src f₁ w) := by
     ext x
     by_cases hx : x ∈ Oo
-    · have hv : x ∈ Sg ↔ x ∈ frontier (section34CompactVertexBallImage src f₁ w) := by
+    · have hv : x ∈ Sg ↔ x ∈ frontier (compactVertexBallImage src f₁ w) := by
         simpa only [mem_inter_iff, hx.1, and_true] using
           Iff.of_eq (congrArg (fun A => x ∈ A) hSgOv)
       simp only [mem_inter_iff, hx, true_and]
@@ -1113,7 +1113,7 @@ theorem exists_compactCompression_of_disjoint
   have hJTr : q '' stdSimplexBoundary 2 ⊆ frontier (fbl s) ∩ Θ :=
     fun x hx => ⟨hPfr.subset (hJdb (hqJ.symm.subset hx)), hDjT (hJD hx)⟩
   have hcrossVP : ∀ x ∈ q '' stdSimplexBoundary 2,
-      HasPLCrossingAt (frontier (section34CompactVertexBallImage src f₁ w))
+      HasPLCrossingAt (frontier (compactVertexBallImage src f₁ w))
         (frontier (fbl s)) x := by
     intro x hx
     refine (hcrossPΘ x (hJTr hx)).symm.congr ?_ (Filter.Eventually.of_forall fun _ => Iff.rfl)
@@ -1124,7 +1124,7 @@ theorem exists_compactCompression_of_disjoint
       Incident w.1 t.1 :=
     fun t ht => hwinc.trans (convexHull_min ht (convex_convexHull ℝ _))
   have hVwt : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
-      section34CompactVertexBallImage src f₁ w ⊆ interior (H t.1) :=
+      compactVertexBallImage src f₁ w ⊆ interior (H t.1) :=
     fun t ht x hx => hVcar w t.1 t.2.1 (hwt t ht) (Or.inr hx)
   have hDs' : ∀ s', s' ≠ s → Disjoint Dj (fbl s') := by
     intro s' hs'
@@ -1147,20 +1147,20 @@ theorem exists_compactCompression_of_disjoint
     exact disjoint_left.mp (hDs' s' hs') hx hxs'
   have hOMH : ∀ x ∈ O, ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       x ∈ interior (H t.1) := fun x hx t ht => mem_iInter₂.mp hx.1.1 t ht
-  have hOMV : ∀ x ∈ O, ∀ u, u ≠ w → x ∉ section34CompactVertexBallImage src f₁ u :=
+  have hOMV : ∀ x ∈ O, ∀ u, u ≠ w → x ∉ compactVertexBallImage src f₁ u :=
     fun x hx u hu => disjoint_left.mp (hOvV u hu) hx.1.2.1
   have hOMf : ∀ x ∈ O, ∀ s', s' ≠ s → x ∉ fbl s' :=
     fun x hx s' hs' hxs' => hx.2 (mem_iUnion₂.mpr ⟨s', hs', hxs'⟩)
-  have hOsplit : ∀ x ∈ O, ∀ e, x ∉ section34CompactSplitDiskImage srcBd f₁ e :=
+  have hOsplit : ∀ x ∈ O, ∀ e, x ∉ compactSplitDiskImage srcBd f₁ e :=
     fun x hx e he => disjoint_left.mp (hOvE e) hx.1.2.1 ((hEcell e).boundary_subset he)
   have hOΘ : ∀ x ∈ O,
-      (x ∈ Θ ↔ x ∈ frontier (section34CompactVertexBallImage src f₁ w)) := by
+      (x ∈ Θ ↔ x ∈ frontier (compactVertexBallImage src f₁ w)) := by
     intro x hx
     simpa only [mem_inter_iff, hx.1.2, true_and] using
       Iff.of_eq (congrArg (fun A => x ∈ A) hΘO)
-  have hEcc : IsClosed (⋃ e, section34CompactSplitDiskImage src f₁ e) :=
+  have hEcc : IsClosed (⋃ e, compactSplitDiskImage src f₁ e) :=
     isClosed_iUnion_of_finite fun e => (hEcell e).isCompact.isClosed
-  have hDEc : Disjoint (⋃ e, section34CompactSplitDiskImage src f₁ e) Dj := by
+  have hDEc : Disjoint (⋃ e, compactSplitDiskImage src f₁ e) Dj := by
     refine disjoint_right.mpr fun x hx hxE => ?_
     obtain ⟨e, he⟩ := mem_iUnion.mp hxE
     exact disjoint_left.mp (hDE e) hx he
@@ -1214,7 +1214,7 @@ theorem exists_compactCompression_of_disjoint
     intro z hz
     have hS := hVwb.isPLSphere_frontier
     have hint := hS.inter_closure_sdiff_eq_image_stdSimplexBoundary hq hDV
-    refine ⟨Oo ∩ (closure (frontier (section34CompactVertexBallImage src f₁ w) \ Dj))ᶜ,
+    refine ⟨Oo ∩ (closure (frontier (compactVertexBallImage src f₁ w) \ Dj))ᶜ,
       hOo.inter isClosed_closure.isOpen_compl, ⟨hDO hz.1, fun hzc => hz.2 ?_⟩, ?_⟩
     · rw [← hint]
       exact ⟨hz.1, hzc⟩
@@ -1239,9 +1239,9 @@ theorem exists_compactCompression_of_disjoint
     obtain ⟨z, ⟨hzU, hzO⟩, hzφ⟩ := hball hmem
     obtain ⟨h1, -, -, -, h5⟩ := hloc z hzU
     refine ⟨z, ?_, fun hzD => ?_⟩
-    · have hzV : z ∈ frontier (section34CompactVertexBallImage src f₁ w) :=
+    · have hzV : z ∈ frontier (compactVertexBallImage src f₁ w) :=
         h1.mpr (by rw [hzφ])
-      have h3 : z ∈ Oo ∩ frontier (section34CompactVertexBallImage src f₁ w) := ⟨hzO, hzV⟩
+      have h3 : z ∈ Oo ∩ frontier (compactVertexBallImage src f₁ w) := ⟨hzO, hzV⟩
       rw [← hΘO] at h3
       exact h3.2
     · have h6 := (h5.mp hzD).2
@@ -1270,7 +1270,7 @@ theorem exists_compactCompression_of_disjoint
     simpa only [image_id] using hc
   by_cases hclean : Disjoint (interior (Xc ∪ Tin)) Θ ∧
     ∀ u : CompactVertexIndex K K', ¬ Incident u.1 s.1 →
-      Disjoint (Xc ∪ Tin) (section34CompactVertexBallImage src f₁ u)
+      Disjoint (Xc ∪ Tin) (compactVertexBallImage src f₁ u)
   · exact compact_compression_of_shell_fill hcut hcar hgraph hinv s hDw hDJ hqJ hDP hwinc hDjT hyJ
       hDO' hfO₀ hSgO₀ (fun x hx => hx.1.2.2) hOMH hOMV hOMf hOsplit hLΘ hAΘ hcarry
       hcrossPΘ hcTreg rfl hShell hclean

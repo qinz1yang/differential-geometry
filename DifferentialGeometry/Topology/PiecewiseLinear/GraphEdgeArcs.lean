@@ -113,12 +113,12 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [T2Space M] {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
 open Classical in
-theorem exists_isPLCellOn_section34GraphSplitCell_inter_residualTetrahedron
+theorem exists_isPLCellOn_graphSplitCell_inter_residualTetrahedron
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦')
     (het : Incident e.1 t.1) :
-    ∃ B, IsPLCellOn 1 (section34GraphSplitCell 𝒦 𝒦' e ∩
-      section34GraphResidualCell 𝒦 𝒦' t.1) B := by
+    ∃ B, IsPLCellOn 1 (graphSplitCell 𝒦 𝒦' e ∩
+      graphResidualCell 𝒦 𝒦' t.1) B := by
   classical
   let S₀ := simplexComplex t.1 (𝒦.complex.indep t.2.1)
   let B₀ := simplexBoundary t.1 (𝒦.complex.indep t.2.1)
@@ -208,7 +208,7 @@ theorem exists_isPLCellOn_section34GraphSplitCell_inter_residualTetrahedron
   obtain ⟨Bd, hBd⟩ := 𝒦'.exists_isPLCellOn_image
     (inter_subset_left.trans (splittingDisk_space_subset _ e.2.1)) (by omega) hraw
   rw [𝒦'.bijOn.injOn.image_inter (splittingDisk_space_subset _ e.2.1) hCK,
-    image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell hsub hmap t.2.1] at hBd
+    image_closure_sdiff_derivedNeighborhood_eq_graphResidualCell hsub hmap t.2.1] at hBd
   exact ⟨Bd, hBd⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

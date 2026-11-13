@@ -69,7 +69,7 @@ theorem hanchor {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∃ e : H.Carrier ≃ (Hold i).Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
           ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
           ∀ p, localPullInner (Hold i).metric e p = H.metric.inner p)
-    (hNewLim : ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
+    (exists_thick_limit_with_ck_close_embedding : ∀ (ξ : ℝ) (n' : ℕ), 0 < ξ → ∃ (ε R : ℝ) (k : ℕ), 0 < ε ∧ 0 < R ∧
       ∀ (t : ℕ → ℝ), Filter.Tendsto t Filter.atTop Filter.atTop →
       ∀ (q : (m : ℕ) → H.Carrier → (postStage F.observation (t m)).Carrier),
       (∀ m, ∃ R'' : ℝ, R ≤ R'' ∧
@@ -119,7 +119,7 @@ theorem hanchor {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨εO, RO, kO, hεO, hRO, hOld⟩ :=
     old_case_levels F H old Hold sold mold α hαpos hα0 hgood hrig
   obtain ⟨ξ, hξ, n, -, -, hG⟩ := hHG06 H H.basepoint 1 one_pos
-  obtain ⟨εN, RN, kN, hεN, -, hNew⟩ := hNewLim ξ n hξ
+  obtain ⟨εN, RN, kN, hεN, -, hNew⟩ := exists_thick_limit_with_ck_close_embedding ξ n hξ
   refine anchor_of_levels F H (min εO εN) (max RO RN) (max kO kN) (lt_min hεO hεN)
     (lt_of_lt_of_le hRO (le_max_left _ _)) (fun n₀ => ?_)
   obtain ⟨TO, hTO1, hTO⟩ := hOld n₀

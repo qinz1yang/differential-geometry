@@ -46,7 +46,7 @@ theorem hasTwoLevelCanonicalLateTimeCoreWithCollar_of_timeCore (P : OrientedThre
   exact ⟨εP6, hεP6, fun hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord _ =>
     hP hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord⟩
 
-theorem a12EnhancedFull_of_gaps_v7twoCollar_gen (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_two_level_collar_gaps_general (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ) (Ct : ClosedBirthConstants → ℝ≥0)
     (hspine : ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
@@ -219,16 +219,16 @@ theorem a12EnhancedFull_of_gaps_v7twoCollar_gen (P : OrientedThreeStage.{u}) (g 
     fun n => ((T.extension n).accuracy_le_cap).trans (hQ n).2.2
   have hS17 := compatibleCapsSupply_of_eventDelta records
     (eventDelta_of_accuracy T.toChain (1 / 8646) hacc17 F q hdelta)
-  exact a12EnhancedFull_of_chain_cone hP3 hprof ⟨T.toChain, F, q,
+  exact enhanced_surgery_full_existence_of_chain_and_cone hP3 hprof ⟨T.toChain, F, q,
     fun t => κ t * (Γf.epsilon / Γ.epsilon) ^ 3, records, Γ.epsilon,
     firstClosedTermCeiling.{u} X1 Γ, secondClosedTermCeiling.{u} X2 Γ, hTower, Γ.epsilon_cone,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ', hκ'anti, hδanti, hρanti, hcanP6, hnc', hδlim,
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull F q⟩
 
-theorem a12EnhancedFull_of_v7twoCollar_contracts (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_two_level_collar_contracts (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hs : HSpineTwoLevelTime.{u} P g) (hp : hasTwoLevelCanonicalLateTimeCoreWithCollar.{u} P g) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_gaps_v7twoCollar_gen P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u}
+  enhanced_surgery_full_existence_of_two_level_collar_gaps_general P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u}
     p6Ctime.{u} hs hp
 
 end DifferentialGeometry.RicciFlow.LongTime
@@ -1785,7 +1785,7 @@ theorem exists_twoLevelCanonicalLateTimeCoreWithCollar_of_gaps (P : OrientedThre
       rfl rfl rfl rfl rfl rfl rfl)
     hrest
 
-theorem a12EnhancedFull_of_slots_v2c (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_slots_and_two_level_collar (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hglue : ∀ {pB : CutoffParameters} {Γf : ClosedBirthConstants}
       (S : DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
       (q : CutoffParameters), F.tower = S.tower →
@@ -3301,7 +3301,7 @@ theorem a12EnhancedFull_of_slots_v2c (P : OrientedThreeStage.{u}) (g : P.Metric)
           (∀ j, Rc.delta j ≤ 1 / 2) ∧
           ∀ j, QA * R k < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale) :
     DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g :=
-  DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v7twoCollar_contracts P g
+  DifferentialGeometry.RicciFlow.LongTime.enhanced_surgery_full_existence_of_two_level_collar_contracts P g
     (DifferentialGeometry.RicciFlow.LongTime.hspineTwoLevelTime P g hglue hguard hnative)
     (exists_twoLevelCanonicalLateTimeCoreWithCollar_of_gaps P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hgapJ
         hgapJ8 hgapJF hgapJF8 hmargin hrecords hpinch hderivL hgradL hdistLA hscaleSep)

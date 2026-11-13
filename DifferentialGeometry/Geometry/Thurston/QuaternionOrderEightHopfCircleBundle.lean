@@ -438,23 +438,23 @@ theorem quaternionEightProjectedHopf_mfderiv_surjective
   obtain ⟨z, rfl⟩ := quaternionEightSpaceForm.projection_surjective x
   exact quaternionEightProjectedHopf_mfderiv_surjective_at_projection z
 
-def quaternionEightProjectedHopfTopMap_X127 :
+def quaternionEightProjectedHopfTopMap :
     C((⊤ : TopologicalSpace.Opens quaternionEightSpaceForm.Orbit),
       RealProjectivePlane) :=
   ⟨fun x => quaternionEightProjectedHopf x.val,
     quaternionEightProjectedHopf_smooth.continuous.comp
       continuous_subtype_val⟩
 
-abbrev quaternionEightProjectedHopfFullPreimage_X127
+abbrev quaternionEightProjectedHopfFullPreimage
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
     TopologicalSpace.Opens quaternionEightSpaceForm.Orbit :=
   ⟨quaternionEightProjectedHopf ⁻¹' Q,
     Q.isOpen.preimage quaternionEightProjectedHopf_smooth.continuous⟩
 
-def quaternionEightProjectedHopfOpenTransport_X127
+def quaternionEightProjectedHopfOpenTransport
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
-    TopologicalSpace.Opens.comap quaternionEightProjectedHopfTopMap_X127 Q ≃ₘ⟮
-      𝓡 3, 𝓡 3⟯ quaternionEightProjectedHopfFullPreimage_X127 Q where
+    TopologicalSpace.Opens.comap quaternionEightProjectedHopfTopMap Q ≃ₘ⟮
+      𝓡 3, 𝓡 3⟯ quaternionEightProjectedHopfFullPreimage Q where
   toEquiv :=
     { toFun := fun x => ⟨x.val.val, x.property⟩
       invFun := fun x => ⟨⟨x.val, by simp⟩, x.property⟩
@@ -462,17 +462,17 @@ def quaternionEightProjectedHopfOpenTransport_X127
       right_inv := fun x => by ext; rfl }
   contMDiff_toFun := by
     apply (ContMDiff.subtypeVal_comp_iff
-      (quaternionEightProjectedHopfFullPreimage_X127 Q) _).mp
+      (quaternionEightProjectedHopfFullPreimage Q) _).mp
     change ContMDiff (𝓡 3) (𝓡 3) ∞
       ((Subtype.val : (⊤ : TopologicalSpace.Opens
         quaternionEightSpaceForm.Orbit) → quaternionEightSpaceForm.Orbit) ∘
         (Subtype.val : TopologicalSpace.Opens.comap
-          quaternionEightProjectedHopfTopMap_X127 Q →
+          quaternionEightProjectedHopfTopMap Q →
           (⊤ : TopologicalSpace.Opens quaternionEightSpaceForm.Orbit)))
     exact contMDiff_subtype_val.comp contMDiff_subtype_val
   contMDiff_invFun := by
     apply (ContMDiff.subtypeVal_comp_iff
-      (TopologicalSpace.Opens.comap quaternionEightProjectedHopfTopMap_X127 Q) _).mp
+      (TopologicalSpace.Opens.comap quaternionEightProjectedHopfTopMap Q) _).mp
     apply (ContMDiff.subtypeVal_comp_iff
       (⊤ : TopologicalSpace.Opens quaternionEightSpaceForm.Orbit) _).mp
     exact contMDiff_subtype_val
@@ -511,7 +511,7 @@ noncomputable def quaternionEightHopfCircleFibration :
   choose Q hQ Ψ hΨ using hlocal
   exact
     { base := realProjectivePlaneSurface
-      projection := quaternionEightProjectedHopfTopMap_X127
+      projection := quaternionEightProjectedHopfTopMap
       surjective := by
         intro y
         obtain ⟨x, hx⟩ := quaternionEightProjectedHopf_surjective y
@@ -525,10 +525,10 @@ noncomputable def quaternionEightHopfCircleFibration :
             (ModelProd (SurfaceModel.Space realProjectivePlaneSurface.kind)
               (EuclideanSpace ℝ (Fin 1))) (Q y × Circle) :=
           projectivePlaneProductChartedSpace (Q y)
-        exact (quaternionEightProjectedHopfOpenTransport_X127 (Q y)).trans (Ψ y)
+        exact (quaternionEightProjectedHopfOpenTransport (Q y)).trans (Ψ y)
       projection_trivialization := by
         intro y x
-        exact hΨ y (quaternionEightProjectedHopfOpenTransport_X127 (Q y) x) }
+        exact hΨ y (quaternionEightProjectedHopfOpenTransport (Q y) x) }
 
 noncomputable def quaternionEightHopfRawPresentation :
     RawGraphPresentation (NoCuts.carrier quaternionEightSpaceForm.manifold) :=

@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 open DifferentialGeometry.RicciFlow.LongTime
 
-theorem spanningDiskCompetitors_nonempty_of_filling_P2A {P : OrientedThreeStage.{u}}
+theorem spanningDiskCompetitors_nonempty_of_smooth_filling {P : OrientedThreeStage.{u}}
     (h : P.Metric) {γ : freeLoop P.Carrier}
     (hs : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (fun t : ℝ => γ (t : loopCircle)))
     (hfill : ∃ u : C(closedDisk, P.Carrier), diskTrace u = γ) :
@@ -33,7 +33,7 @@ theorem PrescribedCuspMeridianTop.spanningDiskCompetitors_nonempty
     (M : PrescribedCuspMeridianTop cores) (t : ℝ) (ht : M.exterior.start ≤ t) :
     (spanningDiskCompetitors (postMetric F.observation t) (M.transported t ht)).Nonempty := by
   obtain ⟨u, hu, -⟩ := M.fills t ht
-  exact spanningDiskCompetitors_nonempty_of_filling_P2A _
+  exact spanningDiskCompetitors_nonempty_of_smooth_filling _
     (M.transported_isSmoothEmbeddedLoop t ht).smooth ⟨u, hu⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

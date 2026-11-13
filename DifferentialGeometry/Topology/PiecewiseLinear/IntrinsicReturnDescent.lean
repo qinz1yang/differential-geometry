@@ -29,11 +29,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {H : Finset Ea → Set M₂} {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem exists_section34BigonSlide_of_model_return_disk_crosscuts
+theorem exists_bigonSlide_of_model_return_disk_crosscuts
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     (e : EdgeIndex 𝒦 𝒦') {P S B₀ R₀ D₀ : Set E3} {u : E3 → M₂}
     {q₀ : (Fin 3 → ℝ) → E3} {β₀ δ₀ : ℝ → E3}
@@ -41,15 +41,15 @@ theorem exists_section34BigonSlide_of_model_return_disk_crosscuts
     (hβ₀ : IsPLHomeomorphOn β₀ (Icc 0 1) B₀) (hBF₀ : B₀ ⊆ u ⁻¹' fblBd s)
     (hδ₀ : IsPLHomeomorphOn δ₀ (Icc 0 1) R₀)
     (hδ₀0 : δ₀ 0 = β₀ 0) (hδ₀1 : δ₀ 1 = β₀ 1)
-    (hR₀ : R₀ ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e)
+    (hR₀ : R₀ ⊆ u ⁻¹' splitDiskImage srcBd f₁ e)
     (hB₀R₀ : B₀ ∩ R₀ = {β₀ 0, β₀ 1})
     (hq₀ : IsPLHomeomorphOn q₀ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₀)
     (hq₀B : q₀ '' stdSimplexBoundary 2 = B₀ ∪ R₀) (hD₀S : D₀ ⊆ S) (hD₀P : D₀ ⊆ P)
-    (hD₀loc : D₀ ⊆ u ⁻¹' (section34VertexBallImage srcBd f₁ w ∩
-      frontier (⋃ v, section34VertexBallImage src f₁ v)))
-    (hD₀E : D₀ ∩ u ⁻¹' section34SplitDiskImage src f₁ e = R₀)
+    (hD₀loc : D₀ ⊆ u ⁻¹' (vertexBallImage srcBd f₁ w ∩
+      frontier (⋃ v, vertexBallImage src f₁ v)))
+    (hD₀E : D₀ ∩ u ⁻¹' splitDiskImage src f₁ e = R₀)
     (hother : ∀ d : EdgeIndex 𝒦 𝒦', d ≠ e →
-      Disjoint D₀ (u ⁻¹' section34SplitDiskImage src f₁ d))
+      Disjoint D₀ (u ⁻¹' splitDiskImage src f₁ d))
     (hcross : ∀ (t : SimplexIndex 𝒦 3) (B R D : Set E3)
       (q : (Fin 3 → ℝ) → E3) (β δ : ℝ → E3),
       IsPLHomeomorphOn β (Icc 0 1) B → B ⊆ u ⁻¹' fblBd t →
@@ -62,12 +62,12 @@ theorem exists_section34BigonSlide_of_model_return_disk_crosscuts
         IsPLHomeomorphOn α (Icc 0 1) A ∧ A ⊆ u ⁻¹' fblBd a ∧ A ⊆ D ∧
         A ∩ (B ∪ R) = {α 0, α 1} ∧ ({α 0, α 1} : Set E3) ⊆ R \ {β 0, β 1}) :
     ∃ t : SimplexIndex 𝒦 3,
-      BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
-        (section34VertexBallImage srcBd f₁) (section34SplitDiskImage src f₁)
-        (section34SplitDiskImage srcBd f₁) fblBd t := by
+      BigonSlide 𝒦 𝒦' (vertexBallImage src f₁)
+        (vertexBallImage srcBd f₁) (splitDiskImage src f₁)
+        (splitDiskImage srcBd f₁) fblBd t := by
   have hR₀D₀ : R₀ ⊆ D₀ := hD₀E.symm.subset.trans inter_subset_left
   have hV := hcut.isPLCellOn_vertexBallImage hf₁ w
-  have hfinite := finite_section34Trace_inter_model_vertex_rim hcut hinv w e hu.injOn
+  have hfinite := finite_trace_inter_model_vertex_rim hcut hinv w e hu.injOn
     (hR₀D₀.trans hD₀P)
     (fun x hx => hV.boundary_subset (hD₀loc (hR₀D₀ hx)).1) hR₀
   obtain ⟨t, B, R, D, q, β, δ, hβ, hBF, hδ, hδ0, hδ1, hRR₀, hBR,
@@ -80,9 +80,9 @@ theorem exists_section34BigonSlide_of_model_return_disk_crosscuts
   have hBD : B ⊆ D := subset_union_left.trans hboundaryD
   have hRD : R ⊆ D := subset_union_right.trans hboundaryD
   have hDP : D ⊆ P := hDD₀.trans hD₀P
-  have hRγ : R ⊆ u ⁻¹' section34SplitDiskImage srcBd f₁ e := hRR₀.trans hR₀
+  have hRγ : R ⊆ u ⁻¹' splitDiskImage srcBd f₁ e := hRR₀.trans hR₀
   have hendsR : ({β 0, β 1} : Set E3) ⊆ R := hBR.symm.subset.trans inter_subset_right
-  have hBE : B ∩ u ⁻¹' (⋃ d, section34SplitDiskImage src f₁ d) = {β 0, β 1} := by
+  have hBE : B ∩ u ⁻¹' (⋃ d, splitDiskImage src f₁ d) = {β 0, β 1} := by
     apply Subset.antisymm
     · rintro x ⟨hxB, hxE⟩
       obtain ⟨d, hxd⟩ := mem_iUnion.mp hxE
@@ -100,7 +100,7 @@ theorem exists_section34BigonSlide_of_model_return_disk_crosscuts
   have hRcell : IsPLCellOn 1 R {β 0, β 1} := by
     rw [← hδ0, ← hδ1]
     exact isPLCellOn_one_of_isPLHomeomorphOn_Icc hδ
-  refine ⟨t, exists_section34BigonSlide_of_pl_model hu t w e
+  refine ⟨t, exists_bigonSlide_of_pl_model hu t w e
     (isPLCellOn_one_of_isPLHomeomorphOn_Icc hβ) (hBD.trans hDP) hBF
     (fun x hx => (hD₀loc (hDD₀ (hBD hx))).1) (hendsR.trans hRγ) hBE
     hRcell (hRD.trans hDP) hRγ hBR hDcell hDP (hDD₀.trans hD₀loc) rfl hclean⟩

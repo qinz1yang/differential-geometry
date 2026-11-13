@@ -28,7 +28,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_second_motion_cross_carriers_of_mapsTo
+theorem second_motion_cross_carriers_of_mapsTo
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -36,17 +36,17 @@ theorem section34_second_motion_cross_carriers_of_mapsTo
     (hfix : EqOn ψ id (interior (Sp e₀))ᶜ)
     (hforeign : ∀ e, e ≠ e₀ → (ends e).2 = (ends e₀).2 →
       MapsTo ψ (G (ends e₀).2 '' Sn e ∩ interior (Sp e₀)) (Q (ends e).1)) :
-    let G' := section34VertexModification G (ends e₀).2 ψ
+    let G' := vertexModification G (ends e₀).2 ψ
     ∀ e, G' (ends e).2 '' Sn e ⊆ Q (ends e).1 ∧
       G' (ends e).1 '' Sn e ⊆ Q (ends e).2 := by
   let a := (ends e₀).1
   let b := (ends e₀).2
-  let G' := section34VertexModification G b ψ
+  let G' := vertexModification G b ψ
   obtain ⟨-, -, -, -, -, -, -, -, hends, -, -, -, hSnCc, -⟩ := hprep
   obtain ⟨-, hQ, hSn, htube, -, hdis, -⟩ := hpack
-  have hGb : G' b = ψ ∘ G b := section34VertexModification_self G b ψ
+  have hGb : G' b = ψ ∘ G b := vertexModification_self G b ψ
   have hGother {w : VertexIndex 𝒦 𝒦'} (hw : w ≠ b) : G' w = G w :=
-    section34VertexModification_of_ne G b ψ hw
+    vertexModification_of_ne G b ψ hw
   have hSpQa : interior (Sp e₀) ⊆ Q a := by
     rw [(htube e₀).1]
     exact interior_subset.trans ((image_mono (hSnCc e₀ a (Or.inl rfl))).trans (hQ a))
@@ -65,7 +65,7 @@ theorem section34_second_motion_cross_carriers_of_mapsTo
         exact fun hin => disjoint_left.mp (hdis e e₀ he)
           ((htube e).1.symm ▸ hx) (interior_subset hin)
       rw [show G' (ends e).1 = ψ ∘ G (ends e).1 by
-        rw [heb]; exact section34VertexModification_self G b ψ, image_comp]
+        rw [heb]; exact vertexModification_self G b ψ, image_comp]
       exact hfixed.image_eq.trans (image_id' _)
     · rw [hGother heb]
   change ∀ e, G' (ends e).2 '' Sn e ⊆ Q (ends e).1 ∧
@@ -74,8 +74,8 @@ theorem section34_second_motion_cross_carriers_of_mapsTo
   refine ⟨?_, by rw [hfirst]; exact (hSn e).2⟩
   by_cases he : e = e₀
   · subst e
-    change (section34VertexModification G b ψ b) '' Sn e₀ ⊆ Q a
-    rw [section34VertexModification_self, image_comp]
+    change (vertexModification G b ψ b) '' Sn e₀ ⊆ Q a
+    rw [vertexModification_self, image_comp]
     exact fun x hx => hψQa.subset (image_mono (hSn e₀).1 hx)
   · by_cases heb : (ends e).2 = b
     · rw [heb, hGb, image_comp]
@@ -87,7 +87,7 @@ theorem section34_second_motion_cross_carriers_of_mapsTo
     · rw [hGother heb]
       exact (hSn e).1
 
-theorem section34_single_trace_carrier_motion_conditions
+theorem single_trace_carrier_motion_conditions
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -128,25 +128,25 @@ theorem section34_single_trace_carrier_motion_conditions
     have hj : j.1 = k := j.2
     exact hj.symm ▸ hkeep
   obtain ⟨-, hGp', -, -, -, -, -⟩ :=
-    section34_second_vertex_motion_properties hprep hpack e₀ ψ hK hKS hfix hψ
+    second_vertex_motion_properties hprep hpack e₀ ψ hK hKS hfix hψ
   obtain ⟨hmeet, hside, hBb, htr, hsph, -, hcross⟩ :=
-    section34_disk_motion_active_trace hprep hpack e₀ I ψ hK hKS hfix hrimA hrimB hkeepI
+    disk_motion_active_trace hprep hpack e₀ I ψ hK hKS hfix hrimA hrimB hkeepI
       (hcancel.trans hcover.symm)
   rw [hcover] at htr
   obtain ⟨-, -, -, -, hCp, -, -, -, hends, -, -, -, -, -, hAa, hBbOld, -⟩ := id hprep
-  have hGa : section34VertexModification G (ends e₀).2 ψ (ends e₀).1 = G (ends e₀).1 :=
-    section34VertexModification_of_ne G (ends e₀).2 ψ (hends e₀).1
-  have hGb : section34VertexModification G (ends e₀).2 ψ (ends e₀).2 = ψ ∘ G (ends e₀).2 :=
-    section34VertexModification_self G (ends e₀).2 ψ
+  have hGa : vertexModification G (ends e₀).2 ψ (ends e₀).1 = G (ends e₀).1 :=
+    vertexModification_of_ne G (ends e₀).2 ψ (hends e₀).1
+  have hGb : vertexModification G (ends e₀).2 ψ (ends e₀).2 = ψ ∘ G (ends e₀).2 :=
+    vertexModification_self G (ends e₀).2 ψ
   have hAB : Aa e₀ ⊆ CpBd (ends e₀).1 := (hAa e₀).1 ▸ inter_subset_left
   have hBB : Bb e₀ ⊆ CpBd (ends e₀).2 := (hBbOld e₀).1
-  have hfull : section34VertexModification G (ends e₀).2 ψ (ends e₀).1 '' CpBd (ends e₀).1 ∩
-      section34VertexModification G (ends e₀).2 ψ (ends e₀).2 '' CpBd (ends e₀).2 =
+  have hfull : vertexModification G (ends e₀).2 ψ (ends e₀).1 '' CpBd (ends e₀).1 ∩
+      vertexModification G (ends e₀).2 ψ (ends e₀).2 '' CpBd (ends e₀).2 =
       Pg e₀ k.val := by
     rw [hGa, hGb, image_comp]
     exact hcancel
-  have htrace : section34VertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb e₀ ∩
-      section34VertexModification G (ends e₀).2 ψ (ends e₀).1 '' CpBd (ends e₀).1 =
+  have htrace : vertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb e₀ ∩
+      vertexModification G (ends e₀).2 ψ (ends e₀).1 '' CpBd (ends e₀).1 =
       Pg e₀ k.val := by
     apply Subset.antisymm
     · exact fun _ hx => hfull.subset ⟨hx.2, image_mono hBB hx.1⟩
@@ -154,17 +154,17 @@ theorem section34_single_trace_carrier_motion_conditions
         ⟨(htr.superset hx).2, image_mono hAB (htr.superset hx).1⟩
   have hJT : Pg e₀ k.val ⊆ interior (Tp e₀) :=
     fun _ hx => (hmeet (hfull.superset hx)).2
-  have hann := (section34_piercing_annuli hprep hpack e₀).2.image_of_continuousOn_injOn
+  have hann := (piercing_annuli hprep hpack e₀).2.image_of_continuousOn_injOn
     ψ.continuous.continuousOn ψ.injective.injOn
-  have hAeq : section34VertexModification G (ends e₀).2 ψ (ends e₀).1 '' Aa e₀ =
-      section34VertexModification G (ends e₀).2 ψ (ends e₀).1 '' CpBd (ends e₀).1 ∩ Tp e₀ := by
+  have hAeq : vertexModification G (ends e₀).2 ψ (ends e₀).1 '' Aa e₀ =
+      vertexModification G (ends e₀).2 ψ (ends e₀).1 '' CpBd (ends e₀).1 ∩ Tp e₀ := by
     rw [hGa]
-    exact section34_first_annulus_eq_boundary_inter_tube hprep hpack e₀
+    exact first_annulus_eq_boundary_inter_tube hprep hpack e₀
   have hsingleCross : ∀ x ∈ Pg e₀ k.val,
       ∃ c : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3)), x ∈ c.source ∧
         HasPLCrossingAt
-          (c '' (section34VertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb e₀ ∩ c.source))
-          (c '' (section34VertexModification G (ends e₀).2 ψ (ends e₀).1 '' CpBd (ends e₀).1 ∩
+          (c '' (vertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb e₀ ∩ c.source))
+          (c '' (vertexModification G (ends e₀).2 ψ (ends e₀).1 '' CpBd (ends e₀).1 ∩
             c.source)) (c x) := by
     intro x hx
     obtain ⟨c, -, hxc, hc⟩ := hcross x (htr.superset hx)
@@ -179,14 +179,14 @@ theorem section34_single_trace_carrier_motion_conditions
       · exact fun hz => ⟨z, ⟨hz, hzs⟩, rfl⟩
     rw [hmem, hmem, hAeq]
     exact and_iff_left (interior_subset hzT)
-  have hann' : IsAnnulusOn (section34VertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb e₀)
-      (section34VertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb₀ e₀)
-      (section34VertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb₁ e₀) := by
+  have hann' : IsAnnulusOn (vertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb e₀)
+      (vertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb₀ e₀)
+      (vertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb₁ e₀) := by
     rw [hGb, image_comp, image_comp, image_comp]
     exact hann
   have hJends : Disjoint (Pg e₀ k.val)
-      (section34VertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb₀ e₀ ∪
-        section34VertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb₁ e₀) := by
+      (vertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb₀ e₀ ∪
+        vertexModification G (ends e₀).2 ψ (ends e₀).2 '' Bb₁ e₀) := by
     rw [← image_union]
     exact disjoint_left.mpr fun _ hx hy => disjoint_left.mp hBb.2 hy (interior_subset (hJT hx))
   obtain ⟨hcompIn, hcompOut⟩ :=
@@ -196,7 +196,7 @@ theorem section34_single_trace_carrier_motion_conditions
   simp only [hGa, hGb, image_comp] at hmeet hside hBb htr hcross hcompIn hcompOut
   exact ⟨hmeet, hside, hBb, hcompIn, hcompOut, htr, hsph ⟨k, by simp [I]⟩, hcross⟩
 
-theorem section34_removal_step_of_single_trace_carrier_motion
+theorem removal_step_of_single_trace_carrier_motion
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -221,21 +221,21 @@ theorem section34_removal_step_of_single_trace_carrier_motion
           G' (ends e).2 '' Bb e = G (ends e).2 '' Bb e := by
   classical
   obtain ⟨hG', hGp', hQ', htubes, hoff, hin, -⟩ :=
-    section34_second_vertex_motion_properties hprep hpack e₀ ψ hK hKS hfix hψ
+    second_vertex_motion_properties hprep hpack e₀ ψ hK hKS hfix hψ
   obtain ⟨hmeet, hside, hBb, hcompIn, hcompOut, htr, hsph, hcross⟩ :=
-    section34_single_trace_carrier_motion_conditions hprep hpack e₀ k ψ hK hKS hfix hψ hrimA
+    single_trace_carrier_motion_conditions hprep hpack e₀ k ψ hK hKS hfix hψ hrimA
       hrimB hkeep hcancel
-  have hcrossQ := section34_second_motion_cross_carriers_of_mapsTo hprep hpack e₀ ψ
+  have hcrossQ := second_motion_cross_carriers_of_mapsTo hprep hpack e₀ ψ
     (hfix.mono (compl_subset_compl.mpr hKS)) hforeign
   obtain ⟨-, -, -, -, -, -, -, -, hends, -⟩ := id hprep
-  have hGa : section34VertexModification G (ends e₀).2 ψ (ends e₀).1 = G (ends e₀).1 :=
-    section34VertexModification_of_ne G (ends e₀).2 ψ (hends e₀).1
-  have hGb : section34VertexModification G (ends e₀).2 ψ (ends e₀).2 = ψ ∘ G (ends e₀).2 :=
-    section34VertexModification_self G (ends e₀).2 ψ
+  have hGa : vertexModification G (ends e₀).2 ψ (ends e₀).1 = G (ends e₀).1 :=
+    vertexModification_of_ne G (ends e₀).2 ψ (hends e₀).1
+  have hGb : vertexModification G (ends e₀).2 ψ (ends e₀).2 = ψ ∘ G (ends e₀).2 :=
+    vertexModification_self G (ends e₀).2 ψ
   let C : Fin 1 → Set M₂ := fun _ => Pg e₀ k.val
   have hC : (⋃ i, C i) = Pg e₀ k.val := iUnion_const _
   obtain ⟨cnt', Pg', hp, hlt', hcnt, hannOther⟩ := piercing_conditions_after_cancellation
-    hprep hpack (section34VertexModification G (ends e₀).2 ψ) e₀ 1 C hlt hoff hin (htubes e₀)
+    hprep hpack (vertexModification G (ends e₀).2 ψ) e₀ 1 C hlt hoff hin (htubes e₀)
     hG' hQ' hcrossQ (by simpa only [hGa, hGb, image_comp] using hmeet)
     (by simpa only [hGa, hGb, image_comp] using hside)
     (by simpa only [hGb, image_comp] using hBb.2)
@@ -244,6 +244,6 @@ theorem section34_removal_step_of_single_trace_carrier_motion
     (by simpa only [hGa, hGb, image_comp, hC] using htr) (fun _ => hsph)
     (fun j l hne => (hne (Subsingleton.elim j l)).elim)
     (by simpa only [hGa, hGb, image_comp] using hcross)
-  exact ⟨section34VertexModification G (ends e₀).2 ψ, cnt', Pg', hp, hlt', hcnt, hoff, hannOther⟩
+  exact ⟨vertexModification G (ends e₀).2 ψ, cnt', Pg', hp, hlt', hcnt, hoff, hannOther⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -24,7 +24,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
   {Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂}
 
-theorem exists_section34_shared_splitDisk_maps
+theorem exists_shared_splitDisk_maps
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hDd : ∀ e, IsPLCellOn 2 (Dd e) (DdBd e)) :
     ∃ φ : EdgeIndex 𝒦 𝒦' → M₁ → M₂,

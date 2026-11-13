@@ -92,7 +92,7 @@ theorem restrict_compactDualResidualCell_space
     (restrict (secondDerived M) (compactDualResidualCell M K s)).space =
       compactDualResidualCell M K s := by
   classical
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let A := secondDerived (restrict M (convexHull ℝ (s : Set E3)))
   let B := derivedNeighborhood M L
   let G := subcomplexGeneratedBy A B.facesᶜ
@@ -107,7 +107,7 @@ theorem restrict_compactDualResidualCell_space
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
   have hN : compactDualNeighborhood M K = B.space := by
     change (⋃ v ∈ K.vertices, (graphDualCell M L v).space) = B.space
-    rw [vertices_eq_setOf_restrict_section34CompactGraphSkeleton]
+    rw [vertices_eq_setOf_restrict_compactGraphSkeleton]
     exact (iUnion_graphDualCell_space M L hLM).trans
       (congrArg (fun d : DecidableEq E3 => (@derivedNeighborhood E3 _ _ d M L).space)
         (Subsingleton.elim _ _))

@@ -17,10 +17,10 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem section34CompactCutStep_dim_lt
+theorem compactCutStep_dim_lt
     {K K' : Geometry.SimplicialComplex ℝ E3} (m l : CompactLabelOf K K')
-    (h : CompactCutStep m l) : section34BoundedDim m < section34BoundedDim l := by
-  cases m <;> cases l <;> simp_all only [CompactCutStep, section34BoundedDim] <;>
+    (h : CompactCutStep m l) : boundedDim m < boundedDim l := by
+  cases m <;> cases l <;> simp_all only [CompactCutStep, boundedDim] <;>
     omega
 
 theorem compactVertexIndex_subset_vertexBall
@@ -28,7 +28,7 @@ theorem compactVertexIndex_subset_vertexBall
     (w : CompactVertexIndex K K) :
     (w.1 : Set E3) ⊆ compactDualVertexBall M K w := by
   classical
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   have hvL : {w.1.centroid ℝ id} ∈ L.faces := by
     rw [singleton_centroid_eq_compactVertexIndex w]
     exact ⟨w.2.1, w.2.2.2⟩
@@ -88,18 +88,18 @@ theorem compactDualSplitDisk_eq_inter_vertexBalls
   have hvK : {v} ∈ K.faces := K.down_closed e.2.1
     (Finset.singleton_subset_iff.mpr hve) (Finset.singleton_nonempty v)
   let w : CompactVertexIndex K K := ⟨{u}, huK, by simp,
-    convexHull_subset_section34CompactGraphSkeleton huK (by simp)⟩
+    convexHull_subset_compactGraphSkeleton huK (by simp)⟩
   let w' : CompactVertexIndex K K := ⟨{v}, hvK, by simp,
-    convexHull_subset_section34CompactGraphSkeleton hvK (by simp)⟩
+    convexHull_subset_compactGraphSkeleton hvK (by simp)⟩
   refine ⟨w, w', ?_, ?_, ?_⟩
   · intro h
     have hval := congrArg Subtype.val h
     exact huv (Finset.singleton_injective hval)
   · simp only [w, w', he, Finset.coe_insert, Finset.coe_singleton, singleton_union]
-  · let L := restrict K (section34CompactGraphSkeleton K)
+  · let L := restrict K (compactGraphSkeleton K)
     have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
     have hEq := graphDualCell_space_inter_of_mem M L hLM
-      (fun _ hs => card_le_two_of_mem_restrict_section34CompactGraphSkeleton hs)
+      (fun _ hs => card_le_two_of_mem_restrict_compactGraphSkeleton hs)
       (show e.1 ∈ L.faces from ⟨e.2.1, e.2.2.2⟩) hue hve huv
     simpa only [compactDualVertexBall, compactDualSplitDisk, w, w',
       Finset.centroid_singleton, id_eq] using hEq.symm
@@ -108,7 +108,7 @@ theorem compactDualCutCell_subset_top_cell
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hK : IsCombinatorialManifoldWithBoundary 3 K)
     (l : CompactLabelOf K K) :
-    ∃ m : CompactLabelOf K K, section34BoundedDim m = 3 ∧
+    ∃ m : CompactLabelOf K K, boundedDim m = 3 ∧
       compactDualCutCell M K hKM l ⊆ compactDualCutCell M K hKM m := by
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
   have hE (e : CompactEdgeIndex K K) :

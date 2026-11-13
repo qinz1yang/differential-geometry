@@ -20,7 +20,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
 
-theorem exists_section34_edge_ends
+theorem exists_edge_ends
     (hframe : CutFrame U 𝒦 𝒦' src srcBd) :
     ∃ ends : EdgeIndex 𝒦 𝒦' →
         VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦',

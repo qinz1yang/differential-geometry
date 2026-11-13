@@ -23,7 +23,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
 
 open Classical in
-theorem section34_incident_edges_finite
+theorem incident_edges_finite
     (hends : ∀ e, (e.1 : Set Ea) =
       ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
     (w : VertexIndex 𝒦 𝒦') :

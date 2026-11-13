@@ -130,33 +130,33 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {M : Geometry.SimplicialComplex ℝ E3} {C : Set E3}
 
-theorem vertices_eq_setOf_restrict_section34CompactGraphSkeleton
+theorem vertices_eq_setOf_restrict_compactGraphSkeleton
     {K : Geometry.SimplicialComplex ℝ E3} :
-    K.vertices = {v | {v} ∈ (restrict K (section34CompactGraphSkeleton K)).faces} := by
+    K.vertices = {v | {v} ∈ (restrict K (compactGraphSkeleton K)).faces} := by
   ext v
-  exact ⟨fun hv => ⟨hv, convexHull_subset_section34CompactGraphSkeleton hv (by simp)⟩,
+  exact ⟨fun hv => ⟨hv, convexHull_subset_compactGraphSkeleton hv (by simp)⟩,
     fun hv => hv.1⟩
 
-theorem mem_restrict_section34CompactGraphSkeleton_iff {K : Geometry.SimplicialComplex ℝ E3}
+theorem mem_restrict_compactGraphSkeleton_iff {K : Geometry.SimplicialComplex ℝ E3}
     {s σ : Finset E3} (hs : s ∈ K.faces) (hσs : σ ⊆ s) (hne : σ.Nonempty) :
-    σ ∈ (restrict K (section34CompactGraphSkeleton K)).faces ↔ σ.card ≤ 2 := by
+    σ ∈ (restrict K (compactGraphSkeleton K)).faces ↔ σ.card ≤ 2 := by
   have hσ : σ ∈ K.faces := K.down_closed hs hσs hne
-  exact ⟨card_le_two_of_mem_restrict_section34CompactGraphSkeleton,
-    fun hcard => ⟨hσ, convexHull_subset_section34CompactGraphSkeleton hσ hcard⟩⟩
+  exact ⟨card_le_two_of_mem_restrict_compactGraphSkeleton,
+    fun hcard => ⟨hσ, convexHull_subset_compactGraphSkeleton hσ hcard⟩⟩
 
 open Classical in
 theorem closure_convexHull_sdiff_iUnion_graphDualCell_of_card_eq_three [Finite M.faces]
     (s : CompactSimplexIndex (restrict M C) 3) :
     closure (convexHull ℝ (s.1 : Set E3) \ ⋃ v ∈ (restrict M C).vertices,
-      (graphDualCell M (restrict (restrict M C) (section34CompactGraphSkeleton (restrict M C)))
+      (graphDualCell M (restrict (restrict M C) (compactGraphSkeleton (restrict M C)))
         v).space) =
     (derivedNeighborhoodCell (restrict M (convexHull ℝ (s.1 : Set E3))) s.1).space := by
-  have hLM : (restrict (restrict M C) (section34CompactGraphSkeleton (restrict M C))).faces ⊆
+  have hLM : (restrict (restrict M C) (compactGraphSkeleton (restrict M C))).faces ⊆
       M.faces := (restrict_faces_subset _ _).trans (restrict_faces_subset M C)
   have hsM : s.1 ∈ M.faces := s.2.1.1
   have h := closure_convexHull_sdiff_derivedNeighborhood_space hLM hsM
   rw [← iUnion_graphDualCell_space M _ hLM,
-    ← vertices_eq_setOf_restrict_section34CompactGraphSkeleton] at h
+    ← vertices_eq_setOf_restrict_compactGraphSkeleton] at h
   rw [h]
   apply Subset.antisymm
   · refine iUnion₂_subset fun σ hσ => ?_
@@ -164,14 +164,14 @@ theorem closure_convexHull_sdiff_iUnion_graphDualCell_of_card_eq_three [Finite M
       by_contra hne
       have hlt : σ.card < s.1.card :=
         Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hσ.1, hne⟩)
-      exact hσ.2.2 ((mem_restrict_section34CompactGraphSkeleton_iff s.2.1 hσ.1 hσ.2.1).mpr
+      exact hσ.2.2 ((mem_restrict_compactGraphSkeleton_iff s.2.1 hσ.1 hσ.2.1).mpr
         (by rw [s.2.2] at hlt; omega))
     subst hσs
     exact subset_rfl
   · exact subset_biUnion_of_mem (u := fun σ => (derivedNeighborhoodCell
       (restrict M (convexHull ℝ (s.1 : Set E3))) σ).space)
       ⟨subset_rfl, (restrict M C).nonempty_of_mem_faces s.2.1, fun hmem => by
-        have := card_le_two_of_mem_restrict_section34CompactGraphSkeleton hmem
+        have := card_le_two_of_mem_restrict_compactGraphSkeleton hmem
         rw [s.2.2] at this
         omega⟩
 
@@ -179,23 +179,23 @@ open Classical in
 theorem closure_convexHull_sdiff_iUnion_graphDualCell_of_card_eq_four [Finite M.faces]
     (t : CompactSimplexIndex (restrict M C) 4) :
     closure (convexHull ℝ (t.1 : Set E3) \ ⋃ v ∈ (restrict M C).vertices,
-      (graphDualCell M (restrict (restrict M C) (section34CompactGraphSkeleton (restrict M C)))
+      (graphDualCell M (restrict (restrict M C) (compactGraphSkeleton (restrict M C)))
         v).space) =
     (derivedNeighborhoodCell (restrict M (convexHull ℝ (t.1 : Set E3))) t.1).space ∪
       ⋃ s ∈ t.1.powersetCard 3,
         (derivedNeighborhoodCell (restrict M (convexHull ℝ (t.1 : Set E3))) s).space := by
-  have hLM : (restrict (restrict M C) (section34CompactGraphSkeleton (restrict M C))).faces ⊆
+  have hLM : (restrict (restrict M C) (compactGraphSkeleton (restrict M C))).faces ⊆
       M.faces := (restrict_faces_subset _ _).trans (restrict_faces_subset M C)
   have htM : t.1 ∈ M.faces := t.2.1.1
   have h := closure_convexHull_sdiff_derivedNeighborhood_space hLM htM
   rw [← iUnion_graphDualCell_space M _ hLM,
-    ← vertices_eq_setOf_restrict_section34CompactGraphSkeleton] at h
+    ← vertices_eq_setOf_restrict_compactGraphSkeleton] at h
   rw [h]
   apply Subset.antisymm
   · refine iUnion₂_subset fun σ hσ => ?_
     have hcard : 3 ≤ σ.card := by
       by_contra hlt
-      exact hσ.2.2 ((mem_restrict_section34CompactGraphSkeleton_iff t.2.1 hσ.1 hσ.2.1).mpr
+      exact hσ.2.2 ((mem_restrict_compactGraphSkeleton_iff t.2.1 hσ.1 hσ.2.1).mpr
         (by omega))
     have hle : σ.card ≤ 4 := t.2.2 ▸ Finset.card_le_card hσ.1
     rcases Nat.lt_or_ge σ.card 4 with h3 | h4
@@ -209,14 +209,14 @@ theorem closure_convexHull_sdiff_iUnion_graphDualCell_of_card_eq_four [Finite M.
     · exact subset_biUnion_of_mem (u := fun σ => (derivedNeighborhoodCell
         (restrict M (convexHull ℝ (t.1 : Set E3))) σ).space)
         ⟨subset_rfl, (restrict M C).nonempty_of_mem_faces t.2.1, fun hmem => by
-          have := card_le_two_of_mem_restrict_section34CompactGraphSkeleton hmem
+          have := card_le_two_of_mem_restrict_compactGraphSkeleton hmem
           rw [t.2.2] at this
           omega⟩
     · obtain ⟨hst, hcard⟩ := Finset.mem_powersetCard.mp hs
       exact subset_biUnion_of_mem (u := fun σ => (derivedNeighborhoodCell
         (restrict M (convexHull ℝ (t.1 : Set E3))) σ).space)
         ⟨hst, Finset.card_pos.mp (by omega), fun hmem => by
-          have := card_le_two_of_mem_restrict_section34CompactGraphSkeleton hmem
+          have := card_le_two_of_mem_restrict_compactGraphSkeleton hmem
           omega⟩
 
 theorem isPLBall_derivedNeighborhoodCell_restrict_of_card_eq_three [Finite M.faces]

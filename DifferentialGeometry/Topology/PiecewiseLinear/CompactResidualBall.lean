@@ -21,7 +21,7 @@ variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
   {tgtA tgtABd : CompactArcIndex K K' → Set E3}
   {tgtP : CompactMarkIndex K K' → Set E3}
 
-theorem section34CompactSimplexIndex_eq_of_incident {t : Finset E3} (ht : t ∈ K.faces)
+theorem compactSimplexIndex_eq_of_incident {t : Finset E3} (ht : t ∈ K.faces)
     {a b c d : E3} (htabcd : t = {a, b, c, d}) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
     (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) (s : CompactSimplexIndex K 3)
     (hs : Incident s.1 t) :
@@ -105,26 +105,26 @@ theorem exists_mem_frontier_of_mem_boundary_disk {B P R : Set E3} (hB : IsPLBall
 
 theorem CompactCutFrame.exists_residualBall
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
-    (hdisk : CompactFaceDiskFamily K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactSplitDiskImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
+    (hdisk : CompactFaceDiskFamily K K' (compactVertexBallImage src f₁)
+      (compactSplitDiskImage src f₁) (compactSplitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     (t : CompactSimplexIndex K 4) :
     ∃ R : Set E3, IsPLBall 3 R ∧
       (∀ s : CompactSimplexIndex K 3, Incident s.1 t.1 →
         tgtD s ⊆ frontier R) ∧
       frontier R ⊆ (⋃ (w : CompactVertexIndex K K') (_ : Incident w.1 t.1),
-          section34CompactVertexBallImage src f₁ w) ∪
+          compactVertexBallImage src f₁ w) ∪
         ⋃ (s : CompactSimplexIndex K 3) (_ : Incident s.1 t.1), tgtD s ∧
       Disjoint (interior R) (⋃ (w : CompactVertexIndex K K')
-        (_ : Incident w.1 t.1), section34CompactVertexBallImage src f₁ w) ∧
+        (_ : Incident w.1 t.1), compactVertexBallImage src f₁ w) ∧
       ∀ a : CompactArcIndex K K', Incident a.1.1.1 t.1 → ∀ y ∈ tgtA a,
-        (∀ e : CompactEdgeIndex K K', y ∉ section34CompactSplitDiskImage src f₁ e) →
+        (∀ e : CompactEdgeIndex K K', y ∉ compactSplitDiskImage src f₁ e) →
         ∀ U ∈ 𝓝 y,
-          (∃ z ∈ U, z ∈ frontier (section34CompactVertexBallImage src f₁ a.1.2) ∧ z ∈ R ∧
+          (∃ z ∈ U, z ∈ frontier (compactVertexBallImage src f₁ a.1.2) ∧ z ∈ R ∧
             z ∉ tgtD a.1.1) ∧
-          ∃ z ∈ U, z ∈ frontier (section34CompactVertexBallImage src f₁ a.1.2) ∧ z ∉ R := by
+          ∃ z ∈ U, z ∈ frontier (compactVertexBallImage src f₁ a.1.2) ∧ z ∉ R := by
   classical
   obtain ⟨a, b, c, d, hab, hac, had, hbc, hbd, hcd, htabcd⟩ := Finset.card_eq_four.mp t.2.2
   have ht := t.2.1
@@ -157,22 +157,22 @@ theorem CompactCutFrame.exists_residualBall
   obtain ⟨R, A, Ω, hR, hRf, hAB₁, hΩB₂, ⟨qA, hqA, hqAb⟩, ⟨qΩ, hqΩ, hqΩb⟩, hΩB₁, hAB₂, hdisj⟩ :=
     hcut.exists_isPLBall_of_tetra hf₁ hdisk ht htabcd hab hac had hbc hbd hcd hea₁ hea₂ hea
       heb₁ heb₂ heb hec₁ hec₂ hec hed₁ hed₂ hed hsacd hsabc hsbcd hsabd
-  set V := section34CompactVertexBallImage src f₁
-  set B₁ := section34CompactClawBall V a b c d
-  set B₂ := section34CompactClawBall V d c a b
+  set V := compactVertexBallImage src f₁
+  set B₁ := compactClawBall V a b c d
+  set B₂ := compactClawBall V d c a b
   have hB₁ : IsPLBall 3 B₁ :=
-    hcut.isPLBall_section34CompactClawBall hf₁ ht ha hb hc hd hab hac hbd had hbc hcd
+    hcut.isPLBall_compactClawBall hf₁ ht ha hb hc hd hab hac hbd had hbc hcd
   have hB₂ : IsPLBall 3 B₂ :=
-    hcut.isPLBall_section34CompactClawBall hf₁ ht hd hc ha hb hcd.symm had.symm hbc.symm
+    hcut.isPLBall_compactClawBall hf₁ ht hd hc ha hb hcd.symm had.symm hbc.symm
       hbd.symm hac.symm hab
   have hRc : IsClosed R := hR.isPolyhedron.isClosed
   obtain ⟨-, -, hK'fin, -⟩ := id hcut
-  have _ := finite_section34CompactGraphIndex hK'fin (section34CompactGraphSkeleton K) 1
+  have _ := finite_compactGraphIndex hK'fin (compactGraphSkeleton K) 1
   obtain ⟨hD1, -, -, -, -, -, hA7, -⟩ := id hdisk
   have hfaces : ∀ s : CompactSimplexIndex K 3, Incident s.1 t.1 →
       s = sacd ∨ s = sabc ∨ s = sbcd ∨ s = sabd := by
     intro s hs
-    rcases section34CompactSimplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
+    rcases compactSimplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
       h | h | h | h
     · exact Or.inl (Subtype.ext (h.trans hsacd.symm))
     · exact Or.inr (Or.inl (Subtype.ext (h.trans hsabc.symm)))

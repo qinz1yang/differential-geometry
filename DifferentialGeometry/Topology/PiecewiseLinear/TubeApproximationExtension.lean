@@ -308,7 +308,7 @@ theorem exists_section33Extension_image_dualCell_subset (h324 : PseudoCellLocalD
 
 end Extension
 
-theorem moise331OnTube_of_moise323_of_moise324_of_moise264Orientable (h323 : TubeHandleDecompositionRefinement)
+theorem pl_tube_approximation_extension_of_tube_handle_and_local_disk (h323 : TubeHandleDecompositionRefinement)
     (h324 : PseudoCellLocalDisk) (h264 : orientableLoopTheorem) : PLTubeApproximationExtension := by
   intro K N N' C D Dbd h ht hconn hend W hW
   have hr : ∀ v : EuclideanSpace ℝ (Fin 3), ∃ r : ℝ, v ∈ K.vertices →

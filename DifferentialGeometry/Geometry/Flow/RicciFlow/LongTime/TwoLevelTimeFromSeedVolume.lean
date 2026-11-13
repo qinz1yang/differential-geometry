@@ -1187,7 +1187,7 @@ theorem exists_twoLevelCanonicalLateTimeCore_of_seedVolume (P : OrientedThreeSta
       hF hq hacc hrad hord rfl rfl rfl rfl rfl rfl rfl)
     hrest
 
-theorem a12EnhancedFull_of_slots_seedVol (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_slots_and_seed_volume (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hspine : DifferentialGeometry.RicciFlow.LongTime.HSpineTwoLevelTime.{u} P g)
     (kk : ℕ) (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (hεP6 : ∀ Γ Γf, 0 < εP6 Γ Γf)
@@ -2285,7 +2285,7 @@ theorem a12EnhancedFull_of_slots_seedVol (P : OrientedThreeStage.{u}) (g : P.Met
             ((Kh k).event (i k)).RegularCrossing p' q →
             Nonempty (((Kh k).event (i k)).BufferedFootprintData p' q ε C1f C2f m kk)) :
     DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g :=
-  DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v7two_contracts P g hspine
+  DifferentialGeometry.RicciFlow.LongTime.enhanced_surgery_full_existence_of_two_level_gap_contracts P g hspine
     (exists_twoLevelCanonicalLateTimeCore_of_seedVolume P g kk εP6 hεP6 Csel T₀sel Qtsel hmono hgapJ hgapJ8
       hgapJF hgapJF8 hcenE hfootE')
 

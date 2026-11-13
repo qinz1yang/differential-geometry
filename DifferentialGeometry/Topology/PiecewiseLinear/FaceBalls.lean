@@ -44,36 +44,36 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
   {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
-theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestrict h))
+theorem exists_faceBall_of_neighborhood (hh : IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁) (s : SimplexIndex 𝒦 3)
     {t : SimplexIndex 𝒦 4} (hst : Incident s.1 t.1) {Wn : Set M₂}
     (hWo : IsOpen Wn) (hWt : Wn ⊆ interior (H t.1))
     (hWV : ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 s.1 →
-      Wn ∩ section34VertexBallImage src f₁ w = ∅)
+      Wn ∩ vertexBallImage src f₁ w = ∅)
     {C Cb : Set M₂} (hC : IsPLCellOn 3 C Cb) (hbodyC : h '' simplexBody 𝒦 s.1 ⊆ interior C)
     (hCW : C ⊆ Wn) {C' : Set M₂} (hC'c : IsCompact C')
     (hC'1 : Subsingleton (integralSingularHomology 1 C')) (hRC' : h '' simplexRim 𝒦 s.1 ⊆ C')
     (hWC' : Disjoint Wn
-      (C' \ interior (section34FaceTorus (section34VertexBallImage src f₁) s))) :
+      (C' \ interior (faceTorus (vertexBallImage src f₁) s))) :
     ∃ F Fb : Set M₂, IsPLCellOn 3 F Fb ∧ h '' simplexRim 𝒦 s.1 ⊆ interior F ∧ F ⊆ Wn ∧
-      (∀ y ∈ Fb ∩ frontier (⋃ w, section34VertexBallImage src f₁ w),
+      (∀ y ∈ Fb ∩ frontier (⋃ w, vertexBallImage src f₁ w),
         ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, y ∈ c.source ∧
           HasPLCrossingAt (c '' (Fb ∩ c.source))
-            (c '' (frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ c.source)) (c y)) ∧
-      (∀ e : EdgeIndex 𝒦 𝒦', ∀ y ∈ Fb ∩ section34SplitDiskImage srcBd f₁ e,
+            (c '' (frontier (⋃ w, vertexBallImage src f₁ w) ∩ c.source)) (c y)) ∧
+      (∀ e : EdgeIndex 𝒦 𝒦', ∀ y ∈ Fb ∩ splitDiskImage srcBd f₁ e,
         ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, y ∈ c.source ∧
           HasPLCurveCrossingOnAt
-            (c '' (frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ c.source))
-            (c '' (Fb ∩ frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ c.source))
-            (c '' (section34SplitDiskImage srcBd f₁ e ∩ c.source)) (c y)) ∧
+            (c '' (frontier (⋃ w, vertexBallImage src f₁ w) ∩ c.source))
+            (c '' (Fb ∩ frontier (⋃ w, vertexBallImage src f₁ w) ∩ c.source))
+            (c '' (splitDiskImage srcBd f₁ e ∩ c.source)) (c y)) ∧
       CarriesFirstHomologyOnto
-        (Fb ∩ frontier (section34FaceTorus (section34VertexBallImage src f₁) s))
-        (section34FaceTorus (section34VertexBallImage src f₁) s) ∧
-      (Fb ∩ ⋃ e : EdgeIndex 𝒦 𝒦', section34SplitDiskImage srcBd f₁ e).Finite ∧
+        (Fb ∩ frontier (faceTorus (vertexBallImage src f₁) s))
+        (faceTorus (vertexBallImage src f₁) s) ∧
+      (Fb ∩ ⋃ e : EdgeIndex 𝒦 𝒦', splitDiskImage srcBd f₁ e).Finite ∧
       ((fun y => connectedComponentIn
-          (Fb ∩ frontier (⋃ w, section34VertexBallImage src f₁ w)) y) ''
-        (Fb ∩ frontier (⋃ w, section34VertexBallImage src f₁ w))).Finite := by
+          (Fb ∩ frontier (⋃ w, vertexBallImage src f₁ w)) y) ''
+        (Fb ∩ frontier (⋃ w, vertexBallImage src f₁ w))).Finite := by
   classical
   obtain ⟨-, hsubdiv, -, hcell, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hvertexEdge,
     hends, -, -⟩ := id hcut
@@ -82,13 +82,13 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
   obtain ⟨c, hc, hHc⟩ := hchart t.1 t.2.1
   have hWc : Wn ⊆ c.source := hWt.trans (interior_subset.trans hHc)
   have hNV : ∀ v : VertexIndex 𝒦 𝒦',
-      src (.vertexBall v) ⊆ section34CutNeighborhood src :=
+      src (.vertexBall v) ⊆ cutNeighborhood src :=
     fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
   have hinc : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 →
       Incident w.1 t.1 :=
     fun w hw => Subset.trans hw (convexHull_min hst (convex_convexHull ℝ _))
   have hVc : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 →
-      section34VertexBallImage src f₁ w ⊆ c.source := fun w hw =>
+      vertexBallImage src f₁ w ⊆ c.source := fun w hw =>
     (image_vertexBall_subset_interior_of_incident hh hcut hctrl hgraph w t.2.1
       (hinc w hw)).trans (interior_subset.trans hHc)
   have hsK : convexHull ℝ (s.1 : Set Ea) ⊆ 𝒦'.complex.space := by
@@ -118,8 +118,8 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
       (hEm e).mp he (Finset.mem_coe.mpr hq)⟩
   have : Finite I := hIfin.to_subtype
   have : Finite E' := hEfin.to_subtype
-  have hTs : section34FaceTorus (section34VertexBallImage src f₁) s =
-      ⋃ i : I, section34VertexBallImage src f₁ i.1 := by
+  have hTs : faceTorus (vertexBallImage src f₁) s =
+      ⋃ i : I, vertexBallImage src f₁ i.1 := by
     apply Subset.antisymm
     · intro y hy
       obtain ⟨a, ha, hya⟩ := mem_iUnion₂.mp hy
@@ -131,10 +131,10 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
       obtain ⟨i, hyi⟩ := mem_iUnion.mp hy
       exact mem_iUnion₂.mpr ⟨⟨(s, i.1), (hIm _).mp i.2⟩, rfl, hyi⟩
   have hVcell : ∀ w : VertexIndex 𝒦 𝒦',
-      IsPLCellOn 3 (section34VertexBallImage src f₁ w) (f₁ '' srcBd (.vertexBall w)) := fun w =>
+      IsPLCellOn 3 (vertexBallImage src f₁ w) (f₁ '' srcBd (.vertexBall w)) := fun w =>
     (hcell (.vertexBall w)).image (hf₁.mono_of_isPLCellOn (hcell (.vertexBall w)) (hNV w))
   have hDN : ∀ e : EdgeIndex 𝒦 𝒦',
-      src (.splitDisk e) ⊆ section34CutNeighborhood src := by
+      src (.splitDisk e) ⊆ cutNeighborhood src := by
     intro e
     obtain ⟨w, _, -, -, he⟩ := hends e
     rw [he]
@@ -143,27 +143,27 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
       IsPLCellOn 2 (f₁ '' src (.splitDisk e)) (f₁ '' srcBd (.splitDisk e)) := fun e =>
     (hcell (.splitDisk e)).image (hf₁.mono_of_isPLCellOn (hcell (.splitDisk e)) (hDN e))
   have hBall : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 →
-      IsPLBall 3 (c '' section34VertexBallImage src f₁ w) ∧
-        c '' (f₁ '' srcBd (.vertexBall w)) = frontier (c '' section34VertexBallImage src f₁ w) :=
+      IsPLBall 3 (c '' vertexBallImage src f₁ w) ∧
+        c '' (f₁ '' srcBd (.vertexBall w)) = frontier (c '' vertexBallImage src f₁ w) :=
     fun w hw => (hVcell w).isPLBall_image_chart hc (hVc w hw)
   have hinter2 : ∀ w w' : VertexIndex 𝒦 𝒦', Incident w.1 s.1 →
       Incident w'.1 s.1 →
-      c '' section34VertexBallImage src f₁ w ∩ c '' section34VertexBallImage src f₁ w' =
+      c '' vertexBallImage src f₁ w ∩ c '' vertexBallImage src f₁ w' =
         c '' (f₁ '' (src (.vertexBall w) ∩ src (.vertexBall w'))) := by
     intro w w' hw hw'
     have h2 := (c.injOn.mono (union_subset (hVc w hw) (hVc w' hw'))).image_inter
-      (subset_union_left (s := section34VertexBallImage src f₁ w)) subset_union_right
+      (subset_union_left (s := vertexBallImage src f₁ w)) subset_union_right
     rw [hf₁.injOn.image_inter (hNV w) (hNV w')]
     exact h2.symm
   have hDfr : ∀ w w' : VertexIndex 𝒦 𝒦', Incident w.1 s.1 →
       Incident w'.1 s.1 → w ≠ w' →
-      c '' section34VertexBallImage src f₁ w ∩ c '' section34VertexBallImage src f₁ w' ⊆
-        frontier (c '' section34VertexBallImage src f₁ w) := by
+      c '' vertexBallImage src f₁ w ∩ c '' vertexBallImage src f₁ w' ⊆
+        frontier (c '' vertexBallImage src f₁ w) := by
     intro w w' hw hw' hww
     rw [hinter2 w w' hw hw', ← (hBall w hw).2]
     exact image_mono (image_mono (src_vertexBall_inter_subset_srcBd hcut hww))
   obtain ⟨B, hBdef⟩ : ∃ B : I → Set (EuclideanSpace ℝ (Fin 3)),
-      ∀ i, B i = c '' section34VertexBallImage src f₁ i.1 := ⟨_, fun _ => rfl⟩
+      ∀ i, B i = c '' vertexBallImage src f₁ i.1 := ⟨_, fun _ => rfl⟩
   have hBb : ∀ i, IsPLBall 3 (B i) := fun i => by
     rw [hBdef]
     exact (hBall i.1 ((hIm _).mp i.2)).1
@@ -217,19 +217,19 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
       | exact hij (Subtype.ext (hi'.trans hj'.symm))
       | exact hki (Subtype.ext (hk'.trans hi'.symm))
       | exact hkj (Subtype.ext (hk'.trans hj'.symm))
-  have hTsc : section34FaceTorus (section34VertexBallImage src f₁) s ⊆ c.source := by
+  have hTsc : faceTorus (vertexBallImage src f₁) s ⊆ c.source := by
     rw [hTs]
     exact iUnion_subset fun i => hVc i.1 ((hIm _).mp i.2)
-  have hTscomp : IsCompact (section34FaceTorus (section34VertexBallImage src f₁) s) := by
+  have hTscomp : IsCompact (faceTorus (vertexBallImage src f₁) s) := by
     rw [hTs]
     exact isCompact_iUnion fun i => (hVcell i.1).isCompact
-  have hcTs : c '' section34FaceTorus (section34VertexBallImage src f₁) s = ⋃ i, B i := by
+  have hcTs : c '' faceTorus (vertexBallImage src f₁) s = ⋃ i, B i := by
     rw [hTs, image_iUnion]
     exact iUnion_congr fun i => (hBdef i).symm
-  have hSurf : c '' frontier (section34FaceTorus (section34VertexBallImage src f₁) s) =
+  have hSurf : c '' frontier (faceTorus (vertexBallImage src f₁) s) =
       frontier (⋃ i, B i) := by
     rw [c.image_frontier_of_isCompact hTscomp hTsc, hcTs]
-  have hfrTsc : frontier (section34FaceTorus (section34VertexBallImage src f₁) s) ⊆ c.source :=
+  have hfrTsc : frontier (faceTorus (vertexBallImage src f₁) s) ⊆ c.source :=
     hTscomp.isClosed.frontier_subset.trans hTsc
   have hTcclosed : IsClosed (⋃ i, B i) :=
     isClosed_iUnion_of_finite fun i => (hBb i).isPolyhedron.isClosed
@@ -274,7 +274,7 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
     rw [← simplexBoundary_stdVertices_space 1]
     exact isPolyhedron_space _
   obtain ⟨J, hJdef⟩ : ∃ J : E' → Set (EuclideanSpace ℝ (Fin 3)),
-      ∀ a, J a = c '' section34SplitDiskImage srcBd f₁ a.1 := ⟨_, fun _ => rfl⟩
+      ∀ a, J a = c '' splitDiskImage srcBd f₁ a.1 := ⟨_, fun _ => rfl⟩
   have hJ : ∀ a : E', IsPLSphere 1 (J a) ∧ J a ⊆ frontier (⋃ i, B i) := by
     intro a
     have ha := (hEm _).mp a.2
@@ -332,7 +332,7 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
     exact iUnion_subset fun a => (hJ a).2
   have hJc : ∀ a : E', IsClosed (J a) := fun a => (hJ a).1.isPolyhedron.isClosed
   have hJloc : ∀ (a : E'), ∀ x ∈ J a, ∀ᶠ z in 𝓝 x,
-      z ∈ G.space ↔ z ∈ c '' (section34SplitDiskImage srcBd f₁ a.1 ∩ c.source) := by
+      z ∈ G.space ↔ z ∈ c '' (splitDiskImage srcBd f₁ a.1 ∩ c.source) := by
     intro a x hx
     have hO : IsOpen (⋃ b ∈ {b : E' | b ≠ a}, J b)ᶜ :=
       ((Set.toFinite _).isClosed_biUnion fun b _ => hJc b).isOpen_compl
@@ -340,8 +340,8 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
       intro hx'
       obtain ⟨b, hb, hxb⟩ := mem_iUnion₂.mp hx'
       exact Set.disjoint_left.mp (hJdisj hb) hxb hx
-    have hsrc : section34SplitDiskImage srcBd f₁ a.1 ∩ c.source =
-        section34SplitDiskImage srcBd f₁ a.1 :=
+    have hsrc : splitDiskImage srcBd f₁ a.1 ∩ c.source =
+        splitDiskImage srcBd f₁ a.1 :=
       inter_eq_left.mpr ((image_mono (hcell (.splitDisk a.1)).boundary_subset).trans
         (hEc a.1 ((hEm _).mp a.2)))
     filter_upwards [hO.mem_nhds hxO] with z hz
@@ -412,33 +412,33 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
     exact ⟨c y, hAP' (mem_image_of_mem c hy), c.left_inv (hWc (hbodyW hy))⟩
   have hrimF : h '' simplexRim 𝒦 s.1 ⊆ interior (c.symm '' P') :=
     (image_mono hrimbody).trans hbodyF
-  have hUW : (⋃ w, section34VertexBallImage src f₁ w) ∩ Wn =
-      section34FaceTorus (section34VertexBallImage src f₁) s ∩ Wn := by
+  have hUW : (⋃ w, vertexBallImage src f₁ w) ∩ Wn =
+      faceTorus (vertexBallImage src f₁) s ∩ Wn := by
     apply Subset.antisymm
     · rintro y ⟨hy, hyW⟩
       obtain ⟨w, hyw⟩ := mem_iUnion.mp hy
       by_cases hw : Incident w.1 s.1
       · rw [hTs]
         exact ⟨mem_iUnion.mpr ⟨⟨w, (hIm w).mpr hw⟩, hyw⟩, hyW⟩
-      · have hmem : y ∈ Wn ∩ section34VertexBallImage src f₁ w := ⟨hyW, hyw⟩
+      · have hmem : y ∈ Wn ∩ vertexBallImage src f₁ w := ⟨hyW, hyw⟩
         rw [hWV w hw] at hmem
         exact absurd hmem (notMem_empty y)
     · rintro y ⟨hy, hyW⟩
       rw [hTs] at hy
       obtain ⟨i, hyi⟩ := mem_iUnion.mp hy
       exact ⟨mem_iUnion.mpr ⟨i.1, hyi⟩, hyW⟩
-  have hR0 : frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ Wn =
-      frontier (section34FaceTorus (section34VertexBallImage src f₁) s) ∩ Wn := by
+  have hR0 : frontier (⋃ w, vertexBallImage src f₁ w) ∩ Wn =
+      frontier (faceTorus (vertexBallImage src f₁) s) ∩ Wn := by
     rw [← frontier_inter_open_inter hWo, hUW, frontier_inter_open_inter hWo]
   have hR1 : ∀ x ∈ c '' Wn, ∀ᶠ z in 𝓝 x,
-      z ∈ c '' (frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ c.source) ↔
+      z ∈ c '' (frontier (⋃ w, vertexBallImage src f₁ w) ∩ c.source) ↔
         z ∈ frontier (⋃ i, B i) := by
-    have hsets : Wn ∩ (frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ c.source) =
-        Wn ∩ frontier (section34FaceTorus (section34VertexBallImage src f₁) s) := by
+    have hsets : Wn ∩ (frontier (⋃ w, vertexBallImage src f₁ w) ∩ c.source) =
+        Wn ∩ frontier (faceTorus (vertexBallImage src f₁) s) := by
       rw [inter_comm Wn (frontier _), ← hR0]
       ext y
       exact ⟨fun ⟨hyW, hyX, _⟩ => ⟨hyX, hyW⟩, fun ⟨hyX, hyW⟩ => ⟨hyW, hyX, hWc hyW⟩⟩
-    have heq : c '' Wn ∩ c '' (frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ c.source) =
+    have heq : c '' Wn ∩ c '' (frontier (⋃ w, vertexBallImage src f₁ w) ∩ c.source) =
         c '' Wn ∩ frontier (⋃ i, B i) := by
       rw [← c.injOn.image_inter hWc inter_subset_right, hsets,
         c.injOn.image_inter hWc hfrTsc, hSurf]
@@ -446,16 +446,16 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
     filter_upwards [hUo.mem_nhds hx] with z hz
     have hz' := Set.ext_iff.mp heq z
     exact ⟨fun hzA => (hz'.mp ⟨hz, hzA⟩).2, fun hzB => (hz'.mpr ⟨hz, hzB⟩).2⟩
-  have hFbX : ∀ y ∈ c.symm '' frontier P', y ∈ frontier (⋃ w, section34VertexBallImage src f₁ w) →
+  have hFbX : ∀ y ∈ c.symm '' frontier P', y ∈ frontier (⋃ w, vertexBallImage src f₁ w) →
       c y ∈ frontier (⋃ i, B i) := by
     intro y hyFb hyX
-    have hy : y ∈ frontier (section34FaceTorus (section34VertexBallImage src f₁) s) ∩ Wn := by
+    have hy : y ∈ frontier (faceTorus (vertexBallImage src f₁) s) ∩ Wn := by
       rw [← hR0]
       exact ⟨hyX, hFbW hyFb⟩
     rw [← hSurf]
     exact mem_image_of_mem c hy.1
   have hEinc : ∀ (e : EdgeIndex 𝒦 𝒦') (y : M₂), y ∈ Wn →
-      y ∈ section34SplitDiskImage srcBd f₁ e → Incident e.1 s.1 := by
+      y ∈ splitDiskImage srcBd f₁ e → Incident e.1 s.1 := by
     intro e y hyW hye
     obtain ⟨w, w', -, hew, hDw⟩ := hends e
     obtain ⟨x, hx, rfl⟩ := hye
@@ -465,14 +465,14 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
         Incident u.1 s.1 := by
       intro u hu
       by_contra hn
-      have hmem : f₁ x ∈ Wn ∩ section34VertexBallImage src f₁ u := ⟨hyW, mem_image_of_mem f₁ hu⟩
+      have hmem : f₁ x ∈ Wn ∩ vertexBallImage src f₁ u := ⟨hyW, mem_image_of_mem f₁ hu⟩
       rw [hWV u hn] at hmem
       exact hmem
     change (e.1 : Set Ea) ⊆ convexHull ℝ (s.1 : Set Ea)
     rw [hew]
     exact union_subset (hinc1 w hxD.1) (hinc1 w' hxD.2)
   have hEdgeC : ∀ (e : EdgeIndex 𝒦 𝒦') (y : M₂), y ∈ c.symm '' frontier P' →
-      y ∈ section34SplitDiskImage srcBd f₁ e → ∃ a : E', a.1 = e ∧ c y ∈ J a ∧
+      y ∈ splitDiskImage srcBd f₁ e → ∃ a : E', a.1 = e ∧ c y ∈ J a ∧
         c y ∈ frontier (⋃ i, B i) ∧ c y ∈ Cc.space := by
     intro e y hyFb hye
     have he := hEinc e y (hFbW hyFb) hye
@@ -529,10 +529,10 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
     rw [restrict_space_eq_inter_of_openSimplex M hK1, hMsp]
   have hBsp : (restrict M (frontier (⋃ i, B i))).space =
       c '' (c.symm '' frontier P' ∩
-        frontier (section34FaceTorus (section34VertexBallImage src f₁) s)) := by
+        frontier (faceTorus (vertexBallImage src f₁) s)) := by
     rw [hB0, c.injOn.image_inter hFbsrc hfrTsc, hcFb, hSurf]
   have hAsp : (restrict M (⋃ i, B i)).space =
-      c '' (c.symm '' frontier P' ∩ section34FaceTorus (section34VertexBallImage src f₁) s) := by
+      c '' (c.symm '' frontier P' ∩ faceTorus (vertexBallImage src f₁) s) := by
     rw [restrict_space_eq_inter_of_openSimplex M hK2, hMsp, c.injOn.image_inter hFbsrc hTsc,
       hcFb, hcTs]
   have hBA : (restrict M (frontier (⋃ i, B i))).faces ⊆ (restrict M (⋃ i, B i)).faces :=
@@ -549,9 +549,9 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
       exact hz1.1.trans hz2.symm
   · rintro e y ⟨hyFb, hye⟩
     obtain ⟨a, rfl, hxJ, hxS, hxC⟩ := hEdgeC e y hyFb hye
-    have hFbXsrc : c '' (c.symm '' frontier P' ∩ frontier (⋃ w, section34VertexBallImage src f₁ w)
+    have hFbXsrc : c '' (c.symm '' frontier P' ∩ frontier (⋃ w, vertexBallImage src f₁ w)
         ∩ c.source) =
-        frontier P' ∩ c '' (frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ c.source) := by
+        frontier P' ∩ c '' (frontier (⋃ w, vertexBallImage src f₁ w) ∩ c.source) := by
       rw [inter_assoc, c.injOn.image_inter hFbsrc inter_subset_right, hcFb]
     refine ⟨c, hc, hFbsrc hyFb, (hcurve (c y) ⟨hFbfr y hyFb, hxC⟩).congr ?_ ?_ ?_⟩
     · filter_upwards [hagree (c y) hxS, hR1 (c y) (mem_image_of_mem c (hFbW hyFb))]
@@ -564,7 +564,7 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
     · filter_upwards [hagree (c y) hxS, hJloc a (c y) hxJ] with z hz1 hz2
       exact hz1.2.trans hz2
   · have hFC' : c.symm '' P' ∩ C' ⊆
-        interior (section34FaceTorus (section34VertexBallImage src f₁) s) := by
+        interior (faceTorus (vertexBallImage src f₁) s) := by
       rintro y ⟨hyF, hyC'⟩
       by_contra hyi
       exact Set.disjoint_left.mp hWC' (hFW hyF) ⟨hyC', hyi⟩
@@ -587,20 +587,20 @@ theorem exists_section34FaceBall_of_neighborhood (hh : IsEmbedding (U.domRestric
       ext x
       rw [Geometry.SimplicialComplex.mem_space_iff, mem_iUnion]
       exact ⟨fun ⟨σ, hσ, hx⟩ => ⟨⟨σ, hσ⟩, hx⟩, fun ⟨σ, hx⟩ => ⟨σ.1, σ.2, hx⟩⟩
-    have htrace : c.symm '' frontier P' ∩ frontier (⋃ w, section34VertexBallImage src f₁ w) =
+    have htrace : c.symm '' frontier P' ∩ frontier (⋃ w, vertexBallImage src f₁ w) =
         ⋃ σ : (restrict M (frontier (⋃ i, B i))).faces,
           c.symm '' convexHull ℝ (σ.1 : Set (EuclideanSpace ℝ (Fin 3))) := by
-      have h1 : c.symm '' frontier P' ∩ frontier (⋃ w, section34VertexBallImage src f₁ w) =
+      have h1 : c.symm '' frontier P' ∩ frontier (⋃ w, vertexBallImage src f₁ w) =
           c.symm '' frontier P' ∩
-            frontier (section34FaceTorus (section34VertexBallImage src f₁) s) := by
+            frontier (faceTorus (vertexBallImage src f₁) s) := by
         ext y
         constructor
         · rintro ⟨hyFb, hyX⟩
-          have hy : y ∈ frontier (section34FaceTorus (section34VertexBallImage src f₁) s) ∩ Wn :=
+          have hy : y ∈ frontier (faceTorus (vertexBallImage src f₁) s) ∩ Wn :=
             by rw [← hR0]; exact ⟨hyX, hFbW hyFb⟩
           exact ⟨hyFb, hy.1⟩
         · rintro ⟨hyFb, hyT⟩
-          have hy : y ∈ frontier (⋃ w, section34VertexBallImage src f₁ w) ∩ Wn := by
+          have hy : y ∈ frontier (⋃ w, vertexBallImage src f₁ w) ∩ Wn := by
             rw [hR0]
             exact ⟨hyT, hFbW hyFb⟩
           exact ⟨hyFb, hy.1⟩
@@ -624,32 +624,32 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
   {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
-theorem exists_section34FaceBalls (hU : IsOpen U)
+theorem exists_faceBalls (hU : IsOpen U)
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁) :
     ∃ fbl fblBd : SimplexIndex 𝒦 3 → Set M₂,
-      FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-        (section34SplitDiskImage srcBd f₁) fbl fblBd := by
+      FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+        (splitDiskImage srcBd f₁) fbl fblBd := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hcof⟩ :=
     id hcut
-  choose C' hC'c hC'1 hRC' hC'dis using exists_section34FaceTorusAuxiliary hh hcut hgraph
+  choose C' hC'c hC'1 hRC' hC'dis using exists_faceTorusAuxiliary hh hcut hgraph
   obtain ⟨Wn, -, -, hWo, -, -, hWH, hWV, hWW, hWS, hWbad, hcell⟩ :=
-    exists_section34FaceBallNeighborhoods hU hh hcut hctrl hgraph
-      (fun s => C' s \ interior (section34FaceTorus (section34VertexBallImage src f₁) s))
+    exists_faceBallNeighborhoods hU hh hcut hctrl hgraph
+      (fun s => C' s \ interior (faceTorus (vertexBallImage src f₁) s))
       (fun s => (hC'c s).isClosed.sdiff isOpen_interior) hC'dis
   choose C Cb hC hbodyC hCW using hcell
   choose fbl fblBd hcellF hrimF hFW h5 h6 h7 h8 h9 using fun s =>
-    (hcof s).elim fun t hst => exists_section34FaceBall_of_neighborhood hh hcut hctrl hgraph s
+    (hcof s).elim fun t hst => exists_faceBall_of_neighborhood hh hcut hctrl hgraph s
       hst (hWo s) (hWH s t hst) (hWV s) (hC s) (hbodyC s) (hCW s) (hC'c s) (hC'1 s) (hRC' s)
       (hWbad s)
   have hV : ∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
-      ¬ Incident w.1 s.1 → fbl s ∩ section34VertexBallImage src f₁ w = ∅ :=
+      ¬ Incident w.1 s.1 → fbl s ∩ vertexBallImage src f₁ w = ∅ :=
     fun s w hw => subset_eq_empty (inter_subset_inter_left _ (hFW s)) (hWV s w hw)
   refine ⟨fbl, fblBd, hcellF, hrimF, hV, fun s s' hss' =>
     (inter_subset_inter (hFW s) (hFW s')).trans (hWW s s' hss'), h5, h6, h7, h8, h9, ?_⟩
-  exact section34Exterior_of_subset hh hcut hctrl hgraph (fun s => (hcellF s).isCompact.isClosed)
+  exact exterior_of_subset hh hcut hctrl hgraph (fun s => (hcellF s).isCompact.isClosed)
     (fun s t hst => (hFW s).trans (hWH s t hst)) hV (fun s => (hFW s).trans (hWS s))
 
 end Assembly

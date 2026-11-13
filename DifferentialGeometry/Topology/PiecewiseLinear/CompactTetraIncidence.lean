@@ -29,7 +29,7 @@ theorem CompactCutFrame.faceArc_subset_tetraBall_iff
   constructor
   · intro hAT
     obtain ⟨e, -, -, hes, -, hwe, -, -⟩ :=
-      exists_section34CompactEdgeIndex_pair_of_incident hsub hfin a.1.1 a.1.2 a.2
+      exists_compactEdgeIndex_pair_of_incident hsub hfin a.1.1 a.1.2 a.2
     let p : CompactMarkIndex K K' := ⟨(a.1.1, e), hes⟩
     have hpA : src (.markedPoint p) ⊆ src (.faceArc a) :=
       (hcut.cutStep_iff_source_subset_faceArc a rfl).1 ⟨rfl, hwe⟩
@@ -109,7 +109,7 @@ private theorem edgeArc_subset_tetraBall_iff
 theorem CompactCutFrame.cutStep_iff_source_subset_tetraBall
     (hcut : CompactCutFrame C K K' src srcBd)
     {m : CompactLabelOf K K'} (t : CompactSimplexIndex K 4)
-    (hd : section34BoundedDim m = 2) :
+    (hd : boundedDim m = 2) :
     CompactCutStep m (.tetraBall t) ↔ src m ⊆ src (.tetraBall t) := by
   cases m with
   | splitDisk e => exact ⟨False.elim, hcut.not_splitDisk_subset_tetraBall e t⟩
@@ -119,12 +119,12 @@ theorem CompactCutFrame.cutStep_iff_source_subset_tetraBall
     refine ⟨False.elim, fun hsub => ?_⟩
     obtain ⟨z, hz, hzC⟩ := hcut.outerFace_sdiff_base_nonempty o
     exact hzC (hcut.tetraBall_subset_base t (hsub hz))
-  | _ => simp [section34BoundedDim] at hd
+  | _ => simp [boundedDim] at hd
 
 theorem CompactCutFrame.cutStep_iff_source_subset_patch
     (hcut : CompactCutFrame C K K' src srcBd)
     {m : CompactLabelOf K K'} (x : CompactPatchIndex K K')
-    (hd : section34BoundedDim m = 1) :
+    (hd : boundedDim m = 1) :
     CompactCutStep m (.patch x) ↔ src m ⊆ src (.patch x) := by
   obtain ⟨-, -, -, -, -, -, hcell, -, -, -, -, harc, -, hpatch, hedge, -, -, -, -, -, -, -, -, -, -,
     hmeet, -⟩ := id hcut
@@ -155,15 +155,15 @@ theorem CompactCutFrame.cutStep_iff_source_subset_patch
     refine ⟨False.elim, fun hsub => ?_⟩
     obtain ⟨z, hz, hzC⟩ := hcut.outerArc_sdiff_base_nonempty q
     exact hzC (hcut.tetraBall_subset_base x.1.1 (hsub hz).1)
-  | _ => simp [section34BoundedDim] at hd
+  | _ => simp [boundedDim] at hd
 
 theorem CompactCutFrame.cutStep_iff_source_subset_edgeArc
     (hcut : CompactCutFrame C K K' src srcBd)
     {m : CompactLabelOf K K'} (i : CompactEdgeArcIndex K K')
-    (hd : section34BoundedDim m = 0) :
+    (hd : boundedDim m = 0) :
     CompactCutStep m (.edgeArc i) ↔ src m ⊆ src (.edgeArc i) := by
   cases m with
   | markedPoint p => exact (hcut.markedPoint_subset_edgeArc_iff p i).symm
-  | _ => simp [section34BoundedDim] at hd
+  | _ => simp [boundedDim] at hd
 
 end DifferentialGeometry.Topology.PiecewiseLinear

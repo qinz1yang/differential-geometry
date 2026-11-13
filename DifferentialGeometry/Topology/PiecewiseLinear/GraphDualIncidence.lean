@@ -56,7 +56,7 @@ theorem image_graphDualCell_inter_simplexBody_nonempty_iff
       (mem_graphDualCell_space_of_singleton_mem 𝒦'.complex L hL hv), v, hvt, ?_⟩
     rw [hmap]
 
-theorem image_graphDualCell_subset_section34CarrierSupport
+theorem image_graphDualCell_subset_carrierSupport
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
@@ -75,7 +75,7 @@ theorem image_graphDualCell_subset_section34CarrierSupport
     have hvs := subset_of_mem_dualCell_of_mem_convexHull 𝒦'.complex hv hs hxdual hxs
     exact mem_iUnion₂.mpr ⟨v, by simp, mem_iUnion₂.mpr
       ⟨s, ⟨hs, Finset.singleton_subset_iff.mp hvs⟩, x, hxs, rfl⟩⟩
-  · apply section34CarrierSupport_subset_of_subdivision hsub hmap ht
+  · apply carrierSupport_subset_of_subdivision hsub hmap ht
     simpa using hvt
 
 end DifferentialGeometry.Topology.PiecewiseLinear

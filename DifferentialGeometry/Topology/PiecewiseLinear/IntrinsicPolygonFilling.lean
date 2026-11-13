@@ -29,32 +29,32 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
   {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
-theorem exists_section34_vertex_disk_of_disjoint_face_trace_model
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+theorem exists_vertex_disk_of_disjoint_face_trace_model
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
     (t : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     (hwt : Incident w.1 t.1) {J : Set M₂}
     (hJ : ∃ (J₀ : Set E3) (v : E3 → M₂), IsPLSphere 1 J₀ ∧
       IsPLHomeomorphInto 3 v J₀ ∧ J = v '' J₀)
-    (hJV : J ⊆ section34VertexBallImage src f₁ w)
-    (hJN : J ⊆ frontier (⋃ v, section34VertexBallImage src f₁ v))
+    (hJV : J ⊆ vertexBallImage src f₁ w)
+    (hJN : J ⊆ frontier (⋃ v, vertexBallImage src f₁ v))
     (hJF : Disjoint J (fblBd t))
     (hJγ : ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
-      Disjoint J (section34SplitDiskImage srcBd f₁ e)) :
-    ∃ D : Set M₂, IsPLCellOn 2 D J ∧ D ⊆ section34VertexBallImage srcBd f₁ w ∧
+      Disjoint J (splitDiskImage srcBd f₁ e)) :
+    ∃ D : Set M₂, IsPLCellOn 2 D J ∧ D ⊆ vertexBallImage srcBd f₁ w ∧
       ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
-        Disjoint D (section34SplitDiskImage src f₁ e) := by
+        Disjoint D (splitDiskImage src f₁ e) := by
   classical
   have hf₁ := hgraph.2.2.1
-  obtain ⟨P, u, hP, hu, hUP, hfront⟩ := exists_section34FaceTorus_intrinsic_model hcut hgraph t
-  let T := section34FaceTorus (section34VertexBallImage src f₁) t
+  obtain ⟨P, u, hP, hu, hUP, hfront⟩ := exists_faceTorus_intrinsic_model hcut hgraph t
+  let T := faceTorus (vertexBallImage src f₁) t
   let g := Function.invFunOn u P
   have hleft : LeftInvOn g u P := hu.injOn.leftInvOn_invFunOn
-  have hVT : section34VertexBallImage src f₁ w ⊆ T :=
+  have hVT : vertexBallImage src f₁ w ⊆ T :=
     fun x hx => mem_iUnion₂.mpr ⟨⟨(t, w), hwt⟩, rfl, hx⟩
-  have hTN : T ⊆ ⋃ v, section34VertexBallImage src f₁ v := by
+  have hTN : T ⊆ ⋃ v, vertexBallImage src f₁ v := by
     intro x hx
     obtain ⟨a, -, hxa⟩ := mem_iUnion₂.mp hx
     exact mem_iUnion.mpr ⟨a.1.2, hxa⟩
@@ -82,14 +82,14 @@ theorem exists_section34_vertex_disk_of_disjoint_face_trace_model
       (u ∘ g) '' J = id '' J := image_congr fun y hy => hright y (hJT hy)
       _ = J := image_id J
   have htop : IsTopologicalSolidTorus T := by
-    change IsTopologicalSolidTorus (section34FaceTorus (section34VertexBallImage src f₁) t)
+    change IsTopologicalSolidTorus (faceTorus (vertexBallImage src f₁) t)
     rw [← hUP]
     exact hP.isTopologicalSolidTorus_image hu
   let eH := htop.integralSingularHomologyOneEquivInt
   let _ : Nontrivial (integralSingularHomology 1 T) :=
     ⟨⟨eH.symm 0, eH.symm 1, fun heq => zero_ne_one (eH.symm.injective heq)⟩⟩
   obtain ⟨ι, hι, F, hF, hdis, hmodeltrace, -, -, -, htrace⟩ :=
-    exists_finite_section34Trace_model_circles hcut hf₁ hinv t hP hu hUP hfront
+    exists_finite_trace_model_circles hcut hf₁ hinv t hP hu hUP hfront
   let _ := hι
   have hFΘ : ∀ i, F i ⊆ frontier P := fun i x hx =>
     (hmodeltrace.symm.subset (mem_iUnion.mpr ⟨i, hx⟩)).1
@@ -115,7 +115,7 @@ theorem exists_section34_vertex_disk_of_disjoint_face_trace_model
       (hu.injOn.mono hP.isPolyhedron.isClosed.frontier_subset) hΘT hcarry hmodelJ
       hmodelΘ hdisF hnull
   have hJdis : ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
-      Disjoint (g '' J) (g '' section34SplitDiskImage srcBd f₁ e) := by
+      Disjoint (g '' J) (g '' splitDiskImage srcBd f₁ e) := by
     intro e he
     have heT := (hcut.isPLCellOn_splitDiskImage hf₁ e).boundary_subset.trans
       (hcut.splitDiskImage_subset_faceTorus hf₁ t e he)
@@ -142,22 +142,22 @@ theorem exists_section34_vertex_disk_of_disjoint_face_trace_model
     exact ⟨u z, hxE, hu.injOn.leftInvOn_invFunOn (hDP hz)⟩
 
 theorem exists_section34_vertex_disk_of_disjoint_face_trace
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
     (t : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     (hwt : Incident w.1 t.1) {J : Set M₂}
     (hJ : IsPolyhedralSphere (n := 3) 1 J)
-    (hJV : J ⊆ section34VertexBallImage src f₁ w)
-    (hJN : J ⊆ frontier (⋃ v, section34VertexBallImage src f₁ v))
+    (hJV : J ⊆ vertexBallImage src f₁ w)
+    (hJN : J ⊆ frontier (⋃ v, vertexBallImage src f₁ v))
     (hJF : Disjoint J (fblBd t))
     (hJγ : ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
-      Disjoint J (section34SplitDiskImage srcBd f₁ e)) :
-    ∃ D : Set M₂, IsPLCellOn 2 D J ∧ D ⊆ section34VertexBallImage srcBd f₁ w ∧
+      Disjoint J (splitDiskImage srcBd f₁ e)) :
+    ∃ D : Set M₂, IsPLCellOn 2 D J ∧ D ⊆ vertexBallImage srcBd f₁ w ∧
       ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 t.1 →
-        Disjoint D (section34SplitDiskImage src f₁ e) := by
-  obtain ⟨P, u, hP, hu, hUP, -⟩ := exists_section34FaceTorus_intrinsic_model hcut hgraph t
+        Disjoint D (splitDiskImage src f₁ e) := by
+  obtain ⟨P, u, hP, hu, hUP, -⟩ := exists_faceTorus_intrinsic_model hcut hgraph t
   have hJT : J ⊆ u '' P := by
     rw [hUP]
     exact fun x hx => mem_iUnion₂.mpr ⟨⟨(t, w), hwt⟩, rfl, hJV hx⟩
@@ -170,7 +170,7 @@ theorem exists_section34_vertex_disk_of_disjoint_face_trace
     rw [image_image]
     exact ((image_congr fun y hy =>
       hu.injOn.bijOn_image.invOn_invFunOn.2 (hJT hy)).trans (image_id J)).symm
-  exact exists_section34_vertex_disk_of_disjoint_face_trace_model hinv hcut hgraph t w hwt
+  exact exists_vertex_disk_of_disjoint_face_trace_model hinv hcut hgraph t w hwt
     ⟨C, u, hC, hu.mono_of_polyhedron hC.isPolyhedron hCP, hJC⟩ hJV hJN hJF hJγ
 
 end DifferentialGeometry.Topology.PiecewiseLinear

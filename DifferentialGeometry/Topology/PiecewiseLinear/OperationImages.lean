@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
   {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
-theorem exists_section34Compression_of_pl_model
+theorem exists_compression_of_pl_model
     {u : E3 → M₂} {P : Set E3} (hu : IsPLHomeomorphInto 3 u P)
     (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     {D J : Set E3} (hD : IsPLCellOn 2 D J) (hDP : D ⊆ P)
@@ -47,7 +47,7 @@ theorem exists_section34Compression_of_pl_model
     exact Set.disjoint_left.mp (hclean t hts)
       ⟨hxD, fun hx => hxJ ⟨x, hx, rfl⟩⟩ hxF
 
-theorem exists_section34BigonSlide_of_pl_model
+theorem exists_bigonSlide_of_pl_model
     {u : E3 → M₂} {P : Set E3} (hu : IsPLHomeomorphInto 3 u P)
     (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
     (e : EdgeIndex 𝒦 𝒦') {B B' Bb D J : Set E3}

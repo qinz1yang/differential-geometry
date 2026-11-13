@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_region_subset_inner_tube_interior_of_anchor_avoidance
+theorem region_subset_inner_tube_interior_of_anchor_avoidance
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -59,10 +59,10 @@ theorem section34_region_subset_inner_tube_interior_of_anchor_avoidance
     intro z hz hzT
     by_contra hn
     exact hzT (interior_subset (hout z hz hn (subset_closure (mem_connectedComponentIn hz))))
-  have hbase := section34_region_subset_inner_tube_of_anchor_avoidance hprep hpack e
+  have hbase := region_subset_inner_tube_of_anchor_avoidance hprep hpack e
     ha hb hinside houtside hR hconn hRB hmeet hcomponent haR hbR
-  have hinsideEq := section34_inside_component_closure_eq hprep hpack e
-  have houtsideEq := section34_trace_free_component_eq_outside hprep hpack e
+  have hinsideEq := inside_component_closure_eq hprep hpack e
+  have houtsideEq := trace_free_component_eq_outside hprep hpack e
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, htrace, -, -, -, hG, -⟩ := hpack
   have hBbB : G (ends e).2 '' Bb e ⊆ G (ends e).2 '' CpBd (ends e).2 :=

@@ -22,45 +22,45 @@ variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem CompactCutFrame.not_arc_interior_on_split_disk_boundary
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     (w : CompactVertexIndex K K') (e : CompactEdgeIndex K K')
     {J A : Set E3} {α : ℝ → E3} (hα : IsPLHomeomorphOn α (Icc 0 1) A)
-    (hAJ : A ⊆ J) (hAV : A ⊆ section34CompactVertexBallImage src f₁ w) {x : E3}
-    (hxγ : x ∈ section34CompactSplitDiskImage srcBd f₁ e)
-    (hc : HasPLCurveCrossingOnAt (frontier (⋃ v, section34CompactVertexBallImage src f₁ v))
-      J (section34CompactSplitDiskImage srcBd f₁ e) x) : x ∉ A \ {α 0, α 1} := by
+    (hAJ : A ⊆ J) (hAV : A ⊆ compactVertexBallImage src f₁ w) {x : E3}
+    (hxγ : x ∈ compactSplitDiskImage srcBd f₁ e)
+    (hc : HasPLCurveCrossingOnAt (frontier (⋃ v, compactVertexBallImage src f₁ v))
+      J (compactSplitDiskImage srcBd f₁ e) x) : x ∉ A \ {α 0, α 1} := by
   intro hx
-  have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 1
-  have hV : ∀ v, IsPLBall 3 (section34CompactVertexBallImage src f₁ v) :=
+  have := finite_compactGraphIndex hcut.2.2.1 (compactGraphSkeleton K) 1
+  have hV : ∀ v, IsPLBall 3 (compactVertexBallImage src f₁ v) :=
     fun v => (hcut.isPLCellOn_vertexBallImage hf₁ v).isPLBall_three
   have hxE := (hcut.isPLCellOn_splitDiskImage hf₁ e).boundary_subset hxγ
   have hwe := hcut.subset_of_mem_splitDiskImage hf₁ hxE (hAV hx.1)
   obtain ⟨u, _, hends, heq⟩ : ∃ u : CompactVertexIndex K K', w ≠ u ∧
       (e.1 : Set E3) = (w.1 : Set E3) ∪ (u.1 : Set E3) ∧
-      section34CompactSplitDiskImage src f₁ e = section34CompactVertexBallImage src f₁ w ∩
-        section34CompactVertexBallImage src f₁ u := by
+      compactSplitDiskImage src f₁ e = compactVertexBallImage src f₁ w ∩
+        compactVertexBallImage src f₁ u := by
     obtain ⟨a, b, hab, heab, heq⟩ := hcut.splitDiskImage_eq_inter hf₁ e
-    rcases eq_or_eq_of_section34CompactVertexIndex_subset e heab hwe with rfl | rfl
+    rcases eq_or_eq_of_compactVertexIndex_subset e heab hwe with rfl | rfl
     · exact ⟨b, hab, heab, heq⟩
     · exact ⟨a, hab.symm, heab.trans (union_comm _ _), heq.trans (inter_comm _ _)⟩
   have hlocal := eventually_mem_frontier_iUnion_iff_pair
     (fun v => (hV v).isPolyhedron.isClosed) (i := w) (j := u) (x := x) (by
       intro v hvw hvu hxv
-      rcases eq_or_eq_of_section34CompactVertexIndex_subset e hends
+      rcases eq_or_eq_of_compactVertexIndex_subset e hends
         (hcut.subset_of_mem_splitDiskImage hf₁ hxE hxv) with hv | hv
       · exact hvw hv
       · exact hvu hv)
   have hlocalA := hc.swap.eventually_mem_arc_iff hα hAJ hx
   obtain ⟨q, hq, hqb⟩ := (hcut.isPLCellOn_splitDiskImage hf₁ e).exists_isPLHomeomorphOn_stdSimplex
   have hq' : IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3))
-      (section34CompactVertexBallImage src f₁ w ∩ section34CompactVertexBallImage src f₁ u) :=
+      (compactVertexBallImage src f₁ w ∩ compactVertexBallImage src f₁ u) :=
     heq ▸ hq
-  have hDU : section34CompactVertexBallImage src f₁ w ∩
-      section34CompactVertexBallImage src f₁ u ⊆
-        frontier (section34CompactVertexBallImage src f₁ u) := by
-    have hD : IsPLBall 2 (section34CompactVertexBallImage src f₁ u ∩
-        section34CompactVertexBallImage src f₁ w) := by
+  have hDU : compactVertexBallImage src f₁ w ∩
+      compactVertexBallImage src f₁ u ⊆
+        frontier (compactVertexBallImage src f₁ u) := by
+    have hD : IsPLBall 2 (compactVertexBallImage src f₁ u ∩
+        compactVertexBallImage src f₁ w) := by
       rw [inter_comm]
       exact ⟨q, hq'⟩
     rw [inter_comm]
@@ -72,18 +72,18 @@ theorem CompactCutFrame.not_arc_interior_on_split_disk_boundary
 
 theorem CompactCutFrame.ne_initial_points_of_arcs_in_vertex_ball
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     (w : CompactVertexIndex K K') (e : CompactEdgeIndex K K')
     {J A B : Set E3} {α β : ℝ → E3}
     (hα : IsPLHomeomorphOn α (Icc 0 1) A) (hβ : IsPLHomeomorphOn β (Icc 0 1) B)
     (hAJ : A ⊆ J) (hBJ : B ⊆ J)
-    (hAV : A ⊆ section34CompactVertexBallImage src f₁ w)
-    (hBV : B ⊆ section34CompactVertexBallImage src f₁ w)
+    (hAV : A ⊆ compactVertexBallImage src f₁ w)
+    (hBV : B ⊆ compactVertexBallImage src f₁ w)
     (hAB : A ∩ B ⊆ {α 0, α 1})
-    (hxγ : α 0 ∈ section34CompactSplitDiskImage srcBd f₁ e)
-    (hc : HasPLCurveCrossingOnAt (frontier (⋃ v, section34CompactVertexBallImage src f₁ v))
-      J (section34CompactSplitDiskImage srcBd f₁ e) (α 0)) : α 0 ≠ β 0 := by
+    (hxγ : α 0 ∈ compactSplitDiskImage srcBd f₁ e)
+    (hc : HasPLCurveCrossingOnAt (frontier (⋃ v, compactVertexBallImage src f₁ v))
+      J (compactSplitDiskImage srcBd f₁ e) (α 0)) : α 0 ≠ β 0 := by
   intro hp
   have ha : IsPLHomeomorphOn (fun t => α ((1 / 2 : ℝ) * t)) (Icc 0 1) (α '' Icc 0 (1 / 2)) := by
     simpa only [sub_zero, add_zero] using isPLHomeomorphOn_comp_mul_add_Icc hα

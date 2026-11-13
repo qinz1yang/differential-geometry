@@ -28,15 +28,15 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Bigon_inter_faceBall_boundary
+theorem bigon_inter_faceBall_boundary
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     {s : SimplexIndex 𝒦 3} {e : EdgeIndex 𝒦 𝒦'}
     {B B' Bb Dj Jd : Set M₂} (hB : IsPLCellOn 1 B Bb) (hBf : B ⊆ fblBd s)
-    (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ section34SplitDiskImage srcBd f₁ e)
+    (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ splitDiskImage srcBd f₁ e)
     (hBB' : B ∩ B' = Bb) (hD : IsPLCellOn 2 Dj Jd)
-    (hDS : Dj ⊆ frontier (⋃ w, section34VertexBallImage src f₁ w))
+    (hDS : Dj ⊆ frontier (⋃ w, vertexBallImage src f₁ w))
     (hJ : Jd = B ∪ B') (hclean : Disjoint (Dj \ Jd) (fblBd s))
     {c : OpenPartialHomeomorph M₂ E3} (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
     (hDc : Dj ⊆ c.source) : Dj ∩ fblBd s = B := by
@@ -54,13 +54,13 @@ theorem section34Bigon_inter_faceBall_boundary
     rw [inter_eq_right.mpr hBbi, hrBb]
   obtain ⟨γ, hγ, hends⟩ := exists_isPLHomeomorphOn_Icc_of_stdSimplex_one hr hrbd
   rw [inter_eq_right.mpr hBbi] at hends
-  let S := frontier (⋃ w, section34VertexBallImage src f₁ w)
+  let S := frontier (⋃ w, vertexBallImage src f₁ w)
   let A := fblBd s ∩ S
   have hpair : (c '' (A ∩ c.source)) ∩ (c '' B') ⊆ c '' Bb := by
     rw [← hends]
     refine inter_subset_endpoints_of_disk_boundary_crossing hq
       (S := c '' (S ∩ c.source))
-      (B := c '' (section34SplitDiskImage srcBd f₁ e ∩ c.source)) (F := c '' B)
+      (B := c '' (splitDiskImage srcBd f₁ e ∩ c.source)) (F := c '' B)
       ?_ hγ ?_ ?_ ?_ ?_ ?_ ?_
     · exact image_mono fun x hx => ⟨hDS hx, hDc hx⟩
     · exact image_mono fun x hx => ⟨hB'e hx, hB'c hx⟩
@@ -94,54 +94,54 @@ theorem section34Bigon_inter_faceBall_boundary
       exact hy ▸ hB.boundary_subset hyBb
   · exact fun x hx => ⟨hBD hx, hBf hx⟩
 
-theorem section34Bigon_inter_splitDisk_boundary (hh : IsEmbedding (U.domRestrict h))
+theorem bigon_inter_splitDisk_boundary (hh : IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
     {w : VertexIndex 𝒦 𝒦'} {e : EdgeIndex 𝒦 𝒦'}
     {B B' Bb Dj Jd : Set M₂}
-    (hBsplit : B ∩ (⋃ e', section34SplitDiskImage src f₁ e') = Bb)
-    (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ section34SplitDiskImage srcBd f₁ e)
+    (hBsplit : B ∩ (⋃ e', splitDiskImage src f₁ e') = Bb)
+    (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ splitDiskImage srcBd f₁ e)
     (hD : IsPLCellOn 2 Dj Jd)
-    (hDS : Dj ⊆ section34VertexBallImage srcBd f₁ w ∩
-      frontier (⋃ w', section34VertexBallImage src f₁ w')) (hJ : Jd = B ∪ B')
+    (hDS : Dj ⊆ vertexBallImage srcBd f₁ w ∩
+      frontier (⋃ w', vertexBallImage src f₁ w')) (hJ : Jd = B ∪ B')
     {c : OpenPartialHomeomorph M₂ E3} (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
-    (hwc : section34VertexBallImage src f₁ w ⊆ c.source) :
-    Dj ∩ section34SplitDiskImage srcBd f₁ e = B' := by
+    (hwc : vertexBallImage src f₁ w ⊆ c.source) :
+    Dj ∩ splitDiskImage srcBd f₁ e = B' := by
   classical
   obtain ⟨-, -, -, -, hbd, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends,
     -, -⟩ := id hcut
   obtain ⟨-, -, hf₁, -, -, -, -, -, -, -, -, -, -, -⟩ := id hgraph
   have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
   have hEcell := hcut.isPLCellOn_splitDiskImage hf₁
-  have hDw : Dj ⊆ section34VertexBallImage src f₁ w :=
+  have hDw : Dj ⊆ vertexBallImage src f₁ w :=
     fun x hx => (hVcell w).boundary_subset (hDS hx).1
   have hDc := hDw.trans hwc
   obtain ⟨hW, hWbd⟩ := (hVcell w).isPLBall_image_chart hc hwc
   obtain ⟨p, hp, hpb⟩ := hD.exists_isPLHomeomorphOn_image_chart hc hDc
-  have hDsurface : c '' Dj ⊆ frontier (c '' section34VertexBallImage src f₁ w) := by
+  have hDsurface : c '' Dj ⊆ frontier (c '' vertexBallImage src f₁ w) := by
     rw [← hWbd]
     exact image_mono fun x hx => (hDS hx).1
-  have hDinter : Dj ∩ section34SplitDiskImage src f₁ e ⊆ Jd := by
+  have hDinter : Dj ∩ splitDiskImage src f₁ e ⊆ Jd := by
     intro x hx
     have hwe := hcut.subset_of_mem_splitDiskImage hf₁.injOn hx.2 (hDw hx.1)
     obtain ⟨a, b, -, heab, hEab⟩ := hends e
     have hEwsrc : src (.splitDisk e) ⊆ src (.vertexBall w) := by
-      rcases eq_or_eq_of_section34VertexIndex_subset e heab hwe with rfl | rfl
+      rcases eq_or_eq_of_vertexIndex_subset e heab hwe with rfl | rfl
       · rw [hEab]
         exact inter_subset_left
       · rw [hEab]
         exact inter_subset_right
-    have hEw : section34SplitDiskImage src f₁ e ⊆
-        section34VertexBallImage srcBd f₁ w := by
+    have hEw : splitDiskImage src f₁ e ⊆
+        vertexBallImage srcBd f₁ w := by
       refine image_mono fun y hy => ?_
       rw [hbd (.vertexBall w)]
       exact mem_iUnion₂.mpr ⟨.splitDisk e, ⟨hEwsrc, by simp⟩, hy⟩
-    have hEc : section34SplitDiskImage src f₁ e ⊆ c.source :=
+    have hEc : splitDiskImage src f₁ e ⊆ c.source :=
       (hEw.trans (hVcell w).boundary_subset).trans hwc
     obtain ⟨q, hq, hqb⟩ := (hEcell e).exists_isPLHomeomorphOn_image_chart hc hEc
-    have hcore : c '' section34SplitDiskImage src f₁ e \ q '' stdSimplexBoundary 2 ⊆
-        frontier (c '' section34VertexBallImage src f₁ w) \ c '' Dj := by
+    have hcore : c '' splitDiskImage src f₁ e \ q '' stdSimplexBoundary 2 ⊆
+        frontier (c '' vertexBallImage src f₁ w) \ c '' Dj := by
       rintro _ ⟨⟨y, hy, rfl⟩, hyb⟩
       refine ⟨?_, ?_⟩
       · rw [← hWbd]
@@ -149,13 +149,13 @@ theorem section34Bigon_inter_splitDisk_boundary (hh : IsEmbedding (U.domRestrict
       · rintro ⟨z, hz, hzy⟩
         have hzy' : z = y := c.injOn (hDc hz) (hEc hy) hzy
         have hyD : y ∈ Dj := hzy' ▸ hz
-        have hynb : y ∉ section34SplitDiskImage srcBd f₁ e := by
+        have hynb : y ∉ splitDiskImage srcBd f₁ e := by
           intro hyb'
           exact hyb (hqb ▸ mem_image_of_mem c hyb')
         exact (hDS hyD).2.2
           (hcut.splitDiskImage_sdiff_subset_interior_iUnion hh hctrl hgraph e ⟨hy, hynb⟩)
-    have hEcl : c '' section34SplitDiskImage src f₁ e ⊆
-        closure (frontier (c '' section34VertexBallImage src f₁ w) \ c '' Dj) := by
+    have hEcl : c '' splitDiskImage src f₁ e ⊆
+        closure (frontier (c '' vertexBallImage src f₁ w) \ c '' Dj) := by
       rw [← hq.closure_sdiff_image_stdSimplexBoundary]
       exact closure_mono hcore
     have hcJ : c x ∈ c '' Jd := by
@@ -174,53 +174,53 @@ theorem section34Bigon_inter_splitDisk_boundary (hh : IsEmbedding (U.domRestrict
     · exact hxB'
   · exact fun x hx => ⟨hD.boundary_subset (hJ.symm ▸ Or.inr hx), hB'e hx⟩
 
-theorem exists_section34BigonTraceArc (hh : IsEmbedding (U.domRestrict h))
+theorem exists_bigonTraceArc (hh : IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (s : SimplexIndex 𝒦 3) {B Bb Dj : Set M₂}
     (hB : IsPLCellOn 1 B Bb) (hDB : Dj ∩ fblBd s = B)
-    (hDS : Dj ⊆ frontier (⋃ w, section34VertexBallImage src f₁ w))
+    (hDS : Dj ⊆ frontier (⋃ w, vertexBallImage src f₁ w))
     {c : OpenPartialHomeomorph M₂ E3} (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
     (hfc : fbl s ⊆ c.source)
-    (hTc : section34FaceTorus (section34VertexBallImage src f₁) s ⊆ c.source)
+    (hTc : faceTorus (vertexBallImage src f₁) s ⊆ c.source)
     (hDc : Dj ⊆ c.source) {V : Set E3} (hV : IsOpen V) (hDV : c '' Dj ⊆ V) :
     ∃ (A : Set E3) (q : (Fin 2 → ℝ) → E3) (O : Set E3),
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 2)) A ∧
-      A ⊆ (c '' (fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w))) ∩ V ∧
+      A ⊆ (c '' (fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w))) ∩ V ∧
       (c '' Dj) ∩ A = c '' B ∧ Disjoint (c '' Dj) (q '' stdSimplexBoundary 1) ∧
       IsOpen O ∧ c '' Dj ⊆ O ∧ O ⊆ V ∧
-      O ∩ (c '' (fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w))) = O ∩ A := by
+      O ∩ (c '' (fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w))) = O ∩ A := by
   classical
   obtain ⟨hfcell, -, hfavoid, -, hf5, -, -, -, -, hext⟩ := id hinv
   obtain ⟨-, -, hf₁, -, -, -, -, -, -, -, -, -, -, -⟩ := id hgraph
   obtain ⟨_, _, _, _, hTcomp, O₀, hO₀, hfO₀, hfront₀⟩ :=
-    exists_chart_section34FaceBall hh hcut hctrl hgraph hext s (hfavoid s)
-  let T := section34FaceTorus (section34VertexBallImage src f₁) s
-  let Sg := frontier (⋃ w, section34VertexBallImage src f₁ w)
+    exists_chart_faceBall hh hcut hctrl hgraph hext s (hfavoid s)
+  let T := faceTorus (vertexBallImage src f₁) s
+  let Sg := frontier (⋃ w, vertexBallImage src f₁ w)
   let X := c '' T
   let P := c '' fbl s
   have hVX (w : VertexIndex 𝒦 𝒦') (hw : Incident w.1 s.1) :
-      section34VertexBallImage src f₁ w ⊆ T := by
+      vertexBallImage src f₁ w ⊆ T := by
     intro y hy
-    exact mem_section34FaceTorus_iff.mpr ⟨w, hw, hy⟩
+    exact mem_faceTorus_iff.mpr ⟨w, hw, hy⟩
   have hVc (w : VertexIndex 𝒦 𝒦') (hw : Incident w.1 s.1) :
-      section34VertexBallImage src f₁ w ⊆ c.source := (hVX w hw).trans hTc
+      vertexBallImage src f₁ w ⊆ c.source := (hVX w hw).trans hTc
   have hfbc : fblBd s ⊆ c.source := (hfcell s).boundary_subset.trans hfc
   have hfrTc : frontier T ⊆ c.source := hTcomp.isClosed.frontier_subset.trans hTc
   have hXT : c '' frontier T = frontier X := c.image_frontier_of_isCompact hTcomp hTc
   obtain ⟨hP, hPbd⟩ := (hfcell s).isPLBall_image_chart hc hfc
   have hX : IsPolyhedron X :=
-    (isCombinatorialSolidTorus_image_section34FaceTorus hcut (hgraph.2.2.1) s hc hTc).isPolyhedron
+    (isCombinatorialSolidTorus_image_faceTorus hcut (hgraph.2.2.1) s hc hTc).isPolyhedron
   have hreg : X ⊆ closure (interior X) := by
     rintro _ ⟨y, hy, rfl⟩
-    obtain ⟨w, hw, hyw⟩ := mem_section34FaceTorus_iff.mp hy
+    obtain ⟨w, hw, hyw⟩ := mem_faceTorus_iff.mp hy
     obtain ⟨hW, -⟩ := (hcut.isPLCellOn_vertexBallImage hf₁ w).isPLBall_image_chart hc
       (hVc w hw)
-    have hcl : c y ∈ closure (interior (c '' section34VertexBallImage src f₁ w)) := by
+    have hcl : c y ∈ closure (interior (c '' vertexBallImage src f₁ w)) := by
       rw [hW.closure_interior_of_finrank (by simp)]
       exact mem_image_of_mem c hyw
     exact closure_mono (interior_mono (image_mono (hVX w hw))) hcl
@@ -265,35 +265,35 @@ theorem exists_section34BigonTraceArc (hh : IsEmbedding (U.domRestrict h))
   exact ⟨A, q, O, hq, hA, hDA, hends, hO, hDO, hOV, hOA⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem exists_section34BigonSplittingArc
+theorem exists_bigonSplittingArc
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
     {e : EdgeIndex 𝒦 𝒦'} {B' Bb Dj : Set M₂}
     (hB' : IsPLCellOn 1 B' Bb)
-    (hDB' : Dj ∩ section34SplitDiskImage srcBd f₁ e = B')
+    (hDB' : Dj ∩ splitDiskImage srcBd f₁ e = B')
     {c : OpenPartialHomeomorph M₂ E3} (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
-    (hEc : section34SplitDiskImage src f₁ e ⊆ c.source) (hDc : Dj ⊆ c.source)
+    (hEc : splitDiskImage src f₁ e ⊆ c.source) (hDc : Dj ⊆ c.source)
     {V : Set E3} (hV : IsOpen V) (hDV : c '' Dj ⊆ V) :
     ∃ (A : Set E3) (q : (Fin 2 → ℝ) → E3) (O : Set E3),
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 2)) A ∧
-      A ⊆ (c '' section34SplitDiskImage srcBd f₁ e) ∩ V ∧
+      A ⊆ (c '' splitDiskImage srcBd f₁ e) ∩ V ∧
       (c '' Dj) ∩ A = c '' B' ∧ Disjoint (c '' Dj) (q '' stdSimplexBoundary 1) ∧
       IsOpen O ∧ c '' Dj ⊆ O ∧ O ⊆ V ∧
-      O ∩ (c '' section34SplitDiskImage srcBd f₁ e) = O ∩ A := by
+      O ∩ (c '' splitDiskImage srcBd f₁ e) = O ∩ A := by
   obtain ⟨-, -, hf₁, -, -, -, -, -, -, -, -, -, -, -⟩ := id hgraph
   have hE := hcut.isPLCellOn_splitDiskImage hf₁ e
   obtain ⟨r, hr, hrbd⟩ := hE.exists_isPLHomeomorphOn_image_chart hc hEc
-  have hcircle : IsPLSphere 1 (c '' section34SplitDiskImage srcBd f₁ e) := by
+  have hcircle : IsPLSphere 1 (c '' splitDiskImage srcBd f₁ e) := by
     rw [hrbd]
     exact hr.isPLSphere_image_stdSimplexBoundary
   have hB'D : B' ⊆ Dj := fun x hx => (hDB'.symm ▸ hx).1
   obtain ⟨b, hb, -⟩ := hB'.exists_isPLHomeomorphOn_image_chart hc (hB'D.trans hDc)
   have hBball : IsPLBall 1 (c '' B') := ⟨b, hb⟩
-  have hDF : (c '' Dj) ∩ (⋃ _ : Unit, c '' section34SplitDiskImage srcBd f₁ e) = c '' B' := by
+  have hDF : (c '' Dj) ∩ (⋃ _ : Unit, c '' splitDiskImage srcBd f₁ e) = c '' B' := by
     rw [iUnion_const, ← c.injOn.image_inter hDc (hE.boundary_subset.trans hEc), hDB']
   obtain ⟨A, q, O, hq, hA, hDA, hends, hO, hDO, hOV, hOA⟩ :=
     exists_arc_neighborhood_of_finite_circle_union
-      (fun _ : Unit => c '' section34SplitDiskImage srcBd f₁ e) (fun _ => hcircle)
+      (fun _ : Unit => c '' splitDiskImage srcBd f₁ e) (fun _ => hcircle)
       (fun i j hij => (hij (Subsingleton.elim i j)).elim) hBball hDF hV hDV
   simp only [iUnion_const] at hA hOA
   exact ⟨A, q, O, hq, hA, hDA, hends, hO, hDO, hOV, hOA⟩

@@ -78,7 +78,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_essential_trace_generates_solid_filling
+theorem essential_trace_generates_solid_filling
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -90,10 +90,10 @@ theorem section34_essential_trace_generates_solid_filling
         (⟨inclusion hCT', continuous_inclusion hCT'⟩ : C(C, Tp e)) x)) ∧
       ∀ hCS : C ⊆ Sp e, ∀ x : C, Function.Bijective (FundamentalGroup.map
         (⟨inclusion hCS, continuous_inclusion hCS⟩ : C(C, Sp e)) x) := by
-  have hgen := section34_piercing_generators_of_essential_second hprep hpack e hi hess
-  obtain ⟨hS, hT⟩ := section34_tubes_are_topological_solid_tori hprep hpack e
+  have hgen := piercing_generators_of_essential_second hprep hpack e hi hess
+  obtain ⟨hS, hT⟩ := tubes_are_topological_solid_tori hprep hpack e
   have hCS := hCT.trans
-    ((section34_inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
+    ((inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
   have hne : (Pg e i).Nonempty := by
     obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hPg, -⟩ := hpack
     obtain ⟨P, hP⟩ := (hPg e i hi).1

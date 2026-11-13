@@ -4,8 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndWired
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvtLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HPRrev
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hold
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NewLimB
-
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitAtBasepoint
 @[expose] public section
 
 set_option autoImplicit false
@@ -153,7 +152,7 @@ theorem hEndSfam_v5slack {P : OrientedThreeStage.{u}} {g : P.Metric}
   fun wstar hw old Hold sold mold _Rold H S Φ C hcan hgo hRR hW _hESC hMIN =>
     hEnd_wired F H wstar 1 S Φ C hcan old Hold sold mold hHG03 hHG06 hMIN
       (hold F H old Hold sold mold hHG06 (hPRrev hHG03 hHG06) hgo)
-      (hNewLim_of_partsB F H wstar old Hold sold mold hw (hcptF wstar)
+      (exists_thick_limit_with_ck_close_embedding_of_sequential_compactness_at_basepoint F H wstar old Hold sold mold hw (hcptF wstar)
         (hthickW'F wstar hw H S Φ C hcan hW) (hEvtLate F H wstar old Hold sold mold hRR))
       (hthickW'F wstar hw H S Φ C hcan hW)
 

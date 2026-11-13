@@ -19,23 +19,23 @@ theorem exists_filling_boundary_exterior_collar_preserving_corners
     {C : Fin 2 → Set (EuclideanSpace ℝ (Fin 3))} {X Y O : Set (EuclideanSpace ℝ (Fin 3))}
     (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
     (hends : ∀ k, ∀ p ∈ spliceSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
-    (hfirst : ∀ k, f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) =
+    (hfirst : ∀ k, f k '' (markedRibbon 0 ∪ markedRibbon 2) =
       C k ∩ frontier X)
-    (hsecond : ∀ k, f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) =
+    (hsecond : ∀ k, f k '' (markedRibbon 1 ∪ markedRibbon 3) =
       C k ∩ frontier Y)
-    (hpages : ∀ k, ∀ i : Fin 4, f k '' section34MarkedRibbon i = C k ∩
+    (hpages : ∀ k, ∀ i : Fin 4, f k '' markedRibbon i = C k ∩
       ![frontier X ∩ Y, frontier Y ∩ X, frontier X \ interior Y, frontier Y \ interior X] i)
     (hX : IsClosed X) (hY : IsClosed Y)
-    (hquad : ∀ k, f k '' (section34CrossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) =
+    (hquad : ∀ k, f k '' (crossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) =
       C k ∩ R.space)
     (hcontactX : R.space ∩ frontier X ⊆ frontier R.space)
     (hcontactY : R.space ∩ frontier Y ⊆ frontier R.space)
     (hfrontR : frontier R.space ⊆ frontier X ∪ frontier Y)
-    (haxisC : ∀ k, f k '' section34MarkedAxis ⊆ interior (C k))
+    (haxisC : ∀ k, f k '' markedAxis ⊆ interior (C k))
     (hdis : Disjoint (C 0) (C 1)) (hCP : ∀ k, C k ⊆ interior P)
     (hO : O ∈ 𝓝ˢ[P] (frontier R.space)) :
-    let J := (f 0 '' section34MarkedAxis) ∪ (f 1 '' section34MarkedAxis)
-    let B := fun k => f k '' (section34CornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1)
+    let J := (f 0 '' markedAxis) ∪ (f 1 '' markedAxis)
+    let B := fun k => f k '' (cornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1)
     ∃ (c : ℝ) (L : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
       (W : Set (EuclideanSpace ℝ (Fin 3)))
       (ρ : EuclideanSpace ℝ (Fin 3) × ℝ → EuclideanSpace ℝ (Fin 3)),
@@ -46,19 +46,19 @@ theorem exists_filling_boundary_exterior_collar_preserving_corners
       IsPLHomeomorphOn ρ (frontier R.space ×ˢ Icc (0 : ℝ) c) W ∧
       (∀ x ∈ frontier R.space, ρ (x, 0) = x) ∧ W ∩ R.space = frontier R.space ∧
       MapsTo ρ (frontier R.space ×ˢ Ioc (0 : ℝ) c) (interior P \ R.space) ∧
-      ∀ k, ∀ p ∈ section34CornerBase (a k) (b k), ∀ s ∈ Icc (0 : ℝ) 1,
+      ∀ k, ∀ p ∈ cornerBase (a k) (b k), ∀ s ∈ Icc (0 : ℝ) 1,
         f k (p, s) ∈ L.space → ∀ t ∈ Icc (0 : ℝ) c,
-          ρ (f k (p, s), t) = f k (section34CornerExteriorPush (a k) (b k) (p, t), s) ∧
+          ρ (f k (p, s), t) = f k (cornerExteriorPush (a k) (b k) (p, t), s) ∧
           (ρ (f k (p, s), t) ∈ frontier X ↔ p.2 = (if b k then t / 2 else -t / 2)) ∧
           (ρ (f k (p, s), t) ∈ frontier Y ↔ p.1 = (if a k then t / 2 else -t / 2)) := by
   let _ : DecidableEq (EuclideanSpace ℝ (Fin 3)) := Classical.decEq _
-  let J := (f 0 '' section34MarkedAxis) ∪ (f 1 '' section34MarkedAxis)
-  let B := fun k => f k '' (section34CornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1)
-  let V := fun k => f k '' ((section34CornerExteriorPush (a k) (b k) ''
-    (section34CornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1)) ×ˢ Icc (0 : ℝ) 1)
+  let J := (f 0 '' markedAxis) ∪ (f 1 '' markedAxis)
+  let B := fun k => f k '' (cornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1)
+  let V := fun k => f k '' ((cornerExteriorPush (a k) (b k) ''
+    (cornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1)) ×ˢ Icc (0 : ℝ) 1)
   have hRc := (isPolyhedron_space R).isClosed
   obtain ⟨K, hKfin, hK, -, hKP, hRK, hreadK⟩ :=
-    exists_section34_filling_exterior_model hP R hR hRP
+    exists_filling_exterior_model hP R hR hRP
   let _ : Finite K.faces := hKfin.to_subtype
   have hKfront : (boundaryComplex 3 K).space = frontier K.space :=
     (frontier_space_eq_boundaryComplex_space_of_finrank (by simp) K hK).symm
@@ -76,16 +76,16 @@ theorem exists_filling_boundary_exterior_collar_preserving_corners
     · intro y hy
       have hm := htrace₀.symm.subset hy
       exact ⟨hm.1, hRK hm.2⟩
-  have hzero (k : Fin 2) : (0 : ℝ × ℝ) ∈ section34CornerBase (a k) (b k) := by
-    cases a k <;> cases b k <;> norm_num [section34CornerBase]
-  have hJB (k : Fin 2) : f k '' section34MarkedAxis ⊆ B k :=
+  have hzero (k : Fin 2) : (0 : ℝ × ℝ) ∈ cornerBase (a k) (b k) := by
+    cases a k <;> cases b k <;> norm_num [cornerBase]
+  have hJB (k : Fin 2) : f k '' markedAxis ⊆ B k :=
     image_mono (prod_mono (singleton_subset_iff.mpr (hzero k)) subset_rfl)
   have hJfront : J ⊆ frontier R.space := (union_subset_union (hJB 0) (hJB 1)).trans hBfront
-  have haxis : IsPolyhedron section34MarkedAxis :=
+  have haxis : IsPolyhedron markedAxis :=
     (isHPolytope_singleton (0 : ℝ × ℝ)).isPolyhedron.prod isHPolytope_Icc.isPolyhedron
-  have haxissub : section34MarkedAxis ⊆ spliceCylinder :=
-    (section34_marked_axis_subset_ribbon 0).trans (section34_marked_ribbon_subset_cylinder 0)
-  have hJpoly (k : Fin 2) : IsPolyhedron (f k '' section34MarkedAxis) :=
+  have haxissub : markedAxis ⊆ spliceCylinder :=
+    (marked_axis_subset_ribbon 0).trans (marked_ribbon_subset_cylinder 0)
+  have hJpoly (k : Fin 2) : IsPolyhedron (f k '' markedAxis) :=
     ((hf k).isPiecewiseAffineOn.mono_of_isPolyhedron haxis haxissub).isPolyhedron_image haxis
   let H := boundaryComplex 3 R
   let _ : Finite H.faces := (boundaryComplex_faces_finite 3 R).to_subtype

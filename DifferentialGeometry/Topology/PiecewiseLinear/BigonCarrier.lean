@@ -28,15 +28,15 @@ theorem CutFrame.splitDiskImage_sdiff_subset_interior_iUnion
     (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
     (e : EdgeIndex 𝒦 𝒦') :
-    section34SplitDiskImage src f₁ e \ section34SplitDiskImage srcBd f₁ e ⊆
-      interior (⋃ w, section34VertexBallImage src f₁ w) := by
+    splitDiskImage src f₁ e \ splitDiskImage srcBd f₁ e ⊆
+      interior (⋃ w, vertexBallImage src f₁ w) := by
   obtain ⟨-, hsub, -⟩ := id hcut
   obtain ⟨-, -, hf₁, -, -, -, -, -, -, -, -, -, -, -⟩ := id hgraph
   obtain ⟨t, ht, het⟩ := hsub.exists_face_subset e.2.1
   obtain ⟨-, -, -, -, -, hcharts⟩ := id hctrl
   obtain ⟨c, hc, hHc⟩ := hcharts t ht
   have hVc : ∀ w : VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
-      section34VertexBallImage src f₁ w ⊆ c.source := by
+      vertexBallImage src f₁ w ⊆ c.source := by
     intro w hwe
     have hwt : Incident w.1 t :=
       ((Finset.coe_subset.mpr hwe).trans (subset_convexHull ℝ _)).trans het
@@ -45,7 +45,7 @@ theorem CutFrame.splitDiskImage_sdiff_subset_interior_iUnion
   exact (hcut.splitDiskImage_sdiff_subset_interior hf₁ e hc hVc).trans
     (interior_mono (iUnion₂_subset fun w _ => subset_iUnion _ w))
 
-theorem exists_section34BigonCarrier (hh : IsEmbedding (U.domRestrict h))
+theorem exists_bigonCarrier (hh : IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
@@ -53,56 +53,56 @@ theorem exists_section34BigonCarrier (hh : IsEmbedding (U.domRestrict h))
     {e : EdgeIndex 𝒦 𝒦'} {B B' Bb Dj Jd : Set M₂}
     {c : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
     (hwv : w ≠ v) (hwi : Incident w.1 s.1) (hvi : Incident v.1 s.1)
-    (hinter : section34SplitDiskImage src f₁ e =
-      section34VertexBallImage src f₁ w ∩ section34VertexBallImage src f₁ v)
+    (hinter : splitDiskImage src f₁ e =
+      vertexBallImage src f₁ w ∩ vertexBallImage src f₁ v)
     (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
-    (hwc : section34VertexBallImage src f₁ w ⊆ c.source)
+    (hwc : vertexBallImage src f₁ w ⊆ c.source)
     (hD : IsPLCellOn 2 Dj Jd)
-    (hDS : Dj ⊆ section34VertexBallImage srcBd f₁ w ∩
-      frontier (⋃ w', section34VertexBallImage src f₁ w'))
-    (hJ : Jd = B ∪ B') (hBbe : Bb ⊆ section34SplitDiskImage srcBd f₁ e)
-    (hBsplit : B ∩ (⋃ e', section34SplitDiskImage src f₁ e') = Bb)
-    (hB'e : B' ⊆ section34SplitDiskImage srcBd f₁ e) :
+    (hDS : Dj ⊆ vertexBallImage srcBd f₁ w ∩
+      frontier (⋃ w', vertexBallImage src f₁ w'))
+    (hJ : Jd = B ∪ B') (hBbe : Bb ⊆ splitDiskImage srcBd f₁ e)
+    (hBsplit : B ∩ (⋃ e', splitDiskImage src f₁ e') = Bb)
+    (hB'e : B' ⊆ splitDiskImage srcBd f₁ e) :
     ∃ O : Set M₂, IsOpen O ∧ Dj ⊆ O ∧ O ⊆ c.source ∧
-      O ∩ (⋃ w', section34VertexBallImage src f₁ w') =
-        O ∩ (section34VertexBallImage src f₁ w ∪ section34VertexBallImage src f₁ v) ∧
-      O ∩ section34FaceTorus (section34VertexBallImage src f₁) s =
-        O ∩ (section34VertexBallImage src f₁ w ∪ section34VertexBallImage src f₁ v) ∧
-      (∀ e', e' ≠ e → Disjoint O (section34SplitDiskImage src f₁ e')) := by
+      O ∩ (⋃ w', vertexBallImage src f₁ w') =
+        O ∩ (vertexBallImage src f₁ w ∪ vertexBallImage src f₁ v) ∧
+      O ∩ faceTorus (vertexBallImage src f₁) s =
+        O ∩ (vertexBallImage src f₁ w ∪ vertexBallImage src f₁ v) ∧
+      (∀ e', e' ≠ e → Disjoint O (splitDiskImage src f₁ e')) := by
   classical
   obtain ⟨-, hsub, -, -, hbd, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends,
     -, -⟩ := id hcut
   obtain ⟨-, -, hf₁, -, -, -, -, -, -, -, -, -, -, -⟩ := id hgraph
   have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
   have hEcell := hcut.isPLCellOn_splitDiskImage hf₁
-  have hDw : Dj ⊆ section34VertexBallImage src f₁ w :=
+  have hDw : Dj ⊆ vertexBallImage src f₁ w :=
     fun x hx => (hVcell w).boundary_subset (hDS hx).1
   have hDc : Dj ⊆ c.source := hDw.trans hwc
   obtain ⟨hW, hWbd⟩ := (hVcell w).isPLBall_image_chart hc hwc
   obtain ⟨p, hp, hpb⟩ := hD.exists_isPLHomeomorphOn_image_chart hc hDc
-  have hDsurface : c '' Dj ⊆ frontier (c '' section34VertexBallImage src f₁ w) := by
+  have hDsurface : c '' Dj ⊆ frontier (c '' vertexBallImage src f₁ w) := by
     rw [← hWbd]
     exact image_mono fun x hx => (hDS hx).1
-  have hDinter : ∀ e', Dj ∩ section34SplitDiskImage src f₁ e' ⊆ Jd := by
+  have hDinter : ∀ e', Dj ∩ splitDiskImage src f₁ e' ⊆ Jd := by
     intro e' x hx
     have hwe := hcut.subset_of_mem_splitDiskImage hf₁.injOn hx.2 (hDw hx.1)
     obtain ⟨a, b, -, heab, hEab⟩ := hends e'
     have hEwsrc : src (.splitDisk e') ⊆ src (.vertexBall w) := by
-      rcases eq_or_eq_of_section34VertexIndex_subset e' heab hwe with rfl | rfl
+      rcases eq_or_eq_of_vertexIndex_subset e' heab hwe with rfl | rfl
       · rw [hEab]
         exact inter_subset_left
       · rw [hEab]
         exact inter_subset_right
-    have hEw : section34SplitDiskImage src f₁ e' ⊆
-        section34VertexBallImage srcBd f₁ w := by
+    have hEw : splitDiskImage src f₁ e' ⊆
+        vertexBallImage srcBd f₁ w := by
       refine image_mono fun y hy => ?_
       rw [hbd (.vertexBall w)]
       exact mem_iUnion₂.mpr ⟨.splitDisk e', ⟨hEwsrc, by simp⟩, hy⟩
-    have hEc : section34SplitDiskImage src f₁ e' ⊆ c.source :=
+    have hEc : splitDiskImage src f₁ e' ⊆ c.source :=
       (hEw.trans (hVcell w).boundary_subset).trans hwc
     obtain ⟨q, hq, hqb⟩ := (hEcell e').exists_isPLHomeomorphOn_image_chart hc hEc
-    have hcore : c '' section34SplitDiskImage src f₁ e' \ q '' stdSimplexBoundary 2 ⊆
-        frontier (c '' section34VertexBallImage src f₁ w) \ c '' Dj := by
+    have hcore : c '' splitDiskImage src f₁ e' \ q '' stdSimplexBoundary 2 ⊆
+        frontier (c '' vertexBallImage src f₁ w) \ c '' Dj := by
       rintro _ ⟨⟨y, hy, rfl⟩, hyb⟩
       refine ⟨?_, ?_⟩
       · rw [← hWbd]
@@ -110,13 +110,13 @@ theorem exists_section34BigonCarrier (hh : IsEmbedding (U.domRestrict h))
       · rintro ⟨z, hz, hzy⟩
         have hzy' : z = y := c.injOn (hDc hz) (hEc hy) hzy
         have hyD : y ∈ Dj := hzy' ▸ hz
-        have hynb : y ∉ section34SplitDiskImage srcBd f₁ e' := by
+        have hynb : y ∉ splitDiskImage srcBd f₁ e' := by
           intro hyb'
           exact hyb (hqb ▸ mem_image_of_mem c hyb')
         exact (hDS hyD).2.2
           (hcut.splitDiskImage_sdiff_subset_interior_iUnion hh hctrl hgraph e' ⟨hy, hynb⟩)
-    have hEcl : c '' section34SplitDiskImage src f₁ e' ⊆
-        closure (frontier (c '' section34VertexBallImage src f₁ w) \ c '' Dj) := by
+    have hEcl : c '' splitDiskImage src f₁ e' ⊆
+        closure (frontier (c '' vertexBallImage src f₁ w) \ c '' Dj) := by
       rw [← hq.closure_sdiff_image_stdSimplexBoundary]
       exact closure_mono hcore
     have hcJ : c x ∈ c '' Jd := by
@@ -125,18 +125,18 @@ theorem exists_section34BigonCarrier (hh : IsEmbedding (U.domRestrict h))
       exact ⟨mem_image_of_mem c hx.1, hEcl (mem_image_of_mem c hx.2)⟩
     obtain ⟨y, hy, hyx⟩ := hcJ
     exact c.injOn (hDc (hD.boundary_subset hy)) (hDc hx.1) hyx ▸ hy
-  have hDavoid : ∀ e', e' ≠ e → Disjoint Dj (section34SplitDiskImage src f₁ e') := by
+  have hDavoid : ∀ e', e' ≠ e → Disjoint Dj (splitDiskImage src f₁ e') := by
     intro e' he
     refine Set.disjoint_left.mpr fun x hxD hxe' => ?_
     have hxJ := hDinter e' ⟨hxD, hxe'⟩
-    have hxe : x ∈ section34SplitDiskImage src f₁ e := by
+    have hxe : x ∈ splitDiskImage src f₁ e := by
       apply (hEcell e).boundary_subset
       rw [hJ] at hxJ
       rcases hxJ with hxB | hxB'
       · exact hBbe (hBsplit ▸ ⟨hxB, mem_iUnion.mpr ⟨e', hxe'⟩⟩)
       · exact hB'e hxB'
     exact Set.disjoint_left.mp (hcut.disjoint_splitDiskImage hf₁.injOn he) hxe' hxe
-  have hDvertices : ∀ z, (Dj ∩ section34VertexBallImage src f₁ z).Nonempty →
+  have hDvertices : ∀ z, (Dj ∩ vertexBallImage src f₁ z).Nonempty →
       z = w ∨ z = v := by
     rintro z ⟨x, hxD, hxz⟩
     by_cases hzw : z = w
@@ -146,14 +146,14 @@ theorem exists_section34BigonCarrier (hh : IsEmbedding (U.domRestrict h))
     have he : e' = e := by
       by_contra he
       exact Set.disjoint_left.mp (hDavoid e' he) hxD hxe'
-    have hxe : x ∈ section34SplitDiskImage src f₁ e := he ▸ hxe'
+    have hxe : x ∈ splitDiskImage src f₁ e := he ▸ hxe'
     have hxwv := hinter ▸ hxe
     obtain ⟨a, b, -, heab, -⟩ := hends e
-    have hwa := eq_or_eq_of_section34VertexIndex_subset e heab
+    have hwa := eq_or_eq_of_vertexIndex_subset e heab
       (hcut.subset_of_mem_splitDiskImage hf₁.injOn hxe hxwv.1)
-    have hva := eq_or_eq_of_section34VertexIndex_subset e heab
+    have hva := eq_or_eq_of_vertexIndex_subset e heab
       (hcut.subset_of_mem_splitDiskImage hf₁.injOn hxe hxwv.2)
-    have hza := eq_or_eq_of_section34VertexIndex_subset e heab
+    have hza := eq_or_eq_of_vertexIndex_subset e heab
       (hcut.subset_of_mem_splitDiskImage hf₁.injOn hxe hxz)
     rcases hwa with hwa | hwb
     · have hvb : v = b := hva.resolve_left fun hva => hwv (hwa.trans hva.symm)
@@ -165,8 +165,8 @@ theorem exists_section34BigonCarrier (hh : IsEmbedding (U.domRestrict h))
   have hwt' : Incident w.1 t := (subset_convexHull ℝ _).trans hwt
   have hVH := image_vertexBall_subset_interior_of_incident hh hcut hctrl hgraph w ht hwt'
   let I : Set (VertexIndex 𝒦 𝒦') :=
-    {z | (section34VertexBallImage src f₁ z ∩ H t).Nonempty ∧ z ≠ w ∧ z ≠ v}
-  let Q : Set M₂ := ⋃ z ∈ I, section34VertexBallImage src f₁ z
+    {z | (vertexBallImage src f₁ z ∩ H t).Nonempty ∧ z ≠ w ∧ z ≠ v}
+  let Q : Set M₂ := ⋃ z ∈ I, vertexBallImage src f₁ z
   have hQc : IsClosed Q :=
     ((finite_setOf_vertexBallImage_inter_nonempty hctrl hgraph ht).subset
       fun z hz => hz.1).isClosed_biUnion fun z _ => (hVcell z).isCompact.isClosed
@@ -180,7 +180,7 @@ theorem exists_section34BigonCarrier (hh : IsEmbedding (U.domRestrict h))
     rcases hDvertices z ⟨x, hx, hxz⟩ with hzw | hzv
     · exact hzI.2.1 hzw
     · exact hzI.2.2 hzv
-  have hOvertices : ∀ x ∈ O, ∀ z, x ∈ section34VertexBallImage src f₁ z →
+  have hOvertices : ∀ x ∈ O, ∀ z, x ∈ vertexBallImage src f₁ z →
       z = w ∨ z = v := by
     intro x hx z hxz
     by_cases hzw : z = w
@@ -189,8 +189,8 @@ theorem exists_section34BigonCarrier (hh : IsEmbedding (U.domRestrict h))
     · exact Or.inr hzv
     exact False.elim (hx.2.2 (mem_iUnion₂.mpr
       ⟨z, ⟨⟨x, hxz, interior_subset hx.2.1⟩, hzw, hzv⟩, hxz⟩))
-  have hOeq : O ∩ (⋃ z, section34VertexBallImage src f₁ z) =
-      O ∩ (section34VertexBallImage src f₁ w ∪ section34VertexBallImage src f₁ v) := by
+  have hOeq : O ∩ (⋃ z, vertexBallImage src f₁ z) =
+      O ∩ (vertexBallImage src f₁ w ∪ vertexBallImage src f₁ v) := by
     apply Subset.antisymm
     · rintro x ⟨hxO, hx⟩
       obtain ⟨z, hxz⟩ := mem_iUnion.mp hx
@@ -203,25 +203,25 @@ theorem exists_section34BigonCarrier (hh : IsEmbedding (U.domRestrict h))
   refine ⟨O, hO, hDO, inter_subset_left, hOeq, ?_, ?_⟩
   · apply Subset.antisymm
     · rintro x ⟨hxO, hxT⟩
-      obtain ⟨z, -, hxz⟩ := mem_section34FaceTorus_iff.mp hxT
+      obtain ⟨z, -, hxz⟩ := mem_faceTorus_iff.mp hxT
       exact hOeq ▸ ⟨hxO, mem_iUnion.mpr ⟨z, hxz⟩⟩
     · rintro x ⟨hxO, hxw | hxv⟩
-      · exact ⟨hxO, mem_section34FaceTorus_iff.mpr ⟨w, hwi, hxw⟩⟩
-      · exact ⟨hxO, mem_section34FaceTorus_iff.mpr ⟨v, hvi, hxv⟩⟩
+      · exact ⟨hxO, mem_faceTorus_iff.mpr ⟨w, hwi, hxw⟩⟩
+      · exact ⟨hxO, mem_faceTorus_iff.mpr ⟨v, hvi, hxv⟩⟩
   · intro e' he
     refine Set.disjoint_left.mpr fun x hxO hxe' => ?_
     obtain ⟨a, b, hab, -, hEab⟩ := hcut.splitDiskImage_eq_inter hf₁.injOn e'
     have hxab := hEab ▸ hxe'
     have ha := hOvertices x hxO a hxab.1
     have hb := hOvertices x hxO b hxab.2
-    have hxwv : x ∈ section34VertexBallImage src f₁ w ∩
-        section34VertexBallImage src f₁ v := by
+    have hxwv : x ∈ vertexBallImage src f₁ w ∩
+        vertexBallImage src f₁ v := by
       rcases ha with haw | hav
       · have hbv : b = v := hb.resolve_left fun hbw => hab (haw.trans hbw.symm)
         exact ⟨haw ▸ hxab.1, hbv ▸ hxab.2⟩
       · have hbw : b = w := hb.resolve_right fun hbv => hab (hav.trans hbv.symm)
         exact ⟨hbw ▸ hxab.2, hav ▸ hxab.1⟩
-    have hxe : x ∈ section34SplitDiskImage src f₁ e := hinter.symm ▸ hxwv
+    have hxe : x ∈ splitDiskImage src f₁ e := hinter.symm ▸ hxwv
     exact Set.disjoint_left.mp (hcut.disjoint_splitDiskImage hf₁.injOn he) hxe' hxe
 
 end DifferentialGeometry.Topology.PiecewiseLinear

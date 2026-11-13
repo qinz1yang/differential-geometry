@@ -429,7 +429,7 @@ theorem exists_polyhedralDisk_of_normalSystemDisk {E : Type}
   exact exists_polyhedralDisk_of_embeddedDisk K hK (Classical.choice (hdisk S hproper)) hSK
     (fun z hz => (hSB hz).1) β hβ hbase hNcomap
 
-theorem moise252_of_normalSystemDiskOfProper
+theorem orientable_loop_theorem_of_normal_system_disk
     (hdisk : ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
       (S : NormalSystem E),
       S.sourceComplex.space ∩ S.singularMap ⁻¹' S.boundaryComplex.space =
@@ -439,18 +439,18 @@ theorem moise252_of_normalSystemDiskOfProper
   exact exists_polyhedralDisk_of_normalSystemDisk (fun S hp => hdisk S hp) K hKfin hK c hsub γ
     hnull hess
 
-theorem moise252_of_moise251PLGeneral (h251 : NormalSystemHasEmbeddedDisk) : OrientableLoopTheorem := by
+theorem orientable_loop_theorem_of_normal_system_disk_general (h251 : NormalSystemHasEmbeddedDisk) : OrientableLoopTheorem := by
   intro E _ _ _ K hKfin hK _ c hsub γ hnull hess
   exact exists_polyhedralDisk_of_normalSystemDisk (fun S _ => h251 S) K hKfin hK c hsub γ hnull
     hess
 
-theorem normalSystemDisk_of_moise251PL (h251 : NormalSystemHasEmbeddedDiskInEuclideanSpace) (N : ℕ) :
+theorem normal_system_disk_of_embedded_disk_in_euclidean_space (h251 : NormalSystemHasEmbeddedDiskInEuclideanSpace) (N : ℕ) :
     ∀ S : NormalSystem (EuclideanSpace ℝ (Fin N)), Nonempty (NormalSystem.EmbeddedDisk S) :=
   fun S => h251 S
 
-theorem moise252_of_moise251PL (h251 : NormalSystemHasEmbeddedDiskInEuclideanSpace)
+theorem orientable_loop_theorem_of_normal_system_disk_in_euclidean_space (h251 : NormalSystemHasEmbeddedDiskInEuclideanSpace)
     (htransport : NormalSystemHasEmbeddedDiskInEuclideanSpace → NormalSystemHasEmbeddedDisk) : OrientableLoopTheorem :=
-  moise252_of_moise251PLGeneral (htransport h251)
+  orientable_loop_theorem_of_normal_system_disk_general (htransport h251)
 
 end Assembly
 

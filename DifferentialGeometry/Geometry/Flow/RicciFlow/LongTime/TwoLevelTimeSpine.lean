@@ -620,7 +620,7 @@ theorem enhanced_full_conclusion_of_scaled_trace_window (P : OrientedThreeStage.
                 (Phi.map i (ray (times m)))))
     (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
     enhancedSurgeryFullExistence P g := by
-  apply a12EnhancedFull_of_hnreg P g _ hp
+  apply enhanced_surgery_full_existence_of_regular_slices P g _ hp
   apply native_hnreg_of_hnzero P g
   exact no_scalar_curvature_blowup_sequence_of_scaled_trace_window P g hSL1 hBorn hneckRay
 

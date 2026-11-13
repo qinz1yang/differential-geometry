@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvtLate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HNewLimWired
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSequentialCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HPRrev
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIsometryRigidity

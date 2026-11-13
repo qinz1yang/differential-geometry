@@ -55,7 +55,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_opposite_band_sides_of_local_cover
+theorem opposite_band_sides_of_local_cover
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -73,13 +73,13 @@ theorem section34_opposite_band_sides_of_local_cover
   obtain ⟨-, -, -, -, hCp, -⟩ := id hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGp, -⟩ := id hpack
   have hcell := (hCp (ends e).1).image (hGp (ends e).1)
-  obtain ⟨V₀, -, -, -, hin⟩ := section34_crossing_inside_slice hprep hpack e hx
-  obtain ⟨V₁, -, -, -, hout⟩ := section34_crossing_outside_slice hprep hpack e hx
+  obtain ⟨V₀, -, -, -, hin⟩ := crossing_inside_slice hprep hpack e hx
+  obtain ⟨V₁, -, -, -, hout⟩ := crossing_outside_slice hprep hpack e hx
   rw [hcell.boundary_eq_frontier] at hd₀ hd₁ hcover
   exact opposite_sides_of_local_two_set_cover hcell.isCompact.isClosed h₀ h₁ hd₀ hd₁
     (closure_mono inter_subset_left hin) (closure_mono inter_subset_left hout) hV hcover
 
-theorem section34_opposite_lateral_band_sides
+theorem opposite_lateral_band_sides
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -121,7 +121,7 @@ theorem section34_opposite_lateral_band_sides
     (hB.trans (image_mono (hBb e).1)) hfends hgends hx hxend
   have hconn := (isConnected_stdSimplexBoundary 0).prod
     (isConnected_Ioo (zero_lt_one : (0 : ℝ) < 1))
-  exact section34_opposite_band_sides_of_local_cover hprep hpack e ⟨hxcross, hB hx⟩
+  exact opposite_band_sides_of_local_cover hprep hpack e ⟨hxcross, hB hx⟩
     (hconn.image f (hf.mono (prod_mono_right Ioo_subset_Icc_self))).isPreconnected
     (hconn.image g (hg.mono (prod_mono_right Ioo_subset_Icc_self))).isPreconnected
     hfempty hgempty hV

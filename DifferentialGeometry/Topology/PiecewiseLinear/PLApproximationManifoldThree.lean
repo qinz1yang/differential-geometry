@@ -18,14 +18,14 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-theorem moise352Open : PLApproximationOfOpenSetEmbedding.{u} 3 :=
-  moise352Open_of_section34CellDiagram section34CellDiagram
+theorem pl_approximation_of_open_set_embedding_three : PLApproximationOfOpenSetEmbedding.{u} 3 :=
+  pl_approximation_of_open_set_embedding_of_cell_diagram cellDiagram
 
-theorem moise352 : PLApproximationOfPolyhedralManifold.{u} 3 :=
-  moise352_three_of_open moise352Open
+theorem pl_approximation_of_polyhedral_manifold_three : PLApproximationOfPolyhedralManifold.{u} 3 :=
+  pl_approximation_three_of_open_set_embedding pl_approximation_of_open_set_embedding_three
 
 theorem plApproximationManifold_three : PLApproximationManifold.{u} 3 :=
-  plApproximationManifold_three_of_open moise352Open
+  plApproximationManifold_three_of_open pl_approximation_of_open_set_embedding_three
 
 theorem plApproximation_three : PLApproximation.{u} 3 :=
   plApproximation_of_plApproximationManifold plApproximationManifold_three

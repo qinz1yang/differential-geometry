@@ -27,19 +27,19 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 omit [FiniteDimensional ℝ Ea] in
 theorem CutFrame.not_subset_vertexBall_of_splitDiskBoundary_crossing
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦')
     {J : Set M₂} {x : M₂} (c : OpenPartialHomeomorph M₂ E3) (hxc : x ∈ c.source)
     (hc : HasPLCurveCrossingOnAt
-      (c '' (frontier (⋃ v, section34VertexBallImage src f₁ v) ∩ c.source))
-      (c '' (J ∩ c.source)) (c '' (section34SplitDiskImage srcBd f₁ e ∩ c.source))
-      (c x)) : ¬ J ⊆ section34VertexBallImage src f₁ w := by
+      (c '' (frontier (⋃ v, vertexBallImage src f₁ v) ∩ c.source))
+      (c '' (J ∩ c.source)) (c '' (splitDiskImage srcBd f₁ e ∩ c.source))
+      (c x)) : ¬ J ⊆ vertexBallImage src f₁ w := by
   intro hJV
-  have hx : x ∈ J ∩ section34SplitDiskImage srcBd f₁ e := by
+  have hx : x ∈ J ∩ splitDiskImage srcBd f₁ e := by
     obtain ⟨O, V, φ, T, P, Q, -, -, -, -, hφx, -, -, -, -, -, -, hlocal⟩ := hc
     have hJ : c x ∈ c '' (J ∩ c.source) :=
       hlocal.self_of_nhds.2.1.mpr (hφx ▸ P.zero_mem)
-    have hB : c x ∈ c '' (section34SplitDiskImage srcBd f₁ e ∩ c.source) :=
+    have hB : c x ∈ c '' (splitDiskImage srcBd f₁ e ∩ c.source) :=
       hlocal.self_of_nhds.2.2.mpr (hφx ▸ Q.zero_mem)
     obtain ⟨y, hy, hyx⟩ := hJ
     obtain ⟨z, hz, hzx⟩ := hB
@@ -48,22 +48,22 @@ theorem CutFrame.not_subset_vertexBall_of_splitDiskBoundary_crossing
   have hwe := hcut.subset_of_mem_splitDiskImage hf₁.injOn hxE (hJV hx.1)
   obtain ⟨v, hends, heq⟩ : ∃ v : VertexIndex 𝒦 𝒦',
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (v.1 : Set Ea) ∧
-      section34SplitDiskImage src f₁ e = section34VertexBallImage src f₁ w ∩
-        section34VertexBallImage src f₁ v := by
+      splitDiskImage src f₁ e = vertexBallImage src f₁ w ∩
+        vertexBallImage src f₁ v := by
     obtain ⟨a, b, -, heab, heq⟩ := hcut.splitDiskImage_eq_inter hf₁.injOn e
-    rcases eq_or_eq_of_section34VertexIndex_subset e heab hwe with rfl | rfl
+    rcases eq_or_eq_of_vertexIndex_subset e heab hwe with rfl | rfl
     · exact ⟨b, heab, heq⟩
     · exact ⟨a, heab.trans (union_comm _ _), heq.trans (inter_comm _ _)⟩
   have hlocal := hcut.frontier_eventually_eq_vertex_pair hf₁ w v
     (mem_iUnion.mpr ⟨w, hJV hx.1⟩) (by
       intro a haw hav hxa
-      rcases eq_or_eq_of_section34VertexIndex_subset e hends
+      rcases eq_or_eq_of_vertexIndex_subset e hends
         (hcut.subset_of_mem_splitDiskImage hf₁.injOn hxE hxa) with ha | ha
       · exact haw ha
       · exact hav ha)
   obtain ⟨O, hOO, hO, hxO⟩ := _root_.mem_nhds_iff.mp hlocal
-  have hOeq : frontier (⋃ a, section34VertexBallImage src f₁ a) ∩ O =
-      frontier (section34VertexBallImage src f₁ w ∪ section34VertexBallImage src f₁ v) ∩
+  have hOeq : frontier (⋃ a, vertexBallImage src f₁ a) ∩ O =
+      frontier (vertexBallImage src f₁ w ∪ vertexBallImage src f₁ v) ∩
         O := by
     ext y
     exact and_congr_left fun hy => hOO hy

@@ -91,7 +91,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {ε : VertexIndex 𝒦 𝒦' → ℝ}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_piercing_trace_nonempty
+theorem piercing_trace_nonempty
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore
       Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hGp : ∀ w, IsPLHomeomorphInto 3 (G w) (Cp w))
@@ -99,7 +99,7 @@ theorem section34_piercing_trace_nonempty
     (hinside : ∀ e, G (ends e).1 '' Ab₀ e ⊆ interior (G (ends e).2 '' Cp (ends e).2)) :
     ∀ e, (G (ends e).1 '' Aa e ∩ G (ends e).2 '' Bb e).Nonempty := by
   obtain ⟨-, -, -, -, hcp, -, -, -, -, -, -, -, -, -, haa, -⟩ := id hprep
-  obtain ⟨-, -, -, -, -, hcross, hout, -⟩ := section34MarginConditions hprep hGdist
+  obtain ⟨-, -, -, -, -, hcross, hout, -⟩ := marginConditions hprep hGdist
   intro e
   have hAa : Aa e ⊆ CpBd (ends e).1 := by
     rw [(haa e).1]

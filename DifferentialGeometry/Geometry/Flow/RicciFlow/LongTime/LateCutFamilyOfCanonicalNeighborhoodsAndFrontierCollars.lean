@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoresBranchPersist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileK
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthReduce
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDdPatch
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfPatch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfUniformThickness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionGluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionVolumeBound
@@ -395,7 +395,7 @@ theorem exists_lateCutFamily_of_canonical_neighborhoods_and_frontier_collars {P 
             Hp hscale hdec (LongTime.hneg F)
             (exists_slice_approximation_family_of_uniform_thickness F hHG03 hHG06 hthickWF holdF hNewLimF))
       (fun wstar _hw count model start α Ω map hb Rold H S _hW Φ L hL =>
-        hDd_of_patch F wstar 1 count model start map Rold H S Φ
+        smoothedPhysicalMap_mem_image_ball_of_patch F wstar 1 count model start map Rold H S Φ
           (fun i' => ⟨K + 4, α i', Ω i', hb.1 i', fun t ht => hb.2.1 i' t ht, hb.2.2.1 i',
             fun ε hε => hb.2.2.2.1 i' ε hε, fun t ht => hb.2.2.2.2.1 i' t ht,
             fun t ht => hb.2.2.2.2.2.1 i' t ht, fun t ht => hb.2.2.2.2.2.2.1 i' t ht,

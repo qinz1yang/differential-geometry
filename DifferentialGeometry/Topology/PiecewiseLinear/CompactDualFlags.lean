@@ -31,14 +31,14 @@ theorem compactDualCutCell_flag_incidence
       ⋃ k ∈ section34Face (compactDualCutCell M K hKM) l ∩
         section34Face (compactDualCutCell M K hKM) m, compactDualCutCell M K hKM k) ∧
     ∀ l m, compactDualCutCell M K hKM m ⊆ compactDualCutCell M K hKM l →
-      m = l ∨ section34BoundedDim m < section34BoundedDim l := by
+      m = l ∨ boundedDim m < boundedDim l := by
   have hbd := compactDualCutBoundary_eq_iUnion_step M K hKM hM hK hint
   have hcell := isPLCellOn_compactDualCutCell M K hKM hM hK hint
   have hstep (m l : CompactLabelOf K K) (h : CompactCutStep m l) :
       compactDualCutCell M K hKM m ⊆ compactDualCutBoundary M K hKM l := by
     rw [hbd l]
     exact subset_iUnion₂_of_subset m h subset_rfl
-  exact boundary_inter_and_strict_of_disjoint_interiors section34CompactCutStep_dim_lt hstep
+  exact boundary_inter_and_strict_of_disjoint_interiors compactCutStep_dim_lt hstep
     (fun l => (hbd l).subset) (fun l => (hcell l).boundary_subset)
     (fun l => (hcell l).sdiff_boundary_nonempty)
     (compactDualCutCell_inter_subset_boundaries M K hM hK hKM hint hstep)

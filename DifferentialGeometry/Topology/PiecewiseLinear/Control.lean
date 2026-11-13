@@ -46,7 +46,7 @@ theorem finite_inter_nonempty_of_isCompact_of_locallyFinite {Λ : Type*} {M : Ty
   obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp (hs hyK)
   exact mem_iUnion₂.mpr ⟨x, Finset.mem_coe.mpr hx, ⟨y, hy, hyx⟩⟩
 
-theorem nonempty_section34CarrierSupport {Ea : Type*} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
+theorem nonempty_carrierSupport {Ea : Type*} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {U : Set X}
     (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) :
     (CarrierSupport 𝒦 t).Nonempty := by
@@ -55,7 +55,7 @@ theorem nonempty_section34CarrierSupport {Ea : Type*} [NormedAddCommGroup Ea] [N
     (Set.mem_biUnion (show t ∈ {s : Finset Ea | s ∈ 𝒦.complex.faces ∧ w ∈ s} from ⟨ht, hw⟩)
       (Set.mem_image_of_mem 𝒦.map (subset_convexHull ℝ _ (Finset.mem_coe.mpr hw))))⟩
 
-theorem exists_section34CarrierControl_of_cellCover {Ea : Type} [NormedAddCommGroup Ea]
+theorem exists_carrierControl_of_cellCover {Ea : Type} [NormedAddCommGroup Ea]
     [NormedSpace ℝ Ea] {M₁ M₂ : Type u} [TopologicalSpace M₁]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] [MetricSpace M₂]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
@@ -99,7 +99,7 @@ theorem exists_section34CarrierControl_of_cellCover {Ea : Type} [NormedAddCommGr
       exact ⟨V, hV, (Set.Finite.preimage Subtype.val_injective.injOn hfin).subset
         fun τ hτ => ⟨τ.2, hτ⟩⟩
     · intro τ hτ
-      obtain ⟨x₁, hx₁⟩ := nonempty_section34CarrierSupport 𝒦 τ.2
+      obtain ⟨x₁, hx₁⟩ := nonempty_carrierSupport 𝒦 τ.2
       have hsub := hidx τ
       rw [hτ] at hsub
       have hmem : h x₁ ∈ C i := interior_subset (hGC i (hsub hx₁).2)
@@ -137,7 +137,7 @@ theorem exists_section34CarrierControl_of_cellCover {Ea : Type} [NormedAddCommGr
     rw [hHfam t ht]
     exact hCchart _
 
-theorem section34Control : ControlStatement.{u} := by
+theorem control : ControlStatement.{u} := by
   classical
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ _ U hU h hh η hηc hηpos
   have hcont : ContinuousOn h U := continuousOn_iff_continuous_domRestrict.mpr hh.continuous
@@ -154,18 +154,18 @@ theorem section34Control : ControlStatement.{u} := by
       fun y hy => (hNb y hy).1
   obtain ⟨n, ⟨𝒦₀⟩⟩ := exists_locallyFinitePLPieceIn_of_isOpen (M₁ := M₁) hU
   obtain ⟨𝒦, -, -, h𝒦, hSsub⟩ :=
-    exists_isSubdivision_section34CarrierSupport_subset hU 𝒦₀
+    exists_isSubdivision_carrierSupport_subset hU 𝒦₀
       (isCombinatorialManifold_of_locallyFinitePLPieceIn hU 𝒦₀) (fun i => U ∩ h ⁻¹' G i)
       (fun i => hcont.isOpen_inter_preimage hU (hGopen i))
       (fun x hx => by
         obtain ⟨i, hi⟩ := mem_iUnion.mp (hcover ⟨x, hx, rfl⟩)
         exact mem_iUnion.mpr ⟨i, hx, hi⟩)
-  obtain ⟨-, hSlf⟩ := locallyFinite_section34CarrierSupport 𝒦
+  obtain ⟨-, hSlf⟩ := locallyFinite_carrierSupport 𝒦
   have hCdiam : ∀ i : ι, ∀ x ∈ U, h x ∈ C i → ∀ y ∈ C i, ∀ z ∈ C i, dist y z < η x := by
     intro i x hx hxC y hy z hz
     obtain ⟨y₀, hy₀, hsub⟩ := hCN i
     exact (hNb y₀ hy₀).2 y (hsub hy) z (hsub hz) x hx (hsub hxC)
-  obtain ⟨H, hH⟩ := exists_section34CarrierControl_of_cellCover hh (η := η) 𝒦 C G hCcell hGC
+  obtain ⟨H, hH⟩ := exists_carrierControl_of_cellCover hh (η := η) 𝒦 C G hCcell hGC
     hCU hCchart hClf hCdiam hSsub hSlf
   exact ⟨n, 𝒦, H, h𝒦, hH⟩
 

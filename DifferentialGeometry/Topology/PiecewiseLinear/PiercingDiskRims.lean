@@ -25,16 +25,16 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_piercing_disk_disjoint_first_rims
+theorem piercing_disk_disjoint_first_rims
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') {i : ℕ} (hi : i < cnt e)
     {D : Set M₂} (hD : IsPLCellOn 2 D (Pg e i)) (hDA : D ⊆ G (ends e).1 '' Aa e) :
     Disjoint D (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)) := by
-  have hann := (section34_piercing_annuli hprep hpack e).1
-  have htor := (section34_tubes_are_topological_solid_tori hprep hpack e).2
-  have hgen := section34_piercing_generators hprep hpack e
+  have hann := (piercing_annuli hprep hpack e).1
+  have htor := (tubes_are_topological_solid_tori hprep hpack e).2
+  have hgen := piercing_generators hprep hpack e
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAa, -⟩ := hprep
   obtain ⟨-, -, -, htube, -, -, -, -, -, -, hG, -, -, -, -, -, -, hPg, -⟩ := hpack
   have hAB : Aa e ⊆ CpBd (ends e).1 := (hAa e).1 ▸ inter_subset_left

@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-theorem section34CellDiagram : CellDiagram.{u} := by
+theorem cellDiagram : CellDiagram.{u} := by
   classical
   intro M₁ M₂ _ _ _ _ _ _ _ _ _ U hU h hh η hηc hηpos
   rcases isEmpty_or_nonempty M₁ with hM | hM
@@ -35,11 +35,11 @@ theorem section34CellDiagram : CellDiagram.{u} := by
       simp at hy
     · simp [hUe]
   · obtain ⟨N, 𝒦, 𝒦', src, srcBd, H, cr, f₁, tgtV, tgtVBd, tgtE, tgtEBd, fbl, fblBd, hdata⟩ :=
-      section34NormalFamilyStatement hU hh hηc hηpos
-    obtain ⟨tgtD, tgtDBd, tgtA, tgtABd, tgtP, hdisk⟩ := exists_section34FaceDisks hdata
+      normalFamilyStatement hU hh hηc hηpos
+    obtain ⟨tgtD, tgtDBd, tgtA, tgtABd, tgtP, hdisk⟩ := exists_faceDisks hdata
     obtain ⟨tgtR, tgtRBd, tgtX, tgtXBd, tgtI, tgtIBd, hres⟩ :=
-      exists_section34ResidualBalls hdata hdisk
-    have hface := section34SourceFace_iff_cutLe hdata
+      exists_residualBalls hdata hdisk
+    have hface := sourceFace_iff_cutLe hdata
     set tc : CutLabelOf 𝒦 𝒦' → Set M₂ :=
       section34Cell tgtV tgtR tgtE tgtD tgtX tgtA tgtI tgtP with htcdef
     set tcBd : CutLabelOf 𝒦 𝒦' → Set M₂ :=
@@ -52,7 +52,7 @@ theorem section34CellDiagram : CellDiagram.{u} := by
       rw [(hVcell₀ w).boundary_eq_frontier]
       exact hVfr w
     obtain ⟨htbd, htinter⟩ :=
-      section34TargetRecognition_of_tiling hdata hdisk hres hVtile hEtile hface tc tcBd
+      targetRecognition_of_tiling hdata hdisk hres hVtile hEtile hface tc tcBd
         htcdef htcbddef
     obtain ⟨hcut, hctrl, hgraph, -, -, htgtVdef, -, hVcell, hEcell, -, -, htetraCar, -, -, -,
       -, -⟩ := id hdata
@@ -62,7 +62,7 @@ theorem section34CellDiagram : CellDiagram.{u} := by
       -, hsupT, -, -, -, -, -⟩ := hcut
     obtain ⟨-, hHsub, hHlf, hHdiam, -, -⟩ := hctrl
     obtain ⟨-, -, -, -, -, -, -, -, -, -, hcrF, hsupV, hcrfib, hcrH⟩ := hgraph
-    have htcell : ∀ l, IsPLCellOn (section34Dim l) (tc l) (tcBd l) := by
+    have htcell : ∀ l, IsPLCellOn (dim l) (tc l) (tcBd l) := by
       intro l
       cases l with
       | vertexBall w => exact hVcell w
@@ -79,28 +79,28 @@ theorem section34CellDiagram : CellDiagram.{u} := by
     choose Pp rr uu hrr huu hsceq hsbdeq using hsc
     choose Qq ss vv hss hvv htceq htbdeq using htcell
     choose par hpar3 hparsub using hparent
-    have hsimplexface : ∀ m : CutLabelOf 𝒦 𝒦', section34Dim m = 3 →
-        section34LabelSimplex cr m ∈ 𝒦.complex.faces := by
+    have hsimplexface : ∀ m : CutLabelOf 𝒦 𝒦', dim m = 3 →
+        labelSimplex cr m ∈ 𝒦.complex.faces := by
       intro m hm
-      rcases section34Dim_eq_three hm with ⟨w, rfl⟩ | ⟨t, rfl⟩
+      rcases dim_eq_three hm with ⟨w, rfl⟩ | ⟨t, rfl⟩
       · exact hcrF w
       · exact t.2.1
-    have hsupport : ∀ m : CutLabelOf 𝒦 𝒦', section34Dim m = 3 →
-        src m ⊆ CarrierSupport 𝒦 (section34LabelSimplex cr m) := by
+    have hsupport : ∀ m : CutLabelOf 𝒦 𝒦', dim m = 3 →
+        src m ⊆ CarrierSupport 𝒦 (labelSimplex cr m) := by
       intro m hm
-      rcases section34Dim_eq_three hm with ⟨w, rfl⟩ | ⟨t, rfl⟩
+      rcases dim_eq_three hm with ⟨w, rfl⟩ | ⟨t, rfl⟩
       · exact hsupV w
       · exact hsupT t
-    have hcarS : ∀ m : CutLabelOf 𝒦 𝒦', section34Dim m = 3 →
-        h '' src m ⊆ H (section34LabelSimplex cr m) := by
+    have hcarS : ∀ m : CutLabelOf 𝒦 𝒦', dim m = 3 →
+        h '' src m ⊆ H (labelSimplex cr m) := by
       intro m hm
-      rcases section34Dim_eq_three hm with ⟨w, rfl⟩ | ⟨t, rfl⟩
+      rcases dim_eq_three hm with ⟨w, rfl⟩ | ⟨t, rfl⟩
       · exact fun y hy => hcrH w (Or.inl hy)
       · exact htetraCar t
-    have hcarY : ∀ m : CutLabelOf 𝒦 𝒦', section34Dim m = 3 →
-        H (section34LabelSimplex cr m) ⊆ h '' U := fun m hm => hHsub _ (hsimplexface m hm)
-    have hsmall : ∀ m : CutLabelOf 𝒦 𝒦', section34Dim m = 3 → ∀ x ∈ src m,
-        ∀ y ∈ H (section34LabelSimplex cr m), ∀ z ∈ H (section34LabelSimplex cr m),
+    have hcarY : ∀ m : CutLabelOf 𝒦 𝒦', dim m = 3 →
+        H (labelSimplex cr m) ⊆ h '' U := fun m hm => hHsub _ (hsimplexface m hm)
+    have hsmall : ∀ m : CutLabelOf 𝒦 𝒦', dim m = 3 → ∀ x ∈ src m,
+        ∀ y ∈ H (labelSimplex cr m), ∀ z ∈ H (labelSimplex cr m),
         dist y z < η x := fun m hm x hx y hy z hz =>
       hHdiam _ (hsimplexface m hm) x (hsupport m hm hx) y hy z hz
     have htgtsub : ∀ l, tc l ⊆ tc (par l) := by
@@ -109,9 +109,9 @@ theorem section34CellDiagram : CellDiagram.{u} := by
         mem_iUnion₂.mpr ⟨l, ⟨Subset.rfl, hparsub l⟩, hy⟩
       rw [← htinter l (par l)] at hmem
       exact hmem.2
-    have hcarTop : ∀ l, tc (par l) ⊆ H (section34LabelSimplex cr (par l)) := by
+    have hcarTop : ∀ l, tc (par l) ⊆ H (labelSimplex cr (par l)) := by
       intro l
-      rcases section34Dim_eq_three (hpar3 l) with ⟨w, hw⟩ | ⟨t, ht⟩
+      rcases dim_eq_three (hpar3 l) with ⟨w, hw⟩ | ⟨t, ht⟩
       · rw [hw, htcdef]
         intro y hy
         refine hcrH w (Or.inr ?_)
@@ -120,7 +120,7 @@ theorem section34CellDiagram : CellDiagram.{u} := by
       · rw [ht, htcdef]
         exact hresCar t
     obtain ⟨hcarrier, hsmallfin⟩ :=
-      carrier_subset_and_dist_lt_of_parent src tc (fun m => H (section34LabelSimplex cr m)) par
+      carrier_subset_and_dist_lt_of_parent src tc (fun m => H (labelSimplex cr m)) par
         h η hparsub htgtsub (fun l => union_subset (hcarS (par l) (hpar3 l)) (hcarTop l))
         (fun l => hsmall (par l) (hpar3 l))
     have hfacefin : ∀ m, (section34Face src m).Finite := fun m =>
@@ -128,19 +128,19 @@ theorem section34CellDiagram : CellDiagram.{u} := by
     have hfib : ∀ m, {l | par l = m}.Finite := fun m =>
       (hfacefin m).subset fun l hl => hl ▸ hparsub l
     have hsimplexfib : ∀ σ : Finset (EuclideanSpace ℝ (Fin N)),
-        {m : CutLabelOf 𝒦 𝒦' | section34Dim m = 3 ∧
-          section34LabelSimplex cr m = σ}.Finite := by
+        {m : CutLabelOf 𝒦 𝒦' | dim m = 3 ∧
+          labelSimplex cr m = σ}.Finite := by
       intro σ
       have hT : {t : SimplexIndex 𝒦 4 | t.1 = σ}.Finite :=
         Set.Subsingleton.finite fun a ha b hb => Subtype.ext (ha.trans hb.symm)
       refine (((hcrfib σ).image Label.vertexBall).union
         (hT.image Label.tetraBall)).subset ?_
       rintro m ⟨hm3, hmσ⟩
-      rcases section34Dim_eq_three hm3 with ⟨w, rfl⟩ | ⟨t, rfl⟩
+      rcases dim_eq_three hm3 with ⟨w, rfl⟩ | ⟨t, rfl⟩
       · exact Or.inl ⟨w, hmσ, rfl⟩
       · exact Or.inr ⟨t, hmσ, rfl⟩
     have hparfib : ∀ σ : Finset (EuclideanSpace ℝ (Fin N)),
-        {l : CutLabelOf 𝒦 𝒦' | section34LabelSimplex cr (par l) = σ}.Finite := by
+        {l : CutLabelOf 𝒦 𝒦' | labelSimplex cr (par l) = σ}.Finite := by
       intro σ
       refine ((hsimplexfib σ).biUnion fun m _ => hfib m).subset fun l hl => ?_
       exact mem_iUnion₂.mpr ⟨par l, ⟨hpar3 l, hl⟩, rfl⟩
@@ -152,16 +152,16 @@ theorem section34CellDiagram : CellDiagram.{u} := by
           m.down ∈ section34Face src l.down \ {l.down} :=
       fun l m => ⟨fun hm => ⟨hm.1, fun hd => hm.2 (hdown m l hd)⟩,
         fun hm => ⟨hm.1, fun he => hm.2 (congrArg ULift.down he)⟩⟩
-    refine ⟨ULift.{u} (CutLabelOf 𝒦 𝒦'), fun l => section34Dim l.down,
+    refine ⟨ULift.{u} (CutLabelOf 𝒦 𝒦'), fun l => dim l.down,
       section34Face (fun l : ULift.{u} (CutLabelOf 𝒦 𝒦') => src l.down),
       fun l => Pp l.down, fun l => Qq l.down, fun l => rr l.down, fun l => ss l.down,
       fun l => uu l.down, fun l => vv l.down, fun l => src l.down, fun l => tc l.down,
-      fun l => H (section34LabelSimplex cr (par l.down)), ?_, fun l => hrr l.down,
+      fun l => H (labelSimplex cr (par l.down)), ?_, fun l => hrr l.down,
       fun l => hss l.down, fun l => huu l.down, fun l => hvv l.down, fun l => hsceq l.down,
       fun l => htceq l.down, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun l => hcarrier l.down,
       fun l => hsmallfin l.down⟩
     · rintro ⟨l⟩
-      cases l <;> simp [section34Dim]
+      cases l <;> simp [dim]
     · intro l m hm
       rcases hsdim l.down m.down hm with hEq | hlt
       · exact Or.inl (hdown m l hEq)
@@ -186,7 +186,7 @@ theorem section34CellDiagram : CellDiagram.{u} := by
       obtain ⟨W, hW, hfin⟩ := hsLF x hxU
       exact ⟨W, hW, finite_ulift_down _ hfin⟩
     · refine exists_nhds_finite_of_subset_carriers (h '' U) _ H
-        (fun l => section34LabelSimplex cr (par l.down))
+        (fun l => labelSimplex cr (par l.down))
         (fun l => (htgtsub l.down).trans (hcarTop l.down))
         (fun l => hcarY (par l.down) (hpar3 l.down))
         (fun σ => finite_ulift_down _ (hparfib σ)) ?_

@@ -30,30 +30,30 @@ theorem exists_compactBigonSlide_of_model_move
     (s : CompactSimplexIndex K 3) {w v : CompactVertexIndex K K'}
     (hwi : Incident w.1 s.1) (hvi : Incident v.1 s.1)
     {O : Set E3} (hOV : O ∩ (⋃ z, tgtV z) = O ∩ (tgtV w ∪ tgtV v))
-    (hOT : O ∩ section34CompactFaceTorus tgtV s = O ∩ (tgtV w ∪ tgtV v))
+    (hOT : O ∩ compactFaceTorus tgtV s = O ∩ (tgtV w ∪ tgtV v))
     (hOH : ∀ t : CompactSimplexIndex K 4, Incident s.1 t.1 →
       O ⊆ interior (H t.1))
     (hOf : Disjoint O (⋃ s' ≠ s, fbl s'))
-    (hOrim : Disjoint O (h '' section34CompactSimplexRim s.1))
+    (hOrim : Disjoint O (h '' compactSimplexRim s.1))
     (hforeign : ∀ z : CompactVertexIndex K K', ¬ Incident z.1 s.1 →
       Disjoint O (tgtV z))
     (Φ : E3 ≃ₜ E3) (hΦ : IsPLHomeomorphOn Φ univ univ)
     {L : Set E3} (hL : IsCompact L) (hLO : L ⊆ O) (hfix : EqOn Φ id Lᶜ)
-    (hΦT : ∀ z, Φ z ∈ section34CompactFaceTorus tgtV s ↔
-      z ∈ section34CompactFaceTorus tgtV s)
+    (hΦT : ∀ z, Φ z ∈ compactFaceTorus tgtV s ↔
+      z ∈ compactFaceTorus tgtV s)
     (G : E3 × unitInterval → E3) (hG : Continuous G)
     (hG0 : ∀ z, G (z, 0) = z) (hG1 : ∀ z, G (z, 1) = Φ z)
-    (hGT : ∀ z t, z ∈ section34CompactFaceTorus tgtV s →
-      G (z, t) ∈ section34CompactFaceTorus tgtV s)
+    (hGT : ∀ z t, z ∈ compactFaceTorus tgtV s →
+      G (z, t) ∈ compactFaceTorus tgtV s)
     (hdelete : (Φ '' fblBd s) ∩ (⋃ e, tgtEBd e) = ((fblBd s) ∩ (⋃ e, tgtEBd e)) \ L)
     (hdrop : ((Φ '' fblBd s) ∩ (⋃ e, tgtEBd e)).ncard + 2 =
       ((fblBd s) ∩ (⋃ e, tgtEBd e)).ncard) :
     ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set E3,
       CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
-      section34CompactTraceCount tgtV fblBd' s = section34CompactTraceCount tgtV fblBd s ∧
-      section34CompactCrossingCount tgtEBd fblBd' s + 2 =
-        section34CompactCrossingCount tgtEBd fblBd s := by
+      compactTraceCount tgtV fblBd' s = compactTraceCount tgtV fblBd s ∧
+      compactCrossingCount tgtEBd fblBd' s + 2 =
+        compactCrossingCount tgtEBd fblBd s := by
   classical
   obtain ⟨hf1, hf2, hf3, hf4, hf5, hf6, hf7, hf8, hf9, hf10, hf11⟩ := id hinv
   have hfixO : EqOn Φ id Oᶜ := hfix.mono (compl_subset_compl.mpr hLO)
@@ -65,7 +65,7 @@ theorem exists_compactBigonSlide_of_model_move
     intro x hx
     exact ⟨fun ⟨z, hz, hzx⟩ => Φ.injective (hzx.trans (hfix hx).symm) ▸ hz,
       fun hxF => ⟨x, hxF, hfix hx⟩⟩
-  have hT : Φ '' section34CompactFaceTorus tgtV s = section34CompactFaceTorus tgtV s := by
+  have hT : Φ '' compactFaceTorus tgtV s = compactFaceTorus tgtV s := by
     ext x
     rw [Φ.image_eq_preimage_symm]
     simpa only [mem_preimage, Φ.apply_symm_apply] using (hΦT (Φ.symm x)).symm
@@ -74,7 +74,7 @@ theorem exists_compactBigonSlide_of_model_move
     intro x
     conv_lhs => rw [← hO]
     exact Φ.injective.mem_set_image
-  have hlocal : ∀ x ∈ O, x ∈ (⋃ z, tgtV z) ↔ x ∈ section34CompactFaceTorus tgtV s := by
+  have hlocal : ∀ x ∈ O, x ∈ (⋃ z, tgtV z) ↔ x ∈ compactFaceTorus tgtV s := by
     intro x hx
     have heq := Set.ext_iff.mp (hOV.trans hOT.symm) x
     exact ⟨fun hxV => (heq.mp ⟨hx, hxV⟩).2, fun hxT => (heq.mpr ⟨hx, hxT⟩).2⟩
@@ -122,20 +122,20 @@ theorem exists_compactBigonSlide_of_model_move
     filter_upwards [hL.isClosed.isOpen_compl.mem_nhds hyL] with x hx
     exact and_congr (hmemBd x hx).symm Iff.rfl
   have h7 : CarriesIntegralFirstHomologyOnto
-      ((Φ '' fblBd s) ∩ frontier (section34CompactFaceTorus tgtV s))
-      (section34CompactFaceTorus tgtV s) := by
+      ((Φ '' fblBd s) ∩ frontier (compactFaceTorus tgtV s))
+      (compactFaceTorus tgtV s) := by
     have hcarry : CarriesFirstHomologyOnto
-        (fblBd s ∩ frontier (section34CompactFaceTorus tgtV s))
-        (section34CompactFaceTorus tgtV s) := hf7 s
-    let J := fblBd s ∩ frontier (section34CompactFaceTorus tgtV s)
-    have himage : Φ '' J ⊆ section34CompactFaceTorus tgtV s := by
+        (fblBd s ∩ frontier (compactFaceTorus tgtV s))
+        (compactFaceTorus tgtV s) := hf7 s
+    let J := fblBd s ∩ frontier (compactFaceTorus tgtV s)
+    have himage : Φ '' J ⊆ compactFaceTorus tgtV s := by
       rintro _ ⟨x, hx, rfl⟩
       rw [← hG1 x]
       exact hGT x 1 (hcarry.1 hx)
     let g : C(J, Φ '' J) :=
       ⟨fun x => ⟨Φ x, x, x.2, rfl⟩,
         (Φ.continuous.comp continuous_subtype_val).subtype_mk _⟩
-    have hc : CarriesFirstHomologyOnto (Φ '' J) (section34CompactFaceTorus tgtV s) := by
+    have hc : CarriesFirstHomologyOnto (Φ '' J) (compactFaceTorus tgtV s) := by
       apply hcarry.of_homotopic himage g
       refine ⟨{ toFun := fun q => ⟨G (q.2.1, q.1), hGT q.2.1 q.1 (hcarry.1 q.2.2)⟩
                 continuous_toFun := ?_
@@ -203,8 +203,8 @@ theorem exists_compactBigonSlide_of_model_move
       · simpa only [Function.update_self] using h8
       · simpa only [Function.update_of_ne hs] using hf8 s'
     · rcases eq_or_ne s' s with rfl | hs
-      · simpa only [section34CompactTraceComponents, Function.update_self] using h9
-      · simpa only [section34CompactTraceComponents, Function.update_of_ne hs] using hf9 s'
+      · simpa only [compactTraceComponents, Function.update_self] using h9
+      · simpa only [compactTraceComponents, Function.update_of_ne hs] using hf9 s'
     · rcases eq_or_ne s' s with rfl | hs
       · rw [Function.update_self,
           ← image_eq_of_homeomorph_eqOn_compl_of_subset Φ hfixO (hOH t hst)]
@@ -212,9 +212,9 @@ theorem exists_compactBigonSlide_of_model_move
       · simpa only [Function.update_of_ne hs] using hf10 s' t hst
   · intro s' hs'
     simp only [Function.update_of_ne hs', and_self]
-  · simp only [section34CompactTraceCount, section34CompactTraceComponents, Function.update_self]
+  · simp only [compactTraceCount, compactTraceComponents, Function.update_self]
     rw [htrace, ← Φ.image_connectedComponentIn_family]
     exact ncard_image_of_injective _ Φ.injective.image_injective
-  · simpa only [section34CompactCrossingCount, Function.update_self] using hdrop
+  · simpa only [compactCrossingCount, Function.update_self] using hdrop
 
 end DifferentialGeometry.Topology.PiecewiseLinear

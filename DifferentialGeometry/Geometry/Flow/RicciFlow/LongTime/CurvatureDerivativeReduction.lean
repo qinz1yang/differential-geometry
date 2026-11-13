@@ -1,8 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorSectionalBounds
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SliceLocalCGv3
-
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SliceLocalCompactness
 @[expose] public section
 
 set_option autoImplicit false
@@ -200,7 +199,7 @@ theorem localCurvatureDerivativeBounds_of_sliceShi (Hp : DifferentialGeometry.Ri
     exact sectionalBoundedBelowAt_scaleMetric _ _ (hpos n) w (hn w hw')
   obtain ⟨LM, i1, i2, i3, i4, i5, gL, x₀, f, hf, φ, src, hPHI, hbase, hrad0, hcl, -, -, hscal,
       hradial, hpair, hsecL, hscb⟩ :=
-    sliceLocalCGv3 (fun n => (s n).stage.Carrier) (fun n => (s n).metric) y
+    sliceLocalCompactness (fun n => (s n).stage.Carrier) (fun n => (s n).metric) y
       (fun n => metricScalarAt (s n).metric (y n)) hpos hRb hcompact
       (hShi A hA s y ρ h1 h2 h3 h5 h6 h9 h11 a1 hpos) hvol hsec
   have hconv : ∀ k (a b : (s (f k)).stage.Carrier),

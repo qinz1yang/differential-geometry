@@ -88,7 +88,7 @@ theorem exists_uniform_three_splitting_exclusion_of_model_itself :
   exact hex C c C c hseg hdim hcomp η β le_rfl hβ
     ((IsometryEquiv.refl C).toKleinerLottApprox rfl hη (by linarith))
 
-theorem exists_point_model_rank_consumer :
+theorem exists_uniform_splittingRank_le_two :
     ∃ η : ℝ, 0 < η ∧ η < 1 / 10 ∧
       ∀ (Z : Type u) [MetricSpace Z] (z : Z) (σ : ℝ) (β : ℕ → ℝ),
         σ ≤ η → β 3 ≤ η → KleinerLottApprox z (PUnit.unit : PUnit.{1}) σ →

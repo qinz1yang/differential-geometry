@@ -27,7 +27,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_outer_face_aligned_filling_of_empty_bands
+theorem exists_outer_face_aligned_filling_of_empty_bands
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -92,15 +92,15 @@ theorem exists_section34_outer_face_aligned_filling_of_empty_bands
       prod_union, image_union, hψ₀, hψ₁]
   obtain ⟨P₀, u₀, R₀, -, hu₀, -, hR₀fin, hR₀, hfront₀, -, -, -, hR₀P, hR₀S,
     -, -, -, -, hfirst₀, hsecond₀, hside₀⟩ :=
-    exists_section34_outer_region_of_empty_annular_bands hprep hpack e hX hA hAAs hAS
+    exists_outer_region_of_empty_annular_bands hprep hpack e hX hA hAAs hAS
       hY hB hBBs hBS hJ hL hJL hJend hLend hJendB hLendB hJcarry hLcarry
       hv hw hφ hψ hDB hFA hφ₀ hφ₁ hψ₀ hψ₁ hempty hFempty
   let _ : Finite R₀.faces := hR₀fin.to_subtype
-  have hsolid := exists_section34_outer_solid_band_filling_of_region hprep hpack e hv hw
+  have hsolid := exists_outer_solid_band_filling_of_region hprep hpack e hv hw
     hφ hψ (hDF.trans hφends.symm) (hφends.trans hψends.symm) (hφ₀.symm ▸ hJcarry)
     hu₀ R₀ hR₀ hR₀P hfront₀ hR₀S hfirst₀ hsecond₀ hside₀
   exact hsolid.toFaceAlignedBandFilling_of_carrying_rims
-    (section34_tubes_are_topological_solid_tori hprep hpack e).1 interior_subset
+    (tubes_are_topological_solid_tori hprep hpack e).1 interior_subset
     hJ hL hJL hJcarry hLcarry hannF hannD.isCompact.isClosed hDF
 
 end DifferentialGeometry.Topology.PiecewiseLinear

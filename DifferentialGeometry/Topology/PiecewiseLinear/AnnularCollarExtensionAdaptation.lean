@@ -16,7 +16,7 @@ theorem exists_selected_dual_cells_of_derived_neighborhood
     (R Γ : Geometry.SimplicialComplex ℝ E) [Finite Γ.faces] (hΓR : Γ.faces ⊆ R.faces) :
     ∃ d : Finset {v : E // ({v} : Finset E) ∈ (barycentricSubdivision R).faces},
       (derivedNeighborhood R Γ).space =
-        section34AnnularCollarBase (barycentricSubdivision R) d := by
+        annularCollarBase (barycentricSubdivision R) d := by
   let F := {s : Finset E // s ∈ Γ.faces}
   let _ : Fintype F := Fintype.ofFinite F
   let c : F → {v : E // ({v} : Finset E) ∈ (barycentricSubdivision R).faces} := fun s =>
@@ -49,7 +49,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_adapted_boundary_collar_base
       L.space ⊆ H.space ∩ P ∧
       (∀ x ∈ (boundaryComplex 2 H).space, L.space ∈ 𝓝[H.space] x) ∧
       ∃ d : Finset {v : E // ({v} : Finset E) ∈ H'.faces},
-        L.space = section34AnnularCollarBase H' d := by
+        L.space = annularCollarBase H' d := by
   let B := boundaryComplex 2 H
   let _ : Finite B.faces := (boundaryComplex_faces_finite 2 H).to_subtype
   obtain ⟨O, hO, hBO, hOP⟩ := mem_nhdsSetWithin.mp hP

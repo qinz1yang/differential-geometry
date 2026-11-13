@@ -89,7 +89,7 @@ theorem SeamMarkedBandFilling.exists_enlargement_with_individual_sheet_traces
       Disjoint (C 0) (C 1) ∧
       (∀ k, IsCylindricalDiagram (f k) spliceSquare (C k) ∧ C k ⊆ P ∧
         (∀ z ∈ spliceSquare, f k (z, 0) = f k (z, 1)) ∧
-        u '' (f k '' section34MarkedAxis) = ![J₀, J₁] k) ∧
+        u '' (f k '' markedAxis) = ![J₀, J₁] k) ∧
       u '' V ∩ As = F ∪ ⋃ k,
         (fun z : ℝ × ℝ => u (f k ((if α k then -z.1 else z.1, 0), z.2))) ''
           (Icc (0 : ℝ) (c / 2) ×ˢ Icc (0 : ℝ) 1) ∧

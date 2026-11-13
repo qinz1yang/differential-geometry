@@ -23,32 +23,32 @@ variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem exists_admissible_bigon_of_excess_meridian_crossings
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (hnc : ∀ t, ¬ CompactCompression K K'
-      (section34CompactVertexBallImage srcBd f₁)
-      (section34CompactSplitDiskImage src f₁) fbl fblBd t)
-    (hnb : ∀ t, ¬ CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-      (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-      (section34CompactSplitDiskImage srcBd f₁) fblBd t)
+      (compactVertexBallImage srcBd f₁)
+      (compactSplitDiskImage src f₁) fbl fblBd t)
+    (hnb : ∀ t, ¬ CompactBigonSlide K K' (compactVertexBallImage src f₁)
+      (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+      (compactSplitDiskImage srcBd f₁) fblBd t)
     (s : CompactSimplexIndex K 3) {J : Set E3} (hJ : IsPLSphere 1 J)
-    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w))
     (hmore : ∃ e : CompactEdgeIndex K K', Incident e.1 s.1 ∧
-      (J ∩ section34CompactSplitDiskImage srcBd f₁ e).Nontrivial) :
+      (J ∩ compactSplitDiskImage srcBd f₁ e).Nontrivial) :
     ∃ t : CompactSimplexIndex K 3,
-      CompactBigonSlide K K' (section34CompactVertexBallImage src f₁)
-        (section34CompactVertexBallImage srcBd f₁) (section34CompactSplitDiskImage src f₁)
-        (section34CompactSplitDiskImage srcBd f₁) fblBd t := by
-  have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 2
+      CompactBigonSlide K K' (compactVertexBallImage src f₁)
+        (compactVertexBallImage srcBd f₁) (compactSplitDiskImage src f₁)
+        (compactSplitDiskImage srcBd f₁) fblBd t := by
+  have := finite_compactGraphIndex hcut.2.2.1 (compactGraphSkeleton K) 2
   obtain ⟨M, Q, f, hf, p, hJΘ, eJ, eQ, -, hQ, -, hmarked, honto, -⟩ :=
     hinv.exists_primitive_marked_meridian_coordinates_of_no_operation
       hcut hgraph hnc hnb s hJ hJT
   let φ := (Homeomorph.Set.prod M Q).symm.trans hf.homeomorph
   have hfiber (i : {e : CompactEdgeIndex K K' // Incident e.1 s.1}) :
       range (fun m : M => (φ (m, p i) : E3)) =
-        section34CompactSplitDiskImage srcBd f₁ i.1 := by
+        compactSplitDiskImage srcBd f₁ i.1 := by
     rw [hmarked i]
     ext x
     constructor
@@ -60,7 +60,7 @@ theorem exists_admissible_bigon_of_excess_meridian_crossings
       exact ⟨⟨m, hm⟩, rfl⟩
   have hcross : ∀ i, ∀ x ∈ J ∩ range (fun m : M => (φ (m, p i) : E3)),
       HasPLCurveCrossingOnAt
-        (frontier (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))
+        (frontier (compactFaceTorus (compactVertexBallImage src f₁) s))
         J (range (fun m : M => (φ (m, p i) : E3))) x := by
     intro i x hx
     rw [hfiber i] at hx ⊢

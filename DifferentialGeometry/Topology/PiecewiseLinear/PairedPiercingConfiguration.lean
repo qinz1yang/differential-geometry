@@ -48,7 +48,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_paired_interior_cancellation_configuration
+theorem exists_paired_interior_cancellation_configuration
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -72,18 +72,18 @@ theorem exists_section34_paired_interior_cancellation_configuration
   by_cases hexists : ∃ i < cnt e, ∃ D : Set M₂,
       IsPLCellOn 2 D (Pg e i) ∧ D ⊆ G (ends e).2 '' Bb e
   · obtain ⟨i, D, hi, hD, hDT, htrace, hconn⟩ :=
-      exists_section34_interior_innermost_disk hprep hpack e hanchors hexists
+      exists_interior_innermost_disk hprep hpack e hanchors hexists
     exact Or.inl ⟨i, hi, D, hD, hDT, htrace, hconn⟩
   · have hess : ∀ i < cnt e, ¬ ∃ D : Set M₂,
         IsPLCellOn 2 D (Pg e i) ∧ D ⊆ G (ends e).2 '' Bb e := by
       exact fun i hi hD => hexists ⟨i, hi, hD⟩
     obtain ⟨i, hi, j, hj, hij, hiess, hjess, F, P, u, g, hF, hFA, hFempty, hP, hu, -, hg,
       hgP, hDT, hzero, hone, hempty⟩ :=
-      exists_section34_simultaneous_empty_bands hprep hpack e hlt hanchors hess
+      exists_simultaneous_empty_bands hprep hpack e hlt hanchors hess
     exact Or.inr ⟨i, hi, j, hj, hij, hiess, hjess, F, P, u, g, hF, hFA, hFempty, hP, hu,
       hg, hgP, hDT, hzero, hone, hempty⟩
 
-theorem exists_section34_inward_paired_cancellation_configuration
+theorem exists_inward_paired_cancellation_configuration
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -97,8 +97,8 @@ theorem exists_section34_inward_paired_cancellation_configuration
       PairedCancellationConfiguration (G' (ends e).1 '' Aa e)
         (G' (ends e).1 '' CpBd (ends e).1) (G' (ends e).2 '' Bb e)
         (G' (ends e).2 '' CpBd (ends e).2) (Tp e) (cnt e) (Pg e) := by
-  obtain ⟨G', hpack', hoff, hann, hanchors⟩ := exists_section34_inward_preparation hprep hpack e
+  obtain ⟨G', hpack', hoff, hann, hanchors⟩ := exists_inward_preparation hprep hpack e
   exact ⟨G', hpack', hoff, hann,
-    exists_section34_paired_interior_cancellation_configuration hprep hpack' e hlt hanchors⟩
+    exists_paired_interior_cancellation_configuration hprep hpack' e hlt hanchors⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

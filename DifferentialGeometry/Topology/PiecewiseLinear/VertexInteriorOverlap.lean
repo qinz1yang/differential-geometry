@@ -28,7 +28,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Cp : VertexIndex 𝒦 𝒦' → Set M₁}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_source_target_vertex_interiors_meet
+theorem source_target_vertex_interiors_meet
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hsep : ∀ w w', w ≠ w' →
@@ -54,7 +54,7 @@ theorem section34_source_target_vertex_interiors_meet
     continuousOn_iff_continuous_domRestrict.mpr hh.continuous
   have hcont : ContinuousAt h x := hcontU.continuousAt (hU.mem_nhds hxU)
   have hmark : h x ∈ interior (Dv w) :=
-    section34_vertex_marker_interior_of_deleted_family
+    vertex_marker_interior_of_deleted_family
       hsep hDvsub hDv hDvQ hQlf hDnbhd w ⟨x, hxbody, rfl⟩
   exact (hcell (.vertexBall w)).exists_image_interior_mem_open
     hxsrc hcont isOpen_interior hmark

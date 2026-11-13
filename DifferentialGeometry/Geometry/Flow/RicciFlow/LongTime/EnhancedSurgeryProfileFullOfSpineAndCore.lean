@@ -75,7 +75,7 @@ theorem canonicalLateCore_of_scrs {pB : CutoffParameters} {Γ : ClosedBirthConst
   obtain ⟨F₀, -, -, -, ⟨hF₀, -⟩, -⟩ := hS
   exact canonicalLateCore_congr_tower (hF₀.trans hF.symm) (hcore F₀ hF₀)
 
-theorem a12EnhancedFull_of_gaps_gen (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_gaps_general (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ)
     (hspine : ∃ εsp : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εsp Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants}
@@ -213,7 +213,7 @@ theorem a12EnhancedFull_of_gaps_gen (P : OrientedThreeStage.{u}) (g : P.Metric)
     fun n => ((T.extension n).accuracy_le_cap).trans (hQ n).2.2
   have hS17 := compatibleCapsSupply_of_eventDelta records
     (eventDelta_of_accuracy T.toChain (1 / 8646) hacc17 F q hdelta)
-  exact a12EnhancedFull_of_chain hP3 hprof ⟨T.toChain, F, q, κ, records, Γ.epsilon,
+  exact enhanced_surgery_full_existence_of_chain hP3 hprof ⟨T.toChain, F, q, κ, records, Γ.epsilon,
     firstClosedTermCeiling.{u} X1 Γ, secondClosedTermCeiling.{u} X2 Γ, hTower, rfl,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ, hκanti, hδanti, hρanti, hcanP6, hnc, hδlim,
     hrecent, hS8, hlinkS, hTD, hlate, hP6, hStrong, hS17, frontierCollarSupplyFull F q⟩
@@ -261,7 +261,7 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_core (P : OrientedThreeSt
       CanonicalLateCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
         (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ)) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_gaps_gen P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u} hspine hP6b
+  enhanced_surgery_full_existence_of_gaps_general P g firstStandardAdditionalCeiling.{u} secondStandardAdditionalCeiling.{u} hspine hP6b
 
 theorem canonical_late_core_supply_of_retention_supply (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ)

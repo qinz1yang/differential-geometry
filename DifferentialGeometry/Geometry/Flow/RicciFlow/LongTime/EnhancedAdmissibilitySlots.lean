@@ -1256,12 +1256,12 @@ theorem exists_enhanced_admissibility_of_two_level_time_estimates (P : OrientedT
       2 ≤ pB.modelOrder →
       DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F q) :
     DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g :=
-  DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v7twoCollar_contracts P g
+  DifferentialGeometry.RicciFlow.LongTime.enhanced_surgery_full_existence_of_two_level_collar_contracts P g
     (DifferentialGeometry.RicciFlow.LongTime.twoLevelTime_of_coreCount_and_coreExclusion P g hCC hCE)
     (twoLevelTimeCollar_of_canonicalEstimates P g hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel
         Qtsel hmono Cgsel hCg4 hgapJ hgapJ8 hgapJF hgapJF8 hinit hrecT hstaySlot hdistLA hS14)
 
-theorem a12EnhancedFull_of_slots_distla :
+theorem enhanced_surgery_full_existence_of_slots_and_distance :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric)
     (_hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧

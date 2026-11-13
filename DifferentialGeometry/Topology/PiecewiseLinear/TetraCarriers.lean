@@ -72,7 +72,7 @@ omit [FiniteDimensional ℝ Ea] in
 theorem NormalPlus.vertexBall_boundary_eq_image
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd
       fbl fblBd) (w : VertexIndex 𝒦 𝒦') :
-    tgtVBd w = section34VertexBallImage srcBd f₁ w := by
+    tgtVBd w = vertexBallImage srcBd f₁ w := by
   obtain ⟨hcut, -, hgraph, -, -, hV, -, hcell, -⟩ := hdata
   have himage := hcut.isPLCellOn_vertexBallImage hgraph.2.2.1 w
   have htarget := hcell w
@@ -83,7 +83,7 @@ omit [FiniteDimensional ℝ Ea] in
 theorem NormalPlus.splitDisk_boundary_eq_image
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd
       fbl fblBd) (e : EdgeIndex 𝒦 𝒦') :
-    tgtEBd e = section34SplitDiskImage srcBd f₁ e := by
+    tgtEBd e = splitDiskImage srcBd f₁ e := by
   obtain ⟨hcut, -, hgraph, -, -, -, hE, -, hcell, -⟩ := hdata
   have himage := hcut.isPLCellOn_splitDiskImage hgraph.2.2.1 e
   have htarget := hcell e

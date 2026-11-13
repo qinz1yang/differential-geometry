@@ -113,7 +113,7 @@ theorem IsCombinatorialManifoldWithBoundary.mem_connectedComponentIn_sdiff_openE
   exact hreach ⟨a, ha⟩ ⟨b, hb⟩ (hG.preconnected _ _)
 
 open Classical in
-theorem IsCombinatorialManifoldWithBoundary.section34CompactLinkCondition
+theorem IsCombinatorialManifoldWithBoundary.compactLinkCondition
     {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))} (hK : K.faces.Finite)
     (hKm : IsCombinatorialManifoldWithBoundary 3 K) : CompactLinkCondition K := by
   intro v hv e he hcard a b ha hb

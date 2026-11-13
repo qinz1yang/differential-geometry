@@ -253,7 +253,7 @@ theorem enhancedAdmissibilityFull_of_guardFlow_and_regularNeckExclusion (P : Ori
           False)
     (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_v7two_contracts P g
+  enhanced_surgery_full_existence_of_two_level_gap_contracts P g
     (twoLevelSpineTime_of_guardFlow_and_regularNeckExclusion P g hflowA1 hnreg) hp
 
 end DifferentialGeometry.RicciFlow.LongTime

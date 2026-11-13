@@ -25,68 +25,68 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
   {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
-theorem exists_section34BigonSlide (hU : IsOpen U)
+theorem exists_bigonSlide (hU : IsOpen U)
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁)
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (s : SimplexIndex 𝒦 3)
-    (hop : BigonSlide 𝒦 𝒦' (section34VertexBallImage src f₁)
-      (section34VertexBallImage srcBd f₁) (section34SplitDiskImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fblBd s) :
+    (hop : BigonSlide 𝒦 𝒦' (vertexBallImage src f₁)
+      (vertexBallImage srcBd f₁) (splitDiskImage src f₁)
+      (splitDiskImage srcBd f₁) fblBd s) :
     ∃ fbl' fblBd' : SimplexIndex 𝒦 3 → Set M₂,
-      FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-        (section34SplitDiskImage srcBd f₁) fbl' fblBd' ∧
+      FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+        (splitDiskImage srcBd f₁) fbl' fblBd' ∧
       (∀ s', s' ≠ s → fbl' s' = fbl s' ∧ fblBd' s' = fblBd s') ∧
-      section34TraceCount (section34VertexBallImage src f₁) fblBd' s =
-        section34TraceCount (section34VertexBallImage src f₁) fblBd s ∧
-      section34CrossingCount (section34SplitDiskImage srcBd f₁) fblBd' s + 2 =
-        section34CrossingCount (section34SplitDiskImage srcBd f₁) fblBd s := by
+      traceCount (vertexBallImage src f₁) fblBd' s =
+        traceCount (vertexBallImage src f₁) fblBd s ∧
+      section34CrossingCount (splitDiskImage srcBd f₁) fblBd' s + 2 =
+        section34CrossingCount (splitDiskImage srcBd f₁) fblBd s := by
   let _ := hU
   classical
   obtain ⟨w, v, e, B, B', Bb, Dj, Jd, c, O, k, hB, hBf, hBw, hBbe, hBsplit,
     hB', hB'e, hBB', hD, hDS, hJ, hclean, hwv, hwi, hvi, hei, hinter, hc, hfc,
     hTc, hYc, hY, hDcBall, hDF, hO, hDO, hOc, hOV, hOT, hOf, hOrim, hOE, hOH,
     hforeign, hDk, hkO, hOct, hk, hki, hkS, hkY, hSfcoord, hVcoord, hTcoord,
-    hEfront, hEplane⟩ := exists_section34BigonChart hh hcut hctrl hgraph hinv s hop
+    hEfront, hEplane⟩ := exists_bigonChart hh hcut hctrl hgraph hinv s hop
   obtain ⟨hfcell, -, -, -, -, -, -, hfinite, -, -⟩ := id hinv
   obtain ⟨-, -, hf₁, -, -, -, -, -, -, -, -, -, -, -⟩ := id hgraph
-  have hwc : section34VertexBallImage src f₁ w ⊆ c.source :=
+  have hwc : vertexBallImage src f₁ w ⊆ c.source :=
     subset_union_left.trans hYc
   have hDc : Dj ⊆ c.source := fun x hx =>
     hwc ((hcut.isPLCellOn_vertexBallImage hf₁ w).boundary_subset (hDS hx).1)
-  have hEc : section34SplitDiskImage src f₁ e ⊆ c.source := by
+  have hEc : splitDiskImage src f₁ e ⊆ c.source := by
     rw [hinter]
     exact inter_subset_left.trans hwc
   have hEbc := (hcut.isPLCellOn_splitDiskImage hf₁ e).boundary_subset.trans hEc
   have hfbc := (hfcell s).boundary_subset.trans hfc
-  have hDSg : Dj ⊆ frontier (⋃ z, section34VertexBallImage src f₁ z) :=
+  have hDSg : Dj ⊆ frontier (⋃ z, vertexBallImage src f₁ z) :=
     fun x hx => (hDS hx).2
-  have hDB := section34Bigon_inter_faceBall_boundary hinv hB hBf hB' hB'e hBB' hD
+  have hDB := bigon_inter_faceBall_boundary hinv hB hBf hB' hB'e hBB' hD
     hDSg hJ (hclean s) hc hDc
-  have hDB' := section34Bigon_inter_splitDisk_boundary hh hcut hctrl hgraph
+  have hDB' := bigon_inter_splitDisk_boundary hh hcut hctrl hgraph
     hBsplit hB' hB'e hD hDS hJ hc hwc
-  have hEs : ∀ x ∈ (c '' section34SplitDiskImage srcBd f₁ e) ∩ k.source,
-      x ∈ c '' (frontier (⋃ z, section34VertexBallImage src f₁ z) ∩ c.source) :=
+  have hEs : ∀ x ∈ (c '' splitDiskImage srcBd f₁ e) ∩ k.source,
+      x ∈ c '' (frontier (⋃ z, vertexBallImage src f₁ z) ∩ c.source) :=
     fun x hx => (hSfcoord x hx.2).mpr (hEplane x hx.2 hx.1)
   obtain ⟨Q, A, C, α, β, p, q, hQ, hDQ, -, hα, hβ, hαc, hβc,
     hpq, hAC, hp, hq, hcp, hcq, hBb, hlocal⟩ :=
-    exists_section34BigonCrosscutNeighborhood hh hcut hctrl hgraph hinv s hB hB' hD
+    exists_bigonCrosscutNeighborhood hh hcut hctrl hgraph hinv s hB hB' hD
       hDB hDB' hBB' hDSg hc hfc hTc hEc hDc k hk hki hDk hSfcoord hEs
       isOpen_univ (subset_univ _)
-  let S := c '' (frontier (⋃ z, section34VertexBallImage src f₁ z) ∩ c.source)
-  let T := c '' section34FaceTorus (section34VertexBallImage src f₁) s
+  let S := c '' (frontier (⋃ z, vertexBallImage src f₁ z) ∩ c.source)
+  let T := c '' faceTorus (vertexBallImage src f₁) s
   let P := c '' fblBd s
-  let E := c '' ((⋃ e', section34SplitDiskImage srcBd f₁ e') ∩ c.source)
+  let E := c '' ((⋃ e', splitDiskImage srcBd f₁ e') ∩ c.source)
   have hQtarget : Q ×ˢ {(0 : ℝ)} ⊆ k.target := by
     rintro ⟨z, t⟩ ⟨hz, ht⟩
     rcases ht with rfl
     exact (hlocal z hz).1
   have hEmem : ∀ x ∈ k.source,
-      x ∈ E ↔ x ∈ c '' section34SplitDiskImage srcBd f₁ e := by
+      x ∈ E ↔ x ∈ c '' splitDiskImage srcBd f₁ e := by
     intro x hx
     obtain ⟨y, hyO, hyx⟩ := hkO hx
     constructor
@@ -108,7 +108,7 @@ theorem exists_section34BigonSlide (hU : IsOpen U)
     have hsz : k.symm (z, 0) ∈ S :=
       (hSfcoord _ hzs).mpr (by rw [k.right_inv hzt])
     have htrace : k.symm (z, 0) ∈
-        c '' (fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w)) ↔
+        c '' (fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w)) ↔
         k.symm (z, 0) ∈ P := by
       constructor
       · rintro ⟨y, hy, hyz⟩
@@ -125,9 +125,9 @@ theorem exists_section34BigonSlide (hU : IsOpen U)
     intro z hz hzE
     have hflat := hEplane _ (k.map_target hz) ((hEmem _ (k.map_target hz)).mp hzE)
     rwa [k.right_inv hz] at hflat
-  have hPE : P ∩ E = c '' (fblBd s ∩ ⋃ e', section34SplitDiskImage srcBd f₁ e') := by
+  have hPE : P ∩ E = c '' (fblBd s ∩ ⋃ e', splitDiskImage srcBd f₁ e') := by
     change (c '' fblBd s) ∩
-      (c '' ((⋃ e', section34SplitDiskImage srcBd f₁ e') ∩ c.source)) = _
+      (c '' ((⋃ e', splitDiskImage srcBd f₁ e') ∩ c.source)) = _
     rw [← c.injOn.image_inter hfbc inter_subset_right]
     congr 1
     ext x
@@ -139,7 +139,7 @@ theorem exists_section34BigonSlide (hU : IsOpen U)
     G, hG, hG0, hG1, hGfix, hGK, hGT⟩ :=
     exists_chart_bigon_removal k hk hki hQ hQtarget hαc hβc hAC hpq hp hq hcp hcq
       (S := S) (Y := T) hSfcoord hTcoord hPmodel hEmodel hEflat hPEfin
-  exact exists_section34BigonSlide_of_model_move hinv s hwi hvi hc hfc hTc hOc hOV hOT
+  exact exists_bigonSlide_of_model_move hinv s hwi hvi hc hfc hTc hOc hOV hOT
     hOH hOf hOrim hforeign Φ hΦ hK (hKk.trans hkO) hfix hΦT
     G hG hG0 hG1 hGfix hGK hGT hdelete hdrop
 

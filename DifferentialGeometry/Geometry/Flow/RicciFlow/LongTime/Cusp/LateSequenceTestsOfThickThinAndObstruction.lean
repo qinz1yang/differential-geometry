@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWFinal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfAnalyticAdmissibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibilityFromRecentSpine
 
 @[expose] public section
@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hasLateSequenceTests_of_thick_thin_and_obstruction_routeW
+theorem hasLateSequenceTests_of_thick_thin_and_obstruction
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (henh : LongTime.hasEnhancedAdmissibilityFull F δ)
@@ -42,17 +42,17 @@ theorem hasLateSequenceTests_of_thick_thin_and_obstruction_routeW
     hasAttainedExteriorAreaObstructionAfter_of_analyticAdmissibility K δ hadm hdec L j
       ((le_max_right _ _).trans hj) C⟩
 
-theorem exists_admissible_surgery_with_late_sequence_tests_routeW
+theorem exists_admissible_surgery_with_late_sequence_tests_from_enhanced_surgery_existence
     (P : OrientedThreeStage.{u}) (g : P.Metric) (K : ℕ) (hK : lateDerivativeOrder ≤ K) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ ∧ hasLateSequenceTests F K := by
-  obtain ⟨δ, F, ha, hd, hprofile⟩ := ObservedHistory.a12EnhancedFull_v11fin0 P g
+  obtain ⟨δ, F, ha, hd, hprofile⟩ := ObservedHistory.enhanced_surgery_full_existence_of_recent_spine P g
   exact ⟨δ, F, ha, hd, LongTime.hasAnalyticAdmissibility_of_full hprofile,
-    hasLateSequenceTests_of_thick_thin_and_obstruction_routeW F K hK δ hprofile hd⟩
+    hasLateSequenceTests_of_thick_thin_and_obstruction F K hK δ hprofile hd⟩
 
-theorem exists_surgery_with_late_sequence_tests_routeW
+theorem exists_surgery_with_late_sequence_tests_from_enhanced_surgery_existence
     (P : OrientedThreeStage.{u}) (g : P.Metric) (K : ℕ) (hK : lateDerivativeOrder ≤ K) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       (∀ t : ℝ, 0 ≤ t → 0 < δ t ∧ δ t < 1) ∧
@@ -60,14 +60,14 @@ theorem exists_surgery_with_late_sequence_tests_routeW
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasCommonNeckAccuracy F δ ∧ hasLateSequenceTests F K := by
   obtain ⟨δ, F, ha, hd, ⟨H⟩, ht⟩ :=
-    exists_admissible_surgery_with_late_sequence_tests_routeW P g K hK
+    exists_admissible_surgery_with_late_sequence_tests_from_enhanced_surgery_existence P g K hK
   exact ⟨δ, F, H.commonNeckAccuracy.bounds, ha, hd, H.commonNeckAccuracy, ht⟩
 
-theorem geometrizes_of_metric_routeW
+theorem geometrizes_of_metric_from_enhanced_surgery_existence
     (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric) :
     Geometrizes M := by
-  obtain ⟨δ, F, _, _, _, _, tests⟩ := exists_surgery_with_late_sequence_tests_routeW
+  obtain ⟨δ, F, _, _, _, _, tests⟩ := exists_surgery_with_late_sequence_tests_from_enhanced_surgery_existence
     (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g
     lateDerivativeOrder le_rfl
   exact geometrizes_of_late_slice_supply M F

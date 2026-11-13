@@ -25,7 +25,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {δ : VertexIndex 𝒦 𝒦' → ℝ}
   {φ : EdgeIndex 𝒦 𝒦' → M₂ ≃ₜ M₂}
 
-theorem exists_section34_vertex_supported_moves
+theorem exists_vertex_supported_moves
     (hends : ∀ e, (e.1 : Set Ea) =
       ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea))
     (hdis : Pairwise (Disjoint on Ω)) (hδ : ∀ w, 0 < δ w)
@@ -44,7 +44,7 @@ theorem exists_section34_vertex_supported_moves
       {e : EdgeIndex 𝒦 𝒦' | (ends e).1 = w}.Finite := by
     have hi : {e : EdgeIndex 𝒦 𝒦' |
         w = (ends e).1 ∨ w = (ends e).2}.Finite :=
-      Set.finite_coe_iff.mp (section34_incident_edges_finite hends w)
+      Set.finite_coe_iff.mp (incident_edges_finite hends w)
     exact hi.subset fun _ he => Or.inl he.symm
   let s (w : VertexIndex 𝒦 𝒦') := (hfinite w).toFinset
   have hmem (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦') :

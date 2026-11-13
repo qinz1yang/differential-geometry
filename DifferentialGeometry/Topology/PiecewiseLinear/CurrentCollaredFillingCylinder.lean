@@ -29,27 +29,27 @@ theorem exists_collared_filling_cylinder_of_cell_contacts
     {f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
     (hC : ∀ k, IsPolyhedron (C k)) (hCP : ∀ k, C k ⊆ interior P)
     (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
-    (haxis : ∀ k, u '' (f k '' section34MarkedAxis) = ![J₀, J₁] k)
-    (hfirst : ∀ k, u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
+    (haxis : ∀ k, u '' (f k '' markedAxis) = ![J₀, J₁] k)
+    (hfirst : ∀ k, u '' (f k '' (markedRibbon 0 ∪ markedRibbon 2)) =
       u '' C k ∩ As)
-    (hsecond : ∀ k, u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+    (hsecond : ∀ k, u '' (f k '' (markedRibbon 1 ∪ markedRibbon 3)) =
       u '' C k ∩ Bs)
-    (hpages : ∀ k, ∀ l : Fin 4, u '' (f k '' section34MarkedRibbon l) = u '' C k ∩
+    (hpages : ∀ k, ∀ l : Fin 4, u '' (f k '' markedRibbon l) = u '' C k ∩
       ![As ∩ B,
         Bs ∩ A,
         As \ interior (B),
         Bs \ interior (A)] l)
     (hJC : ∀ k, ![J₀, J₁] k ⊆ interior (u '' C k))
     (hends : ∀ k, ∀ p ∈ spliceSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
-    (hquad : ∀ k, f k '' (section34CrossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) =
+    (hquad : ∀ k, f k '' (crossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) =
       C k ∩ R.space) (hdis : Disjoint (C 0) (C 1))
     {g : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
     (hg : IsCylindricalDiagram g (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) R.space)
     (hgends : ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1, g (p, 0) = g (p, 1))
     (hgfront : frontier R.space =
       g '' (frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) ×ˢ Icc (0 : ℝ) 1)) :
-    let J := (f 0 '' section34MarkedAxis) ∪ (f 1 '' section34MarkedAxis)
-    let B := fun k => f k '' (section34CornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1)
+    let J := (f 0 '' markedAxis) ∪ (f 1 '' markedAxis)
+    let B := fun k => f k '' (cornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1)
     ∃ (c : ℝ) (L : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
       (W : Set (EuclideanSpace ℝ (Fin 3)))
       (ρ : EuclideanSpace ℝ (Fin 3) × ℝ → EuclideanSpace ℝ (Fin 3))
@@ -60,7 +60,7 @@ theorem exists_collared_filling_cylinder_of_cell_contacts
       (∀ z ∈ D, H (z, 0) = H (z, 1)) ∧
       EqOn H g (V ×ˢ Icc (0 : ℝ) 1) ∧
       (∀ p ∈ frontier V, ∀ t ∈ Icc (0 : ℝ) c, ∀ s ∈ Icc (0 : ℝ) 1,
-        H (section34SquareShellFlatten c (p, t), s) = ρ (g (p, s), t)) ∧
+        H (squareShellFlatten c (p, t), s) = ρ (g (p, s), t)) ∧
       u '' (R.space ∪ W) ⊆ interior S ∧
       0 < c ∧ c ≤ 1 ∧ L.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 2 L ∧
       L.space ⊆ frontier R.space ∩ (B 0 ∪ B 1) ∧ J ⊆ L.space ∧
@@ -70,19 +70,19 @@ theorem exists_collared_filling_cylinder_of_cell_contacts
       IsPLHomeomorphOn ρ (frontier R.space ×ˢ Icc (0 : ℝ) c) W ∧
       (∀ x ∈ frontier R.space, ρ (x, 0) = x) ∧ W ∩ R.space = frontier R.space ∧
       MapsTo ρ (frontier R.space ×ˢ Ioc (0 : ℝ) c) (interior P \ R.space) ∧
-      (∀ k, ∀ p ∈ section34CornerBase (a k) (b k), ∀ s ∈ Icc (0 : ℝ) 1,
+      (∀ k, ∀ p ∈ cornerBase (a k) (b k), ∀ s ∈ Icc (0 : ℝ) 1,
         f k (p, s) ∈ L.space → ∀ t ∈ Icc (0 : ℝ) c,
-          ρ (f k (p, s), t) = f k (section34CornerExteriorPush (a k) (b k) (p, t), s) ∧
+          ρ (f k (p, s), t) = f k (cornerExteriorPush (a k) (b k) (p, t), s) ∧
           (u (ρ (f k (p, s), t)) ∈ As ↔
             p.2 = (if b k then t / 2 else -t / 2)) ∧
           (u (ρ (f k (p, s), t)) ∈ Bs ↔
             p.1 = (if a k then t / 2 else -t / 2))) ∧
       (∀ x ∈ frontier R.space, ∀ t ∈ Ioc (0 : ℝ) c,
         (u (ρ (x, t)) ∈ As ↔
-          ∃ k p s, p ∈ section34CornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
+          ∃ k p s, p ∈ cornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
             x = f k (p, s) ∧ x ∈ L.space ∧ p.2 = (if b k then t / 2 else -t / 2)) ∧
         (u (ρ (x, t)) ∈ Bs ↔
-          ∃ k p s, p ∈ section34CornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
+          ∃ k p s, p ∈ cornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
             x = f k (p, s) ∧ x ∈ L.space ∧ p.1 = (if a k then t / 2 else -t / 2))) ∧
       ∀ t ∈ Ioc (0 : ℝ) c,
         (u ∘ ρ) '' (frontier R.space ×ˢ {t}) ∩ As =

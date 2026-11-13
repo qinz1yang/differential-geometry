@@ -28,10 +28,10 @@ theorem exists_compact_boundary_faceDisk_of_frontier_neighborhood
   let : DecidableEq E3 := Classical.decEq E3
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
   let _ : Finite (CompactSimplexIndex K 3) :=
-    finite_section34CompactSimplexIndex (Set.toFinite K.faces) 3
+    finite_compactSimplexIndex (Set.toFinite K.faces) 3
   let B := boundaryComplex 3 K
   let _ : Finite B.faces := (boundaryComplex_faces_finite 3 K).to_subtype
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let N := compactDualNeighborhood M K
   have hBK : B.faces ⊆ K.faces := boundaryComplex_faces_subset 3 K
   have hBM : B.faces ⊆ M.faces := hBK.trans hKM
@@ -41,7 +41,7 @@ theorem exists_compact_boundary_faceDisk_of_frontier_neighborhood
     (frontier_space_eq_boundaryComplex_space (n := 2) hK).symm
   have hN : N = (derivedNeighborhood M L).space := by
     change (⋃ v ∈ K.vertices, (graphDualCell M L v).space) = _
-    rw [vertices_eq_setOf_restrict_section34CompactGraphSkeleton]
+    rw [vertices_eq_setOf_restrict_compactGraphSkeleton]
     exact iUnion_graphDualCell_space M L hLM
   have hNint : N ⊆ interior M.space := by
     rw [hN]
@@ -116,7 +116,7 @@ theorem compactDualCutBoundary_outerFace_eq_union
         compactDualCutCell M K hKM (.outerArc q) := by
   let : DecidableEq E3 := Classical.decEq E3
   let _ : Finite K.faces := ((Set.toFinite M.faces).subset hKM).to_subtype
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let v := o.1.1.centroid ℝ id
   have hvs : {v} = o.1.1 := singleton_centroid_eq_compactVertexIndex o.1
   have hvL : {v} ∈ L.faces := by
@@ -124,7 +124,7 @@ theorem compactDualCutBoundary_outerFace_eq_union
     exact ⟨o.1.2.1, o.1.2.2.2⟩
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
   have hLcard : ∀ s ∈ L.faces, s.card ≤ 2 :=
-    fun _ hs => card_le_two_of_mem_restrict_section34CompactGraphSkeleton hs
+    fun _ hs => card_le_two_of_mem_restrict_compactGraphSkeleton hs
   have hdis : Disjoint K.space (boundaryComplex 3 M).space := by
     rw [← frontier_space_eq_boundaryComplex_space (n := 2) hM]
     exact disjoint_left.mpr fun x hxK hxB => hxB.2 (hint hxK)

@@ -32,7 +32,7 @@ open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.Surgery (PreparedSpatialChain)
 
-theorem a12EnhancedFull_of_slots_loc
+theorem enhanced_surgery_full_existence_of_local_slots
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∀ (_hkerJx : NotKKernelExpT.{u}) (_hkerJ : NotKKernelDecT.{u})
     (_hkerFx : KernelExpT.{u}) (_hkerF8 : KernelDecT.{u})
@@ -1163,7 +1163,7 @@ theorem a12EnhancedFull_of_slots_loc
   intro hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hCg4 hgapJ hgapJ8 hgapJF
       hgapJF8 hstaySlot hdistLA
   obtain ⟨Rn, mn, hslot⟩ := DifferentialGeometry.RicciFlow.LongTime.hspineTwoLevelTime_of_recent.{u} P g
-  exact DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_collar P g Rn mn hslot
+  exact DifferentialGeometry.RicciFlow.LongTime.enhanced_surgery_full_existence_of_collar P g Rn mn hslot
     (canonicalLateTimeCore_of_canonical_window P g hkerJx hkerJ hkerFx hkerF8 εP6 hεP6
       Csel T₀sel
         Qtsel hmono Cgsel hCg4 hgapJ hgapJ8 hgapJF hgapJF8 (hinit_slot P g εP6)

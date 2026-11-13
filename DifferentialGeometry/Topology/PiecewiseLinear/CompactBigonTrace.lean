@@ -25,13 +25,13 @@ variable {C V : Set E3} {h f₁ : E3 → E3} {ε : ℝ}
 theorem compactBigon_inter_faceBall_boundary
     {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     {s : CompactSimplexIndex K 3} {e : CompactEdgeIndex K K'}
     {B B' Bb Dj Jd : Set E3} (hB : IsPLCellOn 1 B Bb) (hBf : B ⊆ fblBd s)
-    (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ section34CompactSplitDiskImage srcBd f₁ e)
+    (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ compactSplitDiskImage srcBd f₁ e)
     (hBB' : B ∩ B' = Bb) (hD : IsPLCellOn 2 Dj Jd)
-    (hDS : Dj ⊆ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
+    (hDS : Dj ⊆ frontier (⋃ w, compactVertexBallImage src f₁ w))
     (hJ : Jd = B ∪ B') (hclean : Disjoint (Dj \ Jd) (fblBd s)) :
     Dj ∩ fblBd s = B := by
   obtain ⟨-, -, -, -, -, hcross, -⟩ := id hinv
@@ -41,11 +41,11 @@ theorem compactBigon_inter_faceBall_boundary
     rw [inter_eq_right.mpr hB'.boundary_subset, hrBb]
   obtain ⟨γ, hγ, hends⟩ := exists_isPLHomeomorphOn_Icc_of_stdSimplex_one hr hrbd
   rw [inter_eq_right.mpr hB'.boundary_subset] at hends
-  let S := frontier (⋃ w, section34CompactVertexBallImage src f₁ w)
+  let S := frontier (⋃ w, compactVertexBallImage src f₁ w)
   have hpair : (fblBd s ∩ S) ∩ B' ⊆ Bb := by
     rw [← hends]
     refine inter_subset_endpoints_of_disk_boundary_crossing hq (S := S)
-      (B := section34CompactSplitDiskImage srcBd f₁ e) (F := B)
+      (B := compactSplitDiskImage srcBd f₁ e) (F := B)
       hDS hγ hB'e hB.isCompact.isClosed ?_ ?_ ?_ ?_
     · exact hBB'.trans hends.symm
     · rw [← hqJ, hJ]
@@ -67,47 +67,47 @@ theorem compactBigon_inter_splitDisk_boundary
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {w : CompactVertexIndex K K'} {e : CompactEdgeIndex K K'}
     {B B' Bb Dj Jd : Set E3}
-    (hBsplit : B ∩ (⋃ e', section34CompactSplitDiskImage src f₁ e') = Bb)
-    (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ section34CompactSplitDiskImage srcBd f₁ e)
+    (hBsplit : B ∩ (⋃ e', compactSplitDiskImage src f₁ e') = Bb)
+    (hB' : IsPLCellOn 1 B' Bb) (hB'e : B' ⊆ compactSplitDiskImage srcBd f₁ e)
     (hD : IsPLCellOn 2 Dj Jd)
-    (hDS : Dj ⊆ section34CompactVertexBallImage srcBd f₁ w ∩
-      frontier (⋃ w', section34CompactVertexBallImage src f₁ w')) (hJ : Jd = B ∪ B') :
-    Dj ∩ section34CompactSplitDiskImage srcBd f₁ e = B' := by
+    (hDS : Dj ⊆ compactVertexBallImage srcBd f₁ w ∩
+      frontier (⋃ w', compactVertexBallImage src f₁ w')) (hJ : Jd = B ∪ B') :
+    Dj ∩ compactSplitDiskImage srcBd f₁ e = B' := by
   obtain ⟨-, -, -, -, -, -, -, hbd, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     -, hends, -⟩ := id hcut
   obtain ⟨-, hf₁, -⟩ := id hgraph
   have hW := hcut.isPLCellOn_vertexBallImage hf₁ w
   have hE := hcut.isPLCellOn_splitDiskImage hf₁ e
-  have hDw : Dj ⊆ section34CompactVertexBallImage src f₁ w :=
+  have hDw : Dj ⊆ compactVertexBallImage src f₁ w :=
     fun x hx => hW.boundary_subset (hDS hx).1
   obtain ⟨p, hp, hpb⟩ := hD.exists_isPLHomeomorphOn_stdSimplex
-  have hDsurface : Dj ⊆ frontier (section34CompactVertexBallImage src f₁ w) := by
+  have hDsurface : Dj ⊆ frontier (compactVertexBallImage src f₁ w) := by
     rw [← hW.boundary_eq_frontier]
     exact fun x hx => (hDS hx).1
-  have hDinter : Dj ∩ section34CompactSplitDiskImage src f₁ e ⊆ Jd := by
+  have hDinter : Dj ∩ compactSplitDiskImage src f₁ e ⊆ Jd := by
     intro x hx
     have hwe := hcut.subset_of_mem_splitDiskImage hf₁ hx.2 (hDw hx.1)
     obtain ⟨a, b, -, heab, hEab⟩ := hends e
     have hEwsrc : src (.splitDisk e) ⊆ src (.vertexBall w) := by
-      rcases eq_or_eq_of_section34CompactVertexIndex_subset e heab hwe with rfl | rfl
+      rcases eq_or_eq_of_compactVertexIndex_subset e heab hwe with rfl | rfl
       · rw [hEab]
         exact inter_subset_left
       · rw [hEab]
         exact inter_subset_right
-    have hEw : section34CompactSplitDiskImage src f₁ e ⊆
-        section34CompactVertexBallImage srcBd f₁ w := by
+    have hEw : compactSplitDiskImage src f₁ e ⊆
+        compactVertexBallImage srcBd f₁ w := by
       refine image_mono fun y hy => ?_
       rw [hbd (.vertexBall w)]
       exact mem_iUnion₂.mpr ⟨.splitDisk e, ⟨hEwsrc, by simp⟩, hy⟩
     obtain ⟨q, hq, hqb⟩ := hE.exists_isPLHomeomorphOn_stdSimplex
-    have hcore : section34CompactSplitDiskImage src f₁ e \ q '' stdSimplexBoundary 2 ⊆
-        frontier (section34CompactVertexBallImage src f₁ w) \ Dj := by
+    have hcore : compactSplitDiskImage src f₁ e \ q '' stdSimplexBoundary 2 ⊆
+        frontier (compactVertexBallImage src f₁ w) \ Dj := by
       rw [← hqb, ← hW.boundary_eq_frontier]
       intro y hy
       exact ⟨hEw hy.1, fun hyD => (hDS hyD).2.2
         (hcut.splitDiskImage_sdiff_subset_interior hf₁ e hy)⟩
-    have hEcl : section34CompactSplitDiskImage src f₁ e ⊆
-        closure (frontier (section34CompactVertexBallImage src f₁ w) \ Dj) := by
+    have hEcl : compactSplitDiskImage src f₁ e ⊆
+        closure (frontier (compactVertexBallImage src f₁ w) \ Dj) := by
       rw [← hq.closure_sdiff_image_stdSimplexBoundary]
       exact closure_mono hcore
     have hboundary := hW.isPLBall_three.isPLSphere_frontier
@@ -125,30 +125,30 @@ theorem exists_compactBigonTraceArc (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {fbl fblBd : CompactSimplexIndex K 3 → Set E3}
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (s : CompactSimplexIndex K 3) {B Bb Dj O : Set E3}
     (hB : IsPLCellOn 1 B Bb) (hDB : Dj ∩ fblBd s = B)
-    (hDS : Dj ⊆ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
+    (hDS : Dj ⊆ frontier (⋃ w, compactVertexBallImage src f₁ w))
     (hO : IsOpen O) (hDO : Dj ⊆ O) :
     ∃ (A : Set E3) (q : (Fin 2 → ℝ) → E3) (W : Set E3),
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 2)) A ∧
-      A ⊆ (fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) ∩ O ∧
+      A ⊆ (fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w)) ∩ O ∧
       Dj ∩ A = B ∧ Disjoint Dj (q '' stdSimplexBoundary 1) ∧
       IsOpen W ∧ Dj ⊆ W ∧ W ⊆ O ∧
-      W ∩ (fblBd s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) = W ∩ A := by
+      W ∩ (fblBd s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w)) = W ∩ A := by
   obtain ⟨-, -, hK'fin, -⟩ := id hcut
-  let _ := finite_section34CompactGraphIndex hK'fin (section34CompactGraphSkeleton K) 1
+  let _ := finite_compactGraphIndex hK'fin (compactGraphSkeleton K) 1
   obtain ⟨-, hf₁, -⟩ := id hgraph
   obtain ⟨hfcell, -, -, -, hcross, -⟩ := id hinv
-  let X := ⋃ w, section34CompactVertexBallImage src f₁ w
+  let X := ⋃ w, compactVertexBallImage src f₁ w
   have hX : IsPolyhedron X := IsPolyhedron.iUnion fun w =>
     (hcut.isPLCellOn_vertexBallImage hf₁ w).isPLBall_three.isPolyhedron
   have hreg : X ⊆ closure (interior X) := by
     intro x hx
     obtain ⟨w, hw⟩ := mem_iUnion.mp hx
     have hW := (hcut.isPLCellOn_vertexBallImage hf₁ w).isPLBall_three
-    have hcl : x ∈ closure (interior (section34CompactVertexBallImage src f₁ w)) := by
+    have hcl : x ∈ closure (interior (compactVertexBallImage src f₁ w)) := by
       rw [hW.closure_interior_of_finrank (by simp)]
       exact hw
     exact closure_mono (interior_mono (subset_iUnion _ w)) hcl
@@ -167,22 +167,22 @@ theorem exists_compactBigonSplittingArc
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {e : CompactEdgeIndex K K'} {B' Bb Dj O : Set E3}
     (hB' : IsPLCellOn 1 B' Bb)
-    (hDB' : Dj ∩ section34CompactSplitDiskImage srcBd f₁ e = B')
+    (hDB' : Dj ∩ compactSplitDiskImage srcBd f₁ e = B')
     (hO : IsOpen O) (hDO : Dj ⊆ O) :
     ∃ (A : Set E3) (q : (Fin 2 → ℝ) → E3) (W : Set E3),
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 2)) A ∧
-      A ⊆ section34CompactSplitDiskImage srcBd f₁ e ∩ O ∧
+      A ⊆ compactSplitDiskImage srcBd f₁ e ∩ O ∧
       Dj ∩ A = B' ∧ Disjoint Dj (q '' stdSimplexBoundary 1) ∧
       IsOpen W ∧ Dj ⊆ W ∧ W ⊆ O ∧
-      W ∩ section34CompactSplitDiskImage srcBd f₁ e = W ∩ A := by
+      W ∩ compactSplitDiskImage srcBd f₁ e = W ∩ A := by
   obtain ⟨-, hf₁, -⟩ := id hgraph
   have hcircle := (hcut.isPLCellOn_splitDiskImage hf₁ e).isPLSphere_one_of_two
   obtain ⟨b, hb, -⟩ := hB'.exists_isPLHomeomorphOn_stdSimplex
-  have hDF : Dj ∩ (⋃ _ : Unit, section34CompactSplitDiskImage srcBd f₁ e) = B' := by
+  have hDF : Dj ∩ (⋃ _ : Unit, compactSplitDiskImage srcBd f₁ e) = B' := by
     rwa [iUnion_const]
   obtain ⟨A, q, W, hq, hA, hDA, hends, hW, hDW, hWO, hWA⟩ :=
     exists_arc_neighborhood_of_finite_circle_union
-      (fun _ : Unit => section34CompactSplitDiskImage srcBd f₁ e) (fun _ => hcircle)
+      (fun _ : Unit => compactSplitDiskImage srcBd f₁ e) (fun _ => hcircle)
       (fun i j hij => (hij (Subsingleton.elim i j)).elim) ⟨b, hb⟩ hDF hO hDO
   simp only [iUnion_const] at hA hWA
   exact ⟨A, q, W, hq, hA, hDA, hends, hW, hDW, hWO, hWA⟩

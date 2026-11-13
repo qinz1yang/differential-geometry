@@ -3051,7 +3051,7 @@ theorem exists_enhancedSurgeryProfile_with_frontier_collar_cover_of_slots (P : O
           (∀ j, Rc.delta j ≤ 1 / 2) ∧
           ∀ j, QA * R k < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale) :
     DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g :=
-  DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v7twoCollar_contracts P g
+  DifferentialGeometry.RicciFlow.LongTime.enhanced_surgery_full_existence_of_two_level_collar_contracts P g
     (DifferentialGeometry.RicciFlow.LongTime.hspineTwoLevelTime_of_hnzero P g hnzero)
     (twoLevelTimeCollar_of_kernel_alternatives P g hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel
         Qtsel hmono Cgsel hgapJ hgapJ8 hgapJF hgapJF8 hmargin hrecords hpinch hderivL hgradL hdistLA

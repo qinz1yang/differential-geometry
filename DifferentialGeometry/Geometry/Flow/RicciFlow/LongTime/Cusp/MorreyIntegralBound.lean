@@ -31,11 +31,11 @@ theorem AnalyticSurgeryProfile.integral_bound_of_confined_morrey
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ) :
     let U : Opens (postStage F.observation t).Carrier :=
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
+    let δ : (postStage F.observation t).Carrier → ℝ := fun x => smoothCutoff a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
       (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
-      fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
+      fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
       IsSmoothEmbeddedLoop (E := EuclideanSpace ℝ (Fin 3)) γU →

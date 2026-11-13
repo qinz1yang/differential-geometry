@@ -27,7 +27,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_current_seam_marked_band_filling
+theorem current_seam_marked_band_filling
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -75,25 +75,25 @@ theorem section34_current_seam_marked_band_filling
     intro x hx
     exact hT (hsecond.symm.subset (hseams hx).1).2
   obtain ⟨N, C, f, α, β, hN, -, hCdis, htarget, hcf⟩ :=
-    exists_section34_current_paired_filling_seam_neighborhoods hprep hpack e hi hj hij hP hu
+    exists_current_paired_filling_seam_neighborhoods hprep hpack e hi hj hij hP hu
       hcell Ψ hfix hcellB hRint hclosedR hregR hconnR hfront hfirst hsecond hseams
       isOpen_interior hJO
   have hfamily : ∀ k,
       IsPolyhedron (C k) ∧ C k ⊆ interior P ∧
       IsCylindricalDiagram (f k) spliceSquare (C k) ∧
       (∀ x ∈ spliceSquare, f k (x, 0) = f k (x, 1)) ∧
-      u '' (f k '' section34MarkedAxis) = ![Pg e i, Pg e j] k ∧
-      u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
+      u '' (f k '' markedAxis) = ![Pg e i, Pg e j] k ∧
+      u '' (f k '' (markedRibbon 0 ∪ markedRibbon 2)) =
         u '' C k ∩ G (ends e).1 '' CpBd (ends e).1 ∧
-      u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+      u '' (f k '' (markedRibbon 1 ∪ markedRibbon 3)) =
         u '' C k ∩ Ψ '' (G (ends e).2 '' CpBd (ends e).2) ∧
-      (∀ l : Fin 4, u '' (f k '' section34MarkedRibbon l) = u '' C k ∩
+      (∀ l : Fin 4, u '' (f k '' markedRibbon l) = u '' C k ∩
         ![G (ends e).1 '' CpBd (ends e).1 ∩ Ψ '' (G (ends e).2 '' Cp (ends e).2),
           Ψ '' (G (ends e).2 '' CpBd (ends e).2) ∩ G (ends e).1 '' Cp (ends e).1,
           G (ends e).1 '' CpBd (ends e).1 \ interior (Ψ '' (G (ends e).2 '' Cp (ends e).2)),
           Ψ '' (G (ends e).2 '' CpBd (ends e).2) \ interior (G (ends e).1 '' Cp (ends e).1)] l) ∧
       u '' C k ⊆ interior (Sp e) ∧ ![Pg e i, Pg e j] k ⊆ interior (u '' C k) ∧
-      f k '' (section34CrossingQuadrant (α k) (β k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R.space := by
+      f k '' (crossingQuadrant (α k) (β k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R.space := by
     intro k
     have hindex : Pg e (![i, j] k) = ![Pg e i, Pg e j] k := by fin_cases k <;> rfl
     obtain ⟨hC, hCP, hf, hfends, haxis, hA, hB, hpages, hCN, hJC, hquad⟩ := hcf k

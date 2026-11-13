@@ -27,7 +27,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_simultaneous_empty_bands
+theorem exists_simultaneous_empty_bands
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -65,9 +65,9 @@ theorem exists_section34_simultaneous_empty_bands
         Disjoint ((u ∘ g) '' (stdSimplexBoundary 2 ×ˢ Ioo (0 : ℝ) 1))
           (G (ends e).1 '' CpBd (ends e).1) := by
   obtain ⟨σA, A₀, A₁, hcapA, -, -, hdisA, hleftA, hrightA, hbandsA⟩ :=
-    exists_section34_piercing_first_ordered_bands hprep hpack e hess
+    exists_piercing_first_ordered_bands hprep hpack e hess
   obtain ⟨σB, B₀, B₁, -, -, -, -, -, -, P, u, g, hchosen, hside⟩ :=
-    exists_section34_adjacent_band_family_interior hprep hpack e hlt hanchors hess
+    exists_adjacent_band_family_interior hprep hpack e hlt hanchors hess
   have hbandA (i j : Fin (cnt e)) (hij : i < j) :
       A₁ i ∩ A₀ j ⊆ G (ends e).1 '' Aa e := by
     obtain ⟨P', u', f', -, -, -, -, -, himage, hsub, -⟩ := hbandsA i j hij
@@ -86,7 +86,7 @@ theorem exists_section34_simultaneous_empty_bands
     obtain ⟨-, huk, -, hgk, hgkP, -, hBk, hgk₀, hgk₁, -, hemptyk, -⟩ := hchosen k.val hk
     have hmaps : MapsTo (g k.val) (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) (P k.val) :=
       fun x hx => hgkP ⟨x, hx, rfl⟩
-    apply section34_sorted_matching_bands_not_interleaved hprep hpack e σA.injective
+    apply sorted_matching_bands_not_interleaved hprep hpack e σA.injective
       (i := σA.symm (σB i)) (j := σA.symm (σB j))
       (k := σA.symm (σB k)) (l := σA.symm (σB l))
       (fun r => hess (σA r).val (σA r).isLt) hui hgi hgiP hTi ?_ ?_ hemptyi

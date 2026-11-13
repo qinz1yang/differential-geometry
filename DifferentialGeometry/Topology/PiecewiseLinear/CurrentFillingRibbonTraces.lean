@@ -29,22 +29,22 @@ theorem exists_filling_ribbon_traces_of_cell_contacts
     {f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
     (hC : ∀ k, IsPolyhedron (C k)) (hCP : ∀ k, C k ⊆ interior P)
     (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
-    (haxis : ∀ k, u '' (f k '' section34MarkedAxis) = ![J₀, J₁] k)
-    (hfirst : ∀ k, u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
+    (haxis : ∀ k, u '' (f k '' markedAxis) = ![J₀, J₁] k)
+    (hfirst : ∀ k, u '' (f k '' (markedRibbon 0 ∪ markedRibbon 2)) =
       u '' C k ∩ As)
-    (hsecond : ∀ k, u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+    (hsecond : ∀ k, u '' (f k '' (markedRibbon 1 ∪ markedRibbon 3)) =
       u '' C k ∩ Bs)
-    (hpages : ∀ k, ∀ l : Fin 4, u '' (f k '' section34MarkedRibbon l) = u '' C k ∩
+    (hpages : ∀ k, ∀ l : Fin 4, u '' (f k '' markedRibbon l) = u '' C k ∩
       ![As ∩ B,
         Bs ∩ A,
         As \ interior (B),
         Bs \ interior (A)] l)
     (hJC : ∀ k, ![J₀, J₁] k ⊆ interior (u '' C k))
     (hends : ∀ k, ∀ p ∈ spliceSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
-    (hquad : ∀ k, f k '' (section34CrossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) =
+    (hquad : ∀ k, f k '' (crossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) =
       C k ∩ R.space) (hdis : Disjoint (C 0) (C 1)) :
-    let J := (f 0 '' section34MarkedAxis) ∪ (f 1 '' section34MarkedAxis)
-    let B := fun k => f k '' (section34CornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1)
+    let J := (f 0 '' markedAxis) ∪ (f 1 '' markedAxis)
+    let B := fun k => f k '' (cornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1)
     ∃ (c : ℝ) (L : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
       (W : Set (EuclideanSpace ℝ (Fin 3)))
       (ρ : EuclideanSpace ℝ (Fin 3) × ℝ → EuclideanSpace ℝ (Fin 3)),
@@ -56,19 +56,19 @@ theorem exists_filling_ribbon_traces_of_cell_contacts
       IsPLHomeomorphOn ρ (frontier R.space ×ˢ Icc (0 : ℝ) c) W ∧
       (∀ x ∈ frontier R.space, ρ (x, 0) = x) ∧ W ∩ R.space = frontier R.space ∧
       MapsTo ρ (frontier R.space ×ˢ Ioc (0 : ℝ) c) (interior P \ R.space) ∧
-      (∀ k, ∀ p ∈ section34CornerBase (a k) (b k), ∀ s ∈ Icc (0 : ℝ) 1,
+      (∀ k, ∀ p ∈ cornerBase (a k) (b k), ∀ s ∈ Icc (0 : ℝ) 1,
         f k (p, s) ∈ L.space → ∀ t ∈ Icc (0 : ℝ) c,
-          ρ (f k (p, s), t) = f k (section34CornerExteriorPush (a k) (b k) (p, t), s) ∧
+          ρ (f k (p, s), t) = f k (cornerExteriorPush (a k) (b k) (p, t), s) ∧
           (u (ρ (f k (p, s), t)) ∈ As ↔
             p.2 = (if b k then t / 2 else -t / 2)) ∧
           (u (ρ (f k (p, s), t)) ∈ Bs ↔
             p.1 = (if a k then t / 2 else -t / 2))) ∧
       (∀ x ∈ frontier R.space, ∀ t ∈ Ioc (0 : ℝ) c,
         (u (ρ (x, t)) ∈ As ↔
-          ∃ k p s, p ∈ section34CornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
+          ∃ k p s, p ∈ cornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
             x = f k (p, s) ∧ x ∈ L.space ∧ p.2 = (if b k then t / 2 else -t / 2)) ∧
         (u (ρ (x, t)) ∈ Bs ↔
-          ∃ k p s, p ∈ section34CornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
+          ∃ k p s, p ∈ cornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
             x = f k (p, s) ∧ x ∈ L.space ∧ p.1 = (if a k then t / 2 else -t / 2))) ∧
       ∀ t ∈ Ioc (0 : ℝ) c,
         (u ∘ ρ) '' (frontier R.space ×ˢ {t}) ∩ As =
@@ -86,14 +86,14 @@ theorem exists_filling_ribbon_traces_of_cell_contacts
     paired_filling_model_regions_of_cell_contacts hcellA hcellB hP hu R hR hsolid hRint
       hfront hcontactA hcontactB hJDF hC hCP hf haxis hfirst hsecond hpages hJC
   have hbase (k : Fin 2) :
-      f k '' (section34CornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1) ⊆ frontier R.space := by
+      f k '' (cornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1) ⊆ frontier R.space := by
     obtain ⟨_, -, -, -, -, -, hB, -⟩ :=
       (hf k).exists_crossing_corner_collar_outside_filling (hends k) (a k) (b k)
         (hcanonical k).1 (hcanonical k).2.1 (hcanonical k).2.2.1 hX hY hclosedR
         (hquad k) hRX hRY
     exact hB.symm.subset.trans inter_subset_right
   have hLn (k : Fin 2) :
-      L.space ∈ 𝓝ˢ[frontier R.space] (f k '' section34MarkedAxis) := by
+      L.space ∈ 𝓝ˢ[frontier R.space] (f k '' markedAxis) := by
     rw [nhdsSetWithin, Filter.mem_inf_principal, mem_nhdsSet_iff_forall]
     intro x hx
     apply Filter.mem_inf_principal.mp
@@ -115,11 +115,11 @@ theorem exists_filling_ribbon_traces_of_cell_contacts
       f k ((0, if b k then t / 2 else -t / 2), s) ∈ L.space ∧
       f k ((if a k then t / 2 else -t / 2, 0), s) ∈ L.space := by
     have hp₀ : (0, if b k then (1 : ℝ) / 2 else -1 / 2) ∈
-        section34CornerBase (a k) (b k) := by
+        cornerBase (a k) (b k) := by
       right
       cases b k <;> norm_num
     have hp₁ : (if a k then (1 : ℝ) / 2 else -1 / 2, 0) ∈
-        section34CornerBase (a k) (b k) := by
+        cornerBase (a k) (b k) := by
       left
       cases a k <;> norm_num
     have hh₀ := hshort k _ hp₀ s hs t ⟨ht.1.le, ht.2.trans (hdt k)⟩
@@ -152,7 +152,7 @@ theorem exists_filling_ribbon_traces_of_cell_contacts
   · intro x hx t ht
     exact hfull x hx t ⟨ht.1, ht.2.trans hdc⟩
   · intro t ht
-    exact section34_whole_collar_level_ribbon_traces a b ht.1 (ht.2.trans (hdc.trans hc1))
+    exact whole_collar_level_ribbon_traces a b ht.1 (ht.2.trans (hdc.trans hc1))
       hbase (hfeet t ht)
       (fun k p hp s hs hx => (hread k p hp s hs hx t ⟨ht.1.le, ht.2.trans hdc⟩).1)
       (fun x hx => hfull x hx t ⟨ht.1, ht.2.trans hdc⟩)

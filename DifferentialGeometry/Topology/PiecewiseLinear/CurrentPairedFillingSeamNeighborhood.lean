@@ -44,7 +44,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_current_paired_filling_seam_neighborhoods
+theorem exists_current_paired_filling_seam_neighborhoods
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -71,18 +71,18 @@ theorem exists_section34_current_paired_filling_seam_neighborhoods
       Disjoint (u '' C 0) (u '' C 1) ∧ ∀ k,
       IsPolyhedron (C k) ∧ C k ⊆ interior P ∧ IsCylindricalDiagram (f k) spliceSquare (C k) ∧
       (∀ x ∈ spliceSquare, f k (x, 0) = f k (x, 1)) ∧
-      u '' (f k '' section34MarkedAxis) = Pg e (![i, j] k) ∧
-      u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
+      u '' (f k '' markedAxis) = Pg e (![i, j] k) ∧
+      u '' (f k '' (markedRibbon 0 ∪ markedRibbon 2)) =
         u '' C k ∩ G (ends e).1 '' CpBd (ends e).1 ∧
-      u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+      u '' (f k '' (markedRibbon 1 ∪ markedRibbon 3)) =
         u '' C k ∩ Ψ '' (G (ends e).2 '' CpBd (ends e).2) ∧
-      (∀ l : Fin 4, u '' (f k '' section34MarkedRibbon l) = u '' C k ∩
+      (∀ l : Fin 4, u '' (f k '' markedRibbon l) = u '' C k ∩
         ![G (ends e).1 '' CpBd (ends e).1 ∩ Ψ '' (G (ends e).2 '' Cp (ends e).2),
           Ψ '' (G (ends e).2 '' CpBd (ends e).2) ∩ G (ends e).1 '' Cp (ends e).1,
           G (ends e).1 '' CpBd (ends e).1 \ interior (Ψ '' (G (ends e).2 '' Cp (ends e).2)),
           Ψ '' (G (ends e).2 '' CpBd (ends e).2) \ interior (G (ends e).1 '' Cp (ends e).1)] l) ∧
       u '' C k ⊆ N k ∧ Pg e (![i, j] k) ⊆ interior (u '' C k) ∧
-      f k '' (section34CrossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R := by
+      f k '' (crossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R := by
   classical
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hpoly, hdis, -⟩ := id hpack
   have hclosed (k : ℕ) (hk : k < cnt e) : IsClosed (Pg e k) := by
@@ -108,7 +108,7 @@ theorem exists_section34_current_paired_filling_seam_neighborhoods
     fin_cases k
     · exact fun x hx => hfix x (Or.inl hx)
     · exact fun x hx => hfix x (Or.inr hx)
-  have hex (k : Fin 2) := exists_section34_current_filling_seam_neighborhood hprep hpack e
+  have hex (k : Fin 2) := exists_current_filling_seam_neighborhood hprep hpack e
     (hindex k) hP hu hmodel Ψ (hfix' k) hcellB hRint hclosedR hregR hconnR
     hfront hcontactA hcontactB (hfaces k) (hN k).1 (hN k).2.1
   choose C f a b hcf using hex

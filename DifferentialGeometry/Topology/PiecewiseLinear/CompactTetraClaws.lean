@@ -180,7 +180,7 @@ theorem CompactCutFrame.exists_edgeIndex_mem_subset_segment
     have hqseg : q ∈ segment ℝ u v := he' (subset_convexHull ℝ _ hq)
     have hqK' : ({q} : Finset E3) ∈ K'.faces :=
       K'.down_closed e'.2.1 (Finset.singleton_subset_iff.mpr hq) (Finset.singleton_nonempty q)
-    obtain ⟨wq, hwq⟩ := exists_section34CompactVertexIndex_eq_singleton hqK'
+    obtain ⟨wq, hwq⟩ := exists_compactVertexIndex_eq_singleton hqK'
       (e'.2.2.2 (subset_convexHull ℝ _ hq))
     obtain ⟨j, hj, hjq⟩ := hsurj wq ⟨q, hqseg, hwq⟩
     have hj0 : j ≠ 0 := by
@@ -249,7 +249,7 @@ theorem CompactCutFrame.mem_segment_of_mem_claw_of_mem_claw
     · rw [Finset.mem_singleton.mp hz]
       exact hp't
   obtain ⟨x, hx, y, hy, hxy, hconv⟩ :=
-    exists_segment_of_incident_section34CompactEdgeIndex hsub ht e hinc
+    exists_segment_of_incident_compactEdgeIndex hsub ht e hinc
   have hq : ∀ {q : E3}, q ∈ e.1 → ∀ {u v : E3}, convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ u v →
       q ∈ segment ℝ u v := fun hq _ _ h => h (subset_convexHull ℝ _ hq)
   have hnot : ∀ {q : E3},

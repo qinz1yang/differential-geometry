@@ -32,7 +32,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {ε : VertexIndex 𝒦 𝒦' → ℝ}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_image_vertexBall_subset_Q
+theorem image_vertexBall_subset_Q
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends
       Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (w : VertexIndex 𝒦 𝒦') :
@@ -40,7 +40,7 @@ theorem section34_image_vertexBall_subset_Q
   obtain ⟨-, -, hsubs, -, -, -, hCcQ, -⟩ := hprep
   exact (image_mono (hsubs w).1).trans ((hCcQ w).trans interior_subset)
 
-theorem section34_vertex_carrier_connected
+theorem vertex_carrier_connected
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends
@@ -64,12 +64,12 @@ theorem section34_vertex_carrier_connected
     (hcell (.vertexBall w)).isConnected.image h hcont
   have hDvConn : IsConnected (Dv w) := (hDv w).isConnected
   obtain ⟨y, hy₁, hy₂⟩ :=
-    section34_source_target_vertex_interiors_meet hU hh hframe hsep hDvsub
+    source_target_vertex_interiors_meet hU hh hframe hsep hDvsub
       hDv hDvQ hQlf hDnbhd w
   have hinter : (h '' src (.vertexBall w) ∩ Dv w).Nonempty := by
     obtain ⟨x, hx, rfl⟩ := hy₁
     exact ⟨h x, ⟨x, interior_subset hx, rfl⟩, interior_subset hy₂⟩
   exact ⟨hsrcConn.union hinter hDvConn,
-    union_subset (section34_image_vertexBall_subset_Q hprep w) (hDvQ w)⟩
+    union_subset (image_vertexBall_subset_Q hprep w) (hDvQ w)⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

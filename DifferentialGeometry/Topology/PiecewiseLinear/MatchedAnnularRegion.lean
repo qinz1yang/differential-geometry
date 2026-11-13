@@ -27,7 +27,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_matched_annular_region
+theorem exists_matched_annular_region
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -90,7 +90,7 @@ theorem exists_section34_matched_annular_region
         hxA).elim
     · exact fun _ hx => ⟨hendD hx, (union_subset (hJB i hi) (hJB j hj)) hx⟩
   obtain ⟨PF, uF, ψ, -, huF, hψ, hψP, hFA, hFzero, hFone, hDF, hFT, hcert⟩ :=
-    exists_section34_matching_annular_band hprep hpack e hi hj hij hiess hjess
+    exists_matching_annular_band hprep hpack e hi hj hij hiess hjess
       (hDT.trans (inter_subset_right.trans interior_subset)) htrace
   let F := (uF ∘ ψ) '' L
   have hDpoly : IsPolyhedron (φ '' L) :=
@@ -119,7 +119,7 @@ theorem exists_section34_matched_annular_region
     rw [← image_comp]
     exact hFA.trans hAB
   obtain ⟨P, u, R, hP, hu, hCc, hRfin, hR, hfront, hreg, hint, hext, hRP, hRT,
-    hcontact, hsecond⟩ := exists_section34_annular_filling_with_interior_second_contact
+    hcontact, hsecond⟩ := exists_annular_filling_with_interior_second_contact
       hprep hpack e hDu hFu hφ hψ hDint hFT' hFbound
       (by simpa only [← image_comp, hendsD] using hDF) (hendsD.trans hendsF.symm)
   have hmapψ : MapsTo ψ L PF := fun x hx => hψP ⟨x, hx, rfl⟩
@@ -127,10 +127,10 @@ theorem exists_section34_matched_annular_region
     (huF.continuousOn.comp hψ.isPiecewiseAffineOn.continuousOn hmapψ)
     (fun x hx y hy hxy => hψ.bijOn.injOn hx hy (huF.injOn (hmapψ hx) (hmapψ hy) hxy))
   rw [hFzero, hFone] at hFann
-  have hrims := section34_first_rims_subset_inner_frontier hprep hpack e
+  have hrims := first_rims_subset_inner_frontier hprep hpack e
   have hJdis : Disjoint (Pg e i ∪ Pg e j) (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)) :=
     disjoint_interior_frontier.mono (hendD.trans (hDT.trans inter_subset_right)) hrims
-  have hann := (section34_piercing_annuli hprep hpack e).1
+  have hann := (piercing_annuli hprep hpack e).1
   obtain ⟨hc⟩ := ((hCp (ends e).1).image (hG (ends e).1)).nonempty_chartedSpace_boundary
   let _ := hc
   rw [image_union] at hJdis

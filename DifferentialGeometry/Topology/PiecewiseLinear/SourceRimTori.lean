@@ -85,7 +85,7 @@ variable {M₁ M₂ : Type*} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
   [TopologicalSpace M₂] [ChartedSpace E3 M₂] {U : Set M₁} {h : M₁ → M₂}
 
 open Classical in
-theorem exists_section34_source_rim_torus
+theorem exists_source_rim_torus
     (hU : IsOpen U) (hh : IsEmbedding (U.domRestrict h))
     (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) (hK : IsCombinatorialManifold 3 𝒦.complex)
     (s : SimplexIndex 𝒦 3) (c : OpenPartialHomeomorph M₂ E3)
@@ -189,7 +189,7 @@ variable {A : Type} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensiona
   [MetricSpace Y] [ChartedSpace E3 Y] {V : Set X} {g : X → Y}
 
 open Classical in
-theorem exists_section34_source_rim_tori
+theorem exists_source_rim_tori
     (hV : IsOpen V) (hg : IsEmbedding (V.domRestrict g))
     (𝒦 : LocallyFinitePLPieceIn A 3 X V) (hK : IsCombinatorialManifold 3 𝒦.complex)
     {η : X → ℝ} {H : Finset A → Set Y} (hH : CarrierControl V 𝒦 g η H) :
@@ -214,7 +214,7 @@ theorem exists_section34_source_rim_tori
     apply image_mono
     obtain ⟨a, ha⟩ := 𝒦.complex.nonempty_of_mem_faces s.2.1
     exact fun x hx => mem_iUnion₂.mpr ⟨a, ha, mem_iUnion₂.mpr ⟨s.1, ⟨s.2.1, ha⟩, hx⟩⟩
-  have htorus := fun s => exists_section34_source_rim_torus hV hg 𝒦 hK s (ct s) (hbody s)
+  have htorus := fun s => exists_source_rim_torus hV hg 𝒦 hK s (ct s) (hbody s)
   choose Sd O hspine hOopen hRO hOV hOct hOSd using htorus
   exact ⟨ct, Sd, O, fun s => ⟨hct s, hHct s⟩, hspine, hOopen, hRO, hOV, hOct, hOSd⟩
 

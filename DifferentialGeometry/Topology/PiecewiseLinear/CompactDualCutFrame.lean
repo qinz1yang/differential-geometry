@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem section34CompactCutFrame_compactDual
+theorem compactCutFrame_compactDual
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hint : K.space ⊆ interior M.space) :
@@ -46,7 +46,7 @@ theorem section34CompactCutFrame_compactDual
       (compactDualSplitDisk_inter_convexHull_eq_empty M K hKM e hs hes)) x
       ⟨hxE, hres s hxR⟩
   refine ⟨rfl, hfin, hfin, hK, IsSubdivision.refl K,
-    IsCombinatorialManifoldWithBoundary.section34CompactLinkCondition hfin hK,
+    IsCombinatorialManifoldWithBoundary.compactLinkCondition hfin hK,
     hcell, hbd, hinter, hdim, ?_, compactDualCutCell_faceArc M K hKM,
     compactDualCutCell_markedPoint M K hKM, compactDualCutCell_patch M K hKM,
     compactDualCutCell_edgeArc M K hKM, compactDualCutCell_outerFace M K hKM hM,
@@ -83,7 +83,7 @@ theorem IsPLBall.exists_compactDualCutFrame {C V : Set E3}
   have hK : IsCombinatorialManifoldWithBoundary 3 K :=
     hKB.isCombinatorialManifoldWithBoundary
   refine ⟨M, K, hKM, hMfin, hM, hMV, hint, hKC, hmesh, ?_⟩
-  have hcut := section34CompactCutFrame_compactDual M K hKM hM hK (hKC.symm ▸ hint)
+  have hcut := compactCutFrame_compactDual M K hKM hM hK (hKC.symm ▸ hint)
   have hKC' : K.space = C := hKC
   exact hKC' ▸ hcut
 

@@ -66,8 +66,8 @@ theorem SeamMarkedBandFilling.exists_crosscut_neighborhood_avoiding
   let N := Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)
   let d := min (b 0) (b 1)
   let γ := fun (k : Fin 2) (t : ℝ) => θ k (t / 2 + 1 / 2, 0)
-  let η₀ := fun (k : Fin 2) (t : ℝ) => section34SquareShellFlatten c (γ k (-t / 2), t)
-  let η₁ := fun (k : Fin 2) (t : ℝ) => section34SquareShellFlatten c (γ k (t / 2), t)
+  let η₀ := fun (k : Fin 2) (t : ℝ) => squareShellFlatten c (γ k (-t / 2), t)
+  let η₁ := fun (k : Fin 2) (t : ℝ) => squareShellFlatten c (γ k (t / 2), t)
   let X := A₀ ∪ (η₀ 0 '' Icc 0 c ∪ η₀ 1 '' Icc 0 c)
   let Y := A₁ ∪ (η₁ 0 '' Icc 0 c ∪ η₁ 1 '' Icc 0 c)
   obtain ⟨hd, hdb, hγ, hγbd, hγzero, hdis⟩ := synchronized_base_arcs

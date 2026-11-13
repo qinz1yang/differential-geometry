@@ -45,7 +45,7 @@ private theorem exists_vertex_scales_below_edge_bounds
       ∃ r : ℝ, 0 < r ∧ r < cap w ∧
         ∀ e, w = (ends e).1 ∨ w = (ends e).2 → r < d e := by
     let I := {e : EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
-    let _ : Finite I := section34_incident_edges_finite hends w
+    let _ : Finite I := incident_edges_finite hends w
     let b : Option I → ℝ := fun i => i.elim (cap w) (fun e => d e.1)
     have hb : ∀ i, 0 < b i := by
       intro i
@@ -69,7 +69,7 @@ private theorem isCompact_cell_boundary {S B : Set M₁} (hS : IsPLCellOn 3 S B)
   rintro _ ⟨x, hx, rfl⟩
   exact hr.bijOn.mapsTo hx.1
 
-theorem exists_section34_inner_end_stability_scales
+theorem exists_inner_end_stability_scales
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :
@@ -193,7 +193,7 @@ private theorem exists_trace_interior_stability_scales_at_endpoint
     (fun x hx => (hGdist _ x hx).trans (hδd _ e (Or.inl rfl)))
     (fun x hx => (hGdist _ x hx).trans (hδd _ e (Or.inr rfl)))
 
-theorem exists_section34_trace_interior_stability_scales
+theorem exists_trace_interior_stability_scales
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :
@@ -207,7 +207,7 @@ theorem exists_section34_trace_interior_stability_scales
   exact exists_trace_interior_stability_scales_at_endpoint (fun e => (ends e).1)
     (fun _ => Or.inl rfl) hh hprep
 
-theorem exists_section34_second_trace_interior_stability_scales
+theorem exists_second_trace_interior_stability_scales
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :

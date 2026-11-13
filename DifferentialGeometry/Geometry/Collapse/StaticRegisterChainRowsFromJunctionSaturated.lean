@@ -49,7 +49,7 @@ def finalExitAtZ
     (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
     (S.circleCutFactsOfSaturation B hT hεr A (S.zeroDomainExit hεr) Htail hsat)
 
-theorem closed_rows_gate4
+theorem closed_rows_of_face_descent_and_junction_rims
     (X : SlimExit (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut)
     (hsat : (S.stagesAtZ B hT hεr A).cut.M₃ = (S.stagesAtZ B hT hεr A).cut.circleRegion)
     (faces : JunctionFaceExitWithCharts (S.stagesAtZ B hT hεr A)

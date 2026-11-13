@@ -27,7 +27,7 @@ theorem compactExterior_of_ballBuffers
     (hwB : ∀ t w, Incident w.1 t.1 → tgtV w ⊆ h '' B t) :
     CompactExterior K K h tgtV (fun s => h '' convexHull ℝ (s.1 : Set E3)) := by
   intro t w hwt y hy
-  have hobs : section34CompactTetraObstacle tgtV
+  have hobs : compactTetraObstacle tgtV
       (fun s => h '' convexHull ℝ (s.1 : Set E3)) t ⊆ h '' B t := by
     apply union_subset
     · refine iUnion₂_subset fun p hp => ?_
@@ -62,18 +62,18 @@ theorem exists_compactExteriorNeighborhoods
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
     (hKint : K.space ⊆ interior M.space) {V : Set E3} (hV : IsOpen V)
     (hMV : M.space ⊆ V) {h : E3 → E3} (hh : ContinuousOn h V) (hinj : InjOn h V) :
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     ∃ W : E3 → Set E3, (∀ v, IsOpen (W v)) ∧
       (∀ v ∈ K.vertices, h '' (graphDualCell M L v).space ⊆ W v) ∧
       ∀ f : E3 → E3, (∀ v ∈ K.vertices, f '' (graphDualCell M L v).space ⊆ W v) →
         CompactExterior K K h
-          (section34CompactVertexBallImage (compactDualCutCell M K hKM) f)
+          (compactVertexBallImage (compactDualCutCell M K hKM) f)
           (fun s => h '' convexHull ℝ (s.1 : Set E3)) := by
   let : DecidableEq E3 := Classical.decEq E3
   dsimp only
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let _ : Finite (CompactSimplexIndex K 4) :=
-    finite_section34CompactSimplexIndex ((Set.toFinite M.faces).subset hKM) 4
+    finite_compactSimplexIndex ((Set.toFinite M.faces).subset hKM) 4
   choose B hB hBM hAB hBF using
     fun t => exists_compactTetraExteriorBuffer M K hM hKM hKint t
   have hBV (t : CompactSimplexIndex K 4) : B t ⊆ V :=

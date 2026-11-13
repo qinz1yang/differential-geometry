@@ -31,7 +31,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_removal_step_of_inner_first_motion
+theorem removal_step_of_inner_first_motion
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -52,35 +52,35 @@ theorem section34_removal_step_of_inner_first_motion
           G' (ends e).2 '' Bb e = G (ends e).2 '' Bb e := by
   have hrim : Disjoint K (G (ends e₀).1 '' (Ab₀ e₀ ∪ Ab₁ e₀)) :=
     disjoint_interior_frontier.mono hKT
-      (section34_first_rims_subset_inner_frontier hprep hpack e₀)
+      (first_rims_subset_inner_frontier hprep hpack e₀)
   have hfixRims : EqOn φ id (G (ends e₀).1 '' (Ab₀ e₀ ∪ Ab₁ e₀)) :=
     fun _ hx => hfix (disjoint_right.mp hrim hx)
-  obtain ⟨x, hx⟩ := section34_modified_first_boundary_trace_nonempty hprep hpack e₀ φ hfixRims
+  obtain ⟨x, hx⟩ := modified_first_boundary_trace_nonempty hprep hpack e₀ φ hfixRims
   obtain ⟨j, -⟩ := mem_iUnion.mp (hcancel.subset hx)
   have hne : I.Nonempty := ⟨j.1, j.2⟩
   let a := (ends e₀).1
   let b := (ends e₀).2
-  let G' := section34VertexModification G a φ
-  have hTS := section34_inner_tube_subset_interior_outer hprep hpack e₀
+  let G' := vertexModification G a φ
+  have hTS := inner_tube_subset_interior_outer hprep hpack e₀
   have hKS : K ⊆ interior (Sp e₀) := hKT.trans (interior_subset.trans hTS)
   have hfixS : EqOn φ id (interior (Sp e₀))ᶜ :=
     hfix.mono (compl_subset_compl.mpr hKS)
   have hfixT : EqOn φ id (interior (Tp e₀))ᶜ :=
     hfix.mono (compl_subset_compl.mpr hKT)
   have hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)} :=
-    fun w x hx => section34VertexModification_eqOn G a φ hfixS w hx.2
+    fun w x hx => vertexModification_eqOn G a φ hfixS w hx.2
   have hin : ∀ w, ∀ x ∈ Cp w, G w x ∈ interior (Sp e₀) → G' w x ∈ interior (Sp e₀) :=
-    fun w x _ hx => (section34VertexModification_mem_iff G a φ hfixS w x).mpr hx
-  have hQ' := section34VertexModification_carrier hprep hpack e₀ φ hfixS
-  have hSn' := section34VertexModification_cross_carriers hprep hpack e₀ φ hfixS
-  have htubes := section34VertexModification_tube_images hprep hpack e₀ φ hfixT
+    fun w x _ hx => (vertexModification_mem_iff G a φ hfixS w x).mpr hx
+  have hQ' := vertexModification_carrier hprep hpack e₀ φ hfixS
+  have hSn' := vertexModification_cross_carriers hprep hpack e₀ φ hfixS
+  have htubes := vertexModification_tube_images hprep hpack e₀ φ hfixT
   obtain ⟨-, hCc, -, -, -, -, -, -, hends, -, -, -, hSnCc, -, hAa, hBb, -⟩ := id hprep
   obtain ⟨hG, -, -, htube, -, -, hmeetOld, hsideOld, hBbOld, -, -, -, -, -, -, -, -, hPg,
     hdis, hcross, -⟩ := id hpack
-  have hGa : G' a = φ ∘ G a := section34VertexModification_self G a φ
-  have hGb : G' b = G b := section34VertexModification_of_ne G a φ (hends e₀).1.symm
+  have hGa : G' a = φ ∘ G a := vertexModification_self G a φ
+  have hGb : G' b = G b := vertexModification_of_ne G a φ (hends e₀).1.symm
   have hGother {w : VertexIndex 𝒦 𝒦'} (hw : w ≠ a) : G' w = G w :=
-    section34VertexModification_of_ne G a φ hw
+    vertexModification_of_ne G a φ hw
   have hSpCc : Sp e₀ ⊆ G a '' Cc a := by
     rw [(htube e₀).1]
     exact image_mono (hSnCc e₀ a (Or.inl rfl))
@@ -141,7 +141,7 @@ theorem section34_removal_step_of_inner_first_motion
     rw [hGa, hGb, image_comp]
     exact (hcrossc.symm.image_right_of_fixed_neighborhood φ hK.isClosed.isOpen_compl hfix
       (disjoint_right.mp (hkeep j) hyj) hyc).symm
-  have hcomponents := section34_piercing_components_of_inner_first_motion hprep hpack e₀ φ
+  have hcomponents := piercing_components_of_inner_first_motion hprep hpack e₀ φ
     (hfixT.mono (compl_subset_compl.mpr interior_subset))
     (fun x hx => by
       obtain ⟨j, hxj⟩ := mem_iUnion.mp (hcancel.subset ⟨hx.1, image_mono hBB hx.2⟩)

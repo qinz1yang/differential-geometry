@@ -35,7 +35,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {ε : VertexIndex 𝒦 𝒦' → ℝ}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_relative_vertex_signs [FiniteDimensional ℝ Ea]
+theorem exists_relative_vertex_signs [FiniteDimensional ℝ Ea]
     {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3}
     {Sd : SimplexIndex 𝒦 3 → Set E3}
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
@@ -72,9 +72,9 @@ theorem exists_section34_relative_vertex_signs [FiniteDimensional ℝ Ea]
     intro x hx y hy hxy
     exact congrArg Subtype.val (hh.injective (show U.domRestrict h ⟨x, hx⟩ =
       U.domRestrict h ⟨y, hy⟩ from hxy))
-  have hcarrier := section34_vertex_carrier_connected
+  have hcarrier := vertex_carrier_connected
     hU hh hframe hprep hsep hDvsub hDv hDvQ hQlf hDnbhd
-  choose b hb hbQ using exists_section34_vertex_chart hframe htor
+  choose b hb hbQ using exists_vertex_chart hframe htor
   have hHA (w : VertexIndex 𝒦 𝒦') :
       MapsTo h (interior (src (.vertexBall w))) (h '' src (.vertexBall w) ∪ Dv w) :=
     fun x hx => Or.inl ⟨x, interior_subset hx, rfl⟩

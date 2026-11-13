@@ -68,7 +68,7 @@ theorem exists_descentSequence (ht : IsTube K N C D Dbd h N') (hu : u ∈ K.vert
     · obtain ⟨c, hc⟩ := hreturn
       obtain ⟨k, G₀, G₁, hk, hC, hdis, h₀, h₁, he₀, he₁⟩ := hc
       obtain ⟨Z, -, -, hZ, hd, -⟩ :=
-        hY.exists_returning_component_deletion_of_moise267 htw h314 h267 isOpen_interior
+        hY.exists_returning_component_deletion_of_unbounded_complement htw h314 h267 isOpen_interior
           havoid 0 c hC hdis k hk h₀ h₁ he₀ he₁ (F := ∅) (empty_disjoint _)
       exact ⟨Z, hZ,
         hwitness.of_returning_component_deletion hY.surface htw 0 c

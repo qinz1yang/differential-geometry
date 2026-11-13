@@ -172,12 +172,12 @@ theorem isPLBall_closure_tetrahedron_sdiff_graph_derivedNeighborhood_of_subdivis
   rw [hres]
   exact isPLBall_closure_sdiff_derivedNeighborhood_boundary_graph S G hS hGB hGcard
 
-theorem exists_isPLCellOn_section34GraphResidualTetrahedron
+theorem exists_isPLCellOn_graphResidualTetrahedron
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
     [T2Space M] {T T' : LocallyFinitePLPieceIn Ea 3 M U}
     (hsub : IsSubdivision T'.complex T.complex) (hmap : T'.map = T.map)
     (t : SimplexIndex T 4) :
-    ∃ B, IsPLCellOn 3 (section34GraphResidualCell T T' t.1) B := by
+    ∃ B, IsPLCellOn 3 (graphResidualCell T T' t.1) B := by
   classical
   let N := (derivedNeighborhood T'.complex
     (restrict T'.complex (T'.map ⁻¹' graphSkeletonSpace T))).space
@@ -188,7 +188,7 @@ theorem exists_isPLCellOn_section34GraphResidualTetrahedron
   obtain ⟨B, hB⟩ := T'.exists_isPLCellOn_image
     (hcl.trans ((T.complex.convexHull_subset_space t.2.1).trans hsub.space_eq.symm.subset))
     (by omega) hball
-  rw [image_closure_sdiff_derivedNeighborhood_eq_section34GraphResidualCell hsub hmap t.2.1] at hB
+  rw [image_closure_sdiff_derivedNeighborhood_eq_graphResidualCell hsub hmap t.2.1] at hB
   exact ⟨B, hB⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

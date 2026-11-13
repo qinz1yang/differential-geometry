@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_piercing_first_circle_order
+theorem exists_piercing_first_circle_order
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -43,10 +43,10 @@ theorem exists_section34_piercing_first_circle_order
       (∀ i j, i < j → Disjoint (D₀ i) (D₁ j)) ∧
       (∀ i j, Pg e (σ i).val ⊆ D₀ j ↔ i ≤ j) ∧
       (∀ i j, Pg e (σ i).val ⊆ D₁ j ↔ j ≤ i) := by
-  have hann := (section34_piercing_annuli hprep hpack e).1
+  have hann := (piercing_annuli hprep hpack e).1
   have hfirst (i : Fin (cnt e)) : ¬ ∃ D : Set M₂,
       IsPLCellOn 2 D (Pg e i.val) ∧ D ⊆ G (ends e).1 '' Aa e :=
-    (section34_piercing_generators_of_essential_second hprep hpack e i.isLt
+    (piercing_generators_of_essential_second hprep hpack e i.isLt
       (hess i.val i.isLt)).2.2
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAa, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGcp, -, -, -, -, -, -, hPg, hdisj, -⟩ := hpack
@@ -69,7 +69,7 @@ theorem exists_section34_piercing_first_circle_order
   · intro i j hij
     exact hdisj e i.val i.isLt j.val j.isLt (fun h => hij (Fin.ext h))
 
-theorem exists_section34_piercing_second_circle_order
+theorem exists_piercing_second_circle_order
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -86,7 +86,7 @@ theorem exists_section34_piercing_second_circle_order
       (∀ i j, i < j → Disjoint (D₀ i) (D₁ j)) ∧
       (∀ i j, Pg e (σ i).val ⊆ D₀ j ↔ i ≤ j) ∧
       (∀ i j, Pg e (σ i).val ⊆ D₁ j ↔ j ≤ i) := by
-  have hann := (section34_piercing_annuli hprep hpack e).2
+  have hann := (piercing_annuli hprep hpack e).2
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hGcp, -, -, -, -, -, -, hPg, hdisj, -⟩ := hpack
   have hBCp := (hBb e).1.trans (hCp (ends e).2).boundary_subset

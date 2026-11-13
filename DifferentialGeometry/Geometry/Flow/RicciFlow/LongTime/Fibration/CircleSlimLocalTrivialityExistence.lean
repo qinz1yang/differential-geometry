@@ -51,7 +51,7 @@ theorem eventually_exists_chain_with_circle_slim_local_triviality (K : ℕ) (hK 
             ∃ (hβ : R.β 2 ≤ 1 / 10000000) (hd : R.later.circle.γ + R.β 2 < 1 / 10) (h5 : 5 ≤ K),
               type_of% (StageChainWithAdjustmentBound.circle_slim_local_triviality S.chain hβ hd h5
                 M.orientation) := by
-  have key := exists_closedChainEZRowsSource_tcp01 K hK A hA Wseq gseq hf hg
+  have key := exists_closedChainRowsSource_of_closedCollapseHypotheses K hK A hA Wseq gseq hf hg
   have h5 : 5 ≤ K := by omega
   refine key.imp fun T hT => ⟨hT.1, hT.2.1, fun R => ?_⟩
   exact (hT.2.2 R).2.imp fun εr h => h.imp fun δ h => h.imp fun Λz ht =>

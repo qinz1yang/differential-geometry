@@ -90,7 +90,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   [MetricSpace M₂] {U : Set M₁} {h : M₁ → M₂} {H : Finset Ea → Set M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
 
-theorem exists_tetra_section34Incident_not_incident [FiniteDimensional ℝ Ea]
+theorem exists_tetra_incident_not_incident [FiniteDimensional ℝ Ea]
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) (s : SimplexIndex 𝒦 3)
     {w : VertexIndex 𝒦 𝒦'} (hw : ¬ Incident w.1 s.1) :
     ∃ t : SimplexIndex 𝒦 4, Incident s.1 t.1 ∧
@@ -139,13 +139,13 @@ theorem Exterior.notMem_of_frontier_subset
     {fbl : SimplexIndex 𝒦 3 → Set M₂} (hext : Exterior 𝒦 𝒦' h H tgtV fbl)
     {t : SimplexIndex 𝒦 4} {w : VertexIndex 𝒦 𝒦'}
     (hw : ¬ Incident w.1 t.1) {y : M₂} (hy : y ∈ h '' simplexBody 𝒦' w.1)
-    (hyH : y ∈ H t.1) {K : Set M₂} (hK : frontier K ⊆ section34TetraObstacle tgtV fbl t)
+    (hyH : y ∈ H t.1) {K : Set M₂} (hK : frontier K ⊆ tetraObstacle tgtV fbl t)
     (hKH : Disjoint K (frontier (H t.1))) : y ∉ K := by
   obtain ⟨-, -, h3⟩ := hext
   obtain ⟨hyo, hne⟩ := h3 t w hw y hy hyH
   intro hyK
   have hpc : IsPreconnected
-      (connectedComponentIn (H t.1 \ section34TetraObstacle tgtV fbl t) y) :=
+      (connectedComponentIn (H t.1 \ tetraObstacle tgtV fbl t) y) :=
     isPreconnected_connectedComponentIn
   have hCK := IsPreconnected.subset_of_disjoint_frontier hpc
     ⟨y, mem_connectedComponentIn ⟨hyH, hyo⟩, hyK⟩

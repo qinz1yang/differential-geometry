@@ -45,14 +45,14 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_modified_first_boundary_trace_nonempty
+theorem modified_first_boundary_trace_nonempty
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
       Bb₁ Sp Tp cnt Pg G) (e₀ : EdgeIndex 𝒦 𝒦') (φ : M₂ ≃ₜ M₂)
     (hfix : EqOn φ id (G (ends e₀).1 '' (Ab₀ e₀ ∪ Ab₁ e₀))) :
     (φ '' (G (ends e₀).1 '' CpBd (ends e₀).1) ∩ G (ends e₀).2 '' CpBd (ends e₀).2).Nonempty := by
-  have hann := (section34_piercing_annuli hprep hpack e₀).1
+  have hann := (piercing_annuli hprep hpack e₀).1
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, hAa, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, hside, -, -, hG, -⟩ := hpack
   rw [image_union] at hfix

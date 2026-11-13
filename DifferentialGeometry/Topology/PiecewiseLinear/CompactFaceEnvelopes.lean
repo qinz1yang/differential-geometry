@@ -368,14 +368,14 @@ theorem exists_unit_normal_of_card_eq_three {s : Finset E3} (hs : s.card = 3) :
   rw [vsub_eq_sub] at hxg
   rw [real_inner_smul_left, (Submodule.mem_orthogonal' _ v).mp hv _ hxg, mul_zero]
 
-theorem isCompact_section34CompactSimplexRim (t : Finset E3) :
-    IsCompact (section34CompactSimplexRim t) := by
+theorem isCompact_compactSimplexRim (t : Finset E3) :
+    IsCompact (compactSimplexRim t) := by
   refine Set.Finite.isCompact_biUnion ?_ fun s _ => s.finite_toSet.isCompact_convexHull ℝ
   exact t.powerset.finite_toSet.subset fun s hs =>
     Finset.mem_coe.mpr (Finset.mem_powerset.mpr (subset_of_ssubset hs))
 
-theorem section34CompactSimplexRim_nonempty {t : Finset E3} (ht : 2 ≤ t.card) :
-    (section34CompactSimplexRim t).Nonempty := by
+theorem compactSimplexRim_nonempty {t : Finset E3} (ht : 2 ≤ t.card) :
+    (compactSimplexRim t).Nonempty := by
   obtain ⟨v, hv⟩ : t.Nonempty := Finset.card_pos.mp (by omega)
   have hvt : ({v} : Finset E3) ⊂ t := by
     refine Finset.ssubset_iff_subset_ne.mpr ⟨Finset.singleton_subset_iff.mpr hv, fun he => ?_⟩
@@ -383,10 +383,10 @@ theorem section34CompactSimplexRim_nonempty {t : Finset E3} (ht : 2 ≤ t.card) 
     omega
   exact ⟨v, mem_biUnion (x := ({v} : Finset E3)) hvt (subset_convexHull ℝ _ (by simp))⟩
 
-theorem convexHull_subset_section34CompactCarrierSupport
+theorem convexHull_subset_compactCarrierSupport
     {K : Geometry.SimplicialComplex ℝ E3} {s t : Finset E3} (hs : s ∈ K.faces)
     (ht : t ∈ K.faces) (hst : Incident s t) :
-    convexHull ℝ (s : Set E3) ⊆ section34CompactCarrierSupport K t := by
+    convexHull ℝ (s : Set E3) ⊆ compactCarrierSupport K t := by
   obtain ⟨v, hv⟩ := K.nonempty_of_mem_faces hs
   have hvt : v ∈ t := (K.vertex_mem_convexHull_iff
     (K.down_closed hs (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)) ht).mp
@@ -398,15 +398,15 @@ theorem image_convexHull_inter_subset_interior_of_ne {V : Set E3} {h f₁ : E3 �
     {K K' : Geometry.SimplicialComplex ℝ E3}
     {src : CompactLabelOf K K' → Set E3} (hinj : InjOn h V)
     (hsV : ∀ s : CompactSimplexIndex K 3, convexHull ℝ (s.1 : Set E3) ⊆ V)
-    (hnhds : f₁ '' section34CompactCutNeighborhood src ∈
-      nhdsSet (h '' section34CompactGraphSkeleton K))
+    (hnhds : f₁ '' compactCutNeighborhood src ∈
+      nhdsSet (h '' compactGraphSkeleton K))
     {s s' : CompactSimplexIndex K 3} (hss : s ≠ s') :
     h '' convexHull ℝ (s.1 : Set E3) ∩ h '' convexHull ℝ (s'.1 : Set E3) ⊆
-      interior (⋃ w, section34CompactVertexBallImage src f₁ w) := by
-  have hΓ : h '' section34CompactGraphSkeleton K ⊆
-      interior (⋃ w, section34CompactVertexBallImage src f₁ w) := by
+      interior (⋃ w, compactVertexBallImage src f₁ w) := by
+  have hΓ : h '' compactGraphSkeleton K ⊆
+      interior (⋃ w, compactVertexBallImage src f₁ w) := by
     have := subset_interior_iff_mem_nhdsSet.mpr hnhds
-    rwa [section34CompactCutNeighborhood, image_iUnion] at this
+    rwa [compactCutNeighborhood, image_iUnion] at this
   rintro _ ⟨⟨x, hx, rfl⟩, ⟨x', hx', hxx'⟩⟩
   have hxeq : x' = x := hinj (hsV s' hx') (hsV s hx) hxx'
   rw [hxeq] at hx'
@@ -443,7 +443,7 @@ theorem exists_compactFaceEnvelopes (hV : IsOpen V) (hCV : C ⊆ V)
     (hcar : CompactCarrierControl K h ε H)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁) :
     ∃ env : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
-      CompactFaceEnvelopes K K' h H (section34CompactVertexBallImage src f₁) env := by
+      CompactFaceEnvelopes K K' h H (compactVertexBallImage src f₁) env := by
   classical
   have hcont : ContinuousOn h V := continuousOn_iff_continuous_domRestrict.mpr hh.continuous
   have hinj : InjOn h V := fun x hx y hy hxy =>
@@ -451,33 +451,33 @@ theorem exists_compactFaceEnvelopes (hV : IsOpen V) (hCV : C ⊆ V)
   obtain ⟨hKC, hKfin, hK'fin, -, -, -, hcell, -⟩ := hcut
   obtain ⟨hcarsupp, -, -⟩ := hcar
   obtain ⟨-, hf₁, hnhds, -, -, -, hVinc, hrimT, -, -, hext⟩ := hgraph
-  have _ := finite_section34CompactSimplexIndex hKfin 3
-  have _ := finite_section34CompactSimplexIndex hKfin 4
-  have _ := finite_section34CompactGraphIndex hK'fin (section34CompactGraphSkeleton K) 1
+  have _ := finite_compactSimplexIndex hKfin 3
+  have _ := finite_compactSimplexIndex hKfin 4
+  have _ := finite_compactGraphIndex hK'fin (compactGraphSkeleton K) 1
   have hsV : ∀ s : CompactSimplexIndex K 3, convexHull ℝ (s.1 : Set E3) ⊆ V :=
     fun s => (K.convexHull_subset_space s.2.1).trans (hKC ▸ hCV)
   have hXc : ∀ s : CompactSimplexIndex K 3,
       IsCompact (h '' convexHull ℝ (s.1 : Set E3)) := fun s =>
     (s.1.finite_toSet.isCompact_convexHull ℝ).image_of_continuousOn (hcont.mono (hsV s))
-  have htgtVc : ∀ w, IsCompact (section34CompactVertexBallImage src f₁ w) := fun w =>
+  have htgtVc : ∀ w, IsCompact (compactVertexBallImage src f₁ w) := fun w =>
     (hcell (.vertexBall w)).isCompact.image_of_continuousOn
       (hf₁.isPiecewiseAffineOn.continuousOn.mono
         (subset_iUnion (fun w => src (.vertexBall w)) w))
   have hcap : ∀ s : CompactSimplexIndex K 3, ∃ A, IsPLBall 3 A ∧
-      h '' section34CompactSimplexRim s.1 ⊆ interior A ∧
+      h '' compactSimplexRim s.1 ⊆ interior A ∧
       A ∩ h '' convexHull ℝ (s.1 : Set E3) ⊆
-        interior (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) := by
+        interior (compactFaceTorus (compactVertexBallImage src f₁) s) := by
     intro s
     obtain ⟨n, g, hn, hng⟩ := exists_unit_normal_of_card_eq_three s.2.2
     exact BicollaredNestedCellsContainPLBall.exists_isPLBall_capping hV hcont hinj isOpen_interior (convex_convexHull ℝ _)
-      (s.1.finite_toSet.isCompact_convexHull ℝ) (hsV s) (isCompact_section34CompactSimplexRim s.1)
-      (section34CompactSimplexRim_nonempty (by rw [s.2.2]; norm_num))
-      (section34CompactSimplexRim_subset s.1) hn hng (hrimT s)
+      (s.1.finite_toSet.isCompact_convexHull ℝ) (hsV s) (isCompact_compactSimplexRim s.1)
+      (compactSimplexRim_nonempty (by rw [s.2.2]; norm_num))
+      (compactSimplexRim_subset s.1) hn hng (hrimT s)
   choose A hA hrimA hAT using hcap
   have hpair : ∀ p : CompactSimplexIndex K 3 × CompactSimplexIndex K 3,
       ∃ δ, 0 < δ ∧ (p.1 ≠ p.2 → thickening δ (h '' convexHull ℝ (p.1.1 : Set E3)) ∩
         thickening δ (h '' convexHull ℝ (p.2.1 : Set E3)) ⊆
-          interior (⋃ w, section34CompactVertexBallImage src f₁ w)) := by
+          interior (⋃ w, compactVertexBallImage src f₁ w)) := by
     rintro ⟨s, s'⟩
     by_cases hss : s = s'
     · exact ⟨1, one_pos, fun hne => absurd hss hne⟩
@@ -486,15 +486,15 @@ theorem exists_compactFaceEnvelopes (hV : IsOpen V) (hCV : C ⊆ V)
     exact ⟨δ, hδ, fun _ => hsub⟩
   choose δ₁ hδ₁ hδ₁sub using hpair
   obtain ⟨d₁, hd₁, hd₁le⟩ := exists_pos_forall_le_of_finite δ₁ hδ₁
-  have hOb₀c : ∀ t, IsCompact (section34CompactTetraObstacle
-      (section34CompactVertexBallImage src f₁)
+  have hOb₀c : ∀ t, IsCompact (compactTetraObstacle
+      (compactVertexBallImage src f₁)
       (fun s => h '' convexHull ℝ (s.1 : Set E3)) t) := fun t =>
     (isCompact_iUnion fun _ => isCompact_iUnion fun _ => htgtVc _).union
       (isCompact_iUnion fun s => isCompact_iUnion fun _ => hXc s)
   have hextd : ∀ p : CompactSimplexIndex K 4 × CompactVertexIndex K K',
       ∃ d, 0 < d ∧ (¬ Incident p.2.1 p.1.1 → ∀ Ob : Set E3,
-        Ob ⊆ cthickening d (section34CompactTetraObstacle
-          (section34CompactVertexBallImage src f₁)
+        Ob ⊆ cthickening d (compactTetraObstacle
+          (compactVertexBallImage src f₁)
           (fun s => h '' convexHull ℝ (s.1 : Set E3)) p.1) →
         ∀ y ∈ h '' (p.2.1 : Set E3), ¬ Bornology.IsBounded (connectedComponentIn Obᶜ y)) := by
     rintro ⟨t, w⟩
@@ -508,10 +508,10 @@ theorem exists_compactFaceEnvelopes (hV : IsOpen V) (hCV : C ⊆ V)
   have hδ : 0 < min d₁ d₂ := lt_min hd₁ hd₂
   refine ⟨fun s => thickening (min d₁ d₂) (h '' convexHull ℝ (s.1 : Set E3)) ∩
     (⋃ (w : CompactVertexIndex K K') (_ : ¬ Incident w.1 s.1),
-      section34CompactVertexBallImage src f₁ w)ᶜ ∩
+      compactVertexBallImage src f₁ w)ᶜ ∩
     (⋂ (t : CompactSimplexIndex K 4) (_ : Incident s.1 t.1),
       interior (H t.1)) ∩
-    (A s \ interior (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s))ᶜ,
+    (A s \ interior (compactFaceTorus (compactVertexBallImage src f₁) s))ᶜ,
     fun s => ?_, fun s => ?_, fun s w hw => ?_, fun s s' hss => ?_, fun s t hst => ?_,
     fun s => ?_, ?_⟩
   · refine ((isOpen_thickening.inter ?_).inter ?_).inter ?_
@@ -527,7 +527,7 @@ theorem exists_compactFaceEnvelopes (hV : IsOpen V) (hCV : C ⊆ V)
     · refine mem_iInter₂.mpr fun t hst => hcarsupp t.1 t.2.1 ?_
       obtain ⟨x, hx, rfl⟩ := hy
       exact mem_image_of_mem h
-        (convexHull_subset_section34CompactCarrierSupport s.2.1 t.2.1 hst hx)
+        (convexHull_subset_compactCarrierSupport s.2.1 t.2.1 hst hx)
     · exact fun hyA => hyA.2 (hAT s ⟨hyA.1, hy⟩)
   · refine eq_empty_iff_forall_notMem.mpr fun y hy => hy.1.1.1.2 ?_
     exact mem_iUnion₂.mpr ⟨w, hw, hy.2⟩
@@ -553,7 +553,7 @@ theorem exists_compactFaceEnvelopes (hV : IsOpen V) (hCV : C ⊆ V)
 theorem exists_compactFaceShellBalls (hV : IsOpen V) (hCV : C ⊆ V)
     (hh : Topology.IsEmbedding (V.domRestrict h))
     (hcut : CompactCutFrame C K K' src srcBd)
-    (henv : CompactFaceEnvelopes K K' h H (section34CompactVertexBallImage src f₁)
+    (henv : CompactFaceEnvelopes K K' h H (compactVertexBallImage src f₁)
       env) :
     ∃ fbl fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)),
       ∀ s : CompactSimplexIndex K 3, IsPLCellOn 3 (fbl s) (fblBd s) ∧

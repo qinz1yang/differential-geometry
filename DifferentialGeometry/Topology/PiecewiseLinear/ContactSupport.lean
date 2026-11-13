@@ -41,7 +41,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_contact_support
+theorem exists_contact_support
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -54,8 +54,8 @@ theorem exists_section34_contact_support
       (∀ d, d ≠ e₀ → ((ends e₀).2 = (ends d).1 ∨ (ends e₀).2 = (ends d).2) →
         Disjoint (closure O) (G (ends e₀).2 '' Sn d)) ∧
       Disjoint (closure O) (G (ends e₀).2 '' (Bb₀ e₀ ∪ Bb₁ e₀)) := by
-  have hSpcomp := section34_outer_tube_isCompact hprep hpack e₀
-  have hTpcomp := section34_inner_tube_isCompact hprep hpack e₀
+  have hSpcomp := outer_tube_isCompact hprep hpack e₀
+  have hTpcomp := inner_tube_isCompact hprep hpack e₀
   obtain ⟨-, -, -, -, hCp, -, -, -, hends, -, -, htor, hSnCc, hSndis, -, hBb, -, hBbSn, -⟩ :=
     hprep
   obtain ⟨hG, hQ, hcross, -, -, -, htrace, -, hBSp, -, hGp, -⟩ := hpack
@@ -85,7 +85,7 @@ theorem exists_section34_contact_support
     subst y
     exact disjoint_left.mp (hSndis e₀ d hd.symm) (interior_subset ((hBbSn e₀).1 hx)) hy
   let J := {d : EdgeIndex 𝒦 𝒦' // b = (ends d).1 ∨ b = (ends d).2}
-  let _ : Finite J := section34_incident_edges_finite (fun d => (hends d).2.1) b
+  let _ : Finite J := incident_edges_finite (fun d => (hends d).2.1) b
   let I := {d : EdgeIndex 𝒦 𝒦' //
     d ≠ e₀ ∧ (b = (ends d).1 ∨ b = (ends d).2)}
   let _ : Finite I := Finite.of_injective (fun d : I => (⟨d.1, d.2.2⟩ : J))

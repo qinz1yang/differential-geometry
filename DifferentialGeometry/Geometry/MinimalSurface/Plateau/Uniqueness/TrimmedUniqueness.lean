@@ -1,9 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.NoSheetCoincidence
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DegreeOneR5
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedSeedR5
-
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DegreeOneRigidity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedSeed
 @[expose] public section
 
 set_option autoImplicit false

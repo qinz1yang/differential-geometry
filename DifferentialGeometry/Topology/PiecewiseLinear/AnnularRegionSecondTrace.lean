@@ -58,7 +58,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_annular_region_second_trace
+theorem annular_region_second_trace
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -77,7 +77,7 @@ theorem section34_annular_region_second_trace
     (hFtrace : F ∩ G (ends e).2 '' CpBd (ends e).2 ⊆ Pg e i ∪ Pg e j) :
     G (ends e).2 '' CpBd (ends e).2 ∩ C =
       f '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) := by
-  have hann := (section34_piercing_annuli hprep hpack e).2
+  have hann := (piercing_annuli hprep hpack e).2
   obtain ⟨-, -, -, -, hCp, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := hprep
   obtain ⟨-, -, -, -, -, -, -, -, hTube, -, hGcp, -, -, -, -, -, -, hPg, hdisj, -⟩ := hpack
   have hBCp := (hBb e).1.trans (hCp (ends e).2).boundary_subset
@@ -113,7 +113,7 @@ theorem section34_annular_region_second_trace
     (hdisj e i hi j hj hij) (hends i hi) (hends j hj) hiess hjess hf hfi hfB hf₀ hf₁
     hfC hfront' hCends
 
-theorem section34_annular_region_second_trace_of_empty_band
+theorem annular_region_second_trace_of_empty_band
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -136,7 +136,7 @@ theorem section34_annular_region_second_trace_of_empty_band
       g '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1)) :
     G (ends e).2 '' CpBd (ends e).2 ∩ C =
       f '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) := by
-  apply section34_annular_region_second_trace hprep hpack e hi hj hij hiess hjess
+  apply annular_region_second_trace hprep hpack e hi hj hij hiess hjess
     hf hfi hfB hf₀ hf₁ hC hCT hfront
   rintro _ ⟨⟨p, hp, rfl⟩, hxB⟩
   by_cases h₀ : p.2 = 0

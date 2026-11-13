@@ -210,7 +210,7 @@ theorem exists_enhancedSurgeryProfile_of_trace_window_born_cap_and_neck_ray (P :
                 (Phi.map i (ray (times m)))))
     (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_hnreg P g
+  enhanced_surgery_full_existence_of_regular_slices P g
     (native_hnreg_of_hnzero P g (not_exists_escapingScalarSequence_of_localStructure P g hSL1 hBorn hneckRay)) hp
 
 end DifferentialGeometry.RicciFlow.LongTime

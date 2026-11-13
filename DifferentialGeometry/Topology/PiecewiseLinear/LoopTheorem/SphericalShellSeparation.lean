@@ -13,11 +13,11 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DescentS
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem moise304 : SphericalShellContainsSeparatingPLSphere :=
-  moise304_of_generalPositionBuffered_of_descentStepOrientable generalPositionInDoubleBuffered
+theorem spherical_shell_contains_separating_pl_sphere : SphericalShellContainsSeparatingPLSphere :=
+  spherical_shell_contains_separating_pl_sphere_of_general_position_buffered_and_descent generalPositionInDoubleBuffered
     descentStepOrientableStatement
 
-theorem moise305Tame : BicollaredNestedCellsContainPLBall :=
-  moise305_tame_of_moise304 moise304
+theorem bicollared_nested_cells_contain_pl_ball : BicollaredNestedCellsContainPLBall :=
+  bicollared_nested_cells_contain_pl_ball_of_spherical_shell spherical_shell_contains_separating_pl_sphere
 
 end DifferentialGeometry.Topology.PiecewiseLinear

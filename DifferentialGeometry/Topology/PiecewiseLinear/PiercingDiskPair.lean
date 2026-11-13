@@ -60,7 +60,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_matching_disk_pair
+theorem exists_matching_disk_pair
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -74,7 +74,7 @@ theorem exists_section34_matching_disk_pair
         (F' D' : Set (EuclideanSpace ℝ (Fin 3))),
         IsPLBall 3 P ∧ IsPLHomeomorphInto 3 u P ∧ F' ∪ D' ⊆ P ∧
         u '' F' = F ∧ u '' D' = D ∧ IsPLSphere 2 (F' ∪ D') := by
-  obtain ⟨F, hF, hFA⟩ := (section34_piercing_disk_annuli_iff hprep hpack e hi).mpr
+  obtain ⟨F, hF, hFA⟩ := (piercing_disk_annuli_iff hprep hpack e hi).mpr
     ⟨D, hD, hDT.trans inter_subset_left⟩
   obtain ⟨-, hCc, -, -, -, -, -, -, -, -, -, htor, hSnCc, -, hAa, -⟩ := hprep
   obtain ⟨hG, -, -, htube, -⟩ := hpack

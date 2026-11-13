@@ -34,10 +34,10 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
 open Classical in
 theorem FaceDiskFamily.exists_faceRuns_of_tetra
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
-      (section34VertexBallImage src f₁) (section34VertexBallImage srcBd f₁)
-      (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁) fbl fblBd)
-    (hdisk : FaceDiskFamily 𝒦 𝒦' (section34VertexBallImage src f₁)
-      (section34SplitDiskImage src f₁) (section34SplitDiskImage srcBd f₁)
+      (vertexBallImage src f₁) (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁) fbl fblBd)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (vertexBallImage src f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁)
       fblBd tgtD tgtDBd tgtA tgtABd tgtP)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (htabcd : t = {a, b, c, d})
     (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
@@ -47,51 +47,51 @@ theorem FaceDiskFamily.exists_faceRuns_of_tetra
     (hec₁ : c ∈ ec.1) (hec₂ : convexHull ℝ (ec.1 : Set Ea) ⊆ segment ℝ c a)
     (hed₁ : d ∈ ed.1) (hed₂ : convexHull ℝ (ed.1 : Set Ea) ⊆ segment ℝ d b)
     (hinj : ∀ k l : Fin 4, k ≠ l → ![ec, eb, ed, ea] k ≠ ![ec, eb, ed, ea] l)
-    (h12 : section34ClawBall (section34VertexBallImage src f₁) a b c d ∩
-        section34ClawBall (section34VertexBallImage src f₁) d c a b =
-      ⋃ k, section34SplitDiskImage src f₁ (![ec, eb, ed, ea] k))
+    (h12 : clawBall (vertexBallImage src f₁) a b c d ∩
+        clawBall (vertexBallImage src f₁) d c a b =
+      ⋃ k, splitDiskImage src f₁ (![ec, eb, ed, ea] k))
     {sacd sabc sbcd sabd : SimplexIndex 𝒦 3} (hsacd : sacd.1 = {a, c, d})
     (hsabc : sabc.1 = {a, b, c}) (hsbcd : sbcd.1 = {b, c, d}) (hsabd : sabd.1 = {a, b, d})
     {chart : OpenPartialHomeomorph M₂ E3}
     (hchart : chart ∈ (plGroupoid 3).maximalAtlas M₂)
     (hVchart : ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 t →
-      section34VertexBallImage src f₁ w ⊆ chart.source)
+      vertexBallImage src f₁ w ⊆ chart.source)
     (hDchart : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t →
       tgtD s ⊆ chart.source) :
     ∃ (pin pout : Fin 4 → M₂) (γ₁ γ₂ : Fin 4 → ℝ → E3),
-      (∀ k, pin k ∈ section34SplitDiskImage srcBd f₁ (![ec, eb, ed, ea] (k - 1))) ∧
-      (∀ k, pout k ∈ section34SplitDiskImage srcBd f₁ (![ec, eb, ed, ea] k)) ∧
+      (∀ k, pin k ∈ splitDiskImage srcBd f₁ (![ec, eb, ed, ea] (k - 1))) ∧
+      (∀ k, pout k ∈ splitDiskImage srcBd f₁ (![ec, eb, ed, ea] k)) ∧
       (∀ k, tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-        section34SplitDiskImage src f₁ (![ec, eb, ed, ea] (k - 1)) = {pin k}) ∧
+        splitDiskImage src f₁ (![ec, eb, ed, ea] (k - 1)) = {pin k}) ∧
       (∀ k, tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-        section34SplitDiskImage src f₁ (![ec, eb, ed, ea] k) = {pout k}) ∧
+        splitDiskImage src f₁ (![ec, eb, ed, ea] k) = {pout k}) ∧
       (∀ k l, l ≠ k - 1 → l ≠ k → tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-        section34SplitDiskImage src f₁ (![ec, eb, ed, ea] l) = ∅) ∧
+        splitDiskImage src f₁ (![ec, eb, ed, ea] l) = ∅) ∧
       (∀ k, tgtDBd (![sacd, sabc, sbcd, sabd] k) =
         tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-            section34ClawBall (section34VertexBallImage src f₁) a b c d ∪
+            clawBall (vertexBallImage src f₁) a b c d ∪
           tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-            section34ClawBall (section34VertexBallImage src f₁) d c a b) ∧
+            clawBall (vertexBallImage src f₁) d c a b) ∧
       (∀ k, tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-          section34ClawBall (section34VertexBallImage src f₁) a b c d ∩
+          clawBall (vertexBallImage src f₁) a b c d ∩
         (tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-          section34ClawBall (section34VertexBallImage src f₁) d c a b) =
+          clawBall (vertexBallImage src f₁) d c a b) =
         {pin k, pout k}) ∧
       (∀ k, IsPLHomeomorphOn (γ₁ k) (Icc 0 1)
         (chart '' (tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-          section34ClawBall (section34VertexBallImage src f₁) a b c d)) ∧
+          clawBall (vertexBallImage src f₁) a b c d)) ∧
         γ₁ k 0 = chart (pin k) ∧ γ₁ k 1 = chart (pout k)) ∧
       ∀ k, IsPLHomeomorphOn (γ₂ k) (Icc 0 1)
         (chart '' (tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-          section34ClawBall (section34VertexBallImage src f₁) d c a b)) ∧
+          clawBall (vertexBallImage src f₁) d c a b)) ∧
         γ₂ k 0 = chart (pin k) ∧ γ₂ k 1 = chart (pout k) := by
   classical
   have hcut := hdata.1
   have hf₁ := hdata.2.2.1.2.2.1
   have hmap := hcut.2.2.1
-  set V := section34VertexBallImage src f₁
-  set B₁ := section34ClawBall V a b c d
-  set B₂ := section34ClawBall V d c a b
+  set V := vertexBallImage src f₁
+  set B₁ := clawBall V a b c d
+  set B₂ := clawBall V d c a b
   have ha : a ∈ t := by rw [htabcd]; simp
   have hb : b ∈ t := by rw [htabcd]; simp
   have hc : c ∈ t := by rw [htabcd]; simp
@@ -102,10 +102,10 @@ theorem FaceDiskFamily.exists_faceRuns_of_tetra
     𝒦.complex.down_closed ht (Finset.insert_subset hu (Finset.singleton_subset_iff.mpr hv))
       (Finset.insert_nonempty _ _)
   have hB₁c : IsClosed B₁ :=
-    (hcut.isPLCellOn_section34ClawBall hf₁ ht ha hb hc hd hab hac hbd had hbc
+    (hcut.isPLCellOn_clawBall hf₁ ht ha hb hc hd hab hac hbd had hbc
       hcd hchart hVchart).isCompact.isClosed
   have hB₂c : IsClosed B₂ :=
-    (hcut.isPLCellOn_section34ClawBall hf₁ ht hd hc ha hb hcd.symm had.symm hbc.symm
+    (hcut.isPLCellOn_clawBall hf₁ ht hd hc ha hb hcd.symm had.symm hbc.symm
       hbd.symm hac.symm hab hchart hVchart).isCompact.isClosed
   have hsub : B₁ ∪ B₂ ⊆ ⋃ w, V w := by
     refine union_subset (iUnion₂_subset fun w _ => subset_iUnion V w)
@@ -167,14 +167,14 @@ theorem FaceDiskFamily.exists_faceRuns_of_tetra
       tgtD s ⊆ chart.source := fun hs =>
     hDchart _ (hs.trans (subset_convexHull ℝ _))
   have hface : ∀ k : Fin 4, ∃ (p q : M₂) (g₁ g₂ : ℝ → E3),
-      p ∈ section34SplitDiskImage srcBd f₁ (![ec, eb, ed, ea] (k - 1)) ∧
-      q ∈ section34SplitDiskImage srcBd f₁ (![ec, eb, ed, ea] k) ∧
+      p ∈ splitDiskImage srcBd f₁ (![ec, eb, ed, ea] (k - 1)) ∧
+      q ∈ splitDiskImage srcBd f₁ (![ec, eb, ed, ea] k) ∧
       tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-        section34SplitDiskImage src f₁ (![ec, eb, ed, ea] (k - 1)) = {p} ∧
+        splitDiskImage src f₁ (![ec, eb, ed, ea] (k - 1)) = {p} ∧
       tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-        section34SplitDiskImage src f₁ (![ec, eb, ed, ea] k) = {q} ∧
+        splitDiskImage src f₁ (![ec, eb, ed, ea] k) = {q} ∧
       (∀ l, l ≠ k - 1 → l ≠ k → tgtD (![sacd, sabc, sbcd, sabd] k) ∩
-        section34SplitDiskImage src f₁ (![ec, eb, ed, ea] l) = ∅) ∧
+        splitDiskImage src f₁ (![ec, eb, ed, ea] l) = ∅) ∧
       tgtDBd (![sacd, sabc, sbcd, sabd] k) =
         tgtD (![sacd, sabc, sbcd, sabd] k) ∩ B₁ ∪ tgtD (![sacd, sabc, sbcd, sabd] k) ∩ B₂ ∧
       tgtD (![sacd, sabc, sbcd, sabd] k) ∩ B₁ ∩ (tgtD (![sacd, sabc, sbcd, sabd] k) ∩ B₂) =

@@ -18,8 +18,8 @@ theorem exists_swapped_axis_charts_of_expanded_square_paths
     (hA : A ⊆ frontier (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1))
     (hAB : A ∩ B = {γ 0 0, γ 1 0})
     (hpos : ∀ k, γ k '' Icc 0 d ⊆ A) (hneg : ∀ k, γ k '' Icc (-d) 0 ⊆ B) :
-    let ηX := fun (k : Fin 2) (r : ℝ) => section34SquareShellFlatten c (γ k (-r / 2), r)
-    let ηY := fun (k : Fin 2) (r : ℝ) => section34SquareShellFlatten c (γ k (r / 2), r)
+    let ηX := fun (k : Fin 2) (r : ℝ) => squareShellFlatten c (γ k (-r / 2), r)
+    let ηY := fun (k : Fin 2) (r : ℝ) => squareShellFlatten c (γ k (r / 2), r)
     let X := A ∪ (ηX 0 '' Icc 0 c ∪ ηX 1 '' Icc 0 c)
     let Y := B ∪ (ηY 0 '' Icc 0 c ∪ ηY 1 '' Icc 0 c)
     ∀ k, ∃ (e : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ)) (ε : ℝ),

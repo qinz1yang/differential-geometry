@@ -14,7 +14,7 @@ open Set Topology Function
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem exists_section34_vertex_embeddings
+theorem exists_vertex_embeddings
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     {M : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [HasGroupoid M (plGroupoid 3)]
@@ -46,9 +46,9 @@ theorem exists_section34_vertex_embeddings
   classical
   have hfin (w : VertexIndex 𝒦 𝒦') :
       {e | w = (ends e).1 ∨ w = (ends e).2}.Finite := by
-    have h₀ := finite_splitDisk_of_section34CutFrame hframe (fun e => (ends e).1)
+    have h₀ := finite_splitDisk_of_cutFrame hframe (fun e => (ends e).1)
       (fun e => (hD e).subset.trans inter_subset_left) w
-    have h₁ := finite_splitDisk_of_section34CutFrame hframe (fun e => (ends e).2)
+    have h₁ := finite_splitDisk_of_cutFrame hframe (fun e => (ends e).2)
       (fun e => (hD e).subset.trans inter_subset_right) w
     convert h₀.union h₁ using 1
     ext e

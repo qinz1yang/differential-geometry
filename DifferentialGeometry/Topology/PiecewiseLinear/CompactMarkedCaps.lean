@@ -22,21 +22,21 @@ theorem exists_centered_graphDualCell_caps_triangle
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hKM : K.faces ⊆ M.faces)
     (hKint : K.space ⊆ interior M.space) (s : CompactSimplexIndex K 3)
     (v : Fin 3 → E3) (hv : ∀ i, v i ∈ s.1) (hinj : Function.Injective v) :
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     let C := fun i => (graphDualCell M L (v i)).space
     ∃ r : Fin 3 → (Fin 3 → ℝ) → E3, ∀ i,
       IsPLHomeomorphOn (r i) (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (C i ∩ C (i + 1)) ∧
       r i (stdCenter 1) = ({v i, v (i + 1)} : Finset E3).centroid ℝ id ∧
-      IsBridgeDisk (C i) (section34CompactSimplexRim s.1 ∩ C i)
+      IsBridgeDisk (C i) (compactSimplexRim s.1 ∩ C i)
         (convexHull ℝ (s.1 : Set E3) ∩ C i)
         (r (i + 2) (stdCenter 1)) (r i (stdCenter 1)) := by
   classical
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let C := fun i => (graphDualCell M L (v i)).space
   have hLK : L.faces ⊆ K.faces := restrict_faces_subset K _
   have hLM : L.faces ⊆ M.faces := hLK.trans hKM
   have hdim : ∀ e ∈ L.faces, e.card ≤ 2 :=
-    fun _ he => card_le_two_of_mem_restrict_section34CompactGraphSkeleton he
+    fun _ he => card_le_two_of_mem_restrict_compactGraphSkeleton he
   have hpair (i j : Fin 3) : ({v i, v j} : Finset E3) ⊆ s.1 := by
     intro x hx
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx
@@ -46,7 +46,7 @@ theorem exists_centered_graphDualCell_caps_triangle
   have heK (i j : Fin 3) : ({v i, v j} : Finset E3) ∈ K.faces :=
     K.down_closed s.2.1 (hpair i j) (Finset.insert_nonempty _ _)
   have heL (i j : Fin 3) (hij : i ≠ j) : ({v i, v j} : Finset E3) ∈ L.faces := by
-    refine ⟨heK i j, convexHull_subset_section34CompactGraphSkeleton (heK i j) ?_⟩
+    refine ⟨heK i j, convexHull_subset_compactGraphSkeleton (heK i j) ?_⟩
     rw [Finset.card_pair (fun h => hij (hinj h))]
   have hnext (i : Fin 3) : i ≠ i + 1 := by decide +revert
   have hprev (i : Fin 3) : i + 2 ≠ i := by decide +revert
@@ -96,13 +96,13 @@ theorem exists_centered_graphDualCell_caps_triangle
   rw [hrc (i + 2), hrc i, hcyc]
   exact hb
 
-theorem section34CompactSimplexRim_subset_iUnion_graphDualCells
+theorem compactSimplexRim_subset_iUnion_graphDualCells
     (M K : Geometry.SimplicialComplex ℝ E3) (hKM : K.faces ⊆ M.faces)
     (s : CompactSimplexIndex K 3) :
-    section34CompactSimplexRim s.1 ⊆ ⋃ v ∈ (s.1 : Set E3),
-      (graphDualCell M (restrict K (section34CompactGraphSkeleton K)) v).space := by
+    compactSimplexRim s.1 ⊆ ⋃ v ∈ (s.1 : Set E3),
+      (graphDualCell M (restrict K (compactGraphSkeleton K)) v).space := by
   classical
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
   obtain ⟨F, hFfin, hFK, -, hFspace, hFrim, hFL⟩ :=
     exists_triangle_subcomplex_with_rim K s

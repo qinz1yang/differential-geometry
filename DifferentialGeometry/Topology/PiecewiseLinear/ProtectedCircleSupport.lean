@@ -29,7 +29,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Core_of_eqOn_off_support (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂)
+theorem core_of_eqOn_off_support (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂)
     (hcp : ∀ w, IsPLCellOn 3 (Cp w) (CpBd w)) (hCpCc : ∀ w, Cp w ⊆ Cc w)
     (hG : ∀ w, IsPLHomeomorphInto 3 (G w) (Cp w))
     (hG' : ∀ w, IsPLHomeomorphInto 3 (G' w) (Cp w))
@@ -50,7 +50,7 @@ theorem section34Core_of_eqOn_off_support (G' : VertexIndex 𝒦 𝒦' → M₁ 
   exact ⟨x, hx, (hoff w hoffx).trans hxy⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Step_eqOn_marker_and_boundary
+theorem step_eqOn_marker_and_boundary
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -73,7 +73,7 @@ theorem section34Step_eqOn_marker_and_boundary
     · exact ((hbd e₀ w hw1 hw2).symm).mono_right interior_subset
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Step_eqOn_other_tubes
+theorem step_eqOn_other_tubes
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -92,7 +92,7 @@ theorem section34Step_eqOn_other_tubes
   exact ⟨hfix, hfix.mono ((hTnSn e).1.trans interior_subset)⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Step_eqOn_other_annuli
+theorem step_eqOn_other_annuli
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -102,7 +102,7 @@ theorem section34Step_eqOn_other_annuli
     (e : EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
     EqOn (G' (ends e).1) (G (ends e).1) (Aa e) ∧
       EqOn (G' (ends e).2) (G (ends e).2) (Bb e) := by
-  have hTn := (section34Step_eqOn_other_tubes hprep hpack G' e₀ hoff e he).2
+  have hTn := (step_eqOn_other_tubes hprep hpack G' e₀ hoff e he).2
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hSnCc, -, hAa, -, -, hBb, -⟩ := hprep
   obtain ⟨-, -, -, -, -, hdisj, -, -, hBbSp, -⟩ := hpack
   constructor
@@ -114,7 +114,7 @@ theorem section34Step_eqOn_other_annuli
     · exact (hdisj e e₀ he).mono ((hBbSp e).1.trans interior_subset) interior_subset
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Step_other_tube_images
+theorem step_other_tube_images
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -123,12 +123,12 @@ theorem section34Step_other_tube_images
     (hoff : ∀ w, EqOn (G' w) (G w) {x ∈ Cc w | G w x ∉ interior (Sp e₀)})
     (e : EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
     Sp e = G' (ends e).1 '' Sn e ∧ Tp e = G' (ends e).1 '' Tn e := by
-  obtain ⟨hSn, hTn⟩ := section34Step_eqOn_other_tubes hprep hpack G' e₀ hoff e he
+  obtain ⟨hSn, hTn⟩ := step_eqOn_other_tubes hprep hpack G' e₀ hoff e he
   obtain ⟨-, -, -, hSp, -⟩ := hpack
   exact ⟨(hSp e).1.trans hSn.image_eq.symm, (hSp e).2.trans hTn.image_eq.symm⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Step_other_annulus_images
+theorem step_other_annulus_images
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -138,11 +138,11 @@ theorem section34Step_other_annulus_images
     ∀ e, e ≠ e₀ → G' (ends e).1 '' Aa e = G (ends e).1 '' Aa e ∧
       G' (ends e).2 '' Bb e = G (ends e).2 '' Bb e := by
   intro e he
-  obtain ⟨hAa, hBb⟩ := section34Step_eqOn_other_annuli hprep hpack G' e₀ hoff e he
+  obtain ⟨hAa, hBb⟩ := step_eqOn_other_annuli hprep hpack G' e₀ hoff e he
   exact ⟨hAa.image_eq, hBb.image_eq⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Step_cell_image_diff_support
+theorem step_cell_image_diff_support
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
@@ -159,7 +159,7 @@ theorem section34Step_cell_image_diff_support
     exact ⟨⟨x, hx, hoff w ⟨(hsub w).2.1 hx, hy⟩⟩, hy⟩
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Step_lens_diff_support
+theorem step_lens_diff_support
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (G' : VertexIndex 𝒦 𝒦' → M₁ → M₂) (e₀ : EdgeIndex 𝒦 𝒦')
@@ -168,8 +168,8 @@ theorem section34Step_lens_diff_support
     (e : EdgeIndex 𝒦 𝒦') :
     (G' (ends e).1 '' Cp (ends e).1 ∩ G' (ends e).2 '' Cp (ends e).2) \ interior (Sp e₀) =
       (G (ends e).1 '' Cp (ends e).1 ∩ G (ends e).2 '' Cp (ends e).2) \ interior (Sp e₀) := by
-  have ha := section34Step_cell_image_diff_support hprep G' e₀ hoff hin (ends e).1
-  have hb := section34Step_cell_image_diff_support hprep G' e₀ hoff hin (ends e).2
+  have ha := step_cell_image_diff_support hprep G' e₀ hoff hin (ends e).1
+  have hb := step_cell_image_diff_support hprep G' e₀ hoff hin (ends e).2
   ext y
   constructor
   · rintro ⟨⟨hya, hyb⟩, hy⟩

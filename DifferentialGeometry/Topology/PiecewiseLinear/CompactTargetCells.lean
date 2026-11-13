@@ -22,7 +22,7 @@ variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem CompactCutFrame.splitDisk_subset_cutNeighborhood
     (hcut : CompactCutFrame C K K' src srcBd) (e : CompactEdgeIndex K K') :
-    src (.splitDisk e) ⊆ section34CompactCutNeighborhood src := by
+    src (.splitDisk e) ⊆ compactCutNeighborhood src := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -⟩ :=
     hcut
   obtain ⟨w, _, -, -, he⟩ := hends e
@@ -31,35 +31,35 @@ theorem CompactCutFrame.splitDisk_subset_cutNeighborhood
 
 theorem CompactCutFrame.isPLCellOn_vertexBallImage
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     (w : CompactVertexIndex K K') :
-    IsPLCellOn 3 (section34CompactVertexBallImage src f₁ w)
-      (section34CompactVertexBallImage srcBd f₁ w) := by
+    IsPLCellOn 3 (compactVertexBallImage src f₁ w)
+      (compactVertexBallImage srcBd f₁ w) := by
   obtain ⟨-, -, -, -, -, -, hcell, -⟩ := hcut
   exact (hcell (.vertexBall w)).image (isPLHomeomorphInto_of_isPLHomeomorphOn_of_subset hf₁
     (hcell (.vertexBall w)).isPolyhedron (subset_iUnion (fun v => src (.vertexBall v)) w))
 
 theorem CompactCutFrame.isPLCellOn_splitDiskImage
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     (e : CompactEdgeIndex K K') :
-    IsPLCellOn 2 (section34CompactSplitDiskImage src f₁ e)
-      (section34CompactSplitDiskImage srcBd f₁ e) := by
+    IsPLCellOn 2 (compactSplitDiskImage src f₁ e)
+      (compactSplitDiskImage srcBd f₁ e) := by
   obtain ⟨-, -, -, -, -, -, hcell, -⟩ := id hcut
   exact (hcell (.splitDisk e)).image (isPLHomeomorphInto_of_isPLHomeomorphOn_of_subset hf₁
     (hcell (.splitDisk e)).isPolyhedron (hcut.splitDisk_subset_cutNeighborhood e))
 
 theorem CompactCutFrame.splitDiskImage_eq_inter
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     (e : CompactEdgeIndex K K') :
     ∃ w w' : CompactVertexIndex K K', w ≠ w' ∧
       (e.1 : Set E3) = (w.1 : Set E3) ∪ (w'.1 : Set E3) ∧
-      section34CompactSplitDiskImage src f₁ e =
-        section34CompactVertexBallImage src f₁ w ∩ section34CompactVertexBallImage src f₁ w' := by
+      compactSplitDiskImage src f₁ e =
+        compactVertexBallImage src f₁ w ∩ compactVertexBallImage src f₁ w' := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -⟩ :=
     hcut
   obtain ⟨w, w', hww, hew, he⟩ := hends e
@@ -71,11 +71,11 @@ theorem CompactCutFrame.splitDiskImage_eq_inter
 
 theorem CompactCutFrame.subset_of_mem_splitDiskImage
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     {e : CompactEdgeIndex K K'} {w : CompactVertexIndex K K'} {x : E3}
-    (hxe : x ∈ section34CompactSplitDiskImage src f₁ e)
-    (hxw : x ∈ section34CompactVertexBallImage src f₁ w) : w.1 ⊆ e.1 := by
+    (hxe : x ∈ compactSplitDiskImage src f₁ e)
+    (hxw : x ∈ compactVertexBallImage src f₁ w) : w.1 ⊆ e.1 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     hvertexEdge, -⟩ := id hcut
   obtain ⟨y, hy, rfl⟩ := hxe
@@ -87,12 +87,12 @@ theorem CompactCutFrame.subset_of_mem_splitDiskImage
 
 theorem CompactCutFrame.exists_mem_splitDiskImage_of_ne
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     {w w' : CompactVertexIndex K K'} (hww : w ≠ w') {x : E3}
-    (hxw : x ∈ section34CompactVertexBallImage src f₁ w)
-    (hxw' : x ∈ section34CompactVertexBallImage src f₁ w') :
-    ∃ e : CompactEdgeIndex K K', x ∈ section34CompactSplitDiskImage src f₁ e := by
+    (hxw : x ∈ compactVertexBallImage src f₁ w)
+    (hxw' : x ∈ compactVertexBallImage src f₁ w') :
+    ∃ e : CompactEdgeIndex K K', x ∈ compactSplitDiskImage src f₁ e := by
   obtain ⟨y, hy, rfl⟩ := hxw
   obtain ⟨y', hy', hyy'⟩ := hxw'
   have h : y' = y := hf₁.bijOn.injOn (subset_iUnion (fun v => src (.vertexBall v)) w' hy')
@@ -105,15 +105,15 @@ theorem CompactCutFrame.exists_mem_splitDiskImage_of_ne
 
 theorem CompactCutFrame.disjoint_splitDiskImage
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     {e e' : CompactEdgeIndex K K'} (hee : e ≠ e') :
-    Disjoint (section34CompactSplitDiskImage src f₁ e)
-      (section34CompactSplitDiskImage src f₁ e') := by
+    Disjoint (compactSplitDiskImage src f₁ e)
+      (compactSplitDiskImage src f₁ e') := by
   refine Set.disjoint_left.mpr fun x hx hx' => hee ?_
   have hsub : ∀ a b : CompactEdgeIndex K K',
-      x ∈ section34CompactSplitDiskImage src f₁ a →
-      x ∈ section34CompactSplitDiskImage src f₁ b → b.1 ⊆ a.1 := by
+      x ∈ compactSplitDiskImage src f₁ a →
+      x ∈ compactSplitDiskImage src f₁ b → b.1 ⊆ a.1 := by
     intro a b ha hb
     obtain ⟨u, u', -, hbu, hb'⟩ := hcut.splitDiskImage_eq_inter hf₁ b
     rw [hb'] at hb
@@ -124,20 +124,20 @@ theorem CompactCutFrame.disjoint_splitDiskImage
 
 theorem CompactCutFrame.splitDiskImage_sdiff_subset_interior
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     (e : CompactEdgeIndex K K') :
-    section34CompactSplitDiskImage src f₁ e \ section34CompactSplitDiskImage srcBd f₁ e ⊆
-      interior (⋃ w, section34CompactVertexBallImage src f₁ w) := by
+    compactSplitDiskImage src f₁ e \ compactSplitDiskImage srcBd f₁ e ⊆
+      interior (⋃ w, compactVertexBallImage src f₁ w) := by
   obtain ⟨-, -, -, -, -, -, hcell, hbd, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     hends, -⟩ := id hcut
   obtain ⟨w, w', -, -, he⟩ := hends e
   have hN : ∀ v : CompactVertexIndex K K',
-      src (.vertexBall v) ⊆ section34CompactCutNeighborhood src :=
+      src (.vertexBall v) ⊆ compactCutNeighborhood src :=
     fun v => subset_iUnion (fun v => src (.vertexBall v)) v
   have hfr : ∀ v : CompactVertexIndex K K', src (.splitDisk e) ⊆ src (.vertexBall v) →
-      section34CompactSplitDiskImage src f₁ e ⊆
-        frontier (section34CompactVertexBallImage src f₁ v) := by
+      compactSplitDiskImage src f₁ e ⊆
+        frontier (compactVertexBallImage src f₁ v) := by
     intro v hsub
     have hG := isPLHomeomorphInto_of_isPLHomeomorphOn_of_subset hf₁
       (hcell (.vertexBall v)).isPolyhedron (hN v)
@@ -148,8 +148,8 @@ theorem CompactCutFrame.splitDiskImage_sdiff_subset_interior
     change f₁ '' src (.splitDisk e) ⊆ frontier (f₁ '' src (.vertexBall v))
     rw [← ((hcell (.vertexBall v)).image_boundary_interior hG).1]
     exact image_mono hbdv
-  have hinter : section34CompactVertexBallImage src f₁ w ∩
-      section34CompactVertexBallImage src f₁ w' = section34CompactSplitDiskImage src f₁ e := by
+  have hinter : compactVertexBallImage src f₁ w ∩
+      compactVertexBallImage src f₁ w' = compactSplitDiskImage src f₁ e := by
     change f₁ '' src (.vertexBall w) ∩ f₁ '' src (.vertexBall w') = f₁ '' src (.splitDisk e)
     rw [he]
     exact (hf₁.bijOn.injOn.image_inter (hN w) (hN w')).symm
@@ -165,7 +165,7 @@ theorem CompactCutFrame.splitDiskImage_sdiff_subset_interior
     (hcut.isPLCellOn_vertexBallImage hf₁ w').isPLBall_three hq hinter (hfr w hw) (hfr w' hw')
   rw [← hqb] at h
   exact h.trans (interior_mono (union_subset
-    (subset_iUnion (section34CompactVertexBallImage src f₁) w)
-    (subset_iUnion (section34CompactVertexBallImage src f₁) w')))
+    (subset_iUnion (compactVertexBallImage src f₁) w)
+    (subset_iUnion (compactVertexBallImage src f₁) w')))
 
 end DifferentialGeometry.Topology.PiecewiseLinear

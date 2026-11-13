@@ -1,7 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWLateSequence
-
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.LateSequenceTestsOfThickThinAndObstruction
 @[expose] public section
 
 set_option autoImplicit false
@@ -32,7 +31,7 @@ theorem exists_enhanced_surgery_with_late_sequence_tests_of_enhanced
       hasEnhancedAdmissibilityFull F δ ∧ hasLateSequenceTests F K := by
   obtain ⟨δ, F, ha, hd, hprofile⟩ := hA12'
   exact ⟨δ, F, ha, hd, hprofile,
-    DifferentialGeometry.RicciFlow.LongTime.hasLateSequenceTests_of_thick_thin_and_obstruction_routeW F K hK δ hprofile hd⟩
+    DifferentialGeometry.RicciFlow.LongTime.hasLateSequenceTests_of_thick_thin_and_obstruction F K hK δ hprofile hd⟩
 
 theorem exists_admissible_surgery_with_late_sequence_tests_of_enhanced
     (P : OrientedThreeStage.{u}) (g : P.Metric)

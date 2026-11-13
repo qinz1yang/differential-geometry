@@ -31,7 +31,7 @@ local notation "Plane" => EuclideanSpace ℝ (Fin 2)
 def incidentEdges (w : VertexIndex 𝒦 𝒦') :=
   {e : EdgeIndex 𝒦 𝒦' // w = (ends e).1 ∨ w = (ends e).2}
 
-theorem exists_section34_source_vertex_holed_chart
+theorem exists_source_vertex_holed_chart
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hends : ∀ e, src (.splitDisk e) =
       src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2))
@@ -51,13 +51,13 @@ theorem exists_section34_source_vertex_holed_chart
           (χ '' (Function.invFunOn u P '' src (.splitDisk i.1))) ∧
         χ '' (Function.invFunOn u P '' srcBd (.splitDisk i.1)) =
           frontier (χ '' (Function.invFunOn u P '' src (.splitDisk i.1))) := by
-  obtain ⟨hD, hDB, hdis⟩ := section34_source_vertex_boundary_disks hframe hends w
+  obtain ⟨hD, hDB, hdis⟩ := source_vertex_boundary_disks hframe hends w
   exact (hframe.2.2.2.1 (.vertexBall w)).exists_planar_chart_boundary_complement
     (fun i : incidentEdges (ends := ends) w => src (.splitDisk i.1))
     (fun i : incidentEdges (ends := ends) w => srcBd (.splitDisk i.1))
     hD hDB hdis i₀
 
-theorem exists_section34_target_vertex_holed_chart
+theorem exists_target_vertex_holed_chart
     {Dv DvBd : VertexIndex 𝒦 𝒦' → Set M₂}
     {Dd DdBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     (hDv : ∀ w, IsPLCellOn 3 (Dv w) (DvBd w))
@@ -81,7 +81,7 @@ theorem exists_section34_target_vertex_holed_chart
         χ '' (Function.invFunOn u P '' DdBd i.1) =
           frontier (χ '' (Function.invFunOn u P '' Dd i.1)) := by
   obtain ⟨hD, hDB, hdis⟩ :=
-    section34_target_vertex_boundary_disks hDd hDdBd hDddisj w
+    target_vertex_boundary_disks hDd hDdBd hDddisj w
   exact (hDv w).exists_planar_chart_boundary_complement
     (fun i : incidentEdges (ends := ends) w => Dd i.1)
     (fun i : incidentEdges (ends := ends) w => DdBd i.1)

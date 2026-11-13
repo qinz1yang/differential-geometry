@@ -20,7 +20,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
 
-theorem section34_splitDisks_disjoint
+theorem splitDisks_disjoint
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     {e d : EdgeIndex 𝒦 𝒦'} (hne : e ≠ d) :
     Disjoint (src (.splitDisk e)) (src (.splitDisk d)) := by

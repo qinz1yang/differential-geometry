@@ -75,7 +75,7 @@ theorem CompactCutFrame.outerArc_subset_outerFace_iff
       CompactSourceFaceProbe.vertex_ball_boundary_thin hcut o.1 (.outerArc q) rfl
         (hqD.trans hDBd)
     obtain ⟨c, hcD, hdc, hqc, hcBd⟩ : ∃ c : CompactLabelOf K K',
-        c ≠ .splitDisk q.1 ∧ section34BoundedDim c = 2 ∧
+        c ≠ .splitDisk q.1 ∧ boundedDim c = 2 ∧
           src (.outerArc q) ⊆ src c ∧ src c ⊆ srcBd (.vertexBall o.1) := by
       rcases hall (.splitDisk q.1) rfl hqD hDBd with hDa | hDb
       · exact ⟨b, fun hbD => hab (hDa.symm.trans hbD.symm), hdb, hqb, hb⟩
@@ -98,7 +98,7 @@ theorem CompactCutFrame.outerArc_subset_outerFace_iff
       have hoo : o' = o :=
         Subtype.ext ((hcut.outerFace_subset_vertexBall_iff o' o.1).mp hcV)
       simpa only [hoo] using hqc
-    | _ => simp [section34BoundedDim] at hdc
+    | _ => simp [boundedDim] at hdc
 
 theorem CompactCutFrame.not_edgeArc_subset_outerFace
     (hcut : CompactCutFrame C K K' src srcBd)

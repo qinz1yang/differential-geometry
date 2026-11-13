@@ -53,7 +53,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
   {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
 
-theorem exists_section34_local_margins
+theorem exists_local_margins
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hcc : ∀ w, IsPLCellOn 3 (Cc w) (CcBd w))
     (hcp : ∀ w, IsPLCellOn 3 (Cp w) (CpBd w)) (hCcU : ∀ w, Cc w ⊆ U)

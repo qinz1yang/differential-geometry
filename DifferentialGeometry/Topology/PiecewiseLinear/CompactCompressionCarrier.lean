@@ -29,10 +29,10 @@ theorem CompactFaceBallInvariants.exists_isOpen_frontier_eq
     (hfin : K'.faces.Finite) (hV : ∀ w, IsClosed (tgtV w))
     (s : CompactSimplexIndex K 3) :
     ∃ O : Set E3, IsOpen O ∧ fbl s ⊆ O ∧
-      frontier (⋃ w, tgtV w) ∩ O = frontier (section34CompactFaceTorus tgtV s) ∩ O ∧
+      frontier (⋃ w, tgtV w) ∩ O = frontier (compactFaceTorus tgtV s) ∩ O ∧
       ∀ w, ¬ Incident w.1 s.1 → Disjoint O (tgtV w) := by
   let _ : Finite (CompactVertexIndex K K') :=
-    finite_section34CompactGraphIndex hfin _ 1
+    finite_compactGraphIndex hfin _ 1
   let A := ⋃ w ∈ {w : CompactVertexIndex K K' | ¬ Incident w.1 s.1}, tgtV w
   have hA : IsClosed A := (Set.toFinite _).isClosed_biUnion fun w _ => hV w
   have hOV : ∀ w, ¬ Incident w.1 s.1 → Disjoint Aᶜ (tgtV w) :=
@@ -45,29 +45,29 @@ theorem CompactFaceBallInvariants.exists_isOpen_frontier_eq
 
 theorem CompactCutFrame.exists_isOpen_compression_disk
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     {w : CompactVertexIndex K K'} {D : Set E3}
-    (hDw : D ⊆ section34CompactVertexBallImage srcBd f₁ w)
-    (hDE : ∀ e, Disjoint D (section34CompactSplitDiskImage src f₁ e)) :
+    (hDw : D ⊆ compactVertexBallImage srcBd f₁ w)
+    (hDE : ∀ e, Disjoint D (compactSplitDiskImage src f₁ e)) :
     ∃ O : Set E3, IsOpen O ∧ D ⊆ O ∧
-      frontier (⋃ v, section34CompactVertexBallImage src f₁ v) ∩ O =
-        frontier (section34CompactVertexBallImage src f₁ w) ∩ O ∧
-      (∀ v, v ≠ w → Disjoint O (section34CompactVertexBallImage src f₁ v)) ∧
-      ∀ e, Disjoint O (section34CompactSplitDiskImage src f₁ e) := by
+      frontier (⋃ v, compactVertexBallImage src f₁ v) ∩ O =
+        frontier (compactVertexBallImage src f₁ w) ∩ O ∧
+      (∀ v, v ≠ w → Disjoint O (compactVertexBallImage src f₁ v)) ∧
+      ∀ e, Disjoint O (compactSplitDiskImage src f₁ e) := by
   let _ : Finite (CompactVertexIndex K K') :=
-    finite_section34CompactGraphIndex hcut.2.2.1 _ 1
+    finite_compactGraphIndex hcut.2.2.1 _ 1
   let _ : Finite (CompactEdgeIndex K K') :=
-    finite_section34CompactGraphIndex hcut.2.2.1 _ 2
+    finite_compactGraphIndex hcut.2.2.1 _ 2
   have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
   have hEcell := hcut.isPLCellOn_splitDiskImage hf₁
   let A := ⋃ v ∈ {v : CompactVertexIndex K K' | v ≠ w},
-    section34CompactVertexBallImage src f₁ v
-  let B := ⋃ e, section34CompactSplitDiskImage src f₁ e
+    compactVertexBallImage src f₁ v
+  let B := ⋃ e, compactSplitDiskImage src f₁ e
   have hAc : IsClosed A := (Set.toFinite _).isClosed_biUnion fun v _ =>
     (hVcell v).isCompact.isClosed
   have hBc : IsClosed B := isClosed_iUnion_of_finite fun e => (hEcell e).isCompact.isClosed
-  have hOV : ∀ v, v ≠ w → Disjoint (A ∪ B)ᶜ (section34CompactVertexBallImage src f₁ v) :=
+  have hOV : ∀ v, v ≠ w → Disjoint (A ∪ B)ᶜ (compactVertexBallImage src f₁ v) :=
     fun v hv => disjoint_left.mpr fun x hx hxv =>
       hx (Or.inl (mem_iUnion₂.mpr ⟨v, hv, hxv⟩))
   refine ⟨(A ∪ B)ᶜ, (hAc.union hBc).isOpen_compl, ?_,
@@ -84,14 +84,14 @@ theorem CompactCutFrame.exists_isOpen_compression_disk
 
 theorem CompactGraphFrame.isCompact_image_simplexRim
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
-    (s : CompactSimplexIndex K 3) : IsCompact (h '' section34CompactSimplexRim s.1) := by
+    (s : CompactSimplexIndex K 3) : IsCompact (h '' compactSimplexRim s.1) := by
   obtain ⟨-, -, -, -, -, -, -, -, hnest, -⟩ := hgraph
   obtain ⟨S₁, S₂, -, -, -, -, -, -, hspine⟩ := hnest s
   exact hspine.isCompact
 
 theorem CompactGraphFrame.isConnected_image_simplexRim
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
-    (s : CompactSimplexIndex K 3) : IsConnected (h '' section34CompactSimplexRim s.1) := by
+    (s : CompactSimplexIndex K 3) : IsConnected (h '' compactSimplexRim s.1) := by
   obtain ⟨-, -, -, -, -, -, -, -, hnest, -⟩ := hgraph
   obtain ⟨S₁, S₂, -, -, -, -, -, -, hspine⟩ := hnest s
   exact hspine.isConnected
@@ -99,8 +99,8 @@ theorem CompactGraphFrame.isConnected_image_simplexRim
 theorem CompactGraphFrame.carriesFirstHomologyOnto
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (s : CompactSimplexIndex K 3) :
-    CarriesFirstHomologyOnto (h '' section34CompactSimplexRim s.1)
-      (section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s) := by
+    CarriesFirstHomologyOnto (h '' compactSimplexRim s.1)
+      (compactFaceTorus (compactVertexBallImage src f₁) s) := by
   obtain ⟨-, -, -, -, -, -, -, -, hnest, -⟩ := id hgraph
   obtain ⟨S₁, S₂, -, -, hT, -⟩ := hnest s
   exact (hgraph.carriesFundamentalGroupOnto s).carriesFirstHomologyOnto

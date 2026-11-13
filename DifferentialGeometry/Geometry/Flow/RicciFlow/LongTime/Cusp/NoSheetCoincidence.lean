@@ -31,11 +31,11 @@ theorem coincidentGermPairs_eq_empty_and_no_open_sheet_coincidence_of_convex_pro
           0 < hessFun (postMetric F.observation t) ρ x v v) :
     let U : Opens (postStage F.observation t).Carrier :=
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
+    let δ : (postStage F.observation t).Carrier → ℝ := fun x => smoothCutoff a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
       (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
-      fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
+      fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     let ι : C(U, (postStage F.observation t).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩
@@ -69,11 +69,11 @@ theorem no_open_sheet_coincidence_of_convex_profile
           0 < hessFun (postMetric F.observation t) ρ x v v) :
     let U : Opens (postStage F.observation t).Carrier :=
       ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : (postStage F.observation t).Carrier → ℝ := fun x => cutoff_P2A a (ρ x)
+    let δ : (postStage F.observation t).Carrier → ℝ := fun x => smoothCutoff a (ρ x)
     let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
       (cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : (postStage F.observation t).Carrier, x ∈ U ↔ 0 < δ x :=
-      fun x => (cutoff_pos_iff_P2A ha (ρ x)).symm
+      fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric (postMetric F.observation t) hδ U hU
     let ι : C(U, (postStage F.observation t).Carrier) :=
       ⟨Subtype.val, continuous_subtype_val⟩

@@ -29,22 +29,22 @@ theorem exists_filling_collar_traces_of_cell_contacts
     {f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
     (hC : ∀ k, IsPolyhedron (C k)) (hCP : ∀ k, C k ⊆ interior P)
     (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
-    (haxis : ∀ k, u '' (f k '' section34MarkedAxis) = ![J₀, J₁] k)
-    (hfirst : ∀ k, u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
+    (haxis : ∀ k, u '' (f k '' markedAxis) = ![J₀, J₁] k)
+    (hfirst : ∀ k, u '' (f k '' (markedRibbon 0 ∪ markedRibbon 2)) =
       u '' C k ∩ As)
-    (hsecond : ∀ k, u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) =
+    (hsecond : ∀ k, u '' (f k '' (markedRibbon 1 ∪ markedRibbon 3)) =
       u '' C k ∩ Bs)
-    (hpages : ∀ k, ∀ l : Fin 4, u '' (f k '' section34MarkedRibbon l) = u '' C k ∩
+    (hpages : ∀ k, ∀ l : Fin 4, u '' (f k '' markedRibbon l) = u '' C k ∩
       ![As ∩ B,
         Bs ∩ A,
         As \ interior (B),
         Bs \ interior (A)] l)
     (hJC : ∀ k, ![J₀, J₁] k ⊆ interior (u '' C k))
     (hends : ∀ k, ∀ p ∈ spliceSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
-    (hquad : ∀ k, f k '' (section34CrossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) =
+    (hquad : ∀ k, f k '' (crossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) =
       C k ∩ R.space) (hdis : Disjoint (C 0) (C 1)) :
-    let J := (f 0 '' section34MarkedAxis) ∪ (f 1 '' section34MarkedAxis)
-    let B := fun k => f k '' (section34CornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1)
+    let J := (f 0 '' markedAxis) ∪ (f 1 '' markedAxis)
+    let B := fun k => f k '' (cornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1)
     ∃ (c : ℝ) (L : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
       (W : Set (EuclideanSpace ℝ (Fin 3)))
       (ρ : EuclideanSpace ℝ (Fin 3) × ℝ → EuclideanSpace ℝ (Fin 3)),
@@ -56,19 +56,19 @@ theorem exists_filling_collar_traces_of_cell_contacts
       IsPLHomeomorphOn ρ (frontier R.space ×ˢ Icc (0 : ℝ) c) W ∧
       (∀ x ∈ frontier R.space, ρ (x, 0) = x) ∧ W ∩ R.space = frontier R.space ∧
       MapsTo ρ (frontier R.space ×ˢ Ioc (0 : ℝ) c) (interior P \ R.space) ∧
-      (∀ k, ∀ p ∈ section34CornerBase (a k) (b k), ∀ s ∈ Icc (0 : ℝ) 1,
+      (∀ k, ∀ p ∈ cornerBase (a k) (b k), ∀ s ∈ Icc (0 : ℝ) 1,
         f k (p, s) ∈ L.space → ∀ t ∈ Icc (0 : ℝ) c,
-          ρ (f k (p, s), t) = f k (section34CornerExteriorPush (a k) (b k) (p, t), s) ∧
+          ρ (f k (p, s), t) = f k (cornerExteriorPush (a k) (b k) (p, t), s) ∧
           (u (ρ (f k (p, s), t)) ∈ As ↔
             p.2 = (if b k then t / 2 else -t / 2)) ∧
           (u (ρ (f k (p, s), t)) ∈ Bs ↔
             p.1 = (if a k then t / 2 else -t / 2))) ∧
       ∀ x ∈ frontier R.space, ∀ t ∈ Ioc (0 : ℝ) c,
         (u (ρ (x, t)) ∈ As ↔
-          ∃ k p s, p ∈ section34CornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
+          ∃ k p s, p ∈ cornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
             x = f k (p, s) ∧ x ∈ L.space ∧ p.2 = (if b k then t / 2 else -t / 2)) ∧
         (u (ρ (x, t)) ∈ Bs ↔
-          ∃ k p s, p ∈ section34CornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
+          ∃ k p s, p ∈ cornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧
             x = f k (p, s) ∧ x ∈ L.space ∧ p.1 = (if a k then t / 2 else -t / 2)) := by
   obtain ⟨c, L, W, ρ, hc, hc1, hLfin, hL, hLB, hJL, hLnhds, hJid, hW, hWP, huW,
       hρ, hzero, htrace, hpositive, hread⟩ :=
@@ -79,7 +79,7 @@ theorem exists_filling_collar_traces_of_cell_contacts
   have hRc := (isPolyhedron_space R).isCompact
   have hfrontP : frontier R.space ⊆ P := hRc.isClosed.frontier_subset.trans hRP
   have hJpre : frontier R.space ∩ u ⁻¹' (J₀ ∪ J₁) ⊆
-      (f 0 '' section34MarkedAxis) ∪ (f 1 '' section34MarkedAxis) := by
+      (f 0 '' markedAxis) ∪ (f 1 '' markedAxis) := by
     rw [hJid]
     intro x hx
     exact ⟨u x, hx.2, hu.injOn.leftInvOn_invFunOn (hfrontP hx.1)⟩
@@ -108,7 +108,7 @@ theorem exists_filling_collar_traces_of_cell_contacts
     intro x hx
     exact ⟨⟨(x, 0), ⟨hx, le_rfl, hd.le⟩, hzero x hx⟩, hRc.isClosed.frontier_subset hx⟩
   have hrepr : ∀ x ∈ L.space, ∃ k p s,
-      p ∈ section34CornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧ x = f k (p, s) := by
+      p ∈ cornerBase (a k) (b k) ∧ s ∈ Icc (0 : ℝ) 1 ∧ x = f k (p, s) := by
     intro x hx
     rcases (hLB hx).2 with hx | hx
     · obtain ⟨⟨p, s⟩, ⟨hp, hs⟩, hps⟩ := hx

@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NewSideEnd
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OldReduce
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothedPhysicalMapClosedEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EarlierTimeNearIsometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PathDrift
 
 @[expose] public section
@@ -158,7 +158,7 @@ theorem hflow {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hxr := smoothedPhysicalMap_closed H hT θ hθ2 hθ3 f E ρ j hρj (hE0 (j + 1)) (hend j) r hr hrj
   have hxt := smoothedPhysicalMap_closed H hT θ hθ2 hθ3 f E ρ j hρj (hE0 (j + 1)) (hend j) t ht htj
   obtain ⟨p, γ₁, γ₂, hp, hγ₁, -, h10, -, h11, -, hB, hspd, hft, hlw⟩ :=
-    newside_closed F H hT θ hθ1 f E η ρ j hρj (hE j) (fun μ => (hEb j μ).2) (hsupp j) (hispeed j)
+    smoothedPhysicalMap_closed_end F H hT θ hθ1 f E η ρ j hρj (hE j) (fun μ => (hEb j μ).2) (hsupp j) (hispeed j)
       (hlift j) r t hrj htj hr ht hxr hxt
   have hrpos : 0 < r := lt_of_lt_of_le hT hr
   have hgm := hf16 j r hrj

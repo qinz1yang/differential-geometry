@@ -28,34 +28,34 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {H : Finset Ea → Set M₂} {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem exists_positive_finite_section34Trace_model_circles
+theorem exists_positive_finite_trace_model_circles
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd)
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
     (s : SimplexIndex 𝒦 3) {P : Set E3} {u : E3 → M₂}
     (hP : IsCombinatorialSolidTorus P) (hu : IsPLHomeomorphInto 3 u P)
-    (himage : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
+    (himage : u '' P = faceTorus (vertexBallImage src f₁) s)
     (hfront : u '' frontier P =
-      frontier (section34FaceTorus (section34VertexBallImage src f₁) s)) :
+      frontier (faceTorus (vertexBallImage src f₁) s)) :
     ∃ (n : ℕ) (J : Fin n → Set E3), 0 < n ∧
       (∀ i, IsPLSphere 1 (J i)) ∧ (Pairwise fun i j => Disjoint (J i) (J j)) ∧
       frontier P ∩ u ⁻¹' fblBd s = ⋃ i, J i ∧
       (∀ i, IsPolyhedralSphere (n := 3) 1 (u '' J i)) ∧
       (Pairwise fun i j => Disjoint (u '' J i) (u '' J j)) ∧
-      fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w) = ⋃ i, u '' J i ∧
+      fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w) = ⋃ i, u '' J i ∧
       fblBd s ∩ frontier
-        (section34FaceTorus (section34VertexBallImage src f₁) s) = ⋃ i, u '' J i ∧
+        (faceTorus (vertexBallImage src f₁) s) = ⋃ i, u '' J i ∧
       CarriesFirstHomologyOnto (⋃ i, u '' J i)
-        (section34FaceTorus (section34VertexBallImage src f₁) s) ∧
+        (faceTorus (vertexBallImage src f₁) s) ∧
       ∃ i, IsPreconnected (frontier P \ J i) ∧ CarriesFirstHomologyOnto (u '' J i)
-        (section34FaceTorus (section34VertexBallImage src f₁) s) := by
+        (faceTorus (vertexBallImage src f₁) s) := by
   classical
-  let T := section34FaceTorus (section34VertexBallImage src f₁) s
+  let T := faceTorus (vertexBallImage src f₁) s
   obtain ⟨ι, hι, J, hJ, hdis, hmodel, hactual, hactualdis, hN, hT⟩ :=
-    exists_finite_section34Trace_model_circles hcut hf₁ hinv s hP hu himage hfront
+    exists_finite_trace_model_circles hcut hf₁ hinv s hP hu himage hfront
   have htop : IsTopologicalSolidTorus T := by
-    change IsTopologicalSolidTorus (section34FaceTorus (section34VertexBallImage src f₁) s)
+    change IsTopologicalSolidTorus (faceTorus (vertexBallImage src f₁) s)
     rw [← himage]
     exact hP.isTopologicalSolidTorus_image hu
   let eH := htop.integralSingularHomologyOneEquivInt
@@ -90,22 +90,22 @@ theorem exists_positive_finite_section34Trace_model_circles
   · simpa only [e.symm_apply_apply] using hk
   · simpa only [e.symm_apply_apply] using hkc
 
-theorem exists_positive_finite_section34Trace_circles
+theorem exists_positive_finite_trace_circles
     {W : Set M₁} {η : M₁ → ℝ} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
-    (hinv : FaceBallInvariants 𝒦 𝒦' h H (section34VertexBallImage src f₁)
-      (section34SplitDiskImage srcBd f₁) fbl fblBd) (s : SimplexIndex 𝒦 3) :
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd) (s : SimplexIndex 𝒦 3) :
     ∃ (r : ℕ) (J : Fin r → Set M₂), 0 < r ∧
       (∀ i, IsPolyhedralSphere (n := 3) 1 (J i)) ∧
       (Pairwise fun i j => Disjoint (J i) (J j)) ∧
-      fblBd s ∩ frontier (⋃ w, section34VertexBallImage src f₁ w) = ⋃ i, J i ∧
+      fblBd s ∩ frontier (⋃ w, vertexBallImage src f₁ w) = ⋃ i, J i ∧
       fblBd s ∩ frontier
-        (section34FaceTorus (section34VertexBallImage src f₁) s) = ⋃ i, J i := by
+        (faceTorus (vertexBallImage src f₁) s) = ⋃ i, J i := by
   obtain ⟨P, u, hP, hu, hUP, hfront⟩ :=
-    exists_section34FaceTorus_intrinsic_model hcut hgraph s
+    exists_faceTorus_intrinsic_model hcut hgraph s
   obtain ⟨r, J, hr, -, -, -, hJ, hdis, hN, hT, -⟩ :=
-    exists_positive_finite_section34Trace_model_circles hcut hgraph.2.2.1 hinv
+    exists_positive_finite_trace_model_circles hcut hgraph.2.2.1 hinv
       s hP hu hUP hfront
   exact ⟨r, fun i => u '' J i, hr, hJ, hdis, hN, hT⟩
 

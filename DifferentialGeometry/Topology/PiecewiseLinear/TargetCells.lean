@@ -64,11 +64,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ : M₁ → M₂}
 
 omit [FiniteDimensional ℝ Ea] [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-theorem mem_section34FaceTorus_iff {V : VertexIndex 𝒦 𝒦' → Set M₂}
+theorem mem_faceTorus_iff {V : VertexIndex 𝒦 𝒦' → Set M₂}
     {s : SimplexIndex 𝒦 3} {x : M₂} :
-    x ∈ section34FaceTorus V s ↔
+    x ∈ faceTorus V s ↔
       ∃ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 ∧ x ∈ V w := by
-  simp only [section34FaceTorus, mem_iUnion]
+  simp only [faceTorus, mem_iUnion]
   constructor
   · rintro ⟨a, ha, hx⟩
     refine ⟨a.1.2, ?_, hx⟩
@@ -78,22 +78,22 @@ theorem mem_section34FaceTorus_iff {V : VertexIndex 𝒦 𝒦' → Set M₂}
     exact ⟨⟨(s, w), hw⟩, rfl, hx⟩
 
 omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
-theorem isClosed_section34FaceTorus (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
+theorem isClosed_faceTorus (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
     {V : VertexIndex 𝒦 𝒦' → Set M₂} (hV : ∀ w, IsClosed (V w))
-    (s : SimplexIndex 𝒦 3) : IsClosed (section34FaceTorus V s) := by
-  have heq : section34FaceTorus V s =
+    (s : SimplexIndex 𝒦 3) : IsClosed (faceTorus V s) := by
+  have heq : faceTorus V s =
       ⋃ w ∈ {w : VertexIndex 𝒦 𝒦' | Incident w.1 s.1}, V w := by
     ext x
-    rw [mem_section34FaceTorus_iff, mem_iUnion₂]
+    rw [mem_faceTorus_iff, mem_iUnion₂]
     exact ⟨fun ⟨w, hw, hx⟩ => ⟨w, hw, hx⟩, fun ⟨w, hw, hx⟩ => ⟨w, hw, hx⟩⟩
   rw [heq]
-  exact (finite_setOf_section34Incident_graphIndex hsub (graphSkeletonSpace 𝒦) 1
+  exact (finite_setOf_incident_graphIndex hsub (graphSkeletonSpace 𝒦) 1
     s.2.1).isClosed_biUnion fun w _ => hV w
 
 omit [FiniteDimensional ℝ Ea] in
 theorem CutFrame.splitDisk_subset_cutNeighborhood
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) (e : EdgeIndex 𝒦 𝒦') :
-    src (.splitDisk e) ⊆ section34CutNeighborhood src := by
+    src (.splitDisk e) ⊆ cutNeighborhood src := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -, -⟩ := hcut
   obtain ⟨w, _, -, -, he⟩ := hends e
   rw [he]
@@ -101,29 +101,29 @@ theorem CutFrame.splitDisk_subset_cutNeighborhood
 
 omit [FiniteDimensional ℝ Ea] in
 theorem CutFrame.isPLCellOn_vertexBallImage (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (w : VertexIndex 𝒦 𝒦') :
-    IsPLCellOn 3 (section34VertexBallImage src f₁ w) (section34VertexBallImage srcBd f₁ w) := by
+    IsPLCellOn 3 (vertexBallImage src f₁ w) (vertexBallImage srcBd f₁ w) := by
   obtain ⟨-, -, -, hcell, -⟩ := hcut
   exact (hcell (.vertexBall w)).image (hf₁.mono_of_isPLCellOn (hcell (.vertexBall w))
     (subset_iUnion (fun v => src (.vertexBall v)) w))
 
 omit [FiniteDimensional ℝ Ea] in
 theorem CutFrame.isPLCellOn_splitDiskImage (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (e : EdgeIndex 𝒦 𝒦') :
-    IsPLCellOn 2 (section34SplitDiskImage src f₁ e) (section34SplitDiskImage srcBd f₁ e) := by
+    IsPLCellOn 2 (splitDiskImage src f₁ e) (splitDiskImage srcBd f₁ e) := by
   obtain ⟨-, -, -, hcell, -⟩ := id hcut
   exact (hcell (.splitDisk e)).image (hf₁.mono_of_isPLCellOn (hcell (.splitDisk e))
     (hcut.splitDisk_subset_cutNeighborhood e))
 
 omit [FiniteDimensional ℝ Ea] [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 theorem CutFrame.splitDiskImage_eq_inter (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : InjOn f₁ (section34CutNeighborhood src)) (e : EdgeIndex 𝒦 𝒦') :
+    (hf₁ : InjOn f₁ (cutNeighborhood src)) (e : EdgeIndex 𝒦 𝒦') :
     ∃ w w' : VertexIndex 𝒦 𝒦', w ≠ w' ∧
       (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (w'.1 : Set Ea) ∧
-      section34SplitDiskImage src f₁ e =
-        section34VertexBallImage src f₁ w ∩ section34VertexBallImage src f₁ w' := by
+      splitDiskImage src f₁ e =
+        vertexBallImage src f₁ w ∩ vertexBallImage src f₁ w' := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -, -⟩ := hcut
   obtain ⟨w, w', hww, hew, he⟩ := hends e
   refine ⟨w, w', hww, hew, ?_⟩
@@ -135,9 +135,9 @@ theorem CutFrame.splitDiskImage_eq_inter (hcut : CutFrame U 𝒦 𝒦' src srcBd
 omit [FiniteDimensional ℝ Ea] [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 theorem CutFrame.subset_of_mem_splitDiskImage
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : InjOn f₁ (section34CutNeighborhood src))
+    (hf₁ : InjOn f₁ (cutNeighborhood src))
     {e : EdgeIndex 𝒦 𝒦'} {w : VertexIndex 𝒦 𝒦'} {x : M₂}
-    (hxe : x ∈ section34SplitDiskImage src f₁ e) (hxw : x ∈ section34VertexBallImage src f₁ w) :
+    (hxe : x ∈ splitDiskImage src f₁ e) (hxw : x ∈ vertexBallImage src f₁ w) :
     w.1 ⊆ e.1 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hvertexEdge, -, -, -⟩ :=
     id hcut
@@ -151,10 +151,10 @@ theorem CutFrame.subset_of_mem_splitDiskImage
 omit [FiniteDimensional ℝ Ea] [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 theorem CutFrame.exists_mem_splitDiskImage_of_ne
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : InjOn f₁ (section34CutNeighborhood src))
+    (hf₁ : InjOn f₁ (cutNeighborhood src))
     {w w' : VertexIndex 𝒦 𝒦'} (hww : w ≠ w') {x : M₂}
-    (hxw : x ∈ section34VertexBallImage src f₁ w) (hxw' : x ∈ section34VertexBallImage src f₁ w') :
-    ∃ e : EdgeIndex 𝒦 𝒦', x ∈ section34SplitDiskImage src f₁ e := by
+    (hxw : x ∈ vertexBallImage src f₁ w) (hxw' : x ∈ vertexBallImage src f₁ w') :
+    ∃ e : EdgeIndex 𝒦 𝒦', x ∈ splitDiskImage src f₁ e := by
   obtain ⟨y, hy, rfl⟩ := hxw
   obtain ⟨y', hy', hyy'⟩ := hxw'
   have h : y' = y := hf₁ (subset_iUnion (fun v => src (.vertexBall v)) w' hy')
@@ -167,12 +167,12 @@ theorem CutFrame.exists_mem_splitDiskImage_of_ne
 
 omit [FiniteDimensional ℝ Ea] [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 theorem CutFrame.disjoint_splitDiskImage (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : InjOn f₁ (section34CutNeighborhood src)) {e e' : EdgeIndex 𝒦 𝒦'}
+    (hf₁ : InjOn f₁ (cutNeighborhood src)) {e e' : EdgeIndex 𝒦 𝒦'}
     (hee : e ≠ e') :
-    Disjoint (section34SplitDiskImage src f₁ e) (section34SplitDiskImage src f₁ e') := by
+    Disjoint (splitDiskImage src f₁ e) (splitDiskImage src f₁ e') := by
   refine Set.disjoint_left.mpr fun x hx hx' => hee ?_
-  have hsub : ∀ a b : EdgeIndex 𝒦 𝒦', x ∈ section34SplitDiskImage src f₁ a →
-      x ∈ section34SplitDiskImage src f₁ b → b.1 ⊆ a.1 := by
+  have hsub : ∀ a b : EdgeIndex 𝒦 𝒦', x ∈ splitDiskImage src f₁ a →
+      x ∈ splitDiskImage src f₁ b → b.1 ⊆ a.1 := by
     intro a b ha hb
     obtain ⟨u, u', -, hbu, hb'⟩ := hcut.splitDiskImage_eq_inter hf₁ b
     rw [hb'] at hb
@@ -184,30 +184,30 @@ theorem CutFrame.disjoint_splitDiskImage (hcut : CutFrame U 𝒦 𝒦' src srcBd
 omit [FiniteDimensional ℝ Ea] in
 theorem CutFrame.splitDiskImage_sdiff_subset_interior
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (e : EdgeIndex 𝒦 𝒦') {c : OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
     (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
     (hVc : ∀ w : VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
-      section34VertexBallImage src f₁ w ⊆ c.source) :
-    section34SplitDiskImage src f₁ e \ section34SplitDiskImage srcBd f₁ e ⊆
+      vertexBallImage src f₁ w ⊆ c.source) :
+    splitDiskImage src f₁ e \ splitDiskImage srcBd f₁ e ⊆
       interior (⋃ (w : VertexIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1),
-        section34VertexBallImage src f₁ w) := by
+        vertexBallImage src f₁ w) := by
   obtain ⟨-, -, -, -, hbd, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hends, -, -⟩ :=
     id hcut
   obtain ⟨w, w', -, hew, he⟩ := hends e
   have hN : ∀ v : VertexIndex 𝒦 𝒦',
-      src (.vertexBall v) ⊆ section34CutNeighborhood src :=
+      src (.vertexBall v) ⊆ cutNeighborhood src :=
     fun v => subset_iUnion (fun v => src (.vertexBall v)) v
   have hwe : w.1 ⊆ e.1 := Finset.coe_subset.mp (hew ▸ subset_union_left)
   have hw'e : w'.1 ⊆ e.1 := Finset.coe_subset.mp (hew ▸ subset_union_right)
   have hfr : ∀ v : VertexIndex 𝒦 𝒦', src (.splitDisk e) ⊆ src (.vertexBall v) →
-      section34SplitDiskImage src f₁ e ⊆ section34VertexBallImage srcBd f₁ v := by
+      splitDiskImage src f₁ e ⊆ vertexBallImage srcBd f₁ v := by
     intro v hsub
     refine image_mono fun x hx => ?_
     rw [hbd (.vertexBall v)]
     exact mem_iUnion₂.mpr ⟨.splitDisk e, ⟨hsub, by simp⟩, hx⟩
-  have hinter : section34VertexBallImage src f₁ w ∩ section34VertexBallImage src f₁ w' =
-      section34SplitDiskImage src f₁ e := by
+  have hinter : vertexBallImage src f₁ w ∩ vertexBallImage src f₁ w' =
+      splitDiskImage src f₁ e := by
     change f₁ '' src (.vertexBall w) ∩ f₁ '' src (.vertexBall w') = f₁ '' src (.splitDisk e)
     rw [he]
     exact (hf₁.injOn.image_inter (hN w) (hN w')).symm
@@ -220,21 +220,21 @@ theorem CutFrame.splitDiskImage_sdiff_subset_interior
   obtain ⟨hBw, hFw⟩ := (hcut.isPLCellOn_vertexBallImage hf₁ w).isPLBall_image_chart hc (hVc w hwe)
   obtain ⟨hBw', hFw'⟩ :=
     (hcut.isPLCellOn_vertexBallImage hf₁ w').isPLBall_image_chart hc (hVc w' hw'e)
-  have hEc : section34SplitDiskImage src f₁ e ⊆ c.source := by
+  have hEc : splitDiskImage src f₁ e ⊆ c.source := by
     rw [← hinter]
     exact inter_subset_left.trans (hVc w hwe)
   have hEcell := hcut.isPLCellOn_splitDiskImage hf₁ e
   obtain ⟨q, hq, hqb⟩ := hEcell.exists_isPLHomeomorphOn_image_chart hc hEc
-  have hcinter : c '' section34VertexBallImage src f₁ w ∩ c '' section34VertexBallImage src f₁ w' =
-      c '' section34SplitDiskImage src f₁ e := by
+  have hcinter : c '' vertexBallImage src f₁ w ∩ c '' vertexBallImage src f₁ w' =
+      c '' splitDiskImage src f₁ e := by
     rw [← hinter]
     exact (c.injOn.image_inter (hVc w hwe) (hVc w' hw'e)).symm
   have hkey := sdiff_subset_interior_union_of_inter_eq hBw hBw' hq hcinter
     (by rw [← hFw]; exact image_mono (hfr w hsw)) (by rw [← hFw']; exact image_mono (hfr w' hsw'))
   rintro y ⟨hyE, hyB⟩
   have hyc : y ∈ c.source := hEc hyE
-  have hcy : c y ∈ interior (c '' (section34VertexBallImage src f₁ w ∪
-      section34VertexBallImage src f₁ w')) := by
+  have hcy : c y ∈ interior (c '' (vertexBallImage src f₁ w ∪
+      vertexBallImage src f₁ w')) := by
     rw [image_union]
     refine hkey ⟨mem_image_of_mem c hyE, fun h => hyB ?_⟩
     rw [← hqb] at h
@@ -245,9 +245,9 @@ theorem CutFrame.splitDiskImage_sdiff_subset_interior
     (union_subset (hVc w hwe) (hVc w' hw'e)) hyc hcy
   refine interior_mono (union_subset ?_ ?_) hmem
   · exact subset_iUnion₂ (s := fun (v : VertexIndex 𝒦 𝒦') (_ : v.1 ⊆ e.1) =>
-      section34VertexBallImage src f₁ v) w hwe
+      vertexBallImage src f₁ v) w hwe
   · exact subset_iUnion₂ (s := fun (v : VertexIndex 𝒦 𝒦') (_ : v.1 ⊆ e.1) =>
-      section34VertexBallImage src f₁ v) w' hw'e
+      vertexBallImage src f₁ v) w' hw'e
 
 end Frames
 

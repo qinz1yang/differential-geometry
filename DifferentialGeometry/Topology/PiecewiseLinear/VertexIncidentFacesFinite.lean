@@ -20,7 +20,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
 
-theorem finite_setOf_section34Faces_incident_vertex
+theorem finite_setOf_faces_incident_vertex
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
     (w : VertexIndex 𝒦 𝒦') (k : ℕ) :
     {s : SimplexIndex 𝒦 k | Incident w.1 s.1}.Finite := by

@@ -56,7 +56,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_current_boundary_chart_crossing
+theorem current_boundary_chart_crossing
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -73,7 +73,7 @@ theorem section34_current_boundary_chart_crossing
   have hxtrace : x ∈ G (ends e).1 '' Aa e ∩ G (ends e).2 '' Bb e :=
     ⟨image_mono sdiff_subset hm.1.1, image_mono sdiff_subset hm.1.2⟩
   obtain ⟨c, hc, hxc, hcross⟩ := hcross e x hxtrace
-  have hAeq := section34_first_annulus_eq_boundary_inter_tube hprep hpack e
+  have hAeq := first_annulus_eq_boundary_inter_tube hprep hpack e
   have hAn : G (ends e).1 '' Aa e ∈ 𝓝[G (ends e).1 '' CpBd (ends e).1] x := by
     refine mem_nhdsWithin_iff_exists_mem_nhds_inter.mpr
       ⟨interior (Tp e), isOpen_interior.mem_nhds hm.2, ?_⟩
@@ -85,7 +85,7 @@ theorem section34_current_boundary_chart_crossing
     exact inter_subset_left
   have hcellB := (hCp (ends e).2).image (hGp (ends e).2)
   have hBn := hcellB.annulus_mem_nhdsWithin_of_not_mem_ends
-    (section34_piercing_annuli hprep hpack e).2 (image_mono (hBb e).1) hxtrace.2
+    (piercing_annuli hprep hpack e).2 (image_mono (hBb e).1) hxtrace.2
       (by
         intro hxends
         rw [← image_union] at hxends

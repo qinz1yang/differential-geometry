@@ -19,7 +19,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem moise306_of_moise252 (h252 : OrientableLoopTheorem) : ToroidalShellContainsSeparatingPLTorus := by
+theorem toroidal_shell_contains_separating_pl_torus_of_orientable_loop_theorem (h252 : OrientableLoopTheorem) : ToroidalShellContainsSeparatingPLTorus := by
   intro Y T₀ T₁ hY
   obtain ⟨L, hLfin, hL, hLc, hLo, -, hsep, -, -, hχ, hLY, -⟩ :=
     hY.exists_separating_surface_bettiOne_eq_two h252
@@ -28,7 +28,7 @@ theorem moise306_of_moise252 (h252 : OrientableLoopTheorem) : ToroidalShellConta
     hL.nonempty_homeomorph_torus_of_isOrientable_of_eulerChar_eq_zero L hLc hLo hχ⟩,
     hLY, hsep⟩
 
-theorem moise307_of_moise306_of_moise252 (h306 : ToroidalShellContainsSeparatingPLTorus) (h252 : OrientableLoopTheorem) : NestedSolidToriContainCylindricalSolidTorus := by
+theorem nested_solid_tori_contain_cylindrical_solid_torus_of_toroidal_shell (h306 : ToroidalShellContainsSeparatingPLTorus) (h252 : OrientableLoopTheorem) : NestedSolidToriContainCylindricalSolidTorus := by
   classical
   intro S₁ S₂ hS₁ hS₂ h₁₂ hshell
   obtain ⟨T, hT, hTshell, hsep⟩ := h306 _ _ _ hshell
@@ -108,13 +108,13 @@ theorem moise307_of_moise306_of_moise252 (h306 : ToroidalShellContainsSeparating
     rw [heq] at hnull
     exact (not_nullhomotopic_inclusion_of_nested_tori hS₁ hS₂ h₁₂ hshell hnull).elim
 
-theorem moise307_of_moise252 (h252 : OrientableLoopTheorem) : NestedSolidToriContainCylindricalSolidTorus := by
-  exact moise307_of_moise306_of_moise252 (moise306_of_moise252 h252) h252
+theorem nested_solid_tori_contain_cylindrical_solid_torus_of_orientable_loop_theorem (h252 : OrientableLoopTheorem) : NestedSolidToriContainCylindricalSolidTorus := by
+  exact nested_solid_tori_contain_cylindrical_solid_torus_of_toroidal_shell (toroidal_shell_contains_separating_pl_torus_of_orientable_loop_theorem h252) h252
 
-theorem moise306 : ToroidalShellContainsSeparatingPLTorus :=
-  moise306_of_moise252 moise252
+theorem toroidal_shell_contains_separating_pl_torus : ToroidalShellContainsSeparatingPLTorus :=
+  toroidal_shell_contains_separating_pl_torus_of_orientable_loop_theorem orientable_loop_theorem
 
-theorem moise307 : NestedSolidToriContainCylindricalSolidTorus :=
-  moise307_of_moise252 moise252
+theorem nested_solid_tori_contain_cylindrical_solid_torus : NestedSolidToriContainCylindricalSolidTorus :=
+  nested_solid_tori_contain_cylindrical_solid_torus_of_orientable_loop_theorem orientable_loop_theorem
 
 end DifferentialGeometry.Topology.PiecewiseLinear

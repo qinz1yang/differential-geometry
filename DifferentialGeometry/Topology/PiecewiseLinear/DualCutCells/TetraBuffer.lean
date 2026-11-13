@@ -18,16 +18,16 @@ theorem isPLBall_residualCell_union_vertexCells
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (t : Finset E3) (ht : t ∈ K.faces) (htc : t.card = 4) :
-    let L := restrict K (section34CompactGraphSkeleton K)
+    let L := restrict K (compactGraphSkeleton K)
     IsPLBall 3 (closure (convexHull ℝ (t : Set E3) \
       (derivedNeighborhood M L).space) ∪
         ⋃ v ∈ (t : Set E3), (graphDualCell M L v).space) := by
   dsimp only
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   let t' : CompactSimplexIndex K 4 := ⟨t, ht, htc⟩
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
   have hcard : ∀ e ∈ L.faces, e.card ≤ 2 :=
-    fun _ he => card_le_two_of_mem_restrict_section34CompactGraphSkeleton he
+    fun _ he => card_le_two_of_mem_restrict_compactGraphSkeleton he
   have hN : (derivedNeighborhood M L).space = compactDualNeighborhood M K :=
     (compactDualNeighborhood_eq_derivedNeighborhood M K hKM).symm
   have hR : closure (convexHull ℝ (t : Set E3) \ (derivedNeighborhood M L).space) =
@@ -41,7 +41,7 @@ theorem isPLBall_residualCell_union_vertexCells
   have hvK (v : E3) (hv : v ∈ t) : {v} ∈ K.faces :=
     K.down_closed ht (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)
   have hvL (v : E3) (hv : v ∈ t) : {v} ∈ L.faces :=
-    ⟨hvK v hv, convexHull_subset_section34CompactGraphSkeleton (hvK v hv) (by simp)⟩
+    ⟨hvK v hv, convexHull_subset_compactGraphSkeleton (hvK v hv) (by simp)⟩
   have hpair (v : E3) (hv : v ∈ t) (w : E3) (hw : w ∈ t) : {v, w} ⊆ t := by
     intro z hz
     simp only [Finset.mem_insert, Finset.mem_singleton] at hz
@@ -52,7 +52,7 @@ theorem isPLBall_residualCell_union_vertexCells
     K.down_closed ht (hpair v hv w hw) (Finset.insert_nonempty _ _)
   have heL (v : E3) (hv : v ∈ t) (w : E3) (hw : w ∈ t) (hne : v ≠ w) :
       {v, w} ∈ L.faces :=
-    ⟨heK v hv w hw, convexHull_subset_section34CompactGraphSkeleton (heK v hv w hw)
+    ⟨heK v hv w hw, convexHull_subset_compactGraphSkeleton (heK v hv w hw)
       (by rw [Finset.card_pair hne])⟩
   have hV (v : E3) (hv : v ∈ t) : IsPLBall 3 ((graphDualCell M L v).space) :=
     hM.isPLBall_graphDualCell M L hLM hcard (hvL v hv)

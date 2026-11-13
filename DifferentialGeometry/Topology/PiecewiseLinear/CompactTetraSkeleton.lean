@@ -34,7 +34,7 @@ theorem exists_subset_pair_of_card_le_two {v : Finset E3} (hv : v.card ≤ 2) {x
     simp [h z hz]
 
 theorem exists_mem_segment_of_mem_convexHull_graphSkeleton {t : Finset E3} (ht : t ∈ K.faces)
-    {p : E3} (hpt : p ∈ convexHull ℝ (t : Set E3)) (hpg : p ∈ section34CompactGraphSkeleton K) :
+    {p : E3} (hpt : p ∈ convexHull ℝ (t : Set E3)) (hpg : p ∈ compactGraphSkeleton K) :
     ∃ x ∈ t, ∃ y ∈ t, p ∈ segment ℝ x y := by
   classical
   obtain ⟨u, ⟨hu, hucard⟩, hpu⟩ := mem_iUnion₂.mp hpg
@@ -51,23 +51,23 @@ theorem exists_mem_segment_of_mem_convexHull_graphSkeleton {t : Finset E3} (ht :
   rw [← convexHull_pair]
   exact convexHull_mono hsub hp
 
-theorem segment_subset_section34CompactGraphSkeleton {x y : E3}
+theorem segment_subset_compactGraphSkeleton {x y : E3}
     (h : ({x, y} : Finset E3) ∈ K.faces) :
-    segment ℝ x y ⊆ section34CompactGraphSkeleton K := by
+    segment ℝ x y ⊆ compactGraphSkeleton K := by
   intro p hp
   refine mem_iUnion₂.mpr ⟨{x, y}, ⟨h, Finset.card_le_two⟩, ?_⟩
   rw [Finset.coe_pair, convexHull_pair]
   exact hp
 
-theorem exists_section34CompactVertexIndex_eq_singleton {p : E3}
-    (hp : ({p} : Finset E3) ∈ K'.faces) (hpg : p ∈ section34CompactGraphSkeleton K) :
+theorem exists_compactVertexIndex_eq_singleton {p : E3}
+    (hp : ({p} : Finset E3) ∈ K'.faces) (hpg : p ∈ compactGraphSkeleton K) :
     ∃ w : CompactVertexIndex K K', w.1 = {p} := by
   refine ⟨⟨{p}, hp, Finset.card_singleton p, ?_⟩, rfl⟩
   rw [Finset.coe_singleton, convexHull_singleton]
   exact singleton_subset_iff.mpr hpg
 
-theorem exists_section34CompactEdgeIndex_eq_pair {p q : E3} (hpq : p ≠ q)
-    (h : ({p, q} : Finset E3) ∈ K'.faces) (hg : segment ℝ p q ⊆ section34CompactGraphSkeleton K) :
+theorem exists_compactEdgeIndex_eq_pair {p q : E3} (hpq : p ≠ q)
+    (h : ({p, q} : Finset E3) ∈ K'.faces) (hg : segment ℝ p q ⊆ compactGraphSkeleton K) :
     ∃ e : CompactEdgeIndex K K', e.1 = {p, q} := by
   refine ⟨⟨{p, q}, h, Finset.card_pair hpq, ?_⟩, rfl⟩
   rw [Finset.coe_pair, convexHull_pair]
@@ -79,7 +79,7 @@ theorem segment_inter_segment_subset_of_mem_faces {x y u v : E3}
   have h := K.inter_subset_convexHull hxy huv
   rwa [Finset.coe_pair, Finset.coe_pair, convexHull_pair, convexHull_pair] at h
 
-theorem exists_segment_of_incident_section34CompactEdgeIndex (hsub : IsSubdivision K' K)
+theorem exists_segment_of_incident_compactEdgeIndex (hsub : IsSubdivision K' K)
     {t : Finset E3} (ht : t ∈ K.faces) (e : CompactEdgeIndex K K')
     (he : Incident e.1 t) :
     ∃ x ∈ t, ∃ y ∈ t, x ≠ y ∧ convexHull ℝ (e.1 : Set E3) ⊆ segment ℝ x y := by

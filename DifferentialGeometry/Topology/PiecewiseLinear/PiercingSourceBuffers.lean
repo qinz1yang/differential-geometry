@@ -30,7 +30,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
   {ε : VertexIndex 𝒦 𝒦' → ℝ}
 
-theorem exists_section34_connected_buffers_of_source_sides
+theorem exists_connected_buffers_of_source_sides
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hside : ∀ e, (Bb e ∩ interior (Cp (ends e).1)).Nonempty ∧
@@ -65,13 +65,13 @@ theorem exists_section34_connected_buffers_of_source_sides
   exact ⟨K₀, K₁, W, ⟨hK₀, hc₀⟩, ⟨hK₁, hc₁⟩, hWc, hK₀B, hK₁B,
     hWB.trans inter_subset_left, hK.symm.subset, hi, ho, hWB.trans inter_subset_right⟩
 
-theorem exists_section34_connected_buffers
+theorem exists_connected_buffers
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
       Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε) :
     ∀ e, ∃ K₀ K₁ R : Set M₁, (IsCompact K₀ ∧ IsConnected K₀) ∧
       (IsCompact K₁ ∧ IsConnected K₁) ∧ IsCompact R ∧ K₀ ⊆ Bb e ∧ K₁ ⊆ Bb e ∧
       R ⊆ Bb e ∧ Bb e ⊆ K₀ ∪ K₁ ∪ R ∧ K₀ ⊆ interior (Cp (ends e).1) ∧
       Disjoint K₁ (Cp (ends e).1) ∧ R ⊆ interior (Tn e) :=
-  exists_section34_connected_buffers_of_source_sides hprep (section34_piercing_source_sides hprep)
+  exists_connected_buffers_of_source_sides hprep (piercing_source_sides hprep)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -41,8 +41,8 @@ theorem IsPLCellOn.interior_eq_empty_of_lt {M : Type*} [TopologicalSpace M]
     image_empty]
 
 theorem CutStep.dim_lt {m l : CutLabelOf 𝒦 𝒦'} (h : CutStep m l) :
-    section34Dim m < section34Dim l := by
-  cases m <;> cases l <;> simp_all [CutStep, section34Dim]
+    dim m < dim l := by
+  cases m <;> cases l <;> simp_all [CutStep, dim]
 
 theorem FaceDiskFamily.exists_faceArc_of_mem
     (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd tgtP)
@@ -799,7 +799,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {tgtI tgtIBd : EdgeArcIndex 𝒦 𝒦' → Set M₂}
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34TargetRecognition_of_tiling
+theorem targetRecognition_of_tiling
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd
       fbl fblBd)
     (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd
@@ -821,14 +821,14 @@ theorem section34TargetRecognition_of_tiling
   obtain ⟨hcut, hctrl, hgraph, hext, -, htgtV, htgtE, hVcell, hEcell, hEVBd, hVVE, -, -, -,
     -, -, -⟩ := hdata
   obtain ⟨-, -, hf₁, -⟩ := id hgraph
-  have hinj : InjOn f₁ (section34CutNeighborhood src) := hf₁.injOn
-  have hEc' : ∀ e, IsPLCellOn 2 (tgtE e) (section34SplitDiskImage srcBd f₁ e) := fun e => by
+  have hinj : InjOn f₁ (cutNeighborhood src) := hf₁.injOn
+  have hEc' : ∀ e, IsPLCellOn 2 (tgtE e) (splitDiskImage srcBd f₁ e) := fun e => by
     rw [htgtE e]
     exact hcut.isPLCellOn_splitDiskImage hf₁ e
-  have hEBd : ∀ e, tgtEBd e = section34SplitDiskImage srcBd f₁ e :=
+  have hEBd : ∀ e, tgtEBd e = splitDiskImage srcBd f₁ e :=
     fun e => (hEcell e).boundary_eq (hEc' e)
-  have hV : tgtV = section34VertexBallImage src f₁ := funext htgtV
-  have hE : tgtE = section34SplitDiskImage src f₁ := funext htgtE
+  have hV : tgtV = vertexBallImage src f₁ := funext htgtV
+  have hE : tgtE = splitDiskImage src f₁ := funext htgtE
   subst hV hE htc htcBd
   obtain ⟨hext1, -, -⟩ := hext
   obtain ⟨-, -, -, -, -, hchart⟩ := hctrl
@@ -836,24 +836,24 @@ theorem section34TargetRecognition_of_tiling
     id hcut
   obtain ⟨hRcell, hXcell, -, hXeq, -, -, -, -, -, -, hIsub, -⟩ := id hres
   have hEVB : ∀ (e : EdgeIndex 𝒦 𝒦') (w : VertexIndex 𝒦 𝒦'), w.1 ⊆ e.1 →
-      section34SplitDiskImage src f₁ e ⊆ tgtVBd w := by
+      splitDiskImage src f₁ e ⊆ tgtVBd w := by
     intro e w hwe
     obtain ⟨a, b, -, hab, hsrc⟩ := hends e
     refine hEVBd e w ?_
     rw [hsrc]
-    rcases eq_or_eq_of_section34VertexIndex_subset e hab hwe with rfl | rfl
+    rcases eq_or_eq_of_vertexIndex_subset e hab hwe with rfl | rfl
     · exact inter_subset_left
     · exact inter_subset_right
   have hXVB : ∀ x : PatchIndex 𝒦 𝒦', tgtX x ⊆ tgtVBd x.1.2 := by
     intro x y hy
-    have hy' : y ∈ tgtR x.1.1 ∩ section34VertexBallImage src f₁ x.1.2 := by
+    have hy' : y ∈ tgtR x.1.1 ∩ vertexBallImage src f₁ x.1.2 := by
       rw [hXeq x]
       exact hy
     rw [(hVcell x.1.2).boundary_eq_frontier, (hVcell x.1.2).isCompact.isClosed.frontier_eq]
     refine ⟨hy'.2, fun hyi => ?_⟩
     obtain ⟨z, hzV, hzR⟩ := mem_closure_iff.mp ((hRcell x.1.1).subset_closure_interior hy'.1)
       _ isOpen_interior hyi
-    have hsub : interior (section34VertexBallImage src f₁ x.1.2) ∩ interior (tgtR x.1.1) ⊆
+    have hsub : interior (vertexBallImage src f₁ x.1.2) ∩ interior (tgtR x.1.1) ⊆
         interior (tgtX x) := by
       refine interior_maximal ?_ (isOpen_interior.inter isOpen_interior)
       rw [← hXeq x]
@@ -862,7 +862,7 @@ theorem section34TargetRecognition_of_tiling
     rw [(hXcell x).interior_eq_empty_of_lt (by norm_num)] at hz
     exact hz
   have hVtile' : ∀ w : VertexIndex 𝒦 𝒦', tgtVBd w =
-      (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), section34SplitDiskImage src f₁ e) ∪
+      (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), splitDiskImage src f₁ e) ∪
         ⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x := by
     refine fun w => Subset.antisymm (hVtile w) (union_subset
       (iUnion₂_subset fun e hwe => hEVB e w hwe) (iUnion₂_subset fun x hxw => ?_))
@@ -883,14 +883,14 @@ theorem section34TargetRecognition_of_tiling
   · obtain ⟨t, hst'⟩ := hst s
     obtain ⟨c, hc, hHc⟩ := hchart t.1 t.2.1
     have hVc : ∀ w : VertexIndex 𝒦 𝒦', w.1 ⊆ e.1 →
-        section34VertexBallImage src f₁ w ⊆ c.source := by
+        vertexBallImage src f₁ w ⊆ c.source := by
       intro w hwe x hx
       have hwt : Incident w.1 t.1 := Subset.trans (Finset.coe_subset.mpr hwe)
         (Subset.trans hes (convexHull_min hst' (convex_convexHull ℝ _)))
       exact hHc (interior_subset (hext1 t (Or.inl (mem_iUnion₂.mpr ⟨⟨(t, w), hwt⟩, rfl, hx⟩))))
     rw [hEBd e]
     exact (hcut.splitDiskImage_sdiff_subset_interior hf₁ e hc hVc).trans
-      (interior_mono (iUnion₂_subset fun w _ => subset_iUnion (section34VertexBallImage src f₁) w))
+      (interior_mono (iUnion₂_subset fun w _ => subset_iUnion (vertexBallImage src f₁) w))
 
 end Diagram
 

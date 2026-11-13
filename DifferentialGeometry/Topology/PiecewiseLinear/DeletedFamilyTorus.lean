@@ -39,12 +39,12 @@ theorem isCombinatorialSolidTorus_image_face_of_deleted_family
     (hDddisj : ∀ e d, e ≠ d → Disjoint (Dd e) (Dd d))
     (s : SimplexIndex 𝒦 3) {c : OpenPartialHomeomorph M₂ E3}
     (hc : c ∈ (plGroupoid 3).maximalAtlas M₂)
-    (hTc : section34FaceTorus Dv s ⊆ c.source) :
-    IsCombinatorialSolidTorus (c '' section34FaceTorus Dv s) := by
+    (hTc : faceTorus Dv s ⊆ c.source) :
+    IsCombinatorialSolidTorus (c '' faceTorus Dv s) := by
   classical
-  obtain ⟨n, v, hvi, hvcover, hvadj⟩ := exists_section34Face_vertex_cycle hsubdiv hmap ends hends s
+  obtain ⟨n, v, hvi, hvcover, hvadj⟩ := exists_face_vertex_cycle hsubdiv hmap ends hends s
   have hVc (i : Fin (n + 3)) : Dv (v i) ⊆ c.source := fun x hx =>
-    hTc (mem_section34FaceTorus_iff.mpr ⟨v i, (hvcover _).mpr ⟨i, rfl⟩, hx⟩)
+    hTc (mem_faceTorus_iff.mpr ⟨v i, (hvcover _).mpr ⟨i, rfl⟩, hx⟩)
   let B := fun i : Fin (n + 3) => c '' Dv (v i)
   have hB (i : Fin (n + 3)) : IsPLBall 3 (B i) :=
     ((hDv (v i)).isPLBall_image_chart hc (hVc i)).1
@@ -106,13 +106,13 @@ theorem isCombinatorialSolidTorus_image_face_of_deleted_family
     rw [← c.injOn.image_inter (hVc i) (hVc j),
       ← c.injOn.image_inter (inter_subset_left.trans (hVc i)) (hVc k),
       htripleV _ _ _ (hne i j hij) (hne i k hik) (hne j k hjk), image_empty]
-  have hunion : (⋃ i, B i) = c '' section34FaceTorus Dv s := by
+  have hunion : (⋃ i, B i) = c '' faceTorus Dv s := by
     apply Subset.antisymm
     · intro z hz
       obtain ⟨i, y, hy, rfl⟩ := mem_iUnion.mp hz
-      exact ⟨y, mem_section34FaceTorus_iff.mpr ⟨v i, (hvcover _).mpr ⟨i, rfl⟩, hy⟩, rfl⟩
+      exact ⟨y, mem_faceTorus_iff.mpr ⟨v i, (hvcover _).mpr ⟨i, rfl⟩, hy⟩, rfl⟩
     · rintro _ ⟨y, hy, rfl⟩
-      obtain ⟨w, hw, hyw⟩ := mem_section34FaceTorus_iff.mp hy
+      obtain ⟨w, hw, hyw⟩ := mem_faceTorus_iff.mp hy
       obtain ⟨i, rfl⟩ := (hvcover w).mp hw
       exact mem_iUnion.mpr ⟨i, y, hyw, rfl⟩
   rw [← hunion]

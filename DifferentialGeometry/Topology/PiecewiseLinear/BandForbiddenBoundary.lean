@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_band_forbidden_boundary
+theorem band_forbidden_boundary
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -52,8 +52,8 @@ theorem section34_band_forbidden_boundary
     image_mono ((hAa e).1 ▸ inter_subset_left)
   have hBB : G (ends e).2 '' Bb e ⊆ G (ends e).2 '' CpBd (ends e).2 :=
     image_mono (hBb e).1
-  obtain ⟨hannA, hannB⟩ := section34_piercing_annuli hprep hpack e
-  have hrims := section34_first_rims_subset_inner_frontier hprep hpack e
+  obtain ⟨hannA, hannB⟩ := piercing_annuli hprep hpack e
+  have hrims := first_rims_subset_inner_frontier hprep hpack e
   have hendsD : Pg e i ∪ Pg e j ⊆ D := union_subset hD.first_subset hD.second_subset
   have hJdis : Disjoint (Pg e i ∪ Pg e j) (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)) :=
     disjoint_interior_frontier.mono (hendsD.trans (hDT.trans inter_subset_right)) hrims

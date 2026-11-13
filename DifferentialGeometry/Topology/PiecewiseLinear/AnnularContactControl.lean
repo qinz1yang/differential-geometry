@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_annular_filling_with_interior_second_contact
+theorem exists_annular_filling_with_interior_second_contact
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -52,7 +52,7 @@ theorem exists_section34_annular_filling_with_interior_second_contact
       (u '' R.space) ∩ frontier (Tp e) = (uF '' F) ∩ frontier (Tp e) ∧
       (u '' R.space) ∩ G (ends e).2 '' CpBd (ends e).2 ⊆ interior (Tp e) := by
   obtain ⟨P, u, R, hP, hu, hCc, hRfin, hR, hfront, hreg, hint, hext, hRP, hRT⟩ :=
-    exists_section34_filling_of_annulus_pair hprep hpack e hD hF hφ hψ
+    exists_filling_of_annulus_pair hprep hpack e hD hF hφ hψ
       (hDT.trans interior_subset) hFT hDF hends
   let _ : Finite R.faces := hRfin.to_subtype
   have hRpoly : IsPolyhedron R.space := isPolyhedron_space R

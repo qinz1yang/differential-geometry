@@ -26,35 +26,35 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
 
 open Classical in
-theorem exists_section34FaceTorus_intrinsic_model
+theorem exists_faceTorus_intrinsic_model
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
     (s : SimplexIndex 𝒦 3) :
     ∃ (P : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M₂),
       IsCombinatorialSolidTorus P ∧ IsPLHomeomorphInto 3 u P ∧
-      u '' P = section34FaceTorus (section34VertexBallImage src f₁) s ∧
-      u '' frontier P = frontier (section34FaceTorus (section34VertexBallImage src f₁) s) := by
+      u '' P = faceTorus (vertexBallImage src f₁) s ∧
+      u '' frontier P = frontier (faceTorus (vertexBallImage src f₁) s) := by
   classical
   obtain ⟨n, v, -, -, hC, hnext, hdis, htriple, hcover⟩ :=
-    exists_section34SourceFaceTorus_cycle hcut s
+    exists_sourceFaceTorus_cycle hcut s
   obtain ⟨-, -, -, -, -, -, -, -, hcoverU, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     hfaces⟩ := id hcut
   obtain ⟨t, hst⟩ := hfaces s
-  have hbuffer := isPLBall_section34SourceTetra_union_faceTorus_model hcut s t hst
+  have hbuffer := isPLBall_sourceTetra_union_faceTorus_model hcut s t hst
   let C : Fin (n + 3) → Set Ea := fun i =>
     𝒦.complex.space ∩ 𝒦.map ⁻¹' src (.vertexBall (v i))
   have hCB (i : Fin (n + 3)) : C i ⊆ 𝒦.complex.space ∩ 𝒦.map ⁻¹'
-      (src (.tetraBall t) ∪ section34FaceTorus (fun w => src (.vertexBall w)) s) := by
+      (src (.tetraBall t) ∪ faceTorus (fun w => src (.vertexBall w)) s) := by
     intro x hx
     have hxS : x ∈ 𝒦.complex.space ∩
-        𝒦.map ⁻¹' section34FaceTorus (fun w => src (.vertexBall w)) s :=
+        𝒦.map ⁻¹' faceTorus (fun w => src (.vertexBall w)) s :=
       hcover ▸ mem_iUnion.mpr ⟨i, hx⟩
     exact ⟨hxS.1, Or.inr hxS.2⟩
   obtain ⟨P, g, hP, hg⟩ := exists_isCombinatorialSolidTorus_model_of_cycle_in_ball
     hbuffer C hC hCB hnext hdis htriple
   rw [hcover] at hg
-  let S := section34FaceTorus (fun w => src (.vertexBall w)) s
-  have hSN : S ⊆ section34CutNeighborhood src := by
+  let S := faceTorus (fun w => src (.vertexBall w)) s
+  have hSN : S ⊆ cutNeighborhood src := by
     rintro y hy
     obtain ⟨a, -, hya⟩ := mem_iUnion₂.mp hy
     exact mem_iUnion.mpr ⟨a.1.2, hya⟩
@@ -64,7 +64,7 @@ theorem exists_section34FaceTorus_intrinsic_model
     rw [← hcoverU]
     exact mem_iUnion.mpr ⟨.vertexBall a.1.2, hya⟩
   have hgK : MapsTo g P 𝒦.complex.space := fun x hx => (hg.bijOn.mapsTo hx).1
-  have hgN : MapsTo (𝒦.map ∘ g) P (section34CutNeighborhood src) := fun x hx =>
+  have hgN : MapsTo (𝒦.map ∘ g) P (cutNeighborhood src) := fun x hx =>
     hSN (hg.bijOn.mapsTo hx).2
   have hfg := hgraph.2.2.1
   let u := f₁ ∘ 𝒦.map ∘ g
@@ -84,10 +84,10 @@ theorem exists_section34FaceTorus_intrinsic_model
     · intro y hy
       obtain ⟨x, hx, hxy⟩ := 𝒦.bijOn.surjOn (hSU hy)
       exact ⟨x, ⟨hx, by change 𝒦.map x ∈ S; rwa [hxy]⟩, hxy⟩
-  have himage : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s := by
+  have himage : u '' P = faceTorus (vertexBallImage src f₁) s := by
     change (f₁ ∘ 𝒦.map ∘ g) '' P = _
     rw [image_comp, image_comp, hg.image_eq, hκimage]
-    simp only [S, section34FaceTorus, section34VertexBallImage, image_iUnion]
+    simp only [S, faceTorus, vertexBallImage, image_iUnion]
   refine ⟨P, u, hP, hu, himage, ?_⟩
   rw [hu.image_frontier_of_isCompact hP.isPolyhedron.isCompact, himage]
 

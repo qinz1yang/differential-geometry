@@ -25,30 +25,30 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {U : Set M₁} {h : M₁ → M₂} {H : Finset Ea → Set M₂}
   {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
 
-theorem exists_section34_outer_torus_carriers
+theorem exists_outer_torus_carriers
     (hU : IsOpen U) (hh : IsEmbedding (U.domRestrict h))
     (hH : ∀ t ∈ 𝒦.complex.faces, h '' CarrierSupport 𝒦 t ⊆ interior (H t))
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex) (hmap : 𝒦'.map = 𝒦.map)
     (hman : IsCombinatorialManifoldWithBoundary 3 𝒦'.complex)
     (car : VertexIndex 𝒦 𝒦' → Finset Ea)
     (hcar : ∀ w, car w ∈ 𝒦.complex.faces)
-    (hCcar : ∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆
+    (hCcar : ∀ w, graphVertexCell 𝒦 𝒦' w ⊆
       CarrierSupport 𝒦 (car w))
     (ψ : M₁ → ℝ) (hψc : ContinuousOn ψ U)
-    (hsmall : ∀ w, ∀ x ∈ section34GraphVertexCell 𝒦 𝒦' w,
-      ∀ y ∈ section34GraphVertexCell 𝒦 𝒦' w, ∀ z ∈ section34GraphVertexCell 𝒦 𝒦' w,
+    (hsmall : ∀ w, ∀ x ∈ graphVertexCell 𝒦 𝒦' w,
+      ∀ y ∈ graphVertexCell 𝒦 𝒦' w, ∀ z ∈ graphVertexCell 𝒦 𝒦' w,
         dist (h y) (h z) < ψ x)
     (ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ E3)
     (hct : ∀ s, ct s ∈ (plGroupoid 3).maximalAtlas M₂)
     (Sd : SimplexIndex 𝒦 3 → Set E3)
     (hspine : ∀ s, IsSpine (Sd s) (ct s '' (h '' simplexRim 𝒦 s.1)))
     (hCbuffer : ∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
-      Incident w.1 s.1 → h '' section34GraphVertexCell 𝒦 𝒦' w ⊆
+      Incident w.1 s.1 → h '' graphVertexCell 𝒦 𝒦' w ⊆
         (ct s).source ∩ (ct s) ⁻¹' interior (Sd s)) :
     ∃ Q : VertexIndex 𝒦 𝒦' → Set M₂,
-      (∀ w, IsOpen (Q w) ∧ h '' section34GraphVertexCell 𝒦 𝒦' w ⊆ interior (Q w) ∧
+      (∀ w, IsOpen (Q w) ∧ h '' graphVertexCell 𝒦 𝒦' w ⊆ interior (Q w) ∧
         Q w ⊆ H (car w) ∧
-        (∀ x ∈ section34GraphVertexCell 𝒦 𝒦' w, ∀ y ∈ Q w, ∀ z ∈ Q w,
+        (∀ x ∈ graphVertexCell 𝒦 𝒦' w, ∀ y ∈ Q w, ∀ z ∈ Q w,
           dist y z < ψ x) ∧
         (∀ s : SimplexIndex 𝒦 3,
           (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty ↔ Incident w.1 s.1) ∧
@@ -56,16 +56,16 @@ theorem exists_section34_outer_torus_carriers
           Incident w.1 s.1 → Q w ⊆ interior (H s.1)) ∧
       OuterTorus 𝒦 𝒦' h Q ct Sd := by
   classical
-  let C := section34GraphVertexCell 𝒦 𝒦'
-  have hcell : ∀ w, IsPLCellOn 3 (C w) (section34GraphVertexBoundary 𝒦 𝒦' w) :=
-    isPLCellOn_section34GraphVertexCell hsub hmap hman
+  let C := graphVertexCell 𝒦 𝒦'
+  have hcell : ∀ w, IsPLCellOn 3 (C w) (graphVertexBoundary 𝒦 𝒦' w) :=
+    isPLCellOn_graphVertexCell hsub hmap hman
   have hCc : ∀ w, IsCompact (C w) := fun w => (hcell w).isCompact
   have hCU : ∀ w, C w ⊆ U := fun w =>
-    (section34GraphVertexCell_subset_carrierSupport w).trans
-      ((locallyFinite_section34CarrierSupport 𝒦').1 w.1)
+    (graphVertexCell_subset_carrierSupport w).trans
+      ((locallyFinite_carrierSupport 𝒦').1 w.1)
   have hCinc : ∀ w (s : SimplexIndex 𝒦 3),
       (C w ∩ simplexBody 𝒦 s.1).Nonempty ↔ Incident w.1 s.1 :=
-    fun w s => section34GraphVertexCell_inter_simplexBody_nonempty_iff hsub hmap w s.2.1
+    fun w s => graphVertexCell_inter_simplexBody_nonempty_iff hsub hmap w s.2.1
   have hlf : LocallyFinite fun s : SimplexIndex 𝒦 3 =>
       (Subtype.val : U → M₁) ⁻¹' simplexBody 𝒦 s.1 := by
     let f : SimplexIndex 𝒦 3 → 𝒦.complex.faces := fun s => ⟨s.1, s.2.1⟩
@@ -89,15 +89,15 @@ theorem exists_section34_outer_torus_carriers
     fun s _ => (ct s).isOpen_inter_preimage isOpen_interior
   have hCV : ∀ w, h '' C w ⊆ V w := fun w y hy =>
     mem_iInter₂.mpr fun s hs => hCbuffer w s hs hy
-  obtain ⟨Q, hQ⟩ := exists_section34_graph_cell_carrier_neighborhoods hU hh hH C
+  obtain ⟨Q, hQ⟩ := exists_graph_cell_carrier_neighborhoods hU hh hH C
     hCc hCU hCinc car hcar hCcar
-    (fun w s => section34GraphVertexCell_subset_incident_carrierSupport hsub hmap w s.2.1)
+    (fun w s => graphVertexCell_subset_incident_carrierSupport hsub hmap w s.2.1)
     V hV hCV ψ hψc hsmall
   have hQbuffer : ∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
       Incident w.1 s.1 → Q w ⊆
         (ct s).source ∩ (ct s) ⁻¹' interior (Sd s) :=
     fun w s hs y hy => mem_iInter₂.mp ((hQ w).2.2.1 hy) s hs
-  refine ⟨Q, ?_, section34OuterTorus_of_isSpine ?_ ?_ hspine ?_⟩
+  refine ⟨Q, ?_, outerTorus_of_isSpine ?_ ?_ hspine ?_⟩
   · intro w
     obtain ⟨hopen, hCQ, -, hQH, hdiam, hinc, hQtri⟩ := hQ w
     exact ⟨hopen, hopen.interior_eq.symm ▸ hCQ, hQH, hdiam, hinc, hQtri⟩
@@ -107,7 +107,7 @@ theorem exists_section34_outer_torus_carriers
     rintro _ ⟨x, hx, rfl⟩
     have hx' := (graphSkeletonSpace_inter_simplexBody_eq_simplexRim 𝒦 s).superset hx
     have hΓcov := subset_of_mem_nhdsSet
-      (iUnion_section34GraphVertexCell_mem_nhdsSet hU hsub hmap)
+      (iUnion_graphVertexCell_mem_nhdsSet hU hsub hmap)
     obtain ⟨w, hw⟩ := mem_iUnion.mp (hΓcov hx'.1)
     exact mem_iUnion₂.mpr ⟨w, (hCinc w s).mp ⟨x, hw, hx'.2⟩,
       (hQ w).2.1 (mem_image_of_mem h hw)⟩

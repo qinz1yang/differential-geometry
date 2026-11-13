@@ -21,7 +21,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_adapted_polyhedral_collar_bas
       H'.faces.Finite ∧ L.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 2 L ∧
       L.space ⊆ H.space ∩ P ∧ (∀ x ∈ Z, L.space ∈ 𝓝[H.space] x) ∧
       ∃ d : Finset {v : E // ({v} : Finset E) ∈ H'.faces},
-        L.space = section34AnnularCollarBase H' d := by
+        L.space = annularCollarBase H' d := by
   obtain ⟨O, hO, hZO, hOP⟩ := mem_nhdsSetWithin.mp hP
   obtain ⟨δ, hδ, hthick⟩ := hZ.isCompact.exists_cthickening_subset_open hO hZO
   obtain ⟨R, hRH, hRfin, hΓspace, -, hdiam⟩ :=

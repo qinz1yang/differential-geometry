@@ -28,7 +28,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_piercing_generators_of_essential_second
+theorem piercing_generators_of_essential_second
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -38,12 +38,12 @@ theorem section34_piercing_generators_of_essential_second
       CarriesFundamentalGroupOnto (Pg e i) (Tp e) ∧
       ¬ ∃ D : Set M₂, IsPLCellOn 2 D (Pg e i) ∧ D ⊆ G (ends e).1 '' Aa e := by
   obtain ⟨j, hj, hjS, -, hjess⟩ :=
-    exists_section34_piercing_circle_carrying_generators hprep hpack e
+    exists_piercing_circle_carrying_generators hprep hpack e
   have hSp : CarriesFundamentalGroupOnto (Pg e i) (Sp e) := by
     by_cases hij : i = j
     · exact hij ▸ hjS
     · obtain ⟨P, u, φ, -, hu, hφ, hφP, hband, hzero, hone⟩ :=
-        exists_section34_piercing_annular_band hprep hpack e hi hj hij hess hjess
+        exists_piercing_annular_band hprep hpack e hi hj hij hess hjess
       have hmap : MapsTo φ (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) P :=
         fun x hx => hφP ⟨x, hx, rfl⟩
       have hcont : ContinuousOn (u ∘ φ) (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) :=
@@ -56,8 +56,8 @@ theorem section34_piercing_generators_of_essential_second
         obtain ⟨-, -, -, -, -, -, -, -, hBb, -⟩ := hpack
         exact (hBb e).1.trans interior_subset
       exact hann.carriesFundamentalGroupOnto_first_of_second (hband.trans hBS) hjS
-  have htor := (section34_tubes_are_topological_solid_tori hprep hpack e).1
-  have hTS := (section34_inner_tube_subset_interior_outer hprep hpack e).trans interior_subset
+  have htor := (tubes_are_topological_solid_tori hprep hpack e).1
+  have hTS := (inner_tube_subset_interior_outer hprep hpack e).trans interior_subset
   have hAT : G (ends e).1 '' Aa e ⊆ Tp e := by
     obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hAa, -⟩ := hprep
     obtain ⟨-, -, -, htube, -⟩ := hpack
@@ -72,10 +72,10 @@ theorem section34_piercing_generators_of_essential_second
     rintro ⟨D, hD, hDA⟩
     exact htor.not_carriesFundamentalGroupOnto_of_subset_isPLCellOn hD
       (hDA.trans (hAT.trans hTS)) hnonempty hD.boundary_subset hSp
-  exact ⟨hSp, (section34_piercing_generators_of_essential_first hprep hpack e hi hfirst).2.1,
+  exact ⟨hSp, (piercing_generators_of_essential_first hprep hpack e hi hfirst).2.1,
     hfirst⟩
 
-theorem section34_piercing_disk_annuli_iff
+theorem piercing_disk_annuli_iff
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -85,7 +85,7 @@ theorem section34_piercing_disk_annuli_iff
   constructor
   · intro hD
     by_contra hess
-    exact (section34_piercing_generators_of_essential_second hprep hpack e hi hess).2.2 hD
-  · exact section34_piercing_disk_in_first_of_disk_in_second hprep hpack e hi
+    exact (piercing_generators_of_essential_second hprep hpack e hi hess).2.2 hD
+  · exact piercing_disk_in_first_of_disk_in_second hprep hpack e hi
 
 end DifferentialGeometry.Topology.PiecewiseLinear

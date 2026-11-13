@@ -30,7 +30,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 open Classical in
-theorem injective_fundamentalGroup_map_of_moise264Orientable (h264 : orientableLoopTheorem)
+theorem injective_fundamentalGroup_map_of_unbuffered_orientable_loop_theorem (h264 : orientableLoopTheorem)
     (hdim : Module.finrank ℝ E = 3)
     {L : Geometry.SimplicialComplex ℝ E} [Finite L.faces] (hL : IsCombinatorialManifold 2 L)
     (hLc : IsConnected L.space) {S : Set E} (hLS : L.space = S) {U : Set E} (hU : IsOpen U)

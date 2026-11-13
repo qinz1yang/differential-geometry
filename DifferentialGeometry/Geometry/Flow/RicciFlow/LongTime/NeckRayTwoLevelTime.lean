@@ -293,7 +293,7 @@ theorem enhanced_full_conclusion_of_neck_ray (P : OrientedThreeStage.{u}) (g : P
             ((records n e).static b).neck.scale ≤ 4 * (m * Q))
     (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_hnreg P g
+  enhanced_surgery_full_existence_of_regular_slices P g
     (native_hnreg_of_hnzero P g (no_scalar_curvature_blowup_sequence_of_neck_ray P g hSL1)) hp
 
 end DifferentialGeometry.RicciFlow.LongTime

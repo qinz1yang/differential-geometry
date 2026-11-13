@@ -12,14 +12,14 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Compact
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem moise331OnTube : PLTubeApproximationExtension :=
-  moise331OnTube_of_moise323_of_moise324_of_moise264Orientable moise323 moise324
-    moise264Orientable
+theorem pl_tube_approximation_extension : PLTubeApproximationExtension :=
+  pl_tube_approximation_extension_of_tube_handle_and_local_disk tube_handle_decomposition_refinement pseudo_cell_local_disk
+    orientable_loop_theorem_unbuffered
 
-theorem moise331 : PLGraphEmbeddingApproximation :=
-  PLTubeApproximationExtension.toGraphApproximation moise331OnTube
+theorem pl_graph_embedding_approximation : PLGraphEmbeddingApproximation :=
+  PLTubeApproximationExtension.toGraphApproximation pl_tube_approximation_extension
 
-theorem moise341 : PLBallEmbeddingApproximation :=
-  moise341_of_onNeighborhood moise331OnTube
+theorem pl_ball_embedding_approximation : PLBallEmbeddingApproximation :=
+  pl_ball_embedding_approximation_of_neighborhood pl_tube_approximation_extension
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -32,7 +32,7 @@ theorem compactDualCutBoundary_faceArc_eq_pair
   let s := a.1.1
   let v := a.1.2.1.centroid ℝ id
   let S := restrict M (convexHull ℝ (s.1 : Set E3))
-  let H := restrict (restrict K (section34CompactGraphSkeleton K)) S.space
+  let H := restrict (restrict K (compactGraphSkeleton K)) S.space
   let _ : Finite S.faces := (restrict_faces_finite M _).to_subtype
   have hsS : s.1 ∈ S.faces := ⟨hKM s.2.1, subset_rfl⟩
   have hmax : ∀ r ∈ S.faces, r ⊆ s.1 :=

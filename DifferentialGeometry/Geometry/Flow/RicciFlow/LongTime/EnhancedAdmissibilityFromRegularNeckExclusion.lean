@@ -1585,7 +1585,7 @@ theorem enhancedAdmissibilityFull_of_regularNeckExclusion_and_cutoffEstimates (P
       DifferentialGeometry.RicciFlow.LongTime.collarAdmitsAllOrders.{u} pB.fixed.collarLength
         pB.fixed.collar_pos) :
     DifferentialGeometry.RicciFlow.LongTime.enhancedSurgeryFullExistence P g := by
-  apply DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v7two_contracts P g
+  apply DifferentialGeometry.RicciFlow.LongTime.enhanced_surgery_full_existence_of_two_level_gap_contracts P g
   · exact DifferentialGeometry.RicciFlow.LongTime.hspineTwoLevelTime_of_hnreg P g hnreg
   · exact canonicalLateTimeCore_of_gapEstimates P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel
       hgapJ hgapJ8 hgapJF hgapJF8 hmargin hrecords hpinch hderivL hgradL hdistLA hscaleSep hcollar

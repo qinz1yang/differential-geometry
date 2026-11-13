@@ -42,7 +42,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_ordered_band_sides_eq_of_parity
+theorem ordered_band_sides_eq_of_parity
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -91,7 +91,7 @@ theorem section34_ordered_band_sides_eq_of_parity
   · intro r hr
     obtain ⟨hf, hfi, himagef, hfzero, hfone, hfB, hfempty⟩ := hbands r (by omega)
     obtain ⟨hg, hgi, himageg, hgzero, hgone, hgB, hgempty⟩ := hbands (r + 1) (by omega)
-    exact section34_opposite_ordered_band_sides hprep hpack e hσ hcap hmono hanti hdis
+    exact opposite_ordered_band_sides hprep hpack e hσ hcap hmono hanti hdis
       (i := ⟨r, by omega⟩) (j := ⟨r + 1, by omega⟩) (k := ⟨r + 1 + 1, by omega⟩)
       (by exact_mod_cast Nat.lt_succ_self r) (by exact_mod_cast Nat.lt_succ_self (r + 1))
       hf hfi hg hgi himagef himageg hfzero hfone hgzero hgone (union_subset hfB hgB)

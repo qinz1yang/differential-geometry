@@ -51,39 +51,39 @@ variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem CompactFaceBallInvariants.disjoint_splitDiskImage_of_circle_subset_vertexBall
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     (s : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
     {J : Set E3} (hJ : IsPLSphere 1 J) (hJP : J ⊆ fblBd s)
-    (hJV : J ⊆ section34CompactVertexBallImage src f₁ w)
-    (hJN : J ⊆ frontier (⋃ v, section34CompactVertexBallImage src f₁ v))
+    (hJV : J ⊆ compactVertexBallImage src f₁ w)
+    (hJN : J ⊆ frontier (⋃ v, compactVertexBallImage src f₁ v))
     (e : CompactEdgeIndex K K') :
-    Disjoint J (section34CompactSplitDiskImage src f₁ e) := by
-  have := finite_section34CompactGraphIndex hcut.2.2.1 (section34CompactGraphSkeleton K) 1
-  have hV : ∀ v, IsPLBall 3 (section34CompactVertexBallImage src f₁ v) :=
+    Disjoint J (compactSplitDiskImage src f₁ e) := by
+  have := finite_compactGraphIndex hcut.2.2.1 (compactGraphSkeleton K) 1
+  have hV : ∀ v, IsPLBall 3 (compactVertexBallImage src f₁ v) :=
     fun v => (hcut.isPLCellOn_vertexBallImage hf₁ v).isPLBall_three
   apply Set.disjoint_left.mpr
   intro x hxJ hxE
-  have hxγ : x ∈ section34CompactSplitDiskImage srcBd f₁ e := by
+  have hxγ : x ∈ compactSplitDiskImage srcBd f₁ e := by
     by_contra hnot
     exact (hJN hxJ).2 (hcut.splitDiskImage_sdiff_subset_interior hf₁ e ⟨hxE, hnot⟩)
   have hwe := hcut.subset_of_mem_splitDiskImage hf₁ hxE (hJV hxJ)
   obtain ⟨u, hwu, hends, heq⟩ : ∃ u : CompactVertexIndex K K', w ≠ u ∧
       (e.1 : Set E3) = (w.1 : Set E3) ∪ (u.1 : Set E3) ∧
-      section34CompactSplitDiskImage src f₁ e =
-        section34CompactVertexBallImage src f₁ w ∩
-          section34CompactVertexBallImage src f₁ u := by
+      compactSplitDiskImage src f₁ e =
+        compactVertexBallImage src f₁ w ∩
+          compactVertexBallImage src f₁ u := by
     obtain ⟨a, b, hab, heab, heq⟩ := hcut.splitDiskImage_eq_inter hf₁ e
-    rcases eq_or_eq_of_section34CompactVertexIndex_subset e heab hwe with rfl | rfl
+    rcases eq_or_eq_of_compactVertexIndex_subset e heab hwe with rfl | rfl
     · exact ⟨b, hab, heab, heq⟩
     · exact ⟨a, hab.symm, heab.trans (union_comm _ _), heq.trans (inter_comm _ _)⟩
   have hlocal := eventually_mem_frontier_iUnion_iff_pair
     (fun v => (hV v).isPolyhedron.isClosed) (i := w) (j := u) (x := x) (by
       intro v hvw hvu hxv
-      rcases eq_or_eq_of_section34CompactVertexIndex_subset e hends
+      rcases eq_or_eq_of_compactVertexIndex_subset e hends
         (hcut.subset_of_mem_splitDiskImage hf₁ hxE hxv) with hv | hv
       · exact hvw hv
       · exact hvu hv)
@@ -94,18 +94,18 @@ theorem CompactFaceBallInvariants.disjoint_splitDiskImage_of_circle_subset_verte
   have hlocalJ := eventually_trace_eq_circle hF hdis hJ hJtrace hxJ
   rw [← htrace] at hlocalJ
   obtain ⟨-, -, -, -, -, hcross, -⟩ := id hinv
-  have hc : HasPLCurveCrossingOnAt (frontier (⋃ v, section34CompactVertexBallImage src f₁ v))
-      (fblBd s ∩ frontier (⋃ v, section34CompactVertexBallImage src f₁ v))
-      (section34CompactSplitDiskImage srcBd f₁ e) x := hcross s e x ⟨hJP hxJ, hxγ⟩
+  have hc : HasPLCurveCrossingOnAt (frontier (⋃ v, compactVertexBallImage src f₁ v))
+      (fblBd s ∩ frontier (⋃ v, compactVertexBallImage src f₁ v))
+      (compactSplitDiskImage srcBd f₁ e) x := hcross s e x ⟨hJP hxJ, hxγ⟩
   obtain ⟨q, hq, hqb⟩ := (hcut.isPLCellOn_splitDiskImage hf₁ e).exists_isPLHomeomorphOn_stdSimplex
   have hq' : IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3))
-      (section34CompactVertexBallImage src f₁ w ∩
-        section34CompactVertexBallImage src f₁ u) := heq ▸ hq
-  have hDU : section34CompactVertexBallImage src f₁ w ∩
-      section34CompactVertexBallImage src f₁ u ⊆
-        frontier (section34CompactVertexBallImage src f₁ u) := by
-    have hD : IsPLBall 2 (section34CompactVertexBallImage src f₁ u ∩
-        section34CompactVertexBallImage src f₁ w) := by
+      (compactVertexBallImage src f₁ w ∩
+        compactVertexBallImage src f₁ u) := heq ▸ hq
+  have hDU : compactVertexBallImage src f₁ w ∩
+      compactVertexBallImage src f₁ u ⊆
+        frontier (compactVertexBallImage src f₁ u) := by
+    have hD : IsPLBall 2 (compactVertexBallImage src f₁ u ∩
+        compactVertexBallImage src f₁ w) := by
       rw [inter_comm]
       exact ⟨q, hq'⟩
     rw [inter_comm]
@@ -117,20 +117,20 @@ theorem CompactFaceBallInvariants.disjoint_splitDiskImage_of_circle_subset_verte
 
 theorem exists_vertex_disk_avoiding_other_face_split_disks
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     {s t : CompactSimplexIndex K 3} (hst : s ≠ t)
     (w : CompactVertexIndex K K') (hwt : Incident w.1 t.1)
     {J : Set E3} (hJ : IsPLSphere 1 J) (hJP : J ⊆ fblBd s)
-    (hJV : J ⊆ section34CompactVertexBallImage src f₁ w)
-    (hJN : J ⊆ frontier (⋃ v, section34CompactVertexBallImage src f₁ v)) :
+    (hJV : J ⊆ compactVertexBallImage src f₁ w)
+    (hJN : J ⊆ frontier (⋃ v, compactVertexBallImage src f₁ v)) :
     ∃ (D : Set E3) (q : (Fin 3 → ℝ) → E3),
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D ∧ q '' stdSimplexBoundary 2 = J ∧
-        D ⊆ section34CompactVertexBallImage srcBd f₁ w ∧
+        D ⊆ compactVertexBallImage srcBd f₁ w ∧
         ∀ e : CompactEdgeIndex K K', Incident e.1 t.1 →
-          Disjoint D (section34CompactSplitDiskImage src f₁ e) := by
+          Disjoint D (compactSplitDiskImage src f₁ e) := by
   exact exists_vertex_disk_avoiding_other_face_seams hinv hcut hgraph hst w hwt hJ hJP hJV hJN
     fun e _ => (hinv.disjoint_splitDiskImage_of_circle_subset_vertexBall hcut hgraph.2.1
       s w hJ hJP hJV hJN e).mono_right

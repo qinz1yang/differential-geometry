@@ -34,8 +34,8 @@ theorem SeamMarkedBandFilling.exists_synchronized_enlargement_avoiding
       let Q := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1
       let Q' := Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)
       let γ := fun k t => θ k (t / 2 + 1 / 2, 0)
-      let η₀ := fun k r => section34SquareShellFlatten c (γ k (-r / 2), r)
-      let η₁ := fun k r => section34SquareShellFlatten c (γ k (r / 2), r)
+      let η₀ := fun k r => squareShellFlatten c (γ k (-r / 2), r)
+      let η₁ := fun k r => squareShellFlatten c (γ k (r / 2), r)
       (IsPLBall 3 P ∧ IsPLHomeomorphInto 3 u P ∧ u '' P = Cc ∧
       R.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 3 R ∧ R.space ⊆ P ∧
       IsCylindricalDiagram g Q R.space ∧ (∀ p ∈ Q, g (p, 0) = g (p, 1)) ∧
@@ -48,14 +48,14 @@ theorem SeamMarkedBandFilling.exists_synchronized_enlargement_avoiding
       Disjoint (C 0) (C 1) ∧
       (∀ k, IsCylindricalDiagram (f k) spliceSquare (C k) ∧ C k ⊆ P ∧
         (∀ p ∈ spliceSquare, f k (p, 0) = f k (p, 1)) ∧
-        u '' (f k '' section34MarkedAxis) = ![J₀, J₁] k) ∧
+        u '' (f k '' markedAxis) = ![J₀, J₁] k) ∧
       0 < c ∧ c ≤ 1 ∧ (R.space ∪ W) ⊆ interior P ∧ u '' (R.space ∪ W) ⊆ interior S ∧
       IsPLHomeomorphOn ρ (frontier R.space ×ˢ Icc (0 : ℝ) c) W ∧
       (∀ x ∈ frontier R.space, ρ (x, 0) = x) ∧ W ∩ R.space = frontier R.space ∧
       IsCylindricalDiagram H Q' (R.space ∪ W) ∧
       (∀ p ∈ Q', H (p, 0) = H (p, 1)) ∧ EqOn H g (Q ×ˢ Icc (0 : ℝ) 1) ∧
       (∀ p ∈ frontier Q, ∀ r ∈ Icc (0 : ℝ) c, ∀ s ∈ Icc (0 : ℝ) 1,
-        H (section34SquareShellFlatten c (p, r), s) = ρ (g (p, s), r)) ∧
+        H (squareShellFlatten c (p, r), s) = ρ (g (p, s), r)) ∧
       (∀ k, IsPLHomeomorphOn (θ k) Q Q ∧ θ k (1 / 2, 0) = a k ∧
         0 < e k ∧ e k ≤ 1 / 2 ∧ c / 2 ≤ e k ∧
         IsPLHomeomorphOn (ν k) (stdSimplexBoundary 2) (stdSimplexBoundary 2) ∧
@@ -141,11 +141,11 @@ theorem SeamMarkedBandFilling.exists_synchronized_enlargement_avoiding
     · have hxfront : x ∈ frontier R.space := ⟨subset_closure hx, hi⟩
       exact hWP₀ ((hWR₀.symm ▸ hxfront).1)
   have hbase (k : Fin 2) :
-      f k '' (section34CornerBase (α k) (β k) ×ˢ Icc (0 : ℝ) 1) ⊆ frontier R.space :=
-    section34_corner_base_subset_frontier_of_target_contacts hu.injOn hRP hfrontP
+      f k '' (cornerBase (α k) (β k) ×ˢ Icc (0 : ℝ) 1) ⊆ frontier R.space :=
+    corner_base_subset_frontier_of_target_contacts hu.injOn hRP hfrontP
       hfront hfirst hsecond (hfamily k).2.2.2.2.2.1 (hfamily k).2.2.2.2.2.2.1
       (α k) (β k) (hfamily k).2.2.2.2.2.2.2.2.2.2
-  have hLn (k : Fin 2) : L.space ∈ 𝓝ˢ[frontier R.space] (f k '' section34MarkedAxis) := by
+  have hLn (k : Fin 2) : L.space ∈ 𝓝ˢ[frontier R.space] (f k '' markedAxis) := by
     rw [nhdsSetWithin, Filter.mem_inf_principal, mem_nhdsSet_iff_forall]
     intro x hx
     apply Filter.mem_inf_principal.mp
@@ -201,8 +201,8 @@ theorem SeamMarkedBandFilling.exists_synchronized_enlargement_avoiding
   obtain ⟨_, H, hH, hHends, hHeq, hshell⟩ :=
     hg.exists_expanded_square_of_outward_collar hends hside hc hρ hzero hWR
   let γ := fun k t => θ k (t / 2 + 1 / 2, 0)
-  let η₀ := fun k r => section34SquareShellFlatten c (γ k (-r / 2), r)
-  let η₁ := fun k r => section34SquareShellFlatten c (γ k (r / 2), r)
+  let η₀ := fun k r => squareShellFlatten c (γ k (-r / 2), r)
+  let η₁ := fun k r => squareShellFlatten c (γ k (r / 2), r)
   have hγ (k : Fin 2) : MapsTo (γ k) (Icc (-e k) (e k)) (frontier Q) := by
     have hθbd : θ k '' frontier Q = frontier Q := by
       obtain ⟨v, hv⟩ := isPLBall_unit_square
@@ -232,7 +232,7 @@ theorem SeamMarkedBandFilling.exists_synchronized_enlargement_avoiding
     have hγzero : γ k 0 = a k := by simpa only [γ, zero_div, zero_add] using (hframe k).2.1
     have haQ := isPLBall_unit_square.isPolyhedron.isClosed.frontier_subset (ha k)
     constructor <;> simp only [η₀, η₁, neg_zero, zero_div, hγzero,
-      section34_square_shell_flatten_zero hc.le haQ]
+      square_shell_flatten_zero hc.le haQ]
   have hηimage (k : Fin 2) (r : ℝ) (hr : r ∈ Icc (0 : ℝ) c) :
       (u ∘ H) '' ({η₀ k r} ×ˢ Icc (0 : ℝ) 1) =
         (u ∘ f k) '' ({(if α k then -r / 2 else r / 2, 0)} ×ˢ Icc (0 : ℝ) 1) ∧
@@ -308,8 +308,8 @@ theorem SeamMarkedBandFilling.exists_synchronized_enlargement
       let Q := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1
       let Q' := Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)
       let γ := fun k t => θ k (t / 2 + 1 / 2, 0)
-      let η₀ := fun k r => section34SquareShellFlatten c (γ k (-r / 2), r)
-      let η₁ := fun k r => section34SquareShellFlatten c (γ k (r / 2), r)
+      let η₀ := fun k r => squareShellFlatten c (γ k (-r / 2), r)
+      let η₁ := fun k r => squareShellFlatten c (γ k (r / 2), r)
       IsPLBall 3 P ∧ IsPLHomeomorphInto 3 u P ∧ u '' P = Cc ∧
       R.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 3 R ∧ R.space ⊆ P ∧
       IsCylindricalDiagram g Q R.space ∧ (∀ p ∈ Q, g (p, 0) = g (p, 1)) ∧
@@ -322,14 +322,14 @@ theorem SeamMarkedBandFilling.exists_synchronized_enlargement
       Disjoint (C 0) (C 1) ∧
       (∀ k, IsCylindricalDiagram (f k) spliceSquare (C k) ∧ C k ⊆ P ∧
         (∀ p ∈ spliceSquare, f k (p, 0) = f k (p, 1)) ∧
-        u '' (f k '' section34MarkedAxis) = ![J₀, J₁] k) ∧
+        u '' (f k '' markedAxis) = ![J₀, J₁] k) ∧
       0 < c ∧ c ≤ 1 ∧ (R.space ∪ W) ⊆ interior P ∧ u '' (R.space ∪ W) ⊆ interior S ∧
       IsPLHomeomorphOn ρ (frontier R.space ×ˢ Icc (0 : ℝ) c) W ∧
       (∀ x ∈ frontier R.space, ρ (x, 0) = x) ∧ W ∩ R.space = frontier R.space ∧
       IsCylindricalDiagram H Q' (R.space ∪ W) ∧
       (∀ p ∈ Q', H (p, 0) = H (p, 1)) ∧ EqOn H g (Q ×ˢ Icc (0 : ℝ) 1) ∧
       (∀ p ∈ frontier Q, ∀ r ∈ Icc (0 : ℝ) c, ∀ s ∈ Icc (0 : ℝ) 1,
-        H (section34SquareShellFlatten c (p, r), s) = ρ (g (p, s), r)) ∧
+        H (squareShellFlatten c (p, r), s) = ρ (g (p, s), r)) ∧
       (∀ k, IsPLHomeomorphOn (θ k) Q Q ∧ θ k (1 / 2, 0) = a k ∧
         0 < e k ∧ e k ≤ 1 / 2 ∧ c / 2 ≤ e k ∧
         IsPLHomeomorphOn (ν k) (stdSimplexBoundary 2) (stdSimplexBoundary 2) ∧

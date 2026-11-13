@@ -167,7 +167,7 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_ceiling_full_neck (P : Or
     fun n => ((T.extension n).accuracy_le_cap).trans (hQ n).2.2
   have hS17 := compatibleCapsSupply_of_eventDelta records
     (eventDelta_of_accuracy T.toChain (1 / 8646) hacc17 F q hdelta)
-  exact a12EnhancedFull_of_chain hP3 hprof ⟨T.toChain, F, q, κ, records, Γ.epsilon,
+  exact enhanced_surgery_full_existence_of_chain hP3 hprof ⟨T.toChain, F, q, κ, records, Γ.epsilon,
     surgeryFirstCeiling.{u} Γ, surgerySecondCeiling.{u} Γ, hTower, rfl,
     ⟨hfixed, hradq, hordq, haccq⟩, hconst, hκ, hκanti, hδanti, hρanti,
     historyCanonicalSupply_mono hcan (oldC1_le.{u} Γ)
@@ -200,7 +200,7 @@ theorem hfull_ceiling (P : OrientedThreeStage.{u}) (g : P.Metric) :
   ⟨fun _ => 1, fun _ => one_pos, fun S F q hTower hdiag _ _ _ =>
     hfull_of_chain S F hTower q (fun t ht => (hdiag t ht).2)⟩
 
-theorem a12EnhancedFull_of_gaps_noFull (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem enhanced_surgery_full_existence_of_gaps_without_full_neck (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hK : ∃ εκ : ClosedBirthConstants → ℝ, (∀ Γ, 0 < εκ Γ) ∧
       ∀ {pB : CutoffParameters} {Γ : ClosedBirthConstants} (Cdist : ℝ≥0) (εReserve : ℝ)
         (T : BlockTower pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve),

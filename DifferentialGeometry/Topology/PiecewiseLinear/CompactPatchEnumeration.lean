@@ -18,7 +18,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
   {src srcBd : CompactLabelOf K K' → Set E3}
 
-theorem section34Incident_iff_mem_of_subset_segment {e s : Finset E3} (hs : s ∈ K.faces)
+theorem incident_iff_mem_of_subset_segment {e s : Finset E3} (hs : s ∈ K.faces)
     {u v : E3} (huv : ({u, v} : Finset E3) ∈ K.faces) (he2 : 1 < e.card)
     (he : convexHull ℝ (e : Set E3) ⊆ segment ℝ u v) (hus : u ∈ s) :
     Incident e s ↔ v ∈ s := by
@@ -102,13 +102,13 @@ theorem CompactCutFrame.exists_patchEnum_of_vertex
   have hbd' := hedge_ne hb hd hbd hebseg hedseg
   have hcd' := hedge_ne hc hd hcd hecseg hedseg
   have hib : ∀ s : Finset E3, s ∈ K.faces → a ∈ s → (Incident eb.1 s ↔ b ∈ s) :=
-    fun s hs has => section34Incident_iff_mem_of_subset_segment hs (hpair ha hb) (hcard2 eb)
+    fun s hs has => incident_iff_mem_of_subset_segment hs (hpair ha hb) (hcard2 eb)
       hebseg has
   have hic : ∀ s : Finset E3, s ∈ K.faces → a ∈ s → (Incident ec.1 s ↔ c ∈ s) :=
-    fun s hs has => section34Incident_iff_mem_of_subset_segment hs (hpair ha hc) (hcard2 ec)
+    fun s hs has => incident_iff_mem_of_subset_segment hs (hpair ha hc) (hcard2 ec)
       hecseg has
   have hid : ∀ s : Finset E3, s ∈ K.faces → a ∈ s → (Incident ed.1 s ↔ d ∈ s) :=
-    fun s hs has => section34Incident_iff_mem_of_subset_segment hs (hpair ha hd) (hcard2 ed)
+    fun s hs has => incident_iff_mem_of_subset_segment hs (hpair ha hd) (hcard2 ed)
       hedseg has
   have i00 : Incident eb.1 sabd.1 := (hib _ sabd.2.1 (by simp [sabd])).mpr (by simp [sabd])
   have i01 : ¬ Incident ec.1 sabd.1 := fun h => by
@@ -181,7 +181,7 @@ theorem CompactCutFrame.exists_patchEnum_of_vertex
     · exact iff_of_false i20 (by decide)
     · exact iff_of_true i21 (by decide)
     · exact iff_of_true i22 (by decide)
-  · rcases section34CompactSimplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
+  · rcases compactSimplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
       h | h | h | h
     · exact ⟨2, Subtype.ext h⟩
     · exact ⟨1, Subtype.ext h⟩
@@ -193,7 +193,7 @@ theorem CompactCutFrame.exists_patchEnum_of_vertex
     · exact ⟨0, Subtype.ext h⟩
   · have hae : a ∈ e.1 := hwe (by rw [hwa]; exact Finset.mem_singleton_self a)
     obtain ⟨x, hx, y, hy, hxy, hexy⟩ :=
-      exists_segment_of_incident_section34CompactEdgeIndex hsub ht e he
+      exists_segment_of_incident_compactEdgeIndex hsub ht e he
     have hax : a ∈ segment ℝ x y := hexy (subset_convexHull ℝ _ hae)
     have ha' := mem_convexHull_inter_of_mem_segment hvert (hpair hx hy) hax
       (by rw [Finset.coe_singleton, convexHull_singleton]; exact mem_singleton a)
@@ -375,7 +375,7 @@ theorem CompactCutFrame.exists_patchEnum_of_edge
     · exact iff_of_true (hinc_all j (by omega) _ (by simp [sabd]) (by simp [sabd])) (by decide)
     · exact iff_of_true (hinc_all (j + 1) (by omega) _ (by simp [sabd]) (by simp [sabd]))
         (by decide)
-  · rcases section34CompactSimplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
+  · rcases compactSimplexIndex_eq_of_incident ht htabcd hab hac had hbc hbd hcd s hs with
       h | h | h | h
     · refine absurd hws (not_section34Incident_of_notMem_right s.2.1 (hpair ha hb) hpw hp hpa ?_)
       rw [h]
@@ -390,7 +390,7 @@ theorem CompactCutFrame.exists_patchEnum_of_edge
     · exact ⟨1, Subtype.ext h⟩
   · have hpe : p ∈ e.1 := hwe hpw
     obtain ⟨x, hx, y, hy, hxy, hexy⟩ :=
-      exists_segment_of_incident_section34CompactEdgeIndex hsub ht e he
+      exists_segment_of_incident_compactEdgeIndex hsub ht e he
     have hpxy : p ∈ segment ℝ x y := hexy (subset_convexHull ℝ _ hpe)
     have hpc := segment_inter_segment_subset_of_mem_faces (hpair hx hy) (hpair ha hb) ⟨hpxy, hp⟩
     have hax := eq_or_eq_of_mem_convexHull_inter_pair hpc hpb
@@ -408,7 +408,7 @@ theorem CompactCutFrame.exists_patchEnum_of_edge
     obtain ⟨q, hq, hqp⟩ := Finset.exists_mem_ne (hcard2 e) p
     have hqK : ({q} : Finset E3) ∈ K'.faces :=
       K'.down_closed e.2.1 (Finset.singleton_subset_iff.mpr hq) (Finset.singleton_nonempty q)
-    obtain ⟨wq, hwq⟩ := exists_section34CompactVertexIndex_eq_singleton hqK
+    obtain ⟨wq, hwq⟩ := exists_compactVertexIndex_eq_singleton hqK
       (e.2.2.2 (subset_convexHull ℝ _ hq))
     obtain ⟨i', hi', rfl⟩ := hsurj wq ⟨q, hes (subset_convexHull ℝ _ hq), hwq⟩
     have hqe : (wv i').1 ⊆ e.1 := by

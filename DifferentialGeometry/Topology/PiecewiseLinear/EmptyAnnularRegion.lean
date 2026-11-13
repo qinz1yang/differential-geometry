@@ -26,7 +26,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_empty_annular_region
+theorem exists_empty_annular_region
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -68,9 +68,9 @@ theorem exists_section34_empty_annular_region
         (u '' R.space) ∩ G (ends e).1 '' Cp (ends e).1 = F) := by
   obtain ⟨F', P, u, R, hF', hF'A, hDF, hP, hu, hCc, hRfin, hR, hfront, hreg,
     hint, hext, hRP, hRT, hcontact, hsecond, hRdis, hfirst, hside⟩ :=
-    exists_section34_matched_annular_region hprep hpack e hi hj hij hiess hjess
+    exists_matched_annular_region hprep hpack e hi hj hij hiess hjess
       huD hφ hφP hDT hzero hone hempty
-  have hFeq := section34_first_band_eq_of_same_essential_ends hprep hpack e hi hj hij
+  have hFeq := first_band_eq_of_same_essential_ends hprep hpack e hi hj hij
     hiess hjess hF' hF hF'A hFA
   rw [hFeq] at hDF hfront hcontact hfirst hside
   let _ : Finite R.faces := hRfin.to_subtype
@@ -90,7 +90,7 @@ theorem exists_section34_empty_annular_region
     intro x hx
     by_contra hn
     exact disjoint_left.mp hFempty ⟨hx.1, hn⟩ hx.2
-  have hsecondEq := section34_annular_region_second_trace hprep hpack e hi hj hij hiess hjess
+  have hsecondEq := annular_region_second_trace hprep hpack e hi hj hij hiess hjess
     (huD.continuousOn.comp hφ.isPiecewiseAffineOn.continuousOn hmap)
     (fun x hx y hy hxy => hφ.bijOn.injOn hx hy (huD.injOn (hmap hx) (hmap hy) hxy))
     (hDT.trans inter_subset_left) hzero hone hclosed hRT htarget hFtrace

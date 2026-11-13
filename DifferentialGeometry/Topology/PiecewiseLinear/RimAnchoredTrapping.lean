@@ -38,7 +38,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34_distinguished_rim_anchors
+theorem exists_distinguished_rim_anchors
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -51,14 +51,14 @@ theorem exists_section34_distinguished_rim_anchors
         z ∈ connectedComponentIn (G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1) a) ∧
       ∀ z ∈ G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1, z ∉ Tp e →
         z ∈ connectedComponentIn (G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) b := by
-  have hann := (section34_piercing_annuli hprep hpack e).2
+  have hann := (piercing_annuli hprep hpack e).2
   obtain ⟨x, hx⟩ := hann.ends_nonempty.1
   obtain ⟨y, hy⟩ := hann.ends_nonempty.2
   have hex : ∃ a ∈ G (ends e).2 '' Bb e ∩ interior (G (ends e).1 '' Cp (ends e).1),
       ∃ b ∈ G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1,
       a ∈ G (ends e).2 '' Bb₀ e ∪ G (ends e).2 '' Bb₁ e ∧
       b ∈ G (ends e).2 '' Bb₀ e ∪ G (ends e).2 '' Bb₁ e := by
-    rcases section34_opposite_second_rim_sides hprep hpack e with ⟨h₀, h₁⟩ | ⟨h₀, h₁⟩
+    rcases opposite_second_rim_sides hprep hpack e with ⟨h₀, h₁⟩ | ⟨h₀, h₁⟩
     · exact ⟨x, ⟨hann.first_subset hx, h₀ hx⟩, y, ⟨hann.second_subset hy, h₁ hy⟩,
         Or.inl hx, Or.inr hy⟩
     · exact ⟨y, ⟨hann.second_subset hy, h₁ hy⟩, x, ⟨hann.first_subset hx, h₀ hx⟩,
@@ -78,7 +78,7 @@ theorem exists_section34_distinguished_rim_anchors
   · exact fun z hz hzT => (connectedComponentIn_eq haa) ▸ hinside z hz hzT
   · exact fun z hz hzT => (connectedComponentIn_eq hbb) ▸ houtside z hz hzT
 
-theorem section34_region_subset_inner_tube_of_rim_avoidance
+theorem region_subset_inner_tube_of_rim_avoidance
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -92,12 +92,12 @@ theorem section34_region_subset_inner_tube_of_rim_avoidance
     (hdis : Disjoint R (G (ends e).2 '' Bb₀ e ∪ G (ends e).2 '' Bb₁ e)) :
     R ⊆ G (ends e).2 '' Bb e ∩ Tp e := by
   obtain ⟨a, ha, b, hb, haR, hbR, -, -, hin, hout⟩ :=
-    exists_section34_distinguished_rim_anchors hprep hpack e
-  exact section34_region_subset_inner_tube_of_anchor_avoidance hprep hpack e
+    exists_distinguished_rim_anchors hprep hpack e
+  exact region_subset_inner_tube_of_anchor_avoidance hprep hpack e
     ⟨ha.1, interior_subset ha.2⟩ hb hin hout hR hconn hRB hmeet hcomponent
     (fun hx => disjoint_left.mp hdis hx haR) (fun hx => disjoint_left.mp hdis hx hbR)
 
-theorem section34_region_subset_inner_tube_interior_of_rim_avoidance
+theorem region_subset_inner_tube_interior_of_rim_avoidance
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -123,13 +123,13 @@ theorem section34_region_subset_inner_tube_interior_of_rim_avoidance
     (hdis : Disjoint R (G (ends e).2 '' Bb₀ e ∪ G (ends e).2 '' Bb₁ e)) :
     R ⊆ G (ends e).2 '' Bb e ∩ interior (Tp e) := by
   obtain ⟨a, ha, b, hb, haR, hbR, haT, hbT, -, -⟩ :=
-    exists_section34_distinguished_rim_anchors hprep hpack e
+    exists_distinguished_rim_anchors hprep hpack e
   obtain ⟨a₀, -, b₀, -, hin, hout⟩ := hanchors
   have hin' := component_closure_trapping_reanchor hin
     ⟨ha.1, interior_subset ha.2⟩ (fun hx => haT (interior_subset hx))
   have hout' := component_closure_trapping_reanchor hout hb
     (fun hx => hbT (interior_subset hx))
-  exact section34_region_subset_inner_tube_interior_of_anchor_avoidance hprep hpack e
+  exact region_subset_inner_tube_interior_of_anchor_avoidance hprep hpack e
     ⟨ha.1, interior_subset ha.2⟩ hb hin' hout' hR hconn hRB hmeet hcomponent
     (fun hx => disjoint_left.mp hdis hx haR) (fun hx => disjoint_left.mp hdis hx hbR)
 

@@ -51,7 +51,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem section34_crossing_outside_slice
+theorem crossing_outside_slice
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -60,8 +60,8 @@ theorem section34_crossing_outside_slice
     ∃ V : Set M₂, IsOpen V ∧ x ∈ V ∧
       IsPreconnected ((G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) ∩ V) ∧
       x ∈ closure ((G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) ∩ V) := by
-  have hAeq := section34_first_annulus_eq_boundary_inter_tube hprep hpack e
-  have hann := (section34_piercing_annuli hprep hpack e).2
+  have hAeq := first_annulus_eq_boundary_inter_tube hprep hpack e
+  have hann := (piercing_annuli hprep hpack e).2
   obtain ⟨-, -, hsub, -, hCp, -, -, -, -, -, -, -, -, -, -, hBb, -⟩ := id hprep
   obtain ⟨hG, -, -, -, -, -, hmeet, -, hBdis, -, hGp, -, -, -, -, -, -, -, -, hcross, -⟩ :=
     id hpack

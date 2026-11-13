@@ -22,9 +22,9 @@ theorem exists_triangle_subcomplex_with_rim
       F.faces.Finite ∧ F.faces ⊆ K.faces ∧
       IsPLBall 2 F.space ∧
       F.space = convexHull ℝ (s.1 : Set E3) ∧
-      (boundaryComplex 2 F).space = section34CompactSimplexRim s.1 ∧
+      (boundaryComplex 2 F).space = compactSimplexRim s.1 ∧
       (boundaryComplex 2 F).faces ⊆
-        (restrict K (section34CompactGraphSkeleton K)).faces := by
+        (restrict K (compactGraphSkeleton K)).faces := by
   classical
   let F := simplexComplex s.1 (K.indep s.2.1)
   have hspace : F.space = convexHull ℝ (s.1 : Set E3) :=

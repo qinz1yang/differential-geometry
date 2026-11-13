@@ -48,7 +48,7 @@ theorem SeamMarkedBandFilling.exists_enlargement_with_exact_sheet_intersection
   clear hcore hseams hcollar
   let _ : Finite R.faces := hRfin.to_subtype
   have hdis : Disjoint ((u ∘ ρ) '' (frontier R.space ×ˢ Ioc (0 : ℝ) c)) (As ∩ Bs) :=
-    section34_positive_collar_disjoint_sheet_intersection α β
+    positive_collar_disjoint_sheet_intersection α β
       (fun k p hp s hs hL t ht hB =>
         (hread k p hp s hs hL t ⟨ht.1.le, ht.2⟩).2.2.mp hB)
       (fun x hx t ht hA => (hfull x hx t ht).1.mp hA)

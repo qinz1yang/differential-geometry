@@ -36,11 +36,11 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-theorem exists_section34DeletedBalls [T2Space M₁] [SecondCountableTopology M₁]
+theorem exists_deletedBalls [T2Space M₁] [SecondCountableTopology M₁]
     [SecondCountableTopology M₂] [HasGroupoid M₁ (plGroupoid 3)] [HasGroupoid M₂ (plGroupoid 3)]
     (hU : IsOpen U) (hh : Topology.IsEmbedding (U.domRestrict h))
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
-    (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (section34CutNeighborhood src)
+    (hN : IsLocallyFiniteRegularNeighborhoodOf (n := 3) (cutNeighborhood src)
       (graphSkeletonSpace 𝒦) U)
     (hQlf : ∀ y ∈ ⋃ w, Q w, ∃ V ∈ 𝓝 y, {w | (Q w ∩ V).Nonempty}.Finite)
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
@@ -80,7 +80,7 @@ theorem exists_section34DeletedBalls [T2Space M₁] [SecondCountableTopology M�
     exact h1
   have hfr : ∀ w, frontier (G w '' Cp w) = G w '' CpBd w := fun w =>
     ((hCp w).image (hGCp w)).boundary_eq_frontier.symm
-  have hfin : ∀ w, {e | (ends e).2 = w}.Finite := finite_splitDisk_of_section34CutFrame hframe
+  have hfin : ∀ w, {e | (ends e).2 = w}.Finite := finite_splitDisk_of_cutFrame hframe
     (fun e => (ends e).2) (fun e => by rw [(hends e).2.2]; exact inter_subset_right)
   have hone' : ∀ e, 0 < cnt e := fun e => by rw [hone e]; exact zero_lt_one
   have hBC : ∀ e, frontier (G (ends e).2 '' Cp (ends e).2) ∩

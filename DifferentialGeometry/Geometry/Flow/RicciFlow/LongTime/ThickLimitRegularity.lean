@@ -1,7 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NewLimCore
-
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitConvergence
 @[expose] public section
 
 set_option autoImplicit false
@@ -20,7 +19,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem newLimReg {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem thick_limit_regularity {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
@@ -97,7 +96,7 @@ theorem newLimReg {P : OrientedThreeStage.{u}} {g : P.Metric}
               ckErr H H'.metric 1 f k p < ξ / 3 := by
   intro ξ n' hξ
   obtain ⟨ε₀, R₀, k₀, hε₀, hR₀, hcore⟩ :=
-    newLimCore F H wstar old Hold sold mold hw hcpt hthickW
+    thick_limit_convergence F H wstar old Hold sold mold hw hcpt hthickW
   obtain ⟨εc, Rc, kc, hεc, _hRc, δ, r, m', hδ, hr, hcomp⟩ := hComp ξ n' hξ
   refine ⟨min ε₀ εc, max R₀ Rc, max k₀ kc, lt_min hε₀ hεc,
     lt_of_lt_of_le hR₀ (le_max_left _ _), ?_⟩

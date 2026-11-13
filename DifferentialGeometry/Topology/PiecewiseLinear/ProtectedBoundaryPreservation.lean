@@ -76,7 +76,7 @@ private theorem first_annulus_image_subset_support
   exact image_mono (inter_subset_right.trans ((hTnSn e).1.trans interior_subset))
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Step_other_boundary_intersection
+theorem step_other_boundary_intersection
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -87,8 +87,8 @@ theorem section34Step_other_boundary_intersection
     (e : EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
     G' (ends e).1 '' CpBd (ends e).1 ∩ G' (ends e).2 '' CpBd (ends e).2 =
       G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' CpBd (ends e).2 := by
-  have hlens := section34Step_other_lens_eq hprep hpack G' e₀ hoff hin e he
-  have hsep := section34_support_disjoint_other_lens hprep hpack e₀ e he.symm
+  have hlens := step_other_lens_eq hprep hpack G' e₀ hoff hin e he
+  have hsep := support_disjoint_other_lens hprep hpack e₀ e he.symm
   obtain ⟨-, -, -, -, hCp, -⟩ := id hprep
   have hmono (F : VertexIndex 𝒦 𝒦' → M₁ → M₂) :
       F (ends e).1 '' CpBd (ends e).1 ∩ F (ends e).2 '' CpBd (ends e).2 ⊆
@@ -108,7 +108,7 @@ theorem section34Step_other_boundary_intersection
       (mem_modified_image_iff hprep G' e₀ hoff hin _ (hCp _).boundary_subset hy)
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Step_other_boundary_containment
+theorem step_other_boundary_containment
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -120,14 +120,14 @@ theorem section34Step_other_boundary_containment
     G' (ends e).1 '' CpBd (ends e).1 ∩ G' (ends e).2 '' CpBd (ends e).2 ⊆
       G' (ends e).1 '' (Aa e \ (Ab₀ e ∪ Ab₁ e)) ∩
         G' (ends e).2 '' (Bb e \ (Bb₀ e ∪ Bb₁ e)) ∩ interior (Tp e) := by
-  rw [section34Step_other_boundary_intersection hprep hpack G' e₀ hoff hin e he]
-  obtain ⟨hA, hB⟩ := section34Step_eqOn_other_annuli hprep hpack G' e₀ hoff e he
+  rw [step_other_boundary_intersection hprep hpack G' e₀ hoff hin e he]
+  obtain ⟨hA, hB⟩ := step_eqOn_other_annuli hprep hpack G' e₀ hoff e he
   rw [(hA.mono sdiff_subset).image_eq, (hB.mono sdiff_subset).image_eq]
   obtain ⟨-, -, -, -, -, -, hmeet, -⟩ := hpack
   exact hmeet e
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Step_other_piercing_sides
+theorem step_other_piercing_sides
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -139,7 +139,7 @@ theorem section34Step_other_piercing_sides
     (e : EdgeIndex 𝒦 𝒦') (he : e ≠ e₀) :
     G' (ends e).1 '' Ab₀ e ⊆ interior (G' (ends e).2 '' Cp (ends e).2) ∧
       Disjoint (G' (ends e).1 '' Ab₁ e) (G' (ends e).2 '' Cp (ends e).2) := by
-  have hA := (section34Step_eqOn_other_annuli hprep hpack G' e₀ hoff e he).1
+  have hA := (step_eqOn_other_annuli hprep hpack G' e₀ hoff e he).1
   have hASp := first_annulus_image_subset_support hprep hpack e
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hAa, -⟩ := id hprep
   obtain ⟨-, -, -, -, -, hdisj, -, hside, -⟩ := id hpack
@@ -158,7 +158,7 @@ theorem section34Step_other_piercing_sides
       ((mem_modified_image_iff hprep G' e₀ hoff hin _ Subset.rfl hyV).mp hyCp)
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Step_other_component_sets
+theorem step_other_component_sets
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -171,7 +171,7 @@ theorem section34Step_other_component_sets
       G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1) ∧
       (G' (ends e).2 '' Bb e \ G' (ends e).1 '' Cp (ends e).1 =
         G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) := by
-  rw [(section34Step_other_annulus_images hprep hpack G' e₀ hoff e he).2]
+  rw [(step_other_annulus_images hprep hpack G' e₀ hoff e he).2]
   obtain ⟨-, -, -, -, -, hdisj, -, -, hBb, -⟩ := hpack
   have hout : ∀ y ∈ G (ends e).2 '' Bb e, y ∉ interior (Sp e₀) :=
     fun y hy hyV => Set.disjoint_left.mp (hdisj e e₀ he)
@@ -189,7 +189,7 @@ theorem section34Step_other_component_sets
     · simp only [mem_sdiff, hy, false_and]
 
 omit [FiniteDimensional ℝ Ea] in
-theorem section34Step_support_disjoint_other_boundaries
+theorem step_support_disjoint_other_boundaries
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -204,7 +204,7 @@ theorem section34Step_support_disjoint_other_boundaries
   obtain ⟨-, -, -, -, -, hdisj, -, -, -, -, -, -, hbd, -⟩ := id hpack
   by_cases he : e = e₀
   · subst e
-    rw [((section34Step_eqOn_marker_and_boundary hprep hpack G' e₀ hoff).2 w hw₁ hw₂).image_eq]
+    rw [((step_eqOn_marker_and_boundary hprep hpack G' e₀ hoff).2 w hw₁ hw₂).image_eq]
     exact hbd e₀ w hw₁ hw₂
   · refine Set.disjoint_left.mpr ?_
     intro y hy hyBd

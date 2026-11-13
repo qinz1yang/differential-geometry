@@ -1589,7 +1589,7 @@ theorem enhancedAdmissibilityFull_of_thinNeckExclusion_and_cutoffEstimates (P : 
   have hspine := DifferentialGeometry.RicciFlow.LongTime.hspineTwoLevelTime_of_hnzero P g hnzero
   have hp6b := canonicalLateTimeCore_of_gapEstimates P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hgapJ hgapJ8
     hgapJF hgapJF8 hmargin hrecords hpinch hderivL hgradL hdistLA hscaleSep hcollar
-  exact DifferentialGeometry.RicciFlow.LongTime.a12EnhancedFull_of_v7two_contracts P g hspine hp6b
+  exact DifferentialGeometry.RicciFlow.LongTime.enhanced_surgery_full_existence_of_two_level_gap_contracts P g hspine hp6b
 
 end ObservedHistory
 

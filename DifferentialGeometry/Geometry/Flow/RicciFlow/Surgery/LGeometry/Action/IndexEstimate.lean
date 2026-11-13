@@ -1097,25 +1097,25 @@ variable (j : Fin (N + 1) ≃ H.StageInterval first last)
 variable (e : Fin N ≃ {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last})
 variable (W : (k : Fin N) → TopologicalSpace.Opens (H.event (e k).val).incoming.terminalRegularOpen)
 
-abbrev ActualPieceCarrier : (Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)) → Type u :=
+abbrev InterleavedPieceCarrier : (Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)) → Type u :=
   Sum.elim (fun k => (H.stage (j k).val).Carrier)
     (Sum.elim (fun k => W k) (fun _ => (H.stage first).Carrier))
 
-instance IndexEstimate.actualPieceTop (k) : TopologicalSpace (ActualPieceCarrier H first last j e W k) := by
-  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, Sum.elim] <;> infer_instance
+instance IndexEstimate.actualPieceTop (k) : TopologicalSpace (InterleavedPieceCarrier H first last j e W k) := by
+  rcases k with k | (k | k) <;> dsimp only [InterleavedPieceCarrier, Sum.elim] <;> infer_instance
 
 instance IndexEstimate.actualPieceChart (k) : ChartedSpace ThreeSpace
-    (ActualPieceCarrier H first last j e W k) := by
-  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, IndexEstimate.actualPieceTop, Sum.elim] <;>
+    (InterleavedPieceCarrier H first last j e W k) := by
+  rcases k with k | (k | k) <;> dsimp only [InterleavedPieceCarrier, IndexEstimate.actualPieceTop, Sum.elim] <;>
     infer_instance
 
 instance IndexEstimate.actualPieceManifold (k) : IsManifold ThreeModel ∞
-    (ActualPieceCarrier H first last j e W k) := by
+    (InterleavedPieceCarrier H first last j e W k) := by
   rcases k with k | (k | k) <;>
-    dsimp only [ActualPieceCarrier, IndexEstimate.actualPieceTop, IndexEstimate.actualPieceChart, Sum.elim] <;> infer_instance
+    dsimp only [InterleavedPieceCarrier, IndexEstimate.actualPieceTop, IndexEstimate.actualPieceChart, Sum.elim] <;> infer_instance
 
-instance IndexEstimate.actualPieceT2 (k) : T2Space (ActualPieceCarrier H first last j e W k) := by
-  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, IndexEstimate.actualPieceTop, Sum.elim] <;>
+instance IndexEstimate.actualPieceT2 (k) : T2Space (InterleavedPieceCarrier H first last j e W k) := by
+  rcases k with k | (k | k) <;> dsimp only [InterleavedPieceCarrier, IndexEstimate.actualPieceTop, Sum.elim] <;>
     infer_instance
 
 end Carrier
@@ -1136,7 +1136,7 @@ theorem interleaved_actual_flow_variations
     (alphaS : (k : Fin N) → ℝ → W k) (alphaT : ℝ → (H.stage first).Carrier)
     (T : ℝ) (s : Fin (2 * N + 3) → ℝ) :
     let K := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
-    let M0 : K → Type u := ActualPieceCarrier H first last j e W;
+    let M0 : K → Type u := InterleavedPieceCarrier H first last j e W;
     let D0 : K → RealTimeInterval := Sum.elim DO (Sum.elim DS (fun _ => DT));
     let S0 : (k : K) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
       Sum.rec (fun k => SO k) (Sum.rec (fun k => SS k) (fun _ => ST));
@@ -1396,7 +1396,7 @@ private theorem exists_interleaved_actual_joins
       (SS k).scalar (T - d ^ 2) ((alphaS k) d) = (SO k.succ).scalar (T - d ^ 2) ((alphaO k.succ) d) ∧
       lRegularizedLagrangian (SS k) T (alphaS k) d = lRegularizedLagrangian (SO k.succ) T (alphaO k.succ) d) :
     let K := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
-    let M0 : K → Type u := ActualPieceCarrier H first last j e W;
+    let M0 : K → Type u := InterleavedPieceCarrier H first last j e W;
     let D0 : K → RealTimeInterval := Sum.elim DO (Sum.elim DS (fun _ => DT));
     let S0 : (k : K) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
       Sum.rec (fun k => SO k) (Sum.rec (fun k => SS k) (fun _ => ST));
@@ -1727,7 +1727,7 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
   let oldProjection (k : Fin N) (z : W (e k)) : (H.stage (j k.succ).val).Carrier :=
       cast (congrArg (fun x : J => (H.stage x.val).Carrier) (hjo k).symm) z.val.val
   let K := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)
-  let M0 : K → Type u := ActualPieceCarrier H first last j e (fun k => W (e k))
+  let M0 : K → Type u := InterleavedPieceCarrier H first last j e (fun k => W (e k))
   let D0 : K → RealTimeInterval :=
     Sum.elim (fun k => DO (j k)) (Sum.elim (fun k => DS (e k)) (fun _ => DT))
   let S0 : (k : K) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=

@@ -31,16 +31,16 @@ theorem CutFrame.disjoint_vertexBallImage_of_nonincident_of_local_pair
     {e : EdgeIndex 𝒦 𝒦'} {O : Set M₂}
     (hwi : Incident w.1 s.1) (hvi : Incident v.1 s.1)
     (hei : Incident e.1 s.1)
-    (hOV : O ∩ (⋃ z, section34VertexBallImage src f₁ z) =
-      O ∩ (section34VertexBallImage src f₁ w ∪ section34VertexBallImage src f₁ v))
-    (hOE : ∀ e', e' ≠ e → Disjoint O (section34SplitDiskImage src f₁ e')) :
+    (hOV : O ∩ (⋃ z, vertexBallImage src f₁ z) =
+      O ∩ (vertexBallImage src f₁ w ∪ vertexBallImage src f₁ v))
+    (hOE : ∀ e', e' ≠ e → Disjoint O (splitDiskImage src f₁ e')) :
     ∀ z : VertexIndex 𝒦 𝒦', ¬ Incident z.1 s.1 →
-      Disjoint O (section34VertexBallImage src f₁ z) := by
+      Disjoint O (vertexBallImage src f₁ z) := by
   obtain ⟨-, -, hf₁, -, -, -, -, -, -, -, -, -, -, -⟩ := hgraph
   intro z hz
   refine disjoint_left.mpr fun x hxO hxz => ?_
   have hpair := ((Set.ext_iff.mp hOV x).mp ⟨hxO, mem_iUnion.mpr ⟨z, hxz⟩⟩).2
-  have hmeet : ∃ e', x ∈ section34SplitDiskImage src f₁ e' := by
+  have hmeet : ∃ e', x ∈ splitDiskImage src f₁ e' := by
     rcases hpair with hxw | hxv
     · exact hcut.exists_mem_splitDiskImage_of_ne hf₁.injOn
         (fun (hwz : w = z) => hz (hwz ▸ hwi)) hxw hxz
@@ -55,7 +55,7 @@ theorem CutFrame.disjoint_vertexBallImage_of_nonincident_of_local_pair
     (hcut.subset_of_mem_splitDiskImage hf₁.injOn hxe' hxz)).trans hei)
 
 open Classical in
-theorem section34FaceBallInvariants_update_of_supported_image
+theorem faceBallInvariants_update_of_supported_image
     {tgtV : VertexIndex 𝒦 𝒦' → Set M₂}
     {tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂}
     {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
@@ -81,8 +81,8 @@ theorem section34FaceBallInvariants_update_of_supported_image
         HasPLCurveCrossingOnAt (c '' (frontier (⋃ z, tgtV z) ∩ c.source))
           (c '' ((Ψ '' fblBd s) ∩ frontier (⋃ z, tgtV z) ∩ c.source))
           (c '' (tgtEBd e ∩ c.source)) (c y))
-    (h7 : CarriesFirstHomologyOnto ((Ψ '' fblBd s) ∩ frontier (section34FaceTorus tgtV s))
-      (section34FaceTorus tgtV s))
+    (h7 : CarriesFirstHomologyOnto ((Ψ '' fblBd s) ∩ frontier (faceTorus tgtV s))
+      (faceTorus tgtV s))
     (h8 : ((Ψ '' fblBd s) ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtEBd e).Finite)
     (h9 : ((fun y => connectedComponentIn ((Ψ '' fblBd s) ∩ frontier (⋃ z, tgtV z)) y) ''
       ((Ψ '' fblBd s) ∩ frontier (⋃ z, tgtV z))).Finite) :
@@ -142,7 +142,7 @@ theorem section34FaceBallInvariants_update_of_supported_image
     · simpa only [Function.update_self] using h8
     · simpa only [Function.update_of_ne hs] using hc8 s'
   · rcases eq_or_ne s' s with rfl | hs
-    · simpa only [section34TraceComponents, Function.update_self] using h9
-    · simpa only [section34TraceComponents, Function.update_of_ne hs] using hc9 s'
+    · simpa only [traceComponents, Function.update_self] using h9
+    · simpa only [traceComponents, Function.update_of_ne hs] using hc9 s'
 
 end DifferentialGeometry.Topology.PiecewiseLinear

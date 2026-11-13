@@ -96,7 +96,7 @@ section Leaves
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
   {M₁ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] {U : Set M₁}
 
-theorem exists_isSubdivision_section34CarrierSupport_subset [T2Space M₁]
+theorem exists_isSubdivision_carrierSupport_subset [T2Space M₁]
     {ι : Type*} (hU : IsOpen U)
     (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) (h𝒦 : IsCombinatorialManifold 3 𝒦.complex)
     (O : ι → Set M₁) (hO : ∀ i, IsOpen (O i)) (hcover : U ⊆ ⋃ i, O i) :

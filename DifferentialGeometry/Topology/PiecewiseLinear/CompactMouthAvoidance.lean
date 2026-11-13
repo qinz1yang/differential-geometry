@@ -22,17 +22,17 @@ variable {C V : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
 
 theorem CompactCutFrame.splitDiskImage_subset_vertexBallBoundary
     (hcut : CompactCutFrame C K K' src srcBd)
-    (hf₁ : IsPLHomeomorphOn f₁ (section34CompactCutNeighborhood src)
-      (f₁ '' section34CompactCutNeighborhood src))
+    (hf₁ : IsPLHomeomorphOn f₁ (compactCutNeighborhood src)
+      (f₁ '' compactCutNeighborhood src))
     (w : CompactVertexIndex K K') (e : CompactEdgeIndex K K')
     (hwe : w.1 ⊆ e.1) :
-    section34CompactSplitDiskImage src f₁ e ⊆ section34CompactVertexBallImage srcBd f₁ w := by
+    compactSplitDiskImage src f₁ e ⊆ compactVertexBallImage srcBd f₁ w := by
   obtain ⟨a, b, -, heab, heq⟩ := hcut.splitDiskImage_eq_inter hf₁ e
   obtain ⟨q, hq, -⟩ := (hcut.isPLCellOn_splitDiskImage hf₁ e).exists_isPLHomeomorphOn_stdSimplex
-  have hD : IsPLBall 2 (section34CompactVertexBallImage src f₁ a ∩
-      section34CompactVertexBallImage src f₁ b) := ⟨q, heq ▸ hq⟩
+  have hD : IsPLBall 2 (compactVertexBallImage src f₁ a ∩
+      compactVertexBallImage src f₁ b) := ⟨q, heq ▸ hq⟩
   rw [(hcut.isPLCellOn_vertexBallImage hf₁ w).boundary_eq_frontier, heq]
-  rcases eq_or_eq_of_section34CompactVertexIndex_subset e heab hwe with rfl | rfl
+  rcases eq_or_eq_of_compactVertexIndex_subset e heab hwe with rfl | rfl
   · exact (hcut.isPLCellOn_vertexBallImage hf₁ b).isPLBall_three
       |>.inter_subset_frontier_of_isPLBall hD (by decide)
   · rw [inter_comm]
@@ -41,32 +41,32 @@ theorem CompactCutFrame.splitDiskImage_subset_vertexBallBoundary
 
 theorem exists_vertex_disk_avoiding_all_split_disks
     (hinv : CompactFaceBallInvariants K K' h H
-      (section34CompactVertexBallImage src f₁) (section34CompactSplitDiskImage srcBd f₁)
+      (compactVertexBallImage src f₁) (compactSplitDiskImage srcBd f₁)
       fbl fblBd)
     (hcut : CompactCutFrame C K K' src srcBd)
     (hgraph : CompactGraphFrame V h ε K K' src H f₁)
     (s : CompactSimplexIndex K 3) (w : CompactVertexIndex K K')
     {J : Set E3} (hJ : IsPLSphere 1 J) (hJP : J ⊆ fblBd s)
-    (hJV : J ⊆ section34CompactVertexBallImage src f₁ w)
-    (hJN : J ⊆ frontier (⋃ v, section34CompactVertexBallImage src f₁ v)) :
+    (hJV : J ⊆ compactVertexBallImage src f₁ w)
+    (hJN : J ⊆ frontier (⋃ v, compactVertexBallImage src f₁ v)) :
     ∃ (D : Set E3) (q : (Fin 3 → ℝ) → E3),
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D ∧ q '' stdSimplexBoundary 2 = J ∧
-        D ⊆ section34CompactVertexBallImage srcBd f₁ w ∧
+        D ⊆ compactVertexBallImage srcBd f₁ w ∧
         ∀ e : CompactEdgeIndex K K',
-          Disjoint D (section34CompactSplitDiskImage src f₁ e) := by
+          Disjoint D (compactSplitDiskImage src f₁ e) := by
   classical
   have hf₁ := hgraph.2.1
   have hcell := hcut.isPLCellOn_vertexBallImage hf₁ w
-  have hS : IsPLSphere 2 (section34CompactVertexBallImage srcBd f₁ w) := by
+  have hS : IsPLSphere 2 (compactVertexBallImage srcBd f₁ w) := by
     rw [hcell.boundary_eq_frontier]
     exact hcell.isPLBall_three.isPLSphere_frontier
-  have hJS : J ⊆ section34CompactVertexBallImage srcBd f₁ w := by
+  have hJS : J ⊆ compactVertexBallImage srcBd f₁ w := by
     rw [hcell.boundary_eq_frontier]
     intro x hx
     exact ⟨subset_closure (hJV hx), fun hi =>
       (hJN hx).2 (interior_mono (subset_iUnion _ w) hi)⟩
   have hJE : ∀ e : CompactEdgeIndex K K',
-      Disjoint J (section34CompactSplitDiskImage src f₁ e) :=
+      Disjoint J (compactSplitDiskImage src f₁ e) :=
     hinv.disjoint_splitDiskImage_of_circle_subset_vertexBall hcut hf₁ s w hJ hJP hJV hJN
   have hws : Incident w.1 s.1 := by
     by_contra hnot
@@ -74,10 +74,10 @@ theorem exists_vertex_disk_avoiding_all_split_disks
     exact Set.notMem_empty x (hinv.2.2.1 s w hnot ▸ ⟨(hinv.1 s).boundary_subset (hJP hx), hJV hx⟩)
   choose p hp using fun e : CompactEdgeIndex K K' =>
     (hcut.isPLCellOn_splitDiskImage hf₁ e).nonempty
-  let S := section34CompactVertexBallImage srcBd f₁ w \ J
+  let S := compactVertexBallImage srcBd f₁ w \ J
   let c := fun e : CompactEdgeIndex K K' => connectedComponentIn S (p e)
   have hDE : ∀ e : CompactEdgeIndex K K', w.1 ⊆ e.1 →
-      section34CompactSplitDiskImage src f₁ e ⊆ S := by
+      compactSplitDiskImage src f₁ e ⊆ S := by
     intro e hwe x hx
     exact ⟨hcut.splitDiskImage_subset_vertexBallBoundary hf₁ w e hwe hx,
       fun hxJ => Set.disjoint_left.mp (hJE e) hxJ hx⟩
@@ -93,24 +93,24 @@ theorem exists_vertex_disk_avoiding_all_split_disks
     have hJW : J ⊆ D := by
       rw [← hqJ, ← hq.image_eq]
       exact image_mono fun x hx => hx.1
-    have hsub : section34CompactVertexBallImage srcBd f₁ w \ D ⊆ S :=
+    have hsub : compactVertexBallImage srcBd f₁ w \ D ⊆ S :=
       fun x hx => ⟨hx.1, fun hxJ => hx.2 (hJW hxJ)⟩
-    have hpe : p e ∈ section34CompactVertexBallImage srcBd f₁ w \ D :=
+    have hpe : p e ∈ compactVertexBallImage srcBd f₁ w \ D :=
       ⟨(hDE e hwe (hp e)).1, fun hxD => Set.disjoint_left.mp (hDdis e het) hxD (hp e)⟩
-    have hpd : p d ∈ section34CompactVertexBallImage srcBd f₁ w \ D :=
+    have hpd : p d ∈ compactVertexBallImage srcBd f₁ w \ D :=
       ⟨(hDE d hwd (hp d)).1, fun hxD => Set.disjoint_left.mp (hDdis d hdt) hxD (hp d)⟩
     exact (connectedComponentIn_eq
       (hconn.isPreconnected.subset_connectedComponentIn hpe hsub hpd))
   have hconstant := hcut.eq_on_incident_edges_of_eq_on_other_faces s w hws c hface
   obtain ⟨e₀, _, -, -, -, hwe₀, -⟩ :=
-    exists_section34CompactEdgeIndex_pair_of_incident hcut.2.2.2.2.1 hcut.2.2.1 s w hws
+    exists_compactEdgeIndex_pair_of_incident hcut.2.2.2.2.1 hcut.2.2.1 s w hws
   let Y := c e₀
   have hYS : Y ⊆ S := connectedComponentIn_subset _ _
   have hEY : ∀ e : CompactEdgeIndex K K', w.1 ⊆ e.1 →
-      section34CompactSplitDiskImage src f₁ e ⊆ Y := by
+      compactSplitDiskImage src f₁ e ⊆ Y := by
     intro e hwe x hx
     obtain ⟨q, hq, -⟩ := (hcut.isPLCellOn_splitDiskImage hf₁ e).exists_isPLHomeomorphOn_stdSimplex
-    have hD : IsPLBall 2 (section34CompactSplitDiskImage src f₁ e) := ⟨q, hq⟩
+    have hD : IsPLBall 2 (compactSplitDiskImage src f₁ e) := ⟨q, hq⟩
     have hmem := hD.isConnected.isPreconnected.subset_connectedComponentIn (hp e) (hDE e hwe) hx
     change x ∈ c e at hmem
     change x ∈ c e₀

@@ -21,13 +21,13 @@ variable {K K' : Geometry.SimplicialComplex ℝ E3}
 theorem exists_coarse_edge_of_compact_edge (hsub : IsSubdivision K' K)
     (e : CompactEdgeIndex K K') :
     ∃ E ∈ K.faces, E.card = 2 ∧ Incident e.1 E := by
-  have hg := hsub.restrict (restrict K (section34CompactGraphSkeleton K))
+  have hg := hsub.restrict (restrict K (compactGraphSkeleton K))
     (restrict_faces_subset K _)
-  rw [restrict_section34CompactGraphSkeleton_space] at hg
+  rw [restrict_compactGraphSkeleton_space] at hg
   obtain ⟨E, hE, heE⟩ := hg.exists_face_subset ⟨e.2.1, e.2.2.2⟩
   have hle := (K'.indep e.2.1).card_le_card_of_subset_affineSpan
     ((subset_convexHull ℝ _).trans (heE.trans (convexHull_subset_affineSpan _)))
-  have hcard := card_le_two_of_mem_restrict_section34CompactGraphSkeleton hE
+  have hcard := card_le_two_of_mem_restrict_compactGraphSkeleton hE
   refine ⟨E, hE.1, ?_, (subset_convexHull ℝ _).trans heE⟩
   rw [e.2.2.1] at hle
   omega
@@ -48,7 +48,7 @@ theorem exists_unique_compact_edge_at_coarse_edge (hsub : IsSubdivision K' K)
   have he : ({a, b} : Finset E3) ∈ K.faces := hEb ▸ hE
   have : Finite K'.faces := hK'.to_subtype
   obtain ⟨c, hca, hac, hc, huniq⟩ := hsub.exists_unique_neighbor_in_segment hab he (hwa ▸ w.2.1)
-  have hEΓ := convexHull_subset_section34CompactGraphSkeleton he Finset.card_le_two
+  have hEΓ := convexHull_subset_compactGraphSkeleton he Finset.card_le_two
   have hacE : (({a, c} : Finset E3) : Set E3) ⊆ convexHull ℝ (({a, b} : Finset E3) : Set E3) := by
     rw [Finset.coe_pair, Finset.coe_pair, convexHull_pair]
     exact insert_subset_iff.mpr ⟨left_mem_segment ℝ a b, singleton_subset_iff.mpr hc⟩

@@ -27,62 +27,62 @@ omit [FiniteDimensional ℝ Ea] in
 open Classical in
 theorem CutFrame.exists_vertex_ball_of_connected_subset_faceTorus
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (s : SimplexIndex 𝒦 3) {A : Set M₂} (hA : IsConnected A)
-    (hAT : A ⊆ section34FaceTorus (section34VertexBallImage src f₁) s)
+    (hAT : A ⊆ faceTorus (vertexBallImage src f₁) s)
     (hAE : ∀ e : EdgeIndex 𝒦 𝒦',
-      Disjoint A (section34SplitDiskImage src f₁ e)) :
+      Disjoint A (splitDiskImage src f₁ e)) :
     ∃ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 ∧
-      A ⊆ section34VertexBallImage src f₁ w := by
+      A ⊆ vertexBallImage src f₁ w := by
   let I := {w : VertexIndex 𝒦 𝒦' // Incident w.1 s.1}
-  let _ : Finite I := (finite_setOf_section34Incident_graphIndex hcut.2.1
+  let _ : Finite I := (finite_setOf_incident_graphIndex hcut.2.1
     (graphSkeletonSpace 𝒦) 1 s.2.1).to_subtype
-  have hV : ∀ w, IsClosed (section34VertexBallImage src f₁ w) :=
+  have hV : ∀ w, IsClosed (vertexBallImage src f₁ w) :=
     fun w => (hcut.isPLCellOn_vertexBallImage hf₁ w).isCompact.isClosed
   obtain ⟨p, hp⟩ := hA.nonempty
-  obtain ⟨w, hws, hpw⟩ := mem_section34FaceTorus_iff.mp (hAT hp)
-  let O := ⋃ v : I, ⋃ (_ : v.1 ≠ w), section34VertexBallImage src f₁ v.1
+  obtain ⟨w, hws, hpw⟩ := mem_faceTorus_iff.mp (hAT hp)
+  let O := ⋃ v : I, ⋃ (_ : v.1 ≠ w), vertexBallImage src f₁ v.1
   have hO : IsClosed O := isClosed_iUnion_of_finite fun v =>
     isClosed_iUnion_of_finite fun _ => hV v
-  have hcover : A ⊆ section34VertexBallImage src f₁ w ∪ O := by
+  have hcover : A ⊆ vertexBallImage src f₁ w ∪ O := by
     intro x hx
-    obtain ⟨v, hvs, hxv⟩ := mem_section34FaceTorus_iff.mp (hAT hx)
+    obtain ⟨v, hvs, hxv⟩ := mem_faceTorus_iff.mp (hAT hx)
     by_cases hvw : v = w
     · exact Or.inl (hvw ▸ hxv)
     · exact Or.inr (mem_iUnion₂.mpr ⟨⟨v, hvs⟩, hvw, hxv⟩)
-  have hdis : A ∩ (section34VertexBallImage src f₁ w ∩ O) = ∅ := by
+  have hdis : A ∩ (vertexBallImage src f₁ w ∩ O) = ∅ := by
     apply eq_empty_iff_forall_notMem.mpr
     rintro x ⟨hxA, hxw, hxO⟩
     obtain ⟨v, hvw, hxv⟩ := mem_iUnion₂.mp hxO
     obtain ⟨e, hxe⟩ := hcut.exists_mem_splitDiskImage_of_ne hf₁.injOn hvw hxv hxw
     exact disjoint_left.mp (hAE e) hxA hxe
   rcases isPreconnected_iff_subset_of_disjoint_closed.mp hA.isPreconnected
-      (section34VertexBallImage src f₁ w) O (hV w) hO hcover hdis with hw | ho
+      (vertexBallImage src f₁ w) O (hV w) hO hcover hdis with hw | ho
   · exact ⟨w, hws, hw⟩
   · exact (notMem_empty p (hdis ▸ ⟨hp, hpw, ho hp⟩)).elim
 
 omit [FiniteDimensional ℝ Ea] in
 theorem CutFrame.exists_vertex_boundary_of_model_arc_avoiding_split_disks
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
-    (hf₁ : IsPLHomeomorphInto 3 f₁ (section34CutNeighborhood src))
+    (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (s : SimplexIndex 𝒦 3) {P B : Set E3} {u : E3 → M₂}
     (hu : IsPLHomeomorphInto 3 u P)
-    (hUP : u '' P = section34FaceTorus (section34VertexBallImage src f₁) s)
+    (hUP : u '' P = faceTorus (vertexBallImage src f₁) s)
     {η : ℝ → E3} (hη : IsPLHomeomorphOn η (Icc 0 1) B) (hBP : B ⊆ P)
-    (hBN : B ⊆ u ⁻¹' frontier (⋃ v, section34VertexBallImage src f₁ v))
+    (hBN : B ⊆ u ⁻¹' frontier (⋃ v, vertexBallImage src f₁ v))
     (hBE : ∀ e : EdgeIndex 𝒦 𝒦',
-      Disjoint (B \ {η 0, η 1}) (u ⁻¹' section34SplitDiskImage src f₁ e)) :
+      Disjoint (B \ {η 0, η 1}) (u ⁻¹' splitDiskImage src f₁ e)) :
     ∃ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 ∧
-      B ⊆ u ⁻¹' section34VertexBallImage srcBd f₁ w := by
+      B ⊆ u ⁻¹' vertexBallImage srcBd f₁ w := by
   have hA : IsConnected (u '' (B \ {η 0, η 1})) :=
     (hη.isConnected_sdiff_endpoints zero_lt_one).image u
       (hu.continuousOn.mono (sdiff_subset.trans hBP))
   have hAT : u '' (B \ {η 0, η 1}) ⊆
-      section34FaceTorus (section34VertexBallImage src f₁) s := by
+      faceTorus (vertexBallImage src f₁) s := by
     rw [← hUP]
     exact image_mono (sdiff_subset.trans hBP)
   have hAE : ∀ e : EdgeIndex 𝒦 𝒦',
-      Disjoint (u '' (B \ {η 0, η 1})) (section34SplitDiskImage src f₁ e) := by
+      Disjoint (u '' (B \ {η 0, η 1})) (splitDiskImage src f₁ e) := by
     intro e
     apply disjoint_left.mpr
     rintro _ ⟨x, hx, rfl⟩ hxe
@@ -97,7 +97,7 @@ theorem CutFrame.exists_vertex_boundary_of_model_arc_avoiding_split_disks
       _ ⊆ closure (u '' (B \ {η 0, η 1})) := ContinuousOn.image_closure (by
         rw [hη.closure_sdiff_endpoints zero_lt_one]
         exact hu.continuousOn.mono hBP)
-  have hBW : u '' B ⊆ section34VertexBallImage src f₁ w :=
+  have hBW : u '' B ⊆ vertexBallImage src f₁ w :=
     hBcl.trans (closure_minimal hw hV.isCompact.isClosed)
   refine ⟨w, hws, ?_⟩
   rw [hV.boundary_eq_frontier]

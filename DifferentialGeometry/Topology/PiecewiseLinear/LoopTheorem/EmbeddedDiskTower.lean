@@ -101,7 +101,7 @@ theorem nonempty_embeddedDisk_of_lemmaTwo_of_properness
     (fun reduction hproper' hbase' hdisk' => lemmaTwo reduction hproper' hbase' hdisk')
     S (properness S)
 
-theorem moise252_of_lemmaTwo
+theorem orientable_loop_theorem_of_lemma_two
     (lemmaTwo :
       ∀ {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
         {M : ℕ} {S : NormalSystem F} {T : NormalSystem (EuclideanSpace ℝ (Fin M))},
@@ -111,7 +111,7 @@ theorem moise252_of_lemmaTwo
         T.basepoint = T.boundaryLoop 0 →
         Nonempty (NormalSystem.EmbeddedDisk T) → Nonempty (NormalSystem.EmbeddedDisk S)) :
     OrientableLoopTheorem :=
-  moise252_of_normalSystemDiskOfProper fun S hproper =>
+  orientable_loop_theorem_of_normal_system_disk fun S hproper =>
     exists_embeddedDisk_of_stallings_induction_general lemmaTwo S hproper
 
 end DifferentialGeometry.Topology.PiecewiseLinear

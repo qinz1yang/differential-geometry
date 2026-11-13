@@ -24,10 +24,10 @@ theorem compactDualVertexBall_inter_subset_splitDisks
     compactDualVertexBall M K w ∩ compactDualVertexBall M K v ⊆
       ⋃ e : CompactEdgeIndex K K, compactDualSplitDisk M K hKM e := by
   let : DecidableEq E3 := Classical.decEq E3
-  let L := restrict K (section34CompactGraphSkeleton K)
+  let L := restrict K (compactGraphSkeleton K)
   have hLM : L.faces ⊆ M.faces := (restrict_faces_subset K _).trans hKM
   have hcard : ∀ s ∈ L.faces, s.card ≤ 2 :=
-    fun _ hs => card_le_two_of_mem_restrict_section34CompactGraphSkeleton hs
+    fun _ hs => card_le_two_of_mem_restrict_compactGraphSkeleton hs
   have hvertex (p : CompactVertexIndex K K) : {p.1.centroid ℝ id} ∈ L.faces := by
     rw [singleton_centroid_eq_compactVertexIndex p]
     exact ⟨p.2.1, p.2.2.2⟩
@@ -71,7 +71,7 @@ theorem compactDualOuterFace_inter_cell_subset_boundary
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
     (hint : K.space ⊆ interior M.space) (o : CompactOuterVertexIndex K K)
-    (l : CompactLabelOf K K) (hl : section34BoundedDim l ≤ 2)
+    (l : CompactLabelOf K K) (hl : boundedDim l ≤ 2)
     (hne : .outerFace o ≠ l) :
     compactDualCutCell M K hKM (.outerFace o) ∩ compactDualCutCell M K hKM l ⊆
       compactDualCutBoundary M K hKM (.outerFace o) := by
@@ -79,8 +79,8 @@ theorem compactDualOuterFace_inter_cell_subset_boundary
   intro x hx
   refine ⟨hx.1, ?_⟩
   cases l with
-  | vertexBall w => simp [section34BoundedDim] at hl
-  | tetraBall t => simp [section34BoundedDim] at hl
+  | vertexBall w => simp [boundedDim] at hl
+  | tetraBall t => simp [boundedDim] at hl
   | splitDisk e => exact Or.inr (mem_iUnion.mpr ⟨e, hx.2⟩)
   | faceDisk s => exact Or.inl (compactDualResidualCell_subset_space M K s.2.1 hx.2)
   | patch p => exact Or.inl (compactDualResidualCell_subset_space M K p.1.1.2.1 hx.2.1)
@@ -102,15 +102,15 @@ theorem compactDualOuterArc_inter_cell_subset_boundary
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     (hK : IsCombinatorialManifoldWithBoundary 3 K) (hKM : K.faces ⊆ M.faces)
     (hint : K.space ⊆ interior M.space) (q : CompactOuterEdgeIndex K K)
-    (l : CompactLabelOf K K) (hl : section34BoundedDim l ≤ 2)
+    (l : CompactLabelOf K K) (hl : boundedDim l ≤ 2)
     (hne : .outerArc q ≠ l) :
     compactDualCutCell M K hKM (.outerArc q) ∩ compactDualCutCell M K hKM l ⊆
       compactDualCutBoundary M K hKM (.outerArc q) ∪ compactDualCutBoundary M K hKM l := by
   have hbase := compactDualCutCell_outerArc_inter_base_subset_boundary M K hM hK hKM hint q
   intro x hx
   cases l with
-  | vertexBall w => simp [section34BoundedDim] at hl
-  | tetraBall t => simp [section34BoundedDim] at hl
+  | vertexBall w => simp [boundedDim] at hl
+  | tetraBall t => simp [boundedDim] at hl
   | splitDisk e =>
     by_cases hqe : q.1 = e
     · subst e
@@ -129,7 +129,7 @@ theorem compactDualOuterArc_inter_cell_subset_boundary
     exact Or.inl (hbase ⟨hx.1, compactDualResidualCell_subset_space M K p.1.1.2.1 hx.2.2⟩)
   | outerFace o =>
     exact Or.inr (compactDualOuterFace_inter_cell_subset_boundary M K hM hK hKM hint o
-      (.outerArc q) (by simp [section34BoundedDim]) (by simp) ⟨hx.2, hx.1⟩)
+      (.outerArc q) (by simp [boundedDim]) (by simp) ⟨hx.2, hx.1⟩)
   | outerArc r =>
     have hqr : q.1 ≠ r.1 := fun h => hne
       (congrArg BoundedLabel.outerArc (Subtype.ext h))

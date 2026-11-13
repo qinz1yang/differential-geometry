@@ -35,7 +35,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {tgtX tgtXBd : PatchIndex 𝒦 𝒦' → Set M₂}
   {tgtI tgtIBd : EdgeArcIndex 𝒦 𝒦' → Set M₂}
 
-theorem exists_section34ResidualBalls
+theorem exists_residualBalls
     (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd
       fbl fblBd)
     (hdisk : FaceDiskFamily 𝒦 𝒦' tgtV tgtE tgtEBd fblBd tgtD tgtDBd tgtA tgtABd
@@ -46,32 +46,32 @@ theorem exists_section34ResidualBalls
       ResidualPlus 𝒦 𝒦' H tgtV tgtE tgtEBd tgtD tgtA tgtP tgtR tgtRBd tgtX tgtXBd
         tgtI tgtIBd := by
   classical
-  have hVb : tgtVBd = section34VertexBallImage srcBd f₁ :=
+  have hVb : tgtVBd = vertexBallImage srcBd f₁ :=
     funext hdata.vertexBall_boundary_eq_image
-  have hEb : tgtEBd = section34SplitDiskImage srcBd f₁ :=
+  have hEb : tgtEBd = splitDiskImage srcBd f₁ :=
     funext hdata.splitDisk_boundary_eq_image
   obtain ⟨-, -, -, -, -, hV, hE, -⟩ := id hdata
-  have hVe : tgtV = section34VertexBallImage src f₁ := funext hV
-  have hEe : tgtE = section34SplitDiskImage src f₁ := funext hE
+  have hVe : tgtV = vertexBallImage src f₁ := funext hV
+  have hEe : tgtE = splitDiskImage src f₁ := funext hE
   subst tgtV tgtE tgtVBd tgtEBd
   have hcut := hdata.1
   have hf₁ := hdata.2.2.1.2.2.1
   obtain ⟨-, -, -, -, -, -, -, -, hP9, -⟩ := id hdisk
   choose Rf hR hDR hfr hint hRH hio using fun t => hdata.exists_residualBall hdisk t
   have h7 : ∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
-      ¬ Incident w.1 t.1 → Rf t ∩ section34VertexBallImage src f₁ w = ∅ :=
+      ¬ Incident w.1 t.1 → Rf t ∩ vertexBallImage src f₁ w = ∅ :=
     fun t w hw => hdata.residual_inter_vertexBallImage_eq_empty hdisk (hR t)
       (hfr t) (hint t) (hRH t) hw
   have h9 : ∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
       ¬ Incident s.1 t.1 → Rf t ∩ tgtD s = ∅ := fun t s hs =>
     hdata.residual_inter_faceDisk_eq_empty hdisk (hR t) (hfr t) (hint t) (h7 t) hs
   refine ⟨Rf, fun t => frontier (Rf t),
-    fun x => Rf x.1.1 ∩ section34VertexBallImage src f₁ x.1.2,
+    fun x => Rf x.1.1 ∩ vertexBallImage src f₁ x.1.2,
     fun x => (⋃ (a : ArcIndex 𝒦 𝒦')
       (_ : a.1.2 = x.1.2 ∧ Incident a.1.1.1 x.1.1.1), tgtA a) ∪
       ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1),
-        Rf i.1.1 ∩ section34SplitDiskImage src f₁ i.1.2,
-    fun i => Rf i.1.1 ∩ section34SplitDiskImage src f₁ i.1.2,
+        Rf i.1.1 ∩ splitDiskImage src f₁ i.1.2,
+    fun i => Rf i.1.1 ∩ splitDiskImage src f₁ i.1.2,
     fun i => ⋃ (p : MarkIndex 𝒦 𝒦')
       (_ : p.1.2 = i.1.2 ∧ Incident p.1.1.1 i.1.1.1), tgtP p, ?_⟩
   unfold ResidualPlus
@@ -80,9 +80,9 @@ theorem exists_section34ResidualBalls
     fun t t' htt => ?_, fun i => rfl, fun t e he => ?_, fun i => ?_, fun t => ?_,
     fun i => rfl, fun x => rfl, fun i p hpi hpI => ?_, hRH, fun w => ?_, fun e => ?_⟩
   · have hU : (⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1),
-        Rf i.1.1 ∩ section34SplitDiskImage src f₁ i.1.2) =
+        Rf i.1.1 ∩ splitDiskImage src f₁ i.1.2) =
         ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1),
-          Rf x.1.1 ∩ section34SplitDiskImage src f₁ i.1.2 :=
+          Rf x.1.1 ∩ splitDiskImage src f₁ i.1.2 :=
       iUnion₂_congr fun i hi => by rw [hi.1]
     rw [hU]
     exact hdata.isPLCellOn_residualPatch_boundary hdisk (hR x.1.1) (hDR x.1.1)

@@ -464,7 +464,7 @@ theorem enhancedProfileFull_of_trace_window_neck_ray_and_two_level_time (P : Ori
                 (Phi.map i (ray (times m)))))
     (hp : CanonicalLateCoreTwoLevelTime.{u} P g) :
     enhancedSurgeryFullExistence P g :=
-  a12EnhancedFull_of_hnreg P g
+  enhanced_surgery_full_existence_of_regular_slices P g
     (native_hnreg_of_hnzero P g (not_exists_scalar_unbounded_pointed_limit_of_trace_window_and_neck_ray P g hSL1 hneckRay)) hp
 
 end DifferentialGeometry.RicciFlow.LongTime

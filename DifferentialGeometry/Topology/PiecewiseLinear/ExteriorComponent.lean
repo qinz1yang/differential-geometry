@@ -113,7 +113,7 @@ theorem interior_image_vertexBall_inter_image_vertexBall
   obtain ⟨-, -, -, hcell, -⟩ := id hcut
   obtain ⟨-, -, hf₁, -⟩ := hgraph
   have hNV : ∀ v : VertexIndex 𝒦 𝒦',
-      src (.vertexBall v) ⊆ section34CutNeighborhood src :=
+      src (.vertexBall v) ⊆ cutNeighborhood src :=
     fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
   have hcellw : IsPLCellOn 3 (src (.vertexBall w)) (srcBd (.vertexBall w)) :=
     hcell (.vertexBall w)
@@ -236,7 +236,7 @@ theorem image_mem_connectedComponentIn_of_mem_segment
     fun r hr hrs => ⟨𝒦.map r, ⟨r, subset_convexHull ℝ _
       (Finset.mem_coe.mpr (Finset.mem_singleton_self r)), by rw [hmap]⟩, rfl⟩
   have hNV : ∀ v : VertexIndex 𝒦 𝒦',
-      src (.vertexBall v) ⊆ section34CutNeighborhood src :=
+      src (.vertexBall v) ⊆ cutNeighborhood src :=
     fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
   have hCX : ∀ u : VertexIndex 𝒦 𝒦', ¬ Incident u.1 t.1 →
       src (.vertexBall u) \ srcBd (.vertexBall u) ⊆ src (.vertexBall u) \ X := by
@@ -385,28 +385,28 @@ theorem image_mem_connectedComponentIn_of_mem_segment
   exact hmain _ q hq hqs hqa le_rfl
 
 open Classical in
-theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
+theorem exterior_component (hh : IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
     {fbl : SimplexIndex 𝒦 3 → Set M₂} (hfblc : ∀ s, IsClosed (fbl s))
     (hfblV : ∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
-      ¬ Incident w.1 s.1 → fbl s ∩ section34VertexBallImage src f₁ w = ∅)
+      ¬ Incident w.1 s.1 → fbl s ∩ vertexBallImage src f₁ w = ∅)
     (hfblS : ∀ s : SimplexIndex 𝒦 3,
       fbl s ⊆ h '' (𝒦.map '' ⋃ v ∈ s.1, openStar 𝒦.complex v))
     (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦')
     (hwt : ¬ Incident w.1 t.1) {y : M₂} (hy : y ∈ h '' simplexBody 𝒦' w.1)
     (hyH : y ∈ H t.1) :
-    y ∉ section34TetraObstacle (section34VertexBallImage src f₁) fbl t ∧
-      (connectedComponentIn (H t.1 \ section34TetraObstacle (section34VertexBallImage src f₁)
+    y ∉ tetraObstacle (vertexBallImage src f₁) fbl t ∧
+      (connectedComponentIn (H t.1 \ tetraObstacle (vertexBallImage src f₁)
         fbl t) y ∩ frontier (H t.1)).Nonempty := by
   obtain ⟨hK, hsubdiv, hmap, hcell, -⟩ := id hcut
   obtain ⟨hcarrier, hHU, -, -, hHcell, -⟩ := id hctrl
   obtain ⟨-, -, hf₁, -, -, hcore, -⟩ := id hgraph
-  obtain ⟨Ob, hOb⟩ : ∃ Ob, Ob = section34TetraObstacle (section34VertexBallImage src f₁) fbl t :=
+  obtain ⟨Ob, hOb⟩ : ∃ Ob, Ob = tetraObstacle (vertexBallImage src f₁) fbl t :=
     ⟨_, rfl⟩
   rw [← hOb]
   have hNV : ∀ v : VertexIndex 𝒦 𝒦',
-      src (.vertexBall v) ⊆ section34CutNeighborhood src :=
+      src (.vertexBall v) ⊆ cutNeighborhood src :=
     fun v => subset_iUnion (fun v => src (Label.vertexBall v)) v
   have hinc_trans : ∀ (w' : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
       Incident w'.1 s.1 → Incident s.1 t.1 → Incident w'.1 t.1 :=
@@ -468,7 +468,7 @@ theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
     · exact hPfin.isClosed_biUnion fun x _ =>
         ((hcell (.vertexBall x.1.2)).isCompact.image_of_continuousOn
           (hf₁.continuousOn.mono (hNV _))).isClosed
-    · exact (finite_setOf_section34Incident t).isClosed_biUnion fun s _ => hfblc s
+    · exact (finite_setOf_incident t).isClosed_biUnion fun s _ => hfblc s
   have : LocallyPathConnectedSpace M₂ :=
     ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3)) M₂
   have hZo : IsOpen (connectedComponentIn Obᶜ y) := hObc.isOpen_compl.connectedComponentIn
@@ -570,7 +570,7 @@ theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
         by_cases hτt : ∃ v ∈ τ, v ∈ t.1
         · obtain ⟨v, hvτ, hvt⟩ := hτt
           apply hcarrier t.1 t.2.1
-          refine image_mono (image_openStar_subset_section34CarrierSupport hvt)
+          refine image_mono (image_openStar_subset_carrierSupport hvt)
             ⟨𝒦.map z, ⟨z, ?_, rfl⟩, rfl⟩
           exact ⟨hzK, notMem_avoidingUnion_of_mem_openSimplex _ hτ hzτ hvτ⟩
         · have hτt' : ∀ v ∈ τ, v ∉ t.1 := fun v hv hvt => hτt ⟨v, hv, hvt⟩
@@ -580,7 +580,7 @@ theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
         have hρt := face_subset_of_mem_openSimplex_of_mem_convexHull _ hρ t.2.1 hzρ hzt
         obtain ⟨v, hv⟩ := 𝒦.complex.nonempty_of_mem_faces hρ
         apply hcarrier t.1 t.2.1
-        refine image_mono (image_openStar_subset_section34CarrierSupport (hρt hv))
+        refine image_mono (image_openStar_subset_carrierSupport (hρt hv))
           ⟨𝒦.map z, ⟨z, ?_, rfl⟩, rfl⟩
         exact ⟨hzK, notMem_avoidingUnion_of_mem_openSimplex _ hρ hzρ hv⟩
     have hpK : p ∈ 𝒦.complex.space := by
@@ -702,21 +702,21 @@ theorem section34Exterior_component (hh : IsEmbedding (U.domRestrict h))
     rw [sdiff_eq]
     exact exists_mem_frontier_connectedComponentIn_of_joinedIn hHc hyH hzH hjoin
 
-theorem section34Exterior_of_subset (hh : IsEmbedding (U.domRestrict h))
+theorem exterior_of_subset (hh : IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hctrl : CarrierControl U 𝒦 h η H)
     (hgraph : GraphFrame U W h ψ H 𝒦 𝒦' src cr f₁)
     {fbl : SimplexIndex 𝒦 3 → Set M₂} (hfblc : ∀ s, IsClosed (fbl s))
     (hfblH : ∀ (s : SimplexIndex 𝒦 3) (t : SimplexIndex 𝒦 4),
       Incident s.1 t.1 → fbl s ⊆ interior (H t.1))
     (hfblV : ∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
-      ¬ Incident w.1 s.1 → fbl s ∩ section34VertexBallImage src f₁ w = ∅)
+      ¬ Incident w.1 s.1 → fbl s ∩ vertexBallImage src f₁ w = ∅)
     (hfblS : ∀ s : SimplexIndex 𝒦 3,
       fbl s ⊆ h '' (𝒦.map '' ⋃ v ∈ s.1, openStar 𝒦.complex v)) :
-    Exterior 𝒦 𝒦' h H (section34VertexBallImage src f₁) fbl :=
-  ⟨fun t => section34TetraObstacle_subset_interior hh hcut hctrl hgraph t fun s hs => hfblH s t hs,
+    Exterior 𝒦 𝒦' h H (vertexBallImage src f₁) fbl :=
+  ⟨fun t => tetraObstacle_subset_interior hh hcut hctrl hgraph t fun s hs => hfblH s t hs,
     (id hgraph).2.2.2.2.2.1,
     fun t w hwt _ hy hyH =>
-      section34Exterior_component hh hcut hctrl hgraph hfblc hfblV hfblS t w hwt hy hyH⟩
+      exterior_component hh hcut hctrl hgraph hfblc hfblV hfblS t w hwt hy hyH⟩
 
 end Frames
 

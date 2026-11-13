@@ -33,7 +33,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
     EdgeIndex 𝒦 𝒦' → Set M₁}
   {ε : VertexIndex 𝒦 𝒦' → ℝ}
 
-theorem exists_section34_reference_ball_maps
+theorem exists_reference_ball_maps
     (hframe : CutFrame U 𝒦 𝒦' src srcBd)
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends
       Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
@@ -47,7 +47,7 @@ theorem exists_section34_reference_ball_maps
       (∀ w, R w '' srcBd (.vertexBall w) = DvBd w) ∧
       ∀ w e, (w = (ends e).1 ∨ w = (ends e).2) →
         R w '' src (.splitDisk e) = Dd e := by
-  obtain ⟨b, hb, hbBd, hbD⟩ := exists_section34_reference_sphere_maps
+  obtain ⟨b, hb, hbBd, hbD⟩ := exists_reference_sphere_maps
     hframe hprep hDv hDd hDdBd hDddisj
   have hext (w : VertexIndex 𝒦 𝒦') :
       ∃ R : M₁ → M₂, IsPLHomeomorphInto 3 R (src (.vertexBall w)) ∧
@@ -60,12 +60,12 @@ theorem exists_section34_reference_ball_maps
     rw [hSB, hTB] at hbim
     have hext := exists_isPLHomeomorphInto_extension_of_cell
       (by decide : 0 < 3) hr hs hu hv hbw Subset.rfl hbim
-    simpa only [hS, hSB, hT, section34Dim] using hext
+    simpa only [hS, hSB, hT, dim] using hext
   choose R hR hRim hRb using hext
   obtain ⟨-, -, -, -, -, -, -, -, hends, -⟩ := id hprep
   refine ⟨R, hR, hRim, fun w => (hRb w).image_eq.trans (hbBd w), ?_⟩
   intro w e he
-  obtain ⟨-, hDB, -⟩ := section34_source_vertex_boundary_disks
+  obtain ⟨-, hDB, -⟩ := source_vertex_boundary_disks
     hframe (fun e => (hends e).2.2) w
   have hDsub : src (.splitDisk e) ⊆ srcBd (.vertexBall w) := hDB ⟨e, he⟩
   exact ((hRb w).mono hDsub).image_eq.trans (hbD w e he)

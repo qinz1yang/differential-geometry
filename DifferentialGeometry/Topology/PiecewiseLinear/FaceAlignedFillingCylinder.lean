@@ -103,7 +103,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
 open Classical in
-theorem exists_section34_face_aligned_filling_cylinder
+theorem exists_face_aligned_filling_cylinder
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
@@ -140,7 +140,7 @@ theorem exists_section34_face_aligned_filling_cylinder
       (u ∘ g') '' (A₀ ×ˢ Icc (0 : ℝ) 1) = F ∧
       (u ∘ g') '' (A₁ ×ˢ Icc (0 : ℝ) 1) = D := by
   obtain ⟨g', q, a, hg', hends', hq, hqfront, hinj, hzero, hone⟩ :=
-    exists_section34_aligned_filling_cylinder hprep hpack e hi hj hij hiess hjess
+    exists_aligned_filling_cylinder hprep hpack e hi hj hij hiess hjess
       B R hB hR hu hRP hg hends hF hRT hfront
   have hsolid := hg.isCombinatorialSolidTorus hB (by simp)
   have hfrontR : frontier R.space ⊆ R.space := hsolid.isPolyhedron.isClosed.frontier_subset

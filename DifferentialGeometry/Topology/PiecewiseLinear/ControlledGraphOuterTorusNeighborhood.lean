@@ -22,7 +22,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   [T2Space M₁] [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
   {U W : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ} {H : Finset Ea → Set M₂}
 
-theorem exists_section34_controlled_graph_neighborhood_with_outer_tori
+theorem exists_controlled_graph_neighborhood_with_outer_tori
     (hU : IsOpen U) (hh : IsEmbedding (U.domRestrict h))
     (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) (h𝒦 : IsCombinatorialManifold 3 𝒦.complex)
     (hH : CarrierControl U 𝒦 h η H) (hW : IsOpen W)
@@ -36,20 +36,20 @@ theorem exists_section34_controlled_graph_neighborhood_with_outer_tori
       (Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))),
       IsSubdivision 𝒦'.complex 𝒦.complex ∧ 𝒦'.map = 𝒦.map ∧
       IsCombinatorialManifold 3 𝒦'.complex ∧
-      (∀ w, IsPLCellOn 3 (section34GraphVertexCell 𝒦 𝒦' w)
-        (section34GraphVertexBoundary 𝒦 𝒦' w)) ∧
+      (∀ w, IsPLCellOn 3 (graphVertexCell 𝒦 𝒦' w)
+        (graphVertexBoundary 𝒦 𝒦' w)) ∧
       IsLocallyFiniteRegularNeighborhoodOf (n := 3)
-        (⋃ w, section34GraphVertexCell 𝒦 𝒦' w) (graphSkeletonSpace 𝒦) U ∧
-      (⋃ w, section34GraphVertexCell 𝒦 𝒦' w) ⊆ W ∧
+        (⋃ w, graphVertexCell 𝒦 𝒦' w) (graphSkeletonSpace 𝒦) U ∧
+      (⋃ w, graphVertexCell 𝒦 𝒦' w) ⊆ W ∧
       (∀ x ∈ U, ∃ V ∈ 𝓝 x, {w : VertexIndex 𝒦 𝒦' |
-        (section34GraphVertexCell 𝒦 𝒦' w ∩ V).Nonempty}.Finite) ∧
-      (∀ w, simplexBody 𝒦' w.1 ⊆ section34GraphVertexCell 𝒦 𝒦' w) ∧
+        (graphVertexCell 𝒦 𝒦' w ∩ V).Nonempty}.Finite) ∧
+      (∀ w, simplexBody 𝒦' w.1 ⊆ graphVertexCell 𝒦 𝒦' w) ∧
       (∀ w, car w ∈ 𝒦.complex.faces) ∧
-      (∀ w, section34GraphVertexCell 𝒦 𝒦' w ⊆ CarrierSupport 𝒦 (car w)) ∧
+      (∀ w, graphVertexCell 𝒦 𝒦' w ⊆ CarrierSupport 𝒦 (car w)) ∧
       (∀ t : Finset Ea, {w | car w = t}.Finite) ∧
-      (∀ w, h '' section34GraphVertexCell 𝒦 𝒦' w ⊆ interior (Q w)) ∧
+      (∀ w, h '' graphVertexCell 𝒦 𝒦' w ⊆ interior (Q w)) ∧
       (∀ w, Q w ⊆ H (car w)) ∧
-      (∀ w, ∀ x ∈ section34GraphVertexCell 𝒦 𝒦' w, ∀ y ∈ Q w, ∀ z ∈ Q w,
+      (∀ w, ∀ x ∈ graphVertexCell 𝒦 𝒦' w, ∀ y ∈ Q w, ∀ z ∈ Q w,
         dist y z < ψ x) ∧
       (∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
         (Q w ∩ h '' simplexBody 𝒦 s.1).Nonempty ↔ Incident w.1 s.1) ∧
@@ -57,18 +57,18 @@ theorem exists_section34_controlled_graph_neighborhood_with_outer_tori
         Incident w.1 s.1 → Q w ⊆ interior (H s.1)) ∧
       OuterTorus 𝒦 𝒦' h Q ct Sd := by
   obtain ⟨ct, Sd, B, hct, hspine, hB, hrim, -, hBc, hBS⟩ :=
-    exists_section34_source_rim_tori hU hh 𝒦 h𝒦 hH
+    exists_source_rim_tori hU hh 𝒦 h𝒦 hH
   obtain ⟨𝒦', car, hsub, hmap, hman, hcell, hN, hNW, hlf, hmarker, -, hcar, -, hCcar,
     hfinite, -, -, hCB, hsmall⟩ :=
-    exists_section34_controlled_graph_core hU 𝒦 h𝒦 hW hΓW
+    exists_controlled_graph_core hU 𝒦 h𝒦 hW hΓW
       (continuousOn_iff_continuous_domRestrict.mpr hh.continuous) B hB hrim ψ hψc hψpos
   have hbuffer : ∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
-      Incident w.1 s.1 → h '' section34GraphVertexCell 𝒦 𝒦' w ⊆
+      Incident w.1 s.1 → h '' graphVertexCell 𝒦 𝒦' w ⊆
         (ct s).source ∩ (ct s) ⁻¹' interior (Sd s) := by
     intro w s hws y hy
     have hyB := image_mono (hCB w s hws) hy
     exact ⟨hBc s hyB, hBS s (mem_image_of_mem (ct s) hyB)⟩
-  obtain ⟨Q, hQ, htorus⟩ := exists_section34_outer_torus_carriers hU hh hH.1 hsub hmap
+  obtain ⟨Q, hQ, htorus⟩ := exists_outer_torus_carriers hU hh hH.1 hsub hmap
     hman.isCombinatorialManifoldWithBoundary car hcar hCcar ψ hψc hsmall ct
     (fun s => (hct s).1) Sd hspine hbuffer
   exact ⟨𝒦', car, Q, ct, Sd, hsub, hmap, hman, hcell, hN, hNW, hlf, hmarker, hcar,
