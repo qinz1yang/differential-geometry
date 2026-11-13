@@ -87,7 +87,7 @@ theorem spatialRound_secLower (D : SpatialRoundComponent g eps x U)
       simp only [mfderiv_subtype_val_apply]
       exact sectionalBoundedBelowAt_of_secLower hsec (mem_univ _) a b
     have hrm' : normSq0S G y 4 (metricRm04At G y) ≤ 1 := by
-      simpa only [G, rmNormSq_restrictOpen, one_pow] using hrm y (mem_univ _)
+      simpa only [G, FiniteHorn.rmNormSq_restrictOpen, one_pow] using hrm y (mem_univ _)
     have h := metricRm04_lower_bound gp G y hsmall hsmall' hsec' hrm' v w
     have hv : vec4 (I := ThreeSpaceModel) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
       funext i

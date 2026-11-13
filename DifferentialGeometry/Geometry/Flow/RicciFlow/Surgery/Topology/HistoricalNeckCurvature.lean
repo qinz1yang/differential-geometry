@@ -56,7 +56,7 @@ private theorem abs_extendedMetric_derivWithin_le_riemannNorm
     ht z v
   simp only [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.closedSolution_metric,
     SolutionFamily.rm04, metricRm04_apply] at hh
-  rw [rmNormSq_restrictOpen] at hh
+  rw [FiniteHorn.rmNormSq_restrictOpen] at hh
   have hd : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by simp [ThreeSpace]
   rw [hd] at hh
   change |derivWithin (fun u => ((H.event j).terminal.extendedMetric u).inner y v v)
@@ -180,7 +180,8 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
             (by norm_num : (3 / 2 : ℝ) ≤ 2) N.scale_pos.le)) hPhi hpinch j hf hl ⟨ht.1,hts⟩
           (by nlinarith only [htime])
         rw [(H.event j).terminal.extendedMetric_before hts,
-          DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen, rmNormSq_restrictOpen, hy]
+          DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen,
+          FiniteHorn.rmNormSq_restrictOpen, hy]
         exact ⟨hstage, hrm⟩
       · rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
         exact ⟨A.terminal_scalar_le_two_mul_of_time_sub_le x hq hqQ hA (hsc x hx)
