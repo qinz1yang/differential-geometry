@@ -33,7 +33,7 @@ theorem ObservedHistory.scalar_le_two_mul_of_localDeriv (H : ObservedHistory.{u}
     (hy : (H.event j).incoming.flow.scalar v y ≤ M)
     (hbud : (Ctime : ℝ) * M * (v - s) ≤ 1 / 2) :
     ∀ r ∈ Icc s v, (H.event j).incoming.flow.scalar r y ≤ 2 * M := by
-  have hL := DifferentialGeometry.RicciFlow.Surgery.Topology.lipschitzOnWith_inv_max_scalar_Icc (H.event j).incoming.equation hM
+  have hL := (H.event j).incoming.equation.lipschitzOnWith_inv_max_scalar_Icc hM
     (fun r hr => ⟨hs0.trans hr.1, hr.2.trans_lt hv2⟩) y hloc
   intro r hr
   have hd := hL.dist_le_mul r hr v ⟨hsv, le_rfl⟩

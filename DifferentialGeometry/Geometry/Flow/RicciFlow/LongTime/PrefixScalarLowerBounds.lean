@@ -75,7 +75,7 @@ theorem inv_max_scalar_sub_le_of_time_local_strict
         funext w
         change metricScalarAt (G.flow.base.metric w) y = _
         rw [H.closedPrefixAt_metric]
-      have hh := lipschitzOnWith_inv_max_scalar_Icc G.equation hM
+      have hh := G.equation.lipschitzOnWith_inv_max_scalar_Icc hM
         (a := c) (b := (t : ℝ)) (fun w hw => ⟨hbc.trans hw.1, hw.2⟩) y
         (fun w hw hRw => by
           have haw : (a : ℝ) ≤ w := hac.trans hw.1.le

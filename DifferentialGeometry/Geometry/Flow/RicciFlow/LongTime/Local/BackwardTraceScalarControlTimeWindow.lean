@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceReciprocal
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarTimeComparison
 
 @[expose] public section
 
@@ -30,25 +31,6 @@ private theorem le_two_mul_of_abs_inv_max_sub_le_P6N {M R Rt Δ : ℝ} {C : ℝ�
   have hinv : (2 * M)⁻¹ ≤ (max M R)⁻¹ := by linarith
   exact (le_max_right M R).trans
     ((inv_le_inv₀ (by positivity : 0 < 2 * M) (hM.trans_le (le_max_left M R))).mp hinv)
-
-private theorem lipschitzOnWith_inv_max_scalar_Icc_P6N {P : OrientedThreeStage.{u}}
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
-    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
-    (hq : 0 < q) (hsub : Icc a b ⊆ D.carrier) (x : P.Carrier)
-    (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
-      |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) :
-    LipschitzOnWith C (fun v => (max q (S.scalar v x))⁻¹) (Icc a b) := by
-  apply DifferentialGeometry.Analysis.lipschitzOnWith_inv_max_of_quadratic_deriv_bound_Icc
-    (r' := fun v => derivWithin (fun w => S.scalar w x) (Iic v) v) hq
-  · intro v hv
-    exact (hS.scalarTime hv hsub x).continuousWithinAt
-  · intro v hv _
-    have hd : DifferentiableAt ℝ (fun w => S.scalar w x) v :=
-      (hS.scalarTime (K := Ioo a b) hv (Ioo_subset_Icc_self.trans hsub) x).differentiableAt
-        (Ioo_mem_nhds hv.1 hv.2)
-    rw [hd.derivWithin (uniqueDiffWithinAt_Iic v)]
-    exact hd.hasDerivAt
-  · exact hbound
 
 namespace BackwardPointTrace
 
@@ -117,7 +99,7 @@ private theorem lipschitzOnWith_inv_max_stageMetric_scalar_window_P6N
   | last =>
     by_cases h : K.time (Fin.last K.eventCount) < K.horizon
     · simp only [ObservedHistory.stageMetric_last_of_lt (h := h)]
-      exact lipschitzOnWith_inv_max_scalar_Icc_P6N (K.finalSlab h).equation hq
+      exact (K.finalSlab h).equation.lipschitzOnWith_inv_max_scalar_Icc hq
         (fun _ hv => ⟨hkc.trans hv.1, hv.2.trans ht⟩) x
         (fun v hv hR => hfinal h x rfl HEq.rfl v ⟨hkc.trans_lt hv.1, hv.2⟩ (hac.trans hv.1.le)
           (hqcan.trans_lt hR))
@@ -125,7 +107,7 @@ private theorem lipschitzOnWith_inv_max_stageMetric_scalar_window_P6N
       exact (LipschitzWith.const _).lipschitzOnWith.weaken zero_le
   | cast i =>
     simp only [ObservedHistory.stageMetric_castSucc_apply]
-    exact lipschitzOnWith_inv_max_scalar_Icc_P6N (K.event i).incoming.equation hq
+    exact (K.event i).incoming.equation.lipschitzOnWith_inv_max_scalar_Icc hq
       (fun _ hv => ⟨hkc.trans hv.1, hv.2.trans_lt (hnext i rfl)⟩) x
       (fun v hv hR => hcurrent i x rfl HEq.rfl v ⟨hkc.trans_lt hv.1, hv.2⟩ (hac.trans hv.1.le)
         (hqcan.trans_lt hR))

@@ -33,8 +33,8 @@ theorem scalar_le_two_mul_of_localDeriv (K : RetainedCoreHistory.{u})
     (hy : ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v y ≤ M)
     (hbud : (Ctime : ℝ) * M * (v - s) ≤ 1 / 2) :
     ∀ r ∈ Icc s v, ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar r y ≤ 2 * M := by
-  have hL := DifferentialGeometry.RicciFlow.Surgery.Topology.lipschitzOnWith_inv_max_scalar_Icc
-    ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).equation hM
+  have hL :=
+    ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).equation.lipschitzOnWith_inv_max_scalar_Icc hM
     (fun r hr => ⟨hs0.trans hr.1, hr.2.trans_lt hv2⟩) y hloc
   intro r hr
   have hd := hL.dist_le_mul r hr v ⟨hsv, le_rfl⟩

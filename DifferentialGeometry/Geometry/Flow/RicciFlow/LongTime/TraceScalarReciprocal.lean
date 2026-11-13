@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceReciprocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarTimeComparison
 
 @[expose] public section
 
@@ -17,25 +18,6 @@ open scoped Manifold ContDiff NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem lipschitzOnWith_inv_max_scalar_Icc {P : OrientedThreeStage.{u}}
-    {D : RealTimeInterval} {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
-    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
-    (hq : 0 < q) (hsub : Icc a b ⊆ D.carrier) (x : P.Carrier)
-    (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
-      |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) :
-    LipschitzOnWith C (fun v => (max q (S.scalar v x))⁻¹) (Icc a b) := by
-  apply DifferentialGeometry.Analysis.lipschitzOnWith_inv_max_of_quadratic_deriv_bound_Icc
-    (r' := fun v => derivWithin (fun w => S.scalar w x) (Iic v) v) hq
-  · intro v hv
-    exact (hS.scalarTime hv hsub x).continuousWithinAt
-  · intro v hv _
-    have hd : DifferentiableAt ℝ (fun w => S.scalar w x) v :=
-      (hS.scalarTime (K := Ioo a b) hv (Ioo_subset_Icc_self.trans hsub) x).differentiableAt
-        (Ioo_mem_nhds hv.1 hv.2)
-    rw [hd.derivWithin (uniqueDiffWithinAt_Iic v)]
-    exact hd.hasDerivAt
-  · exact hbound
 
 namespace BackwardPointTrace
 
@@ -133,7 +115,7 @@ theorem inv_max_scalar_sub_le_of_time_local_derivative_control
         funext w
         change metricScalarAt (G.flow.base.metric w) y = _
         rw [H.closedPrefixAt_metric]
-      have hh := lipschitzOnWith_inv_max_scalar_Icc G.equation hM
+      have hh := G.equation.lipschitzOnWith_inv_max_scalar_Icc hM
         (a := c) (b := (t : ℝ)) (fun w hw => ⟨hbc.trans hw.1, hw.2⟩) y
         (fun w hw hRw => by
           have haw : (a : ℝ) ≤ w := hac.trans hw.1.le
