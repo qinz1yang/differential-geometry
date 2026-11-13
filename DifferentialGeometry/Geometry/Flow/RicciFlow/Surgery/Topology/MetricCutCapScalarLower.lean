@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricScalarLower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ScalarLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedCutCapPresentation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingReparametrization
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedCutCapPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CappingReparametrization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedInterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffGeometryReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.OpenCoreSubmanifold

@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
 
 @[expose] public section
 

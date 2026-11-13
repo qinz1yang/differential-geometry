@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionBridge
+public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalTransitionBridge
 
 @[expose] public section
 

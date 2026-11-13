@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricBallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedMetricCutCapEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventProtectedBalls
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

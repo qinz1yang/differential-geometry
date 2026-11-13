@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Backwa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingDerivatives2Window
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedTerminalCompactness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import DifferentialGeometry.Topology.Manifold.Interval.Interior
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedSmoothCutCapTransition
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedSmoothCutCapTransition
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.SphereTube
 
 @[expose] public section

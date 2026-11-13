@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HistoryWidthJump
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.HistoryWidthJump
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Int.Defs
 import all Mathlib.Analysis.Normed.Group.Defs

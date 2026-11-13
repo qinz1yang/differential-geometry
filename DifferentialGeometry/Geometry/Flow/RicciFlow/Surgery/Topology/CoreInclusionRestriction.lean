@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
 

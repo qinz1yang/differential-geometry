@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.FiniteGluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi

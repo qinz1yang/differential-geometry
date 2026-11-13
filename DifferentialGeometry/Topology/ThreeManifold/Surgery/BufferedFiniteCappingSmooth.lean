@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedFiniteCapping
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionBridge
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedFiniteCapping
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalTransitionBridge
 public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapBallSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.LocalPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
 @[expose] public section
 

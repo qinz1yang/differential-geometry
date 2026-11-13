@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildParent
 public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
 
 @[expose] public section

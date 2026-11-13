@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedFiniteCapping
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedFiniteCapping
 public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreDomainSmooth

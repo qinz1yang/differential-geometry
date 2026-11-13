@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.WorldBridges
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
 
 @[expose] public section

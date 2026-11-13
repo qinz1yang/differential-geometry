@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarCrossingTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
 @[expose] public section
 

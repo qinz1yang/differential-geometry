@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Geometry.Manifold.Instances.Quotient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreDeformationRetract
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildParent
 public import DifferentialGeometry.Topology.VanKampen.HomotopyRetract
 
 @[expose] public section

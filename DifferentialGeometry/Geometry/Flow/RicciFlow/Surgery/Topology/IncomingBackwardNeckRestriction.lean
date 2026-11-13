@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorRestriction
 public import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeGrowth
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
 @[expose] public section
 

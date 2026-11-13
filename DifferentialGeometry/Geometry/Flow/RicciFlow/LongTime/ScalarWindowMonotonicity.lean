@@ -8,7 +8,7 @@ public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Collapse.Parameters
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
 @[expose] public section
 

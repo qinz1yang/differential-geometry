@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricScalarBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WorldBridges
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.WorldBridges
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Constructions

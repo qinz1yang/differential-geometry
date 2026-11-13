@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedTubeSystem
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedTubeSystem
 public import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapExhaustiveness
 

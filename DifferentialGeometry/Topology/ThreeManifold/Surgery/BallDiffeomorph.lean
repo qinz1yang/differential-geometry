@@ -6,7 +6,7 @@ public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
 public import Mathlib.Geometry.Manifold.Instances.Quotient
 public import Mathlib.GroupTheory.PushoutI
 public import Mathlib.Topology.Subpath
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Topology.Handle.ClosedCellBall

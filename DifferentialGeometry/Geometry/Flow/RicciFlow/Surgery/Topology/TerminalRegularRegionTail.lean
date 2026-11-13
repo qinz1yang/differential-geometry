@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingCompletion
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappingCompletion
 public import DifferentialGeometry.Topology.Compactness.LocallyUniformBound
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

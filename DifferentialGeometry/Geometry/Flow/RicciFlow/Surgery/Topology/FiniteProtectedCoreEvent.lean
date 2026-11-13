@@ -1,9 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedCutCapPresentation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingReparametrization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedCutCapPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CappingReparametrization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionBridge
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalTransitionBridge
 public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
 public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 

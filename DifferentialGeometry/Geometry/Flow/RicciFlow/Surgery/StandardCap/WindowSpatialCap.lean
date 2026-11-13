@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactDomainTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.SpatialCapFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardCap.SpatialCapFrontier
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
 public import DifferentialGeometry.Geometry.Neck.ScalarNormalization
 public import DifferentialGeometry.Geometry.Neck.VolumeComparison

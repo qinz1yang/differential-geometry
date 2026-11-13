@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedTubeSystem
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedTubeSystem
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarDifferential
 public import DifferentialGeometry.Topology.Manifold.Interval.Tangent
 public import DifferentialGeometry.Topology.Manifold.OrientationFrameDictionary

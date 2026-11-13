@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Tactic.FieldSimp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalFromJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 import all Mathlib.Algebra.EuclideanDomain.Basic
 import all Mathlib.Algebra.EuclideanDomain.Field
 import all Mathlib.Algebra.Group.Basic

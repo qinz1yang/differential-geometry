@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingReparametrization
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CappingReparametrization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapWitnessReparametrization
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi

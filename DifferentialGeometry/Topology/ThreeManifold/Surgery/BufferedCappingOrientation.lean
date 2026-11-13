@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedFiniteCappingSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedFiniteCappingSmooth
 public import DifferentialGeometry.Topology.Manifold.BallChartAffine
 public import DifferentialGeometry.Topology.Manifold.ClosedBallLinearIsometry
 public import DifferentialGeometry.Topology.Manifold.ClosedBallOrientation

@@ -3,8 +3,9 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Algebra.Order.Group.Pointwise.Interval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildParent
 
 @[expose] public section
 

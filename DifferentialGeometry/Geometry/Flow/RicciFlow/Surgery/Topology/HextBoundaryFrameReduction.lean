@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingCompletion
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappingCompletion
 
 @[expose] public section
 

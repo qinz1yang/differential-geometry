@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedFiniteCapping
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedFiniteCapping
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapDecomposition
 public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 

@@ -1,10 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedBoundaryOrientation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedCappingOrientation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedCutCapPresentation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingReparametrization
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingCompletion
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedBoundaryOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedCappingOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedCutCapPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CappingReparametrization
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappingCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedOrientation
 public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation

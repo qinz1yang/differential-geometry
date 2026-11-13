@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BallDiffeomorph
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCompletion
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BallDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
 
 @[expose] public section
 

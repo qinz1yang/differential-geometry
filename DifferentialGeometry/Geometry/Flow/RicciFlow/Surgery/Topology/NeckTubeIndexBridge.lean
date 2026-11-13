@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingCover
+public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
 
 @[expose] public section
 

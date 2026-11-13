@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.Order.Interval.Set.IsoIoo
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildParent
 public import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 
 @[expose] public section

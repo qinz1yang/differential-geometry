@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildParent
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
 
 @[expose] public section

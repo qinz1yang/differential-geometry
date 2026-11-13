@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.Connected.Clopen
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildParent
 public import DifferentialGeometry.Topology.Manifold.InteriorConnected
 
 @[expose] public section

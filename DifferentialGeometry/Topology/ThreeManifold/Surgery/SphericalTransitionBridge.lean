@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
+public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.Manifold.ClosedBall
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
 
@@ -109,22 +109,5 @@ theorem sphericalCutCap_cap_smooth
     (E.capping.cap b) (E.capping.cap_embedding b) threeBallDiffeomorph.symm
   rw [sphericalCutCap_capmap_eq E b]
   exact h
-
-variable {P : OrientedThreeStage.{u}} {a s : ℝ}
-
-theorem OrientedThreeStage.IncomingSlab.terminalRegularRegion_eq_univ
-    (G : P.IncomingSlab a s) (K : ℝ) (hK : 0 ≤ K)
-    (hb : ∀ t ∈ Ico a s, ∀ y : P.Carrier, G.riemannNorm t y ≤ K) :
-    G.terminalRegularRegion = univ := by
-  refine eq_univ_of_forall fun x =>
-    ⟨univ, isOpen_univ, mem_univ x, a, ⟨le_rfl, G.lt⟩, K, hK, ?_⟩
-  intro y _ t ht
-  exact hb t ht y
-
-theorem SmoothCutCapTransition.retainedTerminal_of_terminalRegularRegion_eq_univ
-    {Q D N : OrientedThreeStage.{u}} {X : SmoothCutCapTransition P Q D N}
-    (G : P.IncomingSlab a s) (h : G.terminalRegularRegion = univ) :
-    ∀ x : X.trace.tubes.core, x ∈ X.trace.retainedCore → x.1 ∈ G.terminalRegularRegion :=
-  fun _ _ => by rw [h]; exact mem_univ _
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
