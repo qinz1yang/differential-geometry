@@ -60,28 +60,11 @@ theorem edgeModelCore_le_iff {s : ℝ} (hs : 2 ≤ s) {x : Z} :
 
 theorem edgeModelCore_eq_iff {s : ℝ} (hs : 2 < s) {x : Z} :
     edgeModelCore F x = s ↔ F x = s := by
-  have hlevel : {y | edgeSublevelProfile (F y) = s} = {y | F y = s} := by
-    have hsub := sublevel_comp_of_monotone (Z := Z) (ψ := edgeSublevelProfile)
-      monotone_edgeSublevelProfile (fun t ht => edgeSublevelProfile_le_two ht)
-      (fun t ht => edgeSublevelProfile_eq_self ht) F hs.le
-    ext y
-    simp only [Set.mem_ofPred_eq]
-    constructor
-    · intro hy
-      have hyle : F y ≤ s := (Set.ext_iff.mp hsub y).mp hy.le
-      have hyge : s ≤ F y := by
-        by_contra hlt
-        have hylt : F y < s := lt_of_not_ge hlt
-        rcases le_total (F y) 2 with h2 | h2
-        · have h2' := edgeSublevelProfile_le_two h2
-          linarith
-        · rw [edgeSublevelProfile_eq_self h2] at hy
-          linarith
-      linarith
-    · intro hy
-      rw [hy]
-      exact edgeSublevelProfile_eq_self hs.le
-  simpa only [edgeModelCore, Set.mem_ofPred_eq] using Set.ext_iff.mp hlevel x
+  have h := Set.ext_iff.mp
+    (level_comp_of_monotone (Z := Z) (ψ := edgeSublevelProfile) monotone_edgeSublevelProfile
+      (fun t ht => edgeSublevelProfile_le_two ht)
+      (fun t ht => edgeSublevelProfile_eq_self ht) F hs) x
+  simpa only [edgeModelCore, Set.mem_ofPred_eq] using h
 
 theorem edgeCoreSublevel_eq (hμ : μ ≤ 1 / 100) (hFr : ∀ x, |F x - r x| < μ) {s : ℝ}
     (hs : s ∈ Icc (3 : ℝ) 6) : edgeCoreSublevel r F s = {x | F x ≤ s} := by
@@ -95,31 +78,13 @@ theorem edgeCoreSublevel_eq (hμ : μ ≤ 1 / 100) (hFr : ∀ x, |F x - r x| < �
 
 theorem edgeCoreLevel_eq (hμ : μ ≤ 1 / 100) (hFr : ∀ x, |F x - r x| < μ) {s : ℝ}
     (hs : s ∈ Icc (3 : ℝ) 6) : {x | r x < 9 ∧ edgeModelCore F x = s} = {x | F x = s} := by
-  have hlevel : {y | edgeSublevelProfile (F y) = s} = {y | F y = s} := by
-    have hsub := sublevel_comp_of_monotone (Z := Z) (ψ := edgeSublevelProfile)
-      monotone_edgeSublevelProfile (fun t ht => edgeSublevelProfile_le_two ht)
-      (fun t ht => edgeSublevelProfile_eq_self ht) F (by linarith [hs.1] : (2 : ℝ) ≤ s)
-    ext y
-    simp only [Set.mem_ofPred_eq]
-    constructor
-    · intro hy
-      have hyle : F y ≤ s := (Set.ext_iff.mp hsub y).mp hy.le
-      have hyge : s ≤ F y := by
-        by_contra hlt
-        have hylt : F y < s := lt_of_not_ge hlt
-        rcases le_total (F y) 2 with h2 | h2
-        · have h2' := edgeSublevelProfile_le_two h2
-          linarith [hs.1]
-        · rw [edgeSublevelProfile_eq_self h2] at hy
-          linarith
-      linarith
-    · intro hy
-      rw [hy]
-      exact edgeSublevelProfile_eq_self (by linarith [hs.1] : (2 : ℝ) ≤ s)
+  have h := level_comp_of_monotone (Z := Z) (ψ := edgeSublevelProfile)
+    monotone_edgeSublevelProfile (fun t ht => edgeSublevelProfile_le_two ht)
+    (fun t ht => edgeSublevelProfile_eq_self ht) F (by linarith [hs.1] : (2 : ℝ) < s)
   ext x
   simp only [mem_ofPred_eq, edgeModelCore]
-  exact ⟨fun hx => (Set.ext_iff.mp hlevel x).mp hx.2,
-    fun hx => ⟨by linarith [(abs_lt.mp (hFr x)).1, hs.2], (Set.ext_iff.mp hlevel x).mpr hx⟩⟩
+  exact ⟨fun hx => (Set.ext_iff.mp h x).mp hx.2,
+    fun hx => ⟨by linarith [(abs_lt.mp (hFr x)).1, hs.2], (Set.ext_iff.mp h x).mpr hx⟩⟩
 
 theorem subset_edgeCoreSublevel (hμ : μ ≤ 1 / 100) (hFr : ∀ x, |F x - r x| < μ) {s : ℝ}
     (hs : s ∈ Icc (3 : ℝ) 6) : {x | r x ≤ s - μ} ⊆ edgeCoreSublevel r F s := by

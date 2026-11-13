@@ -87,6 +87,21 @@ theorem boundedAtDistance_iff_forall_curvatureBoundedWithin {eps kappa sigma : �
     obtain ⟨C, hC⟩ := h (rho + 1) (by linarith)
     exact ⟨C, fun i y hy => hC i y (lt_of_le_of_lt hy (by linarith))⟩
 
+theorem distanceCurvatureEscape_of_not_boundedAtDistance {eps kappa sigma : ℝ}
+    {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
+    (h : ¬ BoundedAtDistance X) : DistanceCurvatureEscape X := by
+  classical
+  simp only [BoundedAtDistance] at h
+  push Not at h
+  obtain ⟨rho, _hrho, hfail⟩ := h
+  obtain ⟨radius, hnonneg, hinner, houter⟩ :=
+    DifferentialGeometry.Analysis.exists_escapeRadius_of_unbounded_at_distance
+      (fun i (y : (X.term i).M) =>
+        metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
+      (fun i (y : (X.term i).M) => (X.term i).S.scalar 0 y)
+      (fun i y => ENNReal.toReal_nonneg) hfail
+  exact ⟨radius, hnonneg, hinner, houter⟩
+
 theorem positiveDistanceCurvatureEscape_of_curvatureBoundedWithin {eps kappa sigma : ℝ}
     {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (h : ¬ BoundedAtDistance X) {r : ℝ} (hr : 0 < r) (hb : CurvatureBoundedWithin X r) :
@@ -152,31 +167,6 @@ theorem exists_scalar_le_on_finite_prefix {eps kappa sigma : ℝ} {Phi : ℝ →
     · exact le_trans (hC i hlt y) (le_max_left _ _)
     · subst i
       exact le_trans (scalar_le_of_rmNormSqBounded X N hC' y) (le_max_right _ _)
-
-theorem distanceCurvatureEscape_of_not_boundedAtDistance {eps kappa sigma : ℝ}
-    {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (h : ¬ BoundedAtDistance X) : DistanceCurvatureEscape X := by
-  classical
-  simp only [BoundedAtDistance] at h
-  push Not at h
-  obtain ⟨rho, _hrho, hfail⟩ := h
-  obtain ⟨radius, hnonneg, hinner, houter⟩ :=
-    DifferentialGeometry.Analysis.exists_escapeRadius_of_unbounded_at_distance
-      (fun i (y : (X.term i).M) =>
-        metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
-      (fun i (y : (X.term i).M) => (X.term i).S.scalar 0 y)
-      (fun i y => ENNReal.toReal_nonneg) hfail
-  have hnonneg' : 0 ≤ radius := by
-    rcases lt_or_eq_of_le hnonneg with hpos | heq
-    · obtain ⟨_, _, pts, hdist, _⟩ :=
-        DifferentialGeometry.Analysis.exists_subsequence_tendsto_distance_curvature_atTop
-          (fun i (y : (X.term i).M) =>
-            metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
-          (fun i (y : (X.term i).M) => (X.term i).S.scalar 0 y)
-          hpos hinner houter (exists_scalar_le_on_finite_prefix X)
-      exact ge_of_tendsto hdist (Filter.Eventually.of_forall fun _ => ENNReal.toReal_nonneg)
-    · exact le_of_eq heq
-  exact ⟨radius, hnonneg', hinner, houter⟩
 
 theorem subsequenceCurvatureEscape_of_positiveDistanceCurvatureEscape
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}

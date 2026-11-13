@@ -38,33 +38,17 @@ private theorem lipschitzOnWith_inv_max_scalar_Icc_P6N {P : OrientedThreeStage.{
     (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
       |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) :
     LipschitzOnWith C (fun v => (max q (S.scalar v x))⁻¹) (Icc a b) := by
-  by_cases hab : a < b
-  · have hi := DifferentialGeometry.Analysis.lipschitzOnWith_inv_max_of_quadratic_deriv_bound
-      (r := fun v => S.scalar v x)
-      (r' := fun v => derivWithin (fun w => S.scalar w x) (Iic v) v)
-      (s := Ioo a b) hq ordConnected_Ioo
-      (fun v hv => (hS.scalarTime (K := Ioo a b) hv (Ioo_subset_Icc_self.trans hsub) x).continuousWithinAt)
-      (fun v hv _ => by
-        have hd : DifferentiableAt ℝ (fun w => S.scalar w x) v :=
-          (hS.scalarTime (K := Ioo a b) hv (Ioo_subset_Icc_self.trans hsub) x).differentiableAt
-            (Ioo_mem_nhds hv.1 hv.2)
-        rw [hd.derivWithin (uniqueDiffWithinAt_Iic v)]
-        exact hd.hasDerivAt.hasDerivWithinAt)
-      (fun v hv hR => hbound v hv hR)
-    have hcont : ContinuousOn (fun v => (max q (S.scalar v x))⁻¹) (Icc a b) :=
-      (continuous_max.comp_continuousOn
-        (continuousOn_const.prodMk (fun v hv => (hS.scalarTime hv hsub x).continuousWithinAt))).inv₀
-        (fun v _ => ne_of_gt (hq.trans_le (le_max_left _ _)))
-    rw [← closure_Ioo hab.ne] at hcont ⊢
-    exact LipschitzOnWith.closure hcont hi
-  · rw [lipschitzOnWith_iff_dist_le_mul]
-    intro u hu v hv
-    have heq : u = v := by
-      have := le_of_not_gt hab
-      rcases hu with ⟨hau, hub⟩
-      rcases hv with ⟨hav, hvb⟩
-      linarith
-    simp only [heq, dist_self, mul_zero, le_refl]
+  apply DifferentialGeometry.Analysis.lipschitzOnWith_inv_max_of_quadratic_deriv_bound_Icc
+    (r' := fun v => derivWithin (fun w => S.scalar w x) (Iic v) v) hq
+  · intro v hv
+    exact (hS.scalarTime hv hsub x).continuousWithinAt
+  · intro v hv _
+    have hd : DifferentiableAt ℝ (fun w => S.scalar w x) v :=
+      (hS.scalarTime (K := Ioo a b) hv (Ioo_subset_Icc_self.trans hsub) x).differentiableAt
+        (Ioo_mem_nhds hv.1 hv.2)
+    rw [hd.derivWithin (uniqueDiffWithinAt_Iic v)]
+    exact hd.hasDerivAt
+  · exact hbound
 
 namespace BackwardPointTrace
 
@@ -129,46 +113,11 @@ private theorem lipschitzOnWith_inv_max_stageMetric_scalar_window_P6N
         Ctime * ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v y ^ 2) :
     LipschitzOnWith Ctime (fun v => (max q (metricScalarAt (K.stageMetric k v) x))⁻¹)
       (Icc c t) := by
-  have hIccDirect : ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-      {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
-      (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
-      (hq : 0 < q) (hsub : Icc a b ⊆ D.carrier) (x : P.Carrier)
-      (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
-        |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) ,
-      LipschitzOnWith C (fun v => (max q (S.scalar v x))⁻¹) (Icc a b) := by
-    intro P D S hS a b q C hq hsub x hbound
-    by_cases hab : a < b
-    · have hi := DifferentialGeometry.Analysis.lipschitzOnWith_inv_max_of_quadratic_deriv_bound
-        (r := fun v => S.scalar v x)
-        (r' := fun v => derivWithin (fun w => S.scalar w x) (Iic v) v)
-        (s := Ioo a b) hq ordConnected_Ioo
-        (fun v hv => (hS.scalarTime (K := Ioo a b) hv (Ioo_subset_Icc_self.trans hsub) x).continuousWithinAt)
-        (fun v hv _ => by
-          have hd : DifferentiableAt ℝ (fun w => S.scalar w x) v :=
-            (hS.scalarTime (K := Ioo a b) hv (Ioo_subset_Icc_self.trans hsub) x).differentiableAt
-              (Ioo_mem_nhds hv.1 hv.2)
-          rw [hd.derivWithin (uniqueDiffWithinAt_Iic v)]
-          exact hd.hasDerivAt.hasDerivWithinAt)
-        (fun v hv hR => hbound v hv hR)
-      have hcont : ContinuousOn (fun v => (max q (S.scalar v x))⁻¹) (Icc a b) :=
-        (continuous_max.comp_continuousOn
-          (continuousOn_const.prodMk (fun v hv => (hS.scalarTime hv hsub x).continuousWithinAt))).inv₀
-          (fun v _ => ne_of_gt (hq.trans_le (le_max_left _ _)))
-      rw [← closure_Ioo hab.ne] at hcont ⊢
-      exact LipschitzOnWith.closure hcont hi
-    · rw [lipschitzOnWith_iff_dist_le_mul]
-      intro u hu v hv
-      have heq : u = v := by
-        have := le_of_not_gt hab
-        rcases hu with ⟨hau, hub⟩
-        rcases hv with ⟨hav, hvb⟩
-        linarith
-      simp only [heq, dist_self, mul_zero, le_refl]
   cases k using Fin.lastCases with
   | last =>
     by_cases h : K.time (Fin.last K.eventCount) < K.horizon
     · simp only [ObservedHistory.stageMetric_last_of_lt (h := h)]
-      exact hIccDirect (K.finalSlab h).equation hq
+      exact lipschitzOnWith_inv_max_scalar_Icc_P6N (K.finalSlab h).equation hq
         (fun _ hv => ⟨hkc.trans hv.1, hv.2.trans ht⟩) x
         (fun v hv hR => hfinal h x rfl HEq.rfl v ⟨hkc.trans_lt hv.1, hv.2⟩ (hac.trans hv.1.le)
           (hqcan.trans_lt hR))
@@ -176,7 +125,7 @@ private theorem lipschitzOnWith_inv_max_stageMetric_scalar_window_P6N
       exact (LipschitzWith.const _).lipschitzOnWith.weaken zero_le
   | cast i =>
     simp only [ObservedHistory.stageMetric_castSucc_apply]
-    exact hIccDirect (K.event i).incoming.equation hq
+    exact lipschitzOnWith_inv_max_scalar_Icc_P6N (K.event i).incoming.equation hq
       (fun _ hv => ⟨hkc.trans hv.1, hv.2.trans_lt (hnext i rfl)⟩) x
       (fun v hv hR => hcurrent i x rfl HEq.rfl v ⟨hkc.trans_lt hv.1, hv.2⟩ (hac.trans hv.1.le)
         (hqcan.trans_lt hR))
@@ -211,41 +160,6 @@ theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_window
     (hvt : v ≤ t) (hav : a ≤ v) :
     |(max q (metricScalarAt (K.stageMetric j v) (A.point j hfj hjk)))⁻¹ -
       (max q (metricScalarAt (K.stageMetric k t) x))⁻¹| ≤ Ctime * (t - v) := by
-  have hIccDirect : ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
-      {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
-      (hS : DifferentialGeometry.RicciFlow.IsSolutionOn S) {a b q : ℝ} {C : ℝ≥0}
-      (hq : 0 < q) (hsub : Icc a b ⊆ D.carrier) (x : P.Carrier)
-      (hbound : ∀ v ∈ Ioo a b, q < S.scalar v x →
-        |derivWithin (fun w => S.scalar w x) (Iic v) v| ≤ C * S.scalar v x ^ 2) ,
-      LipschitzOnWith C (fun v => (max q (S.scalar v x))⁻¹) (Icc a b) := by
-    intro P D S hS a b q C hq hsub x hbound
-    by_cases hab : a < b
-    · have hi := DifferentialGeometry.Analysis.lipschitzOnWith_inv_max_of_quadratic_deriv_bound
-        (r := fun v => S.scalar v x)
-        (r' := fun v => derivWithin (fun w => S.scalar w x) (Iic v) v)
-        (s := Ioo a b) hq ordConnected_Ioo
-        (fun v hv => (hS.scalarTime (K := Ioo a b) hv (Ioo_subset_Icc_self.trans hsub) x).continuousWithinAt)
-        (fun v hv _ => by
-          have hd : DifferentiableAt ℝ (fun w => S.scalar w x) v :=
-            (hS.scalarTime (K := Ioo a b) hv (Ioo_subset_Icc_self.trans hsub) x).differentiableAt
-              (Ioo_mem_nhds hv.1 hv.2)
-          rw [hd.derivWithin (uniqueDiffWithinAt_Iic v)]
-          exact hd.hasDerivAt.hasDerivWithinAt)
-        (fun v hv hR => hbound v hv hR)
-      have hcont : ContinuousOn (fun v => (max q (S.scalar v x))⁻¹) (Icc a b) :=
-        (continuous_max.comp_continuousOn
-          (continuousOn_const.prodMk (fun v hv => (hS.scalarTime hv hsub x).continuousWithinAt))).inv₀
-          (fun v _ => ne_of_gt (hq.trans_le (le_max_left _ _)))
-      rw [← closure_Ioo hab.ne] at hcont ⊢
-      exact LipschitzOnWith.closure hcont hi
-    · rw [lipschitzOnWith_iff_dist_le_mul]
-      intro u hu v hv
-      have heq : u = v := by
-        have := le_of_not_gt hab
-        rcases hu with ⟨hau, hub⟩
-        rcases hv with ⟨hav, hvb⟩
-        linarith
-      simp only [heq, dist_self, mul_zero, le_refl]
   rcases hjk.lt_or_eq with hlt | heq
   · have hjl : j ≠ Fin.last K.eventCount := ne_of_lt (hlt.trans_le (Fin.le_last k))
     obtain ⟨j', rfl⟩ := Fin.exists_castSucc_eq.mpr hjl
@@ -273,24 +187,8 @@ theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_window
   · subst heq
     have hpt : A.point j hfj hjk = x := A.endpoint_eq
     rw [hpt]
-    have hlip : LipschitzOnWith Ctime
-        (fun u => (max q (metricScalarAt (K.stageMetric j u) x))⁻¹) (Icc v t) := by
-      cases j using Fin.lastCases with
-      | last =>
-        by_cases h : K.time (Fin.last K.eventCount) < K.horizon
-        · simp only [ObservedHistory.stageMetric_last_of_lt (h := h)]
-          exact hIccDirect (a := v) (b := t) (K.finalSlab h).equation hq
-            (fun _ hu => ⟨hjv.trans hu.1, hu.2.trans ht⟩) x
-            (fun u hu hR => hfinal h x rfl HEq.rfl u ⟨hjv.trans_lt hu.1, hu.2⟩
-              (hav.trans hu.1.le) (hqcan.trans_lt hR))
-        · simp only [ObservedHistory.stageMetric_last_of_le (not_lt.mp h)]
-          exact (LipschitzWith.const _).lipschitzOnWith.weaken zero_le
-      | cast i =>
-        simp only [ObservedHistory.stageMetric_castSucc_apply]
-        exact hIccDirect (a := v) (b := t) (K.event i).incoming.equation hq
-          (fun _ hu => ⟨hjv.trans hu.1, hu.2.trans_lt (hnext i rfl)⟩) x
-          (fun u hu hR => hcurrent i x rfl HEq.rfl u ⟨hjv.trans_lt hu.1, hu.2⟩
-            (hav.trans hu.1.le) (hqcan.trans_lt hR))
+    have hlip := lipschitzOnWith_inv_max_stageMetric_scalar_window_P6N j x hq hqcan hjv hav
+      hnext ht hcurrent hfinal
     have hd := hlip.dist_le_mul v ⟨le_rfl, hvt⟩ t ⟨hvt, le_rfl⟩
     rwa [Real.dist_eq, Real.dist_eq, abs_sub_comm v t,
       abs_of_nonneg (sub_nonneg.mpr hvt)] at hd
