@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
+public import DifferentialGeometry.Topology.Handle.Manifold
 
 @[expose] public section
 
