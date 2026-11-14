@@ -10,25 +10,31 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Topology
 
 universe u
 
 theorem exists_unique_fundamentalClass_sphereThree_of_localClassTransport
-    (o : TangentOrientationSection SphereThree) (h : localClassTransport o) :
-    ∃! z : IntegralHomology SphereThree 3, ∀ x : SphereThree,
-      absoluteToRelative SphereThree ({x}ᶜ) 3 z = localOrientationClass o x :=
-  exists_unique_fundamentalClass_sphereThree_of_localClassRealizationLocallyConstant o
+    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection SphereThree) (h : localClassTransport o) :
+    ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology SphereThree 3, ∀ x : SphereThree,
+      DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative SphereThree ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x :=
+  exists_unique_fundamentalClass_of_local_realization o
     (localClassRealizationLocallyConstant_of_localClassTransport o h)
+    sphereThreeNorth
+    ((DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_surjective_of_subsingleton_punctured sphereThreeNorth
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.subsingleton_integralSingularHomology_two_punctured_threeSphere sphereThreeNorth))
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o sphereThreeNorth))
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_compl_singleton_injective_of_subsingleton sphereThreeNorth
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.subsingleton_integralSingularHomology_three_punctured_threeSphere sphereThreeNorth))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let ns : Name := `DifferentialGeometry.RicciFlow.Surgery.Topology
+  let ns : Name := `DifferentialGeometry.Topology.ThreeManifold
   for s in ["exists_unique_fundamentalClass_sphereThree_of_localClassTransport"] do
     let n := ns.str s
     let axs ← Lean.collectAxioms n

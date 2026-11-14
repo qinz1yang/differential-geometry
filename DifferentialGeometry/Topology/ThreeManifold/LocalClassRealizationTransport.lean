@@ -9,25 +9,25 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Bundle Manifold Set
 open scoped Simplicial Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
+    [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
 
-def localClassTransport (o : TangentOrientationSection M) : Prop :=
+def localClassTransport (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) : Prop :=
   ∀ x : M, ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∀ y ∈ U,
-    ∃ e : M ≃ₘ⟮ThreeModel, ThreeModel⟯ M, e x = y ∧
+    ∃ e : M ≃ₘ⟮DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel, DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel⟯ M, e x = y ∧
       (⟨e, e.continuous⟩ : C(M, M)).Homotopic (ContinuousMap.id M) ∧
-      relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ)
-        (fun _ hp hp' => hp (e.injective hp')) (localOrientationClass o x) =
-          localOrientationClass o (e x)
+      DifferentialGeometry.RicciFlow.Surgery.Topology.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ)
+        (fun _ hp hp' => hp (e.injective hp')) (DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) =
+          DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o (e x)
 
 theorem localClassRealizationLocallyConstant_of_localClassTransport
-    (o : TangentOrientationSection M) (h : localClassTransport o) :
+    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (h : localClassTransport o) :
     localClassRealizationLocallyConstant o := by
   intro z x
   obtain ⟨U, hU, hxU, hloc⟩ := h x
@@ -43,19 +43,19 @@ theorem localClassRealizationLocallyConstant_of_localClassTransport
       calc p = e (e.symm p) := (e.apply_symm_apply p).symm
         _ = e x := by rw [h1])
   have hinj : Function.Injective
-      (relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo).hom :=
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo).hom :=
     DifferentialGeometry.Topology.injective_integralRelativeHomologyMap_of_homeomorph 3
       e.toHomeomorph hmapsTo hmapsTo'
-  have hA : (relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo)
-      (absoluteToRelative M ({x}ᶜ) 3 z) = absoluteToRelative M ({e x}ᶜ) 3 z := by
-    have hnat := absoluteToRelative_naturality 3 (⟨e, e.continuous⟩ : C(M, M))
+  have hA : (DifferentialGeometry.RicciFlow.Surgery.Topology.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo)
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z) = DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({e x}ᶜ) 3 z := by
+    have hnat := DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_naturality 3 (⟨e, e.continuous⟩ : C(M, M))
       ({x}ᶜ) ({e x}ᶜ) hmapsTo
     have happ := congrArg
-      (fun k : IntegralHomology M 3 ⟶ LocalIntegralHomology M (e x) 3 => k z) hnat
+      (fun k : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3 ⟶ DifferentialGeometry.RicciFlow.Surgery.Topology.LocalIntegralHomology M (e x) 3 => k z) hnat
     simp only [ModuleCat.comp_apply] at happ
     rw [happ, integralHomologyMap_self_eq_of_homotopic_id (⟨e, e.continuous⟩ : C(M, M)) hhom z]
-  have hlc : (relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo)
-      (localOrientationClass o x) = localOrientationClass o (e x) := hcrux
+  have hlc : (DifferentialGeometry.RicciFlow.Surgery.Topology.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo)
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o (e x) := hcrux
   constructor
   · intro hyz
     exact hinj (by rw [hA, hlc]; exact hyz)
@@ -63,22 +63,22 @@ theorem localClassRealizationLocallyConstant_of_localClassTransport
     rw [← hA, hxz, hlc]
 
 theorem localClassTransport_of_localOrientationPreservingSelfDiffeomorphismTransitive
-    (o : TangentOrientationSection M)
+    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M)
     (h : localOrientationPreservingSelfDiffeomorphismTransitive o) :
     localClassTransport o := by
   intro x
   obtain ⟨U, hU, hxU, hloc⟩ := h x
   exact ⟨U, hU, hxU, fun y hy => by
     obtain ⟨e, hex, heo, hhom⟩ := hloc y hy
-    exact ⟨e, hex, hhom, localOrientationClass_natural_diffeomorph o o e heo x⟩⟩
+    exact ⟨e, hex, hhom, DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_natural_diffeomorph o o e heo x⟩⟩
 
-def realizationSet (o : TangentOrientationSection M) (z : IntegralHomology M 3) : Set M :=
-  fun x => absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x
+def realizationSet (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3) : Set M :=
+  fun x => DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x
 
 theorem localClassRealizationLocallyConstant_iff_forall_isClopen
-    (o : TangentOrientationSection M) :
+    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) :
     localClassRealizationLocallyConstant o ↔
-      ∀ z : IntegralHomology M 3, IsClopen (realizationSet o z) := by
+      ∀ z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, IsClopen (realizationSet o z) := by
   classical
   constructor
   · intro h z
@@ -118,14 +118,14 @@ theorem localClassRealizationLocallyConstant_iff_forall_isClopen
       (IsLocallyConstant.iff_exists_open (fun x => realizationSet o z x)).1 hf x
     exact ⟨U, hU, hxU, fun y hy => Iff.of_eq (hconst y hy)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  for n in [``DifferentialGeometry.RicciFlow.Surgery.Topology.localClassRealizationLocallyConstant_of_localClassTransport,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.localClassTransport_of_localOrientationPreservingSelfDiffeomorphismTransitive,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.localClassRealizationLocallyConstant_iff_forall_isClopen] do
+  for n in [``DifferentialGeometry.Topology.ThreeManifold.localClassRealizationLocallyConstant_of_localClassTransport,
+      ``DifferentialGeometry.Topology.ThreeManifold.localClassTransport_of_localOrientationPreservingSelfDiffeomorphismTransitive,
+      ``DifferentialGeometry.Topology.ThreeManifold.localClassRealizationLocallyConstant_iff_forall_isClopen] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected axioms for {n}: {axs}"

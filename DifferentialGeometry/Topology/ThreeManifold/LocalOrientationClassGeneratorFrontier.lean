@@ -11,7 +11,7 @@ noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -19,38 +19,38 @@ open DifferentialGeometry.Topology
 
 def EuclideanStandardSimplexDegreeOne : Prop :=
   ∃ φ : integralLocalHomology 3 (0 : liftedSphereSpace.{u} 1) →ₗ[ℤ] ℤ,
-    φ euclideanStandardSimplexClass.{u} = 1
+    φ DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u} = 1
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
+  [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
 
 theorem localOrientationClass_generator_of_degreeOne
-    (h : EuclideanStandardSimplexDegreeOne.{u}) (o : TangentOrientationSection M) (x : M) :
-    Function.Bijective (fun z : ℤ => z • localOrientationClass o x) := by
+    (h : EuclideanStandardSimplexDegreeOne.{u}) (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M) :
+    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) := by
   obtain ⟨φ, hφ⟩ := h
-  exact localOrientationClass_generator_of_euclideanStandardSimplex o x
-    (euclideanStandardSimplexClass_generator_of_functional_eq_one φ hφ)
+  exact DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_generator_of_euclideanStandardSimplex o x
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass_generator_of_functional_eq_one φ hφ)
 
 theorem localOrientationClass_generator_iff_simplexLocalClass
-    (o : TangentOrientationSection M) (x : M) (S : OrientedChartSimplex o x) :
-    Function.Bijective (fun z : ℤ => z • localOrientationClass o x) ↔
+    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M) (S : DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedChartSimplex o x) :
+    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) ↔
       Function.Bijective (fun z : ℤ => z • S.localClass) := by
-  rw [localOrientationClass_spec o x S]
+  rw [DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_spec o x S]
 
 theorem euclideanStandardSimplexClass_generator_iff_degreeOne :
-    Function.Bijective (fun z : ℤ => z • euclideanStandardSimplexClass.{u}) ↔
+    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u}) ↔
       EuclideanStandardSimplexDegreeOne.{u} := by
   let e := integralEuclideanLocalTopEquiv (liftedSphereSpace.{u} 1) 1
     (liftedSphereSpace_finrank 1) 0
   constructor
   · intro h
-    have hu : IsUnit (e euclideanStandardSimplexClass.{u}) :=
-      (euclideanStandardSimplexClass_generator_iff_isUnit_of_linearEquiv e).mp h
-    obtain ⟨φ, -, hφ⟩ := (isUnit_apply_iff_exists_surjective_functional e _).mp hu
+    have hu : IsUnit (e DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u}) :=
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass_generator_iff_isUnit_of_linearEquiv e).mp h
+    obtain ⟨φ, -, hφ⟩ := (DifferentialGeometry.RicciFlow.Surgery.Topology.isUnit_apply_iff_exists_surjective_functional e _).mp hu
     exact ⟨φ, hφ⟩
   · intro h
     obtain ⟨φ, hφ⟩ := h
-    exact euclideanStandardSimplexClass_generator_of_functional_eq_one φ hφ
+    exact DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass_generator_of_functional_eq_one φ hφ
 
 theorem exists_generator_with_functional_eq_one :
     ∃ c : integralLocalHomology 3 (0 : liftedSphereSpace.{u} 1),
@@ -98,17 +98,17 @@ theorem exists_ne_zero_not_generator :
     have h1 : (k * 2) • g = (1 : ℤ) • g := by rw [← smul_smul, hk1, one_smul]
     have hk' : k * 2 = 1 := hg.1 h1
     omega
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  for n in [``DifferentialGeometry.RicciFlow.Surgery.Topology.EuclideanStandardSimplexDegreeOne,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_generator_of_degreeOne,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_generator_iff_simplexLocalClass,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass_generator_iff_degreeOne,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.exists_generator_with_functional_eq_one,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.exists_ne_zero_not_generator] do
+  for n in [``DifferentialGeometry.Topology.ThreeManifold.EuclideanStandardSimplexDegreeOne,
+      ``DifferentialGeometry.Topology.ThreeManifold.localOrientationClass_generator_of_degreeOne,
+      ``DifferentialGeometry.Topology.ThreeManifold.localOrientationClass_generator_iff_simplexLocalClass,
+      ``DifferentialGeometry.Topology.ThreeManifold.euclideanStandardSimplexClass_generator_iff_degreeOne,
+      ``DifferentialGeometry.Topology.ThreeManifold.exists_generator_with_functional_eq_one,
+      ``DifferentialGeometry.Topology.ThreeManifold.exists_ne_zero_not_generator] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected axioms for {n}: {axs}"

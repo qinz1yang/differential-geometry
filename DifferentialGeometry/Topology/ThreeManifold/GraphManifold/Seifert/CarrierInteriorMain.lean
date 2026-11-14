@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology ContinuousMap
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W)
@@ -21,7 +21,7 @@ variable {W : CompactCarrier.{u}} (G : TorusPresentation W)
 def cutMapC : C(G.cutCarrier.Carrier, W.Carrier) :=
   ⟨G.cutMap, (G.reconstruction.continuous.comp G.pairing.quotientMap.continuous)⟩
 
-def pieceMap (i : Fin G.components.count) : C(↥(G.components.piece i), W.Carrier) :=
+def pieceMapC (i : Fin G.components.count) : C(↥(G.components.piece i), W.Carrier) :=
   (cutMapC G).comp ⟨Subtype.val, continuous_subtype_val⟩
 
 variable {G}
@@ -39,10 +39,10 @@ theorem interiorImage_eq_cutOpen (hext : G.externalCount = 0) :
     exact G.cutMap_mem_cutOpen_empty x.2
   · exact fun hy => G.mem_interiorImage hext hy
 
-theorem injective_pieceMap (hext : G.externalCount = 0)
+theorem injective_pieceMapC (hext : G.externalCount = 0)
     (hports : ∀ i, (G.pieceBoundaryTori i).incompressible) (i : Fin G.components.count)
     (x : G.components.piece i) :
-    Function.Injective (FundamentalGroup.map (pieceMap G i) x) := by
+    Function.Injective (FundamentalGroup.map (pieceMapC G i) x) := by
   obtain ⟨r, hr, ⟨H⟩⟩ := DifferentialGeometry.Topology.Manifold.exists_inward_homotopy (G.pieceBoundaryTori i)
     (G.pieceBoundaryTori_image i)
   have hr' : ∀ p, (r p).val ∈ G.cutCarrier.interior := fun p =>
@@ -67,14 +67,14 @@ theorem injective_pieceMap (hext : G.externalCount = 0)
       ((G.pieceInteriorToCarrier i).comp ρ) x) := by
     rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
     exact hint.comp hρ
-  have he : (G.pieceInteriorToCarrier i).comp ρ = (pieceMap G i).comp r :=
+  have he : (G.pieceInteriorToCarrier i).comp ρ = (pieceMapC G i).comp r :=
     ContinuousMap.ext fun _ => rfl
   rw [he] at hcomp
-  let hF : ((pieceMap G i).comp (ContinuousMap.id _)).Homotopy ((pieceMap G i).comp r) :=
-    { toFun := fun y => pieceMap G i (H y)
-      continuous_toFun := (pieceMap G i).continuous.comp H.continuous
-      map_zero_left := fun p => congrArg (pieceMap G i) (H.apply_zero p)
-      map_one_left := fun p => congrArg (pieceMap G i) (H.apply_one p) }
+  let hF : ((pieceMapC G i).comp (ContinuousMap.id _)).Homotopy ((pieceMapC G i).comp r) :=
+    { toFun := fun y => pieceMapC G i (H y)
+      continuous_toFun := (pieceMapC G i).continuous.comp H.continuous
+      map_zero_left := fun p => congrArg (pieceMapC G i) (H.apply_zero p)
+      map_one_left := fun p => congrArg (pieceMapC G i) (H.apply_one p) }
   have := (DifferentialGeometry.Topology.homotopic_injective_iff _ _ hF x).mpr hcomp
   rwa [ContinuousMap.comp_id] at this
 
@@ -115,6 +115,6 @@ theorem injective_cutMap (hext : G.externalCount = 0)
         change (if y ∈ (G.components.piece i : Set G.cutCarrier.Carrier) then y else z.val) = y
         exact ite_eq_left hy) z hi
   exact injective_fundamentalGroup_map_of_comp v (cutMapC G) z hsurj
-    (injective_pieceMap hext hports i z)
+    (injective_pieceMapC hext hports i z)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.ThreeManifold.Seifert

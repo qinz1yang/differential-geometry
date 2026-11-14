@@ -15,7 +15,7 @@ public import DifferentialGeometry.Topology.GeneralLinearGroupConnected
 noncomputable section
 open Set Submodule InnerProductSpace
 open scoped Topology
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 section Pair
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -45,4 +45,4 @@ theorem positive_linear_homotopy
 
 end PositiveLinear
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

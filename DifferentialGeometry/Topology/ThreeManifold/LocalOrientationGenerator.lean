@@ -9,19 +9,19 @@ noncomputable section
 
 open scoped ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
+    [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
 
 private theorem euclideanStandardSimplexClass_eq_or_eq_neg_generator :
-    euclideanStandardSimplexClass.{u} =
+    DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u} =
         DifferentialGeometry.Topology.integralEuclideanLocalTopGenerator
           (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) 1
           (DifferentialGeometry.Topology.liftedSphereSpace_finrank 1) 0 ∨
-      euclideanStandardSimplexClass.{u} =
+      DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u} =
         -DifferentialGeometry.Topology.integralEuclideanLocalTopGenerator
           (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) 1
           (DifferentialGeometry.Topology.liftedSphereSpace_finrank 1) 0 := by
@@ -33,8 +33,8 @@ private theorem euclideanStandardSimplexClass_eq_or_eq_neg_generator :
   have hgen : e g = 1 := by
     simpa only [e, g] using
       DifferentialGeometry.Topology.integralEuclideanLocalTopGenerator_coordinate E 1 hd 0
-  have hu : IsUnit (e euclideanStandardSimplexClass.{u}) :=
-    (isUnit_apply_iff_bijective_zsmul e euclideanStandardSimplexClass.{u}).mpr
+  have hu : IsUnit (e DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u}) :=
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.isUnit_apply_iff_bijective_zsmul e DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u}).mpr
       DifferentialGeometry.Topology.SimplexDegree.euclideanStandardSimplexClass_generator
   rcases Int.isUnit_iff.mp hu with h | h
   · left
@@ -42,9 +42,9 @@ private theorem euclideanStandardSimplexClass_eq_or_eq_neg_generator :
   · right
     exact e.injective (by rw [h, map_neg, hgen])
 
-theorem localOrientationClass_generator (o : TangentOrientationSection M) (x : M) :
-    Function.Bijective (fun z : ℤ => z • localOrientationClass o x) := by
-  apply localOrientationClass_generator_of_euclideanStandardSimplex o x
+theorem localOrientationClass_generator (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M) :
+    Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) := by
+  apply DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_generator_of_euclideanStandardSimplex o x
   rcases euclideanStandardSimplexClass_eq_or_eq_neg_generator with h | h
   · rw [h]
     exact DifferentialGeometry.Topology.integralEuclideanLocalTopGenerator_zsmul_bijective
@@ -67,4 +67,4 @@ theorem localOrientationClass_generator (o : TangentOrientationSection M) (x : M
     rw [hfun]
     exact hg.comp neg_bijective
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

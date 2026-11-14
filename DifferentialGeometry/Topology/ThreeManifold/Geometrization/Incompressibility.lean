@@ -12,7 +12,7 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Analysis Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 theorem incompressible_of_shifted_area_barriers
     {C : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier} {G : DifferentialGeometry.Topology.ThreeManifold.TorusGluing C}
@@ -30,4 +30,4 @@ theorem incompressible_of_shifted_area_barriers
   obtain ⟨T, c, A, hT, hc, hcont, hn, hb⟩ := harea i x h
   exact not_nonnegative_area_upper_barriers_pi_shift A T c (by linarith) hcont hn hb
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.ThreeManifold

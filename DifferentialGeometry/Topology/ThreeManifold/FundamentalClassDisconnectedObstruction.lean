@@ -26,7 +26,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Topology
 
@@ -48,12 +48,12 @@ theorem not_subsingleton_integralSingularHomology_three_compl_singleton_disjoint
 theorem not_subsingleton_integralHomology_three_compl_singleton_disjointUnion
     (x : SphereThree) :
     ¬ Subsingleton
-      (IntegralHomology ({Sum.inl x}ᶜ : Set (SphereThree ⊕ SphereThree)) 3) :=
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({Sum.inl x}ᶜ : Set (SphereThree ⊕ SphereThree)) 3) :=
   not_subsingleton_integralSingularHomology_three_compl_singleton_disjointUnion x
 
 theorem not_forall_subsingleton_integralHomology_three_compl_singleton_disjointUnion :
     ¬ (∀ x : SphereThree ⊕ SphereThree,
-        Subsingleton (IntegralHomology ({x}ᶜ : Set (SphereThree ⊕ SphereThree)) 3)) :=
+        Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x}ᶜ : Set (SphereThree ⊕ SphereThree)) 3)) :=
   fun h =>
     not_subsingleton_integralHomology_three_compl_singleton_disjointUnion sphereThreeNorth
       (h (Sum.inl sphereThreeNorth))
@@ -84,16 +84,16 @@ theorem not_preconnectedSpace_disjointUnion_sphereThree :
     obtain ⟨b, hb⟩ := hm
     exact Sum.inl_ne_inr hb.symm
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  for n in [``DifferentialGeometry.RicciFlow.Surgery.Topology.exists_ne_zero_integralSingularHomology_three_sphereThree,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.not_subsingleton_integralSingularHomology_three_compl_singleton_disjointUnion,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.not_subsingleton_integralHomology_three_compl_singleton_disjointUnion,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.not_forall_subsingleton_integralHomology_three_compl_singleton_disjointUnion,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.not_preconnectedSpace_disjointUnion_sphereThree] do
+  for n in [``DifferentialGeometry.Topology.ThreeManifold.exists_ne_zero_integralSingularHomology_three_sphereThree,
+      ``DifferentialGeometry.Topology.ThreeManifold.not_subsingleton_integralSingularHomology_three_compl_singleton_disjointUnion,
+      ``DifferentialGeometry.Topology.ThreeManifold.not_subsingleton_integralHomology_three_compl_singleton_disjointUnion,
+      ``DifferentialGeometry.Topology.ThreeManifold.not_forall_subsingleton_integralHomology_three_compl_singleton_disjointUnion,
+      ``DifferentialGeometry.Topology.ThreeManifold.not_preconnectedSpace_disjointUnion_sphereThree] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected axioms for {n}: {axs}"
