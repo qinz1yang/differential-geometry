@@ -140,11 +140,11 @@ theorem componentMap_mk (x : T.core) :
 
 theorem rfs_cap_component_bijection
     [T2Space N.Carrier] : Function.Bijective K.componentMap := by
-  let _ : CompactSpace T.toTopological.core := isCompact_iff_compactSpace.mp K.core_compact
-  let _ : LocallyConnectedSpace T.toTopological.core :=
+  let _ : CompactSpace T.core := isCompact_iff_compactSpace.mp K.core_compact
+  let _ : LocallyConnectedSpace T.core :=
     K.coreCharts.locallyConnectedSpace (EuclideanHalfSpace 3) T.core
-  exact DifferentialGeometry.RicciFlow.Surgery.Topology.Capping.rfs_cap_component_bijection
-    K.toTopological
+  exact DifferentialGeometry.Topology.Attachment.Capping.componentMap_bijective
+    K.toTopologicalCapping
 
 noncomputable def componentEquiv
     [T2Space N.Carrier] :

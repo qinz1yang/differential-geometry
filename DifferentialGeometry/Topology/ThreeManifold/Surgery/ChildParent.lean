@@ -349,7 +349,9 @@ theorem range_childCoreInclusion_union_range_childCap
         E.trace.cappedChild (ConnectedComponents.mk q) := by
       rw [hcap, hx]
     have hchild : ConnectedComponents.mk x = E.childCoreComponent (ConnectedComponents.mk q) := by
-      apply E.trace.capping.rfs_cap_component_bijection.injective
+      apply (DifferentialGeometry.Topology.Attachment.Capping.componentMap_bijective
+        E.trace.capping.toAttachment).injective
+      change E.trace.capping.componentMap _ = E.trace.capping.componentMap _
       rw [Capping.componentMap_mk, hcore]
       exact hcap2
     refine Or.inl ⟨⟨x, hchild⟩, ?_⟩
@@ -392,7 +394,9 @@ theorem range_childCoreInclusion_union_range_childCap
         rw [← E.trace.capping.boundary_eq b y]
         exact (hsame y).trans hcap2
       rw [hall]
-      apply E.trace.capping.rfs_cap_component_bijection.injective
+      apply (DifferentialGeometry.Topology.Attachment.Capping.componentMap_bijective
+        E.trace.capping.toAttachment).injective
+      change E.trace.capping.componentMap _ = E.trace.capping.componentMap _
       rw [Capping.componentMap_mk, hcore]
       exact hkey
     refine Or.inr (Set.mem_iUnion.mpr ⟨⟨b, hbound⟩, ?_⟩)

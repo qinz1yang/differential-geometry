@@ -255,7 +255,7 @@ private theorem piece_pairwise_disjoint : Pairwise (Disjoint on piece K) := by
       exact hne (by rw [← hb, ← hb', hEq])
     exact Set.disjoint_left.mp (K.cap_disjoint hbb') hbn hb'n
 
-private theorem rfs_cap_component_bijection [CompactSpace T.core] [LocallyConnectedSpace T.core]
+theorem componentMap_bijective [CompactSpace T.core] [LocallyConnectedSpace T.core]
     [T2Space N] : Function.Bijective K.componentMap := by
   constructor
   · intro a b hab
@@ -342,7 +342,7 @@ theorem image_connectedComponent_union_eq_connectedComponent
     constructor
     · intro hy
       apply ConnectedComponents.coe_eq_coe'.mp
-      apply K.rfs_cap_component_bijection.injective
+      apply K.componentMap_bijective.injective
       exact ConnectedComponents.coe_eq_coe'.mpr hy
     · intro hy
       exact K.coreInclusion.continuous.mapsTo_connectedComponent x hy
