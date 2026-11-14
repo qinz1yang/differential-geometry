@@ -190,6 +190,7 @@ private lemma real_abs_neg_mul_add_le {lam v c A K : ℝ} (hlam : 0 ≤ lam)
     _ = lam * |v| + |c| := by rw [abs_mul, abs_neg, abs_of_nonneg hlam]
     _ ≤ lam * A + K := add_le_add (mul_le_mul_of_nonneg_left hv hlam) hc
 
+omit [BoundarylessManifold I M] in
 private lemma scalarGalerkinPert_continuousOn_of_parts
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) {tau : Real}
@@ -209,6 +210,7 @@ private lemma scalarGalerkinPert_continuousOn_of_parts
   have hsum := h2.add hPot
   exact hsum
 
+omit [BoundarylessManifold I M] in
 theorem galerkin_subseq_on
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) {tau : Real} (htau : 0 < tau)
@@ -485,6 +487,7 @@ noncomputable def galerkinLimPath
       (S.family.metric (T : Real)) 0 0 (m : Real) :=
   fun t => galerkinLimHs hlim m t t.2
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLimPath_cont
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -532,6 +535,7 @@ theorem galerkinLimPath_cont
   rw [heq] at hcont
   exact hcont
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_tendsto
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}

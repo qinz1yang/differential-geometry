@@ -65,6 +65,7 @@ theorem covGradRoughLapCurv_toSection_eq_sub
 
 omit [CompactSpace M] in
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_gradTensor_toSection_eq_frame_trace
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     (rawTensorConnLapSmooth (I := I) g 0 3
@@ -78,6 +79,7 @@ theorem rawTensorConnLap_gradTensor_toSection_eq_frame_trace
     (fun y : M => (covGrad (I := I) (M := M) g 0 2 T₀).toSection y) x
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem secondCovDeriv_gradTensor_antisymm_eq_riemannOp
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X Y : Π b : M, TangentSpace I b} {x : M}
@@ -113,6 +115,7 @@ theorem riemannOp_gradTensor_offDiag_fiberNormSq_le
   exact hbound v w ((covGrad (I := I) (M := M) g 0 2 T₀).toSection x)
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem riemannOp_gradTensor_offDiag_frame_fiberNormSq_le
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     ∃ Cx : ℝ, 0 ≤ Cx ∧

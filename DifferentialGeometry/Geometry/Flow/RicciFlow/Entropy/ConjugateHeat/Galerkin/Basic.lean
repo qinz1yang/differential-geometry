@@ -440,6 +440,7 @@ noncomputable def scalarGalerkinField
         (scalarGalerkinEmbed (I := I) (M := M)
           (S.family.metric (T : Real)) F))
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem scalarGalerkinField_app
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime)
@@ -547,6 +548,7 @@ noncomputable def scalarGalerkinFieldBound
       (1 + C * ‖Inc‖) *
         ‖scalarGalerkinEmbed (I := I) (M := M) q F‖
 
+omit [BoundarylessManifold I M] in
 theorem scalarGalerkinField_norm_le
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime)
@@ -631,6 +633,7 @@ theorem scalarGalerkinField_norm_le
       dsimp only [scalarGalerkinFieldBound, q, Inc, Emb, Rst, Diag]
       ring
 
+omit [BoundarylessManifold I M] in
 theorem scalarGalerkinCoefficients_isConjGalerkinSolution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) (tau : Real)
@@ -722,6 +725,7 @@ theorem scalarGalerkinCoefficients_isConjGalerkinSolution
   · intro t i hi
     exact hV_not_mem t i hi
 
+omit [BoundarylessManifold I M] in
 theorem scalar_galerkin_perturbation_uniform_bound_on
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) {tau : Real}
@@ -774,6 +778,7 @@ private theorem norm_add_comp_apply_le_of_opNorm_le
     _ = (‖A‖ + ‖Rst‖ * (C : Real) * ‖Emb‖) * ‖w‖ := by
       simp only [add_mul, mul_assoc]
 
+omit [BoundarylessManifold I M] in
 theorem exists_galerkin_solution_on
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) {tau : Real} (htau : 0 < tau) (htau_one : tau ≤ 1)
@@ -857,6 +862,7 @@ theorem exists_galerkin_solution_on
   exact scalarGalerkinCoefficients_isConjGalerkinSolution (I := I) (M := M)
     S T tau u0 F γ (by simpa only [w0] using hγ0) hγcont hγderiv
 
+omit [BoundarylessManifold I M] in
 theorem galerkin_time_mono
     {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
     {T : D.RegularTime} {G : ConjGalerkinTime}

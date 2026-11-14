@@ -327,6 +327,7 @@ omit [I.Boundaryless] in
       (nablaRicSlotOpField (I := I) (M := M) g X s) (covGrad (I := I) (M := M) g 0 s S) x]
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem nablaRicTraceSection_apply_leadingSlot
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (s : ℕ) (S : SmoothCcTensor g 0 s)
@@ -537,6 +538,7 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
   rw [← add_assoc, add_sub_cancel_right, add_sub_cancel_left]
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem tensorCovDerivAt_ricSlotOpField_eq_nablaRicSlotOpFib
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
@@ -568,6 +570,7 @@ theorem covGrad_ricTraceSection_eq (g : SmoothRiemannianMetric I M) (s : ℕ)
     (ricSlotOpField (I := I) (M := M) g s) (covGrad (I := I) (M := M) g 0 s S)
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem tensorCovDerivAt_ricTraceSection_eq_nablaRicTrace_add
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)

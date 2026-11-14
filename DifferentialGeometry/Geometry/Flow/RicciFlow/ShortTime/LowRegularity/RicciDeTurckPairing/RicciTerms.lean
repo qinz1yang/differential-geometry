@@ -345,6 +345,7 @@ private noncomputable def ricciQuadraticConnectionJetCap
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem ricciQuadraticConnectionJetCap_nonneg (g : SmoothRiemannianMetric I M) :
     0 ≤ ricciQuadraticConnectionJetCap (I := I) (M := M) g := by
   unfold ricciQuadraticConnectionJetCap
@@ -368,6 +369,7 @@ private theorem ricciQuadraticConnectionJetCap_nonneg (g : SmoothRiemannianMetri
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_permCoeff_four_le_ricciQuadraticConnectionJetCap
     (g : SmoothRiemannianMetric I M) (pm : Equiv.Perm (Fin 4))
     (hpm : pm = ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo ∨ pm = ricciQuadraticConnectionPermutation_swapBlocks ∨ pm = ricciQuadraticConnectionPermutation_cycleZeroThreeTwo ∨
@@ -396,6 +398,7 @@ private theorem covariantJetNormSq_permCoeff_four_le_ricciQuadraticConnectionJet
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_permCoeff_three_le_ricciQuadraticConnectionJetCap
     (g : SmoothRiemannianMetric I M) (ρ : Equiv.Perm (Fin 3))
     (hρ : ρ = ricciQuadraticConnectionPermutation_swapZeroOne ∨ ρ = ricciQuadraticConnectionPermutation_rotateInputs) :

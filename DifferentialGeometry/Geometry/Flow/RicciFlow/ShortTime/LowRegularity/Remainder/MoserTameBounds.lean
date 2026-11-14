@@ -61,6 +61,7 @@ def HasMoserTameBounds (g : SmoothRiemannianMetric I M) {r c : ℕ}
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem HasMoserTameBounds.coefficient_nonneg {g : SmoothRiemannianMetric I M} {r c : ℕ}
     {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S : ℝ}
     {X : SmoothCcTensor g r c} (h : HasMoserTameBounds (I := I) (M := M) g T A S X)
@@ -75,6 +76,7 @@ theorem HasMoserTameBounds.coefficient_nonneg {g : SmoothRiemannianMetric I M} {
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem HasMoserTameBounds.mono {g : SmoothRiemannianMetric I M} {r c : ℕ}
     {T : SmoothCcTensor g 0 2} {A A' : ℕ → ℝ} {S S' : ℝ}
     {X : SmoothCcTensor g r c} (h : HasMoserTameBounds (I := I) (M := M) g T A S X)
@@ -88,6 +90,7 @@ theorem HasMoserTameBounds.mono {g : SmoothRiemannianMetric I M} {r c : ℕ}
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem HasMoserTameBounds.const (g : SmoothRiemannianMetric I M) {r c : ℕ}
     (X : SmoothCcTensor g r c) :
     ∃ (A : ℕ → ℝ) (S : ℝ), ∀ T : SmoothCcTensor g 0 2,
@@ -306,6 +309,7 @@ theorem HasMoserTameBounds.slotExtend {g : SmoothRiemannianMetric I M} {r c : �
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem HasMoserTameBounds.of_pointwise_and_jet_bounds
     {g : SmoothRiemannianMetric I M} {a b a' b' : ℕ}
     {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S Cs : ℝ} {Cj : ℕ → ℝ}
@@ -417,6 +421,7 @@ def IsControlledMetricPerturbation (g g₁ : SmoothRiemannianMetric I M)
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem HasMoserTameBounds.reference {g : SmoothRiemannianMetric I M}
     {T : SmoothCcTensor g 0 2} {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀)
     (hTsup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 2 x

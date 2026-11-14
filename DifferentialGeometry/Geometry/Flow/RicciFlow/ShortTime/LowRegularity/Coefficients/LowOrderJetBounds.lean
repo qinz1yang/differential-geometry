@@ -504,6 +504,7 @@ private lemma covariantJetNormSq_le_of_perOrder_bound (g : SmoothRiemannianMetri
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [CompactSpace M] in
+omit [I.Boundaryless] in
 private lemma jetTrans (g : SmoothRiemannianMetric I M) {r c : ℕ}
     (X : SmoothCcTensor g r c) (i : ℕ) (A B : ℕ → ℝ)
     (hA : ∀ q, 0 ≤ A q) (hB : ∀ q, 0 ≤ B q)

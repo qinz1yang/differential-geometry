@@ -56,6 +56,7 @@ private theorem covariantJetNormSq_zero'
   intro q hq
   rw [ipjb_iteratedCovGrad_zero, norm_zero, zero_pow (by norm_num)]
 
+omit [BoundarylessManifold I M] in
 private theorem exists_operatorFieldComposition_covariantJetNormSq_one_le_one_two
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :

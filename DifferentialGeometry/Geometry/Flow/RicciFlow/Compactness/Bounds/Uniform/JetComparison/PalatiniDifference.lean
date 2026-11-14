@@ -121,6 +121,7 @@ theorem curvJet1_normSq_le_of_op
         rw [Real.sqrt_mul (by positivity), Real.sqrt_sq hK]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covDerivConnectionDifference_congr
     (g₂ g₁ : SmoothRiemannianMetric I M)
     (W X Y W' X' Y' : ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -167,6 +168,7 @@ theorem covDerivConnectionDifference_congr
   exact sub_eq_zero.mp hsub
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covDerivConnectionDifference_eq_ext
     (g₂ g₁ : SmoothRiemannianMetric I M)
     (W X Y : ContMDiffSection I E (∞ : WithTop ℕ∞)

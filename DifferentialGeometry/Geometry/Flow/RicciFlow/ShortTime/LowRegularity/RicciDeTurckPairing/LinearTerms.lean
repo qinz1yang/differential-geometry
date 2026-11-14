@@ -2107,6 +2107,7 @@ namespace RicciDeTurckPairing
 
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem ricciCovariantDerivativeConnectionDifference_self
     (g gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     operatorFieldApply (I := I) (M := M) g 2 2

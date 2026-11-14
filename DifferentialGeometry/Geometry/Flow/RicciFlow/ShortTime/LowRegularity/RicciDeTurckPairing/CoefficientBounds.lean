@@ -1646,6 +1646,7 @@ theorem ricciConnectionDerivativeTransposedCoefficient_smul
   rfl
 
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem ricciConnectionDifferenceDerivativeCoefficient_smul
     (g gm : SmoothRiemannianMetric I M) (a : ℝ)
     (W : SmoothCcTensor g 0 2) :
@@ -3637,6 +3638,7 @@ noncomputable def ricciQuadraticPermutationJetCap
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem ricciQuadraticPermutationJetCap_nonneg (g : SmoothRiemannianMetric I M) :
     0 ≤ ricciQuadraticPermutationJetCap (I := I) (M := M) g := by
   unfold ricciQuadraticPermutationJetCap
@@ -3660,6 +3662,7 @@ theorem ricciQuadraticPermutationJetCap_nonneg (g : SmoothRiemannianMetric I M) 
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_ricciQuadraticPermutation_four_le
     (g : SmoothRiemannianMetric I M) (pm : Equiv.Perm (Fin 4))
     (hpm : pm = ricciQuadraticPermutationCycleZeroThreeOneTwo ∨ pm = ricciQuadraticPermutationSwapBlocks ∨ pm = ricciQuadraticPermutationCycleZeroThreeTwo ∨
@@ -3688,6 +3691,7 @@ theorem covariantJetNormSq_ricciQuadraticPermutation_four_le
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_ricciQuadraticPermutation_three_le
     (g : SmoothRiemannianMetric I M) (pm : Equiv.Perm (Fin 3))
     (hpm : pm = ricciQuadraticPermutationSwapZeroOne ∨ pm = ricciQuadraticPermutationRotateInputs) :
@@ -5592,6 +5596,7 @@ private noncomputable def quadraticCurvaturePermutationJetCap
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem quadraticCurvaturePermutationJetCap_nonneg (g : SmoothRiemannianMetric I M) :
     0 ≤ quadraticCurvaturePermutationJetCap (I := I) (M := M) g := by
   unfold quadraticCurvaturePermutationJetCap
@@ -5609,6 +5614,7 @@ private theorem quadraticCurvaturePermutationJetCap_nonneg (g : SmoothRiemannian
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_permutationCoefficient_le_quadraticCurvaturePermutationJetCap
     (g : SmoothRiemannianMetric I M) (pm : Equiv.Perm (Fin 4))
     (hpm : pm = Equiv.swap (0 : Fin 4) 1 ∨ pm = lrPermA ∨

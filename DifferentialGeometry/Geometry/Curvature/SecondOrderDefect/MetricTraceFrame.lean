@@ -71,6 +71,7 @@ lemma metricTraceHessian_def
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_eq_metricTraceHessian
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :
@@ -109,6 +110,7 @@ theorem tensorSecondCovDeriv_eq_firstSlotHessMap
   rw [tensorSecondCovDeriv_def, firstSlotHessMap_apply]
 
 omit [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 theorem metricTraceHessian_eq_gWeighted_firstSlot
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :
@@ -143,6 +145,7 @@ theorem metricTraceHessian_eq_gWeighted_firstSlot
   rw [ite_eq_left (Finset.mem_univ i)]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem thirdOrder_ricci_identity_firstSlot
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X Y : Π b : M, TangentSpace I b} {x : M}

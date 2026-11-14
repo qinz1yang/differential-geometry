@@ -55,6 +55,7 @@ noncomputable def galerkinLimExt
       (S.family.metric (T : Real)) 0 0 (m : Real) :=
   Set.IccExtend hτ (galerkinLimPath hlim m)
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem galerkinLimExt_mem
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -73,6 +74,7 @@ noncomputable def galerkinLimExt
   rw [galerkinLimExt, Set.IccExtend_of_mem hτ _ ht]
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLimExt_inc
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -98,6 +100,7 @@ theorem galerkinLimExt_inc
   funext i
   simp only [tensorHsInclusion_coeff_apply, galerkinLimHs]
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLimExt_cont
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -185,6 +188,7 @@ noncomputable def galerkinLimVelocityCan
       (m : Real) ≤ ((m + 1 : Nat) : Real))
     (galerkinLimVelocityHs hτ hlim (m + 1) t)
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLimVelocity_cont
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -672,6 +676,7 @@ theorem galerkinLimVelocity_lift
   · intro t
     rfl
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLimVelocity_coeff
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -695,6 +700,7 @@ theorem galerkinLimVelocity_coeff
   simp only [galerkinLimVelocity, TensorHs.add_coeff, scalarScaleLap_coeff,
     galerkinLimExt_mem hτ hlim 2 ht, galerkinLimHs]
 
+omit [BoundarylessManifold I M] in
 private lemma conjGalerkinSubseq_mode_rhs_bounds
     {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
     {T : D.RegularTime} {tau : Real}
@@ -874,6 +880,7 @@ private lemma conjGalerkinSubseq_mode_rhs_bounds
   exact ⟨Real.sqrt B0, Kpert * Real.sqrt B2, Real.sqrt_nonneg _,
     mul_nonneg hKpert_nonneg (Real.sqrt_nonneg _), hRcont, hRbound⟩
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_mode_ftc
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -1034,6 +1041,7 @@ theorem galerkinLim_mode_ftc
       exact hn.symm)
   simpa only [q] using tendsto_nhds_unique hleft hright'
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_mode_deriv
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -1080,6 +1088,7 @@ theorem galerkinLim_mode_deriv
   filter_upwards [Icc_mem_nhds ht.1 ht.2] with r hr
   simpa only [c, f, q] using galerkinLim_mode_ftc hτ hlim r hr i
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_mode_c1
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}

@@ -301,6 +301,7 @@ theorem exists_ricTraceSection_fiberNormSq_bound
     (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hfS_nn) (hC_nn s))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem ricTraceSection_zero_apply (g : SmoothRiemannianMetric I M) (f : SmoothCcTensor g 0 0)
     (x : M) (v : TangentSpace I x) :
     Tensor0SSpace.eval

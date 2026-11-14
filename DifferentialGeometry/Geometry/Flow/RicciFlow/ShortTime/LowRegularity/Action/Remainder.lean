@@ -4070,6 +4070,7 @@ private def H2Poly
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem hp_const
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s : ℕ} (S : SmoothCcTensor g r s) :
@@ -4150,6 +4151,7 @@ private theorem hp_smul
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem hp_raise
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n m : ℕ} {A : ℝ} {S : SmoothCcTensor g r s}
@@ -4224,6 +4226,7 @@ private theorem hp_slot3
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem hp_app_of
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {p r c n m : ℕ} {A B : ℝ}
@@ -5835,6 +5838,7 @@ private def H3Poly
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem h3p_const
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s : ℕ} (S : SmoothCcTensor g r s) :
@@ -5845,6 +5849,7 @@ private theorem h3p_const
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem h3p_app_of
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {p r c n m : ℕ} {A B : ℝ}
@@ -11852,6 +11857,7 @@ private theorem lowC0_h2_rf
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem hp_weaken
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A B : ℝ} {S : SmoothCcTensor g r s}

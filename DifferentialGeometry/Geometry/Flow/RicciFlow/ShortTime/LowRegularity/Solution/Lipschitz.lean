@@ -1724,6 +1724,7 @@ private theorem omega_pair
               (metricLoweredConnectionDifferenceCoefficient (I := I) g gT)) := by
       ring
 
+omit [BoundarylessManifold I M] in
 private theorem app_h12_mul_lip
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
@@ -6366,6 +6367,7 @@ private theorem ccSymm_sub_lip
   rw [hC, hD, hCD, operatorFieldComposition_sub_left]
   module
 
+omit [BoundarylessManifold I M] in
 private theorem inputSymm_h1
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -7087,6 +7089,7 @@ private noncomputable def aaPK (g : SmoothRiemannianMetric I M) : ℝ :=
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem aaPK_nonneg (g : SmoothRiemannianMetric I M) :
     0 ≤ aaPK (I := I) (M := M) g := by
   unfold aaPK
@@ -7118,6 +7121,7 @@ private theorem aaPK_nonneg (g : SmoothRiemannianMetric I M) :
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem aaPK_ge4 (g : SmoothRiemannianMetric I M)
     (pm : Equiv.Perm (Fin 4))
     (hpm : pm = aaP3201 ∨ pm = aaP2301 ∨ pm = aaP3102 ∨ pm = aaP1302 ∨
@@ -7153,6 +7157,7 @@ private theorem aaPK_ge4 (g : SmoothRiemannianMetric I M)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem aaPK_ge3 (g : SmoothRiemannianMetric I M)
     (ρ : Equiv.Perm (Fin 3)) (hρ : ρ = aaP102 ∨ ρ = aaP120) :
     covariantJetNormSq (I := I) (M := M) g 2 (permCoeff (I := I) (M := M) g ρ) ≤
