@@ -61,73 +61,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Metric Function
 open scoped ContDiff
-
-section
-
-namespace DifferentialGeometry.Topology.SelfAttachment
-
-def collarStretch (r : ℝ) : ℝ :=
-  r - (1 / 2 : ℝ) + (1 / 2 : ℝ) * Real.smoothTransition (4 * (r - 3 / 2))
-
-theorem collarStretch_of_le {r : ℝ} (h : r ≤ 3 / 2) : collarStretch r = r - 1 / 2 := by
-  rw [collarStretch, Real.smoothTransition.zero_of_nonpos (by linarith)]
-  ring
-
-theorem collarStretch_of_ge {r : ℝ} (h : 7 / 4 ≤ r) : collarStretch r = r := by
-  rw [collarStretch, Real.smoothTransition.one_of_one_le (by linarith)]
-  ring
-
-theorem collarStretch_strictMono : StrictMono collarStretch := by
-  intro x y hxy
-  have h := Real.smoothTransition.monotone (show 4 * (x - 3 / 2) ≤ 4 * (y - 3 / 2) by linarith)
-  dsimp [collarStretch]
-  linarith
-
-theorem collarStretch_contDiff : ContDiff ℝ ∞ collarStretch := by
-  unfold collarStretch
-  exact (contDiff_id.sub contDiff_const).add
-    (contDiff_const.mul (Real.smoothTransition.contDiff.comp
-      (contDiff_const.mul (contDiff_id.sub contDiff_const))))
-
-theorem collarStretch_continuous : Continuous collarStretch :=
-    collarStretch_contDiff.continuous
-
-@[simp] private theorem collarStretch_one : collarStretch 1 = 1 / 2 := by
-  rw [collarStretch_of_le (by norm_num)]
-  norm_num
-
-@[simp] private theorem collarStretch_two : collarStretch 2 = 2 := collarStretch_of_ge (by norm_num)
-
-theorem collarStretch_mem_Icc {r : ℝ} (hr : r ∈ Icc (1 : ℝ) 2) :
-    collarStretch r ∈ Icc (1 / 2 : ℝ) 2 := by
-  have h1 := collarStretch_strictMono.monotone hr.1
-  have h2 := collarStretch_strictMono.monotone hr.2
-  exact ⟨collarStretch_one ▸ h1, collarStretch_two ▸ h2⟩
-
-private def collarStretchHomeomorph : Icc (1 : ℝ) 2 ≃ₜ Icc (1 / 2 : ℝ) 2 := by
-  let f : Icc (1 : ℝ) 2 → Icc (1 / 2 : ℝ) 2 :=
-    fun r => ⟨collarStretch r, collarStretch_mem_Icc r.property⟩
-  have hf : Continuous f :=
-    (collarStretch_continuous.comp continuous_subtype_val).subtype_mk _
-  have hi : Function.Injective f := fun x y h =>
-    Subtype.ext (collarStretch_strictMono.injective (congrArg Subtype.val h))
-  have hs : Function.Surjective f := by
-    intro y
-    have himage := collarStretch_continuous.image_Icc_of_strictMono collarStretch_strictMono
-      (a := (1 : ℝ)) (b := 2)
-    have hy : y.val ∈ collarStretch '' Icc (1 : ℝ) 2 := by
-      rw [himage, collarStretch_one, collarStretch_two]
-      exact y.property
-    obtain ⟨x, hx, hxy⟩ := hy
-    exact ⟨⟨x, hx⟩, Subtype.ext hxy⟩
-  exact IsHomeomorph.homeomorph f (isHomeomorph_iff_continuous_bijective.mpr ⟨hf, hi, hs⟩)
-
-@[simp] private theorem collarStretchHomeomorph_apply (r : Icc (1 : ℝ) 2) :
-    (collarStretchHomeomorph r).val = collarStretch r := rfl
-
-end DifferentialGeometry.Topology.SelfAttachment
-
-end
+open DifferentialGeometry.Topology.Attachment (collarStretch collarStretch_of_le collarStretch_of_ge
+  collarStretch_strictMono collarStretch_contDiff collarStretch_continuous collarStretch_one
+  collarStretch_mem_Icc collarStretchHomeomorph)
 
 section
 
