@@ -82,7 +82,7 @@ theorem kochLammSourceOne_gradientCarlesonBound {T : ℝ} {A₂ Aₚ : ℝ≥0}
     {f : ℝ × V → G} (h : KochLammSourceOne T A₂ Aₚ f) :
     GradientCarlesonBound T ((A₂ : ℝ≥0∞) ^ 2) f := by
   refine ⟨?_, ?_⟩
-  · simpa [kochLammVolume, spaceTimeVolume] using h.ae
+  · simpa [kochLammVolume, Euclidean.kochLammVolume] using h.ae
   · intro x R hR hRT
     have hb := h.local_l2 x R hR hRT
     have hs0 : kochLammL2Scale (V := V) R ≠ 0 :=
@@ -92,15 +92,15 @@ theorem kochLammSourceOne_gradientCarlesonBound {T : ℝ} {A₂ Aₚ : ℝ≥0}
     have hi := (ENNReal.mul_le_iff_le_inv hs0 hsT).mp hb
     have hi' :
         eLpNorm f 2
-            ((spaceTimeVolume : Measure (ℝ × V)).restrict (forwardParabolicCylinder x R)) ≤
+            ((Euclidean.kochLammVolume : Measure (ℝ × V)).restrict (Euclidean.kochLammCylinder x R)) ≤
           (A₂ : ℝ≥0∞) * (kochLammL2Scale (V := V) R)⁻¹ := by
-      simpa [kochLammVolume, spaceTimeVolume, kochLammCylinder, forwardParabolicCylinder, mul_comm] using hi
-    have hf : AEStronglyMeasurable f (spaceTimeVolume : Measure (ℝ × V)) := by
-      simpa [kochLammVolume, spaceTimeVolume] using h.ae
+      simpa [kochLammVolume, Euclidean.kochLammVolume, kochLammCylinder, Euclidean.kochLammCylinder, mul_comm] using hi
+    have hf : AEStronglyMeasurable f (Euclidean.kochLammVolume : Measure (ℝ × V)) := by
+      simpa [kochLammVolume, Euclidean.kochLammVolume] using h.ae
     calc
       gradientCarlesonMass f x R =
           eLpNorm f 2
-            ((spaceTimeVolume : Measure (ℝ × V)).restrict (forwardParabolicCylinder x R)) ^ 2 := by
+            ((Euclidean.kochLammVolume : Measure (ℝ × V)).restrict (Euclidean.kochLammCylinder x R)) ^ 2 := by
               rw [eLpNorm_two_sq f _ hf.restrict]
               rfl
       _ ≤ ((A₂ : ℝ≥0∞) * (kochLammL2Scale (V := V) R)⁻¹) ^ 2 :=
@@ -113,7 +113,7 @@ theorem KochLammPath.gradientCarlesonBound {T : ℝ} {A₀ A₂ Aₚ : ℝ≥0}
     {u : ℝ × V → F} {d : ℝ × V → G} (h : KochLammPath T A₀ A₂ Aₚ u d) :
     GradientCarlesonBound T ((A₂ : ℝ≥0∞) ^ 2) d := by
   refine ⟨?_, ?_⟩
-  · simpa [kochLammVolume, spaceTimeVolume] using h.grad_ae
+  · simpa [kochLammVolume, Euclidean.kochLammVolume] using h.grad_ae
   · intro x R hR hRT
     have hb := h.grad_l2 x R hR hRT
     have hs0 : kochLammL2Scale (V := V) R ≠ 0 :=
@@ -123,15 +123,15 @@ theorem KochLammPath.gradientCarlesonBound {T : ℝ} {A₀ A₂ Aₚ : ℝ≥0}
     have hi := (ENNReal.mul_le_iff_le_inv hs0 hsT).mp hb
     have hi' :
         eLpNorm d 2
-            ((spaceTimeVolume : Measure (ℝ × V)).restrict (forwardParabolicCylinder x R)) ≤
+            ((Euclidean.kochLammVolume : Measure (ℝ × V)).restrict (Euclidean.kochLammCylinder x R)) ≤
           (A₂ : ℝ≥0∞) * (kochLammL2Scale (V := V) R)⁻¹ := by
-      simpa [kochLammVolume, spaceTimeVolume, kochLammCylinder, forwardParabolicCylinder, mul_comm] using hi
-    have hd : AEStronglyMeasurable d (spaceTimeVolume : Measure (ℝ × V)) := by
-      simpa [kochLammVolume, spaceTimeVolume] using h.grad_ae
+      simpa [kochLammVolume, Euclidean.kochLammVolume, kochLammCylinder, Euclidean.kochLammCylinder, mul_comm] using hi
+    have hd : AEStronglyMeasurable d (Euclidean.kochLammVolume : Measure (ℝ × V)) := by
+      simpa [kochLammVolume, Euclidean.kochLammVolume] using h.grad_ae
     calc
       gradientCarlesonMass d x R =
           eLpNorm d 2
-            ((spaceTimeVolume : Measure (ℝ × V)).restrict (forwardParabolicCylinder x R)) ^ 2 := by
+            ((Euclidean.kochLammVolume : Measure (ℝ × V)).restrict (Euclidean.kochLammCylinder x R)) ^ 2 := by
               rw [eLpNorm_two_sq d _ hd.restrict]
               rfl
       _ ≤ ((A₂ : ℝ≥0∞) * (kochLammL2Scale (V := V) R)⁻¹) ^ 2 :=

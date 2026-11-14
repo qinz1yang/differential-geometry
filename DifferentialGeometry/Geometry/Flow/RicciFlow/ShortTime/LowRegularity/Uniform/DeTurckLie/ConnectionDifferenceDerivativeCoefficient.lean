@@ -74,7 +74,7 @@ theorem exists_uniform_deTurckLieConnectionDifferenceDerivativeCoefficient_covar
     (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ gBase)
     R A hR hA hP htop
   intro i hi x
-  simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGrid] using
+  simpa only [lowJetGrid, Combinatorics.compositionGrid] using
     hpt g₀ gBase (hfix g₀ hEq hjet1 hjet2 hjet3)
       g₁ P htie hδ_le hδ_nonneg hbound i hi x
 

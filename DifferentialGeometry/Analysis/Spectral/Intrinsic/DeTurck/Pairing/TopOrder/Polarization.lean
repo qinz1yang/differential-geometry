@@ -46,7 +46,7 @@ def topOrderBilinearPairingAdjointCoefficient (g gm : SmoothRiemannianMetric I M
     (P V : SmoothCcTensor g 0 2) (sigma : Equiv.Perm (Fin 4)) :
     SmoothCcTensor g 0 4 :=
   domDomCongrSection (I := I) g sigma.symm
-    (fourTensorProductCoefficient (I := I) (M := M) g
+    (Analysis.Spectral.pairProd4 (I := I) (M := M) g
       (secondSlotMetricComparisonCoefficient (I := I) (M := M) g gm P) V)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in

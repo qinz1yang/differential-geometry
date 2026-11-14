@@ -758,7 +758,7 @@ theorem linearizedRicciConnectionDifferenceOrder0KernelField_jet_norm_sq_le_anti
             ((iteratedCovGrad (I := I) g₀ 2 4 l
               (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁)).toSection x) ≤
           C l * ∑ k ∈ Finset.range (l + 3),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j' P).toSection x)) k := by
   classical
@@ -1093,10 +1093,10 @@ theorem linearizedRicciConnectionDifferenceOrder0KernelField_jet_norm_sq_le_anti
   rw [hsec]
   have hgoal : (376 * CQ l + 6 * CL l) *
       (∑ k ∈ Finset.range (l + 3),
-        Combinatorics.antidiagonalTupleGrid b k) =
+        Combinatorics.compositionGrid b k) =
       376 * (CQ l * Combinatorics.antidiagonalTupleGridWindow b (l + 3)) +
         6 * (CL l * Combinatorics.antidiagonalTupleGridWindow b (l + 3)) := by
-    rw [show (∑ k ∈ Finset.range (l + 3), Combinatorics.antidiagonalTupleGrid b k) =
+    rw [show (∑ k ∈ Finset.range (l + 3), Combinatorics.compositionGrid b k) =
         Combinatorics.antidiagonalTupleGridWindow b (l + 3) from rfl]
     ring
   rw [hgoal]
@@ -1117,7 +1117,7 @@ theorem ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGr
             ((iteratedCovGrad (I := I) g₀ 4 2 n
               (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)).toSection x) ≤
           C n * ∑ k ∈ Finset.range (n + 1),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j' P).toSection x)) k := by
   classical
@@ -1157,7 +1157,7 @@ theorem ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGr
       ((iteratedCovGrad (I := I) g₀ 4 4 q
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 3
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x) ≤
-      fr ^ 3 * Cb q * Combinatorics.antidiagonalTupleGrid b q := by
+      fr ^ 3 * Cb q * Combinatorics.compositionGrid b q := by
     intro q
     refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo (I := I) g₀ 3
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) q x) ?_
@@ -1166,9 +1166,9 @@ theorem ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGr
             ((iteratedCovGrad (I := I) g₀ 1 1 q
               (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x)
-        ≤ fr ^ 3 * (Cb q * Combinatorics.antidiagonalTupleGrid b q) :=
+        ≤ fr ^ 3 * (Cb q * Combinatorics.compositionGrid b q) :=
           mul_le_mul_of_nonneg_left h2 (pow_nonneg hfr 3)
-      _ = fr ^ 3 * Cb q * Combinatorics.antidiagonalTupleGrid b q := by ring
+      _ = fr ^ 3 * Cb q * Combinatorics.compositionGrid b q := by ring
   have hD : riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + n) x
       ((iteratedCovGrad (I := I) g₀ 4 2 n
         (ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2 (cometricDoubleTraceField (I := I) g₀ 2)
@@ -1345,10 +1345,10 @@ theorem ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGr
   rw [hR1, hR2] at c12
   rw [hR3] at c4
   have hgoal : 6 * (2 * SΦ n + 2 * CD n) *
-      (∑ k ∈ Finset.range (n + 1), Combinatorics.antidiagonalTupleGrid b k) =
+      (∑ k ∈ Finset.range (n + 1), Combinatorics.compositionGrid b k) =
       6 * ((2 * SΦ n + 2 * CD n) *
         Combinatorics.antidiagonalTupleGridWindow b (n + 1)) := by
-    rw [show (∑ k ∈ Finset.range (n + 1), Combinatorics.antidiagonalTupleGrid b k) =
+    rw [show (∑ k ∈ Finset.range (n + 1), Combinatorics.compositionGrid b k) =
         Combinatorics.antidiagonalTupleGridWindow b (n + 1) from rfl]
     ring
   rw [hgoal]
@@ -1370,7 +1370,7 @@ theorem ricci0_ker_grid_uniform {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
             ((iteratedCovGrad (I := I) g₀ 2 4 l
               (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁)).toSection x) ≤
           C l * ∑ k ∈ Finset.range (l + 3),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j' P).toSection x)) k := by
   classical
@@ -1684,10 +1684,10 @@ theorem ricci0_ker_grid_uniform {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
   rw [hsec]
   have hgoal : (376 * CQ l + 6 * CL l) *
       (∑ k ∈ Finset.range (l + 3),
-        Combinatorics.antidiagonalTupleGrid b k) =
+        Combinatorics.compositionGrid b k) =
       376 * (CQ l * Combinatorics.antidiagonalTupleGridWindow b (l + 3)) +
         6 * (CL l * Combinatorics.antidiagonalTupleGridWindow b (l + 3)) := by
-    rw [show (∑ k ∈ Finset.range (l + 3), Combinatorics.antidiagonalTupleGrid b k) =
+    rw [show (∑ k ∈ Finset.range (l + 3), Combinatorics.compositionGrid b k) =
         Combinatorics.antidiagonalTupleGridWindow b (l + 3) from rfl]
     ring
   rw [hgoal]

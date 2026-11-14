@@ -1183,7 +1183,7 @@ theorem invDiff_zero_uniform
           ∏ m : Fin n,
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T).toSection x)) =
-      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid
+      Combinatorics.compositionGrid
         (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
           ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x)) i from rfl]
   rcases i with _ | i'

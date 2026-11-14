@@ -111,7 +111,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
       (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁)
       R A hR hA hP2 htop ?_
     intro i hi x
-    simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGrid] using
+    simpa only [lowJetGrid, Combinatorics.compositionGrid] using
       hkerPt g₀ g₁ P htie hδ_le hδ_nonneg hbound i x
   let pureF : SmoothCcTensor g₀ 4 2 :=
     cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁

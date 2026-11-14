@@ -402,7 +402,7 @@ private lemma riemannianFiberNormSq_smul_value (g : SmoothRiemannianMetric I M) 
   ring
 
 private def pJetGridWindow (b : ℕ → ℝ) (i : ℕ) : ℝ :=
-  ∑ k ∈ Finset.range (i + 3), Combinatorics.antidiagonalTupleGrid b k
+  ∑ k ∈ Finset.range (i + 3), Combinatorics.compositionGrid b k
 
 private lemma pJetGridWindow_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (i : ℕ) :
     0 ≤ pJetGridWindow b i :=
@@ -710,7 +710,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciConnectionDifferenceOrder0
     have hconv : pJetGridWindow b i ≤
         ((i : ℝ) + 3) * Combinatorics.boundedFactorGridWindow b (i + 2) (i + 3) := by
       calc pJetGridWindow b i
-          = ∑ k ∈ Finset.range (i + 3), Combinatorics.antidiagonalTupleGrid b k := rfl
+          = ∑ k ∈ Finset.range (i + 3), Combinatorics.compositionGrid b k := rfl
         _ ≤ ∑ k ∈ Finset.range (i + 3),
               Combinatorics.boundedFactorGridWindow b (i + 2) (i + 3) := by
             refine Finset.sum_le_sum (fun k hk => ?_)

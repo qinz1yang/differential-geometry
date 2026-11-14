@@ -1773,38 +1773,38 @@ private lemma jetL2_sum_lowShift
 
 lemma sum_mul_antidiagonalTupleGrid_le_count_product_sum_mul_window (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) :
     ∑ k ∈ Finset.range j,
-        b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1) ≤
+        b (j - k) * Combinatorics.compositionGrid b (k + 1) ≤
       (∑ k ∈ Finset.range j,
-          Combinatorics.antidiagonalTupleGridCount (j - k) *
-            Combinatorics.antidiagonalTupleGridCount (k + 1)) *
+          Combinatorics.compositionGridCount (j - k) *
+            Combinatorics.compositionGridCount (k + 1)) *
         Combinatorics.antidiagonalTupleGridWindow b (j + 2) := by
   rw [Finset.sum_mul]
   refine Finset.sum_le_sum (fun k hk => ?_)
   rw [Finset.mem_range] at hk
-  have hg_nn : 0 ≤ Combinatorics.antidiagonalTupleGrid b (k + 1) :=
+  have hg_nn : 0 ≤ Combinatorics.compositionGrid b (k + 1) :=
     Combinatorics.antidiagonalTupleGrid_nonneg b hb (k + 1)
-  have h1 : b (j - k) ≤ Combinatorics.antidiagonalTupleGrid b (j - k) := by
+  have h1 : b (j - k) ≤ Combinatorics.compositionGrid b (j - k) := by
     have hsf := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb 0 (j - k) (by omega)
     rwa [Combinatorics.antidiagonalTupleGrid_zero, mul_one, Nat.zero_add] at hsf
-  have h2 : Combinatorics.antidiagonalTupleGrid b (j - k) *
-      Combinatorics.antidiagonalTupleGrid b (k + 1) ≤
-      (Combinatorics.antidiagonalTupleGridCount (j - k) *
-        Combinatorics.antidiagonalTupleGridCount (k + 1)) *
-        Combinatorics.antidiagonalTupleGrid b ((j - k) + (k + 1)) :=
+  have h2 : Combinatorics.compositionGrid b (j - k) *
+      Combinatorics.compositionGrid b (k + 1) ≤
+      (Combinatorics.compositionGridCount (j - k) *
+        Combinatorics.compositionGridCount (k + 1)) *
+        Combinatorics.compositionGrid b ((j - k) + (k + 1)) :=
     Combinatorics.antidiagonalTupleGrid_mul_le b hb (j - k) (k + 1)
-  have h3 : Combinatorics.antidiagonalTupleGrid b ((j - k) + (k + 1)) ≤
+  have h3 : Combinatorics.compositionGrid b ((j - k) + (k + 1)) ≤
       Combinatorics.antidiagonalTupleGridWindow b (j + 2) := by
     rw [show (j - k) + (k + 1) = j + 1 from by omega]
     exact Combinatorics.antidiagonalTupleGrid_le_window b hb (by omega)
-  calc b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1)
-      ≤ Combinatorics.antidiagonalTupleGrid b (j - k) *
-          Combinatorics.antidiagonalTupleGrid b (k + 1) :=
+  calc b (j - k) * Combinatorics.compositionGrid b (k + 1)
+      ≤ Combinatorics.compositionGrid b (j - k) *
+          Combinatorics.compositionGrid b (k + 1) :=
         mul_le_mul_of_nonneg_right h1 hg_nn
-    _ ≤ (Combinatorics.antidiagonalTupleGridCount (j - k) *
-          Combinatorics.antidiagonalTupleGridCount (k + 1)) *
-          Combinatorics.antidiagonalTupleGrid b ((j - k) + (k + 1)) := h2
-    _ ≤ (Combinatorics.antidiagonalTupleGridCount (j - k) *
-          Combinatorics.antidiagonalTupleGridCount (k + 1)) *
+    _ ≤ (Combinatorics.compositionGridCount (j - k) *
+          Combinatorics.compositionGridCount (k + 1)) *
+          Combinatorics.compositionGrid b ((j - k) + (k + 1)) := h2
+    _ ≤ (Combinatorics.compositionGridCount (j - k) *
+          Combinatorics.compositionGridCount (k + 1)) *
           Combinatorics.antidiagonalTupleGridWindow b (j + 2) :=
         mul_le_mul_of_nonneg_left h3
           (mul_nonneg (Combinatorics.antidiagonalTupleGridCount_nonneg _)
@@ -1833,8 +1833,8 @@ private theorem exists_riemannianFiberNormSq_connectionDifference_topsep
     riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_topOrderSeparated_le (I := I) (M := M) g₀ hδ₀
   refine ⟨2 * Kt0, mul_nonneg (by norm_num) hKt0_nn,
     fun j => 2 * Kc0 j * (∑ k ∈ Finset.range j,
-      Combinatorics.antidiagonalTupleGridCount (j - k) *
-        Combinatorics.antidiagonalTupleGridCount (k + 1)),
+      Combinatorics.compositionGridCount (j - k) *
+        Combinatorics.compositionGridCount (k + 1)),
     fun j => mul_nonneg (mul_nonneg (by norm_num) (hKc0_nn j))
       (Finset.sum_nonneg fun k _ =>
         mul_nonneg (Combinatorics.antidiagonalTupleGridCount_nonneg _)
@@ -1874,8 +1874,8 @@ private theorem exists_riemannianFiberNormSq_connectionDifference_topsep
   have hrem2 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
       ((iteratedCovGrad (I := I) g₀ 1 2 j (connectionDifferenceSection (I := I) g₁ g₀) - Hd).toSection x) ≤
       Kc0 j * ((∑ k ∈ Finset.range j,
-        Combinatorics.antidiagonalTupleGridCount (j - k) *
-          Combinatorics.antidiagonalTupleGridCount (k + 1)) *
+        Combinatorics.compositionGridCount (j - k) *
+          Combinatorics.compositionGridCount (k + 1)) *
         Combinatorics.antidiagonalTupleGridWindow b (j + 2)) :=
     le_trans hrem (mul_le_mul_of_nonneg_left (sum_mul_antidiagonalTupleGrid_le_count_product_sum_mul_window b hb j) (hKc0_nn j))
   calc riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
@@ -1887,15 +1887,15 @@ private theorem exists_riemannianFiberNormSq_connectionDifference_topsep
     _ ≤ 2 * (Kt0 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (j + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (j + 1) P).toSection x)) +
         2 * (Kc0 j * ((∑ k ∈ Finset.range j,
-          Combinatorics.antidiagonalTupleGridCount (j - k) *
-            Combinatorics.antidiagonalTupleGridCount (k + 1)) *
+          Combinatorics.compositionGridCount (j - k) *
+            Combinatorics.compositionGridCount (k + 1)) *
           Combinatorics.antidiagonalTupleGridWindow b (j + 2))) := by
           linarith [hhead, hrem2]
     _ = (2 * Kt0) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (j + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (j + 1) P).toSection x) +
         (2 * Kc0 j * (∑ k ∈ Finset.range j,
-          Combinatorics.antidiagonalTupleGridCount (j - k) *
-            Combinatorics.antidiagonalTupleGridCount (k + 1))) *
+          Combinatorics.compositionGridCount (j - k) *
+            Combinatorics.compositionGridCount (k + 1))) *
           Combinatorics.antidiagonalTupleGridWindow b (j + 2) := by ring
 
 private theorem connectionDifference_L2_topsep
@@ -1925,23 +1925,23 @@ private theorem connectionDifference_L2_topsep
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
   have hAG : ∀ k : ℕ, k ≤ a + 2 →
-      MeasureTheory.Integrable (fun x => Combinatorics.antidiagonalTupleGrid
+      MeasureTheory.Integrable (fun x => Combinatorics.compositionGrid
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k)
           (riemannianVolumeMeasure (I := I) (M := M) g₀) ∧
-        (∫ x, Combinatorics.antidiagonalTupleGrid
+        (∫ x, Combinatorics.compositionGrid
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
           K k * (1 + ((k : ℝ) + 1) * R ^ 2) := by
     intro k hk
-    have hExpand : (fun x => Combinatorics.antidiagonalTupleGrid
+    have hExpand : (fun x => Combinatorics.compositionGrid
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k)
         = (fun x => ∑ m ∈ Finset.range (k + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple m k,
             ∏ i : Fin m, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e i) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (e i) P).toSection x)) := by
-      funext x; rw [Combinatorics.antidiagonalTupleGrid]
+      funext x; rw [Combinatorics.compositionGrid]
     rw [hExpand]
     obtain ⟨hint, hbd⟩ := hKint P hPball k
     refine ⟨hint, le_trans hbd ?_⟩

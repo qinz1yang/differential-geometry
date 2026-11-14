@@ -325,7 +325,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
   let P : SmoothCcTensor g₀ 6 2 :=
     cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g
   let Xi : SmoothCcTensor g₀ 2 6 :=
-    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)
   let F : SmoothCcTensor g₀ 2 2 :=
     ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 P Xi
@@ -400,7 +400,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
   have hXi : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
       (Xi.toSection x) ≤ fr * (fr * (16 * (C4 0 * ZB))) :=
     koszulResidual_slotExtendTwo_perm_normSq_le (I := I) (M := M) g₀ X x
-      termPairTraceSlotPerm6 hXval
+      CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation hXval
   have hF : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x (F.toSection x) ≤
       CP 0 * (fr * (fr * (16 * (C4 0 * ZB)))) :=
     koszulResidual_comp_normSq_le_caps (I := I) (M := M) g₀ 2 6 2 P Xi x
@@ -470,7 +470,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
       ((-(1 / 2) : ℝ) * s) •
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))) := by
@@ -479,7 +479,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
     rw [palatiniRicciContractionXi_smul (I := I) (M := M) g₀ T s]
     rw [operatorFieldComposition_smul_right (I := I) (M := M) g₀ 2 6 2 s
       (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))]
@@ -488,14 +488,14 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
   rw [show (((((-(1 / 2) : ℝ) * s) •
       ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x)) =
       ((-(1 / 2) : ℝ) * s) •
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) from by
@@ -505,7 +505,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
   have hcomp : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) ≤
@@ -513,7 +513,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
           ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x) := by
@@ -521,7 +521,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
     exact riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 2 6 2 x
       ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x)
-      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x)
@@ -537,7 +537,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
   have hTcap : riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
       (T.toSection x) ≤ (Csob * R) ^ 2 := hTcapAll T hR hball x
   have hXi : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x) ≤
@@ -650,7 +650,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
             refine mul_le_mul_of_nonneg_left ?_ hKD4_nn
             exact mul_le_mul hKsRx hTcap hTnn hKsR_nn
     have hperm6 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-        ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x) =
@@ -659,11 +659,11 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)).toSection x) := by
       have h := riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M)
-        g₀ 2 6 termPairTraceSlotPerm6
+        g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))
@@ -709,7 +709,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
         ((palatiniRicciContractionWeightA (I := I) (M := M) g₀ T).toSection x)
         ((palatiniRicciContractionWeightB (I := I) (M := M) g₀ T).toSection x)
       have hWA := hWgen (Equiv.swap (1 : Fin 6) 3)
-      have hWB := hWgen palatiniRicciContractionWeightBPerm
+      have hWB := hWgen TensorSpectral.ricciContractionWeightBPerm
       have hWA' : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
           ((palatiniRicciContractionWeightA (I := I) (M := M) g₀ T).toSection x) ≤
           KD4 * (KsR * (Csob * R) ^ 2) := hWA
@@ -718,7 +718,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
           KD4 * (KsR * (Csob * R) ^ 2) := hWB
       linarith only [hadd, hWA', hWB']
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x)
@@ -741,7 +741,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) :=
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 6 2 x _
   have hXinn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x) :=
@@ -749,7 +749,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
   have hcompnn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) :=
@@ -758,14 +758,14 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
             (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                   palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x)
       ≤ 1 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
             (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                   palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) :=
@@ -773,7 +773,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
     _ = riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
             (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                   palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) := one_mul _
@@ -781,7 +781,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
           ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x) := hcomp

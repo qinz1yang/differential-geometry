@@ -399,7 +399,7 @@ lemma ricciContractionRemainderField_eq_decomposition (S : SmoothCcTensor g₀ 0
       (-(1 / 2) : ℝ) •
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (ricciContractionWeightA (I := I) (M := M) g₀ S +
                 ricciContractionWeightB (I := I) (M := M) g₀ S))) := by
@@ -417,28 +417,28 @@ lemma ricciContractionRemainderField_eq_decomposition (S : SmoothCcTensor g₀ 0
       (((-(1 / 2) : ℝ) •
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (ricciContractionWeightA (I := I) (M := M) g₀ S +
                 ricciContractionWeightB (I := I) (M := M) g₀ S)))).toSection x)) D) =
       (-(1 / 2) : ℝ) • ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (ricciContractionWeightA (I := I) (M := M) g₀ S +
                 ricciContractionWeightB (I := I) (M := M) g₀ S)))).toSection x) D) := by
     rw [show ((((-(1 / 2) : ℝ) •
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (ricciContractionWeightA (I := I) (M := M) g₀ S +
                 ricciContractionWeightB (I := I) (M := M) g₀ S)))).toSection x)) =
         (-(1 / 2) : ℝ) •
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
             (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (ricciContractionWeightA (I := I) (M := M) g₀ S +
                   ricciContractionWeightB (I := I) (M := M) g₀ S)))).toSection x) from by
@@ -615,7 +615,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_ricciContractionWeight_bounde
         refine le_trans (Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ P
           (k + 1) x) ?_
         calc b (k + 1)
-            ≤ Combinatorics.antidiagonalTupleGrid b (k + 1) :=
+            ≤ Combinatorics.compositionGrid b (k + 1) :=
               Combinatorics.single_le_antidiagonalTupleGridPartialSum b hb_nn (k + 1) (by omega)
           _ ≤ Combinatorics.boundedFactorGridWindow b K (w + 1) :=
               Combinatorics.antidiagonalTupleGrid_le_boundedFactorGridWindow b hb_nn
@@ -1249,7 +1249,7 @@ lemma sharpGradKoszulResidualField_eq_decomposition (P : SmoothCcTensor g₀ 0 2
       (2 : ℝ) •
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
                   koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
@@ -1269,7 +1269,7 @@ lemma sharpGradKoszulResidualField_eq_decomposition (P : SmoothCcTensor g₀ 0 2
       (((2 : ℝ) •
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
                   koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
@@ -1278,7 +1278,7 @@ lemma sharpGradKoszulResidualField_eq_decomposition (P : SmoothCcTensor g₀ 0 2
       (2 : ℝ) • ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
                   koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
@@ -1288,7 +1288,7 @@ lemma sharpGradKoszulResidualField_eq_decomposition (P : SmoothCcTensor g₀ 0 2
     rw [show ((((2 : ℝ) •
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
                   koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
@@ -1297,7 +1297,7 @@ lemma sharpGradKoszulResidualField_eq_decomposition (P : SmoothCcTensor g₀ 0 2
         (2 : ℝ) •
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
             (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
                     koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
@@ -1500,13 +1500,13 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
     rw [metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ w₄ x]
     refine le_trans (hCA g₁ P htie hδ_le hδ0 hbound w₄ x) ?_
     refine mul_le_mul_of_nonneg_left ?_ (hCA_nn w₄)
-    have heq : (∑ k ∈ Finset.range (w₄ + 2), Combinatorics.antidiagonalTupleGrid b k) =
+    have heq : (∑ k ∈ Finset.range (w₄ + 2), Combinatorics.compositionGrid b k) =
         Combinatorics.boundedFactorGridWindow b (w₄ + 1) (w₄ + 2) := by
       rw [Combinatorics.boundedFactorGridWindow]
       refine Finset.sum_congr rfl fun k hk => ?_
       rw [Finset.mem_range] at hk
       exact Combinatorics.antidiagonalTupleGrid_eq_boundedFactorGrid b (by omega)
-    calc (∑ k ∈ Finset.range (w₄ + 2), Combinatorics.antidiagonalTupleGrid b k)
+    calc (∑ k ∈ Finset.range (w₄ + 2), Combinatorics.compositionGrid b k)
         = Combinatorics.boundedFactorGridWindow b (w₄ + 1) (w₄ + 2) := heq
       _ ≤ Combinatorics.boundedFactorGridWindow b K (w₄ + 2) :=
           Combinatorics.boundedFactorGridWindow_mono b hb_nn (by omega) (le_refl _)

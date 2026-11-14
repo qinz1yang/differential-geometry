@@ -263,7 +263,7 @@ lemma deTurckLieFirstOrderCoreFib_toModel_eval_pair (g₀ g₁ g_bg : SmoothRiem
   have hT2 : Tensor0SBundle.Tensor0SSpace.toModel
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 x
         ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)
-        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 3 deTurckLieFirstOrderVecSlotPerm x D)) ![a, b] =
+        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 3 Spectral.ricciQuadraticPermutationRotateInputs x D)) ![a, b] =
       Tensor0SBundle.Tensor0SSpace.toModel D
         ![a, b,
           tangentSpaceModelContinuousLinearEquiv (I := I) x
@@ -472,7 +472,7 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [Sig
 lemma deTurckLieKoszulTraceFib_koszulZero_eval (g₀ g₁ : SmoothRiemannianMetric I M)
     (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (v : Fin 2 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
-        (deTurckLieKoszulTraceFib (I := I) g₀ g₁ deTurckLieFirstOrderKoszulZeroPerm x D) v =
+        (deTurckLieKoszulTraceFib (I := I) g₀ g₁ Geometry.Connection.connectionDifferenceLowOrderPermutation x D) v =
       ∑ k : Fin (Module.finrank ℝ E),
         Tensor0SBundle.Tensor0SSpace.toModel D
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x

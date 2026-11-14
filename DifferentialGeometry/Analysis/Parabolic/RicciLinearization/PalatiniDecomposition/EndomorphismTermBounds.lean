@@ -135,10 +135,10 @@ private theorem palatiniCometricCastG0_gridWindow (g₀ : SmoothRiemannianMetric
             ((iteratedCovGrad (I := I) g₀ 1 1 l
               (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x)
-        ≤ fr ^ 2 * (CD l * Combinatorics.antidiagonalTupleGrid b l) := by
+        ≤ fr ^ 2 * (CD l * Combinatorics.compositionGrid b l) := by
           rw [← hfr_def]
           exact mul_le_mul_of_nonneg_left h2 (sq_nonneg fr)
-      _ = (fr ^ 2 * CD l) * Combinatorics.antidiagonalTupleGrid b l :=
+      _ = (fr ^ 2 * CD l) * Combinatorics.compositionGrid b l :=
           (mul_assoc _ _ _).symm
       _ ≤ (fr ^ 2 * CD l) * W :=
           mul_le_mul_of_nonneg_left
@@ -211,7 +211,7 @@ private theorem palatiniCA_gridWindow (g₀ : SmoothRiemannianMetric I M)
   rw [h1, h2, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ j x]
   refine le_trans (hCA g₁ P htie hδ_le hδ0 hbound j x) ?_
   rw [show Combinatorics.antidiagonalTupleGridWindow b (j + 2) =
-      ∑ k ∈ Finset.range (j + 2), Combinatorics.antidiagonalTupleGrid b k from rfl]
+      ∑ k ∈ Finset.range (j + 2), Combinatorics.compositionGrid b k from rfl]
 
 private theorem palatiniOmega_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :

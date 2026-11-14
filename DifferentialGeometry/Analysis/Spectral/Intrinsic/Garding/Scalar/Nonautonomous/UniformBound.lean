@@ -127,7 +127,7 @@ private theorem flux_jet_of_bdd
   obtain ⟨C, hC_nn, hC⟩ :=
     scalarFlux_jet_grid (I := I) (M := M) q (by norm_num : (1 / 2 : ℝ) < 1)
   let B : ℕ → ℝ := fun i => C i *
-    DifferentialGeometry.Combinatorics.antidiagonalTupleGrid J i
+    Combinatorics.compositionGrid J i
   refine ⟨B, fun i => mul_nonneg (hC_nn i)
     (DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_nonneg J hJ_nn i), ?_⟩
   intro i t ht x
@@ -135,10 +135,10 @@ private theorem flux_jet_of_bdd
     (by norm_num : (1 / 4 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 4)
     (hsmall t ht) i x
   have hgrid :
-      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid
+      Combinatorics.compositionGrid
           (fun j => riemannianFiberNormSq (I := I) (M := M) q 0 (2 + j) x
             ((iteratedCovGrad (I := I) q 0 2 j (P t)).toSection x)) i ≤
-        DifferentialGeometry.Combinatorics.antidiagonalTupleGrid J i := by
+        Combinatorics.compositionGrid J i := by
     exact antidiagonalTupleGrid_mono
       (fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) q 0 (2 + j) x _)
       (fun j => hP j t ht x) i
@@ -423,7 +423,7 @@ theorem lapCoeff_slab
       (I := I) (M := M) q (by norm_num : (1 / 2 : ℝ) < 1)
   let BC : ℕ → ℝ := fun j => CA j *
     ∑ k ∈ Finset.range (j + 2),
-      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid J k
+      Combinatorics.compositionGrid J k
   have hBC_nn : ∀ j, 0 ≤ BC j := fun j =>
     mul_nonneg (hCA_nn j) (Finset.sum_nonneg fun k _ =>
       DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_nonneg J hJ_nn k)

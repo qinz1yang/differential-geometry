@@ -233,7 +233,7 @@ theorem hasMarkedGridWindow_of_top_order_decomposition (g₀ : SmoothRiemannianM
         Ktop * covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x (i + 1) +
           Kc i * ∑ k ∈ Finset.range i,
             covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x (i - k) *
-              Combinatorics.antidiagonalTupleGrid
+              Combinatorics.compositionGrid
                 (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (k + 1)) :
     HasMarkedGridWindow (I := I) (M := M) g₀ P X 1 (fun i => Ktop + Kc i * i) := by
   intro i x
@@ -246,7 +246,7 @@ theorem hasMarkedGridWindow_of_top_order_decomposition (g₀ : SmoothRiemannianM
     have h := Combinatorics.markOne_of_term b hb (j := i) (c := i) (k := 0) (by omega)
     rwa [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
   have hres : ∀ k ∈ Finset.range i,
-      b (i - k) * Combinatorics.antidiagonalTupleGrid b (k + 1) ≤ W := by
+      b (i - k) * Combinatorics.compositionGrid b (k + 1) ≤ W := by
     intro k hk
     rw [Finset.mem_range] at hk
     have hidx : i - k - 1 + 1 = i - k := by omega
@@ -254,14 +254,14 @@ theorem hasMarkedGridWindow_of_top_order_decomposition (g₀ : SmoothRiemannianM
       (by omega)
     rwa [hidx] at h
   have hsum : (∑ k ∈ Finset.range i,
-      b (i - k) * Combinatorics.antidiagonalTupleGrid b (k + 1)) ≤ (i : ℝ) * W := by
-    calc (∑ k ∈ Finset.range i, b (i - k) * Combinatorics.antidiagonalTupleGrid b (k + 1))
+      b (i - k) * Combinatorics.compositionGrid b (k + 1)) ≤ (i : ℝ) * W := by
+    calc (∑ k ∈ Finset.range i, b (i - k) * Combinatorics.compositionGrid b (k + 1))
         ≤ ∑ _k ∈ Finset.range i, W := Finset.sum_le_sum hres
       _ = (i : ℝ) * W := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
   refine le_trans (hX i x) ?_
   have h1 : Ktop * b (i + 1) ≤ Ktop * W := mul_le_mul_of_nonneg_left htop hKtop
   have h2 : Kc i * (∑ k ∈ Finset.range i,
-      b (i - k) * Combinatorics.antidiagonalTupleGrid b (k + 1)) ≤
+      b (i - k) * Combinatorics.compositionGrid b (k + 1)) ≤
       Kc i * ((i : ℝ) * W) := mul_le_mul_of_nonneg_left hsum (hKc i)
   have hgoal : Ktop * W + Kc i * ((i : ℝ) * W) = (Ktop + Kc i * i) * W := by ring
   linarith only [h1, h2, hgoal.le, hgoal.ge]
@@ -275,19 +275,19 @@ theorem hasMarkedGridWindow_of_antidiagonalTupleGrid_bound (g₀ : SmoothRiemann
     (hX : ∀ (i : ℕ) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g₀ r (c + i) x
           ((iteratedCovGrad (I := I) g₀ r c i X).toSection x) ≤
-        K i * Combinatorics.antidiagonalTupleGrid
+        K i * Combinatorics.compositionGrid
           (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1)) :
     HasMarkedGridWindow (I := I) (M := M) g₀ P X 1
-      (fun i => K i * Combinatorics.antidiagonalTupleGridCount (i + 1)) := by
+      (fun i => K i * Combinatorics.compositionGridCount (i + 1)) := by
   intro i x
   set b : ℕ → ℝ := covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x with hb_def
   have hb : ∀ j, 0 ≤ b j := covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P x
   refine le_trans (hX i x) ?_
   have hstep := Combinatorics.atgLeMark1 b hb (hP0 x) i
-  calc K i * Combinatorics.antidiagonalTupleGrid b (i + 1)
-      ≤ K i * (Combinatorics.antidiagonalTupleGridCount (i + 1) *
+  calc K i * Combinatorics.compositionGrid b (i + 1)
+      ≤ K i * (Combinatorics.compositionGridCount (i + 1) *
           Combinatorics.markGrid b 1 i) := mul_le_mul_of_nonneg_left hstep (hK i)
-    _ = (K i * Combinatorics.antidiagonalTupleGridCount (i + 1)) *
+    _ = (K i * Combinatorics.compositionGridCount (i + 1)) *
           Combinatorics.markGrid b 1 i := by ring
 
 omit [SigmaCompactSpace M] in
@@ -760,10 +760,10 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [CompactSpace M]
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma contGrid (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (k : ℕ) : Continuous (fun x : M =>
-      Combinatorics.antidiagonalTupleGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k) := by
+      Combinatorics.compositionGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k) := by
   classical
   have heq : (fun x : M =>
-        Combinatorics.antidiagonalTupleGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k)
+        Combinatorics.compositionGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k)
       = fun x : M => ∑ n' ∈ Finset.range (k + 1),
           ∑ e ∈ Finset.Nat.antidiagonalTuple n' k,
             ∏ q : Fin n', covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x (e q) := rfl
@@ -783,7 +783,7 @@ private lemma contMk (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g�
       have heq : (fun x : M =>
             Combinatorics.markGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) 0 w)
           = fun x : M => ∑ k ∈ Finset.range (w + 1),
-              Combinatorics.antidiagonalTupleGrid
+              Combinatorics.compositionGrid
                 (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k := rfl
       rw [heq]
       exact continuous_finsetSum _ (fun k _ => contGrid (I := I) (M := M) g₀ P k)
@@ -849,7 +849,7 @@ theorem markedGridWindow_jet_bound (g₀ : SmoothRiemannianMetric I M) :
   classical
   obtain ⟨Kmon, hKmon_nn, hmon⟩ := markedGridWindow_monomial_bound (I := I) (M := M) g₀
   set CT : ℕ → ℝ := fun n => ∑ k ∈ Finset.range (n + 2),
-    Combinatorics.antidiagonalTupleGridCount k with hCT_def
+    Combinatorics.compositionGridCount k with hCT_def
   have hCT_nn : ∀ n, 0 ≤ CT n := fun n =>
     Finset.sum_nonneg (fun k _ => Combinatorics.antidiagonalTupleGridCount_nonneg k)
   refine ⟨fun n => ((n : ℝ) + 1) * (((n : ℝ) + 1) * (CT n * Kmon (n + 1))), fun n => by
@@ -883,16 +883,16 @@ theorem markedGridWindow_jet_bound (g₀ : SmoothRiemannianMetric I M) :
     exact hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have h3 : ∀ cc dd k : ℕ, cc + dd + k ≤ n →
       (∫ x, b x (cc + 1) * b x (dd + 1) *
-          Combinatorics.antidiagonalTupleGrid (b x) k ∂μ) ≤
-        Combinatorics.antidiagonalTupleGridCount k * Cmon := by
+          Combinatorics.compositionGrid (b x) k ∂μ) ≤
+        Combinatorics.compositionGridCount k * Cmon := by
     intro cc dd k hk
     have hexp : (fun x : M => b x (cc + 1) * b x (dd + 1) *
-          Combinatorics.antidiagonalTupleGrid (b x) k)
+          Combinatorics.compositionGrid (b x) k)
         = fun x : M => ∑ n' ∈ Finset.range (k + 1),
             ∑ e ∈ Finset.Nat.antidiagonalTuple n' k,
               b x (cc + 1) * b x (dd + 1) * ∏ q : Fin n', b x (e q) := by
       funext x
-      rw [show Combinatorics.antidiagonalTupleGrid (b x) k
+      rw [show Combinatorics.compositionGrid (b x) k
             = ∑ n' ∈ Finset.range (k + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n' k,
                 ∏ q : Fin n', b x (e q) from rfl, Finset.mul_sum]
       exact Finset.sum_congr rfl (fun n' _ => by rw [Finset.mul_sum])
@@ -929,7 +929,7 @@ theorem markedGridWindow_jet_bound (g₀ : SmoothRiemannianMetric I M) :
         _ = ((Finset.Nat.antidiagonalTuple n' k).card : ℝ) * Cmon := by
             rw [Finset.sum_const, nsmul_eq_mul]
     refine le_trans (Finset.sum_le_sum hstep) ?_
-    rw [Combinatorics.antidiagonalTupleGridCount, Finset.sum_mul]
+    rw [Combinatorics.compositionGridCount, Finset.sum_mul]
   have h2 : ∀ cc dd w : ℕ, cc + dd + w ≤ n + 1 →
       (∫ x, b x (cc + 1) * b x (dd + 1) *
           Combinatorics.antidiagonalTupleGridWindow (b x) w ∂μ) ≤ CT n * Cmon := by
@@ -938,12 +938,12 @@ theorem markedGridWindow_jet_bound (g₀ : SmoothRiemannianMetric I M) :
           Combinatorics.antidiagonalTupleGridWindow (b x) w)
         = fun x : M => ∑ k ∈ Finset.range w,
             b x (cc + 1) * b x (dd + 1) *
-              Combinatorics.antidiagonalTupleGrid (b x) k := by
+              Combinatorics.compositionGrid (b x) k := by
       funext x
       rw [Combinatorics.antidiagonalTupleGridWindow, Finset.mul_sum]
     have hIT : ∀ k ∈ Finset.range w, MeasureTheory.Integrable
         (fun x : M => b x (cc + 1) * b x (dd + 1) *
-          Combinatorics.antidiagonalTupleGrid (b x) k) μ := by
+          Combinatorics.compositionGrid (b x) k) μ := by
       intro k _
       refine hint _ ?_
       exact ((contGB (I := I) (M := M) g₀ P (cc + 1)).mul
@@ -951,13 +951,13 @@ theorem markedGridWindow_jet_bound (g₀ : SmoothRiemannianMetric I M) :
         (contGrid (I := I) (M := M) g₀ P k)
     rw [hexp, MeasureTheory.integral_finsetSum _ hIT]
     calc (∑ k ∈ Finset.range w, ∫ x, b x (cc + 1) * b x (dd + 1) *
-            Combinatorics.antidiagonalTupleGrid (b x) k ∂μ)
+            Combinatorics.compositionGrid (b x) k ∂μ)
         ≤ ∑ k ∈ Finset.range w,
-            Combinatorics.antidiagonalTupleGridCount k * Cmon := by
+            Combinatorics.compositionGridCount k * Cmon := by
           refine Finset.sum_le_sum (fun k hk => ?_)
           rw [Finset.mem_range] at hk
           exact h3 cc dd k (by omega)
-      _ = (∑ k ∈ Finset.range w, Combinatorics.antidiagonalTupleGridCount k) * Cmon := by
+      _ = (∑ k ∈ Finset.range w, Combinatorics.compositionGridCount k) * Cmon := by
           rw [Finset.sum_mul]
       _ ≤ CT n * Cmon := by
           refine mul_le_mul_of_nonneg_right ?_ hCmon_nn
@@ -974,7 +974,7 @@ theorem markedGridWindow_jet_bound (g₀ : SmoothRiemannianMetric I M) :
       intro v
       have heq : (fun x : M => Combinatorics.antidiagonalTupleGridWindow (b x) v)
           = fun x : M => ∑ k ∈ Finset.range v,
-              Combinatorics.antidiagonalTupleGrid (b x) k := rfl
+              Combinatorics.compositionGrid (b x) k := rfl
       rw [heq]
       exact continuous_finsetSum _ (fun k _ => contGrid (I := I) (M := M) g₀ P k)
     have hexp : (fun x : M => b x (cc + 1) * Combinatorics.markGrid (b x) 1 w)

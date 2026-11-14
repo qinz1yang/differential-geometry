@@ -667,7 +667,7 @@ private lemma sharpGradKoszulComposite_pointwise_boundedWindow (g₀ : SmoothRie
             ((iteratedCovGrad (I := I) g₀ 2 2 i
               (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
                 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationOne T T +
             sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationTwo T T) -
@@ -706,7 +706,7 @@ private lemma sharpGradKoszulComposite_pointwise_boundedWindow (g₀ : SmoothRie
     (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 2 6 2
     (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-    (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationOne T T +
             sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationTwo T T) -
@@ -715,7 +715,7 @@ private lemma sharpGradKoszulComposite_pointwise_boundedWindow (g₀ : SmoothRie
   have hXiJet : ∀ l : ℕ, l ≤ i →
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
         ((iteratedCovGrad (I := I) g₀ 2 6 l
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationOne T T +
             sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationTwo T T) -
@@ -725,7 +725,7 @@ private lemma sharpGradKoszulComposite_pointwise_boundedWindow (g₀ : SmoothRie
     intro l hl
     have hperm : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
         ((iteratedCovGrad (I := I) g₀ 2 6 l
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationOne T T +
             sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationTwo T T) -
@@ -739,13 +739,13 @@ private lemma sharpGradKoszulComposite_pointwise_boundedWindow (g₀ : SmoothRie
           (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationThree T T +
             sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationFour T T)))).toSection x) :=
       riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M)
-        g₀ 2 6 termPairTraceSlotPerm6
+        g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationOne T T +
             sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationTwo T T) -
           (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationThree T T +
             sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationFour T T)))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationOne T T +
             sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationTwo T T) -
@@ -828,7 +828,7 @@ private lemma sharpGradKoszulComposite_pointwise_boundedWindow (g₀ : SmoothRie
         ∑ l ∈ Finset.range (i + 1 - i'),
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
             ((iteratedCovGrad (I := I) g₀ 2 6 l
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationOne T T +
             sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationTwo T T) -
@@ -849,7 +849,7 @@ private lemma sharpGradKoszulComposite_pointwise_boundedWindow (g₀ : SmoothRie
     have hsum2 : ∑ l ∈ Finset.range (i + 1 - i'),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
           ((iteratedCovGrad (I := I) g₀ 2 6 l
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationOne T T +
             sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ sharpGradKoszulPermutationTwo T T) -
@@ -980,7 +980,7 @@ theorem exists_ricciCovariantTermSharpGradKoszulResidualField_metricPerturbation
         ((2 : ℝ) * (s * s)) •
           ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -995,7 +995,7 @@ theorem exists_ricciCovariantTermSharpGradKoszulResidualField_metricPerturbation
       rw [sharpGradKoszulDecomposition_smul (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) T s]
       rw [operatorFieldComposition_smul_right (I := I) (M := M) g₀ 2 6 2 (s * s)
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -1020,7 +1020,7 @@ theorem exists_ricciCovariantTermSharpGradKoszulResidualField_metricPerturbation
             ((iteratedCovGrad (I := I) g₀ 2 2 i
               (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -1051,7 +1051,7 @@ theorem exists_ricciCovariantTermSharpGradKoszulResidualField_metricPerturbation
       (iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -1068,7 +1068,7 @@ theorem exists_ricciCovariantTermSharpGradKoszulResidualField_metricPerturbation
     have key2 : ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -1087,7 +1087,7 @@ theorem exists_ricciCovariantTermSharpGradKoszulResidualField_metricPerturbation
       sq_nonneg ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -1135,7 +1135,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
             ((iteratedCovGrad (I := I) g₀ 2 2 i
               (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
                 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                     (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                       palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))))).toSection x) ≤
@@ -1215,9 +1215,9 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
       have hone : (1 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow b (0 + 1) :=
         Combinatorics.one_le_antidiagonalTupleGridWindow b hb (by norm_num)
       nlinarith only [hΛ0, hone, h0, hb 0]
-    · have hsingle : b n ≤ Combinatorics.antidiagonalTupleGrid b n :=
+    · have hsingle : b n ≤ Combinatorics.compositionGrid b n :=
         Combinatorics.single_le_antidiagonalTupleGridPartialSum b hb n hn1
-      have hgw : Combinatorics.antidiagonalTupleGrid b n ≤
+      have hgw : Combinatorics.compositionGrid b n ≤
           Combinatorics.antidiagonalTupleGridWindow b (n + 1) :=
         Combinatorics.antidiagonalTupleGrid_le_window b hb (by omega)
       have hwnn : (0 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow b (n + 1) :=
@@ -1397,7 +1397,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
   have hXitower : ∀ l : ℕ,
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
         ((iteratedCovGrad (I := I) g₀ 2 6 l
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) ≤
@@ -1405,11 +1405,11 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
     intro l
     have hperm := riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I)
       (M := M)
-      g₀ 2 6 termPairTraceSlotPerm6
+      g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
           palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))
@@ -1454,7 +1454,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
           ((iteratedCovGrad (I := I) g₀ 0 4 l
             (palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)).toSection x) ≤
           C7 l * Combinatorics.antidiagonalTupleGridWindow b (l + 2) :=
-        hWA palatiniRicciContractionWeightBPerm l
+        hWA TensorSpectral.ricciContractionWeightBPerm l
       exact palatiniTwoTermFiberNormSq_le hadd hA' hB'
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
           ((iteratedCovGrad (I := I) g₀ 2 6 l
@@ -1481,7 +1481,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
     (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 2 6 2
     (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-    (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
           palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))) x) ?_
@@ -1492,7 +1492,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
         ∑ l ∈ Finset.range (i + 1 - i'),
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
             ((iteratedCovGrad (I := I) g₀ 2 6 l
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                     palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) ≤
@@ -1511,7 +1511,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
     have hA2 : (∑ l ∈ Finset.range (i + 1 - i'),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
           ((iteratedCovGrad (I := I) g₀ 2 6 l
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                   palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x)) ≤
@@ -1522,7 +1522,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
     have hsum_nn : (0 : ℝ) ≤ ∑ l ∈ Finset.range (i + 1 - i'),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
           ((iteratedCovGrad (I := I) g₀ 2 6 l
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                   palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) :=
@@ -1653,7 +1653,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_l2JetWindow
         ((-(1 / 2) : ℝ) * s) •
           ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
             (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                   palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))) := by
@@ -1662,7 +1662,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_l2JetWindow
       rw [palatiniRicciContractionXi_smul (I := I) (M := M) g₀ T s]
       rw [operatorFieldComposition_smul_right (I := I) (M := M) g₀ 2 6 2 s
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))]
@@ -1679,7 +1679,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_l2JetWindow
     have hmain := hKg T hball i (C i) (hC_nn i)
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))))
@@ -1689,7 +1689,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_l2JetWindow
     nlinarith only [hmain, habs2, sq_nonneg ‖iteratedCovGrad (I := I) g₀ 2 2 i
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))))‖,

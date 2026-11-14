@@ -351,12 +351,12 @@ private theorem edgeProd_joint
     (A : Real → SmoothCcTensor g 0 2) (V : SmoothCcTensor g 0 2)
     (hA : JointRS (I := I) g 0 2 S A) :
     JointRS (I := I) g 0 4 S
-      (fun t => fourTensorProductCoefficient (I := I) (M := M) g (A t) V) := by
+      (fun t => Analysis.Spectral.pairProd4 (I := I) (M := M) g (A t) V) := by
   have hC := joint_const (I := I) (M := M) (S := S) g
     (slotExtendIter (I := I) (M := M) g 0 2 2 V)
   have h := joint_app (I := I) (M := M)
     (a := 0) (b := 2) (c := 4) g _ A hC hA
-  simpa only [fourTensorProductCoefficient, operatorFieldComposition_zero_eq_operatorFieldApply] using h
+  simpa only [Analysis.Spectral.pairProd4, operatorFieldComposition_zero_eq_operatorFieldApply] using h
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem edgePartner_joint

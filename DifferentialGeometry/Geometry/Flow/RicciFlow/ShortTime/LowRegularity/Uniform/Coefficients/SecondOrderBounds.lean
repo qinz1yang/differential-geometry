@@ -65,7 +65,7 @@ theorem trace_h2_uniform
   refine hB g₀ hEq hjet1 hjet2 P
     (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ) R hR hP ?_
   intro i hi x
-  simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGrid] using
+  simpa only [lowJetGrid, Combinatorics.compositionGrid] using
     hpt g₀ g₁ P htie hδ_le hδ_nonneg hbound σ i x
 
 theorem trace2_h2_uniform
@@ -133,7 +133,7 @@ theorem sharp_h2_uniform
           ((iteratedCovGrad (I := I) g₀ 1 1 i
             (sharpFlatEndoCc (I := I) g₀ g₁)).toSection x) ≤
         C i * lowJetGrid (I := I) (M := M) g₀ P i x := by
-    simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGrid] using
+    simpa only [lowJetGrid, Combinatorics.compositionGrid] using
       hpt g₀ g₁ P htie hδ_le hδ_nonneg hbound i x
   have hgrid_nn : ∀ k : ℕ,
       0 ≤ lowJetGrid (I := I) (M := M) g₀ P k x := by
@@ -196,7 +196,7 @@ theorem connLow_tame_uniform
     R A hR hA hP2 htop ?_
   intro i hi x
   rw [metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ i x]
-  simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGrid] using
+  simpa only [lowJetGrid, Combinatorics.compositionGrid] using
     hpt g₀ g₁ P htie hδ_le hδ_nonneg hbound i x
 
 end DifferentialGeometry.RicciFlow.IntrinsicSpectral

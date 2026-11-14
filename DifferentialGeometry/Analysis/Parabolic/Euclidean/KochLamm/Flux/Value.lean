@@ -32,7 +32,7 @@ theorem kochLammEarly1_int {T t : ℝ} {A₂ Aₚ : ℝ≥0}
     IntegrableOn
       (fun z : ℝ × V ↦ heatD1 (t - z.1) w (x - z.2) • f z)
       (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V))
-      (spaceTimeVolume : Measure (ℝ × V)) := by
+      (Euclidean.kochLammVolume : Measure (ℝ × V)) := by
   have : SecondCountableTopology V := inferInstance
   have : MeasurableSub V := inferInstance
   have : ContinuousSMul ℝ F := inferInstance
@@ -46,17 +46,17 @@ theorem kochLammEarly1_int {T t : ℝ} {A₂ Aₚ : ℝ≥0}
     norm_num
   have hmass :
       (∫⁻ z in (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)), q z
-          ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) ≤
         ENNReal.ofReal ‖w‖ * earlyFluxC V * (A₂ : ℝ≥0∞) *
           fluxShellSeries n := by
     calc
       (∫⁻ z in (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)), q z
-          ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) ≤
           ∫⁻ z in (⋃ k : ℕ, fluxShellCylinder t x k), q z
-            ∂(spaceTimeVolume : Measure (ℝ × V)) :=
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
         lintegral_mono_set (earlyFluxSlab_sub ht x)
       _ ≤ ∑' k : ℕ, ∫⁻ z in fluxShellCylinder t x k, q z
-          ∂(spaceTimeVolume : Measure (ℝ × V)) :=
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
         lintegral_iUnion_le _ _
       _ = ∑' k : ℕ, fluxShellMass t w f x k := by rfl
       _ ≤ ∑' k : ℕ,
@@ -89,7 +89,7 @@ theorem kochLammEarly1_int {T t : ℝ} {A₂ Aₚ : ℝ≥0}
       (fluxShellSeries_ne_top n)
   have hfinite :
       (∫⁻ z in (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)), q z
-          ∂(spaceTimeVolume : Measure (ℝ × V))) < ∞ :=
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) < ∞ :=
     hmass.trans_lt (lt_top_iff_ne_top.2 hbound_ne)
   have hk : Measurable
       (fun z : ℝ × V ↦ heatD1 (t - z.1) w (x - z.2)) := by
@@ -97,7 +97,7 @@ theorem kochLammEarly1_int {T t : ℝ} {A₂ Aₚ : ℝ≥0}
     fun_prop
   have hmeas : AEStronglyMeasurable
       (fun z : ℝ × V ↦ heatD1 (t - z.1) w (x - z.2) • f z)
-      ((spaceTimeVolume : Measure (ℝ × V)).restrict
+      ((Euclidean.kochLammVolume : Measure (ℝ × V)).restrict
         (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V))) :=
     (hk.aestronglyMeasurable.mono_measure Measure.restrict_le_self).smul
       (h.ae.mono_measure Measure.restrict_le_self)
@@ -128,11 +128,11 @@ theorem kochLammHeat1_eq_heatPot {T t : ℝ} {A₂ Aₚ : ℝ≥0}
     heatD1 (t - z.1) w (x - z.2) • f z
   let E : Set (ℝ × V) := Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)
   let L : Set (ℝ × V) := Ioc (t / 2) t ×ˢ (Set.univ : Set V)
-  have hearly : IntegrableOn g E (spaceTimeVolume : Measure (ℝ × V)) := by
+  have hearly : IntegrableOn g E (Euclidean.kochLammVolume : Measure (ℝ × V)) := by
     simpa only [g, E] using kochLammEarly1_int (V := V) ht htT w f x h
   have hlateM := kochLammLate1_int (V := V) ht htT w f x h
-  have hlate : IntegrableOn g L (spaceTimeVolume : Measure (ℝ × V)) := by
-    simpa only [IntegrableOn, g, L, kochLammFluxKernel, kochLammTermMeasure, spaceTimeVolume,
+  have hlate : IntegrableOn g L (Euclidean.kochLammVolume : Measure (ℝ × V)) := by
+    simpa only [IntegrableOn, g, L, kochLammFluxKernel, kochLammTermMeasure, Euclidean.kochLammVolume,
       Measure.restrict_prod_eq_prod_univ] using hlateM
   have hdisj : Disjoint E L := by
     exact (Ioc_disjoint_Ioc_of_le (a := 0) (d := t) le_rfl).set_prod_left
@@ -148,23 +148,23 @@ theorem kochLammHeat1_eq_heatPot {T t : ℝ} {A₂ Aₚ : ℝ≥0}
   rw [hEL] at hsplit
   have hfull : IntegrableOn g
       (Ioc 0 t ×ˢ (Set.univ : Set V))
-      (spaceTimeVolume : Measure (ℝ × V)) := by
+      (Euclidean.kochLammVolume : Measure (ℝ × V)) := by
     rw [← hEL]
     exact hearly.union hlate
   have hprod :
       (∫ z in Ioc 0 t ×ˢ (Set.univ : Set V), g z
-          ∂(spaceTimeVolume : Measure (ℝ × V))) =
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) =
         ∫ s in Ioc 0 t, ∫ y : V, g (s, y) := by
-    unfold spaceTimeVolume at hfull ⊢
+    unfold Euclidean.kochLammVolume at hfull ⊢
     simpa only [setIntegral_univ] using
       (setIntegral_prod (f := g) hfull)
   have hlateEq :
-      (∫ z in L, g z ∂(spaceTimeVolume : Measure (ℝ × V))) =
+      (∫ z in L, g z ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) =
         kochLammFluxPotential (V := V) (Real.sqrt t) w f x := by
-    unfold L g kochLammFluxPotential kochLammFluxKernel kochLammTermMeasure spaceTimeVolume
+    unfold L g kochLammFluxPotential kochLammFluxKernel kochLammTermMeasure Euclidean.kochLammVolume
     rw [Real.sq_sqrt ht.le, Measure.restrict_prod_eq_prod_univ]
   change
-    (∫ z in E, g z ∂(spaceTimeVolume : Measure (ℝ × V))) +
+    (∫ z in E, g z ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) +
         kochLammFluxPotential (V := V) (Real.sqrt t) w f x =
       ∫ s in 0..t, ∫ y : V, g (s, y)
   rw [intervalIntegral.integral_of_le ht.le, ← hprod, hsplit, hlateEq]

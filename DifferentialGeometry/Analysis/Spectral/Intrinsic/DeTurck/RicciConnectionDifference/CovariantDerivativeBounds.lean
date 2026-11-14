@@ -174,7 +174,7 @@ theorem ricciPart_bds (g : SmoothRiemannianMetric I M) :
   let Phi : SmoothCcTensor g 2 4 :=
     slotExtendIter (I := I) (M := M) g 0 2 2 WR
   let Q : SmoothCcTensor g 0 4 :=
-    fourTensorProductCoefficient (I := I) (M := M) g W WR
+    Spectral.pairProd4 (I := I) (M := M) g W WR
   let U : SmoothCcTensor g 0 5 :=
     operatorFieldApply (I := I) (M := M) g 2 5
       (covGrad (I := I) (M := M) g 2 4 Phi) W
@@ -247,7 +247,7 @@ theorem ricciPart_bds (g : SmoothRiemannianMetric I M) :
         (Q.toSection x) ≤
           riemannianFiberNormSq (I := I) (M := M) g 2 4 x
               (Phi.toSection x) * W0 := by
-      simpa only [Q, fourTensorProductCoefficient, Phi, W0] using happ
+      simpa only [Q, Spectral.pairProd4, Phi, W0] using happ
     calc
       _ ≤ riemannianFiberNormSq (I := I) (M := M) g 2 4 x
             (Phi.toSection x) * W0 := hraw

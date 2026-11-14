@@ -243,7 +243,7 @@ private theorem deTurckLieFirstOrderCoreFib_metricPerturbationPath_apply_jointCo
     (fun p : M × ℝ => metricConnectionDifferenceLoweredFib (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g_bg p.1)
     hκB Y
-  have hpermY := domDomCongrField_jointContMDiffOn (I := I) deTurckLieFirstOrderVecSlotPerm
+  have hpermY := domDomCongrField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationRotateInputs
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) (fun p : M × ℝ => Y p.1) hYjoint
   have hW0 := deTurckVF_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' g₀
   have hT2 := interiorProductField_jointContMDiffOn_vecJoint (I := I) (s := 2)
@@ -251,7 +251,7 @@ private theorem deTurckLieFirstOrderCoreFib_metricPerturbationPath_apply_jointCo
     (fun p : M × ℝ => (RicciFlow.DeTurck.deTurckVF (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ : Π b : M, TangentSpace I b) p.1) hW0
     (fun p : M × ℝ => Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := p.1)
-      (ContinuousMultilinearMap.domDomCongr deTurckLieFirstOrderVecSlotPerm
+      (ContinuousMultilinearMap.domDomCongr Spectral.ricciQuadraticPermutationRotateInputs
         (Tensor0SBundle.Tensor0SSpace.toModel (Y p.1)))) hpermY
   have hT3 := deTurckLiePairTrace_metricPerturbationPath_apply_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
     deTurckLieFirstOrderPairPermOuterZero
@@ -318,7 +318,7 @@ private theorem deTurckLieFirstOrderFib_metricPerturbationPath_apply_jointContMD
     (fun p : M × ℝ => deTurckLieFirstOrderCoreFib (I := I) g₀
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g_bg p.1 (Y p.1)) hcore
   have hS3 := deTurckLieKoszulTrace_metricPerturbationPath_apply_jointContMDiffOn (I := I)
-    g₀ T T' hδ hδ' deTurckLieFirstOrderKoszulZeroPerm Y
+    g₀ T T' hδ hδ' Geometry.Connection.connectionDifferenceLowOrderPermutation Y
   have ha1 := jointTotalSpace0S_add_local (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) _ _ hW hcore
   have ha2 := jointTotalSpace0S_add_local (I := I) (d := 2)

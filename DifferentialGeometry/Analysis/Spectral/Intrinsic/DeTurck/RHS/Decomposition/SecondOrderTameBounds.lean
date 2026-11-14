@@ -406,7 +406,7 @@ theorem exists_decompositionKernelContractionMonomialField_secondOrder_tame_boun
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g 6 2
             (secondMetricPairTraceOperator (I := I) (M := M) g g1) i i)
           (iteratedCovGrad (I := I) g 2 6 i
-            (rsDomDomCongrSection (I := I) (M := M) g 2 6 ricciContractionRemainderSlotPerm
+            (rsDomDomCongrSection (I := I) (M := M) g 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g 0 4 2
                 (domDomCongrSection (I := I) g
                   (Equiv.swap (0 : Fin 4) 2 *

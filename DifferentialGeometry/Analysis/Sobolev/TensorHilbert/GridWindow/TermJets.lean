@@ -78,7 +78,7 @@ theorem connectionDifferenceMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : �
           Hd).toSection x) ≤
       Kc j * ∑ k ∈ Finset.range j,
         covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x (j - k) *
-          Combinatorics.antidiagonalTupleGrid
+          Combinatorics.compositionGrid
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (k + 1) := h2
   linarith [h1', h2']
 

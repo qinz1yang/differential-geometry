@@ -89,7 +89,7 @@ theorem stability_inequality_gauss (hdim : Module.finrank ℝ E = 3)
     fun q => (exists_orthonormal_basis_pullback N gN q).choose_spec
   refine ⟨VJ, hformula, hcoeff, hbound, ?_⟩
   intro φ hφ hφc
-  have hG2 := stability_inequality_regular hdim g W γ hExt hW htr hmin N hNball hUN hiN hint
+  have hG2 := Geometry.integral_stability_inequality_of_stable hdim g W γ hExt hW htr hmin N hNball hUN hiN hint
     ν hν hunit hnormal hmean φ hφ hφc b₀ hb₀
   have heq : (fun q : N =>
       gN.inner q (gradFun gN φ q) (gradFun gN φ q) + VJ q * φ q ^ 2) =

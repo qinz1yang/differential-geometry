@@ -106,7 +106,7 @@ theorem exists_covariantDerivative_pointwise_bound_of_sobolev_ball (hDim : Modul
       (fun l _ => norm_nonneg _) (Finset.mem_range.mpr (by omega))) hsumB
 
 def antidiagonalTupleGridWindowShiftConstant (Λ : ℝ) (k : ℕ) : ℝ :=
-  ∑ m ∈ Finset.range (k + 1), Λ ^ m * Combinatorics.antidiagonalTupleGridCount m
+  ∑ m ∈ Finset.range (k + 1), Λ ^ m * Combinatorics.compositionGridCount m
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]

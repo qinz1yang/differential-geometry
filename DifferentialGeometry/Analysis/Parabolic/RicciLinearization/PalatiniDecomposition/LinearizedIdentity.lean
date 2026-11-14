@@ -66,7 +66,7 @@ private lemma lrFamilyField_eq (g₀ : SmoothRiemannianMetric I M)
       s • ((-1 : ℝ) • ((1 / 2 : ℝ) •
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (domDomCongrSection (I := I) g₀
                     ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
@@ -74,7 +74,7 @@ private lemma lrFamilyField_eq (g₀ : SmoothRiemannianMetric I M)
                     (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
             + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (domDomCongrSection (I := I) g₀
                     (((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
@@ -84,7 +84,7 @@ private lemma lrFamilyField_eq (g₀ : SmoothRiemannianMetric I M)
         + (-1 : ℝ) • ((1 / 2 : ℝ) •
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (domDomCongrSection (I := I) g₀
                     ((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
@@ -93,7 +93,7 @@ private lemma lrFamilyField_eq (g₀ : SmoothRiemannianMetric I M)
                     (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
             + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (domDomCongrSection (I := I) g₀
                     (((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
@@ -104,7 +104,7 @@ private lemma lrFamilyField_eq (g₀ : SmoothRiemannianMetric I M)
         + (1 : ℝ) • ((1 / 2 : ℝ) •
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (domDomCongrSection (I := I) g₀
                     ((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
@@ -112,7 +112,7 @@ private lemma lrFamilyField_eq (g₀ : SmoothRiemannianMetric I M)
                     (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
             + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
               (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (domDomCongrSection (I := I) g₀
                     (((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
@@ -183,27 +183,27 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
           ((show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 6 I q.1 from
             X.toSection q.1) (Y q.1))) h4
-    have hP00 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    have hP00 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (domDomCongrSection (I := I) g₀
           ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
           (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-    have hP01 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    have hP01 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (domDomCongrSection (I := I) g₀
           (((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
               (Equiv.swap (0 : Fin 4) 1)).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
           (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-    have hP10 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    have hP10 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (domDomCongrSection (I := I) g₀
           ((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
               Equiv.swap (0 : Fin 4) 1).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
           (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-    have hP11 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    have hP11 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (domDomCongrSection (I := I) g₀
           (((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
@@ -211,13 +211,13 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
               (Equiv.swap (0 : Fin 4) 1)).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
           (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-    have hP20 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    have hP20 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (domDomCongrSection (I := I) g₀
           ((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
           (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-    have hP21 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    have hP21 := hbase (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (domDomCongrSection (I := I) g₀
           (((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans

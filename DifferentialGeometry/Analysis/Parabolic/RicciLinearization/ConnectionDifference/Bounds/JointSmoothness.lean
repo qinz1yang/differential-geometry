@@ -5,6 +5,10 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Connect
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ChristoffelCoefficients
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ProductSection
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.TameEnvelope
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderZero.KernelJetGrid
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.FiberOperators
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -455,22 +459,22 @@ private theorem order1CLM_metricPerturbationPath_jointContMDiffOn
         (E := fun z : M => Tensor0SBundle.TensorRSSpace 1 2 I z) p.1 (Af p))
       ((Set.univ : Set M) ×ˢ S) :=
     connectionDifferenceSection_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
-  have hpre102 := slotPermField_jointContMDiffOn (I := I) cdPerm3102 (S := S) Z hZ
-  have hpre120 := slotPermField_jointContMDiffOn (I := I) cdPerm3120 (S := S) Z hZ
-  have h₁ := slotPermField_jointContMDiffOn (I := I) cdPerm40312 (S := S) _
+  have hpre102 := slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne (S := S) Z hZ
+  have hpre120 := slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationRotateInputs (S := S) Z hZ
+  have h₁ := slotPermField_jointContMDiffOn (I := I) TensorSpectral.kernelOutputSlotCycleOneThreeTwo (S := S) _
     (connContrField_jointContMDiffOn (I := I) 2 1 (S := S) Af hA
-      (fun p => slotPermCLM (I := I) cdPerm3102 p.1 (Z p)) hpre102)
-  have h₂ := slotPermField_jointContMDiffOn (I := I) cdPerm40213 (S := S) _
+      (fun p => slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne p.1 (Z p)) hpre102)
+  have h₂ := slotPermField_jointContMDiffOn (I := I) TensorSpectral.kernelOutputSlotSwapOneTwo (S := S) _
     (connContrField_jointContMDiffOn (I := I) 2 1 (S := S) Af hA
-      (fun p => slotPermCLM (I := I) cdPerm3120 p.1 (Z p)) hpre120)
-  have h₃ := slotPermField_jointContMDiffOn (I := I) cdPerm42301 (S := S) _
+      (fun p => slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs p.1 (Z p)) hpre120)
+  have h₃ := slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationSwapBlocks (S := S) _
     (connContrField_jointContMDiffOn (I := I) 2 1 (S := S) Af hA (fun p => Z p) hZ)
-  have h₄ := slotPermField_jointContMDiffOn (I := I) cdPerm41302 (S := S) _
+  have h₄ := slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo (S := S) _
     (connContrField_jointContMDiffOn (I := I) 2 1 (S := S) Af hA
-      (fun p => slotPermCLM (I := I) cdPerm3102 p.1 (Z p)) hpre102)
-  have h₅ := slotPermField_jointContMDiffOn (I := I) cdPerm41203 (S := S) _
+      (fun p => slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne p.1 (Z p)) hpre102)
+  have h₅ := slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneTwo (S := S) _
     (connContrField_jointContMDiffOn (I := I) 2 1 (S := S) Af hA
-      (fun p => slotPermCLM (I := I) cdPerm3120 p.1 (Z p)) hpre120)
+      (fun p => slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs p.1 (Z p)) hpre120)
   have hsum := jointField_neg (I := I) (M := M) (d := 4) (S := S) _
     (jointField_add (I := I) (M := M) (d := 4) (S := S) _ _
       (jointField_add (I := I) (M := M) (d := 4) (S := S) _ _
@@ -487,14 +491,14 @@ private theorem order0CLM_apply_eq (x : M)
     (DA : Tensor0SBundle.TensorRSSpace 1 3 I x)
     (Z : Tensor0SBundle.Tensor0SSpace 2 I x) :
     linearizedRicciConnectionDifferenceOrder0CLM (I := I) x A DA Z =
-      slotPermCLM (I := I) cdPerm43201 x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3102 x (connContrCLM (I := I) 1 1 x A (Z))))
-      + slotPermCLM (I := I) cdPerm42301 x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3102 x (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) cdPerm210 x (Z)))))
-      + slotPermCLM (I := I) cdPerm43102 x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3120 x (connContrCLM (I := I) 1 1 x A (Z))))
-      + slotPermCLM (I := I) cdPerm41302 x (connContrCLM (I := I) 2 1 x A (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) cdPerm210 x (Z))))
-      + slotPermCLM (I := I) cdPerm41203 x (connContrCLM (I := I) 2 1 x A (connContrCLM (I := I) 1 1 x A (Z)))
-      + slotPermCLM (I := I) cdPerm42103 x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3120 x (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) cdPerm210 x (Z)))))
-      - slotPermCLM (I := I) cdPerm43012 x (connContrCLM (I := I) 1 2 x DA (Z))
-      - slotPermCLM (I := I) cdPerm42013 x (connContrCLM (I := I) 1 2 x DA (slotPermCLM (I := I) cdPerm210 x (Z))) := by
+      slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x (connContrCLM (I := I) 1 1 x A (Z))))
+      + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapBlocks x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x (Z)))))
+      + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroThreeTwo x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x (connContrCLM (I := I) 1 1 x A (Z))))
+      + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo x (connContrCLM (I := I) 2 1 x A (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x (Z))))
+      + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneTwo x (connContrCLM (I := I) 2 1 x A (connContrCLM (I := I) 1 1 x A (Z)))
+      + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroTwo x (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x (Z)))))
+      - slotPermCLM (I := I) Spectral.ricPerm3012 x (connContrCLM (I := I) 1 2 x DA (Z))
+      - slotPermCLM (I := I) LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne x (connContrCLM (I := I) 1 2 x DA (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x (Z))) := by
   rfl
 
 omit [SigmaCompactSpace M] in
@@ -538,43 +542,43 @@ private theorem order0CLM_metricPerturbationPath_jointContMDiffOn
         (E := fun z : M => Tensor0SBundle.TensorRSSpace 1 3 I z) p.1 (DAf p))
       ((Set.univ : Set M) ×ˢ S) :=
     covGradConnectionDifference_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
-  have hZswap := slotPermField_jointContMDiffOn (I := I) cdPerm210 (S := S) Z hZ
+  have hZswap := slotPermField_jointContMDiffOn (I := I) TensorSpectral.innerContractionSwapPerm (S := S) Z hZ
   have hinnJ := connContrField_jointContMDiffOn (I := I) 1 1 (S := S) Af hA (fun p => Z p) hZ
   have hinnJ' := connContrField_jointContMDiffOn (I := I) 1 1 (S := S) Af hA
-    (fun p => slotPermCLM (I := I) cdPerm210 p.1 (Z p)) hZswap
-  have hu₃ := slotPermField_jointContMDiffOn (I := I) cdPerm43201 (S := S) _
+    (fun p => slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm p.1 (Z p)) hZswap
+  have hu₃ := slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (S := S) _
     (connContrField_jointContMDiffOn (I := I) 2 1 (S := S) Af hA
-      (fun p => slotPermCLM (I := I) cdPerm3102 p.1
+      (fun p => slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne p.1
         (connContrCLM (I := I) 1 1 p.1 (Af p) (Z p)))
-      (slotPermField_jointContMDiffOn (I := I) cdPerm3102 (S := S) _ hinnJ))
-  have hu₄ := slotPermField_jointContMDiffOn (I := I) cdPerm42301 (S := S) _
+      (slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne (S := S) _ hinnJ))
+  have hu₄ := slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationSwapBlocks (S := S) _
     (connContrField_jointContMDiffOn (I := I) 2 1 (S := S) Af hA
-      (fun p => slotPermCLM (I := I) cdPerm3102 p.1
-        (connContrCLM (I := I) 1 1 p.1 (Af p) (slotPermCLM (I := I) cdPerm210 p.1 (Z p))))
-      (slotPermField_jointContMDiffOn (I := I) cdPerm3102 (S := S) _ hinnJ'))
-  have hu₅ := slotPermField_jointContMDiffOn (I := I) cdPerm43102 (S := S) _
+      (fun p => slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne p.1
+        (connContrCLM (I := I) 1 1 p.1 (Af p) (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm p.1 (Z p))))
+      (slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne (S := S) _ hinnJ'))
+  have hu₅ := slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationCycleZeroThreeTwo (S := S) _
     (connContrField_jointContMDiffOn (I := I) 2 1 (S := S) Af hA
-      (fun p => slotPermCLM (I := I) cdPerm3120 p.1
+      (fun p => slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs p.1
         (connContrCLM (I := I) 1 1 p.1 (Af p) (Z p)))
-      (slotPermField_jointContMDiffOn (I := I) cdPerm3120 (S := S) _ hinnJ))
-  have hu₆ := slotPermField_jointContMDiffOn (I := I) cdPerm41302 (S := S) _
+      (slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationRotateInputs (S := S) _ hinnJ))
+  have hu₆ := slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo (S := S) _
     (connContrField_jointContMDiffOn (I := I) 2 1 (S := S) Af hA
-      (fun p => connContrCLM (I := I) 1 1 p.1 (Af p) (slotPermCLM (I := I) cdPerm210 p.1 (Z p)))
+      (fun p => connContrCLM (I := I) 1 1 p.1 (Af p) (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm p.1 (Z p)))
       hinnJ')
-  have hu₇ := slotPermField_jointContMDiffOn (I := I) cdPerm41203 (S := S) _
+  have hu₇ := slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneTwo (S := S) _
     (connContrField_jointContMDiffOn (I := I) 2 1 (S := S) Af hA
       (fun p => connContrCLM (I := I) 1 1 p.1 (Af p) (Z p))
       hinnJ)
-  have hu₈ := slotPermField_jointContMDiffOn (I := I) cdPerm42103 (S := S) _
+  have hu₈ := slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationSwapZeroTwo (S := S) _
     (connContrField_jointContMDiffOn (I := I) 2 1 (S := S) Af hA
-      (fun p => slotPermCLM (I := I) cdPerm3120 p.1
-        (connContrCLM (I := I) 1 1 p.1 (Af p) (slotPermCLM (I := I) cdPerm210 p.1 (Z p))))
-      (slotPermField_jointContMDiffOn (I := I) cdPerm3120 (S := S) _ hinnJ'))
-  have hu₁ := slotPermField_jointContMDiffOn (I := I) cdPerm43012 (S := S) _
+      (fun p => slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs p.1
+        (connContrCLM (I := I) 1 1 p.1 (Af p) (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm p.1 (Z p))))
+      (slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationRotateInputs (S := S) _ hinnJ'))
+  have hu₁ := slotPermField_jointContMDiffOn (I := I) Spectral.ricPerm3012 (S := S) _
     (connContrField_jointContMDiffOn (I := I) 1 2 (S := S) DAf hDA (fun p => Z p) hZ)
-  have hu₂ := slotPermField_jointContMDiffOn (I := I) cdPerm42013 (S := S) _
+  have hu₂ := slotPermField_jointContMDiffOn (I := I) LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne (S := S) _
     (connContrField_jointContMDiffOn (I := I) 1 2 (S := S) DAf hDA
-      (fun p => slotPermCLM (I := I) cdPerm210 p.1 (Z p)) hZswap)
+      (fun p => slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm p.1 (Z p)) hZswap)
   have hsum := jointField_sub (I := I) (M := M) (d := 4) (S := S) _ _
     (jointField_sub (I := I) (M := M) (d := 4) (S := S) _ _
       (jointField_add (I := I) (M := M) (d := 4) (S := S) _ _
@@ -609,16 +613,16 @@ theorem fourTrace_joint
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
   set S := metricPerturbationPathDomain (δ := δ) (δ' := δ') with hS
   have ha := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 2) g₀ T T' hδ hδ'
-    (fun p => slotPermCLM (I := I) cdPerm40231 p.1 (Z p))
-    (slotPermField_jointContMDiffOn (I := I) cdPerm40231 (S := S) Z hZ)
+    (fun p => slotPermCLM (I := I) TensorSpectral.fourTraceCyclePerm123 p.1 (Z p))
+    (slotPermField_jointContMDiffOn (I := I) TensorSpectral.fourTraceCyclePerm123 (S := S) Z hZ)
   have hb := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 2) g₀ T T' hδ hδ'
-    (fun p => slotPermCLM (I := I) cdPerm40321 p.1 (Z p))
-    (slotPermField_jointContMDiffOn (I := I) cdPerm40321 (S := S) Z hZ)
+    (fun p => slotPermCLM (I := I) TensorSpectral.fourTraceSwap13Perm p.1 (Z p))
+    (slotPermField_jointContMDiffOn (I := I) TensorSpectral.fourTraceSwap13Perm (S := S) Z hZ)
   have hc := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 2) g₀ T T' hδ hδ'
     (fun p => Z p) hZ
   have hd := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 2) g₀ T T' hδ hδ'
-    (fun p => slotPermCLM (I := I) cdPerm42301 p.1 (Z p))
-    (slotPermField_jointContMDiffOn (I := I) cdPerm42301 (S := S) Z hZ)
+    (fun p => slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapBlocks p.1 (Z p))
+    (slotPermField_jointContMDiffOn (I := I) Spectral.ricciQuadraticPermutationSwapBlocks (S := S) Z hZ)
   have hcomb := jointField_smul (I := I) (M := M) (d := 2) (S := S) ((1 : ℝ) / 2) _
     (jointField_sub (I := I) (M := M) (d := 2) (S := S) _ _
       (jointField_sub (I := I) (M := M) (d := 2) (S := S) _ _

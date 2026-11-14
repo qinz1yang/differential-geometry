@@ -879,7 +879,7 @@ private theorem psi_h2_tame
       simp only [K0, K1] ; ring
   let Raised : SmoothCcTensor g₀ 1 2 :=
     cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-      (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+      (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gB))
   have hRaised : jet (I := I) (M := M) g₀ 1 2 3 Raised ≤
       (K0 R + K1 R * A) ^ 2 := by
@@ -889,7 +889,7 @@ private theorem psi_h2_tame
         apply Finset.sum_congr rfl
         intro i hi
         simpa only [Raised] using
-          raise_dom_normSq (I := I) (M := M) g₀ lieFirstOrderRhoSlot0
+          raise_dom_normSq (I := I) (M := M) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
             (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gB) i
       _ = jet (I := I) (M := M) g₀ 0 3 3
           (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB) := by
@@ -1013,7 +1013,7 @@ private theorem psi_h2_uniform
         ring
   let Raised : SmoothCcTensor g₀ 1 2 :=
     cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-      (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+      (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gBase))
   have hRaised : jet (I := I) (M := M) g₀ 1 2 3 Raised ≤
       (K0 R + K1 R * A) ^ 2 := by
@@ -1023,7 +1023,7 @@ private theorem psi_h2_uniform
         apply Finset.sum_congr rfl
         intro i hi
         simpa only [Raised] using
-          raise_dom_normSq (I := I) (M := M) g₀ lieFirstOrderRhoSlot0
+          raise_dom_normSq (I := I) (M := M) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
             (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gBase) i
       _ = jet (I := I) (M := M) g₀ 0 3 3
           (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gBase) := by
@@ -1349,7 +1349,7 @@ theorem deTurckLieFirstOrder_h2_tame_bound
       (Bt R) Qg (hBt R hR) hQg (hTrace σ) hBackground
     convert h using 1 ; simp only [Ag, G0, G1, S, Qg] ; ring
   let Z0 : SmoothCcTensor g₀ 3 2 :=
-    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC lieFirstOrderRhoSlot0
+    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Analysis.Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation
       (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ gB)
   let Z1 : SmoothCcTensor g₀ 3 2 :=
     deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA
@@ -1359,16 +1359,16 @@ theorem deTurckLieFirstOrder_h2_tame_bound
       (Equiv.refl (Fin 3))
       (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ gB)
   let Z3 : SmoothCcTensor g₀ 3 2 :=
-    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC
+    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
       (Equiv.refl (Fin 3)) (connectionDifferenceSection (I := I) g₁ g₀)
   let Z4 : SmoothCcTensor g₀ 3 2 :=
-    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
+    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD Geometry.Connection.connectionDifferenceLowOrderPermutation
       (connectionDifferenceSection (I := I) g₁ g₀)
   let Z5 : SmoothCcTensor g₀ 3 2 :=
     deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4))
-      lieFirstOrderRhoSlot1 (connectionDifferenceSection (I := I) g₁ g₀)
+      Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm (connectionDifferenceSection (I := I) g₁ g₀)
   let Z6 : SmoothCcTensor g₀ 3 2 :=
-    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaF
+    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Analysis.Parabolic.TensorSpectral.fourTraceSwap13Perm
       (Equiv.refl (Fin 3)) (connectionDifferenceSection (I := I) g₁ g₀)
   let Z7 : SmoothCcTensor g₀ 3 2 :=
     deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap
@@ -1378,48 +1378,48 @@ theorem deTurckLieFirstOrder_h2_tame_bound
       (Equiv.refl (Fin 3))
       (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ gB)
   let Z9 : SmoothCcTensor g₀ 3 2 :=
-    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap
+    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo
       (Equiv.refl (Fin 3)) (connectionDifferenceSection (I := I) g₁ g₀)
   let Z10 : SmoothCcTensor g₀ 3 2 :=
-    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
+    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
       (connectionDifferenceSection (I := I) g₁ g₀)
   let Z11 : SmoothCcTensor g₀ 3 2 :=
-    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
+    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
       (connectionDifferenceSection (I := I) g₁ g₀)
   let Z12 : SmoothCcTensor g₀ 3 2 :=
-    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaFSwap
+    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Analysis.Parabolic.TensorSpectral.fourTraceCyclePerm123
       (Equiv.refl (Fin 3)) (connectionDifferenceSection (I := I) g₁ g₀)
   let Z13 : SmoothCcTensor g₀ 3 2 :=
     deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4))
-      lieFirstOrderRhoSlot0 (connectionDifferenceSection (I := I) g₁ g₀)
+      Geometry.Connection.connectionDifferenceLowOrderPermutation (connectionDifferenceSection (I := I) g₁ g₀)
   have hZ0 : jet (I := I) (M := M) g₀ 3 2 3 Z0 ≤ Ag ^ 2 :=
-    hPg lieFirstOrderSigmaC lieFirstOrderRhoSlot0
+    hPg Analysis.Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation
   have hZ1 : jet (I := I) (M := M) g₀ 3 2 3 Z1 ≤ Ac ^ 2 :=
     hPc lieFirstOrderSigmaA (Equiv.refl (Fin 3))
   have hZ2 : jet (I := I) (M := M) g₀ 3 2 3 Z2 ≤ Ap ^ 2 :=
     hPp lieFirstOrderSigmaA (Equiv.refl (Fin 3))
   have hZ3 : jet (I := I) (M := M) g₀ 3 2 3 Z3 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaC (Equiv.refl (Fin 3))
+    hPc Analysis.Spectral.ricciQuadraticPermutationSwapBlocks (Equiv.refl (Fin 3))
   have hZ4 : jet (I := I) (M := M) g₀ 3 2 3 Z4 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaD lieFirstOrderRhoSlot0
+    hPc lieFirstOrderSigmaD Geometry.Connection.connectionDifferenceLowOrderPermutation
   have hZ5 : jet (I := I) (M := M) g₀ 3 2 3 Z5 ≤ Ac ^ 2 :=
-    hPc (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
+    hPc (Equiv.refl (Fin 4)) Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
   have hZ6 : jet (I := I) (M := M) g₀ 3 2 3 Z6 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaF (Equiv.refl (Fin 3))
+    hPc Analysis.Parabolic.TensorSpectral.fourTraceSwap13Perm (Equiv.refl (Fin 3))
   have hZ7 : jet (I := I) (M := M) g₀ 3 2 3 Z7 ≤ Ac ^ 2 :=
     hPc lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
   have hZ8 : jet (I := I) (M := M) g₀ 3 2 3 Z8 ≤ Ap ^ 2 :=
     hPp lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
   have hZ9 : jet (I := I) (M := M) g₀ 3 2 3 Z9 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))
+    hPc Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Equiv.refl (Fin 3))
   have hZ10 : jet (I := I) (M := M) g₀ 3 2 3 Z10 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
+    hPc lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
   have hZ11 : jet (I := I) (M := M) g₀ 3 2 3 Z11 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
+    hPc lieFirstOrderSigmaESwap Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
   have hZ12 : jet (I := I) (M := M) g₀ 3 2 3 Z12 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3))
+    hPc Analysis.Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
   have hZ13 : jet (I := I) (M := M) g₀ 3 2 3 Z13 ≤ Ac ^ 2 :=
-    hPc (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0
+    hPc (Equiv.refl (Fin 4)) Geometry.Connection.connectionDifferenceLowOrderPermutation
   let Q2 : ℝ := 2 * (Ac + Ap)
   let Q3 : ℝ := 2 * (Q2 + Ac)
   let Q4 : ℝ := 2 * (Q3 + Ac)
@@ -1678,7 +1678,7 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
     all_goals simp only [Ag, G0, G1, S, Qg]
     all_goals ring
   let Z0 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC lieFirstOrderRhoSlot0
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation
       (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ gBase)
   let Z1 : SmoothCcTensor g₀ 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA
@@ -1688,16 +1688,16 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
       (Equiv.refl (Fin 3))
       (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ gBase)
   let Z3 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
       (Equiv.refl (Fin 3)) (connectionDifferenceSection (I := I) g₁ g₀)
   let Z4 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD Geometry.Connection.connectionDifferenceLowOrderPermutation
       (connectionDifferenceSection (I := I) g₁ g₀)
   let Z5 : SmoothCcTensor g₀ 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4))
-      lieFirstOrderRhoSlot1 (connectionDifferenceSection (I := I) g₁ g₀)
+      Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm (connectionDifferenceSection (I := I) g₁ g₀)
   let Z6 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaF
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Parabolic.TensorSpectral.fourTraceSwap13Perm
       (Equiv.refl (Fin 3)) (connectionDifferenceSection (I := I) g₁ g₀)
   let Z7 : SmoothCcTensor g₀ 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap
@@ -1707,48 +1707,48 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
       (Equiv.refl (Fin 3))
       (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ gBase)
   let Z9 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo
       (Equiv.refl (Fin 3)) (connectionDifferenceSection (I := I) g₁ g₀)
   let Z10 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
       (connectionDifferenceSection (I := I) g₁ g₀)
   let Z11 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
       (connectionDifferenceSection (I := I) g₁ g₀)
   let Z12 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaFSwap
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Parabolic.TensorSpectral.fourTraceCyclePerm123
       (Equiv.refl (Fin 3)) (connectionDifferenceSection (I := I) g₁ g₀)
   let Z13 : SmoothCcTensor g₀ 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4))
-      lieFirstOrderRhoSlot0 (connectionDifferenceSection (I := I) g₁ g₀)
+      Geometry.Connection.connectionDifferenceLowOrderPermutation (connectionDifferenceSection (I := I) g₁ g₀)
   have hZ0 : jet (I := I) (M := M) g₀ 3 2 3 Z0 ≤ Ag ^ 2 :=
-    hPg lieFirstOrderSigmaC lieFirstOrderRhoSlot0
+    hPg Analysis.Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation
   have hZ1 : jet (I := I) (M := M) g₀ 3 2 3 Z1 ≤ Ac ^ 2 :=
     hPc lieFirstOrderSigmaA (Equiv.refl (Fin 3))
   have hZ2 : jet (I := I) (M := M) g₀ 3 2 3 Z2 ≤ Ap ^ 2 :=
     hPp lieFirstOrderSigmaA (Equiv.refl (Fin 3))
   have hZ3 : jet (I := I) (M := M) g₀ 3 2 3 Z3 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaC (Equiv.refl (Fin 3))
+    hPc Analysis.Spectral.ricciQuadraticPermutationSwapBlocks (Equiv.refl (Fin 3))
   have hZ4 : jet (I := I) (M := M) g₀ 3 2 3 Z4 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaD lieFirstOrderRhoSlot0
+    hPc lieFirstOrderSigmaD Geometry.Connection.connectionDifferenceLowOrderPermutation
   have hZ5 : jet (I := I) (M := M) g₀ 3 2 3 Z5 ≤ Ac ^ 2 :=
-    hPc (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
+    hPc (Equiv.refl (Fin 4)) Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
   have hZ6 : jet (I := I) (M := M) g₀ 3 2 3 Z6 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaF (Equiv.refl (Fin 3))
+    hPc Analysis.Parabolic.TensorSpectral.fourTraceSwap13Perm (Equiv.refl (Fin 3))
   have hZ7 : jet (I := I) (M := M) g₀ 3 2 3 Z7 ≤ Ac ^ 2 :=
     hPc lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
   have hZ8 : jet (I := I) (M := M) g₀ 3 2 3 Z8 ≤ Ap ^ 2 :=
     hPp lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
   have hZ9 : jet (I := I) (M := M) g₀ 3 2 3 Z9 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))
+    hPc Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Equiv.refl (Fin 3))
   have hZ10 : jet (I := I) (M := M) g₀ 3 2 3 Z10 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
+    hPc lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
   have hZ11 : jet (I := I) (M := M) g₀ 3 2 3 Z11 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
+    hPc lieFirstOrderSigmaESwap Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
   have hZ12 : jet (I := I) (M := M) g₀ 3 2 3 Z12 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3))
+    hPc Analysis.Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
   have hZ13 : jet (I := I) (M := M) g₀ 3 2 3 Z13 ≤ Ac ^ 2 :=
-    hPc (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0
+    hPc (Equiv.refl (Fin 4)) Geometry.Connection.connectionDifferenceLowOrderPermutation
   let Q2 : ℝ := 2 * (Ac + Ap)
   let Q3 : ℝ := 2 * (Q2 + Ac)
   let Q4 : ℝ := 2 * (Q3 + Ac)

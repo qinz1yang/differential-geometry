@@ -116,22 +116,22 @@ theorem boundedFactorGridWindow_integral_ballUniform_tameWindow
     hWcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   refine ⟨hint, ?_⟩
   have hint_k : ∀ k : ℕ, MeasureTheory.Integrable
-      (fun x => Combinatorics.antidiagonalTupleGrid (b x) k)
+      (fun x => Combinatorics.compositionGrid (b x) k)
       (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
     fun k => (hKt P hPball k).1
   have hint2_k : ∀ k : ℕ,
-      (∫ x, Combinatorics.antidiagonalTupleGrid (b x) k
+      (∫ x, Combinatorics.compositionGrid (b x) k
           ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
         Kt k * (1 + ∑ j ∈ Finset.range (k + 1),
           ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) :=
     fun k => (hKt P hPball k).2
   have hmaj_int : MeasureTheory.Integrable
-      (fun x => ∑ k ∈ Finset.range (i + 3), Combinatorics.antidiagonalTupleGrid (b x) k)
+      (fun x => ∑ k ∈ Finset.range (i + 3), Combinatorics.compositionGrid (b x) k)
       (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
     MeasureTheory.integrable_finsetSum _ (fun k _ => hint_k k)
   have hmono : ∀ x : M,
       Combinatorics.boundedFactorGridWindow (b x) (i + 1) (i + 3) ≤
-        ∑ k ∈ Finset.range (i + 3), Combinatorics.antidiagonalTupleGrid (b x) k := by
+        ∑ k ∈ Finset.range (i + 3), Combinatorics.compositionGrid (b x) k := by
     intro x
     rw [Combinatorics.boundedFactorGridWindow]
     exact Finset.sum_le_sum (fun k _ =>
@@ -139,7 +139,7 @@ theorem boundedFactorGridWindow_integral_ballUniform_tameWindow
   refine le_trans (MeasureTheory.integral_mono hint hmaj_int hmono) ?_
   rw [MeasureTheory.integral_finsetSum _ (fun k _ => hint_k k)]
   have hterm : ∀ k ∈ Finset.range (i + 3),
-      (∫ x, Combinatorics.antidiagonalTupleGrid (b x) k
+      (∫ x, Combinatorics.compositionGrid (b x) k
           ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
         Kt k * (1 + R ^ 2) * (1 + ∑ j ∈ Finset.range (i + 2),
           ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by

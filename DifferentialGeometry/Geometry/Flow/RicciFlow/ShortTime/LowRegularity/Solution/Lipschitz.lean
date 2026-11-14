@@ -2429,7 +2429,7 @@ private theorem quad_pair_h1
           connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gU =
         domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) QBd +
           (QBd +
-            (domDomCongrSection (I := I) g lrPermA QAd +
+            (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QAd +
               (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QAd +
                 (domDomCongrSection (I := I) g lrPermB QAd +
                   domDomCongrSection (I := I) g lrPermC QAd)))) := by
@@ -2443,7 +2443,7 @@ private theorem quad_pair_h1
       covariantJetNormSq (I := I) (M := M) g 1 QBd :=
     covariantJetNormSq_one_domDomCongrSection (I := I) (M := M) g _ _
   have hd3 : covariantJetNormSq (I := I) (M := M) g 1
-      (domDomCongrSection (I := I) g lrPermA QAd) =
+      (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QAd) =
       covariantJetNormSq (I := I) (M := M) g 1 QAd :=
     covariantJetNormSq_one_domDomCongrSection (I := I) (M := M) g _ _
   have hd4 : covariantJetNormSq (I := I) (M := M) g 1
@@ -2484,7 +2484,7 @@ private theorem quad_pair_h1
           domDomCongrSection (I := I) g lrPermC QAd),
       hd4, h56]
   have h3456 : covariantJetNormSq (I := I) (M := M) g 1
-      (domDomCongrSection (I := I) g lrPermA QAd +
+      (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QAd +
         (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QAd +
           (domDomCongrSection (I := I) g lrPermB QAd +
             domDomCongrSection (I := I) g lrPermC QAd))) ≤
@@ -2493,14 +2493,14 @@ private theorem quad_pair_h1
           2 * (2 * (covariantJetNormSq (I := I) (M := M) g 1 QAd +
             covariantJetNormSq (I := I) (M := M) g 1 QAd))) := by
     linarith [covariantJetNormSq_add_le (I := I) (M := M) g 1
-        (domDomCongrSection (I := I) g lrPermA QAd)
+        (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QAd)
         (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QAd +
           (domDomCongrSection (I := I) g lrPermB QAd +
             domDomCongrSection (I := I) g lrPermC QAd)),
       hd3, h456]
   have h23456 : covariantJetNormSq (I := I) (M := M) g 1
       (QBd +
-        (domDomCongrSection (I := I) g lrPermA QAd +
+        (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QAd +
           (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QAd +
             (domDomCongrSection (I := I) g lrPermB QAd +
               domDomCongrSection (I := I) g lrPermC QAd)))) ≤
@@ -2510,7 +2510,7 @@ private theorem quad_pair_h1
             2 * (2 * (covariantJetNormSq (I := I) (M := M) g 1 QAd +
               covariantJetNormSq (I := I) (M := M) g 1 QAd)))) := by
     linarith [covariantJetNormSq_add_le (I := I) (M := M) g 1 QBd
-        (domDomCongrSection (I := I) g lrPermA QAd +
+        (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QAd +
           (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QAd +
             (domDomCongrSection (I := I) g lrPermB QAd +
               domDomCongrSection (I := I) g lrPermC QAd))),
@@ -2522,7 +2522,7 @@ private theorem quad_pair_h1
       covariantJetNormSq (I := I) (M := M) g 1
         (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) QBd +
           (QBd +
-            (domDomCongrSection (I := I) g lrPermA QAd +
+            (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QAd +
               (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QAd +
                 (domDomCongrSection (I := I) g lrPermB QAd +
                   domDomCongrSection (I := I) g lrPermC QAd))))) := by
@@ -2536,7 +2536,7 @@ private theorem quad_pair_h1
       linarith [covariantJetNormSq_add_le (I := I) (M := M) g 1
           (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) QBd)
           (QBd +
-            (domDomCongrSection (I := I) g lrPermA QAd +
+            (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QAd +
               (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QAd +
                 (domDomCongrSection (I := I) g lrPermB QAd +
                   domDomCongrSection (I := I) g lrPermC QAd)))),
@@ -3474,7 +3474,7 @@ private theorem quadF_bdd_h1
         domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1)
             (connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gT) +
           (connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gT +
-            (domDomCongrSection (I := I) g lrPermA
+            (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour
                 (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gT) +
               (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2)
                   (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gT) +
@@ -3491,7 +3491,7 @@ private theorem quadF_bdd_h1
       covariantJetNormSq (I := I) (M := M) g 1 QB :=
     covariantJetNormSq_one_domDomCongrSection (I := I) (M := M) g _ _
   have hd3 : covariantJetNormSq (I := I) (M := M) g 1
-      (domDomCongrSection (I := I) g lrPermA QA) =
+      (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QA) =
       covariantJetNormSq (I := I) (M := M) g 1 QA :=
     covariantJetNormSq_one_domDomCongrSection (I := I) (M := M) g _ _
   have hd4 : covariantJetNormSq (I := I) (M := M) g 1
@@ -3528,7 +3528,7 @@ private theorem quadF_bdd_h1
           domDomCongrSection (I := I) g lrPermC QA),
       hd4, h56]
   have h3456 : covariantJetNormSq (I := I) (M := M) g 1
-      (domDomCongrSection (I := I) g lrPermA QA +
+      (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QA +
         (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QA +
           (domDomCongrSection (I := I) g lrPermB QA +
             domDomCongrSection (I := I) g lrPermC QA))) ≤
@@ -3537,14 +3537,14 @@ private theorem quadF_bdd_h1
           2 * (2 * (covariantJetNormSq (I := I) (M := M) g 1 QA +
             covariantJetNormSq (I := I) (M := M) g 1 QA))) := by
     linarith [covariantJetNormSq_add_le (I := I) (M := M) g 1
-        (domDomCongrSection (I := I) g lrPermA QA)
+        (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QA)
         (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QA +
           (domDomCongrSection (I := I) g lrPermB QA +
             domDomCongrSection (I := I) g lrPermC QA)),
       hd3, h456]
   have h23456 : covariantJetNormSq (I := I) (M := M) g 1
       (QB +
-        (domDomCongrSection (I := I) g lrPermA QA +
+        (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QA +
           (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QA +
             (domDomCongrSection (I := I) g lrPermB QA +
               domDomCongrSection (I := I) g lrPermC QA)))) ≤
@@ -3554,7 +3554,7 @@ private theorem quadF_bdd_h1
             2 * (2 * (covariantJetNormSq (I := I) (M := M) g 1 QA +
               covariantJetNormSq (I := I) (M := M) g 1 QA)))) := by
     linarith [covariantJetNormSq_add_le (I := I) (M := M) g 1 QB
-        (domDomCongrSection (I := I) g lrPermA QA +
+        (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QA +
           (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QA +
             (domDomCongrSection (I := I) g lrPermB QA +
               domDomCongrSection (I := I) g lrPermC QA))),
@@ -3569,7 +3569,7 @@ private theorem quadF_bdd_h1
         covariantJetNormSq (I := I) (M := M) g 1
           (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) QB +
             (QB +
-              (domDomCongrSection (I := I) g lrPermA QA +
+              (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QA +
                 (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QA +
                   (domDomCongrSection (I := I) g lrPermB QA +
                     domDomCongrSection (I := I) g lrPermC QA))))) := by
@@ -3583,7 +3583,7 @@ private theorem quadF_bdd_h1
         linarith [covariantJetNormSq_add_le (I := I) (M := M) g 1
             (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) QB)
             (QB +
-              (domDomCongrSection (I := I) g lrPermA QA +
+              (domDomCongrSection (I := I) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour QA +
                 (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) QA +
                   (domDomCongrSection (I := I) g lrPermB QA +
                     domDomCongrSection (I := I) g lrPermC QA)))),

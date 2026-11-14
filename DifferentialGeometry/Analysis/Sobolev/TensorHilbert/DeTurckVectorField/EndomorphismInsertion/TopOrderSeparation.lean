@@ -528,23 +528,23 @@ private theorem connectionDifference_L2_topsep
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
   have hAG : ∀ k : ℕ, k ≤ a + 2 →
-      MeasureTheory.Integrable (fun x => Combinatorics.antidiagonalTupleGrid
+      MeasureTheory.Integrable (fun x => Combinatorics.compositionGrid
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k)
           (riemannianVolumeMeasure (I := I) (M := M) g₀) ∧
-        (∫ x, Combinatorics.antidiagonalTupleGrid
+        (∫ x, Combinatorics.compositionGrid
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
           K k * (1 + ((k : ℝ) + 1) * R ^ 2) := by
     intro k hk
-    have hExpand : (fun x => Combinatorics.antidiagonalTupleGrid
+    have hExpand : (fun x => Combinatorics.compositionGrid
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k)
         = (fun x => ∑ m ∈ Finset.range (k + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple m k,
             ∏ i : Fin m, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e i) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (e i) P).toSection x)) := by
-      funext x; rw [Combinatorics.antidiagonalTupleGrid]
+      funext x; rw [Combinatorics.compositionGrid]
     rw [hExpand]
     obtain ⟨hint, hbd⟩ := hKint P hPball k
     refine ⟨hint, le_trans hbd ?_⟩

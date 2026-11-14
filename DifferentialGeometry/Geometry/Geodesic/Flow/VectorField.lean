@@ -108,17 +108,6 @@ theorem geodesicVectorFieldChart_fst
     exact hself_snd
   exact this
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [Module.Finite ℝ E] in
-private lemma tangentCoordChange_eq_chartTransitionAt [I.Boundaryless]
-    (x y : M) (z : M) :
-    tangentCoordChange I x y z =
-      chartTransitionAt (I := I) x y (extChartAt I x z) := by
-  rw [tangentCoordChange_def, chartTransitionAt_def, chartTransitionMap_def]
-  have h : (Set.range I : Set E) = Set.univ :=
-    ModelWithCorners.Boundaryless.range_eq_univ (I := I)
-  rw [h, fderivWithin_univ]
-
 private def applyJacobian (α : M) (p : TangentBundle I M) (z : E × E) : E :=
   chartTransitionAt (I := I) p.proj α z.1 z.2
 
@@ -337,19 +326,19 @@ theorem geodesicVectorFieldChart_eq_geodesicVectorField
       rw [show chartCoord (E := E) k
           (∑ k' : Fin (Module.finrank ℝ E),
             (∑ c : Fin (Module.finrank ℝ E),
-              chartTransitionJacobianEntry (I := I) α p.proj
+              Geodesic.chartTransitionAtEntry (I := I) α p.proj
                 (chartTransitionMap (I := I) p.proj α x₀) k' c *
                 (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
                   DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-                    (fun z => chartTransitionJacobianEntry (I := I) p.proj α z c j) x₀ *
+                    (fun z => Geodesic.chartTransitionAtEntry (I := I) p.proj α z c j) x₀ *
                     chartCoord (E := E) i pModel * chartCoord (E := E) j pModel)) •
               DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k') =
           ∑ c : Fin (Module.finrank ℝ E),
-              chartTransitionJacobianEntry (I := I) α p.proj
+              Geodesic.chartTransitionAtEntry (I := I) α p.proj
                 (chartTransitionMap (I := I) p.proj α x₀) k c *
                 (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
                   DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-                    (fun z => chartTransitionJacobianEntry (I := I) p.proj α z c j) x₀ *
+                    (fun z => Geodesic.chartTransitionAtEntry (I := I) p.proj α z c j) x₀ *
                     chartCoord (E := E) i pModel * chartCoord (E := E) j pModel) from ?_]
       · rw [hTx₀]
         refine Finset.sum_congr rfl (fun c _ => ?_)

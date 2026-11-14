@@ -723,7 +723,7 @@ theorem sharpFlatEndoCc_covariant_antidiagonal_bound
         (l : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + l) x
             ((iteratedCovGrad (I := I) g₀ 1 1 l (sharpFlatEndoCc (I := I) g₀ g₁)).toSection x) ≤
-          S l * Combinatorics.antidiagonalTupleGrid
+          S l * Combinatorics.compositionGrid
             (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
               ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x)) l := by
   classical
@@ -740,7 +740,7 @@ theorem sharpFlatEndoCc_covariant_antidiagonal_bound
     ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x) with hb_def
   have hb : ∀ j, 0 ≤ b j :=
     fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
-  have hgrid_nn : 0 ≤ Combinatorics.antidiagonalTupleGrid b l :=
+  have hgrid_nn : 0 ≤ Combinatorics.compositionGrid b l :=
     Combinatorics.antidiagonalTupleGrid_nonneg b hb l
   have hsplit : sharpFlatEndoCc (I := I) g₀ g₁ =
       endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) +
@@ -764,13 +764,13 @@ theorem sharpFlatEndoCc_covariant_antidiagonal_bound
       ((iteratedCovGrad (I := I) g₀ 1 1 l
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x) ≤
-      CD l * Combinatorics.antidiagonalTupleGrid b l :=
+      CD l * Combinatorics.compositionGrid b l :=
     hCD g₁ T htie hδ_le hδ0 hbound l x
   have hB : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + l) x
       ((iteratedCovGrad (I := I) g₀ 1 1 l
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀))).toSection x) ≤
-      cid * Combinatorics.antidiagonalTupleGrid b l := by
+      cid * Combinatorics.compositionGrid b l := by
     match l with
     | 0 =>
         rw [iteratedCovGrad_zero]
@@ -792,14 +792,14 @@ theorem sharpFlatEndoCc_covariant_antidiagonal_bound
           ((iteratedCovGrad (I := I) g₀ 1 1 l
             (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
               (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀))).toSection x)
-      ≤ 2 * (CD l * Combinatorics.antidiagonalTupleGrid b l) +
-          2 * (cid * Combinatorics.antidiagonalTupleGrid b l) := by
+      ≤ 2 * (CD l * Combinatorics.compositionGrid b l) +
+          2 * (cid * Combinatorics.compositionGrid b l) := by
         have h1 := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + l) x
           ((iteratedCovGrad (I := I) g₀ 1 1 l
             (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x)
         linarith
-    _ = (2 * CD l + 2 * cid) * Combinatorics.antidiagonalTupleGrid b l := by ring
+    _ = (2 * CD l + 2 * cid) * Combinatorics.compositionGrid b l := by ring
 
 theorem connectionDifferenceSection_covariant_antidiagonal_sum_bound
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -845,10 +845,10 @@ theorem connectionDifferenceSection_covariant_antidiagonal_sum_bound
       ((iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁)).toSection x)
     have h2_nn := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + l) x
       ((iteratedCovGrad (I := I) g₀ 1 1 l (sharpFlatEndoCc (I := I) g₀ g₁)).toSection x)
-    have hb_le_grid : b (i + 1) * Combinatorics.antidiagonalTupleGrid b l ≤
-        Combinatorics.antidiagonalTupleGrid b (l + (i + 1)) :=
+    have hb_le_grid : b (i + 1) * Combinatorics.compositionGrid b l ≤
+        Combinatorics.compositionGrid b (l + (i + 1)) :=
       Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb l (i + 1) (by omega)
-    have hgrid_le_G : Combinatorics.antidiagonalTupleGrid b (l + (i + 1)) ≤ G := by
+    have hgrid_le_G : Combinatorics.compositionGrid b (l + (i + 1)) ≤ G := by
       rw [hG_def]
       refine antidiagonalTupleGrid_le_partialSum b hb ?_
       rw [Finset.mem_range] at hi hl
@@ -857,12 +857,12 @@ theorem connectionDifferenceSection_covariant_antidiagonal_sum_bound
             ((iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁)).toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + l) x
             ((iteratedCovGrad (I := I) g₀ 1 1 l (sharpFlatEndoCc (I := I) g₀ g₁)).toSection x)
-        ≤ (10 * b (i + 1)) * (S l * Combinatorics.antidiagonalTupleGrid b l) :=
+        ≤ (10 * b (i + 1)) * (S l * Combinatorics.compositionGrid b l) :=
           mul_le_mul h1 h2 h2_nn (by
             have := hb (i + 1)
             positivity)
-      _ = (10 * S l) * (b (i + 1) * Combinatorics.antidiagonalTupleGrid b l) := by ring
-      _ ≤ (10 * S l) * Combinatorics.antidiagonalTupleGrid b (l + (i + 1)) := by
+      _ = (10 * S l) * (b (i + 1) * Combinatorics.compositionGrid b l) := by ring
+      _ ≤ (10 * S l) * Combinatorics.compositionGrid b (l + (i + 1)) := by
           refine mul_le_mul_of_nonneg_left hb_le_grid ?_
           have := hS_nn l
           positivity

@@ -954,7 +954,7 @@ private theorem covariantJetNormSq_connectionDifferenceQuadraticCurvatureTerm_de
     (hY : covariantJetNormSq (I := I) (M := M) g 2 Y ≤ K) :
     covariantJetNormSq (I := I) (M := M) g 2
         (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1) X + X +
-          domDomCongrSection (I := I) g lrPermA Y +
+          domDomCongrSection (I := I) g TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour Y +
           domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2) Y +
           domDomCongrSection (I := I) g lrPermB Y +
           domDomCongrSection (I := I) g lrPermC Y) ≤ 94 * K :=
@@ -1094,7 +1094,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_dif
       domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 1)
           (connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gU) +
         (connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gU) +
-        domDomCongrSection (I := I) g lrPermA
+        domDomCongrSection (I := I) g TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour
           (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gU) +
         domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 4) 2)
           (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gU) +

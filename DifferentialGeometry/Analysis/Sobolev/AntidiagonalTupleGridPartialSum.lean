@@ -11,7 +11,7 @@ open scoped BigOperators
 namespace DifferentialGeometry.Combinatorics
 
 def antidiagonalTupleGridPartialSum (b : ℕ → ℝ) (m : ℕ) : ℝ :=
-  ∑ k ∈ Finset.range m, Combinatorics.antidiagonalTupleGrid b k
+  ∑ k ∈ Finset.range m, Combinatorics.compositionGrid b k
 
 lemma antidiagonalTupleGridPartialSum_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (m : ℕ) :
     0 ≤ antidiagonalTupleGridPartialSum b m :=
@@ -24,28 +24,28 @@ private lemma antidiagonalTupleGridPartialSum_mono (b : ℕ → ℝ) (hb : ∀ j
 
 lemma one_le_antidiagonalTupleGridPartialSum (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {m : ℕ} (hm : 1 ≤ m) :
     1 ≤ antidiagonalTupleGridPartialSum b m := by
-  have h1 : Combinatorics.antidiagonalTupleGrid b 0 = 1 :=
+  have h1 : Combinatorics.compositionGrid b 0 = 1 :=
     Combinatorics.antidiagonalTupleGrid_zero b
   calc (1 : ℝ) = antidiagonalTupleGridPartialSum b 1 := by
         rw [antidiagonalTupleGridPartialSum, Finset.sum_range_one, h1]
     _ ≤ antidiagonalTupleGridPartialSum b m := antidiagonalTupleGridPartialSum_mono b hb hm
 
 lemma antidiagonalTupleGrid_le_partialSum (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {k m : ℕ} (h : k < m) :
-    Combinatorics.antidiagonalTupleGrid b k ≤ antidiagonalTupleGridPartialSum b m :=
+    Combinatorics.compositionGrid b k ≤ antidiagonalTupleGridPartialSum b m :=
   Finset.single_le_sum
-    (f := fun k' => Combinatorics.antidiagonalTupleGrid b k')
+    (f := fun k' => Combinatorics.compositionGrid b k')
     (fun k' _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k')
     (Finset.mem_range.mpr h)
 
 lemma single_le_antidiagonalTupleGridPartialSum (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) (hj : 1 ≤ j) :
-    b j ≤ Combinatorics.antidiagonalTupleGrid b j := by
+    b j ≤ Combinatorics.compositionGrid b j := by
   classical
   have hmem : (fun _ : Fin 1 => j) ∈ Finset.Nat.antidiagonalTuple 1 j := by
     rw [Finset.Nat.mem_antidiagonalTuple]
     simp
   have hprod : b j = ∏ m : Fin 1, b ((fun _ : Fin 1 => j) m) := by
     rw [Fin.prod_univ_one]
-  rw [hprod, Combinatorics.antidiagonalTupleGrid]
+  rw [hprod, Combinatorics.compositionGrid]
   have h1 : (∏ m : Fin 1, b ((fun _ : Fin 1 => j) m)) ≤
       ∑ e ∈ Finset.Nat.antidiagonalTuple 1 j, ∏ m : Fin 1, b (e m) :=
     Finset.single_le_sum (f := fun e : Fin 1 → ℕ => ∏ m : Fin 1, b (e m))
@@ -57,8 +57,8 @@ lemma single_le_antidiagonalTupleGridPartialSum (b : ℕ → ℝ) (hb : ∀ j, 0
     (Finset.mem_range.mpr (by omega : (1 : ℕ) < j + 1))
 
 def antidiagonalTuplePairCount (m1 m2 : ℕ) : ℝ :=
-  ∑ k1 ∈ Finset.range m1, ∑ k2 ∈ Finset.range m2, antidiagonalTupleGridCount k1 *
-    antidiagonalTupleGridCount k2
+  ∑ k1 ∈ Finset.range m1, ∑ k2 ∈ Finset.range m2, Combinatorics.compositionGridCount k1 *
+    Combinatorics.compositionGridCount k2
 
 lemma antidiagonalTuplePairCount_nonneg (m1 m2 : ℕ) : 0 ≤ antidiagonalTuplePairCount m1 m2 :=
   Finset.sum_nonneg fun k1 _ => Finset.sum_nonneg fun k2 _ =>
@@ -69,16 +69,16 @@ lemma antidiagonalTupleGridPartialSum_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 �
     antidiagonalTupleGridPartialSum b m1 * antidiagonalTupleGridPartialSum b m2 ≤
       antidiagonalTuplePairCount m1 m2 * antidiagonalTupleGridPartialSum b m3 := by
   classical
-  have hG_nn : ∀ k, 0 ≤ Combinatorics.antidiagonalTupleGrid b k :=
+  have hG_nn : ∀ k, 0 ≤ Combinatorics.compositionGrid b k :=
     fun k => Combinatorics.antidiagonalTupleGrid_nonneg b hb k
   rw [antidiagonalTupleGridPartialSum, antidiagonalTupleGridPartialSum, Finset.sum_mul]
   rw [antidiagonalTuplePairCount, Finset.sum_mul]
   refine Finset.sum_le_sum fun k1 hk1 => ?_
-  calc Combinatorics.antidiagonalTupleGrid b k1 *
-        ∑ k ∈ Finset.range m2, Combinatorics.antidiagonalTupleGrid b k
-      = ∑ k2 ∈ Finset.range m2, Combinatorics.antidiagonalTupleGrid b k1 *
-          Combinatorics.antidiagonalTupleGrid b k2 := by rw [Finset.mul_sum]
-    _ ≤ ∑ k2 ∈ Finset.range m2, (antidiagonalTupleGridCount k1 * antidiagonalTupleGridCount k2) *
+  calc Combinatorics.compositionGrid b k1 *
+        ∑ k ∈ Finset.range m2, Combinatorics.compositionGrid b k
+      = ∑ k2 ∈ Finset.range m2, Combinatorics.compositionGrid b k1 *
+          Combinatorics.compositionGrid b k2 := by rw [Finset.mul_sum]
+    _ ≤ ∑ k2 ∈ Finset.range m2, (Combinatorics.compositionGridCount k1 * Combinatorics.compositionGridCount k2) *
           antidiagonalTupleGridPartialSum b m3 := by
         refine Finset.sum_le_sum fun k2 hk2 => ?_
         refine le_trans (antidiagonalTupleGrid_mul_le b hb k1 k2) ?_
@@ -87,7 +87,7 @@ lemma antidiagonalTupleGridPartialSum_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 �
         refine antidiagonalTupleGrid_le_partialSum b hb ?_
         rw [Finset.mem_range] at hk1 hk2
         omega
-    _ = (∑ k2 ∈ Finset.range m2, antidiagonalTupleGridCount k1 * antidiagonalTupleGridCount k2) *
+    _ = (∑ k2 ∈ Finset.range m2, Combinatorics.compositionGridCount k1 * Combinatorics.compositionGridCount k2) *
           antidiagonalTupleGridPartialSum b m3 := by
         rw [Finset.sum_mul]
 

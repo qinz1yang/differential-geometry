@@ -71,7 +71,7 @@ theorem connSec_h1_uniform
   refine hlow g₀ hEq hjet1 hjet2 P
     (connectionDifferenceSection (I := I) g₁ g₀) R hR hP ?_
   intro i _ x
-  simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGrid] using
+  simpa only [lowJetGrid, Combinatorics.compositionGrid] using
     hpt g₀ g₁ P htie hδ_le hδ_nonneg hbound i x
 
 theorem insert_h1_uniform

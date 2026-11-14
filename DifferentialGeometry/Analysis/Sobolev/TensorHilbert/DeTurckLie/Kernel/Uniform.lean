@@ -398,9 +398,9 @@ private theorem sym_grid_of_conn
               (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) ≤ b (m + 1) :=
           DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le
             (I := I) (M := M) g₀ T (m + 1) x
-        have h2 : b (m + 1) ≤ Combinatorics.antidiagonalTupleGrid b (m + 1) :=
+        have h2 : b (m + 1) ≤ Combinatorics.compositionGrid b (m + 1) :=
           single_le_antidiagonalTupleGridPartialSum b hb (m + 1) (by omega)
-        have h3 : Combinatorics.antidiagonalTupleGrid b (m + 1) ≤
+        have h3 : Combinatorics.compositionGrid b (m + 1) ≤
             antidiagonalTupleGridPartialSum b ((m + 1) + 1) :=
           antidiagonalTupleGrid_le_partialSum b hb (by omega)
         have hfac1 : (1 : ℝ) ≤ fr ^ 2 * δ₀ ^ 2 + 1 :=

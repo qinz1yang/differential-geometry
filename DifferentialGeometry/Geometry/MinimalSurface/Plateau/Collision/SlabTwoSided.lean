@@ -14,15 +14,15 @@ open scoped Topology
 namespace DifferentialGeometry.Geometry
 
 def slabSec (τj : ℂ → ℝ) (b : Bool) (p : ℂ × ℝ) : ℂ × ℝ :=
-  (p.1, p.2 + bsgn b * τj p.1)
+  (p.1, p.2 + Topology.boolSign b * τj p.1)
 
 theorem continuous_slabSec {τj : ℂ → ℝ} (hτ : Continuous τj) (b : Bool) :
     Continuous (slabSec τj b) :=
   continuous_fst.prodMk (continuous_snd.add (continuous_const.mul (hτ.comp continuous_fst)))
 
-theorem bsgn_true : bsgn true = 1 := rfl
+theorem bsgn_true : Topology.boolSign true = 1 := rfl
 
-theorem bsgn_false : bsgn false = -1 := rfl
+theorem bsgn_false : Topology.boolSign false = -1 := rfl
 
 section Model
 

@@ -121,7 +121,7 @@ lemma secondMetricPairTraceOperator_apply_toModel (X : SmoothCcTensor g₀ 0 4) 
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
             (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X))).toSection x) D) v =
       ∑ b : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel D
@@ -308,7 +308,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_movingMetricDoubleTraceField_
       rw [show (∑ n ∈ Finset.range (u₂ + 1),
           ∑ e ∈ Finset.Nat.antidiagonalTuple n u₂,
             ∏ m : Fin n, b (e m)) =
-          Combinatorics.antidiagonalTupleGrid b u₂ from rfl]
+          Combinatorics.compositionGrid b u₂ from rfl]
       exact Combinatorics.antidiagonalTupleGrid_le_boundedFactorGridWindow b hb_nn
         (by omega) (by omega)
     calc (Module.finrank ℝ E : ℝ) ^ (s + 1) *

@@ -104,7 +104,7 @@ private theorem deTurckLieFirstOrderBackgroundLoweredConnectionDifference_backgr
 private noncomputable def deTurckLieFirstOrderBackgroundRaisedConnectionDifference
     (g gT gB : SmoothRiemannianMetric I M) : SmoothCcTensor g 1 2 :=
   cometricRaiseSlot0Field (I := I) (M := M) g 1
-    (domDomCongrSection (I := I) g lieFirstOrderRhoSlot0
+    (domDomCongrSection (I := I) g Geometry.Connection.connectionDifferenceLowOrderPermutation
       (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gT gB))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -118,7 +118,7 @@ private theorem deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgro
     deTurckLieFirstOrderBackgroundRaisedConnectionDifference (I := I) (M := M) g gT gB -
         deTurckLieFirstOrderBackgroundRaisedConnectionDifference (I := I) (M := M) g gT g =
       cometricRaiseSlot0Field (I := I) (M := M) g 1
-        (domDomCongrSection (I := I) g lieFirstOrderRhoSlot0
+        (domDomCongrSection (I := I) g Geometry.Connection.connectionDifferenceLowOrderPermutation
           (-lieCorrectionZeroKappa (I := I) (M := M) g g gB -
             lieCorrectionZeroPbLow (I := I) (M := M) g T g gB)) := by
   simp only [deTurckLieFirstOrderBackgroundRaisedConnectionDifference]
@@ -139,7 +139,7 @@ private theorem deTurckLieFirstOrderBackgroundCoefficientDifference_eq_comp
         (deTurckLieFirstOrderBackgroundRaisedConnectionDifference (I := I) (M := M) g gT gB -
           deTurckLieFirstOrderBackgroundRaisedConnectionDifference (I := I) (M := M) g gT g)
         (sharpFlatEndoCc (I := I) g gT) := by
-  simp only [deTurckLieFirstOrderBackgroundCoefficientDifference, deTurckLieFirstOrderBackgroundRaisedConnectionDifference, deTurckLieFirstOrderBackgroundCoefficient, lieFirstOrderRhoSlot0]
+  simp only [deTurckLieFirstOrderBackgroundCoefficientDifference, deTurckLieFirstOrderBackgroundRaisedConnectionDifference, deTurckLieFirstOrderBackgroundCoefficient, Geometry.Connection.connectionDifferenceLowOrderPermutation]
   rw [operatorFieldComposition_sub_left]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -158,7 +158,7 @@ private theorem deTurckLieFirstOrderBackgroundRaisedConnectionDifference_differe
       (deTurckLieFirstOrderBackgroundRaisedConnectionDifference (I := I) (M := M) g gU gB -
         deTurckLieFirstOrderBackgroundRaisedConnectionDifference (I := I) (M := M) g gU g) =
       cometricRaiseSlot0Field (I := I) (M := M) g 1
-        (domDomCongrSection (I := I) g lieFirstOrderRhoSlot0
+        (domDomCongrSection (I := I) g Geometry.Connection.connectionDifferenceLowOrderPermutation
           (-lieCorrectionZeroPbLow (I := I) (M := M) g (T - U) g gB)) := by
   rw [deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gT gB T hTtie,
     deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gU gB U hUtie]
@@ -301,10 +301,10 @@ private theorem exists_deTurckLieFirstOrderBackgroundRaisedConnectionDifference_
   have hLT : covariantJetNormSq (I := I) (M := M) g 2 LT ≤ L ^ 2 := by
     rw [show LT =
         cometricRaiseSlot0Field (I := I) (M := M) g 1
-          (domDomCongrSection (I := I) g lieFirstOrderRhoSlot0 (F - PbT)) by
+          (domDomCongrSection (I := I) g Geometry.Connection.connectionDifferenceLowOrderPermutation (F - PbT)) by
       simpa only [LT, F, PbT] using
         deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gT gB T hTtie]
-    rw [covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0 (F - PbT)]
+    rw [covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation (F - PbT)]
     calc
       covariantJetNormSq (I := I) (M := M) g 2 (F - PbT) =
           covariantJetNormSq (I := I) (M := M) g 2 (F + -PbT) := by
@@ -327,11 +327,11 @@ private theorem exists_deTurckLieFirstOrderBackgroundRaisedConnectionDifference_
       (D * N) ^ 2 := by
     rw [show LT - LU =
         cometricRaiseSlot0Field (I := I) (M := M) g 1
-          (domDomCongrSection (I := I) g lieFirstOrderRhoSlot0
+          (domDomCongrSection (I := I) g Geometry.Connection.connectionDifferenceLowOrderPermutation
             (-lieCorrectionZeroPbLow (I := I) (M := M) g (T - U) g gB)) by
       simpa only [LT, LU] using
         deTurckLieFirstOrderBackgroundRaisedConnectionDifference_difference (I := I) (M := M) g gT gU gB T U hTtie hUtie]
-    rw [covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0,
+    rw [covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation,
       covariantJetNormSq_neg (I := I) (M := M) g 2]
     exact hPbD
   simpa only [LT, LU, N] using And.intro hLT hLD
@@ -575,8 +575,8 @@ private theorem deTurckLieFirstOrderCoefficient_backgroundDifference_decompositi
     (g gm gB : SmoothRiemannianMetric I M) :
     deTurckLieFirstOrderCoeff (I := I) (M := M) g gm gB -
         deTurckLieFirstOrderCoeff (I := I) (M := M) g gm g =
-      lieFirstOrderPiece (I := I) (M := M) g gm lieFirstOrderSigmaC
-          lieFirstOrderRhoSlot0 (lieFirstOrderFixCd (I := I) (M := M) g gB) +
+      lieFirstOrderPiece (I := I) (M := M) g gm Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
+          Geometry.Connection.connectionDifferenceLowOrderPermutation (lieFirstOrderFixCd (I := I) (M := M) g gB) +
         lieFirstOrderPiece (I := I) (M := M) g gm lieFirstOrderSigmaA
           (Equiv.refl (Fin 3)) (deTurckLieFirstOrderBackgroundCoefficientDifference (I := I) (M := M) g gm gB) +
         lieFirstOrderPiece (I := I) (M := M) g gm lieFirstOrderSigmaASwap
@@ -590,8 +590,8 @@ private theorem deTurckLieFirstOrderCoefficient_backgroundDifference_decompositi
     deTurckLieTraceCoeffPiece_add (I := I) (M := M)]
   unfold deTurckLieFirstOrderBackgroundCoefficientDifference
   change _ =
-    deTurckLieTraceCoeffPiece (I := I) (M := M) g gm lieFirstOrderSigmaC
-        lieFirstOrderRhoSlot0 (lieFirstOrderFixCd (I := I) (M := M) g gB) +
+    deTurckLieTraceCoeffPiece (I := I) (M := M) g gm Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
+        Geometry.Connection.connectionDifferenceLowOrderPermutation (lieFirstOrderFixCd (I := I) (M := M) g gB) +
       deTurckLieTraceCoeffPiece (I := I) (M := M) g gm lieFirstOrderSigmaA
         (Equiv.refl (Fin 3))
           (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g gm gB -
@@ -706,10 +706,10 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
       (L R) ^ 2 := by
     rw [show Left =
         cometricRaiseSlot0Field (I := I) (M := M) g 1
-          (domDomCongrSection (I := I) g lieFirstOrderRhoSlot0
+          (domDomCongrSection (I := I) g Geometry.Connection.connectionDifferenceLowOrderPermutation
             (CovFix - Pb)) by
       exact deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gm gBase P htie]
-    rw [covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0 (CovFix - Pb)]
+    rw [covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation (CovFix - Pb)]
     calc
       covariantJetNormSq (I := I) (M := M) g 2 (CovFix - Pb) =
           covariantJetNormSq (I := I) (M := M) g 2 (CovFix + -Pb) := by
@@ -733,8 +733,8 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
         (hL R hR) (hBs R hR)
         hLeft hSharp
   let V0 : SmoothCcTensor g 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g gm lieFirstOrderSigmaC
-      lieFirstOrderRhoSlot0 Fix
+    lieFirstOrderPiece (I := I) (M := M) g gm Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
+      Geometry.Connection.connectionDifferenceLowOrderPermutation Fix
   let V1 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gm lieFirstOrderSigmaA
       (Equiv.refl (Fin 3)) Psi
@@ -742,9 +742,9 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
     lieFirstOrderPiece (I := I) (M := M) g gm lieFirstOrderSigmaASwap
       (Equiv.refl (Fin 3)) Psi
   have hV0 : covariantJetNormSq (I := I) (M := M) g 2 V0 ≤ (Qfix R) ^ 2 := by
-    exact hpiece g hEq hjet1 hjet2 gm lieFirstOrderSigmaC lieFirstOrderRhoSlot0 Fix
+    exact hpiece g hEq hjet1 hjet2 gm Analysis.Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation Fix
         (Bt R) Fm (hBt R hR) hFm
-        (hTrace lieFirstOrderSigmaC) hFix
+        (hTrace Analysis.Spectral.ricciQuadraticPermutationSwapBlocks) hFix
   have hV1 : covariantJetNormSq (I := I) (M := M) g 2 V1 ≤ (Qpsi R) ^ 2 := by
     exact hpiece g hEq hjet1 hjet2 gm lieFirstOrderSigmaA (Equiv.refl (Fin 3)) Psi
         (Bt R) (Ppsi R) (hBt R hR) (hPpsi R hR)
@@ -1158,10 +1158,10 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
   have hFs : covariantJetNormSq (I := I) (M := M) g 2 F ≤ F0 ^ 2 :=
     hF0sq.symm.le
   let V0 : SmoothCcTensor g 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaC
-        lieFirstOrderRhoSlot0 F -
-      lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaC
-        lieFirstOrderRhoSlot0 F
+    lieFirstOrderPiece (I := I) (M := M) g gT Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
+        Geometry.Connection.connectionDifferenceLowOrderPermutation F -
+      lieFirstOrderPiece (I := I) (M := M) g gU Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
+        Geometry.Connection.connectionDifferenceLowOrderPermutation F
   let V1 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaA
         (Equiv.refl (Fin 3)) PT -
@@ -1182,9 +1182,9 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
     positivity
   have hV0 : covariantJetNormSq (I := I) (M := M) g 2 V0 ≤ Z0 ^ 2 := by
     simpa only [V0, Z0] using
-      hpiece gT gU lieFirstOrderSigmaC lieFirstOrderRhoSlot0 F F
+      hpiece gT gU Analysis.Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation F F
         Tb (Ct * N) F0 0 hTb (mul_nonneg hCt hN) hF0
-        (by norm_num) (hTrU lieFirstOrderSigmaC) (hTrD lieFirstOrderSigmaC)
+        (by norm_num) (hTrU Analysis.Spectral.ricciQuadraticPermutationSwapBlocks) (hTrD Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
         hFs hFF
   have hV1 : covariantJetNormSq (I := I) (M := M) g 2 V1 ≤ Z1 ^ 2 := by
     simpa only [V1, Z1] using

@@ -91,7 +91,7 @@ theorem bilinear_carleson_boundOn
     (hK : ∀ t x, 0 < t → t ≤ T → ‖B (t, x)‖ ≤ K)
     (hK0 : 0 ≤ K)
     (hae : AEStronglyMeasurable (fun z ↦ B z (d₁ z) (d₂ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (h₁ : GradientCarlesonBound T C₁ d₁) (h₂ : GradientCarlesonBound T C₂ d₂) :
     SourceCarlesonBound T (ENNReal.ofReal K * (C₁ + C₂))
       (fun z ↦ B z (d₁ z) (d₂ z)) := by
@@ -144,11 +144,11 @@ theorem harmonicMapFlowStateQuadraticSourceCarlesonBound
     (hp₁ : PathUniformBound T R p₁)
     (hpΔ : PathUniformBound T Dp (fun z ↦ p₁ z - p₂ z))
     (hae₁ : AEStronglyMeasurable
-      (fun z ↦ Q z (p₁ z) (d₁ z - d₂ z) (d₁ z)) spaceTimeVolume)
+      (fun z ↦ Q z (p₁ z) (d₁ z - d₂ z) (d₁ z)) Euclidean.kochLammVolume)
     (hae₂ : AEStronglyMeasurable
-      (fun z ↦ Q z (p₁ z) (d₂ z) (d₁ z - d₂ z)) spaceTimeVolume)
+      (fun z ↦ Q z (p₁ z) (d₂ z) (d₁ z - d₂ z)) Euclidean.kochLammVolume)
     (hae₃ : AEStronglyMeasurable
-      (fun z ↦ (Q z (p₁ z) - Q z (p₂ z)) (d₂ z) (d₂ z)) spaceTimeVolume)
+      (fun z ↦ (Q z (p₁ z) - Q z (p₂ z)) (d₂ z) (d₂ z)) Euclidean.kochLammVolume)
     (hd₁ : GradientCarlesonBound T C₁ d₁) (hd₂ : GradientCarlesonBound T C₂ d₂)
     (hdΔ : GradientCarlesonBound T CΔ (fun z ↦ d₁ z - d₂ z)) :
     SourceCarlesonBound T

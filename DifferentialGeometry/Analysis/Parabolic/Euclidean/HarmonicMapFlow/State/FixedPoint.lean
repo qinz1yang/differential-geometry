@@ -35,16 +35,16 @@ structure HarmonicMapFlowStateMeasurability
     (path : X → ℝ × V → F) (grad : X → ℝ × V → G) : Prop where
   state_grad : ∀ u v, AEStronglyMeasurable
     (fun z ↦ A z (path u z) (grad u z - grad v z))
-      (spaceTimeVolume : Measure (ℝ × V))
+      (Euclidean.kochLammVolume : Measure (ℝ × V))
   state_value : ∀ u v, AEStronglyMeasurable
     (fun z ↦ (A z (path u z) - A z (path v z)) (grad v z))
-      (spaceTimeVolume : Measure (ℝ × V))
+      (Euclidean.kochLammVolume : Measure (ℝ × V))
   quad_left : ∀ u v, AEStronglyMeasurable
     (fun z ↦ Q z (grad u z - grad v z) (grad u z))
-      (spaceTimeVolume : Measure (ℝ × V))
+      (Euclidean.kochLammVolume : Measure (ℝ × V))
   quad_right : ∀ u v, AEStronglyMeasurable
     (fun z ↦ Q z (grad v z) (grad u z - grad v z))
-      (spaceTimeVolume : Measure (ℝ × V))
+      (Euclidean.kochLammVolume : Measure (ℝ × V))
 
 namespace HeatRoughBound
 

@@ -130,7 +130,7 @@ omit [InnerProductSpace ℝ V]
   [Nontrivial V] in
 theorem ballCylinder_subset {t : ℝ} (ht : 0 < t) (c : V) :
     (Set.Ioc 0 (t / 2) ×ˢ Metric.ball c (heatScale t)) ⊆
-      forwardParabolicCylinder c (heatScale t) := by
+      Euclidean.kochLammCylinder c (heatScale t) := by
   rintro z ⟨hzs, hzy⟩
   refine ⟨⟨hzs.1, ?_⟩, hzy⟩
   have hhalf : t / 2 ≤ t := by linarith
@@ -139,7 +139,7 @@ theorem ballCylinder_subset {t : ℝ} (ht : 0 < t) (c : V) :
 def shellMass (t : ℝ) (f : ℝ × V → F) (x : V) (k : ℕ) : ℝ≥0∞ :=
   ∫⁻ z in shellCylinder t x k,
     ‖heatKernel (t - z.1) (x - z.2) • f z‖ₑ
-      ∂(spaceTimeVolume : Measure (ℝ × V))
+      ∂(Euclidean.kochLammVolume : Measure (ℝ × V))
 
 theorem nat_sq_ge (k : ℕ) : (k : ℝ) ≤ (k : ℝ) ^ 2 := by
   cases k with
@@ -178,14 +178,14 @@ theorem shellMass_le {T t : ℝ} {C : ℝ≥0∞}
     simpa [heatScale, Real.sq_sqrt ht.le] using htT
   have hsource :
       ∫⁻ z in shellCylinder t x k, ENNReal.ofReal ‖f z‖
-          ∂(spaceTimeVolume : Measure (ℝ × V)) ≤
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) ≤
         (s.card : ℝ≥0∞) *
           (C * ENNReal.ofReal (rho ^ Module.finrank ℝ V)) := by
     calc
       (∫⁻ z in shellCylinder t x k, ENNReal.ofReal ‖f z‖
-          ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) ≤
           ∑ c ∈ s, ∫⁻ z in U c, ENNReal.ofReal ‖f z‖
-            ∂(spaceTimeVolume : Measure (ℝ × V)) :=
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
         DeGiorgi.lintegralOn_le_sum_lintegralOn_of_finite_cover hcylCover
       _ ≤ ∑ c ∈ s,
           C * ENNReal.ofReal (rho ^ Module.finrank ℝ V) := by
@@ -229,7 +229,7 @@ theorem shellMass_le {T t : ℝ} {C : ℝ≥0∞}
       _ = ENNReal.ofReal K * ENNReal.ofReal ‖f z‖ :=
         ENNReal.ofReal_mul hK0
   have hm : AEMeasurable (fun z : ℝ × V ↦ ENNReal.ofReal ‖f z‖)
-      ((spaceTimeVolume : Measure (ℝ × V)).restrict (shellCylinder t x k)) :=
+      ((Euclidean.kochLammVolume : Measure (ℝ × V)).restrict (shellCylinder t x k)) :=
     (hsrc.ae.norm.aemeasurable.ennreal_ofReal).mono_measure
       Measure.restrict_le_self
   have hraw : shellMass t f x k ≤
@@ -240,16 +240,16 @@ theorem shellMass_le {T t : ℝ} {C : ℝ≥0∞}
     calc
       (∫⁻ z in shellCylinder t x k,
           ‖heatKernel (t - z.1) (x - z.2) • f z‖ₑ
-            ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) ≤
           ∫⁻ z in shellCylinder t x k,
             ENNReal.ofReal K * ENNReal.ofReal ‖f z‖
-              ∂(spaceTimeVolume : Measure (ℝ × V)) := by
+              ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) := by
         apply lintegral_mono_ae
         filter_upwards [ae_restrict_mem (shellCylinder_measurable t x k)] with z hz
         exact hpoint z hz
       _ = ENNReal.ofReal K *
           (∫⁻ z in shellCylinder t x k, ENNReal.ofReal ‖f z‖
-            ∂(spaceTimeVolume : Measure (ℝ × V))) := by
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) := by
         rw [lintegral_const_mul'' _ hm]
       _ ≤ ENNReal.ofReal K *
           ((s.card : ℝ≥0∞) *
@@ -322,7 +322,7 @@ theorem shellMass_le {T t : ℝ} {C : ℝ≥0∞}
 def heatEarly0 (t : ℝ) (f : ℝ × V → F) (x : V) : F :=
   ∫ z in (Set.Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)),
     heatKernel (t - z.1) (x - z.2) • f z
-      ∂(spaceTimeVolume : Measure (ℝ × V))
+      ∂(Euclidean.kochLammVolume : Measure (ℝ × V))
 
 omit [CompleteSpace F] in
 theorem heatEarly0_norm {T t : ℝ} {C : ℝ≥0∞}
@@ -335,15 +335,15 @@ theorem heatEarly0_norm {T t : ℝ} {C : ℝ≥0∞}
   calc
     ‖∫ z in (Set.Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)),
         heatKernel (t - z.1) (x - z.2) • f z
-          ∂(spaceTimeVolume : Measure (ℝ × V))‖ₑ ≤
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V))‖ₑ ≤
       ∫⁻ z in (Set.Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)), q z
-        ∂(spaceTimeVolume : Measure (ℝ × V)) :=
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
       enorm_integral_le_lintegral_enorm _
     _ ≤ ∫⁻ z in (⋃ k : ℕ, shellCylinder t x k), q z
-        ∂(spaceTimeVolume : Measure (ℝ × V)) :=
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
       lintegral_mono_set (earlySlab_sub ht x)
     _ ≤ ∑' k : ℕ, ∫⁻ z in shellCylinder t x k, q z
-        ∂(spaceTimeVolume : Measure (ℝ × V)) :=
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
       lintegral_iUnion_le _ _
     _ = ∑' k : ℕ, shellMass t f x k := by rfl
     _ ≤ ∑' k : ℕ,

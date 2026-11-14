@@ -51,7 +51,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
             ((iteratedCovGrad (I := I) g₀ (p + 2) p i
               (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ p σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k := by
   classical
@@ -86,14 +86,14 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
       ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)
   let G : ℝ := ∑ k ∈ Finset.range (i + 1),
-    Combinatorics.antidiagonalTupleGrid b k
+    Combinatorics.compositionGrid b k
   have hb : ∀ j, 0 ≤ b j := fun j =>
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
   have hG_nn : 0 ≤ G := Finset.sum_nonneg fun k _ =>
     Combinatorics.antidiagonalTupleGrid_nonneg b hb k
   have hG_one : (1 : ℝ) ≤ G := by
     calc
-      (1 : ℝ) = Combinatorics.antidiagonalTupleGrid b 0 :=
+      (1 : ℝ) = Combinatorics.compositionGrid b 0 :=
         (Combinatorics.antidiagonalTupleGrid_zero b).symm
       _ ≤ G := Finset.single_le_sum
         (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
@@ -104,17 +104,17 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
   have hW : ∀ l : ℕ,
       riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
           ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection x) ≤
-        fr ^ (p + 1) * (CD l * Combinatorics.antidiagonalTupleGrid b l) := by
+        fr ^ (p + 1) * (CD l * Combinatorics.compositionGrid b l) := by
     intro l
     refine le_trans
       (riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
         (I := I) (M := M) g₀ (p + 1)
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) l x) ?_
     refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hfr (p + 1))
-    simpa only [b, Combinatorics.antidiagonalTupleGrid] using
+    simpa only [b, Combinatorics.compositionGrid] using
       hCD g₁ P htie hδ_le hδ_nonneg hbound l x
   have hgrid_le : ∀ l, l < i + 1 →
-      Combinatorics.antidiagonalTupleGrid b l ≤ G := by
+      Combinatorics.compositionGrid b l ≤ G := by
     intro l hl
     exact Finset.single_le_sum
       (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
@@ -140,7 +140,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
         have := Finset.mem_range.mp hl
         omega
       calc
-        _ ≤ fr ^ (p + 1) * (CD l * Combinatorics.antidiagonalTupleGrid b l) := hW l
+        _ ≤ fr ^ (p + 1) * (CD l * Combinatorics.compositionGrid b l) := hW l
         _ ≤ fr ^ (p + 1) * (CD l * G) := by
           exact mul_le_mul_of_nonneg_left
             (mul_le_mul_of_nonneg_left (hgrid_le l hli) (hCD_nn l))
@@ -221,7 +221,7 @@ theorem lieCorrectionZeroTr_two_pointwise_antidiagonalGrid_le
             ((iteratedCovGrad (I := I) g₀ 4 2 i
               (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k := by
   simpa only [Nat.reduceAdd] using

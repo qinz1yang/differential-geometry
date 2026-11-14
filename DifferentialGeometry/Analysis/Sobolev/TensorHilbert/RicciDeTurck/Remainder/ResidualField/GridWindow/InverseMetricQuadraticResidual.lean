@@ -876,7 +876,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_gInvDiffQuadResidualInputSymm_grid
         CA j * Combinatorics.boundedFactorGridWindow b (j + 1) (j + 2) := by
       intro j
       have h := hCA g₁ P htie hδ_le hδ0 hbound j x
-      have heq : (∑ k ∈ Finset.range (j + 2), Combinatorics.antidiagonalTupleGrid b k) =
+      have heq : (∑ k ∈ Finset.range (j + 2), Combinatorics.compositionGrid b k) =
           Combinatorics.boundedFactorGridWindow b (j + 1) (j + 2) := by
         rw [Combinatorics.boundedFactorGridWindow]
         refine Finset.sum_congr rfl fun k hk => ?_

@@ -38,7 +38,7 @@ theorem kochLammSourceZero_sourceCarlesonBound {T : ℝ} {A₁ A_q : ℝ≥0}
     {f : ℝ × V → F} (h : KochLammSourceZero T A₁ A_q f) :
     SourceCarlesonBound T (A₁ : ℝ≥0∞) f := by
   refine ⟨?_, ?_⟩
-  · simpa [kochLammVolume, spaceTimeVolume] using h.ae
+  · simpa [kochLammVolume, Euclidean.kochLammVolume] using h.ae
   · intro x R hR hRT
     have hb := h.local_l1 x R hR hRT
     have hs0 : kochLammL1Scale (V := V) R ≠ 0 := by
@@ -48,7 +48,7 @@ theorem kochLammSourceZero_sourceCarlesonBound {T : ℝ} {A₁ A_q : ℝ≥0}
     have hi := (ENNReal.mul_le_iff_le_inv hs0 hsT).mp hb
     rw [kochLammL1Scale_inv (V := V) hR] at hi
     rw [eLpNorm_one_eq_lintegral_enorm h.ae.restrict] at hi
-    simpa [sourceCarlesonMass, forwardParabolicCylinder, kochLammCylinder, spaceTimeVolume, kochLammVolume, mul_comm,
+    simpa [sourceCarlesonMass, Euclidean.kochLammCylinder, kochLammCylinder, Euclidean.kochLammVolume, kochLammVolume, mul_comm,
       ofReal_norm] using hi
 
 omit [CompleteSpace F] in

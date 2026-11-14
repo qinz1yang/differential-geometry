@@ -109,7 +109,7 @@ lemma toModel_unitValue_ccTensor02Symm_abs_le (g₀ : SmoothRiemannianMetric I M
 
 private def curvatureDecompositionSlotPerm (σ : Equiv.Perm (Fin 4)) : Equiv.Perm (Fin 6) :=
   ((finSumFinEquiv (m := 4) (n := 2)).permCongr
-    (Equiv.sumCongr σ (Equiv.refl (Fin 2)))).trans termPairTraceSlotPerm6
+    (Equiv.sumCongr σ (Equiv.refl (Fin 2)))).trans CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
 
 private lemma curvatureDecompositionSlotPerm_castAdd (σ : Equiv.Perm (Fin 4)) (j : Fin 4) :
     curvatureDecompositionSlotPerm σ (Fin.castAdd 2 j) = (![1, 3, 4, 5] : Fin 4 → Fin 6) (σ j) := by
@@ -120,7 +120,7 @@ private lemma curvatureDecompositionSlotPerm_castAdd (σ : Equiv.Perm (Fin 4)) (
     rfl
   rw [curvatureDecompositionSlotPerm, Equiv.trans_apply, hpad]
   exact (by decide : ∀ k : Fin 4,
-    termPairTraceSlotPerm6 (Fin.castAdd 2 k) = (![1, 3, 4, 5] : Fin 4 → Fin 6) k) (σ j)
+    CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation (Fin.castAdd 2 k) = (![1, 3, 4, 5] : Fin 4 → Fin 6) k) (σ j)
 
 private lemma curvatureDecompositionSlotPerm_natAdd (σ : Equiv.Perm (Fin 4)) (k : Fin 2) :
     curvatureDecompositionSlotPerm σ (Fin.natAdd 4 k) = (![0, 2] : Fin 2 → Fin 6) k := by
@@ -131,7 +131,7 @@ private lemma curvatureDecompositionSlotPerm_natAdd (σ : Equiv.Perm (Fin 4)) (k
     rfl
   rw [curvatureDecompositionSlotPerm, Equiv.trans_apply, hpad]
   exact (by decide : ∀ k' : Fin 2,
-    termPairTraceSlotPerm6 (Fin.natAdd 4 k') = (![0, 2] : Fin 2 → Fin 6) k') k
+    CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation (Fin.natAdd 4 k') = (![0, 2] : Fin 2 → Fin 6) k') k
 
 private lemma curvatureDecomposition_pairTrace_slotTuple {X : Type*}
     (a b : X) (v : Fin 2 → X) (k : Fin 4) :
@@ -240,7 +240,7 @@ lemma antidiagonalTupleGridWindow_mono (b b' : ℕ → ℝ) (hb : ∀ j, 0 ≤ b
       Combinatorics.antidiagonalTupleGridWindow b' w := by
   rw [Combinatorics.antidiagonalTupleGridWindow, Combinatorics.antidiagonalTupleGridWindow]
   refine Finset.sum_le_sum fun k _ => ?_
-  rw [Combinatorics.antidiagonalTupleGrid, Combinatorics.antidiagonalTupleGrid]
+  rw [Combinatorics.compositionGrid, Combinatorics.compositionGrid]
   refine Finset.sum_le_sum fun n _ => ?_
   refine Finset.sum_le_sum fun e _ => ?_
   exact Finset.prod_le_prod₀ (fun m _ => hb (e m)) (fun m _ => hbb (e m))
@@ -442,9 +442,9 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
           mul_nonneg (sq_nonneg _) (sq_nonneg _)
         simpa only [mul_one] using mul_le_mul_of_nonneg_left hone hcs_nn
       · have hsymm := Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ S l x
-        have hsingle : b l ≤ Combinatorics.antidiagonalTupleGrid b l :=
+        have hsingle : b l ≤ Combinatorics.compositionGrid b l :=
           Combinatorics.single_le_antidiagonalTupleGridPartialSum b hb l hl1
-        have hgw : Combinatorics.antidiagonalTupleGrid b l ≤
+        have hgw : Combinatorics.compositionGrid b l ≤
             Combinatorics.antidiagonalTupleGridWindow b (l + 2) :=
           Combinatorics.antidiagonalTupleGrid_le_window b hb (by omega)
         have hCSl : CS l = 1 := by
@@ -551,7 +551,7 @@ private theorem iteratedCovGrad_normSq_tameEnvelope_of_gridWindow_rank42
   refine ⟨Kg, hKg_nn, ?_⟩
   intro P hPball i C hC V hpt
   let F : ℕ → M → ℝ := fun k x =>
-    Combinatorics.antidiagonalTupleGrid
+    Combinatorics.compositionGrid
       (fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
         ((iteratedCovGrad (I := I) g₀ 0 2 l' P).toSection x)) k
   have hF_each : ∀ k, MeasureTheory.Integrable (F k)

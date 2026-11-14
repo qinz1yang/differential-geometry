@@ -1176,7 +1176,7 @@ private theorem lieCorrectionZeroWindow_mixedConnection_bounds (g₀ g_bg : Smoo
   obtain ⟨ΛhA, KhA, hΛhA_nn, hKhA_nn, hhA⟩ :=
     lieCorrectionZeroWindow_mixedConnectionHalf_bounds (I := I) (M := M) g₀ g_bg lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne a ha_super hR hδ₀
   obtain ⟨ΛhB, KhB, hΛhB_nn, hKhB_nn, hhB⟩ :=
-    lieCorrectionZeroWindow_mixedConnectionHalf_bounds (I := I) (M := M) g₀ g_bg (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
+    lieCorrectionZeroWindow_mixedConnectionHalf_bounds (I := I) (M := M) g₀ g_bg (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
       a ha_super hR hδ₀
   refine ⟨fun i => (2 : ℝ) ^ 2 * (2 * KhA i + 2 * KhB i),
     fun i => mul_nonneg (by norm_num) (by
@@ -1200,17 +1200,17 @@ private theorem lieCorrectionZeroWindow_mixedConnection_bounds (g₀ g_bg : Smoo
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 2 2 q'
           (lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg
-            (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))‖ ^ 2 ≤ KhB q * Win :=
+            (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))‖ ^ 2 ≤ KhB q * Win :=
     fun q hq => le_trans (hhBK q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKhB_nn q))
   obtain ⟨hadd0, haddL2⟩ := lieCorrectionZero_add_bounds (I := I) (M := M) g₀ 2 2
     (lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
-    (lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
+    (lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
     ΛhA ΛhB (fun q => KhA q * Win) (fun q => KhB q * Win) i hhA0 hhB0 hhAWin hhBWin
   obtain ⟨-, hsL2⟩ := lieCorrectionZero_smul_bounds (I := I) (M := M) g₀ 2 2 (2 : ℝ)
     (lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
       + lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg
-        (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
+        (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
     (2 * ΛhA + 2 * ΛhB) (fun q => 2 * (KhA q * Win) + 2 * (KhB q * Win)) i hadd0 haddL2
   exact le_trans (hsL2 i le_rfl) (le_of_eq (by ring))
 

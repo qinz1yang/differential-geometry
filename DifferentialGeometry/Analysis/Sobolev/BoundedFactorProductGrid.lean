@@ -20,15 +20,15 @@ lemma boundedFactorGrid_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (K k : 
     Finset.sum_nonneg (fun _ _ => Finset.prod_nonneg (fun _ _ => hb _)))
 
 lemma boundedFactorGrid_le_antidiagonalTupleGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (K k : ℕ) :
-    boundedFactorGrid b K k ≤ antidiagonalTupleGrid b k := by
-  rw [boundedFactorGrid, antidiagonalTupleGrid]
+    boundedFactorGrid b K k ≤ Combinatorics.compositionGrid b k := by
+  rw [boundedFactorGrid, Combinatorics.compositionGrid]
   refine Finset.sum_le_sum (fun n _ => ?_)
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
     (fun e _ _ => Finset.prod_nonneg (fun _ _ => hb _))
 
 lemma antidiagonalTupleGrid_eq_boundedFactorGrid (b : ℕ → ℝ) {K k : ℕ} (hk : k ≤ K) :
-    antidiagonalTupleGrid b k = boundedFactorGrid b K k := by
-  rw [boundedFactorGrid, antidiagonalTupleGrid]
+    Combinatorics.compositionGrid b k = boundedFactorGrid b K k := by
+  rw [boundedFactorGrid, Combinatorics.compositionGrid]
   refine Finset.sum_congr rfl (fun n _ => ?_)
   refine (Finset.sum_congr ?_ (fun _ _ => rfl)).symm
   refine Finset.filter_true_of_mem (fun e he => ?_)
@@ -299,7 +299,7 @@ lemma boundedFactorGridWindow_mono (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {K 
 
 lemma antidiagonalTupleGrid_le_boundedFactorGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     {K k W : ℕ} (hk : k ≤ K) (hkW : k < W) :
-    antidiagonalTupleGrid b k ≤ boundedFactorGridWindow b K W := by
+    Combinatorics.compositionGrid b k ≤ boundedFactorGridWindow b K W := by
   rw [antidiagonalTupleGrid_eq_boundedFactorGrid b hk]
   exact boundedFactorGrid_le_boundedFactorGridWindow b hb hkW
 
@@ -367,7 +367,7 @@ lemma antidiagonalTupleGridWindow_le_boundedFactorGridWindow_of_le_succ
   rw [antidiagonalTupleGridWindow, boundedFactorGridWindow]
   refine Finset.sum_le_sum (fun k hk => ?_)
   rw [Finset.mem_range] at hk
-  have hEq : antidiagonalTupleGrid b k = boundedFactorGrid b K k :=
+  have hEq : Combinatorics.compositionGrid b k = boundedFactorGrid b K k :=
     antidiagonalTupleGrid_eq_boundedFactorGrid b (K := K) (k := k) (by omega)
   rw [hEq]
 

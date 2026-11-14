@@ -353,7 +353,7 @@ private lemma b4_trace_succ (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
   exact riemannianFiberNormSq_zero (I := I) (M := M) g 5 (3 + 1 + i) x
 
 private lemma b4_bP_le_grid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (m : ℕ) :
-    b (m + 1) ≤ Combinatorics.antidiagonalTupleGrid b (m + 1) := by
+    b (m + 1) ≤ Combinatorics.compositionGrid b (m + 1) := by
   classical
   have hmem : (![m + 1] : Fin 1 → ℕ) ∈ Finset.Nat.antidiagonalTuple 1 (m + 1) := by
     rw [Finset.Nat.mem_antidiagonalTuple]
@@ -1650,7 +1650,7 @@ lemma metricPerturbationLoweringCoefficient_antidiagonalTupleGridWindow_bound (g
           _ ≤ Λ₀ ^ 2 * antidiagonalTupleGridWindow := mul_le_mul_of_nonneg_left hantidiagonalTupleGridWindow_one (sq_nonneg Λ₀)
           _ ≤ (1 + Λ₀ ^ 2) * antidiagonalTupleGridWindow := by nlinarith only [hantidiagonalTupleGridWindow_nn]
     | succ m =>
-        calc bP (m + 1) ≤ Combinatorics.antidiagonalTupleGrid bP (m + 1) :=
+        calc bP (m + 1) ≤ Combinatorics.compositionGrid bP (m + 1) :=
               b4_bP_le_grid bP hbP_nn m
           _ ≤ antidiagonalTupleGridWindow := Combinatorics.antidiagonalTupleGrid_le_window bP hbP_nn hq
           _ ≤ (1 + Λ₀ ^ 2) * antidiagonalTupleGridWindow := by nlinarith only [hantidiagonalTupleGridWindow_nn, sq_nonneg Λ₀]
@@ -1946,17 +1946,17 @@ theorem metricConnectionDifferenceLoweredCoefficient_l2_radius_free
   intro g₁ P htie δ hδ_le hδ0 hδ hsup i
   have hAG : ∀ k : ℕ,
       MeasureTheory.Integrable
-          (fun x => Combinatorics.antidiagonalTupleGrid
+          (fun x => Combinatorics.compositionGrid
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k)
           (riemannianVolumeMeasure (I := I) (M := M) g₀) ∧
-        (∫ x, Combinatorics.antidiagonalTupleGrid
+        (∫ x, Combinatorics.compositionGrid
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
           Krf k * (1 + ‖iteratedCovGrad (I := I) g₀ 0 2 k P‖ ^ 2) := by
     intro k
-    have hExpand : (fun x => Combinatorics.antidiagonalTupleGrid
+    have hExpand : (fun x => Combinatorics.compositionGrid
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k) =
         (fun x => ∑ nn ∈ Finset.range (k + 1),
@@ -1965,7 +1965,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_l2_radius_free
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by
       funext x
-      rw [Combinatorics.antidiagonalTupleGrid]
+      rw [Combinatorics.compositionGrid]
     rw [hExpand]
     exact hgrid P hsup k
   have hwin_int : MeasureTheory.Integrable
@@ -2356,23 +2356,23 @@ private lemma lieCorrectionZeroVB_perOrder_rf (g₀ : SmoothRiemannianMetric I M
   intro g₁ P htie δ hδ_le hδ0 hδ hsup i
   have hAG : ∀ k : ℕ,
       MeasureTheory.Integrable
-          (fun x => Combinatorics.antidiagonalTupleGrid
+          (fun x => Combinatorics.compositionGrid
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k)
           (riemannianVolumeMeasure (I := I) (M := M) g₀) ∧
-        (∫ x, Combinatorics.antidiagonalTupleGrid
+        (∫ x, Combinatorics.compositionGrid
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
           K_rf k * (1 + ‖iteratedCovGrad (I := I) g₀ 0 2 k P‖ ^ 2) := by
     intro k
-    have hExpand : (fun x => Combinatorics.antidiagonalTupleGrid
+    have hExpand : (fun x => Combinatorics.compositionGrid
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k)
         = (fun x => ∑ nn ∈ Finset.range (k + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple nn k,
             ∏ m : Fin nn, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by
-      funext x; rw [Combinatorics.antidiagonalTupleGrid]
+      funext x; rw [Combinatorics.compositionGrid]
     rw [hExpand]; exact hK_rf P hsup k
   have hwin_int : MeasureTheory.Integrable
       (fun x => Combinatorics.antidiagonalTupleGridWindow
@@ -2654,24 +2654,24 @@ private lemma lieCorrectionZeroMixedConnection_perOrder_rf
   intro g₁ P htie δ hδ_le hδ0 hδ hsup i hi
   have hAG : ∀ k : ℕ,
       MeasureTheory.Integrable
-          (fun x => Combinatorics.antidiagonalTupleGrid
+          (fun x => Combinatorics.compositionGrid
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k)
           (riemannianVolumeMeasure (I := I) (M := M) g₀) ∧
-        (∫ x, Combinatorics.antidiagonalTupleGrid
+        (∫ x, Combinatorics.compositionGrid
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
           K_rf k * (1 + ‖iteratedCovGrad (I := I) g₀ 0 2 k P‖ ^ 2) := by
     intro k
-    have hExpand : (fun x => Combinatorics.antidiagonalTupleGrid
+    have hExpand : (fun x => Combinatorics.compositionGrid
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k)
         = (fun x => ∑ nn ∈ Finset.range (k + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple nn k,
             ∏ m : Fin nn, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by
       funext x
-      rw [Combinatorics.antidiagonalTupleGrid]
+      rw [Combinatorics.compositionGrid]
     rw [hExpand]
     exact hK_rf P hsup k
   have hwin_int : MeasureTheory.Integrable

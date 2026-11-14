@@ -55,7 +55,7 @@ theorem harmonicMapFlowPrincipalCarlesonBound {eps K T : ℝ} {C : ℝ≥0∞}
     {d : ℝ × V → G}
     (h : HarmonicMapFlowCoefficients eps K A Q)
     (hae : AEStronglyMeasurable (fun z ↦ A z (d z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hd : GradientCarlesonBound T C d) :
     GradientCarlesonBound T (ENNReal.ofReal (eps ^ 2) * C) (fun z ↦ A z (d z)) :=
   linear_carleson_bound A h.principal h.eps0 hae hd
@@ -105,10 +105,10 @@ theorem quadratic_difference_carleson_bound {K T : ℝ} {C₁ C₂ CΔ : ℝ≥0
     {d₁ d₂ : ℝ × V → G}
     (hae₁ : AEStronglyMeasurable
       (fun z ↦ Q z (d₁ z - d₂ z) (d₁ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hae₂ : AEStronglyMeasurable
       (fun z ↦ Q z (d₂ z) (d₁ z - d₂ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hd₁ : GradientCarlesonBound T C₁ d₁) (hd₂ : GradientCarlesonBound T C₂ d₂)
     (hdΔ : GradientCarlesonBound T CΔ (fun z ↦ d₁ z - d₂ z)) :
     SourceCarlesonBound T
@@ -135,13 +135,13 @@ theorem harmonicMapFlowDiffSplit {eps K T A₁ A₂ AΔ : ℝ}
     (hA₂0 : 0 ≤ A₂) (hAΔ0 : 0 ≤ AΔ)
     {d₁ d₂ : ℝ × V → G}
     (haep : AEStronglyMeasurable (fun z ↦ A z (d₁ z - d₂ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hae₁ : AEStronglyMeasurable
       (fun z ↦ Q z (d₁ z - d₂ z) (d₁ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hae₂ : AEStronglyMeasurable
       (fun z ↦ Q z (d₂ z) (d₁ z - d₂ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hw₁ : GradientWeightedBound T A₁ d₁) (hw₂ : GradientWeightedBound T A₂ d₂)
     (hwΔ : GradientWeightedBound T AΔ (fun z ↦ d₁ z - d₂ z))
     (hc₁ : GradientCarlesonBound T C₁ d₁) (hc₂ : GradientCarlesonBound T C₂ d₂)

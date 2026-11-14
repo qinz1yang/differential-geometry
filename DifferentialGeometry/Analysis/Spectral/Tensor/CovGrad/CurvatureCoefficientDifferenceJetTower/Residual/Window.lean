@@ -146,15 +146,15 @@ theorem boundedFactorGridWindow_integral_ballUniform_flat_allOrders
     intro k hk
     rw [Finset.mem_range] at hk
     have hAint : MeasureTheory.Integrable
-        (fun x => Combinatorics.antidiagonalTupleGrid (b x) k)
+        (fun x => Combinatorics.compositionGrid (b x) k)
         (riemannianVolumeMeasure (I := I) (M := M) g₀) := (hKt P hPball k).1
-    have hAbound : (∫ x, Combinatorics.antidiagonalTupleGrid (b x) k
+    have hAbound : (∫ x, Combinatorics.compositionGrid (b x) k
           ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
         Kt k * (1 + ∑ j ∈ Finset.range (k + 1),
           ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := (hKt P hPball k).2
     calc (∫ x, Combinatorics.boundedFactorGrid (b x) (i + 1) k
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀))
-        ≤ ∫ x, Combinatorics.antidiagonalTupleGrid (b x) k
+        ≤ ∫ x, Combinatorics.compositionGrid (b x) k
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) :=
           MeasureTheory.integral_mono (hbfg_int (i + 1) k) hAint
             (fun x => Combinatorics.boundedFactorGrid_le_antidiagonalTupleGrid

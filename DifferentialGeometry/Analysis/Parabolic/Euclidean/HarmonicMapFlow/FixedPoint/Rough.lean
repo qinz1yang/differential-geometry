@@ -56,13 +56,13 @@ structure HarmonicMapFlowMeasurability
     (Q : ℝ × V → G →L[ℝ] G →L[ℝ] F)
     (grad : X → ℝ × V → G) : Prop where
   principal : ∀ u v, AEStronglyMeasurable
-    (fun z ↦ A z (grad u z - grad v z)) (spaceTimeVolume : Measure (ℝ × V))
+    (fun z ↦ A z (grad u z - grad v z)) (Euclidean.kochLammVolume : Measure (ℝ × V))
   quad_left : ∀ u v, AEStronglyMeasurable
     (fun z ↦ Q z (grad u z - grad v z) (grad u z))
-      (spaceTimeVolume : Measure (ℝ × V))
+      (Euclidean.kochLammVolume : Measure (ℝ × V))
   quad_right : ∀ u v, AEStronglyMeasurable
     (fun z ↦ Q z (grad v z) (grad u z - grad v z))
-      (spaceTimeVolume : Measure (ℝ × V))
+      (Euclidean.kochLammVolume : Measure (ℝ × V))
 
 def harmonicMapFlowFlux (A : ℝ × V → G →L[ℝ] F) (grad : X → ℝ × V → G)
     (u : X) (z : ℝ × V) : F :=

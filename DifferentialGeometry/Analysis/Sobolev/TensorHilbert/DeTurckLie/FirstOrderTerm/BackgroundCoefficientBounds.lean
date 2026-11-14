@@ -1036,20 +1036,20 @@ theorem lieFirstOrder_backgroundCoefficient_bounds (g₀ g_bg : SmoothRiemannian
   have hdef : deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg =
       ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-          (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+          (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
             (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))
         (sharpFlatEndoCc (I := I) g₀ g₁) := rfl
   have hA0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
       ((cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-        (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+        (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
           (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg))).toSection x) ≤ Λκ := by
     intro x
-    have h := lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ lieFirstOrderRhoSlot0
+    have h := lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
       (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) 0 x
     simp only [iteratedCovGrad_zero] at h
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
           ((cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-            (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+            (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
               (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg))).toSection x)
         = riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
             ((deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg).toSection x) := h
@@ -1058,11 +1058,11 @@ theorem lieFirstOrder_backgroundCoefficient_bounds (g₀ g_bg : SmoothRiemannian
       ∑ n ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 1 2 n
           (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-            (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+            (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
               (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))‖ ^ 2 ≤ Fκ q := by
     intro q hq
     refine le_trans (le_of_eq (Finset.sum_congr rfl fun n _ =>
-      lieFirstOrder_normSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ lieFirstOrderRhoSlot0
+      lieFirstOrder_normSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) n)) ?_
     exact hκL2 q hq
   refine ⟨?_, ?_⟩
@@ -1071,7 +1071,7 @@ theorem lieFirstOrder_backgroundCoefficient_bounds (g₀ g_bg : SmoothRiemannian
     refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 1 1 2 x
       (show TensorRSSpace 1 2 I x from
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-          (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+          (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
             (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg))).toSection x)
       (show TensorRSSpace 1 1 I x from (sharpFlatEndoCc (I := I) g₀ g₁).toSection x)) ?_
     exact mul_le_mul (hA0 x) (hsf0 x)
@@ -1082,7 +1082,7 @@ theorem lieFirstOrder_backgroundCoefficient_bounds (g₀ g_bg : SmoothRiemannian
     rw [hdef]
     exact lieFirstOrder_operatorFieldApplication12_normSq_le (I := I) (M := M) g₀
       (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-        (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+        (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
           (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))
       (sharpFlatEndoCc (I := I) g₀ g₁) q
       (C2b q) Λκ Λsf (Fκ q) (Fsf q)

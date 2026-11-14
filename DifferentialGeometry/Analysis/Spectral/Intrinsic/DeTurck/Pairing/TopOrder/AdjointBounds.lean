@@ -684,19 +684,19 @@ theorem topOrderPairingAdjoint_iteratedCovGrad_bound (g : SmoothRiemannianMetric
     simpa only [Phi, d, T1, iteratedCovGrad_succ, iteratedCovGrad_zero] using
       riemannianFiberNormSq_covGrad_slotExtendIter_scale (I := I) (M := M) g T x
   have hprod : covGrad (I := I) (M := M) g 0 4
-      (fourTensorProductCoefficient (I := I) (M := M) g A T) = U + V := by
-    simpa only [fourTensorProductCoefficient, Phi, U, V] using
+      (Spectral.pairProd4 (I := I) (M := M) g A T) = U + V := by
+    simpa only [Spectral.pairProd4, Phi, U, V] using
       covGrad_operatorFieldApply_eq (I := I) (M := M) g 2 4 Phi A
   have hout := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
     (I := I) (M := M) g sigma.symm
-    (fourTensorProductCoefficient (I := I) (M := M) g A T) 1 x
+    (Spectral.pairProd4 (I := I) (M := M) g A T) 1 x
   have hout' :
       riemannianFiberNormSq (I := I) (M := M) g 0 5 x
           ((covGrad (I := I) (M := M) g 0 4
             (topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T sigma)).toSection x) =
         riemannianFiberNormSq (I := I) (M := M) g 0 5 x
           ((covGrad (I := I) (M := M) g 0 4
-            (fourTensorProductCoefficient (I := I) (M := M) g A T)).toSection x) := by
+            (Spectral.pairProd4 (I := I) (M := M) g A T)).toSection x) := by
     simpa only [topOrderPairingAdjointCoefficient, A, iteratedCovGrad_succ,
       iteratedCovGrad_zero] using hout
   rw [hout', hprod]
@@ -791,12 +791,12 @@ theorem topOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetric I M) :
       riemannianFiberNormSq_slotExtendIter_eq (I := I) (M := M) g 0 2 2 T x
   have hout := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
     (I := I) (M := M) g sigma.symm
-    (fourTensorProductCoefficient (I := I) (M := M) g A T) 0 x
+    (Spectral.pairProd4 (I := I) (M := M) g A T) 0 x
   have hout' :
       riemannianFiberNormSq (I := I) (M := M) g 0 4 x
           ((topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T sigma).toSection x) =
         riemannianFiberNormSq (I := I) (M := M) g 0 4 x
-          ((fourTensorProductCoefficient (I := I) (M := M) g A T).toSection x) := by
+          ((Spectral.pairProd4 (I := I) (M := M) g A T).toSection x) := by
     simpa only [topOrderPairingAdjointCoefficient, A, iteratedCovGrad_zero] using hout
   rw [hout']
   refine (riemannianFiberNormSq_operatorFieldApply_le_mul (I := I) (M := M) g 2 4 Phi A x).trans ?_

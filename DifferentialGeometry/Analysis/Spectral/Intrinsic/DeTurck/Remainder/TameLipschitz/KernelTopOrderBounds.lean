@@ -705,7 +705,7 @@ private theorem operatorFieldComp23_riemannianFiberNormSq_eq (g₀ : SmoothRiema
     Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
 
 private lemma sum_antidiagonalTupleGrid_eq_boundedFactorGridWindow (b : ℕ → ℝ) {K W : ℕ} (hW : W ≤ K + 1) :
-    ∑ k ∈ Finset.range W, Combinatorics.antidiagonalTupleGrid b k =
+    ∑ k ∈ Finset.range W, Combinatorics.compositionGrid b k =
       Combinatorics.boundedFactorGridWindow b K W := by
   rw [Combinatorics.boundedFactorGridWindow]
   refine Finset.sum_congr rfl (fun k hk => ?_)
@@ -2294,7 +2294,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
       (Kc (i + 1) * ((i : ℝ) + 1)) * w := by
     refine le_trans ((hTS g₁ P htie hδ_le hδ0 hbound (i + 1) x).2) ?_
     have hcell : ∀ k ∈ Finset.range (i + 1),
-        b (i + 1 - k) * Combinatorics.antidiagonalTupleGrid b (k + 1) ≤ w := by
+        b (i + 1 - k) * Combinatorics.compositionGrid b (k + 1) ≤ w := by
       intro k hk
       rw [Finset.mem_range] at hk
       rw [Combinatorics.antidiagonalTupleGrid_eq_boundedFactorGrid b
@@ -2304,7 +2304,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀
       rw [show (k + 1) + (i + 1 - k) = i + 2 from by omega, hw_def]
       exact Combinatorics.boundedFactorGrid_le_boundedFactorGridWindow b hb_nn (by omega)
     calc Kc (i + 1) * ∑ k ∈ Finset.range (i + 1),
-            b (i + 1 - k) * Combinatorics.antidiagonalTupleGrid b (k + 1)
+            b (i + 1 - k) * Combinatorics.compositionGrid b (k + 1)
         ≤ Kc (i + 1) * ∑ k ∈ Finset.range (i + 1), w :=
           mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell) (hKc_nn (i + 1))
       _ = (Kc (i + 1) * ((i : ℝ) + 1)) * w := by
@@ -2823,7 +2823,7 @@ theorem decompositionKernelContractionMonomialField_top_order_bounds
                   (I := I) (M := M) g₀ g₁) i i)
               (iteratedCovGrad (I := I) g₀ 2 6 i
                 (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6
-                  DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciContractionRemainderSlotPerm
+                  CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                     (domDomCongrSection (I := I) g₀
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
@@ -2845,7 +2845,7 @@ theorem decompositionKernelContractionMonomialField_top_order_bounds
                   (I := I) (M := M) g₀ g₁) i i)
               (iteratedCovGrad (I := I) g₀ 2 6 i
                 (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6
-                  DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciContractionRemainderSlotPerm
+                  CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                     (domDomCongrSection (I := I) g₀
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
@@ -3076,7 +3076,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionFiel
                   (I := I) (M := M) g₀ g₁) i i)
               (iteratedCovGrad (I := I) g₀ 2 6 i
                 (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6
-                  DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciContractionRemainderSlotPerm
+                  CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                     (domDomCongrSection (I := I) g₀
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
@@ -3088,7 +3088,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionFiel
                   (I := I) (M := M) g₀ g₁) i i)
               (iteratedCovGrad (I := I) g₀ 2 6 i
                 (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6
-                  DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciContractionRemainderSlotPerm
+                  CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                     (domDomCongrSection (I := I) g₀
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
@@ -3107,7 +3107,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionFiel
                   (I := I) (M := M) g₀ g₁) i i)
               (iteratedCovGrad (I := I) g₀ 2 6 i
                 (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6
-                  DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciContractionRemainderSlotPerm
+                  CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                     (domDomCongrSection (I := I) g₀
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
@@ -3120,7 +3120,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionFiel
                   (I := I) (M := M) g₀ g₁) i i)
               (iteratedCovGrad (I := I) g₀ 2 6 i
                 (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6
-                  DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciContractionRemainderSlotPerm
+                  CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                     (domDomCongrSection (I := I) g₀
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)

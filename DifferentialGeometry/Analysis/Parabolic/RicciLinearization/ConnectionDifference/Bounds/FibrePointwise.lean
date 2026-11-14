@@ -2,6 +2,10 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Bounds.SlotPermutations
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.TameEnvelope
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderZero.KernelJetGrid
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.FiberOperators
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -997,38 +1001,38 @@ lemma fourTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
         (Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1))) := by
   have hexpand : ricciCometricFourTraceCLM (I := I) g₁ x Z =
       ((1 : ℝ) / 2) •
-        (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) cdPerm40231 x Z)
-          + cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) cdPerm40321 x Z)
+        (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) TensorSpectral.fourTraceCyclePerm123 x Z)
+          + cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) TensorSpectral.fourTraceSwap13Perm x Z)
           - cometricDoubleTraceFib (I := I) g₁ 2 x Z
-          - cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) cdPerm42301 x Z)) := rfl
+          - cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapBlocks x Z)) := rfl
   rw [hexpand, Tensor0SBundle.Tensor0SSpace.toModel_smul,
     Tensor0SBundle.Tensor0SSpace.toModel_sub, Tensor0SBundle.Tensor0SSpace.toModel_sub,
     Tensor0SBundle.Tensor0SSpace.toModel_add]
   rw [smul_apply, sub_apply, sub_apply, add_apply]
   set t₁ := Tensor0SBundle.Tensor0SSpace.toModel
-    (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) cdPerm40231 x Z))
+    (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) TensorSpectral.fourTraceCyclePerm123 x Z))
     (fun j => (w j : E)) with ht₁
   set t₂ := Tensor0SBundle.Tensor0SSpace.toModel
-    (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) cdPerm40321 x Z))
+    (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) TensorSpectral.fourTraceSwap13Perm x Z))
     (fun j => (w j : E)) with ht₂
   set t₃ := Tensor0SBundle.Tensor0SSpace.toModel
     (cometricDoubleTraceFib (I := I) g₁ 2 x Z) (fun j => (w j : E)) with ht₃
   set t₄ := Tensor0SBundle.Tensor0SSpace.toModel
-    (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) cdPerm42301 x Z))
+    (cometricDoubleTraceFib (I := I) g₁ 2 x (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapBlocks x Z))
     (fun j => (w j : E)) with ht₄
   set W : ℝ := Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1)) with hW
   have hW_nn : 0 ≤ W := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   have hb₁ : |t₁| ≤ (n : ℝ) * q * c * W :=
     cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hq hqb
-      (fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm40231 hZ) w
+      (fibPointwiseBound_slotPerm (I := I) g₀ x TensorSpectral.fourTraceCyclePerm123 hZ) w
   have hb₂ : |t₂| ≤ (n : ℝ) * q * c * W :=
     cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hq hqb
-      (fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm40321 hZ) w
+      (fibPointwiseBound_slotPerm (I := I) g₀ x TensorSpectral.fourTraceSwap13Perm hZ) w
   have hb₃ : |t₃| ≤ (n : ℝ) * q * c * W :=
     cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hq hqb hZ w
   have hb₄ : |t₄| ≤ (n : ℝ) * q * c * W :=
     cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hq hqb
-      (fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm42301 hZ) w
+      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapBlocks hZ) w
   have htotal : |t₁ + t₂ - t₃ - t₄| ≤ 4 * ((n : ℝ) * q * c * W) := by
     have h12 : |t₁ + t₂| ≤ |t₁| + |t₂| := abs_add_le t₁ t₂
     have h123 : |t₁ + t₂ - t₃| ≤ |t₁ + t₂| + |t₃| := by
@@ -1061,30 +1065,30 @@ lemma fibPointwiseBound_order1CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
     (hD : fibPointwiseBound (I := I) g₀ x 3 c D) :
     fibPointwiseBound (I := I) g₀ x 4 (5 * ((n : ℝ) * CA * c))
       (linearizedRicciConnectionDifferenceOrder1CLM (I := I) x A D) := by
-  have h₁ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm40312
+  have h₁ := fibPointwiseBound_slotPerm (I := I) g₀ x TensorSpectral.kernelOutputSlotCycleOneThreeTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm3102 hD))
-  have h₂ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm40213
+      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapZeroOne hD))
+  have h₂ := fibPointwiseBound_slotPerm (I := I) g₀ x TensorSpectral.kernelOutputSlotSwapOneTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm3120 hD))
-  have h₃ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm42301
+      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationRotateInputs hD))
+  have h₃ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapBlocks
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf hD)
-  have h₄ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm41302
+  have h₄ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm3102 hD))
-  have h₅ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm41203
+      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapZeroOne hD))
+  have h₅ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationCycleZeroOneTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm3120 hD))
+      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationRotateInputs hD))
   have hval : linearizedRicciConnectionDifferenceOrder1CLM (I := I) x A D =
-      -(slotPermCLM (I := I) cdPerm40312 x
-          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3102 x D))
-        + slotPermCLM (I := I) cdPerm40213 x
-          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3120 x D))
-        + slotPermCLM (I := I) cdPerm42301 x (connContrCLM (I := I) 2 1 x A D)
-        + slotPermCLM (I := I) cdPerm41302 x
-          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3102 x D))
-        + slotPermCLM (I := I) cdPerm41203 x
-          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3120 x D))) := rfl
+      -(slotPermCLM (I := I) TensorSpectral.kernelOutputSlotCycleOneThreeTwo x
+          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x D))
+        + slotPermCLM (I := I) TensorSpectral.kernelOutputSlotSwapOneTwo x
+          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x D))
+        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapBlocks x (connContrCLM (I := I) 2 1 x A D)
+        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo x
+          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x D))
+        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneTwo x
+          (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x D))) := rfl
   refine ⟨mul_nonneg (by norm_num)
     (mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hCA) hD.1), ?_⟩
   intro w
@@ -1101,23 +1105,23 @@ lemma fibPointwiseBound_order1CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
   have b₅ := h₅.2 w
   rw [← hP4] at b₁ b₂ b₃ b₄ b₅
   set v₁ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm40312 x
-      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3102 x D)))
+    (slotPermCLM (I := I) TensorSpectral.kernelOutputSlotCycleOneThreeTwo x
+      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x D)))
     (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₁
   set v₂ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm40213 x
-      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3120 x D)))
+    (slotPermCLM (I := I) TensorSpectral.kernelOutputSlotSwapOneTwo x
+      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x D)))
     (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₂
   set v₃ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm42301 x (connContrCLM (I := I) 2 1 x A D))
+    (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapBlocks x (connContrCLM (I := I) 2 1 x A D))
     (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₃
   set v₄ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm41302 x
-      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3102 x D)))
+    (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo x
+      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x D)))
     (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₄
   set v₅ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm41203 x
-      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) cdPerm3120 x D)))
+    (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneTwo x
+      (connContrCLM (I := I) 2 1 x A (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x D)))
     (fun j => FibrePointwise.tangentModel (I := I) x (w j)) with hv₅
   have habs : |v₁ + v₂ + v₃ + v₄ + v₅| ≤ |v₁| + |v₂| + |v₃| + |v₄| + |v₅| := by
     have i1 : |v₁ + v₂| ≤ |v₁| + |v₂| := abs_add_le _ _
@@ -1179,52 +1183,52 @@ lemma fibPointwiseBound_order0CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
     fibPointwiseBound (I := I) g₀ x 4
       (6 * ((n : ℝ) * CA * ((n : ℝ) * CA * c)) + 2 * ((n : ℝ) * CDA * c))
       (linearizedRicciConnectionDifferenceOrder0CLM (I := I) x A DA D) := by
-  have hDswap := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm210 hD
+  have hDswap := fibPointwiseBound_slotPerm (I := I) g₀ x TensorSpectral.innerContractionSwapPerm hD
   have hinn := fibPointwiseBound_connContr11 (I := I) g₀ x e horth hrepr A hCA hAf hD
   have hinn' := fibPointwiseBound_connContr11 (I := I) g₀ x e horth hrepr A hCA hAf hDswap
-  have hu₃ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm43201
+  have hu₃ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm3102 hinn))
-  have hu₄ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm42301
+      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapZeroOne hinn))
+  have hu₄ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapBlocks
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm3102 hinn'))
-  have hu₅ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm43102
+      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapZeroOne hinn'))
+  have hu₅ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationCycleZeroThreeTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm3120 hinn))
-  have hu₆ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm41302
+      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationRotateInputs hinn))
+  have hu₆ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf hinn')
-  have hu₇ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm41203
+  have hu₇ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationCycleZeroOneTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf hinn)
-  have hu₈ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm42103
+  have hu₈ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapZeroTwo
     (fibPointwiseBound_connContr21 (I := I) g₀ x e horth hrepr A hCA hAf
-      (fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm3120 hinn'))
-  have hu₁ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm43012
+      (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationRotateInputs hinn'))
+  have hu₁ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricPerm3012
     (fibPointwiseBound_connContr12 (I := I) g₀ x e horth hrepr DA hCDA hDAf hD)
-  have hu₂ := fibPointwiseBound_slotPerm (I := I) g₀ x cdPerm42013
+  have hu₂ := fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
     (fibPointwiseBound_connContr12 (I := I) g₀ x e horth hrepr DA hCDA hDAf hDswap)
   have hval : linearizedRicciConnectionDifferenceOrder0CLM (I := I) x A DA D =
-      (slotPermCLM (I := I) cdPerm43201 x
+      (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo x
           (connContrCLM (I := I) 2 1 x A
-            (slotPermCLM (I := I) cdPerm3102 x (connContrCLM (I := I) 1 1 x A D)))
-        + slotPermCLM (I := I) cdPerm42301 x
+            (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x (connContrCLM (I := I) 1 1 x A D)))
+        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapBlocks x
           (connContrCLM (I := I) 2 1 x A
-            (slotPermCLM (I := I) cdPerm3102 x
-              (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) cdPerm210 x D))))
-        + slotPermCLM (I := I) cdPerm43102 x
+            (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroOne x
+              (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x D))))
+        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroThreeTwo x
           (connContrCLM (I := I) 2 1 x A
-            (slotPermCLM (I := I) cdPerm3120 x (connContrCLM (I := I) 1 1 x A D)))
-        + slotPermCLM (I := I) cdPerm41302 x
+            (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x (connContrCLM (I := I) 1 1 x A D)))
+        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo x
           (connContrCLM (I := I) 2 1 x A
-            (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) cdPerm210 x D)))
-        + slotPermCLM (I := I) cdPerm41203 x
+            (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x D)))
+        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationCycleZeroOneTwo x
           (connContrCLM (I := I) 2 1 x A (connContrCLM (I := I) 1 1 x A D))
-        + slotPermCLM (I := I) cdPerm42103 x
+        + slotPermCLM (I := I) Spectral.ricciQuadraticPermutationSwapZeroTwo x
           (connContrCLM (I := I) 2 1 x A
-            (slotPermCLM (I := I) cdPerm3120 x
-              (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) cdPerm210 x D)))))
-      - slotPermCLM (I := I) cdPerm43012 x (connContrCLM (I := I) 1 2 x DA D)
-      - slotPermCLM (I := I) cdPerm42013 x
-          (connContrCLM (I := I) 1 2 x DA (slotPermCLM (I := I) cdPerm210 x D)) := rfl
+            (slotPermCLM (I := I) Spectral.ricciQuadraticPermutationRotateInputs x
+              (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x D)))))
+      - slotPermCLM (I := I) Spectral.ricPerm3012 x (connContrCLM (I := I) 1 2 x DA D)
+      - slotPermCLM (I := I) Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne x
+          (connContrCLM (I := I) 1 2 x DA (slotPermCLM (I := I) TensorSpectral.innerContractionSwapPerm x D)) := rfl
   have hsum := fibPointwiseBound_add (I := I) g₀ x
     (fibPointwiseBound_add (I := I) g₀ x
       (fibPointwiseBound_add (I := I) g₀ x

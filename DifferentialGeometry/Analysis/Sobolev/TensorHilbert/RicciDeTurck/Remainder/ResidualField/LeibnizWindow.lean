@@ -358,7 +358,7 @@ private lemma exists_iteratedCovGrad_ricciContractionRemainderArgument_eq (g₀ 
       (∀ j : Fin (((4 + i) + 1) + 1),
         ((τ j : Fin (((4 + i) + 1) + 1)) : ℕ) = ricciContractionRemainderPermutationValue i (j : ℕ)) ∧
       iteratedCovGrad (I := I) g₀ 2 6 i
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V)) =
         castCcTensorRank g₀ 2 (by omega : ((4 + i) + 1) + 1 = 6 + i)
           (rsDomDomCongrSection (I := I) (M := M) g₀ 2 (((4 + i) + 1) + 1) τ
@@ -367,7 +367,7 @@ private lemma exists_iteratedCovGrad_ricciContractionRemainderArgument_eq (g₀ 
                 (iteratedCovGrad (I := I) g₀ 0 4 i V)))) := by
   induction i with
   | zero =>
-      refine ⟨ricciContractionRemainderSlotPerm, by decide, ?_⟩
+      refine ⟨CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation, by decide, ?_⟩
       rw [iteratedCovGrad_zero, iteratedCovGrad_zero]
       rfl
   | succ i ih =>
@@ -464,7 +464,7 @@ private lemma iteratedCovGrad_ricciContractionRemainderArgument_toModel (g₀ : 
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (6 + i) I x from
           (iteratedCovGrad (I := I) g₀ 2 6 i
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V))).toSection x) D)
         w =
       Tensor0SSpace.toModel D ![w ⟨i + 1, by omega⟩, w ⟨i + 3, by omega⟩] *
@@ -1144,7 +1144,7 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
             (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
           (iteratedCovGrad (I := I) g₀ 2 6 i
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (domDomCongrSection (I := I) g₀
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
@@ -1185,7 +1185,7 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
             (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
           (iteratedCovGrad (I := I) g₀ 2 6 i
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V)))).toSection x) n e K J =
         ∑ q : Fin n,
           g₀.inner x (e (K 1)) (metricComparisonEndomorphism (I := I) g₀ g₁ x (e q)) *
@@ -1199,7 +1199,7 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
             (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
           (iteratedCovGrad (I := I) g₀ 2 6 i
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V)))).toSection x) n e K J =
         Tensor0SSpace.toModel
           ((slotExtendIteratedPointwise (I := I) (M := M) g₀ 6 2 x
@@ -1207,7 +1207,7 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
               (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) i)
             ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (6 + i) I x from
               (iteratedCovGrad (I := I) g₀ 2 6 i
-                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V))).toSection x)
               (coframeS (I := I) (M := M) g₀ x 2 e K)))
           (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J k))) := by
@@ -1217,7 +1217,7 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
     refine Eq.trans (slotExtendIteratedPointwise_secondMetricPairTraceOperator_toModel g₀ g₁ x i
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (6 + i) I x from
         (iteratedCovGrad (I := I) g₀ 2 6 i
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V))).toSection x)
         (coframeS (I := I) (M := M) g₀ x 2 e K))
       (fun k => e (J k))) ?_
@@ -1225,7 +1225,7 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
         Tensor0SSpace.toModel
             ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (6 + i) I x from
               (iteratedCovGrad (I := I) g₀ 2 6 i
-                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V))).toSection x)
               (coframeS (I := I) (M := M) g₀ x 2 e K))
             (secondMetricPairTraceFrameTuple (I := I) (M := M) g₁ x i (fun k => e (J k)) aa bb) =
@@ -1498,7 +1498,7 @@ theorem decompositionKernelContractionMonomialField_leibniz_remainder_norm_sq_le
                 (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
                   (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
                 (iteratedCovGrad (I := I) g₀ 2 6 i
-                  (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+                  (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
                     (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                       (domDomCongrSection (I := I) g₀
                         (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
@@ -1522,7 +1522,7 @@ theorem decompositionKernelContractionMonomialField_leibniz_remainder_norm_sq_le
   have hb_nn : ∀ l, 0 ≤ b l :=
     fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x _
   set Xarg : SmoothCcTensor g₀ 2 6 :=
-    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (domDomCongrSection (I := I) g₀
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
@@ -1577,7 +1577,7 @@ theorem decompositionKernelContractionMonomialField_leibniz_remainder_norm_sq_le
     intro k
     rw [hX_def]
     rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq (I := I) (M := M) g₀ 2 6
-      ricciContractionRemainderSlotPerm _ k x]
+      CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation _ k x]
     rw [show slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (domDomCongrSection (I := I) g₀
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)

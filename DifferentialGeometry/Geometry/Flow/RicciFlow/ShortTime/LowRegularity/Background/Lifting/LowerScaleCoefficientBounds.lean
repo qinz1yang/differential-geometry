@@ -250,7 +250,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivCoeffField_background_differen
     R A hR hA hP2 (topNorm_le (I := I) (M := M) g₀ hA hP3)
   intro i hi x
   simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGridWindow,
-    Combinatorics.antidiagonalTupleGrid] using
+    Combinatorics.compositionGrid] using
       hpt g₁ P htie hδ_le hδ_nonneg hbound i x
 
 theorem exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covariantJetNormSq_two_tame_bound
@@ -288,7 +288,7 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covar
     R A hR hA hP2 (topNorm_le (I := I) (M := M) g₀ hA hP3)
   intro i hi x
   simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGridWindow,
-    Combinatorics.antidiagonalTupleGrid] using
+    Combinatorics.compositionGrid] using
       hpt g₁ P htie hδ_le hδ_nonneg hbound i x
 
 private theorem insertion_tame_square (s c b₀ b₁ b a : ℝ) :

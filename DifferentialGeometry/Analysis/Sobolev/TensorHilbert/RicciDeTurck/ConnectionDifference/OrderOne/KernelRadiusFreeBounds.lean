@@ -111,9 +111,9 @@ theorem pureAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ�
     have hgrideq : (∑ m ∈ Finset.range (q + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple m q,
           ∏ k : Fin m, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e k) y
             ((iteratedCovGrad (I := I) g₀ 0 2 (e k) P).toSection y)) =
-        Combinatorics.antidiagonalTupleGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) q := rfl
+        Combinatorics.compositionGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) q := rfl
     rw [hgrideq] at h2
-    have hgw : Combinatorics.antidiagonalTupleGrid
+    have hgw : Combinatorics.compositionGrid
           (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) q ≤
         Combinatorics.antidiagonalTupleGridWindow
           (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (q + 0 + 1) :=
@@ -125,7 +125,7 @@ theorem pureAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ�
             ((iteratedCovGrad (I := I) g₀ 1 1 q
               (slotInsertEndoCc (I := I) (M := M) g₀ 0
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection y) := h1
-      _ ≤ fr ^ 3 * (C_base q * Combinatorics.antidiagonalTupleGrid
+      _ ≤ fr ^ 3 * (C_base q * Combinatorics.compositionGrid
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) q) :=
           mul_le_mul_of_nonneg_left h2 (pow_nonneg hfr_nn 3)
       _ ≤ fr ^ 3 * (C_base q * Combinatorics.antidiagonalTupleGridWindow
@@ -184,7 +184,7 @@ theorem fourTrAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {�
   intro g₁ P htie δ hδ_le hδ0 hδ n x
   have h := hC g₁ P htie hδ_le hδ0 hδ n x
   have hwin : (∑ k ∈ Finset.range (n + 1),
-        Combinatorics.antidiagonalTupleGrid
+        Combinatorics.compositionGrid
           (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
             ((iteratedCovGrad (I := I) g₀ 0 2 j' P).toSection x)) k) =
       Combinatorics.antidiagonalTupleGridWindow
@@ -316,7 +316,7 @@ theorem kappaAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 1 2 l
               (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-                (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+                (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
                   (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))).toSection x) ≤
           Kκ l * Combinatorics.antidiagonalTupleGridWindow
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (l + 2) := by
@@ -327,16 +327,16 @@ theorem kappaAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M
   have hraise : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + l) x
       ((iteratedCovGrad (I := I) g₀ 1 2 l
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-          (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+          (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
             (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l) x
         ((iteratedCovGrad (I := I) g₀ 0 3 l
           (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)).toSection x) := by
     rw [riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ 1
-      (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+      (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)) l x]
     exact riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
-      lieFirstOrderRhoSlot0 (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) l x
+      Geometry.Connection.connectionDifferenceLowOrderPermutation (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) l x
   have hsign : deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg =
       -metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g_bg := by
     rw [metricConnectionDifferenceLoweredCoefficient_eq_neg_kappa (I := I) (M := M) g₀ g₁ g_bg, neg_neg]
@@ -374,7 +374,7 @@ theorem psiBAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i') y
           ((iteratedCovGrad (I := I) g₀ 1 2 i'
             (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-              (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+              (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
                 (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))).toSection y) ≤
         Kκ i' * Combinatorics.antidiagonalTupleGridWindow
           (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (i' + 1 + 1) := by
@@ -396,7 +396,7 @@ theorem psiBAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     exact h
   have hfold := operatorFieldComposition_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ (p := 1) (a := 1) (b := 2) 1 0
     (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-      (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+      (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))
     (sharpFlatEndoCc (I := I) g₀ g₁) P hKκ_nn hKsf_nn hΦw hWw n x
   have hidx : n + 1 + 0 + 1 = n + 2 := by omega
@@ -404,7 +404,7 @@ theorem psiBAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
   have hdef : deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg =
       ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-          (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+          (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
             (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))
         (sharpFlatEndoCc (I := I) g₀ g₁) := rfl
   rw [hdef]
@@ -724,7 +724,7 @@ theorem deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow_of_backgroundMet
     intro σ' ρ Ψ hΨ
     exact hpc g₁ P htie hδ_le hδ0 hδ Ψ hΨ σ' ρ n x
   set A : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC lieFirstOrderRhoSlot0
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation
       (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) with hA_def
   set B1 : SmoothCcTensor g₀ 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
@@ -733,16 +733,16 @@ theorem deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow_of_backgroundMet
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
       (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg) with hB2_def
   set B3 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC (Equiv.refl (Fin 3))
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Spectral.ricciQuadraticPermutationSwapBlocks (Equiv.refl (Fin 3))
       (connectionDifferenceSection (I := I) g₁ g₀) with hB3_def
   set B4 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD Geometry.Connection.connectionDifferenceLowOrderPermutation
       (connectionDifferenceSection (I := I) g₁ g₀) with hB4_def
   set B5 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
       (connectionDifferenceSection (I := I) g₁ g₀) with hB5_def
   set B6 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaF (Equiv.refl (Fin 3))
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Parabolic.TensorSpectral.fourTraceSwap13Perm (Equiv.refl (Fin 3))
       (connectionDifferenceSection (I := I) g₁ g₀) with hB6_def
   set C1 : SmoothCcTensor g₀ 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
@@ -751,19 +751,19 @@ theorem deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow_of_backgroundMet
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
       (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg) with hC2_def
   set C3 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Equiv.refl (Fin 3))
       (connectionDifferenceSection (I := I) g₁ g₀) with hC3_def
   set C4 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
       (connectionDifferenceSection (I := I) g₁ g₀) with hC4_def
   set C5 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
       (connectionDifferenceSection (I := I) g₁ g₀) with hC5_def
   set C6 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3))
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
       (connectionDifferenceSection (I := I) g₁ g₀) with hC6_def
   set D : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) Geometry.Connection.connectionDifferenceLowOrderPermutation
       (connectionDifferenceSection (I := I) g₁ g₀) with hD_def
   have hAb : F A ≤ Kpc n * bW := hpiece _ _ _ hΨbg
   have hB1b : F B1 ≤ Kpc n * bW := hpiece _ _ _ hΨcd

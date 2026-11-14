@@ -308,7 +308,7 @@ private theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemanni
         ((iteratedCovGrad (I := I) g₀ (s + 2) (s + 2) l
           (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1)
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) ≤
-      (fr ^ (s + 1) * S l) * Combinatorics.antidiagonalTupleGrid b l := by
+      (fr ^ (s + 1) * S l) * Combinatorics.compositionGrid b l := by
     intro l
     refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo (I := I) (M := M) g₀ (s + 1)
       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) l x) ?_
@@ -317,16 +317,16 @@ private theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemanni
         ((iteratedCovGrad (I := I) g₀ 1 1 l
           (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) ≤
-        S l * Combinatorics.antidiagonalTupleGrid b l := by
+        S l * Combinatorics.compositionGrid b l := by
       rw [← sharpFlatEndoCc_eq_slotInsert_fullRaised_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ g₁]
       exact hS g₁ T htie hδ_le hδ0 hbound l x
     calc fr ^ (s + 1) * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + l) x
           ((iteratedCovGrad (I := I) g₀ 1 1 l
             (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
               (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)
-        ≤ fr ^ (s + 1) * (S l * Combinatorics.antidiagonalTupleGrid b l) :=
+        ≤ fr ^ (s + 1) * (S l * Combinatorics.compositionGrid b l) :=
           mul_le_mul_of_nonneg_left hins (by positivity)
-      _ = (fr ^ (s + 1) * S l) * Combinatorics.antidiagonalTupleGrid b l := by ring
+      _ = (fr ^ (s + 1) * S l) * Combinatorics.compositionGrid b l := by ring
   rw [pureDeTurckTrace_eq_metricComparisonTrace (I := I) (M := M) g₀ g₁ s]
   refine le_trans
     (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le

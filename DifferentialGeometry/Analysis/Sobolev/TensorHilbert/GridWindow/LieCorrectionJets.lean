@@ -491,7 +491,7 @@ theorem lieCorrectionZeroMixedConnectionMark (g₀ : SmoothRiemannianMetric I M)
             ((iteratedCovGrad (I := I) g₀ (p + 2) p i
               (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k) →
       ∀ σ : Equiv.Perm (Fin (p + 2)),
         HasMarkedGridWindow (I := I) (M := M) g₀ P
@@ -609,7 +609,7 @@ theorem amixBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMet
             ((iteratedCovGrad (I := I) g₀ (p + 2) p i
               (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ)).toSection y) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) k) →
       ∀ σ : Equiv.Perm (Fin (p + 2)),
         HasMarkedGridWindow (I := I) (M := M) g₀ P

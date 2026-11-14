@@ -51,18 +51,18 @@ private theorem ricciQuadraticKernelDerivativeCoefficient_sub_eq_six_terms
     (T U : SmoothCcTensor g 0 2) :
     ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gT T -
         ricciQuadraticKernelDerivativeCoefficient (I := I) (M := M) g gU U =
-      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationCycleZeroThreeOneTwo -
-        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationCycleZeroThreeOneTwo) +
-      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationSwapBlocks -
-        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationSwapBlocks) +
-      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationCycleZeroThreeTwo -
-        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationCycleZeroThreeTwo) +
-      (ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gT T ricciQuadraticPermutationCycleZeroOneThreeTwo -
-        ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gU U ricciQuadraticPermutationCycleZeroOneThreeTwo) +
-      (ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gT T ricciQuadraticPermutationCycleZeroOneTwo -
-        ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gU U ricciQuadraticPermutationCycleZeroOneTwo) +
-      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationSwapZeroTwo -
-        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationSwapZeroTwo) := by
+      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo -
+        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo) +
+      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne Analysis.Spectral.ricciQuadraticPermutationSwapBlocks -
+        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne Analysis.Spectral.ricciQuadraticPermutationSwapBlocks) +
+      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T Analysis.Spectral.ricciQuadraticPermutationRotateInputs Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo -
+        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U Analysis.Spectral.ricciQuadraticPermutationRotateInputs Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo) +
+      (ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gT T Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo -
+        ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gU U Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo) +
+      (ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gT T Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo -
+        ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gU U Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo) +
+      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T Analysis.Spectral.ricciQuadraticPermutationRotateInputs Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo -
+        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U Analysis.Spectral.ricciQuadraticPermutationRotateInputs Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo) := by
   simp only [ricciQuadraticKernelDerivativeCoefficient]
   module
 
@@ -219,20 +219,20 @@ theorem exists_ricciQuadraticKernelDerivativeCoefficient_pairing_secondOrder_bou
       houtBdd gU U hU hUtie hδ_le hδ0 hδU hδZ
         R A hR hA hU2 hU3
   have hcap4 : ∀ pm : Equiv.Perm (Fin 4),
-      (pm = ricciQuadraticPermutationCycleZeroThreeOneTwo ∨ pm = ricciQuadraticPermutationSwapBlocks ∨ pm = ricciQuadraticPermutationCycleZeroThreeTwo ∨
-        pm = ricciQuadraticPermutationCycleZeroOneThreeTwo ∨ pm = ricciQuadraticPermutationCycleZeroOneTwo ∨ pm = ricciQuadraticPermutationSwapZeroTwo) →
+      (pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo ∨ pm = Analysis.Spectral.ricciQuadraticPermutationSwapBlocks ∨ pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo ∨
+        pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo ∨ pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo ∨ pm = Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo) →
       covariantJetNormSq (I := I) (M := M) g 2
           (permCoeff (I := I) (M := M) g pm) ≤ P ^ 2 := by
     intro pm hpm
     simpa only [hPsq, J] using covariantJetNormSq_ricciQuadraticPermutation_four_le (I := I) (M := M) g pm hpm
   have hcap3 : ∀ pm : Equiv.Perm (Fin 3),
-      (pm = ricciQuadraticPermutationSwapZeroOne ∨ pm = ricciQuadraticPermutationRotateInputs) →
+      (pm = Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne ∨ pm = Analysis.Spectral.ricciQuadraticPermutationRotateInputs) →
       covariantJetNormSq (I := I) (M := M) g 2
           (permCoeff (I := I) (M := M) g pm) ≤ P ^ 2 := by
     intro pm hpm
     simpa only [hPsq, J] using covariantJetNormSq_ricciQuadraticPermutation_three_le (I := I) (M := M) g pm hpm
   have hmidB : ∀ pm : Equiv.Perm (Fin 3),
-      (pm = ricciQuadraticPermutationSwapZeroOne ∨ pm = ricciQuadraticPermutationRotateInputs) →
+      (pm = Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne ∨ pm = Analysis.Spectral.ricciQuadraticPermutationRotateInputs) →
       covariantJetNormSq (I := I) (M := M) g 2
           (ccOperatorFieldComp (I := I) (M := M) g 3 3 3
             (permCoeff (I := I) (M := M) g pm) IT) ≤ ZB ^ 2 := by
@@ -248,7 +248,7 @@ theorem exists_ricciQuadraticKernelDerivativeCoefficient_pairing_secondOrder_bou
     exact le_add_of_nonneg_right
       (mul_nonneg (by norm_num) (mul_nonneg hBi hR))
   have hmidD : ∀ pm : Equiv.Perm (Fin 3),
-      (pm = ricciQuadraticPermutationSwapZeroOne ∨ pm = ricciQuadraticPermutationRotateInputs) →
+      (pm = Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne ∨ pm = Analysis.Spectral.ricciQuadraticPermutationRotateInputs) →
       covariantJetNormSq (I := I) (M := M) g 2
           (ccOperatorFieldComp (I := I) (M := M) g 3 3 3
               (permCoeff (I := I) (M := M) g pm) IT -
@@ -351,9 +351,9 @@ theorem exists_ricciQuadraticKernelDerivativeCoefficient_pairing_secondOrder_bou
           (mul_nonneg hCb hP)
       _ = L R * S := by simp only [L, c1, c2]; ring
   have hblkFin : ∀ (pm : Equiv.Perm (Fin 4))
-      (hpm : pm = ricciQuadraticPermutationCycleZeroThreeOneTwo ∨ pm = ricciQuadraticPermutationSwapBlocks ∨
-        pm = ricciQuadraticPermutationCycleZeroThreeTwo ∨ pm = ricciQuadraticPermutationCycleZeroOneThreeTwo ∨
-        pm = ricciQuadraticPermutationCycleZeroOneTwo ∨ pm = ricciQuadraticPermutationSwapZeroTwo)
+      (hpm : pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo ∨ pm = Analysis.Spectral.ricciQuadraticPermutationSwapBlocks ∨
+        pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo ∨ pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo ∨
+        pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo ∨ pm = Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo)
       (ZT ZU : SmoothCcTensor g 3 3),
       covariantJetNormSq (I := I) (M := M) g 2 ZT ≤ ZB ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2 (ZT - ZU) ≤ ZD ^ 2 →
@@ -369,47 +369,47 @@ theorem exists_ricciQuadraticKernelDerivativeCoefficient_pairing_secondOrder_bou
           (add_nonneg (mul_nonneg hOD hZB) (mul_nonneg hOU hZD)))
         hlead 2)
   have hx0 : covariantJetNormSq (I := I) (M := M) g 2
-      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationCycleZeroThreeOneTwo -
-        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationCycleZeroThreeOneTwo) ≤ Q := by
+      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo -
+        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo) ≤ Q := by
     simpa only [ricciQuadraticKernelDerivativeNestedTerm, ricciQuadraticKernelDerivativeBlock, IT, IU] using
-      hblkFin ricciQuadraticPermutationCycleZeroThreeOneTwo (Or.inl rfl) _ _
-        (hmidB ricciQuadraticPermutationSwapZeroOne (Or.inl rfl))
-        (hmidD ricciQuadraticPermutationSwapZeroOne (Or.inl rfl))
+      hblkFin Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Or.inl rfl) _ _
+        (hmidB Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne (Or.inl rfl))
+        (hmidD Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne (Or.inl rfl))
   have hx1 : covariantJetNormSq (I := I) (M := M) g 2
-      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationSwapBlocks -
-        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationSwapBlocks) ≤ Q := by
+      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne Analysis.Spectral.ricciQuadraticPermutationSwapBlocks -
+        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne Analysis.Spectral.ricciQuadraticPermutationSwapBlocks) ≤ Q := by
     simpa only [ricciQuadraticKernelDerivativeNestedTerm, ricciQuadraticKernelDerivativeBlock, IT, IU] using
-      hblkFin ricciQuadraticPermutationSwapBlocks (Or.inr (Or.inl rfl)) _ _
-        (hmidB ricciQuadraticPermutationSwapZeroOne (Or.inl rfl))
-        (hmidD ricciQuadraticPermutationSwapZeroOne (Or.inl rfl))
+      hblkFin Analysis.Spectral.ricciQuadraticPermutationSwapBlocks (Or.inr (Or.inl rfl)) _ _
+        (hmidB Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne (Or.inl rfl))
+        (hmidD Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne (Or.inl rfl))
   have hx2 : covariantJetNormSq (I := I) (M := M) g 2
-      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationCycleZeroThreeTwo -
-        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationCycleZeroThreeTwo) ≤ Q := by
+      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T Analysis.Spectral.ricciQuadraticPermutationRotateInputs Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo -
+        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U Analysis.Spectral.ricciQuadraticPermutationRotateInputs Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo) ≤ Q := by
     simpa only [ricciQuadraticKernelDerivativeNestedTerm, ricciQuadraticKernelDerivativeBlock, IT, IU] using
-      hblkFin ricciQuadraticPermutationCycleZeroThreeTwo (Or.inr (Or.inr (Or.inl rfl))) _ _
-        (hmidB ricciQuadraticPermutationRotateInputs (Or.inr rfl))
-        (hmidD ricciQuadraticPermutationRotateInputs (Or.inr rfl))
+      hblkFin Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo (Or.inr (Or.inr (Or.inl rfl))) _ _
+        (hmidB Analysis.Spectral.ricciQuadraticPermutationRotateInputs (Or.inr rfl))
+        (hmidD Analysis.Spectral.ricciQuadraticPermutationRotateInputs (Or.inr rfl))
   have hx3 : covariantJetNormSq (I := I) (M := M) g 2
-      (ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gT T ricciQuadraticPermutationCycleZeroOneThreeTwo -
-        ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gU U ricciQuadraticPermutationCycleZeroOneThreeTwo) ≤ Q := by
+      (ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gT T Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo -
+        ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gU U Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo) ≤ Q := by
     simpa only [ricciQuadraticKernelDerivativeDirectTerm, ricciQuadraticKernelDerivativeBlock, IT, IU] using
-      hblkFin ricciQuadraticPermutationCycleZeroOneThreeTwo
+      hblkFin Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo
         (Or.inr (Or.inr (Or.inr (Or.inl rfl)))) IT IU hbareB hbareD
   have hx4 : covariantJetNormSq (I := I) (M := M) g 2
-      (ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gT T ricciQuadraticPermutationCycleZeroOneTwo -
-        ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gU U ricciQuadraticPermutationCycleZeroOneTwo) ≤ Q := by
+      (ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gT T Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo -
+        ricciQuadraticKernelDerivativeDirectTerm (I := I) (M := M) g gU U Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo) ≤ Q := by
     simpa only [ricciQuadraticKernelDerivativeDirectTerm, ricciQuadraticKernelDerivativeBlock, IT, IU] using
-      hblkFin ricciQuadraticPermutationCycleZeroOneTwo
+      hblkFin Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo
         (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
         IT IU hbareB hbareD
   have hx5 : covariantJetNormSq (I := I) (M := M) g 2
-      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationSwapZeroTwo -
-        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationSwapZeroTwo) ≤ Q := by
+      (ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gT T Analysis.Spectral.ricciQuadraticPermutationRotateInputs Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo -
+        ricciQuadraticKernelDerivativeNestedTerm (I := I) (M := M) g gU U Analysis.Spectral.ricciQuadraticPermutationRotateInputs Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo) ≤ Q := by
     simpa only [ricciQuadraticKernelDerivativeNestedTerm, ricciQuadraticKernelDerivativeBlock, IT, IU] using
-      hblkFin ricciQuadraticPermutationSwapZeroTwo
+      hblkFin Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo
         (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl))))) _ _
-        (hmidB ricciQuadraticPermutationRotateInputs (Or.inr rfl))
-        (hmidD ricciQuadraticPermutationRotateInputs (Or.inr rfl))
+        (hmidB Analysis.Spectral.ricciQuadraticPermutationRotateInputs (Or.inr rfl))
+        (hmidD Analysis.Spectral.ricciQuadraticPermutationRotateInputs (Or.inr rfl))
   rw [ricciQuadraticKernelDerivativeCoefficient_sub_eq_six_terms (I := I) (M := M) g gT gU T U]
   refine (covariantJetNormSq_sum_six_le (I := I) (M := M) g 2 _ _ _ _ _ _
     hx0 hx1 hx2 hx3 hx4 hx5).trans ?_

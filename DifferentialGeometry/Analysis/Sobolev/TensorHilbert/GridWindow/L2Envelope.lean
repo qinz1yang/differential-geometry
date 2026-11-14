@@ -54,7 +54,7 @@ theorem exists_l2JetWindow_of_pointwise_gridWindow (g₀ : SmoothRiemannianMetri
   refine ⟨K, hK_nn, ?_⟩
   intro P hPball r c i V C hC hpoint
   let F : ℕ → M → ℝ := fun k x =>
-    Combinatorics.antidiagonalTupleGrid
+    Combinatorics.compositionGrid
       (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
         ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k
   have hF_each : ∀ k, MeasureTheory.Integrable (F k)

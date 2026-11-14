@@ -158,7 +158,7 @@ theorem scalarFlux_span
   obtain ⟨C, hC, hflux⟩ :=
     scalarFlux_jet_grid (I := I) (M := M) q (by norm_num : (1 / 2 : ℝ) < 1)
   refine ⟨fun i ↦
-    C i * DifferentialGeometry.Combinatorics.antidiagonalTupleGrid J i,
+    C i * Combinatorics.compositionGrid J i,
     fun i ↦ mul_nonneg (hC i)
       (DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_nonneg J hJ i), ?_⟩
   intro s hs i x
@@ -176,12 +176,12 @@ theorem scalarFlux_span
     (by norm_num : (1 / 4 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 4)
     hbound i x
   have hgrid :
-      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid
+      Combinatorics.compositionGrid
           (fun j ↦ riemannianFiberNormSq (I := I) (M := M) q 0 (2 + j) x
             ((iteratedCovGrad (I := I) q 0 2 j (P ((T : ℝ) - s))).toSection x)) i ≤
-        DifferentialGeometry.Combinatorics.antidiagonalTupleGrid J i := by
-    rw [DifferentialGeometry.Combinatorics.antidiagonalTupleGrid,
-      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid]
+        Combinatorics.compositionGrid J i := by
+    rw [Combinatorics.compositionGrid,
+      Combinatorics.compositionGrid]
     refine Finset.sum_le_sum (fun n _ ↦ Finset.sum_le_sum (fun e _ ↦ ?_))
     exact Finset.prod_le_prod₀
       (fun m _ ↦ riemannianFiberNormSq_nonneg

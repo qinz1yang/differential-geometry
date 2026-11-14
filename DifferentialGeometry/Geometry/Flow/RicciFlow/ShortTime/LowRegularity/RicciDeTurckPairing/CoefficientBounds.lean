@@ -388,15 +388,15 @@ theorem ricciConnectionDifferenceQuadraticDerivativeCoefficient_metricPerturbati
         (metricPerturbationPath (I := I) g T 0 hδ hδZ t) W) := by
   let S := metricPerturbationPathDomain (δ := δ) (δ' := δ)
   have h₀ := ricciQuadraticKernelDerivativeNestedTerm_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T W hδ hδZ
-    ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationCycleZeroThreeOneTwo
+    Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo
   have h₁ := ricciQuadraticKernelDerivativeNestedTerm_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T W hδ hδZ
-    ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationSwapBlocks
+    Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
   have h₂ := ricciQuadraticKernelDerivativeNestedTerm_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T W hδ hδZ
-    ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationCycleZeroThreeTwo
-  have h₃ := ricciQuadraticKernelDerivativeDirectTerm_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T W hδ hδZ ricciQuadraticPermutationCycleZeroOneThreeTwo
-  have h₄ := ricciQuadraticKernelDerivativeDirectTerm_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T W hδ hδZ ricciQuadraticPermutationCycleZeroOneTwo
+    Analysis.Spectral.ricciQuadraticPermutationRotateInputs Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo
+  have h₃ := ricciQuadraticKernelDerivativeDirectTerm_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T W hδ hδZ Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo
+  have h₄ := ricciQuadraticKernelDerivativeDirectTerm_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T W hδ hδZ Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo
   have h₅ := ricciQuadraticKernelDerivativeNestedTerm_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T W hδ hδZ
-    ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationSwapZeroTwo
+    Analysis.Spectral.ricciQuadraticPermutationRotateInputs Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo
   have hker := jointlySmoothCcTensorFamily_add (I := I) (M := M) g
     (jointlySmoothCcTensorFamily_add (I := I) (M := M) g
       (jointlySmoothCcTensorFamily_add (I := I) (M := M) g
@@ -860,9 +860,9 @@ theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_eq_permuted_connecti
     (g gm : SmoothRiemannianMetric I M) :
     deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gm =
       ccOperatorFieldComp (I := I) (M := M) g 3 4 4
-        (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks)
+        (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
         (connectionDifferenceContravariantInsertionField (I := I) g gm) := by
-  rw [ccOperatorFieldComp_permCoeff_eq_rsDomDomCongrSection (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks]
+  rw [ccOperatorFieldComp_permCoeff_eq_rsDomDomCongrSection (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapBlocks]
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
@@ -877,7 +877,7 @@ theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_eq_permuted_connecti
       (termSlotFib (I := I) (M := M) 2 x
         (connectionDifferenceEndomorphism (I := I) (M := M) g gm x) D) v =
     Tensor0SSpace.toModel
-      ((rsDomDomCongr ricciQuadraticPermutationSwapBlocks
+      ((rsDomDomCongr Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
         ((connectionDifferenceContravariantInsertionField (I := I) g gm).toSection x)) D) v
   rw [termSlotFib_toModel_apply, slotInsertEndoFib_apply_eval]
   rw [toModel_rsDomDomCongr_apply,
@@ -886,7 +886,7 @@ theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_eq_permuted_connecti
   rw [connectionDifferenceEndomorphism_apply]
   congr 1
   funext k
-  fin_cases k <;> simp [ricciQuadraticPermutationSwapBlocks] <;> rfl
+  fin_cases k <;> simp [Analysis.Spectral.ricciQuadraticPermutationSwapBlocks] <;> rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_metricPerturbationPath_jointlySmooth
@@ -903,7 +903,7 @@ theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_metricPerturbationPa
         (metricPerturbationPath (I := I) g T 0 hδ hδZ t)) := by
   let S := metricPerturbationPathDomain (δ := δ) (δ' := δ)
   have hp := jointlySmoothCcTensorFamily_const (I := I) (M := M) g (S := S)
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
   have hi := connectionDifferenceContravariantInsertionField_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T hδ hδZ
   have hout := jointlySmoothCcTensorFamily_ccOperatorFieldComp (I := I) (M := M) g hp hi
   simpa only [S, deTurckLieCovariantDerivativeSecondOrderCoefficient_eq_permuted_connection_insertion] using hout
@@ -1083,7 +1083,7 @@ noncomputable def connectionDifferenceQuadraticCurvatureDerivativeCoefficient
       (connectionDifferenceQuadraticPairedDerivativeCoefficient (I := I) (M := M) g gm) +
     connectionDifferenceQuadraticPairedDerivativeCoefficient (I := I) (M := M) g gm +
     ccOperatorFieldComp (I := I) (M := M) g 3 4 4
-      (permCoeff (I := I) (M := M) g lrPermA)
+      (permCoeff (I := I) (M := M) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour)
       (connectionDifferenceQuadraticComposedDerivativeCoefficient (I := I) (M := M) g gm) +
     ccOperatorFieldComp (I := I) (M := M) g 3 4 4
       (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 4) 2))
@@ -1155,7 +1155,7 @@ theorem connectionDifferenceQuadraticCurvatureDerivativeCoefficient_metricPertur
   have hswap := jointlySmoothCcTensorFamily_const (I := I) (M := M) g (S := S)
     (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 4) 1))
   have hA := jointlySmoothCcTensorFamily_const (I := I) (M := M) g (S := S)
-    (permCoeff (I := I) (M := M) g lrPermA)
+    (permCoeff (I := I) (M := M) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour)
   have hswap2 := jointlySmoothCcTensorFamily_const (I := I) (M := M) g (S := S)
     (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 4) 2))
   have hB := jointlySmoothCcTensorFamily_const (I := I) (M := M) g (S := S)
@@ -1222,7 +1222,7 @@ theorem connectionDifferenceQuadraticCurvatureDerivativeCoefficient_apply
   have hqbPerm := ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g (Equiv.swap (0 : Fin 4) 1)
     (connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g gm)
   simp only [operatorFieldComposition_zero_eq_operatorFieldApply] at hqbPerm
-  have hqaA := ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g lrPermA
+  have hqaA := ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour
     (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gm)
   have hqa02 := ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g (Equiv.swap (0 : Fin 4) 2)
     (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gm)
@@ -3620,21 +3620,21 @@ theorem exists_connectionDifferenceInsertionInnerActionCoefficient_covariantJetN
 noncomputable def ricciQuadraticPermutationJetCap
     (g : SmoothRiemannianMetric I M) : ℝ :=
   covariantJetNormSq (I := I) (M := M) g 2
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeOneTwo) +
+      (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo) +
     covariantJetNormSq (I := I) (M := M) g 2
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks) +
+      (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapBlocks) +
     covariantJetNormSq (I := I) (M := M) g 2
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeTwo) +
+      (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo) +
     covariantJetNormSq (I := I) (M := M) g 2
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneThreeTwo) +
+      (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo) +
     covariantJetNormSq (I := I) (M := M) g 2
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneTwo) +
+      (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo) +
     covariantJetNormSq (I := I) (M := M) g 2
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroTwo) +
+      (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo) +
     covariantJetNormSq (I := I) (M := M) g 2
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne) +
+      (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne) +
     covariantJetNormSq (I := I) (M := M) g 2
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
+      (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationRotateInputs)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -3643,21 +3643,21 @@ theorem ricciQuadraticPermutationJetCap_nonneg (g : SmoothRiemannianMetric I M) 
     0 ≤ ricciQuadraticPermutationJetCap (I := I) (M := M) g := by
   unfold ricciQuadraticPermutationJetCap
   have h1 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeOneTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo)
   have h2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
   have h3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo)
   have h4 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneThreeTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo)
   have h5 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo)
   have h6 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo)
   have h7 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne)
   have h8 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationRotateInputs)
   linarith
 
 omit [BoundarylessManifold I M] in
@@ -3665,27 +3665,27 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem covariantJetNormSq_ricciQuadraticPermutation_four_le
     (g : SmoothRiemannianMetric I M) (pm : Equiv.Perm (Fin 4))
-    (hpm : pm = ricciQuadraticPermutationCycleZeroThreeOneTwo ∨ pm = ricciQuadraticPermutationSwapBlocks ∨ pm = ricciQuadraticPermutationCycleZeroThreeTwo ∨
-      pm = ricciQuadraticPermutationCycleZeroOneThreeTwo ∨ pm = ricciQuadraticPermutationCycleZeroOneTwo ∨ pm = ricciQuadraticPermutationSwapZeroTwo) :
+    (hpm : pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo ∨ pm = Analysis.Spectral.ricciQuadraticPermutationSwapBlocks ∨ pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo ∨
+      pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo ∨ pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo ∨ pm = Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo) :
     covariantJetNormSq (I := I) (M := M) g 2
         (permCoeff (I := I) (M := M) g pm) ≤
       ricciQuadraticPermutationJetCap (I := I) (M := M) g := by
   have h1 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeOneTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo)
   have h2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
   have h3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo)
   have h4 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneThreeTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo)
   have h5 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo)
   have h6 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo)
   have h7 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne)
   have h8 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationRotateInputs)
   unfold ricciQuadraticPermutationJetCap
   rcases hpm with rfl | rfl | rfl | rfl | rfl | rfl <;> linarith
 
@@ -3694,26 +3694,26 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem covariantJetNormSq_ricciQuadraticPermutation_three_le
     (g : SmoothRiemannianMetric I M) (pm : Equiv.Perm (Fin 3))
-    (hpm : pm = ricciQuadraticPermutationSwapZeroOne ∨ pm = ricciQuadraticPermutationRotateInputs) :
+    (hpm : pm = Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne ∨ pm = Analysis.Spectral.ricciQuadraticPermutationRotateInputs) :
     covariantJetNormSq (I := I) (M := M) g 2
         (permCoeff (I := I) (M := M) g pm) ≤
       ricciQuadraticPermutationJetCap (I := I) (M := M) g := by
   have h1 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeOneTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo)
   have h2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
   have h3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo)
   have h4 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneThreeTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo)
   have h5 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo)
   have h6 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroTwo)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo)
   have h7 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne)
   have h8 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationRotateInputs)
   unfold ricciQuadraticPermutationJetCap
   rcases hpm with rfl | rfl <;> linarith
 
@@ -3798,7 +3798,7 @@ theorem exists_ricciQuadraticKernelDerivativeCoefficient_covariantJetNormSq_two_
     have hz : 0 ≤ (Bi * R) ^ 2 := sq_nonneg _
     nlinarith [mul_nonneg hCm hJ]
   have hZmid : ∀ pm : Equiv.Perm (Fin 3),
-      (pm = ricciQuadraticPermutationSwapZeroOne ∨ pm = ricciQuadraticPermutationRotateInputs) →
+      (pm = Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne ∨ pm = Analysis.Spectral.ricciQuadraticPermutationRotateInputs) →
       covariantJetNormSq (I := I) (M := M) g 2
           (ccOperatorFieldComp (I := I) (M := M) g 3 3 3
             (permCoeff (I := I) (M := M) g pm)
@@ -3828,8 +3828,8 @@ theorem exists_ricciQuadraticKernelDerivativeCoefficient_covariantJetNormSq_two_
         (mul_nonneg hCc (mul_nonneg (sq_nonneg (Bo R)) hS))
         (hKZ R hR))
   have hblk : ∀ pm : Equiv.Perm (Fin 4),
-      (pm = ricciQuadraticPermutationCycleZeroThreeOneTwo ∨ pm = ricciQuadraticPermutationSwapBlocks ∨ pm = ricciQuadraticPermutationCycleZeroThreeTwo ∨
-        pm = ricciQuadraticPermutationCycleZeroOneThreeTwo ∨ pm = ricciQuadraticPermutationCycleZeroOneTwo ∨ pm = ricciQuadraticPermutationSwapZeroTwo) →
+      (pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo ∨ pm = Analysis.Spectral.ricciQuadraticPermutationSwapBlocks ∨ pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo ∨
+        pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo ∨ pm = Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo ∨ pm = Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo) →
       ∀ Z : SmoothCcTensor g 3 3,
       covariantJetNormSq (I := I) (M := M) g 2 Z ≤ KZ R →
       covariantJetNormSq (I := I) (M := M) g 2
@@ -3861,19 +3861,19 @@ theorem exists_ricciQuadraticKernelDerivativeCoefficient_covariantJetNormSq_two_
       (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
       (mul_nonneg hCo hJ)
     simpa only [Q] using hfin
-  have hx0 := hblk ricciQuadraticPermutationCycleZeroThreeOneTwo (Or.inl rfl) _
-    (hZmid ricciQuadraticPermutationSwapZeroOne (Or.inl rfl))
-  have hx1 := hblk ricciQuadraticPermutationSwapBlocks (Or.inr (Or.inl rfl)) _
-    (hZmid ricciQuadraticPermutationSwapZeroOne (Or.inl rfl))
-  have hx2 := hblk ricciQuadraticPermutationCycleZeroThreeTwo (Or.inr (Or.inr (Or.inl rfl))) _
-    (hZmid ricciQuadraticPermutationRotateInputs (Or.inr rfl))
-  have hx3 := hblk ricciQuadraticPermutationCycleZeroOneThreeTwo
+  have hx0 := hblk Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Or.inl rfl) _
+    (hZmid Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne (Or.inl rfl))
+  have hx1 := hblk Analysis.Spectral.ricciQuadraticPermutationSwapBlocks (Or.inr (Or.inl rfl)) _
+    (hZmid Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne (Or.inl rfl))
+  have hx2 := hblk Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeTwo (Or.inr (Or.inr (Or.inl rfl))) _
+    (hZmid Analysis.Spectral.ricciQuadraticPermutationRotateInputs (Or.inr rfl))
+  have hx3 := hblk Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo
     (Or.inr (Or.inr (Or.inr (Or.inl rfl)))) _ hZdir
-  have hx4 := hblk ricciQuadraticPermutationCycleZeroOneTwo
+  have hx4 := hblk Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo
     (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))) _ hZdir
-  have hx5 := hblk ricciQuadraticPermutationSwapZeroTwo
+  have hx5 := hblk Analysis.Spectral.ricciQuadraticPermutationSwapZeroTwo
     (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl))))) _
-    (hZmid ricciQuadraticPermutationRotateInputs (Or.inr rfl))
+    (hZmid Analysis.Spectral.ricciQuadraticPermutationRotateInputs (Or.inr rfl))
   rw [ricciQuadraticKernelDerivativeCoefficient]
   refine (covariantJetNormSq_sum_six_le (I := I) (M := M) g 2 _ _ _ _ _ _
     hx0 hx1 hx2 hx3 hx4 hx5).trans ?_
@@ -5346,10 +5346,10 @@ theorem exists_connectionDifferenceQuadraticCurvatureDerivativeCoefficient_pairi
     connectionDifferenceQuadraticPairedDerivativeCoefficient (I := I) (M := M) g gT - connectionDifferenceQuadraticPairedDerivativeCoefficient (I := I) (M := M) g gU
   let A0 : SmoothCcTensor g 3 4 :=
     ccOperatorFieldComp (I := I) (M := M) g 3 4 4
-      (permCoeff (I := I) (M := M) g lrPermA)
+      (permCoeff (I := I) (M := M) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour)
       (connectionDifferenceQuadraticComposedDerivativeCoefficient (I := I) (M := M) g gT) -
     ccOperatorFieldComp (I := I) (M := M) g 3 4 4
-      (permCoeff (I := I) (M := M) g lrPermA)
+      (permCoeff (I := I) (M := M) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour)
       (connectionDifferenceQuadraticComposedDerivativeCoefficient (I := I) (M := M) g gU)
   let A1 : SmoothCcTensor g 3 4 :=
     ccOperatorFieldComp (I := I) (M := M) g 3 4 4
@@ -5401,7 +5401,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureDerivativeCoefficient_pairi
   have hQ1 : covariantJetNormSq (I := I) (M := M) g 2 Q1 ≤ S ^ 2 := by
     simpa only [Q1] using hq
   have hA0 : covariantJetNormSq (I := I) (M := M) g 2 A0 ≤ S ^ 2 := by
-    simpa only [A0] using hperm lrPermA
+    simpa only [A0] using hperm Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour
   have hA1 : covariantJetNormSq (I := I) (M := M) g 2 A1 ≤ S ^ 2 := by
     simpa only [A1] using hperm (Equiv.swap (0 : Fin 4) 2)
   have hA2 : covariantJetNormSq (I := I) (M := M) g 2 A2 ≤ S ^ 2 := by
@@ -5447,7 +5447,7 @@ theorem exists_deTurckLieCovariantDerivativeSecondOrderCoefficient_covariantJetN
   obtain ⟨Bc, hBc, hconn⟩ := exists_connectionDifferenceContravariantInsertionField_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happ⟩ := exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 4
   let J : ℝ := covariantJetNormSq (I := I) (M := M) g 2
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
   let Cp : ℝ := Real.sqrt J
   let B : ℝ → ℝ := fun R => Ca * Cp * Bc R
   have hJ : 0 ≤ J := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _
@@ -5455,7 +5455,7 @@ theorem exists_deTurckLieCovariantDerivativeSecondOrderCoefficient_covariantJetN
   have hCp2 : Cp ^ 2 = J := by
     simpa only [Cp] using Real.sq_sqrt hJ
   have hperm : covariantJetNormSq (I := I) (M := M) g 2
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks) ≤ Cp ^ 2 := by
+      (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapBlocks) ≤ Cp ^ 2 := by
     change J ≤ Cp ^ 2
     exact hCp2.symm.le
   refine ⟨B, fun R hR =>
@@ -5464,7 +5464,7 @@ theorem exists_deTurckLieCovariantDerivativeSecondOrderCoefficient_covariantJetN
   have hc := hconn gm P hP htie hδ_le hδ0 hδP hδZ
     R A hR hA hP2 hP3
   have hraw := happ
-    (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks)
+    (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
     (connectionDifferenceContravariantInsertionField (I := I) g gm)
     Cp (Bc R * (1 + A)) hCp
     (mul_nonneg (hBc R hR) (add_nonneg (by norm_num) hA))
@@ -5586,7 +5586,7 @@ private noncomputable def quadraticCurvaturePermutationJetCap
   covariantJetNormSq (I := I) (M := M) g 2
       (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 4) 1)) +
     covariantJetNormSq (I := I) (M := M) g 2
-      (permCoeff (I := I) (M := M) g lrPermA) +
+      (permCoeff (I := I) (M := M) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour) +
     covariantJetNormSq (I := I) (M := M) g 2
       (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 4) 2)) +
     covariantJetNormSq (I := I) (M := M) g 2
@@ -5603,7 +5603,7 @@ private theorem quadraticCurvaturePermutationJetCap_nonneg (g : SmoothRiemannian
   have h0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 4) 1))
   have h1 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g lrPermA)
+    (permCoeff (I := I) (M := M) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour)
   have h2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 4) 2))
   have h3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
@@ -5617,7 +5617,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 private theorem covariantJetNormSq_permutationCoefficient_le_quadraticCurvaturePermutationJetCap
     (g : SmoothRiemannianMetric I M) (pm : Equiv.Perm (Fin 4))
-    (hpm : pm = Equiv.swap (0 : Fin 4) 1 ∨ pm = lrPermA ∨
+    (hpm : pm = Equiv.swap (0 : Fin 4) 1 ∨ pm = Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour ∨
       pm = Equiv.swap (0 : Fin 4) 2 ∨ pm = lrPermB ∨ pm = lrPermC) :
     covariantJetNormSq (I := I) (M := M) g 2
         (permCoeff (I := I) (M := M) g pm) ≤
@@ -5625,7 +5625,7 @@ private theorem covariantJetNormSq_permutationCoefficient_le_quadraticCurvatureP
   have h0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 4) 1))
   have h1 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (permCoeff (I := I) (M := M) g lrPermA)
+    (permCoeff (I := I) (M := M) g Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour)
   have h2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 4) 2))
   have h3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
@@ -5703,7 +5703,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureDerivativeCoefficient_covar
     exact mul_le_mul_of_nonneg_right
       (le_add_of_nonneg_left (hBq R hR)) honeA
   have hperm (pm : Equiv.Perm (Fin 4))
-      (hpm : pm = Equiv.swap (0 : Fin 4) 1 ∨ pm = lrPermA ∨
+      (hpm : pm = Equiv.swap (0 : Fin 4) 1 ∨ pm = Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour ∨
         pm = Equiv.swap (0 : Fin 4) 2 ∨ pm = lrPermB ∨ pm = lrPermC) :
       covariantJetNormSq (I := I) (M := M) g 2
           (permCoeff (I := I) (M := M) g pm) ≤ Cp ^ 2 := by
@@ -5727,7 +5727,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureDerivativeCoefficient_covar
         mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_right hone (hD R hR)) honeA
   have hact (pm : Equiv.Perm (Fin 4))
-      (hpm : pm = Equiv.swap (0 : Fin 4) 1 ∨ pm = lrPermA ∨
+      (hpm : pm = Equiv.swap (0 : Fin 4) 1 ∨ pm = Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour ∨
         pm = Equiv.swap (0 : Fin 4) 2 ∨ pm = lrPermB ∨ pm = lrPermC)
       (W : SmoothCcTensor g 3 4)
       (hW : covariantJetNormSq (I := I) (M := M) g 2 W ≤
@@ -5748,7 +5748,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureDerivativeCoefficient_covar
           (mul_le_mul_of_nonneg_right hsmall (hD R hR)) honeA
   have hx0 := hact (Equiv.swap (0 : Fin 4) 1) (Or.inl rfl) _ hqbD
   have hx1 := hqbQ
-  have hx2 := hact lrPermA (Or.inr (Or.inl rfl)) _ hqaD
+  have hx2 := hact Analysis.Parabolic.TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour (Or.inr (Or.inl rfl)) _ hqaD
   have hx3 := hact (Equiv.swap (0 : Fin 4) 2)
     (Or.inr (Or.inr (Or.inl rfl))) _ hqaD
   have hx4 := hact lrPermB

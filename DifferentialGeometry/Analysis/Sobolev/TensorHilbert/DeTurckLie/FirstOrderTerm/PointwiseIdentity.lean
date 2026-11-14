@@ -66,7 +66,7 @@ private lemma lieFirstOrder_backgroundCoefficient_apply (g₀ g₁ g_bg : Smooth
   have hdef : deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg =
       ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-          (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+          (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
             (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))
         (sharpFlatEndoCc (I := I) g₀ g₁) := rfl
   rw [hdef, operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply]
@@ -75,14 +75,14 @@ private lemma lieFirstOrder_backgroundCoefficient_apply (g₀ g₁ g_bg : Smooth
       g0FlatCLM (I := I) g₀ x (inverseMetricSharpFib (I := I) g₁ x om) from rfl]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
       (cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
-        (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+        (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
           (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg))).toSection x)
       (g0FlatCLM (I := I) g₀ x (inverseMetricSharpFib (I := I) g₁ x om)) =
       Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 x
         (inverseMetricSharpFib (I := I) g₀ x
           (g0FlatCLM (I := I) g₀ x (inverseMetricSharpFib (I := I) g₁ x om)))
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+          (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
             (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)).toSection x)
           (unitTensor (I := I) (M := M) x)) from by
     rw [cometricRaiseSlot0Field_toSection]
@@ -91,7 +91,7 @@ private lemma lieFirstOrder_backgroundCoefficient_apply (g₀ g₁ g_bg : Smooth
   set u : TangentSpace I x := inverseMetricSharpFib (I := I) g₁ x om with hu
   set Xfib : Tensor0SSpace 3 I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-      (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+      (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)).toSection x)
       (unitTensor (I := I) (M := M) x) with hXfib
   have happ : (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 x u Xfib) YZ =
@@ -102,7 +102,7 @@ private lemma lieFirstOrder_backgroundCoefficient_apply (g₀ g₁ g_bg : Smooth
   rw [happ, interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative]
   have hXmodel : Tensor0SSpace.toModel Xfib =
       unitModel (I := I) (M := M) g₀ 3
-        (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+        (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
           (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)) x := rfl
   rw [hXmodel, domDomCongrSection_unitModel, ContinuousMultilinearMap.domDomCongr_apply,
     lieFirstOrder_kappa_unitModel_apply]
@@ -584,7 +584,7 @@ private lemma lieFirstOrder_match_p1 (g₀ g₁ g_bg : SmoothRiemannianMetric I 
     (D : Tensor0SSpace 3 I x) (m : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC lieFirstOrderRhoSlot0
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation
             (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       Tensor0SSpace.toModel D
@@ -592,7 +592,7 @@ private lemma lieFirstOrder_match_p1 (g₀ g₁ g_bg : SmoothRiemannianMetric I 
             ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g_bg : Π y : M, TangentSpace I y) x)),
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)), (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1))] := by
   classical
-  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC lieFirstOrderRhoSlot0
+  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation
     (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)
     (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g_bg y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g_bg x om YZ) D m).trans ?_
@@ -763,7 +763,7 @@ private lemma lieFirstOrder_match_p4 (g₀ g₁ : SmoothRiemannianMetric I M) (x
     (D : Tensor0SSpace 3 I x) (m : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC (Equiv.refl (Fin 3))
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Spectral.ricciQuadraticPermutationSwapBlocks (Equiv.refl (Fin 3))
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       Tensor0SSpace.toModel D
@@ -771,7 +771,7 @@ private lemma lieFirstOrder_match_p4 (g₀ g₁ : SmoothRiemannianMetric I M) (x
           (show E from
             ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x))] := by
   classical
-  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC (Equiv.refl (Fin 3))
+  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ Spectral.ricciQuadraticPermutationSwapBlocks (Equiv.refl (Fin 3))
     (connectionDifferenceSection (I := I) g₁ g₀)
     (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
@@ -798,7 +798,7 @@ private lemma lieFirstOrder_match_p5 (g₀ g₁ : SmoothRiemannianMetric I M) (x
     (D : Tensor0SSpace 3 I x) (m : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD Geometry.Connection.connectionDifferenceLowOrderPermutation
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
@@ -814,7 +814,7 @@ private lemma lieFirstOrder_match_p5 (g₀ g₁ : SmoothRiemannianMetric I M) (x
             (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k))
             ((Module.finBasis ℝ E) l) := by
   classical
-  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
+  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD Geometry.Connection.connectionDifferenceLowOrderPermutation
     (connectionDifferenceSection (I := I) g₁ g₀)
     (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
@@ -860,7 +860,7 @@ private lemma lieFirstOrder_match_p6 (g₀ g₁ : SmoothRiemannianMetric I M) (x
     (D : Tensor0SSpace 3 I x) (m : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       ∑ k : Fin (Module.finrank ℝ E),
@@ -872,7 +872,7 @@ private lemma lieFirstOrder_match_p6 (g₀ g₁ : SmoothRiemannianMetric I M) (x
               (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1) : TangentSpace I x)),
             ((Module.finBasis ℝ E) k)] := by
   classical
-  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
+  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
     (connectionDifferenceSection (I := I) g₁ g₀)
     (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
@@ -887,7 +887,7 @@ private lemma lieFirstOrder_match_p7 (g₀ g₁ : SmoothRiemannianMetric I M) (x
     (D : Tensor0SSpace 3 I x) (m : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaF (Equiv.refl (Fin 3))
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceSwap13Perm (Equiv.refl (Fin 3))
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
@@ -903,7 +903,7 @@ private lemma lieFirstOrder_match_p7 (g₀ g₁ : SmoothRiemannianMetric I M) (x
             (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) l))
             ((Module.finBasis ℝ E) k) := by
   classical
-  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaF (Equiv.refl (Fin 3))
+  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceSwap13Perm (Equiv.refl (Fin 3))
     (connectionDifferenceSection (I := I) g₁ g₀)
     (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
@@ -1094,7 +1094,7 @@ private lemma lieFirstOrder_match_p10 (g₀ g₁ : SmoothRiemannianMetric I M) (
     (D : Tensor0SSpace 3 I x) (m : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Equiv.refl (Fin 3))
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       Tensor0SSpace.toModel D
@@ -1102,7 +1102,7 @@ private lemma lieFirstOrder_match_p10 (g₀ g₁ : SmoothRiemannianMetric I M) (
           (show E from
             ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x))] := by
   classical
-  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))
+  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Equiv.refl (Fin 3))
     (connectionDifferenceSection (I := I) g₁ g₀)
     (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
@@ -1129,7 +1129,7 @@ private lemma lieFirstOrder_match_p11 (g₀ g₁ : SmoothRiemannianMetric I M) (
     (D : Tensor0SSpace 3 I x) (m : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
@@ -1145,7 +1145,7 @@ private lemma lieFirstOrder_match_p11 (g₀ g₁ : SmoothRiemannianMetric I M) (
             (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k))
             ((Module.finBasis ℝ E) l) := by
   classical
-  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
+  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
     (connectionDifferenceSection (I := I) g₁ g₀)
     (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
@@ -1191,7 +1191,7 @@ private lemma lieFirstOrder_match_p12 (g₀ g₁ : SmoothRiemannianMetric I M) (
     (D : Tensor0SSpace 3 I x) (m : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       ∑ k : Fin (Module.finrank ℝ E),
@@ -1203,7 +1203,7 @@ private lemma lieFirstOrder_match_p12 (g₀ g₁ : SmoothRiemannianMetric I M) (
               (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) (m 0) : TangentSpace I x)),
             ((Module.finBasis ℝ E) k)] := by
   classical
-  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
+  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
     (connectionDifferenceSection (I := I) g₁ g₀)
     (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
@@ -1218,7 +1218,7 @@ private lemma lieFirstOrder_match_p13 (g₀ g₁ : SmoothRiemannianMetric I M) (
     (D : Tensor0SSpace 3 I x) (m : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3))
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
@@ -1234,7 +1234,7 @@ private lemma lieFirstOrder_match_p13 (g₀ g₁ : SmoothRiemannianMetric I M) (
             (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) l))
             ((Module.finBasis ℝ E) k) := by
   classical
-  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3))
+  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
     (connectionDifferenceSection (I := I) g₁ g₀)
     (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
@@ -1281,7 +1281,7 @@ private lemma lieFirstOrder_match_p14 (g₀ g₁ : SmoothRiemannianMetric I M) (
     (D : Tensor0SSpace 3 I x) (m : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) Geometry.Connection.connectionDifferenceLowOrderPermutation
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       ∑ k : Fin (Module.finrank ℝ E),
@@ -1293,7 +1293,7 @@ private lemma lieFirstOrder_match_p14 (g₀ g₁ : SmoothRiemannianMetric I M) (
                 ((Module.finBasis ℝ E).cDualBasis k)),
             ((Module.finBasis ℝ E) k)] := by
   classical
-  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0
+  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) Geometry.Connection.connectionDifferenceLowOrderPermutation
     (connectionDifferenceSection (I := I) g₁ g₀)
     (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
@@ -1312,20 +1312,20 @@ theorem lieFirstOrder_coeff_pieces_pointwise (g₀ g₁ g_bg : SmoothRiemannianM
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC lieFirstOrderRhoSlot0
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation
               (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)
             + (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
                 (connectionDifferenceSection (I := I) g₁ g₀)
               + deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
                 (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg)
-              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC (Equiv.refl (Fin 3))
+              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Spectral.ricciQuadraticPermutationSwapBlocks (Equiv.refl (Fin 3))
                 (connectionDifferenceSection (I := I) g₁ g₀)
-              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
+              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD Geometry.Connection.connectionDifferenceLowOrderPermutation
                 (connectionDifferenceSection (I := I) g₁ g₀)
               - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4))
-                lieFirstOrderRhoSlot1
+                Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
                 (connectionDifferenceSection (I := I) g₁ g₀)
-              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaF (Equiv.refl (Fin 3))
+              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceSwap13Perm (Equiv.refl (Fin 3))
                 (connectionDifferenceSection (I := I) g₁ g₀))
             + (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap
               (Equiv.refl (Fin 3))
@@ -1333,17 +1333,17 @@ theorem lieFirstOrder_coeff_pieces_pointwise (g₀ g₁ g_bg : SmoothRiemannianM
               + deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap
                 (Equiv.refl (Fin 3))
                 (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg)
-              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap
+              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo
                 (Equiv.refl (Fin 3))
                 (connectionDifferenceSection (I := I) g₁ g₀)
-              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
+              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
                 (connectionDifferenceSection (I := I) g₁ g₀)
-              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
+              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
                 (connectionDifferenceSection (I := I) g₁ g₀)
-              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaFSwap
+              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceCyclePerm123
                 (Equiv.refl (Fin 3))
                 (connectionDifferenceSection (I := I) g₁ g₀))
-            + deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0
+            + deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) Geometry.Connection.connectionDifferenceLowOrderPermutation
                 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) := by
   classical

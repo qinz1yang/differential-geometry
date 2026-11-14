@@ -149,7 +149,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
   let Hf : SmoothCcTensor g₀ 1 4 :=
     lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g₀ g₁
   let Carm : SmoothCcTensor g₀ 3 1 :=
-    reindexedPureTrace (I := I) (M := M) g₀ g₀ 1 ipTracePerm
+    reindexedPureTrace (I := I) (M := M) g₀ g₀ 1 Geometry.Metric.Contraction.interiorProductTracePerm
   let Ωs : SmoothCcTensor g₀ 2 3 :=
     slotExtendIter (I := I) (M := M) g₀ 0 1 2 Ω
   let Ip : SmoothCcTensor g₀ 2 1 :=
@@ -239,7 +239,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
       ‖iteratedCovGrad (I := I) g₀ 3 1 i Carm‖ ^ 2) ≤ (Bt1 0) ^ 2 := by
     simpa only [Carm] using htr1 g₀ hEq hjet1 hjet2 g₀
       (0 : SmoothCcTensor g₀ 0 2) hzeroTie hδ_le hδ_nonneg hzeroBound
-      ipTracePerm 0 le_rfl hzeroJet
+      Geometry.Metric.Contraction.interiorProductTracePerm 0 le_rfl hzeroJet
   have hΩs : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 2 3 i Ωs‖ ^ 2) ≤ (Sb R A) ^ 2 := by
     simpa only [Ωs, Sb, sf] using slotIter_h2b

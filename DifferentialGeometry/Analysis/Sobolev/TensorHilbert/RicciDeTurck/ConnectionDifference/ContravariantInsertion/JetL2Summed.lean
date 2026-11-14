@@ -233,7 +233,7 @@ theorem connectionDifferenceContravariantInsertionField_perOrder_l2_topOrderSepa
         have hsum : (∑ k ∈ Finset.range i,
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i - k)) x
                   ((iteratedCovGrad (I := I) g₀ 0 2 (i - k) P).toSection x) *
-                Combinatorics.antidiagonalTupleGrid
+                Combinatorics.compositionGrid
                   (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
                     ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (k + 1)) ≤
             (i : ℝ) * Wgrid := by

@@ -1023,18 +1023,18 @@ theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_allOrder_tameEnvelope
       norm_firstOrder_piece_sum_le
         (hcd lieFirstOrderSigmaA (Equiv.refl (Fin 3)))
         (hpb lieFirstOrderSigmaA (Equiv.refl (Fin 3)))
-        (hcd lieFirstOrderSigmaC (Equiv.refl (Fin 3)))
-        (hcd lieFirstOrderSigmaD lieFirstOrderRhoSlot0)
-        (hcd (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1)
-        (hcd lieFirstOrderSigmaF (Equiv.refl (Fin 3)))
+        (hcd Spectral.ricciQuadraticPermutationSwapBlocks (Equiv.refl (Fin 3)))
+        (hcd lieFirstOrderSigmaD Geometry.Connection.connectionDifferenceLowOrderPermutation)
+        (hcd (Equiv.refl (Fin 4)) Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm)
+        (hcd Parabolic.TensorSpectral.fourTraceSwap13Perm (Equiv.refl (Fin 3)))
         (hcd lieFirstOrderSigmaASwap (Equiv.refl (Fin 3)))
         (hpb lieFirstOrderSigmaASwap (Equiv.refl (Fin 3)))
-        (hcd lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3)))
-        (hcd lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0)
-        (hcd lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1)
-        (hcd lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3)))
-        (hbg lieFirstOrderSigmaC lieFirstOrderRhoSlot0)
-        (hcd (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0)
+        (hcd Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Equiv.refl (Fin 3)))
+        (hcd lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation)
+        (hcd lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm)
+        (hcd Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3)))
+        (hbg Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation)
+        (hcd (Equiv.refl (Fin 4)) Geometry.Connection.connectionDifferenceLowOrderPermutation)
     _ = (11 * Real.sqrt (Pc i) + 2 * Real.sqrt (Pb i) + Real.sqrt (Pbg i)) * Sw := by
       ring
 

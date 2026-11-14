@@ -155,9 +155,9 @@ private theorem endoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I
     have hgrideq : (∑ n ∈ Finset.range (i + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n i,
           ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) =
-        Combinatorics.antidiagonalTupleGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) i := rfl
+        Combinatorics.compositionGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) i := rfl
     rw [hgrideq] at h2
-    have hgw : Combinatorics.antidiagonalTupleGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) i ≤
+    have hgw : Combinatorics.compositionGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) i ≤
         Combinatorics.antidiagonalTupleGridWindow (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) :=
       Combinatorics.antidiagonalTupleGrid_le_window _ hbnn (by omega)
     calc riemannianFiberNormSq (I := I) (M := M) g₀ (s + 1) ((s + 1) + i) x
@@ -168,7 +168,7 @@ private theorem endoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I
             ((iteratedCovGrad (I := I) g₀ 1 1 i
               (slotInsertEndoCc (I := I) (M := M) g₀ 0
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x) := h1
-      _ ≤ fr ^ s * (Cb i * Combinatorics.antidiagonalTupleGrid
+      _ ≤ fr ^ s * (Cb i * Combinatorics.compositionGrid
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) i) :=
           mul_le_mul_of_nonneg_left h2 (pow_nonneg hfr_nn s)
       _ ≤ fr ^ s * (Cb i * Combinatorics.antidiagonalTupleGridWindow
@@ -396,9 +396,9 @@ private theorem ptAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M
     have hgrideq : (∑ n ∈ Finset.range (q + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n q,
           ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) y
             ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection y)) =
-        Combinatorics.antidiagonalTupleGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) q := rfl
+        Combinatorics.compositionGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) q := rfl
     rw [hgrideq] at h2
-    have hgw : Combinatorics.antidiagonalTupleGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) q ≤
+    have hgw : Combinatorics.compositionGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) q ≤
         Combinatorics.antidiagonalTupleGridWindow
           (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (q + 0 + 1) :=
       Combinatorics.antidiagonalTupleGrid_le_window _
@@ -411,7 +411,7 @@ private theorem ptAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M
             ((iteratedCovGrad (I := I) g₀ 1 1 q
               (slotInsertEndoCc (I := I) (M := M) g₀ 0
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection y) := h1
-      _ ≤ fr ^ (s + 1) * (Cb q * Combinatorics.antidiagonalTupleGrid
+      _ ≤ fr ^ (s + 1) * (Cb q * Combinatorics.compositionGrid
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) q) :=
           mul_le_mul_of_nonneg_left h2 (pow_nonneg hfr_nn (s + 1))
       _ ≤ fr ^ (s + 1) * (Cb q * Combinatorics.antidiagonalTupleGridWindow
@@ -762,7 +762,7 @@ private theorem lrQuadCap (g₀ : SmoothRiemannianMetric I M)
         (capAdd (I := I) (M := M) g₀ P
           (capAdd (I := I) (M := M) g₀ P
             (capDdc0 (I := I) (M := M) g₀ P (Equiv.swap (0 : Fin 4) 1) hQB) hQB)
-          (capDdc0 (I := I) (M := M) g₀ P lrPermA hQA))
+          (capDdc0 (I := I) (M := M) g₀ P TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour hQA))
         (capDdc0 (I := I) (M := M) g₀ P (Equiv.swap (0 : Fin 4) 2) hQA))
       (capDdc0 (I := I) (M := M) g₀ P lrPermB hQA))
     (capDdc0 (I := I) (M := M) g₀ P lrPermC hQA)
@@ -1031,7 +1031,7 @@ theorem lrQuadMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : �
         (hasMarkedGridWindow_add (I := I) (M := M) g₀ P
           (hasMarkedGridWindow_add (I := I) (M := M) g₀ P
             (hasMarkedGridWindow_covariantDomainReindex (I := I) (M := M) g₀ P (Equiv.swap (0 : Fin 4) 1) hQB) hQB)
-          (hasMarkedGridWindow_covariantDomainReindex (I := I) (M := M) g₀ P lrPermA hQA))
+          (hasMarkedGridWindow_covariantDomainReindex (I := I) (M := M) g₀ P TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour hQA))
         (hasMarkedGridWindow_covariantDomainReindex (I := I) (M := M) g₀ P (Equiv.swap (0 : Fin 4) 2) hQA))
       (hasMarkedGridWindow_covariantDomainReindex (I := I) (M := M) g₀ P lrPermB hQA))
     (hasMarkedGridWindow_covariantDomainReindex (I := I) (M := M) g₀ P lrPermC hQA)
@@ -1294,7 +1294,7 @@ private theorem clExact (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ�
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
             ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1)
               (DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁)).toSection x) ≤
-          C i * Combinatorics.antidiagonalTupleGrid
+          C i * Combinatorics.compositionGrid
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) := by
   obtain ⟨C, hC_nn, hC⟩ :=
     DifferentialGeometry.Geometry.Comparison.connectionDifferenceLowOrderOperator_covariantJetGrid_bound
@@ -1317,7 +1317,7 @@ private theorem clCovMk (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ�
           (covGrad (I := I) (M := M) g₀ 3 3 (DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁)) 1 K := by
   classical
   obtain ⟨C, hC_nn, hC⟩ := clExact (I := I) (M := M) g₀ hδ₀
-  refine ⟨fun i => C i * Combinatorics.antidiagonalTupleGridCount (i + 1), fun i =>
+  refine ⟨fun i => C i * Combinatorics.compositionGridCount (i + 1), fun i =>
     mul_nonneg (hC_nn i) (Combinatorics.antidiagonalTupleGridCount_nonneg _), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hP0
   refine hasMarkedGridWindow_of_antidiagonalTupleGrid_bound (I := I) (M := M) g₀ P hP0 _ hC_nn (fun i x => ?_)

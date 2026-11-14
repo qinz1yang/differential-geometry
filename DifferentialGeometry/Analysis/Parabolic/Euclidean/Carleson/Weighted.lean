@@ -47,7 +47,7 @@ theorem linear_carleson_bound_on (A : ℝ × V → G →L[ℝ] F)
     (hK : ∀ t x, 0 < t → t ≤ T → ‖A (t, x)‖ ≤ K)
     (hK0 : 0 ≤ K)
     (hae : AEStronglyMeasurable (fun z ↦ A z (d z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hd : GradientCarlesonBound T C d) :
     GradientCarlesonBound T (ENNReal.ofReal (K ^ 2) * C) (fun z ↦ A z (d z)) := by
   let S : Set (ℝ × V) := {z | 0 < z.1 ∧ z.1 ≤ T}
@@ -65,10 +65,10 @@ theorem linear_carleson_bound_on (A : ℝ × V → G →L[ℝ] F)
     · simpa [A', hz] using hK z.1 z.2 hz.1 hz.2
     · simpa [A', hz] using hK0
   have hae' : AEStronglyMeasurable (fun z ↦ A' z (d z))
-      (spaceTimeVolume : Measure (ℝ × V)) := by
+      (Euclidean.kochLammVolume : Measure (ℝ × V)) := by
     have hpiece : AEStronglyMeasurable
         (S.piecewise (fun z ↦ A z (d z)) (fun _ ↦ 0))
-        (spaceTimeVolume : Measure (ℝ × V)) :=
+        (Euclidean.kochLammVolume : Measure (ℝ × V)) :=
       AEStronglyMeasurable.piecewise hS
         (hae.mono_measure Measure.restrict_le_self) aestronglyMeasurable_const
     have hfun : (fun z ↦ A' z (d z)) =
@@ -126,7 +126,7 @@ theorem bilinear_carleson_bound_on (B : ℝ × V → G →L[ℝ] H →L[ℝ] F)
     (hK : ∀ t x, 0 < t → t ≤ T → ‖B (t, x)‖ ≤ K)
     (hK0 : 0 ≤ K)
     (hae : AEStronglyMeasurable (fun z ↦ B z (d₁ z) (d₂ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (h₁ : GradientCarlesonBound T C₁ d₁) (h₂ : GradientCarlesonBound T C₂ d₂) :
     SourceCarlesonBound T (ENNReal.ofReal K * (C₁ + C₂))
       (fun z ↦ B z (d₁ z) (d₂ z)) := by
@@ -145,10 +145,10 @@ theorem bilinear_carleson_bound_on (B : ℝ × V → G →L[ℝ] H →L[ℝ] F)
     · simpa [B', hz] using hK z.1 z.2 hz.1 hz.2
     · simpa [B', hz] using hK0
   have hae' : AEStronglyMeasurable (fun z ↦ B' z (d₁ z) (d₂ z))
-      (spaceTimeVolume : Measure (ℝ × V)) := by
+      (Euclidean.kochLammVolume : Measure (ℝ × V)) := by
     have hpiece : AEStronglyMeasurable
         (S.piecewise (fun z ↦ B z (d₁ z) (d₂ z)) (fun _ ↦ 0))
-        (spaceTimeVolume : Measure (ℝ × V)) :=
+        (Euclidean.kochLammVolume : Measure (ℝ × V)) :=
       AEStronglyMeasurable.piecewise hS
         (hae.mono_measure Measure.restrict_le_self) aestronglyMeasurable_const
     have hfun : (fun z ↦ B' z (d₁ z) (d₂ z)) =

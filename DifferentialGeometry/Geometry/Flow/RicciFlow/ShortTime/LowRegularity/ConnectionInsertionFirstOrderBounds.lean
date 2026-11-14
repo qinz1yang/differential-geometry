@@ -212,7 +212,7 @@ theorem connSec_h1
   have hle := grid_h1_low (I := I) (M := M) g₀ P (K R) C
     (hK R hR) hgr hC (connectionDifferenceSection (I := I) g₁ g₀) (by
       intro i hi x
-      simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGrid] using
+      simpa only [lowJetGrid, Combinatorics.compositionGrid] using
         hpt g₁ P htie hδ_le hδ_nonneg hbound i x)
   change _ ≤ (B R) ^ 2
   rw [show (B R) ^ 2 = Q R by

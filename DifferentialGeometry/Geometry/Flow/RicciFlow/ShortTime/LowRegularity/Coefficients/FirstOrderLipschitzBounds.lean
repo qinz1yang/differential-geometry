@@ -3557,7 +3557,7 @@ theorem liePiece_pair
 private noncomputable def psiLeft
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 1 2 :=
   cometricRaiseSlot0Field (I := I) (M := M) g 1
-    (domDomCongrSection (I := I) g lieFirstOrderRhoSlot0
+    (domDomCongrSection (I := I) g Geometry.Connection.connectionDifferenceLowOrderPermutation
       (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gm g))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -5046,7 +5046,7 @@ private theorem psiLeft_h2
         (psiLeft (I := I) (M := M) g gm) =
       covariantJetNormSq (I := I) (M := M) g 2
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gm g) := by
-  exact covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0 _
+  exact covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation _
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem psiLeft_sub_h2
@@ -5060,12 +5060,12 @@ private theorem psiLeft_sub_h2
   rw [show psiLeft (I := I) (M := M) g gT -
       psiLeft (I := I) (M := M) g gU =
     cometricRaiseSlot0Field (I := I) (M := M) g 1
-      (domDomCongrSection (I := I) g lieFirstOrderRhoSlot0
+      (domDomCongrSection (I := I) g Geometry.Connection.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gT g -
           deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gU g)) by
     simp only [psiLeft]
     rw [domDomCongrSection_sub, raise_sub]]
-  exact covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0 _
+  exact covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation _
 
 private theorem psi_pair_h2
     (hDim : Module.finrank ℝ E = 3)
@@ -5891,11 +5891,11 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
     simpa only [CT, CU, bgCcEqConn (I := I) (M := M)] using
       hConnPiece σ r
   let Z0 : SmoothCcTensor g 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaC
-        lieFirstOrderRhoSlot0
+    lieFirstOrderPiece (I := I) (M := M) g gT Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
+        Geometry.Connection.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g gT g) -
-      lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaC
-        lieFirstOrderRhoSlot0
+      lieFirstOrderPiece (I := I) (M := M) g gU Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
+        Geometry.Connection.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g gU g)
   let Z1 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaA
@@ -5908,24 +5908,24 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
       lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaA
         (Equiv.refl (Fin 3)) PU
   let Z3 : SmoothCcTensor g 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaC
+    lieFirstOrderPiece (I := I) (M := M) g gT Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
         (Equiv.refl (Fin 3)) CT -
-      lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaC
+      lieFirstOrderPiece (I := I) (M := M) g gU Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
         (Equiv.refl (Fin 3)) CU
   let Z4 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaD
-        lieFirstOrderRhoSlot0 CT -
+        Geometry.Connection.connectionDifferenceLowOrderPermutation CT -
       lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaD
-        lieFirstOrderRhoSlot0 CU
+        Geometry.Connection.connectionDifferenceLowOrderPermutation CU
   let Z5 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT (Equiv.refl (Fin 4))
-        lieFirstOrderRhoSlot1 CT -
+        TensorSpectral.deTurckLieFirstOrderKoszulMidPerm CT -
       lieFirstOrderPiece (I := I) (M := M) g gU (Equiv.refl (Fin 4))
-        lieFirstOrderRhoSlot1 CU
+        TensorSpectral.deTurckLieFirstOrderKoszulMidPerm CU
   let Z6 : SmoothCcTensor g 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaF
+    lieFirstOrderPiece (I := I) (M := M) g gT TensorSpectral.fourTraceSwap13Perm
         (Equiv.refl (Fin 3)) CT -
-      lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaF
+      lieFirstOrderPiece (I := I) (M := M) g gU TensorSpectral.fourTraceSwap13Perm
         (Equiv.refl (Fin 3)) CU
   let Z7 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaASwap
@@ -5938,30 +5938,30 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
       lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaASwap
         (Equiv.refl (Fin 3)) PU
   let Z9 : SmoothCcTensor g 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaCSwap
+    lieFirstOrderPiece (I := I) (M := M) g gT Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo
         (Equiv.refl (Fin 3)) CT -
-      lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaCSwap
+      lieFirstOrderPiece (I := I) (M := M) g gU Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo
         (Equiv.refl (Fin 3)) CU
   let Z10 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaDSwap
-        lieFirstOrderRhoSlot0 CT -
+        Geometry.Connection.connectionDifferenceLowOrderPermutation CT -
       lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaDSwap
-        lieFirstOrderRhoSlot0 CU
+        Geometry.Connection.connectionDifferenceLowOrderPermutation CU
   let Z11 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaESwap
-        lieFirstOrderRhoSlot1 CT -
+        TensorSpectral.deTurckLieFirstOrderKoszulMidPerm CT -
       lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaESwap
-        lieFirstOrderRhoSlot1 CU
+        TensorSpectral.deTurckLieFirstOrderKoszulMidPerm CU
   let Z12 : SmoothCcTensor g 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaFSwap
+    lieFirstOrderPiece (I := I) (M := M) g gT TensorSpectral.fourTraceCyclePerm123
         (Equiv.refl (Fin 3)) CT -
-      lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaFSwap
+      lieFirstOrderPiece (I := I) (M := M) g gU TensorSpectral.fourTraceCyclePerm123
         (Equiv.refl (Fin 3)) CU
   let Z13 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT (Equiv.refl (Fin 4))
-        lieFirstOrderRhoSlot0 CT -
+        Geometry.Connection.connectionDifferenceLowOrderPermutation CT -
       lieFirstOrderPiece (I := I) (M := M) g gU (Equiv.refl (Fin 4))
-        lieFirstOrderRhoSlot0 CU
+        Geometry.Connection.connectionDifferenceLowOrderPermutation CU
   let Q : ℝ := YC + YP
   have hQ : 0 ≤ Q := add_nonneg hYC hYP
   have hCQ : YC ^ 2 ≤ Q ^ 2 :=
@@ -5970,7 +5970,7 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
     pow_le_pow_left₀ hYP (le_add_of_nonneg_left hYC) 2
   have hZ0 :
       covariantJetNormSq (I := I) (M := M) g 2 Z0 ≤ Q ^ 2 :=
-    (hBackgroundPiece lieFirstOrderSigmaC lieFirstOrderRhoSlot0).trans hCQ
+    (hBackgroundPiece Analysis.Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation).trans hCQ
   have hZ1 :
       covariantJetNormSq (I := I) (M := M) g 2 Z1 ≤ Q ^ 2 :=
     (hConnPiece lieFirstOrderSigmaA (Equiv.refl (Fin 3))).trans hCQ
@@ -5979,16 +5979,16 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
     (hPsiPiece lieFirstOrderSigmaA (Equiv.refl (Fin 3))).trans hPQ
   have hZ3 :
       covariantJetNormSq (I := I) (M := M) g 2 Z3 ≤ Q ^ 2 :=
-    (hConnPiece lieFirstOrderSigmaC (Equiv.refl (Fin 3))).trans hCQ
+    (hConnPiece Analysis.Spectral.ricciQuadraticPermutationSwapBlocks (Equiv.refl (Fin 3))).trans hCQ
   have hZ4 :
       covariantJetNormSq (I := I) (M := M) g 2 Z4 ≤ Q ^ 2 :=
-    (hConnPiece lieFirstOrderSigmaD lieFirstOrderRhoSlot0).trans hCQ
+    (hConnPiece lieFirstOrderSigmaD Geometry.Connection.connectionDifferenceLowOrderPermutation).trans hCQ
   have hZ5 :
       covariantJetNormSq (I := I) (M := M) g 2 Z5 ≤ Q ^ 2 :=
-    (hConnPiece (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1).trans hCQ
+    (hConnPiece (Equiv.refl (Fin 4)) TensorSpectral.deTurckLieFirstOrderKoszulMidPerm).trans hCQ
   have hZ6 :
       covariantJetNormSq (I := I) (M := M) g 2 Z6 ≤ Q ^ 2 :=
-    (hConnPiece lieFirstOrderSigmaF (Equiv.refl (Fin 3))).trans hCQ
+    (hConnPiece TensorSpectral.fourTraceSwap13Perm (Equiv.refl (Fin 3))).trans hCQ
   have hZ7 :
       covariantJetNormSq (I := I) (M := M) g 2 Z7 ≤ Q ^ 2 :=
     (hConnPiece lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))).trans hCQ
@@ -5997,19 +5997,19 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
     (hPsiPiece lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))).trans hPQ
   have hZ9 :
       covariantJetNormSq (I := I) (M := M) g 2 Z9 ≤ Q ^ 2 :=
-    (hConnPiece lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))).trans hCQ
+    (hConnPiece Analysis.Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Equiv.refl (Fin 3))).trans hCQ
   have hZ10 :
       covariantJetNormSq (I := I) (M := M) g 2 Z10 ≤ Q ^ 2 :=
-    (hConnPiece lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0).trans hCQ
+    (hConnPiece lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation).trans hCQ
   have hZ11 :
       covariantJetNormSq (I := I) (M := M) g 2 Z11 ≤ Q ^ 2 :=
-    (hConnPiece lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1).trans hCQ
+    (hConnPiece lieFirstOrderSigmaESwap TensorSpectral.deTurckLieFirstOrderKoszulMidPerm).trans hCQ
   have hZ12 :
       covariantJetNormSq (I := I) (M := M) g 2 Z12 ≤ Q ^ 2 :=
-    (hConnPiece lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3))).trans hCQ
+    (hConnPiece TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))).trans hCQ
   have hZ13 :
       covariantJetNormSq (I := I) (M := M) g 2 Z13 ≤ Q ^ 2 :=
-    (hConnPiece (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0).trans hCQ
+    (hConnPiece (Equiv.refl (Fin 4)) Geometry.Connection.connectionDifferenceLowOrderPermutation).trans hCQ
   have hdecomp :
       deTurckLieFirstOrderCoeff (I := I) (M := M) g gT g -
           deTurckLieFirstOrderCoeff (I := I) (M := M) g gU g =

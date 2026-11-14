@@ -237,7 +237,7 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covar
           ∑ k ∈ Finset.range (i + 3),
             lowJetGrid (I := I) (M := M) g₀ P k x := by
       simpa only [b, Combinatorics.antidiagonalTupleGridWindow,
-        Combinatorics.antidiagonalTupleGrid, lowJetGrid] using hwin
+        Combinatorics.compositionGrid, lowJetGrid] using hwin
     exact (hpt g₁ P htie hδ_le hδ_nonneg hbound i x).trans
       (mul_le_mul_of_nonneg_left hwin' (hC i))
   exact hgrid P
@@ -577,7 +577,7 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
     lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
   let T2b : SmoothCcTensor g₀ 4 2 :=
     lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2
-      (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
+      (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
   let T3 : SmoothCcTensor g₀ 5 3 :=
     lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
   let T4 : SmoothCcTensor g₀ 6 4 :=
@@ -607,7 +607,7 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
   have hT2b : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 4 2 i T2b‖ ^ 2) ≤ (Bt2 R) ^ 2 := by
     exact htr2 g₁ P htie hδ_le hδ_nonneg hbound
-      (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) R hR hP2
+      (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) R hR hP2
   have hT3 : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 5 3 i T3‖ ^ 2) ≤ (Bt3 R) ^ 2 := by
     exact htr3 g₁ P htie hδ_le hδ_nonneg hbound
@@ -672,7 +672,7 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
       lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne = Oa := by
     rw [lieCorrectionZeroMixedConnectionHalfField, hOuter]
   have hHalfB : lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ gB
-      (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) = Ob' := by
+      (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) = Ob' := by
     rw [lieCorrectionZeroMixedConnectionHalfField, hOuter]
   have hfield : lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ gB =
       (2 : ℝ) • (Oa + Ob') := by

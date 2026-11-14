@@ -61,11 +61,11 @@ local instance scalarFluxTensorRSFiberBundle (r s : ℕ) :
 
 lemma antidiagonalTupleGrid_mono {a b : ℕ → ℝ}
     (ha : ∀ j, 0 ≤ a j) (hab : ∀ j, a j ≤ b j) (i : ℕ) :
-    DifferentialGeometry.Combinatorics.antidiagonalTupleGrid a i ≤
-      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid b i := by
+    Combinatorics.compositionGrid a i ≤
+      Combinatorics.compositionGrid b i := by
   classical
-  rw [DifferentialGeometry.Combinatorics.antidiagonalTupleGrid,
-    DifferentialGeometry.Combinatorics.antidiagonalTupleGrid]
+  rw [Combinatorics.compositionGrid,
+    Combinatorics.compositionGrid]
   refine Finset.sum_le_sum (fun n _ => Finset.sum_le_sum (fun e _ => ?_))
   exact Finset.prod_le_prod₀ (fun m _ => ha (e m)) (fun m _ => hab (e m))
 
@@ -382,7 +382,7 @@ theorem scalarFlux_jet_grid
         riemannianFiberNormSq (I := I) (M := M) q 1 (1 + i) x
             ((iteratedCovGrad (I := I) q 1 1 i
               (scalarFluxCoeff (I := I) (M := M) q h)).toSection x) ≤
-          C i * DifferentialGeometry.Combinatorics.antidiagonalTupleGrid
+          C i * Combinatorics.compositionGrid
             (fun j => riemannianFiberNormSq (I := I) (M := M) q 0 (2 + j) x
               ((iteratedCovGrad (I := I) q 0 2 j T).toSection x)) i := by
   obtain ⟨C, hC, hjet⟩ :=
@@ -391,7 +391,7 @@ theorem scalarFlux_jet_grid
   refine ⟨C, hC, ?_⟩
   intro h T htie δ hδ_le hδ0 hbound i x
   rw [scalarFlux_eq_slot (I := I) (M := M)]
-  simpa only [DifferentialGeometry.Combinatorics.antidiagonalTupleGrid] using
+  simpa only [Combinatorics.compositionGrid] using
     hjet h T htie hδ_le hδ0 hbound i x
 
 omit [SigmaCompactSpace M] in
@@ -476,7 +476,7 @@ theorem scalarFlux_slab
   obtain ⟨C, hC, hflux⟩ :=
     scalarFlux_jet_grid (I := I) (M := M) q (by norm_num : (1 / 2 : ℝ) < 1)
   refine ⟨tau, htau, htau_one, fun i =>
-    C i * DifferentialGeometry.Combinatorics.antidiagonalTupleGrid J i,
+    C i * Combinatorics.compositionGrid J i,
     fun i => mul_nonneg (hC i)
       (DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_nonneg J hJ i), ?_⟩
   intro s hs i x
@@ -493,10 +493,10 @@ theorem scalarFlux_slab
     (by norm_num : (1 / 4 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 4)
     hbound i x
   have hgrid :
-      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid
+      Combinatorics.compositionGrid
           (fun j => riemannianFiberNormSq (I := I) (M := M) q 0 (2 + j) x
             ((iteratedCovGrad (I := I) q 0 2 j (P ((T : ℝ) - s))).toSection x)) i ≤
-        DifferentialGeometry.Combinatorics.antidiagonalTupleGrid J i := by
+        Combinatorics.compositionGrid J i := by
     apply antidiagonalTupleGrid_mono
     · intro j
       exact riemannianFiberNormSq_nonneg (I := I) (M := M) q 0 (2 + j) x _

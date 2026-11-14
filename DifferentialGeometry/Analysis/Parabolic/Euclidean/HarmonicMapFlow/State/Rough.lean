@@ -180,10 +180,10 @@ theorem harmonicMapFlowStateFluxTermsCarlesonBounds
     (hpΔ : PathUniformBound T Dp (fun z ↦ p₁ z - p₂ z))
     (hae₁ : AEStronglyMeasurable
       (fun z ↦ A z (p₁ z) (d₁ z - d₂ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hae₂ : AEStronglyMeasurable
       (fun z ↦ (A z (p₁ z) - A z (p₂ z)) (d₂ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (Euclidean.kochLammVolume : Measure (ℝ × V)))
     (hd₂ : GradientCarlesonBound T C₂ d₂)
     (hdΔ : GradientCarlesonBound T CΔ (fun z ↦ d₁ z - d₂ z)) :
     GradientCarlesonBound T (ENNReal.ofReal ((eps + L * R) ^ 2) * CΔ)

@@ -65,7 +65,7 @@ private lemma lrWindow_le_bFGW (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {K W W'
     Combinatorics.antidiagonalTupleGridWindow b W ≤
       (W : ℝ) * Combinatorics.boundedFactorGridWindow b K W' := by
   rw [Combinatorics.antidiagonalTupleGridWindow]
-  calc ∑ k ∈ Finset.range W, Combinatorics.antidiagonalTupleGrid b k
+  calc ∑ k ∈ Finset.range W, Combinatorics.compositionGrid b k
       ≤ ∑ _k ∈ Finset.range W, Combinatorics.boundedFactorGridWindow b K W' := by
         refine Finset.sum_le_sum fun k hk => ?_
         rw [Finset.mem_range] at hk
@@ -83,9 +83,9 @@ private lemma lrTcell_bfgw (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {Λ0 : ℝ}
   rcases Nat.eq_zero_or_pos n with hn0 | hn1
   · subst hn0
     nlinarith [hΛ0, hone, h0, hb 0]
-  · have hsingle : b n ≤ Combinatorics.antidiagonalTupleGrid b n :=
+  · have hsingle : b n ≤ Combinatorics.compositionGrid b n :=
       Combinatorics.single_le_antidiagonalTupleGridPartialSum b hb n hn1
-    have hgw : Combinatorics.antidiagonalTupleGrid b n ≤
+    have hgw : Combinatorics.compositionGrid b n ≤
         Combinatorics.boundedFactorGridWindow b K W :=
       Combinatorics.antidiagonalTupleGrid_le_boundedFactorGridWindow b hb hnK (by omega)
     nlinarith [le_trans hsingle hgw, hΛ0, hW_nn]
@@ -374,7 +374,7 @@ private theorem lrOmegaHat_gridWindow (g₀ : SmoothRiemannianMetric I M)
       (finRotate 3) (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) l' x]
     rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ l' x]
     have h := hCA g₁ P htie hδ_le hδ0 hbound l' x
-    rwa [show (∑ k ∈ Finset.range (l' + 2), Combinatorics.antidiagonalTupleGrid b k) =
+    rwa [show (∑ k ∈ Finset.range (l' + 2), Combinatorics.compositionGrid b k) =
       Combinatorics.antidiagonalTupleGridWindow b (l' + 2) from rfl] at h
   have hcell : ∀ i' ∈ Finset.range (l + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + i') x
@@ -536,7 +536,7 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
         rw [← hfr_def, mul_assoc]
         refine mul_le_mul_of_nonneg_left ?_ (by positivity)
         have h2 := hCA g₁ P htie hδ_le hδ0 hbound u' x
-        rwa [show (∑ k ∈ Finset.range (u' + 2), Combinatorics.antidiagonalTupleGrid b k) =
+        rwa [show (∑ k ∈ Finset.range (u' + 2), Combinatorics.compositionGrid b k) =
           Combinatorics.antidiagonalTupleGridWindow b (u' + 2) from rfl] at h2
       have hA2 : (∑ w' ∈ Finset.range (w + 1 - u'),
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + w') x
@@ -703,7 +703,7 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
     (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
       (connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g₀ g₁))
     (connectionDifferenceQuadraticPairedTensor (I := I) (M := M) g₀ g₁)
-    (domDomCongrSection (I := I) g₀ lrPermA
+    (domDomCongrSection (I := I) g₀ TensorSpectral.bilinearSlotInsertionCoefficientReindexPermFour
       (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g₀ g₁))
     (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 2)
       (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g₀ g₁))
@@ -878,7 +878,7 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
     cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
   let F : SmoothCcTensor g₀ 2 6 :=
-    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R)
   set b : ℕ → ℝ := fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
     ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x) with hb_def
@@ -965,7 +965,7 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               R)).toSection x) :=
       riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 2 6
-        termPairTraceSlotPerm6
+        CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           R)
         F

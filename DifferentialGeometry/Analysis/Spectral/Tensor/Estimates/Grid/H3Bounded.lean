@@ -501,12 +501,12 @@ theorem h3_bfg5_int
       intro k hk
       have h := hlo P A hA hPjet k (by omega)
       change MeasureTheory.Integrable
-          (fun x => Combinatorics.antidiagonalTupleGrid (b x) k)
+          (fun x => Combinatorics.compositionGrid (b x) k)
           (riemannianVolumeMeasure (I := I) (M := M) g) ∧
-        (∫ x, Combinatorics.antidiagonalTupleGrid (b x) k
+        (∫ x, Combinatorics.compositionGrid (b x) k
           ∂(riemannianVolumeMeasure (I := I) (M := M) g)) <= Klo A k at h
       have heq : forall x,
-          Combinatorics.antidiagonalTupleGrid (b x) k =
+          Combinatorics.compositionGrid (b x) k =
             Combinatorics.boundedFactorGrid (b x) 3 k := fun x =>
         Combinatorics.antidiagonalTupleGrid_eq_boundedFactorGrid
           (b x) (by omega)

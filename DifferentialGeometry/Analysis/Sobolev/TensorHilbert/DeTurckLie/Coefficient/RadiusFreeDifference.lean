@@ -85,23 +85,23 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
     fun x => hfield g₁ P htie hδ_le hδ0 hδ i x
   have hAG : ∀ k : ℕ,
       MeasureTheory.Integrable
-          (fun x => Combinatorics.antidiagonalTupleGrid
+          (fun x => Combinatorics.compositionGrid
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k)
           (riemannianVolumeMeasure (I := I) (M := M) g₀) ∧
-        (∫ x, Combinatorics.antidiagonalTupleGrid
+        (∫ x, Combinatorics.compositionGrid
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
           K_rf k * (1 + ‖iteratedCovGrad (I := I) g₀ 0 2 k P‖ ^ 2) := by
     intro k
-    have hExpand : (fun x => Combinatorics.antidiagonalTupleGrid
+    have hExpand : (fun x => Combinatorics.compositionGrid
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k)
         = (fun x => ∑ nn ∈ Finset.range (k + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple nn k,
             ∏ m : Fin nn, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by
-      funext x; rw [Combinatorics.antidiagonalTupleGrid]
+      funext x; rw [Combinatorics.compositionGrid]
     rw [hExpand]; exact hK_rf P hsup k
   have hwin_int : MeasureTheory.Integrable
       (fun x => antidiagonalTupleGridPartialSum
@@ -112,7 +112,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
         (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
           ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3)) =
       (fun x => ∑ k ∈ Finset.range (i + 3),
-        Combinatorics.antidiagonalTupleGrid
+        Combinatorics.compositionGrid
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k) from by rfl]
     exact MeasureTheory.integrable_finsetSum _ (fun k _ => (hAG k).1)
@@ -150,7 +150,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
         (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
           ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3)) =
       (fun x => ∑ k ∈ Finset.range (i + 3),
-        Combinatorics.antidiagonalTupleGrid
+        Combinatorics.compositionGrid
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) k) from by rfl]
     rw [MeasureTheory.integral_finsetSum _ (fun k _ => (hAG k).1), Finset.sum_mul]

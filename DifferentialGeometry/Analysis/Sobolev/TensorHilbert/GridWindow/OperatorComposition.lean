@@ -190,20 +190,20 @@ theorem antidiagonalTupleGridWindow_bound_to_covariant_jet_bound_rs (g₀ : Smoo
   intro P hsup r c n w X K hK hX
   have hgrid : ∀ k : ℕ,
       MeasureTheory.Integrable
-          (fun x => Combinatorics.antidiagonalTupleGrid
+          (fun x => Combinatorics.compositionGrid
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k)
           (riemannianVolumeMeasure (I := I) (M := M) g₀) ∧
-        (∫ x, Combinatorics.antidiagonalTupleGrid
+        (∫ x, Combinatorics.compositionGrid
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
           Kint k * (1 + ‖iteratedCovGrad (I := I) g₀ rb sb k P‖ ^ 2) := by
     intro k
-    have hExpand : (fun x => Combinatorics.antidiagonalTupleGrid
+    have hExpand : (fun x => Combinatorics.compositionGrid
           (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k)
         = (fun x => ∑ m ∈ Finset.range (k + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple m k,
             ∏ q : Fin m, riemannianFiberNormSq (I := I) (M := M) g₀ rb (sb + e q) x
               ((iteratedCovGrad (I := I) g₀ rb sb (e q) P).toSection x)) := by
-      funext y; rw [Combinatorics.antidiagonalTupleGrid]; rfl
+      funext y; rw [Combinatorics.compositionGrid]; rfl
     rw [hExpand]; exact hKint P hsup k
   have hwinInt : MeasureTheory.Integrable
       (fun x => K * Combinatorics.antidiagonalTupleGridWindow
@@ -213,7 +213,7 @@ theorem antidiagonalTupleGridWindow_bound_to_covariant_jet_bound_rs (g₀ : Smoo
     have : (fun x => Combinatorics.antidiagonalTupleGridWindow
           (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (n + w))
         = (fun x => ∑ k ∈ Finset.range (n + w),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k) := by
       funext y; rw [Combinatorics.antidiagonalTupleGridWindow]
     rw [this]
@@ -225,20 +225,20 @@ theorem antidiagonalTupleGridWindow_bound_to_covariant_jet_bound_rs (g₀ : Smoo
   have hwinEq : (∫ x, Combinatorics.antidiagonalTupleGridWindow
         (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (n + w)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) =
-      ∑ k ∈ Finset.range (n + w), ∫ x, Combinatorics.antidiagonalTupleGrid
+      ∑ k ∈ Finset.range (n + w), ∫ x, Combinatorics.compositionGrid
         (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k
         ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
     have hpt : (fun x => Combinatorics.antidiagonalTupleGridWindow
           (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (n + w))
         = (fun x => ∑ k ∈ Finset.range (n + w),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k) := rfl
     rw [hpt, MeasureTheory.integral_finsetSum _ (fun k _ => (hgrid k).1)]
   rw [hwinEq]
   have hsumj : (0 : ℝ) ≤ ∑ j ∈ Finset.range (n + w),
       ‖iteratedCovGrad (I := I) g₀ rb sb j P‖ ^ 2 :=
     Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-  have hstep : ∑ k ∈ Finset.range (n + w), ∫ x, Combinatorics.antidiagonalTupleGrid
+  have hstep : ∑ k ∈ Finset.range (n + w), ∫ x, Combinatorics.compositionGrid
         (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k
         ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) ≤
       (∑ k ∈ Finset.range (n + w), Kint k) *
@@ -252,7 +252,7 @@ theorem antidiagonalTupleGridWindow_bound_to_covariant_jet_bound_rs (g₀ : Smoo
       Finset.single_le_sum (fun j _ => sq_nonneg
         ‖iteratedCovGrad (I := I) g₀ rb sb j P‖) hk
     linarith only [hle]
-  calc K * ∑ k ∈ Finset.range (n + w), ∫ x, Combinatorics.antidiagonalTupleGrid
+  calc K * ∑ k ∈ Finset.range (n + w), ∫ x, Combinatorics.compositionGrid
           (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k
           ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)
       ≤ K * ((∑ k ∈ Finset.range (n + w), Kint k) *

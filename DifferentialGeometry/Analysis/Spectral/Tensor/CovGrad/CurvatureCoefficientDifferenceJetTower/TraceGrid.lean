@@ -67,7 +67,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
               (pairTraceOp (I := I) (M := M) g₀ g₁ -
                 pairTraceOp (I := I) (M := M) g₀ g₀)).toSection x) ≤
           CΔ j * ∑ l ∈ Finset.range (j + 1),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j' T).toSection x)) l := by
   classical
@@ -165,16 +165,16 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
     ((iteratedCovGrad (I := I) g₀ 0 2 j' T).toSection x) with hb_def
   have hb : ∀ j', 0 ≤ b j' :=
     fun j' => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j') x _
-  have hGg_nn : ∀ m, 0 ≤ ∑ l ∈ Finset.range (m + 1), Combinatorics.antidiagonalTupleGrid b l :=
+  have hGg_nn : ∀ m, 0 ≤ ∑ l ∈ Finset.range (m + 1), Combinatorics.compositionGrid b l :=
     fun m => Finset.sum_nonneg fun l _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb l
   have hGg_one : ∀ m : ℕ, (1 : ℝ) ≤ ∑ l ∈ Finset.range (m + 1),
-      Combinatorics.antidiagonalTupleGrid b l := by
+      Combinatorics.compositionGrid b l := by
     intro m
-    calc (1 : ℝ) = Combinatorics.antidiagonalTupleGrid b 0 :=
+    calc (1 : ℝ) = Combinatorics.compositionGrid b 0 :=
           (Combinatorics.antidiagonalTupleGrid_zero b).symm
-      _ ≤ ∑ l ∈ Finset.range (m + 1), Combinatorics.antidiagonalTupleGrid b l :=
+      _ ≤ ∑ l ∈ Finset.range (m + 1), Combinatorics.compositionGrid b l :=
           Finset.single_le_sum
-            (f := fun l => Combinatorics.antidiagonalTupleGrid b l)
+            (f := fun l => Combinatorics.compositionGrid b l)
             (fun l _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb l)
             (Finset.mem_range.mpr (by omega))
   have hQjets : ∀ (ss : ℕ) (cS : ℝ), 0 ≤ cS →
@@ -188,7 +188,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
               (slotInsertEndoCc (I := I) (M := M) g₀ (ss + 1)
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x) ≤
         (operatorFieldApplicationGdiag (E := E) m * cS * dim ^ (ss + 1) * CDS m) *
-          ∑ l ∈ Finset.range (m + 1), Combinatorics.antidiagonalTupleGrid b l := by
+          ∑ l ∈ Finset.range (m + 1), Combinatorics.compositionGrid b l := by
     intro ss cS hcS_nn hcS m
     refine le_trans (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ m (ss + 2) (ss + 2) ss
@@ -206,7 +206,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x) ≤
         (if m' = 0 then
           cS * ∑ l ∈ Finset.range (m + 1),
-            dim ^ (ss + 1) * (CD l * Combinatorics.antidiagonalTupleGrid b l)
+            dim ^ (ss + 1) * (CD l * Combinatorics.compositionGrid b l)
         else 0) := by
       intro m' hm'
       match m' with
@@ -222,7 +222,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
                 ((iteratedCovGrad (I := I) g₀ (ss + 2) (ss + 2) l
                   (slotInsertEndoCc (I := I) (M := M) g₀ (ss + 1)
                     (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x) ≤
-              dim ^ (ss + 1) * (CD l * Combinatorics.antidiagonalTupleGrid b l) := by
+              dim ^ (ss + 1) * (CD l * Combinatorics.compositionGrid b l) := by
             intro l _
             refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
               (I := I) (M := M) g₀ (ss + 1) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) l x) ?_
@@ -234,7 +234,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
                   (slotInsertEndoCc (I := I) (M := M) g₀ (ss + 1)
                     (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x)) ≤
               ∑ l ∈ Finset.range (m + 1),
-                dim ^ (ss + 1) * (CD l * Combinatorics.antidiagonalTupleGrid b l) := by
+                dim ^ (ss + 1) * (CD l * Combinatorics.compositionGrid b l) := by
             refine le_trans (Finset.sum_le_sum hSI) ?_
             exact le_of_eq (by norm_num)
           have hsum_nn : 0 ≤ ∑ l ∈ Finset.range (m + 1 - 0),
@@ -260,9 +260,9 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
     rw [Finset.sum_ite_eq' (Finset.range (m + 1)) 0]
     rw [ite_eq_left (Finset.mem_range.mpr (by omega))]
     have hinner : (∑ l ∈ Finset.range (m + 1),
-        dim ^ (ss + 1) * (CD l * Combinatorics.antidiagonalTupleGrid b l)) ≤
+        dim ^ (ss + 1) * (CD l * Combinatorics.compositionGrid b l)) ≤
         dim ^ (ss + 1) * CDS m *
-          ∑ l ∈ Finset.range (m + 1), Combinatorics.antidiagonalTupleGrid b l := by
+          ∑ l ∈ Finset.range (m + 1), Combinatorics.compositionGrid b l := by
       rw [Finset.mul_sum]
       refine Finset.sum_le_sum fun l hl => ?_
       have hl_le : l ≤ m := by
@@ -270,23 +270,23 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
       have hgrid_nn := Combinatorics.antidiagonalTupleGrid_nonneg b hb l
       have hCDl := hCD_le_CDS hl_le
       have hd : (0 : ℝ) ≤ dim ^ (ss + 1) := pow_nonneg hdim_nn _
-      have hkey : CD l * Combinatorics.antidiagonalTupleGrid b l ≤
-          CDS m * Combinatorics.antidiagonalTupleGrid b l :=
+      have hkey : CD l * Combinatorics.compositionGrid b l ≤
+          CDS m * Combinatorics.compositionGrid b l :=
         mul_le_mul_of_nonneg_right hCDl hgrid_nn
       simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hkey hd
     calc operatorFieldApplicationGdiag (E := E) m *
           (cS * ∑ l ∈ Finset.range (m + 1),
-            dim ^ (ss + 1) * (CD l * Combinatorics.antidiagonalTupleGrid b l))
+            dim ^ (ss + 1) * (CD l * Combinatorics.compositionGrid b l))
         ≤ operatorFieldApplicationGdiag (E := E) m *
             (cS * (dim ^ (ss + 1) * CDS m *
-              ∑ l ∈ Finset.range (m + 1), Combinatorics.antidiagonalTupleGrid b l)) := by
+              ∑ l ∈ Finset.range (m + 1), Combinatorics.compositionGrid b l)) := by
           refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) m)
           exact mul_le_mul_of_nonneg_left hinner hcS_nn
       _ = (operatorFieldApplicationGdiag (E := E) m * cS * dim ^ (ss + 1) * CDS m) *
-            ∑ l ∈ Finset.range (m + 1), Combinatorics.antidiagonalTupleGrid b l := by
+            ∑ l ∈ Finset.range (m + 1), Combinatorics.compositionGrid b l := by
           simp only [mul_assoc]
   set Ggrid : ℕ → ℝ := fun m => ∑ l ∈ Finset.range (m + 1),
-    Combinatorics.antidiagonalTupleGrid b l with hGgrid_def
+    Combinatorics.compositionGrid b l with hGgrid_def
   have hGgrid_nn : ∀ m, 0 ≤ Ggrid m := fun m => hGg_nn m
   have hGgrid_one : ∀ m, (1 : ℝ) ≤ Ggrid m := fun m => hGg_one m
   have hGgrid_pair : ∀ {m l : ℕ}, m + l ≤ j →
@@ -664,9 +664,9 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
     exact add_nonneg (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (4 + l) x _)
       (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (4 + l) x _)
   set RHS : ℝ := ∑ j ∈ Finset.range (i + 1),
-    Combinatorics.antidiagonalTupleGrid b j * ∑ l ∈ Finset.range (i + 1 - j), Lterm l
+    Combinatorics.compositionGrid b j * ∑ l ∈ Finset.range (i + 1 - j), Lterm l
     with hRHS_def
-  have hRHS_cell_nn : ∀ j, 0 ≤ Combinatorics.antidiagonalTupleGrid b j *
+  have hRHS_cell_nn : ∀ j, 0 ≤ Combinatorics.compositionGrid b j *
       ∑ l ∈ Finset.range (i + 1 - j), Lterm l := fun j =>
     mul_nonneg (Combinatorics.antidiagonalTupleGrid_nonneg b hb j)
       (Finset.sum_nonneg fun l _ => hLterm_nn l)
@@ -783,7 +783,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
       rw [hRHS_def]
       have hcell0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
           ((iteratedCovGrad (I := I) g₀ 0 4 i Ldiff).toSection x) ≤
-          Combinatorics.antidiagonalTupleGrid b 0 * ∑ l ∈ Finset.range (i + 1 - 0), Lterm l := by
+          Combinatorics.compositionGrid b 0 * ∑ l ∈ Finset.range (i + 1 - 0), Lterm l := by
         rw [Combinatorics.antidiagonalTupleGrid_zero, one_mul]
         have hLi : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
             ((iteratedCovGrad (I := I) g₀ 0 4 i Ldiff).toSection x) ≤ Lterm i := by
@@ -796,7 +796,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
           (Finset.mem_range.mpr (by omega))
       refine le_trans hcell0 ?_
       exact Finset.single_le_sum
-        (f := fun j => Combinatorics.antidiagonalTupleGrid b j *
+        (f := fun j => Combinatorics.compositionGrid b j *
           ∑ l ∈ Finset.range (i + 1 - j), Lterm l)
         (fun j _ => hRHS_cell_nn j) (Finset.mem_range.mpr (by omega))
     have hWB_nn := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (6 + i) x
@@ -894,22 +894,22 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
         Finset.sum_nonneg fun l _ =>
           riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (6 + l) x _
       have hgrid_nn : 0 ≤ CΔ j * ∑ l' ∈ Finset.range (j + 1),
-          Combinatorics.antidiagonalTupleGrid b l' :=
+          Combinatorics.compositionGrid b l' :=
         mul_nonneg (hCΔ_nn j) (Finset.sum_nonneg fun l' _ =>
           Combinatorics.antidiagonalTupleGrid_nonneg b hb l')
       have hkey : (CΔ j * ∑ l' ∈ Finset.range (j + 1),
-          Combinatorics.antidiagonalTupleGrid b l') *
+          Combinatorics.compositionGrid b l') *
           ∑ l ∈ Finset.range (i + 1 - j), (dim * dim) * (2 * Lterm l) ≤
           (CΔ j * (dim * dim) * 2) * RHS := by
         have hexpand : (∑ l' ∈ Finset.range (j + 1),
-            Combinatorics.antidiagonalTupleGrid b l') *
+            Combinatorics.compositionGrid b l') *
             (∑ l ∈ Finset.range (i + 1 - j), Lterm l) ≤ RHS := by
           rw [Finset.sum_mul]
           rw [hRHS_def]
           have hstep : ∀ l' ∈ Finset.range (j + 1),
-              Combinatorics.antidiagonalTupleGrid b l' *
+              Combinatorics.compositionGrid b l' *
                 (∑ l ∈ Finset.range (i + 1 - j), Lterm l) ≤
-              Combinatorics.antidiagonalTupleGrid b l' *
+              Combinatorics.compositionGrid b l' *
                 ∑ l ∈ Finset.range (i + 1 - l'), Lterm l := by
             intro l' hl'
             refine mul_le_mul_of_nonneg_left ?_
@@ -924,10 +924,10 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
           intro j' _ _
           exact hRHS_cell_nn j'
         calc (CΔ j * ∑ l' ∈ Finset.range (j + 1),
-              Combinatorics.antidiagonalTupleGrid b l') *
+              Combinatorics.compositionGrid b l') *
               ∑ l ∈ Finset.range (i + 1 - j), (dim * dim) * (2 * Lterm l)
             = (CΔ j * (dim * dim) * 2) *
-              ((∑ l' ∈ Finset.range (j + 1), Combinatorics.antidiagonalTupleGrid b l') *
+              ((∑ l' ∈ Finset.range (j + 1), Combinatorics.compositionGrid b l') *
                 (∑ l ∈ Finset.range (i + 1 - j), Lterm l)) := by
               have hfac : (∑ l ∈ Finset.range (i + 1 - j),
                   (dim * dim) * (2 * Lterm l)) =
@@ -951,7 +951,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                     (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁)))).toSection x)
           ≤ (CΔ j * ∑ l' ∈ Finset.range (j + 1),
-              Combinatorics.antidiagonalTupleGrid b l') *
+              Combinatorics.compositionGrid b l') *
             ∑ l ∈ Finset.range (i + 1 - j), (dim * dim) * (2 * Lterm l) :=
             mul_le_mul hA1 hA2 hA2_nn hgrid_nn
         _ ≤ (CΔ j * (dim * dim) * 2) * RHS := hkey

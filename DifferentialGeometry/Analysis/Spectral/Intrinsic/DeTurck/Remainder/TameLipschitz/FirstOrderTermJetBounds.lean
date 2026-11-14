@@ -304,12 +304,12 @@ theorem connectionDifferenceSection_jetL2_le_of_uniform_jet_bound (g₀ : Smooth
         ((iteratedCovGrad (I := I) g₀ 1 2 l
           (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) ≤
       CA l * ∑ k ∈ Finset.range (l + 2),
-        Combinatorics.antidiagonalTupleGrid
+        Combinatorics.compositionGrid
           (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
             ((iteratedCovGrad (I := I) g₀ 0 2 j' P).toSection x)) k :=
     fun x => hCA g₁ P htie hδ_le hδ0 hδP l x
   have hgrid_eq : ∀ (x : M) (k : ℕ),
-      Combinatorics.antidiagonalTupleGrid
+      Combinatorics.compositionGrid
         (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
           ((iteratedCovGrad (I := I) g₀ 0 2 j' P).toSection x)) k =
       ∑ n ∈ Finset.range (k + 1),
@@ -320,13 +320,13 @@ theorem connectionDifferenceSection_jetL2_le_of_uniform_jet_bound (g₀ : Smooth
     fun x k => rfl
   have hint : MeasureTheory.Integrable
       (fun x => CA l * ∑ k ∈ Finset.range (l + 2),
-        Combinatorics.antidiagonalTupleGrid
+        Combinatorics.compositionGrid
           (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
             ((iteratedCovGrad (I := I) g₀ 0 2 j' P).toSection x)) k)
       (riemannianVolumeMeasure (I := I) (M := M) g₀) := by
     refine MeasureTheory.Integrable.const_mul ?_ (CA l)
     have : (fun x => ∑ k ∈ Finset.range (l + 2),
-        Combinatorics.antidiagonalTupleGrid
+        Combinatorics.compositionGrid
           (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
             ((iteratedCovGrad (I := I) g₀ 0 2 j' P).toSection x)) k) =
         (fun x => ∑ k ∈ Finset.range (l + 2),
@@ -342,14 +342,14 @@ theorem connectionDifferenceSection_jetL2_le_of_uniform_jet_bound (g₀ : Smooth
   have key := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀ 1 (2 + l)
     (iteratedCovGrad (I := I) g₀ 1 2 l (connectionDifferenceSection (I := I) g₁ g₀))
     (fun x => CA l * ∑ k ∈ Finset.range (l + 2),
-      Combinatorics.antidiagonalTupleGrid
+      Combinatorics.compositionGrid
         (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
           ((iteratedCovGrad (I := I) g₀ 0 2 j' P).toSection x)) k)
     hint hptw
   refine le_trans key ?_
   rw [MeasureTheory.integral_const_mul]
   have hsum_int_eq : (∫ x, ∑ k ∈ Finset.range (l + 2),
-      Combinatorics.antidiagonalTupleGrid
+      Combinatorics.compositionGrid
         (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
           ((iteratedCovGrad (I := I) g₀ 0 2 j' P).toSection x)) k
       ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) =
@@ -361,7 +361,7 @@ theorem connectionDifferenceSection_jetL2_le_of_uniform_jet_bound (g₀ : Smooth
                 ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
     rw [show (fun x => ∑ k ∈ Finset.range (l + 2),
-        Combinatorics.antidiagonalTupleGrid
+        Combinatorics.compositionGrid
           (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
             ((iteratedCovGrad (I := I) g₀ 0 2 j' P).toSection x)) k) =
         (fun x => ∑ k ∈ Finset.range (l + 2),
@@ -814,23 +814,23 @@ theorem deTurckLieFirstOrderBackgroundCoefficient_jetL2_le_of_uniform_jet_bound 
       ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2
         (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricRaiseSlot0Field (I := I)
           (M := M) g₀ 1
-          (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+          (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
             (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))
         (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.sharpFlatEndoCc (I := I) g₀ g₁) :=
           rfl
   have hA0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
       ((DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricRaiseSlot0Field (I := I)
         (M := M) g₀ 1
-        (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+        (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
           (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg))).toSection x) ≤ Λκ := by
     intro x
-    have h := lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ lieFirstOrderRhoSlot0
+    have h := lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
       (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) 0 x
     simp only [iteratedCovGrad_zero] at h
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
           ((DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricRaiseSlot0Field (I := I)
             (M := M) g₀ 1
-            (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+            (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
               (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg))).toSection x)
         = riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
             ((deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg).toSection x) := h
@@ -842,19 +842,19 @@ theorem deTurckLieFirstOrderBackgroundCoefficient_jetL2_le_of_uniform_jet_bound 
       ‖iteratedCovGrad (I := I) g₀ 1 2 n
         (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricRaiseSlot0Field (I := I)
           (M := M) g₀ 1
-          (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+          (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
             (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))‖ ^ 2 ≤
       Fκt l * (1 + ∑ q ∈ Finset.range (l + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 q P‖ ^ 2) := by
     refine le_trans (le_of_eq (Finset.sum_congr rfl fun n _ => ?_)) hκtW
-    rw [lieFirstOrder_normSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ lieFirstOrderRhoSlot0
+    rw [lieFirstOrder_normSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) n,
       pAO_normSq_iteratedCovGrad_lieFirstOrderKappa_eq (I := I) (M := M) g₀ g₁ g_bg n]
   rw [hdef]
   refine le_trans (lieCorrectionZero_operatorFieldComposition_normSq_le (I := I) (M := M) g₀ 1 1 2
     (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricRaiseSlot0Field (I := I)
       (M := M) g₀ 1
-      (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
+      (domDomCongrSection (I := I) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))
     (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.sharpFlatEndoCc (I := I) g₀ g₁) l
     (C2b l) Λκ Λsf

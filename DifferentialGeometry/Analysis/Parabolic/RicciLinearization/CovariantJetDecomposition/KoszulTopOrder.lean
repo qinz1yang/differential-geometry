@@ -100,7 +100,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
       have hgrideq : (∑ n ∈ Finset.range (q + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n q,
             ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) =
-          Combinatorics.antidiagonalTupleGrid bP q := rfl
+          Combinatorics.compositionGrid bP q := rfl
       rw [hgrideq, Combinatorics.antidiagonalTupleGrid_eq_boundedFactorGrid bP hq] at h2
       calc riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + q) x
             ((iteratedCovGrad (I := I) g₀ 3 3 q W).toSection x)

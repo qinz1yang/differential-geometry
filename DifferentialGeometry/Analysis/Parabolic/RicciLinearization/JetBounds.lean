@@ -1002,7 +1002,7 @@ theorem trace_h2
   intro g₁ P htie δ hδ_le hδ_nonneg hbound σ A hA hP
   refine hB P (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ p σ) A hA hP ?_
   intro i hi x
-  simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGrid] using
+  simpa only [lowJetGrid, Combinatorics.compositionGrid] using
     hpt g₁ P htie hδ_le hδ_nonneg hbound σ i x
 
 theorem trace2_h2
@@ -1054,7 +1054,7 @@ theorem connLow_h2
   refine hB P (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) A hA hP ?_
   intro i hi x
   rw [metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ i x]
-  simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGrid] using
+  simpa only [lowJetGrid, Combinatorics.compositionGrid] using
     hpt g₁ P htie hδ_le hδ_nonneg hbound i x
 
 theorem connLow_tame
@@ -1097,7 +1097,7 @@ theorem connLow_tame
   refine hB P (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) R A hR hA hP2 htop ?_
   intro i hi x
   rw [metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ i x]
-  simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGrid] using
+  simpa only [lowJetGrid, Combinatorics.compositionGrid] using
     hpt g₁ P htie hδ_le hδ_nonneg hbound i x
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1789,7 +1789,7 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covar
           ∑ k ∈ Finset.range (i + 3),
             lowJetGrid (I := I) (M := M) g₀ P k x := by
       simpa only [b, Combinatorics.antidiagonalTupleGridWindow,
-        Combinatorics.antidiagonalTupleGrid, lowJetGrid] using hwin
+        Combinatorics.compositionGrid, lowJetGrid] using hwin
     exact (hpt g₁ P htie hδ_le hδ_nonneg hbound i x).trans
       (mul_le_mul_of_nonneg_left hwin' (hC i))
   have hle := grid_h1_le (I := I) (M := M) g₀ P (K A) C
@@ -2106,7 +2106,7 @@ theorem lieCorrectionZeroMixedConnectionField_h1_bound
     lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
   let T2b : SmoothCcTensor g₀ 4 2 :=
     lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2
-      (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
+      (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
   let T3 : SmoothCcTensor g₀ 5 3 :=
     lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
   let T4 : SmoothCcTensor g₀ 6 4 :=
@@ -2136,7 +2136,7 @@ theorem lieCorrectionZeroMixedConnectionField_h1_bound
   have hT2b : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 4 2 i T2b‖ ^ 2) ≤ (Bt2 R) ^ 2 := by
     exact htr2 g₁ P htie hδ_le hδ_nonneg hbound
-      (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) R hR hP2
+      (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) R hR hP2
   have hT3 : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 5 3 i T3‖ ^ 2) ≤ (Bt3 R) ^ 2 := by
     exact htr3 g₁ P htie hδ_le hδ_nonneg hbound
@@ -2200,7 +2200,7 @@ theorem lieCorrectionZeroMixedConnectionField_h1_bound
     rw [hMid_field]
   have hOb'_field : Ob' =
       lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ gB
-        (lieCorrectionZeroSwapOutPerm *
+        (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation *
           lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) := by
     dsimp only [Ob', T2b, lieCorrectionZeroMixedConnectionHalfField]
     rw [hMid_field]

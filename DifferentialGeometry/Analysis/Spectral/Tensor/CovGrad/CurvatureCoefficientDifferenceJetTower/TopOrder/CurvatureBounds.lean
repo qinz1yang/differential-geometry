@@ -710,12 +710,12 @@ theorem exists_ricEndoBackgroundDifferenceField_top_order_split
             rw [sub_zero]
           rw [hNdD]
           refine le_trans (hS g₁ T htie hδ_le hδ0 hbound (l' + 1) x) ?_
-          have hgrid : Combinatorics.antidiagonalTupleGrid b (l' + 1) ≤ Wfin := by
+          have hgrid : Combinatorics.compositionGrid b (l' + 1) ≤ Wfin := by
             rw [Combinatorics.antidiagonalTupleGrid_eq_boundedFactorGrid b
               (show l' + 1 ≤ i + 1 from by omega)]
             rw [hWfin_def]
             exact Combinatorics.boundedFactorGrid_le_boundedFactorGridWindow b hb (by omega)
-          calc S (l' + 1) * Combinatorics.antidiagonalTupleGrid b (l' + 1)
+          calc S (l' + 1) * Combinatorics.compositionGrid b (l' + 1)
               ≤ S (l' + 1) * Wfin := mul_le_mul_of_nonneg_left hgrid (hS_nn (l' + 1))
             _ ≤ (2 * S 0 + 2 * cId + S (l' + 1)) * Wfin := by
                 refine mul_le_mul_of_nonneg_right ?_ hWfin_nn
@@ -1026,7 +1026,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_topOrder
       have hWjet : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + k) x
           ((iteratedCovGrad (I := I) g₀ 0 4 k WS).toSection x) ≤
           2 * (CA k * (∑ k' ∈ Finset.range (k + 3),
-            Combinatorics.antidiagonalTupleGrid b k')) + 2 * cfix k := by
+            Combinatorics.compositionGrid b k')) + 2 * cfix k := by
         rw [hWS_def]
         rw [riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M)
           g₀ (Equiv.swap (0 : Fin 4) 1) RLCmix k x]
@@ -1044,7 +1044,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_topOrder
         have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + k) x
             ((iteratedCovGrad (I := I) g₀ 0 4 k RLD).toSection x) ≤
             CA k * (∑ k' ∈ Finset.range (k + 3),
-              Combinatorics.antidiagonalTupleGrid b k') := by
+              Combinatorics.compositionGrid b k') := by
           have h := hCA g₁ T htie hδ_le hδ0 hbound k x
           rw [hRLD_def]
           exact h
@@ -1054,7 +1054,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_topOrder
         exact add_le_add (mul_le_mul_of_nonneg_left h1 (by norm_num))
           (mul_le_mul_of_nonneg_left h2 (by norm_num))
       have hbW : b (i - k) * (∑ k' ∈ Finset.range (k + 3),
-          Combinatorics.antidiagonalTupleGrid b k') ≤ Wfin := by
+          Combinatorics.compositionGrid b k') ≤ Wfin := by
         refine le_trans (mul_le_mul_of_nonneg_left
           (sum_antidiagonalTupleGrid_le_boundedFactorGridWindow b hb (show k + 3 ≤ (i + 1) + 1 from by omega)
             (le_refl (k + 3))) (hb (i - k))) ?_
@@ -1076,13 +1076,13 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_topOrder
             ((iteratedCovGrad (I := I) g₀ 0 4 k WS).toSection x)
           ≤ (n ^ 3 * b (i - k)) *
             (2 * (CA k * (∑ k' ∈ Finset.range (k + 3),
-              Combinatorics.antidiagonalTupleGrid b k')) + 2 * cfix k) := by
+              Combinatorics.compositionGrid b k')) + 2 * cfix k) := by
             refine mul_le_mul hDjet hWjet ?_ ?_
             · exact riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (4 + k) x _
             · exact mul_nonneg (pow_nonneg hn_nn 3) (hb (i - k))
         _ = 2 * n ^ 3 * CA k *
               (b (i - k) * (∑ k' ∈ Finset.range (k + 3),
-                Combinatorics.antidiagonalTupleGrid b k')) +
+                Combinatorics.compositionGrid b k')) +
             2 * n ^ 3 * cfix k * b (i - k) := by ring
         _ ≤ 2 * n ^ 3 * CA k * Wfin + 2 * n ^ 3 * cfix k * Wfin := by
             refine add_le_add ?_ ?_
@@ -2082,14 +2082,14 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
         have hDptjet : riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + (i - k)) x
             ((iteratedCovGrad (I := I) g₀ 6 2 (i - k) Dpt).toSection x) ≤
             CD (i - k) * (∑ l ∈ Finset.range ((i - k) + 1),
-              Combinatorics.antidiagonalTupleGrid b l) := by
+              Combinatorics.compositionGrid b l) := by
           have h := hCD g₁ T htie hδ_le hδ0 hbound (i - k) x
           rw [hDpt_def]
           exact h
         have hWjet : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + k) x
             ((iteratedCovGrad (I := I) g₀ 2 6 k WBig).toSection x) ≤
             (n * n) * ((2 * C1 k + 4 * CA k) * (∑ k' ∈ Finset.range (k + 3),
-              Combinatorics.antidiagonalTupleGrid b k') + 4 * cfix k) := by
+              Combinatorics.compositionGrid b k') + 4 * cfix k) := by
           rw [hWBig_def]
           rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq (I := I) (M := M) g₀ 2 6
             pairTraceSlotPermutation _ k x]
@@ -2104,7 +2104,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
           have hRLC11jet : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + k) x
               ((iteratedCovGrad (I := I) g₀ 0 4 k RLC11).toSection x) ≤
               (2 * C1 k + 4 * CA k) * (∑ k' ∈ Finset.range (k + 3),
-                Combinatorics.antidiagonalTupleGrid b k') + 4 * cfix k := by
+                Combinatorics.compositionGrid b k') + 4 * cfix k := by
             have hsplit11 : iteratedCovGrad (I := I) g₀ 0 4 k RLC11 =
                 iteratedCovGrad (I := I) g₀ 0 4 k (RLC11 - RLC01) +
                   (iteratedCovGrad (I := I) g₀ 0 4 k
@@ -2133,7 +2133,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
             have hd1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + k) x
                 ((iteratedCovGrad (I := I) g₀ 0 4 k (RLC11 - RLC01)).toSection x) ≤
                 C1 k * (∑ k' ∈ Finset.range (k + 3),
-                  Combinatorics.antidiagonalTupleGrid b k') := by
+                  Combinatorics.compositionGrid b k') := by
               have h := hC1 g₁ T htie hδ_le hδ0 hbound k x
               rw [hRLC11_def, hRLC01_def]
               exact h
@@ -2142,7 +2142,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
                     (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁)).toSection x +
                   (iteratedCovGrad (I := I) g₀ 0 4 k RLCfix).toSection x) ≤
                 2 * (CA k * (∑ k' ∈ Finset.range (k + 3),
-                  Combinatorics.antidiagonalTupleGrid b k')) + 2 * cfix k := by
+                  Combinatorics.compositionGrid b k')) + 2 * cfix k := by
               refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0
                 (4 + k) x _ _) ?_
               have hd2 := hCA g₁ T htie hδ_le hδ0 hbound k x
@@ -2159,21 +2159,21 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
                         g₀ g₁)).toSection x +
                     (iteratedCovGrad (I := I) g₀ 0 4 k RLCfix).toSection x)
                 ≤ 2 * (C1 k * (∑ k' ∈ Finset.range (k + 3),
-                    Combinatorics.antidiagonalTupleGrid b k')) +
+                    Combinatorics.compositionGrid b k')) +
                   2 * (2 * (CA k * (∑ k' ∈ Finset.range (k + 3),
-                    Combinatorics.antidiagonalTupleGrid b k')) + 2 * cfix k) :=
+                    Combinatorics.compositionGrid b k')) + 2 * cfix k) :=
                   add_le_add (mul_le_mul_of_nonneg_left hd1 (by norm_num))
                     (mul_le_mul_of_nonneg_left hd23 (by norm_num))
               _ = (2 * C1 k + 4 * CA k) * (∑ k' ∈ Finset.range (k + 3),
-                    Combinatorics.antidiagonalTupleGrid b k') + 4 * cfix k :=
+                    Combinatorics.compositionGrid b k') + 4 * cfix k :=
                 ts_grid_sum_factor (C1 k) (CA k) (cfix k) _
           exact ts_double_transport_bound n hn_nn (le_refl _) hinner hRLC11jet
         have hDptW : (∑ l ∈ Finset.range ((i - k) + 1),
-            Combinatorics.antidiagonalTupleGrid b l) ≤
+            Combinatorics.compositionGrid b l) ≤
             Combinatorics.boundedFactorGridWindow b (i + 1) ((i - k) + 1) :=
           sum_antidiagonalTupleGrid_le_boundedFactorGridWindow b hb (by omega) (le_refl _)
         have htgW : (∑ k' ∈ Finset.range (k + 3),
-            Combinatorics.antidiagonalTupleGrid b k') ≤
+            Combinatorics.compositionGrid b k') ≤
             Combinatorics.boundedFactorGridWindow b (i + 1) (k + 3) :=
           sum_antidiagonalTupleGrid_le_boundedFactorGridWindow b hb (by omega) (le_refl _)
         have hWpair : Combinatorics.boundedFactorGridWindow b (i + 1) ((i - k) + 1) *
@@ -2195,9 +2195,9 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
             riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + k) x
               ((iteratedCovGrad (I := I) g₀ 2 6 k WBig).toSection x)
             ≤ (CD (i - k) * (∑ l ∈ Finset.range ((i - k) + 1),
-                Combinatorics.antidiagonalTupleGrid b l)) *
+                Combinatorics.compositionGrid b l)) *
               ((n * n) * ((2 * C1 k + 4 * CA k) * (∑ k' ∈ Finset.range (k + 3),
-                Combinatorics.antidiagonalTupleGrid b k') + 4 * cfix k)) := by
+                Combinatorics.compositionGrid b k') + 4 * cfix k)) := by
               refine mul_le_mul hDptjet hWjet
                 (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (6 + k) x _) ?_
               exact mul_nonneg (hCD_nn _) (Finset.sum_nonneg fun l _ =>

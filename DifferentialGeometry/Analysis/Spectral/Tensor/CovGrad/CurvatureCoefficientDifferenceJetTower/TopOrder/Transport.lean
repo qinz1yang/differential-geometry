@@ -853,9 +853,9 @@ namespace CurvatureCoefficientDifferenceJetTower
 
 lemma sum_antidiagonalTupleGrid_le_boundedFactorGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     {W₀ K W : ℕ} (hK : W₀ ≤ K + 1) (hW : W₀ ≤ W) :
-    ∑ k ∈ Finset.range W₀, Combinatorics.antidiagonalTupleGrid b k ≤
+    ∑ k ∈ Finset.range W₀, Combinatorics.compositionGrid b k ≤
       Combinatorics.boundedFactorGridWindow b K W := by
-  calc ∑ k ∈ Finset.range W₀, Combinatorics.antidiagonalTupleGrid b k
+  calc ∑ k ∈ Finset.range W₀, Combinatorics.compositionGrid b k
       = ∑ k ∈ Finset.range W₀, Combinatorics.boundedFactorGrid b K k :=
         Finset.sum_congr rfl (fun k hk =>
           Combinatorics.antidiagonalTupleGrid_eq_boundedFactorGrid b
@@ -868,9 +868,9 @@ lemma sum_antidiagonalTupleGrid_le_boundedFactorGridWindow (b : ℕ → ℝ) (hb
         exact Combinatorics.boundedFactorGrid_nonneg b hb K k
 
 lemma connectionDifferenceResidualGridSum_le_boundedFactorGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) :
-    ∑ k ∈ Finset.range j, b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1) ≤
+    ∑ k ∈ Finset.range j, b (j - k) * Combinatorics.compositionGrid b (k + 1) ≤
       (j : ℝ) * Combinatorics.boundedFactorGridWindow b j (j + 2) := by
-  calc ∑ k ∈ Finset.range j, b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1)
+  calc ∑ k ∈ Finset.range j, b (j - k) * Combinatorics.compositionGrid b (k + 1)
       ≤ ∑ _k ∈ Finset.range j, Combinatorics.boundedFactorGridWindow b j (j + 2) := by
         refine Finset.sum_le_sum (fun k hk => ?_)
         rw [Finset.mem_range] at hk

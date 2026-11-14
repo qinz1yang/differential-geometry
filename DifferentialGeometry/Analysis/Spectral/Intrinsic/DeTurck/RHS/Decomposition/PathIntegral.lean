@@ -168,7 +168,7 @@ theorem edgePairMono_joint
   have h := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covariantJetJoint_comp (I := I) (M := M) g (a := 2) (b := 6)
     (fun t => secondMetricPairTraceOperator (I := I) (M := M) g
       (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t))
-    (rsDomDomCongrSection (I := I) (M := M) g 2 6 ricciContractionRemainderSlotPerm
+    (rsDomDomCongrSection (I := I) (M := M) g 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g 0 4 2
         (domDomCongrSection (I := I) g
           (sigma.trans (Equiv.swap (0 : Fin 4) 2 *

@@ -78,7 +78,7 @@ private theorem trace_grid_of
           (2 * operatorFieldCompositionGridConstant (E := E) 0 0 S
               (fun l => (Module.finrank ℝ E : ℝ) ^ (p + 1) * CD l) i + 2 * S i) *
             ∑ k ∈ Finset.range (i + 1),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k := by
   classical
@@ -92,14 +92,14 @@ private theorem trace_grid_of
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
       ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)
   let G : ℝ := ∑ k ∈ Finset.range (i + 1),
-    Combinatorics.antidiagonalTupleGrid b k
+    Combinatorics.compositionGrid b k
   have hb : ∀ j, 0 ≤ b j := fun j =>
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
   have hG_nn : 0 ≤ G := Finset.sum_nonneg fun k _ =>
     Combinatorics.antidiagonalTupleGrid_nonneg b hb k
   have hG_one : (1 : ℝ) ≤ G := by
     calc
-      (1 : ℝ) = Combinatorics.antidiagonalTupleGrid b 0 :=
+      (1 : ℝ) = Combinatorics.compositionGrid b 0 :=
         (Combinatorics.antidiagonalTupleGrid_zero b).symm
       _ ≤ G := Finset.single_le_sum
         (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
@@ -110,7 +110,7 @@ private theorem trace_grid_of
   have hW : ∀ (l : ℕ) (y : M),
       riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) y
           ((iteratedCovGrad (I := I) g₀ (p + 2) (p + 2) l W).toSection y) ≤
-        fr ^ (p + 1) * (CD l * Combinatorics.antidiagonalTupleGrid
+        fr ^ (p + 1) * (CD l * Combinatorics.compositionGrid
           (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) y
             ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection y)) l) := by
     intro l y
@@ -119,7 +119,7 @@ private theorem trace_grid_of
         (I := I) (M := M) g₀ (p + 1)
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) l y) ?_
     refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hfr (p + 1))
-    simpa only [Combinatorics.antidiagonalTupleGrid, covariantJetFiberNormSqGrid] using
+    simpa only [Combinatorics.compositionGrid, covariantJetFiberNormSqGrid] using
       hCD g₁ P htie hδ_le hδ_nonneg hbound l y
   have hQ :
       riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + i) x
@@ -151,10 +151,10 @@ private theorem trace_grid_of
               ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection y)) (l + 0 + 1) := by
       intro l y
       calc
-        _ ≤ fr ^ (p + 1) * (CD l * Combinatorics.antidiagonalTupleGrid
+        _ ≤ fr ^ (p + 1) * (CD l * Combinatorics.compositionGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) y
                 ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection y)) l) := hW l y
-        _ = (fr ^ (p + 1) * CD l) * Combinatorics.antidiagonalTupleGrid
+        _ = (fr ^ (p + 1) * CD l) * Combinatorics.compositionGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) y
                 ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection y)) l := by ring
         _ ≤ (fr ^ (p + 1) * CD l) * Combinatorics.antidiagonalTupleGridWindow
@@ -200,7 +200,7 @@ theorem trace_grid_uniform
             ((iteratedCovGrad (I := I) g₀ (p + 2) p i
               (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k := by
   classical
@@ -265,7 +265,7 @@ theorem trace2_grid_uniform
             ((iteratedCovGrad (I := I) g₀ 4 2 i
               (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k := by
   simpa only [Nat.reduceAdd] using trace_grid_uniform (I := I) (M := M) 2 hδ₀
@@ -284,7 +284,7 @@ theorem trace_grid_rf
             ((iteratedCovGrad (I := I) g₀ (p + 2) p i
               (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k := by
   classical

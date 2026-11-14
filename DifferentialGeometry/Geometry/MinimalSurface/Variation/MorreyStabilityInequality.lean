@@ -89,7 +89,7 @@ theorem IsMorreyDisk.stability_inequality_regular [T3Space M] (hdim : Module.fin
     fun q b' hb' => sum_secondFundamentalForm_orthonormal_eq_zero N gN g U hUN hmetric q
       (hu.conformal_of_extension hExt q (hNball q.property))
       (hu.tension_eq_zero_of_extension hExt q (hNball q.property)) b' hb'
-  exact DifferentialGeometry.Geometry.stability_inequality_regular hdim g W γ hExt hW hu.trace
+  exact Geometry.integral_stability_inequality_of_stable hdim g W γ hExt hW hu.trace
     hmin N hNball hUN hiN hint ν hν hunit hnormal hmean φ hφ hφc b hb
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in

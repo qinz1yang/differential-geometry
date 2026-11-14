@@ -787,25 +787,25 @@ theorem curvDiffGrid_integral_ballUniform_window
       exact le_add_of_nonneg_right hvol_nn
 
 def tGridCount (j : ℕ) : ℝ :=
-  Combinatorics.antidiagonalTupleGridCount j
+  Combinatorics.compositionGridCount j
 
 private lemma sum_antidiagonalTuple_card_eq_antidiagonalTupleGridCount (j : ℕ) :
     (∑ n ∈ Finset.range (j + 1),
       ((Finset.Nat.antidiagonalTuple n j).card : ℝ)) =
-      Combinatorics.antidiagonalTupleGridCount j := rfl
+      Combinatorics.compositionGridCount j := rfl
 
 lemma tGridCount_nonneg (j : ℕ) : 0 ≤ tGridCount j := by
-  rw [show tGridCount j = Combinatorics.antidiagonalTupleGridCount j from rfl]
+  rw [show tGridCount j = Combinatorics.compositionGridCount j from rfl]
   exact Combinatorics.antidiagonalTupleGridCount_nonneg j
 
 lemma antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j k : ℕ) :
-    Combinatorics.antidiagonalTupleGrid b j * Combinatorics.antidiagonalTupleGrid b k ≤
-      (tGridCount j * tGridCount k) * Combinatorics.antidiagonalTupleGrid b (j + k) := by
+    Combinatorics.compositionGrid b j * Combinatorics.compositionGrid b k ≤
+      (tGridCount j * tGridCount k) * Combinatorics.compositionGrid b (j + k) := by
   classical
   have hpair : ∀ n ∈ Finset.range (j + 1), ∀ e ∈ Finset.Nat.antidiagonalTuple n j,
       ∀ n' ∈ Finset.range (k + 1), ∀ e' ∈ Finset.Nat.antidiagonalTuple n' k,
       (∏ m : Fin n, b (e m)) * (∏ m : Fin n', b (e' m)) ≤
-        Combinatorics.antidiagonalTupleGrid b (j + k) := by
+        Combinatorics.compositionGrid b (j + k) := by
     intro n hn e he n' hn' e' he'
     have happend : (∏ m : Fin n, b (e m)) * (∏ m : Fin n', b (e' m)) =
         ∏ m : Fin (n + n'), b (Fin.append e e' m) := by
@@ -828,24 +828,24 @@ lemma antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j 
       rw [Finset.mem_range] at hn hn'
       omega
     exact Combinatorics.prodTerm_le_antidiagonalTupleGrid b hb (j + k) (n + n') hnn' _ hmem
-  calc Combinatorics.antidiagonalTupleGrid b j * Combinatorics.antidiagonalTupleGrid b k
+  calc Combinatorics.compositionGrid b j * Combinatorics.compositionGrid b k
       = ∑ n ∈ Finset.range (j + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n j,
-          ((∏ m : Fin n, b (e m)) * Combinatorics.antidiagonalTupleGrid b k) := by
-        rw [Combinatorics.antidiagonalTupleGrid, Finset.sum_mul]
+          ((∏ m : Fin n, b (e m)) * Combinatorics.compositionGrid b k) := by
+        rw [Combinatorics.compositionGrid, Finset.sum_mul]
         exact Finset.sum_congr rfl (fun n _ => by rw [Finset.sum_mul])
     _ ≤ ∑ n ∈ Finset.range (j + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n j,
-          (tGridCount k * Combinatorics.antidiagonalTupleGrid b (j + k)) := by
+          (tGridCount k * Combinatorics.compositionGrid b (j + k)) := by
         refine Finset.sum_le_sum (fun n hn => Finset.sum_le_sum (fun e he => ?_))
-        calc (∏ m : Fin n, b (e m)) * Combinatorics.antidiagonalTupleGrid b k
+        calc (∏ m : Fin n, b (e m)) * Combinatorics.compositionGrid b k
             = ∑ n' ∈ Finset.range (k + 1), ∑ e' ∈ Finset.Nat.antidiagonalTuple n' k,
                 ((∏ m : Fin n, b (e m)) * ∏ m : Fin n', b (e' m)) := by
-              rw [Combinatorics.antidiagonalTupleGrid, Finset.mul_sum]
+              rw [Combinatorics.compositionGrid, Finset.mul_sum]
               exact Finset.sum_congr rfl (fun n' _ => by rw [Finset.mul_sum])
           _ ≤ ∑ n' ∈ Finset.range (k + 1), ∑ e' ∈ Finset.Nat.antidiagonalTuple n' k,
-                Combinatorics.antidiagonalTupleGrid b (j + k) := by
+                Combinatorics.compositionGrid b (j + k) := by
               refine Finset.sum_le_sum (fun n' hn' => Finset.sum_le_sum (fun e' he' => ?_))
               exact hpair n hn e he n' hn' e' he'
-          _ = tGridCount k * Combinatorics.antidiagonalTupleGrid b (j + k) := by
+          _ = tGridCount k * Combinatorics.compositionGrid b (j + k) := by
               rw [show tGridCount k = ∑ n' ∈ Finset.range (k + 1),
                   ((Finset.Nat.antidiagonalTuple n' k).card : ℝ) from
                 (sum_antidiagonalTuple_card_eq_antidiagonalTupleGridCount k).symm]
@@ -853,25 +853,25 @@ lemma antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j 
               exact Finset.sum_congr rfl (fun n' _ => by
                 rw [Finset.sum_const, nsmul_eq_mul])
     _ = ∑ n ∈ Finset.range (j + 1), ((Finset.Nat.antidiagonalTuple n j).card : ℝ) *
-          (tGridCount k * Combinatorics.antidiagonalTupleGrid b (j + k)) := by
+          (tGridCount k * Combinatorics.compositionGrid b (j + k)) := by
         exact Finset.sum_congr rfl (fun n _ => by rw [Finset.sum_const, nsmul_eq_mul])
-    _ = (tGridCount j * tGridCount k) * Combinatorics.antidiagonalTupleGrid b (j + k) := by
-        rw [show (tGridCount j * tGridCount k) * Combinatorics.antidiagonalTupleGrid b (j + k) =
-            tGridCount j * (tGridCount k * Combinatorics.antidiagonalTupleGrid b (j + k)) from by
+    _ = (tGridCount j * tGridCount k) * Combinatorics.compositionGrid b (j + k) := by
+        rw [show (tGridCount j * tGridCount k) * Combinatorics.compositionGrid b (j + k) =
+            tGridCount j * (tGridCount k * Combinatorics.compositionGrid b (j + k)) from by
           ring]
         rw [show tGridCount j = ∑ n ∈ Finset.range (j + 1),
             ((Finset.Nat.antidiagonalTuple n j).card : ℝ) from rfl]
         rw [Finset.sum_mul]
 
 def tWindow (b : ℕ → ℝ) (i : ℕ) : ℝ :=
-  ∑ k ∈ Finset.range (i + 3), Combinatorics.antidiagonalTupleGrid b k
+  ∑ k ∈ Finset.range (i + 3), Combinatorics.compositionGrid b k
 
 lemma tWindow_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (i : ℕ) : 0 ≤ tWindow b i :=
   Finset.sum_nonneg (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
 
 lemma antidiagonalTupleGrid_le_tWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     {k i : ℕ} (hk : k < i + 3) :
-    Combinatorics.antidiagonalTupleGrid b k ≤ tWindow b i :=
+    Combinatorics.compositionGrid b k ≤ tWindow b i :=
   Finset.single_le_sum (fun k' _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k')
     (Finset.mem_range.mpr hk)
 
@@ -893,11 +893,11 @@ lemma tWindowMulConst_nonneg (j l : ℕ) : 0 ≤ tWindowMulConst j l :=
   Finset.sum_nonneg (fun k _ => mul_nonneg (tGridCount_nonneg k) (tGridCount_nonneg l))
 
 lemma tWindow_mul_antidiagonalTupleGrid_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j l : ℕ) :
-    tWindow b j * Combinatorics.antidiagonalTupleGrid b l ≤
+    tWindow b j * Combinatorics.compositionGrid b l ≤
       tWindowMulConst j l * tWindow b (j + l) := by
-  calc tWindow b j * Combinatorics.antidiagonalTupleGrid b l
+  calc tWindow b j * Combinatorics.compositionGrid b l
       = ∑ k ∈ Finset.range (j + 3),
-          Combinatorics.antidiagonalTupleGrid b k * Combinatorics.antidiagonalTupleGrid b l := by
+          Combinatorics.compositionGrid b k * Combinatorics.compositionGrid b l := by
         rw [tWindow, Finset.sum_mul]
     _ ≤ ∑ k ∈ Finset.range (j + 3), (tGridCount k * tGridCount l) * tWindow b (j + l) := by
         refine Finset.sum_le_sum (fun k hk => ?_)
@@ -929,7 +929,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
 omit [I.Boundaryless] in
 lemma antidiagonalTupleGrid_eq_doubleSum (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) (x : M) (l : ℕ) :
-    Combinatorics.antidiagonalTupleGrid
+    Combinatorics.compositionGrid
         (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
           ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x)) l =
       ∑ n ∈ Finset.range (l + 1),

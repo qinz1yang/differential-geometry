@@ -158,8 +158,8 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
       omega
     have hgrid_eq : (∑ n ∈ Finset.range (j + 1),
         ∑ e ∈ Finset.Nat.antidiagonalTuple n j, ∏ m : Fin n, b (e m)) =
-        Combinatorics.antidiagonalTupleGrid b j := rfl
-    rw [hgrid_eq, mul_comm (Combinatorics.antidiagonalTupleGrid b j)]
+        Combinatorics.compositionGrid b j := rfl
+    rw [hgrid_eq, mul_comm (Combinatorics.compositionGrid b j)]
     rw [Finset.sum_mul]
     have hterm : ∀ l ∈ Finset.range (i + 1 - j),
         (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
@@ -169,16 +169,16 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
             ((iteratedCovGrad (I := I) g₀ 0 4 l
               (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁ -
                 riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁)).toSection x)) *
-          Combinatorics.antidiagonalTupleGrid b j ≤
+          Combinatorics.compositionGrid b j ≤
         (2 * cbg l + (2 * CA l + C1 l) * CurvatureCoefficientDifferenceJetTower.tWindowMulConst l j) * CurvatureCoefficientDifferenceJetTower.tWindow b i := by
       intro l hl
       have hlle : l ≤ i - j := by
         have := Finset.mem_range.mp hl
         omega
       have hlj : l + j ≤ i := by omega
-      have hgrid_nn : 0 ≤ Combinatorics.antidiagonalTupleGrid b j :=
+      have hgrid_nn : 0 ≤ Combinatorics.compositionGrid b j :=
         Combinatorics.antidiagonalTupleGrid_nonneg b hb j
-      have hgrid_le : Combinatorics.antidiagonalTupleGrid b j ≤ CurvatureCoefficientDifferenceJetTower.tWindow b i :=
+      have hgrid_le : Combinatorics.compositionGrid b j ≤ CurvatureCoefficientDifferenceJetTower.tWindow b i :=
         antidiagonalTupleGrid_le_tWindow b hb (by omega)
       have hsum_le : (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 4 l
@@ -199,12 +199,12 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
               ((iteratedCovGrad (I := I) g₀ 0 4 l
                 (riemannLoweredCc (I := I) (M := M) g₀ g₁ g₁ -
                   riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁)).toSection x)) *
-            Combinatorics.antidiagonalTupleGrid b j
+            Combinatorics.compositionGrid b j
           ≤ (2 * cbg l + (2 * CA l + C1 l) * CurvatureCoefficientDifferenceJetTower.tWindow b l) *
-              Combinatorics.antidiagonalTupleGrid b j :=
+              Combinatorics.compositionGrid b j :=
             mul_le_mul_of_nonneg_right hsum_le hgrid_nn
-        _ = 2 * cbg l * Combinatorics.antidiagonalTupleGrid b j +
-              (2 * CA l + C1 l) * (CurvatureCoefficientDifferenceJetTower.tWindow b l * Combinatorics.antidiagonalTupleGrid b j) := by
+        _ = 2 * cbg l * Combinatorics.compositionGrid b j +
+              (2 * CA l + C1 l) * (CurvatureCoefficientDifferenceJetTower.tWindow b l * Combinatorics.compositionGrid b j) := by
             ring
         _ ≤ 2 * cbg l * CurvatureCoefficientDifferenceJetTower.tWindow b i +
               (2 * CA l + C1 l) * (CurvatureCoefficientDifferenceJetTower.tWindowMulConst l j * CurvatureCoefficientDifferenceJetTower.tWindow b (l + j)) := by
