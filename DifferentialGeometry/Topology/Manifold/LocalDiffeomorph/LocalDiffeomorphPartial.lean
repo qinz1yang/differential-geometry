@@ -13,9 +13,9 @@ set_option autoImplicit false
 noncomputable section
 
 open Filter Manifold Set Topology
-open scoped ContDiff Manifold _root_.Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.Manifold
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -64,4 +64,4 @@ def partialDiffeomorphOfInjectiveLocalDiffeomorph (f : M → N)
     (partialDiffeomorphOfInjectiveLocalDiffeomorph f hf hinj).target = range f := by
   exact (hf.isLocalHomeomorph.isOpenEmbedding_of_injective hinj).toOpenPartialHomeomorph_target f
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.Manifold

@@ -157,7 +157,9 @@ theorem boundaryAttachmentIsotopic_holds (a a' : BoundaryAttachment) :
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem sphereDiffeomorphismIsotopyConnected_of_smaleMunkres
     (h : DifferentialGeometry.Topology.SmaleMunkresSphereIsotopy) :
@@ -192,4 +194,4 @@ theorem sphereDiffeomorphismIsotopyConnected_holds :
   sphereDiffeomorphismIsotopyConnected_of_smaleMunkres
     DifferentialGeometry.Topology.Manifold.smaleMunkresSphereIsotopy_holds
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold

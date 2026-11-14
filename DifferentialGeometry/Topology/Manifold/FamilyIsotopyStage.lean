@@ -9,7 +9,7 @@ set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -39,4 +39,4 @@ theorem exists_ambient_homeo_of_smooth_family [T2Space P] [SigmaCompactSpace P]
   rw [hfs x hx, hψ', he, hft x hx]
   exact congrArg ιt (hmap s hs t ht x hx)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.Manifold

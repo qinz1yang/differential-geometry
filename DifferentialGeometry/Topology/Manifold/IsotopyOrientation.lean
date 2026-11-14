@@ -42,7 +42,9 @@ noncomputable section
 open Bundle Manifold Set Metric Filter Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -278,4 +280,4 @@ theorem isotopyPreservesOrientation_holds : isotopyPreservesOrientation.{u} := b
   intro U _ _ _ _ _ o J hJ0 hJc _
   exact preservesOrientation_of_jointlySmooth_isotopy o J hJ0 hJc 1
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold

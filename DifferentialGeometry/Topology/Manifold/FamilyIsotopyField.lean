@@ -11,7 +11,7 @@ set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Filter Bundle DifferentialGeometry.Analysis.ODE
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -193,4 +193,4 @@ theorem exists_bumpSection [T2Space M] [SigmaCompactSpace M]
     change ρ (s, y) • X s y = X s y
     rw [h1, one_smul]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.Manifold

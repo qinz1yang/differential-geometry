@@ -10,7 +10,7 @@ set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Filter Bundle DifferentialGeometry.Analysis.ODE
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.Manifold
 
 def timeReparam (a b δ : ℝ) (t : ℝ) : ℝ := a + timeWindowBump a b δ t * (t - a)
 
@@ -152,4 +152,4 @@ theorem exists_ambient_isotopy_of_field [T2Space M]
     (fun τ => hasMFDerivAt_reparamCurve hJ hU hδ hab hJ2 hF (hKU hx) W (fun s hs => hWF s hs x hx) τ) s t
   simpa [timeReparam_eq_self hδ hs, timeReparam_eq_self hδ ht] using this.symm
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.Manifold

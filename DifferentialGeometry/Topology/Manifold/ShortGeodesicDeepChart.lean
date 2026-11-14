@@ -10,7 +10,7 @@ noncomputable section
 open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open scoped Manifold ContDiff Topology
 universe u
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.Manifold
 
 theorem isInteriorPoint_halfCollar_iff (q : CuspHalfSpace) :
     halfCollarModel.IsInteriorPoint q ↔ 0 < q.2.val 0 := by
@@ -61,4 +61,4 @@ theorem exists_interior_partialDiffeomorph {N : Type*} [TopologicalSpace N]
     exact Set.disjoint_left.mp (halfCollarModel.disjoint_interior_boundary (M := CuspHalfSpace))
       hint hb
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.Manifold

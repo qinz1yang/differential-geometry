@@ -9,10 +9,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.Manifold
 
 open Set Filter
-open scoped Topology Manifold ContDiff
+open scoped _root_.Topology _root_.Manifold ContDiff
 
 theorem isLocalHomeomorph_of_free_two_point_fibres
     {X Q : Type*} [TopologicalSpace X] [T2Space X] [TopologicalSpace Q]
@@ -149,6 +149,6 @@ theorem involution_lift_transition_exists_partialDiffeomorph
       e' e he' he }
   exact ⟨d, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.Manifold
 
 end

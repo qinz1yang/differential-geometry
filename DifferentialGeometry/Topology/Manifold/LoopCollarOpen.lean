@@ -53,7 +53,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.Manifold
 
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
 
@@ -123,4 +123,4 @@ def ofInjOnSigma {ι : Type*} [TopologicalSpace ι] {M : Type*} [TopologicalSpac
       have h2 : p.1 = p'.1 ∧ p.2 = p'.2 := by simpa [emb] using this
       exact Prod.ext h2.1 h2.2)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.Manifold

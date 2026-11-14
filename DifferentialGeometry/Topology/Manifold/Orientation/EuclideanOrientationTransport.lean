@@ -16,7 +16,9 @@ noncomputable section
 open Bundle Manifold Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem tangentOrientationSection_orientation_eq_threeSpace
     (o : TangentOrientationSection ThreeSpace) (x y : ThreeSpace) :
@@ -128,4 +130,4 @@ theorem localClassRealizationLocallyConstant_threeSpace (o : TangentOrientationS
     localClassRealizationLocallyConstant o :=
   DifferentialGeometry.Topology.localClassRealizationLocallyConstant_of_preconnectedSpace o
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold

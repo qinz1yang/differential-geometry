@@ -10,7 +10,7 @@ set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Filter Bundle
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.Manifold
 
 theorem exists_thickening_Icc_subset {J : Set ℝ} (hJ : IsOpen J) {a b : ℝ} (hab : a ≤ b)
     (hJab : Icc a b ⊆ J) : ∃ δ : ℝ, 0 < δ ∧ Icc (a - 2 * δ) (b + 2 * δ) ⊆ J := by
@@ -29,4 +29,4 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.Manifold

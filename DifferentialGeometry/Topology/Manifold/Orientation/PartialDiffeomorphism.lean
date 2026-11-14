@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.Manifold
 
 section General
 
@@ -110,4 +110,4 @@ theorem orientation_of_eventuallyEq_id {n : ℕ} (G : PartialDiffeomorph I I N N
 
 end General
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.Manifold

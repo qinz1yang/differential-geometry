@@ -17,7 +17,7 @@ open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Different
 open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -93,4 +93,4 @@ theorem boundary_preimage {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.
     rw [this]
     exact hslice p.1
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.Manifold

@@ -15,10 +15,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.Manifold
 
 open Set Filter
-open scoped _root_.Topology Manifold ContDiff
+open scoped _root_.Topology _root_.Manifold ContDiff
 
 variable {E₁ E₂ E₃ : Type*}
   [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
@@ -85,6 +85,6 @@ theorem isLocalDiffeomorph_prod_real
   intro z hz
   exact Prod.ext (hd hz.1) rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.Manifold
 
 end

@@ -16,7 +16,7 @@ set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Filter
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -40,4 +40,4 @@ theorem mfderiv_slice {F : ℝ × N → M} {t : ℝ} {x : N}
   rw [h1, mfderiv_comp x hF hmd, mfderiv_prod_right]
   rfl
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.Manifold
