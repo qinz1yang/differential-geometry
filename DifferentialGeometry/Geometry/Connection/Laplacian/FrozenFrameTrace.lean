@@ -40,7 +40,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem firstSlotHessMap_eq_secondCovDeriv_field
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (X Y : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (y : M) :
@@ -78,7 +78,7 @@ theorem frozenFrameTrace_self_eq_metricTrace2
       metricTrace2 (I := I) g r s (tensorSecondCovDeriv (I := I) g r s) T x := by
   rw [frozenFrameTrace_def, metricTrace2_def]
 
-omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem frozenFrameTrace_eq_gWeighted_of_mem_neighborhood
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x : M) {y : M}

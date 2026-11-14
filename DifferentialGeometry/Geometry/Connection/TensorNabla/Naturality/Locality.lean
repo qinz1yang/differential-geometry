@@ -27,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_toSection_apply_congr_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {W₁ W₂ : SmoothCcTensor g r s} {x : M}
@@ -43,7 +43,7 @@ theorem covGrad_toSection_apply_congr_of_eventuallyEq
     hagree
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_toSection_eventuallyEq_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {W₁ W₂ : SmoothCcTensor g r s} {x : M}
@@ -55,7 +55,7 @@ theorem covGrad_toSection_eventuallyEq_of_eventuallyEq
   exact covGrad_toSection_apply_congr_of_eventuallyEq (I := I) g r s
     (W₁ := W₁) (W₂ := W₂) (x := y) hy
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iteratedCovGrad_congr_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {W₁ W₂ : SmoothCcTensor g r s} {x : M}

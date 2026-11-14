@@ -256,7 +256,7 @@ end AbstractThirdOrder
 section Reductions
 
 omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 lemma covGrad_covDeriv_innerSlot_secondOrder_eq_abstract
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {B w : Π b : M, TangentSpace I b}
@@ -344,7 +344,7 @@ lemma covGrad_covDeriv_innerSlot_secondOrder_eq_abstract
   rw [cov_toFun_sub nab h1 h2]
   simp only [sub_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
 lemma curry_covApply_unitGradFieldCovariantTensor_eq_abstractHess
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {B w : Π b : M, TangentSpace I b}
@@ -378,7 +378,7 @@ lemma curry_covApply_unitGradFieldCovariantTensor_eq_abstractHess
     ((leviCivitaConnection (I := I) g).toFun w y (B y))]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
 lemma covGrad_covDeriv_leadingSlot_secondOrder_eq_abstract
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {B w : Π b : M, TangentSpace I b}
@@ -494,7 +494,7 @@ lemma covGrad_covDeriv_leadingSlot_secondOrder_eq_abstract
     abel
   exact hcancel _ _ _ _ _
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
 theorem covGrad_covDeriv_leadingSlot_secondOrder_commutation
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {B w : Π b : M, TangentSpace I b}

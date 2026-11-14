@@ -365,7 +365,7 @@ theorem secondRS_scalar
   rw [sub_apply, Tensor0SSpace.toRS0_apply,
     Tensor0SSpace.toRS0_apply, Tensor0SSpace.toRS0_apply, smul_sub]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem rawLap_scalar
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :

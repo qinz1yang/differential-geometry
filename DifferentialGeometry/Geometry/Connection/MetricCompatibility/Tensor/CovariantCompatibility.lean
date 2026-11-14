@@ -1148,7 +1148,7 @@ theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible
       rwa [tensorMetricCompatDiff_succ_eq_sum (I := I) (M := M) g s W T hW hT] at hSum'
 
 open DifferentialGeometry.Tensor0SNabla in
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [BoundarylessManifold I M] in
 theorem tensorInnerPointwise_0s_mfderiv_metricCompatible
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W T : Π x : M, Tensor0SSpace s I x) {x : M}

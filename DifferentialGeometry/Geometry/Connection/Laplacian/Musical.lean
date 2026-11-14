@@ -75,7 +75,7 @@ private lemma cotCLM_smooth
   rw [cotCLM_apply]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private lemma covDeriv01_eq
     (g : SmoothRiemannianMetric I M)
     (w : ContMDiffSection I (Tensor0SModel 1 ℝ E) ∞
@@ -148,7 +148,7 @@ private lemma cotCLM_sum {ι : Type*} [Fintype ι] {x : M}
   rw [sum_apply]
   simp only [cotCLM_apply]
   rw [sum_apply]
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private lemma second01_eq
     (g : SmoothRiemannianMetric I M)
     (w : ContMDiffSection I (Tensor0SModel 1 ℝ E) ∞
@@ -194,7 +194,7 @@ private lemma second01_eq
   rw [← hwBfun, cotCLM_sub, houter, hcorr, cotCLM_dual, cotCLM_dual, funext hwB]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma sharp_covDeriv
     (g : SmoothRiemannianMetric I M)
     (w : ContMDiffSection I (Tensor0SModel 1 ℝ E) ∞
@@ -216,7 +216,7 @@ private lemma sharp_covDeriv
   rw [hgrad, covDeriv01_eq (I := I) g w x v]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma sharp_second_eq
     (g : SmoothRiemannianMetric I M)
     (w : ContMDiffSection I (Tensor0SModel 1 ℝ E) ∞
@@ -259,7 +259,7 @@ private lemma sharp_second_eq
         (map_sub (inverseMetricSharpFib (I := I) g x) _ _).symm
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem mixed01_connLap
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 1) (x : M) :
     cotangentToCLM (I := I)
@@ -294,7 +294,7 @@ theorem mixed01_connLap
   exact h
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem sharp_connLap
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 1) (x : M) :
     connLaplacianVector (I := I) g

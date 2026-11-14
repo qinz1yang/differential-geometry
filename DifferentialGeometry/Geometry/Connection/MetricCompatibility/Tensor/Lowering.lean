@@ -877,7 +877,7 @@ private lemma toModel_prependMetricCLM_separableFormAt
   simp only [Fin.cons_succ]
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I M) :
     ∀ (r s : ℕ) (T : Π y : M, TensorRSSpace r s I y)
       (_hLiftDiff : ∀ z : M, TensorSectionMDiffAt (I := I) (r + s)
@@ -1149,7 +1149,7 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
     rw [hgoalCorrection, hIHcorr, hk0, add_comm, ← Fin.sum_univ_succ]
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 lemma loweredCovDeriv_metricForm_eval (g : SmoothRiemannianMetric I M) :
     ∀ (r s : ℕ) (T : Π y : M, TensorRSSpace r s I y)
       (_hT : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
@@ -1177,7 +1177,7 @@ lemma loweredCovDeriv_metricForm_eval (g : SmoothRiemannianMetric I M) :
   exact (contMDiff_lifted_section (I := I) (M := M) g r s ⟨T, hT⟩ z).mdifferentiableAt (by simp)
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem loweredCovDerivAt_eval_eq_partialEval_sub_lowerFormCorrection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
@@ -1248,7 +1248,7 @@ theorem loweredCovDerivAt_eval_eq_partialEval_sub_lowerFormCorrection
   rw [hWform_x]
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
@@ -1288,7 +1288,7 @@ theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs
     (I := I) (M := M) g r s S x v u w hw_at]
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt
     (g : SmoothRiemannianMetric I M)
     (S : Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun x : M => TensorRSSpace 0 2 I x)⟯)

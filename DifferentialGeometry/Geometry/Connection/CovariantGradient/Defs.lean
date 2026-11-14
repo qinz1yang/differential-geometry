@@ -286,7 +286,7 @@ private lemma covGradSmoothSection_apply
         (covGradGradSection (I := I) (M := M) g r s w x) := rfl
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma covGradSmoothSection_toModel_eq_zero_off_tsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensor g r s) {x : M} (hx : x ∉ tsupport w.toFun) :
@@ -366,7 +366,7 @@ lemma covGrad_toSection
     (covGrad (I := I) (M := M) g r s w).toSection =
       covGradSmoothSection (I := I) (M := M) g r s w := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem covGrad_toSection_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensor g r s) (x : M) :
@@ -377,7 +377,7 @@ theorem covGrad_toSection_apply
   rw [covGrad_toSection, covGradSmoothSection_apply]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem covGrad_toSection_apply_eval
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensor g r s) (x : M)
@@ -393,7 +393,7 @@ theorem covGrad_toSection_apply_eval
   rw [covGradBundleEquiv_apply_toModel]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem covGrad_toSection_apply_natural
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensor g r s) (x : M)
@@ -440,7 +440,7 @@ private lemma covGradGradSection_smul
   exact tensorCovDerivAt_smul (I := I) (M := M) g r s c w x
     (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem covGrad_add
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w₁ w₂ : SmoothCcTensor g r s) :
@@ -466,7 +466,7 @@ theorem covGrad_add
       covGradGradSection (I := I) (M := M) g r s w₂ x from rfl,
     covGradGradSection_add (I := I) (M := M) g r s w₁ w₂ x, map_add]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem covGrad_smul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (c : ℝ) (w : SmoothCcTensor g r s) :
@@ -486,7 +486,7 @@ theorem covGrad_smul
       covGradGradSection (I := I) (M := M) g r s w x from rfl,
     covGradGradSection_smul (I := I) (M := M) g r s c w x, map_smul]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 @[simp] theorem covGrad_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     covGrad (I := I) (M := M) g r s (0 : SmoothCcTensor g r s) = 0 := by

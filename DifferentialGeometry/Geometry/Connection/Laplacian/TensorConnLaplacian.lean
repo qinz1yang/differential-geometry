@@ -1015,7 +1015,7 @@ noncomputable def tensorHessianBilinAt
       rawTensorConnLap_psi_tensorialAt_right g r s T hT_total y (X := X) hX)
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem tensorHessianBilinAt_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)
@@ -1111,7 +1111,7 @@ private lemma bilinear_trace_eq_of_parseval
   exact bilinear_trace_eq_of_expansion Ψ B C
     (fun i j => inner (B i) (C j)) hRieszB h_coeff
 
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [BoundarylessManifold I M] in
 theorem rawTensorConnLap_eq_frame_trace
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)
@@ -1175,7 +1175,7 @@ section Smoothness
 
 variable [CompleteSpace E]
 
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [BoundarylessManifold I M] in
 theorem rawTensorConnLap_eq_fixedFrame_of_orthonormal
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)
@@ -1217,7 +1217,7 @@ theorem rawTensorConnLap_eq_fixedFrame_of_orthonormal
   rw [Finset.sum_congr rfl (fun i _ => h_summand_eq i)]
   rfl
 
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [BoundarylessManifold I M] in
 private theorem rawTensorConnLap_eq_fixedFrame_smoothOrthoFrame_on_neighborhood
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)

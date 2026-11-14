@@ -506,7 +506,7 @@ private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem chartTensorRSCovariantDerivative_eq_abstract_on_chartLeviCivitaGoodSet
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T :

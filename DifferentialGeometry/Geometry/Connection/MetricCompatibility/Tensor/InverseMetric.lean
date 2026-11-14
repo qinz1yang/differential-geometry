@@ -130,7 +130,7 @@ theorem cotangentCov_leviCivita_connectionDifference
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem covGrad_inverseMetricSharpFib_cross
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (β : Π b : M, Tensor0SSpace 1 I b) {x : M}

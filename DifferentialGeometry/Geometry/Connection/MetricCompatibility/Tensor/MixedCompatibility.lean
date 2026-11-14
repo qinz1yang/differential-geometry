@@ -116,7 +116,7 @@ lemma loweredCovDerivAt_def
         (liftedTensorSection (I := I) (M := M) g r s S) x v := rfl
 
 open DifferentialGeometry.Tensor0SNabla in
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [BoundarylessManifold I M] in
 theorem tensorInnerPointwise_hasMFDerivAt_metricCompatible
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
@@ -152,7 +152,7 @@ theorem tensorInnerPointwise_hasMFDerivAt_metricCompatible
     (liftedTensorSection_mdiffAt (I := I) (M := M) g r s S x) v
 
 open DifferentialGeometry.Tensor0SNabla in
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [BoundarylessManifold I M] in
 theorem hasMFDerivAt_tensorInnerPointwise_metricCompatible
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)

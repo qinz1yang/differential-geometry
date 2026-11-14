@@ -122,7 +122,7 @@ lemma tensor0SCovariantDerivative_one_cotangentToCLM
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem cotangentCov_eq_tensorCovDerivAt_ccTensor01
     (g : SmoothRiemannianMetric I M) (σ : SmoothCcTensor g 0 1) {x : M}
     (hθ : MDiffAtCotangent (ccTensorOneForm g σ) x)
