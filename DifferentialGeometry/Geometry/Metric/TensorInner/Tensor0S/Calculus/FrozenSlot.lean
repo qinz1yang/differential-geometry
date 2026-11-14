@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle Filter
 open DifferentialGeometry.Tensor0SBundle
@@ -383,4 +383,4 @@ theorem allBut0SFreezeNabla {s : ℕ}
     exact metricTrace_tensor0S_update_zero (I := I) (A x) _ i
   rw [hsum, add_zero]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric

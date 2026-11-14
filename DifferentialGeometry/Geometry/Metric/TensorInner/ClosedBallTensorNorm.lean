@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Bundle Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -121,6 +121,6 @@ theorem tensor02CovDerivNormWith_eq_on_riemannianClosedBall
       change riemannianEDistOf (I := I) g p x ≤ ENNReal.ofReal R
       exact hx.le)) a
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric
 
 end

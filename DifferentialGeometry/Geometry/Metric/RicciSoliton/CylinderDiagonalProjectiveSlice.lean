@@ -12,9 +12,11 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "ThreeSpace" => EuclideanSpace ℝ (Fin 3)
@@ -38,13 +40,13 @@ theorem exists_projective_slice_diagonal_image
       range e ⊆ Phi '' (d '' (Geometry.cylinderDiagonalQuotientMap ''
         (univ ×ˢ Icc (-L) L))) := by
   let f : SphereAntipodalQuotient → M :=
-    d ∘ CylinderDiagonalQuotient.projectiveSlice
+    d ∘ projectiveSlice
   have hf : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f :=
     (diffeomorph_isSmoothEmbedding d).comp
-      CylinderDiagonalQuotient.isSmoothEmbedding_projectiveSlice (by simp)
+      isSmoothEmbedding_projectiveSlice (by simp)
   have hfproj (z : SphereTwo) : f (SphereAntipodalQuotient.proj z) =
       d (Geometry.cylinderDiagonalQuotientMap (z, 0)) := by
-    exact congrArg d (CylinderDiagonalQuotient.projectiveSlice_proj z)
+    exact congrArg d (projectiveSlice_proj z)
   have hfrange : range f = d '' (Geometry.cylinderDiagonalQuotientMap ''
       (univ ×ˢ ({0} : Set ℝ))) := by
     ext y
@@ -107,6 +109,6 @@ theorem not_diagonal_slab_image_subset_partialDiffeomorph_image
   rintro y ⟨z, hz, rfl⟩
   exact chart.map_source (hA hz)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Cylinder
 
 end

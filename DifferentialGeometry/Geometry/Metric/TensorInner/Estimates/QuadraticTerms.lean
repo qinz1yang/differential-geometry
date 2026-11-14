@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.TensorMetric
   (metricDiffSq metricDiffSq_def traceNormSq_le)
@@ -227,8 +227,8 @@ theorem curvatureQuadraticPairing_sub (g : SmoothRiemannianMetric I M) (σ : Fin
     simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.eval_sub]
     ring
   unfold curvatureQuadraticPairing
-  rw [← traceFirstTwo_sub (I := I) (M := M) (s := 4) g]
-  rw [← traceFirstTwo_sub (I := I) (M := M) (s := 6) g]
+  rw [← DifferentialGeometry.RicciFlow.traceFirstTwo_sub (I := I) (M := M) (s := 4) g]
+  rw [← DifferentialGeometry.RicciFlow.traceFirstTwo_sub (I := I) (M := M) (s := 6) g]
   rw [hroute]
   rw [metricTraceFirstTwoField_add (I := I) (M := M) (s := 6) g]
   rw [metricTraceFirstTwoField_add (I := I) (M := M) (s := 4) g]
@@ -289,7 +289,7 @@ theorem curvatureQuadraticPairing_metric_difference_norm_sq_le (g₁ g₂ : Smoo
   have hYD :
       normSq0S (I := I) g₁ x 6 (Y1 x - Y2 x) ≤
         nR ^ 12 * Λ ^ 2 * H0 * (NA * NB) := by
-    have h := traceDiffNormSq_le (I := I) g₁ g₂ x (s := 6) hΛ0 hΛ (X x)
+    have h := DifferentialGeometry.RicciFlow.traceDiffNormSq_le (I := I) g₁ g₂ x (s := 6) hΛ0 hΛ (X x)
     change
       normSq0S (I := I) g₁ x 6
           (metricTraceFirstTwo0STensor (I := I) g₁ (X x) -
@@ -341,7 +341,7 @@ theorem curvatureQuadraticPairing_metric_difference_norm_sq_le (g₁ g₂ : Smoo
       normSq0S (I := I) g₁ x 4 (Z2 x) ≤
         2 * nR ^ 18 * Λ ^ 2 * H0 * (NA * NB) +
           2 * nR ^ 22 * Λ ^ 4 * H0 ^ 2 * (NA * NB) := by
-    have h := traceDiffNormSq_le (I := I) g₁ g₂ x (s := 4) hΛ0 hΛ (Y2 x)
+    have h := DifferentialGeometry.RicciFlow.traceDiffNormSq_le (I := I) g₁ g₂ x (s := 4) hΛ0 hΛ (Y2 x)
     change normSq0S (I := I) g₁ x 4 (Z2 x) ≤
       (Module.finrank Real E : Real) ^ 10 * Λ ^ 2 *
         metricDiffSq (I := I) g₁ g₂ x *
@@ -366,7 +366,7 @@ theorem curvatureQuadraticPairing_metric_difference_norm_sq_le (g₁ g₂ : Smoo
     rw [show Z1 =
         metricTraceFirstTwoField (I := I) (M := M) (s := 4) g₁ Y1 -
           metricTraceFirstTwoField (I := I) (M := M) (s := 4) g₁ Y2 by
-      exact traceFirstTwo_sub (I := I) (M := M) (s := 4) g₁ Y1 Y2]
+      exact DifferentialGeometry.RicciFlow.traceFirstTwo_sub (I := I) (M := M) (s := 4) g₁ Y1 Y2]
     dsimp only [Z2]
     abel
   have hsplitx :
@@ -581,4 +581,4 @@ theorem curvatureQuadraticCombination_difference_norm_sq_le (g₁ g₂ : SmoothR
     _ = 16 * K := by ring
     _ = _ := by rfl
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric

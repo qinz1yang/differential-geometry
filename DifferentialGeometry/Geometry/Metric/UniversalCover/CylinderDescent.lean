@@ -28,7 +28,7 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -120,6 +120,6 @@ theorem cylinderCover_projection_bijective_of_simplyConnected [SimplyConnectedSp
     Function.Bijective (fun p : SphereTwo × ℝ => UniversalCover.proj (Psi p)) :=
   (UniversalCover.proj_isCoveringMap (X := M)).bijective_sc.comp Psi.bijective
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric
 
 end

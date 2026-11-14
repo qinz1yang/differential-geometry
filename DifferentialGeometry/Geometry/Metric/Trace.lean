@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 
@@ -99,4 +99,4 @@ theorem iterRic_normSq_le
   exact htrace.trans_eq
     (congrArg (fun z => (Module.finrank Real E : Real) ^ ((2 + k) + 2) * z) hperm)
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

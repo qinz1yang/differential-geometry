@@ -12,12 +12,13 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff _root_.Topology ENNReal RealInnerProductSpace
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -34,4 +35,4 @@ theorem sphere2_antipodal_length_lower {γ : ℝ → SpatialNeckSphere} {a b : �
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) γ a b :=
   DifferentialGeometry.Geometry.roundSphere_antipodal_length_ge_pi hab hγ hanti
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric

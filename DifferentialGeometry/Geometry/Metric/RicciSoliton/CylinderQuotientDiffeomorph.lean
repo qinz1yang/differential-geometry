@@ -260,20 +260,20 @@ section
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+namespace DifferentialGeometry.Geometry
 
 theorem exists_diffeomorph_puncturedRealProjectiveThreeSpace :
     ∃ e : CylinderDiagonalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), 𝓡 3⟯
         PuncturedRealProjectiveThreeSpace,
       ∀ p : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real,
-        e (proj p) =
+        e (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient.proj p) =
           ⟨realProjectiveSpaceQuotientMap
             (twoSphereProdRealDiffeomorphThreeSphereAwayFromRealProjectivePuncture p).1,
             (twoSphereProdRealDiffeomorphThreeSphereAwayFromRealProjectivePuncture p).2⟩ := by
   exact ⟨DifferentialGeometry.Geometry.cylinderDiagonalQuotientDiffeomorph,
     DifferentialGeometry.Geometry.cylinderDiagonalQuotientDiffeomorph_apply⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+end DifferentialGeometry.Geometry
 
 end
 

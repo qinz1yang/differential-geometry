@@ -14,7 +14,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 
@@ -99,4 +99,4 @@ theorem standardRoundCovering_degree : standardRoundCovering.degree = 1 := by
   intro y hy
   exact hy
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Metric

@@ -94,7 +94,8 @@ theorem exists_uniform_metricDerivNorm_convexComb_bound
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev Truncation.E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -186,4 +187,4 @@ theorem metricTruncation_complete (g : SmoothRiemannianMetric (𝓡 3) Truncatio
     (truncationCutoff R) (truncationCutoff_contMDiff R hR) (truncationCutoff_mem R)
     metric_complete hell hlower
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

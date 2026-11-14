@@ -12,7 +12,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.MinimalSurface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -98,8 +98,14 @@ theorem diskEDist_le_add_conformal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (z₀ : ℂ) {x y : ℂ} (hx : x ∈ Metric.ball (0 : ℂ) 1) (hy : y ∈ Metric.ball (0 : ℂ) 1) :
     diskEDist g q z₀ y ≤ diskEDist g q z₀ x + ∫⁻ t in Icc (0 : ℝ) 1,
       ENNReal.ofReal (Real.sqrt (diskConformalFactor g q (x + t • (y - x))) * ‖y - x‖) := by
-  refine (diskEDist_triangle g q (w := x)).trans (add_le_add le_rfl ?_)
-  exact (diskEDist_le_seg g q hx hy).trans_eq (diskSegLength_eq_conformal g hq hconf hx hy)
+  have htri : diskEDist g q z₀ y ≤ diskEDist g q z₀ x + diskEDist g q x y := by
+    unfold diskEDist
+    exact DifferentialGeometry.Geometry.chainEDist_triangle
+  refine htri.trans (add_le_add le_rfl ?_)
+  have hseg : diskEDist g q x y ≤ diskSegLength g q x y := by
+    unfold diskEDist
+    exact DifferentialGeometry.Geometry.chainEDist_le_segment hx hy
+  exact hseg.trans_eq (diskSegLength_eq_conformal g hq hconf hx hy)
 
 theorem radius_bound_of_conformal [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -124,7 +130,9 @@ theorem radius_bound_of_conformal [FiniteDimensional ℝ E]
         ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt g (diskExtension q w)) →
       r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ)) :=
   fun z₀ r hz₀ hr hK hS hR => hlam (diskEDist g q z₀) z₀ r hz₀ hr hσ
-    (diskEDist_self g q hz₀)
+    (by
+      unfold diskEDist
+      exact DifferentialGeometry.Geometry.chainEDist_self hz₀)
     (fun _ hx _ hy => diskEDist_le_add_conformal g hq hconf z₀ hx hy) hK hS hR
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface

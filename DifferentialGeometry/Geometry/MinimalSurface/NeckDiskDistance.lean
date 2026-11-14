@@ -20,7 +20,7 @@ open Set MeasureTheory Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.MinimalSurface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -198,4 +198,4 @@ theorem band_of_closedBall_eight (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   mem_band_of_diskEDist_lt g hq hN hZ hcl hdz h0 hz
     (hle.trans_lt (ENNReal.ofReal_lt_ofReal_iff (by norm_num) |>.mpr (by norm_num)))
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface

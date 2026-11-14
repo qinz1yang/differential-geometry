@@ -11,8 +11,9 @@ set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 abbrev RoundingJets.IC := (𝓡 2).prod 𝓘(ℝ)
@@ -57,4 +58,4 @@ theorem metricCovDeriv_conformalFactor_eq_at_height_zero
       rw [conformalMetricOfContDiff_inner, conformalFactor_eq_zero_of_nonneg (le_of_lt hy)]
       simp only [mul_zero, Real.exp_zero, one_mul]) x hxV m
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

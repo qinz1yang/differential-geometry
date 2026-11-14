@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold Bundle DifferentialGeometry
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -30,4 +30,4 @@ theorem exists_quadratic_close (G : ℝ → SmoothRiemannianMetric I M) (A : Set
   exact DifferentialGeometry.Geometry.Metric.exists_eventually_quadratic_close_of_continuousOn
     G A τ₀ hτ hcont hK hε
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric

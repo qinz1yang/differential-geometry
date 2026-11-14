@@ -12,10 +12,11 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff RealInnerProductSpace
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -29,4 +30,4 @@ theorem sphere2_exists_chord_controlled_curve (p q : SpatialNeckSphere) :
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) γ t 1) = L ^ 2 :=
   DifferentialGeometry.Geometry.roundSphere_exists_chord_controlled_geodesic p q
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric

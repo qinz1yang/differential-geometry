@@ -11,11 +11,12 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -46,4 +47,4 @@ theorem sphere2_exists_short_constant_speed_curve (p q : SpatialNeckSphere) :
     DifferentialGeometry.Geometry.roundSphere_exists_chord_controlled_geodesic p q
   exact ⟨L, γ, hL, hγ, h0, h1, hs⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric

@@ -11,11 +11,11 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
-open Bundle Metric _root_.Manifold
+open Bundle _root_.Metric _root_.Manifold
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology
@@ -187,4 +187,4 @@ theorem exists_roundSphereQuotient_metric
     metric.inner (S.equiv x) (mfderiv I (𝓡 3) S.equiv x v) (mfderiv I (𝓡 3) S.equiv x w))
       hD).trans (hmetric x v w)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric

@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian
@@ -96,6 +96,6 @@ theorem sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
 
 end Sectional
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature
 
 end

@@ -11,9 +11,10 @@ noncomputable section
 open Filter Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.MinimalSurface
+open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.MinimalSurface
 
 theorem exists_exteriorSpanningDisk_of_confined {X : Type*} [TopologicalSpace X] [T2Space X]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] [IsManifold (𝓡 3) ∞ X]
@@ -41,4 +42,4 @@ theorem exists_exteriorSpanningDisk_of_confined {X : Type*} [TopologicalSpace X]
     ⟨fun z => (Q z : X), smoothDiskExtension_val_comp U hQ, isEmbedding_val_comp U hemb,
       fun z hz => injective_mfderiv_val_comp U (hinj z hz)⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface

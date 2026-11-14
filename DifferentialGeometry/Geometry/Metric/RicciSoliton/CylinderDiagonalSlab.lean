@@ -6,14 +6,14 @@ import all DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
 @[expose] public section
 
 section
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (closedSlab closedSlab_eq_image exists_normalized_slab_collar frontier_image_positive_tube disjoint_frontier_image_closedSlab)
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (closedSlab closedSlab_eq_image exists_normalized_slab_collar frontier_image_positive_tube disjoint_frontier_image_closedSlab proj)
 
 noncomputable section
 
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+namespace DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDiagonalQuotient
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
@@ -56,21 +56,21 @@ theorem exists_normalized_slab_collar_with_frontier
     change Disjoint (frontier (d '' closedSlab L)) (frontier (d '' closedSlab R)) at h
     simpa only [hslabs, K, U] using h
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+end DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDiagonalQuotient
 
 end
 
 end
 
 section
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (closedSlab closedSlab_eq_image preimage_interior_closedSlab)
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (closedSlab closedSlab_eq_image preimage_interior_closedSlab proj)
 
 noncomputable section
 
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+namespace DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDiagonalQuotient
 
 theorem mem_interior_image_slab_iff
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -87,7 +87,7 @@ theorem mem_interior_image_slab_iff
   rw [preimage_interior_closedSlab]
   simp only [mem_prod, mem_univ, true_and, mem_Ioo, abs_lt]
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+end DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDiagonalQuotient
 
 end
 
@@ -99,7 +99,7 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+namespace DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDiagonalQuotient
 
 theorem image_slab_subset_interior_of_lt
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -112,7 +112,7 @@ theorem image_slab_subset_interior_of_lt
   have hab : |p.2| ≤ L := abs_le.mpr hp.2
   exact hab.trans_lt hLR
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+end DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDiagonalQuotient
 
 end
 
