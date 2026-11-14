@@ -150,23 +150,6 @@ private theorem absolute_bound_of_difference {ι : Type*} [Fintype ι]
     exact h.trans (add_le_add hd le_rfl)
   · exact ⟨0, le_rfl, fun u hu hnu => False.elim (hex ⟨u, hu, hnu⟩)⟩
 
-theorem exists_norm_ccTensorToHs_scalarCompOn_sub_le_of_isCompact
-    {ι : Type*} [Fintype ι]
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
-    (F : (ι → ℝ) → ℝ) {U K : Set (ι → ℝ)}
-    (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
-    (R : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (u v : ι → SmoothCcTensor g 0 0)
-      (hu : ∀ x, (fun i => TensorRSField.scalar0 (u i).toSection x) ∈ K)
-      (hv : ∀ x, (fun i => TensorRSField.scalar0 (v i).toSection x) ∈ K),
-      (∑ i, ‖ccTensorToHs g 0 ((n : ℝ) + 1) (u i)‖) ≤ R →
-      (∑ i, ‖ccTensorToHs g 0 ((n : ℝ) + 1) (v i)‖) ≤ R →
-      ‖ccTensorToHs g 0 ((n : ℝ) + 1)
-        (SmoothCcTensor.scalarCompOn u F hF (fun x => hKU (hu x)) -
-          SmoothCcTensor.scalarCompOn v F hF (fun x => hKU (hv x)))‖ ≤
-        C * ∑ i, ‖ccTensorToHs g 0 ((n : ℝ) + 1) (u i - v i)‖ := by
-  exact exists_norm_comp_sub_le g n F hF hU hK hKU R
-
 theorem exists_norm_ccTensorToHs_scalarCompOn_h2_sub_le_of_isCompact
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -186,7 +169,7 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_h2_sub_le_of_isCompact
       ‖ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 1) W‖ = ‖ccTensorToHs g 0 2 W‖ :=
     congrArg (fun σ : ℝ => ‖ccTensorToHs g 0 σ W‖) (by norm_num)
   simpa only [hn] using
-    exists_norm_ccTensorToHs_scalarCompOn_sub_le_of_isCompact g 1 F hF hU hK hKU R
+    exists_norm_comp_sub_le g 1 F hF hU hK hKU R
 
 theorem exists_norm_ccTensorToHs_scalarCompOn_add_two_le_of_add_one_bound
     {ι : Type*} [Fintype ι]
@@ -210,7 +193,7 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_add_two_le_of_add_one_bound
         (∑ i, ‖ccTensorToHs g 0 ((n : ℝ) + 1) (u i)‖) ≤ R →
         ‖ccTensorToHs g 0 ((n : ℝ) + 1)
           (SmoothCcTensor.scalarCompOn u G hG (fun x => hKU (hu x)))‖ ≤ A := by
-    obtain ⟨C, hC, hc⟩ := exists_norm_ccTensorToHs_scalarCompOn_sub_le_of_isCompact
+    obtain ⟨C, hC, hc⟩ := exists_norm_comp_sub_le
       g n G hG hU hK hKU R
     exact absolute_bound_of_difference g ((n : ℝ) + 1) G hG hKU R C hC hc
   obtain ⟨V, hV, hv⟩ := habs F hF
@@ -297,7 +280,7 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_h2_le_of_h1_bound
         (∑ i, ‖ccTensorToHs g 0 1 (u i)‖) ≤ R →
         ‖ccTensorToHs g 0 1
           (SmoothCcTensor.scalarCompOn u G hG (fun x => hKU (hu x)))‖ ≤ A := by
-    obtain ⟨C, hC, hc⟩ := exists_norm_ccTensorToHs_scalarCompOn_sub_le_of_isCompact
+    obtain ⟨C, hC, hc⟩ := exists_norm_comp_sub_le
       g 0 G hG hU hK hKU R
     simp_rw [hnorm (by norm_num : ((0 : ℕ) : ℝ) + 1 = 1)] at hc
     exact absolute_bound_of_difference g 1 G hG hKU R C hC hc

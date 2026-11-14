@@ -62,24 +62,6 @@ private theorem gFibreOpBound_ccTensor02Symm_rf
   rw [ccTensorBilinSymm_ccTensor02Symm_app_rf (I := I) (M := M) g₀ T x v w]
   exact hδ x v w
 
-lemma sum_shift_le_rf (g : ℕ → ℝ) (hg : ∀ j, 0 ≤ g j) (m c : ℕ) :
-    ∑ i ∈ Finset.range m, g (i + c) ≤ ∑ j ∈ Finset.range (m + c), g j := by
-  classical
-  have hsub :
-      (Finset.range m).map (addRightEmbedding c) ⊆
-        Finset.range (m + c) := by
-    intro j hj
-    rw [Finset.mem_map] at hj
-    obtain ⟨i, hi, rfl⟩ := hj
-    rw [Finset.mem_range] at hi ⊢
-    rw [addRightEmbedding_apply]
-    omega
-  calc ∑ i ∈ Finset.range m, g (i + c)
-      = ∑ j ∈ (Finset.range m).map (addRightEmbedding c), g j := by
-        rw [Finset.sum_map]; rfl
-    _ ≤ ∑ j ∈ Finset.range (m + c), g j :=
-        Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hg j)
-
 theorem ricciOrderZeroBaseCoeff_perOrder_l2_radiusFree
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     {Λ₀ : ℝ} (hΛ₀0 : 0 ≤ Λ₀) :

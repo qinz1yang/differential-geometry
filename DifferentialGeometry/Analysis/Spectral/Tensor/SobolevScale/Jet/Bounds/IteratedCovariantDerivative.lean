@@ -191,29 +191,6 @@ theorem h1_norm_second_covGrad_le_four_jet
   nlinarith [sq_nonneg ‖S‖,
     sq_nonneg ‖iteratedCovGrad (I := I) g r s 1 S‖]
 
-theorem hsJet_le
-    (g₀ : SmoothRiemannianMetric I M) (s n : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ S : SmoothCcTensor g₀ 0 s,
-        ∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ ≤
-          C * ‖ccTensorToHs (I := I) (M := M) g₀ s (n : ℝ) S‖ := by
-  obtain ⟨C, D, hC, hD, hle, hjet⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.exists_spectralSobolevNorm_equiv_iteratedCovGrad_sum
-      (I := I) (M := M) g₀ s n
-  exact ⟨D, hD, hjet⟩
-
-theorem hs_le_jet
-    (g₀ : SmoothRiemannianMetric I M) (s n : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ S : SmoothCcTensor g₀ 0 s,
-        ‖ccTensorToHs (I := I) (M := M) g₀ s (n : ℝ) S‖ ≤
-          C * ∑ j ∈ Finset.range (n + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ := by
-  obtain ⟨C, D, hC, hD, hle, hjet⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.exists_spectralSobolevNorm_equiv_iteratedCovGrad_sum
-      (I := I) (M := M) g₀ s n
-  exact ⟨C, hC, hle⟩
-
 theorem ccGrad_le
     (g₀ : SmoothRiemannianMetric I M) (s j k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -221,8 +198,10 @@ theorem ccGrad_le
         ‖ccTensorToHs (I := I) (M := M) g₀ (s + j) (k : ℝ)
             (iteratedCovGrad (I := I) g₀ 0 s j S)‖ ≤
           C * ‖ccTensorToHs (I := I) (M := M) g₀ s ((k + j : ℕ) : ℝ) S‖ := by
-  obtain ⟨C₁, hC₁_nn, hC₁⟩ := hs_le_jet (I := I) (M := M) g₀ (s + j) k
-  obtain ⟨C₂, hC₂_nn, hC₂⟩ := hsJet_le (I := I) (M := M) g₀ s (k + j)
+  obtain ⟨C₁, hC₁_nn, hC₁⟩ :=
+    spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g₀ (s + j) k
+  obtain ⟨C₂, hC₂_nn, hC₂⟩ :=
+    iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g₀ s (k + j)
   refine ⟨C₁ * (((k + 1 : ℕ) : ℝ) * C₂), by positivity, fun S => ?_⟩
   set Full : ℝ := ∑ b ∈ Finset.range (k + j + 1),
     ‖iteratedCovGrad (I := I) g₀ 0 s b S‖ with hFull_def
@@ -273,7 +252,7 @@ theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs
       ∀ S : SmoothCcTensor g₀ 0 2,
         ∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j S‖ ≤
           C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ) S‖ := by
-  obtain ⟨C, hC_nn, hC⟩ := hsJet_le (I := I) (M := M) g₀ 2 n
+  obtain ⟨C, hC_nn, hC⟩ := iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g₀ 2 n
   refine ⟨C, hC_nn, fun S => ?_⟩
   have heq : ccTensorToHs (I := I) (M := M) g₀ 2 (n : ℝ) S =
       smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ) S :=

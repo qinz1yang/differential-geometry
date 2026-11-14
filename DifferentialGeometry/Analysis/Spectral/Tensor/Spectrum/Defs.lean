@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.CompactInclusion
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Resolvent
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum
 public import Mathlib.Algebra.Ring.IsFormallyReal
 
 @[expose] public section
@@ -490,12 +491,10 @@ theorem tensorResolvent_eigenvalue_mem_unit_interval
   ⟨tensorResolvent_eigenvalue_pos (I := I) (M := M) g r s hu hu_ne,
     tensorResolvent_eigenvalue_le_one (I := I) (M := M) g r s hu hu_ne⟩
 
-def tensorLaplacianEigenvalueOf (μ : ℝ) : ℝ := (1 - μ) / μ
-
 theorem tensorLaplacianEigenvalueOf_nonneg_of_resolventEigenvalue
     {μ : ℝ} (hμ : μ ∈ Set.Ioc (0 : ℝ) 1) :
-    0 ≤ tensorLaplacianEigenvalueOf μ := by
-  unfold tensorLaplacianEigenvalueOf
+    0 ≤ Laplacian.laplacianEigenvalueOf μ := by
+  unfold Laplacian.laplacianEigenvalueOf
   obtain ⟨hμ_pos, hμ_le_one⟩ := hμ
   have h_num_nn : 0 ≤ 1 - μ := by linarith
   exact div_nonneg h_num_nn hμ_pos.le

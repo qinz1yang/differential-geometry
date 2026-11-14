@@ -213,12 +213,6 @@ private theorem tensorChartComponentScalar_eLpNorm_le_smoothCcTensor
       (I := I) (M := M) g r s hα S Idx Jdx]
     exact zero_le
 
-lemma coe_nnnorm_eq_ofReal_norm_scalar {X : Type*} [SeminormedAddCommGroup X]
-    (x : X) :
-    (‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖x‖ := by
-  rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (enorm_eq_nnnorm x).symm,
-    ← ofReal_norm x]
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorChartComponentScalar_eLpNorm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Retag
 public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
@@ -42,6 +43,8 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Spectral.DeTurck
+open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
+  (pairTraceSlotPermutation)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -173,11 +176,6 @@ private lemma slotExtendTwo_toModel
   rw [Tensor0SSpace.toModel_smul,
     smul_apply, smul_eq_mul]
 
-def movingMetricPairTracePermutation : Equiv.Perm (Fin 6) :=
-  ⟨fun i => (![1, 3, 4, 5, 0, 2] : Fin 6 → Fin 6) i,
-   fun i => (![4, 0, 5, 1, 2, 3] : Fin 6 → Fin 6) i,
-   by decide, by decide⟩
-
 def movingMetricDoubleTraceField (g gm : SmoothRiemannianMetric I M) (s : ℕ) :
     SmoothCcTensor g (s + 2) s :=
   SmoothCcTensor.retagEquiv gm g (s + 2) s
@@ -198,7 +196,7 @@ theorem movingMetricPairTraceOperator_apply
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
           (ccOperatorFieldComp (I := I) (M := M) g 2 6 2
             (movingMetricPairTraceOperator (I := I) (M := M) g gm)
-            (rsDomDomCongrSection (I := I) (M := M) g 2 6 movingMetricPairTracePermutation
+            (rsDomDomCongrSection (I := I) (M := M) g 2 6 pairTraceSlotPermutation
               (slotExtendTwo (I := I) (M := M) g X))).toSection x) D) v =
       ∑ b : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel D
@@ -217,7 +215,7 @@ theorem movingMetricPairTraceOperator_apply
   classical
   set Y : Tensor0SSpace 6 I x :=
     (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-      (rsDomDomCongrSection (I := I) (M := M) g 2 6 movingMetricPairTracePermutation
+      (rsDomDomCongrSection (I := I) (M := M) g 2 6 pairTraceSlotPermutation
         (slotExtendTwo (I := I) (M := M) g X)).toSection x) D
     with hY_def
   have hYval : ∀ w : Fin 6 → E,
@@ -230,17 +228,17 @@ theorem movingMetricPairTraceOperator_apply
     intro w
     rw [hY_def]
     rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g 2 6 movingMetricPairTracePermutation
+        (rsDomDomCongrSection (I := I) (M := M) g 2 6 pairTraceSlotPermutation
           (slotExtendTwo (I := I) (M := M) g X)).toSection x) D) =
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-          rsDomDomCongr movingMetricPairTracePermutation
+          rsDomDomCongr pairTraceSlotPermutation
             ((slotExtendTwo (I := I) (M := M) g X).toSection x)) D)
         from by rw [rsDomDomCongrSection_toSection]]
-    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) movingMetricPairTracePermutation
+    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) pairTraceSlotPermutation
       ((slotExtendTwo (I := I) (M := M) g X).toSection x) D]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
     rw [slotExtendTwo_toModel (I := I) (M := M) g X x D
-      (fun i => w (movingMetricPairTracePermutation i))]
+      (fun i => w (pairTraceSlotPermutation i))]
     refine congrArg₂ (· * ·) ?_ ?_
     · refine congrArg _ ?_
       funext k
@@ -251,7 +249,7 @@ theorem movingMetricPairTraceOperator_apply
   rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       (ccOperatorFieldComp (I := I) (M := M) g 2 6 2
         (movingMetricPairTraceOperator (I := I) (M := M) g gm)
-        (rsDomDomCongrSection (I := I) (M := M) g 2 6 movingMetricPairTracePermutation
+        (rsDomDomCongrSection (I := I) (M := M) g 2 6 pairTraceSlotPermutation
           (slotExtendTwo (I := I) (M := M) g X))).toSection x) D) =
       cometricDoubleTraceFib (I := I) gm 2 x
         (cometricDoubleTraceFib (I := I) gm 4 x Y) from by

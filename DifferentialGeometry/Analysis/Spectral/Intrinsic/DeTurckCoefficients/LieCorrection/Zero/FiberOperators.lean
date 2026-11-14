@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredTrilinear
 public import DifferentialGeometry.Geometry.TensorField.Reindexing.Permutation
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.SecondOrderTraceCoefficient
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.TopOrderBounds
 
 @[expose] public section
 
@@ -140,13 +141,10 @@ noncomputable def lieCorrectionZeroTraceStep
   (cometricDoubleTraceFib (I := I) g p x).comp
     (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) (p + 2) σ x)
 
-def lieCorrectionZeroVectorBundleTracePermutation : Equiv.Perm (Fin 4) :=
-  ⟨![1, 2, 3, 0], ![3, 0, 1, 2], by decide, by decide⟩
-
 noncomputable def lieCorrectionZeroVectorBundleTraceFib
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x :=
-  (2 : ℝ) • ((lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroVectorBundleTracePermutation x).comp
+  (2 : ℝ) • ((lieCorrectionZeroTraceStep (I := I) g₁ 2 ricciConnectionDifferenceDerivativeCyclicPermutation x).comp
     ((DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 1) (q := 3) x
         (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)).comp
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
@@ -229,13 +227,10 @@ theorem lieCorrectionZeroRiemLoweredFib_toModel
 def lieCorrectionZeroRiemPerm1 : Equiv.Perm (Fin 6) :=
   ⟨![1, 5, 2, 3, 4, 0], ![5, 0, 2, 3, 4, 1], by decide, by decide⟩
 
-def lieCorrectionZeroRiemPerm2 : Equiv.Perm (Fin 4) :=
-  ⟨![2, 3, 0, 1], ![2, 3, 0, 1], by decide, by decide⟩
-
 noncomputable def lieCorrectionZeroRiemFib
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x :=
-  (-1 : ℝ) • ((lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroRiemPerm2 x).comp
+  (-1 : ℝ) • ((lieCorrectionZeroTraceStep (I := I) g₁ 2 ricciQuadraticPermutationSwapBlocks x).comp
     ((lieCorrectionZeroTraceStep (I := I) g₀ 4 lieCorrectionZeroRiemPerm1 x).comp
       (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 2) (q := 4) x
         (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x))))
@@ -359,7 +354,7 @@ theorem lieCorrectionZeroVectorBundleTraceFib_contMDiff
       ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x))
     (fun x => metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
     hip (metricConnectionDifferenceLoweredFib_contMDiff (I := I) g₁ g₁ g₀)
-  have htr := lieCorrectionZeroTraceStep_section_contMDiff (I := I) g₁ 2 lieCorrectionZeroVectorBundleTracePermutation
+  have htr := lieCorrectionZeroTraceStep_section_contMDiff (I := I) g₁ 2 ricciConnectionDifferenceDerivativeCyclicPermutation
     (fun x => DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
         ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x)))
@@ -367,7 +362,7 @@ theorem lieCorrectionZeroVectorBundleTraceFib_contMDiff
   have hsmul : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) x
-        ((2 : ℝ) • lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroVectorBundleTracePermutation x
+        ((2 : ℝ) • lieCorrectionZeroTraceStep (I := I) g₁ 2 ricciConnectionDifferenceDerivativeCyclicPermutation x
           (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
             (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
               ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x))))) :=
@@ -524,13 +519,13 @@ theorem lieCorrectionZeroRiemFib_contMDiff
   have htr1 := lieCorrectionZeroTraceStep_section_contMDiff (I := I) g₀ 4 lieCorrectionZeroRiemPerm1
     (fun x => DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x) (Y x))
     hprod
-  have htr2 := lieCorrectionZeroTraceStep_section_contMDiff (I := I) g₁ 2 lieCorrectionZeroRiemPerm2
+  have htr2 := lieCorrectionZeroTraceStep_section_contMDiff (I := I) g₁ 2 ricciQuadraticPermutationSwapBlocks
     (fun x => lieCorrectionZeroTraceStep (I := I) g₀ 4 lieCorrectionZeroRiemPerm1 x
       (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x) (Y x))) htr1
   have hsmul : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SSpace 2 I z) x
-        ((-1 : ℝ) • lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroRiemPerm2 x
+        ((-1 : ℝ) • lieCorrectionZeroTraceStep (I := I) g₁ 2 ricciQuadraticPermutationSwapBlocks x
           (lieCorrectionZeroTraceStep (I := I) g₀ 4 lieCorrectionZeroRiemPerm1 x
             (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x
               (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x) (Y x))))) :=

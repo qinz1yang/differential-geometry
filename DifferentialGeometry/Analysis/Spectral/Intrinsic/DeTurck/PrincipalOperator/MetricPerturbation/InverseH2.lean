@@ -17,6 +17,7 @@ namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Spectral (metricH2)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -27,9 +28,6 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-abbrev InverseH2.metricH2 (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
 
 abbrev InverseH2.rank4H2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 4 (2 : ℝ)
@@ -65,13 +63,13 @@ private lemma inv_add_le_two
 
 noncomputable def inverseMetricPerturbationCorrectionH2
     (g : SmoothRiemannianMetric I M)
-    (T : InverseH2.metricH2 (I := I) (M := M) g) :
+    (T : metricH2 (I := I) (M := M) g) :
     InverseH2.rank4End (I := I) (M := M) g :=
   Ring.inverse (1 + metricPerturbationOperatorH2 (I := I) (M := M) g T) - 1
 
 theorem inverseMetricPerturbationCorrectionH2_mul
     (g : SmoothRiemannianMetric I M)
-    (T : InverseH2.metricH2 (I := I) (M := M) g)
+    (T : metricH2 (I := I) (M := M) g)
     (hT : ‖metricPerturbationOperatorH2 (I := I) (M := M) g T‖ < 1) :
     (1 + inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T) *
         (1 + metricPerturbationOperatorH2 (I := I) (M := M) g T) = 1 := by
@@ -93,7 +91,7 @@ theorem exists_inverseMetricPerturbationCorrectionH2_norm_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ T : InverseH2.metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
+      ∀ T : metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
         ‖metricPerturbationOperatorH2 (I := I) (M := M) g T‖ ≤ (1 : ℝ) / 2 ∧
           ‖inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T‖ ≤ C * ‖T‖ := by
   obtain ⟨C₀, hC₀, hpert⟩ :=
@@ -141,7 +139,7 @@ theorem exists_inverseMetricPerturbationCorrectionH2_lipschitz_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ T U : InverseH2.metricH2 (I := I) (M := M) g,
+      ∀ T U : metricH2 (I := I) (M := M) g,
         ‖T‖ ≤ ρ → ‖U‖ ≤ ρ →
           ‖inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T -
               inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g U‖ ≤
@@ -163,7 +161,7 @@ theorem exists_inverseMetricPerturbationCorrectionH2_lipschitz_bound
     rw [mul_inv_le_iff₀ hden]
     nlinarith
   have hsmall :
-      ∀ T : InverseH2.metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
+      ∀ T : metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
         ‖metricPerturbationOperatorH2 (I := I) (M := M) g T‖ ≤ (1 : ℝ) / 2 := by
     intro T hT
     calc

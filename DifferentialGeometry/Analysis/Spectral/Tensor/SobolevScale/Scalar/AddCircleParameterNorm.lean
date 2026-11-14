@@ -42,28 +42,6 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
-theorem exists_norm_ccTensorToHs_le_iteratedDeriv
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (σ : ℝ) :
-    ∃ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : SmoothCcTensor g 0 0) (B : ℝ),
-      0 ≤ B →
-      (∀ j ≤ m, ∀ x ∈ Set.Icc (0 : ℝ) 1,
-        |iteratedDeriv j (fun y : ℝ => TensorRSField.scalar0 S.toSection
-          (y : AddCircle (1 : ℝ))) x| ≤ B) →
-      ‖ccTensorToHs g 0 σ S‖ ≤ C * B := by
-  exact exists_norm_sobolev_le_iteratedDeriv_sup g σ
-
-theorem exists_norm_sub_ccTensorToHs_le_iteratedDeriv
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (σ : ℝ) :
-    ∃ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ (S T : SmoothCcTensor g 0 0) (B : ℝ),
-      0 ≤ B →
-      (∀ j ≤ m, ∀ x ∈ Set.Icc (0 : ℝ) 1,
-        |iteratedDeriv j (fun y : ℝ => TensorRSField.scalar0 S.toSection
-          (y : AddCircle (1 : ℝ))) x -
-          iteratedDeriv j (fun y : ℝ => TensorRSField.scalar0 T.toSection
-            (y : AddCircle (1 : ℝ))) x| ≤ B) →
-      ‖ccTensorToHs g 0 σ S - ccTensorToHs g 0 σ T‖ ≤ C * B := by
-  exact exists_norm_sub_sobolev_le_iteratedDeriv_sup g σ
-
 theorem exists_norm_ccTensorToHs_three_le_iteratedDeriv
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : SmoothCcTensor g 0 0) (B : ℝ),
