@@ -103,7 +103,7 @@ theorem localizationInjective_sphereThree :
 theorem localizationInjective_threeSpace :
     Function.Injective (fun w : IntegralHomology ThreeSpace 3 =>
       fun x : ThreeSpace => absoluteToRelative ThreeSpace ({x}ᶜ) 3 w) :=
-  localizationInjective_of_subsingleton_topHomology subsingleton_integralHomology_three_threeSpace
+  localizationInjective_of_subsingleton_topHomology ThreeManifold.subsingleton_integralHomology_three_threeSpace
 
 theorem existsFundamentalClassAt_sphereThree (o : TangentOrientationSection SphereThree) :
     ThreeManifold.existsFundamentalClassAt o sphereThreeNorth :=
@@ -116,7 +116,7 @@ theorem not_exists_realizationAt_threeSpace_of_euclideanStandardSimplexClassGene
     ¬ (∃ z : IntegralHomology ThreeSpace 3, ∀ x : ThreeSpace,
       absoluteToRelative ThreeSpace ({x}ᶜ) 3 z = localOrientationClass o x) := by
   rintro ⟨z, hz⟩
-  have hz0 : z = 0 := subsingleton_integralHomology_three_threeSpace.allEq z 0
+  have hz0 : z = 0 := ThreeManifold.subsingleton_integralHomology_three_threeSpace.allEq z 0
   have hne : localOrientationClass o 0 ≠ 0 := by
     intro h0
     have hbij := localOrientationClass_generator_of_euclideanStandardSimplex o 0 hgen

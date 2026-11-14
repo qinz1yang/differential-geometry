@@ -157,7 +157,7 @@ theorem exists_orientedChartSimplex (o : TangentOrientationSection M) (x : M) :
     Dnative.trans (NormedSpace.fromTangentSpace (extChartAt ThreeModel x x))
   have hD₀ : D.toContinuousLinearMap =
       mfderiv ThreeModel ThreeModel e₀ x := hD
-  obtain ⟨L, hL⟩ := exists_orientation_adjustment
+  obtain ⟨L, hL⟩ := Topology.ThreeManifold.exists_orientation_adjustment
     (Orientation.map (Fin 3) D.toLinearEquiv (o.orientation x))
   let e : OpenPartialHomeomorph M ThreeSpace :=
     e₀.trans L.toHomeomorph.toOpenPartialHomeomorph

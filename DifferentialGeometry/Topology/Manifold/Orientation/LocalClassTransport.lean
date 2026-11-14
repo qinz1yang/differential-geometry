@@ -237,7 +237,7 @@ theorem localClassTransport_of_preconnectedSpace [T2Space M] [PreconnectedSpace 
   refine ⟨U, hUopen, hxU, fun y hy => ?_⟩
   obtain ⟨J, hJ0, hJc, hJx⟩ := hloc y hy
   exact ⟨J 1, hJx, homotopic_id_of_isotopy_from_refl hJ0 hJc,
-    localOrientationClass_natural_diffeomorph o o (J 1)
+    ThreeManifold.localOrientationClass_natural_diffeomorph o o (J 1)
       (preservesTangentOrientation_of_preservesManifoldOrientation o o (J 1)
         (Manifold.preservesOrientation_of_jointlySmooth_isotopy (toManifoldOrientation o) J hJ0 hJc 1)) x⟩
 

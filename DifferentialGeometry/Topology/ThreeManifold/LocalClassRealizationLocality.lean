@@ -99,7 +99,7 @@ theorem localClassRealizationLocallyConstant_of_localOrientationPreservingSelfDi
     rw [happ, integralHomologyMap_self_eq_of_homotopic_id (⟨e, e.continuous⟩ : C(M, M)) hhom z]
   have hlc : (DifferentialGeometry.RicciFlow.Surgery.Topology.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo)
       (DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o (e x) :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_natural_diffeomorph o o e heo x
+    ThreeManifold.localOrientationClass_natural_diffeomorph o o e heo x
   constructor
   · intro hyz
     exact hinj (by rw [hA, hlc]; exact hyz)

@@ -437,7 +437,7 @@ theorem historyWidth_initial_eq_of_isometry
       (d : C(((H.stage 0).component c).Carrier, (H.stage 0).Carrier))
       (ThreeManifold.fundamentalClass ((H.stage 0).component c).orientation) =
         ThreeManifold.fundamentalClass (H.stage 0).orientation :=
-    fundamentalClass_natural_diffeomorph ((H.stage 0).component c).orientation
+    ThreeManifold.fundamentalClass_natural_diffeomorph ((H.stage 0).component c).orientation
       (H.stage 0).orientation d (componentDiffeomorph_positive (H.stage 0) c)
   have hw := canonicalWidth_eq_of_isometry _ _ _ _ d.toHomeomorph hd hpositive
   rw [historyWidth_stageTime]
@@ -569,7 +569,7 @@ theorem initialIdentification_fundamentalClass (P : OrientedThreeStage.{u})
     (H : ObservedHistory.{u}) (d : InitialIdentification P g H) :
     integralHomologyMap 3 (d.map : C(P.Carrier, (H.stage 0).Carrier))
       (ThreeManifold.fundamentalClass P.orientation) = ThreeManifold.fundamentalClass (H.stage 0).orientation := by
-  exact fundamentalClass_natural_diffeomorph P.orientation (H.stage 0).orientation d.map d.positive
+  exact ThreeManifold.fundamentalClass_natural_diffeomorph P.orientation (H.stage 0).orientation d.map d.positive
 
 theorem initialIdentification_components_simplyConnected
     (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]

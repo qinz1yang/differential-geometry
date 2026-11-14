@@ -83,7 +83,7 @@ theorem localOrientationClass_locally_realized (o : DifferentialGeometry.RicciFl
         integralRelativeHomologyMap 3 (ContinuousMap.id M)
           (show Lᶜ ⊆ ({y}ᶜ : Set M) from
             compl_subset_compl.mpr (singleton_subset_iff.mpr hy)) a = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y := by
-  obtain ⟨e, U, hU, hpU, hchart⟩ := DifferentialGeometry.RicciFlow.Surgery.Topology.exists_open_orientedChartSimplex o p
+  obtain ⟨e, U, hU, hpU, hchart⟩ := ThreeManifold.exists_open_orientedChartSimplex o p
   exact localOrientationClass_locally_realized_of_chart_neighborhood o p e U hU hpU hchart
 
 end DifferentialGeometry.Topology.ThreeManifold

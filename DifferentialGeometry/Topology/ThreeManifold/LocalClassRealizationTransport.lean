@@ -70,7 +70,7 @@ theorem localClassTransport_of_localOrientationPreservingSelfDiffeomorphismTrans
   obtain ⟨U, hU, hxU, hloc⟩ := h x
   exact ⟨U, hU, hxU, fun y hy => by
     obtain ⟨e, hex, heo, hhom⟩ := hloc y hy
-    exact ⟨e, hex, hhom, DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_natural_diffeomorph o o e heo x⟩⟩
+    exact ⟨e, hex, hhom, ThreeManifold.localOrientationClass_natural_diffeomorph o o e heo x⟩⟩
 
 def realizationSet (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (z : Topology.IntegralHomology M 3) : Set M :=
   fun x => DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x

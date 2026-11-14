@@ -176,7 +176,7 @@ theorem isLocallyConstant_orientedParity :
     IsLocallyConstant (orientedParity o hU hF hFi) := by
   rw [IsLocallyConstant.iff_exists_open]
   intro x₀
-  obtain ⟨e, V, hV, hx₀V, hT⟩ := exists_open_orientedChartSimplex o (F x₀)
+  obtain ⟨e, V, hV, hx₀V, hT⟩ := ThreeManifold.exists_open_orientedChartSimplex o (F x₀)
   have hVe : V ⊆ e.source := fun z hz => by
     obtain ⟨T, rfl⟩ := hT z hz
     exact T.center_mem

@@ -79,7 +79,7 @@ theorem localOrientationClass_generator_of_euclideanStandardSimplexNormalization
 def PuncturedFundamentalClassFrontier {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (o : TangentOrientationSection M) : Prop :=
-  (∃ z : IntegralHomology M 3, IsFundamentalClass o z) ∧
+  (∃ z : IntegralHomology M 3, ThreeManifold.IsFundamentalClass o z) ∧
     ∀ w w' : IntegralHomology M 3,
       (∀ x : M, absoluteToRelative M ({x}ᶜ) 3 w =
         absoluteToRelative M ({x}ᶜ) 3 w') → w = w'
@@ -87,7 +87,7 @@ def PuncturedFundamentalClassFrontier {M : Type u} [TopologicalSpace M]
 theorem exists_unique_fundamentalClass_iff_puncturedFundamentalClassFrontier
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M) :
-    (∃! z : IntegralHomology M 3, IsFundamentalClass o z) ↔
+    (∃! z : IntegralHomology M 3, ThreeManifold.IsFundamentalClass o z) ↔
       PuncturedFundamentalClassFrontier o := by
   constructor
   · intro h
@@ -115,16 +115,16 @@ theorem exists_unique_fundamentalClass_of_puncturedFundamentalClassFrontier
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M)
     (h : PuncturedFundamentalClassFrontier o) :
-    ∃! z : IntegralHomology M 3, IsFundamentalClass o z :=
+    ∃! z : IntegralHomology M 3, ThreeManifold.IsFundamentalClass o z :=
   (exists_unique_fundamentalClass_iff_puncturedFundamentalClassFrontier o).mpr h
 
 theorem exists_fundamentalClass_generator_of_euclideanStandardSimplexNormalization
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M) (x : M)
     (hN : EuclideanStandardSimplexNormalization.{u})
-    (h : ∃ z : IntegralHomology M 3, IsFundamentalClass o z)
+    (h : ∃ z : IntegralHomology M 3, ThreeManifold.IsFundamentalClass o z)
     (hinj : Function.Injective (absoluteToRelative M ({x}ᶜ) 3)) :
-    ∃ z : IntegralHomology M 3, IsFundamentalClass o z ∧
+    ∃ z : IntegralHomology M 3, ThreeManifold.IsFundamentalClass o z ∧
       Function.Bijective (fun k : ℤ => k • z) :=
   ⟨h.choose, h.choose_spec,
     ThreeManifold.bijective_zsmul_of_forall_absoluteToRelative_eq_and_injective o x h.choose
@@ -134,7 +134,7 @@ theorem exists_fundamentalClass_generator_of_euclideanStandardSimplexNormalizati
 theorem puncturedFundamentalClassFrontier_of_realization_and_injective_at
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M)
-    (h : ∃ z : IntegralHomology M 3, IsFundamentalClass o z)
+    (h : ∃ z : IntegralHomology M 3, ThreeManifold.IsFundamentalClass o z)
     (hinj : ∃ x : M, Function.Injective (absoluteToRelative M ({x}ᶜ) 3)) :
     PuncturedFundamentalClassFrontier o :=
   ⟨h, injective_localization_of_exists_injective_at hinj⟩

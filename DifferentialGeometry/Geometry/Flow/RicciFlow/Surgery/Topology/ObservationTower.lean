@@ -402,7 +402,7 @@ theorem component_diffeomorph (A : InitialIdentification P g H)
   let : ConnectedSpace Q₀.Carrier := (H.stage 0).component_connected c
   refine ⟨A.actualComponentDiffeomorph c, A.actualComponentDiffeomorph_coe c,
     A.actualComponentDiffeomorph_positive c, A.actualComponentDiffeomorph_metric c, ?_⟩
-  exact orientedDegree_diffeomorph P₀.orientation Q₀.orientation
+  exact Topology.ThreeManifold.orientedDegree_diffeomorph P₀.orientation Q₀.orientation
     (A.actualComponentDiffeomorph c) (A.actualComponentDiffeomorph_positive c)
 
 theorem components_simplyConnected (A : InitialIdentification P g H)

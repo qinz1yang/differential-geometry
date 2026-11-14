@@ -299,7 +299,7 @@ theorem integralHomologyMap_fundamentalClass_of_preservesTangentOrientation
   have hcm : (⟨⇑E, E.continuous⟩ : C(M, N)) = (e : C(M, N)) := by
     ext x
     rfl
-  have hnat := fundamentalClass_natural_diffeomorph oM oN E hE
+  have hnat := Topology.ThreeManifold.fundamentalClass_natural_diffeomorph oM oN E hE
   rw [hcm] at hnat
   exact hnat
 
