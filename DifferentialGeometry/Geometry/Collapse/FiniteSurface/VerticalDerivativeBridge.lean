@@ -315,7 +315,7 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i
   have hρ0 : 0 < ρ := by positivity
   have hbr := eventually_one_sub_lt_mvfderiv_vertical hr G hGnorm g hmetric hK q j hexh hconv hdist
     hcover Φ hℓ hσ hC V hVdir hVcont η U hηlip hηsmooth h19 hU δ hδ0
-  have hcmp := DifferentialGeometry.Geometry.Metric.Approximation.eventually_pullback_inner_le_of_isCompact hr1 G g hK1 j hexh hconv hC hρ0
+  have hcmp := DifferentialGeometry.Geometry.eventually_pullback_inner_le_of_isCompact hr1 G g hK1 j hexh hconv hC hρ0
   filter_upwards [hbr, hcmp, hηsmooth, hexh C hC] with i hbri hcmpi hsmi hsrci
   intro x hx X
   set a : TangentSpace I x →L[ℝ] ℝ := mvfderiv I (fun y => η i (j i y)) x with ha

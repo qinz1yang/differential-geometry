@@ -13,7 +13,7 @@ open Set Filter Bundle
 open _root_.Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Metric.Approximation
+namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
@@ -92,4 +92,4 @@ theorem eventually_pullback_inner_le_of_isCompact {r : ℕ∞} (hr : 1 ≤ r)
   have hge := ge_of_tendsto' hT3 fun k => (hYbad (φ₁ (φ₂ k))).le
   linarith
 
-end DifferentialGeometry.Geometry.Metric.Approximation
+end DifferentialGeometry.Geometry
