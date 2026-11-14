@@ -30,7 +30,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle
 open scoped _root_.Manifold ContDiff BigOperators Bundle _root_.Topology
@@ -92,6 +92,6 @@ variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 
 end Corollary
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature
 
 end

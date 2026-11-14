@@ -22,7 +22,7 @@ open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open TopologicalSpace Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric.Pullback
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimensional ℝ F']
@@ -174,7 +174,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_le_
         (Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real Eip) G -
           Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real Eip) g)
         a z (fun q ↦ e (slots q))| ≤ B
-  have ht := iterCovComp_eq_iterCov (I := 𝓘(Real, Eip)) g
+  have ht := DifferentialGeometry.RicciFlow.iterCovComp_eq_iterCov (I := 𝓘(Real, Eip)) g
     (Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) G -
       Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) g)
     frame hframe isOpen_univ a (Set.mem_univ z) slots
@@ -284,4 +284,4 @@ theorem continuous_metricDerivNorm (g h G : SmoothRiemannianMetric I M) (k : ℕ
   rw [hfun]
   exact Real.continuous_sqrt.comp (normSq0S_cont G _)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric.Pullback

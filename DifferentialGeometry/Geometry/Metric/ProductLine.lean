@@ -12,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 section Product
 
@@ -34,4 +34,4 @@ theorem normSq0S_iterCov_curvatureTensor_prod_of_flat [I.Boundaryless] [Boundary
 
 end Product
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

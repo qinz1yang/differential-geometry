@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
@@ -61,6 +61,6 @@ theorem surfaceProduct_tensor_half_noncollapsed
   rw [hnorm]
   exact hcurvature z.1 hbase
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric
 
 end

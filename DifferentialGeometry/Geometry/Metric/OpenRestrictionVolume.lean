@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle Manifold Set MeasureTheory TopologicalSpace
 open DifferentialGeometry.Integral.Measure
@@ -27,10 +27,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance openRestrictionVolumeModelMeasurable : MeasurableSpace E := borel E
 private local instance openRestrictionVolumeModelBorel : BorelSpace E := ⟨rfl⟩
-local instance openRestrictionVolumeMeasurable : MeasurableSpace M := borel M
+
+attribute [local instance] openRestrictionVolumeMeasurable openRestrictionVolumeSubtypeMeasurable
+
 private local instance openRestrictionVolumeBorel : BorelSpace M := ⟨rfl⟩
-local instance openRestrictionVolumeSubtypeMeasurable (U : Opens M) :
-    MeasurableSpace U := borel U
 private local instance openRestrictionVolumeSubtypeBorel (U : Opens M) :
     BorelSpace U := ⟨rfl⟩
 
@@ -127,7 +127,7 @@ private theorem openRestrictionVolume_chart_apply
     measurableSet_extChartAt_target a
   have hTM : MeasurableSet (extChartAt I (a : M)).target :=
     measurableSet_extChartAt_target (a : M)
-  have hsub := extChartAt_opens_target_subset (I := I) U a
+  have hsub := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.extChartAt_opens_target_subset (I := I) U a
   have hextend (f : E → ℝ≥0∞) :
       ∫⁻ y in (extChartAt I a).target, f y ∂modelHaar (E := E) =
         ∫⁻ y in (extChartAt I (a : M)).target,
@@ -215,6 +215,6 @@ theorem map_riemannianVolumeMeasure_restrictOpen
   rw [riemannianVolumeMeasure_restrictOpen_eq_comap,
     U.isOpenEmbedding'.measurableEmbedding.map_comap, Subtype.range_coe]
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric
 
 end

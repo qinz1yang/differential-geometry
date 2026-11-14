@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric.Pullback
 universe u
 
 theorem inj_of_isInvertible {E₁ E₂ : Type*} [TopologicalSpace E₁] [AddCommMonoid E₁] [Module ℝ E₁]
@@ -96,4 +96,4 @@ theorem isInducedCutMetric_cutMetric {M : ConnectedClosedOrientedManifold.{u} 3}
     isInducedCutMetric g D i (cutMetric g D i) :=
   fun _ _ _ => rfl
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric.Pullback

@@ -17,12 +17,16 @@ open Bundle DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Metric
 
-abbrev Polar.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev Polar.Sphere2 := Metric.sphere (0 : Polar.E3) 1
+open DifferentialGeometry.RicciFlow.StandardCap
 
-theorem metric_polar_pullback (q : Polar.Sphere2 × ℝ) (hq : 0 < q.2)
+namespace Polar
+abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Sphere2 := Metric.sphere (0 : E3) 1
+end Polar
+
+theorem standardCapMetric_polar_pullback (q : Polar.Sphere2 × ℝ) (hq : 0 < q.2)
     (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) q) :
     metric.inner (euclideanPolarMap q)
       (mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) euclideanPolarMap q v)
@@ -45,4 +49,4 @@ theorem metric_polar_pullback_cylindrical (q : Polar.Sphere2 × ℝ)
     roundCylinderMetric_inner]
   exact congrArg (fun t : ℝ => 2 * t + v.2 * w.2) (roundMetric_inner q.1 v.1 w.1)
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Metric

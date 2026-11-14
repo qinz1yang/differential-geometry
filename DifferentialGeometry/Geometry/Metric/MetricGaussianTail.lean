@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle MeasureTheory
 open scoped ContDiff ENNReal _root_.Manifold
@@ -174,4 +174,4 @@ theorem exists_uniform_tail_gaussian_metric (eps : ℝ≥0∞) (heps : 0 < eps) 
     (E := EuclideanSpace ℝ (Fin 3)) (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3)) eps heps
   exact ⟨R, hR, fun g x => by exact_mod_cast htail g x⟩
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.Geometry.Metric

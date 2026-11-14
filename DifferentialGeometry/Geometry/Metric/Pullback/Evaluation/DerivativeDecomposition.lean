@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
 
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.Geometry.Metric.Pullback
 
 open Bundle
 open scoped Manifold ContDiff
@@ -68,4 +68,4 @@ theorem combine_pullback_derivative_pieces
       (G' + L') t :=
   pullbackMetric_inner_hasDerivAt_of_eval g_fam Φ_fam x v w h_chain_eval
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.Geometry.Metric.Pullback

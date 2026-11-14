@@ -18,7 +18,7 @@ open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry
 open Manifold
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 theorem lin_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (L : ℝ →L[ℝ] V) (a : ℝ) :
@@ -58,4 +58,4 @@ theorem edist_curve_log {M : Type u} [TopologicalSpace M]
     hK0 h12 hc hlog hmono hderiv hspeed
   simpa [Real.log_div hs2.ne' hs1.ne'] using h
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric

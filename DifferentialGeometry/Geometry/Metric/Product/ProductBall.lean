@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped _root_.Topology ContDiff Manifold ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 section Distance
 
@@ -106,7 +106,7 @@ theorem surfaceProduct_snd_edist_le
     · exact (h.pos z.1 v.1 hv).le
   exact le_add_of_nonneg_left hnonneg
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -127,9 +127,9 @@ theorem prod_ball_subset
       {z : M | riemannianEDistOf (I := I) h y z < ENNReal.ofReal r} ×ˢ
         Set.Ioo (-r) r := by
   intro p hp
-  refine ⟨lt_of_le_of_lt (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.surfaceProduct_fst_edist_le h gP hprod (y, 0) p) hp, ?_⟩
+  refine ⟨lt_of_le_of_lt (DifferentialGeometry.Geometry.Metric.surfaceProduct_fst_edist_le h gP hprod (y, 0) p) hp, ?_⟩
   have hline : edist (0 : ℝ) p.2 < ENNReal.ofReal r :=
-    lt_of_le_of_lt (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.surfaceProduct_snd_edist_le h gP hprod (y, 0) p) hp
+    lt_of_le_of_lt (DifferentialGeometry.Geometry.Metric.surfaceProduct_snd_edist_le h gP hprod (y, 0) p) hp
   rw [edist_dist, dist_zero_left, Real.norm_eq_abs] at hline
   exact abs_lt.mp ((ENNReal.ofReal_lt_ofReal_iff hr).mp hline)
 

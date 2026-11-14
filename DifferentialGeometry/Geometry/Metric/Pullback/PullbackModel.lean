@@ -36,7 +36,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric.Pullback
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -123,4 +123,4 @@ theorem pullbackError_model_eq
     (mfderiv 𝓘(ℝ, E) I c.symm y (slots 0))
     (mfderiv 𝓘(ℝ, E) I c.symm y (slots 1))) htarget.symm
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric.Pullback

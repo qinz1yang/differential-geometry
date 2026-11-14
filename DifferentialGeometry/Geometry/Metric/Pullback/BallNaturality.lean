@@ -9,7 +9,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
 open Set TopologicalSpace
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric.Pullback
 
 section Generic
 
@@ -57,4 +57,4 @@ theorem sqrt_curvature_comp_localPull (G : SmoothRiemannianMetric (𝓡 3) N)
 
 end Generic
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric.Pullback

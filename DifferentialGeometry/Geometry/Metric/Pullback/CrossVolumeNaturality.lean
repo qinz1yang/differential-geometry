@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Pullback
 
 open MeasureTheory
 open DifferentialGeometry.Integral.Measure
@@ -51,6 +51,6 @@ theorem volumeMeasurePreserving_pullbackMetricCross
   rw [h, Measure.map_map Phi.continuous.measurable Phi.symm.continuous.measurable]
   simp only [Function.comp_def, Phi.apply_symm_apply, Measure.map_id']
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Pullback
 
 end

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -96,6 +96,6 @@ theorem metricScalarAt_product_real_of_inner_eq
     metricScalarAt_eq_zero_of_finrank_le_one (euclideanMetric (E := ℝ)) (by simp)]
   ring
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric
 
 end

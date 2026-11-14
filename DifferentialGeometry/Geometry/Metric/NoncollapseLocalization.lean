@@ -53,20 +53,7 @@ variable [T2Space M]
 
 end DifferentialGeometry.Tensor0SBundle
 
-namespace DifferentialGeometry.RicciFlow.Perelman
-
-open DifferentialGeometry.Tensor0SBundle
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable [T2Space M]
-
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-
-end DifferentialGeometry.RicciFlow.Perelman
-
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -91,43 +78,5 @@ theorem isOpen_riemannianBallOf (g : SmoothRiemannianMetric I M) (p : M) (r : Re
     continuous_const.edist continuous_id
   exact isOpen_lt hcont continuous_const
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry
-namespace RicciFlow
-namespace Surgery
-
-
-universe u uE uH
-
-variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E]
-variable {H : Type uH} [TopologicalSpace H]
-variable {I : ModelWithCorners Real E H}
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable [IsManifold I 1 M]
-variable [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
-
-end Surgery
-end RicciFlow
-end DifferentialGeometry
-
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-
-
-universe u uE uH
-
-variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E] [CompleteSpace E]
-variable {H : Type uH} [TopologicalSpace H]
-variable {I : ModelWithCorners Real E H}
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable [IsManifold I 1 M]
-variable [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

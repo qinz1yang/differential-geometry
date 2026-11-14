@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle Filter
 open scoped Manifold ContDiff BigOperators _root_.Topology
@@ -55,4 +55,4 @@ theorem metricInner_mdiffAt
   exact ((DifferentialGeometry.Geometry.Connection.cotangentCov_pairing_contMDiff hgY hZ)
     x).mdifferentiableAt (by simp)
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric

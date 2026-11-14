@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 
 @[expose] public section
 
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.Geometry.Metric.Pullback
 
 open Bundle
 open scoped Manifold ContDiff
@@ -192,4 +192,4 @@ theorem pullbackMetric_inner_hasDerivWithinAt_sum
       (G' + L') s t :=
   pullbackMetric_inner_hasDerivWithinAt_of_eval g_fam Φ_fam x v w h_total
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.Geometry.Metric.Pullback
