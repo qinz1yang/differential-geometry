@@ -8,7 +8,7 @@ noncomputable section
 
 open Set Metric Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 def bicollarLineHomeomorph {A : Type*} [TopologicalSpace A] (a : ℝ) (ha : 0 < a) :
     A × ℝ ≃ₜ {p : A × ℝ // -a < p.2 ∧ p.2 < a} where
@@ -64,4 +64,4 @@ theorem bicollarLineHomeomorph_positive_iff {A : Type*} [TopologicalSpace A]
   rw [bicollar_line_formula a ha z]
   exact mul_pos_iff_of_pos_left (mul_pos ha (inv_pos.mpr (Real.sqrt_pos.mpr (by positivity))))
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

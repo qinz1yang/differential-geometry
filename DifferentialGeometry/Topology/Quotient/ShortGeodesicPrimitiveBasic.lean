@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function
 open scoped ContinuousMap
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 section Abstract
 
@@ -66,4 +66,4 @@ theorem loopDegreeClass_comp (f : C(X, Y)) (γ : freeLoop X) :
 
 end Loops
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

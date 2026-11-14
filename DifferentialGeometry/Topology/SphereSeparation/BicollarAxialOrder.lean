@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Metric Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 theorem bicollar_axial_strictMono (a : ℝ) (ha : 0 < a) :
     StrictMono (OpenPartialHomeomorph.univBall (0 : ℝ) a) := by
@@ -87,4 +87,4 @@ theorem bicollarLineHomeomorph_image_band {A : Type*} [TopologicalSpace A]
       rw [hft, bicollar_axial_apply_inverse a ha q.val.2 q.property]
       exact hq.2
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

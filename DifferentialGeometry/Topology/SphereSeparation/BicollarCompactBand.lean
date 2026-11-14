@@ -13,7 +13,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 variable {A M : Type*} [TopologicalSpace A] [CompactSpace A] [ConnectedSpace A]
   [TopologicalSpace M] [T2Space M]
@@ -87,4 +87,4 @@ theorem bicollar_band_frontier {s t : ℝ} (hst : s < t) :
       change z = t at hz
       exact (ne_of_lt hzhi) hz
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 theorem bicollar_complement_components
     {A M : Type*} [TopologicalSpace A] [T2Space A] [CompactSpace A] [ConnectedSpace A]
@@ -95,4 +95,4 @@ theorem bicollar_slice_complement_components_of_homotopic_disjoint
   · intro y z hz
     simpa only [ψ, sub_add_cancel] using hpos y (z - c) (sub_pos.mpr hz)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

@@ -12,7 +12,9 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.ProjectiveSpace
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set Metric Module
 open DifferentialGeometry.Geometry
@@ -205,6 +207,6 @@ theorem sphereHalfTurnBasis_pi_second :
     -dIncl (n := 2) (sphereEquator 0) (sphereHalfTurnBasis 0 1) at hd
   rw [hd, sphereHalfTurnBasis_one, heightGradient_ambient, neg_neg]
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.ProjectiveSpace
 
 end

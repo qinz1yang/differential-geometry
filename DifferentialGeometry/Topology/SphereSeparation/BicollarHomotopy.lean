@@ -12,7 +12,7 @@ noncomputable section
 
 open Set Topology Function
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 private def bicollarPhase (z : ℝ) : ℝ := min 1 (max 0 ((z + 1) / 2))
 
@@ -382,4 +382,4 @@ theorem path_meets_bicollar_center
     (f.continuous.comp γ.continuous) ⟨le_of_lt hneg, le_of_lt hpos⟩
   exact ⟨t, (hfzero (γ t)).mp ht⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

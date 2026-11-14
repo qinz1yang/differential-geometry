@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Metric Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 section SimplyConnected
 
@@ -111,4 +111,4 @@ theorem finite_bicollar_ordered_band_of_homotopic_disjoint
 
 end HomotopicDisjoint
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

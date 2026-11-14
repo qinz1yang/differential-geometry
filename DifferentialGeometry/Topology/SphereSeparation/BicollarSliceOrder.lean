@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 section SliceComponents
 
@@ -327,4 +327,4 @@ theorem bicollar_upper_noncompact_of_homotopic_disjoint [NoncompactSpace M]
 
 end HomotopicDisjoint
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

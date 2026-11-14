@@ -10,7 +10,7 @@ set_option autoImplicit false
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.Sequences
 
 theorem tendsto_mul_sq_div_const_atTop {H : ℝ} (hH : 0 < H) {R r : ℕ → ℝ}
     (hr : ∀ n, 0 < r n)
@@ -45,4 +45,4 @@ theorem seed_guard_late_subsequence_or_native {nr : ℝ → ℝ}
     (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)
     (fun n => by positivity) ht hsmall
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.Sequences

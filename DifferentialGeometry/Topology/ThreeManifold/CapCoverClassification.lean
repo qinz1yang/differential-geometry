@@ -32,7 +32,11 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.SphericalCapping
+
+open DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
@@ -124,10 +128,11 @@ theorem isPoincareStandard_of_positiveComponent
 
 variable [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.SphericalCapping
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
+open DifferentialGeometry.Topology.SphericalCapping
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology

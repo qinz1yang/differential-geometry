@@ -28,7 +28,9 @@ theorem eqOn_symm_of_eqOn_compl {Φ : Diffeomorph I I M M ∞} {K : Set M}
 
 end DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -162,6 +164,11 @@ theorem supportedBallEmbeddingIsotopy_of_isEmpty {ι : Type u} [IsEmpty ι]
     fun _ _ _ _ => rfl, by norm_num, le_rfl, fun i => isEmptyElim i,
     fun i => isEmptyElim i⟩
 
+end DifferentialGeometry.Topology.ThreeManifold
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
 def OrientedBallEmbedding.ofOrientedBallChart
     {M : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3}
     (c : DifferentialGeometry.Topology.OrientedBallChart M) :
@@ -169,6 +176,14 @@ def OrientedBallEmbedding.ofOrientedBallChart
   chart := c.chart
   closedBall_subset_source := c.closedBall_subset_source
   preserves_orientation := c.preserves_orientation
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
 
 theorem ballEmbeddingAmbientIsotopic_of_ballMarkingIsotopic
     {M : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3}
@@ -203,4 +218,4 @@ theorem ballEmbeddingAmbientIsotopic_standardThreeSphere :
         DifferentialGeometry.Topology.standardThreeSphereLift.{u})
       (0 : ThreeSpace) (1 / 2) (by norm_num) (by norm_num))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

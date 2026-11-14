@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 def bicollarLowerSide {A M : Type*} [TopologicalSpace M]
     (φ : A × ℝ → M) (a : A) (c : ℝ) : Set M :=
@@ -132,4 +132,4 @@ theorem bicollar_slice_components_of_homotopic_disjoint
   exact bicollar_slice_components_of_sides φ a c B E hB hE hBop hEop hBE hcover
     hBfr hEfr hBcl hEcl hcomponents hnegative hpositive
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

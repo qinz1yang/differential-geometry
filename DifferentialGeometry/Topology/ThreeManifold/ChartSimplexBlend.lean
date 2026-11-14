@@ -18,7 +18,9 @@ public import DifferentialGeometry.Analysis.Calculus.FDerivLinearIsotopy
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
@@ -78,12 +80,14 @@ theorem simplexDerivativeTransition_det_pos (S T : OrientedChartSimplex o x) :
   exact (Orientation.map_eq_iff_det_pos standardThreeOrientation
     (simplexDerivativeTransition S T).toLinearEquiv hcard).mp hmap
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
@@ -178,11 +182,13 @@ theorem chartSimplex_centeredTransition_continuousOn (S T : OrientedChartSimplex
   exact ((S.chart.symm.trans T.chart).continuousOn.comp
     (continuous_const.add continuous_id).continuousOn (fun _ h => h)).sub continuousOn_const
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
@@ -234,11 +240,13 @@ private theorem chartSimplex_lift_ne_center (T : OrientedChartSimplex o x)
   rw [T.chart.right_inv hv] at he
   exact hne (add_left_cancel (he.trans (add_zero (T.chart x)).symm))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
@@ -465,6 +473,17 @@ private noncomputable def chartSimplexLinearHomotopy (T : OrientedChartSimplex o
     have h : H (1, r • positiveTetrahedron q) = r • positiveTetrahedron q :=
       H.map_one_left _
     rw [h]
+
+end DifferentialGeometry.Topology.ThreeManifold
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+open DifferentialGeometry.Topology.ThreeManifold
+
+universe u
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
 
 theorem OrientedChartSimplex.exists_positiveCharts_simplexFamily
     (S T : OrientedChartSimplex o x) :

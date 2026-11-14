@@ -12,7 +12,7 @@ noncomputable section
 open Set Metric Topology
 open DifferentialGeometry.Geometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 private theorem isPreconnected_norm_ge
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -116,4 +116,4 @@ theorem exactly_one_compact_closure_of_two_complementary_components
   exact DifferentialGeometry.Geometry.Topology.exactly_one_compact_closure_of_not_hasAtLeastEnds_two
     (not_hasAtLeastEnds_two_of_one_lt_rank hrank) hS hB hE hBopen hEopen hdisjoint hunion
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation
