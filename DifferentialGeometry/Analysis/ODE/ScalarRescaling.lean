@@ -9,7 +9,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.Analysis.ODE
 
 private theorem mul_mem_Icc {r H t : ℝ} (hr : 0 < r) (ht : t ∈ Icc 0 (H / r)) :
     r * t ∈ Icc 0 H := by
@@ -53,9 +53,9 @@ theorem ScalarComparisonHypotheses.rescale {c H r : ℝ} {E : Set ℝ} {W : ℝ 
       (continuous_const.mul continuous_id).continuousWithinAt
       (fun _ hs => mul_le_mul_of_nonneg_left hs hr.le)).const_mul r⁻¹
   · intro t ht
-    exact incoming_liminf_rescale hr (h.incoming_jump (r * t) ht)
+    exact DifferentialGeometry.RicciFlow.Extinction.Families.incoming_liminf_rescale hr (h.incoming_jump (r * t) ht)
   · intro t ht htE
-    have hd := upperRightDiniLE_rescale hr (h.dini (r * t) (mul_mem_Ico hr ht) htE)
+    have hd := DifferentialGeometry.RicciFlow.Extinction.Families.upperRightDiniLE_rescale hr (h.dini (r * t) (mul_mem_Ico hr ht) htE)
     have heq : -2 * Real.pi + 3 * W (r * t) / (4 * (r * t + c)) =
         -2 * Real.pi + 3 * (r⁻¹ * W (r * t)) / (4 * (t + c / r)) := by
       have htc : 0 < t + c / r := add_pos_of_nonneg_of_pos ht.1 (div_pos h.c_pos hr)
@@ -70,4 +70,4 @@ theorem scalarComparison_initial_bound_rescale {W : ℝ → ℝ} {A r : ℝ}
   simpa only [mul_zero, div_eq_mul_inv, mul_comm] using
     mul_le_mul_of_nonneg_left hA (inv_pos.mpr hr).le
 
-end DifferentialGeometry.RicciFlow.Extinction.Families
+end DifferentialGeometry.Analysis.ODE

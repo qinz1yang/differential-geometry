@@ -9,7 +9,7 @@ set_option autoImplicit false
 open Set Filter
 open scoped ContDiff Nat Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.ODE
 
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -91,4 +91,4 @@ theorem bootstrap_jet_bound {P W : Type*} [NormedAddCommGroup P] [NormedSpace �
       have h4 : 0 ≤ ‖iteratedFDeriv ℝ l w x‖ := norm_nonneg _
       exact max_le (by linarith) (by linarith)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.ODE

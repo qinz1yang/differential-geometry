@@ -38,7 +38,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open scoped BigOperators
 
@@ -342,11 +342,10 @@ theorem contractionBoundedBy_recursiveCurvatureContraction [Fintype Idx]
             (contractionBoundedBy_secondSlotDerivativeLift ihj)
 
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow
 
 theorem abs_sum_recursiveContraction_le {ι : Type*} [Fintype ι]
     (Q : ContractionMap ι) (κ : Real)

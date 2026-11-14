@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
@@ -45,7 +45,7 @@ theorem harmonicMapFlowSpectralMap_eq
   funext z
   rw [harmonicMapFlowSpectralMap_def]
 
-attribute [simp] DifferentialGeometry.RicciFlow.Pullback.harmonicMapFlowSpectralMap_def
+attribute [simp] DifferentialGeometry.Analysis.Parabolic.harmonicMapFlowSpectralMap_def
 
 omit [BoundarylessManifold I M] [ConnectedSpace M] in
 theorem harmonicMapFlowSpectralMap_contMDiff
@@ -124,7 +124,7 @@ theorem harmonicMapFlowSpectralSlice_contMDiff
         harmonicMapFlowAdd (I := I) (M := M) q
           (harmonicMapFlowSpectralInclusion (I := I) (M := M) q S u) := by
     funext y
-    exact DifferentialGeometry.RicciFlow.Pullback.harmonicMapFlowSpectralMap_def (I := I) (M := M) q S y u
+    exact DifferentialGeometry.Analysis.Parabolic.harmonicMapFlowSpectralMap_def (I := I) (M := M) q S y u
   rw [hfun] at hc
   exact hc
 
@@ -145,6 +145,6 @@ theorem harmonicMapFlowSpectralTangent_contMDiff
   intro u hu
   exact (hslice u hu).contMDiff_tangentMap (by norm_num)
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.Analysis.Parabolic
 
 end

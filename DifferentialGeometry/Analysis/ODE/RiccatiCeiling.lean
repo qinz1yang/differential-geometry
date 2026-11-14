@@ -11,7 +11,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Analysis.ODE
 
 theorem odeCeiling_le {C M₀ S : ℝ} {g g' : ℝ → ℝ} (hC : 0 ≤ C) (hM₀ : 0 < M₀)
     (hS : C * M₀ * S < 1) (hpos : ∀ s ∈ Icc 0 S, 0 < g s)
@@ -128,4 +128,4 @@ theorem odeCeiling_sharp {C M₀ : ℝ} (hC : 0 < C) (hM₀ : 0 < M₀) :
     have hMle : M ≤ |M| := le_abs_self M
     linarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Analysis.ODE

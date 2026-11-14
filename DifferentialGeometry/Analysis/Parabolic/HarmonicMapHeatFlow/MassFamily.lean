@@ -15,7 +15,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped ENNReal Manifold NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.Measure
@@ -228,6 +228,6 @@ theorem exists_harmonic_map_flow_volume_equivalence_and_mass_operator_bounds
   · intro u hu
     exact htime g isCompact_Icc hgramI u (hclosed_time hu)
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.Analysis.Parabolic
 
 end

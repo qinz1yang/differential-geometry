@@ -14,7 +14,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.ODE
 
 def riccatiSat (C R₀ t : ℝ) (v : ℝ) : ℝ := R₀ / (1 - C * R₀ * (t - v))
 
@@ -105,4 +105,4 @@ theorem riccati_no_uniform_bound {C R₀ : ℝ} (hC : 0 < C) (hR₀ : 0 < R₀) 
     have hw0 : v₀ < w := hvI.1.trans_le hw.1
     exact ⟨riccatiSat_pos hC hR₀ hw0, riccatiSat_hasDerivAt hC hR₀ hw0⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.ODE

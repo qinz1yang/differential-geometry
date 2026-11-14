@@ -24,7 +24,7 @@ open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.L2
@@ -518,6 +518,6 @@ theorem exists_harmonic_map_flow_spectral_solution
     (harmonicMapFlowSpectralInclusion_mass_self_eq_norm_sq (I := I) (M := M) q S)
     resid hA hlip hres_cont haff v₀
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.Analysis.Parabolic
 
 end

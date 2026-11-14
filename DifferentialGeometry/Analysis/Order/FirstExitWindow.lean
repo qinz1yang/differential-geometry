@@ -13,7 +13,7 @@ noncomputable section
 open Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Analysis.Order
 
 theorem firstExit_window {f : ℝ → ℝ≥0∞} {a σ Λ : ℝ} {X : ℝ≥0∞} (haσ : a ≤ σ)
     (hΛ : 0 ≤ Λ) (hmargin : f σ + ENNReal.ofReal (Λ * (σ - a)) < X)
@@ -30,4 +30,4 @@ theorem firstExit_window {f : ℝ → ℝ≥0∞} {a σ Λ : ℝ} {X : ℝ≥0�
         (mul_le_mul_of_nonneg_left (by linarith [hs.1]) hΛ))) hmargin)
     hchain husc
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Analysis.Order

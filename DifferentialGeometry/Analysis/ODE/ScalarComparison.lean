@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.Analysis.ODE
 
 structure ScalarComparisonHypotheses (c H : ℝ) (E : Set ℝ) (W : ℝ → ℝ) : Prop where
   c_pos : 0 < c
@@ -25,7 +25,7 @@ structure ScalarComparisonHypotheses (c H : ℝ) (E : Set ℝ) (W : ℝ → ℝ)
   incoming_jump : ∀ e ∈ E,
     (W e : EReal) ≤ liminf (fun s => (W s : EReal)) (𝓝[<] e)
   dini : ∀ t ∈ Ico 0 H, t ∉ E →
-    UpperRightDiniLE W t (-2 * Real.pi + 3 * W t / (4 * (t + c)))
+    DifferentialGeometry.RicciFlow.Extinction.Families.UpperRightDiniLE W t (-2 * Real.pi + 3 * W t / (4 * (t + c)))
 
 def scalarWeightedWidth (c : ℝ) (W : ℝ → ℝ) (t : ℝ) : ℝ :=
   (t + c) ^ (-(3 / 4 : ℝ)) * W t + 8 * Real.pi * (t + c) ^ (1 / 4 : ℝ)
@@ -56,8 +56,8 @@ private theorem hasDerivAt_primitive {c t : ℝ} (ht : 0 < t + c) :
 private theorem upperRightDiniLE_mul_add {p W q : ℝ → ℝ} {x p' q' L : ℝ}
     (hp : HasDerivAt p p' x) (hq : HasDerivAt q q' x)
     (hW : ContinuousWithinAt W (Ioi x) x) (hp_pos : 0 < p x)
-    (hDini : UpperRightDiniLE W x L) :
-    UpperRightDiniLE (fun s => p s * W s + q s) x (p x * L + p' * W x + q') := by
+    (hDini : DifferentialGeometry.RicciFlow.Extinction.Families.UpperRightDiniLE W x L) :
+    DifferentialGeometry.RicciFlow.Extinction.Families.UpperRightDiniLE (fun s => p s * W s + q s) x (p x * L + p' * W x + q') := by
   intro ε hε
   have hp_slope := (hasDerivWithinAt_iff_tendsto_slope' (lt_irrefl x)).mp
     (hp.hasDerivWithinAt (s := Ioi x))
@@ -81,7 +81,7 @@ private theorem upperRightDiniLE_mul_add {p W q : ℝ → ℝ} {x p' q' L : ℝ}
 
 private theorem weighted_dini {c H : ℝ} {E : Set ℝ} {W : ℝ → ℝ}
     (h : ScalarComparisonHypotheses c H E W) {t : ℝ} (ht : t ∈ Ico 0 H)
-    (htE : t ∉ E) : UpperRightDiniLE (scalarWeightedWidth c W) t 0 := by
+    (htE : t ∉ E) : DifferentialGeometry.RicciFlow.Extinction.Families.UpperRightDiniLE (scalarWeightedWidth c W) t 0 := by
   have htc : 0 < t + c := add_pos_of_nonneg_of_pos ht.1 h.c_pos
   have hd := upperRightDiniLE_mul_add (hasDerivAt_weight htc)
     (hasDerivAt_primitive htc)
@@ -135,7 +135,7 @@ private theorem weighted_incoming_jump {c H : ℝ} {E : Set ℝ} {W : ℝ → �
 theorem scalarWeightedWidth_antitoneOn {c H : ℝ} {E : Set ℝ} {W : ℝ → ℝ}
     (h : ScalarComparisonHypotheses c H E W) :
     AntitoneOn (scalarWeightedWidth c W) (Icc 0 H) := by
-  apply antitoneOn_of_finite_jumps_upperRightDiniLE h.finite_events
+  apply DifferentialGeometry.RicciFlow.Extinction.Families.antitoneOn_of_finite_jumps_upperRightDiniLE h.finite_events
   · intro t ht htE
     have htc : 0 < t + c := add_pos_of_nonneg_of_pos ht.1 h.c_pos
     exact ((hasDerivAt_weight htc).continuousAt.continuousWithinAt.mul
@@ -171,7 +171,7 @@ theorem scalarComparison_incoming_limit {c H : ℝ} {E : Set ℝ} {W : ℝ → �
     have htc : 0 < t + c := add_pos_of_nonneg_of_pos ht.1 h.c_pos
     exact add_nonneg (mul_nonneg (Real.rpow_nonneg htc.le _) (h.nonneg t ht))
       (mul_nonneg (by positivity) (Real.rpow_nonneg htc.le _))
-  obtain ⟨L, hL, heL⟩ := incoming_limit_of_antitoneOn
+  obtain ⟨L, hL, heL⟩ := DifferentialGeometry.RicciFlow.Extinction.Families.incoming_limit_of_antitoneOn
     (scalarWeightedWidth_antitoneOn h) hb heH
   refine ⟨(L - primitive c e) / weight c e, ?_, ?_⟩
   · have hp : Tendsto (weight c) (𝓝[<] e) (𝓝 (weight c e)) :=
@@ -208,4 +208,4 @@ theorem scalarComparison_false_of_threshold_lt {c H : ℝ} {E : Set ℝ} {W : �
     (hH : extinctionThreshold c (W 0) < H) : False :=
   (not_lt_of_ge (scalarComparison_horizon_le_threshold h)) hH
 
-end DifferentialGeometry.RicciFlow.Extinction.Families
+end DifferentialGeometry.Analysis.ODE

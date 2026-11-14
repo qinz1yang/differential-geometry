@@ -12,7 +12,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Order
 
 theorem time_radius_slack {t u r q ρ θ : ℝ}
     (hρ : 0 < ρ) (hθ : 0 ≤ θ) (hθ1 : θ < 1)
@@ -26,4 +26,4 @@ theorem time_radius_slack {t u r q ρ θ : ℝ}
   have hgap := mul_le_mul_of_nonneg_left hρ2 (by linarith : 0 ≤ 1 - θ ^ 2)
   nlinarith
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Order

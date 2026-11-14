@@ -13,7 +13,7 @@ noncomputable section
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.Analysis.ODE
 
 def widthComparisonBound (T W : ℝ) (t : ℝ) : ℝ :=
   W * ((4 * t + 1) / (4 * T + 1)) ^ (3 / 4 : ℝ) +
@@ -622,4 +622,4 @@ theorem le_extinctionThreshold_of_forwardDifference {T t : ℝ} {W : ℝ → ℝ
   le_of_le_widthComparisonBound hT (h0 T ⟨le_rfl, hTt⟩) hTt (h0 t ⟨hTt, le_rfl⟩)
     (le_widthComparisonBound_of_forwardDifference hT hTt hcont h0 h)
 
-end DifferentialGeometry.RicciFlow.Extinction.Families
+end DifferentialGeometry.Analysis.ODE

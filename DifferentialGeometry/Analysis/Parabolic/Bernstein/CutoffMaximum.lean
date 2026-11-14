@@ -27,7 +27,7 @@ variable [IsManifold I ∞ M]
 variable [I.Boundaryless]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 structure ShiFixedCutoff
     (G : MetricConnectionFamily (I := I) (M := M) Real)
@@ -59,7 +59,7 @@ private def ShiFixedCutoff.toParabolicCutoff
   joint_cont := cut.joint_cont
   lowerSupport := cut.lower_support
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
@@ -384,7 +384,7 @@ theorem bernstein_maximum_of_cutoff
 
 end DifferentialGeometry.Analysis.Parabolic
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 def polynomialAbsorptionBound (a b c d : Real) : Real :=
   max 1 (max (4 * a / c) (max (4 * b / c) (4 * d / c))) ^ 2
@@ -407,16 +407,6 @@ theorem polynomial_absorption {a b c d z : Real}
     hz hc hineq
   simpa only [polynomialAbsorptionBound,
     DifferentialGeometry.Analysis.polynomialAbsorptionBound] using h
-
-def bernsteinMaximumBound (c C eps T : Real) : Real :=
-  polynomialAbsorptionBound 0 (3 * eps * T) c C
-
-theorem one_le_bernsteinMaximumBound (c C eps T : Real) :
-    1 ≤ bernsteinMaximumBound c C eps T := by
-  simpa only [bernsteinMaximumBound, polynomialAbsorptionBound,
-    DifferentialGeometry.Analysis.Parabolic.bernsteinMaximumBound,
-    DifferentialGeometry.Analysis.polynomialAbsorptionBound]
-    using DifferentialGeometry.Analysis.Parabolic.one_le_bernsteinMaximumBound c C eps T
 
 theorem bernstein_maximum_of_fixed_cutoff_of_initial_bound
     {G : MetricConnectionFamily (I := I) (M := M) Real}
@@ -519,4 +509,4 @@ theorem bernstein_maximum_sq_of_fixed_cutoff
     nlinarith [mul_nonneg (sub_nonneg.mpr hrange.2) (mul_nonneg hrange.1 hFnn)]
   linarith
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

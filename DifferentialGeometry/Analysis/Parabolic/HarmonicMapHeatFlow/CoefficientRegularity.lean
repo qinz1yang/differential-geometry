@@ -21,7 +21,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
 
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
@@ -322,7 +322,7 @@ theorem harmonicMapFlowSpectralDensity_contMDiff
           harmonicMapFlowAdd (I := I) (M := M) q
             (harmonicMapFlowSpectralInclusion (I := I) (M := M) q S p.1) p.2) := by
       funext p
-      exact DifferentialGeometry.RicciFlow.Pullback.harmonicMapFlowSpectralMap_def (I := I) (M := M) q S p.2 p.1
+      exact DifferentialGeometry.Analysis.Parabolic.harmonicMapFlowSpectralMap_def (I := I) (M := M) q S p.2 p.1
     rw [← hfun]
     exact hmap z hz
   have hfrozen := harmonicMapFlowSpectralFrozen_contMDiff (I := I) (M := M) q h S R hmap' p.2 p hp
@@ -698,6 +698,6 @@ omit [BoundarylessManifold I M] [ConnectedSpace M] in
   filter_upwards with x
   exact harmonicMapFlowMassPt (I := I) (M := M) q U V x
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.Analysis.Parabolic
 
 end

@@ -14,7 +14,7 @@ open scoped Topology
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.Surgery
+namespace DifferentialGeometry.Analysis.Order
 
 def prefixBudget (b : ℕ → ℝ) : ℕ → ℝ
   | 0 => min (1 / 2) (b 0 / 2)
@@ -117,4 +117,4 @@ theorem commonProfile_two_registers {b c : ℕ → ℝ}
   exact ⟨h₀.trans_le (min_le_left _ _), h₀.trans_le (min_le_right _ _),
     h₁.trans_le (min_le_left _ _), h₁.trans_le (min_le_right _ _)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.Analysis.Order

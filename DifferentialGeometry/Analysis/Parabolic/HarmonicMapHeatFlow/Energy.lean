@@ -19,7 +19,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Bundle Manifold Topology ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
@@ -499,6 +499,6 @@ theorem harmonicMapFlowRetractedSpectralResidual_lipschitz_continuous_affine_bou
     exact exists_ballRetraction_lipschitz_continuous_affine_bound
       (F := harmonicMapFlowSpectralResidual (I := I) (M := M) q g S) hR hF hD hdiff
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.Analysis.Parabolic
 
 end

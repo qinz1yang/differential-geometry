@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.Measure
@@ -353,8 +353,8 @@ theorem harmonicMapFlowSpectralMass_state
   filter_upwards with x
   rw [harmonicMapFlowSpectralVariation_state (I := I) (M := M) q S u v x (hmd x),
     harmonicMapFlowSpectralVariation_state (I := I) (M := M) q S u w x (hmd x),
-    DifferentialGeometry.RicciFlow.Pullback.harmonicMapFlowSpectralMap_def]
+    DifferentialGeometry.Analysis.Parabolic.harmonicMapFlowSpectralMap_def]
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.Analysis.Parabolic
 
 end

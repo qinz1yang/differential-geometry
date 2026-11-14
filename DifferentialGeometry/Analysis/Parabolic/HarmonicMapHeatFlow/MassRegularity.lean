@@ -17,7 +17,7 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ENNReal NNReal Topology ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.Measure
@@ -454,7 +454,7 @@ theorem harmonicMapFlowSpectralMass_zero
           harmonicMapFlowAdd (I := I) (M := M) q
             (harmonicMapFlowSpectralInclusion (I := I) (M := M) q S z) x) 0 := by
     intro x
-    simpa only [DifferentialGeometry.RicciFlow.Pullback.harmonicMapFlowSpectralMap_def] using
+    simpa only [DifferentialGeometry.Analysis.Parabolic.harmonicMapFlowSpectralMap_def] using
       mdifferentiable_coeff_slice
         (fun z y ↦ harmonicMapFlowSpectralMap (I := I) (M := M) q S y z)
         hmap hzero_a x
@@ -533,7 +533,7 @@ theorem harmonicMapFlowStateTime_continuousOn
           harmonicMapFlowAdd (I := I) (M := M) q
             (harmonicMapFlowSpectralInclusion (I := I) (M := M) q S z) x) u := by
     intro x
-    simpa only [DifferentialGeometry.RicciFlow.Pullback.harmonicMapFlowSpectralMap_def] using
+    simpa only [DifferentialGeometry.Analysis.Parabolic.harmonicMapFlowSpectralMap_def] using
       mdifferentiable_coeff_slice
         (fun z y ↦ harmonicMapFlowSpectralMap (I := I) (M := M) q S y z)
         hmap hu_a x
@@ -551,7 +551,7 @@ theorem harmonicMapFlowStateTime_continuousOn
     funext x
     rw [harmonicMapFlowSpectralVariation_state (I := I) (M := M) q S u v x (hmd x),
       harmonicMapFlowSpectralVariation_state (I := I) (M := M) q S u w x (hmd x),
-      harmonicMapFlowSpectralMassPointwise_apply, DifferentialGeometry.RicciFlow.Pullback.harmonicMapFlowSpectralMap_def]
+      harmonicMapFlowSpectralMassPointwise_apply, DifferentialGeometry.Analysis.Parabolic.harmonicMapFlowSpectralMap_def]
   unfold harmonicMapFlowStateMass
   apply integral_family_cont (I := I) (M := M) hK hgram
   have hspace : Continuous (fun x : M ↦
@@ -568,6 +568,6 @@ theorem harmonicMapFlowStateTime_continuousOn
     exact hscalar
   exact (hspace.comp continuous_snd).continuousOn
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.Analysis.Parabolic
 
 end

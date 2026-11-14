@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 open Set
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.ODE
 
 theorem gronwall_log_upper {φ d : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (htu : t ≤ u)
     (hφ : ∀ s ∈ Icc t u, HasDerivAt φ (d s) s) (hd : ∀ s ∈ Icc t u, d s ≤ η / s * φ s) :
@@ -102,7 +102,7 @@ theorem metric_variation {gv rv : ℝ → ℝ} {t u η : ℝ} (ht : 0 < t) (htu 
   · exact gronwall_log_upper ht htu hφ (fun s hs => by
       have := (abs_le.mp (hbd s hs)).2; linarith)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.ODE
 
 
 namespace DifferentialGeometry.Analysis.ODE

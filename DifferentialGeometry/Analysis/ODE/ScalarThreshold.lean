@@ -10,7 +10,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.Analysis.ODE
 
 def extinctionThreshold (c A : ℝ) : ℝ :=
   (c ^ (1 / 4 : ℝ) + A / (8 * Real.pi * c ^ (3 / 4 : ℝ))) ^ 4 - c
@@ -103,4 +103,4 @@ theorem extinctionThreshold_div {c A factor : ℝ} (hc : 0 < c) (hfactor : 0 < f
   simpa only [div_eq_mul_inv, mul_comm] using
     (extinctionThreshold_mul (A := A) hc (inv_pos.mpr hfactor))
 
-end DifferentialGeometry.RicciFlow.Extinction.Families
+end DifferentialGeometry.Analysis.ODE

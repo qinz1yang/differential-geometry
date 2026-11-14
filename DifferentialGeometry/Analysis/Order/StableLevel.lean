@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Order.GroupWithZero.Basic
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Order
 
 theorem exists_stable_level_of_antitone (k : ℕ → ℕ) (hk : Antitone k) :
     ∃ m ≤ k 0, k (m + 1) = k m := by
@@ -34,4 +34,4 @@ theorem stable_level_pow_le (k : ℕ → ℕ) (hk : Antitone k) {lam : ℝ} (hla
   obtain ⟨m, hm, hkm⟩ := exists_stable_level_of_antitone k hk
   exact ⟨m, hkm, pow_le_pow_right₀ hlam hm⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Order
