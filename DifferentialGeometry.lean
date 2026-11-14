@@ -19780,6 +19780,7 @@ public import DifferentialGeometry.Geometry.Metric.BackwardBallCapture
 public import DifferentialGeometry.Geometry.Metric.Ball
 public import DifferentialGeometry.Geometry.Metric.BallChain
 public import DifferentialGeometry.Geometry.Metric.BallComparison
+public import DifferentialGeometry.Geometry.Metric.BallConnected
 public import DifferentialGeometry.Geometry.Metric.BallVolumeTransfer
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation

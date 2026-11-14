@@ -15,6 +15,7 @@ public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclosure
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
+public import DifferentialGeometry.Geometry.Metric.BallConnected
 
 @[expose] public section
 
@@ -87,27 +88,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-theorem isPreconnected_ball_of_complete (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
-    (p : M) (L : ℝ) : IsPreconnected (ball p L) := by
-  refine isPreconnected_of_forall p fun y hy => ?_
-  have hpL : p ∈ ball p L := mem_ball_self ((dist_nonneg).trans_lt (mem_ball'.mp hy))
-  by_cases hyp : y = p
-  · subst hyp
-    exact ⟨{y}, singleton_subset_iff.mpr hy, rfl, rfl, isPreconnected_singleton⟩
-  have hd : 0 < dist p y := dist_pos.mpr (Ne.symm hyp)
-  obtain ⟨w, hw, hwend⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm p y
-    (by rw [riemannianEDist_toReal_eq_dist_of_isRiemannian]; exact hd)
-  rw [riemannianEDist_toReal_eq_dist_of_isRiemannian] at hwend
-  set γ := intrinsicGeodesic g hEnorm p w with hγ
-  have hγc : Continuous γ := intrinsicGeodesic_continuous g hEnorm p w
-  refine ⟨γ '' Icc 0 (dist p y), ?_, ⟨0, ⟨le_rfl, hd.le⟩, intrinsicGeodesic_zero g hEnorm p w⟩,
-    ⟨dist p y, ⟨hd.le, le_rfl⟩, hwend⟩, isPreconnected_Icc.image _ hγc.continuousOn⟩
-  rintro _ ⟨t, ht, rfl⟩
-  have h := dist_intrinsicGeodesic_le_mul g hEnorm p w ht.1
-  rw [intrinsicGeodesic_zero, hw, Real.sqrt_one, one_mul, sub_zero] at h
-  rw [mem_ball, dist_comm]
-  exact h.trans_lt ((ht.2.trans_eq (dist_comm p y)).trans_lt (mem_ball.mp hy))
 
 theorem exists_unit_lt_mvfderiv_of_rankOne (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β L T σ r : ℝ}
@@ -204,7 +184,8 @@ theorem Icc_subset_image_ball_of_rankOne (g : SmoothRiemannianMetric I M)
     · rw [dist_comm]; exact hyx
   obtain ⟨xp, hxp, hxpc⟩ := hpt c (abs_of_nonneg hc)
   obtain ⟨xm, hxm, hxmc⟩ := hpt (-c) (by rw [abs_neg, abs_of_nonneg hc])
-  have hpre := (isPreconnected_ball_of_complete g hEnorm p L).image η hηc.continuousOn
+  have hpre := (DifferentialGeometry.Geometry.isPreconnected_ball_of_complete g hEnorm p L).image η
+    hηc.continuousOn
   have hsub := hpre.Icc_subset (mem_image_of_mem η hxm) (mem_image_of_mem η hxp)
   refine (Icc_subset_Icc ?_ ?_).trans hsub
   · have := (abs_lt.mp (hval xm hxm)).2
