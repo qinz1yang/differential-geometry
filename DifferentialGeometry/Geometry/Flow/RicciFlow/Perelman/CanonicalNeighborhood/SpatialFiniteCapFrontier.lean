@@ -14,13 +14,14 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps epsc t : ℝ} {y : M} {U : Set M}
 
-theorem exists_cap_move_on_finite_spatial_neck_frontier_of_sphere_subset
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_cap_move_on_finite_spatial_neck_frontier_of_sphere_subset
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {ι : Type*} (alive : Finset ι) (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i ∈ alive, |level i| ≤ 4)

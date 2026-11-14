@@ -9,13 +9,14 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteDisj
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck (signedLevelChart signedLevelChart_apply signedLevelChart_source)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -143,4 +144,4 @@ theorem exists_compact_region_of_finite_spatial_neck_barriers_tolerance :
     · simpa only [heq] using hside
     · simpa only [heq] using hinside
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

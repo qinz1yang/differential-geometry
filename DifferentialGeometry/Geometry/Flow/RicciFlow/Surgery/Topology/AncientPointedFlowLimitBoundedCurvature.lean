@@ -20,8 +20,9 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
 
-theorem le_two_mul_of_abs_deriv_le_mul_sq_of_right_le {u : ℝ → ℝ} {B K a b : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Neck.le_two_mul_of_abs_deriv_le_mul_sq_of_right_le {u : ℝ → ℝ} {B K a b : ℝ}
     (hB : 0 < B) (hK : 0 ≤ K) (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
     (hder : ∀ s ∈ Icc a b, B < u s → |deriv u s| ≤ K * u s ^ 2) (hb : u b ≤ B)
     (hlen : K * (b - a) ≤ 1 / (2 * B)) : ∀ s ∈ Icc a b, u s ≤ 2 * B := by
@@ -93,7 +94,7 @@ theorem le_two_mul_of_abs_deriv_le_mul_sq_of_right_le {u : ℝ → ℝ} {B K a b
   rw [one_div, inv_le_inv₀ (by positivity) hu1] at hfinal
   linarith
 
-theorem le_two_mul_of_abs_deriv_le_mul_sq_of_left_le {u : ℝ → ℝ} {B K a b : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Neck.le_two_mul_of_abs_deriv_le_mul_sq_of_left_le {u : ℝ → ℝ} {B K a b : ℝ}
     (hB : 0 < B) (hK : 0 ≤ K) (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
     (hder : ∀ s ∈ Icc a b, B < u s → |deriv u s| ≤ K * u s ^ 2) (ha : u a ≤ B)
     (hlen : K * (b - a) ≤ 1 / (2 * B)) : ∀ s ∈ Icc a b, u s ≤ 2 * B := by

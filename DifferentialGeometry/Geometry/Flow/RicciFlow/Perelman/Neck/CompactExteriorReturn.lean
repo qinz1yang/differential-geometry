@@ -9,9 +9,10 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -89,4 +90,4 @@ theorem exists_spatial_neck_slab_return_of_compact_exterior
   have hheight := congrArg Prod.snd ((neck n).map.injOn hqmem hmidmem heq)
   linarith only [(abs_lt.mp (hf n (κ n q))).2, hheight]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

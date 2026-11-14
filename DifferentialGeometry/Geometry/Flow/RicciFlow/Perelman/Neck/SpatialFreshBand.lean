@@ -8,10 +8,11 @@ set_option autoImplicit false
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
@@ -37,4 +38,4 @@ theorem not_forall_spatial_neck_unit_band_subset_sdiff :
     (fun n x hx => (hband n hx).1)
   exact (hband n ⟨((neck n).center, 3 / 2), ⟨mem_univ _, by norm_num⟩, rfl⟩).2 hn
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

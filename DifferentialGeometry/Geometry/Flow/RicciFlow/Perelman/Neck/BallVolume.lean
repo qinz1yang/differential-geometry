@@ -12,11 +12,12 @@ open DifferentialGeometry.CheegerGromovCompactness
 open Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -171,4 +172,4 @@ theorem exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound :
   exact (ENNReal.mul_le_mul_iff_right (pow_ne_zero 3 (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr nk.Q_pos)).ne')
     (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)).mp hnormalized
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

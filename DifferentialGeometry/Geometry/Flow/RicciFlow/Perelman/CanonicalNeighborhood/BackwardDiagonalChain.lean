@@ -22,6 +22,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open Surgery.Topology
 open KappaSolutions
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -31,7 +32,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-private theorem image_translate_interval {Y : Type*} (f : Cylinder → Y) (L R : ℝ) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.image_translate_interval {Y : Type*} (f : Cylinder → Y) (L R : ℝ) :
     (fun z : Cylinder => f (z.1, z.2 + L)) '' (univ ×ˢ Icc (0 : ℝ) (R - L)) =
       f '' (univ ×ˢ Icc L R) := by
   ext y

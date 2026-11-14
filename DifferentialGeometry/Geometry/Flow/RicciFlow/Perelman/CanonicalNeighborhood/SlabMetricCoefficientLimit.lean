@@ -13,6 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -41,7 +42,7 @@ private theorem mappedMetricQuadratic_continuousOn
   exact ((X.term (L.subseq (k i))).isSolution.smoothMetric.coeff_cont _ _ _).mono
     (hsub.trans (L.window_subset_carrier hle _))
 
-theorem symmetric_bilinear_polarization {V : Type*}
+theorem _root_.DifferentialGeometry.Geometry.Neck.symmetric_bilinear_polarization {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] (B : V →L[ℝ] V →L[ℝ] ℝ)
     (hB : ∀ v w, B v w = B w v) (v w : V) :
     B v w = (B (v + w) (v + w) - B v v - B w w) / 2 := by

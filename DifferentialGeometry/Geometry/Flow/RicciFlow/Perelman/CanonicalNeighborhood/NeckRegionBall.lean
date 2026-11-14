@@ -18,6 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -26,14 +27,14 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem neck_outer_edist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.neck_outer_edist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
     riemannianEDistOf g x y = riemannianEDistOf g y x := by
   let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_comm (I := ThreeSpaceModel) (x := x) (y := y)
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem neck_outer_edist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y z : M) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.neck_outer_edist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y z : M) :
     riemannianEDistOf g x z ≤ riemannianEDistOf g x y + riemannianEDistOf g y z := by
   let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_triangle (I := ThreeSpaceModel) (x := x) (y := y) (z := z)

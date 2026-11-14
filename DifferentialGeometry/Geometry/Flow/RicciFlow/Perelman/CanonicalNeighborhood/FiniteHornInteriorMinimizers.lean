@@ -19,7 +19,7 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W]
 
-theorem finiteHorn_isCompact_subradial_closedBall (g : SmoothRiemannianMetric ThreeSpaceModel W)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_isCompact_subradial_closedBall (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
@@ -47,7 +47,7 @@ theorem finiteHorn_isCompact_subradial_closedBall (g : SmoothRiemannianMetric Th
 
 variable [SigmaCompactSpace W]
 
-theorem finiteHorn_exists_subradial_minimizer (g : SmoothRiemannianMetric ThreeSpaceModel W)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_subradial_minimizer (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
@@ -61,7 +61,7 @@ theorem finiteHorn_exists_subradial_minimizer (g : SmoothRiemannianMetric ThreeS
           ∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1,
             metricPathELength g gamma a b =
               ENNReal.ofReal (b - a) * ENNReal.ofReal (dist x y) := by
-  obtain ⟨d, hd, hcpt⟩ := finiteHorn_isCompact_subradial_closedBall g H
+  obtain ⟨d, hd, hcpt⟩ := DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_isCompact_subradial_closedBall g H
   refine ⟨d, hd, ?_⟩
   intro x hx y hxy
   let R : ℝ := (dist x y + dist (x : UniformSpace.Completion W) H.endpoint) / 2

@@ -14,6 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
 
 section Composition
 
@@ -27,13 +28,13 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {B : Type*} [TopologicalSpace B] [ChartedSpace H₂ B]
   {C : Type*} [TopologicalSpace C] [ChartedSpace H₃ C]
 
-theorem PartialDiffeomorph.eq_of_toPartialEquiv_eq {Φ Ψ : PartialDiffeomorph J₁ J₂ A B ∞}
+theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.eq_of_toPartialEquiv_eq {Φ Ψ : PartialDiffeomorph J₁ J₂ A B ∞}
     (h : Φ.toPartialEquiv = Ψ.toPartialEquiv) : Φ = Ψ :=
   (PartialDiffeomorph.mk.injEq Φ.toPartialEquiv Φ.open_source Φ.open_target Φ.contMDiffOn_toFun
     Φ.contMDiffOn_invFun Ψ.toPartialEquiv Ψ.open_source Ψ.open_target Ψ.contMDiffOn_toFun
     Ψ.contMDiffOn_invFun).mpr h
 
-theorem PartialDiffeomorph.trans_target (Φ : PartialDiffeomorph J₁ J₂ A B ∞)
+theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.trans_target (Φ : PartialDiffeomorph J₁ J₂ A B ∞)
     (Ψ : PartialDiffeomorph J₂ J₃ B C ∞) :
     (Φ.trans Ψ).target = Ψ.target ∩ Ψ.symm ⁻¹' Φ.target := by
   rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
@@ -44,7 +45,7 @@ end Composition
 
 section CylinderModels
 
-def cylinderIdentity : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ where
+def _root_.DifferentialGeometry.Geometry.Neck.cylinderIdentity : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ where
   toPartialEquiv := PartialEquiv.refl Cylinder
   open_source := isOpen_univ
   open_target := isOpen_univ
@@ -53,7 +54,7 @@ def cylinderIdentity : PartialDiffeomorph CylinderModel CylinderModel Cylinder C
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 
-theorem cylinderIdentity_trans (Φ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderIdentity_trans (Φ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞) :
     cylinderIdentity.trans Φ = Φ := by
   apply PartialDiffeomorph.eq_of_toPartialEquiv_eq
   rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv]
@@ -63,7 +64,7 @@ end CylinderModels
 
 section CylinderCoOrientationModels
 
-theorem cylinderIdentity_cooriented : CylinderCoOriented cylinderIdentity := by
+theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderIdentity_cooriented : CylinderCoOriented cylinderIdentity := by
   refine ⟨?_, ?_, ?_⟩
   · intro y a
     rfl
@@ -72,7 +73,7 @@ theorem cylinderIdentity_cooriented : CylinderCoOriented cylinderIdentity := by
   · intro y hy
     simp [cylinderIdentity]
 
-theorem cylinderAxialShift_cooriented (c : ℝ) : CylinderCoOriented (cylinderAxialShift c) := by
+theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift_cooriented (c : ℝ) : CylinderCoOriented (cylinderAxialShift c) := by
   refine ⟨?_, ?_, ?_⟩
   · intro y a
     rfl
@@ -83,21 +84,21 @@ theorem cylinderAxialShift_cooriented (c : ℝ) : CylinderCoOriented (cylinderAx
     rw [hfun]
     simp
 
-theorem cylinderAxialShift_symm_axial_fderiv_pos (c : ℝ) (z : Cylinder) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift_symm_axial_fderiv_pos (c : ℝ) (z : Cylinder) :
     0 < fderiv ℝ (fun a : ℝ => ((cylinderAxialShift c).symm (z.1, a)).2) z.2 1 :=
   DifferentialGeometry.Geometry.CylinderCoOriented.axial_fderiv_symm_pos (cylinderAxialShift_cooriented c) (by trivial)
 
-theorem cylinderAxialReflection_fiberPreserving :
+theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialReflection_fiberPreserving :
     CylinderFiberPreserving cylinderAxialReflection := by
   intro y a
   rfl
 
-theorem cylinderAxialReflection_symm_fiberPreserving :
+theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialReflection_symm_fiberPreserving :
     CylinderFiberPreserving cylinderAxialReflection.symm := by
   intro y a
   rfl
 
-theorem not_cylinderCoOriented_cylinderAxialReflection (z : Cylinder) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.not_cylinderCoOriented_cylinderAxialReflection (z : Cylinder) :
     ¬ CylinderCoOriented cylinderAxialReflection := by
   intro h
   have hpos := h.2.2 z (by trivial)
@@ -116,7 +117,7 @@ section TransitionReduction
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 
-theorem PartialDiffeomorph.mem_target_of_mem_trans_target
+theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.mem_target_of_mem_trans_target
     (Φ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞) (ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞)
     {z : Cylinder} (hz : z ∈ Φ.source)
     (hzt : Φ z ∈ (ψ.trans Φ).target) : z ∈ ψ.target := by
@@ -125,7 +126,7 @@ theorem PartialDiffeomorph.mem_target_of_mem_trans_target
   have h3 : Φ.symm (Φ z) = z := PartialEquiv.left_inv' _ hz
   rwa [h3] at h2
 
-theorem PartialDiffeomorph.trans_symm_axial_fderiv {Φ Ψ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞}
+theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.trans_symm_axial_fderiv {Φ Ψ : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder N ∞}
     {ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞} (h : Ψ = ψ.trans Φ) {z : Cylinder}
     (hz : z ∈ Φ.source) :
     fderiv ℝ (fun a : ℝ => (Ψ.symm (Φ (z.1, a))).2) z.2 1 =

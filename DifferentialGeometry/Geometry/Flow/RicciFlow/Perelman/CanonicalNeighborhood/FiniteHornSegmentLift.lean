@@ -18,7 +18,7 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W]
 
-private def endRayOfGeneral {E : UniformSpace.Completion W}
+private def _root_.DifferentialGeometry.Geometry.Neck.endRayOfGeneral {E : UniformSpace.Completion W}
     (a : DifferentialGeometry.Geometry.EndRay E) : EndRay E where
   length := a.length
   length_pos := a.length_pos
@@ -26,7 +26,7 @@ private def endRayOfGeneral {E : UniformSpace.Completion W}
   radial := a.radial
   minimizing := a.minimizing
 
-theorem finiteHorn_lift_completion_segment
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_lift_completion_segment
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (i : ℕ)
     {r : ℝ} (hr : 0 < r) (x : W)
     (f : Icc (0 : ℝ) 1 → UniformSpace.Completion W)
@@ -44,13 +44,13 @@ theorem finiteHorn_lift_completion_segment
   obtain ⟨a, haLength, haEnd, haPoint⟩ :=
     DifferentialGeometry.Geometry.EndRay.of_isometric_completionSegment
       (U := H.subend i) (e := H.endpoint) hU hr f hf0 hf1 hfK hfDist
-  refine ⟨endRayOfGeneral a, haLength, haEnd, ?_⟩
+  refine ⟨DifferentialGeometry.Geometry.Neck.endRayOfGeneral a, haLength, haEnd, ?_⟩
   intro s hs
   exact haPoint s hs
 
 variable [SigmaCompactSpace W]
 
-theorem finiteHorn_completion_segment_eq_endRay
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_completion_segment_eq_endRay
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ a : EndRay H.endpoint, ∀ r : ℝ,
       0 < r → r < min a.length d → ∀ i : ℕ,
@@ -63,7 +63,7 @@ theorem finiteHorn_completion_segment_eq_endRay
   refine ⟨d, hd, ?_⟩
   intro a r hr hrd i f hf0 hf1 hfK hfDist
   obtain ⟨b, hbLength, hbEnd, hbPoint⟩ :=
-    finiteHorn_lift_completion_segment g H i hr (a.point r) f hf0 hf1 hfK hfDist
+    DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_lift_completion_segment g H i hr (a.point r) f hf0 hf1 hfK hfDist
   have hagree := hunique a b r hr hrd (by rw [hbLength]) hbEnd.symm
   intro s hs
   have hparam : r * s ∈ Ioc (0 : ℝ) r :=

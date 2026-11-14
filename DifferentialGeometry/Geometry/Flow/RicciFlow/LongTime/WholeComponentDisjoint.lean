@@ -12,10 +12,11 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -136,4 +137,4 @@ theorem disjoint_slab_of_wholeComponent {η C1 C2 eps : ℝ} {p x : M}
   exact real_contra_CXHB2 nk.eps_pos nk.eps_small (Real.sqrt_pos.mpr hRx)
     (Real.sqrt_pos.mpr hRp) hC1 hxs rfl hsmall (hlow.trans_le hrad)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

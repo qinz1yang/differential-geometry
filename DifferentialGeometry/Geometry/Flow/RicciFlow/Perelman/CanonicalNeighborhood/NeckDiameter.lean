@@ -24,7 +24,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem collar_edist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.collar_edist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
     riemannianEDistOf (I := ThreeSpaceModel) g x y = riemannianEDistOf (I := ThreeSpaceModel) g y x := by
   let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_comm
@@ -32,7 +32,7 @@ private theorem collar_edist_comm (g : SmoothRiemannianMetric ThreeSpaceModel M)
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem collar_edist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y z : M) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.collar_edist_triangle (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y z : M) :
     riemannianEDistOf (I := ThreeSpaceModel) g x z ≤
       riemannianEDistOf (I := ThreeSpaceModel) g x y + riemannianEDistOf (I := ThreeSpaceModel) g y z := by
   let : Bundle.RiemannianBundle (TangentSpace ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -83,7 +83,7 @@ theorem neckCoreDiameterBound_holds : NeckCoreDiameterBound.{u} := by
     (abs_le.mpr hvx.2)
   have hwV : riemannianEDistOf (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
       (neck.map (wx.1, 0)) (neck.map wx) ≤ ENNReal.ofReal V :=
-    (collar_edist_comm (rescaledMetric S t (S.scalar t x) neck.Q_pos 0) (neck.map (wx.1, 0))
+    (DifferentialGeometry.Geometry.Neck.collar_edist_comm (rescaledMetric S t (S.scalar t x) neck.Q_pos 0) (neck.map (wx.1, 0))
       (neck.map wx)).trans_le
       (hax M neck.cylinder (rescaledMetric S t (S.scalar t x) neck.Q_pos) neck.map
         (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹) (Set.Icc (-1) 0) ⌈eps⁻¹⌉₊ eps
@@ -93,9 +93,9 @@ theorem neckCoreDiameterBound_holds : NeckCoreDiameterBound.{u} := by
     (rescaledMetric S t (S.scalar t x) neck.Q_pos) neck.map
     (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹) (Set.Icc (-1) 0) ⌈eps⁻¹⌉₊ eps 0
     neck.comparison rfl neck.eps_pos.le heps1 (by simp) neck.domain hlevel vx.1 wx.1
-  have htri := collar_edist_triangle (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
+  have htri := DifferentialGeometry.Geometry.Neck.collar_edist_triangle (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
     (neck.map vx) (neck.map (vx.1, 0)) (neck.map wx)
-  have htri' := collar_edist_triangle (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
+  have htri' := DifferentialGeometry.Geometry.Neck.collar_edist_triangle (rescaledMetric S t (S.scalar t x) neck.Q_pos 0)
     (neck.map (vx.1, 0)) (neck.map (wx.1, 0)) (neck.map wx)
   have hsum : ENNReal.ofReal V + (ENNReal.ofReal D + ENNReal.ofReal V) =
       ENNReal.ofReal (D + 2 * V) := by

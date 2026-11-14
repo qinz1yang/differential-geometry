@@ -13,6 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -76,7 +77,7 @@ theorem CanonicalWitness.closedBall_two_subset_of_scalar_one
   (riemannianClosedBallOf_mono _ _ (by norm_num : (2 : ℝ) ≤ 9)).trans
     (K.closedBall_nine_subset_of_scalar_one hscalar)
 
-private theorem normalized_radial_reserve_parameters
+private theorem _root_.DifferentialGeometry.Geometry.Neck.normalized_radial_reserve_parameters
     (r b : ℝ) (hr : (3 / 2 : ℝ) ≤ r) (hbr : b < 2 * r) :
     ∃ a margin : ℝ, 5 / 4 < a ∧ a < r ∧ 0 < margin ∧ b < (2 - margin) * a := by
   have hsmall : max (5 / 4 : ℝ) (b / 2) < r := by

@@ -13,8 +13,9 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 universe u v
 
@@ -393,4 +394,4 @@ theorem exists_spatial_neck_cylinder_stop_or_return_tolerance :
   · obtain ⟨i,ρ,R,hR,hR0,hR1,hTR,hRW,hregular,hfront⟩ := hreturn
     exact Or.inr ⟨i,ρ,R,hR,hR0,hR1,hsub.trans hTR,hRW,hregular,hfront⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

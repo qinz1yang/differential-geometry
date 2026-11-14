@@ -12,10 +12,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -146,4 +147,4 @@ theorem exists_tolerance_alternative_eq_neck_of_spatialNeck (C1 C2 : ℝ) :
     exact disjoint_left.mp hdisj (interior_subset W.center_inside)
       ⟨(nk.center, 0), ⟨mem_univ _, by norm_num⟩, nk.center_eq⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

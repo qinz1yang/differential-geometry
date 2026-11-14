@@ -16,6 +16,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -174,15 +175,15 @@ private theorem eventually_source_ball_capture_on_open_end
     (fun _ _ => rfl) ⟨X.interval ∘ f, fun i => X.term (f i)⟩ F hsrc hcmp
     hr hcompact hcover hx ha hquant
 
-private theorem normalized_end_scaled_square_bound {a : ℝ}
+private theorem _root_.DifferentialGeometry.Geometry.Neck.normalized_end_scaled_square_bound {a : ℝ}
     (ha : 0 < a) (ha1 : a ≤ 1 / 2) : (16 * a) ^ 2 ≤ 64 := by
   nlinarith only [ha, ha1]
 
-private theorem normalized_end_scalar_interval {Q : ℝ} (hQ : 0 < Q) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.normalized_end_scalar_interval {Q : ℝ} (hQ : 0 < Q) :
     Q / 2 < Q ∧ Q < 2 * Q := by
   constructor <;> linarith only [hQ]
 
-private theorem normalized_end_curvature_radius_bound {a c Q : ℝ}
+private theorem _root_.DifferentialGeometry.Geometry.Neck.normalized_end_curvature_radius_bound {a c Q : ℝ}
     (ha : 0 < a) (hac : a ≤ c / 4) (hQ : 0 < Q) :
     2 * a / Real.sqrt Q ≤ c / Real.sqrt (2 * Q) := by
   have hs : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ

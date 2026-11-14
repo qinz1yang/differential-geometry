@@ -16,6 +16,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -116,7 +117,7 @@ private theorem slabComparison_quadraticField_uniform
   apply abs_lt.mpr
   constructor <;> nlinarith only [hlo, hhi, hbound, hmul, heta]
 
-private theorem slabMetricTensor_polarization
+private theorem _root_.DifferentialGeometry.Geometry.Neck.slabMetricTensor_polarization
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (B : V →L[ℝ] V →L[ℝ] ℝ) (hB : ∀ v w, B v w = B w v) (v w : V) :
     B v w = (B (v + w) (v + w) - B v v - B w w) / 2 := by

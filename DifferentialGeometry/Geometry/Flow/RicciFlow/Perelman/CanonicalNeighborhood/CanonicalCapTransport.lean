@@ -16,36 +16,37 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
 variable {M : Type u} {N : Type u} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
 
-theorem partialDiffeomorph_injOn_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
+theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_injOn_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
     {s : Set M} (hs : s ⊆ F.source) : InjOn (F : M → N) s := by
   intro x hx y hy hxy
   have h := congrArg F.invFun hxy
   rwa [F.left_inv' (hs hx), F.left_inv' (hs hy)] at h
 
-theorem partialDiffeomorph_image_inter_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
+theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_image_inter_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
     {s t : Set M} (hs : s ⊆ F.source) (ht : t ⊆ F.source) :
     F '' (s ∩ t) = F '' s ∩ F '' t :=
   Set.image_inter_on fun _x hx _y hy hxy =>
     partialDiffeomorph_injOn_of_subset_source F (Set.union_subset hs ht)
       (Or.inr hx) (Or.inl hy) hxy
 
-theorem partialDiffeomorph_isImage_image_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
+theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_isImage_image_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
     {s : Set M} (hs : s ⊆ F.source) :
     F.toOpenPartialHomeomorph.IsImage s (F '' s) :=
   F.toOpenPartialHomeomorph.isImage_image_of_subset_source hs
 
-theorem partialDiffeomorph_image_interior_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
+theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_image_interior_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
     {s : Set M} (hs : s ⊆ F.source) :
     F '' interior s = interior (F '' s) :=
   F.toOpenPartialHomeomorph.image_interior_of_subset_source hs
 
-theorem partialDiffeomorph_image_frontier_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
+theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞)
     {s : Set M} (hs : s ⊆ F.source) (hsc : IsClosed s) (htc : IsClosed (F '' s)) :
     F '' frontier s = frontier (F '' s) :=
   F.toOpenPartialHomeomorph.image_frontier_of_subset_source hs hsc htc
