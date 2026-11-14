@@ -30,7 +30,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem sectional_nonnegative_of_secLower_zero
+theorem _root_.DifferentialGeometry.Geometry.Curvature.sectional_nonnegative_of_secLower_zero
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (h : SecLower g 0 univ) : HasNonnegativeSectionalCurvature g := by

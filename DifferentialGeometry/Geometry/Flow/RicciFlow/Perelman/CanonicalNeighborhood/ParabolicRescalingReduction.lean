@@ -201,7 +201,7 @@ theorem parabolicRescale_curvDerivNormSq {D : RealTimeInterval}
   rw [curvDerivNormSq, curvDerivNormSq, h₁, h₂, metricRm04_apply, metricRm04_apply]
   exact parabolicRescale_rmNormSq F t Q hQ ht s y
 
-theorem secLower_scaleMetric {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_scaleMetric {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M] [IsManifold ThreeSpaceModel 1 M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (c a : ℝ) (hc : 0 < c) (U : Set M) :
     SecLower (DifferentialGeometry.scaleMetric (I := ThreeSpaceModel) c hc g) a U ↔
@@ -239,7 +239,7 @@ theorem secLower_scaleMetric {M : Type u} [TopologicalSpace M] [ChartedSpace Thr
     rw [heq]
     exact mul_le_mul_of_nonneg_left h₁ hc.le
 
-theorem secLower_scaleMetric_zero {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_scaleMetric_zero {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M] [IsManifold ThreeSpaceModel 1 M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (c : ℝ) (hc : 0 < c) (U : Set M) :
     SecLower (DifferentialGeometry.scaleMetric (I := ThreeSpaceModel) c hc g) 0 U ↔ SecLower g 0 U := by
@@ -481,13 +481,13 @@ theorem not_nonempty_limitConeData {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     ¬ Nonempty (LimitConeData L) :=
   fun h => h.elim fun D => L.false D
 
-theorem secLower_zero_euclideanMetric (U : Set ThreeSpace) :
+theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_zero_euclideanMetric (U : Set ThreeSpace) :
     SecLower (euclideanMetric (E := ThreeSpace)) 0 U := by
   intro x _ v w
   rw [DifferentialGeometry.Geometry.euclideanMetric_metricRm04At_eq_zero x]
   simp
 
-theorem secLower_zero_scaleMetric_euclideanMetric (c : ℝ) (hc : 0 < c)
+theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_zero_scaleMetric_euclideanMetric (c : ℝ) (hc : 0 < c)
     (U : Set ThreeSpace) :
     SecLower
       (DifferentialGeometry.scaleMetric (I := ThreeSpaceModel) c hc (euclideanMetric (E := ThreeSpace)))
