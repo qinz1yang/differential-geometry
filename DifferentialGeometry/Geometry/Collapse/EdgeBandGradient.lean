@@ -112,10 +112,10 @@ private theorem edgeVertical_hinge (g : SmoothRiemannianMetric I M) (hEnorm : Is
   have hR : dist y p + 2 * infDist y A + dist y a < 1000 * Δ := by
     have hτΔ : τ * Δ ≤ Δ / 10000 := by nlinarith
     linarith only [hypdist, hΔpos, hΔ, hτΔ, hyA', hℓhi]
-  have hw' : w ∈ inwardMinimizingDirections g hEnorm a y := by
-    refine ⟨hw.1, ?_⟩
-    simpa only [Metric.infDist_singleton, Set.mem_singleton_iff, dist_comm] using hw.2
-  have hhinge := one_add_inner_le_of_nearest_direction g hEnorm hk hsec' hAy hℓ hR hv hw'
+  have hwa : intrinsicGeodesic g hEnorm y w (dist y a) = a := by
+    simpa only [Metric.infDist_singleton, Set.mem_singleton_iff] using hw.2
+  have hhinge := Geodesic.one_add_inner_le_of_nearest_direction g hEnorm hk hsec' hAy hℓ hR
+    hv.1 hv.2 hw.1 hwa
   have hcosh : Real.cosh (k * (infDist y A + dist y a)) ≤ 2 := by
     have hnon : 0 ≤ k * (infDist y A + dist y a) := by positivity
     have hle : k * (infDist y A + dist y a) ≤ 1 := by

@@ -81,8 +81,8 @@ theorem far_point_separating_neck_of_input {kappa sigma : ℝ} {Phi : ℝ → �
   obtain ⟨alpha, D0, C0, ha, hasmall, hD0, hC0, hbody⟩ :=
     hmain eps heps hle X L J B hnc D hD hdist p
   refine ⟨alpha, D0, C0, ha, hasmall, hD0, hC0, fun s hs y hfar hhigh => ?_⟩
-  obtain ⟨neck, z, c, d, hlt, hp, hz, hint, hsides, hdiam⟩ := hbody s hs y hfar hhigh
-  have hcomp := c.not_mem_connectedComponentIn_of_intersection d hp hz hint
+  obtain ⟨neck, z, c, d, hlt, hp, -, hint, hsides, hdiam⟩ := hbody s hs y hfar hhigh
+  have hcomp := c.not_mem_connectedComponentIn_of_intersection d hint
   refine ⟨neck, z, hlt, hp, ?_, hdiam⟩
   rcases hsides with _ | _
   · exact hcomp

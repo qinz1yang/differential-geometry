@@ -27,8 +27,8 @@ theorem not_isPreconnected_compl_and_not_mem_connectedComponentIn_of_twoSidedSep
       ∀ {p z : M}, p ∉ sphere → z ∉ sphere → (c : TransversePath p z sphere) →
         (c.intersection = 1 ∨ c.intersection = -1) →
           z ∉ connectedComponentIn sphereᶜ p :=
-  ⟨d.not_isPreconnected_compl, fun hp hz c hint =>
-    c.not_mem_connectedComponentIn_of_intersection d hp hz hint⟩
+  ⟨d.not_isPreconnected_compl, fun _ _ c hint =>
+    c.not_mem_connectedComponentIn_of_intersection d hint⟩
 
 omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem not_isPreconnected_compl_and_not_mem_connectedComponentIn_of_sphereSides

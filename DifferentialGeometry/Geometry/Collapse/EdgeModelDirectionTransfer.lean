@@ -176,7 +176,8 @@ private theorem one_add_inner_le_of_finite_nearest_direction_aux (g : SmoothRiem
       ⟨hw.1, ?_⟩
     have h := hw.2
     rwa [infDist_singleton, mem_singleton_iff, dist_comm] at h
-  exact one_add_inner_le_of_nearest_direction g hEnorm hk hsec ha hℓ hR hv' hw'
+  exact one_add_inner_le_of_nearest_direction g hEnorm hk hsec ha hℓ hR hv'.1 hv'.2 hw'.1
+    (by rw [dist_comm]; exact hw'.2)
 
 end Bundle
 

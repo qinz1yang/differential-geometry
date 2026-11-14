@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.AffineCompositionStability
 public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
 public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
@@ -43,20 +44,11 @@ theorem fderiv_orthogonalBlocks_apply_component {ι : Type*} [Finite ι] {F : ι
   rw [hD]
   rfl
 
-theorem fderiv_clm_comp_apply_real {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (T : E →L[ℝ] F) {G : ℝ → E} {a : ℝ}
-    (hG : DifferentiableAt ℝ G a) (h : ℝ) :
-    fderiv ℝ (fun y => T (G y)) a h = T (fderiv ℝ G a h) := by
-  have hD := (T.hasFDerivAt.comp a hG.hasFDerivAt).fderiv
-  change fderiv ℝ (T ∘ G) a h = _
-  rw [hD]
-  rfl
-
 theorem fderiv_isometry_comp_apply {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (ι : E →ₗᵢ[ℝ] F) {G : ℝ → E} {a : ℝ}
     (hG : DifferentiableAt ℝ G a) (h : ℝ) :
     fderiv ℝ (fun y => ι (G y)) a h = ι (fderiv ℝ G a h) :=
-  fderiv_clm_comp_apply_real ι.toContinuousLinearMap hG h
+  ι.toContinuousLinearMap.comp_fderiv_apply hG h
 
 theorem fderiv_const_apply_eq_zero {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (v : F)
     (a h : ℝ) : fderiv ℝ (fun _ : ℝ => v) a h = 0 := by
@@ -94,58 +86,6 @@ theorem mvfderiv_const_mul {U : M → ℝ} {x : M} (hU : MDifferentiableAt I �
   have hD : HasFDerivAt (fun t : ℝ => s * t) (s • ContinuousLinearMap.id ℝ ℝ) (U x) :=
     (hasFDerivAt_id (U x)).const_smul s
   rw [hD.fderiv, smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul]
-
-theorem block_c1_sub_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (ι : WithLp 2 (ℝ × ℝ) →ₗᵢ[ℝ] F) {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W)
-    {B θ : ℝ} (hB : 0 ≤ B) (hfirst : ∀ y, ‖fderiv ℝ W y‖ ≤ B)
-    (hsecond : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (hθ1 : θ ≤ 1)
-    {Bk : M → F} {U : M → ℝ} {x : M} {r : ℝ} (hr : r ≠ 0)
-    (heq : Bk =ᶠ[𝓝 x] fun y => r • ι (W (U y))) (hU : MDifferentiableAt I 𝓘(ℝ, ℝ) U x)
-    {σ c a ν dη : ℝ} (w : TangentSpace I x) (hν : 0 ≤ ν)
-    (hval : |U x - (σ * a + c)| ≤ θ) (hder : |mvfderiv I U x w - σ * dη| ≤ θ * ν)
-    (hdv : |σ * dη| ≤ 2 * ν) :
-    ‖r⁻¹ • Bk x - ι (W (σ * a + c))‖ ≤ 4 * B * θ ∧
-      ‖r⁻¹ • mvfderiv I Bk x w - ι (fderiv ℝ W (σ * a + c) (σ * dη))‖ ≤ 4 * B * θ * ν := by
-  have hθ0 : 0 ≤ θ := (abs_nonneg _).trans hval
-  have hWd : Differentiable ℝ W := hW.differentiable (by norm_num)
-  have hBx : Bk x = r • ι (W (U x)) := heq.eq_of_nhds
-  have hDx : mvfderiv I Bk x w = r • ι (fderiv ℝ W (U x) (mvfderiv I U x w)) := by
-    have hG : DifferentiableAt ℝ (fun u => r • ι (W u)) (U x) :=
-      ((r • ι.toContinuousLinearMap).differentiableAt).comp (U x) (hWd (U x))
-    have hm := (hG.hasFDerivAt.hasMFDerivAt.comp x hU.hasMFDerivAt).congr_of_eventuallyEq heq
-    rw [DifferentialGeometry.Analysis.mvfderiv_apply, hm.mfderiv]
-    change fderiv ℝ (fun u => r • ι (W u)) (U x) (mvfderiv I U x w) = _
-    exact fderiv_clm_comp_apply_real (r • ι.toContinuousLinearMap) (hWd (U x))
-      (mvfderiv I U x w)
-  have hrr : ∀ v : F, r⁻¹ • r • v = v := fun v => by rw [smul_smul, inv_mul_cancel₀ hr, one_smul]
-  constructor
-  · rw [hBx, hrr, ← map_sub, LinearIsometry.norm_map]
-    exact (modelBlock_pointwise_c1_sub_le hW hB hfirst hsecond hθ1 hval
-      (du := 0) (dv := 0) (by simpa using hθ0) (by norm_num)).1
-  · rw [hDx, hrr, ← map_sub, LinearIsometry.norm_map]
-    rcases hν.lt_or_eq with hνp | hν0
-    · have hd : |mvfderiv I U x w / ν - σ * dη / ν| ≤ θ := by
-        rw [← sub_div, abs_div, abs_of_pos hνp, div_le_iff₀ hνp]
-        exact hder
-      have hdv' : |σ * dη / ν| ≤ 2 := by
-        rw [abs_div, abs_of_pos hνp, div_le_iff₀ hνp]
-        exact hdv
-      have hm := (modelBlock_pointwise_c1_sub_le hW hB hfirst hsecond hθ1 hval hd hdv').2
-      have hsc : fderiv ℝ W (U x) (mvfderiv I U x w) - fderiv ℝ W (σ * a + c) (σ * dη) =
-          ν • (fderiv ℝ W (U x) (mvfderiv I U x w / ν) -
-            fderiv ℝ W (σ * a + c) (σ * dη / ν)) := by
-        rw [smul_sub, ← map_smul, ← map_smul, smul_eq_mul, smul_eq_mul,
-          mul_div_cancel₀ _ hνp.ne', mul_div_cancel₀ _ hνp.ne']
-      rw [hsc, norm_smul, Real.norm_eq_abs, abs_of_pos hνp]
-      nlinarith
-    · subst hν0
-      have h1 : σ * dη = 0 := by
-        have := abs_nonneg (σ * dη)
-        exact abs_eq_zero.mp (le_antisymm (by linarith) this)
-      have h2 : mvfderiv I U x w = 0 := by
-        rw [h1, sub_zero, mul_zero] at hder
-        exact abs_eq_zero.mp (le_antisymm hder (abs_nonneg _))
-      rw [h1, h2, map_zero, map_zero, sub_zero, norm_zero, mul_zero]
 
 end Kernel
 
@@ -397,7 +337,8 @@ theorem blockMap_sgpModelBlock_approximation (hΔ : 1 ≤ Δ) (i j : Q.slim.fini
       σ * dη| ≤ θ * ν := by
     rw [mvfderiv_const_mul hηd]
     exact hder
-  exact block_c1_sub_le sgpBlockEmbed ((contDiff_sgpModelBlock _ _).of_le (by simp)) hB0
+  exact norm_sub_le_of_affine_approximation sgpBlockEmbed
+    ((contDiff_sgpModelBlock _ _).of_le (by simp)) hB0
     (fun y => ((sgpModelBlock_derivative_bounds hℓ hs y).1).trans hB)
     (fun y => ((sgpModelBlock_derivative_bounds hℓ hs y).2).trans hB) hθ1 hri.ne' heq hU w hν
     hval hder' hdv
@@ -445,7 +386,8 @@ theorem blockMap_zeroModelBlock_approximation (i : Q.slim.finite_centres.toFinse
       θ * ν := by
     rw [mvfderiv_const_mul hrad]
     exact hder
-  exact block_c1_sub_le sgpBlockEmbed ((contDiff_zeroModelBlock _).of_le (by simp)) hB0
+  exact norm_sub_le_of_affine_approximation sgpBlockEmbed
+    ((contDiff_zeroModelBlock _).of_le (by simp)) hB0
     (fun y => ((zeroModelBlock_derivative_bounds hs0 y).1).trans hB)
     (fun y => ((zeroModelBlock_derivative_bounds hs0 y).2).trans hB) hθ1 hri.ne' heq hU w hν
     hval hder' hdv

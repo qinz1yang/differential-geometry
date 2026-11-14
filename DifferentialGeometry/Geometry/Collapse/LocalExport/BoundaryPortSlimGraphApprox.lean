@@ -213,7 +213,8 @@ theorem slim_graph_approx_slim_tag (hΔ : 1 ≤ Δ) (i j : Q.slim.finite_centres
       σ * dη| ≤ θ * ν := by
     rw [mvfderiv_const_mul hηd]
     exact hder
-  exact block_c1_sub_le sgpBlockEmbed ((contDiff_sgpModelBlock _ _).of_le (by simp)) hB0
+  exact norm_sub_le_of_affine_approximation sgpBlockEmbed
+    ((contDiff_sgpModelBlock _ _).of_le (by simp)) hB0
     (fun y => ((sgpModelBlock_derivative_bounds hℓ hs y).1).trans hB)
     (fun y => ((sgpModelBlock_derivative_bounds hℓ hs y).2).trans hB) hθ1 hri.ne' heq hU w hν
     hval hder' hdv
@@ -261,7 +262,8 @@ theorem slim_graph_approx_zero_tag (i : Q.slim.finite_centres.toFinset) (k : Z.f
       θ * ν := by
     rw [mvfderiv_const_mul hrad]
     exact hder
-  exact block_c1_sub_le sgpBlockEmbed ((contDiff_zeroModelBlock _).of_le (by simp)) hB0
+  exact norm_sub_le_of_affine_approximation sgpBlockEmbed
+    ((contDiff_zeroModelBlock _).of_le (by simp)) hB0
     (fun y => ((zeroModelBlock_derivative_bounds hs0 y).1).trans hB)
     (fun y => ((zeroModelBlock_derivative_bounds hs0 y).2).trans hB) hθ1 hri.ne' heq hU w hν
     hval hder' hdv
@@ -379,8 +381,7 @@ private theorem own_tag_block_plateau_bounds_SGP4_BAUGP
     have hm := (hG.hasFDerivAt.hasMFDerivAt.comp x hU.hasMFDerivAt).congr_of_eventuallyEq heq
     rw [DifferentialGeometry.Analysis.mvfderiv_apply, hm.mfderiv]
     change fderiv ℝ (fun u => r • ι (sgpModelBlock ℓ 1 u)) (U x) (mvfderiv I U x w) = _
-    exact fderiv_clm_comp_apply_real (r • ι.toContinuousLinearMap) (hWd (U x))
-      (mvfderiv I U x w)
+    exact (r • ι.toContinuousLinearMap).comp_fderiv_apply (hWd (U x)) (mvfderiv I U x w)
   have hrr : ∀ v : F, r⁻¹ • r • v = v := fun v => by
     rw [smul_smul, inv_mul_cancel₀ hr, one_smul]
   refine own_tag_plateau_bounds_SGP4_BAUGP ι hℓ ha ?_ ?_ hM1 hM2

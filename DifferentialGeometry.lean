@@ -47,6 +47,7 @@ public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentProjections
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 public import DifferentialGeometry.Analysis.Calculus.AffineComposition
+public import DifferentialGeometry.Analysis.Calculus.AffineCompositionStability
 public import DifferentialGeometry.Analysis.Calculus.AffineFiber
 public import DifferentialGeometry.Analysis.Calculus.AffineGraph
 public import DifferentialGeometry.Analysis.Calculus.AffineInterval
@@ -8593,6 +8594,7 @@ public import DifferentialGeometry.Geometry.Comparison.Hessian.Concavity
 public import DifferentialGeometry.Geometry.Comparison.Hessian.CurvatureConvexity
 public import DifferentialGeometry.Geometry.Comparison.Hessian.HalfSquaredDistance
 public import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
+public import DifferentialGeometry.Geometry.Comparison.Hinge.NearestDirections
 public import DifferentialGeometry.Geometry.Comparison.HingeComparisonEnlargement
 public import DifferentialGeometry.Geometry.Comparison.HingeDirections
 public import DifferentialGeometry.Geometry.Comparison.HingeLinearEstimate
@@ -31108,6 +31110,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import DifferentialGeometry.Topology.ThreeManifold.TorusPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
+public import DifferentialGeometry.Topology.ThreeManifold.TransverseCrossing
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.TriangulationOrientable
 public import DifferentialGeometry.Topology.ThreeManifold.TubeAvoidance
