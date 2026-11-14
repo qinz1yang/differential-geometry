@@ -911,7 +911,7 @@ lemma connectionContraction_one_two_insert (x : M) (B : Tensor0SBundle.TensorRSS
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 lemma tensorRSContractFirstSlot_covGrad_eq (g₁ g₀ : SmoothRiemannianMetric I M)
     (Xf Yf Zf : Cₛ^(⊤ : ℕ∞)⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     tensorRSContractFirstSlot (I := I) (M := M) x

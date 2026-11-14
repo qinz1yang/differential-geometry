@@ -55,7 +55,7 @@ private theorem homFieldAction_sum_range_step {A : Type*} [AddCommMonoid A]
   rw [ha, Finset.sum_add_distrib, Finset.sum_range_succ' a k]
   exact add_right_comm _ _ _
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem homFieldAction_iteratedCovGrad_expansion (g : SmoothRiemannianMetric I M) (r m c : ℕ)
     (Q : HomTensorRSField (E := E) (M := M) r m c I) (k : ℕ) :
     ∃ D : (i : ℕ) → HomTensorRSField (E := E) (M := M) r (m + i) (c + k) I,

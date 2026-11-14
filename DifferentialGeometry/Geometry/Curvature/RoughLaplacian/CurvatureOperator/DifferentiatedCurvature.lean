@@ -65,6 +65,7 @@ omit [I.Boundaryless] in
     operatorFieldApplication_toSection (I := I) (M := M) g (s + 0) (s + 0 + 1)
       (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)) S x]
 
+omit [I.Boundaryless] in
 theorem genuineDiffCurvSection_eq_covGrad_sub_slotExtend
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     genuineDiffCurvSection (I := I) (M := M) g s S =
@@ -89,6 +90,7 @@ theorem genuineDiffCurvSection_eq_covGrad_sub_slotExtend
   have hB' := eq_sub_of_add_eq (hB.symm)
   rw [hB', hbase]
 
+omit [I.Boundaryless] in
 theorem operatorFieldApplication_slotExtend_curvOpField_covGrad_unit_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (d : Tensor0SSpace 0 I x) (v0 : E) (vs : Fin (s + 0) → E) :
@@ -189,6 +191,7 @@ theorem covGrad_pureRGenuineDiffOp_unit_eval_eq_genuineDiffCurv_add_spectator
     operatorFieldApplication_slotExtend_curvOpField_covGrad_unit_eval (I := I) (M := M) g s S x d v0 vs
   rw [hlhs, happ, Tensor0SSpace.toModel_add, add_apply, hterm2]
 
+omit [I.Boundaryless] in
 theorem operatorFieldApplication_covGrad_covGrad_curvOpField_eq_covGrad_genuineDiffCurv_sub_slotExtend
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1 + 1)
@@ -209,6 +212,7 @@ theorem operatorFieldApplication_covGrad_covGrad_curvOpField_eq_covGrad_genuineD
   rw [hgds] at hB
   exact (eq_sub_of_add_eq hB.symm)
 
+omit [I.Boundaryless] in
 theorem operatorFieldApplication_slotExtend_covGrad_curvOpField_covGrad_unit_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (d : Tensor0SSpace 0 I x) (v0 : E) (vs : Fin (s + 0 + 1) → E) :

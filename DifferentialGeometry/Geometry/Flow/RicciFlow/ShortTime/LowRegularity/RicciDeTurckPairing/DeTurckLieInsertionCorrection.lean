@@ -246,7 +246,7 @@ private theorem cometricRaiseSlot0Field_sub
     cometricRaiseSlot0Field_toSection]
   rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem slotInsert_deTurckLieInsertionCorrectionEndomorphism
     (g gm g_bg : SmoothRiemannianMetric I M) :
     slotInsertEndoCc (I := I) (M := M) g 0

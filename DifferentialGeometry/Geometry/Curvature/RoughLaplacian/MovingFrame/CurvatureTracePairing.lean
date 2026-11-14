@@ -29,6 +29,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [I.Boundaryless] in
 theorem tensorL2Inner_GcurvSection_covGrad_eq_pureRGenuineDiffOp
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1)
@@ -40,6 +41,7 @@ theorem tensorL2Inner_GcurvSection_covGrad_eq_pureRGenuineDiffOp
         (covGrad (I := I) (M := M) g 0 s S).toFun := by
   rw [pureRGenuineDiffOp0_eq_GcurvSection (I := I) (M := M) g s S]
 
+omit [I.Boundaryless] in
 theorem exists_GcurvSection_eq_operatorFieldApplication_curvatureOpField
     (g : SmoothRiemannianMetric I M) :
     ∃ Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0),

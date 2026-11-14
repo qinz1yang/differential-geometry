@@ -117,7 +117,7 @@ private theorem ricciDefect_value_local (g : SmoothRiemannianMetric I M) (r t : 
   rw [hW]
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma ricciDefect_toSection_add (g : SmoothRiemannianMetric I M) (r t : ℕ)
     (W₁ W₂ : SmoothCcTensor g r t) (x : M) :
     (iteratedCovGrad g r t 2 (W₁ + W₂) -
@@ -381,7 +381,7 @@ private theorem bracket_sub_sub_add
     x - (y - c) = (x - y) + c := by
   abel
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem headDifferenceDrop_bracket (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (RA_s : HomTensorRSField (E := E) (M := M) r s (s + 2) I)
     (RA_s1 : HomTensorRSField (E := E) (M := M) r (s + 1) (s + 3) I)

@@ -259,7 +259,7 @@ private lemma deTurckLieConnectionDifferenceDerivativeSymCc_unitModel_apply (g�
     show (Equiv.swap (0 : Fin 4) 1) 2 = 2 from by decide,
     show (Equiv.swap (0 : Fin 4) 1) 3 = 3 from by decide]
 
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 lemma iteratedCovGrad_positive_cometricDoubleTraceField_eq_zero (g₀ : SmoothRiemannianMetric I M) (s m : ℕ) :
     iteratedCovGrad (I := I) g₀ (s + 2) s (m + 1)
       (cometricDoubleTraceField (I := I) g₀ s) = 0 := by

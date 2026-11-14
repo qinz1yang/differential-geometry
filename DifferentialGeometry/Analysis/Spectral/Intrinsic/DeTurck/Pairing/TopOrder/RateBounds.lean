@@ -216,7 +216,7 @@ theorem exists_ricciDeTurck_pairing_coefficient_decomposition
       g g_bg W hWsymm hdelta_lt hdelta x v w hs
     rw [hslope, hnormal s hscc]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem edge_lap_smul
     (g : SmoothRiemannianMetric I M) (c : Real)
     (W : SmoothCcTensor g 0 2) :

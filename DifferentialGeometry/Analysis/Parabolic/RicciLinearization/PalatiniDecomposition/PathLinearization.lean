@@ -399,7 +399,7 @@ private lemma metricDiffCovDeriv_metricPerturbationPath_affine
     hval (Y x) ((leviCivitaConnection (I := I) gs0).toFun (fun b => Z b) x (X x))]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma connectionDifference_metricPerturbationPath_inner_koszul
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)

@@ -121,7 +121,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le
   nlinarith [Real.sq_sqrt hA0, Real.sqrt_nonneg A]
 
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_iteratedCovGrad_rsDomDomCongrSection
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (σ : Equiv.Perm (Fin s))
     (S : SmoothCcTensor g r s) (i : ℕ) :

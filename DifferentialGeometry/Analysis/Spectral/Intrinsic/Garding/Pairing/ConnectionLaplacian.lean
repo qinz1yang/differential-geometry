@@ -61,7 +61,7 @@ private noncomputable def pointInnerRight
   map_zero' := tensorInnerPointwise_zero_right (I := I) (M := M) g r s x S
   map_add' := tensorInnerPointwise_add_right (I := I) (M := M) g r s x S
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmooth_l2Inner_selfAdjoint
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) :
     tensorL2Inner (I := I) (M := M) g r s
@@ -83,7 +83,7 @@ theorem oneMinusConnLapSmooth_l2Inner_selfAdjoint
       (rawTensorConnLapSmooth (I := I) g r s v)]
   rw [rawTensorConnLapSmooth_l2Inner_selfAdjoint (I := I) (M := M) g r s T v]
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmooth_l2Inner_eq_add_covGrad
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (A B : SmoothCcTensor g r s) :
     tensorL2Inner (I := I) (M := M) g r s
@@ -224,7 +224,7 @@ theorem connLapIter_map_add (g : SmoothRiemannianMetric I M) (r s j : ℕ)
       oneMinusConnLapSmoothIter_succ, ih, oneMinusConn_add (I := I) (M := M) g r s]
 
 omit [BoundarylessManifold I M] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem covGrad_oneMinus (g : SmoothRiemannianMetric I M) (s : ℕ)
     (S : SmoothCcTensor g 0 s) :
     covGrad (I := I) (M := M) g 0 s

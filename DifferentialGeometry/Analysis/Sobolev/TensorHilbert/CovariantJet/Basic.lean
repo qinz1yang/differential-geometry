@@ -41,7 +41,7 @@ theorem covariantJetNormSq_nonneg
   Finset.sum_nonneg fun _ _ => sq_nonneg _
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_smul
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (c : ℝ) (S : SmoothCcTensor g r s) :
@@ -61,7 +61,7 @@ theorem covariantJetNormSq_smul
     c S
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_add_le
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (S V : SmoothCcTensor g r s) :
@@ -86,7 +86,7 @@ theorem covariantJetNormSq_add_le
     S V
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_sub_le
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (S V : SmoothCcTensor g r s) :
@@ -111,7 +111,7 @@ theorem covariantJetNormSq_sub_le
     S V
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_neg
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (S : SmoothCcTensor g r s) :
@@ -157,7 +157,7 @@ theorem covariantJetNormSq_zero
   rw [iteratedCovGrad_zero_section, norm_zero, zero_pow (by norm_num)]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_sum_four_le
     (g : SmoothRiemannianMetric I M) {r s m : ℕ}
     (A B C D : SmoothCcTensor g r s) (X : ℝ)
@@ -221,7 +221,7 @@ theorem covariantJetNormSq_sum_four_le
   nlinarith [hbound, sq_nonneg X]
 
 omit [CompactSpace M] in
-omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covariantJetNormSq_sum_six_le
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (t1 t2 t3 t4 t5 t6 : SmoothCcTensor g r s) {K : ℝ}

@@ -36,7 +36,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem rawTensorConnLapSmooth_scalarCc_const (g : SmoothRiemannianMetric I M) (c : ℝ) :
     rawTensorConnLapSmooth g 0 0 (scalarCc g ⟨fun _ => c, contMDiff_const⟩) = 0 := by
   let zeta : C^∞⟮I, M; ℝ⟯ := ⟨fun _ => c, contMDiff_const⟩

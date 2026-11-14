@@ -199,6 +199,7 @@ theorem lapDiff_graph_mem_closure
   refine ⟨v, Prod.ext rfl ?_⟩
   exact (hs v).symm
 
+omit [BoundarylessManifold I M] in
 theorem lapDiff_pairing_mem_closure
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)

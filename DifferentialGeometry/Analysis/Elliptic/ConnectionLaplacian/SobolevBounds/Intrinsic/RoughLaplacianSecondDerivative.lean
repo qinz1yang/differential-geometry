@@ -43,7 +43,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem secondCovDeriv_unit_frame_fiberNormSq_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : Integral.L2.SmoothCcTensor g 0 s) (x : M)
     (i : Fin (Module.finrank ℝ E)) :

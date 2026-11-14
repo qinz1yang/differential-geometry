@@ -171,7 +171,7 @@ noncomputable def covGradRoughLapCurvCovariantTensor
     covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s T₀)
 
 omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 lemma covGrad_rawConnLap_unit_eval_curry_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T₀ : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :

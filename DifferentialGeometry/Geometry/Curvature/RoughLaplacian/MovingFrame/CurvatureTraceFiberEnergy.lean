@@ -224,7 +224,7 @@ private lemma frame_field_energy_eq_sum_trace_fiberNormSq
   exact (riemannianFiberNormSq_eq_sum_toModel_sq (I := I) (M := M) g s x (Tr a)
     e hn horth).symm
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 theorem genuineTrace_le_of
     (g : SmoothRiemannianMetric I M) (s : ℕ) {C : ℝ} (hC_nonneg : 0 ≤ C)
     (hC_bound : ∀ (x : M) (v w : TangentSpace I x) (T : TensorRSSpace 0 s I x),

@@ -89,7 +89,7 @@ def metricDependentLowOrderAction (g g1 g_bg : SmoothRiemannianMetric I M)
     (metricDependentZeroOrderCoefficient (I := I) (M := M) g g1 g_bg)
     (metricDependentFirstOrderCoefficient (I := I) (M := M) g g1 g_bg) W
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem lowOrderZeroCoefficient_eq_background_add_metricDependent
     (g g1 g_bg : SmoothRiemannianMetric I M) :
     let A0 :=

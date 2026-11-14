@@ -1299,7 +1299,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
         hone (hKc_nn i)
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 lemma tsmConvex_jet_eq (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2) (s : ℝ) (j : ℕ) :
     iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s) =

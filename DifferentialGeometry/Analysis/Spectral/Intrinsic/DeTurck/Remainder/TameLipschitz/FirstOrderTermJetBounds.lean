@@ -415,7 +415,7 @@ private lemma pAO_lieFirstOrderKappa_eq_neg_lieCorrectionZeroKappa (g₀ g₁ g_
   rw [map_neg (g₁.inner x), neg_apply]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma pAO_normSq_iteratedCovGrad_lieFirstOrderKappa_eq (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (q : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 0 3 q

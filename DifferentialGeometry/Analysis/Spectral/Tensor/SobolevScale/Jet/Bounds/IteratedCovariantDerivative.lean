@@ -71,7 +71,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem iteratedCovGrad_comp_norm_rs
     (g₀ : SmoothRiemannianMetric I M) {r : ℕ} (s j i : ℕ)
     (S : SmoothCcTensor g₀ r s) :
@@ -133,7 +133,7 @@ theorem sum_iteratedCovGrad_covGrad_le_four_jet
           (iteratedCovGrad_comp_norm_rs (I := I) (M := M) (r := r) g s 1 2 S)]
   norm_num
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem grad_inner_eq_h1
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :

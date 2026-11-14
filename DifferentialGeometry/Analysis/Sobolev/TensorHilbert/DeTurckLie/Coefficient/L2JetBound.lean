@@ -46,7 +46,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckLieCovariantDerivativeInsertionField_eq_endoSlotZero_add_reindexCoefficientInputSlots
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg =
@@ -836,6 +836,7 @@ theorem deTurckLieCoeffField_metricPerturbationPath_riemannianFiberNormSq_order0
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg).toSection x)
   linarith [hadd, ha, hb]
 
+omit [I.Boundaryless] in
 private theorem normSq_iteratedCovGrad_deTurckLieCoeff_le (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 2 2 i (deTurckLieCoeffField (I := I) (M := M) g₀ g₁ g_bg)‖ ^ 2 ≤
       2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i (deTurckLieConnectionDifferenceDerivCoeffField

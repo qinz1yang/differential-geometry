@@ -28,7 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem sum_iteratedCovGrad_comp_sq_le_sum_range (g : SmoothRiemannianMetric I M) (r s m p : ℕ)
     (Ψ : SmoothCcTensor g r s) :
     (∑ l ∈ Finset.range (p + 1),

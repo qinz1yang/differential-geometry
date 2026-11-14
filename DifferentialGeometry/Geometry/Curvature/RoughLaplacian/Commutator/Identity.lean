@@ -65,7 +65,7 @@ lemma tensor03_ext_unit {x : M}
   rw [map_smul, map_smul, h]
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma curry_unitGradField_eq (g : SmoothRiemannianMetric I M)
     (T₀ : SmoothCcTensor g 0 2) (y : M) (w : TangentSpace I y) :
     tensor0SCurry (I := I) (M := M) 2 y (unitGradField (I := I) (M := M) g T₀ y) w =
@@ -77,7 +77,7 @@ lemma curry_unitGradField_eq (g : SmoothRiemannianMetric I M)
   exact curry_covGrad_unit_eval (I := I) (M := M) g 2 T₀ y w
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma curry_covGrad_unit_eval_two (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 2) (x : M) (w : TangentSpace I x) :
     tensor0SCurry (I := I) (M := M) 2 x

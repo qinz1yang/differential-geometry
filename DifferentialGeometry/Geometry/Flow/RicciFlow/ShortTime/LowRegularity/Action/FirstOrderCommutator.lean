@@ -47,6 +47,7 @@ theorem covariantJetNormSq_nonneg
     0 ≤ covariantJetNormSq (I := I) (M := M) g m S :=
   Finset.sum_nonneg fun _ _ => sq_nonneg _
 
+omit [BoundarylessManifold I M] in
 private theorem firstOrderAction_jet_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g) :

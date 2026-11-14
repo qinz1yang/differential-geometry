@@ -809,7 +809,7 @@ private lemma centredFrame_proj_principal_eq_invGramPrincipalSum
   simp only [hP_def]
   rw [chartProjCLM_apply]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private lemma rawConnLap_chartα_minus_invGramPrincipalSum_smooth_coeff_form
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))

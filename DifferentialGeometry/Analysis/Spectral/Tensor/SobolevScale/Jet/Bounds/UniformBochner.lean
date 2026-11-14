@@ -86,7 +86,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 private theorem rawLap_le_secGrad_dim
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     ‖rawTensorConnLapSmooth (I := I) g₀ 0 s S‖ ≤
@@ -423,7 +423,7 @@ theorem roughLapComm_uniform
         ≤ Fc p * fullSum + Cm (p + 1) * fullSum := add_le_add harm1 harm2
       _ = (Fc p + Cm (p + 1)) * fullSum := hfinal
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem rawConnLapIter_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)

@@ -63,6 +63,7 @@ theorem tensorL2Inner_covGrad_operatorFieldComposition_eq_add (g : SmoothRiemann
     (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) A1 T)
     (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) A2 T)
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_operatorFieldComposition_covGrad_covGrad_eq_neg (g : SmoothRiemannianMetric I M)
     (a c : ℕ) (Φ : SmoothCcTensor g c c) (S : SmoothCcTensor g a c) :
     tensorL2Inner (I := I) (M := M) g a (c + 1)
@@ -85,6 +86,7 @@ theorem tensorL2Inner_operatorFieldComposition_covGrad_covGrad_eq_neg (g : Smoot
   rw [hgreen] at hsplit
   linarith [hsplit]
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_operatorFieldComposition_slotExtend_input_covGrad_eq (g : SmoothRiemannianMetric I M)
     (a b c : ℕ) (Φ : SmoothCcTensor g b c) (X : SmoothCcTensor g a b)
     (V : SmoothCcTensor g a c) :
@@ -108,6 +110,7 @@ theorem tensorL2Inner_operatorFieldComposition_slotExtend_input_covGrad_eq (g : 
   rw [hgreen] at hsplit
   linarith [hsplit]
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_rawConnLap_operatorFieldComposition_eq_neg_covGrad_split (g : SmoothRiemannianMetric I M)
     (a b c : ℕ) (A : SmoothCcTensor g a c) (Φ : SmoothCcTensor g b c)
     (W : SmoothCcTensor g a b) :

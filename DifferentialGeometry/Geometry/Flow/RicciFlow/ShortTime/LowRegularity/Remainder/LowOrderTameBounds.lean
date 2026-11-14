@@ -69,7 +69,7 @@ theorem convex_h2_jet (g₀ : SmoothRiemannianMetric I M) :
     exists_convexPerturbation_covariantJetNormSq_le (I := I) (M := M) g₀ 2
   exact ⟨C, hC, hjet⟩
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet_add
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (X Y : SmoothCcTensor g r s) (a b : ℝ)
@@ -105,7 +105,7 @@ private theorem jet_add
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
     _ ≤ 2 * (a ^ 2 + b ^ 2) := by gcongr
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet_neg_two
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (X : SmoothCcTensor g r s) :

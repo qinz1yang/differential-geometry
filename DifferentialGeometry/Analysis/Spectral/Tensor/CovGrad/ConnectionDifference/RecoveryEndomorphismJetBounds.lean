@@ -240,7 +240,7 @@ private lemma flatTermCc_self_eq_zero (g₀ : SmoothRiemannianMetric I M) (kind 
   rw [flatTermCc_toSection, flatTermFib_self_eq_zero]
   simp
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma covGrad_sharpFlatEndoCc_self_eq_zero (g₀ : SmoothRiemannianMetric I M) :
     covGrad (I := I) (M := M) g₀ 1 1 (sharpFlatEndoCc (I := I) g₀ g₀) = 0 := by
   rw [covGrad_sharpFlatEndoCc_eq_terms (I := I) g₀ g₀]

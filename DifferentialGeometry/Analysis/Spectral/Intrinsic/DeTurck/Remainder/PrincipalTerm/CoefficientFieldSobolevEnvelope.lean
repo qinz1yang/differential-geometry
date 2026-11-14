@@ -59,7 +59,7 @@ lemma exists_iteratedCovGrad_succ_le_tensorHs_add_mul_tensorHs (g₀ : SmoothRie
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma sqrt_norm_covGrad_sum_le (g₀ : SmoothRiemannianMetric I M) (n : ℕ)
     (F : ℕ → SmoothCcTensor g₀ 0 2) :
     Real.sqrt (‖∑ i ∈ Finset.range n, F i‖ ^ 2 +

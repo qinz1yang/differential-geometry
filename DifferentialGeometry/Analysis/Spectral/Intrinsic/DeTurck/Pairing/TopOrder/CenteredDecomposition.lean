@@ -104,7 +104,7 @@ theorem ricciDeTurckTopOrderPairingCoefficientForJet_apply_eq_secondOrderDecompo
     ricciDeTurckTopOrderPairingCoefficientForJet_apply (I := I) (M := M) g T G hdelta hdeltaZ
       ricciDecompositionPermutations ricciDecompositionPairedPermutations lieDecompositionQ lieDecompositionEps s
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem ricciDeTurckTopOrderPairingCoefficientForJet_connLaplacian_identity
     (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2)
     {delta : Real}

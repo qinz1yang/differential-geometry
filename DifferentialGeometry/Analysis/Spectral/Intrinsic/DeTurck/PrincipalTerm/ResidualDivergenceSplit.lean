@@ -72,7 +72,7 @@ private lemma termResidual_model_slot1_linear {s : ℕ} {ι : Type*} (fs : Finse
       c f rest]
   exact Finset.sum_congr rfl fun j _ => by rw [hcur]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma termResidual_covDivergence_toSection (g₀ : SmoothRiemannianMetric I M)
     (s : ℕ) (V : SmoothCcTensor g₀ 0 (s + 1)) (b : M) :
     ((covDivergence (I := I) (M := M) g₀ s V).toSection b : TensorRSSpace 0 s I b) =
@@ -273,7 +273,7 @@ private lemma termResidual_term_toModel_eq (g₀ g₁ : SmoothRiemannianMetric I
     ContinuousLinearEquiv.symm_apply_apply, Fin.update_cons_zero]
   rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (u₀ : SmoothCcTensor g₀ 0 2) (b : M) (D : Tensor0SSpace 0 I b) (m : Fin 2 → E) :
     Tensor0SSpace.toModel

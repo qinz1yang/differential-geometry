@@ -303,7 +303,7 @@ private theorem grad_cc_apply
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem grad2_cc_diag
     (g : SmoothRiemannianMetric I M) (U : SmoothCcTensor g 0 0)
     (B : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) (x : M) :

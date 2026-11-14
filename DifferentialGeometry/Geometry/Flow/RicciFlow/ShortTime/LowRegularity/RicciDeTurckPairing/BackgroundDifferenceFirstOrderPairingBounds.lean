@@ -1783,7 +1783,7 @@ theorem cometricRaiseSlot0Field_add_at_zero
     cometricRaiseSlot0Field_toSection]
   rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem slotInsertEndoCc_zero_deTurckInsertionCorrectionEndomorphism
     (g gm g_bg : SmoothRiemannianMetric I M) :
     slotInsertEndoCc (I := I) (M := M) g 0
@@ -1895,7 +1895,7 @@ private theorem exists_deTurckVectorFieldCovector_backgroundDifference_pairing_s
       ring
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_eq
     (g g_bg gm : SmoothRiemannianMetric I M) :
     deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gm g_bg -
@@ -2076,6 +2076,7 @@ theorem exists_deTurckLieInsertionCorrection_pairing_firstOrder_bound
       dsimp only [K]
       ring
 
+omit [BoundarylessManifold I M] in
 private theorem exists_operatorFieldComposition_covariantJetNormSq_one_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
@@ -2108,6 +2109,7 @@ private theorem exists_operatorFieldComposition_covariantJetNormSq_one_bound
     _ = (C * A * B) ^ 2 := by
       simp only [mul_pow, hCsq]
 
+omit [BoundarylessManifold I M] in
 private theorem exists_operatorFieldComposition_difference_covariantJetNormSq_one_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
@@ -2185,7 +2187,7 @@ private theorem exists_operatorFieldComposition_difference_covariantJetNormSq_on
       dsimp only [Q]
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem ccTensor02SymmCovGrad3_sub
     (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2) :
     ccTensor02SymmCovGrad3 (I := I) (M := M) g (T - U) =

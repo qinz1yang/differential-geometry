@@ -48,7 +48,7 @@ def deTurckVectorFieldCovariantDerivativeEndomorphismSection (g₁ g_bg : Smooth
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 @[simp] lemma deTurckVectorFieldCovariantDerivativeEndomorphismSection_apply (g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     deTurckVectorFieldCovariantDerivativeEndomorphismSection (I := I) (M := M) g₁ g_bg x =
       deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x := rfl

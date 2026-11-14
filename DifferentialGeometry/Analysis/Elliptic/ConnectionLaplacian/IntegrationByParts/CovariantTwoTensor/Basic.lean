@@ -276,7 +276,7 @@ lemma divergence_g_eq_smoothOrthoFrame_trace
       chartBasisVecFiber_self (I := I) b n, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
       DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma tangentSectionAction_inner_dirichletVF
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (b : M) :

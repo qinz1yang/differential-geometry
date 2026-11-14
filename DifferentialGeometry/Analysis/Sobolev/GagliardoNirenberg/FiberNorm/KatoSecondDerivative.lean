@@ -456,7 +456,7 @@ theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le_rs
           ((covGrad (I := I) (M := M) g r p Q).toSection x) := by rw [hframe]; ring
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem prependCovGradSlot_fiberNormSq_frame_sum_rs
     (g : SmoothRiemannianMetric I M) (r t : ℕ) (ζ : C^∞⟮I, M; ℝ⟯)
     (S : Integral.L2.SmoothCcTensor g r t) (x : M) :

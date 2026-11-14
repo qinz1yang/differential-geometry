@@ -146,7 +146,7 @@ private lemma perDir_integrable_of_continuous
   DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
     (I := I) g hf (HasCompactSupport.of_compactSpace _)
 
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem tensorCovDerivPointwiseInner_eq_perDirCross_sum_on_support
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M) {b : M}
@@ -184,6 +184,7 @@ private theorem tensorCovDerivPointwiseInner_eq_perDirCross_sum_on_support
       (chartFrameNormGlobalSmooth (I := I) (M := M) g α i) b]
   rfl
 
+omit [BoundarylessManifold I M] in
 private theorem integral_pou_perDirCross_eq
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M)

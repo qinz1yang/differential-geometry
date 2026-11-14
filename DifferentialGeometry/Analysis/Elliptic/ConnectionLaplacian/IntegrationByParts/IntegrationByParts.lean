@@ -282,7 +282,7 @@ theorem covDivLift_eq (g : SmoothRiemannianMetric I M)
     Tensor0SSpace.toModel (covDiv0SField (I := I) g V x)
   rw [covDivLift_unit]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covGradLift_eq (g : SmoothRiemannianMetric I M)
     (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) :

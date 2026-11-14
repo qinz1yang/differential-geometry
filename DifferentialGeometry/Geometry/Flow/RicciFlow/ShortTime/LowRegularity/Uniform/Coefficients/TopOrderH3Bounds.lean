@@ -321,7 +321,7 @@ private theorem endo_slot_five_jet
         (endo_slot_three_jet (I := I) (M := M) g P n) (sq_nonneg _)
     _ = _ := by ring
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem double_trace_jet_four
     (g : SmoothRiemannianMetric I M) (p : ℕ) :
     (∑ j ∈ Finset.range 4,
@@ -782,7 +782,7 @@ private theorem mono_ext_pointwise
   exact slot_iter_pointwise (I := I) (M := M) g r s A x w
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet_four_add
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A B : SmoothCcTensor g r s) :
@@ -814,7 +814,7 @@ private theorem jet_four_add
       rw [← Finset.mul_sum, Finset.sum_add_distrib]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet_four_smul
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (a : ℝ) (A : SmoothCcTensor g r s) :
@@ -830,7 +830,7 @@ private theorem jet_four_smul
   rw [sq_abs]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem reindex_jet_four_eq
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A : SmoothCcTensor g r s) (e : Equiv.Perm (Fin r)) :

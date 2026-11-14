@@ -191,7 +191,7 @@ def ricciCovariantDerivativeConnectionDifferenceKernel (g gm : SmoothRiemannianM
     ricDer1 (I := I) (M := M) g gm
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank Real E)] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem ricciKer_split (g gm : SmoothRiemannianMetric I M) :
     linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g gm =
       ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gm +
@@ -548,7 +548,7 @@ private lemma ricInterior_eval (s : Nat) (x : M)
   rfl
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank Real E)] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem covConnRaise_eq (g gm : SmoothRiemannianMetric I M) :
     covGrad (I := I) (M := M) g 1 2 (connectionDifferenceSection (I := I) gm g) =
       cometricRaiseSlot0Field (I := I) (M := M) g 2

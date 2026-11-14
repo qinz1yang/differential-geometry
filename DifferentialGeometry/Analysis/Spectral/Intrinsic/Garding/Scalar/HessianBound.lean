@@ -73,6 +73,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+omit [BoundarylessManifold I M] in
 private theorem rawLap_repr_delta
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)

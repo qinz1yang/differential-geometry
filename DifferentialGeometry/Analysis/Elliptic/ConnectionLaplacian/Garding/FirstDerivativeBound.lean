@@ -44,6 +44,7 @@ lemma tensorL2Norm_sq_toFun
   rw [tensorL2Norm_def]
   exact Real.sq_sqrt (tensorL2Inner_nonneg (I := I) (M := M) g r s S.toFun)
 
+omit [BoundarylessManifold I M] in
 lemma tensorL2Inner_covGrad_self_eq_neg_rawConnLap_inner
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     tensorL2Inner (I := I) (M := M) g 0 (2 + 1)

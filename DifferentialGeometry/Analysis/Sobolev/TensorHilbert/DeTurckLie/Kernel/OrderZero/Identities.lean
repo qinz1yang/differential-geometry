@@ -82,7 +82,7 @@ def deTurckLieCovariantDerivativeInsertionField (g₀ g₁ g_bg : SmoothRiemanni
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 @[simp] theorem deTurckLieCovariantDerivativeInsertionField_toSection
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     (deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg).toSection x =

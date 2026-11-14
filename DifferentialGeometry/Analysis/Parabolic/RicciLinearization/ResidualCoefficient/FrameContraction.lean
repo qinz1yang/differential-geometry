@@ -650,7 +650,7 @@ theorem decompositionKernelContractionField_zero_argument (g₀ g₁ : SmoothRie
   rw [show (0 : SmoothCcTensor g₀ 2 2) + 0 - 0 - 0 = 0 from by abel, smul_zero]
 
 omit [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem decompositionKernelContractionField_zero_weight (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ₁ σ₂ σ₃ σ₄ : Equiv.Perm (Fin 4)) :
     decompositionKernelContractionField (I := I) (M := M) g₀ g₁

@@ -81,7 +81,7 @@ private theorem mixed_grid_sum_const_le (k : ℕ) (c : ℝ) (hc : 0 ≤ c) :
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma jetTowerSum_add_le (g₀ : SmoothRiemannianMetric I M) (r s n : ℕ)
     (A B : SmoothCcTensor g₀ r s) :
     (∑ i ∈ Finset.range n, ‖iteratedCovGrad (I := I) g₀ r s i (A + B)‖ ^ 2) ≤

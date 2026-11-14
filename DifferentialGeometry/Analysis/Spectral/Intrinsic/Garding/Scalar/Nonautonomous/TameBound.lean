@@ -443,6 +443,7 @@ theorem scalar_flux_split
   rw [scalar_trace_factor, hdiv]
   abel
 
+omit [BoundarylessManifold I M] in
 theorem cc_pair_split
     (q h : SmoothRiemannianMetric I M) (X U : SmoothCcTensor q 0 0) :
     tensorL2Inner (I := I) (M := M) q 0 0
@@ -522,6 +523,7 @@ theorem cc_pair_split
   rw [← hB]
   linarith only [hgreen]
 
+omit [BoundarylessManifold I M] in
 theorem cc_principal_pair
     (q h : SmoothRiemannianMetric I M)
     (k : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
@@ -793,7 +795,7 @@ noncomputable def scalarLapDiffCc
       (iteratedCovGrad (I := I) q 0 0 1 U)
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem scalarLapDiff_add
     (q h : SmoothRiemannianMetric I M) (U V : SmoothCcTensor q 0 0) :
     scalarLapDiffCc (I := I) q h (U + V) =
@@ -802,7 +804,7 @@ theorem scalarLapDiff_add
   abel
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem scalarLapDiff_smul
     (q h : SmoothRiemannianMetric I M) (c : ℝ) (U : SmoothCcTensor q 0 0) :
     scalarLapDiffCc (I := I) q h (c • U) = c • scalarLapDiffCc (I := I) q h U := by

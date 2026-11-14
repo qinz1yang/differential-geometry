@@ -227,7 +227,7 @@ private theorem ins5Jet (g : SmoothRiemannianMetric I M)
         (mul_le_mul_of_nonneg_left (ins3Jet (I := I) (M := M) g P) hfr) hfr
     _ = _ := by ring
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem dtJet (g : SmoothRiemannianMetric I M) (p : ℕ) :
     (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g (p + 2) p j
@@ -459,7 +459,7 @@ private theorem ptDiag (gBase g : SmoothRiemannianMetric I M) {Λ : ℝ}
     (pow_nonneg (Nat.cast_nonneg _) (p + 6))
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem iteratedCovGradNormSq_add_le (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A B : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range 3,

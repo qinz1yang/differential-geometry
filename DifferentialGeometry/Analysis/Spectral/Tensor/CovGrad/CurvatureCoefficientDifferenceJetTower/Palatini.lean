@@ -137,7 +137,7 @@ lemma covectorExtensionSection_self (g₀ : SmoothRiemannianMetric I M) (x : M)
   rw [smoothExtensionTangent_eq (I := I) x (inverseMetricSharpFib (I := I) g₀ x om)]
   exact g0FlatCLM_inverseMetricSharpFib (I := I) g₀ x om
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma palatini_covGradQuadratic_toModel
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) (om : Tensor0SSpace 1 I x)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :

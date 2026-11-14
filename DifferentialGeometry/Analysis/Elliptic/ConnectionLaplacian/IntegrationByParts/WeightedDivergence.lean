@@ -123,6 +123,7 @@ private theorem covDivergence_unit_of_eventuallyEq
     (smoothOrthoFrame (I := I) g x i x)
     (Fin.cons (smoothOrthoFrame (I := I) g x i x) slots)
 
+omit [BoundarylessManifold I M] in
 private theorem integral_weighted_covDivergence_eq_neg_covGrad
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (χ : C^∞⟮I, M; ℝ⟯) (T : SmoothCcTensor g 0 s) (V : SmoothCcTensor g 0 (s + 1)) :

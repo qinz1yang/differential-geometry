@@ -70,7 +70,7 @@ private noncomputable def covApplyCcSec (r t : ℕ) (W : SmoothCcTensor g r t)
     covApplyRS_contMDiff (I := I) g r t W.toSection.contMDiff_toFun hY
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma curried_covGrad_apply_eq_tensorCovDerivAt_apply (r t : ℕ)
     (W : SmoothCcTensor g r t)
     (w : Cₛ^∞⟮I; Tensor0SModel r ℝ E, (fun z : M => Tensor0SSpace r I z)⟯)

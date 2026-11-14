@@ -478,6 +478,7 @@ theorem topOrderBilinearPairing_inner (g gm : SmoothRiemannianMetric I M)
   rw [SmoothCcTensor.inner_def, SmoothCcTensor.inner_def]
   exact topOrderBilinearPairing_l2 (I := I) (M := M) g gm P V G σ
 
+omit [BoundarylessManifold I M] in
 theorem topOrderBilinearPairing_green (g gm : SmoothRiemannianMetric I M)
     (P U V : SmoothCcTensor g 0 2) (σ : Equiv.Perm (Fin 4)) :
     Inner.inner Real V

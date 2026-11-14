@@ -1122,6 +1122,7 @@ theorem ricciDeTurckTopOrderPairing_inner
     real_inner_smul_left, real_inner_smul_right]
   simp_rw [topOrderPairing_inner (I := I) (M := M) g]
 
+omit [BoundarylessManifold I M] in
 theorem ricciDeTurckTopOrderPairing_green
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {delta : Real}

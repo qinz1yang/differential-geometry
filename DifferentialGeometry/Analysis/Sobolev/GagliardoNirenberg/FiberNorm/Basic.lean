@@ -57,7 +57,7 @@ private noncomputable def lpFiberJetLadder
 
 section SecondOrderInterpCore
 
-omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem secondCovDeriv_frame_diag_fiberNormSq_sum_le
     (g : SmoothRiemannianMetric I M) (m : ℕ)
     (w : Integral.L2.SmoothCcTensor g 0 m) (x : M) :
@@ -330,7 +330,7 @@ private theorem rawConnLap_innerWith_sqrt_finrank_bound
     _ = Real.sqrt (Module.finrank ℝ E : ℝ) * Real.sqrt aw * Real.sqrt cw := by ring
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem prependCovGradSlot_fiberNormSq_frame_sum
     (g : SmoothRiemannianMetric I M) (t : ℕ) (ζ : C^∞⟮I, M; ℝ⟯)
     (S : Integral.L2.SmoothCcTensor g 0 t) (x : M) :
@@ -384,7 +384,7 @@ private theorem prependCovGradSlot_fiberNormSq_frame_sum
   ring
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem mfderiv_riemannianFiberNormSq_eq_two_mul_covDeriv_inner
     (g : SmoothRiemannianMetric I M) (p : ℕ)
     (Q : Integral.L2.SmoothCcTensor g 0 p) (x : M) (v : TangentSpace I x) :

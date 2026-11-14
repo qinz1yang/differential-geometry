@@ -67,7 +67,7 @@ private theorem selfTraceC_nonneg (i : ℕ) :
     positivity
   · simp [selfTraceC, hi]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem doubleTrace_grid
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x

@@ -234,7 +234,7 @@ theorem cometricDoubleTraceCoefficient_operatorFieldApplication_sub_eq_gInvDiffC
       ((Module.finBasis ℝ E).cDualBasis k)]
   exact hkey
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem connLapCometric_g1_sub_g0_eq_gInvDiffContraction
     (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (x : M) (v : Fin 2 → E) :

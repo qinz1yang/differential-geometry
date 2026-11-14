@@ -115,7 +115,7 @@ private lemma grid_step_bound_dbRS (j : ℕ) (a b d : ℝ)
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp g c) (j : ℕ) :
     ∀ (p r : ℕ) (W : SmoothCcTensor g c r) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g c ((r + p) + j) x

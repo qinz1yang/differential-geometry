@@ -70,7 +70,7 @@ private theorem lieCorrectionZeroPureDT_eq_pureTrace_local
       pureTrace (I := I) (M := M) g₀ g₁ p := rfl
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem h2Jet_smul
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (a : ℝ) (W : SmoothCcTensor g r s) :

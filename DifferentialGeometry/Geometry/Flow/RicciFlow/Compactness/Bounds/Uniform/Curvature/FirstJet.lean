@@ -549,7 +549,7 @@ private theorem jet1_norm_le
     _ = Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * K := by
       rw [Real.sqrt_mul (by positivity), Real.sqrt_sq hK]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem uniformRmOpOne_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hΛ : 1 ≤ Λ)

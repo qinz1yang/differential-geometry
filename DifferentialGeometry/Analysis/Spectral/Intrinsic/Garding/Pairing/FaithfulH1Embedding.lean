@@ -234,18 +234,21 @@ theorem TensorH1ComplToTensorL2_injective_of_green
   rw [hA] at this
   exact this
 
+omit [BoundarylessManifold I M] in
 theorem TensorH1ComplToTensorL2_injective_two
     (g : SmoothRiemannianMetric I M) :
     Function.Injective (TensorH1ComplToTensorL2 (I := I) (M := M) g 0 2) :=
   TensorH1ComplToTensorL2_injective_of_green (I := I) (M := M) g 2
     (loweringIntertwiner_two (I := I) (M := M) g)
 
+omit [BoundarylessManifold I M] in
 theorem TensorH1ComplToTensorL2_injective_three
     (g : SmoothRiemannianMetric I M) :
     Function.Injective (TensorH1ComplToTensorL2 (I := I) (M := M) g 0 3) :=
   TensorH1ComplToTensorL2_injective_of_green (I := I) (M := M) g 3
     (loweringIntertwiner_three (I := I) (M := M) g)
 
+omit [BoundarylessManifold I M] in
 theorem smoothEigen_h1_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx

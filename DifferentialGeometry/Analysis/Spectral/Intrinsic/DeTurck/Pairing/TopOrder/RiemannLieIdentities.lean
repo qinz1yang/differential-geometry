@@ -36,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannTopOrderPairing_cancellation
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2)
     (C₀ : SmoothCcTensor g 2 2) (C₂ : SmoothCcTensor g 4 2)
@@ -81,6 +81,7 @@ theorem deTurckLieTopOrderPairing_inner
     real_inner_smul_left, real_inner_smul_right]
   simp_rw [topOrderPairing_inner (I := I) (M := M) g]
 
+omit [BoundarylessManifold I M] in
 theorem deTurckLieTopOrderPairing_green
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {delta : Real}

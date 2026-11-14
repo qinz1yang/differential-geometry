@@ -42,7 +42,7 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem sum_iteratedCovGrad_norm_sq_two_smul
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W : SmoothCcTensor g r s) :
@@ -61,7 +61,7 @@ private theorem sq_sum_four_le (x y z w : ℝ) :
   nlinarith [sq_nonneg (x - y), sq_nonneg (x - z), sq_nonneg (x - w),
     sq_nonneg (y - z), sq_nonneg (y - w), sq_nonneg (z - w)]
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet_sum2
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W Z : SmoothCcTensor g r s) (A B : ℝ)
@@ -98,7 +98,7 @@ private theorem jet_sum2
     _ ≤ 2 * (A ^ 2 + B ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hW hZ) (by norm_num)
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet_add4
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (A B C D : SmoothCcTensor g r s) (a b c d : ℝ)
@@ -179,7 +179,7 @@ private theorem jet_add4
     _ ≤ 4 * (4 * a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) := by
       gcongr
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet_add5
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (A B C D F : SmoothCcTensor g r s) (a b c d f : ℝ)
@@ -276,7 +276,7 @@ private theorem jet_add5
     _ ≤ 5 * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + f ^ 2) := by
       gcongr
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet_add2
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (A B : SmoothCcTensor g r s) (a b : ℝ)
@@ -1183,7 +1183,7 @@ theorem kappaSelf_h2
     sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 2 P‖,
     sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 3 P‖]
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem symm_grad3_sub
     (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2) :
     ccTensor02SymmCovGrad3 (I := I) (M := M) g (T - U) =

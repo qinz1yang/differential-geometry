@@ -509,7 +509,7 @@ private theorem scalarSmul_sub_eq {r s : ℕ} (ζ η : C^∞⟮I, M; ℝ⟯)
   rw [smul_sub, sub_smul]
   abel
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem exists_norm_covGrad_scalarCompOn_sub_le_of_isCompact
     (F : (ι → ℝ) → ℝ) {U K : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U) :

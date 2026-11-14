@@ -59,7 +59,7 @@ local instance Bridge.tensorRSNormedAddCommGroupOfRiemannianBundle
     (E := fun y : M => TensorRSSpace r s I y) x
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma iterCovGrad_unit_eq_iterCov
     (h gBase : SmoothRiemannianMetric I M) (j : ℕ) :
     (fun x : M => (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (2 + j) I x from

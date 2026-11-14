@@ -422,7 +422,7 @@ private lemma grid_step_scalar_bound_lg (kappa : ℕ → ℕ → ℝ)
     (hB.trans (mul_le_mul_of_nonneg_left hprodB (pow_nonneg (by norm_num) j)))
 
 omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem riemannianFiberNormSq_iteratedCovGrad_add_le_lg
     (g : SmoothRiemannianMetric I M) (r s j : ℕ)
     (U V : SmoothCcTensor g r s) (x : M) :

@@ -336,7 +336,7 @@ private lemma chartPushedRaw_S_k_packed_eqOn
     exact hcov_local
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma LHS_eq_covDerivComponentEuclid_S_k_packed
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)

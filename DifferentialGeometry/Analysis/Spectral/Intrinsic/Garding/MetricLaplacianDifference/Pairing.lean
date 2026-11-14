@@ -79,6 +79,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+omit [BoundarylessManifold I M] in
 theorem lapDiffCore_pair_sq
     (q h k : SmoothRiemannianMetric I M)
     (v : ScalarH2Core (I := I) (M := M) q) :

@@ -104,7 +104,7 @@ variable (g₀ g_bg : SmoothRiemannianMetric I M)
 
 omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem lieCorrectionZero_covGrad_zero (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     covGrad (I := I) (M := M) g r s (0 : SmoothCcTensor g r s) = 0 := by
   have h := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul
@@ -4072,7 +4072,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma lieCorrectionZero_smul_bounds (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (c : ℝ) (F : SmoothCcTensor g₀ r s) (Λ : ℝ) (Fn : ℕ → ℝ) (amax : ℕ)
     (h0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ r s x (F.toSection x) ≤ Λ)

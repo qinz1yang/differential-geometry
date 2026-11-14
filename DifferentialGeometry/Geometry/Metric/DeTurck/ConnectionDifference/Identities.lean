@@ -45,7 +45,7 @@ theorem connectionDifference_cocycle (g₀ g₁ g₂ : SmoothRiemannianMetric I 
   abel
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckVF_sub_eq_connectionDifference_trace
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     (deTurckVF (I := I) g₁ g_bg :
@@ -179,7 +179,7 @@ private theorem bilin_ortho_family_diag_eq_chartGram_trace
   rw [← Finset.sum_smul]
   rw [sum_famCoord_eq_chartInvGram (I := I) g hx hxsrc F hF m n]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckVF_eq_orthonormal_trace
     (g g_bg : SmoothRiemannianMetric I M) (x : M)
     (F : Fin (Module.finrank ℝ E) → TangentSpace I x)

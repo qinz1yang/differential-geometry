@@ -64,7 +64,7 @@ lemma norm_TensorH1ComplToTensorL2_apply_le
     exact SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) a
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma denseRange_smoothToTensorH1Compl
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     DenseRange (smoothToTensorH1Compl (I := I) (M := M) g r s) := by

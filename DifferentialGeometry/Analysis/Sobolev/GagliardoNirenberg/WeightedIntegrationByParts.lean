@@ -114,6 +114,7 @@ private theorem weightedCovIBP_regularizedSqrt_bound
         (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg (by norm_num) ha) hc))
 
 
+omit [BoundarylessManifold I M] in
 private theorem weightedCovIBP_lpFiberJet_arbitraryExponent_regularityIneq_rs
     (g : SmoothRiemannianMetric I M) (p : ℝ) (_hp : 1 < p) (m r : ℕ)
     (w : Integral.L2.SmoothCcTensor g r m) (ε : ℝ) (_hε : 0 < ε) :

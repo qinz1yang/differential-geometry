@@ -179,7 +179,7 @@ noncomputable def revJetThreeC (Λ : ℝ) : ℝ :=
   Real.sqrt (Λ ^ 5) * (D * Real.sqrt (Module.finrank ℝ E : ℝ))
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem reverseJetThree
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)
@@ -990,7 +990,7 @@ private theorem wOmega_trace
       (unitZeroSec (I := I) (M := M) x))
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_neg
     (g : SmoothRiemannianMetric I M) (r s j : ℕ)
     (W : SmoothCcTensor g r s) (x : M) :

@@ -90,7 +90,7 @@ lemma tensor0S_curry_covGradBundleEquiv_unit
       Fin.succ) = m from funext (fun j => by simp [Fin.cons_succ])]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 lemma curriedSection_unitGradFieldCovariantTensor_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (w : TangentSpace I x) :

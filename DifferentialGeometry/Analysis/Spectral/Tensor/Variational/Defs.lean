@@ -37,12 +37,12 @@ noncomputable def tensorH1ComplBilin (g : SmoothRiemannianMetric I M) (r s : ℕ
     TensorH1Compl g r s →L[ℝ] TensorH1Compl g r s →L[ℝ] ℝ :=
   innerSL ℝ
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] lemma tensorH1ComplBilin_apply (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u v : TensorH1Compl g r s) :
     tensorH1ComplBilin (I := I) (M := M) g r s u v = ⟪u, v⟫_ℝ := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tensorH1ComplBilin_isCoercive (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     IsCoercive (tensorH1ComplBilin (I := I) (M := M) g r s) := by
   refine ⟨1, zero_lt_one, ?_⟩
@@ -105,7 +105,7 @@ noncomputable def tensorH1ComplRieszRepr
       exact le_of_eq
         ((InnerProductSpace.toDual ℝ (TensorH1Compl g r s)).symm.norm_map φ))
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tensorH1ComplRieszRepr_inner (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (φ : TensorH1Compl g r s →L[ℝ] ℝ) (w : TensorH1Compl g r s) :
     ⟪tensorH1ComplRieszRepr (I := I) (M := M) g r s φ, w⟫_ℝ = φ w := by

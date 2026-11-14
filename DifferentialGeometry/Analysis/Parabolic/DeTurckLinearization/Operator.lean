@@ -49,7 +49,7 @@ omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
     LinearMap.smul_apply, LinearMap.smul_apply, smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckOp_self [I.Boundaryless] (g : SmoothRiemannianMetric I M) :
     deTurckOp (I := I) g g = fun x => (-2 : ℝ) • ricciFun (I := I) g x := by
   funext x
@@ -57,7 +57,7 @@ theorem deTurckOp_self [I.Boundaryless] (g : SmoothRiemannianMetric I M) :
   rw [add_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckOp_self_apply [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :

@@ -245,7 +245,7 @@ private lemma palatini_field_fiber_combination_le (g₀ : SmoothRiemannianMetric
     ContMDiffSection.coe_smul, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   exact palatini_fiber_combination_le g₀ x _ _ _ _ _ _ hc hq hb hb0 ht hf
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma palatini_iterated_jet_combination_le (g₀ : SmoothRiemannianMetric I M) (i : ℕ)
     (c q d t f : SmoothCcTensor g₀ 2 2) {C Q D S F W : ℝ}
     (hq : ‖iteratedCovGrad (I := I) g₀ 2 2 i q‖ ^ 2 ≤ Q * W)
@@ -1069,7 +1069,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_curvatureDecomposition_with_bou
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckVF_background_sub_eq_connectionDifference_trace
     (g₁ gA gB : SmoothRiemannianMetric I M) (x : M) :
     (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gA :

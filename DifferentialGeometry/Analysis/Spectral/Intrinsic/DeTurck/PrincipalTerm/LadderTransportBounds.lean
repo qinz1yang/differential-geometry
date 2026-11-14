@@ -508,7 +508,7 @@ theorem termSwap_iterL_comm (g : SmoothRiemannianMetric I M) (t : ℕ)
       oneMinusConnLapSmoothIter_succ]
 
 omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem termLadder_oneMinusConnLapSmooth_sub (g : SmoothRiemannianMetric I M)
     (r s : ℕ) (A B : SmoothCcTensor g r s) :
     oneMinusConnLapSmooth (I := I) g r s (A - B) =

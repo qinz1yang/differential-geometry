@@ -271,7 +271,7 @@ private lemma fourTrace_quarter_four_le {p A B C S : ℝ}
     (1 / 4 : ℝ) * C ≤ 22 * S := by
   linarith only [hA, hB, hC, hp, hS]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma fourTrace_norm_iterated_reindex (g : SmoothRiemannianMetric I M)
     (w : SmoothCcTensor g 4 2) (ρ : Equiv.Perm (Fin 4)) (q : ℕ) :
     ‖iteratedCovGrad (I := I) g 4 2 q

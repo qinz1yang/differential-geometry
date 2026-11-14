@@ -257,7 +257,7 @@ private def ShiftWin (g : SmoothRiemannianMetric I M)
       cc p * ∑ j ∈ Finset.range (p + m + 1),
         ‖iteratedCovGrad (I := I) g 0 sigma j V‖
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem app_shift_win (g : SmoothRiemannianMetric I M)
     (σ m c : ℕ) (Φ : SmoothCcTensor g (σ + m) c) :
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧

@@ -73,7 +73,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_operatorFieldApplication_cometricDoubleTrace_eq (g₀ : SmoothRiemannianMetric I M) (p : ℕ)
     (W : SmoothCcTensor g₀ 0 (p + 2)) :
     covGrad (I := I) (M := M) g₀ 0 p
@@ -147,7 +147,7 @@ private lemma unitModel_operatorFieldApplication_cometricDoubleTrace_eq_dualTrac
   rfl
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma secondCovDeriv_frame_unitEval_eq_iteratedCovGrad_gen
     (g₀ : SmoothRiemannianMetric I M) (t : ℕ) (W : SmoothCcTensor g₀ 0 t) (x : M)
     (v : Fin t → E) (i : Fin (Module.finrank ℝ E)) :
@@ -582,6 +582,7 @@ theorem rawConnLap_covDivergence_commutator_eq_operatorFieldApplication_pointwis
     (cometricDoubleTraceField (I := I) g₀ s)]
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem exists_iteratedCovGrad_covDivergence_l2_le
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) :
     ∃ K : ℕ → ℝ, (∀ p, 0 ≤ K p) ∧
@@ -664,7 +665,7 @@ theorem exists_iteratedCovGrad_rawConnLap_covDivergence_commutator_l2_le
 end CurvatureCommutatorL2
 
 omit [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covDiv_operatorFieldApply (g₀ : SmoothRiemannianMetric I M)
     (Φ : SmoothCcTensor g₀ 1 1) (W : SmoothCcTensor g₀ 0 1) :
     covDivergence (I := I) (M := M) g₀ 0

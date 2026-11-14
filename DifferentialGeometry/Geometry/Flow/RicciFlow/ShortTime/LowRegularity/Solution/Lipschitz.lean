@@ -9762,7 +9762,7 @@ theorem firstOrderAction_difference_sobolev_extensions_commute
   rw [hAW, hBW]
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem firstOrderAction_subtract
     (g : SmoothRiemannianMetric I M)
     (A B : LowerScaleActionCoefficients g) (T U : SmoothCcTensor g 0 2) :

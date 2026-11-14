@@ -1557,7 +1557,7 @@ private lemma ts_nested_mul_assoc (c n d w : ℝ) :
     2 * (c * (n * (d * w))) = 2 * ((c * n) * (d * w)) := by
   ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma ts_riemann_coeff_sub_head_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ)
     (Dpt phiDt : SmoothCcTensor g₀ 6 2) (WBig WVd : SmoothCcTensor g₀ 2 6)

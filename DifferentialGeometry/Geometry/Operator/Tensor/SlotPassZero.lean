@@ -307,7 +307,7 @@ theorem toModel_operatorFieldComposition_termSlotEndoPassZeroCc_eval (g : Smooth
     rw [hr2]
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma exists_iteratedCovGrad_termSlotEndoPassZeroCc_toSection_eq
     (g : SmoothRiemannianMetric I M)
     (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞

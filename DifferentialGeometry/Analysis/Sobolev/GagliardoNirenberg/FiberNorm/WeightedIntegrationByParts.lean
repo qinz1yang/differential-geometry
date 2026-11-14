@@ -41,7 +41,7 @@ section GeneralValenceRS
 open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
     DifferentialGeometry.TensorRSNabla DifferentialGeometry.TensorMultilinear
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem covDerivCrossLeft_weight_bound_rs
     (g : SmoothRiemannianMetric I M) (k m r : ℕ) (_hk : 1 ≤ k)
     (w : Integral.L2.SmoothCcTensor g r m) (A : ℝ) (_hA : 0 ≤ A)
@@ -548,6 +548,7 @@ private theorem weightedCovIBP_regularizedSqrt_bound
       mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hfac0_nn hfac1 2)
         (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg (by norm_num) ha) hc))
 
+omit [BoundarylessManifold I M] in
 private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq_rs
     (g : SmoothRiemannianMetric I M) (k m i r : ℕ) (_hk : 1 ≤ k) (_hi : 1 ≤ i) (_hik : i + 1 < k)
     (w : Integral.L2.SmoothCcTensor g r m) (ε : ℝ) (_hε : 0 < ε) :

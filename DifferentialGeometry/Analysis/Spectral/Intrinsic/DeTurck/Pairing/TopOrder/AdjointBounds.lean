@@ -64,6 +64,7 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank Real E)] in
 set_option backward.isDefEq.respectTransparency false in
+omit [I.Boundaryless] in
 private lemma edge_cov_insert_id (g : SmoothRiemannianMetric I M) (s : Nat) :
     covGrad (I := I) (M := M) g (s + 1) (s + 1)
         (endoSlotZeroCcTensor (I := I) (M := M) g s
@@ -588,7 +589,7 @@ theorem metricComparisonRaiseCoefficient_bounds (g : SmoothRiemannianMetric I M)
   exact h gm T T hTsymm htie hdelta hdelta0 hbound hbound
     (fun _ => le_rfl) x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma riemannianFiberNormSq_covGrad_slotExtendIter_scale (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 5 x

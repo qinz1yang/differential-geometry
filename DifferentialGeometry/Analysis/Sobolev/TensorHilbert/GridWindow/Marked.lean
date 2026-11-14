@@ -322,7 +322,7 @@ theorem hasMarkedGridWindow_congr (g₀ : SmoothRiemannianMetric I M) (P : Smoot
   rw [hXY]; exact hX
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem hasMarkedGridWindow_add (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {r c u : ℕ} {X Y : SmoothCcTensor g₀ r c} {KX KY : ℕ → ℝ}
     (hX : HasMarkedGridWindow (I := I) (M := M) g₀ P X u KX)
@@ -344,7 +344,7 @@ theorem hasMarkedGridWindow_add (g₀ : SmoothRiemannianMetric I M) (P : SmoothC
   nlinarith [h1, h2, mkWnn (I := I) (M := M) g₀ P x u i]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem hasMarkedGridWindow_smul (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {r c u : ℕ} {X : SmoothCcTensor g₀ r c} {K : ℕ → ℝ} (t : ℝ)
     (hX : HasMarkedGridWindow (I := I) (M := M) g₀ P X u K) :

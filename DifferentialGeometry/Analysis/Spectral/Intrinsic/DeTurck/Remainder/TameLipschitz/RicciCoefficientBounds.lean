@@ -500,7 +500,7 @@ private theorem linearizedRicciFirstOrderCorrectionField_perOrder_riemannianFibe
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma normSq_iteratedCovGrad_add_le_tame
     (g₀ : SmoothRiemannianMetric I M) (r s i : ℕ)
     (A B : SmoothCcTensor g₀ r s) (PA PB : ℝ)
@@ -514,7 +514,7 @@ private lemma normSq_iteratedCovGrad_add_le_tame
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma normSq_iteratedCovGrad_sub_smul_le_tame
     (g₀ : SmoothRiemannianMetric I M) (r s i : ℕ)
     (A B : SmoothCcTensor g₀ r s) (c : ℝ) (PA PB : ℝ)

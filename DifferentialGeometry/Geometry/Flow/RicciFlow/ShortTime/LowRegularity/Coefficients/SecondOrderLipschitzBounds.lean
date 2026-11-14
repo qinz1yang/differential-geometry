@@ -775,7 +775,7 @@ private theorem ccTensor02Symm_sub_c2
   module
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet3_smul_c2
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (a : ℝ) (A : SmoothCcTensor g r s) :
@@ -898,7 +898,7 @@ private theorem fullSlot2_decomp
   rfl
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet3_add_c2
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A B : SmoothCcTensor g r s) :
@@ -3551,7 +3551,7 @@ theorem principalGeom_lip
   rw [← hTcore, ← hUcore]
   exact hLip TH2 UH2 hTLip hULip
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem reindex_jet_c2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (A : SmoothCcTensor g r s) (ρ : Equiv.Perm (Fin r)) :

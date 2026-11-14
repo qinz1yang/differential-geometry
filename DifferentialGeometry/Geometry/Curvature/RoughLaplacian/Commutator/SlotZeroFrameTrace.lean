@@ -60,7 +60,7 @@ def slot0FrameTraceMatching
           (smoothOrthoFrame (I := I) g x i x))
       (unitZeroSec (I := I) (M := M) x)
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma rawConnLap_covGrad_curry_eq_abstractRoughLap_curry
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) :

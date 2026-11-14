@@ -356,7 +356,7 @@ def smoothChartPartialLpCLM
       smoothChartPartialLp (I := I) (M := M) g r s S α P₀ k := rfl
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma isUniformInducing_smoothToTensorH1Compl
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     IsUniformInducing (smoothToTensorH1Compl (I := I) (M := M) g r s) := by

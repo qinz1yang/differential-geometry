@@ -32,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem tensorL2Inner_covGrad_operatorFieldApplication_eq_add (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (W : SmoothCcTensor g 0 r) (T : SmoothCcTensor g 0 (s + 1)) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1)
@@ -63,6 +63,7 @@ theorem tensorL2Inner_covGrad_operatorFieldApplication_eq_add (g : SmoothRiemann
     (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) A1 T)
     (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) A2 T)
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_operatorFieldApplication_covGrad_covGrad_eq_neg (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Φ : SmoothCcTensor g s s) (S : SmoothCcTensor g 0 s) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1)
@@ -85,6 +86,7 @@ theorem tensorL2Inner_operatorFieldApplication_covGrad_covGrad_eq_neg (g : Smoot
   rw [hgreen] at hsplit
   linarith [hsplit]
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_operatorFieldApplication_slotExtend_input_covGrad_eq (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (X : SmoothCcTensor g 0 r) (V : SmoothCcTensor g 0 s) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1)
@@ -107,6 +109,7 @@ theorem tensorL2Inner_operatorFieldApplication_slotExtend_input_covGrad_eq (g : 
   rw [hgreen] at hsplit
   linarith [hsplit]
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_rawConnLap_operatorFieldApplication_eq_neg_covGrad_split (g : SmoothRiemannianMetric I M)
     (r s : ℕ) (A : SmoothCcTensor g 0 s) (Φ : SmoothCcTensor g r s) (W : SmoothCcTensor g 0 r) :
     tensorL2Inner (I := I) (M := M) g 0 s

@@ -495,7 +495,7 @@ private theorem term_covGrad_coeffLower_l2_tame [Nonempty M]
 
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma deTurckPrincipalCometricTerm_sub (g₀ g₁ : SmoothRiemannianMetric I M)
     (u v : SmoothCcTensor g₀ 0 2) :
     deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ (u - v) =

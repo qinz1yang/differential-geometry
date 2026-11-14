@@ -3878,6 +3878,7 @@ private lemma phiTot_envelope_finish {D P K C S : ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma diagonalProductGrid_smul_le (g₀ : SmoothRiemannianMetric I M)
     (T₀ : SmoothCcTensor g₀ 0 2) (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (j : ℕ) (x : M) :
     (∑ n' ∈ Finset.range (j + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n' j,
@@ -5232,7 +5233,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure in
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem iteratedCovGrad_comp_l2_sq_eq_rs
     (g₀ : SmoothRiemannianMetric I M) (r s m l : ℕ) (W : SmoothCcTensor g₀ r s) :
     ‖iteratedCovGrad (I := I) g₀ r (s + m) l (iteratedCovGrad (I := I) g₀ r s m W)‖ ^ 2 =

@@ -56,7 +56,7 @@ theorem covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivative
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffField
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g_bg =

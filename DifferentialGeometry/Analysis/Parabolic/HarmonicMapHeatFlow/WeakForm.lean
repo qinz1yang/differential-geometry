@@ -1247,6 +1247,7 @@ private lemma hmf_dense
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private lemma hmf_inducing
     (q : SmoothRiemannianMetric I M) :
     IsUniformInducing

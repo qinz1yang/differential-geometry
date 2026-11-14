@@ -153,7 +153,7 @@ private theorem bilin_smul
     smul_apply, smul_eq_mul]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem h2_add_le
     (g : SmoothRiemannianMetric I M) {r s : Nat}
     (A B : SmoothCcTensor g r s) :
@@ -197,7 +197,7 @@ private theorem h2_add_le
       rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem h2_smul_le
     (g : SmoothRiemannianMetric I M) {r s : Nat}
     (a : Real) (A : SmoothCcTensor g r s) (ha : |a| <= 1) :
@@ -219,7 +219,7 @@ private theorem h2_smul_le
     _ = norm (iteratedCovGrad (I := I) g r s i A) ^ 2 := one_mul _
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem h2_smul_eq
     (g : SmoothRiemannianMetric I M) {r s : Nat}
     (a : Real) (A : SmoothCcTensor g r s) :
@@ -303,7 +303,7 @@ private theorem h2_six_le
       nlinarith [h2_nonneg F, h2_nonneg G]
 
 omit [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem edgeLie_eq_sum
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {delta : Real}

@@ -267,7 +267,7 @@ noncomputable def harmonicMapFlowFiniteDimensionalForm
     (fun a u v => by
       simp only [map_smul, harmonicMapFlowWeak_smul_right, smul_eq_mul])).toContinuousBilinearMap
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 @[simp] theorem harmonicMapFlowFiniteDimensionalForm_apply
     (q h : SmoothRiemannianMetric I M)
     (J : V →ₗ[ℝ] SmoothCcTensor q 0 1) (u v : V) :

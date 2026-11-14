@@ -391,7 +391,7 @@ theorem deTurckChartLocal_eq_chartDeTurckVFComp_sum
   rw [chartChristoffel_symm (I := I) g' α b a p (extChartAt I α x)]
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckVF_apply_eq_chartDeTurckVFComp_sum
     (g g' : SmoothRiemannianMetric I M) (α : M)
     {x : M} (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :

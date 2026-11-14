@@ -178,6 +178,7 @@ theorem metricDifference_gFibreOpBound (gBase g₀ : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)]
   [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem metricDifference_iterCovGrad_sub (gBase g₀ : SmoothRiemannianMetric I M) (j : ℕ) :
     iteratedCovGrad gBase 0 2 j
         (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) =

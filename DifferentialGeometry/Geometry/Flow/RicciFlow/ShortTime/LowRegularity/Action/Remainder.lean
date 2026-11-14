@@ -267,7 +267,7 @@ def ricciConnectionDifferenceDerivativeFirstPairSwap : Equiv.Perm (Fin 4) :=
 private def gradRotate : Equiv.Perm (Fin 4) :=
   ⟨![0, 2, 3, 1], ![0, 3, 1, 2], by decide, by decide⟩
 omit [NeZero (Module.finrank ℝ E)] in
-omit sigmaCompactSpace in
+omit sigmaCompactSpace [I.Boundaryless] in
 private theorem ricciConnectionDifferenceCovariantDerivativeTensor_reindex
     (g gm : SmoothRiemannianMetric I M) :
     ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm =
@@ -3228,7 +3228,7 @@ private theorem slot_h2
           ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
       rw [Finset.mul_sum]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem reindex_h2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (ρ : Equiv.Perm (Fin r)) :

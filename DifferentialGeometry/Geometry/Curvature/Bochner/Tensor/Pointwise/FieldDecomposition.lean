@@ -41,7 +41,7 @@ lemma pointwiseTensorCurv_eq_covGradRoughLapCurv_covariantTensor
     pointwiseTensorCurv (I := I) (M := M) g s S =
       covGradRoughLapCurvCovariantTensor (I := I) (M := M) g s S := rfl
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 lemma tensor0S_curry_pointwiseTensorCurv_eq_genuine_add_obstruction
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :
