@@ -139,7 +139,7 @@ variable {Q : Type*} [TopologicalSpace Q] [ChartedSpace (EuclideanSpace ℝ (Fin
 
 @[no_expose]
 noncomputable def ofLocal
-    [SigmaCompactSpace Q] [T2Space Q] [BoundarylessManifold (𝓡 n) Q]
+    [SigmaCompactSpace Q] [T2Space Q]
     (hsurj : Function.Surjective proj)
     (hloc : IsLocalDiffeomorph (𝓡 n) (𝓡 n) ∞ proj)
     (x : Q) : LocalSmoothSection E n Q proj x := by

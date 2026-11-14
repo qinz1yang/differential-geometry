@@ -42,7 +42,6 @@ theorem multilinear_pullback_metricRicci_eq_metricNablaRic
     (metricRicci g) x X tail
 
 theorem rawBundleConnLap_pullback_metricRicci_eq_roughLap0STensor
-    [BoundarylessManifold I M]
     (g : SmoothRiemannianMetric I M)
     (φ : ∀ x : M, TangentSpace I x ≃L[Real] TangentSpace I x)
     (hφ : ContMDiff I (I.prod 𝓘(Real, E →L[Real] E)) 1

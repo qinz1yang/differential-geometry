@@ -189,7 +189,6 @@ theorem hamiltonCurvatureRicciAt_tensor0SPullbackCLE_apply
   exact hamiltonCurvatureRicciAt_apply gTarget (basis.map e) gInv hinv' (e A) (e B)
 
 theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian_hessian
-    [BoundarylessManifold I M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (t : D.RegularTime)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -233,7 +232,6 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian_hessian
   rfl
 
 theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian
-    [BoundarylessManifold I M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (t : D.RegularTime)
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]

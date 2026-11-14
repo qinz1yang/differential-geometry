@@ -52,7 +52,7 @@ private theorem tensor0S_pullback_hasDerivWithinAt_of_endomorphism
   exact sub_add_cancel _ _
 
 private theorem tensor0S_pullback_hasDerivWithinAt_laplacian
-    [I.Boundaryless] {k : ℕ} {t : ℝ}
+    {k : ℕ} {t : ℝ}
     (g : SmoothRiemannianMetric I M)
     (A : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) k)
     (B : ∀ y, Tensor0SSpace k I y)
@@ -94,7 +94,7 @@ private theorem tensor0S_pullback_hasDerivWithinAt_laplacian
     rfl
 
 theorem hamilton_test_jet_realization_pullback
-    [I.Boundaryless] (g : SmoothRiemannianMetric I M) (x : M) (clock : HarnackClock)
+    (g : SmoothRiemannianMetric I M) (x : M) (clock : HarnackClock)
     (Ric : Tensor0SSpace 2 I x)
     (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
     (W₀ : StrongDual ℝ (TangentSpace I x))
@@ -205,7 +205,7 @@ private theorem tensor0S_pullback_joint_contMDiffOn
   exact h
 
 theorem exists_hamilton_test_jets_in_fixed_bundle
-    [I.Boundaryless] (gSource : RiemannianMetric (TangentSpace I : M → Type _))
+    (gSource : RiemannianMetric (TangentSpace I : M → Type _))
     (g : SmoothRiemannianMetric I M) (x : M) (clock : HarnackClock)
     (Ric : Tensor0SSpace 2 I x)
     (U₀ : HamiltonHarnackTwoForm (TangentSpace I x)) (W₀ : StrongDual ℝ (TangentSpace I x))

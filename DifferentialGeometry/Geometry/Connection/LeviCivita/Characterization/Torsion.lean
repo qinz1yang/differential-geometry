@@ -283,7 +283,7 @@ theorem leviCivitaConnection_coordinateFrame_apply_symm
 
 omit [SigmaCompactSpace M] [T2Space M] in
 omit completeSpaceE in
-theorem leviCivitaConnection_coordinate_christoffel_symm [CompleteSpace E]
+theorem leviCivitaConnection_coordinate_christoffel_symm
     (g : SmoothRiemannianMetric I M) (x0 : M) (i j k : CoordinateIdx (𝕜 := Real) E) :
     christoffelSymbolInFrame (leviCivitaConnection (I := I) g)
         (coordinateFrameAt (I := I) x0)

@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem rawBundleConnLap_trivial_eq_laplacian [BoundarylessManifold I M]
+theorem rawBundleConnLap_trivial_eq_laplacian
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M} (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) :
     rawBundleConnLap g (CovariantDerivative.trivial I M ℝ) f x =
       laplacian (leviCivitaConnection g) g f x := by

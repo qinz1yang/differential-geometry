@@ -414,6 +414,7 @@ theorem linearizedRicciConnectionDifferenceOrder1CometricTracedCLM_contMDiff
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem linearizedRicciConnectionDifferenceOrder0CometricTracedCLM_contMDiff
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 2 2 ℝ E)) ∞
@@ -472,6 +473,7 @@ omit [I.Boundaryless] in
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 @[simp] theorem linearizedRicciConnectionDifferenceOrder0CoeffField_toSection
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁).toSection x =
@@ -498,6 +500,7 @@ def linearizedRicciConnectionDifferenceOrder0Coeff (g₀ : SmoothRiemannianMetri
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 @[simp] theorem linearizedRicciConnectionDifferenceOrder0Coeff_toSection
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀

@@ -27,8 +27,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 private def covariantField
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [BoundarylessManifold I M]
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M)
     (X Y : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) :
     ContMDiffSection I E ∞ (TangentSpace I : M → Type _) where
@@ -68,6 +67,7 @@ private theorem mvfderiv_prod_snd
   simp only [mfderiv_snd] at h
   exact congrArg (fun L : TangentSpace (I.prod J) p →L[ℝ] ℝ => L v) h
 
+omit [BoundarylessManifold I M] [BoundarylessManifold J N] in
 private theorem riemannSec_product
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (X Y Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))

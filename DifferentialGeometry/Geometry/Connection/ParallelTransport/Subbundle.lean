@@ -318,7 +318,6 @@ private theorem exists_local_unit_section_of_rank_eq_one
   exact ⟨N, s, hNopen, hxN, hs_mem, hs_unit⟩
 
 theorem ContMDiffVectorSubbundle.exists_local_parallel_unit_section_of_rank_eq_one_of_covariantly_invariant
-    [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     (S : ContMDiffVectorSubbundle
       (I := I) (F := E) (V := TangentSpace I) (n := (∞ : WithTop ℕ∞)))

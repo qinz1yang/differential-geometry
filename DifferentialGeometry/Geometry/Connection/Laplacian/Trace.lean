@@ -50,7 +50,6 @@ theorem trace_rawBundleEndomorphismConnLap_of_isMetricCompatible
 open DifferentialGeometry.Geometry.Operator
 
 theorem trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible
-    [BoundarylessManifold I M]
     (g : SmoothRiemannianMetric I M) (cov : CovariantDerivative I F V)
     (hcov : cov.IsMetricCompatible) (hsmooth : cov.ContMDiffCovariantDerivative ∞)
     (A : ∀ y, V y →L[ℝ] V y)

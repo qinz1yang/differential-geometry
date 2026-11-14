@@ -170,8 +170,8 @@ theorem continuousWithinAt_normSq_ricci_of_chartGramFamilySmoothWithinOn
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
-theorem laplacian_scalar_eq_of_local_isometry [BoundarylessManifold I M]
-    [BoundarylessManifold I N] (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
+theorem laplacian_scalar_eq_of_local_isometry
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
     (f : M → N) (hf : IsLocalDiffeomorph I I ∞ f)
     (hmetric : ∀ (y : M) (v w : TangentSpace I y),
       g.inner y v w = h.inner (f y) (mfderiv I I f y v) (mfderiv I I f y w)) (x : M) :
@@ -246,8 +246,8 @@ theorem scalarEvolutionRate_def (g : SmoothRiemannianMetric I M) (x : M) :
       laplacian (leviCivitaConnection g) g (metricScalarAt g) x + 2 * normSq0S g x 2 (metricRicciAt g x) :=
   rfl
 
-theorem scalarEvolutionRate_eq_of_local_isometry [BoundarylessManifold I M]
-    [BoundarylessManifold I N] (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
+theorem scalarEvolutionRate_eq_of_local_isometry
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
     (f : M → N) (hf : IsLocalDiffeomorph I I ∞ f)
     (hmetric : ∀ (y : M) (v w : TangentSpace I y),
       g.inner y v w = h.inner (f y) (mfderiv I I f y v) (mfderiv I I f y w)) (x : M) :
@@ -256,7 +256,7 @@ theorem scalarEvolutionRate_eq_of_local_isometry [BoundarylessManifold I M]
     laplacian_scalar_eq_of_local_isometry g h f hf hmetric x,
     normSq_ricci_eq_of_local_isometry g h f hf hmetric x]
 
-theorem scalarEvolutionRate_restrictOpen [BoundarylessManifold I M]
+theorem scalarEvolutionRate_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) (x : U) :
     scalarEvolutionRate (g.restrictOpen U) x = scalarEvolutionRate g (x : M) :=
   scalarEvolutionRate_eq_of_local_isometry (g.restrictOpen U) g Subtype.val

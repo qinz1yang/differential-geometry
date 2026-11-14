@@ -214,7 +214,7 @@ theorem leviCivitaChristoffelModelRHS_contDiffWithinAt
 
 omit [SigmaCompactSpace M] [T2Space M] in
 omit completeSpaceE in
-theorem leviCivitaChristoffelModelRHS_center_eq_christoffel [CompleteSpace E]
+theorem leviCivitaChristoffelModelRHS_center_eq_christoffel
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
     leviCivitaChristoffelModelRHS (I := I) g x₀ i j k (extChartAt I x₀ x₀) =
