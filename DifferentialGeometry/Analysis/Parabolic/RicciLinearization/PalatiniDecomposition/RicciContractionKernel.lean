@@ -132,11 +132,6 @@ private theorem palatiniBackgroundRComm_eq_decomposition (g₀ g : SmoothRiemann
   rw [cometricDoubleTraceCc_eq_secondMetric, backgroundRiemannCommWeightKernel_eq]
   exact bgRCommCoeffField_eq_decomposition (I := I) (M := M) g₀ g
 
-def palatiniRicciContractionWeightBPerm : Equiv.Perm (Fin 6) :=
-  ⟨fun i => (![5, 0, 2, 1, 4, 3] : Fin 6 → Fin 6) i,
-   fun i => (![1, 3, 2, 5, 4, 0] : Fin 6 → Fin 6) i,
-   by decide, by decide⟩
-
 def palatiniRicciContractionWeightA (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 0 4 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
@@ -148,7 +143,7 @@ def palatiniRicciContractionWeightA (g₀ : SmoothRiemannianMetric I M)
 def palatiniRicciContractionWeightB (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 0 4 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-    (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 palatiniRicciContractionWeightBPerm
+    (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 ricciContractionWeightBPerm
       (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) S))
@@ -188,7 +183,7 @@ lemma palatiniRicciContraction_eq_decomposition (g₀ g₁ : SmoothRiemannianMet
     ricciContractionRemainderField (I := I) (M := M) g₀ g₁ S =
       (-(1 / 2) : ℝ) •
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ S +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ S))) := by
@@ -205,26 +200,26 @@ lemma palatiniRicciContraction_eq_decomposition (g₀ g₁ : SmoothRiemannianMet
   have hRHSsmul : ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       (((-(1 / 2) : ℝ) •
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ S +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ S)))).toSection x)) D) =
       (-(1 / 2) : ℝ) • ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ S +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ S)))).toSection x) D) := by
     rw [show ((((-(1 / 2) : ℝ) •
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ S +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ S)))).toSection x)) =
         (-(1 / 2) : ℝ) •
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
             (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (palatiniRicciContractionWeightA (I := I) (M := M) g₀ S +
                   palatiniRicciContractionWeightB (I := I) (M := M) g₀ S)))).toSection x) from by
@@ -361,11 +356,11 @@ omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 lemma palatiniRicciContractionXi_smul (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) (c : ℝ) :
-    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (palatiniRicciContractionWeightA (I := I) (M := M) g₀ (c • T) +
           palatiniRicciContractionWeightB (I := I) (M := M) g₀ (c • T))) =
-    c • rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    c • rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
           palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)) := by
@@ -380,20 +375,20 @@ lemma palatiniRicciContractionXi_smul (g₀ : SmoothRiemannianMetric I M)
   apply ContinuousMultilinearMap.ext
   intro w
   rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-      ((c • rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      ((c • rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x)) D) =
       c • ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x) D) from by
-    rw [show (((c • rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    rw [show (((c • rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x)) =
-        c • ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        c • ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x) from by
@@ -404,25 +399,25 @@ lemma palatiniRicciContractionXi_smul (g₀ : SmoothRiemannianMetric I M)
   have hchain : ∀ (X : SmoothCcTensor g₀ 0 4),
       Tensor0SSpace.toModel
           ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)).toSection x) D) w =
         Tensor0SSpace.toModel D
-            ![(fun i => w (termPairTraceSlotPerm6 i)) 0, (fun i => w (termPairTraceSlotPerm6 i)) 1] *
+            ![(fun i => w (CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation i)) 0, (fun i => w (CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation i)) 1] *
           unitModel (I := I) (M := M) g₀ 4 X x
-            (fun k : Fin 4 => (fun i => w (termPairTraceSlotPerm6 i)) (Fin.natAdd 2 k)) := by
+            (fun k : Fin 4 => (fun i => w (CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation i)) (Fin.natAdd 2 k)) := by
     intro X
     rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)).toSection x) D) =
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-          tensorRSDomDomCongr termPairTraceSlotPerm6
+          tensorRSDomDomCongr CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             ((slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x)) D) from by
       rw [rsDomDomCongrSection_toSection]]
-    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) termPairTraceSlotPerm6
+    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       ((slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
     exact DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.slotExtendIter_two_toModel (I := I) (M := M) g₀ X x D
-      (fun i => w (termPairTraceSlotPerm6 i))
+      (fun i => w (CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation i))
   rw [hchain (c • (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
       palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)),
     hchain (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +

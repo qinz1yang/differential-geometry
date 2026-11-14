@@ -23,18 +23,14 @@ local notation "general_consQ_injective" => consQ_injective
 
 local notation "general_consQ_mem" => consQ_mem
 
-noncomputable def antidiagonalTupleGrid (b : ℕ → ℝ) (i : ℕ) : ℝ :=
-  ∑ n ∈ Finset.range (i + 1),
-    ∑ e ∈ Finset.Nat.antidiagonalTuple n i, ∏ m : Fin n, b (e m)
-
 lemma antidiagonalTupleGrid_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (i : ℕ) :
-    0 ≤ antidiagonalTupleGrid b i :=
+    0 ≤ compositionGrid b i :=
   Finset.sum_nonneg (fun _ _ =>
     Finset.sum_nonneg (fun _ _ => Finset.prod_nonneg (fun _ _ => hb _)))
 
 lemma antidiagonalTupleGrid_zero (b : ℕ → ℝ) :
-    antidiagonalTupleGrid b 0 = 1 := by
-  rw [antidiagonalTupleGrid, Finset.sum_range_one,
+    compositionGrid b 0 = 1 := by
+  rw [compositionGrid, Finset.sum_range_one,
     Finset.Nat.antidiagonalTuple_zero_zero, Finset.sum_singleton, Fin.prod_univ_zero]
 
 private def consQ (q n : ℕ) (e : Fin n → ℕ) : Fin (n + 1) → ℕ := Fin.cons q e
@@ -50,7 +46,7 @@ private lemma consQ_mem (q k n : ℕ) (e : Fin n → ℕ)
 
 lemma single_factor_mul_antidiagonalTupleGrid_le
     (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (k q : ℕ) (hq : 1 ≤ q) :
-    b q * antidiagonalTupleGrid b k ≤ antidiagonalTupleGrid b (k + q) := by
+    b q * compositionGrid b k ≤ compositionGrid b (k + q) := by
   classical
   have hterm : ∀ n : ℕ,
       b q * (∑ e ∈ Finset.Nat.antidiagonalTuple n k, ∏ m : Fin n, b (e m)) ≤
@@ -75,13 +71,13 @@ lemma single_factor_mul_antidiagonalTupleGrid_le
     rw [Finset.mem_image] at he'
     obtain ⟨e, he, rfl⟩ := he'
     exact consQ_mem q k n e he
-  have hstep : b q * antidiagonalTupleGrid b k ≤
+  have hstep : b q * compositionGrid b k ≤
       ∑ n ∈ Finset.range (k + 1),
         ∑ e' ∈ Finset.Nat.antidiagonalTuple (n + 1) (k + q), ∏ m : Fin (n + 1), b (e' m) := by
-    rw [antidiagonalTupleGrid, Finset.mul_sum]
+    rw [compositionGrid, Finset.mul_sum]
     exact Finset.sum_le_sum (fun n _ => hterm n)
   refine hstep.trans ?_
-  rw [antidiagonalTupleGrid]
+  rw [compositionGrid]
   have hshift : ∑ n ∈ Finset.range (k + 1),
         ∑ e' ∈ Finset.Nat.antidiagonalTuple (n + 1) (k + q), ∏ m : Fin (n + 1), b (e' m) =
       ∑ N ∈ Finset.Ico 1 (k + 2),
@@ -131,7 +127,7 @@ theorem antidiagonalTupleGrid_convolution_bound
     (hbase : a 0 ≤ A)
     (hstep : ∀ m, a (m + 1) ≤
       B m * ∑ k ∈ Finset.range (m + 1), b ((m - k) + 1) * a k) :
-    ∀ i, a i ≤ (antidiagonalTupleGridCoefficientSum A B i).1 * antidiagonalTupleGrid b i := by
+    ∀ i, a i ≤ (antidiagonalTupleGridCoefficientSum A B i).1 * compositionGrid b i := by
   intro i
   induction i using Nat.strong_induction_on with
   | _ i ih =>
@@ -144,31 +140,31 @@ theorem antidiagonalTupleGrid_convolution_bound
       refine (hstep m).trans ?_
       have hkey : ∀ k ∈ Finset.range (m + 1),
           b ((m - k) + 1) * a k ≤
-            (antidiagonalTupleGridCoefficientSum A B k).1 * antidiagonalTupleGrid b (m + 1) := by
+            (antidiagonalTupleGridCoefficientSum A B k).1 * compositionGrid b (m + 1) := by
         intro k hk
         rw [Finset.mem_range] at hk
-        have hIH : a k ≤ (antidiagonalTupleGridCoefficientSum A B k).1 * antidiagonalTupleGrid b k := ih k (by omega)
+        have hIH : a k ≤ (antidiagonalTupleGridCoefficientSum A B k).1 * compositionGrid b k := ih k (by omega)
         have hCk_nn : 0 ≤ (antidiagonalTupleGridCoefficientSum A B k).1 := (antidiagonalTupleGridCoefficientSum_nonneg A B hA hB k).1
         calc b ((m - k) + 1) * a k
-            ≤ b ((m - k) + 1) * ((antidiagonalTupleGridCoefficientSum A B k).1 * antidiagonalTupleGrid b k) :=
+            ≤ b ((m - k) + 1) * ((antidiagonalTupleGridCoefficientSum A B k).1 * compositionGrid b k) :=
               mul_le_mul_of_nonneg_left hIH (hb _)
-          _ = (antidiagonalTupleGridCoefficientSum A B k).1 * (b ((m - k) + 1) * antidiagonalTupleGrid b k) := by ring
+          _ = (antidiagonalTupleGridCoefficientSum A B k).1 * (b ((m - k) + 1) * compositionGrid b k) := by ring
           _ ≤ (antidiagonalTupleGridCoefficientSum A B k).1 *
-                antidiagonalTupleGrid b (k + ((m - k) + 1)) :=
+                compositionGrid b (k + ((m - k) + 1)) :=
               mul_le_mul_of_nonneg_left
                 (single_factor_mul_antidiagonalTupleGrid_le b hb k ((m - k) + 1)
                   (by omega)) hCk_nn
-          _ = (antidiagonalTupleGridCoefficientSum A B k).1 * antidiagonalTupleGrid b (m + 1) := by
+          _ = (antidiagonalTupleGridCoefficientSum A B k).1 * compositionGrid b (m + 1) := by
               rw [show k + ((m - k) + 1) = m + 1 from by omega]
       calc B m * ∑ k ∈ Finset.range (m + 1), b ((m - k) + 1) * a k
           ≤ B m * ∑ k ∈ Finset.range (m + 1),
-              (antidiagonalTupleGridCoefficientSum A B k).1 * antidiagonalTupleGrid b (m + 1) :=
+              (antidiagonalTupleGridCoefficientSum A B k).1 * compositionGrid b (m + 1) :=
             mul_le_mul_of_nonneg_left (Finset.sum_le_sum hkey) (hB m)
         _ = B m * ((∑ k ∈ Finset.range (m + 1), (antidiagonalTupleGridCoefficientSum A B k).1) *
-              antidiagonalTupleGrid b (m + 1)) := by rw [← Finset.sum_mul]
-        _ = (antidiagonalTupleGridCoefficientSum A B (m + 1)).1 * antidiagonalTupleGrid b (m + 1) := by
+              compositionGrid b (m + 1)) := by rw [← Finset.sum_mul]
+        _ = (antidiagonalTupleGridCoefficientSum A B (m + 1)).1 * compositionGrid b (m + 1) := by
             rw [← antidiagonalTupleGridCoefficientSum_snd_eq A B m]
-            show B m * ((antidiagonalTupleGridCoefficientSum A B m).2 * antidiagonalTupleGrid b (m + 1)) = _
+            show B m * ((antidiagonalTupleGridCoefficientSum A B m).2 * compositionGrid b (m + 1)) = _
             rw [antidiagonalTupleGridCoefficientSum]; ring
 
 theorem antidiagonalTupleGrid_convolution_closure
@@ -177,21 +173,18 @@ theorem antidiagonalTupleGrid_convolution_closure
     (hbase : a 0 ≤ A)
     (hstep : ∀ m, a (m + 1) ≤
       B m * ∑ k ∈ Finset.range (m + 1), b ((m - k) + 1) * a k) :
-    ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧ ∀ i, a i ≤ C i * antidiagonalTupleGrid b i :=
+    ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧ ∀ i, a i ≤ C i * compositionGrid b i :=
   ⟨fun i => (antidiagonalTupleGridCoefficientSum A B i).1, fun i => (antidiagonalTupleGridCoefficientSum_nonneg A B hA hB i).1,
     antidiagonalTupleGrid_convolution_bound b hb a A hA B hB hbase hstep⟩
 
-noncomputable def antidiagonalTupleGridCount (i : ℕ) : ℝ :=
-  ∑ n ∈ Finset.range (i + 1), ((Finset.Nat.antidiagonalTuple n i).card : ℝ)
-
-lemma antidiagonalTupleGridCount_nonneg (i : ℕ) : 0 ≤ antidiagonalTupleGridCount i :=
+lemma antidiagonalTupleGridCount_nonneg (i : ℕ) : 0 ≤ compositionGridCount i :=
   Finset.sum_nonneg (fun _ _ => Nat.cast_nonneg _)
 
 lemma prodTerm_le_antidiagonalTupleGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     (k n : ℕ) (hn : n < k + 1) (e : Fin n → ℕ)
     (he : e ∈ Finset.Nat.antidiagonalTuple n k) :
-    (∏ m : Fin n, b (e m)) ≤ antidiagonalTupleGrid b k := by
-  rw [antidiagonalTupleGrid]
+    (∏ m : Fin n, b (e m)) ≤ compositionGrid b k := by
+  rw [compositionGrid]
   have h1 : (∏ m : Fin n, b (e m)) ≤
       ∑ e' ∈ Finset.Nat.antidiagonalTuple n k, ∏ m : Fin n, b (e' m) :=
     Finset.single_le_sum (f := fun e' : Fin n → ℕ => ∏ m : Fin n, b (e' m))
@@ -203,14 +196,14 @@ lemma prodTerm_le_antidiagonalTupleGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j
     (Finset.mem_range.mpr hn)
 
 theorem antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j k : ℕ) :
-    antidiagonalTupleGrid b j * antidiagonalTupleGrid b k ≤
-      (antidiagonalTupleGridCount j * antidiagonalTupleGridCount k) *
-        antidiagonalTupleGrid b (j + k) := by
+    compositionGrid b j * compositionGrid b k ≤
+      (compositionGridCount j * compositionGridCount k) *
+        compositionGrid b (j + k) := by
   classical
   have hpair : ∀ n ∈ Finset.range (j + 1), ∀ e ∈ Finset.Nat.antidiagonalTuple n j,
       ∀ n' ∈ Finset.range (k + 1), ∀ e' ∈ Finset.Nat.antidiagonalTuple n' k,
       (∏ m : Fin n, b (e m)) * (∏ m : Fin n', b (e' m)) ≤
-        antidiagonalTupleGrid b (j + k) := by
+        compositionGrid b (j + k) := by
     intro n hn e he n' hn' e' he'
     have happend : (∏ m : Fin n, b (e m)) * (∏ m : Fin n', b (e' m)) =
         ∏ m : Fin (n + n'), b (Fin.append e e' m) := by
@@ -233,43 +226,43 @@ theorem antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (
       rw [Finset.mem_range] at hn hn'
       omega
     exact prodTerm_le_antidiagonalTupleGrid b hb (j + k) (n + n') hnn' _ hmem
-  calc antidiagonalTupleGrid b j * antidiagonalTupleGrid b k
+  calc compositionGrid b j * compositionGrid b k
       = ∑ n ∈ Finset.range (j + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n j,
-          ((∏ m : Fin n, b (e m)) * antidiagonalTupleGrid b k) := by
-        rw [antidiagonalTupleGrid, Finset.sum_mul]
+          ((∏ m : Fin n, b (e m)) * compositionGrid b k) := by
+        rw [compositionGrid, Finset.sum_mul]
         exact Finset.sum_congr rfl (fun n _ => by rw [Finset.sum_mul])
     _ ≤ ∑ n ∈ Finset.range (j + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n j,
-          (antidiagonalTupleGridCount k * antidiagonalTupleGrid b (j + k)) := by
+          (compositionGridCount k * compositionGrid b (j + k)) := by
         refine Finset.sum_le_sum (fun n hn => Finset.sum_le_sum (fun e he => ?_))
-        calc (∏ m : Fin n, b (e m)) * antidiagonalTupleGrid b k
+        calc (∏ m : Fin n, b (e m)) * compositionGrid b k
             = ∑ n' ∈ Finset.range (k + 1), ∑ e' ∈ Finset.Nat.antidiagonalTuple n' k,
                 ((∏ m : Fin n, b (e m)) * ∏ m : Fin n', b (e' m)) := by
-              rw [antidiagonalTupleGrid, Finset.mul_sum]
+              rw [compositionGrid, Finset.mul_sum]
               exact Finset.sum_congr rfl (fun n' _ => by rw [Finset.mul_sum])
           _ ≤ ∑ n' ∈ Finset.range (k + 1), ∑ e' ∈ Finset.Nat.antidiagonalTuple n' k,
-                antidiagonalTupleGrid b (j + k) := by
+                compositionGrid b (j + k) := by
               refine Finset.sum_le_sum (fun n' hn' => Finset.sum_le_sum (fun e' he' => ?_))
               exact hpair n hn e he n' hn' e' he'
-          _ = antidiagonalTupleGridCount k * antidiagonalTupleGrid b (j + k) := by
-              rw [antidiagonalTupleGridCount, Finset.sum_mul]
+          _ = compositionGridCount k * compositionGrid b (j + k) := by
+              rw [compositionGridCount, Finset.sum_mul]
               exact Finset.sum_congr rfl (fun n' _ => by
                 rw [Finset.sum_const, nsmul_eq_mul])
     _ = ∑ n ∈ Finset.range (j + 1), ((Finset.Nat.antidiagonalTuple n j).card : ℝ) *
-          (antidiagonalTupleGridCount k * antidiagonalTupleGrid b (j + k)) := by
+          (compositionGridCount k * compositionGrid b (j + k)) := by
         exact Finset.sum_congr rfl (fun n _ => by rw [Finset.sum_const, nsmul_eq_mul])
-    _ = (antidiagonalTupleGridCount j * antidiagonalTupleGridCount k) *
-          antidiagonalTupleGrid b (j + k) := by
-        rw [show (antidiagonalTupleGridCount j * antidiagonalTupleGridCount k) *
-            antidiagonalTupleGrid b (j + k) =
-            antidiagonalTupleGridCount j *
-              (antidiagonalTupleGridCount k * antidiagonalTupleGrid b (j + k)) from by
+    _ = (compositionGridCount j * compositionGridCount k) *
+          compositionGrid b (j + k) := by
+        rw [show (compositionGridCount j * compositionGridCount k) *
+            compositionGrid b (j + k) =
+            compositionGridCount j *
+              (compositionGridCount k * compositionGrid b (j + k)) from by
           ring]
-        rw [show antidiagonalTupleGridCount j = ∑ n ∈ Finset.range (j + 1),
+        rw [show compositionGridCount j = ∑ n ∈ Finset.range (j + 1),
             ((Finset.Nat.antidiagonalTuple n j).card : ℝ) from rfl]
         rw [Finset.sum_mul]
 
 noncomputable def antidiagonalTupleGridWindow (b : ℕ → ℝ) (w : ℕ) : ℝ :=
-  ∑ k ∈ Finset.range w, antidiagonalTupleGrid b k
+  ∑ k ∈ Finset.range w, compositionGrid b k
 
 lemma antidiagonalTupleGridWindow_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (w : ℕ) :
     0 ≤ antidiagonalTupleGridWindow b w :=
@@ -283,7 +276,7 @@ lemma antidiagonalTupleGridWindow_mono (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
 
 lemma antidiagonalTupleGrid_le_window (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {k w : ℕ}
     (hk : k < w) :
-    antidiagonalTupleGrid b k ≤ antidiagonalTupleGridWindow b w :=
+    compositionGrid b k ≤ antidiagonalTupleGridWindow b w :=
   Finset.single_le_sum (fun k' _ => antidiagonalTupleGrid_nonneg b hb k')
     (Finset.mem_range.mpr hk)
 
@@ -294,7 +287,7 @@ lemma one_le_antidiagonalTupleGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b 
 
 noncomputable def antidiagonalTupleGridWindowMulConst (a c : ℕ) : ℝ :=
   ∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c + 1),
-    antidiagonalTupleGridCount j * antidiagonalTupleGridCount k
+    compositionGridCount j * compositionGridCount k
 
 lemma antidiagonalTupleGridWindowMulConst_nonneg (a c : ℕ) :
     0 ≤ antidiagonalTupleGridWindowMulConst a c :=
@@ -306,11 +299,11 @@ theorem antidiagonalTupleGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ 
       antidiagonalTupleGridWindowMulConst a c * antidiagonalTupleGridWindow b (a + c + 1) := by
   calc antidiagonalTupleGridWindow b (a + 1) * antidiagonalTupleGridWindow b (c + 1)
       = ∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c + 1),
-          antidiagonalTupleGrid b j * antidiagonalTupleGrid b k := by
+          compositionGrid b j * compositionGrid b k := by
         rw [antidiagonalTupleGridWindow, antidiagonalTupleGridWindow, Finset.sum_mul]
         exact Finset.sum_congr rfl (fun j _ => by rw [Finset.mul_sum])
     _ ≤ ∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c + 1),
-          (antidiagonalTupleGridCount j * antidiagonalTupleGridCount k) *
+          (compositionGridCount j * compositionGridCount k) *
             antidiagonalTupleGridWindow b (a + c + 1) := by
         refine Finset.sum_le_sum (fun j hj => Finset.sum_le_sum (fun k hk => ?_))
         refine le_trans (antidiagonalTupleGrid_mul_le b hb j k) ?_
@@ -326,7 +319,7 @@ theorem antidiagonalTupleGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ 
         exact Finset.sum_congr rfl (fun j _ => by rw [Finset.sum_mul])
 
 noncomputable def antidiagonalTupleGridWindowShiftConstant (Λ : ℝ) (k : ℕ) : ℝ :=
-  ∑ m ∈ Finset.range (k + 1), Λ ^ m * antidiagonalTupleGridCount m
+  ∑ m ∈ Finset.range (k + 1), Λ ^ m * compositionGridCount m
 
 lemma antidiagonalTupleGridWindowShiftConstant_nonneg {Λ : ℝ} (hΛ0 : 0 ≤ Λ) (k : ℕ) : 0 ≤ antidiagonalTupleGridWindowShiftConstant Λ k :=
   Finset.sum_nonneg (fun m _ => mul_nonneg (pow_nonneg hΛ0 m)
@@ -416,13 +409,13 @@ private lemma prodShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (h�
 
 private lemma gridShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
     (h0 : b 0 ≤ Λ) (h1 : b 1 ≤ Λ) {m : ℕ} (hm1 : 1 ≤ m) :
-    antidiagonalTupleGrid b m ≤
-      Λ ^ m * antidiagonalTupleGridCount m *
+    compositionGrid b m ≤
+      Λ ^ m * compositionGridCount m *
         antidiagonalTupleGridWindow (fun j => b (j + 1)) m := by
   classical
   have hb'nn : ∀ j, 0 ≤ (fun j => b (j + 1)) j := fun j => hb _
   set W : ℝ := antidiagonalTupleGridWindow (fun j => b (j + 1)) m with hWdef
-  rw [antidiagonalTupleGrid, antidiagonalTupleGridCount]
+  rw [compositionGrid, compositionGridCount]
   have hterm : ∀ n' ∈ Finset.range (m + 1),
       (∑ e ∈ Finset.Nat.antidiagonalTuple n' m, ∏ q : Fin n', b (e q)) ≤
         ((Finset.Nat.antidiagonalTuple n' m).card : ℝ) * (Λ ^ m * W) := by
@@ -459,13 +452,13 @@ theorem antidiagonalTupleGridWindowShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b 
   rw [antidiagonalTupleGridWindow, antidiagonalTupleGridWindowShiftConstant, Finset.sum_mul]
   refine Finset.sum_le_sum (fun m hm => ?_)
   have hmk : m ≤ k := by have := Finset.mem_range.mp hm; omega
-  have hcoef_nn : (0 : ℝ) ≤ Λ ^ m * antidiagonalTupleGridCount m :=
+  have hcoef_nn : (0 : ℝ) ≤ Λ ^ m * compositionGridCount m :=
     mul_nonneg (pow_nonneg hΛ0 m) (antidiagonalTupleGridCount_nonneg m)
   rcases Nat.eq_zero_or_pos m with hm0 | hm1
   · subst hm0
     rw [antidiagonalTupleGrid_zero, pow_zero, one_mul]
-    have hcount : antidiagonalTupleGridCount 0 = 1 := by
-      rw [antidiagonalTupleGridCount, Finset.sum_range_one,
+    have hcount : compositionGridCount 0 = 1 := by
+      rw [compositionGridCount, Finset.sum_range_one,
         Finset.Nat.antidiagonalTuple_zero_zero]
       norm_num
     rw [hcount, one_mul]

@@ -1177,8 +1177,7 @@ theorem connectionDifferenceContravariantInsertionField_order0sup_perOrder_l2_ta
             (∑ n ∈ Finset.range (k + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
               ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by
-        have h := hCA g₁ P htie hδ_le hδ0 hδ l x
-        simpa only [Combinatorics.antidiagonalTupleGrid] using h
+        exact hCA g₁ P htie hδ_le hδ0 hδ l x
       rw [h0]
       refine le_trans h1 (le_trans (mul_le_mul_of_nonneg_left h2 hfr_nn) ?_)
       calc fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + l) x

@@ -73,12 +73,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-def ipTracePerm : Equiv.Perm (Fin 3) := Equiv.swap 1 2
-
 noncomputable def ipLowCoeff (g : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 3 1 :=
   reindexCoefficientInputSlots (I := I) (M := M) g 3 1
-    (cometricDoubleTraceField (I := I) g 1) ipTracePerm
+    (cometricDoubleTraceField (I := I) g 1) DifferentialGeometry.Geometry.Metric.Contraction.interiorProductTracePerm
 
 noncomputable def ipLowCc (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g 0 1) :
     SmoothCcTensor g 2 1 :=
@@ -317,7 +315,7 @@ theorem ipLowCc_toSec_ip (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g
     (I := I) (M := M) g om x V hflat
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma ipjb_iteratedCovGrad_zero (g : SmoothRiemannianMetric I M) (r s j : ℕ) :
     iteratedCovGrad (I := I) g r s j (0 : SmoothCcTensor g r s) = 0 := by
   induction j with
@@ -326,7 +324,7 @@ lemma ipjb_iteratedCovGrad_zero (g : SmoothRiemannianMetric I M) (r s j : ℕ) :
       rw [iteratedCovGrad_succ, ih]
       exact covGrad_zero (I := I) (M := M) (g := g) (r := r) (s := s + j)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private lemma ipjb_riemannianFiberNormSq_trace_succ (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 3 (1 + (i + 1)) x
         ((iteratedCovGrad (I := I) g 3 1 (i + 1)
@@ -361,7 +359,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ipLow_le (g : SmoothRiemannianMetr
   intro om l x
   set Carm : SmoothCcTensor g 3 1 :=
     reindexCoefficientInputSlots (I := I) (M := M) g 3 1
-      (cometricDoubleTraceField (I := I) g 1) ipTracePerm with hCarm_def
+      (cometricDoubleTraceField (I := I) g 1) DifferentialGeometry.Geometry.Metric.Contraction.interiorProductTracePerm with hCarm_def
   set P : SmoothCcTensor g 2 3 :=
     slotExtend (I := I) (M := M) g 1 2 (slotExtend (I := I) (M := M) g 0 1 om) with hP_def
   have hgrid := riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
@@ -375,7 +373,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ipLow_le (g : SmoothRiemannianMetr
     intro i
     rw [hCarm_def]
     exact DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g 3 1
-      (cometricDoubleTraceField (I := I) g 1) ipTracePerm i x
+      (cometricDoubleTraceField (I := I) g 1) DifferentialGeometry.Geometry.Metric.Contraction.interiorProductTracePerm i x
   have hP_jets : ∀ m : ℕ,
       riemannianFiberNormSq (I := I) (M := M) g 2 (3 + m) x
           ((iteratedCovGrad (I := I) g 2 3 m P).toSection x) ≤

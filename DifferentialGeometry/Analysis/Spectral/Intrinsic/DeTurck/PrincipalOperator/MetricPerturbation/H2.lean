@@ -38,9 +38,6 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-abbrev H2.metricH2 (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
-
 abbrev H2.rank4H2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 4 (2 : ℝ)
 
@@ -347,7 +344,7 @@ noncomputable def perturbCcLin
 
 noncomputable def metricPerturbationOperatorH2
     (g : SmoothRiemannianMetric I M) :
-    H2.metricH2 (I := I) (M := M) g →L[ℝ]
+    DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ]
       H2.rank4End (I := I) (M := M) g :=
   LinearMap.extendOfNorm (σ₁₂ := RingHom.id ℝ)
     (perturbCcLin (I := I) (M := M) g)
@@ -376,7 +373,7 @@ theorem metricPerturbationOperatorH2_norm_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ T : H2.metricH2 (I := I) (M := M) g,
+      ∀ T : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
         ‖metricPerturbationOperatorH2 (I := I) (M := M) g T‖ ≤ C * ‖T‖ := by
   obtain ⟨C, hC, hbound⟩ :=
     perturbCc_bound (I := I) (M := M) hDim g

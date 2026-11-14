@@ -95,14 +95,11 @@ private theorem lieCorrectionZeroInsertionBase_metricPerturbationPath_perOrder_t
   rw [lieCorrectionZeroInsertion_base_eq_neg_covariantDerivativeInsertion, iteratedCovGrad_neg, norm_neg]
   exact hb
 
-def reindexedCometricDoubleTracePerm : Equiv.Perm (Fin 4) :=
-  ⟨![1, 2, 0, 3], ![2, 0, 1, 3], by decide, by decide⟩
-
 noncomputable def reindexedCometricDoubleTrace (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 4 2 :=
   reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
     (slotExtend (I := I) (M := M) g₀ 3 1 (cometricCastG0 (I := I) g₀ g₁))
-      reindexedCometricDoubleTracePerm
+      ricciQuadraticPermutationCycleZeroOneTwo
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -121,7 +118,7 @@ theorem reindexedCometricDoubleTrace_toSection (g₀ g₁ : SmoothRiemannianMetr
       ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
           (slotExtend (I := I) (M := M) g₀ 3 1 (cometricCastG0 (I := I) g₀ g₁))
-          reindexedCometricDoubleTracePerm).toSection x) D) _ = _
+          ricciQuadraticPermutationCycleZeroOneTwo).toSection x) D) _ = _
   rw [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply, slotExtend_toSection,
     DifferentialGeometry.Analysis.Spectral.slotExtendFib_apply_eval]
   have hcast : (cometricCastG0 (I := I) g₀ g₁).toSection x

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
@@ -15,20 +16,6 @@ namespace Analysis
 namespace Parabolic
 namespace Euclidean
 
-section Cylinders
-
-variable {V : Type*}
-  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-  [MeasurableSpace V] [BorelSpace V]
-
-def forwardParabolicCylinder (x : V) (R : ℝ) : Set (ℝ × V) :=
-  Set.Ioc 0 (R ^ 2) ×ˢ Metric.ball x R
-
-def spaceTimeVolume : Measure (ℝ × V) :=
-  (volume : Measure ℝ).prod (volume : Measure V)
-
-end Cylinders
-
 section Masses
 
 variable {V G F : Type*}
@@ -38,18 +25,18 @@ variable {V G F : Type*}
   [NormedAddCommGroup F]
 
 def gradientCarlesonMass (d : ℝ × V → G) (x : V) (R : ℝ) : ℝ≥0∞ :=
-  ∫⁻ z in forwardParabolicCylinder x R, ENNReal.ofReal (‖d z‖ ^ 2) ∂(spaceTimeVolume : Measure (ℝ × V))
+  ∫⁻ z in kochLammCylinder x R, ENNReal.ofReal (‖d z‖ ^ 2) ∂(kochLammVolume : Measure (ℝ × V))
 
 def sourceCarlesonMass (f : ℝ × V → F) (x : V) (R : ℝ) : ℝ≥0∞ :=
-  ∫⁻ z in forwardParabolicCylinder x R, ENNReal.ofReal ‖f z‖ ∂(spaceTimeVolume : Measure (ℝ × V))
+  ∫⁻ z in kochLammCylinder x R, ENNReal.ofReal ‖f z‖ ∂(kochLammVolume : Measure (ℝ × V))
 
 structure GradientCarlesonBound (T : ℝ) (C : ℝ≥0∞) (d : ℝ × V → G) : Prop where
-  ae : AEStronglyMeasurable d (spaceTimeVolume : Measure (ℝ × V))
+  ae : AEStronglyMeasurable d (kochLammVolume : Measure (ℝ × V))
   bound : ∀ x R, 0 < R → R ^ 2 ≤ T →
     gradientCarlesonMass d x R ≤ C * ENNReal.ofReal (R ^ Module.finrank ℝ V)
 
 structure SourceCarlesonBound (T : ℝ) (C : ℝ≥0∞) (f : ℝ × V → F) : Prop where
-  ae : AEStronglyMeasurable f (spaceTimeVolume : Measure (ℝ × V))
+  ae : AEStronglyMeasurable f (kochLammVolume : Measure (ℝ × V))
   bound : ∀ x R, 0 < R → R ^ 2 ≤ T →
     sourceCarlesonMass f x R ≤ C * ENNReal.ofReal (R ^ Module.finrank ℝ V)
 
@@ -102,13 +89,13 @@ theorem linear_carleson_bound (A : ℝ × V → G →L[ℝ] F)
     {T K : ℝ} {C : ℝ≥0∞} {d : ℝ × V → G}
     (hK : ∀ z, ‖A z‖ ≤ K) (hK0 : 0 ≤ K)
     (hae : AEStronglyMeasurable (fun z ↦ A z (d z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (kochLammVolume : Measure (ℝ × V)))
     (hd : GradientCarlesonBound T C d) :
     GradientCarlesonBound T (ENNReal.ofReal (K ^ 2) * C) (fun z ↦ A z (d z)) := by
   refine ⟨hae, ?_⟩
   intro x R hR hRT
   let μ : Measure (ℝ × V) :=
-    (spaceTimeVolume : Measure (ℝ × V)).restrict (forwardParabolicCylinder x R)
+    (kochLammVolume : Measure (ℝ × V)).restrict (kochLammCylinder x R)
   have hmd : AEMeasurable (fun z ↦ ENNReal.ofReal (‖d z‖ ^ 2)) μ :=
     ((hd.ae.norm.pow 2).aemeasurable.ennreal_ofReal).mono_measure
       Measure.restrict_le_self
@@ -217,14 +204,14 @@ theorem bilinear_carleson_bound_of_norm_bound (B : ℝ × V → G →L[ℝ] H �
     {T K : ℝ} {C₁ C₂ : ℝ≥0∞} {d₁ : ℝ × V → G} {d₂ : ℝ × V → H}
     (hK : ∀ z, ‖B z‖ ≤ K) (hK0 : 0 ≤ K)
     (hae : AEStronglyMeasurable (fun z ↦ B z (d₁ z) (d₂ z))
-      (spaceTimeVolume : Measure (ℝ × V)))
+      (kochLammVolume : Measure (ℝ × V)))
     (h₁ : GradientCarlesonBound T C₁ d₁) (h₂ : GradientCarlesonBound T C₂ d₂) :
     SourceCarlesonBound T (ENNReal.ofReal K * (C₁ + C₂))
       (fun z ↦ B z (d₁ z) (d₂ z)) := by
   refine ⟨hae, ?_⟩
   intro x R hR hRT
   let μ : Measure (ℝ × V) :=
-    (spaceTimeVolume : Measure (ℝ × V)).restrict (forwardParabolicCylinder x R)
+    (kochLammVolume : Measure (ℝ × V)).restrict (kochLammCylinder x R)
   have hm₁ : AEMeasurable (fun z ↦ ENNReal.ofReal (‖d₁ z‖ ^ 2)) μ :=
     ((h₁.ae.norm.pow 2).aemeasurable.ennreal_ofReal).mono_measure
       Measure.restrict_le_self
@@ -290,7 +277,7 @@ theorem SourceCarlesonBound.add {T : ℝ} {C₁ C₂ : ℝ≥0∞}
   refine ⟨h₁.ae.add h₂.ae, ?_⟩
   intro x R hR hRT
   let μ : Measure (ℝ × V) :=
-    (spaceTimeVolume : Measure (ℝ × V)).restrict (forwardParabolicCylinder x R)
+    (kochLammVolume : Measure (ℝ × V)).restrict (kochLammCylinder x R)
   have hm₁ : AEMeasurable (fun z ↦ ENNReal.ofReal ‖f₁ z‖) μ :=
     (h₁.ae.norm.aemeasurable.ennreal_ofReal).mono_measure
       Measure.restrict_le_self

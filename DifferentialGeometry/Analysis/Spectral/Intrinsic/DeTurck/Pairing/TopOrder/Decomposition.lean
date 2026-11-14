@@ -272,16 +272,11 @@ def secondSlotMetricComparisonCoefficient (g gm : SmoothRiemannianMetric I M)
     (secondSlotInsertionCoefficient (I := I) (M := M) g
       (metricComparisonEndomorphismField (I := I) (M := M) g gm) 0 S)
 
-def fourTensorProductCoefficient (g : SmoothRiemannianMetric I M)
-    (A B : SmoothCcTensor g 0 2) : SmoothCcTensor g 0 4 :=
-  operatorFieldApply (I := I) (M := M) g 2 4
-    (slotExtendIter (I := I) (M := M) g 0 2 2 B) A
-
 def topOrderPairingAdjointCoefficient (g gm : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 2) (sigma : Equiv.Perm (Fin 4)) :
     SmoothCcTensor g 0 4 :=
   domDomCongrSection (I := I) g sigma.symm
-    (fourTensorProductCoefficient (I := I) (M := M) g
+    (pairProd4 (I := I) (M := M) g
       (secondSlotMetricComparisonCoefficient (I := I) (M := M) g gm S) S)
 
 def topOrderPairingCoefficient (g gm : SmoothRiemannianMetric I M)
@@ -289,7 +284,7 @@ def topOrderPairingCoefficient (g gm : SmoothRiemannianMetric I M)
     SmoothCcTensor g 2 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 6 2
     (secondMetricPairTraceOperator (I := I) (M := M) g gm)
-    (rsDomDomCongrSection (I := I) (M := M) g 2 6 ricciContractionRemainderSlotPerm
+    (rsDomDomCongrSection (I := I) (M := M) g 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g 0 4 2
         (domDomCongrSection (I := I) g
           (σ.trans (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3)) G)))
@@ -464,10 +459,10 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
 theorem fourTensorProductCoefficient_apply (g : SmoothRiemannianMetric I M)
     (A B : SmoothCcTensor g 0 2) (x : M) (v : Fin 4 → E) :
     unitModel (I := I) (M := M) g 4
-        (fourTensorProductCoefficient (I := I) (M := M) g A B) x v =
+        (pairProd4 (I := I) (M := M) g A B) x v =
       unitModel (I := I) (M := M) g 2 A x ![v 0, v 1] *
         unitModel (I := I) (M := M) g 2 B x ![v 2, v 3] := by
-  rw [unitModel, fourTensorProductCoefficient, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply]
+  rw [unitModel, pairProd4, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply]
   rw [edge_extend2_eval (I := I) (M := M) g B x]
   rfl
 

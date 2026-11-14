@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.BackgroundCoefficientBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.MixedConnectionExpansion
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.LiePathDerivative
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.LieTermChartValue
 public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.ConvexPath
@@ -101,7 +102,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable (g₀ g_bg : SmoothRiemannianMetric I M)
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lieCorrectionZero_covGrad_zero (g : SmoothRiemannianMetric I M) (r s : ℕ) :
@@ -2402,16 +2403,13 @@ lemma lieCorrectionZeroTr_fiber_apply (g₀ g₁ : SmoothRiemannianMetric I M) (
   exact congrFun (congrArg DFunLike.coe
     (lieCorrectionZero_traceStep_fiber (I := I) (M := M) g₀ g₁ p σ x)) D
 
-def lieCorrectionZeroSwapOutPerm : Equiv.Perm (Fin 4) :=
-  ⟨![0, 1, 3, 2], ![0, 1, 3, 2], by decide, by decide⟩
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma lieCorrectionZero_swapOut_traceStep (g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (x : M) (Z : Tensor0SSpace 4 I x) :
     DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 2 (Equiv.swap (0 : Fin 2) 1) x
       (lieCorrectionZeroTraceStep (I := I) g₁ 2 σ x Z) =
-    lieCorrectionZeroTraceStep (I := I) g₁ 2 (lieCorrectionZeroSwapOutPerm * σ) x Z := by
+    lieCorrectionZeroTraceStep (I := I) g₁ 2 (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * σ) x Z := by
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro w
@@ -2422,9 +2420,9 @@ lemma lieCorrectionZero_swapOut_traceStep (g₁ : SmoothRiemannianMetric I M)
   rw [show lieCorrectionZeroTraceStep (I := I) g₁ 2 σ x Z =
       cometricDoubleTraceFib (I := I) g₁ 2 x
         (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 σ x Z) from rfl]
-  rw [show lieCorrectionZeroTraceStep (I := I) g₁ 2 (lieCorrectionZeroSwapOutPerm * σ) x Z =
+  rw [show lieCorrectionZeroTraceStep (I := I) g₁ 2 (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * σ) x Z =
       cometricDoubleTraceFib (I := I) g₁ 2 x
-        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 (lieCorrectionZeroSwapOutPerm * σ) x Z) from rfl]
+        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * σ) x Z) from rfl]
   rw [cometricDoubleTraceFib_toModel (I := I) g₁ 2 x, cometricDoubleTraceFib_toModel (I := I) g₁ 2
     x]
   rw [modelDoubleTrace_apply (E := E) 2 (cometricLmodel (I := I) g₁ x),
@@ -2432,7 +2430,7 @@ lemma lieCorrectionZero_swapOut_traceStep (g₁ : SmoothRiemannianMetric I M)
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply (I := I) 4 σ x Z, Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
-  rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply (I := I) 4 (lieCorrectionZeroSwapOutPerm * σ) x Z, Tensor0SSpace.toModel_ofModel,
+  rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply (I := I) 4 (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * σ) x Z, Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
   congr 1
   funext i
@@ -2445,7 +2443,7 @@ lemma lieCorrectionZero_swapOut_traceStep (g₁ : SmoothRiemannianMetric I M)
       (Fin.cons (cometricLmodel (I := I) g₁ x
           (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)))
-        (Fin.cons ((Module.finBasis ℝ E) k) w) : Fin 4 → E) (lieCorrectionZeroSwapOutPerm t) := by
+        (Fin.cons ((Module.finBasis ℝ E) k) w) : Fin 4 → E) (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation t) := by
     intro t
     fin_cases t <;> rfl
   rw [hpt (σ i)]
@@ -2535,7 +2533,7 @@ noncomputable def lieCorrectionZeroMixedConnectionHalfField (g₀ g₁ g_bg : Sm
 noncomputable def lieCorrectionZeroMixedConnectionField (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 2 2 :=
   (2 : ℝ) • (lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
-    + lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
+    + lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
 
 noncomputable def lieCorrectionZeroRiemannField (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 2 2 :=
@@ -3101,10 +3099,10 @@ lemma lieCorrectionZero_amix_fiber (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
         (lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne).toSection x) D) +
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
           (lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg
-            (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)).toSection x) D)) := rfl
+            (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)).toSection x) D)) := rfl
   rw [h1]
   rw [lieCorrectionZero_amixhalf_fiber (I := I) (M := M) g₀ g₁ g_bg lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne x D]
-  rw [lieCorrectionZero_amixhalf_fiber (I := I) (M := M) g₀ g₁ g_bg (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) x D]
+  rw [lieCorrectionZero_amixhalf_fiber (I := I) (M := M) g₀ g₁ g_bg (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) x D]
   rw [← lieCorrectionZero_swapOut_traceStep (I := I) (M := M) g₁ lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne x _]
   rw [show lieCorrectionZeroMixedConnectionFib (I := I) g₀ g₁ g_bg x D =
       (2 : ℝ) • (lieCorrectionZeroMixedConnectionHalfFib (I := I) g₀ g₁ g_bg x D +
@@ -4350,7 +4348,7 @@ theorem lieCorrectionZero_amixField_bounds (g₀ g_bg : SmoothRiemannianMetric I
   obtain ⟨ΛhA, FhA, hΛhA_nn, hFhA_nn, hhA⟩ :=
     lieCorrectionZero_amixHalf_bounds (I := I) (M := M) g₀ g_bg lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne a ha_super hR hδ₀
   obtain ⟨ΛhB, FhB, hΛhB_nn, hFhB_nn, hhB⟩ :=
-    lieCorrectionZero_amixHalf_bounds (I := I) (M := M) g₀ g_bg (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
+    lieCorrectionZero_amixHalf_bounds (I := I) (M := M) g₀ g_bg (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
       a ha_super hR hδ₀
   refine ⟨(2 : ℝ) ^ 2 * (2 * ΛhA + 2 * ΛhB),
     fun i => (2 : ℝ) ^ 2 * (2 * FhA i + 2 * FhB i),
@@ -4364,11 +4362,11 @@ theorem lieCorrectionZero_amixField_bounds (g₀ g_bg : SmoothRiemannianMetric I
   obtain ⟨hB0, hBL2⟩ := hhB g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨hadd0, haddL2⟩ := lieCorrectionZero_add_bounds (I := I) (M := M) g₀ 2 2
     (lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
-    (lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
+    (lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
     ΛhA ΛhB FhA FhB a hA0 hB0 hAL2 hBL2
   exact lieCorrectionZero_smul_bounds (I := I) (M := M) g₀ 2 2 (2 : ℝ)
     (lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
-      + lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
+      + lieCorrectionZeroMixedConnectionHalfField (I := I) (M := M) g₀ g₁ g_bg (Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
     (2 * ΛhA + 2 * ΛhB) (fun i => 2 * FhA i + 2 * FhB i) a hadd0 haddL2
 
 theorem lieCorrectionZero_riemannField_bounds (g₀ : SmoothRiemannianMetric I M) (a : ℕ)

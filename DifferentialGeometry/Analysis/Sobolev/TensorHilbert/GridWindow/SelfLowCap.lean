@@ -147,7 +147,7 @@ theorem lieCorrectionZeroMixedConnectionCap (g₀ g_bg : SmoothRiemannianMetric 
             ((iteratedCovGrad (I := I) g₀ (p + 2) p i
               (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
-            Combinatorics.antidiagonalTupleGrid
+            Combinatorics.compositionGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k) →
       ∀ σ : Equiv.Perm (Fin (p + 2)),
@@ -159,7 +159,7 @@ theorem lieCorrectionZeroMixedConnectionCap (g₀ g_bg : SmoothRiemannianMetric 
     refine le_trans (hbd σ i y) ?_
     refine mul_le_mul_of_nonneg_left ?_ (hC i)
     have hwin : (∑ k ∈ Finset.range (i + 1),
-          Combinatorics.antidiagonalTupleGrid
+          Combinatorics.compositionGrid
             (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) y
               ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection y)) k) =
         Combinatorics.antidiagonalTupleGridWindow
@@ -225,15 +225,6 @@ theorem lieCorrectionZeroMixedConnectionCap (g₀ g_bg : SmoothRiemannianMetric 
   have := hKhalf_nn i
   nlinarith [this]
 
-def aaP3201 : Equiv.Perm (Fin 4) := ⟨![3, 2, 0, 1], ![2, 3, 1, 0], by decide, by decide⟩
-def aaP2301 : Equiv.Perm (Fin 4) := ⟨![2, 3, 0, 1], ![2, 3, 0, 1], by decide, by decide⟩
-def aaP3102 : Equiv.Perm (Fin 4) := ⟨![3, 1, 0, 2], ![2, 1, 3, 0], by decide, by decide⟩
-def aaP1302 : Equiv.Perm (Fin 4) := ⟨![1, 3, 0, 2], ![2, 0, 3, 1], by decide, by decide⟩
-def aaP1203 : Equiv.Perm (Fin 4) := ⟨![1, 2, 0, 3], ![2, 0, 1, 3], by decide, by decide⟩
-def aaP2103 : Equiv.Perm (Fin 4) := ⟨![2, 1, 0, 3], ![2, 1, 0, 3], by decide, by decide⟩
-def aaP102 : Equiv.Perm (Fin 3) := ⟨![1, 0, 2], ![1, 0, 2], by decide, by decide⟩
-def aaP120 : Equiv.Perm (Fin 3) := ⟨![1, 2, 0], ![2, 0, 1], by decide, by decide⟩
-
 def doublyPermutedConnectionDifferenceQuadraticCoefficient (g₀ g₁ : SmoothRiemannianMetric I M) (ρ : Equiv.Perm (Fin 4))
     (ρ' : Equiv.Perm (Fin 3)) : SmoothCcTensor g₀ 2 4 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4 (permCoeff (I := I) (M := M) g₀ ρ)
@@ -252,15 +243,15 @@ def permutedConnectionDifferenceQuadraticCoefficient (g₀ g₁ : SmoothRiemanni
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem ricciConnectionDifferenceQuadraticKernel_eq_sum (g₀ g₁ : SmoothRiemannianMetric I M) :
     ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g₀ g₁ =
-      doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP3201 aaP102 +
+      doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ricciQuadraticPermutationCycleZeroThreeOneTwo ricciQuadraticPermutationSwapZeroOne +
         reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 4
-          (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP2301 aaP102) innerContractionInputSwap +
-        doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP3102 aaP120 +
+          (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ricciQuadraticPermutationSwapBlocks ricciQuadraticPermutationSwapZeroOne) innerContractionInputSwap +
+        doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ricciQuadraticPermutationCycleZeroThreeTwo ricciQuadraticPermutationRotateInputs +
         reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 4
-          (permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP1302) innerContractionInputSwap +
-        permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP1203 +
+          (permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ricciQuadraticPermutationCycleZeroOneThreeTwo) innerContractionInputSwap +
+        permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ricciQuadraticPermutationCycleZeroOneTwo +
         reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 4
-          (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP2103 aaP120) innerContractionInputSwap := by
+          (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ricciQuadraticPermutationSwapZeroTwo ricciQuadraticPermutationRotateInputs) innerContractionInputSwap := by
   rw [ricciConnectionDifferenceQuadraticKernel]
   apply congrArg₂ (· + ·)
   · apply congrArg₂ (· + ·)
@@ -390,12 +381,12 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_capWindow (g₀ : SmoothRi
       (capAdd (I := I) (M := M) g₀ P
         (capAdd (I := I) (M := M) g₀ P
           (capAdd (I := I) (M := M) g₀ P
-            (capAdd (I := I) (M := M) g₀ P (hA' aaP3201 aaP102)
-              (capReindex (I := I) (M := M) g₀ P innerContractionInputSwap (hA' aaP2301 aaP102)))
-            (hA' aaP3102 aaP120))
-          (capReindex (I := I) (M := M) g₀ P innerContractionInputSwap (hB' aaP1302)))
-        (hB' aaP1203))
-      (capReindex (I := I) (M := M) g₀ P innerContractionInputSwap (hA' aaP2103 aaP120))
+            (capAdd (I := I) (M := M) g₀ P (hA' ricciQuadraticPermutationCycleZeroThreeOneTwo ricciQuadraticPermutationSwapZeroOne)
+              (capReindex (I := I) (M := M) g₀ P innerContractionInputSwap (hA' ricciQuadraticPermutationSwapBlocks ricciQuadraticPermutationSwapZeroOne)))
+            (hA' ricciQuadraticPermutationCycleZeroThreeTwo ricciQuadraticPermutationRotateInputs))
+          (capReindex (I := I) (M := M) g₀ P innerContractionInputSwap (hB' ricciQuadraticPermutationCycleZeroOneThreeTwo)))
+        (hB' ricciQuadraticPermutationCycleZeroOneTwo))
+      (capReindex (I := I) (M := M) g₀ P innerContractionInputSwap (hA' ricciQuadraticPermutationSwapZeroTwo ricciQuadraticPermutationRotateInputs))
     refine capMono (I := I) (M := M) g₀ P (fun i => ?_) hsum
     exact le_of_eq (by ring)
   have hFT : HasCapWin (I := I) (M := M) g₀ P

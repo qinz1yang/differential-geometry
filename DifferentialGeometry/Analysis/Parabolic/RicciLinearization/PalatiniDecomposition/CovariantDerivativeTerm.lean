@@ -75,13 +75,8 @@ lemma smoothCcTensor_norm_eq_zero_of_isEmpty [IsEmpty M] (g₀ : SmoothRiemannia
   rw [SmoothCcTensor.norm_def, tensorL2Norm_def, tensorL2Inner,
     MeasureTheory.integral_of_isEmpty, Real.sqrt_zero]
 
-def termPairTraceSlotPerm6 : Equiv.Perm (Fin 6) :=
-  ⟨fun i => (![1, 3, 4, 5, 0, 2] : Fin 6 → Fin 6) i,
-   fun i => (![4, 0, 5, 1, 2, 3] : Fin 6 → Fin 6) i,
-   by decide, by decide⟩
-
 abbrev deTurckLieCovariantDerivativePairTracePermutation : Equiv.Perm (Fin 6) :=
-  termPairTraceSlotPerm6
+  CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -176,7 +171,7 @@ lemma palatiniPairTraceOp_apply_toModel (g₀ gm : SmoothRiemannianMetric I M)
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ gm)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X))).toSection x) D) v =
       ∑ b : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel D
@@ -192,7 +187,7 @@ lemma palatiniPairTraceOp_apply_toModel (g₀ gm : SmoothRiemannianMetric I M)
   classical
   set Y : Tensor0SSpace 6 I x :=
     (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)).toSection x) D with hY_def
   have hYval : ∀ w : Fin 6 → E,
       Tensor0SSpace.toModel Y w =
@@ -201,17 +196,17 @@ lemma palatiniPairTraceOp_apply_toModel (g₀ gm : SmoothRiemannianMetric I M)
     intro w
     rw [hY_def]
     rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)).toSection x) D) =
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-          tensorRSDomDomCongr termPairTraceSlotPerm6
+          tensorRSDomDomCongr CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             ((slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x)) D) from by
       rw [rsDomDomCongrSection_toSection]]
-    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) termPairTraceSlotPerm6
+    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       ((slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
     rw [DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.slotExtendIter_two_toModel (I := I) (M := M) g₀ X x D
-      (fun i => w (termPairTraceSlotPerm6 i))]
+      (fun i => w (CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation i))]
     refine congrArg₂ (· * ·) ?_ ?_
     · refine congrArg _ ?_
       funext k
@@ -221,7 +216,7 @@ lemma palatiniPairTraceOp_apply_toModel (g₀ gm : SmoothRiemannianMetric I M)
       fin_cases k <;> rfl
   rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ gm)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X))).toSection x) D) =
       cometricDoubleTraceFib (I := I) gm 2 x
         (cometricDoubleTraceFib (I := I) gm 4 x Y) from by
@@ -263,7 +258,7 @@ private theorem metricComparisonEndomorphismField_iteratedCovGrad_gridWindow (g�
             ((iteratedCovGrad (I := I) g₀ 1 1 l
               (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
                 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) ≤
-          Combinatorics.antidiagonalTupleGrid
+          Combinatorics.compositionGrid
             (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
               ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x)) l * S l := by
   classical
@@ -280,7 +275,7 @@ private theorem metricComparisonEndomorphismField_iteratedCovGrad_gridWindow (g�
     ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x) with hb_def
   have hb : ∀ j, 0 ≤ b j :=
     fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
-  have hgrid_nn : 0 ≤ Combinatorics.antidiagonalTupleGrid b l :=
+  have hgrid_nn : 0 ≤ Combinatorics.compositionGrid b l :=
     Combinatorics.antidiagonalTupleGrid_nonneg b hb l
   have hsplit : endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) =
@@ -295,18 +290,18 @@ private theorem metricComparisonEndomorphismField_iteratedCovGrad_gridWindow (g�
       ((iteratedCovGrad (I := I) g₀ 1 1 l
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x) ≤
-      CD l * Combinatorics.antidiagonalTupleGrid b l := by
+      CD l * Combinatorics.compositionGrid b l := by
     refine le_trans (hCD g₁ T htie hδ_le hδ0 hbound l x) (le_of_eq ?_)
-    rw [Combinatorics.antidiagonalTupleGrid]
+    rw [Combinatorics.compositionGrid]
   have hB : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + l) x
       ((iteratedCovGrad (I := I) g₀ 1 1 l
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀))).toSection x) ≤
-      cid * Combinatorics.antidiagonalTupleGrid b l := by
+      cid * Combinatorics.compositionGrid b l := by
     match l with
     | 0 =>
         rw [iteratedCovGrad_zero]
-        rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one]
+        rw [Combinatorics.compositionGrid_zero, mul_one]
         exact hcid x
     | (m + 1) =>
         rw [iteratedCovGrad_slotInsert_self_eq_zero (I := I) (M := M) g₀ m]
@@ -321,14 +316,14 @@ private theorem metricComparisonEndomorphismField_iteratedCovGrad_gridWindow (g�
           ((iteratedCovGrad (I := I) g₀ 1 1 l
             (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
               (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀))).toSection x)
-      ≤ 2 * (CD l * Combinatorics.antidiagonalTupleGrid b l) +
-          2 * (cid * Combinatorics.antidiagonalTupleGrid b l) := by
+      ≤ 2 * (CD l * Combinatorics.compositionGrid b l) +
+          2 * (cid * Combinatorics.compositionGrid b l) := by
         have h1 := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + l) x
           ((iteratedCovGrad (I := I) g₀ 1 1 l
             (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x)
         linarith
-    _ = Combinatorics.antidiagonalTupleGrid b l * (2 * CD l + 2 * cid) := by ring
+    _ = Combinatorics.compositionGrid b l * (2 * CD l + 2 * cid) := by ring
 
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert (metricComparisonEndomorphism metricComparisonEndomorphism_apply
   inverseMetricSharpFib_g0FlatCLM cotangentToDual_g0FlatCLM g0FlatCLM) in
@@ -610,11 +605,11 @@ theorem palatiniOmRecover_gridWindow (g₀ : SmoothRiemannianMetric I M)
     | (m + 1) =>
         have h1 := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ T (m + 1) x
         have h2 : b (m + 1) ≤ Combinatorics.antidiagonalTupleGridWindow b (m + 1 + 1) := by
-          have h3 : b (m + 1) * Combinatorics.antidiagonalTupleGrid b 0 ≤
-              Combinatorics.antidiagonalTupleGrid b (0 + (m + 1)) :=
+          have h3 : b (m + 1) * Combinatorics.compositionGrid b 0 ≤
+              Combinatorics.compositionGrid b (0 + (m + 1)) :=
             Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb 0 (m + 1)
               (by omega)
-          rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h3
+          rw [Combinatorics.compositionGrid_zero, mul_one] at h3
           refine le_trans h3 ?_
           rw [show 0 + (m + 1) = m + 1 from by omega]
           exact Combinatorics.antidiagonalTupleGrid_le_window b hb (by omega)
@@ -1652,7 +1647,7 @@ private theorem palatiniCovDerivTermDiff_eq_pairTrace
         deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g₀ =
       (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg))) := by
   classical
@@ -1667,22 +1662,22 @@ private theorem palatiniCovDerivTermDiff_eq_pairTrace
   have hsmul : ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       (((-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)))).toSection x)) D) =
       (-1 : ℝ) • ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)))).toSection x)) D) := by
     rw [show ((((-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)))).toSection x)) =
         (-1 : ℝ) • ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)))).toSection x) from by
       rw [SmoothCcTensor.toSection_smul]
@@ -1864,13 +1859,13 @@ theorem cometricDoubleTrace_iteratedCovGrad_gridWindow (g₀ : SmoothRiemannianM
         ((iteratedCovGrad (I := I) g₀ 1 1 l
           (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) ≤
-        Combinatorics.antidiagonalTupleGrid b l * S l :=
+        Combinatorics.compositionGrid b l * S l :=
       hS g₁ T htie hδ_le hδ0 hbound l x
     calc fr ^ (s + 1) * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + l) x
           ((iteratedCovGrad (I := I) g₀ 1 1 l
             (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
               (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)
-        ≤ fr ^ (s + 1) * (Combinatorics.antidiagonalTupleGrid b l * S l) :=
+        ≤ fr ^ (s + 1) * (Combinatorics.compositionGrid b l * S l) :=
           mul_le_mul_of_nonneg_left hins (by positivity)
       _ ≤ fr ^ (s + 1) * (Combinatorics.antidiagonalTupleGridWindow b (j + 1) * S l) := by
           refine mul_le_mul_of_nonneg_left ?_ (by positivity)
@@ -2137,8 +2132,6 @@ private theorem palatiniQuadLow_movingOuter_gridWindow (g₀ g_bg : SmoothRieman
       rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricLoweredConnectionDifferenceCoefficient_fiber_norm_sq_eq (I := I) (M := M) g₀ g₁ l' x]
       refine le_trans (hCA g₁ P htie hδ_le hδ0 hbound l' x) ?_
       refine mul_le_mul_of_nonneg_left ?_ (hCA_nn l')
-      rw [show (∑ k ∈ Finset.range (l' + 2), Combinatorics.antidiagonalTupleGrid b k) =
-          Combinatorics.antidiagonalTupleGridWindow b (l' + 2) from rfl]
       exact Combinatorics.antidiagonalTupleGridWindow_mono b hb (by omega)
     have hsum_nn : (0 : ℝ) ≤ ∑ l' ∈ Finset.range (l + 1 - i'),
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l') x
@@ -2231,11 +2224,11 @@ private theorem palatiniQuadLow_movingTerm_gridWindow (g₀ g_bg : SmoothRiemann
             ((iteratedCovGrad (I := I) g₀ 1 2 i'
               (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
           ≤ fr ^ 2 * (CA i' * ∑ k ∈ Finset.range (i' + 2),
-              Combinatorics.antidiagonalTupleGrid b k) :=
+              Combinatorics.compositionGrid b k) :=
             mul_le_mul_of_nonneg_left h2 (by positivity)
         _ = (fr ^ 2 * CA i') * Combinatorics.antidiagonalTupleGridWindow b (i' + 2) := by
             rw [show (∑ k ∈ Finset.range (i' + 2),
-                Combinatorics.antidiagonalTupleGrid b k) =
+                Combinatorics.compositionGrid b k) =
                 Combinatorics.antidiagonalTupleGridWindow b (i' + 2) from rfl]
             ring
         _ ≤ (fr ^ 2 * CA i') * Combinatorics.antidiagonalTupleGridWindow b (l + 2) := by
@@ -2553,15 +2546,15 @@ private lemma palatiniCovDerivTerm_slotTower_le
     (g : SmoothRiemannianMetric I M) (X : SmoothCcTensor g 0 4) (l : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 (6 + l) x
         ((iteratedCovGrad (I := I) g 2 6 l
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 termPairTraceSlotPerm6
+          (rsDomDomCongrSection (I := I) (M := M) g 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g 0 4 2 X))).toSection x) ≤
       (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) *
         riemannianFiberNormSq (I := I) (M := M) g 0 (4 + l) x
           ((iteratedCovGrad (I := I) g 0 4 l X).toSection x)) := by
   have hperm := riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
-    (I := I) (M := M) g 2 6 termPairTraceSlotPerm6
+    (I := I) (M := M) g 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
     (slotExtendIter (I := I) (M := M) g 0 4 2 X)
-    (rsDomDomCongrSection (I := I) (M := M) g 2 6 termPairTraceSlotPerm6
+    (rsDomDomCongrSection (I := I) (M := M) g 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g 0 4 2 X))
     (fun y d => by
       rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) l x
@@ -2672,7 +2665,7 @@ theorem palatiniCovDerivTermDiff_pointwise_gridWindow (g₀ g_bg : SmoothRiemann
   have hW_nn : (0 : ℝ) ≤ W := Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (i + 2)
   let X : SmoothCcTensor g₀ 0 4 := deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg
   let T : SmoothCcTensor g₀ 2 6 :=
-    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)
   let A : SmoothCcTensor g₀ 6 2 := cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁
   have hWtower : ∀ l,
@@ -2848,14 +2841,14 @@ def deTurckLieCovariantDerivativeDecompositionPairTraceFamily (g₀ : SmoothRiem
   s • ∑ i : Fin 3, ε i • ((1 / 2 : ℝ) •
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (domDomCongrSection (I := I) g₀
               ((q i).trans (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
               (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
       + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (domDomCongrSection (I := I) g₀
               (((q i).trans (Equiv.swap (0 : Fin 4) 1)).trans

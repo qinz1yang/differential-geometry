@@ -32,9 +32,6 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-abbrev PrincipalOperatorH2.metricH2 (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
-
 abbrev PrincipalOperatorH2.rank2H4 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
 
@@ -97,7 +94,7 @@ theorem cometricDoubleTraceH2_apply_ccTensorToHs
 
 noncomputable def lowRegularityPrincipalOperatorH2
     (g : SmoothRiemannianMetric I M)
-    (T : PrincipalOperatorH2.metricH2 (I := I) (M := M) g) :
+    (T : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :
     PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
       PrincipalOperatorH2.rank2H2 (I := I) (M := M) g :=
   (cometricDoubleTraceH2 (I := I) (M := M) g).comp
@@ -108,7 +105,7 @@ theorem lowRegularityPrincipalOperatorH2_norm_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ T : PrincipalOperatorH2.metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
+      ∀ T : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
         ‖lowRegularityPrincipalOperatorH2 (I := I) (M := M) g T‖ ≤ C * ‖T‖ := by
   obtain ⟨ρ, Cinv, hρ, hCinv, hinv⟩ :=
     exists_inverseMetricPerturbationCorrectionH2_norm_bound (I := I) (M := M) hDim g
@@ -145,7 +142,7 @@ theorem lowRegularityPrincipalOperatorH2_lipschitz_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ T U : PrincipalOperatorH2.metricH2 (I := I) (M := M) g,
+      ∀ T U : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
         ‖T‖ ≤ ρ → ‖U‖ ≤ ρ →
           ‖lowRegularityPrincipalOperatorH2 (I := I) (M := M) g T -
               lowRegularityPrincipalOperatorH2 (I := I) (M := M) g U‖ ≤

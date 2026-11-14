@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.SecondOrderTraceCoefficient
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredTrilinear
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.TopOrderBounds
 public import DifferentialGeometry.Geometry.TensorField.Reindexing.Permutation
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ProductSection
 
@@ -51,14 +53,8 @@ def deTurckLieFirstOrderPairPermOuterTwo : Equiv.Perm (Fin 6) :=
 def deTurckLieFirstOrderPairPermInnerTwo : Equiv.Perm (Fin 6) :=
   ⟨![4, 0, 2, 5, 1, 3], ![1, 4, 2, 5, 0, 3], by decide, by decide⟩
 
-def deTurckLieFirstOrderVecSlotPerm : Equiv.Perm (Fin 3) :=
-  ⟨![1, 2, 0], ![2, 0, 1], by decide, by decide⟩
-
 def deTurckLieFirstOrderKoszulMidPerm : Equiv.Perm (Fin 3) :=
   ⟨![0, 2, 1], ![0, 2, 1], by decide, by decide⟩
-
-def deTurckLieFirstOrderKoszulZeroPerm : Equiv.Perm (Fin 3) :=
-  ⟨![2, 0, 1], ![1, 2, 0], by decide, by decide⟩
 
 noncomputable def deTurckLiePairTraceFib (g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 6)) (x : M) (κ : Tensor0SBundle.Tensor0SSpace 3 I x) :
@@ -84,7 +80,7 @@ noncomputable def deTurckLieFirstOrderCoreFib (g₀ g₁ g_bg : SmoothRiemannian
         (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
     - (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 x
           ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x)).comp
-        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 3 deTurckLieFirstOrderVecSlotPerm x)
+        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 3 Spectral.ricciQuadraticPermutationRotateInputs x)
     - deTurckLiePairTraceFib (I := I) g₁ deTurckLieFirstOrderPairPermOuterZero x
         (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
     - deTurckLieKoszulTraceFib (I := I) g₀ g₁ deTurckLieFirstOrderKoszulMidPerm x
@@ -98,7 +94,7 @@ noncomputable def deTurckLieFirstOrderFib (g₀ g₁ g_bg : SmoothRiemannianMetr
     + deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x
     + (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 2 (Equiv.swap (0 : Fin 2) 1) x).comp
         (deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x)
-    + deTurckLieKoszulTraceFib (I := I) g₀ g₁ deTurckLieFirstOrderKoszulZeroPerm x
+    + deTurckLieKoszulTraceFib (I := I) g₀ g₁ connectionDifferenceLowOrderPermutation x
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -203,10 +199,10 @@ private theorem deTurckLieFirstOrderCoreFib_apply_section_contMDiff
     (fun x => metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
     (metricConnectionDifferenceLoweredFib_contMDiff (I := I) g₁ g₁ g_bg) Y
   have hpermY := domDomCongr_section_contMDiff_local (I := I) (d := 3)
-    deTurckLieFirstOrderVecSlotPerm (fun x => Y x) Y.contMDiff
+    Spectral.ricciQuadraticPermutationRotateInputs (fun x => Y x) Y.contMDiff
   have hT2 := interiorProductField_contMDiff (I := I) 2
     (fun x => Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
-      (ContinuousMultilinearMap.domDomCongr deTurckLieFirstOrderVecSlotPerm
+      (ContinuousMultilinearMap.domDomCongr Spectral.ricciQuadraticPermutationRotateInputs
         (Tensor0SBundle.Tensor0SSpace.toModel (Y x)))) hpermY
     (RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀)
   have hT3 := deTurckLiePairTraceFib_apply_section_contMDiff (I := I) g₁
@@ -253,7 +249,7 @@ theorem deTurckLieFirstOrderFib_contMDiff (g₀ g₁ g_bg : SmoothRiemannianMetr
     (Equiv.swap (0 : Fin 2) 1)
     (fun x => deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x (Y x)) hcore
   have hS3 := deTurckLieKoszulTraceFib_apply_section_contMDiff (I := I) g₀ g₁
-    deTurckLieFirstOrderKoszulZeroPerm Y
+    connectionDifferenceLowOrderPermutation Y
   have hsum := ((hW.add_section hcore).add_section hcoreswap).add_section hS3
   refine hsum.congr (fun x => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
