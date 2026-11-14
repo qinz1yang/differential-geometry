@@ -6250,6 +6250,15 @@ public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceSupply
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBridge
 public import DifferentialGeometry.Geometry.Collapse.BoundarySlimOrZeroTags
 public import DifferentialGeometry.Geometry.Collapse.BoundarySlimPlaneModelExistence
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.AugmentedData
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Chain
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Existence
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Indices
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Maps
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.OfSupply
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.References
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Slots
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStandingSequenceMonotonicity
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
 public import DifferentialGeometry.Geometry.Collapse.BoundaryTorusProductGraphPresentation
