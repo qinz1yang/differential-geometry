@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Topology.MetricSpace.Cauchy
 public import Mathlib.Order.CompleteLattice.Finset
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
 
 @[expose] public section
@@ -206,5 +207,46 @@ theorem tendstoUniformlyOn_fderiv_of_uniformCauchySeqOn
   exact (hasFDerivAt_of_tendstoUniformlyOn hU hconv
     (fun i y hy => ((hf i y hy).differentiableAt (hU.mem_nhds hy)).hasFDerivAt)
     hlim hx).fderiv.symm
+
+section Iterated
+
+open scoped ContDiff
+
+variable {E F J : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+  {l : Filter J} [NeBot l] {U : Set E}
+
+theorem tendstoUniformlyOn_iteratedFDeriv_of_uniformCauchySeqOn
+    (hU : IsOpen U) (f : J → E → F) (f₀ : E → F) (N : ℕ)
+    (hf : ∀ i, ContDiffOn ℝ ∞ (f i) U)
+    (hc : ∀ r ≤ N, UniformCauchySeqOn (fun i => iteratedFDeriv ℝ r (f i)) l U)
+    (hlim : ∀ x ∈ U, Tendsto (fun i => f i x) l (𝓝 (f₀ x))) :
+    ∀ r ≤ N, TendstoUniformlyOn (fun i => iteratedFDeriv ℝ r (f i))
+      (iteratedFDeriv ℝ r f₀) l U := by
+  intro r
+  induction r with
+  | zero =>
+      intro hN
+      refine (hc 0 hN).tendstoUniformlyOn_of_tendsto fun x hx => ?_
+      simpa only [iteratedFDeriv_zero_eq_comp, Function.comp_def] using
+        ((continuousMultilinearCurryFin0 ℝ E F).symm.continuous.tendsto (f₀ x)).comp
+          (hlim x hx)
+  | succ r ih =>
+      intro hN
+      let C := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (r + 1) => E) F
+      have hc' : UniformCauchySeqOn
+          (fun i => fderiv ℝ (iteratedFDeriv ℝ r (f i))) l U := by
+        simpa only [fderiv_iteratedFDeriv] using
+          C.isometry.uniformContinuous.comp_uniformCauchySeqOn (hc (r + 1) hN)
+      have hd := DifferentialGeometry.Analysis.tendstoUniformlyOn_fderiv_of_uniformCauchySeqOn hU
+        (fun i => iteratedFDeriv ℝ r (f i)) (iteratedFDeriv ℝ r f₀)
+        (fun i x hx =>
+          (((hf i x hx).contDiffAt (hU.mem_nhds hx)).differentiableAt_iteratedFDeriv
+            (by exact_mod_cast (ENat.natCast_lt_top r))).differentiableWithinAt)
+        hc' (fun x hx => (ih (Nat.le_of_succ_le hN)).tendsto_at hx)
+      simpa only [iteratedFDeriv_succ_eq_comp_left] using
+        C.symm.isometry.uniformContinuous.comp_tendstoUniformlyOn hd
+
+end Iterated
 
 end DifferentialGeometry.Analysis

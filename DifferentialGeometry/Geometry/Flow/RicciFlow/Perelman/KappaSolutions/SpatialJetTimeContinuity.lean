@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TerminalJetLimits
+public import DifferentialGeometry.Analysis.Calculus.UniformCauchy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalTimeLipschitz
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 public import DifferentialGeometry.Topology.LocalHomeomorphism
@@ -124,7 +125,7 @@ theorem solution_chartGram_jets_tendsto_terminal_at_chart_point
     obtain ⟨C, hC, hchart⟩ := chartJet_sub_le (I := I) (S.base.metric c) p hK hKchart q
     let B : ℝ≥0 := ⟨C * ∑ k ∈ Finset.range (q + 1), L k,
       mul_nonneg hC (Finset.sum_nonneg fun k _ => hL k)⟩
-    apply uniformCauchySeqOn_nhdsLT_of_lipschitzOnWith hcb _ W B
+    apply DifferentialGeometry.Analysis.uniformCauchySeqOn_nhdsLT_of_lipschitzOnWith hcb _ W B
     intro y hy
     apply LipschitzOnWith.of_dist_le_mul
     intro s hs t ht
@@ -142,7 +143,7 @@ theorem solution_chartGram_jets_tendsto_terminal_at_chart_point
       (mul_le_mul_of_nonneg_left hsum hC)
     change _ ≤ (C * ∑ k ∈ Finset.range (q + 1), L k) * |s - t|
     simpa only [hxy, mul_assoc] using hh
-  apply tendstoUniformlyOn_iteratedFDeriv_of_uniformCauchySeqOn hW
+  apply DifferentialGeometry.Analysis.tendstoUniformlyOn_iteratedFDeriv_of_uniformCauchySeqOn hW
     (fun t => chartGramOnE (I := I) (S.base.metric t) p i j)
     (chartGramOnE (I := I) (S.base.metric b) p i j) r
     (fun t => (chartGramOnE_contDiffOn (I := I) (S.base.metric t) p i j).mono

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCoresEmpty
 public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
 public import DifferentialGeometry.Analysis.Asymptotics.DiagonalAccuracy
+public import DifferentialGeometry.Analysis.Calculus.Limits.DiagonalAccuracy
 
 @[expose] public section
 

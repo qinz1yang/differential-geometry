@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianED
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Analysis.Asymptotics.DiagonalAccuracy
+public import DifferentialGeometry.Analysis.Calculus.Limits.DiagonalAccuracy
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

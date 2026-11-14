@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Comp
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroSaturation
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas
 public import DifferentialGeometry.Analysis.Calculus.Deriv.IsolatedZero
@@ -40,17 +41,8 @@ theorem deriv_ne_zero_of_eventuallyEq_comp {r g : M → ℝ} {h : ℝ → ℝ} {
     (hh : DifferentiableAt ℝ h (g p)) (hne : mfderiv I 𝓘(ℝ, ℝ) r p ≠ 0) :
     deriv h (g p) ≠ 0 := by
   intro h0
-  have hf0 : fderiv ℝ h (g p) = 0 :=
-    ContinuousLinearMap.ext_ring (by rw [zero_apply]; exact h0)
-  have hh' : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) h (g p) 0 := by
-    have := hh.hasFDerivAt.hasMFDerivAt
-    rw [hf0] at this
-    exact this
-  have hc := (hh'.comp p hg.hasMFDerivAt).congr_of_eventuallyEq hr
-  apply hne
-  rw [hc.mfderiv]
-  ext v
-  rfl
+  exact DifferentialGeometry.Analysis.fderiv_ne_zero_of_eventuallyEq_comp hr hg hh hne
+    (ContinuousLinearMap.ext_ring (by rw [zero_apply]; exact h0))
 
 theorem exists_isolated_zero {h : ℝ → ℝ} {t₀ : ℝ} (hh : DifferentiableAt ℝ h t₀)
     (hne : deriv h t₀ ≠ 0) :

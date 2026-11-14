@@ -15,69 +15,6 @@ open scoped Topology ContDiff Manifold NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-section Calculus
-
-variable {E F J : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
-  {l : Filter J} [NeBot l] {U : Set E}
-
-theorem tendstoUniformlyOn_iteratedFDeriv_of_uniformCauchySeqOn
-    (hU : IsOpen U) (f : J → E → F) (f₀ : E → F) (N : ℕ)
-    (hf : ∀ i, ContDiffOn ℝ ∞ (f i) U)
-    (hc : ∀ r ≤ N, UniformCauchySeqOn (fun i => iteratedFDeriv ℝ r (f i)) l U)
-    (hlim : ∀ x ∈ U, Tendsto (fun i => f i x) l (𝓝 (f₀ x))) :
-    ∀ r ≤ N, TendstoUniformlyOn (fun i => iteratedFDeriv ℝ r (f i))
-      (iteratedFDeriv ℝ r f₀) l U := by
-  intro r
-  induction r with
-  | zero =>
-      intro hN
-      refine (hc 0 hN).tendstoUniformlyOn_of_tendsto fun x hx => ?_
-      simpa only [iteratedFDeriv_zero_eq_comp, Function.comp_def] using
-        ((continuousMultilinearCurryFin0 ℝ E F).symm.continuous.tendsto (f₀ x)).comp
-          (hlim x hx)
-  | succ r ih =>
-      intro hN
-      let C := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (r + 1) => E) F
-      have hc' : UniformCauchySeqOn
-          (fun i => fderiv ℝ (iteratedFDeriv ℝ r (f i))) l U := by
-        simpa only [fderiv_iteratedFDeriv] using
-          C.isometry.uniformContinuous.comp_uniformCauchySeqOn (hc (r + 1) hN)
-      have hd := DifferentialGeometry.Analysis.tendstoUniformlyOn_fderiv_of_uniformCauchySeqOn hU
-        (fun i => iteratedFDeriv ℝ r (f i)) (iteratedFDeriv ℝ r f₀)
-        (fun i x hx =>
-          (((hf i x hx).contDiffAt (hU.mem_nhds hx)).differentiableAt_iteratedFDeriv
-            (by exact_mod_cast (ENat.natCast_lt_top r))).differentiableWithinAt)
-        hc' (fun x hx => (ih (Nat.le_of_succ_le hN)).tendsto_at hx)
-      simpa only [iteratedFDeriv_succ_eq_comp_left] using
-        C.symm.isometry.uniformContinuous.comp_tendstoUniformlyOn hd
-
-end Calculus
-
-section TimeControl
-
-variable {X Y : Type*} [PseudoMetricSpace Y]
-
-theorem uniformCauchySeqOn_nhdsLT_of_lipschitzOnWith
-    {a b : ℝ} (hab : a < b) (f : ℝ → X → Y) (U : Set X) (C : ℝ≥0)
-    (hC : ∀ x ∈ U, LipschitzOnWith C (fun s => f s x) (Set.Ioo a b)) :
-    UniformCauchySeqOn f (𝓝[<] b) U := by
-  intro V hV
-  obtain ⟨eps, heps, hsub⟩ := Metric.mem_uniformity_dist.mp hV
-  have htime : Tendsto (fun t : ℝ => t) (𝓝[<] b) (𝓝 b) := nhdsWithin_le_nhds
-  have ht : Tendsto (fun p : ℝ × ℝ => (C : ℝ) * dist p.1 p.2)
-      ((𝓝[<] b) ×ˢ (𝓝[<] b)) (𝓝 0) := by
-    simpa only [dist_self, mul_zero, Function.comp_def] using
-      (tendsto_const_nhds.mul
-        ((htime.comp tendsto_fst).dist (htime.comp tendsto_snd)))
-  have hnear : ∀ᶠ t in 𝓝[<] b, t ∈ Set.Ioo a b := Ioo_mem_nhdsLT hab
-  filter_upwards [ht.eventually (gt_mem_nhds heps),
-    hnear.prod_mk hnear] with p hp hmem
-  intro x hx
-  exact hsub ((hC x hx).dist_le_mul p.1 hmem.1 p.2 hmem.2 |>.trans_lt hp)
-
-end TimeControl
-
 section MetricCoordinates
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -102,7 +39,7 @@ theorem solution_metric_coordinate_jets_tendsto_terminal_of_uniformCauchy
       (metricFlatModelInChartComponent (I := I) (S.base.metric t) x₀ i j))
       (iteratedFDeriv ℝ r
         (metricFlatModelInChartComponent (I := I) (S.base.metric b) x₀ i j)) (𝓝[<] b) U := by
-  refine tendstoUniformlyOn_iteratedFDeriv_of_uniformCauchySeqOn hU _ _ N ?_ hc ?_
+  refine DifferentialGeometry.Analysis.tendstoUniformlyOn_iteratedFDeriv_of_uniformCauchySeqOn hU _ _ N ?_ hc ?_
   · intro t y hy
     have h := metricFlatModelInChart_component_contDiffWithinAt_of_mem
       (I := I) (S.base.metric t) x₀ (hchart hy) i j

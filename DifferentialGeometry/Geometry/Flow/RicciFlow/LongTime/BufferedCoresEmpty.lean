@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
 public import DifferentialGeometry.Analysis.Asymptotics.DiagonalAccuracy
+public import DifferentialGeometry.Analysis.Calculus.Limits.DiagonalAccuracy
 
 @[expose] public section
 

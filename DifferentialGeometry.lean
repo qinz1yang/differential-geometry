@@ -339,6 +339,7 @@ public import DifferentialGeometry.Analysis.Calculus.ExponentialSmallness
 public import DifferentialGeometry.Analysis.Calculus.Extrema
 public import DifferentialGeometry.Analysis.Calculus.ExtremeValue
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Bounds
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Comp
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ParametricMeasurability
@@ -556,6 +557,7 @@ public import DifferentialGeometry.Analysis.Calculus.LeftAccumulation
 public import DifferentialGeometry.Analysis.Calculus.LeftBadLocalization
 public import DifferentialGeometry.Analysis.Calculus.LevelPreservation
 public import DifferentialGeometry.Analysis.Calculus.LimitInequalities
+public import DifferentialGeometry.Analysis.Calculus.Limits.DiagonalAccuracy
 public import DifferentialGeometry.Analysis.Calculus.LineDeriv
 public import DifferentialGeometry.Analysis.Calculus.LinearBlend
 public import DifferentialGeometry.Analysis.Calculus.LinearCeiling
@@ -932,6 +934,7 @@ public import DifferentialGeometry.Analysis.Calculus.Trace
 public import DifferentialGeometry.Analysis.Calculus.TransitionDeficit
 public import DifferentialGeometry.Analysis.Calculus.Transversality
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
+public import DifferentialGeometry.Analysis.Calculus.UniformCauchy
 public import DifferentialGeometry.Analysis.Calculus.UniformConvergence
 public import DifferentialGeometry.Analysis.Calculus.UniformConvergenceRatio
 public import DifferentialGeometry.Analysis.Calculus.UniformEllipticity
