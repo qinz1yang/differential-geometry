@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -375,4 +375,4 @@ theorem metric_curvature_divergence_eq_hamiltonPAt
     curvature_divergence_eq_hamiltonP (I := I) basis gInv nablaRm04 nablaRic
       hcore.1 hcore.2.1 hcore.2.2.1 A B D
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

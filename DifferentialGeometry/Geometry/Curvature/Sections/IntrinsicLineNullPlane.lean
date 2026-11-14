@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.LineRigidity
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
@@ -16,6 +16,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.HopfRinow
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (ricci_gradient_eq_zero_of_unit_hessian_zero)
 open scoped _root_.Topology ContDiff _root_.Manifold NNReal ENNReal
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -113,6 +114,6 @@ theorem exists_null_plane_of_nonnegative_sectional_intrinsic_line
 
 end Intrinsic
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

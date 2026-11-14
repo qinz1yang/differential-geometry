@@ -10,9 +10,9 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Curvature
 
-theorem exists_weighted_radial_selection {P : Type*} (T T₀ : Set P) (time R d : P → ℝ) {a κ C B r m : ℝ}
+theorem exists_time_weighted_radial_selection {P : Type*} (T T₀ : Set P) (time R d : P → ℝ) {a κ C B r m : ℝ}
     (hκ : 0 < κ) (hC : 0 < C) (hB : 0 < B) (hm : 0 < m) (hT₀ : T₀ ⊆ T)
     (hT : ∀ p ∈ T, a < time p ∧ 0 ≤ d p ∧ d p < r)
     (hT₀m : ∀ p ∈ T₀, d p + m ≤ r) (hbdd : BddAbove (R '' T))
@@ -69,4 +69,4 @@ theorem exists_weighted_radial_selection {P : Type*} (T T₀ : Set P) (time R d 
       have h2 := scalar_le_two_of_age_cutoff hB hxg.1 hage hwin hcut
       linarith
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Curvature

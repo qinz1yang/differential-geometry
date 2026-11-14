@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Ring
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open scoped BigOperators
 
@@ -603,4 +603,4 @@ theorem rmVar_eq_uhl (g gInv : ι → ι → Real) (Ric Rup : ι → ι → Real
 
 end Algebra
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

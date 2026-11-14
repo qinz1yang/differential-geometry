@@ -60,7 +60,9 @@ noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+
+open DifferentialGeometry.RicciFlow.LongTime (contMDiff_scaledExp tanLen)
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -127,7 +129,10 @@ theorem scaledExp_global [ConnectedSpace M] (A : CkAtlas I M) {D2 : Set M}
   refine ⟨min ε₁ (δ0 / 4), lt_min hε₁ (by linarith), ?_⟩
   intro X hX hX0 hsmall t ht
   have hε0 : 0 < min ε₁ (δ0 / 4) := lt_min hε₁ (by linarith)
-  have hsmall1 : CkSmall g A X 1 ε₁ := CkSmall_mono g hsmall le_rfl (min_le_left _ _)
+  have hsmall1 : CkSmall g A X 1 ε₁ := by
+    intro i x hx
+    exact ⟨((hsmall i x hx).1).trans_le (min_le_left _ _),
+      fun j hj => ((hsmall i x hx).2 j (hj.trans le_rfl)).trans_le (min_le_left _ _)⟩
   have hgt := hgood X hX hsmall1 t ht
   set Et := scaledExp g hEnorm X t with hEt
   have hsm : ContMDiff I I ∞ Et := contMDiff_scaledExp_fam g hEnorm X hX t
@@ -349,4 +354,4 @@ theorem exists_inverse_family [ConnectedSpace M] (A : CkAtlas I M) {D2 : Set M}
     exact h3.symm
 
 end Family
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Exponential

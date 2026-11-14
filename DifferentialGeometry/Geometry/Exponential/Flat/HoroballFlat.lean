@@ -82,7 +82,7 @@ end Generic
 
 end DifferentialGeometry.Geometry.Riemannian.Exponential
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.FlatSurface
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -143,4 +143,4 @@ theorem exists_flat_cover_torus (C : HyperbolicCusp) :
     (I := torusModel) (M := TorusSyn) (n := 2)
     (by simp) h hEg (torus_riemannOp_eq_zero C)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.FlatSurface

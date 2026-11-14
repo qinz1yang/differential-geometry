@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ContinuousMap
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.FlatSurface
 
 theorem exists_primitive_closed_geodesic (g : SmoothRiemannianMetric torusModel Torus)
     (hflat : ∀ (x : Torus) (v w : TangentSpace torusModel x),
@@ -67,4 +67,4 @@ theorem exists_primitive_closed_geodesic (g : SmoothRiemannianMetric torusModel 
       g hflat γ ⟨e, he⟩
   exact ⟨loop, hemb, hsm, hgeo, hprim⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.FlatSurface

@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ContinuousMap
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.FlatSurface
 
 theorem cb_cast {X : Type*} [TopologicalSpace X] {p m z : X} (hz : z = p) (β₀ : Path p m)
     (g : FundamentalGroup X m) (y : FundamentalGroup X z)
@@ -25,4 +25,4 @@ theorem cb_cast {X : Type*} [TopologicalSpace X] {p m z : X} (hz : z = p) (β₀
   induction c using Path.Homotopic.Quotient.ind with
   | mk p => rfl
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.FlatSurface

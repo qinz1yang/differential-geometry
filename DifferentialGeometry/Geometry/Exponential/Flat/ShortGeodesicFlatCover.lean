@@ -22,7 +22,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.FlatSurface
 
 section Generic
 
@@ -103,4 +103,4 @@ theorem exists_exp_lattice_of_flat (hdim : Module.finrank ℝ E = 2) [CompactSpa
 
 end Generic
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.FlatSurface

@@ -10,7 +10,9 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ContinuousMap
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.FlatSurface
+
+open DifferentialGeometry.RicciFlow.LongTime (exists_homeo_of_same_fibres)
 
 abbrev phiC : AddCircle (1 : ℝ) ≃ₜ Circle :=
   AddCircle.homeomorphCircle (show (1 : ℝ) ≠ 0 from one_ne_zero)
@@ -96,4 +98,4 @@ theorem exists_homeo_of_lattice_cover (F : TorusPlane → Torus) (v₁ v₂ : To
     rw [AddCircle.coe_zero, phiC_zero]
   rw [this]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.FlatSurface

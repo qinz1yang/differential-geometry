@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection DifferentialGeometry.Topology.ThreeManifold
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.FlatSurface
 
 abbrev TorusPlane := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
@@ -132,4 +132,4 @@ theorem exists_exp_lattice_torus (g : SmoothRiemannianMetric torusModel Topology
       Geodesic.IsGeodesic (I := torusModel) g (fun s : ℝ => F (s • v₁)) :=
   exists_exp_lattice_torusT (g : SmoothRiemannianMetric torusModel TorusT) hflat (p : TorusT)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.FlatSurface

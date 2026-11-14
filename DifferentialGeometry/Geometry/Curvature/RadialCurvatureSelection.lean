@@ -12,7 +12,7 @@ noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Curvature
 
 theorem exists_radial_curvature_selection
     {X : Type*} (S : Set X) (Q d : X → ℝ) {r Λ : ℝ}
@@ -42,4 +42,4 @@ theorem scalar_le_two_of_age_cutoff {a t s α Q R : ℝ}
   have hh := mul_nonneg (show 0 ≤ R by linarith) (sub_nonneg.mpr hage')
   nlinarith
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Curvature

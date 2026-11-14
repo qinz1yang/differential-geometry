@@ -9,10 +9,11 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (ThreeSpaceModel)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 
 universe u
 
@@ -24,4 +25,4 @@ def SecLower (g : SmoothRiemannianMetric ThreeSpaceModel M) (c : ℝ) (U : Set M
     c * (g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2) ≤
       metricRm04At g x (fun i : Fin 4 => ![v, w, w, v] i)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Curvature

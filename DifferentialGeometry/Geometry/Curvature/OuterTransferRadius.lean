@@ -10,7 +10,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
 open Filter Set
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -52,4 +52,4 @@ theorem curvatureRadius_bounds (g : SmoothRiemannianMetric I M) (x : M) {r₀ : 
     have h4 := Real.sq_sqrt (show (0 : ℝ) ≤ 8 by norm_num)
     nlinarith [Real.sqrt_nonneg 8]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Curvature

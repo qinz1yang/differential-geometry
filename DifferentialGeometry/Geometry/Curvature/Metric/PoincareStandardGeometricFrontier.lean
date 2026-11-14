@@ -66,11 +66,12 @@ noncomputable section
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeModel ThreeSpace)
 
 universe u v
 
@@ -136,4 +137,4 @@ noncomputable def diffeomorphOfPartialDiffeomorphUniv
       exact Φ.contMDiffOn_invFun
     simpa using h
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Curvature

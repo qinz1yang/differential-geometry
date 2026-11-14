@@ -11,10 +11,12 @@ set_option autoImplicit false
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.RicciFlow.LongTime
+  (contMDiff_scaledExp tanLen tanLen_smul exists_pos_le_finset calc_C1_small)
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -420,4 +422,4 @@ theorem transfer_family_good (A : CkAtlas I M) {D : Set M} (hD : IsCompact D)
     exact hpq'
 
 end Complete2
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Exponential

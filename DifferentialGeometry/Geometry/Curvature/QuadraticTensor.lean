@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
@@ -394,9 +394,9 @@ theorem curvatureQuadraticCombination_component {Idx : Type*} [Fintype Idx] [Dec
   simp only [component0S_apply]
   ring
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -460,12 +460,11 @@ theorem curvatureQuadraticCombination_apply_isometry_basis
   rw [← hB, ← hB, ← hB, ← hB] at hcomp
   exact hcomp
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle
-open DifferentialGeometry.RicciFlow
 open Tensor0SBundle
 open scoped Manifold ContDiff BigOperators RealInnerProductSpace
 

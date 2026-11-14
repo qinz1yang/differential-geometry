@@ -8,7 +8,9 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ContinuousMap
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.FlatSurface
+
+open DifferentialGeometry.RicciFlow.LongTime (exists_homeo_of_same_fibres)
 
 theorem exists_homeo_of_lattice_cover_rays (F : TorusPlane → Torus) (v₁ v₂ : TorusPlane)
     (hF : Continuous F) (hFs : Surjective F) (hli : LinearIndependent ℝ ![v₁, v₂])
@@ -93,4 +95,4 @@ theorem exists_homeo_of_lattice_cover_rays (F : TorusPlane → Torus) (v₁ v₂
     rw [hpow, hpow]
   rw [this]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.FlatSurface

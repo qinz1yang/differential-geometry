@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Curvature
 
 section JetConv
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -87,4 +87,4 @@ theorem ricci_inner_close_of_jet (G : SmoothRiemannianMetric I M) (q : M)
   nlinarith [hGnn v]
 
 end JetConv
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Curvature

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tenso
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
@@ -395,9 +395,9 @@ theorem ricciDrift_apply
   rw [h1, h2, h3]
   ring
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
@@ -451,4 +451,4 @@ theorem ricciSharp_conjugate_apply_eq_sum
   have hexp := c.sum_repr (ricciSharp (I := I) g x (ι (b a)))
   simpa only [hcoord, hc] using hexp.symm
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature
