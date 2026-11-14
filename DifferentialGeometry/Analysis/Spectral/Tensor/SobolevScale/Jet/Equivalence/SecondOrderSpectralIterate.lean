@@ -39,7 +39,7 @@ def order2ConnLapIterateL2Sum (g : SmoothRiemannianMetric I M)
   ∑ j ∈ Finset.range (2 + 1),
     ‖SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)‖
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem order2IterateNspec_nonneg (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) :
     0 ≤ order2ConnLapIterateL2Sum (I := I) (M := M) g T :=

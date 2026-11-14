@@ -274,7 +274,7 @@ theorem bochner_step_uniform
       (covGrad (I := I) (M := M) g₀ 0 (s + k) P).toFun)
   exact bochner_scalar_close hbase_le hpair_bound hneg_le
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem roughLapComm_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -669,7 +669,7 @@ theorem bochner_step_hcurv
     bochner_step_uniform (I := I) (M := M) g₀ s k Fc hFc hcurv Cbase hbase⟩
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem rawIter_lap_reindex
     (g₀ : SmoothRiemannianMetric I M) (s i : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     rawTensorConnLapIter (I := I) g₀ 0 s i (rawTensorConnLapSmooth (I := I) g₀ 0 s S) =
@@ -1766,7 +1766,7 @@ theorem covsum_hs_three
       dsimp [C₂, C₃, N, h3CovsumC]
       ring
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem roughLapComm_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)

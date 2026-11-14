@@ -441,6 +441,7 @@ private noncomputable def scalarCompPartial
       (contMDiff_pi_space.mpr (fun j => TensorRSField.scalar0_smooth (u j).toSection)) hu).clm_apply
         contMDiff_const⟩
 
+omit [BoundarylessManifold I M] in
 private theorem covGrad_scalarCompOn_eq_sum
     (u : ι → SmoothCcTensor g 0 0) (F : (ι → ℝ) → ℝ)
     {U : Set (ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
@@ -508,6 +509,7 @@ private theorem scalarSmul_sub_eq {r s : ℕ} (ζ η : C^∞⟮I, M; ℝ⟯)
   rw [smul_sub, sub_smul]
   abel
 
+omit [BoundarylessManifold I M] in
 theorem exists_norm_covGrad_scalarCompOn_sub_le_of_isCompact
     (F : (ι → ℝ) → ℝ) {U K : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U) :

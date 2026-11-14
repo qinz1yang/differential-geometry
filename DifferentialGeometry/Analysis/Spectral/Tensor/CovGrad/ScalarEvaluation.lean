@@ -133,7 +133,7 @@ theorem covGrad_scalar0_apply
   rw [hvec]
   rw [tensor0SCovariantDerivative_zero_eval_apply, hscalar]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem scalar0_covectorEvaluationCcTensor_covGrad
     (g : SmoothRiemannianMetric I M)
     (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))

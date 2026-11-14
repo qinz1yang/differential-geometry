@@ -397,7 +397,7 @@ theorem riemannianFiberNormSq_covGrad_slotExtend_eq (g : SmoothRiemannianMetric 
   rw [heqv]
   rw [fiberNormSqComponent_covGrad_slotExtend_eq_swap (I := I) (M := M) g r s x Φ e K' J']
 
-omit [CompleteSpace E] [SigmaCompactSpace M] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem riemannianFiberNormSq_covGrad_slotExtend_scale (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g (r + 1) (s + 1 + 1) x
@@ -1248,7 +1248,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi
             mul_le_mul_of_nonneg_left hB (by norm_num : (0 : ℝ) ≤ 2)]
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem iteratedCovGrad_operatorFieldApplication_eq_coeffCorner_add_lower (g : SmoothRiemannianMetric I M)
     (b s : ℕ) (Φ : SmoothCcTensor g b s) (W : SmoothCcTensor g 0 b) (i : ℕ) :
     iteratedCovGrad (I := I) g 0 s i (operatorFieldApply (I := I) (M := M) g b s Φ W) =
@@ -1310,7 +1310,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplication_coeffLowe
   exact riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_window_le (I := I) (M := M) g b s Φ i (k + 1) 0 hk_le x
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem iteratedCovGrad_operatorFieldComposition_eq_argCorner_add_lower (g : SmoothRiemannianMetric I M)
     (p a b : ℕ) (Θ : SmoothCcTensor g a b) (X : SmoothCcTensor g p a) (i : ℕ) :
     iteratedCovGrad (I := I) g p b i (ccOperatorFieldComp (I := I) (M := M) g p a b Θ X) =
@@ -1606,7 +1606,7 @@ private theorem riemannianFiberNormSq_comp_slotExtendIterFib_le (g : SmoothRiema
   rw [mul_comm]
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma operatorFieldApplicationLeibnizPsi_diag_toSection (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : SmoothCcTensor g b c) (i : ℕ) (x : M) :
     ((operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i i).toSection x :
@@ -1631,7 +1631,7 @@ private lemma operatorFieldApplicationLeibnizPsi_diag_toSection (g : SmoothRiema
       rw [← ih]
       rfl
 
-omit [BoundarylessManifold I M] [CompleteSpace E] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [CompleteSpace E] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_operatorFieldComposition_operatorFieldApplicationLeibnizPsi_diag_le (g : SmoothRiemannianMetric I M)
     (p b c : ℕ) (Φ : SmoothCcTensor g b c) (i : ℕ)
     (U : SmoothCcTensor g p (b + i)) (x : M) :

@@ -45,7 +45,7 @@ def CovariantOperatorNormalForm (g : SmoothRiemannianMetric I M) (r d : ℕ)
             (iteratedCovGrad g r rr k W)
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covariantOperatorNormalForm_zero (g : SmoothRiemannianMetric I M) (r d : ℕ)
     (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + d + p))
     (rr : ℕ) (Q₀ : HomTensorRSField (E := E) (M := M) r (rr + 0) (rr + d + 0) I)
@@ -184,7 +184,7 @@ theorem covariantOperatorNormalForm_of_base (g : SmoothRiemannianMetric I M) (r 
       exact fun rr => covariantOperatorNormalForm_succ (E := E) (I := I) (M := M) g r d op covGrad_op p ih rr
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_jet_bound_of_covariantOperatorNormalForm (g : SmoothRiemannianMetric I M) (r d : ℕ)
     (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + d + p))
     (p rr : ℕ) (hNF : CovariantOperatorNormalForm (E := E) (I := I) (M := M) g r d op p rr) :

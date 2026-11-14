@@ -235,7 +235,7 @@ noncomputable def covDerivAlongSection
       (fun x : M => TensorRSSpace r s I x)⟯)
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma covDerivAlongSection_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s)
@@ -245,7 +245,7 @@ private lemma covDerivAlongSection_apply
         (tangentSpaceModelContinuousLinearEquiv (I := I) x (V x)) := rfl
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma covDerivAlongSection_toModel_eq_zero_off_tsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s)
@@ -258,7 +258,7 @@ private lemma covDerivAlongSection_toModel_eq_zero_off_tsupport
       (tangentSpaceModelContinuousLinearEquiv (I := I) x (V x)),
     TensorRSSpace.toModel_zero]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma covDerivAlongSection_eq_tensorRSCovariantDerivative
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s)
@@ -273,7 +273,7 @@ private lemma covDerivAlongSection_eq_tensorRSCovariantDerivative
         (fun y : M => S.toSection y) x v)
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply (V x))
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma covDerivAlongSection_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s)
@@ -327,7 +327,7 @@ noncomputable def covDerivAlong
   hasCompactSupport :=
     covDerivAlongSection_hasCompactSupport (I := I) (M := M) g r s S V
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma covDerivAlong_toSection_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s)
@@ -336,7 +336,7 @@ lemma covDerivAlong_toSection_apply
       tensorCovDerivAt (I := I) (M := M) g r s S x
         (tangentSpaceModelContinuousLinearEquiv (I := I) x (V x)) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma covDerivAlong_toFun_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s)
@@ -347,7 +347,7 @@ lemma covDerivAlong_toFun_apply
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (V x))) := by
   rw [SmoothCcTensor.toFun_apply, covDerivAlong_toSection_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma covDerivAlong_tsupport_subset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s)
