@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopKleinerLott
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopNoEdge
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopCentres
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
 public import DifferentialGeometry.Geometry.Metric.Approximation.Cylinder
