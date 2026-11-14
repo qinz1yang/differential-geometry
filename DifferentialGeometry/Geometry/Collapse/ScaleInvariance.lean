@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
+public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 
 @[expose] public section
 
@@ -24,9 +25,8 @@ omit [CompleteSpace E] in
 theorem ballVolume_scaleMetric_finrank (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (p : M) (r : ℝ) :
     ballVolume (scaleMetric c hc g) p (Real.sqrt c * r) =
-      ENNReal.ofReal (Real.sqrt c) ^ Module.finrank ℝ E * ballVolume g p r := by
-  unfold ballVolume
-  rw [riemannianBallOf_scaleMetric, Integral.Measure.volume_scale_apply]
+      ENNReal.ofReal (Real.sqrt c) ^ Module.finrank ℝ E * ballVolume g p r :=
+  volume_riemannianBallOf_scaleMetric c hc g p r
 
 omit [CompleteSpace E] in
 theorem ballVolume_scaleMetric (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc : 0 < c)

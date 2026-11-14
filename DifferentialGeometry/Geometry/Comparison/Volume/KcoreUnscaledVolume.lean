@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 
 @[expose] public section
 
@@ -36,7 +37,7 @@ theorem unscaled_centre_volume {M : Type u} [TopologicalSpace M] [ChartedSpace T
   have h2 : riemannianVolumeMeasure ThreeModel M (scaleMetric c hQ g')
       (riemannianBallOf (scaleMetric c hQ g') w (Real.sqrt c * r)) =
       ENNReal.ofReal (Real.sqrt c) ^ 3 * ballVolume g' w r := by
-    have := ballVolume_scaleMetric_finrank (I := ThreeModel) c hQ g' w r
+    have := volume_riemannianBallOf_scaleMetric (I := ThreeModel) c hQ g' w r
     rw [finrank_euclideanSpace_fin] at this
     exact this
   rw [h2] at h1

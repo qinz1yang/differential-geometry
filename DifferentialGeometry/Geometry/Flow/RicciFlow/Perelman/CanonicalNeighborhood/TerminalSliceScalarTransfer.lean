@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciRiemannNorm
 public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Geometry.Metric.Convergence.ScalarTransfer
 
 @[expose] public section
 
@@ -31,83 +32,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-
-section SliceBridge
-
-variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-  [T2Space M] [SigmaCompactSpace M]
-  [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
-  [T2Space N] [SigmaCompactSpace N]
-
-private local instance sliceBridgeSourceC1 : IsManifold ThreeSpaceModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
-theorem metricComparisonOn_scalar_sub_le_of_ball
-    {g₀ : SmoothRiemannianMetric ThreeSpaceModel N} (hg₀ : RiemannianMetricComplete g₀)
-    {p : N} {R : ℝ} (hR : 0 < R)
-    {order : ℕ} {eps : ℝ} (heps0 : 0 ≤ eps) (heps1 : eps < 1) (horder : 2 ≤ order)
-    {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
-    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {J : Set ℝ}
-    (C : MetricComparisonOn h g F (riemannianClosedBallOf (I := ThreeSpaceModel) g₀ p R) J order eps)
-    {s : ℝ} (hs : s ∈ J) {Kb delta : ℝ}
-    (hdelta0 : 0 ≤ delta) (hdelta1 : delta ≤ 1)
-    (hsmall : (Module.finrank ℝ ThreeSpace : ℝ) * delta ≤ 1 / 2)
-    (hepsd : eps ≤ delta)
-    (hlambda : 4 * (Module.finrank ℝ ThreeSpace : ℝ) * (witnessLambda eps - 1) ≤ delta)
-    (hKb : ∀ y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g₀ p R, ∀ v : TangentSpace ThreeSpaceModel y,
-      |ricciTensor (I := ThreeSpaceModel) (h s) y v v| ≤ Kb * (h s).inner y v v) :
-    ∀ xu : sourceOpen F, (xu : N) ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g₀ p R →
-      |metricScalarAt (I := ThreeSpaceModel) (g s) (F xu) - metricScalarAt (I := ThreeSpaceModel) (h s) (xu : N)| ≤
-        (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (864 + 2 * Kb) * delta := by
-  let _ : SigmaCompactSpace (sourceOpen F) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel (sourceOpen F).isOpen)
-  intro xu hxu
-  have hxuK : xu ∈
-      (Subtype.val ⁻¹' riemannianClosedBallOf (I := ThreeSpaceModel) g₀ p R : Set (sourceOpen F)) := hxu
-  have hEq := C.metricUniformEquivalentOn heps0 heps1 hs
-  have hcov1 := C.metricCovDerivOrderBoundOn g₀ hg₀ p hR hs (a := 1) le_rfl (by omega)
-  have hcov2 := C.metricCovDerivOrderBoundOn g₀ hg₀ p hR hs (a := 2) (by omega) horder
-  have hjet : ∀ a : ℕ, a ≤ 2 →
-      metricDerivNorm (I := ThreeSpaceModel) a (witnessPullbackMetric F g s) (witnessModelMetric F h s)
-        (witnessModelMetric F h s) xu ≤ delta := by
-    intro a ha
-    interval_cases a
-    · have hzero := DifferentialGeometry.Geometry.Metric.metricDerivNorm_zero_le_of_equiv_pointwise
-        (I := ThreeSpaceModel) (y := xu)
-        (witnessPullbackMetric F g s) (witnessModelMetric F h s) hEq.1
-        (fun v => hEq.2 xu hxuK v)
-      have hfin : (Module.finrank ℝ (TangentSpace ThreeSpaceModel xu) : ℝ) =
-          (Module.finrank ℝ ThreeSpace : ℝ) := rfl
-      have hstep : metricDerivNorm (I := ThreeSpaceModel) 0 (witnessPullbackMetric F g s)
-          (witnessModelMetric F h s) (witnessModelMetric F h s) xu ≤
-          4 * (Module.finrank ℝ ThreeSpace : ℝ) * (witnessLambda eps - 1) := by
-        simpa only [hfin] using hzero
-      exact hstep.trans hlambda
-    · rw [metricDerivNorm_succ_self_reference (I := ThreeSpaceModel)
-        (A := witnessPullbackMetric F g s) (gRef := witnessModelMetric F h s) 0 xu]
-      exact (hcov1 xu hxuK).trans hepsd
-    · rw [metricDerivNorm_succ_self_reference (I := ThreeSpaceModel)
-        (A := witnessPullbackMetric F g s) (gRef := witnessModelMetric F h s) 1 xu]
-      exact (hcov2 xu hxuK).trans hepsd
-  have hKbU : ∀ v : TangentSpace ThreeSpaceModel xu,
-      |ricciTensor (I := ThreeSpaceModel) (witnessModelMetric F h s) xu v v| ≤
-        Kb * (witnessModelMetric F h s).inner xu v v := by
-    intro v
-    have hv : mfderiv ThreeSpaceModel ThreeSpaceModel (Subtype.val : sourceOpen F → N) xu v = v :=
-      mfderiv_subtype_val_apply (I := ThreeSpaceModel) (sourceOpen F) xu v
-    change |ricciTensor (I := ThreeSpaceModel) ((h s).restrictOpen (sourceOpen F)) xu v v| ≤
-      Kb * ((h s).restrictOpen (sourceOpen F)).inner xu v v
-    rw [DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen, SmoothRiemannianMetric.restrictOpen_inner, hv]
-    exact hKb (xu : N) hxu v
-  have hmain := metricScalar_difference_le_relative_two_jets (I := ThreeSpaceModel)
-    (g := witnessModelMetric F h s) (h := witnessPullbackMetric F g s) xu
-    hdelta0 hdelta1 hsmall hjet hKbU
-  simp only [witnessPullbackMetric, witnessModelMetric, openPullbackMetric_scalar,
-    metricScalarAt_restrictOpen] at hmain
-  exact hmain
-
-end SliceBridge
 
 theorem ricci_quadratic_form_bound_of_slice_rm_bound
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
@@ -246,13 +170,13 @@ theorem terminal_slice_scalar_transfer {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     exact le_of_lt hyp
   have hsrc : y ∈ (L.maps.partialDiffeomorph (B.subseq i)).source := hp_mem hyc
   obtain ⟨Cm⟩ := hne
-  have hb := metricComparisonOn_scalar_sub_le_of_ball hrs (p := (p : L.space.M))
+  have hb := Geometry.Metric.metricComparisonOn_scalar_sub_le_of_ball hrs (p := (p : L.space.M))
     (R := 1) one_pos (eps := eps') (heps0 := heps'_pos.le)
     (heps1 := by linarith only [heps'_le_half])
     (horder := by norm_num) (order := 2) Cm (Set.left_mem_Icc.mpr le_rfl)
     (hdelta0 := hdelta_pos.le) (hdelta1 := hdelta_le_one) (hsmall := hsmall)
     (hepsd := heps'_le_delta) (hlambda := heps'_lambda)
-    (hKb := fun y' _ v => hKb y' v) ⟨y, hsrc⟩ hyc
+    (hKb := fun y' _ v => hKb y' v) y hsrc hyc
   rw [abs_sub_comm]
   exact hb.trans hnum
 

@@ -20161,6 +20161,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.PointedExtensionJ
 public import DifferentialGeometry.Geometry.Metric.Convergence.Pushforward
 public import DifferentialGeometry.Geometry.Metric.Convergence.ReferenceChange
 public import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.ScalarTransfer
 public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 public import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
 public import DifferentialGeometry.Geometry.Metric.Convergence.SourceCapture
@@ -20905,6 +20906,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleIsometry
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
 public import DifferentialGeometry.Geometry.Metric.Scaling.RiemannianBalls
 public import DifferentialGeometry.Geometry.Metric.Scaling.ScaledDerivativeTests
+public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 public import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
 public import DifferentialGeometry.Geometry.Metric.Segment
 public import DifferentialGeometry.Geometry.Metric.SegmentLog
