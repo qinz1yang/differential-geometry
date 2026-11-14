@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+public import DifferentialGeometry.Geometry.Metric.L2ProductVerticalSegment
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
 public import DifferentialGeometry.Geometry.Exponential.RayInjectivity
 public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct

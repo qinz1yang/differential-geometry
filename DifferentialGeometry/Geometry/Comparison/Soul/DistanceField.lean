@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
+public import DifferentialGeometry.Geometry.Comparison.Soul.UniformCollarDirections
 
 @[expose] public section
 

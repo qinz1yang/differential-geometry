@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistort
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.OpenPos
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+public import DifferentialGeometry.Geometry.Metric.L2ProductVerticalSegment
 
 @[expose] public section
 

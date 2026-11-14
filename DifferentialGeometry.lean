@@ -6378,7 +6378,6 @@ public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedR
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.DirectionTestIntegration
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.Applications
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.FiniteOrderSmoothing
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalApproximation
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
@@ -6557,7 +6556,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationEx
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridge
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Applications
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.BundleDiscCore
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierComparisonMaps
@@ -7571,7 +7569,6 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactSubleve
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTransfer
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRowApplications
@@ -7638,7 +7635,6 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulDiscSublev
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulSublevelType
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulSublevelTypeApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.TransverseCore
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollarApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleApplications
@@ -8353,6 +8349,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceMatrixRadial
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartDistanceDini
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartMetric
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteChartMetric
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.GlobalSmoothing
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalApproximation
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
@@ -8627,6 +8624,7 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Continuation
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Local
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.LocalGeodesicSeed
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MetricSegment
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MinimizingRay
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.RadialSurjectivity
@@ -8837,6 +8835,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.GeodesicInterior
 public import DifferentialGeometry.Geometry.Comparison.Soul.ImmersedSlice
 public import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceConnection
 public import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceMetric
+public import DifferentialGeometry.Geometry.Comparison.Soul.InwardMinimizingDirections
 public import DifferentialGeometry.Geometry.Comparison.Soul.NearestPointAngles
 public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
@@ -8912,6 +8911,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 public import DifferentialGeometry.Geometry.Comparison.Soul.SpatialNeckAmbientTopology
 public import DifferentialGeometry.Geometry.Comparison.Soul.TubeDistance
+public import DifferentialGeometry.Geometry.Comparison.Soul.UniformCollarDirections
 public import DifferentialGeometry.Geometry.Comparison.SpatialNeckSeparation
 public import DifferentialGeometry.Geometry.Comparison.SphericalAngleShortening
 public import DifferentialGeometry.Geometry.Comparison.SphericalFourPointComparison
@@ -20531,6 +20531,7 @@ public import DifferentialGeometry.Geometry.Metric.JoinJets
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Metric.L2ProductAnchors
 public import DifferentialGeometry.Geometry.Metric.L2ProductSegment
+public import DifferentialGeometry.Geometry.Metric.L2ProductVerticalSegment
 public import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
 public import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphCoverage
 public import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphProximity

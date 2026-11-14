@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteChartMetric
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 

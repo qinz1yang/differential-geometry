@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteChartMetric
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
+public import DifferentialGeometry.Geometry.Comparison.Soul.UniformCollarDirections
 
 @[expose] public section
 

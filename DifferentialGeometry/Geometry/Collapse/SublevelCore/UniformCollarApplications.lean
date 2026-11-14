@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.UniformCollar
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
+public import DifferentialGeometry.Geometry.Comparison.Soul.InwardMinimizingDirections
 
 @[expose] public section
 

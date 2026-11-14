@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+public import DifferentialGeometry.Geometry.Metric.L2ProductVerticalSegment
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings

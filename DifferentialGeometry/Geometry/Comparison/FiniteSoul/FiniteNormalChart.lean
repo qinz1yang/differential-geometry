@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteChartMetric
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 
 @[expose] public section

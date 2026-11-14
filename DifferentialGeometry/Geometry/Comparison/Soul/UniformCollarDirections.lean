@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
+public import DifferentialGeometry.Geometry.Comparison.Soul.InwardMinimizingDirections
 public import DifferentialGeometry.Geometry.Metric.UniformCollar
 
 @[expose] public section

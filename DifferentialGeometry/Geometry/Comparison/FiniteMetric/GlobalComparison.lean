@@ -1,8 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
 public import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPoint
+public import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MetricSegment
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.Taylor

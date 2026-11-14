@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.MetricSpace.Isometry
 public import Mathlib.Topology.UniformSpace.UniformConvergence
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+public import DifferentialGeometry.Geometry.Metric.L2ProductVerticalSegment
 
 @[expose] public section
 

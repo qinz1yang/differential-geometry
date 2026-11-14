@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Geometry.Manifold.Instances.Sphere
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteChartMetric
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalLineBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGauss
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
