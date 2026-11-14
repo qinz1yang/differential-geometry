@@ -125,6 +125,57 @@ theorem ballVolume_toReal_le_total
 def firstVolumeScale (g : SmoothRiemannianMetric I M) (p : M) (w : ℝ) : ℝ :=
   Real.firstPositiveCrossing (fun r => (ballVolume g p r).toReal) (fun r => w * r ^ 3)
 
+theorem div_cube_ge_of_le_two_mul_firstVolumeScale (g : SmoothRiemannianMetric I M) (p : M)
+    {w' ρ : ℝ} (hw' : 0 < w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * firstVolumeScale g p w') :
+    w' / 8 ≤ (ballVolume g p ρ).toReal / ρ ^ 3 := by
+  have hbefore : ∀ r, 0 < r → r < firstVolumeScale g p w' →
+      w' * r ^ 3 < (ballVolume g p r).toReal := by
+    intro r hr hlt
+    by_contra! hle
+    have hscale : firstVolumeScale g p w' ≤ r := csInf_le ⟨0, fun _ hs => hs.1.le⟩ ⟨hr, hle⟩
+    exact hscale.not_gt hlt
+  have hρ3 : 0 < ρ ^ 3 := pow_pos hρ 3
+  rw [le_div_iff₀ hρ3]
+  rcases lt_or_ge ρ (firstVolumeScale g p w') with hlt | hge
+  · have h := hbefore ρ hρ hlt
+    nlinarith
+  · have hu : 0 < firstVolumeScale g p w' := by linarith
+    have hF : ContinuousWithinAt (fun r : ℝ => w' * r ^ 3) (Iio (firstVolumeScale g p w'))
+        (firstVolumeScale g p w') := by
+      fun_prop
+    have hatt : w' * firstVolumeScale g p w' ^ 3 ≤
+        (ballVolume g p (firstVolumeScale g p w')).toReal := by
+      apply le_of_tendsto_of_tendsto hF
+        (ballVolume_toReal_continuousWithinAt_left g p (firstVolumeScale g p w'))
+      filter_upwards [self_mem_nhdsWithin,
+        mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds hu)] with r hrs hr
+      exact (hbefore r hr hrs).le
+    have hmono := ballVolume_toReal_monotone g p hge
+    have hcube : ρ ^ 3 ≤ 8 * firstVolumeScale g p w' ^ 3 := by
+      have h2 : ρ ^ 3 ≤ (2 * firstVolumeScale g p w') ^ 3 :=
+        pow_le_pow_left₀ hρ.le hρu 3
+      linarith [show (2 * firstVolumeScale g p w') ^ 3 = 8 * firstVolumeScale g p w' ^ 3 by ring]
+    nlinarith
+
+theorem firstVolumeScale_lt_of_ballVolume_le_linear
+    (g : SmoothRiemannianMetric I M) (p : M) {a c w' : ℝ} (ha : 0 < a) (hw' : 0 < w')
+    (hvol : ballVolume g p a ≤ ENNReal.ofReal (c * a)) (hc : c < w' * a ^ 2) :
+    firstVolumeScale g p w' < a := by
+  have hV : (ballVolume g p a).toReal < w' * a ^ 3 := by
+    have h1 := ENNReal.toReal_mono ENNReal.ofReal_ne_top hvol
+    rw [ENNReal.toReal_ofReal'] at h1
+    refine h1.trans_lt (max_lt ?_ (by positivity))
+    have : c * a < w' * a ^ 2 * a := mul_lt_mul_of_pos_right hc ha
+    linarith [show w' * a ^ 2 * a = w' * a ^ 3 by ring]
+  have hev : ∀ᶠ t in 𝓝 a, (ballVolume g p a).toReal < w' * t ^ 3 :=
+    continuousAt_const.eventually_lt (by fun_prop) hV
+  obtain ⟨t, hlt, ht⟩ :=
+    ((hev.filter_mono nhdsWithin_le_nhds).and (Ioo_mem_nhdsLT ha)).exists
+  have hvt : (ballVolume g p t).toReal ≤ w' * t ^ 3 :=
+    (ballVolume_toReal_monotone g p ht.2.le).trans hlt.le
+  have hscale : firstVolumeScale g p w' ≤ t := csInf_le ⟨0, fun _ hs => hs.1.le⟩ ⟨ht.1, hvt⟩
+  exact hscale.trans_lt ht.2
+
 theorem euclideanUnitBallVolume_three_eq :
     euclideanUnitBallVolume 3 = 4 * Real.pi / 3 := by
   rw [← euclidean_volume_unitBall 3 (by norm_num), EuclideanSpace.volume_ball_fin_three]

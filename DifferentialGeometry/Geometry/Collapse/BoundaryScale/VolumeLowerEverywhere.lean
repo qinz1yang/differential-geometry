@@ -40,23 +40,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
 
-theorem div_cube_ge_of_le_two_mul_firstVolumeScale (g : SmoothRiemannianMetric I M) (p : M)
-    {w' ρ : ℝ} (hw' : 0 < w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * firstVolumeScale g p w') :
-    w' / 8 ≤ (ballVolume g p ρ).toReal / ρ ^ 3 := by
-  have hρ3 : 0 < ρ ^ 3 := pow_pos hρ 3
-  rw [le_div_iff₀ hρ3]
-  rcases lt_or_ge ρ (firstVolumeScale g p w') with hlt | hge
-  · have h := lt_ballVolume_toReal_of_lt_firstVolumeScale g p hρ hlt
-    nlinarith
-  · have hu : 0 < firstVolumeScale g p w' := by linarith
-    have hatt := le_ballVolume_toReal_firstVolumeScale_of_pos g p hu
-    have hmono := ballVolume_toReal_monotone g p hge
-    have hcube : ρ ^ 3 ≤ 8 * firstVolumeScale g p w' ^ 3 := by
-      have h2 : ρ ^ 3 ≤ (2 * firstVolumeScale g p w') ^ 3 :=
-        pow_le_pow_left₀ hρ.le hρu 3
-      linarith [show (2 * firstVolumeScale g p w') ^ 3 = 8 * firstVolumeScale g p w' ^ 3 by ring]
-    nlinarith
-
 theorem volume_lower_at_modified_scale_of_pos (g : SmoothRiemannianMetric I M) (p : M)
     {w' ρ : ℝ} (hw' : 0 < w') (hρ : 0 < ρ) (hρu : ρ ≤ 2 * firstVolumeScale g p w') :
     0 < w' / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ∧

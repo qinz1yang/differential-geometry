@@ -9251,6 +9251,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.CanonicalWitness
 public import DifferentialGeometry.Geometry.Comparison.Volume.CentreVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
 public import DifferentialGeometry.Geometry.Comparison.Volume.Collapse
+public import DifferentialGeometry.Geometry.Comparison.Volume.CollapseCriteria
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactAVR
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
