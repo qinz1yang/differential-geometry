@@ -9,9 +9,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology
 
 open Set _root_.Topology
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness
 
 universe u uE uH
@@ -54,6 +55,6 @@ theorem pointedLimit_not_nontrivialCylinderQuotient
     exact hlimit (d ∘ CylinderDiagonalQuotient.projectiveSlice)
       (d.isEmbedding.comp CylinderDiagonalQuotient.isClosedEmbedding_projectiveSlice.isEmbedding)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology
 
 end

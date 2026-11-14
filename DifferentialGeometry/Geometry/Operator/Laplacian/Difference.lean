@@ -11,11 +11,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Operator
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.RSTensor
 open scoped Manifold ContDiff BigOperators
@@ -123,6 +124,6 @@ theorem rmLapDiff_div_flux (g₁ g₂ : SmoothRiemannianMetric I M)
 
 end Curvature
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Operator
 
 end

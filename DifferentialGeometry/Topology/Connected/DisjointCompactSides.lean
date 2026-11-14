@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 open Set Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology
 
 theorem compact_sides_nested_of_disjoint_slices
     {X : Type*} [TopologicalSpace X]
@@ -71,4 +71,4 @@ theorem compact_sides_nested_of_disjoint_slices
     · have hcases : x ∈ B2 ∪ U2 := by rw [hcover2]; exact hxS2
       exact hcases.resolve_right hnotU2
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology

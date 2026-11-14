@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 universe u w
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Algebra.Group
 
 open Monoid
 
@@ -203,4 +203,4 @@ theorem vertex_injective (hpar : ∀ k, par k < k.succ)
 
 end Model
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Algebra.Group

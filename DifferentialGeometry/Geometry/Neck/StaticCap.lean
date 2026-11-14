@@ -145,16 +145,16 @@ structure StaticCapScaffold where
 def standardCapClosedCore : Set ThreeSpace := Metric.closedBall 0 standardCapL
 
 theorem standardCapMetric_eq_metric :
-    standardCapMetric = DifferentialGeometry.RicciFlow.StandardCap.metric := by
+    standardCapMetric = DifferentialGeometry.Geometry.Neck.StandardCap.metric := by
   have hstd : ∀ (x v w : ThreeSpace),
-      (DifferentialGeometry.RicciFlow.StandardCap.metric).inner x v w =
+      (DifferentialGeometry.Geometry.Neck.StandardCap.metric).inner x v w =
         standardCapInner x v w := by
     intro x v w
     by_cases hx : x = 0
     · subst x
-      rw [DifferentialGeometry.RicciFlow.StandardCap.metric_inner_zero, standardCapInner,
+      rw [DifferentialGeometry.Geometry.Neck.StandardCap.metric_inner_zero, standardCapInner,
         ite_eq_left rfl]
-    · rw [DifferentialGeometry.RicciFlow.StandardCap.metric_inner_of_ne_zero hx,
+    · rw [DifferentialGeometry.Geometry.Neck.StandardCap.metric_inner_of_ne_zero hx,
         standardCapInner, ite_eq_right hx]
       rw [DifferentialGeometry.Geometry.Riemannian.radialBilinearField_apply]
       simp only [standardCapWarp_eq_warpingFunction]
@@ -165,7 +165,20 @@ theorem standardCapMetric_eq_metric :
 theorem standardCap_edist_zero (x : ThreeSpace) :
     riemannianEDistOf standardCapMetric 0 x = ENNReal.ofReal ‖x‖ := by
   rw [standardCapMetric_eq_metric]
-  exact DifferentialGeometry.RicciFlow.StandardCap.edist_zero x
+  apply le_antisymm
+  · simpa only [edist_dist, dist_zero_left] using
+      DifferentialGeometry.Geometry.Metric.riemannianEDistOf_le_edist_of_inner_le
+        (DifferentialGeometry.Geometry.Neck.StandardCap.metric)
+        (fun x v => DifferentialGeometry.Geometry.Neck.StandardCap.metric_inner_le x v) 0 x
+  · simpa only [norm_zero, sub_zero, abs_of_nonneg (norm_nonneg _)] using
+      DifferentialGeometry.Geometry.Metric.abs_norm_sub_le_riemannianEDistOf_of_radial_inner
+        (DifferentialGeometry.Geometry.Neck.StandardCap.metric)
+        (fun x => by
+          rw [DifferentialGeometry.Geometry.Neck.StandardCap.metric_inner_radial,
+            real_inner_self_eq_norm_sq])
+        (fun x v => DifferentialGeometry.Geometry.Neck.StandardCap.metric_inner_radial x v)
+        (fun x v => SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
+          (DifferentialGeometry.Geometry.Neck.StandardCap.metric) x x v) 0 x
 
 def standardCapWindow (D : ℝ) : TopologicalSpace.Opens ThreeSpace :=
   ⟨{x | ‖x‖ < D + 1}, isOpen_lt continuous_norm continuous_const⟩

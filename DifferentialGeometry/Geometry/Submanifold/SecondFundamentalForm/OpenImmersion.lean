@@ -28,6 +28,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.Geometry
 
@@ -50,7 +51,7 @@ noncomputable def chartSecondFundamentalForm
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Submanifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -74,7 +75,7 @@ theorem immersionSecondFundamental_eq_chartSecondFundamentalForm
     immersionSecondFundamental U F g h x X Y =
       DifferentialGeometry.Geometry.chartSecondFundamentalForm U F g h x X Y := rfl
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Submanifold
 
 namespace DifferentialGeometry.Geometry
 
@@ -270,7 +271,7 @@ theorem metricCov_const_eq_chartChristoffel
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Submanifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -323,7 +324,7 @@ theorem immersionSecondFundamental_chartCoord
     congr 1
   rw [hmap, hcov, hsrc]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Submanifold
 
 namespace DifferentialGeometry.Geometry
 
@@ -497,7 +498,7 @@ end OpensChartFormula
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Submanifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -519,4 +520,4 @@ theorem immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDif
   rw [DifferentialGeometry.Geometry.secondFundamentalFormAmbientAt_modelCoord_opens
     U F hF g h x X Y, immersionSecondFundamental_chartCoord U F hF g h x X Y]
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Submanifold

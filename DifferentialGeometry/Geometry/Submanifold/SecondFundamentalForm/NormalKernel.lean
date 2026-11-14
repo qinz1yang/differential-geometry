@@ -16,7 +16,7 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open Bundle
 open scoped Manifold ContDiff InnerProductSpace
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Submanifold
 
 section LinearAlgebra
 
@@ -147,4 +147,4 @@ theorem inner_gradFun_acceleration_eq_neg_hessFun (g : SmoothRiemannianMetric I 
 
 end Hessian
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Submanifold

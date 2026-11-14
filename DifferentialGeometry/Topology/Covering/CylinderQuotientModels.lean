@@ -38,8 +38,9 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.ProjectiveSpace
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
@@ -112,6 +113,6 @@ theorem cylinderQuotientModels_of_fibres
     · exact covering_deck_iff_self_or_fibre_swap pi hcover
         cylinderDiagonalDiffeomorph.toHomeomorph hdiagonal
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.ProjectiveSpace
 
 end

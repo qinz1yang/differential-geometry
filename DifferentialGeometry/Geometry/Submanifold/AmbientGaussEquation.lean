@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Function Manifold Set Filter
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Submanifold
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion
@@ -89,4 +89,4 @@ theorem isometricImmersionPullbackConnection_of_isRiemannianIsometricImmersion [
     DifferentialGeometry.Geometry.chartSecondFundamentalForm] at h
   exact h
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Submanifold

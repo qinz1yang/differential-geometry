@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Operator
 
 open DifferentialGeometry.TensorMetric (metricDiffAt metricDiffAt_apply metricDiffSq
   metricDiffSq_def traceNormSq_le)
@@ -22,6 +22,7 @@ open DifferentialGeometry.TensorMetric (metricDiffAt metricDiffAt_apply metricDi
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators
@@ -500,6 +501,6 @@ theorem rmRemNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
 
 end Curvature
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Operator
 
 end

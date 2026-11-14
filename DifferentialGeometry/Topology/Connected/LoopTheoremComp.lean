@@ -92,12 +92,12 @@ public import DifferentialGeometry.Topology.Connected.Components
 
 set_option autoImplicit false
 open Set Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology
 
-theorem connectedComponentIn_range_family {E : Type*} [TopologicalSpace E] [T2Space E]
+theorem connectedComponentIn_range_family_torus {E : Type*} [TopologicalSpace E] [T2Space E]
     {ι : Type} [Finite ι] [TopologicalSpace ι] [DiscreteTopology ι]
     (g : ι × Torus → E) (hg : Continuous g) (hinj : Function.Injective g) (j : ι) (z₀ : Torus) :
     connectedComponentIn (range g) (g (j, z₀)) = range (fun z : Torus => g (j, z)) := by
   exact DifferentialGeometry.Topology.connectedComponentIn_range_family g hg hinj j z₀
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

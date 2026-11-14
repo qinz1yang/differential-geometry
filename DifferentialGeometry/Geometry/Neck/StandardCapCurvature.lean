@@ -11,10 +11,12 @@ set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Filter
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold InnerProductSpace ContDiff
+open scoped Manifold InnerProductSpace ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev StandardCapCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -49,10 +51,47 @@ theorem radialSectionalValue_pos {r : ℝ} (hr : r < transitionEnd) :
     rw [radialSectionalValue_of_pos hp]
     exact div_pos (neg_pos.mpr (deriv_deriv_warpingFunction_neg hp hr)) (warpingFunction_pos hp)
 
+private theorem metric_eventually_radial_of_ne_zero {x : StandardCapCurvature.E3} (hx : x ≠ 0) :
+    (fun y => tangentBilinearFormToModel y (metric.inner y)) =ᶠ[𝓝 x]
+      radialBilinearField warpingFunction := by
+  filter_upwards [eventually_ne_nhds hx] with y hy
+  ext u v
+  exact metric_inner_of_ne_zero hy u v
+
+private theorem metricRm04_radial_of_ne_zero {x v : StandardCapCurvature.E3} (hx : x ≠ 0)
+    (hv : ⟪x, v⟫_ℝ = 0) :
+    metricRm04StandardAt metric x x v v x =
+      -warpingFunction ‖x‖ * deriv (deriv warpingFunction) ‖x‖ * ‖v‖ ^ 2 := by
+  exact metricRm04StdAt_radialBilinearField_radial metric (metric_eventually_radial_of_ne_zero hx)
+    contDiff_warpingFunction hx (warpingFunction_pos (norm_pos_iff.mpr hx)).ne' hv
+
+private theorem metric_inner_tangential_of_ne_zero {x v : StandardCapCurvature.E3} (hx : x ≠ 0)
+    (hv : ⟪x, v⟫_ℝ = 0) (w : StandardCapCurvature.E3) :
+    metric.inner x v w = (warpingFunction ‖x‖ / ‖x‖) ^ 2 * ⟪v, w⟫_ℝ :=
+  (metric_inner_of_ne_zero hx v w).trans (radialBilinearField_tangential _ x w hv)
+
+private theorem sectionalCurvature_radial_of_ne_zero {x v : StandardCapCurvature.E3} (hx : x ≠ 0)
+    (hv : v ≠ 0) (hxv : ⟪x, v⟫_ℝ = 0) :
+    sectionalCurvature metric x x v = -deriv (deriv warpingFunction) ‖x‖ / warpingFunction ‖x‖ := by
+  have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
+  have hnv : ‖v‖ ≠ 0 := norm_ne_zero_iff.mpr hv
+  have ha : warpingFunction ‖x‖ ≠ 0 := (warpingFunction_pos (norm_pos_iff.mpr hx)).ne'
+  calc
+    _ = metricRm04StandardAt metric x x v v x /
+        (metric.inner x x x * metric.inner x v v - (metric.inner x x v) ^ 2) :=
+      sectionalCurvature_eq_metricRm04StandardAt_div metric x x v
+    _ = _ := by
+      rw [metricRm04_radial_of_ne_zero hx hxv, metric_inner_radial, metric_inner_radial,
+        metric_inner_tangential_of_ne_zero hx hxv, hxv, real_inner_self_eq_norm_sq,
+        real_inner_self_eq_norm_sq]
+      field_simp
+      ring
+
 theorem sectionalCurvature_radial_pos {x v : StandardCapCurvature.E3} (hx : x ≠ 0)
     (hL : ‖x‖ < transitionEnd) (hv : v ≠ 0) (hxv : ⟪x, v⟫_ℝ = 0) :
     0 < sectionalCurvature metric x x v := by
-  rw [sectionalCurvature_radial_eq_profile hx hv hxv]
+  rw [sectionalCurvature_radial_of_ne_zero hx hv hxv,
+    ← radialSectionalValue_of_pos (norm_pos_iff.mpr hx)]
   exact radialSectionalValue_pos hL
 
 theorem metricRm04_pos {x : StandardCapCurvature.E3} (hL : ‖x‖ < transitionEnd) (u v : StandardCapCurvature.E3)
@@ -63,7 +102,7 @@ theorem metricRm04_pos {x : StandardCapCurvature.E3} (hL : ‖x‖ < transitionE
     rw [metricRm04_zero]
     apply mul_pos (by norm_num)
     simpa only [metric_inner_zero] using hplane
-  · exact metricRm04StdAt_radialBilinearField_pos metric (metric_eventually_radial hx)
+  · exact metricRm04StdAt_radialBilinearField_pos metric (metric_eventually_radial_of_ne_zero hx)
       contDiff_warpingFunction hx (warpingFunction_pos (norm_pos_iff.mpr hx))
       (deriv_deriv_warpingFunction_neg (norm_pos_iff.mpr hx) hL)
       (abs_deriv_warpingFunction_lt_one (norm_pos_iff.mpr hx)) u v hplane
@@ -76,4 +115,4 @@ theorem sectionalCurvature_pos {x : StandardCapCurvature.E3} (hL : ‖x‖ < tra
   exact (div_pos (metricRm04_pos hL u v hpos) hpos).trans_eq
     (sectionalCurvature_eq_metricRm04StandardAt_div metric x u v).symm
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap
