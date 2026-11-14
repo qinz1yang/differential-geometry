@@ -41,7 +41,9 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+
+open DifferentialGeometry.RicciFlow.StandardCap
 abbrev HalfClosedRounding.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev HalfClosedRounding.S2 := Metric.sphere (0 : HalfClosedRounding.E3) 1
 abbrev HalfClosedRounding.IC := (𝓡 2).prod 𝓘(ℝ)
@@ -149,4 +151,4 @@ theorem exists_conformal_rounding :
   · intro gRef q hq hz m
     exact halfClosedCovDeriv_roundingMetricOn_eq_at_height_zero h gRef q hq hz m
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

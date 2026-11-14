@@ -48,7 +48,8 @@ public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Convergence
+
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Filter Set
@@ -88,4 +89,4 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 end Time
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Convergence

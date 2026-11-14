@@ -11,7 +11,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 universe u
 
@@ -43,4 +43,4 @@ theorem ckComp_abstract (p : ℕ) {ε : ℝ} (hε : 0 < ε) :
   exact metric_deriv_norm_reference_change_le (I := I) hu A gBase gHat p hδ₂0.le hδ₂1.le
     hδ₂dim hδ₂bud (fun z hz s hs => (hA z hz s hs).trans (min_le_right _ _)) h1 x hx q hq
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric.Convergence

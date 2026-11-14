@@ -12,7 +12,9 @@ noncomputable section
 
 open Bundle Manifold MeasureTheory Set DifferentialGeometry
 open scoped Manifold ContDiff Topology InnerProductSpace ENNReal NNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+
+open DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev Distance.E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -146,4 +148,4 @@ theorem isCompact_core : IsCompact core := by
   rw [core_eq_radial]
   exact compact_euclidean_radial_ball transitionEnd
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

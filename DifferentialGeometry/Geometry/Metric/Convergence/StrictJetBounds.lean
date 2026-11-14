@@ -270,7 +270,7 @@ theorem weighted_error_covariant_norm_tendsto_of_uniform_perturbation
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -329,5 +329,5 @@ theorem eventually_strict_weighted_error_norm_on_scaled_ball
     (hblim := hblim) (order := order) (hcontain := hcontain) (hsource := hsource)
     (hmodel := hmodel) (hsource₀ := hsource₀) (hmodel₀ := hmodel₀) (hstrict := hstrict)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric
 end

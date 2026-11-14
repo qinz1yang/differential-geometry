@@ -11,7 +11,7 @@ open Set Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology BigOperators
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Family
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 def cartesianMetricFamily (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) :
@@ -104,4 +104,4 @@ theorem cartesian_contDiffOn_of_chartGram
   change c w j * (c v i * B (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)) = _
   ring
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Family

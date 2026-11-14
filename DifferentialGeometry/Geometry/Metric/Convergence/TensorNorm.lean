@@ -8,7 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Convergence
+
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Filter Set
@@ -121,4 +122,4 @@ theorem tensor02_covariant_norm_tendsto_zero_of_smooth_chart_convergence
   rw [hzero] at h
   exact h
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Convergence

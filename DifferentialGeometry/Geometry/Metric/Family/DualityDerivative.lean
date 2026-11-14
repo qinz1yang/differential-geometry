@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.TensorMetric
@@ -265,4 +265,4 @@ theorem hasDerivAt_inner_of_hasDerivAt {n : ℕ} {x : M}
   rw [hVexp, hV'exp, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun p _ => by ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Family

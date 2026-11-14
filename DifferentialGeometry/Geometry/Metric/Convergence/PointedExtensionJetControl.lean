@@ -8,7 +8,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Convergence
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -137,4 +139,4 @@ theorem eventually_pointed_extension_positive_covariant_bound
   exact hbound.trans ((derivNorm_le_sup (I := I) hK hqp
     (g i) L.metric L.metric hx).trans hi.le)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Convergence

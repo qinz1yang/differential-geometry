@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open scoped ContDiff Manifold _root_.Topology BigOperators
 open DifferentialGeometry.CheegerGromovCompactness
@@ -271,4 +271,4 @@ theorem invGram_freeze_lip
     L * ‖y - extChartAt I α x‖
   exact hmain
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

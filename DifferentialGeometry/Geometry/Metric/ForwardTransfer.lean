@@ -22,7 +22,7 @@ open Bundle Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -90,9 +90,9 @@ theorem riemannianBallOf_subset_of_inner_le_mul
         ENNReal.ofReal_ne_top hγlen
     _ = ENNReal.ofReal (Real.sqrt Q * r) := (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -104,4 +104,4 @@ variable [SigmaCompactSpace M]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.Geometry.Metric

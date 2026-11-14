@@ -8,7 +8,9 @@ public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.RicciFlow.Pullback
+namespace DifferentialGeometry.Geometry.Metric
+
+open DifferentialGeometry.RicciFlow.Pullback
 
 open Bundle
 open scoped Manifold ContDiff
@@ -65,4 +67,4 @@ theorem lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
     leviCivitaConnection_covariantDerivative_pullback_pointwise (I := I) g Φ w
       hY_mdiff]
 
-end DifferentialGeometry.RicciFlow.Pullback
+end DifferentialGeometry.Geometry.Metric

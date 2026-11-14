@@ -13,7 +13,8 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
+
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -125,6 +126,6 @@ theorem cylinderDeck_mfderiv_block_norms (p : SphereTwo × ℝ)
   apply (sq_eq_sq_iff_abs_eq_abs _ _).mp
   convert hvertical.2 using 1 <;> simp only [pow_two]
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Cylinder
 
 end

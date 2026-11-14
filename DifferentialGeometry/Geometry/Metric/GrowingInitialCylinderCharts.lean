@@ -48,7 +48,9 @@ open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+
+open DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev GrowingInitialCylinderCharts.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev GrowingInitialCylinderCharts.S2 := Metric.sphere (0 : GrowingInitialCylinderCharts.E3) 1
@@ -226,6 +228,6 @@ theorem initialCylinderChart_center (x : GrowingInitialCylinderCharts.E3) (L : �
       ⟨(spherePoint, 0), by exact ⟨neg_neg_of_pos hL, hL⟩⟩ : GrowingInitialCylinderCharts.E3) = x :=
   pointedInitialRotation_center x
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap
 
 end

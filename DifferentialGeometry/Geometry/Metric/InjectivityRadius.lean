@@ -126,7 +126,9 @@ theorem le_intrinsicInjRadius_of_local_isometry
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+
+open DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev InjectivityRadius.E3 := EuclideanSpace ℝ (Fin 3)
 
@@ -232,4 +234,4 @@ theorem exists_pos_le_intrinsicInjectivityRadius :
       p hpin ι hρ' hstay'
     simpa only [hbridge p] using h
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

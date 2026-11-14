@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter Manifold Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -54,11 +54,10 @@ theorem continuousOn_tangentMap_family [IsManifold I ∞ M] (f : ℝ × M → M)
     rw [hcomp]
     rfl
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric.Family
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -80,7 +79,7 @@ theorem eventually_uniform_pullback_comparison [CompactSpace M]
       (G q.1.1).inner q.2.proj q.2.2 q.2.2) := by
     have hq := tensor0SFamily_quadCont (I := I) (M := M) hG.metricTensor_cont
     simpa only [tensorQuadraticForm, Tensor0SBundle.metricTensorField_apply] using hq
-  have hTF := DifferentialGeometry.RicciFlow.LongTime.continuousOn_tangentMap_family f hJ hf
+  have hTF := DifferentialGeometry.Geometry.Metric.Family.continuousOn_tangentMap_family f hJ hf
   let U := MetricUnitTangent (I := I) (M := M) (G t₀)
   have hS : IsCompact {p : U | MetricUnitTangent.base (I := I) (M := M) p ∈ (univ : Set M)} :=
     metricUnitOn_compact (G t₀) isCompact_univ

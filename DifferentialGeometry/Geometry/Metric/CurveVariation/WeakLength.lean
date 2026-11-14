@@ -10,7 +10,7 @@ noncomputable section
 open Set Filter MeasureTheory Bundle Manifold
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Metric.CurveVariation
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -141,4 +141,4 @@ theorem rfs_local_to_global_length_of_ne_zero [FiniteDimensional ℝ E] [FiniteD
   have : RegularSpace N := Topology.Manifold.regularSpace_of_chartedSpace J
   exact Geometry.riemannianEDistOf_comp_le_of_local_riemannianCurveVariation_of_ne_zero g h f L hL hloc
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Metric.CurveVariation

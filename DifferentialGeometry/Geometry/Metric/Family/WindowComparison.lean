@@ -11,7 +11,7 @@ noncomputable section
 open Set Filter Manifold Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -45,4 +45,4 @@ theorem eventually_comparison_of_window [CompactSpace M]
         mul_le_mul_of_nonneg_left (hs p w).1 (le_of_lt (Real.exp_pos ε))
   · exact (hs p w).2
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric.Family
