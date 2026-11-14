@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open Filter Set
 open scoped _root_.Topology
@@ -123,6 +123,6 @@ theorem exists_scalarSpatialPointSelection
     simpa only [hd] using DifferentialGeometry.Topology.exists_pointSelection
       (metricScalar_smooth (I := I) g).continuous hnonneg hunbounded p
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric
 
 end

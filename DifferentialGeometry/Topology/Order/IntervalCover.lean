@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Field.GeomSum
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Analysis.Order
 
 theorem window_cover {Φ : ℝ → Prop} {t D β : ℝ} (hβ : 0 < β) {N : ℕ} (hN0 : 0 < N)
     (hN : D ≤ N * β)
@@ -66,4 +66,4 @@ theorem ode_budget_geometric {β : ℝ} (hβ : 0 < β) (N : ℕ) :
   rw [hs]
   nlinarith
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Analysis.Order

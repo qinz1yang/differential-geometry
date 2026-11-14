@@ -5,13 +5,15 @@ public import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.ProjectiveSpace
 
 open Bundle Manifold Module
 open scoped Manifold ContDiff
@@ -126,6 +128,6 @@ theorem cylinderHalfTurnBasis_pi_two :
       (sphereEquator 0))).symm
   · rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.ProjectiveSpace
 
 end

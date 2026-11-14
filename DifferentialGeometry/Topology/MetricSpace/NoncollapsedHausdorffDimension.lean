@@ -14,7 +14,7 @@ open Set Metric Filter MeasureTheory
 open scoped ENNReal NNReal Topology
 open DifferentialGeometry.MetricGeometry
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 theorem finite_positive_error (F : Finset ℕ) (r : ℕ → ℝ)
     (hr : ∀ j, 0 < r j) : ∃ ε : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ ∀ j ∈ F, ε < r j := by
@@ -133,4 +133,4 @@ theorem dimH_gt_two_of_noncollapsed
   have := (ENNReal.ofReal_le_ofReal_iff (show 0 ≤ v / 2 by positivity)).mp (hilo.trans hsmall)
   linarith
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

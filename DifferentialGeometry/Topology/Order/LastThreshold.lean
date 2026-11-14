@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Analysis.Order
 
 theorem exists_last_threshold {f : ℝ → ℝ} {a b Q : ℝ}
     (hf : ContinuousOn f (Icc a b)) (hab : a ≤ b) (ha : f a < Q) (hb : Q < f b) :
@@ -47,4 +47,4 @@ theorem exists_last_threshold_tail {f : ℝ → ℝ} {a b Q : ℝ}
   · intro v hv
     exact hopen (s + v) ⟨by linarith [hv.1], by linarith [hv.2]⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Analysis.Order

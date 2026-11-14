@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinear
 @[expose] public section
 
 open DifferentialGeometry.Topology.VectorBundle
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 
@@ -14,7 +15,7 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.ProjectiveSpace
 
 open Bundle Manifold Module
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -107,6 +108,6 @@ theorem not_antipodal_product_localDiffeomorph
     (hantipodal : ∀ p : S × ℝ, q (-p.1, p.2) = q p) : False :=
   not_antipodal_product_localDiffeomorphAt_zero o q (fun y => hq (y, 0)) hantipodal
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.ProjectiveSpace
 
 end

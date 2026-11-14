@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 section
 
 set_option autoImplicit false
@@ -15,13 +17,13 @@ noncomputable section
 open Bundle Function Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
 theorem finrank_threeSpace_eq_three : Module.finrank ℝ ThreeSpace = 3 := by simp
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold
 
 end
 
@@ -32,7 +34,7 @@ section
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -46,7 +48,7 @@ theorem manifoldOrientation_cast_orientation
   subst m
   simp
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold
 
 end
 
@@ -54,10 +56,10 @@ section
 noncomputable section
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold
 universe u
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold
 end
 
 end

@@ -63,7 +63,7 @@ private theorem not_cooriented_projective_embedding
   let o : TangentOrientationSection ThreeSpace :=
     { orientation := om3.orientation
       locally_constant := om3.locally_constant }
-  apply not_antipodal_product_localDiffeomorphAt_zero o q hq
+  apply DifferentialGeometry.ProjectiveSpace.not_antipodal_product_localDiffeomorphAt_zero o q hq
   intro p
   apply congrArg F
   exact (SphereAntipodalQuotient.productProjection_eq_iff p (-p.1, p.2)).mpr

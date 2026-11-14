@@ -18,11 +18,11 @@ open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 open DifferentialGeometry.Topology
 universe u
 
-theorem plPresentation_of_plPieceAtlas_set {X : Type u} [TopologicalSpace X] [T2Space X]
+theorem plPresentation_of_plPieceAtlas_set_of_isTriangulationOrientable {X : Type u} [TopologicalSpace X] [T2Space X]
     [CompactSpace X] [Nonempty X] {Y : Set X}
     (hA : ∃ A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X,
       letI := A
@@ -34,4 +34,4 @@ theorem plPresentation_of_plPieceAtlas_set {X : Type u} [TopologicalSpace X] [T2
         IsPolyhedron (((↑) : K.space → EuclideanSpace ℝ (Fin N)) '' (h ⁻¹' Y)) :=
   _root_.DifferentialGeometry.Topology.PiecewiseLinear.plPresentation_of_plPieceAtlas_set hA hO
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.PiecewiseLinear

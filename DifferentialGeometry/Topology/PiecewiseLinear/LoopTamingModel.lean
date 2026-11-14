@@ -99,7 +99,7 @@ open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 open DifferentialGeometry.Topology
 
 local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
@@ -255,4 +255,4 @@ theorem exists_polyhedral_bicollar_model_family :
     have := hQ.image_affineEquiv (AffineEquiv.constVAdd ℝ ℝ³ (o j))
     convert this using 1; rfl
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.PiecewiseLinear

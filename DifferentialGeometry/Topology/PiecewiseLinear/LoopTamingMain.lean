@@ -13,7 +13,7 @@ open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 open DifferentialGeometry.Topology
 universe u
 
@@ -151,7 +151,7 @@ theorem hasPLPresentation_of_openPartialHomeomorph_family {ι : Type} [Finite ι
       (_ : Finite K.faces) (h : K.space ≃ₜ X), IsCombinatorialManifold 3 K ∧ IsOrientable 3 K ∧
         IsPolyhedron (((↑) : K.space → EuclideanSpace ℝ (Fin N)) '' (h ⁻¹' range τ)) := by
   have : Nonempty X := ⟨τ (Classical.arbitrary _)⟩
-  exact plPresentation_of_plPieceAtlas_set
+  exact plPresentation_of_plPieceAtlas_set_of_isTriangulationOrientable
     (hasPLPieceAtlas_of_openPartialHomeomorph_family σ hσ τ hτ) hO
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.PiecewiseLinear

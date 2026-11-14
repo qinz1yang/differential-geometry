@@ -12,7 +12,7 @@ open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 open DifferentialGeometry.Topology
 universe u
 
@@ -64,4 +64,4 @@ theorem hasPLPresentation_surface_of_openPartialHomeomorph_family {ι : Type} [F
   exact ⟨N, K, hKf, h, hK, hKo, L, hLfin.to_subtype,
     isCombinatorialManifold_two_of_homeomorph_family_torus L g, hLspace⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.PiecewiseLinear

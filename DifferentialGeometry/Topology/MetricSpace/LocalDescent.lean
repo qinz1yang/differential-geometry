@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 theorem exists_preimage_of_local_descent {X V : Type*} [MetricSpace X]
     [NormedAddCommGroup V] {f : X → V} {q : X} {ρ κ : ℝ} {w : V}
@@ -53,4 +53,4 @@ theorem exists_preimage_of_local_descent {X V : Type*} [MetricSpace X]
   rw [dist_comm, le_div_iff₀ hκ, mul_comm]
   exact hdist
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

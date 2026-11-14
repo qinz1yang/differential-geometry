@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 open Set Topology DifferentialGeometry.Topology DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -104,4 +104,4 @@ theorem exists_boundary_component_of_oneSided
       · exact Or.inl ⟨hyL, hyR⟩
       · exact Or.inr h
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.PiecewiseLinear

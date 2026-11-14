@@ -6,11 +6,12 @@ public import DifferentialGeometry.Topology.Homeomorph.JordanAnnulus
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Complex
+open DifferentialGeometry.RicciFlow.LongTime
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric Schoenflies DifferentialGeometry.Topology DifferentialGeometry.Topology.PlanarJordan
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.PlanarJordan
 
 theorem exists_lift_of_bijective (u₀ : C(loopCircle, Circle)) (hb : Function.Bijective u₀) :
     ∃ (F : ℝ → ℝ) (n : ℤ), Continuous F ∧ (n = 1 ∨ n = -1) ∧
@@ -308,4 +309,4 @@ theorem degree_cases_of_embedded_annulus
     · exact Or.inl h1
   · exact Or.inr (Or.inl (degree_zero_of_outside Ω hΩcont hinjΩ hΩne hin F hF n hlift' hshift))
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.PlanarJordan

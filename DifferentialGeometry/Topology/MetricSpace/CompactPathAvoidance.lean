@@ -45,7 +45,7 @@ public import DifferentialGeometry.Topology.MetricSpace.PathApproximation
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Topology
 
 noncomputable section
 
@@ -89,4 +89,4 @@ theorem exists_partition_eventually_rectifiable_path_avoiding_ball
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Topology

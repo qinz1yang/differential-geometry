@@ -12,7 +12,7 @@ noncomputable section
 open Filter Set BoundedContinuousFunction
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [MetricSpace X]
 
@@ -32,4 +32,4 @@ theorem exists_uniform_limit_of_compact_metric_segments
   DifferentialGeometry.Topology.exists_uniform_limit_of_compact_lipschitz_segments
     hK hlength hlengthT c hmem hdist hp hq
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Topology

@@ -14,7 +14,7 @@ open Set Filter Bundle Manifold MeasureTheory Metric DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 theorem transverse_pair_segment
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -72,4 +72,4 @@ theorem isOpen_coincident_domain
   · rintro ⟨⟨x', y⟩, ⟨hxy, hmap⟩, rfl⟩
     exact ⟨y, hxy, hmap⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology
