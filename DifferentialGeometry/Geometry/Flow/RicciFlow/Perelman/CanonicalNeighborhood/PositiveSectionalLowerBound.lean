@@ -81,7 +81,7 @@ theorem scalar_nonneg_of_secLower_zero
         (I := ThreeSpaceModel) (S.base.metric t) x⟩ 0 := by
     simpa only [neg_zero, metricAlgebraicCurvatureTensorAt, SolutionFamily.rm04,
       metricRm04_apply] using
-      (secLower_iff_curvatureOperatorLowerBoundAt (S.base.metric t) hdim 0 U).mp hsec x hx
+      (DimensionThree.secLower_iff_curvatureOperatorLowerBoundAt (S.base.metric t) hdim 0 U).mp hsec x hx
   have hroot := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
     (I := ThreeSpaceModel) S hdim t x hnonnegative
   have hproduct : 0 ≤ Real.sqrt 3 * S.scalar t x := (Real.sqrt_nonneg _).trans hroot
@@ -99,7 +99,7 @@ theorem rmNormSq_le_of_secLower_zero_of_scalar_le
         (I := ThreeSpaceModel) (S.base.metric t) x⟩ 0 := by
     simpa only [neg_zero, metricAlgebraicCurvatureTensorAt, SolutionFamily.rm04,
       metricRm04_apply] using
-      (secLower_iff_curvatureOperatorLowerBoundAt (S.base.metric t) hdim 0 U).mp hsec x hx
+      (DimensionThree.secLower_iff_curvatureOperatorLowerBoundAt (S.base.metric t) hdim 0 U).mp hsec x hx
   have hroot := (sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
     (I := ThreeSpaceModel) S hdim t x hnonnegative).trans
     (mul_le_mul_of_nonneg_left hscalar (Real.sqrt_nonneg 3))

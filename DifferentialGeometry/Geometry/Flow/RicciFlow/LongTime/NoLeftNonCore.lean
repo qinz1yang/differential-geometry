@@ -69,24 +69,24 @@ theorem exists_left_interior_pt (i : Fin F.count) (t : Torus)
     change (halfSpaceOneLift y).val 0 < 1
     rw [hcoord y hy0.le]; exact hy1
   have hval := smoothSideCollar_val F i neg_one_eq_one_or_eq_neg_one hsrc
-  have hpsi : 1 / 2 < collarStretch y := by
+  have hpsi : 1 / 2 < Analysis.Calculus.collarStretch y := by
     have := strictMono_psi hy0
     rwa [psi_zero] at this
-  have hpsi1 : collarStretch y < 1 := psi_lt_one hy1
+  have hpsi1 : Analysis.Calculus.collarStretch y < 1 := psi_lt_one hy1
   refine ⟨y, hy0, hy1, _, hball hyb, ?_, ?_⟩
   · rw [mem_cutCarrier_interior_iff]
     intro k
     have hz : (smoothSideCollar F i neg_one_eq_one_or_eq_neg_one (t, halfSpaceOneLift y)).1 =
-        F.collar i (t, -1 * collarStretch y) := by
+        F.collar i (t, -1 * Analysis.Calculus.collarStretch y) := by
       rw [hval]; simp only [hcoord y hy0.le]
-    have hne : ∀ (s : ℝ) (t'' : Torus), |s| = 1 / 2 → F.collar k (t'', s) ≠ F.collar i (t, -1 * collarStretch y) := by
+    have hne : ∀ (s : ℝ) (t'' : Torus), |s| = 1 / 2 → F.collar k (t'', s) ≠ F.collar i (t, -1 * Analysis.Calculus.collarStretch y) := by
       intro s t'' hs heq
       have hs1 : (t'', s) ∈ (F.collar k).source := by
         rw [F.source_eq]
         have := abs_eq (by norm_num : (0 : ℝ) ≤ 1 / 2) |>.mp hs
         exact mem_signedSource t'' (by rcases this with h | h <;> rw [h] <;> norm_num)
           (by rcases this with h | h <;> rw [h] <;> norm_num)
-      have hs2 : (t, -1 * collarStretch y) ∈ (F.collar i).source := by
+      have hs2 : (t, -1 * Analysis.Calculus.collarStretch y) ∈ (F.collar i).source := by
         rw [F.source_eq]
         exact mem_signedSource t (by linarith) (by linarith)
       by_cases hki : k = i

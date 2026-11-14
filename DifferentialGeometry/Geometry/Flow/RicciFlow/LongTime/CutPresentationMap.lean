@@ -17,12 +17,12 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 def rhoDiffeo : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
-  toEquiv := ⟨collarStretchSymm, collarStretch, psi_rho, rho_psi⟩
+  toEquiv := ⟨collarStretchSymm, Analysis.Calculus.collarStretch, psi_rho, rho_psi⟩
   contMDiff_toFun := contDiff_rho.contMDiff
   contMDiff_invFun := contDiff_psi.contMDiff
 
 def rhoNegDiffeo : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
-  toEquiv := ⟨fun s => -collarStretchSymm (-s), fun s => -collarStretch (-s),
+  toEquiv := ⟨fun s => -collarStretchSymm (-s), fun s => -Analysis.Calculus.collarStretch (-s),
     fun s => by simp [psi_rho], fun s => by simp [rho_psi]⟩
   contMDiff_toFun := (contDiff_id.neg.comp (contDiff_rho.comp contDiff_id.neg)).contMDiff
   contMDiff_invFun := (contDiff_id.neg.comp (contDiff_psi.comp contDiff_id.neg)).contMDiff

@@ -38,15 +38,15 @@ theorem gPlus_target (i : Fin F.count) :
     refine ⟨_, ⟨trivial, h2.1, h2.2⟩, ?_⟩
     exact hzy
   · rintro ⟨q, ⟨-, h1, h2⟩, rfl⟩
-    have hp : (q.1, collarStretch q.2) ∈ signedCollarSource := by
+    have hp : (q.1, Analysis.Calculus.collarStretch q.2) ∈ signedCollarSource := by
       have := strictMono_psi h1
       have h3 := psi_lt_one h2
       rw [psi_neg_one] at this
-      exact ⟨by change -1 < collarStretch q.2; linarith, h3⟩
-    have hy := mem_source_gPlus i hp (by change -1 < collarStretchSymm (collarStretch q.2); rw [rho_psi]; exact h1)
-      (by change collarStretchSymm (collarStretch q.2) < 1; rw [rho_psi]; exact h2)
+      exact ⟨by change -1 < Analysis.Calculus.collarStretch q.2; linarith, h3⟩
+    have hy := mem_source_gPlus i hp (by change -1 < collarStretchSymm (Analysis.Calculus.collarStretch q.2); rw [rho_psi]; exact h1)
+      (by change collarStretchSymm (Analysis.Calculus.collarStretch q.2) < 1; rw [rho_psi]; exact h2)
     have := (gPlus F i).map_source hy
-    rwa [gPlus_apply i hp, show ((q.1, collarStretch q.2).2 : ℝ) = collarStretch q.2 from rfl, rho_psi] at this
+    rwa [gPlus_apply i hp, show ((q.1, Analysis.Calculus.collarStretch q.2).2 : ℝ) = Analysis.Calculus.collarStretch q.2 from rfl, rho_psi] at this
 
 theorem gMinus_target (i : Fin F.count) :
     (gMinus F i).target = F.collar i '' (univ ×ˢ Ioo (-1 : ℝ) 1) := by
@@ -64,15 +64,15 @@ theorem gMinus_target (i : Fin F.count) :
     have h3 := psi_lt_one (show -q.2 < 1 by linarith)
     have h4 := strictMono_psi (show -1 < -q.2 by linarith)
     rw [psi_neg_one] at h4
-    have hp : (q.1, -collarStretch (-q.2)) ∈ signedCollarSource :=
-      ⟨by change -1 < -collarStretch (-q.2); linarith, by change -collarStretch (-q.2) < 1; linarith⟩
-    have hr : -collarStretchSymm (-(-collarStretch (-q.2))) = q.2 := by
+    have hp : (q.1, -Analysis.Calculus.collarStretch (-q.2)) ∈ signedCollarSource :=
+      ⟨by change -1 < -Analysis.Calculus.collarStretch (-q.2); linarith, by change -Analysis.Calculus.collarStretch (-q.2) < 1; linarith⟩
+    have hr : -collarStretchSymm (-(-Analysis.Calculus.collarStretch (-q.2))) = q.2 := by
       rw [neg_neg, rho_psi]; ring
     have hy := mem_source_gMinus i hp
-      (by change -1 < -collarStretchSymm (-(-collarStretch (-q.2))); rw [hr]; exact h1)
-      (by change -collarStretchSymm (-(-collarStretch (-q.2))) < 1; rw [hr]; exact h2)
+      (by change -1 < -collarStretchSymm (-(-Analysis.Calculus.collarStretch (-q.2))); rw [hr]; exact h1)
+      (by change -collarStretchSymm (-(-Analysis.Calculus.collarStretch (-q.2))) < 1; rw [hr]; exact h2)
     have := (gMinus F i).map_source hy
-    rwa [gMinus_apply i hp, show ((q.1, -collarStretch (-q.2)).2 : ℝ) = -collarStretch (-q.2) from rfl, hr] at this
+    rwa [gMinus_apply i hp, show ((q.1, -Analysis.Calculus.collarStretch (-q.2)).2 : ℝ) = -Analysis.Calculus.collarStretch (-q.2) from rfl, hr] at this
 
 theorem gPlus_eventuallyEq_id (i : Fin F.count) {q : Torus × ℝ} (h1 : 7 / 8 < q.2) (h2 : q.2 < 1) :
     gPlus F i =ᶠ[nhds (F.collar i q)] id := by

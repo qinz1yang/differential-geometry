@@ -62,14 +62,14 @@ theorem exists_parabolic_seed_of_traced_family {w : ℝ} (hw : 0 < w) :
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
             SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r0 ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
+        ENNReal.ofReal (w * r0 ^ 3) ≤ Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
           (top : ℝ) - c * r0 ^ 2 ≤ v →
           hasSmallParabolicCurvature H v
             (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
             (α * r0) ∧
           ENNReal.ofReal (c₁ * (α * r0) ^ 3) ≤
-            ballVolume (H.stageMetric (H.activeStage v) v)
+            Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
               (α * r0) := by
   obtain ⟨τ₀, K₀, hτ₀, hτ₀1, hK₀, hkl⟩ := quarter_ball_scalar_and_volume_bound.{u} w hw

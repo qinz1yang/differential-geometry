@@ -22,9 +22,9 @@ universe u
 theorem thick_seed : ∃ c : ℝ, 0 < c ∧
     ∀ (Q : OrientedThreeStage.{u}) (ĝ : Q.Metric) (p : Q.Carrier) (w r a : ℝ),
       0 < w → 0 < r → curvatureRadius ĝ p = ENNReal.ofReal r →
-      ENNReal.ofReal (w * r ^ 3) ≤ ballVolume ĝ p r → 0 < a → a ≤ r →
+      ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume ĝ p r → 0 < a → a ≤ r →
       (∀ q ∈ riemannianBallOf ĝ p a, SectionalBoundedBelowAt ĝ q (-(a ^ 2)⁻¹)) ∧
-        ENNReal.ofReal (c * w * a ^ 3) ≤ ballVolume ĝ p a := by
+        ENNReal.ofReal (c * w * a ^ 3) ≤ Geometry.Collapse.ballVolume ĝ p a := by
   obtain ⟨c, hc, hseed⟩ := seed_scale_down.{u}
   refine ⟨c, hc, ?_⟩
   intro Q ĝ p w r a hw hr hcr hvol ha har
@@ -37,11 +37,11 @@ theorem hasNormalizedSeed_of_uniformScaleLowerBound {P : OrientedThreeStage.{u}}
       ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
         curvatureRadius s.normalizedMetric p = ENNReal.ofReal ρ →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.normalizedMetric p ρ → a ≤ ρ) :
+        ENNReal.ofReal (w * ρ ^ 3) ≤ Geometry.Collapse.ballVolume s.normalizedMetric p ρ → a ≤ ρ) :
     ∀ w : ℝ, 0 < w → ∃ T a v : ℝ, 0 < a ∧ 0 < v ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ (p : s.stage.Carrier) (r : ℝ), 0 < r →
         curvatureRadius s.normalizedMetric p = ENNReal.ofReal r →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume s.normalizedMetric p r →
         HasNormalizedSeed s p a v := by
   obtain ⟨c, hc, hseed⟩ := thick_seed.{u}
   intro w hw
@@ -65,7 +65,7 @@ theorem thickSequenceHasHyperbolicSubsequence_of_curvatureBounds {P : OrientedTh
             s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
+        ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume (s.history.stageMetric
           (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -79,7 +79,7 @@ theorem thickSequenceHasHyperbolicSubsequence_of_curvatureBounds {P : OrientedTh
           ¬ SectionalBoundedBelowAt s.normalizedMetric z 0) →
         (∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           SectionalBoundedBelowAt s.normalizedMetric q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume s.normalizedMetric p r →
+        ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume s.normalizedMetric p r →
         ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹)
     (w : ℝ) :

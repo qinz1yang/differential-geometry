@@ -43,7 +43,7 @@ theorem micro_low_scalar_point (Hp : DifferentialGeometry.RicciFlow.LongTime.Ana
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ Geometry.Collapse.ballVolume s.metric p ρ →
         ∃ y ∈ riemannianBallOf s.metric p (ρ / 8), metricScalarAt s.metric y ≤ D / ρ ^ 2 := by
   obtain ⟨c, hc, hBG⟩ := seed_scale_down.{u}
   obtain ⟨θ, hθ, hAE⟩ := almost_euclidean_subball.{u} (c * w) (by positivity) (1 / 4)
@@ -91,7 +91,7 @@ theorem micro_low_scalar_point_T (Hp : DifferentialGeometry.RicciFlow.LongTime.A
         (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
         (∀ q ∈ riemannianBallOf s.metric p ρ,
           SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
+        ENNReal.ofReal (w * ρ ^ 3) ≤ Geometry.Collapse.ballVolume s.metric p ρ →
         ∃ y ∈ riemannianBallOf s.metric p (ρ / 8), metricScalarAt s.metric y ≤ D / ρ ^ 2 := by
   obtain ⟨D, hD, h⟩ := micro_low_scalar_point Hp w hw
   exact ⟨D, 0, hD, fun s _ => h s⟩

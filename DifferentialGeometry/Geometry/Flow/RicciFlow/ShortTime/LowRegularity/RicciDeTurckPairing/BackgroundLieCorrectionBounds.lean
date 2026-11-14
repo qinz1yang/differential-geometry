@@ -70,23 +70,23 @@ private theorem backgroundConnectionDifferenceLowering_sub
         backgroundConnectionDifferenceLowering (I := I) (M := M) g gU gB =
       lieCorrectionZeroPbLow (I := I) (M := M) g (T - U) g gB := by
   unfold backgroundConnectionDifferenceLowering
-  rw [kappa_bg (I := I) (M := M) g gT gB T hTtie,
-    kappa_bg (I := I) (M := M) g gU gB U hUtie,
-    pbLow_sub (I := I) (M := M) g T U g gB]
+  rw [Analysis.Sobolev.kappa_bg (I := I) (M := M) g gT gB T hTtie,
+    Analysis.Sobolev.kappa_bg (I := I) (M := M) g gU gB U hUtie,
+    Analysis.Sobolev.pbLow_sub (I := I) (M := M) g T U g gB]
   module
 
 private noncomputable def backgroundMixedConnectionHalf
     (g gm gB : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) : SmoothCcTensor g 2 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-    (reindexedPureTrace (I := I) (M := M) g gm 2 σ)
+    (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 2 σ)
     (ccOperatorFieldComp (I := I) (M := M) g 2 6 4
-      (reindexedPureTrace (I := I) (M := M) g gm 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
+      (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
       (ccOperatorFieldComp (I := I) (M := M) g 2 3 6
         (slotExtendIter (I := I) (M := M) g 0 3 3
           (backgroundConnectionDifferenceLowering (I := I) (M := M) g gm gB))
         (ccOperatorFieldComp (I := I) (M := M) g 2 5 3
-          (reindexedPureTrace (I := I) (M := M) g gm 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
+          (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
           (slotExtendIter (I := I) (M := M) g 0 3 2
             (lieCorrectionZeroKappa (I := I) (M := M) g gm g)))))
 
@@ -96,10 +96,10 @@ omit [I.Boundaryless] in
 private theorem backgroundMixedConnectionHalf_sub
     (g gm gB : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) :
-    lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB σ -
-        lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm g σ =
+    Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB σ -
+        Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm g σ =
       backgroundMixedConnectionHalf (I := I) (M := M) g gm gB σ := by
-  unfold lieCorrectionZeroMixedConnectionHalfExpansion backgroundMixedConnectionHalf backgroundConnectionDifferenceLowering
+  unfold Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion backgroundMixedConnectionHalf backgroundConnectionDifferenceLowering
   rw [lieCorrectionZeroKappa_eq_metricConnectionDifferenceLoweredCoefficient,
     lieCorrectionZeroKappa_eq_metricConnectionDifferenceLoweredCoefficient,
     ← Analysis.Spectral.ccOperatorFieldComp_sub_right, ← Analysis.Spectral.ccOperatorFieldComp_sub_right,
@@ -115,29 +115,29 @@ private theorem lieCorrectionZeroMixedConnection_backgroundDifference_eq
       (2 : ℝ) •
         (backgroundMixedConnectionHalf (I := I) (M := M) g gm gB lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne +
           backgroundMixedConnectionHalf (I := I) (M := M) g gm gB
-            (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)) := by
-  rw [lieCorrectionZeroMixedConnection_eq_expansion (I := I) (M := M) g gm gB,
-    lieCorrectionZeroMixedConnection_eq_expansion (I := I) (M := M) g gm g]
+            (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)) := by
+  rw [Analysis.Sobolev.lieCorrectionZeroMixedConnection_eq_expansion (I := I) (M := M) g gm gB,
+    Analysis.Sobolev.lieCorrectionZeroMixedConnection_eq_expansion (I := I) (M := M) g gm g]
   have h0 := backgroundMixedConnectionHalf_sub (I := I) (M := M) g gm gB lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
   have h1 := backgroundMixedConnectionHalf_sub (I := I) (M := M) g gm gB
-    (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
-  simp only [lieCorrectionZeroMixedConnectionExpansion]
+    (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
+  simp only [Analysis.Sobolev.lieCorrectionZeroMixedConnectionExpansion]
   rw [show
       (2 : ℝ) •
-          (lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne +
-            lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB
-              (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)) -
+          (Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne +
+            Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB
+              (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)) -
         (2 : ℝ) •
-          (lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm g lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne +
-            lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm g
-              (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)) =
+          (Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm g lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne +
+            Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm g
+              (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)) =
         (2 : ℝ) •
-          ((lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne -
-              lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm g lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) +
-            (lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB
-                (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) -
-              lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm g
-                (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))) by module,
+          ((Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne -
+              Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm g lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) +
+            (Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB
+                (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) -
+              Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm g
+                (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))) by module,
     h0, h1]
 
 private theorem exists_backgroundConnectionDifferenceLowering_pairing_secondOrder_bound
@@ -389,16 +389,16 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
   have hUHs4p := hUHs.trans hρ4p'
   have hTHs4b := hTHs.trans hρ4b'
   have hUHs4b := hUHs.trans hρ4b'
-  let Tr2T : SmoothCcTensor g 4 2 := reindexedPureTrace (I := I) (M := M) g gT 2 σ
-  let Tr2U : SmoothCcTensor g 4 2 := reindexedPureTrace (I := I) (M := M) g gU 2 σ
+  let Tr2T : SmoothCcTensor g 4 2 := Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 2 σ
+  let Tr2U : SmoothCcTensor g 4 2 := Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 2 σ
   let Tr3T : SmoothCcTensor g 5 3 :=
-    reindexedPureTrace (I := I) (M := M) g gT 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
+    Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
   let Tr3U : SmoothCcTensor g 5 3 :=
-    reindexedPureTrace (I := I) (M := M) g gU 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
+    Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
   let Tr4T : SmoothCcTensor g 6 4 :=
-    reindexedPureTrace (I := I) (M := M) g gT 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
+    Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
   let Tr4U : SmoothCcTensor g 6 4 :=
-    reindexedPureTrace (I := I) (M := M) g gU 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
+    Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
   let K0T : SmoothCcTensor g 0 3 := lieCorrectionZeroKappa (I := I) (M := M) g gT g
   let K0U : SmoothCcTensor g 0 3 := lieCorrectionZeroKappa (I := I) (M := M) g gU g
   let KbT : SmoothCcTensor g 0 3 := backgroundConnectionDifferenceLowering (I := I) (M := M) g gT gB
@@ -424,40 +424,40 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
   let S2U : SmoothCcTensor g 2 4 :=
     ccOperatorFieldComp (I := I) (M := M) g 2 6 4 Tr4U S3U
   have hTr2U : covariantJetNormSq (I := I) (M := M) g 2 Tr2U ≤ Bt2 ^ 2 := by
-    rw [show Tr2U = reindexedPureTrace (I := I) (M := M) g gU 2 σ by rfl, covariantJetNormSq_reindexedPureTrace]
+    rw [show Tr2U = Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 2 σ by rfl, Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact hb2 U gU hUtie hUHs2b
   have hTr2D : covariantJetNormSq (I := I) (M := M) g 2 (Tr2T - Tr2U) ≤
       (Ct2 * N) ^ 2 := by
-    rw [show Tr2T - Tr2U = reindexedPureTrace (I := I) (M := M) g gT 2 σ -
-        reindexedPureTrace (I := I) (M := M) g gU 2 σ by rfl, reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
+    rw [show Tr2T - Tr2U = Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 2 σ -
+        Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 2 σ by rfl, Analysis.Sobolev.reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
     simpa only [N] using hp2 T U gT gU hTtie hUtie hTHs2p hUHs2p
   have hTr3T : covariantJetNormSq (I := I) (M := M) g 2 Tr3T ≤ Bt3 ^ 2 := by
-    rw [show Tr3T = reindexedPureTrace (I := I) (M := M) g gT 3
-        lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour by rfl, covariantJetNormSq_reindexedPureTrace]
+    rw [show Tr3T = Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 3
+        lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour by rfl, Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact hb3 T gT hTtie hTHs3b
   have hTr3U : covariantJetNormSq (I := I) (M := M) g 2 Tr3U ≤ Bt3 ^ 2 := by
-    rw [show Tr3U = reindexedPureTrace (I := I) (M := M) g gU 3
-        lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour by rfl, covariantJetNormSq_reindexedPureTrace]
+    rw [show Tr3U = Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 3
+        lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour by rfl, Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact hb3 U gU hUtie hUHs3b
   have hTr3D : covariantJetNormSq (I := I) (M := M) g 2 (Tr3T - Tr3U) ≤
       (Ct3 * N) ^ 2 := by
-    rw [show Tr3T - Tr3U = reindexedPureTrace (I := I) (M := M) g gT 3
-        lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour - reindexedPureTrace (I := I) (M := M) g gU 3
-          lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour by rfl, reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
+    rw [show Tr3T - Tr3U = Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 3
+        lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour - Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 3
+          lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour by rfl, Analysis.Sobolev.reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
     simpa only [N] using hp3 T U gT gU hTtie hUtie hTHs3p hUHs3p
   have hTr4T : covariantJetNormSq (I := I) (M := M) g 2 Tr4T ≤ Bt4 ^ 2 := by
-    rw [show Tr4T = reindexedPureTrace (I := I) (M := M) g gT 4
-        lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne by rfl, covariantJetNormSq_reindexedPureTrace]
+    rw [show Tr4T = Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 4
+        lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne by rfl, Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact hb4 T gT hTtie hTHs4b
   have hTr4U : covariantJetNormSq (I := I) (M := M) g 2 Tr4U ≤ Bt4 ^ 2 := by
-    rw [show Tr4U = reindexedPureTrace (I := I) (M := M) g gU 4
-        lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne by rfl, covariantJetNormSq_reindexedPureTrace]
+    rw [show Tr4U = Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 4
+        lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne by rfl, Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact hb4 U gU hUtie hUHs4b
   have hTr4D : covariantJetNormSq (I := I) (M := M) g 2 (Tr4T - Tr4U) ≤
       (Ct4 * N) ^ 2 := by
-    rw [show Tr4T - Tr4U = reindexedPureTrace (I := I) (M := M) g gT 4
-        lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne - reindexedPureTrace (I := I) (M := M) g gU 4
-          lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne by rfl, reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
+    rw [show Tr4T - Tr4U = Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 4
+        lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne - Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 4
+          lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne by rfl, Analysis.Sobolev.reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
     simpa only [N] using hp4 T U gT gU hTtie hUtie hTHs4p hUHs4p
   have hK0T : covariantJetNormSq (I := I) (M := M) g 2 K0T ≤ (4 * A) ^ 2 := by
     exact kappaSelf_h2 (I := I) (M := M) g gT T hTtie A hT3
@@ -637,15 +637,15 @@ theorem exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJe
       backgroundMixedConnectionHalf (I := I) (M := M) g gU gB lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
   let D1 : SmoothCcTensor g 2 2 :=
     backgroundMixedConnectionHalf (I := I) (M := M) g gT gB
-        (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) -
+        (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) -
       backgroundMixedConnectionHalf (I := I) (M := M) g gU gB
-        (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
+        (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
   have hD0 : covariantJetNormSq (I := I) (M := M) g 2 D0 ≤ Q ^ 2 := by
     simpa only [D0, Q, N] using hhalf lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne T U gT gU
       hTtie hUtie hTHs hUHs A D3 hA hD3 hT3 hTU3
   have hD1 : covariantJetNormSq (I := I) (M := M) g 2 D1 ≤ Q ^ 2 := by
     simpa only [D1, Q, N] using
-      hhalf (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) T U gT gU
+      hhalf (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) T U gT gU
         hTtie hUtie hTHs hUHs A D3 hA hD3 hT3 hTU3
   have hsum : covariantJetNormSq (I := I) (M := M) g 2 (D0 + D1) ≤
       (2 * Q) ^ 2 := by

@@ -172,7 +172,7 @@ theorem rhs_self_bg_correction_action_h2
   obtain ⟨Ca, hCa, happ⟩ :=
     operator_field_composition_h2_h2_to_h2_bound (I := I) (M := M) hDim g 0 2 2
   let R0 : ℝ := C2 * Rcap
-  let D : ℝ := 3 * hsTwoJetC (Module.finrank ℝ E) * Ca * C2 *
+  let D : ℝ := 3 * Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E) * Ca * C2 *
     (B0 R0 + B1 R0 * C3)
   have hR0 : 0 ≤ R0 := mul_nonneg hC2 hRcap
   have hD : 0 ≤ D := by
@@ -180,7 +180,7 @@ theorem rhs_self_bg_correction_action_h2
     exact mul_nonneg
       (mul_nonneg
         (mul_nonneg
-          (mul_nonneg (by norm_num) (hsTwoJetC_nonneg _)) hCa) hC2)
+          (mul_nonneg (by norm_num) (Analysis.Spectral.hsTwoJetC_nonneg _)) hCa) hC2)
       (add_nonneg (hB0 R0 hR0) (mul_nonneg (hB1 R0 hR0) hC3))
   refine ⟨D, hD, ?_⟩
   intro T δ hδ_le hδ_nonneg hδ hδZ s hs hTcap
@@ -238,30 +238,30 @@ theorem rhs_self_bg_correction_action_h2
   change ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
     D * x * (1 + y)
   calc
-    _ ≤ 3 * hsTwoJetC (Module.finrank ℝ E) * Q := hsp
-    _ = 3 * hsTwoJetC (Module.finrank ℝ E) * Ca * C2 *
+    _ ≤ 3 * Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E) * Q := hsp
+    _ = 3 * Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E) * Ca * C2 *
         (B0 R0 * x + B1 R0 * C3 * x * y) := by
       dsimp only [Q, A]
       ring
     _ ≤ D * x * (1 + y) := by
       dsimp only [D]
-      let K : ℝ := 3 * hsTwoJetC (Module.finrank ℝ E) * Ca * C2
+      let K : ℝ := 3 * Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E) * Ca * C2
       have hK : 0 ≤ K := by
         dsimp only [K]
         exact mul_nonneg
           (mul_nonneg
-            (mul_nonneg (by norm_num) (hsTwoJetC_nonneg _)) hCa) hC2
+            (mul_nonneg (by norm_num) (Analysis.Spectral.hsTwoJetC_nonneg _)) hCa) hC2
       have hcore : B0 R0 * x + B1 R0 * C3 * x * y ≤
           (B0 R0 + B1 R0 * C3) * x * (1 + y) := by
         nlinarith [mul_nonneg (hB0 R0 hR0) (mul_nonneg hx hy),
           mul_nonneg (mul_nonneg (hB1 R0 hR0) hC3) hx]
       calc
-        3 * hsTwoJetC (Module.finrank ℝ E) * Ca * C2 *
+        3 * Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E) * Ca * C2 *
               (B0 R0 * x + B1 R0 * C3 * x * y) =
             K * (B0 R0 * x + B1 R0 * C3 * x * y) := by rfl
         _ ≤ K * ((B0 R0 + B1 R0 * C3) * x * (1 + y)) :=
           mul_le_mul_of_nonneg_left hcore hK
-        _ = 3 * hsTwoJetC (Module.finrank ℝ E) * Ca * C2 *
+        _ = 3 * Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E) * Ca * C2 *
               (B0 R0 + B1 R0 * C3) * x * (1 + y) := by
           dsimp only [K]
           ring
@@ -309,7 +309,7 @@ theorem ricciDeTurck_low_order_path_action_h2_bound
     (metricPrincipalDefectCurvCoeff (I := I) g g)
   let Qc : ℝ := Real.sqrt Jc
   let Q : ℝ := Real.sqrt (2 * (Qs ^ 2 + Qc ^ 2))
-  let D : ℝ := 3 * hsTwoJetC (Module.finrank ℝ E) * Ca * Q * C2
+  let D : ℝ := 3 * Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E) * Ca * Q * C2
   have hKs : 0 ≤ Ks := by
     dsimp only [Ks]
     exact mul_nonneg
@@ -332,7 +332,7 @@ theorem ricciDeTurck_low_order_path_action_h2_bound
     exact mul_nonneg
       (mul_nonneg
         (mul_nonneg
-          (mul_nonneg (by norm_num) (hsTwoJetC_nonneg _)) hCa) hQ) hC2
+          (mul_nonneg (by norm_num) (Analysis.Spectral.hsTwoJetC_nonneg _)) hCa) hQ) hC2
   refine ⟨D, hD, ?_⟩
   intro T _hT δ hδ0 hδ_le hδ hδZ s hs
   let x : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
@@ -460,7 +460,7 @@ theorem ricciDeTurck_low_order_path_action_h2_bound
   change ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
     D * x * (1 + y ^ 2)
   calc
-    _ ≤ 3 * hsTwoJetC (Module.finrank ℝ E) *
+    _ ≤ 3 * Analysis.Spectral.hsTwoJetC (Module.finrank ℝ E) *
         (Ca * (Q * (1 + y ^ 2)) * (C2 * x)) := hsp
     _ = D * x * (1 + y ^ 2) := by
       dsimp only [D]

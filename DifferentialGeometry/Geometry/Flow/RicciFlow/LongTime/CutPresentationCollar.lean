@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 section Param
 
-def smoothSideParam (ε h : ℝ) : ℝ := ε * collarStretch h
+def smoothSideParam (ε h : ℝ) : ℝ := ε * Analysis.Calculus.collarStretch h
 
 theorem smoothSideParam_mem_source {ε h : ℝ} (hε : ε = 1 ∨ ε = -1) (t : Torus) (h0 : 0 ≤ h)
     (h1 : h < 1) : (t, smoothSideParam ε h) ∈ signedCollarSource := by
@@ -37,7 +37,7 @@ theorem smoothSideParam_zero (ε : ℝ) : smoothSideParam ε 0 = ε * (1/2 + 0/2
   simp only [smoothSideParam, psi_zero]; ring
 
 theorem eps_mul_smoothSideParam {ε : ℝ} (hε : ε = 1 ∨ ε = -1) (h : ℝ) :
-    ε * smoothSideParam ε h = collarStretch h := by
+    ε * smoothSideParam ε h = Analysis.Calculus.collarStretch h := by
   rcases hε with rfl | rfl <;> simp only [smoothSideParam] <;> ring
 
 theorem smoothSideParam_inv {ε : ℝ} (hε : ε = 1 ∨ ε = -1) (s : ℝ) :
@@ -181,7 +181,7 @@ def smoothSideCollar : PartialDiffeomorph halfCollarModel (cutCarrier F).model
             ((p.1, smoothSideParam ε (p.2.val 0)) : Torus × ℝ)) := by
         refine contMDiff_fst.prodMk ?_
         exact ((contDiff_const.mul contDiff_psi).contMDiff
-          (f := fun r : ℝ => ε * collarStretch r)).comp hcoord
+          (f := fun r : ℝ => ε * Analysis.Calculus.collarStretch r)).comp hcoord
       have h1 : ContMDiffOn halfCollarModel (𝓡 3) ∞
           (fun p : Torus × EuclideanHalfSpace 1 =>
             F.collar i (p.1, smoothSideParam ε (p.2.val 0))) halfCollarSource := by
@@ -218,7 +218,7 @@ def smoothSideCollar : PartialDiffeomorph halfCollarModel (cutCarrier F).model
 theorem smoothSideCollar_source : (smoothSideCollar F i hε).source = halfCollarSource := rfl
 
 theorem smoothSideCollar_val {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
-    (smoothSideCollar F i hε p).1 = F.collar i (p.1, ε * collarStretch (p.2.val 0)) :=
+    (smoothSideCollar F i hε p).1 = F.collar i (p.1, ε * Analysis.Calculus.collarStretch (p.2.val 0)) :=
   smoothSideFun_val F i hε hp
 
 theorem smoothSideCollar_zero (t : Torus) :

@@ -30,7 +30,7 @@ theorem traced_window_of_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
             s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
+        ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume (s.history.stageMetric
           (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -74,7 +74,7 @@ theorem traced_window_of_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
         SectionalBoundedBelowAt (s.history.stageMetric j s.time) q
           (-((a * Real.sqrt s.time) ^ 2)⁻¹)) →
       ENNReal.ofReal (v * (a * Real.sqrt s.time) ^ 3) ≤
-        ballVolume (s.history.stageMetric j s.time) p (a * Real.sqrt s.time) →
+        Geometry.Collapse.ballVolume (s.history.stageMetric j s.time) p (a * Real.sqrt s.time) →
       ∀ p' : (s.history.stageAt (sliceTop s)).Carrier, HEq p' p →
         s.history.isTracedRegion (sliceTop s) p' (2 * (b1 * Real.sqrt s.time))
           ((τ * b1 ^ 2) * s.time) ((C / b1 ^ 2) / s.time) := by

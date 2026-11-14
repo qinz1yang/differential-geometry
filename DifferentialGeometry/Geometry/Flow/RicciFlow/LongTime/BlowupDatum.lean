@@ -82,7 +82,7 @@ theorem blowup_datum_R (N : ℝ) (hN : 1 ≤ N) :
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
             SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r0 ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
+        ENNReal.ofReal (w * r0 ^ 3) ≤ Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         (∃ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top), (a : ℝ) < v ∧
           ∃ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))

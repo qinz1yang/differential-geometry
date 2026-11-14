@@ -194,12 +194,12 @@ theorem interior_of_not_boundary_param (i : Fin F.count) {q : Torus × ℝ}
   exact ⟨fun t ht => hj t (1/2) (Or.inl rfl) ht, fun t ht => hj t (-1/2) (Or.inr rfl) ht⟩
 
 theorem gPlus_symm_apply (i : Fin F.count) {q : Torus × ℝ} (hq : q ∈ signedCollarSource) :
-    (gPlus F i).symm (F.collar i q) = F.collar i (q.1, collarStretch q.2) := by
+    (gPlus F i).symm (F.collar i q) = F.collar i (q.1, Analysis.Calculus.collarStretch q.2) := by
   change F.collar i (phiPlus.symm ((F.collar i).symm (F.collar i q))) = _
   rw [collar_symm_apply i hq]; rfl
 
 theorem gMinus_symm_apply (i : Fin F.count) {q : Torus × ℝ} (hq : q ∈ signedCollarSource) :
-    (gMinus F i).symm (F.collar i q) = F.collar i (q.1, -collarStretch (-q.2)) := by
+    (gMinus F i).symm (F.collar i q) = F.collar i (q.1, -Analysis.Calculus.collarStretch (-q.2)) := by
   change F.collar i (phiMinus.symm ((F.collar i).symm (F.collar i q))) = _
   rw [collar_symm_apply i hq]; rfl
 
@@ -226,27 +226,27 @@ theorem contMDiff_interiorSymm_val :
         exact ⟨q', ⟨trivial, h1, by linarith⟩, hyq⟩
       · rintro y ⟨q', ⟨-, h1, h2⟩, hyq⟩
         have hq' : q' ∈ signedCollarSource := ⟨h1, by linarith⟩
-        have hp : (q'.1, -collarStretch (-q'.2)) ∈ signedCollarSource :=
-          ⟨by change -1 < -collarStretch (-q'.2); linarith [psi_lt_one (show -q'.2 < 1 by linarith)],
-           by change -collarStretch (-q'.2) < 1; linarith [half_le_psi (show 0 ≤ -q'.2 by linarith)]⟩
+        have hp : (q'.1, -Analysis.Calculus.collarStretch (-q'.2)) ∈ signedCollarSource :=
+          ⟨by change -1 < -Analysis.Calculus.collarStretch (-q'.2); linarith [psi_lt_one (show -q'.2 < 1 by linarith)],
+           by change -Analysis.Calculus.collarStretch (-q'.2) < 1; linarith [half_le_psi (show 0 ≤ -q'.2 by linarith)]⟩
         have hq3 := half_le_psi (show 0 ≤ -q'.2 by linarith)
         have hq4 := strictMono_psi (show 0 < -q'.2 by linarith)
         rw [psi_zero] at hq4
-        have hK : F.collar i (q'.1, -collarStretch (-q'.2)) ∈ cutSet F :=
+        have hK : F.collar i (q'.1, -Analysis.Calculus.collarStretch (-q'.2)) ∈ cutSet F :=
           collar_mem_cutSet i hp (by
-            change 1/2 ≤ |-collarStretch (-q'.2)|
+            change 1/2 ≤ |-Analysis.Calculus.collarStretch (-q'.2)|
             rw [abs_neg, abs_of_nonneg (by linarith)]; exact hq3)
         have hint := interior_of_not_boundary_param F i hp
-          ⟨by change -collarStretch (-q'.2) ≠ 1/2; intro h; linarith,
-           by change -collarStretch (-q'.2) ≠ -1/2; intro h; linarith⟩ hK
+          ⟨by change -Analysis.Calculus.collarStretch (-q'.2) ≠ 1/2; intro h; linarith,
+           by change -Analysis.Calculus.collarStretch (-q'.2) ≠ -1/2; intro h; linarith⟩ hK
         have hR : rmapK F (kpt F hK) = y.1 := by
           refine (rmap_collar (x := (⟨_, hK⟩ : ↥(cutSet F))) i hp rfl).trans ?_
-          change F.collar i (q'.1, rhoHat (-collarStretch (-q'.2))) = _
+          change F.collar i (q'.1, rhoHat (-Analysis.Calculus.collarStretch (-q'.2))) = _
           rw [rhoHat_of_neg (by linarith), neg_neg, rho_psi, neg_neg, ← hyq]
         have := interiorEquiv_symm_val F y (kpt F hK) hint hR
         change (((interiorEquiv F).symm y).1).1 = _
         rw [this]
-        change F.collar i (q'.1, -collarStretch (-q'.2)) = (gMinus F i).symm y.1
+        change F.collar i (q'.1, -Analysis.Calculus.collarStretch (-q'.2)) = (gMinus F i).symm y.1
         rw [← hyq, gMinus_symm_apply F i hq']
     · refine ⟨Subtype.val ⁻¹' (F.collar i '' (univ ×ˢ Ioo (0 : ℝ) 1)),
         (isOpen_collarImage i (by norm_num) le_rfl).preimage continuous_subtype_val,
@@ -259,27 +259,27 @@ theorem contMDiff_interiorSymm_val :
         exact ⟨q', ⟨trivial, by linarith, h2⟩, hyq⟩
       · rintro y ⟨q', ⟨-, h1, h2⟩, hyq⟩
         have hq' : q' ∈ signedCollarSource := ⟨by linarith, h2⟩
-        have hp : (q'.1, collarStretch q'.2) ∈ signedCollarSource :=
-          ⟨by change -1 < collarStretch q'.2; linarith [half_le_psi h1.le],
-           by change collarStretch q'.2 < 1; exact psi_lt_one h2⟩
+        have hp : (q'.1, Analysis.Calculus.collarStretch q'.2) ∈ signedCollarSource :=
+          ⟨by change -1 < Analysis.Calculus.collarStretch q'.2; linarith [half_le_psi h1.le],
+           by change Analysis.Calculus.collarStretch q'.2 < 1; exact psi_lt_one h2⟩
         have hq3 := half_le_psi h1.le
         have hq4 := strictMono_psi h1
         rw [psi_zero] at hq4
-        have hK : F.collar i (q'.1, collarStretch q'.2) ∈ cutSet F :=
+        have hK : F.collar i (q'.1, Analysis.Calculus.collarStretch q'.2) ∈ cutSet F :=
           collar_mem_cutSet i hp (by
-            change 1/2 ≤ |collarStretch q'.2|
+            change 1/2 ≤ |Analysis.Calculus.collarStretch q'.2|
             rw [abs_of_nonneg (by linarith)]; exact hq3)
         have hint := interior_of_not_boundary_param F i hp
-          ⟨by change collarStretch q'.2 ≠ 1/2; intro h; linarith,
-           by change collarStretch q'.2 ≠ -1/2; intro h; linarith⟩ hK
+          ⟨by change Analysis.Calculus.collarStretch q'.2 ≠ 1/2; intro h; linarith,
+           by change Analysis.Calculus.collarStretch q'.2 ≠ -1/2; intro h; linarith⟩ hK
         have hR : rmapK F (kpt F hK) = y.1 := by
           refine (rmap_collar (x := (⟨_, hK⟩ : ↥(cutSet F))) i hp rfl).trans ?_
-          change F.collar i (q'.1, rhoHat (collarStretch q'.2)) = _
+          change F.collar i (q'.1, rhoHat (Analysis.Calculus.collarStretch q'.2)) = _
           rw [rhoHat_of_nonneg (by linarith), rho_psi, ← hyq]
         have := interiorEquiv_symm_val F y (kpt F hK) hint hR
         change (((interiorEquiv F).symm y).1).1 = _
         rw [this]
-        change F.collar i (q'.1, collarStretch q'.2) = (gPlus F i).symm y.1
+        change F.collar i (q'.1, Analysis.Calculus.collarStretch q'.2) = (gPlus F i).symm y.1
         rw [← hyq, gPlus_symm_apply F i hq']
   · refine ⟨Subtype.val ⁻¹' (⋃ i, slab F i)ᶜ,
       (isClosed_iUnion_of_finite isClosed_slab).isOpen_compl.preimage continuous_subtype_val,

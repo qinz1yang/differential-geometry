@@ -30,7 +30,7 @@ theorem ballVolume_mono {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) {a ρ : ℝ} (h : a ≤ ρ) :
-    ballVolume g p a ≤ ballVolume g p ρ := by
+    Geometry.Collapse.ballVolume g p a ≤ Geometry.Collapse.ballVolume g p ρ := by
   have hComplete_keep : CompleteSpace E := ‹CompleteSpace E›
   apply MeasureTheory.measure_mono
   intro q hq
@@ -82,7 +82,7 @@ theorem LateCutFamily.trigger_false {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hRD : curvatureRadius (L.metric j c i) p <
       distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p)
     (hcol : volumeCollapsedAtCurvatureScale (L.metric j c i) w' p)
-    (hseedvol : ENNReal.ofReal (v * a ^ 3) ≤ ballVolume (slices j).normalizedMetric
+    (hseedvol : ENNReal.ofReal (v * a ^ 3) ≤ Geometry.Collapse.ballVolume (slices j).normalizedMetric
       (cutPieceMap (L.decomposition j c) i p).val a)
     (hR5 : curvatureRadius (slices j).normalizedMetric
       (cutPieceMap (L.decomposition j c) i p).val ≤ ENNReal.ofReal 5) : False := by
@@ -109,7 +109,7 @@ theorem LateCutFamily.trigger_false {P : OrientedThreeStage.{u}} {g : P.Metric}
       distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p :=
     lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (hab.trans hbr)) (hrR.trans hRD)
   obtain ⟨-, hva, -⟩ := LongTime.LateCutFamily.cutPiece_normalized_transfer_hd L j c i p a ha hraD
-  have hlow : ENNReal.ofReal (v * a ^ 3) ≤ ballVolume (L.metric j c i) p a := by
+  have hlow : ENNReal.ofReal (v * a ^ 3) ≤ Geometry.Collapse.ballVolume (L.metric j c i) p a := by
     rw [hva]; exact hseedvol
   have hmono := ballVolume_mono (L.metric j c i) p harρ
   have hchain := hlow.trans (hmono.trans hupper)
@@ -131,7 +131,7 @@ theorem LateCutFamily.largeVolumeTrigger_vanishes_of_seedHyperbolic {P : Oriente
           ENNReal.ofReal 10 <
             distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p →
           ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius (L.metric j c i) p →
-            ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (L.metric j c i) p r → r < b := by
+            ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume (L.metric j c i) p r → r < b := by
   intro w hw hwω b hb
   obtain ⟨c0, hc0, hseed⟩ := seed_scale_down.{u}
   set a : ℝ := min b 1 with ha
@@ -156,7 +156,7 @@ theorem LateCutFamily.largeVolumeTrigger_vanishes_of_seedHyperbolic {P : Oriente
         ENNReal.ofReal 10 <
           distanceToBoundary ((L.decomposition j c).component i) (L.metric j c i) p ∧
         ∃ r : ℝ, 0 < r ∧ ENNReal.ofReal r < curvatureRadius (L.metric j c i) p ∧
-          ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (L.metric j c i) p r ∧ b ≤ r := by
+          ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume (L.metric j c i) p r ∧ b ≤ r := by
     intro ℓ
     obtain ⟨j, hj, c, i, hi, p, hD, r, hr, hrR, hvol, hbr⟩ := hno (max (max N1 N2) ℓ)
     exact ⟨j, hj, c, i, hi, p, hD, r, hr, hrR, hvol, hbr⟩
@@ -185,7 +185,7 @@ theorem LateCutFamily.largeVolumeTrigger_vanishes_of_seedHyperbolic {P : Oriente
       (p ℓ) (r ℓ) (hr ℓ) (hrD ℓ)
     have hsec := h1 (hrR ℓ)
     have hvolr : ENNReal.ofReal (w * r ℓ ^ 3) ≤
-        ballVolume (slices (J ℓ)).normalizedMetric (x ℓ) (r ℓ) := by
+        Geometry.Collapse.ballVolume (slices (J ℓ)).normalizedMetric (x ℓ) (r ℓ) := by
       rw [← h3]; exact hvol ℓ
     exact hseed (slices (J ℓ)).stage.Carrier (slices (J ℓ)).normalizedMetric (x ℓ) w (r ℓ) a hw
       hapos (hab.trans (hbr ℓ)) hsec hvolr

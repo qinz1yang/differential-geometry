@@ -64,7 +64,8 @@ open Set Function Bundle Filter Metric
 
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
-open DifferentialGeometry.RicciFlow.LongTime (contMDiff_scaledExp tanLen)
+open DifferentialGeometry.RicciFlow.LongTime (contMDiff_scaledExp)
+open DifferentialGeometry.Geometry.Riemannian.Exponential (tanLen)
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 

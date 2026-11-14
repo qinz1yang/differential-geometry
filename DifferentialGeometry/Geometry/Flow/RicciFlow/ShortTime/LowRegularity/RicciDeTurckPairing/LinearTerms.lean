@@ -2196,7 +2196,7 @@ lemma slotExtendIter_two_zero_four_apply (g : SmoothRiemannianMetric I M)
       fin_cases k <;> rfl]
     rw [slotExtendFib_apply_eval (I := I) (M := M) 0 4 x _ D₁
       (m 1) (fun j : Fin 4 => m (Fin.natAdd 2 j))]
-    rw [tensor0SCurry_zero_apply (I := I) (M := M) x D₁ (m 1)]
+    rw [Analysis.Sobolev.tensor0SCurry_zero_apply (I := I) (M := M) x D₁ (m 1)]
     rw [ContinuousLinearMap.map_smul]
     rw [← hkappa, Tensor0SSpace.toModel_smul,
       smul_apply, smul_eq_mul]
@@ -2266,7 +2266,7 @@ private lemma slotExtendIter_two_zero_two_apply (g : SmoothRiemannianMetric I M)
       fin_cases k <;> rfl]
     rw [slotExtendFib_apply_eval (I := I) (M := M) 0 2 x _ D₁
       (m 1) (fun j : Fin 2 => m (Fin.natAdd 2 j))]
-    rw [tensor0SCurry_zero_apply (I := I) (M := M) x D₁ (m 1)]
+    rw [Analysis.Sobolev.tensor0SCurry_zero_apply (I := I) (M := M) x D₁ (m 1)]
     rw [ContinuousLinearMap.map_smul]
     rw [← hkappa, Tensor0SSpace.toModel_smul,
       smul_apply, smul_eq_mul]
@@ -2463,7 +2463,7 @@ theorem metricConnectionDifferenceLoweringCoefficient_apply
       ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g (finRotate 3).symm
         (koszulCovecCc (I := I) g T)
   rw [hp]
-  exact (kappa_self (I := I) (M := M) g gm T htie).symm
+  exact (Analysis.Sobolev.kappa_self (I := I) (M := M) g gm T htie).symm
 
 def tensorThreeTwoBlockPermutation : Equiv.Perm (Fin 5) :=
   ⟨![2, 3, 4, 0, 1], ![3, 4, 0, 1, 2], by decide, by decide⟩
@@ -2501,7 +2501,7 @@ theorem tensorThreeTwoProductCoefficient_apply
   rw [slotExtendIter_three_zero_two_apply (I := I) (M := M) g W x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
         K.toSection x) (unitTensor (I := I) (M := M) x)),
-    slotExtendIter_rank_two_by_rank_three_apply (I := I) (M := M) g K x
+    Analysis.Sobolev.slotExtendIter_rank_two_by_rank_three_apply (I := I) (M := M) g K x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
         W.toSection x) (unitTensor (I := I) (M := M) x))]
   rw [Tensor0SSpace.rightProductContinuousLinearMap_apply, Tensor0SSpace.rightProductContinuousLinearMap_apply,
@@ -2532,15 +2532,15 @@ noncomputable def lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient
     (g gm gB : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2)
     (σlast : Equiv.Perm (Fin 4)) : SmoothCcTensor g 3 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 4 2
-    (reindexedPureTrace (I := I) (M := M) g gm 2 σlast)
+    (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 2 σlast)
     (ccOperatorFieldComp (I := I) (M := M) g 3 6 4
-      (reindexedPureTrace (I := I) (M := M) g gm 4
+      (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 4
         LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
       (ccOperatorFieldComp (I := I) (M := M) g 3 3 6
         (slotExtendIter (I := I) (M := M) g 0 3 3
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm gB))
         (ccOperatorFieldComp (I := I) (M := M) g 3 5 3
-          (reindexedPureTrace (I := I) (M := M) g gm 3
+          (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 3
             LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
           (ccOperatorFieldComp (I := I) (M := M) g 3 3 5
             (tensorThreeTwoProductCoefficient (I := I) (M := M) g W)
@@ -2558,7 +2558,7 @@ theorem lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_apply
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     operatorFieldApply (I := I) (M := M) g 2 2
-        (lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB σlast) W =
+        (Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm gB σlast) W =
       operatorFieldApply (I := I) (M := M) g 3 2
         (lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient (I := I) (M := M) g gm gB W σlast)
         (covGrad (I := I) (M := M) g 0 2 P) := by
@@ -2583,7 +2583,7 @@ theorem lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_apply
       lieCorrectionZeroKappa (I := I) (M := M) g gm g
     simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
       metricConnectionDifferenceLoweringCoefficient_apply (I := I) (M := M) g gm P hP htie
-  rw [lieCorrectionZeroMixedConnectionHalfExpansion]
+  rw [Analysis.Sobolev.lieCorrectionZeroMixedConnectionHalfExpansion]
   conv_lhs =>
     rw [← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc, ← Analysis.Spectral.operatorFieldApply_assoc]
   rw [hprod, ← hconn]
@@ -2599,7 +2599,7 @@ noncomputable def lieCorrectionZeroMixedConnectionDerivativeCoefficient
     (lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient (I := I) (M := M) g gm gB W
         LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne +
       lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient (I := I) (M := M) g gm gB W
-        (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
+        (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -2612,15 +2612,15 @@ theorem lieCorrectionZeroMixedConnectionDerivativeCoefficient_apply
       gm.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     operatorFieldApply (I := I) (M := M) g 2 2
-        (lieCorrectionZeroMixedConnectionExpansion (I := I) (M := M) g gm gB) W =
+        (Analysis.Sobolev.lieCorrectionZeroMixedConnectionExpansion (I := I) (M := M) g gm gB) W =
       operatorFieldApply (I := I) (M := M) g 3 2
         (lieCorrectionZeroMixedConnectionDerivativeCoefficient (I := I) (M := M) g gm gB W)
         (covGrad (I := I) (M := M) g 0 2 P) := by
-  rw [lieCorrectionZeroMixedConnectionExpansion, operatorFieldApplication_smul_left, operatorFieldApplication_add_left]
+  rw [Analysis.Sobolev.lieCorrectionZeroMixedConnectionExpansion, operatorFieldApplication_smul_left, operatorFieldApplication_add_left]
   have hhalf := lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_apply (I := I) (M := M) g gm gB P W
     LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne hP htie
   have hhalf' := lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_apply (I := I) (M := M) g gm gB P W
-    (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) hP htie
+    (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) hP htie
   rw [hhalf, hhalf']
   rw [lieCorrectionZeroMixedConnectionDerivativeCoefficient, operatorFieldApplication_smul_left, operatorFieldApplication_add_left]
 
@@ -2634,7 +2634,7 @@ noncomputable def lieCorrectionZeroVectorBundleUnscaledDerivativeCoefficient
       (ccOperatorFieldComp (I := I) (M := M) g 3 1 1
         (cometricRaiseSlot0Field (I := I) (M := M) g 0 W)
         (ccOperatorFieldComp (I := I) (M := M) g 3 3 1
-          (reindexedPureTrace (I := I) (M := M) g gm 1 (Equiv.refl _))
+          (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 1 (Equiv.refl _))
           (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm))))
 
 noncomputable def lieCorrectionZeroVectorBundleDerivativeCoefficient

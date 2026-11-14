@@ -31,7 +31,7 @@ theorem exists_spatialCanonicalWitness_of_normalizedSeed_and_scalarLowerBound {P
             s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s))
             s.time) q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume (s.history.stageMetric
+        ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume (s.history.stageMetric
           (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -107,7 +107,7 @@ theorem exists_spatialCanonicalWitness_of_normalizedSeed_and_scalarLowerBound {P
       (hj : s.history.activeStage (sliceTop s) = j) (p : (s.history.stage j).Carrier),
       (∀ q' ∈ riemannianBallOf (s.history.stageMetric j s.time) p ρ,
         SectionalBoundedBelowAt (s.history.stageMetric j s.time) q' (-(ρ ^ 2)⁻¹)) →
-      ENNReal.ofReal (v * ρ ^ 3) ≤ ballVolume (s.history.stageMetric j s.time) p ρ →
+      ENNReal.ofReal (v * ρ ^ 3) ≤ Geometry.Collapse.ballVolume (s.history.stageMetric j s.time) p ρ →
       ∀ y ∈ riemannianBallOf (s.history.stageMetric j s.time) p (L * Real.sqrt s.time),
         max 1 (K1 / (q * b1 ^ 2)) / s.time ≤ metricScalarAt (s.history.stageMetric j s.time) y →
         ∃ W : SpatialCanonicalWitness (s.history.stageMetric j s.time) Hp.epsilon Hp.C1 Hp.C2 y,
@@ -156,7 +156,7 @@ theorem exists_spatialCanonicalWitness_of_normalizedSeed_and_scalarLowerBound {P
       have h1 : 1 / (csd * (csd * v)) ≤ A := le_max_left _ _
       have := inv_anti₀ (by positivity : 0 < 1 / (csd * (csd * v))) h1
       rwa [one_div, inv_inv] at this
-    have hvolA : ENNReal.ofReal (A⁻¹ * r0 ^ 3) ≤ ballVolume (s.history.stageMetric
+    have hvolA : ENNReal.ofReal (A⁻¹ * r0 ^ 3) ≤ Geometry.Collapse.ballVolume (s.history.stageMetric
         (s.history.activeStage (sliceTop s)) s.time) p r0 := by
       refine le_trans (ENNReal.ofReal_le_ofReal ?_) hv2
       exact mul_le_mul_of_nonneg_right hAinv (by positivity)

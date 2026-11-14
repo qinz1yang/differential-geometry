@@ -68,7 +68,7 @@ theorem galerkinSolutionMode_finiteEigenCombo (g₀ : SmoothRiemannianMetric I M
     (fseq : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (u : ℝ → lowerState (I := I) (M := M) g₀ 1 R)
     (hnem : ⇑(fseq N) =ᵐ[timeMeasure T]
-      fun t => projNfun (I := I) (M := M) g₀ 1 N Nfun (u t)) :
+      fun t => Analysis.Spectral.projNfun (I := I) (M := M) g₀ 1 N Nfun (u t)) :
     ∀ᵐ t ∂(timeMeasure T),
       maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) (fseq N) t =
@@ -80,7 +80,7 @@ theorem galerkinSolutionMode_finiteEigenCombo (g₀ : SmoothRiemannianMetric I M
   set fld := maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
     (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) (fseq N) with hfld
   have hfix : timeL2EigenProj (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2) T N fld
-      = fld := projField_fixed (I := I) (M := M) g₀ 1 hT N (fseq N) u hnem
+      = fld := Analysis.Spectral.projField_fixed (I := I) (M := M) g₀ 1 hT N (fseq N) u hnem
   have hproj : ⇑(timeL2EigenProj (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2) T N fld)
       =ᵐ[timeMeasure T] fun t =>
         spatialEigenProj (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2) N (fld t) :=
@@ -114,7 +114,7 @@ theorem galerkinProjectedForce_mode_eq (g₀ : SmoothRiemannianMetric I M) {R T 
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) (fseq N) t ∈
         lowerState (I := I) (M := M) g₀ 1 R)
     (hnem : ⇑(fseq N) =ᵐ[timeMeasure T]
-      fun t => projNfun (I := I) (M := M) g₀ 1 N Nfun
+      fun t => Analysis.Spectral.projNfun (I := I) (M := M) g₀ 1 N Nfun
         (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1 hR)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
             (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) (fseq N)) t))
@@ -146,7 +146,7 @@ theorem galerkinProjectedForce_mode_eq (g₀ : SmoothRiemannianMetric I M) {R T 
         hstate⟩ : lowerState (I := I) (M := M) g₀ 1 R) :=
     Subtype.ext (h5.trans h4)
   rw [h1, h2, hsub]
-  simp only [projNfun, spatialProj_coeff]
+  simp only [Analysis.Spectral.projNfun, Analysis.Spectral.spatialProj_coeff]
   rw [galerkinTameForce_eq (I := I) (M := M) g₀ 1 hR Nfun
     (eigenIdxFinset (I := I) (M := M) g₀ N) hstate i]
 
@@ -302,7 +302,7 @@ theorem exists_uniform_galerkin_energy_three_bound_of_integral_bound
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) (fseq N) t ∈
         lowerState (I := I) (M := M) g₀ 1 (lowRegularityStateRadius Ctop B1 ρ P))
     (hnem : ∀ N : ℕ, ⇑(fseq N) =ᵐ[timeMeasure T]
-      fun t => projNfun (I := I) (M := M) g₀ 1 N
+      fun t => Analysis.Spectral.projNfun (I := I) (M := M) g₀ 1 N
         (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal)
         (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1
             (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le)
@@ -440,7 +440,7 @@ theorem exists_uniform_galerkin_energy_three_bound_for_projected_forcing_sequenc
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) (fseq N) t ∈
         lowerState (I := I) (M := M) g₀ 1 (lowRegularityStateRadius Ctop B1 ρ P))
     (hnem : ∀ N : ℕ, ⇑(fseq N) =ᵐ[timeMeasure T]
-      fun t => projNfun (I := I) (M := M) g₀ 1 N
+      fun t => Analysis.Spectral.projNfun (I := I) (M := M) g₀ 1 N
         (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal)
         (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1
             (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le)
@@ -476,7 +476,7 @@ theorem galerkin_energy_three_integral_bound (g₀ : SmoothRiemannianMetric I M)
     (fseq : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (u : ℝ → lowerState (I := I) (M := M) g₀ 1 R)
     (hnem : ⇑(fseq N) =ᵐ[timeMeasure T]
-      fun t => projNfun (I := I) (M := M) g₀ 1 N Nfun (u t))
+      fun t => Analysis.Spectral.projNfun (I := I) (M := M) g₀ 1 N Nfun (u t))
     (hnorm : ‖fseq N‖ ≤ b) :
     ∫ t, galerkinEnergy (I := I) (M := M)
         (eigenIdxFinset (I := I) (M := M) g₀ N)

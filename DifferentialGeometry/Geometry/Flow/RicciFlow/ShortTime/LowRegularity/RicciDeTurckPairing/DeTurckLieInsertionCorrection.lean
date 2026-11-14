@@ -333,12 +333,12 @@ private theorem exists_deTurckVectorFieldCovector_backgroundDifference_covariant
       R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3
     let Q : ℝ := D3 + D2 + A * D2
     let Φ : SmoothCcTensor g 3 1 :=
-      reindexedPureTrace (I := I) (M := M) g gT 1 (Equiv.refl _) -
-        reindexedPureTrace (I := I) (M := M) g gU 1 (Equiv.refl _)
+      Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 1 (Equiv.refl _) -
+        Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 1 (Equiv.refl _)
     have hΦ3 : covariantJetNormSq (I := I) (M := M) g 3 Φ ≤
         (Bt R * Q) ^ 2 := by
       dsimp only [Φ, Q]
-      rw [reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
+      rw [Analysis.Sobolev.reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
       exact htrace gT gU T U hT hU hTtie hUtie
         hδT_le hδT0 hδT hδU_le hδU0 hδU
         R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3

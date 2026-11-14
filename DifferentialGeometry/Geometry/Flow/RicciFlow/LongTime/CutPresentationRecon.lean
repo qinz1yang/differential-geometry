@@ -175,30 +175,30 @@ theorem rmapK_surjective : Surjective (rmapK F) := by
       have := (F.collar i).map_target hi; rwa [F.source_eq] at this
     have hyq : y = F.collar i q := ((F.collar i).right_inv hi).symm
     rcases le_or_gt 0 q.2 with h0 | h0
-    · have hp : (q.1, collarStretch q.2) ∈ signedCollarSource :=
-        ⟨by change -1 < collarStretch q.2; linarith [half_le_psi h0],
-         by change collarStretch q.2 < 1; exact psi_lt_one hq.2⟩
-      have hK : F.collar i (q.1, collarStretch q.2) ∈ cutSet F :=
+    · have hp : (q.1, Analysis.Calculus.collarStretch q.2) ∈ signedCollarSource :=
+        ⟨by change -1 < Analysis.Calculus.collarStretch q.2; linarith [half_le_psi h0],
+         by change Analysis.Calculus.collarStretch q.2 < 1; exact psi_lt_one hq.2⟩
+      have hK : F.collar i (q.1, Analysis.Calculus.collarStretch q.2) ∈ cutSet F :=
         collar_mem_cutSet i hp (by
-          change 1/2 ≤ |collarStretch q.2|
+          change 1/2 ≤ |Analysis.Calculus.collarStretch q.2|
           rw [abs_of_nonneg (by linarith [half_le_psi h0])]; exact half_le_psi h0)
       refine ⟨⟨_, hK⟩, ?_⟩
       change rmap ⟨_, hK⟩ = y
       rw [rmap_collar i hp rfl]
-      change F.collar i (q.1, rhoHat (collarStretch q.2)) = y
+      change F.collar i (q.1, rhoHat (Analysis.Calculus.collarStretch q.2)) = y
       rw [rhoHat_of_nonneg (by linarith [half_le_psi h0]), rho_psi, hyq]
     · have h1 : 0 ≤ -q.2 := by linarith
-      have hp : (q.1, -collarStretch (-q.2)) ∈ signedCollarSource :=
-        ⟨by change -1 < -collarStretch (-q.2); linarith [psi_lt_one (show -q.2 < 1 by linarith [hq.1])],
-         by change -collarStretch (-q.2) < 1; linarith [half_le_psi h1]⟩
-      have hK : F.collar i (q.1, -collarStretch (-q.2)) ∈ cutSet F :=
+      have hp : (q.1, -Analysis.Calculus.collarStretch (-q.2)) ∈ signedCollarSource :=
+        ⟨by change -1 < -Analysis.Calculus.collarStretch (-q.2); linarith [psi_lt_one (show -q.2 < 1 by linarith [hq.1])],
+         by change -Analysis.Calculus.collarStretch (-q.2) < 1; linarith [half_le_psi h1]⟩
+      have hK : F.collar i (q.1, -Analysis.Calculus.collarStretch (-q.2)) ∈ cutSet F :=
         collar_mem_cutSet i hp (by
-          change 1/2 ≤ |-collarStretch (-q.2)|
+          change 1/2 ≤ |-Analysis.Calculus.collarStretch (-q.2)|
           rw [abs_neg, abs_of_nonneg (by linarith [half_le_psi h1])]; exact half_le_psi h1)
       refine ⟨⟨_, hK⟩, ?_⟩
       change rmap ⟨_, hK⟩ = y
       rw [rmap_collar i hp rfl]
-      change F.collar i (q.1, rhoHat (-collarStretch (-q.2))) = y
+      change F.collar i (q.1, rhoHat (-Analysis.Calculus.collarStretch (-q.2))) = y
       rw [rhoHat_of_neg (by linarith [half_le_psi h1]), neg_neg, rho_psi, neg_neg, hyq]
   · push Not at hy
     have hK : y ∈ cutSet F := by

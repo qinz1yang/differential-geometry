@@ -121,7 +121,7 @@ theorem exists_normalized_inner_ball_volume_of_local {M : ℕ → Type u} [∀ n
     nlinarith only [hh]
   refine ⟨a, κ, ha, hκ, by linarith, hasmall, ?_⟩
   filter_upwards [hσ.eventually_gt_atTop R, hloc] with n hn hlocn y hy
-  exact DifferentialGeometry.Geometry.Measure.volume_ball_scaleMetric_ge_of_local_volume_test_of_finrank_three_of_finrank_three (g n) (x n) y (zero_lt_one.trans_le (hQ n)) ha
+  exact DifferentialGeometry.Geometry.Measure.volume_ball_scaleMetric_ge_of_local_volume_test_of_finrank_three (g n) (x n) y (zero_lt_one.trans_le (hQ n)) ha
     (hrR.trans hn) (by linarith) hy hlocn
 
 end DifferentialGeometry.Geometry.Measure

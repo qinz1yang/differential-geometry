@@ -32,8 +32,8 @@ theorem ballVolume_small_of_sec_component (g : SmoothRiemannianMetric ThreeModel
     (hg : RiemannianMetricComplete g) (p : M)
     {q w s R : ℝ} (hq : 0 ≤ q) (hs : 0 < s) (hsR : s ≤ R)
     (hsec : ∀ z ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g z (-(q ^ 2)))
-    (hvol : ENNReal.ofReal (w * R ^ 3) ≤ ballVolume g p R) :
-    ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) ≤ ballVolume g p s := by
+    (hvol : ENNReal.ofReal (w * R ^ 3) ≤ Geometry.Collapse.ballVolume g p R) :
+    ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) ≤ Geometry.Collapse.ballVolume g p s := by
   let C := connectedComponentOpen (I := ThreeModel) p
   let : ConnectedSpace C := connectedComponentOpen_connectedSpace (I := ThreeModel) p
   let : SigmaCompactSpace C :=
@@ -46,13 +46,13 @@ theorem ballVolume_small_of_sec_component (g : SmoothRiemannianMetric ThreeModel
     change riemannianEDistOf g p z < _ ↔
       riemannianEDistOf (g.restrictOpen C) pC z < _
     rw [Geometry.Metric.edistOf_restrictOpen_connCompOpen]
-  have hvolume (r : ℝ) : ballVolume (g.restrictOpen C) pC r = ballVolume g p r := by
+  have hvolume (r : ℝ) : Geometry.Collapse.ballVolume (g.restrictOpen C) pC r = Geometry.Collapse.ballVolume g p r := by
     let : MeasurableSpace M := borel M
     let : BorelSpace M := ⟨rfl⟩
     have hm := Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset g C
       (isOpen_riemannianBallOf g p r).measurableSet
       (Geometry.Metric.edistOf_ball_subset_connCompOpen g p r)
-    simpa only [hball, ballVolume] using hm
+    simpa only [hball, Geometry.Collapse.ballVolume] using hm
   have hsecC : ∀ z ∈ riemannianBallOf (g.restrictOpen C) pC R,
       SectionalBoundedBelowAt (g.restrictOpen C) z (-(q ^ 2)) := by
     intro z hz
@@ -68,8 +68,8 @@ theorem ballVolume_recenter_lower (g : SmoothRiemannianMetric ThreeModel M)
     {r w s : ℝ} (hr : 0 < r) (hs : 0 < s) (hsr : s ≤ 5 * r / 8)
     (hx : x ∈ riemannianBallOf g p (3 * r / 8))
     (hsec : ∀ z ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g z (-(r ^ 2)⁻¹))
-    (hvol : ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤ ballVolume g p (r / 4)) :
-    ENNReal.ofReal ((4 * w / 625) * s ^ 3 / Real.exp (5 / 4)) ≤ ballVolume g x s := by
+    (hvol : ENNReal.ofReal (w * (r / 4) ^ 3 / 10) ≤ Geometry.Collapse.ballVolume g p (r / 4)) :
+    ENNReal.ofReal ((4 * w / 625) * s ^ 3 / Real.exp (5 / 4)) ≤ Geometry.Collapse.ballVolume g x s := by
   exact DifferentialGeometry.Geometry.Comparison.Volume.ballVolume_recenter_near_of_sectionalBoundedBelow
     g hg (by simp [ThreeSpace]) p x hr hs hsr hx hsec hvol
 

@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M]
   {a b : M}
 
-private def TerminalSurfaceProduct.changeBasepoint {g : SmoothRiemannianMetric I M}
+private def _root_.DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.changeBasepoint {g : SmoothRiemannianMetric I M}
     (P : let _ : Inhabited M := ⟨a⟩; TerminalSurfaceProduct g)
     (γ : Path.Homotopic.Quotient b a) :
     let _ : Inhabited M := ⟨b⟩; TerminalSurfaceProduct g := by

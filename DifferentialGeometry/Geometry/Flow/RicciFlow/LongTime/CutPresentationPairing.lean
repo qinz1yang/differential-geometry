@@ -32,7 +32,7 @@ theorem rmapK_leftCollar (i : Fin F.count) {y : Torus × EuclideanHalfSpace 1}
     have := half_le_psi h0
     simp only [smoothSideParam]; linarith
   rw [rhoHat_of_neg hneg]
-  have : -(smoothSideParam (-1) (y.2.val 0)) = collarStretch (y.2.val 0) := by
+  have : -(smoothSideParam (-1) (y.2.val 0)) = Analysis.Calculus.collarStretch (y.2.val 0) := by
     simp only [smoothSideParam]; ring
   rw [this, rho_psi]
 
@@ -50,7 +50,7 @@ theorem rmapK_rightCollar (i : Fin F.count) {y : Torus × EuclideanHalfSpace 1}
     have := half_le_psi h0
     simp only [smoothSideParam]; linarith
   rw [rhoHat_of_nonneg hpos]
-  have : smoothSideParam 1 (y.2.val 0) = collarStretch (y.2.val 0) := by
+  have : smoothSideParam 1 (y.2.val 0) = Analysis.Calculus.collarStretch (y.2.val 0) := by
     simp only [smoothSideParam]; ring
   change F.collar i (y.1, collarStretchSymm (smoothSideParam 1 (y.2.val 0))) = _
   rw [this, rho_psi]

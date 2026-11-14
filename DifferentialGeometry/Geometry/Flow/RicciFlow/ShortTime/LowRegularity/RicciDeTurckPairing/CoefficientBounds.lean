@@ -418,14 +418,14 @@ theorem reindexedPureTrace_metricPerturbationPath_jointlySmooth
     (p : ℕ) (σ : Equiv.Perm (Fin (p + 2))) :
     JointlySmoothCcTensorFamily (I := I) g (p + 2) p
       (metricPerturbationPathDomain (δ := δ) (δ' := δ))
-      (fun t => reindexedPureTrace (I := I) (M := M) g
+      (fun t => Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hδ hδZ t) p σ) := by
   apply contMDiffOn_clm_section_of_apply (I := I) (M := M)
     (F₁ := Tensor0SModel (p + 2) ℝ E)
     (V₁ := fun x : M => Tensor0SSpace (p + 2) I x)
     (F₂ := Tensor0SModel p ℝ E) (V₂ := fun x : M => Tensor0SSpace p I x)
     (φ := fun q : M × ℝ =>
-      (reindexedPureTrace (I := I) (M := M) g
+      (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hδ hδZ q.2) p σ).toSection q.1)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
   intro Y
@@ -444,13 +444,13 @@ theorem reindexedPureTrace_metricPerturbationPath_jointlySmooth
   refine congrArg (fun z => TotalSpace.mk' (Tensor0SModel p ℝ E)
     (E := fun x : M => Tensor0SSpace p I x) q.1 z) ?_
   rw [show
-      ((reindexedPureTrace (I := I) (M := M) g
+      ((Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hδ hδZ q.2) p σ).toSection q.1)
           (Y q.1) =
         DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroTraceStep (I := I)
           (metricPerturbationPath (I := I) g T 0 hδ hδZ q.2) p σ q.1 (Y q.1) from
       congrArg (fun L => L (Y q.1))
-        (reindexedPureTrace_toSection (I := I) (M := M) g
+        (Analysis.Sobolev.reindexedPureTrace_toSection (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hδ hδZ q.2) p σ q.1),
     DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroTraceStep,
     ContinuousLinearMap.comp_apply, Tensor0SSpace.reindexContinuousLinearMap_apply]
@@ -635,7 +635,7 @@ theorem lieCorrectionZeroVectorBundleDerivativeCoefficient_metricPerturbationPat
     RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator_joint (I := I) (M := M) g T hδ hδZ
   have htr : JointlySmoothCcTensorFamily (I := I) g 3 1
       (metricPerturbationPathDomain (δ := δ) (δ' := δ))
-      (fun t => reindexedPureTrace (I := I) (M := M) g
+      (fun t => Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hδ hδZ t) 1
         (Equiv.refl (Fin 3))) := by
     simpa only using reindexedPureTrace_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T hδ hδZ
@@ -707,7 +707,7 @@ theorem slotExtendedMetricConnectionDifferenceLoweredCoefficient_metricPerturbat
     refine hM.congr (fun q _ => ?_)
     exact congrArg (fun z => TotalSpace.mk' (Tensor0SModel 3 ℝ E)
       (E := fun x : M => Tensor0SSpace 3 I x) q.1 z)
-      (metricConnectionDifferenceLoweredCoefficient_apply_unitTensor (I := I) (M := M) g
+      (Analysis.Sobolev.metricConnectionDifferenceLoweredCoefficient_apply_unitTensor (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hδ hδZ q.2) g q.1)
   have hprod := jointTensor0SProd_local (I := I) (p := 3) (q := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
@@ -736,7 +736,7 @@ theorem slotExtendedMetricConnectionDifferenceLoweredCoefficient_metricPerturbat
   refine hprod'.congr (fun q _ => ?_)
   refine congrArg (fun z => TotalSpace.mk' (Tensor0SModel 6 ℝ E)
     (E := fun x : M => Tensor0SSpace 6 I x) q.1 z) ?_
-  exact slotExtendIter_rank_three_by_rank_three_apply (I := I) (M := M) g
+  exact Analysis.Sobolev.slotExtendIter_rank_three_by_rank_three_apply (I := I) (M := M) g
     (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g
       (metricPerturbationPath (I := I) g T 0 hδ hδZ q.2) g) q.1 (Y q.1)
 
@@ -757,19 +757,19 @@ theorem lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_metricPerturba
         (metricPerturbationPath (I := I) g T 0 hδ hδZ t) g W σlast) := by
   let S := metricPerturbationPathDomain (δ := δ) (δ' := δ)
   have hQ : JointlySmoothCcTensorFamily (I := I) g 5 3 S
-      (fun t => reindexedPureTrace (I := I) (M := M) g
+      (fun t => Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hδ hδZ t) 3
         LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour) := by
     simpa only [S] using reindexedPureTrace_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T hδ hδZ
       3 LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
   have h₄ : JointlySmoothCcTensorFamily (I := I) g 6 4 S
-      (fun t => reindexedPureTrace (I := I) (M := M) g
+      (fun t => Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hδ hδZ t) 4
         LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) := by
     simpa only [S] using reindexedPureTrace_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T hδ hδZ
       4 LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
   have h₂ : JointlySmoothCcTensorFamily (I := I) g 4 2 S
-      (fun t => reindexedPureTrace (I := I) (M := M) g
+      (fun t => Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hδ hδZ t) 2 σlast) := by
     simpa only [S] using reindexedPureTrace_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T hδ hδZ 2 σlast
   have hslot : JointlySmoothCcTensorFamily (I := I) g 3 6 S
@@ -804,7 +804,7 @@ theorem lieCorrectionZeroMixedConnectionDerivativeCoefficient_metricPerturbation
   have hA := lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T W hδ hδZ
     LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
   have hB := lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T W hδ hδZ
-    (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
+    (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
   have hadd := jointlySmoothCcTensorFamily_add (I := I) (M := M) g hA hB
   have hadd' : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 3
       (fun t =>
@@ -813,7 +813,7 @@ theorem lieCorrectionZeroMixedConnectionDerivativeCoefficient_metricPerturbation
             LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne +
           lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient (I := I) (M := M) g
             (metricPerturbationPath (I := I) g T 0 hδ hδZ t) g W
-            (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
+            (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
       (δ := δ) (δ' := δ) := hadd
   have hs := covariantJetJoint_smul (I := I) (M := M) (r := 3) g (2 : ℝ) _ hadd'
   simpa only [linearizedRicciCovariantJetJointSmoothness, lieCorrectionZeroMixedConnectionDerivativeCoefficient] using hs
@@ -2896,7 +2896,7 @@ theorem lowerScalePathIntegrand_apply_decomposition
   rw [lowerScalePathIntegrand_decomposition (I := I) (M := M) g T hT hδ_lt hδ hδZ hs]
   simp only [operatorFieldApplication_add_left, operatorFieldApplication_smul_left]
   rw [lieCorrectionZeroVectorBundle_eq_expansion (I := I) (M := M) g gm,
-    lieCorrectionZeroMixedConnection_eq_expansion (I := I) (M := M) g gm g]
+    Analysis.Sobolev.lieCorrectionZeroMixedConnection_eq_expansion (I := I) (M := M) g gm g]
   rw [hric, hvb, hamix]
   rw [show covGrad (I := I) (M := M) g 0 2 P =
       s • covGrad (I := I) (M := M) g 0 2 T by
@@ -4232,15 +4232,15 @@ theorem exists_lieCorrectionZeroVectorBundleDerivativeCoefficient_secondOrder_bo
   have hPnc : ‖ccTensorToHs (I := I) (M := M) g 2
       (2 : ℝ) P‖ ≤ ρc := hPn.trans (min_le_right _ _)
   have htr : covariantJetNormSq (I := I) (M := M) g 2
-      (reindexedPureTrace (I := I) (M := M) g gm 1 (Equiv.refl _)) ≤ Ct ^ 2 := by
-    rw [covariantJetNormSq_reindexedPureTrace]
+      (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 1 (Equiv.refl _)) ≤ Ct ^ 2 := by
+    rw [Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact htrace P gm htie hPnt
   have hc : covariantJetNormSq (I := I) (M := M) g 2
       (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm) ≤ Cc ^ 2 :=
     hconn P gm htie hPnc
   have hz0 : covariantJetNormSq (I := I) (M := M) g 2
       (ccOperatorFieldComp (I := I) (M := M) g 3 3 1
-        (reindexedPureTrace (I := I) (M := M) g gm 1 (Equiv.refl _))
+        (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 1 (Equiv.refl _))
         (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm)) ≤ Z0 := by
     refine (happ0 _ _).trans ?_
     simpa only [Z0] using
@@ -4255,7 +4255,7 @@ theorem exists_lieCorrectionZeroVectorBundleDerivativeCoefficient_secondOrder_bo
       (ccOperatorFieldComp (I := I) (M := M) g 3 1 1
         (cometricRaiseSlot0Field (I := I) (M := M) g 0 W)
         (ccOperatorFieldComp (I := I) (M := M) g 3 3 1
-          (reindexedPureTrace (I := I) (M := M) g gm 1 (Equiv.refl _))
+          (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 1 (Equiv.refl _))
           (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm))) ≤ Z1 R := by
     refine (happ1 _ _).trans ?_
     simpa only [Z1] using
@@ -4287,7 +4287,7 @@ theorem exists_lieCorrectionZeroVectorBundleDerivativeCoefficient_secondOrder_bo
         (ccOperatorFieldComp (I := I) (M := M) g 3 1 1
           (cometricRaiseSlot0Field (I := I) (M := M) g 0 W)
           (ccOperatorFieldComp (I := I) (M := M) g 3 3 1
-            (reindexedPureTrace (I := I) (M := M) g gm 1 (Equiv.refl _))
+            (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 1 (Equiv.refl _))
             (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm)))) ≤
         Z2 R * S := by
     refine (happ2 _ _).trans ?_
@@ -4492,21 +4492,21 @@ theorem exists_lieCorrectionZeroMixedConnectionDerivativeCoefficient_covariantJe
     hPn.trans ((min_le_right _ _).trans (min_le_right _ _))
   have ht2 : ∀ σ : Equiv.Perm (Fin 4),
       covariantJetNormSq (I := I) (M := M) g 2
-          (reindexedPureTrace (I := I) (M := M) g gm 2 σ) ≤ Ct2 ^ 2 := by
+          (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 2 σ) ≤ Ct2 ^ 2 := by
     intro σ
-    rw [covariantJetNormSq_reindexedPureTrace]
+    rw [Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact htrace2 P gm htie hPn2
   have ht3 : ∀ σ : Equiv.Perm (Fin 5),
       covariantJetNormSq (I := I) (M := M) g 2
-          (reindexedPureTrace (I := I) (M := M) g gm 3 σ) ≤ Ct3 ^ 2 := by
+          (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 3 σ) ≤ Ct3 ^ 2 := by
     intro σ
-    rw [covariantJetNormSq_reindexedPureTrace]
+    rw [Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact htrace3 P gm htie hPn3
   have ht4 : ∀ σ : Equiv.Perm (Fin 6),
       covariantJetNormSq (I := I) (M := M) g 2
-          (reindexedPureTrace (I := I) (M := M) g gm 4 σ) ≤ Ct4 ^ 2 := by
+          (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 4 σ) ≤ Ct4 ^ 2 := by
     intro σ
-    rw [covariantJetNormSq_reindexedPureTrace]
+    rw [Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact htrace4 P gm htie hPn4
   have hp : covariantJetNormSq (I := I) (M := M) g 2
       (tensorThreeTwoProductCoefficient (I := I) (M := M) g W) ≤ Zp R := by
@@ -4540,7 +4540,7 @@ theorem exists_lieCorrectionZeroMixedConnectionDerivativeCoefficient_covariantJe
         (metricConnectionDifferenceLoweringCoefficient (I := I) (M := M) g)
     let X1 : SmoothCcTensor g 3 3 :=
       ccOperatorFieldComp (I := I) (M := M) g 3 5 3
-        (reindexedPureTrace (I := I) (M := M) g gm 3
+        (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 3
           DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour) X0
     let X2 : SmoothCcTensor g 3 6 :=
       ccOperatorFieldComp (I := I) (M := M) g 3 3 6
@@ -4548,11 +4548,11 @@ theorem exists_lieCorrectionZeroMixedConnectionDerivativeCoefficient_covariantJe
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm g)) X1
     let X3 : SmoothCcTensor g 3 4 :=
       ccOperatorFieldComp (I := I) (M := M) g 3 6 4
-        (reindexedPureTrace (I := I) (M := M) g gm 4
+        (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 4
           DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) X2
     let X4 : SmoothCcTensor g 3 2 :=
       ccOperatorFieldComp (I := I) (M := M) g 3 4 2
-        (reindexedPureTrace (I := I) (M := M) g gm 2 σlast) X3
+        (Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gm 2 σlast) X3
     have hx0 : covariantJetNormSq (I := I) (M := M) g 2 X0 ≤ Z0 R := by
       dsimp only [X0]
       refine (happ0 _ _).trans ?_
@@ -4602,11 +4602,11 @@ theorem exists_lieCorrectionZeroMixedConnectionDerivativeCoefficient_covariantJe
   let Y0 := lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient (I := I) (M := M) g gm g W
     DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
   let Y1 := lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient (I := I) (M := M) g gm g W
-    (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
+    (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
   have hy0 : covariantJetNormSq (I := I) (M := M) g 2 Y0 ≤ Q R * S :=
     hhalf DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
   have hy1 : covariantJetNormSq (I := I) (M := M) g 2 Y1 ≤ Q R * S :=
-    hhalf (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
+    hhalf (Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
   have hadd := covariantJetNormSq_add_le (I := I) (M := M) g 2 Y0 Y1
   have hsum : covariantJetNormSq (I := I) (M := M) g 2 (Y0 + Y1) ≤
       4 * (Q R * S) := by linarith
@@ -7270,15 +7270,15 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
   let PrT : SmoothCcTensor g 3 5 := tensorThreeTwoProductCoefficient (I := I) (M := M) g T
   let PrU : SmoothCcTensor g 3 5 := tensorThreeTwoProductCoefficient (I := I) (M := M) g U
   let Mo : SmoothCcTensor g 3 3 := metricConnectionDifferenceLoweringCoefficient (I := I) (M := M) g
-  let T2T : SmoothCcTensor g 4 2 := reindexedPureTrace (I := I) (M := M) g gT 2 σ
-  let T2U : SmoothCcTensor g 4 2 := reindexedPureTrace (I := I) (M := M) g gU 2 σ
-  let T3T : SmoothCcTensor g 5 3 := reindexedPureTrace (I := I) (M := M) g gT 3
+  let T2T : SmoothCcTensor g 4 2 := Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 2 σ
+  let T2U : SmoothCcTensor g 4 2 := Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 2 σ
+  let T3T : SmoothCcTensor g 5 3 := Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 3
     DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
-  let T3U : SmoothCcTensor g 5 3 := reindexedPureTrace (I := I) (M := M) g gU 3
+  let T3U : SmoothCcTensor g 5 3 := Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 3
     DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
-  let T4T : SmoothCcTensor g 6 4 := reindexedPureTrace (I := I) (M := M) g gT 4
+  let T4T : SmoothCcTensor g 6 4 := Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 4
     DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
-  let T4U : SmoothCcTensor g 6 4 := reindexedPureTrace (I := I) (M := M) g gU 4
+  let T4U : SmoothCcTensor g 6 4 := Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 4
     DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
   let McT : SmoothCcTensor g 0 3 :=
     metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT g
@@ -7349,7 +7349,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
     exact hJm_le
   have hT2U : covariantJetNormSq (I := I) (M := M) g 2 T2U ≤ Bt2 ^ 2 := by
     dsimp only [T2U]
-    rw [covariantJetNormSq_reindexedPureTrace]
+    rw [Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact ht2b U gU hUtie (hUn.trans hρ2b_le)
   have hT2D : covariantJetNormSq (I := I) (M := M) g 2 (T2T - T2U) ≤
       (Ct2 * D) ^ 2 := by
@@ -7365,18 +7365,18 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
             (pureTrace (I := I) (M := M) g gT 2 -
               pureTrace (I := I) (M := M) g gU 2) := by
         dsimp only [T2T, T2U]
-        rw [reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
+        rw [Analysis.Sobolev.reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
       _ ≤ (Ct2 * ‖ccTensorToHs (I := I) (M := M) g 2
           (2 : ℝ) (T - U)‖) ^ 2 := hraw
       _ ≤ (Ct2 * D) ^ 2 :=
         pow_le_pow_left₀ (mul_nonneg hCt2 (norm_nonneg _)) hmul 2
   have hT3T : covariantJetNormSq (I := I) (M := M) g 2 T3T ≤ Bt3 ^ 2 := by
     dsimp only [T3T]
-    rw [covariantJetNormSq_reindexedPureTrace]
+    rw [Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact ht3b T gT hTtie (hTn.trans hρ3b_le)
   have hT3U : covariantJetNormSq (I := I) (M := M) g 2 T3U ≤ Bt3 ^ 2 := by
     dsimp only [T3U]
-    rw [covariantJetNormSq_reindexedPureTrace]
+    rw [Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact ht3b U gU hUtie (hUn.trans hρ3b_le)
   have hT3D : covariantJetNormSq (I := I) (M := M) g 2 (T3T - T3U) ≤
       (Ct3 * D) ^ 2 := by
@@ -7392,14 +7392,14 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
             (pureTrace (I := I) (M := M) g gT 3 -
               pureTrace (I := I) (M := M) g gU 3) := by
         dsimp only [T3T, T3U]
-        rw [reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
+        rw [Analysis.Sobolev.reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
       _ ≤ (Ct3 * ‖ccTensorToHs (I := I) (M := M) g 2
           (2 : ℝ) (T - U)‖) ^ 2 := hraw
       _ ≤ (Ct3 * D) ^ 2 :=
         pow_le_pow_left₀ (mul_nonneg hCt3 (norm_nonneg _)) hmul 2
   have hT4U : covariantJetNormSq (I := I) (M := M) g 2 T4U ≤ Bt4 ^ 2 := by
     dsimp only [T4U]
-    rw [covariantJetNormSq_reindexedPureTrace]
+    rw [Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact ht4b U gU hUtie (hUn.trans hρ4b_le)
   have hT4D : covariantJetNormSq (I := I) (M := M) g 2 (T4T - T4U) ≤
       (Ct4 * D) ^ 2 := by
@@ -7415,7 +7415,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
             (pureTrace (I := I) (M := M) g gT 4 -
               pureTrace (I := I) (M := M) g gU 4) := by
         dsimp only [T4T, T4U]
-        rw [reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
+        rw [Analysis.Sobolev.reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
       _ ≤ (Ct4 * ‖ccTensorToHs (I := I) (M := M) g 2
           (2 : ℝ) (T - U)‖) ^ 2 := hraw
       _ ≤ (Ct4 * D) ^ 2 :=
@@ -7594,7 +7594,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
       (S3 R * (1 + A)) ^ 2 := by
     have hT4T : covariantJetNormSq (I := I) (M := M) g 2 T4T ≤ Bt4 ^ 2 := by
       dsimp only [T4T]
-      rw [covariantJetNormSq_reindexedPureTrace]
+      rw [Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
       exact ht4b T gT hTtie (hTn.trans hρ4b_le)
     have hraw := happ3 T4T Z2T Bt4 (S2 R * (1 + A))
       hBt4 (mul_nonneg (hS2 R hR) h1A) hT4T hZ2T
@@ -7691,7 +7691,7 @@ theorem exists_lieCorrectionZeroMixedConnectionDerivativeCoefficient_pairing_sec
   let σ1 : Equiv.Perm (Fin 4) :=
     DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
   let σ2 : Equiv.Perm (Fin 4) :=
-    lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
+    Analysis.Sobolev.lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
   let X : SmoothCcTensor g 3 2 :=
     lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient (I := I) (M := M) g gT g T σ1 -
       lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient (I := I) (M := M) g gU g U σ1
@@ -8062,9 +8062,9 @@ theorem exists_lieCorrectionZeroVectorBundleDerivativeCoefficient_pairing_second
   have hUt2p := hUn.trans hρt2p_le
   have hUt2b := hUn.trans hρt2b_le
   let TrT : SmoothCcTensor g 3 1 :=
-    reindexedPureTrace (I := I) (M := M) g gT 1 (Equiv.refl _)
+    Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gT 1 (Equiv.refl _)
   let TrU : SmoothCcTensor g 3 1 :=
-    reindexedPureTrace (I := I) (M := M) g gU 1 (Equiv.refl _)
+    Analysis.Sobolev.reindexedPureTrace (I := I) (M := M) g gU 1 (Equiv.refl _)
   let CnT : SmoothCcTensor g 3 3 :=
     RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gT
   let CnU : SmoothCcTensor g 3 3 :=
@@ -8095,11 +8095,11 @@ theorem exists_lieCorrectionZeroVectorBundleDerivativeCoefficient_pairing_second
     ccOperatorFieldComp (I := I) (M := M) g 3 4 2 LvU Z2U
   have hTrT : covariantJetNormSq (I := I) (M := M) g 2 TrT ≤ Bt1 ^ 2 := by
     dsimp only [TrT]
-    rw [covariantJetNormSq_reindexedPureTrace]
+    rw [Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact ht1b T gT hTtie hTt1b
   have hTrU : covariantJetNormSq (I := I) (M := M) g 2 TrU ≤ Bt1 ^ 2 := by
     dsimp only [TrU]
-    rw [covariantJetNormSq_reindexedPureTrace]
+    rw [Analysis.Sobolev.covariantJetNormSq_reindexedPureTrace]
     exact ht1b U gU hUtie hUt1b
   have hTrD : covariantJetNormSq (I := I) (M := M) g 2 (TrT - TrU) ≤
       (Ct1 * D) ^ 2 := by
@@ -8114,7 +8114,7 @@ theorem exists_lieCorrectionZeroVectorBundleDerivativeCoefficient_pairing_second
             (pureTrace (I := I) (M := M) g gT 1 -
               pureTrace (I := I) (M := M) g gU 1) := by
         dsimp only [TrT, TrU]
-        rw [reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
+        rw [Analysis.Sobolev.reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
       _ ≤ (Ct1 * ‖ccTensorToHs (I := I) (M := M) g 2
           (2 : ℝ) (T - U)‖) ^ 2 := hraw
       _ ≤ (Ct1 * D) ^ 2 :=

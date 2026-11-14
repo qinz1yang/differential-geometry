@@ -49,7 +49,7 @@ theorem galerkinSolutionMode_state_bound
           (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2))
           (fseq N) t ∈ lowerState (I := I) (M := M) g 1 R)
     (hnem : ⇑(fseq N) =ᵐ[timeMeasure T]
-      fun t => projNfun (I := I) (M := M) g 1 N Nfun (u t)) :
+      fun t => Analysis.Spectral.projNfun (I := I) (M := M) g 1 N Nfun (u t)) :
     ∀ t ∈ Set.Icc (0 : ℝ) T,
       ‖galerkinLowView (I := I) (M := M) g 1
         (finiteEigenComboHs (I := I) (M := M) g
@@ -178,7 +178,7 @@ theorem exists_uniform_galerkin_energy_three_dissipation_four_bound_background_o
           (fseq N) t ∈ lowerState (I := I) (M := M) g 1
             (lowRegularityStateRadius Ctop B1 ρ P))
     (hnem : ∀ N : ℕ, ⇑(fseq N) =ᵐ[timeMeasure T]
-      fun t => projNfun (I := I) (M := M) g 1 N
+      fun t => Analysis.Spectral.projNfun (I := I) (M := M) g 1 N
         (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase hδ hCtop hB1 hρ hP hreal)
         (aeSetLift (zero_mem_lowerState (I := I) (M := M) g 1
             (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le)
@@ -537,7 +537,7 @@ theorem exists_uniform_galerkin_energy_three_bound_background_of_pairing_bounds
           (fseq N) t ∈ lowerState (I := I) (M := M) g 1
             (lowRegularityStateRadius Ctop B1 ρ P))
     (hnem : ∀ N : ℕ, ⇑(fseq N) =ᵐ[timeMeasure T]
-      fun t => projNfun (I := I) (M := M) g 1 N
+      fun t => Analysis.Spectral.projNfun (I := I) (M := M) g 1 N
         (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase hδ hCtop hB1 hρ hP hreal)
         (aeSetLift (zero_mem_lowerState (I := I) (M := M) g 1
             (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le)

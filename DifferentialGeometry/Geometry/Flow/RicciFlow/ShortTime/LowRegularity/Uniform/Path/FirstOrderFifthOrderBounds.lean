@@ -371,7 +371,7 @@ theorem low1_path_h3
         (mul_nonneg (Real.sqrt_nonneg _) hP))
     have := (sq_le_sq₀ hJY hrhs).mp htarget
     simpa only [JY] using this
-  have hHs := hs_three_le_jet (I := I) (M := M) g hact2 Y
+  have hHs := Analysis.Spectral.hs_three_le_jet (I := I) (M := M) g hact2 Y
   change ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖ ≤ C * q + D * P
   calc
     _ ≤ Ch * ∑ j ∈ Finset.range 4,

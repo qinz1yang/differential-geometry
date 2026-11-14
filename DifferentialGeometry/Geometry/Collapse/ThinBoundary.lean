@@ -130,14 +130,14 @@ def doubleCuspNearlyCuspidalBoundary_of_collars (a : ℝ) (ha : 0 < a) (K : ℕ)
 
 theorem doubleCuspNearlyCuspidalBoundary_count_of_collars (a : ℝ) (ha : 0 < a) (K : ℕ) (D : ℝ) (hD : 0 ≤ D)
     (hbound : ∀ x y : Topology.Torus, riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D) :
-    (DifferentialGeometry.Geometry.Collapse.doubleCuspNearlyCuspidalBoundary_of_collars_of_collars.{u} a ha K D hD hbound).count = 2 := rfl
+    (DifferentialGeometry.Geometry.Collapse.doubleCuspNearlyCuspidalBoundary_of_collars.{u} a ha K D hD hbound).count = 2 := rfl
 
 theorem exists_doubleCuspNearlyCuspidalBoundary_of_collars (K : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ (a : ℝ) (ha : 0 < a) (B : NearlyCuspidalBoundary annulusCircleCarrier.{u}
         (doubleCuspMetric.{u} a ha) K δ), B.count = 2 := by
   obtain ⟨D, hD, hb⟩ := exists_standardCuspTorus_diameter
   obtain ⟨a, ha, -, haD⟩ := exists_doubleCuspScale hD hδ
-  refine ⟨a, ha, (DifferentialGeometry.Geometry.Collapse.doubleCuspNearlyCuspidalBoundary_of_collars_of_collars.{u} a ha K D hD.le hb).weaken ?_, rfl⟩
+  refine ⟨a, ha, (DifferentialGeometry.Geometry.Collapse.doubleCuspNearlyCuspidalBoundary_of_collars.{u} a ha K D hD.le hb).weaken ?_, rfl⟩
   rw [add_zero, Real.sqrt_one, one_mul]
   exact max_le hδ.le haD
 

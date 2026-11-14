@@ -62,7 +62,7 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
               (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
             SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r0 ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
+        ENNReal.ofReal (w * r0 ^ 3) ≤ Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
         (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
           (top : ℝ) - 3 / 4 * τ * r0 ^ 2 ≤ v →
           ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
@@ -70,7 +70,7 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
               (r0 / 4),
             metricScalarAt (H.stageMetric (H.activeStage v) v) q ≤ K₀ * τ⁻¹ * (r0 ^ 2)⁻¹) ∧
         ENNReal.ofReal (w * (r0 / 4) ^ 3 / 10) ≤
-          ballVolume (H.stageMetric (H.activeStage a) a)
+          Geometry.Collapse.ballVolume (H.stageMetric (H.activeStage a) a)
             (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4))
     (hpinchS : ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
       ∀ s : RegularSlice F.observation, ∀ v : Icc (0 : ℝ) s.history.horizon, v ≤ sliceTop s →
@@ -93,7 +93,7 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
             (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) x0 r0,
           ∀ ρ : ℝ, 0 < ρ → ρ ≤ r0 →
             ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * ρ ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
+              Geometry.Collapse.ballVolume (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
                 z ρ) →
         ∃ (a : Icc (0 : ℝ) s.history.horizon) (hat : a ≤ sliceTop s)
           (X : BackwardPointTrace s.history (s.history.activeStage a)
@@ -112,7 +112,7 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
         (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r,
           SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
             q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume
+        ENNReal.ofReal (w * r ^ 3) ≤ Geometry.Collapse.ballVolume
           (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r →
         (∀ n (i : Fin (F.tower.history n).eventCount),
           (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
@@ -123,7 +123,7 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
             (v.val = s.time → HEq yv y) ∧
             hasSmallParabolicCurvature s.history v yv (a * r) ∧
             ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
-              ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
+              Geometry.Collapse.ballVolume (s.history.stageMetric (s.history.activeStage v) v) yv (a * r) ∧
             ∃ A : BackwardPointTrace s.history (s.history.activeStage v)
                 (s.history.activeStage (sliceTop s))
                 (s.history.activeStage_mono (show v ≤ sliceTop s from v.property.2)) y,
@@ -327,7 +327,7 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
           _ = s.time - (κ * θ) ^ 2 * m * r ^ 2 := by rw [ewin]
           _ ≤ v := hv
       have hinputs := inputs_of_traced_family (hat := hat) X hK0 hr1ρ hKr1 hTF v hav hvt hwin
-      have htopvol : ENNReal.ofReal (ϖ / 2 * (κ * (θ * r)) ^ 3) ≤ ballVolume
+      have htopvol : ENNReal.ofReal (ϖ / 2 * (κ * (θ * r)) ^ 3) ≤ Geometry.Collapse.ballVolume
           (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) y
           (κ * (θ * r)) := by
         refine (ENNReal.ofReal_le_ofReal ?_).trans
