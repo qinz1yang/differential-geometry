@@ -4,13 +4,13 @@ public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Topology
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -57,4 +57,4 @@ def transferDiffeo (Ψ : ℝ → ℝ → M → M)
       contMDiff_const.prodMk contMDiff_id
     exact hsm.comp this
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

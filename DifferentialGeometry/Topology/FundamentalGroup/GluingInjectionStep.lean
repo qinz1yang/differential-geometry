@@ -13,7 +13,9 @@ open scoped Topology ContinuousMap
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime (injective_iff_homeo2 inclusionInjective)
+
+namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Steps
@@ -74,4 +76,4 @@ theorem IncInj.union_of_hnn {A V N₀ N₁ : Set M} (hA : IsOpen A) (hV : IsOpen
 
 end Steps
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

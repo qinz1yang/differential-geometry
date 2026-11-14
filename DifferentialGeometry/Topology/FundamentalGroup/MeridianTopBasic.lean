@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function
 open scoped ContinuousMap
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 section
 variable {Q : Type*} [TopologicalSpace Q]
@@ -68,4 +68,4 @@ theorem exists_disk_of_ker {X A : Type*} [TopologicalSpace X] [TopologicalSpace 
   · rintro _ ⟨z, rfl⟩
     exact (u z).2
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

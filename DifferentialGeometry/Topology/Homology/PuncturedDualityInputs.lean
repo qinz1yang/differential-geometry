@@ -9,9 +9,10 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -55,4 +56,4 @@ theorem puncturedDualityInputs_of_noncompactThreeManifoldTopHomologyVanishing
     subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
       hv x₀⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

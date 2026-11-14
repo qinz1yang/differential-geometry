@@ -9,9 +9,11 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Bundle Manifold Set
 open scoped Simplicial Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 universe u
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem euclideanStandardSimplexClass_generator_of_exists_functional_eq_one
     (h : ∃ ψ : DifferentialGeometry.Topology.integralSingularHomology 2
@@ -33,4 +35,4 @@ theorem localOrientationClass_generator_of_exists_functional_eq_one
   localOrientationClass_generator_of_euclideanStandardSimplex o x
     (euclideanStandardSimplexClass_generator_of_exists_functional_eq_one h)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

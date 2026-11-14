@@ -80,7 +80,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ContinuousMap
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 theorem isCoprime_of_map_eq
     (ρ : Multiplicative ℤ × Multiplicative ℤ ≃* Multiplicative ℤ × Multiplicative ℤ)
@@ -113,4 +113,4 @@ theorem slope_injective {a b : ℤ} (hab : IsCoprime a b) :
     rw [← zpow_mul, ← zpow_mul, ← zpow_add, mul_comm a r, mul_comm b s, hrs, zpow_one]
   rw [key z, key u, h1, h2]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

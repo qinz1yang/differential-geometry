@@ -13,6 +13,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Mathlib.Data.Fin.VecNotation
 public import DifferentialGeometry.Topology.Homology.IntegralChainMaps
+public import DifferentialGeometry.Topology.Homotopy.Map
 public import Mathlib.Data.List.Permutation
 
 @[expose] public section
@@ -22,7 +23,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Topology unitInterval Simplicial
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 universe u
 
@@ -66,27 +67,13 @@ variable {X : Type u} [TopologicalSpace X] {x : X}
 
 variable {Y : Type u} [TopologicalSpace Y]
 
-def genLoopPostcompose {N : Type*} (f : C(X, Y)) (c : GenLoop N X x) :
-    GenLoop N Y (f x) :=
-  ⟨f.comp c.val, fun z hz => by simp only [ContinuousMap.comp_apply, c.property z hz]⟩
-
 def basedHomotopyMap {N : Type*} (f : C(X, Y)) (x : X) :
     HomotopyGroup N X x → HomotopyGroup N Y (f x) :=
-  Quotient.map (genLoopPostcompose f) (fun _ _ h => h.comp_continuousMap f)
+  Quotient.map (genLoopPostcompose f x) (fun _ _ h => h.comp_continuousMap f)
 
 @[simp] theorem basedHomotopyMap_mk {N : Type*} (f : C(X, Y))
     (c : GenLoop N X x) :
-    basedHomotopyMap f x (Quotient.mk _ c) = Quotient.mk _ (genLoopPostcompose f c) := rfl
-
-theorem genLoopPostcompose_transAt {N : Type*} [DecidableEq N] (i : N)
-    (f : C(X, Y)) (c d : GenLoop N X x) :
-    genLoopPostcompose f (GenLoop.transAt i c d) =
-      GenLoop.transAt i (genLoopPostcompose f c) (genLoopPostcompose f d) := by
-  ext z
-  change f (GenLoop.transAt i c d z) =
-    GenLoop.transAt i (genLoopPostcompose f c) (genLoopPostcompose f d) z
-  simp only [GenLoop.transAt, GenLoop.coe_copy]
-  split_ifs <;> rfl
+    basedHomotopyMap f x (Quotient.mk _ c) = Quotient.mk _ (genLoopPostcompose f x c) := rfl
 
 def basedHomotopyHom {N : Type*} [DecidableEq N] [Nonempty N] (f : C(X, Y)) (x : X) :
     HomotopyGroup N X x →* HomotopyGroup N Y (f x) where
@@ -115,7 +102,7 @@ private theorem nativeSimplex_chain_map (f : C(X, Y)) {n : ℕ}
 
 theorem hurewiczCubeChain_natural (f : C(X, Y)) (c : GenLoop (Fin 3) X x) :
     hurewiczCubeChain c ≫ (integralChainsFunctor.map (TopCat.ofHom f)).f 3 =
-      hurewiczCubeChain (genLoopPostcompose f c) := by
+      hurewiczCubeChain (genLoopPostcompose f x c) := by
   classical
   simp only [hurewiczCubeChain, Preadditive.sum_comp, Linear.smul_comp,
     nativeSimplex_chain_map]
@@ -319,7 +306,7 @@ private def cubeFactor (c : GenLoop (Fin 3) X x) : C(CubeBoundaryQuotient.{u}, X
   continuous_toFun := (c.val.continuous.comp continuous_uliftDown).quotient_lift _
 
 private theorem cubeFactor_class (c : GenLoop (Fin 3) X x) :
-    hurewiczCubeClass (genLoopPostcompose (cubeFactor c) universalCube) = hurewiczCubeClass c := rfl
+    hurewiczCubeClass (genLoopPostcompose (cubeFactor c) cubeQuotientBase universalCube) = hurewiczCubeClass c := rfl
 
 private theorem cube_homotopy_respects {c d : GenLoop (Fin 3) X x}
     (h : ContinuousMap.HomotopyRel c.val d.val (Cube.boundary (Fin 3)))
@@ -346,13 +333,13 @@ private def cubeFactorHomotopy {c d : GenLoop (Fin 3) X x}
     | h q => exact h.apply_one q.down
 
 theorem cubeClass_natural (f : C(X, Y)) (c : GenLoop (Fin 3) X x) :
-    hurewiczCubeClass (genLoopPostcompose f c) = integralHomologyMap 3 f (hurewiczCubeClass c) := by
+    hurewiczCubeClass (genLoopPostcompose f x c) = integralHomologyMap 3 f (hurewiczCubeClass c) := by
   let F : IntegralChains X ⟶ IntegralChains Y := integralChainsFunctor.map (TopCat.ofHom f)
   have he :
       (IntegralChains X).liftCycles (hurewiczCubeChain c) 2
         ((ComplexShape.down ℕ).next_eq' (by rfl)) (hurewiczCubeChain_boundary c) ≫
         (IntegralChains X).homologyπ 3 ≫ HomologicalComplex.homologyMap F 3 =
-      (IntegralChains Y).liftCycles (hurewiczCubeChain (genLoopPostcompose f c)) 2
+      (IntegralChains Y).liftCycles (hurewiczCubeChain (genLoopPostcompose f x c)) 2
         ((ComplexShape.down ℕ).next_eq' (by rfl)) (hurewiczCubeChain_boundary _) ≫
         (IntegralChains Y).homologyπ 3 := by
     rw [HomologicalComplex.homologyπ_naturality, ← Category.assoc,
@@ -1295,7 +1282,7 @@ theorem hurewiczThree_natural (f : C(X, Y)) (c : HomotopyGroup (Fin 3) X x) :
         (IntegralChains X).liftCycles (hurewiczCubeChain c) 2
           ((ComplexShape.down ℕ).next_eq' (by rfl)) (hurewiczCubeChain_boundary c) ≫
           (IntegralChains X).homologyπ 3 ≫ HomologicalComplex.homologyMap F 3 =
-        (IntegralChains Y).liftCycles (hurewiczCubeChain (genLoopPostcompose f c)) 2
+        (IntegralChains Y).liftCycles (hurewiczCubeChain (genLoopPostcompose f x c)) 2
           ((ComplexShape.down ℕ).next_eq' (by rfl)) (hurewiczCubeChain_boundary _) ≫
           (IntegralChains Y).homologyπ 3 := by
       rw [HomologicalComplex.homologyπ_naturality, ← Category.assoc,
@@ -1317,4 +1304,4 @@ theorem hurewiczThree_zpow (c : HomotopyGroup (Fin 3) X x) (z : ℤ) :
     hurewiczThree x (c ^ z) = z • hurewiczThree x c := by
   exact congrArg Multiplicative.toAdd ((hurewiczThreeHom x).map_zpow c z)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

@@ -114,10 +114,11 @@ theorem subsingleton_integralSingularHomology_three_compl_singleton_sphereThree_
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology
-open scoped Manifold ContDiff
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open scoped _root_.Manifold ContDiff
 
 theorem subsingleton_compl_singleton_three_of_infiniteCyclicTopHomology
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -174,4 +175,4 @@ theorem exists_unique_fundamentalClass_of_noncompactPoincareDuality_of_infiniteC
       subsingleton_compl_singleton_three_of_infiniteCyclicTopHomology x₀ hpd he⟩
     htransport
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

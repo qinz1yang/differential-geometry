@@ -13,7 +13,7 @@ open scoped Topology Simplicial
 
 universe u v
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X] {x : X}
 
@@ -119,11 +119,11 @@ theorem hurewiczCubeClass_eq_integralHomologyClass_cubeTetrahedralChain (c : Gen
   exact DifferentialGeometry.Topology.integralHomologyClassOf_congr
     (hurewiczCubeChain_eq_integralChainHom_cubeTetrahedralChain c)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X] {x : X}
 

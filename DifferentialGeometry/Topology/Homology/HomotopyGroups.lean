@@ -10,7 +10,7 @@ universe u
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology
 
@@ -142,4 +142,4 @@ theorem hurewiczSphereCriteria_punit :
     hurewiczTwoSphereCriterion_punit.2, cubeSphereHurewiczThreeNullhomotopic_punit,
     cubeSphereHurewiczThreeGeneration_punit⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapCompositio
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 open Set
 open DifferentialGeometry.Topology DifferentialGeometry.Topology
@@ -109,4 +109,4 @@ theorem kernel_common_core_homotopic {C Xm Xp : Type*} [TopologicalSpace C] [Top
 
 end Homeo
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

@@ -45,7 +45,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 def coprimeNormalizer (p q a b : ℤ) (hab : a * p + b * q = 1) :
     Multiplicative ℤ × Multiplicative ℤ ≃* Multiplicative ℤ × Multiplicative ℤ :=
@@ -117,4 +117,4 @@ theorem primitive_of_coprime
   exact (congrArg (coprimeNormalizer _ _ a b hab) this).trans
     (coprimeNormalizer_apply _ _ a b hab)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

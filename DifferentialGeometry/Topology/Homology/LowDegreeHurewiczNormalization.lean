@@ -114,7 +114,7 @@ theorem subsingleton_integralSingularHomology_two_of_noncompactPoincareDuality_p
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology
 
@@ -144,4 +144,4 @@ theorem rfs_homotopy_groups_of_lowDegreeHurewiczFrontier (q : M)
   exact DifferentialGeometry.Topology.rfs_homotopy_groups_of_sphereHurewiczCanonical
     q hH₂ hgenCube hcanonTwo hcanonThree
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

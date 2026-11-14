@@ -30,7 +30,7 @@ noncomputable section
 
 open CategoryTheory Opposite
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 universe u
 
@@ -89,4 +89,4 @@ theorem integralCohomologyMap_homotopic (n : ℕ) {f g : C(X, Y)}
   obtain ⟨h⟩ := h
   exact (integralCochainHomotopy h).homologyMap_eq n
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

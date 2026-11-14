@@ -12,7 +12,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 universe u
 
@@ -62,4 +62,4 @@ theorem invFunOn_lift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     · rw [hk]; exact hq
     · rw [hk]; exact hφ.comp_lift hrg ⟨p, hp⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

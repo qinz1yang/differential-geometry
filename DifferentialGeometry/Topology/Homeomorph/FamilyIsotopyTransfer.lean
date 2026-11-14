@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Homeomorph.OpenEmbeddingExtension
 set_option autoImplicit false
 open Set Function Topology
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -42,4 +42,4 @@ theorem continuous_extendAlong [T2Space Y] {ι : X → Y} (hι : IsOpenEmbedding
   exact DifferentialGeometry.Topology.Homeomorph.continuous_extend_of_isOpenEmbedding
     hι hC he hsupp
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

@@ -14,7 +14,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 open scoped Simplicial
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 universe u
 
@@ -43,4 +43,4 @@ def singularSimplexChain {n : ℕ} (f : C(Convexity.StdSimplex ℝ (Fin (n + 1))
   (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm f)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

@@ -30,7 +30,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Hyperbolic
   DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 theorem quotient_map_trans {A : Type*} {C : Type*} [TopologicalSpace A] [TopologicalSpace C]
     {a₀ a₁ a₂ : A} (p : Path.Homotopic.Quotient a₀ a₁)
@@ -94,4 +94,4 @@ theorem exists_meridian_deepCusp_of_class (H : HyperbolicCusp) (γ : freeLoop To
       _ = c₀ := Real.exp_log hc₀
   exact hc (Real.exp (-b)) (Real.exp_pos _) hle
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

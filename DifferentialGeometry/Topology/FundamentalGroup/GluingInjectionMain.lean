@@ -13,7 +13,9 @@ open scoped Topology ContinuousMap
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime (inclusionInjective injective_inclusion_trans)
+
+namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 attribute [local instance] TorusPresentation.locallyPathConnectedSpace_carrier
@@ -239,4 +241,4 @@ theorem step (hj : j ∉ K) (hK : G.SeamLevelsInj K) (x : W.Carrier) (hx : x ∈
 
 end Step
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

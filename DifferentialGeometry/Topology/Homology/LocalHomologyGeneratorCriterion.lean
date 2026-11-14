@@ -19,11 +19,12 @@ noncomputable section
 
 open ContinuousMap
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 universe u
 
 open DifferentialGeometry.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem euclideanStandardSimplexClass_generator_iff_isUnit_of_linearEquiv
     (e : integralLocalHomology 3 (0 : liftedSphereSpace.{u} 1) ≃ₗ[ℤ] ℤ) :
@@ -108,4 +109,4 @@ theorem isUnit_integralSingularHomologyMap_iff_of_homotopyEquiv
   isUnit_apply_iff_isUnit_apply_of_linearEquiv_trans
     (integralSingularHomologyHomotopyEquiv (n + 1) e) g f c
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology
