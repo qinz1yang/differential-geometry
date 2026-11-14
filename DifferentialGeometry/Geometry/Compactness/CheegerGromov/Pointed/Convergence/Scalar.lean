@@ -31,8 +31,8 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
 local instance pointedScalarLimitTopology : TopologicalSpace L.M := L.topology
 local instance pointedScalarLimitCharted : ChartedSpace H L.M := L.charted
 local instance pointedScalarLimitSmooth : IsManifold I ∞ L.M := L.smooth
-private local instance pointedScalarLimitT2 : T2Space L.M := L.t2
-private local instance pointedScalarLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
+local instance pointedScalarLimitT2 : T2Space L.M := L.t2
+local instance pointedScalarLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
 local instance pointedScalarApproxTopology (k : ℕ) :
     TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -210,45 +210,13 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-local instance pointedScalarLimitTopology_2 : TopologicalSpace L.M := L.topology
-local instance pointedScalarLimitCharted_2 : ChartedSpace H L.M := L.charted
-local instance pointedScalarLimitSmooth_2 : IsManifold I ∞ L.M := L.smooth
-local instance pointedScalarLimitT2_2 : T2Space L.M := L.t2
-local instance pointedScalarLimitSigma_2 : SigmaCompactSpace L.M := L.sigmaCompact
-
-local instance pointedScalarApproxTopology_2 (k : ℕ) :
-    TopologicalSpace (X.obj k).M := (X.obj k).topology
-local instance pointedScalarApproxCharted_2 (k : ℕ) :
-    ChartedSpace H (X.obj k).M := (X.obj k).charted
-local instance pointedScalarApproxSmooth_2 (k : ℕ) :
-    IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-local instance pointedScalarApproxT2_2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
-local instance pointedScalarApproxSigma_2 (k : ℕ) :
-    SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
-
-local instance pointedScalarSourceTopology_2 (k : ℕ) :
-    TopologicalSpace (MetricSourceDomain (I := I) Phi k) := metricSourceDomainTopology Phi k
-local instance pointedScalarSourceCharted_2 (k : ℕ) :
-    ChartedSpace H (MetricSourceDomain (I := I) Phi k) := metricSourceDomainChartedSpace Phi k
-local instance pointedScalarSourceSmooth_2 (k : ℕ) :
-    IsManifold I ∞ (MetricSourceDomain (I := I) Phi k) := metric_source_domain_smooth Phi k
-local instance pointedScalarSourceT2_2 (k : ℕ) :
-    T2Space (MetricSourceDomain (I := I) Phi k) := metric_source_domain_t2 Phi k
-local instance pointedScalarSourceSigma_2 (k : ℕ) :
-    SigmaCompactSpace (MetricSourceDomain (I := I) Phi k) :=
-  metric_source_domain_sigma_compact Phi k (PointedRiemannianConvergenceMaps.isSigmaCompact_source Phi k)
-
-local instance pointedScalarTargetTopology_2 (k : ℕ) :
-    TopologicalSpace (MetricTargetDomain (I := I) Phi k) := metricTargetDomainTopology Phi k
-local instance pointedScalarTargetCharted_2 (k : ℕ) :
-    ChartedSpace H (MetricTargetDomain (I := I) Phi k) := metricTargetDomainChartedSpace Phi k
-local instance pointedScalarTargetSmooth_2 (k : ℕ) :
-    IsManifold I ∞ (MetricTargetDomain (I := I) Phi k) := metric_target_domain_smooth Phi k
-local instance pointedScalarTargetT2_2 (k : ℕ) :
-    T2Space (MetricTargetDomain (I := I) Phi k) := metric_target_domain_t2 Phi k
-local instance pointedScalarTargetSigma_2 (k : ℕ) :
-    SigmaCompactSpace (MetricTargetDomain (I := I) Phi k) :=
-  metric_target_domain_sigma_compact Phi k (PointedRiemannianConvergenceMaps.isSigmaCompact_target Phi k)
+attribute [local instance] pointedScalarLimitTopology pointedScalarLimitCharted
+  pointedScalarLimitSmooth pointedScalarLimitT2 pointedScalarLimitSigma pointedScalarApproxTopology
+  pointedScalarApproxCharted pointedScalarApproxSmooth pointedScalarApproxT2
+  pointedScalarApproxSigma pointedScalarSourceTopology pointedScalarSourceCharted
+  pointedScalarSourceSmooth pointedScalarSourceT2 pointedScalarSourceSigma
+  pointedScalarTargetTopology pointedScalarTargetCharted pointedScalarTargetSmooth
+  pointedScalarTargetT2 pointedScalarTargetSigma
 
 variable {Phi}
 
