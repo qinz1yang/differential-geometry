@@ -31,12 +31,14 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Geometry.Measure
 
-open Surgery.Topology
+open DifferentialGeometry.RicciFlow.Extinction.Width
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private def annulusParameter (z : annulusRectangle) : Annulus :=
-  (⟨z.1.re, z.2.1⟩, (z.1.im : Surgery.Topology.Circle))
+  (⟨z.1.re, z.2.1⟩, (z.1.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
 
 private theorem annulusParameter_lipschitz : LipschitzWith 1 annulusParameter := by
   apply LipschitzWith.of_dist_le_mul
@@ -46,7 +48,7 @@ private theorem annulusParameter_lipschitz : LipschitzWith 1 annulusParameter :=
   · change dist z.1.re w.1.re ≤ dist z.1 w.1
     simpa only [Real.dist_eq, dist_eq_norm, Real.norm_eq_abs, Complex.sub_re] using
       Complex.abs_re_le_norm (z.1 - w.1)
-  · change dist (z.1.im : Surgery.Topology.Circle) (w.1.im : Surgery.Topology.Circle) ≤ dist z.1 w.1
+  · change dist (z.1.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (w.1.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) ≤ dist z.1 w.1
     rw [dist_eq_norm, ← AddCircle.coe_sub]
     calc
       _ ≤ ‖z.1.im - w.1.im‖ := QuotientAddGroup.norm_mk_le_norm
@@ -991,9 +993,9 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [I.Boundaryless] in
 private theorem embedded_loop_lipschitz {N : ℕ}
     (g : SmoothRiemannianMetric I Q) (e : SmoothLoopEmbedding (I := I) (Q := Q) N)
-    (γ : Surgery.Topology.ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
+    (γ : DifferentialGeometry.RicciFlow.Surgery.Topology.ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
     ∃ L : ℝ≥0, LipschitzWith L (e.map ∘ loopLift γ) := by
-  have hquot : LipschitzWith 1 (fun t : ℝ => (t : Surgery.Topology.Circle)) := by
+  have hquot : LipschitzWith 1 (fun t : ℝ => (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) := by
     apply LipschitzWith.of_dist_le_mul
     intro x y
     simp only [NNReal.coe_one, one_mul, dist_eq_norm]
@@ -1007,19 +1009,19 @@ private theorem embedded_loop_lipschitz {N : ℕ}
   obtain ⟨L, hL⟩ := hlip
   have hlip : LipschitzWith (Cn * L) (e.map ∘ loopLift γ) := by
     intro x y
-    have hq : edist (x : Surgery.Topology.Circle) (y : Surgery.Topology.Circle) ≤
+    have hq : edist (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) ≤
         edist x y := by
       simpa only [ENNReal.coe_one, one_mul] using hquot x y
-    change edist (e.map (γ (x : Surgery.Topology.Circle)))
-      (e.map (γ (y : Surgery.Topology.Circle))) ≤ _
+    change edist (e.map (γ (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
+      (e.map (γ (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) ≤ _
     calc
-      _ ≤ ENNReal.ofReal C * riemannianEDistOf g (γ (x : Surgery.Topology.Circle))
-          (γ (y : Surgery.Topology.Circle)) :=
+      _ ≤ ENNReal.ofReal C * riemannianEDistOf g (γ (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+          (γ (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) :=
         edist_le_of_derivative_bound g e.map (e.smooth.of_le (by simp)) hC (fun q v => by
           rw [norm_tangentSpace_vectorSpace]
           exact hbound q v) _ _
       _ ≤ ENNReal.ofReal C * ((L : ℝ≥0∞) *
-          edist (x : Surgery.Topology.Circle) (y : Surgery.Topology.Circle)) :=
+          edist (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) :=
         mul_le_mul' le_rfl (hL _ _)
       _ ≤ ENNReal.ofReal C * ((L : ℝ≥0∞) * edist x y) :=
         mul_le_mul' le_rfl (mul_le_mul' le_rfl hq)
@@ -1035,13 +1037,13 @@ theorem riemannianCurveLength_le_of_edist_le_sub (g : SmoothRiemannianMetric I Q
     {v : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hv : MonotoneOn v (Icc a b))
     (h : ∀ x ∈ Icc a b, ∀ y ∈ Icc a b, x ≤ y →
       riemannianEDistOf g (f y) (f x) ≤ ENNReal.ofReal (v y - v x)) :
-    Surgery.Topology.riemannianCurveLength g f a b ≤ ENNReal.ofReal (v b - v a) :=
+    DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g f a b ≤ ENNReal.ofReal (v b - v a) :=
   DifferentialGeometry.riemannianCurveVariation_le_of_edist_le_sub g f hab hv h
 
 omit connectedQ in
 theorem loopLength_le_riemannianCurveLength (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
-    Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 ≤
+    DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 ≤
       ENNReal.ofReal (loopLength g γ) :=
   le_of_eq (DifferentialGeometry.loopLength_eq_riemannianCurveVariation
     (I := I) (Q := Q) g γ hlip).symm
@@ -1050,7 +1052,7 @@ omit connectedQ in
 theorem ofReal_loopLength_le_riemannianCurveLength (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
     ENNReal.ofReal (loopLength g γ) ≤
-      Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 :=
+      DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 :=
   le_of_eq (DifferentialGeometry.loopLength_eq_riemannianCurveVariation
     (I := I) (Q := Q) g γ hlip)
 
@@ -1060,22 +1062,22 @@ omit connectedQ in
 theorem loopLength_eq_riemannianCurveLength (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
     ENNReal.ofReal (loopLength g γ) =
-      Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 :=
+      DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 :=
   DifferentialGeometry.loopLength_eq_riemannianCurveVariation
     (I := I) (Q := Q) g γ hlip
 
 omit connectedQ in
 theorem riemannianCurveLength_loop_ne_top (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
-    Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 ≠ (∞ : ℝ≥0∞) := by
+    DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 ≠ (∞ : ℝ≥0∞) := by
   rw [← loopLength_eq_riemannianCurveLength g γ hlip]
   exact ENNReal.ofReal_ne_top
 
 omit connectedQ in
-theorem RegularLoop.length_eq_riemannianCurveLength (g : SmoothRiemannianMetric I Q)
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.Width.RegularLoop.length_eq_riemannianCurveLength (g : SmoothRiemannianMetric I Q)
     (γ : RegularLoop I Q) :
     ENNReal.ofReal (loopLength g γ.toContinuousLoop) =
-      Surgery.Topology.riemannianCurveLength g (loopLift γ.toContinuousLoop) 0 1 :=
+      DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ.toContinuousLoop) 0 1 :=
   loopLength_eq_riemannianCurveLength g γ.toContinuousLoop (γ.isLipschitz g)
 
 omit boundarylessI connectedQ in
@@ -1083,7 +1085,7 @@ theorem isLipschitzLoop_metric_iff (g h : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) : IsLipschitzLoop g γ ↔ IsLipschitzLoop h γ := by
   simpa only [IsLipschitzLoop] using
     DifferentialGeometry.lipschitz_iff_of_compact_riemannianMetric g h
-      (fun θ : Surgery.Topology.Circle => γ θ)
+      (fun θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => γ θ)
 
 omit boundarylessI connectedQ in
 theorem diskCompetitor_maps_metric_iff (g h : SmoothRiemannianMetric I Q)
@@ -1315,7 +1317,7 @@ theorem disk_annulus_gluing (g : SmoothRiemannianMetric I Q)
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace Q]
   [ChartedSpace H Q] [IsManifold I ∞ Q] finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
 theorem edist_proj_le' (x y : ℝ) :
-    edist ((x : Surgery.Topology.Circle)) ((y : Surgery.Topology.Circle)) ≤ edist x y := by
+    edist ((x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ((y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ≤ edist x y := by
   rw [edist_dist, edist_dist, dist_eq_norm, dist_eq_norm, ← AddCircle.coe_sub]
   exact ENNReal.ofReal_le_ofReal QuotientAddGroup.norm_mk_le_norm
 
@@ -1331,7 +1333,7 @@ theorem loopLength_eq_riemannianCurveLength_real'
   have hb : ∀ x y : ℝ, riemannianEDistOf g (loopLift γ x) (loopLift γ y) ≤
       ((hlip.choose : ℝ≥0) : ℝ≥0∞) * edist x y := by
     intro x y
-    have h := hlip.choose_spec (x : Surgery.Topology.Circle) (y : Surgery.Topology.Circle)
+    have h := hlip.choose_spec (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
     simp only [loopLift] at h ⊢
     exact h.trans (mul_le_mul' le_rfl (edist_proj_le' x y))
   rw [Geometry.riemannianCurveLength_eq_integral g hb 0 1]
@@ -1345,9 +1347,9 @@ private theorem riemannianCurveLength_pullbackMetricCross'
     {P : Type*} [TopologicalSpace P] [ChartedSpace H' P] [IsManifold J ∞ P]
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric J P) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), J⟯ P) (γ : ℝ → A) (a b : ℝ) :
-    Surgery.Topology.riemannianCurveLength (Diffeomorph.pullbackMetricCross g Ψ) γ a b =
-      Surgery.Topology.riemannianCurveLength g (fun t => Ψ (γ t)) a b := by
-  unfold Surgery.Topology.riemannianCurveLength
+    DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength (Diffeomorph.pullbackMetricCross g Ψ) γ a b =
+      DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (fun t => Ψ (γ t)) a b := by
+  unfold DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength
   refine congrArg sSup (congrArg Set.range (funext fun p => ?_))
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [pullbackMetricCross_riemannianEDistOf]
@@ -1383,14 +1385,14 @@ private theorem nearby_loop_annulus_standardModel_transport
       (Geometry.riemannianLoopDistance g' (Φc.comp γ₀) (Φc.comp γ₁) : ℝ) =
         loopUniformDistance g γ₀ γ₁ := by
     rw [loopUniformDistance, Geometry.riemannianLoopDistance_eq_iSup]
-    have hbdd : BddAbove (Set.range (fun θ : Surgery.Topology.Circle =>
+    have hbdd : BddAbove (Set.range (fun θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle =>
         (riemannianEDistOf g' (Φc.comp γ₀ θ) (Φc.comp γ₁ θ)).toReal)) := by
       refine ⟨(⨆ θ, riemannianEDistOf g' (Φc.comp γ₀ θ) (Φc.comp γ₁ θ)).toReal, ?_⟩
       rintro x ⟨θ, rfl⟩
       exact ENNReal.toReal_mono
         (Geometry.riemannianLoopEDist_ne_top g' (Φc.comp γ₀) (Φc.comp γ₁))
         (le_iSup (fun θ => riemannianEDistOf g' (Φc.comp γ₀ θ) (Φc.comp γ₁ θ)) θ)
-    have hfun : (fun θ : Surgery.Topology.Circle =>
+    have hfun : (fun θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle =>
           (riemannianEDistOf g' (Φc.comp γ₀ θ) (Φc.comp γ₁ θ)).toReal) =
         (fun θ => (riemannianEDistOf g (γ₀ θ) (γ₁ θ)).toReal) := by
       funext θ
@@ -1408,13 +1410,13 @@ private theorem nearby_loop_annulus_standardModel_transport
   · intro γ₀ γ₁ hl₀ hl₁ hnear
     obtain ⟨L₀, hL₀⟩ := hl₀
     obtain ⟨L₁, hL₁⟩ := hl₁
-    have hγ₀' : ∀ s t : Surgery.Topology.Circle,
+    have hγ₀' : ∀ s t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle,
         riemannianEDistOf g' (Φc.comp γ₀ s) (Φc.comp γ₀ t) ≤ (L₀ : ℝ≥0∞) * edist s t := by
       intro s t
       rw [hdist]
       simp only [Φc, ContinuousMap.comp_apply, ContinuousMap.coe_mk, Φ.symm_apply_apply]
       exact hL₀ s t
-    have hγ₁' : ∀ s t : Surgery.Topology.Circle,
+    have hγ₁' : ∀ s t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle,
         riemannianEDistOf g' (Φc.comp γ₁ s) (Φc.comp γ₁ t) ≤ (L₁ : ℝ≥0∞) * edist s t := by
       intro s t
       rw [hdist]
@@ -1426,21 +1428,21 @@ private theorem nearby_loop_annulus_standardModel_transport
         exact hnear
       exact_mod_cast h
     obtain ⟨⟨K, hK⟩, harea, _⟩ := hmain (Φc.comp γ₀) (Φc.comp γ₁) L₀ L₁ hγ₀' hγ₁' hnear'
-    have hfin (θ : Surgery.Topology.Circle) :
+    have hfin (θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
         riemannianEDistOf g' (Φc.comp γ₀ θ) (Φc.comp γ₁ θ) ≠ ⊤ := by
       refine ne_top_of_le_ne_top ?_
         (Geometry.riemannianEDist_le_loopDistance g' (Φc.comp γ₀) (Φc.comp γ₁) θ)
       rw [Geometry.riemannianLoopDistance_coe]
       exact Geometry.riemannianLoopEDist_ne_top g' (Φc.comp γ₀) (Φc.comp γ₁)
-    let Φgeo : ℝ × Surgery.Topology.Circle → P :=
+    let Φgeo : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle → P :=
       fun p => Geometry.geodesicAnnulus g' (Φc.comp γ₀) (Φc.comp γ₁) p
     have hΦgeo : Continuous Φgeo :=
       Geometry.continuous_of_riemannian_lipschitz g' (fun p q => hK p q)
     have hpairs : LipschitzWith 1 (fun p : Annulus => ((p.1 : ℝ), p.2)) := by
       simpa only [one_mul, max_self, Function.comp_apply] using
         ((LipschitzWith.subtype_val (Icc (0 : ℝ) 1)).comp
-          (LipschitzWith.prod_fst (α := Icc (0 : ℝ) 1) (β := Surgery.Topology.Circle))).prodMk
-            (LipschitzWith.prod_snd (α := Icc (0 : ℝ) 1) (β := Surgery.Topology.Circle))
+          (LipschitzWith.prod_fst (α := Icc (0 : ℝ) 1) (β := DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))).prodMk
+            (LipschitzWith.prod_snd (α := Icc (0 : ℝ) 1) (β := DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
     have hAlip : ∀ p q : Annulus,
         riemannianEDistOf g (Φ.symm (Φgeo ((p.1 : ℝ), p.2)))
           (Φ.symm (Φgeo ((q.1 : ℝ), q.2))) ≤ (K : ℝ≥0∞) * edist p q := by
@@ -1453,17 +1455,17 @@ private theorem nearby_loop_annulus_standardModel_transport
       { map := ⟨fun p => Φ.symm (Φgeo ((p.1 : ℝ), p.2)),
           Φ.symm.continuous.comp (hΦgeo.comp hpairs.continuous)⟩
         isLipschitz := ⟨K, hAlip⟩ }
-    have hA (s : Icc (0 : ℝ) 1) (θ : Surgery.Topology.Circle) :
+    have hA (s : Icc (0 : ℝ) 1) (θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
         A.map (s, θ) = Φ.symm (Φgeo ((s : ℝ), θ)) := rfl
-    have hΦc₀ (θ : Surgery.Topology.Circle) : (Φc.comp γ₀) θ = Φ (γ₀ θ) := rfl
-    have hΦc₁ (θ : Surgery.Topology.Circle) : (Φc.comp γ₁) θ = Φ (γ₁ θ) := rfl
-    have hΦgeop (p : ℝ × Surgery.Topology.Circle) :
+    have hΦc₀ (θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) : (Φc.comp γ₀) θ = Φ (γ₀ θ) := rfl
+    have hΦc₁ (θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) : (Φc.comp γ₁) θ = Φ (γ₁ θ) := rfl
+    have hΦgeop (p : ℝ × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
         Φgeo p = Geometry.geodesicAnnulus g' (Φc.comp γ₀) (Φc.comp γ₁) p := rfl
-    have h0 : ∀ θ : Surgery.Topology.Circle, A.map (⟨0, by simp⟩, θ) = γ₀ θ := by
+    have h0 : ∀ θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, A.map (⟨0, by simp⟩, θ) = γ₀ θ := by
       intro θ
       rw [hA ⟨0, by simp⟩ θ, hΦgeop, Geometry.geodesicAnnulus_zero, hΦc₀ θ,
         Φ.symm_apply_apply]
-    have h1 : ∀ θ : Surgery.Topology.Circle, A.map (⟨1, by simp⟩, θ) = γ₁ θ := by
+    have h1 : ∀ θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, A.map (⟨1, by simp⟩, θ) = γ₁ θ := by
       intro θ
       rw [hA ⟨1, by simp⟩ θ, hΦgeop,
         Geometry.geodesicAnnulus_one g' (Φc.comp γ₀) (Φc.comp γ₁) θ (hfin θ),
@@ -1512,7 +1514,7 @@ private theorem nearby_loop_annulus_standardModel_transport
       filter_upwards [isOpen_interior.mem_nhds hz] with w hw
       have hwmem : w ∈ annulusRectangle := interior_subset hw
       rw [annulusExtension_agrees A.map hwmem,
-        hA ⟨w.re, hwmem.1⟩ (w.im : Surgery.Topology.Circle), hΦgeop, Geometry.cylinderLift,
+        hA ⟨w.re, hwmem.1⟩ (w.im : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle), hΦgeop, Geometry.cylinderLift,
         hΦgeop]
     have hgeo : Geometry.cylinderArea g' Φgeo =
         Geometry.geodesicAnnulusArea g' (Φc.comp γ₀) (Φc.comp γ₁) := by
@@ -1598,7 +1600,7 @@ theorem rfs_disk_competitor_exists (g : SmoothRiemannianMetric I Q)
     exact hL' z w
   · intro θ
     have hb : u (DifferentialGeometry.Topology.diskBoundary θ) = γ' θ :=
-      congrArg (fun f : C(Surgery.Topology.Circle, c.Q) => f θ) htrace
+      congrArg (fun f : C(DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, c.Q) => f θ) htrace
     change Φ.symm (u (diskBoundary θ)) = γ θ
     rw [show diskBoundary θ = DifferentialGeometry.Topology.diskBoundary θ from rfl, hb]
     change Φ.symm (Φ (γ θ)) = γ θ
@@ -1606,7 +1608,7 @@ theorem rfs_disk_competitor_exists (g : SmoothRiemannianMetric I Q)
 
 omit finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
-private theorem norm_toCircle_sub_one_le (x : Surgery.Topology.Circle) :
+private theorem norm_toCircle_sub_one_le (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
     ‖(AddCircle.toCircle x : ℂ) - 1‖ ≤ (2 * Real.pi) * ‖x‖ := by
   have hp : 0 < 2 * Real.pi := mul_pos (by norm_num) Real.pi_pos
   rw [mul_comm (2 * Real.pi), ← div_le_iff₀ hp]
@@ -1855,7 +1857,7 @@ theorem diskArea_lipschitz_comp (g : SmoothRiemannianMetric I Q)
       exact mul_nonneg (sq_nonneg (L : ℝ)) (parametricJacobian_nonneg g _ _ _)
     · by_cases hE : Module.finrank ℝ E = 0
       · let : Subsingleton H :=
-          subsingleton_of_subsingleton_model I (Module.finrank_zero_iff.mp hE)
+          DifferentialGeometry.RicciFlow.Extinction.Width.subsingleton_of_subsingleton_model I (Module.finrank_zero_iff.mp hE)
         have hconstU : diskExtension u.map =ᶠ[𝓝 z] (fun _ => diskExtension u.map z) := by
           filter_upwards [hzU.continuousAt
             ((chartAt H (diskExtension u.map z)).open_source.mem_nhds
@@ -1937,4 +1939,4 @@ theorem diskArea_lipschitz_comp (g : SmoothRiemannianMetric I Q)
 
 end Composition
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Geometry.Measure
