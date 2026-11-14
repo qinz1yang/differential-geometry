@@ -21,7 +21,7 @@ variable {N M : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
-private theorem comparison_jets_eq_on_overlap
+private theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.comparison_jets_eq_on_overlap
     {h₁ h₂ : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {K : Set N}
     {l a s b : ℝ} (hla : l ≤ a) (hsb : s ≤ b)
@@ -34,7 +34,7 @@ private theorem comparison_jets_eq_on_overlap
   exact DifferentialGeometry.Geometry.Metric.MetricComparisonOn.jet_eq_on_overlap
     hla hsb C₁ C₂ heq
 
-private theorem nonempty_metricComparisonOn_glue
+private theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.nonempty_metricComparisonOn_glue
     {h₁ h₂ : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {K : Set N}
     {l a c s b : ℝ} (hla : l ≤ a) (hac : a < c) (hcs : c < s) (hsb : s ≤ b)
@@ -47,7 +47,7 @@ private theorem nonempty_metricComparisonOn_glue
   exact DifferentialGeometry.Geometry.Metric.MetricComparisonOn.glue
     hla hac hcs hsb C₁ C₂ heq
 
-private theorem nonempty_metricComparisonOn_congr_reference
+private theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.nonempty_metricComparisonOn_congr_reference
     {h h' : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M}
     {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
@@ -64,6 +64,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
+
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 private theorem backwardExtension_of_overlapping_flow
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}

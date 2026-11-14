@@ -31,7 +31,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
 
-theorem one_le_radiusConstant {eps C1 C2 : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_radiusConstant {eps C1 C2 : ℝ} (W : SpatialCanonicalWitness g eps C1 C2 x) :
     1 ≤ C1 := by
   have hsq : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr W.Q_pos
   have h := W.radius_lower.trans W.radius_upper
@@ -45,6 +45,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 namespace OrientedThreeStage.ClosedSlab
 

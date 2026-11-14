@@ -168,7 +168,9 @@ theorem boundedAtDistanceShell_of_modelCurvatureBound_of_coneBlowupLimitRealizat
   exact boundedAtDistanceShell_of_smallScale_of_coneBlowupLimitRealization
     ⟨e, r, he, hr, fun eps hp hle X => hb eps hp hle sigma hsigma Phi hPhi X⟩ h
 
-private def emptyConeChart :
+open DifferentialGeometry.Geometry.Riemannian
+
+private def _root_.DifferentialGeometry.Geometry.Riemannian.emptyConeChart :
     ConeChart (euclideanMetric (E := ThreeSpace)) (∅ : Set ThreeSpace) where
   surface := EuclideanSpace ℝ (Fin 2)
   metric := euclideanMetric (E := EuclideanSpace ℝ (Fin 2))
@@ -190,18 +192,18 @@ private def emptyConeChart :
   target_eq := rfl
   radial_metric := fun z hz => absurd hz (by simp)
 
-theorem exists_coneChart_not_exists_metricScalarAt_ne_zero :
+theorem _root_.DifferentialGeometry.Geometry.Riemannian.exists_coneChart_not_exists_metricScalarAt_ne_zero :
     ∃ (g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace) (U : Set ThreeSpace),
       Nonempty (ConeChart g U) ∧ ¬ ∃ x ∈ U, metricScalarAt g x ≠ 0 :=
   ⟨euclideanMetric (E := ThreeSpace), ∅, ⟨⟨emptyConeChart⟩, by simp⟩⟩
 
-theorem exists_metricScalarAt_ne_zero :
+theorem _root_.DifferentialGeometry.Geometry.Riemannian.exists_metricScalarAt_ne_zero :
     ∃ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace, ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
   ⟨Geometry.Neck.StandardCap.metric, 0, by
     rw [Geometry.Neck.StandardCap.metricScalarAt_zero]
     norm_num⟩
 
-theorem exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
+theorem _root_.DifferentialGeometry.Geometry.Riemannian.exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
     ∃ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace,
       (∀ x : ThreeSpace, metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := ThreeSpace) g x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel) (M := ThreeSpace)) ∧
@@ -212,7 +214,7 @@ theorem exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
       rw [Geometry.Neck.StandardCap.metricScalarAt_zero]
       norm_num⟩
 
-theorem exists_metricScalarAt_ne_zero_of_finiteHorn {W : Type u} [MetricSpace W]
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_metricScalarAt_ne_zero_of_finiteHorn {W : Type u} [MetricSpace W]
     [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) :
     ∃ x : W, metricScalarAt g x ≠ 0 := by

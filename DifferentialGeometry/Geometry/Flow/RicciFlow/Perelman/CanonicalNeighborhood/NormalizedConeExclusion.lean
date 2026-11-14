@@ -22,7 +22,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private theorem intrinsic_end_cone_solution_exclusion
+private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.intrinsic_end_cone_solution_exclusion
     (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
     (W : TopologicalSpace.Opens L.M) (hW : PathConnectedSpace W) :
     let _ : PathConnectedSpace W := hW
