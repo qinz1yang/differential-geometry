@@ -52,7 +52,7 @@ end RealProduct
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle
 open DifferentialGeometry.Geometry.Connection
@@ -135,6 +135,6 @@ theorem curvDerivNorm_le_product_real_of_inner_eq
 
 end RealProduct
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

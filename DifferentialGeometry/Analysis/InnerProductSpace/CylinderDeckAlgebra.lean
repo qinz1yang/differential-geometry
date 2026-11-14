@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 local notation "CylinderAmbient" => EuclideanSpace ℝ (Fin 3)
 local notation "SphereTwo" => Metric.sphere (0 : CylinderAmbient) 1
@@ -75,6 +75,6 @@ theorem cylinderDeck_antipodal_comp_reflection_fixes_central
   rw [hA]
   simp only [LinearIsometryEquiv.coe_neg, neg_neg, neg_zero]
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Analysis.InnerProductSpace
 
 end

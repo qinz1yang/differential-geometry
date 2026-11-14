@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u uE uH
 
@@ -290,6 +290,6 @@ theorem exists_spatialRescaledPointedSeq_approximate_opposite_rays
 
 end IntrinsicArms
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Comparison.Toponogov
 
 end

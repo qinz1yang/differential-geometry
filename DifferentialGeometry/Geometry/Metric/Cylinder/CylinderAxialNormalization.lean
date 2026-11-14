@@ -11,8 +11,9 @@ set_option autoImplicit false
 noncomputable section
 
 open scoped EuclideanSpace
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 open Bundle Manifold
 open DifferentialGeometry.Geometry
@@ -81,11 +82,11 @@ theorem cylinderAxialScale_pullback_doubleSphereCylinderMetric :
   rw [doubleSphereCylinderMetric, DifferentialGeometry.Diffeomorph.pullbackMetric_trans,
     _root_.Diffeomorph.self_trans_symm, DifferentialGeometry.Diffeomorph.pullbackMetric_refl]
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Cylinder
 
 namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 open scoped Manifold ContDiff
 
 theorem doubleSphereCylinderMetric_inner (y : SpatialNeckSphere) (s : ℝ)
@@ -135,7 +136,7 @@ theorem doubleSphereCylinderMetric_inner (y : SpatialNeckSphere) (s : ℝ)
 
 end DifferentialGeometry.Geometry.Metric.Cylinder
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 theorem cylinderAxialScale_normalized_doubleSphereCylinderMetric :
     scaleMetric (1 / 2) (by norm_num)
@@ -147,6 +148,6 @@ theorem cylinderAxialScale_normalized_doubleSphereCylinderMetric :
   simp only [scaleMetric_inner]
   norm_num
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Cylinder
 
 end

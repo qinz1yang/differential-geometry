@@ -116,7 +116,7 @@ theorem uniform_on_compact_of_restricted_chart_bounds
 
 end DifferentialGeometry.Geometry.Metric
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
@@ -139,4 +139,4 @@ theorem exists_precompact_bounded_comparison_open
   exact DifferentialGeometry.Geometry.Metric.exists_precompact_bounded_open_of_isCompact
     (I := I) g hg p hK
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric

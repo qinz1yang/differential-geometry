@@ -215,7 +215,7 @@ theorem exists_subseq_ballInjectivityRadiusDecay_of_seqBallGeometry
 end CheegerGromovCompactness
 end DifferentialGeometry
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
@@ -399,6 +399,6 @@ theorem exists_local_pointed_metric_compactness_of_seqBoundedGeometry
   exists_local_pointed_metric_compactness_of_metricCompactSeed X hcomplete hconnected
     (exists_metricCompactSeed_of_seqBoundedGeometry (I := I) X hcomplete hconnected hgeom hinj)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle _root_.Manifold Filter
 open DifferentialGeometry.Geometry.Connection
@@ -30,57 +30,30 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-local instance pointedSectionalLimitTopology : TopologicalSpace L.M := L.topology
-local instance pointedSectionalLimitCharted : ChartedSpace H L.M := L.charted
-local instance pointedSectionalLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance pointedSectionalLimitOne : IsManifold I 1 L.M :=
-  IsManifold.of_le (I := I) (M := L.M) (n := ∞) (by decide)
-local instance pointedSectionalLimitT2 : T2Space L.M := L.t2
-local instance pointedSectionalLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
-
-local instance pointedSectionalApproxTopology (k : ℕ) :
-    TopologicalSpace (X.obj k).M := (X.obj k).topology
-local instance pointedSectionalApproxCharted (k : ℕ) :
-    ChartedSpace H (X.obj k).M := (X.obj k).charted
-local instance pointedSectionalApproxSmooth (k : ℕ) :
-    IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-local instance pointedSectionalApproxOne (k : ℕ) :
-    IsManifold I 1 (X.obj k).M :=
-  IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
-local instance pointedSectionalApproxT2 (k : ℕ) :
-    T2Space (X.obj k).M := (X.obj k).t2
-local instance pointedSectionalApproxSigma (k : ℕ) :
-    SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
-
-local instance pointedSectionalSourceTopology (k : ℕ) :
-    TopologicalSpace (MetricSourceDomain (I := I) Φ k) := metricSourceDomainTopology Φ k
-local instance pointedSectionalSourceCharted (k : ℕ) :
-    ChartedSpace H (MetricSourceDomain (I := I) Φ k) := metricSourceDomainChartedSpace Φ k
-local instance pointedSectionalSourceSmooth (k : ℕ) :
-    IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := metric_source_domain_smooth Φ k
-local instance pointedSectionalSourceOne (k : ℕ) :
-    IsManifold I 1 (MetricSourceDomain (I := I) Φ k) :=
-  IsManifold.of_le (I := I) (M := MetricSourceDomain (I := I) Φ k) (n := ∞) (by decide)
-local instance pointedSectionalSourceT2 (k : ℕ) :
-    T2Space (MetricSourceDomain (I := I) Φ k) := metric_source_domain_t2 Φ k
-local instance pointedSectionalSourceSigma (k : ℕ) :
-    SigmaCompactSpace (MetricSourceDomain (I := I) Φ k) :=
-  metric_source_domain_sigma_compact Φ k (PointedRiemannianConvergenceMaps.isSigmaCompact_source Φ k)
-
-local instance pointedSectionalTargetTopology (k : ℕ) :
-    TopologicalSpace (MetricTargetDomain (I := I) Φ k) := metricTargetDomainTopology Φ k
-local instance pointedSectionalTargetCharted (k : ℕ) :
-    ChartedSpace H (MetricTargetDomain (I := I) Φ k) := metricTargetDomainChartedSpace Φ k
-local instance pointedSectionalTargetSmooth (k : ℕ) :
-    IsManifold I ∞ (MetricTargetDomain (I := I) Φ k) := metric_target_domain_smooth Φ k
-local instance pointedSectionalTargetOne (k : ℕ) :
-    IsManifold I 1 (MetricTargetDomain (I := I) Φ k) :=
-  IsManifold.of_le (I := I) (M := MetricTargetDomain (I := I) Φ k) (n := ∞) (by decide)
-local instance pointedSectionalTargetT2 (k : ℕ) :
-    T2Space (MetricTargetDomain (I := I) Φ k) := metric_target_domain_t2 Φ k
-local instance pointedSectionalTargetSigma (k : ℕ) :
-    SigmaCompactSpace (MetricTargetDomain (I := I) Φ k) :=
-  metric_target_domain_sigma_compact Φ k (PointedRiemannianConvergenceMaps.isSigmaCompact_target Φ k)
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalLimitTopology
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalLimitCharted
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalLimitSmooth
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalLimitOne
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalLimitT2
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalLimitSigma
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalApproxTopology
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalApproxCharted
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalApproxSmooth
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalApproxOne
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalApproxT2
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalApproxSigma
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalSourceTopology
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalSourceCharted
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalSourceSmooth
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalSourceOne
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalSourceT2
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalSourceSigma
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalTargetTopology
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalTargetCharted
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalTargetSmooth
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalTargetOne
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalTargetT2
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedSectionalTargetSigma
 
 variable {Φ}
 
@@ -160,6 +133,6 @@ theorem sectional_nonnegative_in_metricCompactness
   sectional_nonnegative_in_canonicalMetricCompactness
     (inp.canonicalMetricCompactness hcomplete hconn) hsec
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

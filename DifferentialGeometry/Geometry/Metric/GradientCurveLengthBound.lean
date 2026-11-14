@@ -12,7 +12,7 @@ open Set MeasureTheory Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -61,4 +61,4 @@ theorem stay_or_exit
         simpa only [show (2 : ℝ) ^ 2 = 4 by norm_num] using hdz p hp hlt w)
       hγ h0 h0'
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric

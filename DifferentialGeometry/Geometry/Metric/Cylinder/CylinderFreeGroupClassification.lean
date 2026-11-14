@@ -11,7 +11,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 local notation "SphereAmbient" => EuclideanSpace ℝ (Fin 3)
 local notation "SphereTwo" => Metric.sphere (0 : SphereAmbient) 1
@@ -161,9 +162,9 @@ theorem cylinderFreeGroup_eq_zpowers_and_two_elements
       exact Subgroup.mem_zpowers gamma
   · exact Subgroup.zpowers_le.mpr hgamma
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Cylinder
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 
 local notation "SphereAmbient" => EuclideanSpace ℝ (Fin 3)
 local notation "SphereTwo" => Metric.sphere (0 : SphereAmbient) 1

@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Inequality
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -32,8 +32,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [I.Boundaryless] [T2Space M]
 
-local instance surfaceSquaresMeasurable : MeasurableSpace M := borel M
-local instance surfaceSquaresBorel : BorelSpace M := ⟨rfl⟩
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.surfaceSquaresMeasurable
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.surfaceSquaresBorel
 
 omit [CompleteSpace E] [IsManifold I 1 M] in
 theorem surfaceEntropy_traceFree_hessian_norm
@@ -278,4 +278,4 @@ end EntropySquares
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature

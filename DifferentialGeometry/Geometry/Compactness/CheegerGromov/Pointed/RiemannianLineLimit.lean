@@ -15,8 +15,9 @@ open scoped _root_.Topology ContDiff Manifold ENNReal
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 universe u uE uH
 
@@ -187,6 +188,6 @@ theorem exists_riemannian_line_in_rescaled_metricCompactness
       (spatialRescaledPointedSeq_complete g hg x lam hlam)
       (fun _ => inferInstance))
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

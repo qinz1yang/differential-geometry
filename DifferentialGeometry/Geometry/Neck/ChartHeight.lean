@@ -18,8 +18,9 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -81,4 +82,4 @@ theorem contMDiffOn_chartHeight {δ : ℝ} {c : neckBuffer δ → M}
     Subtype.val_injective.extend_apply]
   exact congrArg (fun y : neckBuffer δ => y.1.2) (Φ.symm_apply_apply x).symm
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck

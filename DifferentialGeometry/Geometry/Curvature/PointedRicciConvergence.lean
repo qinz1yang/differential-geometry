@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -29,45 +29,26 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-local instance pointedRicciLimitTopology : TopologicalSpace L.M := L.topology
-local instance pointedRicciLimitCharted : ChartedSpace H L.M := L.charted
-local instance pointedRicciLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance pointedRicciLimitT2 : T2Space L.M := L.t2
-local instance pointedRicciLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
-
-local instance pointedRicciApproxTopology (k : ℕ) :
-    TopologicalSpace (X.obj k).M := (X.obj k).topology
-local instance pointedRicciApproxCharted (k : ℕ) :
-    ChartedSpace H (X.obj k).M := (X.obj k).charted
-local instance pointedRicciApproxSmooth (k : ℕ) :
-    IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-local instance pointedRicciApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
-local instance pointedRicciApproxSigma (k : ℕ) :
-    SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
-
-local instance pointedRicciSourceTopology (k : ℕ) :
-    TopologicalSpace (MetricSourceDomain (I := I) Phi k) := metricSourceDomainTopology Phi k
-local instance pointedRicciSourceCharted (k : ℕ) :
-    ChartedSpace H (MetricSourceDomain (I := I) Phi k) := metricSourceDomainChartedSpace Phi k
-local instance pointedRicciSourceSmooth (k : ℕ) :
-    IsManifold I ∞ (MetricSourceDomain (I := I) Phi k) := metric_source_domain_smooth Phi k
-local instance pointedRicciSourceT2 (k : ℕ) :
-    T2Space (MetricSourceDomain (I := I) Phi k) := metric_source_domain_t2 Phi k
-local instance pointedRicciSourceSigma (k : ℕ) :
-    SigmaCompactSpace (MetricSourceDomain (I := I) Phi k) :=
-  metric_source_domain_sigma_compact Phi k (PointedRiemannianConvergenceMaps.isSigmaCompact_source Phi k)
-
-local instance pointedRicciTargetTopology (k : ℕ) :
-    TopologicalSpace (MetricTargetDomain (I := I) Phi k) := metricTargetDomainTopology Phi k
-local instance pointedRicciTargetCharted (k : ℕ) :
-    ChartedSpace H (MetricTargetDomain (I := I) Phi k) := metricTargetDomainChartedSpace Phi k
-local instance pointedRicciTargetSmooth (k : ℕ) :
-    IsManifold I ∞ (MetricTargetDomain (I := I) Phi k) := metric_target_domain_smooth Phi k
-local instance pointedRicciTargetT2 (k : ℕ) :
-    T2Space (MetricTargetDomain (I := I) Phi k) := metric_target_domain_t2 Phi k
-local instance pointedRicciTargetSigma (k : ℕ) :
-    SigmaCompactSpace (MetricTargetDomain (I := I) Phi k) :=
-  metric_target_domain_sigma_compact Phi k (PointedRiemannianConvergenceMaps.isSigmaCompact_target Phi k)
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciLimitTopology
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciLimitCharted
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciLimitSmooth
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciLimitT2
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciLimitSigma
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciApproxTopology
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciApproxCharted
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciApproxSmooth
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciApproxT2
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciApproxSigma
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciSourceTopology
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciSourceCharted
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciSourceSmooth
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciSourceT2
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciSourceSigma
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciTargetTopology
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciTargetCharted
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciTargetSmooth
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciTargetT2
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedRicciTargetSigma
 
 variable {Phi}
 
@@ -85,6 +66,6 @@ theorem pointedRicci_tendsto_of_metricCG_canonical_domains
   rw [hD] at ht
   exact ht
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

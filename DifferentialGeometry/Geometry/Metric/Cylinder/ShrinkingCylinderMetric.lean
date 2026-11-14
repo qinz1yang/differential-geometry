@@ -8,8 +8,9 @@ set_option autoImplicit false
 noncomputable section
 
 open scoped EuclideanSpace
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry
@@ -71,4 +72,4 @@ theorem scalarOneShrinkingCylinderMetric_zero :
   apply Eq.trans _ (DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner y z v w a b).symm
   ring
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Cylinder

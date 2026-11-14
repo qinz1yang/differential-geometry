@@ -14,7 +14,7 @@ open DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -67,12 +67,12 @@ private theorem gramPi_static (t : ℝ) (x₀ : M) :
   refine contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j => ?_
   exact (chartGramOnE_contDiffOn (g t) x₀ i j).mono interior_subset
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature
 
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.RicciFlow
+
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -135,7 +135,7 @@ theorem contDiffOn_chartInvGram_chartChristoffel_chartRiemann (x₀ : M) :
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -160,6 +160,6 @@ theorem chartRiemann_contDiffOn (x₀ : M) (i j k l : Fin (Module.finrank ℝ E)
   exact (DifferentialGeometry.Geometry.Curvature.contDiffOn_chartInvGram_chartChristoffel_chartRiemann
     g J hJ hgram x₀).2.2 i j k l
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature
 
 end

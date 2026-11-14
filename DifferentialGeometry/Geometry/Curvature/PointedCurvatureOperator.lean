@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle _root_.Manifold Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -26,21 +26,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
-local instance pointedOperatorLimitTopology : TopologicalSpace L.M := L.topology
-local instance pointedOperatorLimitCharted : ChartedSpace H L.M := L.charted
-local instance pointedOperatorLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance pointedOperatorLimitT2 : T2Space L.M := L.t2
-local instance pointedOperatorLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
-
-local instance pointedOperatorApproxTopology (k : ℕ) :
-    TopologicalSpace (X.obj k).M := (X.obj k).topology
-local instance pointedOperatorApproxCharted (k : ℕ) :
-    ChartedSpace H (X.obj k).M := (X.obj k).charted
-local instance pointedOperatorApproxSmooth (k : ℕ) :
-    IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-local instance pointedOperatorApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
-local instance pointedOperatorApproxSigma (k : ℕ) :
-    SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorLimitTopology
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorLimitCharted
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorLimitSmooth
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorLimitT2
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorLimitSigma
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorApproxTopology
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorApproxCharted
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorApproxSmooth
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorApproxT2
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.pointedOperatorApproxSigma
 
 theorem curvatureOperator_nonnegative_of_canonical_metricCGConvergence
     (C : MetricConvergenceData (I := I) Phi)
@@ -62,6 +57,6 @@ theorem curvatureOperator_nonnegative_of_canonical_metricCGConvergence
     exact ht
   exact DifferentialGeometry.Geometry.Curvature.curvatureOperator_nonnegative_of_pointed_canonical_convergence hc hoperator
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

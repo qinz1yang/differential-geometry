@@ -51,7 +51,7 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 open Bundle
 open DifferentialGeometry.Geometry
@@ -343,6 +343,6 @@ theorem cylinderDeck_exists_orthogonal_product :
   intro x s
   rw [hproduct, he, hb]
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Cylinder
 
 end

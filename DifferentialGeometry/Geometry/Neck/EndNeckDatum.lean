@@ -15,7 +15,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 abbrev EndNeckDatum.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev EndNeckDatum.S2 := Metric.sphere (0 : EndNeckDatum.E3) 1
 abbrev EndNeckDatum.IC := (𝓡 2).prod 𝓘(ℝ)
@@ -178,4 +179,4 @@ theorem endNeckDatum_normalizedMetric (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1
 theorem endNeckDatum_retainedSide (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (side : Bool) :
     (endNeckDatum r δ hδ hδ1 hr k side).retainedSide = side := rfl
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

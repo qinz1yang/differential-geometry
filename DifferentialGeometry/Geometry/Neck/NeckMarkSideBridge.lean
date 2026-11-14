@@ -146,6 +146,7 @@ theorem NormalizedNeck.exists_sphereMark_ne_of_scalar_eq (N : NormalizedNeck h Œ
     scale_scalar := hscalar.symm }, hy, rfl, rfl‚ü©
 
 open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Neck.StandardCap
 open DifferentialGeometry.Topology.Manifold (localDiffeomorphAt_isImmersionAtOfComplement)
 open DifferentialGeometry.CheegerGromovCompactness
 

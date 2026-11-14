@@ -104,7 +104,7 @@ theorem metric_ricci_pinching_of_relative_two_jets
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 theorem metric_ricci_pinching_eventually_of_round_convergence [CompactSpace M]
     (gSeq : ℕ → SmoothRiemannianMetric I M) (g : SmoothRiemannianMetric I M)
@@ -155,4 +155,4 @@ theorem metric_ricci_pinching_eventually_of_round_convergence [CompactSpace M]
   have hlow := (abs_le.mp hs').1
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature

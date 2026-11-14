@@ -9,7 +9,7 @@ set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Bundle Filter
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -74,4 +74,4 @@ theorem transferIsotopy_zero (g : SmoothRiemannianMetric I M) (hEnorm : IsMetric
   exact this
 
 end Complete
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Riemannian.Exponential

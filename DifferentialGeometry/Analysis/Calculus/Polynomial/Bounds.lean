@@ -9,7 +9,7 @@ public import Mathlib.Topology.Algebra.MvPolynomial
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Analysis.Calculus
 
 open scoped BigOperators
 
@@ -17,7 +17,7 @@ def polynomialCoefficientBound {σ : Type*} [Fintype σ]
     (P : MvPolynomial σ ℝ) (C : σ → ℝ) : ℝ :=
   ∑ d ∈ P.support, |P.coeff d| * ∏ i : σ, C i ^ d i
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Analysis
 
