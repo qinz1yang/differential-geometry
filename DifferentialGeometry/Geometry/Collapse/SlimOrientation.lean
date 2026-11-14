@@ -7,6 +7,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimOrientationThreshold
 
 @[expose] public section
 
