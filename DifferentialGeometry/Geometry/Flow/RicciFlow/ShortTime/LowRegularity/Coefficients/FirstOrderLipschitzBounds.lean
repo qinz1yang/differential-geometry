@@ -5948,9 +5948,9 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
       lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaDSwap
         Geometry.Connection.connectionDifferenceLowOrderPermutation CU
   let Z11 : SmoothCcTensor g 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g gT lieFirstOrderSigmaESwap
+    lieFirstOrderPiece (I := I) (M := M) g gT lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation
         TensorSpectral.deTurckLieFirstOrderKoszulMidPerm CT -
-      lieFirstOrderPiece (I := I) (M := M) g gU lieFirstOrderSigmaESwap
+      lieFirstOrderPiece (I := I) (M := M) g gU lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation
         TensorSpectral.deTurckLieFirstOrderKoszulMidPerm CU
   let Z12 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gT TensorSpectral.fourTraceCyclePerm123
@@ -6003,7 +6003,7 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
     (hConnPiece lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation).trans hCQ
   have hZ11 :
       covariantJetNormSq (I := I) (M := M) g 2 Z11 ≤ Q ^ 2 :=
-    (hConnPiece lieFirstOrderSigmaESwap TensorSpectral.deTurckLieFirstOrderKoszulMidPerm).trans hCQ
+    (hConnPiece lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation TensorSpectral.deTurckLieFirstOrderKoszulMidPerm).trans hCQ
   have hZ12 :
       covariantJetNormSq (I := I) (M := M) g 2 Z12 ≤ Q ^ 2 :=
     (hConnPiece TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))).trans hCQ

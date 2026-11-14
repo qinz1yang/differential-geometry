@@ -1384,7 +1384,7 @@ theorem deTurckLieFirstOrder_h2_tame_bound
     deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
       (connectionDifferenceSection (I := I) g₁ g₀)
   let Z11 : SmoothCcTensor g₀ 3 2 :=
-    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+    deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
       (connectionDifferenceSection (I := I) g₁ g₀)
   let Z12 : SmoothCcTensor g₀ 3 2 :=
     deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Analysis.Parabolic.TensorSpectral.fourTraceCyclePerm123
@@ -1415,7 +1415,7 @@ theorem deTurckLieFirstOrder_h2_tame_bound
   have hZ10 : jet (I := I) (M := M) g₀ 3 2 3 Z10 ≤ Ac ^ 2 :=
     hPc lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
   have hZ11 : jet (I := I) (M := M) g₀ 3 2 3 Z11 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaESwap Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+    hPc lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
   have hZ12 : jet (I := I) (M := M) g₀ 3 2 3 Z12 ≤ Ac ^ 2 :=
     hPc Analysis.Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
   have hZ13 : jet (I := I) (M := M) g₀ 3 2 3 Z13 ≤ Ac ^ 2 :=
@@ -1713,7 +1713,7 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
       (connectionDifferenceSection (I := I) g₁ g₀)
   let Z11 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
       (connectionDifferenceSection (I := I) g₁ g₀)
   let Z12 : SmoothCcTensor g₀ 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Parabolic.TensorSpectral.fourTraceCyclePerm123
@@ -1744,7 +1744,7 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
   have hZ10 : jet (I := I) (M := M) g₀ 3 2 3 Z10 ≤ Ac ^ 2 :=
     hPc lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
   have hZ11 : jet (I := I) (M := M) g₀ 3 2 3 Z11 ≤ Ac ^ 2 :=
-    hPc lieFirstOrderSigmaESwap Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+    hPc lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
   have hZ12 : jet (I := I) (M := M) g₀ 3 2 3 Z12 ≤ Ac ^ 2 :=
     hPc Analysis.Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
   have hZ13 : jet (I := I) (M := M) g₀ 3 2 3 Z13 ≤ Ac ^ 2 :=

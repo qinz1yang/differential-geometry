@@ -1191,7 +1191,7 @@ private lemma lieFirstOrder_match_p12 (g₀ g₁ : SmoothRiemannianMetric I M) (
     (D : Tensor0SSpace 3 I x) (m : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       ∑ k : Fin (Module.finrank ℝ E),
@@ -1203,7 +1203,7 @@ private lemma lieFirstOrder_match_p12 (g₀ g₁ : SmoothRiemannianMetric I M) (
               (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) (m 0) : TangentSpace I x)),
             ((Module.finBasis ℝ E) k)] := by
   classical
-  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+  refine (lieFirstOrderPiece_toModel (I := I) (M := M) g₀ g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
     (connectionDifferenceSection (I := I) g₁ g₀)
     (fun y u v => RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ y u v) x
     (fun om YZ => connectionDifferenceFib_apply_eval (I := I) g₁ g₀ x om YZ) D m).trans ?_
@@ -1338,7 +1338,7 @@ theorem lieFirstOrder_coeff_pieces_pointwise (g₀ g₁ g_bg : SmoothRiemannianM
                 (connectionDifferenceSection (I := I) g₁ g₀)
               - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
                 (connectionDifferenceSection (I := I) g₁ g₀)
-              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+              - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
                 (connectionDifferenceSection (I := I) g₁ g₀)
               - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceCyclePerm123
                 (Equiv.refl (Fin 3))

@@ -131,7 +131,7 @@ theorem asymptoticCylinder_eventually_isStrongNeckCenter
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1) :
     ∀ᶠ i in atTop, IsStrongNeckCenter F.S yStar (q (phi i)) (-tau (phi i)) epsilon := by
   have hzero : DifferentialGeometry.Diffeomorph.pullbackMetricCross L.metric e =
-      doubleSphereCylinderMetric := by
+      Geometry.Metric.Cylinder.doubleSphereCylinderMetric := by
     simpa only [htimeOne, sub_self, Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero] using
       hmetric 1 (by norm_num)
   have hscalar : metricScalarAt L.metric L.basepoint = 1 := by

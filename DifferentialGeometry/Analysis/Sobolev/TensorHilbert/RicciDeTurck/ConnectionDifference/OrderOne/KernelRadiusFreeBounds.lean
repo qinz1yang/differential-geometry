@@ -757,7 +757,7 @@ theorem deTurckLieFirstOrderCoeff_fiberNormSq_jet_le_gridWindow_of_backgroundMet
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
       (connectionDifferenceSection (I := I) g₁ g₀) with hC4_def
   set C5 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
       (connectionDifferenceSection (I := I) g₁ g₀) with hC5_def
   set C6 : SmoothCcTensor g₀ 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g₀ g₁ Analysis.Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))

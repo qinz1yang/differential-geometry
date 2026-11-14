@@ -12508,7 +12508,7 @@ private theorem lieOne_h2_rf
     deTurckLieTraceCoeffPiece (I := I) (M := M) g g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
       (connectionDifferenceSection (I := I) g₁ g)
   let Z11 : SmoothCcTensor g 3 2 :=
-    deTurckLieTraceCoeffPiece (I := I) (M := M) g g₁ lieFirstOrderSigmaESwap Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+    deTurckLieTraceCoeffPiece (I := I) (M := M) g g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
       (connectionDifferenceSection (I := I) g₁ g)
   let Z12 : SmoothCcTensor g 3 2 :=
     deTurckLieTraceCoeffPiece (I := I) (M := M) g g₁ Analysis.Parabolic.TensorSpectral.fourTraceCyclePerm123
@@ -12539,7 +12539,7 @@ private theorem lieOne_h2_rf
   have hZ10 : H2Poly (I := I) (M := M) g P 3 Kpc Z10 :=
     hPc lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
   have hZ11 : H2Poly (I := I) (M := M) g P 3 Kpc Z11 :=
-    hPc lieFirstOrderSigmaESwap Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+    hPc lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Analysis.Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
   have hZ12 : H2Poly (I := I) (M := M) g P 3 Kpc Z12 :=
     hPc Analysis.Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
   have hZ13 : H2Poly (I := I) (M := M) g P 3 Kpc Z13 :=

@@ -1031,7 +1031,7 @@ theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_allOrder_tameEnvelope
         (hpb lieFirstOrderSigmaASwap (Equiv.refl (Fin 3)))
         (hcd Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Equiv.refl (Fin 3)))
         (hcd lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation)
-        (hcd lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm)
+        (hcd lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm)
         (hcd Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3)))
         (hbg Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation)
         (hcd (Equiv.refl (Fin 4)) Geometry.Connection.connectionDifferenceLowOrderPermutation)

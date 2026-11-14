@@ -71,7 +71,7 @@ theorem deTurckLieFirstOrderCoeff_eq_lieFirstOrderPiece_sum (g₀ g₁ g_bg : Sm
             (connectionDifferenceSection (I := I) g₁ g₀)
           - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
             (connectionDifferenceSection (I := I) g₁ g₀)
-          - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+          - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
             (connectionDifferenceSection (I := I) g₁ g₀)
           - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
             (connectionDifferenceSection (I := I) g₁ g₀))
@@ -110,7 +110,7 @@ theorem deTurckLieFirstOrderCoeff_eq_lieFirstOrderPiece_sum (g₀ g₁ g_bg : Sm
               (connectionDifferenceSection (I := I) g₁ g₀)
             - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
               (connectionDifferenceSection (I := I) g₁ g₀)
-            - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+            - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
               (connectionDifferenceSection (I := I) g₁ g₀)
             - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceCyclePerm123
               (Equiv.refl (Fin 3))
@@ -769,7 +769,7 @@ theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_jetL2_perOrder_ballUnif
       (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
         (connectionDifferenceSection (I := I) g₁ g₀)))
     (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
         (connectionDifferenceSection (I := I) g₁ g₀)))
     (iteratedCovGrad (I := I) g₀ 3 2 i
       (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
@@ -809,7 +809,7 @@ theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_jetL2_perOrder_ballUnif
           (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
             (connectionDifferenceSection (I := I) g₁ g₀))
         - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
             (connectionDifferenceSection (I := I) g₁ g₀))
         - iteratedCovGrad (I := I) g₀ 3 2 i
           (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
@@ -852,7 +852,7 @@ theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_jetL2_perOrder_ballUnif
         (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
           (connectionDifferenceSection (I := I) g₁ g₀))
       - iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
           (connectionDifferenceSection (I := I) g₁ g₀))
       - iteratedCovGrad (I := I) g₀ 3 2 i
         (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
@@ -889,7 +889,7 @@ theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_jetL2_perOrder_ballUnif
   have h8 := hpb lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
   have h9 := hcd Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Equiv.refl (Fin 3))
   have h10 := hcd lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
-  have h11 := hcd lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+  have h11 := hcd lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
   have h12 := hcd Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
   have h13 := hbg Spectral.ricciQuadraticPermutationSwapBlocks Geometry.Connection.connectionDifferenceLowOrderPermutation
   have h14 := hcd (Equiv.refl (Fin 4)) Geometry.Connection.connectionDifferenceLowOrderPermutation
@@ -1019,7 +1019,7 @@ theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_riemannianFiberNormSq_o
     (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
       (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
   set C5 := (show TensorRSSpace 3 2 I x from
-    (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+    (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
       (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
   set C6 := (show TensorRSSpace 3 2 I x from
     (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
@@ -1045,7 +1045,7 @@ theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_riemannianFiberNormSq_o
   have e8 := hpb lieFirstOrderSigmaASwap
   have e9 := hcd Spectral.ricciQuadraticPermutationCycleZeroThreeOneTwo (Equiv.refl (Fin 3))
   have e10 := hcd lieFirstOrderSigmaDSwap Geometry.Connection.connectionDifferenceLowOrderPermutation
-  have e11 := hcd lieFirstOrderSigmaESwap Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
+  have e11 := hcd lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation Parabolic.TensorSpectral.deTurckLieFirstOrderKoszulMidPerm
   have e12 := hcd Parabolic.TensorSpectral.fourTraceCyclePerm123 (Equiv.refl (Fin 3))
   have e14 := hcd (Equiv.refl (Fin 4)) Geometry.Connection.connectionDifferenceLowOrderPermutation
   linarith [houter1, houter2, houter3, hblkB, hblkC, hbg, hΛc_nn, hΛb_nn, hΛbg_nn]
