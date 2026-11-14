@@ -25,7 +25,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {X : FlowSequence.{u}} {depthBound : ℝ}
 
-private theorem hasDerivAt_of_uniformly_converging_ricciCoefficients
+private theorem _root_.DifferentialGeometry.Geometry.Neck.hasDerivAt_of_uniformly_converging_ricciCoefficients
     {a b t : ℝ} (hat : a < t) (htb : t < b)
     (f r : ℕ → ℝ → ℝ) (g R : ℝ → ℝ)
     (hderiv : ∃ i0 : ℕ, ∀ i : ℕ, i0 ≤ i → ∀ s ∈ Set.Icc a b,
@@ -100,7 +100,7 @@ theorem slabComparison_metric_hasDerivAt
       Tendsto (fun i => f i s) atTop (𝓝 ((g s).inner x v w)) := by
     intro s hs
     exact slabComparison_metricCoeff_tendsto L hle hcomp hab hsub x v w hs
-  exact hasDerivAt_of_uniformly_converging_ricciCoefficients hat htb f
+  exact _root_.DifferentialGeometry.Geometry.Neck.hasDerivAt_of_uniformly_converging_ricciCoefficients hat htb f
     (mappedRicciCoefficient L k x v w) (fun s => (g s).inner x v w)
     (fun s => ricciTensor (I := ThreeSpaceModel) (g s) x v w) hderiv hvalue
     (slabComparison_ricciCoeff_tendstoUniformlyOn L hle hk hcomp hab hsub x v w)

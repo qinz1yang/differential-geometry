@@ -24,7 +24,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private theorem metric_lower_of_quarter_comparison (a b : ℝ)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.metric_lower_of_quarter_comparison (a b : ℝ)
     (ha : 0 ≤ a) (h : (1 - (1 / 4 : ℝ)) * a ≤ b) : a ≤ (2 : ℝ) ^ 2 * b := by
   linarith only [h, ha]
 
@@ -77,7 +77,7 @@ theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
     change (1 - (1 / 4 : ℝ)) * (L.S.base.metric 0).inner z v v ≤
       (Q.S.base.metric 0).inner (F.map i z)
         (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) at hh
-    exact metric_lower_of_quarter_comparison _ _
+    exact _root_.DifferentialGeometry.Geometry.Neck.metric_lower_of_quarter_comparison _ _
       (HasCurvDerivBound.inner_self_nonneg (I := ThreeSpaceModel) (L.S.base.metric 0) z v) hh
   have hcapture := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
     (L.S.base.metric 0) (Q.S.base.metric 0) (F.partialDiffeomorph i)

@@ -18,7 +18,7 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem finiteHorn_arm_subsequence_eq_endRay
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_arm_subsequence_eq_endRay
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ a : EndRay H.endpoint, ∀ r : ℝ,
       0 < r → r < min a.length d → ∀ i : ℕ,

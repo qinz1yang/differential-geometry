@@ -17,7 +17,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_complete_metric_extension_with_injectivity_of_normalizedNeck
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_complete_metric_extension_with_injectivity_of_normalizedNeck
     {K ρ : ℝ} (hρ : 0 < ρ) (hρpow : ρ ^ 4 * K ≤ 1) :
     ∃ η : ℝ, 0 < η ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

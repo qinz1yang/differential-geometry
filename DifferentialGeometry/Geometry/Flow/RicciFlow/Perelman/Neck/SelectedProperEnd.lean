@@ -10,8 +10,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_proper_neck_end_of_infinite_updates
@@ -115,4 +116,4 @@ theorem exists_proper_neck_end_of_finite_updates
       point neck hcontrolled hband
   exact ⟨i, t, ht, hlabelt, Θ, hsm, hi, hp, he, hr, hinitial, hb, hscalar⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

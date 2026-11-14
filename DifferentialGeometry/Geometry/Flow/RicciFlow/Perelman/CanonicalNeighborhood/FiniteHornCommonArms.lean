@@ -17,7 +17,7 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem exists_finiteHorn_common_arms_depth :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_common_arms_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ target middle : ℕ,
         closure (H.subend target) ⊆ H.subend middle ∧
@@ -41,7 +41,7 @@ theorem exists_finiteHorn_common_arms_depth :
               ∀ u ∈ Icc (0 : ℝ) 1, ∀ v ∈ Icc (0 : ℝ) 1,
                 dist (c u) (c v) = |u - v| * dist (arm 0 n s) (arm 1 n t) := by
   classical
-  obtain ⟨H₀, hH₀, hmin⟩ := exists_finiteHorn_deep_minimizer_depth (W := W)
+  obtain ⟨H₀, hH₀, hmin⟩ := _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimizer_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth outer
   obtain ⟨middle, hmiddle, hconnect⟩ := hmin g H hdepth outer
@@ -126,7 +126,7 @@ theorem exists_finiteHorn_common_arms_depth :
   exact hconnect (arm 0 n s) (harmMem 0 n s hs) (arm 1 n t) (harmMem 1 n t ht)
 
 omit [SigmaCompactSpace W] in
-theorem finiteHorn_common_arms_of_endRay_dist_lt_sum
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_common_arms_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (hsave : ∀ a b : EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
@@ -153,8 +153,8 @@ theorem finiteHorn_common_arms_of_endRay_dist_lt_sum
                 dist (c u) (c v) = |u - v| * dist (arm 0 n s) (arm 1 n t) := by
   classical
   intro outer
-  obtain ⟨middle, hmiddle, hconnect⟩ := finiteHorn_deep_minimizers_of_endRay_dist_lt_sum g H hsave outer
-  obtain ⟨target, htarget, harmpair⟩ := finiteHorn_deep_minimizers_of_endRay_dist_lt_sum g H hsave middle
+  obtain ⟨middle, hmiddle, hconnect⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_minimizers_of_endRay_dist_lt_sum g H hsave outer
+  obtain ⟨target, htarget, harmpair⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_minimizers_of_endRay_dist_lt_sum g H hsave middle
   refine ⟨target, middle, htarget, hmiddle, ?_⟩
   intro p hp
   obtain ⟨d, hd, hdL, htail⟩ := H.cofinal_axial target

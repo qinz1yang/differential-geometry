@@ -24,7 +24,7 @@ universe u
 open _root_.Manifold _root_.Bundle in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem exists_riemannianEDistOf_eq_of_lt {E : Type*} [NormedAddCommGroup E]
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_riemannianEDistOf_eq_of_lt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M]
@@ -60,7 +60,7 @@ private theorem exists_riemannianEDistOf_eq_of_lt {E : Type*} [NormedAddCommGrou
   rw [ENNReal.ofReal_sub b ha]
   exact lt_tsub_iff_left.mpr hsum
 
-private theorem ball_subset_image_closedBall_of_spatialNeck {M : Type u} [TopologicalSpace M]
+private theorem _root_.DifferentialGeometry.Geometry.Neck.ball_subset_image_closedBall_of_spatialNeck {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {v : M} (nk : SpatialNeck g eps v)
     (z : Cylinder) {R : ℝ} (hR : 0 < R) (hz : |z.2| + R < eps⁻¹) :
@@ -291,7 +291,7 @@ private theorem ball_volume_near_tube {P : OrientedThreeStage.{u}} {g : P.Metric
     rw [lt_inv_comm₀ (by norm_num) nk.eps_pos]
     linarith
   have hz₀abs : |z₀.2| ≤ 1 := abs_le.mpr ⟨by linarith [hz₀.2.1], hz₀.2.2⟩
-  have hcapture := ball_subset_image_closedBall_of_spatialNeck nk z₀ one_pos
+  have hcapture := _root_.DifferentialGeometry.Geometry.Neck.ball_subset_image_closedBall_of_spatialNeck nk z₀ one_pos
     (by linarith : |z₀.2| + 1 < eps⁻¹)
   have hminus : 0 < 1 - eps := by linarith [nk.eps_pos]
   have hsqrt1 : 1 / 2 ≤ Real.sqrt (1 - eps) := by
@@ -334,7 +334,7 @@ private theorem ball_volume_near_tube {P : OrientedThreeStage.{u}} {g : P.Metric
         ring
     _ ≤ _ := hvolw
 
-private theorem cap_constant_le {A B σ Q D s r ν : ℝ} (hApos : 0 < A) (hBpos : 0 < B)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.cap_constant_le {A B σ Q D s r ν : ℝ} (hApos : 0 < A) (hBpos : 0 < B)
     (hQ : 0 < Q) (hν : 0 < ν) (hr : 0 < r) (hDpos : 0 < D) (hσ : 0 < σ)
     (hDQ : D * Real.sqrt Q ≤ 2 * A) (hsσ : σ / Real.sqrt Q ≤ s) :
     Real.exp (-(12 * A * Real.sqrt B)) * ν * σ ^ 3 / (64 * A ^ 3) * r ^ 3 ≤
@@ -426,7 +426,7 @@ private theorem ball_volume_of_cap {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hsD : s ≤ D / 2 := min_le_right _ _
   have hsle : s ≤ δ := min_le_left _ _
   have hDw : ENNReal.ofReal D ≤ riemannianEDistOf g x w := hDtube w hwT
-  obtain ⟨w', hxw', hw'w⟩ := exists_riemannianEDistOf_eq_of_lt g (x := x) (w := w)
+  obtain ⟨w', hxw', hw'w⟩ := _root_.DifferentialGeometry.Geometry.Neck.exists_riemannianEDistOf_eq_of_lt g (x := x) (w := w)
     (a := D - s) (b := D + δ) (by linarith)
     ((ENNReal.ofReal_le_ofReal (by linarith)).trans hDw) hwlt
   have hsub : riemannianBallOf g w' s ⊆ riemannianBallOf g x D := by
@@ -480,7 +480,7 @@ private theorem ball_volume_of_cap {P : OrientedThreeStage.{u}} {g : P.Metric}
             have h2 : 10000 / Real.sqrt (metricScalarAt g x) =
                 2 * (5000 / Real.sqrt (metricScalarAt g x)) := by ring
             linarith
-  have hreal := cap_constant_le hApos hBpos hQ hν hr hDpos hσ hDQ hsσ
+  have hreal := _root_.DifferentialGeometry.Geometry.Neck.cap_constant_le hApos hBpos hQ hν hr hDpos hσ hDQ hsσ
   have hc0 : 0 ≤ Real.exp (-(3 * Real.sqrt (max C2 1 * metricScalarAt g x) *
       ((3 - 1 : ℕ) : ℝ) * D)) * (r / (2 * D)) ^ 3 :=
     mul_nonneg (Real.exp_pos _).le

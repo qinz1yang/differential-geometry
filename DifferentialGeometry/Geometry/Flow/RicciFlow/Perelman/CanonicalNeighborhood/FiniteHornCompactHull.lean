@@ -18,7 +18,7 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W]
 
-theorem finiteHorn_exists_compact_near_minimizing_hull
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_compact_near_minimizing_hull
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (i : ℕ)
     {A B : Set W} (hA : IsCompact A) (hB : IsCompact B)
     (hgap : ∀ x ∈ A, ∀ y ∈ B,
@@ -35,7 +35,7 @@ theorem finiteHorn_exists_compact_near_minimizing_hull
 
 variable [SigmaCompactSpace W]
 
-theorem exists_finiteHorn_compact_connectors_depth :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_connectors_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ inner : ℕ,
         closure (H.subend inner) ⊆ H.subend outer ∧
@@ -48,11 +48,11 @@ theorem exists_finiteHorn_compact_connectors_depth :
               ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
                 dist (gamma s) (gamma t) = |s - t| * dist x y := by
   obtain ⟨Hsave, hHsave, hsave⟩ := DifferentialGeometry.Geometry.Comparison.exists_no_endpoint_shortcut_depth (W := W)
-  obtain ⟨Hmin, hHmin, hmin⟩ := exists_finiteHorn_deep_minimizer_depth (W := W)
+  obtain ⟨Hmin, hHmin, hmin⟩ := _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimizer_depth (W := W)
   refine ⟨max Hsave Hmin, hHsave.trans_le (le_max_left _ _), ?_⟩
   intro g H hdepth outer
   obtain ⟨j, hj, hconnect⟩ := hmin g H ((le_max_right _ _).trans hdepth) outer
-  obtain ⟨d, hd, hrays⟩ := finiteHorn_exists_intrinsic_endRay_near_endpoint g H
+  obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
   obtain ⟨k, hk⟩ := finiteHorn_subend_radial_small g H hd
   have hmono : Antitone H.subend := antitone_nat_of_succ_le H.nested
   refine ⟨max j k, (closure_mono (hmono (le_max_left j k))).trans hj, ?_⟩
@@ -70,7 +70,7 @@ theorem exists_finiteHorn_compact_connectors_depth :
     have h := hsave g H ((le_max_left _ _).trans hdepth) a b
     rwa [ha, hb, ← haRad, ← hbRad] at h
   obtain ⟨eps, heps, K, hK, htrap⟩ :=
-    finiteHorn_exists_compact_near_minimizing_hull g H outer hA hB hgap
+    _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_compact_near_minimizing_hull g H outer hA hB hgap
   refine ⟨K, hK, ?_⟩
   intro x hx y hy
   obtain ⟨gamma, hstart, hend, hsmooth, hmem, hdist⟩ :=

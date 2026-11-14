@@ -11,9 +11,10 @@ noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_proper_neck_product_of_fresh_slabs_eq_on_first_slab
@@ -172,4 +173,4 @@ theorem scalar_le_on_first_slab_of_original_base_bound
   exact (scalar_le_on_first_slab_of_neck_product nk P Theta hfirst hcontrolled z t ht).trans
     (mul_le_mul_of_nonneg_left (hB p hp) (by have := nk.eps_pos; positivity))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

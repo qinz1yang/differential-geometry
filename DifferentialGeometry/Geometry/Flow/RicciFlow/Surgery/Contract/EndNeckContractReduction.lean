@@ -13,8 +13,9 @@ open Set Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -24,13 +25,13 @@ def cylinderAxialReflectionShift (c : ℝ) : PartialDiffeomorph CylinderModel Cy
 
 theorem cylinderAxialReflectionShift_source (c : ℝ) :
     (cylinderAxialReflectionShift c).source = Set.univ := by
-  rw [cylinderAxialReflectionShift, PartialDiffeomorph.trans_source]
+  rw [cylinderAxialReflectionShift, _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.PartialDiffeomorph.trans_source]
   simp [cylinderAxialReflection, cylinderAxialShift]
 
 @[simp]
 theorem cylinderAxialReflectionShift_apply (c : ℝ) (y : Cylinder) :
     cylinderAxialReflectionShift c y = (y.1, c - y.2) := by
-  rw [cylinderAxialReflectionShift, PartialDiffeomorph.trans_apply,
+  rw [cylinderAxialReflectionShift, _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.PartialDiffeomorph.trans_apply,
     cylinderAxialReflection_apply]
   simp only [cylinderAxialShift, sub_eq_add_neg, add_comm]
 
@@ -85,7 +86,7 @@ theorem not_cylinderCoOriented_cylinderAxialReflectionShift (c : ℝ) :
 theorem cylinderAxialReflectionShift_trans_reflection_apply (c : ℝ) (y : Cylinder) :
     (cylinderAxialReflectionShift c).trans cylinderAxialReflection y =
       cylinderAxialShift (-c) y := by
-  rw [PartialDiffeomorph.trans_apply, cylinderAxialReflectionShift_apply,
+  rw [_root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.PartialDiffeomorph.trans_apply, cylinderAxialReflectionShift_apply,
     cylinderAxialReflection_apply]
   apply Prod.ext
   · rfl
@@ -97,12 +98,13 @@ theorem cylinderAxialReflectionShift_zero (y : Cylinder) :
   rw [cylinderAxialReflectionShift_apply, cylinderAxialReflection_apply]
   simp
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 

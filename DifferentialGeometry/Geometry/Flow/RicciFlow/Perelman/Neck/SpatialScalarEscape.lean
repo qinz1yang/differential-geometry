@@ -8,8 +8,9 @@ public import DifferentialGeometry.Topology.Compactness.SublevelEscape
 open Set Manifold Filter
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -80,4 +81,4 @@ theorem eventually_disjoint_spatial_neck_central_band_of_midpoint_avoids_earlier
     (lt_inv_comm₀ (by norm_num) (neck n).eps_pos).mpr (by linarith)
   exact ⟨hq, by constructor <;> linarith [ht.1, ht.2]⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

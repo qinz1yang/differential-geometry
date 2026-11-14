@@ -24,7 +24,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
 
 variable [SigmaCompactSpace W]
 
-theorem exists_finiteHorn_deep_minimizer_depth :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimizer_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ i : ℕ, ∃ j : ℕ, closure (H.subend j) ⊆ H.subend i ∧
         ∀ x ∈ H.subend j, ∀ y ∈ H.subend j,
@@ -38,7 +38,7 @@ theorem exists_finiteHorn_deep_minimizer_depth :
   intro g H hdepth i
   let : IsManifold ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
   let : T2Space (TangentBundle ThreeSpaceModel W) := inferInstance
-  obtain ⟨d, hd, hrays⟩ := finiteHorn_exists_intrinsic_endRay_near_endpoint g H
+  obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
   obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H i
   obtain ⟨j, hj⟩ := finiteHorn_subend_radial_small g H (lt_min hd (by positivity : 0 < delta / 8))
   obtain ⟨k, hk⟩ := ((tendsto_order.1 H.cut_height_zero).2 _ (H.cut_height_mem i).1).exists
@@ -128,7 +128,7 @@ theorem exists_finiteHorn_deep_minimizer_depth :
     Geometry.exists_smooth_minimizer_with_subinterval_lengths g hK heta hfinite htrap
   let L : ℝ≥0 := ⟨dist x y, dist_nonneg⟩
   have hLip : LipschitzOnWith L gamma (Icc (0 : ℝ) 1) := by
-    apply lipschitzOnWith_of_subinterval_lengths (L := L) g H
+    apply _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.lipschitzOnWith_of_subinterval_lengths (L := L) g H
       hsmooth dist_nonneg le_rfl
     intro s hs t ht
     simpa only [H.edist_eq_ofReal_dist] using hsub s hs t ht
@@ -162,7 +162,7 @@ theorem exists_finiteHorn_deep_minimizer_depth :
   linarith
 
 omit [SigmaCompactSpace W] in
-theorem finiteHorn_deep_minimizers_of_endRay_dist_lt_sum
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_minimizers_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (hsave : ∀ a b : EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
@@ -182,7 +182,7 @@ theorem finiteHorn_deep_minimizers_of_endRay_dist_lt_sum
   intro i
   let : IsManifold ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
   let : T2Space (TangentBundle ThreeSpaceModel W) := inferInstance
-  obtain ⟨d, hd, hrays⟩ := finiteHorn_exists_intrinsic_endRay_near_endpoint g H
+  obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
   obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H i
   obtain ⟨j, hj⟩ := finiteHorn_subend_radial_small g H (lt_min hd (by positivity : 0 < delta / 8))
   obtain ⟨k, hk⟩ := ((tendsto_order.1 H.cut_height_zero).2 _ (H.cut_height_mem i).1).exists
@@ -272,7 +272,7 @@ theorem finiteHorn_deep_minimizers_of_endRay_dist_lt_sum
     Geometry.exists_smooth_minimizer_with_subinterval_lengths g hK heta hfinite htrap
   let L : ℝ≥0 := ⟨dist x y, dist_nonneg⟩
   have hLip : LipschitzOnWith L gamma (Icc (0 : ℝ) 1) := by
-    apply lipschitzOnWith_of_subinterval_lengths (L := L) g H
+    apply _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.lipschitzOnWith_of_subinterval_lengths (L := L) g H
       hsmooth dist_nonneg le_rfl
     intro s hs t ht
     simpa only [H.edist_eq_ofReal_dist] using hsub s hs t ht

@@ -31,7 +31,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
   [∀ i, IsManifold ThreeSpaceModel ∞ (M i)] [∀ i, T2Space (M i)] [∀ i, SigmaCompactSpace (M i)]
 
-private theorem neck_image_constant_bounds (c : ℝ) (hc : 0 < c) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.neck_image_constant_bounds (c : ℝ) (hc : 0 < c) :
     let C := max (sourceCurvatureBound 3 c)
       (max (4 * c) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 c)))
     4 * c ≤ C ∧ sourceCurvatureBound 3 c ≤ C ∧
@@ -95,7 +95,7 @@ theorem CanonicalWitness.eventually_neck_image_of_windowed_models
     (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   obtain ⟨hC4, hCcurv, hCgrad, hCtime, hCinv2, hCinv4, hCtwo⟩ :=
-    neck_image_constant_bounds C2 hC2
+    _root_.DifferentialGeometry.Geometry.Neck.neck_image_constant_bounds C2 hC2
   have hv : K.alternative.requiresVolume := by rw [hneck]; trivial
   let Psi (i : ℕ) : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L.M (M (phi i)) ∞ :=
     partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding

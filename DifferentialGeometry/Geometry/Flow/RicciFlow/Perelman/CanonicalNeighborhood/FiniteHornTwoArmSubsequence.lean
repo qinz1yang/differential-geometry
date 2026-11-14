@@ -17,7 +17,7 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem finiteHorn_two_arm_subsequence_eq_endRay
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_two_arm_subsequence_eq_endRay
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ (a : Fin 2 → EndRay H.endpoint) (r : Fin 2 → ℝ),
       (∀ k, 0 < r k) → (∀ k, r k < min (a k).length d) → ∀ i : ℕ,
@@ -32,7 +32,7 @@ theorem finiteHorn_two_arm_subsequence_eq_endRay
           TendstoUniformly (fun n s => (c k (phi n) s : UniformSpace.Completion W))
             (fun s : Icc (0 : ℝ) 1 => if (s : ℝ) = 0 then H.endpoint
               else ((a k).point (r k * s) : UniformSpace.Completion W)) atTop := by
-  obtain ⟨d, hd, hsub⟩ := finiteHorn_arm_subsequence_eq_endRay g H
+  obtain ⟨d, hd, hsub⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_arm_subsequence_eq_endRay g H
   refine ⟨d, hd, ?_⟩
   intro a r hr hrd i length c hlength hlengthT hmem hdist hbase hend
   obtain ⟨phi, hphi, hfirst⟩ := hsub (a 0) (r 0) (hr 0) (hrd 0) i

@@ -323,7 +323,9 @@ end
 
 section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 variable {Z M N : Type u} {ι : Type*} [Finite ι]
@@ -458,7 +460,7 @@ private theorem nonempty_capCore_of_recapped_projective_holes
       simp only [Finset.mem_univ,iUnion_true]
     exact hi ▸ hc.1
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 
@@ -532,7 +534,7 @@ theorem isPoincareStandard_component_of_projective_spherical_frontier
   have hint (i : I) : P '' W ∩ G i.val '' closedBall (0 : ThreeSpace) 1 ⊆ G i.val '' sphere (0 : ThreeSpace) 1 := by
     rw [hPW,hGc,hGs]
     exact (inter_subset_inter_left _ (image_subset_range _ _)).trans (C.core_cap_intersection i.val).subset
-  obtain ⟨hcap⟩ := nonempty_capCore_of_recapped_projective_holes pr A F hA hF
+  obtain ⟨hcap⟩ := _root_.DifferentialGeometry.Geometry.Neck.nonempty_capCore_of_recapped_projective_holes pr A F hA hF
     K B hB hmodel (fun i => (hKc i).isClosed) (fun i => (hBs i).trans (hKf i).symm)
     hKin hdis hunique hW P hP (fun i : I => G i.val) (fun i => hG i.val) hGb hbound hint
   have heq : P '' W ∪ (⋃ i : I, G i.val '' closedBall (0 : ThreeSpace) 1) =

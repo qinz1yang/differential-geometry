@@ -18,7 +18,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
 
-private theorem exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_not_subset
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_not_subset
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {ι : Type*}
     (alive : Finset ι) (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
     (level : ι → ℝ) (hlevel : ∀ i ∈ alive, |level i| ≤ 4)
@@ -41,7 +41,7 @@ private theorem exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_
       range (fun z : Sphere 2 => (neck i).map (z, level i)) ⊆ interior (W ∪ K) := by
   obtain ⟨V, K, next, hV, hVc, hVr, hWV, hK, hKr, hKin, hKf,
     hVf, _, _, _, hcases⟩ :=
-    exists_connected_cap_move_on_finite_spatial_neck_frontier_of_sphere_subset
+    _root_.DifferentialGeometry.Geometry.Neck.exists_connected_cap_move_on_finite_spatial_neck_frontier_of_sphere_subset
       alive point neck level hlevel hdisjoint i hi cap hinside hcompact hW hconn hfront
   rcases hcases with ⟨hVK, _⟩ | ⟨rfl, hnext, hinter, hfill, _⟩
   · exact (hnot ((hVK ▸ hWV).trans hKin)).elim
@@ -86,7 +86,7 @@ theorem exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_mul_scal
       frontier (W ∪ K) = ⋃ j ∈ alive, ⋃ (_ : j ≠ i),
         range (fun z : Sphere 2 => (neck j).map (z, level j)) ∧
       range (fun z : Sphere 2 => (neck i).map (z, level i)) ⊆ interior (W ∪ K) := by
-  apply exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_not_subset
+  apply _root_.DifferentialGeometry.Geometry.Neck.exists_connected_cap_filling_on_finite_spatial_neck_frontier_of_not_subset
     alive point neck level hlevel hdisjoint i hi cap.coreModel
     (by
       rintro z ⟨v, rfl⟩

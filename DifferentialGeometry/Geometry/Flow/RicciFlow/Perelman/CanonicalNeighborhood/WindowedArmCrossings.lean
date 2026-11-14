@@ -26,7 +26,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-private theorem windowedArm_partialDiffeomorph_trans_assoc
+private theorem _root_.DifferentialGeometry.Geometry.Neck.windowedArm_partialDiffeomorph_trans_assoc
     {A B C : Type u}
     [TopologicalSpace A] [ChartedSpace ThreeSpace A]
     [TopologicalSpace B] [ChartedSpace ThreeSpace B]
@@ -113,7 +113,7 @@ theorem exists_windowed_tolerances_for_original_arm_neck_positions :
   obtain ⟨nk, hmap, hmem, htarget, hsides⟩ := hi
   refine ⟨partialDiffeomorphTransMixed e.toPartialDiffeomorph (F.partialDiffeomorph i),
     nk, ?_, hmem, htarget, hsides⟩
-  exact hmap.trans (windowedArm_partialDiffeomorph_trans_assoc e.toPartialDiffeomorph
+  exact hmap.trans (_root_.DifferentialGeometry.Geometry.Neck.windowedArm_partialDiffeomorph_trans_assoc e.toPartialDiffeomorph
     (F.partialDiffeomorph i) (W (phi i)).embedding)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

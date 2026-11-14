@@ -39,7 +39,7 @@ theorem ancientKappaUniversalKappaGap_of_subcriticalAncientKappaRoundness
         hF universalKappaConstant_pos hle)
   · exact Or.inl (h kappa hF.kappa_pos (lt_of_not_ge hle) F hF)
 
-theorem exists_subcritical_kappa :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_subcritical_kappa :
     ∃ kappa : ℝ, 0 < kappa ∧ kappa < universalKappaConstant :=
   ⟨universalKappaConstant / 2, half_pos universalKappaConstant_pos,
     half_lt_self universalKappaConstant_pos⟩
