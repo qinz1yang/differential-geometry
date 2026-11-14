@@ -167,6 +167,7 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -194,6 +195,7 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness

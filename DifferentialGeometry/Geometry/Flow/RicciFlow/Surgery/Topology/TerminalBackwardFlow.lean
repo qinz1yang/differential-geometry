@@ -79,6 +79,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+open DifferentialGeometry.CheegerGromovCompactness
 universe u
 
 theorem exists_uniform_backward_traces_of_terminal_scalar_upper_bound
@@ -131,6 +132,7 @@ open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+open DifferentialGeometry.CheegerGromovCompactness
 universe u
 
 theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound
@@ -216,6 +218,7 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+open DifferentialGeometry.CheegerGromovCompactness
 universe u
 
 theorem exists_uniform_backward_traces_of_terminal_scalar_upper_bound_on_time_window
@@ -268,6 +271,7 @@ open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+open DifferentialGeometry.CheegerGromovCompactness
 universe u
 
 theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound_on_time_window

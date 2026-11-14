@@ -266,6 +266,7 @@ end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 end
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.Integration
 
 alias ancient_reducedCost_two_point_between := ancientKappa_reducedCost_two_point_between
 alias ancient_reducedCost_two_point := ancientKappa_reducedCost_two_point

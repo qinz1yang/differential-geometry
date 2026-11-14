@@ -30,6 +30,7 @@ end DifferentialGeometry.Geometry.Riemannian.Variation
 end
 
 namespace DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential

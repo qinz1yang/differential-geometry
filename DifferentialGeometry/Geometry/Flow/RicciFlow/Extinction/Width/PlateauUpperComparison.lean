@@ -290,6 +290,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Geometry.Measure
 open Surgery.Topology CurveShortening
 
 theorem rfs_plateau_upper_comparison

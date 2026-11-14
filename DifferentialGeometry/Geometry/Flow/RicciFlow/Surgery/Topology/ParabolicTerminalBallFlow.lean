@@ -181,6 +181,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem isParabolicallyRmControlled_of_uniform_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -367,6 +368,7 @@ open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

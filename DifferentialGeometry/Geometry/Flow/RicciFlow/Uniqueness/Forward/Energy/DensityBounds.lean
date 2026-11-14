@@ -12,6 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.TensorMetric
   (metricDiffSq)

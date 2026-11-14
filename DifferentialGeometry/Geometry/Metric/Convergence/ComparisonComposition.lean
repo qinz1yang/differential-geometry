@@ -116,6 +116,8 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 end
 
 namespace DifferentialGeometry
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Tensor0SBundle
 
 open Set
 open scoped _root_.Manifold ContDiff _root_.Topology

@@ -122,6 +122,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}

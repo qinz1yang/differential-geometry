@@ -293,7 +293,7 @@ private theorem shiHigherStepBound_eq_max (d m : ℕ) {T A e : Real}
     field_simp
   have hnum : (4 : Real) * (3 * e * T) = 12 * (e * T) := by ring
   have hzero : (4 : Real) * 0 = 0 := by ring
-  unfold shiHigherStepBound bernsteinMaximumBound DifferentialGeometry.Analysis.Parabolic.polynomialAbsorptionBound shiHigherShift
+  unfold shiHigherStepBound bernsteinMaximumBound DifferentialGeometry.Analysis.polynomialAbsorptionBound shiHigherShift
   rw [hzero, hnum]
   simp only [hdiv]
   rw [max_mul_right_of_nonneg hz.le, zero_mul,

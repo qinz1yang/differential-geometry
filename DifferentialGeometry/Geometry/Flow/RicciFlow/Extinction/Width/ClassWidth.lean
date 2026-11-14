@@ -533,6 +533,7 @@ open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.Geometry.Measure
 
 open Surgery.Topology
 

@@ -72,6 +72,8 @@ end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.Geometry.Curvature
 
+open DifferentialGeometry.RicciFlow
+
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

@@ -238,6 +238,7 @@ noncomputable section
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 

@@ -194,6 +194,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Analysis.Calculus
 
 section
 

@@ -97,6 +97,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
+open DifferentialGeometry.CheegerGromovCompactness
 universe u
 
 theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords
@@ -183,6 +184,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
+open DifferentialGeometry.CheegerGromovCompactness
 universe u
 
 private theorem exists_stage_covering_time_before
@@ -290,6 +292,7 @@ open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
+open DifferentialGeometry.CheegerGromovCompactness
 universe u
 
 theorem exists_uniform_backward_flow_of_canonicalCutoffRecords_on_time_window
@@ -373,6 +376,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
+open DifferentialGeometry.CheegerGromovCompactness
 universe u
 
 theorem exists_uniform_backward_ball_flow_of_canonicalCutoffRecords_on_time_window
@@ -461,6 +465,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
+open DifferentialGeometry.CheegerGromovCompactness
 universe u
 
 theorem exists_uniform_backward_ball_flow_with_stage_bounds

@@ -83,6 +83,7 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Parabolic
 
 open Bundle Function Set
 open scoped ContDiff _root_.Manifold _root_.Topology
@@ -147,6 +148,7 @@ end
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Parabolic
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -233,6 +235,7 @@ end
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Parabolic
 
 open Set MeasureTheory
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev

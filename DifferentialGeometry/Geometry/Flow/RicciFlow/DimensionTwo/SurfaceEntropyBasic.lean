@@ -17,6 +17,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory
+open DifferentialGeometry.Analysis.Integration
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open CanonicalNeighborhood

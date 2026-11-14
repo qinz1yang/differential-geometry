@@ -299,6 +299,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+open DifferentialGeometry.Geometry.Measure
 
 open Surgery.Topology
 
@@ -397,6 +398,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+open DifferentialGeometry.Geometry.Measure
 
 open Surgery.Topology
 

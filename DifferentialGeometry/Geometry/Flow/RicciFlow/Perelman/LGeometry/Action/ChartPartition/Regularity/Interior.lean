@@ -129,6 +129,7 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Parabolic
 
 open Bundle Filter Set
 open scoped ContDiff _root_.Manifold _root_.Topology

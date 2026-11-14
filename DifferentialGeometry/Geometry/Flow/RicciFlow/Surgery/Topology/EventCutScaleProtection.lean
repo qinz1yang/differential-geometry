@@ -360,6 +360,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.CheegerGromovCompactness
 universe u v w z
 
 theorem exists_cutoff_cap_survivor_chart_tolerance_of_subset

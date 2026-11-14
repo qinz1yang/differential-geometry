@@ -134,6 +134,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -221,6 +222,7 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
@@ -343,6 +345,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}

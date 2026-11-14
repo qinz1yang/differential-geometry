@@ -66,6 +66,8 @@ open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure
 
 universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -448,6 +450,8 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure
 universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -620,6 +624,8 @@ open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure
 
 universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -914,6 +920,8 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure
 
 universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -74,6 +74,7 @@ end
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Parabolic
 
 open Set MeasureTheory
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev

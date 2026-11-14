@@ -422,6 +422,7 @@ end
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Parabolic
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature

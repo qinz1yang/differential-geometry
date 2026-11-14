@@ -362,6 +362,8 @@ open Bundle Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.CheegerGromovCompactness
 
 open Geometry.Curvature
 open DifferentialGeometry.Topology.SphereSeparation

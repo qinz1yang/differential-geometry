@@ -81,6 +81,7 @@ end
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Parabolic
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev

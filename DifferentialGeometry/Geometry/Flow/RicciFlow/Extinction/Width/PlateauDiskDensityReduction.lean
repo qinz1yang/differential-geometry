@@ -167,6 +167,7 @@ end
 end DifferentialGeometry.RicciFlow.Extinction.Width
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+open DifferentialGeometry.Geometry.Measure
 
 open Surgery.Topology
 

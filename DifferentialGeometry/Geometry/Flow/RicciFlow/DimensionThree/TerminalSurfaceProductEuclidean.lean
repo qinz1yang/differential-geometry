@@ -17,6 +17,7 @@ noncomputable section
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Topology

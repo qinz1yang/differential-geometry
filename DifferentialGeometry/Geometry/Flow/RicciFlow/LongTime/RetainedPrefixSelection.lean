@@ -369,6 +369,7 @@ theorem canonicalLateCore_of_normalized_prefix {P : OrientedThreeStage.{u}} {g :
 end DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.CheegerGromovCompactness
 
 universe u
 

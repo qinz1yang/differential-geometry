@@ -16,7 +16,7 @@ open Set Function Bundle Filter Metric
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.RicciFlow.LongTime (exists_graph_jet_bound)
+open DifferentialGeometry.Analysis.Calculus (exists_graph_jet_bound)
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace

@@ -302,6 +302,8 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure
 universe u
 
 private theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_fineCutNecks
@@ -523,6 +525,8 @@ open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
 open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure
 universe u
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 

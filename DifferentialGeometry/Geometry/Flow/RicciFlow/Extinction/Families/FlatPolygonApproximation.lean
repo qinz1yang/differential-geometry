@@ -68,6 +68,7 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.Geometry.Measure
 
 open Surgery.Topology Width
 

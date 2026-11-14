@@ -34,7 +34,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery
 
 set_option autoImplicit false
 

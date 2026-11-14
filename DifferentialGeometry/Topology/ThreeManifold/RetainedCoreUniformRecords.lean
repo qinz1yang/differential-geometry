@@ -95,7 +95,6 @@ public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 
