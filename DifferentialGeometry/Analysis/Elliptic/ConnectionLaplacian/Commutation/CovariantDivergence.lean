@@ -147,6 +147,7 @@ private lemma unitModel_operatorFieldApplication_cometricDoubleTrace_eq_dualTrac
   rfl
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma secondCovDeriv_frame_unitEval_eq_iteratedCovGrad_gen
     (g₀ : SmoothRiemannianMetric I M) (t : ℕ) (W : SmoothCcTensor g₀ 0 t) (x : M)
     (v : Fin t → E) (i : Fin (Module.finrank ℝ E)) :
@@ -171,6 +172,7 @@ private lemma secondCovDeriv_frame_unitEval_eq_iteratedCovGrad_gen
   exact hbridge.symm
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma unitModel_rawConnLap_eq_frame_sum_covariantTensor
     (g₀ : SmoothRiemannianMetric I M) (t : ℕ) (W : SmoothCcTensor g₀ 0 t) (x : M)
     (v : Fin t → E) :
@@ -213,6 +215,7 @@ lemma unitModel_rawConnLap_eq_frame_sum_covariantTensor
   exact secondCovDeriv_frame_unitEval_eq_iteratedCovGrad_gen (I := I) g₀ t W x v i
 
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLapSmooth_eq_operatorFieldApplication_cometricDoubleTrace_of_rank
     (g₀ : SmoothRiemannianMetric I M) (t : ℕ) (W : SmoothCcTensor g₀ 0 t) :
     rawTensorConnLapSmooth (I := I) g₀ 0 t W =
@@ -231,6 +234,7 @@ theorem rawTensorConnLapSmooth_eq_operatorFieldApplication_cometricDoubleTrace_o
     (unitModel (I := I) (M := M) g₀ (t + 2) (iteratedCovGrad (I := I) g₀ 0 t 2 W) x) v).symm
 
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g₀ 0 (s + 1)) :
     covDivergence (I := I) (M := M) g₀ s V =
@@ -661,6 +665,7 @@ theorem exists_iteratedCovGrad_rawConnLap_covDivergence_commutator_l2_le
 end CurvatureCommutatorL2
 
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covDiv_operatorFieldApply (g₀ : SmoothRiemannianMetric I M)
     (Φ : SmoothCcTensor g₀ 1 1) (W : SmoothCcTensor g₀ 0 1) :
     covDivergence (I := I) (M := M) g₀ 0

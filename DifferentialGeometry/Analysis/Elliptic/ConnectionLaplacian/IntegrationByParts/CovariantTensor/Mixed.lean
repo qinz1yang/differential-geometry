@@ -307,6 +307,7 @@ private lemma dirichletFormRS_chartBasis_component_contMDiffOn
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 lemma dirichletVFMixed_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
@@ -325,12 +326,14 @@ def dirichletVFSectionRS
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 @[simp] lemma dirichletVFSectionRS_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) (b : M) :
     dirichletVFSectionRS (I := I) (M := M) g r s T v b =
       dirichletVFMixed (I := I) (M := M) g r s T v b := rfl
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma divergence_dirichletVFRS_summand_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (hint : LoweringIntertwinerRS (I := I) (M := M) g r s)
@@ -448,6 +451,7 @@ private lemma divergence_dirichletVFRS_summand_eq
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma tensorCovDerivPointwiseInnerRS_eq_smoothOrthoFrame_diag
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T v : SmoothCcTensor g r s) (b : M) :
     tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v b =
@@ -525,6 +529,7 @@ private lemma tensorCovDerivPointwiseInnerRS_eq_smoothOrthoFrame_diag
   rw [hframe_eq i, tangentSpaceModelContinuousLinearEquiv_apply]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma divergence_dirichletVFMixed_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (hint : LoweringIntertwinerRS (I := I) (M := M) g r s)
@@ -576,6 +581,7 @@ lemma divergence_dirichletVFMixed_eq
         (fun y : M => T.toSection y) b) Finset.univ
 
 omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs_of_intertwiner
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (hint : LoweringIntertwinerRS (I := I) (M := M) g r s)

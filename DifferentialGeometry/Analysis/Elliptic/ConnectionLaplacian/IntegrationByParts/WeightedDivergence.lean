@@ -50,6 +50,7 @@ private theorem covariant_derivative_lift_unit (g : SmoothRiemannianMetric I M)
   exact (totalNabla0SFun_apply_section (I := I) s (leviCivitaConnection (I := I) g)
     X T x slots).symm
 
+omit [BoundarylessManifold I M] in
 private theorem covariant_derivative_unit_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (T : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) s)
@@ -67,6 +68,7 @@ private theorem covariant_derivative_unit_of_eventuallyEq
 
 variable [I.Boundaryless]
 
+omit [BoundarylessManifold I M] in
 private theorem covGrad_unit_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (T : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) s)
@@ -94,6 +96,7 @@ private theorem covGrad_unit_of_eventuallyEq
 variable [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem covDivergence_unit_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (V : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) (s + 1))

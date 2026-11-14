@@ -385,6 +385,7 @@ private noncomputable def C_1_firstDeriv
      else 0) -
     chartFrameTraceΓ_Coeff_1 (I := I) (M := M) g r s α Idx Jdx I' J' m y
 
+omit [BoundarylessManifold I M] in
 private lemma C_1_firstDeriv_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -435,6 +436,7 @@ private noncomputable def C_0_zeroth
             covDerivLowerOrderCoeff (I := I) (M := M) g r s α k Idx I' Jdx J' y) -
     chartFrameTraceΓ_Coeff_0 (I := I) (M := M) g r s α Idx Jdx I' J' y
 
+omit [BoundarylessManifold I M] in
 private lemma C_0_zeroth_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))

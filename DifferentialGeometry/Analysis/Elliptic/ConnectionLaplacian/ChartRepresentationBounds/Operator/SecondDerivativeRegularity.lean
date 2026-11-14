@@ -56,6 +56,7 @@ lemma contDiffOn_tensorRSChartESectionRepr_rawTensorConnLapSmooth
     (rawTensorConnLapSmooth (I := I) g r s T).toSection α
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorRepr_chart_pulled_contDiffAt_goodSet
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T : SmoothCcTensor g r s) (N : ℕ) {b : M}

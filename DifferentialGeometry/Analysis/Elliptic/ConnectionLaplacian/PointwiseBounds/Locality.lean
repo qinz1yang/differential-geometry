@@ -54,6 +54,7 @@ theorem rawTensorConnLap_eq_zero_of_eventually_zero_contMDiff
       (smoothOrthoFrame_smooth (I := I) g b i) hT_smooth
 
 omit [InnerProductSpace ℝ E] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_tsupport_subset (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)
     (hT_smooth : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞

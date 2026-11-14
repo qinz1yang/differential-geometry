@@ -188,6 +188,7 @@ lemma toModel_loweredCovDerivAlongVF_covDerivAlongVFSection_eq
   exact congrArg TensorRSSpace.toModel
     (covDerivAlong_covDerivAlongVFSection_eq (I := I) (M := M) g T B x)
 
+omit [BoundarylessManifold I M] in
 theorem integral_secondOrder_combined_eq_zero
     (g : SmoothRiemannianMetric I M)
     (T v : Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun x : M => TensorRSSpace 0 2 I x)⟯)

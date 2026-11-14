@@ -375,6 +375,7 @@ lemma covDivergenceRaw_eq_fixedFrame_on_neighborhood
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 theorem covDivergenceRaw_contMDiff
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 s ℝ E)) ∞
@@ -407,6 +408,7 @@ theorem covDivergenceRaw_contMDiff
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 lemma covDivergenceRaw_eq_zero_off_tsupport
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1))
     {b : M} (hb : b ∉ tsupport V.toFun) :
@@ -430,6 +432,7 @@ lemma covDivergenceRaw_eq_zero_off_tsupport
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 lemma covDivergenceRaw_toModel_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) :
     HasCompactSupport
@@ -452,12 +455,16 @@ noncomputable def covDivergence
   hasCompactSupport := covDivergenceRaw_toModel_hasCompactSupport (I := I) (M := M) g s V
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 @[simp] lemma covDivergence_toSection_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (b : M) :
     (covDivergence (I := I) (M := M) g s V).toSection b =
       covDivergenceRaw (I := I) (M := M) g s V b := rfl
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 @[simp] lemma covDivergence_toFun_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (b : M) :
     (covDivergence (I := I) (M := M) g s V).toFun b =

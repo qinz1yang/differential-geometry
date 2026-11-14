@@ -67,6 +67,7 @@ theorem exists_secondCovGrad_l2NormSq_le_rawConnLap_covariantTensor
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem norm_iteratedCovGrad_comp
     (g : SmoothRiemannianMetric I M) (s j i : ℕ) (S : SmoothCcTensor g 0 s) :
     ‖iteratedCovGrad g 0 (s + j) i (iteratedCovGrad g 0 s j S)‖ =
@@ -336,6 +337,7 @@ theorem exists_iteratedRoughLapGrad_commutator_l2Norm_le
   simpa only [iteratedCovGrad_zero, Nat.add_zero, Nat.add_zero] using h
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private theorem rawTensorConnLapIter_rawTensorConnLapSmooth
     (g : SmoothRiemannianMetric I M) (s : ℕ) (i : ℕ) (S : SmoothCcTensor g 0 s) :
     rawTensorConnLapIter (I := I) g 0 s i (rawTensorConnLapSmooth (I := I) g 0 s S) =

@@ -138,6 +138,7 @@ private lemma tensorChartComponentProjection_covApply_eq_T₀_expansion
     (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α p.1 p.2)
     hy_target).symm
 
+omit [BoundarylessManifold I M] in
 theorem chartLeibnizRemainder_eq_T₀_linear
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)

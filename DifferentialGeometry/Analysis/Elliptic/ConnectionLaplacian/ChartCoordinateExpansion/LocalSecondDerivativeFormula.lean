@@ -174,6 +174,7 @@ private noncomputable def lowerOrderCorrection
       principalSecondDerivSum (I := I) (M := M) g r s α T₀ Idx Jdx y
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma lowerOrderCorrection_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
@@ -234,6 +235,7 @@ private lemma chartPushed_rawConnLapComponent_apply_of_good
   rw [hsymm_te, hleft_inv]
 
 omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem tensorChartComponentRaw_rawTensorConnLap_eq_chart_α_coord_formula
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)

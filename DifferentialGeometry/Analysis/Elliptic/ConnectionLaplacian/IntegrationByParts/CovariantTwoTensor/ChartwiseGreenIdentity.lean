@@ -91,6 +91,7 @@ def frameDirWeightDerivPairing
           ((chartAtlasPOU I M α : M → ℝ)) b
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma perDirCross_continuous
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M)
@@ -99,6 +100,7 @@ private lemma perDirCross_continuous
   (tensorInnerScalar_contMDiff (I := I) (M := M) g 0 2 _ _).continuous
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma perDirSecond_continuous
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M)
@@ -107,6 +109,7 @@ private lemma perDirSecond_continuous
   (tensorInnerScalar_contMDiff (I := I) (M := M) g 0 2 _ _).continuous
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma perDirInner_continuous
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M)
@@ -116,6 +119,7 @@ private lemma perDirInner_continuous
       v.toSection) :=
   (tensorInnerScalar_contMDiff (I := I) (M := M) g 0 2 _ _).continuous
 
+omit [BoundarylessManifold I M] in
 private lemma perDirDiv_continuous
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M)
@@ -125,6 +129,7 @@ private lemma perDirDiv_continuous
     (divergence_g_contMDiff (I := I) g (frameVF (I := I) (M := M) g α i)).continuous
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma perDirWeight_continuous
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M)
@@ -141,6 +146,7 @@ private lemma perDir_integrable_of_continuous
   DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
     (I := I) g hf (HasCompactSupport.of_compactSpace _)
 
+omit [I.Boundaryless] in
 private theorem tensorCovDerivPointwiseInner_eq_perDirCross_sum_on_support
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M) {b : M}

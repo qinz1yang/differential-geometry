@@ -127,6 +127,7 @@ def connLaplacianL2Action (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     rfl
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 @[simp] lemma connLaplacianL2Action_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
     connLaplacianL2Action (I := I) g r s T =
@@ -199,6 +200,7 @@ def connLaplacianL2OnDomain (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     (smoothCcSection (I := I) g r s)
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 @[simp] lemma connLaplacianL2OnDomain_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u : smoothCcToL2Submodule (I := I) g r s) :
@@ -212,12 +214,14 @@ def connLaplacianL2 (g : SmoothRiemannianMetric I M) (r s : ℕ) :
   toFun := connLaplacianL2OnDomain (I := I) g r s
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 @[simp] theorem connLaplacianL2_domain_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     (connLaplacianL2 (I := I) g r s).domain =
       smoothCcToL2Submodule (I := I) g r s := rfl
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem connLaplacianL2_apply_toL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s)
     (hT : SmoothCcTensor.toL2 (g := g) (r := r) (s := s) T ∈
@@ -229,6 +233,7 @@ theorem connLaplacianL2_apply_toL2
           ⟨SmoothCcTensor.toL2 (g := g) (r := r) (s := s) T, hT⟩) := rfl
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem toL2_mem_connLaplacianL2_domain
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
     SmoothCcTensor.toL2 (g := g) (r := r) (s := s) T ∈
