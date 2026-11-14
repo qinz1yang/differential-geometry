@@ -296,7 +296,8 @@ theorem canonicalSolutionOn_isSolutionOn
   · intro t ht x
     exact (scalarTime_of_joint (I := I) G (canonicalTimeDomain sigma) hU hgram
       t (hD ht) x).mono hD
-  · exact (DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint (I := I) G (canonicalTimeDomain sigma) hgram).mono hD
+  · exact (DifferentialGeometry.Geometry.Curvature.continuousOn_ricci_riemann_scalar_of_chartGram
+      (I := I) G (canonicalTimeDomain sigma) hgram).1.mono hD
   · exact (DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint (I := I) G (canonicalTimeDomain sigma) hgram).mono hD
 
 end DifferentialGeometry.RicciFlow.Soliton

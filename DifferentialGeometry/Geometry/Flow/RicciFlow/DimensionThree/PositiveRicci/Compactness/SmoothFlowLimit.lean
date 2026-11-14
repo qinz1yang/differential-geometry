@@ -967,8 +967,9 @@ theorem hamilton_limit_is_solution
       DifferentialGeometry.Geometry.Curvature.scalarTime_of_joint
         (I := I) co.gInf J hJ hjoint t htJ x
     simpa only [hcarrier] using htime
-  have hricciCont := DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint
-    (I := I) co.gInf J hjoint
+  have hricciCont :=
+    (DifferentialGeometry.Geometry.Curvature.continuousOn_ricci_riemann_scalar_of_chartGram
+      (I := I) co.gInf J hjoint).1
   have hrm04Cont := DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint
     (I := I) co.gInf J hjoint
   apply DifferentialGeometry.RicciFlow.isSolutionOn_of_reg

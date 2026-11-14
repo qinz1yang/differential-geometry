@@ -37,7 +37,9 @@ theorem metric_right_derivative_of_closed_gram
     (fun x₀ i j => (hgram x₀ i j).mono (Set.prod_mono_left Ioo_subset_Icc_self))
     (fun x₀ i j => ((hgram x₀ i j).mono
       (Set.prod_mono_left Ico_subset_Icc_self)).continuousOn)
-  have hRicField := DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint g (Icc a b) hgram
+  have hRicField :=
+    (DifferentialGeometry.Geometry.Curvature.continuousOn_ricci_riemann_scalar_of_chartGram
+      g (Icc a b) hgram).1
   apply metric_right_derivative_of_interior hab g hmetric.coeff_cont ?_ hRF x v w
   intro y u z
   have hRic : ContinuousOn (fun t => ricciTensor (g t) y u z) (Icc a b) := by

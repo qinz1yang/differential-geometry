@@ -60,8 +60,9 @@ theorem FlowMetricConvergenceData.isSolutionOn_closed
   · intro t ht x
     rw [hcarrier] at ht ⊢
     exact scalarTime_of_joint co.gInf (Icc a b) (uniqueDiffOn_Icc hab) hgram t ht x
-  · simpa only [hcarrier] using DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint co.gInf (Icc a b)
-      hgram
+  · simpa only [hcarrier] using
+      (DifferentialGeometry.Geometry.Curvature.continuousOn_ricci_riemann_scalar_of_chartGram
+        co.gInf (Icc a b) hgram).1
   · simpa only [hcarrier] using DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint co.gInf (Icc a b)
       hgram
 

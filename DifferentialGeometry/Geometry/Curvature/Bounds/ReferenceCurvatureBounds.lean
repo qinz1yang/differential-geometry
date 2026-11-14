@@ -6,6 +6,11 @@ public import DifferentialGeometry.Geometry.Curvature.DerivativeBounds
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
+import DifferentialGeometry.Geometry.Curvature.Bounds.MetricDerivatives
+import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalIterCov
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPullback
+import DifferentialGeometry.Topology.Manifold.CollarStretch
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
 @[expose] public section
 
@@ -57,39 +62,68 @@ private theorem finite_budget (A : ℕ → ℝ) (hA : ∀ s, 0 ≤ A s) (j : ℕ
     (Finset.mem_range.mpr (by omega : s < j + 1))
   linarith
 
-private theorem lowered_curvature_bound (j : ℕ) (ell B : ℝ) (hell : 0 < ell) (hB : 0 ≤ B) :
-    ∃ C > 0, ∀ (U : Opens DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3) (g : SmoothRiemannianMetric (𝓡 3) U) (q : U),
-      (∀ v : TangentSpace (𝓡 3) q, ell * (StandardCap.metric.restrictOpen U).inner q v v ≤ g.inner q v v) →
-      (∀ s ≤ j + 2, metricDerivNorm s g (StandardCap.metric.restrictOpen U) (StandardCap.metric.restrictOpen U) q ≤ B) →
-      Real.sqrt (normSq0S (StandardCap.metric.restrictOpen U) q (4 + j)
-        (iterCov (StandardCap.metric.restrictOpen U) 4
-          (CovariantDerivative.rm04Section (StandardCap.metric.restrictOpen U) (metricCov g) (metricCov_smooth g)) j q)) ≤ C := by
-  choose A hA hAb using fun s : ℕ =>
-    exists_connection_difference_derivative_bound_on_opens StandardCap.metric s ell B hell hB
-  obtain ⟨a, ha, hbudget⟩ := finite_budget A (fun s => (hA s).le) (j + 1)
-  obtain ⟨K, hK, hcap⟩ := exists_pos_bound_iterCov_metricRm04 j
-  obtain ⟨C, hC, hbound⟩ := exists_iterCov_rm04Section_uniform_bound_on_opens (E := DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3) j a K ha.le hK.le
-  refine ⟨C, hC, ?_⟩
-  intro U g q hl hj
-  apply hbound U (StandardCap.metric.restrictOpen U) g q
-  · rw [actual_reference_jet_restriction]
-    exact hcap (q : DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3)
-  · intro s hs
-    exact (hAb s U g q hl (fun t ht => hj t (by omega))).trans (hbudget s hs)
+private abbrev unitBall : Opens DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3 :=
+  ⟨_root_.Metric.ball 0 1, _root_.Metric.isOpen_ball⟩
 
-private theorem varying_metric_jet_bound (U : Opens DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3)
-    (g : SmoothRiemannianMetric (𝓡 3) U) (q : U) (s : ℕ) (B : ℝ)
-    (hj : metricDerivNorm s g (StandardCap.metric.restrictOpen U) (StandardCap.metric.restrictOpen U) q ≤ B) :
-    Real.sqrt (normSq0S (StandardCap.metric.restrictOpen U) q (2 + s)
-      (iterCov (StandardCap.metric.restrictOpen U) 2 (metricTensorField g) s q)) ≤ Real.sqrt 3 + B := by
-  let G := StandardCap.metric.restrictOpen U
-  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis G q
-  have hi := metricInverseInBasis_identity_of_orthonormal G b hb
-  rw [← metricCovDerivNorm_eq_iterCov g G s b hi]
-  have h := covNorm_le_add s g G G q
-  have hs : metricCovDerivNorm s G G q ≤ Real.sqrt 3 := by
+private theorem exists_localDiffeomorph_unitBall
+    (U : Opens DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3) (q : U) :
+    ∃ (Φ : unitBall → U) (_ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ Φ) (x : unitBall), Φ x = q := by
+  obtain ⟨r, hr, hball⟩ := _root_.Metric.isOpen_iff.mp U.isOpen
+    (q : DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3) q.2
+  let A : DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3 ≃ₘ⟮𝓡 3, 𝓡 3⟯
+      DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3 :=
+    { toFun := fun z => (q : DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3) + r • z
+      invFun := fun z =>
+        r⁻¹ • (z - (q : DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3))
+      left_inv := fun z => by
+        simp only [add_sub_cancel_left, smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
+      right_inv := fun z => by
+        simp only [smul_smul, mul_inv_cancel₀ hr.ne', one_smul, add_sub_cancel]
+      contMDiff_toFun := (contDiff_const.add (contDiff_id.const_smul r)).contMDiff
+      contMDiff_invFun := ((contDiff_id.sub contDiff_const).const_smul r⁻¹).contMDiff }
+  have hmem (x : unitBall) :
+      (q : DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3) +
+        r • (x : DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3) ∈ U := by
+    apply hball
+    have hx : ‖(x : DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3)‖ < 1 :=
+      mem_ball_zero_iff.mp x.2
+    rw [_root_.Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul,
+      Real.norm_of_nonneg hr.le]
+    nlinarith
+  let Φ : unitBall → U := fun x =>
+    ⟨(q : DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3) +
+      r • (x : DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3), hmem x⟩
+  have hcomp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
+      (A ∘ (Subtype.val : unitBall → DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3)) :=
+    isLocalDiffeomorph_comp A.isLocalDiffeomorph (isLocalDiffeomorph_subtype_val (I := 𝓡 3) unitBall)
+  have hcont : Continuous Φ :=
+    (continuous_const.add (continuous_subtype_val.const_smul r)).subtype_mk _
+  refine ⟨Φ, fun x => DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_comp
+    hcont.continuousAt (isLocalDiffeomorph_subtype_val (I := 𝓡 3) U (Φ x)) (hcomp x),
+    ⟨0, _root_.Metric.mem_ball_self one_pos⟩, ?_⟩
+  apply Subtype.ext
+  change (q : DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3) + r • 0 = q
+  rw [smul_zero, add_zero]
+
+private theorem normSq0S_iterCov_metricRm04_localPull
+    (U : Opens DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3)
+    (G g : SmoothRiemannianMetric (𝓡 3) U) (Φ : unitBall → U)
+    (hΦ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ Φ) (s : ℕ) (x : unitBall) :
+    normSq0S (localPullMetric G Φ hΦ) x (4 + s)
+        (iterCov (localPullMetric G Φ hΦ) 4 (metricRm04 (localPullMetric g Φ hΦ)) s x) =
+      normSq0S G (Φ x) (4 + s) (iterCov G 4 (metricRm04 g) s (Φ x)) :=
+  normSq0S_iterCov_localPullMetric G Φ hΦ _ _ (fun y v => by
+    rw [metricRm04_apply, metricRm04_apply]
+    exact metricRm04At_localPullMetric g Φ hΦ y v) s x
+
+private theorem metricCovDerivNorm_le_of_metricDerivNorm_le
+    (G g : SmoothRiemannianMetric (𝓡 3) unitBall) (x : unitBall) (s : ℕ) (B : ℝ)
+    (hj : metricDerivNorm s g G G x ≤ B) :
+    metricCovDerivNorm s g G x ≤ Real.sqrt 3 + B := by
+  have h := covNorm_le_add s g G G x
+  have hs : metricCovDerivNorm s G G x ≤ Real.sqrt 3 := by
     cases s with
-    | zero => simpa using (metricCovDerivNorm_self_zero G q).le
+    | zero => simpa using (metricCovDerivNorm_self_zero G x).le
     | succ s => rw [covNorm_self_succ]; positivity
   linarith only [h, hs, hj]
 
@@ -100,32 +134,25 @@ theorem exists_pos_bound_reference_curvature_derivative_of_metric_jets_on_opens
       (∀ s ≤ j + 2, metricDerivNorm s g (StandardCap.metric.restrictOpen U) (StandardCap.metric.restrictOpen U) q ≤ B) →
       Real.sqrt (normSq0S (StandardCap.metric.restrictOpen U) q (4 + j)
         (iterCov (StandardCap.metric.restrictOpen U) 4 (metricRm04 g) j q)) ≤ C := by
-  choose P hP hPb using fun s : ℕ => lowered_curvature_bound s ell B hell hB
-  obtain ⟨K, hK, hbound⟩ := exists_iterCov_metricRm04_relowering_bound_on_opens (E := DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3) j
-  let H := Real.sqrt 3 + B
-  have hH : 0 ≤ H := add_nonneg (Real.sqrt_nonneg _) hB
-  let S : ℝ := ∑ c ∈ Finset.range (j + 1), (j.choose c : ℝ) * P c * H
-  have hS : 0 ≤ S := Finset.sum_nonneg fun c _ =>
-    mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (hP c).le) hH
-  refine ⟨1 + K * S, by positivity, ?_⟩
+  choose K hK hKb using fun s : ℕ => exists_pos_bound_iterCov_metricRm04 s
+  obtain ⟨A, hA, hAb⟩ := finite_budget K (fun s => (hK s).le) j
+  obtain ⟨C, hC, hbound⟩ := exists_pos_bound_reference_curvature_derivative_of_metric_jets
+    (I := 𝓡 3) (M := unitBall) j ell (Real.sqrt 3 + B) A hell (by positivity) hA.le
+  refine ⟨C, hC, ?_⟩
   intro U g q hl hj
-  have h := hbound U (StandardCap.metric.restrictOpen U) g q
-  dsimp only at h
-  have hs : (∑ c ∈ Finset.range (j + 1), (j.choose c : ℝ) *
-      Real.sqrt (normSq0S (StandardCap.metric.restrictOpen U) q (4 + c)
-        (iterCov (StandardCap.metric.restrictOpen U) 4
-          (CovariantDerivative.rm04Section (StandardCap.metric.restrictOpen U) (metricCov g) (metricCov_smooth g)) c q)) *
-      Real.sqrt (normSq0S (StandardCap.metric.restrictOpen U) q (2 + (j - c))
-        (iterCov (StandardCap.metric.restrictOpen U) 2 (metricTensorField g) (j - c) q))) ≤ S := by
-    apply Finset.sum_le_sum
-    intro c hc
-    have hcj := Finset.mem_range.mp hc
-    have hp := hPb c U g q hl (fun s hs => hj s (by omega))
-    have hm := varying_metric_jet_bound U g q (j - c) B (hj (j - c) (by omega))
-    exact mul_le_mul (mul_le_mul_of_nonneg_left hp (Nat.cast_nonneg _)) hm
-      (Real.sqrt_nonneg _) (mul_nonneg (Nat.cast_nonneg _) (hP c).le)
-  have hs' := mul_le_mul_of_nonneg_left hs hK.le
-  linarith only [h, hs']
+  obtain ⟨Φ, hΦ, x, rfl⟩ := exists_localDiffeomorph_unitBall U q
+  have h := hbound (localPullMetric (StandardCap.metric.restrictOpen U) Φ hΦ)
+    (localPullMetric g Φ hΦ) x
+    (fun v => by
+      rw [localPullMetric_inner, localPullMetric_inner]
+      exact hl _)
+    (fun s hs => metricCovDerivNorm_le_of_metricDerivNorm_le _ _ x s B (by
+      rw [metricDerivNorm_localPullMetric]
+      exact hj s hs))
+    (fun s hs => by
+      rw [normSq0S_iterCov_metricRm04_localPull, actual_reference_jet_restriction]
+      exact (hKb s _).trans (hAb s hs))
+  rwa [normSq0S_iterCov_metricRm04_localPull] at h
 
 theorem exists_pos_bound_intrinsic_curvature_derivative_of_metric_jets_on_opens
     (j : ℕ) (ell B : ℝ) (hell : 0 < ell) (hB : 0 ≤ B) :
@@ -133,37 +160,40 @@ theorem exists_pos_bound_intrinsic_curvature_derivative_of_metric_jets_on_opens
       (∀ v : TangentSpace (𝓡 3) q, ell * (StandardCap.metric.restrictOpen U).inner q v v ≤ g.inner q v v) →
       (∀ s ≤ j + 2, metricDerivNorm s g (StandardCap.metric.restrictOpen U) (StandardCap.metric.restrictOpen U) q ≤ B) →
       Real.sqrt (normSq0S g q (4 + j) (iterCov g 4 (metricRm04 g) j q)) ≤ C := by
-  choose P hP hPb using fun s : ℕ =>
-    exists_pos_bound_reference_curvature_derivative_of_metric_jets_on_opens s ell B hell hB
-  choose A hA hAb using fun s : ℕ =>
-    exists_connection_difference_derivative_bound_on_opens StandardCap.metric s ell B hell hB
-  obtain ⟨a, ha, haB⟩ := finite_budget A (fun s => (hA s).le) j
-  obtain ⟨b, hb, hbB⟩ := finite_budget P (fun s => (hP s).le) j
-  obtain ⟨K, hK, hmixed⟩ := exists_mixed_iterCov_bound_on_opens (E := DifferentialGeometry.Geometry.Curvature.ReferenceCurvatureBounds.E3) 4 j (by norm_num) a b ha.le hb.le
+  choose K hK hKb using fun s : ℕ => exists_pos_bound_iterCov_metricRm04 s
+  obtain ⟨A, hA, hAb⟩ := finite_budget K (fun s => (hK s).le) j
   let D := max 1 (max ell⁻¹ (1 + B))
   have hD : 1 ≤ D := le_max_left _ _
   have hDpos : 0 < D := lt_of_lt_of_le zero_lt_one hD
   have hinv : D⁻¹ ≤ ell := (inv_le_comm₀ hDpos hell).2
     ((le_max_left _ _).trans (le_max_right _ _))
   have hupper : 1 + B ≤ D := (le_max_right _ _).trans (le_max_right _ _)
-  refine ⟨1 + Real.sqrt (D ^ (4 + j)) * K, by positivity, ?_⟩
+  obtain ⟨C, hC, hbound⟩ := exists_pos_bound_intrinsic_curvature_derivative_of_metric_jets
+    (I := 𝓡 3) (M := unitBall) j D (Real.sqrt 3 + B) A hD (by positivity) hA.le
+  refine ⟨C, hC, ?_⟩
   intro U g q hl hj
-  let G := StandardCap.metric.restrictOpen U
-  have hL (s : ℕ) (hs : s < j) :
-      Real.sqrt (normSq0S G q (3 + s) (iterCov G 3 (metricLoweredConnectionDifferenceField G g) s q)) ≤ a :=
-    (hAb s U g q hl (fun t ht => hj t (by omega))).trans (haB s hs.le)
-  have hR (s : ℕ) (hs : s ≤ j) : Real.sqrt (normSq0S G q (4 + s) (iterCov G 4 (metricRm04 g) s q)) ≤ b :=
-    (hPb s U g q hl (fun t ht => hj t (by omega))).trans (hbB s hs)
-  have ht := hmixed U G g (metricRm04 g) q hL hR j 0 (by omega)
-  change Real.sqrt (normSq0S G q (4 + j) (iterCov g 4 (metricRm04 g) j q)) ≤ K at ht
-  have hequiv (v : TangentSpace (𝓡 3) q) :
-      D⁻¹ * G.inner q v v ≤ g.inner q v v ∧ g.inner q v v ≤ D * G.inner q v v := by
-    have hv : 0 ≤ G.inner q v v := metric_inner_self_nonneg G q v
-    constructor
-    · exact (mul_le_mul_of_nonneg_right hinv hv).trans (hl v)
-    · exact (inner_bounds_of_metricDerivNorm_le G g q (hj 0 (by omega)) v).2.trans
-        (mul_le_mul_of_nonneg_right hupper hv)
-  have hn := sqrt_normSq0S_le_of_metric_equiv G g q (4 + j) hD hequiv (iterCov g 4 (metricRm04 g) j q)
-  have hm := mul_le_mul_of_nonneg_left ht (Real.sqrt_nonneg (D ^ (4 + j)))
-  linarith only [hn, hm]
+  obtain ⟨Φ, hΦ, x, rfl⟩ := exists_localDiffeomorph_unitBall U q
+  have hj' (s : ℕ) (hs : s ≤ j + 2) :
+      metricDerivNorm s (localPullMetric g Φ hΦ)
+        (localPullMetric (StandardCap.metric.restrictOpen U) Φ hΦ)
+        (localPullMetric (StandardCap.metric.restrictOpen U) Φ hΦ) x ≤ B := by
+    rw [metricDerivNorm_localPullMetric]
+    exact hj s hs
+  have h := hbound (localPullMetric (StandardCap.metric.restrictOpen U) Φ hΦ)
+    (localPullMetric g Φ hΦ) x
+    (fun v => by
+      have hv : 0 ≤ (localPullMetric (StandardCap.metric.restrictOpen U) Φ hΦ).inner x v v :=
+        metric_inner_self_nonneg _ x v
+      have hl' : ell * (localPullMetric (StandardCap.metric.restrictOpen U) Φ hΦ).inner x v v ≤
+          (localPullMetric g Φ hΦ).inner x v v := by
+        rw [localPullMetric_inner, localPullMetric_inner]
+        exact hl _
+      exact ⟨(mul_le_mul_of_nonneg_right hinv hv).trans hl',
+        (inner_bounds_of_metricDerivNorm_le _ _ x (hj' 0 (by omega)) v).2.trans
+          (mul_le_mul_of_nonneg_right hupper hv)⟩)
+    (fun s hs => metricCovDerivNorm_le_of_metricDerivNorm_le _ _ x s B (hj' s hs))
+    (fun s hs => by
+      rw [normSq0S_iterCov_metricRm04_localPull, actual_reference_jet_restriction]
+      exact (hKb s _).trans (hAb s hs))
+  rwa [normSq0S_iterCov_metricRm04_localPull] at h
 end DifferentialGeometry.Geometry.Curvature

@@ -202,7 +202,8 @@ theorem solutionOn_of_joint [I.Boundaryless]
       (scalarTime_of_joint (I := I) g (Set.Ico a b) (uniqueDiffOn_Ico a b) hjoint t
         (hK ht) x).mono hK
   · refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
-      (DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint (I := I) g (Set.Ico a b) hjoint)
+      (DifferentialGeometry.Geometry.Curvature.continuousOn_ricci_riemann_scalar_of_chartGram
+        (I := I) g (Set.Ico a b) hjoint).1
       (fun t _ x => ?_)
     simp only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
   · refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr

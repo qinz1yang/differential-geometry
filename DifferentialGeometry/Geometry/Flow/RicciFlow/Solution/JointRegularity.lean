@@ -37,7 +37,8 @@ theorem isSolutionOn_of_joint_metric
     exact (hflow t ht x v w).hasDerivAt (D.regular_mem_nhds ht)
   · exact DifferentialGeometry.Geometry.Curvature.scalarCont_of_joint g D.carrier hgram
   · exact scalarTime_of_joint g D.carrier hD hgram
-  · exact DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint g D.carrier hgram
+  · exact (DifferentialGeometry.Geometry.Curvature.continuousOn_ricci_riemann_scalar_of_chartGram
+      g D.carrier hgram).1
   · exact DifferentialGeometry.Geometry.Curvature.rm04Cont_of_joint g D.carrier hgram
 
 end DifferentialGeometry.RicciFlow

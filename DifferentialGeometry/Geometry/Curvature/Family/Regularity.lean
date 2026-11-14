@@ -85,7 +85,7 @@ omit [CompactSpace M] in
 omit [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
-theorem ricciCont_of_joint [I.Boundaryless]
+theorem continuousOn_ricci_riemann_scalar_of_chartGram [I.Boundaryless]
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
@@ -93,42 +93,103 @@ theorem ricciCont_of_joint [I.Boundaryless]
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
-      J (fun t x => metricRicciAt (I := I) (g t) x) := by
-  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp _
-    (fun x₀ => chartLeviCivitaGoodSet (I := I) x₀)
-    (fun x₀ => (chartLeviCivitaGoodSet_isOpen (I := I) x₀).mem_nhds
-      (self_mem_chartLeviCivitaGoodSet (I := I) (α := x₀)))
-  intro x₀ idx
-  have hframe := JointRicciContinuity.ricciChartFrameComp_jointContinuousOn (I := I) g x₀
-    (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) (fun q hq => hq.2)
-    (fun a' b' => chartGram_jet_set
-      (I := I) g J x₀ hsmooth subset_rfl 0 a' b')
-    (fun a' b' => chartGram_jet_set
-      (I := I) g J x₀ hsmooth subset_rfl 1 a' b')
-    (fun a' b' => chartGram_jet_set
-      (I := I) g J x₀ hsmooth subset_rfl 2 a' b')
-    (idx 0) (idx 1)
-  have hincl : ContinuousOn
-      (fun q : {t : ℝ // t ∈ J} × M => ((q.1 : ℝ), q.2))
-      {q : {t : ℝ // t ∈ J} × M | q.2 ∈ chartLeviCivitaGoodSet (I := I) x₀} :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
-  have hmaps : Set.MapsTo
-      (fun q : {t : ℝ // t ∈ J} × M => ((q.1 : ℝ), q.2))
-      {q : {t : ℝ // t ∈ J} × M | q.2 ∈ chartLeviCivitaGoodSet (I := I) x₀}
-      (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) :=
-    fun q hq => ⟨q.1.2, hq⟩
-  have hcomp := hframe.comp hincl hmaps
-  refine hcomp.congr ?_
-  intro q _
-  have hvec : (fun k : Fin 2 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx k) q.2)
-      = DifferentialGeometry.Geometry.Curvature.vec2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 0) q.2)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 1) q.2) := by
-    funext k; fin_cases k <;> rfl
-  change metricRicciAt (I := I) (g q.1.1) q.2
-      (fun k : Fin 2 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx k) q.2) = _
-  rw [hvec]
-  exact metricRicciAt_apply_eq_ricciTensor (g q.1.1) q.2 _ _
+      J (fun t x => metricRicciAt (I := I) (g t) x) ∧
+    DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
+      J
+      (fun t x => DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (g t) x) ∧
+    ContinuousOn (fun q : ℝ × M => metricScalarAt (I := I) (g q.1) q.2)
+      (J ×ˢ (Set.univ : Set M)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · apply tensor0SFamilyContinuousOnSet_of_chartBasisComp _
+      (fun x₀ => chartLeviCivitaGoodSet (I := I) x₀)
+      (fun x₀ => (chartLeviCivitaGoodSet_isOpen (I := I) x₀).mem_nhds
+        (self_mem_chartLeviCivitaGoodSet (I := I) (α := x₀)))
+    intro x₀ idx
+    have hframe := JointRicciContinuity.ricciChartFrameComp_jointContinuousOn (I := I) g x₀
+      (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) (fun q hq => hq.2)
+      (fun a' b' => chartGram_jet_set
+        (I := I) g J x₀ hsmooth subset_rfl 0 a' b')
+      (fun a' b' => chartGram_jet_set
+        (I := I) g J x₀ hsmooth subset_rfl 1 a' b')
+      (fun a' b' => chartGram_jet_set
+        (I := I) g J x₀ hsmooth subset_rfl 2 a' b')
+      (idx 0) (idx 1)
+    have hincl : ContinuousOn
+        (fun q : {t : ℝ // t ∈ J} × M => ((q.1 : ℝ), q.2))
+        {q : {t : ℝ // t ∈ J} × M | q.2 ∈ chartLeviCivitaGoodSet (I := I) x₀} :=
+      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
+    have hmaps : Set.MapsTo
+        (fun q : {t : ℝ // t ∈ J} × M => ((q.1 : ℝ), q.2))
+        {q : {t : ℝ // t ∈ J} × M | q.2 ∈ chartLeviCivitaGoodSet (I := I) x₀}
+        (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) :=
+      fun q hq => ⟨q.1.2, hq⟩
+    have hcomp := hframe.comp hincl hmaps
+    refine hcomp.congr ?_
+    intro q _
+    have hvec : (fun k : Fin 2 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx k) q.2)
+        = DifferentialGeometry.Geometry.Curvature.vec2
+            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 0) q.2)
+            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 1) q.2) := by
+      funext k; fin_cases k <;> rfl
+    change metricRicciAt (I := I) (g q.1.1) q.2
+        (fun k : Fin 2 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx k) q.2) = _
+    rw [hvec]
+    exact metricRicciAt_apply_eq_ricciTensor (g q.1.1) q.2 _ _
+  · apply tensor0SFamilyContinuousOnSet_of_chartBasisComp _
+      (fun x₀ => chartLeviCivitaGoodSet (I := I) x₀)
+      (fun x₀ => (chartLeviCivitaGoodSet_isOpen (I := I) x₀).mem_nhds
+        (self_mem_chartLeviCivitaGoodSet (I := I) (α := x₀)))
+    intro x₀ idx
+    have hsum : ContinuousOn
+        (fun q : ℝ × M =>
+          ∑ l : Fin (Module.finrank ℝ E),
+            chartRiemannTensor (I := I) (g q.1) x₀ (idx 2) (idx 0) (idx 1) l (extChartAt I x₀ q.2) *
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1) x₀ q.2 (idx 3) l)
+        (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
+      refine continuousOn_finsetSum _ (fun l _ => ?_)
+      refine (JointRicciContinuity.chartRiemannTensor_joint_continuousOn (I := I) g x₀
+          (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) (fun q hq => hq.2)
+          (fun a' b' => chartGram_jet_set
+            (I := I) g J x₀ hsmooth subset_rfl 0 a' b')
+          (fun a' b' => chartGram_jet_set
+            (I := I) g J x₀ hsmooth subset_rfl 1 a' b')
+          (fun a' b' => chartGram_jet_set
+            (I := I) g J x₀ hsmooth subset_rfl 2 a' b')
+          (idx 2) (idx 0) (idx 1) l).mul ?_
+      exact ((hsmooth x₀ (idx 3) l).continuousOn).mono
+        (Set.prod_mono subset_rfl
+          (fun y hy => chartLeviCivitaGoodSet_mem_baseSet (I := I) hy))
+    have hincl : ContinuousOn
+        (fun q : {t : ℝ // t ∈ J} × M => ((q.1 : ℝ), q.2))
+        {q : {t : ℝ // t ∈ J} × M | q.2 ∈ chartLeviCivitaGoodSet (I := I) x₀} :=
+      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
+    have hmaps : Set.MapsTo
+        (fun q : {t : ℝ // t ∈ J} × M => ((q.1 : ℝ), q.2))
+        {q : {t : ℝ // t ∈ J} × M | q.2 ∈ chartLeviCivitaGoodSet (I := I) x₀}
+        (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) :=
+      fun q hq => ⟨q.1.2, hq⟩
+    have hcomp := hsum.comp hincl hmaps
+    refine hcomp.congr ?_
+    intro q hq
+    exact DifferentialGeometry.Geometry.Curvature.coord_eq (I := I) (g q.1.1) x₀ idx hq
+  · refine continuousOn_of_locally_continuousOn ?_
+    intro p hp
+    have hgood : p.2 ∈ chartLeviCivitaGoodSet (I := I) p.2 :=
+      self_mem_chartLeviCivitaGoodSet (I := I) (α := p.2)
+    let U : Set (ℝ × M) := Set.univ ×ˢ chartLeviCivitaGoodSet (I := I) p.2
+    refine ⟨U, isOpen_univ.prod (chartLeviCivitaGoodSet_isOpen (I := I) p.2),
+      ⟨Set.mem_univ p.1, hgood⟩, ?_⟩
+    have hcs := JointRicciContinuity.chartScalar_jointContinuousOn (I := I) g p.2
+      (J ×ˢ chartLeviCivitaGoodSet (I := I) p.2) (fun q hq => hq.2)
+      (fun a' b' => chartGram_jet_set
+        (I := I) g J p.2 hsmooth subset_rfl 0 a' b')
+      (fun a' b' => chartGram_jet_set
+        (I := I) g J p.2 hsmooth subset_rfl 1 a' b')
+      (fun a' b' => chartGram_jet_set
+        (I := I) g J p.2 hsmooth subset_rfl 2 a' b')
+    refine hcs.mono ?_
+    intro q hq
+    exact ⟨hq.1.1, hq.2.2⟩
 
 omit [CompactSpace M] in
 omit [I.Boundaryless]
@@ -143,7 +204,7 @@ theorem ricciCont_interior_of_chartGram [I.Boundaryless]
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
       (Set.Ioo a b) (fun t x => metricRicciAt (I := I) (g t) x) :=
-  ricciCont_of_joint (I := I) g (Set.Ioo a b) hsmooth
+  (continuousOn_ricci_riemann_scalar_of_chartGram (I := I) g (Set.Ioo a b) hsmooth).1
 
 omit [CompactSpace M] in
 omit [I.Boundaryless]
@@ -158,44 +219,8 @@ theorem rm04Cont_of_joint [I.Boundaryless]
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
       J
-      (fun t x => DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (g t) x) := by
-  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp _
-    (fun x₀ => chartLeviCivitaGoodSet (I := I) x₀)
-    (fun x₀ => (chartLeviCivitaGoodSet_isOpen (I := I) x₀).mem_nhds
-      (self_mem_chartLeviCivitaGoodSet (I := I) (α := x₀)))
-  intro x₀ idx
-  have hsum : ContinuousOn
-      (fun q : ℝ × M =>
-        ∑ l : Fin (Module.finrank ℝ E),
-          chartRiemannTensor (I := I) (g q.1) x₀ (idx 2) (idx 0) (idx 1) l (extChartAt I x₀ q.2) *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1) x₀ q.2 (idx 3) l)
-      (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
-    refine continuousOn_finsetSum _ (fun l _ => ?_)
-    refine (JointRicciContinuity.chartRiemannTensor_joint_continuousOn (I := I) g x₀
-        (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) (fun q hq => hq.2)
-        (fun a' b' => chartGram_jet_set
-          (I := I) g J x₀ hsmooth subset_rfl 0 a' b')
-        (fun a' b' => chartGram_jet_set
-          (I := I) g J x₀ hsmooth subset_rfl 1 a' b')
-        (fun a' b' => chartGram_jet_set
-          (I := I) g J x₀ hsmooth subset_rfl 2 a' b')
-        (idx 2) (idx 0) (idx 1) l).mul ?_
-    exact ((hsmooth x₀ (idx 3) l).continuousOn).mono
-      (Set.prod_mono subset_rfl
-        (fun y hy => chartLeviCivitaGoodSet_mem_baseSet (I := I) hy))
-  have hincl : ContinuousOn
-      (fun q : {t : ℝ // t ∈ J} × M => ((q.1 : ℝ), q.2))
-      {q : {t : ℝ // t ∈ J} × M | q.2 ∈ chartLeviCivitaGoodSet (I := I) x₀} :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
-  have hmaps : Set.MapsTo
-      (fun q : {t : ℝ // t ∈ J} × M => ((q.1 : ℝ), q.2))
-      {q : {t : ℝ // t ∈ J} × M | q.2 ∈ chartLeviCivitaGoodSet (I := I) x₀}
-      (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) :=
-    fun q hq => ⟨q.1.2, hq⟩
-  have hcomp := hsum.comp hincl hmaps
-  refine hcomp.congr ?_
-  intro q hq
-  exact DifferentialGeometry.Geometry.Curvature.coord_eq (I := I) (g q.1.1) x₀ idx hq
+      (fun t x => DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (g t) x) :=
+  (continuousOn_ricci_riemann_scalar_of_chartGram (I := I) g J hsmooth).2.1
 
 omit [CompactSpace M] in
 omit [I.Boundaryless]
@@ -225,25 +250,8 @@ theorem scalarCont_of_joint [I.Boundaryless]
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ContinuousOn (fun q : ℝ × M => metricScalarAt (I := I) (g q.1) q.2)
-      (J ×ˢ (Set.univ : Set M)) := by
-  refine continuousOn_of_locally_continuousOn ?_
-  intro p hp
-  have hgood : p.2 ∈ chartLeviCivitaGoodSet (I := I) p.2 :=
-    self_mem_chartLeviCivitaGoodSet (I := I) (α := p.2)
-  let U : Set (ℝ × M) := Set.univ ×ˢ chartLeviCivitaGoodSet (I := I) p.2
-  refine ⟨U, isOpen_univ.prod (chartLeviCivitaGoodSet_isOpen (I := I) p.2),
-    ⟨Set.mem_univ p.1, hgood⟩, ?_⟩
-  have hcs := JointRicciContinuity.chartScalar_jointContinuousOn (I := I) g p.2
-    (J ×ˢ chartLeviCivitaGoodSet (I := I) p.2) (fun q hq => hq.2)
-    (fun a' b' => chartGram_jet_set
-      (I := I) g J p.2 hsmooth subset_rfl 0 a' b')
-    (fun a' b' => chartGram_jet_set
-      (I := I) g J p.2 hsmooth subset_rfl 1 a' b')
-    (fun a' b' => chartGram_jet_set
-      (I := I) g J p.2 hsmooth subset_rfl 2 a' b')
-  refine hcs.mono ?_
-  intro q hq
-  exact ⟨hq.1.1, hq.2.2⟩
+      (J ×ˢ (Set.univ : Set M)) :=
+  (continuousOn_ricci_riemann_scalar_of_chartGram (I := I) g J hsmooth).2.2
 
 omit [CompactSpace M] in
 omit [I.Boundaryless]

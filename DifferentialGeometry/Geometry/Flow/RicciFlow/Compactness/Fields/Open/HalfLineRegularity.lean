@@ -291,8 +291,8 @@ theorem ricciCont_regular
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  exact (DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint (I := I) co.gInf (Set.Iio 0)
-    (gramSmooth (I := I) (Φ := Φ) co hreg)).mono
+  exact (DifferentialGeometry.Geometry.Curvature.continuousOn_ricci_riemann_scalar_of_chartGram
+    (I := I) co.gInf (Set.Iio 0) (gramSmooth (I := I) (Φ := Φ) co hreg)).1.mono
     (regular_subset_Iio (I := I) (X := X) hcarrier)
 
 omit [NeZero (Module.finrank ℝ E)] in
