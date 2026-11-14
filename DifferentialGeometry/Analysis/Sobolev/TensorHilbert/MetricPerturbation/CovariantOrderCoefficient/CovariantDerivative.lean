@@ -273,7 +273,7 @@ private theorem termSlotEndoCc_curriedSection_eq
   rw [Tensor0SNabla.curriedSection_apply, slotInsertEndoCc_toSection]
   exact termSlotEndoCc_curry_apply (I := I) (M := M) g s Term y (W y) (Y y)
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem tensorCovDerivAt_termSlotEndoCc_curry_curve
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
@@ -322,7 +322,7 @@ private theorem tensorCovDerivAt_termSlotEndoCc_curry_curve
     (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x ((Term x) NY) (W x))
     (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x ((Term x) (Y x)) Lw)
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem tensorCovDerivAt_termSlotEndoCc_curry_apply_sections
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
@@ -354,7 +354,7 @@ private theorem tensorCovDerivAt_termSlotEndoCc_curry_apply_sections
   rw [bilinEndoCovariantDerivative_apply (I := I) (M := M) g Term Y x v]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem tensorCovDerivAt_termSlotEndoCc_curry_eq_slotInsertEndoFib
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
@@ -375,7 +375,7 @@ private theorem tensorCovDerivAt_termSlotEndoCc_curry_eq_slotInsertEndoFib
   exact tensorCovDerivAt_termSlotEndoCc_curry_apply_sections (I := I) (M := M)
     g s Term (fun y => w y) w.contMDiff Y x v
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorCovDerivAt_termSlotEndoCc_eq (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
       (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)))
@@ -409,7 +409,7 @@ theorem tensorCovDerivAt_termSlotEndoCc_eq (g : SmoothRiemannianMetric I M) (s :
   rw [show Matrix.vecTail (Fin.cons (m 0) (Matrix.vecTail m)) = Matrix.vecTail m from by
     funext k; rfl]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem covGrad_termSlotEndoCc_toSection_eq (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
       (fun x : M => TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)))

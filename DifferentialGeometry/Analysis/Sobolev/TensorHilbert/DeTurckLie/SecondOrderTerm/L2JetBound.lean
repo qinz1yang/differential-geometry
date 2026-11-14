@@ -121,7 +121,7 @@ theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jetL2_perOrde
     mul_le_mul htri htri (norm_nonneg (X + Y - Z))
       (add_nonneg (add_nonneg (norm_nonneg X) (norm_nonneg Y)) (norm_nonneg Z))]
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_riemannianFiberNormSq_order0_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     {R : ℝ}

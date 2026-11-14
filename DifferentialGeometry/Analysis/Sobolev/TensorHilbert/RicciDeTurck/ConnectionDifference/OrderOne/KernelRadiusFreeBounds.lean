@@ -410,7 +410,7 @@ theorem psiBAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
   rw [hdef]
   exact hfold
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem fixCdAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M) :
     ∃ Kfx : ℕ → ℝ, (∀ n, 0 ≤ Kfx n) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2) (n : ℕ) (x : M),

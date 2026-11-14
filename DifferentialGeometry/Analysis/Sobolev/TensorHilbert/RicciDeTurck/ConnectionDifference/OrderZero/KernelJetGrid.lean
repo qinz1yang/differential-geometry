@@ -291,7 +291,7 @@ def connectionDifferenceGradContrInsertionField (g₀ g₁ : SmoothRiemannianMet
       contMDiff_toFun := connectionDifferenceGradContrInsertionFib_contMDiff (I := I) g₀ g₁ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 @[simp] theorem connectionDifferenceGradContrInsertionField_toSection
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (connectionDifferenceGradContrInsertionField (I := I) g₀ g₁).toSection x =
@@ -300,7 +300,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
           ((covGrad (I := I) (M := M) g₀ 1 2
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem connectionDifferenceGradContrInsertionField_eq_reindex_slotExtend
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     connectionDifferenceGradContrInsertionField (I := I) g₀ g₁ =
@@ -390,7 +390,7 @@ noncomputable def linearizedRicciConnectionDifferenceOrder0KernelFib
     ((covGrad (I := I) (M := M) g₀ 1 2
       (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem linearizedRicciConnectionDifferenceOrder0KernelFib_contMDiff
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 2 4 ℝ E)) ∞
@@ -419,7 +419,7 @@ def linearizedRicciConnectionDifferenceOrder0KernelField (g₀ g₁ : SmoothRiem
       contMDiff_toFun := linearizedRicciConnectionDifferenceOrder0KernelFib_contMDiff (I := I) g₀ g₁ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 @[simp] theorem linearizedRicciConnectionDifferenceOrder0KernelField_toSection
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁).toSection x =
@@ -505,7 +505,7 @@ theorem reindexCoefficientInputSlotsFiber_innerContractionSwapPerm_eq_comp
   rw [reindexCoefficientInputSlotsFiber_apply, ContinuousLinearMap.comp_apply, slotPermCLM_apply]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem order0KernelField_eq_term_combination (g₀ g₁ : SmoothRiemannianMetric I M) :
     linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁ =
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4

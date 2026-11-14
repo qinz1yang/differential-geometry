@@ -75,7 +75,7 @@ theorem coeffPerOrderJetBound_nonneg (R δ₀ : ℝ) (hR : 0 ≤ R) (hδ₀ : δ
   · exact pow_nonneg hinv_nn _
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem l2_of_pointwise_riemannianFiberNormSq_iteratedCovGrad_perOrder
     (g₀ : SmoothRiemannianMetric I M) (r i : ℕ)
     (C : SmoothCcTensor g₀ r 2) (Ki : ℝ)

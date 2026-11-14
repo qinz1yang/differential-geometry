@@ -317,6 +317,7 @@ private theorem jet_add2
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
     _ ≤ 2 * (4 * a ^ 2 + b ^ 2) := by gcongr
 
+omit [BoundarylessManifold I M] in
 theorem ccOperatorFieldComp_covariantJet_bound_of_h1_h2
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
@@ -344,6 +345,7 @@ theorem ccOperatorFieldComp_covariantJet_bound_of_h1_h2
     iteratedCovGrad_zero, iteratedCovGrad_succ]
   simpa only [Nat.add_zero] using hsquare
 
+omit [BoundarylessManifold I M] in
 theorem ccOperatorFieldComp_covariantJet_bound_of_h2_h1
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :

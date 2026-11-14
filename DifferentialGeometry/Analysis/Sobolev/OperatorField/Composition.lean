@@ -792,6 +792,7 @@ private theorem composition_h2_bound_of_embedding_bounds
       dsimp only [Kcross, Kslot, sd]
       ring
 
+omit [BoundarylessManifold I M] in
 theorem exists_sobolev_norm_comp_le_of_h2_h1
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :

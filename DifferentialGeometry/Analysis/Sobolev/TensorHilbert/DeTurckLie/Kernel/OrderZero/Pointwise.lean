@@ -589,7 +589,7 @@ private theorem firstCovGrad_fiberNorm_le_pointwiseC2Sum
     exact tensorRSRiemannianNorm_nonneg (I := I) (M := M) g₀ 0 (2 + k) x _
   exact (Finset.single_le_sum hterms (by norm_num : (1 : ℕ) ∈ Finset.range 3)).trans henv
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem deTurckLieConnectionDifferenceDerivCoeffField_fiberNormSq_le_of_scalar_bounds
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (x : M) {δP δ₁ κ B Cq Cbg Cc Ca0 CaB CK : ℝ}

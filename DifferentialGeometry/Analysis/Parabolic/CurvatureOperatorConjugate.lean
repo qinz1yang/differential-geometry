@@ -209,6 +209,7 @@ private def metricCurvatureHeat
       ((c.exteriorPower 2).selfAdjoint (F := ⋀[ℝ]^2 F)
         (V := fun y => ⋀[ℝ]^2 (V y)) (hc.exteriorPower 2)) (R t) x + Q) J t
 
+omit [BoundarylessManifold I M] in
 private theorem metric_curvature_heat_gauge_iff
     (g : ℝ → SmoothRiemannianMetric I M)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -282,6 +283,7 @@ private theorem metric_curvature_heat_gauge_iff
     hparallel (g t) Rhat R J t ht hRsmooth hconj
   exact hheat
 
+omit [BoundarylessManifold I M] in
 theorem hasDerivWithinAt_curvatureOperator_pullback_conjugate_iff
     (g : ℝ → SmoothRiemannianMetric I M)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)

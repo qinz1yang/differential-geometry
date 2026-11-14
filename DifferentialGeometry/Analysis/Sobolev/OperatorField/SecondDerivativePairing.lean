@@ -27,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private abbrev TensorEigenIdx0 (g : SmoothRiemannianMetric I M) (s : ℕ) : Type _ :=
   TensorEigenIdx (I := I) (M := M) g 0 s
 
-omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private lemma oneMinusConnLap_iterate_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (m : ℕ)
     (W : SmoothCcTensor g 0 s) :
