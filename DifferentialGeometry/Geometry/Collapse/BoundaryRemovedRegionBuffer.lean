@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Chain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
 public import DifferentialGeometry.Topology.MetricSpace.BoundaryNeighbourhood
 
@@ -144,3 +145,60 @@ theorem BoundaryInitialCoresSpec.M₁_subset_buffer
   C.M₁_subset_buffer ZC.union
 
 end DifferentialGeometry.Geometry.Collapse
+
+namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] interiorCharted interiorManifold
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
+  {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+  {P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN)}
+  {M : BoundaryCompletion W g}
+  {Bscale : BoundaryScale W g w Λ}
+  {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
+  {Φ : Slots P M F} {D : AugmentedData P M Bscale F Φ}
+  {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
+
+namespace BoundaryRemovedRegionBuffer
+
+theorem M₁_subset_buffer
+    (C : Chain (D := D) Kj Ξ Sg eg c cw bcut bder κ) (Z : Set W.Carrier) :
+    (interior (Z ∪ C.cuspCores))ᶜ ⊆
+      {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} :=
+  letI : EMetricSpace W.Carrier := inducedEMetricSpace g
+  show (interior (Z ∪ C.cuspCores))ᶜ ⊆
+      {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} from by
+    have hdist : ∀ x, distanceToBoundary W g x =
+        Metric.infEDist x (W.model.boundary W.Carrier) := by
+      intro x
+      rw [distanceToBoundary, Metric.infEDist, iInf_subtype]
+      rfl
+    intro p hp
+    change ENNReal.ofReal 35 ≤ distanceToBoundary W g p
+    rw [hdist p]
+    have hcomp : p ∈ (Metric.thickening 35 (W.model.boundary W.Carrier))ᶜ := by
+      refine DifferentialGeometry.Topology.compl_interior_union_subset_of_ball_cover
+        (Bd := W.model.boundary W.Carrier) (C := C.cuspCores) (Z := Z) (r := 35) ?_ hp
+      intro x hx
+      have hx' : distanceToBoundary W g x < ENNReal.ofReal 35 := by
+        rw [hdist x]
+        rwa [Metric.mem_thickening_iff_infEDist_lt] at hx
+      obtain ⟨i, hi⟩ :=
+        BoundaryCollar.mem_cuspNeighbourhood_of_distanceToBoundary_lt P.toBoundaryCollar hx'
+      exact mem_iUnion.mpr ⟨i, Or.inl hi⟩
+    have hnot : ¬ Metric.infEDist p (W.model.boundary W.Carrier) < ENNReal.ofReal 35 := by
+      simpa only [mem_compl_iff, Metric.mem_thickening_iff_infEDist_lt] using hcomp
+    exact not_lt.mp hnot
+
+end BoundaryRemovedRegionBuffer
+
+end DifferentialGeometry.Geometry.Collapse.BoundaryStage

@@ -17,6 +17,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlo
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalModel
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
 
 @[expose] public section
 
@@ -317,14 +319,6 @@ theorem abs_heightFun_le (z : BA) :
     (Sum.inl (edgeTag (M := M) (Bscale := Bscale) (F := F))) z
 
 end BoundarySupplyCore
-
-def cuspRatio (i : Fin P.cusp.count) (x : BA) : ℝ :=
-  40 * blockMarkerCLM (V := fun _ : BI ⊕ Fin P.cusp.count => ℝ²) (Sum.inr i) x -
-    EuclideanSpace.proj (0 : Fin 2)
-      (blockVectorCLM (V := fun _ : BI ⊕ Fin P.cusp.count => ℝ²) (Sum.inr i) x)
-
-def circleHeight (x : BA) : ℝ :=
-  heightCoord M Bscale F P x / scaleMarker M Bscale F P x
 
 theorem contDiff_cuspRatio (i : Fin P.cusp.count) :
     ContDiff ℝ ∞ (cuspRatio (M := M) (Bscale := Bscale) (F := F) i) :=

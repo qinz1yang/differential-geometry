@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerZero
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalModel
 
 @[expose] public section
@@ -393,3 +395,153 @@ theorem cuspCorner_localData {Bs : Bases C.toChain}
 end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse
+
+namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] interiorCharted interiorManifold
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
+  {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+  {P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN)}
+  {M : BoundaryCompletion W g}
+  {Bscale : BoundaryScale W g w Λ}
+  {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
+  {Φ : Slots P M F}
+  {Γ Sg eg : Fin 3 → ℝ}
+  {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg}
+  {Kj : ℕ} {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
+  {C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj}
+
+namespace CornerCusp
+
+theorem not_isBoundaryPoint_of_mem_source {Bs : Bases C.toChain}
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) {st : Fin 3} {p : W.Carrier}
+    (hp : p ∈ Bs.source st) : ¬ W.model.IsBoundaryPoint p := by
+  intro hb
+  have h5 : ENNReal.ofReal 5 < distanceToBoundary W g p := WF.source_buffered st hp
+  have hle : distanceToBoundary W g p ≤ riemannianEDistOf g p p :=
+    iInf_le (fun q : W.model.boundary W.Carrier => riemannianEDistOf g p q) ⟨p, hb⟩
+  rw [riemannianEDistOf_self] at hle
+  exact ENNReal.not_lt_zero (h5.trans_le hle)
+
+
+theorem mvfderiv_heightRatio_ne_zero {Bs : Bases C.toChain} {p : W.Carrier}
+    (hp : p ∈ Bs.edgeParent) (hT : C.toChain.heightRatio p = 4 * Δ) :
+    mvfderiv W.model C.toChain.heightRatio p ≠ 0 := by
+  intro h0
+  have hrk2 := Bs.parent.edgeParent_rank_two p hp hT
+  have hrk1 := Bs.parent.edgeParent_rank p hp
+  have hf : MDifferentiableAt W.model
+      𝓘(ℝ, BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
+        (Fin P.cusp.count)) (C.toChain.stageMap 1) p :=
+    (Bs.parent.edgeParent_smooth p hp).1.mdifferentiableAt (by simp)
+  have hTd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p :=
+    (Bs.parent.edgeParent_smooth p hp).2.mdifferentiableAt (by simp)
+  have hpair : (mvfderiv W.model
+      (fun q => (C.toChain.stageMap 1 q, C.toChain.heightRatio q)) p :
+        TangentSpace W.model p →L[ℝ]
+          BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
+            (Fin P.cusp.count) × ℝ) =
+      (mvfderiv W.model (C.toChain.stageMap 1) p).prod 0 := by
+    refine ContinuousLinearMap.ext fun v => ?_
+    simpa only [h0, ContinuousLinearMap.prod_apply] using
+      DifferentialGeometry.Geometry.Collapse.mvfderiv_pair hf hTd v
+  have hc := congrArg (fun L : TangentSpace W.model p →L[ℝ]
+      BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
+        (Fin P.cusp.count) × ℝ =>
+    Module.finrank ℝ (LinearMap.range (L : TangentSpace W.model p →ₗ[ℝ]
+      BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
+        (Fin P.cusp.count) × ℝ))) hpair
+  have h2 := hrk2
+  have h1 := hrk1
+  have := h2.symm.trans (hc.trans
+    ((DifferentialGeometry.Geometry.Collapse.finrank_range_prod_zero
+      (mvfderiv W.model (C.toChain.stageMap 1) p)).trans h1))
+  norm_num at this
+
+theorem remainder_inter_eq_corner_gen {Bs : Bases C.toChain}
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Kc : CompactSlimChoice Bs)
+    {g : W.Carrier → ℝ} (hgs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ g) {U : Set W.Carrier}
+    (hU : IsOpen U) (hUP : U ⊆ Bs.edgeParent) (hUS : Disjoint U Kc.piece)
+    (hUM : C.toChain.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 0 ≤ g p} ∩ U)
+    (hcorner : ∀ p ∈ U, g p = 0 → p ∈ Bs.source 1 → p ∈ Kc.M₂ →
+      C.toChain.heightRatio p = 4 * Δ → Surjective fun v : TangentSpace W.model p =>
+        (mvfderiv W.model g p v, mvfderiv W.model C.toChain.heightRatio p v))
+    {p : W.Carrier} (hpX : p ∈ Bs.source 0) (hpU : p ∈ U) :
+    p ∈ Kc.remainder ↔ 0 ≤ g p ∧ 4 * Δ ≤ C.toChain.heightRatio p := by
+  have hTc : ContinuousOn C.toChain.heightRatio U := fun q hq =>
+    ((Bs.parent.edgeParent_smooth q (hUP hq)).2).continuousAt.continuousWithinAt
+  have hgc : Continuous g := hgs.continuous
+  have hltOpen : IsOpen (U ∩ C.toChain.heightRatio ⁻¹' Iio (4 * Δ)) :=
+    hTc.isOpen_inter_preimage hU (isOpen_Iio (a := 4 * Δ))
+  have hM₂ : ∀ q ∈ U, q ∈ Kc.M₂ ↔ 0 ≤ g q := by
+    intro q hq
+    constructor
+    · intro hqM
+      exact (hUM.subset ⟨hqM.1, hq⟩).1
+    · intro h0
+      refine ⟨(hUM.symm.subset ⟨h0, hq⟩).1, fun hrel => ?_⟩
+      exact Set.disjoint_left.mp hUS hq (relInterior_subset_right _ _ hrel)
+  have hPe : ∀ q, q ∈ Kc.edgePiece → C.toChain.heightRatio q ≤ 4 * Δ := fun q hq => by
+    have hqX := hq.2
+    rw [Bs.parent.edgeParent_cut] at hqX
+    exact hqX.2
+  constructor
+  · intro hpR
+    refine ⟨(hM₂ p hpU).mp hpR.1, ?_⟩
+    by_contra hge
+    have hlt : C.toChain.heightRatio p < 4 * Δ := lt_of_not_ge hge
+    apply hpR.2
+    refine mem_relInterior_iff.mpr ⟨hpR.1, U ∩ {q | C.toChain.heightRatio q < 4 * Δ},
+      hltOpen, ⟨hpU, hlt⟩, fun q ⟨⟨hqU, hqT⟩, hqM⟩ => ⟨hqM, ?_⟩⟩
+    rw [Bs.parent.edgeParent_cut]
+    exact ⟨hUP hqU, show C.toChain.heightRatio q ≤ 4 * Δ from le_of_lt hqT⟩
+  · rintro ⟨h0, hle⟩
+    have hpM : p ∈ Kc.M₂ := (hM₂ p hpU).mpr h0
+    refine ⟨hpM, fun hrel => ?_⟩
+    obtain ⟨-, N, hN, hpN, hNsub⟩ := mem_relInterior_iff.mp hrel
+    have hTle : C.toChain.heightRatio p ≤ 4 * Δ := hPe p (hNsub ⟨hpN, hpM⟩)
+    have hTeq : C.toChain.heightRatio p = 4 * Δ := le_antisymm hTle hle
+    have hint : W.model.IsInteriorPoint p :=
+      (W.model.isInteriorPoint_iff_not_isBoundaryPoint p).mpr
+        (not_isBoundaryPoint_of_mem_source WF hpX)
+    rcases eq_or_lt_of_le h0 with hg0 | hgpos
+    · have hpX₂ : p ∈ Bs.source 1 := by
+        rw [Bs.parent.edgeParent_cut]
+        exact ⟨hUP hpU, hTle⟩
+      have hsurj := hcorner p hpU hg0.symm hpX₂ hpM hTeq
+      obtain ⟨q, ⟨hqN, hqU⟩, hgq, hTq⟩ := exists_escape_of_surjective hint
+        ((hgs p).mdifferentiableAt (by simp))
+        ((Bs.parent.edgeParent_smooth p (hUP hpU)).2.mdifferentiableAt (by simp)) hsurj
+        (Filter.inter_mem (hN.mem_nhds hpN) (hU.mem_nhds hpU))
+      have hqM : q ∈ Kc.M₂ := (hM₂ q hqU).mpr (by linarith)
+      have := hPe q (hNsub ⟨hqN, hqM⟩)
+      linarith
+    · have hmax : IsLocalMax C.toChain.heightRatio p := by
+        refine Filter.eventually_of_mem
+          ((hN.inter (hU.inter (isOpen_lt continuous_const hgc))).mem_nhds ⟨hpN, hpU, hgpos⟩)
+          fun q hq => ?_
+        have hqM : q ∈ Kc.M₂ := (hM₂ q hq.2.1).mpr (le_of_lt hq.2.2)
+        exact (hPe q (hNsub ⟨hq.1, hqM⟩)).trans_eq hTeq.symm
+      have hreg : mfderiv W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p ≠ 0 := by
+        intro h0'
+        apply mvfderiv_heightRatio_ne_zero (Bs := Bs) (C := C) (hUP hpU) hTeq
+        ext v
+        change mfderiv W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p v = 0
+        rw [h0']
+        rfl
+      exact not_isBoundaryPoint_of_mem_source WF hpX
+        (isBoundaryPoint_of_isLocalMax_of_mfderiv_ne_zero hmax hreg)
+
+end CornerCusp
+
+end DifferentialGeometry.Geometry.Collapse.BoundaryStage

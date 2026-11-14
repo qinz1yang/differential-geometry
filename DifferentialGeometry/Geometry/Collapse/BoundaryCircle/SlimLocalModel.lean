@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimSide
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSaturation
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
 
 @[expose] public section
 
@@ -203,3 +205,48 @@ theorem slimOnly_localData {Bs : Bases C.toChain}
 end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse
+
+namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] interiorCharted interiorManifold
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
+  {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+  {P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN)}
+  {M : BoundaryCompletion W g}
+  {Bscale : BoundaryScale W g w Λ}
+  {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
+  {Φ : Slots P M F}
+  {Γ Sg eg : Fin 3 → ℝ}
+  {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg}
+  {Kj : ℕ} {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
+  {C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj}
+
+namespace SlimLocalModel
+
+theorem mem_M₂_iff_of_mem_interior {Bs : Bases C.toChain} {Kc : CompactSlimChoice Bs}
+    {p : W.Carrier}
+    (hp : p ∈ interior C.toChain.zeroDomainCuspCoreInteriorComplement) :
+    p ∈ Kc.M₂ ↔ p ∉ interior Kc.piece := by
+  constructor
+  · rintro ⟨-, hrel⟩ hpi
+    exact hrel (mem_relInterior_iff.mpr ⟨interior_subset hp, interior Kc.piece,
+      isOpen_interior, hpi, fun q hq => interior_subset hq.1⟩)
+  · intro hpi
+    refine ⟨interior_subset hp, fun hrel => hpi ?_⟩
+    obtain ⟨-, O, hO, hpO, hOsub⟩ := mem_relInterior_iff.mp hrel
+    exact interior_maximal (fun q hq => hOsub ⟨hq.1, interior_subset hq.2⟩)
+      (hO.inter isOpen_interior) ⟨hpO, hp⟩
+
+end SlimLocalModel
+
+end DifferentialGeometry.Geometry.Collapse.BoundaryStage
