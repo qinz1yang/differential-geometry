@@ -128,7 +128,7 @@ noncomputable def covGradL2Lin
       covGrad_smul (I := I) (M := M) g r s c w.toCcTensor]
     exact UniformSpace.Completion.coe_smul _ _
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 @[simp] lemma covGradL2Lin_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensorH1 g r s) :

@@ -144,8 +144,7 @@ private lemma ricciDefect_toSection_add (g : SmoothRiemannianMetric I M) (r t : 
     swapTwoSec (I := I) (M := M) (E := E) r t x)]
   abel
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma ricciDefect_toSection_smul (g : SmoothRiemannianMetric I M) (r t : ℕ)
     (k : ℝ) (W : SmoothCcTensor g r t) (x : M) :
     (iteratedCovGrad g r t 2 (k • W) -

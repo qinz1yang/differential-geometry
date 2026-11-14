@@ -80,7 +80,7 @@ theorem inverseMetricDifferenceCoefficientFamily_iteratedCovGrad_singleSum_le
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGrad_inverseMetricDifferenceSlotCoefficient_toSection_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (covGrad (I := I) (M := M) g₀ 2 2 (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x =

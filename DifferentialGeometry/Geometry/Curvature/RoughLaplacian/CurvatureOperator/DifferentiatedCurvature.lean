@@ -39,6 +39,7 @@ noncomputable def curvOpField (g : SmoothRiemannianMetric I M) (s : ℕ) :
     SmoothCcTensor g (s + 0) (s + 0) :=
   (Classical.choose (exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (I := I) (M := M) g)) s
 
+omit [I.Boundaryless] in
 theorem curvOpField_apply_eq_pureRGenuineDiffOp
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s) S =
@@ -52,6 +53,7 @@ noncomputable def genuineDiffCurvSection
   operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0 + 1)
     (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)) S
 
+omit [I.Boundaryless] in
 @[simp] lemma genuineDiffCurvSection_toSection
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     (genuineDiffCurvSection (I := I) (M := M) g s S).toSection x =

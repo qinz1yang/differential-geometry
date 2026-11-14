@@ -58,16 +58,12 @@ def LoweringIntertwiner (g : SmoothRiemannianMetric I M) (s : ℕ) : Prop :=
         (TensorRSSpace.toModel
           (tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g) S x v))
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma loweringIntertwiner_two (g : SmoothRiemannianMetric I M) :
     LoweringIntertwiner (I := I) (M := M) g 2 :=
   fun S x v => loweredCovDerivAt_eq_lower_tensorCovDerivAt (I := I) (M := M) g S x v
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt_three
     (g : SmoothRiemannianMetric I M)
     (S : Cₛ^∞⟮I; TensorRSModel 0 3 ℝ E, (fun x : M => TensorRSSpace 0 3 I x)⟯)
@@ -78,8 +74,7 @@ theorem loweredCovDerivAt_eq_lower_tensorCovDerivAt_three
           (tensorRSCovariantDerivative I M 0 3 (leviCivitaConnection (I := I) g) S x v)) :=
   loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs (I := I) (M := M) g 0 3 S x v
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma loweringIntertwiner_three (g : SmoothRiemannianMetric I M) :
     LoweringIntertwiner (I := I) (M := M) g 3 :=
   fun S x v => loweredCovDerivAt_eq_lower_tensorCovDerivAt_three (I := I) (M := M) g S x v
@@ -347,8 +342,7 @@ omit [I.Boundaryless] [BoundarylessManifold I M] in
     dirichletVFSectionCovariantTensor (I := I) (M := M) g s T v b =
       dirichletVFCovariantTensor (I := I) (M := M) g s T v b := rfl
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma divergence_dirichletVFCovariantTensor_summand_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (hint : LoweringIntertwiner (I := I) (M := M) g s)
@@ -652,6 +646,7 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap
     refine integral_congr_ae (Filter.Eventually.of_forall (fun b => ?_))
     simp only [SmoothCcTensor.toFun_apply, rawTensorConnLapSmooth_toSection_apply]
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_three
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 3) :
     tensorL2Inner (I := I) (M := M) g 0 (3 + 1)

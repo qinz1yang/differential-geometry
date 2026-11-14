@@ -53,7 +53,7 @@ private lemma coeffContraction_secondCovGrad_sub (g₀ : SmoothRiemannianMetric 
   rw [iteratedCovGrad_sub, operatorFieldApplication_sub_right]
 
 omit [CompactSpace M] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma rawTensorConnLapSmooth_oneMinusConnLapSmooth_comm (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) :
     rawTensorConnLapSmooth (I := I) g₀ 0 2 (oneMinusConnLapSmooth (I := I) g₀ 0 2 S) =

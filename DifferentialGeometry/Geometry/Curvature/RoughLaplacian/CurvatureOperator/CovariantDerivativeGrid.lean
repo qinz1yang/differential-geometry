@@ -45,8 +45,7 @@ private local instance tensorRSRiemannianNormedAddCommGroup
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma pureRFrozenSlot0_covGrad_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) (x : M)
@@ -58,7 +57,7 @@ private lemma pureRFrozenSlot0_covGrad_eq
     ContinuousLinearEquiv.symm_apply_apply]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma pureRFrozenDiffOp0_eq_fixedFramePureRSection
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
@@ -106,6 +105,7 @@ private theorem iteratedCovGrad_covGrad_comm_heq_tw (g : SmoothRiemannianMetric 
       rw [iteratedCovGrad_succ (g := g) (r := 0) (s := s) (j := k + 1) X]
       exact covGrad_heq_congr_tw g (by omega : (s + 1) + k = s + (k + 1)) ih
 
+omit [I.Boundaryless] in
 lemma pureRGenuineDiffOp0_eq_GcurvSection
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T : SmoothCcTensor g 0 s) :
     pureRGenuineDiffOp (I := I) (M := M) g 0 (s + 1)

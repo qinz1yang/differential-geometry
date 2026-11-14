@@ -43,7 +43,7 @@ lemma chartLeviCivitaGoodSet_mem_tensorRS_baseSet
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem chart_pulled_covApply_eq_fderiv_add_slotCorrections
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T :
@@ -142,7 +142,7 @@ theorem chart_pulled_covApply_eq_fderiv_add_slotCorrections
       (R := ℝ) hb_baseRS]
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem chart_pulled_covApply_eq_fderiv_add_slotCorrections_target
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T :

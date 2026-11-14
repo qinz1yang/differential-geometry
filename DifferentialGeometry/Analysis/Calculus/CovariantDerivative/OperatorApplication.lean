@@ -43,7 +43,7 @@ theorem riemannianFiberNormSq_zero_toSection_heq_congr
   subst h; rw [eq_of_heq hYZ]
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop (g : SmoothRiemannianMetric I M)
     (s m : ℕ) (W : SmoothCcTensor g 0 s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 ((s + 1) + m) x
@@ -148,7 +148,7 @@ theorem covGrad_dropNormalForm_sum (g : SmoothRiemannianMetric I M) (b₀ s₀ p
   rfl
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem castRankCc_operatorFieldComposition_drop_iteratedCovGrad_covGrad (g : SmoothRiemannianMetric I M)
     (b₀ s₀ p w k : ℕ)
     (Ψ : SmoothCcTensor g ((b₀ + (w + 1)) + k) ((s₀ + (w + 1)) + p))

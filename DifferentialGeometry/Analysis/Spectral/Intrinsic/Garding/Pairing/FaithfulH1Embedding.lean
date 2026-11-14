@@ -69,6 +69,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+omit [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmooth_toL2_inner_eq_h1
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (hint : LoweringIntertwiner (I := I) (M := M) g s)
@@ -152,6 +153,7 @@ theorem oneMinusConnLapSmooth_toL2_inner_eq_h1
   rw [h_lhs, h_split, h_l2_Tv, h_dir, h_green]
   ring
 
+omit [BoundarylessManifold I M] in
 theorem inner_smoothToTensorH1Compl_eq_l2_oneMinusConnLap_of_green
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (hint : LoweringIntertwiner (I := I) (M := M) g s)
@@ -195,6 +197,7 @@ theorem inner_smoothToTensorH1Compl_eq_l2_oneMinusConnLap_of_green
   have h_AB : A = B := h_dense.equalizer hA_cont hB_cont h_eq_on
   exact congr_fun h_AB w
 
+omit [BoundarylessManifold I M] in
 theorem TensorH1ComplToTensorL2_injective_of_green
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (hint : LoweringIntertwiner (I := I) (M := M) g s) :

@@ -154,7 +154,7 @@ theorem exists_covariantJetNormSq_two_operatorFieldComposition_le
         covariantJetNormSq (I := I) (M := M) g 2 W := by ring
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iteratedCovGrad_covGrad_norm_sq
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
     (S : SmoothCcTensor g r s) :
@@ -171,7 +171,7 @@ theorem iteratedCovGrad_covGrad_norm_sq
     (I := I) (M := M) g r s i S x
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_two_covGrad_le_three
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (S : SmoothCcTensor g r s) :
@@ -188,7 +188,7 @@ theorem covariantJetNormSq_two_covGrad_le_three
   nlinarith only [sq_nonneg ‖S‖]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_three_le_two_add_covGrad
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (S : SmoothCcTensor g r s) :

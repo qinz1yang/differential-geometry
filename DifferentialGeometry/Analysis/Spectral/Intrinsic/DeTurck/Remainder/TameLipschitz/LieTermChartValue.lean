@@ -462,7 +462,7 @@ private lemma lieTerm_slot02_pack
   funext j
   fin_cases j <;> simp [Function.update]
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 private lemma lieTerm_firstOrder_group_traced

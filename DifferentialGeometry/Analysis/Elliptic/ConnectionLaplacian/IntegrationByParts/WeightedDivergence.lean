@@ -68,7 +68,7 @@ private theorem covariant_derivative_unit_of_eventuallyEq
 
 variable [I.Boundaryless]
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem covGrad_unit_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (T : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) s)

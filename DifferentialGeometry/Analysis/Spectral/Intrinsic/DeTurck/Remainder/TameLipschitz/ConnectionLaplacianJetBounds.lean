@@ -323,7 +323,7 @@ private lemma tensorChartComponentRaw_sub'
       (I := I) (M := M) g r s (-1 : ℝ) S₂ α Idx Jdx x]
   rw [smul_eq_mul]; ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private lemma deTurckRHSTerm_toSection_eq
     (g₀ g_bg : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
@@ -588,7 +588,7 @@ private theorem deTurckSmoothRemainder_eq_term_sub_connLap
         rawTensorConnLapSmooth (I := I) g₀ 0 2 T :=
   rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckSmoothRemainderDiff_eq_termDiff_sub_connLapDiff
     (g₀ g_bg : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)

@@ -274,7 +274,7 @@ theorem tensorCovDerivAt_slotInsertEndoCc_eq (g : SmoothRiemannianMetric I M) (s
   rw [Fin.cons_zero, Fin.update_cons_zero]
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_slotInsertEndoCc_toSection_eq (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞ (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
     (x : M) (D : Tensor0SSpace (s + 1) I x) (v : Fin (s + 1 + 1) → E) :

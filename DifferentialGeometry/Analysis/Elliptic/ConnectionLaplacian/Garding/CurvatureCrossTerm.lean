@@ -92,6 +92,7 @@ theorem exists_genuineCurvPureRSection_l2Norm_le_covGrad
       exact riemannianFiberNormSq_zero (I := I) (M := M) g 0 (s + 1) x
     rw [hz, add_zero]; exact hpt x
 
+omit [I.Boundaryless] in
 theorem exists_genuineDiffCurvSection_l2Norm_le_self
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
     ∃ Cd : ℝ, 0 ≤ Cd ∧ ∀ S : SmoothCcTensor g 0 s,

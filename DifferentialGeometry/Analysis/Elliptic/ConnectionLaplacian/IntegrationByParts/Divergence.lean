@@ -866,8 +866,7 @@ private lemma contract_covariant_leibniz
   rw [eq_sub_iff_add_eq] at hleib
   exact hleib.symm
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma contract_covGrad_eq_covDeriv
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T : SmoothCcTensor g 0 s) (x : M)
     (v : TangentSpace I x) :
@@ -969,7 +968,7 @@ private lemma contractFrameSection_apply
     contractFrameSection (I := I) (M := M) g s V b i y =
       contractCovariant 0 s y (smoothOrthoFrame (I := I) g b i y) (V.toSection y) := rfl
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma divergence_oneSidedVF_summand_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : SmoothCcTensor g 0 s) (V : SmoothCcTensor g 0 (s + 1)) (b : M)
@@ -1153,7 +1152,7 @@ private lemma tip_sum_right
       rw [Finset.sum_insert ha, Finset.sum_insert ha,
         tensorInnerPointwise_add_right, ih]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem divergence_oneSidedVF_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : SmoothCcTensor g 0 s) (V : SmoothCcTensor g 0 (s + 1)) (b : M) :
@@ -1219,7 +1218,7 @@ theorem divergence_oneSidedVF_eq
       rw [codiffPsi_apply (I := I) (M := M) g s V b hSmooth_at hSmooth_at]
     rw [hcodiff]
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_covDivergence
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : SmoothCcTensor g 0 s) (V : SmoothCcTensor g 0 (s + 1)) :

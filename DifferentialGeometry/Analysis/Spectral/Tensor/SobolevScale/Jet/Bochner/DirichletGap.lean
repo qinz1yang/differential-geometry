@@ -470,7 +470,7 @@ private lemma covDivergenceRaw_eq_sum_contract_covDeriv_local
     ContinuousLinearEquiv.symm_apply_apply]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma riemannianFiberNormSq_covGrad_eq_sum_frame_local
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g₀ 0 (s + 1)) (b : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + 1 + 1) b
@@ -494,7 +494,7 @@ private lemma riemannianFiberNormSq_covGrad_eq_sum_frame_local
     ContinuousLinearEquiv.symm_apply_apply]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma riemannianFiberNormSq_covDivergence_le_local
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g₀ 0 (s + 1)) (b : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 s b (covDivergenceRaw (I := I) (M := M) g₀ s V b) ≤
@@ -530,7 +530,7 @@ private lemma riemannianFiberNormSq_covDivergence_le_local
     (tensorCovDerivAt (I := I) (M := M) g₀ 0 (s + 1) V b
       (tangentSpaceModelContinuousLinearEquiv (I := I) b (e i))) e rfl horth i
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 lemma covDivergence_l2Norm_le_covGrad_local
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g₀ 0 (s + 1)) :
     ‖covDivergence (I := I) (M := M) g₀ s V‖ ≤

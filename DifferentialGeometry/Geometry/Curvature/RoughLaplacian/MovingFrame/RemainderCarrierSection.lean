@@ -188,6 +188,7 @@ noncomputable def movingFrameRemainderSection
     -
     genuineDiffCurvSection (I := I) (M := M) g s S - ricTraceSection (I := I) (M := M) g s S
 
+omit [I.Boundaryless] in
 @[simp] lemma movingFrameRemainderSection_toSection
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     (movingFrameRemainderSection (I := I) (M := M) g s S).toSection =
@@ -198,6 +199,7 @@ noncomputable def movingFrameRemainderSection
   rw [movingFrameRemainderSection, SmoothCcTensor.toSection_sub,
     SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_sub]
 
+omit [I.Boundaryless] in
 theorem movingFrameRemainderSection_eq_pureRSubtracted_sub_genuineDiff_ricTrace
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     movingFrameRemainderSection (I := I) (M := M) g s S =

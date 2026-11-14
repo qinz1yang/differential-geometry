@@ -256,7 +256,7 @@ lemma tensorCovDerivAt_reindexCoefficientInputSlots (g : SmoothRiemannianMetric 
     congr 1
     exact hcomm.symm
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma covGrad_reindexCoefficientInputSlots (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (R : SmoothCcTensor g r s) (σ' : Equiv.Perm (Fin r)) :
     covGrad (I := I) (M := M) g r s (reindexCoefficientInputSlots (I := I) (M := M) g r s R σ') =
@@ -278,7 +278,7 @@ lemma covGrad_reindexCoefficientInputSlots (g : SmoothRiemannianMetric I M) (r s
   rw [reindexCoefficientInputSlotsFiber_apply] at hopD
   rw [hopD]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma iteratedCovGrad_reindexCoefficientInputSlots (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (R : SmoothCcTensor g r s) (σ' : Equiv.Perm (Fin r)) (k : ℕ) :
     iteratedCovGrad (I := I) g r s k (reindexCoefficientInputSlots (I := I) (M := M) g r s R σ') =

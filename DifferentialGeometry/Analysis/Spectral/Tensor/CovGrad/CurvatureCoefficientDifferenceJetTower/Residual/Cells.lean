@@ -433,7 +433,7 @@ theorem productTerm_integral_tame_le_ordS
       ((iteratedCovGrad (I := I) g₀ 0 s j u).toSection x))
     hnn hcont hR i hi1 hΛ_nn hΛsup hintFi hC_nn hGNP n hn_le e he
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem cappedTopLayerCell_integral_le
     (g₀ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2)

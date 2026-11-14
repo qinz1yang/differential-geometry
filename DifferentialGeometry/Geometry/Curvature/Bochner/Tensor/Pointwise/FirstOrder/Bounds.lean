@@ -328,8 +328,7 @@ private lemma frameSum_secondCovDeriv_pair_eq_riemannSec
     (Finset.smul_sum).symm]
   rw [hsumT6, hkey]
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma covGradBundleEquiv_secondCovDeriv_eq_covGrad_secondCovDerivCc
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {V : Π b : M, TangentSpace I b}
@@ -981,8 +980,7 @@ private theorem exists_frameSummed_nablaTensorCurvSec_fiberNormSq_le
   exact riemannianFiberNormSq_slotSub_le (I := I) (M := M) g x s (A x) W Kw hKw_nn
     (fun u => hKw x a u)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma riemannianFiberNormSq_tensorCovDerivAt_frame_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x) (K₀ : Fin 0 → Fin n)
@@ -1019,8 +1017,7 @@ private lemma riemannianFiberNormSq_tensorCovDerivAt_frame_le
   exact riemannianFiberNormSq_slot0Curry_le_of_frame (I := I) (M := M) g s x e K₀
     hreprS hreprSucc ((covGrad (I := I) (M := M) g 0 s S).toSection x) j
 
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma riemannianFiberNormSq_tensorCovDerivAt_direction_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (w : TangentSpace I x) :
@@ -1769,8 +1766,7 @@ private theorem frameNablaCap_of
     rw [nablaBaseSlotCurvFrameSumCLM_apply]
   rw [hsum_eq]
   exact frameSum_sq_le (I := I) (M := M) g x C1 hC1 u F hF_len
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma covDeriv_dir_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (w : TangentSpace I x) {Kbase : ℝ} (hw : g.inner x w w ≤ Kbase) :
@@ -1816,8 +1812,7 @@ private lemma riemannianFiberNormSq_finSum_le
       rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       ring
 
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma covDeriv_sum_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     {n : ℕ} (w : Fin n → TangentSpace I x) {Kbase : ℝ}
@@ -1854,7 +1849,7 @@ private lemma frameCurvVec_le
     (smoothOrthoFrame (I := I) g x a x) (smoothOrthoFrame (I := I) g x i x)
   simpa only [hi, ha, mul_one] using h
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 private theorem frameCurvDir_le_of
     (g : SmoothRiemannianMetric I M) (s : ℕ) {Kbase : ℝ}
     (hKbase : ∀ (x : M) (v w u : TangentSpace I x),

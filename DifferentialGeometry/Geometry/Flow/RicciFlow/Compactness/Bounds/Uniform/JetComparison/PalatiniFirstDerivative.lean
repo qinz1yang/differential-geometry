@@ -264,7 +264,7 @@ private lemma palatini_conn_tail
       gcongr
     _ = (2 * C₂ + 4 * C₀ * C₁) * prod := by ring
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem uniformPalatini1_le
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hΛ : 1 ≤ Λ)
@@ -483,7 +483,7 @@ theorem uniformPalatini1_le
         Real.sqrt (gBase.inner x Z Z) := by
       dsimp [palatiniOneC, C₀, C₁, C₂]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem uniformPalatini1
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hΛ : 1 ≤ Λ)

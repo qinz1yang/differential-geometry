@@ -317,7 +317,7 @@ private lemma lieCorrectionZeroRiem_perOrder_rf
           (Cint i * (KP * (fr * Fcg i) + fr * Λ ^ 2 * NPass i)) * (1 + W3) := by ring
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem b4_iteratedCovGrad_smul (g : SmoothRiemannianMetric I M) (r s j : ℕ) (c : ℝ)
     (w : SmoothCcTensor g r s) :
     iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
@@ -337,7 +337,7 @@ private lemma b4_riemannianFiberNormSq_smul (g : SmoothRiemannianMetric I M) (r 
     tensorInnerPointwise_smul_right]
   ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private lemma b4_trace_succ (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 5 (3 + (i + 1)) x
         ((iteratedCovGrad (I := I) g 5 3 (i + 1)

@@ -234,7 +234,7 @@ theorem covDeriv_frozenFrameTrace_eq_sum
       (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) T y) hσ]
   rw [sum_apply]
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covDeriv_rawConnLap_eq_frozenFrameTrace_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -271,7 +271,7 @@ theorem covDeriv_rawConnLap_eq_frozenFrameTrace_sum
   rw [hcongr]
   exact covDeriv_frozenFrameTrace_eq_sum (I := I) g r s hT x v
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covDerivMap_rawConnLap_eq_frozenFrameTrace_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -289,7 +289,7 @@ theorem covDerivMap_rawConnLap_eq_frozenFrameTrace_sum
   rw [sum_apply]
   exact covDeriv_rawConnLap_eq_frozenFrameTrace_sum (I := I) g r s hT x v
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGradBundleEquiv_covDeriv_rawConnLap_eq_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -308,7 +308,7 @@ theorem covGradBundleEquiv_covDeriv_rawConnLap_eq_sum
   rw [covDerivMap_rawConnLap_eq_frozenFrameTrace_sum (I := I) g r s hT x]
   exact map_sum (covGradBundleEquiv (I := I) (M := M) r s x) _ _
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGrad_rawConnLap_toSection_eq_frame_sum
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     (covGrad (I := I) (M := M) g 0 2
@@ -330,7 +330,7 @@ theorem covGrad_rawConnLap_toSection_eq_frame_sum
     funext y; rw [rawTensorConnLapSmooth_toSection_apply]]
   exact covGradBundleEquiv_covDeriv_rawConnLap_eq_sum (I := I) g 0 2 hT x
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGradRoughLapCurv_toSection_eq_frame_sum
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     (covGradRoughLapCurv (I := I) (M := M) g T₀).toSection x =

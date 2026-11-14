@@ -69,7 +69,7 @@ noncomputable def realizedDeTurckLiePathValue
       (smoothRiemannianMetricToInfty (I := I) g_bg)) x v w
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 private theorem realizedDeTurckLiePathValue_one
     (g₀ g_bg : SmoothRiemannianMetric I M)
@@ -101,7 +101,7 @@ private theorem realizedDeTurckLiePathValue_one
   rw [realizedDeTurckLiePathValue, hmetric]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 private theorem realizedDeTurckLiePathValue_zero
     (g₀ g_bg : SmoothRiemannianMetric I M)

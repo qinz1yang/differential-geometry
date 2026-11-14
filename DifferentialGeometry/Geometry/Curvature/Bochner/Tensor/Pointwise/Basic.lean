@@ -88,7 +88,7 @@ theorem rawTensorConnLap_gradTensor_toSection_eq_frame_trace_covariantTensor
   exact rawTensorConnLap_eq_frame_trace_secondCovDeriv (I := I) g 0 (s + 1)
     (fun y : M => (covGrad (I := I) (M := M) g 0 s S).toSection y) x
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 theorem covGrad_rawConnLap_toSection_eq_frame_sum_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     (covGrad (I := I) (M := M) g 0 s
@@ -110,7 +110,7 @@ theorem covGrad_rawConnLap_toSection_eq_frame_sum_covariantTensor
     funext y; rw [rawTensorConnLapSmooth_toSection_apply]]
   exact covGradBundleEquiv_covDeriv_rawConnLap_eq_sum (I := I) g 0 s hS x
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 theorem pointwiseTensorCurv_toSection_eq_frame_sum
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     (pointwiseTensorCurv (I := I) (M := M) g s S).toSection x =

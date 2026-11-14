@@ -458,7 +458,7 @@ private theorem mfderiv_riemannianFiberNormSq_eq_two_mul_covDeriv_inner
   rw [hbridge]
   ring
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le
     (g : SmoothRiemannianMetric I M) (p : ℕ)
     (Q : Integral.L2.SmoothCcTensor g 0 p) (x : M) :

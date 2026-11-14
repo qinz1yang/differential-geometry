@@ -750,7 +750,7 @@ noncomputable def bgCorrectionFam
     RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
       g₀ g₀ T hδ hδZ s
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem bgCorrection_eq
     (g₀ gB : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ}

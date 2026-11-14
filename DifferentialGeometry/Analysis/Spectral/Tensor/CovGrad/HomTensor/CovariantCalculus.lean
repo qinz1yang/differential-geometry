@@ -300,7 +300,7 @@ theorem tensorCovDerivAt_homTensorRSApply_eq (g : SmoothRiemannianMetric I M) (r
   simpa only [hVx] using hprod.symm
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem covGradBundleEquiv_symm_covGrad_homTensorRSApply_eq (g : SmoothRiemannianMetric I M) (r a : ℕ)
     (W : SmoothCcTensor g r a) (x : M) (v0 : TangentSpace I x) :
     (covGradBundleEquiv (I := I) (M := M) r a x).symm
@@ -310,7 +310,7 @@ theorem covGradBundleEquiv_symm_covGrad_homTensorRSApply_eq (g : SmoothRiemannia
   rw [covGrad_toSection_apply (I := I) (M := M) g r a W x, ContinuousLinearEquiv.symm_apply_apply]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem covGrad_homTensorRSApply_eq (g : SmoothRiemannianMetric I M) (r a c : ℕ)
     (Ψ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x)
     (hΨ : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r a ℝ E →L[ℝ] TensorRSModel r c ℝ E)) ∞

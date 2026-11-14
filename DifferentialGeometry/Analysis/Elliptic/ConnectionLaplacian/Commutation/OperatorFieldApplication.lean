@@ -253,8 +253,7 @@ theorem rawTensorConnLap_operatorFieldApplication_comm_of_rank (g₀ : SmoothRie
     rfl]
   abel
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem rawConnLap_iteratedCovGrad_two_comm (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (S : SmoothCcTensor g₀ 0 s) :
     rawTensorConnLapSmooth (I := I) g₀ 0 (s + 2) (iteratedCovGrad (I := I) g₀ 0 s 2 S) =

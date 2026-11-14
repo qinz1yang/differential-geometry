@@ -62,9 +62,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 section BalLadder
 
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [CompactSpace M] [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma iteratedCovGrad_norm_comp (g : SmoothRiemannianMetric I M) (r s j i : ℕ)
     (Ψ : SmoothCcTensor g r s) :
     ‖iteratedCovGrad (I := I) g r (s + j) i (iteratedCovGrad (I := I) g r s j Ψ)‖ =

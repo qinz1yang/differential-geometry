@@ -40,7 +40,7 @@ def dirichletForm (g : SmoothRiemannianMetric I M) (r s : ℕ) :
           toL2_mem_connLaplacianL2_domain (I := I) g r s T⟩)
       (SmoothCcTensor.toL2 (g := g) (r := r) (s := s) S))
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 theorem dirichletForm_eq_neg_inner_laplacian
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T S : SmoothCcTensor g r s)

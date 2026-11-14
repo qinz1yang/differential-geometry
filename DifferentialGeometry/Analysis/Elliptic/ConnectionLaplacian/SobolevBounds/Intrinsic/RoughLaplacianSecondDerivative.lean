@@ -71,7 +71,7 @@ private theorem secondCovDeriv_unit_frame_fiberNormSq_le
     (Y := smoothOrthoFrame (I := I) g x i)
     (smoothOrthoFrame_smooth (I := I) g x i) (smoothOrthoFrame_smooth (I := I) g x i) x m).symm
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem rawConnLap_fiberNormSq_le_secondCovGrad
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : Integral.L2.SmoothCcTensor g 0 s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 s x
@@ -148,7 +148,7 @@ theorem rawConnLap_fiberNormSq_le_secondCovGrad
     _ ≤ (n : ℝ) * ((n : ℝ) * rhs) := mul_le_mul_of_nonneg_left hsum_le hn_nn
     _ = (n : ℝ) ^ 2 * rhs := by ring
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm_covariantTensor
     (g : SmoothRiemannianMetric I M) :
     ∃ K : ℝ, 1 ≤ K ∧

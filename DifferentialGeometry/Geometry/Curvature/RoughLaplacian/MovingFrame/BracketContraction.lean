@@ -38,6 +38,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+omit [I.Boundaryless] in
 theorem movingFrameRemainderSection_eq_sub_add
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     movingFrameRemainderSection (I := I) (M := M) g s S =

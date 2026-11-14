@@ -62,10 +62,7 @@ lemma toModel_liftedTensorSection_zero_eq_apply_unit_reindex
       (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)))]
   rw [Tensor0SSpace.toModel_ofModel]
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorInnerPointwise_covDeriv_eq_tensorInnerPointwise_0s_lowered_two
     (g : SmoothRiemannianMetric I M)
     (W S : SmoothCcTensor g 0 2) (x : M) (a b : TangentSpace I x) :
@@ -97,8 +94,7 @@ theorem tensorInnerPointwise_covDeriv_eq_tensorInnerPointwise_0s_lowered_two
         (loweredCovDerivAt (I := I) (M := M) g 0 2 S.toSection x b) from
     (loweredCovDerivAt_eq_lower_tensorCovDerivAt (I := I) (M := M) g S.toSection x b).symm]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorCovDerivPointwiseInner_eq_lowered_orthoFrame_diag_sum_two
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (b : M)

@@ -56,7 +56,7 @@ theorem fderiv_tensorTrivProj_pullback_apply_eq_chart_pushforward_cov
   exact fderiv_trivialization_eq_covariantDerivative_add_correction
     (I := I) (M := M) g r s α S hb X w hXb
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem fderiv_tensorTrivProj_pullback_apply_eq_abstract_cov
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (S : SmoothCcTensor g r s)

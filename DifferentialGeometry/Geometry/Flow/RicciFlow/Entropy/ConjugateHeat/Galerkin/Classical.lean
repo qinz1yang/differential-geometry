@@ -374,6 +374,7 @@ theorem heatpot_mass_on
   exact DifferentialGeometry.Analysis.Parabolic.weighted_heat_equation_mass_eq
     htau hmass_cont hderiv s hs
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLimExt_coeff
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}

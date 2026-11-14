@@ -360,7 +360,7 @@ private def covGrad3Eval
       (unitZeroSec (I := I) (M := M) x))
     (Fin.cons (P x) (Fin.cons (Q x) ![R x]))
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma covGrad3Eval_eq_metricDiff
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (hg₁ : ∀ (b : M) (u w : TangentSpace I b),
@@ -381,7 +381,7 @@ private lemma covGrad3Eval_eq_metricDiff
     unfold metricDiffCovDeriv; rw [sub_self]
   rw [hzero, sub_zero]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma connectionDifference_inner_eq_half_covGrad3Eval
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (hg₁ : ∀ (b : M) (u w : TangentSpace I b),

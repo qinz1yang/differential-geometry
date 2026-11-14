@@ -145,7 +145,7 @@ theorem mdiffAtCotangent_cotangentToCLM_g0FlatCLM
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem endoCov_gInvDiffRaisedField_apply
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (v : TangentSpace I x) :

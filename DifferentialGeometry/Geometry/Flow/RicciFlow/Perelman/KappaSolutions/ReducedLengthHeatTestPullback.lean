@@ -26,6 +26,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold J ∞ M]
   [T2Space M] [BoundarylessManifold J M]
 
+omit [BoundarylessManifold J M] in
 theorem ancient_redLength_time_deriv_add_laplacian_lower_test_pullback
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) (Φ : PartialDiffeomorph J I M F.M ∞) {x : M} (hx : x ∈ Φ.source)
@@ -106,6 +107,7 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test_pullback
   rw [hn]
   exact hlap ▸ hm
 
+omit [BoundarylessManifold J M] in
 theorem ancient_redLength_conjugate_heat_lower_test_pullback
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) (Φ : PartialDiffeomorph J I M F.M ∞) {x : M} (hx : x ∈ Φ.source)

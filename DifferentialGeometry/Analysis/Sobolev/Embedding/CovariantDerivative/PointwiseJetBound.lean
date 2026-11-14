@@ -23,7 +23,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private theorem iteratedCovGrad_norm_comp_l2
     (g : SmoothRiemannianMetric I M) (r s l m : ℕ) (T : SmoothCcTensor g r s) :
     ‖iteratedCovGrad (I := I) g r (s + l) m

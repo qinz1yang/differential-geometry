@@ -92,7 +92,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_scalar0_apply
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 0)
     (x : M) (X : TangentSpace I x) :
@@ -133,7 +133,7 @@ theorem covGrad_scalar0_apply
   rw [hvec]
   rw [tensor0SCovariantDerivative_zero_eval_apply, hscalar]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem scalar0_covectorEvaluationCcTensor_covGrad
     (g : SmoothRiemannianMetric I M)
     (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))

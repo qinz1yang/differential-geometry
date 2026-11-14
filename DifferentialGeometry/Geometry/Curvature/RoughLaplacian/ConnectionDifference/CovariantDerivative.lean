@@ -553,7 +553,7 @@ private lemma connectionDifferencePairing_covariantDerivative01_eval
     rfl
   rw [hbase, hcorr]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference
     (g₁ g₀ : SmoothRiemannianMetric I M)
     (om : Cₛ^∞⟮I; Tensor0SModel 1 ℝ E, (fun x : M => Tensor0SSpace 1 I x)⟯)

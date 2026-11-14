@@ -125,7 +125,7 @@ lemma deTurckLieKoszulTraceFib_toModel_eval (g₀ g₁ : SmoothRiemannianMetric 
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma deTurckLieFirstOrderCoreFib_toModel_eval_pair (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (a b : E) :
     Tensor0SBundle.Tensor0SSpace.toModel
@@ -348,7 +348,7 @@ lemma deTurckLieFirstOrderCoreFib_toModel_eval_pair (g₀ g₁ g_bg : SmoothRiem
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma deTurckLieFirstOrderCoreFib_toModel_apply_eq (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (w : Fin 2 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
@@ -437,7 +437,7 @@ lemma deTurckLieFirstOrderCoreFib_toModel_apply_eq (g₀ g₁ g_bg : SmoothRiema
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma deTurckLieFirstOrderCoreFib_swap_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (v : Fin 2 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel
@@ -453,7 +453,7 @@ lemma deTurckLieFirstOrderCoreFib_swap_eval (g₀ g₁ g_bg : SmoothRiemannianMe
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma deTurckLieFirstOrderCoreFib_interiorProduct_eval (g₁ g_bg : SmoothRiemannianMetric I M)
     (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (v : Fin 2 → E) :
     Tensor0SBundle.Tensor0SSpace.toModel

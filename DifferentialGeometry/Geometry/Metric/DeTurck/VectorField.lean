@@ -28,15 +28,13 @@ def deTurckVF (g g' : SmoothRiemannianMetric I M) :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
   ⟨fun x : M => deTurckFun (I := I) g g' x, deTurckFun_contMDiff_total (I := I) g g'⟩
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 @[simp]
 theorem deTurckVF_apply (g g' : SmoothRiemannianMetric I M) (x : M) :
     (deTurckVF (I := I) g g' : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
       deTurckFun (I := I) g g' x := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckVF_self (g : SmoothRiemannianMetric I M) :
     deTurckVF (I := I) g g = 0 := by
   ext x
@@ -44,8 +42,7 @@ theorem deTurckVF_self (g : SmoothRiemannianMetric I M) :
   rw [ContMDiffSection.coe_zero]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckVF_apply_eq (g g' : SmoothRiemannianMetric I M) (x : M) :
     (deTurckVF (I := I) g g' : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
       ∑ j : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),

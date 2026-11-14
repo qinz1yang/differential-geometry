@@ -111,7 +111,7 @@ theorem tensorScaleLaplacian_apply_ccTensorToHs
     rawLap_coeff (I := I) (M := M) g 0
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0) S i]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [CompactSpace M] [SigmaCompactSpace M] in
 theorem rawLap_cc_scalar
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 0) (x : M) :
     TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
@@ -330,6 +330,7 @@ theorem grad2_repr_diag
           (vec2 (I := I) (B x) (B x)))) = _
   rw [ContinuousLinearEquiv.apply_symm_apply]
 
+omit [BoundarylessManifold I M] in
 theorem rawLap_repr_scalar
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)

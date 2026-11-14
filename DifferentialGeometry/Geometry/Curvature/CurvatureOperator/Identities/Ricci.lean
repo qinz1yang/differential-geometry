@@ -471,8 +471,7 @@ theorem inner_cov_gradFun_symm_globally [I.Boundaryless]
   funext b
   exact inner_cov_gradFun_symm (I := I) g hf hX hY
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 theorem inner_riemannSec_gradFun_skew_symm [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)

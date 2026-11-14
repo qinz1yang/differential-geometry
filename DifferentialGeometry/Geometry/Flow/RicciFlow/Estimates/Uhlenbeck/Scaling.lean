@@ -259,6 +259,7 @@ private theorem metricReaction_scale (c : ℝ) (hc : 0 < c) (g : SmoothRiemannia
   exact (DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureOperatorReactionSelfAdjoint3_smul
     c⁻¹ (metricOp (F := F) g ι x)).trans (by rw [pow_two]; rfl)
 
+omit [BoundarylessManifold I M] in
 private theorem metricLap_scale (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (ι κ : ∀ y, V y ≃L[ℝ] TangentSpace I y)
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
@@ -274,6 +275,7 @@ private theorem metricLap_scale (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetr
         (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)) hmetric x := by
   exact traceNormalizedCurvatureSelfAdjoint_pullback_laplacian_scaleMetric c hc g ι κ hι hscale hmetric x
 
+omit [BoundarylessManifold I M] in
 private theorem metric_evolution_scale (g : ℝ → SmoothRiemannianMetric I M) (τ c : ℝ) (hc : 0 < c)
     (ι κ : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (J : Set ℝ) (s : ℝ)
@@ -325,7 +327,7 @@ private theorem metric_evolution_scale (g : ℝ → SmoothRiemannianMetric I M) 
     exact metricOp_scale c hc (g (parabolicTime τ c r)) (ι (parabolicTime τ c r)) (κ r) (hscale r) x
   · exact metricOp_scale c hc (g (parabolicTime τ c s)) (ι (parabolicTime τ c s)) (κ s) (hscale s) x
 
-omit [∀ y, FiniteDimensional ℝ (V y)] in
+omit [∀ y, FiniteDimensional ℝ (V y)] [BoundarylessManifold I M] in
 theorem traceNormalizedCurvatureSelfAdjoint_pullback_evolution_parabolic_scaling
     (g : ℝ → SmoothRiemannianMetric I M) (τ c : ℝ) (hc : 0 < c)
     (ι κ : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x) (J : Set ℝ) (s : ℝ)

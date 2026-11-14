@@ -136,7 +136,7 @@ theorem covariantJetNormSq_mono
     (fun _ _ _ => sq_nonneg _)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem iteratedCovGrad_zero_section
     (g : SmoothRiemannianMetric I M) (r s m : ℕ) :
     iteratedCovGrad (I := I) g r s m
@@ -146,7 +146,7 @@ theorem iteratedCovGrad_zero_section
   | succ m ih => rw [iteratedCovGrad_succ, ih, covGrad_zero]
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 theorem covariantJetNormSq_zero
     (g : SmoothRiemannianMetric I M) {r s m : ℕ} :
     covariantJetNormSq (I := I) (M := M) g m

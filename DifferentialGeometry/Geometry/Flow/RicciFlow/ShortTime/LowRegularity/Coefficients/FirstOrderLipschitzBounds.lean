@@ -655,6 +655,7 @@ theorem covariantJetNormSq_sub_le
           ‖iteratedCovGrad (I := I) g r s q V‖ ^ 2) := by
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
 
+omit [BoundarylessManifold I M] in
 theorem exists_covariantJetNormSq_one_ccOperatorFieldComp_le
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
@@ -710,7 +711,7 @@ theorem exists_covariantJetNormSq_one_ccOperatorFieldComp_le
       rw [mul_pow, mul_pow, hAsq, hBsq]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_one_covGrad_le_two
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (S : SmoothCcTensor g r s) :

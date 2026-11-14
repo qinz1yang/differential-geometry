@@ -46,7 +46,7 @@ theorem operatorFieldComposition_zero_right (g : SmoothRiemannianMetric I M) (a 
   exact (add_left_cancel h0).symm
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem iteratedCovGrad_eq_zero_of_covGrad_eq_zero (g : SmoothRiemannianMetric I M) (a b : ℕ)
     (W : SmoothCcTensor g a b)
     (hW : covGrad (I := I) (M := M) g a b W = 0) :
@@ -59,7 +59,7 @@ theorem iteratedCovGrad_eq_zero_of_covGrad_eq_zero (g : SmoothRiemannianMetric I
   | succ k ih =>
       rw [iteratedCovGrad_succ, ih, covGrad_zero]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem iteratedCovGrad_operatorFieldCompose_of_covGrad_right_eq_zero
     (g : SmoothRiemannianMetric I M) (a b c : ℕ)
     (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g a b)

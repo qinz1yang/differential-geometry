@@ -63,7 +63,7 @@ private lemma covApply_covRS_contMDiff
   exact hOn.contMDiffAt (Filter.univ_mem)
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem chartTensorRSSecondCovariantDerivative_eq_abstract
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T :

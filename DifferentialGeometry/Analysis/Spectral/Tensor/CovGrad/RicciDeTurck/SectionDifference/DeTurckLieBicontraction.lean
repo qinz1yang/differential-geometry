@@ -896,7 +896,7 @@ def deTurckVectorFieldCovariantDerivativeEndomorphism (g₁ g_bg : SmoothRiemann
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckVectorFieldCovariantDerivativeEndomorphism_apply (g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) :
     deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x v =
@@ -905,7 +905,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphism_apply (g₁ g_bg : Smo
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckVectorFieldCovariantDerivativeEndomorphism_homSection_contMDiff (g₁ g_bg : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E)
@@ -934,7 +934,7 @@ def deTurckLieCovariantDerivativeInsertionFib (g₁ g_bg : SmoothRiemannianMetri
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckLieCovariantDerivativeInsertionFib_toModel (g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
     (D : Tensor0SSpace 2 I x) (v : Fin 2 → E) :
     Tensor0SSpace.toModel (deTurckLieCovariantDerivativeInsertionFib (I := I) g₁ g_bg x D) v =
@@ -951,7 +951,7 @@ theorem deTurckLieCovariantDerivativeInsertionFib_toModel (g₁ g_bg : SmoothRie
     slotInsertEndoFib_apply_eval, slotInsertEndoFib_apply_eval]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem deTurckLieCovariantDerivativeInsertionFib_contMDiff (g₁ g_bg : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 2 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel 2 2 ℝ E)

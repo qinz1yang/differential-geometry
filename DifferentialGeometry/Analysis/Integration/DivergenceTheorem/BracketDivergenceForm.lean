@@ -72,7 +72,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
   rfl
 
 omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem loweredCovDerivAlongVF_firstSlot_eq_lower_covApply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W' Z : SmoothCcTensor g r s)
@@ -190,6 +190,7 @@ theorem frameSummed_covDerivAlongVF_leibniz_combined_eq_divergence
   exact loweredCovDeriv_bracketChannel_combined_eq_divergence_smoothSmul
     (I := I) (M := M) g r s (W i) Z (V i) x
 
+omit [BoundarylessManifold I M] in
 theorem integral_frameSummed_bracketCovDeriv_combined_eq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) {ι : Type*} [Fintype ι]
     (V : ι → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)

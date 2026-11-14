@@ -53,9 +53,7 @@ lemma tensorInnerScalar_apply
       tensorInnerPointwise (I := I) (M := M) g r s y
         (TensorRSSpace.toModel (W y)) (TensorRSSpace.toModel (S y)) := rfl
 
-omit [CompactSpace M] in
-omit [CompleteSpace E] in
-omit [SigmaCompactSpace M] in
+omit [CompactSpace M] [CompleteSpace E] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma tangentSectionAction_tensorInnerScalar
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)

@@ -36,7 +36,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 local instance CovL2BoundFromH1.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [CompactSpace M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
+omit [CompactSpace M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma
     chartWeight_mul_sum_chartRSTwistInv_cov_sq_norm_le_const_mul_tensorCovDerivPointwiseInner
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)

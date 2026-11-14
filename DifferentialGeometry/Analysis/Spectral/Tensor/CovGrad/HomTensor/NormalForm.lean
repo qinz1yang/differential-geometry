@@ -80,7 +80,7 @@ theorem covGrad_sum_homTensorRSFieldApply_iteratedCovGrad (g : SmoothRiemannianM
   rfl
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem castRankCc_homTensorRSFieldApply_iteratedCovGrad_covGrad (g : SmoothRiemannianMetric I M)
     (r d p rr k : ℕ)
     (Q : HomTensorRSField (E := E) (M := M) r ((rr + 1) + k) ((rr + 1) + d + p) I)

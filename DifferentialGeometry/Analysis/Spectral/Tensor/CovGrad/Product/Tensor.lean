@@ -1064,7 +1064,7 @@ private lemma covDerivUnitModel_prodUnitEval_frame_gen (g : SmoothRiemannianMetr
     toModel_tensor0SCovariantDerivative_factorUnitEval_frame_gen (I := I) g T Xf x hX_at]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma unitModel_covGrad_eq_tensor0SCovariantDerivative (g : SmoothRiemannianMetric I M)
     {s : ℕ} (W : SmoothCcTensor g 0 s) (x : M) (v : Fin (s + 1) → E) :
     unitModel (I := I) (M := M) g (s + 1) (covGrad (I := I) (M := M) g 0 s W) x v =
@@ -1192,7 +1192,7 @@ private lemma covDerivUnitModel_prodUnitEval_gen (g : SmoothRiemannianMetric I M
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [← smul_add, covDerivUnitModel_prodUnitEval_frame_gen (I := I) g S T x i]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem unitModelProdSection_covGrad_unitModel (g : SmoothRiemannianMetric I M) {p q : ℕ}
     (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) (x : M)
     (v : Fin ((p + q) + 1) → E) :
@@ -1222,7 +1222,7 @@ theorem unitModelProdSection_covGrad_unitModel (g : SmoothRiemannianMetric I M) 
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))]
   rw [add_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem unitModelProdSection_covGrad_unitModel_of_pos (g : SmoothRiemannianMetric I M) {p' q' : ℕ}
     (S : SmoothCcTensor g 0 (p' + 1)) (T : SmoothCcTensor g 0 (q' + 1)) (x : M)
     (v : Fin ((p' + 1) + (q' + 1) + 1) → E) :
@@ -1245,7 +1245,7 @@ theorem unitModelProdSection_covGrad_unitModel_of_pos (g : SmoothRiemannianMetri
           (Matrix.vecTail v) := by
   exact unitModelProdSection_covGrad_unitModel (I := I) (M := M) g (p := p' + 1) (q := q' + 1) S T x v
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma unitModel_unitModelProdSection_covGrad_right (g : SmoothRiemannianMetric I M)
     {p q : ℕ} (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) (x : M)
     (v : Fin (p + (q + 1)) → E) :
@@ -1266,7 +1266,7 @@ private lemma unitModel_unitModelProdSection_covGrad_right (g : SmoothRiemannian
   rw [unitModel_covGrad_eq_tensor0SCovariantDerivative (I := I) g T x (v ∘ Fin.natAdd p)]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem unitModel_covGrad_unitForm (g : SmoothRiemannianMetric I M)
     {s : ℕ} (W : SmoothCcTensor g 0 s) (x : M) (v : Fin (s + 1) → E) :
     unitModel (I := I) (M := M) g (s + 1) (covGrad (I := I) (M := M) g 0 s W) x v =

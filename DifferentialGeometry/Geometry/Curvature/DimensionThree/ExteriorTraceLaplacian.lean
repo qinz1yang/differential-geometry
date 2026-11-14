@@ -40,6 +40,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
+omit [BoundarylessManifold I M] in
 theorem trace_rawBundleEndomorphismConnLap_metric_pullback
     (g : SmoothRiemannianMetric I M)
     (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)

@@ -61,14 +61,12 @@ def LoweringIntertwinerRS (g : SmoothRiemannianMetric I M) (r s : ℕ) : Prop :=
         (TensorRSSpace.toModel
           (tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g) S x v))
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem loweringIntertwinerRS_holds (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     LoweringIntertwinerRS (I := I) (M := M) g r s :=
   fun S x v => loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs (I := I) (M := M) g r s S x v
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem loweringIntertwinerRS_zero (g : SmoothRiemannianMetric I M) (s : ℕ) :
     LoweringIntertwinerRS (I := I) (M := M) g 0 s :=
   fun S x v => loweredCovDerivAt_eq_lower_tensorCovDerivAt_covariantTensor (I := I) (M := M) g s S x v
@@ -332,8 +330,7 @@ omit [I.Boundaryless] [BoundarylessManifold I M] in
     dirichletVFSectionRS (I := I) (M := M) g r s T v b =
       dirichletVFMixed (I := I) (M := M) g r s T v b := rfl
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma divergence_dirichletVFRS_summand_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (hint : LoweringIntertwinerRS (I := I) (M := M) g r s)
@@ -646,7 +643,7 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs_of_
     refine integral_congr_ae (Filter.Eventually.of_forall (fun b => ?_))
     simp only [SmoothCcTensor.toFun_apply, rawTensorConnLapSmooth_toSection_apply]
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T v : SmoothCcTensor g r s) :
@@ -658,7 +655,7 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs
   tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs_of_intertwiner
     (I := I) (M := M) g r s (loweringIntertwinerRS_holds (I := I) (M := M) g r s) T v
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem integral_weighted_rawTensorConnLapSmooth_eq_neg_covDeriv
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ρ : C^∞⟮I, M; ℝ⟯) (T v : SmoothCcTensor g r s) :
@@ -720,7 +717,7 @@ theorem integral_weighted_rawTensorConnLapSmooth_eq_neg_covDeriv
     integral_congr_ae (Filter.Eventually.of_forall hpull)] at hgreen
   linarith
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem integral_sq_weighted_rawTensorConnLapSmooth_eq_neg_covDeriv
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (χ : C^∞⟮I, M; ℝ⟯) (T : SmoothCcTensor g r s) :
@@ -759,7 +756,7 @@ theorem integral_sq_weighted_rawTensorConnLapSmooth_eq_neg_covDeriv
   rw [hcross_integral] at hgreen
   simpa only [pow_two, ContMDiffMap.coe_mul, Pi.mul_apply] using hgreen
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem integral_weighted_rawTensorConnLap_eq_neg_covDeriv_of_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ρ : C^∞⟮I, M; ℝ⟯) (hρ : HasCompactSupport (ρ : M → ℝ))
@@ -858,7 +855,7 @@ theorem integral_weighted_rawTensorConnLap_eq_neg_covDeriv_of_hasCompactSupport
     integral_congr_ae (Filter.Eventually.of_forall hcross)] at hgreen
   exact hgreen
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 private theorem integral_sq_weighted_rawTensorConnLapSmooth_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (χ : C^∞⟮I, M; ℝ⟯) (T : SmoothCcTensor g r s)
@@ -927,7 +924,7 @@ private theorem integral_sq_weighted_rawTensorConnLapSmooth_le
   dsimp only [μ, B] at hint
   linarith
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem integral_sq_weighted_rawTensorConnLap_le_of_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (χ : C^∞⟮I, M; ℝ⟯) (hχ : HasCompactSupport (χ : M → ℝ))

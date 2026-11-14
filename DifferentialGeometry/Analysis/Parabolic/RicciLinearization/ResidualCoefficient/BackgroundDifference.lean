@@ -67,7 +67,7 @@ def backgroundRicciCommutatorDiffDecompositionRemainderField (g₀ g₁ : Smooth
     - ricciContractionRemainderField (I := I) (M := M) g₀ g₁
         (metricDifferenceCcTensor (I := I) (M := M) g₀ g₁)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem bgRDiffDecompositionRemainderField_self (g₀ : SmoothRiemannianMetric I M) :
     backgroundRicciCommutatorDiffDecompositionRemainderField (I := I) (M := M) g₀ g₀ = 0 := by
   rw [backgroundRicciCommutatorDiffDecompositionRemainderField, metricDifferenceCcTensor_self, sub_self,
@@ -1047,7 +1047,7 @@ private lemma connectionDifferenceAACommCoeffField_apply (g₀ g₁ : SmoothRiem
     rfl]
   rw [connectionDifferenceIteratedCommutatorBicontraction_toModel]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma sharpGradKoszulResidualField_apply (g₀ g₁ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2)
     (W : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → E) :

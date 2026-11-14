@@ -30,7 +30,7 @@ variable
       [T2Space M] [SigmaCompactSpace M]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem grad_iteratedCovGrad2_norm
     (g : SmoothRiemannianMetric I M) (s : ℕ) (U : SmoothCcTensor g 0 s) :
     ‖iteratedCovGrad (I := I) g 0 (s + 2) 1

@@ -210,6 +210,7 @@ private theorem traceFirstTwo_eq_frame_sum (g : SmoothRiemannianMetric I M) {x :
         A (metricTraceInput (I := I) (frame i) (frame j) slots) = 0
     rw [ite_eq_right (fun h => hji h.symm), zero_mul]
 
+omit [I.Boundaryless] in
 theorem covDivLift_unit (g : SmoothRiemannianMetric I M)
     (V : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1)) (x : M) :
@@ -266,6 +267,7 @@ theorem covDivLift_unit (g : SmoothRiemannianMetric I M)
   exact (traceFirstTwo_eq_frame_sum (I := I) g frame hON
     (metricNabla0S (I := I) g V x) slots).symm
 
+omit [I.Boundaryless] in
 theorem covDivLift_eq (g : SmoothRiemannianMetric I M)
     (V : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1)) :

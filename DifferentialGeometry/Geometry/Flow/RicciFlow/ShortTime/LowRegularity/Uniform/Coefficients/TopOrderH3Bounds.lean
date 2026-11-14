@@ -321,6 +321,7 @@ private theorem endo_slot_five_jet
         (endo_slot_three_jet (I := I) (M := M) g P n) (sq_nonneg _)
     _ = _ := by ring
 
+omit [BoundarylessManifold I M] in
 private theorem double_trace_jet_four
     (g : SmoothRiemannianMetric I M) (p : ℕ) :
     (∑ j ∈ Finset.range 4,

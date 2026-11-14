@@ -136,7 +136,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_scalar0_apply_eq_mvfderiv (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 0) (x : M) (X : TangentSpace I x) :
     Tensor0SSpace.eval
@@ -360,7 +360,7 @@ variable {g : SmoothRiemannianMetric I M} {ι : Type*} [Fintype ι]
 
 omit [SigmaCompactSpace M] in
 open scoped Classical in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem covGrad_scalarCompOn_eval
     (u : ι → SmoothCcTensor g 0 0) (F : (ι → ℝ) → ℝ)
     {U : Set (ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
@@ -441,7 +441,7 @@ private noncomputable def scalarCompPartial
       (contMDiff_pi_space.mpr (fun j => TensorRSField.scalar0_smooth (u j).toSection)) hu).clm_apply
         contMDiff_const⟩
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem covGrad_scalarCompOn_eq_sum
     (u : ι → SmoothCcTensor g 0 0) (F : (ι → ℝ) → ℝ)
     {U : Set (ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)

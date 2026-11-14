@@ -103,7 +103,7 @@ theorem flat_raw_variational_identity
   choose! Tv Pv hTv using hpoint
   exact ⟨Tv, Pv, fun t ht x v => hTv t ht x v⟩
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem flat_christoffel_correction_equation

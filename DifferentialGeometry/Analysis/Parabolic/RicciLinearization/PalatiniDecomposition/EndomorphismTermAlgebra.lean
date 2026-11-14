@@ -146,7 +146,7 @@ private def palatiniVFSec (g₁ gA gB : SmoothRiemannianMetric I M) :
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private lemma palatiniVFSec_apply (g₁ gA gB : SmoothRiemannianMetric I M) (b : M) :
     palatiniVFSec (I := I) (M := M) g₁ gA gB b =
       (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gA :
@@ -482,7 +482,7 @@ private lemma palatiniUnitEvalSection_bdOmega_toModel (g₀ g₁ g_bg : SmoothRi
     refine Fin.cases rfl (fun j => j.elim0) k
   rw [h, cotangentToDual_g0FlatCLM]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma palatiniAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
     (u w : TangentSpace I x) :
     unitModel (I := I) (M := M) g₀ 2 (palatiniAlphaA (I := I) (M := M) g₀ g₁ g_bg) x
@@ -656,7 +656,7 @@ private lemma palatiniLeviCivita_toFun_sub (g₀ : SmoothRiemannianMetric I M)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private lemma palatiniWEndo_eq_covDeriv_add_connectionDifference (g₀ g₁ gc : SmoothRiemannianMetric I M)
     (x : M) (w : TangentSpace I x) :
     deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ gc x w =
@@ -680,7 +680,7 @@ private lemma palatiniWEndo_eq_covDeriv_add_connectionDifference (g₀ g₁ gc :
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private lemma palatiniWEndo_sub_eq (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
     (w : TangentSpace I x) :
     deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x w - deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x w =
@@ -759,7 +759,7 @@ private lemma palatiniCotangentToDual_cometricRaise_bdAlpha
   · refine Fin.cases ?_ (fun j' => j'.elim0) j
     rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem palatiniWEndoInsert_sub_eq_cometricRaise
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g₀ g₁ g_bg -

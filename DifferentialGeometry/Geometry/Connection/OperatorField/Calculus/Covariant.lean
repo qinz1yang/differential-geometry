@@ -593,7 +593,7 @@ theorem tensorCovDerivAt_operatorFieldApplication_eq (g : SmoothRiemannianMetric
   exact h
 
 omit [BoundarylessManifold I M] [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensor0SCurry_covGrad_apply (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W : SmoothCcTensor g r s) (x : M) (d : Tensor0SSpace r I x) (v0 : E) :
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x)
@@ -611,7 +611,7 @@ theorem tensor0SCurry_covGrad_apply (g : SmoothRiemannianMetric I M) (r s : ℕ)
     covGrad_toSection_apply_eval (I := I) (M := M) g r s W x d (Fin.cons v0 m)
 
 omit [BoundarylessManifold I M] [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensor0S_curry_covGrad_operatorFieldApplication_eq (g : SmoothRiemannianMetric I M) (r : ℕ)
     (W : SmoothCcTensor g 0 r) (x : M) (d : Tensor0SSpace 0 I x) (v0 : E) :
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x)
@@ -624,7 +624,7 @@ theorem tensor0S_curry_covGrad_operatorFieldApplication_eq (g : SmoothRiemannian
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_operatorFieldApply_eq (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (W : SmoothCcTensor g 0 r) :
     covGrad (I := I) (M := M) g 0 s (operatorFieldApply (I := I) (M := M) g r s Φ W) =

@@ -36,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iteratedCovGrad_norm_comp (g₀ : SmoothRiemannianMetric I M) (r s l m : ℕ)
     (Ψ : SmoothCcTensor g₀ r s) :
     ‖iteratedCovGrad (I := I) g₀ r (s + l) m (iteratedCovGrad (I := I) g₀ r s l Ψ)‖ =
@@ -59,7 +59,7 @@ theorem iteratedCovGrad_norm_comp (g₀ : SmoothRiemannianMetric I M) (r s l m :
       ‖iteratedCovGrad (I := I) g₀ r s (l + m) Ψ‖)]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantDerivative_grid_eq (g₀ : SmoothRiemannianMetric I M) {rb sb : ℕ}
     (P : SmoothCcTensor g₀ rb sb) (x : M) (j : ℕ) :
     covariantJetFiberNormSqGrid (I := I) (M := M) g₀ (iteratedCovGrad (I := I) g₀ rb sb 1 P) x j =
@@ -167,7 +167,7 @@ theorem antidiagonalTupleGridWindow_bound_to_jet_bound (g₀ : SmoothRiemannianM
   linarith only [hstep]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantDerivative_grid (g₀ : SmoothRiemannianMetric I M) {rb sb : ℕ}
     (P : SmoothCcTensor g₀ rb sb) (x : M) :
     (fun j => covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x (j + 1)) =
@@ -176,7 +176,7 @@ theorem covariantDerivative_grid (g₀ : SmoothRiemannianMetric I M) {rb sb : �
   rw [covariantDerivative_grid_eq (I := I) (M := M) g₀ P x j, Nat.add_comm 1 j]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem antidiagonalTupleGridWindow_covariantDerivative_shift (g₀ : SmoothRiemannianMetric I M) {rb sb : ℕ}
     (P : SmoothCcTensor g₀ rb sb) {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
     (hP0 : ∀ x : M, covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x 0 ≤ Λ)

@@ -334,7 +334,7 @@ private theorem deTurckRemainderDiff_lowTerm_bound
     (Real.sqrt_sq (norm_nonneg _)).symm]
   exact Real.sqrt_le_sqrt hsq
 
-omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma iteratedCovGrad_comp_norm_sq
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) (m l : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l
@@ -362,7 +362,7 @@ private lemma iteratedCovGrad_comp_norm_sq
   simpa only [Nat.add_assoc] using
     riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 m l T x
 
-omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma iteratedCovGrad_comp_sum_sq_le
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (a q m : ℕ) (hq : q ≤ a) :

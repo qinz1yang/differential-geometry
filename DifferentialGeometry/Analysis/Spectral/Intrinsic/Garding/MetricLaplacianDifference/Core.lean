@@ -99,6 +99,7 @@ noncomputable def lapDiffSec
     (rawConnLapLin (I := I) g 0 0).comp
       (finiteReprLin (I := I) (M := M) g 0 0 2)
 
+omit [BoundarylessManifold I M] in
 theorem lapDiffSec_apply
     (g h : SmoothRiemannianMetric I M)
     (v : ScalarH2Core (I := I) (M := M) g) (x : M) :
@@ -132,6 +133,7 @@ noncomputable def lapDiffCore
   (SmoothCcTensor.toL2 (g := g) (r := 0) (s := 0)).toLinearMap.comp
     (lapDiffSec (I := I) (M := M) g h)
 
+omit [BoundarylessManifold I M] in
 theorem lapDiffCore_pair
     (q h : SmoothRiemannianMetric I M)
     (v w : ScalarH2Core (I := I) (M := M) q) :
@@ -187,6 +189,7 @@ theorem lapDiffCore_pair
       (reprScalar0_smooth (I := I) (M := M) w.1 w.2) x Fin.elim0
   rw [hlap, hrepr]
 
+omit [BoundarylessManifold I M] in
 theorem lapDiffCore_sq
     (g h : SmoothRiemannianMetric I M)
     (v : ScalarH2Core (I := I) (M := M) g) :

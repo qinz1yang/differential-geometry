@@ -230,7 +230,7 @@ theorem tensorEigen00_rawLap_eq
     simp
   · simp [hji]
 
-omit [SigmaCompactSpace M] [CompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] [CompactSpace M] in
 private lemma rawLapSection_eq_toRS0 (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 0) (x : M) :
     rawTensorConnLap g 0 0 (fun y : M => S.toSection y) x =

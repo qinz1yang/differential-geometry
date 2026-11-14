@@ -51,7 +51,7 @@ noncomputable def bg0Fam
     RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
       g g T hδ hδZ s
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem bg0Fam_eq
     (g gB : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}

@@ -129,7 +129,7 @@ private lemma prependGradCLM_eq_sub
   rw [add_sub_cancel_left,
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem prependCovGradSlot_toSection_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) (x : M) :
@@ -150,7 +150,7 @@ theorem prependCovGradSlot_toSection_apply
   rw [← prependGradCLM_eq_sub (I := I) (M := M) g r s ζ S x]
   rw [prependGradCLM]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem prependCovGradSlot_toSection_apply_eval
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) (x : M)
@@ -169,7 +169,7 @@ theorem prependCovGradSlot_toSection_apply_eval
     ((mvfderiv (I := I) (ζ : M → ℝ) x).smulRight (S.toSection x)) D v]
   rw [ContinuousLinearMap.smulRight_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem prependCovGradSlot_add
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S₁ S₂ : SmoothCcTensor g r s) :
@@ -188,7 +188,7 @@ theorem prependCovGradSlot_add
   rw [show ((S₁ + S₂).toSection x) = S₁.toSection x + S₂.toSection x from rfl,
     smulRight_add_right (I := I) r s, map_add]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem prependCovGradSlot_smul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (c : ℝ) (S : SmoothCcTensor g r s) :
@@ -203,7 +203,7 @@ theorem prependCovGradSlot_smul
   rw [show ((c • S).toSection x) = c • S.toSection x from rfl,
     smulRight_smul_right (I := I) r s, map_smul]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 @[simp] theorem prependCovGradSlot_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) :
@@ -211,7 +211,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
   have h := prependCovGradSlot_smul (I := I) (M := M) g r s ζ (0 : ℝ) 0
   rwa [zero_smul, zero_smul] at h
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma crossLeft_prependCovGradSlot_toModel_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) (x : M)
@@ -273,7 +273,7 @@ private lemma crossDiffSlot_succAbove_natAdd (r s : ℕ) (a : Fin s) :
   simp only [Fin.val_succ, Fin.val_natAdd]
   omega
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma crossLeft_lower_covGrad_insertNth_basis
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensor g r s) (x : M)
@@ -319,7 +319,7 @@ private lemma crossLeft_lower_covGrad_insertNth_basis
         (fun j : Fin (s + 1) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.natAdd r j)))]
   rw [hdir, hupper, hcov]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma crossLeft_lower_prependCovGradSlot_insertNth_basis
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) (x : M)
@@ -420,7 +420,7 @@ private lemma crossLeft_sum_reindex_diffSlot (r s : ℕ)
         (crossDiffSlot r s)) F).symm
   rw [h1, Fintype.sum_prod_type]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w S : SmoothCcTensor g r s) (x : M) :

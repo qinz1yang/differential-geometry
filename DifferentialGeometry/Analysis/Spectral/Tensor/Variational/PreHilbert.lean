@@ -72,7 +72,7 @@ theorem tensorH1Inner_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ)
     exact tensorCovDerivPointwiseInner_nonneg (I := I) (M := M) g r s S x
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorH1Inner_add_left (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S₁ S₂ T : SmoothCcTensor g r s) :
     tensorH1Inner (I := I) (M := M) g r s (S₁ + S₂) T =
@@ -263,7 +263,7 @@ noncomputable instance instInnerProductSpace
   InnerProductSpace.ofCore _
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] theorem SmoothCcTensorH1.inner_def
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S T : SmoothCcTensorH1 g r s) :
@@ -271,7 +271,7 @@ omit [NeZero (Module.finrank ℝ E)] in
       tensorH1Inner (I := I) (M := M) g r s S.toCcTensor T.toCcTensor := rfl
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem SmoothCcTensorH1.norm_def
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensorH1 g r s) :

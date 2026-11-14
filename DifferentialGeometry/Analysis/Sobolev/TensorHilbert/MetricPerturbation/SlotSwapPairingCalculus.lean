@@ -242,7 +242,7 @@ theorem homTensorRSFieldApply_swap_l2Inner_hop (g : SmoothRiemannianMetric I M) 
   rw [homTensorRSFieldApply_swap_norm_eq (I := I) (M := M) g t F hF B]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem unitModel_covGrad_of_unitModel_domDomCongr
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : Equiv.Perm (Fin s))
     (S S' : SmoothCcTensor g 0 s)

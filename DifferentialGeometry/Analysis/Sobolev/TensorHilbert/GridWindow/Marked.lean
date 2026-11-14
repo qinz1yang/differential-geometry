@@ -210,7 +210,7 @@ theorem hasMarkedGridWindow_base (g₀ : SmoothRiemannianMetric I M) (P : Smooth
   exact hgoal
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem hasMarkedGridWindow_covariantDerivative_base (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2) :
     HasMarkedGridWindow (I := I) (M := M) g₀ P (covGrad (I := I) (M := M) g₀ 0 2 P) 1
       (fun _ => 1) := by

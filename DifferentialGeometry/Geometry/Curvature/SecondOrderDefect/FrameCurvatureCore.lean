@@ -43,7 +43,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 theorem frame_offDiag_curvature_sum_fiberNormSq_le
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M)
     (a : Fin (Module.finrank ℝ E)) :
@@ -96,7 +96,7 @@ theorem frame_offDiag_curvature_sum_fiberNormSq_le
         rw [hcard, hconst_sum]
     _ = (Module.finrank ℝ E : ℝ) ^ 2 * Cx * rS := by ring
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 theorem exists_frame_offDiag_curvature_sum_fiberNormSq_bound
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M)
     (a : Fin (Module.finrank ℝ E)) :
@@ -134,7 +134,7 @@ theorem frozenFrameTrace_eq_rawTensorConnLap_fixedFrame
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [tensorSecondCovDeriv_def]
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem frozenFrameTrace_eq_rawTensorConnLap_of_mem_neighborhood
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)
@@ -149,7 +149,7 @@ theorem frozenFrameTrace_eq_rawTensorConnLap_of_mem_neighborhood
     (fun i => smoothOrthoFrame_smooth (I := I) g x i) y
     (fun i j => smoothOrthoFrame_orthonormal (I := I) g x hy i j)).symm
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem rawTensorConnLap_eventuallyEq_frozenFrameTrace
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)

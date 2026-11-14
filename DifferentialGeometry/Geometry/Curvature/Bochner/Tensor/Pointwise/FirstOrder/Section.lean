@@ -284,8 +284,7 @@ theorem exists_curvatureGradContractionSection_homTensorRSFieldApply (g : Smooth
     (fun c W x => curvatureGradContractionSection_toSection_smul (I := I) (M := M) g s c W x)
     (fun W₁ W₂ x hW => curvatureGradContractionSection_value_local (I := I) (M := M) g s W₁ W₂ x hW)
 
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 lemma pointwiseTensorCurv_toSection_add
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S₁ S₂ : SmoothCcTensor g 0 s) (x : M) :
     (pointwiseTensorCurv (I := I) (M := M) g s (S₁ + S₂)).toSection x =
@@ -343,8 +342,7 @@ lemma pointwiseTensorCurv_toSection_add
     SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
   abel
 
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 lemma pointwiseTensorCurv_toSection_smul
     (g : SmoothRiemannianMetric I M) (s : ℕ) (c : ℝ) (S : SmoothCcTensor g 0 s) (x : M) :
     (pointwiseTensorCurv (I := I) (M := M) g s (c • S)).toSection x =
@@ -386,6 +384,7 @@ lemma pointwiseTensorCurv_toSection_smul
   rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
     SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply, smul_sub]
 
+omit [I.Boundaryless] in
 lemma curvatureCommutatorRemainderSection_toSection_add
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S₁ S₂ : SmoothCcTensor g 0 s) (x : M) :
     (curvatureCommutatorRemainderSection (I := I) (M := M) g s (S₁ + S₂)).toSection x =
@@ -402,6 +401,7 @@ lemma curvatureCommutatorRemainderSection_toSection_add
       (covGrad (I := I) (M := M) g 0 s S₁) (covGrad (I := I) (M := M) g 0 s S₂) x]
   abel
 
+omit [I.Boundaryless] in
 lemma curvatureCommutatorRemainderSection_toSection_smul
     (g : SmoothRiemannianMetric I M) (s : ℕ) (c : ℝ) (S : SmoothCcTensor g 0 s) (x : M) :
     (curvatureCommutatorRemainderSection (I := I) (M := M) g s (c • S)).toSection x =

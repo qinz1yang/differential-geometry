@@ -191,7 +191,7 @@ theorem exists_operatorFieldComposition_l2_norm_le (g : SmoothRiemannianMetric I
   calc Real.sqrt (‖Z‖ ^ 2) ≤ Real.sqrt (Cop * ‖V‖ ^ 2) := Real.sqrt_le_sqrt hZsq_le
     _ = Real.sqrt Cop * ‖V‖ := by rw [Real.sqrt_mul hCop_nn, Real.sqrt_sq hVnn]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem exists_operatorFieldApplication_iteratedCovGrad_l2_window_bound (g : SmoothRiemannianMetric I M)
     (b c : ℕ) (Φ : SmoothCcTensor g b c) :
     ∃ cc : ℕ → ℝ, (∀ k, 0 ≤ cc k) ∧

@@ -540,7 +540,7 @@ theorem tensorCovDerivAt_unit_toModel_domDomCongr_of_section
       hrel
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma unitModel_covGrad_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (W : SmoothCcTensor g 0 s) (x : M) (v : Fin (s + 1) → TangentSpace I x) :
@@ -550,7 +550,7 @@ private lemma unitModel_covGrad_apply
   exact covGrad_toSection_apply_eval (I := I) (M := M) g 0 s W x
     (unitTensor (I := I) (M := M) x) v
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_iteratedCovGrad_unit_toModel_domDomCongr
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : Equiv.Perm (Fin s))
     (S S' : SmoothCcTensor g 0 s)
@@ -694,7 +694,7 @@ theorem tensorCovDerivAt_rs_toModel_domDomCongr
         (congrArg (permuteTensor0S (I := I) (M := M) σ) hHL.symm)))
   exact (congrArg Tensor0SSpace.toModel hdiff).trans (permuteTensor0S_toModel σ _)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem covGrad_rs_toModel_domDomCongr
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : Equiv.Perm (Fin s))
     (Φ Φ' : SmoothCcTensor g r s)
@@ -786,7 +786,7 @@ private lemma lowerAllUpperIndices_zero_domDomCongr_of_unitModel
   apply Fin.ext
   simp
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_eq_of_section_domDomCongr
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : Equiv.Perm (Fin s))
     (S S' : SmoothCcTensor g 0 s)

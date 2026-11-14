@@ -227,6 +227,7 @@ private theorem ins5Jet (g : SmoothRiemannianMetric I M)
         (mul_le_mul_of_nonneg_left (ins3Jet (I := I) (M := M) g P) hfr) hfr
     _ = _ := by ring
 
+omit [BoundarylessManifold I M] in
 private theorem dtJet (g : SmoothRiemannianMetric I M) (p : ℕ) :
     (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g (p + 2) p j
@@ -442,6 +443,7 @@ private theorem ptSelf (g : SmoothRiemannianMetric I M) (p : ℕ) :
       DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
         (I := I) g p := rfl
 
+omit [BoundarylessManifold I M] in
 private theorem ptDiag (gBase g : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ) (p : ℕ) :
     (∑ j ∈ Finset.range 3,

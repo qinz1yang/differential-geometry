@@ -608,7 +608,7 @@ theorem summable_lambda_pow_mul_tensorL2Coeff_sq
       (pow_le_pow_left₀ hbase_nn hbase_le j) (sq_nonneg _)
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private theorem iteratedCovGrad_comp_norm_zero
     (g₀ : SmoothRiemannianMetric I M) (s j i : ℕ)
     (S : SmoothCcTensor g₀ 0 s) :

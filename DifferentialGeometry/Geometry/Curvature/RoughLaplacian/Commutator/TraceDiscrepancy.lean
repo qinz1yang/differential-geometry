@@ -75,7 +75,7 @@ lemma covGradRoughLapTraceDiscrepancy_def
               (smoothOrthoFrame (I := I) g x i x))
           (unitZeroSec (I := I) (M := M) x) := rfl
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem covGradRoughLapCurv_curry_eq_discrepancy_add_curv_sub_residual
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) :
@@ -137,7 +137,7 @@ lemma covGradRoughLapTraceDiscrepancy_gen_def
               (smoothOrthoFrame (I := I) g x i x))
           (unitZeroSec (I := I) (M := M) x) := rfl
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem covGradRoughLapCurv_curry_eq_discrepancy_add_curv_sub_residual_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T₀ : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :

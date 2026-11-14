@@ -9093,7 +9093,7 @@ theorem zeroOrderCoefficientDifference_tame
       rw [hBsq, hXdef]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem grad_shift_lip
     (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     covariantJetNormSq (I := I) (M := M) g 1

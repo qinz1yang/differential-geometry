@@ -34,7 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem covGrad_toSection_apply_congr_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {G₁ G₂ : SmoothCcTensor g r s} {x : M}
@@ -44,7 +44,7 @@ theorem covGrad_toSection_apply_congr_of_eventuallyEq
   exact DifferentialGeometry.Geometry.Connection.covGrad_toSection_apply_congr_of_eventuallyEq (I := I) (M := M) g r s hagree
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem covGrad_toSection_eventuallyEq_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {G₁ G₂ : SmoothCcTensor g r s} {x : M}
@@ -55,7 +55,7 @@ theorem covGrad_toSection_eventuallyEq_of_eventuallyEq
   exact DifferentialGeometry.Geometry.Connection.covGrad_toSection_eventuallyEq_of_eventuallyEq (I := I) (M := M) g r s hagree
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 theorem iteratedCovGrad_toSection_apply_congr_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {G₁ G₂ : SmoothCcTensor g r s} {x : M}
@@ -66,7 +66,7 @@ theorem iteratedCovGrad_toSection_apply_congr_of_eventuallyEq
   exact DifferentialGeometry.Geometry.Connection.iteratedCovGrad_congr_of_eventuallyEq (I := I) (M := M) g r s hagree
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 theorem riemannianFiberNormSq_iteratedCovGrad_toSection_congr_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {G₁ G₂ : SmoothCcTensor g r s} {x : M}

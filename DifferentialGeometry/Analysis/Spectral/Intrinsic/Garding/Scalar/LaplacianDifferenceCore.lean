@@ -250,7 +250,7 @@ private theorem one0_eq_unit (x : M) :
         rw [ContinuousMultilinearMap.constOfIsEmpty_apply]
   exact hone.trans hunit.symm
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
 private theorem grad_cc_apply

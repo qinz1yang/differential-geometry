@@ -70,19 +70,13 @@ def lieCorrectionZeroRiemann (g₀ g₁ : SmoothRiemannianMetric I M) :
       contMDiff_toFun := lieCorrectionZeroRiemFib_contMDiff (I := I) g₀ g₁ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-omit [NeZero (Module.finrank ℝ E)]
-  [CompactSpace M]
-  [I.Boundaryless]
-  [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem nEndo_base (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     lieCorrectionZeroNEndo (I := I) g₀ g₁ g₀ x =
       -deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x := by
   rw [lieCorrectionZeroNEndo, sub_self, zero_sub]
 
-omit [NeZero (Module.finrank ℝ E)]
-  [CompactSpace M]
-  [I.Boundaryless]
-  [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem nEndo_diff (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     lieCorrectionZeroNEndo (I := I) g₀ g₁ g_bg x -
         lieCorrectionZeroNEndo (I := I) g₀ g₁ g₀ x =
