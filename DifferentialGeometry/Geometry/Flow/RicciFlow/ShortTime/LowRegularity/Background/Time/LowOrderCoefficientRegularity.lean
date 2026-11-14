@@ -34,26 +34,17 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-abbrev LowOrderCoefficientRegularity.metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g
-
-abbrev LowOrderCoefficientRegularity.metricH2 (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
-
-abbrev LowOrderCoefficientRegularity.metricH1 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
-
 noncomputable abbrev LowOrderCoefficientRegularity.incl32
     (g : SmoothRiemannianMetric I M) :
-    LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
-      LowOrderCoefficientRegularity.metricH2 (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
+      DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
 noncomputable abbrev LowOrderCoefficientRegularity.incl12
     (g : SmoothRiemannianMetric I M) :
-    LowOrderCoefficientRegularity.metricH2 (I := I) (M := M) g →L[ℝ]
-      LowOrderCoefficientRegularity.metricH1 (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ]
+      DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
@@ -319,12 +310,12 @@ theorem exists_radialLowerScaleActionCoefficients_continuous_operator_extensions
             gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g S) δ),
       ∃ Z L : ℝ, 0 ≤ Z ∧ 0 ≤ L ∧
-        ∃ FHi : LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g →
-              (LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
-                LowOrderCoefficientRegularity.metricH2 (I := I) (M := M) g),
-          ∃ FLo : LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g →
-              (LowOrderCoefficientRegularity.metricH2 (I := I) (M := M) g →L[ℝ]
-                LowOrderCoefficientRegularity.metricH1 (I := I) (M := M) g),
+        ∃ FHi : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+              (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
+                DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g),
+          ∃ FLo : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+              (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ]
+                DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g),
             Continuous FHi ∧ Continuous FLo ∧
             (∀ T : SmoothCcTensor g 0 2,
               FHi (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) T) =
@@ -336,11 +327,11 @@ theorem exists_radialLowerScaleActionCoefficients_continuous_operator_extensions
                 (radialLowerScaleActionCoefficients (I := I) (M := M)
                   g hρ.le hδ0 hδ_le hreal T).firstOrderActionSecondToFirstOrder
                     (I := I) (M := M)) ∧
-            (∀ x : LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g,
+            (∀ x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g,
               ‖FHi x‖ ≤ Z + L * ‖x‖) ∧
-            (∀ x : LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g,
+            (∀ x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g,
               ‖FLo x‖ ≤ Z + L * ‖x‖) ∧
-            (∀ x : LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g,
+            (∀ x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g,
               (LowOrderCoefficientRegularity.incl12 (I := I) (M := M) g).comp (FHi x) =
                 (FLo x).comp (LowOrderCoefficientRegularity.incl32 (I := I) (M := M) g)) := by
   obtain ⟨ρp, hρp, hpair⟩ :=
@@ -356,13 +347,13 @@ theorem exists_radialLowerScaleActionCoefficients_continuous_operator_extensions
   obtain ⟨Z, L, hZ, hL, hbd⟩ :=
     haff hρ hρa' hδ0 hδ_le hreal
   let fHi : SmoothCcTensor g 0 2 →
-      (LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
-        LowOrderCoefficientRegularity.metricH2 (I := I) (M := M) g) := fun T =>
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
+        DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) := fun T =>
     (radialLowerScaleActionCoefficients (I := I) (M := M)
       g hρ.le hδ0 hδ_le hreal T).firstOrderActionThirdToSecondOrder (I := I) (M := M)
   let fLo : SmoothCcTensor g 0 2 →
-      (LowOrderCoefficientRegularity.metricH2 (I := I) (M := M) g →L[ℝ]
-        LowOrderCoefficientRegularity.metricH1 (I := I) (M := M) g) := fun T =>
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ]
+        DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) := fun T =>
     (radialLowerScaleActionCoefficients (I := I) (M := M)
       g hρ.le hδ0 hδ_le hreal T).firstOrderActionSecondToFirstOrder (I := I) (M := M)
   have hpairHi : ∀ r : ℝ, ∃ K : ℝ,
@@ -412,21 +403,21 @@ theorem exists_radialLowerScaleActionCoefficients_continuous_operator_extensions
     DifferentialGeometry.Analysis.exists_extend_le
       (j := ccToHsLin (I := I) (M := M) g 2 (3 : ℝ))
       hdense fLo hΦ hpairLo hbdLo
-  have hleft : Continuous (fun x : LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g =>
+  have hleft : Continuous (fun x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g =>
       (LowOrderCoefficientRegularity.incl12 (I := I) (M := M) g).comp (FHi x)) :=
     (ContinuousLinearMap.compL ℝ
-      (LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g)
-      (LowOrderCoefficientRegularity.metricH2 (I := I) (M := M) g)
-      (LowOrderCoefficientRegularity.metricH1 (I := I) (M := M) g)).continuous₂.comp
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)
+      (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g)).continuous₂.comp
         (continuous_const.prodMk hFHi)
-  have hright : Continuous (fun x : LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g =>
+  have hright : Continuous (fun x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g =>
       (FLo x).comp (LowOrderCoefficientRegularity.incl32 (I := I) (M := M) g)) :=
     (ContinuousLinearMap.compL ℝ
-      (LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g)
-      (LowOrderCoefficientRegularity.metricH2 (I := I) (M := M) g)
-      (LowOrderCoefficientRegularity.metricH1 (I := I) (M := M) g)).continuous₂.comp
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)
+      (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g)).continuous₂.comp
         (hFLo.prodMk continuous_const)
-  have hcomm : ∀ x : LowOrderCoefficientRegularity.metricThirdOrderSobolev (I := I) (M := M) g,
+  have hcomm : ∀ x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g,
       (LowOrderCoefficientRegularity.incl12 (I := I) (M := M) g).comp (FHi x) =
         (FLo x).comp (LowOrderCoefficientRegularity.incl32 (I := I) (M := M) g) := by
     intro x

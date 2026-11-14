@@ -92,41 +92,4 @@ theorem deriv2_areaDensity_eq_jacobi (hdim : Module.finrank ℝ E = 3)
   exact DifferentialGeometry.Geometry.deriv_deriv_areaDensity_eq_jacobi hdim N g U hU hi ν hν
     hunit hnormal φ hφ Wsec hW hW_eq hV hVN hF h0V hF0 hvel hacc z b hb hmean
 
-theorem stability_inequality_regular (hdim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (W : Set M) (γ : freeLoop M)
-    {u : C(closedDisk, M)} {U : ℂ → M} (hExt : SmoothDiskExtension (E := E) u U)
-    (hW : Set.range u ⊆ W) (htr : DiskWeakJordanTrace γ u)
-    (hmin : ∀ v : C(closedDisk, M), DiskSmoothUpToBoundary (E := E) v →
-      DiskWeakJordanTrace γ v → Set.range v ⊆ W → riemannianDiskArea g u ≤ riemannianDiskArea g v)
-    (N : TopologicalSpace.Opens ℂ) (hNball : (N : Set ℂ) ⊆ Metric.ball 0 1)
-    (hUN : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
-    (hiN : ∀ q : N, Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q))
-    (hint : ∀ z ∈ N, U z ∈ interior W)
-    (ν : ∀ q : N, TangentSpace 𝓘(ℝ, E) (U q))
-    (hν : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, E).tangent) ∞
-      (fun q : N => (⟨U q, ν q⟩ : TangentBundle 𝓘(ℝ, E) M)))
-    (hunit : ∀ q : N, g.inner (U q) (ν q) (ν q) = 1)
-    (hnormal : ∀ (q : N) (v : ℂ), g.inner (U q) (ν q)
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q v) = 0)
-    (hmean : ∀ (q : N) (b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q)),
-      (∀ i j, (g.pullback (fun p : N => U p) hUN hiN).inner q (b i) (b j) =
-        if i = j then 1 else 0) →
-      ∑ i : Fin 2, secondFundamentalFormAmbientAt (g.pullback (fun p : N => U p) hUN hiN)
-        g (fun p : N => U p) q (b i) (b i) = 0)
-    (φ : N → ℝ) (hφ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ φ) (hφc : HasCompactSupport φ)
-    (b : ∀ q : N, Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q))
-    (hb : ∀ (q : N) (i j : Fin 2),
-      (g.pullback (fun p : N => U p) hUN hiN).inner q (b q i) (b q j) = if i = j then 1 else 0) :
-    let gN := g.pullback (fun p : N => U p) hUN hiN
-    let μ := riemannianVolumeMeasure (I := 𝓘(ℝ, ℂ)) (M := N) gN
-    let J : N → ℝ := fun q =>
-      let II := secondFundamentalFormAmbientAt gN g (fun p : N => U p) q
-      gN.inner q (gradFun gN φ q) (gradFun gN φ q) -
-        φ q ^ 2 * ((∑ i : Fin 2, g.inner (U q) ((riemannOp (leviCivitaConnection g) (U q)) (ν q)
-            (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q (b q i)) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q (b q i)))
-            (ν q)) +
-          ∑ i : Fin 2, ∑ j : Fin 2, g.inner (U q) (II (b q i) (b q j)) (II (b q i) (b q j)))
-    Integrable J μ ∧ 0 ≤ ∫ q : N, J q ∂μ := DifferentialGeometry.Geometry.integral_stability_inequality_of_stable hdim g W γ hExt hW htr
-    hmin N hNball hUN hiN hint ν hν hunit hnormal hmean φ hφ hφc b hb
 end DifferentialGeometry.Geometry

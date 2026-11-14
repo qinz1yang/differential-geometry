@@ -38,8 +38,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [T2Space M]
 variable [CompactSpace M] [I.Boundaryless]
 
-def refD : DifferentialGeometry.Geometry.Curvature.RealTimeInterval := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.univ 0
-
 def forwardUniquenessTf (g : Real → SmoothRiemannianMetric I M) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 4 :=
   metricRm04 (I := I) (g t)
@@ -53,19 +51,19 @@ def forwardUniquenessSfield (g₁ g₂ : Real → SmoothRiemannianMetric I M) (t
 
 def forwardUniquenessRm04 (g : Real → SmoothRiemannianMetric I M) :
     FourComp M (CoordinateIdx (𝕜 := Real) E) :=
-  rm04Fam (I := I) (D := refD) (solutionOfMetric (I := I) g)
+  rm04Fam (I := I) (D := refInterval) (solutionOfMetric (I := I) g)
 
 def forwardUniquenessLapRm (g : Real → SmoothRiemannianMetric I M) :
     FourComp M (CoordinateIdx (𝕜 := Real) E) :=
-  rm04LapFam (I := I) (D := refD) (solutionOfMetric (I := I) g)
+  rm04LapFam (I := I) (D := refInterval) (solutionOfMetric (I := I) g)
 
 def forwardUniquenessBRm (g : Real → SmoothRiemannianMetric I M) :
     FourComp M (CoordinateIdx (𝕜 := Real) E) :=
-  rm04BFam (I := I) (D := refD) (solutionOfMetric (I := I) g)
+  rm04BFam (I := I) (D := refInterval) (solutionOfMetric (I := I) g)
 
 def forwardUniquenessRicUp (g : Real → SmoothRiemannianMetric I M) :
     MatrixComp M (CoordinateIdx (𝕜 := Real) E) :=
-  ricUpFam (I := I) (D := refD) (solutionOfMetric (I := I) g)
+  ricUpFam (I := I) (D := refInterval) (solutionOfMetric (I := I) g)
 
 def forwardUniquenessAvec (g₁ g₂ : Real → SmoothRiemannianMetric I M) (t : Real) (x : M) :
     TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x :=
@@ -121,7 +119,7 @@ theorem forwardUniquenessRm04_real (g : Real → SmoothRiemannianMetric I M)
       metricRm04At (I := I) (g r) y
         (vec4 (I := I) (coordBasisAt (I := I) y i) (coordBasisAt (I := I) y j)
           (coordBasisAt (I := I) y k) (coordBasisAt (I := I) y l)) :=
-  rm04Fam_real (I := I) (D := refD) (solutionOfMetric (I := I) g) r y i j k l
+  rm04Fam_real (I := I) (D := refInterval) (solutionOfMetric (I := I) g) r y i j k l
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M] in
 theorem forwardUniquenessLapRm_real (g : Real → SmoothRiemannianMetric I M)
@@ -129,24 +127,24 @@ theorem forwardUniquenessLapRm_real (g : Real → SmoothRiemannianMetric I M)
     forwardUniquenessLapRm (I := I) g r y i j k l =
       roughLap0SField (I := I) (g r) (forwardUniquenessTf (I := I) g r) y
         (frameVec4 (I := I) (fun m z => coordBasisAt (I := I) z m) y i j k l) :=
-  rm04LapFam_real (I := I) (D := refD) (solutionOfMetric (I := I) g) r y i j k l
+  rm04LapFam_real (I := I) (D := refInterval) (solutionOfMetric (I := I) g) r y i j k l
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 private theorem forwardUniquenessInv_real (g : Real → SmoothRiemannianMetric I M)
     (t : Real) (x : M) :
     MetricInverseInBasis (I := I) (g t) x (coordBasisAt (I := I) x)
-      (fun i j => coordInv (I := I) (solutionOfMetric (I := I) (D := refD) g) x t x i j) := by
+      (fun i j => coordInv (I := I) (solutionOfMetric (I := I) (D := refInterval) g) x t x i j) := by
   have hbasis :
       coordBasisAt (I := I) x =
         coordinateFrameAtToBasis (I := I) x := by
     ext i
     simp
   change MetricInverseInBasis (I := I)
-    ((solutionOfMetric (I := I) (D := refD) g).family.metric t) x
+    ((solutionOfMetric (I := I) (D := refInterval) g).family.metric t) x
       (coordBasisAt (I := I) x)
-      (fun i j => coordInv (I := I) (solutionOfMetric (I := I) (D := refD) g) x t x i j)
+      (fun i j => coordInv (I := I) (solutionOfMetric (I := I) (D := refInterval) g) x t x i j)
   rw [hbasis]
-  exact coordInvReal (I := I) (solutionOfMetric (I := I) (D := refD) g) x t
+  exact coordInvReal (I := I) (solutionOfMetric (I := I) (D := refInterval) g) x t
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [CompactSpace M] in
@@ -159,7 +157,7 @@ theorem forwardUniquenessB_low (gN g : Real → SmoothRiemannianMetric I M)
       curvatureQuadraticCombination (I := I) (g t) (forwardUniquenessTf (I := I) g t) x := by
   let basis := coordBasisAt (I := I) x
   let gInv := fun i j =>
-    coordInv (I := I) (solutionOfMetric (I := I) (D := refD) g) x t x i j
+    coordInv (I := I) (solutionOfMetric (I := I) (D := refInterval) g) x t x i j
   have hinv : MetricInverseInBasis (I := I) (g t) x basis gInv := by
     simpa only [basis, gInv] using forwardUniquenessInv_real (I := I) g t x
   have hRm : ∀ i j k l,
@@ -221,7 +219,7 @@ theorem forwardUniquenessDrift_low (gN g : Real → SmoothRiemannianMetric I M)
       ricciDrift (I := I) (g t) x := by
   let basis := coordBasisAt (I := I) x
   let gInv := fun i j =>
-    coordInv (I := I) (solutionOfMetric (I := I) (D := refD) g) x t x i j
+    coordInv (I := I) (solutionOfMetric (I := I) (D := refInterval) g) x t x i j
   have hinv : MetricInverseInBasis (I := I) (g t) x basis gInv := by
     simpa only [basis, gInv] using forwardUniquenessInv_real (I := I) g t x
   have hUp (i p : CoordinateIdx (𝕜 := Real) E) :
@@ -2004,15 +2002,15 @@ theorem forwardUniquenessAdotSlab (g₁ g₂ : Real → SmoothRiemannianMetric I
     fun y => forwardUniquenessSfield_apply (I := I) g₁ g₂ t y
   have hgInv₁ : MetricInverseInBasis (I := I) (g₁ t) x (hframe.toBasisAt hx)
       (fun i j => chartFrameInv (I := I) g₁ x t x i j) := by
-    have hlocal := localFrameInv_real (I := I) (D := refD)
-      (solutionOfMetric (I := I) (D := refD) g₁)
+    have hlocal := localFrameInv_real (I := I) (D := refInterval)
+      (solutionOfMetric (I := I) (D := refInterval) g₁)
       (chartFrame I x) (chartFrame_isFrameTop I x)
     simpa [MetricInverseInBasis, InvMetricLocal, chartFrameInv, metricCompInFrame,
       frame, hframe] using hlocal t x hx
   have hgInv₂ : MetricInverseInBasis (I := I) (g₂ t) x (hframe.toBasisAt hx)
       (fun i j => chartFrameInv (I := I) g₂ x t x i j) := by
-    have hlocal := localFrameInv_real (I := I) (D := refD)
-      (solutionOfMetric (I := I) (D := refD) g₂)
+    have hlocal := localFrameInv_real (I := I) (D := refInterval)
+      (solutionOfMetric (I := I) (D := refInterval) g₂)
       (chartFrame I x) (chartFrame_isFrameTop I x)
     simpa [MetricInverseInBasis, InvMetricLocal, chartFrameInv, metricCompInFrame,
       frame, hframe] using hlocal t x hx
@@ -2022,7 +2020,7 @@ theorem forwardUniquenessAdotSlab (g₁ g₂ : Real → SmoothRiemannianMetric I
           (metricNabla0S (I := I) (g₁ t) Ric₁ x)
           (fun s : Fin 3 => if s = 0 then d else if s = 1 then i else j) := by
     intro d i j
-    have hreal := nablaRicReal_frame (I := I) (solutionOfMetric (I := I) (D := refD) g₁) t
+    have hreal := nablaRicReal_frame (I := I) (solutionOfMetric (I := I) (D := refInterval) g₁) t
       (chartFrame I x) hframe hu hx d i j
     have hslots :
         (fun s : Fin 3 =>
@@ -2037,14 +2035,13 @@ theorem forwardUniquenessAdotSlab (g₁ g₂ : Real → SmoothRiemannianMetric I
       simp [chartNablaRic, Ric₁, nablaRicComp, solutionOfMetric, SolutionOn.family,
         SolutionOn.ricci, SolutionFamily.connection, SolutionFamily.ricci, metricRicci,
         metricCov]
-    rfl
   have hNR₂ : ∀ d i j : Fin (Module.finrank Real E),
       chartNablaRic (I := I) g₂ x t x d i j =
         component0S (I := I) (hframe.toBasisAt hx)
           (metricNabla0S (I := I) (g₂ t) Ric₂ x)
           (fun s : Fin 3 => if s = 0 then d else if s = 1 then i else j) := by
     intro d i j
-    have hreal := nablaRicReal_frame (I := I) (solutionOfMetric (I := I) (D := refD) g₂) t
+    have hreal := nablaRicReal_frame (I := I) (solutionOfMetric (I := I) (D := refInterval) g₂) t
       (chartFrame I x) hframe hu hx d i j
     have hslots :
         (fun s : Fin 3 =>
@@ -2059,7 +2056,6 @@ theorem forwardUniquenessAdotSlab (g₁ g₂ : Real → SmoothRiemannianMetric I
       simp [chartNablaRic, Ric₂, nablaRicComp, solutionOfMetric, SolutionOn.family,
         SolutionOn.ricci, SolutionFamily.connection, SolutionFamily.ricci, metricRicci,
         metricCov]
-    rfl
   have hΓcoeff := forwardUniquenessGamma (I := I) g₁ g₂ hab h1smooth h2smooth h1pde h2pde
     t ⟨ht.1, lt_trans ht.2 hc.2⟩ x
   have hΓ : ∀ i j k : Fin (Module.finrank Real E),

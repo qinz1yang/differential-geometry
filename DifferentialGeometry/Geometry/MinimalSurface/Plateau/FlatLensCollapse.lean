@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSides
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlat
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairCutConfig
+public import DifferentialGeometry.Topology.Manifold.OneManifold.UnitCircleCompactDomain
 
 @[expose] public section
 
@@ -72,16 +73,14 @@ theorem norm_planarProjection_lt_one_of_lensProj_mem_image_ball {q : Euclidean3}
   rw [← flatCLM_injective hwq]
   rwa [mem_ball, dist_zero_right] at hw
 
-def bsgn (b : Bool) : ℝ := if b then 1 else -1
+theorem bsgn_mul_self (b : Bool) : boolSign b * boolSign b = 1 := by
+  cases b <;> norm_num [boolSign]
 
-theorem bsgn_mul_self (b : Bool) : bsgn b * bsgn b = 1 := by
-  cases b <;> norm_num [bsgn]
-
-theorem abs_bsgn_mul (b : Bool) (x : ℝ) : |bsgn b * x| = |x| := by
-  cases b <;> simp [bsgn]
+theorem abs_bsgn_mul (b : Bool) (x : ℝ) : |boolSign b * x| = |x| := by
+  cases b <;> simp [boolSign]
 
 def lensSec (b : Bool) (y : Euclidean3) : Euclidean3 :=
-  flatCLM (planarProjection y) + (bsgn b * (1 - ‖planarProjection y‖)) • e3
+  flatCLM (planarProjection y) + (boolSign b * (1 - ‖planarProjection y‖)) • e3
 
 theorem continuous_lensSec (b : Bool) : Continuous (lensSec b) := by
   unfold lensSec
@@ -89,7 +88,7 @@ theorem continuous_lensSec (b : Bool) : Continuous (lensSec b) := by
   fun_prop
 
 def lensSide (O : Set Euclidean3) (b : Bool) : Set Euclidean3 :=
-  {q | q ∈ frontier realizationImage ∧ lensProj q ∈ O ∧ 0 < bsgn b * pzCLM q}
+  {q | q ∈ frontier realizationImage ∧ lensProj q ∈ O ∧ 0 < boolSign b * pzCLM q}
 
 theorem lensSec_mem {O : Set Euclidean3} (hOD : O ⊆ flatCLM '' ball (0 : ℂ) 1) (b : Bool)
     {y : Euclidean3} (hy : y ∈ O) :
@@ -98,7 +97,7 @@ theorem lensSec_mem {O : Set Euclidean3} (hOD : O ⊆ flatCLM '' ball (0 : ℂ) 
   have hw1 : ‖w‖ < 1 := by rwa [mem_ball, dist_zero_right] at hw
   have hp : planarProjection (lensSec b (flatCLM w)) = w := by
     rw [lensSec, add_e3, flat, flat]
-  have hz : pzCLM (lensSec b (flatCLM w)) = bsgn b * (1 - ‖w‖) := by
+  have hz : pzCLM (lensSec b (flatCLM w)) = boolSign b * (1 - ‖w‖) := by
     rw [lensSec, pz_add_e3, pz_flat, flat, zero_add]
   have hR : lensProj (lensSec b (flatCLM w)) = flatCLM w := by
     rw [lensProj, hp]
@@ -114,10 +113,10 @@ theorem eq_lensSec {O : Set Euclidean3} (hOD : O ⊆ flatCLM '' ball (0 : ℂ) 1
   obtain ⟨hfr, hO, hpos⟩ := hq
   have hlt := norm_planarProjection_lt_one_of_lensProj_mem_image_ball (hOD hO)
   rw [frontier_W, mem_ofPred_eq, lensGauge] at hfr
-  have habs : |pzCLM q| = bsgn b * pzCLM q := by
+  have habs : |pzCLM q| = boolSign b * pzCLM q := by
     rw [← abs_bsgn_mul b, abs_of_pos hpos]
-  have hz : pzCLM q = bsgn b * (1 - ‖planarProjection q‖) := by
-    have h1 : bsgn b * pzCLM q = 1 - ‖planarProjection q‖ := by linarith
+  have hz : pzCLM q = boolSign b * (1 - ‖planarProjection q‖) := by
+    have h1 : boolSign b * pzCLM q = 1 - ‖planarProjection q‖ := by linarith
     rw [← h1, ← mul_assoc, bsgn_mul_self, one_mul]
   rw [lensSec, lensProj, flat, ← hz, decomp]
 
@@ -136,7 +135,7 @@ theorem lens_isTwoSided {O : Set Euclidean3} (hO : IsPreconnected O)
     fun y hy => lensSec_mem hOD b hy⟩⟩
   · rw [Set.disjoint_left]
     rintro q ⟨-, -, h1⟩ ⟨-, -, h2⟩
-    simp only [bsgn, ite_true, one_mul, Bool.false_eq_true, ite_false] at h1 h2
+    simp only [boolSign, ite_true, one_mul, Bool.false_eq_true, ite_false] at h1 h2
     linarith
   · ext q
     constructor
@@ -148,13 +147,13 @@ theorem lens_isTwoSided {O : Set Euclidean3} (hO : IsPreconnected O)
       rcases lt_trichotomy (pzCLM q) 0 with hneg | hzero | hpos
       · right
         refine ⟨hfr, hO', ?_⟩
-        simp only [bsgn, Bool.false_eq_true, ite_false]
+        simp only [boolSign, Bool.false_eq_true, ite_false]
         linarith
       · rw [hzero, abs_zero] at hfr'
         linarith
       · left
         refine ⟨hfr, hO', ?_⟩
-        simp only [bsgn, ite_true, one_mul]
+        simp only [boolSign, ite_true, one_mul]
         exact hpos
   · rw [himg b]
     exact hO.image _ (continuous_lensSec b).continuousOn
@@ -170,16 +169,16 @@ theorem lens_isTwoSided {O : Set Euclidean3} (hO : IsPreconnected O)
 theorem closure_lensSide_inter {O O' : Set Euclidean3}
     (hO'D : O' ⊆ flatCLM '' ball (0 : ℂ) 1) (b : Bool) :
     closure (lensSide O b) ∩ lensProj ⁻¹' O' ⊆ lensSide O' b := by
-  have hC : lensSide O b ⊆ {q | bsgn b * pzCLM q = 1 - ‖planarProjection q‖} := by
+  have hC : lensSide O b ⊆ {q | boolSign b * pzCLM q = 1 - ‖planarProjection q‖} := by
     rintro q ⟨hfr, -, hpos⟩
     rw [frontier_W, mem_ofPred_eq, lensGauge] at hfr
     rw [mem_ofPred_eq, ← abs_of_pos hpos, abs_bsgn_mul]
     linarith
-  have hCc : IsClosed {q : Euclidean3 | bsgn b * pzCLM q = 1 - ‖planarProjection q‖} :=
+  have hCc : IsClosed {q : Euclidean3 | boolSign b * pzCLM q = 1 - ‖planarProjection q‖} :=
     isClosed_eq (continuous_const.mul pzCLM.continuous)
       (continuous_const.sub continuous_planarProjection.norm)
   rintro q ⟨hq, hqO'⟩
-  have hq' : bsgn b * pzCLM q = 1 - ‖planarProjection q‖ := closure_minimal hC hCc hq
+  have hq' : boolSign b * pzCLM q = 1 - ‖planarProjection q‖ := closure_minimal hC hCc hq
   have hlt := norm_planarProjection_lt_one_of_lensProj_mem_image_ball (hO'D hqO')
   refine ⟨?_, hqO', by linarith⟩
   rw [frontier_W, mem_ofPred_eq, lensGauge, ← abs_bsgn_mul b, hq',

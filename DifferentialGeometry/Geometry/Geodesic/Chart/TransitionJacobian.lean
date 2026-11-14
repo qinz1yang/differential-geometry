@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionMap
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.GramPullback
 
 @[expose] public section
 
@@ -25,15 +26,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def chartTransitionJacobianEntry (α β : M) (x : E)
-    (i a : Fin (Module.finrank ℝ E)) : ℝ :=
-  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-    (chartTransitionAt (I := I) α β x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) i
-
 omit [IsManifold I ∞ M] in
 @[simp] lemma chartTransitionJacobianEntry_def (α β : M) (x : E)
     (i a : Fin (Module.finrank ℝ E)) :
-    chartTransitionJacobianEntry (I := I) α β x i a =
+    chartTransitionAtEntry (I := I) α β x i a =
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
         (chartTransitionAt (I := I) α β x
           ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) i := rfl
@@ -42,8 +38,8 @@ theorem chartTransitionJacobianEntry_mul_sum [I.Boundaryless]
     (α β : M) {y : E} (hy : y ∈ chartTransitionSource (I := I) α β)
     (c i : Fin (Module.finrank ℝ E)) :
     ∑ a : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) α β y a i *
-        chartTransitionJacobianEntry (I := I) β α
+        chartTransitionAtEntry (I := I) α β y a i *
+        chartTransitionAtEntry (I := I) β α
           (chartTransitionMap (I := I) α β y) c a =
       (if c = i then (1 : ℝ) else 0) := by
   classical
@@ -57,22 +53,22 @@ theorem chartTransitionJacobianEntry_mul_sum [I.Boundaryless]
   have hexpand :
       chartTransitionAt (I := I) α β y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
         ∑ a : Fin (Module.finrank ℝ E),
-          chartTransitionJacobianEntry (I := I) α β y a i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a := by
+          chartTransitionAtEntry (I := I) α β y a i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a := by
     conv_lhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr
       (chartTransitionAt (I := I) α β y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))]
     rfl
   rw [hexpand, map_sum] at happly
   have hcoord : (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
       (∑ a, chartTransitionAt (I := I) β α (chartTransitionMap (I := I) α β y)
-          (chartTransitionJacobianEntry (I := I) α β y a i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) c =
+          (chartTransitionAtEntry (I := I) α β y a i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) c =
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) c :=
     congrArg (fun w => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w c) happly
   have hlhs :
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
         (∑ a, chartTransitionAt (I := I) β α (chartTransitionMap (I := I) α β y)
-            (chartTransitionJacobianEntry (I := I) α β y a i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) c =
-      ∑ a, chartTransitionJacobianEntry (I := I) α β y a i *
-        chartTransitionJacobianEntry (I := I) β α
+            (chartTransitionAtEntry (I := I) α β y a i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) c =
+      ∑ a, chartTransitionAtEntry (I := I) α β y a i *
+        chartTransitionAtEntry (I := I) β α
           (chartTransitionMap (I := I) α β y) c a := by
     rw [map_sum]
     rw [Finsupp.finsetSum_apply]
@@ -94,8 +90,8 @@ theorem chartTransitionJacobianEntry_reverse_mul_sum [I.Boundaryless]
     (α β : M) {y : E} (hy : y ∈ chartTransitionSource (I := I) α β)
     (b i : Fin (Module.finrank ℝ E)) :
     ∑ m : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) α β y b m *
-        chartTransitionJacobianEntry (I := I) β α
+        chartTransitionAtEntry (I := I) α β y b m *
+        chartTransitionAtEntry (I := I) β α
           (chartTransitionMap (I := I) α β y) m i =
       (if b = i then (1 : ℝ) else 0) := by
   classical
@@ -111,7 +107,7 @@ theorem chartTransitionJacobianEntry_reverse_mul_sum [I.Boundaryless]
       chartTransitionAt (I := I) β α (chartTransitionMap (I := I) α β y)
           ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
         ∑ m : Fin (Module.finrank ℝ E),
-          chartTransitionJacobianEntry (I := I) β α
+          chartTransitionAtEntry (I := I) β α
             (chartTransitionMap (I := I) α β y) m i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
     conv_lhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr
       (chartTransitionAt (I := I) β α (chartTransitionMap (I := I) α β y)
@@ -120,17 +116,17 @@ theorem chartTransitionJacobianEntry_reverse_mul_sum [I.Boundaryless]
   rw [hexpand, map_sum] at happly
   have hcoord : (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
       (∑ m, chartTransitionAt (I := I) α β y
-          (chartTransitionJacobianEntry (I := I) β α
+          (chartTransitionAtEntry (I := I) β α
             (chartTransitionMap (I := I) α β y) m i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)) b =
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) b :=
     congrArg (fun w => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w b) happly
   have hlhs :
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
         (∑ m, chartTransitionAt (I := I) α β y
-            (chartTransitionJacobianEntry (I := I) β α
+            (chartTransitionAtEntry (I := I) β α
               (chartTransitionMap (I := I) α β y) m i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)) b =
-      ∑ m, chartTransitionJacobianEntry (I := I) α β y b m *
-        chartTransitionJacobianEntry (I := I) β α
+      ∑ m, chartTransitionAtEntry (I := I) α β y b m *
+        chartTransitionAtEntry (I := I) β α
           (chartTransitionMap (I := I) α β y) m i := by
     rw [map_sum, Finsupp.finsetSum_apply]
     refine Finset.sum_congr rfl ?_
@@ -150,8 +146,8 @@ lemma chartTransitionJacobianEntry_forward_reverse_collapse [I.Boundaryless]
     (hp_α : p ∈ (chartAt H α).source) (hp_β : p ∈ (chartAt H β).source)
     (a d : Fin (Module.finrank ℝ E)) :
     ∑ l : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) α β (extChartAt I α p) a l *
-        chartTransitionJacobianEntry (I := I) β α
+        chartTransitionAtEntry (I := I) α β (extChartAt I α p) a l *
+        chartTransitionAtEntry (I := I) β α
           (chartTransitionMap (I := I) α β (extChartAt I α p)) l d =
       (if a = d then (1 : ℝ) else 0) := by
   have hx_source : extChartAt I α p ∈ chartTransitionSource (I := I) α β :=
@@ -163,8 +159,8 @@ lemma chartTransitionJacobianEntry_reverse_forward_collapse [I.Boundaryless]
     (hp_α : p ∈ (chartAt H α).source) (hp_β : p ∈ (chartAt H β).source)
     (c i : Fin (Module.finrank ℝ E)) :
     ∑ a : Fin (Module.finrank ℝ E),
-        chartTransitionJacobianEntry (I := I) α β (extChartAt I α p) a i *
-        chartTransitionJacobianEntry (I := I) β α
+        chartTransitionAtEntry (I := I) α β (extChartAt I α p) a i *
+        chartTransitionAtEntry (I := I) β α
           (chartTransitionMap (I := I) α β (extChartAt I α p)) c a =
       (if c = i then (1 : ℝ) else 0) := by
   have hx_source : extChartAt I α p ∈ chartTransitionSource (I := I) α β :=

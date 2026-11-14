@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckMixedJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTimeJetStability
 public import DifferentialGeometry.Geometry.Neck.ScaleComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardNeckMetric
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -224,10 +225,6 @@ private theorem strongNeckBackground_zero_eq_round (δ : ℝ) :
     x.1.1 V.1 W.1
   simpa only [sub_zero, mul_one] using congrArg (fun t => 2 * t + V.2 * W.2) hr
 
-abbrev StrongNeckTimeJetIdentity.cylinderJet (δ : ℝ) (q : ℕ) (v : ℝ) :
-    Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
-  shrinkingCylinderTimeJet δ q v
-
 theorem TerminalLimitMetric.strongNeck_timeJet_error_eq_restrict
     (L : G.TerminalLimitMetric)
     (B : ℕ → ℝ → Tensor0SField (I := ThreeModel) (M := G.terminalRegularOpen) ∞ 2)
@@ -241,12 +238,12 @@ theorem TerminalLimitMetric.strongNeck_timeJet_error_eq_restrict
     (q : ℕ) {v : ℝ} (hv : v ∈ Icc (-1 : ℝ) 0) :
     (G.flow.scalar t x.1 * (G.flow.scalar t x.1)⁻¹ ^ q) •
         N.tensorPullback (B q (parabolicTime t (G.flow.scalar t x.1) v)) -
-        StrongNeckTimeJetIdentity.cylinderJet δ q v =
+        BackwardNeckMetric.cylinderJet δ q v =
       restrictOpen0S 2 (V := neckBuffer δ) (nk.comparison.jet q v) := by
   ext z w
   change (G.flow.scalar t x.1 * (G.flow.scalar t x.1)⁻¹ ^ q) *
       N.tensorPullback (B q (parabolicTime t (G.flow.scalar t x.1) v)) z w -
-      StrongNeckTimeJetIdentity.cylinderJet δ q v z w = nk.comparison.jet q v z.1 w
+      BackwardNeckMetric.cylinderJet δ q v z w = nk.comparison.jet q v z.1 w
   rw [N.tensorPullback_apply]
   exact (L.strongNeck_comparison_timeJet_eq B hzero hderiv nk N hfit hmap q hv z w).symm
 
@@ -265,7 +262,7 @@ theorem TerminalLimitMetric.strongNeck_timeJet_error_bound
     tensor02CovDerivNormWith r
       ((G.flow.scalar t x.1 * (G.flow.scalar t x.1)⁻¹ ^ q) •
         N.tensorPullback (B q (parabolicTime t (G.flow.scalar t x.1) v)) -
-        StrongNeckTimeJetIdentity.cylinderJet δ q v)
+        BackwardNeckMetric.cylinderJet δ q v)
       (strongNeckBackgroundMetric δ v) (strongNeckBackgroundMetric δ v) z ≤ eps := by
   have heq := L.strongNeck_timeJet_error_eq_restrict B hzero hderiv nk N hfit hmap q hv
   rw [heq]
@@ -322,7 +319,7 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
           tensor02CovDerivNormWith r
             ((metricScalarAt L.metric x * (metricScalarAt L.metric x)⁻¹ ^ q) •
               (N n).tensorPullback (B q (s + v / metricScalarAt L.metric x)) -
-              StrongNeckTimeJetIdentity.cylinderJet δ q v)
+              BackwardNeckMetric.cylinderJet δ q v)
             (strongNeckBackgroundMetric δ v) (strongNeckBackgroundMetric δ v) z ≤ η := by
   classical
   obtain ⟨B, hzero, hB, hconv⟩ :=
@@ -360,7 +357,7 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
       ∀ v ∈ Icc (-1 : ℝ) 0, ∀ z ∈ neckClosedTest δ,
         tensor02CovDerivNormWith r
           ((Q * Q⁻¹ ^ (q : ℕ)) • (N n).tensorPullback (B q (s + v / Q)) -
-            StrongNeckTimeJetIdentity.cylinderJet δ q v)
+            BackwardNeckMetric.cylinderJet δ q v)
           (strongNeckBackgroundMetric δ v) (strongNeckBackgroundMetric δ v) z ≤ η := by
     let e := |Q * Q⁻¹ ^ (q : ℕ)|
     let α := ζ / (4 * (e + 1) * (F + 1))
@@ -431,7 +428,7 @@ theorem TerminalLimitMetric.exists_historical_neck_error_bound
         A T (hqn n) hx hu hv (q : ℕ) r z
     have hs : |Q / qn n * (Q / qn n)⁻¹ ^ (q : ℕ)| *
         Real.sqrt ((3 : ℝ) ^ (r + 2)) *
-        tensor02CovDerivNormWith r ((qn n * (qn n)⁻¹ ^ (q : ℕ)) • A - StrongNeckTimeJetIdentity.cylinderJet δ q u)
+        tensor02CovDerivNormWith r ((qn n * (qn n)⁻¹ ^ (q : ℕ)) • A - BackwardNeckMetric.cylinderJet δ q u)
           (strongNeckBackgroundMetric δ u) (strongNeckBackgroundMetric δ u) z ≤
         2 * F * eps :=
       mul_le_mul (mul_le_mul hw hfac (Real.sqrt_nonneg _) (by norm_num)) hsource

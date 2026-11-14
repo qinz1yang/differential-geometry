@@ -40,9 +40,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-abbrev LowOrderOperators.metricH2 (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private theorem ccBilin_smul
@@ -524,7 +521,7 @@ theorem lowRadial_lip
     lowRadial_embed (I := I) (M := M)]
   have hretract :=
     (lipschitzWith_one_ballRetraction
-      (X := LowOrderOperators.metricH2 (I := I) (M := M) g) hρ).dist_le_mul
+      (X := DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) hρ).dist_le_mul
         (ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (ccTensor02Symm (I := I) (M := M) g T))
         (ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
@@ -554,12 +551,9 @@ theorem lowRadial_lip
           ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
       rw [ccTensorToHs_sub]
 
-abbrev LowOrderOperators.metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g
-
 abbrev LowOrderOperators.incl32 (g : SmoothRiemannianMetric I M) :
-    LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
-      LowOrderOperators.metricH2 (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
+      DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
@@ -698,12 +692,12 @@ private theorem highRep_spec
     (g : SmoothRiemannianMetric I M) (x : highCore (I := I) (M := M) g) :
     ccToHsLin (I := I) (M := M) g 2 (3 : ℝ)
         (highRep (I := I) (M := M) g x) =
-      (x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) :=
+      (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :=
   Classical.choose_spec x.property
 
 noncomputable def radialHighCore
     (g : SmoothRiemannianMetric I M) (ρ : ℝ) :
-    highCore (I := I) (M := M) g → LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g :=
+    highCore (I := I) (M := M) g → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g :=
   fun x =>
     ccToHsLin (I := I) (M := M) g 2 (3 : ℝ)
       (lowRadial (I := I) (M := M) g ρ
@@ -714,7 +708,7 @@ private theorem radialHigh_balls
     ∀ R : ℝ, ∃ K : NNReal,
       LipschitzOnWith K (radialHighCore (I := I) (M := M) g ρ)
         {x : highCore (I := I) (M := M) g |
-          dist (x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) 0 ≤ R} := by
+          dist (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) 0 ≤ R} := by
   intro R
   let q : ℝ := max R 0
   let K0 : ℝ := 1 + (1 / ρ) * q
@@ -728,107 +722,107 @@ private theorem radialHigh_balls
   have hx3 :
       ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ)
           (highRep (I := I) (M := M) g x) =
-        (x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) := by
+        (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) := by
     simpa only [ccToHsLin_apply] using
       highRep_spec (I := I) (M := M) g x
   have hy3 :
       ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ)
           (highRep (I := I) (M := M) g y) =
-        (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) := by
+        (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) := by
     simpa only [ccToHsLin_apply] using
       highRep_spec (I := I) (M := M) g y
   have hx2 :
       ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (highRep (I := I) (M := M) g x) =
         LowOrderOperators.incl32 (I := I) (M := M) g
-          (x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) := by
+          (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) := by
     rw [← incl32_ccToHs (I := I) (M := M), hx3]
   have hy2 :
       ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (highRep (I := I) (M := M) g y) =
         LowOrderOperators.incl32 (I := I) (M := M) g
-          (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) := by
+          (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) := by
     rw [← incl32_ccToHs (I := I) (M := M), hy3]
   have hmix := lowRadial_h3_sub (I := I) (M := M) g hρ
     (highRep (I := I) (M := M) g x)
     (highRep (I := I) (M := M) g y)
   rw [hx3, hy3, hx2, hy2] at hmix
   have hxq :
-      ‖(x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ ≤ q := by
+      ‖(x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ ≤ q := by
     change dist
-      (x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) 0 ≤ R at hx
+      (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) 0 ≤ R at hx
     rw [dist_zero_right] at hx
     exact hx.trans (le_max_left _ _)
   have hyq :
-      ‖(y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ ≤ q := by
+      ‖(y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ ≤ q := by
     change dist
-      (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) 0 ≤ R at hy
+      (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) 0 ≤ R at hy
     rw [dist_zero_right] at hy
     exact hy.trans (le_max_left _ _)
   have hmax :
       max
-          ‖(x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖
-          ‖(y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ ≤ q :=
+          ‖(x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖
+          ‖(y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ ≤ q :=
     max_le hxq hyq
   have hincl :
       ‖LowOrderOperators.incl32 (I := I) (M := M) g
-            (x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) -
+            (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) -
           LowOrderOperators.incl32 (I := I) (M := M) g
-            (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ ≤
-        ‖(x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) -
-          (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ := by
+            (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ ≤
+        ‖(x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) -
+          (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ := by
     rw [← map_sub]
     exact tensorHsInclusion_norm_le (I := I) (M := M)
       (g := g) (r := 0) (s := 2) (by norm_num) _
   have hfac :
       (1 / ρ) *
           max
-            ‖(x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖
-            ‖(y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ ≤
+            ‖(x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖
+            ‖(y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ ≤
         (1 / ρ) * q :=
     mul_le_mul_of_nonneg_left hmax (by positivity)
   have hprod :
       (1 / ρ) *
           max
-            ‖(x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖
-            ‖(y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ *
+            ‖(x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖
+            ‖(y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ *
           ‖LowOrderOperators.incl32 (I := I) (M := M) g
-              (x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) -
+              (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) -
             LowOrderOperators.incl32 (I := I) (M := M) g
-              (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ ≤
+              (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ ≤
         (1 / ρ) * q *
-          ‖(x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) -
-            (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ :=
+          ‖(x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) -
+            (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ :=
     mul_le_mul hfac hincl (norm_nonneg _)
       (mul_nonneg (by positivity) hq)
   rw [dist_eq_norm, Subtype.dist_eq, dist_eq_norm]
   calc
     ‖radialHighCore (I := I) (M := M) g ρ x -
         radialHighCore (I := I) (M := M) g ρ y‖ ≤
-        ‖(x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) -
-          (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ +
+        ‖(x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) -
+          (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ +
         (1 / ρ) *
           max
-            ‖(x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖
-            ‖(y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ *
+            ‖(x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖
+            ‖(y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ *
           ‖LowOrderOperators.incl32 (I := I) (M := M) g
-              (x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) -
+              (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) -
             LowOrderOperators.incl32 (I := I) (M := M) g
-              (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ := by
+              (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ := by
       simpa only [radialHighCore, ccToHsLin_apply] using hmix
-    _ ≤ ‖(x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) -
-          (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ +
+    _ ≤ ‖(x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) -
+          (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ +
         (1 / ρ) * q *
-          ‖(x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) -
-            (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ :=
+          ‖(x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) -
+            (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ :=
       add_le_add le_rfl hprod
-    _ = K0 * ‖(x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) -
-          (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ := by
+    _ = K0 * ‖(x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) -
+          (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ := by
       simp only [K0]
       ring
     _ = (Real.toNNReal K0 : ℝ) *
-        ‖(x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) -
-          (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g)‖ := by
+        ‖(x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) -
+          (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)‖ := by
       rw [Real.coe_toNNReal _ hK0]
 
 private theorem radialHigh_cont
@@ -837,42 +831,42 @@ private theorem radialHigh_cont
   rw [continuous_iff_continuousAt]
   intro x
   let R : ℝ :=
-    dist (x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) 0 + 1
+    dist (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) 0 + 1
   obtain ⟨K, hK⟩ :=
     radialHigh_balls (I := I) (M := M) g hρ R
   have hxball :
-      (x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) ∈
-        Metric.ball (0 : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) R := by
+      (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) ∈
+        Metric.ball (0 : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) R := by
     rw [Metric.mem_ball]
     dsimp only [R]
     linarith
   have hxclosed :
       x ∈ {y : highCore (I := I) (M := M) g |
-        dist (y : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) 0 ≤ R} := by
-    change dist (x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) 0 ≤ R
+        dist (y : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) 0 ≤ R} := by
+    change dist (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) 0 ≤ R
     dsimp only [R]
     linarith
   have hclosed :
       Metric.closedBall
-          (0 : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) R ∈
-        𝓝 (x : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) :=
+          (0 : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) R ∈
+        𝓝 (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :=
     Metric.closedBall_mem_nhds_of_mem hxball
   have hpre :
       ((↑) : highCore (I := I) (M := M) g →
-          LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) ⁻¹'
+          DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) ⁻¹'
           Metric.closedBall
-            (0 : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) R ∈ 𝓝 x :=
+            (0 : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) R ∈ 𝓝 x :=
     continuousAt_subtype_val.preimage_mem_nhds hclosed
   apply (hK.continuousOn x hxclosed).continuousAt
   change ((↑) : highCore (I := I) (M := M) g →
-      LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) ⁻¹'
+      DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) ⁻¹'
       Metric.closedBall
-        (0 : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) R ∈ 𝓝 x
+        (0 : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) R ∈ 𝓝 x
   exact hpre
 
 noncomputable def lowRadialH3
     (g : SmoothRiemannianMetric I M) (ρ : ℝ) :
-    LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g → LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g :=
   Dense.extend
     (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
     (radialHighCore (I := I) (M := M) g ρ)
@@ -912,11 +906,11 @@ theorem lowRadialH3_apply_ccToHsLin
 
 theorem lowRadialH3_le
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 < ρ)
-    (u : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) :
+    (u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     ‖lowRadialH3 (I := I) (M := M) g ρ u‖ ≤ ‖u‖ := by
-  let D : Set (LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) :=
+  let D : Set (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :=
     Set.range (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ))
-  let C : Set (LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) :=
+  let C : Set (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :=
     {v | ‖lowRadialH3 (I := I) (M := M) g ρ v‖ ≤ ‖v‖}
   have hclosed : IsClosed C := by
     exact isClosed_le
@@ -972,23 +966,23 @@ theorem lowRadialH3_le
 
 theorem lowRadialH3_sub
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 < ρ)
-    (u v : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) :
+    (u v : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     ‖lowRadialH3 (I := I) (M := M) g ρ u -
         lowRadialH3 (I := I) (M := M) g ρ v‖ ≤
       ‖u - v‖ +
         (1 / ρ) * max ‖u‖ ‖v‖ *
           ‖LowOrderOperators.incl32 (I := I) (M := M) g u -
             LowOrderOperators.incl32 (I := I) (M := M) g v‖ := by
-  let D : Set (LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) :=
+  let D : Set (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :=
     Set.range (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ))
   let lhs :
-      LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g ×
-        LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g → ℝ :=
+      DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g ×
+        DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g → ℝ :=
     fun p => ‖lowRadialH3 (I := I) (M := M) g ρ p.1 -
       lowRadialH3 (I := I) (M := M) g ρ p.2‖
   let rhs :
-      LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g ×
-        LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g → ℝ :=
+      DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g ×
+        DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g → ℝ :=
     fun p => ‖p.1 - p.2‖ +
       (1 / ρ) * max ‖p.1‖ ‖p.2‖ *
         ‖LowOrderOperators.incl32 (I := I) (M := M) g p.1 -
@@ -1000,8 +994,8 @@ theorem lowRadialH3_sub
       (hrad.comp continuous_snd)).norm
   have hincl : Continuous
       (fun p :
-          LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g ×
-            LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g =>
+          DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g ×
+            DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g =>
         LowOrderOperators.incl32 (I := I) (M := M) g p.1 -
           LowOrderOperators.incl32 (I := I) (M := M) g p.2) :=
     ((LowOrderOperators.incl32 (I := I) (M := M) g).continuous.comp continuous_fst).sub
@@ -1049,12 +1043,12 @@ private theorem lowRep_spec
     (g : SmoothRiemannianMetric I M) (x : lowCore (I := I) (M := M) g) :
     ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)
         (lowRep (I := I) (M := M) g x) =
-      (x : LowOrderOperators.metricH2 (I := I) (M := M) g) :=
+      (x : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :=
   Classical.choose_spec x.property
 
 noncomputable def radialCore
     (g : SmoothRiemannianMetric I M) (ρ : ℝ) :
-    lowCore (I := I) (M := M) g → LowOrderOperators.metricH2 (I := I) (M := M) g :=
+    lowCore (I := I) (M := M) g → DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   fun x =>
     ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)
       (lowRadial (I := I) (M := M) g ρ
@@ -1069,13 +1063,13 @@ private theorem radialCore_lip
   have hx :
       ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (lowRep (I := I) (M := M) g x) =
-        (x : LowOrderOperators.metricH2 (I := I) (M := M) g) := by
+        (x : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) := by
     simpa only [ccToHsLin_apply] using
       lowRep_spec (I := I) (M := M) g x
   have hy :
       ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (lowRep (I := I) (M := M) g y) =
-        (y : LowOrderOperators.metricH2 (I := I) (M := M) g) := by
+        (y : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) := by
     simpa only [ccToHsLin_apply] using
       lowRep_spec (I := I) (M := M) g y
   have h := lowRadial_lip (I := I) (M := M) g hρ
@@ -1097,7 +1091,7 @@ private theorem dense_ext_lip
 
 noncomputable def lowRadialHs
     (g : SmoothRiemannianMetric I M) (ρ : ℝ) :
-    LowOrderOperators.metricH2 (I := I) (M := M) g → LowOrderOperators.metricH2 (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g → DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   Dense.extend
     (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
     (radialCore (I := I) (M := M) g ρ)
@@ -1120,7 +1114,7 @@ theorem lowRadialHs_cont
 theorem lowRadialHs_aemeas
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
-    {u : Ω → LowOrderOperators.metricH2 (I := I) (M := M) g}
+    {u : Ω → DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g}
     (hu : AEStronglyMeasurable u μ) :
     AEStronglyMeasurable
       (fun t => lowRadialHs (I := I) (M := M) g ρ (u t)) μ :=
@@ -1153,7 +1147,7 @@ theorem lowRadialHs_apply_ccToHsLin
 
 theorem lowRadialH3_incl
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 < ρ)
-    (u : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) :
+    (u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     LowOrderOperators.incl32 (I := I) (M := M) g
         (lowRadialH3 (I := I) (M := M) g ρ u) =
       lowRadialHs (I := I) (M := M) g ρ
@@ -1174,7 +1168,7 @@ theorem lowRadialH3_incl
 
 theorem lowRadialH3_eq
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 < ρ)
-    (u : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) :
+    (u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     lowRadialH3 (I := I) (M := M) g ρ u =
       lowScaleCutoff (LowOrderOperators.incl32 (I := I) (M := M) g) ρ
         (symmHs (I := I) (M := M) g (by norm_num) u) := by
@@ -1199,7 +1193,7 @@ theorem lowRadialH3_eq
 
 theorem radialCLM_h3
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 < ρ)
-    (u : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) :
+    (u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     radialCLM (I := I) (M := M) g (by norm_num) ρ
         (LowOrderOperators.incl32 (I := I) (M := M) g u) u =
       lowRadialH3 (I := I) (M := M) g ρ u := by
@@ -1215,7 +1209,7 @@ theorem radialCLM_h3
 
 theorem lowRadialHs_eq
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (v : LowOrderOperators.metricH2 (I := I) (M := M) g) :
+    (v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :
     lowRadialHs (I := I) (M := M) g ρ v =
       ballRetraction ρ
         (symmHs (I := I) (M := M) g (by norm_num) v) := by
@@ -1234,7 +1228,7 @@ theorem lowRadialHs_eq
 
 theorem radialCLM_h2
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (v : LowOrderOperators.metricH2 (I := I) (M := M) g) :
+    (v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :
     radialCLM (I := I) (M := M) g (by norm_num) ρ v v =
       lowRadialHs (I := I) (M := M) g ρ v := by
   rw [lowRadialHs_eq (I := I) (M := M) g hρ]
@@ -1243,7 +1237,7 @@ theorem radialCLM_h2
 theorem lowRadialH3_aemeas
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 < ρ)
-    {u : Ω → LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g}
+    {u : Ω → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g}
     (hu : AEStronglyMeasurable u μ) :
     AEStronglyMeasurable
       (fun t => lowRadialH3 (I := I) (M := M) g ρ (u t)) μ :=
@@ -1251,11 +1245,11 @@ theorem lowRadialH3_aemeas
 
 theorem lowRadialHs_norm
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (u : LowOrderOperators.metricH2 (I := I) (M := M) g) :
+    (u : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :
     ‖lowRadialHs (I := I) (M := M) g ρ u‖ ≤ ρ := by
-  let D : Set (LowOrderOperators.metricH2 (I := I) (M := M) g) :=
+  let D : Set (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :=
     Set.range (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ))
-  let C : Set (LowOrderOperators.metricH2 (I := I) (M := M) g) :=
+  let C : Set (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :=
     {v | ‖lowRadialHs (I := I) (M := M) g ρ v‖ ≤ ρ}
   have hcont : Continuous (lowRadialHs (I := I) (M := M) g ρ) :=
     (lowRadialHs_lip (I := I) (M := M) g hρ).continuous
@@ -1281,7 +1275,7 @@ theorem lowRadialHs_norm
 
 theorem lowRadialH3_norm
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 < ρ)
-    (u : LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g) :
+    (u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     ‖LowOrderOperators.incl32 (I := I) (M := M) g
         (lowRadialH3 (I := I) (M := M) g ρ u)‖ ≤ ρ := by
   rw [lowRadialH3_incl (I := I) (M := M) g hρ]
@@ -1489,7 +1483,7 @@ noncomputable def lowerScaleSecondOrderActionFourthToSecondOrder
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ) :
-    LowOrderOperators.metricH2 (I := I) (M := M) g → lowerScaleSecondOrderActionFourthToSecondOrderSpace (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g → lowerScaleSecondOrderActionFourthToSecondOrderSpace (I := I) (M := M) g :=
   Dense.extend
     (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
     (lowerScaleSecondOrderActionFourthToSecondOrderCore (I := I) (M := M) g hρ hδ0 hδ_le hreal)
@@ -1501,7 +1495,7 @@ noncomputable def lowerScaleSecondOrderActionThirdToFirstOrder
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ) :
-    LowOrderOperators.metricH2 (I := I) (M := M) g → lowerScaleSecondOrderActionThirdToFirstOrderSpace (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g → lowerScaleSecondOrderActionThirdToFirstOrderSpace (I := I) (M := M) g :=
   Dense.extend
     (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
     (lowerScaleSecondOrderActionThirdToFirstOrderCore (I := I) (M := M) g hρ hδ0 hδ_le hreal)
@@ -1648,7 +1642,7 @@ noncomputable def lowerScaleFirstOrderActionThirdToSecondOrder
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ) :
-    LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g → lowerScaleFirstOrderActionThirdToSecondOrderSpace (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g → lowerScaleFirstOrderActionThirdToSecondOrderSpace (I := I) (M := M) g :=
   Dense.extend
     (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
     (lowerScaleFirstOrderActionThirdToSecondOrderCore (I := I) (M := M) g hρ hδ0 hδ_le hreal)
@@ -1660,7 +1654,7 @@ noncomputable def lowerScaleFirstOrderActionSecondToFirstOrder
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ) :
-    LowOrderOperators.metricThirdOrderSobolev (I := I) (M := M) g → lowerScaleFirstOrderActionSecondToFirstOrderSpace (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g → lowerScaleFirstOrderActionSecondToFirstOrderSpace (I := I) (M := M) g :=
   Dense.extend
     (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
     (lowerScaleFirstOrderActionSecondToFirstOrderCore (I := I) (M := M) g hρ hδ0 hδ_le hreal)

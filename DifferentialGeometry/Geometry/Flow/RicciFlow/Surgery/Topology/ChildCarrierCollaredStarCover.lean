@@ -6,6 +6,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierStarCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
 @[expose] public section
@@ -190,10 +191,6 @@ def childCollaredStarCoverExists : Prop :=
 def ChildCoreSimplyConnected : Prop :=
   ∀ c : ConnectedComponents Q.Carrier, SimplyConnectedSpace (E.ChildCore c)
 
-def ComponentwisePuncturedCoreSimplyConnected : Prop :=
-  ∀ c : ConnectedComponents Q.Carrier,
-    SimplyConnectedSpace ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
-
 def childCoreSimplyConnectedOfParent : Prop :=
   ∀ c : ConnectedComponents Q.Carrier,
     SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
@@ -212,7 +209,7 @@ theorem simplyConnectedSpace_puncturedCoreComponent_iff_childCore
     (fun a => E.tube_smooth a) (E.childCoreComponent c)
 
 theorem componentwisePuncturedCore_iff_childCoreSimplyConnected :
-    E.ComponentwisePuncturedCoreSimplyConnected ↔ E.ChildCoreSimplyConnected :=
+    E.ComponentwisePuncturedCoreSimpleConnected ↔ E.ChildCoreSimplyConnected :=
   ⟨fun h c => (E.simplyConnectedSpace_puncturedCoreComponent_iff_childCore c).mp (h c),
     fun h c => (E.simplyConnectedSpace_puncturedCoreComponent_iff_childCore c).mpr (h c)⟩
 

@@ -37,20 +37,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-abbrev SecondOrder.metricH2 (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
-
-abbrev SecondOrder.metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g
-
 abbrev SecondOrder.incl32 (g : SmoothRiemannianMetric I M) :
-    SecondOrder.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] SecondOrder.metricH2 (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
     (by norm_num)
 
 theorem lowRadialHs_eq_self
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
-    {v : SecondOrder.metricH2 (I := I) (M := M) g}
+    {v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g}
     (hsymm : symmHs (I := I) (M := M) g (by norm_num : (0 : ℝ) ≤ 2) v = v)
     (hv : ‖v‖ ≤ ρ) :
     lowRadialHs (I := I) (M := M) g ρ v = v := by
@@ -60,7 +54,7 @@ theorem lowRadialHs_eq_self
 
 theorem lowRadialH3_eq_self
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 < ρ)
-    {u : SecondOrder.metricThirdOrderSobolev (I := I) (M := M) g}
+    {u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g}
     (hsymm : symmHs (I := I) (M := M) g (by norm_num : (0 : ℝ) ≤ 3) u = u)
     (hu : ‖SecondOrder.incl32 (I := I) (M := M) g u‖ ≤ ρ) :
     lowRadialH3 (I := I) (M := M) g ρ u = u := by
@@ -73,7 +67,7 @@ theorem lowRadialH3_eq_self
 
 theorem low_radial_retractions_eq_self_almost_everywhere
     (g : SmoothRiemannianMetric I M) {T ρ R : ℝ} (hρ : 0 < ρ) (hRρ : R ≤ ρ)
-    {u : ℝ → SecondOrder.metricThirdOrderSobolev (I := I) (M := M) g}
+    {u : ℝ → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g}
     (hsymm : ∀ᵐ t ∂timeMeasure T,
       symmHs (I := I) (M := M) g (by norm_num : (0 : ℝ) ≤ 3) (u t) = u t)
     (hball : ∀ᵐ t ∂timeMeasure T,

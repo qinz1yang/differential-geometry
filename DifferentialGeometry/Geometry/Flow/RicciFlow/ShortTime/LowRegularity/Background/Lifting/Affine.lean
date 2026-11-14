@@ -30,27 +30,18 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-abbrev Affine.metricH1 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
-
-abbrev Affine.metricH2 (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
-
-abbrev Affine.metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g
-
 noncomputable abbrev incl21Background (g : SmoothRiemannianMetric I M) :
-    Affine.metricH2 (I := I) (M := M) g →L[ℝ] Affine.metricH1 (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
     (by norm_num)
 
 noncomputable abbrev incl32Background (g : SmoothRiemannianMetric I M) :
-    Affine.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] Affine.metricH2 (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
     (by norm_num)
 
 noncomputable def lowerScaleForceBackground
-    (g gB : SmoothRiemannianMetric I M) : Affine.metricH1 (I := I) (M := M) g :=
+    (g gB : SmoothRiemannianMetric I M) : DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
   incl21Background (I := I) (M := M) g
     (zeroStateDeTurckRemainderH2 (I := I) (M := M) g gB)
 
@@ -73,8 +64,8 @@ noncomputable def lowerScaleNBackground
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
-    (u : Affine.metricThirdOrderSobolev (I := I) (M := M) g) :
-    Affine.metricH1 (I := I) (M := M) g :=
+    (u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
+    DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
   lowerScaleForceBackground (I := I) (M := M) g gB +
     lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M) g gB hρ hδ0 hδ_le hreal
       (incl32Background (I := I) (M := M) g u)
@@ -96,16 +87,16 @@ theorem lowerScaleNBackground_cont
       (lowerScaleFirstOrderActionSecondToFirstOrderBackground (I := I) (M := M) g gB hρ.le hδ0 hδ_le hreal)) :
     Continuous
       (lowerScaleNBackground (I := I) (M := M) g gB hρ.le hδ0 hδ_le hreal) := by
-  have hincl : Continuous fun u : Affine.metricThirdOrderSobolev (I := I) (M := M) g =>
+  have hincl : Continuous fun u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g =>
       incl32Background (I := I) (M := M) g u :=
     (incl32Background (I := I) (M := M) g).continuous
-  have h2 : Continuous fun u : Affine.metricThirdOrderSobolev (I := I) (M := M) g =>
+  have h2 : Continuous fun u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g =>
       lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M) g gB hρ.le hδ0 hδ_le hreal
         (incl32Background (I := I) (M := M) g u)
         (lowRadialH3 (I := I) (M := M) g ρ u) :=
     isBoundedBilinearMap_apply.continuous.comp
       ((hA2.comp hincl).prodMk (lowRadialH3_cont (I := I) (M := M) g hρ))
-  have h1 : Continuous fun u : Affine.metricThirdOrderSobolev (I := I) (M := M) g =>
+  have h1 : Continuous fun u : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g =>
       lowerScaleFirstOrderActionSecondToFirstOrderBackground (I := I) (M := M) g gB hρ.le hδ0 hδ_le hreal u
         (lowRadialHs (I := I) (M := M) g ρ
           (incl32Background (I := I) (M := M) g u)) :=

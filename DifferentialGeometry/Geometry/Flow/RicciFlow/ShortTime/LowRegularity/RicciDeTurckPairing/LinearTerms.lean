@@ -2078,6 +2078,11 @@ open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldApp
 
 open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc slotInsertEndoCc_toSection)
 open DifferentialGeometry.Geometry.Curvature (slotInsertEndoFib_apply_eval)
+open DifferentialGeometry.Analysis.Spectral
+  (ricciQuadraticPermutationCycleZeroOneThreeTwo ricciQuadraticPermutationCycleZeroOneTwo
+    ricciQuadraticPermutationCycleZeroThreeOneTwo ricciQuadraticPermutationCycleZeroThreeTwo
+    ricciQuadraticPermutationRotateInputs ricciQuadraticPermutationSwapBlocks
+    ricciQuadraticPermutationSwapZeroOne ricciQuadraticPermutationSwapZeroTwo)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -2881,30 +2886,6 @@ private theorem operatorFieldApplication_reindexCoefficientInputSlots_symmetrize
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
   rw [hu]
-
-def ricciQuadraticPermutationCycleZeroThreeOneTwo : Equiv.Perm (Fin 4) :=
-  ⟨![3, 2, 0, 1], ![2, 3, 1, 0], by decide, by decide⟩
-
-def ricciQuadraticPermutationSwapBlocks : Equiv.Perm (Fin 4) :=
-  ⟨![2, 3, 0, 1], ![2, 3, 0, 1], by decide, by decide⟩
-
-def ricciQuadraticPermutationCycleZeroThreeTwo : Equiv.Perm (Fin 4) :=
-  ⟨![3, 1, 0, 2], ![2, 1, 3, 0], by decide, by decide⟩
-
-def ricciQuadraticPermutationCycleZeroOneThreeTwo : Equiv.Perm (Fin 4) :=
-  ⟨![1, 3, 0, 2], ![2, 0, 3, 1], by decide, by decide⟩
-
-def ricciQuadraticPermutationCycleZeroOneTwo : Equiv.Perm (Fin 4) :=
-  ⟨![1, 2, 0, 3], ![2, 0, 1, 3], by decide, by decide⟩
-
-def ricciQuadraticPermutationSwapZeroTwo : Equiv.Perm (Fin 4) :=
-  ⟨![2, 1, 0, 3], ![2, 1, 0, 3], by decide, by decide⟩
-
-def ricciQuadraticPermutationSwapZeroOne : Equiv.Perm (Fin 3) :=
-  ⟨![1, 0, 2], ![1, 0, 2], by decide, by decide⟩
-
-def ricciQuadraticPermutationRotateInputs : Equiv.Perm (Fin 3) :=
-  ⟨![1, 2, 0], ![2, 0, 1], by decide, by decide⟩
 
 private noncomputable def nestedConnectionDifferenceKernelTerm_swapZeroOne_cycleZeroThreeOneTwo
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 2 4 :=

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
 
 @[expose] public section
 
@@ -16,6 +17,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery (castPoint)
 
 namespace ObservedHistory
 
@@ -69,9 +71,6 @@ private theorem sourceIndex_shiftIndex {K J : ObservedHistory.{u}} {off : ℕ}
   apply Fin.ext
   change off + j.val - off = j.val
   omega
-
-def castPoint {P Q : OrientedThreeStage.{u}} (h : P = Q)
-    (p : P.Carrier) : Q.Carrier := h ▸ p
 
 theorem castPoint_heq {P Q : OrientedThreeStage.{u}} (h : P = Q)
     (p : P.Carrier) : HEq (castPoint h p) p := by

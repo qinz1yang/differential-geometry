@@ -37,9 +37,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-abbrev loH1 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
-
 abbrev loH2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
 
@@ -57,7 +54,7 @@ noncomputable abbrev LowerScaleAffine.incl32 (g : SmoothRiemannianMetric I M) :
 def affState
     (g : SmoothRiemannianMetric I M) {T : ℝ}
     (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) (t : ℝ) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ) :
     loH3 (I := I) (M := M) g :=
   tensorHsCongr (I := I) (M := M) g 0 2
     (show (1 : ℝ) + 2 = 3 by norm_num)
@@ -67,7 +64,7 @@ def affState
 def stateField
     (g : SmoothRiemannianMetric I M) {T : ℝ}
     (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     timeL2
       (TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2)) T :=
   (tensorHsCongrL (I := I) (M := M) g 0 2
@@ -81,7 +78,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem stateField_ae
     (g : SmoothRiemannianMetric I M) {T : ℝ}
     (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     stateField (I := I) (M := M) g hT f =ᵐ[timeMeasure T]
       fun t => tensorHsCongr (I := I) (M := M) g 0 2
         (show (1 : ℝ) + 2 = ((1 : ℕ) : ℝ) + 2 by norm_num)
@@ -96,7 +93,7 @@ private theorem stateField_ae
 def duhamelH3
     (g : SmoothRiemannianMetric I M) {T : ℝ}
     (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     timeL2 (loH3 (I := I) (M := M) g) T :=
   (tensorHsCongrL (I := I) (M := M) g 0 2
     (show (1 : ℝ) + 2 = (3 : ℝ) by norm_num)).compLpL
@@ -110,7 +107,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem duhamelH3_ae
     (g : SmoothRiemannianMetric I M) {T : ℝ}
     (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     duhamelH3 (I := I) (M := M) g hT f =ᵐ[timeMeasure T]
       affState (I := I) (M := M) g hT f :=
   (tensorHsCongrL (I := I) (M := M) g 0 2
@@ -134,7 +131,7 @@ omit [BoundarylessManifold I M] in
 theorem norm_duhamelH3_le
     (g : SmoothRiemannianMetric I M) {T : ℝ}
     (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ‖duhamelH3 (I := I) (M := M) g hT f‖ ≤ (1 + T) * ‖f‖ :=
   le_trans
     (le_of_eq (norm_congrLp (I := I) (M := M) g _ _))
@@ -145,7 +142,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem affState_aemeas
     (g : SmoothRiemannianMetric I M) {T : ℝ}
     (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     AEStronglyMeasurable
       (affState (I := I) (M := M) g hT f) (timeMeasure T) := by
   have hfield : AEStronglyMeasurable
@@ -183,9 +180,9 @@ def lowAffineSecondOrderAction
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ℝ → TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 2) →L[ℝ]
-      loH1 (I := I) (M := M) g :=
+      DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
   fun t =>
     (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
         (LowerScaleAffine.incl32 (I := I) (M := M) g
@@ -205,7 +202,7 @@ theorem lowAffineSecondOrderAction_norm_le
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) (t : ℝ) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ) :
     ‖lowAffineSecondOrderAction (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f t‖ ≤
       ‖lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
         (LowerScaleAffine.incl32 (I := I) (M := M) g
@@ -248,7 +245,7 @@ theorem lowAffineSecondOrderAction_measurable_and_bounded
     (hbd : ∀ v : loH2 (I := I) (M := M) g,
       ‖lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ C)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ∃ C2 : NNReal, (C2 : ℝ) = C ∧
       AEStronglyMeasurable
           (lowAffineSecondOrderAction (I := I) (M := M)
@@ -307,12 +304,12 @@ theorem lowAffineSecondOrderAction_measurable_and_bounded
       (ContinuousLinearMap.compL ℝ
         (TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 2))
         (loH3 (I := I) (M := M) g)
-        (loH1 (I := I) (M := M) g)).continuous₂
+        (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g)).continuous₂
           |>.comp_aestronglyMeasurable₂ hA2 hR3Q
     with_unfolding_all
       change @AEStronglyMeasurable ℝ
         (TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 2) →L[ℝ]
-          loH1 (I := I) (M := M) g)
+          DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g)
         PseudoMetricSpace.toUniformSpace.toTopologicalSpace
         Real.measurableSpace Real.measurableSpace
         (lowAffineSecondOrderAction (I := I) (M := M)
@@ -337,7 +334,7 @@ def lowAffineSecondOrderActionHigh
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ℝ → TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + 2) →L[ℝ]
       loH2 (I := I) (M := M) g :=
   fun t =>
@@ -359,7 +356,7 @@ theorem lowAffineSecondOrderActionHigh_norm_le
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) (t : ℝ) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ) :
     ‖lowAffineSecondOrderActionHigh (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f t‖ ≤
       ‖lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
         (LowerScaleAffine.incl32 (I := I) (M := M) g
@@ -402,7 +399,7 @@ theorem lowAffineSecondOrderActionHigh_measurable_and_bounded
     (hbd : ∀ v : loH2 (I := I) (M := M) g,
       ‖lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ C)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ∃ C2 : NNReal, (C2 : ℝ) = C ∧
       AEStronglyMeasurable
           (lowAffineSecondOrderActionHigh (I := I) (M := M)
@@ -481,7 +478,7 @@ theorem lowAffineSecondOrderAction_compatible
           (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
             (show (3 : ℝ) ≤ 4 by norm_num)))
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) (t : ℝ) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ) :
     (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
         (show (1 : ℝ) ≤ (2 : ℝ) by norm_num)).comp
         (lowAffineSecondOrderActionHigh (I := I) (M := M)
@@ -522,11 +519,11 @@ theorem lowAffineSecondOrderAction_compatible
 def lowFirstOrderAffineOperator
     (g : SmoothRiemannianMetric I M) (ρ : ℝ)
     (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] loH1 (I := I) (M := M) g))
+      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ℝ → TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 1) →L[ℝ]
-      loH1 (I := I) (M := M) g :=
+      DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g :=
   fun t =>
     (FLo (affState (I := I) (M := M) g hT f t)).comp
       ((radialCLM (I := I) (M := M) g
@@ -539,9 +536,9 @@ def lowFirstOrderAffineOperator
 theorem lowFirstOrderAffineOperator_norm_le
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] loH1 (I := I) (M := M) g))
+      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) (t : ℝ) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ) :
     ‖lowFirstOrderAffineOperator (I := I) (M := M) g ρ FLo hT f t‖ ≤
       ‖FLo (affState (I := I) (M := M) g hT f t)‖ := by
   let A1 := FLo (affState (I := I) (M := M) g hT f t)
@@ -569,10 +566,10 @@ theorem lowFirstOrderAffineOperator_norm_le
 theorem lowFirstOrderAffineOperator_aestronglyMeasurable
     (g : SmoothRiemannianMetric I M) (ρ : ℝ)
     (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] loH1 (I := I) (M := M) g))
+      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     (hFLo : Continuous FLo)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     AEStronglyMeasurable
       (lowFirstOrderAffineOperator (I := I) (M := M) g ρ FLo hT f) (timeMeasure T) := by
   have hu := affState_aemeas (I := I) (M := M) g hT f
@@ -611,12 +608,12 @@ theorem lowFirstOrderAffineOperator_aestronglyMeasurable
     (ContinuousLinearMap.compL ℝ
       (TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 1))
       (loH2 (I := I) (M := M) g)
-      (loH1 (I := I) (M := M) g)).continuous₂
+      (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g)).continuous₂
         |>.comp_aestronglyMeasurable₂ hA1 hR2Q
   with_unfolding_all
     change @AEStronglyMeasurable ℝ
       (TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 1) →L[ℝ]
-        loH1 (I := I) (M := M) g)
+        DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g)
       PseudoMetricSpace.toUniformSpace.toTopologicalSpace
       Real.measurableSpace Real.measurableSpace
       (lowFirstOrderAffineOperator (I := I) (M := M) g ρ FLo hT f)
@@ -627,12 +624,12 @@ theorem lowFirstOrderAffineOperator_aestronglyMeasurable
 theorem lowFirstOrderAffineOperator_memLp
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] loH1 (I := I) (M := M) g))
+      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     (hFLo : Continuous FLo)
     {Z L : ℝ} (hZ : 0 ≤ Z) (hL : 0 ≤ L)
     (hFbd : ∀ x : loH3 (I := I) (M := M) g, ‖FLo x‖ ≤ Z + L * ‖x‖)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ∃ hmem : MemLp
         (lowFirstOrderAffineOperator (I := I) (M := M) g ρ FLo hT f) 2 (timeMeasure T),
       ‖hmem.toLp (lowFirstOrderAffineOperator (I := I) (M := M) g ρ FLo hT f)‖ ≤
@@ -648,7 +645,7 @@ def highFirstOrderAffineOperator
     (FHi : loH3 (I := I) (M := M) g →
       (loH3 (I := I) (M := M) g →L[ℝ] loH2 (I := I) (M := M) g))
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ℝ → TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + 1) →L[ℝ]
       loH2 (I := I) (M := M) g :=
   fun t =>
@@ -665,7 +662,7 @@ theorem highFirstOrderAffineOperator_norm_le
     (FHi : loH3 (I := I) (M := M) g →
       (loH3 (I := I) (M := M) g →L[ℝ] loH2 (I := I) (M := M) g))
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) (t : ℝ) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ) :
     ‖highFirstOrderAffineOperator (I := I) (M := M) g ρ FHi hT f t‖ ≤
       ‖FHi (affState (I := I) (M := M) g hT f t)‖ := by
   let A1 := FHi (affState (I := I) (M := M) g hT f t)
@@ -696,7 +693,7 @@ theorem highFirstOrderAffineOperator_aestronglyMeasurable
       (loH3 (I := I) (M := M) g →L[ℝ] loH2 (I := I) (M := M) g))
     (hFHi : Continuous FHi)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     AEStronglyMeasurable
       (highFirstOrderAffineOperator (I := I) (M := M) g ρ FHi hT f) (timeMeasure T) := by
   have hu := affState_aemeas (I := I) (M := M) g hT f
@@ -756,7 +753,7 @@ theorem highFirstOrderAffineOperator_memLp
     {Z L : ℝ} (hZ : 0 ≤ Z) (hL : 0 ≤ L)
     (hFbd : ∀ x : loH3 (I := I) (M := M) g, ‖FHi x‖ ≤ Z + L * ‖x‖)
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ∃ hmem : MemLp
         (highFirstOrderAffineOperator (I := I) (M := M) g ρ FHi hT f) 2 (timeMeasure T),
       ‖hmem.toLp (highFirstOrderAffineOperator (I := I) (M := M) g ρ FHi hT f)‖ ≤
@@ -772,13 +769,13 @@ theorem firstOrderAffineOperators_compatible
     (FHi : loH3 (I := I) (M := M) g →
       (loH3 (I := I) (M := M) g →L[ℝ] loH2 (I := I) (M := M) g))
     (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] loH1 (I := I) (M := M) g))
+      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     (hFComm : ∀ x : loH3 (I := I) (M := M) g,
       (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show (1 : ℝ) ≤ (2 : ℝ) by norm_num)).comp (FHi x) =
         (FLo x).comp (LowerScaleAffine.incl32 (I := I) (M := M) g))
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) :
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ∀ᵐ t ∂timeMeasure T,
       (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show (1 : ℝ) ≤ (2 : ℝ) by norm_num)).comp
@@ -840,9 +837,9 @@ private theorem firstOrderAffineOperator_self
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] loH1 (I := I) (M := M) g))
+      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     {T : ℝ} (hT : 0 < T)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T) (t : ℝ)
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ)
     (v : TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 1))
     (hv : tensorHsCongr (I := I) (M := M) g 0 2
         (show (1 : ℝ) + 1 = 2 by norm_num) v =
@@ -908,7 +905,7 @@ theorem low_order_forcing_eq_affine_fixed_point
         (combinedLowerScaleActionCoefficients (I := I) (M := M) g
           hρ.le hδ0 hδ_le hreal' S).secondOrderActionThirdToFirstOrder (I := I) (M := M))
     (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] loH1 (I := I) (M := M) g))
+      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     (hFLo : Continuous FLo)
     (hFcore : ∀ S : SmoothCcTensor g 0 2,
       FLo (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) =
@@ -917,7 +914,7 @@ theorem low_order_forcing_eq_affine_fixed_point
           (firstOrderCoreActionCoefficients (I := I) (M := M)
             g hρ.le hδ0 hδ_le hreal' S).firstOrderActionSecondToFirstOrder (I := I) (M := M))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T)
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T)
     (hball : ∀ᵐ t ∂timeMeasure T,
       stateField (I := I) (M := M) g hT f t ∈
         lowerState (I := I) (M := M) g 1 R)
@@ -1056,13 +1053,13 @@ theorem low_order_forcing_eq_affine_fixed_point
           hT
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
           f).repr t) at h1
-  change (f : timeL2 (loH1 (I := I) (M := M) g) T) t =
+  change (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) t =
     (nonautL2Map (I := I) (M := M) hT hT1
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
       A2 hA2 C2 hC2 A1 hA1 f +
         liftForceLo (I := I) (M := M) g g T) t
   rw [houter, Pi.add_apply]
-  change (f : timeL2 (loH1 (I := I) (M := M) g) T) t =
+  change (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) t =
     (timeOp A2 hA2 C2 hC2 field +
       a1L2Term (I := I) (M := M) hT hT1
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
@@ -1103,7 +1100,7 @@ theorem exists_affine_forcing_operator_with_bounds
     (FHi : loH3 (I := I) (M := M) g →
       (loH3 (I := I) (M := M) g →L[ℝ] loH2 (I := I) (M := M) g))
     (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] loH1 (I := I) (M := M) g))
+      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     (hFHi : Continuous FHi) (hFLo : Continuous FLo)
     (hFLoCore : ∀ S : SmoothCcTensor g 0 2,
       FLo (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) =
@@ -1118,7 +1115,7 @@ theorem exists_affine_forcing_operator_with_bounds
           (show (1 : ℝ) ≤ (2 : ℝ) by norm_num)).comp (FHi x) =
         (FLo x).comp (LowerScaleAffine.incl32 (I := I) (M := M) g))
     (hT : 0 < T) (hT1 : T ≤ 1)
-    (f : timeL2 (loH1 (I := I) (M := M) g) T)
+    (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T)
     (hball : ∀ᵐ t ∂timeMeasure T,
       stateField (I := I) (M := M) g hT f t ∈
         lowerState (I := I) (M := M) g 1 R)

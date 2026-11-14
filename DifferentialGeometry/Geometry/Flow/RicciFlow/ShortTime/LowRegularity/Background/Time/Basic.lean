@@ -33,12 +33,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-abbrev Basic.metricH2 (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
-
-abbrev Basic.metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
-  DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g
-
 noncomputable def lowCoreActionCoefficientsBackground
     (g gB : SmoothRiemannianMetric I M)
     {ρ δ : ℝ} (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
@@ -104,7 +98,7 @@ private theorem lowBackgroundRep_spec
     (x : LowerScaleTime.SecondOrderDenseCore (I := I) (M := M) g) :
     ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)
         (lowBackgroundRep (I := I) (M := M) g x) =
-      (x : Basic.metricH2 (I := I) (M := M) g) :=
+      (x : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :=
   Classical.choose_spec x.property
 
 noncomputable def lowBackgroundCore
@@ -150,7 +144,7 @@ private theorem highBackgroundRep_spec
     (x : LowerScaleTime.ThirdOrderDenseCore (I := I) (M := M) g) :
     ccToHsLin (I := I) (M := M) g 2 (3 : ℝ)
         (highBackgroundRep (I := I) (M := M) g x) =
-      (x : Basic.metricThirdOrderSobolev (I := I) (M := M) g) :=
+      (x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :=
   Classical.choose_spec x.property
 
 noncomputable def highBackgroundCore
@@ -226,7 +220,7 @@ noncomputable def lowerScaleFirstOrderActionThirdToSecondOrderBackground
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ) :
-    Basic.metricThirdOrderSobolev (I := I) (M := M) g →
+    DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
       LowerScaleTime.FirstOrderActionThirdToSecondOrderSpace (I := I) (M := M) g :=
   Dense.extend
     (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
@@ -240,7 +234,7 @@ noncomputable def lowerScaleFirstOrderActionSecondToFirstOrderBackground
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ) :
-    Basic.metricThirdOrderSobolev (I := I) (M := M) g →
+    DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
       LowerScaleTime.FirstOrderActionSecondToFirstOrderSpace (I := I) (M := M) g :=
   Dense.extend
     (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
@@ -1062,7 +1056,7 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrderBackground_aestronglyMeasura
           (ccTensorBilinSymm (I := I) g S) δ}
     (hpair : BackgroundFirstOrderActionCorePair (I := I) (M := M)
       g gB hρ hδ0 hδ_le hreal)
-    (u : Ω → Basic.metricThirdOrderSobolev (I := I) (M := M) g)
+    (u : Ω → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)
     (hu : AEStronglyMeasurable u μ) :
     AEStronglyMeasurable
       (fun t => lowerScaleFirstOrderActionSecondToFirstOrderBackground (I := I) (M := M)
@@ -1126,7 +1120,7 @@ theorem lowerScaleFirstOrderActionThirdToSecondOrderBackground_aestronglyMeasura
           (ccTensorBilinSymm (I := I) g S) δ}
     (hpair : BackgroundFirstOrderActionThirdToSecondOrderCorePair (I := I) (M := M)
       g gB hρ hδ0 hδ_le hreal)
-    (u : Ω → Basic.metricThirdOrderSobolev (I := I) (M := M) g)
+    (u : Ω → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)
     (hu : AEStronglyMeasurable u μ) :
     AEStronglyMeasurable
       (fun t => lowerScaleFirstOrderActionThirdToSecondOrderBackground (I := I) (M := M)
@@ -1145,7 +1139,7 @@ theorem lowerScaleFirstOrderActionBackground_extensions_commute
       g g hρ.le hδ0 hδ_le hreal)
     (hLo : BackgroundFirstOrderActionCorePair (I := I) (M := M)
       g g hρ.le hδ0 hδ_le hreal)
-    (v : Basic.metricThirdOrderSobolev (I := I) (M := M) g) :
+    (v : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     (tensorHsInclusion (I := I) (M := M) (g := g)
         (r := 0) (s := 2) (show (1 : ℝ) ≤ 2 by norm_num)).comp
         (lowerScaleFirstOrderActionThirdToSecondOrderBackground (I := I) (M := M)
@@ -1201,7 +1195,7 @@ theorem lowerScaleFirstOrderActionBackground_extensions_commute_background
       g gB hρ.le hδ0 hδ_le hreal)
     (hLo : BackgroundFirstOrderActionCorePair (I := I) (M := M)
       g gB hρ.le hδ0 hδ_le hreal)
-    (v : Basic.metricThirdOrderSobolev (I := I) (M := M) g) :
+    (v : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) :
     (tensorHsInclusion (I := I) (M := M) (g := g)
         (r := 0) (s := 2) (show (1 : ℝ) ≤ 2 by norm_num)).comp
         (lowerScaleFirstOrderActionThirdToSecondOrderBackground (I := I) (M := M)
@@ -1251,7 +1245,7 @@ noncomputable def lowerScaleSecondOrderActionFourthToSecondOrderBackground
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ) :
-    Basic.metricH2 (I := I) (M := M) g → lowerScaleSecondOrderActionFourthToSecondOrderSpace (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g → lowerScaleSecondOrderActionFourthToSecondOrderSpace (I := I) (M := M) g :=
   Dense.extend
     (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
     (lowBackgroundCore (I := I) (M := M) g gB hρ hδ0 hδ_le hreal
@@ -1264,7 +1258,7 @@ noncomputable def lowerScaleSecondOrderActionThirdToFirstOrderBackground
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ) :
-    Basic.metricH2 (I := I) (M := M) g → lowA2LoBackgroundOp (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g → lowA2LoBackgroundOp (I := I) (M := M) g :=
   Dense.extend
     (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
     (lowBackgroundCore (I := I) (M := M) g gB hρ hδ0 hδ_le hreal
@@ -1290,8 +1284,8 @@ private theorem lowBackgroundCore_pair
           g gB hρ hδ0 hδ_le hreal proj x -
         lowBackgroundCore (I := I) (M := M)
           g gB hρ hδ0 hδ_le hreal proj y‖ ≤
-      C * ‖(x : Basic.metricH2 (I := I) (M := M) g) -
-        (y : Basic.metricH2 (I := I) (M := M) g)‖ := by
+      C * ‖(x : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) -
+        (y : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)‖ := by
   obtain ⟨T, hT⟩ := x.property
   obtain ⟨U, hU⟩ := y.property
   have hx : x =
@@ -1364,7 +1358,7 @@ private theorem lowBackground_ext_core
         (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) T) =
       proj (lowCoreActionCoefficientsBackground (I := I) (M := M)
         g gB hρ hδ0 hδ_le hreal T) := by
-  let D : Set (Basic.metricH2 (I := I) (M := M) g) :=
+  let D : Set (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :=
     Set.range (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ))
   let F : D → Y := lowBackgroundCore (I := I) (M := M)
     g gB hρ hδ0 hδ_le hreal proj
@@ -1426,7 +1420,7 @@ theorem radialSecondOrderActionBackground_lipschitz
                 (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) T) =
               (lowCoreActionCoefficientsBackground (I := I) (M := M)
                 g gB hr0 hδ0 hδ_le hreal' T).secondOrderActionThirdToFirstOrder (I := I) (M := M)) ∧
-          ∀ v : Basic.metricH2 (I := I) (M := M) g,
+          ∀ v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
             (tensorHsInclusion (I := I) (M := M) (g := g)
                 (r := 0) (s := 2) (show (1 : ℝ) ≤ 2 by norm_num)).comp
                 (lowerScaleSecondOrderActionFourthToSecondOrderBackground (I := I) (M := M)
