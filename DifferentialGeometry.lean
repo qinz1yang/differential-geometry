@@ -6268,6 +6268,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Existence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacesLabelsLayer
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Indices
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.LocalRowsLayer
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Maps
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.OfSupply
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.OfSupplyAgreement
