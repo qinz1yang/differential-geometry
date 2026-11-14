@@ -17,7 +17,8 @@ noncomputable section
 open Set Function
 open scoped unitInterval
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.SphericalCapping
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace Sphere)
 
 instance instContractibleSpaceThreeBall : ContractibleSpace Topology.Manifold.ThreeBall :=
   (convex_closedBall (0 : ThreeSpace) 1).contractibleSpace ⟨0, by simp⟩
@@ -41,6 +42,11 @@ noncomputable def ballSegmentMap (y : Topology.Manifold.ThreeBall) : C(I, Topolo
 noncomputable def segmentPath (y : Topology.Manifold.ThreeBall) : Path y threeBallNorth :=
   Path.mk (ballSegmentMap y) (by apply Subtype.ext; simp [ballSegmentMap])
     (by apply Subtype.ext; simp [ballSegmentMap])
+
+end DifferentialGeometry.Topology.SphericalCapping
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.SphericalCapping (sphereNorth segmentPath)
 
 namespace Capping
 

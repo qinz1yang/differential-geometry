@@ -49,7 +49,7 @@ theorem exists_strictMono_pairwise_dist_gt
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology
 
 theorem exists_disjoint_closedBall_subsequence
     {X : Type*} [MetricSpace X] {x : ℕ → X} (p : X)
@@ -74,4 +74,4 @@ theorem exists_disjoint_closedBall_subsequence
   have htriangle := dist_triangle (x (phi i)) q (x (phi j))
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology

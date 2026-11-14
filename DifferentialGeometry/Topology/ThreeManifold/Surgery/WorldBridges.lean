@@ -65,6 +65,11 @@ noncomputable def OrientedThreeStage.ofFiniteCapQuotient {M : Type u} [Topologic
     (DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCapQuotient hL hδ f
       (fun i => (hf i).injective) hdisj) o
 
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology (TubeDomain Sphere)
+
 private def sphereTwoPoint : Sphere 2 :=
   ⟨EuclideanSpace.single 0 1, by
     rw [Metric.mem_sphere, dist_eq_norm, sub_zero, PiLp.norm_single]
@@ -117,11 +122,16 @@ theorem not_exists_levelPreserving_bufferedCylinder_to_tubeDomain (δ : ℝ) (h�
   have heq : ((g ⟨(sphereTwoPoint, 3), hmem⟩).2 : ℝ) = 3 := hg _
   linarith
 
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
 private noncomputable def threeSpaceSmoothOrientation :
     DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel ThreeSpace :=
   DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation ThreeSpace
     (Orientation.reindex ℝ ThreeSpace (finCongr Topology.Manifold.finrank_threeSpace_eq_three).symm
       ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
+
 
 private noncomputable def sphereThreeSmoothOrientation :
     DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel (Sphere 3) :=

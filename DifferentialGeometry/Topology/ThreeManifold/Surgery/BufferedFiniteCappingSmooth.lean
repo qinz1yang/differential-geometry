@@ -21,7 +21,7 @@ open DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology (TubeSystem ThreeSpace ThreeModel Sphere)
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] {ι : Type} [Fintype ι] {δ : ι → ℝ} {L : ℝ}
@@ -33,6 +33,8 @@ variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M
 
 local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
 local notation "Q" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 @[instance_reducible]
 def bufferedCutCoreChartedSpace : ChartedSpace (EuclideanHalfSpace 3) (T).core := by
@@ -114,6 +116,10 @@ theorem bufferedCutCore_boundary :
   · rintro ⟨b, y, rfl⟩
     exact ⟨⟨b, y⟩, (bufferedCutCoreHomeomorph_boundary hδ hδ1 f hf hdisj b y).symm⟩
 
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
 include hs in
 theorem Capping.ofBufferedFiniteCaps_coreInclusion_isSmoothEmbedding :
     letI : ChartedSpace ThreeSpace Q := finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj
@@ -171,8 +177,9 @@ open Manifold
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Handle
 open scoped Manifold ContDiff
+open DifferentialGeometry.RicciFlow.Surgery.Topology (TubeSystem ThreeSpace ThreeModel Sphere)
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
@@ -210,7 +217,7 @@ theorem mfderiv_threeBallScaleDiffeomorph_coe {L : ℝ} (hL : 0 < L) (x : ThreeB
     ContinuousLinearMap.mfderiv_eq]
   rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end
 

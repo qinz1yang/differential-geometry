@@ -47,7 +47,8 @@ open Set Manifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace ThreeModel Sphere TangentOrientationSection)
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
@@ -79,7 +80,7 @@ theorem exists_cap_reparametrization_map_orientation
       (fun y => closedBallLinearIsometryDiffeomorph_neg_sphere (𝓡∂ 3)
         isSmoothEmbedding_threeBall_inclusion.isImmersion y), hAo⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end
 
@@ -95,7 +96,8 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Handle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace ThreeModel Sphere TangentOrientationSection)
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
@@ -207,7 +209,7 @@ theorem cap_positive_of_preserving_orientation
   rw [TangentOrientationSection.ofSmoothOrientation_apply]
   exact hfinal
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 end
 

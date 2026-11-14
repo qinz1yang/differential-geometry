@@ -15,7 +15,7 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology (TubeSystem ThreeSpace ThreeModel Sphere)
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   {ι : Type} [Fintype ι] {δ : ι → ℝ} {L : ℝ}
@@ -26,6 +26,9 @@ variable {M : Type*} [TopologicalSpace M] [T2Space M]
 
 local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
 local notation "Q" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
+
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 omit [T2Space M] in
 def bufferedCutCoreHomeomorph : (T).core ≃ₜ cutCore f :=
@@ -72,6 +75,10 @@ private theorem range_bufferedFiniteCapMap (b : ι × Bool) :
         finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩) :=
   (scaledThreeBallHomeomorph hL).surjective.range_comp
     (fun x => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩)
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def Capping.ofBufferedFiniteCaps : Capping T Q where
   coreInclusion := bufferedFiniteCoreMap hL hδ hδ1 f hf hdisj

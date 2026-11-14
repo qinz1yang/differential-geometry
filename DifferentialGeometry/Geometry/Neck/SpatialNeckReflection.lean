@@ -17,7 +17,8 @@ open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff _root_.Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 def neckReflectionMap (epsilon : ℝ) (x : spatialNeckBuffer epsilon) :
     spatialNeckBuffer epsilon :=
@@ -231,37 +232,37 @@ def reflect : SpatialNeckWitness h yStar p epsilon where
     exact W.closeness
 
 @[simp] theorem reflect_embedding (x : spatialNeckBuffer epsilon) :
-    W.reflect.embedding x = W.embedding (spatialNeckReflection epsilon x) := rfl
+    (reflect W).embedding x = W.embedding (spatialNeckReflection epsilon x) := rfl
 
 @[simp] theorem reflect_centralMap (y : SpatialNeckSphere) :
-    W.reflect.centralMap y = W.centralMap y := by
+    (reflect W).centralMap y = W.centralMap y := by
   change W.embedding (spatialNeckReflection epsilon
     (spatialNeckCentralPoint epsilon W.epsilon_pos y)) = W.centralMap y
   rw [spatialNeckReflection_central]
   rfl
 
-@[simp] theorem reflect_centralSphere : W.reflect.centralSphere = W.centralSphere := by
-  rw [W.reflect.centralSphere_eq_range, W.centralSphere_eq_range]
+@[simp] theorem reflect_centralSphere : (reflect W).centralSphere = W.centralSphere := by
+  rw [(reflect W).centralSphere_eq_range, W.centralSphere_eq_range]
   congr 1
   funext y
-  exact W.reflect_centralMap y
+  exact reflect_centralMap W y
 
-@[simp] theorem reflect_core : W.reflect.core = W.core := by
+@[simp] theorem reflect_core : (reflect W).core = W.core := by
   change (W.embedding ∘ spatialNeckReflection epsilon) '' spatialNeckClosedCore epsilon = _
   calc
     _ = W.embedding '' (spatialNeckReflection epsilon '' spatialNeckClosedCore epsilon) :=
       (Set.image_image W.embedding (spatialNeckReflection epsilon) _).symm
     _ = W.core := congrArg (fun K => W.embedding '' K) (spatialNeckReflection_image_core epsilon)
 
-@[simp] theorem reflect_image : W.reflect.image = W.image := by
+@[simp] theorem reflect_image : (reflect W).image = W.image := by
   ext q
   constructor
   · rintro ⟨x, hx⟩
     exact ⟨spatialNeckReflection epsilon x, hx⟩
   · rintro ⟨x, rfl⟩
     refine ⟨spatialNeckReflection epsilon x, ?_⟩
-    rw [W.reflect_embedding, spatialNeckReflection_involutive]
+    rw [reflect_embedding W, spatialNeckReflection_involutive]
 
 end SpatialNeckWitness
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Neck

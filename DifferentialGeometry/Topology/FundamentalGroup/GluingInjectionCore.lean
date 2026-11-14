@@ -13,7 +13,7 @@ open scoped Topology ContinuousMap
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 section Basic
@@ -74,4 +74,4 @@ theorem injective_iff_homeo2 {Y Y' Z Z' : Type*} [TopologicalSpace Y] [Topologic
 
 end Basic
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

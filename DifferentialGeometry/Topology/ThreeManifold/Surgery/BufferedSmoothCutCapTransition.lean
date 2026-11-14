@@ -23,7 +23,8 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace ThreeModel TubeSystem Capping CutCapTopology SmoothCutCapTransition OrientedThreeStage Sphere TangentOrientationSection buffered_boundary_orientation_signed)
 
 universe u
 
@@ -167,4 +168,4 @@ theorem exists_smoothCutCapTransition_boundaryFrameReversing_of_buffered_finite_
   exact buffered_boundary_orientation_signed hδ hδ1 f hf hdisj hs hL b o (oE b)
     (A b) (a b) (ha b) (hA b) (hmatched b) z v w
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery

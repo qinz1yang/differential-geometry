@@ -13,7 +13,8 @@ open Set Function Manifold
 open DifferentialGeometry.Topology.Handle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -110,4 +111,4 @@ theorem sphericalCutCap_cap_smooth
   rw [sphericalCutCap_capmap_eq E b]
   exact h
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold.Surgery
