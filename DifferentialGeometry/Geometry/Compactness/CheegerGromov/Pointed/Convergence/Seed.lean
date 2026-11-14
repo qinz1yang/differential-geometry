@@ -1,13 +1,12 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Volume
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ThickLimitSeedLocalBall
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CurvatureBounds
 
 @[expose] public section
-
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 noncomputable section
