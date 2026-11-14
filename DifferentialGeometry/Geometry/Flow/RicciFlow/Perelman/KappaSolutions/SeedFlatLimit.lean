@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedFlowSlices
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedNoncollapse
+public import DifferentialGeometry.Geometry.Comparison.Noncollapse.Pointed
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Barrier
 public import DifferentialGeometry.Geometry.Boundary.SmoothAnnulus
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
@@ -193,7 +194,7 @@ theorem flat_noncollapsed_of_pointed_klim_limit_base_tendsto_zero
     exact hsquare.symm
   · intro time B hcurvature
     obtain ⟨Ct, hct⟩ := hconv time time.property
-    have hnc := tensor_noncollapsed_of_pointed_canonical_convergence Ct hct
+    have hnc := DifferentialGeometry.Geometry.Comparison.Noncollapse.tensor_noncollapsed_of_pointed_canonical_convergence Ct hct
       (hcomplete time time.property) kappa (fun i p r hr hcurv => by
         let b : FlowMetricBall (X.term i).S time := ⟨p, r, hr⟩
         have hb : b.IsSpatiallyRmControlled := by

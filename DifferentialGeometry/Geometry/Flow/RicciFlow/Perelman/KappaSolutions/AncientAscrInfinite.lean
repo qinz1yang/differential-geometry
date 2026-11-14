@@ -86,8 +86,8 @@ theorem ancientKappaThree_terminal_ascr_eq_top {kappa : ℝ}
     exact (hF.noncollapsed time ball hball).2
   let v := DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) (F.S.base.metric 0) p
   have hv : 0 < v :=
-    (finite_ascr_positive_avr (F.S.base.metric 0) (hcomplete 0 le_rfl)
-      (hoperator 0 le_rfl) kappa hF.kappa_pos hnc p hfinite).2.2.2
+    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.asymptoticVolumeRatio_pos_of_asymptoticScalarCurvatureRatio_ne_top
+      (F.S.base.metric 0) (hcomplete 0 le_rfl) (hoperator 0 le_rfl) kappa hF.kappa_pos hnc p hfinite
   have hdecay := scalar_decay_of_ascr_ne_top (F.S.base.metric 0) p hfinite
   have hK := ancientKappaThree_toKLim F hF hdim
   have htime (t : ℝ) (ht : t < 0) :

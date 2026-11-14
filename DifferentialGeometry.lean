@@ -8601,6 +8601,7 @@ public import DifferentialGeometry.Geometry.Comparison.GlobalTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.GoodAnnulusConeScaleRiemannianApplications
 public import DifferentialGeometry.Geometry.Comparison.GradientLipschitz
 public import DifferentialGeometry.Geometry.Comparison.GreatestTangentRank
+public import DifferentialGeometry.Geometry.Comparison.Hadamard.GeodesicLoop
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Hessian
@@ -8715,6 +8716,7 @@ public import DifferentialGeometry.Geometry.Comparison.ModelSideStability
 public import DifferentialGeometry.Geometry.Comparison.MultipleEndsSplitting
 public import DifferentialGeometry.Geometry.Comparison.NearbyIntegerDimension
 public import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
+public import DifferentialGeometry.Geometry.Comparison.Noncollapse.Pointed
 public import DifferentialGeometry.Geometry.Comparison.NoncollapsedAlmostEuclideanSubball
 public import DifferentialGeometry.Geometry.Comparison.Noncollapsing
 public import DifferentialGeometry.Geometry.Comparison.NoncompactRecognition

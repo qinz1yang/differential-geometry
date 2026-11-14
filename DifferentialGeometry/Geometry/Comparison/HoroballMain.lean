@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.HoroballHadamard
+public import DifferentialGeometry.Geometry.Comparison.Hadamard.GeodesicLoop
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
@@ -53,6 +54,6 @@ theorem horo_hadamard (Hm : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha : 0 <
   let : CompleteSpace Hm.Carrier := Hm.complete.complete
   have hEg : IsMetricNorm (I := 𝓡 3) (M := Hm.Carrier) g := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) g z v
-  exact geodesic_loop_const_of_nullhomotopic (I := 𝓡 3) g hEg hR ha hgeo hcont P hP hnull
+  exact DifferentialGeometry.Geometry.Comparison.geodesic_loop_const_of_nullhomotopic (I := 𝓡 3) g hEg hR ha hgeo hcont P hP hnull
 
 end DifferentialGeometry.Geometry.Comparison

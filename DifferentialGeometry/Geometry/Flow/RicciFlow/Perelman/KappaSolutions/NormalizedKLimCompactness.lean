@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimGeometry
+public import DifferentialGeometry.Geometry.Comparison.Noncollapse.Pointed
 
 @[expose] public section
 
@@ -147,7 +148,7 @@ theorem exists_normalized_klim_canonical_slice_limit
   have hnoncollapsed : PointedFlowNoncollapsedAllScales (I := I) L kappa := by
     intro time B hcurvature
     obtain ⟨Ct, hct⟩ := hconv time time.property
-    have hnc := tensor_noncollapsed_of_pointed_canonical_convergence Ct hct
+    have hnc := DifferentialGeometry.Geometry.Comparison.Noncollapse.tensor_noncollapsed_of_pointed_canonical_convergence Ct hct
       (hcomplete time time.property) kappa (fun i p r hr hcurv => by
         let b : FlowMetricBall (X.term i).S time := ⟨p, r, hr⟩
         have hb : b.IsSpatiallyRmControlled := by
