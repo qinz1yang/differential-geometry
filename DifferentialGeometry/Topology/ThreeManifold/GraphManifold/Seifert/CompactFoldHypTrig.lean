@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
 public import Mathlib.Analysis.Complex.Trigonometric
 
@@ -18,8 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace HypFold
 
 open DifferentialGeometry.Geometry.Hyperbolic
-
-def oplus (a b : ℝ) : ℝ := (a + b) / (1 + a * b)
 
 theorem hTan_swap (α β γ : ℝ) : hTan β α γ = hTan α β γ := by
   rw [hTan, hTan, hDelta_swap_left, ← Real.cos_neg (β - α), neg_sub]

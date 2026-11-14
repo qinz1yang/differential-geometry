@@ -12,6 +12,7 @@ open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
+open DifferentialGeometry.Geometry (sphereEquatorRadius)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -357,21 +358,17 @@ theorem productCarrierSide_bijective :
     · exact ⟨.inl (0, true), rfl⟩
     · exact ⟨.inl (0, false), rfl⟩
 
-def productEquatorRadius (s : ℝ) : ℝ := √(1 - seamClamp s ^ 2)
-
 theorem productEquatorRadius_sq (s : ℝ) :
-    productEquatorRadius s ^ 2 = 1 - seamClamp s ^ 2 := by
-  simpa [productEquatorRadius, DifferentialGeometry.Geometry.sphereEquatorRadius] using
-    DifferentialGeometry.Geometry.sphereEquatorRadius_sq s
+    sphereEquatorRadius s ^ 2 = 1 - seamClamp s ^ 2 :=
+  DifferentialGeometry.Geometry.sphereEquatorRadius_sq s
 
 theorem productEquatorRadius_pos {s : ℝ} (hs : s ∈ Ioo (-1) 1) :
-    0 < productEquatorRadius s := by
-  simpa [productEquatorRadius, DifferentialGeometry.Geometry.sphereEquatorRadius] using
-    DifferentialGeometry.Geometry.sphereEquatorRadius_pos hs
+    0 < sphereEquatorRadius s :=
+  DifferentialGeometry.Geometry.sphereEquatorRadius_pos hs
 
 def productEquatorMap (y : Circle × ℝ) : ProductSphere :=
-  productSphereOfCoordinates (productEquatorRadius y.2 • (y.1 : ℂ)) (seamClamp y.2) (by
-    have hr : 0 ≤ productEquatorRadius y.2 := Real.sqrt_nonneg _
+  productSphereOfCoordinates (sphereEquatorRadius y.2 • (y.1 : ℂ)) (seamClamp y.2) (by
+    have hr : 0 ≤ sphereEquatorRadius y.2 := Real.sqrt_nonneg _
     rw [norm_smul, Real.norm_of_nonneg hr, Circle.norm_coe, mul_one,
       productEquatorRadius_sq]
     ring)
@@ -379,22 +376,17 @@ def productEquatorMap (y : Circle × ℝ) : ProductSphere :=
 def productEquatorInv (x : ProductSphere) : Circle × ℝ :=
   (unitOf (productSpherePlane x), productSphereHeight x)
 
-private theorem productEquatorRadius_eq_sphereEquatorRadius (s : ℝ) :
-    productEquatorRadius s =
-      DifferentialGeometry.Geometry.sphereEquatorRadius s := rfl
-
 private theorem productEquatorMap_eq_sphereEquatorMap (y : Circle × ℝ) :
     productEquatorMap y = DifferentialGeometry.Geometry.sphereEquatorMap y := by
   apply Subtype.ext
   rfl
 
 theorem productEquatorMap_plane (y : Circle × ℝ) :
-    productSpherePlane (productEquatorMap y) = productEquatorRadius y.2 • (y.1 : ℂ) := by
+    productSpherePlane (productEquatorMap y) = sphereEquatorRadius y.2 • (y.1 : ℂ) := by
   rw [productEquatorMap_eq_sphereEquatorMap]
   change DifferentialGeometry.Geometry.spherePlane
       (DifferentialGeometry.Geometry.sphereEquatorMap y) =
-    productEquatorRadius y.2 • (y.1 : ℂ)
-  rw [productEquatorRadius_eq_sphereEquatorRadius]
+    sphereEquatorRadius y.2 • (y.1 : ℂ)
   exact DifferentialGeometry.Geometry.sphereEquatorMap_plane y
 
 theorem productEquatorMap_height (y : Circle × ℝ) :
@@ -415,17 +407,16 @@ theorem productEquator_height_mem {x : ProductSphere} (hx : productSpherePlane x
           DifferentialGeometry.Geometry.spherePlane] using hx)
 
 theorem productEquatorRadius_height (x : ProductSphere) :
-    productEquatorRadius (productSphereHeight x) = ‖productSpherePlane x‖ := by
-  simpa [productEquatorRadius, DifferentialGeometry.Geometry.sphereEquatorRadius,
+    sphereEquatorRadius (productSphereHeight x) = ‖productSpherePlane x‖ := by
+  simpa [DifferentialGeometry.Geometry.sphereEquatorRadius,
     productSpherePlane, productSphereHeight, productSphereCoordinates,
     DifferentialGeometry.Geometry.spherePlane,
     DifferentialGeometry.Geometry.sphereHeight] using
     DifferentialGeometry.Geometry.sphereEquatorRadius_height x
 
 theorem productEquatorRadius_smooth :
-    ContDiffOn ℝ ∞ productEquatorRadius (Ioo (-1) 1) := by
-  change ContDiffOn ℝ ∞ DifferentialGeometry.Geometry.sphereEquatorRadius (Ioo (-1) 1)
-  exact DifferentialGeometry.Geometry.sphereEquatorRadius_smooth
+    ContDiffOn ℝ ∞ sphereEquatorRadius (Ioo (-1) 1) :=
+  DifferentialGeometry.Geometry.sphereEquatorRadius_smooth
 
 def productEquator :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡 2) (Circle × ℝ) ProductSphere ∞ :=
@@ -502,7 +493,7 @@ theorem productCarrierSeam_zero (t : Torus) :
   · apply productSphere_ext
     · rw [productEquatorMap_plane, productSphereEquator, productSpherePlane,
         productSphereOfCoordinates, ContinuousLinearEquiv.apply_symm_apply]
-      simp [productEquatorRadius, seamClamp_of_mem (by norm_num : (-1 : ℝ) ≤ 0)
+      simp [sphereEquatorRadius, seamClamp_of_mem (by norm_num : (-1 : ℝ) ≤ 0)
         (by norm_num : (0 : ℝ) ≤ 1)]
     · rw [productEquatorMap_height, productSphereEquator, productSphereHeight_ofCoordinates]
       exact seamClamp_of_mem (by norm_num) (by norm_num)
@@ -517,8 +508,8 @@ theorem productCarrierSeam_neg (t : Torus) (s : ℝ) (hs : s ≤ 0) (h1 : -1 < s
   · apply productSphere_ext
     · rw [productEquatorMap_plane, productHemisphere_collar_plane true t.1
         (halfSpacePoint (-s) (neg_nonneg.mpr hs)) (by change -s < 1; linarith)]
-      change productEquatorRadius s • (t.1 : ℂ) = Real.sqrt (1 - (-s) ^ 2) • (t.1 : ℂ)
-      rw [productEquatorRadius, seamClamp_of_mem h1.le (by linarith), neg_sq]
+      change sphereEquatorRadius s • (t.1 : ℂ) = Real.sqrt (1 - (-s) ^ 2) • (t.1 : ℂ)
+      rw [sphereEquatorRadius, seamClamp_of_mem h1.le (by linarith), neg_sq]
     · rw [productEquatorMap_height, productHemisphere_collar_height true t.1
         (halfSpacePoint (-s) (neg_nonneg.mpr hs)) (by change -s < 1; linarith)]
       change seamClamp s = -(-s)
@@ -535,9 +526,9 @@ theorem productCarrierSeam_pos (t : Torus) (s : ℝ) (hs : 0 ≤ s) (h1 : s < 1)
   · apply productSphere_ext
     · rw [productEquatorMap_plane, productHemisphere_collar_plane false t.1⁻¹
         (halfSpacePoint s hs) h1]
-      change productEquatorRadius s • (t.1 : ℂ) =
+      change sphereEquatorRadius s • (t.1 : ℂ) =
         Real.sqrt (1 - s ^ 2) • star ((t.1⁻¹ : Circle) : ℂ)
-      rw [productEquatorRadius, seamClamp_of_mem (by linarith) h1.le,
+      rw [sphereEquatorRadius, seamClamp_of_mem (by linarith) h1.le,
         Circle.coe_inv_eq_conj]
       change Real.sqrt (1 - s ^ 2) • (t.1 : ℂ) =
         Real.sqrt (1 - s ^ 2) • star (star (t.1 : ℂ))

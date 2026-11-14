@@ -22,11 +22,9 @@ universe u v
 
 namespace DegreeTwoMultigraph
 
+open DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph (dartHead dartFlip dartStep)
+
 variable {V : Type v} {Ed : Type u}
-
-def dartHead (src tgt : Ed → V) (d : Ed × Bool) : V := bif d.2 then tgt d.1 else src d.1
-
-def dartFlip (d : Ed × Bool) : Ed × Bool := (d.1, !d.2)
 
 section
 
@@ -116,10 +114,6 @@ theorem dartOther_dartOther (d : Ed × Bool) :
   dartOther_dartOther_gen src tgt hdeg d
 
 end
-
-def dartStep : Equiv.Perm (Ed × Bool) :=
-  (Function.Involutive.toPerm dartFlip dartFlip_dartFlip).trans
-    (Function.Involutive.toPerm (dartOther src tgt hdeg) (dartOther_dartOther src tgt hdeg))
 
 section
 
@@ -217,20 +211,10 @@ open DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph (dartOther)
 
 private theorem dartOther_eq {V : Type v} {Ed : Type u} [Fintype Ed] [DecidableEq V]
     (src tgt : Ed → V)
-    (hdeg : ∀ w, (univ.filter (fun d : Ed × Bool => DegreeTwoMultigraph.dartHead src tgt d = w)).card = 2)
+    (hdeg : ∀ w, (univ.filter (fun d : Ed × Bool =>
+      DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph.dartHead src tgt d = w)).card = 2)
     (d : Ed × Bool) :
     DegreeTwoMultigraph.dartOther src tgt hdeg d = dartOther src tgt hdeg d := rfl
-
-end
-
-section
-
-open DifferentialGeometry.Topology.Combinatorics.DegreeTwoMultigraph (dartStep)
-
-private theorem dartStep_eq {V : Type v} {Ed : Type u} [Fintype Ed] [DecidableEq V]
-    (src tgt : Ed → V)
-    (hdeg : ∀ w, (univ.filter (fun d : Ed × Bool => DegreeTwoMultigraph.dartHead src tgt d = w)).card = 2) :
-    DegreeTwoMultigraph.dartStep src tgt hdeg = dartStep src tgt hdeg := rfl
 
 end
 

@@ -196,13 +196,12 @@ noncomputable section
 open Set
 open Complex (I)
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Planar (planarBox)
 open scoped Manifold ContDiff Topology
 
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-def planarBox (x₁ x₂ y₁ y₂ : ℝ) : Set ℂ := {z | x₁ < z.re ∧ z.re < x₂ ∧ y₁ < z.im ∧ z.im < y₂}
 
 def holeOut (a b : ℝ) : Set ℂ := {z | 1 / 4 ≤ (z.re - a) ^ 2 + (z.im - b) ^ 2}
 

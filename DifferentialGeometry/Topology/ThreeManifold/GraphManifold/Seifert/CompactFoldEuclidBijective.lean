@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCore
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
 public import Mathlib.RingTheory.Etale.Weakly
 public import Mathlib.RingTheory.TotallySplit
 
@@ -29,12 +30,10 @@ namespace EuclidShape
 
 variable (σ : EuclidShape)
 
-def interiorSet : Set ℂ := {z | ∀ i, 0 < σ.wallSide i z}
-
-theorem isOpen_interiorSet : IsOpen σ.interiorSet := by
-  have e : σ.interiorSet = ⋂ i, {z | 0 < σ.wallSide i z} := by
+theorem isOpen_interiorSet : IsOpen (ClosedTriangle.intT σ) := by
+  have e : ClosedTriangle.intT σ = ⋂ i, {z | 0 < σ.wallSide i z} := by
     ext z
-    simp [interiorSet]
+    simp [ClosedTriangle.intT]
   rw [e]
   exact isOpen_iInter_of_finite fun i =>
     isOpen_lt continuous_const (σ.contDiff_wallSide i).continuous
@@ -106,18 +105,18 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
     (hv1 : F σ.vertexOne = 3 / 2) (hv2 : F σ.vertexTwo = -(3 / 2)) {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀)
     (hgerm : ∀ z, 0 < ‖z‖ → ‖z‖ < ρ₀ → F z = compactOuterGerm σ.p₃ z) :
     BijOn F (σ.triangle \ {0}) basePlusSeven := by
-  have hTi : ∀ z ∈ σ.interiorSet, z ∈ σ.triangle \ {0} := fun z hz =>
+  have hTi : ∀ z ∈ ClosedTriangle.intT σ, z ∈ σ.triangle \ {0} := fun z hz =>
     ⟨fun i => (hz i).le, (σ.ne_of_interior hz).1⟩
   have hcont : ∀ z ∈ σ.triangle \ {0}, ContinuousAt F z := fun z hz =>
     (hF.contDiffAt (hU.mem_nhds (hTU hz))).continuousAt
-  have hopen : IsOpen (F '' σ.interiorSet) := by
+  have hopen : IsOpen (F '' ClosedTriangle.intT σ) := by
     rw [isOpen_iff_mem_nhds]
     rintro _ ⟨z, hz, rfl⟩
     obtain ⟨-, h1, h2⟩ := σ.ne_of_interior hz
     have hzU := hTU (hTi z hz)
     exact image_mem_nhds_of_det_ne_zero (σ.isOpen_interiorSet.mem_nhds hz)
       (hF.contDiffAt (hU.mem_nhds hzU)) (hdet z hzU h1 h2)
-  have hint : ∀ z ∈ σ.interiorSet, F z ∈ openHalfSeven := by
+  have hint : ∀ z ∈ ClosedTriangle.intT σ, F z ∈ openHalfSeven := by
     intro z hz
     have hfz := hmaps (hTi z hz)
     refine ⟨hfz.1, lt_of_le_of_ne hfz.2 fun h0 => ?_⟩
@@ -132,7 +131,8 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
     simp only [Complex.sub_im, Complex.mul_im, Complex.ofReal_re, Complex.I_im, mul_one,
       Complex.ofReal_im, Complex.I_re, mul_zero, add_zero] at this
     linarith only [this, h0, hr]
-  have hclosed : closure (F '' σ.interiorSet) ∩ openHalfSeven ⊆ F '' σ.interiorSet := by
+  have hclosed :
+      closure (F '' ClosedTriangle.intT σ) ∩ openHalfSeven ⊆ F '' ClosedTriangle.intT σ := by
     rintro v ⟨hvc, hv7, hvim⟩
     set m := (‖v‖ + 7 / 2) / 2 with hm
     set δ := min (min (ρ₀ / 2) 1) (7 / 2 - ‖v‖) with hδ
@@ -172,13 +172,13 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
     have hcomp : IsCompact (F '' K) :=
       (σ.isCompact_triangle_cut δ).image_of_continuousOn
         (fun z hz => (hcont z (hKsub hz)).continuousWithinAt)
-    have hv1' : v ∈ closure (N ∩ F '' σ.interiorSet) := hNo.inter_closure ⟨hvN, hvc⟩
+    have hv1' : v ∈ closure (N ∩ F '' ClosedTriangle.intT σ) := hNo.inter_closure ⟨hvN, hvc⟩
     have hv2' : v ∈ F '' K := by
       refine hcomp.isClosed.closure_subset (closure_mono ?_ hv1')
       rintro _ ⟨hwN, z, hz, rfl⟩
       exact ⟨z, hKmem z (hTi z hz) hwN, rfl⟩
     obtain ⟨z, hzK, rfl⟩ := hv2'
-    by_cases hzI : z ∈ σ.interiorSet
+    by_cases hzI : z ∈ ClosedTriangle.intT σ
     · exact ⟨z, hzI, rfl⟩
     · exfalso
       have : ∃ i, σ.wallSide i z = 0 := by
@@ -188,8 +188,9 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
       obtain ⟨i, hi⟩ := this
       have := hreal i z hzK.1 (hKsub hzK).2 hi
       linarith only [this, hvim]
-  have hsub : openHalfSeven ⊆ F '' σ.interiorSet := by
-    have hcI : σ.incenter ∈ σ.interiorSet := σ.wallSide_pos_of_near (by simp [σ.inradius_pos])
+  have hsub : openHalfSeven ⊆ F '' ClosedTriangle.intT σ := by
+    have hcI : σ.incenter ∈ ClosedTriangle.intT σ :=
+      σ.wallSide_pos_of_near (by simp [σ.inradius_pos])
     exact isPreconnected_openHalfSeven.subset_of_closure_inter_subset hopen
       ⟨_, hint _ hcI, _, hcI, rfl⟩ hclosed
   have hcomp : ∀ {g : ℝ → ℂ} {a b : ℝ}, Continuous g → (∀ t ∈ Icc a b, g t ∈ σ.triangle \ {0}) →

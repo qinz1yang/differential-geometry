@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutFoldMap
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -84,20 +85,17 @@ theorem collar_mem_zeroSphere_iff {p : ClosureSphere.{u} × ℝ} (hp : p ∈ S.c
 
 end SphereSeam
 
-def cutSideSign (j : Fin 2) : ℝ :=
-  if j.val = 0 then 1 else -1
-
 theorem cutSideSign_mul (j : Fin 2) (s : ℝ) :
-    cutSideSign j * s = if j.val = 0 then s else -s := by
-  unfold cutSideSign
+    sideSign j * s = if j.val = 0 then s else -s := by
+  unfold sideSign
   split_ifs <;> ring
 
-theorem cutSideSign_mul_self (j : Fin 2) : cutSideSign j * cutSideSign j = 1 := by
-  unfold cutSideSign
+theorem cutSideSign_mul_self (j : Fin 2) : sideSign j * sideSign j = 1 := by
+  unfold sideSign
   split_ifs <;> norm_num
 
-theorem abs_cutSideSign_mul (j : Fin 2) (s : ℝ) : |cutSideSign j * s| = |s| := by
-  unfold cutSideSign
+theorem abs_cutSideSign_mul (j : Fin 2) (s : ℝ) : |sideSign j * s| = |s| := by
+  unfold sideSign
   split_ifs <;> simp
 
 namespace SphereCutCapped
@@ -155,15 +153,6 @@ theorem fold_mem_zeroSphere_iff {y : X.C.Carrier} : X.fold y ∈ S.zeroSphere �
   rw [← X.fold_preimage_zeroSphere]
   rfl
 
-theorem mfderiv_fold_bijective (x : X.C.Carrier) :
-    Bijective (mfderiv X.C.model W.model X.fold x) := by
-  obtain ⟨L, hL, -⟩ := X.oriented x
-  have hfun : (mfderiv X.C.model W.model X.fold x :
-      TangentSpace X.C.model x → TangentSpace W.model (X.fold x)) = L :=
-    funext fun v => (hL v).symm
-  rw [hfun]
-  exact L.bijective
-
 def cutInverse : W.Carrier → X.C.Carrier :=
   Function.surjInv X.surjective
 
@@ -194,7 +183,7 @@ theorem contMDiffOn_cutInverse :
     X.smooth.contMDiffOn (fun _ hy h => hy (X.fold_mem_zeroSphere_iff.mp h))
     (fun _ hx => X.cutInverse_notMem_cutSpheres hx) (fun x _ => X.fold_cutInverse x)
     (fun _ hy => X.cutInverse_fold hy) X.continuousOn_cutInverse
-    (fun x _ => X.mfderiv_fold_bijective x)
+    (fun x _ => X.bijective_mfderiv_fold x)
 
 theorem nonempty_C : Nonempty X.C.Carrier :=
   ⟨X.cutSphere 0 (@Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u})))⟩
@@ -381,23 +370,23 @@ theorem sideLift_injective (j : Fin 2) : Injective (X.sideLift j) :=
   fun x y h => by rw [← X.fold_sideLift j x, ← X.fold_sideLift j y, h]
 
 theorem sideLift_collar (j : Fin 2) (z : ClosureSphere.{u}) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s < 1) :
-    X.sideLift j (S.collar (z, cutSideSign j * s)) =
+    X.sideLift j (S.collar (z, sideSign j * s)) =
       X.B.sphere (Fin.cast X.h2.symm j) (z, halfSpacePoint s hs0) := by
   rcases hs0.eq_or_lt with h0 | hpos
   · subst h0
     rw [mul_zero, X.sideLift_of_mem]
     rfl
-  · have hsrc : (z, cutSideSign j * s) ∈ S.collar.source := by
+  · have hsrc : (z, sideSign j * s) ∈ S.collar.source := by
       refine S.mem_source_iff.mpr ?_
-      have habs : |cutSideSign j * s| < 1 := by rw [abs_cutSideSign_mul, abs_of_pos hpos]; exact hs1
+      have habs : |sideSign j * s| < 1 := by rw [abs_cutSideSign_mul, abs_of_pos hpos]; exact hs1
       exact ⟨(abs_lt.mp habs).1, (abs_lt.mp habs).2⟩
-    have hnot : S.collar (z, cutSideSign j * s) ∉ S.zeroSphere := by
+    have hnot : S.collar (z, sideSign j * s) ∉ S.zeroSphere := by
       rw [S.collar_mem_zeroSphere_iff hsrc]
       intro h
-      unfold cutSideSign at h
+      unfold sideSign at h
       split_ifs at h <;> linarith
     have hfold : X.fold (X.B.sphere (Fin.cast X.h2.symm j) (z, halfSpacePoint s hs0)) =
-        S.collar (z, cutSideSign j * s) := by
+        S.collar (z, sideSign j * s) := by
       rw [X.spheres j z s hs0 hs1, cutSideSign_mul]
     rw [X.sideLift_of_notMem j hnot, ← hfold, X.cutInverse_fold]
     rw [← X.fold_mem_zeroSphere_iff, hfold]
@@ -409,7 +398,7 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topologic
   {IM : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
 theorem contMDiff_sideLift_comp (j : Fin 2) {m : M → W.Carrier} (hm : ContMDiff IM W.model ∞ m)
-    (hside : ∀ q p, p ∈ S.collar.source → m q = S.collar p → 0 ≤ cutSideSign j * p.2) :
+    (hside : ∀ q p, p ∈ S.collar.source → m q = S.collar p → 0 ≤ sideSign j * p.2) :
     ContMDiff IM X.C.model ∞ (X.sideLift j ∘ m) := by
   intro q
   by_cases hq : m q ∈ S.zeroSphere
@@ -420,7 +409,7 @@ theorem contMDiff_sideLift_comp (j : Fin 2) {m : M → W.Carrier} (hm : ContMDif
     have hh : ContMDiffOn IM ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞ h U :=
       S.collar.symm.contMDiffOn.comp hm.contMDiffOn fun _ hq' => hq'
     have hhsrc : ∀ q' ∈ U, h q' ∈ S.collar.source := fun _ hq' => S.collar.map_target hq'
-    let σ : M → ℝ := fun q' => cutSideSign j * (h q').2
+    let σ : M → ℝ := fun q' => sideSign j * (h q').2
     have hσ : ContMDiffOn IM 𝓘(ℝ, ℝ) ∞ σ U :=
       contMDiffOn_const.mul (contMDiff_snd.comp_contMDiffOn hh)
     have hσpos : ∀ q' ∈ U, 0 ≤ σ q' := fun q' hq' =>
@@ -428,7 +417,7 @@ theorem contMDiff_sideLift_comp (j : Fin 2) {m : M → W.Carrier} (hm : ContMDif
     have hσlt : ∀ q' ∈ U, σ q' < 1 := fun q' hq' => by
       have h1 := (S.mem_source_iff.mp (hhsrc q' hq'))
       have habs : |σ q'| < 1 := by
-        change |cutSideSign j * (h q').2| < 1
+        change |sideSign j * (h q').2| < 1
         rw [abs_cutSideSign_mul]
         exact abs_lt.mpr h1
       exact (abs_lt.mp habs).2
@@ -445,9 +434,9 @@ theorem contMDiff_sideLift_comp (j : Fin 2) {m : M → W.Carrier} (hm : ContMDif
       (X.B.sphere (Fin.cast X.h2.symm j)).contMDiffOn.comp hF hFsrc
     have heq : ∀ q' ∈ U, X.sideLift j (m q') = X.B.sphere (Fin.cast X.h2.symm j) (F q') := by
       intro q' hq'
-      have hm' : m q' = S.collar ((h q').1, cutSideSign j * σ q') := by
-        have hsq : cutSideSign j * σ q' = (h q').2 := by
-          change cutSideSign j * (cutSideSign j * (h q').2) = (h q').2
+      have hm' : m q' = S.collar ((h q').1, sideSign j * σ q') := by
+        have hsq : sideSign j * σ q' = (h q').2 := by
+          change sideSign j * (sideSign j * (h q').2) = (h q').2
           rw [← mul_assoc, cutSideSign_mul_self, one_mul]
         rw [hsq, Prod.mk.eta, S.collar_collar_symm hq']
       rw [hm', X.sideLift_collar j _ (hσpos q' hq') (hσlt q' hq')]

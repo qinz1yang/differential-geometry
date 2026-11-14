@@ -51,16 +51,6 @@ structure FoldData where
   norm_f_cuspZero : σ.θ₂ = 0 → ∀ z ∈ U, cuspZeroHeight z < cuspZeroBound →
     ‖f z + 3 / 2‖ = coneProfile σ.constK (cuspZeroHeight z)
 
-theorem sqrt_constK_le : Real.sqrt σ.constK ≤ 1 / 2 := by
-  rw [Real.sqrt_le_left (by norm_num)]
-  have h1 := Real.cos_le_one σ.θ₁
-  have h2 := Real.cos_le_one σ.θ₂
-  have h3 := σ.cos_θ₁_nonneg
-  have h4 := σ.cos_θ₂_nonneg
-  unfold constK
-  nlinarith [mul_le_mul (by linarith : 1 + Real.cos σ.θ₁ ≤ 2) (by linarith : 1 + Real.cos σ.θ₂ ≤ 2)
-    (by linarith) (by norm_num)]
-
 theorem foldWall_subset_triangle (i : Fin 3) : σ.foldWall i ⊆ σ.triangle := fun _ hz => hz.1
 
 theorem refl_eq_self_of_mem_foldWall {i : Fin 3} {z : ℂ} (hz : z ∈ σ.foldWall i) :

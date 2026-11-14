@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interio
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Restrict
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 public import Mathlib.RingTheory.SimpleRing.Principal
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
@@ -371,10 +372,6 @@ private theorem halfSpaceOneLift_coord (h : EuclideanHalfSpace 1) :
 private theorem halfSpaceOneLift_val (a : ℝ) : (Manifold.halfSpaceOneLift a).val 0 = max a 0 :=
   rfl
 
-theorem isOpen_halfCollarSource : IsOpen halfCollarSource :=
-  isOpen_lt ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd))
-    continuous_const
-
 private theorem neg_mem_signedCollarSource' {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) : (p.1, -(p.2.val 0)) ∈ signedCollarSource := by
   have h1 : p.2.val 0 < 1 := hp
@@ -472,7 +469,7 @@ def leftCrossCollar (hext : ∀ i, T.externalPiece i ∉ S) (k : Fin T.pairing.c
       rw [leftCrossInv, halfSpaceOneLift_val, max_eq_left (by linarith), neg_neg]
       exact hy'
     exact Subtype.ext (hv.trans h)
-  open_source := isOpen_halfCollarSource
+  open_source := ConeFilling.isOpen_halfCollarSource
   open_target := (T.seam k).open_target.preimage continuous_subtype_val
   contMDiffOn_toFun := by
     refine (T.contMDiffOn_restrictCarrier_iff S hext _ _).mpr ?_
@@ -544,7 +541,7 @@ def rightCrossCollar (hext : ∀ i, T.externalPiece i ∉ S) (k : Fin T.pairing.
       rw [halfSpaceOneLift_val, max_eq_left hnn]
       exact hy'
     exact Subtype.ext (hv.trans h)
-  open_source := isOpen_halfCollarSource
+  open_source := ConeFilling.isOpen_halfCollarSource
   open_target := (T.seam k).open_target.preimage continuous_subtype_val
   contMDiffOn_toFun := by
     refine (T.contMDiffOn_restrictCarrier_iff S hext _ _).mpr ?_

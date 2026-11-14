@@ -11,11 +11,12 @@ noncomputable section
 
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def innerRadial (p : ℕ) (a b r₀ d : ℝ) : ℝ :=
-  (1 - coneStep a b d) * d ^ p / 2 + coneStep a b d * (3 / 2 + EuclidShape.profileSlope * (d - r₀))
+  (1 - timeCutoff a b d) * d ^ p / 2 + timeCutoff a b d * (3 / 2 + EuclidShape.profileSlope * (d - r₀))
 
 theorem innerRadial_pos {p : ℕ} {a b r₀ d : ℝ} (hr₀ : r₀ < 1) (hd : 0 < d) :
     0 < innerRadial p a b r₀ d := by
@@ -27,7 +28,7 @@ theorem innerRadial_pos {p : ℕ} {a b r₀ d : ℝ} (hr₀ : r₀ < 1) (hd : 0 
   have hp : 0 < d ^ p / 2 := by positivity
   have := convex_comb_pos hτ0 hτ1 hp hR
   unfold innerRadial
-  linarith [show (1 - coneStep a b d) * d ^ p / 2 = (1 - coneStep a b d) * (d ^ p / 2) by ring]
+  linarith [show (1 - timeCutoff a b d) * d ^ p / 2 = (1 - timeCutoff a b d) * (d ^ p / 2) by ring]
 
 theorem exists_hasDerivAt_innerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ} (hab : a < b)
     (hb : b ≤ 1) (hr₀ : r₀ < 1) (hd : 0 < d) :
@@ -37,9 +38,9 @@ theorem exists_hasDerivAt_innerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
     (hτ.mul ((hasDerivAt_const d (3 / 2 : ℝ)).add
       (((hasDerivAt_id' d).sub_const r₀).const_mul EuclidShape.profileSlope)))
   have h' : HasDerivAt (innerRadial p a b r₀)
-      (deriv (coneStep a b) d * (3 / 2 + EuclidShape.profileSlope * (d - r₀) - d ^ p / 2) +
-        ((1 - coneStep a b d) * ((p : ℝ) * d ^ (p - 1) / 2) +
-          coneStep a b d * EuclidShape.profileSlope)) d := by
+      (deriv (timeCutoff a b) d * (3 / 2 + EuclidShape.profileSlope * (d - r₀) - d ^ p / 2) +
+        ((1 - timeCutoff a b d) * ((p : ℝ) * d ^ (p - 1) / 2) +
+          timeCutoff a b d * EuclidShape.profileSlope)) d := by
     convert h using 1
     · funext s
       simp only [innerRadial, Pi.add_apply, Pi.mul_apply, Pi.sub_apply]
@@ -51,7 +52,7 @@ theorem exists_hasDerivAt_innerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
   have hτ1 := coneStep_le_one a b d
   have hτ' := deriv_coneStep_nonneg hab d
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
-  have h1 : 0 ≤ deriv (coneStep a b) d *
+  have h1 : 0 ≤ deriv (timeCutoff a b) d *
       (3 / 2 + EuclidShape.profileSlope * (d - r₀) - d ^ p / 2) := by
     rcases le_or_gt d b with hdb | hdb
     · have : d ^ p ≤ 1 := pow_le_one₀ hd.le (le_trans hdb hb)
@@ -65,8 +66,8 @@ theorem exists_hasDerivAt_innerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
   linarith
 
 def outerRadial (p : ℕ) (a b r₀ d : ℝ) : ℝ :=
-  (1 - coneStep a b d) * (7 / 2 - d ^ p / 2) +
-    coneStep a b d * (3 - EuclidShape.profileSlope * (d - r₀))
+  (1 - timeCutoff a b d) * (7 / 2 - d ^ p / 2) +
+    timeCutoff a b d * (3 - EuclidShape.profileSlope * (d - r₀))
 
 theorem outerRadial_pos {p : ℕ} {a b r₀ d : ℝ} (hab : a < b) (hb : b ≤ 1 / 5)
     (hr₀ : 0 ≤ r₀) (hd0 : 0 ≤ d) (hd : d < 2) : 0 < outerRadial p a b r₀ d := by
@@ -92,9 +93,9 @@ theorem exists_hasDerivAt_outerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
     ((hasDerivAt_pow p d).div_const 2))).add (hτ.mul ((hasDerivAt_const d (3 : ℝ)).sub
       (((hasDerivAt_id' d).sub_const r₀).const_mul EuclidShape.profileSlope)))
   have h' : HasDerivAt (outerRadial p a b r₀)
-      (deriv (coneStep a b) d * ((3 - EuclidShape.profileSlope * (d - r₀)) - (7 / 2 - d ^ p / 2)) +
-        ((1 - coneStep a b d) * -((p : ℝ) * d ^ (p - 1) / 2) +
-          coneStep a b d * -EuclidShape.profileSlope)) d := by
+      (deriv (timeCutoff a b) d * ((3 - EuclidShape.profileSlope * (d - r₀)) - (7 / 2 - d ^ p / 2)) +
+        ((1 - timeCutoff a b d) * -((p : ℝ) * d ^ (p - 1) / 2) +
+          timeCutoff a b d * -EuclidShape.profileSlope)) d := by
     convert h using 1
     · funext s
       simp only [outerRadial, Pi.add_apply, Pi.mul_apply, Pi.sub_apply]
@@ -105,7 +106,7 @@ theorem exists_hasDerivAt_outerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
   have hτ1 := coneStep_le_one a b d
   have hτ' := deriv_coneStep_nonneg hab d
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
-  have h1 : deriv (coneStep a b) d * ((3 - EuclidShape.profileSlope * (d - r₀)) -
+  have h1 : deriv (timeCutoff a b) d * ((3 - EuclidShape.profileSlope * (d - r₀)) -
       (7 / 2 - d ^ p / 2)) ≤ 0 := by
     rcases le_or_gt d b with hdb | hdb
     · have hd1 : d ^ p ≤ d := pow_le_of_le_one hd.le (by linarith) (by omega)
@@ -122,11 +123,11 @@ namespace EuclidShape
 
 variable (σ : EuclidShape)
 
-def lensSwitch (β β' : ℝ) (z : ℂ) : ℝ := coneStep β β' (σ.wallSide 2 z)
+def lensSwitch (β β' : ℝ) (z : ℂ) : ℝ := timeCutoff β β' (σ.wallSide 2 z)
 
 def angleCornerOne (a b β β' : ℝ) (z : ℂ) : ℝ :=
-  (1 - coneStep a b ‖z - σ.vertexOne‖) * (σ.p₁ * σ.psiOne z) +
-    coneStep a b ‖z - σ.vertexOne‖ * (σ.lensSwitch β β' z * σ.angleOneAtOne z +
+  (1 - timeCutoff a b ‖z - σ.vertexOne‖) * (σ.p₁ * σ.psiOne z) +
+    timeCutoff a b ‖z - σ.vertexOne‖ * (σ.lensSwitch β β' z * σ.angleOneAtOne z +
       (1 - σ.lensSwitch β β' z) * σ.angleTwoAtOne z)
 
 def cornerOne (a b β β' : ℝ) (z : ℂ) : ℂ :=
@@ -155,7 +156,7 @@ theorem contDiffAt_angleCornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ σ.d
     (hpos1 : 0 < σ.modOne z + ((σ.bridgeOne z).re - 3 / 2))
     (hpos2 : 0 < σ.modOne z - ((σ.bridgeTwo z).re - 3 / 2)) :
     ContDiffAt ℝ ∞ (σ.angleCornerOne a b β β') z := by
-  have hτ : ContDiffAt ℝ ∞ (fun u => coneStep a b ‖u - σ.vertexOne‖) z :=
+  have hτ : ContDiffAt ℝ ∞ (fun u => timeCutoff a b ‖u - σ.vertexOne‖) z :=
     (contDiff_coneStep a b).contDiffAt.comp z
       (σ.contDiffAt_dist_vertexOne (σ.ne_vertexOne_of_mem_domOne hz1))
   have hs := σ.contDiffAt_lensSwitch β β' z
@@ -218,7 +219,7 @@ theorem det_pos_of_polar {D S S' A b n : ℝ} (hn : 0 < n)
 
 theorem hasDerivAt_lensSwitch_circOne (β β' : ℝ) (z : ℂ) :
     HasDerivAt (fun t => σ.lensSwitch β β' (circ σ.vertexOne z t))
-      (deriv (coneStep β β') (σ.wallSide 2 z) * ((σ.rotTwo z).re - Real.sin σ.θ₃)) 0 := by
+      (deriv (timeCutoff β β') (σ.wallSide 2 z) * ((σ.rotTwo z).re - Real.sin σ.θ₃)) 0 := by
   have hW := σ.hasDerivAt_wallSide_two_curve (hasDerivAt_circ σ.vertexOne z)
   rw [σ.wall_deriv_one_two z] at hW
   have h := (hasDerivAt_coneStep β β' (σ.wallSide 2 (circ σ.vertexOne z 0))).comp (0 : ℝ) hW
@@ -226,14 +227,14 @@ theorem hasDerivAt_lensSwitch_circOne (β β' : ℝ) (z : ℂ) :
   exact h
 
 theorem lensSwitch_deriv_nonpos {β β' : ℝ} (hβ : β < β') {x y : ℝ}
-    (h : y ≤ 0 ∨ β' < x ∨ x < β) : deriv (coneStep β β') x * y ≤ 0 := by
+    (h : y ≤ 0 ∨ β' < x ∨ x < β) : deriv (timeCutoff β β') x * y ≤ 0 := by
   rcases h with h | h | h
   · exact mul_nonpos_of_nonneg_of_nonpos (deriv_coneStep_nonneg hβ x) h
   · rw [deriv_coneStep_eq_zero_of_lt hβ h, zero_mul]
   · rw [deriv_coneStep_eq_zero_of_gt hβ h, zero_mul]
 
 theorem lensSwitch_deriv_nonneg {β β' : ℝ} (hβ : β < β') {x y : ℝ}
-    (h : 0 ≤ y ∨ β' < x ∨ x < β) : 0 ≤ deriv (coneStep β β') x * y := by
+    (h : 0 ≤ y ∨ β' < x ∨ x < β) : 0 ≤ deriv (timeCutoff β β') x * y := by
   rcases h with h | h | h
   · exact mul_nonneg (deriv_coneStep_nonneg hβ x) h
   · rw [deriv_coneStep_eq_zero_of_lt hβ h, zero_mul]
@@ -255,8 +256,8 @@ theorem exists_hasDerivAt_angleCornerOne_circ {a b β β' : ℝ} (hβ : β < β'
   have hψd := σ.hasDerivAt_psiOne_circ hψ
   have hsw := σ.hasDerivAt_lensSwitch_circOne β β' z
   have hsw' := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.lensSwitch_deriv_nonpos hβ hlam
-  set τ₀ := coneStep a b ‖z - σ.vertexOne‖ with hτ₀
-  set sw' := deriv (coneStep β β') (σ.wallSide 2 z) * ((σ.rotTwo z).re - Real.sin σ.θ₃)
+  set τ₀ := timeCutoff a b ‖z - σ.vertexOne‖ with hτ₀
+  set sw' := deriv (timeCutoff β β') (σ.wallSide 2 z) * ((σ.rotTwo z).re - Real.sin σ.θ₃)
   have hΘγ : HasDerivAt (fun t => σ.angleCornerOne a b β β' (circ σ.vertexOne z t))
       ((1 - τ₀) * (σ.p₁ * 1) + τ₀ * ((sw' * σ.angleOneAtOne z + σ.lensSwitch β β' z * d₁) +
         ((0 - sw') * σ.angleTwoAtOne z + (1 - σ.lensSwitch β β' z) * d₂))) 0 := by
@@ -345,7 +346,7 @@ theorem polar_pow {w : ℂ} (h : 0 < ‖w‖ + w.re) (p : ℕ) :
 theorem cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
     (hd : ‖z - σ.vertexOne‖ ≤ a) (hψ : z = σ.vertexOne ∨ 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
     σ.cornerOne a b β β' z = σ.apexOne z := by
-  have hτ : coneStep a b ‖z - σ.vertexOne‖ = 0 := coneStep_eq_zero hab hd
+  have hτ : timeCutoff a b ‖z - σ.vertexOne‖ = 0 := coneStep_eq_zero hab hd
   rcases hψ with h | h
   · subst h
     have hp := σ.one_le_p₁
@@ -374,7 +375,7 @@ theorem cornerOne_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β')
   simp only [sub_self, zero_mul, one_mul, zero_add, sub_zero, zero_div]
 
 theorem cornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
-    (h : coneStep a b ‖z - σ.vertexOne‖ = 0 ∨
+    (h : timeCutoff a b ‖z - σ.vertexOne‖ = 0 ∨
       (σ.lensSwitch β β' z = 1 ∧ σ.lensSwitch β β' (σ.refl 1 z) = 1)) :
     σ.cornerOne a b β β' (σ.refl 1 z) = conj (σ.cornerOne a b β β' z) := by
   have hn : ‖σ.refl 1 z - σ.vertexOne‖ = ‖z - σ.vertexOne‖ :=
@@ -390,7 +391,7 @@ theorem cornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
 
 theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (h1 : -Real.pi < 2 * σ.θ₁ - σ.psiOne z) (h2 : 2 * σ.θ₁ - σ.psiOne z < Real.pi)
-    (h : coneStep a b ‖z - σ.vertexOne‖ = 0 ∨
+    (h : timeCutoff a b ‖z - σ.vertexOne‖ = 0 ∨
       (σ.lensSwitch β β' z = 0 ∧ σ.lensSwitch β β' (σ.refl 2 z) = 0)) :
     σ.cornerOne a b β β' (σ.refl 2 z) = conj (σ.cornerOne a b β β' z) := by
   have hn : ‖σ.refl 2 z - σ.vertexOne‖ = ‖z - σ.vertexOne‖ :=
@@ -403,12 +404,12 @@ theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hψ : 0 < ‖σ.rotOne 
     · rw [h]
       linear_combination 2 * hp
     · rw [h3, h4]
-      linear_combination 2 * (1 - coneStep a b ‖z - σ.vertexOne‖) * hp
+      linear_combination 2 * (1 - timeCutoff a b ‖z - σ.vertexOne‖) * hp
   rw [cornerOne, cornerOne, hn, hΘ, exp_two_pi_sub, conj_polar]
 
 def angleCornerTwo (a b β β' : ℝ) (z : ℂ) : ℝ :=
-  (1 - coneStep a b ‖z - σ.vertexTwo‖) * (σ.p₂ * σ.psiTwo z) +
-    coneStep a b ‖z - σ.vertexTwo‖ * ((1 - σ.lensSwitch β β' z) * σ.angleTwoAtTwo z +
+  (1 - timeCutoff a b ‖z - σ.vertexTwo‖) * (σ.p₂ * σ.psiTwo z) +
+    timeCutoff a b ‖z - σ.vertexTwo‖ * ((1 - σ.lensSwitch β β' z) * σ.angleTwoAtTwo z +
       σ.lensSwitch β β' z * σ.angleZeroAtTwo z)
 
 def cornerTwo (a b β β' : ℝ) (z : ℂ) : ℂ :=
@@ -433,7 +434,7 @@ theorem contDiffAt_angleCornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ σ.d
     (hpos2 : 0 < σ.modTwo z + ((σ.bridgeTwo z).re + 3 / 2))
     (hpos0 : 0 < σ.modTwo z - ((σ.bridgeZero z).re + 3 / 2)) :
     ContDiffAt ℝ ∞ (σ.angleCornerTwo a b β β') z := by
-  have hτ : ContDiffAt ℝ ∞ (fun u => coneStep a b ‖u - σ.vertexTwo‖) z :=
+  have hτ : ContDiffAt ℝ ∞ (fun u => timeCutoff a b ‖u - σ.vertexTwo‖) z :=
     (contDiff_coneStep a b).contDiffAt.comp z
       (σ.contDiffAt_dist_vertexTwo (σ.ne_vertexTwo_of_mem_domTwo hz2))
   have hs := σ.contDiffAt_lensSwitch β β' z
@@ -455,7 +456,7 @@ theorem contDiffAt_cornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ σ.domTwo
 
 theorem hasDerivAt_lensSwitch_circTwo (β β' : ℝ) (z : ℂ) :
     HasDerivAt (fun t => σ.lensSwitch β β' (circ σ.vertexTwo z t))
-      (deriv (coneStep β β') (σ.wallSide 2 z) * (σ.rotTwo z).re) 0 := by
+      (deriv (timeCutoff β β') (σ.wallSide 2 z) * (σ.rotTwo z).re) 0 := by
   have hW := σ.hasDerivAt_wallSide_two_curve (hasDerivAt_circ σ.vertexTwo z)
   rw [σ.wall_deriv_two_two z] at hW
   have h := (hasDerivAt_coneStep β β' (σ.wallSide 2 (circ σ.vertexTwo z 0))).comp (0 : ℝ) hW
@@ -478,8 +479,8 @@ theorem exists_hasDerivAt_angleCornerTwo_circ {a b β β' : ℝ} (hβ : β < β'
   have hψd := σ.hasDerivAt_psiTwo_circ hψ
   have hsw := σ.hasDerivAt_lensSwitch_circTwo β β' z
   have hsw' := lensSwitch_deriv_nonneg hβ hlam
-  set τ₀ := coneStep a b ‖z - σ.vertexTwo‖ with hτ₀
-  set sw' := deriv (coneStep β β') (σ.wallSide 2 z) * (σ.rotTwo z).re
+  set τ₀ := timeCutoff a b ‖z - σ.vertexTwo‖ with hτ₀
+  set sw' := deriv (timeCutoff β β') (σ.wallSide 2 z) * (σ.rotTwo z).re
   have hΘγ : HasDerivAt (fun t => σ.angleCornerTwo a b β β' (circ σ.vertexTwo z t))
       ((1 - τ₀) * (σ.p₂ * 1) + τ₀ * (((0 - sw') * σ.angleTwoAtTwo z +
         (1 - σ.lensSwitch β β' z) * d₂) + (sw' * σ.angleZeroAtTwo z +
@@ -549,7 +550,7 @@ theorem det_fderiv_cornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤ 1)
 theorem cornerTwo_eq_apexTwo {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
     (hd : ‖z - σ.vertexTwo‖ ≤ a) (hψ : z = σ.vertexTwo ∨ 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
     σ.cornerTwo a b β β' z = σ.apexTwo z := by
-  have hτ : coneStep a b ‖z - σ.vertexTwo‖ = 0 := coneStep_eq_zero hab hd
+  have hτ : timeCutoff a b ‖z - σ.vertexTwo‖ = 0 := coneStep_eq_zero hab hd
   rcases hψ with h | h
   · subst h
     have hp := σ.one_le_p₂
@@ -578,7 +579,7 @@ theorem cornerTwo_eq_bridgeZero {a b β β' : ℝ} (hab : a < b) (hβ : β < β'
   simp only [sub_self, zero_mul, one_mul, zero_add, zero_div]
 
 theorem cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ}
-    (h : coneStep a b ‖z - σ.vertexTwo‖ = 0 ∨
+    (h : timeCutoff a b ‖z - σ.vertexTwo‖ = 0 ∨
       (σ.lensSwitch β β' z = 0 ∧ σ.lensSwitch β β' (σ.refl 2 z) = 0)) :
     σ.cornerTwo a b β β' (σ.refl 2 z) = conj (σ.cornerTwo a b β β' z) := by
   have hn : ‖σ.refl 2 z - σ.vertexTwo‖ = ‖z - σ.vertexTwo‖ :=
@@ -594,7 +595,7 @@ theorem cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ}
 
 theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ} (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
     (h1 : -Real.pi < 2 * σ.θ₂ - σ.psiTwo z) (h2 : 2 * σ.θ₂ - σ.psiTwo z < Real.pi)
-    (h : coneStep a b ‖z - σ.vertexTwo‖ = 0 ∨
+    (h : timeCutoff a b ‖z - σ.vertexTwo‖ = 0 ∨
       (σ.lensSwitch β β' z = 1 ∧ σ.lensSwitch β β' (σ.refl 0 z) = 1)) :
     σ.cornerTwo a b β β' (σ.refl 0 z) = conj (σ.cornerTwo a b β β' z) := by
   have hn : ‖σ.refl 0 z - σ.vertexTwo‖ = ‖z - σ.vertexTwo‖ :=
@@ -607,17 +608,17 @@ theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ} (hψ : 0 < ‖σ.rotTwo
     · rw [h]
       linear_combination 2 * hp
     · rw [h3, h4]
-      linear_combination 2 * (1 - coneStep a b ‖z - σ.vertexTwo‖) * hp
+      linear_combination 2 * (1 - timeCutoff a b ‖z - σ.vertexTwo‖) * hp
   rw [cornerTwo, cornerTwo, hn, hΘ, exp_two_pi_sub, conj_polar]
 
 def blendThree (w δ : ℝ) (z : ℂ) : ℝ :=
   w * (2 * discAngle z / σ.θ₃ - 1) + w / δ * (σ.canon 1 z - σ.canon 0 z)
 
-def nuThree (w δ : ℝ) (z : ℂ) : ℝ := coneStep (-w) w (σ.blendThree w δ z)
+def nuThree (w δ : ℝ) (z : ℂ) : ℝ := timeCutoff (-w) w (σ.blendThree w δ z)
 
 def angleCornerThree (a b w δ : ℝ) (z : ℂ) : ℝ :=
-  (1 - coneStep a b ‖z‖) * (Real.pi - σ.p₃ * discAngle z) +
-    coneStep a b ‖z‖ * ((1 - σ.nuThree w δ z) * σ.angleZeroAtThree z +
+  (1 - timeCutoff a b ‖z‖) * (Real.pi - σ.p₃ * discAngle z) +
+    timeCutoff a b ‖z‖ * ((1 - σ.nuThree w δ z) * σ.angleZeroAtThree z +
       σ.nuThree w δ z * σ.angleOneAtThree z)
 
 def cornerThree (a b w δ : ℝ) (z : ℂ) : ℂ :=
@@ -641,7 +642,7 @@ theorem contDiffAt_angleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ σ.d
     (hpos1 : 0 < σ.modThree z + (σ.bridgeOne z).re)
     (hpos0 : 0 < σ.modThree z - (σ.bridgeZero z).re) :
     ContDiffAt ℝ ∞ (σ.angleCornerThree a b w δ) z := by
-  have hτ : ContDiffAt ℝ ∞ (fun u : ℂ => coneStep a b ‖u‖) z :=
+  have hτ : ContDiffAt ℝ ∞ (fun u : ℂ => timeCutoff a b ‖u‖) z :=
     (contDiff_coneStep a b).contDiffAt.comp z
       (contDiffAt_norm ℝ (σ.ne_zero_of_mem_domOne hz1))
   have hν := σ.contDiffAt_nuThree w δ hψ (σ.ne_vertexOne_of_mem_domOne hz1)
@@ -733,7 +734,7 @@ theorem exists_hasDerivAt_angleCornerThree_circ {a b w δ : ℝ} (hw : 0 < w)
   obtain ⟨d₁, hd₁, h₁⟩ := σ.exists_hasDerivAt_angleOneAtThree hz1 hpos1
   obtain ⟨ν', hν', hν⟩ := σ.exists_hasDerivAt_nuThree hw hδ hψ h1 h2 hside
   have hψd := hasDerivAt_psiThree_circ hψ
-  set τ₀ := coneStep a b ‖z‖ with hτ₀
+  set τ₀ := timeCutoff a b ‖z‖ with hτ₀
   have hΘγ : HasDerivAt (fun t => σ.angleCornerThree a b w δ (circ 0 z t))
       ((1 - τ₀) * (0 - σ.p₃ * 1) + τ₀ * (((0 - ν') * σ.angleZeroAtThree z +
         (1 - σ.nuThree w δ z) * d₀) + (ν' * σ.angleOneAtThree z + σ.nuThree w δ z * d₁))) 0 := by
@@ -854,7 +855,7 @@ theorem cornerThree_eq_bridgeOne {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z 
   simp only [sub_self, zero_mul, one_mul, zero_add]
 
 theorem cornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
-    (h : coneStep a b ‖z‖ = 0 ∨ (σ.nuThree w δ z = 0 ∧ σ.nuThree w δ (σ.refl 0 z) = 0)) :
+    (h : timeCutoff a b ‖z‖ = 0 ∨ (σ.nuThree w δ z = 0 ∧ σ.nuThree w δ (σ.refl 0 z) = 0)) :
     σ.cornerThree a b w δ (σ.refl 0 z) = conj (σ.cornerThree a b w δ z) := by
   have hn : ‖σ.refl 0 z‖ = ‖z‖ := Complex.norm_conj z
   have hΘ : σ.angleCornerThree a b w δ (σ.refl 0 z) =
@@ -869,7 +870,7 @@ theorem cornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
 
 theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.re)
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi)
-    (h : coneStep a b ‖z‖ = 0 ∨ (σ.nuThree w δ z = 1 ∧ σ.nuThree w δ (σ.refl 1 z) = 1)) :
+    (h : timeCutoff a b ‖z‖ = 0 ∨ (σ.nuThree w δ z = 1 ∧ σ.nuThree w δ (σ.refl 1 z) = 1)) :
     σ.cornerThree a b w δ (σ.refl 1 z) = conj (σ.cornerThree a b w δ z) := by
   have hn : ‖σ.refl 1 z‖ = ‖z‖ := by
     have := σ.norm_refl_sub 1 z 0 σ.wallSide_one_zero
@@ -882,7 +883,7 @@ theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.r
     · rw [h]
       linear_combination (-2) * hp
     · rw [h3, h4]
-      linear_combination (-2) * (1 - coneStep a b ‖z‖) * hp
+      linear_combination (-2) * (1 - timeCutoff a b ‖z‖) * hp
   rw [cornerThree, cornerThree, hn, hΘ, conj_polar]
 
 end EuclidShape

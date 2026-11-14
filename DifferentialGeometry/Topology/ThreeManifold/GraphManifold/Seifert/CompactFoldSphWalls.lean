@@ -12,6 +12,7 @@ noncomputable section
 
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -135,34 +136,30 @@ theorem refl_eq_self_sph (i : Fin 3) {z : ℂ} (hz : z ∈ σ.reflChart i)
   · exact refl_two_eq_self_sph hs hw ((mem_reflChart_two_iff_sph hs).1 hz).1
 
 omit hs in
-variable (σ) in
-def sphReflNbhd (i : Fin 3) (W : Set ℂ) : Set ℂ := W ∩ σ.refl i ⁻¹' W
-
-omit hs in
-theorem sphReflNbhd_subset (i : Fin 3) (W : Set ℂ) : σ.sphReflNbhd i W ⊆ W := inter_subset_left
+theorem sphReflNbhd_subset (i : Fin 3) (W : Set ℂ) : HypFold.reflNbhd σ i W ⊆ W := inter_subset_left
 
 theorem isOpen_sphReflNbhd (i : Fin 3) {W : Set ℂ} (hW : IsOpen W) (hWc : W ⊆ σ.reflChart i) :
-    IsOpen (σ.sphReflNbhd i W) := by
-  simpa [sphReflNbhd] using
+    IsOpen (HypFold.reflNbhd σ i W) := by
+  simpa [HypFold.reflNbhd] using
     (DifferentialGeometry.Topology.isOpen_inter_preimage_of_involutive
       (isOpen_reflChart_sph hs i) (continuousOn_refl_sph hs i)
       (fun z hz => refl_refl_sph hs i hz) hW hWc).1
 
 theorem refl_mapsTo_sphReflNbhd (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) :
-    MapsTo (σ.refl i) (σ.sphReflNbhd i W) (σ.sphReflNbhd i W) := by
-  simpa [sphReflNbhd] using
+    MapsTo (σ.refl i) (HypFold.reflNbhd σ i W) (HypFold.reflNbhd σ i W) := by
+  simpa [HypFold.reflNbhd] using
     (DifferentialGeometry.Topology.mapsTo_inter_preimage_of_involutive
       (fun z hz => refl_refl_sph hs i hz) hWc)
 
 theorem mem_sphReflNbhd_of_wall (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) {z : ℂ}
-    (hzW : z ∈ W) (hw : σ.wallSide i z = 0) : z ∈ σ.sphReflNbhd i W := by
-  simpa [sphReflNbhd] using
+    (hzW : z ∈ W) (hw : σ.wallSide i z = 0) : z ∈ HypFold.reflNbhd σ i W := by
+  simpa [HypFold.reflNbhd] using
     (DifferentialGeometry.Topology.mem_inter_preimage_of_fixed hzW
       (refl_eq_self_sph hs i (hWc hzW) hw))
 
 omit hs in
 theorem sphReflNbhd_subset_reflChart (i : Fin 3) {W : Set ℂ} (hWc : W ⊆ σ.reflChart i) :
-    σ.sphReflNbhd i W ⊆ σ.reflChart i := fun _ hz => hWc hz.1
+    HypFold.reflNbhd σ i W ⊆ σ.reflChart i := fun _ hz => hWc hz.1
 
 omit hs in
 theorem sphCanon_eq_neg_tau {j : Fin 3} {z : ℂ} (h : σ.sphDist j z = 0) :
@@ -183,10 +180,10 @@ theorem norm_rotTwo_vertexOne_sph : ‖σ.rotTwo σ.vertexOne‖ = σ.sphTOneTwo
   rw [rotTwo_vertexOne_sph hs, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos (tOneTwo_pos_sph hs)]
 
-theorem norm_rotOne_zero_sph : ‖σ.rotOne 0‖ = σ.sphTOneThree := by
+theorem norm_rotOne_zero_sph : ‖σ.rotOne 0‖ = σ.sideTanOne := by
   rw [rotOne_zero_sph hs, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (tOneThree_pos_sph hs)]
 
-theorem norm_rotTwo_zero_sph : ‖σ.rotTwo 0‖ = σ.sphTTwoThree := by
+theorem norm_rotTwo_zero_sph : ‖σ.rotTwo 0‖ = σ.sideTanTwo := by
   rw [rotTwo_zero_sph hs, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_pos (tTwoThree_pos_sph hs)]
 
@@ -466,7 +463,7 @@ theorem sphSideTwo_ge_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wal
 omit hs in
 theorem sph_switch_cases {a b β β' d s s' : ℝ} (hab : a < b) (hβ : β < β')
     (h : d < a ∨ β' < s) (h' : d < a ∨ β' < s') :
-    coneStep a b d = 0 ∨ (coneStep β β' s = 1 ∧ coneStep β β' s' = 1) := by
+    timeCutoff a b d = 0 ∨ (timeCutoff β β' s = 1 ∧ timeCutoff β β' s' = 1) := by
   rcases h with h | h
   · exact Or.inl (coneStep_eq_zero hab h.le)
   rcases h' with h' | h'
@@ -574,7 +571,7 @@ def sphWallSet (G : Set ℂ) (P : SphFoldParams) : Fin 3 → Set ℂ
 
 variable (σ) in
 def sphWallNbhd (G : Set ℂ) (P : SphFoldParams) (i : Fin 3) : Set ℂ :=
-  σ.sphReflNbhd i (σ.sphWallSet G P i)
+  HypFold.reflNbhd σ i (σ.sphWallSet G P i)
 
 section Spherical
 

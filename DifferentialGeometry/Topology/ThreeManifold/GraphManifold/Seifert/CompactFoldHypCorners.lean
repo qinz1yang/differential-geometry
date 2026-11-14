@@ -13,20 +13,20 @@ noncomputable section
 
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff)
+open DifferentialGeometry.Geometry.Hyperbolic (canonForm)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
-def canonForm (τ ϖ : ℝ) : ℝ := (ϖ - τ) / (1 - ϖ * τ)
-
 def hypInnerRadial (p : ℕ) (a b τ ϖ : ℝ) : ℝ :=
-  (1 - coneStep a b ϖ) * ϖ ^ p / 2 +
-    coneStep a b ϖ * (3 / 2 + compactProfileSlope * canonForm τ ϖ)
+  (1 - timeCutoff a b ϖ) * ϖ ^ p / 2 +
+    timeCutoff a b ϖ * (3 / 2 + compactProfileSlope * canonForm τ ϖ)
 
 def hypOuterRadial (p : ℕ) (a b τ ϖ : ℝ) : ℝ :=
-  (1 - coneStep a b ϖ) * (7 / 2 - ϖ ^ p / 2) +
-    coneStep a b ϖ * (3 - compactProfileSlope * canonForm τ ϖ)
+  (1 - timeCutoff a b ϖ) * (7 / 2 - ϖ ^ p / 2) +
+    timeCutoff a b ϖ * (3 - compactProfileSlope * canonForm τ ϖ)
 
 theorem abs_canonForm_lt_one {τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ)
     (hϖ1 : ϖ < 1) : |canonForm τ ϖ| < 1 := by
@@ -57,7 +57,7 @@ theorem hypInnerRadial_pos {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : �
   have hp : 0 < ϖ ^ p / 2 := by positivity
   have := convex_comb_pos hτ0' hτ1' hp hR
   unfold hypInnerRadial
-  linarith [show (1 - coneStep a b ϖ) * ϖ ^ p / 2 = (1 - coneStep a b ϖ) * (ϖ ^ p / 2) by ring]
+  linarith [show (1 - timeCutoff a b ϖ) * ϖ ^ p / 2 = (1 - timeCutoff a b ϖ) * (ϖ ^ p / 2) by ring]
 
 theorem exists_hasDerivAt_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : ℝ} (hab : a < b)
     (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 < ϖ) (hϖ1 : ϖ < 1) :
@@ -68,9 +68,9 @@ theorem exists_hasDerivAt_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
   have h := (((hasDerivAt_const ϖ (1 : ℝ)).sub hτ).mul ((hasDerivAt_pow p ϖ).div_const 2)).add
     (hτ.mul ((hasDerivAt_const ϖ (3 / 2 : ℝ)).add (hc.const_mul compactProfileSlope)))
   have h' : HasDerivAt (hypInnerRadial p a b τ)
-      (deriv (coneStep a b) ϖ * (3 / 2 + compactProfileSlope * canonForm τ ϖ - ϖ ^ p / 2) +
-        ((1 - coneStep a b ϖ) * ((p : ℝ) * ϖ ^ (p - 1) / 2) +
-          coneStep a b ϖ * (compactProfileSlope * ((1 - τ ^ 2) / (1 - ϖ * τ) ^ 2)))) ϖ := by
+      (deriv (timeCutoff a b) ϖ * (3 / 2 + compactProfileSlope * canonForm τ ϖ - ϖ ^ p / 2) +
+        ((1 - timeCutoff a b ϖ) * ((p : ℝ) * ϖ ^ (p - 1) / 2) +
+          timeCutoff a b ϖ * (compactProfileSlope * ((1 - τ ^ 2) / (1 - ϖ * τ) ^ 2)))) ϖ := by
     convert h using 1
     · funext s
       simp only [hypInnerRadial, Pi.add_apply, Pi.mul_apply, Pi.sub_apply]
@@ -84,7 +84,7 @@ theorem exists_hasDerivAt_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hc1 := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
   have hϖp : ϖ ^ p ≤ 1 := pow_le_one₀ hϖ0.le hϖ1.le
-  have h1 : 0 ≤ deriv (coneStep a b) ϖ *
+  have h1 : 0 ≤ deriv (timeCutoff a b) ϖ *
       (3 / 2 + compactProfileSlope * canonForm τ ϖ - ϖ ^ p / 2) := by
     apply mul_nonneg hτ'
     unfold compactProfileSlope
@@ -120,9 +120,9 @@ theorem exists_hasDerivAt_hypOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
     ((hasDerivAt_pow p ϖ).div_const 2))).add (hτ.mul ((hasDerivAt_const ϖ (3 : ℝ)).sub
       (hc.const_mul compactProfileSlope)))
   have h' : HasDerivAt (hypOuterRadial p a b τ)
-      (deriv (coneStep a b) ϖ * ((3 - compactProfileSlope * canonForm τ ϖ) -
-        (7 / 2 - ϖ ^ p / 2)) + ((1 - coneStep a b ϖ) * -((p : ℝ) * ϖ ^ (p - 1) / 2) +
-          coneStep a b ϖ * -(compactProfileSlope * ((1 - τ ^ 2) / (1 - ϖ * τ) ^ 2)))) ϖ := by
+      (deriv (timeCutoff a b) ϖ * ((3 - compactProfileSlope * canonForm τ ϖ) -
+        (7 / 2 - ϖ ^ p / 2)) + ((1 - timeCutoff a b ϖ) * -((p : ℝ) * ϖ ^ (p - 1) / 2) +
+          timeCutoff a b ϖ * -(compactProfileSlope * ((1 - τ ^ 2) / (1 - ϖ * τ) ^ 2)))) ϖ := by
     convert h using 1
     · funext s
       simp only [hypOuterRadial, Pi.add_apply, Pi.mul_apply, Pi.sub_apply]
@@ -134,7 +134,7 @@ theorem exists_hasDerivAt_hypOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
   have hτ' := deriv_coneStep_nonneg hab ϖ
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hc1 := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
-  have h1 : deriv (coneStep a b) ϖ * ((3 - compactProfileSlope * canonForm τ ϖ) -
+  have h1 : deriv (timeCutoff a b) ϖ * ((3 - compactProfileSlope * canonForm τ ϖ) -
       (7 / 2 - ϖ ^ p / 2)) ≤ 0 := by
     rcases le_or_gt ϖ b with hdb | hdb
     · have hd1 : ϖ ^ p ≤ ϖ := pow_le_of_le_one hϖ0.le (by linarith) (by omega)
@@ -192,17 +192,17 @@ theorem cross_I_mul (N : ℂ) : N.re * (I * N).im - (I * N).re * N.im = ‖N‖ 
   ring
 
 theorem hasDerivAt_norm_mob_hrad {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1)
-    (hne : mob v z ≠ 0) :
-    HasDerivAt (fun t : ℝ => ‖mob v (z + t * hrad v z)‖) ‖mob v z‖ 0 := by
+    (hne : diskMoebius v z ≠ 0) :
+    HasDerivAt (fun t : ℝ => ‖diskMoebius v (z + t * hrad v z)‖) ‖diskMoebius v z‖ 0 := by
   have h := hasDerivAt_norm_comp (hasDerivAt_mob_hrad hv hz) (by simpa using hne)
   simp only [ofReal_zero, zero_mul, add_zero] at h
   refine h.congr_deriv ?_
   rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, ofReal_re]
-  have : ‖mob v z‖ ≠ 0 := norm_ne_zero_iff.2 hne
+  have : ‖diskMoebius v z‖ ≠ 0 := norm_ne_zero_iff.2 hne
   field_simp
 
 theorem lensForm_mob {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W‖ < 1) :
-    2 * (mob (t : ℂ) W).im / (1 - normSq (mob (t : ℂ) W)) = 2 * W.im / (1 - normSq W) := by
+    2 * (diskMoebius (t : ℂ) W).im / (1 - normSq (diskMoebius (t : ℂ) W)) = 2 * W.im / (1 - normSq W) := by
   have hne := Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW
   have hN : 0 < normSq (1 - (t : ℂ) * W) := normSq_pos.2 hne
   have hne' : 1 - conj (t : ℂ) * W ≠ 0 := by rwa [Complex.conj_ofReal]
@@ -212,7 +212,7 @@ theorem lensForm_mob {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W�
   have hW2 : 0 < 1 - normSq W := by have := normSq_lt_one_of_norm_lt hW; linarith
   have ht2 : 0 < 1 - t * t := by nlinarith only [ht0, ht1]
   rw [e2, eq_div_iff hW2.ne', div_mul_eq_mul_div, div_eq_iff (by positivity)]
-  rw [show (mob (t : ℂ) W).im = (1 - t ^ 2) * W.im / normSq (1 - (t : ℂ) * W) by
+  rw [show (diskMoebius (t : ℂ) W).im = (1 - t ^ 2) * W.im / normSq (1 - (t : ℂ) * W) by
     rw [eq_div_iff hN.ne', e1]]
   field_simp
 
@@ -220,15 +220,15 @@ variable (σ : CompactShape)
 
 def lensCoord (z : ℂ) : ℝ := 2 * (σ.rotTwo z).im / (1 - normSq (σ.rotTwo z))
 
-def lensSwitch (β β' : ℝ) (z : ℂ) : ℝ := coneStep β β' (lensCoord σ z)
+def lensSwitch (β β' : ℝ) (z : ℂ) : ℝ := timeCutoff β β' (lensCoord σ z)
 
 def psiOne (z : ℂ) : ℝ := discAngle (σ.rotOne z)
 
 def psiTwo (z : ℂ) : ℝ := discAngle (σ.rotTwo z)
 
 def angleCornerOne (a b β β' : ℝ) (z : ℂ) : ℝ :=
-  (1 - coneStep a b (hd σ 0 z)) * (σ.p₁ * psiOne σ z) +
-    coneStep a b (hd σ 0 z) * (lensSwitch σ β β' z * angleOneAtOne σ z +
+  (1 - timeCutoff a b (hd σ 0 z)) * (σ.p₁ * psiOne σ z) +
+    timeCutoff a b (hd σ 0 z) * (lensSwitch σ β β' z * angleOneAtOne σ z +
       (1 - lensSwitch σ β β' z) * angleTwoAtOne σ z)
 
 def cornerOne (a b β β' : ℝ) (z : ℂ) : ℂ :=
@@ -236,8 +236,8 @@ def cornerOne (a b β β' : ℝ) (z : ℂ) : ℂ :=
     exp ((angleCornerOne σ a b β β' z : ℂ) * I)
 
 def angleCornerTwo (a b β β' : ℝ) (z : ℂ) : ℝ :=
-  (1 - coneStep a b (hd σ 1 z)) * (σ.p₂ * psiTwo σ z) +
-    coneStep a b (hd σ 1 z) * ((1 - lensSwitch σ β β' z) * angleTwoAtTwo σ z +
+  (1 - timeCutoff a b (hd σ 1 z)) * (σ.p₂ * psiTwo σ z) +
+    timeCutoff a b (hd σ 1 z) * ((1 - lensSwitch σ β β' z) * angleTwoAtTwo σ z +
       lensSwitch σ β β' z * angleZeroAtTwo σ z)
 
 def cornerTwo (a b β β' : ℝ) (z : ℂ) : ℂ :=
@@ -247,11 +247,11 @@ def cornerTwo (a b β β' : ℝ) (z : ℂ) : ℂ :=
 def blendThree (w δ : ℝ) (z : ℂ) : ℝ :=
   w * (2 * discAngle z / σ.θ₃ - 1) + w / δ * (canon σ 1 z - canon σ 0 z)
 
-def nuThree (w δ : ℝ) (z : ℂ) : ℝ := coneStep (-w) w (blendThree σ w δ z)
+def nuThree (w δ : ℝ) (z : ℂ) : ℝ := timeCutoff (-w) w (blendThree σ w δ z)
 
 def angleCornerThree (a b w δ : ℝ) (z : ℂ) : ℝ :=
-  (1 - coneStep a b ‖z‖) * (Real.pi - σ.p₃ * discAngle z) +
-    coneStep a b ‖z‖ * ((1 - nuThree σ w δ z) * angleZeroAtThree σ z +
+  (1 - timeCutoff a b ‖z‖) * (Real.pi - σ.p₃ * discAngle z) +
+    timeCutoff a b ‖z‖ * ((1 - nuThree σ w δ z) * angleZeroAtThree σ z +
       nuThree σ w δ z * angleOneAtThree σ z)
 
 def cornerThree (a b w δ : ℝ) (z : ℂ) : ℂ :=
@@ -266,7 +266,7 @@ variable (h : σ.curv = .hyperbolic)
 include h
 
 theorem contDiffAt_rotOne {z : ℂ} (hz : ‖z‖ < 1) : ContDiffAt ℝ ∞ σ.rotOne z := by
-  have e : σ.rotOne = fun u => -exp (-((σ.θ₃ : ℂ) * I)) * mob σ.vertexOne u :=
+  have e : σ.rotOne = fun u => -exp (-((σ.θ₃ : ℂ) * I)) * diskMoebius σ.vertexOne u :=
     funext (rotOne_eq_mul_mob h)
   rw [e]
   exact contDiffAt_const.mul (contDiffAt_mob (one_sub_conj_mul_ne_zero
@@ -282,8 +282,8 @@ theorem lensCoord_eq_rotOne {z : ℂ} (hz : ‖z‖ < 1) :
     lensCoord σ z = -(2 * (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im /
       (1 - normSq (σ.rotOne z))) := by
   have e := exp_neg_mul_rotOne h hz
-  have hn : normSq (σ.rotOne z) = normSq (mob (sideOneTwo σ : ℂ) (σ.rotTwo z)) := by
-    rw [← normSq_neg (mob _ _), ← e, map_mul, Complex.normSq_eq_norm_sq (exp _),
+  have hn : normSq (σ.rotOne z) = normSq (diskMoebius (σ.sphTOneTwo : ℂ) (σ.rotTwo z)) := by
+    rw [← normSq_neg (diskMoebius _ _), ← e, map_mul, Complex.normSq_eq_norm_sq (exp _),
       show -((σ.θ₁ : ℂ) * I) = ((-σ.θ₁ : ℝ) : ℂ) * I by push_cast; ring,
       _root_.Complex.norm_exp_ofReal_mul_I]
     ring
@@ -446,7 +446,7 @@ theorem contDiffAt_angleCornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ domO
     (hpos2 : 0 < modOne σ z - ((bridgeTwo σ z).re - 3 / 2)) :
     ContDiffAt ℝ ∞ (angleCornerOne σ a b β β') z := by
   have hz := norm_lt_one_of_domOneThree hz1
-  have hτ : ContDiffAt ℝ ∞ (fun u => coneStep a b (hd σ 0 u)) z :=
+  have hτ : ContDiffAt ℝ ∞ (fun u => timeCutoff a b (hd σ 0 u)) z :=
     (contDiff_coneStep a b).contDiffAt.comp z
       (contDiffAt_hd h 0 hz (hd_ne_zero_of_domOneThree h hz1).2)
   have hs : ContDiffAt ℝ ∞ (lensSwitch σ β β') z :=
@@ -496,7 +496,7 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
     (0 : ℝ) hL
   rw [hcirc_zero hv1 hz] at hsw
   have hden : 0 < 1 - normSq (σ.rotOne z) := by linarith [normSq_rotOne_lt_one h hz]
-  set sw' := deriv (coneStep β β') (lensCoord σ z) *
+  set sw' := deriv (timeCutoff β β') (lensCoord σ z) *
     -(2 * (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re / (1 - normSq (σ.rotOne z))) with hsw'
   have hsw0 : sw' ≤ 0 := by
     apply EuclidShape.lensSwitch_deriv_nonpos hβ
@@ -507,7 +507,7 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
       linarith
     · exact Or.inr (Or.inl hl)
     · exact Or.inr (Or.inr hl)
-  set τ₀ := coneStep a b (hd σ 0 z) with hτ₀
+  set τ₀ := timeCutoff a b (hd σ 0 z) with hτ₀
   have hΘγ : HasDerivAt (fun t => angleCornerOne σ a b β β' (hcirc σ.vertexOne z t))
       ((1 - τ₀) * (σ.p₁ * 1) + τ₀ * ((sw' * angleOneAtOne σ z + lensSwitch σ β β' z * d₁) +
         ((0 - sw') * angleTwoAtOne σ z + (1 - lensSwitch σ β β' z) * d₂))) 0 := by
@@ -579,7 +579,7 @@ theorem det_fderiv_cornerOne_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β
     (contDiffAt_angleCornerOne h a b β β' hz1 hz2 hψ hpos1 hpos2).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), hd σ 0 (hcirc σ.vertexOne z t) = hd σ 0 z :=
     Eventually.of_forall fun t => hd_hcirc h 0 hz t
-  have hm0 : mob σ.vertexOne z ≠ 0 := norm_ne_zero_iff.1 hne
+  have hm0 : diskMoebius σ.vertexOne z ≠ 0 := norm_ne_zero_iff.1 hne
   have hρN : HasDerivAt (fun t : ℝ => hd σ 0 (z + t * hrad σ.vertexOne z)) (hd σ 0 z) 0 :=
     hasDerivAt_norm_mob_hrad hv1 hz hm0
   have key := det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ))
@@ -599,12 +599,12 @@ theorem norm_rotOne_eq_hd (z : ℂ) : ‖σ.rotOne z‖ = hd σ 0 z := norm_rotO
 theorem cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
     (hd : hd σ 0 z ≤ a) (hψ : z = σ.vertexOne ∨ 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
     cornerOne σ a b β β' z = 3 / 2 + σ.rotOne z ^ σ.p₁ / 2 := by
-  have hτ : coneStep a b (HypFold.hd σ 0 z) = 0 := coneStep_eq_zero hab hd
+  have hτ : timeCutoff a b (HypFold.hd σ 0 z) = 0 := coneStep_eq_zero hab hd
   rcases hψ with hz | hz
   · subst hz
     have hp := one_le_p₁ (σ := σ)
     have h0 : HypFold.hd σ 0 σ.vertexOne = 0 := by
-      change ‖mob σ.vertexOne σ.vertexOne‖ = 0
+      change ‖diskMoebius σ.vertexOne σ.vertexOne‖ = 0
       rw [mob_self, norm_zero]
     have hr : σ.rotOne σ.vertexOne = 0 := by rw [rotOne_eq_mul_mob h, mob_self, mul_zero]
     rw [cornerOne, hypInnerRadial, h0, coneStep_eq_zero hab ha, hr]
@@ -677,7 +677,7 @@ theorem contDiffAt_angleCornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ domO
     (hpos0 : 0 < modTwo σ z - ((bridgeZero σ z).re + 3 / 2)) :
     ContDiffAt ℝ ∞ (angleCornerTwo σ a b β β') z := by
   have hz := norm_lt_one_of_domOneTwo hz2
-  have hτ : ContDiffAt ℝ ∞ (fun u => coneStep a b (hd σ 1 u)) z :=
+  have hτ : ContDiffAt ℝ ∞ (fun u => timeCutoff a b (hd σ 1 u)) z :=
     (contDiff_coneStep a b).contDiffAt.comp z
       (contDiffAt_hd h 1 hz (hd_ne_zero_of_domOneTwo h hz2).1)
   have hs : ContDiffAt ℝ ∞ (lensSwitch σ β β') z :=
@@ -726,7 +726,7 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
     (0 : ℝ) hL
   rw [hcirc_zero hv2 hz] at hsw
   have hden : 0 < 1 - normSq (σ.rotTwo z) := by linarith [normSq_rotTwo_lt_one h hz]
-  set sw' := deriv (coneStep β β') (lensCoord σ z) *
+  set sw' := deriv (timeCutoff β β') (lensCoord σ z) *
     (2 * (σ.rotTwo z).re / (1 - normSq (σ.rotTwo z))) with hsw'
   have hsw0 : 0 ≤ sw' := by
     apply EuclidShape.lensSwitch_deriv_nonneg hβ
@@ -734,7 +734,7 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
     · exact Or.inl (div_nonneg (by linarith) hden.le)
     · exact Or.inr (Or.inl hl)
     · exact Or.inr (Or.inr hl)
-  set τ₀ := coneStep a b (hd σ 1 z) with hτ₀
+  set τ₀ := timeCutoff a b (hd σ 1 z) with hτ₀
   have hΘγ : HasDerivAt (fun t => angleCornerTwo σ a b β β' (hcirc σ.vertexTwo z t))
       ((1 - τ₀) * (σ.p₂ * 1) + τ₀ * (((0 - sw') * angleTwoAtTwo σ z +
         (1 - lensSwitch σ β β' z) * d₂) + (sw' * angleZeroAtTwo σ z +
@@ -805,7 +805,7 @@ theorem det_fderiv_cornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β
     (contDiffAt_angleCornerTwo h a b β β' hz2 hz0 hpos2 hpos0).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), hd σ 1 (hcirc σ.vertexTwo z t) = hd σ 1 z :=
     Eventually.of_forall fun t => hd_hcirc h 1 hz t
-  have hm0 : mob σ.vertexTwo z ≠ 0 := norm_ne_zero_iff.1 hne
+  have hm0 : diskMoebius σ.vertexTwo z ≠ 0 := norm_ne_zero_iff.1 hne
   have hρN : HasDerivAt (fun t : ℝ => hd σ 1 (z + t * hrad σ.vertexTwo z)) (hd σ 1 z) 0 :=
     hasDerivAt_norm_mob_hrad hv2 hz hm0
   have key := det_fderiv_polar (c := ((-(3 / 2) : ℝ) : ℂ))
@@ -825,12 +825,12 @@ theorem norm_rotTwo_eq_hd (z : ℂ) : ‖σ.rotTwo z‖ = hd σ 1 z := norm_rotT
 theorem cornerTwo_eq_apexTwo {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
     (hd : hd σ 1 z ≤ a) (hψ : z = σ.vertexTwo ∨ 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
     cornerTwo σ a b β β' z = -(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2 := by
-  have hτ : coneStep a b (HypFold.hd σ 1 z) = 0 := coneStep_eq_zero hab hd
+  have hτ : timeCutoff a b (HypFold.hd σ 1 z) = 0 := coneStep_eq_zero hab hd
   rcases hψ with hz | hz
   · subst hz
     have hp := one_le_p₂ (σ := σ)
     have h0 : HypFold.hd σ 1 σ.vertexTwo = 0 := by
-      change ‖mob σ.vertexTwo σ.vertexTwo‖ = 0
+      change ‖diskMoebius σ.vertexTwo σ.vertexTwo‖ = 0
       rw [mob_self, norm_zero]
     have hr : σ.rotTwo σ.vertexTwo = 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h
     rw [cornerTwo, hypInnerRadial, h0, coneStep_eq_zero hab ha, hr]
@@ -896,7 +896,7 @@ theorem contDiffAt_angleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ domO
   have hz := norm_lt_one_of_domOneThree hz1
   have hv1 := hd_ne_zero_of_domOneThree h hz1
   have hv0 := hd_ne_zero_of_domZeroThree h hz0
-  have hτ : ContDiffAt ℝ ∞ (fun u : ℂ => coneStep a b ‖u‖) z :=
+  have hτ : ContDiffAt ℝ ∞ (fun u : ℂ => timeCutoff a b ‖u‖) z :=
     (contDiff_coneStep a b).contDiffAt.comp z (contDiffAt_norm ℝ (norm_ne_zero_iff.1 hv1.1))
   have hν := contDiffAt_nuThree h w δ hz hψ hv1.2 hv0.2
   exact ((contDiffAt_const.sub hτ).mul (contDiffAt_const.sub (contDiffAt_const.mul
@@ -934,10 +934,10 @@ theorem exists_hasDerivAt_nuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : 
       rw [one_mul, mob_zero_left, ofReal_zero, zero_mul, Complex.exp_zero, mul_one]; rfl)
   obtain ⟨c₀, hc₀, hC0⟩ := exists_hasDerivAt_canon_hcirc h 0 (u := 1) norm_one h00 hz h1
     (sideOneThree_pos h) (α := σ.θ₃) (by rw [one_mul, mob_zero_left]; rfl)
-  have e1 : (exp (-(((0 : ℝ) : ℂ) * I)) * (1 * mob 0 z)).im = σ.wallSide 0 z := by
+  have e1 : (exp (-(((0 : ℝ) : ℂ) * I)) * (1 * diskMoebius 0 z)).im = σ.wallSide 0 z := by
     rw [one_mul, mob_zero_left, ofReal_zero, zero_mul, neg_zero, Complex.exp_zero, one_mul]
     rfl
-  have e0 : (exp (-((σ.θ₃ : ℂ) * I)) * (1 * mob 0 z)).im = -σ.wallSide 1 z := by
+  have e0 : (exp (-((σ.θ₃ : ℂ) * I)) * (1 * diskMoebius 0 z)).im = -σ.wallSide 1 z := by
     rw [one_mul, mob_zero_left, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im, neg_neg]
   rw [e1] at hC1
   rw [e0] at hC0
@@ -977,7 +977,7 @@ theorem exists_hasDerivAt_angleCornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 
   obtain ⟨d₁, hd₁, h₁⟩ := exists_hasDerivAt_angleOneAtThree h hz1 hpos1
   obtain ⟨ν', hν', hν⟩ := exists_hasDerivAt_nuThree h hw hδ hz hψ hv1.2 hv0.2 hside
   have hψd := hasDerivAt_psiThree_hcirc hψ
-  set τ₀ := coneStep a b ‖z‖ with hτ₀
+  set τ₀ := timeCutoff a b ‖z‖ with hτ₀
   have hΘγ : HasDerivAt (fun t => angleCornerThree σ a b w δ (hcirc 0 z t))
       ((1 - τ₀) * (0 - σ.p₃ * 1) + τ₀ * (((0 - ν') * angleZeroAtThree σ z +
         (1 - nuThree σ w δ z) * d₀) + (ν' * angleOneAtThree σ z + nuThree σ w δ z * d₁))) 0 := by
@@ -1042,7 +1042,7 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
     (contDiffAt_angleCornerThree h a b w δ hz1 hz0 hψ hpos1 hpos0).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖hcirc 0 z t‖ = ‖z‖ :=
     Eventually.of_forall fun t => by rw [hcirc_zero_left, norm_mul_exp_I_sph]
-  have hm0 : mob 0 z ≠ 0 := by rwa [mob_zero_left]
+  have hm0 : diskMoebius 0 z ≠ 0 := by rwa [mob_zero_left]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * hrad 0 z‖) ‖z‖ 0 := by
     have := hasDerivAt_norm_mob_hrad h00 hz hm0
     simp only [mob_zero_left] at this

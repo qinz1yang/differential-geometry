@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldProfile
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 
 @[expose] public section
 
@@ -11,50 +12,49 @@ noncomputable section
 
 open Filter
 open scoped ContDiff Topology
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-def coneStep (a b t : ℝ) : ℝ := Real.smoothTransition ((t - a) / (b - a))
 
 section Step
 
 variable {a b : ℝ}
 
-theorem coneStep_eq_zero (hab : a < b) {t : ℝ} (ht : t ≤ a) : coneStep a b t = 0 :=
+theorem coneStep_eq_zero (hab : a < b) {t : ℝ} (ht : t ≤ a) : timeCutoff a b t = 0 :=
   Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg (by linarith)
     (by linarith))
 
-theorem coneStep_eq_one (hab : a < b) {t : ℝ} (ht : b ≤ t) : coneStep a b t = 1 :=
+theorem coneStep_eq_one (hab : a < b) {t : ℝ} (ht : b ≤ t) : timeCutoff a b t = 1 :=
   Real.smoothTransition.one_of_one_le (by rw [le_div_iff₀ (by linarith)]; linarith)
 
-theorem coneStep_nonneg (a b t : ℝ) : 0 ≤ coneStep a b t := Real.smoothTransition.nonneg _
+theorem coneStep_nonneg (a b t : ℝ) : 0 ≤ timeCutoff a b t := Real.smoothTransition.nonneg _
 
-theorem coneStep_le_one (a b t : ℝ) : coneStep a b t ≤ 1 := Real.smoothTransition.le_one _
+theorem coneStep_le_one (a b t : ℝ) : timeCutoff a b t ≤ 1 := Real.smoothTransition.le_one _
 
-theorem monotone_coneStep (hab : a < b) : Monotone (coneStep a b) := fun s t hst =>
+theorem monotone_coneStep (hab : a < b) : Monotone (timeCutoff a b) := fun s t hst =>
   Real.smoothTransition.monotone (div_le_div_of_nonneg_right (by linarith) (by linarith))
 
-theorem contDiff_coneStep (a b : ℝ) : ContDiff ℝ ∞ (coneStep a b) :=
+theorem contDiff_coneStep (a b : ℝ) : ContDiff ℝ ∞ (timeCutoff a b) :=
   Real.smoothTransition.contDiff.comp (by fun_prop)
 
 theorem hasDerivAt_coneStep (a b t : ℝ) :
-    HasDerivAt (coneStep a b) (deriv (coneStep a b) t) t :=
+    HasDerivAt (timeCutoff a b) (deriv (timeCutoff a b) t) t :=
   ((contDiff_coneStep a b).differentiable (by simp) t).hasDerivAt
 
-theorem deriv_coneStep_nonneg (hab : a < b) (t : ℝ) : 0 ≤ deriv (coneStep a b) t :=
+theorem deriv_coneStep_nonneg (hab : a < b) (t : ℝ) : 0 ≤ deriv (timeCutoff a b) t :=
   (monotone_coneStep hab).deriv_nonneg
 
 theorem deriv_coneStep_eq_zero_of_lt (hab : a < b) {t : ℝ} (ht : b < t) :
-    deriv (coneStep a b) t = 0 := by
-  have h : coneStep a b =ᶠ[𝓝 t] fun _ => 1 := by
+    deriv (timeCutoff a b) t = 0 := by
+  have h : timeCutoff a b =ᶠ[𝓝 t] fun _ => 1 := by
     filter_upwards [Ioi_mem_nhds ht] with s hs
     exact coneStep_eq_one hab (le_of_lt hs)
   rw [h.deriv_eq]
   simp
 
 theorem deriv_coneStep_eq_zero_of_gt (hab : a < b) {t : ℝ} (ht : t < a) :
-    deriv (coneStep a b) t = 0 := by
-  have h : coneStep a b =ᶠ[𝓝 t] fun _ => 0 := by
+    deriv (timeCutoff a b) t = 0 := by
+  have h : timeCutoff a b =ᶠ[𝓝 t] fun _ => 0 := by
     filter_upwards [Iio_mem_nhds ht] with s hs
     exact coneStep_eq_zero hab (le_of_lt hs)
   rw [h.deriv_eq]
@@ -73,7 +73,7 @@ end Step
 def outerTarget (K Y₂ y : ℝ) : ℝ := Real.sqrt K - (Real.sqrt K - Y₂) * (1 + Y₂) / (1 + y)
 
 def outerReparam (K Y₁ Y₂ y : ℝ) : ℝ :=
-  (1 - coneStep Y₁ Y₂ y) * y + coneStep Y₁ Y₂ y * outerTarget K Y₂ y
+  (1 - timeCutoff Y₁ Y₂ y) * y + timeCutoff Y₁ Y₂ y * outerTarget K Y₂ y
 
 def outerProfile (K Y₁ Y₂ y : ℝ) : ℝ := 3 / 2 + coneProfile K (outerReparam K Y₁ Y₂ y)
 
@@ -158,7 +158,7 @@ theorem exists_hasDerivAt_outerReparam (hK : Real.sqrt K ≤ 1 / 2) (hY₁ : 0 �
     positivity
   have hc := convex_comb_pos (coneStep_nonneg Y₁ Y₂ y) (coneStep_le_one Y₁ Y₂ y)
     (show (0 : ℝ) < 1 by norm_num) ht'
-  have hm : 0 ≤ deriv (coneStep Y₁ Y₂) y * (outerTarget K Y₂ y - y) := by
+  have hm : 0 ≤ deriv (timeCutoff Y₁ Y₂) y * (outerTarget K Y₂ y - y) := by
     rcases le_or_gt y Y₂ with h | h
     · exact mul_nonneg hτ0 (by linarith [le_outerTarget hK hY₂0 hY₂ hy h])
     · rw [deriv_coneStep_eq_zero_of_lt hY h, zero_mul]

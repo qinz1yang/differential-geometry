@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedStandard
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedTube
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -94,12 +95,6 @@ namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
-
-theorem eq_of_mem_piece' {x : T.cutCarrier.Carrier} {i i' : Fin T.components.count}
-    (hi : x ∈ T.components.piece i) (hi' : x ∈ T.components.piece i') : i = i' := by
-  by_contra h
-  exact (T.components.disjoint h).le_bot ⟨hi, hi'⟩
-
 section PieceChart
 
 variable (i : Fin T.components.count) {k : ℕ} (B : PlanarBase.{u} k)
@@ -147,7 +142,7 @@ theorem pieceChart_ne {i' : Fin T.components.count} (hii : i ≠ i') {k' : ℕ} 
   have h1 := (Θ (g q.1, q.2)).property
   have h2 := (Θ' (g' q'.1, q'.2)).property
   rw [← e] at h2
-  exact hii (T.eq_of_mem_piece' h1 h2)
+  exact hii (T.piece_eq_of_mem h1 h2)
 
 theorem cutMap_ne_pieceChart {y : T.cutCarrier.Carrier}
     (hy : y ∈ T.cutCarrier.model.boundary T.cutCarrier.Carrier) {q : ℂ × Circle}

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentDomain
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -294,8 +295,6 @@ variable (σ : ConeShape)
 
 def openTarget : Set ℂ := {u | ‖u‖ < 3 ∧ 0 < u.im ∧ (σ.θ₂ = 0 → 1 / 2 < ‖u + 3 / 2‖)}
 
-def triangleInterior : Set ℂ := {z | 0 < z.im ∧ ∀ i, 0 < σ.wallSide i z}
-
 theorem continuous_wallSide (i : Fin 3) : Continuous (σ.wallSide i) := by
   fin_cases i
   · exact Complex.continuous_re
@@ -303,36 +302,36 @@ theorem continuous_wallSide (i : Fin 3) : Continuous (σ.wallSide i) := by
   · change Continuous fun z : ℂ => (z.re - σ.centre) ^ 2 + z.im ^ 2 - 1 / 16
     fun_prop
 
-theorem isOpen_triangleInterior : IsOpen σ.triangleInterior := by
-  have : σ.triangleInterior = {z | 0 < z.im} ∩ ⋂ i, {z | 0 < σ.wallSide i z} := by
+theorem isOpen_triangleInterior : IsOpen σ.patchInt := by
+  have : σ.patchInt = {z | 0 < z.im} ∩ ⋂ i, {z | 0 < σ.wallSide i z} := by
     ext z
-    simp [triangleInterior]
+    simp [patchInt]
   rw [this]
   exact (isOpen_lt continuous_const Complex.continuous_im).inter
     (isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (σ.continuous_wallSide i))
 
-theorem triangleInterior_subset : σ.triangleInterior ⊆ σ.triangle :=
+theorem triangleInterior_subset : σ.patchInt ⊆ σ.triangle :=
   fun _ hz => ⟨hz.1, fun i => (hz.2 i).le⟩
 
 theorem exists_wall_of_not_mem_interior {z : ℂ} (hz : z ∈ σ.triangle)
-    (hz' : z ∉ σ.triangleInterior) : ∃ i, σ.wallSide i z = 0 := by
+    (hz' : z ∉ σ.patchInt) : ∃ i, σ.wallSide i z = 0 := by
   by_contra hc
   push Not at hc
   exact hz' ⟨hz.1, fun i => lt_of_le_of_ne (hz.2 i) (Ne.symm (hc i))⟩
 
-theorem vertexOne_not_mem_triangleInterior : σ.vertexOne ∉ σ.triangleInterior := fun h => by
+theorem vertexOne_not_mem_triangleInterior : σ.vertexOne ∉ σ.patchInt := fun h => by
   have := h.2 1
   change 0 < σ.width - σ.vertexOne.re at this
   rw [vertexOne_re] at this
   linarith
 
-theorem vertexTwo_not_mem_triangleInterior : σ.vertexTwo ∉ σ.triangleInterior := fun h => by
+theorem vertexTwo_not_mem_triangleInterior : σ.vertexTwo ∉ σ.patchInt := fun h => by
   have := h.2 0
   change 0 < σ.vertexTwo.re at this
   rw [vertexTwo_re] at this
   linarith
 
-theorem centre_mem_triangleInterior : (⟨σ.width / 2, 1⟩ : ℂ) ∈ σ.triangleInterior := by
+theorem centre_mem_triangleInterior : (⟨σ.width / 2, 1⟩ : ℂ) ∈ σ.patchInt := by
   have hW := σ.width_pos
   refine ⟨by change (0 : ℝ) < 1; norm_num, fun i => ?_⟩
   fin_cases i
@@ -498,7 +497,7 @@ variable {U : Set ℂ} {f : ℂ → ℂ}
 theorem isOpen_image_triangleInterior (hU : IsOpen U) (hTU : σ.triangle ⊆ U)
     (hf : ContDiffOn ℝ ∞ f U)
     (hdet : ∀ z ∈ U, z ≠ σ.vertexOne → z ≠ σ.vertexTwo → (fderiv ℝ f z).det ≠ 0) :
-    IsOpen (f '' σ.triangleInterior) := by
+    IsOpen (f '' σ.patchInt) := by
   rw [isOpen_iff_mem_nhds]
   rintro _ ⟨z, hz, rfl⟩
   have hzU := hTU (σ.triangleInterior_subset hz)
@@ -507,9 +506,9 @@ theorem isOpen_image_triangleInterior (hU : IsOpen U) (hTU : σ.triangle ⊆ U)
     (hdet z hzU (fun h => σ.vertexOne_not_mem_triangleInterior (h ▸ hz))
       (fun h => σ.vertexTwo_not_mem_triangleInterior (h ▸ hz)))
 
-theorem mapsTo_triangleInterior_openTarget (hopen : IsOpen (f '' σ.triangleInterior))
+theorem mapsTo_triangleInterior_openTarget (hopen : IsOpen (f '' σ.patchInt))
     (hmaps : Set.MapsTo f σ.triangle σ.basePlus) :
-    Set.MapsTo f σ.triangleInterior σ.openTarget := by
+    Set.MapsTo f σ.patchInt σ.openTarget := by
   intro z hz
   have hfz := hmaps (σ.triangleInterior_subset hz)
   refine ⟨hfz.1, lt_of_le_of_ne hfz.2.1 fun h0 => ?_, hfz.2.2⟩
@@ -530,7 +529,7 @@ theorem closure_image_inter_subset (hTU : σ.triangle ⊆ U) (hf : ContDiffOn �
     (hinf : ∀ ε > 0, ∃ Y : ℝ, ∀ z ∈ σ.triangle, Y < z.im → 3 - ε < ‖f z‖)
     (hzero : σ.θ₂ = 0 → ∀ ε > 0, ∃ δ > 0, ∀ z ∈ σ.triangle, ‖z‖ < δ →
       ‖f z + 3 / 2‖ < 1 / 2 + ε) :
-    closure (f '' σ.triangleInterior) ∩ σ.openTarget ⊆ f '' σ.triangleInterior := by
+    closure (f '' σ.patchInt) ∩ σ.openTarget ⊆ f '' σ.patchInt := by
   rintro v ⟨hvc, hv3, hvim, hvh⟩
   obtain ⟨Y, hY⟩ := hinf ((3 - ‖v‖) / 2) (by linarith)
   set s := (‖v + 3 / 2‖ + 1 / 2) / 2 with hs
@@ -574,13 +573,13 @@ theorem closure_image_inter_subset (hTU : σ.triangle ⊆ U) (hf : ContDiffOn �
   have hcomp : IsCompact (f '' K) :=
     (σ.isCompact_truncation Y δ hδ0).image_of_continuousOn
       (hf.continuousOn.mono fun z hz => hTU hz.1)
-  have hv1 : v ∈ closure (N ∩ f '' σ.triangleInterior) := hNo.inter_closure ⟨hvN, hvc⟩
+  have hv1 : v ∈ closure (N ∩ f '' σ.patchInt) := hNo.inter_closure ⟨hvN, hvc⟩
   have hv2 : v ∈ f '' K := by
     refine hcomp.isClosed.closure_subset (closure_mono ?_ hv1)
     rintro _ ⟨hwN, z, hz, rfl⟩
     exact ⟨z, hKmem z (σ.triangleInterior_subset hz) hwN, rfl⟩
   obtain ⟨z, hzK, rfl⟩ := hv2
-  by_cases hzI : z ∈ σ.triangleInterior
+  by_cases hzI : z ∈ σ.patchInt
   · exact ⟨z, hzI, rfl⟩
   · obtain ⟨i, hi⟩ := σ.exists_wall_of_not_mem_interior hzK.1 hzI
     have := hreal i z hzK.1 hi
@@ -594,9 +593,9 @@ theorem openTarget_subset_image (hU : IsOpen U) (hTU : σ.triangle ⊆ U)
     (hinf : ∀ ε > 0, ∃ Y : ℝ, ∀ z ∈ σ.triangle, Y < z.im → 3 - ε < ‖f z‖)
     (hzero : σ.θ₂ = 0 → ∀ ε > 0, ∃ δ > 0, ∀ z ∈ σ.triangle, ‖z‖ < δ →
       ‖f z + 3 / 2‖ < 1 / 2 + ε) :
-    σ.openTarget ⊆ f '' σ.triangleInterior := by
+    σ.openTarget ⊆ f '' σ.patchInt := by
   have hopen := isOpen_image_triangleInterior hU hTU hf hdet
-  have hne : (σ.openTarget ∩ f '' σ.triangleInterior).Nonempty :=
+  have hne : (σ.openTarget ∩ f '' σ.patchInt).Nonempty :=
     ⟨_, mapsTo_triangleInterior_openTarget hopen hmaps σ.centre_mem_triangleInterior,
       _, σ.centre_mem_triangleInterior, rfl⟩
   exact σ.isPreconnected_openTarget.subset_of_closure_inter_subset hopen hne

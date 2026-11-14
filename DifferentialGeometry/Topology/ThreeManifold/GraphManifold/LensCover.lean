@@ -15,6 +15,7 @@ open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
+open DifferentialGeometry.Circle (circleRootOf)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -31,8 +32,6 @@ theorem unitOf_circle_mul (u : Circle) {z : ℂ} (hz : z ≠ 0) :
   rw [Circle.coe_mul, coe_unitOf (mul_ne_zero (Circle.coe_ne_zero u) hz), coe_unitOf hz,
     norm_circle_mul, Complex.real_smul, Complex.real_smul]
   ring
-
-def circleRootOf (p : ℕ) (t : Circle) : Circle := Circle.exp (Complex.arg (t : ℂ) / p)
 
 theorem circleRootOf_pow (p : ℕ) [NeZero p] (t : Circle) : circleRootOf p t ^ p = t :=
   DifferentialGeometry.Circle.circleRootOf_pow p t

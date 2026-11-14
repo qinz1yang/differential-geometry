@@ -154,12 +154,6 @@ def foldExt (f : ℂ → ℂ) (z : ℂ) : ℂ := if 0 ≤ z.re then f z else con
 theorem refl_zero_refl_zero (z : ℂ) : σ.refl 0 (σ.refl 0 z) = z := by
   simp [ConeShape.refl]
 
-theorem refl_zero_re (z : ℂ) : (σ.refl 0 z).re = -z.re := by
-  simp [ConeShape.refl]
-
-theorem refl_zero_im (z : ℂ) : (σ.refl 0 z).im = z.im := by
-  simp [ConeShape.refl]
-
 theorem sidePair_one (z : ℂ) : σ.sidePair 1 z = z - 2 * σ.width := by
   apply Complex.ext <;> simp [sidePair, ConeShape.refl]
 
@@ -203,11 +197,11 @@ theorem foldExt_of_refl_mem
   by_cases h : 0 ≤ z.re
   · simp only [foldExt, h, ↓reduceIte]
     have h2 := σ.re_nonneg_of_mem_triangle hz
-    rw [refl_zero_re] at h2
+    rw [re_refl_zero] at h2
     have hre : z.re = 0 := le_antisymm (by linarith) h
     have hz0 : 0 < z.im := by
       have := hz.1
-      rwa [refl_zero_im] at this
+      rwa [im_refl_zero] at this
     have hfix : σ.refl 0 z = z := σ.refl_of_wallSide_eq_zero hz0 (i := 0) hre
     rw [hfix] at hz ⊢
     exact (Complex.conj_eq_iff_im.2 (hreal 0 z hz hre)).symm
