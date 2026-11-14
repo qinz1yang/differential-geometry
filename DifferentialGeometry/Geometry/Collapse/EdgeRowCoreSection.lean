@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeights
+public import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
+public import DifferentialGeometry.Geometry.Metric.Approximation.HeightConvergence
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit

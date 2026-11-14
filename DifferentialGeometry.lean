@@ -6445,7 +6445,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoffApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceDerivatives
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceDerivativesApplications
-public import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeights
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceHeightsApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundleApplications
@@ -18941,6 +18940,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Horocycle
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Incompressibility
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.NormalizedCoverFrame
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.OrthonormalCoverProjection
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PeripheralInjective
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthFrame
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthMap
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveMetric
@@ -19588,6 +19588,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionFa
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionGeometry
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneExclusion
 public import DifferentialGeometry.Geometry.Metric.Approximation.HalfPlaneObstruction
+public import DifferentialGeometry.Geometry.Metric.Approximation.HeightConvergence
 public import DifferentialGeometry.Geometry.Metric.Approximation.ImageClauses
 public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetExtension
 public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetRescaling
@@ -21634,6 +21635,7 @@ public import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
 public import DifferentialGeometry.Geometry.Neck.CrossSectionStrip
 public import DifferentialGeometry.Geometry.Neck.CurvatureExpression
 public import DifferentialGeometry.Geometry.Neck.CurveLength
+public import DifferentialGeometry.Geometry.Neck.CylinderAffine
 public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture
 public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 public import DifferentialGeometry.Geometry.Neck.CylinderExhaustion

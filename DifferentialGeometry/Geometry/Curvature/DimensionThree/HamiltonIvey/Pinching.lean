@@ -3,12 +3,14 @@ module
 public import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry.Geometry.Riemannian
+open Set DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -86,5 +88,94 @@ theorem scalar_ge_of_not_sectionalBoundedBelow
         exact (mul_pos hs hXpos).le
     _ = s * (X * (Real.log (a * X) - 3)) := by ring
     _ ≤ s * metricScalarAt g x := mul_le_mul_of_nonneg_left hbar hs.le
+
+theorem sqrt_normSq_rm_le_of_pinching_and_scalar_bound
+    (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
+    {a₀ t u s b CR : ℝ} (ha₀ : 0 ≤ a₀) (ht : 0 < t) (hu : t / 2 ≤ u) (hs : 0 < s)
+    (hsb : s ≤ b * Real.sqrt t) (hCR : 0 ≤ CR)
+    (hHI : (metricScalarAt g x, 2 * leastCurvatureOperatorEigenvalueAt g x
+      (metricAlgebraicCurvatureTensorAt g x)) ∈ fixedHamiltonIveyRegion (a₀ + u))
+    (hscalar : metricScalarAt g x ≤ CR / s ^ 2) :
+    Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤
+      2 * Real.sqrt 3 * (CR / 2 + max CR (2 * Real.exp 4 * b ^ 2)) / s ^ 2 := by
+  let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)
+  have hs2 : 0 < s ^ 2 := pow_pos hs 2
+  have ht2 : 0 < t / 2 := by linarith
+  obtain ⟨B, hBdef⟩ : ∃ B : ℝ, B = CR / s ^ 2 := ⟨_, rfl⟩
+  obtain ⟨K, hKdef⟩ : ∃ K : ℝ, K = max B (Real.exp 4 / (t / 2)) := ⟨_, rfl⟩
+  rw [← hBdef] at hscalar
+  have hB : 0 ≤ B := by
+    rw [hBdef]
+    exact div_nonneg hCR hs2.le
+  have hK : 0 ≤ K := by
+    rw [hKdef]
+    exact (div_pos (Real.exp_pos 4) ht2).le.trans (le_max_right _ _)
+  obtain ⟨e, he⟩ := exists_orthonormalBasisAt g x (by
+    change Module.finrank ℝ E = 3
+    exact hdim)
+  let T := metricAlgebraicCurvatureTensorAt g x
+  have hneg : -(2 * leastCurvatureOperatorEigenvalueAt g x T) ≤ K := by
+    rw [hKdef]
+    exact neg_le_max_of_mem_fixedHamiltonIveyRegion ht2 (by linarith) hHI hscalar
+  rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin g x e he T] at hneg
+  have htrace : metricScalarAt g x =
+      2 * ∑ i : Fin 3, orderedSectionalCurvaturesAt x e T i := by
+    rw [← traceNormalizedMetricCurvatureOperatorMatrixAt_trace_eq_metricScalarAt g x e he,
+      traceNormalizedMetricCurvatureOperatorMatrixAt,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.traceNormalizedCurvatureOperatorMatrixAt,
+      traceNormalizedCurvatureOperatorMatrix3_trace,
+      curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt]
+  rw [Fin.sum_univ_three] at htrace
+  have hanti := orderedSectionalCurvaturesAt_antitone x e T
+  have hlower (i : Fin 3) : -K / 2 ≤ orderedSectionalCurvaturesAt x e T i := by
+    have hi := hanti (show i ≤ 2 by omega)
+    linarith
+  let U : ℝ := B / 2 + K
+  have heigen (i : Fin 3) : |orderedSectionalCurvaturesAt x e T i| ≤ U := by
+    have hi := hanti (Fin.zero_le i)
+    have h1 := hlower 1
+    have h2 := hlower 2
+    have hi0 := hlower i
+    rw [abs_le]
+    dsimp only [U]
+    constructor <;> linarith
+  have hsquare (i : Fin 3) : orderedSectionalCurvaturesAt x e T i ^ 2 ≤ U ^ 2 := by
+    have hi := heigen i
+    nlinarith [sq_abs (orderedSectionalCurvaturesAt x e T i),
+      abs_nonneg (orderedSectionalCurvaturesAt x e T i)]
+  have hnorm : normSq0S g x 4 (metricRm04At g x) ≤ 12 * U ^ 2 := by
+    change normSq0S g x 4 (T : Tensor04At (I := I) (M := M) x) ≤ _
+    rw [normSq0S_eq_four_mul_sum_sq_orderedSectionalCurvaturesAt g x e he T,
+      Fin.sum_univ_three]
+    linarith [hsquare 0, hsquare 1, hsquare 2]
+  have hU : 0 ≤ U := by dsimp only [U]; positivity
+  have hthree : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hfactor : (12 : ℝ) * U ^ 2 = (2 * Real.sqrt 3 * U) ^ 2 := by
+    nlinarith [hthree]
+  have hbase : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ 2 * Real.sqrt 3 * U := by
+    calc
+      Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ Real.sqrt (12 * U ^ 2) :=
+        Real.sqrt_le_sqrt hnorm
+      _ = 2 * Real.sqrt 3 * U := by
+        rw [hfactor]
+        exact Real.sqrt_sq (by positivity)
+  have hsq : s ^ 2 ≤ b ^ 2 * t := by
+    nlinarith [Real.sq_sqrt ht.le, Real.sqrt_nonneg t]
+  have hexp : Real.exp 4 / (t / 2) ≤ (2 * Real.exp 4 * b ^ 2) / s ^ 2 := by
+    apply (div_le_div_iff₀ ht2 hs2).mpr
+    nlinarith [Real.exp_pos (4 : ℝ)]
+  have hmax : K ≤ max CR (2 * Real.exp 4 * b ^ 2) / s ^ 2 := by
+    rw [hKdef, hBdef]
+    apply max_le
+    · exact div_le_div_of_nonneg_right (le_max_left _ _) hs2.le
+    · exact hexp.trans (div_le_div_of_nonneg_right (le_max_right _ _) hs2.le)
+  refine hbase.trans ?_
+  calc
+    2 * Real.sqrt 3 * U ≤ 2 * Real.sqrt 3 * (CR / s ^ 2 / 2 +
+        max CR (2 * Real.exp 4 * b ^ 2) / s ^ 2) :=
+      mul_le_mul_of_nonneg_left (by dsimp only [U]; rw [← hBdef]; linarith) (by positivity)
+    _ = _ := by ring
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

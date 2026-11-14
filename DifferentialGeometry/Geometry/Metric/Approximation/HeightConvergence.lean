@@ -1,25 +1,11 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
-public import Mathlib.Algebra.Order.Archimedean.Real.Hom
-public import Mathlib.Analysis.Calculus.ImplicitContDiff
-public import Mathlib.Analysis.Calculus.Taylor
-public import Mathlib.Analysis.Convex.Integral
-public import Mathlib.Analysis.Distribution.Distribution
-public import Mathlib.Analysis.InnerProductSpace.Completion
-public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.Normed.Lp.SmoothApprox
-public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-public import Mathlib.Data.Finset.Interval
-public import Mathlib.MeasureTheory.Function.L2Space
-public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
-public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 
 @[expose] public section
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -27,6 +13,12 @@ open Set Filter Metric
 open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+private theorem dist_withLp_two_prod {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
+    (f g : WithLp 2 (α × β)) :
+    dist f g = Real.sqrt (dist f.fst g.fst ^ 2 + dist f.snd g.snd ^ 2) := by
+  rw [WithLp.prod_dist_eq_add (by norm_num), Real.sqrt_eq_rpow]
+  norm_num
 
 theorem sq_sub_le_of_norm_sq_bounds {q D u t b r τ Δ η : ℝ} (hΔ : 0 < Δ) (hτ : 0 ≤ τ)
     (hτ1 : τ ≤ 1) (hη : 0 ≤ η) (hηΔ : η ≤ Δ) (hq0 : 0 ≤ q) (hD : D ≤ 100 * Δ)
@@ -117,7 +109,7 @@ theorem eventually_abs_height_sub_axisDist_le {N : Type*} [MetricSpace N] {M : �
   have hqsq : ‖Q i (j i x)‖ ^ 2 = (Q i (j i x)).fst ^ 2 + (Q i (j i x)).snd ^ 2 := by
     rw [WithLp.prod_norm_sq_eq_of_L2, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs]
   have hDsq : dist x q ^ 2 = (Φ x).fst ^ 2 + dist (Φ x).snd z₀ ^ 2 := by
-    rw [← Φ.dist_eq, hΦq, DifferentialGeometry.Geometry.Collapse.dist_withLp_two_prod,
+    rw [← Φ.dist_eq, hΦq, dist_withLp_two_prod,
       Real.sq_sqrt (by positivity)]
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq, sub_zero, sq_abs]
   have hu : |(Q i (j i x)).fst - (Φ x).fst| ≤ η := by
@@ -125,7 +117,7 @@ theorem eventually_abs_height_sub_axisDist_le {N : Type*} [MetricSpace N] {M : �
     rw [Real.dist_eq, abs_sub_comm] at h5
     exact h5.le
   have ht : |(Φ x).fst| ≤ dist x q := by
-    have h6 := dist_fst_le_of_withLp (Φ x) (Φ q)
+    have h6 := WithLp.dist_fst_le (Φ x) (Φ q)
     rw [Φ.dist_eq, hΦq] at h6
     simpa only [WithLp.toLp_fst, Real.dist_eq, sub_zero] using h6
   have hbound := sq_sub_le_of_norm_sq_bounds hΔ hτ hτ1 hη0.le hηΔ (norm_nonneg _) hxq.le hqD hqsq
