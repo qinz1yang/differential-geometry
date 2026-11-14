@@ -47,6 +47,14 @@ def ofSupply (C : BoundaryCompletionData W g) : BoundaryCompletion W g where
   inner_le := C.inner_le
   complete := C.complete
 
+theorem metric_ofSupply (C : BoundaryCompletionData W g) :
+    (ofSupply C).metric = C.metric :=
+  rfl
+
+theorem complete_ofSupply (C : BoundaryCompletionData W g) :
+    (ofSupply C).complete = C.complete :=
+  rfl
+
 end BoundaryCompletion
 
 namespace BoundaryScale
@@ -73,6 +81,16 @@ def ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
     BoundaryCharts W g (BoundaryCompletion.ofSupply S.completion) w Λ (BoundaryScale.ofSupply S) β Δ σs K σc μ b s b' s' ε
       γc βc Lmax τ γ δ εr e T V vs ζ Λz oM :=
   S.family
+
+theorem ofSupply_eq (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
+    θ W g δn n B oM) :
+    ofSupply S = S.family :=
+  rfl
+
+theorem family_eq_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
+    θ W g δn n B oM) :
+    S.family = BoundaryCharts.ofSupply S :=
+  rfl
 
 end BoundaryCharts
 

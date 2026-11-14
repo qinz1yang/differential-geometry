@@ -34,9 +34,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-abbrev BoundaryAmbient (ι κ : Type) : Type :=
-  BlockSpace (fun _ : ι ⊕ κ => ℝ²)
-
 abbrev BoundaryIntTag
     {M : BoundaryCompletion W g}
     {Bscale : BoundaryScale W g w Λ}
