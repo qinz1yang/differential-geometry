@@ -1194,7 +1194,7 @@ private theorem NeckFrontierState.exists_original_end_family_of_fair_process
     rw [(seq n).frontier]
     exact mem_iUnion₂.mpr ⟨label n, hlabelalive n, hx⟩
   have hend (i : {i // i ∈ (seq N).alive}) :=
-    exists_proper_neck_end_of_infinite_updates g hepsrec hcompact label i.val
+    Geometry.Neck.exists_proper_neck_end_of_infinite_updates g hepsrec hcompact label i.val
       (hfair i.val i.property)
       sphere (fun n hn => congrArg (RecordedNeckSphere.map g eps)
         (hunchanged n i.val (Ne.symm hn)))
@@ -1696,7 +1696,7 @@ private theorem NeckFrontierState.exists_proper_end_of_process
       exact hocclabel m)
   obtain ⟨select, _, hsame, _, Θ, hcont, hinj, hproper, hembed, _, hinitial,
     hfirst, hbase, hscalar⟩ :=
-    exists_proper_neck_end_of_infinite_updates g hepsrec hcompact label i hifiber sphere
+    Geometry.Neck.exists_proper_neck_end_of_infinite_updates g hepsrec hcompact label i hifiber sphere
       (fun n => hsunchanged n i) P hsource (fun _ => Diffeomorph.refl SphereModel (Sphere 2) ∞)
       hlower hupper'
       (fun n => (seq (s n)).region) hsmono hcontained hinter hsphere hfilled'

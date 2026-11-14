@@ -461,7 +461,7 @@ theorem exists_uniform_disjoint_spherical_region_of_spatiallyCanonical :
                 ∀ z, ∀ t ∈ Ioo (-r) r,
                   (neck i).map (z, level i + σ * t) ∈ interior K ↔ t < 0 := by
   obtain ⟨eta, heta, hregion⟩ :=
-    exists_compact_region_of_finite_spatial_neck_barriers_tolerance.{u, u}
+    Geometry.Neck.exists_compact_region_of_finite_spatial_neck_barriers_tolerance.{u, u}
   refine ⟨min eta (1 / 40000), lt_min heta (by norm_num), ?_⟩
   intro δ hδeta C1 C2 q P a s G L hcanonical A y hA hqA hyA hnoncompact
   obtain ⟨x, _, hx⟩ := L.exists_scalar_gt_on_connectedComponent_of_not_isCompact y hnoncompact q

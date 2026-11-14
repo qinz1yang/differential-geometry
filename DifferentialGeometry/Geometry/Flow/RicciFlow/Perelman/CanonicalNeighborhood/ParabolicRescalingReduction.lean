@@ -394,7 +394,7 @@ structure LimitConeData {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   compact_patch : IsCompact (closure patch)
   connected_patch : IsConnected patch
   base_mem : L.flow.basepoint ∈ patch
-  cone : ConeChart (L.flow.S.base.metric 0) patch
+  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ConeChart (L.flow.S.base.metric 0) patch
   nonflat : ∃ x ∈ patch, metricScalarAt (L.flow.S.base.metric 0) x ≠ 0
   nonnegative : ∀ s ∈ Set.Icc (-L.delta) 0, SecLower (L.flow.S.base.metric s) 0 patch
   contains_patch : ∀ i, patch ⊆ (L.map i).source

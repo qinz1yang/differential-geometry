@@ -118,7 +118,7 @@ theorem orientedWitness_self (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel anci
             base_map := rfl
             comparison := by
               rw [rescaledMetric_zero_of_scalar_one P hbase' (hQ := hQpos)]
-              exact metricComparisonOnRefl P.S.base.metric K
+              exact Geometry.Metric.Comparison.metricComparisonOnRefl P.S.base.metric K
                 (Set.Icc (-(modelDepth delta)) 0) (modelOrder delta) hdelta
             source_capture := fun y _ => ⟨y, Set.mem_univ y, rfl⟩ }, ?_⟩
   refine ⟨o, fun y _ => ?_⟩

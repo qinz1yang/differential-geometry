@@ -102,7 +102,7 @@ theorem TransportedErrorTower.nonempty_of_partial_pullback
       s (hderiv b s hs y)).differentiableWithinAt
   · intro a b hab s hs y hy
     have hale : a ≤ order := by omega
-    have hchange := tensor02CovDerivNormWith_le_of_partial_pullback_comparison
+    have hchange := Geometry.Metric.Comparison.tensor02CovDerivNormWith_le_of_partial_pullback_comparison
       Phi W (hWU.trans hU) c₁ halpha hsmall hs (c.jet b s) (B b s)
       (hvalueCore b s) hale hy
     have hterm : ∀ j ∈ Finset.range (a + 1),

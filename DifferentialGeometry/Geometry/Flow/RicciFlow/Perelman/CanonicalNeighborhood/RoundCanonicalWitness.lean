@@ -241,7 +241,7 @@ theorem nonempty_roundComponent_roundSphereThree {eps : ℝ} (heps : 0 < eps)
     Q_pos := hQ
     comparison := ?_
     metric_bounds := ?_ }⟩
-  · convert metricComparisonOnRefl (M := RoundSphereThree)
+  · convert Metric.Comparison.metricComparisonOnRefl (M := RoundSphereThree)
       (g := fun _ => roundSphereThreeMetric)
       Set.univ ({0} : Set ℝ) (⌈eps⁻¹⌉₊) heps using 1
     funext s

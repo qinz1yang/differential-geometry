@@ -618,7 +618,7 @@ private theorem NeckFrontierState.exists_proper_attachment_ends
     intro x hx
     rw [NeckFrontierState.frontier (seq n)]
     exact mem_iUnion₂.mpr ⟨label n, (hmove n).2.1, hx⟩
-  have hend (i : {i // i ∈ J}) := exists_proper_neck_end_of_infinite_updates
+  have hend (i : {i // i ∈ J}) := Geometry.Neck.exists_proper_neck_end_of_infinite_updates
     g heps hcompact label i.val (hfair i.val i.property) sphere
     (fun n hn => congrArg (RecordedNeckSphere.map g eps) (hother n i.val (Ne.symm hn)))
     P hsource (fun _ => Diffeomorph.refl SphereModel (Sphere 2) ∞) hlower hupper

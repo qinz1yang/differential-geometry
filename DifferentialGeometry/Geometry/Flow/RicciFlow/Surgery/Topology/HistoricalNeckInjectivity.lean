@@ -55,7 +55,7 @@ theorem exists_complete_historical_footprint_metric_with_injectivity :
                   Geometry.Riemannian.Exponential.expMap g' x v)
                   {v | Real.sqrt (g'.inner x v v) < η} := by
   obtain ⟨η,hη,hinj⟩ :=
-    Perelman.CanonicalNeighborhood.FiniteHorn.exists_complete_metric_extension_with_injectivity_of_normalizedNeck.{u}
+    Geometry.Neck.exists_complete_metric_extension_with_injectivity_of_normalizedNeck.{u}
       (K := (8 * Real.sqrt 3)^2) (ρ := 1/4) (by norm_num) (by
         have hs : (Real.sqrt (3 : ℝ))^2 = 3 := Real.sq_sqrt (by norm_num)
         nlinarith)

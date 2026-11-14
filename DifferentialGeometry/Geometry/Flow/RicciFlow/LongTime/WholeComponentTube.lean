@@ -41,8 +41,8 @@ theorem cutTubeDisjoint_of_wholeComponent (Rc : GeometricCutoffRecord H i pp)
   have hi : (11 : ℝ) < eps⁻¹ := by
     rw [lt_inv_comm₀ (by norm_num) nk.eps_pos]
     linarith
-  refine (disjoint_slab_of_wholeComponent W
-    (domain_eq_component_of_posOrRound W hW) nk hsmall).mono_right ?_
+  refine (Geometry.Neck.disjoint_slab_of_wholeComponent W
+    (Geometry.Neck.domain_eq_component_of_posOrRound W hW) nk hsmall).mono_right ?_
   rintro _ ⟨z, rfl⟩
   refine ⟨(z.1, z.2.val), ⟨mem_univ _, ?_, ?_⟩, hmap z⟩ <;> linarith [z.2.2.1, z.2.2.2]
 
@@ -80,7 +80,7 @@ theorem htrans_event_record (Rc : GeometricCutoffRecord H i pp) {eps : ℝ}
       ((H.event i).incoming.flow.base.metric (D.v n)) η₁ C1₁ C2₁ p,
       (∃ wh d sc, W.alternative = .positive wh d sc) ∨ ∃ wh R, W.alternative = .round wh R := by
     refine (hA.and_eventually hev').mono fun n ⟨hbad, W, hW⟩ => ⟨W, ?_⟩
-    exact alt_posOrRound_of_not_fineMarginGood
+    exact Geometry.Neck.alt_posOrRound_of_not_fineMarginGood
       (g := (H.event i).incoming.flow.base.metric (D.v n)) hη (by linarith) hC1f hC2f hm hm'
       hbad W hW
   have hvt : Tendsto D.v atTop (𝓝[<] H.time i.succ) :=

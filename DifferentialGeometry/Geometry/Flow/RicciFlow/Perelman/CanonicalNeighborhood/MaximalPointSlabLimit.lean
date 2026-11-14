@@ -161,7 +161,7 @@ theorem metricSourceCapture_self (P : PointedRiemannianManifold.{u, 0, 0} (I := 
   intro K _ A hA order eta heta
   filter_upwards with i
   exact ⟨Set.subset_univ K,
-    ⟨metricComparisonOnRefl (fun _ => P.metric) K (Set.Icc (-A) 0) order heta⟩⟩
+    ⟨Geometry.Metric.Comparison.metricComparisonOnRefl (fun _ => P.metric) K (Set.Icc (-A) 0) order heta⟩⟩
 
 theorem orientedConvergenceMaps_self (P : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
     (o : TangentOrientationSection P.M) :

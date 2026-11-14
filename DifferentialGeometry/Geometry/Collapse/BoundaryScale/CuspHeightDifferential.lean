@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
 public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 
 @[expose] public section
 

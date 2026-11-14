@@ -102,7 +102,7 @@ theorem cone_end_of_ray_necks
     filter_upwards [preimage_mem_comap (Ioi_mem_nhds ht₀)] with tau htau
     exact hnecks tau ⟨le_of_lt htau, tau.2.2⟩
   exact ⟨g, fun t => rfl, q, hq,
-    exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound gL hmetric hρ ha hsmall
+    Geometry.Neck.exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound gL hmetric hρ ha hsmall
       hsec g hg hblow' q hq hnecks'⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -13,8 +13,6 @@ open Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -249,7 +247,7 @@ theorem exists_scalar_rescaled_source_comparison
     have he := mul_le_mul_of_nonneg_right hetaHalf hg
     have ht := metric_inner_self_nonneg H (F y) (mfderiv I I F y v)
     nlinarith only [hh.1, he, ht]
-  · apply crossModel_toReal_transfer G H F (x n) hR heta.le (by linarith) (by positivity)
+  · apply Geometry.Comparison.crossModel_toReal_transfer G H F (x n) hR heta.le (by linarith) (by positivity)
       hcpt hsrc hmetric
     have hplus : Real.sqrt (1 + eta) ≤ 3 / 2 := by
       apply (Real.sqrt_le_iff).mpr

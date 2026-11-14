@@ -43,7 +43,7 @@ theorem collar_pathELength_bounds (C : CylinderReference)
       (F.open_source.mem_nhds (hsource (hU s ⟨hs.1.le, hs.2.le⟩)))).mdifferentiableAt
         (by simp : (∞ : WithTop ℕ∞) ≠ 0)
   constructor
-  · apply metricPathELength_map_ge (C.metric 0) (g 0) (F : Cylinder → M)
+  · apply Comparison.metricPathELength_map_ge (C.metric 0) (g 0) (F : Cylinder → M)
       (Real.sqrt_nonneg _) hgamma hFd
     intro s hs v
     by_cases hle : eps ≤ 1
@@ -55,7 +55,7 @@ theorem collar_pathELength_bounds (C : CylinderReference)
       simpa only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul] using
         DifferentialGeometry.metric_inner_self_nonneg (g 0) (F (gamma s))
           (mfderiv CylinderModel ThreeSpaceModel F (gamma s) v)
-  · apply metricPathELength_map_le (C.metric 0) (g 0) (F : Cylinder → M)
+  · apply Comparison.metricPathELength_map_le (C.metric 0) (g 0) (F : Cylinder → M)
       (Real.sqrt_nonneg _) hgamma hFd
     intro s hs v
     rw [Real.sq_sqrt (by linarith : 0 ≤ 1 + eps)]

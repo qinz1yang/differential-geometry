@@ -5024,7 +5024,7 @@ theorem norm_iteratedCovGrad_covGrad_sq_eq
     (I := I) (M := M) g r s i S x
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem covariantJetNormSq_two_covGrad_le_three
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (S : SmoothCcTensor g r s) :
@@ -5041,7 +5041,7 @@ theorem covariantJetNormSq_two_covGrad_le_three
   nlinarith only [sq_nonneg ‖S‖]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem jet3_le_grad2
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (S : SmoothCcTensor g r s) :

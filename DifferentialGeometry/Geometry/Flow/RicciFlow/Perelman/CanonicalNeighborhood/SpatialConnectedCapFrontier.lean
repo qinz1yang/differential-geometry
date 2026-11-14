@@ -45,7 +45,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_connected_cap_move_on_f
           range (fun z : Sphere 2 => (neck i).map (z, level i)) ⊆ interior V ∧
           next.card < alive.card)) := by
   obtain ⟨V, K, next, hV, hVr, hWV, hK, hKr, hKin, hKf, hVf, hnext, hle, hlt, hcases⟩ :=
-    exists_cap_move_on_finite_spatial_neck_frontier_of_sphere_subset alive point neck level
+    Geometry.Neck.exists_cap_move_on_finite_spatial_neck_frontier_of_sphere_subset alive point neck level
       hlevel hdisjoint i hi cap hinside hcompact hW hconn hfront
   have hVc : IsConnected (interior V) := by
     rcases hcases with ⟨rfl, _⟩ | ⟨rfl, _, hinter, hfill, _⟩

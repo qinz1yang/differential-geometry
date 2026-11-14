@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFaces
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFrontierSlimCut
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovalApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceDisjoint
 
 @[expose] public section
 

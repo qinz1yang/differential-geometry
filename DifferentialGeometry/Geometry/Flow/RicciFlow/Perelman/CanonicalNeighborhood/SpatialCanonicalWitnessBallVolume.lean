@@ -502,7 +502,7 @@ theorem exists_ball_volume_of_spatialCanonicalWitness (ε C1 C2 : ℝ) :
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κ * r ^ 3) ≤
         riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g x r) := by
-  obtain ⟨κn, hκn, hneck⟩ := exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound.{u}
+  obtain ⟨κn, hκn, hneck⟩ := Geometry.Neck.exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound.{u}
   obtain ⟨ν, hν, hvol⟩ := Geometry.Neck.exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume.{u}
   set κp := 1 / (27 * max C1 1 ^ 3 * max C2 1) with hκpdef
   set κc := Real.exp (-(12 * max C1 1 * Real.sqrt (max C2 1))) * ν *

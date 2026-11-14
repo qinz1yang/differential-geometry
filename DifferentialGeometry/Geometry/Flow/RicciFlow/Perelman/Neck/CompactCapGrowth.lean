@@ -178,7 +178,7 @@ theorem exists_spatial_neck_cap_frontier_non_neck_tolerance :
     rw [hseq]
     exact (hstep (seq n)).2
   choose point neck hfresh using hband
-  exact not_forall_spatial_neck_unit_band_subset_sdiff g isCompact_univ hepsrec point neck
+  exact Geometry.Neck.not_forall_spatial_neck_unit_band_subset_sdiff g isCompact_univ hepsrec point neck
     (fun _ => mem_univ _) (fun n => (seq n).val.region) hmono hfresh
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -109,7 +109,7 @@ theorem not_exists_monotone_singleton_cap_resets_in_compact
   have hband (n : ℕ) := (neck n).quarter_band_subset_cap_core_sdiff_of_outward_graph
     (by linarith) (cap n) (hdepth n) (f n) (hf n) (hsmall n) (hzero n)
     (hclosed n) (hfront n) (hout n)
-  apply not_exists_monotone_fresh_neck_quarter_bands_in_compact
+  apply Geometry.Neck.not_exists_monotone_fresh_neck_quarter_bands_in_compact
     (S.base.metric t) hcompact heps p neck hquarter W hW
   · intro n x hx
     exact habsorbed n (interior_subset (hband n hx).1)
@@ -206,7 +206,7 @@ theorem not_exists_monotone_anchored_singleton_cap_resets
   have hband (n : ℕ) := (neck n).quarter_band_subset_cap_core_sdiff_of_outward_graph
     (by linarith) (cap n) (hdepth n) (f n) (hf n) (hsmall n) (hzero n)
     (hclosed n) (hfront n) (hout n)
-  apply not_exists_monotone_fresh_neck_quarter_bands_on_scalar_sublevels
+  apply Geometry.Neck.not_exists_monotone_fresh_neck_quarter_bands_on_scalar_sublevels
     (S.base.metric t) hcompact heps p neck hQ W hW
   · intro n x hx
     exact habsorbed n (interior_subset (hband n hx).1)

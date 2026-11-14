@@ -244,7 +244,7 @@ def cheegerGromovLimitEuclidean : CheegerGromovLimit euclideanFlowSequence where
     filter_upwards with i
     refine ⟨Set.subset_univ K, ?_⟩
     simpa only [euclideanFlowSequence, SolutionOn.const_metric] using
-      (⟨metricComparisonOnRefl (fun _ => euclideanMetric (E := ThreeSpace)) K {0} m heta⟩ :
+      (⟨Geometry.Metric.Comparison.metricComparisonOnRefl (fun _ => euclideanMetric (E := ThreeSpace)) K {0} m heta⟩ :
         Nonempty (MetricComparisonOn (fun _ => euclideanMetric (E := ThreeSpace))
           (fun _ => euclideanMetric (E := ThreeSpace))
           (PartialDiffeomorph.refl (I := ThreeSpaceModel) ThreeSpace) K {0} m eta))

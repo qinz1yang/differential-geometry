@@ -82,7 +82,7 @@ private theorem eventually_source_ball_capture_near_completion_endpoint
       change riemannianEDistOf g (x n) (x n) ≤ _
       rw [riemannianEDistOf_self]
       exact bot_le
-    have hd := crossModel_edist_le_of_metric_upper g ((X.term i).S.base.metric 0) (maps i) (x n)
+    have hd := Geometry.Comparison.crossModel_edist_le_of_metric_upper g ((X.term i).S.base.metric 0) (maps i) (x n)
       (by norm_num : 0 < (2 : ℝ)) hsmall.le
       (show 3 * (a / Real.sqrt (Q n)) < 8 * a / Real.sqrt (Q n) by
         simp only [div_eq_mul_inv] at hsmall ⊢

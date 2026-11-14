@@ -13,7 +13,6 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {E F H H' N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -110,7 +109,7 @@ theorem MetricCPConvergenceOn.eventually_uniform_edist_toReal_of_pullback
     intro x hx v
     rw [← hm x hx v]
     exact hbound x hx v
-  have hd := crossModel_toReal_transfer gInf (hSeq n) (Phi n) p hR heta.le
+  have hd := Geometry.Comparison.crossModel_toReal_transfer gInf (hSeq n) (Phi n) p hR heta.le
     (by linarith) hrho hcompact hn hb hroom'
   intro x hx y hy
   have hpairs := hd x hx y hy

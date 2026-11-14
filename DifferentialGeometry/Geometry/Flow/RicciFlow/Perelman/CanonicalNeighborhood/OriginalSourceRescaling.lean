@@ -121,7 +121,7 @@ theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
       change riemannianEDistOf g (ray.point (d i)) (ray.point (d i)) ≤ _
       rw [riemannianEDistOf_self]
       exact bot_le
-    have hmapdist := crossModel_edist_le_of_metric_upper g
+    have hmapdist := Geometry.Comparison.crossModel_edist_le_of_metric_upper g
       (scaleMetric (metricScalarAt H.metric (ray.point (d i))) hQ
         ((X.term (H.subseq j)).S.base.metric 0))
       (H.maps j) (ray.point (d i)) (L := 2) (by norm_num)
@@ -328,7 +328,7 @@ theorem RealizedFiniteHorn.exists_compact_rescaled_inverse_image
     change riemannianEDistOf g _ _ ≤ _
     rw [riemannianEDistOf_self]
     exact bot_le
-  have hmapdist := crossModel_edist_le_of_metric_upper g target (H.maps (j i))
+  have hmapdist := Geometry.Comparison.crossModel_edist_le_of_metric_upper g target (H.maps (j i))
     (ray.point (d (N + i))) (L := 2) (by norm_num) hr.le
     (show 3 * r < R by linarith) hsource hup hp hw
   have hyball : H.maps (j i) w ∈ riemannianClosedBallOf target

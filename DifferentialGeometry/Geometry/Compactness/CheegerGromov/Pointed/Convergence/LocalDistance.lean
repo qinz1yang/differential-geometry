@@ -14,7 +14,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u v uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -182,7 +181,7 @@ theorem exists_uniform_local_distance_convergence_and_inverse_capture
       nlinarith [mul_le_mul_of_nonneg_right hplus2 hR.le,
         mul_le_mul_of_nonneg_right hminus2 hR.le]
     intro a ha b hb
-    obtain ⟨hlow, hupp⟩ := crossModel_toReal_transfer g (h k) (F k) q hR hdelta.le
+    obtain ⟨hlow, hupp⟩ := Geometry.Comparison.crossModel_toReal_transfer g (h k) (F k) q hR hdelta.le
       (by linarith) (by positivity : 0 ≤ R / 16) hRcompact (hRU.trans hsrc) hk hroom a ha b hb
     have hdist : riemannianEDistOf g a b ≤ ENNReal.ofReal (R / 8) := by
       calc

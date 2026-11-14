@@ -35,7 +35,7 @@ theorem exists_uniform_spatialNeck_canonicalWitness_with_margins (B K G : ℝ) :
             G * Real.sqrt (g.inner x v v)) →
         ∃ W : SpatialCanonicalWitness g eps 9 C x,
           W.capTubeHasNeckChart eps ∧ W.HasMargins (1 / 20) := by
-  obtain ⟨κ, hκ, hvol⟩ := exists_pos_le_spatialNeck_unit_slab_volume.{u}
+  obtain ⟨κ, hκ, hvol⟩ := Geometry.Neck.exists_pos_le_spatialNeck_unit_slab_volume.{u}
   set V := κ * (2 * (K + B + 1))⁻¹ ^ 3 with hVdef
   refine ⟨max 1 (max B (max K (max G V⁻¹))), le_max_left _ _, ?_⟩
   intro M _ _ _ _ _ g eps x nk hR hRm hG
@@ -174,7 +174,7 @@ private theorem exists_tip_spatialCanonicalWitness_with_margins
       ∀ x : ThreeSpace, ‖x‖ ≤ D →
         ∃ W : SpatialCanonicalWitness g eps C1 C2 x,
           W.capTubeHasNeckChart eps ∧ W.HasMargins (1 / 20) := by
-  obtain ⟨κ, hκ, hvol⟩ := exists_pos_le_spatialNeck_unit_slab_volume.{0}
+  obtain ⟨κ, hκ, hvol⟩ := Geometry.Neck.exists_pos_le_spatialNeck_unit_slab_volume.{0}
   set V := κ * (2 * (K + B + 1))⁻¹ ^ 3 with hVdef
   set D₁ := D + 1 + Λ with hD₁
   obtain ⟨r, hrdef⟩ : ∃ r : ℝ, r = StandardCap.transitionEnd + eps⁻¹ + 2 +

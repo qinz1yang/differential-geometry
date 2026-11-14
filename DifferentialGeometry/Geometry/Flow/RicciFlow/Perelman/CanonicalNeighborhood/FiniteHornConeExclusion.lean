@@ -63,7 +63,7 @@ theorem RealizedFiniteHorn.exists_original_source_local_coneChart
             (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x v) (mfderiv ThreeSpaceModel ThreeSpaceModel (f k) x w))
     (hbase : ∀ k, f k q = H.maps (j (psi (nseq k))) (ray.point (d (N + nseq k))))
  :
-    ∃ W : Set V, IsOpen W ∧ (⟨q, hq⟩ : V) ∈ W ∧ Nonempty (ConeChart (g.restrictOpen V) W) := by
+    ∃ W : Set V, IsOpen W ∧ (⟨q, hq⟩ : V) ∈ W ∧ Nonempty (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ConeChart (g.restrictOpen V) W) := by
   obtain ⟨e, he, _, hpos, hdist⟩ :=
     H.exists_marked_original_source_local_distance_cone X angles ray d N C hd j psi nseq
       hpsi hnseq hQ ha hlambda ha1 h1b hR hscale hcompact hdiagonal
@@ -153,7 +153,7 @@ theorem RealizedFiniteHorn.false_of_original_source_nonnegative_local_flow_limit
   let : LocallyCompactSpace Q := Manifold.locallyCompact_of_finiteDimensional (M := Q) ThreeSpaceModel
   let : LocallyCompactSpace V := V.isOpen.locallyCompactSpace
   let : SigmaCompactSpace V := inferInstance
-  have cone' : ConeChart (S.base.metric 0) W := hterminal.symm ▸ cone
+  have cone' : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ConeChart (S.base.metric 0) W := hterminal.symm ▸ cone
   exact solution_cone_terminal_exclusion S hS (neg_lt_zero.mpr hdelta)
     (fun _ ht => ht) (fun _ ht => ht) W cone'
     (fun t ht x _ => hnonnegative t ht x (mem_univ x))

@@ -694,7 +694,7 @@ private theorem exists_transported_witness_of_alternative
       mul_le_mul_of_nonneg_left (by linarith) (by linarith)
     linarith
   have hxint : F x ∈ interior (W.domain.map F hdomF).carrier := by
-    rw [CompactDomain.map_carrier, ← partialDiffeomorph_image_interior_of_subset_source F hdomF]
+    rw [CompactDomain.map_carrier, ← Geometry.Neck.partialDiffeomorph_image_interior_of_subset_source F hdomF]
     exact ⟨x, W.center_inside, rfl⟩
   obtain ⟨W', hW', hdom⟩ := exists_spatialCanonicalWitness_of_bounds (N := N)
     (by linarith : (0 : ℝ) < 2 * alpha) (by linarith) hq' (W.domain.map F hdomF) hxint
@@ -717,7 +717,7 @@ private theorem transport_neck_alternative {g : SmoothRiemannianMetric ThreeSpac
   refine ⟨.neck { neck := nk', region_eq := ?_, boundary_eq := ?_ }, fun _ _ h => by cases h⟩
   · rw [hmap, partialDiffeomorph_image_trans]
     exact congrArg (fun s => F '' s) n.region_eq
-  · rw [← partialDiffeomorph_image_frontier_of_subset_source F hDF hD.isClosed hc.isClosed, hmap,
+  · rw [← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source F hDF hD.isClosed hc.isClosed, hmap,
       partialDiffeomorph_image_trans]
     exact congrArg (fun s => F '' s) n.boundary_eq
 

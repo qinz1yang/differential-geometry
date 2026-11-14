@@ -42,7 +42,7 @@ theorem crossModel_metricDistance_transfer [T2Space M] [T2Space N]
     ∀ a ∈ riemannianClosedBallOf h p rho, ∀ b ∈ riemannianClosedBallOf h p rho,
       Real.sqrt (1 - eps) * metricDistance h a b ≤ metricDistance g (F a) (F b) ∧
         metricDistance g (F a) (F b) ≤ Real.sqrt (1 + eps) * metricDistance h a b :=
-  crossModel_toReal_transfer h g F p hR heps0 heps1 hrho hcpt hsource hequiv hroom
+  Geometry.Comparison.crossModel_toReal_transfer h g F p hR heps0 heps1 hrho hcpt hsource hequiv hroom
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -78,7 +78,7 @@ theorem crossModel_edist_transfer_of_comparison [T2Space M] [T2Space N]
       rwa [heq] at h1
     · have h2 := hcmp.2
       rwa [heq] at h2
-  exact crossModel_edist_transfer h g F p hR heps0 heps1 hrho hcpt hsource hequiv hroom
+  exact Geometry.Comparison.crossModel_edist_transfer h g F p hR heps0 heps1 hrho hcpt hsource hequiv hroom
 
 end ThreeDimensional
 

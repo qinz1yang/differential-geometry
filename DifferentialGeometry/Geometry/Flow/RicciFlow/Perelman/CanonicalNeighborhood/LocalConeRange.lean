@@ -76,7 +76,7 @@ theorem tendsto_source_distance_zero_of_rescaled_distance_zero
       z ∈ riemannianClosedBallOf (scaled i) (ray.point (d i)) (R / 16) := by
     apply (ENNReal.toReal_le_toReal (hfinite i _ _) ENNReal.ofReal_ne_top).mp
     simpa only [metricDistance, ENNReal.toReal_ofReal (by positivity : 0 ≤ R / 16)] using hz
-  have hu := crossModel_edist_le_of_metric_upper (scaled i) (target i) (F i)
+  have hu := Geometry.Comparison.crossModel_edist_le_of_metric_upper (scaled i) (target i) (F i)
     (ray.point (d i)) (L := 2) (by norm_num) (by positivity : 0 ≤ R / 16)
     (by linarith : 3 * (R / 16) < R) hc.1 hupper (hmem _ hp.1) (hmem _ hp.2)
   have hr := ENNReal.toReal_mono

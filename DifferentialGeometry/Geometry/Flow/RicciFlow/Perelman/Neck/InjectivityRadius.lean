@@ -42,7 +42,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_complete_metric_extensi
             ∀ x ∈ riemannianClosedBallOf g' N.center a,
               Set.InjOn (fun v : TangentSpace ThreeSpaceModel x => Geometry.Riemannian.Exponential.expMap g' x v)
                 {v | Real.sqrt (g'.inner x v v) < η} := by
-  obtain ⟨v, hv, hvolume⟩ := exists_pos_le_normalizedNeck_ball_volume.{u} hρ
+  obtain ⟨v, hv, hvolume⟩ := Geometry.Neck.exists_pos_le_normalizedNeck_ball_volume.{u} hρ
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let κ := v / ρ ^ 3
   have hκ : 0 < κ := by positivity

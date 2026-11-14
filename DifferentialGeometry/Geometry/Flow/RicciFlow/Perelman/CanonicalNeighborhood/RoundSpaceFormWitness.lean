@@ -161,7 +161,7 @@ theorem roundComponent_of_constantCurvature (g : SmoothRiemannianMetric ThreeSpa
       fin_cases i <;> simp [vec4]
     rw [hvec]
     exact hcurv z v w
-  · convert metricComparisonOnRefl (M := M) (g := fun _ => g) Set.univ
+  · convert Metric.Comparison.metricComparisonOnRefl (M := M) (g := fun _ => g) Set.univ
       ({0} : Set ℝ) (⌈eps⁻¹⌉₊) heps using 1
     funext s
     apply SmoothRiemannianMetric.ext_inner

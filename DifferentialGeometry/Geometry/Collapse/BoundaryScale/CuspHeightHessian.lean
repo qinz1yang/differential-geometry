@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Connection.Stability
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 import all Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 
 @[expose] public section
 

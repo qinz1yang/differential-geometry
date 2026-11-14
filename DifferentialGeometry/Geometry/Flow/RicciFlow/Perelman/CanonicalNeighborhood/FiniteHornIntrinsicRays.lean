@@ -45,7 +45,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_
   classical
   let : IsManifold ThreeSpaceModel 1 W := IsManifold.of_le (n := (∞ : WithTop ℕ∞)) (by decide)
   let : T2Space (TangentBundle ThreeSpaceModel W) := inferInstance
-  obtain ⟨d, hd, hmin⟩ := finiteHorn_exists_subradial_minimizer g H
+  obtain ⟨d, hd, hmin⟩ := Geometry.Neck.FiniteHorn.finiteHorn_exists_subradial_minimizer g H
   obtain ⟨delta, hdelta, htail⟩ := finiteHorn_ball_subset_subend g H 0
   refine ⟨min d (delta / 4), lt_min hd (by positivity), ?_⟩
   intro x hx

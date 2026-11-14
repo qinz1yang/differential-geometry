@@ -37,7 +37,7 @@ theorem exists_tensor_noncollapsed_of_eventually_spatialNeck_at_mapped_centers :
             r ^ 4 * normSq0S L.metric x 4 (metricRm04At L.metric x) ≤ 1) →
           ENNReal.ofReal kappa * ENNReal.ofReal r ^ 3 ≤
             riemannianVolumeMeasure ThreeModel L.M L.metric (riemannianBallOf L.metric z r) := by
-  obtain ⟨kappa,hkappa,hvolume⟩ := exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound.{u}
+  obtain ⟨kappa,hkappa,hvolume⟩ := Geometry.Neck.exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound.{u}
   refine ⟨kappa,hkappa,?_⟩
   intro X L subseq Phi C hcanonical hcomplete hneck
   have hlim := tensor_noncollapsed_of_eventually_pointed_canonical_convergence_at_mapped_centers

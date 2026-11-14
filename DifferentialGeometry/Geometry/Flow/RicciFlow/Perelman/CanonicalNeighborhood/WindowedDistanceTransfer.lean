@@ -66,7 +66,7 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds
     exact h
   have hR : 0 < modelRadius delta := by
     exact inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
-  have h := crossModel_toReal_transfer g ghat W.embedding W.model.basepoint hR
+  have h := Geometry.Comparison.crossModel_toReal_transfer g ghat W.embedding W.model.basepoint hR
     W.eps_pos.le W.eps_lt_one hrho hc hsource hequiv hroom y hy z hz
   change Real.sqrt (1 - delta) * metricDistance g y z ≤
       metricDistance ghat (W.embedding y) (W.embedding z) ∧

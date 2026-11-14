@@ -37,7 +37,7 @@ structure ConeBlowupLimit {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   compact_patch : IsCompact (closure patch)
   connected_patch : IsConnected patch
   base_mem : flow.basepoint ∈ patch
-  cone : ConeChart (flow.S.base.metric 0) patch
+  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ConeChart (flow.S.base.metric 0) patch
   nonflat : ∃ x ∈ patch, metricScalarAt (flow.S.base.metric 0) x ≠ 0
   nonnegative : ∀ s ∈ Set.Icc (-delta) 0, SecLower (flow.S.base.metric s) 0 patch
   normalized : PointedFlowScalarAtBase flow 1

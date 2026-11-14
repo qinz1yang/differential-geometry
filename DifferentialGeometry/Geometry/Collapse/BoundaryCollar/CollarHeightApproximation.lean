@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundar
 public import DifferentialGeometry.Topology.Compactness.EventualLocality
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Extension
 public import DifferentialGeometry.Analysis.Calculus.Approximation.SmoothC2
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 
 @[expose] public section
 

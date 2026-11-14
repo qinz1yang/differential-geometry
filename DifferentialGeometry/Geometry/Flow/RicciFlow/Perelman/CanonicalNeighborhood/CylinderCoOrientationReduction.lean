@@ -23,11 +23,11 @@ theorem CylinderFiberPreserving.eq_fst_of_fst_eq (h : CylinderFiberPreserving Ψ
   have hzz : z' = (z.1, z'.2) := by rw [hz]
   rw [hzz, ← h z z'.2]
 
-theorem cylinderIdentity_fiberPreserving : CylinderFiberPreserving cylinderIdentity := fun _ _ => rfl
+theorem cylinderIdentity_fiberPreserving : CylinderFiberPreserving Geometry.Neck.cylinderIdentity := fun _ _ => rfl
 
 theorem cylinderAxialShift_fiberPreserving (c : ℝ) :
     CylinderFiberPreserving (cylinderAxialShift c) :=
-  (cylinderAxialShift_cooriented c).1
+  (Geometry.Neck.cylinderAxialShift_cooriented c).1
 
 protected theorem CylinderFiberPreserving.trans (hΦ : CylinderFiberPreserving Φ)
     (hΨ : CylinderFiberPreserving Ψ) : CylinderFiberPreserving (Φ.trans Ψ) := by
@@ -62,7 +62,7 @@ theorem PartialDiffeomorph.trans_apply (Φ : PartialDiffeomorph J₁ J₂ A B �
 
 theorem PartialDiffeomorph.symm_symm (Φ : PartialDiffeomorph J₁ J₂ A B ∞) :
     Φ.symm.symm = Φ := by
-  apply PartialDiffeomorph.eq_of_toPartialEquiv_eq
+  apply Geometry.Neck.PartialDiffeomorph.eq_of_toPartialEquiv_eq
   rw [PartialDiffeomorph.symm_toPartialEquiv, PartialDiffeomorph.symm_toPartialEquiv,
     PartialEquiv.symm_symm]
 
@@ -220,9 +220,9 @@ theorem cylinderAxialShift_ne_cylinderAxialShift {c d : ℝ} (hcd : c ≠ d) :
   exact hcd (by linarith)
 
 theorem cylinderIdentity_ne_cylinderAxialShift {c : ℝ} (hc : c ≠ 0) :
-    (cylinderIdentity : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞) ≠ cylinderAxialShift c := by
+    (Geometry.Neck.cylinderIdentity : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞) ≠ cylinderAxialShift c := by
   intro h
-  have hfun : (cylinderIdentity : Cylinder → Cylinder) =
+  have hfun : (Geometry.Neck.cylinderIdentity : Cylinder → Cylinder) =
       (cylinderAxialShift c : Cylinder → Cylinder) :=
     congrArg (fun Φ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞ => (Φ : Cylinder → Cylinder)) h
   obtain ⟨y⟩ : Nonempty Cylinder :=
@@ -230,12 +230,12 @@ theorem cylinderIdentity_ne_cylinderAxialShift {c : ℝ} (hc : c ≠ 0) :
   have hy := congrFun hfun y
   have h2 : y.2 + c = y.2 := by
     have := congrArg Prod.snd hy
-    simpa [cylinderIdentity, cylinderAxialShift] using this
+    simpa [Geometry.Neck.cylinderIdentity, cylinderAxialShift] using this
   exact hc (by linarith)
 
 theorem cylinderAxialShift_trans_cooriented (c d : ℝ) :
     CylinderCoOriented ((cylinderAxialShift c).trans (cylinderAxialShift d)) :=
-  (cylinderAxialShift_cooriented c).trans (cylinderAxialShift_cooriented d)
+  (Geometry.Neck.cylinderAxialShift_cooriented c).trans (Geometry.Neck.cylinderAxialShift_cooriented d)
 
 end Distinctness
 

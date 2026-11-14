@@ -4,6 +4,7 @@ public import Mathlib.Data.Bool.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionGraph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPiece
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleUnionRounding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleIncidence
 
 @[expose] public section
 

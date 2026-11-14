@@ -163,7 +163,7 @@ theorem exists_compact_spatial_neck_cap_cover_alternatives_tolerance :
     intro n
     rw [hT]
     exact hsub (T n)
-  exact not_exists_monotone_fresh_neck_quarter_bands_in_compact g isCompact_univ
+  exact Geometry.Neck.not_exists_monotone_fresh_neck_quarter_bands_in_compact g isCompact_univ
     (by linarith : 13000 * eps ≤ 1 / 156000) (fun n => (T n).center)
     (fun n => out (T n)) (fun _ => mem_univ _) (fun n => (T n).region) hmono
     (fun n => by rw [hT]; exact hband (T n)) (fun n => hfresh (T n))

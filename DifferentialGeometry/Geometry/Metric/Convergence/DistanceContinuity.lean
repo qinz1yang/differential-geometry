@@ -73,7 +73,7 @@ theorem tendsto_metricDistance_map_of_local_comparison
         mul_le_mul_of_nonneg_right hM.le (by positivity)
       have h2 : R / 2 < Real.sqrt (1 - eps i) * R := by nlinarith
       linarith
-    exact DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.crossModel_toReal_transfer
+    exact Geometry.Comparison.crossModel_toReal_transfer
       (g i) (h i) (F i) (p i) hR he (by linarith) hr hc.1 hc.2.1 hc.2.2 hroom
       (w i) hp.1 (z i) hp.2
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le'

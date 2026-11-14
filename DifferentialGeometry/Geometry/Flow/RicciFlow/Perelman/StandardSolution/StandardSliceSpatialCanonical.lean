@@ -115,7 +115,7 @@ private theorem exists_tip_spatialCanonicalWitness
           nk.map z.val = (‖y‖ + c * z.val.2) • Geometry.Neck.StandardCap.pointedInitialRotation y z.val.1) →
       ∀ x : ThreeSpace, ‖x‖ ≤ D →
         ∃ W : SpatialCanonicalWitness g eps C1 C2 x, W.capTubeHasNeckChart eps := by
-  obtain ⟨κ, hκ, hvol⟩ := exists_pos_le_spatialNeck_unit_slab_volume.{0}
+  obtain ⟨κ, hκ, hvol⟩ := Geometry.Neck.exists_pos_le_spatialNeck_unit_slab_volume.{0}
   set V := κ * (2 * (K + B + 1))⁻¹ ^ 3 with hVdef
   set D₁ := D + 1 + Λ with hD₁
   obtain ⟨r, hrdef⟩ : ∃ r : ℝ, r = StandardCap.transitionEnd + eps⁻¹ + 2 +
@@ -398,7 +398,7 @@ private theorem exists_uniform_spatialCanonicalWitness_of_radial_far_region
       ∀ x : ThreeSpace, ∃ W : SpatialCanonicalWitness g eps C C x,
         W.capTubeHasNeckChart eps := by
   obtain ⟨C1, C2, hC2, htip⟩ := exists_tip_spatialCanonicalWitness heps hsmall B K G Λ D hΛ hD
-  obtain ⟨Cn, hCn, hneckW⟩ := exists_uniform_spatialNeck_canonicalWitness.{0} B K G
+  obtain ⟨Cn, hCn, hneckW⟩ := Geometry.Neck.exists_uniform_spatialNeck_canonicalWitness.{0} B K G
   set C := max 9 (max C1 (max C2 Cn)) with hCdef
   have h9 : (9 : ℝ) ≤ C := le_max_left _ _
   have hC1 : C1 ≤ C := (le_max_left _ _).trans (le_max_right _ _)

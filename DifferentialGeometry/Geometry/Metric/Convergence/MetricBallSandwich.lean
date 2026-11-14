@@ -12,7 +12,6 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -39,7 +38,7 @@ theorem image_ball_subset_ball_of_metric_upper
   have hFgamma : ContMDiffOn 𝓘(ℝ, ℝ) I 1 (F ∘ gamma) (Icc 0 1) :=
     (F.contMDiffOn_toFun.of_le (by simp)).comp hgamma
       (fun s hs => hsource (hstay s hs))
-  have hlength := metricPathELength_map_le h g (F : N → M) hL.le hgamma
+  have hlength := Comparison.metricPathELength_map_le h g (F : N → M) hL.le hgamma
     (fun s hs => F.mdifferentiableAt (by simp) (hsource (hstay s ⟨hs.1.le, hs.2.le⟩)))
     (fun s hs => hupper (gamma s) (hstay s ⟨hs.1.le, hs.2.le⟩))
   have hd := edistOf_le_metricPathELength g (by norm_num : (0 : ℝ) ≤ 1) hFgamma

@@ -136,7 +136,7 @@ theorem exists_window_cap_spatialCanonicalWitness_of_standard_close {ε Θ r : �
     (W0.domain.compact.image_of_continuousOn
       (F.contMDiffOn_toFun.continuousOn.mono hdomsrc)).isClosed
   have hfr : IsPreconnected (frontier W'.domain.carrier) := by
-    rw [hdom, ← partialDiffeomorph_image_frontier_of_subset_source F hdomsrc
+    rw [hdom, ← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source F hdomsrc
       W0.domain.compact.isClosed himg]
     exact (W0.isPreconnected_frontier_of_alternative_eq_cap hcd0).image _
       (F.contMDiffOn_toFun.continuousOn.mono ((frontier_subset_closure).trans

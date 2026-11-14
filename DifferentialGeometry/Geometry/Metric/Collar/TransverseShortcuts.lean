@@ -31,7 +31,7 @@ theorem CylinderReference.transverse_length_le (C : CylinderReference)
     metricPathELength (C.metric 0) (fun s => (gamma s, z)) a b ≤
       ENNReal.ofReal (Real.sqrt 2) *
         metricPathELength (Geometry.roundMetric (E := ThreeSpace) (n := 2)) gamma a b := by
-  apply metricPathELength_map_le
+  apply Geometry.Comparison.metricPathELength_map_le
     (Geometry.roundMetric (E := ThreeSpace) (n := 2)) (C.metric 0)
     (fun y : Sphere 2 => (y, z)) (Real.sqrt_nonneg _) hgamma
     (fun _ _ => mdifferentiableAt_id.prodMk mdifferentiableAt_const)

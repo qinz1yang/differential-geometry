@@ -145,7 +145,7 @@ theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
     target_eq := rfl
     center_eq := rfl
     Q_pos := hQ
-    comparison := metricComparisonOnRefl
+    comparison := Metric.Comparison.metricComparisonOnRefl
       (fun _ => scaleMetric (I := ThreeSpaceModel) (F.S.scalar t x) hQ (F.S.base.metric t))
       Set.univ {0} (⌈eps⁻¹⌉₊) heps
     metric_bounds := ?metric_bounds }⟩

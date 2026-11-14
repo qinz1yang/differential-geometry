@@ -36,7 +36,7 @@ theorem exists_cap_or_positive_or_round_canonicalWitness_tolerance_of_simply_con
           ∃ whole : (W x).domain.carrier = connectedComponent x,
             ∃ data : RoundComponent S eps x t (W x).domain.carrier,
               (W x).alternative = CanonicalAlternative.round whole data := by
-  obtain ⟨eta, heta, hall⟩ := exists_spatial_neck_sphereTwoTimesCircle_tolerance.{u}
+  obtain ⟨eta, heta, hall⟩ := Geometry.Neck.exists_spatial_neck_sphereTwoTimesCircle_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ _ _ D S C1 C2 t W
   have hnot : ¬ ∀ x : M, Nonempty (SpatialNeck (S.base.metric t) eps x) := by

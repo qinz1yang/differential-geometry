@@ -46,7 +46,8 @@ theorem tensor02CovDerivNormWith_le_of_partial_pullback_comparison
     (U : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ Phi.source)
     {times : Set ℝ} {order : ℕ} {alpha : ℝ}
     (c : MetricComparisonOn h k Phi U times order alpha)
-    (halpha : 0 < alpha) (hsmall : alpha ≤ backgroundJetSmallness E order)
+    (halpha : 0 < alpha)
+    (hsmall : alpha ≤ RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.backgroundJetSmallness E order)
     {s : ℝ} (hs : s ∈ times)
     (A : Tensor0SField (I := ThreeSpaceModel) (M := P) (n := ∞) 2)
     (B : Tensor0SField (I := J) (M := N) (n := ∞) 2)
@@ -54,8 +55,8 @@ theorem tensor02CovDerivNormWith_le_of_partial_pullback_comparison
       B y v = A (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q)))
     {a : ℕ} (ha : a ≤ order) {y : N} (hy : y ∈ U) :
     tensor02CovDerivNormWith a B (h s) (h s) y ≤
-      backgroundJetConstant E order * ∑ j ∈ Finset.range (a + 1),
-        tensor02CovDerivNormWith j A (k s) (k s) (Phi y) := by
+      RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.backgroundJetConstant E order *
+        ∑ j ∈ Finset.range (a + 1), tensor02CovDerivNormWith j A (k s) (k s) (Phi y) := by
   let V : TopologicalSpace.Opens P := ⟨Phi '' (U : Set N), image_opens_isOpen Phi hU⟩
   let psi : Diffeomorph J ThreeSpaceModel U V ∞ :=
     DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi hU
@@ -119,8 +120,9 @@ theorem tensor02CovDerivNormWith_le_of_partial_pullback_comparison
         Phi hU z (v q)).symm
     rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackCross kref kref psi B' A' hcompat j z]
     exact Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S V (k s) (k s) A j (psi z)
-  have hbound := tensor02CovDerivNormWith_le_of_metric_close order halpha hsmall
-    href pulled isOpen_univ hequiv hjets B' a ha (Set.mem_univ (⟨y, hy⟩ : U))
+  have hbound :=
+    RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.tensor02CovDerivNormWith_le_of_metric_close
+      order halpha hsmall href pulled isOpen_univ hequiv hjets B' a ha (Set.mem_univ (⟨y, hy⟩ : U))
   rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S U (h s) (h s) B a ⟨y, hy⟩] at hbound
   simpa only [hnatural] using hbound
 

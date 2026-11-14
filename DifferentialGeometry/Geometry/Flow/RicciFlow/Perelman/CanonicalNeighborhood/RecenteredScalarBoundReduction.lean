@@ -181,7 +181,7 @@ theorem metricDistance_slice_transfer {eps kappa sigma : ℝ} {Phi : ℝ → ℝ
   have hzmem : z ∈ riemannianClosedBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) z rho :=
     (ENNReal.le_ofReal_iff_toReal_le (riemannianEDistOf_ne_top (I := ThreeSpaceModel)
       (B.solution.base.metric s) z z) hrho).mpr (by rw [riemannianEDistOf_self]; simpa using hrho)
-  have hmain := (crossModel_toReal_transfer (h := B.solution.base.metric s)
+  have hmain := (Geometry.Comparison.crossModel_toReal_transfer (h := B.solution.base.metric s)
     (g := (X.term (L.subseq (B.subseq i))).S.base.metric s)
     (F := L.maps.partialDiffeomorph (B.subseq i)) z hR he₀.le (by linarith only [he₁]) hrho hK hsrc
     hequiv hroom z hzmem y hymem).2

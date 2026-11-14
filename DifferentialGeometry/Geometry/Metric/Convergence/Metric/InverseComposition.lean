@@ -55,8 +55,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-  (crossModel_edist_le_of_metric_upper crossModel_toReal_transfer)
+open DifferentialGeometry.Geometry.Comparison (crossModel_edist_le_of_metric_upper crossModel_toReal_transfer)
 
 variable {E E' E'' H H' H'' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -558,7 +557,7 @@ theorem exists_inverse_composition_of_localPullMetric
     have hn := metric_inner_self_nonneg gW z v
     nlinarith [(hbound z hz v).2]
   have hAsource (z : W) (hz : z ∈ riemannianClosedBallOf gW w (R / 4)) : A z ∈ B.source := by
-    have hd := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.crossModel_edist_le_of_metric_upper
+    have hd := Comparison.crossModel_edist_le_of_metric_upper
       gW gN A w (L := 2) (by norm_num) (by positivity : 0 ≤ R / 4)
       (by linarith : 3 * (R / 4) < R) hsource hupper hw hz
     have hAz : A z ∈ riemannianClosedBallOf gN (f p) (r / 8) := by

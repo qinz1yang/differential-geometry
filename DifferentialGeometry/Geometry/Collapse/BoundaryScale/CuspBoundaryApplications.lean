@@ -7,6 +7,7 @@ public import Mathlib.Geometry.Manifold.WhitneyEmbedding
 public import Mathlib.LinearAlgebra.QuadraticForm.Real
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 
 @[expose] public section
 

@@ -76,7 +76,7 @@ def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric ThreeSpace
       close := by
         intro a b hab s hs y _
         have hale : a ≤ order := by omega
-        have hbound := tensor02CovDerivNormWith_le_of_partial_pullback_comparison G
+        have hbound := Geometry.Metric.Comparison.tensor02CovDerivNormWith_le_of_partial_pullback_comparison G
           ⟨univ, isOpen_univ⟩ hKG c₁ halpha halpha' hs (c.jet b s) (B b s)
           (fun z _ v => hB b s z (mem_univ z) v) hale (mem_univ y)
         refine hbound.trans ?_
@@ -379,7 +379,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
         hepsc
     linarith
   have hxint : F x ∈ interior (W.domain.map F hdomF).carrier := by
-    rw [CompactDomain.map_carrier, ← partialDiffeomorph_image_interior_of_subset_source F hdomF]
+    rw [CompactDomain.map_carrier, ← Geometry.Neck.partialDiffeomorph_image_interior_of_subset_source F hdomF]
     exact ⟨x, W.center_inside, rfl⟩
   let A' : SpatialCanonicalAlternative g' eps' C2' (F x) (W.domain.map F hdomF).carrier :=
     .round himg R'

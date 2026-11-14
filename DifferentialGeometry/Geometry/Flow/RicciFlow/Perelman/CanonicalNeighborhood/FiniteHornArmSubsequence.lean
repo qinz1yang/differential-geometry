@@ -32,7 +32,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_arm_subs
           TendstoUniformly (fun n s => (c (phi n) s : UniformSpace.Completion W))
             (fun s : Icc (0 : ℝ) 1 => if (s : ℝ) = 0 then H.endpoint
               else (a.point (r * s) : UniformSpace.Completion W)) atTop := by
-  obtain ⟨d, hd, hidentify⟩ := finiteHorn_completion_segment_eq_endRay g H
+  obtain ⟨d, hd, hidentify⟩ := Geometry.Neck.FiniteHorn.finiteHorn_completion_segment_eq_endRay g H
   refine ⟨d, hd, ?_⟩
   intro a r hr hrd i length c hlength hlengthT hmem hdist hbase hend
   let C (n : ℕ) (s : Icc (0 : ℝ) 1) : UniformSpace.Completion W := c n s

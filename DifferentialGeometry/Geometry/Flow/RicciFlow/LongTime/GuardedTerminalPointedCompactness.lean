@@ -368,7 +368,7 @@ theorem guardedScalarBoundLeaf_of_traceLocalLimit_traceChain (hT1 : PointedTermi
   let _ : MetricSpace Pl.M := EMetricSpace.toMetricSpace hfin
   obtain ⟨qc, hqc, _⟩ :=
     DifferentialGeometry.Geometry.exists_completion_endpoint_of_isometry hrho hg
-  obtain ⟨W, hWc, hrest⟩ := exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
+  obtain ⟨W, hWc, hrest⟩ := Geometry.Neck.exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
     Pl.metric (fun _ _ => rfl) hrho halpha (by norm_num) hsec g hg hblow qc hqc hnecks
   let _ : PathConnectedSpace W := hWc
   let mW : MetricSpace W :=

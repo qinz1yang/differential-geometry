@@ -124,7 +124,7 @@ theorem SpatialNeck.axial_metricDistance_bounds {g : SmoothRiemannianMetric Thre
     change riemannianEDistOf (nk.cylinder.metric 0) ((z, 0) : Cylinder) (z, c) ≤ ENNReal.ofReal H
     refine (nk.cylinder.axial_edist_le z 0 c).trans (ENNReal.ofReal_le_ofReal ?_)
     simpa only [zero_sub, abs_neg] using hc
-  obtain ⟨hlo, hhi⟩ := crossModel_edist_transfer (nk.cylinder.metric 0)
+  obtain ⟨hlo, hhi⟩ := Geometry.Comparison.crossModel_edist_transfer (nk.cylinder.metric 0)
     (DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos g) nk.map ((z, 0) : Cylinder)
     hR heps0 heps1 hH.le (nk.cylinder.isCompact_closedBall _ hR.le) (hslab.trans nk.domain)
     hequiv hroom (z, a) (hball a ha) (z, b) (hball b hb)

@@ -61,7 +61,7 @@ theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
               W ∪ R '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
             frontier (W ∪ R '' (univ ×ˢ Icc (0 : ℝ) 1)) =
               ⋃ d : {d : T.Boundary // d ≠ b ∧ d ≠ c}, range (T.boundarySphere d.val)) := by
-  obtain ⟨eta,heta,hmain⟩ := exists_spatial_neck_cylinder_stop_or_return_tolerance.{u,0}
+  obtain ⟨eta,heta,hmain⟩ := Geometry.Neck.exists_spatial_neck_cylinder_stop_or_return_tolerance.{u,0}
   refine ⟨eta,heta,?_⟩
   intro eps heps M _ _ _ _ _ T g point neck hmap b W
   have hsrc (i : T.Index) : univ ×ˢ Icc (-(3/2) : ℝ) (3/2) ⊆ (neck i).map.source := by

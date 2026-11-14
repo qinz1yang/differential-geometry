@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelT
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
 public import DifferentialGeometry.Geometry.Boundary.Transversal
 public import DifferentialGeometry.Topology.Compactness.Tube
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 
 @[expose] public section
 

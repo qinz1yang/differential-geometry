@@ -79,7 +79,7 @@ theorem coneEnd_of_operatorNonneg_neckedRay
       metric z (by simp [ThreeSpace])).mp (hnonnegative z) v w
   obtain ⟨qc, hqc, _⟩ := Geometry.exists_completion_endpoint_of_isometry hb hray
   exact ⟨qc, hqc,
-    exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound metric hmetric hb
+    Geometry.Neck.exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound metric hmetric hb
       (by norm_num) (by norm_num) hsec ray hray hblow qc hqc hnecks⟩
 
 theorem guard_puncturedConeEnd :

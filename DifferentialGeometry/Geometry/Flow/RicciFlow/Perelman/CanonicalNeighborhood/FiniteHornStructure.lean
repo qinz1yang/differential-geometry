@@ -87,7 +87,7 @@ theorem finite_horn_end_rays_of_ambientEndIsometry {g : SmoothRiemannianMetric T
     (H : FiniteHorn g) (hiso : AmbientEndIsometry H) : Nonempty (EndGeometry H) :=
   ⟨{ unique_endpoint := finiteHorn_unique_endpoint g H
      intrinsic_ambient := hiso.deep
-     rays := finiteHorn_intrinsic_rays g H
+     rays := Geometry.Neck.FiniteHorn.finiteHorn_intrinsic_rays g H
      frontier_escape := finiteHorn_frontier_escape_of_ambientEndIsometry H hiso }⟩
 
 theorem finite_horn_end_rays {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) :
@@ -1229,7 +1229,7 @@ theorem hornRadialExitPositionAtEndChart_of_scalar_radius_tendsto_atTop
   let : SigmaCompactSpace W := isSigmaCompact_univ_iff.mp himage
   obtain ⟨D, hD, hmono⟩ := finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum g H
     (endRay_dist_lt_sum_of_scalar_radius_tendsto_atTop H ray d hd hzero hlarge)
-  obtain ⟨rho, hrho, hrays⟩ := finiteHorn_exists_intrinsic_endRay_near_endpoint g H
+  obtain ⟨rho, hrho, hrays⟩ := Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
   let T : ℝ := min ray.length D / 2
   have hT : 0 < T := half_pos (lt_min ray.length_pos hD)
   have hTlen : T ≤ ray.length :=
@@ -1331,7 +1331,7 @@ structure ConeFlowLimit (X : FlowSequence.{u}) where
   compact_patch : IsCompact (closure patch)
   connected_patch : IsConnected patch
   base_mem : flow.basepoint ∈ patch
-  cone : ConeChart (flow.S.base.metric 0) patch
+  cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ConeChart (flow.S.base.metric 0) patch
   nonnegative : ∀ s ∈ Set.Icc (-delta) 0, SecLower (flow.S.base.metric s) 0 patch
   normalized : PointedFlowScalarAtBase flow 1
   subseq : ℕ → ℕ
@@ -1351,7 +1351,7 @@ structure ConeFlowLimit (X : FlowSequence.{u}) where
 
 theorem cone_terminal_exclusion {delta : ℝ} (hd : 0 < delta)
     (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel (RealTimeInterval.closed (-delta) 0 (by linarith)))
-    (U : Set P.M) (_hU : IsOpen U) (cone : ConeChart (P.S.base.metric 0) U)
+    (U : Set P.M) (_hU : IsOpen U) (cone : DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.ConeChart (P.S.base.metric 0) U)
     (hsec : ∀ s ∈ Set.Icc (-delta) 0, SecLower (P.S.base.metric s) 0 U)
     (hnonflat : ∃ x ∈ U, metricScalarAt (P.S.base.metric 0) x ≠ 0) : False := by
   exact solution_cone_terminal_exclusion P.S P.isSolution (neg_lt_zero.mpr hd)

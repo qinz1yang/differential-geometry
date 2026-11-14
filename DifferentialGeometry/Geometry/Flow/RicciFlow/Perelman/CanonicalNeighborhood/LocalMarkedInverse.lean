@@ -103,7 +103,7 @@ theorem AnnularConvergence.exists_marked_inverse_representatives_of_metric_compa
     change riemannianEDistOf scaled _ _ ≤ _
     rw [riemannianEDistOf_self]
     exact bot_le
-  have hdist := crossModel_edist_le_of_metric_upper scaled (target i) (F i)
+  have hdist := Geometry.Comparison.crossModel_edist_le_of_metric_upper scaled (target i) (F i)
     (ray.point (d i)) (L := 2) (by norm_num) hA.le
     (show 3 * A < R by linarith) hsource hup hcenter hwA
   have htball : F i (w i) ∈ riemannianClosedBallOf (target i) (F i (ray.point (d i))) s := by

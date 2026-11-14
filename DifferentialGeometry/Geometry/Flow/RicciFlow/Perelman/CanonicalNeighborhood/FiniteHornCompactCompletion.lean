@@ -41,11 +41,11 @@ theorem exists_finiteHorn_compact_complete_metric_depth :
                   ENNReal.ofReal (dist x y) + ENNReal.ofReal eta →
                 ∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ H.subend outer ∩ K := by
   obtain ⟨Hsave, hHsave, hsave⟩ := DifferentialGeometry.Geometry.Comparison.exists_no_endpoint_shortcut_depth (W := W)
-  obtain ⟨Hmin, _hHmin, hmin⟩ := exists_finiteHorn_deep_minimizer_depth (W := W)
+  obtain ⟨Hmin, _hHmin, hmin⟩ := Geometry.Neck.exists_finiteHorn_deep_minimizer_depth (W := W)
   refine ⟨max Hsave Hmin, hHsave.trans_le (le_max_left _ _), ?_⟩
   intro g H hdepth outer
   obtain ⟨j, hj, _hconnect⟩ := hmin g H ((le_max_right _ _).trans hdepth) outer
-  obtain ⟨d, hd, hrays⟩ := finiteHorn_exists_intrinsic_endRay_near_endpoint g H
+  obtain ⟨d, hd, hrays⟩ := Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
   obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H outer
   obtain ⟨k, hk⟩ := finiteHorn_subend_radial_small g H
     (lt_min hd (by positivity : 0 < delta / 8))
@@ -68,7 +68,7 @@ theorem exists_finiteHorn_compact_complete_metric_depth :
     have h := hsave g H ((le_max_left _ _).trans hdepth) a b
     rwa [ha, hb, ← haRad, ← hbRad] at h
   obtain ⟨eps, heps, K₀, hK₀, hcapture⟩ :=
-    finiteHorn_exists_compact_near_minimizing_hull g H outer hA hB hgap
+    Geometry.Neck.FiniteHorn.finiteHorn_exists_compact_near_minimizing_hull g H outer hA hB hgap
   let eta : ℝ := min eps (delta / 4)
   have heta : 0 < eta := lt_min heps (by positivity)
   let K : Set W := K₀ ∪ (A ∪ B)
@@ -188,7 +188,7 @@ theorem finiteHorn_compact_complete_metric_of_endRay_dist_lt_sum
     intro z hz
     rw [H.subend_eq outer]
     exact (closure_minimal hsub hclosed hz).trans_lt hjheight
-  obtain ⟨d, hd, hrays⟩ := finiteHorn_exists_intrinsic_endRay_near_endpoint g H
+  obtain ⟨d, hd, hrays⟩ := Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
   obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H outer
   obtain ⟨k, hk⟩ := finiteHorn_subend_radial_small g H
     (lt_min hd (by positivity : 0 < delta / 8))
@@ -211,7 +211,7 @@ theorem finiteHorn_compact_complete_metric_of_endRay_dist_lt_sum
     have h := hsave a b
     rwa [ha, hb, ← haRad, ← hbRad] at h
   obtain ⟨eps, heps, K₀, hK₀, hcapture⟩ :=
-    finiteHorn_exists_compact_near_minimizing_hull g H outer hA hB hgap
+    Geometry.Neck.FiniteHorn.finiteHorn_exists_compact_near_minimizing_hull g H outer hA hB hgap
   let eta : ℝ := min eps (delta / 4)
   have heta : 0 < eta := lt_min heps (by positivity)
   let K : Set W := K₀ ∪ (A ∪ B)

@@ -113,7 +113,7 @@ theorem finiteHorn_eventually_exists_endRay_through (g : SmoothRiemannianMetric 
       ∃ γ : EndRay H.endpoint,
         γ.point (dist (w : UniformSpace.Completion W) H.endpoint) = w ∧
         γ.length = dist (w : UniformSpace.Completion W) H.endpoint := by
-  obtain ⟨j, hrays⟩ := finiteHorn_intrinsic_rays g H
+  obtain ⟨j, hrays⟩ := Geometry.Neck.FiniteHorn.finiteHorn_intrinsic_rays g H
   obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H j
   have hbd : ∀ᶠ i in Filter.atTop, b * d i < delta := by
     have h0 : Filter.Tendsto (fun i => b * d i) Filter.atTop (nhds 0) := by

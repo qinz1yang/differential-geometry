@@ -575,7 +575,7 @@ def SpatialOrderedNeckChain.transport {g' : SmoothRiemannianMetric ThreeSpaceMod
     apply ch.transition_increasing i j hij z hz.1
     obtain ⟨w, ⟨hw1, hw2⟩, hwe⟩ := hmem
     have hw : w = (ch.necks i).map z :=
-      partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source) hw1 hz.2 hwe
+      Geometry.Neck.partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source) hw1 hz.2 hwe
     rwa [hw] at hw2
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
@@ -603,7 +603,7 @@ def SpatialLocalNeck.pushforward {x : N} {V : Set N} (n : SpatialLocalNeck h eps
   boundary_eq := by
     have hc : IsCompact (e '' V) :=
       hVc.image_of_continuousOn (e.contMDiffOn_toFun.continuousOn.mono hV)
-    rw [← partialDiffeomorph_image_frontier_of_subset_source e hV hVc.isClosed hc.isClosed,
+    rw [← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hV hVc.isClosed hc.isClosed,
       SpatialNeck.pushforward_map, partialDiffeomorph_image_trans]
     exact congrArg (fun s => e '' s) n.boundary_eq
 
@@ -648,9 +648,9 @@ def SpatialLocalCap.pushforward {eps' : ℝ} {x : N} {V : Set N} (L : SpatialLoc
     core_boundary_eq := ?_ }
   · change e '' L.core.carrier ⊆ interior (e '' V)
     exact (image_mono L.core_inside).trans
-      (le_of_eq (partialDiffeomorph_image_interior_of_subset_source e hV))
+      (le_of_eq (Geometry.Neck.partialDiffeomorph_image_interior_of_subset_source e hV))
   · change e x ∈ interior (e '' L.core.carrier)
-    rw [← partialDiffeomorph_image_interior_of_subset_source e hcore]
+    rw [← Geometry.Neck.partialDiffeomorph_image_interior_of_subset_source e hcore]
     exact ⟨x, L.center_inside, rfl⟩
   · intro z hz
     exact ⟨L.tube_domain hz, htube (L.tube_eq ▸ ⟨z, hz, rfl⟩)⟩
@@ -659,23 +659,23 @@ def SpatialLocalCap.pushforward {eps' : ℝ} {x : N} {V : Set N} (L : SpatialLoc
     rw [← image_union]
     exact congrArg _ L.union_eq
   · change e '' L.core.carrier ∩ e '' L.tube = frontier (e '' L.core.carrier)
-    rw [← partialDiffeomorph_image_inter_of_subset_source e hcore htube, L.overlap_eq,
-      partialDiffeomorph_image_frontier_of_subset_source e hcore hcoreC hecore]
+    rw [← Geometry.Neck.partialDiffeomorph_image_inter_of_subset_source e hcore htube, L.overlap_eq,
+      Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hcore hcoreC hecore]
   · change (L.tubeMap.trans e) '' (univ ×ˢ ({0} : Set ℝ)) = frontier (e '' L.core.carrier)
     rw [partialDiffeomorph_image_trans, L.inner_boundary,
-      partialDiffeomorph_image_frontier_of_subset_source e hcore hcoreC hecore]
+      Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hcore hcoreC hecore]
   · rw [partialDiffeomorph_image_trans, L.outer_boundary,
-      partialDiffeomorph_image_frontier_of_subset_source e hV hVc.isClosed heV]
+      Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hV hVc.isClosed heV]
   · change frontier (e '' L.tube) = frontier (e '' L.core.carrier) ∪ frontier (e '' V)
-    rw [← partialDiffeomorph_image_frontier_of_subset_source e htube htubeC hetube,
+    rw [← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e htube htubeC hetube,
       L.boundary_eq, image_union,
-      partialDiffeomorph_image_frontier_of_subset_source e hcore hcoreC hecore,
-      partialDiffeomorph_image_frontier_of_subset_source e hV hVc.isClosed heV]
+      Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hcore hcoreC hecore,
+      Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hV hVc.isClosed heV]
   · change Disjoint (frontier (e '' L.core.carrier)) (frontier (e '' V))
-    rw [← partialDiffeomorph_image_frontier_of_subset_source e hcore hcoreC hecore,
-      ← partialDiffeomorph_image_frontier_of_subset_source e hV hVc.isClosed heV]
+    rw [← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hcore hcoreC hecore,
+      ← Geometry.Neck.partialDiffeomorph_image_frontier_of_subset_source e hV hVc.isClosed heV]
     exact L.boundaries_disjoint.image
-      (partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source))
+      (Geometry.Neck.partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source))
       (hcoreC.frontier_subset.trans hcore) (hVc.isClosed.frontier_subset.trans hV)
   · intro z
     rw [partialDiffeomorph_trans_apply, L.core_boundary_eq]
@@ -861,7 +861,7 @@ theorem metricDistance_le_of_isometryOn (e : PartialDiffeomorph ThreeSpaceModel 
   obtain ⟨y', hy', hyy⟩ := hmem
   have hy's : y' ∈ e.source := hsrc (riemannianClosedBallOf_mono h x hdR.le hy')
   have hyy' : y' = y :=
-    partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source) hy's hy hyy
+    Geometry.Neck.partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source) hy's hy hyy
   subst hyy'
   exact ENNReal.toReal_le_of_le_ofReal hd hy'
 
@@ -869,7 +869,7 @@ omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [IsMan
   [SigmaCompactSpace N] in
 private theorem injective_isoSource (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) :
     Function.Injective (fun q : isoSource e => e q) := fun p q hpq =>
-  Subtype.ext (partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source) p.2 q.2 hpq)
+  Subtype.ext (Geometry.Neck.partialDiffeomorph_injOn_of_subset_source e (subset_refl e.source) p.2 q.2 hpq)
 
 theorem riemannianVolumeMeasure_image_eq_of_isometryOn (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
@@ -1015,7 +1015,7 @@ def SpatialCanonicalWitness.pushforward {x : N} (W : SpatialCanonicalWitness h e
     volume := ?_
     gradient := ?_ }
   · change e x ∈ interior (e '' W.domain.carrier)
-    rw [← partialDiffeomorph_image_interior_of_subset_source e hdom]
+    rw [← Geometry.Neck.partialDiffeomorph_image_interior_of_subset_source e hdom]
     exact ⟨x, W.center_inside, rfl⟩
   · change riemannianBallOf g (e x) W.radius ⊆ e '' W.domain.carrier
     rw [← hB1]

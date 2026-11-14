@@ -41,11 +41,11 @@ theorem exists_finiteHorn_approximate_pair_depth :
                 (∀ u ∈ Icc (0 : ℝ) 1, c u ∈ H.subend outer) ∧
                 ∀ u ∈ Icc (0 : ℝ) 1, ∀ v ∈ Icc (0 : ℝ) 1,
                   dist (c u) (c v) = |u - v| * dist (arm 0 s) (arm 1 t) := by
-  obtain ⟨H₀, hH₀, harmpairs⟩ := exists_finiteHorn_common_arms_depth (W := W)
+  obtain ⟨H₀, hH₀, harmpairs⟩ := Geometry.Neck.exists_finiteHorn_common_arms_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth outer
   obtain ⟨target, middle, htarget, hmiddle, harmpair⟩ := harmpairs g H hdepth outer
-  obtain ⟨d, hd, hsub⟩ := finiteHorn_two_arm_subsequence_eq_endRay g H
+  obtain ⟨d, hd, hsub⟩ := Geometry.Neck.FiniteHorn.finiteHorn_two_arm_subsequence_eq_endRay g H
   obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H target
   let D : ℝ := min d delta
   have hD : 0 < D := lt_min hd hdelta
@@ -147,8 +147,8 @@ theorem finiteHorn_approximate_pair_of_endRay_dist_lt_sum
   let : SigmaCompactSpace W := isSigmaCompact_univ_iff.mp himage
   intro outer
   obtain ⟨target, middle, htarget, hmiddle, harmpair⟩ :=
-    finiteHorn_common_arms_of_endRay_dist_lt_sum g H hsave outer
-  obtain ⟨d, hd, hsub⟩ := finiteHorn_two_arm_subsequence_eq_endRay g H
+    Geometry.Neck.FiniteHorn.finiteHorn_common_arms_of_endRay_dist_lt_sum g H hsave outer
+  obtain ⟨d, hd, hsub⟩ := Geometry.Neck.FiniteHorn.finiteHorn_two_arm_subsequence_eq_endRay g H
   obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H target
   let D : ℝ := min d delta
   have hD : 0 < D := lt_min hd hdelta

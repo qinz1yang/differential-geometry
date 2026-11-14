@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarP
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 public import DifferentialGeometry.Analysis.Calculus.Approximation.SmoothC2
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Blend
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 
 @[expose] public section
 
