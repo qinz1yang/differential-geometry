@@ -21,10 +21,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
-
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -44,6 +43,8 @@ noncomputable local instance harnackTwoFormFiniteDimensional (x : M) :
   exact FiniteDimensional.of_injective
     ContinuousAlternatingMap.toContinuousMultilinearMapLinear
     ContinuousAlternatingMap.toContinuousMultilinearMap_injective
+
+namespace DifferentialGeometry.RicciFlow
 
 namespace HamiltonHarnackTwoForm
 
@@ -256,6 +257,12 @@ theorem metricData_inner (g : SmoothRiemannianMetric I M) (x : M)
   rfl
 
 end HamiltonHarnackTwoForm
+
+end DifferentialGeometry.RicciFlow
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+open DifferentialGeometry.RicciFlow
 
 def curvatureSlotSwap : Equiv.Perm (Fin 4) :=
   Equiv.swap 2 3
@@ -651,4 +658,4 @@ theorem metricCurvatureBlock_eq_two_inner_metricCurvatureOperator [T2Space M]
   exact curvatureBlock_eq_two_inner_curvatureOperator g
     (metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x) U
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Curvature
