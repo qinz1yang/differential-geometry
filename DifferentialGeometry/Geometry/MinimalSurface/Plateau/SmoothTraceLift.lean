@@ -76,7 +76,7 @@ theorem SmoothDiskExtension.deriv_ne_zero_of_boundary_rank {γ : freeLoop M}
       ((StrictMono ψ ∧ (∀ t, ψ (t + 1) = ψ t + 1)) ∨
         (StrictAnti ψ ∧ ∀ t, ψ (t + 1) = ψ t - 1)) := by
   obtain ⟨ψ₀, hψ₀c, hψ₀lift, hsign₀⟩ := hσ
-  obtain ⟨n, hn⟩ := RicciFlow.LongTime.exists_int_forall_eq_add_of_coe_eq hψ.continuous hψ₀c
+  obtain ⟨n, hn⟩ := Topology.exists_int_forall_eq_add_of_coe_eq hψ.continuous hψ₀c
     (fun t => (hlift t).trans (hψ₀lift t).symm)
   have hderne (t : ℝ) : deriv ψ t ≠ 0 := by
     intro hzero

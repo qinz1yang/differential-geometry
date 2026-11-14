@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -97,10 +96,10 @@ theorem tensor02CovDerivNormWith_eq_on_closure
     calc
       _ = tensor02CovDerivNormWith a (restrictOpen0S (I := I) 2 (V := V) A)
           (gcov.restrictOpen V) (gnorm.restrictOpen V) (⟨x, hx⟩ : V) :=
-        (tensor02CovDerivNormWith_restrictOpen0S V gcov gnorm A a ⟨x, hx⟩).symm
+        (Convergence.tensor02CovDerivNormWith_restrictOpen0S V gcov gnorm A a ⟨x, hx⟩).symm
       _ = tensor02CovDerivNormWith a (restrictOpen0S (I := I) 2 (V := V) B)
           (gcov.restrictOpen V) (gnorm.restrictOpen V) (⟨x, hx⟩ : V) := by rw [hrestrict]
-      _ = _ := tensor02CovDerivNormWith_restrictOpen0S V gcov gnorm B a ⟨x, hx⟩
+      _ = _ := Convergence.tensor02CovDerivNormWith_restrictOpen0S V gcov gnorm B a ⟨x, hx⟩
   exact heq.closure
     (Real.continuous_sqrt.comp (normSq0S_cont gnorm (tensor02CovDeriv A gcov a)))
     (Real.continuous_sqrt.comp (normSq0S_cont gnorm (tensor02CovDeriv B gcov a)))

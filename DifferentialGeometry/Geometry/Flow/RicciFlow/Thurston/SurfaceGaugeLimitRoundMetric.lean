@@ -88,7 +88,7 @@ theorem gauge_velocity_bound
         C * (flowExtinctionTime S - t) ^ γ)
     {t : ℝ} (htA : t ∈ A) (ht : t < flowExtinctionTime S) (x : M) :
     tensor02CovDerivNormWith q
-        ((1 / (flowExtinctionTime S - t)) • pullbackTensor02FieldCross (ψ t) (Mf t))
+        ((1 / (flowExtinctionTime S - t)) • Metric.Convergence.pullbackTensor02FieldCross (ψ t) (Mf t))
         (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t))
         (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t)) x ≤
       1 / (flowExtinctionTime S - t) *
@@ -141,7 +141,7 @@ theorem gauge_hasDerivAt (S : SolutionOn (I := I) (M := M) (RealTimeInterval.clo
     {t : ℝ} (ht : t ∈ Ioo t₀ T) (x : M) (v : Fin 2 → TangentSpace I x) :
     HasDerivAt (fun r => (Diffeomorph.pullbackMetric (normalizedFlowMetric S r) (ψ r)).inner x
         (v 0) (v 1))
-      (((1 / (flowExtinctionTime S - t)) • pullbackTensor02FieldCross (ψ t) (Mf t)) x v) t := by
+      (((1 / (flowExtinctionTime S - t)) • Metric.Convergence.pullbackTensor02FieldCross (ψ t) (Mf t)) x v) t := by
   have h1 := hψd t ht x (v 0) (v 1)
   have hev : (fun r => (Diffeomorph.pullbackMetric (normalizedFlowMetric S r) (ψ r)).inner x
       (v 0) (v 1)) =ᶠ[𝓝 t] fun s => 1 / (2 * (flowExtinctionTime S - s)) *
@@ -155,7 +155,7 @@ theorem gauge_hasDerivAt (S : SolutionOn (I := I) (M := M) (RealTimeInterval.clo
     funext j
     fin_cases j <;> rfl
   simp only [ContMDiffSection.coe_smul, Pi.smul_apply, smul_apply, smul_eq_mul,
-    pullbackTensor02FieldCross_apply]
+    Metric.Convergence.pullbackTensor02FieldCross_apply]
   rw [hM t ⟨ht₀.1.trans ht.1, ht.2⟩, hv]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
@@ -252,7 +252,7 @@ theorem gauge_forward_limit (h : SmoothRiemannianMetric I M)
     · rw [hTeq]; nlinarith only [hepos, hTst, hTpos]
   refine exists_metric_limit_of_reparam (I := I) h
     (fun t => Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t))
-    (fun t => (1 / (Tst - t)) • pullbackTensor02FieldCross (ψ t) (Mf t)) (U := Ioo t₀ T)
+    (fun t => (1 / (Tst - t)) • Metric.Convergence.pullbackTensor02FieldCross (ψ t) (Mf t)) (U := Ioo t₀ T)
     (fun t ht x W0 W1 => gauge_joint S hS hTeq ht₀ ψ hψ ht x W0 W1)
     (fun t ht x v => gauge_hasDerivAt S hTeq f Mf hM ht₀ ψ hψd ht x v)
     (fun σ => Tst * (1 - Real.exp (-2 * σ))) (fun σ => Tst * (2 * Real.exp (-2 * σ))) s₁
@@ -276,7 +276,7 @@ theorem gauge_forward_limit (h : SmoothRiemannianMetric I M)
   rw [abs_of_pos (by positivity : (0 : ℝ) < Tst * (2 * Real.exp (-2 * σ)))]
   calc Tst * (2 * Real.exp (-2 * σ)) * tensor02CovDerivNormWith q
         ((1 / (Tst - Tst * (1 - Real.exp (-2 * σ)))) •
-          pullbackTensor02FieldCross (ψ (Tst * (1 - Real.exp (-2 * σ))))
+          Metric.Convergence.pullbackTensor02FieldCross (ψ (Tst * (1 - Real.exp (-2 * σ))))
             (Mf (Tst * (1 - Real.exp (-2 * σ)))))
         (Diffeomorph.pullbackMetric (normalizedFlowMetric S (Tst * (1 - Real.exp (-2 * σ))))
           (ψ (Tst * (1 - Real.exp (-2 * σ)))))
@@ -339,7 +339,7 @@ theorem gauge_backward_bounds (h : SmoothRiemannianMetric I M)
     · nlinarith only [he1, hd10, ht₁.2]
   have hbdv : ∀ q : ℕ, ∃ C γ : ℝ, 0 < γ ∧ ∀ σ, 0 ≤ σ → ∀ x : M,
       |(fun σ => -((t₁ - t₀) * Real.exp (-σ))) σ| * tensor02CovDerivNormWith (I := I) q
-        ((fun t => (1 / (Tst - t)) • pullbackTensor02FieldCross (ψ t) (Mf t))
+        ((fun t => (1 / (Tst - t)) • Metric.Convergence.pullbackTensor02FieldCross (ψ t) (Mf t))
           ((fun σ => t₀ + (t₁ - t₀) * Real.exp (-σ)) σ))
         ((fun t => Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t))
           ((fun σ => t₀ + (t₁ - t₀) * Real.exp (-σ)) σ))
@@ -372,7 +372,7 @@ theorem gauge_backward_bounds (h : SmoothRiemannianMetric I M)
       rw [one_mul]]
     calc (t₁ - t₀) * Real.exp (-σ) * tensor02CovDerivNormWith q
           ((1 / (Tst - (t₀ + (t₁ - t₀) * Real.exp (-σ)))) •
-            pullbackTensor02FieldCross (ψ (t₀ + (t₁ - t₀) * Real.exp (-σ)))
+            Metric.Convergence.pullbackTensor02FieldCross (ψ (t₀ + (t₁ - t₀) * Real.exp (-σ)))
               (Mf (t₀ + (t₁ - t₀) * Real.exp (-σ))))
           (Diffeomorph.pullbackMetric (normalizedFlowMetric S (t₀ + (t₁ - t₀) * Real.exp (-σ)))
             (ψ (t₀ + (t₁ - t₀) * Real.exp (-σ))))
@@ -384,7 +384,7 @@ theorem gauge_backward_bounds (h : SmoothRiemannianMetric I M)
       _ = _ := by ring
   obtain ⟨lam, hlam, _kInf, hlo, -, hbd, -⟩ := exists_metric_limit_of_reparam (I := I) h
     (fun t => Diffeomorph.pullbackMetric (normalizedFlowMetric S t) (ψ t))
-    (fun t => (1 / (Tst - t)) • pullbackTensor02FieldCross (ψ t) (Mf t)) (U := Ioo t₀ T)
+    (fun t => (1 / (Tst - t)) • Metric.Convergence.pullbackTensor02FieldCross (ψ t) (Mf t)) (U := Ioo t₀ T)
     (fun t ht x W0 W1 => gauge_joint S hS hTeq ht₀ ψ hψ ht x W0 W1)
     (fun t ht x v => gauge_hasDerivAt S hTeq f Mf hM ht₀ ψ hψd ht x v)
     (fun σ => t₀ + (t₁ - t₀) * Real.exp (-σ)) (fun σ => -((t₁ - t₀) * Real.exp (-σ))) 0

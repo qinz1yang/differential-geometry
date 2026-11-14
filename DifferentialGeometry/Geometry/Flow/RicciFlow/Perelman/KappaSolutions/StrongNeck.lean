@@ -56,7 +56,7 @@ def strongNeckNormalizedMetric (S : SolutionOn (I := I) (M := M) D)
     (hPhi : IsSmoothEmbedding SpatialNeckCylinderModel I ∞ Phi) (s : ℝ) :
     SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon) :=
   scaleMetric (S.scalar t p) hQ
-    (immersionInducedMetric (S.base.metric (parabolicTime t (S.scalar t p) s)) hPhi.isImmersion)
+    (Geometry.Metric.immersionInducedMetric (S.base.metric (parabolicTime t (S.scalar t p) s)) hPhi.isImmersion)
 
 omit [T2Space M] in
 theorem strongNeckNormalizedMetric_inner (S : SolutionOn (I := I) (M := M) D)

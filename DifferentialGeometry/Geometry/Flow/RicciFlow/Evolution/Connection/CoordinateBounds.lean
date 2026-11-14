@@ -28,7 +28,7 @@ private theorem coordInv_eq_gramInv
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (x₀ : M) (t : ℝ) {x : M} (hx : x ∈ coordinateFrameSet (I := I) x₀) :
     coordInv S x₀ t x =
-      (gramE (coordinateTrivializationAt (I := I) x₀) (S.family.metric t)
+      (Geometry.Metric.Convergence.gramE (coordinateTrivializationAt (I := I) x₀) (S.family.metric t)
         (Module.finBasis ℝ E) x)⁻¹ := by
   classical
   let hframe := coordinateFrameAt_isLocalFrame_one (I := I) x₀
@@ -36,11 +36,11 @@ private theorem coordInv_eq_gramInv
     (coordinateFrameAt (I := I) x₀) hframe (coordInvLocal S x₀) t hx
   let A : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
     coordInv S x₀ t x
-  have hmul : A * gramE (coordinateTrivializationAt (I := I) x₀)
+  have hmul : A * Geometry.Metric.Convergence.gramE (coordinateTrivializationAt (I := I) x₀)
       (S.family.metric t) (Module.finBasis ℝ E) x = 1 := by
     ext i j
     rw [Matrix.mul_apply, Matrix.one_apply]
-    simpa only [A, gramE, Matrix.of_apply, hframe, coordinateFrameAt,
+    simpa only [A, Geometry.Metric.Convergence.gramE, Matrix.of_apply, hframe, coordinateFrameAt,
       IsLocalFrameOn.toBasisAt_coe] using (hinv i j).1
   exact (Matrix.inv_eq_left_inv hmul).symm
 

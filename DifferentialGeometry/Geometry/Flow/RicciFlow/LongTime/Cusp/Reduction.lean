@@ -91,7 +91,7 @@ theorem exists_attained_leastExteriorDiskArea_of_profile_disk_regularity
       linarith
     have hmetric := canonicalPositiveDomainMetric_inner_eq_of_nonpos
       (postMetric F.observation t) ha hρ
-    exact exists_attaining_exteriorDisk_of_open_target (postMetric F.observation t) _ _ hWU
+    exact Plateau.exists_attaining_exteriorDisk_of_open_target (postMetric F.observation t) _ _ hWU
       (fun x hx => hmetric x (by rw [hreg'] at hx; exact hx)) hγ hsm
       hu₀.isSmoothEmbeddedLoop hu₀.2.1 hMor hrange hint hweak hinj hQ hrank
   refine ⟨fun t ht => ?_, fun t ht => ?_⟩

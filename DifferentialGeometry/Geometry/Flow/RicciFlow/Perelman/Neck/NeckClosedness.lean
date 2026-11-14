@@ -100,7 +100,7 @@ theorem nonempty_of_pointed_limit_blowup
     exact (hn.2 (x n) hball).1
   have hscalarLimit := pointedScalar_tendsto_of_inverse_tendsto C hcanonical x hstay hconv
   obtain ⟨r, htr, hrho, hwindow⟩ :=
-    eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
+    Neck.eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
       (fun n => (X.obj (f n)).M) (fun n => (X.obj (f n)).metric)
       (fun n => (X.obj (f n)).basepoint) x y
       (show beta ≤ 1 by dsimp only [beta]; linarith only [halphaSmall]) hsmall

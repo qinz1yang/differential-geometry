@@ -197,8 +197,8 @@ theorem exists_coneChart_not_exists_metricScalarAt_ne_zero :
 
 theorem exists_metricScalarAt_ne_zero :
     ∃ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace, ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
-  ⟨DifferentialGeometry.RicciFlow.StandardCap.metric, 0, by
-    rw [DifferentialGeometry.RicciFlow.StandardCap.metricScalarAt_zero]
+  ⟨Geometry.Neck.StandardCap.metric, 0, by
+    rw [Geometry.Neck.StandardCap.metricScalarAt_zero]
     norm_num⟩
 
 theorem exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
@@ -206,10 +206,10 @@ theorem exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
       (∀ x : ThreeSpace, metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := ThreeSpace) g x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel) (M := ThreeSpace)) ∧
       ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
-  ⟨DifferentialGeometry.RicciFlow.StandardCap.metric,
+  ⟨Geometry.Neck.StandardCap.metric,
     fun x => DifferentialGeometry.Geometry.Neck.metric_curvatureOperator_nonnegative x,
     0, by
-      rw [DifferentialGeometry.RicciFlow.StandardCap.metricScalarAt_zero]
+      rw [Geometry.Neck.StandardCap.metricScalarAt_zero]
       norm_num⟩
 
 theorem exists_metricScalarAt_ne_zero_of_finiteHorn {W : Type u} [MetricSpace W]

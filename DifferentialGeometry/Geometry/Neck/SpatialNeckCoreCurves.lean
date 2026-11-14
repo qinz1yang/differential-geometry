@@ -50,10 +50,10 @@ theorem lift_core_curve {γ : ℝ → N} {a b : ℝ}
   have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel I ∞ W.embedding := fun x =>
     DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq hdim
       (W.smooth_embedding.isImmersion.isImmersionAt x)
-  let F := partialDiffeomorphOfInjectiveLocalDiffeomorph W.embedding hlocal
+  let F := Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph W.embedding hlocal
     W.smooth_embedding.isEmbedding.injective
-  have hsource : F.source = univ := partialDiffeomorphOfInjectiveLocalDiffeomorph_source _ _ _
-  have htarget : F.target = W.image := partialDiffeomorphOfInjectiveLocalDiffeomorph_target _ _ _
+  have hsource : F.source = univ := Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph_source _ _ _
+  have htarget : F.target = W.image := Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph_target _ _ _
   have hleft (x : spatialNeckBuffer epsilon) : F.symm (W.embedding x) = x :=
     F.toPartialEquiv.left_inv (by rw [hsource]; trivial)
   have htarget_curve (t : ℝ) (ht : t ∈ Icc a b) : γ t ∈ F.target := by
@@ -83,7 +83,7 @@ theorem exists_core_connector (hsmall : epsilon ≤ spatialNeckControlEpsilon)
         ENNReal.ofReal ((13 / 12 * spatialNeckScale h p) *
           Real.sqrt (Real.pi ^ 2 + (y.val.2 - x.val.2) ^ 2)) := by
   obtain ⟨β, hβ, hβ0, hβ1, hβcore, hβlength⟩ :=
-    unitCylinder_exists_short_core_connector epsilon x y hx hy
+    Geometry.Neck.unitCylinder_exists_short_core_connector epsilon x y hx hy
   let γ : ℝ → N := (W.embedding : spatialNeckBuffer epsilon → N) ∘ β
   have hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) :=
     (W.smooth_embedding.contMDiff.of_le (by decide)).comp_contMDiffOn hβ

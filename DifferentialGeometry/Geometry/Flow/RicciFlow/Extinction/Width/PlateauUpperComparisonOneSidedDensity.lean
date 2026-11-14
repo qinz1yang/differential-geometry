@@ -19,7 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
-open Surgery.Topology CurveShortening
+open Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

@@ -57,7 +57,7 @@ theorem hbd_stage_of_leftShift {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hcapW : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
       let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
       ∀ i : Fin H.eventCount, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord H i pp),
-        ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
+        ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
           ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2
             ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε)
     (hfoot : ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),

@@ -67,7 +67,7 @@ theorem finiteFullPreparedMetric_normalized_tip_ball_volume_ge [SigmaCompactSpac
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     ENNReal.ofReal (1 / 4 : ℝ) *
-      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) (ρ / 4)) ≤
+      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 StandardCap.metric (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) (ρ / 4)) ≤
       riemannianVolumeMeasure (𝓡 3) CurvGRet (scaleMetric Q (d b).scalar_pos gRet)
         (riemannianBallOf (scaleMetric Q (d b).scalar_pos gRet) (F ((w b).data.tip)) ρ) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -113,7 +113,7 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
         Real.sqrt (Tensor0SBundle.normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) ≤ K) →
       ∀ t ∈ Icc 0 T,
         ENNReal.ofReal (Real.exp (-(27 * K * T))) * (ENNReal.ofReal (1 / 4 : ℝ) *
-          riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric
+          riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 StandardCap.metric
             (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4))) ≤
         riemannianVolumeMeasure (𝓡 3) CurvGRet (S.base.metric t)
           (riemannianBallOf (S.base.metric t) (F ((w b).data.tip)) ρ) := by
@@ -138,7 +138,7 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
     U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b heps
       (mul_pos (Real.exp_pos _) hρ) hsmall
   have hinit : ENNReal.ofReal (1 / 4 : ℝ) *
-      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric
+      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 StandardCap.metric
         (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4)) ≤
       riemannianVolumeMeasure (𝓡 3) CurvGRet (S.base.metric 0)
         (riemannianBallOf (S.base.metric 0) (F ((w b).data.tip))
@@ -170,11 +170,11 @@ private theorem captured_ball_volume_lower_bound
     ((ENNReal.add_lt_add_left hdist hy).trans_le hcapture)
 
 private theorem standard_cap_ball_volume_pos {ρ : ℝ} (hρ : 0 < ρ) :
-    0 < (riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric
+    0 < (riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 StandardCap.metric
       (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) ρ)).toReal := by
-  let μ := riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric
-  let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure metric
-  let _ : IsFiniteMeasureOnCompacts μ := riemannianVolumeMeasure_isFiniteMeasureOnCompacts metric
+  let μ := riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 StandardCap.metric
+  let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure StandardCap.metric
+  let _ : IsFiniteMeasureOnCompacts μ := riemannianVolumeMeasure_isFiniteMeasureOnCompacts StandardCap.metric
   apply ENNReal.toReal_pos
   · apply ne_of_gt
     exact (Metric.isOpen_ball.measure_pos μ ⟨0, Metric.mem_ball_self hρ⟩).trans_le
@@ -208,7 +208,7 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let ν := Real.exp (-(27 * K * T)) / 4 *
-      (riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric
+      (riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 StandardCap.metric
         (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4))).toReal / Rmax ^ 3
     0 < ν ∧
     ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := 𝓡 3) (M := CurvGRet) Δ),
@@ -230,7 +230,7 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
   let : SigmaCompactSpace CurvGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
   dsimp only
-  let V := riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric
+  let V := riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 StandardCap.metric
     (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4))
   have hV : 0 < V.toReal := standard_cap_ball_volume_pos (by positivity)
   have hv : 0 < Real.exp (-(27 * K * T)) / 4 * V.toReal := mul_pos (by positivity) hV
@@ -275,7 +275,7 @@ theorem finiteFullPreparedMetric_normalized_window_ball_volume_ge
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     ENNReal.ofReal (1 / 4 : ℝ) *
-      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric (Metric.closedBall p.val (ρ / 4)) ≤
+      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 StandardCap.metric (Metric.closedBall p.val (ρ / 4)) ≤
       riemannianVolumeMeasure (𝓡 3) CurvGRet (scaleMetric Q (d b).scalar_pos gRet)
         (riemannianBallOf (scaleMetric Q (d b).scalar_pos gRet) (F ((w b).window p)) ρ) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out

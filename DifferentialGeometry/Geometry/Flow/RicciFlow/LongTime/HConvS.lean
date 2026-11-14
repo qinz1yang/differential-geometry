@@ -97,7 +97,7 @@ theorem hconvS {P : OrientedThreeStage.{u}} {g : P.Metric}
     ext z v w
     rw [PartialDiffeomorph.pullbackMetricOn_inner]
     simp only [pullbackRestrict, SmoothRiemannianMetric.pullbackOfImmersion_inner]
-    rw [mfderiv_comp_val _ U hφs z v, mfderiv_comp_val _ U hφs z w]
+    rw [Geometry.Metric.Pullback.mfderiv_comp_val _ U hφs z v, Geometry.Metric.Pullback.mfderiv_comp_val _ U hφs z w]
     rfl
   rw [heq] at hb
   calc metricPullbackError H (postMetric F.observation (S.slices i).time) (S.slices i).time⁻¹

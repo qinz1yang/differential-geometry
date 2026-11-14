@@ -43,7 +43,7 @@ theorem edist_bounds_of_metric_bounds_on_buffered_ball
       Φ z ∈ riemannianClosedBallOf h (Φ o) (L * r) := by
     have hzR : riemannianEDistOf g o z < ENNReal.ofReal R :=
       hz.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hRpos).mpr hrR)
-    have hd := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    have hd := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
       g h Φ o z hRpos hLpos hsource hupper hzR
     change riemannianEDistOf h (Φ o) (Φ z) ≤ ENNReal.ofReal (L * r)
     rw [ENNReal.ofReal_mul hLpos.le]
@@ -53,10 +53,10 @@ theorem edist_bounds_of_metric_bounds_on_buffered_ball
     nlinarith
   obtain ⟨s, hslo, hshi⟩ := exists_between hmargin
   constructor
-  · exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
+  · exact Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
       g h Φ o x y hr (by nlinarith [mul_nonneg (sub_nonneg.mpr hLsq) hr])
       hLpos hsource hupper hx hy
-  · have hd := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_symm_pair_le_of_metric_lower_on_compact_ball
+  · have hd := Geometry.Metric.Comparison.edistOf_symm_pair_le_of_metric_lower_on_compact_ball
       g h Φ o hRpos hLpos (mul_nonneg hLpos.le hr) hslo hshi hcompact hsource hlower
       (Φ x) (Φ y) (hbase x hx) (hbase y hy)
     have hxS := hsource ((riemannianClosedBallOf_mono g o hrR.le) hx)

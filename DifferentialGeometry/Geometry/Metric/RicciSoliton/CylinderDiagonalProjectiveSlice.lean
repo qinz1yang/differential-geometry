@@ -42,7 +42,7 @@ theorem exists_projective_slice_diagonal_image
   let f : SphereAntipodalQuotient → M :=
     d ∘ projectiveSlice
   have hf : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f :=
-    (diffeomorph_isSmoothEmbedding d).comp
+    (Topology.Manifold.diffeomorph_isSmoothEmbedding d).comp
       isSmoothEmbedding_projectiveSlice (by simp)
   have hfproj (z : SphereTwo) : f (SphereAntipodalQuotient.proj z) =
       d (Geometry.cylinderDiagonalQuotientMap (z, 0)) := by

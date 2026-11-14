@@ -37,7 +37,7 @@ theorem exists_rewindowed_linked_record_nominal {H K : RetainedCoreHistory.{u}}
         raw.order = (FR.static b).order ∧ HEq raw.neck (FR.static b).neck ∧
         raw.witness.windowMetric = (FR.static b).witness.windowMetric ∧
         raw.neck.scale = (R.static b').neck.scale ∧
-        (∀ z : ThreeBall, raw.inclusion (raw.witness.cap z) =
+        (∀ z : Manifold.ThreeBall, raw.inclusion (raw.witness.cap z) =
           (R.static b').inclusion ((R.static b').witness.cap z)))
     (hlink : ∀ b, linkedCanonicalWindow (FR.static b))
     {D ζ : ℝ} {m : ℕ} (hD : 0 < D) (hcap : StandardCap.transitionEnd < D + 1)
@@ -54,7 +54,7 @@ theorem exists_rewindowed_linked_record_nominal {H K : RetainedCoreHistory.{u}}
         (∀ α, HEq (R'.neck α) (R.neck α)) ∧
         (∀ b, (R'.static b).neck.scale =
           (R.static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Manifold.ThreeBall),
           (R'.static b).inclusion
               ((R'.static b).witness.cap z) =
             (R.static b).inclusion
@@ -124,7 +124,7 @@ theorem lateLinkedRecordsSupplyNom_of_astra {pBase : CutoffParameters}
             HEq raw.neck (((W m).fineRecords i).static b).neck ∧
             raw.witness.windowMetric = (((W m).fineRecords i).static b).witness.windowMetric ∧
             raw.neck.scale = ((records n j).static b').neck.scale ∧
-            (∀ z : ThreeBall, raw.inclusion (raw.witness.cap z) =
+            (∀ z : Manifold.ThreeBall, raw.inclusion (raw.witness.cap z) =
               ((records n j).static b').inclusion (((records n j).static b').witness.cap z)))
     (hcof : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ k₀ : ℕ, ∀ k, k₀ ≤ k →
       D ≤ (W k).fineParameters.modelRadius ∧ (W k).fineParameters.modelAccuracy ≤ ζ ∧
@@ -148,7 +148,7 @@ theorem lateLinkedRecordsSupplyNom_of_astra {pBase : CutoffParameters}
         (∀ α, HEq ((records' i hi).neck α) ((records n i).neck α)) ∧
         (∀ b, ((records' i hi).static b).neck.scale =
           ((records n i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Manifold.ThreeBall),
           ((records' i hi).static b).inclusion
               (((records' i hi).static b).witness.cap z) =
             ((records n i).static b).inclusion
@@ -177,7 +177,7 @@ theorem lateLinkedRecordsSupplyNom_of_astra {pBase : CutoffParameters}
         (∀ α, HEq (R'.neck α) ((records n j).neck α)) ∧
         (∀ b, (R'.static b).neck.scale =
           ((records n j).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Manifold.ThreeBall),
           (R'.static b).inclusion
               ((R'.static b).witness.cap z) =
             ((records n j).static b).inclusion
@@ -274,10 +274,10 @@ theorem lateLinkedRecordsSupplyNom_of_outer {pBase : CutoffParameters}
               (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
-              (∀ z : ThreeBall,
+              (∀ z : Manifold.ThreeBall,
                 raw.inclusion (raw.witness.cap z) =
                   ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-              (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+              (∀ (z : Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) =
                     Sum.inl y →
@@ -305,7 +305,7 @@ theorem lateLinkedRecordsSupplyNom_of_outer {pBase : CutoffParameters}
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                     (mfderiv ThreeModel ThreeModel raw.window x v)
                     (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+                ∀ z : Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                   ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z)))
     (hcof : ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ k₀ : ℕ, ∀ k, k₀ ≤ k →
@@ -330,7 +330,7 @@ theorem lateLinkedRecordsSupplyNom_of_outer {pBase : CutoffParameters}
         (∀ α, HEq ((records' i hi).neck α) ((records n i).neck α)) ∧
         (∀ b, ((records' i hi).static b).neck.scale =
           ((records n i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Manifold.ThreeBall),
           ((records' i hi).static b).inclusion
               (((records' i hi).static b).witness.cap z) =
             ((records n i).static b).inclusion

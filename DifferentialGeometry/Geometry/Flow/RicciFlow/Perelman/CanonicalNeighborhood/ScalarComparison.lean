@@ -128,7 +128,7 @@ theorem metricScalarAt_eq_sum_ricciTensor_diagonal
   classical
   rw [metricScalarAt_eq_sum_ricciTensor (I := I) g basis (diagonalInvMetric μ) hinv]
   exact Finset.sum_congr rfl fun i _ =>
-    KappaSolutions.sum_diagonalInvMetric_mul μ i (fun j => ricciTensor (I := I) g z (basis i) (basis j))
+    Geometry.Curvature.sum_diagonalInvMetric_mul μ i (fun j => ricciTensor (I := I) g z (basis i) (basis j))
 
 theorem metricScalarAt_eq_sum_ricciTensor_orthonormal
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -337,13 +337,13 @@ theorem abs_metricScalarAt_sub_le_of_jetBounds
       g₂.inner z (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
     have hh := (hginvGen i j).1
-    rw [KappaSolutions.sum_diagonalInvMetric_mul] at hh
+    rw [Geometry.Curvature.sum_diagonalInvMetric_mul] at hh
     simpa using hh
   have hONd : ∀ i j : Fin (Module.finrank ℝ (TangentSpace I z)),
       μ i * g₁.inner z (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
     have hh := (hhinvGen i j).1
-    rw [KappaSolutions.sum_diagonalInvMetric_mul] at hh
+    rw [Geometry.Curvature.sum_diagonalInvMetric_mul] at hh
     exact hh
   have hBii : ∀ i, g₂.inner z (basis i) (basis i) = 1 := by
     intro i

@@ -24,7 +24,6 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Conne
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis.Laplacian
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
@@ -116,7 +115,7 @@ theorem MetricComparisonOn.metricCovDerivOrderBoundOn
         exact (IsOpenMap.preimage_closure_eq_closure_preimage (f := (Subtype.val : V → N))
           V.isOpen.isOpenEmbedding_subtypeVal.isOpenMap continuous_subtype_val _).symm
       _ = _ := congrArg (fun A : Set N => (Subtype.val : V → N) ⁻¹' A)
-        (closure_riemannianBallOf g₀ hg₀ p hR)
+        (Geometry.Metric.closure_riemannianBallOf g₀ hg₀ p hR)
   have hAB : ∀ y ∈ O, A y = B y := by
     intro y hy
     have hyK : (y : N) ∈ riemannianClosedBallOf g₀ p R := by
@@ -129,7 +128,7 @@ theorem MetricComparisonOn.metricCovDerivOrderBoundOn
     exact (C.pullback_eq s (y : N) hyK v).symm
   intro y hy
   have hyclosure : y ∈ closure O := by rw [hclosure]; exact hy
-  have hnorm := tensor02CovDerivNormWith_eq_on_closure
+  have hnorm := Geometry.Metric.tensor02CovDerivNormWith_eq_on_closure
     (witnessModelMetric F h s) (witnessModelMetric F h s) A B hO hAB a hyclosure
   have hactual : metricCovDerivNorm a (witnessPullbackMetric F g s) (witnessModelMetric F h s) y =
       tensor02CovDerivNormWith a A (witnessModelMetric F h s) (witnessModelMetric F h s) y := by
@@ -138,7 +137,7 @@ theorem MetricComparisonOn.metricCovDerivOrderBoundOn
   have hrestrict : tensor02CovDerivNormWith a B (witnessModelMetric F h s)
       (witnessModelMetric F h s) y =
       tensor02CovDerivNormWith a (C.pullback s) (h s) (h s) (y : N) :=
-    tensor02CovDerivNormWith_restrictOpen0S V (h s) (h s) (C.pullback s) a y
+    Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S V (h s) (h s) (C.pullback s) a y
   have hfield : tensor02CovDeriv (C.pullback s) (h s) a = tensor02CovDeriv (C.jet 0 s) (h s) a := by
     obtain ⟨b, rfl⟩ : ∃ b : ℕ, a = b + 1 := ⟨a - 1, by omega⟩
     rw [C.jet_zero_eq, tensor02CovDeriv_sub_metricTensorField]

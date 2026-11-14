@@ -78,7 +78,7 @@ theorem StaticTerminalLimit.eventually_positive_covariant_bounds_of_local_pullba
     exact hi q t ht x hx
   obtain ⟨KShi, hKShi, hShiOf⟩ := exists_movingShiBoundOn_constant_of_curvature_derivative_bounds
     (I := ThreeSpaceModel) (M := L.space.M) p A
-  have hterminal := KappaSolutions.eventually_pointed_extension_positive_covariant_bound
+  have hterminal := Geometry.Metric.Convergence.eventually_pointed_extension_positive_covariant_bound
     L.maps L.converges L.canonical_domains (fun i => G i 0) Kbig hKbig
     (by
       filter_upwards [hG Kbig hKbig] with i hi

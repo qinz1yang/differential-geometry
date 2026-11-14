@@ -37,34 +37,34 @@ def seamSphereSmoothlyEmbedded (c : ConnectedComponents Q.Carrier) (b : E.ChildC
   IsSmoothEmbedding (𝓡 2) ThreeModel ∞ fun y : Sphere 2 => E.childSeamSphere c b y
 
 private theorem contMDiff_sphereToThreeBall :
-    letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
-    letI : IsManifold (𝓡∂ 3) ∞ ThreeBall := E.ballSmooth
-    ContMDiff (𝓡 2) (𝓡∂ 3) ∞ sphereToThreeBall := by
-  let thisBall : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
-  let thisSmooth : IsManifold (𝓡∂ 3) ∞ ThreeBall := E.ballSmooth
+    letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
+    letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
+    ContMDiff (𝓡 2) (𝓡∂ 3) ∞ Topology.Manifold.sphereToThreeBall := by
+  let thisBall : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
+  let thisSmooth : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
   refine (ContMDiff.iff_comp_isImmersion E.ball_induced.isImmersion).mpr ?_
-  exact ⟨sphereToThreeBall.continuous,
+  exact ⟨Topology.Manifold.sphereToThreeBall.continuous,
     (isSmoothEmbedding_coe_sphere (E := ThreeSpace) (n := 2)).contMDiff⟩
 
 private theorem injective_mfderiv_sphereToThreeBall (x : Sphere 2) :
-    letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
-    letI : IsManifold (𝓡∂ 3) ∞ ThreeBall := E.ballSmooth
-    Function.Injective (mfderiv (𝓡 2) (𝓡∂ 3) sphereToThreeBall x) := by
-  let thisBall : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
-  let thisSmooth : IsManifold (𝓡∂ 3) ∞ ThreeBall := E.ballSmooth
+    letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
+    letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
+    Function.Injective (mfderiv (𝓡 2) (𝓡∂ 3) Topology.Manifold.sphereToThreeBall x) := by
+  let thisBall : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
+  let thisSmooth : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
   have hinj := ((isSmoothEmbedding_coe_sphere (E := ThreeSpace) (n := 2)).isImmersion.isImmersionAt
     x).mfderiv_injective (by simp)
   have heq : (Subtype.val : Sphere 2 → ThreeSpace) =
-      (Subtype.val : ThreeBall → ThreeSpace) ∘ sphereToThreeBall := rfl
+      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) ∘ Topology.Manifold.sphereToThreeBall := rfl
   rw [heq, mfderiv_comp x (E.ball_induced.contMDiff.mdifferentiableAt (by simp))
     (E.contMDiff_sphereToThreeBall.mdifferentiableAt (by simp))] at hinj
   exact Function.Injective.of_comp hinj
 
 private theorem capBoundary_isSmoothEmbedding (b : E.trace.tubes.Boundary) :
-    IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (E.trace.capping.cap b ∘ sphereToThreeBall) := by
-  let thisBall : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
-  let thisSmooth : IsManifold (𝓡∂ 3) ∞ ThreeBall := E.ballSmooth
-  have hsm : ContMDiff (𝓡 2) ThreeModel ∞ (E.trace.capping.cap b ∘ sphereToThreeBall) :=
+    IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (E.trace.capping.cap b ∘ Topology.Manifold.sphereToThreeBall) := by
+  let thisBall : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
+  let thisSmooth : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
+  have hsm : ContMDiff (𝓡 2) ThreeModel ∞ (E.trace.capping.cap b ∘ Topology.Manifold.sphereToThreeBall) :=
     (E.cap_smooth b).contMDiff.comp E.contMDiff_sphereToThreeBall
   refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
     (by simp) hsm ?_, ?_⟩
@@ -83,10 +83,10 @@ theorem childSeamSphere_isSmoothEmbedding (c : ConnectedComponents Q.Carrier)
   let thisSmooth : IsManifold ThreeModel ∞ (E.ChildCarrier c) := (Q.component c).smooth
   let inclusion : E.ChildCarrier c → Q.Carrier ⊕ D.Carrier := fun q => Sum.inl q.1
   have heq : inclusion ∘ E.childSeamSphere c b =
-      E.presentation ∘ (E.trace.capping.cap b.1 ∘ sphereToThreeBall) := by
+      E.presentation ∘ (E.trace.capping.cap b.1 ∘ Topology.Manifold.sphereToThreeBall) := by
     funext y
     change Sum.inl (E.childSeamSphere c b y).1 =
-      E.presentation (E.trace.capping.cap b.1 (sphereToThreeBall y))
+      E.presentation (E.trace.capping.cap b.1 (Topology.Manifold.sphereToThreeBall y))
     rw [E.presentation_eq]
     exact (congrArg (fun q : E.ChildCarrier c => (Sum.inl q.1 : Q.Carrier ⊕ D.Carrier))
       (E.childCap_boundary_eq c b y).symm).trans (E.childCapFun_eq c b _).symm

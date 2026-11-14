@@ -90,7 +90,6 @@ open Manifold
 namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

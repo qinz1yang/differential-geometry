@@ -17,7 +17,7 @@ abbrev StandardDistanceComparison.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.riemannianEDistOf_le_initial
     (S : PartialStandardSolution) {t : ℝ} (ht : t ∈ S.domain) (x y : StandardDistanceComparison.E3) :
-    riemannianEDistOf (S.metric t) x y ≤ riemannianEDistOf StandardCap.metric x y := by
+    riemannianEDistOf (S.metric t) x y ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric x y := by
   have htime := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht
   have hslab : Icc 0 t ⊆ S.domain :=
     (Icc_subset_lifetimeInterval_iff S.lifetime S.lifetime_pos t htime.1).mpr htime.2
@@ -43,7 +43,7 @@ theorem PartialStandardSolution.euclidean_ball_subset_riemannianBallOf
     have hxp : dist x p ≤ ‖x‖ + ‖p‖ := dist_le_norm_add_norm x p
     rw [dist_comm p y] at htri
     linarith
-  have h := (S.riemannianEDistOf_le_initial ht x y).trans (StandardCap.edist_le_euclidean x y)
+  have h := (S.riemannianEDistOf_le_initial ht x y).trans (Geometry.Neck.StandardCap.edist_le_euclidean x y)
   exact h.trans_lt (by rw [edist_dist]; exact (ENNReal.ofReal_lt_ofReal_iff (by have hR : 0 ≤ R := (norm_nonneg x).trans hx; positivity : 0 < R + ‖p‖ + 1)).mpr hxy)
 
 end DifferentialGeometry.RicciFlow

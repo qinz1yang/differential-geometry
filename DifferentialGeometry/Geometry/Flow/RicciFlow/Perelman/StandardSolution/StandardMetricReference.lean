@@ -23,7 +23,7 @@ theorem exists_uniform_standard_metric_deriv_norm_reference_bound
       ∀ (A B : SmoothRiemannianMetric (𝓡 3) U) (r : ℕ), r ≤ p → ∀ x : U,
         metricDerivNorm r A B ((S.val.metric t).restrictOpen U) x ≤
           D * ∑ k ∈ Finset.range (p + 1),
-            metricDerivNorm k A B (StandardCap.metric.restrictOpen U) x := by
+            metricDerivNorm k A B (Geometry.Neck.StandardCap.metric.restrictOpen U) x := by
   have hlt : ENNReal.ofReal θ < uniformStandardLifetime := by
     rw [uniformStandardLifetime_eq_one]
     simpa using (ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 1)).mpr hθ1
@@ -40,12 +40,12 @@ theorem exists_uniform_standard_metric_deriv_norm_reference_bound
   obtain ⟨heq, hjets, _⟩ := hstd S.val θ hθ le_rfl (hlife S) (hRm S)
   have hjet (y : StandardMetricReference.E3) (j : ℕ) (hj : j ≤ p) :
       Real.sqrt (normSq0S (S.val.metric t) y (2 + j)
-        (iterCov StandardCap.metric 2 (metricTensorField (S.val.metric t)) j y)) ≤ B₀ := by
+        (iterCov Geometry.Neck.StandardCap.metric 2 (metricTensorField (S.val.metric t)) j y)) ≤ B₀ := by
     have hh := (heq t ht).sqrt_normSq0S_le (mem_univ y)
-      (iterCov StandardCap.metric 2 (metricTensorField (S.val.metric t)) j y)
-    obtain ⟨b, hb⟩ := exists_orthonormal_basis StandardCap.metric y
-    rw [← metricCovDerivNorm_eq_iterCov (S.val.metric t) StandardCap.metric j b
-      (metricInverseInBasis_identity_of_orthonormal StandardCap.metric b hb)] at hh
+      (iterCov Geometry.Neck.StandardCap.metric 2 (metricTensorField (S.val.metric t)) j y)
+    obtain ⟨b, hb⟩ := exists_orthonormal_basis Geometry.Neck.StandardCap.metric y
+    rw [← metricCovDerivNorm_eq_iterCov (S.val.metric t) Geometry.Neck.StandardCap.metric j b
+      (metricInverseInBasis_identity_of_orthonormal Geometry.Neck.StandardCap.metric b hb)] at hh
     have hfac : Real.sqrt (Λ ^ (2 + j)) ≤ Real.sqrt (Λ ^ (2 + p)) :=
       Real.sqrt_le_sqrt (pow_le_pow_right₀ hΛ (by omega))
     have hCj : C j ≤ Csum := Finset.single_le_sum (fun k _ => hC k)
@@ -53,10 +53,10 @@ theorem exists_uniform_standard_metric_deriv_norm_reference_bound
     exact hh.trans (mul_le_mul hfac ((hjets j t ht y).trans hCj)
       (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
   obtain ⟨A', Vₐ, hxa, hVa, hA', _⟩ :=
-    exists_smooth_metric_agrees_on_neighborhood_of_is_compact StandardCap.metric U A
+    exists_smooth_metric_agrees_on_neighborhood_of_is_compact Geometry.Neck.StandardCap.metric U A
       (K := {x.val}) isCompact_singleton (by intro y hy; rw [Set.mem_singleton_iff.mp hy]; exact x.property)
   obtain ⟨B', Vb, hxb, hVb, hB', _⟩ :=
-    exists_smooth_metric_agrees_on_neighborhood_of_is_compact StandardCap.metric U B
+    exists_smooth_metric_agrees_on_neighborhood_of_is_compact Geometry.Neck.StandardCap.metric U B
       (K := {x.val}) isCompact_singleton (by intro y hy; rw [Set.mem_singleton_iff.mp hy]; exact x.property)
   have hAe : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace (𝓡 3) y,
       (A'.restrictOpen U).inner y v w = A.inner y v w := by
@@ -77,7 +77,7 @@ theorem exists_uniform_standard_metric_deriv_norm_reference_bound
       metricDerivNorm_eq_of_metric_eventuallyEq j (B'.restrictOpen U) B
         A (G.restrictOpen U) x hBe,
       metricDerivNorm_symm]
-  have hh := hbound univ isOpen_univ StandardCap.metric (S.val.metric t)
+  have hh := hbound univ isOpen_univ Geometry.Neck.StandardCap.metric (S.val.metric t)
     ((heq t ht).2) (fun y _ j _ hj => hjet y j hj) A' B' r hr x.val (mem_univ _)
   simpa only [hnorm] using hh
 

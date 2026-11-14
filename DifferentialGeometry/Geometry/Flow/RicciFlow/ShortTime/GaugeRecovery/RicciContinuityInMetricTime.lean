@@ -24,7 +24,6 @@ open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -973,7 +972,7 @@ theorem gfam_inner_continuous_on
       (Set.Ico 0 T) := by
   classical
   open MovingPushforwardContinuity in
-  rw [pullbackMetric_inner_funext g_DT Φ_fam x v w]
+  rw [Geometry.Metric.Pullback.pullbackMetric_inner_funext g_DT Φ_fam x v w]
   intro s₀ hs₀
   set α : M := (Φ_fam s₀ : M → M) x with hα
   set e := trivializationAt E (TangentSpace I) α with he

@@ -86,19 +86,19 @@ theorem window_inner (x : standardCapWindow D) (V W : TangentSpace ThreeModel x)
 
 theorem window_closeness :
     metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ < D} m w.windowMetric
-      (standardCapMetric.restrictOpen (standardCapWindow D))
-      (standardCapMetric.restrictOpen (standardCapWindow D)) < ε := by
+      (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D))
+      (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < ε := by
   have h := w.properties.window_close
   change metricDerivENormSupOn
-    {x : standardCapWindow D | (riemannianEDistOf metric 0 x.val).toReal < D} m
-    w.windowMetric (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at h
-  simp only [distance_zero] at h
+    {x : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
+    w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at h
+  simp only [StandardCap.distance_zero] at h
   have hε : 0 < ε := ENNReal.ofReal_pos.mp (bot_le.trans_lt h)
   have hb : BddAbove {r : ℝ | ∃ j : ℕ, j ≤ m ∧ ∃ x : standardCapWindow D,
       x ∈ {x : standardCapWindow D | ‖x.val‖ < D} ∧
-      metricDerivNorm j w.windowMetric (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) x = r} := by
+      metricDerivNorm j w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
+        (StandardCap.metric.restrictOpen (standardCapWindow D)) x = r} := by
     refine ⟨ε, ?_⟩
     rintro r ⟨j, hj, x, hx, rfl⟩
     exact (metricDerivNorm_lt_of_sup_lt _ _ _ _ _ h hj hx).le

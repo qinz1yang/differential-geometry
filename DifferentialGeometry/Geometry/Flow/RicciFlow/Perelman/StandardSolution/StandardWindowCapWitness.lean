@@ -29,7 +29,7 @@ theorem exists_window_cap_spatialCanonicalWitness_of_standard_close {ε Θ r : �
     ∀ g : SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
       (∀ i ≤ N, ∀ v : standardCapWindow D,
         metricDerivNorm i g ((Q.val.metric T).restrictOpen (standardCapWindow D))
-          (StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
     ∀ z : standardCapWindow D, ‖z.val‖ < r →
     ∀ C2 : ℝ, Cw ≤ C2 →
       (∀ v : TangentSpace ThreeSpaceModel z,

@@ -141,7 +141,7 @@ private theorem side_data_of_oriented [I.Boundaryless]
       change (-(epsilon⁻¹ + 1) < q.2 ∧ q.2 < epsilon⁻¹ + 1) ↔
         (-epsilon⁻¹ - 1 < q.2 ∧ q.2 < epsilon⁻¹ + 1)
       simp only [neg_add, sub_eq_add_neg])
-  let η0 := bicollarLineHomeomorph (A := SpatialNeckSphere) r hr
+  let η0 := Topology.SphereSeparation.bicollarLineHomeomorph (A := SpatialNeckSphere) r hr
   let η : SpatialNeckCylinder ≃ₜ spatialNeckBuffer epsilon := η0.trans ξ
   let φ0 : {q : SpatialNeckCylinder // -r < q.2 ∧ q.2 < r} → N := W.embedding ∘ ξ
   let φ : SpatialNeckCylinder → N := W.embedding ∘ η
@@ -155,7 +155,7 @@ private theorem side_data_of_oriented [I.Boundaryless]
     funext y
     apply congrArg W.embedding
     apply Subtype.ext
-    exact bicollarLineHomeomorph_center r hr y
+    exact Topology.SphereSeparation.bicollarLineHomeomorph_center r hr y
   have hdisjointφ : Disjoint (range ρ) (range (fun y => φ (y, 0))) := by
     rwa [hcenter]
   have hdisjointφ0 : Disjoint (range ρ)
@@ -167,17 +167,17 @@ private theorem side_data_of_oriented [I.Boundaryless]
     rwa [hcenter0]
   have hpoint : φ (yStar, 0 - 1) ∈ B0 := by
     apply hn0
-    exact (bicollarLineHomeomorph_negative_iff r hr yStar (0 - 1)).mpr (by norm_num)
-  have hzeroEq := connectedComponentIn_compl_frontier_eq hB0 hB0op hpoint
+    exact (Topology.SphereSeparation.bicollarLineHomeomorph_negative_iff r hr yStar (0 - 1)).mpr (by norm_num)
+  have hzeroEq := Topology.SphereSeparation.connectedComponentIn_compl_frontier_eq hB0 hB0op hpoint
   rw [hB0fr, ← hcenter] at hzeroEq
-  have hzero : IsCompact (closure (bicollarLowerSide φ yStar 0)) := by
+  have hzero : IsCompact (closure (Topology.SphereSeparation.bicollarLowerSide φ yStar 0)) := by
     change IsCompact (closure (connectedComponentIn (range (fun y => φ (y, 0)))ᶜ
       (φ (yStar, 0 - 1))))
     rwa [hzeroEq]
   have hslice (s : ℝ) (hs : |s| < r) :
       range (fun y => φ (y, σ s)) =
         W.embedding '' {q : spatialNeckBuffer epsilon | q.val.2 = s} := by
-    have hfs : f (σ s) = s := bicollar_axial_apply_inverse r hr s (abs_lt.mp hs)
+    have hfs : f (σ s) = s := Topology.SphereSeparation.bicollar_axial_apply_inverse r hr s (abs_lt.mp hs)
     ext q
     constructor
     · rintro ⟨y, rfl⟩
@@ -194,30 +194,30 @@ private theorem side_data_of_oriented [I.Boundaryless]
       exact hq
     · intro hx
       exact ⟨ξ.symm x, hx, ξ.apply_symm_apply x⟩
-  let B : ℝ → Set N := fun s => bicollarLowerSide φ yStar (σ s)
-  let U : ℝ → Set N := fun s => bicollarUpperSide φ yStar (σ s)
+  let B : ℝ → Set N := fun s => Topology.SphereSeparation.bicollarLowerSide φ yStar (σ s)
+  let U : ℝ → Set N := fun s => Topology.SphereSeparation.bicollarUpperSide φ yStar (σ s)
   refine ⟨⟨B, U, ?_, ?_, ?_, ?_⟩⟩
   · intro s hs
     obtain ⟨hB, hU, hBop, hUop, hBU, hcover, hBfr, hUfr, hBcl, _hUcl, _hn, _hp⟩ :=
-      bicollar_slice_components_of_homotopic_disjoint
+      Topology.SphereSeparation.bicollar_slice_components_of_homotopic_disjoint
         φ hφ ρ hρ hdisjointφ yStar (σ s)
     rw [hslice s hs] at hcover hBfr hUfr hBcl
     exact ⟨hB, hU, hBop, hUop, hBU, hcover,
-      bicollar_lower_compact_of_zero_of_homotopic_disjoint
+      Topology.SphereSeparation.bicollar_lower_compact_of_zero_of_homotopic_disjoint
         φ hφ ρ hρ hdisjointφ yStar hzero (σ s),
-      bicollar_upper_noncompact_of_homotopic_disjoint
+      Topology.SphereSeparation.bicollar_upper_noncompact_of_homotopic_disjoint
         φ hφ ρ hρ hdisjointφ yStar hzero (σ s), hBcl,
-      bicollar_lower_regular_open_of_homotopic_disjoint
+      Topology.SphereSeparation.bicollar_lower_regular_open_of_homotopic_disjoint
         φ hφ ρ hρ hdisjointφ yStar (σ s), hBfr, hUfr⟩
   · intro s hs x hx
     obtain ⟨_hB, _hU, _hBop, _hUop, _hBU, _hcover, _hBfr, _hUfr, _hBcl, _hUcl, hn, _hp⟩ :=
-      bicollar_slice_components_of_homotopic_disjoint
+      Topology.SphereSeparation.bicollar_slice_components_of_homotopic_disjoint
         φ hφ ρ hρ hdisjointφ yStar (σ s)
     have hrecover : f (η.symm x).2 = x.val.2 :=
       congrArg (fun q : spatialNeckBuffer epsilon => q.val.2) (η.apply_symm_apply x)
-    have hfs : f (σ s) = s := bicollar_axial_apply_inverse r hr s (abs_lt.mp hs)
+    have hfs : f (σ s) = s := Topology.SphereSeparation.bicollar_axial_apply_inverse r hr s (abs_lt.mp hs)
     have hparam : (η.symm x).2 < σ s := by
-      apply (bicollar_axial_strictMono r hr).lt_iff_lt.mp
+      apply (Topology.SphereSeparation.bicollar_axial_strictMono r hr).lt_iff_lt.mp
       rw [hrecover, hfs]
       exact hx
     have hmem := hn (η.symm x).1 (η.symm x).2 hparam
@@ -225,13 +225,13 @@ private theorem side_data_of_oriented [I.Boundaryless]
     rwa [η.apply_symm_apply] at hmem
   · intro s hs x hx
     obtain ⟨_hB, _hU, _hBop, _hUop, _hBU, _hcover, _hBfr, _hUfr, _hBcl, _hUcl, _hn, hp⟩ :=
-      bicollar_slice_components_of_homotopic_disjoint
+      Topology.SphereSeparation.bicollar_slice_components_of_homotopic_disjoint
         φ hφ ρ hρ hdisjointφ yStar (σ s)
     have hrecover : f (η.symm x).2 = x.val.2 :=
       congrArg (fun q : spatialNeckBuffer epsilon => q.val.2) (η.apply_symm_apply x)
-    have hfs : f (σ s) = s := bicollar_axial_apply_inverse r hr s (abs_lt.mp hs)
+    have hfs : f (σ s) = s := Topology.SphereSeparation.bicollar_axial_apply_inverse r hr s (abs_lt.mp hs)
     have hparam : σ s < (η.symm x).2 := by
-      apply (bicollar_axial_strictMono r hr).lt_iff_lt.mp
+      apply (Topology.SphereSeparation.bicollar_axial_strictMono r hr).lt_iff_lt.mp
       rw [hrecover, hfs]
       exact hx
     have hmem := hp (η.symm x).1 (η.symm x).2 hparam
@@ -239,7 +239,7 @@ private theorem side_data_of_oriented [I.Boundaryless]
     rwa [η.apply_symm_apply] at hmem
   · intro s t hs ht hst
     obtain ⟨hnest, hcl, hcompl⟩ :=
-      finite_bicollar_ordered_band_of_homotopic_disjoint r hr φ0 hφ0 yStar
+      Topology.SphereSeparation.finite_bicollar_ordered_band_of_homotopic_disjoint r hr φ0 hφ0 yStar
       ρ hρ hdisjointφ0 hzero s t (abs_lt.mp hs) (abs_lt.mp ht) hst
     have hband : φ0 '' {q | s ≤ q.val.2 ∧ q.val.2 ≤ t} =
         W.embedding '' {q : spatialNeckBuffer epsilon | s ≤ q.val.2 ∧ q.val.2 ≤ t} := by

@@ -100,7 +100,7 @@ theorem SmoothCutCapTransition.nonempty_output {P Q D N : OrientedThreeStage.{u}
     (X : SmoothCutCapTransition P Q D N) : Nonempty N.Carrier := by
   by_cases hI : Nonempty X.trace.tubes.Index
   · obtain ⟨a⟩ := hI
-    exact ⟨X.trace.capping.cap (a, false) ⟨0, by simp [ThreeBall]⟩⟩
+    exact ⟨X.trace.capping.cap (a, false) ⟨0, by simp [Topology.Manifold.ThreeBall]⟩⟩
   · have hEmpty : IsEmpty X.trace.tubes.Index := ⟨fun a => hI ⟨a⟩⟩
     have hcore : X.trace.tubes.core = Set.univ :=
       @TubeSystem.core_eq_univ_of_isEmpty _ _ X.trace.tubes hEmpty

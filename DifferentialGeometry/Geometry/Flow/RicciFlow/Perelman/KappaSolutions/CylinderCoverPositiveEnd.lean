@@ -75,7 +75,7 @@ theorem exists_partialDiffeomorph_projection_translate_of_diagonalModel
       linarith
   apply IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (hlocal.isLocalDiffeomorphOn _) (isOpen_univ.prod isOpen_Ioi) _ hinj
-  exact ⟨(sphereEquator 0, -R + 1), Set.mem_univ _, by
+  exact ⟨(ProjectiveSpace.sphereEquator 0, -R + 1), Set.mem_univ _, by
     change -R < -R + 1
     linarith⟩
 

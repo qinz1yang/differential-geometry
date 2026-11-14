@@ -66,7 +66,7 @@ theorem scalar_le_of_right_shift {P : OrientedThreeStage.{u}} {a b : ℝ}
     have h := (hclose τ hτmem v hvmem z).1
     rw [abs_le] at h
     nlinarith
-  have hball := DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul
+  have hball := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul
     (S.flow.base.metric v) (S.flow.base.metric τ) z (r := Dd / Real.sqrt Rn)
     (by linarith : (0 : ℝ) < 1 + ζ) (fun q _ w => (hclose τ hτmem v hvmem q).2.2 w)
   have hx : x ∈ riemannianBallOf (S.flow.base.metric τ) z
@@ -128,7 +128,7 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_open :
                     metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                         ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
                       ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                      (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
+                      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
     ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ σ' : ℝ, σ' < 0 → ∀ Dw : ℝ, 0 < Dw →
       ∀ᶠ n in atTop,
       ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)

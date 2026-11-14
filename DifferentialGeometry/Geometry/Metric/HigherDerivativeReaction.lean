@@ -48,4 +48,3 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 set_option autoImplicit false
 
 noncomputable section
-

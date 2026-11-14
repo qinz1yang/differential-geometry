@@ -118,7 +118,7 @@ theorem ball_image_volume_lower_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) 
           (riemannianBallOf Hm.metric y (r / 2)) ≤
       ballVolume (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) (φ y) r := by
   have hnpos : 0 < δ⁻¹ := inv_pos.mpr hδ0
-  have hS : IsOpen (riemannianBallOf Hm.metric y (r / 2)) := isOpen_riemannianBallOf Hm.metric y (r / 2)
+  have hS : IsOpen (riemannianBallOf Hm.metric y (r / 2)) := Geometry.Metric.isOpen_riemannianBallOf Hm.metric y (r / 2)
   have hSR : riemannianBallOf Hm.metric y (r / 2) ⊆ riemannianClosedBallOf Hm.metric y (r / 2) :=
     fun z hz => (show riemannianEDistOf Hm.metric y z < ENNReal.ofReal (r / 2) from hz).le
   have h1 := image_volume_lower_single hs hsm hf hU hck hδ0 y hy (R := r / 2) (by linarith)
@@ -175,7 +175,7 @@ theorem hlow_single {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨v, hv, hvol⟩ := exists_uniform_ball_volume H R (ρ := c₀ / 2) (by positivity)
   refine ⟨2 / 3 * v / 27, by positivity, fun δ hδ hδ1 hRδ s hs q hsm hinj hck y hy => ?_⟩
   let U : TopologicalSpace.Opens H.Carrier :=
-    ⟨riemannianBallOf H.metric H.basepoint (2 * δ⁻¹), isOpen_riemannianBallOf _ _ _⟩
+    ⟨riemannianBallOf H.metric H.basepoint (2 * δ⁻¹), Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   have hU : riemannianBallOf H.metric H.basepoint (2 * δ⁻¹) ⊆ U := subset_rfl
   have hδ1' : δ ≤ 1 := by linarith
   have hf := localDiffeo_single (U := U) hsm hinj

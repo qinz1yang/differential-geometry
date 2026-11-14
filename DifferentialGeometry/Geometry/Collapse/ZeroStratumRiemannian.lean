@@ -253,7 +253,7 @@ theorem exists_annular_exact_scale_strainer_riemannian {σ : ℝ} (hσ : 0 < σ)
       have h1 : dist y q < σ⁻¹ / lam := hy'
       change dist y p < 400
       linarith [dist_triangle y q p, dist_comm q p]
-    have h := DifferentialGeometry.RicciFlow.sectionalBoundedBelowAt_scaleMetric
+    have h := Curvature.sectionalBoundedBelowAt_scaleMetric
       ((hsec y hyp).mono (show -(σ * lam ^ 2) ≤ -((1 / 60) ^ 2) by nlinarith))
       (lam ^ 2) (pow_pos hlam 2)
     rwa [show -(σ * lam ^ 2) / lam ^ 2 = -σ by field_simp] at h

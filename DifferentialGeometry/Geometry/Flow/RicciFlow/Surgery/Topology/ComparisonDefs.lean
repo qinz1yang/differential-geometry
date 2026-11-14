@@ -16,8 +16,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem standardCapL_pos : 0 < standardCapL := by
-  rw [standardCapL, standardCapA0]
+theorem standardCapL_pos : 0 < Geometry.Neck.StandardCap.standardCapL := by
+  rw [Geometry.Neck.StandardCap.standardCapL, standardCapA0]
   have h : 0 < Real.pi / Real.sqrt 2 :=
     div_pos Real.pi_pos (Real.sqrt_pos.2 (by norm_num))
   linarith
@@ -91,7 +91,7 @@ theorem comparisonLevel_below_tip (b : G.ChildBoundary c) :
 theorem comparisonLevel_negative (b : G.ChildBoundary c) : G.comparisonLevel c b < 0 := by
   have h2 := (G.static b.1).witness.tipCoordinate_upper
   have h3 := parameters.fixed.collar_pos
-  have h4 : 0 < standardCapL := standardCapL_pos
+  have h4 : 0 < Geometry.Neck.StandardCap.standardCapL := standardCapL_pos
   have h5 : 0 < (G.static b.1).delta⁻¹ := inv_pos.mpr (G.static b.1).neck.delta_pos
   simp only [comparisonLevel]
   linarith

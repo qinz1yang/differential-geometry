@@ -106,8 +106,8 @@ theorem eventually_minimizing_segment_arm_lt_of_metric_cp_convergence
     (N : ℕ) (hN : ⌈eps⁻¹⌉₊ ≤ N)
     (g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D))
     (hconv : MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
-      (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)))
     (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
     [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
     (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n))
@@ -144,8 +144,8 @@ theorem exists_minimizing_segment_left_arm_bound_of_endpoint_scalar_gt
         ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
         ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
         MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
-          (metric.restrictOpen (standardCapWindow D))
-          (metric.restrictOpen (standardCapWindow D)) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
         ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
           [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
           (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n))
@@ -191,8 +191,8 @@ theorem exists_minimizing_segment_left_arm_bound_of_endpoint_scalar_gt
     Filter.eventually_ge_atTop n₀] with n hn hnlarge
   obtain ⟨p,z,hp,hz,nk,K,hcarrier,hcap,hzero,hmarks,hmap,hfront,hemb,hside,hsc,hball⟩ := hn
   have hclose : metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r}
-      2 (g n) (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η := by
+      2 (g n) (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η := by
     apply (metricDerivENormSupOn_mono (show {x : standardCapWindow D | ‖x.val‖ ≤ r} ⊆
       {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} from
         fun x hx => (show ‖x.val‖ ≤ r from hx).trans (le_add_of_nonneg_right (inv_pos.mpr heps).le)) htwo (g n) _ _).trans_lt
@@ -220,8 +220,8 @@ theorem exists_uniform_scalar_normalized_minimizing_segment_arm_bound :
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
       ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
-        (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
         [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
         (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ),
@@ -257,7 +257,7 @@ theorem exists_uniform_scalar_normalized_minimizing_segment_arm_bound :
       exact ⟨⟨x, by change ‖x‖ < D + 1; linarith⟩, rfl⟩)
   have hconvCore : MetricCPConvergenceOn
       {x : standardCapWindow D | ‖x.val‖ ≤ transitionEnd} N g
-      (metric.restrictOpen (standardCapWindow D)) (metric.restrictOpen (standardCapWindow D)) := by
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) := by
     intro eta heta
     obtain ⟨n0, hn0⟩ := hconv (eta / 2) (half_pos heta)
     refine ⟨n0, fun n hn => lt_of_le_of_lt
@@ -333,8 +333,8 @@ theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_gt :
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
       ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
-        (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
         [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
         (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ),
@@ -373,7 +373,7 @@ theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_gt :
       exact ⟨⟨x, by change ‖x‖ < D + 1; linarith only [hx, hfit]⟩, rfl⟩)
   have hconvCore : MetricCPConvergenceOn
       {x : standardCapWindow D | ‖x.val‖ ≤ transitionEnd} N g
-      (metric.restrictOpen (standardCapWindow D)) (metric.restrictOpen (standardCapWindow D)) := by
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) := by
     intro eta heta
     obtain ⟨n0, hn0⟩ := hconv (eta / 2) (half_pos heta)
     refine ⟨n0, fun n hn => lt_of_le_of_lt
@@ -451,8 +451,8 @@ theorem exists_uniform_scalar_normalized_left_arm_bound_of_endpoint_scalar_tends
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
       ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
-        (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
         [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
         (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ),
@@ -526,8 +526,8 @@ theorem eventually_minimizing_segment_cap_window_exclusion_of_scalar_blowup
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
       ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
-        (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
         [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
         (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ),
@@ -563,8 +563,8 @@ theorem exists_minimizing_segment_left_arm_bound_near_core_of_endpoint_scalar_gt
         ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
         ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
         MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
-          (metric.restrictOpen (standardCapWindow D))
-          (metric.restrictOpen (standardCapWindow D)) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
         ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
           [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
           (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n))
@@ -612,8 +612,8 @@ theorem exists_minimizing_segment_left_arm_bound_near_core_of_endpoint_scalar_gt
     Filter.eventually_ge_atTop n₀] with n hn hnlarge
   obtain ⟨p,z,hp,hz,nk,K,hcarrier,hcap,hzero,hmarks,hmap,hfront,hemb,hside,hsc,hball⟩ := hn
   have hclose : metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r}
-      2 (g n) (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η := by
+      2 (g n) (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η := by
     apply (metricDerivENormSupOn_mono (show {x : standardCapWindow D | ‖x.val‖ ≤ r} ⊆
       {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} from
         fun x hx => (show ‖x.val‖ ≤ r from hx).trans (le_add_of_nonneg_right (inv_pos.mpr heps).le)) htwo (g n) _ _).trans_lt
@@ -658,8 +658,8 @@ theorem exists_scalar_normalized_left_arm_bound_near_core_of_endpoint_scalar_gt
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
       ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
-        (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
         [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
         (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ),
@@ -771,8 +771,8 @@ theorem exists_scalar_normalized_left_arm_bound_of_cap_scale_radius_bound
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
       ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
-        (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
         [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
         (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ),
@@ -809,8 +809,8 @@ theorem exists_scalar_normalized_left_arm_bound_near_core_of_endpoint_scalar_ten
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
       ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
-        (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
         [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
         (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ)
@@ -872,8 +872,8 @@ theorem eventually_minimizing_segment_near_cap_core_exclusion_of_scalar_blowup
       ∀ N : ℕ, ⌈eps⁻¹⌉₊ ≤ N →
       ∀ g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r + eps⁻¹} N g
-        (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
         [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
         (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n)) (q : ℕ → ℝ)

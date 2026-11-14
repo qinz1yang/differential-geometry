@@ -94,17 +94,17 @@ private theorem outer_point {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
   obtain ⟨q, hq⟩ := hr
   refine ⟨q, hq, ?_⟩
   have he : ‖(x : NormalizedInsertionPinching.E3)‖ = conformalRadius q.val.2 := by
-    rw [← hq, insertionMap_apply, conformalMap_norm]
+    rw [← hq, insertionMap_apply, StandardCap.conformalMap_norm]
   rw [he] at hx
   exact strictMono_conformalRadius.lt_iff_lt.mp hx
 
 private theorem rounding_gain_nonneg (z : ℝ) (hz : z ≤ 0) :
-    0 ≤ (-deriv (deriv conformalFactor) z) / 2 := by
+    0 ≤ (-deriv (deriv StandardCap.conformalFactor) z) / 2 := by
   rcases lt_or_eq_of_le hz with h | rfl
-  · exact div_nonneg (neg_nonneg.mpr (conformalFactor_signs_of_neg h).2.2.le) (by norm_num)
-  · have hD : deriv (deriv conformalFactor) 0 = 0 := by
+  · exact div_nonneg (neg_nonneg.mpr (StandardCap.conformalFactor_signs_of_neg h).2.2.le) (by norm_num)
+  · have hD : deriv (deriv StandardCap.conformalFactor) 0 = 0 := by
       simpa only [show (2 : ℕ) = 1 + 1 from rfl, iteratedDeriv_succ,
-        iteratedDeriv_one, iteratedDeriv_zero] using iteratedDeriv_conformalFactor_zero 2
+        iteratedDeriv_one, iteratedDeriv_zero] using StandardCap.iteratedDeriv_conformalFactor_zero 2
     rw [hD, neg_zero, zero_div]
 
 theorem exists_normalizedDatum_insertedMetric_pinching :

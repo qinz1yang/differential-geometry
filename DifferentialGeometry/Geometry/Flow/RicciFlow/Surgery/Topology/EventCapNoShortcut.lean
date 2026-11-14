@@ -42,7 +42,7 @@ private theorem exceptional_mem_cap
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (hOld : E.old = E.transition.trace.retainedCore)
     {q : Q.Carrier} (hq : q ∉ interior (range E.oldOutput)) :
-    ∃ (b : E.RetainedBoundaryIndex) (z : ThreeBall),
+    ∃ (b : E.RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       q = (S b).inclusion ((S b).witness.cap z) := by
   let T := E.transition.trace
   let K : Set Q.Carrier := ⋃ b : T.tubes.Boundary,
@@ -102,14 +102,14 @@ private theorem actual_window_quad_bounds
     (hcanonical : S.hasCanonicalWindow) (hε : ε ≤ 1 / 2)
     (x : standardCapWindow D) (hx : ‖x.val‖ < D)
     (v : TangentSpace ThreeModel x) :
-    (1 / 2 : ℝ) * StandardCap.metric.inner x.val v v ≤
+    (1 / 2 : ℝ) * Neck.StandardCap.metric.inner x.val v v ≤
         S.neck.scale * E.outputMetric.inner (S.window x)
           (mfderiv ThreeModel ThreeModel S.window x v)
           (mfderiv ThreeModel ThreeModel S.window x v) ∧
       S.neck.scale * E.outputMetric.inner (S.window x)
           (mfderiv ThreeModel ThreeModel S.window x v)
           (mfderiv ThreeModel ThreeModel S.window x v) ≤
-        (3 / 2 : ℝ) * StandardCap.metric.inner x.val v v := by
+        (3 / 2 : ℝ) * Neck.StandardCap.metric.inner x.val v v := by
   obtain ⟨_, _, _, _, w, _, hmetric, _⟩ := hcanonical
   have h := StandardCap.CanonicalStaticInsertionWitness.window_inner_bounds w hε hx v
   rw [standardCapMetric_eq_metric, SmoothRiemannianMetric.restrictOpen_inner,
@@ -353,13 +353,13 @@ private theorem window_radial_change_le_length
   have hδ1 : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 δ (Icc l r) :=
     fun t ht => ((hδ t ht).of_le (by simp)).contMDiffWithinAt
   have hlower : ENNReal.ofReal |‖y.val‖ - ‖x.val‖| ≤
-      riemannianCurveELength StandardCap.metric δ l r := by
-    have hdist : riemannianEDistOf StandardCap.metric x.val y.val ≤
-        riemannianCurveELength StandardCap.metric δ l r := by
+      riemannianCurveELength Neck.StandardCap.metric δ l r := by
+    have hdist : riemannianEDistOf Neck.StandardCap.metric x.val y.val ≤
+        riemannianCurveELength Neck.StandardCap.metric δ l r := by
       simpa only [δ, Function.comp_apply, hηl, hηr] using
-        (edist_le_elength StandardCap.metric hlr hδ1)
-    exact (StandardCap.radial_difference_le_edist x.val y.val).trans hdist
-  have hlength : riemannianCurveELength StandardCap.metric δ l r ≤
+        (edist_le_elength Neck.StandardCap.metric hlr hδ1)
+    exact (Neck.StandardCap.radial_difference_le_edist x.val y.val).trans hdist
+  have hlength : riemannianCurveELength Neck.StandardCap.metric δ l r ≤
       ENNReal.ofReal (2 * Real.sqrt S.neck.scale) *
         riemannianCurveELength E.outputMetric γ l r := by
     unfold riemannianCurveELength
@@ -385,7 +385,7 @@ private theorem window_radial_change_le_length
         mfderiv ThreeModel ThreeModel S.window (η t) v := by
       exact congrArg (fun A : ℝ →L[ℝ] ThreeSpace => A 1) hD
     have hquad := (actual_window_quad_bounds S hcanonical hε (η t) (hηnorm t ht') v).1
-    let X := StandardCap.metric.inner (η t).val v v
+    let X := Neck.StandardCap.metric.inner (η t).val v v
     let Y := E.outputMetric.inner (S.window (η t))
       (mfderiv ThreeModel ThreeModel S.window (η t) v)
       (mfderiv ThreeModel ThreeModel S.window (η t) v)
@@ -401,11 +401,11 @@ private theorem window_radial_change_le_length
           rw [Real.sqrt_mul (mul_nonneg (by norm_num) S.neck.scale_pos.le),
             Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
           norm_num
-    have hs : riemannianCurveSpeed StandardCap.metric δ t ≤
+    have hs : riemannianCurveSpeed Neck.StandardCap.metric δ t ≤
         (2 * Real.sqrt S.neck.scale) * riemannianCurveSpeed E.outputMetric γ t := by
-      have hδspeed : riemannianCurveSpeed StandardCap.metric δ t = Real.sqrt X :=
+      have hδspeed : riemannianCurveSpeed Neck.StandardCap.metric δ t = Real.sqrt X :=
         congrArg Real.sqrt (congrArg
-          (fun v : ThreeSpace => StandardCap.metric.inner (η t).val v v) hδD)
+          (fun v : ThreeSpace => Neck.StandardCap.metric.inner (η t).val v v) hδD)
       have hγspeed : riemannianCurveSpeed E.outputMetric γ t = Real.sqrt Y :=
         congrArg Real.sqrt (congrArg₂
           (fun (p : Q.Carrier) (v : ThreeSpace) => E.outputMetric.inner p v v)
@@ -444,7 +444,7 @@ private theorem window_sphere_distance_bound
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR), hy,
       inv_mul_cancel₀ hR.ne']⟩
   obtain ⟨L, σ, hL, hσ, hσ0, hσ1, hσspeed⟩ :=
-    Perelman.KappaSolutions.sphere2_exists_short_constant_speed_curve p q
+    Metric.sphere2_exists_short_constant_speed_curve p q
   have hσnorm (t : ℝ) : ‖(σ t : ThreeSpace)‖ = 1 := by
     simpa only [Metric.mem_sphere, dist_zero_right] using (σ t).property
   let ψ : ℝ → ThreeSpace := fun t => R • (σ t : ThreeSpace)
@@ -491,15 +491,15 @@ private theorem window_sphere_distance_bound
         R • (dIncl (n := 2) (σ t)).comp (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) σ t) :=
       hval.symm.trans hD
     exact congrArg (fun A : ℝ →L[ℝ] ThreeSpace => A 1) heq
-  have hmodel (t : ℝ) : StandardCap.metric.inner (β t).val
+  have hmodel (t : ℝ) : Neck.StandardCap.metric.inner (β t).val
       (mfderiv 𝓘(ℝ, ℝ) ThreeModel β t 1)
       (mfderiv 𝓘(ℝ, ℝ) ThreeModel β t 1) = 2 * L ^ 2 := by
-    refine (congrArg (fun v : ThreeSpace => StandardCap.metric.inner (β t).val v v)
+    refine (congrArg (fun v : ThreeSpace => Neck.StandardCap.metric.inner (β t).val v v)
       (hβD t)).trans ?_
-    change StandardCap.metric.inner (R • (σ t : ThreeSpace))
+    change Neck.StandardCap.metric.inner (R • (σ t : ThreeSpace))
       (R • dIncl (n := 2) (σ t) (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) σ t 1))
       (R • dIncl (n := 2) (σ t) (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) σ t 1)) = _
-    have h := StandardCap.metric_inner_polar (hσnorm t)
+    have h := Neck.StandardCap.metric_inner_polar (hσnorm t)
       (dIncl_orth (σ t) (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) σ t 1))
       (dIncl_orth (σ t) (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) σ t 1)) hR 0 0
     simpa only [zero_smul, zero_add, zero_mul,
@@ -517,7 +517,7 @@ private theorem window_sphere_distance_bound
       (mfderiv ThreeModel ThreeModel S.window (β t) v)
     have hq := (actual_window_quad_bounds S hcanonical hε (β t)
       (by change ‖ψ t‖ < D; rw [hψnorm]; exact hRD) v).2
-    rw [show StandardCap.metric.inner (β t).val v v = 2 * L ^ 2 from hmodel t] at hq
+    rw [show Neck.StandardCap.metric.inner (β t).val v v = 2 * L ^ 2 from hmodel t] at hq
     have hq4 : S.neck.scale * Y ≤ 4 * L ^ 2 := by
       change S.neck.scale * Y ≤ (3 / 2 : ℝ) * (2 * L ^ 2) at hq
       nlinarith [sq_nonneg L]

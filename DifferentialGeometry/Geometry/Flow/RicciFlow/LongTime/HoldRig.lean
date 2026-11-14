@@ -131,7 +131,7 @@ theorem holdRig {P : OrientedThreeStage.{u}} {g : P.Metric}
   have : Nonempty (Hold i).Carrier := ⟨z⟩
   let gN := scaleMetric t⁻¹ hc (postMetric F.observation t)
   let UQ : TopologicalSpace.Opens H.Carrier :=
-    ⟨riemannianBallOf H.metric H.basepoint (4 * R''), isOpen_riemannianBallOf _ _ _⟩
+    ⟨riemannianBallOf H.metric H.basepoint (4 * R''), Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   have hqemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : UQ => q x) :=
     isSmoothEmbedding_phi H q UQ hqsm (fun y hy => (ckErr0_immersion H _ _ q y
       ((hqck 0 (Nat.zero_le _) y hy).trans_le (min_le_right _ _))).2) hqinj
@@ -163,7 +163,7 @@ theorem holdRig {P : OrientedThreeStage.{u}} {g : P.Metric}
       rw [← ckErr_eq_scale Hz _ t⁻¹ hc]
       exact (hmck j (hj.trans hmle) p (hzball hp)).trans hαδ)
   let V : TopologicalSpace.Opens H.Carrier :=
-    ⟨riemannianBallOf H.metric H.basepoint R₀, isOpen_riemannianBallOf _ _ _⟩
+    ⟨riemannianBallOf H.metric H.basepoint R₀, Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   have hVU : V ≤ UQ := riemannianBallOf_mono _ _ (by linarith)
   have hemb₁ := isSmoothEmbedding_invFunOn_comp q (mold i t hi) UQ V U' hVU hqemb hmemb
     hmem hsm'

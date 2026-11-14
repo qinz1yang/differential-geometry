@@ -92,12 +92,12 @@ theorem exists_canonicalStaticInsertionWitness_cap_scalar_lower_bound (A : ℝ) 
     rw [← himage]
     let : CompactSpace {x : ScalarLowerBound.E3 // ‖x‖ ≤ transitionEnd} := isCompact_iff_compactSpace.mp hcompact
     exact isCompact_range hj
-  have hlower : ∀ x ∈ K, 1 ≤ metricScalarAt (metric.restrictOpen U) x := by
+  have hlower : ∀ x ∈ K, 1 ≤ metricScalarAt (StandardCap.metric.restrictOpen U) x := by
     intro x _
     rw [metricScalarAt_restrictOpen]
-    exact one_le_metricScalarAt x.val
+    exact StandardCap.one_le_metricScalarAt x.val
   obtain ⟨ε, hε, hstable⟩ :=
-    exists_scalar_lower_bound_of_small_metric_derivatives (metric.restrictOpen U) hK
+    exists_scalar_lower_bound_of_small_metric_derivatives (StandardCap.metric.restrictOpen U) hK
       (by norm_num : (0 : ℝ) < 1) hlower
   obtain ⟨δ₀, hδ₀, hhalf, hwindow⟩ := exists_normalizedDatum_modelWindow_error_lt
     A hA (transitionEnd + 1) (by linarith [transitionEnd_pos]) 2 ε hε
@@ -109,12 +109,12 @@ theorem exists_canonicalStaticInsertionWitness_cap_scalar_lower_bound (A : ℝ) 
   have hnorm := hclose k hk g x₀ d.oriented
   rw [← w.properties.outMetric_eq] at hnorm
   have hnorm' : ∀ y ∈ K, ∀ j : ℕ, j ≤ 2 →
-      metricDerivNorm j out (metric.restrictOpen U) (metric.restrictOpen U) y ≤ ε := by
+      metricDerivNorm j out (StandardCap.metric.restrictOpen U) (StandardCap.metric.restrictOpen U) y ≤ ε := by
     intro y hy j hj
-    apply (metricDerivNorm_lt_of_sup_lt _ 2 out (metric.restrictOpen U)
-      (metric.restrictOpen U) hnorm hj ?_).le
-    change (riemannianEDistOf metric 0 y.val).toReal < transitionEnd + 1
-    rw [distance_zero]
+    apply (metricDerivNorm_lt_of_sup_lt _ 2 out (StandardCap.metric.restrictOpen U)
+      (StandardCap.metric.restrictOpen U) hnorm hj ?_).le
+    change (riemannianEDistOf StandardCap.metric 0 y.val).toReal < transitionEnd + 1
+    rw [StandardCap.distance_zero]
     exact lt_of_le_of_lt hy (lt_add_one _)
   obtain ⟨z, rfl⟩ := hx
   have hzin : ‖z.val‖ < transitionEnd + 1 + 1 := by linarith [z.property]

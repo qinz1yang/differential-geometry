@@ -219,7 +219,7 @@ theorem exists_universalCover_cylinder_isometry_of_solitonModelCovering
   have hcoverloc : IsLocalDiffeomorph CylinderI I ∞ cover :=
     solitonModelCovering_isLocalDiffeomorph hcover
   have hcoversmooth : ContMDiff CylinderI I ∞ cover := solitonModelCovering_contMDiff hcover
-  let p₀ : Cylinder := (sphereEquator 0, 0)
+  let p₀ : Cylinder := (ProjectiveSpace.sphereEquator 0, 0)
   let n₀ : UniversalCover M :=
     ⟨cover p₀, Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath (default : M) (cover p₀))⟩
   have hn₀ : UniversalCover.proj n₀ = cover p₀ := rfl

@@ -125,7 +125,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 theorem scaled_left_bad_of_stage_class {Kh : ℕ → ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {i : ∀ n, Fin (Kh n).eventCount} {pp : ℕ → CutoffParameters}
     (R : ∀ n, GeometricCutoffRecord (Kh n) (i n) (pp n))
-    (hcapW : ∀ n (b : ((Kh n).event (i n)).RetainedBoundaryIndex) (x : ThreeBall),
+    (hcapW : ∀ n (b : ((Kh n).event (i n)).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
       ∃ W : SpatialCanonicalWitness ((Kh n).event (i n)).outputMetric eps C1 C2
         (((R n).static b).inclusion (((R n).static b).witness.cap x)), W.capTubeHasNeckChart eps)
     (hstab : ∀ n (p' : ((Kh n).stage (i n).castSucc).Carrier)

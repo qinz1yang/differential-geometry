@@ -29,9 +29,9 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffPa
 
 structure ChildComparisonInputs
     (a : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Parent c).Carrier 3)
+      Topology.IntegralHomology (G.Parent c).Carrier 3)
     (b : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Child c).Carrier 3) where
+      Topology.IntegralHomology (G.Child c).Carrier 3) where
   Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c
   collapse : G.LocalTerminalEDistComparison Kc
   convergenceTime : ℝ
@@ -42,19 +42,19 @@ structure ChildComparisonInputs
   convergence : G.LocalTerminalParentEDistComparison Kc convergenceTime scale
   multiplier : (c : ConnectedComponents (H.stage i.succ).Carrier) → ℤ
   map_eq : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-    integralHomologyMap 3 (Kc c).canonicalWholeParentMap (a c) = multiplier c • b c
+    Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap (a c) = multiplier c • b c
   generator : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-    ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-      φ (integralHomologyMap 3 (Kc c).canonicalWholeParentMap (a c)) = 1
+    ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+      φ (Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap (a c)) = 1
   positive : ∀ c : ConnectedComponents (H.stage i.succ).Carrier, 0 < multiplier c
 
 variable {G}
 
 theorem ChildComparisonInputs.localLengthComparison
     {a : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Parent c).Carrier 3}
+      Topology.IntegralHomology (G.Parent c).Carrier 3}
     {b : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Child c).Carrier 3}
+      Topology.IntegralHomology (G.Child c).Carrier 3}
     (h : G.ChildComparisonInputs a b) :
     G.LocalLengthComparison h.Kc :=
   G.localLengthComparison_of_terminal_comparisons h.Kc h.convergenceTime_mem
@@ -62,12 +62,12 @@ theorem ChildComparisonInputs.localLengthComparison
 
 theorem ChildComparisonInputs.integralHomologyMap_eq
     {a : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Parent c).Carrier 3}
+      Topology.IntegralHomology (G.Parent c).Carrier 3}
     {b : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Child c).Carrier 3}
+      Topology.IntegralHomology (G.Child c).Carrier 3}
     (h : G.ChildComparisonInputs a b)
     (c : ConnectedComponents (H.stage i.succ).Carrier) :
-    integralHomologyMap 3 (h.Kc c).canonicalWholeParentMap (a c) = b c :=
+    Topology.integralHomologyMap 3 (h.Kc c).canonicalWholeParentMap (a c) = b c :=
   (ComparisonSupport.rfs_collapse_degree_of_localTerminalDistanceControl_and_class_generator
     (K := h.Kc c) (a c) (b c)
     (ComparisonSupport.localTerminalDistanceControl_of_localTerminalEDistComparison
@@ -76,14 +76,14 @@ theorem ChildComparisonInputs.integralHomologyMap_eq
 
 theorem rfs_child_comparison_of_data
     (h : G.ChildComparisonInputs
-      (fun c => fundamentalClass (G.Parent c).orientation)
-      (fun c => fundamentalClass (G.Child c).orientation)) :
+      (fun c => Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation)
+      (fun c => Topology.ThreeManifold.fundamentalClass (G.Child c).orientation)) :
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
         C((G.Parent c).Carrier, (G.Child c).Carrier),
       (∀ c, ∃ K : G.ComparisonSupport c, f c = K.canonicalWholeParentMap) ∧
-      (∀ c, integralHomologyMap 3 (f c)
-          (fundamentalClass (G.Parent c).orientation) =
-        fundamentalClass (G.Child c).orientation) ∧
+      (∀ c, Topology.integralHomologyMap 3 (f c)
+          (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+        Topology.ThreeManifold.fundamentalClass (G.Child c).orientation) ∧
       ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
         (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
         Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
@@ -97,14 +97,14 @@ theorem rfs_child_comparison_of_data
 
 theorem rfs_child_comparison_of_nonempty_data
     (h : Nonempty (G.ChildComparisonInputs
-      (fun c => fundamentalClass (G.Parent c).orientation)
-      (fun c => fundamentalClass (G.Child c).orientation))) :
+      (fun c => Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation)
+      (fun c => Topology.ThreeManifold.fundamentalClass (G.Child c).orientation))) :
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
         C((G.Parent c).Carrier, (G.Child c).Carrier),
       (∀ c, ∃ K : G.ComparisonSupport c, f c = K.canonicalWholeParentMap) ∧
-      (∀ c, integralHomologyMap 3 (f c)
-          (fundamentalClass (G.Parent c).orientation) =
-        fundamentalClass (G.Child c).orientation) ∧
+      (∀ c, Topology.integralHomologyMap 3 (f c)
+          (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+        Topology.ThreeManifold.fundamentalClass (G.Child c).orientation) ∧
       ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
         (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
         Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧

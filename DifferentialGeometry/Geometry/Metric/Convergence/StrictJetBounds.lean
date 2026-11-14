@@ -20,7 +20,6 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -144,7 +143,7 @@ theorem eventually_strict_weighted_error_norm_on_scaled_ball_of_tensor_convergen
       (𝓝 (t₀ + w.1 / Q₀)) := (htlim.comp hpick).add (hslim.div (hQlim.comp hpick) hQ₀.ne')
   have hmodellim : Tendsto (fun n => s (phi n) / c (pick n)) atTop (𝓝 (w.1 / c₀)) :=
     hslim.div (hclim.comp hpick) hc₀.ne'
-  have hnorm := weighted_error_covariant_norm_tendsto_at_point g A B w.2 hV hwV hVt
+  have hnorm := Convergence.weighted_error_covariant_norm_tendsto_at_point g A B w.2 hV hwV hVt
     hgram hA hB (fun n => t (pick n) + s (phi n) / Q (pick n))
     (fun n => s (phi n) / c (pick n))
     (fun n => hsource (pick n) (s (phi n)) (hs (phi n)))

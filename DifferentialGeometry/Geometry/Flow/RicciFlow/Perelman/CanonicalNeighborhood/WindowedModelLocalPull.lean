@@ -161,11 +161,11 @@ theorem WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback (G : Part
   let V : TopologicalSpace.Opens M :=
     ⟨G '' (U : Set L), DifferentialGeometry.image_opens_isOpen G (U := U) subset_rfl⟩
   let psi := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo G (U := U) subset_rfl
-  let C := pullbackTensor02FieldCross psi (restrictOpen0S (I := ThreeSpaceModel) 2 (V := V) A)
+  let C := Geometry.Metric.Convergence.pullbackTensor02FieldCross psi (restrictOpen0S (I := ThreeSpaceModel) 2 (V := V) A)
   obtain ⟨B, hB⟩ := DifferentialGeometry.exists_tensor0SField_eqOn_openSubtype 2 U hK hKG C
   refine ⟨B, fun y hy v => ?_⟩
   refine (hB ⟨y, hKG hy⟩ hy v).trans ?_
-  refine (pullbackTensor02FieldCross_apply psi _ ⟨y, hKG hy⟩ v).trans ?_
+  refine (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply psi _ ⟨y, hKG hy⟩ v).trans ?_
   change A (G y) (fun j => mfderiv ThreeSpaceModel ThreeSpaceModel psi ⟨y, hKG hy⟩ (v j)) = _
   congr 1
   funext j
@@ -187,12 +187,12 @@ def MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemannianMetri
     (metricTensorField (I := ThreeSpaceModel) (g' s))
   choose B hB using hB
   refine
-    { pullback := fun s => if s ∈ times then pullbackTensor02FieldCross Ψ (C.pullback s) else B s
+    { pullback := fun s => if s ∈ times then Geometry.Metric.Convergence.pullbackTensor02FieldCross Ψ (C.pullback s) else B s
       pullback_eq := ?_
       jet := fun b s => if b = 0 ∧ s ∉ times then
           B s - metricTensorField (I := ThreeSpaceModel)
             (DifferentialGeometry.Diffeomorph.pullbackMetricCross (h s) Ψ)
-        else pullbackTensor02FieldCross Ψ (C.jet b s)
+        else Geometry.Metric.Convergence.pullbackTensor02FieldCross Ψ (C.jet b s)
       jet_zero := ?_
       jet_succ := ?_
       equivalence := ?_
@@ -200,33 +200,33 @@ def MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemannianMetri
   · intro s y hy v
     by_cases hs : s ∈ times
     · simp only [ite_eq_left hs]
-      rw [pullbackTensor02FieldCross_apply, C.pullback_eq s (Ψ y) hy]
+      rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, C.pullback_eq s (Ψ y) hy]
       exact hG s hs y hy (v 0) (v 1)
     · simp only [ite_eq_right hs]
       rw [hB s y hy v, metricTensorField_apply]
   · intro s y v
     by_cases hs : s ∈ times
     · simp only [hs, not_true_eq_false, and_false, ite_false, ite_true]
-      rw [pullbackTensor02FieldCross_apply, pullbackTensor02FieldCross_apply, C.jet_zero,
+      rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, C.jet_zero,
         DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner]
     · simp only [hs, not_false_eq_true, and_self, ite_true, ite_false]
       simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
         metricTensorField_apply]
   · intro b s hs y hy v
     simp only [Nat.add_one_ne_zero, false_and, ite_false]
-    rw [pullbackTensor02FieldCross_apply, C.jet_succ b s hs (Ψ y) hy]
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, C.jet_succ b s hs (Ψ y) hy]
     apply derivWithin_congr
     · intro a ha
-      simp only [ha, not_true_eq_false, and_false, ite_false, pullbackTensor02FieldCross_apply]
-    · simp only [hs, not_true_eq_false, and_false, ite_false, pullbackTensor02FieldCross_apply]
+      simp only [ha, not_true_eq_false, and_false, ite_false, Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply]
+    · simp only [hs, not_true_eq_false, and_false, ite_false, Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply]
   · intro s hs y hy v
     simp only [ite_eq_left hs]
-    rw [pullbackTensor02FieldCross_apply,
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner]
     exact C.equivalence s hs (Ψ y) hy (mfderiv ThreeSpaceModel ThreeSpaceModel Ψ y v)
   · intro a b hab s hs y hy
     simp only [hs, not_true_eq_false, and_false, ite_false]
-    rw [tensor02CovDerivNormWith_pullbackTensor02FieldCross]
+    rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross]
     exact C.close a b hab s hs (Ψ y) hy
 
 omit [SigmaCompactSpace L] [T2Space P] [SigmaCompactSpace P] in

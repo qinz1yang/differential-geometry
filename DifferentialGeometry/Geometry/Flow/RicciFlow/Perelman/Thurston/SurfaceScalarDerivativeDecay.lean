@@ -72,7 +72,7 @@ private theorem tower_reaction_le {k : ℕ} (hk : 1 ≤ k) {τ c B : ℝ} (hτ :
         2 * c * Real.sqrt B * U / τ := by
     intro j hj
     have hjk : j ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-    have hkey := sqrt_mul_pow_triple hτ.le (i := j + 2) (j := k - j + 2) (k := k + 2) (e := k + 3)
+    have hkey := Analysis.sqrt_mul_pow_triple hτ.le (i := j + 2) (j := k - j + 2) (k := k + 2) (e := k + 3)
       (by omega) (W j) (W (k - j)) (W k)
     have hprod : Real.sqrt (τ ^ (j + 2) * W j) * Real.sqrt (τ ^ (k - j + 2) * W (k - j)) *
         Real.sqrt (τ ^ (k + 2) * W k) ≤ 2 * Real.sqrt B * U := by

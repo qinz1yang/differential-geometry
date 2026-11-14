@@ -129,10 +129,10 @@ theorem local_immersion_gauss [I.Boundaryless] [T2Space M]
         (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x Y)
         (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x Z)
         (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x W) +
-      g.inner (F x) (immersionSecondFundamental U F g h x X W)
-        (immersionSecondFundamental U F g h x Y Z) -
-      g.inner (F x) (immersionSecondFundamental U F g h x X Z)
-        (immersionSecondFundamental U F g h x Y W) := by
+      g.inner (F x) (Geometry.Submanifold.immersionSecondFundamental U F g h x X W)
+        (Geometry.Submanifold.immersionSecondFundamental U F g h x Y Z) -
+      g.inner (F x) (Geometry.Submanifold.immersionSecondFundamental U F g h x X Z)
+        (Geometry.Submanifold.immersionSecondFundamental U F g h x Y W) := by
   have hrestriction : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I ∞ (fun y : U => F y) :=
     fun y => (hF.contMDiffAt (U.2.mem_nhds y.2)).comp y
       (contMDiff_subtype_val (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) (U := U)).contMDiffAt
@@ -144,8 +144,8 @@ theorem local_immersion_gauss [I.Boundaryless] [T2Space M]
     exact (hinduced y u v).symm
   have hg := DifferentialGeometry.Geometry.gauss_equation_of_inner_map hrestriction hm x X Y Z W
   rw [DifferentialGeometry.mfderiv_restrict_open F U x] at hg
-  have hII := immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDiffOn U F hF g h
-  try simp only [← immersionSecondFundamental_eq_chartSecondFundamentalForm]
+  have hII := Geometry.Submanifold.immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDiffOn U F hF g h
+  try simp only [← Geometry.Submanifold.immersionSecondFundamental_eq_chartSecondFundamentalForm]
   rw [hII x X W, hII x Y Z, hII x X Z, hII x Y W]
   exact hg
 

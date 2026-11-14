@@ -52,8 +52,8 @@ namespace CanonicalStaticInsertionWitness
 variable (w : CanonicalStaticInsertionWitness d fixed.collarLength fixed.collar_pos D m ε)
 
 theorem window_eq_retainedMap (x : neckRetainedCollar δ)
-    (hx : (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D) :
-    w.window ⟨(standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩ =
+    (hx : (StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D) :
+    w.window ⟨(StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩ =
       w.retainedMap x := by
   change w.data.windowMap _ = w.data.retainedInclusion (x.val.1, ⟨x.val.2, x.property⟩)
   rw [w.properties.windowMap_eq, w.properties.retainedInclusion_eq]
@@ -62,7 +62,7 @@ theorem window_eq_retainedMap (x : neckRetainedCollar δ)
   apply Subtype.ext
   have hwindow := congrArg (fun y : insertionBall δ⁻¹ => (y : ThreeSpace))
     (modelWindowMap_realization (inv_pos.mpr d.precision_pos) w.properties.window_fit
-      ⟨(standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩)
+      ⟨(StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩)
   exact hwindow.trans
     (radialCapAttachmentHomeomorph_retained transitionEnd_pos
       (inv_pos.mpr d.precision_pos) (x.val.1, ⟨x.val.2, x.property⟩)).symm
@@ -74,7 +74,7 @@ theorem toStaticCapWitness_hasRadialCoordinates (hD : 0 < D) :
     change ULift.up (w.window ⟨x, hx⟩) = ULift.up (w.capChart ⟨x, hc⟩)
     exact congrArg ULift.up (w.windowMap_eq_capChart x hx hc)
   · intro x hx
-    change ULift.up (w.window ⟨(standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+    change ULift.up (w.window ⟨(StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
       ULift.up (w.retainedMap x)
     exact congrArg ULift.up (w.window_eq_retainedMap x hx)
 

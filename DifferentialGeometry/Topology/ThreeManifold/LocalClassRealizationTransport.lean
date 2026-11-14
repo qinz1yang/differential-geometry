@@ -51,7 +51,7 @@ theorem localClassRealizationLocallyConstant_of_localClassTransport
     have hnat := DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_naturality 3 (⟨e, e.continuous⟩ : C(M, M))
       ({x}ᶜ) ({e x}ᶜ) hmapsTo
     have happ := congrArg
-      (fun k : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3 ⟶ DifferentialGeometry.RicciFlow.Surgery.Topology.LocalIntegralHomology M (e x) 3 => k z) hnat
+      (fun k : Topology.IntegralHomology M 3 ⟶ DifferentialGeometry.RicciFlow.Surgery.Topology.LocalIntegralHomology M (e x) 3 => k z) hnat
     simp only [ModuleCat.comp_apply] at happ
     rw [happ, integralHomologyMap_self_eq_of_homotopic_id (⟨e, e.continuous⟩ : C(M, M)) hhom z]
   have hlc : (DifferentialGeometry.RicciFlow.Surgery.Topology.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo)
@@ -72,13 +72,13 @@ theorem localClassTransport_of_localOrientationPreservingSelfDiffeomorphismTrans
     obtain ⟨e, hex, heo, hhom⟩ := hloc y hy
     exact ⟨e, hex, hhom, DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_natural_diffeomorph o o e heo x⟩⟩
 
-def realizationSet (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3) : Set M :=
+def realizationSet (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (z : Topology.IntegralHomology M 3) : Set M :=
   fun x => DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x
 
 theorem localClassRealizationLocallyConstant_iff_forall_isClopen
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) :
     localClassRealizationLocallyConstant o ↔
-      ∀ z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, IsClopen (realizationSet o z) := by
+      ∀ z : Topology.IntegralHomology M 3, IsClopen (realizationSet o z) := by
   classical
   constructor
   · intro h z

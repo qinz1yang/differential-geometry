@@ -22,37 +22,37 @@ namespace MetricCutCapEvent
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 theorem exists_cap_presentation_eq_sum_inl {b : E.transition.trace.tubes.Boundary}
-    (hb : E.RetainedBoundary b) (x : ThreeBall) :
+    (hb : E.RetainedBoundary b) (x : Topology.Manifold.ThreeBall) :
     ∃ q : Q.Carrier,
       E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q := by
   classical
-  have hconn : IsPreconnected (univ : Set ThreeBall) := by
-    have : ConnectedSpace ThreeBall := isConnected_iff_connectedSpace.mp
+  have hconn : IsPreconnected (univ : Set Topology.Manifold.ThreeBall) := by
+    have : ConnectedSpace Topology.Manifold.ThreeBall := isConnected_iff_connectedSpace.mp
       ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩)
     exact isPreconnected_univ
-  have hcont : Continuous fun y : ThreeBall =>
+  have hcont : Continuous fun y : Topology.Manifold.ThreeBall =>
       E.transition.trace.presentation (E.transition.trace.capping.cap b y) :=
     E.transition.trace.presentation.continuous.comp
       (E.transition.trace.capping.cap b).continuous
   let y₀ : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
-  have hcap : E.transition.trace.capping.cap b (sphereToThreeBall y₀) =
+  have hcap : E.transition.trace.capping.cap b (Topology.Manifold.sphereToThreeBall y₀) =
       E.transition.trace.capping.coreInclusion
         (E.transition.trace.tubes.coreBoundarySphere b
           (E.transition.trace.capping.attaching b y₀)) :=
     E.transition.trace.capping.boundary_eq b y₀
-  have hpoint : (fun y : ThreeBall =>
+  have hpoint : (fun y : Topology.Manifold.ThreeBall =>
       E.transition.trace.presentation (E.transition.trace.capping.cap b y))
-        (sphereToThreeBall y₀) ∈ Set.range (Sum.inl : Q.Carrier → Q.Carrier ⊕
+        (Topology.Manifold.sphereToThreeBall y₀) ∈ Set.range (Sum.inl : Q.Carrier → Q.Carrier ⊕
           E.discarded.Carrier) := by
     dsimp only
     rw [hcap]
     obtain ⟨q, hq⟩ := hb (E.transition.trace.capping.attaching b y₀)
     exact ⟨q, hq.symm⟩
-  have hsub : (univ : Set ThreeBall) ⊆ (fun y : ThreeBall =>
+  have hsub : (univ : Set Topology.Manifold.ThreeBall) ⊆ (fun y : Topology.Manifold.ThreeBall =>
       E.transition.trace.presentation (E.transition.trace.capping.cap b y)) ⁻¹'
         Set.range (Sum.inl : Q.Carrier → Q.Carrier ⊕ E.discarded.Carrier) :=
     hconn.subset_isClopen (isClopen_range_inl.preimage hcont)
-      ⟨sphereToThreeBall y₀, mem_univ _, hpoint⟩
+      ⟨Topology.Manifold.sphereToThreeBall y₀, mem_univ _, hpoint⟩
   obtain ⟨q, hq⟩ := hsub (mem_univ x)
   exact ⟨q, hq.symm⟩
 
@@ -79,7 +79,7 @@ structure PresentedStaticCapFrontier (fixed : StaticCapScaffold) (D : ℝ) (m : 
       (mfderiv ThreeModel ThreeModel inclusion x W)
   attaching_eq : (witness.attaching : Sphere 2 → Sphere 2) =
     (H.event i).transition.trace.capping.attaching b.1
-  cap_presentation : ∀ x : ThreeBall,
+  cap_presentation : ∀ x : Topology.Manifold.ThreeBall,
     (H.event i).transition.trace.presentation
       ((H.event i).transition.trace.capping.cap b.1 x) =
         Sum.inl (inclusion (witness.cap x))

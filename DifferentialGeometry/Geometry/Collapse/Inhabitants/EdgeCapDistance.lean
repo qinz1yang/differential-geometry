@@ -26,19 +26,19 @@ namespace DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
 local instance capPlaneNativeBundle : RiemannianBundle (TangentSpace (𝓡 2) : E2 → Type _) :=
   ⟨surfaceMetric.toRiemannianMetric⟩
 local instance capAmbientNativeBundle : RiemannianBundle (TangentSpace (𝓡 3) : E3 → Type _) :=
-  ⟨DifferentialGeometry.RicciFlow.StandardCap.metric.toRiemannianMetric⟩
+  ⟨Neck.StandardCap.metric.toRiemannianMetric⟩
 
 theorem planeMap_fibre_norm (x : E2) (v : TangentSpace (𝓡 2) x) :
     ‖mfderiv (𝓡 2) (𝓡 3) planeMap x v‖ₑ = ‖v‖ₑ := by
   rw [DifferentialGeometry.Topology.Manifold.enorm_tangent_eq_sqrt_inner
-    DifferentialGeometry.RicciFlow.StandardCap.metric,
+    Neck.StandardCap.metric,
     DifferentialGeometry.Topology.Manifold.enorm_tangent_eq_sqrt_inner surfaceMetric]
   rw [ContinuousLinearMap.mfderiv_eq planeMap]
   exact congrArg (fun a : ℝ => ENNReal.ofReal (Real.sqrt a))
     (surfaceMetric_inner x (show E2 from v) (show E2 from v)).symm
 
 theorem planeMap_edist_le (x y : E2) :
-    riemannianEDistOf DifferentialGeometry.RicciFlow.StandardCap.metric (planeMap x) (planeMap y) ≤
+    riemannianEDistOf Neck.StandardCap.metric (planeMap x) (planeMap y) ≤
       riemannianEDistOf surfaceMetric x y := by
   change riemannianEDist (𝓡 3) (planeMap x) (planeMap y) ≤ riemannianEDist (𝓡 2) x y
   refine le_of_forall_gt fun c hc => ?_
@@ -61,7 +61,7 @@ theorem planeMap_edist_le (x y : E2) :
 
 theorem surface_radial_lower (x y : E2) :
     ENNReal.ofReal |‖y‖ - ‖x‖| ≤ riemannianEDistOf surfaceMetric x y := by
-  have h := DifferentialGeometry.RicciFlow.StandardCap.radial_difference_le_edist (planeMap x) (planeMap y)
+  have h := Neck.StandardCap.radial_difference_le_edist (planeMap x) (planeMap y)
   have hx : ‖planeMap x‖ = ‖x‖ := planeEmbedding.norm_map x
   have hy : ‖planeMap y‖ = ‖y‖ := planeEmbedding.norm_map y
   rw [hx, hy] at h

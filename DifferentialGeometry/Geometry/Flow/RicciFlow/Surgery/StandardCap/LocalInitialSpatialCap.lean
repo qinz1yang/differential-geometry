@@ -25,10 +25,10 @@ private theorem initial_reference_comparison_parameters
       (∀ S : StandardSolution,
         metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
           g ((S.val.metric t).restrictOpen (standardCapWindow D))
-          (metric.restrictOpen (standardCapWindow D)) < ε/2) →
+          (StandardCap.metric.restrictOpen (standardCapWindow D)) < ε/2) →
         metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
-          g (metric.restrictOpen (standardCapWindow D))
-          (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε := by
+          g (StandardCap.metric.restrictOpen (standardCapWindow D))
+          (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε := by
   obtain ⟨α,hα,Λ,hΛ,C,L,hC,hL,hstd⟩ := standard_uniform_fixed_cap_metric_bounds
   obtain ⟨αlife,hαlife,_,_,hlife,_⟩ := standard_uniform_initial_window
   let Lsum := ∑ j ∈ Finset.range (N+1), L j
@@ -57,23 +57,23 @@ private theorem initial_reference_comparison_parameters
       change ‖x‖ < D+1
       change ‖x‖ ≤ r at hx
       linarith)
-  have hbound : metricDerivNormSupOn K N g (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) ≤ 3*ε/4 := by
+  have hbound : metricDerivNormSupOn K N g (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) ≤ 3*ε/4 := by
     apply metricDerivNormSupOn_le_of_forall K N _ _ _ _ (by positivity)
     intro j hj x hx
     have hg := (derivNorm_le_sup hK hj g ((S.val.metric t).restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) hx).trans_lt (hclose S)
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) hx).trans_lt (hclose S)
     have hm := hrate j t ht 0 ⟨le_rfl,hτ.le⟩ x.val
     rw [S.val.initial,sub_zero,abs_of_nonneg ht.1] at hm
     have hLj : L j ≤ Lsum := Finset.single_le_sum (fun k _ => hL k)
       (Finset.mem_range.mpr (by omega))
     have hstdj : metricDerivNorm j ((S.val.metric t).restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) x ≤ ε/4 := by
+        (StandardCap.metric.restrictOpen (standardCapWindow D))
+        (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ ε/4 := by
       rw [metricDerivNorm_restrictOpen]
       exact hm.trans ((mul_le_mul_of_nonneg_right hLj ht.1).trans hsmall)
     have htri := metricDerivNorm_triangle j g ((S.val.metric t).restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) (metric.restrictOpen (standardCapWindow D)) x
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) (StandardCap.metric.restrictOpen (standardCapWindow D)) x
     linarith
   rw [metricDerivENormSupOn_eq_ofReal_of_isCompact hK]
   exact (ENNReal.ofReal_le_ofReal hbound).trans_lt
@@ -104,8 +104,8 @@ theorem exists_uniform_initial_metric_closeness_of_local_curvature
           nablaKRm04NormSqIntrinsic L 0 t x ≤ K) →
         ∀ t ∈ Icc 0 (min η θ),
           metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
-            (L.base.metric t) (standardCapMetric.restrictOpen (standardCapWindow D))
-            (standardCapMetric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε := by
+            (L.base.metric t) (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D))
+            (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε := by
   obtain ⟨η₀,ε₀,hη₀,hη₀T,hε₀,hε₀half,hcompare⟩ :=
     exists_uniform_initial_standard_cap_comparison_of_local_curvature D r T K (ε/2)
       hr hfit hT (by positivity) N
@@ -136,8 +136,8 @@ private theorem spatial_cap_frontier_parameters
         (∀ (x : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel x),
           g.inner x v w = h.inner (Φ x) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ x v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ x w)) →
         metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹}
-          ⌈eps⁻¹⌉₊ g (metric.restrictOpen (standardCapWindow D))
-          (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η →
+          ⌈eps⁻¹⌉₊ g (StandardCap.metric.restrictOpen (standardCapWindow D))
+          (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η →
             (∀ x : standardCapWindow D, ‖x.val‖ ≤ r+eps⁻¹ →
               1/2 < metricScalarAt h (Φ x) ∧
               metricScalarAt h (Φ x) < C) ∧

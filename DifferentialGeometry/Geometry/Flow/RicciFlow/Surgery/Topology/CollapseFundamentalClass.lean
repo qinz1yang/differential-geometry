@@ -275,9 +275,9 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffPa
   {c : ConnectedComponents (H.stage i.succ).Carrier} (K : G.ComparisonSupport c)
 
 theorem rfs_whole_parent_map_fundamentalClass :
-    integralHomologyMap 3 K.canonicalWholeParentMap
-      (fundamentalClass (G.Parent c).orientation) =
-      fundamentalClass (G.Child c).orientation := by
+    Topology.integralHomologyMap 3 K.canonicalWholeParentMap
+      (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+      Topology.ThreeManifold.fundamentalClass (G.Child c).orientation := by
   let : ConnectedSpace (G.Child c).Carrier := (H.stage i.succ).component_connected c
   obtain ⟨x, hx, hfiber⟩ := K.exists_rfs_whole_parent_map_singleton_fiber
   let p := G.transition.childCoreIntoParent c x
@@ -298,31 +298,31 @@ theorem rfs_whole_parent_map_fundamentalClass :
     (K.rfs_whole_parent_map_isLocalDiffeomorphAt_childCore x hx) hmaps hpos
   exact DifferentialGeometry.Topology.integralSingularHomologyMap_eq_of_relativeHomologyMap_eq
     3 K.canonicalWholeParentMap hmaps
-    (fundamentalClass (G.Parent c).orientation) (fundamentalClass (G.Child c).orientation)
+    (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) (Topology.ThreeManifold.fundamentalClass (G.Child c).orientation)
     (localOrientationClass (G.Parent c).orientation p)
     (localOrientationClass (G.Child c).orientation (K.canonicalWholeParentMap p))
-    (fundamentalClass_local (G.Parent c).orientation p)
-    (fundamentalClass_local (G.Child c).orientation (K.canonicalWholeParentMap p))
+    (Topology.ThreeManifold.fundamentalClass_local (G.Parent c).orientation p)
+    (Topology.ThreeManifold.fundamentalClass_local (G.Child c).orientation (K.canonicalWholeParentMap p))
     hlocal (by
       intro a b hab
-      obtain ⟨m, rfl⟩ := (fundamentalClass_generator (G.Child c).orientation).surjective a
-      obtain ⟨n, rfl⟩ := (fundamentalClass_generator (G.Child c).orientation).surjective b
+      obtain ⟨m, rfl⟩ := (Topology.ThreeManifold.fundamentalClass_generator (G.Child c).orientation).surjective a
+      obtain ⟨n, rfl⟩ := (Topology.ThreeManifold.fundamentalClass_generator (G.Child c).orientation).surjective b
       change (absoluteToRelative (G.Child c).Carrier
-        ({K.canonicalWholeParentMap p}ᶜ) 3).hom (m • fundamentalClass (G.Child c).orientation) =
+        ({K.canonicalWholeParentMap p}ᶜ) 3).hom (m • Topology.ThreeManifold.fundamentalClass (G.Child c).orientation) =
         (absoluteToRelative (G.Child c).Carrier
-          ({K.canonicalWholeParentMap p}ᶜ) 3).hom (n • fundamentalClass (G.Child c).orientation) at hab
+          ({K.canonicalWholeParentMap p}ᶜ) 3).hom (n • Topology.ThreeManifold.fundamentalClass (G.Child c).orientation) at hab
       rw [map_zsmul, map_zsmul] at hab
-      have hmn : m = n := (localOrientationClass_generator (G.Child c).orientation
+      have hmn : m = n := (Topology.ThreeManifold.localOrientationClass_generator (G.Child c).orientation
         (K.canonicalWholeParentMap p)).injective (by
-          simpa only [fundamentalClass_local] using hab)
+          simpa only [Topology.ThreeManifold.fundamentalClass_local] using hab)
       rw [hmn])
 
 theorem rfs_whole_parent_map_orientedDegree :
     let : ConnectedSpace (G.Child c).Carrier := (H.stage i.succ).component_connected c
-    orientedDegree (G.Parent c).orientation (G.Child c).orientation
+    Topology.ThreeManifold.orientedDegree (G.Parent c).orientation (G.Child c).orientation
       K.canonicalWholeParentMap = 1 := by
   let : ConnectedSpace (G.Child c).Carrier := (H.stage i.succ).component_connected c
-  apply (orientedDegree_eq_iff (G.Parent c).orientation (G.Child c).orientation
+  apply (Topology.ThreeManifold.orientedDegree_eq_iff (G.Parent c).orientation (G.Child c).orientation
     K.canonicalWholeParentMap 1).mpr
   simpa only [one_smul] using K.rfs_whole_parent_map_fundamentalClass
 

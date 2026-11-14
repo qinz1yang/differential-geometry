@@ -76,7 +76,7 @@ theorem exists_compact_domain_diagonal_slab_with_cap_core_around_point
   obtain ⟨K,hK,hcore⟩ := exists_compact_domain_diagonal_slab_with_cap_core d hL
   refine ⟨K,hK,hcore,?_⟩
   rw [hK]
-  exact (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient.mem_interior_image_slab_iff d L p).2 hp
+  exact (Geometry.Metric.Cylinder.CylinderDiagonalQuotient.mem_interior_image_slab_iff d L p).2 hp
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -86,7 +86,7 @@ end
 
 section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (exists_normalized_slab_collar_with_frontier)
+open DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDiagonalQuotient (exists_normalized_slab_collar_with_frontier)
 
 noncomputable section
 
@@ -123,10 +123,10 @@ theorem exists_compact_domain_diagonal_slab_with_cap_core_and_collar
   have hL : 0 < L := lt_of_le_of_lt (abs_nonneg p.2) hp
   obtain ⟨K,hK,hcore,hpK⟩ := exists_compact_domain_diagonal_slab_with_cap_core_around_point d hL p hp
   obtain ⟨tube,htube,hdom,himage,hin,hout,hunion,hover,hfront,hdisj⟩ :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient.exists_normalized_slab_collar_with_frontier d hL hLR
+    Geometry.Metric.Cylinder.CylinderDiagonalQuotient.exists_normalized_slab_collar_with_frontier d hL hLR
   refine ⟨K,tube,hK,hcore,hpK,?_⟩
   rw [hK]
-  exact ⟨DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient.image_slab_subset_interior_of_lt d hLR, htube, hdom, himage, hin, hout,
+  exact ⟨Geometry.Metric.Cylinder.CylinderDiagonalQuotient.image_slab_subset_interior_of_lt d hLR, htube, hdom, himage, hin, hout,
     hunion, hover, hfront, hdisj⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

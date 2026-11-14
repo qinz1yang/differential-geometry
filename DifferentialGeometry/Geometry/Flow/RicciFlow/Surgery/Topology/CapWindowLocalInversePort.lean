@@ -60,8 +60,8 @@ theorem exists_uniform_local_window_inverse_on_closed_core :
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
         {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
         (S : E.PresentedStaticCap fixed D m ε b),
-        S.hasCanonicalWindow → ε ≤ 1 / 2 → standardCapL + 1 ≤ D →
-        ∀ x₀ : standardCapWindow D, ‖x₀.val‖ ≤ standardCapL →
+        S.hasCanonicalWindow → ε ≤ 1 / 2 → Neck.StandardCap.standardCapL + 1 ≤ D →
+        ∀ x₀ : standardCapWindow D, ‖x₀.val‖ ≤ Neck.StandardCap.standardCapL →
         ∀ r : ℝ, 0 < r → r ≤ capSeamWidth →
         ∃ (U : TopologicalSpace.Opens Q.Carrier) (χ : Q.Carrier → ThreeSpace),
           S.window x₀ ∈ U ∧
@@ -72,7 +72,7 @@ theorem exists_uniform_local_window_inverse_on_closed_core :
           ∀ y ∈ U, ∀ z ∈ U,
             edist (χ y) (χ z) ≤ ENNReal.ofReal (Λ * Real.sqrt S.neck.scale) *
               riemannianEDistOf E.outputMetric y z := by
-  obtain ⟨Λ, hΛ, hmetric⟩ := exists_uniform_presented_window_ellipticity.{u} (standardCapL + 1 / 2)
+  obtain ⟨Λ, hΛ, hmetric⟩ := exists_uniform_presented_window_ellipticity.{u} (Neck.StandardCap.standardCapL + 1 / 2)
   refine ⟨Λ, hΛ, ?_⟩
   intro P Q a s E fixed D ε m b S hcanonical hε hD x₀ hx₀ r hr hrwidth
   classical
@@ -81,7 +81,7 @@ theorem exists_uniform_local_window_inverse_on_closed_core :
   have hx₀V : x₀.val ∈ V := Metric.mem_ball_self hr
   have hVwindow : V ⊆ (standardCapWindow D : Set ThreeSpace) := by
     intro x hx
-    have hxnorm : ‖x‖ < standardCapL + capSeamWidth := by
+    have hxnorm : ‖x‖ < Neck.StandardCap.standardCapL + capSeamWidth := by
       have hd := Metric.mem_ball.mp hx
       have hn := norm_le_norm_add_norm_sub' x x₀.val
       rw [← dist_eq_norm] at hn
@@ -89,7 +89,7 @@ theorem exists_uniform_local_window_inverse_on_closed_core :
     change ‖x‖ < D + 1
     have ha := capSeamWidth_le_one
     linarith
-  have hVR : ∀ x ∈ V, ‖x‖ ≤ standardCapL + 1 / 2 := by
+  have hVR : ∀ x ∈ V, ‖x‖ ≤ Neck.StandardCap.standardCapL + 1 / 2 := by
     intro x hx
     have hd := Metric.mem_ball.mp hx
     have hn := norm_le_norm_add_norm_sub' x x₀.val
@@ -205,7 +205,7 @@ theorem exists_uniform_local_window_inverse_on_closed_core :
     obtain ⟨z, hz, hzw, _⟩ := hrepr (S.window x) hx
     exact hz.symm.trans (congrArg Subtype.val (S.window_smooth.isEmbedding.injective hzw))
   · intro y hy z hz
-    have h := Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
+    have h := Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
       E.outputMetric (DifferentialGeometry.euclideanMetric (E := ThreeSpace)) F.symm
       (F x₀.val) y z (by linarith : 0 ≤ ρ / 8) (by linarith : 3 * (ρ / 8) < ρ / 2)
       hL hclosed hupper (hUclosed hy) (hUclosed hz)
@@ -217,8 +217,8 @@ theorem exists_uniform_local_window_inverse :
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
         {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
         (S : E.PresentedStaticCap fixed D m ε b),
-        S.hasCanonicalWindow → ε ≤ 1 / 2 → standardCapL + 1 ≤ D →
-        ∀ x₀ : standardCapWindow D, ‖x₀.val‖ = standardCapL →
+        S.hasCanonicalWindow → ε ≤ 1 / 2 → Neck.StandardCap.standardCapL + 1 ≤ D →
+        ∀ x₀ : standardCapWindow D, ‖x₀.val‖ = Neck.StandardCap.standardCapL →
         ∃ (U : TopologicalSpace.Opens Q.Carrier) (χ : Q.Carrier → ThreeSpace),
           S.window x₀ ∈ U ∧
           (∀ y ∈ U, ∃ x : standardCapWindow D,

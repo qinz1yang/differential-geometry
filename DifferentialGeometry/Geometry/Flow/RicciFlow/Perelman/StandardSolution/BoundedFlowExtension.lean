@@ -19,7 +19,7 @@ abbrev BoundedFlowExtension.E3 := EuclideanSpace ℝ (Fin 3)
 theorem exists_standard_solution_extending_bounded_flow
     {D : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := BoundedFlowExtension.E3) D) (hS : IsSolutionOn S)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier) (hreg : Ioo 0 T ⊆ D.regular)
-    (hinitial : S.base.metric 0 = StandardCap.metric)
+    (hinitial : S.base.metric 0 = Geometry.Neck.StandardCap.metric)
     (hgram : ∀ (x : BoundedFlowExtension.E3) (i j : Fin (Module.finrank ℝ BoundedFlowExtension.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × BoundedFlowExtension.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
@@ -33,7 +33,7 @@ theorem exists_standard_solution_extending_bounded_flow
     intro t ht
     apply complete_of_curvature_bound S hS hslab hreg hcurv ht ⟨le_rfl, hT.le⟩
     rw [hinitial]
-    exact StandardCap.metric_complete
+    exact Geometry.Neck.StandardCap.metric_complete
   have hdomain : (lifetimeInterval (ENNReal.ofReal T) (ENNReal.ofReal_pos.mpr hT)).carrier =
       Ico 0 T := by rw [lifetimeInterval_ofReal T hT]; rfl
   let P : PartialStandardSolution := {
@@ -42,7 +42,7 @@ theorem exists_standard_solution_extending_bounded_flow
     metric := S.base.metric
     smooth := by
       rw [hdomain]
-      exact (cartesian_contDiffOn_of_chartGram S.base.metric (Icc 0 T) hgram).mono
+      exact (Geometry.Metric.Family.cartesian_contDiffOn_of_chartGram S.base.metric (Icc 0 T) hgram).mono
         (prod_mono Ico_subset_Icc_self Subset.rfl)
     equation := by
       rw [hdomain]

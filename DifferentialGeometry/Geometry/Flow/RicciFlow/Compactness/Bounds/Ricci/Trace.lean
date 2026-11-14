@@ -50,7 +50,7 @@ theorem nablaKRm_eq_iterCov
             (nablaKRm04Field (I := I) S t (k + 1)) := by
         simpa [SolutionOn.family, SolutionFamily.connection, metricCov, ih] using hleft
       exact Tensor0SBundle.totalNabla0SRealizes_unique (I := I) hleft'
-        (iterCov_realizes (I := I) (S.base.metric t) (S.base.rm04 t) k)
+        (Geometry.Metric.Convergence.iterCov_realizes (I := I) (S.base.metric t) (S.base.rm04 t) k)
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem ricTower_normSq_le

@@ -40,11 +40,11 @@ theorem exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph ThreeSpa
   let V : TopologicalSpace.Opens P :=
     ⟨G '' (U : Set L), DifferentialGeometry.image_opens_isOpen G (U := U) subset_rfl⟩
   let psi := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo G (U := U) subset_rfl
-  let C := pullbackTensor02FieldCross psi (restrictOpen0S (I := ThreeSpaceModel) 2 (V := V) A)
+  let C := Geometry.Metric.Convergence.pullbackTensor02FieldCross psi (restrictOpen0S (I := ThreeSpaceModel) 2 (V := V) A)
   obtain ⟨B, hB⟩ := DifferentialGeometry.exists_tensor0SField_eqOn_openSubtype 2 U hK hKG C
   refine ⟨B, fun y hy v => ?_⟩
   refine (hB ⟨y, hKG hy⟩ hy v).trans ?_
-  refine (pullbackTensor02FieldCross_apply psi _ ⟨y, hKG hy⟩ v).trans ?_
+  refine (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply psi _ ⟨y, hKG hy⟩ v).trans ?_
   change A (G y) (fun j => mfderiv ThreeSpaceModel ThreeSpaceModel psi ⟨y, hKG hy⟩ (v j)) = _
   congr 1
   funext j

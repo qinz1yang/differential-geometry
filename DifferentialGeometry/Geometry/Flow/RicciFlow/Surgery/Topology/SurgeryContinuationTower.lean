@@ -18,11 +18,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private def scaffoldDeepRadius : ℝ :=
-  min (min (standardCapL / 2) (standardCapRadiusOfZ (-2) / 2)) (1 / 2)
+  min (min (Geometry.Neck.StandardCap.standardCapL / 2) (Geometry.Neck.StandardCap.standardCapRadiusOfZ (-2) / 2)) (1 / 2)
 
 private theorem scaffoldDeepRadius_pos : 0 < scaffoldDeepRadius :=
   lt_min (lt_min (half_pos standardCapL_pos) (half_pos (Function.invFun
-    standardCapConformalCoordinate (-2 : ℝ)).2)) (by norm_num)
+    Geometry.Neck.StandardCap.standardCapConformalCoordinate (-2 : ℝ)).2)) (by norm_num)
 
 private def standardCapScaffoldWitness : StaticCapScaffold where
   collarLength := 1
@@ -37,7 +37,7 @@ private def standardCapScaffoldWitness : StaticCapScaffold where
   deep_tip_side := by
     rw [mul_one]
     exact ((min_le_left _ _).trans (min_le_right _ _)).trans_lt
-      (half_lt_self (Function.invFun standardCapConformalCoordinate (-2 : ℝ)).2)
+      (half_lt_self (Function.invFun Geometry.Neck.StandardCap.standardCapConformalCoordinate (-2 : ℝ)).2)
 
 theorem nonempty_cutoffParameters : Nonempty CutoffParameters :=
   ⟨{ delta := fun _ => 1 / 2

@@ -67,7 +67,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open Geometry.Curvature CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology (Sphere ThreeSpace)
 open DifferentialGeometry.Geometry.Metric (cylinderAxialDiffeomorph cylinderAxialDiffeomorph_mfderiv)
-open KappaSolutions (pullbackTensor02FieldCross pullbackTensor02FieldCross_apply
+open DifferentialGeometry.Geometry.Metric.Convergence (pullbackTensor02FieldCross pullbackTensor02FieldCross_apply
   tensor02CovDerivNormWith_pullbackTensor02FieldCross)
 
 private theorem cylinder_reference_pullback_translation
@@ -116,29 +116,29 @@ private def comparisonPrecompCylinderTranslation
     exact mfderiv_comp_apply y (F.mdifferentiableAt (by simp) (hU (hV y hy)))
       (T.mdifferentiable (by simp) y) v
   refine {
-    pullback := fun s => pullbackTensor02FieldCross T (cmp.pullback s)
+    pullback := fun s => Geometry.Metric.Convergence.pullbackTensor02FieldCross T (cmp.pullback s)
     pullback_eq := ?_
-    jet := fun b s => pullbackTensor02FieldCross T (cmp.jet b s)
+    jet := fun b s => Geometry.Metric.Convergence.pullbackTensor02FieldCross T (cmp.jet b s)
     jet_zero := ?_
     jet_succ := ?_
     equivalence := ?_
     close := ?_ }
   · intro s y hy v
-    rw [pullbackTensor02FieldCross_apply, cmp.pullback_eq s (T y) (hV y hy)]
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, cmp.pullback_eq s (T y) (hV y hy)]
     rw [hder y hy (v 0), hder y hy (v 1)]
     rfl
   · intro s y v
-    rw [pullbackTensor02FieldCross_apply, cmp.jet_zero, pullbackTensor02FieldCross_apply,
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, cmp.jet_zero, Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply,
       hinner]
   · intro b s hs y hy v
-    rw [pullbackTensor02FieldCross_apply]
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply]
     have hh := cmp.jet_succ b s hs (T y) (hV y hy) (fun j => mfderiv CylinderModel CylinderModel T y (v j))
-    simpa only [pullbackTensor02FieldCross_apply] using hh
+    simpa only [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply] using hh
   · intro s hs y hy v
     have hh := cmp.equivalence s hs (T y) (hV y hy) (mfderiv CylinderModel CylinderModel T y v)
-    simpa only [pullbackTensor02FieldCross_apply, hinner] using hh
+    simpa only [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, hinner] using hh
   · intro j b hj s hs y hy
-    have hh := tensor02CovDerivNormWith_pullbackTensor02FieldCross
+    have hh := Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross
       (C.metric 0) (C.metric 0) T (cmp.jet b s) j y
     rw [hback] at hh
     exact hh.trans_le (cmp.close j b hj s hs (T y) (hV y hy))

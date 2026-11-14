@@ -40,7 +40,7 @@ theorem edist_le_of_metric_bounds (g : SmoothRiemannianMetric I M)
         ENNReal.ofReal (1 / L) * riemannianEDistOf h (Phi q) y) := by
   constructor
   · intro y hy
-    exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    exact Comparison.edistOf_map_le_of_metric_upper_on_ball
       g h Phi q y hR hU hball hup hy
   · intro y hy
     have hlow' : ∀ x ∈ riemannianClosedBallOf g q R, ∀ v : TangentSpace I x,
@@ -61,7 +61,7 @@ theorem edist_le_of_metric_bounds (g : SmoothRiemannianMetric I M)
       rw [div_div_eq_mul_div, div_one]
       exact hrR
     exact
-      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_symm_le_of_metric_lower_on_compact_ball
+      Comparison.edistOf_symm_le_of_metric_lower_on_compact_ball
         (M := N) (N := M) (h := g) (g := h) (F := Phi) q hR (by positivity) hr hr'
         hcpt hball hlow' y hy
 

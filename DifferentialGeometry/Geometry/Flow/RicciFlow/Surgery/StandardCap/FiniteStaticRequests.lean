@@ -102,7 +102,7 @@ theorem IsSatisfied.of_mem_combineWithLoss {ps : List (StaticRequest × ℝ)}
     (hcomparison : consumerNorm ≤ ENNReal.ofReal A * metricDerivENormSupOn
       {x : U | x.val ∈ closedModelBall P.radius} P.order
       (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric Q hQ g) J hJ hinj)
-      (metric.restrictOpen U) (metric.restrictOpen U)) :
+      (Geometry.Neck.StandardCap.metric.restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)) :
     P.IsSatisfied g Q hQ U J hJ hinj p ∧ consumerNorm < ENNReal.ofReal P.error := by
   have hweak := h.mono g Q hQ U J hJ hinj p (withLoss_dominatedBy_combineWithLoss hP)
   exact ⟨hweak.mono g Q hQ U J hJ hinj p (dominatedBy_withLoss P A),

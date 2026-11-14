@@ -66,19 +66,19 @@ theorem exists_static_scale_volume_lower (q : CutoffParameters)
       (show (0 : ℝ) < q.modelRadius + 1 by linarith [q.modelRadius_pos])⟩
   have hbounds (x : standardCapWindow q.modelRadius) (hx : ‖x.val‖ < q.modelRadius)
       (v : TangentSpace ThreeModel x) :
-      (1 / 4 : ℝ) * StandardCap.metric.inner x.val v v ≤
+      (1 / 4 : ℝ) * Geometry.Neck.StandardCap.metric.inner x.val v v ≤
         (scaleMetric S.neck.scale S.neck.scale_pos (H.initialMetric i.succ)).inner
           (S.window x) (mfderiv ThreeModel ThreeModel S.window x v)
           (mfderiv ThreeModel ThreeModel S.window x v) ∧
       (scaleMetric S.neck.scale S.neck.scale_pos (H.initialMetric i.succ)).inner
           (S.window x) (mfderiv ThreeModel ThreeModel S.window x v)
           (mfderiv ThreeModel ThreeModel S.window x v) ≤
-        4 * StandardCap.metric.inner x.val v v := by
+        4 * Geometry.Neck.StandardCap.metric.inner x.val v v := by
     have hb := w.window_inner_bounds heps hx v
     simp only [SmoothRiemannianMetric.restrictOpen_inner, standardCapMetric_eq_metric] at hb
     rw [hmetric x v v, H.event_output i] at hb
     rw [scaleMetric_inner]
-    have hn := metric_inner_self_nonneg StandardCap.metric x.val v
+    have hn := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
     constructor <;> nlinarith only [hb.1, hb.2, hn]
   have hv := hvol (H.initialMetric i.succ) S.window S.window_smooth
     S.neck.scale S.neck.scale_pos hbounds p (by simp [p]) r hr hr1 (by simpa [p] using hrD)

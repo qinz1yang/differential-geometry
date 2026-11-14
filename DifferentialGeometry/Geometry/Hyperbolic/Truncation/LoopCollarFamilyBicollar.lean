@@ -76,7 +76,7 @@ theorem exists_family_bicollar [Finite I] [Nonempty (TorusIdx T)]
   obtain ⟨c, hc0, hc1, hcD⟩ := exists_uniform_scale T D hDo hr
   have : Nonempty ((TorusIdx T × Torus) × ℝ) := ⟨((Classical.arbitrary _, (1, 1)), 0)⟩
   let σ : OpenPartialHomeomorph ((TorusIdx T × Torus) × ℝ) M :=
-    DifferentialGeometry.RicciFlow.LongTime.ofInjOnSigma (sigmaFun T f c) (sigmaSource T) (isOpen_sigmaSource T)
+    Manifold.ofInjOnSigma (sigmaFun T f c) (sigmaSource T) (isOpen_sigmaSource T)
       (continuousOn_sigmaFun hcont hc0 hc1 hcD)
       (injOn_sigmaFun hinj hdisj hc0 hc1 hcD)
   have hσ : ∀ p, σ p = sigmaFun T f c p := fun _ => rfl

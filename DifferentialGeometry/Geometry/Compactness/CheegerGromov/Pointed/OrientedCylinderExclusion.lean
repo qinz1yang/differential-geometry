@@ -36,7 +36,7 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 private theorem productProjection_localDiffeomorph :
     IsLocalDiffeomorph CI CI ∞ SphereAntipodalQuotient.productProjection :=
-  isLocalDiffeomorph_prod_real SphereAntipodalQuotient.proj
+  Topology.Manifold.isLocalDiffeomorph_prod_real SphereAntipodalQuotient.proj
     SphereAntipodalQuotient.isLocalDiffeomorph_proj
 
 include Phi in
@@ -56,7 +56,7 @@ theorem pointedLimit_not_antipodalProduct_diffeomorph
   have hf (y : S) : IsLocalDiffeomorphAt CI ThreeModel ∞ f (y, 0) :=
     IsLocalDiffeomorphAt.comp (P := (X.obj (subseq k)).M) ThreeModel (hq (y, 0))
       ((Phi.partialDiffeomorph k).isLocalDiffeomorphAt ThreeModel ThreeModel ∞ (hsource y))
-  apply not_antipodal_product_localDiffeomorphAt_zero (orient (subseq k)) f hf
+  apply ProjectiveSpace.not_antipodal_product_localDiffeomorphAt_zero (orient (subseq k)) f hf
   intro p
   apply congrArg (fun z => (Phi.partialDiffeomorph k) (d z))
   exact (SphereAntipodalQuotient.productProjection_eq_iff p (-p.1, p.2)).mpr

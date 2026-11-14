@@ -200,7 +200,7 @@ theorem open_step {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialG
       _ ≤ 2 * (α τ ^ 2 / τ ^ 2) := by linarith
       _ ≤ 2 * (α r ^ 2 / τ ^ 2) := by linarith
       _ = 2 * α r ^ 2 / τ ^ 2 := by ring
-  have hcurve := edist_curve_log Hold.metric c hK0 hσpos hσσ2 hmd hspd
+  have hcurve := Geometry.Metric.edist_curve_log Hold.metric c hK0 hσpos hσσ2 hmd hspd
   rw [hc0] at hcurve
   exact hcurve
 

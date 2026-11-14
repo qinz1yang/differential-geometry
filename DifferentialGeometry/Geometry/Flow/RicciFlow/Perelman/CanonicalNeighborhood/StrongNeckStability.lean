@@ -235,7 +235,7 @@ theorem exists_strongNeck_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε11 :
       exact hreg ⟨by nlinarith [hs.1], by nlinarith [hs.2]⟩)
   have hloc : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeSpaceModel ∞ f :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv f
-      hf.contMDiff (fun x => immersionAt_mfderiv_injective (hf.isImmersion.isImmersionAt x))
+      hf.contMDiff (fun x => Geometry.Metric.immersionAt_mfderiv_injective (hf.isImmersion.isImmersionAt x))
       (by simp [Module.finrank_prod])
   have hP2 := hP.localPullback f hloc
   let S' : SolutionOn (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer ε) D₀ :=

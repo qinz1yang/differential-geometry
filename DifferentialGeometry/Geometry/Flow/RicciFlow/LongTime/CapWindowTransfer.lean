@@ -26,15 +26,15 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
 
 theorem window_hcmp (hε : ε ≤ 3 / 4) (w : standardCapWindow D) (hw : ‖w.val‖ < D)
     (v : TangentSpace ThreeModel w) :
-    StandardCap.metric.inner w.val v v ≤
+    Geometry.Neck.StandardCap.metric.inner w.val v v ≤
       4 * (scaleMetric S.neck.scale S.neck.scale_pos E.outputMetric).inner (S.window w)
         (mfderiv ThreeModel ThreeModel S.window w v) (mfderiv ThreeModel ThreeModel S.window w v) := by
   have h1 := (DifferentialGeometry.Geometry.Metric.inner_bounds_of_metricDerivNorm_le
-    (StandardCap.metric.restrictOpen (standardCapWindow D)) S.witness.windowMetric w
+    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) S.witness.windowMetric w
     (S.metricDerivNorm_window_lt (Nat.zero_le m) w hw).le v).1
-  have h2 : (StandardCap.metric.restrictOpen (standardCapWindow D)).inner w v v =
-      StandardCap.metric.inner w.val v v := rfl
-  have h3 : 0 ≤ StandardCap.metric.inner w.val v v := metric_inner_self_nonneg _ _ _
+  have h2 : (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)).inner w v v =
+      Geometry.Neck.StandardCap.metric.inner w.val v v := rfl
+  have h3 : 0 ≤ Geometry.Neck.StandardCap.metric.inner w.val v v := metric_inner_self_nonneg _ _ _
   rw [h2] at h1
   rw [scaleMetric_inner, ← S.window_inner]
   nlinarith only [h1, h3, hε]

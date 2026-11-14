@@ -176,7 +176,7 @@ private theorem sum_integrand_eq (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) {k :
     ← Finset.mul_sum, ← Finset.mul_sum,
     sum_ricciAt_eq_scalar (ch.W k).S _ _ (fun l => P l k s) hON, Finset.sum_const,
     Finset.card_univ, Fintype.card_fin]
-  have h3 : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by exact_mod_cast finrank_threeSpace_eq_three
+  have h3 : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by exact_mod_cast Topology.Manifold.finrank_threeSpace_eq_three
   simp only [nsmul_eq_mul]
   rw [h3]
   ring

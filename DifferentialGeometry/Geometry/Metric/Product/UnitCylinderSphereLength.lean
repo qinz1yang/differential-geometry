@@ -62,7 +62,7 @@ theorem unitCylinder_antipodal_length_lower {γ : ℝ → SpatialNeckCylinder} {
       metricPathELength (I := SpatialNeckCylinderModel) unitCylinderMetric γ a b := by
   have hc : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 2) 1 (Prod.fst ∘ γ) (Icc a b) :=
     contMDiff_fst.comp_contMDiffOn hγ
-  exact (sphere2_antipodal_length_lower hab hc hanti).trans
+  exact (Metric.sphere2_antipodal_length_lower hab hc hanti).trans
     (unitCylinder_sphere_projection_length_le hγ)
 
 theorem unitCylinder_antipodal_length_lower_on_open

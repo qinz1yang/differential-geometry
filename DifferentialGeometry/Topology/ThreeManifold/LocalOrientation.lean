@@ -33,8 +33,8 @@ variable (X : Type u) [TopologicalSpace X]
 def subspaceInclusion (A : Set X) : TopCat.of A ⟶ TopCat.of X :=
   TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
 
-def subspaceChainInclusion (A : Set X) : IntegralChains A ⟶ IntegralChains X :=
-  integralChainsFunctor.map (subspaceInclusion X A)
+def subspaceChainInclusion (A : Set X) : Topology.IntegralChains A ⟶ Topology.IntegralChains X :=
+  Topology.integralChainsFunctor.map (subspaceInclusion X A)
 
 abbrev RelativeIntegralChains (A : Set X) : ChainComplex (ModuleCat.{u} ℤ) ℕ :=
   cokernel (subspaceChainInclusion X A)
@@ -43,7 +43,7 @@ abbrev RelativeIntegralHomology (A : Set X) (n : ℕ) : ModuleCat.{u} ℤ :=
   (RelativeIntegralChains X A).homology n
 
 def absoluteToRelative (A : Set X) (n : ℕ) :
-    IntegralHomology X n ⟶ RelativeIntegralHomology X A n :=
+    Topology.IntegralHomology X n ⟶ RelativeIntegralHomology X A n :=
   HomologicalComplex.homologyMap (cokernel.π (subspaceChainInclusion X A)) n
 
 abbrev LocalIntegralHomology (x : X) (n : ℕ) :=
@@ -53,10 +53,10 @@ variable {X} {Y : Type u} [TopologicalSpace Y]
 
 theorem integralHomologyMap_eq_of_homotopic {f g : C(X, Y)}
     (H : ContinuousMap.Homotopic f g) :
-    integralHomologyMap 3 f = integralHomologyMap 3 g := by
+    Topology.integralHomologyMap 3 f = Topology.integralHomologyMap 3 g := by
   exact TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor
     (C := ModuleCat.{u} ℤ) (f := TopCat.ofHom f) (g := TopCat.ofHom g)
-    (Classical.choice H) integralCoefficients 3
+    (Classical.choice H) Topology.integralCoefficients 3
 
 def pairSubspaceMap (f : C(X, Y)) (A : Set X) (B : Set Y)
     (hf : Set.MapsTo f A B) : TopCat.of A ⟶ TopCat.of B :=
@@ -65,18 +65,18 @@ def pairSubspaceMap (f : C(X, Y)) (A : Set X) (B : Set Y)
 
 theorem pair_chain_square (f : C(X, Y)) (A : Set X) (B : Set Y)
     (hf : Set.MapsTo f A B) :
-    subspaceChainInclusion X A ≫ integralChainsFunctor.map (TopCat.ofHom f) =
-      integralChainsFunctor.map (pairSubspaceMap f A B hf) ≫ subspaceChainInclusion Y B := by
-  change integralChainsFunctor.map (subspaceInclusion X A) ≫ _ =
-    _ ≫ integralChainsFunctor.map (subspaceInclusion Y B)
+    subspaceChainInclusion X A ≫ Topology.integralChainsFunctor.map (TopCat.ofHom f) =
+      Topology.integralChainsFunctor.map (pairSubspaceMap f A B hf) ≫ subspaceChainInclusion Y B := by
+  change Topology.integralChainsFunctor.map (subspaceInclusion X A) ≫ _ =
+    _ ≫ Topology.integralChainsFunctor.map (subspaceInclusion Y B)
   rw [← Functor.map_comp, ← Functor.map_comp]
   rfl
 
 def relativeIntegralChainMap (f : C(X, Y)) (A : Set X) (B : Set Y)
     (hf : Set.MapsTo f A B) : RelativeIntegralChains X A ⟶ RelativeIntegralChains Y B :=
   cokernel.map (subspaceChainInclusion X A) (subspaceChainInclusion Y B)
-    (integralChainsFunctor.map (pairSubspaceMap f A B hf))
-    (integralChainsFunctor.map (TopCat.ofHom f)) (pair_chain_square f A B hf)
+    (Topology.integralChainsFunctor.map (pairSubspaceMap f A B hf))
+    (Topology.integralChainsFunctor.map (TopCat.ofHom f)) (pair_chain_square f A B hf)
 
 def relativeIntegralHomologyMap (n : ℕ) (f : C(X, Y)) (A : Set X) (B : Set Y)
     (hf : Set.MapsTo f A B) :
@@ -86,28 +86,28 @@ def relativeIntegralHomologyMap (n : ℕ) (f : C(X, Y)) (A : Set X) (B : Set Y)
 theorem absoluteToRelative_naturality (n : ℕ) (f : C(X, Y))
     (A : Set X) (B : Set Y) (hf : Set.MapsTo f A B) :
     absoluteToRelative X A n ≫ relativeIntegralHomologyMap n f A B hf =
-      integralHomologyMap n f ≫ absoluteToRelative Y B n := by
+      Topology.integralHomologyMap n f ≫ absoluteToRelative Y B n := by
   change HomologicalComplex.homologyMap (cokernel.π (subspaceChainInclusion X A)) n ≫
       HomologicalComplex.homologyMap (relativeIntegralChainMap f A B hf) n =
-    HomologicalComplex.homologyMap (integralChainsFunctor.map (TopCat.ofHom f)) n ≫
+    HomologicalComplex.homologyMap (Topology.integralChainsFunctor.map (TopCat.ofHom f)) n ≫
       HomologicalComplex.homologyMap (cokernel.π (subspaceChainInclusion Y B)) n
   calc
     _ = HomologicalComplex.homologyMap
         (cokernel.π (subspaceChainInclusion X A) ≫ relativeIntegralChainMap f A B hf) n :=
       (HomologicalComplex.homologyMap_comp _ _ n).symm
     _ = HomologicalComplex.homologyMap
-        (integralChainsFunctor.map (TopCat.ofHom f) ≫ cokernel.π (subspaceChainInclusion Y B)) n :=
-      congrArg (fun φ : IntegralChains X ⟶ RelativeIntegralChains Y B =>
+        (Topology.integralChainsFunctor.map (TopCat.ofHom f) ≫ cokernel.π (subspaceChainInclusion Y B)) n :=
+      congrArg (fun φ : Topology.IntegralChains X ⟶ RelativeIntegralChains Y B =>
         HomologicalComplex.homologyMap φ n) (cokernel.π_desc _ _ _)
     _ = _ := HomologicalComplex.homologyMap_comp _ _ n
 
 theorem absoluteToRelative_injective_of_subsingleton (A : Set X) (n : ℕ)
-    (h : Subsingleton (IntegralHomology A n)) :
+    (h : Subsingleton (Topology.IntegralHomology A n)) :
     Function.Injective (absoluteToRelative X A n) :=
   DifferentialGeometry.Topology.integralAbsoluteToRelative_injective_of_subsingleton n A h
 
 theorem absoluteToRelative_compl_singleton_injective_of_subsingleton (x : X)
-    (h : Subsingleton (IntegralHomology ({x}ᶜ : Set X) 3)) :
+    (h : Subsingleton (Topology.IntegralHomology ({x}ᶜ : Set X) 3)) :
     Function.Injective (absoluteToRelative X ({x}ᶜ) 3) :=
   absoluteToRelative_injective_of_subsingleton ({x}ᶜ) 3 h
 
@@ -203,8 +203,8 @@ theorem exists_orientedChartSimplex (o : TangentOrientationSection M) (x : M) :
 
 def OrientedChartSimplex.relativeChain {o : TangentOrientationSection M} {x : M}
     (S : OrientedChartSimplex o x) :
-    integralCoefficients ⟶ (RelativeIntegralChains M ({x}ᶜ)).X 3 :=
-  singularSimplexChain S.simplex ≫ (cokernel.π (subspaceChainInclusion M ({x}ᶜ))).f 3
+    Topology.integralCoefficients ⟶ (RelativeIntegralChains M ({x}ᶜ)).X 3 :=
+  Topology.singularSimplexChain S.simplex ≫ (cokernel.π (subspaceChainInclusion M ({x}ᶜ))).f 3
 
 def orientedSimplexFace (i : Fin 4) :
     C(Convexity.StdSimplex ℝ (Fin 3), Convexity.StdSimplex ℝ (Fin 4)) :=
@@ -240,20 +240,20 @@ private def orientedSimplex_puncturedFace (S : OrientedChartSimplex o x) (i : Fi
       (fun q => orientedSimplex_face_ne_center S i q)⟩
 
 private theorem orientedSimplex_face_chain (S : OrientedChartSimplex o x) (i : Fin 4) :
-    singularSimplexChain (orientedSimplex_puncturedFace S i) ≫
+    Topology.singularSimplexChain (orientedSimplex_puncturedFace S i) ≫
       (subspaceChainInclusion M ({x}ᶜ)).f 2 =
-        singularSimplexChain (S.simplex.comp (orientedSimplexFace i)) := by
+        Topology.singularSimplexChain (S.simplex.comp (orientedSimplexFace i)) := by
   exact SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of ({x}ᶜ : Set M)))
     (TopCat.toSSet.obj (TopCat.of M))
-    (TopCat.toSSet.map (subspaceInclusion M ({x}ᶜ))) integralCoefficients
+    (TopCat.toSSet.map (subspaceInclusion M ({x}ᶜ))) Topology.integralCoefficients
     ((TopCat.toSSetObjEquiv (TopCat.of ({x}ᶜ : Set M)) (.op ⦋2⦌)).symm
       (orientedSimplex_puncturedFace S i))
 
 private theorem orientedSimplex_chain_boundary (S : OrientedChartSimplex o x) :
-    singularSimplexChain S.simplex ≫ (IntegralChains M).d 3 2 =
+    Topology.singularSimplexChain S.simplex ≫ (Topology.IntegralChains M).d 3 2 =
       ∑ i : Fin 4, (-1 : ℤ) ^ i.val •
-        singularSimplexChain (S.simplex.comp (orientedSimplexFace i)) := by
-  exact (TopCat.toSSet.obj (TopCat.of M)).ιChainComplex_d (R := integralCoefficients)
+        Topology.singularSimplexChain (S.simplex.comp (orientedSimplexFace i)) := by
+  exact (TopCat.toSSet.obj (TopCat.of M)).ιChainComplex_d (R := Topology.integralCoefficients)
     ((TopCat.toSSetObjEquiv (TopCat.of M) (.op ⦋3⦌)).symm S.simplex)
 
 theorem OrientedChartSimplex.relativeChain_boundary {o : TangentOrientationSection M} {x : M}
@@ -263,10 +263,10 @@ theorem OrientedChartSimplex.relativeChain_boundary {o : TangentOrientationSecti
   have hπ : (subspaceChainInclusion M ({x}ᶜ)).f 2 ≫ quotientMap.f 2 = 0 := by
     exact congrArg (fun f => f.f 2) (cokernel.condition (subspaceChainInclusion M ({x}ᶜ)))
   have hf (i : Fin 4) :
-      singularSimplexChain (S.simplex.comp (orientedSimplexFace i)) ≫ quotientMap.f 2 = 0 := by
+      Topology.singularSimplexChain (S.simplex.comp (orientedSimplexFace i)) ≫ quotientMap.f 2 = 0 := by
     rw [← orientedSimplex_face_chain S i, Category.assoc, hπ, comp_zero]
   unfold OrientedChartSimplex.relativeChain
-  change (singularSimplexChain S.simplex ≫ quotientMap.f 3) ≫ _ = 0
+  change (Topology.singularSimplexChain S.simplex ≫ quotientMap.f 3) ≫ _ = 0
   rw [Category.assoc, quotientMap.comm 3 2, ← Category.assoc, orientedSimplex_chain_boundary]
   simp only [Preadditive.sum_comp, Linear.smul_comp, hf, smul_zero, Finset.sum_const_zero]
 
@@ -369,17 +369,17 @@ private theorem relativePrism_side_boundary (k : Fin 12)
 
 private theorem relativePrism_singular_boundary {X : Type u} [TopologicalSpace X] {n : ℕ}
     (s : C(Convexity.StdSimplex ℝ (Fin (n + 2)), X)) :
-    singularSimplexChain s ≫ (IntegralChains X).d (n + 1) n =
+    Topology.singularSimplexChain s ≫ (Topology.IntegralChains X).d (n + 1) n =
       ∑ i : Fin (n + 2), (-1 : ℤ) ^ i.val •
-        singularSimplexChain (s.comp (relativePrismFace n i)) := by
-  exact (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex_d (R := integralCoefficients)
+        Topology.singularSimplexChain (s.comp (relativePrismFace n i)) := by
+  exact (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex_d (R := Topology.integralCoefficients)
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n + 1⦌)).symm s)
 
 private def relativePrismChain {X : Type u} [TopologicalSpace X]
     {f g : C(Convexity.StdSimplex ℝ (Fin 4), X)} (H : f.Homotopy g) :
-    integralCoefficients ⟶ (IntegralChains X).X 4 :=
+    Topology.integralCoefficients ⟶ (Topology.IntegralChains X).X 4 :=
   ∑ k : Fin 4, (-1 : ℤ) ^ k.val •
-    singularSimplexChain (H.toContinuousMap.comp (relativePrismAffine (relativePrismCells k)))
+    Topology.singularSimplexChain (H.toContinuousMap.comp (relativePrismAffine (relativePrismCells k)))
 
 private theorem relativePrism_end_maps {X : Type u} [TopologicalSpace X]
     {f g : C(Convexity.StdSimplex ℝ (Fin 4), X)} (H : f.Homotopy g) :
@@ -403,14 +403,14 @@ private theorem relativePrism_end_maps {X : Type u} [TopologicalSpace X]
 
 private theorem relativePrismChain_boundary {X : Type u} [TopologicalSpace X]
     {f g : C(Convexity.StdSimplex ℝ (Fin 4), X)} (H : f.Homotopy g) :
-    relativePrismChain H ≫ (IntegralChains X).d 4 3 =
-      singularSimplexChain g - singularSimplexChain f +
+    relativePrismChain H ≫ (Topology.IntegralChains X).d 4 3 =
+      Topology.singularSimplexChain g - Topology.singularSimplexChain f +
         ∑ k : Fin 12, relativePrismSideSigns k •
-          singularSimplexChain (H.toContinuousMap.comp (relativePrismAffine (relativePrismSides k))) := by
+          Topology.singularSimplexChain (H.toContinuousMap.comp (relativePrismAffine (relativePrismSides k))) := by
   simp only [relativePrismChain, Preadditive.sum_comp, Linear.smul_comp,
     relativePrism_singular_boundary, ContinuousMap.comp_assoc, relativePrismAffine_face]
   have h := relativePrism_finite_boundary
-    (fun v => singularSimplexChain (H.toContinuousMap.comp (relativePrismAffine v)))
+    (fun v => Topology.singularSimplexChain (H.toContinuousMap.comp (relativePrismAffine v)))
   simpa only [(relativePrism_end_maps H).1, (relativePrism_end_maps H).2] using h
 
 private def relativePrism_puncturedSide {X : Type u} [TopologicalSpace X] (x : X)
@@ -427,14 +427,14 @@ private theorem relativePrism_side_zero {X : Type u} [TopologicalSpace X] (x : X
     {f g : C(Convexity.StdSimplex ℝ (Fin 4), X)} (H : f.Homotopy g)
     (hside : ∀ (t : unitInterval) (q : Convexity.StdSimplex ℝ (Fin 4)),
       (∃ i : Fin 4, q.weights i = 0) → H (t, q) ≠ x) (k : Fin 12) :
-    singularSimplexChain (H.toContinuousMap.comp (relativePrismAffine (relativePrismSides k))) ≫
+    Topology.singularSimplexChain (H.toContinuousMap.comp (relativePrismAffine (relativePrismSides k))) ≫
       (cokernel.π (subspaceChainInclusion X ({x}ᶜ))).f 3 = 0 := by
-  have hf : singularSimplexChain (relativePrism_puncturedSide x H hside k) ≫
+  have hf : Topology.singularSimplexChain (relativePrism_puncturedSide x H hside k) ≫
       (subspaceChainInclusion X ({x}ᶜ)).f 3 =
-        singularSimplexChain (H.toContinuousMap.comp (relativePrismAffine (relativePrismSides k))) :=
+        Topology.singularSimplexChain (H.toContinuousMap.comp (relativePrismAffine (relativePrismSides k))) :=
     SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of ({x}ᶜ : Set X)))
       (TopCat.toSSet.obj (TopCat.of X))
-      (TopCat.toSSet.map (subspaceInclusion X ({x}ᶜ))) integralCoefficients
+      (TopCat.toSSet.map (subspaceInclusion X ({x}ᶜ))) Topology.integralCoefficients
       ((TopCat.toSSetObjEquiv (TopCat.of ({x}ᶜ : Set X)) (.op ⦋3⦌)).symm
         (relativePrism_puncturedSide x H hside k))
   have hzero : (subspaceChainInclusion X ({x}ᶜ)).f 3 ≫
@@ -451,12 +451,12 @@ theorem OrientedChartSimplex.localClass_eq_of_simplexFamily
     S.localClass = T.localClass := by
   let K := RelativeIntegralChains M ({x}ᶜ)
   let quotientMap := cokernel.π (subspaceChainInclusion M ({x}ᶜ))
-  let W : integralCoefficients ⟶ K.X 4 := -(relativePrismChain H ≫ quotientMap.f 4)
+  let W : Topology.integralCoefficients ⟶ K.X 4 := -(relativePrismChain H ≫ quotientMap.f 4)
   have hb : S.relativeChain - T.relativeChain = W ≫ K.d 4 3 := by
-    have h := congrArg (fun φ : integralCoefficients ⟶ (IntegralChains M).X 3 =>
+    have h := congrArg (fun φ : Topology.integralCoefficients ⟶ (Topology.IntegralChains M).X 3 =>
       φ ≫ quotientMap.f 3) (relativePrismChain_boundary H)
     have hside' (k : Fin 12) :
-        singularSimplexChain (H.toContinuousMap.comp
+        Topology.singularSimplexChain (H.toContinuousMap.comp
           (relativePrismAffine (relativePrismSides k))) ≫ quotientMap.f 3 = 0 :=
       relativePrism_side_zero x H hside k
     simp only [Preadditive.add_comp, Preadditive.sub_comp, Preadditive.sum_comp,
@@ -466,7 +466,7 @@ theorem OrientedChartSimplex.localClass_eq_of_simplexFamily
     rw [Preadditive.neg_comp, Category.assoc, hd, ← Category.assoc, h]
     change S.relativeChain - T.relativeChain = -(T.relativeChain - S.relativeChain)
     abel
-  let z (R : OrientedChartSimplex o x) : integralCoefficients ⟶ K.cycles 3 :=
+  let z (R : OrientedChartSimplex o x) : Topology.integralCoefficients ⟶ K.cycles 3 :=
     K.liftCycles R.relativeChain 2 ((ComplexShape.down ℕ).next_eq' (by rfl))
       R.relativeChain_boundary
   have hz : z S - z T =
@@ -481,7 +481,7 @@ theorem OrientedChartSimplex.localClass_eq_of_simplexFamily
       ((ComplexShape.down ℕ).next_eq' (by rfl)) W hb
   have he : z S ≫ K.homologyπ 3 = z T ≫ K.homologyπ 3 := by
     simpa only [Preadditive.sub_comp, sub_eq_zero] using hzero
-  exact congrArg (fun φ : integralCoefficients ⟶ LocalIntegralHomology M x 3 =>
+  exact congrArg (fun φ : Topology.integralCoefficients ⟶ LocalIntegralHomology M x 3 =>
     φ (ULift.up 1)) he
 
 private def tetrahedronContract (a : ℝ) (ha : a ∈ Icc (0 : ℝ) 1)

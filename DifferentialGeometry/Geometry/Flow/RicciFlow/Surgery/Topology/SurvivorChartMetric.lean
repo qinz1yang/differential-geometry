@@ -27,7 +27,6 @@ noncomputable section
 
 open Set Manifold TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
@@ -171,8 +170,8 @@ theorem immersionInducedMetric_eq_of_regularCrossing_chart [IsManifold I ∞ X] 
     (hφ : IsSmoothEmbedding I ThreeModel ∞ φ)
     (hdim : Module.finrank ℝ V = Module.finrank ℝ ThreeSpace)
     (hcross : ∀ x, E.RegularCrossing (φ x).val (ψ x)) :
-    immersionInducedMetric E.terminal.metric hφ.isImmersion =
-      immersionInducedMetric E.outputMetric
+    Geometry.Metric.immersionInducedMetric E.terminal.metric hφ.isImmersion =
+      Geometry.Metric.immersionInducedMetric E.outputMetric
         (E.isSmoothEmbedding_of_regularCrossing_chart φ ψ hφ hdim hcross).isImmersion := by
   by_cases hX : Nonempty X
   · obtain ⟨F, hsource, heq, hmetric⟩ :=

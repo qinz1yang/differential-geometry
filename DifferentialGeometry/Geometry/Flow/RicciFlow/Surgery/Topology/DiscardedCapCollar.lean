@@ -25,10 +25,10 @@ theorem exists_discardedCapCollar
     (b : (H.event i).transition.trace.tubes.Boundary)
     (hb : (H.event i).transition.trace.capDiscarded b) :
     ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
-        (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (sphereToThreeBall y)),
+        (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)),
       ∃ hwidth : c.radius ≤ cuttingCollarWidth (G.delta b.1),
       ∃ capSide : C({q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
-          q.2.val ≤ 0}, ThreeBall),
+          q.2.val ≤ 0}, Topology.Manifold.ThreeBall),
         (∀ q (hq : 0 ≤ q.2.val), c.toFun q = G.discardedCoreCollar b hb
           ((H.event i).transition.trace.capping.attaching b q.1,
             ⟨q.2.val, hq, q.2.property.2.trans_le hwidth⟩)) ∧
@@ -65,8 +65,8 @@ theorem exists_discardedCapCollar
     rintro ⟨q, hq⟩
     by_cases ht : q.2.val = 0
     · have hqt : q.2 = ⟨0, neg_lt_zero.mpr c.radius_pos, c.radius_pos⟩ := Subtype.ext ht
-      refine ⟨sphereToThreeBall q.1, ?_⟩
-      change (H.event i).transition.trace.discardedCap b hb (sphereToThreeBall q.1) = c.toFun q
+      refine ⟨Topology.Manifold.sphereToThreeBall q.1, ?_⟩
+      change (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall q.1) = c.toFun q
       rw [show q = (q.1, ⟨0, neg_lt_zero.mpr c.radius_pos, c.radius_pos⟩) from Prod.ext rfl hqt,
         c.toFun_zero]
     · have htn : q.2.val < 0 := lt_of_le_of_ne hq ht
@@ -79,7 +79,7 @@ theorem exists_discardedCapCollar
         simpa only [a.symm_apply_apply] using h
       exact hdmem
   let g : {q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
-      q.2.val ≤ 0} → ThreeBall := fun q => Classical.choose (hcap q)
+      q.2.val ≤ 0} → Topology.Manifold.ThreeBall := fun q => Classical.choose (hcap q)
   have hg : ∀ q, (H.event i).transition.trace.discardedCap b hb (g q) = c.toFun q.val :=
     fun q => Classical.choose_spec (hcap q)
   have hgcont : Continuous g := by
@@ -95,10 +95,10 @@ theorem exists_discardedCapCollars :
         (H.event i).transition.trace.capDiscarded b},
       DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
         (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b.1 b.2
-          (sphereToThreeBall y)),
+          (Topology.Manifold.sphereToThreeBall y)),
       ∃ hwidth : ∀ b, (c b).radius ≤ cuttingCollarWidth (G.delta b.1.1),
       ∃ capSide : ∀ b, C({q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval
-          (c b).radius // q.2.val ≤ 0}, ThreeBall),
+          (c b).radius // q.2.val ≤ 0}, Topology.Manifold.ThreeBall),
         (∀ b q (hq : 0 ≤ q.2.val), (c b).toFun q = G.discardedCoreCollar b.1 b.2
           ((H.event i).transition.trace.capping.attaching b.1 q.1,
             ⟨q.2.val, hq, q.2.property.2.trans_le (hwidth b)⟩)) ∧

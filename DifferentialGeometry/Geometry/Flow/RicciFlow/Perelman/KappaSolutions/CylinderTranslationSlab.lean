@@ -147,7 +147,7 @@ theorem cylinderDeck_translation_total_volume_le
         (show Function.Injective (Psi : SphereTwo × ℝ → UniversalCover M) from Psi.injective)
     exact (congrArg (riemannianVolumeMeasure (I := (𝓡 2).prod 𝓘(ℝ, ℝ))
       (M := SphereTwo × ℝ) gP) hpre).symm.trans
-        ((volumeMeasurePreserving_pullbackMetricCross
+        ((Metric.Pullback.volumeMeasurePreserving_pullbackMetricCross
           (UniversalCover.liftedMetric (I := I) g) Psi).measure_preimage_emb hPhiMeas
             ((Psi : SphereTwo × ℝ → UniversalCover M) '' U))
   have hprodSeparate : ∀ (x : SphereTwo) (s : ℝ)

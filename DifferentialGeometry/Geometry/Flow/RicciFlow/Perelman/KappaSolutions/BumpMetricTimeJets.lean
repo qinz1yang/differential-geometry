@@ -42,7 +42,7 @@ theorem exists_bump_metric_time_jets
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Iic b) t := by
   classical
   obtain ⟨A, hzero, hA⟩ := exists_ancient_ordinary_metric_time_jets S hS hcarrier hregular
-  obtain ⟨C, hCvalue, hCout, hCderiv⟩ := exists_tensor_bump_time_tower U 2 A χ hχ hsupp (Iic b)
+  obtain ⟨C, hCvalue, hCout, hCderiv⟩ := Geometry.Metric.exists_tensor_bump_time_tower U 2 A χ hχ hsupp (Iic b)
     (fun q t ht x => (hA q t ht x).2)
   let G : ℝ → SmoothRiemannianMetric I M :=
     fun t => R.bumpExtendOpen U (S.base.metric t) χ hχ hχ01 hsupp

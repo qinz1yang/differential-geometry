@@ -95,7 +95,7 @@ theorem finiteFullPreparedMetric_deep_inner {C : ℕ → ℝ}
     ∀ (x : ModelCap), x.val ∈ deepRegion A → ∀ v z : TangentSpace (𝓡∂ 3) x,
       (scaleMetric (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) (d b).scalar_pos gRet).inner
         (cap x) (mfderiv (𝓡∂ 3) (𝓡 3) cap x v) (mfderiv (𝓡∂ 3) (𝓡 3) cap x z) =
-          (1 - Real.sqrt (c * precision b.val.1)) * metric.inner x.val
+          (1 - Real.sqrt (c * precision b.val.1)) * StandardCap.metric.inner x.val
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ModelCap → FullMetricModels.ModelGE3) x v)
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ModelCap → FullMetricModels.ModelGE3) x z) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -154,10 +154,10 @@ theorem finiteFullPreparedMetric_window_close (b : ModelGB) :
       fun q => ((w b).properties.window_local q).comp (𝓡 3) ModelGRet (hF ((w b).data.windowMap q))
     let hiΦ := hiF.comp (w b).properties.window_embedding.isEmbedding.injective
     metricDerivENormSupOn
-      {x : modelWindow (D + 1) | (riemannianEDistOf metric 0 x.val).toReal < D} m
+      {x : modelWindow (D + 1) | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
       (pullbackMetricOfInjectiveLocalDiffeomorph
         (scaleMetric (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) (d b).scalar_pos gRet) Φ hΦ hiΦ)
-      (metric.restrictOpen (modelWindow (D + 1))) (metric.restrictOpen (modelWindow (D + 1))) < ENNReal.ofReal ε := by
+      (StandardCap.metric.restrictOpen (modelWindow (D + 1))) (StandardCap.metric.restrictOpen (modelWindow (D + 1))) < ENNReal.ofReal ε := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace FullMetricModels.ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs

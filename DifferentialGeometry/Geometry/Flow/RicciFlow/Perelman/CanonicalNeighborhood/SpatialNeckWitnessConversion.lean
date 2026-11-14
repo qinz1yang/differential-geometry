@@ -177,7 +177,7 @@ private theorem spatialNeck_normalized_error
     : metricTensorField (spatialNeckNormalizedMetric g p nk.Q_pos hemb) -
         metricTensorField (unitCylinderMetric.restrictOpen (spatialNeckBuffer eps)) =
       restrictOpen0S (I := SpatialNeckCylinderModel) 2 (V := spatialNeckBuffer eps)
-        ((1 / 2 : ℝ) • pullbackTensor02FieldCross
+        ((1 / 2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross
           (cylinderAxialScale (Real.sqrt 2) (by positivity)) (nk.comparison.jet 0 0)) := by
   let D := cylinderAxialScale (Real.sqrt 2) (by positivity)
   ext w v
@@ -185,12 +185,12 @@ private theorem spatialNeck_normalized_error
   rw [spatialNeckScale_inv_sq g p nk.Q_pos,
     spatialNeck_axial_embedding_deriv nk Phi hPhi hdomain,
     spatialNeck_axial_embedding_deriv nk Phi hPhi hdomain, hPhi] at hG
-  have hE := pullbackTensor02FieldCross_apply D (nk.comparison.jet 0 0) w.val v
+  have hE := Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply D (nk.comparison.jet 0 0) w.val v
   rw [nk.comparison.jet_zero, nk.comparison.pullback_eq 0 (D w.val) (hdomain w)] at hE
   simp only [scaleMetric_inner] at hE
   change (spatialNeckNormalizedMetric g p nk.Q_pos hemb).inner w (v 0) (v 1) -
       unitCylinderMetric.inner w.val (v 0) (v 1) =
-    (1 / 2) * (pullbackTensor02FieldCross D (nk.comparison.jet 0 0)) w.val v
+    (1 / 2) * (Geometry.Metric.Convergence.pullbackTensor02FieldCross D (nk.comparison.jet 0 0)) w.val v
   calc
     _ = _ := congrArg₂ (fun q r : ℝ => q - r) hG
       (cylinderReference_axial_normalized_inner nk.cylinder w.val (v 0) (v 1))
@@ -225,7 +225,7 @@ private theorem spatialNeck_normalized_derivNorm
     rw [cylinderReference_zero_eq_double,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     exact cylinderAxialScale_normalized_doubleSphereCylinderMetric
-  let A := (1 / 2 : ℝ) • pullbackTensor02FieldCross D (nk.comparison.jet 0 0)
+  let A := (1 / 2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross D (nk.comparison.jet 0 0)
   have herror := spatialNeck_normalized_error nk Phi hemb hPhi hdomain
   calc
     metricDerivNorm a G (unitCylinderMetric.restrictOpen U)
@@ -234,17 +234,17 @@ private theorem spatialNeck_normalized_derivNorm
         (unitCylinderMetric.restrictOpen U) (unitCylinderMetric.restrictOpen U) z := by
           rw [metricDerivNorm_eq_tensor02_error, herror]
     _ = tensor02CovDerivNormWith a A unitCylinderMetric unitCylinderMetric z.val :=
-      tensor02CovDerivNormWith_restrictOpen0S U unitCylinderMetric unitCylinderMetric A a z
+      Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S U unitCylinderMetric unitCylinderMetric A a z
     _ = _ := by
       rw [← href]
       change tensor02CovDerivNormWith a
-        ((1 / 2 : ℝ) • pullbackTensor02FieldCross D (nk.comparison.jet 0 0))
+        ((1 / 2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross D (nk.comparison.jet 0 0))
         (scaleMetric (1 / 2) (by norm_num) gD)
         (scaleMetric (1 / 2) (by norm_num) gD) z.val = _
       rw [tensor02CovDerivNormWith_smul_scaleMetric]
       norm_num only [one_div, inv_inv, abs_inv, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
       exact congrArg (fun v => (Real.sqrt (2 ^ (a + 2)) * (1 / 2)) * v)
-        (tensor02CovDerivNormWith_pullbackTensor02FieldCross
+        (Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross
           (nk.cylinder.metric 0) (nk.cylinder.metric 0) D (nk.comparison.jet 0 0) a z.val)
 
 theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
@@ -292,7 +292,7 @@ theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
     intro z w hzw
     exact Subtype.ext (D.injective (nk.map.toPartialEquiv.injOn
       (nk.domain (hdomain z)) (nk.domain (hdomain w)) hzw))
-  have hemb := localDiffeomorph_isSmoothEmbedding_of_injective hlocal hinj
+  have hemb := Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hlocal hinj
   let Phi : C(U, M) := ⟨fun z => nk.map (D z.val), hemb.contMDiff.continuous⟩
   have hemb' : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ Phi := hemb
   let G := spatialNeckNormalizedMetric g p nk.Q_pos (Phi := Phi) hemb'
@@ -415,7 +415,7 @@ private theorem spatialNeckWitness_inverse_derivNorm
     (hz : cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ univ ×ˢ Ioo (-eta⁻¹) eta⁻¹)
     (hzu : cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ spatialNeckBuffer eta) :
     tensor02CovDerivNormWith a
-      ((2 : ℝ) • pullbackTensor02FieldCross
+      ((2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross
         (cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)) Eext)
       (cylinderReferenceMetric 0) (cylinderReferenceMetric 0) z =
     (Real.sqrt ((2 : ℝ)⁻¹ ^ (a + 2)) * 2) *
@@ -436,23 +436,23 @@ private theorem spatialNeckWitness_inverse_derivNorm
     ext v
     exact hEext w ⟨hw.1, hw.2.1.le, hw.2.2.le⟩ v
   calc
-    tensor02CovDerivNormWith a ((2 : ℝ) • pullbackTensor02FieldCross D Eext)
+    tensor02CovDerivNormWith a ((2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross D Eext)
         (cylinderReferenceMetric 0) (cylinderReferenceMetric 0) z =
         (Real.sqrt ((2 : ℝ)⁻¹ ^ (a + 2)) * 2) *
           tensor02CovDerivNormWith a Eext unitCylinderMetric unitCylinderMetric (D z) := by
       rw [cylinderReference_zero_eq_inverse_axial]
-      change tensor02CovDerivNormWith a ((2 : ℝ) • pullbackTensor02FieldCross D Eext)
+      change tensor02CovDerivNormWith a ((2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross D Eext)
         (scaleMetric 2 (by norm_num)
           (DifferentialGeometry.Diffeomorph.pullbackMetricCross unitCylinderMetric D))
         (scaleMetric 2 (by norm_num)
           (DifferentialGeometry.Diffeomorph.pullbackMetricCross unitCylinderMetric D)) z = _
       rw [tensor02CovDerivNormWith_smul_scaleMetric,
-        tensor02CovDerivNormWith_pullbackTensor02FieldCross]
+        Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross]
       norm_num
     _ = (Real.sqrt ((2 : ℝ)⁻¹ ^ (a + 2)) * 2) *
         tensor02CovDerivNormWith a (restrictOpen0S (I := CylinderModel) 2 (V := U) Eext)
           (unitCylinderMetric.restrictOpen U) (unitCylinderMetric.restrictOpen U) x := by
-      rw [tensor02CovDerivNormWith_restrictOpen0S]
+      rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S]
     _ = (Real.sqrt ((2 : ℝ)⁻¹ ^ (a + 2)) * 2) *
         tensor02CovDerivNormWith a E (unitCylinderMetric.restrictOpen U)
           (unitCylinderMetric.restrictOpen U) x := by
@@ -475,7 +475,7 @@ private theorem spatialNeckWitness_inverse_tensor
     (hz : cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ univ ×ˢ Icc (-eta⁻¹) eta⁻¹)
     (hzu : cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ spatialNeckBuffer eta)
     (v : Fin 2 → TangentSpace SpatialNeckCylinderModel z) :
-    (((2 : ℝ) • pullbackTensor02FieldCross
+    (((2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross
       (cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)) Eext) +
       metricTensorField (cylinderReferenceMetric 0)) z v =
       (scaleMetric (metricScalarAt g p) W.scalar_pos g).inner
@@ -505,12 +505,12 @@ private theorem spatialNeckWitness_inverse_tensor
   have href := congrArg (fun h : SmoothRiemannianMetric CylinderModel Cylinder => h.inner z (v 0) (v 1))
     cylinderReference_zero_eq_inverse_axial
   rw [scaleMetric_inner, DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner] at href
-  change 2 * pullbackTensor02FieldCross D Eext z v +
+  change 2 * Geometry.Metric.Convergence.pullbackTensor02FieldCross D Eext z v +
     (cylinderReferenceMetric 0).inner z (v 0) (v 1) =
     (scaleMetric (metricScalarAt g p) W.scalar_pos g).inner (Phi z)
       (mfderiv SpatialNeckCylinderModel ThreeSpaceModel Phi z (v 0))
       (mfderiv SpatialNeckCylinderModel ThreeSpaceModel Phi z (v 1))
-  rw [pullbackTensor02FieldCross_apply]
+  rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply]
   erw [hEext x hz (fun j => mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel D z (v j))]
   change 2 * (W.normalizedMetric.inner x
     (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel D z (v 0))
@@ -600,7 +600,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNec
     metricTensorField W.normalizedMetric - metricTensorField (unitCylinderMetric.restrictOpen U)
   obtain ⟨Eext, hEext⟩ := exists_tensor0SField_eqOn_openSubtype 2 U hK hKU E
   let T : Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2 :=
-    (2 : ℝ) • pullbackTensor02FieldCross D Eext
+    (2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross D Eext
   let P : Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2 :=
     T + metricTensorField (cylinderReferenceMetric 0)
   have hbound (a : ℕ) (ha : a ≤ Nat.ceil eps⁻¹) (z : Cylinder) (hz : z ∈ A) :

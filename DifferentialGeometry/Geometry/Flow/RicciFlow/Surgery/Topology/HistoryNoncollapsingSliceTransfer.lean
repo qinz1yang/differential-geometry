@@ -110,7 +110,7 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
     intro q hq
     by_contra hlt
     rw [not_le] at hlt
-    have hsub := DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul
+    have hsub := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul
       (S.base.metric t') (S.base.metric t) pU (Real.exp_pos 2)
       (fun y _ v => hup y v) (r := r / 6) hlt
     rw [sqrt_exp_two] at hsub

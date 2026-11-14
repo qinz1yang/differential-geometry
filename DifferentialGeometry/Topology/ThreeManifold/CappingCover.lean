@@ -19,15 +19,15 @@ open scoped unitInterval
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-instance instContractibleSpaceThreeBall : ContractibleSpace ThreeBall :=
+instance instContractibleSpaceThreeBall : ContractibleSpace Topology.Manifold.ThreeBall :=
   (convex_closedBall (0 : ThreeSpace) 1).contractibleSpace ⟨0, by simp⟩
 
 noncomputable def sphereNorth : Sphere 2 :=
   ⟨EuclideanSpace.single 0 1, by simp [Sphere, PiLp.norm_single]⟩
 
-noncomputable def threeBallNorth : ThreeBall := sphereToThreeBall sphereNorth
+noncomputable def threeBallNorth : Topology.Manifold.ThreeBall := Topology.Manifold.sphereToThreeBall sphereNorth
 
-noncomputable def ballSegmentMap (y : ThreeBall) : C(I, ThreeBall) where
+noncomputable def ballSegmentMap (y : Topology.Manifold.ThreeBall) : C(I, Topology.Manifold.ThreeBall) where
   toFun t :=
     ⟨(1 - (t : ℝ)) • y.1 + (t : ℝ) • threeBallNorth.1, by
       have h1 : 0 ≤ 1 - (t : ℝ) := by linarith [t.2.2]
@@ -38,7 +38,7 @@ noncomputable def ballSegmentMap (y : ThreeBall) : C(I, ThreeBall) where
     apply Continuous.subtype_mk
     fun_prop
 
-noncomputable def segmentPath (y : ThreeBall) : Path y threeBallNorth :=
+noncomputable def segmentPath (y : Topology.Manifold.ThreeBall) : Path y threeBallNorth :=
   Path.mk (ballSegmentMap y) (by apply Subtype.ext; simp [ballSegmentMap])
     (by apply Subtype.ext; simp [ballSegmentMap])
 
@@ -90,7 +90,7 @@ theorem capInterior_subset_compl_coreInclusion (b : T.Boundary) :
     K.capInterior b ⊆ (Set.range K.coreInclusion)ᶜ :=
   fun _ hx hxc => hx.2 hxc
 
-theorem exists_path_cap_to_coreInclusion (b : T.Boundary) (y : ThreeBall) :
+theorem exists_path_cap_to_coreInclusion (b : T.Boundary) (y : Topology.Manifold.ThreeBall) :
     ∃ (p : N) (_ : p ∈ Set.range K.coreInclusion) (γ : Path (K.cap b y) p),
       ∀ t, (γ t : N) ∈ Set.range (K.cap b) := by
   refine ⟨K.coreInclusion (T.coreBoundarySphere b (K.attaching b sphereNorth)),

@@ -66,7 +66,7 @@ theorem exists_pos_negative_half_collar_mem_discardedCap
     obtain ⟨d, hd⟩ := mem_iUnion.mp hx
     have hselected : f (s, ⟨0, neg_lt_zero.mpr hr, hr⟩) ∈
         range (E.discardedCap b hb) := by
-      refine ⟨sphereToThreeBall ((E.capping.attaching b).symm s), ?_⟩
+      refine ⟨Topology.Manifold.sphereToThreeBall ((E.capping.attaching b).symm s), ?_⟩
       rw [G.discardedCap_eq_discardedCoreCollar_zero,
         (E.capping.attaching b).apply_symm_apply]
       exact (hmatch s ⟨0, neg_lt_zero.mpr hr, hr⟩ le_rfl

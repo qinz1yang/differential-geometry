@@ -398,7 +398,7 @@ theorem traced_region_of_trace_and_ball
         (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
-        (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
         ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
           ((records j hj).static b).window x =
             ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z))
@@ -491,7 +491,7 @@ theorem isTracedRegion_of_no_cap_window_at_high_scalar
         (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
-        (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
         ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
           ((records j hj).static b).window x =
             ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z))

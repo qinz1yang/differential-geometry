@@ -19,9 +19,9 @@ variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem childCap_image_compl_range_sphereToThreeBall (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) :
-    E.childCap c b '' (Set.range sphereToThreeBall)ᶜ =
+    E.childCap c b '' (Set.range Topology.Manifold.sphereToThreeBall)ᶜ =
       Set.range (E.childCap c b) \ Set.range (E.childCoreInclusion c) := by
-  have hrange : E.childCap c b '' Set.range sphereToThreeBall =
+  have hrange : E.childCap c b '' Set.range Topology.Manifold.sphereToThreeBall =
       Set.range (E.childSeamSphere c b) := by
     rw [← Set.range_comp]
     congr 1
@@ -37,7 +37,7 @@ private theorem isOpen_range_childCap_sdiff_range_childCoreInclusion (c : Connec
     IsOpen (Set.range (E.childCap c b) \ Set.range (E.childCoreInclusion c)) := by
   rw [← E.childCap_image_compl_range_sphereToThreeBall c b]
   exact E.isOpen_childCap_image_of_disjoint_boundary c b
-    (isCompact_range sphereToThreeBall.continuous).isClosed.isOpen_compl (Set.Subset.refl _)
+    (isCompact_range Topology.Manifold.sphereToThreeBall.continuous).isClosed.isOpen_compl (Set.Subset.refl _)
 
 def childCapInterior (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
     Set (E.ChildCarrier c) :=
@@ -67,12 +67,12 @@ theorem childCoreNeighborhood_union_iUnion_childCapInterior
     exact Or.inr (Set.mem_iUnion.mpr ⟨b, hb, hcore⟩)
 
 theorem childCap_not_mem_core_iff (c : ConnectedComponents Q.Carrier)
-    (b : E.ChildCapBoundary c) (x : ThreeBall) :
+    (b : E.ChildCapBoundary c) (x : Topology.Manifold.ThreeBall) :
     E.childCap c b x ∉ Set.range (E.childCoreInclusion c) ↔ ‖x.1‖ < 1 := by
   have hxle : ‖x.1‖ ≤ 1 := by simpa only [Metric.mem_closedBall, dist_zero_right] using x.2
   have hmem : E.childCap c b x ∈
-      E.childCap c b '' (Set.range sphereToThreeBall)ᶜ ↔
-        x ∉ Set.range sphereToThreeBall := by
+      E.childCap c b '' (Set.range Topology.Manifold.sphereToThreeBall)ᶜ ↔
+        x ∉ Set.range Topology.Manifold.sphereToThreeBall := by
     constructor
     · rintro ⟨y, hy, hyx⟩
       exact (E.childCap_isEmbedding c b).injective hyx ▸ hy
@@ -92,7 +92,7 @@ theorem childCap_not_mem_core_iff (c : ConnectedComponents Q.Carrier)
     exact (ne_of_lt hx) hn
 
 theorem childCap_mem_childCapInterior_iff (c : ConnectedComponents Q.Carrier)
-    (b : E.ChildCapBoundary c) (x : ThreeBall) :
+    (b : E.ChildCapBoundary c) (x : Topology.Manifold.ThreeBall) :
     E.childCap c b x ∈ E.childCapInterior c b ↔ ‖x.1‖ < 1 := by
   change (_ ∈ Set.range (E.childCap c b) ∧ _) ↔ _
   simp only [Set.mem_range_self, true_and, E.childCap_not_mem_core_iff]
@@ -136,7 +136,7 @@ theorem simplyConnectedSpace_childCapInterior (c : ConnectedComponents Q.Carrier
       E.childCap c b ⟨x.1, Metric.ball_subset_closedBall x.2⟩ := rfl
 
 def annulusToThreeBall (r : ℝ) :
-    C({x : ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1}, ThreeBall) where
+    C({x : ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1}, Topology.Manifold.ThreeBall) where
   toFun x := ⟨x.1, mem_closedBall_zero_iff.mpr x.2.2.le⟩
   continuous_toFun := continuous_subtype_val.subtype_mk _
 

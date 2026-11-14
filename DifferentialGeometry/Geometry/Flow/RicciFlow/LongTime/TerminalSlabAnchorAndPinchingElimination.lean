@@ -149,7 +149,7 @@ theorem false_of_terminalSlab_without_canonicalTimeControl_of_pinching_and_slice
                     metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                         ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
                       ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                      (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
+                      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, hB⟩ :=
@@ -303,7 +303,7 @@ theorem false_of_selection_finalSlab_main :
                     metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                         ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
                       ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                      (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
+                      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, hB⟩ :=

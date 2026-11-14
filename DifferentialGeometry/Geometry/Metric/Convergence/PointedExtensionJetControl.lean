@@ -10,7 +10,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Filter Set
 open DifferentialGeometry.CheegerGromovCompactness

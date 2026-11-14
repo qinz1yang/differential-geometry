@@ -60,7 +60,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
     (∀ τ ∈ Icc 0 T, ∀ i ≤ N, ∀ v : standardCapWindow D,
       metricDerivNorm i (S.base.metric τ)
         ((Q.val.metric τ).restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
     ∀ z : standardCapWindow D, ‖z.val‖ < r →
     ∀ C2 : ℝ, Cw ≤ C2 →
       (∀ v : TangentSpace ThreeSpaceModel z,

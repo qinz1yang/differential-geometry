@@ -31,7 +31,7 @@ def hasCanonicalWindow (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
       S.neck.scale * E.outputMetric.inner (S.window x)
         (mfderiv ThreeModel ThreeModel S.window x v)
         (mfderiv ThreeModel ThreeModel S.window x z)) ∧
-    ∀ z : ThreeBall, ∃ x : standardCapWindow D, ‖x.val‖ ≤ StandardCap.transitionEnd ∧
+    ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow D, ‖x.val‖ ≤ StandardCap.transitionEnd ∧
       S.window x = S.inclusion (S.witness.cap z)
 
 theorem hasCanonicalWindow_of_family_heq

@@ -13,7 +13,6 @@ open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 

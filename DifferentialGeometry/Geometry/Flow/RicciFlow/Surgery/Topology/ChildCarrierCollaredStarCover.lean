@@ -146,7 +146,7 @@ structure ChildCarrierCollaredStarCover (c : ConnectedComponents Q.Carrier) : Ty
   inclusion_comp_retraction_homotopic :
     ((E.childCoreInclusionRestrict c core_subset_U).comp retraction).Homotopic
       (ContinuousMap.id ↥U)
-  ball_homotopy_V : ∀ b, Nonempty (↥(V b) ≃ₕ ThreeBall)
+  ball_homotopy_V : ∀ b, Nonempty (↥(V b) ≃ₕ Topology.Manifold.ThreeBall)
   sphere_homotopy_inter : ∀ b, Nonempty (↥(U ∩ V b) ≃ₕ Sphere 2)
 
 namespace ChildCarrierCollaredStarCover

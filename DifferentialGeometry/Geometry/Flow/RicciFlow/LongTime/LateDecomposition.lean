@@ -65,7 +65,7 @@ theorem hasExteriorAreaObstructionAfter_iff
     hasExteriorAreaObstructionAfter F D ↔ D.reconstructionAtlas.Incompressible D.reconstruction := by
   constructor
   · intro h
-    apply DifferentialGeometry.RicciFlow.LongTime.incompressible_of_shifted_area_barriers
+    apply ThreeManifold.incompressible_of_shifted_area_barriers
     intro i x hi
     obtain ⟨T, c, W, γ, hT, hc, hcont, hb⟩ := h i x hi
     exact ⟨T, c, exteriorDiskArea F.observation W T γ, hT, hc, hcont,

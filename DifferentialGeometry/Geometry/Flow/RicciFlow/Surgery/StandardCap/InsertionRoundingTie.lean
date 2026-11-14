@@ -48,7 +48,7 @@ theorem insertedPullbackMetric_rounded_inner {A B η : ℝ}
     (q : insertionCylinder A B) (hq : -5 * A / 4 ≤ q.val.2)
     (v w : TangentSpace InsertionRoundingTie.IC q) :
     (insertedPullbackMetric hA hAB hη h).inner q v w =
-      Real.exp (2 * conformalFactor q.val.2) *
+      Real.exp (2 * Geometry.Neck.StandardCap.conformalFactor q.val.2) *
         (h.restrictOpenOfSubset (insertionCylinder_le_original hAB)).inner q v w := by
   have hc : insertionCutoff A q.val.2 = 1 := by
     apply Real.smoothTransition.one_of_one_le
@@ -75,11 +75,11 @@ theorem insertedPullbackMetric_metricCovDeriv_at_height_zero {A B η : ℝ}
   let h₀ : SmoothRiemannianMetric InsertionRoundingTie.IC (insertionCylinder A B) :=
     h.restrictOpenOfSubset (insertionCylinder_le_original hAB)
   have hf : ContMDiff InsertionRoundingTie.IC 𝓘(ℝ) ∞
-      (fun y : insertionCylinder A B => conformalFactor y.val.2) :=
-    contDiff_conformalFactor.contMDiff.comp
+      (fun y : insertionCylinder A B => Geometry.Neck.StandardCap.conformalFactor y.val.2) :=
+    Geometry.Neck.StandardCap.contDiff_conformalFactor.contMDiff.comp
       (contMDiff_snd.comp (contMDiff_subtype_val (I := InsertionRoundingTie.IC) (U := insertionCylinder A B)))
   let r : SmoothRiemannianMetric InsertionRoundingTie.IC (insertionCylinder A B) :=
-    conformalMetricOfContDiff h₀ (fun y : insertionCylinder A B => conformalFactor y.val.2) hf
+    conformalMetricOfContDiff h₀ (fun y : insertionCylinder A B => Geometry.Neck.StandardCap.conformalFactor y.val.2) hf
   have hW : q ∈ W := by change -5 * A / 4 < q.val.2; rw [hq]; linarith
   have heq : ∀ y : insertionCylinder A B, y ∈ W →
       ∀ v w : TangentSpace InsertionRoundingTie.IC y,
@@ -91,7 +91,7 @@ theorem insertedPullbackMetric_metricCovDeriv_at_height_zero {A B η : ℝ}
       metricCovDeriv r gRef m q :=
     DFunLike.ext _ _ (metricCovDeriv_eq_of_eqOn
       (insertedPullbackMetric hA hAB hη h) r gRef W heq m ⟨q, hW⟩)
-  exact hjet.trans (metricCovDeriv_conformalFactor_eq_at_height_zero
+  exact hjet.trans (Geometry.Neck.StandardCap.metricCovDeriv_conformalFactor_eq_at_height_zero
     (insertionCylinder A B) h₀ gRef q hq m)
 
 end DifferentialGeometry.RicciFlow.StandardCap

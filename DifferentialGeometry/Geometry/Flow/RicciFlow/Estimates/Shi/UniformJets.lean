@@ -225,7 +225,7 @@ theorem source_curvature_jets_uniform_on_closed_ball
         riemannianClosedBallOf (I := ThreeSpaceModel) P.limit.metric x 1) :=
       hball.image_of_continuousOn
         ((P.maps.partialDiffeomorph i).contMDiffOn_toFun.continuousOn.mono (hsmall.trans hsource))
-    have hcap := closedBall_subset_image_of_metric_lower P.limit.metric
+    have hcap := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower P.limit.metric
       ((X.term (P.subseq i)).S.base.metric s) (P.maps.partialDiffeomorph i) x
       zero_lt_one hBp hrB hball (hsmall.trans hsource) (fun y hy v => by
         have hh := (hi.2 s hs y (hsmall hy) v).1

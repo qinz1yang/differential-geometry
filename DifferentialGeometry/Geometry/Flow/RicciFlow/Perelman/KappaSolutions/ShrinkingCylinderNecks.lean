@@ -268,7 +268,7 @@ theorem exists_spatialNeck_of_shrinkingCylinderCover_diagonalModel
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
     ∃ p : P.M, Nonempty (SpatialNeck (P.S.base.metric 0) eps p) := by
   obtain ⟨N, _⟩ := exists_spatialNeck_of_shrinkingCylinderCover_diagonalModel_at
-    P C hmodel hbase heps hsmall (sphereEquator 0) (eps⁻¹ + 1)
+    P C hmodel hbase heps hsmall (ProjectiveSpace.sphereEquator 0) (eps⁻¹ + 1)
       (le_add_of_nonneg_right zero_le_one)
   exact ⟨_, ⟨N⟩⟩
 

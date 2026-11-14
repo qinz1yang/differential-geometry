@@ -25,19 +25,19 @@ universe u
 
 variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
 
-def orientedDegreeWith (zM : IntegralHomology M 3) (zN : IntegralHomology N 3)
+def orientedDegreeWith (zM : Topology.IntegralHomology M 3) (zN : Topology.IntegralHomology N 3)
     (hgenN : Function.Bijective (fun k : ℤ => k • zN)) (f : C(M, N)) : ℤ :=
-  Classical.choose (hgenN.surjective (integralHomologyMap 3 f zM))
+  Classical.choose (hgenN.surjective (Topology.integralHomologyMap 3 f zM))
 
-theorem orientedDegreeWith_spec (zM : IntegralHomology M 3) (zN : IntegralHomology N 3)
+theorem orientedDegreeWith_spec (zM : Topology.IntegralHomology M 3) (zN : Topology.IntegralHomology N 3)
     (hgenN : Function.Bijective (fun k : ℤ => k • zN)) (f : C(M, N)) :
-    integralHomologyMap 3 f zM = orientedDegreeWith zM zN hgenN f • zN :=
-  (Classical.choose_spec (hgenN.surjective (integralHomologyMap 3 f zM))).symm
+    Topology.integralHomologyMap 3 f zM = orientedDegreeWith zM zN hgenN f • zN :=
+  (Classical.choose_spec (hgenN.surjective (Topology.integralHomologyMap 3 f zM))).symm
 
-theorem orientedDegreeWith_eq_iff (zM : IntegralHomology M 3) (zN : IntegralHomology N 3)
+theorem orientedDegreeWith_eq_iff (zM : Topology.IntegralHomology M 3) (zN : Topology.IntegralHomology N 3)
     (hgenN : Function.Bijective (fun k : ℤ => k • zN)) (f : C(M, N)) (d : ℤ) :
     orientedDegreeWith zM zN hgenN f = d ↔
-      integralHomologyMap 3 f zM = d • zN := by
+      Topology.integralHomologyMap 3 f zM = d • zN := by
   rw [orientedDegreeWith_spec]
   exact hgenN.injective.eq_iff.symm
 
@@ -46,17 +46,17 @@ section Charted
 variable [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel ∞ N]
 
-def IsFundamentalClass (o : TangentOrientationSection M) (z : IntegralHomology M 3) : Prop :=
+def IsFundamentalClass (o : TangentOrientationSection M) (z : Topology.IntegralHomology M 3) : Prop :=
   ∀ x : M, absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x
 
 omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem orientedDegreeWith_eq_iff_forall_localOrientationClass
-    (zM : IntegralHomology M 3) (zN : IntegralHomology N 3)
+    (zM : Topology.IntegralHomology M 3) (zN : Topology.IntegralHomology N 3)
     (hgenN : Function.Bijective (fun k : ℤ => k • zN)) (f : C(M, N)) (d : ℤ)
     (oN : TangentOrientationSection N) (hzN : IsFundamentalClass oN zN) (y : N)
     (hinj : Function.Injective (absoluteToRelative N ({y}ᶜ) 3)) :
     orientedDegreeWith zM zN hgenN f = d ↔
-      ∀ q : N, absoluteToRelative N ({q}ᶜ) 3 (integralHomologyMap 3 f zM) =
+      ∀ q : N, absoluteToRelative N ({q}ᶜ) 3 (Topology.integralHomologyMap 3 f zM) =
         d • localOrientationClass oN q := by
   rw [orientedDegreeWith_eq_iff]
   constructor
@@ -68,15 +68,15 @@ theorem orientedDegreeWith_eq_iff_forall_localOrientationClass
 
 def OrientedDegreeRelation (oM : TangentOrientationSection M)
     (oN : TangentOrientationSection N) (f : C(M, N)) (d : ℤ) : Prop :=
-  ∃ zM : IntegralHomology M 3, ∃ zN : IntegralHomology N 3,
+  ∃ zM : Topology.IntegralHomology M 3, ∃ zN : Topology.IntegralHomology N 3,
     IsFundamentalClass oM zM ∧ IsFundamentalClass oN zN ∧
       Function.Bijective (fun k : ℤ => k • zN) ∧
-        integralHomologyMap 3 f zM = d • zN
+        Topology.integralHomologyMap 3 f zM = d • zN
 
 theorem exists_orientedDegreeWith_eq_iff_orientedDegreeRelation
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
     (f : C(M, N)) (d : ℤ) :
-    (∃ (zM : IntegralHomology M 3) (zN : IntegralHomology N 3)
+    (∃ (zM : Topology.IntegralHomology M 3) (zN : Topology.IntegralHomology N 3)
       (hgenN : Function.Bijective (fun k : ℤ => k • zN)),
         IsFundamentalClass oM zM ∧ IsFundamentalClass oN zN ∧
           orientedDegreeWith zM zN hgenN f = d) ↔

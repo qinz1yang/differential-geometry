@@ -47,7 +47,7 @@ theorem strip_R {P : OrientedThreeStage.{u}} {g : P.Metric}
             metricScalarAt (N.stageMetric (N.activeStage w) w) q ≤ B / r ^ 2 ∧
             SectionalBoundedBelowAt (N.stageMetric (N.activeStage w) w) q (-(r ^ 2)⁻¹))
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)
-      (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : ThreeBall),
+      (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
       ((Hp.records n i).static b).neck.scale / 2 ≤
         metricScalarAt ((Hp.records n i).static b).witness.metric
           (((Hp.records n i).static b).witness.cap z))

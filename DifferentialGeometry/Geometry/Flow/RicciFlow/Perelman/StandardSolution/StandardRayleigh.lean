@@ -41,7 +41,7 @@ theorem PartialStandardSolution.leastUpperRicciAt_continuousOn
   have hv : Continuous (fun z : P × ↥(Metric.sphere (0 : StandardRayleigh.E3) 1) => (z.2 : StandardRayleigh.E3)) :=
     continuous_subtype_val.comp continuous_snd
   have hg : Continuous (fun z : P × ↥(Metric.sphere (0 : StandardRayleigh.E3) 1) =>
-      cartesianMetricFamily S.metric z.1.val) :=
+      Geometry.Metric.Family.cartesianMetricFamily S.metric z.1.val) :=
     S.smooth.continuousOn.comp_continuous hp (fun z => z.1.property)
   have hRic : Continuous (fun z : P × ↥(Metric.sphere (0 : StandardRayleigh.E3) 1) =>
       cartesianRicciFamily S.metric z.1.val) :=

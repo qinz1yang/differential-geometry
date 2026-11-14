@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
-    (hg : ContDiffOn ℝ ∞ (DifferentialGeometry.RicciFlow.cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
+    (hg : ContDiffOn ℝ ∞ (Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
     (x₀ : E) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
@@ -76,7 +76,7 @@ theorem tensor0SFamilyContinuousOn_metricRm04
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
     (hK : UniqueDiffOn ℝ K)
-    (hg : ContDiffOn ℝ ∞ (DifferentialGeometry.RicciFlow.cartesianMetricFamily g)
+    (hg : ContDiffOn ℝ ∞ (Metric.Family.cartesianMetricFamily g)
       (K ×ˢ (univ : Set E))) :
     tensor0SFamilyContinuousOnSet (I := 𝓘(ℝ, E)) (M := E) 4 K
       (fun t x => metricRm04 (g t) x) := by

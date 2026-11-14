@@ -89,7 +89,7 @@ theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
     (∀ i y, ∀ t ∈ Ioo ((H i).time (last i)) (s i), q₀ < (G i).flow.scalar t y →
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime * (G i).flow.scalar t y ^ 2) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
     ∀ (center : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
@@ -277,7 +277,7 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
     (∀ i y, ∀ t ∈ Ioo ((H i).time (last i)) (s i), q₀ < (G i).flow.scalar t y →
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime * (G i).flow.scalar t y ^ 2) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
     ∀ (center : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →

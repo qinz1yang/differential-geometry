@@ -20,7 +20,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Set Filter
 open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH
@@ -208,7 +207,7 @@ private theorem pointedGHConverges_of_metricConvergenceData
       change riemannianEDistOf (I := I) L.metric L.basepoint L.basepoint ≤ ENNReal.ofReal Rdom
       rw [riemannianEDistOf_self]
       exact bot_le
-    have hbound := edistOf_map_le_of_metric_upper_on_buffered_ball
+    have hbound := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
       (I := I) (h := L.metric) (g := (X.obj (subseq k)).metric) F L.basepoint x.val L.basepoint
       (R := Krad) (r := Rdom) (L := Lc) (by linarith : 0 ≤ Rdom)
       (by dsimp only [Krad, rho, Lc, Rdom]; nlinarith [hKc_pos, hε, hR]) hLc_pos
@@ -324,7 +323,7 @@ private theorem pointedGHConverges_of_metricConvergenceData
           have hof : ENNReal.ofReal (Rdom - η) < ENNReal.ofReal rho :=
             (ENNReal.ofReal_lt_ofReal_iff hrho_pos).mpr hlt
           exact hybase.trans_lt hof
-        have hcenter := edistOf_symm_le_of_metric_lower_on_compact_ball
+        have hcenter := Geometry.Metric.Comparison.edistOf_symm_le_of_metric_lower_on_compact_ball
           (I := I) (h := L.metric) (g := (X.obj (subseq k)).metric) F L.basepoint
           (R := Krad) (L := Lc) (r := rho) hKrad_pos hLc_pos hrho_pos
           (by

@@ -270,7 +270,7 @@ private theorem exists_inverse_composition_domain_of_tendsto_marks
     have hyR : y ∈ riemannianClosedBallOf gInf p Rsrc :=
       riemannianClosedBallOf_mono gInf p hs2.le hy
     have hd : riemannianEDistOf (hSeq n) (A n p) (A n y) ≤ ENNReal.ofReal (4 * s) := by
-      have hb := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      have hb := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
         gInf (hSeq n) (A n) p y hRsrc (by norm_num : (0 : ℝ) < 2) hAs
         (fun z hz v => by
           rw [← hAm z hz v]
@@ -412,7 +412,7 @@ theorem exists_inverse_composition_distance_comparison_of_tendsto_marks
       ENNReal.ofReal 2 * riemannianEDistOf gInf p (u n) := by
     filter_upwards [hdomain, hmetricC 1 zero_lt_one, hsmall] with n hn hmn hun
     rw [← hn.2.2.2]
-    apply DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    apply Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
       gInf (hend n) (C n) p (u n) (by positivity) (by norm_num) hn.1 _ hun
     intro y hy v
     have hb := (hmn y hy v).2

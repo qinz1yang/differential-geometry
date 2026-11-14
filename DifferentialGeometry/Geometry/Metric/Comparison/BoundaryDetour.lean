@@ -12,7 +12,6 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
@@ -55,9 +54,9 @@ private theorem riemannianEDistOf_map_le_metricPathELength_add_of_frontier_detou
       ENNReal.ofReal B * metricPathELength g γ 0 1 + D := by
   have hprefix := hγ.mono (Icc_subset_Icc le_rfl (hst.trans ht))
   have hsuffix := hγ.mono (Icc_subset_Icc (hs.trans hst) le_rfl)
-  have hlengthL := metricPathELength_comp_le g h Φ hB hprefix
+  have hlengthL := Comparison.metricPathELength_comp_le g h Φ hB hprefix
     (fun r hr => hsource (hleft r hr)) (fun r hr => hupper (γ r) (hleft r ⟨hr.1.le, hr.2.le⟩))
-  have hlengthR := metricPathELength_comp_le g h Φ hB hsuffix
+  have hlengthR := Comparison.metricPathELength_comp_le g h Φ hB hsuffix
     (fun r hr => hsource (hright r hr)) (fun r hr => hupper (γ r) (hright r ⟨hr.1.le, hr.2.le⟩))
   have hL := edistOf_le_metricPathELength h hs
     ((Φ.contMDiffOn_toFun.of_le (by simp)).comp hprefix
@@ -106,7 +105,7 @@ theorem riemannianEDistOf_map_le_mul_add_of_frontier_bound
     · have hmap : ContMDiffOn 𝓘(ℝ) J 1 (Φ ∘ γ) (Icc 0 1) :=
         (Φ.contMDiffOn_toFun.of_le (by simp)).comp hγ (fun r hr => hsource (hstay hr))
       have hdist := edistOf_le_metricPathELength h zero_le_one hmap
-      have hlen := metricPathELength_comp_le g h Φ hB.le hγ
+      have hlen := Comparison.metricPathELength_comp_le g h Φ hB.le hγ
         (fun r hr => hsource (hstay hr)) (fun r hr => hupper (γ r) (hstay ⟨hr.1.le, hr.2.le⟩))
       simp only [Function.comp_apply, hγ0, hγ1] at hdist
       exact (hdist.trans hlen).trans le_self_add

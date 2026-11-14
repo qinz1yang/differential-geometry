@@ -110,11 +110,11 @@ theorem not_mem_level_sphere_of_slice_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 4000
               |a * postSliceHeight F n B h0 h1 p - b| < 20}) →
         (∀ (z₀ : ℂ) (ρ : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < ρ →
           IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-            diskEDist (postSliceMetric F n B s) q z₀ z ≤ ENNReal.ofReal ρ} →
+            MinimalSurface.diskEDist (postSliceMetric F n B s) q z₀ z ≤ ENNReal.ofReal ρ} →
           (∃ z ∈ Metric.ball (0 : ℂ) 1,
-            diskEDist (postSliceMetric F n B s) q z₀ z = ENNReal.ofReal ρ) →
+            MinimalSurface.diskEDist (postSliceMetric F n B s) q z₀ z = ENNReal.ofReal ρ) →
           (∀ z ∈ Metric.ball (0 : ℂ) 1,
-            diskEDist (postSliceMetric F n B s) q z₀ z ≤ ENNReal.ofReal ρ →
+            MinimalSurface.diskEDist (postSliceMetric F n B s) q z₀ z ≤ ENNReal.ofReal ρ →
             ∀ᶠ w in 𝓝 z, 1 / 2 ≤
               metricScalarAt (postSliceMetric F n B s) (diskExtension q w)) →
           ρ ≤ 2 * Real.pi * Real.sqrt (2 / (3 * (1 / 2)))) →
@@ -124,7 +124,7 @@ theorem not_mem_level_sphere_of_slice_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 4000
   refine ⟨d, hd, fun s h0 hs1 h1 a b ha hb q hq htrace hIMS05 => ?_⟩
   obtain ⟨hN, hrest⟩ := h s h0 hs1 h1
   obtain ⟨hZ, hcl, hR, hdz⟩ := hrest a b 20 ha hb
-  refine not_mem_middle_sphere_of_stability_bound (postSliceMetric F n B s) hq hN
+  refine MinimalSurface.not_mem_middle_sphere_of_stability_bound (postSliceMetric F n B s) hq hN
     (hZ.of_le (by exact_mod_cast le_top)) hcl ?_ ?_ htrace hIMS05
   · exact fun p hp hz w => by
       have h5 := hdz p hp hz w

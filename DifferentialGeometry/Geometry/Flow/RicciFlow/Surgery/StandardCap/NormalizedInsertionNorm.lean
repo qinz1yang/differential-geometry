@@ -66,7 +66,7 @@ theorem exists_normalizedDatum_insertedMetric_ball_error_bound
         (d : normalizedDatum g x₀ δ k),
         metricDerivENormSupOn {x : insertionBall δ⁻¹ | ‖(x : NormalizedInsertionNorm.E3)‖ ≤ transitionEnd + D} m
           (insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric)
-          (metric.restrictOpen (insertionBall δ⁻¹)) (metric.restrictOpen (insertionBall δ⁻¹)) <
+          (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) <
           ENNReal.ofReal (C * (δ + Real.sqrt δ)) := by
   obtain ⟨C, hC, hbound⟩ := exists_insertedMetric_ball_error_bound A hA D hD m
   refine ⟨C, hC, ?_⟩
@@ -127,7 +127,7 @@ theorem exists_normalizedDatum_insertedMetric_ball_error_lt
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : normalizedDatum g x₀ δ k),
         metricDerivENormSupOn {x : insertionBall δ⁻¹ | ‖(x : NormalizedInsertionNorm.E3)‖ ≤ transitionEnd + D} m
           (insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric)
-          (metric.restrictOpen (insertionBall δ⁻¹)) (metric.restrictOpen (insertionBall δ⁻¹)) <
+          (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) <
           ENNReal.ofReal ε := by
   obtain ⟨C, hC, hb⟩ := exists_normalizedDatum_insertedMetric_ball_error_bound A hA D hD m
   obtain ⟨δ₀, hδ₀, hδ₀half, hmod⟩ := exists_pos_precision_for_bound A hA D hD C ε hε

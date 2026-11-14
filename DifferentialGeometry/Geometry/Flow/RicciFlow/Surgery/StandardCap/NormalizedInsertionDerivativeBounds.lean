@@ -49,7 +49,7 @@ theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :
   intro k hmk E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d q hq
   dsimp only
   let G := insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
-  let G₀ := metric.restrictOpen (insertionBall δ⁻¹)
+  let G₀ := StandardCap.metric.restrictOpen (insertionBall δ⁻¹)
   have he := herror k hmk g x₀ d
   have hq' : q ∈ {q : insertionBall δ⁻¹ | ‖(q : NormalizedInsertionDerivativeBounds.E3)‖ ≤ transitionEnd + 0} := by simpa using hq
   have hj (s : ℕ) (hs : s ≤ m + 2) : metricDerivNorm s G G₀ G₀ q ≤ 1 / 2 :=

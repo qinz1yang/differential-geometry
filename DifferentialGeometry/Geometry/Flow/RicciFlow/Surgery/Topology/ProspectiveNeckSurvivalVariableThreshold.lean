@@ -83,7 +83,7 @@ private theorem common_backward_trace_window_of_threshold_ratio
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime *
           (G i).flow.scalar t y ^ 2) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt
             ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
@@ -272,7 +272,7 @@ private theorem uniform_backward_trace_window_of_threshold_ratio
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime *
           (G i).flow.scalar t y ^ 2) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt
             ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
@@ -381,7 +381,7 @@ private theorem uniform_initial_trace_window_of_threshold_ratio
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime *
           (G i).flow.scalar t y ^ 2) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt
             ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
@@ -510,7 +510,7 @@ private theorem uniform_trace_extension_of_threshold_ratio
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime *
           (G i).flow.scalar t y ^ 2) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt
             ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
@@ -639,7 +639,7 @@ private theorem selected_neck_trace_extension_of_threshold_ratio
     (∀ i, D + 1 ≤ (parameters i).modelRadius) →
     (∀ i, ⌈tol⁻¹⌉₊ + 2 ≤ (parameters i).modelOrder) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt
             ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
@@ -828,7 +828,7 @@ private theorem selected_neck_trace_extension_growing_of_threshold_ratio
     (∀ i, D + 1 ≤ (parameters i).modelRadius) →
     (∀ i, ⌈tol⁻¹⌉₊ + 2 ≤ (parameters i).modelOrder) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt
             ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
@@ -1075,7 +1075,7 @@ private theorem selected_neck_traces_cylindrical_of_threshold_ratio
     (∀ i, Perelman.PhiAlmostNonnegative (G i).flow
       (Ico ((H i).time (last i)) (s i)) phi) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt
             ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
@@ -1252,7 +1252,7 @@ private theorem selected_neck_traces_at_depth_of_threshold_ratio
     (∀ i, Perelman.PhiAlmostNonnegative (G i).flow
       (Ico ((H i).time (last i)) (s i)) phi) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt
             ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
@@ -1339,7 +1339,7 @@ private theorem prospective_neck_convergence_improving_of_threshold_ratio
     (∀ i, Perelman.PhiAlmostNonnegative (G i).flow
       (Ico ((H i).time (last i)) (s i)) phi) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt
             ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
@@ -1501,7 +1501,7 @@ private theorem exists_subsequence_selected_neck_append_backward_of_threshold_ra
     (∀ i, Perelman.PhiAlmostNonnegative (E i).incoming.flow
       (Ico ((H i).time (Fin.last (H i).eventCount)) (s i)) phi) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ Fin.last (H i).eventCount →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt
             ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
@@ -1609,7 +1609,7 @@ private theorem selected_neck_append_backward_uniform_of_threshold_ratio
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
       (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
     Perelman.PhiAlmostNonnegative E.incoming.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
-    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records j).static b).neck.scale / 2 ≤ metricScalarAt ((records j).static b).witness.metric
         (((records j).static b).witness.cap z)) →
     ∀ (center : ∀ j : Fin H.eventCount, (H.event j).RetainedBoundaryIndex →
@@ -1731,7 +1731,7 @@ theorem exists_threshold_uniform_selected_neck_append_backward
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
       (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
     Perelman.PhiAlmostNonnegative E.incoming.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
-    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records j).static b).neck.scale / 2 ≤ metricScalarAt ((records j).static b).witness.metric
         (((records j).static b).witness.cap z)) →
     ∀ (center : ∀ j : Fin H.eventCount, (H.event j).RetainedBoundaryIndex →
@@ -1813,7 +1813,7 @@ private theorem exists_uniform_selected_neck_append_backward_of_threshold_unifor
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
       (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
     Perelman.PhiAlmostNonnegative E.incoming.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
-    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records j).static b).neck.scale / 2 ≤ metricScalarAt ((records j).static b).witness.metric
         (((records j).static b).witness.cap z)) →
     ∀ (center : ∀ j : Fin H.eventCount, (H.event j).RetainedBoundaryIndex →

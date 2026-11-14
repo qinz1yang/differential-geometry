@@ -29,8 +29,8 @@ theorem exists_window_spatialNeck_of_metric_close
     (g : SmoothRiemannianMetric (𝓡 3) (standardCapWindow D)) {η : ℝ}
     (hη : 0 < η) (hηsmall : η ≤ 1 / 40000) (hηeps : 20000 * η ≤ eps)
     (hclose : metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹}
-      ⌈eps⁻¹⌉₊ g (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η) :
+      ⌈eps⁻¹⌉₊ g (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η) :
     ∃ p : standardCapWindow D, p.val = r • (spherePoint : ThreeSpace) ∧
       ∃ nk : SpatialNeck g eps p,
         (∀ z : neckBuffer eps, (nk.map z.val).val = (r+z.val.2) • (z.val.1 : ThreeSpace)) ∧
@@ -49,13 +49,13 @@ theorem exists_window_spatialNeck_of_metric_close
       mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) old.map z := by
     exact (mfderiv_subtypeVal_comp Φ z).symm
   have href : pullbackMetricOfInjectiveLocalDiffeomorph
-      (metric.restrictOpen (standardCapWindow D)) Φ hΦ hinj = referenceMetric eps := by
-    have hraw : pullbackMetricOfInjectiveLocalDiffeomorph metric old.map hold old.injective =
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) Φ hΦ hinj = referenceMetric eps := by
+    have hraw : pullbackMetricOfInjectiveLocalDiffeomorph StandardCap.metric old.map hold old.injective =
         referenceMetric eps := by
-      have hscalar : metricScalarAt metric (r • (spherePoint : ThreeSpace)) = 1 := by
+      have hscalar : metricScalarAt StandardCap.metric (r • (spherePoint : ThreeSpace)) = 1 := by
         rw [← old.center_eq]
         exact endNeckMap_scalar hr _
-      apply (show pullbackMetricOfInjectiveLocalDiffeomorph metric old.map hold old.injective =
+      apply (show pullbackMetricOfInjectiveLocalDiffeomorph StandardCap.metric old.map hold old.injective =
           old.normalizedMetric from ?_).trans
         (endNeckDatum_normalizedMetric r eps heps (hsmall.trans (by norm_num)) hr ⌈eps⁻¹⌉₊ true)
       apply SmoothRiemannianMetric.ext_inner
@@ -63,8 +63,8 @@ theorem exists_window_spatialNeck_of_metric_close
       rw [pullbackMetricOfInjectiveLocalDiffeomorph_inner,old.normalizedMetric_inner,
         hscalar,one_mul]
     apply (show pullbackMetricOfInjectiveLocalDiffeomorph
-        (metric.restrictOpen (standardCapWindow D)) Φ hΦ hinj =
-        pullbackMetricOfInjectiveLocalDiffeomorph metric old.map hold old.injective from ?_).trans
+        (StandardCap.metric.restrictOpen (standardCapWindow D)) Φ hΦ hinj =
+        pullbackMetricOfInjectiveLocalDiffeomorph StandardCap.metric old.map hold old.injective from ?_).trans
           hraw
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
@@ -107,8 +107,8 @@ theorem exists_window_spatial_cap_frontier_of_metric_close
     (g : SmoothRiemannianMetric (𝓡 3) (standardCapWindow D)) {η : ℝ}
     (hη : 0 < η) (hηsmall : η ≤ 1 / 40000) (hηeps : 20000 * η ≤ eps)
     (hclose : metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹}
-      ⌈eps⁻¹⌉₊ g (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η) :
+      ⌈eps⁻¹⌉₊ g (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η) :
     ∃ (p z : standardCapWindow D), p.val = r • (spherePoint : ThreeSpace) ∧ z.val = 0 ∧
       ∃ (nk : SpatialNeck g eps p) (K : CompactDomain (standardCapWindow D)),
         K.carrier = {x : standardCapWindow D | ‖x.val‖ ≤ r+s} ∧

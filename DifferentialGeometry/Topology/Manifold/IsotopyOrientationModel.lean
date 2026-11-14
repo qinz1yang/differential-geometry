@@ -237,7 +237,7 @@ theorem preservesOrientation_of_contMDiff_isotopy [PreconnectedSpace U]
       rw [hJ0]
       simp [Diffeomorph.preservesOrientation_refl]
     have hpos :=
-      DifferentialGeometry.RicciFlow.Surgery.Topology.pos_of_continuous_ne_zero_of_pos_zero
+      Manifold.pos_of_continuous_ne_zero_of_pos_zero
         hfcont hfne hf0 t
     by_contra hcon
     simp only [f, hcon, ite_false] at hpos

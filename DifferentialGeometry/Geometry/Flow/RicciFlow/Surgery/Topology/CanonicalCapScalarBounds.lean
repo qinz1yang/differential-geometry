@@ -54,7 +54,7 @@ theorem exists_uniform_scalar_derivative_bounds_at_canonical_cap_points_of_vanis
       (∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (time i), q₀ i < (A i).flow.scalar t x →
         |derivWithin (fun v => (A i).flow.scalar v x) (Iic t) t| ≤ C * (A i).flow.scalar t x ^ 2) →
       (∀ i, age i ≤ η) → Tendsto age atTop (𝓝 0) →
-      ∀ (z : ℕ → ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
+      ∀ (z : ℕ → Topology.Manifold.ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
         (trace : ∀ i, BackwardPointTrace (H i) (event i).succ (last i) (hle i) (x i)),
       (∀ i, (trace i).point (event i).succ le_rfl (hle i) =
         (cap i).inclusion ((cap i).witness.cap (z i))) →
@@ -233,8 +233,8 @@ private theorem exists_eventually_scalar_derivative_bounds_on_original_cap_windo
       curvDerivNormSq j ((S i).base.metric t) y ≤ B) →
     MetricCPConvergenceOn {y : standardCapWindow D | ‖y.val‖ ≤ r} N
       (fun i => (S i).base.metric (age i))
-      (StandardCap.metric.restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) →
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
     ∀ᶠ i in atTop, ∀ y : standardCapWindow D, ‖y.val‖ ≤ r →
       (∀ v : TangentSpace ThreeModel (Psi i y).val.val,
         |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (Psi i y).val.val v)| ≤
@@ -320,8 +320,8 @@ private theorem exists_eventually_scalar_derivative_bounds_on_captured_cap_ball
       curvDerivNormSq j ((S i).base.metric t) y ≤ B) →
     MetricCPConvergenceOn {y : standardCapWindow D | ‖y.val‖ ≤ R₂} N
       (fun i => (S i).base.metric (age i))
-      (StandardCap.metric.restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) →
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
     ∀ (Q : ℕ → ℝ), (∀ i, 0 < Q i) → (∀ i, q i ≤ C * Q i) →
     ∀ (u : ℕ → standardCapWindow D), (∀ i, ‖(u i).val‖ ≤ R₀) →
     ∀ (x : ∀ i, ((H i).stage (last i)).Carrier),
@@ -367,7 +367,7 @@ private theorem exists_eventually_scalar_derivative_bounds_on_captured_cap_ball
     exact localPullMetric_inner _ _ _ _ _ _
   have hquad := StandardCap.eventually_window_scaled_metric_bounds_of_metric_cp_convergence hR₂D
     (fun i => (S i).base.metric (age i))
-    (StandardCap.metric.restrictOpen (standardCapWindow D)) hconv
+    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) hconv
     (fun i => (A i).flow.base.metric (time i)) q hq Phi (fun i y _ v => hmet i y v v)
   have hscalar := StandardCap.eventually_half_lt_metricScalarAt_of_metric_cp_convergence
     hR₂D hN (fun i => (S i).base.metric (age i)) hconv
@@ -452,7 +452,7 @@ theorem exists_uniform_scalar_derivative_bounds_on_balls_near_canonical_caps_of_
       (∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (time i), q₀ i < (A i).flow.scalar t x →
         |derivWithin (fun v => (A i).flow.scalar v x) (Iic t) t| ≤ C * (A i).flow.scalar t x ^ 2) →
       (∀ i, age i ≤ η) → Tendsto age atTop (𝓝 0) →
-      ∀ (z : ℕ → ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
+      ∀ (z : ℕ → Topology.Manifold.ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
         (trace : ∀ i, BackwardPointTrace (H i) (event i).succ (last i) (hle i) (x i)),
       (∀ i, (trace i).point (event i).succ le_rfl (hle i) =
         (cap i).inclusion ((cap i).witness.cap (z i))) →
@@ -582,7 +582,7 @@ theorem exists_scalar_derivative_contact_exclusion_near_canonical_caps_of_vanish
       (∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (time i), q₀ i < (A i).flow.scalar t x →
         |derivWithin (fun v => (A i).flow.scalar v x) (Iic t) t| ≤ C * (A i).flow.scalar t x ^ 2) →
       (∀ i, age i ≤ η) → Tendsto age atTop (𝓝 0) →
-      ∀ (z : ℕ → ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
+      ∀ (z : ℕ → Topology.Manifold.ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
         (trace : ∀ i, BackwardPointTrace (H i) (event i).succ (last i) (hle i) (x i)),
       (∀ i, (trace i).point (event i).succ le_rfl (hle i) =
         (cap i).inclusion ((cap i).witness.cap (z i))) →
@@ -675,8 +675,8 @@ private theorem exists_uniform_scalar_derivative_bounds_on_original_cap_window :
       gflow i t = (H i).backwardSurvivorIncomingMetric (first i) (last i) (hle i) (G i) (L i) t) →
     MetricCPConvergenceOn {y : standardCapWindow D | ‖y.val‖ ≤ r} N
       (fun i => (S i).base.metric (age i))
-      (StandardCap.metric.restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) →
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
     ∀ᶠ i in atTop, ∀ y : standardCapWindow D, ‖y.val‖ ≤ r →
       (∀ v : TangentSpace ThreeModel (Psi i y).val.val,
         |(show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) ((A i).flow.scalar (time i)) (Psi i y).val.val v)| ≤
@@ -757,8 +757,8 @@ private theorem exists_uniform_scalar_derivative_bounds_on_captured_cap_ball :
       gflow i t = (H i).backwardSurvivorIncomingMetric (first i) (last i) (hle i) (G i) (L i) t) →
     MetricCPConvergenceOn {y : standardCapWindow D | ‖y.val‖ ≤ R₂} N
       (fun i => (S i).base.metric (age i))
-      (StandardCap.metric.restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) →
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
     ∀ (Q : ℕ → ℝ), (∀ i, 0 < Q i) → (∀ i, q i ≤ C * Q i) →
     ∀ (u : ℕ → standardCapWindow D), (∀ i, ‖(u i).val‖ ≤ R₀) →
     ∀ (x : ∀ i, ((H i).stage (last i)).Carrier),
@@ -804,7 +804,7 @@ private theorem exists_uniform_scalar_derivative_bounds_on_captured_cap_ball :
     exact localPullMetric_inner _ _ _ _ _ _
   have hquad := StandardCap.eventually_window_scaled_metric_bounds_of_metric_cp_convergence hR₂D
     (fun i => (S i).base.metric (age i))
-    (StandardCap.metric.restrictOpen (standardCapWindow D)) hconv
+    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) hconv
     (fun i => (A i).flow.base.metric (time i)) q hq Phi (fun i y _ v => hmet i y v v)
   have hscalar := StandardCap.eventually_half_lt_metricScalarAt_of_metric_cp_convergence
     hR₂D (by omega : 2 ≤ N) (fun i => (S i).base.metric (age i)) hconv
@@ -886,7 +886,7 @@ theorem exists_scalar_derivative_constant_on_balls_near_canonical_caps_of_vanish
       (∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (time i), q₀ i < (A i).flow.scalar t x →
         |derivWithin (fun v => (A i).flow.scalar v x) (Iic t) t| ≤ C * (A i).flow.scalar t x ^ 2) →
       (∀ i, age i ≤ η) → Tendsto age atTop (𝓝 0) →
-      ∀ (z : ℕ → ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
+      ∀ (z : ℕ → Topology.Manifold.ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
         (trace : ∀ i, BackwardPointTrace (H i) (event i).succ (last i) (hle i) (x i)),
       (∀ i, (trace i).point (event i).succ le_rfl (hle i) =
         (cap i).inclusion ((cap i).witness.cap (z i))) →
@@ -1014,7 +1014,7 @@ theorem exists_uniform_scalar_derivative_contact_exclusion_near_canonical_caps :
       (∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (time i), q₀ i < (A i).flow.scalar t x →
         |derivWithin (fun v => (A i).flow.scalar v x) (Iic t) t| ≤ C * (A i).flow.scalar t x ^ 2) →
       (∀ i, age i ≤ η) → Tendsto age atTop (𝓝 0) →
-      ∀ (z : ℕ → ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
+      ∀ (z : ℕ → Topology.Manifold.ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
         (trace : ∀ i, BackwardPointTrace (H i) (event i).succ (last i) (hle i) (x i)),
       (∀ i, (trace i).point (event i).succ le_rfl (hle i) =
         (cap i).inclusion ((cap i).witness.cap (z i))) →

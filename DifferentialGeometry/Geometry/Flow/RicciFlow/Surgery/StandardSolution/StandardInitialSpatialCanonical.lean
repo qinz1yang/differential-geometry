@@ -40,16 +40,16 @@ theorem nonempty_spatialNeck_of_metric_close_of_far
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace) {η : ℝ}
     (hη : 0 < η) (hηsmall : η ≤ 1 / 40000) (hηeps : 20000 * η ≤ eps)
-    (hclose : ∀ j ≤ ⌈eps⁻¹⌉₊, ∀ y, metricDerivNorm j g metric metric y ≤ η / 2)
+    (hclose : ∀ j ≤ ⌈eps⁻¹⌉₊, ∀ y, metricDerivNorm j g StandardCap.metric StandardCap.metric y ≤ η / 2)
     {x : ThreeSpace} (hx : transitionEnd + eps⁻¹ + 1 < ‖x‖) :
     Nonempty (SpatialNeck g eps x) := by
-  let e := pointedInitialRotation x
+  let e := StandardCap.pointedInitialRotation x
   have he : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (e : ThreeSpace → ThreeSpace) :=
     e.toContinuousLinearEquiv.toDiffeomorph.isLocalDiffeomorph
   let g' := pullbackMetricOfInjectiveLocalDiffeomorph g e he e.injective
   have hmet := metric_pullback_linearIsometryEquiv_eq e he
   have hclose' : metricDerivENormSupOn (endNeckMap ‖x‖ eps '' controlledCylinder eps)
-      ⌈eps⁻¹⌉₊ g' metric metric < ENNReal.ofReal η := by
+      ⌈eps⁻¹⌉₊ g' StandardCap.metric StandardCap.metric < ENNReal.ofReal η := by
     apply lt_of_le_of_lt _ ((ENNReal.ofReal_lt_ofReal_iff hη).mpr (half_lt_self hη))
     refine iSup_le fun j => iSup_le fun hj => iSup_le fun y => iSup_le fun _ => ?_
     apply ENNReal.ofReal_le_ofReal
@@ -61,8 +61,8 @@ theorem nonempty_spatialNeck_of_metric_close_of_far
     e.injective (fun y v w => (pullbackMetricOfInjectiveLocalDiffeomorph_inner g _ he
       e.injective y v w))
   have hcenter : e (‖x‖ • (spherePoint : ThreeSpace)) = x := by
-    have h := pointedInitialRotation_center x
-    rw [initialPolarDiffeomorph_apply, add_zero] at h
+    have h := StandardCap.pointedInitialRotation_center x
+    rw [StandardCap.initialPolarDiffeomorph_apply, add_zero] at h
     rw [LinearIsometryEquiv.map_smul]
     exact h
   rw [hcenter] at nk
@@ -77,7 +77,7 @@ theorem exists_uniform_spatialCanonicalWitness_of_metric_close
         (∀ y (v : TangentSpace ThreeSpaceModel y),
           |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
             G * Real.sqrt (g.inner y v v)) →
-        (∀ j ≤ ⌈eps⁻¹⌉₊, ∀ y, metricDerivNorm j g metric metric y ≤ η) →
+        (∀ j ≤ ⌈eps⁻¹⌉₊, ∀ y, metricDerivNorm j g StandardCap.metric StandardCap.metric y ≤ η) →
         ∀ x, ∃ W : SpatialCanonicalWitness g eps C C x, W.capTubeHasNeckChart eps := by
   obtain ⟨r, C1, C2, hr, hC2, htip⟩ :=
     exists_uniform_tip_spatialCanonicalWitness_of_metric_close heps hsmall B K G
@@ -178,7 +178,7 @@ theorem StandardSolution.exists_initial_spatialCanonicalWitness_with_cap_neck_ch
     exact mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right hd (Real.sqrt_nonneg _)) (by norm_num)
   have hclose : ∀ j ≤ k, ∀ y,
-      metricDerivNorm j (S.val.metric t) StandardCap.metric StandardCap.metric y ≤ η := by
+      metricDerivNorm j (S.val.metric t) Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric y ≤ η := by
     intro j hj y
     have hm := (hstd S.val τ hτ.le hτα₂ hlife).2.2 j t ht 0 ⟨le_rfl, hτ.le⟩ y
     rw [S.val.initial, sub_zero, abs_of_nonneg ht.1] at hm

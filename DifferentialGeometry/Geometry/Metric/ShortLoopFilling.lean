@@ -53,9 +53,9 @@ private theorem riemannianCurveLength_pullbackMetricCross
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (γ : ℝ → A) (a b : ℝ) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength (Diffeomorph.pullbackMetricCross g Ψ) γ a b =
-      DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (fun t => Ψ (γ t)) a b := by
-  unfold DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength
+    Metric.CurveVariation.riemannianCurveLength (Diffeomorph.pullbackMetricCross g Ψ) γ a b =
+      Metric.CurveVariation.riemannianCurveLength g (fun t => Ψ (γ t)) a b := by
+  unfold Metric.CurveVariation.riemannianCurveLength
   refine congrArg sSup (congrArg Set.range (funext fun p => ?_))
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [DifferentialGeometry.riemannianEDistOf_pullbackMetricCross]
@@ -189,9 +189,9 @@ theorem exists_short_loop_filling_and_long_nonconstant_family
   classical
   obtain ⟨sigma₁, K, hsigma₁, hK, hfill⟩ := short_loop_disk_bridge (I := I) (Q := Q) g
   obtain ⟨sigma₂, hsigma₂, hcontract⟩ :=
-    exists_short_regularFamily_contracting_radius (I := I) (Q := Q) g
+    Topology.exists_short_regularFamily_contracting_radius (I := I) (Q := Q) g
   obtain ⟨sigma₃, hsigma₃, _hnull⟩ :=
-    exists_short_sphere_family_null_radius (I := I) (Q := Q) g
+    Topology.exists_short_sphere_family_null_radius_regularFamily (I := I) (Q := Q) g
   let sigma := min sigma₁ (min sigma₂ sigma₃)
   have hsigma : 0 < sigma := lt_min hsigma₁ (lt_min hsigma₂ hsigma₃)
   refine ⟨sigma, K, hsigma, hK, ?_, ?_⟩

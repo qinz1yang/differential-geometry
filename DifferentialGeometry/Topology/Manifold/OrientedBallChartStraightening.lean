@@ -385,7 +385,7 @@ theorem ballEmbeddingAmbientIsotopic_of_orientedBallChartStraighteningAwayFromCo
     (he' : ∀ i j, i ≠ j →
       Disjoint ((e' i).chart '' Metric.closedBall (0 : ThreeSpace) 1)
         ((e' j).chart '' Metric.closedBall (0 : ThreeSpace) 1)) :
-    BallEmbeddingAmbientIsotopic ι U o e e' := by
+    Topology.ThreeManifold.BallEmbeddingAmbientIsotopic ι U o e e' := by
   let s : Finset ι := Set.finite_univ.toFinset
   have hs : ∀ i, i ∈ s := fun i => by simp [s]
   obtain ⟨H, K, hH0, hHc, hHi, hK, hKfix, hKfixi, -, hmatch⟩ :=
@@ -397,7 +397,7 @@ theorem ballEmbeddingIsotopy_of_orientedBallChartStraighteningAwayFromCompact
     (h : orientedBallChartStraighteningAwayFromCompact.{u})
     (horient : isotopyPreservesOrientation.{u}) :
     ballEmbeddingIsotopy.{u} := by
-  rw [ballEmbeddingIsotopy_iff_ambientIsotopic]
+  rw [Topology.ThreeManifold.ballEmbeddingIsotopy_iff_ambientIsotopic]
   intro ι _ U _ _ _ _ _ o e e' he he'
   exact ballEmbeddingAmbientIsotopic_of_orientedBallChartStraighteningAwayFromCompact
     h horient o e e' he he'
@@ -446,7 +446,7 @@ private theorem det_negLinearEquiv :
   norm_num
 
 theorem not_ballChartStraighteningAwayFromCompact :
-    ¬ ballChartStraighteningAwayFromCompact.{0} := by
+    ¬ Topology.ThreeManifold.ballChartStraighteningAwayFromCompact.{0} := by
   intro h
   obtain ⟨J, K, hK, -, hJ0, hJc, hJi, hKfix, hKfixi, hmatch0⟩ :=
     h ThreeSpace identityBallChart negBallChart ∅
@@ -520,7 +520,7 @@ theorem ballChartIsotopicAwayFromCompact_of_orientedBallChartIsotopicAwayFromCom
     {U : Type u} [TopologicalSpace U] [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
     {o : ManifoldOrientation ThreeModel U 3} {b b' : OrientedBallEmbedding U o} {C : Set U}
     (h : orientedBallChartIsotopicAwayFromCompact o b b' C) :
-    ballChartIsotopicAwayFromCompact b.toBallChart b'.toBallChart C := by
+    Topology.ThreeManifold.ballChartIsotopicAwayFromCompact b.toBallChart b'.toBallChart C := by
   obtain ⟨J, K, hK, hKC, hJ0, hJc, hJi, hfix, hfixi, hmatch⟩ := h
   exact ⟨J, K, hK, hKC, hJ0, hJc, hJi, hfix, hfixi, hmatch⟩
 

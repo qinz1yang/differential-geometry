@@ -26,11 +26,11 @@ theorem regularCrossing_oldOutput_of_isInteriorPoint (w : E.old)
   ⟨w, hw, rfl, rfl⟩
 
 theorem retainedBoundary_of_presentation_cap_eq_inl {b : E.transition.trace.tubes.Boundary}
-    {z : ThreeBall} {q : Q.Carrier}
+    {z : Topology.Manifold.ThreeBall} {q : Q.Carrier}
     (h : E.transition.trace.presentation (E.transition.trace.capping.cap b z) = Sum.inl q) :
     E.RetainedBoundary b := by
   intro y
-  have : ConnectedSpace ThreeBall := isConnected_iff_connectedSpace.mp
+  have : ConnectedSpace Topology.Manifold.ThreeBall := isConnected_iff_connectedSpace.mp
     ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩)
   have hpre : IsPreconnected (range
       (E.transition.trace.presentation ∘ E.transition.trace.capping.cap b)) :=
@@ -38,7 +38,7 @@ theorem retainedBoundary_of_presentation_cap_eq_inl {b : E.transition.trace.tube
       (E.transition.trace.presentation.continuous.comp
         (E.transition.trace.capping.cap b).continuous)
   have hsub := hpre.subset_isClopen isClopen_range_inl ⟨_, ⟨z, rfl⟩, ⟨q, h.symm⟩⟩
-  obtain ⟨q', hq'⟩ := hsub ⟨sphereToThreeBall ((E.transition.trace.capping.attaching b).symm y),
+  obtain ⟨q', hq'⟩ := hsub ⟨Topology.Manifold.sphereToThreeBall ((E.transition.trace.capping.attaching b).symm y),
     rfl⟩
   refine ⟨q', ?_⟩
   rw [hq']
@@ -48,7 +48,7 @@ theorem retainedBoundary_of_presentation_cap_eq_inl {b : E.transition.trace.tube
 theorem exists_retained_cap_of_not_regularCrossing
     (hOld : E.old = E.transition.trace.retainedCore) {q : Q.Carrier}
     (hq : ∀ p : P.Carrier, ¬ E.RegularCrossing p q) :
-    ∃ (b : E.RetainedBoundaryIndex) (z : ThreeBall),
+    ∃ (b : E.RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       E.transition.trace.presentation (E.transition.trace.capping.cap b.1 z) = Sum.inl q := by
   let T := E.transition.trace
   let S : Set Q.Carrier := ⋃ b : T.tubes.Boundary,
@@ -94,7 +94,7 @@ variable {H : ObservedHistory.{u}} {j : Fin H.eventCount} {p : CutoffParameters}
 theorem exists_cap_of_not_regularCrossing_target (R : GeometricCutoffRecord H j p)
     {q : (H.stage j.succ).Carrier}
     (hq : ∀ p' : (H.stage j.castSucc).Carrier, ¬ (H.event j).RegularCrossing p' q) :
-    ∃ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    ∃ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       q = (R.static b).inclusion ((R.static b).witness.cap z) := by
   obtain ⟨b, z, hz⟩ := (H.event j).exists_retained_cap_of_not_regularCrossing
     R.old_eq_retained hq
@@ -105,7 +105,7 @@ theorem exists_cap_of_not_regularCrossing_target (R : GeometricCutoffRecord H j 
 theorem exists_regularCrossing_or_exists_cap (R : GeometricCutoffRecord H j p)
     (q : (H.stage j.succ).Carrier) :
     (∃ p' : (H.stage j.castSucc).Carrier, (H.event j).RegularCrossing p' q) ∨
-      ∃ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∃ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         q = (R.static b).inclusion ((R.static b).witness.cap z) := by
   by_cases h : ∃ p' : (H.stage j.castSucc).Carrier, (H.event j).RegularCrossing p' q
   · exact Or.inl h
@@ -149,7 +149,7 @@ theorem exists_cap_capture (H : ObservedHistory.{u}) {p : CutoffParameters}
     (hy : IsEmpty (BackwardPointTrace H first last hle y)) :
     ∃ (j : Fin H.eventCount) (_ : first ≤ j.castSucc) (hl : j.succ ≤ last)
       (A : BackwardPointTrace H j.succ last hl y)
-      (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
       (x : standardCapWindow p.modelRadius),
       (∀ p' : (H.stage j.castSucc).Carrier,
         ¬ (H.event j).RegularCrossing p' (A.point j.succ le_rfl hl)) ∧

@@ -124,11 +124,11 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
     ∀ Dwin : ℝ, ‖x‖ + L + 1 ≤ Dwin + 1 →
     ∃ (f : cylBand L → standardCapWindow Dwin)
       (hf : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞ f),
-      (∀ z, (f z).val = (‖x‖ + z.val.2) • pointedInitialRotation x z.val.1.val) ∧
+      (∀ z, (f z).val = (‖x‖ + z.val.2) • Neck.StandardCap.pointedInitialRotation x z.val.1.val) ∧
       ∀ g : SmoothRiemannianMetric ThreeModel (standardCapWindow Dwin),
         (∀ i ≤ p, ∀ v, metricDerivNorm i g
           ((Q.val.metric T).restrictOpen (standardCapWindow Dwin))
-          (StandardCap.metric.restrictOpen (standardCapWindow Dwin)) v < εc) →
+          (Neck.StandardCap.metric.restrictOpen (standardCapWindow Dwin)) v < εc) →
         ∀ q ≤ p, ∀ z, metricDerivNorm q (localPullMetric g f hf)
           ((cylFam T).restrictOpen (cylBand L))
           ((cylFam T).restrictOpen (cylBand L)) z ≤ ε₁ := by
@@ -145,14 +145,14 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
   have hxL : |L| + 2 ≤ ‖x‖ := (le_max_right _ _).trans hx
   have hLabs := le_abs_self L
   obtain ⟨F, G, U, hF, -, hKU, hUs, hGU, hclose⟩ := hfar Q T hT x ((le_max_left _ _).trans hx)
-  set Φ := initialPolarDiffeomorph (pointedInitialRotation x) ‖x‖ with hΦdef
+  set Φ := Neck.StandardCap.initialPolarDiffeomorph (Neck.StandardCap.pointedInitialRotation x) ‖x‖ with hΦdef
   have hFΦ : (F : SpatialNeckCylinder → EuclideanSpace ℝ (Fin 3)) = Φ := funext fun z => by
-    rw [hF, hΦdef, initialPolarDiffeomorph_apply]
+    rw [hF, hΦdef, Neck.StandardCap.initialPolarDiffeomorph_apply]
   have hpos : ∀ z : cylBand L, 0 < ‖x‖ + z.val.2 := fun z => by
     have h := z.2.2.1
     linarith
   have hsrc : ∀ z : cylBand L, z.val ∈ Φ.source := fun z => by
-    rw [hΦdef, initialPolarDiffeomorph_source]
+    rw [hΦdef, Neck.StandardCap.initialPolarDiffeomorph_source]
     exact hpos z
   have hf0 : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞
       (fun z : cylBand L => Φ z.val) :=
@@ -160,12 +160,12 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
       PartialDiffeomorph.isLocalDiffeomorphAt SpatialNeckCylinderModel ThreeModel ∞ Φ (hsrc z)
   have hmem : ∀ z : cylBand L, Φ z.val ∈ standardCapWindow Dwin := fun z => by
     change ‖Φ z.val‖ < Dwin + 1
-    rw [hΦdef, initialPolarDiffeomorph_norm _ _ (hpos z)]
+    rw [hΦdef, Neck.StandardCap.initialPolarDiffeomorph_norm _ _ (hpos z)]
     linarith [z.2.2.2]
   let f : cylBand L → standardCapWindow Dwin := fun z => ⟨Φ z.val, hmem z⟩
   have hf : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞ f :=
     isLocalDiffeomorph_codRestrict (standardCapWindow Dwin) hf0 hmem
-  refine ⟨f, hf, fun z => initialPolarDiffeomorph_apply _ _ _, ?_⟩
+  refine ⟨f, hf, fun z => Neck.StandardCap.initialPolarDiffeomorph_apply _ _ _, ?_⟩
   intro g hg q hq z
   set Qw := (Q.val.metric T).restrictOpen (standardCapWindow Dwin) with hQw
   have hVK : ∀ y : cylBand L,
@@ -196,7 +196,7 @@ private theorem s16j_far_window_core {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1)
     intro y k hk
     rw [metricDerivNorm_localPullMetric]
     have hsum : (∑ i ∈ Finset.range (p + 1), metricDerivNorm i g Qw
-        (StandardCap.metric.restrictOpen (standardCapWindow Dwin)) (f y)) ≤
+        (Neck.StandardCap.metric.restrictOpen (standardCapWindow Dwin)) (f y)) ≤
           ((p : ℝ) + 1) * (δA / ((Dref + 1) * ((p : ℝ) + 1))) := by
       calc _ ≤ ∑ _i ∈ Finset.range (p + 1), δA / ((Dref + 1) * ((p : ℝ) + 1)) :=
             Finset.sum_le_sum fun i hi =>
@@ -233,11 +233,11 @@ theorem exists_far_window_cylinder_close {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ 
     ∀ Dwin : ℝ, ‖x‖ + L + 1 ≤ Dwin + 1 →
     ∃ (f : cylBand L → standardCapWindow Dwin)
       (hf : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeModel ∞ f),
-      (∀ z, (f z).val = (‖x‖ + z.val.2) • pointedInitialRotation x z.val.1.val) ∧
+      (∀ z, (f z).val = (‖x‖ + z.val.2) • Neck.StandardCap.pointedInitialRotation x z.val.1.val) ∧
       ∀ g : SmoothRiemannianMetric ThreeModel (standardCapWindow Dwin),
         (∀ i ≤ max p 2, ∀ v, metricDerivNorm i g
           ((Q.val.metric T).restrictOpen (standardCapWindow Dwin))
-          (StandardCap.metric.restrictOpen (standardCapWindow Dwin)) v < εc) →
+          (Neck.StandardCap.metric.restrictOpen (standardCapWindow Dwin)) v < εc) →
         (∀ q ≤ p, ∀ z, metricDerivNorm q (localPullMetric g f hf)
           ((cylFam T).restrictOpen (cylBand L))
           ((cylFam T).restrictOpen (cylBand L)) z ≤ ε₁) ∧
@@ -260,7 +260,7 @@ theorem exists_far_window_cylinder_close {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ 
   have hfz : f z0 = ⟨x, hxw⟩ := by
     apply Subtype.ext
     rw [hform]
-    exact (initialPolarDiffeomorph_apply _ _ _).symm.trans (pointedInitialRotation_center x)
+    exact (Neck.StandardCap.initialPolarDiffeomorph_apply _ _ _).symm.trans (Neck.StandardCap.pointedInitialRotation_center x)
   have hsc := abs_scalar_sub_le_of_cylFam_close hT1 (cylBand L)
     (localPullMetric g f hf) z0 hε'half fun m hm => hcl g hg m (le_max_of_le_right hm) z0
   rw [metricScalarAt_localPull, hfz] at hsc

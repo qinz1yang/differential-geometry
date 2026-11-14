@@ -55,8 +55,8 @@ theorem injective_mfderiv_of_embedding (f : H.Carrier → N) (U : Opens H.Carrie
   intro y hy v w hvw
   have h0 := hemb.isImmersion.mfderiv_injective (by simp) (⟨y, hy⟩ : U)
   apply h0
-  exact (mfderiv_comp_val f U hF ⟨y, hy⟩ v).trans
-    (hvw.trans (mfderiv_comp_val f U hF ⟨y, hy⟩ w).symm)
+  exact (Geometry.Metric.Pullback.mfderiv_comp_val f U hF ⟨y, hy⟩ v).trans
+    (hvw.trans (Geometry.Metric.Pullback.mfderiv_comp_val f U hF ⟨y, hy⟩ w).symm)
 
 section Main
 

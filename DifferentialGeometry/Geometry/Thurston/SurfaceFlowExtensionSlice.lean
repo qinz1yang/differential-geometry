@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Metric.Family.Pullback
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 noncomputable section

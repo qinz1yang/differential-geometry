@@ -17,15 +17,15 @@ open DifferentialGeometry.Topology
 universe u
 
 theorem noncompactPoincareDualityTopHomology_iff_noncompactThreeManifoldTopHomologyVanishing :
-    noncompactPoincareDualityTopHomology.{u} ↔
-      noncompactThreeManifoldTopHomologyVanishing.{u} :=
-  ⟨noncompactThreeManifoldTopHomologyVanishing_of_noncompactPoincareDualityTopHomology,
+    ThreeManifold.noncompactPoincareDualityTopHomology.{u} ↔
+      ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u} :=
+  ⟨ThreeManifold.noncompactThreeManifoldTopHomologyVanishing_of_noncompactPoincareDualityTopHomology,
     fun h X _ _ _ _ _ => by
       exact @noncompactPoincareDualityThreeZero_of_subsingleton X _ (h X)
         (subsingleton_integralCompactSupportZeroCocycles X)⟩
 
 theorem noncompactThreeManifoldTopHomologyVanishing_iff_forall_isCompact_subset :
-    noncompactThreeManifoldTopHomologyVanishing.{u} ↔
+    ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u} ↔
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
         [IsManifold ThreeModel ∞ X] [ConnectedSpace X] [NoncompactSpace X],
         ∀ K : Set X, IsCompact K →
@@ -33,7 +33,7 @@ theorem noncompactThreeManifoldTopHomologyVanishing_iff_forall_isCompact_subset 
   ⟨fun h X _ _ _ _ _ =>
       (subsingleton_integralSingularHomology_succ_iff_forall_isCompact_subset (X := X) 2).mp
         (h X),
-    noncompactThreeManifoldTopHomologyVanishing_of_forall_isCompact_subset⟩
+    ThreeManifold.noncompactThreeManifoldTopHomologyVanishing_of_forall_isCompact_subset⟩
 
 def ClosedThreeManifoldFundamentalClassLocalDegreeInput : Prop :=
   (∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
@@ -44,7 +44,7 @@ def ClosedThreeManifoldFundamentalClassLocalDegreeInput : Prop :=
       Function.Injective (absoluteToRelative M ({x₀}ᶜ) 3)) ∧
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
       [T2Space M] [CompactSpace M] [ConnectedSpace M] (o : TangentOrientationSection M),
-      localClassTransport o
+      ThreeManifold.localClassTransport o
 
 theorem closedThreeManifoldFundamentalClassLocalDegreeInput_of_connectingInput
     (h : ClosedThreeManifoldFundamentalClassConnectingInput.{u}) :
@@ -52,7 +52,7 @@ theorem closedThreeManifoldFundamentalClassLocalDegreeInput_of_connectingInput
   refine ⟨h.1, ?_, h.2.2⟩
   intro M _ _ _ _ _ _ x₀
   have h₃ :=
-    subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
+    ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
       h.2.1 x₀
   exact (subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
     (M := M) x₀).mp h₃
@@ -60,7 +60,7 @@ theorem closedThreeManifoldFundamentalClassLocalDegreeInput_of_connectingInput
 theorem exists_unique_fundamentalClass_of_connecting_eq_zero_of_injective_absoluteToRelative
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (o : TangentOrientationSection M) [ConnectedSpace M]
-    (hprop : localClassRealizationLocallyConstant o) (x₀ : M)
+    (hprop : ThreeManifold.localClassRealizationLocallyConstant o) (x₀ : M)
     (hδ : integralRelativeConnecting 2 ({x₀}ᶜ : Set M) = 0)
     (hinj : Function.Injective (absoluteToRelative M ({x₀}ᶜ) 3)) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
@@ -77,7 +77,7 @@ theorem exists_unique_fundamentalClass_of_localDegreeInput
     (o : TangentOrientationSection M) (x₀ : M) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
-  exists_unique_fundamentalClass_of_connecting_eq_zero_of_localClassTransport o (h.2.2 M o) x₀
+  ThreeManifold.exists_unique_fundamentalClass_of_connecting_eq_zero_of_localClassTransport o (h.2.2 M o) x₀
     (h.1 M x₀)
     ((subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative x₀).mpr
       (h.2.1 M x₀))

@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness
@@ -92,7 +91,7 @@ def IncomingBackwardNeck.monoDelta (B : IncomingBackwardNeck H i N r)
   let hle := neckBuffer_le_of_le N.delta_pos h
   let incl := TopologicalSpace.Opens.inclusion hle
   have hincl : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ incl :=
-    isSmoothEmbedding_opens_inclusion hle
+    Geometry.Neck.isSmoothEmbedding_opens_inclusion hle
   refine {
     radius_pos := B.radius_pos
     left_nonneg := B.left_nonneg

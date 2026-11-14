@@ -37,7 +37,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem cartesianInverseMetric_contDiffOn
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
-    (hg : ContDiffOn ℝ ∞ (cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
+    (hg : ContDiffOn ℝ ∞ (Geometry.Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
     (i j : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (fun p : ℝ × E => chartInvGramMatrix (g p.1) p.2 p.2 i j)
       (K ×ˢ (univ : Set E)) := by
@@ -61,7 +61,7 @@ theorem cartesianInverseMetric_contDiffOn
 
 theorem scalarFamily_contDiffOn
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
-    (hg : ContDiffOn ℝ ∞ (cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
+    (hg : ContDiffOn ℝ ∞ (Geometry.Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
     (hRic : ContDiffOn ℝ ∞ (cartesianRicciFamily g) (K ×ˢ (univ : Set E))) :
     ContDiffOn ℝ ∞ (fun p : ℝ × E => metricScalarAt (g p.1) p.2)
       (K ×ˢ (univ : Set E)) := by

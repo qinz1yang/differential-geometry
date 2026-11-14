@@ -152,7 +152,7 @@ theorem exists_uniform_metricCutCapEvent_volume_bound_of_recentering (c δrec : 
           riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
             (range (retainedCoreDomainMap f R G.terminalRegularOpen hRet)) +
           ∑' b : Bidx, ENNReal.ofReal (8 * (metricScalarAt L.metric (x₀ b.val.1)) ^ (-3 / 2 : ℝ)) *
-            riemannianVolumeMeasure (𝓡 3) ThreeSpace metric {x | ‖x‖ ≤ transitionEnd} := by
+            riemannianVolumeMeasure (𝓡 3) ThreeSpace StandardCap.metric {x | ‖x‖ ≤ transitionEnd} := by
   classical
   obtain ⟨C, hC, A, hA, hsmall, hmod⟩ :=
     exists_uniform_recentered_static_family_volume_bound_of_recentering.{0, 0, u, 0} c δrec hc hδrec hrec
@@ -333,7 +333,7 @@ private theorem exists_uniform_oriented_metricCutCapEvent_volume_debit_with_cap_
   have hquarter := eventFactory.choose_spec.2.1
   have hδ₀rec := eventFactory.choose_spec.2.2.1
   have hmake := @eventFactory.choose_spec.2.2.2
-  let margin := Real.pi / (8 * (riemannianVolumeMeasure (𝓡 3) ThreeSpace metric
+  let margin := Real.pi / (8 * (riemannianVolumeMeasure (𝓡 3) ThreeSpace StandardCap.metric
     {x | ‖x‖ ≤ transitionEnd}).toReal + 1)
   have hmargin : 0 < margin := div_pos Real.pi_pos (by positivity)
   refine ⟨min δ₀ margin, lt_min hδ₀ hmargin, (min_le_left _ _).trans_lt hquarter,

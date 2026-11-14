@@ -124,7 +124,7 @@ theorem contDiffOn_metricCovDerivNorm
     intro x₀ n
     have hsub : chartLeviCivitaGoodSet (I := I) x₀ ⊆ coordinateFrameSet (I := I) x₀ :=
       fun _ hx => chartLeviCivitaGoodSet_mem_baseSet hx
-    have hc := iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
+    have hc := Convergence.iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
       (chartLeviCivitaGoodSet_isOpen (I := I) x₀) (coordinateFrameAt (I := I) x₀)
       (fun i => ((coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffOn i).mono hsub)
       (fun _ x => christoffelSymbolInFrame (leviCivitaConnection gRef)
@@ -135,7 +135,7 @@ theorem contDiffOn_metricCovDerivNorm
       (hframe x₀) a n
     apply hc.congr
     intro p hp
-    exact (iterCovComp_eq_iterCov gRef (metricTensorField (g p.1)) (coordinateFrameAt (I := I) x₀)
+    exact (Convergence.iterCovComp_eq_iterCov gRef (metricTensorField (g p.1)) (coordinateFrameAt (I := I) x₀)
       (coordinateFrameAt_isLocalFrame_one (I := I) x₀) (coordinateFrameSet_open (I := I) x₀)
       a (hsub hp.2) n).symm
   have hnorm : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -309,7 +309,7 @@ theorem contDiffOn_riemannCovDerivNorm
     intro x₀ n
     have hsub : chartLeviCivitaGoodSet (I := I) x₀ ⊆ coordinateFrameSet (I := I) x₀ :=
       fun _ hx => chartLeviCivitaGoodSet_mem_baseSet hx
-    have hc := iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
+    have hc := Convergence.iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
       (chartLeviCivitaGoodSet_isOpen (I := I) x₀) (coordinateFrameAt (I := I) x₀)
       (fun i => ((coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffOn i).mono hsub)
       (fun t x => christoffelSymbolInFrame (leviCivitaConnection (g t))
@@ -319,7 +319,7 @@ theorem contDiffOn_riemannCovDerivNorm
       (hcomponents x₀) a n
     apply hc.congr
     intro p hp
-    exact (iterCovComp_eq_iterCov (g p.1) (metricRm04 (g p.1)) (coordinateFrameAt (I := I) x₀)
+    exact (Convergence.iterCovComp_eq_iterCov (g p.1) (metricRm04 (g p.1)) (coordinateFrameAt (I := I) x₀)
       (coordinateFrameAt_isLocalFrame_one (I := I) x₀) (coordinateFrameSet_open (I := I) x₀)
       a (hsub hp.2) n).symm
   have hnorm : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞

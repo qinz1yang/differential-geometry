@@ -1114,7 +1114,7 @@ theorem ObservedHistory.slice_scalar_dichotomy_of_traced_region
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨Cbirth, hCbirth, hP⟩ :=
     RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG hεle

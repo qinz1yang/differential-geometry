@@ -53,7 +53,7 @@ theorem isOpen_collar (i : Fin cores.count) {s : ℝ} (hs : cores.start ≤ s) :
     · rintro ⟨x, hx, rfl⟩
       exact ⟨x, hx, rfl⟩
   rw [himg]
-  exact hoe.isOpenMap _ ((isOpen_riemannianBallOf _ _ _).preimage continuous_subtype_val)
+  exact hoe.isOpenMap _ ((Metric.isOpen_riemannianBallOf _ _ _).preimage continuous_subtype_val)
 
 theorem transported_mem_collar (M : PrescribedCuspMeridianTop cores) {s : ℝ}
     (hs : M.exterior.start ≤ s) (θ : loopCircle) :

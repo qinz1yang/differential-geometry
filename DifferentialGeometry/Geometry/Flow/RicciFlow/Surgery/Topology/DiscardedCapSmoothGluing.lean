@@ -25,9 +25,9 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffPa
 
 variable [hCompact : CompactSpace {x : (H.event i).transition.trace.tubes.core // x ∉ (H.event i).transition.trace.retainedCore}]
   (fCore : C({x : (H.event i).transition.trace.tubes.core // x ∉ (H.event i).transition.trace.retainedCore}, Y))
-  (fCap : (b : {b : (H.event i).transition.trace.tubes.Boundary // (H.event i).transition.trace.capDiscarded b}) → C(ThreeBall, Y))
+  (fCap : (b : {b : (H.event i).transition.trace.tubes.Boundary // (H.event i).transition.trace.capDiscarded b}) → C(Topology.Manifold.ThreeBall, Y))
   (hboundary : ∀ (b : {b : (H.event i).transition.trace.tubes.Boundary // (H.event i).transition.trace.capDiscarded b}) (y : Sphere 2),
-    fCap b (sphereToThreeBall y) = fCore
+    fCap b (Topology.Manifold.sphereToThreeBall y) = fCore
       ⟨(H.event i).transition.trace.tubes.coreBoundarySphere b.1 ((H.event i).transition.trace.capping.attaching b.1 y),
         (H.event i).transition.trace.capDiscarded_coreBoundarySphere_not_mem_retainedCore b.1 b.2 _⟩)
 
@@ -36,10 +36,10 @@ include hCompact
 theorem discardedDesc_contMDiffOn_of_collar_profile
     (b : (H.event i).transition.trace.tubes.Boundary) (hb : (H.event i).transition.trace.capDiscarded b)
     (c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
-      (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (sphereToThreeBall y)))
+      (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)))
     (hwidth : c.radius ≤ cuttingCollarWidth (G.delta b.1))
     (capSide : {q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
-        q.2.1 ≤ 0} → ThreeBall)
+        q.2.1 ≤ 0} → Topology.Manifold.ThreeBall)
     (hcore : ∀ q (hq : 0 ≤ q.2.1), c.toFun q = G.discardedCoreCollar b hb
       ((H.event i).transition.trace.capping.attaching b q.1, ⟨q.2.1, hq, lt_of_lt_of_le q.2.2.2 hwidth⟩))
     (hcap : ∀ q (hq : q.2.1 ≤ 0), c.toFun q = (H.event i).transition.trace.discardedCap b hb (capSide ⟨q, hq⟩))

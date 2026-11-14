@@ -173,7 +173,7 @@ private theorem exists_uniform_oriented_metricCutCapEvent_volume_debit_with_cap_
   refine ⟨c, hc, C, hC, A, hA, hsmall, ?_⟩
   intro D hD m ε hε δcap hδcap
   choose δ₀ hδ₀ hquarter hmake using hfactory D hD m ε hε (min δV δcap) (lt_min hδV hδcap)
-  let margin := Real.pi / (8 * (riemannianVolumeMeasure (𝓡 3) ThreeSpace metric
+  let margin := Real.pi / (8 * (riemannianVolumeMeasure (𝓡 3) ThreeSpace StandardCap.metric
     {x | ‖x‖ ≤ transitionEnd}).toReal + 1)
   have hmargin : 0 < margin := div_pos Real.pi_pos (by positivity)
   refine ⟨min δ₀ margin, lt_min hδ₀ hmargin, (min_le_left _ _).trans_lt hquarter, ?_⟩

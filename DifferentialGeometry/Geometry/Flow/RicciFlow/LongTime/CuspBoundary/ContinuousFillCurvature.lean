@@ -97,10 +97,10 @@ theorem PrescribedCuspMeridianTop.sqrt_curvature_transported_eq
   have htpos : 0 < t := cores.start_pos.trans_le ht'
   have hld := cores.isLocalDiffeomorph_mapBall M.model t ht' hacc
   have hβ := M.sliceBall_contMDiff t ht
-  have hκ := riemannianCurveCurvature_comp_localPull (postMetric F.observation t) hld hβ
+  have hκ := Metric.Pullback.riemannianCurveCurvature_comp_localPull (postMetric F.observation t) hld hβ
     (M.sliceBall_velocity_ne_zero t ht) s
   rw [← M.mapBall_comp_sliceBall t ht]
-  have h1 := sqrt_curvature_comp_localPull (postMetric F.observation t) hld s hκ
+  have h1 := Metric.Pullback.sqrt_curvature_comp_localPull (postMetric F.observation t) hld s hκ
   have h2 := sqrt_curvature_scaleMetric t⁻¹ (inv_pos.mpr htpos)
     (localPullMetric (I := 𝓡 3) (J := 𝓡 3) (postMetric F.observation t)
       (cores.mapBall M.model t ht') hld) (M.sliceBall t ht) s

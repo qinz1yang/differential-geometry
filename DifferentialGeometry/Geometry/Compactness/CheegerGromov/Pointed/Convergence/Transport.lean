@@ -89,14 +89,14 @@ theorem exists_canonical_pullback_limit {X : PointedRiemannianSeq.{u, 0, 0} Diff
     have hU : e '' (U : Set N.M) ⊆ Φ.source n := by
       rintro _ ⟨x, hx, rfl⟩
       exact (show x ∈ e ⁻¹' Φ.source n from (pullback_limit_source Φ e hp n) ▸ hx)
-    let A := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.immersionInducedMetric (X.obj (σ n)).metric
+    let A := Geometry.Metric.immersionInducedMetric (X.obj (σ n)).metric
       (pointedMaps_restrict_isSmoothEmbedding Φ e U n hU).isImmersion
     have hA : ∀ (x : U) (v w : TangentSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel x),
         A.inner x v w = (X.obj (σ n)).metric.inner (Ψ.map n x)
           (mfderiv DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel (Ψ.map n) x v)
           (mfderiv DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel (Ψ.map n) x w) := by
       intro x v w
-      rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.immersionInducedMetric_inner]
+      rw [Geometry.Metric.immersionInducedMetric_inner]
       have hd : mfderiv DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel (fun y : U => Φ.map n (e y)) x =
           mfderiv DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel (Ψ.map n) (x : N.M) :=
         mfderiv_restrict_open (I := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel) (J := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel) (Ψ.map n) U x

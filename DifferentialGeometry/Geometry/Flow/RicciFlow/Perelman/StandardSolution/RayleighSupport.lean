@@ -65,10 +65,10 @@ private theorem upper_second_eq_iterCov
       ricciUpperBoundNablaModel S t =
         iterCov (S.base.metric t) 2 (ricciUpperBoundSec S t) 1 :=
     Tensor0SBundle.totalNabla0SRealizes_unique hfirst
-      (iterCov_realizes (S.base.metric t) (ricciUpperBoundSec S t) 0)
+      (Geometry.Metric.Convergence.iterCov_realizes (S.base.metric t) (ricciUpperBoundSec S t) 0)
   rw [hfirstEq] at hsecond
   exact Tensor0SBundle.totalNabla0SRealizes_unique hsecond
-    (iterCov_realizes (S.base.metric t) (ricciUpperBoundSec S t) 1)
+    (Geometry.Metric.Convergence.iterCov_realizes (S.base.metric t) (ricciUpperBoundSec S t) 1)
 
 omit [CompleteSpace E] in
 private theorem metric_section_square_gradient_zero

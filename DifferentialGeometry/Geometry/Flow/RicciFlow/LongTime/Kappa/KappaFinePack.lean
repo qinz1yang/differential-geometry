@@ -43,7 +43,7 @@ theorem capPoint_eq_of_heq {P Q : OrientedThreeStage.{u}}
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {w : StaticCapWitness N fixed D m ε} {w' : StaticCapWitness N' fixed D m ε} (hw : HEq w w')
     {f : C(w.Output, Q.Carrier)} {f' : C(w'.Output, Q.Carrier)} (hf : HEq f f')
-    (z : ThreeBall) : f (w.cap z) = f' (w'.cap z) := by
+    (z : Topology.Manifold.ThreeBall) : f (w.cap z) = f' (w'.cap z) := by
   subst hUV hδ hk
   obtain rfl := eq_of_heq hh
   obtain rfl := eq_of_heq hN
@@ -63,7 +63,7 @@ theorem translate_presented_static_cap_scale
     (translated_terminal_metric_heq E c) hδ hk hN
 
 theorem translate_presented_static_cap_capPoint
-    (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b) (z : ThreeBall) :
+    (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b) (z : Topology.Manifold.ThreeBall) :
     (translate_presented_static_cap E c S).inclusion
         ((translate_presented_static_cap E c S).witness.cap z) =
       S.inclusion (S.witness.cap z) := by

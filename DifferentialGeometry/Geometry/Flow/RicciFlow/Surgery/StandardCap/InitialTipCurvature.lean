@@ -82,19 +82,19 @@ theorem exists_uniform_initial_tip_ricci_lower_bound_of_local_curvature
   have hyx : inc y = x := Subtype.ext hx.symm
   cases hyx
   have hjets (j : ℕ) (hj : j ≤ 2) :
-      metricDerivNorm j (S.base.metric t) (metric.restrictOpen (standardCapWindow 65))
-        (metric.restrictOpen (standardCapWindow 65)) y ≤ 1 / 1444 := by
+      metricDerivNorm j (S.base.metric t) (StandardCap.metric.restrictOpen (standardCapWindow 65))
+        (StandardCap.metric.restrictOpen (standardCapWindow 65)) y ≤ 1 / 1444 := by
     rw [standardCapMetric_eq_metric] at hnear
     exact (metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hnear hj (by change ‖(0 : ThreeSpace)‖ ≤ 1; norm_num)).le
   have hRic (a : TangentSpace ThreeModel y) :
-      1 * (metric.restrictOpen (standardCapWindow 65)).inner y a a ≤
-        ricciTensor (metric.restrictOpen (standardCapWindow 65)) y a a := by
+      1 * (StandardCap.metric.restrictOpen (standardCapWindow 65)).inner y a a ≤
+        ricciTensor (StandardCap.metric.restrictOpen (standardCapWindow 65)) y a a := by
     rw [DifferentialGeometry.Geometry.Curvature.ricciTensor_restrictOpen, mfderiv_subtype_val_apply,
       SmoothRiemannianMetric.restrictOpen_inner, one_mul]
-    exact (ricciTensor_zero (show ThreeSpace from a) (show ThreeSpace from a)).symm.le
+    exact (StandardCap.ricciTensor_zero (show ThreeSpace from a) (show ThreeSpace from a)).symm.le
   let vy : TangentSpace ThreeModel y := v
   have hlow := ricciTensor_lower_bound_of_small_metric_derivatives
-    (S.base.metric t) (metric.restrictOpen (standardCapWindow 65)) y
+    (S.base.metric t) (StandardCap.metric.restrictOpen (standardCapWindow 65)) y
     (by norm_num : (1 / 1444 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
     hjets hRic (by norm_num [ThreeSpace]) vy
   erw [localPullMetric_inner (L.base.metric t) inc hi,

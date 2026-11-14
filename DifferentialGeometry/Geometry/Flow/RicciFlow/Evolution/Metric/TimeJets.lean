@@ -348,22 +348,22 @@ theorem exists_ordinary_metric_time_jets_on_closed_interval
   obtain ⟨A, hAzero, hA⟩ :=
     exists_ordinary_metric_time_jets_on_closed_interval_of_inner_product_space
       U hU hac hcb hcarrier hregular
-  have hmetric (t : ℝ) : pullbackTensor02FieldCross Φ (metricTensorField (U.base.metric t)) =
+  have hmetric (t : ℝ) : Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (metricTensorField (U.base.metric t)) =
       metricTensorField (S.base.metric t) := by
-    have hp : pullbackTensor02FieldCross Φ (metricTensorField (U.base.metric t)) =
+    have hp : Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (metricTensorField (U.base.metric t)) =
         metricTensorField (Diffeomorph.pullbackMetricCross (U.base.metric t) Φ) := by
       ext x v
-      rw [pullbackTensor02FieldCross_apply, metricTensorField_apply, metricTensorField_apply,
+      rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, metricTensorField_apply, metricTensorField_apply,
         Diffeomorph.pullbackMetricCross_inner]
     rw [hp]
     congr 1
     exact SmoothRiemannianMetric.pullback_transContinuousLinearEquiv (S.base.metric t) e
-  refine ⟨fun q t => pullbackTensor02FieldCross Φ (A q t), ?_, ?_⟩
+  refine ⟨fun q t => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A q t), ?_, ?_⟩
   · intro t
-    change pullbackTensor02FieldCross Φ (A 0 t) = _
+    change Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A 0 t) = _
     rw [hAzero, hmetric]
   · intro q t ht x
-    refine ⟨?_, hasDerivWithinAt_pullbackTensor02FieldCross Φ (A q) (A (q + 1) t) x
+    refine ⟨?_, Geometry.Metric.Convergence.hasDerivWithinAt_pullbackTensor02FieldCross Φ (A q) (A (q + 1) t) x
       (hA q t ht (Φ x)).2⟩
     have hjet := pullbackTensor02FieldCross_eq_iteratedDerivWithin Φ
       (fun s => metricTensorField (U.base.metric s)) (A q t) q (uniqueDiffOn_Icc hcb) ht

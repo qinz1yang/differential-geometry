@@ -34,7 +34,7 @@ theorem exists_uniform_incoming_chart_extension_step_of_standard_metric_close
       (∀ x : U, ∀ j ≤ 2,
         metricDerivNorm j (localPullMetric (scaleMetric q hq (G.flow.base.metric tau)) f hf)
           ((S.val.metric (q * (tau - H.time first))).restrictOpen U)
-          (StandardCap.metric.restrictOpen U) x ≤ epsilon) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ epsilon) →
       (∀ x : U, ∀ t ∈ Ioo tau s, A * q < G.flow.scalar t (f x) →
         |derivWithin (fun v => G.flow.scalar v (f x)) (Iic t) t| ≤ C * G.flow.scalar t (f x) ^ 2) →
       q * (s - tau) ≤ delta →
@@ -82,7 +82,7 @@ theorem exists_uniform_normalized_incoming_chart_step_of_standard_metric_close
       (∀ x : U, ∀ j ≤ 2,
         metricDerivNorm j (localPullMetric (scaleMetric q hq (G.flow.base.metric tau)) f hf)
           ((S.val.metric (q * (tau - H.time first))).restrictOpen U)
-          (StandardCap.metric.restrictOpen U) x ≤ epsilon) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ epsilon) →
       (∀ x : U, ∀ t ∈ Ioo tau s, A * q < G.flow.scalar t (f x) →
         |derivWithin (fun v => G.flow.scalar v (f x)) (Iic t) t| ≤ C * G.flow.scalar t (f x) ^ 2) →
       q * (s - tau) ≤ delta →

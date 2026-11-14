@@ -131,7 +131,7 @@ theorem pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
     rw [hr]
     change |ricciTensor (I := I) L.metric x v v| ≤ Kb * L.metric.inner x v v
     exact hKb x hx v
-  have hb := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricScalar_difference_le_relative_two_jets gU hU xu hd0.le hd1 hdn
+  have hb := Geometry.Curvature.metricScalar_difference_le_relative_two_jets gU hU xu hd0.le hd1 hdn
     hjet hKbU
   have hlim : metricScalarAt (I := I) gU xu = metricScalarAt (I := I) L.metric x :=
     metricScalarAt_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu
@@ -277,7 +277,7 @@ theorem pointedScalar_tendsto_of_canonical_metric_convergence
     rw [hr]
     change |ricciTensor (I := I) L.metric x v v| ≤ Kb * L.metric.inner x v v
     exact hKb v
-  have hb := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricScalar_difference_le_relative_two_jets gU hU xu hd0.le hd1 hdn
+  have hb := Geometry.Curvature.metricScalar_difference_le_relative_two_jets gU hU xu hd0.le hd1 hdn
     hjet hKbU
   have hlim : metricScalarAt (I := I) gU xu = metricScalarAt (I := I) L.metric x :=
     metricScalarAt_restrictOpen L.metric (metricSourceOpenSubset Phi k) xu

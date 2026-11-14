@@ -43,7 +43,7 @@ theorem MetricCutCapEvent.hasCutCapCompletion_of_boundaryFrameReversing
 def InitialIdentification.reflAtZero (P : OrientedThreeStage.{u}) (g : P.Metric) :
     InitialIdentification P g (ObservedHistory.atZero P g) where
   map := Diffeomorph.refl ThreeModel ((ObservedHistory.atZero P g).stage 0).Carrier ∞
-  positive := preservesTangentOrientation_refl P.orientation
+  positive := Topology.ThreeManifold.preservesTangentOrientation_refl P.orientation
   metric_eq := by
     intro x v w
     change g.inner x (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x v)

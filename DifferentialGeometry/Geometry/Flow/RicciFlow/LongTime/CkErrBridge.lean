@@ -33,13 +33,13 @@ theorem immersion_restrict_inj (f : H.Carrier → N) (U : Opens H.Carrier)
     Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun w : U => f w) z) := by
   intro v w hvw
   exact hinj z z.property
-    ((mfderiv_comp_val f U hF z v).symm.trans (hvw.trans (mfderiv_comp_val f U hF z w)))
+    ((Geometry.Metric.Pullback.mfderiv_comp_val f U hF z v).symm.trans (hvw.trans (Geometry.Metric.Pullback.mfderiv_comp_val f U hF z w)))
 
 def pullbackRestrict (g : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
     (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) :
     SmoothRiemannianMetric (𝓡 3) U :=
-  g.pullbackOfImmersion (I := 𝓡 3) (fun z : U => f z) (contMDiff_restrict f U hF)
+  g.pullbackOfImmersion (I := 𝓡 3) (fun z : U => f z) (Geometry.Metric.Pullback.contMDiff_restrict f U hF)
     (immersion_restrict_inj H f U hF hinj)
 
 theorem pullbackRestrict_scale (g : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (hc : 0 < c)
@@ -60,7 +60,7 @@ theorem metricPullbackError_eq_metricDerivNorm (g : SmoothRiemannianMetric (𝓡
         (H.metric.restrictOpen U) (H.metric.restrictOpen U) x := by
   have e1 : metricPullbackError H g c f j x = ckErr H g c f j x := rfl
   rw [e1, ckErr_eq_scale H g c hc, ckErr_one_eq_raw]
-  exact rawNorm_eq_metricDerivNorm (scaleMetric c hc g) H.metric f U hF hinj j x
+  exact Geometry.Metric.Pullback.rawNorm_eq_metricDerivNorm (scaleMetric c hc g) H.metric f U hF hinj j x
 
 theorem metricPullbackError_eq_rescaledMetricDerivNorm (g : ℝ → SmoothRiemannianMetric (𝓡 3) N) {t : ℝ} (ht : 0 < t)
     (f : H.Carrier → N) (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)

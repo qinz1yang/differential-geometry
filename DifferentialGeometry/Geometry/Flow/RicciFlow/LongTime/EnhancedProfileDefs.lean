@@ -57,7 +57,7 @@ def linkedCanonicalWindow (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
       S.neck.scale * E.outputMetric.inner (S.window x)
         (mfderiv ThreeModel ThreeModel S.window x v)
         (mfderiv ThreeModel ThreeModel S.window x z)) ∧
-    (∀ z : ThreeBall, ∃ x : standardCapWindow D,
+    (∀ z : Manifold.ThreeBall, ∃ x : standardCapWindow D,
       ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
       S.window x = S.inclusion (S.witness.cap z)) ∧
     δ' ≤ S.delta ∧ 2 * ⌊δ'⁻¹⌋₊ ≤ k
@@ -271,7 +271,7 @@ theorem hscale_record_exact : ∃ ε₀ : ℝ, 0 < ε₀ ∧
       pp.modelAccuracy ≤ ε₀ → 2 ≤ pp.modelOrder →
         StandardCap.transitionEnd + 1 ≤ pp.modelRadius →
       ∀ (R : GeometricCutoffRecord H i pp) (b : (H.event i).RetainedBoundaryIndex),
-        (R.static b).hasCanonicalWindow → ∀ z : ThreeBall,
+        (R.static b).hasCanonicalWindow → ∀ z : Manifold.ThreeBall,
           (R.static b).neck.scale / 2 ≤
             metricScalarAt (R.static b).witness.metric ((R.static b).witness.cap z) := by
   obtain ⟨ε₀, hε₀, h⟩ := exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
@@ -286,7 +286,7 @@ theorem hscale_of_prof : ∃ ε₀ : ℝ, 0 < ε₀ ∧
       (Hp.parameters.modelAccuracy ≤ ε₀ ∧ 2 ≤ Hp.parameters.modelOrder ∧
         StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius) →
       ∀ n (i : Fin (F.tower.history n).eventCount)
-        (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : ThreeBall),
+        (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
         ((Hp.records n i).static b).neck.scale / 2 ≤
           metricScalarAt ((Hp.records n i).static b).witness.metric
             (((Hp.records n i).static b).witness.cap z) := by
@@ -413,7 +413,7 @@ theorem hasEnhancedAdmissibility_iff_exists_enhancedFields :
 
 theorem EnhancedSurgeryProfile.hscale (E : EnhancedSurgeryProfile F δ) :
     ∀ n (i : Fin (F.tower.history n).eventCount)
-      (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : ThreeBall),
+      (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
       ((E.toAnalyticSurgeryProfile.records n i).static b).neck.scale / 2 ≤
         metricScalarAt ((E.toAnalyticSurgeryProfile.records n i).static b).witness.metric
           (((E.toAnalyticSurgeryProfile.records n i).static b).witness.cap z) :=

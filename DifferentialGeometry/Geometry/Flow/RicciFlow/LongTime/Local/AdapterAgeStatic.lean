@@ -192,7 +192,7 @@ private def Canonical {U : TopologicalSpace.Opens P.Carrier}
       S.neck.scale * g.inner ((S.inclusion.comp S.witness.window) x)
         (mfderiv ThreeModel ThreeModel (S.inclusion.comp S.witness.window) x v)
         (mfderiv ThreeModel ThreeModel (S.inclusion.comp S.witness.window) x z)) ∧
-    ∀ z : ThreeBall, ∃ x : standardCapWindow D,
+    ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow D,
       ‖x.val‖ ≤ StandardCap.transitionEnd ∧
       (S.inclusion.comp S.witness.window) x = S.inclusion (S.witness.cap z)
 

@@ -17,10 +17,10 @@ theorem exists_scalar_metric_comparison_of_standard_close (T : ℝ) (hT : 0 ≤ 
       ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3)))
         (g : SmoothRiemannianMetric (𝓡 3) U), ∀ τ ∈ Icc 0 T, ∀ x : U,
         (∀ j : ℕ, j ≤ 2 → metricDerivNorm j g ((Q.val.metric τ).restrictOpen U)
-          (StandardCap.metric.restrictOpen U) x ≤ η) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ η) →
         1 / 2 ≤ metricScalarAt g x ∧ metricScalarAt g x ≤ Cup ∧
         ∀ v : TangentSpace (𝓡 3) x,
-          (StandardCap.metric.restrictOpen U).inner x v v ≤ Lc ^ 2 * g.inner x v v := by
+          (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v ≤ Lc ^ 2 * g.inner x v v := by
   obtain ⟨η₁, hη₁, hlower⟩ := exists_uniform_standard_metric_scalar_lower_comparison T hT hT1
   obtain ⟨η₂, Cup, _, hη₂, hCup, _, hupper⟩ :=
     exists_uniform_standard_metric_scalar_upper_comparison T hT hT1
@@ -41,7 +41,7 @@ theorem exists_scalar_metric_comparison_of_standard_close (T : ℝ) (hT : 0 ≤ 
   refine ⟨by linarith only [hone, hsc], hup, ?_⟩
   intro v
   have hcap := ((hmetric Q.val T hT le_rfl (hlife Q) (hRm Q)).1 τ hτ).2 x.val (mem_univ _) v
-  have hcap' : (StandardCap.metric.restrictOpen U).inner x v v ≤
+  have hcap' : (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v ≤
       Λ * ((Q.val.metric τ).restrictOpen U).inner x v v := by
     have h1 := hcap.1
     simp only [SmoothRiemannianMetric.restrictOpen_inner] at h1 ⊢
@@ -54,7 +54,7 @@ theorem exists_scalar_metric_comparison_of_standard_close (T : ℝ) (hT : 0 ≤ 
   have hΛ0 : 0 ≤ Λ := by linarith only [hΛ]
   have hm' : ((Q.val.metric τ).restrictOpen U).inner x v v ≤ 2 * g.inner x v v := by
     linarith only [hm]
-  calc (StandardCap.metric.restrictOpen U).inner x v v
+  calc (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v
       ≤ Λ * ((Q.val.metric τ).restrictOpen U).inner x v v := hcap'
     _ ≤ Λ * (2 * g.inner x v v) := mul_le_mul_of_nonneg_left hm' hΛ0
     _ = 2 * Λ * g.inner x v v := by ring

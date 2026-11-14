@@ -72,19 +72,19 @@ theorem exists_unique_standardCapMetric :
     ∃! g : SmoothRiemannianMetric ThreeModel ThreeSpace,
       ∀ x v w : ThreeSpace, g.inner x v w = standardCapInner x v w := by
   have hinner : ∀ (x v w : ThreeSpace),
-      (DifferentialGeometry.RicciFlow.StandardCap.metric).inner x v w =
+      (StandardCap.metric).inner x v w =
         standardCapInner x v w := by
     intro x v w
     by_cases hx : x = 0
     · subst x
-      rw [DifferentialGeometry.RicciFlow.StandardCap.metric_inner_zero, standardCapInner,
+      rw [StandardCap.metric_inner_zero, standardCapInner,
         ite_eq_left rfl]
-    · rw [DifferentialGeometry.RicciFlow.StandardCap.metric_inner_of_ne_zero hx,
+    · rw [StandardCap.metric_inner_of_ne_zero hx,
         standardCapInner, ite_eq_right hx]
       rw [DifferentialGeometry.Geometry.Riemannian.radialBilinearField_apply]
       simp only [standardCapWarp_eq_warpingFunction]
       field_simp
-  exact ⟨DifferentialGeometry.RicciFlow.StandardCap.metric, hinner, fun g' hg' =>
+  exact ⟨StandardCap.metric, hinner, fun g' hg' =>
     SmoothRiemannianMetric.ext_inner fun x v w => (hg' x v w).trans (hinner x v w).symm⟩
 
 def standardCapMetric : SmoothRiemannianMetric ThreeModel ThreeSpace :=

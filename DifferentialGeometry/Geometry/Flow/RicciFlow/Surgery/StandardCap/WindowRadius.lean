@@ -35,7 +35,7 @@ theorem window_image_closedBall_subset_ball_of_metric_upper
     (hinj : Injective Φ)
     (hupper : ∀ x : standardCapWindow D, ‖x.val‖ ≤ R → ∀ v : TangentSpace ThreeModel x,
       g.inner (Φ x) (mfderiv ThreeModel I Φ x v) (mfderiv ThreeModel I Φ x v) ≤
-        2 * metric.inner x.val v v) :
+        2 * Geometry.Neck.StandardCap.metric.inner x.val v v) :
     ∃ p : standardCapWindow D, p.val = 0 ∧
       Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ r} ⊆
         riemannianBallOf g (Φ p) (2 * r) := by
@@ -43,18 +43,18 @@ theorem window_image_closedBall_subset_ball_of_metric_upper
   let p : standardCapWindow D := ⟨0, by change ‖(0 : ThreeSpace)‖ < D + 1; simp; linarith⟩
   refine ⟨p, rfl, ?_⟩
   have hnorm (s : ℝ) (hs : 0 ≤ s) (x : ThreeSpace) :
-      x ∈ riemannianClosedBallOf metric (0 : ThreeSpace) s ↔ ‖x‖ ≤ s := by
-    change riemannianEDistOf metric 0 x ≤ ENNReal.ofReal s ↔ ‖x‖ ≤ s
-    rw [edist_zero, ENNReal.ofReal_le_ofReal_iff hs]
-  have hsource : riemannianClosedBallOf metric p.val R ⊆ standardCapWindow D := by
+      x ∈ riemannianClosedBallOf Geometry.Neck.StandardCap.metric (0 : ThreeSpace) s ↔ ‖x‖ ≤ s := by
+    change riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x ≤ ENNReal.ofReal s ↔ ‖x‖ ≤ s
+    rw [Geometry.Neck.StandardCap.edist_zero, ENNReal.ofReal_le_ofReal_iff hs]
+  have hsource : riemannianClosedBallOf Geometry.Neck.StandardCap.metric p.val R ⊆ standardCapWindow D := by
     intro x hx
     have hh := (hnorm R (hr.trans hrR).le x).mp hx
     change ‖x‖ < D + 1
     linarith
-  have hup : ∀ x : standardCapWindow D, x.val ∈ riemannianClosedBallOf metric p.val R →
+  have hup : ∀ x : standardCapWindow D, x.val ∈ riemannianClosedBallOf Geometry.Neck.StandardCap.metric p.val R →
       ∀ v : TangentSpace ThreeModel x,
         g.inner (Φ x) (mfderiv ThreeModel I Φ x v) (mfderiv ThreeModel I Φ x v) ≤
-          (Real.sqrt 2) ^ 2 * metric.inner x.val v v := by
+          (Real.sqrt 2) ^ 2 * Geometry.Neck.StandardCap.metric.inner x.val v v := by
     intro x hx v
     rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
     exact hupper x ((hnorm R (hr.trans hrR).le x.val).mp hx) v
@@ -63,7 +63,7 @@ theorem window_image_closedBall_subset_ball_of_metric_upper
     have hs := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)
     nlinarith [Real.sqrt_nonneg (2 : ℝ)]
   have himage := Geometry.Metric.image_closedBall_subset_ball_of_metric_upper_on_opens
-    g metric (standardCapWindow D) Φ hΦ hinj p hr hrR hL hL2 hsource hup
+    g Geometry.Neck.StandardCap.metric (standardCapWindow D) Φ hΦ hinj p hr hrR hL hL2 hsource hup
   simpa only [show p.val = (0 : ThreeSpace) from rfl, hnorm r hr.le] using himage
 
 theorem window_image_closedBall_subset_ball_of_metric_close
@@ -73,8 +73,8 @@ theorem window_image_closedBall_subset_ball_of_metric_close
     (hmetric : ∀ x (v z : TangentSpace ThreeModel x), h.inner x v z =
       g.inner (Φ x) (mfderiv ThreeModel I Φ x v) (mfderiv ThreeModel I Φ x z))
     (hclose : ∀ x : standardCapWindow D, ‖x.val‖ ≤ R →
-      metricDerivNorm 0 h (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) x ≤ 1) :
+      metricDerivNorm 0 h (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ 1) :
     ∃ p : standardCapWindow D, p.val = 0 ∧
       Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ r} ⊆
         riemannianBallOf g (Φ p) (2 * r) := by
@@ -82,7 +82,7 @@ theorem window_image_closedBall_subset_ball_of_metric_close
   intro x hx v
   rw [← hmetric]
   have hb := (inner_bounds_of_metricDerivNorm_le
-    (metric.restrictOpen (standardCapWindow D)) h x (hclose x hx) v).2
+    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) h x (hclose x hx) v).2
   simpa only [SmoothRiemannianMetric.restrictOpen_inner, show (1 : ℝ) + 1 = 2 by norm_num] using hb
 
 private theorem window_edist_map_le_of_metric_upper_of_radius_le
@@ -91,7 +91,7 @@ private theorem window_edist_map_le_of_metric_upper_of_radius_le
     (hinj : Injective Φ)
     (hupper : ∀ z : standardCapWindow D, ‖z.val‖ < R → ∀ v : TangentSpace ThreeModel z,
       g.inner (Φ z) (mfderiv ThreeModel I Φ z v) (mfderiv ThreeModel I Φ z v) ≤
-        L ^ 2 * metric.inner z.val v v)
+        L ^ 2 * Geometry.Neck.StandardCap.metric.inner z.val v v)
     (x y : standardCapWindow D) (hx : ‖x.val‖ < R) (hy : ‖y.val‖ < R) :
     riemannianEDistOf g (Φ x) (Φ y) ≤ ENNReal.ofReal (L * (‖x.val‖ + ‖y.val‖)) := by
   have hD : 0 < D + 1 := ((norm_nonneg x.val).trans_lt hx).trans_le hRD
@@ -104,24 +104,24 @@ private theorem window_edist_map_le_of_metric_upper_of_radius_le
     obtain ⟨r, hzr, hrR⟩ := exists_between hz
     have hrD : r < D + 1 := hrR.trans_le hRD
     have hr : 0 < r := (norm_nonneg z.val).trans_lt hzr
-    have hsource : riemannianClosedBallOf metric p.val r ⊆ standardCapWindow D := by
+    have hsource : riemannianClosedBallOf Geometry.Neck.StandardCap.metric p.val r ⊆ standardCapWindow D := by
       intro a ha
       have hn : ‖a‖ ≤ r := by
-        change riemannianEDistOf metric 0 a ≤ ENNReal.ofReal r at ha
-        rw [edist_zero, ENNReal.ofReal_le_ofReal_iff hr.le] at ha
+        change riemannianEDistOf Geometry.Neck.StandardCap.metric 0 a ≤ ENNReal.ofReal r at ha
+        rw [Geometry.Neck.StandardCap.edist_zero, ENNReal.ofReal_le_ofReal_iff hr.le] at ha
         exact ha
       change ‖a‖ < D + 1
       linarith
     have hb := Geometry.Metric.edistOf_map_le_of_metric_upper_on_opens
-      g metric (standardCapWindow D) Φ hΦ hinj p z hr hL hsource
+      g Geometry.Neck.StandardCap.metric (standardCapWindow D) Φ hΦ hinj p z hr hL hsource
       (fun a ha v => hupper a (by
-        change riemannianEDistOf metric 0 a.val ≤ ENNReal.ofReal r at ha
-        rw [edist_zero, ENNReal.ofReal_le_ofReal_iff hr.le] at ha
+        change riemannianEDistOf Geometry.Neck.StandardCap.metric 0 a.val ≤ ENNReal.ofReal r at ha
+        rw [Geometry.Neck.StandardCap.edist_zero, ENNReal.ofReal_le_ofReal_iff hr.le] at ha
         exact ha.trans_lt hrR) v) (by
-        change riemannianEDistOf metric 0 z.val < ENNReal.ofReal r
-        rw [edist_zero]
+        change riemannianEDistOf Geometry.Neck.StandardCap.metric 0 z.val < ENNReal.ofReal r
+        rw [Geometry.Neck.StandardCap.edist_zero]
         exact (ENNReal.ofReal_lt_ofReal_iff hr).mpr hzr)
-    simpa only [show p.val = (0 : ThreeSpace) from rfl, edist_zero,
+    simpa only [show p.val = (0 : ThreeSpace) from rfl, Geometry.Neck.StandardCap.edist_zero,
       ← ENNReal.ofReal_mul hL.le] using hb
   have hx' := hradial x hx
   have hy' := hradial y hy
@@ -144,7 +144,7 @@ theorem window_edist_map_le_of_metric_upper_on_source
     (hinj : Injective Φ)
     (hupper : ∀ z : standardCapWindow D, ∀ v : TangentSpace ThreeModel z,
       g.inner (Φ z) (mfderiv ThreeModel I Φ z v) (mfderiv ThreeModel I Φ z v) ≤
-        L ^ 2 * metric.inner z.val v v)
+        L ^ 2 * Geometry.Neck.StandardCap.metric.inner z.val v v)
     (x y : standardCapWindow D) :
     riemannianEDistOf g (Φ x) (Φ y) ≤ ENNReal.ofReal (L * (‖x.val‖ + ‖y.val‖)) := by
   exact window_edist_map_le_of_metric_upper_of_radius_le g le_rfl hL
@@ -156,7 +156,7 @@ theorem window_edist_map_le_of_metric_upper
     (hinj : Injective Φ)
     (hupper : ∀ z : standardCapWindow D, ‖z.val‖ < D → ∀ v : TangentSpace ThreeModel z,
       g.inner (Φ z) (mfderiv ThreeModel I Φ z v) (mfderiv ThreeModel I Φ z v) ≤
-        L ^ 2 * metric.inner z.val v v)
+        L ^ 2 * Geometry.Neck.StandardCap.metric.inner z.val v v)
     (x y : standardCapWindow D) (hx : ‖x.val‖ < D) (hy : ‖y.val‖ < D) :
     riemannianEDistOf g (Φ x) (Φ y) ≤ ENNReal.ofReal (L * (‖x.val‖ + ‖y.val‖)) := by
   exact window_edist_map_le_of_metric_upper_of_radius_le g (by linarith) hL
@@ -170,23 +170,23 @@ theorem window_tip_ball_subset_image_closedBall_of_metric_lower
     (hΦ : IsLocalDiffeomorph ThreeModel I ∞ Φ) (hinj : Injective Φ)
     (p : standardCapWindow D) (hp : p.val = 0)
     (hlower : ∀ x : standardCapWindow D, ‖x.val‖ ≤ R → ∀ v : TangentSpace ThreeModel x,
-      metric.inner x.val v v ≤ L ^ 2 *
+      Geometry.Neck.StandardCap.metric.inner x.val v v ≤ L ^ 2 *
         g.inner (Φ x) (mfderiv ThreeModel I Φ x v) (mfderiv ThreeModel I Φ x v)) :
     riemannianBallOf g (Φ p) (R / L) ⊆
       Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ R} := by
   have hnorm (z : ThreeSpace) :
-      z ∈ riemannianClosedBallOf metric p.val R ↔ ‖z‖ ≤ R := by
-    change riemannianEDistOf metric p.val z ≤ ENNReal.ofReal R ↔ ‖z‖ ≤ R
-    rw [hp, edist_zero, ENNReal.ofReal_le_ofReal_iff hR.le]
-  have heq : riemannianClosedBallOf metric p.val R = Metric.closedBall 0 R := by
+      z ∈ riemannianClosedBallOf Geometry.Neck.StandardCap.metric p.val R ↔ ‖z‖ ≤ R := by
+    change riemannianEDistOf Geometry.Neck.StandardCap.metric p.val z ≤ ENNReal.ofReal R ↔ ‖z‖ ≤ R
+    rw [hp, Geometry.Neck.StandardCap.edist_zero, ENNReal.ofReal_le_ofReal_iff hR.le]
+  have heq : riemannianClosedBallOf Geometry.Neck.StandardCap.metric p.val R = Metric.closedBall 0 R := by
     ext z
     simpa only [Metric.mem_closedBall, dist_zero_right] using hnorm z
-  have hcpt : IsCompact (riemannianClosedBallOf metric p.val R) :=
+  have hcpt : IsCompact (riemannianClosedBallOf Geometry.Neck.StandardCap.metric p.val R) :=
     heq ▸ isCompact_closedBall _ _
-  have hsource : riemannianClosedBallOf metric p.val R ⊆ standardCapWindow D := by
+  have hsource : riemannianClosedBallOf Geometry.Neck.StandardCap.metric p.val R ⊆ standardCapWindow D := by
     intro z hz
     exact ((hnorm z).mp hz).trans_lt hRD
-  have hc := ball_subset_image_of_metric_lower_on_opens g metric
+  have hc := ball_subset_image_of_metric_lower_on_opens g Geometry.Neck.StandardCap.metric
     (standardCapWindow D) Φ hΦ hinj p hR hL hcpt hsource
     (fun x hx => hlower x ((hnorm x.val).mp hx))
   exact hc.trans (image_mono (fun x hx => (hnorm x.val).mp hx))
@@ -197,11 +197,11 @@ theorem window_ball_subset_image_closedBall_of_metric_bounds
     (Φ : standardCapWindow D → M) (hΦ : IsLocalDiffeomorph ThreeModel I ∞ Φ)
     (hinj : Injective Φ)
     (hlower : ∀ x : standardCapWindow D, ‖x.val‖ ≤ R → ∀ v : TangentSpace ThreeModel x,
-      metric.inner x.val v v ≤ L ^ 2 *
+      Geometry.Neck.StandardCap.metric.inner x.val v v ≤ L ^ 2 *
         g.inner (Φ x) (mfderiv ThreeModel I Φ x v) (mfderiv ThreeModel I Φ x v))
     (hupper : ∀ x : standardCapWindow D, ‖x.val‖ ≤ R → ∀ v : TangentSpace ThreeModel x,
       g.inner (Φ x) (mfderiv ThreeModel I Φ x v) (mfderiv ThreeModel I Φ x v) ≤
-        U ^ 2 * metric.inner x.val v v)
+        U ^ 2 * Geometry.Neck.StandardCap.metric.inner x.val v v)
     (u : standardCapWindow D) (hu : ‖u.val‖ < R) (y : M)
     (hnear : riemannianEDistOf g (Φ u) y ≤ ENNReal.ofReal d)
     (hmargin : U * ‖u.val‖ + d + r ≤ R / L) :
@@ -235,11 +235,11 @@ theorem window_exists_preimage_and_ball_subset_image_of_scaled_metric_bounds
     (Φ : standardCapWindow D → M) (hΦ : IsLocalDiffeomorph ThreeModel I ∞ Φ)
     (hinj : Injective Φ)
     (hlower : ∀ x : standardCapWindow D, ‖x.val‖ ≤ R₂ → ∀ v : TangentSpace ThreeModel x,
-      metric.inner x.val v v ≤ L ^ 2 *
+      Geometry.Neck.StandardCap.metric.inner x.val v v ≤ L ^ 2 *
         (scaleMetric q hq g).inner (Φ x) (mfderiv ThreeModel I Φ x v) (mfderiv ThreeModel I Φ x v))
     (hupper : ∀ x : standardCapWindow D, ‖x.val‖ ≤ R₂ → ∀ v : TangentSpace ThreeModel x,
       (scaleMetric q hq g).inner (Φ x) (mfderiv ThreeModel I Φ x v) (mfderiv ThreeModel I Φ x v) ≤
-        U ^ 2 * metric.inner x.val v v)
+        U ^ 2 * Geometry.Neck.StandardCap.metric.inner x.val v v)
     (u : standardCapWindow D) (hu : ‖u.val‖ ≤ R₀) (huR : R₀ < R₁) (y : M)
     (hnear : riemannianEDistOf g (Φ u) y ≤ ENNReal.ofReal (d / Real.sqrt Q))
     (hinner : U * R₀ + d * Real.sqrt C < R₁ / L)
@@ -294,11 +294,11 @@ theorem window_ball_subset_image_ball_of_metric_bounds
     (Φ : standardCapWindow D → M) (hΦ : IsLocalDiffeomorph ThreeModel I ∞ Φ)
     (hinj : Injective Φ)
     (hlower : ∀ x : standardCapWindow D, ‖x.val‖ < R → ∀ v : TangentSpace ThreeModel x,
-      metric.inner x.val v v ≤ L ^ 2 *
+      Geometry.Neck.StandardCap.metric.inner x.val v v ≤ L ^ 2 *
         g.inner (Φ x) (mfderiv ThreeModel I Φ x v) (mfderiv ThreeModel I Φ x v))
     (hupper : ∀ x : standardCapWindow D, ‖x.val‖ < R → ∀ v : TangentSpace ThreeModel x,
       g.inner (Φ x) (mfderiv ThreeModel I Φ x v) (mfderiv ThreeModel I Φ x v) ≤
-        U ^ 2 * metric.inner x.val v v)
+        U ^ 2 * Geometry.Neck.StandardCap.metric.inner x.val v v)
     (u : standardCapWindow D) (hu : ‖u.val‖ < R) (y : M)
     (hnear : riemannianEDistOf g (Φ u) y ≤ ENNReal.ofReal d)
     (hmargin : U * ‖u.val‖ + d + r < R / L) :
@@ -345,19 +345,19 @@ theorem eventually_window_scaled_metric_bounds_of_metric_cp_convergence
     (gRef : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
     {order : ℕ}
     (hconv : MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ R} order g
-      (metric.restrictOpen (standardCapWindow D)) gRef)
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) gRef)
     (h : ∀ n, SmoothRiemannianMetric I (M n)) (q : ℕ → ℝ) (hq : ∀ n, 0 < q n)
     (Φ : ∀ n, standardCapWindow D → M n)
     (hmetric : ∀ n (x : standardCapWindow D), ‖x.val‖ ≤ R → ∀ v : TangentSpace ThreeModel x,
       (g n).inner x v v = (scaleMetric (q n) (hq n) (h n)).inner (Φ n x)
         (mfderiv ThreeModel I (Φ n) x v) (mfderiv ThreeModel I (Φ n) x v)) :
     ∀ᶠ n in atTop, ∀ x : standardCapWindow D, ‖x.val‖ ≤ R → ∀ v : TangentSpace ThreeModel x,
-      metric.inner x.val v v ≤ (2 : ℝ) ^ 2 *
+      Geometry.Neck.StandardCap.metric.inner x.val v v ≤ (2 : ℝ) ^ 2 *
           (scaleMetric (q n) (hq n) (h n)).inner (Φ n x)
             (mfderiv ThreeModel I (Φ n) x v) (mfderiv ThreeModel I (Φ n) x v) ∧
         (scaleMetric (q n) (hq n) (h n)).inner (Φ n x)
           (mfderiv ThreeModel I (Φ n) x v) (mfderiv ThreeModel I (Φ n) x v) ≤
-            (2 : ℝ) ^ 2 * metric.inner x.val v v := by
+            (2 : ℝ) ^ 2 * Geometry.Neck.StandardCap.metric.inner x.val v v := by
   have hcompact : IsCompact {x : standardCapWindow D | ‖x.val‖ ≤ R} := by
     have hball : IsCompact {x : ThreeSpace | ‖x‖ ≤ R} := by
       simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : ThreeSpace) R
@@ -365,7 +365,7 @@ theorem eventually_window_scaled_metric_bounds_of_metric_cp_convergence
       intro x hx
       exact ⟨⟨x, show ‖x‖ < D + 1 from hx.trans_lt hR⟩, rfl⟩)
   have hconv0 : MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ R} 0 g
-      (metric.restrictOpen (standardCapWindow D)) gRef := by
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) gRef := by
     intro ε hε
     obtain ⟨j, hj⟩ := hconv (ε / 2) (by positivity)
     refine ⟨j, fun n hn => ?_⟩
@@ -378,7 +378,7 @@ theorem eventually_window_scaled_metric_bounds_of_metric_cp_convergence
   intro x hx v
   have hb := hn x hx v
   simp only [SmoothRiemannianMetric.restrictOpen_inner, hmetric n x hx] at hb
-  have hnonneg := metric_inner_self_nonneg metric x.val v
+  have hnonneg := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
   constructor <;> nlinarith
 
 end DifferentialGeometry.RicciFlow.StandardCap

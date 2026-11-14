@@ -55,7 +55,7 @@ theorem chartGramOnE_restrictOpen_on_target (g : SmoothRiemannianMetric I M)
       OpenPartialHomeomorph.subtypeRestr_source] at hz
     exact hz
   have hh := chartGram_open (I := I) g U p ((extChartAt I p).symm y) hzM i j
-  rw [extChartAt_subtype_symm_eq U p hy] at hh
+  rw [Geometry.Metric.extChartAt_subtype_symm_eq U p hy] at hh
   exact hh
 
 end Charts

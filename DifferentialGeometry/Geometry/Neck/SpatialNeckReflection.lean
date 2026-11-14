@@ -198,7 +198,7 @@ def reflect : SpatialNeckWitness h yStar p epsilon where
       DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq
         (by simpa [Module.finrank_prod] using W.dimension_three.symm)
         (W.smooth_embedding.isImmersion.isImmersionAt x)
-    apply localDiffeomorph_isSmoothEmbedding_of_injective
+    apply Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective
     · intro x
       exact ((spatialNeckReflection epsilon).isLocalDiffeomorph x).comp (K := I) N
         (hW (spatialNeckReflection epsilon x))

@@ -395,7 +395,7 @@ theorem component_diffeomorph (A : InitialIdentification P g H)
         ((H.stage 0).componentMetric (H.initialMetric 0) c).inner (e x)
           (mfderiv ThreeModel ThreeModel e x v) (mfderiv ThreeModel ThreeModel e x w) =
         (P.componentMetric g (A.sourceComponent c)).inner x v w) ∧
-      orientedDegree P₀.orientation Q₀.orientation ⟨e, e.continuous⟩ = 1 := by
+      Topology.ThreeManifold.orientedDegree P₀.orientation Q₀.orientation ⟨e, e.continuous⟩ = 1 := by
   let P₀ := P.component (A.sourceComponent c)
   let Q₀ := (H.stage 0).component c
   let : ConnectedSpace P₀.Carrier := P.component_connected (A.sourceComponent c)
@@ -423,10 +423,10 @@ theorem component_classes (A : InitialIdentification P g H)
     letI : SimplyConnectedSpace Q₀.Carrier := A.components_simplyConnected hP c
     ∃ e : P₀.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q₀.Carrier,
       (∀ x : P₀.Carrier, (e x).1 = A.map x.1) ∧
-      (∀ p : P₀.Carrier, basedHomotopyMap ⟨e, e.continuous⟩ p
-        (positiveHomotopyClass P₀.orientation p) = positiveHomotopyClass Q₀.orientation (e p)) ∧
+      (∀ p : P₀.Carrier, Topology.basedHomotopyMap ⟨e, e.continuous⟩ p
+        (Topology.ThreeManifold.positiveHomotopyClass P₀.orientation p) = Topology.ThreeManifold.positiveHomotopyClass Q₀.orientation (e p)) ∧
       FreeHomotopyClass.map (contractibleLoopPostcompose ⟨e, e.continuous⟩)
-        (positiveFreeContractibleClass P₀.orientation) = positiveFreeContractibleClass Q₀.orientation := by
+        (Topology.positiveFreeContractibleClass P₀.orientation) = Topology.positiveFreeContractibleClass Q₀.orientation := by
   let P₀ := P.component (A.sourceComponent c)
   let Q₀ := (H.stage 0).component c
   let : ConnectedSpace P₀.Carrier := P.component_connected (A.sourceComponent c)
@@ -434,12 +434,12 @@ theorem component_classes (A : InitialIdentification P g H)
   let : SimplyConnectedSpace P₀.Carrier := hP (A.sourceComponent c)
   let : SimplyConnectedSpace Q₀.Carrier := A.components_simplyConnected hP c
   obtain ⟨e, he, _, _, hd⟩ := A.component_diffeomorph c
-  refine ⟨e, he, ?_, positiveFreeContractibleClass_natural P₀.orientation Q₀.orientation
+  refine ⟨e, he, ?_, Topology.positiveFreeContractibleClass_natural P₀.orientation Q₀.orientation
     ⟨e, e.continuous⟩ hd⟩
   intro p
-  have hd' : orientedDegree P₀.orientation Q₀.orientation ⟨e, e.continuous⟩ = 1 := hd
+  have hd' : Topology.ThreeManifold.orientedDegree P₀.orientation Q₀.orientation ⟨e, e.continuous⟩ = 1 := hd
   have htransport :=
-    rfs_degree_class_transport P₀.orientation Q₀.orientation ⟨e, e.continuous⟩ p
+    Topology.ThreeManifold.rfs_degree_class_transport P₀.orientation Q₀.orientation ⟨e, e.continuous⟩ p
   rw [hd', zpow_one] at htransport
   exact htransport
 
@@ -479,8 +479,8 @@ theorem observe_finite_ancestry
       letI : ConnectedSpace P.Carrier := (H.stage j).component_connected (chain.component j)
       letI : SimplyConnectedSpace P.Carrier := hSC j (chain.component j)
       ∀ q : P.Carrier,
-        Function.Injective (fun z : ℤ => positiveHomotopyClass P.orientation q ^ z) ∧
-        positiveFreeContractibleClass P.orientation ≠ FreeHomotopyClass.mk
+        Function.Injective (fun z : ℤ => Topology.ThreeManifold.positiveHomotopyClass P.orientation q ^ z) ∧
+        Topology.positiveFreeContractibleClass P.orientation ≠ FreeHomotopyClass.mk
           (ContinuousMap.const (Sphere 2)
             (⟨constantLoops q, isContractibleLoop_constant q⟩ : ContractibleContinuousLoop P.Carrier))) ∧
     (∀ j : Fin H.eventCount,
@@ -494,11 +494,11 @@ theorem observe_finite_ancestry
       letI : SimplyConnectedSpace P.Carrier := hSC j.castSucc ((H.event j).transition.childParent child)
       letI : SimplyConnectedSpace Q.Carrier := hSC j.succ child
       ∃ K : G.ComparisonSupport child,
-        (∀ p : P.Carrier, basedHomotopyMap K.canonicalWholeParentMap p
-          (positiveHomotopyClass P.orientation p) =
-            positiveHomotopyClass Q.orientation (K.canonicalWholeParentMap p)) ∧
+        (∀ p : P.Carrier, Topology.basedHomotopyMap K.canonicalWholeParentMap p
+          (Topology.ThreeManifold.positiveHomotopyClass P.orientation p) =
+            Topology.ThreeManifold.positiveHomotopyClass Q.orientation (K.canonicalWholeParentMap p)) ∧
         FreeHomotopyClass.map (contractibleLoopPostcompose K.canonicalWholeParentMap)
-          (positiveFreeContractibleClass P.orientation) = positiveFreeContractibleClass Q.orientation) := by
+          (Topology.positiveFreeContractibleClass P.orientation) = Topology.positiveFreeContractibleClass Q.orientation) := by
   have ancestry := rfs_finite_ancestry (T.observe b hb) parameters cutoff
     ((T.observeInitial b hb).components_simplyConnected hP) terminal
   exact ancestry
@@ -519,10 +519,10 @@ theorem observe_initial_classes
     letI : SimplyConnectedSpace Q₀.Carrier := A.components_simplyConnected hP c
     ∃ e : P₀.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q₀.Carrier,
       (∀ x : P₀.Carrier, (e x).1 = A.map x.1) ∧
-      (∀ p : P₀.Carrier, basedHomotopyMap ⟨e, e.continuous⟩ p
-        (positiveHomotopyClass P₀.orientation p) = positiveHomotopyClass Q₀.orientation (e p)) ∧
+      (∀ p : P₀.Carrier, Topology.basedHomotopyMap ⟨e, e.continuous⟩ p
+        (Topology.ThreeManifold.positiveHomotopyClass P₀.orientation p) = Topology.ThreeManifold.positiveHomotopyClass Q₀.orientation (e p)) ∧
       FreeHomotopyClass.map (contractibleLoopPostcompose ⟨e, e.continuous⟩)
-        (positiveFreeContractibleClass P₀.orientation) = positiveFreeContractibleClass Q₀.orientation := by
+        (Topology.positiveFreeContractibleClass P₀.orientation) = Topology.positiveFreeContractibleClass Q₀.orientation := by
   exact (T.observeInitial b hb).component_classes hP
     ((finiteAncestorChain (T.observe b hb) terminal).component 0)
 

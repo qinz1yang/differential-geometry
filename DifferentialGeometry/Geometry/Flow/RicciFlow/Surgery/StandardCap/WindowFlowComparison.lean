@@ -99,7 +99,7 @@ private theorem exists_standard_solution_limit_of_growing_insertion_window_flows
               (fun _ hx => hx.trans_le (add_le_add hn (le_refl 1)) :
                 standardCapWindow ((n : ℝ) + 1) ≤ standardCapWindow (radius (rho i))))
             ((Q.val.metric t).restrictOpen (standardCapWindow ((n : ℝ) + 1)))
-            (metric.restrictOpen (standardCapWindow ((n : ℝ) + 1))) < e := by
+            (StandardCap.metric.restrictOpen (standardCapWindow ((n : ℝ) + 1))) < e := by
   let R : ℕ → ℝ := fun n => (n : ℝ) + 1
   have hR (n : ℕ) : 0 < R n := by dsimp only [R]; positivity
   have hsub (n i : ℕ) : R n ≤ radius (n + i) := by
@@ -204,7 +204,7 @@ theorem exists_uniform_standard_cap_comparison_of_curvature_bound
           ∀ t ∈ Ico 0 T,
             metricDerivNormSupOn {y : standardCapWindow D | ‖y.val‖ ≤ r} p
               (S.base.metric t) ((Q.val.metric t).restrictOpen (standardCapWindow D))
-              (metric.restrictOpen (standardCapWindow D)) < ε := by
+              (StandardCap.metric.restrictOpen (standardCapWindow D)) < ε := by
   classical
   by_contra! hfail
   have hbad (n : ℕ) := hfail (max (max 1 (r+1)) ((n : ℝ)+1)) (by positivity)
@@ -247,7 +247,7 @@ theorem exists_uniform_standard_cap_comparison_of_curvature_bound
   have hbound : metricDerivNormSupOn {y : standardCapWindow (radius (rho j)) | ‖y.val‖ ≤ r}
       p ((S (rho j)).base.metric t)
       ((Q.val.metric t).restrictOpen (standardCapWindow (radius (rho j))))
-      (metric.restrictOpen (standardCapWindow (radius (rho j)))) ≤ ε/2 := by
+      (StandardCap.metric.restrictOpen (standardCapWindow (radius (rho j)))) ≤ ε/2 := by
     apply metricDerivNormSupOn_le_of_forall _ _ _ _ _ _ (by positivity)
     intro l hl y hy
     let z : standardCapWindow ((n : ℝ)+1) := ⟨y.val, by
@@ -258,7 +258,7 @@ theorem exists_uniform_standard_cap_comparison_of_curvature_bound
     have hpoint := (derivNorm_le_sup hL hl _ _ _ hz).trans_lt hclose
     have heq := metricDerivNorm_flat hsub ((S (rho j)).base.metric t)
       ((Q.val.metric t).restrictOpen (standardCapWindow (radius (rho j))))
-      (metric.restrictOpen (standardCapWindow (radius (rho j)))) l z
+      (StandardCap.metric.restrictOpen (standardCapWindow (radius (rho j)))) l z
     rw [SmoothRiemannianMetric.restrictOpen_flat, SmoothRiemannianMetric.restrictOpen_flat] at heq
     exact (heq ▸ hpoint).le
   exact (not_le_of_gt (half_lt_self hε)) (hbad.trans hbound)
@@ -287,7 +287,7 @@ theorem exists_standard_cap_comparison_on_closed_interval
           ∀ t ∈ Icc 0 T,
             metricDerivNormSupOn {y : standardCapWindow D | ‖y.val‖ ≤ r} p
               (S.base.metric t) ((Q.val.metric t).restrictOpen (standardCapWindow D))
-              (metric.restrictOpen (standardCapWindow D)) < ε := by
+              (StandardCap.metric.restrictOpen (standardCapWindow D)) < ε := by
   obtain ⟨R, hR, hrR, m₀, ε₀, hε₀, hcompare⟩ :=
     exists_uniform_standard_cap_comparison_of_curvature_bound (I := I) T K r (ε/2) hT
       (by positivity) p
@@ -300,7 +300,7 @@ theorem exists_standard_cap_comparison_on_closed_interval
   have hQslab : Icc 0 T ⊆ Q.val.domain :=
     (Icc_subset_lifetimeInterval_iff Q.val.lifetime Q.val.lifetime_pos T hT.le).mpr hQlife
   let gQ := fun t => (Q.val.metric t).restrictOpen (standardCapWindow D)
-  let gRef := metric.restrictOpen (standardCapWindow D)
+  let gRef := StandardCap.metric.restrictOpen (standardCapWindow D)
   have hQgram := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric Q.val.metric (Icc 0 T)
     (Q.val.smooth.mono (prod_mono hQslab Subset.rfl))
   have hQjoint := metricCLMSection_jointContMDiffOn_of_chartGram_on Q.val.metric (Icc 0 T) hQgram
@@ -338,7 +338,7 @@ theorem exists_standard_cap_comparison_on_closed_interval
   have hbound : metricDerivNormSupOn L p (S.base.metric t) (gQ t) gRef ≤ ε/2 := by
     change metricDerivNormSupOn {y : standardCapWindow D | ‖y.val‖ ≤ r} p (S.base.metric t)
       ((Q.val.metric t).restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) ≤ ε/2
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) ≤ ε/2
     apply le_on_closure (fun s hs => (hclose s hs).le)
       (by
         rw [closure_Ico (a := (0 : ℝ)) (b := T) hT.ne]
@@ -372,9 +372,9 @@ private theorem exists_uniform_window_flow_metric_time_lipschitz
           ∀ V : Set (standardCapWindow D), V ⊆ {y | ‖y.val‖ < r} →
             ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ,
               metricDerivNormSupOn V p (S.base.metric s) (S.base.metric t)
-                (metric.restrictOpen (standardCapWindow D)) ≤ L*|s-t| := by
+                (StandardCap.metric.restrictOpen (standardCapWindow D)) ≤ L*|s-t| := by
   let U : Set (standardCapWindow D) := {y | ‖y.val‖ < r}
-  let gRef := metric.restrictOpen (standardCapWindow D)
+  let gRef := StandardCap.metric.restrictOpen (standardCapWindow D)
   have hU : IsOpen U := isOpen_lt (continuous_norm.comp continuous_subtype_val) continuous_const
   obtain ⟨B, hB, hjets⟩ :=
     exists_uniform_window_flow_curvature_derivative_bound_of_local_curvature_bounded_horizon
@@ -480,7 +480,7 @@ private theorem exists_uniform_window_flow_metric_time_lipschitz_of_radius_lower
           ∀ s ∈ Icc 0 θ, ∀ t ∈ Icc 0 θ, ∀ j ≤ p,
             ∀ y : standardCapWindow D, ‖y.val‖ ≤ r →
               metricDerivNorm j (S.base.metric s) (S.base.metric t)
-                (metric.restrictOpen (standardCapWindow D)) y ≤ L*|s-t| := by
+                (StandardCap.metric.restrictOpen (standardCapWindow D)) y ≤ L*|s-t| := by
   let a := max 1 (r+1)
   let R := 32*a+1
   have ha : 0 < a := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
@@ -530,7 +530,7 @@ private theorem exists_uniform_window_flow_metric_time_lipschitz_of_radius_lower
   have hp := (derivNorm_le_sup isCompact_singleton hj _ _ _ (mem_singleton z)).trans hb
   rw [heq, heq] at hp
   have hn := metricDerivNorm_flat hsub (S.base.metric s) (S.base.metric t)
-    (metric.restrictOpen (standardCapWindow D)) j z
+    (StandardCap.metric.restrictOpen (standardCapWindow D)) j z
   rw [SmoothRiemannianMetric.restrictOpen_flat] at hn
   exact hn ▸ hp
 
@@ -567,7 +567,7 @@ theorem exists_uniform_standard_cap_comparison_on_bounded_intervals_of_curvature
           ∀ t ∈ Icc 0 T,
             metricDerivNormSupOn {y : standardCapWindow D | ‖y.val‖ ≤ r} p
               (S.base.metric t) ((Q.val.metric t).restrictOpen (standardCapWindow D))
-              (metric.restrictOpen (standardCapWindow D)) < ε := by
+              (StandardCap.metric.restrictOpen (standardCapWindow D)) < ε := by
   classical
   obtain ⟨R₁, L, hR₁, hrR₁, hL, hLip⟩ :=
     exists_uniform_window_flow_metric_time_lipschitz_of_radius_lower_bound p r Θ K
@@ -581,7 +581,7 @@ theorem exists_uniform_standard_cap_comparison_on_bounded_intervals_of_curvature
   have hLsum : 0 ≤ Lsum := Finset.sum_nonneg (fun k _ => hLstd k)
   have hStdLip : ∀ Q : StandardSolution, ∀ s ∈ Icc 0 Θ, ∀ t ∈ Icc 0 Θ,
       ∀ j ≤ p, ∀ x : ThreeSpace,
-        metricDerivNorm j (Q.val.metric s) (Q.val.metric t) metric x ≤ Lsum*|s-t| := by
+        metricDerivNorm j (Q.val.metric s) (Q.val.metric t) StandardCap.metric x ≤ Lsum*|s-t| := by
     intro Q s hs t ht j hj x
     have hh := (hstd Q.val Θ hΘ.le le_rfl (hlife Q) (hKbound Q)).2.2 j s hs t ht x
     have hjsum : Lstd j ≤ Lsum := Finset.single_le_sum (fun k _ => hLstd k)
@@ -616,15 +616,15 @@ theorem exists_uniform_standard_cap_comparison_on_bounded_intervals_of_curvature
     (show ∀ n : ℕ, T n ∈ Icc 0 Θ from fun n => ⟨(hT n).le, hTΘ n⟩)
   have hSourceInitial (n : ℕ) (j : ℕ) (hj : j ≤ p)
       (y : standardCapWindow (radius n)) (hy : ‖y.val‖ ≤ r) :
-      metricDerivNorm j ((S n).base.metric 0) (metric.restrictOpen (standardCapWindow (radius n)))
-        (metric.restrictOpen (standardCapWindow (radius n))) y < error n := by
+      metricDerivNorm j ((S n).base.metric 0) (StandardCap.metric.restrictOpen (standardCapWindow (radius n)))
+        (StandardCap.metric.restrictOpen (standardCapWindow (radius n))) y < error n := by
     rw [hzero]
     have hc := (w n).properties.window_close
     change metricDerivENormSupOn
-      {z : standardCapWindow (radius n) | (riemannianEDistOf metric 0 z.val).toReal < radius n}
-      (m n) (w n).windowMetric (metric.restrictOpen (standardCapWindow (radius n)))
-        (metric.restrictOpen (standardCapWindow (radius n))) < ENNReal.ofReal (error n) at hc
-    simp only [distance_zero] at hc
+      {z : standardCapWindow (radius n) | (riemannianEDistOf StandardCap.metric 0 z.val).toReal < radius n}
+      (m n) (w n).windowMetric (StandardCap.metric.restrictOpen (standardCapWindow (radius n)))
+        (StandardCap.metric.restrictOpen (standardCapWindow (radius n))) < ENNReal.ofReal (error n) at hc
+    simp only [StandardCap.distance_zero] at hc
     exact metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hc (by have := hm n; omega)
       (hy.trans_lt (hrR₁.trans_le ((le_max_left _ _).trans (hRadius n))))
   by_cases ha0 : a = 0
@@ -638,7 +638,7 @@ theorem exists_uniform_standard_cap_comparison_on_bounded_intervals_of_curvature
     have hb : metricDerivNormSupOn {y : standardCapWindow (radius (rho i)) | ‖y.val‖ ≤ r}
         p ((S (rho i)).base.metric t)
         ((Q.val.metric t).restrictOpen (standardCapWindow (radius (rho i))))
-        (metric.restrictOpen (standardCapWindow (radius (rho i)))) ≤ ε/2 := by
+        (StandardCap.metric.restrictOpen (standardCapWindow (radius (rho i)))) ≤ ε/2 := by
       apply metricDerivNormSupOn_le_of_forall _ _ _ _ _ _ (by positivity)
       intro j hj y hy
       have h1 := hSourceLip (rho i) t ht 0 ⟨le_rfl,(hT (rho i)).le⟩ j hj y hy
@@ -646,19 +646,19 @@ theorem exists_uniform_standard_cap_comparison_on_bounded_intervals_of_curvature
       have h3 := hStdLip Q 0 ⟨le_rfl,hΘ.le⟩ t ⟨ht.1,ht.2.trans (hTΘ (rho i))⟩ j hj y.val
       rw [Q.val.initial, zero_sub, abs_neg, abs_of_nonneg ht.1] at h3
       rw [sub_zero, abs_of_nonneg ht.1] at h1
-      have h3' : metricDerivNorm j (metric.restrictOpen (standardCapWindow (radius (rho i))))
+      have h3' : metricDerivNorm j (StandardCap.metric.restrictOpen (standardCapWindow (radius (rho i))))
           ((Q.val.metric t).restrictOpen (standardCapWindow (radius (rho i))))
-          (metric.restrictOpen (standardCapWindow (radius (rho i)))) y ≤ Lsum*t := by
+          (StandardCap.metric.restrictOpen (standardCapWindow (radius (rho i)))) y ≤ Lsum*t := by
         rw [metricDerivNorm_restrictOpen]
         exact h3
       have htri1 := metricDerivNorm_triangle j ((S (rho i)).base.metric t)
         ((S (rho i)).base.metric 0)
         ((Q.val.metric t).restrictOpen (standardCapWindow (radius (rho i))))
-        (metric.restrictOpen (standardCapWindow (radius (rho i)))) y
+        (StandardCap.metric.restrictOpen (standardCapWindow (radius (rho i)))) y
       have htri2 := metricDerivNorm_triangle j ((S (rho i)).base.metric 0)
-        (metric.restrictOpen (standardCapWindow (radius (rho i))))
+        (StandardCap.metric.restrictOpen (standardCapWindow (radius (rho i))))
         ((Q.val.metric t).restrictOpen (standardCapWindow (radius (rho i))))
-        (metric.restrictOpen (standardCapWindow (radius (rho i)))) y
+        (StandardCap.metric.restrictOpen (standardCapWindow (radius (rho i)))) y
       have htimele := mul_le_mul_of_nonneg_left ht.2 (add_nonneg hL hLsum)
       exact comparison_bound_from_two_triangles htri1 htri2 h1 h2 h3'
         (by linarith only [htimele, hi])
@@ -722,7 +722,7 @@ theorem exists_uniform_standard_cap_comparison_on_bounded_intervals_of_curvature
       have hb : metricDerivNormSupOn {y : standardCapWindow (radius (rho i)) | ‖y.val‖ ≤ r}
           p ((S (rho i)).base.metric t)
           ((Q.val.metric t).restrictOpen (standardCapWindow (radius (rho i))))
-          (metric.restrictOpen (standardCapWindow (radius (rho i)))) ≤ ε/2 := by
+          (StandardCap.metric.restrictOpen (standardCapWindow (radius (rho i)))) ≤ ε/2 := by
         apply metricDerivNormSupOn_le_of_forall _ _ _ _ _ _ (by positivity)
         intro j hj y hy
         have h1 := hSourceLip (rho i) t ht τ ⟨hτ.le, hti.1.le⟩ j hj y hy
@@ -733,18 +733,18 @@ theorem exists_uniform_standard_cap_comparison_on_bounded_intervals_of_curvature
         have h3' : metricDerivNorm j
             ((Q.val.metric τ).restrictOpen (standardCapWindow (radius (rho i))))
             ((Q.val.metric t).restrictOpen (standardCapWindow (radius (rho i))))
-            (metric.restrictOpen (standardCapWindow (radius (rho i)))) y ≤ Lsum*(t-τ) := by
+            (StandardCap.metric.restrictOpen (standardCapWindow (radius (rho i)))) y ≤ Lsum*(t-τ) := by
           rw [metricDerivNorm_restrictOpen]
           exact h3
         change metricDerivNorm j ((S (rho i)).base.metric τ) _ _ y < ε/4 at h2
         have htri1 := metricDerivNorm_triangle j ((S (rho i)).base.metric t)
           ((S (rho i)).base.metric τ)
           ((Q.val.metric t).restrictOpen (standardCapWindow (radius (rho i))))
-          (metric.restrictOpen (standardCapWindow (radius (rho i)))) y
+          (StandardCap.metric.restrictOpen (standardCapWindow (radius (rho i)))) y
         have htri2 := metricDerivNorm_triangle j ((S (rho i)).base.metric τ)
           ((Q.val.metric τ).restrictOpen (standardCapWindow (radius (rho i))))
           ((Q.val.metric t).restrictOpen (standardCapWindow (radius (rho i))))
-          (metric.restrictOpen (standardCapWindow (radius (rho i)))) y
+          (StandardCap.metric.restrictOpen (standardCapWindow (radius (rho i)))) y
         exact comparison_bound_from_two_triangles htri1 htri2 h1 h2 h3'
           (by linarith only [hprod])
       exact (not_le_of_gt (half_lt_self hε)) (hbad.trans hb)

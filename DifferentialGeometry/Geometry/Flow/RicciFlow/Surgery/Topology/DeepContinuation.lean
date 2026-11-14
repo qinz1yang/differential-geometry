@@ -38,7 +38,7 @@ theorem riemannianBallOf_subset_exp_one_mul_of_normSq_le {t₀ τ b K : ℝ} (ha
     fun u hu => ⟨ha.trans_lt hu.1, hu.2.trans hbs⟩
   have h2 : Real.sqrt (Real.exp 2) = Real.exp 1 := by
     rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add, Real.sqrt_mul_self (Real.exp_pos 1).le]
-  have h := riemannianBallOf_subset_of_inner_le_mul (G.flow.base.metric t₀)
+  have h := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul (G.flow.base.metric t₀)
     (G.flow.base.metric τ) p (r := ρ) (Real.exp_pos 2)
     (fun q _ v =>
       DifferentialGeometry.PDE.RicciFlow.Estimates.IncomingSlab.inner_le_exp_two_mul_inner_of_normSq_le

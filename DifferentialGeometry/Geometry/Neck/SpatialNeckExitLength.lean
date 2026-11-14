@@ -64,11 +64,11 @@ theorem length_gt_of_leaves_core (hsmall : epsilon ≤ spatialNeckControlEpsilon
   have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel I ∞ W.embedding := fun x =>
     DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq hdim
       (W.smooth_embedding.isImmersion.isImmersionAt x)
-  let F := partialDiffeomorphOfInjectiveLocalDiffeomorph W.embedding hlocal
+  let F := Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph W.embedding hlocal
     W.smooth_embedding.isEmbedding.injective
-  have hFsource : F.source = univ := partialDiffeomorphOfInjectiveLocalDiffeomorph_source _ _ _
+  have hFsource : F.source = univ := Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph_source _ _ _
   have hFtarget : F.target = W.image :=
-    partialDiffeomorphOfInjectiveLocalDiffeomorph_target _ _ _
+    Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph_target _ _ _
   have hleft (x : spatialNeckBuffer epsilon) : F.symm (W.embedding x) = x := by
     change F.symm (F x) = x
     exact F.toPartialEquiv.left_inv (by rw [hFsource]; trivial)

@@ -191,7 +191,7 @@ theorem ricci_pullback
         lieDerivMetric (I := I) (g_RF t) (Y t) ((Φ_fam t : M → M) x)
           (mfderiv I I (Φ_fam t : M → M) x v)
           (mfderiv I I (Φ_fam t : M → M) x w) := by
-    have h := lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
+    have h := Geometry.Metric.lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
       (I := I) (g_RF t) (Φ_fam t) (W t) (W t).contMDiff (hPush t) x v w
     have hW :
         ({ toFun := (W t : ∀ x : M, TangentSpace I x)

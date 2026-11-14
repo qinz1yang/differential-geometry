@@ -502,7 +502,7 @@ theorem RetainedCoreHistory.exists_uniform_terminal_volume_lower_of_spatial_rm_b
     ∀ (parameters : CutoffParameters)
       (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H.toHistory j parameters),
     (∀ j : Fin H.eventCount, first ≤ j.castSucc →
-      ∀ (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records j).static b).neck.scale / 2 ≤
           metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z)) →
     D + 1 ≤ parameters.modelRadius → ⌈eps⁻¹⌉₊ + 2 ≤ parameters.modelOrder →

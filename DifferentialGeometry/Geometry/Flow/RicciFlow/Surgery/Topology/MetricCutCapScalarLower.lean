@@ -91,7 +91,7 @@ theorem exists_regularCrossing_of_not_mem_cap
     rw [E.transition.core_boundary] at hb
     obtain ⟨b, z, hzx⟩ := mem_iUnion.mp hb
     apply hq b
-    refine ⟨sphereToThreeBall ((E.transition.attaching b).symm z), ?_⟩
+    refine ⟨Topology.Manifold.sphereToThreeBall ((E.transition.attaching b).symm z), ?_⟩
     rw [E.transition.trace.capping.boundary_eq]
     have ha : E.transition.trace.capping.attaching b ((E.transition.attaching b).symm z) = z := by
       rw [← E.transition.attaching_eq]
@@ -138,7 +138,7 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a
 
 theorem exists_regularCrossing_of_scalar_lt
     (hOld : E.old = E.transition.trace.retainedCore) (Qmin : ℝ)
-    (hcap : ∀ (b : E.RetainedBoundaryIndex) (z : ThreeBall) (q : Q.Carrier),
+    (hcap : ∀ (b : E.RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall) (q : Q.Carrier),
       E.transition.trace.presentation (E.transition.trace.capping.cap b.val z) = Sum.inl q →
         Qmin ≤ metricScalarAt E.outputMetric q)
     (q : Q.Carrier) (hq : metricScalarAt E.outputMetric q < Qmin) :
@@ -181,7 +181,7 @@ theorem exists_regularCrossing_of_presented_cap_scalar_lt
       ℕ} {η : ℝ}
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m η b)
     (Qmin : ℝ)
-    (hcap : ∀ (b : E.RetainedBoundaryIndex) (z : ThreeBall),
+    (hcap : ∀ (b : E.RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       Qmin ≤ metricScalarAt (S b).witness.metric ((S b).witness.cap z))
     (q : Q.Carrier) (hq : metricScalarAt E.outputMetric q < Qmin) :
     ∃ p : E.incoming.terminalRegularOpen, E.RegularCrossing p.val q := by
@@ -571,11 +571,11 @@ universe u
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
 def capRegion : Set Q.Carrier :=
-  {q | ∃ (b : E.transition.trace.tubes.Boundary) (z : ThreeBall),
+  {q | ∃ (b : E.transition.trace.tubes.Boundary) (z : Topology.Manifold.ThreeBall),
     E.transition.trace.presentation (E.transition.trace.capping.cap b z) = Sum.inl q}
 
 @[simp] theorem mem_capRegion_iff (q : Q.Carrier) :
-    q ∈ E.capRegion ↔ ∃ (b : E.transition.trace.tubes.Boundary) (z : ThreeBall),
+    q ∈ E.capRegion ↔ ∃ (b : E.transition.trace.tubes.Boundary) (z : Topology.Manifold.ThreeBall),
       E.transition.trace.presentation (E.transition.trace.capping.cap b z) = Sum.inl q := Iff.rfl
 
 theorem exists_regularCrossing_of_not_mem_capRegion
@@ -936,7 +936,7 @@ theorem exists_retained_cap_of_not_isInteriorPoint
     (hOld : E.old = E.transition.trace.retainedCore) (z : E.old) :
     letI : ChartedSpace (EuclideanHalfSpace 3) E.old := E.oldCharts
     ¬ (𝓡∂ 3).IsInteriorPoint z →
-      ∃ (b : E.RetainedBoundaryIndex) (x : ThreeBall),
+      ∃ (b : E.RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
         E.transition.trace.presentation (E.transition.trace.capping.cap b.val x) = Sum.inl (E.oldOutput z) := by
   let : ChartedSpace (EuclideanHalfSpace 3) E.old := E.oldCharts
   intro hz
@@ -963,7 +963,7 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a
 theorem exists_regularCrossing_or_cap
     (hOld : E.old = E.transition.trace.retainedCore) (q : Q.Carrier) :
     (∃ p : E.incoming.terminalRegularOpen, E.RegularCrossing p.val q) ∨
-      ∃ (b : E.RetainedBoundaryIndex) (z : ThreeBall),
+      ∃ (b : E.RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         E.transition.trace.presentation (E.transition.trace.capping.cap b.val z) = Sum.inl q := by
   by_cases hcap : q ∈ E.capRegion
   · obtain ⟨b, z, hb⟩ := hcap
@@ -980,7 +980,7 @@ theorem regularCrossing_or_cap_of_admissible_node
     (hOld : E.old = E.transition.trace.retainedCore) {p : P.Carrier} {q : Q.Carrier}
     (hnode : ∃ z : E.old, z.val.val = p ∧ E.oldOutput z = q) :
     E.RegularCrossing p q ∨
-      ∃ (b : E.RetainedBoundaryIndex) (z : ThreeBall),
+      ∃ (b : E.RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         E.transition.trace.presentation (E.transition.trace.capping.cap b.val z) = Sum.inl q := by
   rcases E.exists_regularCrossing_or_cap hOld q with ⟨x, hx⟩ | hcap
   · obtain ⟨z, hp, hq⟩ := hnode

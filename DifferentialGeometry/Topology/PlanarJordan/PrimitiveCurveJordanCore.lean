@@ -6,7 +6,6 @@ public import DifferentialGeometry.Topology.Homeomorph.JordanAnnulus
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Complex
-open DifferentialGeometry.RicciFlow.LongTime
 
 set_option autoImplicit false
 noncomputable section

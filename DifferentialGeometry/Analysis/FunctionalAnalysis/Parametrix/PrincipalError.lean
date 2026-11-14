@@ -112,7 +112,7 @@ theorem invGramOscBound
           (extChartAt I α x)| ≤ L * fineOscRadius r₀ L K₂ := by
   have hRpos : 0 < fineOscRadius r₀ L K₂ :=
     fineOscRadius_pos hr₀ hL_nn hK₂_nn
-  have hLip := invGram_freeze_lip (I := I) (M := M) gSeq α
+  have hLip := Geometry.Metric.Convergence.invGram_freeze_lip (I := I) (M := M) gSeq α
     (hR_nn := le_of_lt hRpos) (hR := fineOscRadius_le hr₀)
     hcollar hL k hx hy i j
   have hynorm : ‖y - extChartAt I α x‖ ≤ fineOscRadius r₀ L K₂ := by

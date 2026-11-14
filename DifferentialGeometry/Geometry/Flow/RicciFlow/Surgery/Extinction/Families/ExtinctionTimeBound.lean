@@ -125,7 +125,7 @@ theorem uniformRecordsAbove_of_scalarLowerBound
         GeometricCutoffRecord (T.observe b hb.le) i (parameters b))
     {c : ℝ} (hc : 0 < c)
     (hscalar : ∀ (b : ℝ) (hb : 0 < b), HistoryScalarLowerBound (T.observe b hb.le) c) :
-    ∃ Γ₀ : RegularRepresentative (I := ThreeModel) (positiveFreeContractibleClass P.orientation),
+    ∃ Γ₀ : RegularRepresentative (I := ThreeModel) (Topology.positiveFreeContractibleClass P.orientation),
       T.UniformRecordsAbove c (familyMaximum g Γ₀.1) := by
   obtain ⟨Γ₀, hbound, _hscale, hhistory⟩ := rfs_initial_width_data P g
   refine ⟨Γ₀, ?_⟩
@@ -150,7 +150,7 @@ theorem uniformRecordsAbove_of_initialScalarLowerBound
         -3 / (2 * ((T.observe b hb.le).time 0 + c)) ≤
           DifferentialGeometry.Geometry.Curvature.metricScalarAt
             ((T.observe b hb.le).initialMetric 0) y) :
-    ∃ Γ₀ : RegularRepresentative (I := ThreeModel) (positiveFreeContractibleClass P.orientation),
+    ∃ Γ₀ : RegularRepresentative (I := ThreeModel) (Topology.positiveFreeContractibleClass P.orientation),
       T.UniformRecordsAbove c (familyMaximum g Γ₀.1) :=
   T.uniformRecordsAbove_of_scalarLowerBound parameters cutoff hc fun b hb =>
     (DifferentialGeometry.RicciFlow.historyScalarLowerBound_of_history

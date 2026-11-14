@@ -45,13 +45,13 @@ structure CutCapTransitionData (P Q D N : OrientedThreeStage.{u}) where
             (mfderiv (𝓡∂ 3) ThreeModel trace.capping.coreInclusion x).toLinearMap hj))
         (P.orientation.orientation x.1) =
           N.orientation.orientation (trace.capping.coreInclusion x)
-  cap_positive : ∀ b, ∀ x : ThreeBall, (𝓡∂ 3).IsInteriorPoint x →
+  cap_positive : ∀ b, ∀ x : Topology.Manifold.ThreeBall, (𝓡∂ 3).IsInteriorPoint x →
     ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-        (Subtype.val : ThreeBall → ThreeSpace) x),
+        (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x),
     ∃ hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (trace.capping.cap b) x),
       Orientation.map (Fin 3)
         ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-          (Subtype.val : ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
+          (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
           (LinearEquiv.ofBijective
             (mfderiv (𝓡∂ 3) ThreeModel (trace.capping.cap b) x).toLinearMap hj))
         ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =
@@ -119,7 +119,7 @@ def emptyTubeCapping (N : Type*) [TopologicalSpace N] :
   boundary_eq := fun b => PEmpty.elim b.1
   exhaustive := by
     have hcap : (⋃ b : (emptyTubeSystem N).Boundary,
-        Set.range (PEmpty.elim b.1 : C(ThreeBall, N))) = ∅ := by
+        Set.range (PEmpty.elim b.1 : C(Topology.Manifold.ThreeBall, N))) = ∅ := by
       apply Set.iUnion_eq_empty.mpr
       intro b
       exact PEmpty.elim b.1

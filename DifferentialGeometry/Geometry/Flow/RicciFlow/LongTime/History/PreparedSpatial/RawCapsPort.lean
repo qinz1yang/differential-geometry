@@ -102,7 +102,7 @@ private theorem terminal_cap_family_transport
             (mfderiv ThreeModel ThreeModel
               ((TerminalStaticPresentation.inclusion T).comp
                 (TerminalStaticPresentation.witness T).window) x z)) ∧
-        ∀ z : ThreeBall, ∃ x : standardCapWindow D,
+        ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow D,
           ‖x.val‖ ≤ StandardCap.transitionEnd ∧
           ((TerminalStaticPresentation.inclusion T).comp
             (TerminalStaticPresentation.witness T).window) x =
@@ -252,10 +252,10 @@ private theorem exists_raw_cap_of_translated_record_necks
       (∀ x : standardCapWindow pFine.modelRadius,
         HEq (raw.window x) ((fine.static b).window x)) ∧
       raw.neck.scale = (coarse.static b').neck.scale ∧
-      (∀ z : ThreeBall,
+      (∀ z : Topology.Manifold.ThreeBall,
         raw.inclusion (raw.witness.cap z) =
           (coarse.static b').inclusion ((coarse.static b').witness.cap z)) ∧
-      (∀ (z : ThreeBall) (y : (H.stage j.succ).Carrier),
+      (∀ (z : Topology.Manifold.ThreeBall) (y : (H.stage j.succ).Carrier),
         (H.toHistory.event j).transition.trace.presentation
           ((H.toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
         raw.inclusion (raw.witness.cap z) = y) ∧
@@ -277,7 +277,7 @@ private theorem exists_raw_cap_of_translated_record_necks
           raw.neck.scale * (H.initialMetric j.succ).inner (raw.window x)
             (mfderiv ThreeModel ThreeModel raw.window x v)
             (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-        ∀ z : ThreeBall, ∃ x : standardCapWindow pFine.modelRadius,
+        ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow pFine.modelRadius,
           ‖x.val‖ ≤ StandardCap.transitionEnd ∧
           raw.window x = raw.inclusion (raw.witness.cap z) := by
   have hOpen : HEq (N.toHistory.event i).incoming.terminalRegularOpen
@@ -470,10 +470,10 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_raw_caps
               (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
-              (∀ z : ThreeBall,
+              (∀ z : Topology.Manifold.ThreeBall,
                 raw.inclusion (raw.witness.cap z) =
                   ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-              (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+              (∀ (z : Topology.Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
@@ -495,7 +495,7 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_raw_caps
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                     (mfderiv ThreeModel ThreeModel raw.window x v)
                     (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                   ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z)) := by
   obtain ⟨F, q, κ, records, hOld⟩ :=

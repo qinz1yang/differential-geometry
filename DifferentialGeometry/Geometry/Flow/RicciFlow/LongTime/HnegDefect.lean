@@ -96,7 +96,7 @@ theorem hneg {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeomet
   obtain ⟨htinv, _⟩ := pos_inj_of_ckErr0 H (postMetric F.observation t) t⁻¹ (f j t ht) p (hlt1 p hp)
   have htpos : 0 < t := inv_pos.mp htinv
   let U : TopologicalSpace.Opens H.Carrier :=
-    ⟨riemannianBallOf H.metric H.basepoint (4 * ρ j), _root_.DifferentialGeometry.isOpen_riemannianBallOf H.metric H.basepoint _⟩
+    ⟨riemannianBallOf H.metric H.basepoint (4 * ρ j), _root_.DifferentialGeometry.Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint _⟩
   have hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) (f j t ht) y) :=
     fun y hy => (pos_inj_of_ckErr0 H (postMetric F.observation t) t⁻¹ (f j t ht) y (hlt1 y hy)).2
   have hdef := fun V : TangentSpace (𝓡 3) (f j t ht p) =>

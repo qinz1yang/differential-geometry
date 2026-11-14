@@ -11,7 +11,6 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.CheegerGromovCompactness
@@ -27,7 +26,7 @@ variable [T2Space U] [T2Space V]
 def restrictOpenTensor02FieldOfSubset (hVU : V ≤ U)
     (A : Tensor0SField (I := I) (M := U) ∞ 2) :
     Tensor0SField (I := I) (M := V) ∞ 2 :=
-  pullbackTensor02FieldCross (flatNestedDiffeo (I := I) hVU)
+  Geometry.Metric.Convergence.pullbackTensor02FieldCross (flatNestedDiffeo (I := I) hVU)
     (restrictOpen0S 2 (V := nestedOpen (U := U) (V := V)) A)
 
 omit [T2Space U] in
@@ -37,7 +36,7 @@ theorem restrictOpenTensor02FieldOfSubset_apply (hVU : V ≤ U)
     restrictOpenTensor02FieldOfSubset hVU A x v =
       A (TopologicalSpace.Opens.inclusion hVU x) v := by
   unfold restrictOpenTensor02FieldOfSubset
-  rw [pullbackTensor02FieldCross_apply, flatNested_mfderiv]
+  rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, flatNested_mfderiv]
   rfl
 
 omit [T2Space U] in
@@ -88,10 +87,10 @@ theorem tensor02CovDerivNormWith_restrictOpenOfSubset [SigmaCompactSpace U]
   rw [restrictSubset_pull hVU gcov, restrictSubset_pull hVU gnorm]
   rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
     ← Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
-  exact (tensor02CovDerivNormWith_pullbackTensor02FieldCross
+  exact (Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross
     (gcov.restrictOpen W) (gnorm.restrictOpen W) (flatNestedDiffeo (I := I) hVU)
     (restrictOpen0S 2 (V := W) A) a x).trans
-      (tensor02CovDerivNormWith_restrictOpen0S W gcov gnorm A a
+      (Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S W gcov gnorm A a
         (flatNestedDiffeo (I := I) hVU x))
 
 end DifferentialGeometry.CheegerGromovCompactness

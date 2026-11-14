@@ -231,7 +231,7 @@ private theorem preservesTangentOrientation_of_preservesManifoldOrientation
   exact h x
 
 theorem localClassTransport_of_preconnectedSpace [T2Space M] [PreconnectedSpace M]
-    (o : TangentOrientationSection M) : localClassTransport o := by
+    (o : TangentOrientationSection M) : ThreeManifold.localClassTransport o := by
   intro x
   obtain ⟨U, hUopen, hxU, hloc⟩ := exists_diffeomorphIsotopy_apply_eq_of_mem_nhds (M := M) x
   refine ⟨U, hUopen, hxU, fun y hy => ?_⟩
@@ -239,12 +239,12 @@ theorem localClassTransport_of_preconnectedSpace [T2Space M] [PreconnectedSpace 
   exact ⟨J 1, hJx, homotopic_id_of_isotopy_from_refl hJ0 hJc,
     localOrientationClass_natural_diffeomorph o o (J 1)
       (preservesTangentOrientation_of_preservesManifoldOrientation o o (J 1)
-        (preservesOrientation_of_jointlySmooth_isotopy (toManifoldOrientation o) J hJ0 hJc 1)) x⟩
+        (Manifold.preservesOrientation_of_jointlySmooth_isotopy (toManifoldOrientation o) J hJ0 hJc 1)) x⟩
 
 theorem localClassRealizationLocallyConstant_of_preconnectedSpace [T2Space M]
     [PreconnectedSpace M] (o : TangentOrientationSection M) :
-    localClassRealizationLocallyConstant o :=
-  localClassRealizationLocallyConstant_of_localClassTransport o
+    ThreeManifold.localClassRealizationLocallyConstant o :=
+  ThreeManifold.localClassRealizationLocallyConstant_of_localClassTransport o
     (DifferentialGeometry.Topology.localClassTransport_of_preconnectedSpace o)
 
 end DifferentialGeometry.Topology

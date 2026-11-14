@@ -49,7 +49,7 @@ private theorem cylinderAvr_product_ball_volume_le
     refine ⟨mem_univ _, ?_⟩
     have hline : edist p.2 q.2 < ENNReal.ofReal r :=
       lt_of_le_of_lt
-        (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.surfaceProduct_snd_edist_le
+        (Metric.surfaceProduct_snd_edist_le
           h gP hprod p q) hq
     rw [edist_dist, Real.dist_eq] at hline
     have habs := abs_lt.mp ((ENNReal.ofReal_lt_ofReal_iff hr).mp hline)

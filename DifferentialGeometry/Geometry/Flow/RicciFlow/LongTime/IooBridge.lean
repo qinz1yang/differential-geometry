@@ -31,7 +31,7 @@ theorem ioo_of_ico {X : Type*} [TopologicalSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] (K : ObservedHistory.{u}) {pp : CutoffParameters}
     (records : ∀ i : Fin K.eventCount, GeometricCutoffRecord K i pp) {t : ℝ}
     (hscale : ∀ i : Fin K.eventCount, K.time i.succ = t →
-      ∀ (b : (K.event i).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (K.event i).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
         ((records i).static b).neck.scale / 2 ≤
           metricScalarAt ((records i).static b).witness.metric
             (((records i).static b).witness.cap z))

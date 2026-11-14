@@ -63,11 +63,11 @@ theorem exists_uniform_standard_cap_restriction_of_curvature_bound
                 (∀ j : ℕ, j ≤ N → ∀ x : standardCapWindow D,
                   metricDerivNorm j (F.base.metric t)
                     ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                    (metric.restrictOpen (standardCapWindow D)) x < ε) ∧
+                    (StandardCap.metric.restrictOpen (standardCapWindow D)) x < ε) ∧
                 (∀ j : ℕ, j ≤ 2 → ∀ x : standardCapWindow D,
                   metricDerivNorm j (F.base.metric t)
                     ((Q.val.metric t).restrictOpen (standardCapWindow D))
-                    (metric.restrictOpen (standardCapWindow D)) x < η) := by
+                    (StandardCap.metric.restrictOpen (standardCapWindow D)) x < η) := by
   obtain ⟨εRm, P, hεRm, hP, hRm⟩ :=
     exists_uniform_curvature_bound_of_standard_metric_close_on_opens Θ hΘ.le hΘ1
   refine ⟨P, 9 * P, hP, mul_pos (by norm_num) hP, ?_⟩
@@ -125,10 +125,10 @@ theorem exists_uniform_standard_cap_restriction_of_curvature_bound
       exact x.property.le
     have hp := (derivNorm_le_sup hcompact hj (S.base.metric t)
       ((Q.val.metric t).restrictOpen (standardCapWindow r))
-      (metric.restrictOpen (standardCapWindow r)) hx).trans_lt (hclose t ht)
+      (StandardCap.metric.restrictOpen (standardCapWindow r)) hx).trans_lt (hclose t ht)
     have heq := metricDerivNorm_flat hsub (S.base.metric t)
       ((Q.val.metric t).restrictOpen (standardCapWindow r))
-      (metric.restrictOpen (standardCapWindow r)) j x
+      (StandardCap.metric.restrictOpen (standardCapWindow r)) j x
     rw [SmoothRiemannianMetric.restrictOpen_flat,
       SmoothRiemannianMetric.restrictOpen_flat, ← hFmetric] at heq
     exact heq.trans_lt hp

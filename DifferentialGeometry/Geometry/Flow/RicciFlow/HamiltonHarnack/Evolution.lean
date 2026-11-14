@@ -47,7 +47,7 @@ theorem freezeAllBut0SField_chartBasis_contMDiffOn
     (a : M) (j : Fin (Module.finrank Real E)) :
     ContMDiffOn I 𝓘(Real) ∞
       (fun y : M =>
-        freezeAllBut0SField (I := I) (M := M) A r V y
+        Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V y
           (fun _ : Fin 1 => chartBasisVecFiber (I := I) a j y))
       (chartAt H a).source := by
   intro y hy
@@ -64,8 +64,8 @@ theorem freezeAllBut0SField_chartBasis_contMDiffOn
   exact TensorMultilinear.contMDiffAt_section_apply
     (𝕜 := Real) (I := I) (M := M) (n := 1)
     (x₀ := y)
-    (T := fun z : M => freezeAllBut0SField (I := I) (M := M) A r V z)
-    ((freezeAllBut0SField (I := I) (M := M) A r V).contMDiff y)
+    (T := fun z : M => Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V z)
+    ((Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V).contMDiff y)
     (v := fun _ : Fin 1 => fun z : M => chartBasisVecFiber (I := I) a j z)
     (fun _ => hvec)
 
@@ -82,7 +82,7 @@ noncomputable def frozenSlotSharpSection
   ContMDiffSection.mk
     (fun y : M =>
       cotangentSharp (I := I) g y
-        (freezeAllBut0SField (I := I) (M := M) A r V y))
+        (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V y))
     (cotangentSharp_gen_contMDiff_total (I := I) g
       (fun a j => freezeAllBut0SField_chartBasis_contMDiffOn
         (I := I) A r V a j))
@@ -97,7 +97,7 @@ noncomputable def frozenSlotSharpSection
       (TangentSpace I : M -> Type _)) (y : M) :
     frozenSlotSharpSection (I := I) g A r V y =
       cotangentSharp (I := I) g y
-        (freezeAllBut0SField (I := I) (M := M) A r V y) :=
+        (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V y) :=
   rfl
 
 private theorem curvatureActionSummand_mvfderiv
@@ -133,15 +133,15 @@ private theorem curvatureActionSummand_mvfderiv
               (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
                 ((totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                   1 (S.family.connection (t : Real))
-                  (freezeAllBut0SField (I := I) (M := M) A r V)
+                  (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V)
                   (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
                     1 (S.family.connection (t : Real)) (by
                       simpa [SolutionFamily.connection, metricCov] using
                         metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
-                    (freezeAllBut0SField (I := I) (M := M) A r V))) x) (X x)))) := by
+                    (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V))) x) (X x)))) := by
   classical
   let cov := S.family.connection (t : Real)
-  let B := freezeAllBut0SField (I := I) (M := M) A r V
+  let B := Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r V
   let DB := totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 cov B
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
@@ -286,12 +286,12 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
   let frozenNabla (r : Fin q) :=
     totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       1 (S.family.connection (t : Real))
-      (freezeAllBut0SField (I := I) (M := M) A r tail)
+      (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r tail)
       (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
         1 (S.family.connection (t : Real)) (by
           simpa [SolutionFamily.connection, metricCov] using
             metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
-        (freezeAllBut0SField (I := I) (M := M) A r tail))
+        (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r tail))
   let leftSlots : Fin (q + 2) -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) := Fin.cons (V e) (Fin.cons (V a) tail)
   let rightSlots : Fin (q + 2) -> ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -421,7 +421,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
       (S.base.metric (t : Real)) (S.base.rm13 (t : Real))
       (S.base.rm04 (t : Real) y)
       (solution_rm04LowersRm13At (I := I) S (t : Real) y)]
-    simp only [F, frozenSlotSharpSection_apply, freezeAllBut0SField_apply]
+    simp only [F, frozenSlotSharpSection_apply, Geometry.Metric.freezeAllBut0SField_apply]
   have hFdiff (r : Fin q) : MDifferentiableAt I 𝓘(Real, Real) (F r) x := by
     let W : Fin 4 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M -> Type _) :=
@@ -503,7 +503,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
       (S.base.metric (t : Real)) basis horth]
     rw [tensor_zero_five_vec_five_sum_last]
     refine Finset.sum_congr rfl fun d _ => ?_
-    rw [freezeAllBut0SField_apply_vec]
+    rw [Geometry.Metric.freezeAllBut0SField_apply_vec]
     congr 2
     funext p
     by_cases hp : p = r
@@ -516,7 +516,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
           (basis e)) (fun _ : Fin 1 => basis d) =
         DA x (Fin.cons (basis e)
           (fun p => basis (Function.update slots r d p))) := by
-    let B := freezeAllBut0SField (I := I) (M := M) A r tail
+    let B := Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r tail
     let DB := totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       1 (S.family.connection (t : Real)) B
       (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
@@ -526,7 +526,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
     change (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
       (DB x) (basis e)) (fun _ : Fin 1 => basis d) = _
     rw [tensor0S_curry_apply_cons]
-    have hfreeze := allBut0SFreezeNabla (I := I)
+    have hfreeze := Geometry.Metric.allBut0SFreezeNabla (I := I)
       (S.family.connection (t : Real)) A r (V e) tail
       (fun i _ => hVcov (slots i) e) (basis d)
     have hDBval :
@@ -542,7 +542,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
     rw [← hVx e, hDBval]
     change totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 1 (S.family.connection (t : Real))
-        (freezeAllBut0SField (I := I) (M := M) A r tail) x
+        (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) A r tail) x
         (vec2 (I := I) (V e x) (basis d)) = _ at hfreeze
     rw [hfreeze]
     rw [totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H)

@@ -355,9 +355,9 @@ private theorem hessianScalar_of_localPullMetric
         from Subsingleton.elim _ _, hB, scalar_eq_comp_of_localPullMetric S S' hg]
     rfl
   have key := iterCov_two_of_localPullMetric g g' hg A B hAB x u w
-  have e1 := CanonicalNeighborhood.iterCov_zeroTensor_two_eq_hessianSec g A (S.scalar t)
+  have e1 := Geometry.Operator.iterCov_zeroTensor_two_eq_hessianSec g A (S.scalar t)
     (scalarSmoothOfSolution S t) hA
-  have e2 := CanonicalNeighborhood.iterCov_zeroTensor_two_eq_hessianSec g' B (S'.scalar t)
+  have e2 := Geometry.Operator.iterCov_zeroTensor_two_eq_hessianSec g' B (S'.scalar t)
     (scalarSmoothOfSolution S' t) hB
   rw [e1, e2] at key
   exact key

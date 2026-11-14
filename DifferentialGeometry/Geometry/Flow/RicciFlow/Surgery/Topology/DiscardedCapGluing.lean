@@ -20,7 +20,7 @@ variable {M Q D N Y : Type*} [TopologicalSpace M] [TopologicalSpace Q]
 
 abbrev DiscardedPieces :=
   {x : E.tubes.core // x ∉ E.retainedCore} ⊕
-    (Σ _b : {b : E.tubes.Boundary // E.capDiscarded b}, ThreeBall)
+    (Σ _b : {b : E.tubes.Boundary // E.capDiscarded b}, Manifold.ThreeBall)
 
 def discardedPieceMap : C(E.DiscardedPieces, D) :=
   ⟨Sum.elim E.discardedCoreInclusion (fun p => E.discardedCap p.1.1 p.1.2 p.2),
@@ -54,9 +54,9 @@ theorem discarded_map_ext {Z : Type*} {f g : D → Z}
   · exact hCap b x
 
 variable (fCore : C({x : E.tubes.core // x ∉ E.retainedCore}, Y))
-  (fCap : (b : {b : E.tubes.Boundary // E.capDiscarded b}) → C(ThreeBall, Y))
+  (fCap : (b : {b : E.tubes.Boundary // E.capDiscarded b}) → C(Manifold.ThreeBall, Y))
   (hboundary : ∀ (b : {b : E.tubes.Boundary // E.capDiscarded b}) (y : Sphere 2),
-    fCap b (sphereToThreeBall y) = fCore
+    fCap b (Manifold.sphereToThreeBall y) = fCore
       ⟨E.tubes.coreBoundarySphere b.1 (E.capping.attaching b.1 y),
         E.capDiscarded_coreBoundarySphere_not_mem_retainedCore b.1 b.2 _⟩)
 
@@ -68,7 +68,7 @@ include hboundary
 
 private theorem discardedCore_cap_compatible
     (x : {x : E.tubes.core // x ∉ E.retainedCore})
-    (b : {b : E.tubes.Boundary // E.capDiscarded b}) (y : ThreeBall)
+    (b : {b : E.tubes.Boundary // E.capDiscarded b}) (y : Manifold.ThreeBall)
     (hxy : E.discardedCoreInclusion x = E.discardedCap b.1 b.2 y) :
     fCore x = fCap b y := by
   have hmem : E.discardedCap b.1 b.2 y ∈
@@ -76,7 +76,7 @@ private theorem discardedCore_cap_compatible
     ⟨⟨x, hxy⟩, mem_range_self y⟩
   rw [E.discardedCoreInclusion_inter_discardedCap b.1 b.2] at hmem
   obtain ⟨z, hz⟩ := hmem
-  have hy : sphereToThreeBall z = y := (E.discardedCap_isEmbedding b.1 b.2).injective hz
+  have hy : Manifold.sphereToThreeBall z = y := (E.discardedCap_isEmbedding b.1 b.2).injective hz
   subst y
   have hx : x = ⟨E.tubes.coreBoundarySphere b.1 (E.capping.attaching b.1 z),
       E.capDiscarded_coreBoundarySphere_not_mem_retainedCore b.1 b.2 _⟩ :=
@@ -109,7 +109,7 @@ def discardedDesc [CompactSpace {x : E.tubes.core // x ∉ E.retainedCore}] [T2S
       (E.discardedPieceFunction_factorsThrough fCore fCap hboundary))
 
 @[simp] theorem discardedDesc_cap [CompactSpace {x : E.tubes.core // x ∉ E.retainedCore}] [T2Space D]
-    (b : {b : E.tubes.Boundary // E.capDiscarded b}) (x : ThreeBall) :
+    (b : {b : E.tubes.Boundary // E.capDiscarded b}) (x : Manifold.ThreeBall) :
     E.discardedDesc fCore fCap hboundary (E.discardedCap b.1 b.2 x) = fCap b x :=
   congrArg (fun f : C(E.DiscardedPieces, Y) => f (Sum.inr ⟨b, x⟩))
     (E.discardedPieceMap_isQuotientMap.lift_comp (E.discardedPieceFunction fCore fCap)
@@ -132,7 +132,7 @@ theorem exists_unique_continuousMap_discarded_of_boundary_eq
       ∀ b x, f (E.discardedCap b.1 b.2 x) = fCap b x := by
   let eCore := E.discardedCoreInclusion_isEmbedding.toHomeomorph
   let eCap : (b : {b : E.tubes.Boundary // E.capDiscarded b}) →
-      ThreeBall ≃ₜ Set.range (E.discardedCap b.1 b.2) :=
+      Manifold.ThreeBall ≃ₜ Set.range (E.discardedCap b.1 b.2) :=
     fun b => (E.discardedCap_isEmbedding b.1 b.2).toHomeomorph
   let ι := Unit ⊕ {b : E.tubes.Boundary // E.capDiscarded b}
   let s : ι → Set D := fun i =>
@@ -259,7 +259,7 @@ theorem exists_unique_continuousMap_discarded_of_boundary_eq
         rw [show eCore.symm ⟨E.discardedCoreInclusion y, mem_range_self y⟩ = y from by
           simp [eCore]]
       rw [hx, hg.1 y, hf]
-    · let y : ThreeBall := (eCap b).symm x
+    · let y : Manifold.ThreeBall := (eCap b).symm x
       have hxval : E.discardedCap b.1 b.2 y = (x : D) :=
         congrArg Subtype.val ((eCap b).apply_symm_apply x)
       have hx : x = ⟨E.discardedCap b.1 b.2 y, by simp [s]⟩ :=
@@ -297,15 +297,15 @@ variable {M Q D N Y : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   (E : CutCapTopology M Q D N)
   [CompactSpace {x : E.tubes.core // x ∉ E.retainedCore}] [T2Space D]
   (fCore : C({x : E.tubes.core // x ∉ E.retainedCore}, Y))
-  (fCap : (b : {b : E.tubes.Boundary // E.capDiscarded b}) → C(ThreeBall, Y))
+  (fCap : (b : {b : E.tubes.Boundary // E.capDiscarded b}) → C(Manifold.ThreeBall, Y))
   (hboundary : ∀ (b : {b : E.tubes.Boundary // E.capDiscarded b}) (s : Sphere 2),
-    fCap b (sphereToThreeBall s) = fCore
+    fCap b (Manifold.sphereToThreeBall s) = fCore
       ⟨E.tubes.coreBoundarySphere b.1 (E.capping.attaching b.1 s),
         E.capDiscarded_coreBoundarySphere_not_mem_retainedCore b.1 b.2 _⟩)
 
 theorem discardedDesc_injective_of_cap_intersections
     (hcore : Injective fCore) (hcap : ∀ b, Injective (fCap b))
-    (hinter : ∀ b, range fCore ∩ range (fCap b) = range (fCap b ∘ sphereToThreeBall))
+    (hinter : ∀ b, range fCore ∩ range (fCap b) = range (fCap b ∘ Manifold.sphereToThreeBall))
     (hdisj : Pairwise fun b c => Disjoint (range (fCap b)) (range (fCap c))) :
     Injective (E.discardedDesc fCore fCap hboundary) := by
   have hcover (x : D) : x ∈ range E.discardedCoreInclusion ∪
@@ -313,12 +313,12 @@ theorem discardedDesc_injective_of_cap_intersections
     rw [E.discardedCoreInclusion_union_discardedCaps]
     exact mem_univ _
   have hcross (x : {x : E.tubes.core // x ∉ E.retainedCore})
-      (b : {b : E.tubes.Boundary // E.capDiscarded b}) (y : ThreeBall)
+      (b : {b : E.tubes.Boundary // E.capDiscarded b}) (y : Manifold.ThreeBall)
       (hxy : fCore x = fCap b y) : E.discardedCoreInclusion x = E.discardedCap b.1 b.2 y := by
     have hy : fCap b y ∈ range fCore ∩ range (fCap b) := ⟨⟨x, hxy⟩, mem_range_self _⟩
     rw [hinter b] at hy
     obtain ⟨s, hs⟩ := hy
-    have hys : sphereToThreeBall s = y := hcap b hs
+    have hys : Manifold.sphereToThreeBall s = y := hcap b hs
     have hxs : x = ⟨E.tubes.coreBoundarySphere b.1 (E.capping.attaching b.1 s),
         E.capDiscarded_coreBoundarySphere_not_mem_retainedCore b.1 b.2 _⟩ := by
       apply hcore

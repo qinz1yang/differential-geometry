@@ -125,7 +125,7 @@ theorem spatialNeck_axial_displacement_le_pathELength
   have hscale := spatialNeckScale_pos h p W.scalar_pos
   rw [ENNReal.ofReal_mul (by positivity : 0 ≤ 11 / 12 * spatialNeckScale h p)]
   exact (mul_le_mul_of_nonneg_left
-    (unitCylinder_axial_length_lower_on_open (spatialNeckBuffer epsilon) hab hγ)
+    (Neck.unitCylinder_axial_length_lower_on_open (spatialNeckBuffer epsilon) hab hγ)
     (zero_le : 0 ≤ ENNReal.ofReal (11 / 12 * spatialNeckScale h p))).trans
       (spatialNeck_pathLength_bilipschitz W hsmall hγ hcore).1
 

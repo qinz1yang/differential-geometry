@@ -21,12 +21,12 @@ namespace SmoothCutCapTransition
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem isOpen_childCap_image_of_disjoint_boundary (c : ConnectedComponents Q.Carrier)
-    (b : E.ChildCapBoundary c) {W : Set ThreeBall} (hW : IsOpen W)
-    (hWi : W ⊆ (Set.range sphereToThreeBall)ᶜ) :
+    (b : E.ChildCapBoundary c) {W : Set Topology.Manifold.ThreeBall} (hW : IsOpen W)
+    (hWi : W ⊆ (Set.range Topology.Manifold.sphereToThreeBall)ᶜ) :
     IsOpen (E.childCap c b '' W) := by
-  let thisBall : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
-  let thisSmooth : IsManifold (𝓡∂ 3) ∞ ThreeBall := E.ballSmooth
-  have hInt : W ⊆ (𝓡∂ 3).interior ThreeBall := by
+  let thisBall : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
+  let thisSmooth : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
+  have hInt : W ⊆ (𝓡∂ 3).interior Topology.Manifold.ThreeBall := by
     intro x hx
     simp only [ModelWithCorners.interior, Set.mem_ofPred_eq]
     rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
@@ -63,7 +63,7 @@ noncomputable def childCapSeam (c : ConnectedComponents Q.Carrier) (b : E.ChildC
 
 theorem childCap_comp_sphereToThreeBall (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) :
-    (E.childCap c b).comp sphereToThreeBall =
+    (E.childCap c b).comp Topology.Manifold.sphereToThreeBall =
       (E.childCoreInclusion c).comp (E.childCapSeam c b) := by
   ext y
   exact congrArg Subtype.val (E.childCap_boundary_eq c b y)

@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 
@@ -35,12 +34,12 @@ theorem hcomp (H : FiniteVolumeHyperbolicModel.{u}) (k : ℕ) {ε : ℝ} (hε : 
         (∀ i : ℕ, i ≤ k → ∀ q ∈ E '' riemannianBallOf H.metric H.basepoint R,
           metricPullbackError H g' c f i q ≤ δ) →
         ∀ p ∈ riemannianBallOf H.metric H.basepoint R, metricPullbackError H g' c (f ∘ E) k p < ε := by
-  obtain ⟨δa, hδa, habs⟩ := ckComp_abstract (E := EuclideanSpace ℝ (Fin 3)) (I := 𝓡 3) k
+  obtain ⟨δa, hδa, habs⟩ := Geometry.Metric.Convergence.ckComp_abstract (E := EuclideanSpace ℝ (Fin 3)) (I := 𝓡 3) k
     (half_pos hε)
   refine ⟨min δa (1 / 2), lt_min hδa (by norm_num), ?_⟩
   intro N _ _ _ g' c f E R hEs hinjE hf hE hF p hp
   let U : TopologicalSpace.Opens H.Carrier :=
-    ⟨riemannianBallOf H.metric H.basepoint R, isOpen_riemannianBallOf H.metric H.basepoint R⟩
+    ⟨riemannianBallOf H.metric H.basepoint R, Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint R⟩
   have h0 : ∀ y ∈ (U : Set H.Carrier), metricPullbackError H H.metric 1 E 0 y < 1 := fun y hy =>
     lt_of_le_of_lt ((hE 0 (Nat.zero_le k) y hy).trans (min_le_right _ _)) (by norm_num)
   obtain ⟨Φ, hsrc, hΦE, hmf⟩ := exists_partialDiffeomorph_of_ckErr0 H E hEs U hinjE h0

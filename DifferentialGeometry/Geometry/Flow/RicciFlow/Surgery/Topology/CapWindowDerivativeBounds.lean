@@ -160,7 +160,7 @@ private theorem exists_standard_cap_window_jet_scalar_bounds
       ∀ z : standardCapWindow D,
         (∀ i ≤ 4, metricDerivNorm i g
           ((Q.val.metric T).restrictOpen (standardCapWindow D))
-          (StandardCap.metric.restrictOpen (standardCapWindow D)) z ≤ ε) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) z ≤ ε) →
         (∀ i ≤ 2, curvDerivNormSq i g z ≤ B) ∧ c ≤ metricScalarAt g z := by
   obtain ⟨ε₀, A₀, hε₀, hA₀, hjet₀⟩ :=
     StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens

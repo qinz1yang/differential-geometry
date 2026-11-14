@@ -43,7 +43,7 @@ theorem metricCInfConvergenceOnCompacts_of_pointed_pullback
     rintro _ ⟨x, hx, rfl⟩
     exact hsource i hx
   have heq (i : ℕ) : g i =
-      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.immersionInducedMetric (X.obj (f (i + N))).metric
+      Geometry.Metric.immersionInducedMetric (X.obj (f (i + N))).metric
         (DifferentialGeometry.CheegerGromovCompactness.pointedMaps_restrict_isSmoothEmbedding
           F e U (i + N) (hU i)).isImmersion := by
     apply SmoothRiemannianMetric.ext_inner
@@ -58,7 +58,7 @@ theorem metricCInfConvergenceOnCompacts_of_pointed_pullback
       have hc := mfderiv_comp_apply x hF hval z
       exact hc.trans (congrArg (mfderiv I I (F.map (i + N)) (x : L.M))
         (mfderiv_subtype_val_apply (I := I) U x z))
-    rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.immersionInducedMetric_inner]
+    rw [Geometry.Metric.immersionInducedMetric_inner]
     exact (hmetric i x v w).trans
       (congrArg₂ (fun v' w' => (X.obj (f (i + N))).metric.inner
         (F.map (i + N) (x : L.M)) v' w') (hd v) (hd w)).symm

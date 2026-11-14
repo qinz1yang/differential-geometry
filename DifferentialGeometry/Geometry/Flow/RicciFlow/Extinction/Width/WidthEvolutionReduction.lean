@@ -19,7 +19,6 @@ open scoped Topology ENNReal Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
-open Surgery.Topology
 
 universe u
 

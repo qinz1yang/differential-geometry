@@ -42,7 +42,7 @@ theorem riemannianBallOf_volume_pullbackMetricCross
   have hPhi : MeasurableEmbedding (Phi : M → N) :=
     Phi.toHomeomorph.toMeasurableEquiv.measurableEmbedding
   have hvolume :=
-    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.volumeMeasurePreserving_pullbackMetricCross
+    (Metric.Pullback.volumeMeasurePreserving_pullbackMetricCross
       g Phi).measure_preimage_emb hPhi
       (riemannianBallOf (I := J) g (Phi x) r)
   rw [DifferentialGeometry.Geometry.Metric.preimage_riemannianBallOf_pullbackMetricCross] at hvolume

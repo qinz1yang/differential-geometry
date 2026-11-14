@@ -296,7 +296,7 @@ theorem local_curvature_radius_gap_of_canonical_cutoff_records_with_spatial_witn
         (rs i hi).order = (records k i).order ∧
         (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
         (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
     {Ctime₀ : ℝ≥0} (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime₀)

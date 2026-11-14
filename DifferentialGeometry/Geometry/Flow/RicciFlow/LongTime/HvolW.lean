@@ -83,7 +83,7 @@ theorem core_image {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hy : x ∈ riemannianBallOf H.metric H.basepoint (α t)⁻¹ :=
     riemannianBallOf_mono _ _ (by linarith) hxD
   have hRn : (2 : ℝ) ≤ (α t)⁻¹ := by linarith
-  have hS : IsOpen (riemannianBallOf H.metric x 2) := isOpen_riemannianBallOf _ _ _
+  have hS : IsOpen (riemannianBallOf H.metric x 2) := Geometry.Metric.isOpen_riemannianBallOf _ _ _
   have hSR : riemannianBallOf H.metric x 2 ⊆ riemannianClosedBallOf H.metric x 2 :=
     fun z hz => by
       change riemannianEDistOf H.metric x z ≤ ENNReal.ofReal 2

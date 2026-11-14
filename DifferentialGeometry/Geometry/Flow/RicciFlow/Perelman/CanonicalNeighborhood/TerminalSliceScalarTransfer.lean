@@ -212,7 +212,7 @@ theorem terminal_slice_scalar_transfer {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     nlinarith only [hlam, hm, hnR0, heps'_pos.le]
   obtain ⟨t, ht⟩ := hK.elim_finite_subcover (ι := ↥K)
     (fun p : ↥K => riemannianBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) 1)
-    (fun p => isOpen_riemannianBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) 1)
+    (fun p => Geometry.Metric.isOpen_riemannianBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) (p : L.space.M) 1)
     (fun x hx => Set.mem_iUnion.mpr ⟨⟨x, hx⟩, by
       change riemannianEDistOf (I := ThreeSpaceModel) (B.solution.base.metric s) x x < ENNReal.ofReal 1
       rw [riemannianEDistOf_self]

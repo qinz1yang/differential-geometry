@@ -31,10 +31,10 @@ structure SmoothCutCapTransition (P Q D N : OrientedThreeStage.{u}) where
   core_boundary : (𝓡∂ 3).boundary trace.tubes.core =
     ⋃ b : trace.tubes.Boundary, Set.range (trace.tubes.coreBoundarySphere b)
   core_inclusion_smooth : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ trace.capping.coreInclusion
-  [ballCharts : ChartedSpace (EuclideanHalfSpace 3) ThreeBall]
-  [ballSmooth : IsManifold (𝓡∂ 3) ∞ ThreeBall]
-  ball_induced : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : ThreeBall → ThreeSpace)
-  ball_boundary : (𝓡∂ 3).boundary ThreeBall = Set.range sphereToThreeBall
+  [ballCharts : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall]
+  [ballSmooth : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall]
+  ball_induced : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace)
+  ball_boundary : (𝓡∂ 3).boundary Topology.Manifold.ThreeBall = Set.range Topology.Manifold.sphereToThreeBall
   cap_smooth : ∀ b, IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (trace.capping.cap b)
   attaching : ∀ _b : trace.tubes.Boundary, Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2
   attaching_eq : ∀ b, (attaching b : Sphere 2 → Sphere 2) = trace.capping.attaching b
@@ -49,13 +49,13 @@ structure SmoothCutCapTransition (P Q D N : OrientedThreeStage.{u}) where
             (mfderiv (𝓡∂ 3) ThreeModel trace.capping.coreInclusion x).toLinearMap hj))
         (P.orientation.orientation x.1) =
           N.orientation.orientation (trace.capping.coreInclusion x)
-  cap_positive : ∀ b, ∀ x : ThreeBall, (𝓡∂ 3).IsInteriorPoint x →
+  cap_positive : ∀ b, ∀ x : Topology.Manifold.ThreeBall, (𝓡∂ 3).IsInteriorPoint x →
     ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-        (Subtype.val : ThreeBall → ThreeSpace) x),
+        (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x),
     ∃ hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (trace.capping.cap b) x),
       Orientation.map (Fin 3)
         ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-          (Subtype.val : ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
+          (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
           (LinearEquiv.ofBijective
             (mfderiv (𝓡∂ 3) ThreeModel (trace.capping.cap b) x).toLinearMap hj))
         ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =

@@ -87,7 +87,7 @@ theorem riemannianEDistOf_map_le_two_mul (h : SmoothRiemannianMetric I N)
     have hlt : riemannianEDistOf h n x < ENNReal.ofReal R := by
       rw [← ENNReal.ofReal_toReal htop]
       exact (ENNReal.ofReal_lt_ofReal_iff hR0).mpr (by rw [hR]; linarith)
-    have hmain := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    have hmain := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
       h g j n x hR0 (by norm_num : (0 : ℝ) < 2) (by rw [hsrc]; exact subset_univ _)
       (fun z _ v => by
         have := hupper z v

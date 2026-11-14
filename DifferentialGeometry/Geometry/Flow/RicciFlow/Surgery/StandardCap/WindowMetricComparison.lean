@@ -31,8 +31,8 @@ theorem exists_uniform_window_flow_inner_bounds_of_local_curvature (K : ℝ) :
         nablaKRm04NormSqIntrinsic S 0 t x ≤ K) →
       ∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ‖x.val‖ < D →
       ∀ v : TangentSpace ThreeModel x,
-        (1/4:ℝ)*metric.inner x.val v v ≤ (S.base.metric t).inner x v v ∧
-        (S.base.metric t).inner x v v ≤ 4*metric.inner x.val v v := by
+        (1/4:ℝ)*StandardCap.metric.inner x.val v v ≤ (S.base.metric t).inner x v v ∧
+        (S.base.metric t).inner x v v ≤ 4*StandardCap.metric.inner x.val v v := by
   let τ := Real.log 2/(18*Real.sqrt K+1)
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hden : 0 < 18*Real.sqrt K+1 := by positivity
@@ -61,27 +61,27 @@ theorem exists_uniform_window_flow_inner_bounds_of_local_curvature (K : ℝ) :
   simp only [heq] at hb
   have hinit := w.window_inner_bounds hζ hx v
   rw [standardCapMetric_eq_metric] at hinit
-  change (1/2:ℝ)*metric.inner x.val v v ≤ w.windowMetric.inner x v v ∧
-    w.windowMetric.inner x v v ≤ (3/2:ℝ)*metric.inner x.val v v at hinit
+  change (1/2:ℝ)*StandardCap.metric.inner x.val v v ≤ w.windowMetric.inner x v v ∧
+    w.windowMetric.inner x v v ≤ (3/2:ℝ)*StandardCap.metric.inner x.val v v at hinit
   have htarg : 18*Real.sqrt K*t ≤ 18*Real.sqrt K*τ :=
     mul_le_mul_of_nonneg_left (ht.2.trans hθτ) (by positivity)
   have hplus : Real.exp (18*Real.sqrt K*t) ≤ 2 := (Real.exp_le_exp.mpr htarg).trans hexp
   have hminus : (1/2:ℝ) ≤ Real.exp (-(18*Real.sqrt K*t)) := by
     rw [Real.exp_neg]
     simpa only [one_div] using inv_anti₀ (Real.exp_pos _) hplus
-  have hn := metric_inner_self_nonneg metric x.val v
+  have hn := metric_inner_self_nonneg StandardCap.metric x.val v
   constructor
-  · have hmul := mul_le_mul hminus hinit.1 (by positivity : 0 ≤ (1/2:ℝ)*metric.inner x.val v v)
+  · have hmul := mul_le_mul hminus hinit.1 (by positivity : 0 ≤ (1/2:ℝ)*StandardCap.metric.inner x.val v v)
       (Real.exp_nonneg _)
     calc
-      (1/4:ℝ)*metric.inner x.val v v =
-          (1/2:ℝ)*((1/2:ℝ)*metric.inner x.val v v) := by ring
+      (1/4:ℝ)*StandardCap.metric.inner x.val v v =
+          (1/2:ℝ)*((1/2:ℝ)*StandardCap.metric.inner x.val v v) := by ring
       _ ≤ (S.base.metric t).inner x v v := hmul.trans hb.1
   · have hmul := mul_le_mul hplus hinit.2 (metric_inner_self_nonneg w.windowMetric x v) (by norm_num)
     calc
-      (S.base.metric t).inner x v v ≤ 2*((3/2:ℝ)*metric.inner x.val v v) := hb.2.trans hmul
-      _ = (3:ℝ)*metric.inner x.val v v := by ring
-      _ ≤ 4*metric.inner x.val v v :=
+      (S.base.metric t).inner x v v ≤ 2*((3/2:ℝ)*StandardCap.metric.inner x.val v v) := hb.2.trans hmul
+      _ = (3:ℝ)*StandardCap.metric.inner x.val v v := by ring
+      _ ≤ 4*StandardCap.metric.inner x.val v v :=
         mul_le_mul_of_nonneg_right (by norm_num : (3:ℝ) ≤ 4) hn
 
 end DifferentialGeometry.RicciFlow.StandardCap

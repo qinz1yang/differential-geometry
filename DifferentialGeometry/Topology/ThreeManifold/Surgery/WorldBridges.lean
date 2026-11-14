@@ -28,7 +28,7 @@ noncomputable def TangentOrientationSection.ofSmoothOrientation {M : Type u} [To
     TangentOrientationSection M :=
   TangentOrientationSection.ofManifoldOrientation
     (cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation ThreeModel M n)
-        finrank_threeSpace_eq_three)
+        Topology.Manifold.finrank_threeSpace_eq_three)
       (Classical.choose
         (DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
           ThreeModel o)))
@@ -120,14 +120,14 @@ theorem not_exists_levelPreserving_bufferedCylinder_to_tubeDomain (δ : ℝ) (h�
 private noncomputable def threeSpaceSmoothOrientation :
     DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel ThreeSpace :=
   DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation ThreeSpace
-    (Orientation.reindex ℝ ThreeSpace (finCongr finrank_threeSpace_eq_three).symm
+    (Orientation.reindex ℝ ThreeSpace (finCongr Topology.Manifold.finrank_threeSpace_eq_three).symm
       ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
 
 private noncomputable def sphereThreeSmoothOrientation :
     DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel (Sphere 3) :=
   DifferentialGeometry.Topology.Manifold.smoothOrientationOfManifoldOrientation ThreeModel
     (cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation ThreeModel (Sphere 3) n)
-        finrank_threeSpace_eq_three.symm)
+        Topology.Manifold.finrank_threeSpace_eq_three.symm)
       (DifferentialGeometry.sphereOrientation 3 (by decide)))
 
 theorem nonempty_orientedThreeStage : Nonempty OrientedThreeStage.{0} :=
@@ -155,11 +155,11 @@ theorem TangentOrientationSection.ofSmoothOrientation_apply
     (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel M) (x : M) :
     (TangentOrientationSection.ofSmoothOrientation o).orientation x =
       Orientation.reindex ℝ (TangentSpace ThreeModel x)
-        (finCongr finrank_threeSpace_eq_three) (o.val x) := by
+        (finCongr Topology.Manifold.finrank_threeSpace_eq_three) (o.val x) := by
   unfold TangentOrientationSection.ofSmoothOrientation
-  rw [TangentOrientationSection.ofManifoldOrientation_apply, manifoldOrientation_cast_orientation]
+  rw [TangentOrientationSection.ofManifoldOrientation_apply, Topology.Manifold.manifoldOrientation_cast_orientation]
   exact congrArg
-    (Orientation.reindex ℝ (TangentSpace ThreeModel x) (finCongr finrank_threeSpace_eq_three))
+    (Orientation.reindex ℝ (TangentSpace ThreeModel x) (finCongr Topology.Manifold.finrank_threeSpace_eq_three))
     (congrFun (Classical.choose_spec
       (DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
         ThreeModel o)) x)

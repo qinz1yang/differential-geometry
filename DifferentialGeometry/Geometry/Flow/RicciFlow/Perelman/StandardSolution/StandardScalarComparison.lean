@@ -20,7 +20,7 @@ theorem exists_uniform_scalar_bound_of_standard_metric_close_on_opens
       ∀ (U : Opens StandardScalarComparison.E3) (g : SmoothRiemannianMetric (𝓡 3) U)
         (S : StandardSolution) (τ : ℝ), τ ∈ Icc 0 θ → ∀ x : U,
         (∀ j ≤ 2, metricDerivNorm j g ((S.val.metric τ).restrictOpen U)
-          (metric.restrictOpen U) x ≤ ε) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ ε) →
         |metricScalarAt g x| ≤ A := by
   obtain ⟨ε, P, hε, hP, hcurv⟩ :=
     exists_uniform_curvature_bound_of_standard_metric_close_on_opens θ hθ hθ1
@@ -39,7 +39,7 @@ theorem exists_uniform_scalar_lower_bound_of_standard_metric_close_on_opens
       ∀ (U : Opens StandardScalarComparison.E3) (g : SmoothRiemannianMetric (𝓡 3) U)
         (S : StandardSolution) (t : ℝ), t ∈ Icc 0 θ → ∀ x : U,
         (∀ j ≤ 2, metricDerivNorm j g ((S.val.metric t).restrictOpen U)
-          (metric.restrictOpen U) x ≤ ε) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ ε) →
         1 / 2 ≤ metricScalarAt g x := by
   obtain ⟨ε,hε,hcomparison⟩ := exists_uniform_standard_metric_scalar_lower_comparison θ hθ hθ1
   refine ⟨ε,hε,?_⟩

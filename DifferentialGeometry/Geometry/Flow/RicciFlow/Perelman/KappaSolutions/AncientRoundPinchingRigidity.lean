@@ -79,7 +79,7 @@ theorem ancient_sphericalSpaceFormFlow_of_backward_pinching
     refine hRm.trans ?_
     simp only [SolutionOn.family, sub_zero, div_mul_eq_div_div]
     ring
-  obtain ⟨D, e, hQ⟩ := exists_roundSphereQuotient_metric hcompact hconn
+  obtain ⟨D, e, hQ⟩ := Metric.exists_roundSphereQuotient_metric hcompact hconn
     (inferInstance : I.Boundaryless) hdim (F.S.family.metric 0) k hk hsec
   refine ⟨T, hT, D, e, fun t ht => ?_⟩
   apply SmoothRiemannianMetric.ext_inner

@@ -733,7 +733,7 @@ theorem ksw_of_pickedBall {θ₀ β : ℝ} (hθβ : θ₀ ≤ β) (hK : KappaSca
               metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro ε hεle κ C1 C2 hκ Ctime Cgrad Cg hCg phi hphi η₃ Lc hη₃ hLc
   obtain ⟨Cbirth, hCb, hmain⟩ := hK hεle κ C1 C2 hκ Ctime Cgrad Cg hCg hphi hη₃ hLc
   refine ⟨Cbirth, hCb, fun A Dd hA hDd => ?_⟩

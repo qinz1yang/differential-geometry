@@ -794,7 +794,7 @@ private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_grow
       Tendsto (fun i => (parameters i).modelRadius) atTop atTop →
       (∀ i, max ⌈eps⁻¹⌉₊ 4 + 2 ≤ (parameters i).modelOrder) →
       Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) →
-      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric (((records i j).static b).witness.cap z)) →
       ∀ q₀ a₀ a : ℝ, 0 < q₀ → 0 < a₀ → 0 < a →
@@ -899,7 +899,7 @@ private theorem exists_buffered_backward_traces_of_scalar_derivative_contacts :
       Tendsto (fun i => (parameters i).modelRadius) atTop atTop →
       (∀ i, max ⌈eps⁻¹⌉₊ 4 + 2 ≤ (parameters i).modelOrder) →
       Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) →
-      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric (((records i j).static b).witness.cap z)) →
       ∀ q₀ a₀ a : ℝ, 0 < q₀ → 0 < a₀ → 0 < a →
@@ -1027,7 +1027,7 @@ private theorem exists_scalar_escape_radius_with_buffered_backward_traces_of_con
       Tendsto (fun i => (parameters i).modelRadius) atTop atTop →
       (∀ i, max ⌈eps⁻¹⌉₊ 4 + 2 ≤ (parameters i).modelOrder) →
       Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) →
-      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric (((records i j).static b).witness.cap z)) →
       ∀ q₀ a₀ a : ℝ, 0 < q₀ → 0 < a₀ → 0 < a →
@@ -1153,7 +1153,7 @@ theorem RetainedCoreHistory.exists_normalized_pointed_convergence_at_scalar_esca
       Tendsto (fun i => (parameters i).modelRadius) atTop atTop →
       (∀ i, max ⌈eps⁻¹⌉₊ 4 + 2 ≤ (parameters i).modelOrder) →
       Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) →
-      (∀ i j, j.succ ≤ (Fin.last (H i).eventCount) → ∀ (b : ((H i).toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      (∀ i j, j.succ ≤ (Fin.last (H i).eventCount) → ∀ (b : ((H i).toHistory.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric (((records i j).static b).witness.cap z)) →
       ∀ q₀ a₀ a : ℝ, 0 < q₀ → 0 < a₀ → 0 < a →
@@ -2158,7 +2158,7 @@ abbrev TestedPointedConvergenceBody (C : ℝ≥0) (eps : ℝ) : Prop :=
       Tendsto (fun i => (parameters i).modelRadius) atTop atTop →
       (∀ i, max ⌈eps⁻¹⌉₊ 4 + 2 ≤ (parameters i).modelOrder) →
       Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) →
-      (∀ i j, j.succ ≤ (Fin.last (H i).eventCount) → ∀ (b : ((H i).toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      (∀ i j, j.succ ≤ (Fin.last (H i).eventCount) → ∀ (b : ((H i).toHistory.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric (((records i j).static b).witness.cap z)) →
       ∀ q₀ a₀ a : ℝ, 0 < q₀ → 0 < a₀ → 0 < a →
@@ -2331,7 +2331,7 @@ abbrev CompatibleScalarEscapeBody (C : ℝ≥0) (eps : ℝ) : Prop :=
       Tendsto (fun i => (parameters i).modelRadius) atTop atTop →
       (∀ i, max ⌈eps⁻¹⌉₊ 4 + 2 ≤ (parameters i).modelOrder) →
       Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) →
-      (∀ i j, j.succ ≤ (Fin.last (H i).eventCount) → ∀ (b : ((H i).toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      (∀ i j, j.succ ≤ (Fin.last (H i).eventCount) → ∀ (b : ((H i).toHistory.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric (((records i j).static b).witness.cap z)) →
       ∀ q₀ a₀ a : ℝ, 0 < q₀ → 0 < a₀ → 0 < a →

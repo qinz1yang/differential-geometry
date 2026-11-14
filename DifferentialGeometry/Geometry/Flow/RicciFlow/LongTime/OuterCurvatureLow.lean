@@ -133,7 +133,7 @@ theorem sectionalBoundedBelow_of_metricComparison {P : OrientedThreeStage.{u}} {
     rw [h0] at hbd
     have := Real.sqrt_le_left (hCpos i).le |>.mp hbd
     exact this
-  have hsecq := DifferentialGeometry.RicciFlow.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+  have hsecq := Geometry.Curvature.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
     (I := 𝓡 3) q' z hbd'
   rw [Real.sqrt_sq (hCpos i).le] at hsecq
   refine ((hiff _).mp hsecq).mono ?_

@@ -639,7 +639,7 @@ theorem riemannianEDistOf_le_integral_curveSpeed (g : SmoothRiemannianMetric I Q
 omit connectedQ in
 private theorem loopLength_le_riemannianCurveVariation_aux (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 ≤
+    CurveVariation.riemannianCurveLength g (loopLift γ) 0 1 ≤
       ENNReal.ofReal (loopLength g γ) := by
   obtain ⟨L, hL⟩ := hlip
   have hlip' : IsLipschitzLoop g γ := ⟨L, hL⟩
@@ -715,7 +715,7 @@ omit connectedQ in
 private theorem ofReal_loopLength_le_riemannianCurveVariation_aux (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
     ENNReal.ofReal (loopLength g γ) ≤
-      DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 := by
+      CurveVariation.riemannianCurveLength g (loopLift γ) 0 1 := by
   let : RiemannianBundle (TangentSpace I : Q → Type _) :=
     ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
   let : PseudoEMetricSpace Q := .ofRiemannianMetric I Q
@@ -769,7 +769,7 @@ private theorem ofReal_loopLength_le_riemannianCurveVariation_aux (g : SmoothRie
     _ = eVariationOn (loopLift γ) (Icc (0 : ℝ) 1) :=
         ENNReal.ofReal_toReal
           (DifferentialGeometry.Analysis.eVariationOn_Icc_ne_top_of_lipschitz hlift 0 1)
-    _ = DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 := rfl
+    _ = CurveVariation.riemannianCurveLength g (loopLift γ) 0 1 := rfl
 
 
 end DifferentialGeometry.Geometry.Metric.CurveVariation

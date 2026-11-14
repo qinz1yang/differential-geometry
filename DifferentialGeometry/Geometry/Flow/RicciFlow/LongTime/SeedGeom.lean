@@ -70,7 +70,7 @@ theorem edist_le_two (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have hy' : riemannianEDistOf H.metric H.basepoint y < ENNReal.ofReal R'' :=
     lt_of_eq_of_lt (ENNReal.ofReal_toReal hdtop).symm
       ((ENNReal.ofReal_lt_ofReal_iff hR''0).mpr (by rw [hR'']; linarith))
-  have key := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+  have key := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
     H.metric gb Φ H.basepoint y hR''0 (by norm_num : (0 : ℝ) < 2) hsource hupper hy'
   rw [hΦ] at key
   exact key

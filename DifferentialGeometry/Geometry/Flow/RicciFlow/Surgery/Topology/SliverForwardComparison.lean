@@ -246,7 +246,7 @@ theorem riemannianBallOf_subset_of_forall_riemannNorm_le {K t₀ t t₁ t₂ : �
     (p : P.Carrier) (r : ℝ) :
     riemannianBallOf (G.flow.base.metric t₁) p r ⊆
       riemannianBallOf (G.flow.base.metric t₂) p (Real.sqrt (Real.exp 1) * r) :=
-  DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul _ _ p (Real.exp_pos 1)
+  Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul _ _ p (Real.exp_pos 1)
     (fun q _ v => G.metric_inner_le_exp_one_mul_of_forall_riemannNorm_le hK ht₀ hts hη h
       h₂ h₁ q v)
 

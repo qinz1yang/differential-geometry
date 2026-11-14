@@ -46,7 +46,7 @@ theorem exists_uniform_parabolically_controlled_incoming_ball_or_recent_cap
       s - θ / Q < H.time j.succ) →
     ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
     (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records j).static b).neck.scale / 2 ≤
           metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z)) →
     H.time first ≤ s - θ / Q →
@@ -81,7 +81,7 @@ theorem exists_uniform_parabolically_controlled_incoming_ball_or_recent_cap
         IsCompact (riemannianClosedBallOf (S.base.metric s) p (α / Real.sqrt Q))) ∨
       ∃ y ∈ K, ∃ (j : Fin H.eventCount), first ≤ j.castSucc ∧
         ∃ (hl : j.succ ≤ last) (A : BackwardPointTrace H j.succ last hl y.val)
-          (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+          (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           ¬ Nonempty (BackwardPointTrace H first last hle y.val) ∧
           (H.event j).transition.trace.presentation ((H.event j).transition.trace.capping.cap b.val z) =
             Sum.inl (A.point j.succ le_rfl hl) ∧
@@ -138,7 +138,7 @@ theorem exists_uniform_parabolically_controlled_ball_or_recent_cap_of_spatial_rm
       s - θ / Q < H.time j.succ) →
     ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
     (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records j).static b).neck.scale / 2 ≤
           metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z)) →
     H.time first ≤ s - θ / Q →
@@ -172,7 +172,7 @@ theorem exists_uniform_parabolically_controlled_ball_or_recent_cap_of_spatial_rm
         IsCompact (riemannianClosedBallOf (S.base.metric s) p (α * r / 4))) ∨
       ∃ y ∈ K, ∃ (j : Fin H.eventCount), first ≤ j.castSucc ∧
         ∃ (hl : j.succ ≤ last) (A : BackwardPointTrace H j.succ last hl y.val)
-          (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+          (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           ¬ Nonempty (BackwardPointTrace H first last hle y.val) ∧
           (H.event j).transition.trace.presentation ((H.event j).transition.trace.capping.cap b.val z) =
             Sum.inl (A.point j.succ le_rfl hl) ∧
@@ -258,7 +258,7 @@ theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
       s - θ / Q < H.time j.succ) →
     ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
     (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records j).static b).neck.scale / 2 ≤
           metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z)) →
     D + 1 ≤ parameters.modelRadius → ⌈eps⁻¹⌉₊ + 2 ≤ parameters.modelOrder →

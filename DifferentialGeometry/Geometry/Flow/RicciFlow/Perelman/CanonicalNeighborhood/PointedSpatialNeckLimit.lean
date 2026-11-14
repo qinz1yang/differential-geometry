@@ -39,7 +39,7 @@ theorem exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball
   have htol : neckModelTolerance alpha < alpha :=
     (neckModelTolerance_le_smallness alpha).trans_lt
       (backgroundJetSmallness_ceil_lt_self _ ha hsmall)
-  obtain ⟨D, hD, hdiam⟩ := exists_uniform_spatial_neck_image_radius.{u}
+  obtain ⟨D, hD, hdiam⟩ := Geometry.Neck.exists_uniform_spatial_neck_image_radius.{u}
     (neckModelTolerance_pos ha) htol
   refine ⟨4 * D, by positivity, ?_⟩
   intro X f L maps C hcanonical x hQ R hR hcompact hsep hnecks
@@ -97,7 +97,7 @@ theorem exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball
         (maps.partialDiffeomorph n x) (D / Real.sqrt (q n)) :=
       (ENNReal.mul_le_mul_iff_right (ne_of_gt (ENNReal.ofReal_pos.mpr hsqrt))
         ENNReal.ofReal_ne_top).mp (hscale.trans_eq hcoef.symm)
-    obtain ⟨htarget, hinK⟩ := KappaSolutions.inverse_mem_closedBall_of_metric_lower
+    obtain ⟨htarget, hinK⟩ := Geometry.Metric.Comparison.inverse_mem_closedBall_of_metric_lower
       L.metric (X.obj (f n)).metric (maps.partialDiffeomorph n) x
       hR (by norm_num : (0 : ℝ) < 2) hbufn hcompact hKn hquad (nk.map y) hball
     exact ⟨(maps.partialDiffeomorph n).symm (nk.map y), hinK,

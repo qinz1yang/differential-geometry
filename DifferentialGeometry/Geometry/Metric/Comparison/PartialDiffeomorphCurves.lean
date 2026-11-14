@@ -65,7 +65,7 @@ theorem lipschitzOnWith_comp_of_metric_upper
       change riemannianEDistOf h y w ≤ ENNReal.ofReal (R / 4)
       rw [hhedist, edist_dist]
       exact ENNReal.ofReal_le_ofReal (by simpa only [dist_comm] using (Metric.mem_ball.mp hw).le)
-    have hbound := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
+    have hbound := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
       h g Φ y z w (by positivity : 0 ≤ R / 4) (by linarith : 3 * (R / 4) < R)
       hL (fun x hx => hsource (hRV (hball x hx)))
       (fun x hx => hupper x (hRV (hball x hx))) hzball hwball

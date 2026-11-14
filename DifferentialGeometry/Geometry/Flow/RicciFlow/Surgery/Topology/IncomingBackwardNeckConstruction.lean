@@ -249,7 +249,7 @@ private theorem footprint_lift_isSmoothEmbedding
     (hΦ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Φ)
     (hmap : H.backwardSurvivorFootprintMap first i hle K ∘ Φ = N.chart) :
     IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ Φ := by
-  apply Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hΦ
+  apply Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hΦ
   intro x y hxy
   apply N.chart_smooth.isEmbedding.injective
   rw [← hmap]

@@ -124,7 +124,7 @@ theorem exists_pointed_extension_time_jets_on_closed_window
       CanonicalNeighborhood.FiniteHorn.exists_closedWindow_metric_time_fields
         (sourceFlow Phi i (hsrc i) (htgt i)) (isSolutionOn_sourceFlow Phi i (hsrc i) (htgt i))
         hac hcb hslab hreg
-    exact exists_bump_metric_time_jets_of_tower R (sourceOpen Phi i)
+    exact Geometry.Metric.exists_bump_metric_time_jets_of_tower R (sourceOpen Phi i)
       (sourceMetric Phi hsrc htgt i) A hA0 (Icc c b) (fun q t ht x => (hA q t ht x).2)
       (bf.chi i) (bf.chi_smooth i) (bf.chi_mem_Icc i) (bf.chi_support i)
   choose B hB0 hB using hBi

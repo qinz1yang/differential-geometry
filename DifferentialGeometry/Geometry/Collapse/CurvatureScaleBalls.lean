@@ -121,7 +121,7 @@ theorem exists_pos_le_curvatureRadius [CompactSpace M] (g : SmoothRiemannianMetr
     exact ENNReal.ofReal_pos.mpr (hr0 p)
   obtain ⟨t, -, ht⟩ := isCompact_univ.elim_nhds_subcover
     (fun p : M => riemannianBallOf g p (r p))
-    (fun p _ => (isOpen_riemannianBallOf g p (r p)).mem_nhds (hself p))
+    (fun p _ => (Metric.isOpen_riemannianBallOf g p (r p)).mem_nhds (hself p))
   rcases t.eq_empty_or_nonempty with hempty | hne
   · refine ⟨1, one_pos, fun p => ?_⟩
     have hp := ht (mem_univ p)
@@ -146,7 +146,7 @@ theorem sectionalBoundedBelowAt_scaleMetric_iff {c : ℝ} (hc : 0 < c)
     rw [heq] at h1
     exact le_of_mul_le_mul_left h1 hc
   · intro h
-    have h1 := DifferentialGeometry.RicciFlow.sectionalBoundedBelowAt_scaleMetric h c hc
+    have h1 := Curvature.sectionalBoundedBelowAt_scaleMetric h c hc
     rwa [mul_div_cancel_right₀ K hc.ne'] at h1
 
 omit [SigmaCompactSpace M] in

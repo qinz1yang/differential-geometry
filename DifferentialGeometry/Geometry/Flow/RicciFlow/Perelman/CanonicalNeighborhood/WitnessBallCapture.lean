@@ -62,7 +62,7 @@ theorem witnessSourceBallCapture_on_window
       W.comparison.buffered_ball_subset
   have hcapture : riemannianClosedBallOf (I := I) (witnessGhat (I := I) W s)
       (W.embedding W.model.basepoint) 1 ⊆ (W.embedding : W.model.M → M) '' B := by
-    apply closedBall_subset_image_of_metric_lower (W.model.S.base.metric 0)
+    apply Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower (W.model.S.base.metric 0)
       (witnessGhat (I := I) W s) W.embedding W.model.basepoint
       (L := (3 / 2 : ℝ)) (by norm_num) (by norm_num) (by norm_num) hBcompact hBsource
     intro y hy v

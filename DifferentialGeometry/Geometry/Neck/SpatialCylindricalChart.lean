@@ -129,7 +129,7 @@ theorem SpatialNeck.cylindricalChart_metricCloseOn (nk : SpatialNeck g eps p) :
     (cylinderReference_zero_eq_round nk.cylinder).symm
   change metricDerivNorm a G _ _ z ≤ eps
   rw [href, ← tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm,
-    herror, KappaSolutions.tensor02CovDerivNormWith_restrictOpen0S]
+    herror, Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S]
   apply nk.comparison.close a 0 _ 0 (by simp) z.val z.property
   have hinv : (2 : ℝ) ≤ eps⁻¹ := by
     rw [inv_eq_one_div]

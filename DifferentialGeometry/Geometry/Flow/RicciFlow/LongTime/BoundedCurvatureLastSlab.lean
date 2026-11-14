@@ -70,7 +70,7 @@ theorem ObservedHistory.boundedCurvatureAtDistance_of_openSliceDichotomy_lastSla
                     metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                         ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)) Ξ hΞ)
                       ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                      (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
+                      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
     ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ σ' : ℝ, σ' < 0 → ∀ Dw : ℝ, 0 < Dw →
       ∀ᶠ n in atTop,
       ∀ x₁ ∈ riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ

@@ -334,7 +334,7 @@ private theorem exists_cap_capture_of_ball_point_without_trace_of_comparison
     (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
     (H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj) y' z'
     (fun w hw => htr w hw) hyz
-  have hsub := riemannianBallOf_subset_of_inner_le_mul
+  have hsub := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul
     ((H.toHistory.stageMetric (H.toHistory.activeStage t) t).restrictOpen
       (H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj))
     (H.toHistory.backwardSurvivorInitialMetric j.succ (H.toHistory.activeStage t) hlj j.succ

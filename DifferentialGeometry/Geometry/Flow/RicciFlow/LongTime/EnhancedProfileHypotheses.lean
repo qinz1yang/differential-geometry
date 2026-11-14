@@ -46,7 +46,7 @@ def linkedCanonicalWindow_O2 (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
       S.neck.scale * E.outputMetric.inner (S.window x)
         (mfderiv ThreeModel ThreeModel S.window x v)
         (mfderiv ThreeModel ThreeModel S.window x z)) ∧
-    (∀ z : ThreeBall, ∃ x : standardCapWindow D,
+    (∀ z : Manifold.ThreeBall, ∃ x : standardCapWindow D,
       ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
       S.window x = S.inclusion (S.witness.cap z)) ∧
     δ' ≤ S.delta ∧ 2 * ⌊δ'⁻¹⌋₊ ≤ k
@@ -138,7 +138,7 @@ theorem late_window_datum (Hp : DifferentialGeometry.RicciFlow.LongTime.Analytic
               (((Hp.records n i).static b).window x)
               (mfderiv ThreeModel ThreeModel ((Hp.records n i).static b).window x v)
               (mfderiv ThreeModel ThreeModel ((Hp.records n i).static b).window x z)) ∧
-        (∀ z : ThreeBall, ∃ x : standardCapWindow Hp.parameters.modelRadius,
+        (∀ z : Manifold.ThreeBall, ∃ x : standardCapWindow Hp.parameters.modelRadius,
           ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
           ((Hp.records n i).static b).window x =
             ((Hp.records n i).static b).inclusion (((Hp.records n i).static b).witness.cap z)) ∧

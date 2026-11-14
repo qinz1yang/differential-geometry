@@ -123,11 +123,11 @@ theorem preservesTangentOrientation_euclideanTranslationDiffeomorph
     (euclideanTranslationDiffeomorph v x)
 
 theorem localClassTransport_threeSpace (o : TangentOrientationSection ThreeSpace) :
-    localClassTransport o :=
+    ThreeManifold.localClassTransport o :=
   DifferentialGeometry.Topology.localClassTransport_of_preconnectedSpace o
 
 theorem localClassRealizationLocallyConstant_threeSpace (o : TangentOrientationSection ThreeSpace) :
-    localClassRealizationLocallyConstant o :=
+    ThreeManifold.localClassRealizationLocallyConstant o :=
   DifferentialGeometry.Topology.localClassRealizationLocallyConstant_of_preconnectedSpace o
 
 end DifferentialGeometry.Topology.Manifold

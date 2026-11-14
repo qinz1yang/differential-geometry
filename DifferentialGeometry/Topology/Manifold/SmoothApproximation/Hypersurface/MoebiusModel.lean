@@ -124,7 +124,7 @@ theorem moebiusHalf_coe (s : ℝ) :
 theorem moebiusHalf_moebiusHalf (v : AddCircle (1 : ℝ)) : moebiusHalf (moebiusHalf v) = v := by
   obtain ⟨s, rfl⟩ := QuotientAddGroup.mk_surjective v
   change ((s + 1 / 2 + 1 / 2 : ℝ) : AddCircle (1 : ℝ)) = (s : AddCircle (1 : ℝ))
-  have h := DifferentialGeometry.RicciFlow.Extinction.CurveShortening.coe_add_intCast_period s 1
+  have h := VectorField.coe_add_intCast_period s 1
   rw [show s + 1 / 2 + 1 / 2 = s + ((1 : ℤ) : ℝ) by push_cast; ring]
   exact h
 
@@ -149,11 +149,11 @@ theorem coe_eq_or_moebiusHalf_of_two_mul {s s' : ℝ} {n : ℤ} (h : 2 * s' = 2 
   · left
     refine ⟨?_, ⟨m, by ring⟩⟩
     rw [show s' = s + ((m : ℤ) : ℝ) by push_cast at h; linarith]
-    exact DifferentialGeometry.RicciFlow.Extinction.CurveShortening.coe_add_intCast_period s m
+    exact VectorField.coe_add_intCast_period s m
   · right
     refine ⟨?_, ⟨m, rfl⟩⟩
     rw [moebiusHalf_coe, show s' = s + 1 / 2 + ((m : ℤ) : ℝ) by push_cast at h; linarith]
-    exact DifferentialGeometry.RicciFlow.Extinction.CurveShortening.coe_add_intCast_period _ m
+    exact VectorField.coe_add_intCast_period _ m
 
 theorem moebiusTube_inj {p q : AddCircle (1 : ℝ) × ℝ} (h : moebiusTube p = moebiusTube q) :
     q = p ∨ q = (moebiusHalf p.1, -p.2) := by
@@ -207,7 +207,7 @@ theorem moebiusDouble_eq_iff {v w : AddCircle (1 : ℝ)} :
     · have h2 := congrArg moebiusDouble h
       rw [moebiusDouble_coe, moebiusHalf_coe, moebiusDouble_coe] at h2
       rw [h2, show 2 * (s + 1 / 2) = 2 * s + ((1 : ℤ) : ℝ) by push_cast; ring]
-      exact (DifferentialGeometry.RicciFlow.Extinction.CurveShortening.coe_add_intCast_period _ 1).symm
+      exact (VectorField.coe_add_intCast_period _ 1).symm
 
 section Smooth
 

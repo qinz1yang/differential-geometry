@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.SphereSeparation.PathCrossing
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 
@@ -362,7 +361,6 @@ open Bundle Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness
 
 open Geometry.Curvature

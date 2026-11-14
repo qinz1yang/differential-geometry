@@ -65,18 +65,18 @@ universe u
 theorem norm_le_add_of_quad_edist_window (W : TopologicalSpace.Opens ThreeSpace)
     (g : SmoothRiemannianMetric ThreeModel W)
     (hu : ∀ (x : W) (v : TangentSpace ThreeModel x),
-      StandardCap.metric.inner x.val v v ≤ 4 * g.inner x v v)
+      Geometry.Neck.StandardCap.metric.inner x.val v v ≤ 4 * g.inner x v v)
     {z y : W} {a : ℝ} (ha : 0 ≤ a)
     (hzy : riemannianEDistOf (I := ThreeModel) g z y ≤ ENNReal.ofReal a) :
     ‖y.val‖ ≤ ‖z.val‖ + 2 * a := by
   have hrestr := edistOf_le_of_quad (I := ThreeModel) g
-    (StandardCap.metric.restrictOpen (I := ThreeModel) W) (c := 4) (by norm_num) hu z y
-  have hamb := riemannianEDistOf_le_restrictOpen (I := ThreeModel) StandardCap.metric W z y
-  have hrad := StandardCap.radial_difference_le_edist z.val y.val
+    (Geometry.Neck.StandardCap.metric.restrictOpen (I := ThreeModel) W) (c := 4) (by norm_num) hu z y
+  have hamb := riemannianEDistOf_le_restrictOpen (I := ThreeModel) Geometry.Neck.StandardCap.metric W z y
+  have hrad := Geometry.Neck.StandardCap.radial_difference_le_edist z.val y.val
   have hs4 : Real.sqrt 4 = 2 := by
     rw [show (4 : ℝ) = 2 ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
-  have hmul : riemannianEDistOf (I := ThreeModel) StandardCap.metric z.val y.val ≤
+  have hmul : riemannianEDistOf (I := ThreeModel) Geometry.Neck.StandardCap.metric z.val y.val ≤
       ENNReal.ofReal (2 * a) := by
     refine hamb.trans (hrestr.trans ?_)
     rw [hs4, ENNReal.ofReal_mul (by norm_num)]
@@ -91,7 +91,7 @@ theorem ball_subset_image_window {N : Type u} [TopologicalSpace N] [ChartedSpace
     (φ : standardCapWindow D → N) (hφ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ φ)
     (hinj : Function.Injective φ)
     (hcmp : ∀ w : standardCapWindow D, ‖w.val‖ < D → ∀ v : TangentSpace ThreeModel w,
-      StandardCap.metric.inner w.val v v ≤
+      Geometry.Neck.StandardCap.metric.inner w.val v v ≤
         4 * h.inner (φ w) (mfderiv ThreeModel ThreeModel φ w v) (mfderiv ThreeModel ThreeModel φ w v))
     (z0 : standardCapWindow D) {a : ℝ} (ha : 0 < a) (hroom : ‖z0.val‖ + 2 * a < D) :
     riemannianBallOf h (φ z0) a ⊆ φ '' {w | ‖w.val‖ < ‖z0.val‖ + 2 * a} := by
@@ -126,7 +126,7 @@ theorem ball_subset_image_window {N : Type u} [TopologicalSpace N] [ChartedSpace
     rfl
   let g' : SmoothRiemannianMetric ThreeModel W := localPullMetric h φ' hφ'
   have hcmp' : ∀ (x : W) (v : TangentSpace ThreeModel x),
-      StandardCap.metric.inner x.val v v ≤ 4 * g'.inner x v v := by
+      Geometry.Neck.StandardCap.metric.inner x.val v v ≤ 4 * g'.inner x v v := by
     intro x v
     have hxD : ‖(inc x).val‖ < D := by
       have hx := x.2

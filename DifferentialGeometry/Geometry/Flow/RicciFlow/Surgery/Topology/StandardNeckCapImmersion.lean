@@ -382,14 +382,14 @@ private theorem stereographicSymm_capStereoEquiv_coe (v : CapE3) :
         (q + 4)⁻¹ • (4 : ℝ) • capE4Embed (capScaleFactor • v) +
           (q + 4)⁻¹ • (q - 4) • (capPole : CapE4)) hnorm).trans hpoint))
 
-private theorem standardNeckCapFun_false_eq_stereographic (v : ThreeBall) :
+private theorem standardNeckCapFun_false_eq_stereographic (v : Topology.Manifold.ThreeBall) :
     ((stereographic' 3 capPole).symm (capStereoEquiv (v : CapE3)) : CapS3) =
       standardNeckCapFun false v := by
   apply Subtype.ext
   rw [standardNeckCapFun_val_eq_ambient]
   exact stereographicSymm_capStereoEquiv_coe (v : CapE3)
 
-private theorem standardNeckCapFun_true_eq_stereographic (v : ThreeBall) :
+private theorem standardNeckCapFun_true_eq_stereographic (v : Topology.Manifold.ThreeBall) :
     ((stereographic' 3 capPoleTrue).symm (capStereoEquivTrue (v : CapE3)) : CapS3) =
       standardNeckCapFun true v := by
   apply Subtype.ext
@@ -455,7 +455,7 @@ theorem standardNeckCapFun_isSmoothEmbedding (side : Bool) :
   ⟨standardNeckCapIsImmersion side, isEmbedding_standardNeckCapFun side⟩
 
 theorem standardNeckCapping_cap_isSmoothEmbedding :
-    letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := threeBallChartedSpace
+    letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := threeBallChartedSpace
     ∀ b, IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (standardNeckCapping.cap b) := by
   intro b
   have hb : b = standardNeckBoundaryFalse ∨ b = standardNeckBoundaryTrue := by

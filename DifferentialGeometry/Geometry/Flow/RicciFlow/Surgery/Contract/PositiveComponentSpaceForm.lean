@@ -71,7 +71,7 @@ theorem isPoincareStandard_of_ball_cap_cover
     (cap : CapCore K)
     (hcover : B '' Metric.closedBall (0 : ThreeSpace) 1 ∪ K = univ) :
     isPoincareStandard M.Carrier := by
-  obtain ⟨W⟩ := nonempty_positiveComponent_of_ball_cap_cover B hB cap hcover
+  obtain ⟨W⟩ := SphericalCapping.nonempty_positiveComponent_of_ball_cap_cover B hB cap hcover
   exact isPoincareStandard_of_standard_factor M
     (isStandardFactor_of_admitsConstantPositiveSectionalCurvature (M := M)
       (admitsConstantPositiveSectionalCurvature_of_positiveComponent M W))

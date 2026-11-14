@@ -50,7 +50,7 @@ private theorem static_cap_frontier_nested_or_cover
   obtain ⟨K, hKcap, hKcompact, hKreg, hKfront, hKU⟩ := hmake
   have hW := old.closure_interior_carrier
   have hconn : IsPreconnected (interior W) :=
-    (isConnected_interior_of_compact_regular_neck_boundary nk hlevel
+    (Geometry.Neck.isConnected_interior_of_compact_regular_neck_boundary nk hlevel
       old.isCompact_carrier hW hfront).isPreconnected
   let trans : Cylinder ≃ₜ Cylinder :=
     { toFun := fun z => (z.1, level + z.2)

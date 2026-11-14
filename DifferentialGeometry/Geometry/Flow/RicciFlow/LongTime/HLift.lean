@@ -37,7 +37,7 @@ theorem speed_comparison (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     have h := hck p hp
     rw [ckErr_one_eq_raw] at h
     change DifferentialGeometry.Tensor0SBundle.tensor0SFiberNorm H.metric p 2
-      (rawPullbackError gN H.metric f p) < 1 / 8 at h
+      (Geometry.Metric.Pullback.rawPullbackError gN H.metric f p) < 1 / 8 at h
     exact h
   exact DifferentialGeometry.Geometry.Metric.metric_le_two_mul_pullback_of_pullbackError_lt
     H.metric gN f B hfB hinj herr

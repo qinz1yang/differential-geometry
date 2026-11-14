@@ -178,7 +178,7 @@ theorem range_cap_subset_collapse_image (S : E.PresentedStaticCap fixed D m η b
     congr 1
     exact Subtype.ext hp0.symm
   · have hr : 0 < ‖p.1‖ := norm_pos_iff.mpr hp0
-    have hrL : ‖p.1‖ ≤ standardCapL := by
+    have hrL : ‖p.1‖ ≤ Geometry.Neck.StandardCap.standardCapL := by
       have := p.2
       simpa [standardCapClosedCore] using this
     have hivt := intermediate_value_Icc htip0 S.witness.radial_continuous

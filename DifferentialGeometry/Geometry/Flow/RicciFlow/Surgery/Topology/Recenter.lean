@@ -157,7 +157,7 @@ theorem exists_universal_neck_recenter_constants :
       refine lt_of_le_of_lt ?_ hclos
       refine CheegerGromovCompactness.metricDerivNormSupOn_le_of_forall (I := NeckCylinderModel)
         (K := Kδ) (p := k) (gk := N.normalizedMetric) (gInf := gRefδ) (gRef := gRefδ)
-        (c := _) (metricDerivNormSupOn_nonneg _ _ _ _ _) ?_
+        (c := _) (CheegerGromovCompactness.metricDerivNormSupOn_nonneg _ _ _ _ _) ?_
       intro a ha x hx
       exact CheegerGromovCompactness.derivNorm_le_sup (I := NeckCylinderModel)
         (isCompact_neckClosedTest δ) ha _ _ _

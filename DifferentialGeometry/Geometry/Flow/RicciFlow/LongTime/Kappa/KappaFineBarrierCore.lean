@@ -63,7 +63,7 @@ theorem exists_window_sumAction_gt_of_insertedCapBirth
             (Real.sqrt (t.val - H.time j.succ)) ∧
           (H.event j).oldOutput z = alpha ⟨j.succ, hi.trans j.castSucc_lt_succ.le, hl⟩
             (Real.sqrt (t.val - H.time j.succ))) →
-      ∀ z : ThreeBall,
+      ∀ z : Topology.Manifold.ThreeBall,
       alpha ⟨i.succ, hfirst, H.le_activeStage t i.succ hbirth.le⟩
         (Real.sqrt (t.val - H.time i.succ)) =
           ((records i).static b).inclusion (((records i).static b).witness.cap z) →
@@ -215,7 +215,7 @@ theorem exists_window_sumAction_gt_of_nonregularNode
   have hwin : t.val - W ^ 2 ≤ H.time i.succ := by
     have hv2 : v ^ 2 ≤ W ^ 2 := pow_le_pow_left₀ hv hvW 2
     linarith
-  obtain ⟨b, z, hbirthLabel⟩ : ∃ (b : (H.event i).RetainedBoundaryIndex) (z : ThreeBall),
+  obtain ⟨b, z, hbirthLabel⟩ : ∃ (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       alpha ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩
         (Real.sqrt (t.val - H.time i.succ)) =
           ((records i).static b).inclusion (((records i).static b).witness.cap z) := by

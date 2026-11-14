@@ -44,11 +44,11 @@ theorem exists_normalizedDatum_insertedMetric_core_curvature_pos (A : ℝ) (hA :
     simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : NormalizedInsertionCurvature.E3) (conformalRadius (-A))
   have hpos : ∀ x ∈ {x : NormalizedInsertionCurvature.E3 | ‖x‖ ≤ conformalRadius (-A)},
       ∀ u v : TangentSpace (𝓡 3) x,
-      metric.inner x u u * metric.inner x v v - metric.inner x u v ^ 2 ≠ 0 →
-        0 < sectionalCurvature metric x u v := by
+      StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2 ≠ 0 →
+        0 < sectionalCurvature StandardCap.metric x u v := by
     intro x hx
-    exact sectionalCurvature_pos (lt_of_le_of_lt hx hr)
-  obtain ⟨ε, hε, hstable⟩ := exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn metric hK hpos
+    exact StandardCap.sectionalCurvature_pos (lt_of_le_of_lt hx hr)
+  obtain ⟨ε, hε, hstable⟩ := exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn StandardCap.metric hK hpos
   obtain ⟨δ₀, hδ₀, hδ₀half, hmod⟩ :=
     exists_normalizedDatum_insertedMetric_ball_error_lt A hA 0 (by norm_num) 2 ε hε
   refine ⟨δ₀, hδ₀, hδ₀half, ?_⟩

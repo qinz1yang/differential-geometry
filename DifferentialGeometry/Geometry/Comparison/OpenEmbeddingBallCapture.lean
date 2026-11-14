@@ -84,7 +84,7 @@ theorem edistOf_map_le_of_metric_upper_on_opens
     have hb := hupper q hx v
     rw [hder, ← hmap q] at hb
     exact hb
-  have hd := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+  have hd := Comparison.edistOf_map_le_of_metric_upper_on_ball
     h g Φ p.val y.val hR hL (hsource.trans (by rw [hsrc])) hup hy
   rwa [hmap p, hmap y] at hd
 

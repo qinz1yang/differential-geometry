@@ -45,7 +45,7 @@ theorem exists_spatial_neck_first_frontier_annulus_tolerance :
             range (fun q => nk.map (q, f q)) ∪ range (fun q => (neck i).map (q, level i)) ∧
           ∀ j, j ≠ i → Disjoint (range (fun q => (neck j).map (q, level j)))
             (A '' (univ ×ˢ Icc (0 : ℝ) 1)) := by
-  obtain ⟨eta, heta, hgraph⟩ := exists_spatial_neck_level_graph_tolerance.{u}
+  obtain ⟨eta, heta, hgraph⟩ := Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g p nk ι _ point neck level hlevel hdis f hf hfsmall havoid hmeet
   classical

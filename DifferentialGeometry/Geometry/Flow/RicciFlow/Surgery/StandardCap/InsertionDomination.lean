@@ -21,8 +21,8 @@ abbrev InsertionDomination.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev InsertionDomination.IC := (𝓡 2).prod 𝓘(ℝ)
 
 theorem exp_two_conformalFactor_le_one (z : ℝ) :
-    Real.exp (2 * conformalFactor z) ≤ 1 := by
-  rw [exp_two_conformalFactor]
+    Real.exp (2 * Geometry.Neck.StandardCap.conformalFactor z) ≤ 1 := by
+  rw [Geometry.Neck.StandardCap.exp_two_conformalFactor]
   have hs : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
   have hp : 0 < warpingFunction (conformalRadius z) / Real.sqrt 2 :=
     div_pos (warpingFunction_pos (conformalRadius_pos z)) hs
@@ -52,7 +52,7 @@ theorem insertedMetric_inner_le_of_cylinder_lower {A B η : ℝ}
   have hpos := metric_inner_self_nonneg h
     (⟨q.val, original_mem hAB q⟩) v
   have hcomb := mul_le_mul_of_nonneg_left hlower (sub_nonneg.mpr hc.2)
-  have hexp := Real.exp_pos (2 * conformalFactor q.val.2)
+  have hexp := Real.exp_pos (2 * Geometry.Neck.StandardCap.conformalFactor q.val.2)
   have hfactor := exp_two_conformalFactor_le_one q.val.2
   have hblend : insertionCutoff A q.val.2 *
       h.inner ⟨q.val, original_mem hAB q⟩ v v +

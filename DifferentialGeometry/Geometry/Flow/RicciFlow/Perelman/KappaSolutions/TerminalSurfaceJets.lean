@@ -166,7 +166,7 @@ private theorem terminal_surface_factor_jet_le {kappa : ℝ} (hK : KLim (I := I)
     Diffeomorph.pullbackMetricCross gU P.Phi
   have hx : metricScalarAt (I := I) (F.S.base.metric 0)
       (UniversalCover.proj (P.Phi (q, 0))) = c :=
-    universalCover_product_scalar_eq (F.S.base.metric 0) P.h P.Phi P.product q 0
+    Geometry.Metric.universalCover_product_scalar_eq (F.S.base.metric 0) P.h P.Phi P.product q 0
   have hgP : ∀ (z : P.S) (s : ℝ) (v w : TangentSpace (𝓡 2) z) (a b : ℝ),
       gP.inner (z, s) (v, a) (w, b) = h.inner z v w + c * (a * b) := by
     intro z s v w a b
@@ -200,7 +200,7 @@ private theorem terminal_surface_factor_jet_le {kappa : ℝ} (hK : KLim (I := I)
       curvatureDerivativeNorm_pullbackMetricCross gU P.Phi m (y, 0)
     _ = curvDerivNorm (I := I) m g
         (UniversalCover.proj (P.Phi (y, 0))) :=
-      curvDerivNorm_liftedMetric g m (P.Phi (y, 0))
+      Geometry.Metric.curvDerivNorm_liftedMetric g m (P.Phi (y, 0))
     _ ≤ shiLocalUniformBound 3 m (K A) (Real.sqrt (K A)) * K A :=
       klim_rescaled_terminal_jet_bound hK hKbound A hA m
         (UniversalCover.proj (P.Phi (q, 0))) c hQ hx _ hdist

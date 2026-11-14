@@ -21,7 +21,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 theorem absoluteToRelative_family_injective
     {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
     [T2Space M] [CompactSpace M] :
-    Function.Injective (fun a : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3 =>
+    Function.Injective (fun a : Topology.IntegralHomology M 3 =>
       fun x : M => DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 a) := by
   let uliftChart := (Homeomorph.ulift (X := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace)).symm.toOpenPartialHomeomorph
   let : ChartedSpace (ULift.{u} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace) M :=

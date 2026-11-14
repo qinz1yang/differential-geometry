@@ -50,7 +50,7 @@ theorem StrongNeck.bicollar_isSmoothEmbedding (nk : StrongNeck S eps x t) :
       exact ⟨⟨trivial, trivial⟩, hsource z⟩
     · intro p _
       rfl
-  apply KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hlocal
+  apply Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hlocal
   intro z w hzw
   have hcoords : (z.1, (z.2 : ℝ)) = (w.1, (w.2 : ℝ)) :=
     nk.map.toPartialEquiv.injOn (hsource z) (hsource w) hzw

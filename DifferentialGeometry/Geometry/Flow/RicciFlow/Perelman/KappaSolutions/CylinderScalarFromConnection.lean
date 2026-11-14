@@ -85,8 +85,8 @@ private theorem cylinder_scalar_native_from_connection (p : SpatialNeckCylinder)
       (bP j).1 (bP i).1 (bP i).1 (bP j).1
     exact hc.trans (by simpa only [sub_zero, mul_one] using hh.symm)
   have htrace : metricScalarAt gP (x, s) = metricScalarAt h x := by
-    rw [metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal gP bP hbP,
-      metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal h b hb]
+    rw [Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal gP bP hbP,
+      Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal h b hb]
     rw [← Fintype.sum_prod_type (fun q : (Idx ⊕ Unit) × (Idx ⊕ Unit) =>
       metricRm04At gP (x, s) (vec4 (bP q.2) (bP q.1) (bP q.1) (bP q.2))),
       ← Fintype.sum_prod_type (fun q : Idx × Idx =>

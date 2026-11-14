@@ -68,7 +68,7 @@ theorem volume_image_le_of_quadratic_bound
     rw [← Set.image_image, hvalB]
   have he : MeasurableEmbedding (e : U → V) :=
     e.toHomeomorph.toMeasurableEquiv.measurableEmbedding
-  have hpres := (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.volumeMeasurePreserving_pullbackMetricCross hV e).measure_preimage_emb he
+  have hpres := (Pullback.volumeMeasurePreserving_pullbackMetricCross hV e).measure_preimage_emb he
     ((e : U → V) '' B)
   rw [he.injective.preimage_image] at hpres
   have hcomp : ∀ x ∈ B, ∀ v : TangentSpace I x,
@@ -83,13 +83,13 @@ theorem volume_image_le_of_quadratic_bound
   calc
     riemannianVolumeMeasure (I := I) (M := N) h ((F : M → N) '' A) =
         riemannianVolumeMeasure (I := I) (M := V) hV ((e : U → V) '' B) := by
-      rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_restrictOpen_apply, himage]
+      rw [Metric.riemannianVolumeMeasure_restrictOpen_apply, himage]
     _ = riemannianVolumeMeasure (I := I) (M := U) gP B := hpres.symm
     _ ≤ ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
         riemannianVolumeMeasure (I := I) (M := U) gU B :=
       DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_on gU gP hB hQ hcomp
     _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
         riemannianVolumeMeasure (I := I) (M := M) g A := by
-      rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_restrictOpen_apply, hvalB]
+      rw [Metric.riemannianVolumeMeasure_restrictOpen_apply, hvalB]
 
 end DifferentialGeometry.Geometry.Metric

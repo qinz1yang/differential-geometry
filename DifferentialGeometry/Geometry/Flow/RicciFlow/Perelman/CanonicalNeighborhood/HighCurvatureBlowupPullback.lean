@@ -41,7 +41,7 @@ theorem ancientModelClassificationDichotomy_of_reducedVolumeBound
     AncientModelClassificationDichotomy.{u} := by
   intro kappa _ P hP
   exact ancientKappaUniversalKappaGap_of_reducedVolumeBound (I := ThreeSpaceModel)
-    finrank_threeSpace_eq_three h kappa P hP
+    Topology.Manifold.finrank_threeSpace_eq_three h kappa P hP
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]

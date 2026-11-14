@@ -293,7 +293,7 @@ theorem TerminalLimitMetric.exists_disjoint_spherical_region_with_boundary_atlas
       (lt_inv_comm₀ (by norm_num) (neck i.val).eps_pos).mpr
         (by linarith [(neck i.val).eps_small])
     exact ((hnecks i.val i.property).1).trans_lt hlen
-  apply exists_isManifold_of_finite_spatial_neck_levels L.metric
+  apply Geometry.Neck.exists_isManifold_of_finite_spatial_neck_levels L.metric
     (fun i : {i // i ∈ b} => v i.val) (fun i => neck i.val)
     (fun i => level i.val) hlevel (fun _ => Diffeomorph.refl SphereModel (Sphere 2) ∞)
   · intro i j hij
@@ -423,7 +423,7 @@ theorem TerminalLimitMetric.exists_connected_spherical_region
         (lt_inv_comm₀ (by norm_num) (neck i.val).eps_pos).mpr
           (by linarith [(neck i.val).eps_small])
       exact ((hnecks i.val (hb'sub i.property)).1).trans_lt hlen
-    apply exists_isManifold_of_finite_spatial_neck_levels L.metric
+    apply Geometry.Neck.exists_isManifold_of_finite_spatial_neck_levels L.metric
       (fun i : {i // i ∈ b'} => v i.val) (fun i => neck i.val)
       (fun i => level i.val) hlevel (fun _ => Diffeomorph.refl SphereModel (Sphere 2) ∞)
     · intro i j hij
@@ -509,7 +509,7 @@ theorem exists_uniform_disjoint_spherical_region_with_low_anchors_of_le :
   have hfront' : frontier W = ⋃ i : {i // i ∈ b}, F i.val := by
     simpa only [iUnion_subtype] using hfront
   obtain ⟨hRcompact, hRW, hLR, hRregular, hRfront, hanchor, _, hcollars⟩ :=
-    spatial_neck_component_union_meeting L.metric (fun i : {i // i ∈ b} => v i.val)
+    Geometry.Neck.spatial_neck_component_union_meeting L.metric (fun i : {i // i ∈ b} => v i.val)
       (fun i => neck i.val) (fun i => level i.val) hlevel hdisjoint' hW hregular hfront'
       (show Low ⊆ interior W from fun z hz => hlow ⟨hz.1, hz.2.trans hAB⟩)
   have hfrontR : frontier R = ⋃ i ∈ b', F i := by

@@ -305,7 +305,7 @@ theorem exists_pointed_limit_ball_volume_le_source
     have hxR : riemannianEDistOf (I := I) L.metric L.basepoint x <
         ENNReal.ofReal (s + 1) :=
       hx.trans_le (ENNReal.ofReal_le_ofReal (by linarith))
-    have hdist := edistOf_map_le_of_metric_upper_on_ball L.metric
+    have hdist := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball L.metric
       (X.obj (subseq k)).metric F L.basepoint x (by linarith : 0 < s + 1)
       hL hsource (fun z hz v => (hquadratic z hz v).1) hxR
     have hbase : F L.basepoint = (X.obj (subseq k)).basepoint := Phi.basepoint_map k

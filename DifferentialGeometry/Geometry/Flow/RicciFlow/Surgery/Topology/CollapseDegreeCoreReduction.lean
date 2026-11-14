@@ -92,15 +92,15 @@ namespace ComparisonSupport
 
 variable {G c} (K : G.ComparisonSupport c)
 
-def CollapseClassGenerator (a : IntegralHomology (G.Parent c).Carrier 3) : Prop :=
-  ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-    φ (integralHomologyMap 3 K.canonicalWholeParentMap a) = 1
+def CollapseClassGenerator (a : Topology.IntegralHomology (G.Parent c).Carrier 3) : Prop :=
+  ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+    φ (Topology.integralHomologyMap 3 K.canonicalWholeParentMap a) = 1
 
 theorem collapseClassGenerator_of_coreRetraction
     (hρ : G.CollapseCoreRetraction c)
-    {a : IntegralHomology (G.Parent c).Carrier 3}
-    {b : IntegralHomology (G.Child c).Carrier 3} {k : ℤ}
-    (hmap : integralHomologyMap 3 K.canonicalWholeParentMap a = k • b)
+    {a : Topology.IntegralHomology (G.Parent c).Carrier 3}
+    {b : Topology.IntegralHomology (G.Child c).Carrier 3} {k : ℤ}
+    (hmap : Topology.integralHomologyMap 3 K.canonicalWholeParentMap a = k • b)
     (ha : Function.Bijective (fun z : ℤ => z • a))
     (hb : Function.Bijective (fun z : ℤ => z • b)) :
     K.CollapseClassGenerator a := by
@@ -121,9 +121,9 @@ theorem collapseClassGenerator_of_coreRetraction
 theorem rfs_collapse_degree_of_localDistanceControl_and_coreRetraction
     (hlip : K.LocalTerminalDistanceControl K.canonicalWholeParentMap)
     (hρ : G.CollapseCoreRetraction c)
-    {a : IntegralHomology (G.Parent c).Carrier 3}
-    {b : IntegralHomology (G.Child c).Carrier 3} {k : ℤ}
-    (hmap : integralHomologyMap 3 K.canonicalWholeParentMap a = k • b)
+    {a : Topology.IntegralHomology (G.Parent c).Carrier 3}
+    {b : Topology.IntegralHomology (G.Child c).Carrier 3} {k : ℤ}
+    (hmap : Topology.integralHomologyMap 3 K.canonicalWholeParentMap a = k • b)
     (ha : Function.Bijective (fun z : ℤ => z • a))
     (hb : Function.Bijective (fun z : ℤ => z • b))
     (hk : 0 < k) :
@@ -133,7 +133,7 @@ theorem rfs_collapse_degree_of_localDistanceControl_and_coreRetraction
     (∀ x : G.transition.ChildCore c,
       K.canonicalWholeParentMap (G.transition.childCoreIntoParent c x) =
         G.transition.childCoreInclusion c x) ∧
-    integralHomologyMap 3 K.canonicalWholeParentMap a = b ∧
+    Topology.integralHomologyMap 3 K.canonicalWholeParentMap a = b ∧
     Function.Surjective K.canonicalWholeParentMap :=
   K.rfs_collapse_degree_of_localTerminalDistanceControl_and_class_generator a b hlip hmap
     (K.collapseClassGenerator_of_coreRetraction hρ hmap ha hb) hk

@@ -38,7 +38,7 @@ structure StaticInsertionAdditionalProperties (C : ℕ → ℝ)
   deep_metric : ∀ (x : StaticPinchingInsertion.Cap), x.val ∈ deepRegion A → ∀ v u : TangentSpace (𝓡∂ 3) x,
     (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric).inner (w.data.capMap x)
       (mfderiv (𝓡∂ 3) (𝓡 3) w.data.capMap x v) (mfderiv (𝓡∂ 3) (𝓡 3) w.data.capMap x u) =
-    (1 - Real.sqrt δ) * metric.inner x.val
+    (1 - Real.sqrt δ) * StandardCap.metric.inner x.val
       (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.Cap → StaticPinchingInsertion.E3) x v)
       (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.Cap → StaticPinchingInsertion.E3) x u)
   positive_region : ∀ (x : StaticPinchingInsertion.Cap), x.val ∈ positiveRegion A →

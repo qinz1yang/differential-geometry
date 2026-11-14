@@ -8,7 +8,6 @@ public import DifferentialGeometry.Topology.LocalHomeomorphism
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman
 
 set_option autoImplicit false
 noncomputable section

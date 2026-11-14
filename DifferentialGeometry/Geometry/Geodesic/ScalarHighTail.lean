@@ -17,7 +17,6 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
@@ -41,7 +40,7 @@ theorem exists_scalar_high_tail_on_segment
   have hf : ContinuousOn (fun v => metricScalarAt g (γ v)) (Icc 0 L) :=
     (metricScalar_smooth g).continuous.comp_continuousOn hγ
   obtain ⟨s, hs, hQ, hlast, hclosed, hopen⟩ :=
-    exists_last_threshold hf hL hseed hend
+    Analysis.Order.exists_last_threshold hf hL hseed hend
   have hmem (v : ℝ) (hv : v ∈ Icc (0 : ℝ) (L - s)) : s + v ∈ Icc (0 : ℝ) L :=
     ⟨by linarith [hs.1, hv.1], by linarith [hv.2]⟩
   refine ⟨s, hs, hQ, hlast, ?_, ?_, ?_, ?_, ?_⟩

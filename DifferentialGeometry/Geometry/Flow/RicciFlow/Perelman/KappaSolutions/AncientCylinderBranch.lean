@@ -87,7 +87,7 @@ theorem projection_metric (t : ℝ) (ht : t ≤ 0) (y : S) (s : ℝ)
         (mfderiv CI I C.projection (y, s) (v, a))
         (mfderiv CI I C.projection (y, s) (w, b)) =
       (2 * (C.extinctionTime - t)) * (gS).inner y v w + a * b :=
-  (cylinderCover_projection_inner (F.S.family.metric t) C.parametrization
+  (Metric.cylinderCover_projection_inner (F.S.family.metric t) C.parametrization
     (y, s) (v, a) (w, b)).trans (C.metric t ht y s v w a b)
 
 def TrivialModel : Prop :=
@@ -99,7 +99,7 @@ def AntipodalProductModel : Prop :=
   (∃ d : (SphereAntipodalQuotient × ℝ) ≃ₘ⟮CI, I⟯ F.M,
       ∀ p : Cylinder, d (SphereAntipodalQuotient.productProjection p) = C.projection p) ∧
     ∀ d : Cylinder ≃ₜ Cylinder, C.projection ∘ d = C.projection ↔
-      d = Homeomorph.refl Cylinder ∨ d = cylinderAntipodalProductDiffeomorph.toHomeomorph
+      d = Homeomorph.refl Cylinder ∨ d = ProjectiveSpace.cylinderAntipodalProductDiffeomorph.toHomeomorph
 
 def DiagonalModel : Prop :=
   (∃ d : CylinderDiagonalQuotient ≃ₘ⟮CI, I⟯ F.M,
@@ -139,7 +139,7 @@ theorem ancientKappa_null_plane_cylinder_branch {kappa : ℝ}
       (Module.one_lt_rank_of_one_lt_finrank (by simp :
         1 < Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))))
       (0 : EuclideanSpace ℝ (Fin 3)) 1)
-  let _ : Nonempty S := ⟨sphereEquator 0⟩
+  let _ : Nonempty S := ⟨ProjectiveSpace.sphereEquator 0⟩
   let C : ShrinkingCylinderCover F := ⟨T, hT, Psi, hmetric, hsurj⟩
   refine ⟨C, ?_⟩
   rcases hcases with ⟨hmodel, hfibres⟩ | ⟨hmodel, hfibres⟩ | ⟨hmodel, hfibres⟩
@@ -154,11 +154,11 @@ theorem ancientKappa_null_plane_cylinder_branch {kappa : ℝ}
       rfl
   · refine Or.inr (Or.inl ⟨hmodel, ?_⟩)
     intro d
-    exact covering_deck_iff_self_or_fibre_swap C.projection hcover
-      cylinderAntipodalProductDiffeomorph.toHomeomorph hfibres d
+    exact Topology.Covering.covering_deck_iff_self_or_fibre_swap C.projection hcover
+      ProjectiveSpace.cylinderAntipodalProductDiffeomorph.toHomeomorph hfibres d
   · refine Or.inr (Or.inr ⟨hmodel, ?_⟩)
     intro d
-    exact covering_deck_iff_self_or_fibre_swap C.projection hcover
+    exact Topology.Covering.covering_deck_iff_self_or_fibre_swap C.projection hcover
       cylinderDiagonalDiffeomorph.toHomeomorph hfibres d
 
 theorem ancientKappa_three_dimensional_split_branch {kappa : ℝ}
@@ -188,9 +188,9 @@ theorem ShrinkingCylinderCover.not_antipodalProductModel
     (C : ShrinkingCylinderCover F) (o : TangentOrientationSection F.M) :
     ¬ C.AntipodalProductModel := by
   intro hmodel
-  have hdeck := (hmodel.2 cylinderAntipodalProductDiffeomorph.toHomeomorph).mpr
+  have hdeck := (hmodel.2 ProjectiveSpace.cylinderAntipodalProductDiffeomorph.toHomeomorph).mpr
     (Or.inr rfl)
-  exact not_antipodal_product_localDiffeomorph o C.projection C.projection_local
+  exact ProjectiveSpace.not_antipodal_product_localDiffeomorph o C.projection C.projection_local
     (fun p => congrFun hdeck p)
 
 theorem ancientKappa_three_dimensional_split_branch_oriented {kappa : ℝ}

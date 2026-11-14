@@ -120,12 +120,12 @@ def LocalRegionLengthComparison (G : GeometricCutoffRecord H i parameters)
       ∀ (a b : ℝ) (γ : ℝ → ↥(regionOfComponent G c)),
         a ≤ b → ContinuousOn γ (Icc a b) →
         (∀ t ∈ Icc a b, (⟨(γ t).1, (γ t).2.1⟩ : (G.Parent c).Carrier) ∈ U) →
-        riemannianCurveLength (((H.event i).incoming.flow.base.metric s).restrictOpen
+        Geometry.Metric.CurveVariation.riemannianCurveLength (((H.event i).incoming.flow.base.metric s).restrictOpen
           (regionOfComponent G c)) γ a b ≠ ⊤ →
-        riemannianCurveLength ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
+        Geometry.Metric.CurveVariation.riemannianCurveLength ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
           (fun t => (Kc c).canonicalWholeParentMap ⟨(γ t).1, (γ t).2.1⟩) a b ≤
         ENNReal.ofReal (ell s) *
-          riemannianCurveLength (((H.event i).incoming.flow.base.metric s).restrictOpen
+          Geometry.Metric.CurveVariation.riemannianCurveLength (((H.event i).incoming.flow.base.metric s).restrictOpen
             (regionOfComponent G c)) γ a b
 
 theorem localRegionLengthComparison_of_regionEDistComparison
@@ -193,9 +193,9 @@ theorem rfs_child_comparison_metric_of_regionLengthComparison
     ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace (G.Child c).Carrier
   have hlocFull : ∀ z : ↥W, ∃ U ∈ 𝓝 z, ∀ (a b : ℝ) (γ : ℝ → ↥W),
       a ≤ b → ContinuousOn γ (Icc a b) → MapsTo γ (Icc a b) U →
-      riemannianCurveLength gs γ a b ≠ ⊤ →
-      riemannianCurveLength hc (F ∘ γ) a b ≤
-        (NNReal.mk (ell s) hL : ℝ≥0∞) * riemannianCurveLength gs γ a b := by
+      Geometry.Metric.CurveVariation.riemannianCurveLength gs γ a b ≠ ⊤ →
+      Geometry.Metric.CurveVariation.riemannianCurveLength hc (F ∘ γ) a b ≤
+        (NNReal.mk (ell s) hL : ℝ≥0∞) * Geometry.Metric.CurveVariation.riemannianCurveLength gs γ a b := by
     intro z
     by_cases hz : (⟨z.1, z.2.1⟩ : (G.Parent c).Carrier) ∈ (Kc c).support.region
     · obtain ⟨U, hU, hUsub, hU'⟩ := hloc c s hs ⟨z.1, z.2.1⟩ hz
@@ -220,7 +220,7 @@ theorem rfs_child_comparison_metric_of_regionLengthComparison
   · rw [hfin, ENNReal.mul_top (ne_of_gt (ENNReal.ofReal_pos.mpr
       (lt_of_lt_of_le zero_lt_one (hell s hs))))]
     exact le_top
-  · have h := rfs_local_to_global_length_of_ne_top gs hc F (NNReal.mk (ell s) hL)
+  · have h := Geometry.Metric.CurveVariation.rfs_local_to_global_length_of_ne_top gs hc F (NNReal.mk (ell s) hL)
       hlocFull hfin
     rwa [ENNReal.ofReal_eq_coe_nnreal hL]
 

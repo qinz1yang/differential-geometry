@@ -105,17 +105,17 @@ private theorem scaledPolarDiffeomorph_mfderiv (h : ℝ) (hh : 0 < h)
 theorem scaleMetric_inner_polar (h : ℝ) (hh : 0 < h)
     {e : Scaling.E3} (he : ‖e‖ = 1) {v w : Scaling.E3} (hv : ⟪e, v⟫_ℝ = 0) (hw : ⟪e, w⟫_ℝ = 0)
     {ρ : ℝ} (hρ : 0 < ρ) (s t : ℝ) :
-    (scaleMetric (h ^ 2) (sq_pos_of_pos hh) metric).inner ((ρ / h) • e)
+    (scaleMetric (h ^ 2) (sq_pos_of_pos hh) Neck.StandardCap.metric).inner ((ρ / h) • e)
       ((s / h) • e + (ρ / h) • v) ((t / h) • e + (ρ / h) • w) =
       s * t + (h * warpingFunction (ρ / h)) ^ 2 * ⟪v, w⟫_ℝ := by
-  rw [scaleMetric_inner (h ^ 2) (sq_pos_of_pos hh) metric ((ρ / h) • e)
+  rw [scaleMetric_inner (h ^ 2) (sq_pos_of_pos hh) Neck.StandardCap.metric ((ρ / h) • e)
     ((s / h) • e + (ρ / h) • v) ((t / h) • e + (ρ / h) • w),
-    metric_inner_polar he hv hw (div_pos hρ hh)]
+    Neck.StandardCap.metric_inner_polar he hv hw (div_pos hρ hh)]
   field_simp
 
 theorem scaleMetric_polar_pullback (h : ℝ) (hh : 0 < h)
     (q : Scaling.Sphere2 × ℝ) (hq : 0 < q.2) (v w : TangentSpace Scaling.IC q) :
-    (scaleMetric (h ^ 2) (sq_pos_of_pos hh) metric).inner (scaledPolarDiffeomorph h hh q)
+    (scaleMetric (h ^ 2) (sq_pos_of_pos hh) Neck.StandardCap.metric).inner (scaledPolarDiffeomorph h hh q)
       (mfderiv Scaling.IC (𝓡 3) (scaledPolarDiffeomorph h hh) q v)
       (mfderiv Scaling.IC (𝓡 3) (scaledPolarDiffeomorph h hh) q w) =
       (h * warpingFunction (q.2 / h)) ^ 2 * (roundMetric (E := Scaling.E3) (n := 2)).inner q.1 v.1 w.1 +
@@ -127,34 +127,34 @@ theorem scaleMetric_polar_pullback (h : ℝ) (hh : 0 < h)
   ring
 
 theorem riemannianEDistOf_scaleMetric (h : ℝ) (hh : 0 < h) (x y : Scaling.E3) :
-    riemannianEDistOf (scaleMetric (h ^ 2) (sq_pos_of_pos hh) metric) x y =
-      ENNReal.ofReal h * riemannianEDistOf metric x y := by
+    riemannianEDistOf (scaleMetric (h ^ 2) (sq_pos_of_pos hh) Neck.StandardCap.metric) x y =
+      ENNReal.ofReal h * riemannianEDistOf Neck.StandardCap.metric x y := by
   rw [edistOf_scale, Real.sqrt_sq hh.le]
 
 theorem distance_scaleMetric (h : ℝ) (hh : 0 < h) (x y : Scaling.E3) :
-    (riemannianEDistOf (scaleMetric (h ^ 2) (sq_pos_of_pos hh) metric) x y).toReal =
-      h * (riemannianEDistOf metric x y).toReal := by
+    (riemannianEDistOf (scaleMetric (h ^ 2) (sq_pos_of_pos hh) Neck.StandardCap.metric) x y).toReal =
+      h * (riemannianEDistOf Neck.StandardCap.metric x y).toReal := by
   rw [riemannianEDistOf_scaleMetric h hh, ENNReal.toReal_mul, ENNReal.toReal_ofReal hh.le]
 
 theorem distance_scaledPolarDiffeomorph (h : ℝ) (hh : 0 < h)
     (q : Scaling.Sphere2 × ℝ) (hq : 0 < q.2) :
-    (riemannianEDistOf (scaleMetric (h ^ 2) (sq_pos_of_pos hh) metric) 0
+    (riemannianEDistOf (scaleMetric (h ^ 2) (sq_pos_of_pos hh) Neck.StandardCap.metric) 0
       (scaledPolarDiffeomorph h hh q)).toReal = q.2 := by
-  rw [distance_scaleMetric h hh, distance_zero, scaledPolarDiffeomorph_apply,
+  rw [distance_scaleMetric h hh, Neck.StandardCap.distance_zero, scaledPolarDiffeomorph_apply,
     norm_smul, Real.norm_eq_abs, abs_of_pos (div_pos hq hh), norm_eq_of_mem_sphere, mul_one]
   field_simp
 
 theorem metricScalarAt_scale (h : ℝ) (hh : 0 < h) (x : Scaling.E3) :
-    metricScalarAt (scaleMetric (h ^ 2) (sq_pos_of_pos hh) metric) x =
-      (h⁻¹) ^ 2 * metricScalarAt metric x := by
+    metricScalarAt (scaleMetric (h ^ 2) (sq_pos_of_pos hh) Neck.StandardCap.metric) x =
+      (h⁻¹) ^ 2 * metricScalarAt Neck.StandardCap.metric x := by
   rw [DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric, inv_pow]
 
 theorem norm_iterCov_metricRm04_scale (h : ℝ) (hh : 0 < h) (k : ℕ) (x : Scaling.E3) :
-    Real.sqrt (normSq0S (scaleMetric (h ^ 2) (sq_pos_of_pos hh) metric) x (4 + k)
-      (iterCov (scaleMetric (h ^ 2) (sq_pos_of_pos hh) metric) 4
-        (metricRm04 (scaleMetric (h ^ 2) (sq_pos_of_pos hh) metric)) k x)) =
+    Real.sqrt (normSq0S (scaleMetric (h ^ 2) (sq_pos_of_pos hh) Neck.StandardCap.metric) x (4 + k)
+      (iterCov (scaleMetric (h ^ 2) (sq_pos_of_pos hh) Neck.StandardCap.metric) 4
+        (metricRm04 (scaleMetric (h ^ 2) (sq_pos_of_pos hh) Neck.StandardCap.metric)) k x)) =
       (h⁻¹) ^ (2 + k) * Real.sqrt
-        (normSq0S metric x (4 + k) (iterCov metric 4 (metricRm04 metric) k x)) :=
-  sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq metric h hh k x
+        (normSq0S Neck.StandardCap.metric x (4 + k) (iterCov Neck.StandardCap.metric 4 (metricRm04 Neck.StandardCap.metric) k x)) :=
+  sqrt_normSq0S_iterCov_metricRm04_scaleMetric_sq Neck.StandardCap.metric h hh k x
 
 end DifferentialGeometry.RicciFlow.StandardCap

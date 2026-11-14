@@ -46,7 +46,7 @@ theorem local_gap_estimate_at_eight_radius_of_uniform_scalar_control {P : Orient
         (rs i hi).order = (records k i).order ∧
         (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
         (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
@@ -469,7 +469,7 @@ theorem local_gap_estimate_at_eight_radius_of_uniform_scalar_control_and_fresh_k
         (rs i hi).order = (records k i).order ∧
         (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
         (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)

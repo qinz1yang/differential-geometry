@@ -97,7 +97,7 @@ theorem isSmoothEmbedding_horoballCylinderMap_at_depth
   have himm : IsImmersionOfComplement ((PUnit.{1} × PUnit.{1}) × PUnit.{1}) J∂ L ∞
       (Φ ∘ g) := by
     intro p
-    have hΦ := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.localDiffeomorphAt_isImmersionAtOfComplement
+    have hΦ := Topology.Manifold.localDiffeomorphAt_isImmersionAtOfComplement
       (Φ.isLocalDiffeomorphAt J L ∞ (hgΦ p))
     have hi : ModelWithCorners.IsInteriorPoint J (g p) :=
       BoundarylessManifold.isInteriorPoint

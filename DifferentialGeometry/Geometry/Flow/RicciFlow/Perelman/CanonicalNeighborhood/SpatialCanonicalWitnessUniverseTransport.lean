@@ -19,7 +19,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Measure
   (riemannianVolumeMeasure_image_eq_of_injective_local_isometry)
 open DifferentialGeometry.Topology (uliftChartedSpace isManifold_ulift uliftDiffeomorph)
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (pullbackTensor02FieldCross
+open DifferentialGeometry.Geometry.Metric.Convergence (pullbackTensor02FieldCross
   pullbackTensor02FieldCross_apply tensor02CovDerivNormWith_pullbackTensor02FieldCross)
 
 universe u v
@@ -57,7 +57,7 @@ private theorem image_riemannianClosedBall_eq_of_isometric_on_compact_ball_lift
     have hxR : riemannianEDistOf h p x < ENNReal.ofReal R :=
       lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hbuffer)
     have hle :=
-      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
         h g F p x hR (show (0 : ℝ) < 1 by norm_num) hsource
         (fun z hz v => by rw [one_pow, one_mul, hmetric z hz v]) hxR
     change riemannianEDistOf g (F p) (F x) ≤ ENNReal.ofReal r
@@ -84,7 +84,7 @@ theorem image_riemannianBall_eq_of_isometric_on_compact_ball_lift
   · rintro y ⟨x, hx, rfl⟩
     have hxR := hx.trans ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hbuffer)
     have hle :=
-      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
         h g F p x hR (show (0 : ℝ) < 1 by norm_num) hsource
         (fun z hz v => by rw [one_pow, one_mul, hmetric z hz v]) hxR
     exact lt_of_le_of_lt (by simpa only [_root_.ENNReal.ofReal_one, one_mul] using hle) hx
@@ -256,31 +256,31 @@ def MetricComparisonOn.precompDiffeomorph {k : SmoothRiemannianMetric ThreeSpace
     (hF : ∀ y ∈ V, MDifferentiableAt ThreeSpaceModel ThreeSpaceModel F y) :
     MetricComparisonOn (fun _ => DifferentialGeometry.Diffeomorph.pullbackMetricCross k Φ) gP
       (fun y => F (Φ y)) V' times order eps where
-  pullback s := pullbackTensor02FieldCross Φ (C.pullback s)
+  pullback s := Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (C.pullback s)
   pullback_eq s y hy v := by
     have hc : mfderiv ThreeSpaceModel ThreeSpaceModel (fun y => F (Φ y)) y =
         (mfderiv ThreeSpaceModel ThreeSpaceModel F (Φ y)).comp (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y) :=
       mfderiv_comp y (hF _ (hV y hy)) (Φ.contMDiff.mdifferentiableAt (by decide))
-    rw [pullbackTensor02FieldCross_apply, C.pullback_eq s (Φ y) (hV y hy), hc]
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, C.pullback_eq s (Φ y) (hV y hy), hc]
     rfl
-  jet b s := pullbackTensor02FieldCross Φ (C.jet b s)
+  jet b s := Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (C.jet b s)
   jet_zero s y v := by
-    rw [pullbackTensor02FieldCross_apply, C.jet_zero, pullbackTensor02FieldCross_apply,
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, C.jet_zero, Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner]
   jet_succ b s hs y hy v := by
-    have hfun : (fun a => pullbackTensor02FieldCross Φ (C.jet b a) y v) =
+    have hfun : (fun a => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (C.jet b a) y v) =
         fun a => C.jet b a (Φ y) (fun q => mfderiv ThreeSpaceModel ThreeSpaceModel Φ y (v q)) := by
       funext a
-      exact pullbackTensor02FieldCross_apply Φ (C.jet b a) y v
-    rw [pullbackTensor02FieldCross_apply, hfun]
+      exact Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Φ (C.jet b a) y v
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, hfun]
     exact C.jet_succ b s hs (Φ y) (hV y hy) _
   equivalence s hs y hy v := by
     have h0 := C.equivalence s hs (Φ y) (hV y hy) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v)
-    rw [pullbackTensor02FieldCross_apply,
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner]
     exact h0
   close a b hab s hs y hy := by
-    rw [tensor02CovDerivNormWith_pullbackTensor02FieldCross k k Φ (C.jet b s) a y]
+    rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross k k Φ (C.jet b s) a y]
     exact C.close a b hab s hs (Φ y) (hV y hy)
 
 end Precomposition

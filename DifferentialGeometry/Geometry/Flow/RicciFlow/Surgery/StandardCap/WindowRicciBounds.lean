@@ -118,7 +118,7 @@ theorem exists_uniform_window_tip_ricci_lower_bound_of_standard_metric_close
         ∀ (x : standardCapWindow D), x.val = 0 →
           (∀ j : ℕ, j ≤ 2 → metricDerivNorm j (L.base.metric τ)
             ((Q.val.metric s).restrictOpen (standardCapWindow D))
-            (metric.restrictOpen (standardCapWindow D)) x ≤ ε) →
+            (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ ε) →
           ∀ t ∈ Icc τ (min (τ + σ) T), ∀ v : TangentSpace ThreeModel x,
             c * (L.base.metric t).inner x v v ≤ ricciTensor (L.base.metric t) x v v := by
   obtain ⟨ε, κ, hε, hκ, htip⟩ :=

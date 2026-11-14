@@ -73,7 +73,7 @@ theorem ObservedHistory.backward_scalar_le_of_slice_dichotomy :
                     metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                         ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)) Ξ hΞ)
                       ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                      (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
+                      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
     ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ φ : ℕ → ℕ, StrictMono φ →
       ∀ σ' : ℝ, σ' < 0 → ∀ Dw : ℝ, 0 < Dw → ∀ T Kc : ℝ, -σ' < T → 0 ≤ Kc →
       (∀ᶠ n in map φ atTop, (K n).toHistory.isTracedRegion (σ n) (y n)
@@ -499,7 +499,7 @@ theorem ObservedHistory.cap_window_dichotomy_of_late_comparison_data
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
     Topology.ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core_terminal_slab hεle hκ hphi hCg hη₃ hLc hfin hG recordsF hHI

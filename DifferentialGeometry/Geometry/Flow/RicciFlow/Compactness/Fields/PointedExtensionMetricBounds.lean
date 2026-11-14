@@ -157,7 +157,7 @@ theorem exists_eventually_pointed_extension_metric_bounds
       filter_upwards [hG K hK] with i hi
       obtain ⟨V, hV, hKV, hVF, hpair⟩ := hi
       exact ⟨⟨V, hV⟩, hKV, hVF, hpair 0⟩
-    filter_upwards [eventually_pointed_extension_positive_covariant_bound F C hcanonical
+    filter_upwards [Geometry.Metric.Convergence.eventually_pointed_extension_positive_covariant_bound F C hcanonical
       (fun i => G i 0) K hK hpair N 1 zero_lt_one] with i hi
     exact fun q hq hqN x hx => hi q hq hqN x (hUK hx)
   obtain ⟨C₀, L, hC₀, hL, hbounds⟩ :=

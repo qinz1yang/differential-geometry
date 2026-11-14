@@ -45,7 +45,7 @@ theorem RetainedCoreHistory.capWindow_branch_of_records (C : ℝ≥0) :
           metricDerivNorm m (localPullMetric (scaleMetric lam hlam
               (K.toHistory.stageMetric e.castSucc v)) Ξ hΞ)
             ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-            (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η := by
+            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η := by
   obtain ⟨Cbirth, hCbirth, hP⟩ :=
     RetainedCoreHistory.exists_capWindow_embedding_standard_close.{u} C
   refine ⟨Cbirth, hCbirth, fun Dw D₂ η hDw hD₂ hη => ?_⟩

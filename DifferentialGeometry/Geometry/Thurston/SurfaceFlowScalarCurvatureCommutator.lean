@@ -76,7 +76,7 @@ theorem covStep_metricRm04_apply_of_finrank_two (hdim : Module.finrank ℝ E = 2
   set W : Fin 4 → TangentSpace I x := fun q =>
     (leviCivitaConnection g) (fun y => V q y) x (X x) with hW
   have hpd : ∀ i j, MDiffAt (p i j) x := fun i j =>
-    metricInner_mdiffAt g (V i).contMDiff (V j).contMDiff x
+    Metric.metricInner_mdiffAt g (V i).contMDiff (V j).contMDiff x
   have hpv : ∀ i j, mvfderiv I (p i j) x (X x) =
       g.inner x (W i) (V j x) + g.inner x (V i x) (W j) := fun i j =>
     mvfderiv_inner_sections g (V i) (V j) x (X x)

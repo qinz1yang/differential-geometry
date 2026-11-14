@@ -253,7 +253,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG
               metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   obtain ⟨Cbirth, hCbirth, hCWP⟩ := Topology.RetainedCoreHistory.capWindow_branch_late.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity

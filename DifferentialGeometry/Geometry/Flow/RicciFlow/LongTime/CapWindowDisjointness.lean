@@ -27,7 +27,7 @@ theorem window_mem_cases (S : E.PresentedStaticCap fixed D m η b)
     (∃ r : neckRetainedCollar S.delta, E.transition.trace.presentation
         (E.transition.trace.capping.coreInclusion (S.retainedPoint r).1) =
           Sum.inl (S.window y)) ∨
-      ∃ k : ThreeBall, E.transition.trace.presentation (E.transition.trace.capping.cap b.1 k) =
+      ∃ k : Topology.Manifold.ThreeBall, E.transition.trace.presentation (E.transition.trace.capping.cap b.1 k) =
         Sum.inl (S.window y) := by
   have hmem : S.witness.window y ∈ Set.range S.witness.retained ∪ Set.range S.witness.cap := by
     rw [S.witness.cover]

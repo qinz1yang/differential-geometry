@@ -25,9 +25,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.RicciFlow.DeTurck (lieDerivMetric lieDerivMetric_smul_vectorField)
-open DifferentialGeometry.RicciFlow.Pullback
-  (cartan_formula_for_lie_deriv_metric
-    lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise)
+open DifferentialGeometry.RicciFlow.Pullback (cartan_formula_for_lie_deriv_metric)
+open DifferentialGeometry.Geometry.Metric (lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]

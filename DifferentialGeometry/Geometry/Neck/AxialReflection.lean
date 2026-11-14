@@ -18,7 +18,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness
 
 section CylinderReparametrization
@@ -120,15 +119,15 @@ theorem tensor02CovDerivNormWith_axialReflection (a : ℕ)
         (mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) y w) =
           g.inner y v w)
     (y : Cylinder) :
-    tensor02CovDerivNormWith a (pullbackTensor02FieldCross cylinderAxialReflectionIsometry A)
+    tensor02CovDerivNormWith a (Geometry.Metric.Convergence.pullbackTensor02FieldCross cylinderAxialReflectionIsometry A)
         g g y =
       tensor02CovDerivNormWith a A g g (cylinderAxialReflection y) := by
   have hδ : ∀ x ∈ (⊤ : Set Cylinder), ∀ v : Fin 2 → TangentSpace CylinderModel x,
-      pullbackTensor02FieldCross cylinderAxialReflectionIsometry A x v =
+      Geometry.Metric.Convergence.pullbackTensor02FieldCross cylinderAxialReflectionIsometry A x v =
         A (cylinderAxialReflection x)
           (fun q => mfderiv CylinderModel CylinderModel (cylinderAxialReflection : Cylinder → Cylinder) x (v q)) := by
     intro x _ v
-    rw [pullbackTensor02FieldCross_apply, cylinderAxialReflectionIsometry_coe]
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, cylinderAxialReflectionIsometry_coe]
   have hG : ∀ x ∈ (⊤ : Set Cylinder), ∀ v w : TangentSpace CylinderModel x,
       g.inner x v w =
         g.inner (cylinderAxialReflection x)
@@ -138,12 +137,12 @@ theorem tensor02CovDerivNormWith_axialReflection (a : ℕ)
     exact (hg x v w).symm
   exact tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph (Φ := cylinderAxialReflection)
     (V := ⊤) (fun _ _ => trivial) g A
-    (pullbackTensor02FieldCross cylinderAxialReflectionIsometry A) g hδ hG a y trivial
+    (Geometry.Metric.Convergence.pullbackTensor02FieldCross cylinderAxialReflectionIsometry A) g hδ hG a y trivial
 
 theorem CylinderReference.covDerivNormWith_axialReflection (h : CylinderReference)
     (a : ℕ) (A : Tensor0SField (I := CylinderModel) (M := Cylinder) (n := ∞) 2) {s : ℝ} (hs : s ≤ 0)
     (y : Cylinder) :
-    tensor02CovDerivNormWith a (pullbackTensor02FieldCross cylinderAxialReflectionIsometry A)
+    tensor02CovDerivNormWith a (Geometry.Metric.Convergence.pullbackTensor02FieldCross cylinderAxialReflectionIsometry A)
         (h.metric s) (h.metric s) y =
       tensor02CovDerivNormWith a A (h.metric s) (h.metric s) (cylinderAxialReflection y) :=
   tensor02CovDerivNormWith_axialReflection a A (h.metric s)

@@ -53,7 +53,7 @@ theorem exists_standard_action_lower_bound_of_endpoint_separation
     {theta : ℝ} (htheta : theta ∈ Ioo (0 : ℝ) 1) (Lambda : ℝ) (hLambda : 0 < Lambda) :
     ∃ r : ℝ, 0 < r ∧ ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3) (tau : ℝ),
       0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 gamma (Icc 0 tau) →
-      ENNReal.ofReal r ≤ riemannianEDistOf StandardCap.metric (gamma 0) (gamma tau) →
+      ENNReal.ofReal r ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric (gamma 0) (gamma tau) →
       ENNReal.ofReal Lambda <
         ∫⁻ t in Ioc (0 : ℝ) tau, ENNReal.ofReal
           (metricScalarAt (S.val.metric t) (gamma t) +
@@ -69,7 +69,7 @@ theorem exists_standard_action_lower_bound_of_endpoint_separation
   intro S gamma tau htau hle hgamma hsep
   obtain ⟨c, hc, hscalar⟩ := exists_standard_scalar_lower_bound
   have hlow := ofReal_mul_sq_div_le_lintegral_of_inner_le_of_endpoint_separation
-    StandardCap.metric htau (inv_nonneg.mpr hCpos.le) hr.le hgamma
+    Geometry.Neck.StandardCap.metric htau (inv_nonneg.mpr hCpos.le) hr.le hgamma
     (fun t => metricScalarAt (S.val.metric t) (gamma t) +
       (S.val.metric t).inner (gamma t) (lVelocity gamma t) (lVelocity gamma t)) ?_ hsep
   · rw [sub_zero] at hlow
@@ -96,7 +96,7 @@ theorem exists_standard_unweighted_action_lower_bound
       ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3) (tau : ℝ),
         0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 gamma (Icc 0 tau) →
         (tau = theta ∨
-          ENNReal.ofReal r ≤ riemannianEDistOf StandardCap.metric (gamma 0) (gamma tau)) →
+          ENNReal.ofReal r ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric (gamma 0) (gamma tau)) →
         ENNReal.ofReal Lambda <
           ∫⁻ t in Ioc (0 : ℝ) tau, ENNReal.ofReal
             (metricScalarAt (S.val.metric t) (gamma t) +
@@ -114,9 +114,9 @@ theorem exists_standard_unweighted_action_lower_bound_of_ball_exit
     ∃ theta r : ℝ, theta ∈ Ioo (0 : ℝ) 1 ∧ 0 < r ∧
       ∀ (S : StandardSolution) (gamma : ℝ → StandardAction.E3) (tau : ℝ),
         0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 gamma (Icc 0 tau) →
-        riemannianEDistOf StandardCap.metric 0 (gamma 0) ≤ ENNReal.ofReal r →
+        riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (gamma 0) ≤ ENNReal.ofReal r →
         (tau = theta ∨
-          ENNReal.ofReal (2 * r) ≤ riemannianEDistOf StandardCap.metric 0 (gamma tau)) →
+          ENNReal.ofReal (2 * r) ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (gamma tau)) →
         ENNReal.ofReal Lambda <
           ∫⁻ t in Ioc (0 : ℝ) tau, ENNReal.ofReal
             (metricScalarAt (S.val.metric t) (gamma t) +
@@ -134,11 +134,11 @@ theorem exists_standard_unweighted_action_lower_bound_of_ball_exit
         rw [← ENNReal.ofReal_add hr.le hr.le]
         congr 1
         ring
-      _ ≤ riemannianEDistOf StandardCap.metric 0 (gamma tau) := hfar
-      _ ≤ riemannianEDistOf StandardCap.metric 0 (gamma 0) +
-          riemannianEDistOf StandardCap.metric (gamma 0) (gamma tau) :=
+      _ ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (gamma tau) := hfar
+      _ ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (gamma 0) +
+          riemannianEDistOf Geometry.Neck.StandardCap.metric (gamma 0) (gamma tau) :=
         riemannianEDistOf_triangle _ _ _ _
-      _ ≤ ENNReal.ofReal r + riemannianEDistOf StandardCap.metric (gamma 0) (gamma tau) :=
+      _ ≤ ENNReal.ofReal r + riemannianEDistOf Geometry.Neck.StandardCap.metric (gamma 0) (gamma tau) :=
         add_le_add hstart le_rfl
 
 end DifferentialGeometry.RicciFlow

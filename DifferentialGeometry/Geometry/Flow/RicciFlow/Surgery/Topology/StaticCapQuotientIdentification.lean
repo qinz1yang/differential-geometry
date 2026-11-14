@@ -70,7 +70,7 @@ def sumHomeomorphCongr {X X' Y Y' : Type*}
   continuous_invFun := Continuous.sumMap e₁.symm.continuous e₂.symm.continuous
 
 def capOneHomeomorphThreeBall :
-    {x : ThreeSpace // ‖x‖ ≤ 1} ≃ₜ ThreeBall where
+    {x : ThreeSpace // ‖x‖ ≤ 1} ≃ₜ Manifold.ThreeBall where
   toFun := fun x => ⟨x.1, by rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]; exact x.2⟩
   invFun := fun y => ⟨y.1, by
     have h := y.2
@@ -88,7 +88,7 @@ def capOneHomeomorphThreeBall :
 
 def staticCapGluingEquiv (δ : ℝ) :
     {x : ThreeSpace // ‖x‖ ≤ 1} ⊕ (Sphere 2 × ↥(Set.Ico (0 : ℝ) δ⁻¹)) ≃ₜ
-      neckRetainedCollar δ ⊕ ThreeBall :=
+      neckRetainedCollar δ ⊕ Manifold.ThreeBall :=
   (Homeomorph.sumComm _ _).trans
     (sumHomeomorphCongr (neckRetainedCollarHomeomorph δ).symm capOneHomeomorphThreeBall)
 
@@ -102,9 +102,9 @@ def staticCapGluingEquiv (δ : ℝ) :
 
 private theorem capOneHomeomorphThreeBall_radialCapBoundary (z : Sphere 2) :
     capOneHomeomorphThreeBall (radialCapBoundary (L := 1) one_pos z) =
-      sphereToThreeBall z := by
+      Manifold.sphereToThreeBall z := by
   apply Subtype.ext
-  simp [capOneHomeomorphThreeBall, radialCapBoundary, sphereToThreeBall, one_smul]
+  simp [capOneHomeomorphThreeBall, radialCapBoundary, Manifold.sphereToThreeBall, one_smul]
 
 private theorem neckRetainedCollarHomeomorph_symm_retainedBoundary (δ : ℝ) (hδ : 0 < δ)
     (z : Sphere 2) :
@@ -139,7 +139,7 @@ theorem eqvGen_adjunction_iff_staticCapGluing (δ : ℝ) (hδ : 0 < δ) :
       e (Sum.inl b) = Sum.inr (capOneHomeomorphThreeBall b) := fun b => rfl
   have hinr : ∀ r : Sphere 2 × ↥(Set.Ico (0 : ℝ) δ⁻¹),
       e (Sum.inr r) = Sum.inl ((neckRetainedCollarHomeomorph δ).symm r) := fun r => rfl
-  have hball : ∀ z : Sphere 2, capOneHomeomorphThreeBall (i z) = sphereToThreeBall z :=
+  have hball : ∀ z : Sphere 2, capOneHomeomorphThreeBall (i z) = Manifold.sphereToThreeBall z :=
     fun z => capOneHomeomorphThreeBall_radialCapBoundary z
   have hret : ∀ z : Sphere 2, (neckRetainedCollarHomeomorph δ).symm (φ z) =
       (⟨(z, 0), le_rfl, hz⟩ : neckRetainedCollar δ) :=
@@ -160,9 +160,9 @@ theorem eqvGen_adjunction_iff_staticCapGluing (δ : ℝ) (hδ : 0 < δ) :
     rintro u v ⟨z, hz', h1, h2⟩
     rcases u with b | r
     · rw [hinl] at h1
-      have hb : capOneHomeomorphThreeBall b = sphereToThreeBall z := Sum.inr.inj h1
+      have hb : capOneHomeomorphThreeBall b = Manifold.sphereToThreeBall z := Sum.inr.inj h1
       have hbz : b = i z := by
-        have hb' : b = capOneHomeomorphThreeBall.symm (sphereToThreeBall z) := by
+        have hb' : b = capOneHomeomorphThreeBall.symm (Manifold.sphereToThreeBall z) := by
           rw [← hb, Homeomorph.symm_apply_apply]
         rw [hb', ← hball z, Homeomorph.symm_apply_apply]
       rcases v with b' | r
@@ -431,14 +431,14 @@ theorem staticCapQuotientDiffeomorphInsertionQuotient_retained {δ : ℝ} (hδ :
   rfl
 
 theorem staticCapQuotientDiffeomorphInsertionQuotient_cap {δ : ℝ} (hδ : 0 < δ)
-    (x : ThreeBall) :
+    (x : Manifold.ThreeBall) :
     letI := staticCapInsertionQuotientChartedSpace hδ
     staticCapQuotientDiffeomorphInsertionQuotient hδ (Quotient.mk _ (Sum.inr x)) =
       adjunctionCell (radialCapBoundary StandardCap.transitionEnd_pos)
         (retainedBoundary (inv_pos.mpr hδ))
         ⟨StandardCap.transitionEnd • x.val, by
           have hx : ‖x.val‖ ≤ 1 := by
-            simpa only [ThreeBall, Metric.mem_closedBall, dist_zero_right] using x.property
+            simpa only [Manifold.ThreeBall, Metric.mem_closedBall, dist_zero_right] using x.property
           rw [norm_smul, Real.norm_eq_abs, abs_of_pos StandardCap.transitionEnd_pos]
           nlinarith [StandardCap.transitionEnd_pos]⟩ := by
   rfl

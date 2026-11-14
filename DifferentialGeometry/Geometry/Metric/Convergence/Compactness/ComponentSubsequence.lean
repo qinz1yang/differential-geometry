@@ -600,7 +600,7 @@ private theorem exists_patch_core
   choose frame hframeσ using
     (fun i => exists_section_eqOn_compact (I := I) x (Module.finBasis Real E i) hK₀compact hK₀source)
   obtain ⟨basisE, u', εgf, hu'open, hxu', hu'sub, -, -, -, -, -, hrev⟩ :=
-    exists_goodFrame_compBound (I := I) gRef x
+    Geometry.Metric.Convergence.exists_goodFrame_compBound (I := I) gRef x
   obtain ⟨C, hCcpt, hxCint, hCsub⟩ :=
     exists_compact_subset (hu'open.inter isOpen_interior) ⟨hxu', hxK₀int⟩
   refine ⟨interior C, C, isOpen_interior, hxCint, hCcpt, interior_subset, fun ρ hρ => ?_⟩

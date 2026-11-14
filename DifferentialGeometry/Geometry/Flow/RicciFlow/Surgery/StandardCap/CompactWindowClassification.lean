@@ -34,8 +34,8 @@ theorem exists_eventually_poincareStandard_of_canonical_and_cap_windows_toleranc
         (q : ℕ → J → ℝ) (hq : ∀ n j, 0 < q n j)
         (Phi : ∀ n, J → standardCapWindow D → (M n).Carrier),
       (∀ j, MetricCPConvergenceOn {y : standardCapWindow D | ‖y.val‖ ≤ r+eps⁻¹} N
-        (fun n => g n j) (StandardCap.metric.restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D))) →
+        (fun n => g n j) (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))) →
       (∀ n j, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (Phi n j)) →
       (∀ n j, Injective (Phi n j)) →
       (∀ n j (y : standardCapWindow D) (v w : TangentSpace ThreeSpaceModel y),

@@ -50,14 +50,14 @@ theorem collarHeight_eq_four_mul_neckPoint (u : Sphere 2) (t : ℝ) :
   rw [neckPoint_apply_last]
   ring
 
-theorem standardNeckCapPointAmbient_apply_last (side : Bool) (v : ThreeBall) :
+theorem standardNeckCapPointAmbient_apply_last (side : Bool) (v : Topology.Manifold.ThreeBall) :
     standardNeckCapPointAmbient side (v : ThreeSpace) (Fin.last 3) =
       (if side then -standardNeckCapCAmbient (v : ThreeSpace)
         else standardNeckCapCAmbient (v : ThreeSpace)) := by
   rw [standardNeckCapPointAmbient, WithLp.ofLp_toLp]
   simp only [snocR_last]
 
-theorem standardNeckCapPointAmbient_apply_castSucc (side : Bool) (v : ThreeBall) (i : Fin 3) :
+theorem standardNeckCapPointAmbient_apply_castSucc (side : Bool) (v : Topology.Manifold.ThreeBall) (i : Fin 3) :
     standardNeckCapPointAmbient side (v : ThreeSpace) i.castSucc =
       (standardNeckCapUAmbient (v : ThreeSpace)).ofLp i := by
   rw [standardNeckCapPointAmbient, WithLp.ofLp_toLp]

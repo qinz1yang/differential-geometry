@@ -91,7 +91,7 @@ attribute [local instance] ConeChart.topology ConeChart.charted ConeChart.smooth
 
 private theorem coneChart_false_of_norm_lt
     (c : ℝ) (hc : 0 < c) {U : Set DifferentialGeometry.Geometry.Neck.ConeExclusion.E3}
-    (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc metric) U)
+    (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc StandardCap.metric) U)
     {x : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3} (hx : x ∈ U) (hL : ‖x‖ < transitionEnd) : False := by
   have hxT : x ∈ C.map.target := C.target_eq.symm ▸ hx
   let z := C.map.symm x
@@ -109,42 +109,42 @@ private theorem coneChart_false_of_norm_lt
     mfderiv ((𝓘(ℝ, ℝ)).prod (𝓡 2)) (𝓡 3) C.map z (1, 0)
   have h00 : C.metric.inner z.2 0 0 = 0 := map_zero _
   have ha0 : C.metric.inner z.2 a 0 = 0 := map_zero _
-  have huu : (scaleMetric c hc metric).inner (C.map z) u u =
+  have huu : (scaleMetric c hc StandardCap.metric).inner (C.map z) u u =
       z.1 ^ 2 * C.metric.inner z.2 a a := by
     simpa only [u, zero_mul, zero_add] using C.radial_metric z hz (0, a) (0, a)
-  have hww : (scaleMetric c hc metric).inner (C.map z) w w = 1 := by
+  have hww : (scaleMetric c hc StandardCap.metric).inner (C.map z) w w = 1 := by
     have h := C.radial_metric z hz (1, 0) (1, 0)
     erw [h00] at h
     simpa only [w, one_mul, mul_zero, add_zero] using h
-  have huw : (scaleMetric c hc metric).inner (C.map z) u w = 0 := by
+  have huw : (scaleMetric c hc StandardCap.metric).inner (C.map z) u w = 0 := by
     have h := C.radial_metric z hz (0, a) (1, 0)
     erw [ha0] at h
     simpa only [u, w, zero_mul, mul_zero, add_zero] using h
-  have hgram : 0 < (scaleMetric c hc metric).inner (C.map z) u u *
-      (scaleMetric c hc metric).inner (C.map z) w w -
-        ((scaleMetric c hc metric).inner (C.map z) u w) ^ 2 := by
+  have hgram : 0 < (scaleMetric c hc StandardCap.metric).inner (C.map z) u u *
+      (scaleMetric c hc StandardCap.metric).inner (C.map z) w w -
+        ((scaleMetric c hc StandardCap.metric).inner (C.map z) u w) ^ 2 := by
     rw [huu, hww, huw]
     simpa only [mul_one, zero_pow (by decide : 2 ≠ 0), sub_zero] using
       mul_pos (sq_pos_of_pos (C.positive_radius z hz)) (C.metric.pos z.2 a ha)
-  have hgram0 : 0 < metric.inner (C.map z) u u * metric.inner (C.map z) w w -
-      (metric.inner (C.map z) u w) ^ 2 := by
+  have hgram0 : 0 < StandardCap.metric.inner (C.map z) u u * StandardCap.metric.inner (C.map z) w w -
+      (StandardCap.metric.inner (C.map z) u w) ^ 2 := by
     simp only [scaleMetric_inner] at hgram
-    have heq : c * metric.inner (C.map z) u u * (c * metric.inner (C.map z) w w) -
-        (c * metric.inner (C.map z) u w) ^ 2 =
-        c ^ 2 * (metric.inner (C.map z) u u * metric.inner (C.map z) w w -
-          (metric.inner (C.map z) u w) ^ 2) := by ring
+    have heq : c * StandardCap.metric.inner (C.map z) u u * (c * StandardCap.metric.inner (C.map z) w w) -
+        (c * StandardCap.metric.inner (C.map z) u w) ^ 2 =
+        c ^ 2 * (StandardCap.metric.inner (C.map z) u u * StandardCap.metric.inner (C.map z) w w -
+          (StandardCap.metric.inner (C.map z) u w) ^ 2) := by ring
     rw [heq] at hgram
     exact (mul_pos_iff_of_pos_left (sq_pos_of_pos hc)).mp hgram
-  have hpos : 0 < metricRm04StandardAt (scaleMetric c hc metric) (C.map z) u w w u := by
+  have hpos : 0 < metricRm04StandardAt (scaleMetric c hc StandardCap.metric) (C.map z) u w w u := by
     rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale]
-    exact mul_pos hc (metricRm04_pos (hzx ▸ hL) u w hgram0)
+    exact mul_pos hc (StandardCap.metricRm04_pos (hzx ▸ hL) u w hgram0)
   have hzero := DifferentialGeometry.Geometry.Riemannian.ConeChart.radial_curvature_zero
     C hz u w u
   exact (ne_of_gt hpos) hzero
 
 theorem norm_gt_transitionEnd_of_coneChart
     (c : ℝ) (hc : 0 < c) {U : Set DifferentialGeometry.Geometry.Neck.ConeExclusion.E3}
-    (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc metric) U)
+    (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc StandardCap.metric) U)
     {x : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3} (hx : x ∈ U) : transitionEnd < ‖x‖ := by
   by_contra h
   have hL : ‖x‖ ≤ transitionEnd := le_of_not_gt h
@@ -158,7 +158,7 @@ theorem norm_gt_transitionEnd_of_coneChart
 
 theorem norm_gt_transitionEnd_of_coneChart_restrictOpen
     (W : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) (c : ℝ) (hc : 0 < c) {U : Set W}
-    (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc (metric.restrictOpen W)) U)
+    (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc (StandardCap.metric.restrictOpen W)) U)
     {x : W} (hx : x ∈ U) : transitionEnd < ‖(x : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3)‖ := by
   let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓡 3) W ⟨x⟩
   let Φ := C.map.trans j
@@ -169,7 +169,7 @@ theorem norm_gt_transitionEnd_of_coneChart_restrictOpen
     change mfderiv ((𝓘(ℝ, ℝ)).prod (𝓡 2)) (𝓡 3)
       ((Subtype.val : W → DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) ∘ C.map) z = _
     exact DifferentialGeometry.mfderiv_subtypeVal_comp C.map z
-  let CA : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc metric) Φ.target := {
+  let CA : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc StandardCap.metric) Φ.target := {
     surface := C.surface
     topology := C.topology
     charted := C.charted
@@ -202,7 +202,7 @@ open scoped _root_.Topology in
 theorem rescaled_cone_limit_exclusion
     (V : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) (hV : PreconnectedSpace V) (c : ℝ) (hc : 0 < c) :
     let _ : PreconnectedSpace V := hV
-    let g := scaleMetric c hc (metric.restrictOpen V)
+    let g := scaleMetric c hc (StandardCap.metric.restrictOpen V)
     let _ : PseudoMetricSpace V := g.toPseudoMetricSpace
     let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
     ∀ p : V, ‖p.val‖ ≤ transitionEnd →
@@ -221,7 +221,7 @@ theorem rescaled_cone_limit_exclusion
         |dist (maps n a) (maps n b) / rho n - dist a b| < eps) → False := by
   let _ : PreconnectedSpace V := hV
   dsimp only
-  let g := scaleMetric c hc (metric.restrictOpen V)
+  let g := scaleMetric c hc (StandardCap.metric.restrictOpen V)
   let _ : PseudoMetricSpace V := g.toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   intro p hp W instW q d cone x maps rho hrho hrho0 hoffset R lower B hR hlower
@@ -318,7 +318,7 @@ theorem rescaled_cone_exclusion_of_metric_cp_convergence
     {K : Set V} (hK : IsCompact K) (hpK : K ∈ 𝓝 p)
     (hconv : CheegerGromovCompactness.MetricCPConvergenceOn K 0
       (fun n => localPullMetric (scaleMetric (A n) (hA n) h) (Phi n) (hPhi n))
-      (scaleMetric c hc (metric.restrictOpen V)) (scaleMetric c hc (metric.restrictOpen V)))
+      (scaleMetric c hc (StandardCap.metric.restrictOpen V)) (scaleMetric c hc (StandardCap.metric.restrictOpen V)))
     (u : ℕ → V) (hu : Tendsto u atTop (𝓝 p))
     {q : UniformSpace.Completion W} {d : ℝ}
     (cone : DifferentialGeometry.Toponogov.PuncturedConeApproximation q d)
@@ -328,7 +328,7 @@ theorem rescaled_cone_exclusion_of_metric_cp_convergence
     False := by
   classical
   let _ : PreconnectedSpace V := hV
-  let gInf := scaleMetric c hc (metric.restrictOpen V)
+  let gInf := scaleMetric c hc (StandardCap.metric.restrictOpen V)
   let _ : PseudoMetricSpace V := gInf.toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : EDist V := (gInf.toPseudoMetricSpace).toEDist
@@ -431,7 +431,7 @@ theorem rescaled_cone_exclusion_of_inverse_comparison
     (G : ℕ → SmoothRiemannianMetric (𝓡 3) V)
     {K : Set V} (hK : IsCompact K) (hpK : K ∈ 𝓝 p)
     (hconv : MetricCPConvergenceOn K 0 G
-      (scaleMetric c hc (metric.restrictOpen V)) (scaleMetric c hc (metric.restrictOpen V)))
+      (scaleMetric c hc (StandardCap.metric.restrictOpen V)) (scaleMetric c hc (StandardCap.metric.restrictOpen V)))
     (hsource : ∀ᶠ n in atTop, K ⊆ (A n).source)
     (hmetric : ∀ᶠ n in atTop, ∀ y ∈ K, ∀ v : TangentSpace (𝓡 3) y,
       (G n).inner y v v = (H n).inner (A n y)
@@ -460,7 +460,7 @@ theorem rescaled_cone_exclusion_of_inverse_comparison
       dist (x n : UniformSpace.Completion W) q * Real.sqrt (scale n) ∈ Icc lower upper) :
     False := by
   let _ : PreconnectedSpace V := hV
-  let gInf := scaleMetric c hc (metric.restrictOpen V)
+  let gInf := scaleMetric c hc (StandardCap.metric.restrictOpen V)
   let _ : PseudoMetricSpace V := gInf.toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : EDist V := gInf.toPseudoMetricSpace.toEDist

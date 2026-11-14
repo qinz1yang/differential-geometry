@@ -124,7 +124,7 @@ theorem deTurck_pullback_eval_value_hasDerivWithinAt
       ((-2 : ℝ) * R_fam) (Set.Ici 0) t := by
     convert h_total_eval using 1
     exact h_value.symm
-  exact pullbackMetric_inner_hasDerivWithinAt_of_eval (I := I) g_DT Φ_fam x v w h_eval'
+  exact Geometry.Metric.Pullback.pullbackMetric_inner_hasDerivWithinAt_of_eval (I := I) g_DT Φ_fam x v w h_eval'
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

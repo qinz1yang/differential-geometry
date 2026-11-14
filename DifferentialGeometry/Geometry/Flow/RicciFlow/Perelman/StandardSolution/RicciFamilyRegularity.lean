@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 def cartesianTimeDerivative (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E)
     (K : Set ℝ) (p : ℝ × E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  fderivWithin ℝ (cartesianMetricFamily g) (K ×ˢ (univ : Set E)) p (1, 0)
+  fderivWithin ℝ (Geometry.Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)) p (1, 0)
 
 def cartesianRicciFamily (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) :
     ℝ × E → E →L[ℝ] E →L[ℝ] ℝ := fun p => by exact ricciTensor (g p.1) p.2
@@ -28,36 +28,36 @@ omit [FiniteDimensional ℝ E] in
 theorem cartesianTimeDerivative_contDiffOn
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
     (hK : UniqueDiffOn ℝ K)
-    (hg : ContDiffOn ℝ ∞ (cartesianMetricFamily g) (K ×ˢ (univ : Set E))) :
+    (hg : ContDiffOn ℝ ∞ (Geometry.Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E))) :
     ContDiffOn ℝ ∞ (cartesianTimeDerivative g K) (K ×ˢ (univ : Set E)) := by
   exact (hg.fderivWithin (hK.prod uniqueDiffOn_univ) (by simp)).clm_apply contDiffOn_const
 
 omit [FiniteDimensional ℝ E] in
 private theorem timeDerivative_slot
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
-    (hg : ContDiffOn ℝ ∞ (cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
+    (hg : ContDiffOn ℝ ∞ (Geometry.Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
     (t : ℝ) (ht : t ∈ K) (x : E) (v w : E) :
     HasDerivWithinAt (fun s => (g s).inner x v w)
       (cartesianTimeDerivative g K (t, x) v w) K t := by
   have hG := (hg.differentiableOn (by simp)) (t, x) ⟨ht, mem_univ x⟩
   have hcurve : HasDerivWithinAt (fun s : ℝ => (s, x)) (1, 0) K t :=
     ((hasDerivAt_id t).prodMk (hasDerivAt_const t x)).hasDerivWithinAt
-  have hFD : HasFDerivWithinAt (cartesianMetricFamily g)
-      (fderivWithin ℝ (cartesianMetricFamily g) (K ×ˢ (univ : Set E)) (t, x))
+  have hFD : HasFDerivWithinAt (Geometry.Metric.Family.cartesianMetricFamily g)
+      (fderivWithin ℝ (Geometry.Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)) (t, x))
       (K ×ˢ (univ : Set E)) (t, x) := hG.hasFDerivWithinAt
-  have hD : HasDerivWithinAt (fun s => cartesianMetricFamily g (s, x))
+  have hD : HasDerivWithinAt (fun s => Geometry.Metric.Family.cartesianMetricFamily g (s, x))
       (cartesianTimeDerivative g K (t, x)) K t := by
     have h := HasFDerivWithinAt.comp_hasDerivWithinAt
-      (l := cartesianMetricFamily g)
-      (l' := fderivWithin ℝ (cartesianMetricFamily g) (K ×ˢ (univ : Set E)) (t, x))
+      (l := Geometry.Metric.Family.cartesianMetricFamily g)
+      (l' := fderivWithin ℝ (Geometry.Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)) (t, x))
       (f := fun s : ℝ => (s, x)) (f' := (1, 0)) t hFD hcurve
       (show MapsTo (fun s : ℝ => (s, x)) K (K ×ˢ (univ : Set E)) from
         fun _ hs => ⟨hs, mem_univ x⟩)
     exact h
-  have hfirst : HasDerivWithinAt (fun s => cartesianMetricFamily g (s, x) v)
+  have hfirst : HasDerivWithinAt (fun s => Geometry.Metric.Family.cartesianMetricFamily g (s, x) v)
       (cartesianTimeDerivative g K (t, x) v) K t := by
     simpa only [map_zero, add_zero] using hD.clm_apply (hasDerivWithinAt_const t K v)
-  have hslot : HasDerivWithinAt (fun s => cartesianMetricFamily g (s, x) v w)
+  have hslot : HasDerivWithinAt (fun s => Geometry.Metric.Family.cartesianMetricFamily g (s, x) v w)
       (cartesianTimeDerivative g K (t, x) v w) K t := by
     simpa only [map_zero, add_zero] using hfirst.clm_apply (hasDerivWithinAt_const t K w)
   exact hslot
@@ -65,7 +65,7 @@ private theorem timeDerivative_slot
 theorem cartesianRicciFamily_contDiffOn
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
     (hK : UniqueDiffOn ℝ K)
-    (hg : ContDiffOn ℝ ∞ (cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
+    (hg : ContDiffOn ℝ ∞ (Geometry.Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
     (hRF : ∀ t ∈ K, ∀ (x : E) (v w : TangentSpace 𝓘(ℝ, E) x),
       HasDerivWithinAt (fun s => (g s).inner x v w)
         (-2 * ricciTensor (g t) x v w) K t) :

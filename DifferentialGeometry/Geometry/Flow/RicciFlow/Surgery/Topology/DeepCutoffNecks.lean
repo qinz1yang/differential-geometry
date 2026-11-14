@@ -173,7 +173,7 @@ theorem exists_uniform_selected_neck_retained_append_backwardDeep
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.toHistory.event j).incoming.flow
       (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
     Perelman.PhiAlmostNonnegative E.incoming.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
-    (∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records j).static b).neck.scale / 2 ≤ metricScalarAt ((records j).static b).witness.metric
         (((records j).static b).witness.cap z)) →
     ∀ (center : ∀ j : Fin H.eventCount, (H.toHistory.event j).RetainedBoundaryIndex →

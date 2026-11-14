@@ -61,7 +61,7 @@ theorem scalar_spread_local {M : Type u} [TopologicalSpace M] [ChartedSpace Thre
     have hrad : (Real.sqrt (metricScalarAt g y))⁻¹ ≤ W.radius := W.radius_lower
     have hpos : 0 < W.radius :=
       lt_of_lt_of_le (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)) hrad
-    refine ⟨riemannianBallOf g y W.radius, isOpen_riemannianBallOf g y W.radius, ?_, ?_, ?_⟩
+    refine ⟨riemannianBallOf g y W.radius, Geometry.Metric.isOpen_riemannianBallOf g y W.radius, ?_, ?_, ?_⟩
     · change riemannianEDistOf g y y < ENNReal.ofReal W.radius
       rw [riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr hpos

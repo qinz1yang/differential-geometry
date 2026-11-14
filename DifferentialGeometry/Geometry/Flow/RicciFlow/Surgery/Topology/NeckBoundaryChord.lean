@@ -51,7 +51,7 @@ theorem exists_boundary_curve (N : NormalizedNeck g δ k) (y z : Sphere 2) :
       metricPathELength g (N.boundaryPoint ∘ σ) 0 1 ≤
         ENNReal.ofReal (Real.pi / Real.sqrt N.scale * ‖(y : ThreeSpace) - z‖) := by
   obtain ⟨L, σ, hL, hchord, hσ, hσ0, hσ1, hspeed⟩ :=
-    Perelman.KappaSolutions.sphere2_exists_chord_controlled_curve y z
+    Metric.sphere2_exists_chord_controlled_curve y z
   let β : ℝ → neckBuffer δ := fun t => ⟨(σ t, 0), by
     have hp := inv_pos.mpr N.delta_pos
     constructor <;> linarith⟩

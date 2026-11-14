@@ -30,7 +30,7 @@ theorem exists_smooth_curve_of_injective_partial_mfderiv
   have hΘh : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞ Θh U :=
     contMDiffOn_fst.prodMk hΘ
   let z0 : U := ⟨(σ1, x1), hx⟩
-  have hsm := DifferentialGeometry.RicciFlow.LongTime.contMDiff_restrict Θh U hΘh
+  have hsm := Geometry.Metric.Pullback.contMDiff_restrict Θh U hΘh
   have hΘd : ∀ p ∈ (U : Set (ℝ × M)), MDifferentiableAt (𝓘(ℝ, ℝ).prod I) I Θ p :=
     fun p hp => (hΘ.contMDiffAt (U.isOpen.mem_nhds hp)).mdifferentiableAt (by simp)
   have hder : ∀ p ∈ (U : Set (ℝ × M)), mfderiv (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) Θh p =
@@ -42,7 +42,7 @@ theorem exists_smooth_curve_of_injective_partial_mfderiv
     have hz0 : (z0 : ℝ × M) ∈ (U : Set (ℝ × M)) := z0.2
     have hT : ∀ v, mfderiv (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) (fun z : U => Θh z) z0 v =
         mfderiv (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) Θh (z0 : ℝ × M) v :=
-      fun v => DifferentialGeometry.RicciFlow.LongTime.mfderiv_comp_val Θh U hΘh z0 v
+      fun v => Geometry.Metric.Pullback.mfderiv_comp_val Θh U hΘh z0 v
     rw [injective_iff_map_eq_zero]
     intro v hv
     rw [hT, hder _ hz0] at hv

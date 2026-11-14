@@ -244,7 +244,7 @@ def shallowSliceCurvatureDichotomy (η₃ Lc : ℝ) (Kh : ℕ → ObservedHistor
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
 theorem boundedCurvatureAtDistance_of_shallowSliceCurvatureDichotomy :
     ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧

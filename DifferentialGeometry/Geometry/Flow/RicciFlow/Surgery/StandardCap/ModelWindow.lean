@@ -63,10 +63,10 @@ def modelWindow (R : ℝ) : Opens ModelWindow.E3 :=
   ⟨{x | ‖x‖ < R}, isOpen_lt continuous_norm continuous_const⟩
 
 theorem modelWindow_eq_intrinsic (R : ℝ) :
-    (modelWindow R : Set ModelWindow.E3) = {x | (riemannianEDistOf metric 0 x).toReal < R} := by
+    (modelWindow R : Set ModelWindow.E3) = {x | (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x).toReal < R} := by
   ext x
-  change ‖x‖ < R ↔ (riemannianEDistOf metric 0 x).toReal < R
-  rw [distance_zero]
+  change ‖x‖ < R ↔ (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x).toReal < R
+  rw [Geometry.Neck.StandardCap.distance_zero]
 
 theorem modelWindow_le_insertionBall {R B : ℝ} (hfit : R ≤ transitionEnd + B) :
     modelWindow R ≤ insertionBall B := fun _ hx => hx.trans_le hfit
@@ -291,22 +291,22 @@ private local instance (O : Opens ModelWindow.E3) : SigmaCompactSpace O :=
 private theorem window_norm_le_ball {R B D : ℝ} (hfit : R ≤ transitionEnd + B)
     (g : SmoothRiemannianMetric (𝓡 3) (insertionBall B)) (m : ℕ) :
     metricDerivENormSupOn
-      {x : modelWindow R | (riemannianEDistOf metric 0 x.val).toReal < D} m
+      {x : modelWindow R | (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x.val).toReal < D} m
       (g.restrictOpenOfSubset (modelWindow_le_insertionBall hfit))
-      (metric.restrictOpen (modelWindow R)) (metric.restrictOpen (modelWindow R)) ≤
+      (Geometry.Neck.StandardCap.metric.restrictOpen (modelWindow R)) (Geometry.Neck.StandardCap.metric.restrictOpen (modelWindow R)) ≤
     metricDerivENormSupOn {x : insertionBall B | ‖x.val‖ ≤ transitionEnd + D} m
-      g (metric.restrictOpen (insertionBall B)) (metric.restrictOpen (insertionBall B)) := by
+      g (Geometry.Neck.StandardCap.metric.restrictOpen (insertionBall B)) (Geometry.Neck.StandardCap.metric.restrictOpen (insertionBall B)) := by
   apply (metricDerivENormSupOn_le_iff _ _ _ _ _ _).mpr
   intro j hj x hx
   have hn := DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_flat
-    (modelWindow_le_insertionBall hfit) g (metric.restrictOpen (insertionBall B))
-    (metric.restrictOpen (insertionBall B)) j x
+    (modelWindow_le_insertionBall hfit) g (Geometry.Neck.StandardCap.metric.restrictOpen (insertionBall B))
+    (Geometry.Neck.StandardCap.metric.restrictOpen (insertionBall B)) j x
   rw [SmoothRiemannianMetric.restrictOpen_flat] at hn
   rw [hn]
   apply ofReal_metricDerivNorm_le_sup _ m _ _ _ hj
   change ‖x.val‖ ≤ transitionEnd + D
-  change (riemannianEDistOf metric 0 x.val).toReal < D at hx
-  rw [distance_zero] at hx
+  change (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x.val).toReal < D at hx
+  rw [Geometry.Neck.StandardCap.distance_zero] at hx
   linarith [transitionEnd_pos]
 
 theorem exists_normalizedDatum_modelWindow_error_lt
@@ -320,10 +320,10 @@ theorem exists_normalizedDatum_modelWindow_error_lt
         [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M],
         ∀ (g : SmoothRiemannianMetric I M) (x₀ : M) (d : DifferentialGeometry.Geometry.Neck.normalizedDatum g x₀ δ k),
         metricDerivENormSupOn
-          {x : modelWindow (D + 1) | (riemannianEDistOf metric 0 x.val).toReal < D} m
+          {x : modelWindow (D + 1) | (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x.val).toReal < D} m
           (modelWindowPullback (inv_pos.mpr d.precision_pos) hfit
             (scaleMetric (metricScalarAt g x₀) d.scalar_pos (d.positiveSideInsertionMetric hA hAB)))
-          (metric.restrictOpen (modelWindow (D + 1))) (metric.restrictOpen (modelWindow (D + 1))) <
+          (Geometry.Neck.StandardCap.metric.restrictOpen (modelWindow (D + 1))) (Geometry.Neck.StandardCap.metric.restrictOpen (modelWindow (D + 1))) <
           ENNReal.ofReal ε := by
   obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := exists_normalizedDatum_insertedMetric_ball_error_lt
     A hA D hD.le m ε hε

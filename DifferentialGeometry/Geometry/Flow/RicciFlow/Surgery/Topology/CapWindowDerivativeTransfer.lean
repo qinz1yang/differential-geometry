@@ -155,7 +155,7 @@ theorem exists_uniform_derivative_gradient_bounds_of_cap_window_trace
   have hclT := (hclose T ⟨hT0, le_rfl⟩).1
   have hsmall : ∀ i ≤ 4, metricDerivNorm i (S.base.metric T)
       ((Q.val.metric T).restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) z ≤ ε :=
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) z ≤ ε :=
     fun i hi => (hclT i hi z).le
   have hjS : ∀ i ≤ 2, curvDerivNormSq i (S.base.metric T) z ≤ B := by
     intro i hi

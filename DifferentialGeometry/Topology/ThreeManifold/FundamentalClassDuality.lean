@@ -23,7 +23,7 @@ omit [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
 theorem subsingleton_integralHomology_compl_singleton_two_of_poincareDuality
     (x : M) (h : poincareDualityTwoOne ({x}ᶜ : Set M))
     [SimplyConnectedSpace ({x}ᶜ : Set M)] :
-    Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x}ᶜ : Set M) 2) :=
+    Subsingleton (Topology.IntegralHomology ({x}ᶜ : Set M) 2) :=
   subsingleton_integralSingularHomology_two_of_poincareDualityTwoOne_of_simplyConnected h
 
 theorem exists_unique_fundamentalClass_of_poincareDuality_punctured
@@ -31,12 +31,12 @@ theorem exists_unique_fundamentalClass_of_poincareDuality_punctured
     (hprop : localClassRealizationLocallyConstant o) (x₀ : M)
     (h : poincareDualityTwoOne ({x₀}ᶜ : Set M))
     [SimplyConnectedSpace ({x₀}ᶜ : Set M)]
-    (h₃ : Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x₀}ᶜ : Set M) 3)) :
-    ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    (h₃ : Subsingleton (Topology.IntegralHomology ({x₀}ᶜ : Set M) 3)) :
+    ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x :=
   DifferentialGeometry.Topology.ThreeManifold.exists_unique_fundamentalClass_of_local_realization o
     hprop x₀
-    ((DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_surjective_of_subsingleton_punctured x₀
+    ((DifferentialGeometry.Topology.absoluteToRelative_surjective_of_subsingleton_punctured x₀
       (subsingleton_integralHomology_compl_singleton_two_of_poincareDuality x₀ h))
       (DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x₀))
     (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
@@ -47,7 +47,7 @@ theorem exists_unique_fundamentalClass_of_poincareDuality_of_noncompactTopHomolo
     (h : poincareDualityTwoOne ({x₀}ᶜ : Set M))
     [SimplyConnectedSpace ({x₀}ᶜ : Set M)]
     (hv : noncompactThreeManifoldTopHomologyVanishing.{u}) :
-    ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x :=
   exists_unique_fundamentalClass_of_poincareDuality_punctured o hprop x₀ h
     (subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing

@@ -14,7 +14,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -25,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 noncomputable def pullbackError (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : M → N) (x : M) : ℝ :=
-  tensor0SFiberNorm g x 2 (rawPullbackError h g f x)
+  tensor0SFiberNorm g x 2 (Pullback.rawPullbackError h g f x)
 
 theorem metric_le_two_mul_pullback_of_pullbackError_lt (g : SmoothRiemannianMetric I M)
     (h : SmoothRiemannianMetric J N) (f : M → N) (U : Opens M)
@@ -38,11 +37,11 @@ theorem metric_le_two_mul_pullback_of_pullbackError_lt (g : SmoothRiemannianMetr
   have h0 : ∀ (L : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ),
       (((continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ).symm.toContinuousLinearMap.comp L).uncurryLeft :
         Tensor0SSpace 2 I x) ![v, v] = L v v := fun L => rfl
-  have hev : rawPullbackError h g f x ![v, v] =
+  have hev : Pullback.rawPullbackError h g f x ![v, v] =
       h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x v) - g.inner x v v := by
-    rw [rawPullbackError]
+    rw [Pullback.rawPullbackError]
     exact (h0 _).trans (by simp only [sub_apply, localPullInner_apply])
-  have hn := abs_apply_le_norm0S g x 2 (rawPullbackError h g f x) ![v, v]
+  have hn := abs_apply_le_norm0S g x 2 (Pullback.rawPullbackError h g f x) ![v, v]
   rw [hev, Fin.prod_univ_two] at hn
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hn
   have hpos : 0 ≤ g.inner x v v := metric_inner_self_nonneg g x v
@@ -50,7 +49,7 @@ theorem metric_le_two_mul_pullback_of_pullbackError_lt (g : SmoothRiemannianMetr
   have habs : |h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x v) - g.inner x v v| ≤
       (1 / 8) * g.inner x v v := by
     refine hn.trans ?_
-    rw [show Real.sqrt (normSq0S (I := I) g x 2 (rawPullbackError h g f x)) =
+    rw [show Real.sqrt (normSq0S (I := I) g x 2 (Pullback.rawPullbackError h g f x)) =
       pullbackError g h f x from rfl]
     exact mul_le_mul_of_nonneg_right (le_of_lt (herr x hx)) hpos
   have h1 := abs_le.mp habs

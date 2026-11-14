@@ -44,7 +44,7 @@ theorem exists_standard_solution_limit_of_initial_convergence_on_open_cover
           ((S n k).base.metric p.1) x p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt InitialMetricLimit.E3 (TangentSpace (𝓡 3)) x).baseSet))
     (hinitial : ∀ n, MetricCInfConvergenceOnCompacts (fun i => (S n i).base.metric 0)
-      (StandardCap.metric.restrictOpen (U n)) (StandardCap.metric.restrictOpen (U n)))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (U n)) (Geometry.Neck.StandardCap.metric.restrictOpen (U n)))
     (hcurv : ∀ n, ∀ K : Set (U n), IsCompact K → ∀ q : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ i in atTop,
         ∀ t ∈ Icc 0 T, ∀ x ∈ K, curvDerivNorm q ((S n i).base.metric t) x ≤ B)
@@ -61,14 +61,14 @@ theorem exists_standard_solution_limit_of_initial_convergence_on_open_cover
       ∀ n, ∀ K : Set (U n), IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Ico 0 T,
           metricDerivNormSupOn K p ((S n (rho i - N n)).base.metric t)
-            ((Q.val.metric t).restrictOpen (U n)) (StandardCap.metric.restrictOpen (U n)) < e := by
+            ((Q.val.metric t).restrictOpen (U n)) (Geometry.Neck.StandardCap.metric.restrictOpen (U n)) < e := by
   obtain ⟨rho, hrho, G, hzero, hflow, hGgram, hconv⟩ :=
     exists_global_solution_subsequence_of_initial_convergence_on_open_cover
-      U hcover S hS StandardCap.metric hT hslab hreg hgram hinitial hcurv N hcompat
+      U hcover S hS Geometry.Neck.StandardCap.metric hT hslab hreg hgram hinitial hcurv N hcompat
   have hnorm : ∀ t ∈ Icc 0 T, ∀ x : InitialMetricLimit.E3, curvDerivNorm 0 (G t) x ≤ C := by
     intro t ht x
     apply curvDerivNorm_zero_le_of_open_cover_metric_limits U hcover
-      (fun n i => (S n (rho i - N n)).base.metric t) (G t) StandardCap.metric ?_ ?_ x
+      (fun n i => (S n (rho i - N n)).base.metric t) (G t) Geometry.Neck.StandardCap.metric ?_ ?_ x
     · intro n K hK e he
       obtain ⟨j, hj⟩ := hconv n K hK 2 e he
       exact ⟨j, fun i hi => hj i hi t ht⟩

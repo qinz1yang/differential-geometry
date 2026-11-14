@@ -51,9 +51,9 @@ theorem cylinderCover_exists_null_plane
     exact (Diffeomorph.pullbackMetricCross_inner
       (UniversalCover.liftedMetric (I := I) g) Psi (y, s) (v, a) (w, b)).trans
         (by simpa only [h, scaleMetric_inner] using hproduct y s v w a b)
-  let y : S := sphereEquator 0
-  let v : TangentSpace (𝓡 2) y := sphereHalfTurnBasis 0 0
-  have hv : v ≠ 0 := (sphereHalfTurnBasis 0).ne_zero 0
+  let y : S := ProjectiveSpace.sphereEquator 0
+  let v : TangentSpace (𝓡 2) y := ProjectiveSpace.sphereHalfTurnBasis 0 0
+  have hv : v ≠ 0 := (ProjectiveSpace.sphereHalfTurnBasis 0).ne_zero 0
   let p : S × ℝ := (y, 0)
   let x : M := UniversalCover.proj (Psi p)
   let a : TangentSpace I x := mfderiv CI I Psi p (v, 0)

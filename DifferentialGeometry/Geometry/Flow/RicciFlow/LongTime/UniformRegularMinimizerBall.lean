@@ -115,7 +115,7 @@ private theorem capture_terminal_quarter
     ext z
     change (z ∈ (univ : Set U) ∧ e z ∈ (univ : Set V)) ↔ z ∈ (univ : Set U)
     simp only [mem_univ, and_self]
-  have hcapture := Perelman.CanonicalNeighborhood.closedBall_subset_image_of_metric_lower
+  have hcapture := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
     (S.base.metric t) (H.stageMetric (H.activeStage a) a) Φ pU
     (by positivity : 0 < r / 4) hL hmargin hcompact
     (by rw [hsource]; exact subset_univ _) (fun z _ w => by

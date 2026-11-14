@@ -105,7 +105,7 @@ theorem thick_volume_noncollapsing_family {P : OrientedThreeStage.{u}} {g : P.Me
       riemannianBallOf H.metric H.basepoint (4 * R'') :=
     riemannianBallOf_mono _ _ (by rw [hδinv] at hR'' ⊢; linarith)
   let U : TopologicalSpace.Opens H.Carrier :=
-    ⟨riemannianBallOf H.metric H.basepoint (2 * δ⁻¹), DifferentialGeometry.isOpen_riemannianBallOf _ _ _⟩
+    ⟨riemannianBallOf H.metric H.basepoint (2 * δ⁻¹), Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   have hck' : ∀ k : ℕ, k ≤ 2 → ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * δ⁻¹),
       metricPullbackError H (postMetric F.observation s) s⁻¹ q k p < δ :=
     fun k hk p hp => hck k hk p (hsub hp)

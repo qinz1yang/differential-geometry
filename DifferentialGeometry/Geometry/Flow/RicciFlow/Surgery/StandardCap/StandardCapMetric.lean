@@ -24,27 +24,27 @@ private theorem mfderiv_linearIsometryEquiv (f : StandardCapStandardCapMetric.E3
   exact congrArg (fun D : StandardCapStandardCapMetric.E3 →L[ℝ] StandardCapStandardCapMetric.E3 => D v) f.toContinuousLinearEquiv.hasFDerivAt.fderiv
 
 theorem metric_pullback_linearIsometryEquiv (f : StandardCapStandardCapMetric.E3 ≃ₗᵢ[ℝ] StandardCapStandardCapMetric.E3) :
-    Diffeomorph.pullbackMetric metric f.toContinuousLinearEquiv.toDiffeomorph = metric := by
+    Diffeomorph.pullbackMetric Geometry.Neck.StandardCap.metric f.toContinuousLinearEquiv.toDiffeomorph = Geometry.Neck.StandardCap.metric := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [Diffeomorph.pullbackMetric_inner]
-  change metric.inner (f x)
+  change Geometry.Neck.StandardCap.metric.inner (f x)
     (mfderiv (𝓡 3) (𝓡 3) (f : StandardCapStandardCapMetric.E3 → StandardCapStandardCapMetric.E3) x v)
-    (mfderiv (𝓡 3) (𝓡 3) (f : StandardCapStandardCapMetric.E3 → StandardCapStandardCapMetric.E3) x w) = metric.inner x v w
+    (mfderiv (𝓡 3) (𝓡 3) (f : StandardCapStandardCapMetric.E3 → StandardCapStandardCapMetric.E3) x w) = Geometry.Neck.StandardCap.metric.inner x v w
   rw [mfderiv_linearIsometryEquiv, mfderiv_linearIsometryEquiv]
-  exact metric_inner_linearIsometry f.toLinearIsometry x v w
+  exact Geometry.Neck.StandardCap.metric_inner_linearIsometry f.toLinearIsometry x v w
 
 private theorem edist_linearIsometryEquiv_le (f : StandardCapStandardCapMetric.E3 ≃ₗᵢ[ℝ] StandardCapStandardCapMetric.E3) (x y : StandardCapStandardCapMetric.E3) :
-    riemannianEDistOf metric (f x) (f y) ≤ riemannianEDistOf metric x y := by
+    riemannianEDistOf Geometry.Neck.StandardCap.metric (f x) (f y) ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric x y := by
   have hf : ContMDiff (𝓡 3) (𝓡 3) 1 (f : StandardCapStandardCapMetric.E3 → StandardCapStandardCapMetric.E3) :=
     f.toContinuousLinearEquiv.contDiff.contMDiff
-  rw [edistOf_iInf metric x y]
+  rw [edistOf_iInf Geometry.Neck.StandardCap.metric x y]
   refine le_iInf fun γ => le_iInf fun hγ => ?_
   let η : Path (f x) (f y) := γ.map f.continuous
   have hη : ContMDiff (𝓡∂ 1) (𝓡 3) 1 η := hf.comp hγ
-  have hle : riemannianEDistOf metric (f x) (f y) ≤
+  have hle : riemannianEDistOf Geometry.Neck.StandardCap.metric (f x) (f y) ≤
       ∫⁻ t, ENNReal.ofReal (Real.sqrt
-        (metric.inner (η t) (mfderiv (𝓡∂ 1) (𝓡 3) η t 1) (mfderiv (𝓡∂ 1) (𝓡 3) η t 1))) := by
+        (Geometry.Neck.StandardCap.metric.inner (η t) (mfderiv (𝓡∂ 1) (𝓡 3) η t 1) (mfderiv (𝓡∂ 1) (𝓡 3) η t 1))) := by
     rw [edistOf_iInf]
     exact iInf_le_of_le η (iInf_le_of_le hη le_rfl)
   apply hle.trans_eq
@@ -57,10 +57,10 @@ private theorem edist_linearIsometryEquiv_le (f : StandardCapStandardCapMetric.E
       mfderiv_linearIsometryEquiv]
   rw [hd]
   exact congrArg (fun r : ℝ => ENNReal.ofReal (Real.sqrt r))
-    (metric_inner_linearIsometry f.toLinearIsometry (γ t) _ _)
+    (Geometry.Neck.StandardCap.metric_inner_linearIsometry f.toLinearIsometry (γ t) _ _)
 
 theorem edist_linearIsometryEquiv (f : StandardCapStandardCapMetric.E3 ≃ₗᵢ[ℝ] StandardCapStandardCapMetric.E3) (x y : StandardCapStandardCapMetric.E3) :
-    riemannianEDistOf metric (f x) (f y) = riemannianEDistOf metric x y := by
+    riemannianEDistOf Geometry.Neck.StandardCap.metric (f x) (f y) = riemannianEDistOf Geometry.Neck.StandardCap.metric x y := by
   apply le_antisymm (edist_linearIsometryEquiv_le f x y)
   simpa only [f.symm_apply_apply] using edist_linearIsometryEquiv_le f.symm (f x) (f y)
 

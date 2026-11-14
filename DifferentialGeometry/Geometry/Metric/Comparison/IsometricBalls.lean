@@ -42,7 +42,7 @@ theorem image_riemannianClosedBall_eq_of_isometric_on_compact_ball
     have hxR : riemannianEDistOf h p x < ENNReal.ofReal R :=
       lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hbuffer)
     have hle :=
-      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
         h g F p x hR (show (0 : ℝ) < 1 by norm_num) hsource
         (fun z hz v => by rw [one_pow, one_mul, hmetric z hz v]) hxR
     change riemannianEDistOf g (F p) (F x) ≤ ENNReal.ofReal r
@@ -137,7 +137,7 @@ theorem riemannianEDistOf_map_le_of_isometricOn (h : SmoothRiemannianMetric I N)
     rw [← ENNReal.ofReal_toReal hfin]
     exact (ENNReal.ofReal_lt_ofReal_iff hRpos).mpr (by rw [hRdef]; linarith)
   have hsub := closedBall_subset_ball (h := h) (p := p) hRpos.le hRr
-  have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+  have hle := Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
     h g Φ p x hRpos one_pos (hsub.trans hsource)
     (fun z hz v => by rw [one_pow, one_mul, hmetric z (hsub hz) v]) hxR
   simpa only [_root_.ENNReal.ofReal_one, one_mul] using hle
@@ -230,7 +230,7 @@ theorem riemannianEDistOf_map_eq_of_isometricOn [CompactSpace N]
   have hy' : y ∈ riemannianClosedBallOf h p (r / 4) :=
     le_of_lt (show riemannianEDistOf h p y < ENNReal.ofReal (r / 4) from hy)
   have hle : riemannianEDistOf g (Φ x) (Φ y) ≤ riemannianEDistOf h x y := by
-    have h0 := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
+    have h0 := Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
       h g Φ p x y hr4.le (by linarith only [hr]) one_pos (hsub.trans hsource)
       (fun z hz v => by rw [one_pow, one_mul, hmetric z (hsub hz) v]) hx' hy'
     simpa only [_root_.ENNReal.ofReal_one, one_mul] using h0

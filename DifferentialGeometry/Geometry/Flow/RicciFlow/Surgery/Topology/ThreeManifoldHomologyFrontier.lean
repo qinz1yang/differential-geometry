@@ -66,7 +66,7 @@ theorem euclideanStandardSimplexNormalization_iff_puncturedBoundaryClassDetectin
     EuclideanStandardSimplexNormalization.{u} ↔
       PuncturedBoundaryClassDetectingFunctional.{u} :=
   euclideanStandardSimplexNormalization_iff_bijective_zsmul.trans
-    euclideanStandardSimplexClass_generator_iff_exists_boundary_functional_eq_one
+    ThreeManifold.euclideanStandardSimplexClass_generator_iff_exists_boundary_functional_eq_one
 
 theorem localOrientationClass_generator_of_euclideanStandardSimplexNormalization
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -92,7 +92,7 @@ theorem exists_unique_fundamentalClass_iff_puncturedFundamentalClassFrontier
   constructor
   · intro h
     obtain ⟨hP, hinj⟩ :=
-      (exists_unique_fundamentalClass_iff_exists_and_injective_localization o).mp h
+      (ThreeManifold.exists_unique_fundamentalClass_iff_exists_and_injective_localization o).mp h
     refine ⟨⟨hP.choose, hP.choose_spec⟩, ?_⟩
     intro w w' hww
     apply hinj
@@ -127,7 +127,7 @@ theorem exists_fundamentalClass_generator_of_euclideanStandardSimplexNormalizati
     ∃ z : IntegralHomology M 3, IsFundamentalClass o z ∧
       Function.Bijective (fun k : ℤ => k • z) :=
   ⟨h.choose, h.choose_spec,
-    bijective_zsmul_of_forall_absoluteToRelative_eq_and_injective o x h.choose
+    ThreeManifold.bijective_zsmul_of_forall_absoluteToRelative_eq_and_injective o x h.choose
       h.choose_spec
       (localOrientationClass_generator_of_euclideanStandardSimplexNormalization o x hN) hinj⟩
 
@@ -142,7 +142,7 @@ theorem puncturedFundamentalClassFrontier_of_realization_and_injective_at
 theorem puncturedFundamentalClassFrontier_of_subsingleton_punctured
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (o : TangentOrientationSection M) [ConnectedSpace M]
-    (hprop : localClassRealizationLocallyConstant o) (x₀ : M)
+    (hprop : ThreeManifold.localClassRealizationLocallyConstant o) (x₀ : M)
     (h₂ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 2))
     (h₃ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3)) :
     PuncturedFundamentalClassFrontier o := by

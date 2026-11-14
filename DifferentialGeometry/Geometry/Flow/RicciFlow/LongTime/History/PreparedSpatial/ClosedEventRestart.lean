@@ -209,10 +209,10 @@ private theorem closed_event_weighted_restart_of_query_support
               (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
-              (∀ z : ThreeBall,
+              (∀ z : Topology.Manifold.ThreeBall,
                 raw.inclusion (raw.witness.cap z) =
                   ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-              (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+              (∀ (z : Topology.Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
@@ -234,7 +234,7 @@ private theorem closed_event_weighted_restart_of_query_support
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                     (mfderiv ThreeModel ThreeModel raw.window x v)
                     (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                   ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z)
       ) →
@@ -481,7 +481,7 @@ private theorem closed_event_weighted_restart_of_query_support
           (caps c).witness.windowMetric = (((W blockIndex).fineRecords nativeIndex).static cNative).witness.windowMetric ∧
           (∀ z : standardCapWindow Dcap,
             HEq ((caps c).window z) ((((W blockIndex).fineRecords nativeIndex).static cNative).window z)) ∧
-          (∀ z : ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
+          (∀ z : Topology.Manifold.ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
             ((records n i).static c).inclusion (((records n i).static c).witness.cap z))) ∧
       ∃ O z : (H.event i).old,
         O.val.val = seedTrace.point i.castSucc hfSeed (i.castSucc_le_succ.trans hl) ∧
@@ -606,7 +606,7 @@ private theorem closed_event_weighted_restart_of_query_support
         (((W blockIndex).fineRecords nativeIndex).static (cNative c)).witness.windowMetric ∧
       (∀ z : standardCapWindow Dcap,
         HEq ((caps c).window z) ((((W blockIndex).fineRecords nativeIndex).static (cNative c)).window z)) ∧
-      (∀ z : ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
+      (∀ z : Topology.Manifold.ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
         ((records n i).static c).inclusion (((records n i).static c).witness.cap z)) := by
     obtain ⟨hLabel, _hCanonical, _hDelta, _hOrder, hNeck, hWitness,
       _hOutput, _hMetric, hInclusion, _hCap, _hRetained, _hCollapse,
@@ -966,10 +966,10 @@ private theorem closed_event_weighted_restart_of_fixed_saved_data
               (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
-              (∀ z : ThreeBall,
+              (∀ z : Topology.Manifold.ThreeBall,
                 raw.inclusion (raw.witness.cap z) =
                   ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-              (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+              (∀ (z : Topology.Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
@@ -991,7 +991,7 @@ private theorem closed_event_weighted_restart_of_fixed_saved_data
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                     (mfderiv ThreeModel ThreeModel raw.window x v)
                     (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                   ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z)
       ) →
@@ -1125,7 +1125,7 @@ private theorem closed_event_weighted_restart_of_fixed_saved_data
           (caps c).witness.windowMetric = (((W blockIndex).fineRecords nativeIndex).static cNative).witness.windowMetric ∧
           (∀ z : standardCapWindow Dcap,
             HEq ((caps c).window z) ((((W blockIndex).fineRecords nativeIndex).static cNative).window z)) ∧
-          (∀ z : ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
+          (∀ z : Topology.Manifold.ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
             ((records n i).static c).inclusion (((records n i).static c).witness.cap z))) ∧
       ∃ O z : (H.event i).old,
         O.val.val = seedTrace.point i.castSucc hfSeed (i.castSucc_le_succ.trans hl) ∧
@@ -1389,10 +1389,10 @@ private theorem closed_event_weighted_restart_at_closed_poles_of_fixed_saved_dat
               (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
-              (∀ z : ThreeBall,
+              (∀ z : Topology.Manifold.ThreeBall,
                 raw.inclusion (raw.witness.cap z) =
                   ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-              (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+              (∀ (z : Topology.Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
@@ -1414,7 +1414,7 @@ private theorem closed_event_weighted_restart_at_closed_poles_of_fixed_saved_dat
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                     (mfderiv ThreeModel ThreeModel raw.window x v)
                     (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                   ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z)
       ) →
@@ -1547,7 +1547,7 @@ private theorem closed_event_weighted_restart_at_closed_poles_of_fixed_saved_dat
           (caps c).witness.windowMetric = (((W blockIndex).fineRecords nativeIndex).static cNative).witness.windowMetric ∧
           (∀ z : standardCapWindow Dcap,
             HEq ((caps c).window z) ((((W blockIndex).fineRecords nativeIndex).static cNative).window z)) ∧
-          (∀ z : ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
+          (∀ z : Topology.Manifold.ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
             ((records n i).static c).inclusion (((records n i).static c).witness.cap z))) ∧
       ∃ O z : (H.event i).old,
         O.val.val = seedTrace.point i.castSucc hfSeed (i.castSucc_le_succ.trans hl) ∧
@@ -1952,10 +1952,10 @@ private def SurgeryGoal
             (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
               HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
             raw.neck.scale = ((records n j).static b').neck.scale ∧
-            (∀ z : ThreeBall,
+            (∀ z : Topology.Manifold.ThreeBall,
               raw.inclusion (raw.witness.cap z) =
                 ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-            (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+            (∀ (z : Topology.Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
               ((F.tower.history n).toHistory.event j).transition.trace.presentation
                 (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
               raw.inclusion (raw.witness.cap z) = y) ∧
@@ -1977,7 +1977,7 @@ private def SurgeryGoal
                 raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                   (mfderiv ThreeModel ThreeModel raw.window x v)
                   (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-              ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+              ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                 ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                 raw.window x = raw.inclusion (raw.witness.cap z))
     ) ∧
@@ -2025,10 +2025,10 @@ private def SurgeryGoal
             (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
               HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
             raw.neck.scale = ((records n j).static b').neck.scale ∧
-            (∀ z : ThreeBall,
+            (∀ z : Topology.Manifold.ThreeBall,
               raw.inclusion (raw.witness.cap z) =
                 ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-            (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+            (∀ (z : Topology.Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
               ((F.tower.history n).toHistory.event j).transition.trace.presentation
                 (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
               raw.inclusion (raw.witness.cap z) = y) ∧
@@ -2050,7 +2050,7 @@ private def SurgeryGoal
                 raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                   (mfderiv ThreeModel ThreeModel raw.window x v)
                   (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-              ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+              ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                 ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                 raw.window x = raw.inclusion (raw.witness.cap z)
     ) ∧
@@ -2184,7 +2184,7 @@ private def SurgeryGoal
         (caps c).witness.windowMetric = (((W blockIndex).fineRecords nativeIndex).static cNative).witness.windowMetric ∧
         (∀ z : standardCapWindow Dcap,
           HEq ((caps c).window z) ((((W blockIndex).fineRecords nativeIndex).static cNative).window z)) ∧
-        (∀ z : ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
+        (∀ z : Topology.Manifold.ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
           ((records n i).static c).inclusion (((records n i).static c).witness.cap z))) ∧
     ∃ O z : (H.event i).old,
       O.val.val = seedTrace.point i.castSucc hfSeed (i.castSucc_le_succ.trans hl) ∧
@@ -2809,10 +2809,10 @@ private def closedEventRestartAfterA0
               (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
-              (∀ z : ThreeBall,
+              (∀ z : Topology.Manifold.ThreeBall,
                 raw.inclusion (raw.witness.cap z) =
                   ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-              (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+              (∀ (z : Topology.Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
@@ -2834,7 +2834,7 @@ private def closedEventRestartAfterA0
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                     (mfderiv ThreeModel ThreeModel raw.window x v)
                     (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                   ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z))
       ) ∧
@@ -2882,10 +2882,10 @@ private def closedEventRestartAfterA0
               (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
-              (∀ z : ThreeBall,
+              (∀ z : Topology.Manifold.ThreeBall,
                 raw.inclusion (raw.witness.cap z) =
                   ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-              (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+              (∀ (z : Topology.Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
@@ -2907,7 +2907,7 @@ private def closedEventRestartAfterA0
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                     (mfderiv ThreeModel ThreeModel raw.window x v)
                     (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                   ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z)
       ) ∧
@@ -3041,7 +3041,7 @@ private def closedEventRestartAfterA0
           (caps c).witness.windowMetric = (((W blockIndex).fineRecords nativeIndex).static cNative).witness.windowMetric ∧
           (∀ z : standardCapWindow Dcap,
             HEq ((caps c).window z) ((((W blockIndex).fineRecords nativeIndex).static cNative).window z)) ∧
-          (∀ z : ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
+          (∀ z : Topology.Manifold.ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
             ((records n i).static c).inclusion (((records n i).static c).witness.cap z))) ∧
       ∃ O z : (H.event i).old,
         O.val.val = seedTrace.point i.castSucc hfSeed (i.castSucc_le_succ.trans hl) ∧
@@ -3420,10 +3420,10 @@ private def closedEventRestartGoal (Dstar εReserve : ℝ) : Prop :=
               (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
-              (∀ z : ThreeBall,
+              (∀ z : Topology.Manifold.ThreeBall,
                 raw.inclusion (raw.witness.cap z) =
                   ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-              (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+              (∀ (z : Topology.Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
@@ -3445,7 +3445,7 @@ private def closedEventRestartGoal (Dstar εReserve : ℝ) : Prop :=
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                     (mfderiv ThreeModel ThreeModel raw.window x v)
                     (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                   ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z))
       ) ∧
@@ -3493,10 +3493,10 @@ private def closedEventRestartGoal (Dstar εReserve : ℝ) : Prop :=
               (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
-              (∀ z : ThreeBall,
+              (∀ z : Topology.Manifold.ThreeBall,
                 raw.inclusion (raw.witness.cap z) =
                   ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-              (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+              (∀ (z : Topology.Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
@@ -3518,7 +3518,7 @@ private def closedEventRestartGoal (Dstar εReserve : ℝ) : Prop :=
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                     (mfderiv ThreeModel ThreeModel raw.window x v)
                     (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                   ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z)
       ) ∧
@@ -3652,7 +3652,7 @@ private def closedEventRestartGoal (Dstar εReserve : ℝ) : Prop :=
           (caps c).witness.windowMetric = (((W blockIndex).fineRecords nativeIndex).static cNative).witness.windowMetric ∧
           (∀ z : standardCapWindow Dcap,
             HEq ((caps c).window z) ((((W blockIndex).fineRecords nativeIndex).static cNative).window z)) ∧
-          (∀ z : ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
+          (∀ z : Topology.Manifold.ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
             ((records n i).static c).inclusion (((records n i).static c).witness.cap z))) ∧
       ∃ O z : (H.event i).old,
         O.val.val = seedTrace.point i.castSucc hfSeed (i.castSucc_le_succ.trans hl) ∧
@@ -4073,10 +4073,10 @@ theorem exists_prepared_spatial_physical_surgery_with_closed_event_weighted_rest
               (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
-              (∀ z : ThreeBall,
+              (∀ z : Topology.Manifold.ThreeBall,
                 raw.inclusion (raw.witness.cap z) =
                   ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-              (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+              (∀ (z : Topology.Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
@@ -4098,7 +4098,7 @@ theorem exists_prepared_spatial_physical_surgery_with_closed_event_weighted_rest
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                     (mfderiv ThreeModel ThreeModel raw.window x v)
                     (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                   ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z))
       ) ∧
@@ -4146,10 +4146,10 @@ theorem exists_prepared_spatial_physical_surgery_with_closed_event_weighted_rest
               (∀ x : standardCapWindow (W m).fineParameters.modelRadius,
                 HEq (raw.window x) ((((W m).fineRecords i).static b).window x)) ∧
               raw.neck.scale = ((records n j).static b').neck.scale ∧
-              (∀ z : ThreeBall,
+              (∀ z : Topology.Manifold.ThreeBall,
                 raw.inclusion (raw.witness.cap z) =
                   ((records n j).static b').inclusion (((records n j).static b').witness.cap z)) ∧
-              (∀ (z : ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
+              (∀ (z : Topology.Manifold.ThreeBall) (y : ((F.tower.history n).stage j.succ).Carrier),
                 ((F.tower.history n).toHistory.event j).transition.trace.presentation
                   (((F.tower.history n).toHistory.event j).transition.trace.capping.cap b'.val z) = Sum.inl y →
                 raw.inclusion (raw.witness.cap z) = y) ∧
@@ -4171,7 +4171,7 @@ theorem exists_prepared_spatial_physical_surgery_with_closed_event_weighted_rest
                   raw.neck.scale * ((F.tower.history n).initialMetric j.succ).inner (raw.window x)
                     (mfderiv ThreeModel ThreeModel raw.window x v)
                     (mfderiv ThreeModel ThreeModel raw.window x z)) ∧
-                ∀ z : ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
+                ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow (W m).fineParameters.modelRadius,
                   ‖x.val‖ ≤ StandardCap.transitionEnd ∧
                   raw.window x = raw.inclusion (raw.witness.cap z)
       ) ∧
@@ -4305,7 +4305,7 @@ theorem exists_prepared_spatial_physical_surgery_with_closed_event_weighted_rest
           (caps c).witness.windowMetric = (((W blockIndex).fineRecords nativeIndex).static cNative).witness.windowMetric ∧
           (∀ z : standardCapWindow Dcap,
             HEq ((caps c).window z) ((((W blockIndex).fineRecords nativeIndex).static cNative).window z)) ∧
-          (∀ z : ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
+          (∀ z : Topology.Manifold.ThreeBall, (caps c).inclusion ((caps c).witness.cap z) =
             ((records n i).static c).inclusion (((records n i).static c).witness.cap z))) ∧
       ∃ O z : (H.event i).old,
         O.val.val = seedTrace.point i.castSucc hfSeed (i.castSucc_le_succ.trans hl) ∧

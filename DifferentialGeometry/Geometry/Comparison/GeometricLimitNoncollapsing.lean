@@ -44,7 +44,6 @@ open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -76,7 +75,7 @@ theorem dimH_gt_two_of_riemannian_noncollapse (hdim : Module.finrank ℝ E = 3)
   have hvol (i : ℕ) (x : X i) (r : ℝ) : μ i (ball x r) = ballVolume (g i) x r := by
     rw [ballVolume, hball]
   have hω := euclideanUnitBallVolume_pos 3
-  apply dimH_gt_two_of_noncollapsed hconv μ hv
+  apply Topology.dimH_gt_two_of_noncollapsed hconv μ hv
     (show 0 < euclideanUnitBallVolume 3 * Real.exp 2 by positivity)
   · simpa only [hvol] using hlower
   · filter_upwards [hsec] with i hi

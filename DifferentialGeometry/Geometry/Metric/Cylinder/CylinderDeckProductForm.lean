@@ -185,7 +185,7 @@ theorem cylinderDeck_fst_eq_at_zero (x : SphereTwo) (s : ℝ) :
     intro a
     change mfderiv 𝓘(ℝ, ℝ) (𝓡 2) (fun q : ℝ => (Phi (x, q)).1) r a = 0
     exact (cylinderProduct_fst_vertical Phi x r a).trans
-      (cylinderDeck_mfderiv_preserves_factors Phi hdifferent hmetric (x, r) 0 a).2
+      (Metric.Cylinder.cylinderDeck_mfderiv_preserves_factors Phi hdifferent hmetric (x, r) 0 a).2
   have hcoe : ContMDiff (𝓡 2) 𝓘(ℝ, SphereAmbient) ∞
       ((↑) : SphereTwo → SphereAmbient) := contMDiff_coe_sphere
   have hzero : ∀ r : ℝ, fderiv ℝ (fun q : ℝ => (f q : SphereAmbient)) r = 0 := by
@@ -219,7 +219,7 @@ theorem cylinderDeck_snd_eq_at_point (x y : SphereTwo) (s : ℝ) :
     intro v
     change mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun q : SphereTwo => (Phi (q, s)).2) z v = 0
     rw [cylinderProduct_snd_horizontal]
-    exact (cylinderDeck_mfderiv_preserves_factors Phi hdifferent hmetric (z, s) v 0).1
+    exact (Metric.Cylinder.cylinderDeck_mfderiv_preserves_factors Phi hdifferent hmetric (z, s) v 0).1
   exact (DifferentialGeometry.isLocallyConstant_of_mfderiv_eq_zero
     (hf.mdifferentiable (by decide)) hz).apply_eq_of_preconnectedSpace x y
 
@@ -269,7 +269,7 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Cylinder.isometry_eq_prod_sp
         (mfderiv (𝓡 2) (𝓡 2) (fun y : SphereTwo => (Phi (y, 0)).1) x v)
         (mfderiv (𝓡 2) (𝓡 2) (fun y : SphereTwo => (Phi (y, 0)).1) x w) = _
     rw [cylinderProduct_fst_horizontal, cylinderProduct_fst_horizontal]
-    exact (cylinderDeck_mfderiv_block_inner Phi hdifferent hmetric (x, 0) v w 0 0).1
+    exact (Metric.Cylinder.cylinderDeck_mfderiv_block_inner Phi hdifferent hmetric (x, 0) v w 0 0).1
   have hlineSmooth : ContDiff ℝ ∞ line :=
     ((Phi.contMDiff.comp (contMDiff_const.prodMk contMDiff_id)).snd).contDiff
   have hlineSquare : ∀ s : ℝ, deriv line s ^ 2 = 1 := by
@@ -283,7 +283,7 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Cylinder.isometry_eq_prod_sp
       simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
         ContinuousLinearEquiv.apply_symm_apply] using! hv
     rw [hderiv, pow_two]
-    convert (cylinderDeck_mfderiv_block_inner Phi hdifferent hmetric (x₀, s) 0 0 1 1).2
+    convert (Metric.Cylinder.cylinderDeck_mfderiv_block_inner Phi hdifferent hmetric (x₀, s) 0 0 1 1).2
       using 1 <;> first | rfl | norm_num
   obtain ⟨epsilon, c, hε, hline⟩ := cylinderProduct_line_affine line hlineSmooth hlineSquare
   have hAff : ∃ b : ℝ ≃ᵃⁱ[ℝ] ℝ, ∀ s : ℝ, b s = epsilon * s + c := by

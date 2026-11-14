@@ -45,15 +45,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem window_metricCovDerivNorm_le {j : ℕ} (hj : j ≤ m)
     {x : standardCapWindow D} (hx : ‖x.val‖ < D) :
     metricCovDerivNorm j w.windowMetric
-      (standardCapMetric.restrictOpen (standardCapWindow D)) x ≤
+      (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) x ≤
       (if j = 0 then Real.sqrt 3 else 0) + ε := by
-  let gRef := standardCapMetric.restrictOpen (standardCapWindow D)
+  let gRef := StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)
   have he := w.properties.window_close
   change metricDerivENormSupOn
-    {x : standardCapWindow D | (riemannianEDistOf metric 0 x.val).toReal < D} m
-    w.windowMetric (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
-  simp only [distance_zero] at he
+    {x : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
+    w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
+  simp only [StandardCap.distance_zero] at he
   have herr : metricDerivNorm j w.windowMetric gRef gRef x ≤ ε := by
     dsimp only [gRef]
     rw [standardCapMetric_eq_metric]
@@ -93,7 +93,7 @@ theorem exists_uniform_window_coordinate_derivative_bounds
     (TangentSpace ThreeModel : standardCapWindow D → Type _) := inferInstance
   let : ContMDiffVectorBundle 1 ThreeSpace
     (TangentSpace ThreeModel : standardCapWindow D → Type _) ThreeModel := inferInstance
-  let gRef := standardCapMetric.restrictOpen (standardCapWindow D)
+  let gRef := StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)
   let p : standardCapWindow D := ⟨0, by
     change ‖(0 : ThreeSpace)‖ < D + 1
     simp only [norm_zero]
@@ -129,12 +129,12 @@ theorem exists_uniform_window_coordinate_derivative_bounds
     intro q hqr
     have he := w.properties.window_close
     change metricDerivENormSupOn
-      {x : standardCapWindow D | (riemannianEDistOf metric 0 x.val).toReal < D} m
-      w.windowMetric (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
-    simp only [distance_zero] at he
+      {x : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
+      w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
+        (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
+    simp only [StandardCap.distance_zero] at he
     have hh := metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he (hqr.trans hrm) hxD
-    rw [show gRef = metric.restrictOpen (standardCapWindow D) from
+    rw [show gRef = StandardCap.metric.restrictOpen (standardCapWindow D) from
       congrArg (fun g => g.restrictOpen (standardCapWindow D)) standardCapMetric_eq_metric]
     exact hh.le.trans (heps.trans (by norm_num))
   have hsum : ∑ q ∈ Finset.range (r + 1), metricDerivNorm q w.windowMetric gRef gRef x ≤
@@ -159,9 +159,9 @@ local instance InitialWindowBounds.quotientIsManifold {B : ℝ} {hB : 0 < B} :
 
 private theorem exists_metric_inner_lower_bound_on_closedBall (R : ℝ) :
     ∃ c : ℝ, 0 < c ∧ ∀ x : ThreeSpace, ‖x‖ ≤ R → ∀ v : ThreeSpace,
-      c * ‖v‖ ^ 2 ≤ metric.inner x v v := by
+      c * ‖v‖ ^ 2 ≤ StandardCap.metric.inner x v v := by
   obtain ⟨c, C, hc, _, hb⟩ := Geometry.exists_compact_source_metric_ellipticity
-    (f := id) (U := univ) metric isOpen_univ contMDiff_id.contMDiffOn
+    (f := id) (U := univ) StandardCap.metric isOpen_univ contMDiff_id.contMDiffOn
     (isCompact_closedBall (0 : ThreeSpace) R) (subset_univ _)
     (by intro x hx; simpa using Function.injective_id)
   refine ⟨c, hc, fun x hx v => ?_⟩
@@ -201,29 +201,29 @@ theorem exists_uniform_window_ellipticity (R : ℝ) :
   rw [← w.window_inner x v v]
   have he := w.properties.window_close
   change metricDerivENormSupOn
-    {x : standardCapWindow D | (riemannianEDistOf metric 0 x.val).toReal < D} m
-    w.windowMetric (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
-  simp only [distance_zero] at he
+    {x : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
+    w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
+  simp only [StandardCap.distance_zero] at he
   have hb₀ := inner_bounds_of_metricDerivENormSupOn_lt
-    (metric.restrictOpen (standardCapWindow D)) w.windowMetric he (hx.trans_lt hRD) v
+    (StandardCap.metric.restrictOpen (standardCapWindow D)) w.windowMetric he (hx.trans_lt hRD) v
   rw [SmoothRiemannianMetric.restrictOpen_inner] at hb₀
-  have hnn := metric_inner_self_nonneg metric x.val v
-  have hb : (1 / 2 : ℝ) * metric.inner x.val v v ≤ w.windowMetric.inner x v v ∧
-      w.windowMetric.inner x v v ≤ (3 / 2 : ℝ) * metric.inner x.val v v := by
+  have hnn := metric_inner_self_nonneg StandardCap.metric x.val v
+  have hb : (1 / 2 : ℝ) * StandardCap.metric.inner x.val v v ≤ w.windowMetric.inner x v v ∧
+      w.windowMetric.inner x v v ≤ (3 / 2 : ℝ) * StandardCap.metric.inner x.val v v := by
     constructor <;> nlinarith [hb₀.1, hb₀.2]
   have hlo := hbound x.val hx v
-  have hup := metric_inner_le x.val v
+  have hup := StandardCap.metric_inner_le x.val v
   have hn := sq_nonneg ‖v‖
   constructor
   · calc
       Λ⁻¹ * ‖v‖ ^ 2 ≤ (c / 2) * ‖v‖ ^ 2 := mul_le_mul_of_nonneg_right hinv hn
       _ = (1 / 2 : ℝ) * (c * ‖v‖ ^ 2) := by ring
-      _ ≤ (1 / 2 : ℝ) * metric.inner x.val v v :=
+      _ ≤ (1 / 2 : ℝ) * StandardCap.metric.inner x.val v v :=
         mul_le_mul_of_nonneg_left hlo (by norm_num)
       _ ≤ w.windowMetric.inner x v v := hb.1
   · calc
-      w.windowMetric.inner x v v ≤ (3 / 2 : ℝ) * metric.inner x.val v v := hb.2
+      w.windowMetric.inner x v v ≤ (3 / 2 : ℝ) * StandardCap.metric.inner x.val v v := hb.2
       _ ≤ (3 / 2 : ℝ) * ‖v‖ ^ 2 := mul_le_mul_of_nonneg_left hup (by norm_num)
       _ ≤ Λ * ‖v‖ ^ 2 := mul_le_mul_of_nonneg_right
         ((by norm_num : (3 / 2 : ℝ) ≤ 2).trans (le_max_left _ _)) hn
@@ -248,18 +248,18 @@ theorem exists_uniform_window_curvature_derivative_bounds (j : ℕ) :
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA D m ε w heps hj x hx
   have he := w.properties.window_close
   change metricDerivENormSupOn
-    {x : standardCapWindow D | (riemannianEDistOf metric 0 x.val).toReal < D} m
-    w.windowMetric (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
-  simp only [distance_zero] at he
+    {x : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
+    w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
+  simp only [StandardCap.distance_zero] at he
   have hjet (q : ℕ) (hq : q ≤ j + 2) :
-      metricDerivNorm q w.windowMetric (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) x ≤ 1 / 2 :=
+      metricDerivNorm q w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
+        (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ 1 / 2 :=
     (metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he (hq.trans hj) hx).le.trans heps
   apply hbound (standardCapWindow D) w.windowMetric x _ hjet
   intro v
   have h := (Geometry.Metric.inner_bounds_of_metricDerivNorm_le
-    (metric.restrictOpen (standardCapWindow D)) w.windowMetric x (hjet 0 (by omega)) v).1
+    (StandardCap.metric.restrictOpen (standardCapWindow D)) w.windowMetric x (hjet 0 (by omega)) v).1
   norm_num at h ⊢
   exact h
 
@@ -400,10 +400,10 @@ theorem exists_uniform_window_scalar_lower_bound :
   rw [Q.val.initial]
   have he := w.properties.window_close
   change metricDerivENormSupOn
-    {y : standardCapWindow D | (riemannianEDistOf metric 0 y.val).toReal < D} m
-    w.windowMetric (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
-  simp only [distance_zero] at he
+    {y : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 y.val).toReal < D} m
+    w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at he
+  simp only [StandardCap.distance_zero] at he
   exact (metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he (hj.trans hm) hx).le.trans hε
 
 theorem exists_uniform_window_image_scalar_lower_bound_of_scaled_pullback :
@@ -516,7 +516,7 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 theorem exists_eventually_curvature_derivative_bounds_of_metric_cp_convergence (N : ℕ) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (U : Opens (EuclideanSpace ℝ (Fin 3))) (g : ℕ → SmoothRiemannianMetric (𝓡 3) U)
       (K : Set U), IsCompact K →
-      MetricCPConvergenceOn K (N + 2) g (metric.restrictOpen U) (metric.restrictOpen U) →
+      MetricCPConvergenceOn K (N + 2) g (Geometry.Neck.StandardCap.metric.restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U) →
       ∀ᶠ i in atTop, ∀ j : ℕ, j ≤ N → ∀ x ∈ K, curvDerivNormSq j (g i) x ≤ B := by
   classical
   choose C hC hbound using fun j : Fin (N + 1) =>
@@ -533,12 +533,12 @@ theorem exists_eventually_curvature_derivative_bounds_of_metric_cp_convergence (
   intro j hj x hx
   let j' : Fin (N + 1) := ⟨j, Nat.lt_succ_of_le hj⟩
   have hsmall (s : ℕ) (hs : s ≤ j + 2) :
-      metricDerivNorm s (g i) (metric.restrictOpen U) (metric.restrictOpen U) x ≤ 1 / 2 :=
+      metricDerivNorm s (g i) (Geometry.Neck.StandardCap.metric.restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ 1 / 2 :=
     (derivNorm_le_sup hK (hs.trans (Nat.add_le_add_right hj 2)) _ _ _ hx).trans (hi0 i hi).le
   have hlower (v : TangentSpace (𝓡 3) x) :
-      (1 / 2 : ℝ) * (metric.restrictOpen U).inner x v v ≤ (g i).inner x v v := by
+      (1 / 2 : ℝ) * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v ≤ (g i).inner x v v := by
     simpa only [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num] using
-      (inner_bounds_of_metricDerivNorm_le (metric.restrictOpen U) (g i) x (hsmall 0 (by omega)) v).1
+      (inner_bounds_of_metricDerivNorm_le (Geometry.Neck.StandardCap.metric.restrictOpen U) (g i) x (hsmall 0 (by omega)) v).1
   have hjet := hbound j' U (g i) x hlower hsmall
   have hsquared : curvDerivNormSq j (g i) x ≤ (C j') ^ 2 := by
     unfold curvDerivNormSq
@@ -552,8 +552,8 @@ theorem exists_eventually_window_curvature_derivative_bounds_of_metric_cp_conver
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (D R : ℝ), R < D + 1 → ∀ (order : ℕ), 4 ≤ order →
       ∀ g : ℕ → SmoothRiemannianMetric (𝓡 3) (Surgery.Topology.standardCapWindow D),
       MetricCPConvergenceOn {x : Surgery.Topology.standardCapWindow D | ‖x.val‖ ≤ R} order g
-        (metric.restrictOpen (Surgery.Topology.standardCapWindow D))
-        (metric.restrictOpen (Surgery.Topology.standardCapWindow D)) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (Surgery.Topology.standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (Surgery.Topology.standardCapWindow D)) →
       ∀ᶠ i in atTop, ∀ j : ℕ, j ≤ 2 →
         ∀ x : Surgery.Topology.standardCapWindow D, ‖x.val‖ ≤ R →
           curvDerivNormSq j (g i) x ≤ B := by

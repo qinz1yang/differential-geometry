@@ -68,15 +68,15 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
-theorem retainedBoundary_of_cap {b : E.transition.trace.tubes.Boundary} {x : ThreeBall}
+theorem retainedBoundary_of_cap {b : E.transition.trace.tubes.Boundary} {x : Topology.Manifold.ThreeBall}
     {q : Q.Carrier}
     (h : E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q) :
     E.RetainedBoundary b := by
   intro y
   let T := E.transition.trace
-  have hpc : PreconnectedSpace ThreeBall :=
+  have hpc : PreconnectedSpace Topology.Manifold.ThreeBall :=
     Subtype.preconnectedSpace (convex_closedBall (0 : ThreeSpace) 1).isPreconnected
-  have hconn : IsPreconnected (range fun z : ThreeBall =>
+  have hconn : IsPreconnected (range fun z : Topology.Manifold.ThreeBall =>
       T.presentation (T.capping.cap b z)) :=
     isPreconnected_range (T.presentation.continuous.comp (T.capping.cap b).continuous)
   have hbd := T.capping.boundary_eq b ((T.capping.attaching b).symm y)
@@ -84,10 +84,10 @@ theorem retainedBoundary_of_cap {b : E.transition.trace.tubes.Boundary} {x : Thr
   have hmem : T.presentation (T.capping.coreInclusion (T.tubes.coreBoundarySphere b y)) ∈
       connectedComponent (Sum.inl q : Q.Carrier ⊕ E.discarded.Carrier) := by
     have h1 : (Sum.inl q : Q.Carrier ⊕ E.discarded.Carrier) ∈
-        range fun z : ThreeBall => T.presentation (T.capping.cap b z) := ⟨x, h⟩
+        range fun z : Topology.Manifold.ThreeBall => T.presentation (T.capping.cap b z) := ⟨x, h⟩
     have h2 : T.presentation (T.capping.coreInclusion (T.tubes.coreBoundarySphere b y)) ∈
-        range fun z : ThreeBall => T.presentation (T.capping.cap b z) :=
-      ⟨sphereToThreeBall ((T.capping.attaching b).symm y), congrArg T.presentation hbd⟩
+        range fun z : Topology.Manifold.ThreeBall => T.presentation (T.capping.cap b z) :=
+      ⟨Topology.Manifold.sphereToThreeBall ((T.capping.attaching b).symm y), congrArg T.presentation hbd⟩
     exact hconn.subset_connectedComponent h1 h2
   obtain ⟨q', hq'⟩ := isClopen_range_inl.connectedComponent_subset (mem_range_self q) hmem
   exact ⟨q', hq'.symm⟩
@@ -99,7 +99,7 @@ namespace GeometricCutoffRecord
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
 theorem postCover (R : GeometricCutoffRecord H i p) (q : (H.stage i.succ).Carrier) :
-    (∃ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
+    (∃ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
         q = (R.static b).inclusion ((R.static b).witness.cap x)) ∨
       ∃ p' : (H.stage i.castSucc).Carrier, (H.event i).RegularCrossing p' q := by
   rcases (H.event i).cap_image_or_regularCrossing R.old_eq_retained q with ⟨b, x, h⟩ | h
@@ -146,10 +146,10 @@ namespace GeometricCutoffRecord
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
 theorem spatial_of_post_cap (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ}
-    (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
+    (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
       ∃ W : SpatialCanonicalWitness (H.event i).outputMetric eps C1 C2
         ((R.static b).inclusion ((R.static b).witness.cap x)), W.capTubeHasNeckChart eps)
-    (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall)
+    (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall)
     {y : (H.stageAt (H.stageTime i.succ)).Carrier}
     (hy : HEq y ((R.static b).inclusion ((R.static b).witness.cap x))) :
     ∃ W : SpatialCanonicalWitness
@@ -164,10 +164,10 @@ theorem spatial_of_post_cap (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ}
   exact (ObservedHistory.spatial_iff_heq hP hg hy).mpr (hcapW b x)
 
 theorem false_of_stage_cap (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
+    (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
       ∃ W : SpatialCanonicalWitness (H.event i).outputMetric eps C1 C2
         ((R.static b).inclusion ((R.static b).witness.cap x)), W.capTubeHasNeckChart eps)
-    (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall)
+    (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall)
     {y : (H.stageAt (H.stageTime i.succ)).Carrier}
     (hy : HEq y ((R.static b).inclusion ((R.static b).witness.cap x)))
     (hsel : ¬ H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime (H.stageTime i.succ) y) :
@@ -178,7 +178,7 @@ theorem false_of_stage_cap (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ} {
 
 theorem stage_class_left_bad (R : GeometricCutoffRecord H i p) {eps C1 C2 : ℝ}
     {Ctime : ℝ≥0}
-    (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
+    (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
       ∃ W : SpatialCanonicalWitness (H.event i).outputMetric eps C1 C2
         ((R.static b).inclusion ((R.static b).witness.cap x)), W.capTubeHasNeckChart eps)
     (hstab : ∀ (p' : (H.stage i.castSucc).Carrier) (q : (H.stage i.succ).Carrier),
@@ -309,7 +309,7 @@ theorem leftShift_rerun {H : ObservedHistory.{u}} {eps C1 C2 : ℝ} {Ctime : ℝ
 theorem left_bad_sequence_of_stage_class {Kh : ℕ → ObservedHistory.{u}}
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0} {i : ∀ n, Fin (Kh n).eventCount} {pp : ℕ → CutoffParameters}
     (R : ∀ n, GeometricCutoffRecord (Kh n) (i n) (pp n))
-    (hcapW : ∀ n (b : ((Kh n).event (i n)).RetainedBoundaryIndex) (x : ThreeBall),
+    (hcapW : ∀ n (b : ((Kh n).event (i n)).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
       ∃ W : SpatialCanonicalWitness ((Kh n).event (i n)).outputMetric eps C1 C2
         (((R n).static b).inclusion (((R n).static b).witness.cap x)), W.capTubeHasNeckChart eps)
     (hstab : ∀ n (p' : ((Kh n).stage (i n).castSucc).Carrier)

@@ -16,7 +16,6 @@ open scoped Manifold ContDiff Topology BigOperators
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -181,7 +180,7 @@ theorem exists_covariantComponent_extension {d : ℕ} (b : Module.Basis (Fin d) 
       (fun i j k => (localFrame_christoffel_contMDiffOn (I := I) b p gRef i j k).mono hUb)
       (fun n => hB (n 0) (n 1)) a
   · intro s hs x hx n
-    apply congrFun (iterCovComp_congr_on (I := I) hU frame chr (fun y hy => ?_) a x hx) n
+    apply congrFun (Convergence.iterCovComp_congr_on (I := I) hU frame chr (fun y hy => ?_) a x hx) n
     funext m
     change B (s, y) (m 0) (m 1) =
       (g s).inner y (frame (m 0) y) (frame (m 1) y)

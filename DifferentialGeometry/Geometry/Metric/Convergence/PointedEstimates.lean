@@ -16,7 +16,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Co
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 

@@ -88,7 +88,7 @@ theorem curvatureRadius_pos (g : SmoothRiemannianMetric I M) (p : M) :
         normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1 := by
       simp only [Set.mem_ofPred_eq, metricRm04_apply] at hqU
       exact hqU.le
-    have hsec := DifferentialGeometry.RicciFlow.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+    have hsec := Curvature.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
       (I := I) g q hqC
     exact hsec.mono (by linarith)
   calc (0 : ℝ≥0∞) < ENNReal.ofReal r := ENNReal.ofReal_pos.mpr hrpos

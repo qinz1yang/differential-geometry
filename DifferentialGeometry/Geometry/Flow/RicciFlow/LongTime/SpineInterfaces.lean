@@ -61,7 +61,7 @@ theorem seed_guard_late_or_native_of_chainDiagonal
     (∃ φ : ℕ → ℕ, StrictMono φ ∧ (∀ n, q.neckRadius (t (φ n)) ≤ r (φ n)) ∧
       Tendsto (fun n => t (φ n)) atTop atTop) ∨
       ∀ᶠ n in atTop, r n < q.neckRadius (t n) :=
-  seed_guard_late_subsequence_or_native (fun s hs => q.neckRadius_pos s hs)
+  Topology.Sequences.seed_guard_late_subsequence_or_native (fun s hs => q.neckRadius_pos s hs)
     (neckRadius_antitone_of_chainDiagonal S q hdiag) ht hsmall
 
 end Antitone

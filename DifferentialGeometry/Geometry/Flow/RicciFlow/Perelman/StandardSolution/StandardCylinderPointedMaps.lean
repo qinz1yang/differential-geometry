@@ -43,11 +43,11 @@ def standardCylinderPointedMaps (τ : ℝ) (hτ : 0 < τ)
     PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x)
       cylinderPointedReference φ where
   partialDiffeomorph k := cylinderReferenceInitialMap
-    (pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k)
+    (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k)
   source_exhausts := by
     change @ExhaustsByOpen StandardCylinderPointedMaps.Q cylinderReferenceCopy.topos
       (fun k : ℕ => (cylinderReferenceInitialMap
-        (pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k)).source)
+        (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k)).source)
     simpa only [cylinderReferenceInitialMap_source] using
       cylinderReferenceOpenCylinder_exhausts
   base_mem := by
@@ -56,13 +56,13 @@ def standardCylinderPointedMaps (τ : ℝ) (hτ : 0 < τ)
     exact cylinderReferenceOpenCylinder_basepoint_mem (by positivity)
   basepoint_map := by
     intro k
-    change cylinderReferenceInitialMap (pointedInitialRotation (x (φ k)))
+    change cylinderReferenceInitialMap (StandardCap.pointedInitialRotation (x (φ k)))
       ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k) (cylinderReferenceCopy.equiv (spherePoint, 0)) = x (φ k)
     rw [cylinderReferenceInitialMap_apply]
-    change initialPolarDiffeomorph (pointedInitialRotation (x (φ k))) ‖x (φ k)‖
+    change StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖
       (cylinderReferenceCopy.equiv.symm (cylinderReferenceCopy.equiv (spherePoint, 0))) = x (φ k)
     rw [cylinderReferenceCopy.equiv.symm_apply_apply]
-    exact pointedInitialRotation_center (x (φ k))
+    exact StandardCap.pointedInitialRotation_center (x (φ k))
 
 section Maps
 
@@ -111,7 +111,7 @@ theorem standardCylinderPointedMaps_initial (k : ℕ) :
   apply SmoothRiemannianMetric.ext_inner
   intro q v w
   let Φ := standardCylinderPointedMaps τ hτ hlt S x φ hfit
-  let Ψ := cylinderReferenceInitialMap (pointedInitialRotation (x (φ k)))
+  let Ψ := cylinderReferenceInitialMap (StandardCap.pointedInitialRotation (x (φ k)))
     ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k)
   let data := SourceDomainMetricData.ofRestrictPullback
     (Φ := Φ) (k := k) (hsrc k)
@@ -135,7 +135,7 @@ theorem standardCylinderPointedMaps_initial (k : ℕ) :
     (mfderiv (𝓡 3) (𝓡 3) Ψ q.val v) (mfderiv (𝓡 3) (𝓡 3) Ψ q.val w) = _
   rw [(S (φ k)).val.initial]
   have hq : q.val ∈ cylinderReferenceOpenCylinder ((k : ℝ) + 1) := by
-    change q.val ∈ (cylinderReferenceInitialMap (pointedInitialRotation (x (φ k)))
+    change q.val ∈ (cylinderReferenceInitialMap (StandardCap.pointedInitialRotation (x (φ k)))
       ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k)).source at hqsrc
     rwa [cylinderReferenceInitialMap_source] at hqsrc
   exact cylinderReferenceInitialMap_metric_inner _ _ _ _ q.val hq v w
@@ -152,7 +152,7 @@ theorem exists_standard_cylinder_pointed_maps (τ : ℝ) (hτ : 0 < τ)
           cylinderPointedReference φ,
         (∀ k : ℕ, ∃ hfit : transitionEnd + ((k : ℝ) + 1) ≤ ‖x (φ k)‖,
           Φ.partialDiffeomorph k = cylinderReferenceInitialMap
-            (pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) hfit) ∧
+            (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) hfit) ∧
         (∀ k : ℕ, sourceMetric Φ (standardClosedPointedMaps_sourceSigma Φ)
           (standardClosedPointedMaps_targetSigma Φ) k 0 =
             sourceMetricRestriction Φ cylinderReferenceMetric k) := by

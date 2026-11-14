@@ -228,8 +228,8 @@ theorem iterCov_two_swap_sub (g : SmoothRiemannianMetric I M) {s : ℕ}
     iterCov g s A 2 x (metricTraceInput X Y slots) -
         iterCov g s A 2 x (metricTraceInput Y X slots) =
       curvatureAction0SAt (metricRm13 g) (A x) X Y slots := by
-  have hR0 := DifferentialGeometry.RicciFlow.iterCov_realizes g A 0
-  have hR1 := DifferentialGeometry.RicciFlow.iterCov_realizes g A 1
+  have hR0 := Metric.Convergence.iterCov_realizes g A 0
+  have hR1 := Metric.Convergence.iterCov_realizes g A 1
   have hnabla2 : SecondNablaRealizesAt (I := I) s (leviCivitaConnection (I := I) g) A
       (iterCov g s A 1) x (iterCov g s A 2 x) := by
     constructor

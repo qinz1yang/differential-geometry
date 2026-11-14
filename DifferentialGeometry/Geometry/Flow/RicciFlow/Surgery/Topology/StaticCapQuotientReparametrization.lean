@@ -15,12 +15,12 @@ open Set Function
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable (δ : ℝ) (ζ a : Sphere 2 ≃ₜ Sphere 2) (B : ThreeBall ≃ₜ ThreeBall)
-  (hboundary : ∀ y, B (sphereToThreeBall y) = sphereToThreeBall (a y))
+variable (δ : ℝ) (ζ a : Sphere 2 ≃ₜ Sphere 2) (B : Topology.Manifold.ThreeBall ≃ₜ Topology.Manifold.ThreeBall)
+  (hboundary : ∀ y, B (Topology.Manifold.sphereToThreeBall y) = Topology.Manifold.sphereToThreeBall (a y))
 
 include hboundary in
 theorem staticCapGluingRel_reparametrize_iff
-    (x y : neckRetainedCollar δ ⊕ ThreeBall) :
+    (x y : neckRetainedCollar δ ⊕ Topology.Manifold.ThreeBall) :
     staticCapGluingRel δ (a.trans ζ) x y ↔
       staticCapGluingRel δ ζ
         (Homeomorph.sumCongr (Homeomorph.refl (neckRetainedCollar δ)) B x)
@@ -33,7 +33,7 @@ theorem staticCapGluingRel_reparametrize_iff
   · rintro ⟨z, hz, hx, hy⟩
     refine ⟨a.symm z, hz, ?_, ?_⟩
     · apply e.injective
-      change e x = Sum.inr (B (sphereToThreeBall (a.symm z)))
+      change e x = Sum.inr (B (Topology.Manifold.sphereToThreeBall (a.symm z)))
       rw [hboundary, a.apply_symm_apply]
       exact hx
     · apply e.injective
@@ -52,7 +52,7 @@ def staticCapQuotientReparametrization :
     staticCapQuotientReparametrization δ ζ a B hboundary (Quotient.mk _ (Sum.inl x)) =
       Quotient.mk _ (Sum.inl x) := rfl
 
-@[simp] theorem staticCapQuotientReparametrization_cap (x : ThreeBall) :
+@[simp] theorem staticCapQuotientReparametrization_cap (x : Topology.Manifold.ThreeBall) :
     staticCapQuotientReparametrization δ ζ a B hboundary (Quotient.mk _ (Sum.inr x)) =
       Quotient.mk _ (Sum.inr (B x)) := rfl
 
@@ -60,7 +60,7 @@ def staticCapQuotientReparametrization :
     (staticCapQuotientReparametrization δ ζ a B hboundary).symm (Quotient.mk _ (Sum.inl x)) =
       Quotient.mk _ (Sum.inl x) := rfl
 
-@[simp] theorem staticCapQuotientReparametrization_symm_cap (x : ThreeBall) :
+@[simp] theorem staticCapQuotientReparametrization_symm_cap (x : Topology.Manifold.ThreeBall) :
     (staticCapQuotientReparametrization δ ζ a B hboundary).symm (Quotient.mk _ (Sum.inr x)) =
       Quotient.mk _ (Sum.inr (B.symm x)) := rfl
 

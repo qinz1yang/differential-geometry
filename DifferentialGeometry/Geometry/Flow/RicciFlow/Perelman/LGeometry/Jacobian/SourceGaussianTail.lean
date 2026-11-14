@@ -99,7 +99,7 @@ theorem lSourceGaussian_uniform_tail (eps : ENNReal) (heps : 0 < eps) :
             ENNReal.ofReal (lSourceGaussian S T x Z)
               ∂(modelHaar (E := E))) ≤ eps := by
   obtain ⟨R, hR, htail⟩ :=
-    exists_uniform_tail_gaussian_metric_of_finrank_eq
+    Geometry.Metric.exists_uniform_tail_gaussian_metric_of_finrank_eq
       (E := E) (n := Module.finrank Real E) rfl eps heps
   refine ⟨R, hR, ?_⟩
   intro D S T x

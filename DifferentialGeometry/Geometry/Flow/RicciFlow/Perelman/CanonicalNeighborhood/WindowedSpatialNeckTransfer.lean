@@ -125,7 +125,7 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
   have hba : neckModelTolerance alpha < alpha :=
     (neckModelTolerance_le_smallness alpha).trans_lt
       (backgroundJetSmallness_ceil_lt_self _ ha hsmall)
-  obtain ⟨R, hR, hneck⟩ := exists_uniform_spatial_neck_image_radius
+  obtain ⟨R, hR, hneck⟩ := Geometry.Neck.exists_uniform_spatial_neck_image_radius
     (neckModelTolerance_pos ha) hba
   let n := ⌈(2 * alpha)⁻¹⌉₊
   let B := 2 * K * K ^ (n + 2) + 243 * (1 + 3 * K) * K * Real.sqrt 3

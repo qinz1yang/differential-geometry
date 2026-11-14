@@ -48,7 +48,7 @@ theorem exists_ambient_isotopy_of_smooth_family [T2Space M] [SigmaCompactSpace M
   obtain ⟨W, C, hCc, hWsm, hWsupp, hWF⟩ := exists_velocityField hJ hU hK hKU
     (c := a - 2 * δ) (d := b + 2 * δ) hJ2 hF himm hinj
   obtain ⟨Φ, h1, h2, h3, h4, h5⟩ :=
-    DifferentialGeometry.RicciFlow.LongTime.exists_ambient_isotopy_of_field hJ hU hKU hδ hab hJ2 hF
+    Manifold.exists_ambient_isotopy_of_field hJ hU hKU hδ hab hJ2 hF
       W hCc hWsm hWsupp hWF
   exact ⟨Φ, C, hCc, h1, h2, h3, h4, h5⟩
 
@@ -75,15 +75,15 @@ theorem exists_ambient_isotopy_of_smooth_families [T2Space M] [SigmaCompactSpace
     (c := a - 2 * δ) (d := b + 2 * δ) hJ2 hF himm hinj
     (fun i j hij t ht => hdisj i j hij t (hJ2 ht))
   obtain ⟨Φ, h1, h2, h3, h4, h5⟩ :=
-    DifferentialGeometry.RicciFlow.LongTime.exists_flow_of_reparamField W hCc hWsm hWsupp
-      (DifferentialGeometry.RicciFlow.LongTime.contDiff_timeReparam a b δ)
+    Manifold.exists_flow_of_reparamField W hCc hWsm hWsupp
+      (Manifold.contDiff_timeReparam a b δ)
   refine ⟨Φ, C, hCc, h1, h2, h3, h4, ?_⟩
   intro i s hs t ht x hx
-  have := h5 (fun τ => F i (DifferentialGeometry.RicciFlow.LongTime.timeReparam a b δ τ, x))
-    (fun τ => DifferentialGeometry.RicciFlow.LongTime.hasMFDerivAt_reparamCurve hJ (hU i) hδ hab hJ2
+  have := h5 (fun τ => F i (Manifold.timeReparam a b δ τ, x))
+    (fun τ => Manifold.hasMFDerivAt_reparamCurve hJ (hU i) hδ hab hJ2
       (hF i) (hKU i hx) W (fun s hs => hWF i s hs x hx) τ) s t
-  simpa [DifferentialGeometry.RicciFlow.LongTime.timeReparam_eq_self hδ hs,
-    DifferentialGeometry.RicciFlow.LongTime.timeReparam_eq_self hδ ht] using this.symm
+  simpa [Manifold.timeReparam_eq_self hδ hs,
+    Manifold.timeReparam_eq_self hδ ht] using this.symm
 
 theorem exists_ambient_homeo_of_smooth_families [T2Space M] [SigmaCompactSpace M]
     {F : ∀ i, ℝ × N i → M} {J : Set ℝ} {U : ∀ i, Set (N i)} (hJ : IsOpen J)

@@ -63,8 +63,8 @@ theorem restricted_window_closeness
       (S.witness.windowMetric.restrictOpenOfSubset
         (fun _ hx => hx.trans_le (add_le_add hD'D (le_refl 1)) :
           standardCapWindow D' ≤ standardCapWindow D))
-      (standardCapMetric.restrictOpen (standardCapWindow D'))
-      (standardCapMetric.restrictOpen (standardCapWindow D')) < ε' := by
+      (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D'))
+      (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D')) < ε' := by
   obtain ⟨x₀, δ, k, d, w, _, hmetric, _⟩ := hS
   have heq : w.windowMetric = S.witness.windowMetric :=
     SmoothRiemannianMetric.ext_inner fun x v z =>

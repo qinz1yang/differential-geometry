@@ -96,7 +96,7 @@ theorem pullbackRestrict_self_eq_local
   intro x v w
   rw [localPullbackMetric_inner]
   simp only [pullbackRestrict, SmoothRiemannianMetric.pullbackOfImmersion_inner,
-    scaleMetric_inner, one_mul, mfderiv_comp_val (Φ : H.Carrier → H.Carrier) U he x]
+    scaleMetric_inner, one_mul, Geometry.Metric.Pullback.mfderiv_comp_val (Φ : H.Carrier → H.Carrier) U he x]
   rfl
 
 theorem pullbackRestrict_comp_eq_local (g : SmoothRiemannianMetric (𝓡 3) N)
@@ -118,24 +118,24 @@ theorem pullbackRestrict_comp_eq_local (g : SmoothRiemannianMetric (𝓡 3) N)
   rw [localPullbackMetric_inner]
   have hL := SmoothRiemannianMetric.pullbackOfImmersion_inner (I := 𝓡 3) g
     (fun z : U => (f ∘ (Φ : H.Carrier → H.Carrier)) z)
-    (contMDiff_restrict (f ∘ (Φ : H.Carrier → H.Carrier)) U
+    (Geometry.Metric.Pullback.contMDiff_restrict (f ∘ (Φ : H.Carrier → H.Carrier)) U
       (contMDiffOn_comp_partial H Φ U hU f hf))
     (fun z => immersion_restrict_inj H (f ∘ (Φ : H.Carrier → H.Carrier)) U
       (contMDiffOn_comp_partial H Φ U hU f hf)
       (mfderiv_inj_comp_partial H Φ U hU hΦ f hf hinj) z) x v w
   have hR := SmoothRiemannianMetric.pullbackOfImmersion_inner (I := 𝓡 3) g
-    (fun z : partialImage Φ U hU => f z) (contMDiff_restrict f _ hf)
+    (fun z : partialImage Φ U hU => f z) (Geometry.Metric.Pullback.contMDiff_restrict f _ hf)
     (fun z => immersion_restrict_inj H f (partialImage Φ U hU) hf hinj z)
     ⟨Φ x, x, x.2, rfl⟩ (mfderiv (𝓡 3) (𝓡 3) (Φ : H.Carrier → H.Carrier) x v)
     (mfderiv (𝓡 3) (𝓡 3) (Φ : H.Carrier → H.Carrier) x w)
   refine hL.trans (Eq.trans ?_ hR.symm)
-  rw [mfderiv_comp_val (f ∘ (Φ : H.Carrier → H.Carrier)) U
+  rw [Geometry.Metric.Pullback.mfderiv_comp_val (f ∘ (Φ : H.Carrier → H.Carrier)) U
       (contMDiffOn_comp_partial H Φ U hU f hf) x v,
-    mfderiv_comp_val (f ∘ (Φ : H.Carrier → H.Carrier)) U
+    Geometry.Metric.Pullback.mfderiv_comp_val (f ∘ (Φ : H.Carrier → H.Carrier)) U
       (contMDiffOn_comp_partial H Φ U hU f hf) x w]
-  have e1 := mfderiv_comp_val f (partialImage Φ U hU) hf ⟨Φ x, x, x.2, rfl⟩
+  have e1 := Geometry.Metric.Pullback.mfderiv_comp_val f (partialImage Φ U hU) hf ⟨Φ x, x, x.2, rfl⟩
     (mfderiv (𝓡 3) (𝓡 3) (Φ : H.Carrier → H.Carrier) x v)
-  have e2 := mfderiv_comp_val f (partialImage Φ U hU) hf ⟨Φ x, x, x.2, rfl⟩
+  have e2 := Geometry.Metric.Pullback.mfderiv_comp_val f (partialImage Φ U hU) hf ⟨Φ x, x, x.2, rfl⟩
     (mfderiv (𝓡 3) (𝓡 3) (Φ : H.Carrier → H.Carrier) x w)
   exact congrArg₂ (fun a b => g.inner (f (Φ x)) a b)
     ((mfderiv_comp_partial H Φ U hU f hf x v).trans e1.symm)

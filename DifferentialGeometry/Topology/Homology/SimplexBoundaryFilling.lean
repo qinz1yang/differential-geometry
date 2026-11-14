@@ -185,7 +185,7 @@ theorem simplexBoundarySphereAlignment_iff_filling_or_class_eq_neg :
 
 theorem euclideanStandardSimplexClassGenerator_iff_simplexBoundarySphereFilling_or_class_eq_neg
     (hg : IsSphereHomologyGenerator.{u} 1 squareSphereFundamentalClass.{u}) :
-    euclideanStandardSimplexClassGenerator.{u} ↔
+    ThreeManifold.euclideanStandardSimplexClassGenerator.{u} ↔
       SimplexBoundarySphereFilling.{u} ∨
         integralHomologyClassOf 1 simplexBoundaryLiftedChain simplexBoundaryLiftedChain_boundary =
           -squareSphereFundamentalClass.{u} :=

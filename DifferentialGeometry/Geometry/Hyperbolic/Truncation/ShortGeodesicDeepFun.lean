@@ -42,19 +42,19 @@ def cuspW (i : Fin T.count) : Set H.Carrier :=
 
 def cuspChartOfTruncation (i : Fin T.count) :
     PartialDiffeomorph halfCollarModel (𝓡 3) CuspHalfSpace H.Carrier ∞ :=
-  Classical.choose (DifferentialGeometry.RicciFlow.LongTime.exists_interior_partialDiffeomorph (T.cuspEmbedding i))
+  Classical.choose (Topology.Manifold.exists_interior_partialDiffeomorph (T.cuspEmbedding i))
 
 theorem cuspChart_source (i : Fin T.count) :
     (cuspChartOfTruncation T i).source = {q : CuspHalfSpace | 0 < q.2.val 0} :=
-  (Classical.choose_spec (DifferentialGeometry.RicciFlow.LongTime.exists_interior_partialDiffeomorph (T.cuspEmbedding i))).1
+  (Classical.choose_spec (Topology.Manifold.exists_interior_partialDiffeomorph (T.cuspEmbedding i))).1
 
 theorem cuspChart_target (i : Fin T.count) :
     (cuspChartOfTruncation T i).target = cuspW T i :=
-  (Classical.choose_spec (DifferentialGeometry.RicciFlow.LongTime.exists_interior_partialDiffeomorph (T.cuspEmbedding i))).2.1
+  (Classical.choose_spec (Topology.Manifold.exists_interior_partialDiffeomorph (T.cuspEmbedding i))).2.1
 
 theorem cuspChart_apply (i : Fin T.count) (q : CuspHalfSpace) :
     (cuspChartOfTruncation T i) q = T.cuspMap i q := by
-  have := (Classical.choose_spec (DifferentialGeometry.RicciFlow.LongTime.exists_interior_partialDiffeomorph (T.cuspEmbedding i))).2.2
+  have := (Classical.choose_spec (Topology.Manifold.exists_interior_partialDiffeomorph (T.cuspEmbedding i))).2.2
   exact congrFun this q
 
 theorem isOpen_cuspW (i : Fin T.count) : IsOpen (cuspW T i) := by

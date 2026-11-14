@@ -135,7 +135,7 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
     rw [hQ w (e (s 0)) (e (s 1)), hB w (e (s 0)) (e (s 1))]
     rfl
   have hdiff := metric_iterCovComp_mdifferentiableAt V e B Q hBcd hQcd hco
-  have hres := DifferentialGeometry.RicciFlow.iterCovComp_restrict
+  have hres := CheegerGromovCompactness.iterCovComp_restrict
     V (fun i ↦ e i) Gamma base hdiff a z slots
   calc
     |DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(Real, E)) (M := V)
@@ -205,7 +205,7 @@ theorem metricCInfConvergenceOnCompacts_restrictOpen_of_coefficient_convergence
       (fun k => DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(ℝ, E)) (fun i _ => e i) Gamma (base k) a)
       (fun _ _ => (0 : ℝ)) := by
     intro a
-    exact metric_tower_convergence V.isOpen e (fun _ => B) Q B
+    exact Geometry.Metric.Convergence.metric_tower_convergence V.isOpen e (fun _ => B) Q B
       (mapCInfConvergence_const B) hconv (fun _ => hBcd) hQcd hBcd (fun _ => hco) hco a
   intro K hK p ε hε
   have hLK : IsCompact (Subtype.val '' K : Set E) := hK.image continuous_subtype_val

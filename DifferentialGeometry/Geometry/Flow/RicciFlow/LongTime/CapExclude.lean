@@ -24,7 +24,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 theorem exists_regularCrossing_of_nc {H : ObservedHistory.{u}} {j : Fin H.eventCount}
     {pp : CutoffParameters} (R : GeometricCutoffRecord H j pp) {Dc c₀ S age θ : ℝ}
     (hc₀ : 0 < c₀) (hage0 : 0 ≤ age)
-    (hcap : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (hcap : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
       ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dc + 1 ∧
         (R.static b).window x = (R.static b).inclusion ((R.static b).witness.cap z))
     (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (x : standardCapWindow pp.modelRadius),

@@ -255,7 +255,7 @@ theorem riemannianEDistOf_val_le_completion [ConnectedSpace W.Carrier]
       (by
         rw [ENNReal.toReal_ofReal ENNReal.toReal_nonneg]
         exact lt_add_of_pos_right _ hε)
-  have hsub := riemannianBallOf_subset_of_inner_le_mul ĝ (pieceInteriorMetric W g ⊤) a
+  have hsub := Metric.riemannianBallOf_subset_of_inner_le_mul ĝ (pieceInteriorMetric W g ⊤) a
     (r := r) (Q := 1) one_pos (fun q _ v => by rw [one_mul]; exact hle q v)
   have hlt : riemannianEDistOf (pieceInteriorMetric W g ⊤) a b < ENNReal.ofReal r := by
     have := hsub hb

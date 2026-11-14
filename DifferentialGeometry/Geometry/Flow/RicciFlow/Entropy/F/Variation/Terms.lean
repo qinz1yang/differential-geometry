@@ -243,7 +243,7 @@ theorem expWeightedIntegralVariationIntegrand_eq_preIntegrationByParts
       gradPotentialNormSqVariation : M -> Real}
     (hvariation :
       ∀ x : M,
-        fFunctionalBracketVariation scalarCurvatureVariation
+        Geometry.Operator.fFunctionalBracketVariation scalarCurvatureVariation
             gradPotentialNormSqVariation x =
           -metricVariationRicciHess x +
             weightedDivergenceTrace x + shiftedTrace x +
@@ -254,7 +254,7 @@ theorem expWeightedIntegralVariationIntegrand_eq_preIntegrationByParts
       expWeightedIntegralVariationIntegrand potential potentialVariation
           metricVariationTrace
           (fFunctionalBracket scalarCurvature gradPotentialNormSq)
-          (fFunctionalBracketVariation scalarCurvatureVariation
+          (Geometry.Operator.fFunctionalBracketVariation scalarCurvatureVariation
             gradPotentialNormSqVariation) x =
       expNegPotentialDensity potential x *
           fFunctionalPreIntegrationByPartsIntegrand scalarCurvature lapPotential potentialVariation metricVariationTrace

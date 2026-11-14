@@ -84,7 +84,7 @@ theorem hgapJF_cond_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metri
         (rs i hi).order = (records k i).order ∧
         (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
         (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
     {pBase : CutoffParameters} {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}
@@ -503,7 +503,7 @@ theorem hgapJF8_cond_noJ10_of_producers {P : OrientedThreeStage.{u}} {g : P.Metr
         (rs i hi).order = (records k i).order ∧
         (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
         (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
     {pBase : CutoffParameters} {Cc : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants}

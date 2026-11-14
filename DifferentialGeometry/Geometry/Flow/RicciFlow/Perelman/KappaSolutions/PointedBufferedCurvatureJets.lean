@@ -98,7 +98,7 @@ theorem exists_pointed_buffered_mixed_curvature_bounds
   have hxR : riemannianEDistOf (I := I) (L.S.base.metric 0) L.basepoint x <
       ENNReal.ofReal (A + 1) :=
     hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by linarith : 0 < A + 1)).mpr (by linarith))
-  have hdist := edistOf_map_le_of_metric_upper_on_ball
+  have hdist := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
     (L.S.base.metric 0) ((X.term (phi i)).S.base.metric 0)
     ((Phi.atTime (L := L) 0).partialDiffeomorph i) L.basepoint x
     (by linarith : 0 < A + 1) (by norm_num : (0 : ℝ) < 2) (hN i hi).1 hupper hxR

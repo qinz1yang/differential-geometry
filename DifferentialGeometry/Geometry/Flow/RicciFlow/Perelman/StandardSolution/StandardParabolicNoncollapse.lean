@@ -26,7 +26,7 @@ def parabolicCapCurvatureBound : ℝ :=
   Classical.choose (DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0)
 
 def parabolicCapInjectivityBound : ℝ :=
-  Classical.choose DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius
+  Classical.choose Geometry.Neck.StandardCap.exists_pos_le_intrinsicInjectivityRadius
 
 def standardParabolicNoncollapseCoeff : ℝ :=
   boundedGeometryNoncollapseCoeff 3 1 parabolicCapCurvatureBound parabolicCapInjectivityBound
@@ -37,7 +37,7 @@ theorem standardParabolicNoncollapseCoeff_pos : 0 < standardParabolicNoncollapse
       (DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0)).1
   have hc : 0 < parabolicCapInjectivityBound :=
     (Classical.choose_spec
-      DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius).1
+      Geometry.Neck.StandardCap.exists_pos_le_intrinsicInjectivityRadius).1
   exact boundedGeometryNoncollapseCoeff_pos 3 1 _ _ zero_lt_one hK hc
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -58,7 +58,7 @@ theorem standard_uniform_parabolic_noncollapse :
       (DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0)).1
   have hc : 0 < parabolicCapInjectivityBound :=
     (Classical.choose_spec
-      DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius).1
+      Geometry.Neck.StandardCap.exists_pos_le_intrinsicInjectivityRadius).1
   refine ⟨standard_solution_nonempty, standardParabolicNoncollapseCoeff_pos, ?_⟩
   intro S time htimeOne B hradius hslab hRm
   have htime := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos (time : ℝ)).mp
@@ -105,7 +105,7 @@ theorem standard_uniform_parabolic_noncollapse :
       intrinsicInjectivityRadiusOf_model_eq,
       PartialStandardSolution.toSolutionOn_metric, S.initial] using
         (Classical.choose_spec
-          DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius).2 p
+          Geometry.Neck.StandardCap.exists_pos_le_intrinsicInjectivityRadius).2 p
   have hfixed := complete_bounded_geometry_noncollapsed_belowScale
     (E := StandardParabolicNoncollapse.E3) (F := StandardParabolicNoncollapse.E3) (M := StandardParabolicNoncollapse.E3) 1 1 parabolicCapCurvatureBound
     parabolicCapInjectivityBound zero_lt_one zero_lt_one hK hc T hTpos hT1

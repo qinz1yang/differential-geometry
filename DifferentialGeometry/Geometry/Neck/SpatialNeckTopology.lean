@@ -26,7 +26,7 @@ private local instance spatialTopologySphereConnected : ConnectedSpace SpatialNe
 
 private def spatialNeckLineHomeomorph (epsilon : ℝ) (hepsilon : 0 < epsilon) :
     SpatialNeckCylinder ≃ₜ spatialNeckBuffer epsilon :=
-  (bicollarLineHomeomorph (A := SpatialNeckSphere) (epsilon⁻¹ + 1) (by positivity)).trans
+  (Topology.SphereSeparation.bicollarLineHomeomorph (A := SpatialNeckSphere) (epsilon⁻¹ + 1) (by positivity)).trans
     (Homeomorph.setCongr (by
       ext x
       change (-(epsilon⁻¹ + 1) < x.2 ∧ x.2 < epsilon⁻¹ + 1) ↔
@@ -38,17 +38,17 @@ private theorem spatialNeckLine_center (epsilon : ℝ) (hepsilon : 0 < epsilon)
     spatialNeckLineHomeomorph epsilon hepsilon (y, 0) =
       spatialNeckCentralPoint epsilon hepsilon y := by
   apply Subtype.ext
-  exact bicollarLineHomeomorph_center (epsilon⁻¹ + 1) (by positivity) y
+  exact Topology.SphereSeparation.bicollarLineHomeomorph_center (epsilon⁻¹ + 1) (by positivity) y
 
 private theorem spatialNeckLine_negative_iff (epsilon : ℝ) (hepsilon : 0 < epsilon)
     (p : SpatialNeckCylinder) :
     (spatialNeckLineHomeomorph epsilon hepsilon p).val.2 < 0 ↔ p.2 < 0 :=
-  bicollarLineHomeomorph_negative_iff (epsilon⁻¹ + 1) (by positivity) p.1 p.2
+  Topology.SphereSeparation.bicollarLineHomeomorph_negative_iff (epsilon⁻¹ + 1) (by positivity) p.1 p.2
 
 private theorem spatialNeckLine_positive_iff (epsilon : ℝ) (hepsilon : 0 < epsilon)
     (p : SpatialNeckCylinder) :
     0 < (spatialNeckLineHomeomorph epsilon hepsilon p).val.2 ↔ 0 < p.2 :=
-  bicollarLineHomeomorph_positive_iff (epsilon⁻¹ + 1) (by positivity) p.1 p.2
+  Topology.SphereSeparation.bicollarLineHomeomorph_positive_iff (epsilon⁻¹ + 1) (by positivity) p.1 p.2
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -82,7 +82,7 @@ theorem compact_end_sides_of_homeomorph (e : N ≃ₜ E) :
   have hφ : Topology.IsOpenEmbedding φ := W.embedding_isOpenEmbedding.comp η.isOpenEmbedding
   have hdim : 2 ≤ Module.finrank ℝ E := by rw [W.dimension_three]; norm_num
   obtain ⟨B, U, hB, hU, hBop, hUop, hBU, hcover, hBc, hUnc, hcl, hint, hfr, hUfr, hsides⟩ :=
-    exists_bicollar_compact_end_sides hdim e φ hφ
+    Topology.SphereSeparation.exists_bicollar_compact_end_sides hdim e φ hφ
   have hcenter : range (fun y => φ (y, 0)) = W.centralSphere := by
     rw [W.centralSphere_eq_range]
     congr 1
@@ -142,7 +142,7 @@ theorem compact_end_sides_of_homotopic_disjoint
   have hdisjointφ : Disjoint (range r) (range (fun y => φ (y, 0))) := by
     rwa [hcenter]
   obtain ⟨B, U, hB, hU, hBop, hUop, hBU, hcover, hBc, hUnc, hcl, hint, hfr, hUfr, hsides⟩ :=
-    exists_bicollar_compact_end_sides_of_homotopic_disjoint φ hφ r hr hdisjointφ hends
+    Topology.SphereSeparation.exists_bicollar_compact_end_sides_of_homotopic_disjoint φ hφ r hr hdisjointφ hends
   have hneg (T : Set N) (hT : ∀ y z, z < 0 → φ (y, z) ∈ T) :
       ∀ x : spatialNeckBuffer epsilon, x.val.2 < 0 → W.embedding x ∈ T := by
     intro x hx

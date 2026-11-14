@@ -98,7 +98,7 @@ theorem exists_spatialNeck_of_pointed_strongNecks_on_compact_ball
         (maps.partialDiffeomorph n x) (D / Real.sqrt (q n)) :=
       (ENNReal.mul_le_mul_iff_right (ne_of_gt (ENNReal.ofReal_pos.mpr hsqrt))
         ENNReal.ofReal_ne_top).mp (hscale.trans_eq hcoef.symm)
-    obtain ⟨htarget, hinK⟩ := KappaSolutions.inverse_mem_closedBall_of_metric_lower
+    obtain ⟨htarget, hinK⟩ := Geometry.Metric.Comparison.inverse_mem_closedBall_of_metric_lower
       L.metric ((X.term (f n)).S.base.metric 0) (maps.partialDiffeomorph n) x
       hR (by norm_num : (0 : ℝ) < 2) hbufn hcompact hKn hquad (nk.map y) hball
     exact ⟨(maps.partialDiffeomorph n).symm (nk.map y), hinK,

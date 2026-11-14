@@ -95,9 +95,9 @@ omit [CompleteSpace E] [CompleteSpace F] [SigmaCompactSpace S] in
 theorem canonicalSource_fixedDomain_pullback_eq_induced
     (e : S ≃ₘ⟮J, I⟯ L.M) (U : TopologicalSpace.Opens S) (k : ℕ)
     (hU : e '' (U : Set S) ⊆ Phi.source k) :
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.fixedDomainPullbackMetric e U (metricSourceOpenSubset Phi k) hU
+    Geometry.Metric.Convergence.fixedDomainPullbackMetric e U (metricSourceOpenSubset Phi k) hU
         (canonicalSourceData Phi k).pullbackMetric =
-      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.immersionInducedMetric (X.obj (subseq k)).metric
+      Geometry.Metric.immersionInducedMetric (X.obj (subseq k)).metric
         (pointedMaps_restrict_isSmoothEmbedding Phi e U k hU).isImmersion := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
@@ -112,11 +112,11 @@ theorem canonicalSource_fixedDomain_pullback_eq_induced
     have hcomp := mfderiv_comp x hmap (he.comp x hval)
     rw [mfderiv_comp x he hval, mfderiv_subtype_val] at hcomp
     exact DFunLike.congr_fun hcomp a
-  have hleft := (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.fixedDomainPullbackMetric_inner e U (metricSourceOpenSubset Phi k) hU
+  have hleft := (Geometry.Metric.Convergence.fixedDomainPullbackMetric_inner e U (metricSourceOpenSubset Phi k) hU
     (canonicalSourceData Phi k).pullbackMetric x v w).trans
       (fixedMetric_canonical_inner Phi k ⟨e x, hU ⟨x, x.2, rfl⟩⟩
         (mfderiv J I e (x : S) v) (mfderiv J I e (x : S) w))
-  have hright := (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.immersionInducedMetric_inner (X.obj (subseq k)).metric
+  have hright := (Geometry.Metric.immersionInducedMetric_inner (X.obj (subseq k)).metric
     (pointedMaps_restrict_isSmoothEmbedding Phi e U k hU).isImmersion x v w).trans
       (congrArg₂ (fun V Z : E => (X.obj (subseq k)).metric.inner
         (Phi.map k (e x)) V Z) (hd v) (hd w))
@@ -126,21 +126,21 @@ theorem canonicalSource_fixedDomain_sup_eq
     (e : S ≃ₘ⟮J, I⟯ L.M) (U : TopologicalSpace.Opens S) (k : ℕ)
     (hU : e '' (U : Set S) ⊆ Phi.source k) (K : Set U) (p : ℕ) :
     metricDerivNormSupOn (I := J) K p
-        (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.immersionInducedMetric (X.obj (subseq k)).metric
+        (Geometry.Metric.immersionInducedMetric (X.obj (subseq k)).metric
           (pointedMaps_restrict_isSmoothEmbedding Phi e U k hU).isImmersion)
         ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U)
         ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U) =
       (canonicalSourceData Phi k).derivNormSupOn (I := I)
         (e '' ((Subtype.val : U → S) '' K)) p := by
   let W := metricSourceOpenSubset Phi k
-  have hlimit : DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.fixedDomainPullbackMetric e U W hU
+  have hlimit : Geometry.Metric.Convergence.fixedDomainPullbackMetric e U W hU
         (canonicalSourceData Phi k).limitMetric =
       (Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.fixedDomainPullbackMetric_restrict e U W hU L.metric
-  have href : DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.fixedDomainPullbackMetric e U W hU
+    Geometry.Metric.Convergence.fixedDomainPullbackMetric_restrict e U W hU L.metric
+  have href : Geometry.Metric.Convergence.fixedDomainPullbackMetric e U W hU
         (canonicalSourceData Phi k).referenceMetric =
       (Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.fixedDomainPullbackMetric_restrict e U W hU L.metric
+    Geometry.Metric.Convergence.fixedDomainPullbackMetric_restrict e U W hU L.metric
   have himage : ((fun x : U => (⟨e x, hU ⟨x, x.2, rfl⟩⟩ : W)) '' K) =
       metricSourceCompactSet (I := I) Phi k (e '' ((Subtype.val : U → S) '' K)) := by
     ext z
@@ -149,7 +149,7 @@ theorem canonicalSource_fixedDomain_sup_eq
       exact ⟨x, ⟨x, hx, rfl⟩, rfl⟩
     · rintro ⟨y, ⟨x, hx, rfl⟩, hy⟩
       exact ⟨x, hx, Subtype.ext hy⟩
-  have hsup := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricDerivNormSupOn_fixedDomainPullback e U W hU
+  have hsup := Geometry.Metric.Convergence.metricDerivNormSupOn_fixedDomainPullback e U W hU
     (canonicalSourceData Phi k).pullbackMetric (canonicalSourceData Phi k).limitMetric
     (canonicalSourceData Phi k).referenceMetric K p
   rw [himage] at hsup
@@ -171,7 +171,7 @@ theorem pointedMaps_eventually_fixedDomain_metric_close
       ∃ f : C(U, (X.obj (subseq k)).M), ∃ hf : IsSmoothEmbedding J I ∞ f,
         (∀ x : U, f x = Phi.map k (e x)) ∧
         metricDerivNormSupOn (I := J) K p
-          (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.immersionInducedMetric (X.obj (subseq k)).metric hf.isImmersion)
+          (Geometry.Metric.immersionInducedMetric (X.obj (subseq k)).metric hf.isImmersion)
           ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U)
           ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen (I := J) U) < epsilon := by
   obtain ⟨kb, hkb⟩ := Phi.source_subset (hbuffer.image e.continuous)

@@ -132,7 +132,7 @@ theorem uhlSpeedSq_le (g : SmoothRiemannianMetric I M)
       normSq0S (I := I) g x 4 Q ≤
         16 * (Module.finrank Real E : Real) ^ 14 *
           normSq0S (I := I) g x 4 (R x) ^ 2 := by
-    simpa only [Q] using curvatureQuadraticCombination_norm_sq_le (I := I) g R x
+    simpa only [Q] using Geometry.Metric.curvatureQuadraticCombination_norm_sq_le (I := I) g R x
   have hD :
       normSq0S (I := I) g x 4 D ≤
         16 * (Module.finrank Real E : Real) ^ 6 *

@@ -45,7 +45,7 @@ theorem exists_uniform_canonical_cap_nearby_ball_volume_lower
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, q₀ < G.flow.scalar t y →
         |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2) →
       ((records j).static b).neck.scale * (s - H.time j.succ) ≤ η →
-      ∀ (z : ThreeBall) (x : G.terminalRegularOpen)
+      ∀ (z : Topology.Manifold.ThreeBall) (x : G.terminalRegularOpen)
         (A : BackwardPointTrace H j.succ last hle x.val),
       A.point j.succ le_rfl hle = ((records j).static b).inclusion (((records j).static b).witness.cap z) →
       ∀ (Q Cscale d : ℝ), 0 < Q →
@@ -105,7 +105,7 @@ theorem exists_uniform_canonical_cap_nearby_ball_volume_lower
   have hinj : Function.Injective Φ :=
     (H.backwardSurvivorIncomingMap_injective j.succ last hle G).comp hΞ.isEmbedding.injective
   have hemb : IsSmoothEmbedding ThreeModel ThreeModel ∞ Φ :=
-    Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hlocal hinj
+    Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hlocal hinj
   apply hvolume L.metric Φ hemb S.neck.scale Q Cscale S.neck.scale_pos hQ hCscale
     hscale hΞmetric hRmargin uSmall y d hd
   · simpa only [Φ, Function.comp_apply, hΞpoint] using hnear

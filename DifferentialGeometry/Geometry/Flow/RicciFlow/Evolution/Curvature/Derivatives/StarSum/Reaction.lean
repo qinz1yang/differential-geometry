@@ -38,7 +38,7 @@ def nablaKRmFrozenSlotField
       (TangentSpace I : M → Type _)) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 :=
-  freezeAllBut0SField (I := I) (M := M) (nablaKRm04Field (I := I) S t k) q Y
+  Geometry.Metric.freezeAllBut0SField (I := I) (M := M) (nablaKRm04Field (I := I) S t k) q Y
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -50,7 +50,7 @@ theorem nablaKRmFrozenSlotField_apply_vec
     (x : M) (W : TangentSpace I x) :
     nablaKRmFrozenSlotField (I := I) S t k q Y x (fun _ : Fin 1 => W) =
       nablaKRm04Field (I := I) S t k x (Function.update (fun i : Fin (4 + k) => Y i x) q W) :=
-  freezeAllBut0SField_apply_vec (I := I) (M := M) (nablaKRm04Field (I := I) S t k) q Y x W
+  Geometry.Metric.freezeAllBut0SField_apply_vec (I := I) (M := M) (nablaKRm04Field (I := I) S t k) q Y x W
 
 def nablaKRmNablaFrozenSlotField
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -108,9 +108,9 @@ theorem nablaKRmFrozenSlot_chartBasis_contMDiffOn
           exact hx₀))
   have h_eval := TensorMultilinear.contMDiffAt_section_apply
     (𝕜 := Real) (I := I) (M := M) (n := 1) (x₀ := x₀)
-    (T := fun b : M => (freezeAllBut0SField (I := I) (M := M) (nablaKRm04Field (I := I) S t k) q Y)
+    (T := fun b : M => (Geometry.Metric.freezeAllBut0SField (I := I) (M := M) (nablaKRm04Field (I := I) S t k) q Y)
       b)
-    ((freezeAllBut0SField (I := I) (M := M) (nablaKRm04Field (I := I) S t k) q Y).contMDiff x₀)
+    ((Geometry.Metric.freezeAllBut0SField (I := I) (M := M) (nablaKRm04Field (I := I) S t k) q Y).contMDiff x₀)
     (v := fun _ : Fin 1 => fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)
     (fun _ => hv_at)
   with_unfolding_all exact h_eval
@@ -199,7 +199,7 @@ theorem nablaKRmFrozenSlot_eval
           (Fin.cons (X x₀)
             (Function.update (fun i : Fin (4 + k) => Y i x₀) q U)) := rfl
   rw [hBval, hAval]
-  exact allBut0SFreezeNabla (I := I) (S.family.connection (t : Real))
+  exact Geometry.Metric.allBut0SFreezeNabla (I := I) (S.family.connection (t : Real))
     (nablaKRm04Field (I := I) S (t : Real) k) q X Y hYzero U
 
 def nablaKRmRaiseSlotSections

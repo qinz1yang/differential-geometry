@@ -122,7 +122,7 @@ theorem pathTransport_natural {Y : Type u} [TopologicalSpace Y] (f : C(X, Y))
   induction a using Quotient.inductionOn with
   | h c =>
     simp only [basedHomotopyMap_mk, pathTransport_pathTransportClass,
-      pathTransportClass_eq_mk_genLoopTransport n (p.map f.continuous) (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose f c),
+      pathTransportClass_eq_mk_genLoopTransport n (p.map f.continuous) (Topology.genLoopPostcompose f _ c),
       pathTransportClass_eq_mk_genLoopTransport n p c]
     exact congrArg (fun r : GenLoop (Fin (n + 1)) Y (f y) =>
       (⟦r⟧ : HomotopyGroup (Fin (n + 1)) Y (f y)))
@@ -179,7 +179,7 @@ private def collapsedCubeFactor (c : GenLoop (Fin 3) X x) : C(CollapsedCube.{u},
   continuous_toFun := (c.val.continuous.comp continuous_uliftDown).quotient_lift _
 
 private theorem collapsedCubeFactor_class (c : GenLoop (Fin 3) X x) :
-    hurewiczCubeClass (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (collapsedCubeFactor c) universalCollapsedLoop) =
+    hurewiczCubeClass (Topology.genLoopPostcompose (collapsedCubeFactor c) _ universalCollapsedLoop) =
       hurewiczCubeClass c := rfl
 
 private def collapsedCubeHomotopy {c : GenLoop (Fin 3) X x} {d : GenLoop (Fin 3) X y}
@@ -224,8 +224,8 @@ private theorem hurewiczCubeClass_transport (p : Path x y) (c : GenLoop (Fin 3) 
       integralHomologyMap 3 (collapsedCubeFactor (Topology.genLoopTransport 2 p c)) :=
     integralHomologyMap_homotopic' 3 hhom
   calc hurewiczCubeClass (Topology.genLoopTransport 2 p c)
-      = hurewiczCubeClass (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose
-          (collapsedCubeFactor (Topology.genLoopTransport 2 p c)) universalCollapsedLoop) :=
+      = hurewiczCubeClass (Topology.genLoopPostcompose
+          (collapsedCubeFactor (Topology.genLoopTransport 2 p c)) _ universalCollapsedLoop) :=
         (collapsedCubeFactor_class (Topology.genLoopTransport 2 p c)).symm
     _ = integralHomologyMap 3 (collapsedCubeFactor (Topology.genLoopTransport 2 p c))
           (hurewiczCubeClass universalCollapsedLoop) :=
@@ -233,7 +233,7 @@ private theorem hurewiczCubeClass_transport (p : Path x y) (c : GenLoop (Fin 3) 
     _ = integralHomologyMap 3 (collapsedCubeFactor c)
           (hurewiczCubeClass universalCollapsedLoop) :=
         congrArg (fun k => k (hurewiczCubeClass universalCollapsedLoop)) hm.symm
-    _ = hurewiczCubeClass (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (collapsedCubeFactor c) universalCollapsedLoop) :=
+    _ = hurewiczCubeClass (Topology.genLoopPostcompose (collapsedCubeFactor c) _ universalCollapsedLoop) :=
         (cubeClass_natural _ _).symm
     _ = hurewiczCubeClass c := collapsedCubeFactor_class c
 
@@ -261,10 +261,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 omit [ConnectedSpace M] in
 theorem positiveHomotopyClass_pathTransport (o : TangentOrientationSection M)
     {q q' : M} (p : Path q q') :
-    pathTransport p (positiveHomotopyClass o q) = positiveHomotopyClass o q' := by
-  apply (rfs_homotopy_groups q').2.injective
-  rw [hurewiczThree_pathTransport, positiveHomotopyClass_hurewicz,
-    positiveHomotopyClass_hurewicz]
+    pathTransport p (ThreeManifold.positiveHomotopyClass o q) = ThreeManifold.positiveHomotopyClass o q' := by
+  apply (ThreeManifold.rfs_homotopy_groups q').2.injective
+  rw [hurewiczThree_pathTransport, ThreeManifold.positiveHomotopyClass_hurewicz,
+    ThreeManifold.positiveHomotopyClass_hurewicz]
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N] [T2Space N] [CompactSpace N]
@@ -272,10 +272,10 @@ variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 
 omit [ConnectedSpace M] in
 theorem positiveHomotopyClass_degree_one_to_basepoint (oM : TangentOrientationSection M)
-    (oN : TangentOrientationSection N) (f : C(M, N)) (hf : orientedDegree oM oN f = 1)
+    (oN : TangentOrientationSection N) (f : C(M, N)) (hf : ThreeManifold.orientedDegree oM oN f = 1)
     (p : M) (q : N) (path : Path (f p) q) :
-    pathTransport path (basedHomotopyMap f p (positiveHomotopyClass oM p)) =
-      positiveHomotopyClass oN q := by
-  rw [rfs_degree_class_transport, hf, zpow_one, positiveHomotopyClass_pathTransport]
+    pathTransport path (basedHomotopyMap f p (ThreeManifold.positiveHomotopyClass oM p)) =
+      ThreeManifold.positiveHomotopyClass oN q := by
+  rw [ThreeManifold.rfs_degree_class_transport, hf, zpow_one, positiveHomotopyClass_pathTransport]
 
 end DifferentialGeometry.Topology

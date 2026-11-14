@@ -33,9 +33,9 @@ theorem PartialStandardSolution.pointedFlow_complete (S : PartialStandardSolutio
 theorem PartialStandardSolution.initial_curvature_derivative_norm (S : PartialStandardSolution)
     (k : ℕ) (x : StandardCurvatureBounds.E3) :
     nablaKRm04NormSqIntrinsic S.toSolutionOn k 0 x =
-      normSq0S DifferentialGeometry.RicciFlow.StandardCap.metric x (4 + k)
-        (iterCov DifferentialGeometry.RicciFlow.StandardCap.metric 4
-          (metricRm04 DifferentialGeometry.RicciFlow.StandardCap.metric) k x) := by
+      normSq0S Geometry.Neck.StandardCap.metric x (4 + k)
+        (iterCov Geometry.Neck.StandardCap.metric 4
+          (metricRm04 Geometry.Neck.StandardCap.metric) k x) := by
   unfold nablaKRm04NormSqIntrinsic
   rw [nablaKRm_eq_iterCov]
   change normSq0S (S.metric 0) x (4 + k) (iterCov (S.metric 0) 4

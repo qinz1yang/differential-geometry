@@ -47,7 +47,7 @@ theorem exists_scale_threshold_full_neck_in_horn
   let j := Opens.inclusion (neckBuffer_le_centralOpen hfit)
   let Θ' := Θ ∘ j
   have hj : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ j :=
-    isSmoothEmbedding_opens_inclusion (neckBuffer_le_centralOpen hfit)
+    Geometry.Neck.isSmoothEmbedding_opens_inclusion (neckBuffer_le_centralOpen hfit)
   have hΘ' : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ Θ' :=
     IsSmoothEmbedding.comp hΘ hj (by simp)
   have hΘ'eq (q : neckBuffer δ) : P.horn c e (Θ' q).val = (N.monoDelta hδ hδ1).chart q :=

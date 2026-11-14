@@ -387,10 +387,10 @@ private theorem counterBall_curvature_le (i : ℕ) (x : ↥(ModelBall (counterBa
     counterPunctureSolution, solutionOnRestrictOpen, solutionOnPullback,
     SolutionOn.timeRestrict_base, counterTime_eq]
   rw [DifferentialGeometry.Tensor0SBundle.normSq0S_restrictOpen_apply,
-    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.metricRm04At_restrictOpen]
+    Neck.metricRm04At_restrictOpen]
   rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, riemannNormSq_cross]
   rw [DifferentialGeometry.Tensor0SBundle.normSq0S_restrictOpen_apply,
-    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.metricRm04At_restrictOpen]
+    Neck.metricRm04At_restrictOpen]
   exact (Classical.choose_spec exists_roundSphereShrink_curvatureBound).2 (1 / 8)
     ⟨by norm_num, le_rfl⟩ _
 

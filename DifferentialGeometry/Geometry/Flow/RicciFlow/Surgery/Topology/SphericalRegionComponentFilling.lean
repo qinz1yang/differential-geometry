@@ -63,7 +63,7 @@ private theorem exists_smoothSphericalRegion_of_filled_neck_frontier
   have hfrontV : frontier V = ⋃ i : J,
       range (fun q : Sphere 2 => (neck i.val).map (q, level i.val)) := by
     simpa only [iUnion_subtype, V, J, mem_ofPred_eq] using hfront
-  obtain ⟨atlas, hatlas⟩ := exists_smoothBoundaryAtlas_of_finite_spatial_neck_levels
+  obtain ⟨atlas, hatlas⟩ := Geometry.Neck.exists_smoothBoundaryAtlas_of_finite_spatial_neck_levels
     g point neck level hlevel (fun _ => Diffeomorph.refl SphereModel (Sphere 2) ∞)
     (by simpa only [Diffeomorph.coe_refl, id_eq] using hdisjoint) hregular (by
       intro y hy
@@ -275,7 +275,7 @@ theorem exists_smoothSphericalRegion_of_compact_bridging_exterior_components
   have hEfrontier : frontier ((interior W)ᶜ) = frontier W := by
     rw [frontier_compl]
     simp only [frontier, interior_interior, hWregular, hWclosed.closure_eq]
-  obtain ⟨atlasE, _⟩ := exists_smoothBoundaryAtlas_of_finite_spatial_neck_levels
+  obtain ⟨atlasE, _⟩ := Geometry.Neck.exists_smoothBoundaryAtlas_of_finite_spatial_neck_levels
     g point neck level hlevel (fun _ => Diffeomorph.refl SphereModel (Sphere 2) ∞)
     (by simpa only [Diffeomorph.coe_refl, id_eq] using hdisjoint) hEregular (by
       simpa only [Diffeomorph.coe_refl, id_eq, hEfrontier] using hfrontier.subset)

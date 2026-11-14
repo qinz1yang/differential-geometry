@@ -6,7 +6,6 @@ public import DifferentialGeometry.Topology.Manifold.Background
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Geometry.Comparison
 

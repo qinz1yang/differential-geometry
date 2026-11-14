@@ -111,7 +111,7 @@ theorem exists_prepared_linked_birth_jets
             (∀ x : standardCapWindow params.modelRadius, ‖x.val‖ < params.modelRadius →
               curvDerivNormSq j ((F.tower.history n).toHistory.event e).outputMetric
                 (cap.window x) ≤ C ^ 2 * cap.neck.scale ^ (j + 2)) ∧
-            (∀ z : ThreeBall,
+            (∀ z : Topology.Manifold.ThreeBall,
               curvDerivNormSq j ((F.tower.history n).toHistory.event e).outputMetric
                 (cap.inclusion (cap.witness.cap z)) ≤
                   C ^ 2 * cap.neck.scale ^ (j + 2)) := by

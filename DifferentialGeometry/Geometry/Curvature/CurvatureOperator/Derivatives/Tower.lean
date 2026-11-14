@@ -299,7 +299,7 @@ noncomputable def curvOpNForm
         (TangentSpace I : M -> Type _)) :
     Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 :=
-  DifferentialGeometry.RicciFlow.freezeAllBut0SField
+  Geometry.Metric.freezeAllBut0SField
     (I := I) (M := M) (curvCovDeriv (I := I) (M := M) g k)
     (Fin.last (k + 3))
     (Fin.snoc
@@ -320,7 +320,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
         (I := I) (curvCovDeriv (I := I) (M := M) g k x)
         (Fin.snoc (fun i => Y i x) 0) (Fin.last (k + 3)) := by
   unfold curvOpNForm
-  rw [DifferentialGeometry.RicciFlow.freezeAllBut0SField_apply]
+  rw [Geometry.Metric.freezeAllBut0SField_apply]
   rw [snoc_section_apply]
 
 noncomputable def curvOpNField
@@ -594,7 +594,7 @@ private theorem curvOpNablaForm_apply
   rw [← hYfull_apply]
   rw [hBval, hAval]
   simpa [cov, curvOpNForm, Yfull, snoc_section_apply] using
-    (DifferentialGeometry.RicciFlow.freezeNabla_leibniz
+    (Geometry.Metric.freezeNabla_leibniz
       (I := I) cov
       (curvCovDeriv (I := I) (M := M) g k) (Fin.last (k + 3))
       X Yfull U)
@@ -809,7 +809,7 @@ private theorem curvOpNabla_eval
   rw [← hYfull_apply]
   rw [hBval, hAval]
   simpa [cov, curvOpNForm, Yfull, snoc_section_apply] using
-    (DifferentialGeometry.RicciFlow.allBut0SFreezeNabla
+    (Geometry.Metric.allBut0SFreezeNabla
       (I := I) cov
       (curvCovDeriv (I := I) (M := M) g k) (Fin.last (k + 3))
       X Yfull hYfull U)

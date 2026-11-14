@@ -44,7 +44,7 @@ theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
         ¬ IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F → ∀ t ≤ 0, ∀ x : F.M,
           mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b := by
   obtain ⟨C, hC, hbound⟩ := exists_normalized_klim_mixed_jet_bound (I := ThreeSpaceModel)
-    finrank_threeSpace_eq_three universalKappaConstant 0 le_rfl a b
+    Topology.Manifold.finrank_threeSpace_eq_three universalKappaConstant 0 le_rfl a b
   refine ⟨C, hC, ?_⟩
   intro kappa F hF hnotround t ht x
   set Q : ℝ := F.S.scalar t x with hQdef
@@ -52,7 +52,7 @@ theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
   have hG : KLim universalKappaConstant (universalNormalizedFlow F hF ht x) :=
     ancientKappaThree_toKLim (universalNormalizedFlow F hF ht x)
       (universalNormalizedFlow_isAncientKappaSolution_universal F hF hnotround ht x)
-      finrank_threeSpace_eq_three
+      Topology.Manifold.finrank_threeSpace_eq_three
   have hbase : (universalNormalizedFlow F hF ht x).S.scalar 0
       (universalNormalizedFlow F hF ht x).basepoint = 1 :=
     universalNormalizedFlow_scalarAtBase F hF ht x

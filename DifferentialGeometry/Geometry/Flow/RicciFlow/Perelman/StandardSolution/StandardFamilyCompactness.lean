@@ -20,7 +20,7 @@ theorem StandardSolution.exists_subseq_tendsto_on_compact {Θ : ℝ} (hΘ : Θ <
       ∀ K : Set (EuclideanSpace ℝ (Fin 3)), IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc 0 Θ,
           metricDerivNormSupOn K p ((Q (ρ i)).val.metric t) (Q'.val.metric t)
-            StandardCap.metric < e := by
+            Geometry.Neck.StandardCap.metric < e := by
   set T : ℝ := (max Θ 0 + 1) / 2
   have hT : 0 < T := by positivity
   have hΘT : Θ < T := by
@@ -48,7 +48,7 @@ theorem StandardSolution.exists_subseq_tendsto_restrictOpen {Θ : ℝ} (hΘ : Θ
         ∀ K : Set U, IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e →
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc 0 Θ,
           metricDerivNormSupOn K p (((Q (ρ i)).val.metric t).restrictOpen U)
-            ((Q'.val.metric t).restrictOpen U) (StandardCap.metric.restrictOpen U) < e := by
+            ((Q'.val.metric t).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U) < e := by
   obtain ⟨ρ, hρ, Q', hconv⟩ := StandardSolution.exists_subseq_tendsto_on_compact hΘ Q
   refine ⟨ρ, hρ, Q', fun U _ K hK p e he => ?_⟩
   obtain ⟨j, hj⟩ := hconv (Subtype.val '' K) (hK.image continuous_subtype_val) p e he
@@ -64,7 +64,7 @@ theorem StandardSolution.exists_subseq_tendsto {Θ : ℝ} (hΘ : Θ < 1)
           metricDerivNormSupOn K p
             (((Q (ρ i)).val.metric t).restrictOpen (standardCapWindow D))
             ((Q'.val.metric t).restrictOpen (standardCapWindow D))
-            (StandardCap.metric.restrictOpen (standardCapWindow D)) < e := by
+            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e := by
   obtain ⟨ρ, hρ, Q', hconv⟩ := StandardSolution.exists_subseq_tendsto_restrictOpen hΘ Q
   exact ⟨ρ, hρ, Q', fun D => hconv (standardCapWindow D)⟩
 

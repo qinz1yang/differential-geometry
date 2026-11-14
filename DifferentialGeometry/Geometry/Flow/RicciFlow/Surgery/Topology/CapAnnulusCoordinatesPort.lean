@@ -70,35 +70,35 @@ private local instance :
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-def capSeamWidth : ℝ := min (standardCapL / 8) (1 / 8)
+def capSeamWidth : ℝ := min (Neck.StandardCap.standardCapL / 8) (1 / 8)
 
 theorem capSeamWidth_pos : 0 < capSeamWidth := by
   apply lt_min
   · exact div_pos (by
-      rw [standardCapL_eq_transitionEnd]
+      rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
       exact StandardCap.transitionEnd_pos) (by norm_num)
   · norm_num
 
-theorem capSeamWidth_le_radius : capSeamWidth ≤ standardCapL / 8 := min_le_left _ _
+theorem capSeamWidth_le_radius : capSeamWidth ≤ Neck.StandardCap.standardCapL / 8 := min_le_left _ _
 
 theorem capSeamWidth_le_one : capSeamWidth ≤ 1 / 8 := min_le_right _ _
 
 def capSeamAnnulus : Set ThreeSpace :=
-  {x | standardCapL - 2 * capSeamWidth ≤ ‖x‖ ∧
-    ‖x‖ ≤ standardCapL + 2 * capSeamWidth}
+  {x | Neck.StandardCap.standardCapL - 2 * capSeamWidth ≤ ‖x‖ ∧
+    ‖x‖ ≤ Neck.StandardCap.standardCapL + 2 * capSeamWidth}
 
 def capRadialCoordinates (x : ThreeSpace) : NeckCylinder :=
   (sphereDirection (Classical.choice (inferInstance : Nonempty (Sphere 2))) x,
-    ‖x‖ - standardCapL)
+    ‖x‖ - Neck.StandardCap.standardCapL)
 
 theorem capRadialCoordinates_pos_smul (y : Sphere 2) {r : ℝ} (hr : 0 < r) :
-    capRadialCoordinates (r • (y : ThreeSpace)) = (y, r - standardCapL) := by
+    capRadialCoordinates (r • (y : ThreeSpace)) = (y, r - Neck.StandardCap.standardCapL) := by
   simp only [capRadialCoordinates, sphereDirection_pos_smul _ _ hr,
     norm_smul, Real.norm_eq_abs, abs_of_pos hr, norm_eq_of_mem_sphere, mul_one]
 
 theorem capSeamAnnulus_ne_zero {x : ThreeSpace} (hx : x ∈ capSeamAnnulus) : x ≠ 0 := by
-  have hL : 0 < standardCapL := by
-    rw [standardCapL_eq_transitionEnd]
+  have hL : 0 < Neck.StandardCap.standardCapL := by
+    rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
     exact StandardCap.transitionEnd_pos
   apply norm_pos_iff.mp
   have ha := capSeamWidth_le_radius
@@ -107,7 +107,7 @@ theorem capSeamAnnulus_ne_zero {x : ThreeSpace} (hx : x ∈ capSeamAnnulus) : x 
 
 theorem isCompact_capSeamAnnulus : IsCompact capSeamAnnulus := by
   apply (isCompact_closedBall (0 : ThreeSpace)
-    (standardCapL + 2 * capSeamWidth)).of_isClosed_subset
+    (Neck.StandardCap.standardCapL + 2 * capSeamWidth)).of_isClosed_subset
   · exact (isClosed_le continuous_const continuous_norm).inter
       (isClosed_le continuous_norm continuous_const)
   · intro x hx
@@ -116,7 +116,7 @@ theorem isCompact_capSeamAnnulus : IsCompact capSeamAnnulus := by
 theorem capRadialCoordinates_smooth :
     ContMDiffOn ThreeModel NeckCylinderModel ∞ capRadialCoordinates ({0}ᶜ : Set ThreeSpace) := by
   have hn : ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞
-      (fun x : ThreeSpace => ‖x‖ - standardCapL) ({0}ᶜ : Set ThreeSpace) := by
+      (fun x : ThreeSpace => ‖x‖ - Neck.StandardCap.standardCapL) ({0}ᶜ : Set ThreeSpace) := by
     intro x hx
     exact ((contDiffAt_norm ℝ (show x ≠ 0 from hx)).sub contDiffAt_const).contMDiffAt.contMDiffWithinAt
   exact (contMDiffOn_sphereDirection (E := ThreeSpace) (n := 2)

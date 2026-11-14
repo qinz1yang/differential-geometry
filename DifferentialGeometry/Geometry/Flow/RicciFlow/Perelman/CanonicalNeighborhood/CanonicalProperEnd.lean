@@ -30,7 +30,7 @@ open scoped Classical in
 private theorem canonical_frontier_step
     (W : NeckFrontierState (S.base.metric t) eps ι)
     (hconn : IsPreconnected (interior (NeckFrontierState.region W)))
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepscap : eps ≤ 1 / 8646)
     (i : ι) (hi : i ∈ (NeckFrontierState.alive W))
@@ -105,7 +105,7 @@ private theorem canonical_frontier_step
 private theorem canonical_scheduled_frontier_process [NoncompactSpace M]
     (W₀ : NeckFrontierState (S.base.metric t) eps ι) (schedule : ℕ → ι)
     (hconn : IsPreconnected (interior (NeckFrontierState.region W₀)))
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepscap : eps ≤ 1 / 8646)
     (anchor : M) (ha : anchor ∈ NeckFrontierState.region W₀)
@@ -190,7 +190,7 @@ private theorem canonical_scheduled_frontier_process [NoncompactSpace M]
 private theorem canonical_frontier_process [NoncompactSpace M]
     (W₀ : NeckFrontierState (S.base.metric t) eps ι)
     (hconn : IsPreconnected (interior (NeckFrontierState.region W₀)))
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepscap : eps ≤ 1 / 8646)
     (anchor : M) (ha : anchor ∈ NeckFrontierState.region W₀)
@@ -224,7 +224,7 @@ private theorem canonical_frontier_process [NoncompactSpace M]
 private theorem canonical_fair_frontier_process [NoncompactSpace M]
     (W₀ : NeckFrontierState (S.base.metric t) eps ι)
     (hconn : IsPreconnected (interior (NeckFrontierState.region W₀)))
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepscap : eps ≤ 1 / 8646)
     (anchor : M) (ha : anchor ∈ NeckFrontierState.region W₀)
@@ -311,10 +311,10 @@ theorem exists_spatial_neck_proper_end_of_canonical_witnesses_tolerance :
                 P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆
                   nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
   classical
-  let eta₁ := Classical.choose (exists_spatial_neck_level_graph_tolerance.{u})
+  let eta₁ := Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})
   let eta₂ := Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v})
   have heta₁ : 0 < eta₁ :=
-    (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).1
+    (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).1
   have heta₂ : 0 < eta₂ :=
     (Classical.choose_spec (exists_spatial_neck_finite_frontier_step_tolerance.{u, v})).1
   refine ⟨min eta₁ (min eta₂ (1 / 156000)),
@@ -384,10 +384,10 @@ theorem exists_spatial_neck_saved_end_decomposition_of_canonical_witnesses_toler
             frontier K = ⋃ i, range (fun z => Θ i (z, 0)) ∧
             K ∪ (⋃ i, Θ i '' (univ ×ˢ Ici (0 : ℝ))) = univ := by
   classical
-  let eta₁ := Classical.choose (exists_spatial_neck_level_graph_tolerance.{u})
+  let eta₁ := Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})
   let eta₂ := Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v})
   have heta₁ : 0 < eta₁ :=
-    (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).1
+    (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).1
   have heta₂ : 0 < eta₂ :=
     (Classical.choose_spec (exists_spatial_neck_finite_frontier_step_tolerance.{u, v})).1
   refine ⟨min eta₁ (min eta₂ (1 / 156000)),

@@ -13,7 +13,6 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
@@ -27,23 +26,23 @@ theorem fixedPullback_inverse_eq (H : FiniteVolumeHyperbolicModel.{u})
       (diffImage H e U))
     (hinj : ∀ y ∈ diffImage H e U,
       Function.Injective (mfderiv (𝓡 3) (𝓡 3) (e.symm : H.Carrier → H.Carrier) y)) :
-    fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
+    Convergence.fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
         (pullbackRestrict H (scaleMetric (I := 𝓡 3) 1 one_pos H.metric)
           (e.symm : H.Carrier → H.Carrier) (diffImage H e U) hf hinj) =
       H.metric.restrictOpen U := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [fixedDomainPullbackMetric_inner]
+  rw [Convergence.fixedDomainPullbackMetric_inner]
   have hR := SmoothRiemannianMetric.pullbackOfImmersion_inner (I := 𝓡 3)
     (scaleMetric (I := 𝓡 3) 1 one_pos H.metric)
     (fun z : diffImage H e U => (e.symm : H.Carrier → H.Carrier) z)
-    (contMDiff_restrict _ _ hf)
+    (Pullback.contMDiff_restrict _ _ hf)
     (fun z => immersion_restrict_inj H _ _ hf hinj z) ⟨e x, x, x.2, rfl⟩
     (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x v)
     (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x w)
-  have e1 := mfderiv_comp_val (e.symm : H.Carrier → H.Carrier) (diffImage H e U) hf
+  have e1 := Pullback.mfderiv_comp_val (e.symm : H.Carrier → H.Carrier) (diffImage H e U) hf
     ⟨e x, x, x.2, rfl⟩ (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x v)
-  have e2 := mfderiv_comp_val (e.symm : H.Carrier → H.Carrier) (diffImage H e U) hf
+  have e2 := Pullback.mfderiv_comp_val (e.symm : H.Carrier → H.Carrier) (diffImage H e U) hf
     ⟨e x, x, x.2, rfl⟩ (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x w)
   refine hR.trans ((congrArg₂ (fun a b => (scaleMetric (I := 𝓡 3) 1 one_pos H.metric).inner
     (e.symm (e x)) a b) e1 e2).trans ?_)
@@ -98,7 +97,7 @@ theorem ckErr_inverse (H : FiniteVolumeHyperbolicModel.{u}) (U : Opens H.Carrier
         rw [hz, Real.sqrt_zero]
       rw [h0]; exact hδ)
     (fun y r hr => by
-      rw [← hid, hK, metricDerivNorm_fixedDomainPullback e U (diffImage H e U)
+      rw [← hid, hK, Convergence.metricDerivNorm_fixedDomainPullback e U (diffImage H e U)
         (subset_diffImage H e U) _ _ _ r y,
         ← metricPullbackError_eq_metricDerivNorm H H.metric 1 one_pos (e.symm : H.Carrier → H.Carrier)
           (diffImage H e U) hf hinjf r ⟨e y, y, y.2, rfl⟩]

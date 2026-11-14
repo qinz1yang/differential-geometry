@@ -43,21 +43,21 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
           ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
             metricDerivNorm m (localPullMetric (scaleMetric lam hlam g) Ξ hΞ)
               ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-              (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
+              (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
     (hP3 : ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3)))
         (g : SmoothRiemannianMetric (𝓡 3) U), ∀ τ ∈ Icc (0 : ℝ) (1 / 2), ∀ x : U,
         (∀ j : ℕ, j ≤ 2 → metricDerivNorm j g ((Q.val.metric τ).restrictOpen U)
-          (StandardCap.metric.restrictOpen U) x ≤ η₃) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ η₃) →
         1 / 2 ≤ metricScalarAt g x ∧ metricScalarAt g x ≤ Cup ∧
         ∀ v : TangentSpace (𝓡 3) x,
-          (StandardCap.metric.restrictOpen U).inner x v v ≤ Lc ^ 2 * g.inner x v v)
+          (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v ≤ Lc ^ 2 * g.inner x v v)
     (z x : M) (hz : metricScalarAt g z ≤ A * Rn)
     (hzx : riemannianEDistOf g z x < ENNReal.ofReal (D / Real.sqrt Rn)) :
     metricScalarAt g x ≤ A * (QB + 2 * Cup + 1) * Rn := by
   let U : TopologicalSpace.Opens ThreeSpace := standardCapWindow D₂
   have hr0 : 0 < r := lt_of_le_of_lt (by positivity) hr
   refine DifferentialGeometry.PDE.RicciFlow.scalar_le_of_capWindow_dichotomy
-    g CWP U StandardCap.metric (Rn := Rn) (A := A) (D := D) (QB := QB) (AB := AB)
+    g CWP U Geometry.Neck.StandardCap.metric (Rn := Rn) (A := A) (D := D) (QB := QB) (AB := AB)
     (D1 := D₁) (r := r) (eta3 := η₃) (Cup := Cup) (Lc := Lc)
     hRn hA hD hQB hCup hLc hAB hr ?_ ?_ z x hz hzx
   · exact hB3e
@@ -65,11 +65,11 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
     obtain ⟨Ξ, hΞ, z₀, hinj, hz₀, hnorm, lam, hlam, Q, τw, hτw, hcl⟩ := hP1 w hcw
     refine ⟨(Q.val.metric τw).restrictOpen U, Ξ, hΞ, z₀, hinj, hz₀, hnorm, ?_, ?_, ?_,
       lam, hlam, ?_⟩
-    · have h := StandardCap.isCompact_metric_closedBall z₀.val r.toNNReal
+    · have h := Geometry.Neck.StandardCap.isCompact_metric_closedBall z₀.val r.toNNReal
       simpa only [riemannianClosedBallOf, ENNReal.ofReal,
         Real.toNNReal_of_nonneg hr0.le] using h
     · intro y hy
-      have hd := (StandardCap.radial_difference_le_edist z₀.val y).trans hy
+      have hd := (Geometry.Neck.StandardCap.radial_difference_le_edist z₀.val y).trans hy
       have hab : |‖y‖ - ‖z₀.val‖| ≤ r :=
         (ENNReal.ofReal_le_ofReal_iff hr0.le).mp hd
       change ‖y‖ < D₂ + 1

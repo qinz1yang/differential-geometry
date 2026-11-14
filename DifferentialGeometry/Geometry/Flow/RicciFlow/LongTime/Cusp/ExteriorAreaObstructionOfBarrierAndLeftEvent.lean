@@ -41,7 +41,7 @@ theorem hcmp_of_window (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P 
   intro t₀ G D hG hD I hI ht₀I Φ hΦ hΦ₀ ε hε
   have hJ : IsOpen (I ∩ D.regular) := hI.inter D.regular_isOpen
   have ht₀J : t₀ ∈ I ∩ D.regular := ⟨ht₀I, mem_of_mem_nhds hD⟩
-  have h := eventually_comparison_of_window G D hG hJ.uniqueDiffOn
+  have h := Metric.Family.eventually_comparison_of_window G D hG hJ.uniqueDiffOn
     (fun t ht => D.regular_subset ht.2) ht₀J (fun p => Φ p.1 p.2)
     (hΦ.mono (prod_mono inter_subset_left subset_rfl)) (fun x => by rw [hΦ₀]; rfl) hε
   rw [hJ.nhdsWithin_eq ht₀J] at h
@@ -68,7 +68,7 @@ theorem hrightE_of_window (M : PrescribedCuspMeridianTop cores) :
   obtain ⟨b, D, G, Φ, htb, -, hG, hIcoD, -, hG₀, -, -, hΦ, hΦ₀, hι⟩ :=
     window_data_right_of_no_event cores M.exterior M.model M.port M.loop M.transported
       M.prescribed hlt hb₁ hno
-  have hev := eventually_comparison_of_window G D hG (uniqueDiffOn_Ico t₀ b) hIcoD
+  have hev := Metric.Family.eventually_comparison_of_window G D hG (uniqueDiffOn_Ico t₀ b) hIcoD
     (left_mem_Ico.2 htb) (fun p => Φ p.1 p.2) hΦ (fun x => by rw [hΦ₀]; rfl) hε
   obtain ⟨η, hη, hball⟩ := Metric.mem_nhdsWithin_iff.1 hev
   refine ⟨min η (b - t₀), lt_min hη (by linarith), fun s hs hlo hhi => ?_⟩
@@ -125,12 +125,12 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_barrier_and_left_event_transp
           (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ), M.exterior.region t₀ = {x | ρ x ≤ 0} →
           let U : Opens (postStage F.observation t₀).Carrier :=
             ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-          let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => smoothCutoff a (ρ x)
+          let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => Metric.smoothCutoff a (ρ x)
           let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-            (cutoff_smooth a).contMDiff.comp hρ
+            (Metric.cutoff_smooth a).contMDiff.comp hρ
           let hU : ∀ x : (postStage F.observation t₀).Carrier, x ∈ U ↔ 0 < δ x :=
-            fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
-          let G := canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
+            fun x => (Metric.smoothCutoff_pos_iff ha (ρ x)).symm
+          let G := Metric.canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
           let ι : C(U, (postStage F.observation t₀).Carrier) :=
             ⟨Subtype.val, continuous_subtype_val⟩
           ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -141,7 +141,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_barrier_and_left_event_transp
             DiskWeakJordanTrace (M.transported t₀ ht₀) (ι.comp q) →
             (∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
               G.inner y = ((postMetric F.observation t₀).restrictOpen U).inner y ∧
-                barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
+                Metric.barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
                   ρ (y : (postStage F.observation t₀).Carrier)) →
             ∀ (v : C(closedDisk, U)) (Q : ℂ → U) (φ : ℝ → ℝ),
               (v = q ∨ v = q.comp ⟨diskReflection, diskReflection.continuous⟩) →
@@ -216,12 +216,12 @@ theorem hasExteriorAreaObstructionAfter_of_barrier_and_left_event_transport
           (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ), M.exterior.region t₀ = {x | ρ x ≤ 0} →
           let U : Opens (postStage F.observation t₀).Carrier :=
             ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-          let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => smoothCutoff a (ρ x)
+          let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => Metric.smoothCutoff a (ρ x)
           let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-            (cutoff_smooth a).contMDiff.comp hρ
+            (Metric.cutoff_smooth a).contMDiff.comp hρ
           let hU : ∀ x : (postStage F.observation t₀).Carrier, x ∈ U ↔ 0 < δ x :=
-            fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
-          let G := canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
+            fun x => (Metric.smoothCutoff_pos_iff ha (ρ x)).symm
+          let G := Metric.canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
           let ι : C(U, (postStage F.observation t₀).Carrier) :=
             ⟨Subtype.val, continuous_subtype_val⟩
           ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -232,7 +232,7 @@ theorem hasExteriorAreaObstructionAfter_of_barrier_and_left_event_transport
             DiskWeakJordanTrace (M.transported t₀ ht₀) (ι.comp q) →
             (∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
               G.inner y = ((postMetric F.observation t₀).restrictOpen U).inner y ∧
-                barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
+                Metric.barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
                   ρ (y : (postStage F.observation t₀).Carrier)) →
             ∀ (v : C(closedDisk, U)) (Q : ℂ → U) (φ : ℝ → ℝ),
               (v = q ∨ v = q.comp ⟨diskReflection, diskReflection.continuous⟩) →

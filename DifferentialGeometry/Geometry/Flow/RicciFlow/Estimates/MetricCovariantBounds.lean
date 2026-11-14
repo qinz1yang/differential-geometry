@@ -92,7 +92,7 @@ theorem metricCovOrderBound_stage_closed {D : RealTimeInterval} [I.Boundaryless]
   intro t ht x hx
   let u := fun s => metricCovDerivNorm N (S.base.metric s) gRef x ^ 2
   have hu : ContinuousOn u (Icc 0 T) := by
-    have hh := metricCovDerivNorm_joint_continuousOn S.base.metric (Icc 0 T) hgram gRef N
+    have hh := Geometry.Metric.Convergence.metricCovDerivNorm_joint_continuousOn S.base.metric (Icc 0 T) hgram gRef N
     exact (hh.comp (continuous_id.prodMk continuous_const).continuousOn
       (fun _ hs => ⟨hs, mem_univ x⟩)).pow 2
   have hα : 0 < metricCovOrderEvolutionAlpha C := by

@@ -273,10 +273,10 @@ theorem retained_meets_protected_anti_protectedRadius {ρ₁ ρ₂ : ℝ} (h₁ 
   exact ⟨x, hx, hmk, hsc.trans hinv⟩
 
 def twoBallRetainedCutCap :
-    CutCapTopology TubeDomain (ThreeBall ⊕ ThreeBall) PEmpty (ThreeBall ⊕ ThreeBall) where
+    CutCapTopology TubeDomain (Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) PEmpty (Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) where
   tubes := cylinderTubeSystem
   capping := twoBallCapping
-  presentation := (Homeomorph.sumEmpty (ThreeBall ⊕ ThreeBall) PEmpty).symm
+  presentation := (Homeomorph.sumEmpty (Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) PEmpty).symm
   nontrivial := Or.inl ⟨PUnit.unit⟩
 
 theorem twoBallRetainedCutCap_retainedCore_eq_univ :

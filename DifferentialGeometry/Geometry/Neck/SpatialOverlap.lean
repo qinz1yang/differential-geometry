@@ -46,7 +46,7 @@ private theorem exists_uniform_closed_slab_radius :
           ∀ z ∈ univ ×ˢ Icc (-1 : ℝ) 1,
             riemannianEDistOf (scaleMetric (metricScalarAt g p) nk.Q_pos g)
               p (nk.map z) ≤ ENNReal.ofReal R := by
-  obtain ⟨R, hR, hbound⟩ := exists_uniform_spatial_neck_image_radius.{u}
+  obtain ⟨R, hR, hbound⟩ := Geometry.Neck.exists_uniform_spatial_neck_image_radius.{u}
     (by norm_num : (0 : ℝ) < 1 / 32) (by norm_num : (1 / 32 : ℝ) < 1 / 2)
   refine ⟨R, hR, ?_⟩
   intro M _ _ _ g p eps heps nk z hz

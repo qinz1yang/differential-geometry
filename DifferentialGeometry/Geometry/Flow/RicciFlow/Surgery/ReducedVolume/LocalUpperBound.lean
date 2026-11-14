@@ -34,7 +34,7 @@ private local instance : BorelSpace ThreeSpace := ⟨rfl⟩
 theorem historyReducedVolumeLocalUpperBound_holds :
     HistoryReducedVolumeLocalUpperBound.{u} := by
   refine ⟨(4 * Real.pi) ^ (-(3 : ℝ) / 2) * Real.exp 36, by positivity, fun η hη => ?_⟩
-  obtain ⟨R, -, htail⟩ := exists_uniform_tail_gaussian_metric.{u} (ENNReal.ofReal η)
+  obtain ⟨R, -, htail⟩ := Geometry.Metric.exists_uniform_tail_gaussian_metric.{u} (ENNReal.ofReal η)
     (ENNReal.ofReal_pos.mpr hη)
   obtain ⟨σ, hσ, hσ1, hcore⟩ :=
     ObservedHistory.exists_lintegral_image_historyMinDomain_core_le.{u} R

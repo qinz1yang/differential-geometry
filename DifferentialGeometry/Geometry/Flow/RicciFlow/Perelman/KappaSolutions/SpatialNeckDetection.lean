@@ -161,13 +161,13 @@ theorem pointedCylinderLimit_eventually_spatialNeckWitness
     change Phi.map k (e (Psi (yStar, 0))) = _
     rw [cylinderAxialScale_central, hmarked]
     exact Phi.basepoint_map k
-  let gk := immersionInducedMetric (X.obj (subseq k)).metric hf.isImmersion
+  let gk := Geometry.Metric.immersionInducedMetric (X.obj (subseq k)).metric hf.isImmersion
   have hnormalized : spatialNeckNormalizedMetric (X.obj (subseq k)).metric
         (X.obj (subseq k)).basepoint hR hf = scaleMetric (1 / 2) (by norm_num) gk := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     rw [spatialNeckNormalizedMetric_inner, spatialNeckScale_inv_sq _ _ hR, hscalar,
-      scaleMetric_inner, immersionInducedMetric_inner]
+      scaleMetric_inner, Geometry.Metric.immersionInducedMetric_inner]
   have hscaled : metricDerivNormSupOn (I := SpatialNeckCylinderModel)
       (spatialNeckClosedCore epsilon) p
       (scaleMetric (1 / 2) (by norm_num) gk)

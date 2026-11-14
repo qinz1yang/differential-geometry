@@ -139,7 +139,7 @@ theorem contMDiff_quotientAxisRadialFlow :
   let _ := OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) Γ hΓ
   have hq : IsLocalDiffeomorph I I ∞ (q : HUpper (m + 1) → Q) :=
     MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul I
-  have hqp := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.isLocalDiffeomorph_prod_real q hq
+  have hqp := Topology.Manifold.isLocalDiffeomorph_prod_real q hq
   apply hqp.contMDiff_of_comp_of_surjective
     (show Function.Surjective (fun z : HUpper (m + 1) × ℝ => (q z.1, z.2)) from by
       rintro ⟨y, t⟩

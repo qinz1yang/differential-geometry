@@ -61,7 +61,7 @@ private theorem exists_backwardPointTrace_or_recent_presented_cap_of_nonnegative
     (S : ∀ j : Fin H.eventCount, j.succ ≤ last →
       ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed D m ε b)
     (hcap : ∀ j : Fin H.eventCount, ∀ hl : j.succ ≤ last,
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         (S j hl b).neck.scale / 2 ≤
           metricScalarAt (S j hl b).witness.metric ((S j hl b).witness.cap z)) :
     ∃ (first : Fin (H.eventCount + 1)) (hle : first ≤ last),
@@ -69,7 +69,7 @@ private theorem exists_backwardPointTrace_or_recent_presented_cap_of_nonnegative
       (Nonempty (BackwardPointTrace H first last hle x.val) ∨
       ∃ (j : Fin H.eventCount) (_ : first ≤ j.castSucc) (hl : j.succ ≤ last)
         (A : BackwardPointTrace H j.succ last hl x.val)
-        (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) =
             Sum.inl (A.point j.succ le_rfl hl) ∧
@@ -118,7 +118,7 @@ theorem exists_fixed_window_trace_subsequence_or_presented_cap_sequence_with_van
     (records : ∀ i j, GeometricCutoffRecord (H i) j (parameters i))
     (haccuracy : Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0))
     (hcap : ∀ i j, j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric
             (((records i j).static b).witness.cap z)) :
@@ -133,7 +133,7 @@ theorem exists_fixed_window_trace_subsequence_or_presented_cap_sequence_with_van
           (A : ∀ i, BackwardPointTrace (H (φ i)) (event i).succ (last (φ i))
             (hlast i) (x (φ i)).val)
           (boundary : ∀ i, ((H (φ i)).event (event i)).RetainedBoundaryIndex)
-          (z : ℕ → ThreeBall),
+          (z : ℕ → Topology.Manifold.ThreeBall),
           (∀ i, ((H (φ i)).event (event i)).transition.trace.presentation
             (((H (φ i)).event (event i)).transition.trace.capping.cap (boundary i).val (z i)) =
               Sum.inl ((A i).point (event i).succ le_rfl (hlast i))) ∧
@@ -226,7 +226,7 @@ theorem exists_trace_subsequence_or_presented_cap_sequence_of_scalar_tendsto_atT
     (records : ∀ i j, GeometricCutoffRecord (H i) j (parameters i))
     (haccuracy : Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0))
     (hcap : ∀ i j, j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric
             (((records i j).static b).witness.cap z)) :
@@ -241,7 +241,7 @@ theorem exists_trace_subsequence_or_presented_cap_sequence_of_scalar_tendsto_atT
           (A : ∀ i, BackwardPointTrace (H (φ i)) (event i).succ (last (φ i))
             (hlast i) (x (φ i)).val)
           (boundary : ∀ i, ((H (φ i)).event (event i)).RetainedBoundaryIndex)
-          (z : ℕ → ThreeBall),
+          (z : ℕ → Topology.Manifold.ThreeBall),
           (∀ i, ((H (φ i)).event (event i)).transition.trace.presentation
             (((H (φ i)).event (event i)).transition.trace.capping.cap (boundary i).val (z i)) =
               Sum.inl ((A i).point (event i).succ le_rfl (hlast i))) ∧
@@ -352,7 +352,7 @@ private theorem exists_canonical_cap_scalar_first_failure_exclusion
       (∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (time i), q₀ i < (A i).flow.scalar t x →
         |derivWithin (fun v => (A i).flow.scalar v x) (Iic t) t| ≤ C * (A i).flow.scalar t x ^ 2) →
       (∀ i, age i ≤ η) → Tendsto age atTop (𝓝 0) →
-      ∀ (z : ℕ → ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
+      ∀ (z : ℕ → Topology.Manifold.ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
         (trace : ∀ i, BackwardPointTrace (H i) (event i).succ (last i) (hle i) (x i)),
       (∀ i, (trace i).point (event i).succ le_rfl (hle i) =
         (cap i).inclusion ((cap i).witness.cap (z i))) →
@@ -416,7 +416,7 @@ private theorem cap_scale_tendsto_atTop_of_terminal_scalar_tendsto
     (parameters : ℕ → CutoffParameters)
     (records : ∀ i j, GeometricCutoffRecord (H i) j (parameters i))
     (event : ∀ i, Fin (H i).eventCount) (hl : ∀ i, (event i).succ ≤ last i)
-    (boundary : ∀ i, ((H i).event (event i)).RetainedBoundaryIndex) (z : ℕ → ThreeBall)
+    (boundary : ∀ i, ((H i).event (event i)).RetainedBoundaryIndex) (z : ℕ → Topology.Manifold.ThreeBall)
     (trace : ∀ i, BackwardPointTrace (H i) (event i).succ (last i) (hl i) (x i).val)
     (hbirth : ∀ i, (trace i).point (event i).succ le_rfl (hl i) =
       ((records i (event i)).static (boundary i)).inclusion
@@ -506,7 +506,7 @@ private theorem exists_canonical_cap_scalar_contact_exclusion_of_high_curvature
       (∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (time i), q₀ < (A i).flow.scalar t x →
         |derivWithin (fun v => (A i).flow.scalar v x) (Iic t) t| ≤ C * (A i).flow.scalar t x ^ 2) →
       Tendsto age atTop (𝓝 0) →
-      ∀ (z : ℕ → ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
+      ∀ (z : ℕ → Topology.Manifold.ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
         (trace : ∀ i, BackwardPointTrace (H i) (event i).succ (last i) (hle i) (x i)),
       (∀ i, (trace i).point (event i).succ le_rfl (hle i) =
         (cap i).inclusion ((cap i).witness.cap (z i))) →
@@ -607,7 +607,7 @@ theorem exists_fixed_backward_window_at_scalar_derivative_contact
       (∀ i, D + 1 ≤ (parameters i).modelRadius) →
       (∀ i, max ⌈eps⁻¹⌉₊ N + 2 ≤ (parameters i).modelOrder) →
       Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) →
-      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric (((records i j).static b).witness.cap z)) →
       ∀ q₀ a₀ a : ℝ, 0 < q₀ → 0 < a₀ → 0 < a →
@@ -723,7 +723,7 @@ private theorem exists_scalar_derivative_contact_exclusion_near_high_curvature_c
       (∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (time i), q₀ < (A i).flow.scalar t x →
         |derivWithin (fun v => (A i).flow.scalar v x) (Iic t) t| ≤ C * (A i).flow.scalar t x ^ 2) →
       Tendsto age atTop (𝓝 0) →
-      ∀ (z : ℕ → ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
+      ∀ (z : ℕ → Topology.Manifold.ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
         (trace : ∀ i, BackwardPointTrace (H i) (event i).succ (last i) (hle i) (x i)),
       (∀ i, (trace i).point (event i).succ le_rfl (hle i) =
         (cap i).inclusion ((cap i).witness.cap (z i))) →
@@ -840,7 +840,7 @@ private theorem exists_backward_traces_on_set_or_recent_presented_cap_of_nonnega
     (S : ∀ j : Fin H.eventCount, j.succ ≤ last →
       ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed D m ε b)
     (hcap : ∀ j : Fin H.eventCount, ∀ hl : j.succ ≤ last,
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         (S j hl b).neck.scale / 2 ≤
           metricScalarAt (S j hl b).witness.metric ((S j hl b).witness.cap z)) :
     ∃ (first : Fin (H.eventCount + 1)) (hle : first ≤ last),
@@ -848,7 +848,7 @@ private theorem exists_backward_traces_on_set_or_recent_presented_cap_of_nonnega
       ((∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val)) ∨
       ∃ x : G.terminalRegularOpen, x ∈ K ∧ ∃ (j : Fin H.eventCount) (_ : first ≤ j.castSucc) (hl : j.succ ≤ last)
         (A : BackwardPointTrace H j.succ last hl x.val)
-        (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) =
             Sum.inl (A.point j.succ le_rfl hl) ∧
@@ -904,7 +904,7 @@ theorem exists_fixed_window_traces_on_sets_subsequence_or_presented_cap_sequence
     (records : ∀ i j, GeometricCutoffRecord (H i) j (parameters i))
     (haccuracy : Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0))
     (hcap : ∀ i j, j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric
             (((records i j).static b).witness.cap z)) :
@@ -920,7 +920,7 @@ theorem exists_fixed_window_traces_on_sets_subsequence_or_presented_cap_sequence
           (A : ∀ i, BackwardPointTrace (H (φ i)) (event i).succ (last (φ i))
             (hlast i) (x i).val)
           (boundary : ∀ i, ((H (φ i)).event (event i)).RetainedBoundaryIndex)
-          (z : ℕ → ThreeBall),
+          (z : ℕ → Topology.Manifold.ThreeBall),
           (∀ i, ((H (φ i)).event (event i)).transition.trace.presentation
             (((H (φ i)).event (event i)).transition.trace.capping.cap (boundary i).val (z i)) =
               Sum.inl ((A i).point (event i).succ le_rfl (hlast i))) ∧
@@ -1021,7 +1021,7 @@ theorem exists_traces_on_sets_subsequence_or_presented_cap_sequence_of_scale_ten
     (records : ∀ i j, GeometricCutoffRecord (H i) j (parameters i))
     (haccuracy : Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0))
     (hcap : ∀ i j, j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric
             (((records i j).static b).witness.cap z)) :
@@ -1037,7 +1037,7 @@ theorem exists_traces_on_sets_subsequence_or_presented_cap_sequence_of_scale_ten
           (A : ∀ i, BackwardPointTrace (H (φ i)) (event i).succ (last (φ i))
             (hlast i) (x i).val)
           (boundary : ∀ i, ((H (φ i)).event (event i)).RetainedBoundaryIndex)
-          (z : ℕ → ThreeBall),
+          (z : ℕ → Topology.Manifold.ThreeBall),
           (∀ i, ((H (φ i)).event (event i)).transition.trace.presentation
             (((H (φ i)).event (event i)).transition.trace.capping.cap (boundary i).val (z i)) =
               Sum.inl ((A i).point (event i).succ le_rfl (hlast i))) ∧
@@ -1119,7 +1119,7 @@ theorem exists_fixed_backward_window_on_ball_at_scalar_derivative_contact
       (∀ i, D + 1 ≤ (parameters i).modelRadius) →
       (∀ i, max ⌈eps⁻¹⌉₊ N + 2 ≤ (parameters i).modelOrder) →
       Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) →
-      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric (((records i j).static b).witness.cap z)) →
       ∀ q₀ a₀ a : ℝ, 0 < q₀ → 0 < a₀ → 0 < a →
@@ -1294,7 +1294,7 @@ private theorem exists_uniform_scalar_derivative_contact_exclusion_near_high_cur
       (∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (time i), q₀ < (A i).flow.scalar t x →
         |derivWithin (fun v => (A i).flow.scalar v x) (Iic t) t| ≤ C * (A i).flow.scalar t x ^ 2) →
       Tendsto age atTop (𝓝 0) →
-      ∀ (z : ℕ → ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
+      ∀ (z : ℕ → Topology.Manifold.ThreeBall) (x : ∀ i, ((H i).stage (last i)).Carrier)
         (trace : ∀ i, BackwardPointTrace (H i) (event i).succ (last i) (hle i) (x i)),
       (∀ i, (trace i).point (event i).succ le_rfl (hle i) =
         (cap i).inclusion ((cap i).witness.cap (z i))) →
@@ -1405,7 +1405,7 @@ private theorem exists_fixed_backward_window_on_bounded_scalar_ball_at_scalar_de
       (∀ i, D + 1 ≤ (parameters i).modelRadius) →
       (∀ i, max ⌈eps⁻¹⌉₊ N + 2 ≤ (parameters i).modelOrder) →
       Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) →
-      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric (((records i j).static b).witness.cap z)) →
       ∀ q₀ a₀ a : ℝ, 0 < q₀ → 0 < a₀ → 0 < a →
@@ -1567,7 +1567,7 @@ private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_cont
       (∀ i, D + 1 ≤ (parameters i).modelRadius) →
       (∀ i, max ⌈eps⁻¹⌉₊ N + 2 ≤ (parameters i).modelOrder) →
       Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) →
-      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric (((records i j).static b).witness.cap z)) →
       ∀ q₀ a₀ a : ℝ, 0 < q₀ → 0 < a₀ → 0 < a →
@@ -1675,7 +1675,7 @@ theorem exists_eventually_backward_window_on_bounded_scalar_ball_at_scalar_deriv
       (∀ i, D + 1 ≤ (parameters i).modelRadius) →
       (∀ i, max ⌈eps⁻¹⌉₊ N + 2 ≤ (parameters i).modelOrder) →
       Tendsto (fun i => (parameters i).modelAccuracy) atTop (𝓝 0) →
-      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      (∀ i j, j.succ ≤ last i → ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤
           metricScalarAt ((records i j).static b).witness.metric (((records i j).static b).witness.cap z)) →
       ∀ q₀ a₀ a : ℝ, 0 < q₀ → 0 < a₀ → 0 < a →

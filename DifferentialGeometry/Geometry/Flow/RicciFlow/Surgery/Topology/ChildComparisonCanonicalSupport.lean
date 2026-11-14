@@ -31,13 +31,13 @@ theorem rfs_collapse_degree_of_canonicalComparisonSupport
     (hSC : ∀ p : ConnectedComponents (H.stage i.castSucc).Carrier,
       SimplyConnectedSpace ((H.stage i.castSucc).component p).Carrier)
     (c : ConnectedComponents (H.stage i.succ).Carrier)
-    (a : IntegralHomology (G.Parent c).Carrier 3) (b : IntegralHomology (G.Child c).Carrier 3)
+    (a : Topology.IntegralHomology (G.Parent c).Carrier 3) (b : Topology.IntegralHomology (G.Child c).Carrier 3)
     {k : ℤ}
     (hcollapse : G.LocalTerminalEDistComparison (G.canonicalComparisonSupport hSC))
-    (hmap : integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap a
+    (hmap : Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap a
       = k • b)
-    (hgen : ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-      φ (integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap a)
+    (hgen : ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+      φ (Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap a)
         = 1)
     (hk : 0 < k) :
     (G.canonicalComparisonSupport hSC c).LocalTerminalLengthControl
@@ -49,7 +49,7 @@ theorem rfs_collapse_degree_of_canonicalComparisonSupport
       (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap
           (G.transition.childCoreIntoParent c x) =
         G.transition.childCoreInclusion c x) ∧
-    integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap a = b ∧
+    Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap a = b ∧
     Function.Surjective (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap :=
   rfs_collapse_degree_of_localTerminalEDistComparison
     (G.canonicalComparisonSupport hSC) a b hcollapse hmap hgen hk
@@ -58,16 +58,16 @@ theorem canonicalComparisonSupport_map_eq
     (hSC : ∀ p : ConnectedComponents (H.stage i.castSucc).Carrier,
       SimplyConnectedSpace ((H.stage i.castSucc).component p).Carrier)
     (c : ConnectedComponents (H.stage i.succ).Carrier)
-    (a : IntegralHomology (G.Parent c).Carrier 3) (b : IntegralHomology (G.Child c).Carrier 3)
+    (a : Topology.IntegralHomology (G.Parent c).Carrier 3) (b : Topology.IntegralHomology (G.Child c).Carrier 3)
     {k : ℤ}
     (hcollapse : G.LocalTerminalEDistComparison (G.canonicalComparisonSupport hSC))
-    (hmap : integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap a
+    (hmap : Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap a
       = k • b)
-    (hgen : ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-      φ (integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap a)
+    (hgen : ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+      φ (Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap a)
         = 1)
     (hk : 0 < k) :
-    integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap a = b :=
+    Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap a = b :=
   (rfs_collapse_degree_of_canonicalComparisonSupport hSC c a b hcollapse hmap hgen hk).2.2.2.1
 
 end ComparisonSupport

@@ -133,7 +133,7 @@ private def TerminalStaticPresentation.Linked
           (TerminalStaticPresentation.witness S).window) x v)
         (mfderiv ThreeModel ThreeModel ((TerminalStaticPresentation.inclusion S).comp
           (TerminalStaticPresentation.witness S).window) x z)) ∧
-    (∀ z : ThreeBall, ∃ x : standardCapWindow D,
+    (∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow D,
       ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
       ((TerminalStaticPresentation.inclusion S).comp
         (TerminalStaticPresentation.witness S).window) x =

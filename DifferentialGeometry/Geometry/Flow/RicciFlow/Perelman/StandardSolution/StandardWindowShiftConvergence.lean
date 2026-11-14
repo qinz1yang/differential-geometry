@@ -124,18 +124,18 @@ theorem StandardSolution.eventually_shifted_window_metricDerivNormSupOn_lt
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc 0 Θ,
         metricDerivNormSupOn K p (((Q i).val.metric t).restrictOpen (standardCapWindow D))
           ((Q'.val.metric t).restrictOpen (standardCapWindow D))
-          (StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
     {T : ℕ → ℝ} (hTΘ : ∀ n, T n ≤ Θ) (hT : Tendsto T atTop (𝓝 T₀))
     {g : ℕ → ℝ → SmoothRiemannianMetric (𝓡 3) (standardCapWindow D)}
     (hclose : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ Icc 0 (T n), ∀ i ≤ p,
       ∀ v : standardCapWindow D, metricDerivNorm i (g n τ)
         (((Q n).val.metric τ).restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D)) v < e)
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e)
     {J : Set ℝ} (hJ : J ⊆ Icc a T₀) :
     ∀ K : Set (standardCapWindow D), IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e →
       ∀ᶠ n in atTop, ∀ σ ∈ J, metricDerivNormSupOn K p (g n (σ + (T n - T₀)))
         ((Q'.val.metric σ).restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D)) < e := by
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e := by
   intro K hK p e he
   have hT₀Θ : T₀ ≤ Θ := le_of_tendsto' hT hTΘ
   have hreg : Icc (a / 2) Θ ⊆ (lifetimeInterval Q'.val.lifetime Q'.val.lifetime_pos).regular := by
@@ -143,7 +143,7 @@ theorem StandardSolution.eventually_shifted_window_metricDerivNormSupOn_lt
     rw [mem_lifetimeInterval_regular, Q'.lifetime_eq_one]
     exact ⟨(half_pos ha).trans_le ht.1, ENNReal.ofReal_lt_one.mpr (ht.2.trans_lt hΘ)⟩
   obtain ⟨L, hL, hlip⟩ := exists_metric_time_lipschitz_constant_on_compact_regular
-    Q'.val.metric Q'.val.metricFamilySmoothOn hreg StandardCap.metric
+    Q'.val.metric Q'.val.metricFamilySmoothOn hreg Geometry.Neck.StandardCap.metric
     (hK.image continuous_subtype_val) p
   obtain ⟨j, hj⟩ := hQ K hK p (e / 4) (by positivity)
   have hδ : 0 < min (a / 2) (e / (4 * (L + 1))) := lt_min (half_pos ha) (by positivity)
@@ -172,18 +172,18 @@ theorem StandardSolution.eventually_shifted_window_metricDerivNormSupOn_lt
   have h2 := (derivNorm_le_sup hK hi _ _ _ hv).trans (hj n hnj _ hτΘ).le
   have h3 : metricDerivNorm i ((Q'.val.metric (σ + (T n - T₀))).restrictOpen (standardCapWindow D))
       ((Q'.val.metric σ).restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) v ≤ e / 4 := by
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v ≤ e / 4 := by
     rw [metricDerivNorm_restrictOpen]
     exact (hlip i hi _ hτreg σ hσreg v.val ⟨v, hv, rfl⟩).trans hLs
   have t1 := metricDerivNorm_triangle i (g n (σ + (T n - T₀)))
     (((Q n).val.metric (σ + (T n - T₀))).restrictOpen (standardCapWindow D))
     ((Q'.val.metric σ).restrictOpen (standardCapWindow D))
-    (StandardCap.metric.restrictOpen (standardCapWindow D)) v
+    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v
   have t2 := metricDerivNorm_triangle i
     (((Q n).val.metric (σ + (T n - T₀))).restrictOpen (standardCapWindow D))
     ((Q'.val.metric (σ + (T n - T₀))).restrictOpen (standardCapWindow D))
     ((Q'.val.metric σ).restrictOpen (standardCapWindow D))
-    (StandardCap.metric.restrictOpen (standardCapWindow D)) v
+    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v
   exact shifted_window_three_quarter_bound h1 h2 h3 t1 t2
 
 end DifferentialGeometry.RicciFlow

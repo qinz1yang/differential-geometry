@@ -23,7 +23,6 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Geometry.FlatSurface
 

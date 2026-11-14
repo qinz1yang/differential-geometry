@@ -234,7 +234,7 @@ def FullMetricConclusions (C : ℕ → ℝ) :
     ∀ (x : FullMetricConclusions.Cap), x.val ∈ deepRegion A → ∀ v z : TangentSpace (𝓡∂ 3) x,
       (scaleMetric (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) (d b).scalar_pos gRet).inner
         (cap x) (mfderiv (𝓡∂ 3) (𝓡 3) cap x v) (mfderiv (𝓡∂ 3) (𝓡 3) cap x z) =
-          (1 - Real.sqrt (c * precision b.val.1)) * metric.inner x.val
+          (1 - Real.sqrt (c * precision b.val.1)) * StandardCap.metric.inner x.val
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FullMetricConclusions.Cap → FullMetricConclusions.E3) x v)
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FullMetricConclusions.Cap → FullMetricConclusions.E3) x z)) ∧
       (∀ b : B,
@@ -246,10 +246,10 @@ def FullMetricConclusions (C : ℕ → ℝ) :
       fun q => ((w b).properties.window_local q).comp (𝓡 3) Ret (hF ((w b).data.windowMap q))
     let hiΦ := hiF.comp (w b).properties.window_embedding.isEmbedding.injective
     metricDerivENormSupOn
-      {x : modelWindow (D + 1) | (riemannianEDistOf metric 0 x.val).toReal < D} m
+      {x : modelWindow (D + 1) | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
       (pullbackMetricOfInjectiveLocalDiffeomorph
         (scaleMetric (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) (d b).scalar_pos gRet) Φ hΦ hiΦ)
-      (metric.restrictOpen (modelWindow (D + 1))) (metric.restrictOpen (modelWindow (D + 1))) < ENNReal.ofReal ε) ∧
+      (StandardCap.metric.restrictOpen (modelWindow (D + 1))) (StandardCap.metric.restrictOpen (modelWindow (D + 1))) < ENNReal.ofReal ε) ∧
       (∀ b : B,
       let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     ∀ (x : FullMetricConclusions.Cap), x.val ∈ positiveRegion A → ∀ u v : TangentSpace (𝓡 3) (F ((w b).data.capMap x)),

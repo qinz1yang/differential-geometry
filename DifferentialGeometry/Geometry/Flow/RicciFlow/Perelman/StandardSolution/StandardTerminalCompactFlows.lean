@@ -31,13 +31,13 @@ theorem standard_uniform_terminal_compact_flows :
         ENNReal.ofReal T ≤ S.lifetime →
         ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalCompactFlows.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric ∧
+          G 0 = Geometry.Neck.StandardCap.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.RicciFlow.StandardCap.metric (G t) Λ) ∧
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
           (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalCompactFlows.E3,
-            metricCovDerivNorm N (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
+            metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
           (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalCompactFlows.E3,
-            metricDerivNorm N (G s) (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
+            metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
           (∀ (r : ℕ) (x₀ : StandardTerminalCompactFlows.E3) (i j : Fin (Module.finrank ℝ StandardTerminalCompactFlows.E3)),
             ContinuousOn
               (fun p : ℝ × StandardTerminalCompactFlows.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
@@ -55,17 +55,17 @@ theorem standard_uniform_terminal_compact_flows :
           (∀ (R : ℝ) (hR : 2 < R),
             RiemannianMetricComplete (metricTruncation (G T) R hR) ∧
             (∀ (x : StandardTerminalCompactFlows.E3) (v : TangentSpace (𝓡 3) x),
-              ell * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤
+              ell * Geometry.Neck.StandardCap.metric.inner x v v ≤
                 (metricTruncation (G T) R hR).inner x v v) ∧
             (∀ (x : StandardTerminalCompactFlows.E3), ‖x‖ ≤ R - 2 → ∀ (v w : TangentSpace (𝓡 3) x),
               (metricTruncation (G T) R hR).inner x v w = (G T).inner x v w) ∧
             (∀ (x : StandardTerminalCompactFlows.E3), R - 1 ≤ ‖x‖ → ∀ (v w : TangentSpace (𝓡 3) x),
               (metricTruncation (G T) R hR).inner x v w =
-                DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v w)) ∧
+                Geometry.Neck.StandardCap.metric.inner x v w)) ∧
           (∀ (R : ℝ) (hR : 2 < R), transitionEnd + 4 ≤ R →
             (∀ N j : ℕ, j ≤ N → ∀ x : StandardTerminalCompactFlows.E3,
               metricDerivNorm j (metricTruncation (G T) R hR)
-                DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ D N) ∧
+                Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ D N) ∧
             (∀ k : ℕ, ∀ x : StandardTerminalCompactFlows.E3,
               Real.sqrt (normSq0S (metricTruncation (G T) R hR) x (4 + k)
                 (iterCov (metricTruncation (G T) R hR) 4

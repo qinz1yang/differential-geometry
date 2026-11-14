@@ -31,7 +31,7 @@ def FineCapRealization {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCut
     (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
       S.neck.scale * E.outputMetric.inner (J x)
         (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x z)) ∧
-    ∀ z : ThreeBall, ∃ x : standardCapWindow D',
+    ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow D',
       ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
       J x = S.inclusion (S.witness.cap z)
 

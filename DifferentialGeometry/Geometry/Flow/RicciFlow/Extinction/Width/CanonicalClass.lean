@@ -24,32 +24,32 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 def canonicalWidth (g : SmoothRiemannianMetric ThreeModel M)
     (o : TangentOrientationSection M) : ℝ :=
-  classWidth g (positiveFreeContractibleClass o)
+  classWidth g (Topology.positiveFreeContractibleClass o)
 
 theorem canonicalWidth_nonneg (g : SmoothRiemannianMetric ThreeModel M)
     (o : TangentOrientationSection M) : 0 ≤ canonicalWidth g o :=
-  classWidth_nonneg g (positiveFreeContractibleClass o)
+  classWidth_nonneg g (Topology.positiveFreeContractibleClass o)
 
 theorem canonical_regularRepresentative_nonempty (o : TangentOrientationSection M) :
-    Nonempty (RegularRepresentative (I := ThreeModel) (positiveFreeContractibleClass o)) :=
-  regularRepresentative_nonempty (I := ThreeModel) (positiveFreeContractibleClass o)
+    Nonempty (RegularRepresentative (I := ThreeModel) (Topology.positiveFreeContractibleClass o)) :=
+  regularRepresentative_nonempty (I := ThreeModel) (Topology.positiveFreeContractibleClass o)
 
 theorem canonicalWidth_smooth_near_minimizer (g : SmoothRiemannianMetric ThreeModel M)
     (o : TangentOrientationSection M) {n : ℕ}
     (e : SmoothLoopEmbedding (I := ThreeModel) (Q := M) n) {η : ℝ} (hη : 0 < η) :
-    ∃ Γ : RegularRepresentative (I := ThreeModel) (positiveFreeContractibleClass o),
+    ∃ Γ : RegularRepresentative (I := ThreeModel) (Topology.positiveFreeContractibleClass o),
       familyMaximum g Γ.1 < canonicalWidth g o + η ∧
         HasContinuousSmoothLoopJets e Γ.1 :=
-  rfs_width_finiteness g (positiveFreeContractibleClass o) e hη
+  rfs_width_finiteness g (Topology.positiveFreeContractibleClass o) e hη
 
 theorem canonical_regularRepresentative_not_null
     (o : TangentOrientationSection M)
-    (Γ : RegularRepresentative (I := ThreeModel) (positiveFreeContractibleClass o)) (q : M) :
+    (Γ : RegularRepresentative (I := ThreeModel) (Topology.positiveFreeContractibleClass o)) (q : M) :
     ¬ ContinuousMap.Homotopic (contractibleRegularLoopInclusion.comp Γ.1)
       (ContinuousMap.const (Sphere 2)
         (⟨constantLoops q, isContractibleLoop_constant q⟩ : ContractibleContinuousLoop M)) := by
   intro h
-  apply positiveFreeContractibleClass_nontrivial o q
+  apply Topology.positiveFreeContractibleClass_nontrivial o q
   exact Γ.2.symm.trans ((FreeHomotopyClass.mk_eq_mk_iff _ _).mpr h)
 
 theorem rfs_canonical_short_loop_fillings (g : SmoothRiemannianMetric ThreeModel M)
@@ -64,7 +64,7 @@ theorem rfs_canonical_short_loop_fillings (g : SmoothRiemannianMetric ThreeModel
             ContractibleRegularLoop (I := ThreeModel) (Q := M)),
           (∀ k, F (⟨0, by simp⟩, k) = Γ k) ∧
           ∀ k, F (⟨1, by simp⟩, k) = constantContractibleRegularLoop ((Γ k).1 0)) ∧
-      (∀ Γ : RegularRepresentative (I := ThreeModel) (positiveFreeContractibleClass o),
+      (∀ Γ : RegularRepresentative (I := ThreeModel) (Topology.positiveFreeContractibleClass o),
         ∃ k : Sphere 2, σ ≤ loopLength g (Γ.1 k).1.toContinuousLoop) := by
   classical
   obtain ⟨σ, K₀, hσ, hK₀, hfill, hcontract, hnull⟩ := rfs_short_loop_fillings.{uK} g
@@ -74,13 +74,13 @@ theorem rfs_canonical_short_loop_fillings (g : SmoothRiemannianMetric ThreeModel
   have hshort : ∀ k, loopLength g (Γ.1 k).1.toContinuousLoop < σ := by
     intro k
     exact lt_of_not_ge (fun hk => h ⟨k, hk⟩)
-  obtain ⟨q, hq⟩ := hnull (fun q => (rfs_homotopy_groups q).1) Γ.1 hshort
+  obtain ⟨q, hq⟩ := hnull (fun q => (Topology.ThreeManifold.rfs_homotopy_groups q).1) Γ.1 hshort
   exact canonical_regularRepresentative_not_null o Γ q hq
 
 theorem canonicalWidth_scale (g : SmoothRiemannianMetric ThreeModel M)
     (o : TangentOrientationSection M) {c : ℝ} (hc : 0 < c) :
     canonicalWidth (scaleMetric c hc g) o = c * canonicalWidth g o :=
-  classWidth_scale g hc (positiveFreeContractibleClass o)
+  classWidth_scale g hc (Topology.positiveFreeContractibleClass o)
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeModel ∞ N] [T2Space N] [CompactSpace N]
@@ -89,12 +89,12 @@ variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 theorem rfs_canonical_width_lipschitz
     (g : SmoothRiemannianMetric ThreeModel M) (h : SmoothRiemannianMetric ThreeModel N)
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
-    (f : C(M, N)) (hdegree : orientedDegree oM oN f = 1) (L : ℝ≥0)
+    (f : C(M, N)) (hdegree : Topology.ThreeManifold.orientedDegree oM oN f = 1) (L : ℝ≥0)
     (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
       (L : ℝ≥0∞) * riemannianEDistOf g x y) :
     canonicalWidth h oN ≤ (L : ℝ) ^ 2 * canonicalWidth g oM := by
-  have hw := rfs_width_lipschitz g h f L hf (positiveFreeContractibleClass oM)
-  rw [positiveFreeContractibleClass_natural oM oN f hdegree] at hw
+  have hw := rfs_width_lipschitz g h f L hf (Topology.positiveFreeContractibleClass oM)
+  rw [Topology.positiveFreeContractibleClass_natural oM oN f hdegree] at hw
   exact hw
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

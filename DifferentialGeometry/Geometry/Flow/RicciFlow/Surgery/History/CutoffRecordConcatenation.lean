@@ -191,7 +191,7 @@ structure TerminalStaticPresentation
   inclusion_metric : ∀ x V W, witness.metric.inner x V W =
     g.inner (inclusion x) (mfderiv ThreeModel ThreeModel inclusion x V)
       (mfderiv ThreeModel ThreeModel inclusion x W)
-  cap_eq : ∀ x : ThreeBall,
+  cap_eq : ∀ x : Topology.Manifold.ThreeBall,
     X.trace.presentation (X.trace.capping.cap b.1 x) = Sum.inl (inclusion (witness.cap x))
   attaching_eq : (witness.attaching : Sphere 2 → Sphere 2) = X.trace.capping.attaching b.1
   retainedPoint : (x : neckRetainedCollar delta) →
@@ -267,7 +267,7 @@ def TerminalStaticPresentation.Canonical
       S.neck.scale * g.inner ((S.inclusion.comp S.witness.window) x)
         (mfderiv ThreeModel ThreeModel (S.inclusion.comp S.witness.window) x v)
         (mfderiv ThreeModel ThreeModel (S.inclusion.comp S.witness.window) x z)) ∧
-    ∀ z : ThreeBall, ∃ x : standardCapWindow D,
+    ∀ z : Topology.Manifold.ThreeBall, ∃ x : standardCapWindow D,
       ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
       (S.inclusion.comp S.witness.window) x = S.inclusion (S.witness.cap z)
 

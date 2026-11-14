@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.PartialPullbackCo
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 noncomputable section

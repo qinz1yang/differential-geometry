@@ -33,18 +33,18 @@ theorem metric_cp_convergence_on_standard_cap_on_vanishing_intervals
           ((S n).base.metric q.1) p q.2 i j)
         (Icc 0 (age n) ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet))
     (hinitial : ∀ n j, j ≤ N → ∀ x : standardCapWindow D, ‖x.val‖ < R →
-      metricDerivNorm j ((S n).base.metric 0) (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) x ≤ error n)
+      metricDerivNorm j ((S n).base.metric 0) (StandardCap.metric.restrictOpen (standardCapWindow D))
+        (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ error n)
     (C : ℕ → ℝ)
     (hcurv : ∀ n j, j ≤ N → ∀ t ∈ Icc 0 (age n), ∀ x : standardCapWindow D,
       ‖x.val‖ < R → curvDerivNorm j ((S n).base.metric t) x ≤ C j) :
     ∀ epsilon : ℝ, 0 < epsilon → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ t ∈ Icc 0 (age n),
       metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
-        ((S n).base.metric t) (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) < epsilon := by
+        ((S n).base.metric t) (StandardCap.metric.restrictOpen (standardCapWindow D))
+        (StandardCap.metric.restrictOpen (standardCapWindow D)) < epsilon := by
   let U : Set (standardCapWindow D) := {x | ‖x.val‖ < R}
   let V : Set (standardCapWindow D) := {x | ‖x.val‖ ≤ r}
-  let gRef := metric.restrictOpen (standardCapWindow D)
+  let gRef := StandardCap.metric.restrictOpen (standardCapWindow D)
   have hU : IsOpen U := isOpen_lt (continuous_norm.comp continuous_subtype_val) continuous_const
   have hVU : V ⊆ U := fun _ hx => hx.trans_lt hrR
   have hV : IsCompact V := by
@@ -102,15 +102,15 @@ theorem metric_cp_convergence_on_standard_cap_at_vanishing_age
           ((S n).base.metric q.1) p q.2 i j)
         (Icc 0 (age n) ×ˢ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet))
     (hinitial : ∀ n j, j ≤ N → ∀ x : standardCapWindow D, ‖x.val‖ < R →
-      metricDerivNorm j ((S n).base.metric 0) (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) x ≤ error n)
+      metricDerivNorm j ((S n).base.metric 0) (StandardCap.metric.restrictOpen (standardCapWindow D))
+        (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ error n)
     (C : ℕ → ℝ)
     (hcurv : ∀ n j, j ≤ N → ∀ t ∈ Icc 0 (age n), ∀ x : standardCapWindow D,
       ‖x.val‖ < R → curvDerivNorm j ((S n).base.metric t) x ≤ C j) :
     MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
       (fun n => (S n).base.metric (age n))
-      (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) := by
+      (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) := by
   intro epsilon hepsilon
   obtain ⟨n₀, hn₀⟩ := metric_cp_convergence_on_standard_cap_on_vanishing_intervals
     D r R hrR hRD N J age error hage hagelim herror herrorlim S hS hcarrier hregular hgram
@@ -147,8 +147,8 @@ theorem metric_cp_convergence_on_insertion_window_on_vanishing_intervals
       ‖p.val‖ < R → curvDerivNorm j ((S n).base.metric t) p ≤ C j) :
     ∀ epsilon : ℝ, 0 < epsilon → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ t ∈ Icc 0 (age n),
       metricDerivNormSupOn {p : standardCapWindow D | ‖p.val‖ ≤ r} N
-        ((S n).base.metric t) (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) < epsilon := by
+        ((S n).base.metric t) (StandardCap.metric.restrictOpen (standardCapWindow D))
+        (StandardCap.metric.restrictOpen (standardCapWindow D)) < epsilon := by
   apply metric_cp_convergence_on_standard_cap_on_vanishing_intervals D r R hrR hRD N J age error
     hage hagelim (fun n => ⟨(w n).accuracy_pos.le, herror n⟩) herrorlim
     S hS hcarrier hregular hgram ?_ C hcurv
@@ -156,10 +156,10 @@ theorem metric_cp_convergence_on_insertion_window_on_vanishing_intervals
   rw [hzero n]
   have hclose := (w n).properties.window_close
   change metricDerivENormSupOn
-    {p : standardCapWindow D | (riemannianEDistOf metric 0 p.val).toReal < D} (m n)
-    (w n).windowMetric (metric.restrictOpen (standardCapWindow D))
-    (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal (error n) at hclose
-  simp only [distance_zero] at hclose
+    {p : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 p.val).toReal < D} (m n)
+    (w n).windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
+    (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal (error n) at hclose
+  simp only [StandardCap.distance_zero] at hclose
   exact (DifferentialGeometry.Geometry.Metric.metricDerivNorm_lt_of_sup_lt
     _ _ _ _ _ hclose (hj.trans (hm n)) (hp.trans_le hRD)).le
 
@@ -191,8 +191,8 @@ theorem metric_cp_convergence_on_insertion_window_at_vanishing_age
       ‖p.val‖ < R → curvDerivNorm j ((S n).base.metric t) p ≤ C j) :
     MetricCPConvergenceOn {p : standardCapWindow D | ‖p.val‖ ≤ r} N
       (fun n => (S n).base.metric (age n))
-      (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) := by
+      (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) := by
   intro epsilon hepsilon
   obtain ⟨n₀, hn₀⟩ := metric_cp_convergence_on_insertion_window_on_vanishing_intervals
     D r R hrR hRD N P g x delta order m datum A error hA w hm herror herrorlim J age hage hagelim

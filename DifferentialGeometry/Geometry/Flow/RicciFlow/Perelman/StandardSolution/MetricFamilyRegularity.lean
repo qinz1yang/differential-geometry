@@ -12,6 +12,6 @@ namespace DifferentialGeometry.RicciFlow
 
 theorem PartialStandardSolution.metricFamilySmoothOn (S : PartialStandardSolution) :
     MetricFamilySmoothOn (lifetimeInterval S.lifetime S.lifetime_pos) S.metric := by
-  exact metricFamilySmoothOn_of_cartesian_smooth _ S.metric S.smooth
+  exact Geometry.Metric.Family.metricFamilySmoothOn_of_cartesian_smooth _ S.metric S.smooth
 
 end DifferentialGeometry.RicciFlow

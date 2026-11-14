@@ -43,7 +43,7 @@ theorem gQuot_metricScalarAt_eq_six_mul
           (if j = i then (1 : ℝ) else 0) * (if j = i then (1 : ℝ) else 0)) := by
     intro i j
     rw [hsec, hbas, hbas, hbas]
-  rw [metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal Dq.gQuot bas hbas]
+  rw [Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal Dq.gQuot bas hbas]
   change (∑ i : Fin 3, ∑ j : Fin 3,
     metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x (bas j) (bas i) (bas i) (bas j)) = 6 * c
   simp only [hentry, Fin.sum_univ_three]

@@ -28,7 +28,7 @@ def intShiftCircleMap (f : ℝ → ℝ) (hc : Continuous f) (n : ℤ)
     (by
       intro t
       change ((f (t + 1) : ℝ) : loopCircle) = ((f t : ℝ) : loopCircle)
-      rw [hp, DifferentialGeometry.RicciFlow.Extinction.CurveShortening.coe_add_intCast_period])
+      rw [hp, Geometry.VectorField.coe_add_intCast_period])
     ((AddCircle.continuous_mk' (1 : ℝ)).comp hc)
 
 @[simp] theorem intShiftCircleMap_coe (f : ℝ → ℝ) (hc : Continuous f) (n : ℤ)
@@ -111,7 +111,7 @@ theorem loopLift_zero (γ : freeLoop X) : loopLift γ 0 = γ 0 := rfl
 
 theorem loopLift_add_intCast (γ : freeLoop X) (t : ℝ) (n : ℤ) :
     loopLift γ (t + (n : ℝ)) = loopLift γ t := by
-  rw [loopLift_apply, loopLift_apply, DifferentialGeometry.RicciFlow.Extinction.CurveShortening.coe_add_intCast_period]
+  rw [loopLift_apply, loopLift_apply, Geometry.VectorField.coe_add_intCast_period]
 
 theorem loopLift_intCast (γ : freeLoop X) (n : ℤ) : loopLift γ ((n : ℝ)) = γ 0 := by
   have h := loopLift_add_intCast γ 0 n

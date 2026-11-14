@@ -29,7 +29,7 @@ theorem localOrientationClass_generator_of_degreeOne
     Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) := by
   obtain ⟨φ, hφ⟩ := h
   exact DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass_generator_of_euclideanStandardSimplex o x
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass_generator_of_functional_eq_one φ hφ)
+    (Topology.euclideanStandardSimplexClass_generator_of_functional_eq_one φ hφ)
 
 theorem localOrientationClass_generator_iff_simplexLocalClass
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M) (S : DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedChartSimplex o x) :
@@ -45,12 +45,12 @@ theorem euclideanStandardSimplexClass_generator_iff_degreeOne :
   constructor
   · intro h
     have hu : IsUnit (e DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u}) :=
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass_generator_iff_isUnit_of_linearEquiv e).mp h
+      (Topology.euclideanStandardSimplexClass_generator_iff_isUnit_of_linearEquiv e).mp h
     obtain ⟨φ, -, hφ⟩ := (DifferentialGeometry.RicciFlow.Surgery.Topology.isUnit_apply_iff_exists_surjective_functional e _).mp hu
     exact ⟨φ, hφ⟩
   · intro h
     obtain ⟨φ, hφ⟩ := h
-    exact DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass_generator_of_functional_eq_one φ hφ
+    exact Topology.euclideanStandardSimplexClass_generator_of_functional_eq_one φ hφ
 
 theorem exists_generator_with_functional_eq_one :
     ∃ c : integralLocalHomology 3 (0 : liftedSphereSpace.{u} 1),

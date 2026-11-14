@@ -119,8 +119,8 @@ theorem covStep_product (g : SmoothRiemannianMetric I M) {s q : ℕ} (A : TF s) 
           (tensor0SFieldProduct (∞ : WithTop ℕ∞) (covStep g s A) B) +
         Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv s q)
           (tensor0SFieldProduct (∞ : WithTop ℕ∞) A (covStep g q B)) :=
-  totalNabla0SRealizes_unique (iterCov_realizes g (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) 0)
-    (nabla0S_product_realizes _ A B _ _ (iterCov_realizes g A 0) (iterCov_realizes g B 0))
+  totalNabla0SRealizes_unique (Metric.Convergence.iterCov_realizes g (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) 0)
+    (nabla0S_product_realizes _ A B _ _ (Metric.Convergence.iterCov_realizes g A 0) (Metric.Convergence.iterCov_realizes g B 0))
 
 def traceShiftEquiv (s : ℕ) : Fin (s + 2 + 1) ≃ Fin (s + 1 + 2) :=
   (Equiv.swap (0 : Fin (s + 2 + 1)) (Fin.succ 0)).trans

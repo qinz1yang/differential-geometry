@@ -13,9 +13,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.Capping
 
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   {T : TubeSystem M} (K : Capping T N)
-  (A : T.Boundary → ThreeBall ≃ₜ ThreeBall)
+  (A : T.Boundary → Topology.Manifold.ThreeBall ≃ₜ Topology.Manifold.ThreeBall)
   (a : T.Boundary → Sphere 2 ≃ₜ Sphere 2)
-  (hboundary : ∀ b y, A b (sphereToThreeBall y) = sphereToThreeBall (a b y))
+  (hboundary : ∀ b y, A b (Topology.Manifold.sphereToThreeBall y) = Topology.Manifold.sphereToThreeBall (a b y))
 
 def reparametrizeCaps : Capping T N where
   coreInclusion := K.coreInclusion
@@ -24,7 +24,7 @@ def reparametrizeCaps : Capping T N where
   capEmbedding b := (K.capEmbedding b).comp (A b).isEmbedding
   attaching b := (a b).trans (K.attaching b)
   boundary_eq b y := by
-    change K.cap b (A b (sphereToThreeBall y)) =
+    change K.cap b (A b (Topology.Manifold.sphereToThreeBall y)) =
       K.coreInclusion (T.coreBoundarySphere b (K.attaching b (a b y)))
     rw [hboundary]
     exact K.boundary_eq b (a b y)
@@ -46,7 +46,7 @@ def reparametrizeCaps : Capping T N where
 theorem reparametrizeCaps_coreInclusion :
     (K.reparametrizeCaps A a hboundary).coreInclusion = K.coreInclusion := rfl
 
-theorem reparametrizeCaps_cap (b : T.Boundary) (x : ThreeBall) :
+theorem reparametrizeCaps_cap (b : T.Boundary) (x : Topology.Manifold.ThreeBall) :
     (K.reparametrizeCaps A a hboundary).cap b x = K.cap b (A b x) := rfl
 
 theorem reparametrizeCaps_attaching (b : T.Boundary) (y : Sphere 2) :
@@ -62,9 +62,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
 
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   [TopologicalSpace D] [TopologicalSpace N] (E : CutCapTopology M Q D N)
-  (A : E.tubes.Boundary → ThreeBall ≃ₜ ThreeBall)
+  (A : E.tubes.Boundary → Topology.Manifold.ThreeBall ≃ₜ Topology.Manifold.ThreeBall)
   (a : E.tubes.Boundary → Sphere 2 ≃ₜ Sphere 2)
-  (hboundary : ∀ b y, A b (sphereToThreeBall y) = sphereToThreeBall (a b y))
+  (hboundary : ∀ b y, A b (Topology.Manifold.sphereToThreeBall y) = Topology.Manifold.sphereToThreeBall (a b y))
 
 def reparametrizeCaps : CutCapTopology M Q D N where
   tubes := E.tubes

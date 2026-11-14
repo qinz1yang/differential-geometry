@@ -221,7 +221,7 @@ theorem exists_neck_coordinates_in_horn
   have hF : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ F :=
     isSmoothEmbedding_intoOpen NeckCylinderModel ThreeModel _ F hcomp
   have hΘ : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ Θ :=
-    IsSmoothEmbedding.comp (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.diffeomorph_isSmoothEmbedding (P.positiveHornDiffeomorph c e).symm) hF (by simp)
+    IsSmoothEmbedding.comp (Topology.Manifold.diffeomorph_isSmoothEmbedding (P.positiveHornDiffeomorph c e).symm) hF (by simp)
   refine ⟨Θ, hΘ, ?_⟩
   intro q
   exact Equiv.apply_ofInjective_symm (P.horn_interior_embedding c e).isEmbedding.injective (F q)

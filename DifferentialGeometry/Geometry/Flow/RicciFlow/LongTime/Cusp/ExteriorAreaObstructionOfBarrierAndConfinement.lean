@@ -47,12 +47,12 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_barrier_and_compact_confineme
           (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ), M.exterior.region t₀ = {x | ρ x ≤ 0} →
           let U : Opens (postStage F.observation t₀).Carrier :=
             ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-          let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => smoothCutoff a (ρ x)
+          let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => Metric.smoothCutoff a (ρ x)
           let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-            (cutoff_smooth a).contMDiff.comp hρ
+            (Metric.cutoff_smooth a).contMDiff.comp hρ
           let hU : ∀ x : (postStage F.observation t₀).Carrier, x ∈ U ↔ 0 < δ x :=
-            fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
-          let G := canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
+            fun x => (Metric.smoothCutoff_pos_iff ha (ρ x)).symm
+          let G := Metric.canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
           let ι : C(U, (postStage F.observation t₀).Carrier) :=
             ⟨Subtype.val, continuous_subtype_val⟩
           ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -63,7 +63,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_barrier_and_compact_confineme
             DiskWeakJordanTrace (M.transported t₀ ht₀) (ι.comp q) →
             (∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
               G.inner y = ((postMetric F.observation t₀).restrictOpen U).inner y ∧
-                barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
+                Metric.barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
                   ρ (y : (postStage F.observation t₀).Carrier)) →
             ∀ (v : C(closedDisk, U)) (Q : ℂ → U) (φ : ℝ → ℝ),
               (v = q ∨ v = q.comp ⟨diskReflection, diskReflection.continuous⟩) →
@@ -150,12 +150,12 @@ theorem hasExteriorAreaObstructionAfter_of_barrier_and_compact_confinement
           (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ), M.exterior.region t₀ = {x | ρ x ≤ 0} →
           let U : Opens (postStage F.observation t₀).Carrier :=
             ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-          let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => smoothCutoff a (ρ x)
+          let δ : (postStage F.observation t₀).Carrier → ℝ := fun x => Metric.smoothCutoff a (ρ x)
           let hδ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ δ :=
-            (cutoff_smooth a).contMDiff.comp hρ
+            (Metric.cutoff_smooth a).contMDiff.comp hρ
           let hU : ∀ x : (postStage F.observation t₀).Carrier, x ∈ U ↔ 0 < δ x :=
-            fun x => (smoothCutoff_pos_iff ha (ρ x)).symm
-          let G := canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
+            fun x => (Metric.smoothCutoff_pos_iff ha (ρ x)).symm
+          let G := Metric.canonicalPositiveDomainMetric (postMetric F.observation t₀) hδ U hU
           let ι : C(U, (postStage F.observation t₀).Carrier) :=
             ⟨Subtype.val, continuous_subtype_val⟩
           ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
@@ -166,7 +166,7 @@ theorem hasExteriorAreaObstructionAfter_of_barrier_and_compact_confinement
             DiskWeakJordanTrace (M.transported t₀ ht₀) (ι.comp q) →
             (∀ z : closedDisk, ∀ᶠ y : U in 𝓝 (q z),
               G.inner y = ((postMetric F.observation t₀).restrictOpen U).inner y ∧
-                barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
+                Metric.barrier a (ρ (y : (postStage F.observation t₀).Carrier)) =
                   ρ (y : (postStage F.observation t₀).Carrier)) →
             ∀ (v : C(closedDisk, U)) (Q : ℂ → U) (φ : ℝ → ℝ),
               (v = q ∨ v = q.comp ⟨diskReflection, diskReflection.continuous⟩) →

@@ -19,46 +19,46 @@ variable {Y : Type u} [TopologicalSpace Y]
 theorem hurewiczCubeClass_congr_val {y z : X}
     {c : GenLoop (Fin 3) X y} {d : GenLoop (Fin 3) X z}
     (h : c.val = d.val) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeClass c =
-      DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeClass d := by
+    Topology.hurewiczCubeClass c =
+      Topology.hurewiczCubeClass d := by
   have hd : d = ⟨c.val, fun y hy => h.symm ▸ d.property y hy⟩ := Subtype.ext h.symm
   rw [hd]
   rfl
 
 theorem hurewiczCubeClass_natural {x : X} (f : C(X, Y)) (c : GenLoop (Fin 3) X x) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeClass
-        (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose f c) =
-      DifferentialGeometry.RicciFlow.Surgery.Topology.integralHomologyMap 3 f
-        (DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeClass c) := by
-  let F : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralChains X ⟶
-      DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralChains Y :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.integralChainsFunctor.map (TopCat.ofHom f)
+    Topology.hurewiczCubeClass
+        (Topology.genLoopPostcompose f _ c) =
+      Topology.integralHomologyMap 3 f
+        (Topology.hurewiczCubeClass c) := by
+  let F : Topology.IntegralChains X ⟶
+      Topology.IntegralChains Y :=
+    Topology.integralChainsFunctor.map (TopCat.ofHom f)
   have he :
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralChains X).liftCycles
-          (DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeChain c) 2
+      (Topology.IntegralChains X).liftCycles
+          (Topology.hurewiczCubeChain c) 2
           ((ComplexShape.down ℕ).next_eq' (by rfl))
-          (DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeChain_boundary c) ≫
-        (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralChains X).homologyπ 3 ≫
+          (Topology.hurewiczCubeChain_boundary c) ≫
+        (Topology.IntegralChains X).homologyπ 3 ≫
           HomologicalComplex.homologyMap F 3 =
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralChains Y).liftCycles
-          (DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeChain
-            (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose f c)) 2
+      (Topology.IntegralChains Y).liftCycles
+          (Topology.hurewiczCubeChain
+            (Topology.genLoopPostcompose f _ c)) 2
           ((ComplexShape.down ℕ).next_eq' (by rfl))
-          (DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeChain_boundary _) ≫
-        (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralChains Y).homologyπ 3 := by
+          (Topology.hurewiczCubeChain_boundary _) ≫
+        (Topology.IntegralChains Y).homologyπ 3 := by
     rw [HomologicalComplex.homologyπ_naturality, ← Category.assoc,
       HomologicalComplex.liftCycles_comp_cyclesMap]
     apply congrArg (fun k :
-      DifferentialGeometry.RicciFlow.Surgery.Topology.integralCoefficients ⟶
-        (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralChains Y).cycles 3 =>
-      k ≫ (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralChains Y).homologyπ 3)
+      Topology.integralCoefficients ⟶
+        (Topology.IntegralChains Y).cycles 3 =>
+      k ≫ (Topology.IntegralChains Y).homologyπ 3)
     apply (cancel_mono
-      ((DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralChains Y).iCycles 3)).1
+      ((Topology.IntegralChains Y).iCycles 3)).1
     simp only [HomologicalComplex.liftCycles_i]
-    exact DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeChain_natural f c
+    exact Topology.hurewiczCubeChain_natural f c
   exact (congrArg (fun k :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.integralCoefficients ⟶
-      DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology Y 3 => k (ULift.up 1)) he).symm
+    Topology.integralCoefficients ⟶
+      Topology.IntegralHomology Y 3 => k (ULift.up 1)) he).symm
 
 def cubeSphereCollapse (n : ℕ) : GenLoop (Fin (n + 1)) (liftedHomotopySphere.{u} n)
     (ULift.up (cubeSphereBasepoint n)) where
@@ -68,29 +68,29 @@ def cubeSphereCollapse (n : ℕ) : GenLoop (Fin (n + 1)) (liftedHomotopySphere.{
     rw [ContinuousMap.coe_mk, cubeSphereProjection_boundary n t ht]
 
 def cubeSphereFundamentalClass : integralSingularHomology 3 (liftedHomotopySphere.{u} 2) :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczCubeClass (cubeSphereCollapse 2)
+  Topology.hurewiczCubeClass (cubeSphereCollapse 2)
 
 theorem genLoopPostcompose_val_cubeSphereCollapse (x : X) (c : GenLoop (Fin 3) X x) :
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose
-      ((genLoopSphereHomeomorph 2 x c).val.comp (liftedHomotopySphereDown 2))
+    (Topology.genLoopPostcompose
+      ((genLoopSphereHomeomorph 2 x c).val.comp (liftedHomotopySphereDown 2)) _
       (cubeSphereCollapse 2)).val = c.val := by
   refine ContinuousMap.ext fun t => ?_
   exact genLoopSphereHomeomorph_projection 2 x c t
 
 theorem sphereHurewicz_cubeSphereFundamentalClass (x : X) :
     sphereHurewicz 2 x cubeSphereFundamentalClass =
-      DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczThree x := by
+      Topology.hurewiczThree x := by
   funext a
   induction a using Quotient.inductionOn with | h c =>
     rw [sphereHurewicz_mk,
-      DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczThree_mk]
+      Topology.hurewiczThree_mk]
     rw [← hurewiczCubeClass_congr_val (genLoopPostcompose_val_cubeSphereCollapse x c)]
     exact (hurewiczCubeClass_natural
       ((genLoopSphereHomeomorph 2 x c).val.comp (liftedHomotopySphereDown 2))
       (cubeSphereCollapse 2)).symm
 
 theorem hurewiczThree_bijective_iff_sphereHurewicz_cubeSphereFundamentalClass (x : X) :
-    Function.Bijective (DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczThree x) ↔
+    Function.Bijective (Topology.hurewiczThree x) ↔
       Function.Bijective (sphereHurewicz 2 x cubeSphereFundamentalClass) :=
   iff_of_eq (congrArg Function.Bijective (sphereHurewicz_cubeSphereFundamentalClass x).symm)
 
@@ -99,7 +99,7 @@ theorem sphereHurewicz_cubeSphereFundamentalClass_mul (x : X) (a b : HomotopyGro
       sphereHurewicz 2 x cubeSphereFundamentalClass a +
         sphereHurewicz 2 x cubeSphereFundamentalClass b := by
   rw [sphereHurewicz_cubeSphereFundamentalClass,
-    DifferentialGeometry.RicciFlow.Surgery.Topology.hurewiczThree_mul]
+    Topology.hurewiczThree_mul]
   rfl
 
 theorem sphereHurewicz_zsmul_cubeSphereFundamentalClass (k : ℤ) (x : X) :
@@ -137,7 +137,6 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 

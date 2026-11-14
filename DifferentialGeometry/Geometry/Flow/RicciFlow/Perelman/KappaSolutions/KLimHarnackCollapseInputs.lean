@@ -94,7 +94,7 @@ theorem le_euclideanUnitBallVolume_three_of_kLim (hdim : Module.finrank ℝ E = 
     rw [riemannianEDistOf_self, ENNReal.toReal_zero]
     norm_num
   obtain ⟨w, _hw, _hsigma, hs, hQw, _hweight, hlocal⟩ :=
-    exists_anchoredScalarSpatialPointSelection (I := I) (F.S.base.metric 0) hcomplete x
+    Geometry.Neck.exists_anchoredScalarSpatialPointSelection (I := I) (F.S.base.metric 0) hcomplete x
       (D := 1) (by norm_num) x hxdist hxpos
   let sigma : ℝ := 1 + 1 - (riemannianEDistOf (I := I) (F.S.base.metric 0) x w).toReal
   let s : ℝ := (1 - 1 / Real.sqrt 2) * sigma

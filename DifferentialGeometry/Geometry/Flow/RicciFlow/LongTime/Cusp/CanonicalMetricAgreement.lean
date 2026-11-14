@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 
 @[expose] public section
 

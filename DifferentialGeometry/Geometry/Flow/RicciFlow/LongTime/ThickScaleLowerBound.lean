@@ -16,7 +16,6 @@ public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 set_option autoImplicit false
 

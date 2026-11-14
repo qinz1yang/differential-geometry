@@ -70,7 +70,7 @@ theorem StandardSolution.exists_window_metricComparisonOn {Θ : ℝ} (hΘ0 : 0 �
       ∀ g : SmoothRiemannianMetric Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel (standardCapWindow D),
         (∀ i ≤ order, ∀ v : standardCapWindow D,
           metricDerivNorm i g ((Q.val.metric T).restrictOpen (standardCapWindow D))
-            (StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
+            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
       ∀ U : Set (EuclideanSpace ℝ (Fin 3)),
         closure U ⊆ (standardCapWindow D : Set (EuclideanSpace ℝ (Fin 3))) →
         Nonempty (MetricComparisonOn (fun _ => Q.val.metric T) (fun _ => g)
@@ -115,18 +115,18 @@ theorem StandardSolution.exists_window_metricComparisonOn {Θ : ℝ} (hΘ0 : 0 �
         metricDerivNorm_eq_of_metric_eventuallyEq a (G.restrictOpen W) g _ _ xw hGe]
     have hsum : ∑ k ∈ Finset.range (order + 1),
         metricDerivNorm k g ((Q.val.metric T).restrictOpen W)
-          (StandardCap.metric.restrictOpen W) xw ≤
+          (Geometry.Neck.StandardCap.metric.restrictOpen W) xw ≤
         ((order : ℝ) + 1) * (η / ((Dr + 1) * ((order : ℝ) + 1))) :=
       window_metricComparison_sum_bound order
         (fun k => metricDerivNorm k g ((Q.val.metric T).restrictOpen W)
-          (StandardCap.metric.restrictOpen W) xw)
+          (Geometry.Neck.StandardCap.metric.restrictOpen W) xw)
         (η / ((Dr + 1) * ((order : ℝ) + 1))) (fun k hk => hclose k hk xw)
     rw [hloc]
     calc metricDerivNorm a g ((Q.val.metric T).restrictOpen W)
           ((Q.val.metric T).restrictOpen W) xw
         ≤ Dr * ∑ k ∈ Finset.range (order + 1),
             metricDerivNorm k g ((Q.val.metric T).restrictOpen W)
-              (StandardCap.metric.restrictOpen W) xw :=
+              (Geometry.Neck.StandardCap.metric.restrictOpen W) xw :=
           href W Q T hT g ((Q.val.metric T).restrictOpen W) a ha xw
       _ ≤ Dr * (((order : ℝ) + 1) * (η / ((Dr + 1) * ((order : ℝ) + 1)))) :=
           mul_le_mul_of_nonneg_left hsum hDr
@@ -139,7 +139,7 @@ theorem StandardSolution.exists_window_metricComparisonOn_of_lt {Θ : ℝ} (hΘ0
       ∀ g : SmoothRiemannianMetric Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel (standardCapWindow D),
         (∀ i ≤ order, ∀ v : standardCapWindow D,
           metricDerivNorm i g ((Q.val.metric T).restrictOpen (standardCapWindow D))
-            (StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
+            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
       ∀ D' : ℝ, D' < D →
         Nonempty (MetricComparisonOn (fun _ => Q.val.metric T) (fun _ => g)
           ((DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel)

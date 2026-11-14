@@ -70,12 +70,12 @@ theorem exists_collarWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : 
   have hclose : ∀ i ≤ m, ∀ v : standardCapWindow Dw,
       metricDerivNorm i S'.witness.windowMetric
         ((S₀.val.metric 0).restrictOpen (standardCapWindow Dw))
-        (StandardCap.metric.restrictOpen (standardCapWindow Dw)) v < ε₀ := by
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow Dw)) v < ε₀ := by
     intro i hi v
     have hv : ‖v.val‖ < Dw + 1 := v.2
     have h := metricDerivNorm_flat hsub S.witness.windowMetric
-      (StandardCap.metric.restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) i v
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) i v
     rw [SmoothRiemannianMetric.restrictOpen_flat] at h
     rw [S₀.val.initial]
     exact h.trans_lt (S.metricDerivNorm_window_lt hi _ (show ‖v.val‖ < D by linarith))

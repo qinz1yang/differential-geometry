@@ -39,7 +39,7 @@ private theorem metricDerivNormSupOn_model_change
         (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm)
       (Diffeomorph.pullbackMetricCross gRef
         (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M e).symm) = _
-  rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricDerivNormSupOn_pullbackCross_image]
+  rw [Geometry.Metric.Convergence.metricDerivNormSupOn_pullbackCross_image]
   change metricDerivNormSupOn (I := I) ((id : M → M) '' K) p gk gInf gRef = _
   rw [Set.image_id]
 

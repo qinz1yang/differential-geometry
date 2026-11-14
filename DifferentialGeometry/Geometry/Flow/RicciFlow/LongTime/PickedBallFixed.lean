@@ -126,7 +126,7 @@ theorem ksw_pickedBall_fixed {θ₀ β : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ
               metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) :=
+                (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) :=
   ksw_of_pickedBall hθβ (ksw hθ₀ hθ₀2)
 
 theorem ObservedHistory.shallow_slice_of_picked_ball

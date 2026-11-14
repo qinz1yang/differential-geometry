@@ -35,7 +35,7 @@ theorem exists_antipodal_quotient_diffeomorph
       ∀ x : SphereTwo, d (SphereAntipodalQuotient.proj x) = pi x := by
   obtain ⟨d, hd⟩ := SphereAntipodalQuotient.exists_homeomorph pi
     hlocal.isLocalHomeomorph.continuous hlocal.isLocalHomeomorph.isOpenMap hsurj hfibres
-  obtain ⟨D, hD⟩ := exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
+  obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
     SphereAntipodalQuotient.proj SphereAntipodalQuotient.isLocalDiffeomorph_proj
     SphereAntipodalQuotient.surjective_proj pi hlocal d hd
   refine ⟨D, ?_⟩

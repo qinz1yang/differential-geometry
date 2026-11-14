@@ -261,7 +261,7 @@ def KappaScalarWindow (θ₀ : ℝ) : Prop :=
               metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
+                (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
 theorem kappa_scalar_window_of_short_time_scalar_bound {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     (hS : ShortTimeScalarBound.{u} θ₀) : KappaScalarWindow.{u} θ₀ := by

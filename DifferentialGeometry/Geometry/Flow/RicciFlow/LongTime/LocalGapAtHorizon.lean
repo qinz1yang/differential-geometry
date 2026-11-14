@@ -45,7 +45,7 @@ theorem local_canonical_cutoff_supply_of_cutoff_records_at_horizon {P : Oriented
         (rs i hi).order = (records k i).order ∧
         (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
         (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
     {Ctime₀ : ℝ≥0} (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime₀)
@@ -477,7 +477,7 @@ theorem local_canonical_cutoff_supply_with_spatial_ceilings_of_cutoff_records_at
         (rs i hi).order = (records k i).order ∧
         (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
         (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
     {Ctime₀ : ℝ≥0} (hTD : DifferentialGeometry.RicciFlow.LongTime.TimeDerivativeSupply F q.neckRadius Ctime₀)

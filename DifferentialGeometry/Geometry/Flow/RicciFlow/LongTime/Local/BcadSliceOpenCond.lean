@@ -61,7 +61,7 @@ theorem ObservedHistory.hbcadC_of_slice_dichotomy_open :
                     metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                         ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
                       ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                      (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
+                      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
     ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ φ : ℕ → ℕ, StrictMono φ →
       ∀ σ' : ℝ, σ' < 0 → ∀ Dw : ℝ, 0 < Dw → ∀ T K : ℝ, -σ' < T → 0 ≤ K →
       (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * Dw / Real.sqrt (R n))

@@ -26,10 +26,10 @@ variable {M : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     {D : RealTimeInterval} {a b : ℝ}
 
 theorem positiveFreeContractibleClass_isEssential (o : TangentOrientationSection M) :
-    IsEssentialFamilyClass (positiveFreeContractibleClass o) := by
+    IsEssentialFamilyClass (Topology.positiveFreeContractibleClass o) := by
   exact isEssentialFamilyClass_of_pi2_zero
-    (fun q => (rfs_homotopy_groups q).1) (positiveFreeContractibleClass o)
-    (fun q => positiveFreeContractibleClass_nontrivial o q)
+    (fun q => (Topology.ThreeManifold.rfs_homotopy_groups q).1) (Topology.positiveFreeContractibleClass o)
+    (fun q => Topology.positiveFreeContractibleClass_nontrivial o q)
 
 theorem canonicalWidth_smooth_on_regular_slab
     (B : RicciBackground (I := ThreeModel) (M := M) D a b)
@@ -46,7 +46,7 @@ theorem canonicalWidth_smooth_on_regular_slab
         2 * Real.pi * (∫ u in t..v, areaIntegratingFactor B.family t u) ≤
           Width.canonicalWidth (B.family.metric t) o := by
   simpa only [Width.canonicalWidth] using rfs_smooth_class_width B
-    (by simp [ThreeSpace]) (positiveFreeContractibleClass o)
+    (by simp [ThreeSpace]) (Topology.positiveFreeContractibleClass o)
     (positiveFreeContractibleClass_isEssential o)
 
 end CanonicalSlab
@@ -164,7 +164,7 @@ theorem incoming_component_integrated_width (G : P.IncomingSlab a b)
       (fun x : (P.component c).Carrier => G.flow.base.scalar r x.1) from
         funext (hscalar r hr)]
   have hwidth (r : ℝ) (hr : r ∈ Ico a b) :
-      Width.classWidth (F.base.metric r) (positiveFreeContractibleClass (P.component c).orientation) =
+      Width.classWidth (F.base.metric r) (Topology.positiveFreeContractibleClass (P.component c).orientation) =
         Width.componentWidth P (G.flow.base.metric r) c hSC := by
     rw [hmetric r hr]
     rfl
@@ -189,13 +189,13 @@ theorem incoming_component_integrated_width (G : P.IncomingSlab a b)
         Width.componentWidth P (G.flow.base.metric s) c hSC -
           2 * Real.pi * ∫ r in s..t, componentFactor P G.flow.base c s r := by
     obtain ⟨B, hB⟩ := hbackground s hs t ht
-    have hess : IsEssentialFamilyClass (positiveFreeContractibleClass (P.component c).orientation) :=
+    have hess : IsEssentialFamilyClass (Topology.positiveFreeContractibleClass (P.component c).orientation) :=
       isEssentialFamilyClass_of_pi2_zero
-        (fun q => (rfs_homotopy_groups q).1)
-        (positiveFreeContractibleClass (P.component c).orientation)
-        (fun q => positiveFreeContractibleClass_nontrivial (P.component c).orientation q)
+        (fun q => (Topology.ThreeManifold.rfs_homotopy_groups q).1)
+        (Topology.positiveFreeContractibleClass (P.component c).orientation)
+        (fun q => Topology.positiveFreeContractibleClass_nontrivial (P.component c).orientation q)
     have h := (rfs_integrated_class_width B (by simp [ThreeSpace])
-      (positiveFreeContractibleClass (P.component c).orientation) hess
+      (Topology.positiveFreeContractibleClass (P.component c).orientation) hess
       s ⟨le_rfl, ht.1.le⟩ t ⟨ht.1.le, le_rfl⟩).2.2
     rw [hB] at h
     have hs' : s ∈ Ico a b := ⟨hs.1.le, hs.2⟩

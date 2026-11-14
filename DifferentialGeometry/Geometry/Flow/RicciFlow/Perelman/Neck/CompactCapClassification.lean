@@ -39,7 +39,7 @@ theorem exists_compact_spatial_poincareStandard_tolerance :
   intro eps heps M g hmodels
   classical
   by_cases hpositive : Nonempty (PositiveComponent (M := M.Carrier) univ)
-  · exact isPoincareStandard_of_positiveComponent hpositive.some
+  · exact SphericalCapping.isPoincareStandard_of_positiveComponent hpositive.some
   by_cases hround : admitsConstantPositiveSectionalCurvature (I := ThreeSpaceModel) (M := M.Carrier)
   · exact isPoincareStandard_of_standard_factor M
       (isStandardFactor_of_admitsConstantPositiveSectionalCurvature (M := M) hround)

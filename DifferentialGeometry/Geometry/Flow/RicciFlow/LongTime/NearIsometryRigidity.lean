@@ -35,7 +35,6 @@ import all Mathlib.Topology.Separation.Regular
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

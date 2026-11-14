@@ -164,7 +164,7 @@ theorem exists_roundSphereQuotient_metricScalarAt_const
           (if j = i then (1 : ℝ) else 0) * (if j = i then (1 : ℝ) else 0)) := by
     intro i j
     rw [hsec, hbas, hbas, hbas]
-  rw [metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal Dq.gQuot bas hbas]
+  rw [Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal Dq.gQuot bas hbas]
   change (∑ i : Fin 3, ∑ j : Fin 3,
     metricRm04StandardAt (I := 𝓡 3) Dq.gQuot x (bas j) (bas i) (bas i) (bas j)) = 6 * c
   simp only [hentry, Fin.sum_univ_three]
@@ -211,21 +211,21 @@ theorem sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one {kappa : ℝ}
 theorem exists_round_mixed_jet_bound (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧ RoundMixedJetBound.{u} a b C := by
   obtain ⟨C, hC, hbound⟩ := exists_mixed_jet_bound_of_rmNormSq_bound (I := ThreeSpaceModel)
-    finrank_threeSpace_eq_three (K := 2) (by norm_num) a b
+    Topology.Manifold.finrank_threeSpace_eq_three (K := 2) (by norm_num) a b
   refine ⟨C, hC, ?_⟩
   intro kappa F hF hround t ht x
   set Q : ℝ := F.S.scalar t x with hQdef
   have hQ : 0 < Q := ancientKappa_scalar_pos F hF ht x
   have hG : KLim kappa (universalNormalizedFlow F hF ht x) :=
     ancientKappaThree_toKLim (universalNormalizedFlow F hF ht x)
-      (universalNormalizedFlow_isAncientKappaSolution F hF ht x) finrank_threeSpace_eq_three
+      (universalNormalizedFlow_isAncientKappaSolution F hF ht x) Topology.Manifold.finrank_threeSpace_eq_three
   have hcurv : ∀ s : ℝ, s ≤ 0 → ∀ z : (universalNormalizedFlow F hF ht x).M,
       (universalNormalizedFlow F hF ht x).rmNormSq (I := ThreeSpaceModel) s z ≤ (2 : ℝ) ^ 2 := by
     intro s hs z
     have hterm : (universalNormalizedFlow F hF ht x).S.scalar 0 z ≤ 1 :=
       le_of_eq (sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one F hF hround ht x z)
     exact (KLim.rmNormSq_le_of_terminal_scalar_le (universalNormalizedFlow F hF ht x) hG
-      finrank_threeSpace_eq_three hs z hterm).trans (by norm_num)
+      Topology.Manifold.finrank_threeSpace_eq_three hs z hterm).trans (by norm_num)
   have hnorm := (hbound kappa ancientTimeInterval (universalNormalizedFlow F hF ht x)
     hG hcurv 0 le_rfl x).2
   have hnorm' : mixedCurvatureNorm (curvatureNormalizedSolution F.S t Q hQ ht) a b 0 x ≤ C :=

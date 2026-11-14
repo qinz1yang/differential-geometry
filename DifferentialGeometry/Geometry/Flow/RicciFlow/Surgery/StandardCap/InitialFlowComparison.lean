@@ -43,8 +43,8 @@ theorem exists_uniform_initial_standard_cap_comparison
         ∀ S : StandardSolution, ∀ t ∈ Icc 0 (min η θ),
           metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ R} N
             (L.base.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
-            (standardCapMetric.restrictOpen (standardCapWindow D)) < ε := by
-  let gRef := standardCapMetric.restrictOpen (standardCapWindow D)
+            (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < ε := by
+  let gRef := StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)
   let U : Set (standardCapWindow D) := {x | ‖x.val‖ < R₁}
   let K : Set (standardCapWindow D) := {x | ‖x.val‖ ≤ R}
   have hRD : R < D := hRR₁.trans_le hR₁D
@@ -88,10 +88,10 @@ theorem exists_uniform_initial_standard_cap_comparison
       intro j hj x hx
       have he := w.properties.window_close
       change metricDerivENormSupOn
-        {x : standardCapWindow D | (riemannianEDistOf metric 0 x.val).toReal < D} m
-        w.windowMetric (metric.restrictOpen (standardCapWindow D))
-          (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ζ at he
-      simp only [distance_zero] at he
+        {x : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
+        w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
+          (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ζ at he
+      simp only [StandardCap.distance_zero] at he
       dsimp only [gRef]
       rw [standardCapMetric_eq_metric]
       exact metricDerivNorm_lt_of_sup_lt _ _ _ _ _ he (hj.trans hNm) (hx.trans_le hR₁D)

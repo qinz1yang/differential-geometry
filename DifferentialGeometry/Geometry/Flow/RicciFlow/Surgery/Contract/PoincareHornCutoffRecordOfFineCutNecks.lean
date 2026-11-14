@@ -81,7 +81,7 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.toHistory.event j).incoming.flow
       (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
     Perelman.PhiAlmostNonnegative G.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
-    (∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records j).static b).neck.scale / 2 ≤ metricScalarAt ((records j).static b).witness.metric
         (((records j).static b).witness.cap z)) →
     ∀ (center : ∀ j : Fin H.eventCount, (H.toHistory.event j).RetainedBoundaryIndex →
@@ -482,7 +482,7 @@ private theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_fineCutNe
   have hs := htimeFloor H.toHistory initial (fun j => (records j).singular)
     (Fin.last H.eventCount) s G hinit hsing
   have hcap : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex)
-      (z : ThreeBall), ((records j).static b).neck.scale / 2 ≤
+      (z : Topology.Manifold.ThreeBall), ((records j).static b).neck.scale / 2 ≤
         metricScalarAt ((records j).static b).witness.metric
           (((records j).static b).witness.cap z) := by
     intro j b z

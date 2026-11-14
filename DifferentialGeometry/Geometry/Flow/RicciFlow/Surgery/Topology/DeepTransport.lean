@@ -102,7 +102,7 @@ def IncomingBackwardNeckDeep.pullback (D : IncomingBackwardNeckDeep H i N r θ)
     metricTensorField ((shrinkingCylinderMetric
       ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ))
   have hA (t : ℝ) (x : neckBuffer δ) :
-      pullbackTensor02FieldCross Φ (A t) x =
+      Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A t) x =
       metricTensorField (Diffeomorph.pullbackMetricCross (D.metric t) Φ) x -
         metricTensorField ((shrinkingCylinderMetric
           ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen
@@ -111,7 +111,7 @@ def IncomingBackwardNeckDeep.pullback (D : IncomingBackwardNeckDeep H i N r θ)
       metricTensorField g x) (hmodel ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩)
     rw [← hbg]
     ext v
-    rw [pullbackTensor02FieldCross_apply]
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply]
     rfl
   refine {
     toIncomingBackwardNeck := D.toIncomingBackwardNeck.pullback Φ hchart hmetric hmodel htest
@@ -123,7 +123,7 @@ def IncomingBackwardNeckDeep.pullback (D : IncomingBackwardNeckDeep H i N r θ)
     deepChart_eq := ?_
     deep_crossing := fun j hj ha hn x => D.deep_crossing j hj ha hn (Φ x)
     deep_metric_on_slab := deep_pullback_metric_on_slab D Φ
-    deepJet := fun b v => pullbackTensor02FieldCross Φ (D.deepJet b v)
+    deepJet := fun b v => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (D.deepJet b v)
     deepJet_eq := ?_
     deep_closeness := ?_
     deep_metric_smooth := deep_pullback_metric_smooth D Φ }
@@ -145,12 +145,12 @@ def IncomingBackwardNeckDeep.pullback (D : IncomingBackwardNeckDeep H i N r θ)
     intro a b hab v x hx
     have hh := hbound a b hab v (Φ x) (htest hx)
     simp only [cylinderTensorCovDeriv_eq_tensor02CovDeriv] at hh ⊢
-    change tensor02CovDerivNormWith a (pullbackTensor02FieldCross Φ (D.deepJet b v))
+    change tensor02CovDerivNormWith a (Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (D.deepJet b v))
       ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ))
       ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen
         (neckBuffer δ)) x ≤ η
     rw [← hmodel ⟨v.1, v.2.2.trans_lt zero_lt_one⟩,
-      tensor02CovDerivNormWith_pullbackTensor02FieldCross]
+      Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross]
     exact hh
 
 open DifferentialGeometry.Geometry.Neck
@@ -259,7 +259,7 @@ def IncomingBackwardNeckDeep.monoDelta (D : IncomingBackwardNeckDeep H i N r θ)
   let hle := neckBuffer_le_of_le N.delta_pos h
   let incl := TopologicalSpace.Opens.inclusion hle
   have hincl : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ incl :=
-    isSmoothEmbedding_opens_inclusion hle
+    Geometry.Neck.isSmoothEmbedding_opens_inclusion hle
   refine {
     toIncomingBackwardNeck := D.toIncomingBackwardNeck.monoDelta h h'
     one_le_depth := D.one_le_depth

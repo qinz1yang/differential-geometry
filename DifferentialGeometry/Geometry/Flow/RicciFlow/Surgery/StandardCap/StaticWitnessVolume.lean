@@ -181,7 +181,7 @@ private theorem staticWitnessVolume_exists_normalizedDatum_cap_volume_bound (A :
           riemannianVolumeMeasure (𝓡 3) (InsertionQuotient hB) (d.positiveSideInsertionMetric hA hAB)
             (range (DifferentialGeometry.Topology.adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB))) ≤
             ENNReal.ofReal (Real.sqrt ((metricScalarAt g x₀)⁻¹)) ^ 3 *
-              (2 * riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 metric {x | ‖x‖ ≤ transitionEnd}) := by
+              (2 * riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}) := by
   obtain ⟨ε, hε, hvolume⟩ := exists_insertedMetric_scaled_cap_volume_bound A hA
   obtain ⟨δ₀, hδ₀, hhalf, hprecision⟩ := staticWitnessVolume_precision_for_input_error A hA ε hε
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
@@ -226,7 +226,7 @@ theorem exists_canonicalStaticInsertionWitness_cap_volume_bound (A : ℝ) (hA : 
         riemannianVolumeMeasure (𝓡 3) (InsertionQuotient (inv_pos.mpr d.precision_pos))
           w.data.outMetric (range w.data.capMap) ≤
           ENNReal.ofReal (2 * (metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
-            riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 metric {x | ‖x‖ ≤ transitionEnd} := by
+            riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd} := by
   obtain ⟨δ₀, hδ₀, hhalf, hvolume⟩ :=
     staticWitnessVolume_exists_normalizedDatum_cap_volume_bound A hA
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
@@ -237,9 +237,9 @@ theorem exists_canonicalStaticInsertionWitness_cap_volume_bound (A : ℝ) (hA : 
   rw [w.properties.outMetric_eq, w.properties.capMap_eq, w.properties.capInclusion_eq]
   have hfactor :
       ENNReal.ofReal ((metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
-          (2 * riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 metric {x | ‖x‖ ≤ transitionEnd}) =
+          (2 * riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}) =
         ENNReal.ofReal (2 * (metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
-          riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 metric {x | ‖x‖ ≤ transitionEnd} := by
+          riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd} := by
     rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2), ENNReal.ofReal_ofNat]
     rw [← mul_assoc, mul_comm _ (2 : ℝ≥0∞)]
   exact hvol.trans_eq hfactor
@@ -257,7 +257,7 @@ theorem exists_canonicalStaticInsertionWitness_cap_volume_bound_of_scalar_lower
         riemannianVolumeMeasure (𝓡 3) (InsertionQuotient (inv_pos.mpr d.precision_pos))
           w.data.outMetric (range w.data.capMap) ≤
           ENNReal.ofReal (8 * Q ^ (-3 / 2 : ℝ)) *
-            riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 metric {x | ‖x‖ ≤ transitionEnd} := by
+            riemannianVolumeMeasure (𝓡 3) StaticWitnessVolume.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd} := by
   obtain ⟨δ₀, hδ₀, hhalf, hvolume⟩ :=
     exists_canonicalStaticInsertionWitness_cap_volume_bound A hA
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩

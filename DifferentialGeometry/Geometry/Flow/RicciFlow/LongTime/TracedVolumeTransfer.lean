@@ -90,7 +90,7 @@ theorem volume_transfer_R (C : ℝ) :
       ring
     rwa [he] at hh
   have hsetvol := traced_set_volume_of_sec H hatlt p (by positivity : (0 : ℝ) < r / 4) htr B
-    (isOpen_riemannianBallOf _ _ _).measurableSet hBsmall
+    (Geometry.Metric.isOpen_riemannianBallOf _ _ _).measurableSet hBsmall
     (fun q hq A v hav hvt => hsec v hav hvt _
       (riemannianBallOf_mono _ _ (by linarith : r / 4 ≤ r) (hcapture q hq A v hav hvt)))
   have hsmallvol := ballVolume_small_of_sec_component

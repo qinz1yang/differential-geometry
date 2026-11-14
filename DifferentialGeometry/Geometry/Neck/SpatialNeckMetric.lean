@@ -33,7 +33,7 @@ def spatialNeckNormalizedMetric (h : SmoothRiemannianMetric I N) (p : N)
     SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon) :=
   scaleMetric ((spatialNeckScale h p) ^ 2)⁻¹
     (inv_pos.mpr (pow_pos (spatialNeckScale_pos h p hscalar) 2))
-    (immersionInducedMetric h hPhi.isImmersion)
+    (Geometry.Metric.immersionInducedMetric h hPhi.isImmersion)
 
 omit [T2Space N] [SigmaCompactSpace N] in
 theorem spatialNeckNormalizedMetric_inner (h : SmoothRiemannianMetric I N) (p : N)
@@ -45,7 +45,7 @@ theorem spatialNeckNormalizedMetric_inner (h : SmoothRiemannianMetric I N) (p : 
       ((spatialNeckScale h p) ^ 2)⁻¹ * h.inner (Phi x)
         (mfderiv SpatialNeckCylinderModel I Phi x V)
         (mfderiv SpatialNeckCylinderModel I Phi x W) := by
-  rw [spatialNeckNormalizedMetric, scaleMetric_inner, immersionInducedMetric_inner]
+  rw [spatialNeckNormalizedMetric, scaleMetric_inner, Geometry.Metric.immersionInducedMetric_inner]
 
 theorem SpatialNeckWitness.normalizedMetric_eq_canonical
     {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}

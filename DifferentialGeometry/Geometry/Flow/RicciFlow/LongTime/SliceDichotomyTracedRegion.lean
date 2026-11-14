@@ -152,7 +152,7 @@ theorem ObservedHistory.slice_dichotomy_of_sliceData
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨Cbirth, hCbirth, hP⟩ := RetainedCoreHistory.slice_dichotomy_near hεle κ C1 C2 hκ
     Ctime Cgrad hphi hη₃ hLc

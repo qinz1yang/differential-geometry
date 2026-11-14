@@ -199,7 +199,7 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
       (∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, Q / 2 ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) →
       ∀ η : ℝ≥0∞,
       (∀ i, ENNReal.ofReal (8 * Q ^ (-3 / 2 : ℝ)) *
-          riemannianVolumeMeasure (𝓡 3) FiniteVolumeDebit.CurvGE3 metric {x | ‖x‖ ≤ transitionEnd} + η ≤
+          riemannianVolumeMeasure (𝓡 3) FiniteVolumeDebit.CurvGE3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd} + η ≤
         ENNReal.ofReal (2 * Real.pi / precision i) * ENNReal.ofReal (Q ^ (-3 / 2 : ℝ))) →
     let : SecondCountableTopology H := I.secondCountableTopology
     let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
@@ -239,7 +239,7 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
   let e : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} ≃ ι := retainedIndexEquiv
     (fun b : ι × Bool => cuttingSphereComponent hδ f hf hdisj b ∈ R) hone
   let capConst := ENNReal.ofReal (8 * Q ^ (-3 / 2 : ℝ)) *
-    riemannianVolumeMeasure (𝓡 3) FiniteVolumeDebit.CurvGE3 metric {x | ‖x‖ ≤ transitionEnd}
+    riemannianVolumeMeasure (𝓡 3) FiniteVolumeDebit.CurvGE3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}
   have hcaps : (∑' b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, riemannianVolumeMeasure (𝓡 3)
       (InsertionQuotient (inv_pos.mpr (d b).precision_pos))
       (w b).data.outMetric (range (w b).data.capMap)) ≤ ∑' i : ι, capConst := by
@@ -308,7 +308,7 @@ theorem exists_finiteFullPreparedMetric_volume_debit (A : ℝ) (hA : 0 < A) :
       ∀ (Q : ℝ), 0 < Q → (∀ i, metricScalarAt g (x₀ i) = Q) →
       (∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, Q / 2 ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) →
       (∀ i, precision i ≤ Real.pi /
-        (8 * (riemannianVolumeMeasure (𝓡 3) FiniteVolumeDebit.CurvGE3 metric {x | ‖x‖ ≤ transitionEnd}).toReal + 1)) →
+        (8 * (riemannianVolumeMeasure (𝓡 3) FiniteVolumeDebit.CurvGE3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}).toReal + 1)) →
     let : SecondCountableTopology H := I.secondCountableTopology
     let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
     let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp

@@ -62,7 +62,7 @@ theorem local_gap_estimate_at_four_radius_of_recent_cutoff_supply {P : OrientedT
         (rs i hi).order = (records k i).order ∧
         (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
         (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
@@ -488,7 +488,7 @@ theorem local_gap_estimate_at_four_radius_of_recent_cutoff_supply_and_fresh_kapp
         (rs i hi).order = (records k i).order ∧
         (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
         (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)

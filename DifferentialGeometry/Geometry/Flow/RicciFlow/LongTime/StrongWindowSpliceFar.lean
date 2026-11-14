@@ -28,7 +28,7 @@ theorem NormalizedNeck.chart_isLocalDiffeomorph {M : Type*} [TopologicalSpace M]
     IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ N.chart :=
   DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv N.chart
     N.chart_smooth.contMDiff
-    (fun x => immersionAt_mfderiv_injective (N.chart_smooth.isImmersion.isImmersionAt x))
+    (fun x => Metric.immersionAt_mfderiv_injective (N.chart_smooth.isImmersion.isImmersionAt x))
     (by simp [Module.finrank_prod, ThreeSpace])
 
 theorem NormalizedNeck.normalizedMetric_eq {M : Type*} [TopologicalSpace M]

@@ -87,7 +87,7 @@ theorem lateCutFamily_hasEventualDerivativeBounds_of_canonicalNeckSupplies {P : 
         (∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)) →
       ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
-        (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
         ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
           ((records j hj).static b).window x =
             ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z))

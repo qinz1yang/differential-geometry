@@ -79,7 +79,7 @@ theorem metricCovDeriv_contDiffOn_time
   have hx := chartLeviCivitaGoodSet_mem_baseSet (self_mem_chartLeviCivitaGoodSet (I := I) x)
   apply tensor0S_contDiffOn_of_components (coordinateFrameAtBasis (I := I) x hx)
   intro slots
-  have hh := referenceCovariantMetricComponents_contMDiffOn g J hgram gRef x a
+  have hh := Geometry.Metric.Convergence.referenceCovariantMetricComponents_contMDiffOn g J hgram gRef x a
     (fun q => slots (acEquiv a q))
   have ht := hh.comp (contMDiffOn_id.prodMk contMDiffOn_const)
     (fun t ht => ⟨ht, self_mem_chartLeviCivitaGoodSet (I := I) x⟩)

@@ -14,7 +14,6 @@ public import Mathlib.Topology.Algebra.ProperAction.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 noncomputable section

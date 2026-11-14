@@ -12,7 +12,6 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

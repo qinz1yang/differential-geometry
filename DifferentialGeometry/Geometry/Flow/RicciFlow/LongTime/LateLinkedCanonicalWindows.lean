@@ -43,7 +43,7 @@ theorem hjoint_of_knom {P : OrientedThreeStage.{u}} {g : P.Metric}
         (records i hi).order = (recs k i).order ∧
         (∀ α, HEq ((records i hi).neck α) ((recs k i).neck α)) ∧
         (∀ b, ((records i hi).static b).neck.scale = ((recs k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((records i hi).static b).inclusion (((records i hi).static b).witness.cap z) =
             ((recs k i).static b).inclusion (((recs k i).static b).witness.cap z))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
@@ -231,7 +231,7 @@ theorem hrec6_of_knom {P : OrientedThreeStage.{u}} {g : P.Metric}
         (records i hi).order = (recs k i).order ∧
         (∀ α, HEq ((records i hi).neck α) ((recs k i).neck α)) ∧
         (∀ b, ((records i hi).static b).neck.scale = ((recs k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((records i hi).static b).inclusion (((records i hi).static b).witness.cap z) =
             ((recs k i).static b).inclusion (((recs k i).static b).witness.cap z))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
@@ -291,7 +291,7 @@ theorem exists_uniform_capTubeHasNeckChart_of_lateLinkedRecordsSupply {P : Orien
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
-          ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : ThreeBall),
+          ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
             ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)),
               W.capTubeHasNeckChart ε := by
@@ -316,7 +316,7 @@ theorem eventually_forall_exists_cap_tube_neck_chart {P : OrientedThreeStage.{u}
       ∀ i : ∀ k, Fin (Kh k).eventCount,
         Tendsto (fun k => c k * (Kh k).time (i k).succ) atTop atTop →
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
-          ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : ThreeBall),
+          ∀ (b : ((Kh k).event (i k)).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
             ∃ W : SpatialCanonicalWitness ((Kh k).event (i k)).outputMetric ε C1 C2
               ((Rc.static b).inclusion ((Rc.static b).witness.cap x)),
               W.capTubeHasNeckChart ε := by
@@ -508,7 +508,7 @@ theorem hrec6'_of_knom {P : OrientedThreeStage.{u}} {g : P.Metric}
         (records i hi).order = (recs k i).order ∧
         (∀ α, HEq ((records i hi).neck α) ((recs k i).neck α)) ∧
         (∀ b, ((records i hi).static b).neck.scale = ((recs k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((records i hi).static b).inclusion (((records i hi).static b).witness.cap z) =
             ((recs k i).static b).inclusion (((recs k i).static b).witness.cap z))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :

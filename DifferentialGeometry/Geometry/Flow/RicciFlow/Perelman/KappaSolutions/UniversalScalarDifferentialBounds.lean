@@ -30,7 +30,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem threeSpace_finrank_cast_eq_three : ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3 := by
-  rw [finrank_threeSpace_eq_three]; norm_num
+  rw [Topology.Manifold.finrank_threeSpace_eq_three]; norm_num
 
 private theorem rpow_mixedCurvatureWeight_zero_zero (R : ℝ) :
     R ^ mixedCurvatureWeight 0 0 = R := by
@@ -159,7 +159,7 @@ theorem abs_derivWithin_scalar_Iic_le_of_universal {C₀ C₂ B : ℝ}
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
     (hF : IsAncientKappaSolution (I := ThreeSpaceModel) kappa F) (x : F.M) :
     |derivWithin (fun s : ℝ => F.S.scalar s x) (Set.Iic 0) 0| ≤ B * F.S.scalar 0 x ^ 2 := by
-  have hK : KLim kappa F := ancientKappaThree_toKLim F hF finrank_threeSpace_eq_three
+  have hK : KLim kappa F := ancientKappaThree_toKLim F hF Topology.Manifold.finrank_threeSpace_eq_three
   have hcont : ContinuousOn (fun s : ℝ => F.S.scalar s x) (Set.Icc (-1 : ℝ) 0) := by
     have hmap : Continuous (fun s : ℝ => (s, x)) := continuous_id.prodMk continuous_const
     have h := F.isSolution.scalarCont.comp hmap.continuousOn
@@ -220,7 +220,7 @@ theorem exists_universal_scalarDifferentialBounds {C₀ C₁ C₂ : ℝ}
           mul_le_mul_of_nonneg_right hηgrad hnn
       _ = η * F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
             Real.sqrt ((F.S.base.metric t).inner x v v) := by ring
-  · exact (ancientKappaThree_toKLim F hF finrank_threeSpace_eq_three).scalar_derivWithin_nonneg htc x
+  · exact (ancientKappaThree_toKLim F hF Topology.Manifold.finrank_threeSpace_eq_three).scalar_derivWithin_nonneg htc x
   · rcases lt_or_eq_of_le ht with htneg | rfl
     · have htreg : t ∈ ancientTimeInterval.regular := by
         simpa only [ancientTimeInterval_regular, Set.mem_Iio] using htneg

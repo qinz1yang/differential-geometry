@@ -61,7 +61,7 @@ theorem riemannianEDistOf_le_of_inner_le_mul (g h : SmoothRiemannianMetric I M) 
     (hQ : 0 < Q) (hcomp : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ Q * g.inner x v v)
     (hd : ∀ x y : M, riemannianEDistOf g x y ≤ ENNReal.ofReal d) (x y : M) :
     riemannianEDistOf h x y ≤ ENNReal.ofReal (Real.sqrt Q * (max d 0 + 1)) := by
-  have hsub := riemannianBallOf_subset_of_inner_le_mul g h x (r := max d 0 + 1) hQ
+  have hsub := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul g h x (r := max d 0 + 1) hQ
     (fun q _ w => hcomp q w)
   have hy : y ∈ riemannianBallOf g x (max d 0 + 1) := by
     change riemannianEDistOf g x y < ENNReal.ofReal (max d 0 + 1)

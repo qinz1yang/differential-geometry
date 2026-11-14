@@ -38,14 +38,14 @@ abbrev localPullMetricErrorSection (g : SmoothRiemannianMetric I M) (F : M → M
 
 private def chartErrorModel (P' : E → (E →L[ℝ] E →L[ℝ] ℝ)) :
     E × (E × (E →L[ℝ] E)) → Tensor0SModel 2 ℝ E := fun p =>
-  bilinearTensor02 (pullbackForm (P' (p.1 + p.2.1),
+  Metric.Pullback.bilinearTensor02 (pullbackForm (P' (p.1 + p.2.1),
     ContinuousLinearMap.id ℝ E + p.2.2) - P' p.1)
 
 private theorem chartErrorModel_contDiff
     {P' : E → (E →L[ℝ] E →L[ℝ] ℝ)} (hP' : ContDiff ℝ ∞ P') :
     ContDiff ℝ ∞ (chartErrorModel P') := by
   unfold chartErrorModel
-  refine bilinearTensor02_contDiff.comp (ContDiff.sub ?_ (hP'.comp contDiff_fst))
+  refine Metric.Pullback.bilinearTensor02_contDiff.comp (ContDiff.sub ?_ (hP'.comp contDiff_fst))
   refine pullbackForm.contDiff.comp (ContDiff.prodMk ?_ ?_)
   · exact hP'.comp (contDiff_fst.add (contDiff_fst.comp contDiff_snd))
   · exact contDiff_const.add (contDiff_snd.comp contDiff_snd)
@@ -55,10 +55,10 @@ private theorem chartErrorModel_zero (P' : E → (E →L[ℝ] E →L[ℝ] ℝ)) 
   have h : pullbackForm (P' (y + 0), ContinuousLinearMap.id ℝ E + 0) = P' y := by
     ext v w
     simp [pullbackForm_apply]
-  change bilinearTensor02 (pullbackForm (P' (y + 0), ContinuousLinearMap.id ℝ E + 0) -
+  change Metric.Pullback.bilinearTensor02 (pullbackForm (P' (y + 0), ContinuousLinearMap.id ℝ E + 0) -
     P' y) = 0
   rw [h, sub_self]
-  unfold bilinearTensor02
+  unfold Metric.Pullback.bilinearTensor02
   rw [ContinuousLinearMap.comp_zero]
   ext m
   simp [ContinuousLinearMap.uncurryLeft_apply]
@@ -156,7 +156,7 @@ private theorem chartErrorModel_eq
   have hFy' : F ((extChartAt I c).symm y) ∈ (interiorChart I ∞ c).source := by
     rw [interiorChart_source, (isOpen_extChartAt_target c).interior_eq]
     exact ⟨by rwa [extChartAt_source] at hFy, (extChartAt I c).map_source hFy⟩
-  rw [pullbackError_model_eq g g F c c hy' hF' hFy']
+  rw [Metric.Pullback.pullbackError_model_eq g g F c c hy' hF' hFy']
   have hfd : fderiv ℝ (extChartAt I c ∘ F ∘ (extChartAt I c).symm) y =
       ContinuousLinearMap.id ℝ E + fderiv ℝ (chartDisplacement (I := I) c F) y := by
     have hcomp : (extChartAt I c ∘ F ∘ (extChartAt I c).symm) =
@@ -169,7 +169,7 @@ private theorem chartErrorModel_eq
       y + chartDisplacement (I := I) c F y := by
     simp [chartDisplacement]
   rw [hfd, hu']
-  change bilinearTensor02 (pullbackForm
+  change Metric.Pullback.bilinearTensor02 (pullbackForm
       (pullbackMetricCoefficients g (interiorChart I ∞ c).symm
           (y + chartDisplacement (I := I) c F y),
         ContinuousLinearMap.id ℝ E + fderiv ℝ (chartDisplacement (I := I) c F) y) -
@@ -225,7 +225,7 @@ private theorem compact_tensor_fiber_norm_bounds
   have hhom : ∀ y ∈ K, ∀ (t : ℝ) (v : Tensor0SModel s ℝ E),
       f (y, t • v) = |t| * f (y, v) := by
     intro y hy t v
-    simp only [f, hsy _ (hbase y hy), map_smul, fiberNorm_smul]
+    simp only [f, hsy _ (hbase y hy), map_smul, Metric.fiberNorm_smul]
   obtain ⟨m, C, hm, hC, hbound⟩ := _root_.DifferentialGeometry.Analysis.exists_pos_mul_norm_le_of_continuousOn_homogeneous (f := f) hK hf hhom hpos
   refine ⟨m, C, hm, hC, fun y hy A => ?_⟩
   have hA : e.symm (b y) (e.continuousLinearEquivAt ℝ (b y) (hbase y hy) A) = A := by
@@ -275,7 +275,7 @@ private theorem chartCovRevLow [T2Space M] (g : SmoothRiemannianMetric I M) (c :
       ∀ y ∈ K, tensor0SFiberNorm g ((extChartAt I c).symm y) (s + j)
           (iteratedMetricCovariantDerivative g s T j ((extChartAt I c).symm y)) ≤
         C * ∑ i ∈ Finset.range (j + 1), ‖iteratedFDeriv ℝ i (tensor0SModelInChart s c T) y‖ := by
-  obtain ⟨CA, hCA, hA⟩ := chartCovModelRevUnif g c hK hKt s j
+  obtain ⟨CA, hCA, hA⟩ := Metric.chartCovModelRevUnif g c hK hKt s j
   obtain ⟨CN, hCN, hN⟩ := chartCovNormRevLow g c hK hKt (s + j)
   refine ⟨CN * CA, mul_nonneg hCN hCA, fun W hW hKW T hT y hy => ?_⟩
   refine (hN y hy _).trans ?_

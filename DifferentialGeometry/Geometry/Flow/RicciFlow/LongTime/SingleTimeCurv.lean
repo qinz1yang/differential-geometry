@@ -66,7 +66,7 @@ theorem metric_abs_le_single (hs : 0 < s)
   have herr := hck 0 (Nat.zero_le _) p hp
   have hscale : metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ 0 p =
       tensor0SFiberNorm Hm.metric p 2
-        (rawPullbackError (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
+        (Geometry.Metric.Pullback.rawPullbackError (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
           Hm.metric φ p) := by
     rw [show metricPullbackError Hm (postMetric F.observation s) s⁻¹ φ 0 p =
         ckErr Hm (postMetric F.observation s) s⁻¹ φ 0 p from rfl,
@@ -76,18 +76,18 @@ theorem metric_abs_le_single (hs : 0 < s)
     rfl
   rw [hscale] at herr
   have hbound := abs_tensor02_apply_le_norm_mul Hm.metric
-    (rawPullbackError (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
+    (Geometry.Metric.Pullback.rawPullbackError (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
       Hm.metric φ p) v
   have h0 : ∀ (L : TangentSpace (𝓡 3) p →L[ℝ] TangentSpace (𝓡 3) p →L[ℝ] ℝ),
       (((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp L).uncurryLeft :
         Tensor0SSpace 2 (𝓡 3) p) ![v, v] = L v v := fun L => by rfl
-  have heval : rawPullbackError
+  have heval : Geometry.Metric.Pullback.rawPullbackError
         (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)) Hm.metric φ p
         ![v, v] =
       (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)).inner
         (φ p) (mfderiv (𝓡 3) (𝓡 3) φ p v) (mfderiv (𝓡 3) (𝓡 3) φ p v) -
         Hm.metric.inner p v v := by
-    rw [rawPullbackError]
+    rw [Geometry.Metric.Pullback.rawPullbackError]
     exact (h0 _).trans (by
       simp only [sub_apply, localPullInner_apply, scaleMetric_inner])
   rw [heval] at hbound
@@ -404,7 +404,7 @@ theorem hLow_single (Hm : FiniteVolumeHyperbolicModel.{u}) :
         normSq0S q' z 4 (metricRm04At q' z) := rfl
     rw [h0] at hbd
     exact Real.sqrt_le_left hCpos0.le |>.mp hbd
-  have hsecq := DifferentialGeometry.RicciFlow.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+  have hsecq := Geometry.Curvature.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
     (I := 𝓡 3) q' z hbd'
   rw [Real.sqrt_sq hCpos0.le] at hsecq
   refine ((hiff _).mp hsecq).mono ?_

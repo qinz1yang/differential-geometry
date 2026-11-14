@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

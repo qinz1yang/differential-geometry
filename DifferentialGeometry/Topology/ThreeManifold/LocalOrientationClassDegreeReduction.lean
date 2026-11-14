@@ -40,7 +40,7 @@ theorem euclideanStandardSimplexClass_generator_iff_exists_boundary_functional_e
         DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexBoundaryClass.{u}).mp hU
     exact ⟨φ, hφ⟩
   · rintro ⟨ψ, hψ⟩
-    exact DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass_generator_of_boundaryClass_functional_eq_one ψ hψ
+    exact Topology.euclideanStandardSimplexClass_generator_of_boundaryClass_functional_eq_one ψ hψ
 
 theorem euclideanStandardSimplexClass_generator_iff_puncturedBoundaryClass_generator :
     Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.euclideanStandardSimplexClass.{u}) ↔
@@ -91,11 +91,11 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Ri
 
 theorem exists_unique_fundamentalClass_iff_exists_and_injective_localization
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) :
-    (∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    (∃! z : Topology.IntegralHomology M 3, ∀ x : M,
         DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) ↔
-      (∃ z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+      (∃ z : Topology.IntegralHomology M 3, ∀ x : M,
         DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) ∧
-      Function.Injective (fun w : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3 =>
+      Function.Injective (fun w : Topology.IntegralHomology M 3 =>
         fun x : M => DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 w) := by
   constructor
   · rintro ⟨z, hz, huniq⟩
@@ -112,7 +112,7 @@ theorem exists_unique_fundamentalClass_iff_exists_and_injective_localization
       rw [map_add, hdiff x, add_zero, hz x]
     have h1 : z + (w - w') = z := huniq _ hzw
     have h0 : w - w' = 0 := by
-      have h2 := congrArg (fun t : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3 => t - z) h1
+      have h2 := congrArg (fun t : Topology.IntegralHomology M 3 => t - z) h1
       simpa using h2
     exact sub_eq_zero.mp h0
   · rintro ⟨⟨z, hz⟩, hinj⟩
@@ -121,7 +121,7 @@ theorem exists_unique_fundamentalClass_iff_exists_and_injective_localization
       rw [hz' x, hz x])⟩
 
 theorem bijective_zsmul_of_forall_absoluteToRelative_eq_and_injective
-    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M) (z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3)
+    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M) (z : Topology.IntegralHomology M 3)
     (hz : ∀ y : M, DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y)
     (hlocal : Function.Bijective (fun k : ℤ => k • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x))
     (hinj : Function.Injective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3)) :

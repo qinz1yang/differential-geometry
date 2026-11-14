@@ -20,15 +20,15 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem not_puncturedThreeManifoldTopHomologyVanishing_threeSpace :
-    ¬ PuncturedThreeManifoldTopHomologyVanishing ThreeSpace 0 :=
+    ¬ ThreeManifold.PuncturedThreeManifoldTopHomologyVanishing ThreeSpace 0 :=
   fun h => not_subsingleton_integralSingularHomology_two_compl_origin h.1.1
 
 theorem not_closedThreeManifoldPuncturedVanishing_threeSpace :
-    ¬ ClosedThreeManifoldPuncturedVanishing ThreeSpace 0 :=
+    ¬ ThreeManifold.ClosedThreeManifoldPuncturedVanishing ThreeSpace 0 :=
   fun h => not_subsingleton_integralSingularHomology_two_compl_origin h.1
 
 theorem not_closedThreeManifoldFundamentalClassFrontier :
-    ¬ ClosedThreeManifoldFundamentalClassFrontier.{0} :=
+    ¬ ThreeManifold.ClosedThreeManifoldFundamentalClassFrontier.{0} :=
   fun h => not_puncturedThreeManifoldTopHomologyVanishing_threeSpace (h.1 ThreeSpace 0)
 
 theorem not_poincareDualityTwoOne_punctured_threeSpace :
@@ -45,9 +45,9 @@ theorem subsingleton_integralSingularHomology_compl_singleton_of_homeomorph_punc
 
 theorem puncturedThreeManifoldTopHomologyVanishing_of_puncturedVanishing_of_punctureHomeomorph
     {M : Type u} [TopologicalSpace M] (x₀ : M)
-    (h : ClosedThreeManifoldPuncturedVanishing M x₀)
+    (h : ThreeManifold.ClosedThreeManifoldPuncturedVanishing M x₀)
     (htrans : ∀ x : M, Nonempty (({x₀}ᶜ : Set M) ≃ₜ ({x}ᶜ : Set M))) :
-    PuncturedThreeManifoldTopHomologyVanishing M x₀ :=
+    ThreeManifold.PuncturedThreeManifoldTopHomologyVanishing M x₀ :=
   ⟨h, fun x => (htrans x).elim fun e =>
     subsingleton_integralSingularHomology_compl_singleton_of_homeomorph_puncture x₀ x 3 e h.2⟩
 
@@ -55,53 +55,53 @@ theorem puncturedThreeManifoldTopHomologyVanishing_of_noncompactPoincareDuality_
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] [ConnectedSpace M] [SimplyConnectedSpace M]
     (x₀ : M) (h : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
-    (hv : noncompactThreeManifoldTopHomologyVanishing.{u}) :
-    PuncturedThreeManifoldTopHomologyVanishing M x₀ :=
-  ⟨⟨subsingleton_integralHomology_compl_singleton_two_of_noncompactPoincareDuality_of_simplyConnected
+    (hv : ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u}) :
+    ThreeManifold.PuncturedThreeManifoldTopHomologyVanishing M x₀ :=
+  ⟨⟨ThreeManifold.subsingleton_integralHomology_compl_singleton_two_of_noncompactPoincareDuality_of_simplyConnected
       x₀ h,
-    subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
+    ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
       hv x₀⟩,
     fun x =>
-      subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
+      ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
         hv x⟩
 
 theorem absoluteToRelative_bijective_of_noncompactPoincareDuality_of_noncompactVanishing
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] [ConnectedSpace M] [SimplyConnectedSpace M]
     (x₀ : M) (h : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
-    (hv : noncompactThreeManifoldTopHomologyVanishing.{u}) :
+    (hv : ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u}) :
     Function.Bijective (absoluteToRelative M ({x₀}ᶜ) 3) :=
   ⟨absoluteToRelative_compl_singleton_injective_of_subsingleton x₀
-      (subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
+      (ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
         hv x₀),
-    absoluteToRelative_surjective_of_noncompactPoincareDuality_punctured x₀ h⟩
+    ThreeManifold.absoluteToRelative_surjective_of_noncompactPoincareDuality_punctured x₀ h⟩
 
 theorem closedThreeManifoldPuncturedVanishing_sphereThree (x : SphereThree) :
-    ClosedThreeManifoldPuncturedVanishing SphereThree x :=
-  ⟨subsingleton_integralHomology_two_compl_singleton_sphereThree x,
-    subsingleton_integralHomology_three_compl_singleton_sphereThree x⟩
+    ThreeManifold.ClosedThreeManifoldPuncturedVanishing SphereThree x :=
+  ⟨ThreeManifold.subsingleton_integralHomology_two_compl_singleton_sphereThree x,
+    ThreeManifold.subsingleton_integralHomology_three_compl_singleton_sphereThree x⟩
 
 theorem puncturedThreeManifoldTopHomologyVanishing_sphereThree (x₀ : SphereThree) :
-    PuncturedThreeManifoldTopHomologyVanishing SphereThree x₀ :=
-  ⟨⟨subsingleton_integralHomology_two_compl_singleton_sphereThree x₀,
-      subsingleton_integralHomology_three_compl_singleton_sphereThree x₀⟩,
-    fun x => subsingleton_integralHomology_three_compl_singleton_sphereThree x⟩
+    ThreeManifold.PuncturedThreeManifoldTopHomologyVanishing SphereThree x₀ :=
+  ⟨⟨ThreeManifold.subsingleton_integralHomology_two_compl_singleton_sphereThree x₀,
+      ThreeManifold.subsingleton_integralHomology_three_compl_singleton_sphereThree x₀⟩,
+    fun x => ThreeManifold.subsingleton_integralHomology_three_compl_singleton_sphereThree x⟩
 
 theorem absoluteToRelative_bijective_sphereThree (x₀ : SphereThree) :
     Function.Bijective (absoluteToRelative SphereThree ({x₀}ᶜ) 3) :=
   ⟨absoluteToRelative_compl_singleton_injective_of_subsingleton x₀
-      (subsingleton_integralHomology_three_compl_singleton_sphereThree x₀),
+      (ThreeManifold.subsingleton_integralHomology_three_compl_singleton_sphereThree x₀),
     absoluteToRelative_surjective_of_subsingleton_punctured x₀
-      (subsingleton_integralHomology_two_compl_singleton_sphereThree x₀)⟩
+      (ThreeManifold.subsingleton_integralHomology_two_compl_singleton_sphereThree x₀)⟩
 
 def ClosedThreeManifoldFundamentalClassConnectingInput : Prop :=
   (∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
       [T2Space M] [CompactSpace M] [ConnectedSpace M] (x₀ : M),
       integralRelativeConnecting 2 ({x₀}ᶜ : Set M) = 0) ∧
-  noncompactThreeManifoldTopHomologyVanishing.{u} ∧
+  ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u} ∧
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
       [T2Space M] [CompactSpace M] [ConnectedSpace M] (o : TangentOrientationSection M),
-      localClassTransport o
+      ThreeManifold.localClassTransport o
 
 theorem exists_unique_fundamentalClass_of_connectingInput
     (h : ClosedThreeManifoldFundamentalClassConnectingInput.{u})
@@ -110,9 +110,9 @@ theorem exists_unique_fundamentalClass_of_connectingInput
     (x₀ : M) (o : TangentOrientationSection M) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
-  exists_unique_fundamentalClass_of_connecting_eq_zero_of_localClassTransport o (h.2.2 M o)
+  ThreeManifold.exists_unique_fundamentalClass_of_connecting_eq_zero_of_localClassTransport o (h.2.2 M o)
     x₀ (h.1 M x₀)
-    (subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
+    (ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
       h.2.1 x₀)
 
 def ClosedThreeManifoldFundamentalClassStandingHypotheses : Prop :=
@@ -121,16 +121,16 @@ def ClosedThreeManifoldFundamentalClassStandingHypotheses : Prop :=
       Function.Bijective (absoluteToRelative M ({x₀}ᶜ) 3)) ∧
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
       [T2Space M] [CompactSpace M] [ConnectedSpace M] (o : TangentOrientationSection M),
-      localClassTransport o
+      ThreeManifold.localClassTransport o
 
 theorem exists_unique_fundamentalClass_of_absoluteToRelative_bijective_of_localClassTransport
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    [ConnectedSpace M] (o : TangentOrientationSection M) (htransport : localClassTransport o)
+    [ConnectedSpace M] (o : TangentOrientationSection M) (htransport : ThreeManifold.localClassTransport o)
     (x₀ : M) (hbij : Function.Bijective (absoluteToRelative M ({x₀}ᶜ) 3)) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
-  exists_unique_fundamentalClass_of_surjective_and_injective o
-    (localClassRealizationLocallyConstant_of_localClassTransport o htransport) x₀ hbij.2 hbij.1
+  ThreeManifold.exists_unique_fundamentalClass_of_surjective_and_injective o
+    (ThreeManifold.localClassRealizationLocallyConstant_of_localClassTransport o htransport) x₀ hbij.2 hbij.1
 
 theorem exists_unique_fundamentalClass_of_closedThreeManifoldStandingHypotheses
     (h : ClosedThreeManifoldFundamentalClassStandingHypotheses.{u})
@@ -146,10 +146,10 @@ theorem closedThreeManifoldFundamentalClassStandingHypotheses_of_noncompactPoinc
     (hpd : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
       [SimplyConnectedSpace M] (x₀ : M), noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
-    (hv : noncompactThreeManifoldTopHomologyVanishing.{u})
+    (hv : ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u})
     (htransport : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-      (o : TangentOrientationSection M), localClassTransport o) :
+      (o : TangentOrientationSection M), ThreeManifold.localClassTransport o) :
     ClosedThreeManifoldFundamentalClassStandingHypotheses.{u} :=
   ⟨fun M _ _ _ _ _ _ _ x₀ =>
     absoluteToRelative_bijective_of_noncompactPoincareDuality_of_noncompactVanishing x₀

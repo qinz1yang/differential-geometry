@@ -368,7 +368,7 @@ theorem hLow (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) 
     rw [h0] at hbd
     have := Real.sqrt_le_left hCpos0.le |>.mp hbd
     exact this
-  have hsecq := DifferentialGeometry.RicciFlow.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+  have hsecq := Geometry.Curvature.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
     (I := 𝓡 3) q' z hbd'
   rw [Real.sqrt_sq hCpos0.le] at hsecq
   refine ((hiff _).mp hsecq).mono ?_

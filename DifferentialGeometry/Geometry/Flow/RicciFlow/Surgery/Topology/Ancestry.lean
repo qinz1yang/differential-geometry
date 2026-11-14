@@ -49,8 +49,8 @@ theorem rfs_finite_ancestry (H : ObservedHistory.{u}) (parameters : CutoffParame
       letI : ConnectedSpace P.Carrier := (H.stage j).component_connected (chain.component j)
       letI : SimplyConnectedSpace P.Carrier := hSC j (chain.component j)
       ∀ q : P.Carrier,
-        Function.Injective (fun z : ℤ => positiveHomotopyClass P.orientation q ^ z) ∧
-        positiveFreeContractibleClass P.orientation ≠ FreeHomotopyClass.mk
+        Function.Injective (fun z : ℤ => Topology.ThreeManifold.positiveHomotopyClass P.orientation q ^ z) ∧
+        Topology.positiveFreeContractibleClass P.orientation ≠ FreeHomotopyClass.mk
           (ContinuousMap.const (Sphere 2)
             (⟨constantLoops q, isContractibleLoop_constant q⟩ : ContractibleContinuousLoop P.Carrier))) ∧
     (∀ j : Fin H.eventCount,
@@ -64,11 +64,11 @@ theorem rfs_finite_ancestry (H : ObservedHistory.{u}) (parameters : CutoffParame
       letI : SimplyConnectedSpace P.Carrier := hSC j.castSucc ((H.event j).transition.childParent child)
       letI : SimplyConnectedSpace Q.Carrier := hSC j.succ child
       ∃ K : G.ComparisonSupport child,
-        (∀ p : P.Carrier, basedHomotopyMap K.canonicalWholeParentMap p
-          (positiveHomotopyClass P.orientation p) =
-            positiveHomotopyClass Q.orientation (K.canonicalWholeParentMap p)) ∧
+        (∀ p : P.Carrier, Topology.basedHomotopyMap K.canonicalWholeParentMap p
+          (Topology.ThreeManifold.positiveHomotopyClass P.orientation p) =
+            Topology.ThreeManifold.positiveHomotopyClass Q.orientation (K.canonicalWholeParentMap p)) ∧
         FreeHomotopyClass.map (contractibleLoopPostcompose K.canonicalWholeParentMap)
-          (positiveFreeContractibleClass P.orientation) = positiveFreeContractibleClass Q.orientation) := by
+          (Topology.positiveFreeContractibleClass P.orientation) = Topology.positiveFreeContractibleClass Q.orientation) := by
   let chain := finiteAncestorChain H terminal
   let hSC := rfs_simply_connected_history H h0
   constructor
@@ -78,8 +78,8 @@ theorem rfs_finite_ancestry (H : ObservedHistory.{u}) (parameters : CutoffParame
     let : SimplyConnectedSpace P.Carrier := hSC j (chain.component j)
     dsimp only
     intro q
-    exact ⟨positiveHomotopyClass_infiniteOrder P.orientation q,
-      positiveFreeContractibleClass_nontrivial P.orientation q⟩
+    exact ⟨Topology.ThreeManifold.positiveHomotopyClass_infiniteOrder P.orientation q,
+      Topology.positiveFreeContractibleClass_nontrivial P.orientation q⟩
   · intro j
     let G := cutoff j
     let child := chain.component j.succ
@@ -91,14 +91,14 @@ theorem rfs_finite_ancestry (H : ObservedHistory.{u}) (parameters : CutoffParame
     let : SimplyConnectedSpace P.Carrier := hSC j.castSucc ((H.event j).transition.childParent child)
     let : SimplyConnectedSpace Q.Carrier := hSC j.succ child
     obtain ⟨K⟩ := G.rfs_comparison_support child
-    have hd : orientedDegree P.orientation Q.orientation K.canonicalWholeParentMap = 1 := by
-      apply (orientedDegree_eq_iff P.orientation Q.orientation K.canonicalWholeParentMap 1).mpr
+    have hd : Topology.ThreeManifold.orientedDegree P.orientation Q.orientation K.canonicalWholeParentMap = 1 := by
+      apply (Topology.ThreeManifold.orientedDegree_eq_iff P.orientation Q.orientation K.canonicalWholeParentMap 1).mpr
       simpa only [one_smul] using K.rfs_collapse_degree.2.2.2.1
-    refine ⟨K, ?_, positiveFreeContractibleClass_natural P.orientation Q.orientation
+    refine ⟨K, ?_, Topology.positiveFreeContractibleClass_natural P.orientation Q.orientation
       K.canonicalWholeParentMap hd⟩
     intro p
     simpa only [hd, zpow_one] using
-      rfs_degree_class_transport P.orientation Q.orientation K.canonicalWholeParentMap p
+      Topology.ThreeManifold.rfs_degree_class_transport P.orientation Q.orientation K.canonicalWholeParentMap p
 
 structure AncestorRestrictionData (short long : ObservedHistory.{u}) where
   count_le : short.eventCount ≤ long.eventCount

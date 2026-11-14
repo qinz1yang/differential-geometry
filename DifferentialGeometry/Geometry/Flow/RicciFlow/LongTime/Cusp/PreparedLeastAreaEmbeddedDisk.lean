@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReparametrizedFoldCompetitor
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlat
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 
 @[expose] public section
 

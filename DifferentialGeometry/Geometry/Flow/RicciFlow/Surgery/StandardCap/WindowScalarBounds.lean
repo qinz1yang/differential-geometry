@@ -23,12 +23,12 @@ theorem exists_uniform_window_scalar_bounds_of_metric_close
     ∃ ε C : ℝ, 0 < ε ∧ 1 ≤ C ∧
       ∀ g : SmoothRiemannianMetric ThreeModel (standardCapWindow D),
         metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ R} 2
-          g (metric.restrictOpen (standardCapWindow D))
-          (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε →
+          g (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε →
         ∀ x : standardCapWindow D, ‖x.val‖ ≤ R →
           1/2 < metricScalarAt g x ∧ metricScalarAt g x < C := by
   let K : Set (standardCapWindow D) := {x | ‖x.val‖ ≤ R}
-  let gRef := metric.restrictOpen (standardCapWindow D)
+  let gRef := Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)
   have hK : IsCompact K := by
     have hc : IsCompact {x : ThreeSpace | ‖x‖ ≤ R} := by
       simpa only [Metric.closedBall,dist_zero_right] using isCompact_closedBall (0 : ThreeSpace) R
@@ -44,9 +44,9 @@ theorem exists_uniform_window_scalar_bounds_of_metric_close
   intro g hg x hx
   have herr := hclose g (fun y hy j hj =>
     (metricDerivNorm_lt_of_sup_lt K 2 g gRef gRef hg hj hy).le) x hx
-  have hsc : metricScalarAt gRef x = metricScalarAt metric x.val :=
-    metricScalarAt_restrictOpen metric (standardCapWindow D) x
-  have hlower : 1 ≤ metricScalarAt gRef x := hsc.symm ▸ one_le_metricScalarAt x.val
+  have hsc : metricScalarAt gRef x = metricScalarAt Geometry.Neck.StandardCap.metric x.val :=
+    metricScalarAt_restrictOpen Geometry.Neck.StandardCap.metric (standardCapWindow D) x
+  have hlower : 1 ≤ metricScalarAt gRef x := hsc.symm ▸ Geometry.Neck.StandardCap.one_le_metricScalarAt x.val
   have hupper : metricScalarAt gRef x ≤ B := hB (mem_image_of_mem _ hx)
   constructor
   · linarith [(abs_lt.mp herr).1]
@@ -70,18 +70,18 @@ theorem exists_subseq_marked_scalar_limit_of_metric_cp_convergence
     (N : ℕ) (hN : 2 ≤ N)
     (gSeq : ℕ → SmoothRiemannianMetric ThreeModel (standardCapWindow D))
     (hconv : MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N gSeq
-      (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)))
     (u : ℕ → standardCapWindow D) (hu : ∀ n, ‖(u n).val‖ ≤ transitionEnd) :
     ∃ (φ : ℕ → ℕ) (uLim : standardCapWindow D), StrictMono φ ∧
       ‖uLim.val‖ ≤ transitionEnd ∧ Tendsto (u ∘ φ) atTop (𝓝 uLim) ∧
       Tendsto (fun n => metricScalarAt (gSeq (φ n)) (u (φ n))) atTop
-        (𝓝 (metricScalarAt (metric.restrictOpen (standardCapWindow D)) uLim)) ∧
-      1 ≤ metricScalarAt (metric.restrictOpen (standardCapWindow D)) uLim ∧
+        (𝓝 (metricScalarAt (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) uLim)) ∧
+      1 ≤ metricScalarAt (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) uLim ∧
       ∀ᶠ n in atTop, 1 / 2 < metricScalarAt (gSeq n) (u n) := by
   let K : Set (standardCapWindow D) := {x | ‖x.val‖ ≤ r}
   let A : Set (standardCapWindow D) := {x | ‖x.val‖ ≤ transitionEnd}
-  let gRef := metric.restrictOpen (standardCapWindow D)
+  let gRef := Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)
   have hK : IsCompact K := marked_scalar_limit_isCompact_norm_le D r hrD
   have hA : IsCompact A :=
     marked_scalar_limit_isCompact_norm_le D transitionEnd (htr.trans_lt hrD)
@@ -106,7 +106,7 @@ theorem exists_subseq_marked_scalar_limit_of_metric_cp_convergence
       (hdiff.comp hφ.tendsto_atTop).add href
   have hlower (x : standardCapWindow D) : 1 ≤ metricScalarAt gRef x := by
     rw [metricScalarAt_restrictOpen]
-    exact one_le_metricScalarAt x.val
+    exact Geometry.Neck.StandardCap.one_le_metricScalarAt x.val
   refine ⟨φ, uLim, hφ, huLim, hlim, hscalar, hlower uLim, ?_⟩
   filter_upwards [hdiff.eventually (Ioi_mem_nhds (show -(1 / 2 : ℝ) < 0 by norm_num))]
     with n hn
@@ -121,12 +121,12 @@ theorem eventually_half_lt_metricScalarAt_of_metric_cp_convergence
     {D r : ℝ} (hrD : r < D + 1) {N : ℕ} (hN : 2 ≤ N)
     (g : ℕ → SmoothRiemannianMetric ThreeModel (standardCapWindow D))
     (hconv : MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N g
-      (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D))) :
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))) :
     ∀ᶠ n in atTop, ∀ x : standardCapWindow D, ‖x.val‖ ≤ r →
       1 / 2 < metricScalarAt (g n) x := by
   let K : Set (standardCapWindow D) := {x | ‖x.val‖ ≤ r}
-  let gRef := metric.restrictOpen (standardCapWindow D)
+  let gRef := Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)
   have hK : IsCompact K := by
     have hc : IsCompact {x : ThreeSpace | ‖x‖ ≤ r} := by
       simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : ThreeSpace) r
@@ -142,7 +142,7 @@ theorem eventually_half_lt_metricScalarAt_of_metric_cp_convergence
     (derivNorm_le_sup hK (hj.trans hN) (g n) gRef gRef hy).trans (hn₀ n hn).le) x hx
   have hlower : 1 ≤ metricScalarAt gRef x := by
     rw [metricScalarAt_restrictOpen]
-    exact one_le_metricScalarAt x.val
+    exact Geometry.Neck.StandardCap.one_le_metricScalarAt x.val
   linarith [(abs_lt.mp herr).1]
 
 open Filter in
@@ -151,18 +151,18 @@ theorem exists_uniform_scalar_bound_on_core_of_metric_cp_convergence :
       ∀ N : ℕ, 2 ≤ N →
       ∀ g : ℕ → SmoothRiemannianMetric ThreeModel (standardCapWindow D),
       MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ transitionEnd} N g
-        (metric.restrictOpen (standardCapWindow D)) (metric.restrictOpen (standardCapWindow D)) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ᶠ n in atTop, ∀ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd →
         metricScalarAt (g n) x ≤ C := by
   have hK : IsCompact {x : ThreeSpace | ‖x‖ ≤ transitionEnd} := by
     simpa only [Metric.closedBall, dist_zero_right] using
       isCompact_closedBall (0 : ThreeSpace) transitionEnd
-  obtain ⟨B, hB⟩ := hK.bddAbove_image (metricScalar_smooth metric).continuous.continuousOn
+  obtain ⟨B, hB⟩ := hK.bddAbove_image (metricScalar_smooth Geometry.Neck.StandardCap.metric).continuous.continuousOn
   let C := max B 0 + 1
   refine ⟨C, by dsimp only [C]; positivity, ?_⟩
   intro D hD N hN g hconv
   let K : Set (standardCapWindow D) := {x | ‖x.val‖ ≤ transitionEnd}
-  let gRef := metric.restrictOpen (standardCapWindow D)
+  let gRef := Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)
   have hcompact : IsCompact K :=
     _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' hK (by
       intro x hx
@@ -180,7 +180,7 @@ theorem exists_uniform_scalar_bound_on_core_of_metric_cp_convergence :
   intro x hx
   have he := hn x hx
   rw [Real.dist_eq, metricScalarAt_restrictOpen] at he
-  have hb : metricScalarAt metric x.val ≤ B := hB ⟨x.val, hx, rfl⟩
+  have hb : metricScalarAt Geometry.Neck.StandardCap.metric x.val ≤ B := hB ⟨x.val, hx, rfl⟩
   have hc : B ≤ C - 1 := by dsimp only [C]; linarith [le_max_left B 0]
   have herr := (abs_lt.mp he).1
   linarith

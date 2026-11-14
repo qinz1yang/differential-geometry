@@ -228,7 +228,7 @@ theorem FlowMetricBall.volume_le_of_metric_agreesOn (S S' : SolutionOn (I := I) 
     B.volume ≤ B'.volume := by
   have hmeas : MeasurableSet B.set := by
     have hopen : IsOpen (riemannianBallOf (I := I) (S.base.metric (t : Real)) B.center
-        B.radius) := isOpen_riemannianBallOf (I := I) (S.base.metric (t : Real)) B.center
+        B.radius) := Geometry.Metric.isOpen_riemannianBallOf (I := I) (S.base.metric (t : Real)) B.center
       B.radius
     simpa only [FlowMetricBall.set, FlowMetricBall.setAt, riemannianBallOf] using
       hopen.measurableSet

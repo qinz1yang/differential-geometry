@@ -21,7 +21,6 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
@@ -163,18 +162,18 @@ theorem riemannianVolumeMeasure_image_sandwich
     (hK.isClosed.preimage continuous_subtype_val).measurableSet
   have h1 : riemannianVolumeMeasure J V (k.restrictOpen V)
       ((Subtype.val : V → P) ⁻¹' K) = riemannianVolumeMeasure J P k K := by
-    rw [riemannianVolumeMeasure_restrictOpen_apply, hvalB]
+    rw [Geometry.Metric.riemannianVolumeMeasure_restrictOpen_apply, hvalB]
   have h2 : riemannianVolumeMeasure J V
         (Diffeomorph.pullbackMetricCross (g.restrictOpen W) Phi)
         ((Subtype.val : V → P) ⁻¹' K)
       = riemannianVolumeMeasure ThreeSpaceModel M g ((F : P → M) '' K) := by
     have hemb : MeasurableEmbedding (Phi : V → W) :=
       Phi.toHomeomorph.toMeasurableEquiv.measurableEmbedding
-    have hmp := (volumeMeasurePreserving_pullbackMetricCross
+    have hmp := (Geometry.Metric.Pullback.volumeMeasurePreserving_pullbackMetricCross
       (g.restrictOpen W) Phi).measure_preimage_emb hemb
       ((Subtype.val : W → M) ⁻¹' ((F : P → M) '' K))
     rw [hpre] at hmp
-    rw [hmp, riemannianVolumeMeasure_restrictOpen_apply, hvalA]
+    rw [hmp, Geometry.Metric.riemannianVolumeMeasure_restrictOpen_apply, hvalA]
   constructor
   · have hcomp : ∀ p ∈ (Subtype.val : V → P) ⁻¹' K, ∀ v : TangentSpace J p,
         (k.restrictOpen V).inner p v v ≤

@@ -87,22 +87,22 @@ theorem finiteFullPreparedMetric_normalized_tip_ball_subset_window_image
   have hiΦ : Injective Φ :=
     (injective_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b).comp
       (w b).window_smooth.isEmbedding.injective
-  have hnorm : ∀ z ∈ riemannianClosedBallOf metric (0 : ThreeSpace) ρ, ‖z‖ ≤ ρ := by
+  have hnorm : ∀ z ∈ riemannianClosedBallOf StandardCap.metric (0 : ThreeSpace) ρ, ‖z‖ ≤ ρ := by
     intro z hz
-    change riemannianEDistOf metric 0 z ≤ ENNReal.ofReal ρ at hz
-    rwa [edist_zero, ENNReal.ofReal_le_ofReal_iff hρ.le] at hz
-  have hsub : riemannianClosedBallOf metric (0 : ThreeSpace) ρ ⊆ standardCapWindow D := by
+    change riemannianEDistOf StandardCap.metric 0 z ≤ ENNReal.ofReal ρ at hz
+    rwa [StandardCap.edist_zero, ENNReal.ofReal_le_ofReal_iff hρ.le] at hz
+  have hsub : riemannianClosedBallOf StandardCap.metric (0 : ThreeSpace) ρ ⊆ standardCapWindow D := by
     intro z hz
     change ‖z‖ < D + 1
     linarith [hnorm z hz]
-  have he : riemannianClosedBallOf metric (0 : ThreeSpace) ρ = Metric.closedBall 0 ρ := by
+  have he : riemannianClosedBallOf StandardCap.metric (0 : ThreeSpace) ρ = Metric.closedBall 0 ρ := by
     ext z
-    change riemannianEDistOf metric 0 z ≤ ENNReal.ofReal ρ ↔ dist z 0 ≤ ρ
-    rw [edist_zero, ENNReal.ofReal_le_ofReal_iff hρ.le, dist_zero_right]
-  have hcpt : IsCompact (riemannianClosedBallOf metric (0 : ThreeSpace) ρ) :=
+    change riemannianEDistOf StandardCap.metric 0 z ≤ ENNReal.ofReal ρ ↔ dist z 0 ≤ ρ
+    rw [StandardCap.edist_zero, ENNReal.ofReal_le_ofReal_iff hρ.le, dist_zero_right]
+  have hcpt : IsCompact (riemannianClosedBallOf StandardCap.metric (0 : ThreeSpace) ρ) :=
     he ▸ isCompact_closedBall _ _
-  have hlow (x : standardCapWindow D) (hx : x.val ∈ riemannianClosedBallOf metric p.val ρ)
-      (v : TangentSpace ThreeModel x) : metric.inner x.val v v ≤ (2 : ℝ)^2 *
+  have hlow (x : standardCapWindow D) (hx : x.val ∈ riemannianClosedBallOf StandardCap.metric p.val ρ)
+      (v : TangentSpace ThreeModel x) : StandardCap.metric.inner x.val v v ≤ (2 : ℝ)^2 *
         (scaleMetric Q (d b).scalar_pos gRet).inner (Φ x)
           (mfderiv ThreeModel ThreeModel Φ x v) (mfderiv ThreeModel ThreeModel Φ x v) := by
     have hin : (scaleMetric Q (d b).scalar_pos gRet).inner (Φ x)
@@ -122,7 +122,7 @@ theorem finiteFullPreparedMetric_normalized_tip_ball_subset_window_image
     exact hb'.trans (mul_le_mul_of_nonneg_right (by norm_num : (2 : ℝ) ≤ 2^2)
       (metric_inner_self_nonneg (w b).windowMetric x v))
   have hcap := Geometry.Metric.ball_subset_image_of_metric_lower_on_opens
-    (scaleMetric Q (d b).scalar_pos gRet) metric (standardCapWindow D) Φ hΦ hiΦ p
+    (scaleMetric Q (d b).scalar_pos gRet) StandardCap.metric (standardCapWindow D) Φ hΦ hiΦ p
     hρ (by norm_num : (0 : ℝ) < 2) hcpt hsub hlow
   have hpoint : Φ p = F ((w b).data.tip) := congrArg F ((w b).window_tip hzero)
   rw [hpoint] at hcap

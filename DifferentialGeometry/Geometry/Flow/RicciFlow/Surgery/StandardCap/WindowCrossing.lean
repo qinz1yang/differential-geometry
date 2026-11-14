@@ -33,7 +33,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
       (∀ x : standardCapWindow D, ‖x.val‖ < D → ∀ j ≤ 2,
         metricDerivNorm j (localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Ψ hΨ)
           ((S.val.metric t).restrictOpen (standardCapWindow D))
-          (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ ε) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ ε) →
       let K := Ψ '' {x : standardCapWindow D | ‖x.val‖ ≤ b}
       (∃ F : PartialDiffeomorph ThreeModel ThreeModel
           (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
@@ -130,23 +130,23 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_of_standard_m
     exact hlo
   have hupper : ∀ x : U, ‖x.val‖ < D → ∀ v : TangentSpace ThreeModel x,
       (scaleMetric q hq g).inner (Ψ x) (mfderiv ThreeModel ThreeModel Ψ x v)
-        (mfderiv ThreeModel ThreeModel Ψ x v) ≤ L ^ 2 * StandardCap.metric.inner x.val v v := by
+        (mfderiv ThreeModel ThreeModel Ψ x v) ≤ L ^ 2 * Geometry.Neck.StandardCap.metric.inner x.val v v := by
     intro x hx v
     have hm := metricDifference_abs_le P ((S.val.metric t).restrictOpen U)
-      (StandardCap.metric.restrictOpen U) x v v
+      (Geometry.Neck.StandardCap.metric.restrictOpen U) x v v
     rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)] at hm
     have hm' := hm.trans (mul_le_mul_of_nonneg_right
       ((hclose x hx 0 (by norm_num)).trans ((min_le_right _ _).trans (min_le_right _ _)))
       (metric_inner_self_nonneg _ _ _))
     have hs := (heq S t ht).2 x.val v |>.2
     have hLsq : Λ + 1 ≤ L ^ 2 := by dsimp only [L]; nlinarith only [hΛ]
-    have hnn := metric_inner_self_nonneg StandardCap.metric x.val v
+    have hnn := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
     have hh := mul_le_mul_of_nonneg_right hLsq hnn
     change (scaleMetric q hq g).inner (Ψ x) (mfderiv ThreeModel ThreeModel Ψ x v)
       (mfderiv ThreeModel ThreeModel Ψ x v) ≤ _
-    have hpoint : P.inner x v v ≤ (Λ + 1) * StandardCap.metric.inner x.val v v := by
+    have hpoint : P.inner x v v ≤ (Λ + 1) * Geometry.Neck.StandardCap.metric.inner x.val v v := by
       change |P.inner x v v - (S.val.metric t).inner x.val v v| ≤
-        1 * StandardCap.metric.inner x.val v v at hm'
+        1 * Geometry.Neck.StandardCap.metric.inner x.val v v at hm'
       linarith only [hs, (abs_le.mp hm').2]
     exact hpoint.trans hh
   have hdiam : ∀ x ∈ K, ∀ y ∈ K,
@@ -182,7 +182,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_standard_metric_close
       (∀ x : standardCapWindow D, ‖x.val‖ < D → ∀ j ≤ 2,
         metricDerivNorm j (localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Ψ hΨ)
           ((S.val.metric t).restrictOpen (standardCapWindow D))
-          (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ ε) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ ε) →
       ∀ (x : standardCapWindow D), ‖x.val‖ ≤ b → ∀ y : (H.stage i.succ).Carrier,
       (H.event i).RegularCrossing (Ψ x).val y →
       let K := Ψ '' {x : standardCapWindow D | ‖x.val‖ ≤ b}
@@ -299,7 +299,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_curvature_b
   have hcp : ∀ z : standardCapWindow (b + 1), ‖z.val‖ < b + 1 → ∀ j ≤ 2,
       metricDerivNorm j (localPullMetric (scaleMetric q hq (H.event i).terminal.metric) Φ hΦ)
         ((Q.val.metric T).restrictOpen (standardCapWindow (b + 1)))
-        (StandardCap.metric.restrictOpen (standardCapWindow (b + 1))) z ≤ ε := by
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow (b + 1))) z ≤ ε := by
     intro z hz j hj
     rw [hlocal, ← SmoothRiemannianMetric.restrictOpen_flat _ hsub,
       ← SmoothRiemannianMetric.restrictOpen_flat _ hsub, metricDerivNorm_flat]
@@ -325,7 +325,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_tip_ricci_l
       ∀ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
       IsSolutionOn S →
       (∀ x : standardCapWindow D, ∀ v : TangentSpace ThreeModel x,
-        (S.base.metric 0).inner x v v ≤ (3 / 2 : ℝ) * StandardCap.metric.inner x.val v v) →
+        (S.base.metric 0).inner x v v ≤ (3 / 2 : ℝ) * Geometry.Neck.StandardCap.metric.inner x.val v v) →
       (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, nablaKRm04NormSqIntrinsic S 0 t x ≤ K) →
       ∀ τ ∈ Icc 0 θ,
       ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount) (parameters : CutoffParameters)

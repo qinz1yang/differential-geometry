@@ -220,7 +220,7 @@ private abbrev distanceFactoryContract : Prop :=
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m η b),
   E.old = E.transition.trace.retainedCore →
   (∀ b, (S b).witness.HasRadialCoordinates) →
-  (∀ b, (S b).hasCanonicalWindow) → η ≤ 1 / 2 → standardCapL + 1 ≤ D →
+  (∀ b, (S b).hasCanonicalWindow) → η ≤ 1 / 2 → StandardCap.standardCapL + 1 ≤ D →
   ∀ (xB : Bidx → E.incoming.terminalRegularOpen) (kB : Bidx → ℕ)
     (d : ∀ b : Bidx, normalizedDatum E.terminal.metric (xB b)
       (c * precision b.val.1) (kB b))
@@ -525,7 +525,7 @@ private theorem exists_prepared_event_of_finite_data
       riemannianVolumeMeasure ThreeModel Qout.Carrier E.outputMetric univ + ENNReal.ofReal
         ((Nat.card E.transition.trace.tubes.Index : ℝ) * Q ^ (-3 / 2 : ℝ)) ≤
       riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
-    (p.modelAccuracy ≤ 1 / 2 → standardCapL + 1 ≤ p.modelRadius →
+    (p.modelAccuracy ≤ 1 / 2 → StandardCap.standardCapL + 1 ≤ p.modelRadius →
       E.HasUniformDistanceScalar Cdist) ∧
     (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) ∧
     (∀ q, metricScalarAt E.outputMetric q ≤ max coreBound ((max 3 (2 * C 0)) * Q)) ∧
@@ -768,12 +768,12 @@ private theorem exists_prepared_event_of_finite_data
     (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
     f hf hd hlocal R hnontrivial oQ oRet oDisc B aCap hboundary E
     hDisc hCap htrace hOld
-  have hDistance : p.modelAccuracy ≤ 1 / 2 → standardCapL + 1 ≤ p.modelRadius →
+  have hDistance : p.modelAccuracy ≤ 1 / 2 → StandardCap.standardCapL + 1 ≤ p.modelRadius →
       E.HasUniformDistanceScalar Cdist := by
     intro haccuracy hmodel
     have hfit : transitionEnd < p.modelRadius + 1 := by
       have h := hmodel
-      rw [standardCapL_eq_transitionEnd] at h
+      rw [StandardCap.standardCapL_eq_transitionEnd] at h
       linarith only [h]
     exact hasUniformDistanceScalar_of_terminal_window_data E D.slab D.terminal hG hL
       (mul_pos (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) p.recenterConstant_ge_four) hδ)
@@ -840,7 +840,7 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_f
           riemannianVolumeMeasure ThreeModel Qout.Carrier E.outputMetric univ + ENNReal.ofReal
             ((Nat.card E.transition.trace.tubes.Index : ℝ) * Q ^ (-3 / 2 : ℝ)) ≤
           riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
-        (p.modelAccuracy ≤ 1 / 2 → standardCapL + 1 ≤ p.modelRadius →
+        (p.modelAccuracy ≤ 1 / 2 → StandardCap.standardCapL + 1 ≤ p.modelRadius →
           E.HasUniformDistanceScalar Cdist) ∧
         (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) ∧
         (∀ q, metricScalarAt E.outputMetric q ≤ max coreBound (Kreset * Q)) ∧
@@ -1102,7 +1102,7 @@ theorem exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNe
             ((Nat.card E.transition.trace.tubes.Index : ℝ) * Q ^ (-3 / 2 : ℝ)) ≤
           riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
         (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) ∧
-        (parameters.modelAccuracy ≤ 1 / 2 → standardCapL + 1 ≤ parameters.modelRadius →
+        (parameters.modelAccuracy ≤ 1 / 2 → StandardCap.standardCapL + 1 ≤ parameters.modelRadius →
           E.HasUniformDistanceScalar Cdist ∧
           (K.toHistory.event i).HasUniformDistanceScalar Cdist) := by
   classical
@@ -1151,7 +1151,7 @@ theorem exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNe
         E, hOld, hinitE, HEq.rfl, hK⟩
   obtain ⟨K, B, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
     i, hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend⟩ := hext
-  have hDistanceK : p.modelAccuracy ≤ 1 / 2 → standardCapL + 1 ≤ p.modelRadius →
+  have hDistanceK : p.modelAccuracy ≤ 1 / 2 → StandardCap.standardCapL + 1 ≤ p.modelRadius →
       E.HasUniformDistanceScalar Cdist ∧
         (K.toHistory.event i).HasUniformDistanceScalar Cdist := by
     intro hacc hD

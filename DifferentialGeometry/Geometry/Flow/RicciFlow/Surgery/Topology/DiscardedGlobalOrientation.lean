@@ -47,9 +47,9 @@ variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
   (oY : TangentOrientationSection Y)
   [hCompact : CompactSpace {x : E.trace.tubes.core // x ∉ E.trace.retainedCore}]
   (fCore : C({x : E.trace.tubes.core // x ∉ E.trace.retainedCore}, Y))
-  (fCap : (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) → C(ThreeBall, Y))
+  (fCap : (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) → C(Topology.Manifold.ThreeBall, Y))
   (hboundary : ∀ (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) (s : Sphere 2),
-    fCap b (sphereToThreeBall s) = fCore
+    fCap b (Topology.Manifold.sphereToThreeBall s) = fCore
       ⟨E.trace.tubes.coreBoundarySphere b.1 (E.trace.capping.attaching b.1 s),
         E.trace.capDiscarded_coreBoundarySphere_not_mem_retainedCore b.1 b.2 _⟩)
 
@@ -69,14 +69,14 @@ theorem discardedDesc_preservesTangentOrientation_of_piece_orientations
               (fun z : {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} => (z.val : P.Carrier)) x).toLinearMap hi).symm.trans
               (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel fCore x).toLinearMap hk))
             (P.orientation.orientation x.val.val) = oY.orientation (fCore x))
-    (hcap : letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
-      ∀ (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) (x : ThreeBall),
+    (hcap : letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
+      ∀ (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) (x : Topology.Manifold.ThreeBall),
         (𝓡∂ 3).IsInteriorPoint x → ContMDiffAt (𝓡∂ 3) ThreeModel ∞ (fCap b) x ∧
-        ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (Subtype.val : ThreeBall → ThreeSpace) x),
+        ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x),
         ∃ hk : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (fCap b) x),
           Orientation.map (Fin 3)
             ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-              (Subtype.val : ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
+              (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
               (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel (fCap b) x).toLinearMap hk))
             ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =
               (if b.1.2 then (1 : ℝˣ) else -1) • oY.orientation (fCap b x)) :
@@ -87,8 +87,8 @@ theorem discardedDesc_preservesTangentOrientation_of_piece_orientations
     E.coreOpensCharts E.trace.discardedCoreOpen
   let : IsManifold (𝓡∂ 3) ∞ {x : E.trace.tubes.core // x ∉ E.trace.retainedCore} :=
     inferInstanceAs (IsManifold (𝓡∂ 3) ∞ E.trace.discardedCoreOpen)
-  let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
-  let : IsManifold (𝓡∂ 3) ∞ ThreeBall := E.ballSmooth
+  let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
+  let : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
   let A : Set D.Carrier := {y | Orientation.map (Fin 3)
     (e.mfderivToContinuousLinearEquiv (by simp) y).toLinearEquiv (D.orientation.orientation y) =
       oY.orientation (e y)}
@@ -121,7 +121,7 @@ theorem discardedDesc_preservesTangentOrientation_of_piece_orientations
     exact hfrom _ (E.discardedDesc_preservesTangentOrientationAt_core oY fCore fCap hboundary
       z hz (hcore z hz).1 (hcore z hz).2)
   have hcapImage (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) :
-      E.trace.discardedCap b.1 b.2 '' (𝓡∂ 3).interior ThreeBall ⊆ A := by
+      E.trace.discardedCap b.1 b.2 '' (𝓡∂ 3).interior Topology.Manifold.ThreeBall ⊆ A := by
     rintro y ⟨z, hz, rfl⟩
     exact hfrom _ (E.discardedDesc_preservesTangentOrientationAt_cap oY fCore fCap hboundary
       b z hz (hcap b z hz).1 (hcap b z hz).2)

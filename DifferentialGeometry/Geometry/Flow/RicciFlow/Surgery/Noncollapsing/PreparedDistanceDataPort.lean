@@ -49,7 +49,7 @@ def PreparedDistanceClassProvider
       0 < δb ∧ δb ≤ δcap ∧ 0 < ρb ∧ ρb ≤ ρcap ∧
       p₀.modelAccuracy ≤ εcapRequest ∧ DcapRequest ≤ p₀.modelRadius ∧
       mcapRequest ≤ p₀.modelOrder ∧
-      p₀.modelAccuracy ≤ 1 / 2 ∧ standardCapL + 1 ≤ p₀.modelRadius ∧
+      p₀.modelAccuracy ≤ 1 / 2 ∧ Geometry.Neck.StandardCap.standardCapL + 1 ≤ p₀.modelRadius ∧
       StandardCap.transitionEnd < p₀.modelRadius + 1 ∧
       p₀.recenterConstant * δb ≤ 1 / 2 ∧
       (∀ (L : RetainedCoreHistory.{u}) (_IL : InitialIdentification P g L.toHistory)

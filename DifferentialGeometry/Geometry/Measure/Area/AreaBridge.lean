@@ -78,7 +78,7 @@ theorem eventuallyEq_const_of_subsingleton_model (I : ModelWithCorners ℝ E H)
     (Q : Type*) [TopologicalSpace Q] [ChartedSpace H Q] [Subsingleton E]
     {X : Type*} [TopologicalSpace X] {u : X → Q} {x : X} (hu : ContinuousAt u x) :
     u =ᶠ[𝓝 x] (fun _ => u x) := by
-  let _ : Subsingleton H := DifferentialGeometry.RicciFlow.Extinction.Width.subsingleton_of_subsingleton_model I ‹Subsingleton E›
+  let _ : Subsingleton H := Metric.CurveVariation.subsingleton_of_subsingleton_model I ‹Subsingleton E›
   filter_upwards [hu ((chartAt H (u x)).open_source.mem_nhds (mem_chart_source H (u x)))]
     with y hy
   exact (chartAt H (u x)).injOn hy (mem_chart_source H (u x)) (Subsingleton.elim _ _)

@@ -53,7 +53,7 @@ theorem universalNormalizedFlow_not_isShrinkingSphericalSpaceFormFlow {kappa : �
     {t : ℝ} (ht : t ≤ 0) (p : F.M) :
     ¬ IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) (universalNormalizedFlow F hF ht p) := by
   intro hround
-  exact hnotround (round_of_curvatureNormalizedFlow_round F finrank_threeSpace_eq_three
+  exact hnotround (round_of_curvatureNormalizedFlow_round F Topology.Manifold.finrank_threeSpace_eq_three
     hF.connected t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p hround)
 
@@ -64,7 +64,7 @@ theorem universalNormalizedFlow_isAncientKappaSolution_universal {kappa : ℝ}
     IsAncientKappaSolution (I := ThreeSpaceModel) universalKappaConstant
       (universalNormalizedFlow F hF ht p) := by
   rcases ancientKappaThree_universal_kappa_gap (universalNormalizedFlow F hF ht p)
-    (universalNormalizedFlow_isAncientKappaSolution F hF ht p) finrank_threeSpace_eq_three with
+    (universalNormalizedFlow_isAncientKappaSolution F hF ht p) Topology.Manifold.finrank_threeSpace_eq_three with
     hround | huniversal
   · exact absurd hround
       (universalNormalizedFlow_not_isShrinkingSphericalSpaceFormFlow F hF hnotround ht p)
@@ -112,7 +112,7 @@ theorem exists_universal_precompactness
     universalNormalizedFlow_scalarAtBase (X i) (hX i) (ht i) (p i)
   obtain ⟨L, phi, hphi, Phi, hKL, hbaseL, hconv, hcmp, hanc⟩ :=
     exists_fixed_kappa_compactness (universalNormalizedSeq X hX ht p) rfl
-      (fun i => ancientKappaThree_toKLim _ (hnorm i) finrank_threeSpace_eq_three) hbase
+      (fun i => ancientKappaThree_toKLim _ (hnorm i) Topology.Manifold.finrank_threeSpace_eq_three) hbase
   refine ⟨L, phi, hphi, Phi, hanc, hbaseL, hKL, hconv, hcmp, ?_⟩
   intro hnoncompact
   exact klim_pointedLimit_noncompact Phi (fun i => (hX i).connected) hnoncompact

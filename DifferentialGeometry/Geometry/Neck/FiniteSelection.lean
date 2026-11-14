@@ -364,7 +364,7 @@ theorem exists_spatial_neck_chain_with_shared_collars :
                 ∀ k : Fin (n + 1), (j.val + 1 < k.val ∨ k.val + 1 < j.val) →
                   Disjoint (range c.toFun)
                     ((neck (p k) (p k).property).map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
-  obtain ⟨eta, heta, hcollar⟩ := exists_spatial_neck_shared_collar_tolerance.{u}
+  obtain ⟨eta, heta, hcollar⟩ := Geometry.Neck.exists_spatial_neck_shared_collar_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g C hC neck a b
   obtain ⟨n, p, hfirst, hlast, hinj, hmeet, hdisj⟩ :=

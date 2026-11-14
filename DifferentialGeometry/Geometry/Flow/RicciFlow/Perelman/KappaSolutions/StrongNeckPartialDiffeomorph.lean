@@ -58,7 +58,7 @@ theorem exists_partialDiffeomorph (W : StrongNeckWitness S yStar p t epsilon) :
   obtain ⟨V, C, hV, hC, _⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_diffeomorph_onto_range_of_injective_immersion
       W.embedding W.smooth_embedding.contMDiff W.smooth_embedding.isEmbedding.injective
-      (fun x => immersionAt_mfderiv_injective (W.smooth_embedding.isImmersion.isImmersionAt x))
+      (fun x => Geometry.Metric.immersionAt_mfderiv_injective (W.smooth_embedding.isImmersion.isImmersionAt x))
       (by simpa [Module.finrank_prod] using W.dimension_three.symm)
   have hVne : Nonempty V := ⟨C (spatialNeckCentralPoint epsilon W.epsilon_pos yStar)⟩
   let iU := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph

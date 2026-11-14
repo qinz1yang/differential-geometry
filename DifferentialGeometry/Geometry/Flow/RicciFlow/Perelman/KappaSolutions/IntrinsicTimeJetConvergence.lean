@@ -81,7 +81,7 @@ private theorem metric_time_jet_errors_uniform_on_compacts_of_inner_product_spac
       (S₀.base.metric t) (S₀.base.metric t) x) (Icc c b)
   intro p Q hQ hQt
   have hU := isOpen_extChartAt_target (I := I) p
-  have hUt := extChartAt_opens_target_subset (I := I) (⊤ : TopologicalSpace.Opens M) p
+  have hUt := Geometry.Metric.Convergence.extChartAt_opens_target_subset (I := I) (⊤ : TopologicalSpace.Opens M) p
   have hBactual (n q : ℕ) (t : ℝ) (ht : t ∈ Icc c b) (x : M) :
       B n q t x = iteratedDerivWithin q (fun s => metricTensorField ((S n).base.metric s) x)
         (Icc c b) t := by
@@ -172,41 +172,41 @@ theorem metric_time_jet_errors_uniform_on_compacts_of_closed_interval {D : RealT
       (Diffeomorph.pullbackMetricCross ((S n).base.metric t) Φ.symm)
       (Diffeomorph.pullbackMetricCross (S₀.base.metric t) Φ.symm)
       (Diffeomorph.pullbackMetricCross R Φ.symm) < epsilon
-    rw [metricDerivNormSupOn_pullbackCross_image]
+    rw [Geometry.Metric.Convergence.metricDerivNormSupOn_pullbackCross_image]
     exact hN n hn t ht
   let B' : ℕ → ℕ → ℝ → Tensor0SField (I := J) (M := M) (n := ∞) 2 :=
-    fun n q t => pullbackTensor02FieldCross Φ.symm (B n q t)
+    fun n q t => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ.symm (B n q t)
   let C' : ℕ → ℝ → Tensor0SField (I := J) (M := M) (n := ∞) 2 :=
-    fun q t => pullbackTensor02FieldCross Φ.symm (C q t)
+    fun q t => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ.symm (C q t)
   have hB'zero (n : ℕ) (s : ℝ) : B' n 0 s = metricTensorField ((U n).base.metric s) := by
     ext x v
-    change pullbackTensor02FieldCross Φ.symm (B n 0 s) x v = _
-    rw [hBzero, pullbackTensor02FieldCross_apply, metricTensorField_apply]
+    change Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ.symm (B n 0 s) x v = _
+    rw [hBzero, Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, metricTensorField_apply]
     exact (Diffeomorph.pullbackMetricCross_inner ((S n).base.metric s) Φ.symm x (v 0) (v 1)).symm
   have hC'zero (s : ℝ) : C' 0 s = metricTensorField (U₀.base.metric s) := by
     ext x v
-    change pullbackTensor02FieldCross Φ.symm (C 0 s) x v = _
-    rw [hCzero, pullbackTensor02FieldCross_apply, metricTensorField_apply]
+    change Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ.symm (C 0 s) x v = _
+    rw [hCzero, Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, metricTensorField_apply]
     exact (Diffeomorph.pullbackMetricCross_inner (S₀.base.metric s) Φ.symm x (v 0) (v 1)).symm
   have hB' (n q : ℕ) (s : ℝ) (hs : s ∈ Icc c b) (x : M) :
       HasDerivWithinAt (fun t => B' n q t x) (B' n (q + 1) s x) (Icc c b) s :=
-    hasDerivWithinAt_pullbackTensor02FieldCross Φ.symm (B n q) (B n (q + 1) s) x
+    Geometry.Metric.Convergence.hasDerivWithinAt_pullbackTensor02FieldCross Φ.symm (B n q) (B n (q + 1) s) x
       (hB n q s hs (Φ.symm x))
   have hC' (q : ℕ) (s : ℝ) (hs : s ∈ Icc c b) (x : M) :
       HasDerivWithinAt (fun t => C' q t x) (C' (q + 1) s x) (Icc c b) s :=
-    hasDerivWithinAt_pullbackTensor02FieldCross Φ.symm (C q) (C (q + 1) s) x
+    Geometry.Metric.Convergence.hasDerivWithinAt_pullbackTensor02FieldCross Φ.symm (C q) (C (q + 1) s) x
       (hC q s hs (Φ.symm x))
   intro epsilon hepsilon
   obtain ⟨N, hN⟩ := metric_time_jet_errors_uniform_on_compacts_of_inner_product_space
     U hU U₀ hU₀ hac hcb hcarrier hregular R' hconv' B' C' hB'zero hC'zero hB' hC'
     (hK.image Φ.continuous) r q epsilon hepsilon
   refine ⟨N, fun n hn t ht x hx => ?_⟩
-  have hnorm := tensor02CovDerivNormWith_pullbackCross
+  have hnorm := Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackCross
     (S₀.base.metric t) (S₀.base.metric t) Φ.symm (B' n q t - C' q t) (B n q t - C q t)
     (fun y v => by
-      change pullbackTensor02FieldCross Φ.symm (B n q t) y v -
-        pullbackTensor02FieldCross Φ.symm (C q t) y v = _
-      rw [pullbackTensor02FieldCross_apply, pullbackTensor02FieldCross_apply]
+      change Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ.symm (B n q t) y v -
+        Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ.symm (C q t) y v = _
+      rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply]
       rfl) r (Φ x)
   have hbound := hN n hn t ht (Φ x) (mem_image_of_mem _ hx)
   change tensor02CovDerivNormWith r (B' n q t - C' q t)

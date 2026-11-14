@@ -41,7 +41,7 @@ theorem exists_partialDiffeo_of_injOn (f : H₁.Carrier → N) (U : Opens H₁.C
     ∃ Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H₁.Carrier N (∞ : WithTop ℕ∞),
       Φ.source = (U : Set H₁.Carrier) ∧ ∀ x ∈ (U : Set H₁.Carrier), Φ x = f x := by
   have hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) :=
-    isLocalDiffeomorph_of_injective_mfderiv _ (contMDiff_restrict f U hF)
+    isLocalDiffeomorph_of_injective_mfderiv _ (Pullback.contMDiff_restrict f U hF)
       (immersion_restrict_inj H₁ f U hF hinj) rfl
   have hinj' : Function.Injective (fun x : U => f x) := fun a b hab =>
     Subtype.ext (hinjU a.2 b.2 hab)
@@ -81,7 +81,7 @@ theorem pullbackRestrict_eq_local (g : SmoothRiemannianMetric (𝓡 3) N)
     filter_upwards [U.isOpen.mem_nhds x.2] with y hy using hΦ y hy
   have hx : Φ x = f x := hΦ x x.2
   simp only [pullbackRestrict, SmoothRiemannianMetric.pullbackOfImmersion_inner,
-    mfderiv_comp_val f U hF x, hev.mfderiv_eq]
+    Pullback.mfderiv_comp_val f U hF x, hev.mfderiv_eq]
   have key : ∀ (y₁ y₂ : N), y₁ = y₂ → ∀ a b : EuclideanSpace ℝ (Fin 3),
       g.inner y₁ a b = g.inner y₂ a b := by
     intro y₁ y₂ h a b; subst h; rfl
@@ -205,7 +205,7 @@ theorem ckTransfer (O : ObservationTower P g) :
         ((∀ j : ℕ, j ≤ p → ∀ x ∈ U, metricPullbackError H₁ (postMetric O s) s⁻¹ q' j x ≤ δ) →
           ∀ j : ℕ, j ≤ p → ∀ x ∈ U, metricPullbackError H₁ (postMetric O t) t⁻¹ q j x ≤ ε) := by
   intro p ε hε
-  obtain ⟨δc, hδc, habs⟩ := ckComp_abstract (E := EuclideanSpace ℝ (Fin 3)) (I := 𝓡 3) p hε
+  obtain ⟨δc, hδc, habs⟩ := Convergence.ckComp_abstract (E := EuclideanSpace ℝ (Fin 3)) (I := 𝓡 3) p hε
   set δ := min δc (1 / 2) with hδdef
   have hδ : 0 < δ := lt_min hδc (by norm_num)
   have hδ1 : δ < 1 := (min_le_right _ _).trans_lt (by norm_num)

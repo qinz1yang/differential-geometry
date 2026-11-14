@@ -72,7 +72,7 @@ theorem rfs_whole_parent_map_localTerminalLengthControl_of_localTerminalDistance
   obtain ⟨U, hU, hterm, hdist⟩ := hlip x hx
   refine ⟨U, hU, hterm, hdist, ?_⟩
   intro γ hparent a b hab hγ hγU hlen
-  unfold riemannianCurveLength
+  unfold Geometry.Metric.CurveVariation.riemannianCurveLength
   refine iSup_le fun p => ?_
   refine le_trans (Finset.sum_le_sum fun k _ => ?_) (le_iSup (fun q : ℕ ×
     {u : ℕ → ℝ // Monotone u ∧ ∀ j, u j ∈ Icc a b} =>
@@ -82,11 +82,11 @@ theorem rfs_whole_parent_map_localTerminalLengthControl_of_localTerminalDistance
     (γ (p.2.1 (k + 1))).2 (γ (p.2.1 k)).2
 
 theorem rfs_collapse_degree_of_localTerminalDistanceControl_and_class_generator
-    (a : IntegralHomology (G.Parent c).Carrier 3) (b : IntegralHomology (G.Child c).Carrier 3)
+    (a : Topology.IntegralHomology (G.Parent c).Carrier 3) (b : Topology.IntegralHomology (G.Child c).Carrier 3)
     {k : ℤ} (hlip : K.LocalTerminalDistanceControl K.canonicalWholeParentMap)
-    (hmap : integralHomologyMap 3 K.canonicalWholeParentMap a = k • b)
-    (hgen : ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-      φ (integralHomologyMap 3 K.canonicalWholeParentMap a) = 1)
+    (hmap : Topology.integralHomologyMap 3 K.canonicalWholeParentMap a = k • b)
+    (hgen : ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+      φ (Topology.integralHomologyMap 3 K.canonicalWholeParentMap a) = 1)
     (hk : 0 < k) :
     K.LocalTerminalLengthControl K.canonicalWholeParentMap ∧
     (∀ x ∉ K.support.region, ∃ U ∈ 𝓝 x, ∀ y ∈ U,
@@ -94,9 +94,9 @@ theorem rfs_collapse_degree_of_localTerminalDistanceControl_and_class_generator
     (∀ x : G.transition.ChildCore c,
       K.canonicalWholeParentMap (G.transition.childCoreIntoParent c x) =
         G.transition.childCoreInclusion c x) ∧
-    integralHomologyMap 3 K.canonicalWholeParentMap a = b ∧
+    Topology.integralHomologyMap 3 K.canonicalWholeParentMap a = b ∧
     Function.Surjective K.canonicalWholeParentMap := by
-  have hclass : integralHomologyMap 3 K.canonicalWholeParentMap a = b := by
+  have hclass : Topology.integralHomologyMap 3 K.canonicalWholeParentMap a = b := by
     have hone : k = 1 :=
       DifferentialGeometry.Topology.eq_one_of_exists_linearMap_eq_one_of_eq_zsmul_of_pos
         hgen hmap hk

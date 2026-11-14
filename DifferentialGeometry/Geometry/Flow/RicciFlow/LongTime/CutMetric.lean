@@ -25,8 +25,8 @@ theorem exists_inducedCutMetrics_componentMetric {P : OrientedThreeStage.{u}} {g
     ∃ met : ∀ i : Fin D.components.count,
         SmoothRiemannianMetric (D.component i).model (D.component i).Carrier,
       ∀ i, isInducedCutMetric (s.componentMetric C) D i (met i) :=
-  ⟨fun i => cutMetric (s.componentMetric C) D i,
-    fun i => isInducedCutMetric_cutMetric (s.componentMetric C) D i⟩
+  ⟨fun i => Geometry.Metric.Pullback.cutMetric (s.componentMetric C) D i,
+    fun i => Geometry.Metric.Pullback.isInducedCutMetric_cutMetric (s.componentMetric C) D i⟩
 
 theorem exists_inducedCutMetrics_forall_slices {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (slices : ℕ → RegularSlice F.observation) :

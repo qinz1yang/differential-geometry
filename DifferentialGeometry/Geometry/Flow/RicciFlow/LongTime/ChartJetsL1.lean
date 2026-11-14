@@ -75,13 +75,13 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem exists_leftInv_bilinearTensor02 :
     ∃ γ : Tensor0SModel 2 ℝ E3 →L[ℝ] (E3 →L[ℝ] E3 →L[ℝ] ℝ),
-      ∀ B : E3 →L[ℝ] E3 →L[ℝ] ℝ, γ (bilinearTensor02 B) = B := by
+      ∀ B : E3 →L[ℝ] E3 →L[ℝ] ℝ, γ (Metric.Pullback.bilinearTensor02 B) = B := by
   refine ⟨(ContinuousLinearMap.compL ℝ E3 (Tensor0SModel 1 ℝ E3) (E3 →L[ℝ] ℝ)
       (continuousMultilinearCurryFin1 ℝ E3 ℝ).toContinuousLinearMap).comp
       (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E3) ℝ).toContinuousLinearMap,
     fun B => ?_⟩
   ext v w
-  simp [bilinearTensor02]
+  simp [Metric.Pullback.bilinearTensor02]
 
 theorem chartGram_facts (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier) :
     ContDiffOn ℝ ∞ (pullbackMetricCoefficients H.metric (interiorChart (𝓡 3) ∞ c).symm)
@@ -128,7 +128,7 @@ theorem model_eq_pullbackForm (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carri
     tensor0SModelInChart (I := 𝓡 3) 2 c (fun q : H.Carrier =>
         ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
           ((1 : ℝ) • localPullInner H.metric Ψ q - H.metric.inner q)).uncurryLeft) y =
-      bilinearTensor02 (pullbackForm
+      Metric.Pullback.bilinearTensor02 (pullbackForm
         (pullbackMetricCoefficients H.metric (interiorChart (𝓡 3) ∞ c).symm
           (y + chartDisplacement (I := 𝓡 3) c Ψ y),
           fderiv ℝ (fun z => z + chartDisplacement (I := 𝓡 3) c Ψ z) y) -
@@ -201,13 +201,13 @@ theorem chart_bounded_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       have h3 := (pullbackForm.contDiff.comp_contDiffOn (h1.prodMk h2)).sub
         (hP.mono (fun x hx => hKzT (hVK hx)))
       exact h3.contDiffAt (hV.mem_nhds hy')
-    have hβf : ContDiffAt ℝ ∞ (fun x => bilinearTensor02 (f x)) y' :=
-      bilinearTensor02_contDiff.contDiffAt.comp y' hf
+    have hβf : ContDiffAt ℝ ∞ (fun x => Metric.Pullback.bilinearTensor02 (f x)) y' :=
+      Metric.Pullback.bilinearTensor02_contDiff.contDiffAt.comp y' hf
     have hmodel : tensor0SModelInChart (I := 𝓡 3) 2 c F =ᶠ[𝓝 y']
-        (fun x => bilinearTensor02 (f x)) :=
+        (fun x => Metric.Pullback.bilinearTensor02 (f x)) :=
       Filter.eventually_of_mem (hV.mem_nhds hy') fun x hx =>
         model_eq_pullbackForm H c hW hΨ (hVW hx).1 (hVW hx).2 (hVs x hx).1
-    have hEq : f = γ ∘ (fun x => bilinearTensor02 (f x)) :=
+    have hEq : f = γ ∘ (fun x => Metric.Pullback.bilinearTensor02 (f x)) :=
       funext fun x => (hγ _).symm
     have hsum : ∑ l ∈ Finset.range (n + 1 + 1), tensor0SFiberNorm H.metric
         ((extChartAt (𝓡 3) c).symm y') (2 + l) (iteratedMetricCovariantDerivative H.metric 2 F l
@@ -219,9 +219,9 @@ theorem chart_bounded_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     have hcov' := hcov F (errField_contMDiffOn H hW hΨ) y' (hVK hy') i' hi'
     have hγ0 : 0 ≤ ‖γ‖ := norm_nonneg _
     have hδ0 : 0 ≤ ((n : ℝ) + 2) * δ := by positivity
-    calc _ = ‖iteratedFDeriv ℝ i' (γ ∘ (fun x => bilinearTensor02 (f x))) y'‖ := by
+    calc _ = ‖iteratedFDeriv ℝ i' (γ ∘ (fun x => Metric.Pullback.bilinearTensor02 (f x))) y'‖ := by
           rw [← hEq]
-      _ ≤ ‖γ‖ * ‖iteratedFDeriv ℝ i' (fun x => bilinearTensor02 (f x)) y'‖ :=
+      _ ≤ ‖γ‖ * ‖iteratedFDeriv ℝ i' (fun x => Metric.Pullback.bilinearTensor02 (f x)) y'‖ :=
           γ.norm_iteratedFDeriv_comp_left hβf (by exact_mod_cast le_top)
       _ = ‖γ‖ * ‖iteratedFDeriv ℝ i' (tensor0SModelInChart (I := 𝓡 3) 2 c F) y'‖ := by
           rw [(hmodel.iteratedFDeriv ℝ i').eq_of_nhds]

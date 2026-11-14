@@ -51,7 +51,7 @@ theorem scalar_le_of_forward_ball_bound
     have h2 : A * Rn + η ≤ (A + 1) * Rn := by nlinarith
     exact h1.trans (h2.trans (mul_le_mul_of_nonneg_right hA (by linarith)))
   have hxball : x ∈ riemannianBallOf (g v) z (Dd / Real.sqrt Rn) := hzx
-  have hball := riemannianBallOf_subset_of_inner_le_mul (g v) (g τ) z hQ
+  have hball := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul (g v) (g τ) z hQ
     (fun q _ w => hmetric τ hτmem q w) hxball
   have hrad : Real.sqrt Q * (Dd / Real.sqrt Rn) ≤ D' / Real.sqrt Rn := by
     have hEq : Real.sqrt Q * (Dd / Real.sqrt Rn) =

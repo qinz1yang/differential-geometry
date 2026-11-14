@@ -68,9 +68,9 @@ variable {V HY Y : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   (J : ModelWithCorners ℝ V HY)
   [hCompact : CompactSpace {x : E.trace.tubes.core // x ∉ E.trace.retainedCore}]
   (fCore : C({x : E.trace.tubes.core // x ∉ E.trace.retainedCore}, Y))
-  (fCap : (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) → C(ThreeBall, Y))
+  (fCap : (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) → C(Topology.Manifold.ThreeBall, Y))
   (hboundary : ∀ (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b}) (y : Sphere 2),
-    fCap b (sphereToThreeBall y) = fCore
+    fCap b (Topology.Manifold.sphereToThreeBall y) = fCore
       ⟨E.trace.tubes.coreBoundarySphere b.1 (E.trace.capping.attaching b.1 y),
         E.trace.capDiscarded_coreBoundarySphere_not_mem_retainedCore b.1 b.2 _⟩)
 
@@ -103,15 +103,15 @@ theorem discardedDesc_contMDiffAt_core_of_isInteriorPoint
 
 theorem discardedDesc_contMDiffAt_cap_of_isInteriorPoint
     {n : ℕ∞ω} (hn : n ≤ ∞) (b : {b : E.trace.tubes.Boundary // E.trace.capDiscarded b})
-    (x : ThreeBall)
-    (hx : let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+    (x : Topology.Manifold.ThreeBall)
+    (hx : let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
       (𝓡∂ 3).IsInteriorPoint x)
-    (hfCap : let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+    (hfCap : let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
       ContMDiffAt (𝓡∂ 3) J n (fCap b) x) :
     ContMDiffAt ThreeModel J n (E.trace.discardedDesc fCore fCap hboundary)
       (E.trace.discardedCap b.1 b.2 x) := by
-  let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
-  let : IsManifold (𝓡∂ 3) ∞ ThreeBall := E.ballSmooth
+  let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
+  let : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := E.ballSmooth
   have he : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (E.trace.discardedCap b.1 b.2) :=
     E.discardedCap_isSmoothEmbedding b.1 b.2
   apply he.contMDiffAt_of_comp_of_isInteriorPoint hn (by simp [ThreeSpace]) hx

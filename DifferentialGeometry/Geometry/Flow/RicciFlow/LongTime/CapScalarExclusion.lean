@@ -17,12 +17,12 @@ universe u
 theorem cap_scalar_ge_of_nominal {H : ObservedHistory.{u}} {j : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H j p) {C₁ r0 : ℝ} (hC₁ : 0 < C₁)
     (hr0 : 0 < r0)
-    (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       (R.static b).neck.scale / 2 ≤
         metricScalarAt (R.static b).witness.metric ((R.static b).witness.cap z))
     (hrc : p.recenterConstant * p.delta (H.time j.succ) ≤ 1 / 2)
     (hnom : ∀ h, C₁ * R.nominalRadius h ≤ r0) :
-    ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       C₁ ^ 2 / (4 * r0 ^ 2) ≤
         metricScalarAt (H.event j).outputMetric ((R.static b).inclusion ((R.static b).witness.cap z)) := by
   intro b z
@@ -57,7 +57,7 @@ theorem cap_scalar_ge_of_nominal {H : ObservedHistory.{u}} {j : Fin H.eventCount
 theorem exists_regularCrossing_of_scalar_lt {H : ObservedHistory.{u}} {j : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H j p) {C₁ r0 : ℝ} (hC₁ : 0 < C₁)
     (hr0 : 0 < r0)
-    (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       (R.static b).neck.scale / 2 ≤
         metricScalarAt (R.static b).witness.metric ((R.static b).witness.cap z))
     (hrc : p.recenterConstant * p.delta (H.time j.succ) ≤ 1 / 2)

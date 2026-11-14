@@ -72,7 +72,7 @@ private theorem exists_subsequence_selected_neck_append_backwardDeep_C12X
     (∀ i, Perelman.PhiAlmostNonnegative (E i).incoming.flow
       (Ico ((H i).time (Fin.last (H i).eventCount)) (s i)) phi) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ Fin.last (H i).eventCount →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt
             ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
@@ -194,7 +194,7 @@ private theorem selected_neck_append_backwardDeep_uniform_C12X
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
       (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
     Perelman.PhiAlmostNonnegative E.incoming.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
-    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records j).static b).neck.scale / 2 ≤ metricScalarAt ((records j).static b).witness.metric
         (((records j).static b).witness.cap z)) →
     ∀ (center : ∀ j : Fin H.eventCount, (H.event j).RetainedBoundaryIndex →
@@ -317,7 +317,7 @@ theorem exists_threshold_uniform_selected_neck_append_backwardDeep
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
       (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
     Perelman.PhiAlmostNonnegative E.incoming.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
-    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records j).static b).neck.scale / 2 ≤ metricScalarAt ((records j).static b).witness.metric
         (((records j).static b).witness.cap z)) →
     ∀ (center : ∀ j : Fin H.eventCount, (H.event j).RetainedBoundaryIndex →

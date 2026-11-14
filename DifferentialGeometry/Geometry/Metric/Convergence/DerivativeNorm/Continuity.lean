@@ -43,9 +43,9 @@ private theorem normSq_continuous_in_frame {Q : Type*} [TopologicalSpace Q] {d r
     Continuous (fun q => normSq0S (g q) (x q) r (A q)) := by
   classical
   let e := trivializationAt E (TangentSpace I) p
-  let G : Q → Matrix (Fin d) (Fin d) ℝ := fun q => gramE e (g q) b (x q)
+  let G : Q → Matrix (Fin d) (Fin d) ℝ := fun q => Convergence.gramE e (g q) b (x q)
   have hG : Continuous G := continuous_pi fun i => continuous_pi fun j => hg i j
-  have hd : ∀ q, (G q).det ≠ 0 := fun q => (gramE_posDef e (g q) b (hx q)).det_pos.ne'
+  have hd : ∀ q, (G q).det ≠ 0 := fun q => (Convergence.gramE_posDef e (g q) b (hx q)).det_pos.ne'
   have hInv : Continuous (fun q => (G q)⁻¹) := by
     have h := (hG.matrix_det.inv₀ hd).smul hG.matrix_adjugate
     change Continuous (fun q => (G q).det⁻¹ • (G q).adjugate) at h
@@ -67,7 +67,7 @@ private theorem normSq_continuous_in_frame {Q : Type*} [TopologicalSpace Q] {d r
     funext q
     rw [normSq0S_eq_coord (g q) (x q) r
       ((e.isLocalFrameOn_localFrame_baseSet I 1 b).toBasisAt (hx q))
-      (fun i j => (G q)⁻¹ i j) (gramInv_inverse e (g q) b (hx q)) (A q)]
+      (fun i j => (G q)⁻¹ i j) (Convergence.gramInv_inverse e (g q) b (hx q)) (A q)]
     simp only [coordInner0S, tensor0SComponent_apply, IsLocalFrameOn.toBasisAt_coe]
     rfl
   rw [heq]
@@ -106,7 +106,7 @@ private theorem metricCovDeriv_frame_eq {d : ℕ}
         (frameComp0S (metricTensorField g) frame) a x (fun k => n (acEquiv a k)) := by
   rw [metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov,
     Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
-  exact (iterCovComp_eq_iterCov gRef (metricTensorField g) frame hframe hU a hx _).symm
+  exact (Convergence.iterCovComp_eq_iterCov gRef (metricTensorField g) frame hframe hU a hx _).symm
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M] in
 private theorem metricDerivNorm_continuousOn_of_frame_components {d : ℕ}

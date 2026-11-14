@@ -28,7 +28,7 @@ namespace DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
 theorem surfaceMetric_le_euclidean (x v : E2) :
     surfaceMetric.inner x v v ≤ ‖v‖ ^ 2 := by
   rw [surfaceMetric_inner]
-  have h := DifferentialGeometry.RicciFlow.StandardCap.metric_inner_le
+  have h := Neck.StandardCap.metric_inner_le
     (planeMap x) (planeMap v)
   have hn : ‖planeMap v‖ = ‖v‖ := planeEmbedding.norm_map v
   simpa only [hn] using h

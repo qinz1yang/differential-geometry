@@ -103,7 +103,7 @@ theorem pointed_time_jets_uniform_on_closed_time
           iteratedFDeriv ℝ m (chartGramOnE (I := I) (L.S.base.metric t) (p : L.M) i j) y‖ ≤ ε := by
     obtain ⟨N, hN⟩ := pointed_spatial_jets_uniform_on_closed_time Phi hsource G hG hconv
       hdim hnormalized hcomplete ha A hA (p : L.M) i j hU
-      (hUt.trans (extChartAt_opens_target_subset V p)) hball hQ hQU m ε hε
+      (hUt.trans (Geometry.Metric.Convergence.extChartAt_opens_target_subset V p)) hball hQ hQU m ε hε
     exact ⟨N, fun n hn t ht y hy => hN (n + N₀) (by omega) t ht y hy⟩
   intro ε hε
   obtain ⟨N, hN⟩ := local_extensions_uniform_mixed_coordinate_jets V T hT L.S L.isSolution
@@ -210,7 +210,7 @@ theorem pointed_time_jets_uniform_on_compact_closedWindow
         ‖iteratedFDeriv ℝ m (chartGramOnE (I := I) (G' n t) (p : P.M) i j) y -
           iteratedFDeriv ℝ m (chartGramOnE (I := I) (L.base.metric t) (p : P.M) i j) y‖ ≤ ε := by
     obtain ⟨N, hN⟩ := hgram p i j Q hQ
-      (hQU.trans (hUt.trans (extChartAt_opens_target_subset V p))) m ε hε
+      (hQU.trans (hUt.trans (Geometry.Metric.Convergence.extChartAt_opens_target_subset V p))) m ε hε
     exact ⟨N, fun n hn t ht y hy => hN (n + N₀) (by omega) t ht y hy⟩
   intro ε hε
   obtain ⟨N, hN⟩ := local_extensions_uniform_mixed_coordinate_jets_on_closedWindow V T hT L hL

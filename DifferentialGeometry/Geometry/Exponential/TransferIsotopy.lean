@@ -56,7 +56,7 @@ theorem exists_ambientIsotopy_of_smallDisplacement
       (fun q : ℝ × M => secBundle X q.2) (fun q : ℝ × M => q.1)
       (hX.comp contMDiff_snd) contMDiff_fst
   have hJ : IsOpen (Ioo (-2 : ℝ) 2) := isOpen_Ioo
-  obtain ⟨Ψ, C, hC, hsm, hself, hcoc, hsupp, hΨF⟩ := transfer_ambient_isotopy (I := I)
+  obtain ⟨Ψ, C, hC, hsm, hself, hcoc, hsupp, hΨF⟩ := Topology.transfer_ambient_isotopy (I := I)
     (F := F) (J := Ioo (-2 : ℝ) 2) (U := U) hJ hU hD hDU (a := 0) (b := 1) zero_le_one
     (fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩) ⟨le_rfl, zero_le_one⟩
     hFs.contMDiffOn

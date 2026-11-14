@@ -106,7 +106,7 @@ def SameConstructionRetentionSupplyPlus {pB : CutoffParameters} {Γ : ClosedBirt
           (records' i hi).order = (records n i).order ∧
           (∀ α, HEq ((records' i hi).neck α) ((records n i).neck α)) ∧
           (∀ b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale) ∧
-          ∀ (b) (z : ThreeBall),
+          ∀ (b) (z : Topology.Manifold.ThreeBall),
             ((records' i hi).static b).inclusion (((records' i hi).static b).witness.cap z) =
               ((records n i).static b).inclusion (((records n i).static b).witness.cap z)
 

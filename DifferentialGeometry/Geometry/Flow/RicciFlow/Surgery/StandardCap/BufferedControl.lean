@@ -24,7 +24,7 @@ universe u
 
 structure StandardCapModel where
   solution : SmoothRiemannianMetric ThreeModel ThreeSpace
-  initial : solution = standardCapMetric
+  initial : solution = Geometry.Neck.StandardCap.standardCapMetric
   tip : ThreeSpace
 
 structure CapClass where

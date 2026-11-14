@@ -169,7 +169,7 @@ theorem SpatialCanonicalWitness.exists_localNeck_of_localPull_product_close
   have hfdim : Module.finrank ℝ (F × ℝ) = Module.finrank ℝ ThreeSpace := by
     simp only [Module.finrank_prod, hdim, Module.finrank_self]
     simp [ThreeSpace]
-  have hqemb := KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hq hqinj
+  have hqemb := Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hq hqinj
   obtain ⟨V', Φ, hV', hΦ, hΦsymm, hmetric⟩ :=
     Geometry.Metric.exists_diffeomorph_onto_range_pullback_eq_immersionInducedMetric g
       hqemb.isImmersion hqinj

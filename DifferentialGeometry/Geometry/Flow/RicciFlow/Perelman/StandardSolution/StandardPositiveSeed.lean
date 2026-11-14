@@ -18,7 +18,7 @@ theorem PartialStandardSolution.leastUpperRicciAt_initial_tip
     (S : PartialStandardSolution) :
     leastUpperRicciAt (S.metric 0) (0 : StandardPositiveSeed.E3) = 1 / 2 := by
   rw [S.initial]
-  exact StandardCap.leastUpperRicciAt_zero
+  exact Geometry.Neck.StandardCap.leastUpperRicciAt_zero
 
 theorem PartialStandardSolution.exists_positive_upperRicci_seed_before
     (S : PartialStandardSolution) (t0 : ℝ)

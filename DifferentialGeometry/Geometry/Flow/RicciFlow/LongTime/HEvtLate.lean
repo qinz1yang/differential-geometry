@@ -182,7 +182,7 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro m
     obtain ⟨R'', hR'', hsm, hinj, hck⟩ := hadm (m + M₀)
     let UQ : TopologicalSpace.Opens H.Carrier :=
-      ⟨riemannianBallOf H.metric H.basepoint (4 * R''), isOpen_riemannianBallOf _ _ _⟩
+      ⟨riemannianBallOf H.metric H.basepoint (4 * R''), Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
     have htr := (hτF m (t' m) (hsl1 m) ((hsl2 m).trans (by linarith [hδm1 m])) H UQ
       (q (m + M₀)) (q' m) (hqq' m) hsm hinj).1
       (fun j hj x hx => (hck j hj x hx).le)
@@ -226,7 +226,7 @@ theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hψψ : HEq (fun x => cast (congrArg OrientedThreeStage.Carrier (hsl3 (σ' m)).symm)
         (ψ' m x)) (ψ' m) := (heq_cast_comp (hsl3 (σ' m)).symm (ψ' m)).symm
     let UB : TopologicalSpace.Opens H'.Carrier :=
-      ⟨riemannianBallOf H'.metric H'.basepoint r, isOpen_riemannianBallOf _ _ _⟩
+      ⟨riemannianBallOf H'.metric H'.basepoint r, Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
     have hinjU : Set.InjOn (ψ' m) U := fun a ha b hb hab =>
       congrArg Subtype.val (hemb.isEmbedding.injective (a₁ := ⟨a, ha⟩) (a₂ := ⟨b, hb⟩) hab)
     have hsm' := contMDiffOn_heq (hsl3 (σ' m)).symm (heq_cast_comp (hsl3 (σ' m)).symm (ψ' m)) _ hsm

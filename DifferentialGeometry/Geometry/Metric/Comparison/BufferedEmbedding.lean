@@ -112,7 +112,7 @@ theorem riemannianEDistOf_map_le_of_buffered (h : SmoothRiemannianMetric I N)
         (1 + lam) ^ 2 * h.inner z v v)
     {x : N} (hx : riemannianEDistOf h n x < ENNReal.ofReal L) :
     riemannianEDistOf g (j n) (j x) ≤ ENNReal.ofReal (1 + lam) * riemannianEDistOf h n x :=
-  DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball h g j n x hL
+  Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball h g j n x hL
     (by linarith) hsrc hupper hx
 
 theorem le_riemannianEDistOf_map_of_buffered (h : SmoothRiemannianMetric I N)
@@ -181,7 +181,7 @@ theorem le_riemannianEDistOf_map_of_buffered (h : SmoothRiemannianMetric I N)
     have hxR : riemannianEDistOf g (j n) (j x) < ENNReal.ofReal R := by
       rw [← ENNReal.ofReal_toReal hfin]
       exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg hδ0).mpr hδR
-    have hmain := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    have hmain := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
       g h j.symm (j n) (j x) hR hCpos
       (fun z hz => by
         obtain ⟨y, hy, hyz⟩ := hball hz

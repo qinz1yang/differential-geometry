@@ -34,13 +34,13 @@ variable {P Q : OrientedThreeStage.{u}} {t₀ t₁ : ℝ}
   (b : E.RetainedBoundaryIndex)
   (S : StaticCapWitness neck fixed D m η)
   (K : Capping E.transition.trace.tubes E.capped.Carrier)
-  (B : E.transition.trace.tubes.Boundary → ThreeBall ≃ₜ ThreeBall)
+  (B : E.transition.trace.tubes.Boundary → Topology.Manifold.ThreeBall ≃ₜ Topology.Manifold.ThreeBall)
   (a : E.transition.trace.tubes.Boundary → Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2)
-  (hboundary : ∀ c y, B c (sphereToThreeBall y) = sphereToThreeBall (a c y))
+  (hboundary : ∀ c y, B c (Topology.Manifold.sphereToThreeBall y) = Topology.Manifold.sphereToThreeBall (a c y))
   (hK : E.transition.trace.capping =
     K.reparametrizeCaps B (fun c => (a c).toHomeomorph) hboundary)
   (A : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-  (hB : ∀ x : ThreeBall, (B b.1 x : ThreeSpace) = A x)
+  (hB : ∀ x : Topology.Manifold.ThreeBall, (B b.1 x : ThreeSpace) = A x)
   (inclusion : C(S.Output, Q.Carrier))
   (hinc : IsSmoothEmbedding ThreeModel ThreeModel ∞ inclusion)
   (hmetric : ∀ x V W, S.metric.inner x V W =
@@ -48,7 +48,7 @@ variable {P Q : OrientedThreeStage.{u}} {t₀ t₁ : ℝ}
       (mfderiv ThreeModel ThreeModel inclusion x V)
       (mfderiv ThreeModel ThreeModel inclusion x W))
   (hattach : (S.attaching : Sphere 2 → Sphere 2) = K.attaching b.1)
-  (hcap : ∀ x : ThreeBall, E.transition.trace.presentation (K.cap b.1 x) =
+  (hcap : ∀ x : Topology.Manifold.ThreeBall, E.transition.trace.presentation (K.cap b.1 x) =
     Sum.inl (inclusion (S.cap x)))
   (point : neckRetainedCollar δ → E.transition.trace.tubes.core)
   (hpoint : ∀ x (hx : x.1 ∈ neckBuffer δ), (point x).1 = (neck.chart ⟨x.1, hx⟩).1)
@@ -57,9 +57,9 @@ variable {P Q : OrientedThreeStage.{u}} {t₀ t₁ : ℝ}
 
 include hB hboundary in
 theorem sphere_reparametrization_coe (y : Sphere 2) : (a b.1 y : ThreeSpace) = A y := by
-  have h : (B b.1 (sphereToThreeBall y) : ThreeSpace) = A y :=
-    hB (sphereToThreeBall y)
-  exact Eq.ndrec (motive := fun x : ThreeBall => (x : ThreeSpace) = A y)
+  have h : (B b.1 (Topology.Manifold.sphereToThreeBall y) : ThreeSpace) = A y :=
+    hB (Topology.Manifold.sphereToThreeBall y)
+  exact Eq.ndrec (motive := fun x : Topology.Manifold.ThreeBall => (x : ThreeSpace) = A y)
     h (hboundary b.1 y)
 
 def PresentedStaticCap.ofReparametrizedCapping : PresentedStaticCap E fixed D m η b := by
@@ -100,7 +100,7 @@ def PresentedStaticCap.ofReparametrizedCapping : PresentedStaticCap E fixed D m 
     rw [hK]
     exact hretained x
 
-@[simp] theorem PresentedStaticCap.ofReparametrizedCapping_cap (x : ThreeBall) :
+@[simp] theorem PresentedStaticCap.ofReparametrizedCapping_cap (x : Topology.Manifold.ThreeBall) :
     (PresentedStaticCap.ofReparametrizedCapping E b S K B a hboundary hK A hB inclusion hinc hmetric hattach hcap point hpoint hretained).witness.cap x = S.cap (B b.1 x) := by
   exact S.reparametrizeCapOfLinearIsometry_cap_eq_of_coe_eq A (a b.1)
     (sphere_reparametrization_coe E b B a hboundary A hB) (B b.1) hB x
@@ -122,13 +122,13 @@ variable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
   (b : (H.event i).RetainedBoundaryIndex)
   (S : StaticCapWitness neck fixed D m η)
   (K : Capping (H.event i).transition.trace.tubes (H.event i).capped.Carrier)
-  (B : (H.event i).transition.trace.tubes.Boundary → ThreeBall ≃ₜ ThreeBall)
+  (B : (H.event i).transition.trace.tubes.Boundary → Topology.Manifold.ThreeBall ≃ₜ Topology.Manifold.ThreeBall)
   (a : (H.event i).transition.trace.tubes.Boundary → Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2)
-  (hboundary : ∀ c y, B c (sphereToThreeBall y) = sphereToThreeBall (a c y))
+  (hboundary : ∀ c y, B c (Topology.Manifold.sphereToThreeBall y) = Topology.Manifold.sphereToThreeBall (a c y))
   (hK : (H.event i).transition.trace.capping =
     K.reparametrizeCaps B (fun c => (a c).toHomeomorph) hboundary)
   (A : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-  (hB : ∀ x : ThreeBall, (B b.1 x : ThreeSpace) = A x)
+  (hB : ∀ x : Topology.Manifold.ThreeBall, (B b.1 x : ThreeSpace) = A x)
   (inclusion : C(S.Output, (H.stage i.succ).Carrier))
   (hinc : IsSmoothEmbedding ThreeModel ThreeModel ∞ inclusion)
   (hmetric : ∀ x V W, S.metric.inner x V W =
@@ -136,7 +136,7 @@ variable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
       (mfderiv ThreeModel ThreeModel inclusion x V)
       (mfderiv ThreeModel ThreeModel inclusion x W))
   (hattach : (S.attaching : Sphere 2 → Sphere 2) = K.attaching b.1)
-  (hcap : ∀ x : ThreeBall, (H.event i).transition.trace.presentation (K.cap b.1 x) =
+  (hcap : ∀ x : Topology.Manifold.ThreeBall, (H.event i).transition.trace.presentation (K.cap b.1 x) =
     Sum.inl (inclusion (S.cap x)))
   (point : neckRetainedCollar δ → (H.event i).transition.trace.tubes.core)
   (hpoint : ∀ x (hx : x.1 ∈ neckBuffer δ), (point x).1 = (neck.chart ⟨x.1, hx⟩).1)
@@ -146,7 +146,7 @@ variable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
 def PresentedStaticCap.ofReparametrizedCapping : PresentedStaticCap H i fixed D m η b :=
   MetricCutCapEvent.PresentedStaticCap.ofReparametrizedCapping (H.event i) b S K B a hboundary hK A hB inclusion hinc hmetric hattach hcap point hpoint hretained
 
-@[simp] theorem PresentedStaticCap.ofReparametrizedCapping_cap (x : ThreeBall) :
+@[simp] theorem PresentedStaticCap.ofReparametrizedCapping_cap (x : Topology.Manifold.ThreeBall) :
     (PresentedStaticCap.ofReparametrizedCapping H i b S K B a hboundary hK A hB inclusion hinc hmetric hattach hcap point hpoint hretained).witness.cap x = S.cap (B b.1 x) := by
   exact MetricCutCapEvent.PresentedStaticCap.ofReparametrizedCapping_cap (H.event i) b S K B a hboundary hK A hB inclusion hinc hmetric hattach hcap point hpoint hretained x
 

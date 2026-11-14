@@ -59,10 +59,10 @@ theorem exists_blockLift (i : Fin F.count) (φ : CuspHalfSpace → M.Carrier)
     rw [← hb p hp, ← hL'v p hp]; rfl
   refine ⟨L', hL', hb', fun t => ?_, ?_, ?_⟩
   · exact (hL'v _ (hzd t)).trans (hside t)
-  · exact isEmbedding_lift (W₀ := NoCuts.carrier M)
+  · exact Manifold.isEmbedding_lift (W₀ := NoCuts.carrier M)
       (cutPieceMap (cutPresentation M F).toTorusDecomposition j) L' φ
       (contMDiff_cutPieceMap _ j) hL' hb' hφe
-  · exact immersion_lift (W₀ := NoCuts.carrier M)
+  · exact Manifold.immersion_lift (W₀ := NoCuts.carrier M)
       (cutPieceMap (cutPresentation M F).toTorusDecomposition j) L' φ
       (contMDiff_cutPieceMap _ j) hL' hb' hφi
 
@@ -128,7 +128,7 @@ theorem nearlyCuspidal_of_collars
     (herr : ∀ i, cuspMetricErrorBound (W := NoCuts.carrier M) g K δ (H i) (φ i))
     (hdiam : ∀ i (x y : Torus), riemannianEDistOf (H i).torusMetric x y ≤ ENNReal.ofReal D₀) :
     Nonempty (NearlyCuspidalBoundary ((cutPresentation M F).toTorusDecomposition.component j)
-      (cutMetric g (cutPresentation M F).toTorusDecomposition j) K
+      (Geometry.Metric.Pullback.cutMetric g (cutPresentation M F).toTorusDecomposition j) K
       (max δ (Real.sqrt (1 + δ) * D₀))) := by
   classical
   have hlift : ∀ i : ownedIdx F j, ∃ L' : CuspHalfSpace →
@@ -169,8 +169,8 @@ theorem nearlyCuspidal_of_collars
   exact ncb_of_lifts D₀ hD₀ (fun i : ownedIdx F j => H i.1) L' hsm' hemb' himm'
     (fun i => cuspMetricErrorBound_transfer (W₀ := NoCuts.carrier M) g
       (cutPieceMap (cutPresentation M F).toTorusDecomposition j) (contMDiff_cutPieceMap _ j)
-      (cutMetric g (cutPresentation M F).toTorusDecomposition j)
-      (isInducedCutMetric_cutMetric g _ j) K δ (H i.1) (L' i) (φ i.1) (hsm' i) (hb' i)
+      (Geometry.Metric.Pullback.cutMetric g (cutPresentation M F).toTorusDecomposition j)
+      (Geometry.Metric.Pullback.isInducedCutMetric_cutMetric g _ j) K δ (H i.1) (L' i) (φ i.1) (hsm' i) (hb' i)
       (herr i.1))
     (fun i => hdiam i.1) hbd
     (fun a b hab t t' h => by

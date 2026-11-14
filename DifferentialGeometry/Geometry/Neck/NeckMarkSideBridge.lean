@@ -146,8 +146,7 @@ theorem NormalizedNeck.exists_sphereMark_ne_of_scalar_eq (N : NormalizedNeck h �
     scale_scalar := hscalar.symm }, hy, rfl, rfl⟩
 
 open DifferentialGeometry.RicciFlow.StandardCap
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-  (localDiffeomorphAt_isImmersionAtOfComplement)
+open DifferentialGeometry.Topology.Manifold (localDiffeomorphAt_isImmersionAtOfComplement)
 open DifferentialGeometry.CheegerGromovCompactness
 
 theorem referenceMetric_eq_roundCylinderMetric_neckBuffer (δ : ℝ) :
@@ -179,13 +178,13 @@ theorem endNeckMap_marker (r δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) :
 
 theorem metricScalarAt_endNeckMap_marker (r δ : ℝ) (hδ : 0 < δ)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (y : Sphere 2) :
-    metricScalarAt metric (r • (y : ThreeSpace)) = 1 := by
+    metricScalarAt Geometry.Neck.StandardCap.metric (r • (y : ThreeSpace)) = 1 := by
   rw [← endNeckMap_marker r δ hδ y]
   exact endNeckMap_scalar hr _
 
 private theorem metricScalarAt_endNeckMap_center (r δ : ℝ) (hδ : 0 < δ)
     (hr : transitionEnd + δ⁻¹ + 1 < r) :
-    metricScalarAt metric (r • (spherePoint : ThreeSpace)) = 1 :=
+    metricScalarAt Geometry.Neck.StandardCap.metric (r • (spherePoint : ThreeSpace)) = 1 :=
   metricScalarAt_endNeckMap_marker r δ hδ hr spherePoint
 
 theorem endNeckMap_isImmersion (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
@@ -219,7 +218,7 @@ theorem endNeckMap_isEmbedding (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
 
 def endNeckNormalizedNeck (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (y : Sphere 2) :
-    NormalizedNeck metric δ k where
+    NormalizedNeck Geometry.Neck.StandardCap.metric δ k where
   delta_pos := hδ
   delta_lt_one := hδ1
   sphereMark := y
@@ -238,7 +237,7 @@ def endNeckNormalizedNeck (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     have h := (endNeckDatum r δ hδ hδ1 hr k false).normalizedMetric_inner x V W
     rw [metricScalarAt_endNeckMap_center r δ hδ hr, one_mul] at h
     have h' : ((endNeckDatum r δ hδ hδ1 hr k false).normalizedMetric.inner x V W) =
-        metric.inner ((fun z : neckBuffer δ => endNeckMap r δ z) x)
+        Geometry.Neck.StandardCap.metric.inner ((fun z : neckBuffer δ => endNeckMap r δ z) x)
           (mfderiv NeckCylinderModel ThreeModel (fun z : neckBuffer δ => endNeckMap r δ z) x V)
           (mfderiv NeckCylinderModel ThreeModel
             (fun z : neckBuffer δ => endNeckMap r δ z) x W) := h
@@ -282,7 +281,7 @@ theorem endNeckNormalizedNeck_sphereMark_countermodel (r δ : ℝ) (hδ : 0 < δ
 
 theorem endNeckNormalizedNeck_exists_datum (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) :
-    ∃ d : normalizedDatum metric
+    ∃ d : normalizedDatum Geometry.Neck.StandardCap.metric
         (endNeckNormalizedNeck r δ hδ hδ1 hr k spherePoint).center δ k,
       ∀ x : bufferedCylinder δ,
         d.map x = (endNeckNormalizedNeck r δ hδ hδ1 hr k spherePoint).chart x :=
@@ -290,7 +289,7 @@ theorem endNeckNormalizedNeck_exists_datum (r δ : ℝ) (hδ : 0 < δ) (hδ1 : �
 
 theorem endNeckNormalizedNeck_not_exists_datum_neg (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) :
-    ¬ ∃ d : normalizedDatum metric
+    ¬ ∃ d : normalizedDatum Geometry.Neck.StandardCap.metric
         (endNeckNormalizedNeck r δ hδ hδ1 hr k (-spherePoint)).center δ k,
       ∀ x : bufferedCylinder δ,
         d.map x = (endNeckNormalizedNeck r δ hδ hδ1 hr k (-spherePoint)).chart x := by

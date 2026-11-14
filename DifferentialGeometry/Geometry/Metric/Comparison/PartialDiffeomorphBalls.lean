@@ -31,7 +31,7 @@ theorem image_riemannianBall_subset_of_metric_upper
   have hR : 0 < R := hr.trans hbuffer
   have hxR := hx.trans ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hbuffer)
   have hdist :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
       g h Φ p x hR ha hsource hupper hxR
   change riemannianEDistOf h (Φ p) (Φ x) < ENNReal.ofReal (a * r)
   calc

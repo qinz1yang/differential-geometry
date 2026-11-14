@@ -38,7 +38,7 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
 
 theorem window_ne_cap_of_transitionEnd_lt_norm (S : E.PresentedStaticCap fixed D m ε b)
     (hcan : S.hasCanonicalWindow) {x : standardCapWindow D}
-    (hx : StandardCap.transitionEnd < ‖x.val‖) (z : ThreeBall) :
+    (hx : StandardCap.transitionEnd < ‖x.val‖) (z : Topology.Manifold.ThreeBall) :
     S.witness.window x ≠ S.witness.cap z := by
   intro hz
   obtain ⟨-, -, -, -, -, -, -, hcap⟩ := hcan
@@ -63,21 +63,21 @@ private theorem s16j_polar_norm {r : ℝ} (hr : 0 ≤ r) (om : Sphere 2) :
 private theorem s16j_window_radial (S : E.PresentedStaticCap fixed D m ε b)
     (hcan : S.hasCanonicalWindow) (hcoord : S.witness.HasRadialCoordinates)
     {x : standardCapWindow D} (hx : StandardCap.transitionEnd < ‖x.val‖) :
-    ∃ (hx0 : x.val ≠ 0) (hc : 0 ≤ ‖x.val‖ - standardCapL ∧ ‖x.val‖ - standardCapL < S.delta⁻¹),
+    ∃ (hx0 : x.val ≠ 0) (hc : 0 ≤ ‖x.val‖ - Neck.StandardCap.standardCapL ∧ ‖x.val‖ - Neck.StandardCap.standardCapL < S.delta⁻¹),
       S.witness.window x =
-        S.witness.retained ⟨(s16j_dir x.val hx0, ‖x.val‖ - standardCapL), hc⟩ := by
-  have hL : standardCapL = StandardCap.transitionEnd := standardCapL_eq_transitionEnd
+        S.witness.retained ⟨(s16j_dir x.val hx0, ‖x.val‖ - Neck.StandardCap.standardCapL), hc⟩ := by
+  have hL : Neck.StandardCap.standardCapL = StandardCap.transitionEnd := Neck.StandardCap.standardCapL_eq_transitionEnd
   have hTpos := StandardCap.transitionEnd_pos
   have hx0 : x.val ≠ 0 := norm_ne_zero_iff.mp (by linarith)
   have hxD : ‖x.val‖ < D + 1 := x.2
-  have hlt : ‖x.val‖ - standardCapL < S.delta⁻¹ := by
+  have hlt : ‖x.val‖ - Neck.StandardCap.standardCapL < S.delta⁻¹ := by
     by_contra hge
     push Not at hge
     rcases (S.witness.cover ▸ mem_univ (S.witness.window x) :
         S.witness.window x ∈ range S.witness.retained ∪ range S.witness.cap) with ⟨c, hc⟩ | ⟨z, hz⟩
     · have hc2 : c.1.2 < S.delta⁻¹ := c.2.2
-      have hmem : (standardCapL + c.1.2) • (c.1.1 : ThreeSpace) ∈ standardCapWindow D := by
-        change ‖(standardCapL + c.1.2) • (c.1.1 : ThreeSpace)‖ < D + 1
+      have hmem : (Neck.StandardCap.standardCapL + c.1.2) • (c.1.1 : ThreeSpace) ∈ standardCapWindow D := by
+        change ‖(Neck.StandardCap.standardCapL + c.1.2) • (c.1.1 : ThreeSpace)‖ < D + 1
         rw [s16j_polar_norm (by linarith [c.2.1]) c.1.1]
         linarith
       have h := hcoord.2 c hmem
@@ -90,19 +90,19 @@ private theorem s16j_window_radial (S : E.PresentedStaticCap fixed D m ε b)
       rw [s16j_polar_norm (by linarith [c.2.1]) c.1.1] at hxx
       linarith
     · exact absurd hz.symm (window_ne_cap_of_transitionEnd_lt_norm S hcan hx z)
-  have hc : 0 ≤ ‖x.val‖ - standardCapL ∧ ‖x.val‖ - standardCapL < S.delta⁻¹ :=
+  have hc : 0 ≤ ‖x.val‖ - Neck.StandardCap.standardCapL ∧ ‖x.val‖ - Neck.StandardCap.standardCapL < S.delta⁻¹ :=
     ⟨by linarith, hlt⟩
   refine ⟨hx0, hc, ?_⟩
-  have hxeq : (standardCapL + (‖x.val‖ - standardCapL)) • ((s16j_dir x.val hx0 : Sphere 2) :
+  have hxeq : (Neck.StandardCap.standardCapL + (‖x.val‖ - Neck.StandardCap.standardCapL)) • ((s16j_dir x.val hx0 : Sphere 2) :
       ThreeSpace) = x.val := by
-    change (standardCapL + (‖x.val‖ - standardCapL)) • (‖x.val‖⁻¹ • x.val) = x.val
-    rw [smul_smul, show standardCapL + (‖x.val‖ - standardCapL) = ‖x.val‖ by ring,
+    change (Neck.StandardCap.standardCapL + (‖x.val‖ - Neck.StandardCap.standardCapL)) • (‖x.val‖⁻¹ • x.val) = x.val
+    rw [smul_smul, show Neck.StandardCap.standardCapL + (‖x.val‖ - Neck.StandardCap.standardCapL) = ‖x.val‖ by ring,
       mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx0), one_smul]
-  have hmem : (standardCapL + (‖x.val‖ - standardCapL)) •
+  have hmem : (Neck.StandardCap.standardCapL + (‖x.val‖ - Neck.StandardCap.standardCapL)) •
       ((s16j_dir x.val hx0 : Sphere 2) : ThreeSpace) ∈ standardCapWindow D := by
     rw [hxeq]
     exact x.2
-  have h := hcoord.2 ⟨(s16j_dir x.val hx0, ‖x.val‖ - standardCapL), hc⟩ hmem
+  have h := hcoord.2 ⟨(s16j_dir x.val hx0, ‖x.val‖ - Neck.StandardCap.standardCapL), hc⟩ hmem
   have hx' : (⟨_, hmem⟩ : standardCapWindow D) = x := Subtype.ext hxeq
   rw [hx'] at h
   exact h
@@ -142,7 +142,7 @@ theorem splicePost_band_points {H : RetainedCoreHistory.{u}} {p : CutoffParamete
     {y : (H.stage k).Carrier} {t Dw θw : ℝ} (d : H.WindowDatum records k y t Dw θw)
     {L Dc s : ℝ} (hL : 0 ≤ L) (hcan : ((records d.j).static d.b).hasCanonicalWindow)
     (hcoord : ((records d.j).static d.b).witness.HasRadialCoordinates)
-    (hxbig : standardCapL + L + 2 + 1 ≤ ‖d.x.val‖) (hfit : ‖d.x.val‖ + L + 1 ≤ Dc + 1)
+    (hxbig : Neck.StandardCap.standardCapL + L + 2 + 1 ≤ ‖d.x.val‖) (hfit : ‖d.x.val‖ + L + 1 ≤ Dc + 1)
     (hmod : ‖d.x.val‖ + L + 1 ≤ p.modelRadius + 1)
     {G : (H.stage k).IncomingSlab (H.time k) s}
     (Ξ : standardCapWindow Dc → H.toHistory.backwardSurvivorIncomingDomain d.j.succ k d.hl G)
@@ -163,17 +163,17 @@ theorem splicePost_band_points {H : RetainedCoreHistory.{u}} {p : CutoffParamete
         standardCapWindow Dc,
       ∃ hw' : w' ∈ Sv.U, (Sv.Ψ ⟨w', hw'⟩).val = (Ξ ⟨_, hv⟩).val.val := by
   have hTE := StandardCap.transitionEnd_pos
-  have hLcap : standardCapL = StandardCap.transitionEnd := standardCapL_eq_transitionEnd
+  have hLcap : Neck.StandardCap.standardCapL = StandardCap.transitionEnd := Neck.StandardCap.standardCapL_eq_transitionEnd
   obtain ⟨σ, hσdef⟩ : ∃ σ : ℝ, (if d.b.1.2 then (1 : ℝ) else -1) = σ := ⟨_, rfl⟩
   have hσ2 : σ ^ 2 = 1 := by rw [← hσdef]; split_ifs <;> norm_num
   have hσabs : |σ| = 1 := by rw [← hσdef]; split_ifs <;> norm_num
   have hxT : StandardCap.transitionEnd < ‖d.x.val‖ := by
     linarith only [hxbig, hL, hLcap]
   obtain ⟨hx0, hc0, hwx0⟩ := s16j_window_radial _ hcan hcoord hxT
-  have hys1 : ys.1 = (s16j_dir d.x.val hx0, ‖d.x.val‖ - standardCapL) := by
+  have hys1 : ys.1 = (s16j_dir d.x.val hx0, ‖d.x.val‖ - Neck.StandardCap.standardCapL) := by
     obtain ⟨-, hemb⟩ := ((records d.j).static d.b).witness.retained_smooth
     exact congrArg Subtype.val (hemb.injective (hwin.symm.trans hwx0))
-  have hu2 : u.1.1.2 = σ * (1 + (‖d.x.val‖ - standardCapL)) := by
+  have hu2 : u.1.1.2 = σ * (1 + (‖d.x.val‖ - Neck.StandardCap.standardCapL)) := by
     have h := congrArg (fun v : neckBuffer ((records d.j).delta d.b.1.1) => v.1.2) hu
     simp only at h
     rw [h, hσdef, hys1]
@@ -207,9 +207,9 @@ theorem splicePost_band_points {H : RetainedCoreHistory.{u}} {p : CutoffParamete
     change ‖ρ • (w'.1.1 : ThreeSpace)‖⁻¹ • (ρ • (w'.1.1 : ThreeSpace)) = w'.1.1
     rw [hnorm, smul_smul,
       inv_mul_cancel₀ (by linarith only [hρlo, hxbig, hLcap, hTE] : ρ ≠ 0), one_smul]
-  have hz2 : ‖ρ • (w'.1.1 : ThreeSpace)‖ - standardCapL = σ * w'.1.2 - 1 := by
+  have hz2 : ‖ρ • (w'.1.1 : ThreeSpace)‖ - Neck.StandardCap.standardCapL = σ * w'.1.2 - 1 := by
     rw [hnorm, hρ, hu2]
-    linear_combination (-(1 + (‖d.x.val‖ - standardCapL))) * hσ2
+    linear_combination (-(1 + (‖d.x.val‖ - Neck.StandardCap.standardCapL))) * hσ2
   have hcv' : 0 < σ * w'.1.2 - 1 ∧ σ * w'.1.2 - 1 < (((records d.j).static d.b).delta)⁻¹ := by
     rw [← hz2]
     exact ⟨by rw [hnorm]; linarith only [hρlo, hxbig], hcv.2⟩

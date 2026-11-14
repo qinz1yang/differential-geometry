@@ -68,7 +68,7 @@ theorem exists_hgeom_of_window_dichotomy :
                     metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                         ((Hs n).stageMetric ((Hs n).activeStage (s n)) τ)) Ξ hΞ)
                       ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                      (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) ∧
+                      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) ∧
         (∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (s n)) (s n)) (y n)
             (D / Real.sqrt (R n)),
           ∀ (v : Icc (0 : ℝ) (Hs n).horizon) (_hav : aSeed n ≤ v) (hvs : v ≤ s n),
@@ -103,7 +103,7 @@ theorem exists_hgeom_of_window_dichotomy :
                     metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                         ((Hs n).stageMetric e.castSucc t')) Ξ hΞ)
                       ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                      (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃))) →
+                      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃))) →
     ∀ (q : ℕ → CutoffParameters) (T₀ : ℕ → ℝ)
       (records : ∀ n (e : Fin (Hs n).eventCount), T₀ n ≤ (Hs n).time e.succ →
         GeometricCutoffRecord (Hs n) e (q n)),

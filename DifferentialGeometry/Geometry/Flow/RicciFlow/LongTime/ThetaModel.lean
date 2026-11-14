@@ -92,13 +92,13 @@ theorem exists_cutoff {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
 def theta (P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)) :
     E3 × (E3 × (E3 →L[ℝ] E3)) → Tensor0SModel 2 ℝ E3 := fun p =>
-  bilinearTensor02 (pullbackForm (P' (p.1 + p.2.1), ContinuousLinearMap.id ℝ E3 + p.2.2) -
+  Geometry.Metric.Pullback.bilinearTensor02 (pullbackForm (P' (p.1 + p.2.1), ContinuousLinearMap.id ℝ E3 + p.2.2) -
     P' p.1)
 
 theorem theta_contDiff {P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)} (hP' : ContDiff ℝ ∞ P') :
     ContDiff ℝ ∞ (theta P') := by
   unfold theta
-  refine bilinearTensor02_contDiff.comp (ContDiff.sub ?_ (hP'.comp contDiff_fst))
+  refine Geometry.Metric.Pullback.bilinearTensor02_contDiff.comp (ContDiff.sub ?_ (hP'.comp contDiff_fst))
   refine pullbackForm.contDiff.comp (ContDiff.prodMk ?_ ?_)
   · exact hP'.comp (contDiff_fst.add (contDiff_fst.comp contDiff_snd))
   · exact contDiff_const.add (contDiff_snd.comp contDiff_snd)
@@ -108,10 +108,10 @@ theorem theta_eq_zero_at_identity (P' : E3 → (E3 →L[ℝ] E3 →L[ℝ] ℝ)) 
   have h : pullbackForm (P' (y + 0), ContinuousLinearMap.id ℝ E3 + 0) = P' y := by
     ext v w
     simp [pullbackForm_apply]
-  change bilinearTensor02 (pullbackForm (P' (y + 0), ContinuousLinearMap.id ℝ E3 + 0) -
+  change Geometry.Metric.Pullback.bilinearTensor02 (pullbackForm (P' (y + 0), ContinuousLinearMap.id ℝ E3 + 0) -
     P' y) = 0
   rw [h, sub_self]
-  unfold bilinearTensor02
+  unfold Geometry.Metric.Pullback.bilinearTensor02
   rw [ContinuousLinearMap.comp_zero]
   ext m
   simp [ContinuousLinearMap.uncurryLeft_apply]

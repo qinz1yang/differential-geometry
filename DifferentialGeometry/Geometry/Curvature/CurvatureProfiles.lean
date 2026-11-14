@@ -36,14 +36,14 @@ theorem radialSectionalValue_round {r : ℝ} (hr : r < transitionStart) :
   by_cases h0 : r ≤ 0
   · simp [radialSectionalValue, h0]
   · rw [radialSectionalValue_of_pos (lt_of_not_ge h0)]
-    exact neg_deriv_deriv_warpingFunction_div_eq_half_of_lt_transitionStart (lt_of_not_ge h0) hr
+    exact StandardCap.neg_deriv_deriv_warpingFunction_div_eq_half_of_lt_transitionStart (lt_of_not_ge h0) hr
 
 theorem tangentialSectionalValue_round {r : ℝ} (hr : r < transitionStart) :
     tangentialSectionalValue r = 1 / 2 := by
   by_cases h0 : r ≤ 0
   · simp [tangentialSectionalValue, h0]
   · rw [tangentialSectionalValue_of_pos (lt_of_not_ge h0)]
-    exact one_sub_deriv_warpingFunction_sq_div_eq_half_of_lt_transitionStart (lt_of_not_ge h0) hr
+    exact StandardCap.one_sub_deriv_warpingFunction_sq_div_eq_half_of_lt_transitionStart (lt_of_not_ge h0) hr
 
 theorem contDiff_radialSectionalValue : ContDiff ℝ ∞ radialSectionalValue := by
   rw [contDiff_iff_contDiffAt]
@@ -78,26 +78,26 @@ theorem contDiff_tangentialSectionalValue : ContDiff ℝ ∞ tangentialSectional
 
 theorem sectionalCurvature_radial_eq_profile {x v : DifferentialGeometry.Geometry.Neck.CurvatureProfiles.E3} (hx : x ≠ 0)
     (hv : v ≠ 0) (hxv : ⟪x, v⟫_ℝ = 0) :
-    sectionalCurvature metric x x v = radialSectionalValue ‖x‖ :=
+    sectionalCurvature StandardCap.metric x x v = radialSectionalValue ‖x‖ :=
   (sectionalCurvature_radial hx hv hxv).trans
     (radialSectionalValue_of_pos (norm_pos_iff.mpr hx)).symm
 
 theorem sectionalCurvature_tangential_eq_profile {x v w : DifferentialGeometry.Geometry.Neck.CurvatureProfiles.E3} (hx : x ≠ 0)
     (hv : ⟪x, v⟫_ℝ = 0) (hw : ⟪x, w⟫_ℝ = 0)
     (hvw : ‖v‖ ^ 2 * ‖w‖ ^ 2 - ⟪v, w⟫_ℝ ^ 2 ≠ 0) :
-    sectionalCurvature metric x v w = tangentialSectionalValue ‖x‖ :=
+    sectionalCurvature StandardCap.metric x v w = tangentialSectionalValue ‖x‖ :=
   (sectionalCurvature_tangential hx hv hw hvw).trans
     (tangentialSectionalValue_of_pos (norm_pos_iff.mpr hx)).symm
 
 theorem metricScalarAt_eq_profiles (x : DifferentialGeometry.Geometry.Neck.CurvatureProfiles.E3) :
-    metricScalarAt metric x = 4 * radialSectionalValue ‖x‖ + 2 * tangentialSectionalValue ‖x‖ := by
+    metricScalarAt StandardCap.metric x = 4 * radialSectionalValue ‖x‖ + 2 * tangentialSectionalValue ‖x‖ := by
   by_cases hx : x = 0
   · subst x
-    rw [metricScalarAt_zero]
+    rw [StandardCap.metricScalarAt_zero]
     norm_num [radialSectionalValue, tangentialSectionalValue]
   · rw [radialSectionalValue_of_pos (norm_pos_iff.mpr hx),
       tangentialSectionalValue_of_pos (norm_pos_iff.mpr hx)]
-    exact metricScalarAt_eq_warping hx
+    exact StandardCap.metricScalarAt_eq_warping hx
 
 @[simp] theorem radialSectionalValue_zero : radialSectionalValue 0 = 1 / 2 := by
   simp [radialSectionalValue]
@@ -109,22 +109,22 @@ theorem radialSectionalValue_nonneg (r : ℝ) : 0 ≤ radialSectionalValue r := 
   by_cases hr : r ≤ 0
   · norm_num [radialSectionalValue, hr]
   · rw [radialSectionalValue_of_pos (lt_of_not_ge hr)]
-    exact neg_deriv_deriv_warpingFunction_div_nonneg (lt_of_not_ge hr)
+    exact StandardCap.neg_deriv_deriv_warpingFunction_div_nonneg (lt_of_not_ge hr)
 
 theorem half_le_tangentialSectionalValue (r : ℝ) : 1 / 2 ≤ tangentialSectionalValue r := by
   by_cases hr : r ≤ 0
   · simp [tangentialSectionalValue, hr]
   · rw [tangentialSectionalValue_of_pos (lt_of_not_ge hr)]
-    exact half_le_one_sub_deriv_warpingFunction_sq_div (lt_of_not_ge hr)
+    exact StandardCap.half_le_one_sub_deriv_warpingFunction_sq_div (lt_of_not_ge hr)
 
 theorem radialSectionalValue_cylindrical {r : ℝ} (hr : transitionEnd ≤ r) :
     radialSectionalValue r = 0 :=
   (radialSectionalValue_of_pos (transitionEnd_pos.trans_le hr)).trans
-    (neg_deriv_deriv_warpingFunction_div_eq_zero_of_transitionEnd_le hr)
+    (StandardCap.neg_deriv_deriv_warpingFunction_div_eq_zero_of_transitionEnd_le hr)
 
 theorem tangentialSectionalValue_cylindrical {r : ℝ} (hr : transitionEnd ≤ r) :
     tangentialSectionalValue r = 1 / 2 :=
   (tangentialSectionalValue_of_pos (transitionEnd_pos.trans_le hr)).trans
-    (one_sub_deriv_warpingFunction_sq_div_eq_half_of_transitionEnd_le hr)
+    (StandardCap.one_sub_deriv_warpingFunction_sq_div_eq_half_of_transitionEnd_le hr)
 
 end DifferentialGeometry.Geometry.Neck

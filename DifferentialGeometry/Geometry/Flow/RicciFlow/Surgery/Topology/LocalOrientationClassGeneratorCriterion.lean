@@ -127,7 +127,7 @@ theorem bijective_zsmul_of_puncturedBoundaryClassDetectingFunctional_of_unique_r
     (hF : PuncturedBoundaryClassDetectingFunctional.{u})
     (hinj : Function.Injective (absoluteToRelative M ({x}ᶜ) 3)) :
     Function.Bijective (fun k : ℤ => k • z) :=
-  bijective_zsmul_of_forall_absoluteToRelative_eq_and_injective o x z hz
+  ThreeManifold.bijective_zsmul_of_forall_absoluteToRelative_eq_and_injective o x z hz
     (localOrientationClass_generator_of_exists_functional_eq_one o x hF) hinj
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

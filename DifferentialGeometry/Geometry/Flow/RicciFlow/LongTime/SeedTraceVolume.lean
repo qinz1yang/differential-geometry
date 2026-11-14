@@ -135,7 +135,7 @@ theorem exists_past_seed_core_traces
     ext x
     change (x ∈ (univ : Set U) ∧ e x ∈ (univ : Set V)) ↔ x ∈ (univ : Set U)
     simp only [mem_univ, and_self]
-  have hcapture := Perelman.CanonicalNeighborhood.closedBall_subset_image_of_metric_lower
+  have hcapture := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
     (S.base.metric t) g Φ pU (by positivity : 0 < 3 * r / 4) hL
     hmargin hcompact (by rw [hsource]; exact subset_univ _) (fun x _ z => by
       have hxz := hcompare x z

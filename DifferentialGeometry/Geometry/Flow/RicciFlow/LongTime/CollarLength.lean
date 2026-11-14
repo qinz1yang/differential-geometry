@@ -62,7 +62,7 @@ theorem collar_length_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpa
     [IsManifold ThreeModel ∞ M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k)
     (y : Sphere 2) {z : ℝ} (hzδ : z < δ⁻¹) :
-    riemannianCurveLength h
+    Geometry.Metric.CurveVariation.riemannianCurveLength h
       (fun t => N.chart (collarCurve δ N.delta_pos y z hzδ t).1) 0 z ≤
       ENNReal.ofReal (Real.sqrt (2 / N.scale) * z) := by
   classical
@@ -89,7 +89,7 @@ theorem collar_length_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpa
   let : RiemannianBundle (TangentSpace ThreeModel : M → Type _) := ⟨h.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeModel : M → Type _) :=
     ⟨h.inner, h.contMDiff.continuous, fun _ _ _ => rfl⟩
-  have hle := riemannianCurveLength_le_pathELength h hc
+  have hle := Geometry.Metric.CurveVariation.riemannianCurveLength_le_pathELength h hc
   refine hle.trans ?_
   rw [pathELength_eq_lintegral_mfderiv_Ioo]
   have hspeed : ∀ t ∈ Ioo (0 : ℝ) z,

@@ -60,7 +60,7 @@ private theorem local_time_tower_chart_contDiffOn_closed
             ((extChartAt I (p : M)).symm z.2))) (Icc c b ×ˢ V) := by
   obtain ⟨V, hV, hpV, hVt, hjet⟩ :=
     solution_chartGram_timeJets_contDiffOn_closed T hT hac hcb hslab hreg p
-  refine ⟨V, hV, hpV, hVt.trans (extChartAt_opens_target_subset U p), ?_⟩
+  refine ⟨V, hV, hpV, hVt.trans (Geometry.Metric.Convergence.extChartAt_opens_target_subset U p), ?_⟩
   intro q slots
   apply (hjet q (slots 0) (slots 1)).congr
   rintro ⟨t, z⟩ ⟨ht, hz⟩
@@ -71,7 +71,7 @@ private theorem local_time_tower_chart_contDiffOn_closed
       OpenPartialHomeomorph.subtypeRestr_source] at hxlocal
     exact hxlocal
   have hxcoe : (x : M) = (extChartAt I (p : M)).symm z :=
-    extChartAt_subtype_symm_eq U p (hVt hz)
+    Geometry.Metric.extChartAt_subtype_symm_eq U p (hVt hz)
   let v : Fin 2 → TangentSpace I (x : M) :=
     fun j => chartBasisVecFiber (I := I) (p : M) (slots j) (x : M)
   have hbase (s : ℝ) (_hs : s ∈ Icc c b) :

@@ -74,7 +74,7 @@ private theorem strongNeckTensorNorm_bound
         (restrictOpen0S (I := CylinderModel) 2 (V := spatialNeckBuffer epsilon) (jet b s))
         (strongNeckBackgroundMetric epsilon s) (strongNeckBackgroundMetric epsilon s) x := by
           rw [strongNeckBackgroundMetric_eq_reference epsilon s hs.2,
-            tensor02CovDerivNormWith_restrictOpen0S]
+            Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S]
     _ = tensor02CovDerivNormWith a (W.jet b s)
         (strongNeckBackgroundMetric epsilon s) (strongNeckBackgroundMetric epsilon s) x :=
       tensor02CovDerivNormWith_eq_of_eventuallyEq _ _ _ _ a x heq

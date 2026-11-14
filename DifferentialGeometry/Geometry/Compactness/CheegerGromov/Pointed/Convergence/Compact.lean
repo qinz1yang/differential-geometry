@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 

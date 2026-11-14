@@ -45,7 +45,7 @@ theorem exists_capWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε 
       {fixed : StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m →
-      ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 → ∀ x : ThreeBall,
+      ∀ C1 C2 : ℝ, Cs ≤ C1 → Cs ≤ C2 → ∀ x : Topology.Manifold.ThreeBall,
       ∃ W : SpatialCanonicalWitness E.outputMetric ε C1 C2 (S.inclusion (S.witness.cap x)),
         W.capTubeHasNeckChart ε := by
   obtain ⟨ε₀', c₀, B, hε₀', hc₀, hB, hjet⟩ :=
@@ -91,12 +91,12 @@ theorem exists_capWitness_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε 
   have hclose : ∀ i ≤ m, ∀ v : standardCapWindow Dw,
       metricDerivNorm i S'.witness.windowMetric
         ((S₀.val.metric 0).restrictOpen (standardCapWindow Dw))
-        (StandardCap.metric.restrictOpen (standardCapWindow Dw)) v < ε₀ := by
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow Dw)) v < ε₀ := by
     intro i hi v
     have hv : ‖v.val‖ < Dw + 1 := v.2
     have h := metricDerivNorm_flat hsub S.witness.windowMetric
-      (StandardCap.metric.restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) i v
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) i v
     rw [SmoothRiemannianMetric.restrictOpen_flat] at h
     rw [S₀.val.initial]
     exact h.trans_lt (S.metricDerivNorm_window_lt hi _ (show ‖v.val‖ < D by linarith))
@@ -193,7 +193,7 @@ theorem hcapW_of_standardClose {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       (R : GeometricCutoffRecord H i p), (∀ b, (R.static b).hasCanonicalWindow) →
       p.modelAccuracy ≤ εcap → Rcap ≤ p.modelRadius → mcap ≤ p.modelOrder →
       ∀ C1out C2out : ℝ, Cs ≤ C1out → Cs ≤ C2out →
-      ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
+      ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
         ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1out C2out
           ((R.static b).inclusion ((R.static b).witness.cap x)), W.capTubeHasNeckChart ε := by
   obtain ⟨Cs, Rcap, mcap, εcap, hCs, hεcap, hev⟩ :=
@@ -251,7 +251,7 @@ theorem eventually_hcapW_of_lateWire {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 
       (∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius) →
       (∀ n : ℕ, n + 2 ≤ (p n).modelOrder) →
       ∀ C1out C2out : ℝ, Cs ≤ C1out → Cs ≤ C2out →
-      ∀ᶠ n in atTop, ∀ i hi (b : ((Kh n).event i).RetainedBoundaryIndex) (x : ThreeBall),
+      ∀ᶠ n in atTop, ∀ i hi (b : ((Kh n).event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
         ∃ W : SpatialCanonicalWitness ((Kh n).event i).outputMetric ε C1out C2out
           (((recordsK n i hi).static b).inclusion (((recordsK n i hi).static b).witness.cap x)),
           W.capTubeHasNeckChart ε := by

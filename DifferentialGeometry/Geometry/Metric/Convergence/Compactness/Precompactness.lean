@@ -80,7 +80,7 @@ omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [IsMan
 theorem exists_orthonormalBasis (gRef : SmoothRiemannianMetric I M) (y : M) :
     ∃ b : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I y),
       ∀ i j, gRef.inner y (b i) (b j) = if i = j then (1 : Real) else 0 := by
-  obtain ⟨basisE, hON⟩ := exists_trivialization_orthonormalBasis (I := I) gRef y
+  obtain ⟨basisE, hON⟩ := Geometry.Metric.Convergence.exists_trivialization_orthonormalBasis (I := I) gRef y
   set e := trivializationAt E (TangentSpace I : M → Type _) y with he
   have hy : y ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' y
   refine ⟨(e.isLocalFrameOn_localFrame_baseSet I 1 basisE).toBasisAt hy, fun i j => ?_⟩

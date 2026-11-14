@@ -75,7 +75,7 @@ theorem finiteFullPreparedMetric_exists_flow_tip_ball_volume_ge [SigmaCompactSpa
       ∃ T : ℝ, τ < T ∧ ∃ G : FlowTo (scaleMetric Q (d b).scalar_pos gRet) T,
         ∀ t ∈ Icc 0 τ,
           ENNReal.ofReal (Real.exp (-(27 * L * τ))) * (ENNReal.ofReal (1 / 4 : ℝ) *
-            riemannianVolumeMeasure (𝓡 3) FullMetricRestart.CurvGE3 metric
+            riemannianVolumeMeasure (𝓡 3) FullMetricRestart.CurvGE3 StandardCap.metric
               (Metric.closedBall (0 : FullMetricRestart.CurvGE3) (Real.exp (-(9 * L * τ)) * ρ / 4))) ≤
           riemannianVolumeMeasure (𝓡 3) CurvGRet (G.S.base.metric t)
             (riemannianBallOf (G.S.base.metric t) (F ((w b).data.tip)) ρ) := by

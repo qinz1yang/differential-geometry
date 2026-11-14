@@ -290,7 +290,7 @@ private def twoPointCapping : Capping twoPointTubeSystem (PUnit.{1} ⊕ PUnit.{1
   boundary_eq := fun b => PEmpty.elim b.1
   exhaustive := by
     have hunion : (⋃ b : twoPointTubeSystem.Boundary,
-        Set.range (PEmpty.elim b.1 : C(ThreeBall, PUnit.{1} ⊕ PUnit.{1}))) = ∅ := by
+        Set.range (PEmpty.elim b.1 : C(Topology.Manifold.ThreeBall, PUnit.{1} ⊕ PUnit.{1}))) = ∅ := by
       apply Set.iUnion_eq_empty.mpr
       intro b
       exact PEmpty.elim b.1

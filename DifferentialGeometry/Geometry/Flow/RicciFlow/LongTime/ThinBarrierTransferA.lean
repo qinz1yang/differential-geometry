@@ -272,7 +272,7 @@ theorem bufferedMap_image_volume_le (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t)
     riemannianBallOf (Hm).metric (Hm).basepoint (2 * (acc t)⁻¹)
   have hU : IsOpen U := by
     dsimp only [U]
-    exact isOpen_riemannianBallOf (Hm).metric (Hm).basepoint (2 * (acc t)⁻¹)
+    exact Geometry.Metric.isOpen_riemannianBallOf (Hm).metric (Hm).basepoint (2 * (acc t)⁻¹)
   have hsub : riemannianClosedBallOf (Hm).metric y R ⊆ U := by
     dsimp only [U]
     exact closedBall_subset_buffer hD t ht y hy hRn

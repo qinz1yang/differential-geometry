@@ -99,7 +99,7 @@ theorem WindowedModelWitness.source_closedBall_compact_subset_image
     hBfull.trans ((riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball)
   have hcapture : riemannianClosedBallOf (ghat s) (W.embedding p) r ⊆
       W.embedding '' B := by
-    apply closedBall_subset_image_of_metric_lower (W.model.S.base.metric 0)
+    apply Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower (W.model.S.base.metric 0)
       (ghat s) W.embedding p (L := (Real.sqrt (1 - eps))⁻¹)
       hR hL hr' hBcompact hBsource
     intro y hy v

@@ -29,7 +29,7 @@ theorem exists_presented_cap_scalar_lower_bound_of_canonical_window
         {fixed : StaticCapScaffold} {m : ℕ} {ε : ℝ}, ε ≤ ε₀ → 2 ≤ m →
         ∀ {b : E.RetainedBoundaryIndex}
           (S : E.PresentedStaticCap fixed D m ε b), S.hasCanonicalWindow →
-          ∀ z : ThreeBall,
+          ∀ z : Topology.Manifold.ThreeBall,
             S.neck.scale / 2 ≤ metricScalarAt S.witness.metric (S.witness.cap z) := by
   obtain ⟨ε₀, C, hε₀, _, hbound⟩ :=
     StandardCap.exists_uniform_window_scalar_bounds_of_metric_close D StandardCap.transitionEnd
@@ -83,7 +83,7 @@ theorem exists_presented_cap_scalar_lower_bound_of_canonical_window_core
         {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ}, Dstar ≤ D → ε ≤ ε₀ → 2 ≤ m →
         ∀ {b : E.RetainedBoundaryIndex}
           (S : E.PresentedStaticCap fixed D m ε b), S.hasCanonicalWindow →
-          ∀ z : ThreeBall,
+          ∀ z : Topology.Manifold.ThreeBall,
             S.neck.scale / 2 ≤ metricScalarAt S.witness.metric (S.witness.cap z) := by
   obtain ⟨ε₀, C, hε₀, _, hbound⟩ :=
     StandardCap.exists_uniform_window_scalar_bounds_of_metric_close Dstar
@@ -158,7 +158,7 @@ theorem exists_uniform_presented_cap_scalar_abs_bound_of_canonical_window :
         StandardCap.transitionEnd < D → ε ≤ 1 / 2 → 2 ≤ m →
         ∀ {b : E.RetainedBoundaryIndex}
           (S : E.PresentedStaticCap fixed D m ε b), S.hasCanonicalWindow →
-          ∀ z : ThreeBall,
+          ∀ z : Topology.Manifold.ThreeBall,
             |metricScalarAt S.witness.metric (S.witness.cap z)| ≤ C * S.neck.scale := by
   obtain ⟨C, hC, hbound⟩ := StandardCap.exists_uniform_window_image_scalar_bound_of_scaled_pullback
   refine ⟨C, hC, ?_⟩

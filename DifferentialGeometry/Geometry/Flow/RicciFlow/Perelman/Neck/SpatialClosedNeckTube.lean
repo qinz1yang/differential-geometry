@@ -195,12 +195,12 @@ private def NeckTube.Advances (T U : NeckTube g initial) : Prop :=
 
 private theorem NeckTube.advance_or_close
     [PreconnectedSpace M]
-    (heps : eps ≤ (Classical.choose (exists_spatial_neck_level_graph_tolerance.{u})))
+    (heps : eps ≤ (Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})))
     (hepsstep : eps ≤ (Classical.choose (exists_spatial_neck_advance_or_return_tolerance.{u})))
     (allNeck : ∀ x : M, Nonempty (SpatialNeck g eps x)) (T : NeckTube g initial) :
     NeckTube.ClosedBy g initial T ∨
       ∃ U : NeckTube g initial, NeckTube.Advances g initial T U := by
-  have hgraph := (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).2
+  have hgraph := (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).2
   obtain ⟨p, nk, f, κ, hf, hsmall, hzero, hmap, hfront, hdis, hout⟩ :=
     NeckTube.exists_outward_neck g initial _ (fun e he => hgraph e he M) heps allNeck T
   have hstep := (Classical.choose_spec (exists_spatial_neck_advance_or_return_tolerance.{u})).2
@@ -242,7 +242,7 @@ private theorem NeckTube.advance_or_close
 
 private theorem exists_closed_neck_tube
     [PreconnectedSpace M] [CompactSpace M]
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_advance_or_return_tolerance.{u}))
     (hepsrec : eps ≤ 1 / 156000)
     (allNeck : ∀ x : M, Nonempty (SpatialNeck g eps x)) :
@@ -285,9 +285,9 @@ theorem exists_spatial_neck_two_cylinders_tolerance :
             A '' (univ ×ˢ Icc (0 : ℝ) 1) ∩ P '' (univ ×ˢ Icc (0 : ℝ) 1) =
               P '' (univ ×ˢ ({0, 1} : Set ℝ)) ∧
             P '' (univ ×ˢ Icc (0 : ℝ) 1) ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1) = univ := by
-  let eta₀ := Classical.choose (exists_spatial_neck_level_graph_tolerance.{u})
+  let eta₀ := Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})
   let eta₁ := Classical.choose (exists_spatial_neck_advance_or_return_tolerance.{u})
-  have h₀ : 0 < eta₀ := (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).1
+  have h₀ : 0 < eta₀ := (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).1
   have h₁ : 0 < eta₁ :=
     (Classical.choose_spec (exists_spatial_neck_advance_or_return_tolerance.{u})).1
   refine ⟨min eta₀ (min eta₁ (1 / 156000)), lt_min h₀ (lt_min h₁ (by norm_num)), ?_⟩

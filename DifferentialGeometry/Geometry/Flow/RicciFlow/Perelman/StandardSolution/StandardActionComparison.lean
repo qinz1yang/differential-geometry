@@ -29,7 +29,7 @@ private theorem exists_uniform_standard_metric_two_jet_reference_bound
         metricDerivNorm q G ((Q.val.metric t).restrictOpen U)
           ((Q.val.metric t).restrictOpen U) x ≤
           D * ∑ j ∈ Finset.range 3, metricDerivNorm j G ((Q.val.metric t).restrictOpen U)
-            (StandardCap.metric.restrictOpen U) x := by
+            (Geometry.Neck.StandardCap.metric.restrictOpen U) x := by
   obtain ⟨D, hD, hbound⟩ := exists_uniform_standard_metric_deriv_norm_reference_bound T hT hT1 2
   refine ⟨D, hD, ?_⟩
   intro Q U t ht G x q hq
@@ -40,7 +40,7 @@ theorem exists_uniform_standard_metric_scalar_lower_comparison
     ∃ eta : ℝ, 0 < eta ∧ ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens StandardActionComparison.E3)
       (G : SmoothRiemannianMetric (𝓡 3) U), ∀ t ∈ Icc 0 T, ∀ x : U,
       (∀ j : ℕ, j ≤ 2 → metricDerivNorm j G ((Q.val.metric t).restrictOpen U)
-        (StandardCap.metric.restrictOpen U) x ≤ eta) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ eta) →
       (∀ v : TangentSpace (𝓡 3) x,
         (1 / 2) * ((Q.val.metric t).restrictOpen U).inner x v v ≤ G.inner x v v) ∧
       (1 / 2) * metricScalarAt ((Q.val.metric t).restrictOpen U) x ≤ metricScalarAt G x := by
@@ -71,7 +71,7 @@ theorem exists_uniform_standard_metric_scalar_lower_comparison
   have hjet : ∀ j : ℕ, j ≤ 2 → metricDerivNorm j G g g x ≤ delta := by
     intro j hj
     have hsum : (∑ k ∈ Finset.range 3, metricDerivNorm k G g
-        (StandardCap.metric.restrictOpen U) x) ≤ 3 * eta := by
+        (Geometry.Neck.StandardCap.metric.restrictOpen U) x) ≤ 3 * eta := by
       calc
         _ ≤ ∑ _k ∈ Finset.range 3, eta := Finset.sum_le_sum fun k hk =>
           hjets k (by have := Finset.mem_range.mp hk; omega)
@@ -87,7 +87,7 @@ theorem exists_uniform_standard_metric_scalar_lower_comparison
       SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply,
       PartialStandardSolution.toSolutionOn_metric, finrank_euclideanSpace, Fintype.card_fin,
       Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num, Real.sqrt_sq hK] using hh
-  have hdiff := Perelman.KappaSolutions.metricScalar_difference_le_relative_two_jets g G x hdelta.le
+  have hdiff := Geometry.Curvature.metricScalar_difference_le_relative_two_jets g G x hdelta.le
     (by linarith : delta ≤ 1) (by simpa using (show (3 : ℝ) * delta ≤ 1 / 2 by linarith))
     hjet hric
   have hdiff' : |metricScalarAt G x - metricScalarAt g x| ≤ B * delta := by
@@ -116,9 +116,9 @@ theorem exists_uniform_standard_metric_scalar_upper_comparison
       ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3)))
         (G : SmoothRiemannianMetric (𝓡 3) U), ∀ t ∈ Icc 0 T, ∀ x : U,
         (∀ j : ℕ, j ≤ 2 → metricDerivNorm j G ((Q.val.metric t).restrictOpen U)
-          (StandardCap.metric.restrictOpen U) x ≤ eta) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ eta) →
         metricScalarAt G x ≤ C ∧ ∀ v : TangentSpace (𝓡 3) x,
-          G.inner x v v ≤ L ^ 2 * (StandardCap.metric.restrictOpen U).inner x v v := by
+          G.inner x v v ≤ L ^ 2 * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v := by
   have hTl : ENNReal.ofReal T < uniformStandardLifetime := by
     rw [uniformStandardLifetime_eq_one]
     exact ENNReal.ofReal_lt_one.mpr hT1
@@ -140,7 +140,7 @@ theorem exists_uniform_standard_metric_scalar_upper_comparison
   have hjet : ∀ j : ℕ, j ≤ 2 → metricDerivNorm j G g g x ≤ 1 / 6 := by
     intro j hj
     have hsum : (∑ k ∈ Finset.range 3, metricDerivNorm k G g
-        (StandardCap.metric.restrictOpen U) x) ≤ 3 * eta := by
+        (Geometry.Neck.StandardCap.metric.restrictOpen U) x) ≤ 3 * eta := by
       calc
         _ ≤ ∑ _k ∈ Finset.range 3, eta := Finset.sum_le_sum fun k hk =>
           hjets k (by have := Finset.mem_range.mp hk; omega)
@@ -156,7 +156,7 @@ theorem exists_uniform_standard_metric_scalar_upper_comparison
       SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply,
       PartialStandardSolution.toSolutionOn_metric, finrank_euclideanSpace, Fintype.card_fin,
       Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num, Real.sqrt_sq hK] using hh
-  have hdiff := Perelman.KappaSolutions.metricScalar_difference_le_relative_two_jets g G x
+  have hdiff := Geometry.Curvature.metricScalar_difference_le_relative_two_jets g G x
     (by norm_num : (0 : ℝ) ≤ 1 / 6) (by norm_num : (1 / 6 : ℝ) ≤ 1)
     (by norm_num) hjet hric
   have hdiff' : |metricScalarAt G x - metricScalarAt g x| ≤ B / 6 := by
@@ -180,7 +180,7 @@ theorem exists_uniform_standard_metric_scalar_upper_comparison
   · intro v
     have hg := ((hmetric Q.val T hT le_rfl (hlife Q) (hRm Q)).1 t ht).2
       x.val (mem_univ _) v
-    have hg' : g.inner x v v ≤ Λ * (StandardCap.metric.restrictOpen U).inner x v v := by
+    have hg' : g.inner x v v ≤ Λ * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v := by
       simpa only [g, SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply] using hg.2
     have hb := (DifferentialGeometry.Geometry.Metric.inner_bounds_of_metricDerivNorm_le
       g G x (hjet 0 (by norm_num)) v).2
@@ -188,12 +188,12 @@ theorem exists_uniform_standard_metric_scalar_upper_comparison
     calc
       G.inner x v v ≤ (1 + (1 / 6 : ℝ)) * g.inner x v v := hb
       _ ≤ (1 + (1 / 6 : ℝ)) *
-          (Λ * (StandardCap.metric.restrictOpen U).inner x v v) :=
+          (Λ * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v) :=
         mul_le_mul_of_nonneg_left hg' (by norm_num)
-      _ ≤ (2 * Λ) ^ 2 * (StandardCap.metric.restrictOpen U).inner x v v := by
+      _ ≤ (2 * Λ) ^ 2 * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v := by
         rw [← mul_assoc]
         exact mul_le_mul_of_nonneg_right hcoef
-          (metric_inner_self_nonneg (StandardCap.metric.restrictOpen U) x v)
+          (metric_inner_self_nonneg (Geometry.Neck.StandardCap.metric.restrictOpen U) x v)
 
 theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation
     (Lambda : ℝ) (hLambda : 0 < Lambda) :
@@ -203,9 +203,9 @@ theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation
         0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 alpha (Icc 0 tau) →
         (∀ t ∈ Icc 0 tau, ∀ j : ℕ, j ≤ 2 →
           metricDerivNorm j (g t) ((Q.val.metric t).restrictOpen U)
-            (StandardCap.metric.restrictOpen U) (alpha t) ≤ eta) →
+            (Geometry.Neck.StandardCap.metric.restrictOpen U) (alpha t) ≤ eta) →
         (tau = theta ∨
-          ENNReal.ofReal r ≤ riemannianEDistOf StandardCap.metric (alpha 0).val (alpha tau).val) →
+          ENNReal.ofReal r ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric (alpha 0).val (alpha tau).val) →
         ENNReal.ofReal Lambda <
           ∫⁻ t in Ioc (0 : ℝ) tau, ENNReal.ofReal
             (metricScalarAt (g t) (alpha t) +
@@ -247,15 +247,15 @@ theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation
 
 private theorem standard_endpoint_separation_of_ball_exit {r : ℝ} (hr : 0 ≤ r)
     (x y : StandardActionComparison.E3)
-    (hstart : riemannianEDistOf StandardCap.metric 0 x ≤ ENNReal.ofReal r)
-    (hfar : ENNReal.ofReal (2 * r) ≤ riemannianEDistOf StandardCap.metric 0 y) :
-    ENNReal.ofReal r ≤ riemannianEDistOf StandardCap.metric x y := by
+    (hstart : riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x ≤ ENNReal.ofReal r)
+    (hfar : ENNReal.ofReal (2 * r) ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric 0 y) :
+    ENNReal.ofReal r ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric x y := by
   have hx : ‖x‖ ≤ r := (ENNReal.ofReal_le_ofReal_iff hr).mp
-    (by simpa only [StandardCap.edist_zero] using hstart)
+    (by simpa only [Geometry.Neck.StandardCap.edist_zero] using hstart)
   have hy : 2 * r ≤ ‖y‖ := (ENNReal.ofReal_le_ofReal_iff (norm_nonneg y)).mp
-    (by simpa only [StandardCap.edist_zero] using hfar)
+    (by simpa only [Geometry.Neck.StandardCap.edist_zero] using hfar)
   have hgap : r ≤ |‖y‖ - ‖x‖| := (by linarith : r ≤ ‖y‖ - ‖x‖).trans (le_abs_self _)
-  exact (ENNReal.ofReal_le_ofReal hgap).trans (StandardCap.radial_difference_le_edist x y)
+  exact (ENNReal.ofReal_le_ofReal hgap).trans (Geometry.Neck.StandardCap.radial_difference_le_edist x y)
 
 theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation_of_ball_exit
     (Lambda : ℝ) (hLambda : 0 < Lambda) :
@@ -265,10 +265,10 @@ theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation_of
         0 < tau → tau ≤ theta → ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 alpha (Icc 0 tau) →
         (∀ t ∈ Icc 0 tau, ∀ j : ℕ, j ≤ 2 →
           metricDerivNorm j (g t) ((Q.val.metric t).restrictOpen U)
-            (StandardCap.metric.restrictOpen U) (alpha t) ≤ eta) →
-        riemannianEDistOf StandardCap.metric 0 (alpha 0).val ≤ ENNReal.ofReal r →
+            (Geometry.Neck.StandardCap.metric.restrictOpen U) (alpha t) ≤ eta) →
+        riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (alpha 0).val ≤ ENNReal.ofReal r →
         (tau = theta ∨
-          ENNReal.ofReal (2 * r) ≤ riemannianEDistOf StandardCap.metric 0 (alpha tau).val) →
+          ENNReal.ofReal (2 * r) ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (alpha tau).val) →
         ENNReal.ofReal Lambda <
           ∫⁻ t in Ioc (0 : ℝ) tau, ENNReal.ofReal
             (metricScalarAt (g t) (alpha t) +
@@ -296,10 +296,10 @@ theorem exists_unweighted_action_lower_bound_of_rescaled_standard_metric_approxi
         ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 alpha (Icc b s) →
         (∀ t ∈ Icc 0 (q * (s - b)), ∀ j : ℕ, j ≤ 2 →
           metricDerivNorm j (localPullMetric (scaleMetric q hq (g (b + t / q))) Ξ hΞ)
-            ((Q.val.metric t).restrictOpen U) (StandardCap.metric.restrictOpen U)
+            ((Q.val.metric t).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)
             (alpha (b + t / q)) ≤ eta) →
         (q * (s - b) = theta ∨
-          ENNReal.ofReal r ≤ riemannianEDistOf StandardCap.metric (alpha b).val (alpha s).val) →
+          ENNReal.ofReal r ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric (alpha b).val (alpha s).val) →
         ENNReal.ofReal Lambda < ∫⁻ t in Ioc b s, ENNReal.ofReal
           (metricScalarAt (g t) ((Ξ ∘ alpha) t) +
             (g t).inner ((Ξ ∘ alpha) t)
@@ -343,11 +343,11 @@ theorem exists_unweighted_action_lower_bound_of_rescaled_standard_metric_approxi
         ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 alpha (Icc b s) →
         (∀ t ∈ Icc 0 (q * (s - b)), ∀ j : ℕ, j ≤ 2 →
           metricDerivNorm j (localPullMetric (scaleMetric q hq (g (b + t / q))) Ξ hΞ)
-            ((Q.val.metric t).restrictOpen U) (StandardCap.metric.restrictOpen U)
+            ((Q.val.metric t).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)
             (alpha (b + t / q)) ≤ eta) →
-        riemannianEDistOf StandardCap.metric 0 (alpha b).val ≤ ENNReal.ofReal r →
+        riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (alpha b).val ≤ ENNReal.ofReal r →
         (q * (s - b) = theta ∨
-          ENNReal.ofReal (2 * r) ≤ riemannianEDistOf StandardCap.metric 0 (alpha s).val) →
+          ENNReal.ofReal (2 * r) ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric 0 (alpha s).val) →
         ENNReal.ofReal Lambda < ∫⁻ t in Ioc b s, ENNReal.ofReal
           (metricScalarAt (g t) ((Ξ ∘ alpha) t) +
             (g t).inner ((Ξ ∘ alpha) t)
@@ -371,7 +371,7 @@ private theorem exists_uniform_standard_scaled_pullback_scalar_nonneg
       ∀ z ∈ Icc 0 T, ∀ x : U,
         (∀ j : ℕ, j ≤ 2 →
           metricDerivNorm j (localPullMetric (scaleMetric q hq g) Ξ hΞ)
-            ((Q.val.metric z).restrictOpen U) (StandardCap.metric.restrictOpen U) x ≤ eta) →
+            ((Q.val.metric z).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ eta) →
         0 ≤ metricScalarAt g (Ξ x) := by
   obtain ⟨eta, heta, hcompare⟩ :=
     exists_uniform_standard_metric_scalar_lower_comparison T hT hT1
@@ -403,10 +403,10 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
           (Real.sqrt (T - s)) (Real.sqrt (T - b)) →
         (∀ t ∈ Icc 0 (q * (s - b)), ∀ j : ℕ, j ≤ 2 →
           metricDerivNorm j (localPullMetric (scaleMetric q hq (S.base.metric (b + t / q))) Ξ hΞ)
-            ((Q.val.metric t).restrictOpen U) (StandardCap.metric.restrictOpen U)
+            ((Q.val.metric t).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)
             (alpha (Real.sqrt (T - (b + t / q)))) ≤ eta) →
         (q * (s - b) = theta ∨
-          ENNReal.ofReal r ≤ riemannianEDistOf StandardCap.metric
+          ENNReal.ofReal r ≤ riemannianEDistOf Geometry.Neck.StandardCap.metric
             (alpha (Real.sqrt (T - b))).val (alpha (Real.sqrt (T - s))).val) →
         Real.sqrt (T - s) * Lambda <
           lRegularizedAction S T (Ξ ∘ alpha)
@@ -445,7 +445,7 @@ theorem exists_lRegularizedAction_lower_bound_of_rescaled_standard_metric_approx
       abel
     have hjets : ∀ j : ℕ, j ≤ 2 →
         metricDerivNorm j (localPullMetric (scaleMetric q hq (S.base.metric t)) Ξ hΞ)
-          ((Q.val.metric z).restrictOpen U) (StandardCap.metric.restrictOpen U)
+          ((Q.val.metric z).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U)
           (alpha (Real.sqrt (T - t))) ≤ eta₂ := by
       intro j hj
       have hh := (hclose z hzage j hj).trans (min_le_right _ _)
@@ -471,7 +471,7 @@ theorem exists_uniform_disjointness_of_standard_metric_approximation_of_curvatur
         (t : ℝ), t ∈ Icc 0 T →
       (∀ x : U, ∀ j : ℕ, j ≤ 2 →
         metricDerivNorm j (localPullMetric (scaleMetric q hq g) Φ hΦ)
-          ((Q.val.metric t).restrictOpen U) (StandardCap.metric.restrictOpen U) x ≤ eta) →
+          ((Q.val.metric t).restrictOpen U) (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ eta) →
       ∀ (K : Set M) (C : ℝ), 9 * Real.sqrt C < c * q →
       (∀ x ∈ K, normSq0S g x 4 (metricRm04At g x) ≤ C) →
       Disjoint (range Φ) K := by

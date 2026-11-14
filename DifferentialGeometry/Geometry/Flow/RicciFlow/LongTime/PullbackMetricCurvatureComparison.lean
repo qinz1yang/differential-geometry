@@ -50,14 +50,14 @@ theorem ricci_pullbackRestrict (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u
       (pullbackRestrict H m f U hF hinj).inner x w w =
         m.inner (f x) (mfderiv (𝓡 3) (𝓡 3) f x w) (mfderiv (𝓡 3) (𝓡 3) f x w) := by
   have hloc : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun z : U => f z) :=
-    isLocalDiffeomorph_of_injective_mfderiv (fun z : U => f z) (contMDiff_restrict f U hF)
+    isLocalDiffeomorph_of_injective_mfderiv (fun z : U => f z) (Geometry.Metric.Pullback.contMDiff_restrict f U hF)
       (immersion_restrict_inj H f U hF hinj) rfl
   have hmet : pullbackRestrict H m f U hF hinj =
       localPullMetric (I := 𝓡 3) (J := 𝓡 3) m (fun z : U => f z) hloc := by
     apply SmoothRiemannianMetric.ext_inner
     intro y a b
     rw [localPullMetric_inner, pullbackRestrict, SmoothRiemannianMetric.pullbackOfImmersion_inner]
-  have hd := mfderiv_comp_val f U hF x w
+  have hd := Geometry.Metric.Pullback.mfderiv_comp_val f U hF x w
   refine ⟨?_, ?_⟩
   · rw [hmet, ricciTensor_localPull (I := 𝓡 3) (J := 𝓡 3) m _ hloc x w w, hd]
   · rw [hmet, localPullMetric_inner, hd]

@@ -89,7 +89,7 @@ theorem not_exists_capPoint_of_diagonal_supply_nominal :
           (rs i hi).order = (records k i).order ∧
           (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
           (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-          ∀ (b) (z : ThreeBall),
+          ∀ (b) (z : Topology.Manifold.ThreeBall),
             ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
               ((records k i).static b).inclusion (((records k i).static b).witness.cap z)) →
       ∀ (ind : ℕ → ℕ) (Q tK : ℕ → ℝ),
@@ -110,7 +110,7 @@ theorem not_exists_capPoint_of_diagonal_supply_nominal :
           (∀ α, HEq ((recordsK n i hi).neck α) ((records (ind n) i).neck α)) ∧
           (∀ b, ((recordsK n i hi).static b).neck.scale =
             ((records (ind n) i).static b).neck.scale) ∧
-          ∀ (b) (z : ThreeBall),
+          ∀ (b) (z : Topology.Manifold.ThreeBall),
             ((recordsK n i hi).static b).inclusion
                 (((recordsK n i hi).static b).witness.cap z) =
               ((records (ind n) i).static b).inclusion

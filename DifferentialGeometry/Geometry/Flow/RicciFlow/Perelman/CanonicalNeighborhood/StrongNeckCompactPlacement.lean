@@ -58,7 +58,7 @@ theorem exists_strongNeck_compactSide_contains_compact_of_disjoint_escaping_fami
   let _ : IsContinuousRiemannianBundle ThreeSpace (fun q : M => TangentSpace ThreeSpaceModel q) :=
     hEnorm.isContinuousRiemannianBundle
   obtain ⟨phi, _, _, hexhaust⟩ :=
-    KappaSolutions.exists_outward_spatialNeck_exhaustion spatial sides
+    Geometry.Neck.exists_outward_spatialNeck_exhaustion spatial sides
       hEnorm heta hsec hc hcores hescape
   obtain ⟨n, hn⟩ := (hexhaust K hK).exists
   obtain ⟨nk, hsource, htarget, hcenter, hmap, hcentral⟩ :=

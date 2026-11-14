@@ -121,7 +121,7 @@ theorem transfer_isotopy_for_smoothing (A : CkAtlas I M)
     hΨ.comp ((contMDiff_const.prodMk contMDiff_fst).prodMk contMDiff_snd)
   refine ⟨E, hE, hself 0, hend, ?_, ?_⟩
   · intro μ
-    exact (transferDiffeo Ψ hΨ hself hcoc 0 μ).injective
+    exact (Topology.transferDiffeo Ψ hΨ hself hcoc 0 μ).injective
   · intro μ hμ p hp
     rw [isotopy_energy h hEnorm X E hE heq hμ hp]
     exact CkSmall_tangent_sq h hη hsmall

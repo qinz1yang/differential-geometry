@@ -36,7 +36,7 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
       StrictMono ψ ∧
       MetricCInfConvergenceOnCompacts G (shrinkingCylinderMetric (E := StandardCylinderSliceConvergence.E3) t)
         (roundCylinderMetric (E := StandardCylinderSliceConvergence.E3) (n := 2)) ∧
-      (∀ n z, F n z = (‖x (ψ n)‖ + z.2) • pointedInitialRotation (x (ψ n)) z.1.val) ∧
+      (∀ n z, F n z = (‖x (ψ n)‖ + z.2) • Geometry.Neck.StandardCap.pointedInitialRotation (x (ψ n)) z.1.val) ∧
       ∀ K : Set StandardCylinderSliceConvergence.C, IsCompact K → ∀ᶠ n in atTop,
         ∃ U : Set StandardCylinderSliceConvergence.C, IsOpen U ∧ K ⊆ U ∧ U ⊆ (F n).source ∧
           ∀ z ∈ U, ∀ v w : TangentSpace StandardCylinderSliceConvergence.IC z,
@@ -72,7 +72,7 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
         exact co.convergencePt (e '' K) hKe p epsilon hepsilon
       · intro r hr j hj z hz
         exact hLip r hr t ht j hj z hz
-    have hp := Perelman.KappaSolutions.metricCPConvOn_pullbackCross
+    have hp := Convergence.metricCPConvOn_pullbackCross
       K p g (co.gInf t) cylinderReferenceMetric e hc
     have hR : Diffeomorph.pullbackMetricCross cylinderReferenceMetric e =
         roundCylinderMetric (E := StandardCylinderSliceConvergence.E3) (n := 2) := pullback_cylinderReferenceMetric
@@ -80,18 +80,18 @@ theorem exists_standard_cylinder_metric_subsequence_at_tendsto_time
   · intro n z
     obtain ⟨hfit, heq⟩ := hcharts (co.φ n)
     have hh : Φ.map (co.φ n) = cylinderReferenceInitialMap
-        (pointedInitialRotation (x (ψ n))) ‖x (ψ n)‖ ((co.φ n : ℝ) + 1) hfit :=
+        (Geometry.Neck.StandardCap.pointedInitialRotation (x (ψ n))) ‖x (ψ n)‖ ((co.φ n : ℝ) + 1) hfit :=
       congrArg (fun P : PartialDiffeomorph (𝓡 3) (𝓡 3) cylinderPointedReference.M StandardCylinderSliceConvergence.E3 ∞ =>
         (P : cylinderPointedReference.M → StandardCylinderSliceConvergence.E3)) heq
     calc
       F n z = Φ.map (co.φ n) (e z) := hF n z
       _ = cylinderReferenceInitialMap
-          (pointedInitialRotation (x (ψ n))) ‖x (ψ n)‖ ((co.φ n : ℝ) + 1) hfit (e z) :=
+          (Geometry.Neck.StandardCap.pointedInitialRotation (x (ψ n))) ‖x (ψ n)‖ ((co.φ n : ℝ) + 1) hfit (e z) :=
         congrFun hh (e z)
       _ = _ := by
         erw [cylinderReferenceInitialMap_apply]
         dsimp only [e]
-        erw [cylinderReferenceCopy.equiv.symm_apply_apply, initialPolarDiffeomorph_apply]
+        erw [cylinderReferenceCopy.equiv.symm_apply_apply, Geometry.Neck.StandardCap.initialPolarDiffeomorph_apply]
   · intro K hK
     have hl := co.strictMono.tendsto_atTop.eventually
       (Perelman.KappaSolutions.eventually_gSeqExt_eq_pullback

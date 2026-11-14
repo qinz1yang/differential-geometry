@@ -38,7 +38,7 @@ theorem iterCov_zeroTensor_one_eq_duSec
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞) f)
     (hA : ∀ y, A y Fin.elim0 = f y) :
     iterCov (I := I) g 0 A 1 = duSec (I := I) f hf := by
-  apply Tensor0SBundle.totalNabla0SRealizes_unique (iterCov_realizes (I := I) g A 0)
+  apply Tensor0SBundle.totalNabla0SRealizes_unique (Metric.Convergence.iterCov_realizes (I := I) g A 0)
   change TotalNabla0SRealizes (I := I) 0 (leviCivitaConnection (I := I) g)
     A (duSec (I := I) f hf)
   intro X x slots

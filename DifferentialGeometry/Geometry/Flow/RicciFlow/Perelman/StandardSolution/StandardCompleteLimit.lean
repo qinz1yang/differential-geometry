@@ -199,7 +199,7 @@ theorem PartialStandardSolution.scalar_time_mul_le_of_complete_terminal_limit
     intro k
     rw [hcanonical k]
     exact canonicalSourceData_referenceMetric_eq_limitMetric maps k
-  let r := (riemannianEDistOf StandardCap.metric p x).toReal
+  let r := (riemannianEDistOf Geometry.Neck.StandardCap.metric p x).toReal
   have hr : 0 ≤ r := ENNReal.toReal_nonneg
   obtain ⟨hcompact, n₀, hcapture⟩ := DifferentialGeometry.Geometry.Metric.Convergence.exists_pointed_inverse_capture_at
     C href P.limit_complete L.basepoint hr (by norm_num : (0 : ℝ) < 1)

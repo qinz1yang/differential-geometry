@@ -82,7 +82,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     rw [hrec.2.2.2.1]
     exact hζ.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hscale (i : Fin H.eventCount) (b : (H.toHistory.event i).RetainedBoundaryIndex)
-      (w : ThreeBall) :
+      (w : Topology.Manifold.ThreeBall) :
       ((records i).static b).neck.scale / 2 ≤
         metricScalarAt ((records i).static b).witness.metric
           (((records i).static b).witness.cap w) :=
@@ -228,7 +228,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       (H.not_regularCrossing_of_not_mem_backwardSurvivorDomain j hq₀U) hRq
       (by rw [riemannianEDistOf_comm, hdeq]) hd₀.le hwin hDmodel hθ.le)
   have hzr : z ∈ riemannianBallOf (H.initialMetric j.succ) y r := by
-    have h := riemannianBallOf_subset_of_inner_le_mul g
+    have h := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul g
       (H.initialMetric j.succ) y (Real.exp_pos 1) (fun x _ v => hmet x v) hz
     exact h
   have hz1 := hbound r le_rfl hsubU z hzr

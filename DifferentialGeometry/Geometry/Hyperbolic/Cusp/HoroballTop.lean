@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Comparison.HoroballMain
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Hyperbolic.Horospherical
 

@@ -43,7 +43,7 @@ theorem exists_uniform_canonical_cap_window_flow_with_uniform_curvature_derivati
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, q₀ < G.flow.scalar t y →
         |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2) →
       ((records j).static b).neck.scale * (s - H.time j.succ) ≤ η →
-      ∀ (z : ThreeBall) (x : G.terminalRegularOpen)
+      ∀ (z : Topology.Manifold.ThreeBall) (x : G.terminalRegularOpen)
         (A : BackwardPointTrace H j.succ last hle x.val),
       A.point j.succ le_rfl hle = ((records j).static b).inclusion (((records j).static b).witness.cap z) →
       let cap := (records j).static b
@@ -185,7 +185,7 @@ theorem exists_uniform_canonical_cap_window_flow_with_curvature_derivative_bound
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, q₀ < G.flow.scalar t y →
         |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2) →
       ((records j).static b).neck.scale * (s - H.time j.succ) ≤ η →
-      ∀ (z : ThreeBall) (x : G.terminalRegularOpen)
+      ∀ (z : Topology.Manifold.ThreeBall) (x : G.terminalRegularOpen)
         (A : BackwardPointTrace H j.succ last hle x.val),
       A.point j.succ le_rfl hle = ((records j).static b).inclusion (((records j).static b).witness.cap z) →
       let cap := (records j).static b
@@ -308,7 +308,7 @@ theorem exists_uniform_canonical_cap_window_flow_with_curvature_derivative_bound
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, q₀ < G.flow.scalar t y →
         |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2) →
       ((records j).static b).neck.scale * (s - H.time j.succ) ≤ η →
-      ∀ (z : ThreeBall) (x : G.terminalRegularOpen)
+      ∀ (z : Topology.Manifold.ThreeBall) (x : G.terminalRegularOpen)
         (A : BackwardPointTrace H j.succ last hle x.val),
       A.point j.succ le_rfl hle = ((records j).static b).inclusion (((records j).static b).witness.cap z) →
       let cap := (records j).static b

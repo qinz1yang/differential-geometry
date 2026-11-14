@@ -55,7 +55,7 @@ theorem exists_partialDiffeomorph_diagonal_projection_translate
       linarith
   obtain ⟨e, hs, ht, he⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (hj.isLocalDiffeomorphOn _) (isOpen_univ.prod isOpen_Ioi)
-    ⟨(sphereEquator 0, -a + 1), mem_univ _, by change -a < -a + 1; linarith⟩ hinj
+    ⟨(ProjectiveSpace.sphereEquator 0, -a + 1), mem_univ _, by change -a < -a + 1; linarith⟩ hinj
   exact ⟨e, hs, ht, congrFun he⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in

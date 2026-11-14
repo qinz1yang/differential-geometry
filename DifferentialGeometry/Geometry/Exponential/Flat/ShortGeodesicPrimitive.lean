@@ -14,7 +14,7 @@ open DifferentialGeometry DifferentialGeometry.Topology Set Function Differentia
 open scoped Manifold ContDiff ContinuousMap
 namespace DifferentialGeometry.Geometry.FlatSurface
 
-open DifferentialGeometry.RicciFlow.LongTime (exists_homeo_of_same_fibres)
+open DifferentialGeometry.Topology (exists_homeo_of_same_fibres)
 
 abbrev phiC : AddCircle (1 : ℝ) ≃ₜ Circle :=
   AddCircle.homeomorphCircle (show (1 : ℝ) ≠ 0 from one_ne_zero)

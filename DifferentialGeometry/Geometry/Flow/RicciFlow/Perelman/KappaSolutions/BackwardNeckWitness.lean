@@ -31,9 +31,9 @@ private theorem backwardNeck_normalizedMetric_inner
     (v w : TangentSpace SpatialNeckCylinderModel x) :
     (strongNeckNormalizedMetric F.S q (-tau) hQ hf s).inner x v w =
       (scaleMetric (tau * F.S.scalar (-tau) q) (mul_pos htau hQ)
-        (immersionInducedMetric (backwardScaledMetric F.S tau htau
+        (Geometry.Metric.immersionInducedMetric (backwardScaledMetric F.S tau htau
           (1 - s / (tau * F.S.scalar (-tau) q))) hf.isImmersion)).inner x v w := by
-  rw [strongNeckNormalizedMetric_inner, scaleMetric_inner, immersionInducedMetric_inner]
+  rw [strongNeckNormalizedMetric_inner, scaleMetric_inner, Geometry.Metric.immersionInducedMetric_inner]
   have hmetric := congrArg (fun g : SmoothRiemannianMetric ThreeSpaceModel F.M =>
       g.inner (f x) (mfderiv SpatialNeckCylinderModel ThreeSpaceModel f x v)
         (mfderiv SpatialNeckCylinderModel ThreeSpaceModel f x w))
@@ -64,13 +64,13 @@ theorem backwardComparison_strongNeckWitness
   have hQ : 0 < F.S.scalar (-tau) q :=
     (mul_pos_iff_of_pos_left htau).mp
       ((half_pos (zero_lt_one : (0 : ℝ) < 1)).trans_le hfactor)
-  let G (theta : ℝ) := immersionInducedMetric (backwardScaledMetric F.S tau htau theta)
+  let G (theta : ℝ) := Geometry.Metric.immersionInducedMetric (backwardScaledMetric F.S tau htau theta)
     hf.isImmersion
   have hG : ∀ theta ∈ Icc (1 : ℝ) 3, ∀ x v,
       J 0 theta x v = (G theta).inner x (v 0) (v 1) -
         (strongNeckBackgroundMetric epsilon (1 - theta)).inner x (v 0) (v 1) := by
     intro theta htheta x v
-    rw [immersionInducedMetric_inner]
+    rw [Geometry.Metric.immersionInducedMetric_inner]
     exact hzero theta htheta x v
   let W : StrongNeckWitness F.S yStar q (-tau) epsilon := {
     dimension_three := by simp [ThreeSpace]

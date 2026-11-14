@@ -18,22 +18,22 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem capRadius_pos : 0 < standardCapL := by
-  rw [standardCapL_eq_transitionEnd]
+theorem capRadius_pos : 0 < Neck.StandardCap.standardCapL := by
+  rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
   exact DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
 
-def capBoundaryCoordinate (y : Sphere 2) : ThreeSpace := standardCapL • y.val
+def capBoundaryCoordinate (y : Sphere 2) : ThreeSpace := Neck.StandardCap.standardCapL • y.val
 
 theorem capBoundaryCoordinate_injective : Injective capBoundaryCoordinate := by
   intro y z h
   apply Subtype.ext
-  have hc := congrArg (fun x : ThreeSpace => standardCapL⁻¹ • x) h
+  have hc := congrArg (fun x : ThreeSpace => Neck.StandardCap.standardCapL⁻¹ • x) h
   simpa only [capBoundaryCoordinate, smul_smul, inv_mul_cancel₀ capRadius_pos.ne', one_smul]
     using hc
 
 def capBoundaryCorePoint (y : Sphere 2) : standardCapClosedCore :=
   ⟨capBoundaryCoordinate y, by
-    change dist (standardCapL • y.val) 0 ≤ standardCapL
+    change dist (Neck.StandardCap.standardCapL • y.val) 0 ≤ Neck.StandardCap.standardCapL
     rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos capRadius_pos,
       norm_eq_of_mem_sphere y, mul_one]⟩
 
@@ -87,7 +87,7 @@ theorem exists_boundary_curve (hOld : E.old = E.transition.trace.retainedCore)
   · simpa only [S.oldTerminal_boundaryOldPoint hOld, Function.comp_def] using hlength
 
 def boundaryExtensionConstant : ℝ≥0 :=
-  ⟨Real.pi / (standardCapL * Real.sqrt S.neck.scale),
+  ⟨Real.pi / (Neck.StandardCap.standardCapL * Real.sqrt S.neck.scale),
     le_of_lt (div_pos Real.pi_pos (mul_pos capRadius_pos
       (Real.sqrt_pos.mpr S.neck.scale_pos)))⟩
 
@@ -127,10 +127,10 @@ theorem exists_boundary_distance_extension
     rw [edist_dist, dist_eq_norm, capBoundaryCoordinate, capBoundaryCoordinate,
       ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos capRadius_pos]
     have hreal : Real.pi / Real.sqrt S.neck.scale * ‖(y : ThreeSpace) - z‖ =
-        (S.boundaryExtensionConstant : ℝ) * (standardCapL * ‖(y : ThreeSpace) - z‖) := by
-      change _ = (Real.pi / (standardCapL * Real.sqrt S.neck.scale)) *
-        (standardCapL * ‖(y : ThreeSpace) - z‖)
-      rw [mul_comm standardCapL (Real.sqrt S.neck.scale), ← div_div,
+        (S.boundaryExtensionConstant : ℝ) * (Neck.StandardCap.standardCapL * ‖(y : ThreeSpace) - z‖) := by
+      change _ = (Real.pi / (Neck.StandardCap.standardCapL * Real.sqrt S.neck.scale)) *
+        (Neck.StandardCap.standardCapL * ‖(y : ThreeSpace) - z‖)
+      rw [mul_comm Neck.StandardCap.standardCapL (Real.sqrt S.neck.scale), ← div_div,
         ← mul_assoc, div_mul_cancel₀ _ capRadius_pos.ne']
     exact (congrArg ENNReal.ofReal hreal).trans
       ((ENNReal.ofReal_mul S.boundaryExtensionConstant.coe_nonneg).trans

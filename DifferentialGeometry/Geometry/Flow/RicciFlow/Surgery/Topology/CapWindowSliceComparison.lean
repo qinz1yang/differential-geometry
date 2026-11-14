@@ -47,7 +47,7 @@ theorem exists_capWindow_embedding_standard_close (C : ℝ≥0) :
             (localPullMetric (scaleMetric ((records i).static b).neck.scale
               ((records i).static b).neck.scale_pos (Gk.flow.base.metric t)) Ξ hΞ)
             ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-            (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < ε := by
+            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < ε := by
   obtain ⟨Pb, Creset, Cbirth, -, -, hCbirth, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace.{u} (1 / 2) C (by norm_num) (by norm_num)
   refine ⟨Cbirth, hCbirth, ?_⟩

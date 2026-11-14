@@ -126,7 +126,7 @@ theorem TerminalLimitMetric.exists_connected_spherical_region_with_signed_collar
         (lt_inv_comm₀ (by norm_num) (neck i.val).eps_pos).mpr
           (by linarith only [(neck i.val).eps_small])
       exact ((hnecks i.val (hb'sub i.property)).1).trans_lt hlen
-    apply exists_isManifold_of_finite_spatial_neck_levels L.metric
+    apply Geometry.Neck.exists_isManifold_of_finite_spatial_neck_levels L.metric
       (fun i : {i // i ∈ b'} => v i.val) (fun i => neck i.val)
       (fun i => level i.val) hlevel (fun _ => Diffeomorph.refl SphereModel (Sphere 2) ∞)
     · intro i j hij

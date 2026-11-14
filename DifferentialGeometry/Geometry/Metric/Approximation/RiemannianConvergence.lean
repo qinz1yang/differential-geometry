@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConverge
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.CheegerGromovCompactness
 

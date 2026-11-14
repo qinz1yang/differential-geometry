@@ -62,11 +62,11 @@ private theorem exists_window_point_of_edist_le_O3L (H : RetainedCoreHistory.{u}
   have hsmall := w.properties.window_close
   change Geometry.Metric.metricDerivENormSupOn
     {y : standardCapWindow p.modelRadius |
-      (riemannianEDistOf StandardCap.metric 0 y.val).toReal < p.modelRadius} p.modelOrder
-    w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius))
-      (StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) <
+      (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 y.val).toReal < p.modelRadius} p.modelOrder
+    w.windowMetric (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) <
         ENNReal.ofReal p.modelAccuracy at hsmall
-  simp only [StandardCap.distance_zero] at hsmall
+  simp only [Geometry.Neck.StandardCap.distance_zero] at hsmall
   rw [H.toHistory.event_output j] at hinner
   have hTE := StandardCap.transitionEnd_pos
   set sc := (R.static b).neck.scale with hsc
@@ -100,16 +100,16 @@ private theorem exists_window_point_of_edist_le_O3L (H : RetainedCoreHistory.{u}
     linarith
   have hbd : ∀ x : standardCapWindow p.modelRadius, ‖x.val‖ < p.modelRadius →
       ∀ v : TangentSpace ThreeModel x,
-        (1 - p.modelAccuracy) * StandardCap.metric.inner x.val v v ≤
+        (1 - p.modelAccuracy) * Geometry.Neck.StandardCap.metric.inner x.val v v ≤
             w.windowMetric.inner x v v ∧
           w.windowMetric.inner x v v ≤
-            (1 + p.modelAccuracy) * StandardCap.metric.inner x.val v v := by
+            (1 + p.modelAccuracy) * Geometry.Neck.StandardCap.metric.inner x.val v v := by
     intro x hx v
     have hn := Geometry.Metric.metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hsmall (Nat.zero_le _)
       (x := x) hx
     simpa only [SmoothRiemannianMetric.restrictOpen_inner] using
       Geometry.Metric.inner_bounds_of_metricDerivNorm_le
-        (StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) w.windowMetric x
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) w.windowMetric x
         hn.le v
   have hacc0 := p.modelAccuracy_pos
   have hball := StandardCap.window_ball_subset_image_ball_of_metric_bounds
@@ -118,13 +118,13 @@ private theorem exists_window_point_of_edist_le_O3L (H : RetainedCoreHistory.{u}
     (fun x hx v => by
       obtain ⟨hlo, -⟩ := hbd x (hx.trans_le (hDstar.trans hDmodel)) v
       have hi := hinner x v v
-      have hn := metric_inner_self_nonneg StandardCap.metric x.val v
+      have hn := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
       rw [Real.sq_sqrt (by positivity)]
       nlinarith)
     (fun x hx v => by
       obtain ⟨-, hup⟩ := hbd x (hx.trans_le (hDstar.trans hDmodel)) v
       have hi := hinner x v v
-      have hn := metric_inner_self_nonneg StandardCap.metric x.val v
+      have hn := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric x.val v
       rw [Real.sq_sqrt (by positivity), div_mul_eq_mul_div, le_div_iff₀ hspos]
       nlinarith)
     xz hxzD (q) hnear hmargin
@@ -1074,7 +1074,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late
   have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := hRrad n
   have hacc (n : ℕ) : (p n).modelAccuracy ≤ 1 / 2 := (hζ n).trans (min_le_left _ _)
   have hscale (n : ℕ) (i : Fin (H n).eventCount) (hi : T₀ n ≤ (H n).time i.succ)
-      (b : ((H n).toHistory.event i).RetainedBoundaryIndex) (w : ThreeBall) :
+      (b : ((H n).toHistory.event i).RetainedBoundaryIndex) (w : Topology.Manifold.ThreeBall) :
       ((records n i hi).static b).neck.scale / 2 ≤
       metricScalarAt ((records n i hi).static b).witness.metric
         (((records n i hi).static b).witness.cap w) :=
@@ -1593,7 +1593,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late
   have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := hRrad n
   have hacc (n : ℕ) : (p n).modelAccuracy ≤ 1 / 2 := (hζ n).trans (min_le_left _ _)
   have hscale (n : ℕ) (i : Fin (H n).eventCount) (hi : T₀ n ≤ (H n).time i.succ)
-      (b : ((H n).toHistory.event i).RetainedBoundaryIndex) (w : ThreeBall) :
+      (b : ((H n).toHistory.event i).RetainedBoundaryIndex) (w : Topology.Manifold.ThreeBall) :
       ((records n i hi).static b).neck.scale / 2 ≤
       metricScalarAt ((records n i hi).static b).witness.metric
         (((records n i hi).static b).witness.cap w) :=

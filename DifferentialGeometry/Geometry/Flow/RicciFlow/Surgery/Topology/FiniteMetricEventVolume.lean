@@ -129,7 +129,7 @@ theorem exists_uniform_metricCutCapEvent_volume_bound :
           riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
             (range (retainedCoreDomainMap f R G.terminalRegularOpen hRet)) +
           ∑' b : Bidx, ENNReal.ofReal (8 * (metricScalarAt L.metric (x₀ b.val.1)) ^ (-3 / 2 : ℝ)) *
-            riemannianVolumeMeasure (𝓡 3) ThreeSpace metric {x | ‖x‖ ≤ transitionEnd} := by
+            riemannianVolumeMeasure (𝓡 3) ThreeSpace StandardCap.metric {x | ‖x‖ ≤ transitionEnd} := by
   classical
   obtain ⟨c, hc, C, hC, A, hA, hsmall, hmod⟩ := exists_uniform_recentered_static_family_volume_bound.{0, 0, u, 0}
   refine ⟨c, hc, C, hC, A, hA, hsmall, ?_⟩

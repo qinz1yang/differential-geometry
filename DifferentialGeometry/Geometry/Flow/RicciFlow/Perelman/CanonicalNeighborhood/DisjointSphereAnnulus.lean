@@ -87,7 +87,7 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
                 Disjoint V (range (fun q : Sphere 2 => nk₀.map (q, a)) ∪
                   range (fun q : Sphere 2 => nk₁.map (q, b))) →
                 Disjoint V K.carrier ∧ Disjoint (closure V) (interior K.carrier) := by
-  obtain ⟨eta, heta, hgraph⟩ := exists_spatial_neck_level_graph_tolerance.{u}
+  obtain ⟨eta, heta, hgraph⟩ := Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g p₀ p₁ nk₀ nk₁ a b c ha hb hc hdisj u₀ u₁ hmeet
   have hc4 : |c| ≤ 4 := by
@@ -374,7 +374,7 @@ theorem exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error
                 (∀ q, (nk j).map (q, h q) = (nk i).map (η q, a i)) ∧
                 range (fun q : Sphere 2 => (nk i).map (q, a i)) =
                   range (fun q : Sphere 2 => (nk j).map (q, h q)) := by
-  obtain ⟨eta, heta, hgraph⟩ := exists_spatial_neck_level_graph_tolerance_of_error.{u} d hd
+  obtain ⟨eta, heta, hgraph⟩ := Geometry.Neck.exists_spatial_neck_level_graph_tolerance_of_error.{u} d hd
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g ι p nk a s ha
   obtain ⟨t, hts, htd, hmax, hmeet⟩ := exists_maximal_disjoint_subfamily

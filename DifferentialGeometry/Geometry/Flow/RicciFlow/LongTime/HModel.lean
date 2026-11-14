@@ -100,11 +100,11 @@ theorem model_eq_theta (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     rw [this]
     exact ((hasFDerivAt_id y).add hu.hasFDerivAt).fderiv
   rw [hfd]
-  change bilinearTensor02 (pullbackForm (pullbackMetricCoefficients H.metric
+  change Metric.Pullback.bilinearTensor02 (pullbackForm (pullbackMetricCoefficients H.metric
       (interiorChart (𝓡 3) ∞ c).symm (y + chartDisplacement (I := 𝓡 3) c F y),
       ContinuousLinearMap.id ℝ E3 + fderiv ℝ (chartDisplacement (I := 𝓡 3) c F) y) -
       pullbackMetricCoefficients H.metric (interiorChart (𝓡 3) ∞ c).symm y) =
-    bilinearTensor02 (pullbackForm (P' (y + chartDisplacement (I := 𝓡 3) c F y),
+    Metric.Pullback.bilinearTensor02 (pullbackForm (P' (y + chartDisplacement (I := 𝓡 3) c F y),
       ContinuousLinearMap.id ℝ E3 + fderiv ℝ (chartDisplacement (I := 𝓡 3) c F) y) - P' y)
   rw [h1, h2]
 

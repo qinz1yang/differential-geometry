@@ -115,9 +115,9 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_of_small_metri
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners I
   let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
   exact DifferentialGeometry.Topology.Manifold.exists_diffeomorph_graph_of_transverse_embedding
-    e he.contMDiff he.isEmbedding.injective (fun p => DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.immersionAt_mfderiv_injective (he.isImmersion.isImmersionAt p)) hdim
+    e he.contMDiff he.isEmbedding.injective (fun p => Metric.immersionAt_mfderiv_injective (he.isImmersion.isImmersionAt p)) hdim
     (fun p => vertical_not_mem_range_of_tangent_sectional_lower_bound_of_small_metric_derivatives
-      h g e p ((fun p => DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.immersionAt_mfderiv_injective (he.isImmersion.isImmersionAt p)) p) hdim2 hε hc (hsmall p) (hsec p))
+      h g e p ((fun p => Metric.immersionAt_mfderiv_injective (he.isImmersion.isImmersionAt p)) p) hdim2 hε hc (hsmall p) (hsec p))
 
 theorem interior_eq_empty_of_frontier_sectional_lower_bound_of_small_metric_derivatives
     [CompactSpace M] [ConnectedSpace M] [ConnectedSpace N]

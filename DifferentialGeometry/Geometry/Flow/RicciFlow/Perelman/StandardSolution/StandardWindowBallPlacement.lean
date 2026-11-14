@@ -19,15 +19,15 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (T
 private theorem norm_le_of_edist_le {Λ c L : ℝ} (hΛ : 1 ≤ Λ) (hc : 1 ≤ c) (hL : 0 ≤ L)
     (g : SmoothRiemannianMetric Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel (EuclideanSpace ℝ (Fin 3)))
     (hup : ∀ (y : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel y),
-      StandardCap.metric.inner y v v ≤ Λ * g.inner y v v)
+      Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * g.inner y v v)
     {z y : EuclideanSpace ℝ (Fin 3)}
     (hzy : riemannianEDistOf (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) g z y ≤ ENNReal.ofReal (Real.sqrt c * L)) :
     ‖y‖ ≤ ‖z‖ + 2 * c * Λ * (L + 1) := by
   have hΛ0 : 0 < Λ := zero_lt_one.trans_le hΛ
-  have hcap := edistOf_le_of_quad (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) g StandardCap.metric hΛ0 hup z y
-  have htri := riemannianEDistOf_triangle (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) StandardCap.metric 0 z y
-  rw [StandardCap.edist_zero, StandardCap.edist_zero] at htri
-  have hmul : riemannianEDistOf (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) StandardCap.metric z y ≤
+  have hcap := edistOf_le_of_quad (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) g Geometry.Neck.StandardCap.metric hΛ0 hup z y
+  have htri := riemannianEDistOf_triangle (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) Geometry.Neck.StandardCap.metric 0 z y
+  rw [Geometry.Neck.StandardCap.edist_zero, Geometry.Neck.StandardCap.edist_zero] at htri
+  have hmul : riemannianEDistOf (I := Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel) Geometry.Neck.StandardCap.metric z y ≤
       ENNReal.ofReal (Real.sqrt Λ * (Real.sqrt c * L)) := by
     refine hcap.trans ?_
     rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
@@ -64,7 +64,7 @@ theorem StandardSolution.exists_ball_placement {Θ : ℝ} (hΘ : Θ < 1) :
   intro Q T hT L z hL
   have hTp : T ∈ Icc 0 Θp := ⟨hT.1, hT.2.trans (le_max_left _ _)⟩
   have hup : ∀ (y : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel y),
-      StandardCap.metric.inner y v v ≤ Λ * (Q.val.metric T).inner y v v := by
+      Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * (Q.val.metric T).inner y v v := by
     intro y v
     have h := ((hcmp Q T hTp).2 y v).1
     rwa [inv_mul_le_iff₀ hΛ0] at h
@@ -104,7 +104,7 @@ theorem StandardSolution.exists_window_ball_placement {Θ : ℝ} (hΘ : Θ < 1) 
   intro D L z hL hroom Q T hT g hg
   have hTp : T ∈ Icc 0 Θp := ⟨hT.1, hT.2.trans (le_max_left _ _)⟩
   have hup : ∀ (y : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace Perelman.CanonicalNeighborhood.FiniteHorn.ThreeSpaceModel y),
-      StandardCap.metric.inner y v v ≤ Λ * (Q.val.metric T).inner y v v := by
+      Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * (Q.val.metric T).inner y v v := by
     intro y v
     have h := ((hcmp Q T hTp).2 y v).1
     rwa [inv_mul_le_iff₀ hΛ0] at h

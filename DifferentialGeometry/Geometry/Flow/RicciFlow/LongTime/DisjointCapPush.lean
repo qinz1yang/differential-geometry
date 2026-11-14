@@ -169,12 +169,12 @@ theorem hpush_of_disjoint_windows (E : MetricCutCapEvent P Q a s)
         have h1 := hηnorm t
         rw [h0, norm_zero] at h1
         linarith only [hρA t, h1, hA0]
-      have hunit := StandardCap.metric_inner_unit_radial hne
+      have hunit := Neck.StandardCap.metric_inner_unit_radial hne
       rw [hnorm_e] at hunit
-      have hX : StandardCap.metric.inner (η t).val v v = c * c := by
+      have hX : Neck.StandardCap.metric.inner (η t).val v v = c * c := by
         have h1 : ∀ w : TangentSpace (𝓡 3) (η t).val,
-            StandardCap.metric.inner (η t).val (c • w) (c • w) =
-              c * c * StandardCap.metric.inner (η t).val w w := by
+            Neck.StandardCap.metric.inner (η t).val (c • w) (c • w) =
+              c * c * Neck.StandardCap.metric.inner (η t).val w w := by
           intro w
           rw [ContinuousLinearMap.map_smul, ContinuousLinearMap.map_smul,
             FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, smul_eq_mul]

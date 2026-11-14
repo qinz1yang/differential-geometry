@@ -78,11 +78,11 @@ theorem pointed_error_jets_uniform_on_compacts
       (L.S.base.metric t) (L.S.base.metric t) x) (Icc a 0)
   intro p Q hQ hQt
   have hU := isOpen_extChartAt_target (I := I) p
-  have hUt := extChartAt_opens_target_subset (I := I) V p
+  have hUt := Geometry.Metric.Convergence.extChartAt_opens_target_subset (I := I) V p
   have hball : ∀ y ∈ (extChartAt I p).target, (extChartAt I (p : L.M)).symm y ∈
       riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint A := by
     intro y hy
-    rw [← extChartAt_subtype_symm_eq (I := I) V p hy]
+    rw [← Geometry.Metric.extChartAt_subtype_symm_eq (I := I) V p hy]
     exact hVA ((extChartAt I p).symm y).property
   have hcoord (slots : Fin 2 → Fin (Module.finrank ℝ E))
       (Q' : Set E) (hQ' : IsCompact Q') (hQ't : Q' ⊆ (extChartAt I p).target)
@@ -241,7 +241,7 @@ theorem pointed_error_jets_uniform_on_compact_closedWindow
       (L.base.metric t) (L.base.metric t) x) J
   intro p Q hQ hQt
   have hU := isOpen_extChartAt_target (I := I) p
-  have hUt := extChartAt_opens_target_subset (I := I) V p
+  have hUt := Geometry.Metric.Convergence.extChartAt_opens_target_subset (I := I) V p
   have hcoord (slots : Fin 2 → Fin (Module.finrank ℝ E))
       (Q' : Set E) (hQ' : IsCompact Q') (hQ't : Q' ⊆ (extChartAt I p).target)
       (m : ℕ) (ε : ℝ) (hε : 0 < ε) :

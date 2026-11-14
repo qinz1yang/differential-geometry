@@ -181,7 +181,7 @@ theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
   let g' : ℕ → SmoothRiemannianMetric J M := fun i => (g i).transContinuousLinearEquiv e
   let g₀' : SmoothRiemannianMetric J M := g₀.transContinuousLinearEquiv e
   have hconv' : MetricCInfConvergenceOnCompacts g' g₀' g₀' :=
-    RicciFlow.Perelman.KappaSolutions.metricCInfConvOnCompacts_pullbackCross
+    Geometry.Metric.Convergence.metricCInfConvOnCompacts_pullbackCross
       g g₀ g₀ f.symm hconv
   have hpinching' : ∀ᶠ i in atTop, ∀ x : M, curvatureOperatorLowerBoundAt (g' i) x
       (metricAlgebraicCurvatureTensorAt (g' i) x)

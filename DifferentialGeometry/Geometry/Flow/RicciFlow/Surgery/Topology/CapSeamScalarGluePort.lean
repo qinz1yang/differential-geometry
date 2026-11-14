@@ -72,7 +72,7 @@ def truncatedAnnulusDistance (p : M) (R : ℝ≥0) (x : ThreeSpace) : ℝ :=
   (min (riemannianEDistOf g (N.annulusPoint x) p) (R : ℝ≥0∞)).toReal
 
 theorem truncatedAnnulusDistance_lipschitzOn (p : M) (R : ℝ≥0)
-    {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = standardCapL) :
+    {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = Neck.StandardCap.standardCapL) :
     LipschitzOnWith N.annulusDerivativeConstant (N.truncatedAnnulusDistance p R)
       (Metric.ball x₀ capSeamWidth) := by
   intro x hx y hy
@@ -121,9 +121,9 @@ theorem oldOutput_collarOldPoint (hOld : E.old = E.transition.trace.retainedCore
 
 theorem window_collarOldPoint (hOld : E.old = E.transition.trace.retainedCore)
     (hcoord : S.witness.HasRadialCoordinates) (x : neckRetainedCollar S.delta)
-    (hx : (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D) :
+    (hx : (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D) :
     S.inclusion (S.witness.window
-      ⟨(standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+      ⟨(Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
         E.oldOutput (S.collarOldPoint hOld x) := by
   rw [hcoord.2 x hx, S.oldOutput_collarOldPoint hOld x]
 
@@ -131,23 +131,23 @@ theorem exists_local_scalar_glue (p : E.incoming.terminalRegularOpen) (R : ℝ�
     ∃ (f φ : ThreeSpace → ℝ),
       LipschitzWith S.boundaryExtensionConstant f ∧
       (∀ x ∈ standardCapClosedCore, φ x = f x) ∧
-      (∀ x, standardCapL ≤ ‖x‖ → φ x = S.neck.truncatedAnnulusDistance p R x) ∧
-      ∀ x₀ : ThreeSpace, ‖x₀‖ = standardCapL →
+      (∀ x, Neck.StandardCap.standardCapL ≤ ‖x‖ → φ x = S.neck.truncatedAnnulusDistance p R x) ∧
+      ∀ x₀ : ThreeSpace, ‖x₀‖ = Neck.StandardCap.standardCapL →
         LipschitzOnWith (S.boundaryExtensionConstant + S.neck.annulusDerivativeConstant)
           φ (Metric.ball x₀ capSeamWidth) := by
   classical
   obtain ⟨f, hf, hboundary⟩ := S.exists_boundary_distance_extension p R
   let exterior := S.neck.truncatedAnnulusDistance p R
-  have hseam : EqOn f exterior (Metric.sphere (0 : ThreeSpace) standardCapL) := by
+  have hseam : EqOn f exterior (Metric.sphere (0 : ThreeSpace) Neck.StandardCap.standardCapL) := by
     intro x hx
-    have hnorm : ‖x‖ = standardCapL := by
+    have hnorm : ‖x‖ = Neck.StandardCap.standardCapL := by
       simpa only [Metric.mem_sphere, dist_zero_right] using hx
-    have hL : 0 < standardCapL := by
-      rw [standardCapL_eq_transitionEnd]
+    have hL : 0 < Neck.StandardCap.standardCapL := by
+      rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
       exact StandardCap.transitionEnd_pos
     let y : Sphere 2 := (capRadialCoordinates x).1
     have hcoord : capBoundaryCoordinate y = x := by
-      change standardCapL • (DifferentialGeometry.Topology.Manifold.sphereDirection
+      change Neck.StandardCap.standardCapL • (DifferentialGeometry.Topology.Manifold.sphereDirection
         (Classical.choice (inferInstance : Nonempty (Sphere 2))) x : ThreeSpace) = x
       rw [← hnorm]
       exact DifferentialGeometry.Topology.Manifold.norm_smul_sphereDirection _
@@ -155,13 +155,13 @@ theorem exists_local_scalar_glue (p : E.incoming.terminalRegularOpen) (R : ℝ�
     rw [← hcoord, hboundary]
     dsimp only [exterior, NormalizedNeck.truncatedAnnulusDistance, capBoundaryCoordinate]
     rw [S.neck.annulusPoint_boundary]
-  let φ := (Metric.closedBall (0 : ThreeSpace) standardCapL).piecewise f exterior
+  let φ := (Metric.closedBall (0 : ThreeSpace) Neck.StandardCap.standardCapL).piecewise f exterior
   refine ⟨f, φ, hf, ?_, ?_, ?_⟩
   · intro x hx
     exact Set.piecewise_eq_of_mem _ _ _ hx
   · intro x hx
-    by_cases hmem : x ∈ Metric.closedBall (0 : ThreeSpace) standardCapL
-    · have heq : ‖x‖ = standardCapL := le_antisymm
+    by_cases hmem : x ∈ Metric.closedBall (0 : ThreeSpace) Neck.StandardCap.standardCapL
+    · have heq : ‖x‖ = Neck.StandardCap.standardCapL := le_antisymm
         (by simpa only [Metric.mem_closedBall, dist_zero_right] using hmem) hx
       exact (Set.piecewise_eq_of_mem _ _ _ hmem).trans
         (hseam (by simpa only [Metric.mem_sphere, dist_zero_right] using heq))
@@ -183,15 +183,15 @@ theorem exists_local_scalar_glue_on_cap
         S.inclusion (S.witness.window ⟨x, hx⟩) =
           S.inclusion (S.witness.capChart ⟨x, hc⟩) ∧ φ x = f x) ∧
       (∀ (x : neckRetainedCollar S.delta)
-        (hx : (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
-        (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
+        (hx : (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
+        (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
         S.inclusion (S.witness.window
-          ⟨(standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+          ⟨(Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
             E.oldOutput (S.collarOldPoint hOld x) ∧
-        φ ((standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
+        φ ((Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
           (min (riemannianEDistOf E.terminal.metric
             (E.oldTerminal (S.collarOldPoint hOld x)) p) (R : ℝ≥0∞)).toReal) ∧
-      ∀ x₀ : ThreeSpace, ‖x₀‖ = standardCapL →
+      ∀ x₀ : ThreeSpace, ‖x₀‖ = Neck.StandardCap.standardCapL →
         LipschitzOnWith (S.boundaryExtensionConstant + S.neck.annulusDerivativeConstant)
           φ (Metric.ball x₀ capSeamWidth) := by
   obtain ⟨f, φ, hf, hinside, houtside, hlocal⟩ := S.exists_local_scalar_glue p R
@@ -200,12 +200,12 @@ theorem exists_local_scalar_glue_on_cap
     exact ⟨congrArg S.inclusion (hcoord.1 x hx hc), hinside x hc⟩
   · intro x hx hnear
     refine ⟨S.window_collarOldPoint hOld hcoord x hx, ?_⟩
-    have hL : 0 < standardCapL := by
-      rw [standardCapL_eq_transitionEnd]
+    have hL : 0 < Neck.StandardCap.standardCapL := by
+      rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
       exact StandardCap.transitionEnd_pos
-    have hr : 0 < standardCapL + x.val.2 := add_pos_of_pos_of_nonneg hL x.property.1
-    have hnorm : ‖(standardCapL + x.val.2) • (x.val.1 : ThreeSpace)‖ =
-        standardCapL + x.val.2 := by
+    have hr : 0 < Neck.StandardCap.standardCapL + x.val.2 := add_pos_of_pos_of_nonneg hL x.property.1
+    have hnorm : ‖(Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace)‖ =
+        Neck.StandardCap.standardCapL + x.val.2 := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, norm_eq_of_mem_sphere, mul_one]
     have hbuffer : x.val ∈ neckBuffer S.delta := by
       have hp := inv_pos.mpr S.neck.delta_pos

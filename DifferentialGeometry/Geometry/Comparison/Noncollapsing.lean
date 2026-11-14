@@ -86,7 +86,7 @@ theorem volume_lower_of_metricComparison
   let B' : Set M := riemannianBallOf (I := I) (g' t) x r
   have ht : t ∈ Icc (t - r ^ 2) t := ⟨by linarith [sq_nonneg r], le_rfl⟩
   have hsubset : B ⊆ B' := hball
-  have hmeas : MeasurableSet B := (isOpen_riemannianBallOf (I := I) (g t) x r).measurableSet
+  have hmeas : MeasurableSet B := (Metric.isOpen_riemannianBallOf (I := I) (g t) x r).measurableSet
   obtain ⟨U, hU, hUball, heq⟩ := hloc t ht
   have hBU : B ⊆ U := fun y hy => hUball (hsubset hy)
   have hvol' : riemannianVolumeMeasure I M (g t) B =

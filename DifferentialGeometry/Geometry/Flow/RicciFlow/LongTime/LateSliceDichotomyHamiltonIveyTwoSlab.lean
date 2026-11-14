@@ -233,7 +233,7 @@ theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core_terminal_
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨Cbirth, hCbirth, hP⟩ := RetainedCoreHistory.slice_dichotomy_late_Cg_window_both hεle
     κ C1
@@ -610,7 +610,7 @@ theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_terminal_slab
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
     Topology.ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core_terminal_slab hεle hκ hphi hCg hη₃ hLc hfin hG recordsF hHI

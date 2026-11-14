@@ -78,8 +78,8 @@ theorem exists_wideModel_request_threshold (A : ℝ) (hA : 0 < A) (P : StaticReq
   have hn := hb k hmk g x₀ d.oriented
   refine ⟨?_, ?_, ?_⟩
   · intro x hx
-    change (riemannianEDistOf metric 0 x).toReal ≤ P.radius at hx
-    rw [distance_zero] at hx
+    change (riemannianEDistOf StandardCap.metric 0 x).toReal ≤ P.radius at hx
+    rw [StandardCap.distance_zero] at hx
     change ‖x‖ < transitionEnd + δ⁻¹
     linarith [transitionEnd_pos]
   · intro h0
@@ -89,17 +89,17 @@ theorem exists_wideModel_request_threshold (A : ℝ) (hA : 0 < A) (P : StaticReq
       {x : insertionBall δ⁻¹ | x.val ∈ closedModelBall P.radius} P.order
       (wideModelPullback (inv_pos.mpr d.precision_pos)
         (scaleMetric (metricScalarAt g x₀) d.scalar_pos (d.oriented.positiveSideInsertionMetric hA hAB)))
-      (metric.restrictOpen (insertionBall δ⁻¹)) (metric.restrictOpen (insertionBall δ⁻¹)) < _
+      (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) < _
     rw [he]
     have hm := metricDerivENormSupOn_mono
       (K := {x : insertionBall δ⁻¹ | x.val ∈ closedModelBall P.radius})
       (L := {x : insertionBall δ⁻¹ | ‖x.val‖ ≤ transitionEnd + P.radius})
       (p := P.order) (q := P.order) (fun x hx => ?_) le_rfl
       (insertedMetric hA hAB d.oriented.controlledMetric_cylinder_lower.1 d.oriented.controlledMetric)
-      (metric.restrictOpen (insertionBall δ⁻¹)) (metric.restrictOpen (insertionBall δ⁻¹))
+      (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) (StandardCap.metric.restrictOpen (insertionBall δ⁻¹))
     · exact hm.trans_lt hn
-    · change (riemannianEDistOf metric 0 x.val).toReal ≤ P.radius at hx
-      rw [distance_zero] at hx
+    · change (riemannianEDistOf StandardCap.metric 0 x.val).toReal ≤ P.radius at hx
+      rw [StandardCap.distance_zero] at hx
       change ‖x.val‖ ≤ transitionEnd + P.radius
       linarith [transitionEnd_pos]
 end DifferentialGeometry.RicciFlow.StandardCap

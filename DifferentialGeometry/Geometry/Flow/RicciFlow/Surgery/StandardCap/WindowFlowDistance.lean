@@ -21,10 +21,10 @@ private theorem exists_uniform_window_flow_metric_upper (K : ℝ) :
       ∀ L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
       IsSolutionOn L →
       (∀ x ∈ U, ∀ v : TangentSpace ThreeModel x,
-        (L.base.metric 0).inner x v v ≤ (3 / 2 : ℝ) * metric.inner x.val v v) →
+        (L.base.metric 0).inner x v v ≤ (3 / 2 : ℝ) * StandardCap.metric.inner x.val v v) →
       (∀ t ∈ Icc 0 θ, ∀ x ∈ U, nablaKRm04NormSqIntrinsic L 0 t x ≤ K) →
       ∀ t ∈ Icc 0 θ, ∀ x ∈ U, ∀ v : TangentSpace ThreeModel x,
-        (L.base.metric t).inner x v v ≤ (2 : ℝ) ^ 2 * metric.inner x.val v v := by
+        (L.base.metric t).inner x v v ≤ (2 : ℝ) ^ 2 * StandardCap.metric.inner x.val v v := by
   let τ := Real.log 2 / (18 * Real.sqrt K + 1)
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hden : 0 < 18 * Real.sqrt K + 1 := by positivity
@@ -40,14 +40,14 @@ private theorem exists_uniform_window_flow_metric_upper (K : ℝ) :
     rw [← Real.exp_log (by norm_num : (0 : ℝ) < 2)]
     exact Real.exp_le_exp.mpr hexponent
   have htime := metric_inner_le_reference_of_curvature_bound L hL
-    (metric.restrictOpen (standardCapWindow D)) hθτ hcarrier hregular x
+    (StandardCap.metric.restrictOpen (standardCapWindow D)) hθτ hcarrier hregular x
     (fun r hr => hcurv r hr x hx) (hinit x hx) ht v
   have htime' : (L.base.metric t).inner x v v ≤
-      ((3 / 2 : ℝ) * Real.exp (18 * Real.sqrt K * τ)) * metric.inner x.val v v := by
+      ((3 / 2 : ℝ) * Real.exp (18 * Real.sqrt K * τ)) * StandardCap.metric.inner x.val v v := by
     simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace], Nat.cast_ofNat,
       show (2 : ℝ) * 3 ^ 2 = 18 by norm_num, SmoothRiemannianMetric.restrictOpen_inner] using htime
   exact htime'.trans (mul_le_mul_of_nonneg_right (by nlinarith [hexp])
-    (metric_inner_self_nonneg metric x.val v))
+    (metric_inner_self_nonneg StandardCap.metric x.val v))
 
 theorem exists_uniform_window_flow_edist_bound_of_initial_metric_upper (K : ℝ) :
     ∃ τ : ℝ, 0 < τ ∧ ∀ (D : ℝ) (J : RealTimeInterval) (θ : ℝ), θ ≤ τ →
@@ -55,7 +55,7 @@ theorem exists_uniform_window_flow_edist_bound_of_initial_metric_upper (K : ℝ)
       ∀ L : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
       IsSolutionOn L →
       (∀ x : standardCapWindow D, ∀ v : TangentSpace ThreeModel x,
-        (L.base.metric 0).inner x v v ≤ (3 / 2 : ℝ) * metric.inner x.val v v) →
+        (L.base.metric 0).inner x v v ≤ (3 / 2 : ℝ) * StandardCap.metric.inner x.val v v) →
       (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, nablaKRm04NormSqIntrinsic L 0 t x ≤ K) →
       ∀ t ∈ Icc 0 θ, ∀ x y : standardCapWindow D,
         riemannianEDistOf (L.base.metric t) x y ≤
@@ -81,16 +81,16 @@ theorem exists_uniform_window_flow_edist_bound_of_initial_metric_upper (K : ℝ)
   intro z v
   rw [mfderiv_id]
   have htime := metric_inner_le_reference_of_curvature_bound L hL
-    (metric.restrictOpen (standardCapWindow D)) hθτ hcarrier hregular z
+    (StandardCap.metric.restrictOpen (standardCapWindow D)) hθτ hcarrier hregular z
     (fun r hr => hcurv r hr z) (hinit z) ht v
   have htime' : (L.base.metric t).inner z v v ≤
-      ((3 / 2 : ℝ) * Real.exp (18 * Real.sqrt K * τ)) * metric.inner z.val v v := by
+      ((3 / 2 : ℝ) * Real.exp (18 * Real.sqrt K * τ)) * StandardCap.metric.inner z.val v v := by
     simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace], Nat.cast_ofNat,
       show (2 : ℝ) * 3 ^ 2 = 18 by norm_num, SmoothRiemannianMetric.restrictOpen_inner] using htime
-  have hfour : ((3 / 2 : ℝ) * Real.exp (18 * Real.sqrt K * τ)) * metric.inner z.val v v ≤
-      (2 : ℝ) ^ 2 * metric.inner z.val v v := by
+  have hfour : ((3 / 2 : ℝ) * Real.exp (18 * Real.sqrt K * τ)) * StandardCap.metric.inner z.val v v ≤
+      (2 : ℝ) ^ 2 * StandardCap.metric.inner z.val v v := by
     exact mul_le_mul_of_nonneg_right (by nlinarith [hexp])
-      (metric_inner_self_nonneg metric z.val v)
+      (metric_inner_self_nonneg StandardCap.metric z.val v)
   exact htime'.trans hfour
 
 theorem exists_uniform_window_flow_edist_bound_of_local_curvature (K : ℝ) :
@@ -135,16 +135,16 @@ theorem exists_uniform_window_flow_inner_upper_bound_on_bounded_horizon
       ∀ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
       IsSolutionOn S →
       (∀ x : standardCapWindow D, ∀ v : TangentSpace ThreeModel x,
-        (S.base.metric 0).inner x v v ≤ (3 / 2 : ℝ) * metric.inner x.val v v) →
+        (S.base.metric 0).inner x v v ≤ (3 / 2 : ℝ) * StandardCap.metric.inner x.val v v) →
       (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, nablaKRm04NormSqIntrinsic S 0 t x ≤ K) →
       ∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, ∀ v : TangentSpace ThreeModel x,
-        (S.base.metric t).inner x v v ≤ L ^ 2 * metric.inner x.val v v := by
+        (S.base.metric t).inner x v v ≤ L ^ 2 * StandardCap.metric.inner x.val v v := by
   let L := 2 * Real.exp (18 * Real.sqrt K * max T 0)
   have hL : 0 < L := by dsimp only [L]; positivity
   refine ⟨L, hL, ?_⟩
   intro D J θ hθ hcarrier hregular S hS hinit hcurv t ht x v
   have hh := metric_inner_le_reference_of_curvature_bound S hS
-    (metric.restrictOpen (standardCapWindow D)) hθ hcarrier hregular x
+    (StandardCap.metric.restrictOpen (standardCapWindow D)) hθ hcarrier hregular x
     (fun t ht => hcurv t ht x) (hinit x) ht v
   have he : (3 / 2 : ℝ) * Real.exp (18 * Real.sqrt K * T) ≤ L ^ 2 := by
     have hmul : 0 ≤ 18 * Real.sqrt K := by positivity
@@ -156,7 +156,7 @@ theorem exists_uniform_window_flow_inner_upper_bound_on_bounded_horizon
     dsimp only [L]
     nlinarith [Real.exp_pos (18 * Real.sqrt K * max T 0)]
   have hbound : (S.base.metric t).inner x v v ≤
-      ((3 / 2 : ℝ) * Real.exp (18 * Real.sqrt K * T)) * metric.inner x.val v v := by
+      ((3 / 2 : ℝ) * Real.exp (18 * Real.sqrt K * T)) * StandardCap.metric.inner x.val v v := by
     simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace], Nat.cast_ofNat,
       show (2 : ℝ) * 3 ^ 2 = 18 by norm_num, SmoothRiemannianMetric.restrictOpen_inner] using hh
   exact hbound.trans (mul_le_mul_of_nonneg_right he (metric_inner_self_nonneg _ _ _))
@@ -168,7 +168,7 @@ theorem exists_uniform_window_flow_edist_bound_on_bounded_horizon
       ∀ S : SolutionOn (I := ThreeModel) (M := standardCapWindow D) J,
       IsSolutionOn S →
       (∀ x : standardCapWindow D, ∀ v : TangentSpace ThreeModel x,
-        (S.base.metric 0).inner x v v ≤ (3 / 2 : ℝ) * metric.inner x.val v v) →
+        (S.base.metric 0).inner x v v ≤ (3 / 2 : ℝ) * StandardCap.metric.inner x.val v v) →
       (∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D, nablaKRm04NormSqIntrinsic S 0 t x ≤ K) →
       ∀ t ∈ Icc 0 θ, ∀ x y : standardCapWindow D,
         riemannianEDistOf (S.base.metric t) x y ≤

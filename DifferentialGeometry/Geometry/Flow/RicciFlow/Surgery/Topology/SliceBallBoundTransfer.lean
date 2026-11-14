@@ -150,10 +150,10 @@ theorem exists_earlier_slice_scalar_ball_transfer {t₀ t q ρ Cq Λ A θ S : �
   · have h1 : ρ * (Real.sqrt R / 2) ≤ ρ * Real.sqrt Rσ :=
       mul_le_mul_of_nonneg_left hsqrtR hρpos.le
     nlinarith only [hΛ, hρ, h1]
-  · have hsub1 := DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul
+  · have hsub1 := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul
       (G.flow.base.metric t) (G.flow.base.metric t₀) y (r := A / Real.sqrt R) (Real.exp_pos 1)
       (fun x _ v => hmet x v)
-    have hsub2 := DifferentialGeometry.riemannianBallOf_subset_of_inner_le_mul
+    have hsub2 := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul
       (G.flow.base.metric t₀) (G.flow.base.metric σ) y
       (r := Real.sqrt (Real.exp 1) * (A / Real.sqrt R)) two_pos (fun x _ v => hmetσ x v)
     have hz' := hsub2 (hsub1 hz)

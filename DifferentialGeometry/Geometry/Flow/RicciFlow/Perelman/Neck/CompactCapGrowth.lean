@@ -31,7 +31,7 @@ private theorem CapCore.exists_extension_of_spatial_neck_frontier
     {W : Set M} (cap : CapCore W)
     {x : M} (old : SpatialNeck g eps x) (a : ℝ) (ha : |a| ≤ 4)
     (hfront : frontier W = range (fun q : Sphere 2 => old.map (q, a)))
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, 0}))
     (hneck : Nonempty (SpatialNeck g eps (old.map (old.center, a)))) :
     ∃ (V : Set M) (p : M) (nk : SpatialNeck g eps p)
@@ -135,10 +135,10 @@ theorem exists_spatial_neck_cap_frontier_non_neck_tolerance :
             |level| ≤ 4 ∧ frontier K = range (fun q : Sphere 2 => neck.map (q, level)) ∧
             ¬ Nonempty (SpatialNeck g eps (neck.map (neck.center, level))) := by
   classical
-  let eta₁ := Classical.choose (exists_spatial_neck_level_graph_tolerance.{u})
+  let eta₁ := Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})
   let eta₂ := Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, 0})
   have hη₁ : 0 < eta₁ :=
-    (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).1
+    (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).1
   have hη₂ : 0 < eta₂ :=
     (Classical.choose_spec (exists_spatial_neck_finite_frontier_step_tolerance.{u, 0})).1
   refine ⟨min eta₁ (min eta₂ (1 / 156000)), lt_min hη₁ (lt_min hη₂ (by norm_num)), ?_⟩

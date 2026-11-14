@@ -96,7 +96,7 @@ private theorem uniform_tensor02_covariant_norm_of_time_convergence
         (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z)))
       (fun n t _ => tensor_field_chart_components_contDiffOn (A n t) p hUt slots)
       (hcoord slots) (fun n => k (σ n)) hindex (fun n => τ (σ n)) (fun n => hτ (σ n))
-  have hn := tensor02_covariant_norm_tendsto_zero_of_smooth_chart_convergence
+  have hn := Geometry.Metric.Convergence.tensor02_covariant_norm_tendsto_zero_of_smooth_chart_convergence
     (fun n => g (τ (σ n))) (g w.1)
     (fun n => A (k (σ n)) (τ (σ n))) p hU hUt hgram hA hK hKU
     (fun n => y (σ n)) (fun n => hy (σ n)) hw.2 hspace a

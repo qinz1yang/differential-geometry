@@ -121,12 +121,12 @@ private theorem exists_trace31
       let cov := leviCivitaConnection (I := I) g
       have hmc : IsMetricCompatible (I := I) cov g := by
         exact leviCivitaConnection_isMetricCompatible (I := I) g
-      have hA := iterCov_realizes (I := I) g A k
+      have hA := Geometry.Metric.Convergence.iterCov_realizes (I := I) g A k
       have hreindex := totalNabla0SRealizes_domDomCongr (I := I) cov e _ _ hA
       have htrace := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
         (s := 1 + k) cov g hmc _ _ hreindex
       rw [← he] at htrace
-      have hout₀ := iterCov_realizes (I := I) g
+      have hout₀ := Geometry.Metric.Convergence.iterCov_realizes (I := I) g
         (metricTraceFirstTwoField (I := I) (M := M) g A) k
       have hout := Tensor0SBundle.totalNabla0SRealizes_unique (I := I) hout₀ htrace
       refine ⟨(frontExtendEquiv e).trans (traceNablaShuffle (1 + k)), ?_⟩

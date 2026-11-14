@@ -90,27 +90,27 @@ theorem cylinderQuotientModels_of_fibres
   · obtain ⟨d, hd⟩ := SphereAntipodalQuotient.exists_product_homeomorph
       pi hlocal.contMDiff.continuous hlocal.isOpenMap hsurj hantipodal
     have hq : IsLocalDiffeomorph CI CI ∞ SphereAntipodalQuotient.productProjection :=
-      isLocalDiffeomorph_prod_real SphereAntipodalQuotient.proj
+      Topology.Manifold.isLocalDiffeomorph_prod_real SphereAntipodalQuotient.proj
         SphereAntipodalQuotient.isLocalDiffeomorph_proj
-    obtain ⟨D, hD⟩ := exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
+    obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
       SphereAntipodalQuotient.productProjection hq
       SphereAntipodalQuotient.surjective_productProjection pi hlocal d hd
     refine Or.inr (Or.inl ⟨⟨D, ?_⟩, ?_⟩)
     · intro p
       rw [hD]
       exact hd p
-    · exact covering_deck_iff_self_or_fibre_swap pi hcover
+    · exact Topology.Covering.covering_deck_iff_self_or_fibre_swap pi hcover
         cylinderAntipodalProductDiffeomorph.toHomeomorph hantipodal
   · obtain ⟨d, hd⟩ := CylinderDiagonalQuotient.exists_homeomorph
       pi hlocal.contMDiff.continuous hlocal.isOpenMap hsurj hdiagonal
-    obtain ⟨D, hD⟩ := exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
+    obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
       CylinderDiagonalQuotient.proj CylinderDiagonalQuotient.isLocalDiffeomorph_proj
       CylinderDiagonalQuotient.surjective_proj pi hlocal d hd
     refine Or.inr (Or.inr ⟨⟨D, ?_⟩, ?_⟩)
     · intro p
       rw [hD]
       exact hd p
-    · exact covering_deck_iff_self_or_fibre_swap pi hcover
+    · exact Topology.Covering.covering_deck_iff_self_or_fibre_swap pi hcover
         cylinderDiagonalDiffeomorph.toHomeomorph hdiagonal
 
 end DifferentialGeometry.ProjectiveSpace

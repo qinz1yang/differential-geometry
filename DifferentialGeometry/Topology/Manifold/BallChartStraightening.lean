@@ -30,7 +30,7 @@ theorem ballChartIsotopicAwayFromCompact_of_modelIsotopy {U : Type u} [Topologic
     (hover : b.chart '' Metric.closedBall (0 : ThreeSpace) 1 ⊆ b'.chart.target)
     (hact : ∀ x ∈ Metric.closedBall (0 : ThreeSpace) 1,
       D 1 (b'.chart.symm (b.chart x)) = x) :
-    ballChartIsotopicAwayFromCompact b b' C := by
+    ThreeManifold.ballChartIsotopicAwayFromCompact b b' C := by
   obtain ⟨J, hJc, hJi, hJe, hKc, -, hKfixU⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_diffeomorph_extension_of_partial_chart_family
       (P := ℝ) b'.chart.symm.toOpenPartialHomeomorph b'.chart.contMDiffOn_invFun
@@ -75,7 +75,7 @@ theorem ballChartIsotopicAwayFromCompact_of_matching_refl {U : Type u} [Topologi
     (b b' : BallChart 3 (𝓡 3) U) (C : Set U)
     (hover : b.chart '' Metric.closedBall (0 : ThreeSpace) 1 ⊆ b'.chart.target)
     (hpoint : ∀ x ∈ Metric.closedBall (0 : ThreeSpace) 1, b'.chart.symm (b.chart x) = x) :
-    ballChartIsotopicAwayFromCompact b b' C := by
+    ThreeManifold.ballChartIsotopicAwayFromCompact b b' C := by
   refine ballChartIsotopicAwayFromCompact_of_modelIsotopy b b' C
     (fun _ => Diffeomorph.refl ThreeModel ThreeSpace ∞) contDiff_snd contDiff_snd rfl
     isCompact_empty (by simp) (fun _ _ _ => ⟨rfl, rfl⟩) (by simp) hover ?_

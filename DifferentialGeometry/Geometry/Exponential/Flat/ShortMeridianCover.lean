@@ -12,7 +12,7 @@ open DifferentialGeometry DifferentialGeometry.Topology Set Function Differentia
 open scoped Manifold ContDiff ContinuousMap
 namespace DifferentialGeometry.Geometry.FlatSurface
 
-open DifferentialGeometry.RicciFlow.LongTime (exists_homeo_of_same_fibres)
+open DifferentialGeometry.Topology (exists_homeo_of_same_fibres)
 
 theorem exists_homeo_of_lattice_cover_rays (F : TorusPlane → Torus) (v₁ v₂ : TorusPlane)
     (hF : Continuous F) (hFs : Surjective F) (hli : LinearIndependent ℝ ![v₁, v₂])

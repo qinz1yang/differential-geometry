@@ -139,13 +139,13 @@ structure StaticCapScaffold where
   positiveRadius_pos : 0 < positiveRadius
   positive_lt_deep : positiveRadius < deepRadius
   deep_lt_one : deepRadius < 1
-  deep_lt_cap : deepRadius < standardCapL
-  deep_tip_side : deepRadius < standardCapRadiusOfZ (-2 * collarLength)
+  deep_lt_cap : deepRadius < Geometry.Neck.StandardCap.standardCapL
+  deep_tip_side : deepRadius < Geometry.Neck.StandardCap.standardCapRadiusOfZ (-2 * collarLength)
 
-def standardCapClosedCore : Set ThreeSpace := Metric.closedBall 0 standardCapL
+def standardCapClosedCore : Set ThreeSpace := Metric.closedBall 0 Geometry.Neck.StandardCap.standardCapL
 
 theorem standardCapMetric_eq_metric :
-    standardCapMetric = DifferentialGeometry.Geometry.Neck.StandardCap.metric := by
+    Geometry.Neck.StandardCap.standardCapMetric = DifferentialGeometry.Geometry.Neck.StandardCap.metric := by
   have hstd : ∀ (x v w : ThreeSpace),
       (DifferentialGeometry.Geometry.Neck.StandardCap.metric).inner x v w =
         standardCapInner x v w := by
@@ -157,13 +157,13 @@ theorem standardCapMetric_eq_metric :
     · rw [DifferentialGeometry.Geometry.Neck.StandardCap.metric_inner_of_ne_zero hx,
         standardCapInner, ite_eq_right hx]
       rw [DifferentialGeometry.Geometry.Riemannian.radialBilinearField_apply]
-      simp only [standardCapWarp_eq_warpingFunction]
+      simp only [Geometry.Neck.StandardCap.standardCapWarp_eq_warpingFunction]
       field_simp
   refine SmoothRiemannianMetric.ext_inner fun x v w => ?_
-  exact (standardCapMetric_inner x v w).trans (hstd x v w).symm
+  exact (Geometry.Neck.StandardCap.standardCapMetric_inner x v w).trans (hstd x v w).symm
 
 theorem standardCap_edist_zero (x : ThreeSpace) :
-    riemannianEDistOf standardCapMetric 0 x = ENNReal.ofReal ‖x‖ := by
+    riemannianEDistOf Geometry.Neck.StandardCap.standardCapMetric 0 x = ENNReal.ofReal ‖x‖ := by
   rw [standardCapMetric_eq_metric]
   apply le_antisymm
   · simpa only [edist_dist, dist_zero_left] using
@@ -189,9 +189,9 @@ instance instSigmaCompactSpaceStandardCapWindow (D : ℝ) :
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
 def staticCapGluingRel (δ : ℝ) (ζ : Sphere 2 ≃ₜ Sphere 2)
-    (x y : neckRetainedCollar δ ⊕ ThreeBall) : Prop :=
+    (x y : neckRetainedCollar δ ⊕ Topology.Manifold.ThreeBall) : Prop :=
   ∃ z : Sphere 2, ∃ hz : 0 < δ⁻¹,
-    x = Sum.inr (sphereToThreeBall z) ∧
+    x = Sum.inr (Topology.Manifold.sphereToThreeBall z) ∧
       y = Sum.inl ⟨(ζ z, 0), le_rfl, hz⟩
 
 abbrev StaticCapQuotient (δ : ℝ) (ζ : Sphere 2 ≃ₜ Sphere 2) :=
@@ -216,21 +216,21 @@ structure StaticCapWitness {h : SmoothRiemannianMetric ThreeModel M}
   [retainedSmooth : IsManifold (𝓡∂ 3) ∞ (neckRetainedCollar δ)]
   retained_induced : IsSmoothEmbedding (𝓡∂ 3) NeckCylinderModel ∞
     (Subtype.val : neckRetainedCollar δ → NeckCylinder)
-  [ballCharts : ChartedSpace (EuclideanHalfSpace 3) ThreeBall]
-  [ballSmooth : IsManifold (𝓡∂ 3) ∞ ThreeBall]
-  ball_induced : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : ThreeBall → ThreeSpace)
+  [ballCharts : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall]
+  [ballSmooth : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall]
+  ball_induced : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace)
   retained : C(neckRetainedCollar δ, Output)
-  cap : C(ThreeBall, Output)
+  cap : C(Topology.Manifold.ThreeBall, Output)
   retained_smooth : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ retained
   cap_smooth : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ cap
   retained_quotient : ∀ x, retained x = quotientPresentation (Quotient.mk _ (Sum.inl x))
   cap_quotient : ∀ x, cap x = quotientPresentation (Quotient.mk _ (Sum.inr x))
   cover : Set.range retained ∪ Set.range cap = univ
-  overlap : Set.range retained ∩ Set.range cap = Set.range (cap.comp sphereToThreeBall)
-  boundary_eq : ∀ y, cap (sphereToThreeBall y) =
+  overlap : Set.range retained ∩ Set.range cap = Set.range (cap.comp Topology.Manifold.sphereToThreeBall)
+  boundary_eq : ∀ y, cap (Topology.Manifold.sphereToThreeBall y) =
     retained ⟨(attaching y, 0), le_rfl, inv_pos.mpr neck.delta_pos⟩
   tip : Output
-  tip_interior : ∃ x : ThreeBall, ‖x.1‖ < 1 ∧ cap x = tip
+  tip_interior : ∃ x : Topology.Manifold.ThreeBall, ‖x.1‖ < 1 ∧ cap x = tip
   metric : SmoothRiemannianMetric ThreeModel Output
   retainedMetric : SmoothRiemannianMetric (𝓡∂ 3) (neckRetainedCollar δ)
   retained_metric_output : ∀ x V W, retainedMetric.inner x V W =
@@ -252,8 +252,8 @@ structure StaticCapWitness {h : SmoothRiemannianMetric ThreeModel M}
     metric.inner (window x) (mfderiv ThreeModel ThreeModel window x V)
       (mfderiv ThreeModel ThreeModel window x W)
   window_closeness : metricDerivNormSupOn {x : standardCapWindow D | ‖x.1‖ < D}
-    m windowMetric (standardCapMetric.restrictOpen (standardCapWindow D))
-      (standardCapMetric.restrictOpen (standardCapWindow D)) < ε
+    m windowMetric (Geometry.Neck.StandardCap.standardCapMetric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < ε
   [modelCoreCharts : ChartedSpace (EuclideanHalfSpace 3) standardCapClosedCore]
   [modelCoreSmooth : IsManifold (𝓡∂ 3) ∞ standardCapClosedCore]
   modelCore_induced : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
@@ -261,8 +261,8 @@ structure StaticCapWitness {h : SmoothRiemannianMetric ThreeModel M}
   capChart : C(standardCapClosedCore, Output)
   capChart_smooth : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ capChart
   capChart_range : Set.range capChart = Set.range cap
-  capChart_boundary : ∀ y : Sphere 2, ∀ hx : standardCapL • y.1 ∈ standardCapClosedCore,
-    capChart ⟨standardCapL • y.1, hx⟩ =
+  capChart_boundary : ∀ y : Sphere 2, ∀ hx : Geometry.Neck.StandardCap.standardCapL • y.1 ∈ standardCapClosedCore,
+    capChart ⟨Geometry.Neck.StandardCap.standardCapL • y.1, hx⟩ =
       retained ⟨(y, 0), le_rfl, inv_pos.mpr neck.delta_pos⟩
   capChart_tip : ∀ hx : (0 : ThreeSpace) ∈ standardCapClosedCore, capChart ⟨0, hx⟩ = tip
   window_deep : ∀ x : ThreeSpace, ‖x‖ ≤ fixed.deepRadius →
@@ -270,21 +270,21 @@ structure StaticCapWitness {h : SmoothRiemannianMetric ThreeModel M}
       window ⟨x, hx⟩ = capChart ⟨x, hc⟩
   tipCoordinate : ℝ
   tipCoordinate_lower : -δ⁻¹ < tipCoordinate
-  tipCoordinate_upper : tipCoordinate < -2 * fixed.collarLength - standardCapL
+  tipCoordinate_upper : tipCoordinate < -2 * fixed.collarLength - Geometry.Neck.StandardCap.standardCapL
   radial : ℝ → ℝ
   radial_continuous : ContinuousOn radial (Icc tipCoordinate 0)
   radial_monotone : MonotoneOn radial (Icc tipCoordinate 0)
-  radial_range : MapsTo radial (Icc tipCoordinate 0) (Icc 0 standardCapL)
+  radial_range : MapsTo radial (Icc tipCoordinate 0) (Icc 0 Geometry.Neck.StandardCap.standardCapL)
   radial_smooth : ContDiffOn ℝ ∞ radial (Ioc tipCoordinate 0)
   radial_tip : radial tipCoordinate = 0
-  radial_boundary : radial 0 = standardCapL
+  radial_boundary : radial 0 = Geometry.Neck.StandardCap.standardCapL
   radial_derivative : ∀ z ∈ Ioc tipCoordinate 0,
     0 ≤ derivWithin radial (Icc tipCoordinate 0) z ∧
       derivWithin radial (Icc tipCoordinate 0) z ≤ 1
   radial_tip_germ : ∃ e : ℝ, 0 < e ∧ ∀ z ∈ Icc tipCoordinate (min 0 (tipCoordinate + e)),
     radial z = z - tipCoordinate
   radial_collar : ∀ z ∈ Icc (-2 * fixed.collarLength) 0,
-    radial z = standardCapRadiusOfZ z
+    radial z = Geometry.Neck.StandardCap.standardCapRadiusOfZ z
   collapse : C(neckCentralDomain δ, Output)
   collapse_locallyLipschitz : ∀ x : neckCentralDomain δ, ∃ U ∈ 𝓝 x, ∃ L : ℝ≥0,
     ∀ y ∈ U, ∀ z ∈ U, riemannianEDistOf metric (collapse y) (collapse z) ≤
@@ -298,9 +298,9 @@ structure StaticCapWitness {h : SmoothRiemannianMetric ThreeModel M}
       collapse x = capChart ⟨radial x.1.1.2 • x.1.1.1.1, hx⟩
   collapse_length : ∀ (γ : ℝ → neckCentralDomain δ) (a b : ℝ),
     a ≤ b → ContinuousOn γ (Icc a b) →
-    riemannianCurveLength h (fun t => neck.chart (γ t).1) a b ≠ ⊤ →
-    riemannianCurveLength metric (fun t => collapse (γ t)) a b ≤
-      riemannianCurveLength h (fun t => neck.chart (γ t).1) a b
+    Geometry.Metric.CurveVariation.riemannianCurveLength h (fun t => neck.chart (γ t).1) a b ≠ ⊤ →
+    Geometry.Metric.CurveVariation.riemannianCurveLength metric (fun t => collapse (γ t)) a b ≤
+      Geometry.Metric.CurveVariation.riemannianCurveLength h (fun t => neck.chart (γ t).1) a b
 
 attribute [instance] StaticCapWitness.outputTopology StaticCapWitness.outputCharts
   StaticCapWitness.outputSmooth StaticCapWitness.outputHausdorff StaticCapWitness.outputCountable
@@ -312,13 +312,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace StaticCapScaffold
 
 def ofCollarLength (A : ℝ) (hA : 0 < A) : StaticCapScaffold := by
-  have hL : 0 < standardCapL := by
-    rw [standardCapL_eq_transitionEnd]
+  have hL : 0 < Geometry.Neck.StandardCap.standardCapL := by
+    rw [Geometry.Neck.StandardCap.standardCapL_eq_transitionEnd]
     exact DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
-  let r := min (min (standardCapL / 2) (standardCapRadiusOfZ (-2 * A) / 2)) (1 / 2)
+  let r := min (min (Geometry.Neck.StandardCap.standardCapL / 2) (Geometry.Neck.StandardCap.standardCapRadiusOfZ (-2 * A) / 2)) (1 / 2)
   have hr : 0 < r :=
     lt_min (lt_min (half_pos hL)
-      (half_pos (Function.invFun standardCapConformalCoordinate (-2 * A)).2)) (by norm_num)
+      (half_pos (Function.invFun Geometry.Neck.StandardCap.standardCapConformalCoordinate (-2 * A)).2)) (by norm_num)
   exact {
     collarLength := A
     collar_pos := hA
@@ -330,7 +330,7 @@ def ofCollarLength (A : ℝ) (hA : 0 < A) : StaticCapScaffold := by
     deep_lt_cap := ((min_le_left _ _).trans (min_le_left _ _)).trans_lt
       (half_lt_self hL)
     deep_tip_side := ((min_le_left _ _).trans (min_le_right _ _)).trans_lt
-      (half_lt_self (Function.invFun standardCapConformalCoordinate (-2 * A)).2) }
+      (half_lt_self (Function.invFun Geometry.Neck.StandardCap.standardCapConformalCoordinate (-2 * A)).2) }
 
 @[simp] theorem ofCollarLength_collarLength (A : ℝ) (hA : 0 < A) :
     (ofCollarLength A hA).collarLength = A := rfl

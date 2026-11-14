@@ -31,7 +31,7 @@ theorem exists_pos_le_normalizedNeck_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
             ENNReal.ofReal v ≤ riemannianVolumeMeasure ThreeSpaceModel M
               (scaleMetric N.scale N.scale_pos g)
               (riemannianBallOf (scaleMetric N.scale N.scale_pos g) x ρ) := by
-  obtain ⟨v,hv,hvol⟩ := exists_pos_le_spatialNeck_normalized_ball_volume.{u} hρ
+  obtain ⟨v,hv,hvol⟩ := Geometry.Neck.exists_pos_le_spatialNeck_normalized_ball_volume.{u} hρ
   refine ⟨v,hv,?_⟩
   intro M _ _ _ _ _ g δ eps k N hδ heps hk a ha hfit x hx
   obtain ⟨nk,_,hmap⟩ := N.exists_spatialNeck hδ heps hk
@@ -68,7 +68,7 @@ theorem exists_pos_mul_cube_le_normalizedNeck_ball_volume :
             ENNReal.ofReal (v * r ^ 3) ≤ riemannianVolumeMeasure ThreeSpaceModel M
               (scaleMetric N.scale N.scale_pos g)
               (riemannianBallOf (scaleMetric N.scale N.scale_pos g) x r) := by
-  obtain ⟨v,hv,hvol⟩ := exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume.{u}
+  obtain ⟨v,hv,hvol⟩ := Geometry.Neck.exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume.{u}
   refine ⟨v,hv,?_⟩
   intro M _ _ _ _ _ g δ eps k N hδ heps hk a r ha hr hrone hfit x hx
   obtain ⟨nk,_,_⟩ := N.exists_spatialNeck hδ heps hk
@@ -119,7 +119,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_ball_volume_of_curvature_bound :
           SpatialNeck g eps p → ∀ r : ℝ, 0 < r →
           r ^ 4 * normSq0S g p 4 (metricRm04At g p) ≤ 1 →
           ENNReal.ofReal (κ * r ^ 3) ≤ riemannianVolumeMeasure ThreeSpaceModel M g (riemannianBallOf g p r) := by
-  obtain ⟨ν, hν, hvol⟩ := exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume.{u}
+  obtain ⟨ν, hν, hvol⟩ := Geometry.Neck.exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume.{u}
   refine ⟨ν / 27, by positivity, ?_⟩
   intro M _ _ _ _ _ g eps p nk r hr htest
   let Q := metricScalarAt g p

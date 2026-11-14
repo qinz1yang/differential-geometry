@@ -21,16 +21,16 @@ def puncturedAbsoluteToRelativeInjective (M : Type u) [TopologicalSpace M] : Pro
 
 noncomputable def fundamentalClassCandidate {M : Type u} [TopologicalSpace M]
     [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M] [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
-    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3 := by
+    (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) : Topology.IntegralHomology M 3 := by
   classical
-  exact if h : ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+  exact if h : ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x
     then Classical.choose h else 0
 
 theorem fundamentalClassCandidate_eq_choose {M : Type u} [TopologicalSpace M]
     [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M] [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M)
-    (h : ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    (h : ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) :
     fundamentalClassCandidate o = Classical.choose h := by
   unfold fundamentalClassCandidate
@@ -39,7 +39,7 @@ theorem fundamentalClassCandidate_eq_choose {M : Type u} [TopologicalSpace M]
 theorem fundamentalClassCandidate_local {M : Type u} [TopologicalSpace M]
     [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M] [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M)
-    (h : ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    (h : ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x) :
     ∀ x : M, DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 (fundamentalClassCandidate o) =
       DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x := by
@@ -60,7 +60,7 @@ theorem bijective_zsmul_choose_iff_injective_absoluteToRelative
     {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
     [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M)
-    (h : ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ y : M,
+    (h : ∃! z : Topology.IntegralHomology M 3, ∀ y : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y)
     (hlocal : Function.Bijective (fun k : ℤ => k • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x)) :
     Function.Bijective (fun k : ℤ => k • Classical.choose h) ↔
@@ -80,7 +80,7 @@ theorem bijective_zsmul_choose_of_injective_absoluteToRelative
     {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
     [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M)
-    (h : ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ y : M,
+    (h : ∃! z : Topology.IntegralHomology M 3, ∀ y : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y)
     (hlocal : Function.Bijective (fun k : ℤ => k • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x))
     (hinj : Function.Injective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3)) :
@@ -91,12 +91,12 @@ theorem fundamentalClassCandidate_generator_of_injective
     {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
     [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M)
-    (h : ∃ z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ y : M,
+    (h : ∃ z : Topology.IntegralHomology M 3, ∀ y : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y)
     (hlocal : Function.Bijective (fun k : ℤ => k • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x))
     (hinj : Function.Injective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3)) :
     Function.Bijective (fun k : ℤ => k • fundamentalClassCandidate o) := by
-  have h' : ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ y : M,
+  have h' : ∃! z : Topology.IntegralHomology M 3, ∀ y : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y :=
     exists_unique_fundamentalClass_of_exists o h ⟨x, hinj⟩
   rw [fundamentalClassCandidate_eq_choose o h']
@@ -117,7 +117,7 @@ theorem bijective_zsmul_choose_of_noncompactThreeManifoldTopHomologyVanishing
     {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
     [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M] [ConnectedSpace M] [T2Space M]
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M)
-    (h : ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ y : M,
+    (h : ∃! z : Topology.IntegralHomology M 3, ∀ y : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y)
     (hlocal : Function.Bijective (fun k : ℤ => k • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x))
     (hv : noncompactThreeManifoldTopHomologyVanishing.{u}) :
@@ -131,7 +131,7 @@ theorem fundamentalClassCandidate_generator_of_noncompactThreeManifoldTopHomolog
     {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
     [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M] [ConnectedSpace M] [T2Space M]
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M)
-    (h : ∃ z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ y : M,
+    (h : ∃ z : Topology.IntegralHomology M 3, ∀ y : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y)
     (hlocal : Function.Bijective (fun k : ℤ => k • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x))
     (hv : noncompactThreeManifoldTopHomologyVanishing.{u}) :
@@ -145,7 +145,7 @@ theorem puncturedAbsoluteToRelativeInjective_sphereThree :
     puncturedAbsoluteToRelativeInjective
       DifferentialGeometry.Topology.SphereThree :=
   ⟨DifferentialGeometry.Topology.sphereThreeNorth,
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_punctured_threeSphere_bijective
+    (Topology.absoluteToRelative_punctured_threeSphere_bijective
       DifferentialGeometry.Topology.sphereThreeNorth).1⟩
 
 theorem exists_linearMap_eq_and_bijective_zsmul_not_bijective_zsmul :

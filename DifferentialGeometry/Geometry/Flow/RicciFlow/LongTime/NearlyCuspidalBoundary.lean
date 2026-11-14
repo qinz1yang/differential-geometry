@@ -63,7 +63,7 @@ theorem eventually_nearlyCuspidalBoundary_of_bufferedPersistentCores {P : Orient
             ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i).Carrier ≠ ∅ →
         Nonempty (NearlyCuspidalBoundary
           ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i)
-          (cutMetric ((slices j).componentMetric C)
+          (Metric.Pullback.cutMetric ((slices j).componentMetric C)
             (realDec (B.restart T hT) base level two_le slices htimes hball j C) i) (K + 4) w) := by
   intro T hT level two_le hball hcore hlev _hint w hw
   obtain ⟨Dm, hDm, hdiamDm⟩ := truncCusp_diam (B.restart T hT).toCores base

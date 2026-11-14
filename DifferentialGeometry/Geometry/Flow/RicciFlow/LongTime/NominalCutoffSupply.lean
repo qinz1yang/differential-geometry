@@ -40,7 +40,7 @@ theorem exists_lateCutoffRecords_of_nominalSupply {K : ℕ → RetainedCoreHisto
         (∀ α, HEq ((records i hi).neck α) ((recs n i).neck α)) ∧
         (∀ b, ((records i hi).static b).neck.scale =
           ((recs n i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((records i hi).static b).inclusion
               (((records i hi).static b).witness.cap z) =
             ((recs n i).static b).inclusion
@@ -69,7 +69,7 @@ theorem exists_lateCutoffRecords_of_nominalSupply {K : ℕ → RetainedCoreHisto
         (∀ α, HEq ((recordsK n i hi).neck α) ((recs n i).neck α)) ∧
         (∀ b, ((recordsK n i hi).static b).neck.scale =
           ((recs n i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((recordsK n i hi).static b).inclusion
               (((recordsK n i hi).static b).witness.cap z) =
             ((recs n i).static b).inclusion
@@ -90,7 +90,7 @@ theorem exists_lateCutoffRecords_of_nominalSupply {K : ℕ → RetainedCoreHisto
         (∀ α, HEq ((records i hi).neck α) ((recs n i).neck α)) ∧
         (∀ b, ((records i hi).static b).neck.scale =
           ((recs n i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((records i hi).static b).inclusion
               (((records i hi).static b).witness.cap z) =
             ((recs n i).static b).inclusion
@@ -192,7 +192,7 @@ theorem reparam_refl {H : ObservedHistory.{u}} {i : Fin H.eventCount} {q : Cutof
     (∀ α, HEq (R.neck α) (R.neck α)) ∧
     (∀ b, (R.static b).neck.scale =
       (R.static b).neck.scale) ∧
-    ∀ (b) (z : ThreeBall),
+    ∀ (b) (z : Topology.Manifold.ThreeBall),
       (R.static b).inclusion
           ((R.static b).witness.cap z) =
         (R.static b).inclusion
@@ -251,7 +251,7 @@ theorem distortionControl_of_nominalSupply {K : ℕ → RetainedCoreHistory.{u}}
         (∀ α, HEq ((records i hi).neck α) ((d.native.records n i).neck α)) ∧
         (∀ b, ((records i hi).static b).neck.scale =
           ((d.native.records n i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((records i hi).static b).inclusion
               (((records i hi).static b).witness.cap z) =
             ((d.native.records n i).static b).inclusion

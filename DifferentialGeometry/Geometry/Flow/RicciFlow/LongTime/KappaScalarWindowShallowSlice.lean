@@ -158,7 +158,7 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_short
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨Cbirth, hCbirth, hP⟩ := hK hεle κ C1
     C2 hκ Ctime Cgrad Cg (by linarith) hphi hη₃ hLc

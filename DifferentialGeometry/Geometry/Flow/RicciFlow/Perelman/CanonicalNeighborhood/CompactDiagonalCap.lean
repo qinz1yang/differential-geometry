@@ -218,7 +218,7 @@ theorem exists_diagonal_basepoint_canonical_transport_with_exterior_ball
   have hL1 : 0 ≤ L + 1 := by
     have hpos := (inv_pos.mpr (neckModelTolerance_pos ha)).trans hL
     linarith
-  obtain ⟨rp, hrp, _hrpmap, _hrange, hrpU⟩ := exists_projective_slice_diagonal_image
+  obtain ⟨rp, hrp, _hrpmap, _hrange, hrpU⟩ := Metric.Cylinder.exists_projective_slice_diagonal_image
     d (Phi.partialDiffeomorph i) hL1 hsource
   have hball := cap'.exists_exterior_ball_of_compact_ancientKappa_of_projective_slice F hF rp hrp hrpU
   exact ⟨hBi, cap', hcore', htube', hmap', hcount', hchain', hdepth', Ks, hKs, hrad, hcap,

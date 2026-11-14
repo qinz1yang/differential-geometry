@@ -31,14 +31,14 @@ theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
       (∀ y (v : TangentSpace ThreeSpaceModel y),
         |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
           G * Real.sqrt (g.inner y v v)) →
-      (∀ y v : ThreeSpace, StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
-      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * StandardCap.metric.inner y v v) →
+      (∀ y v : ThreeSpace, Neck.StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
+      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * Neck.StandardCap.metric.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∀ v : ThreeSpace,
         ⟪y, v⟫_ℝ ^ 2 * (1 - 1 / 100) ≤ ‖y‖ ^ 2 * g.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → g.inner y y y ≤ (1 + 1 / 100) * ‖y‖ ^ 2) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : SpatialNeck g eps y,
         ∀ z : neckBuffer eps,
-          nk.map z.val = (‖y‖ + c * z.val.2) • StandardCap.pointedInitialRotation y z.val.1) →
+          nk.map z.val = (‖y‖ + c * z.val.2) • Neck.StandardCap.pointedInitialRotation y z.val.1) →
       ∀ x : ThreeSpace, ‖x‖ ≤ D →
         ∃ W : SpatialCanonicalWitness g eps C1 C2 x,
           W.capTubeHasNeckChart eps ∧ W.HasMargins (1 / 20) ∧
@@ -94,7 +94,7 @@ theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
     hsmall hrend (s := 0) ⟨by linarith only [hi11], by linarith only [hi11]⟩
   rw [add_zero] at hK0
   have himg := fun {S : Set ℝ} (hS : S ⊆ Icc (-1) 1) =>
-    radial_neck_image_eq heps hr1 hc hc1 (StandardCap.pointedInitialRotation p) nk.map hnk hS
+    radial_neck_image_eq heps hr1 hc hc1 (Neck.StandardCap.pointedInitialRotation p) nk.map hnk hS
   have hIcc : Icc (0 : ℝ) 1 ⊆ Icc (-1) 1 := Icc_subset_Icc (by norm_num) le_rfl
   set T := nk.map '' (univ ×ˢ Icc (0 : ℝ) 1) with hTdef
   have hTmem : ∀ y, y ∈ T ↔ r ≤ ‖y‖ ∧ ‖y‖ ≤ r + c := by

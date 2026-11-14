@@ -60,11 +60,11 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev FixedRegionMargin.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem metricRm04_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < transitionStart) (u v : FixedRegionMargin.E3) :
-    metricRm04StandardAt metric x u v v u = (1 / 2 : ℝ) *
-      (metric.inner x u u * metric.inner x v v - metric.inner x u v ^ 2) := by
+    metricRm04StandardAt StandardCap.metric x u v v u = (1 / 2 : ℝ) *
+      (StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2) := by
   by_cases hx0 : x = 0
   · subst x
-    rw [metricRm04_zero, metric_inner_zero, metric_inner_zero, metric_inner_zero]
+    rw [StandardCap.metricRm04_zero, StandardCap.metric_inner_zero, StandardCap.metric_inner_zero, StandardCap.metric_inner_zero]
   · have hr := norm_pos_iff.mpr hx0
     have ha := (warpingFunction_pos hr).ne'
     have hrad := radialSectionalValue_round hx
@@ -76,27 +76,27 @@ theorem metricRm04_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < trans
       linarith
     have hd : 1 - deriv warpingFunction ‖x‖ ^ 2 = (1 / 2 : ℝ) * warpingFunction ‖x‖ ^ 2 :=
       (div_eq_iff (pow_ne_zero 2 ha)).mp htang
-    have hnum := metricRm04StdAt_radialBilinearField_plane metric (metric_eventually_radial hx0)
+    have hnum := metricRm04StdAt_radialBilinearField_plane StandardCap.metric (metric_eventually_radial hx0)
       contDiff_warpingFunction hx0 ha u v
     have hgram := DifferentialGeometry.Geometry.Metric.radialBilinearField_gramDet warpingFunction hx0 u v
-    rw [metric_inner_of_ne_zero hx0, metric_inner_of_ne_zero hx0, metric_inner_of_ne_zero hx0]
+    rw [StandardCap.metric_inner_of_ne_zero hx0, StandardCap.metric_inner_of_ne_zero hx0, StandardCap.metric_inner_of_ne_zero hx0]
     rw [hgram]
     erw [hnum]
     rw [hdd, hd]
     ring
 
 theorem sectionalCurvature_round_region {x : FixedRegionMargin.E3} (hx : ‖x‖ < transitionStart) (u v : FixedRegionMargin.E3)
-    (hplane : metric.inner x u u * metric.inner x v v - metric.inner x u v ^ 2 ≠ 0) :
-    sectionalCurvature metric x u v = 1 / 2 := by
-  exact (sectionalCurvature_eq_metricRm04StandardAt_div metric x u v).trans
+    (hplane : StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2 ≠ 0) :
+    sectionalCurvature StandardCap.metric x u v = 1 / 2 := by
+  exact (sectionalCurvature_eq_metricRm04StandardAt_div StandardCap.metric x u v).trans
     ((congrArg (fun t : ℝ => t /
-      (metric.inner x u u * metric.inner x v v - metric.inner x u v ^ 2))
+      (StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2))
       (metricRm04_round_region hx u v)).trans (mul_div_cancel_right₀ _ hplane))
 
 theorem fixed_positive_region_uniform_margin (A : ℝ) :
     ∀ x ∈ positiveRegion A, ∀ u v : TangentSpace (𝓡 3) x,
-      metric.inner x u u * metric.inner x v v - metric.inner x u v ^ 2 ≠ 0 →
-        sectionalCurvature metric x u v = 1 / 2 := by
+      StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2 ≠ 0 →
+        sectionalCurvature StandardCap.metric x u v = 1 / 2 := by
   have hs : 0 < Real.sqrt 2 := by positivity
   have hs2 : Real.sqrt 2 ≤ 2 := (Real.sqrt_le_iff).mpr ⟨by norm_num, by norm_num⟩
   have hhalf : (1 / 2 : ℝ) ≤ transitionStart := by
@@ -124,7 +124,7 @@ private theorem insertedMetric_Rm_inner {A B η : ℝ} (hA : 0 < A) (hAB : 2 * A
     (x : insertionBall B) (hx : ‖x.val‖ < conformalRadius (-7 * A / 4))
     (u v w z : TangentSpace (𝓡 3) x) :
     metricRm04StandardAt (insertedMetric hA hAB hη h) x u v w z =
-      η * metricRm04StandardAt metric x.val u v w z := by
+      η * metricRm04StandardAt StandardCap.metric x.val u v w z := by
   let U : Opens (insertionBall B) :=
     ⟨{y | ‖y.val‖ < conformalRadius (-7 * A / 4)},
       isOpen_lt continuous_subtype_val.norm continuous_const⟩
@@ -132,12 +132,12 @@ private theorem insertedMetric_Rm_inner {A B η : ℝ} (hA : 0 < A) (hAB : 2 * A
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
   have heq : ∀ y : insertionBall B, y ∈ U → ∀ a b : TangentSpace (𝓡 3) y,
       (insertedMetric hA hAB hη h).inner y a b =
-        (scaleMetric η hη (metric.restrictOpen (insertionBall B))).inner y a b := by
+        (scaleMetric η hη (StandardCap.metric.restrictOpen (insertionBall B))).inner y a b := by
     intro y hy a b
     rw [scaleMetric_inner, SmoothRiemannianMetric.restrictOpen_inner]
     exact insertedMetric_inner_of_inner hA hAB hη h y hy a b
   have hc := DifferentialGeometry.Geometry.Curvature.metricRm04StdAt_eq_of_eqOn_closure
-    (insertedMetric hA hAB hη h) (scaleMetric η hη (metric.restrictOpen (insertionBall B)))
+    (insertedMetric hA hAB hη h) (scaleMetric η hη (StandardCap.metric.restrictOpen (insertionBall B)))
     U heq x (subset_closure hx) u v w z
   rw [DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale, metricRm04StandardAt_restrictOpen, mfderiv_subtype_val] at hc
   exact hc
@@ -171,19 +171,19 @@ theorem normalizedDatum_positiveSideInsertionMetric_fixed_positive_sectional
     rw [hpoint]
     exact (hx.trans_lt (fixed_radii_bounds A).2.1).trans (fixed_radii_bounds A).2.2.2
   have hm (a b : TangentSpace (𝓡 3) p) :
-      out.inner p a b = c * metric.inner x.val (D a) (D b) := by
+      out.inner p a b = c * StandardCap.metric.inner x.val (D a) (D b) := by
     change (scaleMetric Q⁻¹ (inv_pos.mpr hQ)
       (insertedQuotientMetric hA hAB hη d.controlledMetric)).inner p a b = _
     rw [scaleMetric_inner, insertedQuotientMetric_inner]
     have h := insertedMetric_inner_of_inner hA hAB hη d.controlledMetric (e p) hinner (D a) (D b)
     change Q⁻¹ * (insertedMetric hA hAB hη d.controlledMetric).inner (e p) (D a) (D b) = _
     rw [h]
-    change Q⁻¹ * (η * metric.inner x.val (D a) (D b)) = c * metric.inner x.val (D a) (D b)
+    change Q⁻¹ * (η * StandardCap.metric.inner x.val (D a) (D b)) = c * StandardCap.metric.inner x.val (D a) (D b)
     ring
   dsimp only
   intro u v hplane
-  let G := metric.inner x.val (D u) (D u) * metric.inner x.val (D v) (D v) -
-    metric.inner x.val (D u) (D v) ^ 2
+  let G := StandardCap.metric.inner x.val (D u) (D u) * StandardCap.metric.inner x.val (D v) (D v) -
+    StandardCap.metric.inner x.val (D u) (D v) ^ 2
   have hgram : out.inner p u u * out.inner p v v - out.inner p u v ^ 2 = c ^ 2 * G := by
     rw [hm, hm, hm]
     dsimp only [G]
@@ -194,16 +194,16 @@ theorem normalizedDatum_positiveSideInsertionMetric_fixed_positive_sectional
     change out.inner p u u * out.inner p v v - out.inner p u v ^ 2 = 0
     rw [hgram, h, mul_zero]
   have hs := fixed_positive_region_uniform_margin A x.val hx (D u) (D v) hG
-  have hsrc : metricRm04StandardAt metric x.val (D u) (D v) (D v) (D u) = (1 / 2 : ℝ) * G :=
-    (div_eq_iff hG).mp ((sectionalCurvature_eq_metricRm04StandardAt_div metric x.val (D u) (D v)).symm.trans hs)
+  have hsrc : metricRm04StandardAt StandardCap.metric x.val (D u) (D v) (D v) (D u) = (1 / 2 : ℝ) * G :=
+    (div_eq_iff hG).mp ((sectionalCurvature_eq_metricRm04StandardAt_div StandardCap.metric x.val (D u) (D v)).symm.trans hs)
   have hn : metricRm04StandardAt out p u v v u =
-      c * metricRm04StandardAt metric x.val (D u) (D v) (D v) (D u) := by
+      c * metricRm04StandardAt StandardCap.metric x.val (D u) (D v) (D v) (D u) := by
     have hscale := DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale Q⁻¹ (inv_pos.mpr hQ)
       (insertedQuotientMetric hA hAB hη d.controlledMetric) p u v v u
     have hp := metricRm04Standard_pullback (insertedMetric hA hAB hη d.controlledMetric) e p u v v u
     have hb := insertedMetric_Rm_inner hA hAB hη d.controlledMetric (e p) hinner (D u) (D v) (D v) (D u)
     have hr : metricRm04StandardAt (insertedQuotientMetric hA hAB hη d.controlledMetric) p u v v u =
-        η * metricRm04StandardAt metric x.val (D u) (D v) (D v) (D u) := hp.trans hb
+        η * metricRm04StandardAt StandardCap.metric x.val (D u) (D v) (D v) (D u) := hp.trans hb
     exact hscale.trans ((congrArg (fun t : ℝ => Q⁻¹ * t) hr).trans (by dsimp only [c]; ring))
   change sectionalCurvature out p u v = Q / (2 * η)
   rw [sectionalCurvature_eq_metricRm04StandardAt_div, hn, hsrc, hgram]

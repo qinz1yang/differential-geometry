@@ -41,7 +41,7 @@ theorem basepoint_preimage (H H' : FiniteVolumeHyperbolicModel.{u})
   set V₀ := ballVolume H.metric H.basepoint (1 / 2) with hV₀
   have : (Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric).IsOpenPosMeasure :=
     Integral.Measure.riemannianVolumeMeasure_isOpenPosMeasure H.metric
-  have hV₀pos : 0 < V₀ := (DifferentialGeometry.isOpen_riemannianBallOf H.metric H.basepoint (1 / 2)).measure_pos _
+  have hV₀pos : 0 < V₀ := (Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (1 / 2)).measure_pos _
     ⟨H.basepoint, by
       change riemannianEDistOf H.metric H.basepoint H.basepoint < ENNReal.ofReal (1 / 2)
       rw [riemannianEDistOf_self]
@@ -59,7 +59,7 @@ theorem basepoint_preimage (H H' : FiniteVolumeHyperbolicModel.{u})
   set D := C₀ + C₁ * Real.log (1 / w) with hD
   have hD0 : 0 ≤ D := by positivity
   let U₀ : Opens H.Carrier :=
-    ⟨riemannianBallOf H.metric H.basepoint R, DifferentialGeometry.isOpen_riemannianBallOf _ _ _⟩
+    ⟨riemannianBallOf H.metric H.basepoint R, Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   have hf₀ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (U₀ : Set H.Carrier) := hf.mono hRU
   have hinj : InjOn f (U₀ : Set H.Carrier) := fun x hx y hy hxy =>
     congrArg Subtype.val (hemb.isEmbedding.injective (a₁ := ⟨x, hRU hx⟩) (a₂ := ⟨y, hRU hy⟩) hxy)

@@ -290,9 +290,9 @@ theorem riemannianCurveLength_pullbackMetricCross
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (γ : ℝ → A) (a b : ℝ) :
-    Surgery.Topology.riemannianCurveLength (Diffeomorph.pullbackMetricCross g Ψ) γ a b =
-      Surgery.Topology.riemannianCurveLength g (fun t => Ψ (γ t)) a b := by
-  unfold Surgery.Topology.riemannianCurveLength
+    Geometry.Metric.CurveVariation.riemannianCurveLength (Diffeomorph.pullbackMetricCross g Ψ) γ a b =
+      Geometry.Metric.CurveVariation.riemannianCurveLength g (fun t => Ψ (γ t)) a b := by
+  unfold Geometry.Metric.CurveVariation.riemannianCurveLength
   refine congrArg sSup (congrArg Set.range (funext fun p => ?_))
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [DifferentialGeometry.riemannianEDistOf_pullbackMetricCross]
@@ -620,8 +620,8 @@ theorem rfs_short_loop_fillings (g : SmoothRiemannianMetric I Q) :
                 ContractibleContinuousLoop Q))) := by
   obtain ⟨σ₁, K₀, hσ₁, hK₀, hfill⟩ := short_loop_disk_bridge g
   obtain ⟨σ₂, hσ₂, hcontract⟩ :=
-    exists_short_regularFamily_contracting_radius (I := I) (Q := Q) g
-  obtain ⟨σ₃, hσ₃, hnull⟩ := exists_short_sphere_family_null_radius (I := I) (Q := Q) g
+    Topology.exists_short_regularFamily_contracting_radius (I := I) (Q := Q) g
+  obtain ⟨σ₃, hσ₃, hnull⟩ := Topology.exists_short_sphere_family_null_radius_regularFamily (I := I) (Q := Q) g
   refine ⟨min σ₁ (min σ₂ σ₃), K₀, lt_min hσ₁ (lt_min hσ₂ hσ₃), hK₀, ?_, ?_, ?_⟩
   · intro γ hlip hshort
     exact hfill γ hlip (lt_of_lt_of_le hshort (min_le_left _ _))

@@ -135,7 +135,7 @@ theorem exists_standard_solution_limit_of_compatible_insertion_window_flows
         ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Ico 0 T,
           metricDerivNormSupOn L p ((S n (rho i - N n)).base.metric t)
             ((Q.val.metric t).restrictOpen (standardCapWindow (radius n)))
-            (metric.restrictOpen (standardCapWindow (radius n))) < e := by
+            (StandardCap.metric.restrictOpen (standardCapWindow (radius n))) < e := by
   have hcover : ∀ y : ThreeSpace, ∃ n, y ∈ standardCapWindow (radius n) := by
     intro y
     obtain ⟨n, hn⟩ := (hradius.eventually_gt_atTop ‖y‖).exists

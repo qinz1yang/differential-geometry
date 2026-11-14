@@ -162,7 +162,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent
   let Ψ : neckBuffer δ → H.backwardSurvivorDomain first (Fin.last H.eventCount) hle :=
     fun x => (Φ x).val.val
   have hPhiEmb : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ Φ := by
-    apply Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hΦ
+    apply Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hΦ
     intro x y hxy
     apply N.chart_smooth.isEmbedding.injective
     exact (congrFun hmap x).symm.trans

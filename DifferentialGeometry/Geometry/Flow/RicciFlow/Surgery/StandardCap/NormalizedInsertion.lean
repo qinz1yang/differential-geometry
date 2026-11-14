@@ -141,7 +141,7 @@ theorem positiveSideInsertionMetric_cap_of_inner (d : normalizedDatum g x₀ δ 
           (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x v)
         (mfderiv (𝓡∂ 3) (𝓡 3)
           (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x w) =
-      ((1 - Real.sqrt δ) / metricScalarAt g x₀) * metric.inner x.val
+      ((1 - Real.sqrt δ) / metricScalarAt g x₀) * StandardCap.metric.inner x.val
         (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : NormalizedInsertion.E3 // ‖x‖ ≤ transitionEnd} → NormalizedInsertion.E3) x v)
         (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : NormalizedInsertion.E3 // ‖x‖ ≤ transitionEnd} → NormalizedInsertion.E3) x w) := by
   let := closedBallChartedSpace transitionEnd_pos

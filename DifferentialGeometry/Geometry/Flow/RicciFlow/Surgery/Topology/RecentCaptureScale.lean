@@ -41,7 +41,7 @@ theorem exists_recent_cap_capture_scale_of_isEmpty_backwardPointTrace
     ∃ (j : Fin H.eventCount) (_ : H.toHistory.activeStage u ≤ j.castSucc)
       (hl : j.succ ≤ H.toHistory.activeStage t)
       (A : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
       (x : standardCapWindow p.modelRadius),
       (∀ p' : (H.toHistory.stage j.castSucc).Carrier,
         ¬ (H.toHistory.event j).RegularCrossing p' (A.point j.succ le_rfl hl)) ∧

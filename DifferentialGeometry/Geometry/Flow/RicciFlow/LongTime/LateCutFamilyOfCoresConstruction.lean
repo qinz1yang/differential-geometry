@@ -158,7 +158,7 @@ theorem exists_late_cut_family_of_cores {P : OrientedThreeStage.{u}} {g : P.Metr
             ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i).Carrier ≠ ∅ →
         Nonempty (NearlyCuspidalBoundary
           ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i)
-          (cutMetric ((slices j).componentMetric C)
+          (Metric.Pullback.cutMetric ((slices j).componentMetric C)
             (realDec (B.restart T hT) base level two_le slices htimes hball j C) i) (K + 4) w))
     (hAmbS : ∀ (T : ℝ) (hT : B.start ≤ T) (level : ℕ → ℝ) (two_le : ∀ j, 2 ≤ level j)
       (hball : ∀ j, ⌈(B.restart T hT).start⌉₊ ≤ j → ∀ i (q : Fin (base i).count) (p : CuspHalfSpace),
@@ -193,7 +193,7 @@ theorem exists_late_cut_family_of_cores {P : OrientedThreeStage.{u}} {g : P.Metr
         ∀ p : ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i).Carrier,
           ENNReal.ofReal 10 <
             distanceToBoundary ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i)
-              (cutMetric ((slices j).componentMetric C)
+              (Metric.Pullback.cutMetric ((slices j).componentMetric C)
                 (realDec (B.restart T hT) base level two_le slices htimes hball j C) i) p →
           volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
             (cutPieceMap (realDec (B.restart T hT) base level two_le slices htimes hball j C) i p)) :

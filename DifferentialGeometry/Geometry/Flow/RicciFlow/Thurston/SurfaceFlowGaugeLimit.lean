@@ -711,7 +711,7 @@ theorem tensor02CovDerivNormWith_pullback_scale (g : SmoothRiemannianMetric I M)
     (hc : 0 < c) (ψ : M ≃ₘ⟮I, I⟯ M)
     (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
     (q : ℕ) (x : M) :
-    tensor02CovDerivNormWith q (pullbackTensor02FieldCross ψ A)
+    tensor02CovDerivNormWith q (Metric.Convergence.pullbackTensor02FieldCross ψ A)
         (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ)
         (Diffeomorph.pullbackMetric (scaleMetric c hc g) ψ) x =
       (Real.sqrt c)⁻¹ ^ (q + 2) *
@@ -719,7 +719,7 @@ theorem tensor02CovDerivNormWith_pullback_scale (g : SmoothRiemannianMetric I M)
   classical
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
   rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-    tensor02CovDerivNormWith_pullbackTensor02FieldCross,
+    Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross,
     tensor02CovDerivNormWith_scaleMetric g g c c hc hc A q (ψ x)]
   obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) g (ψ x)
   rw [tensor02CovDerivNormWith_eq_iterCov (I := I) A g q basis
@@ -870,23 +870,23 @@ theorem gauge_tracelessHess_normSq_le
   set τ := flowExtinctionTime S - t with hτ
   have hτ0 : 0 < τ := sub_pos.2 ht
   have hten : tracelessHessAt (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ)
-      (f.comp ψ.toContMDiffMap) x = pullbackTensor02FieldCross ψ Mf x := by
+      (f.comp ψ.toContMDiffMap) x = Metric.Convergence.pullbackTensor02FieldCross ψ Mf x := by
     apply tensor0SSpace_ext 2 x
     intro v
-    rw [pullbackTensor02FieldCross_apply, hM, normalizedFlowMetric_eq S ht,
+    rw [Metric.Convergence.pullbackTensor02FieldCross_apply, hM, normalizedFlowMetric_eq S ht,
       tracelessHessAt_pullback_scale]
   rw [hten]
   have hnorm := tensor02CovDerivNormWith_pullback_scale (S.family.metric t)
     (1 / (2 * τ)) (normalizedSurfaceMetric_pos ht) ψ Mf 0 x
   rw [← normalizedFlowMetric_eq S ht] at hnorm
-  have hdef : tensor02CovDerivNormWith 0 (pullbackTensor02FieldCross ψ Mf)
+  have hdef : tensor02CovDerivNormWith 0 (Metric.Convergence.pullbackTensor02FieldCross ψ Mf)
       (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ)
       (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ) x =
       Real.sqrt (normSq0S (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ) x 2
-        (pullbackTensor02FieldCross ψ Mf x)) := rfl
+        (Metric.Convergence.pullbackTensor02FieldCross ψ Mf x)) := rfl
   rw [hdef] at hnorm
   have hN0 := normSq0S_nonneg (I := I) (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ)
-    x 2 (pullbackTensor02FieldCross ψ Mf x)
+    x 2 (Metric.Convergence.pullbackTensor02FieldCross ψ Mf x)
   set Nsq := normSq0S (S.family.metric t) (ψ x) (2 + 0)
     (iterCov (S.family.metric t) 2 Mf 0 (ψ x)) with hNsq
   have hNsq0 : 0 ≤ Nsq := normSq0S_nonneg (I := I) _ _ _ _
@@ -894,9 +894,9 @@ theorem gauge_tracelessHess_normSq_le
     rw [← Real.sqrt_inv, one_div, inv_inv]
   rw [hsq] at hnorm
   have hval : normSq0S (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ) x 2
-      (pullbackTensor02FieldCross ψ Mf x) = (2 * τ) ^ 2 * Nsq := by
+      (Metric.Convergence.pullbackTensor02FieldCross ψ Mf x) = (2 * τ) ^ 2 * Nsq := by
     have h2 : Real.sqrt (normSq0S (Diffeomorph.pullbackMetric (normalizedFlowMetric S t) ψ) x 2
-        (pullbackTensor02FieldCross ψ Mf x)) ^ 2 =
+        (Metric.Convergence.pullbackTensor02FieldCross ψ Mf x)) ^ 2 =
         (Real.sqrt (2 * τ) ^ (0 + 2) * Real.sqrt Nsq) ^ 2 := by rw [hnorm]
     rw [Real.sq_sqrt hN0, mul_pow, ← pow_mul, Real.sq_sqrt hNsq0] at h2
     rw [h2, show (0 + 2) * 2 = 4 by norm_num]

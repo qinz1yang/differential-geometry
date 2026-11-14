@@ -33,24 +33,24 @@ private local instance (U : Opens CapReferenceRestart.E3) : SigmaCompactSpace U 
 private theorem intrinsic_bound_on_ambient (k : ℕ) (ell B A : ℝ)
     (hA : ∀ (U : Opens CapReferenceRestart.E3) (g : SmoothRiemannianMetric (𝓡 3) U) (q : U),
       (∀ v : TangentSpace (𝓡 3) q,
-        ell * (DifferentialGeometry.RicciFlow.StandardCap.metric.restrictOpen U).inner q v v ≤ g.inner q v v) →
+        ell * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner q v v ≤ g.inner q v v) →
       (∀ j ≤ k + 2, metricDerivNorm j g
-        (DifferentialGeometry.RicciFlow.StandardCap.metric.restrictOpen U)
-        (DifferentialGeometry.RicciFlow.StandardCap.metric.restrictOpen U) q ≤ B) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen U)
+        (Geometry.Neck.StandardCap.metric.restrictOpen U) q ≤ B) →
       Real.sqrt (normSq0S g q (4 + k) (iterCov g 4 (metricRm04 g) k q)) ≤ A)
     (g : SmoothRiemannianMetric (𝓡 3) CapReferenceRestart.E3)
     (hlow : ∀ (x : CapReferenceRestart.E3) (v : TangentSpace (𝓡 3) x),
-      ell * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤ g.inner x v v)
+      ell * Geometry.Neck.StandardCap.metric.inner x v v ≤ g.inner x v v)
     (hb : ∀ j ≤ k + 2, ∀ x : CapReferenceRestart.E3, metricDerivNorm j g
-      DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ B)
+      Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ B)
     (x : CapReferenceRestart.E3) :
     Real.sqrt (normSq0S g x (4 + k) (iterCov g 4 (metricRm04 g) k x)) ≤ A := by
   let U : Opens CapReferenceRestart.E3 := ⊤
   let q : U := ⟨x, mem_univ x⟩
   have hh := hA U (g.restrictOpen U) q
     (fun v => hlow x v)
-    (fun j hj => (metricDerivNorm_restrictOpen g DifferentialGeometry.RicciFlow.StandardCap.metric
-      DifferentialGeometry.RicciFlow.StandardCap.metric U j q).le.trans (hb j hj x))
+    (fun j hj => (metricDerivNorm_restrictOpen g Geometry.Neck.StandardCap.metric
+      Geometry.Neck.StandardCap.metric U j q).le.trans (hb j hj x))
   have he := normSq_iterCov_metricRm04_of_metric_isometry_on_open
     (g.restrictOpen U) g (⊤ : Opens U) (Subtype.val : U → CapReferenceRestart.E3)
     (contMDiff_subtype_val.contMDiffOn)
@@ -65,9 +65,9 @@ theorem exists_uniform_compact_truncation_curvature_bounds
     ∃ A : ℕ → ℝ, (∀ k, 0 < A k) ∧
       ∀ g : SmoothRiemannianMetric (𝓡 3) CapReferenceRestart.E3,
       (∀ (x : CapReferenceRestart.E3) (v : TangentSpace (𝓡 3) x),
-        ell * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤ g.inner x v v) →
+        ell * Geometry.Neck.StandardCap.metric.inner x v v ≤ g.inner x v v) →
       (∀ k : ℕ, ∀ x : CapReferenceRestart.E3, metricDerivNorm k g
-        DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C k) →
+        Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ C k) →
       ∀ (north : CapReferenceRestart.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R),
         transitionEnd + 4 ≤ R → ∀ k : ℕ, ∀ x : CapReferenceRestart.S3,
           Real.sqrt (normSq0S (compactDoubleTruncationMetric north R hR g) x (4 + k)
@@ -88,18 +88,18 @@ theorem exists_uniform_compact_truncation_curvature_bounds
   intro g hlower hjets north R hR hlarge
   have hRtwo : 2 < R := by linarith [le_max_right transitionEnd 2]
   have hinput (N j : ℕ) (hjN : j ≤ N) (x : CapReferenceRestart.E3) :
-      metricDerivNorm j g DifferentialGeometry.RicciFlow.StandardCap.metric
-        DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ Q N := by
+      metricDerivNorm j g Geometry.Neck.StandardCap.metric
+        Geometry.Neck.StandardCap.metric x ≤ Q N := by
     exact (hjets j x).trans
       (Finset.single_le_sum (s := Finset.range (N + 1)) (a := j) (f := C)
         (fun i _ => hC i) (Finset.mem_range.mpr (by omega)))
   have htruncLower (x : CapReferenceRestart.E3) (v : TangentSpace (𝓡 3) x) :
-      ell' * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤
+      ell' * Geometry.Neck.StandardCap.metric.inner x v v ≤
         (metricTruncation g R hRtwo).inner x v v :=
     metricTruncation_lower g R hRtwo ell hlower x v
   have hb (N j : ℕ) (hjN : j ≤ N) (x : CapReferenceRestart.E3) :
       metricDerivNorm j (metricTruncation g R hRtwo)
-        DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ D N :=
+        Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ D N :=
     hκbound N g R hRtwo hlarge (Q N) (hQ N) (hinput N) j hjN x
   have hcurv (k : ℕ) (x : CapReferenceRestart.E3) :
       Real.sqrt (normSq0S (metricTruncation g R hRtwo) x (4 + k)
@@ -133,9 +133,9 @@ theorem exists_uniform_complete_cap_reference_core_restarts
       (∀ N, 0 ≤ CZ N) ∧ (∀ N, 0 ≤ LZ N) ∧
       ∀ g : SmoothRiemannianMetric (𝓡 3) CapReferenceRestart.E3,
       (∀ (x : CapReferenceRestart.E3) (v : TangentSpace (𝓡 3) x),
-        ell * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤ g.inner x v v) →
+        ell * Geometry.Neck.StandardCap.metric.inner x v v ≤ g.inner x v v) →
       (∀ k : ℕ, ∀ x : CapReferenceRestart.E3, metricDerivNorm k g
-        DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C k) →
+        Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ C k) →
       ∀ north : CapReferenceRestart.S3,
         ∃ Z : ℕ → SolutionOn (I := 𝓡 3) (M := CapReferenceRestart.S3) (RealTimeInterval.closed 0 τ hτ.le),
         ∃ hZ : ∀ j, IsSolutionOn (Z j),
@@ -212,7 +212,7 @@ theorem exists_uniform_complete_cap_reference_core_restarts
   refine ⟨τ, hτ, B, hB, ΛZ, hΛZ, CZ, LZ, hCZ, hLZ, ?_⟩
   intro g hlower hjets north
   have hcomplete : RiemannianMetricComplete g :=
-    RiemannianMetricComplete.of_lower DifferentialGeometry.RicciFlow.StandardCap.metric_complete hell hlower
+    RiemannianMetricComplete.of_lower Geometry.Neck.StandardCap.metric_complete hell hlower
   choose Z hZ hflowProps using fun j : ℕ =>
     hflow (compactDoubleTruncationMetric north (compactCapApproximationRadius (j + 2))
       (compactCapApproximationRadius_large (j + 2)) g)

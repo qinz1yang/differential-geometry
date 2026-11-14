@@ -29,7 +29,7 @@ theorem eventually_source_eq_univ_of_compactSpace
   filter_upwards [hexh univ isCompact_univ] with i hi
   have hsrc : (j i).source = univ := univ_subset_iff.mp hi
   refine ⟨hsrc, ?_⟩
-  apply DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.partialDiffeomorph_target_eq_univ_of_compact_source
+  apply Topology.Manifold.partialDiffeomorph_target_eq_univ_of_compact_source
   · rw [hsrc]
     exact isCompact_univ
   · rw [hsrc]
@@ -47,7 +47,7 @@ theorem eventually_nonempty_diffeomorph_of_compactSpace
     ∀ᶠ i in atTop, ∃ Φ : Diffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) N (X i) K, (Φ : N → X i) = j i := by
   filter_upwards [eventually_source_eq_univ_of_compactSpace j hexh] with i hi
-  exact ⟨DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.globalDiffeomorphOfUniv
+  exact ⟨Topology.Manifold.globalDiffeomorphOfUniv
     (j i) hi.1 hi.2, rfl⟩
 
 end DifferentialGeometry.CheegerGromovCompactness

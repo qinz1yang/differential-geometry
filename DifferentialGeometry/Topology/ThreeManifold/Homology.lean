@@ -25,7 +25,7 @@ variable [hT2 : T2Space M] [hCompact : CompactSpace M]
 include hT2 hCompact
 
 theorem exists_unique_fundamentalClass (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) :
-    ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x := by
   let uliftChart := (Homeomorph.ulift (X := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace)).symm.toOpenPartialHomeomorph
   let : ChartedSpace (ULift.{u} DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace) M :=
@@ -41,7 +41,7 @@ theorem exists_unique_fundamentalClass (o : DifferentialGeometry.RicciFlow.Surge
     (by rw [(ULift.moduleEquiv (R := ℝ) (M := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace)).finrank_eq]; simp)
     (DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o) (localOrientationClass_locally_realized o)
 
-def fundamentalClass (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3 :=
+def fundamentalClass (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) : Topology.IntegralHomology M 3 :=
   Classical.choose (exists_unique_fundamentalClass o)
 
 theorem fundamentalClass_local (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M) :
@@ -73,10 +73,10 @@ theorem fundamentalClass_generator (o : DifferentialGeometry.RicciFlow.Surgery.T
 
 omit hT2 hCompact hConnected in
 theorem exists_unique_fundamentalClass_of_exists (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M)
-    (h : ∃ z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    (h : ∃ z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x)
     (hinj : ∃ x : M, Function.Injective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3)) :
-    ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x := by
   obtain ⟨z, hz⟩ := h
   refine ⟨z, hz, ?_⟩
@@ -89,7 +89,7 @@ theorem fundamentalClass_generator_of (o : DifferentialGeometry.RicciFlow.Surger
     (hlocal : Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x))
     (hinj : Function.Injective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3)) :
     Function.Bijective (fun z : ℤ => z • fundamentalClass o) := by
-  let A : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3 →ₗ[ℤ] DifferentialGeometry.RicciFlow.Surgery.Topology.LocalIntegralHomology M x 3 :=
+  let A : Topology.IntegralHomology M 3 →ₗ[ℤ] DifferentialGeometry.RicciFlow.Surgery.Topology.LocalIntegralHomology M x 3 :=
     (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3).hom
   have hA : ∀ z : ℤ, A (z • fundamentalClass o) = z • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x := by
     intro z
@@ -104,12 +104,12 @@ theorem fundamentalClass_generator_of (o : DifferentialGeometry.RicciFlow.Surger
     exact ⟨z, hinj (hA z ▸ hz)⟩
 
 def fundamentalClassEquiv (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) :
-    ℤ ≃ₗ[ℤ] DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3 :=
+    ℤ ≃ₗ[ℤ] Topology.IntegralHomology M 3 :=
   (AddEquiv.ofBijective
     ({ toFun := fun z : ℤ => z • fundamentalClass o
        map_zero' := zero_zsmul (fundamentalClass o)
        map_add' := fun z w => add_zsmul (fundamentalClass o) z w } :
-      ℤ →+ DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3)
+      ℤ →+ Topology.IntegralHomology M 3)
     (fundamentalClass_generator o)).toIntLinearEquiv
 
 @[simp] theorem fundamentalClassEquiv_one (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) :
@@ -123,21 +123,21 @@ variable {N : Type u} [TopologicalSpace N] [ChartedSpace DifferentialGeometry.Ri
 def orientedDegree (oM : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (oN : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection N)
     (f : C(M, N)) : ℤ :=
   Classical.choose ((fundamentalClass_generator oN).surjective
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.integralHomologyMap 3 f (fundamentalClass oM)))
+    (Topology.integralHomologyMap 3 f (fundamentalClass oM)))
 
 omit hConnected in
 theorem orientedDegree_spec (oM : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (oN : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection N)
     (f : C(M, N)) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.integralHomologyMap 3 f (fundamentalClass oM) =
+    Topology.integralHomologyMap 3 f (fundamentalClass oM) =
       orientedDegree oM oN f • fundamentalClass oN :=
   (Classical.choose_spec ((fundamentalClass_generator oN).surjective
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.integralHomologyMap 3 f (fundamentalClass oM)))).symm
+    (Topology.integralHomologyMap 3 f (fundamentalClass oM)))).symm
 
 omit hConnected in
 theorem orientedDegree_eq_iff (oM : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (oN : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection N)
     (f : C(M, N)) (d : ℤ) :
     orientedDegree oM oN f = d ↔
-      DifferentialGeometry.RicciFlow.Surgery.Topology.integralHomologyMap 3 f (fundamentalClass oM) = d • fundamentalClass oN := by
+      Topology.integralHomologyMap 3 f (fundamentalClass oM) = d • fundamentalClass oN := by
   rw [orientedDegree_spec]
   exact (fundamentalClass_generator oN).injective.eq_iff.symm
 

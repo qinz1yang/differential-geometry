@@ -12,7 +12,6 @@ open Set Filter Bundle Manifold MeasureTheory Metric DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 

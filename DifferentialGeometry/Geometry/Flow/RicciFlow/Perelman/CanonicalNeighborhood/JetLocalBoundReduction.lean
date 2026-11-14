@@ -119,7 +119,7 @@ theorem exists_ancientModelMixedBound_of_seedCollapse (a b : ℕ)
     ∃ C : ℝ, 0 < C ∧ AncientModelMixedBound.{u} a b C :=
   exists_ancientModelMixedBound_of_harnackCollapse a b
     (kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-      (I := ThreeSpaceModel) finrank_threeSpace_eq_three hseed hcollapse) hgap
+      (I := ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three hseed hcollapse) hgap
 
 theorem exists_jetLocalBound_of_seedCollapse (a b : ℕ)
     (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := ThreeSpaceModel) universalKappaConstant)
@@ -129,7 +129,7 @@ theorem exists_jetLocalBound_of_seedCollapse (a b : ℕ)
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧ JetLocalBound.{u} a b C eta :=
   exists_jetLocalBound_of_harnackCollapse a b
     (kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-      (I := ThreeSpaceModel) finrank_threeSpace_eq_three hseed hcollapse) hgap heta hpb
+      (I := ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three hseed hcollapse) hgap heta hpb
 
 theorem highCurvatureDerivativePullback_of_scalar_nonpositive (a b : ℕ) {eta : ℝ}
     (heta : 0 < eta)

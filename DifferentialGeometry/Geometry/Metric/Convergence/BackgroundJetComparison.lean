@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section

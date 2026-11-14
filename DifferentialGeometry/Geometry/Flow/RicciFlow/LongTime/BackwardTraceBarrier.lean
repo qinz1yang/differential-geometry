@@ -20,7 +20,7 @@ universe u
 theorem strip_barrier (H : ObservedHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p)
     {B C₀ r ρ : ℝ} (hC₀ : 0 < C₀) (hr : 0 < r) (hbud : 4 * B < C₀ ^ 2)
-    (hscale : ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex) (z : ThreeBall),
+    (hscale : ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records i).static b).neck.scale / 2 ≤
         metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     {a' ae a : Icc (0 : ℝ) H.horizon} (ha'e : a' ≤ ae) (hea : ae ≤ a)
@@ -65,7 +65,7 @@ theorem strip_barrier (H : ObservedHistory.{u}) {p : CutoffParameters}
 theorem strip_hbar (H : ObservedHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p)
     {B C₀ r ρ : ℝ} (hC₀ : 0 < C₀) (hr : 0 < r) (hbud : 4 * B < C₀ ^ 2)
-    (hscale : ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex) (z : ThreeBall),
+    (hscale : ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records i).static b).neck.scale / 2 ≤
         metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     {a' ae a : Icc (0 : ℝ) H.horizon} (ha'e : a' ≤ ae) (hea : ae ≤ a)
@@ -99,7 +99,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 
 theorem strip_barrier_slice (Hp : AnalyticSurgeryProfile F δ)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)
-      (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : ThreeBall),
+      (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((Hp.records n i).static b).neck.scale / 2 ≤
         metricScalarAt ((Hp.records n i).static b).witness.metric
           (((Hp.records n i).static b).witness.cap z))

@@ -22,7 +22,7 @@ namespace CutCapTopology
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
   [TopologicalSpace D] [TopologicalSpace N] (E : CutCapTopology M Q D N)
 
-def discardedCap (b : E.tubes.Boundary) (hb : E.capDiscarded b) : C(ThreeBall, D) where
+def discardedCap (b : E.tubes.Boundary) (hb : E.capDiscarded b) : C(Topology.Manifold.ThreeBall, D) where
   toFun := fun x => Classical.choose (hb x)
   continuous_toFun := by
     apply (_root_.Topology.IsEmbedding.inr (X := Q) (Y := D)).isInducing.continuous_iff.mpr
@@ -30,7 +30,7 @@ def discardedCap (b : E.tubes.Boundary) (hb : E.capDiscarded b) : C(ThreeBall, D
       fun x => (Classical.choose_spec (hb x)).symm
 
 @[simp] theorem inr_discardedCap (b : E.tubes.Boundary) (hb : E.capDiscarded b)
-    (x : ThreeBall) :
+    (x : Topology.Manifold.ThreeBall) :
     Sum.inr (E.discardedCap b hb x) = E.presentation (E.capping.cap b x) :=
   Classical.choose_spec (hb x)
 
@@ -72,7 +72,7 @@ theorem discardedCoreInclusion_isEmbedding :
 
 theorem discardedCap_boundary (b : E.tubes.Boundary) (hb : E.capDiscarded b)
     (y : Sphere 2) :
-    E.discardedCap b hb (sphereToThreeBall y) =
+    E.discardedCap b hb (Topology.Manifold.sphereToThreeBall y) =
       E.discardedCoreInclusion
         ⟨E.tubes.coreBoundarySphere b (E.capping.attaching b y),
           E.capDiscarded_coreBoundarySphere_not_mem_retainedCore b hb _⟩ := by
@@ -93,7 +93,7 @@ theorem pairwise_disjoint_discardedCaps :
 theorem discardedCoreInclusion_inter_discardedCap (b : E.tubes.Boundary)
     (hb : E.capDiscarded b) :
     range E.discardedCoreInclusion ∩ range (E.discardedCap b hb) =
-      range (fun y : Sphere 2 => E.discardedCap b hb (sphereToThreeBall y)) := by
+      range (fun y : Sphere 2 => E.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)) := by
   ext d
   constructor
   · rintro ⟨⟨x, hx⟩, ⟨y, rfl⟩⟩
@@ -156,9 +156,9 @@ namespace SmoothCutCapTransition
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem discardedCap_contMDiff (b : E.trace.tubes.Boundary) (hb : E.trace.capDiscarded b) :
-    let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+    let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
     ContMDiff (𝓡∂ 3) ThreeModel ∞ (E.trace.discardedCap b hb) := by
-  let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+  let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
   apply contMDiff_of_contMDiff_inr (N := Q.Carrier)
   have heq : (Sum.inr : D.Carrier → Q.Carrier ⊕ D.Carrier) ∘ E.trace.discardedCap b hb =
       E.presentation ∘ E.trace.capping.cap b := by
@@ -170,9 +170,9 @@ theorem discardedCap_contMDiff (b : E.trace.tubes.Boundary) (hb : E.trace.capDis
 
 theorem discardedCap_isSmoothEmbedding (b : E.trace.tubes.Boundary)
     (hb : E.trace.capDiscarded b) :
-    let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+    let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
     IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (E.trace.discardedCap b hb) := by
-  let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+  let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
   have hinr : IsLocalDiffeomorph ThreeModel ThreeModel ∞
       (Sum.inr : D.Carrier → Q.Carrier ⊕ D.Carrier) := by
     apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
@@ -224,7 +224,7 @@ theorem discardedCoreCollar_isEmbedding
 theorem discardedCap_eq_discardedCoreCollar_zero
     (b : (H.event i).transition.trace.tubes.Boundary)
     (hb : (H.event i).transition.trace.capDiscarded b) (y : Sphere 2) :
-    (H.event i).transition.trace.discardedCap b hb (sphereToThreeBall y) =
+    (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall y) =
       G.discardedCoreCollar b hb
         ((H.event i).transition.trace.capping.attaching b y,
           ⟨0, le_rfl, cuttingCollarWidth_pos (G.delta_pos b.1)⟩) := by

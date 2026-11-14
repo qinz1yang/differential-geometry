@@ -238,7 +238,7 @@ theorem insertedQuotientMetric_cap_of_inner {A B η : ℝ}
           (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x v)
         (mfderiv (𝓡∂ 3) (𝓡 3)
           (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x w) =
-      η * metric.inner x.val
+      η * Neck.StandardCap.metric.inner x.val
         (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : InsertionQuotient.Cap → InsertionQuotient.E3) x v)
         (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : InsertionQuotient.Cap → InsertionQuotient.E3) x w) := by
   let := closedBallChartedSpace transitionEnd_pos

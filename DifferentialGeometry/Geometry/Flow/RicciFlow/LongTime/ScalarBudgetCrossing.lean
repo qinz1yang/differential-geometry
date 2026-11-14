@@ -19,7 +19,7 @@ universe u
 theorem regularCrossing_of_budget {H : ObservedHistory.{u}} {j : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H j p) {C₀ B r : ℝ} (hC₀ : 0 < C₀)
     (hr : 0 < r) (hbud : 4 * B < C₀ ^ 2)
-    (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       (R.static b).neck.scale / 2 ≤
         metricScalarAt (R.static b).witness.metric ((R.static b).witness.cap z))
     (hrc : p.recenterConstant * p.delta (H.time j.succ) ≤ 1 / 2)
@@ -36,7 +36,7 @@ theorem regularCrossing_of_budget {H : ObservedHistory.{u}} {j : Fin H.eventCoun
 theorem ball_subset_interior_range {H : ObservedHistory.{u}} {j : Fin H.eventCount}
     {p : CutoffParameters} (R : GeometricCutoffRecord H j p) {C₀ B r : ℝ} (hC₀ : 0 < C₀)
     (hr : 0 < r) (hbud : 4 * B < C₀ ^ 2)
-    (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (hscale : ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       (R.static b).neck.scale / 2 ≤
         metricScalarAt (R.static b).witness.metric ((R.static b).witness.cap z))
     (hrc : p.recenterConstant * p.delta (H.time j.succ) ≤ 1 / 2)
@@ -45,7 +45,7 @@ theorem ball_subset_interior_range {H : ObservedHistory.{u}} {j : Fin H.eventCou
     (hball : ∀ q ∈ riemannianBallOf (H.event j).outputMetric c ρ,
       metricScalarAt (H.event j).outputMetric q ≤ B / r ^ 2) :
     riemannianBallOf (H.event j).outputMetric c ρ ⊆ interior (range (H.event j).oldOutput) := by
-  apply interior_maximal _ (isOpen_riemannianBallOf _ c ρ)
+  apply interior_maximal _ (Geometry.Metric.isOpen_riemannianBallOf _ c ρ)
   intro q hq
   obtain ⟨p', hcross⟩ := regularCrossing_of_budget R hC₀ hr hbud hscale hrc hnom q (hball q hq)
   obtain ⟨x, -, -, hx⟩ := hcross

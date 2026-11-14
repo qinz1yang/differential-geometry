@@ -19,7 +19,7 @@ universe u
 theorem event_step_backward_trace {H : ObservedHistory.{u}} (i : Fin H.eventCount) {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {C₁ r0 M β C u a0 : ℝ} (hC : 0 < C) (hβ : 0 < β)
     (hβM : β * M < 1) (hC₁ : 0 < C₁) (hr0 : 0 < r0)
-    (hscale : ∀ (b : (H.event i).RetainedBoundaryIndex) (z : ThreeBall),
+    (hscale : ∀ (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       (R.static b).neck.scale / 2 ≤
         metricScalarAt (R.static b).witness.metric ((R.static b).witness.cap z))
     (hrc : p.recenterConstant * p.delta (H.time i.succ) ≤ 1 / 2)

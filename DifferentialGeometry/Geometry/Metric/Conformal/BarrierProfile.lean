@@ -200,7 +200,7 @@ def profileMetric (g : SmoothRiemannianMetric I M) (a : ℝ) (ha : 0 < a)
     (ρ : M → ℝ) (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρa : ∀ x, ρ x < a) :
     SmoothRiemannianMetric I M :=
   conformalMetricOfContDiff g (fun x => logWeight a (ρ x))
-    (RicciFlow.LongTime.contMDiff_comp_of_contDiffOn isOpen_Iio (logWeight_smoothOn ha) hρ hρa)
+    (Metric.contMDiff_comp_of_contDiffOn isOpen_Iio (logWeight_smoothOn ha) hρ hρa)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
 theorem profileMetric_inner
@@ -218,7 +218,7 @@ theorem barrier_comp_smooth
     (a : ℝ) (ha : 0 < a) (ρ : M → ℝ)
     (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρa : ∀ x, ρ x < a) :
     ContMDiff I 𝓘(ℝ) ∞ (fun x => barrier a (ρ x)) :=
-  RicciFlow.LongTime.contMDiff_comp_of_contDiffOn isOpen_Iio (barrier_smoothOn ha) hρ hρa
+  Metric.contMDiff_comp_of_contDiffOn isOpen_Iio (barrier_smoothOn ha) hρ hρa
 
 theorem hess_profileMetric_barrier
     (g : SmoothRiemannianMetric I M) (a : ℝ) (ha : 0 < a)
@@ -229,7 +229,7 @@ theorem hess_profileMetric_barrier
         (hessFun g ρ x v v + deriv (logWeight a) (ρ x) *
           g.inner x (gradFun g ρ x) (gradFun g ρ x) * g.inner x v v) := by
   have hF : ContMDiff I 𝓘(ℝ) ∞ (fun y => logWeight a (ρ y)) :=
-    RicciFlow.LongTime.contMDiff_comp_of_contDiffOn isOpen_Iio (logWeight_smoothOn ha) hρ hρa
+    Metric.contMDiff_comp_of_contDiffOn isOpen_Iio (logWeight_smoothOn ha) hρ hρa
   have hb := barrier_comp_smooth a ha ρ hρ hρa
   have hFd : DifferentiableAt ℝ (logWeight a) (ρ x) :=
     (logWeight_hasDerivAt ha (hρa x)).differentiableAt

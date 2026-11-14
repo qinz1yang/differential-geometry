@@ -36,7 +36,7 @@ private theorem cap_ricciNorm_bound [IsManifold (𝓡 3) ∞ StandardInitialExis
 theorem exists_uniform_bounded_complete_cap_limit :
     ∃ τ : ℝ, 0 < τ ∧ ∃ K : ℝ, 0 ≤ K ∧ ∀ _north : StandardInitialExistence.S3,
     ∃ g : ℝ → SmoothRiemannianMetric (𝓡 3) StandardInitialExistence.E3,
-      g 0 = metric ∧ (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (g t)) ∧
+      g 0 = Geometry.Neck.StandardCap.metric ∧ (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (g t)) ∧
       (∀ (x₀ : StandardInitialExistence.E3) (i j : Fin (Module.finrank ℝ StandardInitialExistence.E3)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
           (fun p : ℝ × StandardInitialExistence.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
@@ -56,7 +56,7 @@ theorem exists_uniform_bounded_complete_cap_limit :
       (hRm 0 j 0 0 (by norm_num) t ht y)
   intro t ht x
   have hconv := co.ricNorm_convergence_at (compactCapPointedMaps north S hS)
-    metric bf hsrc htgt 0 τ cLow hcLow hbound hcovTail ht x
+    Geometry.Neck.StandardCap.metric bf hsrc htgt 0 τ cLow hcLow hbound hcovTail ht x
   have hRic : normSq0S (co.gInf t) x 2 (metricRicci (co.gInf t) x) ≤ 81 * (B 0) ^ 2 := by
     apply le_of_tendsto hconv
     exact Filter.Eventually.of_forall (fun j => hRicSeq (co.φ j) t ht _)
@@ -81,7 +81,7 @@ private theorem equation_through_initial (τ : ℝ) (hτ : 0 < τ)
   have hg (x : StandardInitialExistence.E3) (v w : TangentSpace (𝓡 3) x) :
       ContinuousOn (fun t => (g t).inner x v w) (Ico 0 τ) := by
     exact (tensor0SEvalCLM (I := 𝓡 3) (vec2 v w)).continuous.comp_continuousOn
-      (metricCovDeriv_contDiffOn_time g (Ico 0 τ) hjoint metric 0 x).continuousOn
+      (metricCovDeriv_contDiffOn_time g (Ico 0 τ) hjoint Geometry.Neck.StandardCap.metric 0 x).continuousOn
   have hRicField := DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint g (Ico 0 τ) hjoint
   have hRic (x : StandardInitialExistence.E3) (v w : TangentSpace (𝓡 3) x) :
       ContinuousOn (fun t => ricciTensor (g t) x v w) (Ico 0 τ) := by
@@ -110,7 +110,7 @@ theorem exists_uniform_partial_standard_solution :
   obtain ⟨g, hzero, hc, hg, hpde, hRm⟩ := hlimits north
   have hdomain : (lifetimeInterval (ENNReal.ofReal τ) (ENNReal.ofReal_pos.mpr hτ)).carrier =
       Ico 0 τ := by rw [lifetimeInterval_ofReal τ hτ]; rfl
-  have hregular := cartesian_contDiffOn_of_chartGram g (Icc 0 τ) hg
+  have hregular := Geometry.Metric.Family.cartesian_contDiffOn_of_chartGram g (Icc 0 τ) hg
   let S : PartialStandardSolution :=
     { lifetime := ENNReal.ofReal τ
       lifetime_pos := ENNReal.ofReal_pos.mpr hτ

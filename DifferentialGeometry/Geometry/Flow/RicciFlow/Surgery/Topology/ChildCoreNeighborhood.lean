@@ -21,16 +21,16 @@ variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 private theorem childSeamSphere_eq_childCap (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) (y : Sphere 2) :
-    E.childSeamSphere c b y = E.childCap c b (sphereToThreeBall y) :=
+    E.childSeamSphere c b y = E.childCap c b (Topology.Manifold.sphereToThreeBall y) :=
   (E.childCap_boundary_eq c b y).symm
 
 theorem childSeamSphere_isEmbedding (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) : _root_.Topology.IsEmbedding (E.childSeamSphere c b) := by
-  have hs : _root_.Topology.IsEmbedding sphereToThreeBall := by
+  have hs : _root_.Topology.IsEmbedding Topology.Manifold.sphereToThreeBall := by
     apply _root_.Topology.IsEmbedding.subtypeVal.of_comp_iff.mp
     exact _root_.Topology.IsEmbedding.subtypeVal
   have hEq : (E.childSeamSphere c b : Sphere 2 → E.ChildCarrier c) =
-      E.childCap c b ∘ sphereToThreeBall :=
+      E.childCap c b ∘ Topology.Manifold.sphereToThreeBall :=
     funext (fun y => (E.childCap_boundary_eq c b y).symm)
   rw [hEq]
   exact (E.childCap_isEmbedding c b).comp hs
@@ -59,7 +59,7 @@ theorem range_childCoreInclusion_inter_range_childCap (c : ConnectedComponents Q
     refine ⟨(E.trace.capping.attaching b.1).symm y, ?_⟩
     rw [E.childSeamSphere_eq_childCap]
     have hcap' : E.trace.capping.cap b.1
-        (sphereToThreeBall ((E.trace.capping.attaching b.1).symm y)) =
+        (Topology.Manifold.sphereToThreeBall ((E.trace.capping.attaching b.1).symm y)) =
       E.trace.capping.cap b.1 z := by
       rw [E.trace.capping.boundary_eq, Homeomorph.apply_symm_apply]
       exact hy
@@ -67,19 +67,19 @@ theorem range_childCoreInclusion_inter_range_childCap (c : ConnectedComponents Q
     exact hz
   · rintro _ ⟨y, rfl⟩
     refine ⟨⟨E.childCapSeam c b y, rfl⟩, ?_⟩
-    exact ⟨sphereToThreeBall y, (E.childCap_boundary_eq c b y)⟩
+    exact ⟨Topology.Manifold.sphereToThreeBall y, (E.childCap_boundary_eq c b y)⟩
 
 def childCoreNeighborhood (c : ConnectedComponents Q.Carrier) (r : ℝ) :
     Set (E.ChildCarrier c) :=
-  (⋃ b : E.ChildCapBoundary c, E.childCap c b '' {x : ThreeBall | ‖x.1‖ ≤ r})ᶜ
+  (⋃ b : E.ChildCapBoundary c, E.childCap c b '' {x : Topology.Manifold.ThreeBall | ‖x.1‖ ≤ r})ᶜ
 
 theorem isOpen_childCoreNeighborhood (c : ConnectedComponents Q.Carrier) (r : ℝ) :
     IsOpen (E.childCoreNeighborhood c r) := by
   have hc : IsClosed (⋃ b : E.ChildCapBoundary c,
-      E.childCap c b '' {x : ThreeBall | ‖x.1‖ ≤ r}) := by
+      E.childCap c b '' {x : Topology.Manifold.ThreeBall | ‖x.1‖ ≤ r}) := by
     apply isClosed_iUnion_of_finite
     intro b
-    have hk : IsCompact {x : ThreeBall | ‖x.1‖ ≤ r} :=
+    have hk : IsCompact {x : Topology.Manifold.ThreeBall | ‖x.1‖ ≤ r} :=
       (isClosed_le (continuous_norm.comp continuous_subtype_val) continuous_const).isCompact
     exact (hk.image (E.childCap c b).continuous).isClosed
   exact hc.isOpen_compl
@@ -93,7 +93,7 @@ theorem range_childCoreInclusion_subset_childCoreNeighborhood
     rw [← E.range_childCoreInclusion_inter_range_childCap]
     exact ⟨hx, ⟨z, hzx⟩⟩
   obtain ⟨y, hy⟩ := hs
-  have heq : sphereToThreeBall y = z := by
+  have heq : Topology.Manifold.sphereToThreeBall y = z := by
     apply (E.childCap_isEmbedding c b).injective
     rw [E.childCap_boundary_eq c b y]
     exact hy.trans hzx.symm
@@ -103,7 +103,7 @@ theorem range_childCoreInclusion_subset_childCoreNeighborhood
   exact (not_le_of_gt hr) (hn ▸ hz)
 
 theorem childCap_mem_childCoreNeighborhood_iff (c : ConnectedComponents Q.Carrier)
-    (b : E.ChildCapBoundary c) (r : ℝ) (x : ThreeBall) :
+    (b : E.ChildCapBoundary c) (r : ℝ) (x : Topology.Manifold.ThreeBall) :
     E.childCap c b x ∈ E.childCoreNeighborhood c r ↔ r < ‖x.1‖ := by
   constructor
   · intro h
@@ -128,13 +128,13 @@ theorem childCoreNeighborhood_union_iUnion_range_childCap
   · exact Or.inl hx
   · right
     have hx' : x ∈ ⋃ b : E.ChildCapBoundary c,
-        E.childCap c b '' {z : ThreeBall | ‖z.1‖ ≤ r} := by
+        E.childCap c b '' {z : Topology.Manifold.ThreeBall | ‖z.1‖ ≤ r} := by
       simpa only [childCoreNeighborhood, Set.mem_compl_iff, not_not] using hx
     obtain ⟨b, z, _, hzx⟩ := Set.mem_iUnion.mp hx'
     exact Set.mem_iUnion.mpr ⟨b, z, hzx⟩
 
 def childCapShellMap (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) (r : ℝ) :
-    C({x : ThreeBall | r < ‖x.1‖},
+    C({x : Topology.Manifold.ThreeBall | r < ‖x.1‖},
       {x : E.childCoreNeighborhood c r | x.1 ∈ Set.range (E.childCap c b)}) where
   toFun x := ⟨⟨E.childCap c b x.1,
     (E.childCap_mem_childCoreNeighborhood_iff c b r x.1).mpr x.2⟩, ⟨x.1, rfl⟩⟩
@@ -158,13 +158,13 @@ theorem childCapShellMap_surjective (c : ConnectedComponents Q.Carrier)
   exact Subtype.ext (Subtype.ext hz)
 
 def childCapShellHomeomorph (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) (r : ℝ) :
-    {x : ThreeBall | r < ‖x.1‖} ≃ₜ
+    {x : Topology.Manifold.ThreeBall | r < ‖x.1‖} ≃ₜ
       {x : E.childCoreNeighborhood c r | x.1 ∈ Set.range (E.childCap c b)} :=
   (E.childCapShellMap_isEmbedding c b r).toHomeomorphOfSurjective
     (E.childCapShellMap_surjective c b r)
 
 @[simp] theorem childCapShellHomeomorph_apply_val (c : ConnectedComponents Q.Carrier)
-    (b : E.ChildCapBoundary c) (r : ℝ) (x : {x : ThreeBall | r < ‖x.1‖}) :
+    (b : E.ChildCapBoundary c) (r : ℝ) (x : {x : Topology.Manifold.ThreeBall | r < ‖x.1‖}) :
     ((E.childCapShellHomeomorph c b r x).1 : E.ChildCarrier c) = E.childCap c b x.1 := rfl
 
 def coreCapPiece (c : ConnectedComponents Q.Carrier) (U : Set (E.ChildCarrier c)) :
@@ -223,7 +223,7 @@ private theorem capPieceRetraction_eq_corePieceInverse (c : ConnectedComponents 
     rw [← E.range_childCoreInclusion_inter_range_childCap]
     exact ⟨hxcore, hxcap⟩
   obtain ⟨y, hy⟩ := hseam
-  have hball : E.childCap c b (sphereToThreeBall y) = x.1 :=
+  have hball : E.childCap c b (Topology.Manifold.sphereToThreeBall y) = x.1 :=
     (E.childCap_boundary_eq c b y).trans hy
   have hshell : (E.childCapShellHomeomorph c b r).symm ⟨x, hxcap⟩ =
       DifferentialGeometry.Topology.ClosedBall.sphereToUnitShell hr1 y := by
@@ -328,7 +328,7 @@ private theorem capPieceDeformation_eq_self_of_mem_core (c : ConnectedComponents
     rw [← E.range_childCoreInclusion_inter_range_childCap]
     exact ⟨hxcore, x.2⟩
   obtain ⟨y, hy⟩ := hseam
-  have hball : E.childCap c b (sphereToThreeBall y) = x.1.1 :=
+  have hball : E.childCap c b (Topology.Manifold.sphereToThreeBall y) = x.1.1 :=
     (E.childCap_boundary_eq c b y).trans hy
   have hshell : (E.childCapShellHomeomorph c b r).symm ⟨x.1, x.2⟩ =
       DifferentialGeometry.Topology.ClosedBall.sphereToUnitShell hr1 y := by

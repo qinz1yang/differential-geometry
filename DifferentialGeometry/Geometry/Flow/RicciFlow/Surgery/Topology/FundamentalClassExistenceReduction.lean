@@ -35,7 +35,7 @@ theorem exists_unique_fundamentalClass_of_realizationInput_of_localizationInject
     [T2Space M] [CompactSpace M] (o : TangentOrientationSection M) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
-  (exists_unique_fundamentalClass_iff_exists_and_injective_localization o).mpr
+  (ThreeManifold.exists_unique_fundamentalClass_iff_exists_and_injective_localization o).mpr
     ⟨h M o, hinj M⟩
 
 theorem realizationInput_connected_of_connectingInput
@@ -52,13 +52,13 @@ theorem realizationInput_connected_of_connectingVanishing_of_localClassTransport
       integralRelativeConnecting 2 ({x₀}ᶜ : Set M) = 0)
     (htransport : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold ThreeModel ∞ M] [ConnectedSpace M] (o : TangentOrientationSection M),
-      localClassTransport o)
+      ThreeManifold.localClassTransport o)
     (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [ConnectedSpace M] (o : TangentOrientationSection M) :
     ∃ z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
-  exists_fundamentalClass_of_local_realization_at o
-    (localClassRealizationLocallyConstant_of_localClassTransport o (htransport M o))
+  ThreeManifold.exists_fundamentalClass_of_local_realization_at o
+    (ThreeManifold.localClassRealizationLocallyConstant_of_localClassTransport o (htransport M o))
     (Classical.arbitrary M)
     ((absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero (M := M)
       (Classical.arbitrary M)).mpr (hδ M (Classical.arbitrary M))
@@ -73,14 +73,14 @@ theorem localizationInjective_of_forall_exists_injective
     injective_localization_of_exists_injective_at (M := M) (h M) w w' fun x => congrFun hww x
 
 theorem localizationInjective_connected_of_noncompactThreeManifoldTopHomologyVanishing
-    (h : noncompactThreeManifoldTopHomologyVanishing.{u})
+    (h : ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u})
     (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [ConnectedSpace M] :
     Function.Injective (fun w : IntegralHomology M 3 =>
       fun x : M => absoluteToRelative M ({x}ᶜ) 3 w) := by
   let x₀ : M := Classical.arbitrary M
   have hsub :=
-    subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
+    ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
       h x₀
   exact fun w w' hww => injective_localization_of_exists_injective_at
     ⟨x₀, absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ hsub⟩
@@ -106,12 +106,12 @@ theorem localizationInjective_threeSpace :
   localizationInjective_of_subsingleton_topHomology subsingleton_integralHomology_three_threeSpace
 
 theorem existsFundamentalClassAt_sphereThree (o : TangentOrientationSection SphereThree) :
-    existsFundamentalClassAt o sphereThreeNorth :=
+    ThreeManifold.existsFundamentalClassAt o sphereThreeNorth :=
   (absoluteToRelative_punctured_threeSphere_bijective sphereThreeNorth).2
     (localOrientationClass o sphereThreeNorth)
 
 theorem not_exists_realizationAt_threeSpace_of_euclideanStandardSimplexClassGenerator
-    (hgen : euclideanStandardSimplexClassGenerator.{0})
+    (hgen : ThreeManifold.euclideanStandardSimplexClassGenerator.{0})
     (o : TangentOrientationSection ThreeSpace) :
     ¬ (∃ z : IntegralHomology ThreeSpace 3, ∀ x : ThreeSpace,
       absoluteToRelative ThreeSpace ({x}ᶜ) 3 z = localOrientationClass o x) := by

@@ -39,7 +39,7 @@ theorem unitCylinder_exists_short_connector (x y : SpatialNeckCylinder) :
     RiemannianMetricComplete.of_compact g
   have hD : (riemannianEDistOf g x.1 y.1).toReal ≤ Real.pi := by
     obtain ⟨L, c, hL, hc, hc0, hc1, hspeed⟩ :=
-      sphere2_exists_short_constant_speed_curve x.1 y.1
+      Metric.sphere2_exists_short_constant_speed_curve x.1 y.1
     have hlen : metricPathELength (I := 𝓡 2) g c 0 1 = ENNReal.ofReal L := by
       rw [metricPathELength_eq]
       have hcongr : (∫⁻ t in Ioo (0 : ℝ) 1, ENNReal.ofReal (Real.sqrt

@@ -20,7 +20,7 @@ theorem riemannianCurveLength_eq_zero_of_apply_eq_const
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) {a b : ℝ} {q : M}
-    (h : ∀ t ∈ Icc a b, γ t = q) : riemannianCurveLength g γ a b = 0 := by
+    (h : ∀ t ∈ Icc a b, γ t = q) : Geometry.Metric.CurveVariation.riemannianCurveLength g γ a b = 0 := by
   exact DifferentialGeometry.Geometry.riemannianCurveVariation_eq_zero_of_apply_eq_const g γ h
 
 namespace GeometricCutoffRecord
@@ -29,7 +29,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffPa
   (G : GeometricCutoffRecord H i parameters)
   (c : ConnectedComponents (H.stage i.succ).Carrier)
 
-theorem capPoint_mem_child (b : G.ChildBoundary c) (t : ThreeBall) :
+theorem capPoint_mem_child (b : G.ChildBoundary c) (t : Topology.Manifold.ThreeBall) :
     ConnectedComponents.mk ((G.static b.1).inclusion ((G.static b.1).witness.cap t) :
       (H.stage i.succ).Carrier) = c := by
   obtain ⟨q, hq, -⟩ := G.transition.childCap_mapsTo_child c ⟨b.1.1, b.2⟩ t
@@ -73,7 +73,7 @@ theorem tipCoordinate_negative (b : G.ChildBoundary c) :
     (G.static b.1).witness.tipCoordinate < 0 := by
   have h2 := (G.static b.1).witness.tipCoordinate_upper
   have h3 := parameters.fixed.collar_pos
-  have h4 : 0 < standardCapL := standardCapL_pos
+  have h4 : 0 < Geometry.Neck.StandardCap.standardCapL := standardCapL_pos
   linarith
 
 theorem radialZero_mem_closedCore (b : G.ChildBoundary c) (y : Sphere 2) :
@@ -744,7 +744,7 @@ theorem rfs_whole_parent_map_curveLength_eq_zero_of_mapsTo_compl
     {γ : ℝ → (G.Parent c).Carrier} {a b : ℝ}
     (hγ : ContinuousOn γ (Icc a b))
     (hmap : ∀ t ∈ Icc a b, γ t ∉ K.support.region) :
-    riemannianCurveLength (H.event i).outputMetric
+    Geometry.Metric.CurveVariation.riemannianCurveLength (H.event i).outputMetric
       (fun t => (K.canonicalWholeParentMap (γ t)).1) a b = 0 := by
   by_cases hab : a ≤ b
   · refine riemannianCurveLength_eq_zero_of_apply_eq_const _ _
@@ -800,10 +800,10 @@ def LocalTerminalLengthControl (f : C((G.Parent c).Carrier, (G.Child c).Carrier)
       (hparent : ∀ t, ConnectedComponents.mk (γ t).1 = G.transition.childParent c)
       (a b : ℝ), a ≤ b → ContinuousOn γ (Icc a b) →
       (∀ t ∈ Icc a b, (⟨(γ t).1, hparent t⟩ : (G.Parent c).Carrier) ∈ U) →
-      riemannianCurveLength (H.event i).terminal.metric γ a b ≠ ⊤ →
-      riemannianCurveLength (H.event i).outputMetric
+      Geometry.Metric.CurveVariation.riemannianCurveLength (H.event i).terminal.metric γ a b ≠ ⊤ →
+      Geometry.Metric.CurveVariation.riemannianCurveLength (H.event i).outputMetric
         (fun t => (f ⟨(γ t).1, hparent t⟩).1) a b ≤
-          riemannianCurveLength (H.event i).terminal.metric γ a b)
+          Geometry.Metric.CurveVariation.riemannianCurveLength (H.event i).terminal.metric γ a b)
 
 theorem rfs_whole_parent_map_localTerminalLengthControl_of_lipschitz
     (hf : ∀ (y z : (G.Parent c).Carrier),
@@ -819,7 +819,7 @@ theorem rfs_whole_parent_map_localTerminalLengthControl_of_lipschitz
       (K.support_terminal x hx),
     fun _ hy => hy, fun y _ z _ hy hz => hf y z hy hz, ?_⟩
   intro γ hparent a b hab hγ hU hlen
-  unfold riemannianCurveLength
+  unfold Geometry.Metric.CurveVariation.riemannianCurveLength
   refine iSup_le fun p => ?_
   refine le_trans (Finset.sum_le_sum fun k _ => ?_) (le_iSup (fun q : ℕ ×
     {u : ℕ → ℝ // Monotone u ∧ ∀ j, u j ∈ Icc a b} =>
@@ -860,7 +860,7 @@ theorem collarParameter_snd (b : G.ChildBoundary c)
     (K.collarParameter b w).1.1.2 = (w.2 : ℝ) :=
   congrArg (fun p : Sphere 2 × ℝ => p.2) (K.collarParameter_eq b w)
 
-theorem exists_collarParameter_collapse_eq_cap (b : G.ChildBoundary c) (x : ThreeBall) :
+theorem exists_collarParameter_collapse_eq_cap (b : G.ChildBoundary c) (x : Topology.Manifold.ThreeBall) :
     ∃ w : Sphere 2 × ↑(Icc (K.level b) 0),
       (K.localCollapse b (K.collarParameter b w)).1 =
         (G.static b.1).inclusion ((G.static b.1).witness.cap x) := by
@@ -870,7 +870,7 @@ theorem exists_collarParameter_collapse_eq_cap (b : G.ChildBoundary c) (x : Thre
     rw [(G.static b.1).witness.capChart_range]
     exact Set.mem_range_self x
   obtain ⟨x₀, hx₀⟩ := hmem
-  have hnorm_le : ‖x₀.1‖ ≤ standardCapL := by
+  have hnorm_le : ‖x₀.1‖ ≤ Geometry.Neck.StandardCap.standardCapL := by
     simpa [standardCapClosedCore, Metric.mem_closedBall, dist_eq_norm] using x₀.2
   by_cases hzero : x₀.1 = 0
   · refine ⟨((G.static b.1).neck.sphereMark,
@@ -992,18 +992,18 @@ theorem rfs_collapse_degree_of_lipschitz_and_degree
       riemannianEDistOf (H.event i).outputMetric (K.canonicalWholeParentMap y).1
         (K.canonicalWholeParentMap z).1 ≤
       riemannianEDistOf (H.event i).terminal.metric ⟨y.1, hy⟩ ⟨z.1, hz⟩)
-    (hclass : integralHomologyMap 3 K.canonicalWholeParentMap
-      (fundamentalClass (G.Parent c).orientation) =
-      fundamentalClass (G.Child c).orientation) :
+    (hclass : Topology.integralHomologyMap 3 K.canonicalWholeParentMap
+      (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+      Topology.ThreeManifold.fundamentalClass (G.Child c).orientation) :
     K.LocalTerminalLengthControl K.canonicalWholeParentMap ∧
     (∀ x ∉ K.support.region, ∃ U ∈ 𝓝 x, ∀ y ∈ U,
       K.canonicalWholeParentMap y = K.canonicalWholeParentMap x) ∧
     (∀ x : G.transition.ChildCore c,
       K.canonicalWholeParentMap (G.transition.childCoreIntoParent c x) =
         G.transition.childCoreInclusion c x) ∧
-    integralHomologyMap 3 K.canonicalWholeParentMap
-      (fundamentalClass (G.Parent c).orientation) =
-      fundamentalClass (G.Child c).orientation ∧
+    Topology.integralHomologyMap 3 K.canonicalWholeParentMap
+      (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+      Topology.ThreeManifold.fundamentalClass (G.Child c).orientation ∧
     Function.Surjective K.canonicalWholeParentMap := by
   obtain ⟨h1, h2, h3, h4⟩ := K.rfs_collapse_degree_of_local_inputs hlip K.rfs_collapse_cover
   exact ⟨h1, h2, h3, hclass, h4⟩
@@ -1012,30 +1012,30 @@ end ComparisonSupport
 
 theorem rfs_child_comparison_of_local_length_comparison
     (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c)
-    (hdegree : ∀ c, integralHomologyMap 3 (Kc c).canonicalWholeParentMap
-      (fundamentalClass (G.Parent c).orientation) =
-      fundamentalClass (G.Child c).orientation)
+    (hdegree : ∀ c, Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap
+      (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+      Topology.ThreeManifold.fundamentalClass (G.Child c).orientation)
     (hlocal : ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
       (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
       Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
       ∀ c, ∀ s ∈ Ioo s₀ (H.time i.succ), ∀ x ∈ (Kc c).support.region,
         ∃ U ∈ 𝓝 x, ∀ (a b : ℝ) (γ : ℝ → (G.Parent c).Carrier),
           a ≤ b → ContinuousOn γ (Icc a b) → MapsTo γ (Icc a b) U →
-          riemannianCurveLength ((H.stage i.castSucc).componentMetric
+          Geometry.Metric.CurveVariation.riemannianCurveLength ((H.stage i.castSucc).componentMetric
             ((H.event i).incoming.flow.base.metric s)
             (G.transition.childParent c)) γ a b ≠ ⊤ →
-          riemannianCurveLength
+          Geometry.Metric.CurveVariation.riemannianCurveLength
             ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
             (fun t => (Kc c).canonicalWholeParentMap (γ t)) a b ≤
-          ENNReal.ofReal (ell s) * riemannianCurveLength
+          ENNReal.ofReal (ell s) * Geometry.Metric.CurveVariation.riemannianCurveLength
             ((H.stage i.castSucc).componentMetric
               ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) γ a b) :
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
         C((G.Parent c).Carrier, (G.Child c).Carrier),
       (∀ c, ∃ K : G.ComparisonSupport c, f c = K.canonicalWholeParentMap) ∧
-      (∀ c, integralHomologyMap 3 (f c)
-          (fundamentalClass (G.Parent c).orientation) =
-        fundamentalClass (G.Child c).orientation) ∧
+      (∀ c, Topology.integralHomologyMap 3 (f c)
+          (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+        Topology.ThreeManifold.fundamentalClass (G.Child c).orientation) ∧
       ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
         (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
         Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
@@ -1057,9 +1057,9 @@ theorem rfs_child_comparison_of_local_length_comparison
   have hlocFull : ∀ x : (G.Parent c).Carrier, ∃ U ∈ 𝓝 x,
       ∀ (a b : ℝ) (γ : ℝ → (G.Parent c).Carrier),
         a ≤ b → ContinuousOn γ (Icc a b) → MapsTo γ (Icc a b) U →
-        riemannianCurveLength gs γ a b ≠ ⊤ →
-        riemannianCurveLength hc (fun t => (Kc c).canonicalWholeParentMap (γ t)) a b ≤
-          ENNReal.ofReal (ell s) * riemannianCurveLength gs γ a b := by
+        Geometry.Metric.CurveVariation.riemannianCurveLength gs γ a b ≠ ⊤ →
+        Geometry.Metric.CurveVariation.riemannianCurveLength hc (fun t => (Kc c).canonicalWholeParentMap (γ t)) a b ≤
+          ENNReal.ofReal (ell s) * Geometry.Metric.CurveVariation.riemannianCurveLength gs γ a b := by
     intro x
     by_cases hx : x ∈ (Kc c).support.region
     · obtain ⟨U, hU, hU'⟩ := hloc c s hs x hx
@@ -1085,14 +1085,14 @@ theorem rfs_child_comparison_of_local_length_comparison
   · have hlocCoe : ∀ x : (G.Parent c).Carrier, ∃ U ∈ 𝓝 x,
         ∀ (a b : ℝ) (γ : ℝ → (G.Parent c).Carrier),
           a ≤ b → ContinuousOn γ (Icc a b) → MapsTo γ (Icc a b) U →
-          riemannianCurveLength gs γ a b ≠ ⊤ →
-          riemannianCurveLength hc (fun t => (Kc c).canonicalWholeParentMap (γ t)) a b ≤
-            ↑(NNReal.mk (ell s) hL) * riemannianCurveLength gs γ a b :=
+          Geometry.Metric.CurveVariation.riemannianCurveLength gs γ a b ≠ ⊤ →
+          Geometry.Metric.CurveVariation.riemannianCurveLength hc (fun t => (Kc c).canonicalWholeParentMap (γ t)) a b ≤
+            ↑(NNReal.mk (ell s) hL) * Geometry.Metric.CurveVariation.riemannianCurveLength gs γ a b :=
       fun x => by
         obtain ⟨U, hU, hU'⟩ := hlocFull x
         exact ⟨U, hU, fun a b γ hab hγ hmap hfin => by
           simpa only [ENNReal.ofReal_eq_coe_nnreal hL] using hU' a b γ hab hγ hmap hfin⟩
-    have h := rfs_local_to_global_length_of_ne_top gs hc
+    have h := Geometry.Metric.CurveVariation.rfs_local_to_global_length_of_ne_top gs hc
       ((Kc c).canonicalWholeParentMap) (NNReal.mk (ell s) hL) hlocCoe hfin
     rwa [ENNReal.ofReal_eq_coe_nnreal hL]
 

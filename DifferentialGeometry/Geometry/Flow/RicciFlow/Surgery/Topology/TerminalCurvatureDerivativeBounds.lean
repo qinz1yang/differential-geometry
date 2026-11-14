@@ -147,7 +147,7 @@ theorem curvature_derivative_bound_on_closedBall_or_recent_static_cap
     (hcrossTime : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       s - θ / Q < H.time j.succ)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records j).static b).neck.scale / 2 ≤
           metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z))
     (hc : H.time first ≤ s - θ / Q) (htime : 6 * C * θ ≤ 1) :
@@ -160,7 +160,7 @@ theorem curvature_derivative_bound_on_closedBall_or_recent_static_cap
       ∃ y ∈ riemannianClosedBallOf L.metric x ((a + r) / Real.sqrt Q),
         ∃ (j : Fin H.eventCount), first ≤ j.castSucc ∧ ∃ (hl : j.succ ≤ last)
           (A : BackwardPointTrace H j.succ last hl y.val)
-          (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+          (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           ¬ Nonempty (BackwardPointTrace H first last hle y.val) ∧
           (H.event j).transition.trace.presentation ((H.event j).transition.trace.capping.cap b.val z) =
             Sum.inl (A.point j.succ le_rfl hl) ∧
@@ -225,7 +225,7 @@ theorem exists_uniform_canonical_cap_closedBall_curvature_derivative_bound
       (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, q₀ < G.flow.scalar t y →
         |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2) →
       ((records j).static b).neck.scale * (s - H.time j.succ) ≤ η →
-      ∀ (z : ThreeBall) (x : G.terminalRegularOpen)
+      ∀ (z : Topology.Manifold.ThreeBall) (x : G.terminalRegularOpen)
         (A : BackwardPointTrace H j.succ last hle x.val),
       A.point j.succ le_rfl hle = ((records j).static b).inclusion (((records j).static b).witness.cap z) →
       ∀ (Q Cscale d ρ : ℝ) (hQ : 0 < Q), 0 < Cscale →
@@ -323,7 +323,7 @@ theorem exists_uniform_terminal_closedBall_curvature_derivative_bound
         ∀ b : (H.event k).RetainedBoundaryIndex, ((records k).static b).hasCanonicalWindow) →
       (∀ k : Fin H.eventCount, first ≤ k.castSucc → k.succ ≤ last → ∀ b, (records k).delta b ≤ δ₀) →
       (∀ k : Fin H.eventCount, first ≤ k.castSucc → k.succ ≤ last →
-        ∀ (b : (H.event k).RetainedBoundaryIndex) (z : ThreeBall),
+        ∀ (b : (H.event k).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           ((records k).static b).neck.scale / 2 ≤
             metricScalarAt ((records k).static b).witness.metric (((records k).static b).witness.cap z)) →
       ∀ a₀ : ℝ,
@@ -442,7 +442,7 @@ theorem exists_uniform_terminal_closedBall_curvature_derivative_bound_of_initial
     hcanonical hδ hrad hroom hcrossTime
   obtain ⟨hfixed, hlower, hscale⟩ := hscales H hH parameters hpc records
   have hcap : ∀ k : Fin H.eventCount, first ≤ k.castSucc → k.succ ≤ last →
-      ∀ (b : (H.event k).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (H.event k).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records k).static b).neck.scale / 2 ≤
           metricScalarAt ((records k).static b).witness.metric (((records k).static b).witness.cap z) := by
     intro k hf hl b z

@@ -12,7 +12,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.CheegerGromovCompactness
@@ -42,7 +41,7 @@ private theorem pointedMaps_eventually_fixedDomain_metric_bound
       ∃ hf : IsSmoothEmbedding J I ∞ f,
         (∀ x : U, f x = Phi.map i (e x.val)) ∧
         ∀ x : U, ∀ a : ℕ, a ≤ p →
-          metricDerivNorm a (immersionInducedMetric (X.obj (subseq i)).metric hf.isImmersion)
+          metricDerivNorm a (Geometry.Metric.immersionInducedMetric (X.obj (subseq i)).metric hf.isImmersion)
             ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen U)
             ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen U) x < eta := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
@@ -66,12 +65,12 @@ private theorem pointedMaps_eventually_fixedDomain_metric_bound
   intro x a ha
   have hb := (derivNorm_le_sup hcompact ha D.pullbackMetric D.limitMetric D.referenceMetric
     (x := ⟨e x.val, hU ⟨x.val,x.property,rfl⟩⟩) (by exact ⟨x.val,hUB x.property,rfl⟩)).trans_lt hsup
-  have heq := metricDerivNorm_fixedDomainPullback e U (metricSourceOpenSubset Phi i) hU
+  have heq := Geometry.Metric.Convergence.metricDerivNorm_fixedDomainPullback e U (metricSourceOpenSubset Phi i) hU
     D.pullbackMetric D.limitMetric D.referenceMetric a x
   rw [canonicalSource_fixedDomain_pullback_eq_induced Phi e U i hU] at heq
-  have hlim : fixedDomainPullbackMetric e U (metricSourceOpenSubset Phi i) hU D.limitMetric =
+  have hlim : Geometry.Metric.Convergence.fixedDomainPullbackMetric e U (metricSourceOpenSubset Phi i) hU D.limitMetric =
       (Diffeomorph.pullbackMetricCross L.metric e).restrictOpen U :=
-    fixedDomainPullbackMetric_restrict e U (metricSourceOpenSubset Phi i) hU L.metric
+    Geometry.Metric.Convergence.fixedDomainPullbackMetric_restrict e U (metricSourceOpenSubset Phi i) hU L.metric
   have href : D.referenceMetric = D.limitMetric := rfl
   rw [href,hlim] at heq
   exact heq.trans_lt hb
@@ -198,7 +197,7 @@ theorem exists_eventually_fixed_domain_diffeomorph_capturing_balls
   have hdist (x : L.M) (hx : x ∈ riemannianClosedBallOf L.metric z A) :
       riemannianEDistOf (X.obj (subseq i)).metric (Phi.map i z) (Phi.map i x) ≤
         ENNReal.ofReal (2 * A) := by
-    have hd := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
+    have hd := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
       L.metric (X.obj (subseq i)).metric (Phi.partialDiffeomorph i) z z x hA
       (by linarith : 3 * A < R) (by norm_num : (0 : ℝ) < 2) hi.1
       (fun y hy v => by

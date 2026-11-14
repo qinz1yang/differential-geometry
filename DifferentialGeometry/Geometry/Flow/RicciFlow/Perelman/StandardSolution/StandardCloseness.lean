@@ -57,7 +57,7 @@ private theorem edist_embedding_le_of_lt_modelRadius {eps kappa : ℝ} {x : M} {
   have hy' : riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y <
       ENNReal.ofReal (modelRadius eps) :=
     lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hρ)
-  have hmap := Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+  have hmap := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
     (W.model.S.base.metric 0) (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) W.embedding
     W.model.basepoint y hR hL hsource hupper hy'
   rw [W.base_map] at hmap
@@ -119,7 +119,7 @@ section WindowConvergence
 
 private theorem exists_standard_time_lipschitz {Θ : ℝ} (hΘ0 : 0 ≤ Θ) (hΘ : Θ < 1) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ Q : StandardSolution, ∀ i ≤ 2, ∀ s ∈ Icc 0 Θ, ∀ t ∈ Icc 0 Θ,
-      ∀ x : ThreeSpace, metricDerivNorm i (Q.val.metric s) (Q.val.metric t) StandardCap.metric x ≤
+      ∀ x : ThreeSpace, metricDerivNorm i (Q.val.metric s) (Q.val.metric t) Geometry.Neck.StandardCap.metric x ≤
         L * |s - t| := by
   have hlt : ENNReal.ofReal Θ < uniformStandardLifetime := by
     rw [uniformStandardLifetime_eq_one]
@@ -138,12 +138,12 @@ theorem StandardSolution.tendsto_scalar_of_close {Θ D T₀ : ℝ} (hΘ : Θ < 1
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc 0 Θ,
         metricDerivNormSupOn K p (((Q i).val.metric t).restrictOpen (standardCapWindow D))
           ((Q'.val.metric t).restrictOpen (standardCapWindow D))
-          (StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
     {T : ℕ → ℝ} (hTΘ : ∀ n, T n ∈ Icc 0 Θ) (hT : Tendsto T atTop (𝓝 T₀))
     {g : ℕ → SmoothRiemannianMetric (𝓡 3) (standardCapWindow D)}
     (hclose : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ i ≤ p, ∀ v : standardCapWindow D,
       metricDerivNorm i (g n) (((Q n).val.metric (T n)).restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D)) v < e)
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e)
     {z : ℕ → standardCapWindow D} {z₀ : standardCapWindow D} (hz : Tendsto z atTop (𝓝 z₀)) :
     Tendsto (fun n => metricScalarAt (g n) (z n)) atTop
       (𝓝 (metricScalarAt (Q'.val.metric T₀) z₀.val)) := by
@@ -151,7 +151,7 @@ theorem StandardSolution.tendsto_scalar_of_close {Θ D T₀ : ℝ} (hΘ : Θ < 1
   obtain ⟨L, hL, hlip⟩ := exists_standard_time_lipschitz (hT₀.1.trans hT₀.2) hΘ
   rw [← metricScalarAt_restrictOpen (Q'.val.metric T₀) (standardCapWindow D) z₀]
   refine tendsto_metricScalarAt_of_metricDerivNormSupOn
-    (R := StandardCap.metric.restrictOpen (standardCapWindow D)) (fun K hK e he => ?_) hz
+    (R := Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) (fun K hK e he => ?_) hz
   obtain ⟨j, hj⟩ := hQ K hK 2 (e / 4) (by positivity)
   have hδ : 0 < e / (4 * (L + 1)) := by positivity
   have hsmall : ∀ᶠ n in atTop, |T n - T₀| < e / (4 * (L + 1)) := by
@@ -171,18 +171,18 @@ theorem StandardSolution.tendsto_scalar_of_close {Θ D T₀ : ℝ} (hΘ : Θ < 1
   have h2 := (derivNorm_le_sup hK hi _ _ _ hv).trans (hj n hnj (T n) (hTΘ n)).le
   have h3 : metricDerivNorm i ((Q'.val.metric (T n)).restrictOpen (standardCapWindow D))
       ((Q'.val.metric T₀).restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) v ≤ e / 4 := by
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v ≤ e / 4 := by
     rw [metricDerivNorm_restrictOpen]
     exact (hlip Q' i hi _ (hTΘ n) _ hT₀ v.val).trans hLs
   have t1 := metricDerivNorm_triangle i (g n)
     (((Q n).val.metric (T n)).restrictOpen (standardCapWindow D))
     ((Q'.val.metric T₀).restrictOpen (standardCapWindow D))
-    (StandardCap.metric.restrictOpen (standardCapWindow D)) v
+    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v
   have t2 := metricDerivNorm_triangle i
     (((Q n).val.metric (T n)).restrictOpen (standardCapWindow D))
     ((Q'.val.metric (T n)).restrictOpen (standardCapWindow D))
     ((Q'.val.metric T₀).restrictOpen (standardCapWindow D))
-    (StandardCap.metric.restrictOpen (standardCapWindow D)) v
+    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v
   linarith
 
 end WindowConvergence
@@ -213,7 +213,7 @@ private theorem image_subset_standardCapWindow {Q : StandardSolution} {T₀ : �
       (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀) x 0)
     {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
     (hΛ : ∀ y (v : TangentSpace (𝓡 3) y),
-      Λ⁻¹ * StandardCap.metric.inner y v v ≤ (Q.val.metric T₀).inner y v v)
+      Λ⁻¹ * Geometry.Neck.StandardCap.metric.inner y v v ≤ (Q.val.metric T₀).inner y v v)
     (hR : 1 ≤ Q.val.toSolutionOn.scalar T₀ x) {r D : ℝ} (hx : ‖x‖ ≤ r)
     (hD : r + 2 * (modelRadius δ + 1) * Real.sqrt Λ ≤ D) :
     W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
@@ -235,9 +235,9 @@ private theorem image_subset_standardCapWindow {Q : StandardSolution} {T₀ : �
   rw [ht, DifferentialGeometry.edistOf_scale, DifferentialGeometry.edistOf_scale,
     Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at h1
   have hΛ0 : 0 < Λ⁻¹ := inv_pos.mpr (by linarith)
-  have h2 := DifferentialGeometry.le_edistOf_of_quad StandardCap.metric (Q.val.metric T₀) hΛ0
+  have h2 := DifferentialGeometry.le_edistOf_of_quad Geometry.Neck.StandardCap.metric (Q.val.metric T₀) hΛ0
     hΛ x (W.embedding y)
-  have h3 := StandardCap.radial_difference_le_edist x (W.embedding y)
+  have h3 := Geometry.Neck.StandardCap.radial_difference_le_edist x (W.embedding y)
   set u := |‖W.embedding y‖ - ‖x‖|
   set a := Real.sqrt ((parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀).scalar 0 x)
   set b := Real.sqrt Λ⁻¹
@@ -309,7 +309,7 @@ theorem StandardSolution.exists_strict_oriented_witness
       OrientedWitness Q.val.toSolutionOn o (δ / 4) standardModelKappa x.val T₀)
     (hR1 : 1 ≤ Q.val.toSolutionOn.scalar T₀ x.val) (hΛ1 : 1 ≤ Λ)
     (hΛ : ∀ y (v : TangentSpace (𝓡 3) y),
-      Λ⁻¹ * StandardCap.metric.inner y v v ≤ (Q.val.metric T₀).inner y v v)
+      Λ⁻¹ * Geometry.Neck.StandardCap.metric.inner y v v ≤ (Q.val.metric T₀).inner y v v)
     (hx : ‖x.val‖ ≤ r) (hD : r + 2 * (modelRadius δ + 1) * Real.sqrt Λ ≤ D) :
     ∃ W : WindowedModelWitness δ standardModelKappa
         (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀mem) x.val 0,

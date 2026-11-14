@@ -170,7 +170,7 @@ theorem eventually_spatialNeck_inverse_transport_of_mem_closedBall
   have hba : neckModelTolerance alpha < alpha :=
     (neckModelTolerance_le_smallness alpha).trans_lt
       (backgroundJetSmallness_ceil_lt_self _ ha hsmall)
-  obtain ⟨R, hR, hneck⟩ := exists_uniform_spatial_neck_image_radius
+  obtain ⟨R, hR, hneck⟩ := Geometry.Neck.exists_uniform_spatial_neck_image_radius
     (neckModelTolerance_pos ha) hba
   have hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric := by
     intro k

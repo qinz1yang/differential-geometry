@@ -276,7 +276,7 @@ theorem RetainedCoreHistory.slice_dichotomy_short_both
               metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) ∧
+                (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) ∧
     (∀ (K : RetainedCoreHistory.{u}) {p : CutoffParameters} (T₀ : ℝ)
       (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
         GeometricCutoffRecord K.toHistory i p),
@@ -363,7 +363,7 @@ theorem RetainedCoreHistory.slice_dichotomy_short_both
               metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) := by
+                (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) := by
   obtain ⟨Cbirth, hCbirth, hCWP⟩ := Topology.RetainedCoreHistory.capWindow_branch_late_both.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity

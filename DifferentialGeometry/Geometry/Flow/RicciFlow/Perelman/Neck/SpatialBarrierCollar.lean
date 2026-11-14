@@ -68,7 +68,7 @@ theorem exists_spatial_neck_half_collar_cover_tolerance :
                 {z : Cylinder | 0 < ν * (z.2 - a j) ∧ ν * (z.2 - a j) < 1 / 8} ∧
               ∀ r : ℝ, 0 < r → ∃ w : Sphere 2, ∃ t ∈ Ioo (0 : ℝ) r,
                 (nk j).map (w, a j + ν * t) ∈ V := by
-  obtain ⟨eta, heta, hthin⟩ := exists_spatial_neck_thin_level_slab_tolerance.{u}
+  obtain ⟨eta, heta, hthin⟩ := Geometry.Neck.exists_spatial_neck_thin_level_slab_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g ι p nk a s ha i hi q d hd hx V
   let B : Set M := ⋃ j ∈ s, range (fun w : Sphere 2 => (nk j).map (w, a j))

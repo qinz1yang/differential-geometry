@@ -21,7 +21,7 @@ theorem exists_scalar_normalized_marked_window_limit
     {N : ℕ} (hN : 2 ≤ N)
     (g : ℕ → SmoothRiemannianMetric ThreeModel (standardCapWindow D))
     (hconv : MetricCPConvergenceOn {z : standardCapWindow D | ‖z.val‖ ≤ r} N g
-      (metric.restrictOpen (standardCapWindow D)) (metric.restrictOpen (standardCapWindow D)))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)))
     (u : ℕ → standardCapWindow D) (hu : ∀ n, ‖(u n).val‖ ≤ transitionEnd)
     (M : ℕ → Type v) [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace ThreeSpace (M n)]
     [∀ n, IsManifold ThreeModel ∞ (M n)] [∀ n, T2Space (M n)]
@@ -35,20 +35,20 @@ theorem exists_scalar_normalized_marked_window_limit
         (mfderiv ThreeModel ThreeModel (Phi n) z v) (mfderiv ThreeModel ThreeModel (Phi n) z w)) :
     ∃ (phi : ℕ → ℕ) (z : standardCapWindow D), StrictMono phi ∧
       ‖z.val‖ ≤ transitionEnd ∧ Tendsto (u ∘ phi) atTop (𝓝 z) ∧
-      ∃ hlim : 1 ≤ metricScalarAt metric z.val,
+      ∃ hlim : 1 ≤ metricScalarAt Geometry.Neck.StandardCap.metric z.val,
       Tendsto (fun n => metricScalarAt (h (phi n)) (x (phi n)) / q (phi n)) atTop
-        (𝓝 (metricScalarAt metric z.val)) ∧
+        (𝓝 (metricScalarAt Geometry.Neck.StandardCap.metric z.val)) ∧
       ∃ hR : ∀ n, 0 < metricScalarAt (h (phi n)) (x (phi n)),
         MetricCPConvergenceOn {y : standardCapWindow D | ‖y.val‖ ≤ r} N
           (fun n => localPullMetric
             (scaleMetric (metricScalarAt (h (phi n)) (x (phi n))) (hR n) (h (phi n)))
             (Phi (phi n)) (hPhi (phi n)))
-          (scaleMetric (metricScalarAt metric z.val) (lt_of_lt_of_le zero_lt_one hlim)
-            (metric.restrictOpen (standardCapWindow D)))
-          (scaleMetric (metricScalarAt metric z.val) (lt_of_lt_of_le zero_lt_one hlim)
-            (metric.restrictOpen (standardCapWindow D))) := by
+          (scaleMetric (metricScalarAt Geometry.Neck.StandardCap.metric z.val) (lt_of_lt_of_le zero_lt_one hlim)
+            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)))
+          (scaleMetric (metricScalarAt Geometry.Neck.StandardCap.metric z.val) (lt_of_lt_of_le zero_lt_one hlim)
+            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))) := by
   classical
-  let gRef := metric.restrictOpen (standardCapWindow D)
+  let gRef := Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)
   let K : Set (standardCapWindow D) := {y | ‖y.val‖ ≤ r}
   have hK : IsCompact K := by
     have hc : IsCompact {z : ThreeSpace | ‖z‖ ≤ r} := by
@@ -97,8 +97,8 @@ theorem exists_scalar_normalized_marked_window_limit
     rw [scaleMetric_inner, hmetric (ind n), localPullMetric_inner, scaleMetric_inner,
       scaleMetric_inner, hscalarEq]
     field_simp [(hq (ind n)).ne']
-  have hlimAmbient : metricScalarAt gRef z = metricScalarAt metric z.val :=
-    metricScalarAt_restrictOpen metric (standardCapWindow D) z
+  have hlimAmbient : metricScalarAt gRef z = metricScalarAt Geometry.Neck.StandardCap.metric z.val :=
+    metricScalarAt_restrictOpen Geometry.Neck.StandardCap.metric (standardCapWindow D) z
   refine ⟨ind, z, hind, hz, hmarklim', hlimAmbient ▸ hlim, ?_, hR, ?_⟩
   · simpa only [hscalarEq, hlimAmbient] using hscalarlim'
   · simpa only [hnormalEq, hlimAmbient] using hnorm

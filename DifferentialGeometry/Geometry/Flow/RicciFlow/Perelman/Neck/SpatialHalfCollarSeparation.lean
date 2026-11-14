@@ -150,7 +150,7 @@ theorem exists_spatial_neck_disjoint_half_collars_tolerance :
               (nk₀.map '' {z : Cylinder | 0 ≤ ν₀ * (z.2 - a) ∧ ν₀ * (z.2 - a) ≤ 1 / 8})
               (nk₁.map '' {z : Cylinder | 0 ≤ ν₁ * (z.2 - b) ∧ ν₁ * (z.2 - b) ≤ 1 / 8}) := by
   obtain ⟨eta₀, heta₀, havoid⟩ := exists_spatial_neck_half_collar_avoids_sphere_tolerance.{u}
-  obtain ⟨eta₁, heta₁, hslab⟩ := exists_spatial_neck_level_slab_tolerance.{u}
+  obtain ⟨eta₁, heta₁, hslab⟩ := Geometry.Neck.exists_spatial_neck_level_slab_tolerance.{u}
   refine ⟨min eta₀ eta₁, lt_min heta₀ heta₁, ?_⟩
   intro eps heps M _ _ _ _ g p₀ p₁ nk₀ nk₁ a b ν₀ ν₁ A
     ha hb hν₀ hν₁ hA₀ hA₁ hdisjoint V hV hlow hVavoid hgerm₀ hgerm₁

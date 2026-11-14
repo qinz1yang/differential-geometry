@@ -53,7 +53,7 @@ theorem ProjectivePresentation.exists_realProjectiveThree_diffeomorph
     change hf.homeomorph (e (hq.homeomorph.symm (q a))) = f a
     rw [← ha, hq.homeomorph.symm_apply_apply]
     rfl
-  obtain ⟨D, hD⟩ := KappaSolutions.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
+  obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
     q (realProjectiveSpaceQuotientMap_isLocalDiffeomorph (n := 3)) realProjectiveSpaceQuotientMap_surjective
     f pr.isLocalDiffeomorph d hd
   exact ⟨D, fun a => (congrFun hD (realProjectiveSpaceQuotientMap a)).trans (hd a)⟩

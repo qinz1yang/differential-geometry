@@ -134,7 +134,7 @@ theorem standardNeckCutCapTransition_nondegenerate (h : StandardNeckCutCapInputs
         (standardNeckCutCapTransition h).trace.tubes.boundarySphere (PUnit.unit, true) :=
   standardNeckCutCap_nondegenerate
 
-theorem standardNeckCapping_cap_false_apply (y : ThreeBall) :
+theorem standardNeckCapping_cap_false_apply (y : Topology.Manifold.ThreeBall) :
     standardNeckCapping.cap (PUnit.unit, false) y = Sum.inl (standardNeckCapFun false y) := by
   rw [← standardNeckCapSum_false_apply y]
   rfl
@@ -160,15 +160,15 @@ theorem not_orientation_map_eq_of_sphereOutwardDeterminant_not_pos
     exact heq
   exact hframe ((sphereOrientation_characterization 3 (by decide) _ _).mp hb)
 
-theorem threeBall_isInteriorPoint_zero : (𝓡∂ 3).IsInteriorPoint (0 : ThreeBall) := by
+theorem threeBall_isInteriorPoint_zero : (𝓡∂ 3).IsInteriorPoint (0 : Topology.Manifold.ThreeBall) := by
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
   intro h
-  have hb : (0 : ThreeBall) ∈ (𝓡∂ 3).boundary ThreeBall := h
+  have hb : (0 : Topology.Manifold.ThreeBall) ∈ (𝓡∂ 3).boundary Topology.Manifold.ThreeBall := h
   rw [threeBall_boundary_eq_sphere] at hb
   obtain ⟨y, hy⟩ := hb
   have hy1 : (y : ThreeSpace) = 0 := by
-    have h2 := congrArg (fun z : ThreeBall => (z : ThreeSpace)) hy
-    simp only [sphereToThreeBall, ContinuousMap.coe_mk] at h2
+    have h2 := congrArg (fun z : Topology.Manifold.ThreeBall => (z : ThreeSpace)) hy
+    simp only [Topology.Manifold.sphereToThreeBall, ContinuousMap.coe_mk] at h2
     simpa using h2
   have hy2 : ‖(y : ThreeSpace)‖ = 1 := by
     simpa only [Metric.mem_sphere, dist_eq_norm, sub_zero] using y.2

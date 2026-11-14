@@ -38,7 +38,7 @@ theorem eventually_orientedWitness_of_strict_standard_witness
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc 0 Θ,
         metricDerivNormSupOn K p (((Q i).val.metric t).restrictOpen (standardCapWindow D))
           ((Q'.val.metric t).restrictOpen (standardCapWindow D))
-          (StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
     {T T' : ℕ → ℝ} (hT' : ∀ n, 0 ≤ T' n)
     (S : ∀ n, SolutionOn (I := ThreeSpaceModel) (M := standardCapWindow D)
       (RealTimeInterval.closed 0 (T' n) (hT' n)))
@@ -47,7 +47,7 @@ theorem eventually_orientedWitness_of_strict_standard_witness
     (hclose : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ Icc 0 (T' n), ∀ i ≤ p,
       ∀ v : standardCapWindow D, metricDerivNorm i ((S n).base.metric τ)
         (((Q n).val.metric τ).restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D)) v < e)
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e)
     (hT : Tendsto T atTop (𝓝 T₀)) {z : ℕ → standardCapWindow D} {z₀ : standardCapWindow D}
     (hz : Tendsto z atTop (𝓝 z₀))
     (hT₀mem : T₀ ∈ Q'.val.domain)
@@ -170,7 +170,7 @@ theorem eventually_orientedWitness_of_strict_standard_witness
   have hclose' : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ Icc 0 (T n + μ), ∀ i ≤ p,
       ∀ v : standardCapWindow D, metricDerivNorm i ((S n).base.metric τ)
         (((Q n).val.metric τ).restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D)) v < e :=
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e :=
     fun p e he => (hclose p e he).mono fun n hn τ hτ => hn τ ⟨hτ.1, hτ.2.trans (hTμ n)⟩
   have hL5 := StandardSolution.eventually_shifted_window_metricDerivNormSupOn_lt
     (T₀ := T₀ + μ) hΘ (show 0 < T₀ - b by linarith only [hbT]) hQ
@@ -181,7 +181,7 @@ theorem eventually_orientedWitness_of_strict_standard_witness
         metricDerivNormSupOn K p ((S' n).base.metric τ)
           (((solutionOnRestrictOpen (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem)
             (standardCapWindow D)).timeRestrict (RealTimeInterval.closed (-b) μ hbμ)).base.metric
-              τ) (StandardCap.metric.restrictOpen (standardCapWindow D)) < e := by
+              τ) (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e := by
     intro K hK p e he
     filter_upwards [hL5 K hK p e he, hbev] with n hn hbn τ hτ
     have hτ' : τ ∈ Icc (-b) μ := hτ
@@ -205,7 +205,7 @@ theorem eventually_orientedWitness_of_strict_standard_witness
     rw [e1, e2]
     exact hn (T₀ + τ) ⟨by linarith only [hτ'.1], by linarith only [hτ'.2]⟩
   have hscalar := SolutionOn.tendsto_scalar_of_metricDerivNormSupOn
-    (StandardCap.metric.restrictOpen (standardCapWindow D)) hconv htime hz
+    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) hconv htime hz
   have hL4 := ((W.toRestrictOpen hU).timeRestrict (RealTimeInterval.closed (-b) μ hbμ) htime
     hwinR).eventually_strict_of_tendsto_flows hS₀ hS' hwindow
     (W.toRestrictOpen_strict hU hstrict) _ hconv hz hscalar
@@ -227,7 +227,7 @@ private theorem eventually_orientedWitness_of_standard_close
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc 0 Θ,
         metricDerivNormSupOn K p (((Q i).val.metric t).restrictOpen (standardCapWindow D))
           ((Q'.val.metric t).restrictOpen (standardCapWindow D))
-          (StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) < e)
     {T T' : ℕ → ℝ} (hT' : ∀ n, 0 ≤ T' n)
     (S : ∀ n, SolutionOn (I := ThreeSpaceModel) (M := standardCapWindow D)
       (RealTimeInterval.closed 0 (T' n) (hT' n)))
@@ -236,14 +236,14 @@ private theorem eventually_orientedWitness_of_standard_close
     (hclose : ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop, ∀ τ ∈ Icc 0 (T' n), ∀ i ≤ p,
       ∀ v : standardCapWindow D, metricDerivNorm i ((S n).base.metric τ)
         (((Q n).val.metric τ).restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D)) v < e)
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e)
     (hT : Tendsto T atTop (𝓝 T₀)) {z : ℕ → standardCapWindow D} {z₀ : standardCapWindow D}
     (hz : Tendsto z atTop (𝓝 z₀))
     (hwit : ∀ o : TangentOrientationSection ThreeSpace,
       OrientedWitness Q'.val.toSolutionOn o (δ / 4) standardModelKappa z₀.val T₀)
     (hT₀ : 0 < T₀) (hR1 : 1 ≤ Q'.val.toSolutionOn.scalar T₀ z₀.val) (hΛ1 : 1 ≤ Λ)
     (hΛ : ∀ y (v : TangentSpace (𝓡 3) y),
-      Λ⁻¹ * StandardCap.metric.inner y v v ≤ (Q'.val.metric T₀).inner y v v)
+      Λ⁻¹ * Geometry.Neck.StandardCap.metric.inner y v v ≤ (Q'.val.metric T₀).inner y v v)
     (hz₀ : ‖z₀.val‖ ≤ r) (hD : r + 2 * (modelRadius δ + 1) * Real.sqrt Λ ≤ D) :
     ∀ᶠ n in atTop, ∀ o : TangentOrientationSection (standardCapWindow D),
       OrientedWitness (S n) o δ standardModelKappa (z n) (T n) := by
@@ -269,7 +269,7 @@ theorem exists_uniform_orientedWitness_of_standard_close {δ : ℝ} (hδ : 0 < �
     (∀ τ ∈ Icc 0 T', ∀ i ≤ N, ∀ v : standardCapWindow D,
       metricDerivNorm i (S.base.metric τ)
         ((Q.val.metric τ).restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < e) →
     ∀ (o : TangentOrientationSection (standardCapWindow D)) (z : standardCapWindow D),
       ‖z.val‖ < r → τQ ≤ T * S.scalar T z →
       OrientedWitness S o δ standardModelKappa z T := by
@@ -284,7 +284,7 @@ theorem exists_uniform_orientedWitness_of_standard_close {δ : ℝ} (hδ : 0 < �
   obtain ⟨Λ, hΛ1, C, L, -, -, hstd⟩ :=
     standard_metric_bounds_on_shorter_windows (max Θ 0) K (le_max_right _ _) hK
   have hΛ : ∀ (Q : StandardSolution), ∀ t ∈ Icc 0 Θ, ∀ y (v : TangentSpace (𝓡 3) y),
-      Λ⁻¹ * StandardCap.metric.inner y v v ≤ (Q.val.metric t).inner y v v := by
+      Λ⁻¹ * Geometry.Neck.StandardCap.metric.inner y v v ≤ (Q.val.metric t).inner y v v := by
     intro Q t ht y v
     have h := (hstd Q.val (max Θ 0) (le_max_right _ _) le_rfl (hlife Q) (hRm Q)).1 t
       ⟨ht.1, ht.2.trans (le_max_left _ _)⟩
@@ -303,7 +303,7 @@ theorem exists_uniform_orientedWitness_of_standard_close {δ : ℝ} (hδ : 0 < �
       (∀ τ ∈ Icc 0 T', ∀ i ≤ n, ∀ v : standardCapWindow D,
         metricDerivNorm i (S.base.metric τ)
           ((Q.val.metric τ).restrictOpen (standardCapWindow D))
-          (StandardCap.metric.restrictOpen (standardCapWindow D)) v < 1 / ((n : ℝ) + 1)) ∧
+          (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) v < 1 / ((n : ℝ) + 1)) ∧
       ∃ (o : TangentOrientationSection (standardCapWindow D)) (z : standardCapWindow D),
         ‖z.val‖ < r ∧ τQ ≤ T * S.scalar T z ∧
           ¬ OrientedWitness S o δ standardModelKappa z T := by

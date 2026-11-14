@@ -199,7 +199,7 @@ theorem exists_diffeomorph_of_ball_complement_and_ball
       have hJz : J z = Q z := hJQ (hK1O1 hz)
       rw [← hzy, ← hJz]
       exact J.map_source' (by rw [hJsrc]; trivial)
-  let e := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.globalDiffeomorphOfUniv J hJsrc hJtarget
+  let e := Manifold.globalDiffeomorphOfUniv J hJsrc hJtarget
   have heP : EqOn e P K := fun z hz => hJP (hKO0 hz)
   refine ⟨e, heP, ?_, D, hDball, ?_, O0 ∩ P.source, hO0o.inter P.open_source,
     subset_inter hKO0 hP, inter_subset_right, fun z hz => hJP hz.1⟩

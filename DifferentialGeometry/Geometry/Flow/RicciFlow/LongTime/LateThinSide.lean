@@ -105,7 +105,7 @@ theorem exists_late_cut_family_thin
             ((realDec B base level two_le slices htimes hball j C).component i).Carrier ≠ ∅ →
         Nonempty (NearlyCuspidalBoundary
           ((realDec B base level two_le slices htimes hball j C).component i)
-          (cutMetric ((slices j).componentMetric C)
+          (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
             (realDec B base level two_le slices htimes hball j C) i) (K + 4) w))
     (hAmbS : ∀ w : ℝ, 0 < w → ∃ N : ℕ, ∀ j (hj : ⌈B.start⌉₊ ≤ j), N ≤ j →
       ∀ C (i : Fin (realDec B base level two_le slices htimes hball j C).components.count),
@@ -124,7 +124,7 @@ theorem exists_late_cut_family_thin
         ∀ p : ((realDec B base level two_le slices htimes hball j C).component i).Carrier,
           ENNReal.ofReal 10 <
             distanceToBoundary ((realDec B base level two_le slices htimes hball j C).component i)
-              (cutMetric ((slices j).componentMetric C)
+              (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
                 (realDec B base level two_le slices htimes hball j C) i) p →
           volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
             (cutPieceMap (realDec B base level two_le slices htimes hball j C) i p)) :
@@ -135,9 +135,9 @@ theorem exists_late_cut_family_thin
       ¬ (((realDec B base level two_le slices htimes hball j C).component i).model.boundary
             ((realDec B base level two_le slices htimes hball j C).component i).Carrier = ∅ ∧
           DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow
-            (cutMetric ((slices j).componentMetric C)
+            (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
               (realDec B base level two_le slices htimes hball j C) i) 0) ∧
-        ∀ p, curvatureRadius (cutMetric ((slices j).componentMetric C)
+        ∀ p, curvatureRadius (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
           (realDec B base level two_le slices htimes hball j C) i) p ≠ ⊤)
     (fun _ _ _ _ hi => hi.2) ?_
   intro w hw _
@@ -153,20 +153,20 @@ theorem exists_late_cut_family_thin
   by_cases hcn : ((realDec B base level two_le slices htimes hball j C).component i).model.boundary
         ((realDec B base level two_le slices htimes hball j C).component i).Carrier = ∅ ∧
       DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow
-        (cutMetric ((slices j).componentMetric C)
+        (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
           (realDec B base level two_le slices htimes hball j C) i) 0
   · exact Or.inr ⟨fun h => h.1 hcn, hcn.1, hcn.2⟩
-  · have hfin : ∀ p, curvatureRadius (cutMetric ((slices j).componentMetric C)
+  · have hfin : ∀ p, curvatureRadius (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
         (realDec B base level two_le slices htimes hball j C) i) p ≠ ⊤ := by
       by_cases hsec : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow
-          (cutMetric ((slices j).componentMetric C)
+          (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
             (realDec B base level two_le slices htimes hball j C) i) 0
       · obtain ⟨B₀⟩ := h₁ j hj hN1 C i hnc (fun hb => hcn ⟨hb, hsec⟩)
         obtain ⟨q, hq⟩ := hNP _ _ B₀
         exact fun p htop => hq (((curvatureRadius_eq_top_iff p).mp htop q).mono (by norm_num))
       · exact fun p htop => hsec ((curvatureRadius_eq_top_iff p).mp htop)
     exact Or.inl ⟨⟨hcn, hfin⟩, hasThinVolumeGeometry_of_piece _ _ i _
-      (isInducedCutMetric_cutMetric _ _ i) K w hG2 hfin (h₁ j hj hN1 C i hnc)
+      (Geometry.Metric.Pullback.isInducedCutMetric_cutMetric _ _ i) K w hG2 hfin (h₁ j hj hN1 C i hnc)
       (h₂ j hj hN2 C i hnc) (h₃ j hj hN3 C i hnc)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

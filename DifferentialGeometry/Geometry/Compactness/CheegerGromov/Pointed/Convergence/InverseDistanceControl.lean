@@ -64,12 +64,12 @@ theorem inverse_distance_control_on_buffered_metric_ball
   have hconfined : ∀ y ∈ riemannianClosedBallOf (I := I) g (F p) rho,
       y ∈ F.target ∧ F.symm y ∈ riemannianClosedBallOf (I := I) h p (L * rho) := by
     intro y hy
-    have htarget := (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.inverse_mem_closedBall_of_metric_lower
+    have htarget := (Geometry.Metric.Comparison.inverse_mem_closedBall_of_metric_lower
       h g F p hR hLpos hrCapture hcpt hsource hlower y hy).1
     have hyshort : riemannianEDistOf (I := I) g (F p) y <
         ENNReal.ofReal (3 * rho + 1) := by
       exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hbpos).2 (by linarith))
-    have hcenter := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_symm_le_of_metric_lower_on_compact_ball
+    have hcenter := Geometry.Metric.Comparison.edistOf_symm_le_of_metric_lower_on_compact_ball
       h g F p hR hLpos hbpos hcapture hcpt hsource hlower y hyshort
     refine ⟨htarget, ?_⟩
     calc
@@ -79,9 +79,9 @@ theorem inverse_distance_control_on_buffered_metric_ball
       _ = ENNReal.ofReal (L * rho) := (ENNReal.ofReal_mul hLpos.le).symm
   refine ⟨hconfined, ?_⟩
   intro y hy z hz
-  refine ⟨DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_symm_pair_le_of_metric_lower_on_compact_ball
+  refine ⟨Geometry.Metric.Comparison.edistOf_symm_pair_le_of_metric_lower_on_compact_ball
     h g F p hR hLpos hrho hbuffer hcapture hcpt hsource hlower y z hy hz, ?_⟩
-  have hforward := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
+  have hforward := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
     h g F p (F.symm y) (F.symm z) (mul_nonneg hLpos.le hrho)
     (by nlinarith : 3 * (L * rho) < L * (3 * rho + 2)) hLpos hsource hupper
     (hconfined y hy).2 (hconfined z hz).2

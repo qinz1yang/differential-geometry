@@ -46,19 +46,19 @@ theorem exists_discardedCap_model_collar_of_projective_cap_cover
     (hcover : B '' closedBall (0 : ThreeSpace) 1 ∪ F '' (b '' ball (0 : ThreeSpace) 1)ᶜ = univ)
     (boundary : E.trace.tubes.Boundary) (hdiscarded : E.trace.capDiscarded boundary)
     (hcomponent : ConnectedComponents.mk
-      (E.trace.discardedCap boundary hdiscarded (0 : ThreeBall)) = component)
+      (E.trace.discardedCap boundary hdiscarded (0 : Manifold.ThreeBall)) = component)
     (c : SmoothTwoSidedCollar (𝓡 2) ThreeModel
-      (fun z : Sphere 2 => E.trace.discardedCap boundary hdiscarded (sphereToThreeBall z)))
-    (capSide : {q : Sphere 2 × symmetricOpenInterval c.radius // q.2.val ≤ 0} → ThreeBall)
+      (fun z : Sphere 2 => E.trace.discardedCap boundary hdiscarded (Manifold.sphereToThreeBall z)))
+    (capSide : {q : Sphere 2 × symmetricOpenInterval c.radius // q.2.val ≤ 0} → Manifold.ThreeBall)
     (hcap : ∀ q (hq : q.2.val ≤ 0),
       c.toFun q = E.trace.discardedCap boundary hdiscarded (capSide ⟨q,hq⟩)) :
-    let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+    let : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := E.ballCharts
     (∃ (e : (D.toClosedOrientedManifold.component component).Carrier ≃ₘ⟮ThreeModel,ThreeModel⟯ S3)
       (a : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace S3 ∞)
-      (fCap : C(ThreeBall,S3)) (profile : C(Sphere 2 × symmetricOpenInterval c.radius,S3)),
+      (fCap : C(Manifold.ThreeBall,S3)) (profile : C(Sphere 2 × symmetricOpenInterval c.radius,S3)),
       a.source = univ ∧ IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ fCap ∧
-      (∀ x : ThreeBall, (e.symm (fCap x)).val = E.trace.discardedCap boundary hdiscarded x) ∧
-      (∀ z : Sphere 2, (e.symm (fCap (sphereToThreeBall z))).val =
+      (∀ x : Manifold.ThreeBall, (e.symm (fCap x)).val = E.trace.discardedCap boundary hdiscarded x) ∧
+      (∀ z : Sphere 2, (e.symm (fCap (Manifold.sphereToThreeBall z))).val =
         E.trace.discardedCoreInclusion
           ⟨E.trace.tubes.coreBoundarySphere boundary (E.trace.capping.attaching boundary z),
             E.trace.capDiscarded_coreBoundarySphere_not_mem_retainedCore boundary hdiscarded _⟩) ∧
@@ -71,14 +71,14 @@ theorem exists_discardedCap_model_collar_of_projective_cap_cover
     ∃ (e : (D.toClosedOrientedManifold.component component).Carrier ≃ₘ⟮ThreeModel,ThreeModel⟯ Z)
       (G : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace Z ∞)
       (R : ThreeSpace ≃ₘ[ℝ] ThreeSpace)
-      (fCap : C(ThreeBall,Z)) (profile : C(Sphere 2 × symmetricOpenInterval c.radius,Z)),
+      (fCap : C(Manifold.ThreeBall,Z)) (profile : C(Sphere 2 × symmetricOpenInterval c.radius,Z)),
       closedBall (0 : ThreeSpace) 1 ⊆ G.source ∧
       (G '' ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source ∧
       R '' closedBall (0 : ThreeSpace) 1 = closedBall (0 : ThreeSpace) 1 ∧
       (∀ z ∈ closedBall (0 : ThreeSpace) 1, e (B (R z)) = G z) ∧
       IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ fCap ∧
-      (∀ x : ThreeBall, (e.symm (fCap x)).val = E.trace.discardedCap boundary hdiscarded x) ∧
-      (∀ z : Sphere 2, (e.symm (fCap (sphereToThreeBall z))).val =
+      (∀ x : Manifold.ThreeBall, (e.symm (fCap x)).val = E.trace.discardedCap boundary hdiscarded x) ∧
+      (∀ z : Sphere 2, (e.symm (fCap (Manifold.sphereToThreeBall z))).val =
         E.trace.discardedCoreInclusion
           ⟨E.trace.tubes.coreBoundarySphere boundary (E.trace.capping.attaching boundary z),
             E.trace.capDiscarded_coreBoundarySphere_not_mem_retainedCore boundary hdiscarded _⟩) ∧
@@ -89,7 +89,7 @@ theorem exists_discardedCap_model_collar_of_projective_cap_cover
       e '' (B '' ball (0 : ThreeSpace) 1) = G '' ball (0 : ThreeSpace) 1 ∧
       ∃ U : Set Z, IsOpen U ∧ (G '' ball (0 : ThreeSpace) 1)ᶜ ⊆ U ∧
         U ⊆ F.source ∧ EqOn e.symm F U := by
-  let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+  let : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := E.ballCharts
   have hp : IsLocalDiffeomorph ThreeModel ThreeModel ∞ pr.quotient :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
       pr.quotient pr.smooth (fun x => (pr.local_diffeo x).injective) rfl

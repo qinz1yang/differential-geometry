@@ -123,7 +123,7 @@ theorem exists_cap_filling_on_finite_spatial_neck_frontier_of_componentwise_avoi
     exact (hd.closure_left isOpen_interior).subset_compl_right
   have hKconn : IsPreconnected K := by
     rw [← hKr]
-    exact (isConnected_interior_of_compact_regular_neck_boundary (neck i) (hlevel i hi)
+    exact (Geometry.Neck.isConnected_interior_of_compact_regular_neck_boundary (neck i) (hlevel i hi)
       hK hKr hKf).isPreconnected.closure
   have hfrontDis : Disjoint K (frontier (W ∪ K)) := by
     rw [hnewfront, disjoint_left]

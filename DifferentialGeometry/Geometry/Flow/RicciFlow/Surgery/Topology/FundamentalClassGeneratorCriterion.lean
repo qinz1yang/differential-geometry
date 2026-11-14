@@ -100,10 +100,10 @@ theorem exists_unique_fundamentalClass_of_exists_of_localOrientationClass_genera
     refine (bijective_of_surjective_linearMap_int_of_nonempty_linearEquiv_int hcyclic
       (φ.comp (absoluteToRelative M ({x}ᶜ) 3).hom) hsurj).1 ?_
     simpa using congrArg φ hab
-  exact exists_unique_fundamentalClass_of_exists o ⟨z, hz⟩ ⟨x, hinj⟩
+  exact ThreeManifold.exists_unique_fundamentalClass_of_exists o ⟨z, hz⟩ ⟨x, hinj⟩
 
 theorem exists_unique_fundamentalClass_of_realizationInput_of_topHomologyInfiniteCyclic
-    (hgen : euclideanStandardSimplexClassGenerator.{u})
+    (hgen : ThreeManifold.euclideanStandardSimplexClassGenerator.{u})
     (hE : ClosedThreeManifoldFundamentalClassRealizationInput.{u})
     (hH : ClosedThreeManifoldTopHomologyInfiniteCyclic.{u})
     (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
@@ -112,7 +112,7 @@ theorem exists_unique_fundamentalClass_of_realizationInput_of_topHomologyInfinit
       absoluteToRelative M ({y}ᶜ) 3 z = localOrientationClass o y :=
   exists_unique_fundamentalClass_of_exists_of_localOrientationClass_generator_of_nonempty_linearEquiv_int
     o (Classical.arbitrary M) (hE M o)
-    (localOrientationClass_generator_of_euclideanStandardSimplexClassGenerator hgen o _)
+    (ThreeManifold.localOrientationClass_generator_of_euclideanStandardSimplexClassGenerator hgen o _)
     (hH M)
 
 theorem nonempty_tangentOrientationSection_sphereThree :

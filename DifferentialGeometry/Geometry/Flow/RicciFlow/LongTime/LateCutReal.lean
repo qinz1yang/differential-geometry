@@ -157,7 +157,7 @@ theorem exists_lateCutFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
     (thin : ∀ j (C : ConnectedComponents (slices j).stage.Carrier),
       Fin (realDec B base level two_le slices htimes hball j C).components.count → Prop)
     (hfin : ∀ j, ⌈B.start⌉₊ ≤ j → ∀ C i, thin j C i → ∀ p,
-      curvatureRadius (cutMetric ((slices j).componentMetric C)
+      curvatureRadius (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
         (realDec B base level two_le slices htimes hball j C) i) p ≠ ⊤)
     (halt : ∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume →
       ∃ N : ℕ, ∀ j (hj : ⌈B.start⌉₊ ≤ j), N ≤ j →
@@ -176,13 +176,13 @@ theorem exists_lateCutFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
                 ((trunc B base level two_le j c).core.interior : Set _))) →
           (thin j C i ∧ hasThinVolumeGeometry
               ((realDec B base level two_le slices htimes hball j C).component i)
-              (cutMetric ((slices j).componentMetric C)
+              (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
                 (realDec B base level two_le slices htimes hball j C) i) K w) ∨
             (¬ thin j C i ∧
               (((realDec B base level two_le slices htimes hball j C).component i).model.boundary
                   ((realDec B base level two_le slices htimes hball j C).component i).Carrier = ∅ ∧
                 DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelow
-                  (cutMetric ((slices j).componentMetric C)
+                  (Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
                     (realDec B base level two_le slices htimes hball j C) i) 0))) :
     Nonempty (LateCutFamily F K slices) := by
   classical
@@ -213,9 +213,9 @@ theorem exists_lateCutFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨{
     cores := B.toCores
     decomposition := realDec B base level two_le slices htimes hball
-    metric := fun j C i => cutMetric ((slices j).componentMetric C)
+    metric := fun j C i => Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
       (realDec B base level two_le slices htimes hball j C) i
-    induced := fun j C i => isInducedCutMetric_cutMetric ((slices j).componentMetric C)
+    induced := fun j C i => Geometry.Metric.Pullback.isInducedCutMetric_cutMetric ((slices j).componentMetric C)
       (realDec B base level two_le slices htimes hball j C) i
     thin := fun j C i => ∃ hj : ⌈B.start⌉₊ ≤ j, thin j C i ∧
       (∀ c : Fin B.count,
@@ -273,7 +273,7 @@ theorem exists_lateCutFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
       · exact absurd h1 hnc
       · exact hyperbolicAlternative_of_truncation (trunc B base level two_le j c)
           (realDec B base level two_le slices htimes hball j C)
-          (fun i => cutMetric ((slices j).componentMetric C)
+          (fun i => Geometry.Metric.Pullback.cutMetric ((slices j).componentMetric C)
             (realDec B base level two_le slices htimes hball j C) i)
           _ K w i (fun h => hnc h.2.2) e
 

@@ -47,7 +47,7 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
       ∀ (S : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
         ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed Dbig m ζ b),
       (∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
-        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           (S j hf hl b).neck.scale / 2 ≤
             metricScalarAt (S j hf hl b).witness.metric ((S j hf hl b).witness.cap z)) →
       ∀ (center : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -174,7 +174,7 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scal
       ∀ (S : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
         ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed Dbig m ζ b),
       (∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
-        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           (S j hf hl b).neck.scale / 2 ≤
             metricScalarAt (S j hf hl b).witness.metric ((S j hf hl b).witness.cap z)) →
       ∀ (center : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -258,7 +258,7 @@ theorem exists_uniform_backward_trace_of_prepared_caps_and_product_chart
       ∀ (S : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
         ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed Dbig m ζ b),
       (∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
-        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           (S j hf hl b).neck.scale / 2 ≤
             metricScalarAt (S j hf hl b).witness.metric ((S j hf hl b).witness.cap z)) →
       ∀ (center : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →

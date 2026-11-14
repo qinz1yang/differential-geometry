@@ -64,18 +64,18 @@ theorem connection_difference_component_bound_in_frame {u : Set M} (hu : IsOpen 
             frame hframe z)
           (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j x) ≤ K) →
       ∀ x ∈ u,
-      compL2 (iterCovCompU (I := I) frame
+      compL2 (Metric.Convergence.iterCovCompU (I := I) frame
         (fun z => christoffelSymbolInFrame
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           frame hframe z)
-        (christoffelDifferenceField
+        (Metric.Convergence.christoffelDifferenceField
           (fun z => christoffelSymbolInFrame
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             frame hframe z)
           (fun z => christoffelSymbolInFrame
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z)) m x) ≤
-        inverseContractionAffineRecurrenceConstant C0 (3 / 2) K m * (1 + compL2 (iterCovComp (I := I) frame
+        Metric.Convergence.inverseContractionAffineRecurrenceConstant C0 (3 / 2) K m * (1 + compL2 (iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z)
@@ -83,7 +83,7 @@ theorem connection_difference_component_bound_in_frame {u : Set M} (hu : IsOpen 
   classical
   intro g hchrG hgsm Ginv hinv hGinv hK
   have hDsm : ∀ k : Fin (2 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun y => christoffelDifferenceField
+      (fun y => Metric.Convergence.christoffelDifferenceField
         (fun z => christoffelSymbolInFrame
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           frame hframe z)
@@ -91,21 +91,21 @@ theorem connection_difference_component_bound_in_frame {u : Set M} (hu : IsOpen 
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           frame hframe z) y k) u :=
     fun k => (hchrG _ _ _).sub (hchrH _ _ _)
-  have hmain := iterated_covariant_tensor_bound_of_koszul_contraction hu frame
+  have hmain := Metric.Convergence.iterated_covariant_tensor_bound_of_koszul_contraction hu frame
     (fun z => christoffelSymbolInFrame
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
       frame hframe z) hframeS hchrH
     (1 / 2) (1 / 2) (-(1 / 2))
     (Equiv.refl (Fin 3)) (Equiv.swap (0 : Fin 3) 1) ((finRotate 3).symm)
     C0 K m (frameComp0S (I := I) (metricTensorField (I := I) g) frame) hgsm Ginv
-    (christoffelDifferenceField
+    (Metric.Convergence.christoffelDifferenceField
       (fun z => christoffelSymbolInFrame
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         frame hframe z)
       (fun z => christoffelSymbolInFrame
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
         frame hframe z)) hDsm hinv
-    (fun y hy => christoffel_difference_contraction_eq_of_levi_civita hu g gRef frame hframe y hy)
+    (fun y hy => Metric.Convergence.christoffel_difference_contraction_eq_of_levi_civita hu g gRef frame hframe y hy)
     hGinv hK
   have hKR : |(1 / 2 : Real)| + |(1 / 2 : Real)| + |(-(1 / 2 : Real))| = 3 / 2 := by
     norm_num
@@ -144,11 +144,11 @@ theorem exists_connection_difference_component_bound_in_frame {u : Set M} (hu : 
               frame hframe z)
             (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j x) ≤ K) →
         ∀ x ∈ u,
-      compL2 (iterCovCompU (I := I) frame
+      compL2 (Metric.Convergence.iterCovCompU (I := I) frame
         (fun z => christoffelSymbolInFrame
           (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           frame hframe z)
-        (christoffelDifferenceField
+        (Metric.Convergence.christoffelDifferenceField
           (fun z => christoffelSymbolInFrame
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             frame hframe z)
@@ -160,7 +160,7 @@ theorem exists_connection_difference_component_bound_in_frame {u : Set M} (hu : 
             (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z)
           (frameComp0S (I := I) (metricTensorField (I := I) g) frame) (m + 1) x)) := by
-  exact ⟨inverseContractionAffineRecurrenceConstant C0 (3 / 2) K m, inverse_contraction_affine_recurrence_constant_nonneg C0 (3 / 2) K m,
+  exact ⟨Metric.Convergence.inverseContractionAffineRecurrenceConstant C0 (3 / 2) K m, Metric.Convergence.inverse_contraction_affine_recurrence_constant_nonneg C0 (3 / 2) K m,
     connection_difference_component_bound_in_frame hu gRef frame hframe hframeS hchrH C0 K m⟩
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
@@ -177,12 +177,12 @@ theorem mixed_oneStep_top {r : ℕ} {u : Set M} (hu : IsOpen u)
     (B : ℕ → Real) (hB : ∀ i : ℕ, 0 ≤ B i)
     (k : ℕ)
     (hDbound : ∀ c : ℕ, c < k → ∀ z ∈ u,
-      compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) c z) ≤ B c)
+      compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c)
     {x : M} (hx : x ∈ u) :
     compL2 (iterCovComp (I := I) frame chrH X (k + 1) x) ≤
       compL2 (iterCovComp (I := I) frame chrH
           (fun y => iterCovComp (I := I) frame chrG X 1 y) k x) +
-      (r : Real) * compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) k x) *
+      (r : Real) * compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) k x) *
         compL2 (X x) +
       oneStepConst B k r *
         ∑ j ∈ Finset.range (k + 1),
@@ -193,8 +193,8 @@ theorem mixed_oneStep_top {r : ℕ} {u : Set M} (hu : IsOpen u)
   have h' : compL2 (iterCovComp (I := I) frame chrH X (k + 1) x) ≤
       compL2 (iterCovComp (I := I) frame chrH
           (fun y => iterCovComp (I := I) frame chrG X 1 y) k x) +
-        (r : Real) * compL2 (iterCovCompU (I := I) frame chrH
-          (christoffelDifferenceField chrG chrH) k x) * compL2 (X x) +
+        (r : Real) * compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH
+          (Metric.Convergence.christoffelDifferenceField chrG chrH) k x) * compL2 (X x) +
         (r : Real) * (∑ c ∈ Finset.range k, (k.choose c : Real) * B c) *
           ∑ j ∈ Finset.range (k + 1),
             compL2 (iterCovComp (I := I) frame chrH X j x) := by
@@ -266,7 +266,7 @@ theorem mixed_covariant_component_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
     ∀ (T : M → (Fin r₀ → Idx) → Real),
       (∀ k : Fin r₀ → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => T y k) u) →
       (∀ c : ℕ, c < L → ∀ z ∈ u,
-        compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) c z) ≤ B c) →
+        compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c) →
       (∀ z ∈ u, ∀ s : ℕ, s ≤ L →
         compL2 (iterCovComp (I := I) frame chrG T s z) ≤ K) →
       ∀ x ∈ u, ∀ b a : ℕ, a + b ≤ L →
@@ -277,7 +277,7 @@ theorem mixed_covariant_component_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
   intro chrG hchrG T hT hDbound hShi x hx b a hab
   have hX_sm : ∀ i : ℕ, ∀ kk : Fin (r₀ + i) → Idx,
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => iterCovComp (I := I) frame chrG T i y kk) u :=
-    fun i => iterCovComp_contMDiffOn hu frame chrG T hframe hchrG hT i
+    fun i => Metric.Convergence.iterCovComp_contMDiffOn hu frame chrG T hframe hchrG hT i
   have hbase : ∀ i : ℕ, i ≤ L →
       compL2 (iterCovComp (I := I) frame chrH
         (iterCovComp (I := I) frame chrG T i) 0 x) ≤ K :=
@@ -353,7 +353,7 @@ theorem exists_mixed_covariant_component_bound {r₀ : ℕ} {u : Set M} (hu : Is
       ∀ (T : M → (Fin r₀ → Idx) → Real),
         (∀ k : Fin r₀ → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => T y k) u) →
         (∀ c : ℕ, c < L → ∀ z ∈ u,
-          compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) c z) ≤ B c) →
+          compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c) →
         (∀ z ∈ u, ∀ s : ℕ, s ≤ L →
           compL2 (iterCovComp (I := I) frame chrG T s z) ≤ K) →
         ∀ x ∈ u, ∀ b a : ℕ, a + b ≤ L →
@@ -410,7 +410,7 @@ theorem mixed_descent_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
     ∀ (T : M → (Fin r₀ → Idx) → Real),
       (∀ k : Fin r₀ → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => T y k) u) →
       (∀ c : ℕ, c + 1 < N → ∀ z ∈ u,
-        compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) c z) ≤ B c) →
+        compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c) →
       (∀ z ∈ u, ∀ b a : ℕ, a + b ≤ N - 1 →
         compL2 (iterCovComp (I := I) frame chrH
           (iterCovComp (I := I) frame chrG T b) a z) ≤ C₂) →
@@ -418,8 +418,8 @@ theorem mixed_descent_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
       ∀ x ∈ u,
         compL2 (iterCovComp (I := I) frame chrH T N x) ≤
           mixedDescentConst r₀ N B C₂ K *
-            (1 + compL2 (iterCovCompU (I := I) frame chrH
-              (christoffelDifferenceField chrG chrH) (N - 1) x)) := by
+            (1 + compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH
+              (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x)) := by
   classical
   have hBmax0 : (0 : Real) ≤ ∑ c ∈ Finset.range N, B c :=
     Finset.sum_nonneg fun c _ => hB c
@@ -428,16 +428,16 @@ theorem mixed_descent_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
   intro chrG hchrG T hT hDlow hmix hShiN x hx
   have hX_sm : ∀ i : ℕ, ∀ kk : Fin (r₀ + i) → Idx,
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => iterCovComp (I := I) frame chrG T i y kk) u :=
-    fun i => iterCovComp_contMDiffOn hu frame chrG T hframe hchrG hT i
-  have hd0 : (0 : Real) ≤ compL2 (iterCovCompU (I := I) frame chrH
-      (christoffelDifferenceField chrG chrH) (N - 1) x) := compL2_nonneg _
+    fun i => Metric.Convergence.iterCovComp_contMDiffOn hu frame chrG T hframe hchrG hT i
+  have hd0 : (0 : Real) ≤ compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH
+      (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) := compL2_nonneg _
   have hstep : ∀ i, i < N →
       compL2 (iterCovComp (I := I) frame chrH
         (iterCovComp (I := I) frame chrG T i) (N - i) x) ≤
       compL2 (iterCovComp (I := I) frame chrH
         (iterCovComp (I := I) frame chrG T (i + 1)) (N - (i + 1)) x) +
       (((r₀ + N : ℕ) : Real) *
-          (compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - 1) x) +
+          (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
             ∑ c ∈ Finset.range N, B c) * C₂ +
         (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂)) := by
     intro i hi
@@ -449,7 +449,7 @@ theorem mixed_descent_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
         compL2 (iterCovComp (I := I) frame chrH
           (iterCovComp (I := I) frame chrG T (i + 1)) (N - i - 1) x) +
         ((r₀ + i : ℕ) : Real) *
-          compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - i - 1) x) *
+          compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - i - 1) x) *
           compL2 (iterCovComp (I := I) frame chrG T i x) +
         oneStepConst B (N - i - 1) (r₀ + i) *
           ∑ j ∈ Finset.range ((N - i - 1) + 1),
@@ -458,15 +458,15 @@ theorem mixed_descent_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
       mixed_oneStep_top hu frame chrG chrH hframe hchrG hchrH
         (iterCovComp (I := I) frame chrG T i) (hX_sm i) B hB (N - i - 1)
         (fun c hc z hz => hDlow c (by omega) z hz) hx
-    have hDfac : compL2 (iterCovCompU (I := I) frame chrH
-        (christoffelDifferenceField chrG chrH) (N - i - 1) x) ≤
-        compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - 1) x) +
+    have hDfac : compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH
+        (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - i - 1) x) ≤
+        compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
           ∑ c ∈ Finset.range N, B c := by
       by_cases hi0 : i = 0
       · subst hi0
-        have he : compL2 (iterCovCompU (I := I) frame chrH
-            (christoffelDifferenceField chrG chrH) (N - 0 - 1) x) =
-            compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - 1) x) := rfl
+        have he : compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH
+            (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 0 - 1) x) =
+            compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) := rfl
         rw [he]
         linarith
       · have hDle := hDlow (N - i - 1) (by omega) x hx
@@ -479,15 +479,15 @@ theorem mixed_descent_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
     have hcast : ((r₀ + i : ℕ) : Real) ≤ ((r₀ + N : ℕ) : Real) := by
       exact_mod_cast Nat.add_le_add_left (le_of_lt hi) r₀
     have hmid : ((r₀ + i : ℕ) : Real) *
-        compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - i - 1) x) *
+        compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - i - 1) x) *
         compL2 (iterCovComp (I := I) frame chrG T i x) ≤
         ((r₀ + N : ℕ) : Real) *
-          (compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - 1) x) +
+          (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
             ∑ c ∈ Finset.range N, B c) * C₂ := by
       have h12 : ((r₀ + i : ℕ) : Real) *
-          compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - i - 1) x) ≤
+          compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - i - 1) x) ≤
           ((r₀ + N : ℕ) : Real) *
-            (compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - 1) x) +
+            (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
               ∑ c ∈ Finset.range N, B c) :=
         mul_le_mul hcast hDfac (compL2_nonneg _) (Nat.cast_nonneg _)
       exact mul_le_mul h12 hXi (compL2_nonneg _)
@@ -537,14 +537,14 @@ theorem mixed_descent_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
         (iterCovComp (I := I) frame chrG T N) (N - N) x) +
       ∑ _i ∈ Finset.range N,
         (((r₀ + N : ℕ) : Real) *
-            (compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - 1) x) +
+            (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
               ∑ c ∈ Finset.range N, B c) * C₂ +
           (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂)) :=
     chain_le
       (fun i => compL2 (iterCovComp (I := I) frame chrH
         (iterCovComp (I := I) frame chrG T i) (N - i) x))
       (fun _ => ((r₀ + N : ℕ) : Real) *
-          (compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - 1) x) +
+          (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
             ∑ c ∈ Finset.range N, B c) * C₂ +
         (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂))
       N hstep
@@ -557,7 +557,7 @@ theorem mixed_descent_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
       compL2 (iterCovComp (I := I) frame chrH
         (iterCovComp (I := I) frame chrG T N) (N - N) x) +
       (N : Real) * (((r₀ + N : ℕ) : Real) *
-          (compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - 1) x) +
+          (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
             ∑ c ∈ Finset.range N, B c) * C₂ +
         (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂)) := hchain
   rw [mixedDescentConst]
@@ -587,15 +587,15 @@ theorem mixed_descent {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
       ∀ (T : M → (Fin r₀ → Idx) → Real),
         (∀ k : Fin r₀ → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => T y k) u) →
         (∀ c : ℕ, c + 1 < N → ∀ z ∈ u,
-          compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) c z) ≤ B c) →
+          compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c) →
         (∀ z ∈ u, ∀ b a : ℕ, a + b ≤ N - 1 →
           compL2 (iterCovComp (I := I) frame chrH
             (iterCovComp (I := I) frame chrG T b) a z) ≤ C₂) →
         (∀ z ∈ u, compL2 (iterCovComp (I := I) frame chrG T N z) ≤ K) →
         ∀ x ∈ u,
           compL2 (iterCovComp (I := I) frame chrH T N x) ≤
-            C * (1 + compL2 (iterCovCompU (I := I) frame chrH
-              (christoffelDifferenceField chrG chrH) (N - 1) x)) := by
+            C * (1 + compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH
+              (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x)) := by
   exact ⟨mixedDescentConst r₀ N B C₂ K,
     mixedDescentConst_nonneg hB hC₂0 hK0,
     mixed_descent_bound hu frame chrH hframe hchrH B hB N hN C₂ hC₂0 K hK0⟩
@@ -643,10 +643,10 @@ theorem aN_component_bound {r₀ rg : ℕ} {u : Set M} (hu : IsOpen u)
     ∀ (T : M → (Fin r₀ → Idx) → Real),
       (∀ k : Fin r₀ → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => T y k) u) →
       (∀ c : ℕ, c < N - 1 → ∀ z ∈ u,
-        compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) c z) ≤ B c) →
+        compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c) →
     ∀ (gComp : M → (Fin rg → Idx) → Real),
       (∀ x ∈ u,
-        compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - 1) x) ≤
+        compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) ≤
           Ctop * (1 + compL2 (iterCovComp (I := I) frame chrH gComp N x))) →
       (∀ z ∈ u, ∀ s : ℕ, s ≤ N →
         compL2 (iterCovComp (I := I) frame chrG T s z) ≤ KShi) →
@@ -674,7 +674,7 @@ theorem aN_component_bound {r₀ rg : ℕ} {u : Set M} (hu : IsOpen u)
   have hd := hdesc x hx
   have ht := hDtop x hx
   have hkey : Cdesc *
-      compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - 1) x) ≤
+      compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) ≤
       Cdesc * (Ctop * (1 + compL2 (iterCovComp (I := I) frame chrH gComp N x))) :=
     mul_le_mul_of_nonneg_left ht hCdesc0
   change compL2 (iterCovComp (I := I) frame chrH T N x) ≤
@@ -700,10 +700,10 @@ theorem aN_component {r₀ rg : ℕ} {u : Set M} (hu : IsOpen u)
       ∀ (T : M → (Fin r₀ → Idx) → Real),
         (∀ k : Fin r₀ → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => T y k) u) →
         (∀ c : ℕ, c < N - 1 → ∀ z ∈ u,
-          compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) c z) ≤ B c) →
+          compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c) →
       ∀ (gComp : M → (Fin rg → Idx) → Real),
         (∀ x ∈ u,
-          compL2 (iterCovCompU (I := I) frame chrH (christoffelDifferenceField chrG chrH) (N - 1) x) ≤
+          compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) ≤
             Ctop * (1 + compL2 (iterCovComp (I := I) frame chrH gComp N x))) →
         (∀ z ∈ u, ∀ s : ℕ, s ≤ N →
           compL2 (iterCovComp (I := I) frame chrG T s z) ≤ KShi) →

@@ -163,7 +163,7 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.VolumeComparison.all_cen
     let : MeasurableSpace X := borel X
     let : BorelSpace X := ⟨rfl⟩
     have hmv := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset g C
-      (isOpen_riemannianBallOf g (q : X) r).measurableSet hsub
+      (Geometry.Metric.isOpen_riemannianBallOf g (q : X) r).measurableSet hsub
     change (Integral.Measure.riemannianVolumeMeasure ThreeModel C gC) (riemannianBallOf gC q r) =
       (Integral.Measure.riemannianVolumeMeasure ThreeModel X g) (riemannianBallOf g (q : X) r)
     rw [← hball q r]

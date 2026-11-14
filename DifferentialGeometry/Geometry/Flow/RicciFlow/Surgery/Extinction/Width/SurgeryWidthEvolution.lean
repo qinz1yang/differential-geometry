@@ -139,8 +139,8 @@ theorem rfs_width_jump {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   let := G.transition.child_simplyConnected c
   obtain ⟨f, _hsupport, hdegree, s₀, hs₀, ell, hell, hlim, hlip⟩ :=
     G.rfs_child_comparison hSC
-  have hdeg : orientedDegree (G.Parent c).orientation (G.Child c).orientation (f c) = 1 := by
-    apply (orientedDegree_eq_iff _ _ _ 1).mpr
+  have hdeg : ThreeManifold.orientedDegree (G.Parent c).orientation (G.Child c).orientation (f c) = 1 := by
+    apply (ThreeManifold.orientedDegree_eq_iff _ _ _ 1).mpr
     simpa only [one_smul] using hdegree c
   have hcomp : ∀ (g : (G.Parent c).Metric) (h : (G.Child c).Metric)
       (f : C((G.Parent c).Carrier, (G.Child c).Carrier)) (L : ℝ≥0),
@@ -415,8 +415,8 @@ theorem historyWidth_initial_eq_of_isometry
     (e : M ≃ₜ (H.stage 0).Carrier)
     (he : ∀ x y, riemannianEDistOf (H.initialMetric 0) (e x) (e y) =
       riemannianEDistOf g₀ x y)
-    (horient : integralHomologyMap 3 (e : C(M, (H.stage 0).Carrier)) (fundamentalClass o) =
-      fundamentalClass (H.stage 0).orientation)
+    (horient : integralHomologyMap 3 (e : C(M, (H.stage 0).Carrier)) (ThreeManifold.fundamentalClass o) =
+      ThreeManifold.fundamentalClass (H.stage 0).orientation)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) :
     historyWidth H h0 terminal (historyStageTime H 0) = canonicalWidth g₀ o := by
   let : ConnectedSpace (H.stage 0).Carrier := e.connectedSpace_iff.mp inferInstance
@@ -435,8 +435,8 @@ theorem historyWidth_initial_eq_of_isometry
       (componentDiffeomorph_metric (H.stage 0) (H.initialMetric 0) c)
   have hpositive : integralHomologyMap 3
       (d : C(((H.stage 0).component c).Carrier, (H.stage 0).Carrier))
-      (fundamentalClass ((H.stage 0).component c).orientation) =
-        fundamentalClass (H.stage 0).orientation :=
+      (ThreeManifold.fundamentalClass ((H.stage 0).component c).orientation) =
+        ThreeManifold.fundamentalClass (H.stage 0).orientation :=
     fundamentalClass_natural_diffeomorph ((H.stage 0).component c).orientation
       (H.stage 0).orientation d (componentDiffeomorph_positive (H.stage 0) c)
   have hw := canonicalWidth_eq_of_isometry _ _ _ _ d.toHomeomorph hd hpositive
@@ -525,8 +525,8 @@ theorem rfs_initial_width_data_of_homeomorph
         (e : M ≃ₜ (H.stage 0).Carrier),
         (∀ x y, riemannianEDistOf (H.initialMetric 0) (e x) (e y) =
           riemannianEDistOf g₀ x y) →
-        integralHomologyMap 3 (e : C(M, (H.stage 0).Carrier)) (fundamentalClass o) =
-          fundamentalClass (H.stage 0).orientation →
+        integralHomologyMap 3 (e : C(M, (H.stage 0).Carrier)) (ThreeManifold.fundamentalClass o) =
+          ThreeManifold.fundamentalClass (H.stage 0).orientation →
         ∀ (parameters : CutoffParameters)
           (_cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
           (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier),
@@ -568,7 +568,7 @@ theorem initialIdentification_fundamentalClass (P : OrientedThreeStage.{u})
     (g : P.Metric)
     (H : ObservedHistory.{u}) (d : InitialIdentification P g H) :
     integralHomologyMap 3 (d.map : C(P.Carrier, (H.stage 0).Carrier))
-      (fundamentalClass P.orientation) = fundamentalClass (H.stage 0).orientation := by
+      (ThreeManifold.fundamentalClass P.orientation) = ThreeManifold.fundamentalClass (H.stage 0).orientation := by
   exact fundamentalClass_natural_diffeomorph P.orientation (H.stage 0).orientation d.map d.positive
 
 theorem initialIdentification_components_simplyConnected

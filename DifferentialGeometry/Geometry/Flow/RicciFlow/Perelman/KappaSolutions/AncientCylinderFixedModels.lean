@@ -111,7 +111,7 @@ theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : ℝ}
   · refine ⟨Psi, hproduct, hlocal, hcover, hsurj, Or.inl ?_⟩
     have hinj : Function.Injective (fun p : Cylinder => UniversalCover.proj (Psi p)) :=
       fun p q hpq => ((hsingle p q).mp hpq).symm
-    obtain ⟨d, hd⟩ := cylinderCover_exists_diffeomorph_of_injective Psi hinj hsurj
+    obtain ⟨d, hd⟩ := Metric.cylinderCover_exists_diffeomorph_of_injective Psi hinj hsurj
     exact ⟨⟨d, hd⟩, hsingle⟩
   · have hfibres : ∀ p q : Cylinder,
         UniversalCover.proj (Psi p) = UniversalCover.proj (Psi q) ↔
@@ -123,9 +123,9 @@ theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : ℝ}
       hlocal.contMDiff.continuous hlocal.isOpenMap hsurj hfibres
     have hq : IsLocalDiffeomorph CylinderI CylinderI ∞
         SphereAntipodalQuotient.productProjection :=
-      isLocalDiffeomorph_prod_real SphereAntipodalQuotient.proj
+      Topology.Manifold.isLocalDiffeomorph_prod_real SphereAntipodalQuotient.proj
         SphereAntipodalQuotient.isLocalDiffeomorph_proj
-    obtain ⟨D, hD⟩ := exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
+    obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
       SphereAntipodalQuotient.productProjection hq
       SphereAntipodalQuotient.surjective_productProjection
       (fun p : Cylinder => UniversalCover.proj (Psi p)) hlocal d hd
@@ -149,7 +149,7 @@ theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : ℝ}
     obtain ⟨d, hd⟩ := CylinderDiagonalQuotient.exists_homeomorph
       (fun p : Cylinder => UniversalCover.proj (Psi' p))
       hlocal'.contMDiff.continuous hlocal'.isOpenMap hsurj' hfibres
-    obtain ⟨D, hD⟩ := exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
+    obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
       CylinderDiagonalQuotient.proj CylinderDiagonalQuotient.isLocalDiffeomorph_proj
       CylinderDiagonalQuotient.surjective_proj
       (fun p : Cylinder => UniversalCover.proj (Psi' p)) hlocal' d hd

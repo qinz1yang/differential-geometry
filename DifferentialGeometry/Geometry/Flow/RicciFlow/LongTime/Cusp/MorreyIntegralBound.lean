@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.MorreyOpenTarget
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 
 @[expose] public section
 

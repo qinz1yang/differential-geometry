@@ -365,7 +365,7 @@ theorem kLimAnchoredScalarBound_of_almostAncientCollapse
   have hqdist : (riemannianEDistOf (I := I) g p q).toReal < D :=
     ENNReal.toReal_lt_of_lt_ofReal hq
   obtain ⟨w, hw, hsigma, hs, hQ, hweight, hlocal⟩ :=
-    exists_anchoredScalarSpatialPointSelection g hcomplete p hD q hqdist hqpos
+    Geometry.Neck.exists_anchoredScalarSpatialPointSelection g hcomplete p hD q hqdist hqpos
   let sigma : ℝ := D + 1 - (riemannianEDistOf (I := I) g p w).toReal
   let s : ℝ := eta * sigma
   let Q : ℝ := F.S.scalar 0 w
@@ -556,7 +556,7 @@ theorem
     (hcollapse : KLimThreeCollapseRadius.{u, 0, 0} (I := ThreeSpaceModel) universalKappaConstant) :
     KLimLocalCurvatureBound.{u, 0, 0} (I := ThreeSpaceModel) universalKappaConstant :=
   kLimLocalCurvatureBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-    (I := ThreeSpaceModel) finrank_threeSpace_eq_three hseed hcollapse
+    (I := ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three hseed hcollapse
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

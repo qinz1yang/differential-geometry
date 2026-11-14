@@ -121,34 +121,34 @@ def TransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric Th
         DifferentiableWithinAt ℝ
           (fun a => c.jet b a (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q))) times s)
     (hback : ∀ a b, a + 2 * b ≤ order → ∀ s ∈ times, ∀ y ∈ U,
-      tensor02CovDerivNormWith a (pullbackTensor02FieldCross Phi (c.jet b s))
+      tensor02CovDerivNormWith a (Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b s))
           (h s) (h s) y ≤
-        K * tensor02CovDerivNormWith a (pullbackTensor02FieldCross Phi (c.jet b s))
+        K * tensor02CovDerivNormWith a (Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b s))
           (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi)
           (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi) y) :
     TransportedErrorTower c h Phi U times order K where
-  tower b s := pullbackTensor02FieldCross Phi (c.jet b s)
-  zero_eq s y _ v := pullbackTensor02FieldCross_apply Phi (c.jet 0 s) y v
+  tower b s := Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b s)
+  zero_eq s y _ v := Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Phi (c.jet 0 s) y v
   succ_eq := by
     intro b s hs y hy v
-    have hfun : (fun a => pullbackTensor02FieldCross Phi (c.jet b a) y v)
+    have hfun : (fun a => Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b a) y v)
         = fun a => c.jet b a (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q)) := by
       funext a
-      exact pullbackTensor02FieldCross_apply Phi (c.jet b a) y v
-    rw [pullbackTensor02FieldCross_apply Phi (c.jet (b + 1) s) y v, hfun]
+      exact Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Phi (c.jet b a) y v
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Phi (c.jet (b + 1) s) y v, hfun]
     exact c.jet_succ b s hs (Phi y) (hV y hy) _
   differentiableWithinAt := by
     intro b s hs hu y hy v
-    have hfun : (fun a => pullbackTensor02FieldCross Phi (c.jet b a) y v)
+    have hfun : (fun a => Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b a) y v)
         = fun a => c.jet b a (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q)) := by
       funext a
-      exact pullbackTensor02FieldCross_apply Phi (c.jet b a) y v
+      exact Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Phi (c.jet b a) y v
     rw [hfun]
     exact hdiff b s hs hu y hy v
   close := by
     intro a b hab s hs y hy
     refine le_trans (hback a b hab s hs y hy) ?_
-    rw [tensor02CovDerivNormWith_pullbackTensor02FieldCross (k s) (k s) Phi (c.jet b s) a y]
+    rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross (k s) (k s) Phi (c.jet b s) a y]
     exact mul_le_mul_of_nonneg_left
       (c.close a b (hab.trans horder) s hs (Phi y) (hV y hy)) hK
 

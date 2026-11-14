@@ -127,7 +127,7 @@ theorem subsingleton_compl_singleton_three_of_infiniteCyclicTopHomology
     (he : Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ)) :
     Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3) := by
   have hsurj : Function.Surjective (integralAbsoluteToRelative 3 ({x₀}ᶜ : Set M)) :=
-    absoluteToRelative_surjective_of_noncompactPoincareDuality_punctured x₀ hpd
+    ThreeManifold.absoluteToRelative_surjective_of_noncompactPoincareDuality_punctured x₀ hpd
   have hf : Function.Injective (integralSingularHomologyMap 3
       (singularSubspaceInclusion ({x₀}ᶜ : Set M))) :=
     injective_subsingletonInclusion_of_subsingleton_localIntegralHomology_four x₀
@@ -154,23 +154,23 @@ theorem nonempty_integralHomology_linearEquiv_int_of_punctured_subsingleton
 theorem nonempty_integralHomology_linearEquiv_int_of_noncompactThreeManifoldTopHomologyVanishing
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [ConnectedSpace M] [T2Space M] (x₀ : M)
-    (hv : noncompactThreeManifoldTopHomologyVanishing.{u})
+    (hv : ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u})
     (hsurj : Function.Surjective (absoluteToRelative M ({x₀}ᶜ) 3)) :
     Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ) :=
   nonempty_integralHomology_linearEquiv_int_of_punctured_subsingleton x₀
-    (subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
+    (ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
       hv x₀) hsurj
 
 theorem exists_unique_fundamentalClass_of_noncompactPoincareDuality_of_infiniteCyclicTopHomology
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] [ConnectedSpace M] [SimplyConnectedSpace M]
-    (o : TangentOrientationSection M) (x₀ : M) (htransport : localClassTransport o)
+    (o : TangentOrientationSection M) (x₀ : M) (htransport : ThreeManifold.localClassTransport o)
     (hpd : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
     (he : Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ)) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
-  exists_unique_fundamentalClass_of_puncturedVanishing_through_connecting (x := x₀) (o := o)
-    ⟨subsingleton_integralHomology_compl_singleton_two_of_noncompactPoincareDuality_of_simplyConnected
+  ThreeManifold.exists_unique_fundamentalClass_of_puncturedVanishing_through_connecting (x := x₀) (o := o)
+    ⟨ThreeManifold.subsingleton_integralHomology_compl_singleton_two_of_noncompactPoincareDuality_of_simplyConnected
         x₀ hpd,
       subsingleton_compl_singleton_three_of_infiniteCyclicTopHomology x₀ hpd he⟩
     htransport

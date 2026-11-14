@@ -137,7 +137,7 @@ theorem SpatialLocalCap.ball_subset_of_level_two {eps eta r : ℝ} {U U' : Set M
       subst hs1
       refine ⟨le_of_not_gt fun hlt => hzf.2 ?_,
         nk.ofReal_le_edist_of_level_gap heta θ1 θ (by simp) (by norm_num) (by norm_num)⟩
-      exact interior_maximal hball (DifferentialGeometry.isOpen_riemannianBallOf g x r) hlt)
+      exact interior_maximal hball (Geometry.Metric.isOpen_riemannianBallOf g x r) hlt)
   have hγ0 : (0 : ℝ) ≤ (4 / 5) / Real.sqrt (metricScalarAt g v) :=
     div_nonneg (by norm_num) (Real.sqrt_nonneg _)
   rwa [← ENNReal.ofReal_add hr hγ0] at hsplit

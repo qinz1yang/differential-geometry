@@ -14,7 +14,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -55,7 +54,7 @@ theorem PointedRiemannianConvergenceMaps.eventually_edist_map_le_of_isCompact_cl
     intro z hz v
     have herr := (abs_le.mp ((hN i hi).2 z hz v)).2
     nlinarith
-  exact edistOf_map_le_of_metric_upper_on_buffered_ball
+  exact Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
     P.metric (X.obj (phi i)).metric (F.partialDiffeomorph i) p x y hr hbuf
     (by linarith : 0 < L) (hN i hi).1 hupper hx hy
 
@@ -183,7 +182,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
     change riemannianEDistOf P.metric P.basepoint P.basepoint ≤ ENNReal.ofReal R
     rw [riemannianEDistOf_self]
     exact bot_le
-  have hdist := edistOf_map_le_of_metric_upper_on_buffered_ball
+  have hdist := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
     P.metric (X.obj (phi i)).metric (F.partialDiffeomorph i) P.basepoint
     P.basepoint y hR.le (by linarith : 3 * R < 3 * R + 1) hL (hN i hNi) hi hp (hKR hy)
   change riemannianEDistOf (X.obj (phi i)).metric (X.obj (phi i)).basepoint (F.map i y) ≤ _
@@ -276,7 +275,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
   refine ⟨hKsource, ?_⟩
   rintro _ ⟨x, hx, rfl⟩
   have hdx : riemannianEDistOf L.metric L.basepoint x < ENNReal.ofReal r := hKr hx
-  have hd := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+  have hd := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
     L.metric (X.obj (f i)).metric (F.partialDiffeomorph i) L.basepoint x hB (zero_lt_one.trans hC)
     hsource hi (hdx.trans_le (ENNReal.ofReal_le_ofReal hrB.le))
   rw [F.basepoint_map i] at hd

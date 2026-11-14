@@ -96,7 +96,7 @@ theorem exists_solution_subsequence_on_closed_interval_of_terminal_convergence
   have hU : ∀ i, IsSolutionOn (U i) := fun i => (hS i).pullback (S i) Φ.symm
   let R' : SmoothRiemannianMetric J M := Diffeomorph.pullbackMetricCross R Φ.symm
   have hterminal' : MetricCInfConvergenceOnCompacts (fun i => (U i).base.metric b) R' R' :=
-    Perelman.KappaSolutions.metricCInfConvOnCompacts_pullbackCross
+    Geometry.Metric.Convergence.metricCInfConvOnCompacts_pullbackCross
       (fun i => (S i).base.metric b) R R Φ.symm hterminal
   have hcurv' : ∀ K : Set M, IsCompact K → ∀ q : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in atTop, ∀ t ∈ Icc a b, ∀ x ∈ K,
@@ -140,7 +140,7 @@ theorem exists_solution_subsequence_on_closed_interval_of_terminal_convergence
   · intro K hK p epsilon hepsilon
     obtain ⟨N, hN⟩ := hconv (Φ '' K) (hK.image Φ.continuous) p epsilon hepsilon
     refine ⟨N, fun i hi t ht => ?_⟩
-    have hpull := Perelman.KappaSolutions.metricDerivNormSupOn_pullbackCross_image
+    have hpull := Geometry.Metric.Convergence.metricDerivNormSupOn_pullbackCross_image
       K p ((U (rho i)).base.metric t) (g t) R' Φ
     change metricDerivNormSupOn K p
       (Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross ((S (rho i)).base.metric t) Φ.symm) Φ)

@@ -80,7 +80,7 @@ theorem band_antipodal_edist_lower (hsmall : epsilon ≤ spatialNeckControlEpsil
       riemannianEDistOf (I := I) h (W.embedding x) (W.embedding y) := by
   obtain ⟨β, hβ, hβ0, hβ1, hcore, hlength⟩ := W.exists_minimizing_core_lift hsmall x y hx hy
   have hanti' : (β 1).val.1 = -(β 0).val.1 := by rw [hβ0, hβ1]; exact hanti
-  have hsphere := unitCylinder_antipodal_length_lower_on_open
+  have hsphere := Geometry.Neck.unitCylinder_antipodal_length_lower_on_open
     (spatialNeckBuffer epsilon) zero_le_one hβ hanti'
   have hscale := spatialNeckScale_pos h p W.scalar_pos
   have hlower := (mul_le_mul_of_nonneg_left hsphere

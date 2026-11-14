@@ -83,13 +83,13 @@ theorem warpingFunction_ge_div {r K : ℝ} (hr : 0 < r) (hrK : r ≤ K)
 
 theorem norm_sq_le_metric {y v : ThreeSpace} {K : ℝ} (hyK : ‖y‖ ≤ K)
     (hK : Real.pi / 2 ≤ K) :
-    ‖v‖ ^ 2 ≤ K ^ 2 * StandardCap.metric.inner y v v := by
+    ‖v‖ ^ 2 ≤ K ^ 2 * Neck.StandardCap.metric.inner y v v := by
   have h := DifferentialGeometry.Geometry.Metric.norm_sq_le_radial_metric
-    (E := ThreeSpace) (g := StandardCap.metricField) (a := StandardCap.warpingFunction)
-    hK (fun v w => StandardCap.metricField_zero v w)
-    (fun x hx v w => by rw [StandardCap.metricField_of_ne_zero hx])
+    (E := ThreeSpace) (g := Neck.StandardCap.metricField) (a := StandardCap.warpingFunction)
+    hK (fun v w => Neck.StandardCap.metricField_zero v w)
+    (fun x hx v w => by rw [Neck.StandardCap.metricField_of_ne_zero hx])
     (fun r hr hrK => warpingFunction_ge_div hr hrK hK) (x := y) (v := v) hyK
-  simpa only [StandardCap.metric_inner] using h
+  simpa only [Neck.StandardCap.metric_inner] using h
 
 theorem norm_add_smul_sub_sq (x z : ThreeSpace) (τ : ℝ) :
     ‖x + τ • (z - x)‖ ^ 2 =
@@ -270,7 +270,7 @@ theorem lift_deriv_norm_le {E : MetricCutCapEvent P Q a s}
       exact h
     have hsq : ‖v‖ ^ 2 ≤ (2 * K * (Real.sqrt S.neck.scale * c₀)) ^ 2 := by
       have hA : 0 ≤ K ^ 2 * (S.neck.scale * c₀ ^ 2) := by positivity
-      have h1 : K ^ 2 * StandardCap.metric.inner (η t).val v v ≤
+      have h1 : K ^ 2 * Neck.StandardCap.metric.inner (η t).val v v ≤
           K ^ 2 * (2 * (S.neck.scale * c₀ ^ 2)) :=
         mul_le_mul_of_nonneg_left (by rw [hYc]; linarith) (sq_nonneg _)
       have h2 : (2 * K * (Real.sqrt S.neck.scale * c₀)) ^ 2 =
@@ -432,9 +432,9 @@ theorem window_curve_of_path (E : MetricCutCapEvent P Q a s)
     have hγD : (mfderiv 𝓘(ℝ, ℝ) ThreeModel ((S b₀).window ∘ η) t 1 : ThreeSpace) =
         mfderiv ThreeModel ThreeModel (S b₀).window (η t) v :=
       congrArg (fun L : ℝ →L[ℝ] ThreeSpace => L 1) hD'
-    have hX : StandardCap.metric.inner (η t).val v v ≤ L ^ 2 := by
+    have hX : Neck.StandardCap.metric.inner (η t).val v v ≤ L ^ 2 := by
       rw [hv]
-      exact (StandardCap.metric_inner_le _ _).trans (pow_le_pow_left₀ (norm_nonneg _) hVn 2)
+      exact (Neck.StandardCap.metric_inner_le _ _).trans (pow_le_pow_left₀ (norm_nonneg _) hVn 2)
     have hquad := (actual_window_quad_bounds (S b₀) (hcanonical b₀) hε (η t) (hhi t) v).2
     have hY0 := metric_inner_self_nonneg E.outputMetric ((S b₀).window (η t))
       (mfderiv ThreeModel ThreeModel (S b₀).window (η t) v)

@@ -63,7 +63,7 @@ private theorem iterCov_metricRicci_one_eq_totalNabla0SFun [T2Space M]
       (I := I) g).ContMDiffCovariantDerivativeLocally (∞ : WithTop ℕ∞) :=
     DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) g
-  have h1 := DifferentialGeometry.RicciFlow.iterCov_realizes (I := I) g
+  have h1 := Geometry.Metric.Convergence.iterCov_realizes (I := I) g
     (metricRicci (I := I) g) 0
   have h2 := totalNabla0S_realizes (𝕜 := ℝ) 2
     (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)

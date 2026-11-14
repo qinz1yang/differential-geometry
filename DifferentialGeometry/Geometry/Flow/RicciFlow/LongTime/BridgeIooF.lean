@@ -28,7 +28,7 @@ theorem hlift_Ioo_of_Ico {P : OrientedThreeStage.{u}} {g : P.Metric}
     (s : ℝ) (hs : s ∈ W) (hs0 : 0 ≤ s)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount),
       (F.tower.history n).toHistory.time i.succ = s →
-      ∀ (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
         ((Hp.records n i).static b).neck.scale / 2 ≤
           metricScalarAt ((Hp.records n i).static b).witness.metric
             (((Hp.records n i).static b).witness.cap z))

@@ -71,7 +71,7 @@ theorem exists_metric_time_jets_extension_on_compact
     (S n) (hS n) hac hcb hcarrier hregular
   obtain ⟨chi, hchi, _hcompact, hone, hsupp, _hrange⟩ :=
     DifferentialGeometry.Analysis.exists_mfd_bump (I := I) hK U.isOpen hKU
-  choose B hBvalue _hBout hBderiv using fun n => exists_tensor_bump_time_tower U 2 (A n)
+  choose B hBvalue _hBout hBderiv using fun n => Geometry.Metric.exists_tensor_bump_time_tower U 2 (A n)
     chi hchi hsupp (Icc c b) (fun q t ht x => (hA n q t ht x).2)
   let L := solutionOnRestrictOpen G U
   have hL : IsSolutionOn L := isSolutionOn_restrictOpen G hG U
@@ -116,7 +116,7 @@ theorem exists_metric_time_jets_extension_on_compact
     have hnorm := tensor02CovDerivNormWith_eq_of_eventuallyEq
       ((G.base.metric t).restrictOpen U) ((G.base.metric t).restrictOpen U)
       (restrictOpen0S (I := I) 2 (V := U) (B n q t - C q t)) (A n q t - C' q t) r xU heq
-    rw [tensor02CovDerivNormWith_restrictOpen0S] at hnorm
+    rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S] at hnorm
     rw [hnorm]
     exact hN n hn t ht xU hx
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -61,7 +61,7 @@ theorem noncore_point {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Different
         ∀ p : ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i).Carrier,
           ENNReal.ofReal 10 <
             distanceToBoundary ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i)
-              (cutMetric ((slices j).componentMetric C)
+              (Metric.Pullback.cutMetric ((slices j).componentMetric C)
                 (realDec (B.restart T hT) base level two_le slices htimes hball j C) i) p →
           ((cutPieceMap (realDec (B.restart T hT) base level two_le slices htimes hball j C) i p).val :
               (slices j).stage.Carrier) ∉
@@ -78,7 +78,7 @@ theorem noncore_point {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Different
     (hdom_ofBuffered (B.restart T hT) base level two_le slices htimes hball hcore j hj)
     (postStage_eq_sliceStage (slices j)) C
     (realDec (B.restart T hT) base level two_le slices htimes hball j C) i hnc
-    (cutMetric ((slices j).componentMetric C)
+    (Metric.Pullback.cutMetric ((slices j).componentMetric C)
       (realDec (B.restart T hT) base level two_le slices htimes hball j C) i) p hp
 
 end DifferentialGeometry.RicciFlow.LongTime

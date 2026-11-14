@@ -233,7 +233,7 @@ theorem RetainedCoreHistory.capWindow_branch_late_both (C : ℝ≥0) :
           metricDerivNorm m (localPullMetric (scaleMetric lam hlam
               (K.toHistory.stageMetric e.castSucc v)) Ξ hΞ)
             ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-            (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η) ∧
+            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η) ∧
     (∀ (K : RetainedCoreHistory.{u}) {p : CutoffParameters} {T₀ : ℝ}
       (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
         GeometricCutoffRecord K.toHistory i p),
@@ -269,7 +269,7 @@ theorem RetainedCoreHistory.capWindow_branch_late_both (C : ℝ≥0) :
           metricDerivNorm m (localPullMetric (scaleMetric lam hlam
               (K.toHistory.stageMetric (Fin.last K.eventCount) v)) Ξ hΞ)
             ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-            (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η) := by
+            (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η) := by
   obtain ⟨Cbirth, hCbirth, hP⟩ :=
     Topology.RetainedCoreHistory.exists_capWindow_embedding_standard_close_late.{u} C
   refine ⟨Cbirth, hCbirth, fun Dw D₂ η hDw hD₂ hη => ?_⟩
@@ -381,7 +381,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_both
               metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) ∧
+                (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) ∧
     (∀ (K : RetainedCoreHistory.{u}) {p : CutoffParameters} (T₀ : ℝ)
       (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
         GeometricCutoffRecord K.toHistory i p),
@@ -468,7 +468,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_both
               metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) := by
+                (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) := by
   obtain ⟨Cbirth, hCbirth, hCWP⟩ := Topology.RetainedCoreHistory.capWindow_branch_late_both.{u} Ctime
   refine ⟨Cbirth, hCbirth, fun A Dd hA hDd => ?_⟩
   have hAB : 0 < 2 * Dd * Real.sqrt A + 1 := by positivity

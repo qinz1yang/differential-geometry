@@ -330,7 +330,7 @@ theorem cover (q : (H.stage i.succ).Carrier) :
   · obtain ⟨b', hb'⟩ := mem_iUnion.mp hmem
     obtain ⟨p, hp⟩ := hb'
     have hpq : tr.presentation (tr.capping.cap b' p) = Sum.inl q := hpres _ hp.symm
-    have : ConnectedSpace ThreeBall := isConnected_iff_connectedSpace.mp
+    have : ConnectedSpace Topology.Manifold.ThreeBall := isConnected_iff_connectedSpace.mp
       ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩)
     have hpc : IsPreconnected (tr.presentation '' range (tr.capping.cap b')) :=
       (isPreconnected_range (tr.capping.cap b').continuous).image _
@@ -349,7 +349,7 @@ theorem cover (q : (H.stage i.succ).Carrier) :
       have hbd := tr.capping.boundary_eq b' ((tr.capping.attaching b').symm y)
       rw [Homeomorph.apply_symm_apply] at hbd
       have hm : tr.presentation (tr.capping.cap b'
-          (sphereToThreeBall ((tr.capping.attaching b').symm y))) ∈
+          (Topology.Manifold.sphereToThreeBall ((tr.capping.attaching b').symm y))) ∈
           tr.presentation '' range (tr.capping.cap b') := ⟨_, mem_range_self _, rfl⟩
       obtain ⟨q', hq'⟩ := hleft hm
       exact ⟨q', by rw [← hbd]; exact hq'.symm⟩

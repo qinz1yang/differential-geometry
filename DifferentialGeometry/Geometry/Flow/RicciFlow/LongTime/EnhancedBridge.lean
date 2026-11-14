@@ -100,7 +100,7 @@ theorem capWindowClause_of_profile (Hp : AnalyticSurgeryProfile F δ) :
         (∀ i hi b, LongTime.linkedCanonicalWindow_O2 ((records i hi).static b)) →
       ∀ (j : Fin (LongTime.sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (LongTime.sliceHistory F s).time j.succ)
-        (b : ((LongTime.sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        (b : ((LongTime.sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
         ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
           ((records j hj).static b).window x =
             ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z) :=

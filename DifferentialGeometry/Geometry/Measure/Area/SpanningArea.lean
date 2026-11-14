@@ -1039,13 +1039,13 @@ theorem riemannianCurveLength_le_of_edist_le_sub (g : SmoothRiemannianMetric I Q
     {v : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b) (hv : MonotoneOn v (Icc a b))
     (h : ∀ x ∈ Icc a b, ∀ y ∈ Icc a b, x ≤ y →
       riemannianEDistOf g (f y) (f x) ≤ ENNReal.ofReal (v y - v x)) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g f a b ≤ ENNReal.ofReal (v b - v a) :=
+    Metric.CurveVariation.riemannianCurveLength g f a b ≤ ENNReal.ofReal (v b - v a) :=
   DifferentialGeometry.riemannianCurveVariation_le_of_edist_le_sub g f hab hv h
 
 omit connectedQ in
 theorem loopLength_le_riemannianCurveLength (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 ≤
+    Metric.CurveVariation.riemannianCurveLength g (loopLift γ) 0 1 ≤
       ENNReal.ofReal (loopLength g γ) :=
   le_of_eq (DifferentialGeometry.loopLength_eq_riemannianCurveVariation
     (I := I) (Q := Q) g γ hlip).symm
@@ -1054,7 +1054,7 @@ omit connectedQ in
 theorem ofReal_loopLength_le_riemannianCurveLength (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
     ENNReal.ofReal (loopLength g γ) ≤
-      DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 :=
+      Metric.CurveVariation.riemannianCurveLength g (loopLift γ) 0 1 :=
   le_of_eq (DifferentialGeometry.loopLength_eq_riemannianCurveVariation
     (I := I) (Q := Q) g γ hlip)
 
@@ -1064,14 +1064,14 @@ omit connectedQ in
 theorem loopLength_eq_riemannianCurveLength (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
     ENNReal.ofReal (loopLength g γ) =
-      DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 :=
+      Metric.CurveVariation.riemannianCurveLength g (loopLift γ) 0 1 :=
   DifferentialGeometry.loopLength_eq_riemannianCurveVariation
     (I := I) (Q := Q) g γ hlip
 
 omit connectedQ in
 theorem riemannianCurveLength_loop_ne_top (g : SmoothRiemannianMetric I Q)
     (γ : ContinuousFreeLoop Q) (hlip : IsLipschitzLoop g γ) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ) 0 1 ≠ (∞ : ℝ≥0∞) := by
+    Metric.CurveVariation.riemannianCurveLength g (loopLift γ) 0 1 ≠ (∞ : ℝ≥0∞) := by
   rw [← loopLength_eq_riemannianCurveLength g γ hlip]
   exact ENNReal.ofReal_ne_top
 
@@ -1079,7 +1079,7 @@ omit connectedQ in
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.Width.RegularLoop.length_eq_riemannianCurveLength (g : SmoothRiemannianMetric I Q)
     (γ : RegularLoop I Q) :
     ENNReal.ofReal (loopLength g γ.toContinuousLoop) =
-      DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (loopLift γ.toContinuousLoop) 0 1 :=
+      Metric.CurveVariation.riemannianCurveLength g (loopLift γ.toContinuousLoop) 0 1 :=
   loopLength_eq_riemannianCurveLength g γ.toContinuousLoop (γ.isLipschitz g)
 
 omit boundarylessI connectedQ in
@@ -1349,9 +1349,9 @@ private theorem riemannianCurveLength_pullbackMetricCross'
     {P : Type*} [TopologicalSpace P] [ChartedSpace H' P] [IsManifold J ∞ P]
     {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
     (g : SmoothRiemannianMetric J P) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), J⟯ P) (γ : ℝ → A) (a b : ℝ) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength (Diffeomorph.pullbackMetricCross g Ψ) γ a b =
-      DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength g (fun t => Ψ (γ t)) a b := by
-  unfold DifferentialGeometry.RicciFlow.Surgery.Topology.riemannianCurveLength
+    Metric.CurveVariation.riemannianCurveLength (Diffeomorph.pullbackMetricCross g Ψ) γ a b =
+      Metric.CurveVariation.riemannianCurveLength g (fun t => Ψ (γ t)) a b := by
+  unfold Metric.CurveVariation.riemannianCurveLength
   refine congrArg sSup (congrArg Set.range (funext fun p => ?_))
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [pullbackMetricCross_riemannianEDistOf]
@@ -1859,7 +1859,7 @@ theorem diskArea_lipschitz_comp (g : SmoothRiemannianMetric I Q)
       exact mul_nonneg (sq_nonneg (L : ℝ)) (parametricJacobian_nonneg g _ _ _)
     · by_cases hE : Module.finrank ℝ E = 0
       · let : Subsingleton H :=
-          DifferentialGeometry.RicciFlow.Extinction.Width.subsingleton_of_subsingleton_model I (Module.finrank_zero_iff.mp hE)
+          Metric.CurveVariation.subsingleton_of_subsingleton_model I (Module.finrank_zero_iff.mp hE)
         have hconstU : diskExtension u.map =ᶠ[𝓝 z] (fun _ => diskExtension u.map z) := by
           filter_upwards [hzU.continuousAt
             ((chartAt H (diskExtension u.map z)).open_source.mem_nhds

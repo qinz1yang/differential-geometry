@@ -50,15 +50,15 @@ theorem exists_presented_cap_window_scalar_lower_bound (Dcap Dstar : ℝ)
   have hsmall := ws.properties.window_close
   change metricDerivENormSupOn
     {y : standardCapWindow Dstar |
-      (riemannianEDistOf StandardCap.metric 0 y.val).toReal < Dstar} m
-    ws.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow Dstar))
-      (StandardCap.metric.restrictOpen (standardCapWindow Dstar)) < ENNReal.ofReal ε at hsmall
-  simp only [StandardCap.distance_zero] at hsmall
+      (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 y.val).toReal < Dstar} m
+    ws.windowMetric (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow Dstar))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow Dstar)) < ENNReal.ofReal ε at hsmall
+  simp only [Geometry.Neck.StandardCap.distance_zero] at hsmall
   have hrestrict := metricDerivENormSupOn_mono
     (show {y : standardCapWindow Dstar | ‖y.val‖ ≤ Dcap + 1} ⊆
       {y : standardCapWindow Dstar | ‖y.val‖ < Dstar} from fun y hy => hy.trans_lt hD)
-    hm ws.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow Dstar))
-      (StandardCap.metric.restrictOpen (standardCapWindow Dstar))
+    hm ws.windowMetric (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow Dstar))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow Dstar))
   have hscalar := (hbound ws.windowMetric
     (hrestrict.trans_lt (hsmall.trans_le (ENNReal.ofReal_le_ofReal hε))) x' hxn.le).1
   have hinc : ContMDiff ThreeModel ThreeModel ∞ inc := contMDiff_inclusion hs

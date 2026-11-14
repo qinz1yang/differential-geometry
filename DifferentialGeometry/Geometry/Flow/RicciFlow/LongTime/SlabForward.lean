@@ -167,7 +167,7 @@ theorem slab_forward_ball {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.Incomi
     exact hRm t ht y hmem
   have hUreg : ∀ y ∈ riemannianBallOf (G.flow.base.metric a) u ρ, y ∈ G.terminalRegularRegion :=
     fun y hy => mem_terminalRegularRegion_of_bound G
-      (isOpen_riemannianBallOf (G.flow.base.metric a) u ρ) hy ⟨le_rfl, G.lt⟩
+      (Geometry.Metric.isOpen_riemannianBallOf (G.flow.base.metric a) u ρ) hy ⟨le_rfl, G.lt⟩
       (fun y' hy' t ht => key y' hy' t ht)
   obtain ⟨γ, h0, h1, hγ, hclip, hlen⟩ := exists_clipped_path P (G.flow.base.metric a) hw
   have hγU : ∀ z, γ z ∈ riemannianBallOf (G.flow.base.metric a) u ρ := by

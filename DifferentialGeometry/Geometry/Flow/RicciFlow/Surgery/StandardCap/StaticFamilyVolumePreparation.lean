@@ -88,7 +88,7 @@ theorem exists_uniform_recentered_static_family_volume_bound :
           (∀ i, riemannianVolumeMeasure (𝓡 3) (InsertionQuotient (inv_pos.mpr (d i).precision_pos))
             (w i).data.outMetric (range (w i).data.capMap) ≤
               ENNReal.ofReal (8 * (metricScalarAt g (x₀ i)) ^ (-3 / 2 : ℝ)) *
-                riemannianVolumeMeasure (𝓡 3) StaticFamilyVolumePreparation.E3 metric {x | ‖x‖ ≤ transitionEnd}) := by
+                riemannianVolumeMeasure (𝓡 3) StaticFamilyVolumePreparation.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}) := by
   obtain ⟨c, hc, C, hC, A, hA, hsmall, hfactory⟩ := exists_uniform_recentered_static_preparation.{u, v, w}
   obtain ⟨δv, hδv, _, hvolume⟩ := exists_canonicalStaticInsertionWitness_cap_volume_bound_of_scalar_lower A hA
   have hcpos : 0 < c := lt_of_lt_of_le (by norm_num) hc

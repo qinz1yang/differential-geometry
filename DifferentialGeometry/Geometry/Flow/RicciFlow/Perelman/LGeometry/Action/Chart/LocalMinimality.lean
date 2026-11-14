@@ -314,7 +314,7 @@ theorem lChartAction_isLocalMinOn_of_lRegularizedAction_minimizer
           dsimp only [eps]
           exact mul_div_cancel₀ d hc.ne'
     obtain ⟨gammaV, _hgammaV, hVa0, hVab, hsrcV, hrepV⟩ :=
-      exists_continuous_curve_of_chartH1_segment_replacement (I := I) t htmono p gamma hgamma u hsrc hrep i hpos v
+      Topology.Manifold.exists_continuous_curve_of_chartH1_segment_replacement (I := I) t htmono p gamma hgamma u hsrc hrep i hpos v
         hvends (by simpa only [L] using hvtar)
     have hVa : gammaV a = gamma a := by
       rw [← ht0]

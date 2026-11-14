@@ -10,7 +10,6 @@ public import DifferentialGeometry.Geometry.Metric.Gluing
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 noncomputable section

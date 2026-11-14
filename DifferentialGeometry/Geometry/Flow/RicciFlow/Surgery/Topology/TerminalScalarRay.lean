@@ -221,7 +221,7 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
       (∀ i x, ∀ t ∈ Ioo ((H i).time (last i)) (time i), q₀ i < (G i).flow.scalar t x →
         |derivWithin (fun v => (G i).flow.scalar v x) (Iic t) t| ≤ C * (G i).flow.scalar t x ^ 2) →
       (∀ i, age i ≤ η) → Tendsto age atTop (𝓝 0) →
-      ∀ (z : ℕ → ThreeBall) (y : ∀ i, (G i).terminalRegularOpen)
+      ∀ (z : ℕ → Topology.Manifold.ThreeBall) (y : ∀ i, (G i).terminalRegularOpen)
         (trace : ∀ i, BackwardPointTrace (H i) (event i).succ (last i) (hle i) (y i).val),
       (∀ i, (trace i).point (event i).succ le_rfl (hle i) =
         (cap i).inclusion ((cap i).witness.cap (z i))) →

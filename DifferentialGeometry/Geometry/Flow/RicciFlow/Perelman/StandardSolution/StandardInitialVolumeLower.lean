@@ -38,7 +38,7 @@ theorem standard_initial_ball_volume_lower :
           riemannianVolumeMeasure (I := 𝓡 3) (M := StandardInitialVolumeLower.E3) (S.metric 0)
             {y | riemannianEDistOf (S.metric 0) p y < ENNReal.ofReal r} := by
   let : NeZero (Module.finrank ℝ StandardInitialVolumeLower.E3) := ⟨by simp⟩
-  let g := DifferentialGeometry.RicciFlow.StandardCap.metric
+  let g := Geometry.Neck.StandardCap.metric
   let : RiemannianBundle (fun x : StandardInitialVolumeLower.E3 ↦ TangentSpace (𝓡 3) x) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle StandardInitialVolumeLower.E3 (fun x : StandardInitialVolumeLower.E3 ↦ TangentSpace (𝓡 3) x) :=
@@ -46,7 +46,7 @@ theorem standard_initial_ball_volume_lower :
   let metricSpace : EMetricSpace StandardInitialVolumeLower.E3 := EMetricSpace.ofRiemannianMetric (𝓡 3) StandardInitialVolumeLower.E3
   let : PseudoEMetricSpace StandardInitialVolumeLower.E3 := metricSpace.toPseudoEMetricSpace
   let : @CompleteSpace StandardInitialVolumeLower.E3 metricSpace.toUniformSpace :=
-    DifferentialGeometry.RicciFlow.StandardCap.metric_complete.complete
+    Geometry.Neck.StandardCap.metric_complete.complete
   have hnorm : ∀ (p : StandardInitialVolumeLower.E3) (v : TangentSpace (𝓡 3) p),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner p v v)) := by
     intro p v
@@ -55,7 +55,7 @@ theorem standard_initial_ball_volume_lower :
   obtain ⟨K, hK, hcurv⟩ :=
     DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0
   obtain ⟨c, hc, hinj⟩ :=
-    DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius
+    Geometry.Neck.StandardCap.exists_pos_le_intrinsicInjectivityRadius
   have hRm : ∀ p : StandardInitialVolumeLower.E3, Real.sqrt (normSq0S g p 4 (metricRm04At g p)) ≤ K :=
     fun p ↦ hcurv p
   have hInj : ∀ p : StandardInitialVolumeLower.E3, ENNReal.ofReal c ≤ intrinsicInjRadius g hnorm p := hinj
@@ -80,7 +80,7 @@ theorem standard_uniform_initial_reducedVolume_lower (H : ℝ) (hH : 0 < H) :
   obtain ⟨K, hK, hinit⟩ :=
     DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0
   obtain ⟨c, hc, hinj⟩ :=
-    DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius
+    Geometry.Neck.StandardCap.exists_pos_le_intrinsicInjectivityRadius
   refine ⟨standard_solution_nonempty, initialReducedVolumeLowerCoeff 3 H K c,
     initialReducedVolumeLowerCoeff_pos 3 H K c hH hK hc, ?_⟩
   intro S T hTmem hT hTH x

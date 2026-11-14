@@ -40,7 +40,7 @@ theorem ncb_stage {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.
     (hne : ((sliceDec D ht C).component j).model.boundary
       ((sliceDec D ht C).component j).Carrier ≠ ∅) :
     Nonempty (NearlyCuspidalBoundary ((sliceDec D ht C).component j)
-      (cutMetric
+      (Geometry.Metric.Pullback.cutMetric
         ((scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) (postMetric F.observation t)).restrictOpen
           ((postStage F.observation t).toClosedOrientedManifold.componentOpen C))
         (sliceDec D ht C) j)

@@ -292,7 +292,7 @@ theorem TerminalLimitMetric.exists_time_fields_clipped_neck_pullback_convergence
       ∀ q : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
         ∀ v ∈ Icc (-1 : ℝ) 0, ∀ r ≤ k, ∀ z ∈ neckClosedTest δ,
           tensor02CovDerivNormWith r
-            (pullbackTensor02FieldCross (N n).cylindricalChart.chart
+            (Geometry.Metric.Convergence.pullbackTensor02FieldCross (N n).cylindricalChart.chart
               (restrictOpen0S 2 (V := (N n).cylindricalChart.target)
                 (B q (Real.clippedAffineTime s (τ n) (G.flow.scalar (τ n) x.1)
                     (metricScalarAt L.metric x) v) -
@@ -353,7 +353,7 @@ theorem TerminalLimitMetric.exists_time_fields_clipped_neck_pullback_convergence
       ∀ q : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
         ∀ v ∈ Icc (-1 : ℝ) 0, ∀ r ≤ k, ∀ z ∈ neckClosedTest δ,
           tensor02CovDerivNormWith r
-            (pullbackTensor02FieldCross (N n).cylindricalChart.chart
+            (Geometry.Metric.Convergence.pullbackTensor02FieldCross (N n).cylindricalChart.chart
               (restrictOpen0S 2 (V := (N n).cylindricalChart.target)
                 (B q (Real.clippedAffineTime s (τ n) (G.flow.scalar (τ n) x.1)
                     (metricScalarAt L.metric x) v) -

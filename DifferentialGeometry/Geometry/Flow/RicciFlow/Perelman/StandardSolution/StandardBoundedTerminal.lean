@@ -26,13 +26,13 @@ theorem standard_smooth_terminal_families_of_curvature_bound
           Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K) →
         ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardBoundedTerminal.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric ∧
+          G 0 = Geometry.Neck.StandardCap.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.RicciFlow.StandardCap.metric (G t) Λ) ∧
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
           (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardBoundedTerminal.E3,
-            metricCovDerivNorm N (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
+            metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
           (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardBoundedTerminal.E3,
-            metricDerivNorm N (G s) (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
+            metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
           (∀ (r : ℕ) (x₀ : StandardBoundedTerminal.E3) (i j : Fin (Module.finrank ℝ StandardBoundedTerminal.E3)),
             ContinuousOn
               (fun p : ℝ × StandardBoundedTerminal.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
@@ -54,7 +54,7 @@ theorem standard_smooth_terminal_families_of_curvature_bound
   obtain ⟨he, hc, hl⟩ := hb S hTS hRm
   obtain ⟨G, hEq, hComp, hEquiv, hCov, hLip, hJets⟩ :=
     exists_closed_terminal_family_of_reference_bounds (I := 𝓡 3) (M := StandardBoundedTerminal.E3)
-      inferInstance DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric_complete
+      inferInstance Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric_complete
       S.metric T Λ hT hΛ C L hL he hc hl
   have hpde : ∀ t ∈ Ico 0 T, ∀ (x : StandardBoundedTerminal.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (G s).inner x v w)

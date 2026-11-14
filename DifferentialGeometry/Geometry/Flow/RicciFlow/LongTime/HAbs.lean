@@ -83,7 +83,7 @@ theorem rfcB_of_collar_dist {H : ObservedHistory.{u}} {pp : CutoffParameters}
     (hDc : StandardCap.transitionEnd + 2 ≤ Dc)
     (hD : StandardCap.transitionEnd + 3 < pp.modelRadius)
     (hdist : ∀ c : neckRetainedCollar (R.static b).delta, c.1.2 ≤ 1 →
-      ∃ z : ThreeBall, riemannianEDistOf (H.event i).outputMetric
+      ∃ z : Manifold.ThreeBall, riemannianEDistOf (H.event i).outputMetric
         ((R.static b).inclusion ((R.static b).witness.cap z))
         ((R.static b).inclusion ((R.static b).witness.retained c)) <
           ENNReal.ofReal (3 / (2 * Real.sqrt (R.static b).neck.scale))) :

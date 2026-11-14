@@ -75,11 +75,11 @@ structure Capping {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
     (N : Type*) [TopologicalSpace N] where
   coreInclusion : C(T.core, N)
   coreEmbedding : Topology.IsEmbedding coreInclusion
-  cap : T.Boundary → C(ThreeBall, N)
+  cap : T.Boundary → C(Topology.Manifold.ThreeBall, N)
   capEmbedding : ∀ b, Topology.IsEmbedding (cap b)
   attaching : T.Boundary → Sphere 2 ≃ₜ Sphere 2
   boundary_eq : ∀ b y,
-    cap b (sphereToThreeBall y) = coreInclusion (T.coreBoundarySphere b (attaching b y))
+    cap b (Topology.Manifold.sphereToThreeBall y) = coreInclusion (T.coreBoundarySphere b (attaching b y))
   exhaustive : Set.range coreInclusion ∪ (⋃ b, Set.range (cap b)) = univ
   core_cap_intersection : ∀ b,
     Set.range coreInclusion ∩ Set.range (cap b) =
@@ -121,7 +121,7 @@ private theorem coreBoundary_subset_fiber (b : T.Boundary) :
 
 private theorem capRange_preconnected (b : T.Boundary) :
     IsPreconnected (range (K.cap b)) := by
-  have : ConnectedSpace ThreeBall := isConnected_iff_connectedSpace.mp
+  have : ConnectedSpace Topology.Manifold.ThreeBall := isConnected_iff_connectedSpace.mp
     ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩)
   exact isPreconnected_range (K.cap b).continuous
 
@@ -176,7 +176,7 @@ private theorem boundaryPoint_mem_corePart (b : T.Boundary) :
 
 private theorem boundaryPoint_mem_capRange (b : T.Boundary) :
     K.coreInclusion (T.coreBoundarySphere b (K.attaching b spherePoint)) ∈ range (K.cap b) :=
-  ⟨sphereToThreeBall spherePoint, K.boundary_eq b spherePoint⟩
+  ⟨Topology.Manifold.sphereToThreeBall spherePoint, K.boundary_eq b spherePoint⟩
 
 private theorem pieceAux_link (D : ConnectedComponents T.core)
     (b : {b : T.Boundary // capComponent (T := T) b = D}) :

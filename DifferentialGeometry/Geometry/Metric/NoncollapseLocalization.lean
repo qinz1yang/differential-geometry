@@ -34,7 +34,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery
 
 set_option autoImplicit false
 
@@ -79,4 +78,3 @@ theorem isOpen_riemannianBallOf (g : SmoothRiemannianMetric I M) (p : M) (r : Re
   exact isOpen_lt hcont continuous_const
 
 end DifferentialGeometry.Geometry.Metric
-

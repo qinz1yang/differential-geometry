@@ -41,7 +41,7 @@ def FineCapRealization (S : E.PresentedStaticCap fixed D m ε b) (D' : ℝ) (m' 
     (∀ x (v z : TangentSpace ThreeModel x), w.windowMetric.inner x v z =
       S.neck.scale * E.outputMetric.inner (J x)
         (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x z)) ∧
-    ∀ z : ThreeBall, ∃ x : standardCapWindow D', ‖x.val‖ ≤ StandardCap.transitionEnd ∧
+    ∀ z : Manifold.ThreeBall, ∃ x : standardCapWindow D', ‖x.val‖ ≤ StandardCap.transitionEnd ∧
       J x = S.inclusion (S.witness.cap z)
 
 def CanonicalInsertion (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
@@ -55,7 +55,7 @@ def CanonicalInsertion (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
       (d.oriented.positiveSideInsertionMetric fixed.collar_pos hAB).inner y v z =
         E.outputMetric.inner (J y) (mfderiv ThreeModel ThreeModel J y v)
           (mfderiv ThreeModel ThreeModel J y z)) ∧
-    ∀ z : ThreeBall, ∃ y : {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd},
+    ∀ z : Manifold.ThreeBall, ∃ y : {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd},
       J (adjunctionCell (radialCapBoundary StandardCap.transitionEnd_pos)
         (retainedBoundary (inv_pos.mpr d.precision_pos)) y) = S.inclusion (S.witness.cap z)
 

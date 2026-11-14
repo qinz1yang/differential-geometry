@@ -50,7 +50,7 @@ private theorem RelativeNeckPath.outward_graph
     (T : RelativeNeckPath g point savedNeck savedLevel W lower)
     (hlevel : ∀ i, |savedLevel i| ≤ 4)
     (hsaved : ∀ i, range (fun q : Sphere 2 => (savedNeck i).map (q, savedLevel i)) ⊆ W)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hneck : Nonempty (SpatialNeck g eps (T.neck.map (T.neck.center, T.level)))) :
     ∃ (p : M) (nk : SpatialNeck g eps p) (f : Sphere 2 → ℝ)
       (κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2),
@@ -64,7 +64,7 @@ private theorem RelativeNeckPath.outward_graph
   let x := T.neck.map (T.neck.center, T.level)
   obtain ⟨nk₀⟩ := hneck
   obtain ⟨η, h, hh, hsmall, hzero, _, heq⟩ :=
-    (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).2
+    (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).2
       eps heps M g T.point x T.neck nk₀ T.neck.center nk₀.center T.level 0
       T.bound (by norm_num) nk₀.center_eq.symm
   simp only [sub_zero] at hsmall
@@ -135,7 +135,7 @@ private theorem RelativeNeckPath.advance_or_return
         (range (fun q : Sphere 2 => (savedNeck j).map (q, savedLevel j))))
     (hlower : ∀ i, Disjoint (range lower)
       (range (fun q : Sphere 2 => (savedNeck i).map (q, savedLevel i))))
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hneck : Nonempty (SpatialNeck g eps (T.neck.map (T.neck.center, T.level)))) :
     T.returned ∨ ∃ U : RelativeNeckPath g point savedNeck savedLevel W lower,
@@ -279,7 +279,7 @@ private theorem RelativeNeckPath.exists_stopped_or_returned
         (range (fun q : Sphere 2 => (savedNeck j).map (q, savedLevel j))))
     (hlower : ∀ i, Disjoint (range lower)
       (range (fun q : Sphere 2 => (savedNeck i).map (q, savedLevel i))))
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepsrec : eps ≤ 1 / 156000) :
     ∃ T : RelativeNeckPath g point savedNeck savedLevel W lower,
@@ -374,8 +374,8 @@ theorem exists_spatial_neck_cylinder_stop_or_return_tolerance :
                 W ∪ R '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
               frontier (W ∪ R '' (univ ×ˢ Icc (0 : ℝ) 1)) =
                 ⋃ j : {j // j ≠ i}, range (fun q : Sphere 2 => (saved j.val).map (q,level j.val))) := by
-  let η₁ := Classical.choose (exists_spatial_neck_level_graph_tolerance.{u})
-  have hη₁ : 0 < η₁ := (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).1
+  let η₁ := Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})
+  have hη₁ : 0 < η₁ := (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).1
   let η₂ := Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u,v})
   have hη₂ : 0 < η₂ := (Classical.choose_spec (exists_spatial_neck_finite_frontier_step_tolerance.{u,v})).1
   refine ⟨min η₁ (min η₂ (1/156000)),lt_min hη₁ (lt_min hη₂ (by norm_num)),?_⟩

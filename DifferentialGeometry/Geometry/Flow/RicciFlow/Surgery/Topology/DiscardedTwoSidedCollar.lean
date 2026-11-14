@@ -24,7 +24,7 @@ theorem exists_discardedTwoSidedCollar
     (b : (H.event i).transition.trace.tubes.Boundary)
     (hb : (H.event i).transition.trace.capDiscarded b) :
     ∃ c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
-        (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (sphereToThreeBall y)),
+        (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)),
       ∃ hwidth : c.radius ≤ cuttingCollarWidth (G.delta b.1),
         ∀ q (hq : 0 ≤ q.2.val), c.toFun q = G.discardedCoreCollar b hb
           ((H.event i).transition.trace.capping.attaching b q.1,
@@ -39,7 +39,7 @@ theorem exists_discardedTwoSidedCollar
       hw (G.discardedCoreCollar b hb) (G.discardedCoreCollar_contMDiff b hb) hinj
       (fun s => G.discardedCoreCollar_mfderiv_bijective b hb (s, ⟨0, le_rfl, hw⟩))
   let c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
-      (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (sphereToThreeBall y)) := {
+      (fun y : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall y)) := {
     radius := d.radius
     radius_pos := d.radius_pos
     neighborhood := d.neighborhood

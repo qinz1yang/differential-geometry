@@ -46,7 +46,7 @@ theorem ncb_slice {K : ℕ} (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.
           ((D.truncation c).core.interior : Set _)))
     (hne : (dec.component i).model.boundary (dec.component i).Carrier ≠ ∅) :
     Nonempty (NearlyCuspidalBoundary (dec.component i)
-      (cutMetric
+      (Geometry.Metric.Pullback.cutMetric
         ((scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht)) m).restrictOpen
           (Q.toClosedOrientedManifold.componentOpen C)) dec i)
       K (max (B.accuracy t) (Real.sqrt (1 + B.accuracy t) * (Real.exp (-D.level / 2) * Dm)))) := by

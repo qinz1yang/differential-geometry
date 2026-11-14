@@ -325,7 +325,7 @@ theorem exists_static_surface_blowup_with_baseInjBound [ConnectedSpace M]
           (fun j => Real.sqrt (metricScalarAt (I := I) g (x j)))
           (fun j => Real.sqrt_pos.mpr (hQ j))).obj i).metric (x i) = 1) := by
   obtain ⟨x, r, hr, hQescape, hQr, hdist, _hratio, hlocal⟩ :=
-    exists_scalarSpatialPointSelection g hg hnonneg hunbounded p
+    Geometry.Metric.exists_scalarSpatialPointSelection g hg hnonneg hunbounded p
   let hQ : ∀ i, 0 < metricScalarAt (I := I) g (x i) := fun i => (hr i).2.2
   have hsqrt : Tendsto (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
       atTop atTop := Real.tendsto_sqrt_atTop.comp hQescape

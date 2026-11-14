@@ -133,7 +133,7 @@ theorem selected_sublevel_types_withCarrier
       rw [← Ψ.toPartialEquiv.image_source_eq_target]
       rw [hsrc, huniv]
     have instCpt_LPA02b : CompactSpace (N (Z.zero c hc).model) := hcpt
-    let Φ := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.globalDiffeomorphOfUniv Ψ
+    let Φ := Manifold.globalDiffeomorphOfUniv Ψ
       (hsrc.trans hunivA) htgt
     exact ⟨hunivA, hcpt, ⟨Φ⟩, exists_compactNonnegativeType_of_diffeomorph (oX i) Φ
       (by exact_mod_cast (show 2 ≤ K - 1 by omega)) Gc hGc⟩

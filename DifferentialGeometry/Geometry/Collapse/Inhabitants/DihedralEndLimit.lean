@@ -167,7 +167,7 @@ theorem dihedralEnd_ball_image (ε L r : ℝ) (hε : 0 < ε) (hL : 0 < L) (b : B
         (hq.trans ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith)))
       have hq2 : riemannianEDistOf gQ (jm p) q < ENNReal.ofReal (2 * r) :=
         hq.trans ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith))
-      have hi := edistOf_map_le_of_metric_upper_on_ball gQ gM jm.symm (jm p) q
+      have hi := Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball gQ gM jm.symm (jm p) q
         (by positivity : 0 < 2 * r) (by norm_num : (0 : ℝ) < 1) hsource hupper hq2
       have hip : jm.symm.toPartialEquiv (jm.toPartialEquiv p) = p := jm.left_inv hpm
       rw [hip, _root_.ENNReal.ofReal_one, one_mul] at hi

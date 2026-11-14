@@ -37,7 +37,7 @@ theorem ckErr_eq_zero_of_eq_id (H : FiniteVolumeHyperbolicModel.{u})
   · exact metricDerivNorm_self j _ _ _
   · simp only [pullbackRestrict, SmoothRiemannianMetric.pullbackOfImmersion_inner,
       scaleMetric_inner, one_mul, SmoothRiemannianMetric.restrictOpen_inner]
-    rw [mfderiv_comp_val F U hF z v, mfderiv_comp_val F U hF z w, hd z z.2, mfderiv_id,
+    rw [Geometry.Metric.Pullback.mfderiv_comp_val F U hF z v, Geometry.Metric.Pullback.mfderiv_comp_val F U hF z w, hd z z.2, mfderiv_id,
       hFU z z.2]
     rfl
 

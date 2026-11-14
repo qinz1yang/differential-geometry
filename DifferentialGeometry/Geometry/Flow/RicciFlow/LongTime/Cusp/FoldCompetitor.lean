@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitor
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 
 @[expose] public section
 

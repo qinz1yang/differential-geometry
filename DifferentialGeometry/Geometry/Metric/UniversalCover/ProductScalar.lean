@@ -40,9 +40,9 @@ theorem metricScalarAt_lifted_native
     intro i j
     change g.inner (UniversalCover.proj x') (b i) (b j) = _
     exact hb i j
-  rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal
+  rw [Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal
       (UniversalCover.liftedMetric (I := I) g) b' hb',
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal g b hb]
+    Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal g b hb]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   change metricRm04At (I := I) (UniversalCover.liftedMetric (I := I) g) x'
       (vec4 (b j) (b i) (b i) (b j)) =
@@ -72,7 +72,7 @@ theorem universalCover_product_scalar_eq
     (Diffeomorph.pullbackMetricCross_inner
       (UniversalCover.liftedMetric (I := I) g) Phi (z, r) (v, a) (w, c)).trans
         (hproduct z r v w a c)
-  have hp := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricScalarAt_product_real_of_inner_eq h gP hP y s
+  have hp := Metric.metricScalarAt_product_real_of_inner_eq h gP hP y s
   have hc := metricScalar_cross (UniversalCover.liftedMetric (I := I) g) Phi (y, s)
   have hl := metricScalarAt_lifted_native g (Phi (y, s))
   exact (hc.trans hl).symm.trans hp

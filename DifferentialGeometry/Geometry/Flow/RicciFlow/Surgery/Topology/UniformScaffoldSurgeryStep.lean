@@ -100,7 +100,7 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
             (∀ b, (Record.static b).witness.HasRadialCoordinates) ∧
             Record.DeepNecks (5 / 4) ∧
             q.delta s ≤ δbound ∧ q.neckRadius s ≤ ρbound) ∧
-          (q.modelAccuracy ≤ 1 / 2 → standardCapL + 1 ≤ q.modelRadius →
+          (q.modelAccuracy ≤ 1 / 2 → Geometry.Neck.StandardCap.standardCapL + 1 ≤ q.modelRadius →
             E.toMetricCutCapEvent.HasUniformDistanceScalar Cdist) ∧
           E.transition.boundaryFrameReversing ∧
           E.toMetricCutCapEvent.poincareStandardDiscarded ∧
@@ -334,7 +334,7 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   have hDistance := hRecordData.2.2.2
   obtain ⟨Eappend, hOldAppend, hInitial, hHEq, hK⟩ := happend
   have hDistanceE : parameters.modelAccuracy ≤ 1 / 2 →
-      standardCapL + 1 ≤ parameters.modelRadius → E.HasUniformDistanceScalar Cdist :=
+      Geometry.Neck.StandardCap.standardCapL + 1 ≤ parameters.modelRadius → E.HasUniformDistanceScalar Cdist :=
     fun hacc hD => (hDistance hacc hD).1
   clear * - hpf hpD hpm hpa hpc hclass hδη hpρ hs0 hρle hpδ' hpρ' hpf' hpc' hpm'
     hpD' hpa' hvol hDistanceE hEG hEL hbfr hi hwin hcoordinates hdeep hstdE hHEq hK

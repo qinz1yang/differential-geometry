@@ -210,10 +210,10 @@ theorem splitSurface_scalar_pos_at_zero_of_negative_product
     hcone (t := (-1 : ℝ)) (b := 0) neg_one_lt_zero.le (by simp)
     (by intro t ht; simpa using ht) (UniversalCover.proj (Phi (y, 0)))
   have hm : F.S.scalar (-1) (UniversalCover.proj (Phi (y, 0))) = G.S.scalar (-1) y :=
-    universalCover_product_scalar_eq (F.S.family.metric (-1))
+    Geometry.Metric.universalCover_product_scalar_eq (F.S.family.metric (-1))
       (G.S.family.metric (-1)) Phi (hproduct (-1) neg_one_lt_zero) y 0
   have hz : F.S.scalar 0 (UniversalCover.proj (Phi (y, 0))) = G.S.scalar 0 y :=
-    universalCover_product_scalar_eq (F.S.family.metric 0)
+    Geometry.Metric.universalCover_product_scalar_eq (F.S.family.metric 0)
       (G.S.family.metric 0) Phi hprod0 y 0
   exact (hscalar (-1) neg_one_lt_zero y).trans_le (calc
     G.S.scalar (-1) y = F.S.scalar (-1) (UniversalCover.proj (Phi (y, 0))) := hm.symm

@@ -177,7 +177,7 @@ theorem coe_arg_mul_cexp_div_two_pi {w : ℂ} (hw : w ≠ 0) (σ : ℝ) :
       Complex.arg w / (2 * Real.pi) + (k : ℝ) := by
     field_simp
     linarith
-  rw [heq, RicciFlow.Extinction.CurveShortening.coe_add_intCast_period]
+  rw [heq, VectorField.coe_add_intCast_period]
 
 theorem exists_leftInverse_addCircle_of_local {n : ℕ∞} {b : AddCircle (1 : ℝ) → M}
     (hb : Continuous b)
@@ -374,7 +374,7 @@ theorem soulBase_closedGeodesic
       have := mul_left_cancel₀ hℓ.ne' this
       linarith
     change ((s : ℝ) : AddCircle (1 : ℝ)) = ((t : ℝ) : AddCircle (1 : ℝ))
-    rw [hst, RicciFlow.Extinction.CurveShortening.coe_add_intCast_period]
+    rw [hst, VectorField.coe_add_intCast_period]
   have hrange : range b = range (fun t => (g.geodesicFlow p t).proj) := by
     ext x
     constructor

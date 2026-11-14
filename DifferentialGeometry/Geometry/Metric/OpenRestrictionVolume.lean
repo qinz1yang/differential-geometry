@@ -127,7 +127,7 @@ private theorem openRestrictionVolume_chart_apply
     measurableSet_extChartAt_target a
   have hTM : MeasurableSet (extChartAt I (a : M)).target :=
     measurableSet_extChartAt_target (a : M)
-  have hsub := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.extChartAt_opens_target_subset (I := I) U a
+  have hsub := Convergence.extChartAt_opens_target_subset (I := I) U a
   have hextend (f : E → ℝ≥0∞) :
       ∫⁻ y in (extChartAt I a).target, f y ∂modelHaar (E := E) =
         ∫⁻ y in (extChartAt I (a : M)).target,

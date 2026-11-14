@@ -36,7 +36,7 @@ theorem NormalizedNeck.exists_backwardPointTrace_of_mem_chart_image
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -70,7 +70,7 @@ theorem NormalizedNeck.chart_image_subset_backwardSurvivorTerminalFaceMap_range
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -96,7 +96,7 @@ theorem NormalizedNeck.exists_backwardPointTrace_of_mem_footprint
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -158,7 +158,7 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_of_cap_scal
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -245,7 +245,7 @@ theorem NormalizedNeck.exists_backwardPointTrace_on_time_window_of_mem_chart_ima
     (hOld : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -280,7 +280,7 @@ theorem NormalizedNeck.chart_image_subset_backwardSurvivorTerminalFaceMap_range_
     (hOld : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -307,7 +307,7 @@ theorem NormalizedNeck.exists_backwardPointTrace_on_time_window_of_mem_footprint
     (hOld : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -369,7 +369,7 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_on_time_win
     (hOld : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →

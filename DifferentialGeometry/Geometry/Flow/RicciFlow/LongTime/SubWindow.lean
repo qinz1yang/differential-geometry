@@ -24,7 +24,7 @@ theorem exists_backwardPointTrace_isTracedRegion_of_scalarBound {P : OrientedThr
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)
-      (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : ThreeBall),
+      (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
       ((Hp.records n i).static b).neck.scale / 2 ≤
         metricScalarAt ((Hp.records n i).static b).witness.metric
           (((Hp.records n i).static b).witness.cap z))

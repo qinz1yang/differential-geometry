@@ -150,7 +150,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
         (𝓝 (S.scalar t x * (S.scalar t x)⁻¹ ^ j)) := hQlim.mul ((hQlim.inv₀ W.scalar_pos.ne').pow j)
     have hBeta : Tendsto (fun n => C n * (C n)⁻¹ ^ j) atTop (𝓝 (1 : ℝ)) := by
       simpa only [inv_one, one_pow, one_mul] using hClim.mul ((hClim.inv₀ one_ne_zero).pow j)
-    have hh := eventually_strict_weighted_error_norm_on_scaled_ball
+    have hh := Geometry.Metric.eventually_strict_weighted_error_norm_on_scaled_ball
       (fun s => W.model.S.base.metric s) (A j) (B j) W.model.basepoint (modelRadius eps) hK
       (fun y hy => by
         obtain ⟨V₁, hV₁, hp₁, ht₁, hAc⟩ := hAreg (⟨y, hKU hy⟩ : U)

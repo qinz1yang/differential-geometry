@@ -30,10 +30,10 @@ theorem PartialStandardSolution.metric_comparison_closed (S : PartialStandardSol
     (hRm : ∀ t ∈ Icc 0 θ, ∀ x : UniformMetricComparison.E3,
       Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K)
     (t : ℝ) (ht : t ∈ Icc 0 θ) (x : UniformMetricComparison.E3) (v : TangentSpace (𝓡 3) x) :
-    Real.exp (-(18 * K * t)) * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤
+    Real.exp (-(18 * K * t)) * Geometry.Neck.StandardCap.metric.inner x v v ≤
       (S.metric t).inner x v v ∧
     (S.metric t).inner x v v ≤
-      Real.exp (18 * K * t) * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v := by
+      Real.exp (18 * K * t) * Geometry.Neck.StandardCap.metric.inner x v v := by
   have hdomain : Icc 0 θ ⊆ S.domain := fun s hs =>
     (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos s).mpr
       ⟨hs.1, (ENNReal.ofReal_le_ofReal hs.2).trans_lt hθT⟩
@@ -51,10 +51,10 @@ theorem uniformStandardLifetime_metricComparison (θ : ℝ) (hθ : 0 ≤ θ)
     (hlt : ENNReal.ofReal θ < uniformStandardLifetime) :
     ∃ Λ : ℝ, 1 ≤ Λ ∧ ∀ S : StandardSolution, ∀ t ∈ Icc 0 θ,
       t ∈ S.val.domain ∧ ∀ (x : UniformMetricComparison.E3) (v : TangentSpace (𝓡 3) x),
-        Λ⁻¹ * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤
+        Λ⁻¹ * Geometry.Neck.StandardCap.metric.inner x v v ≤
           (S.val.metric t).inner x v v ∧
         (S.val.metric t).inner x v v ≤
-          Λ * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v := by
+          Λ * Geometry.Neck.StandardCap.metric.inner x v v := by
   obtain ⟨hT, K, hK, hRm⟩ := uniformStandardLifetime_slab θ hθ hlt
   let Λ : ℝ := Real.exp (18 * K * θ)
   have hΛ : 1 ≤ Λ := Real.one_le_exp (mul_nonneg (mul_nonneg (by norm_num) hK) hθ)
@@ -68,10 +68,10 @@ theorem uniformStandardLifetime_metricComparison (θ : ℝ) (hθ : 0 ≤ θ)
   have h := S.val.metric_comparison_closed (hT S) hK (hRm S) t ht x v
   have hscale : 18 * K * t ≤ 18 * K * θ :=
     mul_le_mul_of_nonneg_left ht.2 (mul_nonneg (by norm_num) hK)
-  have hnonneg : 0 ≤ DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v := by
+  have hnonneg : 0 ≤ Geometry.Neck.StandardCap.metric.inner x v v := by
     by_cases hv : v = 0
     · simp only [hv, map_zero, le_refl]
-    · exact (DifferentialGeometry.RicciFlow.StandardCap.metric.pos x v hv).le
+    · exact (Geometry.Neck.StandardCap.metric.pos x v hv).le
   constructor
   · have he : Λ⁻¹ ≤ Real.exp (-(18 * K * t)) := by
       rw [show Λ⁻¹ = Real.exp (-(18 * K * θ)) from (Real.exp_neg _).symm]

@@ -270,7 +270,7 @@ theorem capWitness_at_extendedFirstCeiling (Γ : ClosedBirthConstants) :
     ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
       {fixed : StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
-      ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m → ∀ x : ThreeBall,
+      ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m → ∀ x : Topology.Manifold.ThreeBall,
       ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
           (firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ) (secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ)
           (S.inclusion (S.witness.cap x)),

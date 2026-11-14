@@ -408,7 +408,7 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_local
     rw [(hrec n).2.2.2.1]
     exact (hζ n).trans (min_le_left _ _)
   have hscale (n : ℕ) (i : Fin (H n).eventCount)
-      (b : ((H n).toHistory.event i).RetainedBoundaryIndex) (w : ThreeBall) :
+      (b : ((H n).toHistory.event i).RetainedBoundaryIndex) (w : Topology.Manifold.ThreeBall) :
       ((records n i).static b).neck.scale / 2 ≤
       metricScalarAt ((records n i).static b).witness.metric
         (((records n i).static b).witness.cap w) :=

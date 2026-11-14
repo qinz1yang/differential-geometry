@@ -13,7 +13,6 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
@@ -77,13 +76,13 @@ theorem pullbackRestrict_self_eq_fixed (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯
       Function.Injective (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) y)) :
     pullbackRestrict H (scaleMetric (I := 𝓡 3) 1 one_pos H.metric) (e : H.Carrier → H.Carrier)
         U he hinj =
-      fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
+      Geometry.Metric.Convergence.fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
         (H.metric.restrictOpen (diffImage H e U)) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [fixedDomainPullbackMetric_inner]
+  rw [Geometry.Metric.Convergence.fixedDomainPullbackMetric_inner]
   simp only [pullbackRestrict, SmoothRiemannianMetric.pullbackOfImmersion_inner,
-    scaleMetric_inner, one_mul, mfderiv_comp_val (e : H.Carrier → H.Carrier) U he x]
+    scaleMetric_inner, one_mul, Geometry.Metric.Pullback.mfderiv_comp_val (e : H.Carrier → H.Carrier) U he x]
   rfl
 
 theorem pullbackRestrict_comp_eq_fixed (g : SmoothRiemannianMetric (𝓡 3) N)
@@ -92,26 +91,26 @@ theorem pullbackRestrict_comp_eq_fixed (g : SmoothRiemannianMetric (𝓡 3) N)
     (hinj : ∀ y ∈ e '' (U : Set H.Carrier), Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) :
     pullbackRestrict H g (f ∘ e) U (contMDiffOn_comp_diff H e U f hf)
         (mfderiv_inj_comp_diff H e U f hf hinj) =
-      fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
+      Geometry.Metric.Convergence.fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
         (pullbackRestrict H g f (diffImage H e U) hf hinj) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [fixedDomainPullbackMetric_inner]
+  rw [Geometry.Metric.Convergence.fixedDomainPullbackMetric_inner]
   have hL := SmoothRiemannianMetric.pullbackOfImmersion_inner (I := 𝓡 3) g
-    (fun z : U => (f ∘ e) z) (contMDiff_restrict (f ∘ e) U (contMDiffOn_comp_diff H e U f hf))
+    (fun z : U => (f ∘ e) z) (Geometry.Metric.Pullback.contMDiff_restrict (f ∘ e) U (contMDiffOn_comp_diff H e U f hf))
     (fun z => immersion_restrict_inj H (f ∘ e) U (contMDiffOn_comp_diff H e U f hf)
       (mfderiv_inj_comp_diff H e U f hf hinj) z) x v w
   have hR := SmoothRiemannianMetric.pullbackOfImmersion_inner (I := 𝓡 3) g
-    (fun z : diffImage H e U => f z) (contMDiff_restrict f _ hf)
+    (fun z : diffImage H e U => f z) (Geometry.Metric.Pullback.contMDiff_restrict f _ hf)
     (fun z => immersion_restrict_inj H f (diffImage H e U) hf hinj z)
     ⟨e x, x, x.2, rfl⟩ (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x v)
     (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x w)
   refine hL.trans (Eq.trans ?_ hR.symm)
-  rw [mfderiv_comp_val (f ∘ e) U (contMDiffOn_comp_diff H e U f hf) x v,
-    mfderiv_comp_val (f ∘ e) U (contMDiffOn_comp_diff H e U f hf) x w]
-  have e1 := mfderiv_comp_val f (diffImage H e U) hf ⟨e x, x, x.2, rfl⟩
+  rw [Geometry.Metric.Pullback.mfderiv_comp_val (f ∘ e) U (contMDiffOn_comp_diff H e U f hf) x v,
+    Geometry.Metric.Pullback.mfderiv_comp_val (f ∘ e) U (contMDiffOn_comp_diff H e U f hf) x w]
+  have e1 := Geometry.Metric.Pullback.mfderiv_comp_val f (diffImage H e U) hf ⟨e x, x, x.2, rfl⟩
     (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x v)
-  have e2 := mfderiv_comp_val f (diffImage H e U) hf ⟨e x, x, x.2, rfl⟩
+  have e2 := Geometry.Metric.Pullback.mfderiv_comp_val f (diffImage H e U) hf ⟨e x, x, x.2, rfl⟩
     (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x w)
   exact congrArg₂ (fun a b => g.inner (f (e x)) a b)
     ((mfderiv_comp_diff H e U f hf x v).trans e1.symm)

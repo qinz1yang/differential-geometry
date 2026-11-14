@@ -57,14 +57,14 @@ theorem defect_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     exact (le_of_eq e.symm).trans (hck k hk).le
   have hε0 : 0 ≤ δ := le_trans (Real.sqrt_nonneg _) (hsmall 0 (by norm_num))
   have hloc : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fun z : U => f z) :=
-    isLocalDiffeomorph_of_injective_mfderiv (fun z : U => f z) (contMDiff_restrict f U hF)
+    isLocalDiffeomorph_of_injective_mfderiv (fun z : U => f z) (Geometry.Metric.Pullback.contMDiff_restrict f U hF)
       (immersion_restrict_inj H f U hF hinj) rfl
   obtain ⟨W, hW⟩ : ∃ W : TangentSpace (𝓡 3) xU,
       mfderiv (𝓡 3) (𝓡 3) f xU W = V := by
     let e : TangentSpace (𝓡 3) xU ≃L[ℝ] TangentSpace (𝓡 3) (f xU) :=
       (hloc xU).mfderivToContinuousLinearEquiv (by simp)
     obtain ⟨W, hW⟩ := e.surjective V
-    exact ⟨W, (mfderiv_comp_val f U hF xU W).symm.trans hW⟩
+    exact ⟨W, (Geometry.Metric.Pullback.mfderiv_comp_val f U hF xU W).symm.trans hW⟩
   obtain ⟨hR0, hI0⟩ := ricci_pullbackRestrict H m f U hF hinj xU W
   have hR : ricciTensor u xU W W = ricciTensor m (f x) V V :=
     hR0.trans (congrArg (fun Z : TangentSpace (𝓡 3) (f x) => ricciTensor m (f x) Z Z) hW)

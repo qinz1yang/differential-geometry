@@ -48,18 +48,18 @@ def standardCapCoreHomeomorph :
     standardCapClosedCore ≃ₜ {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} where
   toFun x := ⟨x.val, by
     simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right,
-      show standardCapL = StandardCap.transitionEnd from rfl] using x.property⟩
+      show StandardCap.standardCapL = StandardCap.transitionEnd from rfl] using x.property⟩
   invFun x := ⟨x.val, by
     simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right,
-      show standardCapL = StandardCap.transitionEnd from rfl] using x.property⟩
+      show StandardCap.standardCapL = StandardCap.transitionEnd from rfl] using x.property⟩
   left_inv _ := Subtype.ext rfl
   right_inv _ := Subtype.ext rfl
   continuous_toFun := continuous_subtype_val.subtype_mk (fun x => by
     simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right,
-      show standardCapL = StandardCap.transitionEnd from rfl] using x.property)
+      show StandardCap.standardCapL = StandardCap.transitionEnd from rfl] using x.property)
   continuous_invFun := continuous_subtype_val.subtype_mk (fun x => by
     simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right,
-      show standardCapL = StandardCap.transitionEnd from rfl] using x.property)
+      show StandardCap.standardCapL = StandardCap.transitionEnd from rfl] using x.property)
 
 @[instance_reducible] def standardCapCoreChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) standardCapClosedCore :=
@@ -138,8 +138,8 @@ theorem capChart_range : range w.capChart = range w.data.capInclusion := by
   exact w.properties.capMap_image
 
 theorem capChart_boundary (y : Sphere 2)
-    (hx : standardCapL • y.val ∈ standardCapClosedCore) :
-    w.capChart ⟨standardCapL • y.val, hx⟩ =
+    (hx : StandardCap.standardCapL • y.val ∈ standardCapClosedCore) :
+    w.capChart ⟨StandardCap.standardCapL • y.val, hx⟩ =
       w.data.retainedInclusion (retainedBoundary (inv_pos.mpr d.precision_pos) y) := by
   exact w.properties.capMap_boundary y
 
@@ -250,7 +250,7 @@ theorem exists_window_preimage_cap (w : CanonicalStaticInsertionWitness d A hA D
   obtain ⟨x, hx⟩ := hz
   have hxnorm : ‖x.val‖ ≤ transitionEnd := by
     simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right,
-      standardCapL_eq_transitionEnd] using x.property
+      StandardCap.standardCapL_eq_transitionEnd] using x.property
   refine ⟨⟨x.val, hxnorm.trans_lt hD⟩, hxnorm, ?_⟩
   exact (w.windowMap_eq_capChart x.val (hxnorm.trans_lt hD) x.property).trans hx
 

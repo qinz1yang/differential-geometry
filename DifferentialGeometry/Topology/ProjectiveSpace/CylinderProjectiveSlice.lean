@@ -62,7 +62,7 @@ theorem isCompact_range_projectiveSlice : IsCompact (Set.range projectiveSlice) 
   isCompact_range continuous_projectiveSlice
 
 theorem contMDiff_projectiveSlice : ContMDiff (𝓡 2) CylinderI ∞ projectiveSlice := by
-  apply contMDiff_of_comp_surjective_localDiffeomorph
+  apply Topology.Manifold.contMDiff_of_comp_surjective_localDiffeomorph
     SphereAntipodalQuotient.proj SphereAntipodalQuotient.isLocalDiffeomorph_proj
     SphereAntipodalQuotient.surjective_proj
   exact isLocalDiffeomorph_proj.contMDiff.comp (contMDiff_id.prodMk contMDiff_const)

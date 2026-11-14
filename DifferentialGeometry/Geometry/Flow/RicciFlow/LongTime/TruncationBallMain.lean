@@ -60,7 +60,7 @@ theorem truncation_ball_sandwich_level (x : H.Carrier) {A : ℝ} (hA0 : 0 ≤ A)
         T.cuspMap i q ∈ riemannianClosedBallOf H.metric x (n - 1)) := by
   refine ⟨?_, ?_, ?_⟩
   · refine fun y hy => ?_
-    have hopen := isOpen_riemannianBallOf H.metric x (n / 2 + 1)
+    have hopen := Metric.isOpen_riemannianBallOf H.metric x (n / 2 + 1)
     have hsub : riemannianBallOf H.metric x (n / 2 + 1) ⊆
         range (truncationAtLevel T hS).inclusion := by
       intro y hy'

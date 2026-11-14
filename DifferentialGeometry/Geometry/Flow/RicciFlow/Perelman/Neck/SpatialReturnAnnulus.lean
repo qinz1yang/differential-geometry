@@ -46,7 +46,7 @@ theorem exists_spatial_neck_return_annulus_tolerance :
             frontier (A '' (univ ×ˢ Icc (0 : ℝ) 1)) = frontier W ∧
             (A '' (univ ×ˢ Icc (0 : ℝ) 1)) ∩ W = frontier W ∧
             W ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1) = univ := by
-  obtain ⟨eta, heta, hgraph⟩ := exists_spatial_neck_level_graph_tolerance.{u}
+  obtain ⟨eta, heta, hgraph⟩ := Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ _ g p p' nk nk' f hf hfsmall hfzero
     W a ha hregular hfront hdis hout v u b hfb hb hmeet

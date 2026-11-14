@@ -40,7 +40,7 @@ omit [FiniteDimensional ℝ E] in
 theorem contDiff_loopSlice {γ : ℝ → ContinuousFreeLoop E}
     (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle)))
     (z : Surgery.Topology.Circle) : ContDiff ℝ ∞ (fun r : ℝ => γ r z) := by
-  obtain ⟨x, -, hx⟩ := exists_lift_mem_Icc z
+  obtain ⟨x, -, hx⟩ := Geometry.VectorField.exists_lift_mem_Icc z
   have h : ContDiff ℝ ∞ (fun r : ℝ => γ r (x : Surgery.Topology.Circle)) :=
     hγ.comp (contDiff_id.prodMk contDiff_const)
   simpa only [hx] using h
@@ -63,13 +63,13 @@ omit [FiniteDimensional ℝ E] in
 theorem fderiv_graphLift_apply {γ : ℝ → ContinuousFreeLoop E}
     (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle)))
     (q : ℝ × ℝ) :
-    fderiv ℝ (graphLift γ) q =
+    fderiv ℝ (Geometry.VectorField.graphLift γ) q =
       (ContinuousLinearMap.fst ℝ ℝ ℝ).prod
         (fderiv ℝ (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) q) := by
   have hΓ : DifferentiableAt ℝ
       (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) q :=
     (hγ.differentiable (by norm_num)).differentiableAt
-  rw [show graphLift γ = fun p : ℝ × ℝ =>
+  rw [show Geometry.VectorField.graphLift γ = fun p : ℝ × ℝ =>
     (p.1, γ p.1 (p.2 : Surgery.Topology.Circle)) from rfl]
   rw [(differentiableAt_fst (p := q)).fderiv_prodMk hΓ, fderiv_fst]
 
@@ -97,7 +97,7 @@ theorem injective_fderiv_graphLift_of_slice_deriv_ne {γ : ℝ → ContinuousFre
     (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle)))
     {q : ℝ × ℝ}
     (hne : deriv (fun y : ℝ => γ q.1 (y : Surgery.Topology.Circle)) q.2 ≠ 0) :
-    Function.Injective (fderiv ℝ (graphLift γ) q) := by
+    Function.Injective (fderiv ℝ (Geometry.VectorField.graphLift γ) q) := by
   have hg : DifferentiableAt ℝ
       (fun p : ℝ × ℝ => γ p.1 (p.2 : Surgery.Topology.Circle)) q :=
     (hγ.differentiable (by norm_num)).differentiableAt
@@ -111,9 +111,9 @@ theorem injective_fderiv_graphLift_of_slice_deriv_ne {γ : ℝ → ContinuousFre
 theorem loopFamilyVelocityExtension_modelSpace (a b : ℝ) (γ : ℝ → ContinuousFreeLoop E)
     (hemb : ∀ t, Function.Injective (fun z : Surgery.Topology.Circle => γ t z))
     (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle)))
-    (hi : ∀ q : ℝ × ℝ, Function.Injective (fderiv ℝ (graphLift γ) q)) :
+    (hi : ∀ q : ℝ × ℝ, Function.Injective (fderiv ℝ (Geometry.VectorField.graphLift γ) q)) :
     LoopFamilyVelocityExtension (I := 𝓘(ℝ, E)) a b γ := by
-  obtain ⟨X, hX, hXeq⟩ := exists_contDiff_loopFamilyVelocity a b γ hemb hγ hi
+  obtain ⟨X, hX, hXeq⟩ := Geometry.VectorField.exists_contDiff_loopFamilyVelocity a b γ hemb hγ hi
   refine ⟨fun t p => (X t p : TangentSpace 𝓘(ℝ, E) p), ?_, ?_, ?_⟩
   · exact contMDiff_tangentSection_of_contDiff hX
   · intro t ht z
@@ -136,7 +136,7 @@ theorem injective_fderiv_graphLift_of_immersedOn {γ : ℝ → ContinuousFreeLoo
     (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle)))
     {J : Set ℝ} (hi : (curveOfLoopFamily γ).ImmersedOn (I := 𝓘(ℝ, E)) J)
     {x t : ℝ} (ht : t ∈ J) :
-    Function.Injective (fderiv ℝ (graphLift γ) (t, x)) :=
+    Function.Injective (fderiv ℝ (Geometry.VectorField.graphLift γ) (t, x)) :=
   injective_fderiv_graphLift_of_slice_deriv_ne hγ (deriv_loopSlice_ne_zero_of_immersedOn ht hi)
 
 omit [FiniteDimensional ℝ E] in

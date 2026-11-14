@@ -106,7 +106,7 @@ theorem hasDerivAt_pullbackMetric_eq_lieDerivMetric
   have hback := hslotAt.comp t ((hasDerivAt_id t).sub_const a)
   have htimeEq : a + (t - a) = t := by ring
   have hnat :=
-    DifferentialGeometry.RicciFlow.Pullback.lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
+    Metric.lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
       (I := I) gbar (Phi t) (V t) (V t).contMDiff
       (Diffeomorph.pushforward_contMDiff (Phi t) (V t).contMDiff) x v w
   have hvalue :

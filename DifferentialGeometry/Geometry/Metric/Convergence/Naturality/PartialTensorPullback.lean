@@ -14,7 +14,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry
 
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -47,30 +46,30 @@ theorem exists_partial_pullback_tensor_time_tower
   let psi : Diffeomorph J I U V ∞ :=
     DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi hU
   let C : ℕ → ℝ → Tensor0SField (I := J) (M := U) (n := ∞) 2 :=
-    fun q t => pullbackTensor02FieldCross psi (restrictOpen0S (I := I) 2 (V := V) (A q t))
+    fun q t => Geometry.Metric.Convergence.pullbackTensor02FieldCross psi (restrictOpen0S (I := I) 2 (V := V) (A q t))
   have hC (q : ℕ) (t : ℝ) (ht : t ∈ times) (y : U) :
       HasDerivWithinAt (fun s => C q s y) (C (q + 1) t y) times t := by
-    apply hasDerivWithinAt_pullbackTensor02FieldCross psi
+    apply Geometry.Metric.Convergence.hasDerivWithinAt_pullbackTensor02FieldCross psi
       (fun s => restrictOpen0S (I := I) 2 (V := V) (A q s))
       (restrictOpen0S (I := I) 2 (V := V) (A (q + 1) t)) y
     let basis := Module.finBasis ℝ (TangentSpace I (psi y))
     apply tensor0S_hasDerivWithinAt_of_components basis
     intro slots
-    apply hasDerivWithinAt_restrictOpenTensor02Field V (fun s => A q s) (A (q + 1) t)
+    apply Geometry.Metric.Convergence.hasDerivWithinAt_restrictOpenTensor02Field V (fun s => A q s) (A (q + 1) t)
       (psi y) (fun j => basis (slots j))
     exact (tensor0SEvalCLM (I := I) (M := M) (x := (psi y : M))
       (fun j => basis (slots j))).hasFDerivAt.comp_hasDerivWithinAt t (hA q t ht (psi y : M) (psi y).property)
   obtain ⟨B, hvalue, hout, hderiv⟩ :=
-    exists_tensor_bump_time_tower U 2 C chi hchi hsupp times hC
+    Geometry.Metric.exists_tensor_bump_time_tower U 2 C chi hchi hsupp times hC
   refine ⟨B, ?_, hout, hderiv⟩
   intro q t y hy v
   have hc : C q t ⟨y, hy⟩ v =
       A q t (Phi y) (fun j => mfderiv J I Phi y (v j)) := by
-    change pullbackTensor02FieldCross psi
+    change Geometry.Metric.Convergence.pullbackTensor02FieldCross psi
       (restrictOpen0S (I := I) 2 (V := V) (A q t)) ⟨y, hy⟩ v = _
-    refine (pullbackTensor02FieldCross_apply psi
+    refine (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply psi
       (restrictOpen0S (I := I) 2 (V := V) (A q t)) (⟨y, hy⟩ : U) v).trans ?_
-    refine (restrictOpenTensor02Field_apply V (A q t) (psi (⟨y, hy⟩ : U))
+    refine (Geometry.Metric.Convergence.restrictOpenTensor02Field_apply V (A q t) (psi (⟨y, hy⟩ : U))
       (fun j => mfderiv J I psi (⟨y, hy⟩ : U) (v j))).trans ?_
     change A q t (Phi y) (fun j => mfderiv J I psi (⟨y, hy⟩ : U) (v j)) = _
     congr 1

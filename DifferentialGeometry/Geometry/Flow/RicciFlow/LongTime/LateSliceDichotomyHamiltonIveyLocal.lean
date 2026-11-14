@@ -255,7 +255,7 @@ theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core_derivativ
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   subst hKh
   have hSD :=
@@ -567,7 +567,7 @@ theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_of_uniform_loc
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   have hcore0 :=
     Topology.ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core_derivative (C1 := C1) (C2 := C2) (Cgrad := Cgrad)

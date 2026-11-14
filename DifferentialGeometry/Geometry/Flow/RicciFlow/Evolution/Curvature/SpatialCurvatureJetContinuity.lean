@@ -244,7 +244,7 @@ theorem spatial_curvature_jets_mapCInf_of_gram {D D₀ : RealTimeInterval}
       (fun slots => mapCInfConvergence_chartRmComponent_of_gram g g₀ p hW hWt hgram slots)
       (fun slots n => contDiffOn_pi.mp (hbc (g n)) slots)
       (fun slots => contDiffOn_pi.mp (hbc g₀) slots)
-  have h := iter_comp_convergence hW (fun i => chartModelBasis E i)
+  have h := Geometry.Metric.Convergence.iter_comp_convergence hW (fun i => chartModelBasis E i)
     (fun n => chr (g n)) (chr g₀) (fun n => base (g n)) (base g₀) hc hb
     (fun n => hcc (g n)) (hcc g₀) (fun n => hbc (g n)) (hbc g₀) a
   exact h.congr hW

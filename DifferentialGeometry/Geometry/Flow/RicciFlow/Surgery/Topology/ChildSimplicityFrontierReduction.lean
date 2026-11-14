@@ -242,7 +242,7 @@ theorem childCore_simplyConnected_of_childCarrierSimplyConnected
     (h : SimplyConnectedSpace (E.ChildCarrier c)) :
     SimplyConnectedSpace (E.ChildCore c) := by
   let _ : PathConnectedSpace (E.ChildCore c) := E.pathConnectedSpace_childCore c
-  let _ : PathConnectedSpace ThreeBall := isPathConnected_iff_pathConnectedSpace.mp
+  let _ : PathConnectedSpace Topology.Manifold.ThreeBall := isPathConnected_iff_pathConnectedSpace.mp
     ((convex_closedBall (0 : ThreeSpace) 1).isPathConnected ⟨0, by simp⟩)
   let e := homotopyEquivOfRetraction (E.childCoreInclusionRestrict c d.core_subset_U) d.retraction
     d.retraction_comp_inclusion d.inclusion_comp_retraction_homotopic

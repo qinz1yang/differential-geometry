@@ -54,7 +54,7 @@ private theorem standardVolume_metricDensity_continuousOn
     ContinuousOn
       (fun t : ℝ ↦ paramDensity (S.metric t) standardVolumeIdentity y) S.domain := by
   rw [continuousOn_iff_continuous_domRestrict]
-  have hmetric : Continuous (fun t : S.domain ↦ cartesianMetricFamily S.metric (t, y)) :=
+  have hmetric : Continuous (fun t : S.domain ↦ Geometry.Metric.Family.cartesianMetricFamily S.metric (t, y)) :=
     S.smooth.continuousOn.comp_continuous
       (continuous_subtype_val.prodMk continuous_const)
       (fun t ↦ ⟨t.property, mem_univ y⟩)

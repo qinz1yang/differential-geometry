@@ -28,7 +28,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {pp : CutoffParameters
 theorem stage_localizedBad (Rc : GeometricCutoffRecord H i pp)
     {ε C1 C2 ηfine C1f C2f m : ℝ} {kk : ℕ} {Ctime : ℝ≥0}
     (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2) (hle : ηfine ≤ neckModelTolerance (ε / 2))
-    (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : ThreeBall),
+    (hcapW : ∀ (b : (H.event i).RetainedBoundaryIndex) (x : Topology.Manifold.ThreeBall),
       ∃ W : SpatialCanonicalWitness (H.event i).outputMetric ε C1 C2
         ((Rc.static b).inclusion ((Rc.static b).witness.cap x)), W.capTubeHasNeckChart ε)
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}

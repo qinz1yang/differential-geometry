@@ -109,9 +109,9 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffPa
 
 structure ChildComparisonReducedInputs
     (a : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Parent c).Carrier 3)
+      Topology.IntegralHomology (G.Parent c).Carrier 3)
     (b : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Child c).Carrier 3) where
+      Topology.IntegralHomology (G.Child c).Carrier 3) where
   Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c
   distanceControl : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
     (Kc c).LocalTerminalDistanceControl (Kc c).canonicalWholeParentMap
@@ -123,19 +123,19 @@ structure ChildComparisonReducedInputs
   localEDist : G.LocalEDistComparison Kc convergenceTime scale
   multiplier : (c : ConnectedComponents (H.stage i.succ).Carrier) → ℤ
   map_eq : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-    integralHomologyMap 3 (Kc c).canonicalWholeParentMap (a c) = multiplier c • b c
+    Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap (a c) = multiplier c • b c
   generator : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-    ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-      φ (integralHomologyMap 3 (Kc c).canonicalWholeParentMap (a c)) = 1
+    ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+      φ (Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap (a c)) = 1
   positive : ∀ c : ConnectedComponents (H.stage i.succ).Carrier, 0 < multiplier c
 
 variable {G}
 
 def ChildComparisonInputs.toReducedInputs
     {a : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Parent c).Carrier 3}
+      Topology.IntegralHomology (G.Parent c).Carrier 3}
     {b : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Child c).Carrier 3}
+      Topology.IntegralHomology (G.Child c).Carrier 3}
     (h : G.ChildComparisonInputs a b) : G.ChildComparisonReducedInputs a b where
   Kc := h.Kc
   distanceControl := fun c =>
@@ -154,14 +154,14 @@ def ChildComparisonInputs.toReducedInputs
 
 theorem rfs_child_comparison_of_reducedInputs
     (a : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Parent c).Carrier 3)
+      Topology.IntegralHomology (G.Parent c).Carrier 3)
     (b : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Child c).Carrier 3)
+      Topology.IntegralHomology (G.Child c).Carrier 3)
     (h : G.ChildComparisonReducedInputs a b) :
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
         C((G.Parent c).Carrier, (G.Child c).Carrier),
       (∀ c, ∃ K : G.ComparisonSupport c, f c = K.canonicalWholeParentMap) ∧
-      (∀ c, integralHomologyMap 3 (f c) (a c) = b c) ∧
+      (∀ c, Topology.integralHomologyMap 3 (f c) (a c) = b c) ∧
       ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
         (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
         Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
@@ -183,9 +183,9 @@ theorem rfs_child_comparison_of_canonicalReducedInputs
     (hSC : ∀ p : ConnectedComponents (H.stage i.castSucc).Carrier,
       SimplyConnectedSpace ((H.stage i.castSucc).component p).Carrier)
     (a : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Parent c).Carrier 3)
+      Topology.IntegralHomology (G.Parent c).Carrier 3)
     (b : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Child c).Carrier 3)
+      Topology.IntegralHomology (G.Child c).Carrier 3)
     (hdistanceControl : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
       (G.canonicalComparisonSupport hSC c).LocalTerminalDistanceControl
         (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap)
@@ -197,17 +197,17 @@ theorem rfs_child_comparison_of_canonicalReducedInputs
     (hlocalEDist : G.LocalEDistComparison (G.canonicalComparisonSupport hSC) convergenceTime scale)
     (multiplier : (c : ConnectedComponents (H.stage i.succ).Carrier) → ℤ)
     (hmap : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-      integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap (a c) =
+      Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap (a c) =
         multiplier c • b c)
     (hgenerator : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-      ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-        φ (integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap
+      ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+        φ (Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap
           (a c)) = 1)
     (hpositive : ∀ c : ConnectedComponents (H.stage i.succ).Carrier, 0 < multiplier c) :
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
         C((G.Parent c).Carrier, (G.Child c).Carrier),
       (∀ c, ∃ K : G.ComparisonSupport c, f c = K.canonicalWholeParentMap) ∧
-      (∀ c, integralHomologyMap 3 (f c) (a c) = b c) ∧
+      (∀ c, Topology.integralHomologyMap 3 (f c) (a c) = b c) ∧
       ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
         (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
         Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
@@ -234,9 +234,9 @@ theorem rfs_child_comparison_of_canonicalTerminalInputs
     (hSC : ∀ p : ConnectedComponents (H.stage i.castSucc).Carrier,
       SimplyConnectedSpace ((H.stage i.castSucc).component p).Carrier)
     (a : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Parent c).Carrier 3)
+      Topology.IntegralHomology (G.Parent c).Carrier 3)
     (b : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Child c).Carrier 3)
+      Topology.IntegralHomology (G.Child c).Carrier 3)
     (hcollapse : G.LocalTerminalEDistComparison (G.canonicalComparisonSupport hSC))
     (s₀ : ℝ) (hs₀ : s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ))
     (ell : ℝ → ℝ) (hell : ∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s)
@@ -245,17 +245,17 @@ theorem rfs_child_comparison_of_canonicalTerminalInputs
     (hregion : G.TerminalParentRegionConvexity (G.canonicalComparisonSupport hSC) s₀)
     (multiplier : (c : ConnectedComponents (H.stage i.succ).Carrier) → ℤ)
     (hmap : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-      integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap (a c) =
+      Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap (a c) =
         multiplier c • b c)
     (hgenerator : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-      ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-        φ (integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap
+      ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+        φ (Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap
           (a c)) = 1)
     (hpositive : ∀ c : ConnectedComponents (H.stage i.succ).Carrier, 0 < multiplier c) :
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
         C((G.Parent c).Carrier, (G.Child c).Carrier),
       (∀ c, ∃ K : G.ComparisonSupport c, f c = K.canonicalWholeParentMap) ∧
-      (∀ c, integralHomologyMap 3 (f c) (a c) = b c) ∧
+      (∀ c, Topology.integralHomologyMap 3 (f c) (a c) = b c) ∧
       ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
         (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
         Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
@@ -278,26 +278,26 @@ theorem rfs_child_comparison_of_canonicalUniformConvergence
     (hSC : ∀ p : ConnectedComponents (H.stage i.castSucc).Carrier,
       SimplyConnectedSpace ((H.stage i.castSucc).component p).Carrier)
     (a : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Parent c).Carrier 3)
+      Topology.IntegralHomology (G.Parent c).Carrier 3)
     (b : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Child c).Carrier 3)
+      Topology.IntegralHomology (G.Child c).Carrier 3)
     (hcollapse : G.LocalTerminalEDistComparison (G.canonicalComparisonSupport hSC))
     (s₀ : ℝ) (hs₀ : s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ))
     (hregion : G.TerminalParentRegionConvexity (G.canonicalComparisonSupport hSC) s₀)
     (huniform : G.TerminalParentUniformConvergence s₀)
     (multiplier : (c : ConnectedComponents (H.stage i.succ).Carrier) → ℤ)
     (hmap : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-      integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap (a c) =
+      Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap (a c) =
         multiplier c • b c)
     (hgenerator : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-      ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-        φ (integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap
+      ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+        φ (Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap
           (a c)) = 1)
     (hpositive : ∀ c : ConnectedComponents (H.stage i.succ).Carrier, 0 < multiplier c) :
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
         C((G.Parent c).Carrier, (G.Child c).Carrier),
       (∀ c, ∃ K : G.ComparisonSupport c, f c = K.canonicalWholeParentMap) ∧
-      (∀ c, integralHomologyMap 3 (f c) (a c) = b c) ∧
+      (∀ c, Topology.integralHomologyMap 3 (f c) (a c) = b c) ∧
       ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
         (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
         Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
@@ -319,16 +319,16 @@ variable {c : ConnectedComponents (H.stage i.succ).Carrier}
 
 theorem rfs_whole_parent_map_class_eq_of_multiplierForm
     (K : G.ComparisonSupport c)
-    (a : IntegralHomology (G.Parent c).Carrier 3)
-    (b : IntegralHomology (G.Child c).Carrier 3)
+    (a : Topology.IntegralHomology (G.Parent c).Carrier 3)
+    (b : Topology.IntegralHomology (G.Child c).Carrier 3)
     {k : ℤ}
-    (hmap : integralHomologyMap 3 K.canonicalWholeParentMap a = k • b)
-    (hgen : ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-      φ (integralHomologyMap 3 K.canonicalWholeParentMap a) = 1)
+    (hmap : Topology.integralHomologyMap 3 K.canonicalWholeParentMap a = k • b)
+    (hgen : ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+      φ (Topology.integralHomologyMap 3 K.canonicalWholeParentMap a) = 1)
     (hk : 0 < k) :
-    integralHomologyMap 3 K.canonicalWholeParentMap a = b :=
+    Topology.integralHomologyMap 3 K.canonicalWholeParentMap a = b :=
   (DifferentialGeometry.Topology.eq_of_pos_zsmul_and_linearMap_eq_one
-    (A := IntegralHomology (G.Child c).Carrier 3)
+    (A := Topology.IntegralHomology (G.Child c).Carrier 3)
     ⟨k, hgen.choose, hmap, hk, hgen.choose_spec⟩).1
 
 end ComparisonSupport
@@ -336,9 +336,9 @@ end ComparisonSupport
 theorem rfs_child_comparison_of_localEDistComparison_and_class_generator
     (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c)
     (a : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Parent c).Carrier 3)
+      Topology.IntegralHomology (G.Parent c).Carrier 3)
     (b : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Child c).Carrier 3)
+      Topology.IntegralHomology (G.Child c).Carrier 3)
     (convergenceTime : ℝ)
     (hconvergenceTime : convergenceTime ∈ Ico (H.time i.castSucc) (H.time i.succ))
     (scale : ℝ → ℝ)
@@ -347,15 +347,15 @@ theorem rfs_child_comparison_of_localEDistComparison_and_class_generator
     (hlocalEDist : G.LocalEDistComparison Kc convergenceTime scale)
     (multiplier : (c : ConnectedComponents (H.stage i.succ).Carrier) → ℤ)
     (hmap : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-      integralHomologyMap 3 (Kc c).canonicalWholeParentMap (a c) = multiplier c • b c)
+      Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap (a c) = multiplier c • b c)
     (hgenerator : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-      ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-        φ (integralHomologyMap 3 (Kc c).canonicalWholeParentMap (a c)) = 1)
+      ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+        φ (Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap (a c)) = 1)
     (hpositive : ∀ c : ConnectedComponents (H.stage i.succ).Carrier, 0 < multiplier c) :
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
         C((G.Parent c).Carrier, (G.Child c).Carrier),
       (∀ c, ∃ K : G.ComparisonSupport c, f c = K.canonicalWholeParentMap) ∧
-      (∀ c, integralHomologyMap 3 (f c) (a c) = b c) ∧
+      (∀ c, Topology.integralHomologyMap 3 (f c) (a c) = b c) ∧
       ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
         (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
         Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
@@ -376,9 +376,9 @@ theorem rfs_child_comparison_of_canonicalLocalEDistComparison_and_class_generato
     (hSC : ∀ p : ConnectedComponents (H.stage i.castSucc).Carrier,
       SimplyConnectedSpace ((H.stage i.castSucc).component p).Carrier)
     (a : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Parent c).Carrier 3)
+      Topology.IntegralHomology (G.Parent c).Carrier 3)
     (b : (c : ConnectedComponents (H.stage i.succ).Carrier) →
-      IntegralHomology (G.Child c).Carrier 3)
+      Topology.IntegralHomology (G.Child c).Carrier 3)
     (convergenceTime : ℝ)
     (hconvergenceTime : convergenceTime ∈ Ico (H.time i.castSucc) (H.time i.succ))
     (scale : ℝ → ℝ)
@@ -387,17 +387,17 @@ theorem rfs_child_comparison_of_canonicalLocalEDistComparison_and_class_generato
     (hlocalEDist : G.LocalEDistComparison (G.canonicalComparisonSupport hSC) convergenceTime scale)
     (multiplier : (c : ConnectedComponents (H.stage i.succ).Carrier) → ℤ)
     (hmap : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-      integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap (a c) =
+      Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap (a c) =
         multiplier c • b c)
     (hgenerator : ∀ c : ConnectedComponents (H.stage i.succ).Carrier,
-      ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-        φ (integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap
+      ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+        φ (Topology.integralHomologyMap 3 (G.canonicalComparisonSupport hSC c).canonicalWholeParentMap
           (a c)) = 1)
     (hpositive : ∀ c : ConnectedComponents (H.stage i.succ).Carrier, 0 < multiplier c) :
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
         C((G.Parent c).Carrier, (G.Child c).Carrier),
       (∀ c, ∃ K : G.ComparisonSupport c, f c = K.canonicalWholeParentMap) ∧
-      (∀ c, integralHomologyMap 3 (f c) (a c) = b c) ∧
+      (∀ c, Topology.integralHomologyMap 3 (f c) (a c) = b c) ∧
       ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
         (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
         Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧

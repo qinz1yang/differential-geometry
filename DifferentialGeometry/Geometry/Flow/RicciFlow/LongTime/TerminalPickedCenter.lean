@@ -296,7 +296,7 @@ theorem ObservedHistory.slice_scalar_dichotomy_of_pickedCenterNeighborhood
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   have hθ : 0 < min θ₀ (1 / 2) := lt_min hθ₀ one_half_pos
   have hθle : min θ₀ (1 / 2) ≤ θ₀ := min_le_left _ _

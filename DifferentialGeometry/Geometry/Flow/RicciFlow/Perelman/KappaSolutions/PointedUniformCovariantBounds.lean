@@ -106,7 +106,7 @@ theorem exists_pointed_uniform_positive_covariant_bound
     Phi hsource ha.le Kbig hKbig C0 hc0 Ca hca
   obtain ⟨W, hW, Nb, hNb⟩ := exists_pointed_buffered_mixed_curvature_bounds
     hdim Phi hsource hnormalized C0 hc0 hcomplete (A + 1) (by linarith)
-  have hinitial := eventually_pointed_extension_positive_covariant_bound
+  have hinitial := Geometry.Metric.Convergence.eventually_pointed_extension_positive_covariant_bound
     (Phi.atTime (L := L) a) Ca hca (fun i => G i a) Kbig hKbig
     (by
       filter_upwards [hG Kbig hKbig] with i hi

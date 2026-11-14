@@ -75,7 +75,7 @@ theorem mixedTensorJetNorm_pullbackCross [SigmaCompactSpace M]
         (DifferentialGeometry.Diffeomorph.pullbackMetricCross (gcov t) Phi)
         (DifferentialGeometry.Diffeomorph.pullbackMetricCross (gnorm t) Phi) x =
       tensor02CovDerivNormWith a (B q t) (gcov t) (gnorm t) (Phi x) :=
-  tensor02CovDerivNormWith_pullbackCross (gcov t) (gnorm t) Phi (A q t) (B q t)
+  Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackCross (gcov t) (gnorm t) Phi (A q t) (B q t)
     (timeTensorJets_pullbackCross Phi htimes A B hA hB hzero q ht) a x
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

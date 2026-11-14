@@ -57,7 +57,7 @@ theorem loopLength_projection_le_productCurve_length
       intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1),
       MeasureTheory.integral_Icc_eq_integral_Ioc]
     simp
-  rw [loopLength_eq_integral_curveSpeed, hlift, hlen]
+  rw [Metric.CurveVariation.loopLength_eq_integral_curveSpeed, hlift, hlen]
   refine MeasureTheory.integral_mono_of_nonneg
     (Filter.Eventually.of_forall fun x => Real.sqrt_nonneg _)
     (hspeed_cont.continuousOn.integrableOn_Icc) (Filter.Eventually.of_forall fun x => ?_)

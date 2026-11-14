@@ -25,7 +25,7 @@ theorem exists_traced_regions_of_seed_and_surgery_scale {P : OrientedThreeStage.
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)
-      (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : ThreeBall),
+      (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
       ((Hp.records n i).static b).neck.scale / 2 ≤
         metricScalarAt ((Hp.records n i).static b).witness.metric
           (((Hp.records n i).static b).witness.cap z))

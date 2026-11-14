@@ -9,7 +9,6 @@ noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.CheegerGromovCompactness
@@ -45,13 +44,13 @@ omit [T2Space N] in
 private theorem iteratedDerivWithin_pullbackTensor02FieldCross
     (Φ : M ≃ₘ⟮I, J⟯ N) (A : ℝ → Tensor0SField (I := J) (M := N) ∞ 2)
     (b : ℕ) (x : M) {s : Set ℝ} (hs : UniqueDiffOn ℝ s) {t : ℝ} (ht : t ∈ s) :
-    iteratedDerivWithin b (fun u => pullbackTensor02FieldCross Φ (A u) x) s t =
+    iteratedDerivWithin b (fun u => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A u) x) s t =
       tensor02PullbackEquiv Φ x (iteratedDerivWithin b (fun u => A u (Φ x)) s t) := by
-  have hf : (fun u => pullbackTensor02FieldCross Φ (A u) x) =
+  have hf : (fun u => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A u) x) =
       (tensor02PullbackEquiv Φ x) ∘ (fun u => A u (Φ x)) := by
     funext u
     ext v
-    exact (pullbackTensor02FieldCross_apply Φ (A u) x v).trans
+    exact (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Φ (A u) x v).trans
       (tensor02PullbackEquiv_apply Φ x (A u (Φ x)) v).symm
   rw [hf]
   exact congrArg (fun T => T (fun _ => (1 : ℝ)))
@@ -64,10 +63,10 @@ theorem pullbackTensor02FieldCross_eq_iteratedDerivWithin
     (A' : Tensor0SField (I := J) (M := N) ∞ 2) (b : ℕ)
     {s : Set ℝ} (hs : UniqueDiffOn ℝ s) {t : ℝ} (ht : t ∈ s)
     (hA : ∀ y, A' y = iteratedDerivWithin b (fun u => A u y) s t) (x : M) :
-    pullbackTensor02FieldCross Φ A' x =
-      iteratedDerivWithin b (fun u => pullbackTensor02FieldCross Φ (A u) x) s t := by
+    Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ A' x =
+      iteratedDerivWithin b (fun u => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A u) x) s t := by
   rw [iteratedDerivWithin_pullbackTensor02FieldCross Φ A b x hs ht]
   ext v
-  rw [pullbackTensor02FieldCross_apply, tensor02PullbackEquiv_apply, hA]
+  rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, tensor02PullbackEquiv_apply, hA]
 
 end DifferentialGeometry.CheegerGromovCompactness

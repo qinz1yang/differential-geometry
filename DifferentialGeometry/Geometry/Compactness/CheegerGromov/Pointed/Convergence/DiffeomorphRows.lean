@@ -104,7 +104,7 @@ theorem exists_pointed_convergence_of_local_pullbacks_along_diffeomorph
       apply Eq.trans _ hr'.symm
       exact congrArg₂ (fun v' w' => g.inner (e (x : P.M)) v' w') (hdW x v) (hdW x w)
     refine ⟨W', fun x hx => hKW ⟨x,hx,rfl⟩, G', ?_, ?_⟩
-    · have hh := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricCInfConvOnCompacts_pullbackCross
+    · have hh := Geometry.Metric.Convergence.metricCInfConvOnCompacts_pullbackCross
         Gm (g.restrictOpen W) (g.restrictOpen W) dW hconv
       rwa [hlim] at hh
     filter_upwards [hGm] with i hi

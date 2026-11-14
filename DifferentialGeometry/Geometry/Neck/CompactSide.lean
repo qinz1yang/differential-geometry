@@ -264,7 +264,7 @@ private theorem exists_spatial_neck_compact_side_step_tolerance :
               closure d'.compactSide ⊆ d.compactSide ∧
               Disjoint (closure d'.compactSide)
                 (nk.map '' (univ ×ˢ Icc (-1 / 2 : ℝ) (1 / 2))) := by
-  obtain ⟨eta, heta, hstep⟩ := exists_spatial_neck_frontier_step_tolerance.{u}
+  obtain ⟨eta, heta, hstep⟩ := Geometry.Neck.exists_spatial_neck_frontier_step_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g p nk d hnecks
   have hpos (nk₀ : SpatialNeck g eps p)

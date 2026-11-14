@@ -70,14 +70,14 @@ def LoopFamilyGlobalSmoothExtension (a b : ℝ) (γ : ℝ → ContinuousFreeLoop
     (∀ t ∈ Icc a b, γ' t = γ t) ∧
     ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ' q.1 (q.2 : Surgery.Topology.Circle)) ∧
     (∀ t, Function.Injective (fun z : Surgery.Topology.Circle => γ' t z)) ∧
-    ∀ q, Function.Injective (fderiv ℝ (graphLift γ') q)
+    ∀ q, Function.Injective (fderiv ℝ (Geometry.VectorField.graphLift γ') q)
 
 omit [FiniteDimensional ℝ E] in
 theorem loopFamilyGlobalSmoothExtension_of_globalSmooth
     {γ : ℝ → ContinuousFreeLoop E}
     (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle)))
     (hemb : ∀ t, Function.Injective (fun z : Surgery.Topology.Circle => γ t z))
-    (hi : ∀ q, Function.Injective (fderiv ℝ (graphLift γ) q)) :
+    (hi : ∀ q, Function.Injective (fderiv ℝ (Geometry.VectorField.graphLift γ) q)) :
     LoopFamilyGlobalSmoothExtension a b γ :=
   ⟨γ, fun _ _ => rfl, hγ, hemb, hi⟩
 

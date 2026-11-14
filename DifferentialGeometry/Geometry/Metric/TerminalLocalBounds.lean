@@ -48,7 +48,7 @@ theorem closedBall_isCompact_subset_of_local_metric_lower
     IsCompact (riemannianClosedBallOf (I := I) g p r) ∧
       riemannianClosedBallOf (I := I) g p r ⊆ riemannianClosedBallOf (I := I) h p R := by
   let F := PartialDiffeomorph.refl (I := I) M
-  have hsub := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.closedBall_subset_image_of_metric_lower h g F p hR hL hr hcpt
+  have hsub := Comparison.closedBall_subset_image_of_metric_lower h g F p hR hL hr hcpt
     (Set.subset_univ _) (fun y hy v => by
       change h.inner y v v ≤ L ^ 2 * g.inner y
         (mfderiv I I (id : M → M) y v) (mfderiv I I (id : M → M) y v)

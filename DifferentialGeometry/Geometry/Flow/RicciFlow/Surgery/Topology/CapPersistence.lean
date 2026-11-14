@@ -21,7 +21,7 @@ variable {M : Type u} [TopologicalSpace M] {N : Type v} [TopologicalSpace N]
   {T : TubeSystem M}
 
 theorem Capping.cap_mem_component_coreBoundary (K : Capping T N) (b : T.Boundary)
-    (y : ThreeBall) (z : Sphere 2) :
+    (y : Topology.Manifold.ThreeBall) (z : Sphere 2) :
     ConnectedComponents.mk (K.cap b y) =
       ConnectedComponents.mk
         (K.coreInclusion (T.coreBoundarySphere b (K.attaching b z))) := by
@@ -29,7 +29,7 @@ theorem Capping.cap_mem_component_coreBoundary (K : Capping T N) (b : T.Boundary
     isPreconnected_range (K.cap b).continuous
   have hmem : K.coreInclusion (T.coreBoundarySphere b (K.attaching b z)) ∈
       Set.range (K.cap b) :=
-    ⟨sphereToThreeBall z, K.boundary_eq b z⟩
+    ⟨Topology.Manifold.sphereToThreeBall z, K.boundary_eq b z⟩
   exact (ConnectedComponents.coe_eq_coe'.mpr
     (hpc.subset_connectedComponent ⟨y, rfl⟩ hmem)).symm
 
@@ -41,20 +41,20 @@ variable {M : Type u} [TopologicalSpace M] {Q : Type v} [TopologicalSpace Q]
   {D : Type w} [TopologicalSpace D] {N : Type z} [TopologicalSpace N]
 
 def capRetained (E : CutCapTopology M Q D N) (b : E.tubes.Boundary) : Prop :=
-  ∀ y : ThreeBall, E.presentation (E.capping.cap b y) ∈ Set.range (Sum.inl : Q → Q ⊕ D)
+  ∀ y : Topology.Manifold.ThreeBall, E.presentation (E.capping.cap b y) ∈ Set.range (Sum.inl : Q → Q ⊕ D)
 
 def capDiscarded (E : CutCapTopology M Q D N) (b : E.tubes.Boundary) : Prop :=
-  ∀ y : ThreeBall, E.presentation (E.capping.cap b y) ∈ Set.range (Sum.inr : D → Q ⊕ D)
+  ∀ y : Topology.Manifold.ThreeBall, E.presentation (E.capping.cap b y) ∈ Set.range (Sum.inr : D → Q ⊕ D)
 
 theorem cap_retained_or_discarded (E : CutCapTopology M Q D N) (b : E.tubes.Boundary) :
     E.capRetained b ∨ E.capDiscarded b := by
   have hpc : IsPreconnected
-      (Set.range fun y : ThreeBall => E.presentation (E.capping.cap b y)) :=
+      (Set.range fun y : Topology.Manifold.ThreeBall => E.presentation (E.capping.cap b y)) :=
     isPreconnected_range (E.presentation.continuous.comp (E.capping.cap b).continuous)
   have hbase : E.presentation (E.capping.cap b threeBallNorth) ∈
-      Set.range fun y : ThreeBall => E.presentation (E.capping.cap b y) :=
+      Set.range fun y : Topology.Manifold.ThreeBall => E.presentation (E.capping.cap b y) :=
     ⟨threeBallNorth, rfl⟩
-  have hsame : ∀ y : ThreeBall,
+  have hsame : ∀ y : Topology.Manifold.ThreeBall,
       E.presentation (E.capping.cap b y) ∈
         connectedComponent (E.presentation (E.capping.cap b threeBallNorth)) :=
     fun y => hpc.subset_connectedComponent hbase ⟨y, rfl⟩
@@ -79,8 +79,8 @@ theorem capDiscarded_iff_not_capRetained (E : CutCapTopology M Q D N) (b : E.tub
     E.capDiscarded b ↔ ¬ E.capRetained b := by
   constructor
   · intro hd hr
-    obtain ⟨d, hd'⟩ := hd (sphereToThreeBall sphereNorth)
-    obtain ⟨q, hq⟩ := hr (sphereToThreeBall sphereNorth)
+    obtain ⟨d, hd'⟩ := hd (Topology.Manifold.sphereToThreeBall sphereNorth)
+    obtain ⟨q, hq⟩ := hr (Topology.Manifold.sphereToThreeBall sphereNorth)
     exact Sum.inr_ne_inl (hd'.trans hq.symm)
   · intro hr
     rcases E.cap_retained_or_discarded b with h | h
@@ -94,7 +94,7 @@ theorem capRetained_coreBoundarySphere_mem_retainedCore (E : CutCapTopology M Q 
   have hz : E.capping.attaching b ((E.capping.attaching b).symm z) = z :=
     (E.capping.attaching b).apply_symm_apply z
   rw [hz] at hb
-  obtain ⟨q, hq⟩ := h (sphereToThreeBall ((E.capping.attaching b).symm z))
+  obtain ⟨q, hq⟩ := h (Topology.Manifold.sphereToThreeBall ((E.capping.attaching b).symm z))
   exact ⟨q, by rw [← hb]; exact hq.symm⟩
 
 theorem capDiscarded_coreBoundarySphere_not_mem_retainedCore (E : CutCapTopology M Q D N)
@@ -105,7 +105,7 @@ theorem capDiscarded_coreBoundarySphere_not_mem_retainedCore (E : CutCapTopology
   have hz : E.capping.attaching b ((E.capping.attaching b).symm z) = z :=
     (E.capping.attaching b).apply_symm_apply z
   rw [hz] at hb
-  obtain ⟨d, hd⟩ := h (sphereToThreeBall ((E.capping.attaching b).symm z))
+  obtain ⟨d, hd⟩ := h (Topology.Manifold.sphereToThreeBall ((E.capping.attaching b).symm z))
   rw [hb, hq] at hd
   exact Sum.inr_ne_inl hd
 
@@ -141,11 +141,11 @@ private theorem norm_eq_one_of_mem_sphere (y : Sphere 2) : ‖(y : ThreeSpace)�
   have h : dist (y : ThreeSpace) 0 = 1 := Metric.mem_sphere.mp y.2
   rwa [dist_eq_norm, sub_zero] at h
 
-private theorem norm_le_one_of_mem_closedBall (v : ThreeBall) : ‖(v : ThreeSpace)‖ ≤ 1 := by
+private theorem norm_le_one_of_mem_closedBall (v : Topology.Manifold.ThreeBall) : ‖(v : ThreeSpace)‖ ≤ 1 := by
   have h : dist (v : ThreeSpace) 0 ≤ 1 := Metric.mem_closedBall.mp v.2
   rwa [dist_eq_norm, sub_zero] at h
 
-theorem mem_threeBall_of_norm_le {v : ThreeSpace} (h : ‖v‖ ≤ 1) : v ∈ ThreeBall := by
+theorem mem_threeBall_of_norm_le {v : ThreeSpace} (h : ‖v‖ ≤ 1) : v ∈ Topology.Manifold.ThreeBall := by
   rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
   exact h
 
@@ -219,7 +219,7 @@ private theorem isOpen_core_upper : IsOpen {z : cylinderTubeSystem.core | 1 ≤ 
   rw [hset]
   exact isClosed_core_lower.isOpen_compl
 
-def lowerPoint (z : TubeDomain) : ThreeBall :=
+def lowerPoint (z : TubeDomain) : Topology.Manifold.ThreeBall :=
   ⟨(-(z.2 : ℝ) / 2) • (z.1 : ThreeSpace),
     mem_threeBall_of_norm_le (by
       rw [norm_smul, norm_eq_one_of_mem_sphere z.1, mul_one, Real.norm_eq_abs]
@@ -227,7 +227,7 @@ def lowerPoint (z : TubeDomain) : ThreeBall :=
       rw [abs_div, abs_neg, abs_two]
       linarith)⟩
 
-def upperPoint (z : TubeDomain) : ThreeBall :=
+def upperPoint (z : TubeDomain) : Topology.Manifold.ThreeBall :=
   ⟨((z.2 : ℝ) / 2) • (z.1 : ThreeSpace),
     mem_threeBall_of_norm_le (by
       rw [norm_smul, norm_eq_one_of_mem_sphere z.1, mul_one, Real.norm_eq_abs]
@@ -235,7 +235,7 @@ def upperPoint (z : TubeDomain) : ThreeBall :=
       rw [abs_div, abs_two]
       linarith)⟩
 
-def coreInclusionMap (z : cylinderTubeSystem.core) : ThreeBall ⊕ ThreeBall :=
+def coreInclusionMap (z : cylinderTubeSystem.core) : Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall :=
   if (z.1.2 : ℝ) ≤ -1 then Sum.inl (lowerPoint z.1) else Sum.inr (upperPoint z.1)
 
 private theorem coreInclusionMap_lower {z : cylinderTubeSystem.core}
@@ -352,7 +352,7 @@ theorem isEmbedding_coreInclusionMap : Topology.IsEmbedding coreInclusionMap := 
   have : CompactSpace ↥(cylinderTubeSystem.core) := isCompact_iff_compactSpace.mp isCompact_core
   exact (continuous_coreInclusionMap.isClosedEmbedding injective_coreInclusionMap).isEmbedding
 
-def halfPoint (y : ThreeBall) : ThreeBall :=
+def halfPoint (y : Topology.Manifold.ThreeBall) : Topology.Manifold.ThreeBall :=
   ⟨(1/2 : ℝ) • (y : ThreeSpace),
     mem_threeBall_of_norm_le (by
       rw [norm_smul]
@@ -360,7 +360,7 @@ def halfPoint (y : ThreeBall) : ThreeBall :=
       linarith [norm_le_one_of_mem_closedBall y])⟩
 
 theorem continuous_halfPoint : Continuous halfPoint :=
-  Continuous.subtype_mk (f := fun y : ThreeBall => (1/2 : ℝ) • (y : ThreeSpace)) (by fun_prop) _
+  Continuous.subtype_mk (f := fun y : Topology.Manifold.ThreeBall => (1/2 : ℝ) • (y : ThreeSpace)) (by fun_prop) _
 
 private theorem injective_halfPoint : Injective halfPoint := by
   have hinj : Function.Injective (fun w : ThreeSpace => (1/2 : ℝ) • w) := by
@@ -374,25 +374,25 @@ private theorem injective_halfPoint : Injective halfPoint := by
 private theorem isEmbedding_halfPoint : Topology.IsEmbedding halfPoint :=
   (continuous_halfPoint.isClosedEmbedding injective_halfPoint).isEmbedding
 
-def capMap (side : Bool) : C(ThreeBall, ThreeBall ⊕ ThreeBall) :=
+def capMap (side : Bool) : C(Topology.Manifold.ThreeBall, Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) :=
   match side with
   | false => ⟨fun y => Sum.inl (halfPoint y), continuous_inl.comp continuous_halfPoint⟩
   | true => ⟨fun y => Sum.inr (halfPoint y), continuous_inr.comp continuous_halfPoint⟩
 
-private theorem capMap_false_apply (y : ThreeBall) :
+private theorem capMap_false_apply (y : Topology.Manifold.ThreeBall) :
     capMap false y = Sum.inl (halfPoint y) := rfl
 
-private theorem capMap_true_apply (y : ThreeBall) :
+private theorem capMap_true_apply (y : Topology.Manifold.ThreeBall) :
     capMap true y = Sum.inr (halfPoint y) := rfl
 
 theorem isEmbedding_capMap (side : Bool) : Topology.IsEmbedding (capMap side) := by
   cases side
-  · change Topology.IsEmbedding (fun y : ThreeBall => Sum.inl (halfPoint y))
-    exact (Topology.IsEmbedding.inl (X := ThreeBall) (Y := ThreeBall)).comp isEmbedding_halfPoint
-  · change Topology.IsEmbedding (fun y : ThreeBall => Sum.inr (halfPoint y))
-    exact (Topology.IsEmbedding.inr (X := ThreeBall) (Y := ThreeBall)).comp isEmbedding_halfPoint
+  · change Topology.IsEmbedding (fun y : Topology.Manifold.ThreeBall => Sum.inl (halfPoint y))
+    exact (Topology.IsEmbedding.inl (X := Topology.Manifold.ThreeBall) (Y := Topology.Manifold.ThreeBall)).comp isEmbedding_halfPoint
+  · change Topology.IsEmbedding (fun y : Topology.Manifold.ThreeBall => Sum.inr (halfPoint y))
+    exact (Topology.IsEmbedding.inr (X := Topology.Manifold.ThreeBall) (Y := Topology.Manifold.ThreeBall)).comp isEmbedding_halfPoint
 
-private theorem halfPoint_inl_mem_range (v : ThreeBall) (hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2) :
+private theorem halfPoint_inl_mem_range (v : Topology.Manifold.ThreeBall) (hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2) :
     Sum.inl v ∈ Set.range (capMap false) := by
   refine ⟨⟨(2 : ℝ) • (v : ThreeSpace), mem_threeBall_of_norm_le (by
     rw [norm_smul]
@@ -403,7 +403,7 @@ private theorem halfPoint_inl_mem_range (v : ThreeBall) (hv : ‖(v : ThreeSpace
     rw [halfPoint, Subtype.coe_mk, smul_smul]
     norm_num)
 
-private theorem halfPoint_inr_mem_range (v : ThreeBall) (hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2) :
+private theorem halfPoint_inr_mem_range (v : Topology.Manifold.ThreeBall) (hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2) :
     Sum.inr v ∈ Set.range (capMap true) := by
   refine ⟨⟨(2 : ℝ) • (v : ThreeSpace), mem_threeBall_of_norm_le (by
     rw [norm_smul]
@@ -414,7 +414,7 @@ private theorem halfPoint_inr_mem_range (v : ThreeBall) (hv : ‖(v : ThreeSpace
     rw [halfPoint, Subtype.coe_mk, smul_smul]
     norm_num)
 
-private theorem half_le_norm_of_mem_range_coreInclusionMap {v : ThreeBall}
+private theorem half_le_norm_of_mem_range_coreInclusionMap {v : Topology.Manifold.ThreeBall}
     (hv : Sum.inl v ∈ Set.range coreInclusionMap) : 1 / 2 ≤ ‖(v : ThreeSpace)‖ := by
   obtain ⟨z, hz⟩ := hv
   by_cases h : (z.1.2 : ℝ) ≤ -1
@@ -439,7 +439,7 @@ private theorem normalizedSpherePoint_coe (v : ThreeSpace) (h : ‖v‖ ≠ 0) :
 
 private theorem mem_range_coreInclusionMap_of_half_le_norm (v : ThreeSpace)
     (hv : 1 / 2 ≤ ‖v‖) (hv1 : ‖v‖ ≤ 1) :
-    Sum.inl (⟨v, mem_threeBall_of_norm_le hv1⟩ : ThreeBall) ∈
+    Sum.inl (⟨v, mem_threeBall_of_norm_le hv1⟩ : Topology.Manifold.ThreeBall) ∈
       Set.range coreInclusionMap := by
   have hpos : ‖v‖ ≠ 0 := by linarith
   have htmem : (-2 * ‖v‖) ∈ Set.Icc (-2 : ℝ) 2 := ⟨by linarith, by linarith⟩
@@ -482,7 +482,7 @@ private theorem coreBoundarySphere_true_coe (y : Sphere 2) :
 
 private theorem coreInclusionMap_boundary_false (y : Sphere 2) :
     coreInclusionMap (cylinderTubeSystem.coreBoundarySphere (PUnit.unit, false) y) =
-      Sum.inl (halfPoint (sphereToThreeBall y)) := by
+      Sum.inl (halfPoint (Topology.Manifold.sphereToThreeBall y)) := by
   have hle : (((cylinderTubeSystem.coreBoundarySphere (PUnit.unit, false) y :
       cylinderTubeSystem.core)).1.2 : ℝ) ≤ -1 := by
     rw [coreBoundarySphere_false_coe y]
@@ -490,12 +490,12 @@ private theorem coreInclusionMap_boundary_false (y : Sphere 2) :
   congr 1
   refine Subtype.ext ?_
   simp only [lowerPoint, halfPoint, Subtype.coe_mk, coreBoundarySphere_false_coe y,
-    sphereToThreeBall, ContinuousMap.coe_mk]
+    Topology.Manifold.sphereToThreeBall, ContinuousMap.coe_mk]
   norm_num
 
 private theorem coreInclusionMap_boundary_true (y : Sphere 2) :
     coreInclusionMap (cylinderTubeSystem.coreBoundarySphere (PUnit.unit, true) y) =
-      Sum.inr (halfPoint (sphereToThreeBall y)) := by
+      Sum.inr (halfPoint (Topology.Manifold.sphereToThreeBall y)) := by
   have hnot : ¬ (((cylinderTubeSystem.coreBoundarySphere (PUnit.unit, true) y :
       cylinderTubeSystem.core)).1.2 : ℝ) ≤ -1 := by
     rw [coreBoundarySphere_true_coe y]
@@ -505,7 +505,7 @@ private theorem coreInclusionMap_boundary_true (y : Sphere 2) :
 
 private theorem mem_range_coreInclusionMap_inr_of_half_le_norm (v : ThreeSpace)
     (hv : 1 / 2 ≤ ‖v‖) (hv1 : ‖v‖ ≤ 1) :
-    Sum.inr (⟨v, mem_threeBall_of_norm_le hv1⟩ : ThreeBall) ∈
+    Sum.inr (⟨v, mem_threeBall_of_norm_le hv1⟩ : Topology.Manifold.ThreeBall) ∈
       Set.range coreInclusionMap := by
   have hpos : ‖v‖ ≠ 0 := by linarith
   have htmem : (2 * ‖v‖) ∈ Set.Icc (-2 : ℝ) 2 := ⟨by linarith, by linarith⟩
@@ -521,7 +521,7 @@ private theorem mem_range_coreInclusionMap_inr_of_half_le_norm (v : ThreeSpace)
     show (2 * ‖v‖) / 2 = ‖v‖ by ring]
   rw [smul_smul, mul_inv_cancel₀ hpos, one_smul]
 
-def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
+def twoBallCapping : Capping cylinderTubeSystem (Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) where
   coreInclusion := ⟨coreInclusionMap, continuous_coreInclusionMap⟩
   coreEmbedding := isEmbedding_coreInclusionMap
   cap := fun b => capMap b.2
@@ -530,10 +530,10 @@ def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
   boundary_eq := by
     rintro ⟨⟨⟩, side⟩ y
     cases side
-    · change capMap false (sphereToThreeBall y) =
+    · change capMap false (Topology.Manifold.sphereToThreeBall y) =
         coreInclusionMap (cylinderTubeSystem.coreBoundarySphere (PUnit.unit, false) y)
       rw [capMap_false_apply, coreInclusionMap_boundary_false]
-    · change capMap true (sphereToThreeBall y) =
+    · change capMap true (Topology.Manifold.sphereToThreeBall y) =
         coreInclusionMap (cylinderTubeSystem.coreBoundarySphere (PUnit.unit, true) y)
       rw [capMap_true_apply, coreInclusionMap_boundary_true]
   exhaustive := by
@@ -547,7 +547,7 @@ def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
         have hv' : 1 / 2 ≤ ‖(v : ThreeSpace)‖ := by linarith
         refine Or.inl ?_
         have hmem := mem_range_coreInclusionMap_of_half_le_norm (v : ThreeSpace) hv' hle1
-        have hval : (⟨(v : ThreeSpace), mem_threeBall_of_norm_le hle1⟩ : ThreeBall) = v :=
+        have hval : (⟨(v : ThreeSpace), mem_threeBall_of_norm_le hle1⟩ : Topology.Manifold.ThreeBall) = v :=
           Subtype.ext rfl
         rwa [hval] at hmem
     · by_cases hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2
@@ -557,7 +557,7 @@ def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
         have hv' : 1 / 2 ≤ ‖(v : ThreeSpace)‖ := by linarith
         refine Or.inl ?_
         have hmem := mem_range_coreInclusionMap_inr_of_half_le_norm (v : ThreeSpace) hv' hle1
-        have hval : (⟨(v : ThreeSpace), mem_threeBall_of_norm_le hle1⟩ : ThreeBall) = v :=
+        have hval : (⟨(v : ThreeSpace), mem_threeBall_of_norm_le hle1⟩ : Topology.Manifold.ThreeBall) = v :=
           Subtype.ext rfl
         rwa [hval] at hmem
   core_cap_intersection := by
@@ -594,7 +594,7 @@ def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
           refine halfPoint_inl_mem_range _ ?_
           rw [halfPoint, norm_smul]
           norm_num
-          linarith [norm_le_one_of_mem_closedBall (sphereToThreeBall y)]
+          linarith [norm_le_one_of_mem_closedBall (Topology.Manifold.sphereToThreeBall y)]
     · ext x
       constructor
       · rintro ⟨hcore, hcap⟩
@@ -641,7 +641,7 @@ def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
           refine halfPoint_inr_mem_range _ ?_
           rw [halfPoint, norm_smul]
           norm_num
-          linarith [norm_le_one_of_mem_closedBall (sphereToThreeBall y)]
+          linarith [norm_le_one_of_mem_closedBall (Topology.Manifold.sphereToThreeBall y)]
   cap_disjoint := by
     rintro ⟨⟨⟩, s⟩ ⟨⟨⟩, s'⟩ hne
     cases s <;> cases s'
@@ -659,7 +659,7 @@ def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
     · exact absurd rfl hne
 
 def twoBallCutCap :
-    CutCapTopology TubeDomain ThreeBall ThreeBall (ThreeBall ⊕ ThreeBall) where
+    CutCapTopology TubeDomain Topology.Manifold.ThreeBall Topology.Manifold.ThreeBall (Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) where
   tubes := cylinderTubeSystem
   capping := twoBallCapping
   presentation := Homeomorph.refl _

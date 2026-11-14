@@ -32,7 +32,7 @@ theorem profile_boundary_singletons_and_finite_critical_set
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : M → ℝ := fun x => cutoff a (ρ x)
     let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth a).contMDiff.comp hρ
+      (BarrierProfile.cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : M, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric g hδ U hU
@@ -67,7 +67,7 @@ theorem profile_boundary_singletons_and_finite_critical_set
     rw [hessFun_restrictOpen_of_contMDiff g U ρ hρ]
     simpa only [mfderiv_subtype_val_apply] using hcontact (x : M) hx v hv
   have hqProfile : IsMorreyDisk
-      (profileMetric (g.restrictOpen U) a ha ρU hρU hρUa) γU q := hq
+      (BarrierProfile.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa) γU q := hq
   obtain ⟨_, hstrict, _⟩ :=
     IsMorreyDisk.profile_confinement (g.restrictOpen U) a ha ρU hρU hρUa
       hbaseU hcontactU hqProfile hγ (fun θ => (hγzero θ).le)

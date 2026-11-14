@@ -60,13 +60,13 @@ theorem exists_orientationPreservingSelfDiffeomorphism_eq_self (o : Differential
 
 omit [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M] [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M] in
 theorem integralHomologyMap_self_eq_of_homotopic_id {X : Type u} [TopologicalSpace X]
-    (f : C(X, X)) (hf : f.Homotopic (ContinuousMap.id X)) (z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology X 3) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.integralHomologyMap 3 f z = z := by
+    (f : C(X, X)) (hf : f.Homotopic (ContinuousMap.id X)) (z : Topology.IntegralHomology X 3) :
+    Topology.integralHomologyMap 3 f z = z := by
   have h := DifferentialGeometry.RicciFlow.Surgery.Topology.integralHomologyMap_eq_of_homotopic (X := X) (Y := X) hf
   rw [h]
-  simp only [DifferentialGeometry.RicciFlow.Surgery.Topology.integralHomologyMap, TopCat.ofHom_id]
-  rw [CategoryTheory.Functor.map_id (DifferentialGeometry.RicciFlow.Surgery.Topology.integralHomologyFunctor 3) (TopCat.of X)]
-  exact ModuleCat.id_apply (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology X 3) z
+  simp only [Topology.integralHomologyMap, TopCat.ofHom_id]
+  rw [CategoryTheory.Functor.map_id (Topology.integralHomologyFunctor 3) (TopCat.of X)]
+  exact ModuleCat.id_apply (Topology.IntegralHomology X 3) z
 
 theorem localClassRealizationLocallyConstant_of_localOrientationPreservingSelfDiffeomorphismTransitive
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M)
@@ -94,7 +94,7 @@ theorem localClassRealizationLocallyConstant_of_localOrientationPreservingSelfDi
     have hnat := DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_naturality 3 (⟨e, e.continuous⟩ : C(M, M))
       ({x}ᶜ) ({e x}ᶜ) hmapsTo
     have happ := congrArg
-      (fun k : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3 ⟶ DifferentialGeometry.RicciFlow.Surgery.Topology.LocalIntegralHomology M (e x) 3 => k z) hnat
+      (fun k : Topology.IntegralHomology M 3 ⟶ DifferentialGeometry.RicciFlow.Surgery.Topology.LocalIntegralHomology M (e x) 3 => k z) hnat
     simp only [ModuleCat.comp_apply] at happ
     rw [happ, integralHomologyMap_self_eq_of_homotopic_id (⟨e, e.continuous⟩ : C(M, M)) hhom z]
   have hlc : (DifferentialGeometry.RicciFlow.Surgery.Topology.relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, M)) ({x}ᶜ) ({e x}ᶜ) hmapsTo)
@@ -109,14 +109,14 @@ theorem localClassRealizationLocallyConstant_of_localOrientationPreservingSelfDi
 theorem exists_unique_fundamentalClass_of_subsingleton_punctured_of_localOrientationPreservingSelfDiffeomorphismTransitive
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) [ConnectedSpace M]
     (h : localOrientationPreservingSelfDiffeomorphismTransitive o) (x₀ : M)
-    (h₂ : Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x₀}ᶜ : Set M) 2))
-    (h₃ : Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x₀}ᶜ : Set M) 3)) :
-    ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    (h₂ : Subsingleton (Topology.IntegralHomology ({x₀}ᶜ : Set M) 2))
+    (h₃ : Subsingleton (Topology.IntegralHomology ({x₀}ᶜ : Set M) 3)) :
+    ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x :=
   exists_unique_fundamentalClass_of_local_realization o
     (localClassRealizationLocallyConstant_of_localOrientationPreservingSelfDiffeomorphismTransitive o h)
     x₀
-    ((DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_surjective_of_subsingleton_punctured x₀ h₂)
+    ((DifferentialGeometry.Topology.absoluteToRelative_surjective_of_subsingleton_punctured x₀ h₂)
       (DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x₀))
     (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
 

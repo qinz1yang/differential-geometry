@@ -28,7 +28,7 @@ theorem exists_uniform_spatial_neck_closed_collar_radius {eps r : ℝ}
   have hrL : r < L := by dsimp only [L]; linarith only [hfit]
   have hLeps : L < eps⁻¹ := by dsimp only [L]; linarith only [hfit]
   have hepsL : eps < L⁻¹ := (lt_inv_comm₀ heps hL).mpr hLeps
-  obtain ⟨B, hB, hbound⟩ := exists_uniform_spatial_neck_image_radius.{u} heps hepsL
+  obtain ⟨B, hB, hbound⟩ := Geometry.Neck.exists_uniform_spatial_neck_image_radius.{u} heps hepsL
   refine ⟨B, hB, ?_⟩
   intro M _ _ _ g p nk x hx
   obtain ⟨z, hz, rfl⟩ := hx

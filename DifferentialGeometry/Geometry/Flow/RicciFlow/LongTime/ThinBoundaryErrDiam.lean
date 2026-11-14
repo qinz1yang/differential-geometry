@@ -64,12 +64,12 @@ theorem phi_err (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
       Function.Injective (mfderiv (𝓡 3) W.model (B.toCores.map x.1.1 t ht) y) := by
     intro y hy
     exact ((isLocalDiffeomorphAt_map ht x.1.1 hy).mfderivToContinuousLinearEquiv (by simp)).injective
-  have e : rawPullbackError gs (B.model x.1.1).metric (B.toCores.map x.1.1 t ht) =
+  have e : Metric.Pullback.rawPullbackError gs (B.model x.1.1).metric (B.toCores.map x.1.1 t ht) =
       fun y : (B.model x.1.1).Carrier => ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) y) ℝ).symm.toContinuousLinearMap.comp
         ((t⁻¹ : ℝ) • localPullInner (postMetric F.observation t) (B.toCores.map x.1.1 t ht) y -
           (B.model x.1.1).metric.inner y)).uncurryLeft := by
     funext y
-    unfold rawPullbackError
+    unfold Metric.Pullback.rawPullbackError
     have hl : localPullInner (scaleMetric t⁻¹ (inv_pos.mpr (B.start_pos.trans_le ht))
         (postMetric F.observation t)) (B.toCores.map x.1.1 t ht) y =
         t⁻¹ • localPullInner (postMetric F.observation t) (B.toCores.map x.1.1 t ht) y :=
@@ -80,7 +80,7 @@ theorem phi_err (B : BufferedPersistentCores F K) {t : ℝ} (ht : B.start ≤ t)
   have herr : ∀ k : ℕ, k ≤ K → ∀ p ∈ cuspDomain,
       tensor0SFiberNorm (B.model x.1.1).metric ((D.truncation x.1.1).cuspMap x.1.2 p) (2 + k)
         (iteratedMetricCovariantDerivative (B.model x.1.1).metric 2
-          (rawPullbackError gs (B.model x.1.1).metric (B.toCores.map x.1.1 t ht)) k
+          (Metric.Pullback.rawPullbackError gs (B.model x.1.1).metric (B.toCores.map x.1.1 t ht)) k
           ((D.truncation x.1.1).cuspMap x.1.2 p)) ≤ B.accuracy t := by
     intro k hk p hp
     have hp100 : p.2.val 0 < 100 := hp

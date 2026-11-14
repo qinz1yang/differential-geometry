@@ -445,7 +445,7 @@ theorem BoundedGeometryNormalChartData.cov_comp_tail
       by_cases hn : Nsm ≤ n
       · simpa only [Qp, ite_eq_left hn] using hQsmooth n hn
       · simpa only [Qp, ite_eq_right hn] using hgInfV
-    have htower := metric_tower_convergence hVopen e
+    have htower := Geometry.Metric.Convergence.metric_tower_convergence hVopen e
       (fun n => B alpha (kn n)) Qp (gInf alpha)
       hGconvV hQpconv hBcd hQpcd hgInfV hBco hgInfCo (a : Nat)
     let K : Set E := Metric.closedBall zInf (q / 2)
@@ -885,7 +885,7 @@ private theorem chart_local_norm_le
       (Q (w : E) - B (w : E)) (e (s 0)) (e (s 1))
     rw [hQ w (e (s 0)) (e (s 1)), hB w (e (s 0)) (e (s 1))]
     rfl
-  have hres := DifferentialGeometry.RicciFlow.iterCovComp_restrict
+  have hres := CheegerGromovCompactness.iterCovComp_restrict
     V (fun i ↦ e i) Gamma base hdiff a z slots
   rw [hchrEq]
   calc

@@ -172,7 +172,7 @@ private theorem eventually_strict_weighted_error_norm_on_compact
       (𝓝 (t₀ + w.1 / Q₀)) := (htlim.comp hpick).add (hslim.div (hQlim.comp hpick) hQ₀)
   have hmodellim : Tendsto (fun n => s (phi n) / c (pick n)) atTop (𝓝 (w.1 / c₀)) :=
     hslim.div (hclim.comp hpick) hc₀.ne'
-  have hnorm := weighted_error_covariant_norm_tendsto_at_point g A B w.2 hV hwV hVt
+  have hnorm := Geometry.Metric.Convergence.weighted_error_covariant_norm_tendsto_at_point g A B w.2 hV hwV hVt
     hgram hA hB (fun n => t (pick n) + s (phi n) / Q (pick n))
     (fun n => s (phi n) / c (pick n))
     (fun n => hsource (pick n) (s (phi n)) (hs (phi n)))
@@ -665,7 +665,7 @@ private def translatedBufferTensor {δ ε : ℝ} (z : neckBuffer δ)
     (hfit : |z.val.2| + ε⁻¹ ≤ δ⁻¹)
     (A : Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2) :
     Tensor0SField (I := NeckCylinderModel) (M := neckBuffer ε) ∞ 2 :=
-  pullbackTensor02FieldCross
+  Convergence.pullbackTensor02FieldCross
     (cylinderAxialRestrict (I := 𝓡 2) z.val.2 1 (by norm_num) (neckBuffer ε))
     (restrictOpenTensor02FieldOfSubset (translated_buffer_subset z hfit) A)
 
@@ -674,7 +674,7 @@ private theorem translatedBufferTensor_apply {δ ε : ℝ} (z : neckBuffer δ)
     (A : Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2)
     (x : neckBuffer ε) (v : Fin 2 → TangentSpace NeckCylinderModel x) :
     translatedBufferTensor z hfit A x v = A (translatedBufferMap z hfit x) v := by
-  rw [translatedBufferTensor, pullbackTensor02FieldCross_apply,
+  rw [translatedBufferTensor, Convergence.pullbackTensor02FieldCross_apply,
     restrictOpenTensor02FieldOfSubset_apply]
   change A (translatedBufferMap z hfit x)
     (fun j => mfderiv NeckCylinderModel NeckCylinderModel
@@ -697,7 +697,7 @@ private theorem translatedBufferTensor_norm {δ ε : ℝ} (z : neckBuffer δ)
       ((shrinkingCylinderMetric t).restrictOpen (neckBuffer δ)) (translatedBufferMap z hfit x) := by
   let hsub := translated_buffer_subset z hfit
   let Φ := cylinderAxialRestrict (I := 𝓡 2) z.val.2 1 (by norm_num) (neckBuffer ε)
-  have h := tensor02CovDerivNormWith_pullbackTensor02FieldCross
+  have h := Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross
     (((shrinkingCylinderMetric s).restrictOpen (neckBuffer δ)).restrictOpenOfSubset hsub)
     (((shrinkingCylinderMetric t).restrictOpen (neckBuffer δ)).restrictOpenOfSubset hsub)
     Φ (restrictOpenTensor02FieldOfSubset hsub A) r x

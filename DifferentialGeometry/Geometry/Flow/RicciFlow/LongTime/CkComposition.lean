@@ -10,7 +10,6 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 
@@ -42,7 +41,7 @@ theorem metricPullbackError_comp_le_of_diffeomorph (H : FiniteVolumeHyperbolicMo
   have hinjFe := mfderiv_inj_comp_diff H e U f hf hinj
   have h1 : ∀ y : U, ∀ r : ℕ, r ≤ p →
       metricDerivNorm (I := 𝓡 3) r
-        (fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
+        (Geometry.Metric.Convergence.fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
           (H.metric.restrictOpen (diffImage H e U)))
         (H.metric.restrictOpen U) (H.metric.restrictOpen U) y ≤ δ := by
     intro y r hr
@@ -51,14 +50,14 @@ theorem metricPullbackError_comp_le_of_diffeomorph (H : FiniteVolumeHyperbolicMo
     exact hE r hr y y.2
   have h2 : ∀ y : U, ∀ r : ℕ, r ≤ p →
       metricDerivNorm (I := 𝓡 3) r
-        (fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
+        (Geometry.Metric.Convergence.fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
           (pullbackRestrict H (scaleMetric (I := 𝓡 3) c hc g') f (diffImage H e U) hf hinj))
-        (fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
+        (Geometry.Metric.Convergence.fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
           (H.metric.restrictOpen (diffImage H e U)))
-        (fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
+        (Geometry.Metric.Convergence.fixedDomainPullbackMetric e U (diffImage H e U) (subset_diffImage H e U)
           (H.metric.restrictOpen (diffImage H e U))) y ≤ δ := by
     intro y r hr
-    rw [metricDerivNorm_fixedDomainPullback e U (diffImage H e U)
+    rw [Geometry.Metric.Convergence.metricDerivNorm_fixedDomainPullback e U (diffImage H e U)
       (subset_diffImage H e U) _ _ _ r y,
       ← metricPullbackError_eq_metricDerivNorm H g' c hc f (diffImage H e U) hf hinj r
         ⟨e y, y, y.2, rfl⟩]

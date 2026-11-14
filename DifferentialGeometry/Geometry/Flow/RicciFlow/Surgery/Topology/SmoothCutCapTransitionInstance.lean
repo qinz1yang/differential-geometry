@@ -508,8 +508,8 @@ noncomputable def smoothCutCapTransitionInstance :
     SmoothCutCapTransition sphereThreeEmptyStage emptyStage sphereStage
       sphereThreeEmptyStage := by
   letI : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-  letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := threeBallChartedSpace
-  letI : IsManifold (𝓡∂ 3) ∞ ThreeBall := threeBall_isManifold
+  letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := threeBallChartedSpace
+  letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := threeBall_isManifold
   letI : ChartedSpace (EuclideanHalfSpace 3) sphereThreeEmptyTrace.tubes.core :=
     subsetChartedSpace sphereThreeEmptyTrace.tubes.core isOpen_sphereThreeEmptyTrace_core
   letI : IsManifold (𝓡∂ 3) ∞ sphereThreeEmptyTrace.tubes.core :=

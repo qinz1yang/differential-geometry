@@ -92,8 +92,8 @@ def StaticCapWitness.rescale {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ
       rw [riemannianCurveLength_scaleMetric] at hfin ⊢
       rw [riemannianCurveLength_scaleMetric]
       have hfin' : ENNReal.ofReal (Real.sqrt μ⁻¹) *
-          riemannianCurveLength h (fun t => neck.chart (γ t).1) a b ≠ ⊤ := hfin
-      have hne : riemannianCurveLength h (fun t => neck.chart (γ t).1) a b ≠ ⊤ := by
+          Geometry.Metric.CurveVariation.riemannianCurveLength h (fun t => neck.chart (γ t).1) a b ≠ ⊤ := hfin
+      have hne : Geometry.Metric.CurveVariation.riemannianCurveLength h (fun t => neck.chart (γ t).1) a b ≠ ⊤ := by
         intro htop
         apply hfin'
         rw [htop]

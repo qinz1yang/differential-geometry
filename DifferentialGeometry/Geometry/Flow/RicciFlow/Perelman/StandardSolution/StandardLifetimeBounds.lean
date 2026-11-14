@@ -108,7 +108,7 @@ theorem uniformStandardLifetime_le_one : uniformStandardLifetime ≤ 1 := by
     apply tendsto_natCast_atTop_atTop.congr
     intro n
     symm
-    rw [(S n).val.initial, StandardCap.distance_zero]
+    rw [(S n).val.initial, Neck.StandardCap.distance_zero]
     simp only [x, EuclideanSpace.single, PiLp.norm_single, Real.norm_eq_abs]
     exact abs_of_nonneg (Nat.cast_nonneg n)
   obtain ⟨φ, hφ, Φ, hcharts, bf, co, hinit, _, _, hzero, _, _,

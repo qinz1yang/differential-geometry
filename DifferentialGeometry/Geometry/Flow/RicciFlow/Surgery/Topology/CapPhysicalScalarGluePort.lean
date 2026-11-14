@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 def capPhysicalScalarConstant (Λ : ℝ) : ℝ≥0 :=
-  ⟨max 1 (Λ * (Real.pi / standardCapL +
+  ⟨max 1 (Λ * (Real.pi / Neck.StandardCap.standardCapL +
     Real.sqrt 2 * capRadialDerivativeConstant)),
     zero_le_one.trans (le_max_left _ _)⟩
 
@@ -27,15 +27,15 @@ private theorem scalar_inverse_constant_cancel
     (S : E.PresentedStaticCap fixed D m η b) (Λ : ℝ) :
     ((S.boundaryExtensionConstant + S.neck.annulusDerivativeConstant : ℝ≥0) : ℝ) *
       (Λ * Real.sqrt S.neck.scale) =
-        Λ * (Real.pi / standardCapL + Real.sqrt 2 * capRadialDerivativeConstant) := by
-  change (Real.pi / (standardCapL * Real.sqrt S.neck.scale) +
+        Λ * (Real.pi / Neck.StandardCap.standardCapL + Real.sqrt 2 * capRadialDerivativeConstant) := by
+  change (Real.pi / (Neck.StandardCap.standardCapL * Real.sqrt S.neck.scale) +
     Real.sqrt 2 * capRadialDerivativeConstant / Real.sqrt S.neck.scale) *
       (Λ * Real.sqrt S.neck.scale) = _
   calc
-    _ = ((Real.pi / standardCapL + Real.sqrt 2 * capRadialDerivativeConstant) /
+    _ = ((Real.pi / Neck.StandardCap.standardCapL + Real.sqrt 2 * capRadialDerivativeConstant) /
         Real.sqrt S.neck.scale) * (Λ * Real.sqrt S.neck.scale) := by
       rw [add_div, div_div]
-    _ = Λ * (((Real.pi / standardCapL + Real.sqrt 2 * capRadialDerivativeConstant) /
+    _ = Λ * (((Real.pi / Neck.StandardCap.standardCapL + Real.sqrt 2 * capRadialDerivativeConstant) /
         Real.sqrt S.neck.scale) * Real.sqrt S.neck.scale) := mul_left_comm _ _ _
     _ = _ := by rw [div_mul_cancel₀ _ (Real.sqrt_pos.mpr S.neck.scale_pos).ne']
 
@@ -46,22 +46,22 @@ theorem exists_uniform_local_physical_scalar_glue_on_closed_core :
         (S : E.PresentedStaticCap fixed D m η b)
         (hOld : E.old = E.transition.trace.retainedCore),
         S.witness.HasRadialCoordinates → S.hasCanonicalWindow → η ≤ 1 / 2 →
-        standardCapL + 1 ≤ D → ∀ (p : E.incoming.terminalRegularOpen) (R : ℝ≥0),
+        Neck.StandardCap.standardCapL + 1 ≤ D → ∀ (p : E.incoming.terminalRegularOpen) (R : ℝ≥0),
         ∃ (f φ : ThreeSpace → ℝ),
           LipschitzWith S.boundaryExtensionConstant f ∧
           (∀ (x : ThreeSpace) (hx : x ∈ standardCapWindow D) (hc : x ∈ standardCapClosedCore),
             S.inclusion (S.witness.window ⟨x, hx⟩) =
               S.inclusion (S.witness.capChart ⟨x, hc⟩) ∧ φ x = f x) ∧
           (∀ (x : neckRetainedCollar S.delta)
-            (hx : (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
-            (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
+            (hx : (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
+            (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
             S.inclusion (S.witness.window
-              ⟨(standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+              ⟨(Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
                 E.oldOutput (S.collarOldPoint hOld x) ∧
-            φ ((standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
+            φ ((Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
               (min (riemannianEDistOf E.terminal.metric
                 (E.oldTerminal (S.collarOldPoint hOld x)) p) (R : ℝ≥0∞)).toReal) ∧
-          ∀ x₀ : standardCapWindow D, ‖x₀.val‖ ≤ standardCapL →
+          ∀ x₀ : standardCapWindow D, ‖x₀.val‖ ≤ Neck.StandardCap.standardCapL →
             ∃ (U : TopologicalSpace.Opens Q.Carrier) (Ψ : Q.Carrier → ℝ),
               S.window x₀ ∈ U ∧
               (∀ y ∈ U, ∀ z ∈ U,
@@ -71,7 +71,7 @@ theorem exists_uniform_local_physical_scalar_glue_on_closed_core :
                 S.window '' {x : standardCapWindow D | x.val ∈ Metric.ball x₀.val capSeamWidth} := by
   obtain ⟨Λ, _, hinverse⟩ := exists_uniform_local_window_inverse_on_closed_core.{u}
   refine ⟨capPhysicalScalarConstant Λ, ?_, ?_⟩
-  · change (1 : ℝ) ≤ max 1 (Λ * (Real.pi / standardCapL +
+  · change (1 : ℝ) ≤ max 1 (Λ * (Real.pi / Neck.StandardCap.standardCapL +
       Real.sqrt 2 * capRadialDerivativeConstant))
     exact le_max_left _ _
   intro P Q a s E fixed D η m b S hOld hcoord hcanonical hη hD p R
@@ -83,15 +83,15 @@ theorem exists_uniform_local_physical_scalar_glue_on_closed_core :
   have hbuffer : ∃ r : ℝ, 0 < r ∧ r ≤ capSeamWidth ∧
       LipschitzOnWith K φ (Metric.ball x₀.val r) := by
     rcases lt_or_eq_of_le hx₀ with hstrict | hseam
-    · let r : ℝ := min capSeamWidth ((standardCapL - ‖x₀.val‖) / 2)
+    · let r : ℝ := min capSeamWidth ((Neck.StandardCap.standardCapL - ‖x₀.val‖) / 2)
       have hr : 0 < r := lt_min capSeamWidth_pos (by linarith)
       have hrwidth : r ≤ capSeamWidth := min_le_left _ _
-      have hrgap : r ≤ (standardCapL - ‖x₀.val‖) / 2 := min_le_right _ _
+      have hrgap : r ≤ (Neck.StandardCap.standardCapL - ‖x₀.val‖) / 2 := min_le_right _ _
       have hφ (x : ThreeSpace) (hx : x ∈ Metric.ball x₀.val r) : φ x = f x := by
         have hd := Metric.mem_ball.mp hx
         have hn := norm_le_norm_add_norm_sub' x x₀.val
         rw [← dist_eq_norm] at hn
-        have hxnorm : ‖x‖ ≤ standardCapL := by linarith
+        have hxnorm : ‖x‖ ≤ Neck.StandardCap.standardCapL := by linarith
         have hxwindow : x ∈ standardCapWindow D := by
           change ‖x‖ < D + 1
           linarith
@@ -139,22 +139,22 @@ theorem exists_uniform_local_physical_scalar_glue :
         (S : E.PresentedStaticCap fixed D m η b)
         (hOld : E.old = E.transition.trace.retainedCore),
         S.witness.HasRadialCoordinates → S.hasCanonicalWindow → η ≤ 1 / 2 →
-        standardCapL + 1 ≤ D → ∀ (p : E.incoming.terminalRegularOpen) (R : ℝ≥0),
+        Neck.StandardCap.standardCapL + 1 ≤ D → ∀ (p : E.incoming.terminalRegularOpen) (R : ℝ≥0),
         ∃ (f φ : ThreeSpace → ℝ),
           LipschitzWith S.boundaryExtensionConstant f ∧
           (∀ (x : ThreeSpace) (hx : x ∈ standardCapWindow D) (hc : x ∈ standardCapClosedCore),
             S.inclusion (S.witness.window ⟨x, hx⟩) =
               S.inclusion (S.witness.capChart ⟨x, hc⟩) ∧ φ x = f x) ∧
           (∀ (x : neckRetainedCollar S.delta)
-            (hx : (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
-            (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
+            (hx : (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
+            (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
             S.inclusion (S.witness.window
-              ⟨(standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+              ⟨(Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
                 E.oldOutput (S.collarOldPoint hOld x) ∧
-            φ ((standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
+            φ ((Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
               (min (riemannianEDistOf E.terminal.metric
                 (E.oldTerminal (S.collarOldPoint hOld x)) p) (R : ℝ≥0∞)).toReal) ∧
-          ∀ x₀ : standardCapWindow D, ‖x₀.val‖ = standardCapL →
+          ∀ x₀ : standardCapWindow D, ‖x₀.val‖ = Neck.StandardCap.standardCapL →
             ∃ (U : TopologicalSpace.Opens Q.Carrier) (Ψ : Q.Carrier → ℝ),
               S.window x₀ ∈ U ∧
               (∀ y ∈ U, ∀ z ∈ U,

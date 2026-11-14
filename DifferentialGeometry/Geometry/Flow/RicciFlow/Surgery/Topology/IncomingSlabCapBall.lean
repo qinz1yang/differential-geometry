@@ -117,11 +117,11 @@ private theorem standardCapA0_lt_four : standardCapA0 < 4 := by
   linarith [Real.pi_lt_four]
 
 theorem standardCapClosedCore_eq_riemannianClosedBallOf :
-    standardCapClosedCore = riemannianClosedBallOf standardCapMetric 0 standardCapL := by
-  have hL : 0 < standardCapL := by
+    standardCapClosedCore = riemannianClosedBallOf Geometry.Neck.StandardCap.standardCapMetric 0 Geometry.Neck.StandardCap.standardCapL := by
+  have hL : 0 < Geometry.Neck.StandardCap.standardCapL := by
     have hpi : 0 < Real.pi / Real.sqrt 2 :=
       div_pos Real.pi_pos (Real.sqrt_pos.2 (by norm_num))
-    rw [standardCapL, standardCapA0]
+    rw [Geometry.Neck.StandardCap.standardCapL, standardCapA0]
     linarith
   ext y
   rw [standardCapClosedCore, Metric.mem_closedBall, riemannianClosedBallOf, Set.mem_ofPred_eq,
@@ -130,7 +130,7 @@ theorem standardCapClosedCore_eq_riemannianClosedBallOf :
   exact (ENNReal.ofReal_le_ofReal_iff hL.le).symm
 
 theorem riemannianBallOf_standardCapMetric {r : ℝ} (hr : 0 < r) :
-    riemannianBallOf standardCapMetric 0 r = Metric.ball (0 : ThreeSpace) r := by
+    riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric 0 r = Metric.ball (0 : ThreeSpace) r := by
   ext y
   rw [riemannianBallOf, Set.mem_ofPred_eq, Metric.mem_ball, standardCap_edist_zero]
   simp only [dist_eq_norm, sub_zero]
@@ -157,11 +157,11 @@ private theorem capRadius_upper {ε R : ℝ} (hε0 : 0 ≤ ε) (hε : ε < 1 / 2
 theorem riemannianBallOf_sandwich_of_quadratic_close
     (h : SmoothRiemannianMetric ThreeModel ThreeSpace) {ε R s : ℝ} (hε0 : 0 ≤ ε)
     (hε : ε < 1 / 200) (hR₁ : 1 ≤ R) (hR₂ : R ≤ 200) (hs : 0 < s)
-    (hupper : ∀ x v, h.inner x v v ≤ (1 + ε) * standardCapMetric.inner x v v)
-    (hlower : ∀ x v, (1 - ε) * standardCapMetric.inner x v v ≤ h.inner x v v)
+    (hupper : ∀ x v, h.inner x v v ≤ (1 + ε) * Geometry.Neck.StandardCap.standardCapMetric.inner x v v)
+    (hlower : ∀ x v, (1 - ε) * Geometry.Neck.StandardCap.standardCapMetric.inner x v v ≤ h.inner x v v)
     (p : ThreeSpace) :
-    riemannianBallOf h p ((R - 1) * s) ⊆ riemannianBallOf standardCapMetric p (R * s) ∧
-      riemannianBallOf standardCapMetric p (R * s) ⊆
+    riemannianBallOf h p ((R - 1) * s) ⊆ riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric p (R * s) ∧
+      riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric p (R * s) ⊆
         riemannianClosedBallOf h p ((R + 1) * s) := by
   have hc₁ : (0 : ℝ) < 1 - ε :=
     sub_pos.mpr (lt_trans hε (by norm_num))
@@ -174,21 +174,21 @@ theorem riemannianBallOf_sandwich_of_quadratic_close
     exact mul_le_mul_of_nonneg_right (capRadius_upper hε0 hε hR₁ hR₂) hs.le
   exact ⟨Set.Subset.trans (riemannianBallOf_mono (I := ThreeModel) h p hlow)
       (riemannianBallOf_subset_of_mul_inner_le (I := ThreeModel)
-        standardCapMetric h hc₁ hlower p (R * s)),
+        Geometry.Neck.StandardCap.standardCapMetric h hc₁ hlower p (R * s)),
     Set.Subset.trans
       (riemannianBallOf_subset_riemannianClosedBallOf_of_inner_le_mul (I := ThreeModel)
-        standardCapMetric h hc₂ hupper p (R * s))
+        Geometry.Neck.StandardCap.standardCapMetric h hc₂ hupper p (R * s))
       (riemannianClosedBallOf_mono (I := ThreeModel) h p hup)⟩
 
 theorem standardCapBall_sandwich_of_quadratic_close
     (h : SmoothRiemannianMetric ThreeModel ThreeSpace) {ε s : ℝ} (hε0 : 0 ≤ ε)
     (hε : ε < 1 / 200) (hs : 0 < s)
-    (hupper : ∀ x v, h.inner x v v ≤ (1 + ε) * standardCapMetric.inner x v v)
-    (hlower : ∀ x v, (1 - ε) * standardCapMetric.inner x v v ≤ h.inner x v v)
+    (hupper : ∀ x v, h.inner x v v ≤ (1 + ε) * Geometry.Neck.StandardCap.standardCapMetric.inner x v v)
+    (hlower : ∀ x v, (1 - ε) * Geometry.Neck.StandardCap.standardCapMetric.inner x v v ≤ h.inner x v v)
     (p : ThreeSpace) :
     riemannianBallOf h p ((standardCapA0 + 3) * s) ⊆
-        riemannianBallOf standardCapMetric p ((standardCapA0 + 4) * s) ∧
-      riemannianBallOf standardCapMetric p ((standardCapA0 + 4) * s) ⊆
+        riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric p ((standardCapA0 + 4) * s) ∧
+      riemannianBallOf Geometry.Neck.StandardCap.standardCapMetric p ((standardCapA0 + 4) * s) ⊆
         riemannianClosedBallOf h p ((standardCapA0 + 5) * s) := by
   have h1 := standardCapA0_gt_neg_three
   have h2 := standardCapA0_lt_four

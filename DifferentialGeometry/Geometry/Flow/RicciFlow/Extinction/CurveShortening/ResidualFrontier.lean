@@ -39,7 +39,7 @@ theorem hasAmbientGaussEquation_of_subsingleton
     (F : EuclideanSpace ℝ (Fin m) → M) (g : SmoothRiemannianMetric I M)
     (h : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) U)
     (hs : Subsingleton (EuclideanSpace ℝ (Fin m))) :
-    hasAmbientGaussEquation U F g h := by
+    Submanifold.hasAmbientGaussEquation U F g h := by
   intro x X Y Z W
   have hX : X = (0 : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x) := hs.elim X 0
   have hmfX : (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x)

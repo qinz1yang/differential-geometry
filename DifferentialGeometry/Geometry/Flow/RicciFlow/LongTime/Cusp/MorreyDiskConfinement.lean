@@ -46,7 +46,7 @@ theorem PrescribedCuspMeridianTop.transported_subset_frontier_eventually
   rintro _ ⟨θ, rfl⟩
   rw [hregion, M.prescribed t (h₀.trans ht) θ]
   have hz := hzero M.model M.port (M.loop θ)
-  exact DifferentialGeometry.RicciFlow.LongTime.frontier_of_profile hz
+  exact Topology.frontier_of_profile hz
     (hpos _ (hz.symm.le) (hz ▸ ha)).1 hρ.continuous
 
 theorem PrescribedCuspMeridianTop.profile_disk_confinement
@@ -211,7 +211,7 @@ theorem PrescribedCuspMeridianTop.exists_eventual_profile_disk_confinement
     rintro _ ⟨θ, rfl⟩
     rw [hregion, M.prescribed t ((h₀.trans h).trans ht) θ]
     have hz := hzero M.model M.port (M.loop θ)
-    exact DifferentialGeometry.RicciFlow.LongTime.frontier_of_profile hz (hpositive _ hz.symm.le (hz ▸ ha)).1 hρ.continuous
+    exact Topology.frontier_of_profile hz (hpositive _ hz.symm.le (hz ▸ ha)).1 hρ.continuous
   refine ⟨ρ, hρ, hregion, hcompact, hfront, hpositive, ?_⟩
   apply M.profile_disk_confinement T (h₀.trans h) t ht a ha ρ hρ hregion hfront
   · intro x hx hxa v

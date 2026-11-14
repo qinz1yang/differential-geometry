@@ -38,14 +38,14 @@ theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [TopologicalSpace M]
           ∀ (u : standardCapWindow D₂) (m : ℕ), m ≤ 2 →
             metricDerivNorm m (localPullMetric (scaleMetric lam hlam g) Ξ hΞ)
               ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-              (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
+              (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
     (hP3 : ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3)))
         (g : SmoothRiemannianMetric (𝓡 3) U), ∀ τ ∈ Icc (0 : ℝ) (1 / 2), ∀ x : U,
         (∀ j : ℕ, j ≤ 2 → metricDerivNorm j g ((Q.val.metric τ).restrictOpen U)
-          (StandardCap.metric.restrictOpen U) x ≤ η₃) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ η₃) →
         1 / 2 ≤ metricScalarAt g x ∧ metricScalarAt g x ≤ Cup ∧
         ∀ v : TangentSpace (𝓡 3) x,
-          (StandardCap.metric.restrictOpen U).inner x v v ≤ Lc ^ 2 * g.inner x v v)
+          (Geometry.Neck.StandardCap.metric.restrictOpen U).inner x v v ≤ Lc ^ 2 * g.inner x v v)
     (x : M) (hz : metricScalarAt g z ≤ A * Rn)
     (hzx : riemannianEDistOf g z x < ENNReal.ofReal (D / Real.sqrt Rn)) :
     metricScalarAt g x ≤ A * (QB + 2 * Cup + 1) * Rn := by
@@ -202,7 +202,7 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy :
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)) →
     ∀ A Dd : ℝ, 0 < A → 0 < Dd → ∃ C : ℝ, ∀ σ' : ℝ, σ' < 0 → ∀ Dw : ℝ, 0 < Dw →
       ∀ᶠ n in atTop,
       ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)

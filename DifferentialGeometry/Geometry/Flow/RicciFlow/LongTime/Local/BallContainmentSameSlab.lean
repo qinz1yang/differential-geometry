@@ -110,7 +110,7 @@ theorem riemannianBallOf_subset_of_inner_le_mul_on
     by_contra hne
     have hlt : sSup A < 1 := lt_of_le_of_ne hc1 hne
     have hcont : ContinuousWithinAt γ (Icc 0 1) (sSup A) := hγ.continuousOn _ ⟨hc0, hc1⟩
-    have hBopen : IsOpen B := isOpen_riemannianBallOf h p _
+    have hBopen : IsOpen B := Geometry.Metric.isOpen_riemannianBallOf h p _
     have hev : γ ⁻¹' B ∈ 𝓝[Icc 0 1] (sSup A) := hcont (hBopen.mem_nhds hcB)
     obtain ⟨δ, hδ, hδB⟩ := Metric.mem_nhdsWithin_iff.mp hev
     have hc'A : min 1 (sSup A + δ / 2) ∈ A := by

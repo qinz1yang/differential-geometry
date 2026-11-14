@@ -50,11 +50,11 @@ private theorem local_length_comparison_of_local_terminal_edist_comparison
     obtain ⟨z, hz, heq⟩ := (hmap ht).1
     have heq' : γT t = z := Subtype.ext ((hγeq t ht).trans heq.symm)
     exact heq' ▸ hz
-  have hlength : riemannianCurveLength
+  have hlength : Geometry.Metric.CurveVariation.riemannianCurveLength
       ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
       (fun t => (Kc c).canonicalWholeParentMap (γ t)) a b ≤
-        riemannianCurveLength (H.event i).terminal.metric γT a b := by
-    unfold riemannianCurveLength
+        Geometry.Metric.CurveVariation.riemannianCurveLength (H.event i).terminal.metric γT a b := by
+    unfold Geometry.Metric.CurveVariation.riemannianCurveLength
     apply iSup_le
     intro p
     refine (Finset.sum_le_sum fun j hj => ?_).trans
@@ -70,8 +70,8 @@ private theorem local_length_comparison_of_local_terminal_edist_comparison
     convert hb using 1
     congr 1 <;> apply Subtype.ext <;>
       simp only [γT, projIcc_of_mem, ht₀, ht₁]
-  have hmetric : riemannianCurveLength (H.event i).terminal.metric γT a b ≤
-      ENNReal.ofReal (ell s) * riemannianCurveLength
+  have hmetric : Geometry.Metric.CurveVariation.riemannianCurveLength (H.event i).terminal.metric γT a b ≤
+      ENNReal.ofReal (ell s) * Geometry.Metric.CurveVariation.riemannianCurveLength
         (((H.event i).incoming.flow.base.metric s).restrictOpen
           (H.event i).incoming.terminalRegularOpen) γT a b := by
     have hb := DifferentialGeometry.Geometry.riemannianCurveVariation_le_of_quad_on
@@ -82,12 +82,12 @@ private theorem local_length_comparison_of_local_terminal_edist_comparison
       (c := (ell s) ^ 2) (sq_pos_of_pos (lt_of_lt_of_le zero_lt_one (hell s hs)))
       (fun y hy v => hquad s hs y (interior_subset hy) v)
       hγT.continuousOn hγK
-    simpa only [riemannianCurveLength, DifferentialGeometry.Geometry.riemannianCurveVariation,
+    simpa only [Geometry.Metric.CurveVariation.riemannianCurveLength, DifferentialGeometry.Geometry.riemannianCurveVariation,
       Real.sqrt_sq (zero_le_one.trans (hell s hs))] using hb
-  have hincoming : riemannianCurveLength
+  have hincoming : Geometry.Metric.CurveVariation.riemannianCurveLength
       (((H.event i).incoming.flow.base.metric s).restrictOpen
         (H.event i).incoming.terminalRegularOpen) γT a b =
-      riemannianCurveLength ((H.stage i.castSucc).componentMetric
+      Geometry.Metric.CurveVariation.riemannianCurveLength ((H.stage i.castSucc).componentMetric
         ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) γ a b := by
     change DifferentialGeometry.Geometry.riemannianCurveVariation
       (((H.event i).incoming.flow.base.metric s).restrictOpen

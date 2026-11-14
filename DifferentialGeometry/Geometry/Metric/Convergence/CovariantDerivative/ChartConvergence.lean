@@ -60,7 +60,7 @@ private theorem chartIterCov_eq_iterCovComp {r : ℕ}
       have hreal : TotalNabla0SRealizes (I := I) (r + a)
           (metricCov (I := I) g) (iterCov (I := I) g r T a)
           (iterCov (I := I) g r T (a + 1)) :=
-        iterCov_realizes g T a
+        Geometry.Metric.Convergence.iterCov_realizes g T a
       have hstep := totalNabla0S_chartComponent g
         (iterCov (I := I) g r T a) (iterCov (I := I) g r T (a + 1))
         hreal p hx (slots 0) (Fin.tail slots)
@@ -145,7 +145,7 @@ theorem iterCov_chart_components_mapCInf {r : ℕ}
       exact contDiffOn_pi.mp (hcc (g n)) i
     · intro i
       exact contDiffOn_pi.mp (hcc g₀) i
-  have h := iter_comp_convergence hW (fun i => chartModelBasis E i)
+  have h := Geometry.Metric.Convergence.iter_comp_convergence hW (fun i => chartModelBasis E i)
     (fun n => chr (g n)) (chr g₀) (fun n => chartTensorComponent (A n) p)
     (chartTensorComponent A₀ p) hc hbase
     (fun n => hcc (g n)) (hcc g₀) (fun n => hbc (A n)) (hbc A₀) a

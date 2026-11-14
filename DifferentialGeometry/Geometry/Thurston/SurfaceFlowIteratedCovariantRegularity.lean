@@ -47,7 +47,7 @@ theorem iterCov_family_components_contMDiffOn
       (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
   have hsub : chartLeviCivitaGoodSet (I := I) x₀ ⊆ coordinateFrameSet (I := I) x₀ :=
     fun _ hx => chartLeviCivitaGoodSet_mem_baseSet hx
-  have hc := iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
+  have hc := Metric.Convergence.iterCovComp_joint_contMDiffOn J (chartLeviCivitaGoodSet (I := I) x₀)
     (chartLeviCivitaGoodSet_isOpen (I := I) x₀) (coordinateFrameAt (I := I) x₀)
     (fun i => ((coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffOn i).mono hsub)
     (fun t x => christoffelSymbolInFrame (leviCivitaConnection (g t))
@@ -57,7 +57,7 @@ theorem iterCov_family_components_contMDiffOn
     hbase k n
   apply hc.congr
   intro p hp
-  exact (iterCovComp_eq_iterCov (g p.1) (A p.1) (coordinateFrameAt (I := I) x₀)
+  exact (Metric.Convergence.iterCovComp_eq_iterCov (g p.1) (A p.1) (coordinateFrameAt (I := I) x₀)
     (coordinateFrameAt_isLocalFrame_one (I := I) x₀) (coordinateFrameSet_open (I := I) x₀)
     k (hsub hp.2) n).symm
 

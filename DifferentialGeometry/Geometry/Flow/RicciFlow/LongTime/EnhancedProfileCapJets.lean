@@ -69,7 +69,7 @@ theorem late_cap_window_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.An
               (((Hp.records n i).static b).window x)
               (mfderiv ThreeModel ThreeModel ((Hp.records n i).static b).window x v)
               (mfderiv ThreeModel ThreeModel ((Hp.records n i).static b).window x z)) ∧
-        (∀ z : ThreeBall, ∃ x : standardCapWindow Hp.parameters.modelRadius,
+        (∀ z : Manifold.ThreeBall, ∃ x : standardCapWindow Hp.parameters.modelRadius,
           ‖x.val‖ ≤ DifferentialGeometry.RicciFlow.StandardCap.transitionEnd ∧
           ((Hp.records n i).static b).window x =
             ((Hp.records n i).static b).inclusion (((Hp.records n i).static b).witness.cap z)) := by

@@ -66,7 +66,7 @@ private theorem compact_tensor_fiber_norm_bounds_O43
   have hhom : ∀ y ∈ K, ∀ (t : ℝ) (v : Tensor0SModel s ℝ E),
       f (y, t • v) = |t| * f (y, v) := by
     intro y hy t v
-    simp only [f, hsy _ (hbase y hy), map_smul, fiberNorm_smul]
+    simp only [f, hsy _ (hbase y hy), map_smul, Geometry.Metric.fiberNorm_smul]
   obtain ⟨m, C, hm, hC, hbound⟩ := _root_.DifferentialGeometry.Analysis.exists_pos_mul_norm_le_of_continuousOn_homogeneous (f := f) hK hf hhom hpos
   refine ⟨m, C, hm, hC, fun y hy A => ?_⟩
   have hA : e.symm (b y) (e.continuousLinearEquivAt ℝ (b y) (hbase y hy) A) = A := by
@@ -155,7 +155,7 @@ theorem chartCovRev (g : SmoothRiemannianMetric I M) (c : M) {K : Set E}
       ∀ y ∈ K, tensor0SFiberNorm g ((extChartAt I c).symm y) (s + j)
           (iteratedMetricCovariantDerivative g s T j ((extChartAt I c).symm y)) ≤
         C * ∑ i ∈ Finset.range (j + 1), ‖iteratedFDeriv ℝ i (tensor0SModelInChart s c T) y‖ := by
-  obtain ⟨CA, hCA, hA⟩ := chartCovModelRevUnif g c hK hKt s j
+  obtain ⟨CA, hCA, hA⟩ := Geometry.Metric.chartCovModelRevUnif g c hK hKt s j
   obtain ⟨CN, hCN, hN⟩ := chartCovNormRev g c hK hKt (s + j)
   refine ⟨CN * CA, mul_nonneg hCN hCA, fun W hW hKW T hT y hy => ?_⟩
   refine (hN y hy _).trans ?_

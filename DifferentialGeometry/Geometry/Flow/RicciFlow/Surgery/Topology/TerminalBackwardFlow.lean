@@ -39,14 +39,14 @@ theorem backward_traces_on_set_or_recent_presented_cap
     (S : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed D m ε b)
     (hcap : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         (S j hf hl b).neck.scale / 2 ≤
           metricScalarAt (S j hf hl b).witness.metric ((S j hf hl b).witness.cap z)) :
     (∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val)) ∨
       ∃ (x : G.terminalRegularOpen), x ∈ K ∧
         ∃ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last)
           (A : BackwardPointTrace H j.succ last hl x.val)
-          (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+          (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           ¬ Nonempty (BackwardPointTrace H first last hle x.val) ∧
           (H.event j).transition.trace.presentation ((H.event j).transition.trace.capping.cap b.val z) =
             Sum.inl (A.point j.succ le_rfl hl) ∧
@@ -105,7 +105,7 @@ theorem exists_uniform_backward_traces_of_terminal_scalar_upper_bound
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → p.delta (H.time j.succ) ≤ δ₀) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → p.neckRadius (H.time j.succ) ≤ ρ) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           ((records j).static b).neck.scale / 2 ≤
             metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z)) →
       ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val) := by
@@ -158,7 +158,7 @@ theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → p.delta (H.time j.succ) ≤ δ₀) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → p.neckRadius (H.time j.succ) ≤ ρ) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           ((records j).static b).neck.scale / 2 ≤
             metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z)) →
       H.time first ≤ s - θ / Q → 0 < θ →
@@ -244,7 +244,7 @@ theorem exists_uniform_backward_traces_of_terminal_scalar_upper_bound_on_time_wi
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → p.delta (H.time j.succ) ≤ δ₀) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → p.neckRadius (H.time j.succ) ≤ ρ) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           ((records j).static b).neck.scale / 2 ≤
             metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z)) →
       ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val) := by
@@ -297,7 +297,7 @@ theorem exists_uniform_backward_flow_of_terminal_scalar_upper_bound_on_time_wind
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → p.delta (H.time j.succ) ≤ δ₀) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → p.neckRadius (H.time j.succ) ≤ ρ) →
       (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           ((records j).static b).neck.scale / 2 ≤
             metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z)) →
       H.time first ≤ s - θ / Q → 0 < θ →

@@ -33,19 +33,19 @@ theorem capRadialDerivativeConstant_bound (x : ThreeSpace) (hx : x ∈ capSeamAn
   (Classical.choose_spec exists_capRadialCoordinates_bound).2 x hx v
 
 def capSeamOpen : TopologicalSpace.Opens ThreeSpace :=
-  ⟨{x | |‖x‖ - standardCapL| < 2 * capSeamWidth},
+  ⟨{x | |‖x‖ - Neck.StandardCap.standardCapL| < 2 * capSeamWidth},
     isOpen_lt ((continuous_norm.sub continuous_const).abs) continuous_const⟩
 
 theorem capSeamOpen_subset_annulus : (capSeamOpen : Set ThreeSpace) ⊆ capSeamAnnulus := by
   intro x hx
   obtain ⟨hlo, hhi⟩ := abs_lt.mp
-    (show |‖x‖ - standardCapL| < 2 * capSeamWidth from hx)
+    (show |‖x‖ - Neck.StandardCap.standardCapL| < 2 * capSeamWidth from hx)
   constructor <;> linarith
 
-theorem capSeamBall_subset {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = standardCapL) :
+theorem capSeamBall_subset {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = Neck.StandardCap.standardCapL) :
     Metric.ball x₀ capSeamWidth ⊆ (capSeamOpen : Set ThreeSpace) := by
   intro x hx
-  change |‖x‖ - standardCapL| < 2 * capSeamWidth
+  change |‖x‖ - Neck.StandardCap.standardCapL| < 2 * capSeamWidth
   rw [← hx₀]
   have h := (abs_norm_sub_norm_le x x₀).trans_lt
     (by simpa only [dist_eq_norm] using (Metric.mem_ball.mp hx))
@@ -65,9 +65,9 @@ private theorem capRadialCoordinates_mem_closedTest (x : capSeamOpen) :
       (capRadialCoordinates x.val).2 ≤ δ⁻¹ := by
   have hinv : 1 < δ⁻¹ := (one_lt_inv₀ N.delta_pos).mpr N.delta_lt_one
   have hx := abs_lt.mp
-    (show |‖x.val‖ - standardCapL| < 2 * capSeamWidth from x.property)
+    (show |‖x.val‖ - Neck.StandardCap.standardCapL| < 2 * capSeamWidth from x.property)
   have ha := capSeamWidth_le_one
-  change -δ⁻¹ ≤ ‖x.val‖ - standardCapL ∧ ‖x.val‖ - standardCapL ≤ δ⁻¹
+  change -δ⁻¹ ≤ ‖x.val‖ - Neck.StandardCap.standardCapL ∧ ‖x.val‖ - Neck.StandardCap.standardCapL ≤ δ⁻¹
   constructor <;> linarith
 
 def annulusLift (x : capSeamOpen) : neckBuffer δ :=
@@ -94,12 +94,12 @@ theorem annulusPoint_apply (x : capSeamOpen) :
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem annulusPoint_boundary (y : Sphere 2) :
-    N.annulusPoint (standardCapL • (y : ThreeSpace)) = N.boundaryPoint y := by
-  have hL : 0 < standardCapL := by
-    rw [standardCapL_eq_transitionEnd]
+    N.annulusPoint (Neck.StandardCap.standardCapL • (y : ThreeSpace)) = N.boundaryPoint y := by
+  have hL : 0 < Neck.StandardCap.standardCapL := by
+    rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
     exact StandardCap.transitionEnd_pos
-  have hx : standardCapL • (y : ThreeSpace) ∈ capSeamOpen := by
-    change |‖standardCapL • (y : ThreeSpace)‖ - standardCapL| < 2 * capSeamWidth
+  have hx : Neck.StandardCap.standardCapL • (y : ThreeSpace) ∈ capSeamOpen := by
+    change |‖Neck.StandardCap.standardCapL • (y : ThreeSpace)‖ - Neck.StandardCap.standardCapL| < 2 * capSeamWidth
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hL, norm_eq_of_mem_sphere y,
       mul_one, sub_self, abs_zero]
     exact mul_pos (by norm_num) capSeamWidth_pos
@@ -112,12 +112,12 @@ theorem annulusPoint_boundary (y : Sphere 2) :
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem annulusPoint_retained (x : neckRetainedCollar δ)
-    (hx : (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen)
+    (hx : (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen)
     (hbuffer : x.val ∈ neckBuffer δ) :
-    N.annulusPoint ((standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
+    N.annulusPoint ((Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
       N.chart ⟨x.val, hbuffer⟩ := by
-  have hL : 0 < standardCapL := by
-    rw [standardCapL_eq_transitionEnd]
+  have hL : 0 < Neck.StandardCap.standardCapL := by
+    rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
     exact StandardCap.transitionEnd_pos
   rw [N.annulusPoint_apply ⟨_, hx⟩]
   apply congrArg N.chart
@@ -226,7 +226,7 @@ theorem annulusPoint_speed_le (x : capSeamOpen) (v : ThreeSpace) :
     (Real.sqrt_sq (mul_nonneg N.annulusDerivativeConstant.coe_nonneg (norm_nonneg v)))
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem annulusPoint_edist_le {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = standardCapL)
+theorem annulusPoint_edist_le {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = Neck.StandardCap.standardCapL)
     {x y : ThreeSpace} (hx : x ∈ Metric.ball x₀ capSeamWidth)
     (hy : y ∈ Metric.ball x₀ capSeamWidth) :
     riemannianEDistOf g (N.annulusPoint x) (N.annulusPoint y) ≤

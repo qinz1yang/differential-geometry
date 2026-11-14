@@ -69,16 +69,16 @@ theorem ancientKappa_null_plane_cylinder_smooth_models {kappa : ℝ}
   · exact Or.inl htrivial
   · have hq : IsLocalDiffeomorph CylinderI CylinderI ∞
         SphereAntipodalQuotient.productProjection :=
-      isLocalDiffeomorph_prod_real SphereAntipodalQuotient.proj
+      Topology.Manifold.isLocalDiffeomorph_prod_real SphereAntipodalQuotient.proj
         SphereAntipodalQuotient.isLocalDiffeomorph_proj
-    obtain ⟨D, hD⟩ := exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
+    obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
       SphereAntipodalQuotient.productProjection hq
       SphereAntipodalQuotient.surjective_productProjection pi hlocal d hd
     refine Or.inr (Or.inl ⟨D, ?_⟩)
     intro p
     rw [hD]
     exact hd p
-  · obtain ⟨D, hD⟩ := exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
+  · obtain ⟨D, hD⟩ := Topology.Manifold.exists_diffeomorph_of_homeomorph_comp_localDiffeomorph
       CylinderDiagonalQuotient.proj CylinderDiagonalQuotient.isLocalDiffeomorph_proj
       CylinderDiagonalQuotient.surjective_proj pi hlocal d hd
     refine Or.inr (Or.inr ⟨D, ?_⟩)

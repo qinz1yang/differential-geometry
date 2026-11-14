@@ -104,7 +104,7 @@ def IncomingBackwardNeck.pullback (B : IncomingBackwardNeck H i N r)
     metricTensorField ((shrinkingCylinderMetric
       ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ))
   have hA (t : ℝ) (x : neckBuffer δ) :
-      pullbackTensor02FieldCross Φ (A t) x =
+      Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A t) x =
       metricTensorField (Diffeomorph.pullbackMetricCross (B.metric t) Φ) x -
         metricTensorField ((shrinkingCylinderMetric
           ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)) x := by
@@ -112,7 +112,7 @@ def IncomingBackwardNeck.pullback (B : IncomingBackwardNeck H i N r)
       metricTensorField g x) (hmodel ⟨min t 0, (min_le_right t 0).trans_lt zero_lt_one⟩)
     rw [← hbg]
     ext v
-    rw [pullbackTensor02FieldCross_apply]
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply]
     rfl
   refine {
     radius_pos := B.radius_pos
@@ -126,7 +126,7 @@ def IncomingBackwardNeck.pullback (B : IncomingBackwardNeck H i N r)
     terminal_metric := (congrArg (fun g => Diffeomorph.pullbackMetricCross g Φ)
       B.terminal_metric).trans hmetric.symm
     metric_on_slab := pullback_metric_on_slab B Φ
-    timeDifferenceJet := fun b v => pullbackTensor02FieldCross Φ (B.timeDifferenceJet b v)
+    timeDifferenceJet := fun b v => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (B.timeDifferenceJet b v)
     timeDifferenceJet_eq := ?_
     parabolic_closeness := ?_
     metric_smooth := pullback_metric_smooth B Φ }
@@ -145,11 +145,11 @@ def IncomingBackwardNeck.pullback (B : IncomingBackwardNeck H i N r)
     intro a b hab v x hx
     have hh := hbound a b hab v (Φ x) (htest hx)
     simp only [cylinderTensorCovDeriv_eq_tensor02CovDeriv] at hh ⊢
-    change tensor02CovDerivNormWith a (pullbackTensor02FieldCross Φ (B.timeDifferenceJet b v))
+    change tensor02CovDerivNormWith a (Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (B.timeDifferenceJet b v))
       ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ))
       ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ)) x ≤ η
     rw [← hmodel ⟨v.1, v.2.2.trans_lt zero_lt_one⟩,
-      tensor02CovDerivNormWith_pullbackTensor02FieldCross]
+      Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross]
     exact hh
 
 section PullbackProjections
@@ -176,7 +176,7 @@ variable (B : IncomingBackwardNeck H i N r)
 @[simp] theorem IncomingBackwardNeck.pullback_timeDifferenceJet
     (b : ℕ) (v : Icc (-1 : ℝ) 0) :
     (B.pullback Φ hchart hmetric hmodel htest).timeDifferenceJet b v =
-      pullbackTensor02FieldCross Φ (B.timeDifferenceJet b v) := rfl
+      Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (B.timeDifferenceJet b v) := rfl
 
 end PullbackProjections
 

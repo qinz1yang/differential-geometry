@@ -129,7 +129,7 @@ theorem step_core_disp
   let Bop : Opens H.Carrier := ⟨riemannianBallOf H.metric H.basepoint (4 * R), hbo _⟩
   obtain ⟨ε₀, hε₀, hGA⟩ := step_isotopy H (hchart_of_model H) A
     (riemannianClosedBallOf H.metric H.basepoint (4 * R)) Bop (hcb _) (hbc _) hA k hε
-  obtain ⟨O, hO, hD2O, hOV, ρx, hρx, hmain⟩ := exists_compactly_supported_isotopy_of_ck_close_in_open_hyperbolic H A (hcb (5 / 2 * R)) (hcb (3 * R))
+  obtain ⟨O, hO, hD2O, hOV, ρx, hρx, hmain⟩ := Metric.exists_compactly_supported_isotopy_of_ck_close_in_open_hyperbolic H A (hcb (5 / 2 * R)) (hcb (3 * R))
     (hcb (7 / 2 * R)) hDD1 hD12 (hD2D'.trans hA) (hbo (4 * R)) hD2V (k + 1) (by omega)
   have hεx : 0 < min ε₀ (min ε (R / 2)) := lt_min hε₀ (lt_min hε (by linarith only [hR]))
   have hεx₀ : min ε₀ (min ε (R / 2)) ≤ ε₀ := min_le_left _ _

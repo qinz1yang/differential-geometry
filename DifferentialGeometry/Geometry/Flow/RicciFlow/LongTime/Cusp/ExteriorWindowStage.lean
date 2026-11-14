@@ -5,7 +5,6 @@ public import DifferentialGeometry.Topology.Order.StepFunction
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 set_option autoImplicit false
 noncomputable section

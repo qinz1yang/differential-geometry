@@ -166,7 +166,7 @@ private theorem fixedStaticInsertion_cap_volume_bound (A : ℝ) (hA : 0 < A) :
           riemannianVolumeMeasure (𝓡 3) (InsertionQuotient hB) (d.positiveSideInsertionMetric hA hAB)
             (range (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB))) ≤
             ENNReal.ofReal (Real.sqrt ((metricScalarAt g x₀)⁻¹)) ^ 3 *
-              (2 * riemannianVolumeMeasure (𝓡 3) FixedStaticInsertion.E3 metric {x | ‖x‖ ≤ transitionEnd}) := by
+              (2 * riemannianVolumeMeasure (𝓡 3) FixedStaticInsertion.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}) := by
   obtain ⟨ε, hε, hvolume⟩ := exists_insertedMetric_scaled_cap_volume_bound A hA
   obtain ⟨δ₀, hδ₀, hhalf, hprecision⟩ := fixedStaticInsertion_precision_for_input_error A hA ε hε
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
@@ -204,7 +204,7 @@ private theorem fixedStaticInsertion_wholeCap_metric_domination (A : ℝ) (hA : 
           (scaleMetric (metricScalarAt g x₀) d.scalar_pos
             (d.oriented.positiveSideInsertionMetric hA hAB)).inner (j x)
             (mfderiv (𝓡∂ 3) (𝓡 3) j x v) (mfderiv (𝓡∂ 3) (𝓡 3) j x v) ≤
-          2 * metric.inner x.val
+          2 * StandardCap.metric.inner x.val
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v)
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v) := by
   obtain ⟨δ₀, hδ₀, hhalf, hmod⟩ := exists_normalizedDatum_insertedMetric_ball_error_lt
@@ -225,12 +225,12 @@ private theorem fixedStaticInsertion_wholeCap_metric_domination (A : ℝ) (hA : 
     change ‖x.val‖ ≤ transitionEnd + 0
     simpa only [add_zero] using x.property
   have hu := (inner_bounds_of_metricDerivENormSupOn_lt
-    (metric.restrictOpen (insertionBall δ⁻¹))
+    (StandardCap.metric.restrictOpen (insertionBall δ⁻¹))
     (insertedMetric hA hAB d.oriented.controlledMetric_cylinder_lower.1 d.oriented.controlledMetric)
     hn hq u).2
-  have hnonneg := metric_inner_self_nonneg (metric.restrictOpen (insertionBall δ⁻¹)) q u
+  have hnonneg := metric_inner_self_nonneg (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)) q u
   change (insertedMetric hA hAB d.oriented.controlledMetric_cylinder_lower.1 d.oriented.controlledMetric).inner q u u ≤
-    2 * (metric.restrictOpen (insertionBall δ⁻¹)).inner q u u
+    2 * (StandardCap.metric.restrictOpen (insertionBall δ⁻¹)).inner q u u
   linarith
 
 private theorem fixedStaticInsertion_ofReal_sqrt_inv_pow_three_eq_ofReal_rpow_neg_three_halves
@@ -263,12 +263,12 @@ private theorem fixedStaticInsertion_exists_wholeCap_metric_and_volume_bounds (A
         (∀ (x : FixedStaticInsertion.Cap) (v : TangentSpace (𝓡∂ 3) x),
           (scaleMetric (metricScalarAt g x₀) d.scalar_pos out).inner (j x)
             (mfderiv (𝓡∂ 3) (𝓡 3) j x v) (mfderiv (𝓡∂ 3) (𝓡 3) j x v) ≤
-          2 * metric.inner x.val
+          2 * StandardCap.metric.inner x.val
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v)
             (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v)) ∧
         riemannianVolumeMeasure (𝓡 3) (InsertionQuotient (inv_pos.mpr d.precision_pos)) out (range j) ≤
           ENNReal.ofReal ((2 : ℝ) ^ (3 / 2 : ℝ) * (metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
-            riemannianVolumeMeasure (𝓡 3) FixedStaticInsertion.E3 metric {x | ‖x‖ ≤ transitionEnd} := by
+            riemannianVolumeMeasure (𝓡 3) FixedStaticInsertion.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd} := by
   obtain ⟨δd, hδd, hdhalf, hd⟩ := fixedStaticInsertion_wholeCap_metric_domination A hA
   obtain ⟨δv, hδv, _, hv⟩ := fixedStaticInsertion_cap_volume_bound A hA
   refine ⟨min δd δv, lt_min hδd hδv, (min_le_left _ _).trans_lt hdhalf, ?_⟩
@@ -305,13 +305,13 @@ structure FixedStaticInsertionProperties (C : ℕ → ℝ)
   cap_metric : ∀ (x : FixedStaticInsertion.Cap) (v : TangentSpace (𝓡∂ 3) x),
     (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric).inner (w.data.capMap x)
       (mfderiv (𝓡∂ 3) (𝓡 3) w.data.capMap x v) (mfderiv (𝓡∂ 3) (𝓡 3) w.data.capMap x v) ≤
-      2 * metric.inner x.val
+      2 * StandardCap.metric.inner x.val
         (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v)
         (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : FixedStaticInsertion.Cap → FixedStaticInsertion.E3) x v)
   cap_volume : riemannianVolumeMeasure (𝓡 3) (InsertionQuotient (inv_pos.mpr d.precision_pos))
     w.data.outMetric (range w.data.capMap) ≤
       ENNReal.ofReal ((2 : ℝ) ^ (3 / 2 : ℝ) * (metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *
-        riemannianVolumeMeasure (𝓡 3) FixedStaticInsertion.E3 metric {x | ‖x‖ ≤ transitionEnd}
+        riemannianVolumeMeasure (𝓡 3) FixedStaticInsertion.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}
 
 theorem exists_fixed_static_insertion :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧

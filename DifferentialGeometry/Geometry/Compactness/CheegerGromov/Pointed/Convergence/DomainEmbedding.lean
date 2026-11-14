@@ -50,7 +50,7 @@ theorem pointedMaps_restrict_isSmoothEmbedding
       ((Phi.partialDiffeomorph k).isLocalDiffeomorphAt I I ∞ (hU ⟨x, x.2, rfl⟩))
   have hrestricted : IsLocalDiffeomorph J I ∞ (fun x : U => Phi.map k (e x)) :=
     DifferentialGeometry.isLocalDiffeomorph_restrict_open U hlocal
-  apply DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hrestricted
+  apply Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hrestricted
   intro x y hxy
   apply Subtype.ext
   apply e.injective

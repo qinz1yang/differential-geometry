@@ -39,11 +39,11 @@ theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD
   let L : ℝ := (2 * A) ^ (2 + k) * D
   have hL : 0 ≤ L := mul_nonneg (pow_nonneg (by linarith) _) hD
   let C0 : ℝ := Real.sqrt (Module.finrank ℝ E) * 2
-  let B : ℕ → ℝ := fun c => inverseContractionRecurrenceConstant C0
+  let B : ℕ → ℝ := fun c => Convergence.inverseContractionRecurrenceConstant C0
     (|(1 / 2 : ℝ)| + |(1 / 2 : ℝ)| + |-(1 / 2 : ℝ)|) L c
   let Cr : ℝ := iteratedRecurrenceConstant B k 2
   have hCr : 0 ≤ Cr := iterated_recurrence_constant_nonneg
-    (fun c => inverse_contraction_recurrence_constant_nonneg hL c) _ _
+    (fun c => Convergence.inverse_contraction_recurrence_constant_nonneg hL c) _ _
   let C : ℝ := A ^ (2 + k) * (1 + (k : ℝ) * Cr)
   have hC : 0 < C := mul_pos (pow_pos (by linarith) _) (by positivity)
   refine ⟨C, hC, ?_⟩
@@ -70,7 +70,7 @@ theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD
     exact hb.trans (mul_le_mul_of_nonneg_right hcoeff hε)
   let e₀ := trivializationAt E (TangentSpace I : M → Type _) x
   obtain ⟨basisE, u', η, hu', hxu', hsub, hη0, hsmall, hnear, hON, hcomp, _⟩ :=
-    exists_goodFrame_compBound (I := I) R₁ x
+    Convergence.exists_goodFrame_compBound (I := I) R₁ x
   let frame : Fin (Module.finrank ℝ E) → (y : M) → TangentSpace I y :=
     fun a y => e₀.localFrame basisE a y
   let W : Set M := u' ∩ U
@@ -82,34 +82,34 @@ theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD
   have hframeS : ∀ a : Fin (Module.finrank ℝ E),
       ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
         (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame a y)) W :=
-    fun a => (frame_e_mdiffOn e₀ basisE a).mono hWsub
+    fun a => (Convergence.frame_e_mdiffOn e₀ basisE a).mono hWsub
   have hchr₁ : ∀ a b c : Fin (Module.finrank ℝ E), ContMDiffOn I 𝓘(ℝ) ∞
       (fun y => christoffelSymbolInFrame (leviCivitaConnection R₁)
         frame hframe y a b c) W :=
-    fun a b c => ((lcChrist_e_mdiffOn e₀ R₁ basisE a b c).mono hWsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection R₁)
+    fun a b c => ((Convergence.lcChrist_e_mdiffOn e₀ R₁ basisE a b c).mono hWsub).congr
+      (fun z hz => Convergence.chrInFrame_mono (I := I) (leviCivitaConnection R₁)
         frame (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hWsub hz a b c)
   have hchr₀ : ∀ a b c : Fin (Module.finrank ℝ E), ContMDiffOn I 𝓘(ℝ) ∞
       (fun y => christoffelSymbolInFrame (leviCivitaConnection R₀)
         frame hframe y a b c) W :=
-    fun a b c => ((lcChrist_e_mdiffOn e₀ R₀ basisE a b c).mono hWsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection R₀)
+    fun a b c => ((Convergence.lcChrist_e_mdiffOn e₀ R₀ basisE a b c).mono hWsub).congr
+      (fun z hz => Convergence.chrInFrame_mono (I := I) (leviCivitaConnection R₀)
         frame (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hWsub hz a b c)
-  have hGinv : ∀ z ∈ W, compL2 (ginvCompField e₀ R₁ basisE z) ≤ C0 := by
+  have hGinv : ∀ z ∈ W, compL2 (Convergence.ginvCompField e₀ R₁ basisE z) ≤ C0 := by
     intro z hz
-    have hb := movingGinv_le e₀ R₁ R₁ basisE 1 zero_lt_one
+    have hb := Convergence.movingGinv_le e₀ R₁ R₁ basisE 1 zero_lt_one
       (fun v => by simp) η hη0 hsmall (fun a b => hnear z hz.1 a b)
     simpa only [C0, Fintype.card_fin, mul_one] using hb
   have hinv : ∀ z ∈ W, ∀ c e : Fin (Module.finrank ℝ E),
       (∑ l, frameComp0S (metricTensorField R₁) frame z (Fin.snoc (fun _ : Fin 1 => l) c) *
-        ginvCompField e₀ R₁ basisE z (Fin.snoc (fun _ : Fin 1 => e) l)) =
-          if c = e then 1 else 0 := fun z hz c e => ginv_hinv e₀ R₁ basisE (hWsub hz) c e
+        Convergence.ginvCompField e₀ R₁ basisE z (Fin.snoc (fun _ : Fin 1 => e) l)) =
+          if c = e then 1 else 0 := fun z hz c e => Convergence.ginv_hinv e₀ R₁ basisE (hWsub hz) c e
   have hmetric : ∀ z ∈ W, ∀ i, 1 ≤ i → i ≤ k →
       compL2 (iterCovComp frame
         (fun y => christoffelSymbolInFrame (leviCivitaConnection R₀) frame hframe y)
         (frameComp0S (metricTensorField R₁) frame) i z) ≤ L * 1 := by
     intro z hz i hi1 hi
-    have ht := compL2_tower_le R₀ R₁ (metricTensorField R₁) frame hframe hW hz
+    have ht := Convergence.compL2_tower_le R₀ R₁ (metricTensorField R₁) frame hframe hW hz
       (fun s V => hcomp z (hWsub hz) hz.1 s V) i
     have hc := sqrt_normSq0S_le_of_metric_equiv R₀ R₁ z (2 + i) hA (heq z hz.2)
       (iterCov R₀ 2 (metricTensorField R₁) i z)
@@ -126,15 +126,15 @@ theorem exists_uniform_tensor_jet_bound (k : ℕ) (A D : ℝ) (hA : 1 ≤ A) (hD
       _ ≤ (2 * A) ^ (2 + k) * D :=
         mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by linarith) (by omega)) hD
       _ = L * 1 := by simp [L]
-  have hc := iterated_covariant_derivative_comparison_bound hW R₁ R₀ frame hframe
-    hframeS hchr₁ hchr₀ (fun v => (gCompField_mdiffOn e₀ R₁ basisE v).mono hWsub)
-    (frameComp0S T frame) (fun v => (tensorComp_mdiffOn e₀ T basisE v).mono hWsub)
-    (ginvCompField e₀ R₁ basisE) hinv C0 L 1 hL zero_le_one le_rfl hGinv k hmetric
+  have hc := Convergence.iterated_covariant_derivative_comparison_bound hW R₁ R₀ frame hframe
+    hframeS hchr₁ hchr₀ (fun v => (Convergence.gCompField_mdiffOn e₀ R₁ basisE v).mono hWsub)
+    (frameComp0S T frame) (fun v => (Convergence.tensorComp_mdiffOn e₀ T basisE v).mono hWsub)
+    (Convergence.ginvCompField e₀ R₁ basisE) hinv C0 L 1 hL zero_le_one le_rfl hGinv k hmetric
   have hON' : ∀ a b, R₁.inner x (hframe.toBasisAt hxW a) (hframe.toBasisAt hxW b) =
       if a = b then 1 else 0 := by
     intro a b
     simpa only [IsLocalFrameOn.toBasisAt_coe] using hON a b
-  have hf := sqrt_norm_sq_iter_cov_le_of_component_bound hW R₁ R₀ T frame hframe hxW
+  have hf := Convergence.sqrt_norm_sq_iter_cov_le_of_component_bound hW R₁ R₀ T frame hframe hxW
     (metricInverseInBasis_of_orthonormal R₁ (hframe.toBasisAt hxW) hON') 1 Cr j
     (by simpa only [Cr, B] using hc x hxW j (Nat.pos_of_ne_zero hj0) hj)
   have hsum : (∑ i ∈ Finset.range j,

@@ -34,8 +34,8 @@ theorem exists_eventually_relative_scalar_derivative_bounds_of_metric_cp_converg
         ∀ y : standardCapWindow D, ‖y.val‖ ≤ r → curvDerivNormSq j ((S i).base.metric t) y ≤ B) →
       MetricCPConvergenceOn {y : standardCapWindow D | ‖y.val‖ ≤ r} N
         (fun i => (S i).base.metric (age i))
-        (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (X : ℕ → Type u) [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace ThreeSpace (X i)]
         [∀ i, IsManifold ThreeModel ∞ (X i)] [∀ i, T2Space (X i)],
       ∀ (gflow : ∀ i, ℝ → SmoothRiemannianMetric ThreeModel (X i))
@@ -109,8 +109,8 @@ theorem exists_uniform_relative_scalar_derivative_bounds_of_terminal_metric_cp_c
       (∀ i, Ioo (0 : ℝ) (age i) ⊆ (J i).regular) →
       MetricCPConvergenceOn {y : standardCapWindow D | ‖y.val‖ ≤ r} N
         (fun i => (S i).base.metric (age i))
-        (metric.restrictOpen (standardCapWindow D))
-        (metric.restrictOpen (standardCapWindow D)) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) →
       ∀ (X : ℕ → Type u) [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace ThreeSpace (X i)]
         [∀ i, IsManifold ThreeModel ∞ (X i)] [∀ i, T2Space (X i)],
       ∀ (gflow : ∀ i, ℝ → SmoothRiemannianMetric ThreeModel (X i))

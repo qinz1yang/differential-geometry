@@ -24,11 +24,11 @@ theorem curvature_derivative_bound_near_window_anchor
     (Φ : standardCapWindow D → M) (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ)
     (hinj : Injective Φ)
     (hmetric : ∀ x : standardCapWindow D, ‖x.val‖ ≤ R₂ → ∀ v : TangentSpace ThreeModel x,
-      (1/4 : ℝ) * metric.inner x.val v v ≤
+      (1/4 : ℝ) * Geometry.Neck.StandardCap.metric.inner x.val v v ≤
         (scaleMetric q hq g).inner (Φ x) (mfderiv ThreeModel ThreeModel Φ x v)
           (mfderiv ThreeModel ThreeModel Φ x v) ∧
       (scaleMetric q hq g).inner (Φ x) (mfderiv ThreeModel ThreeModel Φ x v)
-        (mfderiv ThreeModel ThreeModel Φ x v) ≤ 4 * metric.inner x.val v v)
+        (mfderiv ThreeModel ThreeModel Φ x v) ≤ 4 * Geometry.Neck.StandardCap.metric.inner x.val v v)
     (N : ℕ)
     (hjets : ∀ j ≤ N, ∀ x : standardCapWindow D, ‖x.val‖ ≤ R₂ →
       curvDerivNormSq j g (Φ x) ≤ q^(j+2) * B)
@@ -40,7 +40,7 @@ theorem curvature_derivative_bound_near_window_anchor
       ∀ z ∈ riemannianBallOf g y (r / Real.sqrt Q),
         ∀ j ≤ N, curvDerivNormSq j (scaleMetric Q hQ g) z ≤ C ^ (j+2) * B := by
   have hlower : ∀ x : standardCapWindow D, ‖x.val‖ ≤ R₂ → ∀ v : TangentSpace ThreeModel x,
-      metric.inner x.val v v ≤ (2 : ℝ)^2 *
+      Geometry.Neck.StandardCap.metric.inner x.val v v ≤ (2 : ℝ)^2 *
         (scaleMetric q hq g).inner (Φ x) (mfderiv ThreeModel ThreeModel Φ x v)
           (mfderiv ThreeModel ThreeModel Φ x v) := by
     intro x hx v
@@ -49,7 +49,7 @@ theorem curvature_derivative_bound_near_window_anchor
     linarith
   have hupper : ∀ x : standardCapWindow D, ‖x.val‖ ≤ R₂ → ∀ v : TangentSpace ThreeModel x,
       (scaleMetric q hq g).inner (Φ x) (mfderiv ThreeModel ThreeModel Φ x v)
-        (mfderiv ThreeModel ThreeModel Φ x v) ≤ (2 : ℝ)^2 * metric.inner x.val v v := by
+        (mfderiv ThreeModel ThreeModel Φ x v) ≤ (2 : ℝ)^2 * Geometry.Neck.StandardCap.metric.inner x.val v v := by
     intro x hx v
     simpa only [show (2:ℝ)^2=4 by norm_num] using (hmetric x hx v).2
   obtain ⟨⟨v, hv, hvy⟩, hcapture⟩ :=

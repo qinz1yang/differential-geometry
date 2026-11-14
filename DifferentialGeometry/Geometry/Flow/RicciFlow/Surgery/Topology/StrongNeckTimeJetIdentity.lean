@@ -279,7 +279,7 @@ theorem TerminalLimitMetric.strongNeck_timeJet_error_bound
     have hmetric := strongNeckBackgroundMetric_of_nonpos δ v hv.2
     rw [hmetric]
     exact hC.trans hS.symm
-  have hnorm := tensor02CovDerivNormWith_restrictOpen0S (neckBuffer δ)
+  have hnorm := Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S (neckBuffer δ)
     (nk.cylinder.metric v) (nk.cylinder.metric v) (nk.comparison.jet q v) r z
   rw [hmodel] at hnorm
   apply hnorm.trans_le

@@ -32,14 +32,14 @@ theorem endNeckNormalizedNeck_cylindricalChart_target
 theorem endNeckNormalizedNeck_cylindricalChart_metricCloseOn
     (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (y : Sphere 2) (hk : 2 ≤ k) :
-    (endNeckNormalizedNeck r δ hδ hδ1 hr k y).cylindricalChart.metricCloseOn metric δ
+    (endNeckNormalizedNeck r δ hδ hδ1 hr k y).cylindricalChart.metricCloseOn Neck.StandardCap.metric δ
       (neckClosedTest δ) :=
   (endNeckNormalizedNeck r δ hδ hδ1 hr k y).cylindricalChart_metricCloseOn hk
 
 theorem endNeckNormalizedNeck_cylindricalChart_metricCloseOn_zero
     (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (y : Sphere 2) :
-    (endNeckNormalizedNeck r δ hδ hδ1 hr k y).cylindricalChart.metricCloseOn metric 0
+    (endNeckNormalizedNeck r δ hδ hδ1 hr k y).cylindricalChart.metricCloseOn Neck.StandardCap.metric 0
       (neckClosedTest δ) := by
   intro x hx j hj
   rw [NormalizedNeck.cylindricalChart_pullbackMetricCross]

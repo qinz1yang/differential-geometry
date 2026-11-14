@@ -35,7 +35,6 @@ open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -92,7 +91,7 @@ theorem exists_metricComparisonOn_of_pullback_close
     have heq := tensor02CovDerivNormWith_eq_of_eventuallyEq H H
       (restrictOpen0S (I := I) 2 (V := U) (P - metricTensorField h))
       (metricTensorField G - metricTensorField H) a y hlocal
-    rw [tensor02CovDerivNormWith_restrictOpen0S,
+    rw [Convergence.tensor02CovDerivNormWith_restrictOpen0S,
       tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm] at heq
     exact heq.trans_le (hbound y hx a ha)
   refine ⟨{

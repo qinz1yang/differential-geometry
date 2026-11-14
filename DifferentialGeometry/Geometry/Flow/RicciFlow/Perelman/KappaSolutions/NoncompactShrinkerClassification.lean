@@ -64,7 +64,7 @@ theorem noncompact_backward_three_shrinker_classification
           (UniversalCover.liftedMetric (I := I) L.metric).inner (Psi (y, s))
               (mfderiv CI I Psi (y, s) (v, a)) (mfderiv CI I Psi (y, s) (w, b)) =
             2 * (gS).inner y v w + a * b) ∧
-        CylinderQuotientModels (I := I)
+        ProjectiveSpace.CylinderQuotientModels (I := I)
           (fun p : Cylinder => UniversalCover.proj (Psi p)) ∧
         ∀ p : L.M, DifferentialGeometry.Geometry.Comparison.Volume.asymptoticVolumeRatio (I := I) L.metric p = 0 := by
   let _ : ConnectedSpace L.M := hconnected
@@ -94,7 +94,7 @@ theorem noncompact_backward_three_shrinker_classification
     exact ⟨Psi.symm u, congrArg (UniversalCover.proj : UniversalCover L.M → L.M)
       (Psi.apply_symm_apply u)⟩
   refine ⟨hlimitNoncompact, Psi, hproduct',
-    cylinderQuotientModels_of_fibres _ hlocal hcover hsurj hfibres, ?_⟩
+    ProjectiveSpace.cylinderQuotientModels_of_fibres _ hlocal hcover hsurj hfibres, ?_⟩
   let h : SmoothRiemannianMetric (𝓡 2) S := scaleMetric 2 (by norm_num) gS
   have hprod : ∀ (y : S) (s : ℝ) (v w : TangentSpace (𝓡 2) y) (a b : ℝ),
       (UniversalCover.liftedMetric (I := I) L.metric).inner (Psi (y, s))

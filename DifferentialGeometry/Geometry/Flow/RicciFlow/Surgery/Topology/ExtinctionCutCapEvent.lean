@@ -52,7 +52,7 @@ theorem exists_extinctHistory {P Q : OrientedThreeStage.{u}} {g : P.Metric} {s :
       IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := by
   refine ⟨extinctionHistory hs E, ?_, rfl, ?_, ?_, ?_⟩
   · refine ⟨Diffeomorph.refl ThreeModel P.Carrier ∞,
-      preservesTangentOrientation_refl P.orientation, ?_⟩
+      Topology.ThreeManifold.preservesTangentOrientation_refl P.orientation, ?_⟩
     intro x v w
     change (E.incoming.flow.base.metric 0).inner x
       (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x v)

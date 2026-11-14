@@ -51,7 +51,7 @@ theorem p6CapCs_spec {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       {fixed : StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
       ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m →
-      ∀ C1 C2 : ℝ, p6CapCs.{u} ε ≤ C1 → p6CapCs.{u} ε ≤ C2 → ∀ x : ThreeBall,
+      ∀ C1 C2 : ℝ, p6CapCs.{u} ε ≤ C1 → p6CapCs.{u} ε ≤ C2 → ∀ x : Topology.Manifold.ThreeBall,
       ∃ W : SpatialCanonicalWitness E.outputMetric ε C1 C2 (S.inclusion (S.witness.cap x)),
         W.capTubeHasNeckChart ε := by
   unfold p6CapCs
@@ -199,7 +199,7 @@ theorem exists_cap_witness_at_canonical_ceiling (Γ : ClosedBirthConstants) :
     ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : Topology.MetricCutCapEvent P Q a s}
       {fixed : StaticCapScaffold} {D ε₀ : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
       (S : E.PresentedStaticCap fixed D m ε₀ b), S.hasCanonicalWindow →
-      ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m → ∀ x : ThreeBall,
+      ε₀ ≤ εcap → Rcap ≤ D → mcap ≤ m → ∀ x : Topology.Manifold.ThreeBall,
       ∃ W : SpatialCanonicalWitness E.outputMetric Γ.epsilon
           (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ)
           (S.inclusion (S.witness.cap x)),

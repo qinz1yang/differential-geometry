@@ -47,12 +47,12 @@ theorem exists_iter_cov_metric_trace_first_two (r k : ℕ) :
     let cov := leviCivitaConnection G
     have hmc : IsMetricCompatible cov G :=
       leviCivitaConnection_isMetricCompatible G
-    have hT := iterCov_realizes G T k
+    have hT := Metric.Convergence.iterCov_realizes G T k
     have hreindex := totalNabla0SRealizes_domDomCongr cov e _ _ hT
     have htrace := nablaRealizes_metricTraceFirstTwo (s := r + k)
       cov G hmc _ _ hreindex
     rw [← he G T] at htrace
-    have hactual := iterCov_realizes G (metricTraceFirstTwoField G T) k
+    have hactual := Metric.Convergence.iterCov_realizes G (metricTraceFirstTwoField G T) k
     have hout := Tensor0SBundle.totalNabla0SRealizes_unique hactual htrace
     rw [← Tensor0SField.domDomCongr_trans]
     exact hout

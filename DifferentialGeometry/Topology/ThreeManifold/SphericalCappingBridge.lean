@@ -55,19 +55,19 @@ namespace SphericalCapping
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
 
 def ballHomeomorph :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeBall ≃ₜ ClosedCell 3 :=
+    Manifold.ThreeBall ≃ₜ ClosedCell 3 :=
   (Handle.closedCellBallHomeo 3).symm
 
 theorem ballHomeomorph_sphereToThreeBall
     (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2) :
-    ballHomeomorph (DifferentialGeometry.RicciFlow.Surgery.Topology.sphereToThreeBall y) =
+    ballHomeomorph (Manifold.sphereToThreeBall y) =
       sphereToClosedCell y :=
   Subtype.ext rfl
 
 variable (K : SphericalCapping M N T)
 
 def capMap (b : T.Boundary) :
-    C(DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeBall, N.Carrier) :=
+    C(Manifold.ThreeBall, N.Carrier) :=
   (K.cap b).comp ⟨ballHomeomorph, ballHomeomorph.continuous_toFun⟩
 
 private theorem capMap_coe (b : T.Boundary) :

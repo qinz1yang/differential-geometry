@@ -25,20 +25,20 @@ private theorem distance_lower_of_radial (g : SmoothRiemannianMetric (𝓡 3) Th
     {D θ Λ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1) (hΛ : 1 ≤ Λ)
     (hfar : ∀ y : ThreeSpace, D ≤ ‖y‖ → ∀ v : ThreeSpace,
       ⟪y, v⟫_ℝ ^ 2 * (1 - θ) ≤ ‖y‖ ^ 2 * g.inner y v v)
-    (hlow : ∀ y v : ThreeSpace, StandardCap.metric.inner y v v ≤ Λ * g.inner y v v)
-    (hup : ∀ y v : ThreeSpace, g.inner y v v ≤ Λ * StandardCap.metric.inner y v v)
+    (hlow : ∀ y v : ThreeSpace, Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * g.inner y v v)
+    (hup : ∀ y v : ThreeSpace, g.inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v)
     {a b : ThreeSpace} (ha : ‖a‖ ≤ D) :
     riemannianEDistOf g a b ≠ ⊤ ∧
       Real.sqrt (1 - θ) * (‖b‖ - (D + 1 + Λ)) - 1 ≤ (riemannianEDistOf g a b).toReal := by
   refine ⟨?_, ?_⟩
   · exact ne_top_of_le_ne_top ENNReal.ofReal_ne_top
       (DifferentialGeometry.Geometry.Riemannian.riemannianEDistOf_le_of_quadratic_upper_bound
-        g StandardCap.metric hΛ hup StandardCap.edist_le_euclidean a b)
+        g Geometry.Neck.StandardCap.metric hΛ hup Geometry.Neck.StandardCap.edist_le_euclidean a b)
   · exact DifferentialGeometry.Geometry.Riemannian.riemannianEDist_ge_of_radial_lower_bound
-      g StandardCap.metric hθ0 hθ hΛ hfar hlow hup
-      (fun y v => StandardCap.metric_inner_radial y v)
-      (fun y => (StandardCap.metric_inner_radial y y).trans (real_inner_self_eq_norm_sq y))
-      StandardCap.edist_ne_top ha
+      g Geometry.Neck.StandardCap.metric hθ0 hθ hΛ hfar hlow hup
+      (fun y v => Geometry.Neck.StandardCap.metric_inner_radial y v)
+      (fun y => (Geometry.Neck.StandardCap.metric_inner_radial y y).trans (real_inner_self_eq_norm_sq y))
+      Geometry.Neck.StandardCap.edist_ne_top ha
 
 open _root_.Bundle in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -52,12 +52,12 @@ private theorem edist_radial_segment_le (g : SmoothRiemannianMetric (𝓡 3) Thr
 private theorem distance_upper_of_radial (g : SmoothRiemannianMetric (𝓡 3) ThreeSpace)
     {D θ Λ : ℝ} (hD : 0 < D) (hθ0 : 0 ≤ θ) (hΛ : 1 ≤ Λ)
     (hfar : ∀ y : ThreeSpace, D ≤ ‖y‖ → g.inner y y y ≤ (1 + θ) * ‖y‖ ^ 2)
-    (hup : ∀ y v : ThreeSpace, g.inner y v v ≤ Λ * StandardCap.metric.inner y v v)
+    (hup : ∀ y v : ThreeSpace, g.inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v)
     {a b : ThreeSpace} (ha : ‖a‖ ≤ D) :
     riemannianEDistOf g a b ≤
       ENNReal.ofReal (2 * Real.sqrt Λ * D + Real.sqrt (1 + θ) * max 0 (‖b‖ - D)) := by
   exact DifferentialGeometry.Geometry.Riemannian.riemannianEDist_le_of_radial_upper_bound
-    g StandardCap.metric hD hθ0 hΛ hfar hup StandardCap.edist_le_euclidean ha
+    g Geometry.Neck.StandardCap.metric hD hθ0 hΛ hfar hup Geometry.Neck.StandardCap.edist_le_euclidean ha
 
 private theorem radial_neck_image_eq {eps r c : ℝ} (heps : 0 < eps) (hr : 1 < r) (hc : 0 < c)
     (hc1 : c ≤ 1) (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace) (F : NeckCylinder → ThreeSpace)
@@ -105,14 +105,14 @@ private theorem exists_tip_spatialCanonicalWitness
       (∀ y (v : TangentSpace ThreeSpaceModel y),
         |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
           G * Real.sqrt (g.inner y v v)) →
-      (∀ y v : ThreeSpace, StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
-      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * StandardCap.metric.inner y v v) →
+      (∀ y v : ThreeSpace, Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
+      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∀ v : ThreeSpace,
         ⟪y, v⟫_ℝ ^ 2 * (1 - 1 / 100) ≤ ‖y‖ ^ 2 * g.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → g.inner y y y ≤ (1 + 1 / 100) * ‖y‖ ^ 2) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : SpatialNeck g eps y,
         ∀ z : neckBuffer eps,
-          nk.map z.val = (‖y‖ + c * z.val.2) • StandardCap.pointedInitialRotation y z.val.1) →
+          nk.map z.val = (‖y‖ + c * z.val.2) • Geometry.Neck.StandardCap.pointedInitialRotation y z.val.1) →
       ∀ x : ThreeSpace, ‖x‖ ≤ D →
         ∃ W : SpatialCanonicalWitness g eps C1 C2 x, W.capTubeHasNeckChart eps := by
   obtain ⟨κ, hκ, hvol⟩ := exists_pos_le_spatialNeck_unit_slab_volume.{0}
@@ -165,7 +165,7 @@ private theorem exists_tip_spatialCanonicalWitness
     hsmall hrend (s := 0) ⟨by linarith only [hi11], by linarith only [hi11]⟩
   rw [add_zero] at hK0
   have himg := fun {S : Set ℝ} (hS : S ⊆ Icc (-1) 1) =>
-    radial_neck_image_eq heps hr1 hc hc1 (StandardCap.pointedInitialRotation p) nk.map hnk hS
+    radial_neck_image_eq heps hr1 hc hc1 (Geometry.Neck.StandardCap.pointedInitialRotation p) nk.map hnk hS
   have hIcc : Icc (0 : ℝ) 1 ⊆ Icc (-1) 1 := Icc_subset_Icc (by norm_num) le_rfl
   set T := nk.map '' (univ ×ˢ Icc (0 : ℝ) 1) with hTdef
   have hTmem : ∀ y, y ∈ T ↔ r ≤ ‖y‖ ∧ ‖y‖ ≤ r + c := by
@@ -387,14 +387,14 @@ private theorem exists_uniform_spatialCanonicalWitness_of_radial_far_region
       (∀ y (v : TangentSpace ThreeSpaceModel y),
         |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
           G * Real.sqrt (g.inner y v v)) →
-      (∀ y v : ThreeSpace, StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
-      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * StandardCap.metric.inner y v v) →
+      (∀ y v : ThreeSpace, Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
+      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∀ v : ThreeSpace,
         ⟪y, v⟫_ℝ ^ 2 * (1 - 1 / 100) ≤ ‖y‖ ^ 2 * g.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → g.inner y y y ≤ (1 + 1 / 100) * ‖y‖ ^ 2) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : SpatialNeck g eps y,
         ∀ z : neckBuffer eps,
-          nk.map z.val = (‖y‖ + c * z.val.2) • StandardCap.pointedInitialRotation y z.val.1) →
+          nk.map z.val = (‖y‖ + c * z.val.2) • Geometry.Neck.StandardCap.pointedInitialRotation y z.val.1) →
       ∀ x : ThreeSpace, ∃ W : SpatialCanonicalWitness g eps C C x,
         W.capTubeHasNeckChart eps := by
   obtain ⟨C1, C2, hC2, htip⟩ := exists_tip_spatialCanonicalWitness heps hsmall B K G Λ D hΛ hD
@@ -468,14 +468,14 @@ theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts
     exact mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right hd (Real.sqrt_nonneg _)) (by norm_num)
   have hlow : ∀ y v : ThreeSpace,
-      StandardCap.metric.inner y v v ≤ Λ * (S.val.metric t).inner y v v := by
+      Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * (S.val.metric t).inner y v v := by
     intro y v
     have h := ((hcmp S t htp).2 y v).1
     have hΛ0 : 0 < Λ := zero_lt_one.trans_le hΛ
     rw [inv_mul_le_iff₀ hΛ0] at h
     exact h
   have hup : ∀ y v : ThreeSpace,
-      (S.val.metric t).inner y v v ≤ Λ * StandardCap.metric.inner y v v :=
+      (S.val.metric t).inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v :=
     fun y v => ((hcmp S t htp).2 y v).2
   exact hstatic (S.val.metric t) hR hRm hG hlow hup
     (fun y hy => (hfar S t htp y hy).2.1) (fun y hy => (hfar S t htp y hy).2.2)

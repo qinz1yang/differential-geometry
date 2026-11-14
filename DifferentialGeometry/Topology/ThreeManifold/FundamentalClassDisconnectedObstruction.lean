@@ -48,12 +48,12 @@ theorem not_subsingleton_integralSingularHomology_three_compl_singleton_disjoint
 theorem not_subsingleton_integralHomology_three_compl_singleton_disjointUnion
     (x : SphereThree) :
     ¬ Subsingleton
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({Sum.inl x}ᶜ : Set (SphereThree ⊕ SphereThree)) 3) :=
+      (Topology.IntegralHomology ({Sum.inl x}ᶜ : Set (SphereThree ⊕ SphereThree)) 3) :=
   not_subsingleton_integralSingularHomology_three_compl_singleton_disjointUnion x
 
 theorem not_forall_subsingleton_integralHomology_three_compl_singleton_disjointUnion :
     ¬ (∀ x : SphereThree ⊕ SphereThree,
-        Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x}ᶜ : Set (SphereThree ⊕ SphereThree)) 3)) :=
+        Subsingleton (Topology.IntegralHomology ({x}ᶜ : Set (SphereThree ⊕ SphereThree)) 3)) :=
   fun h =>
     not_subsingleton_integralHomology_three_compl_singleton_disjointUnion sphereThreeNorth
       (h (Sum.inl sphereThreeNorth))

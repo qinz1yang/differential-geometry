@@ -30,7 +30,7 @@ theorem euclideanStandardSimplexClass_generator_iff_isUnit_of_linearEquiv
     (e : integralLocalHomology 3 (0 : liftedSphereSpace.{u} 1) ≃ₗ[ℤ] ℤ) :
     Function.Bijective (fun z : ℤ => z • euclideanStandardSimplexClass.{u}) ↔
       IsUnit (e euclideanStandardSimplexClass.{u}) := by
-  rw [isUnit_apply_iff_isUnit_apply_of_linearEquiv e
+  rw [Algebra.Module.isUnit_apply_iff_isUnit_apply_of_linearEquiv e
     (integralEuclideanLocalTopZeroEquiv (liftedSphereSpace.{u} 1) 1
       (liftedSphereSpace_finrank 1)) euclideanStandardSimplexClass.{u}]
   exact (isUnit_apply_iff_bijective_zsmul _ _).symm
@@ -62,7 +62,7 @@ theorem euclideanStandardSimplexBoundaryClass_isUnit_iff
         (liftedSphereSpace_finrank 1)
         (integralPuncturedSpaceSphereHomologyEquiv (liftedSphereSpace.{u} 1) 2
           euclideanStandardSimplexBoundaryClass.{u})) :=
-  isUnit_apply_iff_isUnit_apply_of_linearEquiv f
+  Algebra.Module.isUnit_apply_iff_isUnit_apply_of_linearEquiv f
     ((integralPuncturedSpaceSphereHomologyEquiv (liftedSphereSpace.{u} 1) 2).trans
       (integralSphereTopHomologyEquiv 1 (liftedSphereSpace.{u} 1)
         (liftedSphereSpace_finrank 1)))
@@ -106,7 +106,7 @@ theorem isUnit_integralSingularHomologyMap_iff_of_homotopyEquiv
     (f : integralSingularHomology (n + 1) X ≃ₗ[ℤ] ℤ)
     (g : integralSingularHomology (n + 1) Y ≃ₗ[ℤ] ℤ) :
     IsUnit (g (integralSingularHomologyMap (n + 1) e.toFun c)) ↔ IsUnit (f c) :=
-  isUnit_apply_iff_isUnit_apply_of_linearEquiv_trans
+  Algebra.Module.isUnit_apply_iff_isUnit_apply_of_linearEquiv_trans
     (integralSingularHomologyHomotopyEquiv (n + 1) e) g f c
 
 end DifferentialGeometry.Topology

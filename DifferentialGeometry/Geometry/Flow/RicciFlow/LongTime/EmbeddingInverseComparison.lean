@@ -63,7 +63,7 @@ theorem s7_of_hlift (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀ : �
     obtain ⟨q, hq, hqp⟩ := hlift p hp
     exact ⟨q, hbU' hq, hqp⟩
   have hfV : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f V := hfU.mono hVsub
-  obtain ⟨hAsm, -⟩ := invFunOn_lift H H' U' f φ V hfV hφemb hrange
+  obtain ⟨hAsm, -⟩ := Topology.invFunOn_lift H H' U' f φ V hfV hφemb hrange
   have hgV : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : V => f x) :=
     isSmoothEmbedding_restrict_open f U V hVsub hfemb
   have hrg : Set.range (fun x : V => f x) ⊆ Set.range (fun x : U' => φ x) := by
@@ -112,16 +112,16 @@ theorem s7_of_hlift (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀ : �
   have hφW : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ W := hφU'.mono hWU'
   have hφinjW : ∀ y ∈ W, Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) := fun y hy =>
     hφinj y (hWU' hy)
-  have hFV := contMDiff_restrict f V hfV
+  have hFV := Pullback.contMDiff_restrict f V hfV
   have hinjfV : ∀ z : V, Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun z : V => f z) z) :=
     fun z v w hvw => hfinjV z z.2
-      ((mfderiv_comp_val f V hfV z v).symm.trans
-        (hvw.trans (mfderiv_comp_val f V hfV z w)))
-  have hFW := contMDiff_restrict φ W hφW
+      ((Pullback.mfderiv_comp_val f V hfV z v).symm.trans
+        (hvw.trans (Pullback.mfderiv_comp_val f V hfV z w)))
+  have hFW := Pullback.contMDiff_restrict φ W hφW
   have hinjφW' : ∀ y : W, Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun y : W => φ y) y) :=
     fun z v w hvw => hφinjW z z.2
-      ((mfderiv_comp_val φ W hφW z v).symm.trans
-        (hvw.trans (mfderiv_comp_val φ W hφW z w)))
+      ((Pullback.mfderiv_comp_val φ W hφW z v).symm.trans
+        (hvw.trans (Pullback.mfderiv_comp_val φ W hφW z w)))
   let h : SmoothRiemannianMetric (𝓡 3) V := H.metric.restrictOpen V
   let hW : SmoothRiemannianMetric (𝓡 3) W := H'.metric.restrictOpen W
   let k : SmoothRiemannianMetric (𝓡 3) V :=
@@ -138,13 +138,13 @@ theorem s7_of_hlift (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀ : �
   have hi : ∀ x : V, ∀ j ≤ j₀, metricDerivNorm j g1 h h x < δ₃ := by
     intro x j hj
     have h1 := hck j hj x (hVball x.2)
-    rw [ckErr_one_eq_raw, rawNorm_eq_metricDerivNorm gN H.metric f V hfV hfinjV j x] at h1
+    rw [ckErr_one_eq_raw, Pullback.rawNorm_eq_metricDerivNorm gN H.metric f V hfV hfinjV j x] at h1
     exact lt_of_lt_of_le h1 (min_le_right _ _)
   have hii : ∀ x : V, ∀ j ≤ j₀, metricDerivNorm j g1 k k x < δ₃ := by
     intro x j hj
     have h1 := hck' j hj (a x) (hWball x)
     rw [ckErr_one_eq_raw,
-      rawNorm_eq_metricDerivNorm gN H'.metric φ W hφW hφinjW j ⟨a x, x, rfl⟩] at h1
+      Pullback.rawNorm_eq_metricDerivNorm gN H'.metric φ W hφW hφinjW j ⟨a x, x, rfl⟩] at h1
     have h2 : metricDerivNorm j g1 k k x = metricDerivNorm j gφW hW hW (e x) := by
       rw [hg1]
       exact metricDerivNorm_pullbackCross gφW hW hW e j x
@@ -157,13 +157,13 @@ theorem s7_of_hlift (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀ : �
   have hAinj : ∀ y ∈ V, Function.Injective
       (mfderiv (𝓡 3) (𝓡 3) (fun p => Function.invFunOn φ U' (f p)) y) := by
     intro y hy v w hvw
-    have h1 := (mfderiv_comp_val (fun p => Function.invFunOn φ U' (f p)) V hAV ⟨y, hy⟩ v).trans
-      (hvw.trans (mfderiv_comp_val (fun p => Function.invFunOn φ U' (f p)) V hAV
+    have h1 := (Pullback.mfderiv_comp_val (fun p => Function.invFunOn φ U' (f p)) V hAV ⟨y, hy⟩ v).trans
+      (hvw.trans (Pullback.mfderiv_comp_val (fun p => Function.invFunOn φ U' (f p)) V hAV
         ⟨y, hy⟩ w).symm)
     rw [hAfun] at h1
     exact ha.isImmersion.mfderiv_injective hn (⟨y, hy⟩ : V) h1
   rw [ckErr_one_eq_raw,
-    rawNorm_eq_metricDerivNorm H'.metric H.metric (fun p => Function.invFunOn φ U' (f p)) V hAV
+    Pullback.rawNorm_eq_metricDerivNorm H'.metric H.metric (fun p => Function.invFunOn φ U' (f p)) V hAV
       hAinj j ⟨p, hp⟩]
   have hk : ∀ (hG : ContMDiff (𝓡 3) (𝓡 3) ∞ (fun z : V => Function.invFunOn φ U' (f z)))
       (hGinj : ∀ z : V, Function.Injective

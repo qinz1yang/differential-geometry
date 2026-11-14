@@ -496,22 +496,22 @@ def TransportedErrorTower.ofPullbackCrossOfClose
   have hGf : G = (Phi : N → P) := funext hG
   subst hGf
   exact
-    { tower := fun b s => pullbackTensor02FieldCross Phi (c.jet b s)
-      zero_eq := fun s y _ v => pullbackTensor02FieldCross_apply Phi (c.jet 0 s) y v
+    { tower := fun b s => Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b s)
+      zero_eq := fun s y _ v => Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Phi (c.jet 0 s) y v
       succ_eq := by
         intro b s hs y hy v
-        have hfun : (fun a => pullbackTensor02FieldCross Phi (c.jet b a) y v)
+        have hfun : (fun a => Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b a) y v)
             = fun a => c.jet b a (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q)) := by
           funext a
-          exact pullbackTensor02FieldCross_apply Phi (c.jet b a) y v
-        rw [pullbackTensor02FieldCross_apply Phi (c.jet (b + 1) s) y v, hfun]
+          exact Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Phi (c.jet b a) y v
+        rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Phi (c.jet (b + 1) s) y v, hfun]
         exact c.jet_succ b s hs (Phi y) (hV y hy) _
       differentiableWithinAt := by
         intro b s hs hu y hy v
-        have hfun : (fun a => pullbackTensor02FieldCross Phi (c.jet b a) y v)
+        have hfun : (fun a => Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b a) y v)
             = fun a => c.jet b a (Phi y) (fun q => mfderiv J ThreeSpaceModel Phi y (v q)) := by
           funext a
-          exact pullbackTensor02FieldCross_apply Phi (c.jet b a) y v
+          exact Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Phi (c.jet b a) y v
         rw [hfun]
         exact hdiff b s hs hu y hy v
       close := by
@@ -540,7 +540,7 @@ def TransportedErrorTower.ofPullbackCrossOfClose
                   (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi)
                 - metricTensorField (I := J) (h s)) (h s) (h s) x ≤ alpha := by
           intro j hj x hx
-          have hcongr := tensor02CovDerivNormWith_eq_on_closure (I := J) (h s) (h s)
+          have hcongr := Geometry.Metric.tensor02CovDerivNormWith_eq_on_closure (I := J) (h s) (h s)
             (metricTensorField (I := J)
                 (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi)
               - metricTensorField (I := J) (h s)) (c₁.jet 0 s) hU
@@ -549,19 +549,19 @@ def TransportedErrorTower.ofPullbackCrossOfClose
           exact c₁.close j 0 (by omega) s hs x hx
         have hchange := tensor02CovDerivNormWith_le_of_metric_close order halpha halpha'
           (h s) (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi) hU hequiv hjets
-          (pullbackTensor02FieldCross Phi (c.jet b s)) a hale hy
+          (Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b s)) a hale hy
         refine le_trans hchange ?_
         have hterm : ∀ j ∈ Finset.range (a + 1),
-            tensor02CovDerivNormWith (I := J) j (pullbackTensor02FieldCross Phi (c.jet b s))
+            tensor02CovDerivNormWith (I := J) j (Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b s))
                 (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi)
                 (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi) y ≤ eps := by
           intro j hj
           have hjle : j ≤ a := by have := Finset.mem_range.mp hj; omega
-          rw [tensor02CovDerivNormWith_pullbackTensor02FieldCross (k s) (k s) Phi
+          rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross (k s) (k s) Phi
             (c.jet b s) j y]
           exact c.close j b (by omega) s hs (Phi y) (hV y hy)
         have hsum : (∑ j ∈ Finset.range (a + 1),
-            tensor02CovDerivNormWith (I := J) j (pullbackTensor02FieldCross Phi (c.jet b s))
+            tensor02CovDerivNormWith (I := J) j (Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b s))
               (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi)
               (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi) y)
               ≤ ((a : ℝ) + 1) * eps := by
@@ -574,7 +574,7 @@ def TransportedErrorTower.ofPullbackCrossOfClose
           nlinarith
         calc backgroundJetConstant E' order *
               ∑ j ∈ Finset.range (a + 1),
-                tensor02CovDerivNormWith (I := J) j (pullbackTensor02FieldCross Phi (c.jet b s))
+                tensor02CovDerivNormWith (I := J) j (Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b s))
                   (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi)
                   (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi) y
             ≤ backgroundJetConstant E' order * (((a : ℝ) + 1) * eps) :=

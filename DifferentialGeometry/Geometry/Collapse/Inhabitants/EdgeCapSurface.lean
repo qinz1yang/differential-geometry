@@ -26,7 +26,7 @@ namespace DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
 
 abbrev E2 := EuclideanSpace ℝ (Fin 2)
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
-open DifferentialGeometry.RicciFlow.StandardCap (metric)
+open DifferentialGeometry.Geometry.Neck.StandardCap (metric)
 def planeMap : E2 →L[ℝ] E3 :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _i : Fin 3 => ℝ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi (fun i : Fin 3 =>
@@ -71,7 +71,7 @@ theorem surfaceMetric_inner_radial {x : E2} (hx : x ≠ 0) (v w : E2) :
     simpa using h
   have hn : ‖planeMap x‖ = ‖x‖ := planeEmbedding.norm_map x
   rw [surfaceMetric_inner,
-    DifferentialGeometry.RicciFlow.StandardCap.metric_inner_of_ne_zero hF]
+    Neck.StandardCap.metric_inner_of_ne_zero hF]
   simp only [radialBilinearField_apply, hn, planeMap_inner]
 theorem surfaceRm_away {x : E2} (hx : x ≠ 0) (u v : E2) :
     0 ≤ metricRm04StandardAt surfaceMetric x u v v u := by
@@ -163,7 +163,7 @@ theorem smoothRadius_speed_bound (x v : E2) :
       simpa using h
     have hn : ‖planeMap x‖ = ‖x‖ := planeEmbedding.norm_map x
     have hrad : (⟪x, v⟫_ℝ / ‖x‖) ^ 2 ≤ surfaceMetric.inner x v v := by
-      have h := DifferentialGeometry.RicciFlow.StandardCap.inner_sq_le_metric hF (planeMap v)
+      have h := Neck.StandardCap.inner_sq_le_metric hF (planeMap v)
       simpa only [NormedSpace.normalize, real_inner_smul_left, hn, planeMap_inner,
         surfaceMetric_inner, div_eq_mul_inv, mul_comm] using h
     have hnorm : 0 < ‖x‖ := norm_pos_iff.mpr hx

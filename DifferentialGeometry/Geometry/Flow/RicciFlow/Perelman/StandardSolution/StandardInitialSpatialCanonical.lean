@@ -212,7 +212,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem metric_pullback_linearIsometryEquiv_eq (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
     (he : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (e : ThreeSpace → ThreeSpace)) :
-    pullbackMetricOfInjectiveLocalDiffeomorph metric e he e.injective = metric := by
+    pullbackMetricOfInjectiveLocalDiffeomorph StandardCap.metric e he e.injective = StandardCap.metric := by
   apply SmoothRiemannianMetric.ext_inner
   intro y v w
   rw [pullbackMetricOfInjectiveLocalDiffeomorph_inner]
@@ -222,18 +222,18 @@ theorem metric_pullback_linearIsometryEquiv_eq (e : ThreeSpace ≃ₗᵢ[ℝ] Th
     exact congrArg (fun D : ThreeSpace →L[ℝ] ThreeSpace => D u)
       e.toContinuousLinearEquiv.hasFDerivAt.fderiv
   rw [hd, hd]
-  exact metric_inner_linearIsometry e.toLinearIsometry y v w
+  exact StandardCap.metric_inner_linearIsometry e.toLinearIsometry y v w
 
 private theorem edist_comparison_of_metric_close (g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace)
-    (h0 : ∀ y, metricDerivNorm 0 g metric metric y ≤ 1 / 10) (a b : ThreeSpace) :
+    (h0 : ∀ y, metricDerivNorm 0 g StandardCap.metric StandardCap.metric y ≤ 1 / 10) (a b : ThreeSpace) :
     riemannianEDistOf g a b ≠ ⊤ ∧
-      (riemannianEDistOf g a b).toReal ≤ 11 / 10 * (riemannianEDistOf metric a b).toReal ∧
-      (riemannianEDistOf metric a b).toReal ≤ 11 / 10 * (riemannianEDistOf g a b).toReal := by
+      (riemannianEDistOf g a b).toReal ≤ 11 / 10 * (riemannianEDistOf StandardCap.metric a b).toReal ∧
+      (riemannianEDistOf StandardCap.metric a b).toReal ≤ 11 / 10 * (riemannianEDistOf g a b).toReal := by
   have hb (y : ThreeSpace) (v : TangentSpace ThreeSpaceModel y) :=
-    inner_bounds_of_metricDerivNorm_le metric g y (h0 y) v
-  have hup := DifferentialGeometry.edistOf_le_of_quad metric g (c := 11 / 10) (by norm_num)
+    inner_bounds_of_metricDerivNorm_le StandardCap.metric g y (h0 y) v
+  have hup := DifferentialGeometry.edistOf_le_of_quad StandardCap.metric g (c := 11 / 10) (by norm_num)
     (fun y v => by linarith [(hb y v).2]) a b
-  have hlo := DifferentialGeometry.edistOf_le_of_quad g metric (c := 10 / 9) (by norm_num)
+  have hlo := DifferentialGeometry.edistOf_le_of_quad g StandardCap.metric (c := 10 / 9) (by norm_num)
     (fun y v => by linarith [(hb y v).1]) a b
   have h0top := StandardCap.edist_ne_top a b
   have hfin : riemannianEDistOf g a b ≠ ⊤ :=
@@ -253,13 +253,13 @@ private theorem edist_comparison_of_metric_close (g : SmoothRiemannianMetric Thr
     exact h.trans (mul_le_mul_of_nonneg_right hs2 ENNReal.toReal_nonneg)
 
 private theorem metric_distance_bounds (a b : ThreeSpace) :
-    ‖b‖ - ‖a‖ ≤ (riemannianEDistOf metric a b).toReal ∧
-      (riemannianEDistOf metric a b).toReal ≤ ‖a‖ + ‖b‖ := by
+    ‖b‖ - ‖a‖ ≤ (riemannianEDistOf StandardCap.metric a b).toReal ∧
+      (riemannianEDistOf StandardCap.metric a b).toReal ≤ ‖a‖ + ‖b‖ := by
   constructor
-  · have h := radial_difference_le_edist a b
+  · have h := StandardCap.radial_difference_le_edist a b
     rw [ENNReal.ofReal_le_iff_le_toReal (StandardCap.edist_ne_top a b)] at h
     exact (le_abs_self _).trans h
-  · have h := ENNReal.toReal_mono (_root_.edist_ne_top a b) (edist_le_euclidean a b)
+  · have h := ENNReal.toReal_mono (_root_.edist_ne_top a b) (StandardCap.edist_le_euclidean a b)
     rw [edist_dist, ENNReal.toReal_ofReal dist_nonneg, dist_eq_norm] at h
     exact h.trans (norm_sub_le a b)
 
@@ -296,7 +296,7 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
       ∀ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace,
         (∀ y, 1 ≤ metricScalarAt g y ∧ metricScalarAt g y ≤ B) →
         (∀ y, Real.sqrt (normSq0S g y 4 (metricRm04 g y)) ≤ K) →
-        (∀ j ≤ ⌈eps⁻¹⌉₊, ∀ y, metricDerivNorm j g metric metric y ≤
+        (∀ j ≤ ⌈eps⁻¹⌉₊, ∀ y, metricDerivNorm j g StandardCap.metric StandardCap.metric y ≤
           min (1 / 40000) (eps / 20000) / 2) →
         ∀ x : ThreeSpace, ‖x‖ ≤ (r + 1) / 10 →
         (∀ v : TangentSpace ThreeSpaceModel x,
@@ -344,7 +344,7 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
     have h := min_le_right (1 / 40000 : ℝ) (eps / 20000)
     linarith only [h]
   have hsup : metricDerivENormSupOn (endNeckMap r eps '' controlledCylinder eps) ⌈eps⁻¹⌉₊
-      g metric metric < ENNReal.ofReal η₀ := by
+      g StandardCap.metric StandardCap.metric < ENNReal.ofReal η₀ := by
     apply lt_of_le_of_lt _ ((ENNReal.ofReal_lt_ofReal_iff hη₀).mpr (half_lt_self hη₀))
     exact iSup_le fun j => iSup_le fun hj => iSup_le fun y => iSup_le fun _ =>
       ENNReal.ofReal_le_ofReal (hclose j hj y)
@@ -446,7 +446,7 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
       chain := chain
       coreBoundaryMap := fun z => nk1.map (z, 0)
       core_boundary_eq := fun _ => rfl }
-  have hh0 : ∀ y, metricDerivNorm 0 g metric metric y ≤ 1 / 10 := fun y =>
+  have hh0 : ∀ y, metricDerivNorm 0 g StandardCap.metric StandardCap.metric y ≤ 1 / 10 := fun y =>
     (hclose 0 (Nat.zero_le _) y).trans (by linarith only [hη₀small])
   have hcmp := edist_comparison_of_metric_close g hh0
   have hdepth : ∀ y ∈ cap.tube, 10000 / Real.sqrt Q ≤ metricDistance g x y := by

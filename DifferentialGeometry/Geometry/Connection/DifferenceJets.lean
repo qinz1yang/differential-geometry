@@ -35,18 +35,18 @@ private theorem lowered_tower_norm_le
       (identityInvMetric (Idx := Idx))) (m : ℕ) :
     Real.sqrt (normSq0S G x (3 + m)
       (iterCov G 3 (metricLoweredConnectionDifferenceField G g) m x)) ≤
-    compL2 (iterCovCompU (I := I) (fun a y => e.localFrame basis a y)
+    compL2 (Metric.Convergence.iterCovCompU (I := I) (fun a y => e.localFrame basis a y)
       (fun y => christoffelSymbolInFrame (leviCivitaConnection G)
         (fun a z => e.localFrame basis a z)
         (e.isLocalFrameOn_localFrame_baseSet I 1 basis) y)
-      (akCompField e g G basis) m x) *
+      (Metric.Convergence.akCompField e g G basis) m x) *
     compL2 (frameComp0S (metricTensorField G) (fun a y => e.localFrame basis a y) x) := by
   let frame := fun a y => e.localFrame basis a y
   let hf := e.isLocalFrameOn_localFrame_baseSet I 1 basis
   let chr := fun y => christoffelSymbolInFrame (leviCivitaConnection G) frame hf y
   let F := frameComp0S (metricLoweredConnectionDifferenceField G g) frame
   let B := frameComp0S (metricTensorField G) frame
-  let A := akCompField e g G basis
+  let A := Metric.Convergence.akCompField e g G basis
   have hcomp : ∀ y ∈ e.baseSet,
       (fun k : Fin 3 → Idx => F y (fun i => k (Equiv.swap (0 : Fin 3) 1 i))) =
       contrTail (A y) (B y) := by
@@ -56,29 +56,29 @@ private theorem lowered_tower_norm_le
   have hnorm : Real.sqrt (normSq0S G x (3 + m)
       (iterCov G 3 (metricLoweredConnectionDifferenceField G g) m x)) =
       compL2 (iterCovComp (I := I) frame chr (fun y => contrTail (A y) (B y)) m x) := by
-    rw [← compL2_tower_eq G (metricLoweredConnectionDifferenceField G g)
+    rw [← Metric.Convergence.compL2_tower_eq G (metricLoweredConnectionDifferenceField G g)
       frame hf e.open_baseSet hx hinv m]
     change compL2 (iterCovComp (I := I) frame chr F m x) = _
-    rw [← compL2_iterCovComp_compReindex (Equiv.swap (0 : Fin 3) 1) frame chr F m x,
-      iterCovComp_congr_on e.open_baseSet frame chr hcomp m x hx]
+    rw [← Metric.Convergence.compL2_iterCovComp_compReindex (Equiv.swap (0 : Fin 3) 1) frame chr F m x,
+      Metric.Convergence.iterCovComp_congr_on e.open_baseSet frame chr hcomp m x hx]
   rw [hnorm]
-  have hb := compL2_iterCovComp_contrTail_le e.open_baseSet frame chr
-    (fun d => frame_e_mdiffOn e basis d)
-    (fun d i j => lcChrist_e_mdiffOn e G basis d i j) m A B
-    (fun k => akCompField_mdiffOn e g G basis k)
-    (fun k => gCompField_mdiffOn e G basis k) hx
+  have hb := Metric.Convergence.compL2_iterCovComp_contrTail_le e.open_baseSet frame chr
+    (fun d => Metric.Convergence.frame_e_mdiffOn e basis d)
+    (fun d i j => Metric.Convergence.lcChrist_e_mdiffOn e G basis d i j) m A B
+    (fun k => Metric.Convergence.akCompField_mdiffOn e g G basis k)
+    (fun k => Metric.Convergence.gCompField_mdiffOn e G basis k) hx
   have hzero : ∀ j, compL2 (iterCovComp (I := I) frame chr B (j + 1) x) = 0 := by
     intro j
-    rw [compL2_tower_eq G (metricTensorField G) frame hf e.open_baseSet hx hinv (j + 1),
+    rw [Metric.Convergence.compL2_tower_eq G (metricTensorField G) frame hf e.open_baseSet hx hinv (j + 1),
       ← metricCovDerivNorm_eq_iterCov G G (j + 1) (hf.toBasisAt hx) hinv,
       covNorm_self_succ]
   have hsum : (∑ c ∈ Finset.range (m + 1), (m.choose c : ℝ) *
-      compL2 (iterCovCompU (I := I) frame chr A c x) *
+      compL2 (Metric.Convergence.iterCovCompU (I := I) frame chr A c x) *
       compL2 (iterCovComp (I := I) frame chr B (m - c) x)) =
-      compL2 (iterCovCompU (I := I) frame chr A m x) * compL2 (B x) := by
+      compL2 (Metric.Convergence.iterCovCompU (I := I) frame chr A m x) * compL2 (B x) := by
     rw [Finset.sum_eq_single m]
     · simp only [Nat.choose_self, Nat.cast_one, one_mul]
-      exact congrArg (fun a : ℕ => compL2 (iterCovCompU (I := I) frame chr A m x) *
+      exact congrArg (fun a : ℕ => compL2 (Metric.Convergence.iterCovCompU (I := I) frame chr A m x) *
         compL2 (iterCovComp (I := I) frame chr B a x)) (Nat.sub_self m)
     · intro c hc hcm
       have hpos : 0 < m - c := by
@@ -107,21 +107,21 @@ private theorem continuousAt_ginv_compL2
     [MemTrivializationAtlas e]
     (g : SmoothRiemannianMetric I M) (basis : Module.Basis Idx ℝ E)
     {x : M} (hx : x ∈ e.baseSet) :
-    ContinuousAt (fun y => compL2 (ginvCompField e g basis y)) x := by
-  have hmat : ContinuousAt (fun y => gramE e g basis y) x := by
+    ContinuousAt (fun y => compL2 (Metric.Convergence.ginvCompField e g basis y)) x := by
+  have hmat : ContinuousAt (fun y => Metric.Convergence.gramE e g basis y) x := by
     apply continuousAt_pi.mpr
     intro i
     apply continuousAt_pi.mpr
     intro j
-    have h := ((gCompField_mdiffOn e g basis ![i, j]).contMDiffAt
+    have h := ((Metric.Convergence.gCompField_mdiffOn e g basis ![i, j]).contMDiffAt
       (e.open_baseSet.mem_nhds hx)).continuousAt
     change ContinuousAt (fun y => g.inner y (e.localFrame basis i y)
       (e.localFrame basis j y)) x at h ⊢
     exact h
-  have hinv : ContinuousAt Inv.inv (gramE e g basis x) := by
+  have hinv : ContinuousAt Inv.inv (Metric.Convergence.gramE e g basis x) := by
     apply continuousAt_matrix_inv
     rw [Ring.inverse_eq_inv']
-    exact continuousAt_inv₀ (ne_of_gt (gramE_posDef e g basis hx).det_pos)
+    exact continuousAt_inv₀ (ne_of_gt (Metric.Convergence.gramE_posDef e g basis hx).det_pos)
   have h := hinv.comp hmat
   apply continuousAt_compL2
   intro k
@@ -142,15 +142,15 @@ private theorem continuousAt_metric_component_jet_norm
   classical
   apply continuousAt_compL2
   intro k
-  exact ((iterCovComp_contMDiffOn e.open_baseSet
+  exact ((Metric.Convergence.iterCovComp_contMDiffOn e.open_baseSet
     (fun a z => e.localFrame basis a z)
     (fun z => christoffelSymbolInFrame (leviCivitaConnection G)
       (fun a z' => e.localFrame basis a z')
       (e.isLocalFrameOn_localFrame_baseSet I 1 basis) z)
     (frameComp0S (metricTensorField g) (fun a z => e.localFrame basis a z))
-    (fun d => frame_e_mdiffOn e basis d)
-    (fun d i j' => lcChrist_e_mdiffOn e G basis d i j')
-    (fun k' => gCompField_mdiffOn e g basis k') j k).contMDiffAt
+    (fun d => Metric.Convergence.frame_e_mdiffOn e basis d)
+    (fun d i j' => Metric.Convergence.lcChrist_e_mdiffOn e G basis d i j')
+    (fun k' => Metric.Convergence.gCompField_mdiffOn e g basis k') j k).contMDiffAt
     (e.open_baseSet.mem_nhds hx)).continuousAt
 
 omit [BoundarylessManifold I M] in
@@ -159,25 +159,25 @@ private theorem component_tower_bound_at
     [MemTrivializationAtlas e]
     (G g : SmoothRiemannianMetric I M) (basis : Module.Basis Idx ℝ E)
     {x : M} (hx : x ∈ e.baseSet) (m : ℕ) (C0 B : ℝ)
-    (hInv : compL2 (ginvCompField e g basis x) ≤ C0)
+    (hInv : compL2 (Metric.Convergence.ginvCompField e g basis x) ≤ C0)
     (hJet : ∀ a, 1 ≤ a → a ≤ m + 1 →
       compL2 (iterCovComp (I := I) (fun d y => e.localFrame basis d y)
         (fun y => christoffelSymbolInFrame (leviCivitaConnection G)
           (fun d z => e.localFrame basis d z)
           (e.isLocalFrameOn_localFrame_baseSet I 1 basis) y)
         (frameComp0S (metricTensorField g) (fun d y => e.localFrame basis d y)) a x) ≤ B) :
-    compL2 (iterCovCompU (I := I) (fun d y => e.localFrame basis d y)
+    compL2 (Metric.Convergence.iterCovCompU (I := I) (fun d y => e.localFrame basis d y)
       (fun y => christoffelSymbolInFrame (leviCivitaConnection G)
         (fun d z => e.localFrame basis d z)
         (e.isLocalFrameOn_localFrame_baseSet I 1 basis) y)
-      (akCompField e g G basis) m x) ≤
-    inverseContractionAffineRecurrenceConstant (C0 + 1) (3 / 2) (B + 1) m * (1 + B) := by
+      (Metric.Convergence.akCompField e g G basis) m x) ≤
+    Metric.Convergence.inverseContractionAffineRecurrenceConstant (C0 + 1) (3 / 2) (B + 1) m * (1 + B) := by
   let frame := fun d y => e.localFrame basis d y
   let hf := e.isLocalFrameOn_localFrame_baseSet I 1 basis
   let chr := fun y => christoffelSymbolInFrame (leviCivitaConnection G) frame hf y
   let gc := frameComp0S (metricTensorField g) frame
   let J := fun a y => compL2 (iterCovComp (I := I) frame chr gc a y)
-  have heInv : ∀ᶠ y in 𝓝 x, compL2 (ginvCompField e g basis y) ≤ C0 + 1 := by
+  have heInv : ∀ᶠ y in 𝓝 x, compL2 (Metric.Convergence.ginvCompField e g basis y) ≤ C0 + 1 := by
     have hc := continuousAt_ginv_compL2 e g basis hx
     exact (hc.eventually (gt_mem_nhds (lt_of_le_of_lt hInv (lt_add_one C0)))).mono
       (fun _ h => h.le)
@@ -187,33 +187,33 @@ private theorem component_tower_bound_at
     have hc := continuousAt_metric_component_jet_norm e G g basis hx (a.val + 1)
     exact (hc.eventually (gt_mem_nhds (lt_of_le_of_lt ha (lt_add_one B)))).mono
       (fun _ h => h.le)
-  have hN : {y | y ∈ e.baseSet ∧ compL2 (ginvCompField e g basis y) ≤ C0 + 1 ∧
+  have hN : {y | y ∈ e.baseSet ∧ compL2 (Metric.Convergence.ginvCompField e g basis y) ≤ C0 + 1 ∧
       ∀ a : Fin (m + 1), J (a.val + 1) y ≤ B + 1} ∈ 𝓝 x := by
     filter_upwards [e.open_baseSet.mem_nhds hx, heInv, Filter.eventually_all.mpr heJet]
       with y hy hi hj
     exact ⟨hy, hi, hj⟩
   obtain ⟨V, hVN, hVopen, hxV⟩ := mem_nhds_iff.mp hN
   have hVbase : V ⊆ e.baseSet := fun _ hy => (hVN hy).1
-  have hrec := iterated_covariant_tensor_bound_of_koszul_contraction hVopen frame chr
-    (fun d => (frame_e_mdiffOn e basis d).mono hVbase)
-    (fun d i k => (lcChrist_e_mdiffOn e G basis d i k).mono hVbase)
+  have hrec := Metric.Convergence.iterated_covariant_tensor_bound_of_koszul_contraction hVopen frame chr
+    (fun d => (Metric.Convergence.frame_e_mdiffOn e basis d).mono hVbase)
+    (fun d i k => (Metric.Convergence.lcChrist_e_mdiffOn e G basis d i k).mono hVbase)
     (1 / 2) (1 / 2) (-(1 / 2))
     (Equiv.refl (Fin 3)) (Equiv.swap (0 : Fin 3) 1) ((finRotate 3).symm)
     (C0 + 1) (B + 1) m gc
-    (fun k => (gCompField_mdiffOn e g basis k).mono hVbase)
-    (ginvCompField e g basis) (akCompField e g G basis)
-    (fun k => (akCompField_mdiffOn e g G basis k).mono hVbase)
-    (fun y hy c d => ginv_hinv e g basis (hVbase hy) c d)
-    (fun y hy => koszulComp_at frame hf e.open_baseSet g G (hVbase hy))
+    (fun k => (Metric.Convergence.gCompField_mdiffOn e g basis k).mono hVbase)
+    (Metric.Convergence.ginvCompField e g basis) (Metric.Convergence.akCompField e g G basis)
+    (fun k => (Metric.Convergence.akCompField_mdiffOn e g G basis k).mono hVbase)
+    (fun y hy c d => Metric.Convergence.ginv_hinv e g basis (hVbase hy) c d)
+    (fun y hy => Metric.Convergence.koszulComp_at frame hf e.open_baseSet g G (hVbase hy))
     (fun _ hy => (hVN hy).2.1)
     (fun y hy a ha ham => by
       have ha' := (hVN hy).2.2 ⟨a - 1, by omega⟩
       simpa only [show a - 1 + 1 = a by omega] using ha') x hxV
   norm_num at hrec
-  have hc : 0 ≤ inverseContractionAffineRecurrenceConstant (C0 + 1) (3 / 2) (B + 1) m :=
-    inverse_contraction_affine_recurrence_constant_nonneg _ _ _ _
+  have hc : 0 ≤ Metric.Convergence.inverseContractionAffineRecurrenceConstant (C0 + 1) (3 / 2) (B + 1) m :=
+    Metric.Convergence.inverse_contraction_affine_recurrence_constant_nonneg _ _ _ _
   have htop := hJet (m + 1) (by omega) le_rfl
-  change compL2 (iterCovCompU (I := I) frame chr (akCompField e g G basis) m x) ≤ _
+  change compL2 (Metric.Convergence.iterCovCompU (I := I) frame chr (Metric.Convergence.akCompField e g G basis) m x) ≤ _
   refine hrec.trans ?_
   exact mul_le_mul_of_nonneg_left (by linarith [htop]) hc
 
@@ -225,10 +225,10 @@ private theorem actual_tower_bound_at
     Real.sqrt (normSq0S G x (3 + m)
       (iterCov G 3 (metricLoweredConnectionDifferenceField G g) m x)) ≤
     1 + Real.sqrt (Module.finrank ℝ E : ℝ) *
-      inverseContractionAffineRecurrenceConstant
+      Metric.Convergence.inverseContractionAffineRecurrenceConstant
         (Real.sqrt (Module.finrank ℝ E : ℝ) / ell + 1) (3 / 2) (B + 1) m * (1 + B) := by
   classical
-  obtain ⟨basis, hON⟩ := exists_trivialization_orthonormalBasis G x
+  obtain ⟨basis, hON⟩ := Metric.Convergence.exists_trivialization_orthonormalBasis G x
   let e := trivializationAt E (TangentSpace I : M → Type _) x
   let frame := fun d y => e.localFrame basis d y
   let hf := e.isLocalFrameOn_localFrame_baseSet I 1 basis
@@ -239,21 +239,21 @@ private theorem actual_tower_bound_at
     apply metricInverseInBasis_identity_of_orthonormal
     intro i j
     simpa only [IsLocalFrameOn.toBasisAt_coe] using hON i j
-  have hInv : compL2 (ginvCompField e g basis x) ≤
+  have hInv : compL2 (Metric.Convergence.ginvCompField e g basis x) ≤
       Real.sqrt (Module.finrank ℝ E : ℝ) / ell := by
-    have hi := ginv_compL2_le e g basis ell hell (fun v => by
-      rw [gramE_dotVec]
+    have hi := Metric.Convergence.ginv_compL2_le e g basis ell hell (fun v => by
+      rw [Metric.Convergence.gramE_dotVec]
       have h := hLower (∑ i, v i • e.localFrame basis i x)
       have hG : G.inner x (∑ i, v i • e.localFrame basis i x)
           (∑ i, v i • e.localFrame basis i x) = v ⬝ᵥ v := by
-        rw [← gramE_dotVec, gramE_eq_one e G basis hON, Matrix.one_mulVec]
+        rw [← Metric.Convergence.gramE_dotVec, Metric.Convergence.gramE_eq_one e G basis hON, Matrix.one_mulVec]
       rwa [hG] at h)
     simpa only [Fintype.card_fin] using hi
   have hcompJet : ∀ a, 1 ≤ a → a ≤ m + 1 →
       compL2 (iterCovComp (I := I) frame chr (frameComp0S (metricTensorField g) frame)
         a x) ≤ B := by
     intro a ha ham
-    rw [compL2_tower_eq G (metricTensorField g) frame hf e.open_baseSet hx hinv a,
+    rw [Metric.Convergence.compL2_tower_eq G (metricTensorField g) frame hf e.open_baseSet hx hinv a,
       ← metricCovDerivNorm_eq_iterCov g G a (hf.toBasisAt hx) hinv]
     exact hJet a ha ham
   have hA := component_tower_bound_at e G g basis hx m
@@ -262,14 +262,14 @@ private theorem actual_tower_bound_at
       Real.sqrt (Module.finrank ℝ E : ℝ) := by
     have h := covNorm0_le G G x (C := 1) le_rfl (fun v => by simp)
     rw [one_mul] at h
-    have h0 := compL2_tower_eq G (metricTensorField G) frame hf e.open_baseSet hx hinv 0
+    have h0 := Metric.Convergence.compL2_tower_eq G (metricTensorField G) frame hf e.open_baseSet hx hinv 0
     have hn := metricCovDerivNorm_eq_iterCov G G 0 (hf.toBasisAt hx) hinv
     rw [← h0] at hn
     exact hn ▸ h
   have hL := lowered_tower_norm_le e G g basis hx hinv m
-  have hR : 0 ≤ inverseContractionAffineRecurrenceConstant
+  have hR : 0 ≤ Metric.Convergence.inverseContractionAffineRecurrenceConstant
       (Real.sqrt (Module.finrank ℝ E : ℝ) / ell + 1) (3 / 2) (B + 1) m :=
-    inverse_contraction_affine_recurrence_constant_nonneg _ _ _ _
+    Metric.Convergence.inverse_contraction_affine_recurrence_constant_nonneg _ _ _ _
   have hprod := mul_le_mul hA hGbase (compL2_nonneg _)
     (mul_nonneg hR (by linarith : 0 ≤ 1 + B))
   exact (hL.trans hprod).trans (by nlinarith)
@@ -292,9 +292,9 @@ theorem exists_connection_difference_derivative_bound
       Real.sqrt (normSq0S G x (3 + j)
         (iterCov G 3 (metricLoweredConnectionDifferenceField G g) j x)) ≤ C := by
   let C := 1 + Real.sqrt (Module.finrank ℝ E : ℝ) *
-    inverseContractionAffineRecurrenceConstant
+    Metric.Convergence.inverseContractionAffineRecurrenceConstant
       (Real.sqrt (Module.finrank ℝ E : ℝ) / ell + 1) (3 / 2) (B + 1) j * (1 + B)
-  have hR := inverse_contraction_affine_recurrence_constant_nonneg
+  have hR := Metric.Convergence.inverse_contraction_affine_recurrence_constant_nonneg
     (Real.sqrt (Module.finrank ℝ E : ℝ) / ell + 1) (3 / 2) (B + 1) j
   have hC : 0 < C := by
     dsimp only [C]
@@ -346,9 +346,9 @@ theorem exists_connection_difference_derivative_bound_on_opens
         (iterCov (G.restrictOpen U) 3
           (metricLoweredConnectionDifferenceField (G.restrictOpen U) g) j q)) ≤ C := by
   let C := 1 + Real.sqrt (Module.finrank ℝ E : ℝ) *
-    inverseContractionAffineRecurrenceConstant
+    Metric.Convergence.inverseContractionAffineRecurrenceConstant
       (Real.sqrt (Module.finrank ℝ E : ℝ) / ell + 1) (3 / 2) (B + 1) j * (1 + B)
-  have hR := inverse_contraction_affine_recurrence_constant_nonneg
+  have hR := Metric.Convergence.inverse_contraction_affine_recurrence_constant_nonneg
     (Real.sqrt (Module.finrank ℝ E : ℝ) / ell + 1) (3 / 2) (B + 1) j
   have hC : 0 < C := by
     dsimp only [C]

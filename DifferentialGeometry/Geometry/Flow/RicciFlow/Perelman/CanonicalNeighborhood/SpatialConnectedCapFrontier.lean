@@ -49,8 +49,8 @@ theorem exists_connected_cap_move_on_finite_spatial_neck_frontier_of_sphere_subs
       hlevel hdisjoint i hi cap hinside hcompact hW hconn hfront
   have hVc : IsConnected (interior V) := by
     rcases hcases with ⟨rfl, _⟩ | ⟨rfl, _, hinter, hfill, _⟩
-    · exact isConnected_interior_of_compact_regular_neck_boundary (neck i) (hlevel i hi) hK hKr hKf
-    · exact isConnected_interior_union_of_neck_cap_filling (neck i) (hlevel i hi) hW hconn
+    · exact Geometry.Neck.isConnected_interior_of_compact_regular_neck_boundary (neck i) (hlevel i hi) hK hKr hKf
+    · exact Geometry.Neck.isConnected_interior_union_of_neck_cap_filling (neck i) (hlevel i hi) hW hconn
         hK hKr hKf hinter hfill
   exact ⟨V, K, next, hV, hVc, hVr, hWV, hK, hKr, hKin, hKf, hVf, hnext, hle, hlt, hcases⟩
 

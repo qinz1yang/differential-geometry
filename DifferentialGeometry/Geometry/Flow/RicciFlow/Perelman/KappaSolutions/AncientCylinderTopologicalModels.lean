@@ -81,7 +81,7 @@ private theorem ancientCylinderModels_metric (T : ℝ)
             (x, s) (w, b)) =
         (2 * (T - t)) * (sphereMetric).inner x v w + a * b := by
   intro t ht x s v w a b
-  exact (cylinderCover_projection_inner (F.S.family.metric t) Psi
+  exact (Metric.cylinderCover_projection_inner (F.S.family.metric t) Psi
     (x, s) (v, a) (w, b)).trans (hproduct t ht x s v w a b)
 
 theorem ancientKappa_null_plane_cylinder_topological_models {kappa : ℝ}
@@ -113,7 +113,7 @@ theorem ancientKappa_null_plane_cylinder_topological_models {kappa : ℝ}
   · have hinjective : Function.Injective
         (fun p : Cylinder => UniversalCover.proj (Psi p)) :=
       fun p q hpq => ((hsingle p q).mp hpq).symm
-    obtain ⟨d, hd⟩ := cylinderCover_exists_diffeomorph_of_injective
+    obtain ⟨d, hd⟩ := Metric.cylinderCover_exists_diffeomorph_of_injective
       Psi hinjective hsurjective
     exact ⟨T, hT, _, hlocal, hsurjective,
       ancientCylinderModels_metric F T Psi hproduct, Or.inl ⟨d, hd⟩⟩

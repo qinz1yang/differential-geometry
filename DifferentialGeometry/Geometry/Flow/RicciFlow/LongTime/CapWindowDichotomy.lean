@@ -200,7 +200,7 @@ def guardedKappaScalarWindow (θ₀ : ℝ) : Prop :=
               metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                   (K.toHistory.stageMetric k v)) Ξ hΞ)
                 ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
+                (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃)
 
 theorem guardedKappaScalarWindow_of_guarded_short_window_scalar_lower {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
     (hS : ShortSLTGuarded.{u} θ₀) : guardedKappaScalarWindow.{u} θ₀ := by
@@ -399,7 +399,7 @@ theorem ObservedHistory.slice_scalar_dichotomy_of_guardedKappaScalarWindow
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((Kh n).stageMetric ((Kh n).activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   have hKC := hK hεle κ C1 C2 hκ Ctime Cgrad Cg (zero_lt_one.trans_le hCg) hphi hη₃ hLc
   obtain ⟨Cbirth, hCbirth, hP⟩ := hKC

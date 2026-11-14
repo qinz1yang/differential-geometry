@@ -142,7 +142,7 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
   have hlower (y : P.limit.M) : 0 ≤ metricScalarAt P.limit.metric y := by
     classical
     obtain ⟨b, hb⟩ := Tensor0SBundle.exists_orthonormal_basis P.limit.metric y
-    rw [KappaSolutions.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal P.limit.metric b hb]
+    rw [Geometry.Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal P.limit.metric b hb]
     exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => hsec y (b j) (b i)
   refine ⟨P, hcanonical, hconnected, hcompact, hsourceconn, hnested, hbase,
     fun y => ⟨hlower y, hupper y⟩, hsec, ?_⟩

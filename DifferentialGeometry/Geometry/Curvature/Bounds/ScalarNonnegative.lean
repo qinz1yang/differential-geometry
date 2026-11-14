@@ -24,7 +24,7 @@ theorem metricScalarAt_nonnegative_of_sectional_nonnegative
   classical
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   obtain ⟨b, hb⟩ := exists_orthonormal_basis (I := I) g x
-  rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal
+  rw [Metric.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal
     g b hb]
   exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => hsec x (b j) (b i)
 

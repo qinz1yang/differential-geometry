@@ -29,7 +29,7 @@ theorem AncientCylinderBranch.not_compactSpace
   intro hcompact
   let _ : CompactSpace F.M := hcompact
   let _ : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-    ⟨sphereEquator 0⟩
+    ⟨ProjectiveSpace.sphereEquator 0⟩
   rcases h with ⟨C, htrivial | hantipodal | hdiagonal⟩
   · obtain ⟨e, _⟩ := htrivial.1
     have hc := e.toHomeomorph.symm.compactSpace
@@ -37,7 +37,7 @@ theorem AncientCylinderBranch.not_compactSpace
       (inferInstance : NoncompactSpace ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ))) hc
   · obtain ⟨e, _⟩ := hantipodal.1
     let _ : Nonempty SphereAntipodalQuotient :=
-      ⟨SphereAntipodalQuotient.proj (sphereEquator 0)⟩
+      ⟨SphereAntipodalQuotient.proj (ProjectiveSpace.sphereEquator 0)⟩
     have hc := e.toHomeomorph.symm.compactSpace
     exact (not_compactSpace_iff.mpr
       (inferInstance : NoncompactSpace (SphereAntipodalQuotient × ℝ))) hc

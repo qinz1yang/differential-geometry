@@ -47,7 +47,7 @@ theorem tendsto_metricDerivNormSupOn_of_time_lipschitz
   filter_upwards [eventually_ge_atTop N, hL, hσI, hsmall] with n hn hLn hσn hsmalln
   have hzero : (0 : ℝ) ∈ Icc (-c) 0 := ⟨neg_nonpos.mpr hc.le, le_rfl⟩
   have hsup0 : 0 ≤ metricDerivNormSupOn K p (g n 0) g₀ g₀ :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.metricDerivNormSupOn_nonneg K p _ _ _
+    CheegerGromovCompactness.metricDerivNormSupOn_nonneg K p _ _ _
   have hbound : metricDerivNormSupOn K p (g n (σ n)) g₀ g₀ ≤
       metricDerivNormSupOn K p (g n 0) g₀ g₀ + L' * |σ n| := by
     refine metricDerivNormSupOn_le_of_forall K p _ _ _ _ (by positivity) ?_

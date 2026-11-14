@@ -63,7 +63,7 @@ theorem laplacian_shifted_tensor_at_eigenvector
     leviCivitaConnection_isMetricCompatible g
   have hrealA :
       TotalNabla0SRealizes (I := I) 2 cov A (iterCov g 2 A 1) := by
-    exact iterCov_realizes g A 0
+    exact Metric.Convergence.iterCov_realizes g A 0
   have hrealMetric :
       TotalNabla0SRealizes (I := I) 2 cov (metricTensorField g)
         (0 : Tensor0SField (I := I) (M := M) ∞ 3) :=
@@ -76,7 +76,7 @@ theorem laplacian_shifted_tensor_at_eigenvector
   have hrealSecond :
       TotalNabla0SRealizes (I := I) 3 cov
         (iterCov g 2 A 1) (iterCov g 2 A 2) := by
-    exact iterCov_realizes g A 1
+    exact Metric.Convergence.iterCov_realizes g A 1
   have hkerL : ∀ z : TangentSpace I x, B x (vec2 v z) = 0 := by
     intro z
     change A x (vec2 v z) +

@@ -56,7 +56,7 @@ theorem StandardSolution.lifetime_le_one (S : StandardSolution) : S.val.lifetime
     have heq : (fun n => (DifferentialGeometry.riemannianEDistOf (S.val.metric 0) 0 (x n)).toReal) =
         fun n : ℕ => (n : ℝ) := by
       funext n
-      rw [S.val.initial, StandardCap.distance_zero]
+      rw [S.val.initial, Geometry.Neck.StandardCap.distance_zero]
       simp only [x, EuclideanSpace.single, PiLp.norm_single, Real.norm_eq_abs]
       exact abs_of_nonneg (Nat.cast_nonneg n)
     rw [heq]

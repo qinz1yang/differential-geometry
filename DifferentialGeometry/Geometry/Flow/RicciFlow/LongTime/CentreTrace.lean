@@ -35,7 +35,7 @@ theorem centreTrace (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurger
     (hLc : L * (4 * C0 / ρ ^ 2) ≤ c₀ * θ)
     (hcap : ∀ (j : Fin (sliceHistory F s).eventCount)
         (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
-        (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
         ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dc + 1 ∧
           ((records j hj).static b).window x =
             ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z))

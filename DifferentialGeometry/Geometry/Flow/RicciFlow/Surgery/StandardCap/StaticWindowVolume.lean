@@ -57,20 +57,20 @@ variable (w : CanonicalStaticInsertionWitness d A hA D m ε)
 
 theorem window_inner_bounds (heps : ε ≤ 1 / 2)
     {x : standardCapWindow D} (hx : ‖x.val‖ < D) (v : TangentSpace ThreeModel x) :
-    (1 / 2 : ℝ) * (standardCapMetric.restrictOpen (standardCapWindow D)).inner x v v ≤
+    (1 / 2 : ℝ) * (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)).inner x v v ≤
       w.windowMetric.inner x v v ∧
     w.windowMetric.inner x v v ≤
-      (3 / 2 : ℝ) * (standardCapMetric.restrictOpen (standardCapWindow D)).inner x v v := by
+      (3 / 2 : ℝ) * (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)).inner x v v := by
   have hclose := w.properties.window_close
   change metricDerivENormSupOn
-    {x : standardCapWindow D | (riemannianEDistOf metric 0 x.val).toReal < D} m
-    w.windowMetric (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at hclose
-  simp only [distance_zero] at hclose
+    {x : standardCapWindow D | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
+    w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal ε at hclose
+  simp only [StandardCap.distance_zero] at hclose
   have hb := inner_bounds_of_metricDerivENormSupOn_lt
-    (metric.restrictOpen (standardCapWindow D)) w.windowMetric hclose hx v
+    (StandardCap.metric.restrictOpen (standardCapWindow D)) w.windowMetric hclose hx v
   rw [standardCapMetric_eq_metric]
-  have hn := metric_inner_self_nonneg (metric.restrictOpen (standardCapWindow D)) x v
+  have hn := metric_inner_self_nonneg (StandardCap.metric.restrictOpen (standardCapWindow D)) x v
   constructor <;> nlinarith [hb.1, hb.2]
 
 theorem volume_window_image_ge (heps : ε ≤ 1 / 2)
@@ -78,10 +78,10 @@ theorem volume_window_image_ge (heps : ε ≤ 1 / 2)
     (hSD : S ⊆ {x : standardCapWindow D | ‖x.val‖ < D}) :
     ENNReal.ofReal (1 / 4 : ℝ) *
       riemannianVolumeMeasure ThreeModel (standardCapWindow D)
-        (standardCapMetric.restrictOpen (standardCapWindow D)) S ≤
+        (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) S ≤
     riemannianVolumeMeasure ThreeModel (InsertionQuotient (inv_pos.mpr d.precision_pos))
       (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric) (w.window '' S) := by
-  let g₀ := standardCapMetric.restrictOpen (standardCapWindow D)
+  let g₀ := StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)
   have hcomp (x : standardCapWindow D) (hx : x ∈ S) (v : TangentSpace ThreeModel x) :
       (scaleMetric (1 / 2 : ℝ) (by norm_num) g₀).inner x v v ≤
         1 * w.windowMetric.inner x v v := by
@@ -160,21 +160,21 @@ private theorem window_image_subset_ball_of_partialDiffeomorph
     simp only [norm_zero]
     linarith
   have htip : F 0 = w.data.tip := (hmap ⟨0, hzero⟩).trans (w.window_tip hzero)
-  have hsub : riemannianClosedBallOf metric (0 : ThreeSpace) ρ ⊆ standardCapWindow D := by
+  have hsub : riemannianClosedBallOf StandardCap.metric (0 : ThreeSpace) ρ ⊆ standardCapWindow D := by
     intro z hz
-    change riemannianEDistOf metric 0 z ≤ ENNReal.ofReal ρ at hz
-    rw [edist_zero, ENNReal.ofReal_le_ofReal_iff hρ.le] at hz
+    change riemannianEDistOf StandardCap.metric 0 z ≤ ENNReal.ofReal ρ at hz
+    rw [StandardCap.edist_zero, ENNReal.ofReal_le_ofReal_iff hρ.le] at hz
     change ‖z‖ < D + 1
     linarith
-  have hupper : ∀ z ∈ riemannianClosedBallOf metric (0 : ThreeSpace) ρ,
+  have hupper : ∀ z ∈ riemannianClosedBallOf StandardCap.metric (0 : ThreeSpace) ρ,
       ∀ v : TangentSpace ThreeModel z,
       gn.inner (F z) (mfderiv ThreeModel ThreeModel (F : ThreeSpace → _) z v)
         (mfderiv ThreeModel ThreeModel (F : ThreeSpace → _) z v) ≤
-        (2 : ℝ)^2 * metric.inner z v v := by
+        (2 : ℝ)^2 * StandardCap.metric.inner z v v := by
     intro z hz v
     have hnorm : ‖z‖ ≤ ρ := by
-      change riemannianEDistOf metric 0 z ≤ ENNReal.ofReal ρ at hz
-      rwa [edist_zero, ENNReal.ofReal_le_ofReal_iff hρ.le] at hz
+      change riemannianEDistOf StandardCap.metric 0 z ≤ ENNReal.ofReal ρ at hz
+      rwa [StandardCap.edist_zero, ENNReal.ofReal_le_ofReal_iff hρ.le] at hz
     let q : standardCapWindow D := ⟨z, hsub hz⟩
     have hd : mfderiv ThreeModel ThreeModel w.window q =
         mfderiv ThreeModel ThreeModel (F : ThreeSpace → _) z := by
@@ -185,25 +185,25 @@ private theorem window_image_subset_ball_of_partialDiffeomorph
     rw [w.window_inner q v v, standardCapMetric_eq_metric] at hb
     change metricScalarAt g x₀ * w.data.outMetric.inner (w.window q)
       (mfderiv ThreeModel ThreeModel w.window q v)
-      (mfderiv ThreeModel ThreeModel w.window q v) ≤ (3 / 2 : ℝ) * metric.inner z v v at hb
+      (mfderiv ThreeModel ThreeModel w.window q v) ≤ (3 / 2 : ℝ) * StandardCap.metric.inner z v v at hb
     rw [hd, ← hmap q] at hb
     change metricScalarAt g x₀ * w.data.outMetric.inner (F z)
       (mfderiv ThreeModel ThreeModel (F : ThreeSpace → _) z v)
       (mfderiv ThreeModel ThreeModel (F : ThreeSpace → _) z v) ≤ _
-    exact hb.trans (mul_le_mul_of_nonneg_right (by norm_num) (metric_inner_self_nonneg metric z v))
+    exact hb.trans (mul_le_mul_of_nonneg_right (by norm_num) (metric_inner_self_nonneg StandardCap.metric z v))
   rintro _ ⟨x, hx, rfl⟩
-  have hy : riemannianEDistOf metric 0 x.val < ENNReal.ofReal ρ := by
-    rw [edist_zero]
+  have hy : riemannianEDistOf StandardCap.metric 0 x.val < ENNReal.ofReal ρ := by
+    rw [StandardCap.edist_zero]
     apply (ENNReal.ofReal_lt_ofReal_iff hρ).mpr
     exact hx.trans_lt (by linarith)
-  have hd := Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
-    metric gn F 0 x.val hρ (by norm_num : (0 : ℝ) < 2)
+  have hd := Comparison.edistOf_map_le_of_metric_upper_on_ball
+    StandardCap.metric gn F 0 x.val hρ (by norm_num : (0 : ℝ) < 2)
     (hsub.trans hsource) hupper hy
   rw [htip, hmap x] at hd
   apply hd.trans_lt
-  calc ENNReal.ofReal 2 * riemannianEDistOf metric 0 x.val
+  calc ENNReal.ofReal 2 * riemannianEDistOf StandardCap.metric 0 x.val
       ≤ ENNReal.ofReal 2 * ENNReal.ofReal (ρ / 4) := by
-        rw [edist_zero]
+        rw [StandardCap.edist_zero]
         exact mul_le_mul' le_rfl (ENNReal.ofReal_le_ofReal hx)
     _ = ENNReal.ofReal (ρ / 2) := by
       rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2)]
@@ -223,7 +223,7 @@ theorem window_image_subset_normalized_tip_ball
 theorem normalized_tip_ball_volume_ge
     (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
     ENNReal.ofReal (1 / 4 : ℝ) *
-      riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall (0 : ThreeSpace) (ρ / 4)) ≤
+      riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric (Metric.closedBall (0 : ThreeSpace) (ρ / 4)) ≤
     riemannianVolumeMeasure ThreeModel (InsertionQuotient (inv_pos.mpr d.precision_pos))
       (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric)
       (riemannianBallOf (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric)
@@ -245,7 +245,7 @@ theorem normalized_tip_ball_volume_ge
     change ‖x‖ < D + 1
     linarith
   have heq := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage
-    metric (standardCapWindow D) hK hKU
+    StandardCap.metric (standardCapWindow D) hK hKU
   have hSpre : S = (Subtype.val : standardCapWindow D → ThreeSpace) ⁻¹'
       Metric.closedBall (0 : ThreeSpace) (ρ / 4) := by
     ext x
@@ -258,7 +258,7 @@ theorem tip_ball_volume_ge
     (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
     ENNReal.ofReal ((1 / 4 : ℝ) /
       (metricScalarAt g x₀ * Real.sqrt (metricScalarAt g x₀))) *
-      riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall (0 : ThreeSpace) (ρ / 4)) ≤
+      riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric (Metric.closedBall (0 : ThreeSpace) (ρ / 4)) ≤
     riemannianVolumeMeasure ThreeModel (InsertionQuotient (inv_pos.mpr d.precision_pos))
       w.data.outMetric (riemannianBallOf w.data.outMetric w.data.tip
         (ρ / Real.sqrt (metricScalarAt g x₀))) := by
@@ -309,13 +309,13 @@ theorem exists_pos_le_normalized_tip_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
               w.data.tip ρ) := by
   obtain ⟨ν, hν, hνbound⟩ :=
     DifferentialGeometry.Geometry.Measure.exists_uniform_ball_volume_lower
-      (n := 3) (g := metric) (K := ({0} : Set ThreeSpace)) (isCompact_singleton)
+      (n := 3) (g := StandardCap.metric) (K := ({0} : Set ThreeSpace)) (isCompact_singleton)
       (r0 := ρ / 4) (by positivity)
   refine ⟨ν * (ρ / 4) ^ 3 / 4, by positivity, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA D m ε w heps hρD
   have hball := hνbound 0 (by simp) (ρ / 4) (by positivity) le_rfl
-  have hmono : riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.ball 0 (ρ / 4)) ≤
-      riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall 0 (ρ / 4)) :=
+  have hmono : riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric (Metric.ball 0 (ρ / 4)) ≤
+      riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric (Metric.closedBall 0 (ρ / 4)) :=
     measure_mono Metric.ball_subset_closedBall
   calc ENNReal.ofReal (ν * (ρ / 4) ^ 3 / 4)
       = ENNReal.ofReal (1 / 4 : ℝ) *
@@ -326,7 +326,7 @@ theorem exists_pos_le_normalized_tip_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
           congr 1
           ring
     _ ≤ ENNReal.ofReal (1 / 4 : ℝ) *
-          riemannianVolumeMeasure ThreeModel ThreeSpace metric
+          riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric
             (Metric.closedBall (0 : ThreeSpace) (ρ / 4)) :=
       mul_le_mul' le_rfl (hball.trans hmono)
     _ ≤ _ := w.normalized_tip_ball_volume_ge heps hρ hρD
@@ -337,18 +337,18 @@ theorem exists_uniform_standard_cap_coordinate_ball_volume_lower (R : ℝ) :
     ∃ ν : ℝ, 0 < ν ∧ ∀ p : ThreeSpace, ‖p‖ ≤ R →
       ∀ r : ℝ, 0 < r → r ≤ 1 →
         ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p (r / 4)) := by
+          riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric (Metric.closedBall p (r / 4)) := by
   obtain ⟨ν₀, hν₀, hν₀bound⟩ :=
     DifferentialGeometry.Geometry.Measure.exists_uniform_ball_volume_lower
-      (n := 3) (g := metric) (K := Metric.closedBall (0 : ThreeSpace) R)
+      (n := 3) (g := StandardCap.metric) (K := Metric.closedBall (0 : ThreeSpace) R)
       (isCompact_closedBall 0 R) (r0 := 1 / 4) (by norm_num)
   refine ⟨ν₀ * (1 / 4 : ℝ) ^ 3, by positivity, ?_⟩
   intro p hp r hr hr1
   have hpK : p ∈ Metric.closedBall (0 : ThreeSpace) R := by
     rwa [Metric.mem_closedBall, dist_zero_right]
   have hsmall := hν₀bound p hpK (r / 4) (by positivity) (by nlinarith)
-  have hmono : riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.ball p (r / 4)) ≤
-      riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p (r / 4)) :=
+  have hmono : riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric (Metric.ball p (r / 4)) ≤
+      riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric (Metric.closedBall p (r / 4)) :=
     measure_mono Metric.ball_subset_closedBall
   have heq : ENNReal.ofReal (ν₀ * (1 / 4 : ℝ) ^ 3) * ENNReal.ofReal r ^ 3 =
       ENNReal.ofReal ν₀ * ENNReal.ofReal (r / 4) ^ 3 := by
@@ -405,12 +405,12 @@ private theorem window_image_subset_normalized_ball
     rw [w.window_inner q v v, standardCapMetric_eq_metric] at hb
     change metricScalarAt g x₀ * w.data.outMetric.inner (w.window q)
       (mfderiv ThreeModel ThreeModel w.window q v)
-      (mfderiv ThreeModel ThreeModel w.window q v) ≤ (3 / 2 : ℝ) * metric.inner z v v at hb
+      (mfderiv ThreeModel ThreeModel w.window q v) ≤ (3 / 2 : ℝ) * StandardCap.metric.inner z v v at hb
     rw [hd, ← hmap q] at hb
-    have hmetricNorm : metric.inner z v v ≤ ‖(show ThreeSpace from v)‖ ^ 2 :=
-      metric_inner_le z v
+    have hmetricNorm : StandardCap.metric.inner z v v ≤ ‖(show ThreeSpace from v)‖ ^ 2 :=
+      StandardCap.metric_inner_le z v
     apply hb.trans
-    change (3 / 2 : ℝ) * metric.inner z v v ≤
+    change (3 / 2 : ℝ) * StandardCap.metric.inner z v v ≤
       2 ^ 2 * @inner ℝ ThreeSpace _ (show ThreeSpace from v) (show ThreeSpace from v)
     rw [real_inner_self_eq_norm_sq]
     nlinarith [hmetricNorm, sq_nonneg ‖(show ThreeSpace from v)‖]
@@ -420,7 +420,7 @@ private theorem window_image_subset_normalized_ball
     apply (ENNReal.ofReal_lt_ofReal_iff hr).mpr
     rw [dist_comm]
     exact hx.trans_lt (by linarith)
-  have hd := Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+  have hd := Comparison.edistOf_map_le_of_metric_upper_on_ball
     ge gn F p.val x.val hr (by norm_num : (0 : ℝ) < 2)
     (by rw [hsource]; exact hsub) hupper hy
   rw [hmap p, hmap x] at hd
@@ -440,7 +440,7 @@ theorem normalized_window_ball_volume_ge
     (heps : ε ≤ 1 / 2) (p : standardCapWindow D) {r : ℝ} (hr : 0 < r)
     (hmargin : ‖p.val‖ + r < D) :
     ENNReal.ofReal (1 / 4 : ℝ) *
-      riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p.val (r / 4)) ≤
+      riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric (Metric.closedBall p.val (r / 4)) ≤
     riemannianVolumeMeasure ThreeModel (InsertionQuotient (inv_pos.mpr d.precision_pos))
       (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric)
       (riemannianBallOf (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric)
@@ -462,11 +462,11 @@ theorem normalized_window_ball_volume_ge
     change ‖x‖ < D + 1
     linarith
   have hvol : riemannianVolumeMeasure ThreeModel (standardCapWindow D)
-      (standardCapMetric.restrictOpen (standardCapWindow D)) S =
-      riemannianVolumeMeasure ThreeModel ThreeSpace metric (Metric.closedBall p.val (r / 4)) := by
+      (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) S =
+      riemannianVolumeMeasure ThreeModel ThreeSpace StandardCap.metric (Metric.closedBall p.val (r / 4)) := by
     rw [standardCapMetric_eq_metric]
     exact DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
-      metric (standardCapWindow D) Metric.isClosed_closedBall.measurableSet himage
+      StandardCap.metric (standardCapWindow D) Metric.isClosed_closedBall.measurableSet himage
   rw [← hvol]
   exact (w.volume_window_image_ge heps hS hSD).trans
     (measure_mono (window_image_subset_normalized_ball w heps p hr hmargin))

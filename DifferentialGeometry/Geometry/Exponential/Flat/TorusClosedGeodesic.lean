@@ -15,7 +15,6 @@ open DifferentialGeometry DifferentialGeometry.Topology Set Function Differentia
 open scoped Manifold ContDiff ContinuousMap
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 private theorem changeBasepoint_cast {X : Type*} [TopologicalSpace X] {p m z : X} (hz : z = p)
     (β₀ : Path p m) (g : FundamentalGroup X m) (y : FundamentalGroup X z)

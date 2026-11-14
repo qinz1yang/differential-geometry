@@ -101,7 +101,7 @@ theorem tensor02CovDerivNormWith_le_of_partial_pullback_comparison
         href href z ≤ alpha := by
     intro j hj z _hz
     rw [hmetric]
-    rw [tensor02CovDerivNormWith_restrictOpen0S U (h s) (h s) (c.jet 0 s) j z]
+    rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S U (h s) (h s) (c.jet 0 s) j z]
     exact c.close j 0 (by omega) s hs z z.property
   have hnatural (j : ℕ) (z : U) :
       tensor02CovDerivNormWith j B' pulled pulled z =
@@ -115,11 +115,11 @@ theorem tensor02CovDerivNormWith_le_of_partial_pullback_comparison
       funext q
       exact (DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo
         Phi hU z (v q)).symm
-    rw [tensor02CovDerivNormWith_pullbackCross kref kref psi B' A' hcompat j z]
-    exact tensor02CovDerivNormWith_restrictOpen0S V (k s) (k s) A j (psi z)
+    rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackCross kref kref psi B' A' hcompat j z]
+    exact Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S V (k s) (k s) A j (psi z)
   have hbound := tensor02CovDerivNormWith_le_of_metric_close order halpha hsmall
     href pulled isOpen_univ hequiv hjets B' a ha (Set.mem_univ (⟨y, hy⟩ : U))
-  rw [tensor02CovDerivNormWith_restrictOpen0S U (h s) (h s) B a ⟨y, hy⟩] at hbound
+  rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S U (h s) (h s) B a ⟨y, hy⟩] at hbound
   simpa only [hnatural] using hbound
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

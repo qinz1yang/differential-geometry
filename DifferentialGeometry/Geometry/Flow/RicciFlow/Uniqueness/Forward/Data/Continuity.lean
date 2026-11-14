@@ -175,7 +175,7 @@ theorem tendsto_forwardUniqueDensity_zero_of_connectionDifferenceSq_tendsto
   have hg₂ : tensor0SFamilyContinuousOnSet 2 (Icc a b)
       (fun t y => metricTensorField (S₂.base.metric t) y) :=
     hS₂.smoothMetric.metricTensor_cont.mono hcarrier₂
-  have hmetric := tendsto_metricDiffSq_of_metricTensor_continuous
+  have hmetric := Geometry.Metric.Family.tendsto_metricDiffSq_of_metricTensor_continuous
     S₁.base.metric S₂.base.metric hg₁ hg₂ (left_mem_Icc.mpr hab.le) hinit x
   have hmetric' := hmetric.mono_left (nhdsWithin_mono a Ioo_subset_Icc_self)
   have hrm₁ : tensor0SFamilyContinuousOnSet 4 (Icc a b)

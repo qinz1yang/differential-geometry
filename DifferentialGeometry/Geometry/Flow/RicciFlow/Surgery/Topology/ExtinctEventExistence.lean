@@ -121,7 +121,7 @@ private def extinctionHistory_initial {P Q : OrientedThreeStage.{u}} {g : P.Metr
     (hm : E.incoming.flow.base.metric 0 = g) :
     InitialIdentification P g (extinctionHistory hs E).toHistory := by
   refine ⟨Diffeomorph.refl ThreeModel P.Carrier ∞,
-    preservesTangentOrientation_refl P.orientation, ?_⟩
+    Topology.ThreeManifold.preservesTangentOrientation_refl P.orientation, ?_⟩
   intro x v w
   change (E.incoming.flow.base.metric 0).inner x
     (mfderiv ThreeModel ThreeModel (id : P.Carrier → P.Carrier) x v)
@@ -164,13 +164,13 @@ attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
 private abbrev standardNeckFrameEquiv
     (hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-      (Subtype.val : ThreeBall → ThreeSpace) 0))
+      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0))
     (hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
       (standardNeckCapping.cap standardNeckBoundaryFalse) 0)) :
     EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ]
       TangentSpace ThreeModel (standardNeckCapping.cap standardNeckBoundaryFalse 0) :=
   (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-      (Subtype.val : ThreeBall → ThreeSpace) 0).toLinearMap hi).symm.trans
+      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm.trans
     (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
       (standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj)
 
@@ -181,7 +181,7 @@ private abbrev standardNeckAmbientDeriv :
 
 private theorem standardNeckCapBoundaryFrame_not_pos
     (hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-      (Subtype.val : ThreeBall → ThreeSpace) 0))
+      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0))
     (hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
       (standardNeckCapping.cap standardNeckBoundaryFalse) 0)) :
     ¬ 0 < sphereOutwardDeterminant 3 (standardNeckCapFun false 0)

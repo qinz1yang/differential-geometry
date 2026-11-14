@@ -109,7 +109,7 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
   have hΘ1 : Θ < 1 := max_lt hθ₀ one_pos
   have hcorex := exists_far_window_cylinder_close hΘ0 hΘ1 r (half_pos hη) hL
   obtain ⟨εc, hεc, D₁, hD₁, hcore⟩ := hcorex
-  refine ⟨max D₁ (standardCapL + L + 2), lt_of_lt_of_le hD₁ (le_max_left _ _), ?_⟩
+  refine ⟨max D₁ (Neck.StandardCap.standardCapL + L + 2), lt_of_lt_of_le hD₁ (le_max_left _ _), ?_⟩
   intro P₀ g₀ Ctime Dw θw hDw hθw
   have hHIx := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
   obtain ⟨a₀, ha₀, hHI⟩ := hHIx
@@ -200,7 +200,7 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
     splicePost_rescaled_interval_C12X hq hτ hts
   apply lt_of_le_of_lt ?_ (half_lt_self hη)
   exact splicePost_band_transfer r hq hτ1 hσ2 hσabs
-    (StandardCap.pointedInitialRotation d.x.val)
+    (Neck.StandardCap.pointedInitialRotation d.x.val)
     Sv.Ψ Sv.Ψ_diffeo _ (H.toHistory.backwardSurvivorDomain_inclusion_isLocalDiffeomorph
       (hfirst := Sv.hle) (hnext := d.hl) (Sv.first_le.trans d.j.castSucc_lt_succ.le))
     (fun v => (Ξ v).val) hΞ' _ _ (Sv.metric_post P P' hτ') f hf hform hcl1

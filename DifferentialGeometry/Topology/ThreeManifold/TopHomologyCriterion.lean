@@ -134,18 +134,18 @@ theorem hasTopHomologyDegreeFunctional_of_noncompactPoincareDuality_of_simplyCon
     (h : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M)) :
     HasTopHomologyDegreeFunctional M :=
   hasTopHomologyDegreeFunctional_of_punctured_subsingleton_two x₀
-    (subsingleton_integralHomology_compl_singleton_two_of_noncompactPoincareDuality_of_simplyConnected
+    (ThreeManifold.subsingleton_integralHomology_compl_singleton_two_of_noncompactPoincareDuality_of_simplyConnected
       x₀ h)
 
 theorem nonempty_linearEquiv_int_of_noncompactPoincareDuality_of_noncompactVanishing
     [ConnectedSpace M] [T2Space M] [CompactSpace M] [SimplyConnectedSpace M]
     (x₀ : M) (h : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
-    (hv : noncompactThreeManifoldTopHomologyVanishing.{u}) :
+    (hv : ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u}) :
     Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ) :=
   nonempty_linearEquiv_int_of_punctured_subsingleton x₀
-    (subsingleton_integralHomology_compl_singleton_two_of_noncompactPoincareDuality_of_simplyConnected
+    (ThreeManifold.subsingleton_integralHomology_compl_singleton_two_of_noncompactPoincareDuality_of_simplyConnected
       x₀ h)
-    (subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
+    (ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
       hv x₀)
 
 omit [IsManifold ThreeModel ∞ M] in
@@ -225,7 +225,7 @@ def ClosedThreeManifoldTopHomologyDegreeInput : Prop :=
     [T2Space M] [CompactSpace M] [ConnectedSpace M], HasTopHomologyDegreeFunctional M
 
 def ClosedThreeManifoldInfiniteCyclicTopHomologyFrontier : Prop :=
-  noncompactThreeManifoldTopHomologyVanishing.{u} ∧
+  ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u} ∧
     ClosedThreeManifoldTopHomologyDegreeInput.{u}
 
 theorem closedThreeManifoldTopHomologyDegreeInput_of_forall_nonempty_linearEquiv_int
@@ -243,7 +243,7 @@ theorem nonempty_linearEquiv_int_of_closedThreeManifoldInfiniteCyclicTopHomology
     [T2Space M] [CompactSpace M] [ConnectedSpace M] (x₀ : M) :
     Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ) :=
   (nonempty_linearEquiv_int_iff_hasTopHomologyDegreeFunctional (M := M) x₀
-    (subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
+    (ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
       h.1 x₀)).mpr (h.2 M)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

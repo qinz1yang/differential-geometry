@@ -22,7 +22,7 @@ namespace CheegerGromovCompactness
 
 open scoped Manifold ContDiff _root_.Topology BigOperators
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow (iterCov_realizes)
+open DifferentialGeometry.Geometry.Metric.Convergence (iterCov_realizes)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

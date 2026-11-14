@@ -26,7 +26,7 @@ theorem PartialStandardSolution.exists_strict_extension_of_closed_restart
     (hlifetime : S.lifetime = ENNReal.ofReal T)
     (G H : ℝ → SmoothRiemannianMetric (𝓡 3) StandardClosedRestart.E3)
     (hagree : ∀ t ∈ Ico 0 T, G t = S.metric t)
-    (hGinitial : G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric)
+    (hGinitial : G 0 = Geometry.Neck.StandardCap.metric)
     (hGcomplete : ∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t))
     (hGjets :
       ∀ (r : ℕ) (x₀ : StandardClosedRestart.E3) (i j : Fin (Module.finrank ℝ StandardClosedRestart.E3)),
@@ -77,13 +77,13 @@ theorem PartialStandardSolution.exists_strict_extension_of_closed_restart
   have hsum : 0 < T + τ := add_pos hT hτ
   have hregular := gluedFamily_closed_regularity
     G H T τ hT hτ hHzero hGjets hHjets hGright hGend hHinterior
-  have hCartesian := cartesian_contDiffOn_of_chartGram
+  have hCartesian := Geometry.Metric.Family.cartesian_contDiffOn_of_chartGram
     F (Icc 0 (T + τ)) hregular.2.1
   have hleftSlice (t : ℝ) (ht : t < T) : F t = G t :=
     gluedFamily_of_lt G H T ht
   have hrightSlice (t : ℝ) (ht : T ≤ t) : F t = H (t - T) :=
     gluedFamily_of_ge G H T ht
-  have hFzero : F 0 = DifferentialGeometry.RicciFlow.StandardCap.metric :=
+  have hFzero : F 0 = Geometry.Neck.StandardCap.metric :=
     (hleftSlice 0 hT).trans hGinitial
   have hFcomplete :
       ∀ t ∈ Icc 0 (T + τ), RiemannianMetricComplete (F t) := by

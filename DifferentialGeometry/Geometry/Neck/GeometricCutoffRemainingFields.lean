@@ -60,7 +60,6 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.Geometry.Neck
 
 theorem isSmoothEmbedding_opens_inclusion {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

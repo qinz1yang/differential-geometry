@@ -41,7 +41,7 @@ theorem exists_cap_inner_boundary_graph_at_neck_crossing_tolerance :
               (∀ z, (z, f z) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
               (∀ z, nk.map (z, f z) = cap.tubeMap (eta z, 0)) ∧
               frontier cap.core.carrier = range (fun z : Sphere 2 => nk.map (z, f z)) := by
-  obtain ⟨eta, heta, hgraph⟩ := exists_spatial_neck_level_graph_tolerance.{u}
+  obtain ⟨eta, heta, hgraph⟩ := Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ _ D S epsc C1 C2 t x p witness hchart cap depth htag nk u v a ha hcross
   obtain ⟨q, tube, hmap⟩ := hchart cap depth htag

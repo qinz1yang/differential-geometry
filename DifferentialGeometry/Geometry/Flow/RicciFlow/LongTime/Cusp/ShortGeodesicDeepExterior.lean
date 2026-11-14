@@ -29,7 +29,7 @@ theorem exists_ball_of_isCompact {H : FiniteVolumeHyperbolicModel.{u}} {S : Set 
   have hmono : Monotone B := fun m n h =>
     riemannianBallOf_mono _ _ (Nat.cast_le.mpr h)
   obtain ⟨n, hn⟩ := hS.elim_directed_cover B
-    (fun n => isOpen_riemannianBallOf H.metric H.basepoint (n : ℝ)) hcover hmono.directed_le
+    (fun n => Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (n : ℝ)) hcover hmono.directed_le
   refine ⟨(n : ℝ) + 1, by positivity, hn.trans ?_⟩
   exact riemannianBallOf_mono _ _ (by linarith)
 

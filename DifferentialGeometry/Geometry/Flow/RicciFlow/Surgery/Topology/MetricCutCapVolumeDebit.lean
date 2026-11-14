@@ -104,7 +104,7 @@ theorem MetricCutCapEvent.exists_compact_volume_debit_of_finiteFullPreparedMetri
         S / 2 ≤ metricScalarAt E.terminal.metric ((d₀ b.val.1).offsetPoint
           (cuttingSign_sq b.val.2))) →
       (∀ i, precision i ≤ Real.pi /
-        (8 * (riemannianVolumeMeasure (𝓡 3) ThreeSpace metric
+        (8 * (riemannianVolumeMeasure (𝓡 3) ThreeSpace StandardCap.metric
           {x | ‖x‖ ≤ transitionEnd}).toReal + 1)) →
       ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
         riemannianVolumeMeasure ThreeModel

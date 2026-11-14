@@ -183,7 +183,7 @@ theorem exists_separated_dist_gt_of_reference_ray [NoncompactSpace N] [ProperSpa
     rwa [hcenter]
   obtain ⟨B, U, hB, hU, hBop, hUop, hBU, hcover, hBfr, hUfr,
     _hBcl, _hUcl, _hcomponents, hn, hpos⟩ :=
-    bicollar_complement_components_of_homotopic_disjoint phi hphi ρ hρ havoidPhi
+    Topology.SphereSeparation.bicollar_complement_components_of_homotopic_disjoint phi hphi ρ hρ havoidPhi
   rw [hcenter] at hcover hBfr hUfr
   have hnegative : ∀ z : spatialNeckBuffer epsilon, z.val.2 < 0 → W.embedding z ∈ B := by
     intro z hz

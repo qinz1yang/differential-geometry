@@ -43,18 +43,18 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a
 
 theorem metricDerivNorm_window_lt {i : ℕ} (hi : i ≤ m) (x : standardCapWindow D)
     (hx : ‖x.val‖ < D) :
-    metricDerivNorm i S.witness.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) x < ε := by
+    metricDerivNorm i S.witness.windowMetric (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) x < ε := by
   have hclose := S.witness.window_closeness
   rw [standardCapMetric_eq_metric] at hclose
   obtain ⟨C, -, hC⟩ := metricDerivNorm_bddOn (isCompact_standardCapWindow_norm_le D) m
-    S.witness.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow D))
-    (StandardCap.metric.restrictOpen (standardCapWindow D))
+    S.witness.windowMetric (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
   have hbdd : BddAbove {r : ℝ | ∃ a' : ℕ, a' ≤ m ∧ ∃ y : standardCapWindow D,
       y ∈ {y : standardCapWindow D | ‖y.val‖ < D} ∧
       metricDerivNorm a' S.witness.windowMetric
-        (StandardCap.metric.restrictOpen (standardCapWindow D))
-        (StandardCap.metric.restrictOpen (standardCapWindow D)) y = r} := by
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D))
+        (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) y = r} := by
     refine ⟨C, ?_⟩
     rintro r ⟨a', ha', y, hy, rfl⟩
     exact hC a' ha' y (show ‖y.val‖ ≤ D from le_of_lt hy)
@@ -115,7 +115,7 @@ theorem exists_presentedStaticCap_window_curvature_bounds :
   have h0 : (0 : ℝ) ∈ Icc 0 0 := ⟨le_rfl, le_rfl⟩
   have hsmall : ∀ i ≤ 4, metricDerivNorm i S.witness.windowMetric
       ((S₀.val.metric 0).restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ δ := by
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ δ := by
     intro i hi
     rw [S₀.val.initial]
     exact ((S.metricDerivNorm_window_lt (hi.trans hm) x hx).trans_le hε).le

@@ -43,9 +43,9 @@ theorem not_regularCrossing_window_tip {j : Fin H.eventCount}
   have hb := (H.event j).transition.trace.capping.boundary_eq b.1
     (((H.event j).transition.trace.capping.attaching b.1).symm ζ)
   rw [Homeomorph.apply_symm_apply] at hb
-  have hkk : sphereToThreeBall (((H.event j).transition.trace.capping.attaching b.1).symm ζ) =
+  have hkk : Topology.Manifold.sphereToThreeBall (((H.event j).transition.trace.capping.attaching b.1).symm ζ) =
       k := ((H.event j).transition.trace.capping.capEmbedding b.1).injective (hb.trans hζ)
-  have hnorm : ‖(sphereToThreeBall
+  have hnorm : ‖(Topology.Manifold.sphereToThreeBall
       (((H.event j).transition.trace.capping.attaching b.1).symm ζ)).1‖ = 1 :=
     mem_sphere_zero_iff_norm.mp
       (((H.event j).transition.trace.capping.attaching b.1).symm ζ).2

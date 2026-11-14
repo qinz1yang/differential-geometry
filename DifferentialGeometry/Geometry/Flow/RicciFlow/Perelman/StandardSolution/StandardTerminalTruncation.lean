@@ -25,16 +25,16 @@ private local instance (U : Opens StandardTerminalTruncation.E3) : SigmaCompactS
 private theorem intrinsic_bound_on_ambient (k : ℕ) (ell B A : ℝ)
     (hA : ∀ (U : Opens StandardTerminalTruncation.E3) (g : SmoothRiemannianMetric (𝓡 3) U) (q : U),
       (∀ v : TangentSpace (𝓡 3) q,
-        ell * (DifferentialGeometry.RicciFlow.StandardCap.metric.restrictOpen U).inner q v v ≤ g.inner q v v) →
+        ell * (Geometry.Neck.StandardCap.metric.restrictOpen U).inner q v v ≤ g.inner q v v) →
       (∀ j ≤ k + 2, metricDerivNorm j g
-        (DifferentialGeometry.RicciFlow.StandardCap.metric.restrictOpen U)
-        (DifferentialGeometry.RicciFlow.StandardCap.metric.restrictOpen U) q ≤ B) →
+        (Geometry.Neck.StandardCap.metric.restrictOpen U)
+        (Geometry.Neck.StandardCap.metric.restrictOpen U) q ≤ B) →
       Real.sqrt (normSq0S g q (4 + k) (iterCov g 4 (metricRm04 g) k q)) ≤ A)
     (g : SmoothRiemannianMetric (𝓡 3) StandardTerminalTruncation.E3)
     (hlow : ∀ (x : StandardTerminalTruncation.E3) (v : TangentSpace (𝓡 3) x),
-      ell * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤ g.inner x v v)
+      ell * Geometry.Neck.StandardCap.metric.inner x v v ≤ g.inner x v v)
     (hb : ∀ j ≤ k + 2, ∀ x : StandardTerminalTruncation.E3, metricDerivNorm j g
-      DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ B)
+      Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ B)
     (x : StandardTerminalTruncation.E3) :
     Real.sqrt (normSq0S g x (4 + k) (iterCov g 4 (metricRm04 g) k x)) ≤ A := by
   let U : Opens StandardTerminalTruncation.E3 := ⊤
@@ -42,8 +42,8 @@ private theorem intrinsic_bound_on_ambient (k : ℕ) (ell B A : ℝ)
   let gU := g.restrictOpen U
   have hh := hA U gU q
     (fun v => hlow x v)
-    (fun j hj => (metricDerivNorm_restrictOpen g DifferentialGeometry.RicciFlow.StandardCap.metric
-      DifferentialGeometry.RicciFlow.StandardCap.metric U j q).le.trans (hb j hj x))
+    (fun j hj => (metricDerivNorm_restrictOpen g Geometry.Neck.StandardCap.metric
+      Geometry.Neck.StandardCap.metric U j q).le.trans (hb j hj x))
   have he := normSq_iterCov_metricRm04_of_metric_isometry_on_open
     gU g (⊤ : Opens U) (Subtype.val : U → StandardTerminalTruncation.E3)
     (contMDiff_subtype_val.contMDiffOn)
@@ -61,13 +61,13 @@ theorem standard_uniform_terminal_truncation_jets :
         ENNReal.ofReal T ≤ S.lifetime →
         ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalTruncation.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric ∧
+          G 0 = Geometry.Neck.StandardCap.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.RicciFlow.StandardCap.metric (G t) Λ) ∧
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
           (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalTruncation.E3,
-            metricCovDerivNorm N (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
+            metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
           (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalTruncation.E3,
-            metricDerivNorm N (G s) (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
+            metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
           (∀ (r : ℕ) (x₀ : StandardTerminalTruncation.E3) (i j : Fin (Module.finrank ℝ StandardTerminalTruncation.E3)),
             ContinuousOn
               (fun p : ℝ × StandardTerminalTruncation.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
@@ -83,25 +83,25 @@ theorem standard_uniform_terminal_truncation_jets :
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Icc 0 T) t) ∧
           (∀ (R : ℝ) (hR : 2 < R),
-            RiemannianMetricComplete (metricTruncation (G T) R hR) ∧
+            RiemannianMetricComplete (Geometry.Neck.StandardCap.metricTruncation (G T) R hR) ∧
             (∀ (x : StandardTerminalTruncation.E3) (v : TangentSpace (𝓡 3) x),
-              ell * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤
-                (metricTruncation (G T) R hR).inner x v v) ∧
+              ell * Geometry.Neck.StandardCap.metric.inner x v v ≤
+                (Geometry.Neck.StandardCap.metricTruncation (G T) R hR).inner x v v) ∧
             (∀ (x : StandardTerminalTruncation.E3), ‖x‖ ≤ R - 2 → ∀ (v w : TangentSpace (𝓡 3) x),
-              (metricTruncation (G T) R hR).inner x v w = (G T).inner x v w) ∧
+              (Geometry.Neck.StandardCap.metricTruncation (G T) R hR).inner x v w = (G T).inner x v w) ∧
             (∀ (x : StandardTerminalTruncation.E3), R - 1 ≤ ‖x‖ → ∀ (v w : TangentSpace (𝓡 3) x),
-              (metricTruncation (G T) R hR).inner x v w =
-                DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v w)) ∧
+              (Geometry.Neck.StandardCap.metricTruncation (G T) R hR).inner x v w =
+                Geometry.Neck.StandardCap.metric.inner x v w)) ∧
           ∀ (R : ℝ) (hR : 2 < R), transitionEnd + 4 ≤ R →
             (∀ N j : ℕ, j ≤ N → ∀ x : StandardTerminalTruncation.E3,
-              metricDerivNorm j (metricTruncation (G T) R hR)
-                DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ D N) ∧
+              metricDerivNorm j (Geometry.Neck.StandardCap.metricTruncation (G T) R hR)
+                Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ D N) ∧
             (∀ k : ℕ, ∀ x : StandardTerminalTruncation.E3,
-              Real.sqrt (normSq0S (metricTruncation (G T) R hR) x (4 + k)
-                (iterCov (metricTruncation (G T) R hR) 4
-                  (metricRm04 (metricTruncation (G T) R hR)) k x)) ≤ A k) := by
+              Real.sqrt (normSq0S (Geometry.Neck.StandardCap.metricTruncation (G T) R hR) x (4 + k)
+                (iterCov (Geometry.Neck.StandardCap.metricTruncation (G T) R hR) 4
+                  (metricRm04 (Geometry.Neck.StandardCap.metricTruncation (G T) R hR)) k x)) ≤ A k) := by
   obtain ⟨α, hα, Λ, hΛ, C, L, hC, hL, hs⟩ := standard_uniform_smooth_terminal_families
-  choose κ hκ hκbound using exists_uniform_metricTruncation_derivative_bound
+  choose κ hκ hκbound using Geometry.Neck.StandardCap.exists_uniform_metricTruncation_derivative_bound
   let Q : ℕ → ℝ := fun N => ∑ j ∈ Finset.range (N + 1), L j * α
   have hQ (N : ℕ) : 0 ≤ Q N := Finset.sum_nonneg (fun j _ => mul_nonneg (hL j) hα.le)
   let D : ℕ → ℝ := fun N => κ N * Q N
@@ -115,31 +115,31 @@ theorem standard_uniform_terminal_truncation_jets :
   intro S T hT hTα hTS
   obtain ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed⟩ := hs S T hT hTα hTS
   have hlower (x : StandardTerminalTruncation.E3) (v : TangentSpace (𝓡 3) x) :
-      Λ⁻¹ * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤ (G T).inner x v v :=
+      Λ⁻¹ * Geometry.Neck.StandardCap.metric.inner x v v ≤ (G T).inner x v v :=
     ((he T ⟨hT.le, le_rfl⟩).2 x (mem_univ x) v).1
   have htruncLower (R : ℝ) (hR : 2 < R) (x : StandardTerminalTruncation.E3) (v : TangentSpace (𝓡 3) x) :
-      ell * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤
-        (metricTruncation (G T) R hR).inner x v v :=
-    metricTruncation_lower (G T) R hR Λ⁻¹ hlower x v
+      ell * Geometry.Neck.StandardCap.metric.inner x v v ≤
+        (Geometry.Neck.StandardCap.metricTruncation (G T) R hR).inner x v v :=
+    Geometry.Neck.StandardCap.metricTruncation_lower (G T) R hR Λ⁻¹ hlower x v
   have hinput (N j : ℕ) (hjN : j ≤ N) (x : StandardTerminalTruncation.E3) :
-      metricDerivNorm j (G T) DifferentialGeometry.RicciFlow.StandardCap.metric
-        DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ Q N := by
+      metricDerivNorm j (G T) Geometry.Neck.StandardCap.metric
+        Geometry.Neck.StandardCap.metric x ≤ Q N := by
     have hh := hLip j T ⟨hT.le, le_rfl⟩ 0 ⟨le_rfl, hT.le⟩ x
     rw [hzero, sub_zero, abs_of_nonneg hT.le] at hh
     exact hh.trans ((mul_le_mul_of_nonneg_left hTα (hL j)).trans
       (Finset.single_le_sum (s := Finset.range (N + 1)) (a := j) (f := fun i => L i * α)
         (fun i _ => mul_nonneg (hL i) hα.le) (Finset.mem_range.mpr (by omega))))
   exact ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed,
-    fun R hR => ⟨metricTruncation_complete (G T) R hR Λ⁻¹
+    fun R hR => ⟨Geometry.Neck.StandardCap.metricTruncation_complete (G T) R hR Λ⁻¹
         (inv_pos.mpr (zero_lt_one.trans_le hΛ)) hlower,
       htruncLower R hR,
-      fun _ hx v w => metricTruncation_inner_core (G T) R hR hx v w,
-      fun _ hx v w => metricTruncation_inner_end (G T) R hR hx v w⟩,
+      fun _ hx v w => Geometry.Neck.StandardCap.metricTruncation_inner_core (G T) R hR hx v w,
+      fun _ hx v w => Geometry.Neck.StandardCap.metricTruncation_inner_end (G T) R hR hx v w⟩,
     fun R hR hlarge => by
       have hb (N j : ℕ) (hjN : j ≤ N) (x : StandardTerminalTruncation.E3) :
-          metricDerivNorm j (metricTruncation (G T) R hR)
-            DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ D N :=
+          metricDerivNorm j (Geometry.Neck.StandardCap.metricTruncation (G T) R hR)
+            Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ D N :=
         hκbound N (G T) R hR hlarge (Q N) (hQ N) (hinput N) j hjN x
       exact ⟨hb, fun k x => intrinsic_bound_on_ambient k ell (D (k + 2)) (A k) (hAbound k)
-        (metricTruncation (G T) R hR) (htruncLower R hR) (hb (k + 2)) x⟩⟩
+        (Geometry.Neck.StandardCap.metricTruncation (G T) R hR) (htruncLower R hR) (hb (k + 2)) x⟩⟩
 end DifferentialGeometry.RicciFlow

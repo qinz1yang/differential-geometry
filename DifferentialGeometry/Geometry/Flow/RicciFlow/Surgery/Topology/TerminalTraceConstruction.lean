@@ -54,7 +54,7 @@ private theorem exists_backwardPointTrace_of_crossing_time_lower_bound
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -124,7 +124,7 @@ theorem ObservedHistory.exists_backwardPointTrace_to_terminal_of_cap_scalar_lowe
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -156,7 +156,7 @@ theorem ObservedHistory.exists_backwardPointTrace_to_terminal_on_time_window
     (hOld : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -187,7 +187,7 @@ theorem ObservedHistory.exists_backwardPointTrace_to_terminal_of_scalar_le_three
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -222,7 +222,7 @@ theorem ObservedHistory.exists_backwardPointTrace_on_window_of_scalar_le_three_h
     (hOld : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -251,7 +251,7 @@ theorem exists_backwardPointTrace_or_cap (H : ObservedHistory.{u})
     Nonempty (BackwardPointTrace H first last hle endpoint) ∨
       ∃ (j : Fin H.eventCount) (_ : first ≤ j.castSucc) (hl : j.succ ≤ last)
         (A : BackwardPointTrace H j.succ last hl endpoint)
-        (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) =
             Sum.inl (A.point j.succ le_rfl hl) := by
@@ -349,13 +349,13 @@ theorem exists_backwardPointTrace_or_recent_presented_cap_on_time_window
       ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed D m ε b)
     (hcap : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc,
       ∀ hl : j.succ ≤ last,
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         (S j hf hl b).neck.scale / 2 ≤
           metricScalarAt (S j hf hl b).witness.metric ((S j hf hl b).witness.cap z)) :
     Nonempty (BackwardPointTrace H first last hle x.val) ∨
       ∃ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last)
         (A : BackwardPointTrace H j.succ last hl x.val)
-        (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) =
             Sum.inl (A.point j.succ le_rfl hl) ∧
@@ -416,13 +416,13 @@ theorem exists_backwardPointTrace_or_recent_presented_cap_of_incoming_slab
       ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed D m ε b)
     (hcap : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc,
       ∀ hl : j.succ ≤ last,
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         (S j hf hl b).neck.scale / 2 ≤
           metricScalarAt (S j hf hl b).witness.metric ((S j hf hl b).witness.cap z)) :
     Nonempty (BackwardPointTrace H first last hle x.val) ∨
       ∃ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last)
         (A : BackwardPointTrace H j.succ last hl x.val)
-        (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) =
             Sum.inl (A.point j.succ le_rfl hl) ∧
@@ -457,14 +457,14 @@ theorem exists_backwardPointTrace_or_recent_presented_cap
       ∀ b : (H.event j).RetainedBoundaryIndex, (H.event j).PresentedStaticCap fixed D m ε b)
     (hcap : ∀ j : Fin H.eventCount, ∀ hf : first.castSucc ≤ j.castSucc,
       ∀ hl : j.succ ≤ i.castSucc,
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         (S j hf hl b).neck.scale / 2 ≤
           metricScalarAt (S j hf hl b).witness.metric ((S j hf hl b).witness.cap z)) :
     Nonempty (BackwardPointTrace H first.castSucc i.castSucc hle x.val) ∨
       ∃ (j : Fin H.eventCount) (hf : first.castSucc ≤ j.castSucc)
         (hl : j.succ ≤ i.castSucc)
         (A : BackwardPointTrace H j.succ i.castSucc hl x.val)
-        (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+        (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) =
             Sum.inl (A.point j.succ le_rfl hl) ∧
@@ -540,7 +540,7 @@ private theorem ObservedHistory.exists_backwardPointTrace_of_scalar_deriv_nonneg
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -569,7 +569,7 @@ theorem ObservedHistory.exists_backwardPointTrace_scalar_bound_of_scalar_deriv_n
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →

@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 
@@ -29,12 +28,12 @@ theorem isSmoothEmbedding_phi (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => φ x) := by
   refine DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv
     (f := fun x : U => φ x) ?_ ?_ ?_ rfl
-  · exact contMDiff_restrict φ U hF
+  · exact Geometry.Metric.Pullback.contMDiff_restrict φ U hF
   · intro x y hxy
     exact Subtype.ext (hφinj x.2 y.2 hxy)
   · intro x v w hvw
     exact hinj x x.2 (by
-      rw [← mfderiv_comp_val φ U hF x v, ← mfderiv_comp_val φ U hF x w]
+      rw [← Geometry.Metric.Pullback.mfderiv_comp_val φ U hF x v, ← Geometry.Metric.Pullback.mfderiv_comp_val φ U hF x w]
       exact hvw)
 
 theorem localFlow_package (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
@@ -66,7 +65,7 @@ theorem localFlow_package (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   refine ⟨D, S', hS', hreg, ?_, ?_⟩
   · intro x₀ i j
     refine chartGramMatrix_joint_contMDiffOn_of_pullback G.base.metric (Icc t (2 * t)) hjoint
-      S'.base.metric (fun x : U => φ x) (contMDiff_restrict φ U hF) ?_ x₀ i j
+      S'.base.metric (fun x : U => φ x) (Geometry.Metric.Pullback.contMDiff_restrict φ U hF) ?_ x₀ i j
     intro r _ x u v
     rw [hmet r]
     simp only [pullbackRestrict, SmoothRiemannianMetric.pullbackOfImmersion_inner]

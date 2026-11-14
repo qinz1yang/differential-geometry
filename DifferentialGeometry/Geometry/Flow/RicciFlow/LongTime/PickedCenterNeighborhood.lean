@@ -295,7 +295,7 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter_hg
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, hQB, hD₂, hcore⟩ :=
     Topology.ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_pickedCenter_guarded (C1 := C1) (C2 := C2)

@@ -65,7 +65,7 @@ theorem exists_lateCutFamily_of_bufferedPersistentCores_and_noncore_points {P : 
             ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i).Carrier ≠ ∅ →
         Nonempty (NearlyCuspidalBoundary
           ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i)
-          (cutMetric ((slices j).componentMetric C)
+          (Metric.Pullback.cutMetric ((slices j).componentMetric C)
             (realDec (B.restart T hT) base level two_le slices htimes hball j C) i) (K + 4) w))
     (hNC : ∀ (T : ℝ) (hT : B.start ≤ T) (level : ℕ → ℝ) (two_le : ∀ j, 2 ≤ level j)
       (hball : ∀ j, ⌈(B.restart T hT).start⌉₊ ≤ j → ∀ i (q : Fin (base i).count) (p : CuspHalfSpace),
@@ -101,7 +101,7 @@ theorem exists_lateCutFamily_of_bufferedPersistentCores_and_noncore_points {P : 
         ∀ p : ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i).Carrier,
           ENNReal.ofReal 10 <
             distanceToBoundary ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i)
-              (cutMetric ((slices j).componentMetric C)
+              (Metric.Pullback.cutMetric ((slices j).componentMetric C)
                 (realDec (B.restart T hT) base level two_le slices htimes hball j C) i) p →
           ((cutPieceMap (realDec (B.restart T hT) base level two_le slices htimes hball j C) i p).val :
               (slices j).stage.Carrier) ∉

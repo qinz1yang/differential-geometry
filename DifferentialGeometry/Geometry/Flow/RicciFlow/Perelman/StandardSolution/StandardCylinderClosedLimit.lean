@@ -76,7 +76,7 @@ theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
             cylinderPointedReference φ,
           (∀ j : ℕ, ∃ hfit : transitionEnd + ((j : ℝ) + 1) ≤ ‖x (φ j)‖,
             Φ.partialDiffeomorph j = cylinderReferenceInitialMap
-              (pointedInitialRotation (x (φ j))) ‖x (φ j)‖ ((j : ℝ) + 1) hfit) ∧
+              (Geometry.Neck.StandardCap.pointedInitialRotation (x (φ j))) ‖x (φ j)‖ ((j : ℝ) + 1) hfit) ∧
           let hsrc := standardClosedPointedMaps_sourceSigma Φ
           let htgt := standardClosedPointedMaps_targetSigma Φ
           ∃ bf : BumpFamily Φ,
@@ -87,7 +87,7 @@ theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
               ∃ hfit : transitionEnd + ((co.φ k : ℝ) + 1) ≤ ‖x ((φ ∘ co.φ) k)‖,
                 (Φ.compSubseq co.φ co.strictMono).partialDiffeomorph k =
                   cylinderReferenceInitialMap
-                    (pointedInitialRotation (x ((φ ∘ co.φ) k)))
+                    (Geometry.Neck.StandardCap.pointedInitialRotation (x ((φ ∘ co.φ) k)))
                     ‖x ((φ ∘ co.φ) k)‖ ((co.φ k : ℝ) + 1) hfit) ∧
             co.gInf 0 = cylinderReferenceMetric ∧
             Diffeomorph.pullbackMetricCross (co.gInf 0) cylinderReferenceCopy.equiv =

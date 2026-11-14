@@ -72,9 +72,9 @@ theorem compactLimit_eventually_globalizes
     rw [hsource]
     exact isCompact_univ
   have htarget : (Φ.partialDiffeomorph k).target = Set.univ :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.partialDiffeomorph_target_eq_univ_of_compact_source (Φ.partialDiffeomorph k)
+    Topology.Manifold.partialDiffeomorph_target_eq_univ_of_compact_source (Φ.partialDiffeomorph k)
       hsourceCompact ⟨L.basepoint, Φ.base_mem k⟩
-  let e := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.globalDiffeomorphOfUniv (Φ.partialDiffeomorph k) hsource htarget
+  let e := Topology.Manifold.globalDiffeomorphOfUniv (Φ.partialDiffeomorph k) hsource htarget
   refine ⟨hsource, htarget, e, ?_, ?_, ?_, e.toHomeomorph.compactSpace⟩
   · intro x
     rfl

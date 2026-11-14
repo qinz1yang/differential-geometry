@@ -92,7 +92,7 @@ theorem exists_completion_metric [T3Space N] [SecondCountableTopology N]
   have hρ'a : ∀ x, ρ' x < δ := fun x => by
     change ρ x - (-b - δ) < δ
     linarith [hKoρ x]
-  have hprof : Ghat = profileMetric (G.restrictOpen Ko) δ hδ ρ' hρ' hρ'a := by
+  have hprof : Ghat = BarrierProfile.profileMetric (G.restrictOpen Ko) δ hδ ρ' hρ' hρ'a := by
     ext x v w
     rw [hGhat, canonicalPositiveDomainMetric_inner, profileMetric_inner, hδKx x]
   refine ⟨Ghat, hCH.1, hCH.2, fun x hx => ?_, fun Γ u hu hΓ hΓρ => ?_⟩
@@ -127,7 +127,7 @@ theorem exists_completion_metric [T3Space N] [SecondCountableTopology N]
         have : ρ x - (-b - δ) = 0 := hx
         linarith
       exact (hcoll x h1.ge (hKoρ x).le).2 v hv
-    have hu' : IsMorreyDisk (profileMetric (G.restrictOpen Ko) δ hδ ρ' hρ' hρ'a) Γ u := by
+    have hu' : IsMorreyDisk (BarrierProfile.profileMetric (G.restrictOpen Ko) δ hδ ρ' hρ' hρ'a) Γ u := by
       rw [← hprof]
       exact hu
     obtain ⟨hconf, -, hgerm⟩ := hu'.profile_confinement (G.restrictOpen Ko) δ hδ ρ' hρ' hρ'a

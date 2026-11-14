@@ -51,7 +51,7 @@ theorem ball_image_volume_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), Co
       ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
         (mp t ht y) r := by
   have hnpos : 0 < (acc t)⁻¹ := inv_pos.mpr (hD.2.2.2.2.1 t ht)
-  have hS : IsOpen (riemannianBallOf Hm.metric y (r / 2)) := isOpen_riemannianBallOf Hm.metric y (r / 2)
+  have hS : IsOpen (riemannianBallOf Hm.metric y (r / 2)) := Geometry.Metric.isOpen_riemannianBallOf Hm.metric y (r / 2)
   have hSR : riemannianBallOf Hm.metric y (r / 2) ⊆ riemannianClosedBallOf Hm.metric y (r / 2) :=
     fun z hz => (show riemannianEDistOf Hm.metric y z < ENNReal.ofReal (r / 2) from hz).le
   obtain ⟨hf, hinj⟩ := bufferedMap_localDiffeo hD t ht

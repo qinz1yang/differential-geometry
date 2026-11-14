@@ -126,7 +126,7 @@ private theorem equation_closed (g : ℝ → SmoothRiemannianMetric (𝓡 3) Sta
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) (Ici 0) t) :
     ∀ t ∈ Icc 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) (Icc 0 T) t := by
-  have hCartesian := cartesian_contDiffOn_of_chartGram g (Icc 0 T) hgram
+  have hCartesian := Family.cartesian_contDiffOn_of_chartGram g (Icc 0 T) hgram
   have hRicField := DifferentialGeometry.Geometry.Curvature.ricciCont_of_joint g (Icc 0 T) hgram
   intro t ht x v w
   have hg : ContinuousOn (fun s => (g s).inner x v w) (Icc 0 T) := by
@@ -151,13 +151,13 @@ private theorem closed_seed :
         ENNReal.ofReal T ≤ S.lifetime →
         ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalRegularity.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric ∧
+          G 0 = Geometry.Neck.StandardCap.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.RicciFlow.StandardCap.metric (G t) Λ) ∧
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
           (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalRegularity.E3,
-            metricCovDerivNorm N (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
+            metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
           (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalRegularity.E3,
-            metricDerivNorm N (G s) (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
+            metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
           (∀ (r : ℕ) (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
             ContinuousOn
               (fun p : ℝ × StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
@@ -177,7 +177,7 @@ private theorem closed_seed :
       s ⟨hs.1, le_max_left _ _⟩ t ⟨ht.1, le_max_right _ _⟩ x
   obtain ⟨G, hEq, hComp, hEquiv, hCov, hLip, hJets⟩ :=
     exists_closed_terminal_family_of_reference_bounds (I := 𝓡 3) (M := StandardTerminalRegularity.E3)
-      inferInstance DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric_complete
+      inferInstance Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric_complete
       S.metric T Λ hT hΛ C L hL he hc hl
   refine ⟨G, hEq, (hEq 0 ⟨le_rfl, hT⟩).trans S.initial, hComp, hEquiv, hCov, hLip, hJets, ?_⟩
   intro t ht x v w
@@ -198,13 +198,13 @@ theorem standard_uniform_smooth_terminal_families :
         ENNReal.ofReal T ≤ S.lifetime →
         ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalRegularity.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
-          G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric ∧
+          G 0 = Geometry.Neck.StandardCap.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
-          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.RicciFlow.StandardCap.metric (G t) Λ) ∧
+          (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
           (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalRegularity.E3,
-            metricCovDerivNorm N (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
+            metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
           (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalRegularity.E3,
-            metricDerivNorm N (G s) (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
+            metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
           (∀ (r : ℕ) (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
             ContinuousOn
               (fun p : ℝ × StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)

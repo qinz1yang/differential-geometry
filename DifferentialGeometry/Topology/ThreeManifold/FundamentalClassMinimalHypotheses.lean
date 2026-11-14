@@ -45,7 +45,7 @@ theorem existsFundamentalClassAt_iff_integralRelativeConnecting_eq_zero
     (hgen : Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x)) :
     existsFundamentalClassAt o x ↔ integralRelativeConnecting 2 ({x}ᶜ : Set M) = 0 :=
   (exists_fundamentalClassAt_iff_surjective o x hgen.2).trans
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero x)
+    (Topology.absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero x)
 
 omit [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M] [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M] in
 theorem integralRelativeConnecting_eq_zero_iff_puncturedInclusion_injective (x : M) :
@@ -56,27 +56,27 @@ theorem integralRelativeConnecting_eq_zero_iff_puncturedInclusion_injective (x :
 
 omit [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M] [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M] in
 theorem integralRelativeConnecting_eq_zero_of_subsingleton_punctured (x : M)
-    (h : Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x}ᶜ : Set M) 2)) :
+    (h : Subsingleton (Topology.IntegralHomology ({x}ᶜ : Set M) 2)) :
     integralRelativeConnecting 2 ({x}ᶜ : Set M) = 0 :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.integralRelativeConnecting_eq_zero_of_subsingleton x h
+  Topology.integralRelativeConnecting_eq_zero_of_subsingleton x h
 
 theorem exists_unique_fundamentalClass_of_connecting_eq_zero_of_subsingleton_punctured
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) [ConnectedSpace M]
     (hprop : localClassRealizationLocallyConstant o) (x₀ : M)
     (hδ : integralRelativeConnecting 2 ({x₀}ᶜ : Set M) = 0)
-    (h₃ : Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x₀}ᶜ : Set M) 3)) :
-    ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    (h₃ : Subsingleton (Topology.IntegralHomology ({x₀}ᶜ : Set M) 3)) :
+    ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x :=
   exists_unique_fundamentalClass_of_surjective_and_injective o hprop x₀
-    ((DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero x₀).mpr hδ)
+    ((Topology.absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero x₀).mpr hδ)
     (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
 
 theorem exists_unique_fundamentalClass_of_connecting_eq_zero_of_localClassTransport
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) [ConnectedSpace M] (htransport : localClassTransport o)
     (x₀ : M)
     (hδ : integralRelativeConnecting 2 ({x₀}ᶜ : Set M) = 0)
-    (h₃ : Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x₀}ᶜ : Set M) 3)) :
-    ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    (h₃ : Subsingleton (Topology.IntegralHomology ({x₀}ᶜ : Set M) 3)) :
+    ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x :=
   exists_unique_fundamentalClass_of_connecting_eq_zero_of_subsingleton_punctured o
     (localClassRealizationLocallyConstant_of_localClassTransport o htransport) x₀ hδ h₃
@@ -84,20 +84,20 @@ theorem exists_unique_fundamentalClass_of_connecting_eq_zero_of_localClassTransp
 def ClosedThreeManifoldPuncturedVanishing
     (M : Type u) [TopologicalSpace M]
     (x : M) : Prop :=
-  Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x}ᶜ : Set M) 2) ∧
-    Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x}ᶜ : Set M) 3)
+  Subsingleton (Topology.IntegralHomology ({x}ᶜ : Set M) 2) ∧
+    Subsingleton (Topology.IntegralHomology ({x}ᶜ : Set M) 3)
 
 theorem exists_unique_fundamentalClass_of_puncturedVanishing_through_connecting
     {x : M} {o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M} [ConnectedSpace M]
     (h : ClosedThreeManifoldPuncturedVanishing M x) (htransport : localClassTransport o) :
-    ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ y : M,
+    ∃! z : Topology.IntegralHomology M 3, ∀ y : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y :=
   exists_unique_fundamentalClass_of_connecting_eq_zero_of_localClassTransport o htransport x
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.integralRelativeConnecting_eq_zero_of_subsingleton x h.1) h.2
+    (Topology.integralRelativeConnecting_eq_zero_of_subsingleton x h.1) h.2
 
 theorem bijective_zsmul_choose_of_euclideanStandardSimplexClassGenerator
     (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M) (x : M)
-    (h : ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ y : M,
+    (h : ∃! z : Topology.IntegralHomology M 3, ∀ y : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y)
     (hgen : euclideanStandardSimplexClassGenerator.{u})
     (hinj : Function.Injective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3)) :
@@ -112,22 +112,22 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology
 
 theorem subsingleton_integralHomology_two_compl_singleton_sphereThree (v : SphereThree) :
-    Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({v}ᶜ : Set SphereThree) 2) :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.subsingleton_integralSingularHomology_two_punctured_threeSphere v
+    Subsingleton (Topology.IntegralHomology ({v}ᶜ : Set SphereThree) 2) :=
+  Topology.subsingleton_integralSingularHomology_two_punctured_threeSphere v
 
 theorem subsingleton_integralHomology_three_compl_singleton_sphereThree (v : SphereThree) :
-    Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({v}ᶜ : Set SphereThree) 3) :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.subsingleton_integralSingularHomology_three_punctured_threeSphere v
+    Subsingleton (Topology.IntegralHomology ({v}ᶜ : Set SphereThree) 3) :=
+  Topology.subsingleton_integralSingularHomology_three_punctured_threeSphere v
 
 theorem integralRelativeConnecting_two_compl_singleton_sphereThree_eq_zero (v : SphereThree) :
     integralRelativeConnecting 2 ({v}ᶜ : Set SphereThree) = 0 :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.integralRelativeConnecting_eq_zero_of_subsingleton v
+  Topology.integralRelativeConnecting_eq_zero_of_subsingleton v
     (subsingleton_integralHomology_two_compl_singleton_sphereThree v)
 
 theorem integralRelativeConnecting_two_compl_origin_threeSpace_ne_zero :
     integralRelativeConnecting 2 ({0}ᶜ : Set DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace) ≠ 0 := fun h0 =>
-  DifferentialGeometry.RicciFlow.Surgery.Topology.not_surjective_absoluteToRelative_threeSpace_compl_origin
-    ((DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero
+  Topology.not_surjective_absoluteToRelative_threeSpace_compl_origin
+    ((Topology.absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero
       (M := DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace) (0 : DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace)).mpr h0)
 
 end DifferentialGeometry.Topology.ThreeManifold

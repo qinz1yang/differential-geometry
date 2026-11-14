@@ -56,7 +56,7 @@ theorem exists_normalizedNeck_tensor_pullback_bound
       ∀ A : Tensor0SField (I := ThreeModel) (M := M) ∞ 2,
       ∀ r ≤ k, ∀ x ∈ neckClosedTest δ,
         tensor02CovDerivNormWith r
-          (pullbackTensor02FieldCross N.cylindricalChart.chart
+          (Geometry.Metric.Convergence.pullbackTensor02FieldCross N.cylindricalChart.chart
             (restrictOpen0S 2 (V := N.cylindricalChart.target) A))
           (roundCylinderMetric.restrictOpen (neckBuffer δ))
           (roundCylinderMetric.restrictOpen (neckBuffer δ)) x ≤
@@ -82,15 +82,15 @@ theorem exists_normalizedNeck_tensor_pullback_bound
     rw [heq]
     exact hjets
   obtain ⟨hequiv, hjet⟩ := hcontrol U hU gP gC N.scale N.scale_pos hlo hhi hscaled
-  let Ap := pullbackTensor02FieldCross Φ (restrictOpen0S 2 (V := V) A)
+  let Ap := Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (restrictOpen0S 2 (V := V) A)
   have hbound := hcompare U hU gP gC hequiv hjet Ap r hr x (hKU hx)
   have hnat (j : ℕ) : tensor02CovDerivNormWith j Ap gP gP x =
       tensor02CovDerivNormWith j A h h (N.chart x) := by
     let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
-    have hpull := tensor02CovDerivNormWith_pullbackTensor02FieldCross
+    have hpull := Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross
       (h.restrictOpen V) (h.restrictOpen V) Φ (restrictOpen0S 2 (V := V) A) j x
-    have hrest := tensor02CovDerivNormWith_restrictOpen0S V h h A j (Φ x)
+    have hrest := Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S V h h A j (Φ x)
     exact hpull.trans (hrest.trans (congrArg (fun y => tensor02CovDerivNormWith j A h h y)
       (N.cylindricalChart_chart_apply x)))
   exact hbound.trans_eq (congrArg (fun a => D * a)
@@ -112,7 +112,7 @@ def tensorPullback
     Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
   let V := N.cylindricalChart.target
   let Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, ThreeModel⟯ V := N.cylindricalChart.chart
-  pullbackTensor02FieldCross Φ (restrictOpen0S 2 (V := V) A)
+  Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (restrictOpen0S 2 (V := V) A)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem tensorPullback_apply
@@ -129,7 +129,7 @@ theorem tensorPullback_apply
   have hd : mfderiv NeckCylinderModel ThreeModel Φ z =
       mfderiv NeckCylinderModel ThreeModel N.chart z := by
     rw [← DifferentialGeometry.mfderiv_subtypeVal_comp, hmap]
-  have hp := pullbackTensor02FieldCross_apply Φ (restrictOpen0S 2 (V := V) A) z w
+  have hp := Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Φ (restrictOpen0S 2 (V := V) A) z w
   have he : A (Φ z).1 (fun j => mfderiv NeckCylinderModel ThreeModel Φ z (w j)) =
       A (N.chart z) (fun j => mfderiv NeckCylinderModel ThreeModel N.chart z (w j)) := by
     have hslots := congrArg (fun d : (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] ThreeSpace =>

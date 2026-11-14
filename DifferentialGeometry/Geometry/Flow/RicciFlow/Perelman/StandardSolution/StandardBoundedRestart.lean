@@ -43,11 +43,11 @@ theorem standard_closed_restart_extension_of_curvature_bound
   obtain ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed⟩ :=
     hfamily S htime.symm.le hRm
   have hlow (x : StandardBoundedRestart.E3) (v : TangentSpace (𝓡 3) x) :
-      Λ⁻¹ * DifferentialGeometry.RicciFlow.StandardCap.metric.inner x v v ≤ (G T).inner x v v :=
+      Λ⁻¹ * Geometry.Neck.StandardCap.metric.inner x v v ≤ (G T).inner x v v :=
     ((he T ⟨hT.le, le_rfl⟩).2 x (mem_univ x) v).1
   have hdiff (k : ℕ) (x : StandardBoundedRestart.E3) :
       DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm k (G T)
-        DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ D k := by
+        Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric x ≤ D k := by
     have hh := hLip k T ⟨hT.le, le_rfl⟩ 0 ⟨le_rfl, hT.le⟩ x
     simpa only [D, hzero, sub_zero, abs_of_nonneg hT.le] using hh
   let north : S3 := ⟨EuclideanSpace.single 0 1, by simp⟩

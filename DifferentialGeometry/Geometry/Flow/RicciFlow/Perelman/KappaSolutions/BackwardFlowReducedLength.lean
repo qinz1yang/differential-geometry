@@ -143,7 +143,7 @@ private theorem eventually_sqrt_redLength_spatial_bound
       _ ≤ Real.exp (3 * B * (T - 1)) * (2 * P.metric.inner z v v) :=
         mul_le_mul_of_nonneg_left hquad (Real.exp_pos _).le
       _ = _ := by rw [hL2]; ring
-  have hd := edistOf_map_le_of_metric_upper_on_buffered_ball P.metric g
+  have hd := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball P.metric g
     (Phi.partialDiffeomorph i) P.basepoint x y hR (by linarith) hL (hN i hi).1 hupper hx hy
   have hreal := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
     (riemannianEDistOf_ne_top P.metric x y)) hd

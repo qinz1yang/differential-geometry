@@ -101,7 +101,7 @@ def CapWindowClause (Hp : AnalyticSurgeryProfile F δ) : Prop :=
       (∀ i hi b, linkedCanonicalWindow ((records i hi).static b)) →
     ∀ (j : Fin (sliceHistoryR F s).eventCount)
       (hj : T₀ - θ ≤ (sliceHistoryR F s).time j.succ)
-      (b : ((sliceHistoryR F s).toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+      (b : ((sliceHistoryR F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
       ∃ x : standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
         ((records j hj).static b).window x =
           ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z)

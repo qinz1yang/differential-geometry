@@ -33,7 +33,7 @@ theorem boundary_immersion_of_profile_metric
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
     let δ : M → ℝ := fun x => cutoff a (ρ x)
     let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth a).contMDiff.comp hρ
+      (BarrierProfile.cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : M, x ∈ U ↔ 0 < δ x :=
       fun x => (cutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric g hδ U hU
@@ -50,7 +50,7 @@ theorem boundary_immersion_of_profile_metric
   have hρU : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρU :=
     hρ.comp contMDiff_subtype_val
   have hρUa : ∀ x : U, ρU x < a := fun x => x.property
-  have hG : G = profileMetric (g.restrictOpen U) a ha ρU hρU hρUa := rfl
+  have hG : G = BarrierProfile.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa := rfl
   have hbaseU (x : U) (hx : 0 < ρU x) (v : TangentSpace 𝓘(ℝ, E) x) :
       0 ≤ hessFun (g.restrictOpen U) ρU x v v := by
     rw [hessFun_restrictOpen_of_contMDiff g U ρ hρ]
@@ -61,7 +61,7 @@ theorem boundary_immersion_of_profile_metric
     rw [hessFun_restrictOpen_of_contMDiff g U ρ hρ]
     simpa only [mfderiv_subtype_val_apply] using hcontact (x : M) hx v hv
   have hqProfile : IsMorreyDisk
-      (profileMetric (g.restrictOpen U) a ha ρU hρU hρUa) γU q := hG ▸ hq
+      (BarrierProfile.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa) γU q := hG ▸ hq
   obtain ⟨_, hstrict, _⟩ :=
     IsMorreyDisk.profile_confinement (g.restrictOpen U) a ha ρU hρU hρUa
       hbaseU hcontactU hqProfile hγ (fun θ => (hγzero θ).le)
@@ -80,14 +80,14 @@ theorem boundary_immersion_of_profile_metric
     simpa only [zero_mul] using isOpen_hessFun_gt_mul_inner (g.restrictOpen U) hρU 0
   have hboundaryV (z : closedDisk) (hz : ‖(z : ℂ)‖ = 1) : q z ∈ V :=
     hcontactU (q z) (hboundary z hz)
-  let f : U → ℝ := fun x => barrier a (ρU x)
+  let f : U → ℝ := fun x => BarrierProfile.barrier a (ρU x)
   have hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ f :=
     barrier_comp_smooth a ha ρU hρU hρUa
   have hH (x : U) (hx : x ∈ V) (v : TangentSpace 𝓘(ℝ, E) x) :
       0 ≤ hessFun G f x v v := by
     rw [hG]
-    change 0 ≤ hessFun (profileMetric (g.restrictOpen U) a ha ρU hρU hρUa)
-      (fun y => barrier a (ρU y)) x v v
+    change 0 ≤ hessFun (BarrierProfile.profileMetric (g.restrictOpen U) a ha ρU hρU hρUa)
+      (fun y => BarrierProfile.barrier a (ρU y)) x v v
     rw [hess_profileMetric_barrier]
     apply mul_nonneg (sq_nonneg _)
     apply add_nonneg
@@ -101,11 +101,11 @@ theorem boundary_immersion_of_profile_metric
         (metric_inner_self_nonneg (g.restrictOpen U) x v)
   have hfstrict (z : closedDisk) (hz : ‖(z : ℂ)‖ < 1) : f (q z) < 0 := by
     have hneg := hstrict z hz
-    change barrier a (ρU (q z)) < 0
+    change BarrierProfile.barrier a (ρU (q z)) < 0
     rw [barrier_eq_self ha (hneg.le.trans (half_pos ha).le)]
     exact hneg
   have hfboundary (z : closedDisk) (hz : ‖(z : ℂ)‖ = 1) : f (q z) = 0 := by
-    change barrier a (ρU (q z)) = 0
+    change BarrierProfile.barrier a (ρU (q z)) = 0
     rw [hboundary z hz, barrier_eq_self ha (half_pos ha).le]
   have hrank := hq.boundary_immersion_of_hessian_nonneg_near_boundary
     hQ hf hV hboundaryV hH hfstrict hfboundary

@@ -191,7 +191,7 @@ theorem metricDerivNorm_le_of_iterCovComp_le_of_equiv
         (Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real E) G -
           Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real E) g)
         a z (fun q ↦ e (slots q))| ≤ B
-  have ht := iterCovComp_eq_iterCov (I := 𝓘(Real, E)) g
+  have ht := Geometry.Metric.Convergence.iterCovComp_eq_iterCov (I := 𝓘(Real, E)) g
     (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
       Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
     frame hframe isOpen_univ a (Set.mem_univ z) slots
@@ -312,7 +312,7 @@ theorem metric_iterCovComp_mdifferentiableAt
     simpa only [constantModelVectorFieldSection] using
       (constantModelVectorFieldSection (E := E) (e d)).contMDiff_toFun.contMDiffOn
   intro q z slots
-  exact DifferentialGeometry.RicciFlow.iterCovComp_mdiffAt V.2
+  exact Geometry.Metric.Convergence.iterCovComp_mdiffAt V.2
     (fun i (_ : E) ↦ e i)
     (fun z i j m => e.coord m (raised z (e i) (e j)))
     (fun z s => (Q z - B z) (e (s 0)) (e (s 1)))

@@ -39,6 +39,6 @@ theorem PrescribedCuspMeridianTop.competitors_nonempty
     have h1 := congrArg (fun η : freeLoop (postStage F.observation t).Carrier => η θ) hγeq
     have h2 := congrArg (fun η : freeLoop (postStage F.observation t).Carrier => η θ) hu
     exact h2.trans h1.symm
-  exact spanningDiskCompetitors_nonempty_of_filling G hγ.smooth ⟨u', hu'⟩
+  exact MinimalSurface.Plateau.spanningDiskCompetitors_nonempty_of_filling G hγ.smooth ⟨u', hu'⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

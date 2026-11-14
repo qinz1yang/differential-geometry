@@ -59,7 +59,7 @@ theorem velCompField_mdiffOn {Idx : Type*}
       ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
         (fun b : M => TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b
           (e₀.localFrame basisE (k i) b)) y :=
-    fun i => (frame_e_mdiffOn e₀ basisE (k i)).contMDiffAt (e₀.open_baseSet.mem_nhds hy)
+    fun i => (Geometry.Metric.Convergence.frame_e_mdiffOn e₀ basisE (k i)).contMDiffAt (e₀.open_baseSet.mem_nhds hy)
   have h := TensorMultilinear.contMDiffAt_section_apply
     (T := fun b : M => T b) hT
     (v := fun (i : Fin 2) (b : M) => e₀.localFrame basisE (k i) b) hv
@@ -117,7 +117,7 @@ noncomputable def velShiC (N : Nat) (Bmax KShi : Real) : Real :=
 
 noncomputable def velCL
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) : Real :=
-  inverseContractionAffineRecurrenceConstant (velInvC d Bmax) (3 / 2) (velKg N Cg) c
+  Geometry.Metric.Convergence.inverseContractionAffineRecurrenceConstant (velInvC d Bmax) (3 / 2) (velKg N Cg) c
 
 noncomputable def velDBound
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) : Real :=
@@ -156,7 +156,7 @@ private theorem velShiC_nonneg
 private theorem velCL_nonneg
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) :
     0 ≤ velCL d N Bmax Cg c :=
-  inverse_contraction_affine_recurrence_constant_nonneg _ _ _ _
+  Geometry.Metric.Convergence.inverse_contraction_affine_recurrence_constant_nonneg _ _ _ _
 
 private theorem velDBound_nonneg
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) :
@@ -207,7 +207,7 @@ private theorem velPerDomain_bound
     (eps : Real) (heps0 : 0 ≤ eps)
     (hepsSm : (Fintype.card (Fin (Module.finrank Real E)) : Real) * eps ≤ 1 / 2)
     (hGnear : ∀ z ∈ w, ∀ i j : Fin (Module.finrank Real E),
-      |gramE (I := I) e₀ gRef basisE z i j - (if i = j then 1 else 0)| ≤ eps)
+      |Geometry.Metric.Convergence.gramE (I := I) e₀ gRef basisE z i j - (if i = j then 1 else 0)| ≤ eps)
     (hFwd : ∀ z, ∀ hz : z ∈ e₀.baseSet, z ∈ w →
       ∀ (s : ℕ) (A : Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) s z),
@@ -260,9 +260,9 @@ private theorem velPerDomain_bound
   have hCLb := fun c : ℕ => connection_difference_component_bound_in_frame (I := I) hwopen gRef
     (fun a y' => e₀.localFrame basisE a y')
     ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub)
-    (fun d => (frame_e_mdiffOn e₀ basisE d).mono hwsub)
-    (fun d i j => ((lcChrist_e_mdiffOn e₀ gRef basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) gRef)
+    (fun d => (Geometry.Metric.Convergence.frame_e_mdiffOn e₀ basisE d).mono hwsub)
+    (fun d i j => ((Geometry.Metric.Convergence.lcChrist_e_mdiffOn e₀ gRef basisE d i j).mono hwsub).congr
+      (fun z hz => Geometry.Metric.Convergence.chrInFrame_mono (I := I) (leviCivitaConnection (I := I) gRef)
         (fun a y' => e₀.localFrame basisE a y')
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j))
     (velInvC (Module.finrank Real E) Bmax) (velKg N Cg) c
@@ -274,9 +274,9 @@ private theorem velPerDomain_bound
       (leviCivitaConnection (I := I) gRef)
       (fun a y'' => e₀.localFrame basisE a y'')
       ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
-    (fun d => (frame_e_mdiffOn e₀ basisE d).mono hwsub)
-    (fun d i j => ((lcChrist_e_mdiffOn e₀ gRef basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) gRef)
+    (fun d => (Geometry.Metric.Convergence.frame_e_mdiffOn e₀ basisE d).mono hwsub)
+    (fun d i j => ((Geometry.Metric.Convergence.lcChrist_e_mdiffOn e₀ gRef basisE d i j).mono hwsub).congr
+      (fun z hz => Geometry.Metric.Convergence.chrInFrame_mono (I := I) (leviCivitaConnection (I := I) gRef)
         (fun a y' => e₀.localFrame basisE a y')
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j))
     N hN (velDBound (Module.finrank Real E) N Bmax Cg)
@@ -289,25 +289,25 @@ private theorem velPerDomain_bound
         (leviCivitaConnection (I := I) g)
         (fun a y'' => e₀.localFrame basisE a y'')
         ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y d i j) w :=
-    fun d i j => ((lcChrist_e_mdiffOn e₀ g basisE d i j).mono hwsub).congr
-      (fun z hz => chrInFrame_mono (I := I) (leviCivitaConnection (I := I) g)
+    fun d i j => ((Geometry.Metric.Convergence.lcChrist_e_mdiffOn e₀ g basisE d i j).mono hwsub).congr
+      (fun z hz => Geometry.Metric.Convergence.chrInFrame_mono (I := I) (leviCivitaConnection (I := I) g)
         (fun a y' => e₀.localFrame basisE a y')
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j)
-  have hgsmW := fun k => (gCompField_mdiffOn e₀ g basisE k).mono hwsub
+  have hgsmW := fun k => (Geometry.Metric.Convergence.gCompField_mdiffOn e₀ g basisE k).mono hwsub
   have hRicSmW := fun k => (velCompField_mdiffOn e₀ T basisE k).mono hwsub
-  have hGinvW : ∀ z ∈ w, compL2 (ginvCompField (I := I) e₀ g basisE z) ≤
+  have hGinvW : ∀ z ∈ w, compL2 (Geometry.Metric.Convergence.ginvCompField (I := I) e₀ g basisE z) ≤
       velInvC (Module.finrank Real E) Bmax := by
     intro z hz
     simpa only [velInvC, Fintype.card_fin] using
-      movingGinv_le (I := I) e₀ g gRef basisE Bmax hBmax0
+      Geometry.Metric.Convergence.movingGinv_le (I := I) e₀ g gRef basisE Bmax hBmax0
         (fun v => (hequivW z hz v).1) eps heps0 hepsSm (fun i j => hGnear z hz i j)
   have hinvW : ∀ z ∈ w, ∀ c e : Fin (Module.finrank Real E),
       (∑ l, frameComp0S (I := I) (metricTensorField (I := I) g)
           (fun a y' => e₀.localFrame basisE a y') z
           (Fin.snoc (fun _ : Fin 1 => l) c) *
-        ginvCompField (I := I) e₀ g basisE z (Fin.snoc (fun _ : Fin 1 => e) l)) =
+        Geometry.Metric.Convergence.ginvCompField (I := I) e₀ g basisE z (Fin.snoc (fun _ : Fin 1 => e) l)) =
       if c = e then 1 else 0 :=
-    fun z hz c e => ginv_hinv (I := I) e₀ g basisE (hwsub hz) c e
+    fun z hz c e => Geometry.Metric.Convergence.ginv_hinv (I := I) e₀ g basisE (hwsub hz) c e
   have hgB : ∀ z ∈ w, ∀ j : ℕ, 1 ≤ j → j ≤ N - 1 →
       compL2 (iterCovComp (I := I)
         (fun a y' => e₀.localFrame basisE a y')
@@ -318,7 +318,7 @@ private theorem velPerDomain_bound
         (frameComp0S (I := I) (metricTensorField (I := I) g)
           (fun a y' => e₀.localFrame basisE a y')) j z) ≤ velKg N Cg := by
     intro z hz j h1 hjN
-    have htow := compL2_tower_le (I := I) gRef gRef
+    have htow := Geometry.Metric.Convergence.compL2_tower_le (I := I) gRef gRef
       (Tensor0SBundle.metricTensorField (I := I) g)
       (fun a y' => e₀.localFrame basisE a y')
       ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) hwopen hz
@@ -347,13 +347,13 @@ private theorem velPerDomain_bound
           mul_le_mul_of_nonneg_left (le_trans hcg (le_max_left _ _)) h2p
       _ ≤ velKg N Cg := hKgterm
   have hDlow : ∀ c : ℕ, c < N - 1 → ∀ z ∈ w,
-      compL2 (iterCovCompU (I := I)
+      compL2 (Geometry.Metric.Convergence.iterCovCompU (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
           (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
-        (christoffelDifferenceField
+        (Geometry.Metric.Convergence.christoffelDifferenceField
           (fun y' => christoffelSymbolInFrame
             (leviCivitaConnection (I := I) g)
             (fun a y'' => e₀.localFrame basisE a y'')
@@ -364,7 +364,7 @@ private theorem velPerDomain_bound
             ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')) c z) ≤
       velDBound (Module.finrank Real E) N Bmax Cg c := by
     intro c hc z hz
-    have h := hCLb c g hchrGw hgsmW (ginvCompField (I := I) e₀ g basisE)
+    have h := hCLb c g hchrGw hgsmW (Geometry.Metric.Convergence.ginvCompField (I := I) e₀ g basisE)
       hinvW hGinvW (fun z' hz' j h1 h2 => hgB z' hz' j h1 (by omega)) z hz
     have hg := hgB z hz (c + 1) (by omega) (by omega)
     have hnn : (0 : Real) ≤ compL2 (iterCovComp (I := I)
@@ -379,13 +379,13 @@ private theorem velPerDomain_bound
     exact h.trans
       (mul_le_mul_of_nonneg_left (by nlinarith [hg]) (hCL0 c))
   have hDtop : ∀ z ∈ w,
-      compL2 (iterCovCompU (I := I)
+      compL2 (Geometry.Metric.Convergence.iterCovCompU (I := I)
         (fun a y' => e₀.localFrame basisE a y')
         (fun y' => christoffelSymbolInFrame
           (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
-        (christoffelDifferenceField
+        (Geometry.Metric.Convergence.christoffelDifferenceField
           (fun y' => christoffelSymbolInFrame
             (leviCivitaConnection (I := I) g)
             (fun a y'' => e₀.localFrame basisE a y'')
@@ -404,7 +404,7 @@ private theorem velPerDomain_bound
         (frameComp0S (I := I) (metricTensorField (I := I) g)
           (fun a y' => e₀.localFrame basisE a y')) N z)) := by
     intro z hz
-    have h := hCLb (N - 1) g hchrGw hgsmW (ginvCompField (I := I) e₀ g basisE)
+    have h := hCLb (N - 1) g hchrGw hgsmW (Geometry.Metric.Convergence.ginvCompField (I := I) e₀ g basisE)
       hinvW hGinvW (fun z' hz' j h1 h2 => hgB z' hz' j h1 h2) z hz
     rw [show N - 1 + 1 = N from by omega] at h
     simpa only [velCL] using h
@@ -419,7 +419,7 @@ private theorem velPerDomain_bound
           T
           (fun a y' => e₀.localFrame basisE a y')) s z) ≤ velShiC N Bmax KShi := by
     intro z hz s hsN
-    have htow := compL2_tower_le (I := I) g gRef
+    have htow := Geometry.Metric.Convergence.compL2_tower_le (I := I) g gRef
       T
       (fun a y' => e₀.localFrame basisE a y')
       ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) hwopen hz
@@ -537,7 +537,7 @@ theorem velocity_tower_on
   classical
   intro x hxU
   obtain ⟨basisE, u', eps, hopen, hxu, hsubB, heps0, hepsSm, hGnear,
-      _hON, hFwd, hRev⟩ := exists_goodFrame_compBound (I := I) gRef x
+      _hON, hFwd, hRev⟩ := Geometry.Metric.Convergence.exists_goodFrame_compBound (I := I) gRef x
   have hwopen : IsOpen (u' ∩ U) := hopen.inter hU
   have hxw : x ∈ u' ∩ U := ⟨hxu, hxU⟩
   have hwsub : u' ∩ U ⊆
@@ -578,7 +578,7 @@ theorem velocity_tower_on
     (trivializationAt E (TangentSpace I : M → Type _) x)
       |>.isLocalFrameOn_localFrame_baseSet I 1 basisE
   have hframeW := hframeBase.mono hwsub
-  have hLHS := sqrt_tower_le_compL2 (I := I) gRef
+  have hLHS := Geometry.Metric.Convergence.sqrt_tower_le_compL2 (I := I) gRef
     T
     (fun a y' => (trivializationAt E (TangentSpace I : M → Type _) x).localFrame
       basisE a y')
@@ -595,7 +595,7 @@ theorem velocity_tower_on
         congr 1
       rw [velFrameC, hsum]
       simpa only [Fintype.card_fin] using hRev x hxbase hxu s A) N
-  have hRHS := compL2_tower_le (I := I) gRef gRef
+  have hRHS := Geometry.Metric.Convergence.compL2_tower_le (I := I) gRef gRef
     (Tensor0SBundle.metricTensorField (I := I) g)
     (fun a y' => (trivializationAt E (TangentSpace I : M → Type _) x).localFrame
       basisE a y')

@@ -83,7 +83,7 @@ theorem ancient_sphericalSpaceFormFlow_of_round_backward_convergence
         ((F.S.family.metric 0).inner x X X * (F.S.family.metric 0).inner x Y Y -
           (F.S.family.metric 0).inner x X Y * (F.S.family.metric 0).inner x X Y) := by
     simpa only [sub_zero] using hsection 0 le_rfl
-  obtain ⟨D, e, hQ⟩ := exists_roundSphereQuotient_metric hcompactF hconn
+  obtain ⟨D, e, hQ⟩ := Metric.exists_roundSphereQuotient_metric hcompactF hconn
     (inferInstance : I.Boundaryless) hdim (F.S.family.metric 0) c hc hsec
   refine ⟨hT, D, e, fun t ht => ?_⟩
   apply SmoothRiemannianMetric.ext_inner

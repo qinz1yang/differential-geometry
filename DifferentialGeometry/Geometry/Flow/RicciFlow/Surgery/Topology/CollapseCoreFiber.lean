@@ -102,7 +102,7 @@ private theorem localCollapse_mem_cap (b : G.ChildBoundary c)
     exact Set.mem_range_self _
 
 private theorem childCoreInclusion_ne_cap (x : G.transition.ChildCore c)
-    (hx : (𝓡∂ 3).IsInteriorPoint x.1) (b : G.ChildBoundary c) (t : ThreeBall) :
+    (hx : (𝓡∂ 3).IsInteriorPoint x.1) (b : G.ChildBoundary c) (t : Topology.Manifold.ThreeBall) :
     (G.transition.childCoreInclusion c x).1 ≠
       (G.static b.1).inclusion ((G.static b.1).witness.cap t) := by
   intro h

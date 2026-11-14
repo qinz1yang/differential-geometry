@@ -20,11 +20,11 @@ universe u
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
   (b : E.trace.tubes.Boundary) (hb : E.trace.capDiscarded b)
   (c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
-    (fun s : Sphere 2 => E.trace.discardedCap b hb (sphereToThreeBall s)))
+    (fun s : Sphere 2 => E.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall s)))
   (capSide : C({q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
-    q.2.val ≤ 0}, ThreeBall))
+    q.2.val ≤ 0}, Topology.Manifold.ThreeBall))
 
-def discardedCapHalfCollar : C(Sphere 2 × Ico (0 : ℝ) c.radius, ThreeBall) :=
+def discardedCapHalfCollar : C(Sphere 2 × Ico (0 : ℝ) c.radius, Topology.Manifold.ThreeBall) :=
   capSide.comp ⟨c.negativeHalfHomeomorph, c.negativeHalfHomeomorph.continuous⟩
 
 variable (hcap : ∀ q (hq : q.2.val ≤ 0),
@@ -58,7 +58,7 @@ theorem discardedCapHalfCollar_contMDiff :
 
 @[simp] theorem discardedCapHalfCollar_zero (s : Sphere 2) :
     E.discardedCapHalfCollar b hb c capSide (s, ⟨0, le_rfl, c.radius_pos⟩) =
-      sphereToThreeBall s := by
+      Topology.Manifold.sphereToThreeBall s := by
   apply (E.trace.discardedCap_isEmbedding b hb).injective
   have h := congrFun (E.discardedCap_comp_discardedCapHalfCollar b hb c capSide hcap)
     (s, ⟨0, le_rfl, c.radius_pos⟩)
@@ -75,7 +75,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffPa
   (b : (H.event i).transition.trace.tubes.Boundary)
   (hb : (H.event i).transition.trace.capDiscarded b)
   (c : DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
-    (fun s : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (sphereToThreeBall s)))
+    (fun s : Sphere 2 => (H.event i).transition.trace.discardedCap b hb (Topology.Manifold.sphereToThreeBall s)))
   (hwidth : c.radius ≤ cuttingCollarWidth (G.delta b.1))
   (hcore : ∀ q (hq : 0 ≤ q.2.val), c.toFun q = G.discardedCoreCollar b hb
     ((H.event i).transition.trace.capping.attaching b q.1,
@@ -102,7 +102,7 @@ theorem discardedCollar_pos_not_mem_range_discardedCap
   exact (ne_of_gt hq) ht.symm
 
 variable (capSide : C({q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval c.radius //
-    q.2.val ≤ 0}, ThreeBall))
+    q.2.val ≤ 0}, Topology.Manifold.ThreeBall))
   (hcap : ∀ q (hq : q.2.val ≤ 0), c.toFun q =
     (H.event i).transition.trace.discardedCap b hb (capSide ⟨q, hq⟩))
 

@@ -112,7 +112,7 @@ def NormalizedNeck.monoDelta {M : Type u} [TopologicalSpace M] [ChartedSpace Thr
       (CheegerGromovCompactness.metricDerivNormSupOn (neckClosedTest δ) k N.normalizedMetric
         (roundCylinderMetric.restrictOpen (neckBuffer δ))
         (roundCylinderMetric.restrictOpen (neckBuffer δ)))
-      (metricDerivNormSupOn_nonneg _ _ _ _ _) ?_
+      (CheegerGromovCompactness.metricDerivNormSupOn_nonneg _ _ _ _ _) ?_
     intro a ha x hx
     exact CheegerGromovCompactness.derivNorm_le_sup (isCompact_neckClosedTest δ) ha _ _ _
       (hsub hx)

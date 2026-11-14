@@ -33,7 +33,7 @@ theorem exists_lateKdata_nominal_diag {H : ℕ → RetainedCoreHistory.{u}}
         (records i hi).order = (recs k i).order ∧
         (∀ α, HEq ((records i hi).neck α) ((recs k i).neck α)) ∧
         (∀ b, ((records i hi).static b).neck.scale = ((recs k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((records i hi).static b).inclusion (((records i hi).static b).witness.cap z) =
             ((recs k i).static b).inclusion (((recs k i).static b).witness.cap z))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
@@ -55,7 +55,7 @@ theorem exists_lateKdata_nominal_diag {H : ℕ → RetainedCoreHistory.{u}}
           (∀ α, HEq ((recordsK n i hi).neck α) ((recs (ind n) i).neck α)) ∧
           (∀ b, ((recordsK n i hi).static b).neck.scale =
             ((recs (ind n) i).static b).neck.scale) ∧
-          ∀ (b) (z : ThreeBall),
+          ∀ (b) (z : Topology.Manifold.ThreeBall),
             ((recordsK n i hi).static b).inclusion
                 (((recordsK n i hi).static b).witness.cap z) =
               ((recs (ind n) i).static b).inclusion
@@ -143,7 +143,7 @@ theorem diagonalPack_nom {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParame
         (records i hi).order = (recs k i).order ∧
         (∀ α, HEq ((records i hi).neck α) ((recs k i).neck α)) ∧
         (∀ b, ((records i hi).static b).neck.scale = ((recs k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((records i hi).static b).inclusion (((records i hi).static b).witness.cap z) =
             ((recs k i).static b).inclusion (((recs k i).static b).witness.cap z))
     (hδq : Tendsto q.delta atTop (𝓝 0)) (hρa : AntitoneOn q.neckRadius (Ici 0)) :
@@ -166,7 +166,7 @@ theorem diagonalPack_nom {H : ℕ → RetainedCoreHistory.{u}} {q : CutoffParame
           (∀ α, HEq ((recordsK n i hi).neck α) ((recs (ind n) i).neck α)) ∧
           (∀ b, ((recordsK n i hi).static b).neck.scale =
             ((recs (ind n) i).static b).neck.scale) ∧
-          ∀ (b) (z : ThreeBall),
+          ∀ (b) (z : Topology.Manifold.ThreeBall),
             ((recordsK n i hi).static b).inclusion
                 (((recordsK n i hi).static b).witness.cap z) =
               ((recs (ind n) i).static b).inclusion
@@ -212,7 +212,7 @@ theorem exists_uniform_capWindow_trace_exclusion_for_diagonal :
           (rs i hi).order = (records k i).order ∧
           (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
           (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-          ∀ (b) (z : ThreeBall),
+          ∀ (b) (z : Topology.Manifold.ThreeBall),
             ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
               ((records k i).static b).inclusion (((records k i).static b).witness.cap z)) →
       ∀ (ind : ℕ → ℕ) (Q : ℕ → ℝ),
@@ -232,7 +232,7 @@ theorem exists_uniform_capWindow_trace_exclusion_for_diagonal :
           (∀ α, HEq ((recordsK n i hi).neck α) ((records (ind n) i).neck α)) ∧
           (∀ b, ((recordsK n i hi).static b).neck.scale =
             ((records (ind n) i).static b).neck.scale) ∧
-          ∀ (b) (z : ThreeBall),
+          ∀ (b) (z : Topology.Manifold.ThreeBall),
             ((recordsK n i hi).static b).inclusion
                 (((recordsK n i hi).static b).witness.cap z) =
               ((records (ind n) i).static b).inclusion

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterface
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section

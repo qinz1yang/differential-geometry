@@ -67,7 +67,7 @@ theorem hComp {P : OrientedThreeStage.{u}} {g : P.Metric}
   have : Nonempty H'.Carrier := ⟨H'.basepoint⟩
   let gN := scaleMetric t⁻¹ hc (postMetric F.observation t)
   let UQ : TopologicalSpace.Opens H.Carrier :=
-    ⟨riemannianBallOf H.metric H.basepoint (4 * R''), isOpen_riemannianBallOf _ _ _⟩
+    ⟨riemannianBallOf H.metric H.basepoint (4 * R''), Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   have hqemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : UQ => q x) :=
     isSmoothEmbedding_phi H q UQ hqsm (fun y hy => (ckErr0_immersion H _ _ q y
       ((hqck 0 (Nat.zero_le _) y hy).trans_le (min_le_right _ _))).2) hqinj
@@ -82,7 +82,7 @@ theorem hComp {P : OrientedThreeStage.{u}} {g : P.Metric}
       rw [← ckErr_eq_scale H' _ t⁻¹ hc]
       exact hψck j hj p hp)
   let V : TopologicalSpace.Opens H.Carrier :=
-    ⟨riemannianBallOf H.metric H.basepoint (ξ⁻¹ + 1), isOpen_riemannianBallOf _ _ _⟩
+    ⟨riemannianBallOf H.metric H.basepoint (ξ⁻¹ + 1), Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   have hVU : V ≤ UQ := riemannianBallOf_mono _ _ (by linarith)
   have hcb : riemannianClosedBallOf H.metric H.basepoint ξ⁻¹ ⊆ V :=
     closedBall_subset_ball H H.basepoint (by linarith) hR₁

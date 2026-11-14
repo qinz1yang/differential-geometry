@@ -93,7 +93,7 @@ theorem exists_anchored_scalar_bound
   have hqdist : (riemannianEDistOf (I := I) g p q).toReal < D :=
     ENNReal.toReal_lt_of_lt_ofReal hq
   obtain ⟨w, hw, hsigma, hs, hQ, hweight, hlocal⟩ :=
-    exists_anchoredScalarSpatialPointSelection g hcomplete p hD q hqdist hqpos
+    Geometry.Neck.exists_anchoredScalarSpatialPointSelection g hcomplete p hD q hqdist hqpos
   let sigma : ℝ := D + 1 - (riemannianEDistOf (I := I) g p w).toReal
   let s : ℝ := eta * sigma
   let Q : ℝ := F.S.scalar 0 w

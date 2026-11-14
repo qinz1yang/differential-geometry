@@ -81,7 +81,7 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.toHistory.event j).incoming.flow
       (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
     Perelman.PhiAlmostNonnegative G.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
-    (∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records j).static b).neck.scale / 2 ≤ metricScalarAt ((records j).static b).witness.metric
         (((records j).static b).witness.cap z)) →
     ∀ (center : ∀ j : Fin H.eventCount, (H.toHistory.event j).RetainedBoundaryIndex →
@@ -177,7 +177,7 @@ theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_w
             ((Nat.card E.transition.trace.tubes.Index : ℝ) * Q ^ (-3 / 2 : ℝ)) ≤
           riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
         (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) ∧
-        (parameters.modelAccuracy ≤ 1 / 2 → standardCapL + 1 ≤ parameters.modelRadius →
+        (parameters.modelAccuracy ≤ 1 / 2 → StandardCap.standardCapL + 1 ≤ parameters.modelRadius →
           E.HasUniformDistanceScalar Cdist ∧
           (K.toHistory.event i).HasUniformDistanceScalar Cdist) := by
   obtain ⟨Cdist, hCdist, fixed, c, hc, εcoarse, hεcoarse, hfactory⟩ :=

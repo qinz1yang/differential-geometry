@@ -50,7 +50,7 @@ theorem ballVolume_small_of_sec_component (g : SmoothRiemannianMetric ThreeModel
     let : MeasurableSpace M := borel M
     let : BorelSpace M := ⟨rfl⟩
     have hm := Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset g C
-      (isOpen_riemannianBallOf g p r).measurableSet
+      (Geometry.Metric.isOpen_riemannianBallOf g p r).measurableSet
       (Geometry.Metric.edistOf_ball_subset_connCompOpen g p r)
     simpa only [hball, Geometry.Collapse.ballVolume] using hm
   have hsecC : ∀ z ∈ riemannianBallOf (g.restrictOpen C) pC R,

@@ -120,7 +120,7 @@ theorem exists_eventually_curvDerivNorm_on_compact_of_terminal_convergence
     (show (0 : ℝ) < 1 / 2 by norm_num), hC₀] with i hmetric hcurvi
   have hcapture (x : M) (hx : x ∈ K) :
       riemannianClosedBallOf ((S i).base.metric b) x (r / 4) ⊆ riemannianClosedBallOf R x r := by
-    have hcap := Perelman.CanonicalNeighborhood.closedBall_subset_image_of_metric_lower
+    have hcap := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
       R ((S i).base.metric b) (PartialDiffeomorph.refl M) x hr
       (show (0 : ℝ) < 2 by norm_num) (show r / 4 < r / 2 by linarith)
       (hcompactR x hx) (fun _ _ => mem_univ _) (fun y hy v => ?_)

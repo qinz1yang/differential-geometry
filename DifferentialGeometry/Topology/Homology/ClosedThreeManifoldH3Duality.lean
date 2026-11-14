@@ -150,9 +150,9 @@ theorem subsingleton_integralHomology_compl_singleton_three_iff_noncompactPoinca
     [T2Space M] [ConnectedSpace M] (x₀ : M) :
     Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3) ↔
       noncompactPoincareDualityThreeZero ({x₀}ᶜ : Set M) := by
-  have hconn : ConnectedSpace ↥({x₀}ᶜ : Set M) := connectedSpace_compl_singleton (M := M) x₀
+  have hconn : ConnectedSpace ↥({x₀}ᶜ : Set M) := ThreeManifold.connectedSpace_compl_singleton (M := M) x₀
   have hnonc : NoncompactSpace ↥({x₀}ᶜ : Set M) :=
-    noncompactSpace_compl_singleton (M := M) x₀
+    ThreeManifold.noncompactSpace_compl_singleton (M := M) x₀
   exact ⟨fun h₃ => @noncompactPoincareDualityThreeZero_of_subsingleton
       ↥({x₀}ᶜ : Set M) _ h₃
       (@subsingleton_integralCompactSupportZeroCocycles ↥({x₀}ᶜ : Set M) _ hconn hnonc),
@@ -161,15 +161,15 @@ theorem subsingleton_integralHomology_compl_singleton_three_iff_noncompactPoinca
 theorem noncompactPoincareDualityThreeZero_compl_singleton_sphereThree (v : SphereThree) :
     noncompactPoincareDualityThreeZero ({v}ᶜ : Set SphereThree) :=
   @noncompactPoincareDualityThreeZero_of_subsingleton ↥({v}ᶜ : Set SphereThree) _
-    (subsingleton_integralHomology_three_compl_singleton_sphereThree v)
+    (ThreeManifold.subsingleton_integralHomology_three_compl_singleton_sphereThree v)
     (@subsingleton_integralCompactSupportZeroCocycles ↥({v}ᶜ : Set SphereThree) _
-      (connectedSpace_compl_singleton (M := SphereThree) v)
-      (noncompactSpace_compl_singleton (M := SphereThree) v))
+      (ThreeManifold.connectedSpace_compl_singleton (M := SphereThree) v)
+      (ThreeManifold.noncompactSpace_compl_singleton (M := SphereThree) v))
 
 theorem injective_singularHomologyMap_two_compl_singleton_sphereThree (v : SphereThree) :
     Function.Injective
       (integralSingularHomologyMap 2 (singularSubspaceInclusion ({v}ᶜ : Set SphereThree))) :=
-  fun a b _ => (subsingleton_integralHomology_two_compl_singleton_sphereThree v).allEq a b
+  fun a b _ => (ThreeManifold.subsingleton_integralHomology_two_compl_singleton_sphereThree v).allEq a b
 
 theorem not_injective_singularHomologyMap_two_compl_origin_threeSpace :
     ¬ Function.Injective
@@ -182,7 +182,7 @@ omit [IsManifold ThreeModel ∞ M] in
 theorem closedThreeManifoldPuncturedVanishing_iff_noncompactPoincareDuality
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [Subsingleton (integralSingularCohomology 1 M)] (x₀ : M) :
-    ClosedThreeManifoldPuncturedVanishing M x₀ ↔
+    ThreeManifold.ClosedThreeManifoldPuncturedVanishing M x₀ ↔
       noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M) ∧
         noncompactPoincareDualityThreeZero ({x₀}ᶜ : Set M) := by
   have h₂ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 2) ↔
@@ -211,14 +211,14 @@ theorem
 
 theorem exists_unique_fundamentalClass_of_punctured_noncompactPoincareDuality
     (o : TangentOrientationSection M) [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [SimplyConnectedSpace M] (htransport : localClassTransport o) (x₀ : M)
+    [SimplyConnectedSpace M] (htransport : ThreeManifold.localClassTransport o) (x₀ : M)
     (hpd₂ : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
     (hpd₃ : noncompactPoincareDualityThreeZero ({x₀}ᶜ : Set M)) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x := by
   have h₁ : Subsingleton (integralSingularCohomology 1 M) :=
     integralSingularCohomology_one_subsingleton (X := M)
-  exact exists_unique_fundamentalClass_of_puncturedVanishing_through_connecting
+  exact ThreeManifold.exists_unique_fundamentalClass_of_puncturedVanishing_through_connecting
     ((closedThreeManifoldPuncturedVanishing_iff_noncompactPoincareDuality x₀).mpr
       ⟨hpd₂, hpd₃⟩) htransport
 

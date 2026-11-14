@@ -162,7 +162,7 @@ theorem exists_uniform_recentered_static_family_volume_bound_of_recentering (c �
             (InsertionQuotient (inv_pos.mpr (d i).precision_pos))
             (w i).data.outMetric (range (w i).data.capMap) ≤
               ENNReal.ofReal (8 * (metricScalarAt g (x₀ i)) ^ (-3 / 2 : ℝ)) *
-                riemannianVolumeMeasure (𝓡 3) RecenteredStaticFamily.E3 metric {x | ‖x‖ ≤ transitionEnd}) := by
+                riemannianVolumeMeasure (𝓡 3) RecenteredStaticFamily.E3 StandardCap.metric {x | ‖x‖ ≤ transitionEnd}) := by
   obtain ⟨C, hC, A, hA, hsmall, hfactory⟩ :=
     exists_uniform_recentered_static_preparation_of_recentering.{u, v, w} c δrec hc hδrec hrec
   obtain ⟨δv, hδv, _, hvolume⟩ :=

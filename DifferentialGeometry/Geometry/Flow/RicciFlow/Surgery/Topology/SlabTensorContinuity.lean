@@ -29,9 +29,9 @@ theorem normSq_continuous_in_frame {Q : Type*} [TopologicalSpace Q] {r : ℕ}
     Continuous (fun q => normSq0S (g q) (x q) r (A q)) := by
   classical
   let e := trivializationAt ThreeSpace (TangentSpace ThreeModel) p
-  let G : Q → Matrix (Fin 3) (Fin 3) ℝ := fun q => gramE e (g q) b (x q)
+  let G : Q → Matrix (Fin 3) (Fin 3) ℝ := fun q => Geometry.Metric.Convergence.gramE e (g q) b (x q)
   have hG : Continuous G := continuous_pi fun i => continuous_pi fun j => hg i j
-  have hd : ∀ q, (G q).det ≠ 0 := fun q => (gramE_posDef e (g q) b (hx q)).det_pos.ne'
+  have hd : ∀ q, (G q).det ≠ 0 := fun q => (Geometry.Metric.Convergence.gramE_posDef e (g q) b (hx q)).det_pos.ne'
   have hInv : Continuous (fun q => (G q)⁻¹) := by
     have h := (hG.matrix_det.inv₀ hd).smul hG.matrix_adjugate
     change Continuous (fun q => (G q).det⁻¹ • (G q).adjugate) at h
@@ -53,7 +53,7 @@ theorem normSq_continuous_in_frame {Q : Type*} [TopologicalSpace Q] {r : ℕ}
     funext q
     rw [normSq0S_eq_coord (g q) (x q) r
       ((e.isLocalFrameOn_localFrame_baseSet ThreeModel 1 b).toBasisAt (hx q))
-      (fun i j => (G q)⁻¹ i j) (gramInv_inverse e (g q) b (hx q)) (A q)]
+      (fun i j => (G q)⁻¹ i j) (Geometry.Metric.Convergence.gramInv_inverse e (g q) b (hx q)) (A q)]
     simp only [coordInner0S, tensor0SComponent_apply, IsLocalFrameOn.toBasisAt_coe]
     rfl
   rw [heq]

@@ -67,7 +67,6 @@ end BackwardPointTrace
 
 namespace ObservedHistory
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
 
@@ -159,7 +158,7 @@ theorem backwardSurvivorMap_isLocalDiffeomorph
 theorem backwardSurvivorMap_isSmoothEmbedding
     (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last) :
     IsSmoothEmbedding ThreeModel ThreeModel ∞ (H.backwardSurvivorMap first last hle j hj hl) :=
-  localDiffeomorph_isSmoothEmbedding_of_injective
+  Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective
     (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j hj hl)
     (H.backwardSurvivorMap_injective first last hle j hj hl)
 

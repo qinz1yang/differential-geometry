@@ -156,22 +156,22 @@ abbrev ChildCapBoundary (c : ConnectedComponents Q.Carrier) :=
     ConnectedComponents.mk (E.trace.tubes.coreBoundarySphere b y) = E.childCoreComponent c}
 
 theorem childCap_mapsTo_child (c : ConnectedComponents Q.Carrier)
-    (b : E.ChildCapBoundary c) (x : ThreeBall) :
+    (b : E.ChildCapBoundary c) (x : Topology.Manifold.ThreeBall) :
     ∃! q : E.ChildCarrier c,
       E.trace.presentation (E.trace.capping.cap b.1 x) = Sum.inl q.1 := by
   classical
-  let : ConnectedSpace ThreeBall := isConnected_iff_connectedSpace.mp
+  let : ConnectedSpace Topology.Manifold.ThreeBall := isConnected_iff_connectedSpace.mp
     ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩)
   let y : Sphere 2 := ⟨EuclideanSpace.single 0 1, by
     simp [Sphere, PiLp.norm_single]⟩
   let z : E.ChildCore c :=
     ⟨E.trace.tubes.coreBoundarySphere b.1 (E.trace.capping.attaching b.1 y), b.2 _⟩
   let q := E.childCoreInclusionFun c z
-  have hboundary : E.trace.presentation (E.trace.capping.cap b.1 (sphereToThreeBall y)) =
+  have hboundary : E.trace.presentation (E.trace.capping.cap b.1 (Topology.Manifold.sphereToThreeBall y)) =
       Sum.inl q.1 := by
     rw [E.trace.capping.boundary_eq]
     exact E.childCoreInclusionFun_eq c z
-  have hball : ConnectedComponents.mk x = ConnectedComponents.mk (sphereToThreeBall y) :=
+  have hball : ConnectedComponents.mk x = ConnectedComponents.mk (Topology.Manifold.sphereToThreeBall y) :=
     Subsingleton.elim _ _
   have hpres : ConnectedComponents.mk (E.trace.presentation (E.trace.capping.cap b.1 x)) =
       ConnectedComponents.mk (Sum.inl q.1 : Q.Carrier ⊕ D.Carrier) := by
@@ -199,10 +199,10 @@ theorem childCap_mapsTo_child (c : ConnectedComponents Q.Carrier)
     simp at hmem
 
 def childCapFun (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
-    ThreeBall → E.ChildCarrier c := fun x => Classical.choose (E.childCap_mapsTo_child c b x)
+    Topology.Manifold.ThreeBall → E.ChildCarrier c := fun x => Classical.choose (E.childCap_mapsTo_child c b x)
 
 theorem childCapFun_eq (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c)
-    (x : ThreeBall) : E.trace.presentation (E.trace.capping.cap b.1 x) =
+    (x : Topology.Manifold.ThreeBall) : E.trace.presentation (E.trace.capping.cap b.1 x) =
       Sum.inl (E.childCapFun c b x).1 :=
   (Classical.choose_spec (E.childCap_mapsTo_child c b x)).1
 
@@ -212,7 +212,7 @@ theorem childCapFun_continuous (c : ConnectedComponents Q.Carrier) (b : E.ChildC
   let retraction : Q.Carrier ⊕ D.Carrier → Q.Carrier := Sum.elim id (fun _ => q)
   have hret : Continuous retraction := continuous_sum_dom.2 ⟨continuous_id, continuous_const⟩
   apply continuous_induced_rng.2
-  have h : Continuous (fun x : ThreeBall => retraction
+  have h : Continuous (fun x : Topology.Manifold.ThreeBall => retraction
       (E.trace.presentation (E.trace.capping.cap b.1 x))) :=
     hret.comp (E.trace.presentation.continuous.comp (E.trace.capping.cap b.1).continuous)
   apply h.congr
@@ -221,7 +221,7 @@ theorem childCapFun_continuous (c : ConnectedComponents Q.Carrier) (b : E.ChildC
   rfl
 
 def childCap (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
-    C(ThreeBall, E.ChildCarrier c) := ⟨E.childCapFun c b, E.childCapFun_continuous c b⟩
+    C(Topology.Manifold.ThreeBall, E.ChildCarrier c) := ⟨E.childCapFun c b, E.childCapFun_continuous c b⟩
 
 theorem childCap_isEmbedding (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
     Topology.IsEmbedding (E.childCap c b) := by
@@ -229,23 +229,23 @@ theorem childCap_isEmbedding (c : ConnectedComponents Q.Carrier) (b : E.ChildCap
       (Sum.inl q.1 : Q.Carrier ⊕ D.Carrier)) :=
     Topology.IsEmbedding.inl.comp Topology.IsEmbedding.subtypeVal
   apply hg.of_comp_iff.mp
-  have hf : (fun x : ThreeBall => (Sum.inl (E.childCap c b x).1 : Q.Carrier ⊕ D.Carrier)) =
+  have hf : (fun x : Topology.Manifold.ThreeBall => (Sum.inl (E.childCap c b x).1 : Q.Carrier ⊕ D.Carrier)) =
       E.trace.presentation ∘ E.trace.capping.cap b.1 := by
     funext x
     exact (E.childCapFun_eq c b x).symm
-  change Topology.IsEmbedding (fun x : ThreeBall =>
+  change Topology.IsEmbedding (fun x : Topology.Manifold.ThreeBall =>
     (Sum.inl (E.childCap c b x).1 : Q.Carrier ⊕ D.Carrier))
   rw [hf]
   exact E.trace.presentation.isEmbedding.comp (E.trace.capping.capEmbedding b.1)
 
 theorem childCap_boundary_eq (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c)
-    (y : Sphere 2) : E.childCap c b (sphereToThreeBall y) =
+    (y : Sphere 2) : E.childCap c b (Topology.Manifold.sphereToThreeBall y) =
       E.childCoreInclusion c
         ⟨E.trace.tubes.coreBoundarySphere b.1 (E.trace.capping.attaching b.1 y), b.2 _⟩ := by
   apply Subtype.ext
   apply Sum.inl.inj (β := D.Carrier)
-  change Sum.inl (E.childCapFun c b (sphereToThreeBall y)).1 = _
-  rw [← E.childCapFun_eq c b (sphereToThreeBall y), E.trace.capping.boundary_eq]
+  change Sum.inl (E.childCapFun c b (Topology.Manifold.sphereToThreeBall y)).1 = _
+  rw [← E.childCapFun_eq c b (Topology.Manifold.sphereToThreeBall y), E.trace.capping.boundary_eq]
   exact E.childCoreInclusionFun_eq c
     ⟨E.trace.tubes.coreBoundarySphere b.1 (E.trace.capping.attaching b.1 y), b.2 _⟩
 
@@ -312,7 +312,7 @@ theorem range_childCoreInclusion_union_range_childCap
     Set.range (E.childCoreInclusion c) ∪
       (⋃ b : E.ChildCapBoundary c, Set.range (E.childCap c b)) = univ := by
   classical
-  have hball : ConnectedSpace ThreeBall :=
+  have hball : ConnectedSpace Topology.Manifold.ThreeBall :=
     isConnected_iff_connectedSpace.mp
       ((convex_closedBall (0 : ThreeSpace) 1).isConnected ⟨0, by simp⟩)
   obtain ⟨q, rfl⟩ := ConnectedComponents.surjective_coe c
@@ -366,11 +366,11 @@ theorem range_childCoreInclusion_union_range_childCap
     have hpre : IsPreconnected (Set.range (E.trace.capping.cap b)) :=
       isPreconnected_range (E.trace.capping.cap b).continuous
     have hsame : ∀ y : Sphere 2,
-        ConnectedComponents.mk (E.trace.capping.cap b (sphereToThreeBall y)) =
+        ConnectedComponents.mk (E.trace.capping.cap b (Topology.Manifold.sphereToThreeBall y)) =
           ConnectedComponents.mk (E.trace.capping.cap b z) := fun y =>
       ConnectedComponents.coe_eq_coe'.mpr
         (hpre.subset_connectedComponent (Set.mem_range_self z)
-          (Set.mem_range_self (sphereToThreeBall y)))
+          (Set.mem_range_self (Topology.Manifold.sphereToThreeBall y)))
     have hbound : ∀ y : Sphere 2,
         ConnectedComponents.mk (E.trace.tubes.coreBoundarySphere b y) =
           E.childCoreComponent (ConnectedComponents.mk q) := by

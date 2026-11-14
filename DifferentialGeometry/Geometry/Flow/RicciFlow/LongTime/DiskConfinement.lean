@@ -22,9 +22,9 @@ theorem confined_of_neck_bands_of_intrinsic_radius_bound (g' : SmoothRiemannianM
     {v : C(closedDisk, X)} (hv : DiskSmoothInterior (E := E) v)
     (hIMS05 : ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
       IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-        diskEDist g' v z₀ z ≤ ENNReal.ofReal r} →
-      (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g' v z₀ z = ENNReal.ofReal r) →
-      (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g' v z₀ z ≤ ENNReal.ofReal r →
+        MinimalSurface.diskEDist g' v z₀ z ≤ ENNReal.ofReal r} →
+      (∃ z ∈ Metric.ball (0 : ℂ) 1, MinimalSurface.diskEDist g' v z₀ z = ENNReal.ofReal r) →
+      (∀ z ∈ Metric.ball (0 : ℂ) 1, MinimalSurface.diskEDist g' v z₀ z ≤ ENNReal.ofReal r →
         ∀ᶠ w in 𝓝 z, 1 / 2 ≤ metricScalarAt g' (diskExtension v w)) →
       r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * (1 / 2))))
     {ι : Type*} (N : ι → Set X) (Z : ι → X → ℝ) (hN : ∀ b, IsOpen (N b))
@@ -38,17 +38,17 @@ theorem confined_of_neck_bands_of_intrinsic_radius_bound (g' : SmoothRiemannianM
     {Us V K₀ : Set X} (hUs : IsOpen Us) (hV : IsOpen V) (hUV : Disjoint Us V)
     (hsep : ∀ x, (∀ b, ¬ (x ∈ N b ∧ Z b x = 0)) → x ∈ Us ∪ V) (hUK : Us ⊆ K₀)
     (hγ : ∀ θ, γ θ ∈ Us) : range v ⊆ K₀ :=
-  confined_in_survivor_of_neck_exclusion v N Z hUs hV hUV hsep hUK hγ htr fun b =>
-    not_mem_middle_sphere_of_stability_bound g' hv (hN b) (hZ b) (hcl b) (hdz b) (hR b)
+  MinimalSurface.confined_in_survivor_of_neck_exclusion v N Z hUs hV hUV hsep hUK hγ htr fun b =>
+    MinimalSurface.not_mem_middle_sphere_of_stability_bound g' hv (hN b) (hZ b) (hcl b) (hdz b) (hR b)
       (DifferentialGeometry.RicciFlow.LongTime.diskTrace_not_mem_of_weakTrace htr (hγband b)) hIMS05
 
 theorem confined_of_neck_bands_of_scaled_metric_and_intrinsic_radius_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) (c : ℝ) (hc : 0 < c)
     {v : C(closedDisk, X)} (hv : DiskSmoothInterior (E := E) v)
     (hg : ∀ σ : ℝ, 0 < σ → ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
       IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-        diskEDist g v z₀ z ≤ ENNReal.ofReal r} →
-      (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g v z₀ z = ENNReal.ofReal r) →
-      (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g v z₀ z ≤ ENNReal.ofReal r →
+        MinimalSurface.diskEDist g v z₀ z ≤ ENNReal.ofReal r} →
+      (∃ z ∈ Metric.ball (0 : ℂ) 1, MinimalSurface.diskEDist g v z₀ z = ENNReal.ofReal r) →
+      (∀ z ∈ Metric.ball (0 : ℂ) 1, MinimalSurface.diskEDist g v z₀ z ≤ ENNReal.ofReal r →
         ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt g (diskExtension v w)) →
       r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ)))
     {ι : Type*} (N : ι → Set X) (Z : ι → X → ℝ) (hN : ∀ b, IsOpen (N b))

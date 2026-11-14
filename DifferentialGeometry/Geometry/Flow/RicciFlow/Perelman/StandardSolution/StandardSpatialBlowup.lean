@@ -154,7 +154,7 @@ theorem standard_uniform_exterior_scalar_bound
       (fun n : ℕ => (show (n : ℝ) ≤ (n : ℝ) + 1 by linarith).trans (hx n)) tendsto_natCast_atTop_atTop
     apply hn.congr'
     filter_upwards with n
-    rw [(S n).val.initial, StandardCap.distance_zero]
+    rw [(S n).val.initial, Geometry.Neck.StandardCap.distance_zero]
   have hbpos : 0 < b := by
     by_contra h
     have hbzero : b = 0 := le_antisymm (le_of_not_gt h) hb.1

@@ -40,7 +40,7 @@ private theorem not_cooriented_projective_embedding
     fun p => curveAt v hc (f p.1) p.2
   let q : S × ℝ → ThreeSpace := F ∘ SphereAntipodalQuotient.productProjection
   have hproj : IsLocalDiffeomorph CI CI ∞ SphereAntipodalQuotient.productProjection :=
-    isLocalDiffeomorph_prod_real SphereAntipodalQuotient.proj
+    Manifold.isLocalDiffeomorph_prod_real SphereAntipodalQuotient.proj
       SphereAntipodalQuotient.isLocalDiffeomorph_proj
   have hF (x : SphereAntipodalQuotient) :
       IsLocalDiffeomorphAt CI ThreeModel ∞ F (x, 0) :=

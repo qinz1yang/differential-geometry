@@ -30,7 +30,7 @@ theorem exists_nominal_bound {K : ObservedHistory.{u}} {i : Fin K.eventCount}
 
 theorem exists_regularCrossing_of_scalar_nonpos {K : ObservedHistory.{u}}
     {i : Fin K.eventCount} {p : CutoffParameters} (R : GeometricCutoffRecord K i p)
-    (hscale : ∀ (b : (K.event i).RetainedBoundaryIndex) (z : ThreeBall),
+    (hscale : ∀ (b : (K.event i).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
       (R.static b).neck.scale / 2 ≤
         metricScalarAt (R.static b).witness.metric ((R.static b).witness.cap z))
     (hrc : p.recenterConstant * p.delta (K.time i.succ) ≤ 1 / 2)

@@ -21,17 +21,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem diskSegLength_scaleMetric (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M)) (p p' : ℂ) :
-    diskSegLength (scaleMetric c hc g) q p p' =
-      ENNReal.ofReal (Real.sqrt c) * diskSegLength g q p p' := by
-  unfold diskSegLength
+    MinimalSurface.diskSegLength (scaleMetric c hc g) q p p' =
+      ENNReal.ofReal (Real.sqrt c) * MinimalSurface.diskSegLength g q p p' := by
+  unfold MinimalSurface.diskSegLength
   exact riemannianCurveELength_scaleMetric c hc g
     (diskExtension q ∘ fun t : ℝ => p + t • (p' - p)) 0 1
 
 theorem diskEDist_scaleMetric (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M)) (z w : ℂ) :
-    diskEDist (scaleMetric c hc g) q z w =
-      ENNReal.ofReal (Real.sqrt c) * diskEDist g q z w := by
-  simp only [diskEDist]
+    MinimalSurface.diskEDist (scaleMetric c hc g) q z w =
+      ENNReal.ofReal (Real.sqrt c) * MinimalSurface.diskEDist g q z w := by
+  simp only [MinimalSurface.diskEDist]
   exact DifferentialGeometry.Geometry.chainEDist_scaleMetric c hc
     (Metric.ball (0 : ℂ) 1) g
     (fun p p' => diskExtension q ∘ fun t : ℝ => p + t • (p' - p)) 0 1 z w
@@ -40,19 +40,19 @@ theorem radius_bound_scale [FiniteDimensional ℝ E]
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hg : ∀ σ : ℝ, 0 < σ → ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
       IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-        diskEDist g q z₀ z ≤ ENNReal.ofReal r} →
-      (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g q z₀ z = ENNReal.ofReal r) →
-      (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g q z₀ z ≤ ENNReal.ofReal r →
+        MinimalSurface.diskEDist g q z₀ z ≤ ENNReal.ofReal r} →
+      (∃ z ∈ Metric.ball (0 : ℂ) 1, MinimalSurface.diskEDist g q z₀ z = ENNReal.ofReal r) →
+      (∀ z ∈ Metric.ball (0 : ℂ) 1, MinimalSurface.diskEDist g q z₀ z ≤ ENNReal.ofReal r →
         ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt g (diskExtension q w)) →
       r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ)))
     {σ : ℝ} (hσ : 0 < σ) :
     ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
       IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-        diskEDist (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r} →
+        MinimalSurface.diskEDist (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r} →
       (∃ z ∈ Metric.ball (0 : ℂ) 1,
-        diskEDist (scaleMetric c hc g) q z₀ z = ENNReal.ofReal r) →
+        MinimalSurface.diskEDist (scaleMetric c hc g) q z₀ z = ENNReal.ofReal r) →
       (∀ z ∈ Metric.ball (0 : ℂ) 1,
-        diskEDist (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r →
+        MinimalSurface.diskEDist (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r →
         ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt (scaleMetric c hc g) (diskExtension q w)) →
       r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ)) := by
   intro z₀ r h₀ hr hK hS hR
@@ -62,18 +62,18 @@ theorem radius_bound_scale [FiniteDimensional ℝ E]
   have hat : a ≠ ⊤ := ENNReal.ofReal_ne_top
   have hr' : ENNReal.ofReal r = a * ENNReal.ofReal (r / Real.sqrt c) := by
     rw [ha, ← ENNReal.ofReal_mul hsc.le, mul_div_cancel₀ _ hsc.ne']
-  have hle : ∀ z, diskEDist (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r ↔
-      diskEDist g q z₀ z ≤ ENNReal.ofReal (r / Real.sqrt c) := by
+  have hle : ∀ z, MinimalSurface.diskEDist (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r ↔
+      MinimalSurface.diskEDist g q z₀ z ≤ ENNReal.ofReal (r / Real.sqrt c) := by
     intro z
     rw [diskEDist_scaleMetric, hr', ENNReal.mul_le_mul_iff_right ha0 hat]
-  have heq : ∀ z, diskEDist (scaleMetric c hc g) q z₀ z = ENNReal.ofReal r ↔
-      diskEDist g q z₀ z = ENNReal.ofReal (r / Real.sqrt c) := by
+  have heq : ∀ z, MinimalSurface.diskEDist (scaleMetric c hc g) q z₀ z = ENNReal.ofReal r ↔
+      MinimalSurface.diskEDist g q z₀ z = ENNReal.ofReal (r / Real.sqrt c) := by
     intro z
     rw [diskEDist_scaleMetric, hr', ENNReal.mul_right_inj ha0 hat]
   have hset : {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-      diskEDist (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r} =
+      MinimalSurface.diskEDist (scaleMetric c hc g) q z₀ z ≤ ENNReal.ofReal r} =
       {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-        diskEDist g q z₀ z ≤ ENNReal.ofReal (r / Real.sqrt c)} := by
+        MinimalSurface.diskEDist g q z₀ z ≤ ENNReal.ofReal (r / Real.sqrt c)} := by
     ext z
     exact and_congr_right fun _ => hle z
   have key := hg (c * σ) (mul_pos hc hσ) z₀ (r / Real.sqrt c) h₀ (div_pos hr hsc) (hset ▸ hK)

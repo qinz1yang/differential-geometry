@@ -59,14 +59,14 @@ theorem subsingleton_homotopyGroup_two_of_hurewiczFrontier (h : RfsHurewiczFront
 
 theorem bijective_hurewiczThree_of_hurewiczFrontier (h : RfsHurewiczFrontier M)
     (hdeg : cubeSphereCollapseClassIsUnit.{u}) (q : M) :
-    Function.Bijective (hurewiczThree q) :=
+    Function.Bijective (Topology.hurewiczThree q) :=
   (DifferentialGeometry.Topology.rfs_homotopy_groups_of_sphereHurewiczCanonical
     q h.1 hdeg h.2.1 h.2.2).2
 
 theorem nonempty_mulEquiv_homotopyGroup_three_of_hurewiczFrontier (h : RfsHurewiczFrontier M)
     (hdeg : cubeSphereCollapseClassIsUnit.{u}) (q : M) :
-    Nonempty (HomotopyGroup (Fin 3) M q ≃* Multiplicative (IntegralHomology M 3)) :=
-  ⟨MulEquiv.ofBijective (hurewiczThreeHom q)
+    Nonempty (HomotopyGroup (Fin 3) M q ≃* Multiplicative (Topology.IntegralHomology M 3)) :=
+  ⟨MulEquiv.ofBijective (Topology.hurewiczThreeHom q)
     (bijective_hurewiczThree_of_hurewiczFrontier h hdeg q)⟩
 
 theorem rfsHurewiczFrontier_of_lowDegreeFrontier
@@ -86,7 +86,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem rfs_homotopy_groups_of_hurewiczFrontier (h : RfsHurewiczFrontier M)
     (hdeg : cubeSphereCollapseClassIsUnit.{u}) (o : TangentOrientationSection M) (q : M) :
-    Subsingleton (HomotopyGroup (Fin 2) M q) ∧ Function.Bijective (hurewiczThree q) := by
+    Subsingleton (HomotopyGroup (Fin 2) M q) ∧ Function.Bijective (Topology.hurewiczThree q) := by
   let _ := o
   exact DifferentialGeometry.Topology.rfs_homotopy_groups_of_sphereHurewiczCanonical
     q h.1 hdeg h.2.1 h.2.2

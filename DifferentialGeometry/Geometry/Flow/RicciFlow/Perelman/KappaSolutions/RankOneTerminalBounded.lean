@@ -135,7 +135,7 @@ theorem KLim.rankOne_terminal_scalar_bddAbove {kappa : ℝ} (hK : KLim (I := I) 
       (terminal_surface_factor_local_jets hK hdim P) P.complete hdim2 hnonneg hsec
       (kappa / 2) (by linarith [hK.kappa_pos]) hnc
   have hdown : BddAbove (Set.range (metricScalarAt (I := I) (F.S.base.metric 0))) :=
-    (bddAbove_scalar_iff_of_universalCover_product (F.S.base.metric 0) P.h P.Phi
+    (Geometry.Metric.bddAbove_scalar_iff_of_universalCover_product (F.S.base.metric 0) P.h P.Phi
       P.product).mpr hbdd
   exact hdown
 

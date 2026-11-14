@@ -54,7 +54,7 @@ private theorem initial_standard_cap_comparison_parameters
         ∀ S : StandardSolution, ∀ t ∈ Icc 0 η,
           metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
             (L.base.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
-            (standardCapMetric.restrictOpen (standardCapWindow D)) < ε := by
+            (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < ε := by
   obtain ⟨η₀, ε₀, hη₀, hη₀σ, hε₀, hε₀half, hcompare⟩ :=
     exists_uniform_initial_standard_cap_comparison D r (2 * r) σ ε
       (by linarith) hfit hσ hε N (fun _ => Real.sqrt C)
@@ -148,7 +148,7 @@ theorem exists_uniform_finiteFullPreparedMetric_initial_standard_cap_comparison
           ∀ S : StandardSolution, ∀ t ∈ Icc 0 τ,
             metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
               (L.base.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
-              (standardCapMetric.restrictOpen (standardCapWindow D)) < εtarget := by
+              (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < εtarget := by
   obtain ⟨σ, C, hσ, hC, hproduce⟩ :=
     exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative_bound
       N (64 * r) P B (mul_pos (by norm_num) hr) hP

@@ -238,7 +238,7 @@ theorem WindowedModelWitness.scalar_le_of_bounded_model
     exact W.buffered_ball (riemannianClosedBallOf_mono _ _
       (hradius.trans (le_add_of_nonneg_right zero_le_one)) (hmodel y).1)
   have htarget : W.embedding.target = univ :=
-    KappaSolutions.partialDiffeomorph_target_eq_univ_of_compact_source W.embedding
+    Topology.Manifold.partialDiffeomorph_target_eq_univ_of_compact_source W.embedding
       (hsource.symm ▸ hcompact) ⟨W.model.basepoint, hsource.symm ▸ mem_univ _⟩
   let y := W.embedding.symm z
   have hy : y ∈ W.embedding.source := W.embedding.map_target (htarget.symm ▸ mem_univ z)

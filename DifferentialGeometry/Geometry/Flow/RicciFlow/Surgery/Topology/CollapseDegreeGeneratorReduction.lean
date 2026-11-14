@@ -67,20 +67,20 @@ theorem rfs_whole_parent_map_surjective : Function.Surjective K.canonicalWholePa
   K.rfs_whole_parent_map_surjective_of_cover K.rfs_collapse_cover
 
 theorem collapseClassGenerator_iff_surjective
-    {a : IntegralHomology (G.Parent c).Carrier 3}
-    {b : IntegralHomology (G.Child c).Carrier 3} {k : ℤ}
-    (hmap : integralHomologyMap 3 K.canonicalWholeParentMap a = k • b)
+    {a : Topology.IntegralHomology (G.Parent c).Carrier 3}
+    {b : Topology.IntegralHomology (G.Child c).Carrier 3} {k : ℤ}
+    (hmap : Topology.integralHomologyMap 3 K.canonicalWholeParentMap a = k • b)
     (ha : Function.Bijective (fun z : ℤ => z • a))
     (hb : Function.Bijective (fun z : ℤ => z • b)) :
     K.CollapseClassGenerator a ↔
-      Function.Surjective (integralHomologyMap 3 K.canonicalWholeParentMap) := by
+      Function.Surjective (Topology.integralHomologyMap 3 K.canonicalWholeParentMap) := by
   constructor
   · rintro ⟨φ, hφ⟩
     have hk : IsUnit k :=
       DifferentialGeometry.Topology.isUnit_of_exists_linearMap_eq_one _
         ⟨φ, hφ⟩ hmap
     have hgen : Function.Surjective
-        (fun z : ℤ => z • integralHomologyMap 3 K.canonicalWholeParentMap a) := by
+        (fun z : ℤ => z • Topology.integralHomologyMap 3 K.canonicalWholeParentMap a) := by
       intro w
       obtain ⟨m, hm⟩ := hb.2 w
       rcases Int.isUnit_iff.mp hk with hk1 | hk1
@@ -98,7 +98,7 @@ theorem collapseClassGenerator_iff_surjective
 
 theorem surjective_integralHomologyMap_of_coreRetraction
     (hρ : G.CollapseCoreRetraction c) :
-    Function.Surjective (integralHomologyMap 3 K.canonicalWholeParentMap) := by
+    Function.Surjective (Topology.integralHomologyMap 3 K.canonicalWholeParentMap) := by
   obtain ⟨ρ, hρ⟩ := hρ
   let s : C(G.transition.ChildCarrier c, G.transition.ParentCarrier c) :=
     (G.transition.childCoreIntoParent c).comp ρ
@@ -127,10 +127,10 @@ theorem surjective_integralHomologyMap_of_coreRetraction
 
 theorem rfs_collapse_degree_of_localDistanceControl_and_bijective_zsmul
     (hlip : K.LocalTerminalDistanceControl K.canonicalWholeParentMap)
-    (hsurj : Function.Surjective (integralHomologyMap 3 K.canonicalWholeParentMap))
-    {a : IntegralHomology (G.Parent c).Carrier 3}
-    {b : IntegralHomology (G.Child c).Carrier 3} {k : ℤ}
-    (hmap : integralHomologyMap 3 K.canonicalWholeParentMap a = k • b)
+    (hsurj : Function.Surjective (Topology.integralHomologyMap 3 K.canonicalWholeParentMap))
+    {a : Topology.IntegralHomology (G.Parent c).Carrier 3}
+    {b : Topology.IntegralHomology (G.Child c).Carrier 3} {k : ℤ}
+    (hmap : Topology.integralHomologyMap 3 K.canonicalWholeParentMap a = k • b)
     (ha : Function.Bijective (fun z : ℤ => z • a))
     (hb : Function.Bijective (fun z : ℤ => z • b))
     (hk : 0 < k) :
@@ -140,7 +140,7 @@ theorem rfs_collapse_degree_of_localDistanceControl_and_bijective_zsmul
     (∀ x : G.transition.ChildCore c,
       K.canonicalWholeParentMap (G.transition.childCoreIntoParent c x) =
         G.transition.childCoreInclusion c x) ∧
-    integralHomologyMap 3 K.canonicalWholeParentMap a = b ∧
+    Topology.integralHomologyMap 3 K.canonicalWholeParentMap a = b ∧
     Function.Surjective K.canonicalWholeParentMap :=
   K.rfs_collapse_degree_of_localTerminalDistanceControl_and_class_generator a b hlip hmap
     ((K.collapseClassGenerator_iff_surjective hmap ha hb).mpr hsurj) hk
@@ -153,10 +153,10 @@ namespace GeometricCutoffRecord
 
 theorem rfs_collapse_degree_of_localTerminalEDistComparison_and_bijective_zsmul
     (Kc : (c' : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c')
-    (a : IntegralHomology (G.Parent c).Carrier 3) (b : IntegralHomology (G.Child c).Carrier 3)
+    (a : Topology.IntegralHomology (G.Parent c).Carrier 3) (b : Topology.IntegralHomology (G.Child c).Carrier 3)
     {k : ℤ} (hcollapse : G.LocalTerminalEDistComparison Kc)
-    (hsurj : Function.Surjective (integralHomologyMap 3 (Kc c).canonicalWholeParentMap))
-    (hmap : integralHomologyMap 3 (Kc c).canonicalWholeParentMap a = k • b)
+    (hsurj : Function.Surjective (Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap))
+    (hmap : Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap a = k • b)
     (ha : Function.Bijective (fun z : ℤ => z • a))
     (hb : Function.Bijective (fun z : ℤ => z • b))
     (hk : 0 < k) :
@@ -166,7 +166,7 @@ theorem rfs_collapse_degree_of_localTerminalEDistComparison_and_bijective_zsmul
     (∀ x : G.transition.ChildCore c,
       (Kc c).canonicalWholeParentMap (G.transition.childCoreIntoParent c x) =
         G.transition.childCoreInclusion c x) ∧
-    integralHomologyMap 3 (Kc c).canonicalWholeParentMap a = b ∧
+    Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap a = b ∧
     Function.Surjective (Kc c).canonicalWholeParentMap :=
   ComparisonSupport.rfs_collapse_degree_of_localDistanceControl_and_bijective_zsmul (Kc c)
     (ComparisonSupport.localTerminalDistanceControl_of_localTerminalEDistComparison Kc

@@ -582,7 +582,7 @@ private theorem exists_failed_crossing_cap
     (hnot : ¬ Nonempty (BackwardPointTrace H first last hle x)) :
     ∃ (i : Fin H.eventCount) (_ : first ≤ i.castSucc) (hl : i.succ ≤ last)
       (A : BackwardPointTrace H i.succ last hl x)
-      (b : (H.event i).RetainedBoundaryIndex) (z : ThreeBall),
+      (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       (¬ ∃ y, (H.event i).RegularCrossing y (A.point i.succ le_rfl hl)) ∧
       (H.event i).transition.trace.presentation
         ((H.event i).transition.trace.capping.cap b.val z) =
@@ -667,7 +667,7 @@ private theorem exists_closed_trace_buffer_or_radius_boundary_cap
        ∃ x ∈ riemannianClosedBallOf (H.stageMetric (H.activeStage t) t.val) p σ,
         ∃ (i : Fin H.eventCount) (hl : i.succ ≤ H.activeStage t)
           (A : BackwardPointTrace H i.succ (H.activeStage t) hl x)
-          (b : (H.event i).RetainedBoundaryIndex) (z : ThreeBall),
+          (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           t.val - σ ^ 2 ≤ H.time i.succ ∧ H.time i.succ ≤ t.val ∧
           (¬ ∃ y, (H.event i).RegularCrossing y (A.point i.succ le_rfl hl)) ∧
           (H.event i).transition.trace.presentation
@@ -712,7 +712,7 @@ theorem ObservedHistory.csSup_parabolicallyRmControlledBall_eq_or_cap_or_curvatu
        (∃ x ∈ riemannianClosedBallOf (H.stageMetric (H.activeStage t) t.val) p σ,
         ∃ (i : Fin H.eventCount) (hl : i.succ ≤ H.activeStage t)
           (A : BackwardPointTrace H i.succ (H.activeStage t) hl x)
-          (b : (H.event i).RetainedBoundaryIndex) (z : ThreeBall),
+          (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           t.val - σ ^ 2 ≤ H.time i.succ ∧ H.time i.succ ≤ t.val ∧
           (¬ ∃ y, (H.event i).RegularCrossing y (A.point i.succ le_rfl hl)) ∧
           (H.event i).transition.trace.presentation
@@ -1669,7 +1669,7 @@ private theorem exists_cap_contact_scale_bound
         ∀ {fixed : StaticCapScaffold} {m : ℕ} {ε : ℝ}, ε ≤ ε₀ → 2 ≤ m →
         ∀ {b : (H.event i).RetainedBoundaryIndex}
           (S : (H.event i).PresentedStaticCap fixed D m ε b), S.hasCanonicalWindow →
-        ∀ z : ThreeBall,
+        ∀ z : Topology.Manifold.ThreeBall,
           (H.event i).transition.trace.presentation
             ((H.event i).transition.trace.capping.cap b.val z) =
               Sum.inl (A.point i.succ le_rfl hl) →
@@ -1817,7 +1817,7 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
         ∀ {fixed : StaticCapScaffold} {m : ℕ} {ε : ℝ}, ε ≤ ε₀ → 2 ≤ m →
         ∀ {b : (H.event i).RetainedBoundaryIndex}
           (S : (H.event i).PresentedStaticCap fixed D m ε b), S.hasCanonicalWindow →
-        ∀ z : ThreeBall,
+        ∀ z : Topology.Manifold.ThreeBall,
           (H.event i).transition.trace.presentation
             ((H.event i).transition.trace.capping.cap b.val z) =
               Sum.inl (A.point i.succ le_rfl hl) →
@@ -1915,17 +1915,17 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
     nlinarith only [hu, hsqrt18]
   have hmetricBounds (v : standardCapWindow D) (hv : ‖v.val‖ < D)
       (X : TangentSpace ThreeModel v) :
-      (1 / 4 : ℝ) * StandardCap.metric.inner v.val X X ≤
+      (1 / 4 : ℝ) * Geometry.Neck.StandardCap.metric.inner v.val X X ≤
         (scaleMetric S.neck.scale S.neck.scale_pos (H.initialMetric i.succ)).inner (S.window v)
           (mfderiv ThreeModel ThreeModel S.window v X) (mfderiv ThreeModel ThreeModel S.window v X) ∧
       (scaleMetric S.neck.scale S.neck.scale_pos (H.initialMetric i.succ)).inner (S.window v)
           (mfderiv ThreeModel ThreeModel S.window v X) (mfderiv ThreeModel ThreeModel S.window v X) ≤
-        4 * StandardCap.metric.inner v.val X X := by
+        4 * Geometry.Neck.StandardCap.metric.inner v.val X X := by
     have hb := w.window_inner_bounds hεhalf hv X
     simp only [SmoothRiemannianMetric.restrictOpen_inner, standardCapMetric_eq_metric] at hb
     rw [hmetric v X X, H.event_output i] at hb
     rw [scaleMetric_inner]
-    have hn := metric_inner_self_nonneg StandardCap.metric v.val X
+    have hn := metric_inner_self_nonneg Geometry.Neck.StandardCap.metric v.val X
     constructor
     · linarith only [hb.1, hn]
     · linarith only [hb.2, hn]

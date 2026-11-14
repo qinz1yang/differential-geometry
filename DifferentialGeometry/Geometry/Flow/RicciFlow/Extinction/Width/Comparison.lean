@@ -71,7 +71,7 @@ theorem loopLength_le_of_lipschitz (h : SmoothRiemannianMetric J Q)
   apply (ENNReal.ofReal_le_ofReal_iff V.coe_nonneg).mp
   rw [loopLength_eq_riemannianCurveLength h γ ⟨V, hV⟩,
     ENNReal.ofReal_coe_nnreal]
-  unfold riemannianCurveLength
+  unfold Geometry.Metric.CurveVariation.riemannianCurveLength
   refine iSup_le fun p => ?_
   have hstep (i : ℕ) : edist ((p.2.1 (i + 1) : ℝ) : Surgery.Topology.Circle)
       ((p.2.1 i : ℝ) : Surgery.Topology.Circle) ≤
@@ -134,7 +134,7 @@ theorem loopLength_postcompose_le (g : SmoothRiemannianMetric I P)
     loopLength_eq_riemannianCurveLength g γ hlip,
     loopLength_eq_riemannianCurveLength h (f.comp γ)
       (IsLipschitzLoop.postcompose g h f L hf γ hlip)]
-  exact riemannianCurveLength_comp_le g h f L hf (loopLift γ) 0 1
+  exact Geometry.Metric.CurveVariation.riemannianCurveLength_comp_le g h f L hf (loopLift γ) 0 1
 
 omit connectedQ connectedP in
 theorem leastArea_postcompose_le (g : SmoothRiemannianMetric I P)

@@ -93,7 +93,7 @@ theorem window_ne_of_regularCrossing_of_radial
   obtain ⟨w, hw, -, hwq⟩ := hcross
   have hc : z.val ∈ standardCapClosedCore := by
     rw [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right,
-      standardCapL_eq_transitionEnd]
+      Geometry.Neck.StandardCap.standardCapL_eq_transitionEnd]
     exact hz
   have h1 : S.witness.window z = S.witness.capChart ⟨z.val, hc⟩ := hrad.1 z.val z.2 hc
   obtain ⟨k, hk⟩ : S.witness.capChart ⟨z.val, hc⟩ ∈ Set.range S.witness.cap := by

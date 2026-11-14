@@ -476,7 +476,7 @@ theorem exists_complete_nonnegative_backward_metric_limit_before_time_of_scalar_
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   let U : ℕ → TopologicalSpace.Opens L.space.M := fun n =>
     ⟨riemannianBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) L.space.basepoint ((n : ℝ) + 1),
-      isOpen_riemannianBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) L.space.basepoint _⟩
+      Geometry.Metric.isOpen_riemannianBallOf (I := ThreeSpaceModel) (B.solution.base.metric s) L.space.basepoint _⟩
   have hbase (n : ℕ) : L.space.basepoint ∈ U n := by
     change riemannianEDistOf (I := ThreeSpaceModel) (B.solution.base.metric s)
       L.space.basepoint L.space.basepoint < ENNReal.ofReal ((n : ℝ) + 1)

@@ -15,19 +15,19 @@ universe u
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem discardedCap_positive (b : E.trace.tubes.Boundary) (hb : E.trace.capDiscarded b) :
-    letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
-    ∀ x : ThreeBall, (𝓡∂ 3).IsInteriorPoint x →
+    letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
+    ∀ x : Topology.Manifold.ThreeBall, (𝓡∂ 3).IsInteriorPoint x →
       ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-          (Subtype.val : ThreeBall → ThreeSpace) x),
+          (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x),
       ∃ hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (E.trace.discardedCap b hb) x),
         Orientation.map (Fin 3)
           ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-            (Subtype.val : ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
+            (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
             (LinearEquiv.ofBijective
               (mfderiv (𝓡∂ 3) ThreeModel (E.trace.discardedCap b hb) x).toLinearMap hj))
           ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =
             (if b.2 then (1 : ℝˣ) else -1) • D.orientation.orientation (E.trace.discardedCap b hb x) := by
-  let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+  let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
   intro x hx
   obtain ⟨hi, hk, hcap⟩ := E.cap_positive b x hx
   obtain ⟨hp, hpres⟩ := E.presentation_positive (E.trace.capping.cap b x)
@@ -49,7 +49,7 @@ theorem discardedCap_positive (b : E.trace.tubes.Boundary) (hb : E.trace.capDisc
     mfderiv_comp x (E.presentation.contMDiff.mdifferentiable (by simp) _)
       ((E.cap_smooth b).contMDiff.mdifferentiable (by simp) x)] at hd
   let A : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
-    (mfderiv (𝓡∂ 3) ThreeModel (Subtype.val : ThreeBall → ThreeSpace) x).toLinearMap hi
+    (mfderiv (𝓡∂ 3) ThreeModel (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x).toLinearMap hi
   let B : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective
     (mfderiv (𝓡∂ 3) ThreeModel (E.trace.capping.cap b) x).toLinearMap hk
   let C : ThreeSpace ≃ₗ[ℝ] ThreeSpace := LinearEquiv.ofBijective

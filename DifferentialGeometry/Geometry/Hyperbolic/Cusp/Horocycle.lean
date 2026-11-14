@@ -18,7 +18,6 @@ open DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section Restrict
@@ -232,7 +231,7 @@ theorem collar_horocycle_acceleration
       ((hγ t).mdifferentiableAt (by simp)) 1
   have hGauss : ∀ w : TangentSpace torusModel (γ t),
       g.inner p a (mfderiv torusModel (𝓡 3) ι (γ t) w) = 0 :=
-    inner_acceleration_comp_mfderiv_eq_zero (τ.cusp j).torusMetric
+    Submanifold.inner_acceleration_comp_mfderiv_eq_zero (τ.cusp j).torusMetric
       g hιs (collarSlice_inner d) hγ hgeo t
   have hq0 : collarHeight H τ j d p = 0 := collarHeight_collarSlice d (γ t)
   obtain ⟨hHess, hgrad⟩ := cusp_barrier_data H τ j d heq p hq0.ge
@@ -244,7 +243,7 @@ theorem collar_horocycle_acceleration
   have hn : g.inner p n n = 1 :=
     hgrad.trans (by rw [hq0, mul_zero, Real.exp_zero])
   have hN : g.inner p n a = _ :=
-    inner_gradFun_acceleration_eq_neg_hessFun g hρ hβ
+    Submanifold.inner_gradFun_acceleration_eq_neg_hessFun g hρ hβ
       (fun s => (collarRho_collarSlice d (γ s)).trans
         (collarRho_collarSlice d (γ 0)).symm) t
   have hdh : mvfderiv (𝓡 3) (collarHeight H τ j d) p v = 0 :=
@@ -264,7 +263,7 @@ theorem collar_horocycle_acceleration
     change _ = Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) + 1
     simp only [Module.finrank_prod, finrank_euclideanSpace, Fintype.card_fin]
   have hsq : g.inner p a a = (g.inner p a n) ^ 2 :=
-    inner_self_eq_sq_of_normal g p
+    Submanifold.inner_self_eq_sq_of_normal g p
       (mfderiv torusModel (𝓡 3) ι (γ t)).toLinearMap hL hdim n a hn hnL hGauss
   exact hsq.trans ((congrArg (fun r : ℝ => r ^ 2)
     ((g.symm p a n).trans (hN.trans (congrArg (fun r : ℝ => -r) hH)))).trans (neg_sq _))

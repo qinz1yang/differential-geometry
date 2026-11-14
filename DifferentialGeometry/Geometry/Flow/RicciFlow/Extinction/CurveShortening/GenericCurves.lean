@@ -255,7 +255,7 @@ theorem exists_generic_loopFamily_approximation_sequence
       e.smooth e.isClosedEmbedding.isEmbedding e.injective_mfderiv
   let R : Width.SmoothTubularRetraction e := ⟨U, hU, heU, r, hr, hleft⟩
   obtain ⟨δ, hδ, hctr⟩ :=
-    exists_pos_forall_loopFamily_isContractibleLoop_of_iteratedFDerivWithin_zero
+    Topology.exists_pos_forall_loopFamily_isContractibleLoop_of_iteratedFDerivWithin_zero
       (g a) e.map e.isClosedEmbedding.isEmbedding
   have hsize (j : ℕ) : 0 < min δ (1 / ((j : ℝ) + 1)) :=
     lt_min hδ (by positivity)

@@ -61,8 +61,8 @@ theorem tower_bound_to_intrinsic
         (iterCov (I := I) gRef 2 T N y)) ≤
       Cpp * Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + N)
         (iterCov (I := I) gRef 2 T' N y)) + Cppp := by
-  rw [← compL2_tower_eq (I := I) gRef T frame hframe hu hy hinv N,
-    ← compL2_tower_eq (I := I) gRef T' frame hframe hu hy hinv N]
+  rw [← Metric.Convergence.compL2_tower_eq (I := I) gRef T frame hframe hu hy hinv N,
+    ← Metric.Convergence.compL2_tower_eq (I := I) gRef T' frame hframe hu hy hinv N]
   exact hbound
 
 omit [VectorBundle ℝ E (TangentSpace I : M → Type _)]
@@ -135,9 +135,9 @@ theorem aN_intrinsic_point
     (I := I) (M := M) (leviCivitaConnection (I := I) g)
     (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g)
   let ricComp : M → (Fin (1 + 1) → Idx) → Real := frameComp0S (I := I) ricSec frame
-  let diff : M → (Fin (2 + 1) → Idx) → Real := christoffelDifferenceField chrG chrH
+  let diff : M → (Fin (2 + 1) → Idx) → Real := Metric.Convergence.christoffelDifferenceField chrG chrH
   have hBd : ∀ c : ℕ, ∃ Bc, 0 ≤ Bc ∧ (c < N - 1 → ∀ z ∈ u,
-      compL2 (iterCovCompU (I := I) frame chrH diff c z) ≤ Bc) := by
+      compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH diff c z) ≤ Bc) := by
     intro c
     by_cases hc : c < N - 1
     · obtain ⟨C, hC0, hCb⟩ := exists_connection_difference_component_bound_in_frame hu gRef frame hframe hframeS hchrH
@@ -156,7 +156,7 @@ theorem aN_intrinsic_point
     C0 Kg (N - 1)
   have htop := htopForMetric g hchrG hgsm Ginv hinv hGinv hgB
   have hDtop : ∀ x ∈ u,
-      compL2 (iterCovCompU (I := I) frame chrH diff (N - 1) x) ≤
+      compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH diff (N - 1) x) ≤
         Ctop * (1 + compL2 (iterCovComp (I := I) frame chrH gComp N x)) := by
     intro x hx
     have h := htop x hx

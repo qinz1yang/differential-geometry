@@ -134,7 +134,7 @@ theorem exists_pointed_uniform_chart_jet_bound
     intro q hq
     obtain ⟨Cself, hself⟩ := metricCovDerivNorm_bddOn (I := I)
       hKc q (L.S.base.metric 0) (L.S.base.metric 0)
-    have hclose := eventually_pointed_extension_metric_close
+    have hclose := Geometry.Metric.Convergence.eventually_pointed_extension_metric_close
       (Phi.atTime (L := L) 0) C0 hc0 (fun i => G i 0) Kc hKc
       (by
         filter_upwards [hG Kc hKc] with i hi

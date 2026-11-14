@@ -20,16 +20,16 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a
 
 theorem cap_image_or_regularCrossing (hold : E.old = E.transition.trace.retainedCore)
     (q : Q.Carrier) :
-    (∃ (b : E.transition.trace.tubes.Boundary) (x : ThreeBall),
+    (∃ (b : E.transition.trace.tubes.Boundary) (x : Topology.Manifold.ThreeBall),
         E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q) ∨
       ∃ p : P.Carrier, E.RegularCrossing p q := by
   classical
-  by_cases hcap : ∃ (b : E.transition.trace.tubes.Boundary) (x : ThreeBall),
+  by_cases hcap : ∃ (b : E.transition.trace.tubes.Boundary) (x : Topology.Manifold.ThreeBall),
       E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q
   · exact Or.inl hcap
   right
   refine E.exists_regularCrossing_of_mem_interior_oldOutput q ?_
-  have : CompactSpace ThreeBall := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
+  have : CompactSpace Topology.Manifold.ThreeBall := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
   let T := E.transition.trace
   let g : Q.Carrier → E.capped.Carrier := fun q' => T.presentation.symm (Sum.inl q')
   have hg : Continuous g := T.presentation.symm.continuous.comp continuous_inl

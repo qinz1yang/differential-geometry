@@ -1468,7 +1468,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
     have hTf2sq :
         normSq0S (I := I) (g₁ t) x 4 (forwardUniquenessTf (I := I) g₂ t x) ^ 2 ≤ BR2 ^ 2 := by
       exact sq_le_sq_of_nonneg hTf20 hTf2
-    have hQ0 := curvatureQuadraticCombination_difference_norm_sq_le (I := I) (g₁ t) (g₂ t)
+    have hQ0 := Geometry.Metric.curvatureQuadraticCombination_difference_norm_sq_le (I := I) (g₁ t) (g₂ t)
       (forwardUniquenessTf (I := I) g₁ t) (forwardUniquenessTf (I := I) g₂ t) x hΛ0
       (hΛ t hIcc x) (hBH t hIcc x)
     have hQ :

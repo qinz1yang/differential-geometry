@@ -18,7 +18,6 @@ open scoped ContDiff Manifold Topology BigOperators
 namespace DifferentialGeometry.Geometry
 
 open Riemannian Operator Curvature
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -168,7 +167,7 @@ theorem normalVariation_covariantDerivative_norm_sq
     let correction : A := (metricCov gN)
       (fun q : N => (c : TangentSpace 𝓘(ℝ, A) q)) z a
     have heq : Q a c = C a c - P correction :=
-      (immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDiffOn
+      (Submanifold.immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDiffOn
         N U hUon g gN z a c).symm
     rw [heq, map_sub, hWP, sub_zero]
   have hWpair (a c : A) : B z (DW a) (P c) = -(φ z * B z (n z) (Q a c)) := by

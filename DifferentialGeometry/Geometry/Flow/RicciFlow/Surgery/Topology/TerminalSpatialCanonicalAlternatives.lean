@@ -1052,7 +1052,7 @@ theorem TerminalLimitMetric.eventually_spatial_neck_slab_subset_spatial_cap_core
     have hdy : riemannianEDistOf L.metric p y < ENNReal.ofReal (30 / Real.sqrt Q) :=
       (hb y hy).trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
         (div_lt_div_of_pos_right (by norm_num) hroot))
-    have hdist := KappaSolutions.edistOf_map_le_of_metric_upper_on_ball L.metric gt
+    have hdist := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball L.metric gt
       (DifferentialGeometry.PartialDiffeomorph.refl G.terminalRegularOpen) p y
       (by positivity : 0 < 30 / Real.sqrt Q) (by norm_num : (0 : ℝ) < 2)
       (by intro z hz; trivial) (by

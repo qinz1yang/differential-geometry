@@ -136,31 +136,31 @@ theorem absoluteToRelative_punctured_threeSphere_bijective
 
 theorem exists_unique_fundamentalClass_of_subsingleton_punctured
     (o : TangentOrientationSection M) [ConnectedSpace M]
-    (hprop : localClassRealizationLocallyConstant o) (x₀ : M)
+    (hprop : ThreeManifold.localClassRealizationLocallyConstant o) (x₀ : M)
     (h₂ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 2))
     (h₃ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3)) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
-  exists_unique_fundamentalClass_of_surjective_and_injective o hprop x₀
+  ThreeManifold.exists_unique_fundamentalClass_of_surjective_and_injective o hprop x₀
     (absoluteToRelative_surjective_of_subsingleton_punctured x₀ h₂)
     (absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
 
 theorem exists_fundamentalClass_generator_of_subsingleton_punctured
     (o : TangentOrientationSection M) [ConnectedSpace M]
-    (hprop : localClassRealizationLocallyConstant o) (x₀ : M)
+    (hprop : ThreeManifold.localClassRealizationLocallyConstant o) (x₀ : M)
     (hlocal : Function.Bijective (fun z : ℤ => z • localOrientationClass o x₀))
     (h₂ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 2))
     (h₃ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3)) :
     ∃ z : IntegralHomology M 3,
       (∀ y : M, absoluteToRelative M ({y}ᶜ) 3 z = localOrientationClass o y) ∧
         Function.Bijective (fun k : ℤ => k • z) :=
-  exists_fundamentalClass_generator_of_surjective_and_injective o hprop x₀ hlocal
+  ThreeManifold.exists_fundamentalClass_generator_of_surjective_and_injective o hprop x₀ hlocal
     (absoluteToRelative_surjective_of_subsingleton_punctured x₀ h₂)
     (absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
 
 theorem exists_unique_fundamentalClass_of_contractible_punctured
     (o : TangentOrientationSection M) [ConnectedSpace M]
-    (hprop : localClassRealizationLocallyConstant o) (x₀ : M)
+    (hprop : ThreeManifold.localClassRealizationLocallyConstant o) (x₀ : M)
     [ContractibleSpace ({x₀}ᶜ : Set M)] :
     ∃! z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
@@ -170,12 +170,12 @@ theorem exists_unique_fundamentalClass_of_contractible_punctured
 
 theorem exists_unique_fundamentalClass_of_noncompactTopHomologyVanishing
     (o : TangentOrientationSection M) [ConnectedSpace M] [T2Space M]
-    (hprop : localClassRealizationLocallyConstant o) (x₀ : M)
+    (hprop : ThreeManifold.localClassRealizationLocallyConstant o) (x₀ : M)
     (hδ : integralRelativeConnecting 2 ({x₀}ᶜ : Set M) = 0)
-    (h : noncompactThreeManifoldTopHomologyVanishing.{u}) :
+    (h : ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u}) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
-  exists_unique_fundamentalClass_of_noncompactThreeManifoldTopHomologyVanishing o hprop x₀
+  ThreeManifold.exists_unique_fundamentalClass_of_noncompactThreeManifoldTopHomologyVanishing o hprop x₀
     ((absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero x₀).mpr hδ) h
 
 theorem not_surjective_absoluteToRelative_threeSpace_compl_origin :

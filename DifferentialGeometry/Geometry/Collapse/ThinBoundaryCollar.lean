@@ -31,7 +31,7 @@ def CuspEmbedding.ofTruncation {W : CompactCarrier.{u}} {H : FiniteVolumeHyperbo
     (herr : ∀ k : ℕ, k ≤ K → ∀ p ∈ cuspDomain,
       tensor0SFiberNorm H.metric (T.cuspMap i p) (2 + k)
         (iteratedMetricCovariantDerivative H.metric 2
-          (DifferentialGeometry.RicciFlow.LongTime.rawPullbackError g H.metric f) k (T.cuspMap i p)) ≤ δ)
+          (Metric.Pullback.rawPullbackError g H.metric f) k (T.cuspMap i p)) ≤ δ)
     (X : Set W.Carrier)
     (hemb : _root_.Topology.IsEmbedding (fun p : cuspDomain => (f ∘ T.cuspMap i) p))
     (hslice : Set.range (fun t : Topology.Torus => (f ∘ T.cuspMap i) (t, halfZero)) = X)

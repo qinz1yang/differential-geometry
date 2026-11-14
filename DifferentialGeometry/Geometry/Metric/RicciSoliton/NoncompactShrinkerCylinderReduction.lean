@@ -423,7 +423,7 @@ theorem cylinderQuotientModels_of_classification
     (hnonflat : ∃ x : M, metricScalarAt (I := I) g x ≠ 0)
     (hclass : NoncompactShrinkerCylinderClassification (I := I) (M := M) g f sigma) :
     ∃ Psi : Cylinder ≃ₘ⟮CylinderI, I⟯ UniversalCover M,
-      CylinderQuotientModels (I := I) (fun p : Cylinder => UniversalCover.proj (Psi p)) := by
+      ProjectiveSpace.CylinderQuotientModels (I := I) (fun p : Cylinder => UniversalCover.proj (Psi p)) := by
   obtain ⟨Psi, _hmetric, hfibres⟩ :=
     complete_noncompact_three_shrinker_universal_cover_fibres_of_classification
       g f hsigma hdim hcomplete hsoliton hnonflat hclass
@@ -439,7 +439,7 @@ theorem cylinderQuotientModels_of_classification
       (PathConnectedSpace.somePath (default : M) x)⟩,
       congrArg (UniversalCover.proj (X := M))
         (Psi.apply_symm_apply _)⟩
-  exact ⟨Psi, cylinderQuotientModels_of_fibres _ hlocal hcover hsurj hfibres⟩
+  exact ⟨Psi, ProjectiveSpace.cylinderQuotientModels_of_fibres _ hlocal hcover hsurj hfibres⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

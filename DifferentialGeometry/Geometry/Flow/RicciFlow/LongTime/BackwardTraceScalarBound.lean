@@ -21,7 +21,7 @@ theorem exists_trace_scalar_bound (H : ObservedHistory.{u}) {p : CutoffParameter
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p)
     {C₁ r0 M β C : ℝ} {θ : ℝ → ℝ} (hC : 0 < C) (hβ : 0 < β) (hβM : β * M < 1) (hC₁ : 0 < C₁)
     (hr0 : 0 < r0)
-    (hscale : ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex) (z : ThreeBall),
+    (hscale : ∀ (i : Fin H.eventCount) (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records i).static b).neck.scale / 2 ≤
         metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     (hP2e : ∀ (i : Fin H.eventCount) (y : (H.stage i.castSucc).Carrier),

@@ -103,7 +103,7 @@ theorem subsingleton_integralHomology_compl_singleton_three_iff_injective_absolu
 
 theorem exists_unique_fundamentalClass_of_locallyConstant_and_connecting_eq_zero_and_subsingleton
     (o : TangentOrientationSection M) [ConnectedSpace M] (x₀ : M)
-    (hprop : localClassRealizationLocallyConstant o)
+    (hprop : ThreeManifold.localClassRealizationLocallyConstant o)
     (hδ : integralRelativeConnecting 2 ({x₀}ᶜ : Set M) = 0)
     (h₃ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3)) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
@@ -112,7 +112,7 @@ theorem exists_unique_fundamentalClass_of_locallyConstant_and_connecting_eq_zero
     change Function.Surjective (integralAbsoluteToRelative 3 ({x₀}ᶜ : Set M))
     exact (DifferentialGeometry.Topology.integralAbsoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero
       ({x₀}ᶜ : Set M) 2).mpr hδ
-  exact exists_unique_fundamentalClass_of_surjective_and_injective o hprop x₀ hsurj
+  exact ThreeManifold.exists_unique_fundamentalClass_of_surjective_and_injective o hprop x₀ hsurj
     (absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
 
 end DifferentialGeometry.Topology
@@ -123,7 +123,7 @@ open DifferentialGeometry.Topology
 
 theorem exists_unique_fundamentalClass_sphereThree_of_localClassRealizationLocallyConstant
     (o : TangentOrientationSection SphereThree)
-    (hprop : localClassRealizationLocallyConstant o) :
+    (hprop : ThreeManifold.localClassRealizationLocallyConstant o) :
     ∃! z : IntegralHomology SphereThree 3, ∀ x : SphereThree,
       absoluteToRelative SphereThree ({x}ᶜ) 3 z = localOrientationClass o x :=
   exists_unique_fundamentalClass_of_subsingleton_punctured o hprop sphereThreeNorth

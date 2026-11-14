@@ -74,35 +74,35 @@ def CollapseDegreeLipschitzInput {c : ConnectedComponents (H.stage i.succ).Carri
 
 def CollapseDegreeClassInput {c : ConnectedComponents (H.stage i.succ).Carrier}
     (K : G.ComparisonSupport c) : Prop :=
-  integralHomologyMap 3 K.canonicalWholeParentMap (fundamentalClass (G.Parent c).orientation) =
-    fundamentalClass (G.Child c).orientation
+  Topology.integralHomologyMap 3 K.canonicalWholeParentMap (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+    Topology.ThreeManifold.fundamentalClass (G.Child c).orientation
 
 def ClassDegreeData {c : ConnectedComponents (H.stage i.succ).Carrier}
     (K : G.ComparisonSupport c) : Prop :=
   CollapseDegreeClassInput K ∧
-    ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-      φ (fundamentalClass (G.Child c).orientation) = 1
+    ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+      φ (Topology.ThreeManifold.fundamentalClass (G.Child c).orientation) = 1
 
 theorem classDegreeData_iff_multiplierForm {c : ConnectedComponents (H.stage i.succ).Carrier}
     (K : G.ComparisonSupport c) :
     ClassDegreeData K ↔
-      ∃ (k : ℤ) (φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ),
-        integralHomologyMap 3 K.canonicalWholeParentMap
-            (fundamentalClass (G.Parent c).orientation) =
-          k • fundamentalClass (G.Child c).orientation ∧
+      ∃ (k : ℤ) (φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ),
+        Topology.integralHomologyMap 3 K.canonicalWholeParentMap
+            (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+          k • Topology.ThreeManifold.fundamentalClass (G.Child c).orientation ∧
         0 < k ∧
-        φ (integralHomologyMap 3 K.canonicalWholeParentMap
-          (fundamentalClass (G.Parent c).orientation)) = 1 := by
+        φ (Topology.integralHomologyMap 3 K.canonicalWholeParentMap
+          (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation)) = 1 := by
   constructor
   · rintro ⟨hclass, φ, hφ⟩
-    have hc : integralHomologyMap 3 K.canonicalWholeParentMap
-        (fundamentalClass (G.Parent c).orientation) =
-        fundamentalClass (G.Child c).orientation := hclass
+    have hc : Topology.integralHomologyMap 3 K.canonicalWholeParentMap
+        (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+        Topology.ThreeManifold.fundamentalClass (G.Child c).orientation := hclass
     exact ⟨1, φ, by rw [hc, one_zsmul], one_pos, by rw [hc, hφ]⟩
   · rintro ⟨k, φ, hmul, hk, hφ⟩
     obtain ⟨hxy, φ', hφ'⟩ :=
       DifferentialGeometry.Topology.eq_of_pos_zsmul_and_linearMap_eq_one
-        (A := IntegralHomology (G.Child c).Carrier 3) ⟨k, φ, hmul, hk, hφ⟩
+        (A := Topology.IntegralHomology (G.Child c).Carrier 3) ⟨k, φ, hmul, hk, hφ⟩
     exact ⟨hxy, φ', hφ'⟩
 
 theorem rfs_collapse_degree_of_namedInputs {c : ConnectedComponents (H.stage i.succ).Carrier}
@@ -114,9 +114,9 @@ theorem rfs_collapse_degree_of_namedInputs {c : ConnectedComponents (H.stage i.s
     (∀ x : G.transition.ChildCore c,
       K.canonicalWholeParentMap (G.transition.childCoreIntoParent c x) =
         G.transition.childCoreInclusion c x) ∧
-    integralHomologyMap 3 K.canonicalWholeParentMap
-      (fundamentalClass (G.Parent c).orientation) =
-      fundamentalClass (G.Child c).orientation ∧
+    Topology.integralHomologyMap 3 K.canonicalWholeParentMap
+      (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+      Topology.ThreeManifold.fundamentalClass (G.Child c).orientation ∧
     Function.Surjective K.canonicalWholeParentMap :=
   K.rfs_collapse_degree_of_lipschitz_and_degree hlip hclass
 
@@ -132,11 +132,11 @@ theorem nonempty_childComparisonInputs_of_classDegreeData
     (htend : Filter.Tendsto scale (𝓝[<] (H.time i.succ)) (𝓝 1))
     (hconv : G.LocalTerminalParentEDistComparison Kc t scale)
     (hclass : ∀ c, ComparisonSupport.CollapseDegreeClassInput (Kc c))
-    (hgen : ∀ c, ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-      φ (fundamentalClass (G.Child c).orientation) = 1) :
+    (hgen : ∀ c, ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+      φ (Topology.ThreeManifold.fundamentalClass (G.Child c).orientation) = 1) :
     Nonempty (G.ChildComparisonInputs
-      (fun c => fundamentalClass (G.Parent c).orientation)
-      (fun c => fundamentalClass (G.Child c).orientation)) :=
+      (fun c => Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation)
+      (fun c => Topology.ThreeManifold.fundamentalClass (G.Child c).orientation)) :=
   ⟨{ Kc := Kc
      collapse := hcollapse
      convergenceTime := t
@@ -147,15 +147,15 @@ theorem nonempty_childComparisonInputs_of_classDegreeData
      convergence := hconv
      multiplier := fun _ => 1
      map_eq := fun c => by
-       have hc : integralHomologyMap 3 (Kc c).canonicalWholeParentMap
-           (fundamentalClass (G.Parent c).orientation) =
-           fundamentalClass (G.Child c).orientation := hclass c
+       have hc : Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap
+           (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+           Topology.ThreeManifold.fundamentalClass (G.Child c).orientation := hclass c
        rw [hc, one_zsmul]
      generator := fun c => by
        refine ⟨(hgen c).choose, ?_⟩
-       have hc : integralHomologyMap 3 (Kc c).canonicalWholeParentMap
-           (fundamentalClass (G.Parent c).orientation) =
-           fundamentalClass (G.Child c).orientation := hclass c
+       have hc : Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap
+           (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+           Topology.ThreeManifold.fundamentalClass (G.Child c).orientation := hclass c
        rw [hc]
        exact (hgen c).choose_spec
      positive := fun _ => one_pos }⟩
@@ -168,13 +168,13 @@ theorem rfs_child_comparison_of_classDegreeData
     (htend : Filter.Tendsto scale (𝓝[<] (H.time i.succ)) (𝓝 1))
     (hconv : G.LocalTerminalParentEDistComparison Kc t scale)
     (hclass : ∀ c, ComparisonSupport.CollapseDegreeClassInput (Kc c))
-    (hgen : ∀ c, ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-      φ (fundamentalClass (G.Child c).orientation) = 1) :
+    (hgen : ∀ c, ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+      φ (Topology.ThreeManifold.fundamentalClass (G.Child c).orientation) = 1) :
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
       C((G.Parent c).Carrier, (G.Child c).Carrier),
     (∀ c, ∃ K : G.ComparisonSupport c, f c = K.canonicalWholeParentMap) ∧
-    (∀ c, integralHomologyMap 3 (f c) (fundamentalClass (G.Parent c).orientation) =
-      fundamentalClass (G.Child c).orientation) ∧
+    (∀ c, Topology.integralHomologyMap 3 (f c) (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+      Topology.ThreeManifold.fundamentalClass (G.Child c).orientation) ∧
     ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
       (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
       Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧

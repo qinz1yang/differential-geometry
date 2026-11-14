@@ -800,9 +800,9 @@ theorem sphereFactor_natural {P Q : Type u} [TopologicalSpace P] [TopologicalSpa
     (g : C(P, Q)) {x : ContinuousFreeLoop P}
     (c : GenLoop (Fin 2) (ContinuousFreeLoop P) x) :
     (loopPostcompose g).comp (sphereFactor c) =
-      sphereFactor (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (loopPostcompose g) c) := by
+      sphereFactor (Topology.genLoopPostcompose (loopPostcompose g) _ c) := by
   refine (Classical.choose_spec (exists_unique_sphereFactor
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (loopPostcompose g) c))).2 _ ?_
+    (Topology.genLoopPostcompose (loopPostcompose g) _ c))).2 _ ?_
   dsimp only
   rw [ContinuousMap.comp_assoc, sphereFactor_eq c]
   rfl
@@ -815,7 +815,7 @@ theorem forgetBasedSphere_natural {P Q : Type u} [TopologicalSpace P] [Topologic
   induction a using Quotient.inductionOn with
   | h c =>
     change FreeHomotopyClass.mk ((loopPostcompose g).comp (sphereFactor c)) =
-      FreeHomotopyClass.mk (sphereFactor (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (loopPostcompose g) c))
+      FreeHomotopyClass.mk (sphereFactor (Topology.genLoopPostcompose (loopPostcompose g) _ c))
     rw [sphereFactor_natural g c]
 
 theorem sphereFactor_genLoopTransport_homotopic {x y : X} (γ : Path x y)
@@ -1075,13 +1075,13 @@ private theorem freeLoopAdjunction_apply_eq_basedCircleInclusion
         ((DifferentialGeometry.Topology.basedCirclePiTwoMulEquiv x).symm a) := by
   induction a using Quotient.inductionOn with
   | h c =>
-    change (Quotient.mk _ (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (basedLoopInclusion x) (cubeAdjunct c)) :
+    change (Quotient.mk _ (Topology.genLoopPostcompose (basedLoopInclusion x) _ (cubeAdjunct c)) :
         HomotopyGroup (Fin 2) (ContinuousFreeLoop X) (constantLoops x)) =
       (DifferentialGeometry.Topology.basedCircleInclusionHom x
         (Quotient.mk _ (DifferentialGeometry.Topology.genLoopCircleCurry 1 x c)) :
         HomotopyGroup (Fin 2) (ContinuousFreeLoop X) (constantLoops x))
     rw [cubeAdjunct_eq_genLoopCircleCurry]
-    change (Quotient.mk _ (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (basedLoopInclusion x)
+    change (Quotient.mk _ (Topology.genLoopPostcompose (basedLoopInclusion x) _
         (DifferentialGeometry.Topology.genLoopCircleCurry 1 x c)) :
         HomotopyGroup (Fin 2) (ContinuousFreeLoop X) (constantLoops x)) =
       (Quotient.mk _ (DifferentialGeometry.Topology.genLoopBasedMap
@@ -1160,7 +1160,7 @@ theorem rfs_free_loop_class (q : M) :
     PathConnectedSpace (ContinuousFreeLoop M) ∧ SimplyConnectedSpace (ContinuousFreeLoop M) ∧
     Function.Bijective (freeLoopAdjunction q) ∧
     Function.Bijective (forgetBasedSphere (constantLoops q)) := by
-  have htwo : Subsingleton (HomotopyGroup (Fin 2) M q) := (rfs_homotopy_groups q).1
+  have htwo : Subsingleton (HomotopyGroup (Fin 2) M q) := (ThreeManifold.rfs_homotopy_groups q).1
   have hpc : PathConnectedSpace (ContinuousFreeLoop M) :=
     DifferentialGeometry.Topology.freeLoop_pathConnected_of_simplyConnected
   have hsc : SimplyConnectedSpace (ContinuousFreeLoop M) :=
@@ -1169,7 +1169,7 @@ theorem rfs_free_loop_class (q : M) :
 
 def positiveBasedLoopClass (o : TangentOrientationSection M) (q : M) :
     HomotopyGroup (Fin 2) (ContinuousFreeLoop M) (constantLoops q) :=
-  freeLoopAdjunction q (positiveHomotopyClass o q)
+  freeLoopAdjunction q (ThreeManifold.positiveHomotopyClass o q)
 
 def positiveFreeLoopClass (o : TangentOrientationSection M) : FreeSphereClass M :=
   let q : M := Classical.choice inferInstance
@@ -1180,14 +1180,14 @@ theorem positiveFreeLoopClass_eq (o : TangentOrientationSection M) (q : M) :
   have hpc : PathConnectedSpace M := inferInstance
   let q₀ : M := Classical.choice (inferInstance : Nonempty M)
   let p : Path q₀ q := PathConnectedSpace.somePath q₀ q
-  have h2q : Subsingleton (HomotopyGroup (Fin 2) M q) := (rfs_homotopy_groups q).1
-  have h2q₀ : Subsingleton (HomotopyGroup (Fin 2) M q₀) := (rfs_homotopy_groups q₀).1
+  have h2q : Subsingleton (HomotopyGroup (Fin 2) M q) := (ThreeManifold.rfs_homotopy_groups q).1
+  have h2q₀ : Subsingleton (HomotopyGroup (Fin 2) M q₀) := (ThreeManifold.rfs_homotopy_groups q₀).1
   have hbase : positiveFreeLoopClass o =
       forgetBasedSphere (constantLoops q₀) (positiveBasedLoopClass o q₀) := rfl
   rw [hbase]
   have htransport : DifferentialGeometry.Topology.homotopyGroupTransport 2 p
-      (positiveHomotopyClass o q₀) = positiveHomotopyClass o q := by
-    rw [← pathTransport_eq_homotopyGroupTransport 2 p (positiveHomotopyClass o q₀)]
+      (ThreeManifold.positiveHomotopyClass o q₀) = ThreeManifold.positiveHomotopyClass o q := by
+    rw [← pathTransport_eq_homotopyGroupTransport 2 p (ThreeManifold.positiveHomotopyClass o q₀)]
     exact positiveHomotopyClass_pathTransport o p
   have hmain : positiveBasedLoopClass o q =
       DifferentialGeometry.Topology.homotopyGroupTransport 1 (p.map constantLoops.continuous)
@@ -1196,7 +1196,7 @@ theorem positiveFreeLoopClass_eq (o : TangentOrientationSection M) (q : M) :
       freeLoopAdjunction_eq_piThreeFreeLoopPiTwoMulEquiv q,
       freeLoopAdjunction_eq_piThreeFreeLoopPiTwoMulEquiv q₀, ← htransport]
     exact DifferentialGeometry.Topology.piThreeFreeLoopPiTwoMulEquiv_transport p
-      (positiveHomotopyClass o q₀)
+      (ThreeManifold.positiveHomotopyClass o q₀)
   rw [hmain]
   exact (forgetBasedSphere_homotopyGroupTransport (p.map constantLoops.continuous)
     (positiveBasedLoopClass o q₀)).symm
@@ -1207,10 +1207,10 @@ theorem positiveFreeLoopClass_nontrivial (o : TangentOrientationSection M) (q : 
   intro h
   rw [positiveFreeLoopClass_eq o q, ← forgetBasedSphere_one (constantLoops q)] at h
   have hb := (rfs_free_loop_class q).2.2.2.injective h
-  have ha : positiveHomotopyClass o q = 1 := by
+  have ha : ThreeManifold.positiveHomotopyClass o q = 1 := by
     apply (rfs_free_loop_class q).2.2.1.injective
     exact hb.trans (freeLoopAdjunctionHom q).map_one.symm
-  have h10 : (1 : ℤ) = 0 := (positiveHomotopyClass_infiniteOrder o q)
+  have h10 : (1 : ℤ) = 0 := (ThreeManifold.positiveHomotopyClass_infiniteOrder o q)
     (by simpa only [zpow_one, zpow_zero] using ha)
   norm_num at h10
 
@@ -1269,22 +1269,22 @@ variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [ConnectedSpace N] [SimplyConnectedSpace N]
 
 theorem positiveFreeLoopClass_natural (oM : TangentOrientationSection M)
-    (oN : TangentOrientationSection N) (f : C(M, N)) (hf : orientedDegree oM oN f = 1) :
+    (oN : TangentOrientationSection N) (f : C(M, N)) (hf : ThreeManifold.orientedDegree oM oN f = 1) :
     FreeHomotopyClass.map (loopPostcompose f) (positiveFreeLoopClass oM) =
       positiveFreeLoopClass oN := by
   let q₀ : M := Classical.choice (inferInstance : Nonempty M)
   have hstep : basedHomotopyMap (loopPostcompose f) (constantLoops q₀)
       (positiveBasedLoopClass oM q₀) = positiveBasedLoopClass oN (f q₀) := by
     unfold positiveBasedLoopClass
-    rw [freeLoopAdjunction_natural f (positiveHomotopyClass oM q₀),
-      rfs_degree_class_transport oM oN f q₀, hf, zpow_one]
+    rw [freeLoopAdjunction_natural f (ThreeManifold.positiveHomotopyClass oM q₀),
+      ThreeManifold.rfs_degree_class_transport oM oN f q₀, hf, zpow_one]
   rw [positiveFreeLoopClass_eq oM q₀, positiveFreeLoopClass_eq oN (f q₀),
     forgetBasedSphere_natural f (constantLoops q₀)
       (positiveBasedLoopClass oM q₀), hstep]
   simp only [loopPostcompose_constantLoops]
 
 theorem positiveFreeContractibleClass_natural (oM : TangentOrientationSection M)
-    (oN : TangentOrientationSection N) (f : C(M, N)) (hf : orientedDegree oM oN f = 1) :
+    (oN : TangentOrientationSection N) (f : C(M, N)) (hf : ThreeManifold.orientedDegree oM oN f = 1) :
     FreeHomotopyClass.map (contractibleLoopPostcompose f) (positiveFreeContractibleClass oM) =
       positiveFreeContractibleClass oN := by
   unfold positiveFreeContractibleClass

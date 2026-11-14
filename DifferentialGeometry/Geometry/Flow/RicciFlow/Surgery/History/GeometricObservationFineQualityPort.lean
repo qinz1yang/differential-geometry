@@ -109,18 +109,18 @@ theorem exists_common_prepared_geometric_observation_extension_before_quality_wi
     neckRadius_pos := fun _ _ => one_pos
     protectedRadius_pos := fun _ _ => one_pos
     fixed := fixed
-    modelRadius := max DcapRequest (max DN (standardCapL + 1))
+    modelRadius := max DcapRequest (max DN (Geometry.Neck.StandardCap.standardCapL + 1))
     modelRadius_pos := hDcapRequest.trans_le (le_max_left _ _)
     modelOrder := max mN mcapRequest
     modelAccuracy := min εN (min εcapRequest (1 / 2))
     modelAccuracy_pos := lt_min hεN (lt_min hεcapRequest (by norm_num))
     recenterConstant := recenter
     recenterConstant_ge_four := hrec.1 }
-  have hmodel : standardCapL + 1 ≤ p₀.modelRadius :=
-    (le_max_right DN (standardCapL + 1)).trans (le_max_right _ _)
+  have hmodel : Geometry.Neck.StandardCap.standardCapL + 1 ≤ p₀.modelRadius :=
+    (le_max_right DN (Geometry.Neck.StandardCap.standardCapL + 1)).trans (le_max_right _ _)
   have hcap : StandardCap.transitionEnd < p₀.modelRadius + 1 := by
     have h := hmodel
-    rw [standardCapL_eq_transitionEnd] at h
+    rw [Geometry.Neck.StandardCap.standardCapL_eq_transitionEnd] at h
     linarith
   have hδrec : p₀.recenterConstant * δb ≤ 1 / 2 := by
     have hd : δb ≤ (2 * recenter)⁻¹ :=

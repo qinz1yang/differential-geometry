@@ -22,7 +22,6 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -342,7 +341,7 @@ theorem strainer_volume (hdim : Module.finrank ℝ E = 3)
       obtain ⟨y, hy, hdrop⟩ := descent g hEnorm o hdim hpacket hWo hao hbo hsec hbounds
         ha₀ hδ hδ1 hdes hε (hzsub.trans hsub) hne
       exact ⟨y, hzsub hy, hdrop⟩
-    obtain ⟨z, hz, hfz, -⟩ := exists_preimage_of_local_descent hκ hcompact
+    obtain ⟨z, hz, hfz, -⟩ := Topology.exists_preimage_of_local_descent hκ hcompact
       (lipschitzWith_distanceCoordinates_two a).continuous.continuousOn hstart hdesc
     exact ⟨z, hz, hfz⟩
   have hκ0 : 0 ≤ 1 - 2 * θ := by linarith

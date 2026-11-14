@@ -40,7 +40,7 @@ theorem exists_uniform_initial_standard_cap_comparison_of_local_curvature
         ∀ S : StandardSolution, ∀ t ∈ Icc 0 (min η θ),
           metricDerivNormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r} N
             (L.base.metric t) ((S.val.metric t).restrictOpen (standardCapWindow D))
-            (standardCapMetric.restrictOpen (standardCapWindow D)) < ε := by
+            (StandardCap.standardCapMetric.restrictOpen (standardCapWindow D)) < ε := by
   obtain ⟨B, hB, hcurv⟩ :=
     exists_uniform_window_flow_curvature_derivative_bound_of_local_curvature_bounded_horizon
       N (64 * r) T K (by positivity)

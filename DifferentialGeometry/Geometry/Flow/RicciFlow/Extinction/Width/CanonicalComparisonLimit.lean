@@ -24,37 +24,37 @@ variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 omit [ConnectedSpace M] [ConnectedSpace N] in
 private theorem positiveHomotopyClass_eq_of_integralHomologyMap (oM : TangentOrientationSection M)
     (oN : TangentOrientationSection N) (f : C(M, N)) (p : M)
-    (hf : integralHomologyMap 3 f (fundamentalClass oM) = fundamentalClass oN) :
-    basedHomotopyMap f p (positiveHomotopyClass oM p) = positiveHomotopyClass oN (f p) := by
-  apply (rfs_homotopy_groups (f p)).2.injective
-  rw [hurewiczThree_natural, positiveHomotopyClass_hurewicz, hf,
-    positiveHomotopyClass_hurewicz]
+    (hf : Topology.integralHomologyMap 3 f (Topology.ThreeManifold.fundamentalClass oM) = Topology.ThreeManifold.fundamentalClass oN) :
+    Topology.basedHomotopyMap f p (Topology.ThreeManifold.positiveHomotopyClass oM p) = Topology.ThreeManifold.positiveHomotopyClass oN (f p) := by
+  apply (Topology.ThreeManifold.rfs_homotopy_groups (f p)).2.injective
+  rw [Topology.hurewiczThree_natural, Topology.ThreeManifold.positiveHomotopyClass_hurewicz, hf,
+    Topology.ThreeManifold.positiveHomotopyClass_hurewicz]
 
 private theorem positiveFreeLoopClass_natural_of_integralHomologyMap
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N) (f : C(M, N))
-    (hf : integralHomologyMap 3 f (fundamentalClass oM) = fundamentalClass oN) :
-    FreeHomotopyClass.map (loopPostcompose f) (positiveFreeLoopClass oM) =
-      positiveFreeLoopClass oN := by
+    (hf : Topology.integralHomologyMap 3 f (Topology.ThreeManifold.fundamentalClass oM) = Topology.ThreeManifold.fundamentalClass oN) :
+    FreeHomotopyClass.map (loopPostcompose f) (Topology.positiveFreeLoopClass oM) =
+      Topology.positiveFreeLoopClass oN := by
   let q₀ : M := Classical.choice (inferInstance : Nonempty M)
-  have hstep : basedHomotopyMap (loopPostcompose f) (constantLoops q₀)
-      (positiveBasedLoopClass oM q₀) = positiveBasedLoopClass oN (f q₀) := by
-    unfold positiveBasedLoopClass
-    rw [freeLoopAdjunction_natural f (positiveHomotopyClass oM q₀),
+  have hstep : Topology.basedHomotopyMap (loopPostcompose f) (constantLoops q₀)
+      (Topology.positiveBasedLoopClass oM q₀) = Topology.positiveBasedLoopClass oN (f q₀) := by
+    unfold Topology.positiveBasedLoopClass
+    rw [Topology.freeLoopAdjunction_natural f (Topology.ThreeManifold.positiveHomotopyClass oM q₀),
       positiveHomotopyClass_eq_of_integralHomologyMap oM oN f q₀ hf]
-  rw [positiveFreeLoopClass_eq oM q₀, positiveFreeLoopClass_eq oN (f q₀),
-    forgetBasedSphere_natural f (constantLoops q₀)
-      (positiveBasedLoopClass oM q₀), hstep]
+  rw [Topology.positiveFreeLoopClass_eq oM q₀, Topology.positiveFreeLoopClass_eq oN (f q₀),
+    Topology.forgetBasedSphere_natural f (constantLoops q₀)
+      (Topology.positiveBasedLoopClass oM q₀), hstep]
   simp only [loopPostcompose_constantLoops]
 
 theorem positiveFreeContractibleClass_natural_of_integralHomologyMap
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N) (f : C(M, N))
-    (hf : integralHomologyMap 3 f (fundamentalClass oM) = fundamentalClass oN) :
-    FreeHomotopyClass.map (contractibleLoopPostcompose f) (positiveFreeContractibleClass oM) =
-      positiveFreeContractibleClass oN := by
-  unfold positiveFreeContractibleClass
+    (hf : Topology.integralHomologyMap 3 f (Topology.ThreeManifold.fundamentalClass oM) = Topology.ThreeManifold.fundamentalClass oN) :
+    FreeHomotopyClass.map (contractibleLoopPostcompose f) (Topology.positiveFreeContractibleClass oM) =
+      Topology.positiveFreeContractibleClass oN := by
+  unfold Topology.positiveFreeContractibleClass
   rw [← FreeHomotopyClass.map_comp]
-  have hcomp : (contractibleLoopPostcompose f).comp (toContractibleLoops (M := M)) =
-      (toContractibleLoops (M := N)).comp (loopPostcompose f) := rfl
+  have hcomp : (contractibleLoopPostcompose f).comp (Topology.toContractibleLoops (M := M)) =
+      (Topology.toContractibleLoops (M := N)).comp (loopPostcompose f) := rfl
   rw [hcomp, FreeHomotopyClass.map_comp,
     positiveFreeLoopClass_natural_of_integralHomologyMap oM oN f hf]
 
@@ -74,7 +74,7 @@ variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 theorem canonicalWidth_le_liminf_of_integralHomologyMap
     (g : ℝ → SmoothRiemannianMetric ThreeModel M) (h : SmoothRiemannianMetric ThreeModel N)
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N) (f : C(M, N))
-    (hdegree : integralHomologyMap 3 f (fundamentalClass oM) = fundamentalClass oN)
+    (hdegree : Topology.integralHomologyMap 3 f (Topology.ThreeManifold.fundamentalClass oM) = Topology.ThreeManifold.fundamentalClass oN)
     {t : ℝ} (ell : ℝ → ℝ) (hell : Tendsto ell (𝓝[<] t) (𝓝 1))
     (hlip : ∀ᶠ s in 𝓝[<] t, 0 ≤ ell s ∧ ∀ x y,
       riemannianEDistOf h (f x) (f y) ≤
@@ -82,7 +82,7 @@ theorem canonicalWidth_le_liminf_of_integralHomologyMap
     ENNReal.ofReal (canonicalWidth h oN) ≤
       liminf (fun s => ENNReal.ofReal (canonicalWidth (g s) oM)) (𝓝[<] t) :=
   classWidth_le_liminf_of_lipschitzComparison g h
-    (positiveFreeContractibleClass oM) (positiveFreeContractibleClass oN)
+    (Topology.positiveFreeContractibleClass oM) (Topology.positiveFreeContractibleClass oN)
     (fun _ => f) ell hell
     (Eventually.of_forall fun _ =>
       positiveFreeContractibleClass_natural_of_integralHomologyMap oM oN f hdegree)

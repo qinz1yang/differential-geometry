@@ -37,13 +37,13 @@ theorem not_mem_cut_sphere_of_slice_post {P : OrientedThreeStage.{u}} {g : P.Met
                 20}) →
         (∀ (z₀ : ℂ) (ρ : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < ρ →
           IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
-            diskEDist (postSliceMetric F n (R.backward b.1.1) s) q z₀ z ≤
+            MinimalSurface.diskEDist (postSliceMetric F n (R.backward b.1.1) s) q z₀ z ≤
               ENNReal.ofReal ρ} →
           (∃ z ∈ Metric.ball (0 : ℂ) 1,
-            diskEDist (postSliceMetric F n (R.backward b.1.1) s) q z₀ z =
+            MinimalSurface.diskEDist (postSliceMetric F n (R.backward b.1.1) s) q z₀ z =
               ENNReal.ofReal ρ) →
           (∀ z ∈ Metric.ball (0 : ℂ) 1,
-            diskEDist (postSliceMetric F n (R.backward b.1.1) s) q z₀ z ≤
+            MinimalSurface.diskEDist (postSliceMetric F n (R.backward b.1.1) s) q z₀ z ≤
               ENNReal.ofReal ρ →
             ∀ᶠ w in 𝓝 z, 1 / 2 ≤
               metricScalarAt (postSliceMetric F n (R.backward b.1.1) s)

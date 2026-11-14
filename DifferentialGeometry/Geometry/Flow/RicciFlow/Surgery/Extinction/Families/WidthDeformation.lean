@@ -44,7 +44,7 @@ theorem incoming_component_integrated_width_of_rampFamilyDeformation (G : P.Inco
         funext (hscalar r hr)]
   have hwidth (r : ℝ) (hr : r ∈ Ico a b) :
       Width.classWidth (F.base.metric r)
-          (positiveFreeContractibleClass (P.component c).orientation) =
+          (Topology.positiveFreeContractibleClass (P.component c).orientation) =
         Width.componentWidth P (G.flow.base.metric r) c hSC := by
     rw [hmetric r hr]
     rfl
@@ -70,14 +70,14 @@ theorem incoming_component_integrated_width_of_rampFamilyDeformation (G : P.Inco
           2 * Real.pi * ∫ r in s..t, componentFactor P G.flow.base c s r := by
     obtain ⟨B, hB⟩ := hbackground s hs t ht
     have hess : IsEssentialFamilyClass
-        (positiveFreeContractibleClass (P.component c).orientation) :=
+        (Topology.positiveFreeContractibleClass (P.component c).orientation) :=
       isEssentialFamilyClass_of_pi2_zero
-        (fun q => (rfs_homotopy_groups q).1)
-        (positiveFreeContractibleClass (P.component c).orientation)
-        (fun q => positiveFreeContractibleClass_nontrivial (P.component c).orientation q)
+        (fun q => (Topology.ThreeManifold.rfs_homotopy_groups q).1)
+        (Topology.positiveFreeContractibleClass (P.component c).orientation)
+        (fun q => Topology.positiveFreeContractibleClass_nontrivial (P.component c).orientation q)
     have h := (rfs_integrated_class_width_of_rampFamilyDeformation B
       (fun p q hpq hp hq => hdata s hs t ht B p q hpq hp hq)
-      (positiveFreeContractibleClass (P.component c).orientation) hess
+      (Topology.positiveFreeContractibleClass (P.component c).orientation) hess
       s ⟨le_rfl, ht.1.le⟩ t ⟨ht.1.le, le_rfl⟩).2.2
     rw [hB] at h
     have hs' : s ∈ Ico a b := ⟨hs.1.le, hs.2⟩

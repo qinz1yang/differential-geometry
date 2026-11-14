@@ -99,7 +99,7 @@ theorem volume_riemannianBallOf_le_exp_mul_of_rmNormSq_le
   have hsub : riemannianBallOf (S.base.metric T) x ρ ⊆
       riemannianBallOf (S.base.metric t) x (Real.exp A * ρ) := by
     simpa only [hsqrt] using
-      riemannianBallOf_subset_of_inner_le_mul (S.base.metric T) (S.base.metric t) x
+      Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul (S.base.metric T) (S.base.metric t) x
         (Real.exp_pos (2 * A)) hup
   have hmeas : MeasurableSet (riemannianBallOf (S.base.metric T) x ρ) :=
     (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (S.base.metric T) x)

@@ -50,7 +50,7 @@ theorem metricDerivNorm_le_compSq_uniform
                     I 1 basisE).toBasisAt hz) (metricCovDeriv (I := I) gInf gRef a z) I0) ^ 2) := by
   classical
   obtain ⟨basisE, u', ε, hopen, hxu', hsub, hε0, hnε, hgram, hONx, hfwd, hrev⟩ :=
-    exists_goodFrame_compBound (I := I) gRef x
+    Geometry.Metric.Convergence.exists_goodFrame_compBound (I := I) gRef x
   refine ⟨basisE, u', ((3 / 2) * ((Fintype.card (Fin (Module.finrank Real E)) : Real) + 1)) ^
     (a + 2),
     hopen, hxu', hsub, ?_, fun gk gInf z hzu' hz => ?_⟩

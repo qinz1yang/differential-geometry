@@ -923,7 +923,7 @@ theorem hWBloc_of_hTPloc
   have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := hRrad n
   have hacc (n : ℕ) : (p n).modelAccuracy ≤ 1 / 2 := (hζ n).trans (min_le_left _ _)
   have hscale (n : ℕ) (i : Fin (H n).eventCount) (hi : T₀ n ≤ (H n).time i.succ)
-      (b : ((H n).toHistory.event i).RetainedBoundaryIndex) (w : ThreeBall) :
+      (b : ((H n).toHistory.event i).RetainedBoundaryIndex) (w : Topology.Manifold.ThreeBall) :
       ((records n i hi).static b).neck.scale / 2 ≤
       metricScalarAt ((records n i hi).static b).witness.metric
         (((records n i hi).static b).witness.cap w) :=

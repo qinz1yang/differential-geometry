@@ -98,7 +98,7 @@ theorem exists_strictMono_edist_map_le {X : PointedRiemannianSeq.{u, 0, 0} Three
     have hy : riemannianEDistOf Pl.metric Pl.basepoint (w m) < ENNReal.ofReal R := by
       rw [← ENNReal.ofReal_toReal hfin]
       exact (ENNReal.ofReal_lt_ofReal_iff hRpos).mpr hdR
-    have hmain := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    have hmain := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
       Pl.metric (X.obj (f k)).metric (F.partialDiffeomorph k) Pl.basepoint (w m) hRpos
       (zero_lt_two : (0 : ℝ) < 2) hsrc (fun z hz v => by
         have h := (hb z hz v).2

@@ -40,13 +40,13 @@ theorem exists_insertedMetric_core_sectionalCurvature_pos (A : ℝ) (hA : 0 < A)
     simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : InsertionCurvature.E3) (conformalRadius (-A))
   have hpos : ∀ x ∈ {x : InsertionCurvature.E3 | ‖x‖ ≤ conformalRadius (-A)},
       ∀ u v : TangentSpace (𝓡 3) x,
-      metric.inner x u u * metric.inner x v v - metric.inner x u v ^ 2 ≠ 0 →
-      0 < sectionalCurvature metric x u v := by
+      Geometry.Neck.StandardCap.metric.inner x u u * Geometry.Neck.StandardCap.metric.inner x v v - Geometry.Neck.StandardCap.metric.inner x u v ^ 2 ≠ 0 →
+      0 < sectionalCurvature Geometry.Neck.StandardCap.metric x u v := by
     intro x hx u v hplane
     have hr : conformalRadius (-A) < transitionEnd := by
       simpa only [conformalRadius_zero] using strictMono_conformalRadius (neg_neg_of_pos hA)
-    exact sectionalCurvature_pos (lt_of_le_of_lt hx hr) u v hplane
-  obtain ⟨ε, hε, hstable⟩ := exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn metric hK hpos
+    exact Geometry.Neck.StandardCap.sectionalCurvature_pos (lt_of_le_of_lt hx hr) u v hplane
+  obtain ⟨ε, hε, hstable⟩ := exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn Geometry.Neck.StandardCap.metric hK hpos
   obtain ⟨C, hC, hnorm⟩ := exists_insertedMetric_core_error_bound A hA 2
   refine ⟨ε / C, div_pos hε hC, ?_⟩
   intro B hAB η hη h hsmall x hx u v hplane

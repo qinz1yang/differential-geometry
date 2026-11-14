@@ -101,15 +101,15 @@ theorem exists_discardedCap_sphere_model_of_component_ball_cover
     (hcap : range (E.trace.discardedCap boundary hdiscarded) ⊆
       (Subtype.val : (D.toClosedOrientedManifold.component c).Carrier → D.Carrier) ''
         (B '' closedBall (0 : ThreeSpace) 1)) :
-    let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+    let : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := E.ballCharts
     ∃ (e : (D.toClosedOrientedManifold.component c).Carrier ≃ₘ⟮ThreeModel,ThreeModel⟯ S3)
       (a : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace S3 ∞)
-      (fCap : C(ThreeBall,S3)),
+      (fCap : C(Manifold.ThreeBall,S3)),
       a.source = univ ∧
       IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ fCap ∧
-      (∀ x : ThreeBall, (e.symm (fCap x)).val = E.trace.discardedCap boundary hdiscarded x) ∧
-      (∀ x : ThreeBall, fCap x = a (B.symm (e.symm (fCap x)))) ∧
-      (∀ s : Sphere 2, (e.symm (fCap (sphereToThreeBall s))).val =
+      (∀ x : Manifold.ThreeBall, (e.symm (fCap x)).val = E.trace.discardedCap boundary hdiscarded x) ∧
+      (∀ x : Manifold.ThreeBall, fCap x = a (B.symm (e.symm (fCap x)))) ∧
+      (∀ s : Sphere 2, (e.symm (fCap (Manifold.sphereToThreeBall s))).val =
         E.trace.discardedCoreInclusion
           ⟨E.trace.tubes.coreBoundarySphere boundary (E.trace.capping.attaching boundary s),
             E.trace.capDiscarded_coreBoundarySphere_not_mem_retainedCore boundary hdiscarded _⟩) ∧
@@ -119,13 +119,13 @@ theorem exists_discardedCap_sphere_model_of_component_ball_cover
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
         (D.toClosedOrientedManifold.component c).toClosedOrientedManifold
         standardThreeSphereLift.{u}.toClosedOrientedManifold) := by
-  let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+  let : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := E.ballCharts
   let U₀ := D.toClosedOrientedManifold.componentOpen c
   let : IsManifold ThreeModel ∞ U₀ := (D.toClosedOrientedManifold.component c).smooth
-  have hmem (x : ThreeBall) : E.trace.discardedCap boundary hdiscarded x ∈ U₀ := by
+  have hmem (x : Manifold.ThreeBall) : E.trace.discardedCap boundary hdiscarded x ∈ U₀ := by
     obtain ⟨y,hy,he⟩ := hcap (mem_range_self x)
     exact he ▸ y.property
-  let j : ThreeBall → U₀ := fun x => ⟨E.trace.discardedCap boundary hdiscarded x,hmem x⟩
+  let j : Manifold.ThreeBall → U₀ := fun x => ⟨E.trace.discardedCap boundary hdiscarded x,hmem x⟩
   have hj : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ j := by
     apply DifferentialGeometry.Topology.isSmoothEmbedding_of_lift_through_localDiffeomorph
       (I := 𝓡∂ 3) (J := ThreeModel) (N := U₀) (g := j)
@@ -134,17 +134,17 @@ theorem exists_discardedCap_sphere_model_of_component_ball_cover
       ((E.trace.discardedCap boundary hdiscarded).continuous.subtype_mk hmem)
     intro x
     rfl
-  have hjB (x : ThreeBall) : j x ∈ B '' closedBall (0 : ThreeSpace) 1 := by
+  have hjB (x : Manifold.ThreeBall) : j x ∈ B '' closedBall (0 : ThreeSpace) 1 := by
     obtain ⟨y,hy,he⟩ := hcap (mem_range_self x)
     have hyj : y = j x := Subtype.ext he
     exact hyj ▸ hy
   obtain ⟨e,a,b,G,ha,_,_,_,_,_,_,_,_,U,hU,hBU,hUs,hEq⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_sphere_diffeomorph_of_ball_chart_cover A B hA hB hcover
-  let fCap : C(ThreeBall,S3) := ⟨e ∘ j,e.continuous.comp hj.contMDiff.continuous⟩
+  let fCap : C(Manifold.ThreeBall,S3) := ⟨e ∘ j,e.continuous.comp hj.contMDiff.continuous⟩
   have hf : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ fCap :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp
       (𝓡∂ 3) ThreeModel j hj e
-  have hfj (x : ThreeBall) : e.symm (fCap x) = j x := e.symm_apply_apply _
+  have hfj (x : Manifold.ThreeBall) : e.symm (fCap x) = j x := e.symm_apply_apply _
   refine ⟨e,a,fCap,ha,hf,?_,?_,?_,⟨U,hU,hBU,hUs,hEq⟩,?_⟩
   · intro x
     exact congrArg Subtype.val (hfj x)
@@ -152,7 +152,7 @@ theorem exists_discardedCap_sphere_model_of_component_ball_cover
     rw [hfj]
     exact hEq (hBU (hjB x))
   · intro s
-    exact (congrArg Subtype.val (hfj (sphereToThreeBall s))).trans
+    exact (congrArg Subtype.val (hfj (Manifold.sphereToThreeBall s))).trans
       (E.trace.discardedCap_boundary boundary hdiscarded s)
   · exact nonempty_orientedDiffeomorph_standardThreeSphere_of_diffeomorph
       (D.toClosedOrientedManifold.component c)
@@ -180,15 +180,15 @@ theorem exists_discardedCap_sphere_collar_of_component_ball_cover
       (Subtype.val : (D.toClosedOrientedManifold.component component).Carrier → D.Carrier) ''
         (B '' closedBall (0 : ThreeSpace) 1))
     (c : SmoothTwoSidedCollar (𝓡 2) ThreeModel
-      (fun z : Sphere 2 => E.trace.discardedCap boundary hdiscarded (sphereToThreeBall z)))
-    (capSide : {q : Sphere 2 × symmetricOpenInterval c.radius // q.2.val ≤ 0} → ThreeBall)
+      (fun z : Sphere 2 => E.trace.discardedCap boundary hdiscarded (Manifold.sphereToThreeBall z)))
+    (capSide : {q : Sphere 2 × symmetricOpenInterval c.radius // q.2.val ≤ 0} → Manifold.ThreeBall)
     (hcap : ∀ q (hq : q.2.val ≤ 0), c.toFun q = E.trace.discardedCap boundary hdiscarded (capSide ⟨q,hq⟩)) :
-    let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+    let : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := E.ballCharts
     ∃ (e : (D.toClosedOrientedManifold.component component).Carrier ≃ₘ⟮ThreeModel,ThreeModel⟯ S3)
       (a : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace S3 ∞)
-      (fCap : C(ThreeBall,S3)) (profile : C(Sphere 2 × symmetricOpenInterval c.radius,S3)),
+      (fCap : C(Manifold.ThreeBall,S3)) (profile : C(Sphere 2 × symmetricOpenInterval c.radius,S3)),
       a.source = univ ∧ IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ fCap ∧
-      (∀ x : ThreeBall, (e.symm (fCap x)).val = E.trace.discardedCap boundary hdiscarded x) ∧
+      (∀ x : Manifold.ThreeBall, (e.symm (fCap x)).val = E.trace.discardedCap boundary hdiscarded x) ∧
       ContMDiff ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ profile ∧
       (∀ q, (e.symm (profile q)).val = c.toFun q) ∧
       (∀ q (hq : q.2.val ≤ 0), profile q = fCap (capSide ⟨q,hq⟩)) ∧
@@ -198,7 +198,7 @@ theorem exists_discardedCap_sphere_collar_of_component_ball_cover
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
         (D.toClosedOrientedManifold.component component).toClosedOrientedManifold
         standardThreeSphereLift.{u}.toClosedOrientedManifold) := by
-  let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := E.ballCharts
+  let : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := E.ballCharts
   obtain ⟨e,a,fCap,ha,hf,hfe,hfa,hfb,⟨U,hU,hBU,hUs,hEq⟩,horiented⟩ :=
     E.exists_discardedCap_sphere_model_of_component_ball_cover component boundary hdiscarded A B hA hB hcover hcapB
   let U₀ := D.toClosedOrientedManifold.componentOpen component
@@ -217,8 +217,8 @@ theorem exists_discardedCap_sphere_collar_of_component_ball_cover
     rw [c.toFun_zero] at h
     change ConnectedComponents.mk (c.toFun q) = component
     exact (ConnectedComponents.coe_eq_coe'.mpr h).trans
-      ((congrArg ConnectedComponents.mk (hfe (sphereToThreeBall v))).symm.trans
-        (e.symm (fCap (sphereToThreeBall v))).property)
+      ((congrArg ConnectedComponents.mk (hfe (Manifold.sphereToThreeBall v))).symm.trans
+        (e.symm (fCap (Manifold.sphereToThreeBall v))).property)
   let j : Sphere 2 × symmetricOpenInterval c.radius → U₀ := fun q => ⟨c.toFun q,hcU q⟩
   have hj : ContMDiff ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ j := by
     apply (ContMDiff.subtypeVal_comp_iff U₀ _).mp

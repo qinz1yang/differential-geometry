@@ -86,7 +86,7 @@ theorem riemannianEDistOf_le_of_flowTo (hTτ : T < τ) (hB : 0 < B)
   have hstart : P.S.base.metric 0 = g₀ := P.start
   let Q : ℝ := Real.exp (2 * ((Module.finrank ℝ E : ℝ) ^ 2 * B * |t - 0|))
   have hQ : 0 < Q := Real.exp_pos _
-  have hsub := riemannianBallOf_subset_of_inner_le_mul (P.S.base.metric 0)
+  have hsub := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul (P.S.base.metric 0)
     (P.S.base.metric t) x (r := max d 0 + 1) hQ
     (fun q _ w => inner_le_exp_mul_inner_of_flowTo P hTτ hB hcurv ht h0 q w)
   have hy : y ∈ riemannianBallOf (P.S.base.metric 0) x (max d 0 + 1) := by

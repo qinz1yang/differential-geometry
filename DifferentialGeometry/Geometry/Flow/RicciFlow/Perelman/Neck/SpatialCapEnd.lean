@@ -104,7 +104,7 @@ private theorem spatial_cap_frontier_step_of_incident_anchor
 omit [PreconnectedSpace M] in
 private theorem spatial_neck_or_cap_frontier_step_of_incident_anchor
     (W : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (i : ι) (hi : i ∈ NeckFrontierState.alive W)
     (A : ℝ) (x : M) (hx : metricScalarAt g x ≤ A)
@@ -142,7 +142,7 @@ private theorem spatial_neck_or_cap_frontier_step_of_incident_anchor
 
 private theorem spatial_cap_frontier_step
     (W : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (i : ι) (hi : i ∈ NeckFrontierState.alive W)
     (A : ℝ)
@@ -222,7 +222,7 @@ private theorem spatial_cap_frontier_step
 
 private theorem spatial_cap_fair_frontier_process [NoncompactSpace M]
     (W₀ : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (A : ℝ)
     (hanchor : ∀ x ∈ interior (NeckFrontierState.region W₀),
@@ -332,7 +332,7 @@ private theorem NeckFrontierState.anchoredLabels_nonempty [PreconnectedSpace M] 
 
 private theorem spatial_cap_fair_anchored_frontier_process [PreconnectedSpace M] [NoncompactSpace M]
     (W₀ : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (A : ℝ)
     (hanchor : ∃ a ∈ interior (NeckFrontierState.region W₀), metricScalarAt g a ≤ A)
@@ -790,7 +790,7 @@ private theorem NeckFrontierState.fair_of_eventually_constant_anchored_process
 private theorem spatial_cap_fair_frontier_process_of_low_sublevel
     [PreconnectedSpace M] [NoncompactSpace M]
     (W₀ : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepsrec : eps ≤ 1 / 156000)
     (hcompact : ∀ B : ℝ, IsCompact {x : M | metricScalarAt g x ≤ B})
@@ -881,10 +881,10 @@ private theorem exists_saved_end_decomposition_of_anchors :
               ∀ i x, x ∈ Θ i '' (univ ×ˢ Ici (0 : ℝ)) →
                 Nonempty (SpatialNeck g alpha x) := by
   classical
-  let eta₁ := Classical.choose (exists_spatial_neck_level_graph_tolerance.{u})
+  let eta₁ := Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})
   let eta₂ := Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v})
   have heta₁ : 0 < eta₁ :=
-    (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).1
+    (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).1
   have heta₂ : 0 < eta₂ :=
     (Classical.choose_spec (exists_spatial_neck_finite_frontier_step_tolerance.{u, v})).1
   refine ⟨min eta₁ (min eta₂ (1 / 156000)),

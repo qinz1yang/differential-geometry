@@ -116,7 +116,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
     hstepε C1 C2 C1s C2s (max q₀ q₁) τmin
       (min (min (min δ₀ δ₁) δR) (min δcut (2 * Λ)⁻¹))
       (min (min (min ρ₀ ρ₁) ρR) ρcut) (min (min (min ε₀ ε₁) εR) (min εcut (1 / 2)))
-      (max (max (max D₀ D₁) DR) (max Dcut (standardCapL + 1))) (max (max (max m₀ m₁) mR) mcut) Cgrad κ a₀
+      (max (max (max D₀ D₁) DR) (max Dcut (Geometry.Neck.StandardCap.standardCapL + 1))) (max (max (max m₀ m₁) mR) mcut) Cgrad κ a₀
       hC1 hC2 hC1s hC2s (lt_max_of_lt_left hq₀) hτ
       (lt_min (lt_min (lt_min hδ₀ hδ₁) hδR) (lt_min hδcut (by positivity)))
       (lt_min (lt_min (lt_min hρ₀ hρ₁) hρR) hρcut)

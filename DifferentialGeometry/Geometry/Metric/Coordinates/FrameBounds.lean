@@ -26,10 +26,10 @@ private theorem gramE_entry_continuousOn
     [MemTrivializationAtlas e]
     (g : SmoothRiemannianMetric I M) (basis : Module.Basis Idx ℝ E)
     (i j : Idx) :
-    ContinuousOn (fun x => DifferentialGeometry.RicciFlow.gramE e g basis x i j) e.baseSet := by
+    ContinuousOn (fun x => Geometry.Metric.Convergence.gramE e g basis x i j) e.baseSet := by
   classical
-  have h := (DifferentialGeometry.RicciFlow.gCompField_mdiffOn e g basis ![i, j]).continuousOn
-  simpa [DifferentialGeometry.RicciFlow.gramE, DifferentialGeometry.Geometry.Connection.frameComp0S_apply, Tensor0SBundle.metricTensorField_apply] using h
+  have h := (Geometry.Metric.Convergence.gCompField_mdiffOn e g basis ![i, j]).continuousOn
+  simpa [Geometry.Metric.Convergence.gramE, DifferentialGeometry.Geometry.Connection.frameComp0S_apply, Tensor0SBundle.metricTensorField_apply] using h
 
 omit [Fintype Idx] [DecidableEq Idx] in
 theorem exists_pos_bound_localFrame_on_compact [Finite Idx]
@@ -42,7 +42,7 @@ theorem exists_pos_bound_localFrame_on_compact [Finite Idx]
   classical
   let _ := Fintype.ofFinite Idx
   have hbound (i : Idx) : ∃ C : ℝ, ∀ x ∈ K,
-      Real.sqrt (DifferentialGeometry.RicciFlow.gramE e g basis x i i) ≤ C := by
+      Real.sqrt (Geometry.Metric.Convergence.gramE e g basis x i i) ≤ C := by
     obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn
       (((gramE_entry_continuousOn e g basis i i).mono hKchart).sqrt)
     exact ⟨C, fun x hx => by
@@ -64,16 +64,16 @@ theorem exists_pos_mul_dotProduct_le_gramE
     {K : Set M} (hK : IsCompact K)
     (hKchart : K ⊆ e.baseSet) :
     ∃ c : ℝ, 0 < c ∧ ∀ b ∈ K, ∀ ξ : Idx → ℝ,
-      c * (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ DifferentialGeometry.RicciFlow.gramE e g basis b *ᵥ ξ := by
+      c * (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ Geometry.Metric.Convergence.gramE e g basis b *ᵥ ξ := by
   classical
   let V := EuclideanSpace ℝ Idx
-  let Q : M × V → ℝ := fun p => p.2.ofLp ⬝ᵥ DifferentialGeometry.RicciFlow.gramE e g basis p.1 *ᵥ p.2.ofLp
+  let Q : M × V → ℝ := fun p => p.2.ofLp ⬝ᵥ Geometry.Metric.Convergence.gramE e g basis p.1 *ᵥ p.2.ofLp
   have hcont : ContinuousOn Q (K ×ˢ (Set.univ : Set V)) := by
     apply continuousOn_finsetSum
     intro i _
     apply ContinuousOn.mul
     · exact ((PiLp.continuous_apply 2 _ i).comp continuous_snd).continuousOn
-    · change ContinuousOn (fun a : M × V => ∑ j, DifferentialGeometry.RicciFlow.gramE e g basis a.1 i j * a.2 j) _
+    · change ContinuousOn (fun a : M × V => ∑ j, Geometry.Metric.Convergence.gramE e g basis a.1 i j * a.2 j) _
       apply continuousOn_finsetSum
       intro j _
       exact (((gramE_entry_continuousOn e g basis i j).mono hKchart).comp
@@ -85,7 +85,7 @@ theorem exists_pos_mul_dotProduct_le_gramE
     rw [Metric.mem_sphere, dist_zero_right, norm_smul, norm_inv, Real.norm_eq_abs,
       abs_of_nonneg (norm_nonneg v), inv_mul_cancel₀ (norm_ne_zero_iff.mpr hv)]
   have hQscale (b : M) (v : V) (r : ℝ) : Q (b, r • v) = r ^ 2 * Q (b, v) := by
-    change (r • v.ofLp) ⬝ᵥ DifferentialGeometry.RicciFlow.gramE e g basis b *ᵥ (r • v.ofLp) = _
+    change (r • v.ofLp) ⬝ᵥ Geometry.Metric.Convergence.gramE e g basis b *ᵥ (r • v.ofLp) = _
     rw [Matrix.mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul]
     ring
   by_cases hnonempty : (K ×ˢ Metric.sphere (0 : V) 1).Nonempty
@@ -98,7 +98,7 @@ theorem exists_pos_mul_dotProduct_le_gramE
       exact zero_ne_one this
     have hpQ : 0 < Q p := by
       simpa only [Q, star_trivial] using
-        (DifferentialGeometry.RicciFlow.gramE_posDef e g basis (hKchart hp.1)).dotProduct_mulVec_pos hpne
+        (Geometry.Metric.Convergence.gramE_posDef e g basis (hKchart hp.1)).dotProduct_mulVec_pos hpne
     refine ⟨Q p, hpQ, fun b hb ξ => ?_⟩
     let v : V := WithLp.toLp 2 ξ
     by_cases hv : v = 0
@@ -131,27 +131,27 @@ theorem exists_abs_gramInv_le_of_lower_bound
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ g : SmoothRiemannianMetric I M,
       (∀ v : TangentSpace I y, lam * gRef.inner y v v ≤ g.inner y v v) →
         ∀ i j : Idx,
-          |(DifferentialGeometry.RicciFlow.gramE e g basis y)⁻¹ i j| ≤ C := by
+          |(Geometry.Metric.Convergence.gramE e g basis y)⁻¹ i j| ≤ C := by
   classical
   obtain ⟨c, hc, hbound⟩ := exists_pos_mul_dotProduct_le_gramE e gRef basis hK hKchart
   refine ⟨Real.sqrt (Fintype.card Idx) / (lam * c),
     div_nonneg (Real.sqrt_nonneg _) (mul_pos hlam hc).le, fun y hy g hlow i j => ?_⟩
   have hquad (v : Idx → ℝ) :
-      lam * c * (v ⬝ᵥ v) ≤ v ⬝ᵥ DifferentialGeometry.RicciFlow.gramE e g basis y *ᵥ v := by
+      lam * c * (v ⬝ᵥ v) ≤ v ⬝ᵥ Geometry.Metric.Convergence.gramE e g basis y *ᵥ v := by
     calc
       lam * c * (v ⬝ᵥ v) = lam * (c * (v ⬝ᵥ v)) := mul_assoc _ _ _
-      _ ≤ lam * (v ⬝ᵥ DifferentialGeometry.RicciFlow.gramE e gRef basis y *ᵥ v) :=
+      _ ≤ lam * (v ⬝ᵥ Geometry.Metric.Convergence.gramE e gRef basis y *ᵥ v) :=
         mul_le_mul_of_nonneg_left (hbound y hy v) hlam.le
-      _ ≤ v ⬝ᵥ DifferentialGeometry.RicciFlow.gramE e g basis y *ᵥ v := by
-        rw [DifferentialGeometry.RicciFlow.gramE_dotVec, DifferentialGeometry.RicciFlow.gramE_dotVec]
+      _ ≤ v ⬝ᵥ Geometry.Metric.Convergence.gramE e g basis y *ᵥ v := by
+        rw [Geometry.Metric.Convergence.gramE_dotVec, Geometry.Metric.Convergence.gramE_dotVec]
         exact hlow _
-  have hnorm := DifferentialGeometry.RicciFlow.ginv_compL2_le e g basis (lam * c)
+  have hnorm := Geometry.Metric.Convergence.ginv_compL2_le e g basis (lam * c)
     (mul_pos hlam hc) hquad
   calc
-    |(DifferentialGeometry.RicciFlow.gramE e g basis y)⁻¹ i j| =
-        |DifferentialGeometry.RicciFlow.ginvCompField e g basis y ![i, j]| := by
-      simp only [DifferentialGeometry.RicciFlow.ginvCompField, Matrix.cons_val_zero, Matrix.cons_val_one]
-    _ ≤ DifferentialGeometry.Geometry.Connection.compL2 (DifferentialGeometry.RicciFlow.ginvCompField e g basis y) := by
+    |(Geometry.Metric.Convergence.gramE e g basis y)⁻¹ i j| =
+        |Geometry.Metric.Convergence.ginvCompField e g basis y ![i, j]| := by
+      simp only [Geometry.Metric.Convergence.ginvCompField, Matrix.cons_val_zero, Matrix.cons_val_one]
+    _ ≤ DifferentialGeometry.Geometry.Connection.compL2 (Geometry.Metric.Convergence.ginvCompField e g basis y) := by
       apply Real.abs_le_sqrt
       exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ ![i, j])
     _ ≤ Real.sqrt (Fintype.card Idx) / (lam * c) := by

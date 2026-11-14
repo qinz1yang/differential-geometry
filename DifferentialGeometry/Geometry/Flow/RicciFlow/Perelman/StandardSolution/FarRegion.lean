@@ -60,7 +60,7 @@ theorem StandardSolution.exists_far_radial_cylinder_close
           (EuclideanSpace ℝ (Fin 3)) ∞)
         (G : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder)
         (U : Set SpatialNeckCylinder),
-        (∀ z, F z = (‖x‖ + z.2) • pointedInitialRotation x z.1.val) ∧
+        (∀ z, F z = (‖x‖ + z.2) • Geometry.Neck.StandardCap.pointedInitialRotation x z.1.val) ∧
         IsOpen U ∧ (univ : Set SpatialNeckSphere) ×ˢ Icc (-L) L ⊆ U ∧ U ⊆ F.source ∧
         (∀ z ∈ U, ∀ v w : TangentSpace SpatialNeckCylinderModel z,
           G.inner z v w = (S.val.metric T).inner (F z)
@@ -82,7 +82,7 @@ theorem StandardSolution.exists_far_radial_cylinder_close
     have heq : ∀ n, (riemannianEDistOf ((S (φ n)).val.metric 0) 0 (x (φ n))).toReal =
         ‖x (φ n)‖ := by
       intro n
-      rw [(S (φ n)).val.initial, distance_zero]
+      rw [(S (φ n)).val.initial, Geometry.Neck.StandardCap.distance_zero]
     simp only [heq]
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     have h1 := hx (φ n)

@@ -26,7 +26,7 @@ def canonicalPositiveDomainMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     SmoothRiemannianMetric 𝓘(ℝ, E) U :=
   DifferentialGeometry.Geometry.Metric.conformalMetricOfContDiff (g.restrictOpen U)
     (fun x : U => -Real.log (δ (x : M)))
-    (RicciFlow.LongTime.contMDiff_neg_log_on_positive_domain hδ U hU)
+    (Metric.contMDiff_neg_log_on_positive_domain hδ U hU)
 
 theorem canonicalPositiveDomainMetric_inner
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}

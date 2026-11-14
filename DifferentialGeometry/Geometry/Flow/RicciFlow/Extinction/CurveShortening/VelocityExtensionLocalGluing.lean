@@ -212,7 +212,7 @@ theorem loopFamilyVelocityExtension_of_localCover
   refine ⟨fun t x => ∑ o, ρ o (t, x) • Y o t x, ?_, ?_, ?_⟩
   · exact contMDiff_assembledLoopFamilySection (I := I) ρ hUo hρsub Y hY
   · intro t ht z
-    obtain ⟨x, hx, hxz⟩ := exists_lift_mem_Icc z
+    obtain ⟨x, hx, hxz⟩ := Geometry.VectorField.exists_lift_mem_Icc z
     have htIcc : t ∈ Icc a b := ⟨ht.1, ht.2.le⟩
     have hqK : (t, γ t z) ∈ K := by
       refine ⟨(x, t), ⟨hx, htIcc⟩, ?_⟩
@@ -242,7 +242,7 @@ theorem loopFamilyVelocityExtension_of_localCover
     rw [hsum_eq]
     exact (hXv p).1 t ht z hqp
   · intro t ht z
-    obtain ⟨x, hx, hxz⟩ := exists_lift_mem_Icc z
+    obtain ⟨x, hx, hxz⟩ := Geometry.VectorField.exists_lift_mem_Icc z
     have htIcc : t ∈ Icc a b := ⟨ht.1.le, ht.2⟩
     have hqK : (t, γ t z) ∈ K := by
       refine ⟨(x, t), ⟨hx, htIcc⟩, ?_⟩

@@ -73,17 +73,17 @@ theorem vecCurve_deriv
   classical
   let _ := hcont
   let h : TangentSpace I x →L[Real] TangentSpace I x →L[Real] Real :=
-    (-2 : Real) • DifferentialGeometry.PDE.RicciFlow.tensor0SCurryTwo Ric
+    (-2 : Real) • Geometry.Metric.Family.tensor0SCurryTwo Ric
   have hPDE' : ∀ X Y : TangentSpace I x,
       HasDerivWithinAt (fun r : Real => (g r).inner x X Y) (h X Y) s t := by
     intro X Y
     have hh : h X Y =
         (-2 : Real) * Ric (fun i : Fin 2 => if i = 0 then X else Y) := by
       simp only [h, smul_apply, smul_eq_mul,
-        DifferentialGeometry.PDE.RicciFlow.tensor0SCurryTwo_apply]
+        Geometry.Metric.Family.tensor0SCurryTwo_apply]
     rw [hh]
     exact hPDE X Y
-  have hgen := DifferentialGeometry.PDE.RicciFlow.hasDerivWithinAt_of_inner_basis_hasDerivWithinAt
+  have hgen := Geometry.Metric.Family.hasDerivWithinAt_of_inner_basis_hasDerivWithinAt
     (I := I) g basis V a h hPDE' hlow
   have hfun : (fun l : Idx => a l - h (V t) (basis l)) =
       (fun l : Idx => a l +
@@ -92,7 +92,7 @@ theorem vecCurve_deriv
     have hh : h (V t) (basis l) =
         (-2 : Real) * Ric (fun i : Fin 2 => if i = 0 then V t else basis l) := by
       simp only [h, smul_apply, smul_eq_mul,
-        DifferentialGeometry.PDE.RicciFlow.tensor0SCurryTwo_apply]
+        Geometry.Metric.Family.tensor0SCurryTwo_apply]
     rw [hh]
     ring
   rw [hfun] at hgen

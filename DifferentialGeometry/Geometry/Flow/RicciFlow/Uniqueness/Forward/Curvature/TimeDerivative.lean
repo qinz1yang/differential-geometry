@@ -225,7 +225,7 @@ theorem rmDiffLow_hasDerivAt
   let Fdot : TangentSpace I x := ((Sdot x (v 0)) (v 1)) (v 2)
   have hF : HasDerivAt F Fdot t := hRm (v 0) (v 1) (v 2)
   let h : TangentSpace I x →L[Real] TangentSpace I x →L[Real] Real :=
-    (-2 : Real) • DifferentialGeometry.PDE.RicciFlow.tensor0SCurryTwo
+    (-2 : Real) • Geometry.Metric.Family.tensor0SCurryTwo
       (metricRicciAt (I := I) (g₁ t) x)
   have hPDE' : ∀ X Y : TangentSpace I x,
       HasDerivAt (fun r : Real => (g₁ r).inner x X Y) (h X Y) t := by
@@ -234,16 +234,16 @@ theorem rmDiffLow_hasDerivAt
         (-2 : Real) * metricRicciAt (I := I) (g₁ t) x
           (fun a : Fin 2 => if a = 0 then X else Y) := by
       simp only [h, smul_apply, smul_eq_mul,
-        DifferentialGeometry.PDE.RicciFlow.tensor0SCurryTwo_apply]
+        Geometry.Metric.Family.tensor0SCurryTwo_apply]
     rw [hh]
     exact hPDE₁ X Y
   have hA : HasDerivAt F Fdot t := by
     have hlow : ∀ l : Fin (Module.finrank Real (TangentSpace I x)),
         HasDerivAt (fun r : Real => (g₁ r).inner x (F r) (b l))
           (h (F t) (b l) + (g₁ t).inner x Fdot (b l)) t :=
-      fun l => DifferentialGeometry.PDE.RicciFlow.hasDerivAt_inner_of_hasDerivAt
+      fun l => Geometry.Metric.Family.hasDerivAt_inner_of_hasDerivAt
         (I := I) g₁ b F Fdot h hPDE' hF (b l)
-    have hgen := DifferentialGeometry.PDE.RicciFlow.hasDerivAt_of_inner_basis_hasDerivAt
+    have hgen := Geometry.Metric.Family.hasDerivAt_of_inner_basis_hasDerivAt
       (I := I) g₁ b F
       (fun l => h (F t) (b l) + (g₁ t).inner x Fdot (b l)) h hPDE' hlow
     have hcoef : (fun l => h (F t) (b l) + (g₁ t).inner x Fdot (b l) -
@@ -252,7 +252,7 @@ theorem rmDiffLow_hasDerivAt
       ring
     rw [hcoef, DifferentialGeometry.TensorMetric.raiseAt_lower] at hgen
     exact hgen
-  have hpair := DifferentialGeometry.PDE.RicciFlow.hasDerivAt_inner_of_hasDerivAt
+  have hpair := Geometry.Metric.Family.hasDerivAt_inner_of_hasDerivAt
     (I := I) g₁ b F Fdot h hPDE' hA (v 3)
   have hfun : (fun r : Real =>
         Tensor0SSpace.eval (rmDiffLowAt (I := I) (g₁ r) (g₂ r) x) v) =
@@ -264,7 +264,7 @@ theorem rmDiffLow_hasDerivAt
   convert hpair using 1
   rw [rmDiffDot_apply]
   simp only [h, smul_apply, smul_eq_mul,
-    DifferentialGeometry.PDE.RicciFlow.tensor0SCurryTwo_apply, Tensor0SSpace.eval_eq, F, Fdot]
+    Geometry.Metric.Family.tensor0SCurryTwo_apply, Tensor0SSpace.eval_eq, F, Fdot]
 
 end
 
@@ -295,7 +295,7 @@ def rmDotRem (g₁ g₂ : SmoothRiemannianMetric I M)
     (Rm₁ Rm₂ B₁ B₂ : FourComp M Idx) (Ric₁ Ric₂ : MatrixComp M Idx)
     (frame : Idx -> (y : M) -> TangentSpace I y)
     (t : Real) (x : M) (i j k l : Idx) : Real :=
-  lapDiffRem (I := I) g₁ g₂ T₂ x (frameVec4 (I := I) frame x i j k l) -
+  Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T₂ x (frameVec4 (I := I) frame x i j k l) -
     2 * ((B₁ t x i j k l - B₂ t x i j k l) - (B₁ t x i j l k - B₂ t x i j l k) +
       (B₁ t x i k j l - B₂ t x i k j l) - (B₁ t x i l j k - B₂ t x i l j k)) -
     (riemann04RicciDriftInFrame Ric₁ Rm₁ t x i j k l -
@@ -334,26 +334,26 @@ theorem lapDiffFlux_apply_vec (g₁ g₂ : SmoothRiemannianMetric I M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) (v : Fin s -> TangentSpace I x) :
     roughLap0SField (I := I) g₁ T x v - roughLap0SField (I := I) g₂ T x v =
       covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x v +
-        lapDiffRem (I := I) g₁ g₂ T x v := by
-  have hf := lapDiff_eq_div_flux (I := I) g₁ g₂ T
+        Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T x v := by
+  have hf := Geometry.Operator.lapDiff_eq_div_flux (I := I) g₁ g₂ T
   have hx₁ : (roughLap0SField (I := I) g₁ T - roughLap0SField (I := I) g₂ T) x =
       roughLap0SField (I := I) g₁ T x - roughLap0SField (I := I) g₂ T x := rfl
   have hx₂ : (covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) +
-      lapDiffRem (I := I) g₁ g₂ T) x =
+      Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T) x =
       covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x +
-        lapDiffRem (I := I) g₁ g₂ T x := rfl
+        Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T x := rfl
   have h : roughLap0SField (I := I) g₁ T x - roughLap0SField (I := I) g₂ T x =
       covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x +
-        lapDiffRem (I := I) g₁ g₂ T x := by
+        Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T x := by
     rw [← hx₁, ← hx₂, hf]
   have hl : (roughLap0SField (I := I) g₁ T x -
       roughLap0SField (I := I) g₂ T x) v =
       roughLap0SField (I := I) g₁ T x v - roughLap0SField (I := I) g₂ T x v :=
     Tensor0SSpace.sub_apply (I := I) s x _ _ v
   have hr : (covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x +
-      lapDiffRem (I := I) g₁ g₂ T x) v =
+      Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T x) v =
       covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x v +
-        lapDiffRem (I := I) g₁ g₂ T x v :=
+        Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T x v :=
     add_apply _ _ v
   rw [← hl, ← hr, h]
 
@@ -393,7 +393,7 @@ theorem rmDiffComp_deriv
         roughLap0SField (I := I) g₁ (T₁ - T₂) x (frameVec4 (I := I) frame x i j k l) +
           covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T₂) x
             (frameVec4 (I := I) frame x i j k l) +
-          lapDiffRem (I := I) g₁ g₂ T₂ x (frameVec4 (I := I) frame x i j k l) := by
+          Geometry.Operator.lapDiffRem (I := I) g₁ g₂ T₂ x (frameVec4 (I := I) frame x i j k l) := by
     rw [hL₁, hL₂]
     have hk := lapDiffFlux_apply_vec (I := I) g₁ g₂ T₂ x
       (frameVec4 (I := I) frame x i j k l)

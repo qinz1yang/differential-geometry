@@ -247,7 +247,7 @@ theorem exists_compact_diffeomorph_of_center_eq
           exact d.chart.map_source (d.closedBall_subset_source (mem_closedBall_self (by norm_num)))))
       hV hcV hdV
   exact ⟨J 1,
-    DifferentialGeometry.RicciFlow.Surgery.Topology.preservesOrientation_of_jointlySmooth_isotopy
+    Manifold.preservesOrientation_of_jointlySmooth_isotopy
       M.orientation J hJ0 hJ 1,
     hJact, K, hK, hKV, hJfix 1⟩
 

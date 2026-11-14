@@ -264,7 +264,7 @@ theorem hasDerivWithinAt_connectionDifference_pairing
         (fun z : M => (S.family.metric r).inner z (frame a z) (frame b z)) y := by
     intro a b r _hr y hy
     obtain ⟨sec, hsec⟩ := hframeTop.exists_contMDiffSection_eqOn_nhd hUopen hy
-    refine (metricInner_mdiffAt (I := I) (S.family.metric r)
+    refine (Geometry.Metric.metricInner_mdiffAt (I := I) (S.family.metric r)
       (sec a).contMDiff (sec b).contMDiff y).congr_of_eventuallyEq ?_
     filter_upwards [hsec] with z hz
     rw [hz a, hz b]

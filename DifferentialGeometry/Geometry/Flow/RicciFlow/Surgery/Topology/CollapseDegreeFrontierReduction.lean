@@ -195,8 +195,8 @@ theorem rfs_collapse_degree_of_localDistanceFrontier
     (∀ x : G.transition.ChildCore c,
       K.canonicalWholeParentMap (G.transition.childCoreIntoParent c x) =
         G.transition.childCoreInclusion c x) ∧
-    integralHomologyMap 3 K.canonicalWholeParentMap (fundamentalClass (G.Parent c).orientation) =
-      fundamentalClass (G.Child c).orientation ∧
+    Topology.integralHomologyMap 3 K.canonicalWholeParentMap (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+      Topology.ThreeManifold.fundamentalClass (G.Child c).orientation ∧
     Function.Surjective K.canonicalWholeParentMap :=
   ⟨K.rfs_whole_parent_map_localTerminalLengthControl_of_localTerminalDistanceControl hlip,
     fun _ hx => K.rfs_whole_parent_map_locallyConstant_of_notMem hx,
@@ -259,8 +259,8 @@ theorem rfs_child_comparison_of_terminalFrontiers
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
         C((G.Parent c).Carrier, (G.Child c).Carrier),
       (∀ c, ∃ K : G.ComparisonSupport c, f c = K.canonicalWholeParentMap) ∧
-      (∀ c, integralHomologyMap 3 (f c) (fundamentalClass (G.Parent c).orientation) =
-        fundamentalClass (G.Child c).orientation) ∧
+      (∀ c, Topology.integralHomologyMap 3 (f c) (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
+        Topology.ThreeManifold.fundamentalClass (G.Child c).orientation) ∧
       ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
         (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
         Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧

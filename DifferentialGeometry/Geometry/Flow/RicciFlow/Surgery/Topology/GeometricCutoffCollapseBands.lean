@@ -95,13 +95,13 @@ theorem negativeCollapseBand_eq_iUnion :
     w.negativeCollapseBand = ⋃ n : ℕ, w.collapseBandSource '' w.compactBandParameters n := by
   rw [negativeCollapseBand, ← w.iUnion_compactBandParameters, image_iUnion]
 
-theorem exists_collapseBandParameter_collapse_eq_cap (x : ThreeBall) :
+theorem exists_collapseBandParameter_collapse_eq_cap (x : Topology.Manifold.ThreeBall) :
     ∃ y : w.CollapseBandDomain, w.collapse (w.collapseBandParameter y) = w.cap x := by
   have hmem : w.cap x ∈ range w.capChart := by
     rw [w.capChart_range]
     exact mem_range_self x
   obtain ⟨x₀, hx₀⟩ := hmem
-  have hnorm : ‖x₀.1‖ ≤ standardCapL := by
+  have hnorm : ‖x₀.1‖ ≤ Geometry.Neck.StandardCap.standardCapL := by
     simpa [standardCapClosedCore, Metric.mem_closedBall, dist_eq_norm] using x₀.2
   by_cases hzero : x₀.1 = 0
   · refine ⟨(neck.sphereMark, ⟨w.tipCoordinate, le_rfl, w.tipCoordinate_neg.le⟩), ?_⟩
@@ -168,7 +168,7 @@ theorem negativeCollapseImage_eq_iUnion (b : (H.event i).RetainedBoundaryIndex) 
 
 theorem cap_range_subset_oldOutput_union_negativeCollapseImage
     (b : (H.event i).RetainedBoundaryIndex) :
-    range (fun x : ThreeBall => (G.static b).inclusion ((G.static b).witness.cap x)) ⊆
+    range (fun x : Topology.Manifold.ThreeBall => (G.static b).inclusion ((G.static b).witness.cap x)) ⊆
       range (H.event i).oldOutput ∪ G.negativeCollapseImage b := by
   rintro _ ⟨x, rfl⟩
   obtain ⟨y, hy⟩ := (G.static b).witness.exists_collapseBandParameter_collapse_eq_cap x

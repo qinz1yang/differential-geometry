@@ -270,7 +270,7 @@ theorem hasExtinctRetainedCoreHistory_of_extinctionEvent
     (hctrl : E.toMetricCutCapEvent.poincareStandardDiscarded) :
     HasExtinctRetainedCoreHistory M g := by
   refine ⟨RetainedCoreEvent.extinctionHistory hs E, ?_, ?_, ?_, ?_⟩
-  · refine ⟨Diffeomorph.refl ThreeModel _ ∞, preservesTangentOrientation_refl _, ?_⟩
+  · refine ⟨Diffeomorph.refl ThreeModel _ ∞, Topology.ThreeManifold.preservesTangentOrientation_refl _, ?_⟩
     intro x v w
     change (E.incoming.flow.base.metric 0).inner x
       (mfderiv ThreeModel ThreeModel (id : _ → _) x v)

@@ -504,7 +504,7 @@ theorem exists_retainedCoreHistory_eventCount_zero (P : OrientedThreeStage.{u}) 
   refine ⟨RetainedCoreHistory.ofClosedSlab g hT S hS, ?_, rfl, hT⟩
   exact ⟨{
     map := Diffeomorph.refl ThreeModel P.Carrier ∞
-    positive := preservesTangentOrientation_refl P.orientation
+    positive := Topology.ThreeManifold.preservesTangentOrientation_refl P.orientation
     metric_eq := by
       intro x v w
       change g.inner x
@@ -522,7 +522,7 @@ theorem exists_retainedCoreHistory_eventCount_one (P : OrientedThreeStage.{u}) (
   refine ⟨(RetainedCoreHistory.atZero P g).appendEvent hs E hinit, ?_, rfl, rfl⟩
   exact ⟨{
     map := Diffeomorph.refl ThreeModel P.Carrier ∞
-    positive := preservesTangentOrientation_refl P.orientation
+    positive := Topology.ThreeManifold.preservesTangentOrientation_refl P.orientation
     metric_eq := by
       intro x v w
       change g.inner x

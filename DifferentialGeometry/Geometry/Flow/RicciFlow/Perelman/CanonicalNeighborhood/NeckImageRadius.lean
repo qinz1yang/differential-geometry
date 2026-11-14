@@ -31,7 +31,7 @@ theorem exists_uniform_neck_image_radius {beta alpha : ℝ}
         ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
           riemannianEDistOf (I := ThreeSpaceModel)
             (rescaledMetric S t (S.scalar t x) nk.Q_pos 0) x (nk.map y) ≤ ENNReal.ofReal R := by
-  obtain ⟨R, hR, hbound⟩ := exists_uniform_spatial_neck_image_radius hbeta hba
+  obtain ⟨R, hR, hbound⟩ := Geometry.Neck.exists_uniform_spatial_neck_image_radius hbeta hba
   refine ⟨R, hR, ?_⟩
   intro M _ _ _ D S x t nk y hy
   have hscale : S.scalar t x = metricScalarAt (S.base.metric t) x := rfl

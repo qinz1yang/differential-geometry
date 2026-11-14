@@ -22,7 +22,7 @@ theorem exists_uniform_curvature_bound_of_standard_metric_close_on_opens
       ∀ (U : Opens StandardCurvatureComparison.E3) (g : SmoothRiemannianMetric (𝓡 3) U)
         (S : StandardSolution) (τ : ℝ), τ ∈ Icc 0 θ → ∀ x : U,
         (∀ j ≤ 2, metricDerivNorm j g ((S.val.metric τ).restrictOpen U)
-          (metric.restrictOpen U) x ≤ ε) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ ε) →
         Real.sqrt (normSq0S g x 4 (metricRm04 g x)) ≤ A := by
   have hlt : ENNReal.ofReal θ < uniformStandardLifetime := by
     rw [uniformStandardLifetime_eq_one]
@@ -42,7 +42,7 @@ theorem exists_uniform_curvature_bound_of_standard_metric_close_on_opens
   refine ⟨ε, P, hε, hP, ?_⟩
   intro U g S τ hτ x hclose
   obtain ⟨heq, _, htime⟩ := hstd S.val θ hθ le_rfl (hlife S) (hRm S)
-  let G := metric.restrictOpen U
+  let G := Geometry.Neck.StandardCap.metric.restrictOpen U
   let H := (S.val.metric τ).restrictOpen U
   have hlow (v : TangentSpace (𝓡 3) x) : ε * G.inner x v v ≤ g.inner x v v := by
     have href := (heq τ hτ).2 x.val (mem_univ _) v |>.1
@@ -74,7 +74,7 @@ theorem exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_op
       ∀ (U : Opens (EuclideanSpace ℝ (Fin 3))) (g : SmoothRiemannianMetric (𝓡 3) U)
         (S : StandardSolution) (τ : ℝ), τ ∈ Icc 0 θ → ∀ x : U,
         (∀ i ≤ j + 2, metricDerivNorm i g ((S.val.metric τ).restrictOpen U)
-          (metric.restrictOpen U) x ≤ ε) →
+          (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ ε) →
         curvDerivNormSq j g x ≤ A := by
   have hlt : ENNReal.ofReal θ < uniformStandardLifetime := by
     rw [uniformStandardLifetime_eq_one]
@@ -94,7 +94,7 @@ theorem exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_op
   refine ⟨ε, P ^ 2, hε, pow_pos hP 2, ?_⟩
   intro U g S τ hτ x hclose
   obtain ⟨heq, _, htime⟩ := hstd S.val θ hθ le_rfl (hlife S) (hRm S)
-  let G := metric.restrictOpen U
+  let G := Geometry.Neck.StandardCap.metric.restrictOpen U
   let H := (S.val.metric τ).restrictOpen U
   have hlow (v : TangentSpace (𝓡 3) x) : ε * G.inner x v v ≤ g.inner x v v := by
     have href := (heq τ hτ).2 x.val (mem_univ _) v |>.1

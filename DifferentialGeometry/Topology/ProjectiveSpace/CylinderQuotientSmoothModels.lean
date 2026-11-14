@@ -100,7 +100,7 @@ private theorem twoPointQuotient_t2Space
 namespace SphereAntipodalQuotient
 
 theorem isLocalHomeomorph_proj : IsLocalHomeomorph proj :=
-  isLocalHomeomorph_of_free_two_point_fibres sphereAntipodalDiffeomorph
+  Topology.Manifold.isLocalHomeomorph_of_free_two_point_fibres sphereAntipodalDiffeomorph
     sphereAntipodalDiffeomorph.continuous sphereAntipodalDiffeomorph_ne_self
     proj continuous_proj isOpenMap_proj proj_eq_iff
 
@@ -108,7 +108,7 @@ instance instChartedSpace : ChartedSpace (EuclideanSpace ℝ (Fin 2)) SphereAnti
   isLocalHomeomorph_proj.chartedSpace surjective_proj
 
 instance instIsManifold : IsManifold SphereI ∞ SphereAntipodalQuotient :=
-  involutionQuotient_isManifold sphereAntipodalDiffeomorph
+  Topology.Manifold.involutionQuotient_isManifold sphereAntipodalDiffeomorph
     sphereAntipodalDiffeomorph_ne_self proj proj_eq_iff isLocalHomeomorph_proj surjective_proj
 
 instance instT2Space : T2Space SphereAntipodalQuotient :=
@@ -116,7 +116,7 @@ instance instT2Space : T2Space SphereAntipodalQuotient :=
     proj isLocalHomeomorph_proj surjective_proj proj_eq_iff
 
 theorem isLocalDiffeomorph_proj : IsLocalDiffeomorph SphereI SphereI ∞ proj :=
-  involutionQuotient_projection_isLocalDiffeomorph sphereAntipodalDiffeomorph
+  Topology.Manifold.involutionQuotient_projection_isLocalDiffeomorph sphereAntipodalDiffeomorph
     sphereAntipodalDiffeomorph_ne_self proj proj_eq_iff isLocalHomeomorph_proj surjective_proj
 
 end SphereAntipodalQuotient
@@ -127,7 +127,7 @@ theorem isLocalHomeomorph_proj : IsLocalHomeomorph proj :=
   Geometry.cylinderDiagonalQuotientMap_isLocalDiffeomorph.isLocalHomeomorph
 
 theorem isLocalDiffeomorph_proj : IsLocalDiffeomorph CylinderI CylinderI ∞ proj :=
-  involutionQuotient_projection_isLocalDiffeomorph cylinderDiagonalDiffeomorph
+  Topology.Manifold.involutionQuotient_projection_isLocalDiffeomorph cylinderDiagonalDiffeomorph
     cylinderDiagonalDiffeomorph_ne_self proj proj_eq_iff isLocalHomeomorph_proj surjective_proj
 
 end CylinderDiagonalQuotient

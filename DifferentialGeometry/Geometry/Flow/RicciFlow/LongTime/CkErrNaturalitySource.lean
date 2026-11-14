@@ -41,8 +41,8 @@ theorem ckErr_one_eq_raw (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (g : SmoothRiemannianMetric (𝓡 3) N) (F : H.Carrier → N) (j : ℕ) (p : H.Carrier) :
     ckErr H g 1 F j p = tensor0SFiberNorm H.metric p (2 + j)
-      (iteratedMetricCovariantDerivative H.metric 2 (rawPullbackError g H.metric F) j p) := by
-  unfold ckErr rawPullbackError
+      (iteratedMetricCovariantDerivative H.metric 2 (Geometry.Metric.Pullback.rawPullbackError g H.metric F) j p) := by
+  unfold ckErr Geometry.Metric.Pullback.rawPullbackError
   simp only [one_smul]
 
 theorem ckErr_eq_scale (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
@@ -118,8 +118,8 @@ theorem ckErr_comp_isometry_source (H H' : FiniteVolumeHyperbolicModel.{u})
   have hinjW : ∀ y ∈ W, Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) :=
     fun y hy => hinj y (hWU hy)
   rw [ckErr_one_eq_raw, ckErr_one_eq_raw]
-  rw [rawNorm_eq_metricDerivNorm g H.metric (fun q => φ (e q)) V hFV hinjV j ⟨p, hpV⟩,
-    rawNorm_eq_metricDerivNorm g H'.metric φ W hφW hinjW j ⟨e p, hpW⟩]
+  rw [Geometry.Metric.Pullback.rawNorm_eq_metricDerivNorm g H.metric (fun q => φ (e q)) V hFV hinjV j ⟨p, hpV⟩,
+    Geometry.Metric.Pullback.rawNorm_eq_metricDerivNorm g H'.metric φ W hφW hinjW j ⟨e p, hpW⟩]
   have hiso_apply : ∀ (x : H.Carrier) (a b : TangentSpace (𝓡 3) x),
       H'.metric.inner (e x) (mfderiv (𝓡 3) (𝓡 3) e x a) (mfderiv (𝓡 3) (𝓡 3) e x b) =
         H.metric.inner x a b := by

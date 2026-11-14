@@ -18,9 +18,9 @@ universe u
 def PuncturedThreeManifoldTopHomologyVanishing
     (M : Type u) [TopologicalSpace M]
     (x₀ : M) : Prop :=
-  (Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x₀}ᶜ : Set M) 2) ∧
-    Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x₀}ᶜ : Set M) 3)) ∧
-    ∀ x : M, Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x}ᶜ : Set M) 3)
+  (Subsingleton (Topology.IntegralHomology ({x₀}ᶜ : Set M) 2) ∧
+    Subsingleton (Topology.IntegralHomology ({x₀}ᶜ : Set M) 3)) ∧
+    ∀ x : M, Subsingleton (Topology.IntegralHomology ({x}ᶜ : Set M) 3)
 
 theorem exists_unique_fundamentalClass_of_puncturedVanishing_of_localClassTransport
     (M : Type u) [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
@@ -28,12 +28,12 @@ theorem exists_unique_fundamentalClass_of_puncturedVanishing_of_localClassTransp
     (x₀ : M) (o : DifferentialGeometry.RicciFlow.Surgery.Topology.TangentOrientationSection M)
     (hvan : PuncturedThreeManifoldTopHomologyVanishing M x₀)
     (htransport : localClassTransport o) :
-    ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x := by
   obtain ⟨⟨h₂, h₃⟩, htop⟩ := hvan
   exact exists_unique_fundamentalClass_of_surjective_and_injective o
     (localClassRealizationLocallyConstant_of_localClassTransport o htransport) x₀
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_surjective_of_subsingleton_punctured x₀ h₂)
+    (Topology.absoluteToRelative_surjective_of_subsingleton_punctured x₀ h₂)
     (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
 
 def ClosedThreeManifoldFundamentalClassFrontier : Prop :=

@@ -157,7 +157,7 @@ theorem hcop :
         · rw [c1.1, c2.1, hu', hv]
         · rw [c1.2, c2.2, hu', hv]
       exact hemb.injective hγ
-    have hcases := degree_cases_of_embedded_annulus u h hinj Fu hFuc g hlift_u
+    have hcases := PlanarJordan.degree_cases_of_embedded_annulus u h hinj Fu hFuc g hlift_u
       (fun t => by rw [hFu_shift])
     omega
 

@@ -60,11 +60,11 @@ variable {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ} {m :
 theorem CanonicalStaticInsertionWitness.canonical_window_close
     (w : CanonicalStaticInsertionWitness d A hA D m ε) :
     metricDerivENormSupOn
-      {x : modelWindow (D + 1) | (riemannianEDistOf metric 0 x.val).toReal < D} m
+      {x : modelWindow (D + 1) | (riemannianEDistOf StandardCap.metric 0 x.val).toReal < D} m
       (modelWindowPullback (inv_pos.mpr d.precision_pos) w.properties.window_fit
         (scaleMetric (metricScalarAt g x₀) d.scalar_pos
           (d.oriented.positiveSideInsertionMetric hA w.properties.cut_fit)))
-      (metric.restrictOpen (modelWindow (D + 1))) (metric.restrictOpen (modelWindow (D + 1))) <
+      (StandardCap.metric.restrictOpen (modelWindow (D + 1))) (StandardCap.metric.restrictOpen (modelWindow (D + 1))) <
       ENNReal.ofReal ε := by
   simpa only [w.properties.outMetric_eq, w.properties.windowMap_eq, modelWindowPullback] using
     w.properties.window_close

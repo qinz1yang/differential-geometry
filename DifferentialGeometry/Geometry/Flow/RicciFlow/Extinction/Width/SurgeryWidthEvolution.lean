@@ -63,16 +63,16 @@ open Surgery.Topology
 
 private theorem integralHomologyMap_comp_apply {X Y Z : Type u}
     [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
-    (n : ℕ) (f : C(X, Y)) (g : C(Y, Z)) (a : IntegralHomology X n) :
-    integralHomologyMap n g (integralHomologyMap n f a) =
-      integralHomologyMap n (g.comp f) a := by
-  have h := (integralHomologyFunctor n).map_comp (TopCat.ofHom f) (TopCat.ofHom g)
+    (n : ℕ) (f : C(X, Y)) (g : C(Y, Z)) (a : Topology.IntegralHomology X n) :
+    Topology.integralHomologyMap n g (Topology.integralHomologyMap n f a) =
+      Topology.integralHomologyMap n (g.comp f) a := by
+  have h := (Topology.integralHomologyFunctor n).map_comp (TopCat.ofHom f) (TopCat.ofHom g)
   exact congrArg (fun F => F a) h.symm
 
 private theorem integralHomologyMap_id_apply {X : Type u} [TopologicalSpace X]
-    (n : ℕ) (a : IntegralHomology X n) :
-    integralHomologyMap n (ContinuousMap.id X) a = a := by
-  have h := (integralHomologyFunctor n).map_id (TopCat.of X)
+    (n : ℕ) (a : Topology.IntegralHomology X n) :
+    Topology.integralHomologyMap n (ContinuousMap.id X) a = a := by
+  have h := (Topology.integralHomologyFunctor n).map_id (TopCat.of X)
   exact congrArg (fun F => F a) h
 
 theorem canonicalWidth_eq_of_isometry
@@ -86,18 +86,18 @@ theorem canonicalWidth_eq_of_isometry
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
     (e : M ≃ₜ N)
     (he : ∀ x y, riemannianEDistOf h (e x) (e y) = riemannianEDistOf g x y)
-    (horient : integralHomologyMap 3 (e : C(M, N)) (fundamentalClass oM) =
-      fundamentalClass oN) : canonicalWidth h oN = canonicalWidth g oM := by
+    (horient : Topology.integralHomologyMap 3 (e : C(M, N)) (Topology.ThreeManifold.fundamentalClass oM) =
+      Topology.ThreeManifold.fundamentalClass oN) : canonicalWidth h oN = canonicalWidth g oM := by
   have hcomp : (e.symm : C(N, M)).comp (e : C(M, N)) = ContinuousMap.id M := by
     ext x
     exact e.symm_apply_apply x
-  have hinverse : integralHomologyMap 3 (e.symm : C(N, M)) (fundamentalClass oN) =
-      fundamentalClass oM := by
+  have hinverse : Topology.integralHomologyMap 3 (e.symm : C(N, M)) (Topology.ThreeManifold.fundamentalClass oN) =
+      Topology.ThreeManifold.fundamentalClass oM := by
     rw [← horient, integralHomologyMap_comp_apply, hcomp, integralHomologyMap_id_apply]
-  have hdegree : orientedDegree oM oN (e : C(M, N)) = 1 :=
-    (orientedDegree_eq_iff oM oN (e : C(M, N)) 1).mpr (by simpa using horient)
-  have hdegreeSymm : orientedDegree oN oM (e.symm : C(N, M)) = 1 :=
-    (orientedDegree_eq_iff oN oM (e.symm : C(N, M)) 1).mpr (by simpa using hinverse)
+  have hdegree : Topology.ThreeManifold.orientedDegree oM oN (e : C(M, N)) = 1 :=
+    (Topology.ThreeManifold.orientedDegree_eq_iff oM oN (e : C(M, N)) 1).mpr (by simpa using horient)
+  have hdegreeSymm : Topology.ThreeManifold.orientedDegree oN oM (e.symm : C(N, M)) = 1 :=
+    (Topology.ThreeManifold.orientedDegree_eq_iff oN oM (e.symm : C(N, M)) 1).mpr (by simpa using hinverse)
   have hforward := rfs_canonical_width_lipschitz g h oM oN (e : C(M, N)) hdegree 1
     (fun x y => calc
       riemannianEDistOf h ((e : C(M, N)) x) ((e : C(M, N)) y) =
@@ -182,14 +182,14 @@ theorem rfs_comparison_width_transition
     (hcomposition : ∀ (g : SmoothRiemannianMetric ThreeModel M)
       (h : SmoothRiemannianMetric ThreeModel N) (f : C(M, N)) (L : ℝ≥0),
       FreeHomotopyClass.map (contractibleLoopPostcompose f)
-        (positiveFreeContractibleClass oM) = positiveFreeContractibleClass oN →
+        (Topology.positiveFreeContractibleClass oM) = Topology.positiveFreeContractibleClass oN →
       (∀ x y, riemannianEDistOf h (f x) (f y) ≤
         (L : ℝ≥0∞) * riemannianEDistOf g x y) →
       canonicalWidth h oN ≤ (L : ℝ) ^ 2 * canonicalWidth g oM)
     (g : ℝ → SmoothRiemannianMetric ThreeModel M)
     (h : SmoothRiemannianMetric ThreeModel N) (f : C(M, N))
     (hclass : FreeHomotopyClass.map (contractibleLoopPostcompose f)
-      (positiveFreeContractibleClass oM) = positiveFreeContractibleClass oN)
+      (Topology.positiveFreeContractibleClass oM) = Topology.positiveFreeContractibleClass oN)
     {t : ℝ} (ell : ℝ → ℝ) (hell : Tendsto ell (𝓝[<] t) (𝓝 1))
     (hlip : ∀ᶠ s in 𝓝[<] t, 0 ≤ ell s ∧
       ∀ x y, riemannianEDistOf h (f x) (f y) ≤
@@ -264,7 +264,7 @@ theorem continuousOn_componentWidth_metricFamily (P : OrientedThreeStage.{u})
   rw [Real.dist_eq]
   exact (classWidth_relative_metric_bound (P.componentMetric (g t₀) c)
     (P.componentMetric (g t) c) hδ.le hδone hrestrict
-    (positiveFreeContractibleClass (P.component c).orientation)).trans_lt hδA
+    (Topology.positiveFreeContractibleClass (P.component c).orientation)).trans_lt hδA
 
 section InitialData
 
@@ -280,7 +280,7 @@ omit [ConnectedSpace M] [ConnectedSpace N]
 theorem integralHomologyMap_fundamentalClass_of_preservesTangentOrientation
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
     (e : M ≃ₜ N) (he : PreservesTangentOrientation oM oN e) :
-    integralHomologyMap 3 (e : C(M, N)) (fundamentalClass oM) = fundamentalClass oN := by
+    Topology.integralHomologyMap 3 (e : C(M, N)) (Topology.ThreeManifold.fundamentalClass oM) = Topology.ThreeManifold.fundamentalClass oN := by
   have hlocOn : IsLocalDiffeomorphOn ThreeModel ThreeModel ∞ (e : M → N) Set.univ :=
     ContMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv
       (fun x _ => (he.1 x).contMDiffWithinAt) isOpen_univ (by simp)
@@ -318,13 +318,13 @@ theorem familyMaximum_scale (g : SmoothRiemannianMetric ThreeModel M)
 
 theorem initial_regular_width_data (g₀ : SmoothRiemannianMetric ThreeModel M)
     (o : TangentOrientationSection M) :
-    ∃ Γ₀ : RegularRepresentative (I := ThreeModel) (positiveFreeContractibleClass o),
+    ∃ Γ₀ : RegularRepresentative (I := ThreeModel) (Topology.positiveFreeContractibleClass o),
       0 ≤ canonicalWidth g₀ o ∧ canonicalWidth g₀ o ≤ familyMaximum g₀ Γ₀.1 ∧
       ∀ (lam : ℝ) (hlam : 0 < lam),
         familyMaximum (scaleMetric lam hlam g₀) Γ₀.1 = lam * familyMaximum g₀ Γ₀.1 := by
   obtain ⟨Γ₀⟩ := canonical_regularRepresentative_nonempty o
   exact ⟨Γ₀, canonicalWidth_nonneg g₀ o,
-    classWidth_le_familyMaximum g₀ (positiveFreeContractibleClass o) Γ₀,
+    classWidth_le_familyMaximum g₀ (Topology.positiveFreeContractibleClass o) Γ₀,
     fun _ hlam => familyMaximum_scale g₀ Γ₀.1 hlam⟩
 
 end InitialData

@@ -91,7 +91,7 @@ private theorem exists_common_deep_coordinates_after_rescaling
     change IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞
       (A ∘ (Subtype.val : positiveHornDomain → NeckCylinder) ∘ Θ c e)
     exact IsSmoothEmbedding.comp
-      (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.diffeomorph_isSmoothEmbedding A)
+      (Topology.Manifold.diffeomorph_isSmoothEmbedding A)
       (isSmoothEmbedding_fromOpen NeckCylinderModel NeckCylinderModel positiveHornDomain
         (Θ c e) (hΘ c e)) (by simp)
   refine ⟨r,hr,hle,lambda,hlambda,F,hF,?_,?_⟩

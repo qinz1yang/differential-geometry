@@ -483,7 +483,7 @@ theorem ObservedHistory.slice_scalar_dichotomy_of_initial_hamilton_ivey
                   metricDerivNorm m (localPullMetric (scaleMetric lam hlam
                       ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)) Ξ hΞ)
                     ((Q.val.metric τw).restrictOpen (standardCapWindow D₂))
-                    (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
+                    (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   obtain ⟨Phi, hPhi, hP⟩ := hpinch_of_initial.{u} hA
   obtain ⟨hpinchK0, hpinchF⟩ := hP K pF recordsF a₀ T₀ ha₀ hAT hHI
   refine Topology.ObservedHistory.slice_scalar_dichotomy_of_lateHamiltonIveyCore.{u} (θ₀ := θ₀) (hθ₀ := hθ₀)

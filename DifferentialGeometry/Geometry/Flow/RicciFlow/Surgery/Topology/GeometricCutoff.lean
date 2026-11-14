@@ -140,7 +140,7 @@ structure PresentedStaticCap (fixed : StaticCapScaffold) (D : ℝ) (m : ℕ) (η
     E.outputMetric.inner (inclusion x)
       (mfderiv ThreeModel ThreeModel inclusion x V)
       (mfderiv ThreeModel ThreeModel inclusion x W)
-  cap_eq : ∀ x : ThreeBall,
+  cap_eq : ∀ x : Topology.Manifold.ThreeBall,
     E.transition.trace.presentation
       (E.transition.trace.capping.cap b.1 x) = Sum.inl (inclusion (witness.cap x))
   attaching_eq : (witness.attaching : Sphere 2 → Sphere 2) =

@@ -155,7 +155,7 @@ theorem exists_neck_coordinates_in_horn_of_frontier_scalar_lt
   have hF : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ F :=
     isSmoothEmbedding_intoOpen NeckCylinderModel ThreeModel _ F hcomp
   have hΘ : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ Θ :=
-    IsSmoothEmbedding.comp (Perelman.KappaSolutions.diffeomorph_isSmoothEmbedding
+    IsSmoothEmbedding.comp (Topology.Manifold.diffeomorph_isSmoothEmbedding
       (P.positiveHornDiffeomorph c e).symm) hF (by simp)
   refine ⟨Θ, hΘ, ?_⟩
   intro q

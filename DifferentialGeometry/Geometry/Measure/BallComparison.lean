@@ -243,7 +243,7 @@ theorem exists_uniform_ball_volume_lower_of_quasi_isometry (R0 : ℝ) :
   have hvol := riemannianVolumeMeasure_image_ge_of_inner_le g h hΦ hiΦ hS hcomp
   have hvolS : riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) U g S =
       ENNReal.ofReal (Real.pi / 48) * ENNReal.ofReal r ^ 3 := by
-    rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_restrictOpen_apply]
+    rw [Metric.riemannianVolumeMeasure_restrictOpen_apply]
     rw [riemannianVolumeMeasure_euclideanMetric]
     have hval : (Subtype.val : U → EuclideanSpace ℝ (Fin 3)) '' S =
         Metric.closedBall (p : EuclideanSpace ℝ (Fin 3)) (r / 4) := by

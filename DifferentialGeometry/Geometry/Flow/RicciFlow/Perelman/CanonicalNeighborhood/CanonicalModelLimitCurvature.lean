@@ -79,7 +79,7 @@ theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
         (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) (mfderiv ThreeSpaceModel ThreeSpaceModel (F.map i) z v) at hh
     exact metric_lower_of_quarter_comparison _ _
       (HasCurvDerivBound.inner_self_nonneg (I := ThreeSpaceModel) (L.S.base.metric 0) z v) hh
-  have hcapture := closedBall_subset_image_of_metric_lower
+  have hcapture := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
     (L.S.base.metric 0) (Q.S.base.metric 0) (F.partialDiffeomorph i)
     L.basepoint (R := 9) (L := 2) (r := 2) (by norm_num) (by norm_num)
     (by norm_num) hBc hsource hlow

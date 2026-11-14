@@ -69,21 +69,21 @@ private theorem mfderiv_apply_mfderiv_symm_of_mem_source
   exact key z hsym
 
 private theorem polar_center (x : StandardFarRegion.E3) :
-    initialPolarDiffeomorph (pointedInitialRotation x) ‖x‖ ((spherePoint : S2), (0 : ℝ)) = x :=
-  pointedInitialRotation_center x
+    StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation x) ‖x‖ ((spherePoint : S2), (0 : ℝ)) = x :=
+  StandardCap.pointedInitialRotation_center x
 
 private theorem polar_source {x : StandardFarRegion.E3} {z : S2 × ℝ} (hz : -‖x‖ < z.2) :
-    z ∈ (initialPolarDiffeomorph (pointedInitialRotation x) ‖x‖).source := by
-  rw [initialPolarDiffeomorph_source]
+    z ∈ (StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation x) ‖x‖).source := by
+  rw [StandardCap.initialPolarDiffeomorph_source]
   change 0 < ‖x‖ + z.2
   linarith
 
 private theorem polar_axial_mfderiv {x : StandardFarRegion.E3} (hx : 0 < ‖x‖) :
-    mfderiv IC (𝓡 3) (initialPolarDiffeomorph (pointedInitialRotation x) ‖x‖)
+    mfderiv IC (𝓡 3) (StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation x) ‖x‖)
       ((spherePoint : S2), (0 : ℝ)) ((0 : EuclideanSpace ℝ (Fin 2)), (1 : ℝ)) =
-      pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) := by
-  set P := initialPolarDiffeomorph (pointedInitialRotation x) ‖x‖ with hP
-  set w : StandardFarRegion.E3 := pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) with hw
+      StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) := by
+  set P := StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation x) ‖x‖ with hP
+  set w : StandardFarRegion.E3 := StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) with hw
   have hsrc : ((spherePoint : S2), (0 : ℝ)) ∈ P.source :=
     polar_source (by change -‖x‖ < 0; linarith)
   have hFd : HasMFDerivAt IC (𝓡 3) P ((spherePoint : S2), (0 : ℝ))
@@ -96,7 +96,7 @@ private theorem polar_axial_mfderiv {x : StandardFarRegion.E3} (hx : 0 < ‖x‖
   have hcurve : (P : S2 × ℝ → StandardFarRegion.E3) ∘ (fun a : ℝ => ((spherePoint : S2), a)) =
       fun a : ℝ => (‖x‖ + a) • w := by
     funext a
-    exact initialPolarDiffeomorph_apply _ _ _
+    exact StandardCap.initialPolarDiffeomorph_apply _ _ _
   have hline : HasFDerivAt (fun a : ℝ => (‖x‖ + a) • w)
       ((ContinuousLinearMap.id ℝ ℝ).smulRight w) 0 :=
     ((hasFDerivAt_id (0 : ℝ)).const_add ‖x‖).smul_const w
@@ -143,7 +143,7 @@ private theorem radial_bounds_core {s θ : ℝ} (hs : s < 1) (hθ : θ < 1)
     have e := hG u u
     rw [hinv, hPz0] at e
     have hrad : ⟪x, v⟫_ℝ = ‖x‖ * u.2 := by
-      calc ⟪x, v⟫_ℝ = StandardCap.metric.inner x x v := (metric_inner_radial x v).symm
+      calc ⟪x, v⟫_ℝ = StandardCap.metric.inner x x v := (StandardCap.metric_inner_radial x v).symm
         _ = StandardCap.metric.inner x (‖x‖ • w) v := by rw [← hxw]
         _ = ‖x‖ * StandardCap.metric.inner x w v := DifferentialGeometry.Geometry.Riemannian.inner_smul_left _ _ _ _ _
         _ = ‖x‖ * u.2 := by rw [← hinv, hmet]
@@ -172,7 +172,7 @@ private theorem radial_bounds_core {s θ : ℝ} (hs : s < 1) (hθ : θ < 1)
 private theorem radial_bounds_of_pullback_close {s θ : ℝ} (hs : s < 1) (hθ : θ < 1)
     (g : SmoothRiemannianMetric (𝓡 3) StandardFarRegion.E3) {x : StandardFarRegion.E3} (hxT : transitionEnd ≤ ‖x‖)
     (G : SmoothRiemannianMetric IC (S2 × ℝ)) (F : PartialDiffeomorph IC (𝓡 3) (S2 × ℝ) StandardFarRegion.E3 ∞)
-    (hF : ∀ z, F z = (‖x‖ + z.2) • pointedInitialRotation x z.1.val)
+    (hF : ∀ z, F z = (‖x‖ + z.2) • StandardCap.pointedInitialRotation x z.1.val)
     (hsrc : ((spherePoint : S2), (0 : ℝ)) ∈ F.source)
     (hG : ∀ v w : TangentSpace IC ((spherePoint : S2), (0 : ℝ)),
       G.inner ((spherePoint : S2), (0 : ℝ)) v w =
@@ -185,22 +185,22 @@ private theorem radial_bounds_of_pullback_close {s θ : ℝ} (hs : s < 1) (hθ :
       g.inner x x x ≤ (1 + θ) * ‖x‖ ^ 2 := by
   have hx0 : 0 < ‖x‖ := transitionEnd_pos.trans_le hxT
   have hmf : mfderiv IC (𝓡 3) F ((spherePoint : S2), (0 : ℝ)) =
-      mfderiv IC (𝓡 3) (initialPolarDiffeomorph (pointedInitialRotation x) ‖x‖)
+      mfderiv IC (𝓡 3) (StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation x) ‖x‖)
         ((spherePoint : S2), (0 : ℝ)) := by
     congr 1
     funext z
-    exact (hF z).trans (initialPolarDiffeomorph_apply _ _ z).symm
+    exact (hF z).trans (StandardCap.initialPolarDiffeomorph_apply _ _ z).symm
   have hPz0 : F ((spherePoint : S2), (0 : ℝ)) = x :=
-    (hF _).trans ((initialPolarDiffeomorph_apply _ _ _).symm.trans (polar_center x))
+    (hF _).trans ((StandardCap.initialPolarDiffeomorph_apply _ _ _).symm.trans (polar_center x))
   have hdF : mfderiv IC (𝓡 3) F ((spherePoint : S2), (0 : ℝ))
       ((0 : EuclideanSpace ℝ (Fin 2)), (1 : ℝ)) =
-        pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) := by
+        StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) := by
     rw [hmf]
     exact polar_axial_mfderiv hx0
-  have hxw : x = ‖x‖ • pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) := by
+  have hxw : x = ‖x‖ • StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) := by
     have h := polar_center x
-    rw [initialPolarDiffeomorph_apply] at h
-    change (‖x‖ + 0) • pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) = x at h
+    rw [StandardCap.initialPolarDiffeomorph_apply] at h
+    change (‖x‖ + 0) • StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) = x at h
     rw [add_zero] at h
     exact h.symm
   have hsh1 : (shrinkingCylinderMetric (E := StandardFarRegion.E3) s).inner ((spherePoint : S2), (0 : ℝ))
@@ -211,11 +211,11 @@ private theorem radial_bounds_of_pullback_close {s θ : ℝ} (hs : s < 1) (hθ :
       1 * 1 = 1
     simp
   have hmetP : ∀ u : TangentSpace IC ((spherePoint : S2), (0 : ℝ)),
-      StandardCap.metric.inner x (pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3))
-        (mfderiv IC (𝓡 3) (initialPolarDiffeomorph (pointedInitialRotation x) ‖x‖)
+      StandardCap.metric.inner x (StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3))
+        (mfderiv IC (𝓡 3) (StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation x) ‖x‖)
           ((spherePoint : S2), (0 : ℝ)) u) = u.2 := by
     intro u
-    have h := initialPolarDiffeomorph_metric_inner (pointedInitialRotation x) ‖x‖
+    have h := StandardCap.initialPolarDiffeomorph_metric_inner (StandardCap.pointedInitialRotation x) ‖x‖
       ((spherePoint : S2), (0 : ℝ)) (by change transitionEnd ≤ ‖x‖ + 0; linarith)
       ((0 : EuclideanSpace ℝ (Fin 2)), (1 : ℝ)) u
     rw [polar_axial_mfderiv hx0, polar_center] at h
@@ -225,7 +225,7 @@ private theorem radial_bounds_of_pullback_close {s θ : ℝ} (hs : s < 1) (hθ :
       (Geometry.dIncl (spherePoint : S2) u.1) + 1 * u.2 = u.2
     simp
   have hmet : ∀ u : TangentSpace IC ((spherePoint : S2), (0 : ℝ)),
-      StandardCap.metric.inner x (pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3))
+      StandardCap.metric.inner x (StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3))
         (mfderiv IC (𝓡 3) F ((spherePoint : S2), (0 : ℝ)) u) = u.2 := by
     intro u
     rw [hmf]
@@ -267,7 +267,7 @@ private theorem exists_spatialNeck_of_pullback_close
     {eps s : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (hs0 : 0 ≤ s) (hs : s < 1)
     (g : SmoothRiemannianMetric (𝓡 3) StandardFarRegion.E3) (x : StandardFarRegion.E3)
     (G : SmoothRiemannianMetric IC (S2 × ℝ)) (F : PartialDiffeomorph IC (𝓡 3) (S2 × ℝ) StandardFarRegion.E3 ∞)
-    (hF : ∀ z, F z = (‖x‖ + z.2) • pointedInitialRotation x z.1.val)
+    (hF : ∀ z, F z = (‖x‖ + z.2) • StandardCap.pointedInitialRotation x z.1.val)
     (hKs : (univ : Set S2) ×ˢ Icc (-(eps⁻¹ + 1)) (eps⁻¹ + 1) ⊆ F.source)
     (hG : ∀ z ∈ (univ : Set S2) ×ˢ Icc (-(eps⁻¹ + 1)) (eps⁻¹ + 1),
       ∀ v w : TangentSpace IC z, G.inner z v w =
@@ -277,7 +277,7 @@ private theorem exists_spatialNeck_of_pullback_close
         (shrinkingCylinderMetric (E := StandardFarRegion.E3) s) z ≤ min (1 / 40000) (eps / 20000) / 2) :
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : SpatialNeck g eps x,
       ∀ z : neckBuffer eps,
-        nk.map z.val = (‖x‖ + c * z.val.2) • pointedInitialRotation x z.val.1 := by
+        nk.map z.val = (‖x‖ + c * z.val.2) • StandardCap.pointedInitialRotation x z.val.1 := by
   have h1 : (0 : ℝ) < 1 - s := sub_pos.mpr hs
   have hc : 0 < Real.sqrt (1 - s) := Real.sqrt_pos.mpr h1
   have hc1 : Real.sqrt (1 - s) ≤ 1 := Real.sqrt_le_one.mpr (by linarith only [hs0])
@@ -305,7 +305,7 @@ private theorem exists_spatialNeck_of_pullback_close
   have hsrc : ∀ z : bufferedCylinder eps, A z.val ∈ F.source := fun z => hKs (hmem z)
   obtain ⟨Φ, hΦdef⟩ : ∃ Φ : bufferedCylinder eps → StandardFarRegion.E3, Φ = fun z => F (A z.val) := ⟨_, rfl⟩
   have hΦ_apply : ∀ z : bufferedCylinder eps,
-      Φ z = (‖x‖ + Real.sqrt (1 - s) * z.val.2) • pointedInitialRotation x z.val.1 := by
+      Φ z = (‖x‖ + Real.sqrt (1 - s) * z.val.2) • StandardCap.pointedInitialRotation x z.val.1 := by
     intro z
     rw [hΦdef]
     change F (A z.val) = _
@@ -392,10 +392,10 @@ private theorem exists_spatialNeck_of_pullback_close
   obtain ⟨nk, _, hmap⟩ := d.toNormalizedNeck.exists_spatialNeck le_rfl hsmall le_rfl
   have hcenter : Φ (cylinderCenter eps heps) = x := by
     rw [hΦ_apply]
-    change (‖x‖ + Real.sqrt (1 - s) * 0) • pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) = x
+    change (‖x‖ + Real.sqrt (1 - s) * 0) • StandardCap.pointedInitialRotation x ((spherePoint : S2) : StandardFarRegion.E3) = x
     rw [mul_zero]
     have h := polar_center x
-    rw [initialPolarDiffeomorph_apply] at h
+    rw [StandardCap.initialPolarDiffeomorph_apply] at h
     exact h
   change SpatialNeck g eps (Φ (cylinderCenter eps heps)) at nk
   refine ⟨Real.sqrt (1 - s), hc, hc1, hcenter ▸ nk, fun z => ?_⟩
@@ -407,7 +407,7 @@ theorem StandardSolution.exists_far_radial_spatialNeck
     ∃ D : ℝ, 0 < D ∧ ∀ (S : StandardSolution) (t : ℝ), t ∈ Icc 0 Θ → ∀ x : StandardFarRegion.E3, D ≤ ‖x‖ →
       (∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : SpatialNeck (S.val.metric t) eps x,
         ∀ z : neckBuffer eps,
-          nk.map z.val = (‖x‖ + c * z.val.2) • pointedInitialRotation x z.val.1) ∧
+          nk.map z.val = (‖x‖ + c * z.val.2) • StandardCap.pointedInitialRotation x z.val.1) ∧
       (∀ v : StandardFarRegion.E3, ⟪x, v⟫_ℝ ^ 2 * (1 - θ) ≤ ‖x‖ ^ 2 * (S.val.metric t).inner x v v) ∧
       (S.val.metric t).inner x x x ≤ (1 + θ) * ‖x‖ ^ 2 := by
   by_contra hcon
@@ -423,7 +423,7 @@ theorem StandardSolution.exists_far_radial_spatialNeck
     have heq : ∀ n, (riemannianEDistOf ((S (φ n)).val.metric 0) 0 (x (φ n))).toReal =
         ‖x (φ n)‖ := by
       intro n
-      rw [(S (φ n)).val.initial, distance_zero]
+      rw [(S (φ n)).val.initial, StandardCap.distance_zero]
     simp only [heq]
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     have h1 := hx (φ n)
@@ -462,7 +462,7 @@ theorem StandardSolution.exists_far_radial_spatialNeck
     have h2 : transitionEnd ≤ (n : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast le_max_right _ _)
     have h3 : (n : ℝ) ≤ m := by exact_mod_cast hmn
     linarith
-  have hFm : ∀ z, F n z = (‖x m‖ + z.2) • pointedInitialRotation (x m) z.1.val := hFform n
+  have hFm : ∀ z, F n z = (‖x m‖ + z.2) • StandardCap.pointedInitialRotation (x m) z.1.val := hFform n
   have hKs : (univ : Set S2) ×ˢ Icc (-(eps⁻¹ + 1)) (eps⁻¹ + 1) ⊆ (F n).source := hKU.trans hUs
   have hGm : ∀ z ∈ (univ : Set S2) ×ˢ Icc (-(eps⁻¹ + 1)) (eps⁻¹ + 1),
       ∀ v w : TangentSpace IC z, (G n).inner z v w =

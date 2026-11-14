@@ -21,28 +21,28 @@ theorem ball_subset_image_capWindow_of_scaled_lower {M : Type*} [TopologicalSpac
     (z₀ : standardCapWindow D) {r lam Lc : ℝ} (hr : 0 < r) (hlam : 0 < lam) (hLc : 0 < Lc)
     (hroom : ‖z₀.val‖ + r < D + 1)
     (hlower : ∀ (u : standardCapWindow D) (v : TangentSpace ThreeModel u),
-      (StandardCap.metric.restrictOpen (standardCapWindow D)).inner u v v ≤
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)).inner u v v ≤
         Lc ^ 2 * (localPullMetric (scaleMetric lam hlam g) Ξ hΞ).inner u v v) :
     riemannianBallOf g (Ξ z₀) (r / (Lc * Real.sqrt lam)) ⊆
       Ξ '' {u : standardCapWindow D | ‖u.val‖ ≤ ‖z₀.val‖ + r} := by
-  have hradial : riemannianClosedBallOf StandardCap.metric z₀.val r ⊆
+  have hradial : riemannianClosedBallOf Geometry.Neck.StandardCap.metric z₀.val r ⊆
       {y : ThreeSpace | ‖y‖ ≤ ‖z₀.val‖ + r} := by
     intro y hy
-    have hd := (StandardCap.radial_difference_le_edist z₀.val y).trans hy
+    have hd := (Geometry.Neck.StandardCap.radial_difference_le_edist z₀.val y).trans hy
     have hab := (ENNReal.ofReal_le_ofReal_iff hr.le).mp hd
     change ‖y‖ ≤ ‖z₀.val‖ + r
     calc
       ‖y‖ = (‖y‖ - ‖z₀.val‖) + ‖z₀.val‖ := (sub_add_cancel _ _).symm
       _ ≤ r + ‖z₀.val‖ := add_le_add ((le_abs_self _).trans hab) le_rfl
       _ = ‖z₀.val‖ + r := add_comm _ _
-  have hsource : riemannianClosedBallOf StandardCap.metric z₀.val r ⊆
+  have hsource : riemannianClosedBallOf Geometry.Neck.StandardCap.metric z₀.val r ⊆
       (standardCapWindow D : Set ThreeSpace) := fun y hy => by
     change ‖y‖ < D + 1
     exact (hradial hy).trans_lt hroom
-  have hcompact : IsCompact (riemannianClosedBallOf StandardCap.metric z₀.val r) :=
-    StandardCap.isCompact_metric_closedBall z₀.val r.toNNReal
+  have hcompact : IsCompact (riemannianClosedBallOf Geometry.Neck.StandardCap.metric z₀.val r) :=
+    Geometry.Neck.StandardCap.isCompact_metric_closedBall z₀.val r.toNNReal
   have hcap := DifferentialGeometry.Geometry.Metric.ball_subset_image_of_metric_lower_on_opens
-    (scaleMetric lam hlam g) StandardCap.metric (standardCapWindow D) Ξ hΞ hinj z₀ hr hLc
+    (scaleMetric lam hlam g) Geometry.Neck.StandardCap.metric (standardCapWindow D) Ξ hΞ hinj z₀ hr hLc
     hcompact hsource fun u _ v => by
       have h := hlower u v
       rwa [localPullMetric_inner] at h
@@ -69,7 +69,7 @@ theorem ObservedHistory.ball_subset_image_backwardSurvivor_capWindow (H : Observ
     (z₀ : standardCapWindow D) {r lam Lc : ℝ} (hr : 0 < r) (hlam : 0 < lam) (hLc : 0 < Lc)
     (hroom : ‖z₀.val‖ + r < D + 1)
     (hlower : ∀ (u : standardCapWindow D) (v : TangentSpace ThreeModel u),
-      (StandardCap.metric.restrictOpen (standardCapWindow D)).inner u v v ≤
+      (Geometry.Neck.StandardCap.metric.restrictOpen (standardCapWindow D)).inner u v v ≤
         Lc ^ 2 * (localPullMetric (scaleMetric lam hlam g) (fun w => (Ξ w).val.val)
           (H.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val first last hle G hΞ)).inner
             u v v) :

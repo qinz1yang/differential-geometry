@@ -45,7 +45,7 @@ theorem exists_spatialNeck_on_high_segment
   have hf : ContinuousOn (fun v => metricScalarAt g (γ v)) (Icc a b) :=
     (metricScalar_smooth g).continuous.comp_continuousOn hγ
   obtain ⟨m, hm, hRm, _, _, htail⟩ :=
-    exists_last_threshold hf hab (by simpa only [hleft] using hmid) htop
+    Analysis.Order.exists_last_threshold hf hab (by simpa only [hleft] using hmid) htop
   obtain ⟨W, hchart⟩ := hW m ⟨hm.1.le, hm.2.le⟩ (by rw [hRm]; exact hmid.le)
   have hneck : Nonempty (SpatialNeck g α (γ m)) :=
     W.nonempty_spatialNeck_of_minimizing_segment hchart hα hε hm.1 hm.2 hmin rfl

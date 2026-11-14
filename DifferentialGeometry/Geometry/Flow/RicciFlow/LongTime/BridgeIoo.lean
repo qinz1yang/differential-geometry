@@ -25,7 +25,7 @@ theorem hlift_Ioo_core {X : Type*} [TopologicalSpace X] [ChartedSpace (Euclidean
     (records : ∀ i : Fin K.eventCount, GeometricCutoffRecord K i p)
     {t0 : ℝ}
     (hscale : ∀ i : Fin K.eventCount, K.time i.succ = t0 →
-      ∀ (b : (K.event i).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : (K.event i).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
         ((records i).static b).neck.scale / 2 ≤
           metricScalarAt ((records i).static b).witness.metric
             (((records i).static b).witness.cap z))

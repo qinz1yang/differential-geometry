@@ -12,7 +12,6 @@ public import DifferentialGeometry.Analysis.Calculus.RelativeError
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 set_option autoImplicit false
 noncomputable section

@@ -270,7 +270,7 @@ private theorem eventually_abs_laplacian_sub_lt (h gInf : SmoothRiemannianMetric
   have hρη : ρ ≤ η := metricDerivNormSupOn_le_of_forall (I := I) Set.univ 1 (g k) gInf gInf η
     hηpos.le (fun a ha y _ => (hk₀ k hk a ha y).le)
   have hρ0 : 0 ≤ ρ :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.metricDerivNormSupOn_nonneg
+    CheegerGromovCompactness.metricDerivNormSupOn_nonneg
       (I := I) Set.univ 1 (g k) gInf gInf
   have hsmall : n * ρ ≤ 1 / 2 := by
     have h1 : η ≤ 1 / (2 * (n + 1)) := min_le_left _ _

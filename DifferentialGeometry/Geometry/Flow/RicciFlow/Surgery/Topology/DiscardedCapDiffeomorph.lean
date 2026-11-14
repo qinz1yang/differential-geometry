@@ -59,10 +59,10 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffPa
   (fCore : C({x : (H.event i).transition.trace.tubes.core //
     x ∉ (H.event i).transition.trace.retainedCore}, Y))
   (fCap : (b : {b : (H.event i).transition.trace.tubes.Boundary //
-    (H.event i).transition.trace.capDiscarded b}) → C(ThreeBall, Y))
+    (H.event i).transition.trace.capDiscarded b}) → C(Topology.Manifold.ThreeBall, Y))
   (hboundary : ∀ (b : {b : (H.event i).transition.trace.tubes.Boundary //
       (H.event i).transition.trace.capDiscarded b}) (s : Sphere 2),
-    fCap b (sphereToThreeBall s) = fCore
+    fCap b (Topology.Manifold.sphereToThreeBall s) = fCore
       ⟨(H.event i).transition.trace.tubes.coreBoundarySphere b.1
           ((H.event i).transition.trace.capping.attaching b.1 s),
         (H.event i).transition.trace.capDiscarded_coreBoundarySphere_not_mem_retainedCore
@@ -74,21 +74,21 @@ theorem exists_discardedDesc_diffeomorph_of_collar_profiles
           x ∉ (H.event i).transition.trace.retainedCore} :=
         (H.event i).transition.coreOpensCharts (H.event i).transition.trace.discardedCoreOpen
       IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ fCore)
-    (hfCap : let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := (H.event i).transition.ballCharts
+    (hfCap : let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := (H.event i).transition.ballCharts
       ∀ b, IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (fCap b))
-    (hinter : ∀ b, range fCore ∩ range (fCap b) = range (fCap b ∘ sphereToThreeBall))
+    (hinter : ∀ b, range fCore ∩ range (fCap b) = range (fCap b ∘ Topology.Manifold.sphereToThreeBall))
     (hdisj : Pairwise fun b c => Disjoint (range (fCap b)) (range (fCap c)))
     (hcover : range fCore ∪ (⋃ b, range (fCap b)) = univ)
     (c : (b : {b : (H.event i).transition.trace.tubes.Boundary //
         (H.event i).transition.trace.capDiscarded b}) →
       DifferentialGeometry.Topology.SmoothTwoSidedCollar (𝓡 2) ThreeModel
         (fun s : Sphere 2 =>
-          (H.event i).transition.trace.discardedCap b.1 b.2 (sphereToThreeBall s)))
+          (H.event i).transition.trace.discardedCap b.1 b.2 (Topology.Manifold.sphereToThreeBall s)))
     (hwidth : ∀ b, (c b).radius ≤ cuttingCollarWidth (G.delta b.1.1))
     (capSide : (b : {b : (H.event i).transition.trace.tubes.Boundary //
         (H.event i).transition.trace.capDiscarded b}) →
       {q : Sphere 2 × DifferentialGeometry.Topology.symmetricOpenInterval (c b).radius //
-        q.2.val ≤ 0} → ThreeBall)
+        q.2.val ≤ 0} → Topology.Manifold.ThreeBall)
     (hcore : ∀ b q (hq : 0 ≤ q.2.val), (c b).toFun q = G.discardedCoreCollar b.1 b.2
       ((H.event i).transition.trace.capping.attaching b.1 q.1,
         ⟨q.2.val, hq, q.2.property.2.trans_le (hwidth b)⟩))
@@ -118,8 +118,8 @@ theorem exists_discardedDesc_diffeomorph_of_collar_profiles
   let : IsManifold (𝓡∂ 3) ∞ {x : (H.event i).transition.trace.tubes.core //
       x ∉ (H.event i).transition.trace.retainedCore} :=
     inferInstanceAs (IsManifold (𝓡∂ 3) ∞ (H.event i).transition.trace.discardedCoreOpen)
-  let : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := (H.event i).transition.ballCharts
-  let : IsManifold (𝓡∂ 3) ∞ ThreeBall := (H.event i).transition.ballSmooth
+  let : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := (H.event i).transition.ballCharts
+  let : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := (H.event i).transition.ballSmooth
   let f := (H.event i).transition.trace.discardedDesc fCore fCap hboundary
   have hf : ContMDiff ThreeModel ThreeModel ∞ f :=
     G.discardedDesc_contMDiff_of_collar_profiles ThreeModel fCore fCap hboundary

@@ -15,7 +15,7 @@ universe u
 
 def noncompactThreeManifoldTopHomologyVanishing : Prop :=
   ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace X] [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ X]
-    [ConnectedSpace X] [NoncompactSpace X], Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology X 3)
+    [ConnectedSpace X] [NoncompactSpace X], Subsingleton (Topology.IntegralHomology X 3)
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M] [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
 
@@ -54,7 +54,7 @@ theorem connectedSpace_compl_singleton [ConnectedSpace M] (x : M) :
 
 theorem subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
     [ConnectedSpace M] [T2Space M] (h : noncompactThreeManifoldTopHomologyVanishing.{u})
-    (x : M) : Subsingleton (DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology ({x}ᶜ : Set M) 3) := by
+    (x : M) : Subsingleton (Topology.IntegralHomology ({x}ᶜ : Set M) 3) := by
   let U : TopologicalSpace.Opens M := ⟨({x}ᶜ : Set M), isClosed_singleton.isOpen_compl⟩
   have hconn : ConnectedSpace U := connectedSpace_compl_singleton (M := M) x
   have hnonc : NoncompactSpace U := noncompactSpace_compl_singleton (M := M) x
@@ -65,7 +65,7 @@ theorem exists_unique_fundamentalClass_of_surjective_and_injective
     [ConnectedSpace M] (hprop : localClassRealizationLocallyConstant o) (x₀ : M)
     (hsurj : Function.Surjective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x₀}ᶜ) 3))
     (hinj : Function.Injective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x₀}ᶜ) 3)) :
-    ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x :=
   exists_unique_fundamentalClass_of_local_realization o hprop x₀
     (hsurj (DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x₀)) hinj
@@ -75,7 +75,7 @@ theorem exists_unique_fundamentalClass_of_noncompactThreeManifoldTopHomologyVani
     (hprop : localClassRealizationLocallyConstant o) (x₀ : M)
     (hsurj : Function.Surjective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x₀}ᶜ) 3))
     (h : noncompactThreeManifoldTopHomologyVanishing.{u}) :
-    ∃! z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3, ∀ x : M,
+    ∃! z : Topology.IntegralHomology M 3, ∀ x : M,
       DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x :=
   exists_unique_fundamentalClass_of_surjective_and_injective o hprop x₀ hsurj
     (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀
@@ -88,7 +88,7 @@ theorem exists_fundamentalClass_generator_of_surjective_and_injective
     (hlocal : Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x₀))
     (hsurj : Function.Surjective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x₀}ᶜ) 3))
     (hinj : Function.Injective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x₀}ᶜ) 3)) :
-    ∃ z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3,
+    ∃ z : Topology.IntegralHomology M 3,
       (∀ y : M, DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y) ∧
         Function.Bijective (fun k : ℤ => k • z) := by
   obtain ⟨z, hz, -⟩ :=
@@ -108,7 +108,7 @@ theorem exists_fundamentalClass_generator_of_noncompactThreeManifoldTopHomologyV
     (hlocal : Function.Bijective (fun z : ℤ => z • DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o x₀))
     (hsurj : Function.Surjective (DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({x₀}ᶜ) 3))
     (h : noncompactThreeManifoldTopHomologyVanishing.{u}) :
-    ∃ z : DifferentialGeometry.RicciFlow.Surgery.Topology.IntegralHomology M 3,
+    ∃ z : Topology.IntegralHomology M 3,
       (∀ y : M, DifferentialGeometry.RicciFlow.Surgery.Topology.absoluteToRelative M ({y}ᶜ) 3 z = DifferentialGeometry.RicciFlow.Surgery.Topology.localOrientationClass o y) ∧
         Function.Bijective (fun k : ℤ => k • z) :=
   exists_fundamentalClass_generator_of_surjective_and_injective o hprop x₀ hlocal hsurj

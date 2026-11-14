@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.Embedding
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -113,7 +113,7 @@ theorem comparison
     hS7 H' gN U U' f φ hbU hbU' hfU hfemb hφU' hφemb hbase hckf hckφ
   refine ⟨hmem, ?_⟩
   let V : Opens H.Carrier := ⟨riemannianBallOf H.metric H.basepoint (2 * R₁ + 1),
-    isOpen_riemannianBallOf H.metric H.basepoint _⟩
+    Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint _⟩
   have hVU : V ≤ U := fun x hx =>
     hbU (riemannianBallOf_mono H.metric H.basepoint (by linarith) hx)
   have hemb := isSmoothEmbedding_invFunOn_comp f φ U V U' hVU hfemb hφemb hmem hsm

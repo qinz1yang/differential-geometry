@@ -32,8 +32,8 @@ def HasRadialCoordinates (S : StaticCapWitness neck fixed D m ε) : Prop :=
   (∀ (x : ThreeSpace) (hx : x ∈ standardCapWindow D) (hc : x ∈ standardCapClosedCore),
     S.window ⟨x, hx⟩ = S.capChart ⟨x, hc⟩) ∧
   (∀ (x : neckRetainedCollar δ)
-    (hx : (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
-    S.window ⟨(standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩ = S.retained x)
+    (hx : (Geometry.Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
+    S.window ⟨(Geometry.Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩ = S.retained x)
 
 theorem HasRadialCoordinates.reparametrizeCapOfLinearIsometry
     {S : StaticCapWitness neck fixed D m ε} (hS : S.HasRadialCoordinates)

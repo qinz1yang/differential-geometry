@@ -99,11 +99,11 @@ omit [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel ∞ N] in
 private theorem degree_simplex_chain_map (f : C(M, N)) {n : ℕ}
     (s : C(Convexity.StdSimplex ℝ (Fin (n + 1)), M)) :
-    singularSimplexChain s ≫ (integralChainsFunctor.map (TopCat.ofHom f)).f n =
-      singularSimplexChain (f.comp s) := by
+    Topology.singularSimplexChain s ≫ (Topology.integralChainsFunctor.map (TopCat.ofHom f)).f n =
+      Topology.singularSimplexChain (f.comp s) := by
   exact SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of M))
     (TopCat.toSSet.obj (TopCat.of N)) (TopCat.toSSet.map (TopCat.ofHom f))
-    integralCoefficients ((TopCat.toSSetObjEquiv (TopCat.of M) (.op ⦋n⦌)).symm s)
+    Topology.integralCoefficients ((TopCat.toSSetObjEquiv (TopCat.of M) (.op ⦋n⦌)).symm s)
 
 omit [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel ∞ N] in
 theorem diffeomorph_punctured_mapsTo (e : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N) (x : M) :
@@ -118,7 +118,7 @@ private theorem local_simplex_chain_natural
     (hS : S'.simplex = (⟨e, e.continuous⟩ : C(M, N)).comp S.simplex) :
     S.relativeChain ≫ (relativeIntegralChainMap ⟨e, e.continuous⟩ ({x}ᶜ) ({e x}ᶜ)
       (diffeomorph_punctured_mapsTo e x)).f 3 = S'.relativeChain := by
-  let F := integralChainsFunctor.map (TopCat.ofHom (⟨e, e.continuous⟩ : C(M, N)))
+  let F := Topology.integralChainsFunctor.map (TopCat.ofHom (⟨e, e.continuous⟩ : C(M, N)))
   let G := relativeIntegralChainMap (⟨e, e.continuous⟩ : C(M, N)) ({x}ᶜ) ({e x}ᶜ)
     (diffeomorph_punctured_mapsTo e x)
   have hc : cokernel.π (subspaceChainInclusion M ({x}ᶜ)) ≫ G =
@@ -128,8 +128,8 @@ private theorem local_simplex_chain_natural
     F.f 3 ≫ (cokernel.π (subspaceChainInclusion N ({e x}ᶜ))).f 3 at hc3
   unfold OrientedChartSimplex.relativeChain
   rw [Category.assoc, hc3, ← Category.assoc]
-  change (singularSimplexChain S.simplex ≫
-    (integralChainsFunctor.map (TopCat.ofHom (⟨e, e.continuous⟩ : C(M, N)))).f 3) ≫ _ = _
+  change (Topology.singularSimplexChain S.simplex ≫
+    (Topology.integralChainsFunctor.map (TopCat.ofHom (⟨e, e.continuous⟩ : C(M, N)))).f 3) ≫ _ = _
   rw [degree_simplex_chain_map, ← hS]
 
 private theorem local_simplex_class_natural
@@ -150,12 +150,12 @@ private theorem local_simplex_class_natural
         (RelativeIntegralChains N ({e x}ᶜ)).homologyπ 3 := by
     rw [HomologicalComplex.homologyπ_naturality, ← Category.assoc,
       HomologicalComplex.liftCycles_comp_cyclesMap]
-    apply congrArg (fun k : integralCoefficients ⟶ (RelativeIntegralChains N ({e x}ᶜ)).cycles 3 =>
+    apply congrArg (fun k : Topology.integralCoefficients ⟶ (RelativeIntegralChains N ({e x}ᶜ)).cycles 3 =>
       k ≫ (RelativeIntegralChains N ({e x}ᶜ)).homologyπ 3)
     apply (cancel_mono ((RelativeIntegralChains N ({e x}ᶜ)).iCycles 3)).1
     simp only [HomologicalComplex.liftCycles_i]
     exact local_simplex_chain_natural oM oN e x S S' hS
-  exact congrArg (fun k : integralCoefficients ⟶ LocalIntegralHomology N (e x) 3 => k (ULift.up 1)) hc
+  exact congrArg (fun k : Topology.integralCoefficients ⟶ LocalIntegralHomology N (e x) 3 => k (ULift.up 1)) hc
 
 theorem localOrientationClass_natural_diffeomorph
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
@@ -173,22 +173,22 @@ variable [T2Space M] [CompactSpace M] [T2Space N] [CompactSpace N]
 theorem fundamentalClass_natural_diffeomorph
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
     (e : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N) (he : PreservesTangentOrientation oM oN e) :
-    integralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, N)) (fundamentalClass oM) =
-      fundamentalClass oN := by
-  apply (exists_unique_fundamentalClass oN).unique
+    Topology.integralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, N)) (Topology.ThreeManifold.fundamentalClass oM) =
+      Topology.ThreeManifold.fundamentalClass oN := by
+  apply (Topology.ThreeManifold.exists_unique_fundamentalClass oN).unique
   · intro y
     obtain ⟨x, rfl⟩ := e.surjective y
     have hc := absoluteToRelative_naturality 3 (⟨e, e.continuous⟩ : C(M, N))
       ({x}ᶜ) ({e x}ᶜ) (diffeomorph_punctured_mapsTo e x)
-    have hv := congrArg (fun k : IntegralHomology M 3 ⟶ LocalIntegralHomology N (e x) 3 =>
-      k (fundamentalClass oM)) hc
+    have hv := congrArg (fun k : Topology.IntegralHomology M 3 ⟶ LocalIntegralHomology N (e x) 3 =>
+      k (Topology.ThreeManifold.fundamentalClass oM)) hc
     have hn := localOrientationClass_natural_diffeomorph oM oN e he x
     change relativeIntegralHomologyMap 3 (⟨e, e.continuous⟩ : C(M, N)) ({x}ᶜ) ({e x}ᶜ)
       (diffeomorph_punctured_mapsTo e x)
-      (absoluteToRelative M ({x}ᶜ) 3 (fundamentalClass oM)) = _ at hv
-    rw [fundamentalClass_local] at hv
+      (absoluteToRelative M ({x}ᶜ) 3 (Topology.ThreeManifold.fundamentalClass oM)) = _ at hv
+    rw [Topology.ThreeManifold.fundamentalClass_local] at hv
     exact hv.symm.trans hn
-  · exact fundamentalClass_local oN
+  · exact Topology.ThreeManifold.fundamentalClass_local oN
 
 variable [ConnectedSpace M] [ConnectedSpace N]
 
@@ -196,15 +196,15 @@ omit [ConnectedSpace M] in
 theorem orientedDegree_diffeomorph
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
     (e : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N) (he : PreservesTangentOrientation oM oN e) :
-    orientedDegree oM oN (⟨e, e.continuous⟩ : C(M, N)) = 1 := by
-  apply (orientedDegree_eq_iff oM oN (⟨e, e.continuous⟩ : C(M, N)) 1).mpr
+    Topology.ThreeManifold.orientedDegree oM oN (⟨e, e.continuous⟩ : C(M, N)) = 1 := by
+  apply (Topology.ThreeManifold.orientedDegree_eq_iff oM oN (⟨e, e.continuous⟩ : C(M, N)) 1).mpr
   simpa only [one_smul] using fundamentalClass_natural_diffeomorph oM oN e he
 
 omit [ConnectedSpace M] in
 theorem integralHomologyMap_fundamentalClass_eq_iff_orientedDegree_eq_one
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N) (f : C(M, N)) :
-    integralHomologyMap 3 f (fundamentalClass oM) = fundamentalClass oN ↔
-      orientedDegree oM oN f = 1 := by
-  rw [orientedDegree_eq_iff, one_smul]
+    Topology.integralHomologyMap 3 f (Topology.ThreeManifold.fundamentalClass oM) = Topology.ThreeManifold.fundamentalClass oN ↔
+      Topology.ThreeManifold.orientedDegree oM oN f = 1 := by
+  rw [Topology.ThreeManifold.orientedDegree_eq_iff, one_smul]
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

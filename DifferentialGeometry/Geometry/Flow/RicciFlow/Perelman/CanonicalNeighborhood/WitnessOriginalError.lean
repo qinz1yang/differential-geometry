@@ -101,7 +101,7 @@ theorem WindowedModelWitness.strict_original_error_of_time_towers
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   intro a b hab s hs y hy
-  have heq := tensor02CovDerivNormWith_eq_on_riemannianClosedBall
+  have heq := Geometry.Metric.tensor02CovDerivNormWith_eq_on_riemannianClosedBall
     (W.model.S.base.metric 0) hcomplete W.model.basepoint
     (inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos))
     (W.model.S.base.metric s) (W.model.S.base.metric s)

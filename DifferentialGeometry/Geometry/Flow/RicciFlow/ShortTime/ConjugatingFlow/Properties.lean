@@ -827,7 +827,7 @@ private theorem pullback_chartGram_eq_chart_sum
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j b)))) q *
         DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT t) α ((Φ_fam t : M → M) b) p q := by
   classical
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
+  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, Geometry.Metric.Pullback.pullbackMetric_inner_eq_inner_mfderiv]
   rw [g_inner_eq_chart_sum (I := I) (g_DT t) α hb hsr
     (mfderiv I I (Φ_fam t : M → M) b
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i b))
@@ -1106,7 +1106,7 @@ theorem conjugating_flow_pullback_jointGram_onesided
   refine hsum.congr_of_eventuallyEq ?_ ?_
   · filter_upwards [hpre] with r hr
     obtain ⟨hbE, hsr⟩ := hr
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
+    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, Geometry.Metric.Pullback.pullbackMetric_inner_eq_inner_mfderiv]
     have hexpand := g_inner_eq_chart_sum (I := I) (g_DT r.1) α hbE hsr
       (mfderiv I I (Φ_fam r.1 : M → M) r.2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2))
       (mfderiv I I (Φ_fam r.1 : M → M) r.2 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2))
@@ -1120,7 +1120,7 @@ theorem conjugating_flow_pullback_jointGram_onesided
     rw [hgramEq]
   · obtain ⟨hbE0, hsr0⟩ : (Φ_fam t₀ : M → M) b₀ ∈ e.baseSet ∧
         (Φ_fam t₀ : M → M) b₀ ∈ (extChartAt I α).source := ⟨hαbase', by rw [← hα]; exact hsrc0⟩
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
+    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, Geometry.Metric.Pullback.pullbackMetric_inner_eq_inner_mfderiv]
     have hexpand := g_inner_eq_chart_sum (I := I) (g_DT t₀) α hbE0 hsr0
       (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i b₀))
       (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j b₀))

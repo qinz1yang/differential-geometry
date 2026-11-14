@@ -73,7 +73,7 @@ theorem window_tip_dist_le (S : E.PresentedStaticCap fixed D m ε b)
         DifferentialGeometry.mfderiv_subtype_val]
       rfl
     have hquad := (actual_window_quad_bounds S hcan hε y hyn v).2
-    have hstd := StandardCap.metric_inner_le y.val v
+    have hstd := Neck.StandardCap.metric_inner_le y.val v
     have hfp : f p = S.window y := hfval y
     rw [← hD, hfp]
     set X := E.outputMetric.inner (S.window y) (mfderiv ThreeModel ThreeModel S.window y v)

@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor.Multilinear
@@ -212,7 +212,7 @@ theorem mapCInfConvergence_iterCovRmComponent_of_gram
       (fun slots => mapCInfConvergence_chartRmComponent_of_gram g g₀ p hW hWt hgram slots)
       (fun slots n => contDiffOn_pi.mp (hbc (g n)) slots)
       (fun slots => contDiffOn_pi.mp (hbc g₀) slots)
-  exact iter_comp_convergence (Idx := CoordinateIdx (𝕜 := ℝ) E) (r := 4) hW
+  exact Convergence.iter_comp_convergence (Idx := CoordinateIdx (𝕜 := ℝ) E) (r := 4) hW
     (fun i => chartModelBasis E i)
     (fun n => chr (g n)) (chr g₀) (fun n => base (g n)) (base g₀) hc hb
     (fun n => hcc (g n)) (hcc g₀) (fun n => hbc (g n)) (hbc g₀) a

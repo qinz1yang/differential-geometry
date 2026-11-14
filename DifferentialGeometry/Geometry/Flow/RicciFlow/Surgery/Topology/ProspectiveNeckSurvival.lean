@@ -290,7 +290,7 @@ private theorem exists_uniform_backward_trace_window_of_cylindrical_limit
     (∀ i y, ∀ t ∈ Ioo ((H i).time (last i)) (s i), q₀ < (G i).flow.scalar t y →
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime * (G i).flow.scalar t y ^ 2) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
     ∀ (center : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
@@ -412,7 +412,7 @@ private theorem exists_uniform_initial_trace_window_of_selected_necks
     (∀ i y, ∀ t ∈ Ioo ((H i).time (last i)) (s i), q₀ < (G i).flow.scalar t y →
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime * (G i).flow.scalar t y ^ 2) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
     ∀ (center : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
@@ -1750,7 +1750,7 @@ private theorem exists_uniform_trace_extension_from_cylindrical_reset
     (∀ i y, ∀ t ∈ Ioo ((H i).time (last i)) (s i), q₀ < (G i).flow.scalar t y →
       |derivWithin (fun v => (G i).flow.scalar v y) (Iic t) t| ≤ Ctime * (G i).flow.scalar t y ^ 2) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
     ∀ (center : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
@@ -2161,7 +2161,7 @@ private theorem exists_selected_neck_trace_extension
     (∀ i, D + 1 ≤ (parameters i).modelRadius) →
     (∀ i, ⌈tol⁻¹⌉₊ + 2 ≤ (parameters i).modelOrder) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
     ∀ (center : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
@@ -2342,7 +2342,7 @@ private theorem exists_selected_neck_trace_extension_of_growing_source_traces
     (∀ i, D + 1 ≤ (parameters i).modelRadius) →
     (∀ i, ⌈tol⁻¹⌉₊ + 2 ≤ (parameters i).modelOrder) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
     ∀ (center : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
@@ -2590,7 +2590,7 @@ private theorem exists_selected_neck_traces_at_arbitrary_depth_of_cylindrical_re
     (∀ i, Perelman.PhiAlmostNonnegative (G i).flow
       (Ico ((H i).time (last i)) (s i)) phi) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
     ∀ (center : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
@@ -2815,7 +2815,7 @@ theorem exists_selected_neck_traces_at_arbitrary_depth
     (∀ i, Perelman.PhiAlmostNonnegative (G i).flow
       (Ico ((H i).time (last i)) (s i)) phi) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
     ∀ (center : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
@@ -2913,7 +2913,7 @@ theorem exists_prospective_neck_convergence_of_improving_necks
     (∀ i, Perelman.PhiAlmostNonnegative (G i).flow
       (Ico ((H i).time (last i)) (s i)) phi) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
     ∀ (center : ∀ i (j : Fin (H i).eventCount), j.succ ≤ last i →
@@ -3078,7 +3078,7 @@ private theorem exists_subsequence_selected_neck_append_backward
     (∀ i, Perelman.PhiAlmostNonnegative (E i).incoming.flow
       (Ico ((H i).time (Fin.last (H i).eventCount)) (s i)) phi) →
     (∀ i (j : Fin (H i).eventCount), j.succ ≤ Fin.last (H i).eventCount →
-      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : ThreeBall),
+      ∀ (b : ((H i).event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((records i j).static b).neck.scale / 2 ≤ metricScalarAt ((records i j).static b).witness.metric
           (((records i j).static b).witness.cap z)) →
     ∀ (center : ∀ i (j : Fin (H i).eventCount), j.succ ≤ Fin.last (H i).eventCount →
@@ -3195,7 +3195,7 @@ private theorem exists_selected_neck_append_backward_threshold
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
       (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
     Perelman.PhiAlmostNonnegative E.incoming.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
-    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records j).static b).neck.scale / 2 ≤ metricScalarAt ((records j).static b).witness.metric
         (((records j).static b).witness.cap z)) →
     ∀ (center : ∀ j : Fin H.eventCount, (H.event j).RetainedBoundaryIndex →
@@ -3318,7 +3318,7 @@ theorem exists_uniform_selected_neck_append_backward
     (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
       (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
     Perelman.PhiAlmostNonnegative E.incoming.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
-    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
+    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records j).static b).neck.scale / 2 ≤ metricScalarAt ((records j).static b).witness.metric
         (((records j).static b).witness.cap z)) →
     ∀ (center : ∀ j : Fin H.eventCount, (H.event j).RetainedBoundaryIndex →
@@ -3430,7 +3430,7 @@ theorem exists_uniform_selected_neck_append_backward_of_initialIdentification
   obtain ⟨p,_,hmodel,horder,haccuracy,_,records,hcanonical,hδold,_⟩ := hInv
   have hstart := hinitial H.toHistory A
   have hs := htime H.toHistory A (fun j => (records j).singular) (Fin.last H.eventCount) s E.incoming hinit hsing
-  have hcap : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : ThreeBall),
+  have hcap : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       ((records j).static b).neck.scale / 2 ≤
         metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z) := by
     intro j b z

@@ -117,11 +117,11 @@ theorem isPoincareStandard_of_positiveComponent
     (W : PositiveComponent (univ : Set M)) : isPoincareStandard M := by
   cases W with
   | sphere F hs ht =>
-    let e := Perelman.KappaSolutions.globalDiffeomorphOfUniv F hs ht
+    let e := Manifold.globalDiffeomorphOfUniv F hs ht
     exact isPoincareStandard_of_diffeomorph
       (e.symm.trans standardThreeSphereLiftDiffeomorph) isPoincareStandard_sphere
   | projective Z pr F hs ht =>
-    let e := Perelman.KappaSolutions.globalDiffeomorphOfUniv F hs ht
+    let e := Manifold.globalDiffeomorphOfUniv F hs ht
     exact isPoincareStandard_of_diffeomorph e.symm
       (isPoincareStandard_of_antipodal_presentation
         pr.quotient (isLocalDiffeomorph_quotient_of_projectivePresentation pr) pr.onto pr.fibers)

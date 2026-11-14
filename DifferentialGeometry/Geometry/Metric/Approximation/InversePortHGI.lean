@@ -38,10 +38,10 @@ theorem inverse_mem_closedBall_of_metric_approximation
   have hy' : riemannianEDistOf gTarget (Φ o) y < ENNReal.ofReal s :=
     (show riemannianEDistOf gTarget (Φ o) y ≤ ENNReal.ofReal A from hy).trans_lt
       ((ENNReal.ofReal_lt_ofReal_iff hs).mpr hsA)
-  have hc := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.inverse_mem_closedBall_of_metric_lower_HGI
+  have hc := Geometry.Metric.Comparison.inverse_mem_closedBall_of_metric_lower_HGI
     g gTarget Φ o hR (by norm_num : (0 : ℝ) < 2) (show A < R / 2 by linarith)
       hcpt hΦ.1 hlower y hy
-  have hd := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_symm_le_of_metric_lower_on_compact_ball_HGI
+  have hd := Geometry.Metric.Comparison.edistOf_symm_le_of_metric_lower_on_compact_ball_HGI
     g gTarget Φ o hR (by norm_num : (0 : ℝ) < 2) hs hsR hcpt hΦ.1 hlower y hy'
   refine ⟨hc.1, hc.2, ?_⟩
   change riemannianEDistOf g o (Φ.symm y) ≤ ENNReal.ofReal (2 * A)

@@ -53,7 +53,7 @@ theorem thick_limit_model {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Diffe
                     (φ p)) (fs r hrs p))
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hscale : ∀ n (i : Fin (F.tower.history n).eventCount)
-      (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : ThreeBall),
+      (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((Hp.records n i).static b).neck.scale / 2 ≤
           metricScalarAt ((Hp.records n i).static b).witness.metric
             (((Hp.records n i).static b).witness.cap z))

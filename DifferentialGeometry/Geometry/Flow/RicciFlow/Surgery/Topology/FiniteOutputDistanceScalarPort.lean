@@ -131,7 +131,7 @@ private theorem local_distance_scalar_bound_on_old_interior
     let : PseudoEMetricSpace E.incoming.terminalRegularOpen :=
       .ofRiemannianMetric ThreeModel E.incoming.terminalRegularOpen
     have htrunc := EMetric.lipschitzWith_truncated_edist_level p N (F.symm y) (F.symm z)
-    have hinv := Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
+    have hinv := Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
       E.outputMetric E.terminal.metric F.symm q y z
       (by linarith : 0 ≤ ρ / 8) (by linarith : 3 * (ρ / 8) < ρ / 2)
       (by norm_num : (0 : ℝ) < 1) hclosed
@@ -186,7 +186,7 @@ private theorem fods_closed_window :
     (∀ (b : E.RetainedBoundaryIndex) (x : standardCapWindow D),
       (S b).window x = finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three
         StandardCap.transitionEnd_pos hδ f hf hdisj hs R c hc (eB b) ((w (eB b)).window x)) →
-    ∀ (b : E.RetainedBoundaryIndex) (x : standardCapWindow D) (hx : ‖x.val‖ ≤ standardCapL),
+    ∀ (b : E.RetainedBoundaryIndex) (x : standardCapWindow D) (hx : ‖x.val‖ ≤ StandardCap.standardCapL),
       (S b).window x = (⟨finiteCapInclusion StandardCap.transitionEnd_pos hδ f
         (fun j => (hf j).injective) hdisj ⟨(eB b).val, ⟨x.val, hx⟩⟩, (eB b).property⟩ : Ret) := by
   intro P ι _ precision hδ f hf hdisj hs R c hc
@@ -248,19 +248,19 @@ private theorem fods_collar_value
     (hGold : ∀ z : E.old, G (E.oldOutput z) =
       (min (riemannianEDistOf E.terminal.metric (E.oldTerminal z) p) (N : ℝ≥0∞)).toReal)
     (hretained : ∀ (x : neckRetainedCollar S.delta)
-      (hx : (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
-      (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
+      (hx : (StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
+      (StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
       S.inclusion (S.witness.window
-        ⟨(standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+        ⟨(StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
           E.oldOutput (S.collarOldPoint hOld x) ∧
-      φ ((standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
+      φ ((StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
         (min (riemannianEDistOf E.terminal.metric
           (E.oldTerminal (S.collarOldPoint hOld x)) p) (N : ℝ≥0∞)).toReal)
     (x₀ x : standardCapWindow D)
-    (hx₀ : ‖x₀.val‖ ≤ standardCapL) (hx : x.val ∈ Metric.ball x₀.val capSeamWidth)
-    (hout : standardCapL < ‖x.val‖) : G (S.window x) = φ x.val := by
-  have hL : 0 < standardCapL := StandardCap.transitionEnd_pos
-  have hnorm : ‖x.val‖ < standardCapL + capSeamWidth := by
+    (hx₀ : ‖x₀.val‖ ≤ StandardCap.standardCapL) (hx : x.val ∈ Metric.ball x₀.val capSeamWidth)
+    (hout : StandardCap.standardCapL < ‖x.val‖) : G (S.window x) = φ x.val := by
+  have hL : 0 < StandardCap.standardCapL := StandardCap.transitionEnd_pos
+  have hnorm : ‖x.val‖ < StandardCap.standardCapL + capSeamWidth := by
     have hdist := Metric.mem_ball.mp hx
     have htri := norm_le_norm_add_norm_sub' x.val x₀.val
     rw [← dist_eq_norm] at htri
@@ -268,23 +268,23 @@ private theorem fods_collar_value
   have hinv : 1 < S.delta⁻¹ :=
     (one_lt_inv₀ S.neck.delta_pos).mpr S.neck.delta_lt_one
   let z : neckRetainedCollar S.delta := ⟨capRadialCoordinates x.val, by
-    change 0 ≤ ‖x.val‖ - standardCapL ∧ ‖x.val‖ - standardCapL < S.delta⁻¹
+    change 0 ≤ ‖x.val‖ - StandardCap.standardCapL ∧ ‖x.val‖ - StandardCap.standardCapL < S.delta⁻¹
     constructor <;> linarith [capSeamWidth_le_one]⟩
-  have hz : (standardCapL + z.val.2) • (z.val.1 : ThreeSpace) = x.val := by
-    change (standardCapL + (‖x.val‖ - standardCapL)) •
+  have hz : (StandardCap.standardCapL + z.val.2) • (z.val.1 : ThreeSpace) = x.val := by
+    change (StandardCap.standardCapL + (‖x.val‖ - StandardCap.standardCapL)) •
       (sphereDirection (Classical.choice (inferInstance : Nonempty (Sphere 2))) x.val :
         ThreeSpace) = x.val
-    rw [show standardCapL + (‖x.val‖ - standardCapL) = ‖x.val‖ by ring]
+    rw [show StandardCap.standardCapL + (‖x.val‖ - StandardCap.standardCapL) = ‖x.val‖ by ring]
     exact norm_smul_sphereDirection _ (norm_pos_iff.mp (hL.trans hout))
-  have hzwindow : (standardCapL + z.val.2) • (z.val.1 : ThreeSpace) ∈
+  have hzwindow : (StandardCap.standardCapL + z.val.2) • (z.val.1 : ThreeSpace) ∈
       standardCapWindow D := hz.symm ▸ x.property
-  have hznear : (standardCapL + z.val.2) • (z.val.1 : ThreeSpace) ∈ capSeamOpen := by
+  have hznear : (StandardCap.standardCapL + z.val.2) • (z.val.1 : ThreeSpace) ∈ capSeamOpen := by
     rw [hz]
-    change |‖x.val‖ - standardCapL| < 2 * capSeamWidth
+    change |‖x.val‖ - StandardCap.standardCapL| < 2 * capSeamWidth
     rw [abs_of_pos (sub_pos.mpr hout)]
     linarith [capSeamWidth_pos]
   obtain ⟨hpoint, hvalue⟩ := hretained z hzwindow hznear
-  have hxw : (⟨(standardCapL + z.val.2) • (z.val.1 : ThreeSpace), hzwindow⟩ :
+  have hxw : (⟨(StandardCap.standardCapL + z.val.2) • (z.val.1 : ThreeSpace), hzwindow⟩ :
       standardCapWindow D) = x := Subtype.ext hz
   change S.window _ = _ at hpoint
   rw [hxw] at hpoint
@@ -366,7 +366,7 @@ private theorem fods_boundary_scalar :
       {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ}
       (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m η b),
     (hOld : E.old = E.transition.trace.retainedCore) →
-    standardCapL + 1 ≤ D →
+    StandardCap.standardCapL + 1 ≤ D →
     ∀ (eB : E.RetainedBoundaryIndex ≃ Bidx),
     range E.oldOutput = range (finiteRetainedCoreInclusion
       StandardCap.transitionEnd_pos hδ f hf hdisj R) →
@@ -377,22 +377,22 @@ private theorem fods_boundary_scalar :
       (S b).inclusion ((S b).witness.window ⟨x, hx⟩) =
         (S b).inclusion ((S b).witness.capChart ⟨x, hcc⟩) ∧ φ b x = fcap b x) →
     (∀ b : E.RetainedBoundaryIndex, ∀ (x : neckRetainedCollar (S b).delta)
-      (hx : (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
-      (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
+      (hx : (StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
+      (StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
       (S b).inclusion ((S b).witness.window
-        ⟨(standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+        ⟨(StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
           E.oldOutput ((S b).collarOldPoint hOld x) ∧
-      φ b ((standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
+      φ b ((StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
         (min (riemannianEDistOf E.terminal.metric
           (E.oldTerminal ((S b).collarOldPoint hOld x)) p) (N : ℝ≥0∞)).toReal) →
-    (∀ (b : E.RetainedBoundaryIndex) (x : standardCapWindow D) (hx : ‖x.val‖ ≤ standardCapL),
+    (∀ (b : E.RetainedBoundaryIndex) (x : standardCapWindow D) (hx : ‖x.val‖ ≤ StandardCap.standardCapL),
       (S b).window x = (⟨finiteCapInclusion StandardCap.transitionEnd_pos hδ f
         (fun j => (hf j).injective) hdisj ⟨(eB b).val, ⟨x.val, hx⟩⟩, (eB b).property⟩ : Ret)) →
     ∃ Gfull : Qcap → ℝ,
       (∀ z : E.old, Gfull (show Ret from E.oldOutput z).val =
         (min (riemannianEDistOf E.terminal.metric (E.oldTerminal z) p)
           (N : ℝ≥0∞)).toReal) ∧
-      ∀ (b : Bidx) (x : {v : ThreeSpace // ‖v‖ ≤ standardCapL}),
+      ∀ (b : Bidx) (x : {v : ThreeSpace // ‖v‖ ≤ StandardCap.standardCapL}),
         Gfull (finiteCapInclusion StandardCap.transitionEnd_pos hδ f
           (fun j => (hf j).injective) hdisj ⟨b.val, x⟩) = fcap (eB.symm b) x.val := by
   intro P ι _ precision hδ f hf hdisj hs R
@@ -413,12 +413,12 @@ private theorem fods_boundary_scalar :
   dsimp only
   intro oRet a s E fixed D η m S hOld hD eB hOldRange p N fcap φ hinside hretained hcw
   classical
-  have hL : 0 < standardCapL := StandardCap.transitionEnd_pos
-  let capPoint (b : Bidx) (x : {v : ThreeSpace // ‖v‖ ≤ standardCapL}) : Ret :=
+  have hL : 0 < StandardCap.standardCapL := StandardCap.transitionEnd_pos
+  let capPoint (b : Bidx) (x : {v : ThreeSpace // ‖v‖ ≤ StandardCap.standardCapL}) : Ret :=
     ⟨finiteCapInclusion StandardCap.transitionEnd_pos hδ f
       (fun j => (hf j).injective) hdisj ⟨b.val, x⟩, b.property⟩
   have hclosedWindow (b : E.RetainedBoundaryIndex) (x : standardCapWindow D)
-      (hx : ‖x.val‖ ≤ standardCapL) :
+      (hx : ‖x.val‖ ≤ StandardCap.standardCapL) :
       (S b).window x = capPoint (eB b) ⟨x.val, hx⟩ := hcw b x hx
   let oldScalar : Ret → ℝ := Function.extend E.oldOutput
     (fun z => (min (riemannianEDistOf E.terminal.metric (E.oldTerminal z) p)
@@ -431,7 +431,7 @@ private theorem fods_boundary_scalar :
         (fun j => (hf j).injective) hdisj x ∈ (Ret : Set Qcap) then
       oldScalar ⟨finiteCoreInclusion StandardCap.transitionEnd_pos hδ f
         (fun j => (hf j).injective) hdisj x, hx⟩ else 0
-  let capValue (x : IndexedCaps ι standardCapL) : ℝ :=
+  let capValue (x : IndexedCaps ι StandardCap.standardCapL) : ℝ :=
     if hb : cuttingSphereComponent hδ f hf hdisj x.1 ∈ R then
       fcap (eB.symm ⟨x.1, hb⟩) x.2.val else 0
   have hboundary (x : CuttingSpheres ι) :
@@ -449,22 +449,22 @@ private theorem fods_boundary_scalar :
     by_cases hidx : cuttingSphereComponent hδ f hf hdisj idx ∈ R
     · have hmem := hmembership.mpr hidx
       let b : E.RetainedBoundaryIndex := eB.symm ⟨idx, hidx⟩
-      have hnorm : ‖standardCapL • (y : ThreeSpace)‖ = standardCapL := by
+      have hnorm : ‖StandardCap.standardCapL • (y : ThreeSpace)‖ = StandardCap.standardCapL := by
         rw [norm_smul, Real.norm_eq_abs, abs_of_pos hL, norm_eq_of_mem_sphere, mul_one]
-      have hxwindow : standardCapL • (y : ThreeSpace) ∈ standardCapWindow D := by
-        change ‖standardCapL • (y : ThreeSpace)‖ < D + 1
+      have hxwindow : StandardCap.standardCapL • (y : ThreeSpace) ∈ standardCapWindow D := by
+        change ‖StandardCap.standardCapL • (y : ThreeSpace)‖ < D + 1
         rw [hnorm]
         linarith
-      let xw : standardCapWindow D := ⟨standardCapL • (y : ThreeSpace), hxwindow⟩
+      let xw : standardCapWindow D := ⟨StandardCap.standardCapL • (y : ThreeSpace), hxwindow⟩
       have hxcore : xw.val ∈ standardCapClosedCore := by
         simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right]
           using hnorm.le
       let z₀ : neckRetainedCollar (S b).delta :=
         ⟨(y, 0), le_rfl, inv_pos.mpr (S b).neck.delta_pos⟩
-      have hzwindow : (standardCapL + z₀.val.2) • (z₀.val.1 : ThreeSpace) ∈
+      have hzwindow : (StandardCap.standardCapL + z₀.val.2) • (z₀.val.1 : ThreeSpace) ∈
           standardCapWindow D := by simpa only [z₀, add_zero] using hxwindow
-      have hznear : (standardCapL + z₀.val.2) • (z₀.val.1 : ThreeSpace) ∈ capSeamOpen := by
-        change |‖(standardCapL + 0) • (y : ThreeSpace)‖ - standardCapL| < 2 * capSeamWidth
+      have hznear : (StandardCap.standardCapL + z₀.val.2) • (z₀.val.1 : ThreeSpace) ∈ capSeamOpen := by
+        change |‖(StandardCap.standardCapL + 0) • (y : ThreeSpace)‖ - StandardCap.standardCapL| < 2 * capSeamWidth
         rw [add_zero, hnorm, sub_self, abs_zero]
         exact mul_pos (by norm_num) capSeamWidth_pos
       have hret : (S b).window xw = E.oldOutput ((S b).collarOldPoint hOld z₀) ∧
@@ -519,7 +519,7 @@ private theorem fods_boundary_scalar :
           StandardCap.transitionEnd_pos hδ f hf hdisj R x) := dite_eq_left hmem
       _ = oldScalar (E.oldOutput z) := congrArg oldScalar hx
       _ = _ := holdScalar z
-  have hGcapPoint (b : Bidx) (x : {v : ThreeSpace // ‖v‖ ≤ standardCapL}) :
+  have hGcapPoint (b : Bidx) (x : {v : ThreeSpace // ‖v‖ ≤ StandardCap.standardCapL}) :
       G (capPoint b x) = fcap (eB.symm b) x.val := by
     change Gfull (finiteCapInclusion StandardCap.transitionEnd_pos hδ f
       (fun j => (hf j).injective) hdisj ⟨b.val, x⟩) = _
@@ -556,7 +556,7 @@ theorem exists_uniform_finite_output_distance_scalar :
         (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m η b),
       E.old = E.transition.trace.retainedCore →
       (∀ b, (S b).witness.HasRadialCoordinates) →
-      (∀ b, (S b).hasCanonicalWindow) → η ≤ 1 / 2 → standardCapL + 1 ≤ D →
+      (∀ b, (S b).hasCanonicalWindow) → η ≤ 1 / 2 → StandardCap.standardCapL + 1 ≤ D →
       ∀ (xB : Bidx → E.incoming.terminalRegularOpen) (kB : Bidx → ℕ)
         (d : ∀ b : Bidx, normalizedDatum E.terminal.metric (xB b)
           (c * precision b.val.1) (kB b))
@@ -591,12 +591,12 @@ theorem exists_uniform_finite_output_distance_scalar :
   intro oRet a s E fixed D η m S hOld hcoordinates hcanonical hη hD xB kB d w eB
     hOldRange hwindow p N
   classical
-  have hL : 0 < standardCapL := StandardCap.transitionEnd_pos
-  let capPoint (b : Bidx) (x : {v : ThreeSpace // ‖v‖ ≤ standardCapL}) : Ret :=
+  have hL : 0 < StandardCap.standardCapL := StandardCap.transitionEnd_pos
+  let capPoint (b : Bidx) (x : {v : ThreeSpace // ‖v‖ ≤ StandardCap.standardCapL}) : Ret :=
     ⟨finiteCapInclusion StandardCap.transitionEnd_pos hδ f
       (fun j => (hf j).injective) hdisj ⟨b.val, x⟩, b.property⟩
   have hclosedWindow (b : E.RetainedBoundaryIndex) (x : standardCapWindow D)
-      (hx : ‖x.val‖ ≤ standardCapL) :
+      (hx : ‖x.val‖ ≤ StandardCap.standardCapL) :
       (S b).window x = capPoint (eB b) ⟨x.val, hx⟩ :=
     fods_closed_window P hδ f hf hdisj hs R c hc oRet E S xB kB d w eB hwindow b x hx
   choose fcap φ _hfcap hinside hretained hlocal using fun b : E.RetainedBoundaryIndex =>
@@ -608,16 +608,16 @@ theorem exists_uniform_finite_output_distance_scalar :
   have hGold (z : E.old) : G (E.oldOutput z) =
       (min (riemannianEDistOf E.terminal.metric (E.oldTerminal z) p)
         (N : ℝ≥0∞)).toReal := hGoldFull z
-  have hGcapPoint (b : Bidx) (x : {v : ThreeSpace // ‖v‖ ≤ standardCapL}) :
+  have hGcapPoint (b : Bidx) (x : {v : ThreeSpace // ‖v‖ ≤ StandardCap.standardCapL}) :
       G (capPoint b x) = fcap (eB.symm b) x.val := hGcapFull b x
   have hGclosed (b : E.RetainedBoundaryIndex) (x : standardCapWindow D)
-      (hx : ‖x.val‖ ≤ standardCapL) : G ((S b).window x) = φ b x.val := by
+      (hx : ‖x.val‖ ≤ StandardCap.standardCapL) : G ((S b).window x) = φ b x.val := by
     rw [hclosedWindow b x hx, hGcapPoint, eB.symm_apply_apply]
     exact (hinside b x.val x.property (by
       simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right] using hx)).2.symm
   have hGcollar (b : E.RetainedBoundaryIndex) (x₀ x : standardCapWindow D)
-      (hx₀ : ‖x₀.val‖ ≤ standardCapL) (hx : x.val ∈ Metric.ball x₀.val capSeamWidth)
-      (hout : standardCapL < ‖x.val‖) : G ((S b).window x) = φ b x.val :=
+      (hx₀ : ‖x₀.val‖ ≤ StandardCap.standardCapL) (hx : x.val ∈ Metric.ball x₀.val capSeamWidth)
+      (hout : StandardCap.standardCapL < ‖x.val‖) : G ((S b).window x) = φ b x.val :=
     fods_collar_value (S b) hOld p N G (φ b) hGold (hretained b) x₀ x hx₀ hx hout
   have hGloc (q : Ret) : ∃ U : Opens Ret, q ∈ U ∧
       ∀ y ∈ U, ∀ z ∈ U,
@@ -637,10 +637,10 @@ theorem exists_uniform_finite_output_distance_scalar :
       let b : E.RetainedBoundaryIndex := eB.symm bidx
       have hxwindow : x.val ∈ standardCapWindow D := by
         change ‖x.val‖ < D + 1
-        have hxn : ‖x.val‖ ≤ standardCapL := x.property
+        have hxn : ‖x.val‖ ≤ StandardCap.standardCapL := x.property
         linarith
       let x₀ : standardCapWindow D := ⟨x.val, hxwindow⟩
-      have hx₀ : ‖x₀.val‖ ≤ standardCapL := x.property
+      have hx₀ : ‖x₀.val‖ ≤ StandardCap.standardCapL := x.property
       have hcenter : (S b).window x₀ = q := by
         rw [hclosedWindow b x₀ x.property]
         simp only [b, eB.apply_symm_apply]
@@ -648,7 +648,7 @@ theorem exists_uniform_finite_output_distance_scalar :
       have hGeq : ∀ x : standardCapWindow D, x.val ∈ Metric.ball x₀.val capSeamWidth →
           G ((S b).window x) = φ b x.val := by
         intro x hxball
-        by_cases hxcore : ‖x.val‖ ≤ standardCapL
+        by_cases hxcore : ‖x.val‖ ≤ StandardCap.standardCapL
         · exact hGclosed b x hxcore
         · exact hGcollar b x₀ x hx₀ hxball (lt_of_not_ge hxcore)
       obtain ⟨U, hU, hUloc⟩ := fods_local_patch (S b) C G (φ b) x₀ (hlocal b x₀ hx₀) hGeq

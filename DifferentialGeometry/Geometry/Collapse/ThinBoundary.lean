@@ -39,7 +39,7 @@ def CuspEmbedding.ofSlice {W : CompactCarrier.{u}}
   isEmbedding := isEmbedding
   immersion := immersion
   boundary_image := boundary_image
-  boundary_preimage := fun {_} hp => DifferentialGeometry.RicciFlow.LongTime.boundary_preimage
+  boundary_preimage := fun {_} hp => Topology.Manifold.boundary_preimage
     (contMDiffOn.continuousOn.mono le_rfl)
     (fun x hx y hy hxy => congrArg Subtype.val (isEmbedding.injective (a₁ := ⟨x, hx⟩) (a₂ := ⟨y, hy⟩) hxy))
     (fun t => hX (boundary_image ▸ ⟨t, rfl⟩)) hp

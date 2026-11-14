@@ -544,7 +544,7 @@ theorem BoundedGeometryNormalChartData.inv_cov_comp_tail
         (_root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm ∘
           fun w => (B alpha (kn n) (Gp n w), fderiv Real (Gp n) w)) O
       exact hpull
-    have htower := metric_tower_convergence hOopen e
+    have htower := Geometry.Metric.Convergence.metric_tower_convergence hOopen e
       (fun n => B alpha (ln n)) Qp (gInf alpha)
       hBlconvO hQpconv hBlcd hQpcd hgInfO hBlco hgInfCo (a : Nat)
     obtain ⟨Ntower, hNtower⟩ :=

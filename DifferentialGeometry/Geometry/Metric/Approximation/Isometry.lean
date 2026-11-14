@@ -211,7 +211,7 @@ theorem exists_isometry_close_of_metric_approximation
           · exact (g.pos (Φ n x) _ hv).le
         exact (hquad n x (hsub hx) v).1.trans
           (mul_le_mul_of_nonneg_right (by nlinarith [hLone n, hLtwo n]) hp)
-      have hc := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.closedBall_subset_image_of_metric_lower
+      have hc := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
         g g (Φ n) o hS (by norm_num : (0 : ℝ) < 2) (by dsimp [S]; linarith : R < S / 2)
         (hg.closedEBall_isCompact o S) (hsub.trans (hΦ n).1) hlower
       rw [hclosed (Φ n o) hR.le, hclosed o hS.le] at hc

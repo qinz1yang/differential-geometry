@@ -190,7 +190,7 @@ theorem weighted_error_covariant_norm_tendsto_at_point_of_uniform_perturbation
         (alpha₀ • A t - beta₀ • B u)
         (scaleMetric c₀ hc₀ (g u)) (scaleMetric c₀ hc₀ (g u)) p)) := by
   obtain ⟨K, z, hK, hKV, hpK, hzK, hz, heq⟩ :=
-    exists_compact_chart_sequence p hV hpV y hy
+    Geometry.Metric.Convergence.exists_compact_chart_sequence p hV hpV y hy
   have hn := weighted_error_covariant_norm_tendsto_of_uniform_perturbation g A B A' p hV hVt
     hgram hA hB hunif m hm tau upsilon htau hupsilon ht hu htlim hulim c alpha beta hc hc₀
     hclim halim hblim hK hKV z hzK hpK hz a
@@ -361,7 +361,7 @@ private theorem pullback_tower_chart_eq {D : RealTimeInterval}
       OpenPartialHomeomorph.subtypeRestr_source] at hxlocal
     exact hxlocal
   have hxcoe : (x : N) = (extChartAt ThreeSpaceModel (p : N)).symm z :=
-    extChartAt_subtype_symm_eq U p hz
+    Geometry.Metric.extChartAt_subtype_symm_eq U p hz
   let vU : Fin 2 → TangentSpace ThreeSpaceModel x := fun j => chartBasisVecFiber (I := ThreeSpaceModel) p (slots j) x
   let v : Fin 2 → TangentSpace ThreeSpaceModel (x : N) :=
     fun j => chartBasisVecFiber (I := ThreeSpaceModel) (p : N) (slots j) (x : N)
@@ -445,7 +445,7 @@ theorem uniform_pullback_time_tower_chart_jets_of_metric_convergence {D : RealTi
   let p : U := ⟨y, hy⟩
   have hpy : extChartAt ThreeSpaceModel y y = extChartAt ThreeSpaceModel p p := rfl
   refine ⟨(extChartAt ThreeSpaceModel p).target, isOpen_extChartAt_target p, ?_,
-    extChartAt_opens_target_subset U p, ?_⟩
+    Geometry.Metric.Convergence.extChartAt_opens_target_subset U p, ?_⟩
   · rw [hpy]
     exact mem_extChartAt_target p
   intro slots Q hQ hQV r ε hε
@@ -455,7 +455,7 @@ theorem uniform_pullback_time_tower_chart_jets_of_metric_convergence {D : RealTi
     hconvU hQ hQV r q slots ε hε
   refine ⟨N₀, fun n hn τ hτ w hw => ?_⟩
   have hwV : w ∈ (extChartAt ThreeSpaceModel p).target := hQV hw
-  have hwN : w ∈ (extChartAt ThreeSpaceModel y).target := extChartAt_opens_target_subset U p hwV
+  have hwN : w ∈ (extChartAt ThreeSpaceModel y).target := Geometry.Metric.Convergence.extChartAt_opens_target_subset U p hwV
   let F (B : Tensor0SField (I := ThreeSpaceModel) (M := N) (n := ∞) 2) (w' : ThreeSpace) : ℝ :=
     B ((extChartAt ThreeSpaceModel y).symm w')
       (fun j => chartBasisVecFiber (I := ThreeSpaceModel) y (slots j) ((extChartAt ThreeSpaceModel y).symm w'))

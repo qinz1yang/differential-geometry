@@ -35,7 +35,7 @@ theorem metricCInfConvergenceOnCompacts_of_insertion_windows
       (fun n => (w n).windowMetric.restrictOpenOfSubset
         (fun _ hx => hx.trans_le (add_le_add (hD n) (le_refl 1)) :
           standardCapWindow D ≤ standardCapWindow (radius n)))
-      (metric.restrictOpen (standardCapWindow D)) (metric.restrictOpen (standardCapWindow D)) := by
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) (StandardCap.metric.restrictOpen (standardCapWindow D)) := by
   let _ (n : ℕ) : SigmaCompactSpace (standardCapWindow (radius n)) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow (radius n)).isOpen)
@@ -50,16 +50,16 @@ theorem metricCInfConvergenceOnCompacts_of_insertion_windows
     (w n).accuracy_pos.le ?_) (hN n hn).2
   intro j hj y _
   have hnorm := metricDerivNorm_flat hsub (w n).windowMetric
-    (metric.restrictOpen (standardCapWindow (radius n)))
-    (metric.restrictOpen (standardCapWindow (radius n))) j y
+    (StandardCap.metric.restrictOpen (standardCapWindow (radius n)))
+    (StandardCap.metric.restrictOpen (standardCapWindow (radius n))) j y
   rw [SmoothRiemannianMetric.restrictOpen_flat] at hnorm
   rw [hnorm]
   have hclose := (w n).properties.window_close
   change metricDerivENormSupOn
-    {z : standardCapWindow (radius n) | (riemannianEDistOf metric 0 z.val).toReal < radius n}
-    (m n) (w n).windowMetric (metric.restrictOpen (standardCapWindow (radius n)))
-      (metric.restrictOpen (standardCapWindow (radius n))) < ENNReal.ofReal (error n) at hclose
-  simp only [distance_zero] at hclose
+    {z : standardCapWindow (radius n) | (riemannianEDistOf StandardCap.metric 0 z.val).toReal < radius n}
+    (m n) (w n).windowMetric (StandardCap.metric.restrictOpen (standardCapWindow (radius n)))
+      (StandardCap.metric.restrictOpen (standardCapWindow (radius n))) < ENNReal.ofReal (error n) at hclose
+  simp only [StandardCap.distance_zero] at hclose
   exact (metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hclose (hj.trans (hN n hn).1.1)
     (y.property.trans_le (hN n hn).1.2)).le
 
@@ -82,8 +82,8 @@ theorem metricCInfConvergenceOnCompacts_of_compatible_insertion_windows
       ((w l (i - N l)).windowMetric).restrictOpenOfSubset
         (inf_le_right : standardCapWindow (radius n) ⊓ standardCapWindow (radius l) ≤ _)) :
     ∀ n, MetricCInfConvergenceOnCompacts (fun i => (w n i).windowMetric)
-      (metric.restrictOpen (standardCapWindow (radius n)))
-      (metric.restrictOpen (standardCapWindow (radius n))) := by
+      (StandardCap.metric.restrictOpen (standardCapWindow (radius n)))
+      (StandardCap.metric.restrictOpen (standardCapWindow (radius n))) := by
   let _ (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
@@ -115,16 +115,16 @@ theorem metricCInfConvergenceOnCompacts_of_compatible_insertion_windows
     (w l k).accuracy_pos.le ?_) (hj₀ k hk).2
   intro j hj y _
   have hnorm := metricDerivNorm_flat hsub (w l k).windowMetric
-    (metric.restrictOpen (standardCapWindow (radius l)))
-    (metric.restrictOpen (standardCapWindow (radius l))) j y
+    (StandardCap.metric.restrictOpen (standardCapWindow (radius l)))
+    (StandardCap.metric.restrictOpen (standardCapWindow (radius l))) j y
   rw [SmoothRiemannianMetric.restrictOpen_flat] at hnorm
   rw [hnorm]
   have hclose := (w l k).properties.window_close
   change metricDerivENormSupOn
-    {z : standardCapWindow (radius l) | (riemannianEDistOf metric 0 z.val).toReal < radius l}
-    (m l k) (w l k).windowMetric (metric.restrictOpen (standardCapWindow (radius l)))
-      (metric.restrictOpen (standardCapWindow (radius l))) < ENNReal.ofReal (error l k) at hclose
-  simp only [distance_zero] at hclose
+    {z : standardCapWindow (radius l) | (riemannianEDistOf StandardCap.metric 0 z.val).toReal < radius l}
+    (m l k) (w l k).windowMetric (StandardCap.metric.restrictOpen (standardCapWindow (radius l)))
+      (StandardCap.metric.restrictOpen (standardCapWindow (radius l))) < ENNReal.ofReal (error l k) at hclose
+  simp only [StandardCap.distance_zero] at hclose
   exact (metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hclose (hj.trans (hj₀ k hk).1)
     (y.property.trans hl)).le
 

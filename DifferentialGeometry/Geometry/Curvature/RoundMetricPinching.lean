@@ -76,7 +76,7 @@ theorem metric_ricci_pinching_of_relative_two_jets
     rw [hEin v, abs_of_nonneg]
     exact mul_nonneg (div_nonneg hR.le (by norm_num))
       (DifferentialGeometry.metric_inner_self_nonneg g x v)
-  have hs := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricScalar_difference_le_relative_two_jets g h x hd0 hdOne hdimSmall hjet hKb
+  have hs := Curvature.metricScalar_difference_le_relative_two_jets g h x hd0 hdOne hdimSmall hjet hKb
   rw [hdim, hscalar] at hs
   norm_num only [Nat.cast_ofNat, Nat.reducePow] at hs
   intro v

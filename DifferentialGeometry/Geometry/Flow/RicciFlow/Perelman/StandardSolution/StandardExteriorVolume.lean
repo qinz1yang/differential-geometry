@@ -21,7 +21,7 @@ theorem standard_uniform_exterior_volume_comparison
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime) :
     ∃ R Λ : ℝ, 0 < R ∧ 0 < Λ ∧ ∀ (S : StandardSolution) (t : ℝ),
       t ∈ Ico 0 T → ∀ A : Set StandardExteriorVolume.E3, MeasurableSet A → (∀ x ∈ A, R ≤ ‖x‖) →
-        riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 StandardCap.metric A ≤
+        riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 Geometry.Neck.StandardCap.metric A ≤
           ENNReal.ofReal Λ * riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 (S.val.metric t) A := by
   obtain ⟨R, K, hR, hK, hscalar⟩ := standard_uniform_exterior_scalar_bound hT hT1 hTLife
   let Λ := Real.sqrt ((Real.exp (1800 * K * T)) ^ 3)
@@ -47,7 +47,7 @@ theorem standard_uniform_exterior_volume_comparison
   have hmetric := metricEquiv_Icc_on S.val.metric A
     (fun s hs x v w => (S.val.equation s (hdom hs) x v w).mono Icc_subset_Ici_self) hRic
   have hquad : ∀ x ∈ A, ∀ v : TangentSpace (𝓡 3) x,
-      StandardCap.metric.inner x v v ≤ Real.exp (1800 * K * T) * (S.val.metric t).inner x v v := by
+      Geometry.Neck.StandardCap.metric.inner x v v ≤ Real.exp (1800 * K * T) * (S.val.metric t).inner x v v := by
     intro x hx v
     have hlow := (hmetric t ⟨ht.1, le_rfl⟩ x hx v).1
     rw [S.val.initial] at hlow
@@ -59,7 +59,7 @@ theorem standard_uniform_exterior_volume_comparison
     rw [← mul_assoc, he, one_mul] at hh
     exact hh.trans (mul_le_mul_of_nonneg_right
       (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ht.2.le (by positivity))) (metric_inner_self_nonneg _ _ _))
-  have hμ := volumeMeasure_restrict_le (S.val.metric t) StandardCap.metric
+  have hμ := volumeMeasure_restrict_le (S.val.metric t) Geometry.Neck.StandardCap.metric
     (Real.exp_pos (1800 * K * T)) hA hquad
   have hmeas := hμ univ
   simpa only [Measure.restrict_apply_univ, Measure.smul_apply, smul_eq_mul,
@@ -83,7 +83,7 @@ theorem exists_standard_uniform_fixed_ball_volume_lower
     rw [← dist_eq_norm] at hn
     rw [hpn] at hn
     linarith
-  let μ := riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 StandardCap.metric
+  let μ := riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 Geometry.Neck.StandardCap.metric
   let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure _
   have hpos : 0 < μ (Metric.ball p 1) := Metric.isOpen_ball.measure_pos μ ⟨p, Metric.mem_ball_self zero_lt_one⟩
   obtain ⟨c, _, hc, hcμ⟩ := ENNReal.lt_iff_exists_real_btwn.mp hpos

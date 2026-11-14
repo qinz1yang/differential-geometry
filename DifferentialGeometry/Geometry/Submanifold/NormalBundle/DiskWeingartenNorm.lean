@@ -12,7 +12,6 @@ open Bundle Filter Manifold Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 open scoped ContDiff Manifold _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
@@ -228,7 +227,7 @@ private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEqui
       (fun q : O => (a : TangentSpace 𝓘(ℝ, A) q)) y a
     let P' : A →L[ℝ] E := mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) V y
     have heq : Q' a a = C' a a - P' correction :=
-      (immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDiffOn
+      (Submanifold.immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDiffOn
         O V hVon g gO y a a).symm
     have hnormalV : ℓ (P' correction) = 0 := by
       have hd := hdVfull y y.property correction

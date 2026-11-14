@@ -179,7 +179,7 @@ theorem noncollapsed_factor_of_product
       exact noncollapsed_pullbackMetricCross_geometry
         (I := I) (J := (𝓡 2).prod 𝓘(ℝ, ℝ)) (X := M × ℝ) (Y := UniversalCover N)
         gU Phi kappa 3 hcover p rho hrho hRm
-    exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.surfaceProduct_tensor_half_noncollapsed
+    exact Metric.surfaceProduct_tensor_half_noncollapsed
       h gP hprodP kappa hkappa hproductNC y r hr hcurvature
   · have hzero : ENNReal.ofReal (kappa / 2) = 0 :=
       ENNReal.ofReal_eq_zero.mpr (by linarith)

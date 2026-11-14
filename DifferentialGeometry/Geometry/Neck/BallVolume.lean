@@ -142,7 +142,7 @@ theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < �
         · simp [hv]
         · exact (h.pos q v hv).le
       exact hh.trans (mul_le_mul_of_nonneg_right (by linarith [nk.eps_small]) hnn)
-    have hd := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball h gn nk.map z y
+    have hd := Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball h gn nk.map z y
       hρ (by norm_num : (0 : ℝ) < 2) (hsub.trans nk.domain) hupper
       (hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr (by linarith)))
     apply hd.trans_lt
@@ -223,7 +223,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
         · simp [hv]
         · exact (h.pos q v hv).le
       exact hh.trans (mul_le_mul_of_nonneg_right (by linarith only [nk.eps_small]) hnn)
-    have hd := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball h gn nk.map z y
+    have hd := Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball h gn nk.map z y
       hr (by norm_num : (0 : ℝ) < 2) (hsub.trans nk.domain) hupper
       (hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith only [hr])))
     apply hd.trans_lt

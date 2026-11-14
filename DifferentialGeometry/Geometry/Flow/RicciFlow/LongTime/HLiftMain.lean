@@ -47,9 +47,9 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   intro p hp
   have hinf : (∞ : WithTop ℕ∞) ≠ 0 := by decide
   let B : Opens H.Carrier :=
-    ⟨riemannianBallOf H.metric H.basepoint (2 * R + 2), isOpen_riemannianBallOf _ _ _⟩
+    ⟨riemannianBallOf H.metric H.basepoint (2 * R + 2), Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   let B' : Opens H'.Carrier :=
-    ⟨riemannianBallOf H'.metric H'.basepoint (8 * R + 8), isOpen_riemannianBallOf _ _ _⟩
+    ⟨riemannianBallOf H'.metric H'.basepoint (8 * R + 8), Geometry.Metric.isOpen_riemannianBallOf _ _ _⟩
   have hBU : (B : Set H.Carrier) ⊆ U := hbU
   have hB'U' : (B' : Set H'.Carrier) ⊆ U' := hbU'
   have hfB : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f B := hfU.mono hBU
@@ -61,11 +61,11 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have spf := speed_comparison H gN f B hfB hinjfB hck
   have spφ := speed_comparison H' gN φ B' hφB' hinjφB' hck'
   set F : B' → N := fun z => φ z with hFdef
-  have hFsm : ContMDiff (𝓡 3) (𝓡 3) ∞ F := contMDiff_restrict φ B' hφB'
+  have hFsm : ContMDiff (𝓡 3) (𝓡 3) ∞ F := Geometry.Metric.Pullback.contMDiff_restrict φ B' hφB'
   have hFinj : ∀ x : B', Function.Injective (mfderiv (𝓡 3) (𝓡 3) F x) :=
     fun z v w hvw => hinjφB' z z.2
-      ((mfderiv_comp_val φ B' hφB' z v).symm.trans
-        (hvw.trans (mfderiv_comp_val φ B' hφB' z w)))
+      ((Geometry.Metric.Pullback.mfderiv_comp_val φ B' hφB' z v).symm.trans
+        (hvw.trans (Geometry.Metric.Pullback.mfderiv_comp_val φ B' hφB' z w)))
   have hFld : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ F :=
     isLocalDiffeomorph_of_injective_mfderiv F hFsm hFinj rfl
   let rbH : RiemannianBundle (fun x : H.Carrier => TangentSpace (𝓡 3) x) :=
@@ -88,7 +88,7 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
         2 * gN.inner (F x) (mfderiv (𝓡 3) (𝓡 3) F x v) (mfderiv (𝓡 3) (𝓡 3) F x v) := by
     intro x v
     have h1 := (spφ x x.2 v).2
-    have e := mfderiv_comp_val φ B' hφB' x v
+    have e := Geometry.Metric.Pullback.mfderiv_comp_val φ B' hφB' x v
     change _ ≤ 2 * gN.inner (φ x) (mfderiv (𝓡 3) (𝓡 3) (fun z : B' => φ z) x v)
       (mfderiv (𝓡 3) (𝓡 3) (fun z : B' => φ z) x v)
     rw [e]

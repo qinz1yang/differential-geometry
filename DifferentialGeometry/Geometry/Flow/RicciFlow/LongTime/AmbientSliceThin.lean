@@ -95,7 +95,7 @@ theorem hAmbS_of_outerThin {K : ℕ} (slices : ℕ → RegularSlice F.observatio
         ∀ p : ((realDec B base level two_le slices htimes hball j C).component i).Carrier,
           ENNReal.ofReal 10 <
             distanceToBoundary ((realDec B base level two_le slices htimes hball j C).component i)
-              (cutMetric ((slices j).componentMetric C)
+              (Metric.Pullback.cutMetric ((slices j).componentMetric C)
                 (realDec B base level two_le slices htimes hball j C) i) p →
           ((cutPieceMap (realDec B base level two_le slices htimes hball j C) i p).val :
               (slices j).stage.Carrier) ∉
@@ -119,7 +119,7 @@ theorem hAmbS_of_outerThin {K : ℕ} (slices : ℕ → RegularSlice F.observatio
         ∀ p : ((realDec B base level two_le slices htimes hball j C).component i).Carrier,
           ENNReal.ofReal 10 <
             distanceToBoundary ((realDec B base level two_le slices htimes hball j C).component i)
-              (cutMetric ((slices j).componentMetric C)
+              (Metric.Pullback.cutMetric ((slices j).componentMetric C)
                 (realDec B base level two_le slices htimes hball j C) i) p →
           volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
             (cutPieceMap (realDec B base level two_le slices htimes hball j C) i p) := by
@@ -181,7 +181,7 @@ theorem exists_late_cut_family_of_buffered_cores_with_thin_ambient {P : Oriented
             ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i).Carrier ≠ ∅ →
         Nonempty (NearlyCuspidalBoundary
           ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i)
-          (cutMetric ((slices j).componentMetric C)
+          (Metric.Pullback.cutMetric ((slices j).componentMetric C)
             (realDec (B.restart T hT) base level two_le slices htimes hball j C) i) (K + 4) w))
     (hTrans : ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ T₁ : ℝ, ∀ t (ht : B.start ≤ t), T₁ ≤ t →
       ∀ i : Fin B.count,
@@ -230,7 +230,7 @@ theorem exists_late_cut_family_of_buffered_cores_with_thin_ambient {P : Oriented
         ∀ p : ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i).Carrier,
           ENNReal.ofReal 10 <
             distanceToBoundary ((realDec (B.restart T hT) base level two_le slices htimes hball j C).component i)
-              (cutMetric ((slices j).componentMetric C)
+              (Metric.Pullback.cutMetric ((slices j).componentMetric C)
                 (realDec (B.restart T hT) base level two_le slices htimes hball j C) i) p →
           ((cutPieceMap (realDec (B.restart T hT) base level two_le slices htimes hball j C) i p).val :
               (slices j).stage.Carrier) ∉

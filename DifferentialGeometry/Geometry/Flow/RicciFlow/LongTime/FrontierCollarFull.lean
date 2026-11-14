@@ -36,7 +36,7 @@ private theorem rfca_mem_interior {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (hx : ∀ α w, E.transition.trace.tubes.tube α w ≠ x.1.1) :
     E.oldOutput x ∈ interior (range E.oldOutput) := by
   have : CompactSpace E.transition.trace.tubes.core := E.transition.core_compact
-  have : CompactSpace ThreeBall := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
+  have : CompactSpace Topology.Manifold.ThreeBall := isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
   let K : Set E.transition.trace.tubes.core :=
     Subtype.val ⁻¹' ⋃ α, range (E.transition.trace.tubes.tube α)
   have hK : IsClosed K := by

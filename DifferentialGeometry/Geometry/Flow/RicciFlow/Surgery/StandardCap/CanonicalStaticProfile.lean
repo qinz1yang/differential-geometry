@@ -46,25 +46,25 @@ theorem CanonicalStaticInsertionWitness.profile_tip_germ
 theorem CanonicalStaticInsertionWitness.profile_collar_eq_standardCapRadiusOfZ
     (w : CanonicalStaticInsertionWitness d A hA D m ε)
     {z : ℝ} (hz : z ∈ Icc (-2 * A) 0) :
-    w.data.profile z = standardCapRadiusOfZ z := by
-  rw [standardCapRadiusOfZ_eq_conformalRadius]
+    w.data.profile z = StandardCap.standardCapRadiusOfZ z := by
+  rw [StandardCap.standardCapRadiusOfZ_eq_conformalRadius]
   exact w.properties.profile_collar z hz
 
 theorem CanonicalStaticInsertionWitness.profile_properties
     (w : CanonicalStaticInsertionWitness d A hA D m ε) :
     ContinuousOn w.data.profile (Icc w.data.profileTip 0) ∧
       MonotoneOn w.data.profile (Icc w.data.profileTip 0) ∧
-      MapsTo w.data.profile (Icc w.data.profileTip 0) (Icc 0 standardCapL) ∧
+      MapsTo w.data.profile (Icc w.data.profileTip 0) (Icc 0 StandardCap.standardCapL) ∧
       ContDiffOn ℝ ∞ w.data.profile (Ioc w.data.profileTip 0) ∧
       w.data.profile w.data.profileTip = 0 ∧
-      w.data.profile 0 = standardCapL ∧
+      w.data.profile 0 = StandardCap.standardCapL ∧
       (∀ z ∈ Ioc w.data.profileTip 0,
         0 ≤ derivWithin w.data.profile (Icc w.data.profileTip 0) z ∧
           derivWithin w.data.profile (Icc w.data.profileTip 0) z ≤ 1) ∧
       (∃ e : ℝ, 0 < e ∧
         ∀ z ∈ Icc w.data.profileTip (min 0 (w.data.profileTip + e)),
           w.data.profile z = z - w.data.profileTip) ∧
-      (∀ z ∈ Icc (-2 * A) 0, w.data.profile z = standardCapRadiusOfZ z) := by
+      (∀ z ∈ Icc (-2 * A) 0, w.data.profile z = StandardCap.standardCapRadiusOfZ z) := by
   refine ⟨w.properties.profile_smooth.continuous.continuousOn,
     w.properties.profile_monotone.monotoneOn _, w.properties.profile_mapsTo,
     w.properties.profile_smooth.contDiffOn, w.properties.profile_tip,

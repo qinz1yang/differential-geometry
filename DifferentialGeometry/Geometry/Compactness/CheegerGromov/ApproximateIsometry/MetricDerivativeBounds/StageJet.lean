@@ -606,7 +606,7 @@ private theorem local_norm_le
       (e (s 0)) (e (s 1))]
     with_unfolding_all
       rfl
-  have hres := DifferentialGeometry.RicciFlow.iterCovComp_restrict
+  have hres := CheegerGromovCompactness.iterCovComp_restrict
     V (fun i ↦ e i) Gamma base hdiff a z slots
   calc
     |iterCovComp (I := 𝓘(Real, E)) (M := V)
@@ -1010,7 +1010,7 @@ theorem HasStageJetConvergence.cov_comp_tail
       by_cases hn : Nsm ≤ n
       · simpa only [Qp, ite_eq_left hn] using hQsmooth n hn
       · simpa only [Qp, ite_eq_right hn] using hgInfV
-    have htower := metric_tower_convergence hVopen e
+    have htower := Geometry.Metric.Convergence.metric_tower_convergence hVopen e
       (fun n => B alpha (kn n)) Qp (gInf alpha)
       hGconvV hQpconv hBcd hQpcd hgInfV hBco hgInfCo (a : Nat)
     let K : Set E := Metric.closedBall zInf (q / 2)

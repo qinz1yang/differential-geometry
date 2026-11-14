@@ -34,7 +34,7 @@ theorem recordsKRescale_factor (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 <
       (∀ α, HEq ((recordsK i hi).neck α) ((recs i).neck α)) ∧
       (∀ b, ((recordsK i hi).static b).neck.scale =
         ((recs i).static b).neck.scale) ∧
-      ∀ (b) (z : ThreeBall),
+      ∀ (b) (z : Topology.Manifold.ThreeBall),
         ((recordsK i hi).static b).inclusion
             (((recordsK i hi).static b).witness.cap z) =
           ((recs i).static b).inclusion
@@ -78,7 +78,7 @@ theorem hnomId_rescale {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} 
       (∀ α, HEq ((recordsK n i hi).neck α) ((recsO n i).neck α)) ∧
       (∀ b, ((recordsK n i hi).static b).neck.scale =
         ((recsO n i).static b).neck.scale) ∧
-      ∀ (b) (z : ThreeBall),
+      ∀ (b) (z : Topology.Manifold.ThreeBall),
         ((recordsK n i hi).static b).inclusion
             (((recordsK n i hi).static b).witness.cap z) =
           ((recsO n i).static b).inclusion
@@ -122,7 +122,7 @@ theorem KdataRescale_nominal :
         (∀ α, HEq ((recordsK n i hi).neck α) ((recordsF n i).neck α)) ∧
         (∀ b, ((recordsK n i hi).static b).neck.scale =
           ((recordsF n i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((recordsK n i hi).static b).inclusion
               (((recordsK n i hi).static b).witness.cap z) =
             ((recordsF n i).static b).inclusion
@@ -180,7 +180,7 @@ theorem hdistC_of_native_rescale (Ko : ℕ → RetainedCoreHistory.{u}) (c : ℕ
         (∀ α, HEq ((recordsK n i hi).neck α) ((recsO n i).neck α)) ∧
         (∀ b, ((recordsK n i hi).static b).neck.scale =
           ((recsO n i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((recordsK n i hi).static b).inclusion
               (((recordsK n i hi).static b).witness.cap z) =
             ((recsO n i).static b).inclusion

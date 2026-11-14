@@ -230,7 +230,7 @@ theorem exists_harnack_terminal_blowup_sequence (hK : KLim kappa F)
     ⟨hK.complete 0 (by
       simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0))⟩
   obtain ⟨x, r, hpositive, hQescape, hQr, hdist, hratio, hlocal⟩ :=
-    exists_scalarSpatialPointSelection (I := I) (F.S.base.metric 0) hcomplete
+    Geometry.Metric.exists_scalarSpatialPointSelection (I := I) (F.S.base.metric 0) hcomplete
       (hK.scalar_nonneg le_rfl) hunbounded p
   let hQ : ∀ i, 0 < F.S.scalar 0 (x i) := fun i => (hpositive i).2.2
   have hsqrt : Tendsto (fun i => Real.sqrt (F.S.scalar 0 (x i))) atTop atTop :=

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorSeam
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitor
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

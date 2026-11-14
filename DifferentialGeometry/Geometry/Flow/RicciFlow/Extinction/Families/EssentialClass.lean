@@ -38,7 +38,7 @@ theorem isEssentialFamilyClass_of_pi2_zero
         (⟨constantLoops q, isContractibleLoop_constant q⟩ : ContractibleContinuousLoop Q))) :
     IsEssentialFamilyClass ξ := by
   intro f hf
-  obtain ⟨q, hq⟩ := sphereFamily_homotopic_const_of_pi2_subsingleton hpi2 f
+  obtain ⟨q, hq⟩ := Topology.sphereFamily_homotopic_const_of_pi2_subsingleton hpi2 f
   have hconst : ContinuousMap.Homotopic (constantContractibleLoops.comp f)
       (ContinuousMap.const (Sphere 2)
         (⟨constantLoops q, isContractibleLoop_constant q⟩ : ContractibleContinuousLoop Q)) := by

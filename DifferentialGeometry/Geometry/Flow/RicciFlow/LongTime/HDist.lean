@@ -24,7 +24,7 @@ theorem hdist_of_static {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCu
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
     (S : E.PresentedStaticCap fixed D m ε b) :
     ∀ c : neckRetainedCollar S.delta, c.1.2 ≤ 1 →
-      ∃ z : ThreeBall, riemannianEDistOf E.outputMetric (S.inclusion (S.witness.cap z))
+      ∃ z : Manifold.ThreeBall, riemannianEDistOf E.outputMetric (S.inclusion (S.witness.cap z))
         (S.inclusion (S.witness.retained c)) <
           ENNReal.ofReal (3 / (2 * Real.sqrt S.neck.scale)) := by
   rintro ⟨⟨y, z'⟩, hz0, hzδ⟩ hc
@@ -34,7 +34,7 @@ theorem hdist_of_static {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCu
   have hq := S.neck.scale_pos
   have hδ := S.neck.delta_pos
   have hδ0 : 0 < S.delta⁻¹ := inv_pos.mpr hδ
-  refine ⟨sphereToThreeBall (S.witness.attaching.symm y), ?_⟩
+  refine ⟨Manifold.sphereToThreeBall (S.witness.attaching.symm y), ?_⟩
   have hbd := S.witness.boundary_eq (S.witness.attaching.symm y)
   rw [S.witness.attaching.apply_symm_apply] at hbd
   rw [hbd]
@@ -50,14 +50,14 @@ theorem hdist_of_static {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCu
   have h0mem : (0 : ℝ) ∈ Icc 0 z' := ⟨le_rfl, hz0'⟩
   have hzmem : z' ∈ Icc 0 z' := ⟨hz0', le_rfl⟩
   have hlen := collar_length_le S.neck y hzδ'
-  have hfin : riemannianCurveLength E.terminal.metric (fun t => S.neck.chart (γ t).1) 0 z' ≠ ⊤ :=
+  have hfin : Geometry.Metric.CurveVariation.riemannianCurveLength E.terminal.metric (fun t => S.neck.chart (γ t).1) 0 z' ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hlen
   have hcont : ContinuousOn γ (Icc 0 z') :=
     (collarCurve_continuous S.delta hδ y z' hzδ').continuousOn
   have hcl := S.witness.collapse_length γ 0 z' hz0' hcont hfin
   have hedO : riemannianEDistOf S.witness.metric (S.witness.collapse (γ 0)) (S.witness.collapse (γ z'))
-      ≤ riemannianCurveLength S.witness.metric (fun t => S.witness.collapse (γ t)) 0 z' :=
-    riemannianEDistOf_le_riemannianCurveLength S.witness.metric
+      ≤ Geometry.Metric.CurveVariation.riemannianCurveLength S.witness.metric (fun t => S.witness.collapse (γ t)) 0 z' :=
+    Geometry.Metric.CurveVariation.riemannianEDistOf_le_riemannianCurveLength S.witness.metric
       (fun t => S.witness.collapse (γ t)) hz0'
   rw [hret 0 h0mem, hret z' hzmem] at hedO
   have hloc : IsLocalDiffeomorph ThreeModel ThreeModel ∞ S.inclusion :=
@@ -87,7 +87,7 @@ theorem hdist_of_static {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCu
 theorem geometric_cutoff_record_collar_point_edist_le {H : ObservedHistory.{u}} {pp : CutoffParameters} {i : Fin H.eventCount}
     (R : GeometricCutoffRecord H i pp) (b : (H.event i).RetainedBoundaryIndex) :
     ∀ c : neckRetainedCollar (R.static b).delta, c.1.2 ≤ 1 →
-      ∃ z : ThreeBall, riemannianEDistOf (H.event i).outputMetric
+      ∃ z : Manifold.ThreeBall, riemannianEDistOf (H.event i).outputMetric
         ((R.static b).inclusion ((R.static b).witness.cap z))
         ((R.static b).inclusion ((R.static b).witness.retained c)) <
           ENNReal.ofReal (3 / (2 * Real.sqrt (R.static b).neck.scale)) :=

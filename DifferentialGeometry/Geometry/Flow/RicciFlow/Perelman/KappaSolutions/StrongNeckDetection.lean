@@ -83,7 +83,7 @@ private def cylindricalJet {D : RealTimeInterval}
     (A : Tensor0SField (I := ThreeSpaceModel) (M := L.M) (n := ∞) 2) :
     Tensor0SField (I := SpatialNeckCylinderModel) (M := U) (n := ∞) 2 :=
   restrictOpen0S (I := SpatialNeckCylinderModel) 2 (V := U)
-    (pullbackTensor02FieldCross e A)
+    (Geometry.Metric.Convergence.pullbackTensor02FieldCross e A)
 
 private theorem cylindricalJet_apply {D : RealTimeInterval}
     {L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D}
@@ -93,8 +93,8 @@ private theorem cylindricalJet_apply {D : RealTimeInterval}
     (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x) :
     cylindricalJet (L := L) e U A x v = A (e x)
       (fun j => mfderiv SpatialNeckCylinderModel ThreeSpaceModel e (x : SpatialNeckCylinder) (v j)) :=
-  (restrictOpenTensor02Field_apply U (pullbackTensor02FieldCross e A) x v).trans
-    (pullbackTensor02FieldCross_apply e A (x : SpatialNeckCylinder) v)
+  (Geometry.Metric.Convergence.restrictOpenTensor02Field_apply U (Geometry.Metric.Convergence.pullbackTensor02FieldCross e A) x v).trans
+    (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply e A (x : SpatialNeckCylinder) v)
 
 private theorem cylindricalJet_norm {D : RealTimeInterval}
     {L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D}
@@ -107,8 +107,8 @@ private theorem cylindricalJet_norm {D : RealTimeInterval}
         ((DifferentialGeometry.Diffeomorph.pullbackMetricCross gnorm e).restrictOpen U) x =
       tensor02CovDerivNormWith a A gcov gnorm (e x) := by
   unfold cylindricalJet
-  rw [tensor02CovDerivNormWith_restrictOpen0S,
-    tensor02CovDerivNormWith_pullbackTensor02FieldCross]
+  rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S,
+    Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross]
 
 private theorem cylindricalEmbedding_deriv
     {X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel)}

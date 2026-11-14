@@ -73,7 +73,7 @@ theorem InitialIdentification.map_of_stageZero_heq {P : OrientedThreeStage.{u}} 
 def InitialIdentification.atZero (P : OrientedThreeStage.{u}) (g : P.Metric) :
     InitialIdentification P g (RetainedCoreHistory.atZero P g).toHistory where
   map := Diffeomorph.refl ThreeModel P.Carrier ∞
-  positive := preservesTangentOrientation_refl P.orientation
+  positive := Topology.ThreeManifold.preservesTangentOrientation_refl P.orientation
   metric_eq := by
     intro x v w
     change g.inner x

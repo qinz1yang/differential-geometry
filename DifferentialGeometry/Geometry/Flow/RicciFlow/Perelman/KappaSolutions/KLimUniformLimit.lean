@@ -106,7 +106,7 @@ private theorem klimUniform_pointed_image_bounded
       · simp [hv]
       · exact (L.metric.pos z v hv).le
     nlinarith
-  have hmap := edistOf_map_le_of_metric_upper_on_ball L.metric (X.obj (phi k)).metric
+  have hmap := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball L.metric (X.obj (phi k)).metric
     f L.basepoint y hR (by norm_num : (0 : ℝ) < 2) (hk0 k hk).1 hupper hy
   have hbase : f L.basepoint = (X.obj (phi k)).basepoint := Phi.basepoint_map k
   rw [hbase] at hmap

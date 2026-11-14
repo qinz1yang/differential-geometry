@@ -54,7 +54,7 @@ private theorem window_inclusion_isSmoothEmbedding_S73 {D D' : ℝ} (hDD : D ≤
   have hc : ContMDiff ThreeModel ThreeModel ∞ inc := contMDiff_inclusion _
   have hl := DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
     inc hc (fun x => by rw [mfderiv_opens_incl]; exact fun v w h => h) rfl
-  apply Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hl
+  apply Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hl
   intro x y h
   exact Subtype.ext (congrArg (fun z : standardCapWindow D' => z.val) h)
 

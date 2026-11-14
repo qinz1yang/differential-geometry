@@ -110,7 +110,7 @@ theorem eventually_rescaledMetric_comparison_on_compact
     obtain ⟨V₁, hV₁, hp₁, ht₁, hBc⟩ := hBreg (⟨w.2, mem_univ _⟩ : U)
     obtain ⟨V₂, hV₂, hp₂, _ht₂, hgc⟩ :=
       solution_chartGram_contDiffOn_closed S hS has hst hslab hreg w.2
-    have hnorm := weighted_error_covariant_norm_tendsto_at_point
+    have hnorm := Geometry.Metric.Convergence.weighted_error_covariant_norm_tendsto_at_point
       S.base.metric (B j) (B j) w.2 (hV₁.inter hV₂) ⟨hp₁, hp₂⟩
       (fun z hz => ht₁ hz.1)
       (fun r s => (hgc r s).mono (Set.prod_mono Subset.rfl (fun z hz => hz.2)))

@@ -38,7 +38,7 @@ private theorem shifted_upperRicci_support_continuousWithinAt
   have hv : ContinuousWithinAt (fun p : ℝ × StandardCurvatureOperator.E3 => V p.2)
       (spacetimeSlab (M := StandardCurvatureOperator.E3) T) (t, x) :=
     hV.comp_continuousWithinAt continuous_snd.continuousAt.continuousWithinAt
-  have hg : ContinuousWithinAt (cartesianMetricFamily S.metric)
+  have hg : ContinuousWithinAt (Geometry.Metric.Family.cartesianMetricFamily S.metric)
       (spacetimeSlab (M := StandardCurvatureOperator.E3) T) (t, x) :=
     (S.smooth.continuousOn.mono hslab) (t, x) hpoint
   have hRic : ContinuousWithinAt (cartesianRicciFamily S.metric)

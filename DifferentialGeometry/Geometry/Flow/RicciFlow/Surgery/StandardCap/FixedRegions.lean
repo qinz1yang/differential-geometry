@@ -61,8 +61,8 @@ theorem fixed_regions_properties (A : ℝ) :
     IsCompact (positiveRegion A) ∧ IsCompact (deepRegion A) ∧
       positiveRegion A ⊆ deepRegion A ∧
       ∀ x ∈ positiveRegion A, ∀ u v : TangentSpace (𝓡 3) x,
-        metric.inner x u u * metric.inner x v v - metric.inner x u v ^ 2 ≠ 0 →
-          0 < sectionalCurvature metric x u v := by
+        StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2 ≠ 0 →
+          0 < sectionalCurvature StandardCap.metric x u v := by
   obtain ⟨_hp, hpd, hd, _hc⟩ := fixed_radii_bounds A
   have hpcompact : IsCompact (positiveRegion A) := by
     simpa only [positiveRegion, Metric.closedBall, dist_zero_right] using
@@ -73,7 +73,7 @@ theorem fixed_regions_properties (A : ℝ) :
   refine ⟨hpcompact, hdcompact, fun x hx => hx.trans hpd.le, ?_⟩
   intro x hx u v hplane
   have hxL : ‖x‖ < transitionEnd := (hx.trans_lt hpd).trans (hd.trans_le (min_le_right _ _))
-  exact sectionalCurvature_pos hxL u v hplane
+  exact StandardCap.sectionalCurvature_pos hxL u v hplane
 
 local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace FixedRegions.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
@@ -96,7 +96,7 @@ theorem normalizedDatum_positiveSideInsertionMetric_fixed_deep
         (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x)
         (mfderiv (𝓡∂ 3) (𝓡 3) (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x v)
         (mfderiv (𝓡∂ 3) (𝓡 3) (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x w) =
-      (1 - Real.sqrt δ) * metric.inner x.val
+      (1 - Real.sqrt δ) * StandardCap.metric.inner x.val
         (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : FixedRegions.E3 // ‖x‖ ≤ transitionEnd} → FixedRegions.E3) x v)
         (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : FixedRegions.E3 // ‖x‖ ≤ transitionEnd} → FixedRegions.E3) x w) := by
   let := closedBallChartedSpace transitionEnd_pos

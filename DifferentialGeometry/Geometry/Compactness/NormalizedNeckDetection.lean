@@ -88,7 +88,7 @@ theorem eventually_normalized_neck_of_pointed_cylinder_limit
     scale_pos := hQ (subseq i)
     scale_scalar := hscalar (subseq i)
     normalizedMetric :=
-      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.immersionInducedMetric
+      Metric.immersionInducedMetric
         (X.obj (subseq i)).metric hf.isImmersion
     normalized_inner := by
       intro x v w

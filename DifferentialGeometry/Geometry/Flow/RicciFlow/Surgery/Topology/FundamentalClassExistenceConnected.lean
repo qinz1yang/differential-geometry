@@ -44,11 +44,11 @@ theorem closedConnectedFundamentalClassLocalizationBijective_of_surjective_of_no
     (hsurj : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M] (x₀ : M),
       Function.Surjective (absoluteToRelative M ({x₀}ᶜ) 3))
-    (hv : noncompactThreeManifoldTopHomologyVanishing.{u}) :
+    (hv : ThreeManifold.noncompactThreeManifoldTopHomologyVanishing.{u}) :
     ClosedConnectedFundamentalClassLocalizationBijective.{u} :=
   fun M _ _ _ _ _ _ x₀ => by
     have hsub :=
-      subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
+      ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
         hv x₀
     exact ⟨absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ hsub, hsurj M x₀⟩
 
@@ -64,27 +64,27 @@ theorem closedConnectedFundamentalClassLocalizationBijective_of_connectingInput
 theorem exists_unique_fundamentalClass_of_localizationBijective
     (h : ClosedConnectedFundamentalClassLocalizationBijective.{u})
     (o : TangentOrientationSection M) [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    (hprop : localClassRealizationLocallyConstant o) (x₀ : M) :
+    (hprop : ThreeManifold.localClassRealizationLocallyConstant o) (x₀ : M) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x := by
   have hb := h M x₀
-  exact exists_unique_fundamentalClass_of_local_realization o hprop x₀
+  exact ThreeManifold.exists_unique_fundamentalClass_of_local_realization o hprop x₀
     ⟨(hb.2 (localOrientationClass o x₀)).choose,
       (hb.2 (localOrientationClass o x₀)).choose_spec⟩ hb.1
 
 theorem exists_unique_fundamentalClass_of_localizationBijective_of_localClassTransport
     (h : ClosedConnectedFundamentalClassLocalizationBijective.{u})
     (o : TangentOrientationSection M) [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    (htransport : localClassTransport o) (x₀ : M) :
+    (htransport : ThreeManifold.localClassTransport o) (x₀ : M) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
   exists_unique_fundamentalClass_of_localizationBijective h o
-    (localClassRealizationLocallyConstant_of_localClassTransport o htransport) x₀
+    (ThreeManifold.localClassRealizationLocallyConstant_of_localClassTransport o htransport) x₀
 
 theorem realizationInput_connected_of_localizationBijective
     (h : ClosedConnectedFundamentalClassLocalizationBijective.{u})
     (o : TangentOrientationSection M) [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    (hprop : localClassRealizationLocallyConstant o) (x₀ : M) :
+    (hprop : ThreeManifold.localClassRealizationLocallyConstant o) (x₀ : M) :
     ∃ z : IntegralHomology M 3, ∀ x : M,
       absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x :=
   (exists_unique_fundamentalClass_of_localizationBijective h o hprop x₀).exists
@@ -104,7 +104,7 @@ private theorem not_subsingleton_integralSingularHomology_three_compl_singleton_
       (integralSingularHomology 3 ({Sum.inr x}ᶜ : Set (SphereThree ⊕ SphereThree))) := by
   have hY : ¬ Subsingleton (integralSingularHomology 3 SphereThree) := by
     intro hsub
-    obtain ⟨z, hz⟩ := exists_ne_zero_integralSingularHomology_three_sphereThree
+    obtain ⟨z, hz⟩ := ThreeManifold.exists_ne_zero_integralSingularHomology_three_sphereThree
     exact hz (hsub.allEq z 0)
   have hleft : ¬ Subsingleton
       (integralSingularHomology 3 ({Sum.inl x}ᶜ : Set (SphereThree ⊕ SphereThree))) :=
@@ -127,7 +127,7 @@ theorem not_injective_absoluteToRelative_compl_singleton_sum_inl (x : SphereThre
     ¬ Function.Injective
       (absoluteToRelative (SphereThree ⊕ SphereThree) ({Sum.inl x}ᶜ) 3) :=
   fun hinj =>
-    not_subsingleton_integralHomology_three_compl_singleton_disjointUnion x
+    ThreeManifold.not_subsingleton_integralHomology_three_compl_singleton_disjointUnion x
       ((subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
         (M := SphereThree ⊕ SphereThree) (Sum.inl x)).mpr hinj)
 

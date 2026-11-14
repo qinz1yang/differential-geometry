@@ -41,7 +41,7 @@ theorem isConformalVectorField_pullbackMetric_iff
           ⟨Diffeomorph.pushforward Φ X,
             Diffeomorph.pushforward_contMDiff Φ X.contMDiff⟩
           (Φ x) (mfderiv I I Φ x v) (mfderiv I I Φ x w) :=
-    DifferentialGeometry.RicciFlow.Pullback.lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
+    Metric.lie_derivative_metric_pullback_natural_under_diffeomorphism_pointwise
       g Φ X X.contMDiff (Diffeomorph.pushforward_contMDiff Φ X.contMDiff) x v w
   constructor
   · rintro ⟨φ, hφ⟩

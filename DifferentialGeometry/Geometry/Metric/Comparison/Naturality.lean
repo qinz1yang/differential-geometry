@@ -33,7 +33,6 @@ namespace DifferentialGeometry
 
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 structure MetricComparison
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -77,7 +76,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 noncomputable def correction
     (T : N ≃ₘ⟮J, J⟯ N) (h : ℝ → SmoothRiemannianMetric J N) (s : ℝ) :
     Tensor0SField (I := J) (M := N) (n := ∞) 2 :=
-  pullbackTensor02FieldCross T (metricTensorField (I := J) (h s)) -
+  Geometry.Metric.Convergence.pullbackTensor02FieldCross T (metricTensorField (I := J) (h s)) -
     metricTensorField (I := J) (h s)
 
 omit [SigmaCompactSpace N] in
@@ -85,7 +84,7 @@ theorem correction_apply
     (T : N ≃ₘ⟮J, J⟯ N) (h : ℝ → SmoothRiemannianMetric J N) (s : ℝ)
     (y : N) (v : Fin 2 → TangentSpace J y) :
     correction T h s y v =
-      pullbackTensor02FieldCross T (metricTensorField (I := J) (h s)) y v -
+      Geometry.Metric.Convergence.pullbackTensor02FieldCross T (metricTensorField (I := J) (h s)) y v -
         metricTensorField (I := J) (h s) y v := rfl
 
 omit [SigmaCompactSpace N] in
@@ -99,7 +98,7 @@ theorem correction_eq_zero
   intro y
   refine DFunLike.ext _ _ ?_
   intro v
-  rw [correction_apply, pullbackTensor02FieldCross_apply, metricTensorField_apply,
+  rw [correction_apply, Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, metricTensorField_apply,
     metricTensorField_apply, hT y (v 0) (v 1), sub_self]
   rfl
 
@@ -111,7 +110,7 @@ theorem correction_apply_eq_zero
         (h s).inner y v w)
     (y : N) (v : Fin 2 → TangentSpace J y) :
     correction T h s y v = 0 := by
-  rw [correction_apply, pullbackTensor02FieldCross_apply, metricTensorField_apply,
+  rw [correction_apply, Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, metricTensorField_apply,
     metricTensorField_apply, hT y (v 0) (v 1), sub_self]
 
 def comp_model_isometry
@@ -125,9 +124,9 @@ def comp_model_isometry
     (hF : ∀ y ∈ T ⁻¹' U, MDifferentiableAt J I F (T y)) :
     MetricComparison h g (fun y => F (T y)) (T ⁻¹' U) times order eps := by
   let PB : ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2 :=
-    fun s => pullbackTensor02FieldCross T (C.pullback s)
+    fun s => Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.pullback s)
   let JT : ℕ → ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2 :=
-    fun b s => pullbackTensor02FieldCross T (C.jet b s) + correction T h s
+    fun b s => Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.jet b s) + correction T h s
   refine
     { pullback := PB
       pullback_eq := ?_
@@ -137,8 +136,8 @@ def comp_model_isometry
       equivalence := ?_
       close := ?_ }
   · intro s y hy v
-    change pullbackTensor02FieldCross T (C.pullback s) y v = _
-    rw [pullbackTensor02FieldCross_apply, C.pullback_eq s (T y) hy
+    change Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.pullback s) y v = _
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, C.pullback_eq s (T y) hy
       (fun q => mfderiv J J T y (v q))]
     have hchain : ∀ j : Fin 2,
         mfderiv J I (fun z : N => F (T z)) y (v j) =
@@ -147,29 +146,29 @@ def comp_model_isometry
       exact mfderiv_comp_apply y (hF y hy) (T.mdifferentiable (by simp) y) (v j)
     rw [hchain 0, hchain 1]
   · intro s y v
-    change (pullbackTensor02FieldCross T (C.jet 0 s) + correction T h s) y v =
-      pullbackTensor02FieldCross T (C.pullback s) y v -
+    change (Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.jet 0 s) + correction T h s) y v =
+      Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.pullback s) y v -
         (h s).inner y (v 0) (v 1)
     rw [ContMDiffSection.coe_add, Pi.add_apply, add_apply,
-      pullbackTensor02FieldCross_apply, correction_apply,
+      Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, correction_apply,
       C.jet_zero s (T y) (fun q => mfderiv J J T y (v q)),
-      pullbackTensor02FieldCross_apply, metricTensorField_apply, metricTensorField_apply]
-    rw [pullbackTensor02FieldCross_apply]
+      Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, metricTensorField_apply, metricTensorField_apply]
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply]
     ring
   · intro b s hs y hy v
-    change (pullbackTensor02FieldCross T (C.jet (b + 1) s) + correction T h s) y v = _
+    change (Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.jet (b + 1) s) + correction T h s) y v = _
     rw [ContMDiffSection.coe_add, Pi.add_apply, add_apply,
-      pullbackTensor02FieldCross_apply,
+      Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply,
       C.jet_succ b s hs (T y) hy (fun q => mfderiv J J T y (v q)),
       correction_apply_eq_zero T h (hT s hs) y v, add_zero]
     have hcongr : ∀ a ∈ times,
-        (pullbackTensor02FieldCross T (C.jet b a) + correction T h a) y v =
-          pullbackTensor02FieldCross T (C.jet b a) y v := by
+        (Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.jet b a) + correction T h a) y v =
+          Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.jet b a) y v := by
       intro a ha
       rw [ContMDiffSection.coe_add, Pi.add_apply, add_apply,
         correction_apply_eq_zero T h (hT a ha) y v, add_zero]
-    have hs' : (pullbackTensor02FieldCross T (C.jet b s) + correction T h s) y v =
-        pullbackTensor02FieldCross T (C.jet b s) y v :=
+    have hs' : (Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.jet b s) + correction T h s) y v =
+        Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.jet b s) y v :=
       hcongr s hs
     refine (derivWithin_congr ?_ ?_).symm
     · intro a ha
@@ -179,21 +178,21 @@ def comp_model_isometry
     obtain ⟨h1, h2⟩ := C.equivalence s hs (T y) hy (mfderiv J J T y v)
     rw [hT s hs y v v] at h1 h2
     change (1 - eps) * (h s).inner y v v ≤
-        pullbackTensor02FieldCross T (C.pullback s) y (fun _ => v) ∧
-      pullbackTensor02FieldCross T (C.pullback s) y (fun _ => v) ≤
+        Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.pullback s) y (fun _ => v) ∧
+      Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.pullback s) y (fun _ => v) ≤
         (1 + eps) * (h s).inner y v v
-    rw [pullbackTensor02FieldCross_apply]
+    rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply]
     exact ⟨h1, h2⟩
   · intro a b hab s hs y hy
     have hcorr : correction T h s = 0 := correction_eq_zero T h (hT s hs)
     change tensor02CovDerivNormWith a
-      (pullbackTensor02FieldCross T (C.jet b s) + correction T h s) (h s) (h s) y ≤ eps
+      (Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.jet b s) + correction T h s) (h s) (h s) y ≤ eps
     rw [hcorr, add_zero]
     have hδ : ∀ x ∈ (⊤ : Set N), ∀ v : Fin 2 → TangentSpace J x,
-        pullbackTensor02FieldCross T (C.jet b s) x v =
+        Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.jet b s) x v =
           C.jet b s (T x) (fun q => mfderiv J J T x (v q)) := by
       intro x _ v
-      rw [pullbackTensor02FieldCross_apply]
+      rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply]
     have hG : ∀ x ∈ (⊤ : Set N), ∀ v w : TangentSpace J x,
         (h s).inner x v w =
           (h s).inner (T x) (mfderiv J J T x v) (mfderiv J J T x w) := by
@@ -217,7 +216,7 @@ def comp_model_isometry
     have hV : (⊤ : Set N) ⊆ Φ.source := fun _ _ => Set.mem_univ _
     have hnorm := tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph
       (I := J) (Φ := Φ) (V := ⊤) hV
-      (h s) (C.jet b s) (pullbackTensor02FieldCross T (C.jet b s)) (h s)
+      (h s) (C.jet b s) (Geometry.Metric.Convergence.pullbackTensor02FieldCross T (C.jet b s)) (h s)
       hδ hG a y (Set.mem_univ y)
     rw [hΦ] at hnorm
     rw [hnorm]

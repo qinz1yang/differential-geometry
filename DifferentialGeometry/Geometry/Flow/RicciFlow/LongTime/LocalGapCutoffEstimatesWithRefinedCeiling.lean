@@ -235,7 +235,7 @@ theorem exists_cutoff_records_and_scalar_control_with_radius_bound_of_slab_estim
         (rs i hi).order = (records k i).order ∧
         (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
         (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)
@@ -656,7 +656,7 @@ theorem exists_cutoff_records_and_scalar_control_with_radius_bound_of_slab_estim
         (rs i hi).order = (records k i).order ∧
         (∀ α, HEq ((rs i hi).neck α) ((records k i).neck α)) ∧
         (∀ b, ((rs i hi).static b).neck.scale = ((records k i).static b).neck.scale) ∧
-        ∀ (b) (z : ThreeBall),
+        ∀ (b) (z : Topology.Manifold.ThreeBall),
           ((rs i hi).static b).inclusion (((rs i hi).static b).witness.cap z) =
             ((records k i).static b).inclusion (((records k i).static b).witness.cap z))
     (hrcs : DifferentialGeometry.RicciFlow.LongTime.RecentCutoffSupply records)

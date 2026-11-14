@@ -19,7 +19,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 def PersistentHyperbolicCores.ballOpen (cores : PersistentHyperbolicCores F K)
     (i : Fin cores.count) (t : ℝ) : Opens (cores.model i).Carrier :=
   ⟨riemannianBallOf (cores.model i).metric (cores.model i).basepoint (cores.accuracy t)⁻¹,
-    isOpen_riemannianBallOf _ _ _⟩
+    Metric.isOpen_riemannianBallOf _ _ _⟩
 
 def PersistentHyperbolicCores.mapBall (cores : PersistentHyperbolicCores F K)
     (i : Fin cores.count) (t : ℝ) (ht : cores.start ≤ t) :

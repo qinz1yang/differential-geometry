@@ -23,14 +23,14 @@ private theorem exists_tip_cap_spatialCanonicalWitness_with_margins
       (∀ y (v : TangentSpace ThreeSpaceModel y),
         |(show ℝ from mfderiv ThreeSpaceModel 𝓘(ℝ, ℝ) (metricScalarAt g) y v)| ≤
           G * Real.sqrt (g.inner y v v)) →
-      (∀ y v : ThreeSpace, StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
-      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * StandardCap.metric.inner y v v) →
+      (∀ y v : ThreeSpace, Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * g.inner y v v) →
+      (∀ y v : ThreeSpace, g.inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∀ v : ThreeSpace,
         ⟪y, v⟫_ℝ ^ 2 * (1 - 1 / 100) ≤ ‖y‖ ^ 2 * g.inner y v v) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → g.inner y y y ≤ (1 + 1 / 100) * ‖y‖ ^ 2) →
       (∀ y : ThreeSpace, D ≤ ‖y‖ → ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∃ nk : SpatialNeck g eps y,
         ∀ z : neckBuffer eps,
-          nk.map z.val = (‖y‖ + c * z.val.2) • StandardCap.pointedInitialRotation y z.val.1) →
+          nk.map z.val = (‖y‖ + c * z.val.2) • Geometry.Neck.StandardCap.pointedInitialRotation y z.val.1) →
       ∀ x : ThreeSpace, ‖x‖ ≤ D →
         ∃ W : SpatialCanonicalWitness g eps C1 C2 x,
           W.capTubeHasNeckChart eps ∧ W.HasMargins (1 / 20) ∧
@@ -106,14 +106,14 @@ theorem StandardSolution.exists_cap_spatialCanonicalWitness_with_margins
     exact mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right hd (Real.sqrt_nonneg _)) (by norm_num)
   have hlow : ∀ y v : ThreeSpace,
-      StandardCap.metric.inner y v v ≤ Λ * (S.val.metric t).inner y v v := by
+      Geometry.Neck.StandardCap.metric.inner y v v ≤ Λ * (S.val.metric t).inner y v v := by
     intro y v
     have h := ((hcmp S t htp).2 y v).1
     have hΛ0 : 0 < Λ := zero_lt_one.trans_le hΛ
     rw [inv_mul_le_iff₀ hΛ0] at h
     exact h
   have hup : ∀ y v : ThreeSpace,
-      (S.val.metric t).inner y v v ≤ Λ * StandardCap.metric.inner y v v :=
+      (S.val.metric t).inner y v v ≤ Λ * Geometry.Neck.StandardCap.metric.inner y v v :=
     fun y v => ((hcmp S t htp).2 y v).2
   obtain ⟨W, hW, hM, c, d, hcd⟩ := htip (S.val.metric t) hR hRm hG hlow hup
     (fun y hy => (hfar S t htp y (hDD'.trans hy)).2.1)

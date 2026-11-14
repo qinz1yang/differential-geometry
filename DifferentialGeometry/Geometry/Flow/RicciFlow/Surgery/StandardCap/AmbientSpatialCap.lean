@@ -35,8 +35,8 @@ theorem exists_spatial_cap_frontier_of_window_metric_close
       g.inner x v w = h.inner (Φ x) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ x v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ x w))
     {η : ℝ} (hη : 0 < η) (hηsmall : η ≤ 1 / 40000) (hηeps : 20000 * η ≤ eps)
     (hclose : metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹}
-      ⌈eps⁻¹⌉₊ g (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η) :
+      ⌈eps⁻¹⌉₊ g (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η) :
     ∃ (p z : standardCapWindow D), p.val = r • (spherePoint : ThreeSpace) ∧ z.val = 0 ∧
       ∃ (nk : SpatialNeck h eps (Φ p)) (K : CompactDomain M),
         K.carrier = Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ r+s} ∧
@@ -144,8 +144,8 @@ theorem exists_spatial_cap_frontier_of_window_metric_close
   · have hR : r+s < r+eps⁻¹ := by linarith only [hs.2]
     have hRD : r+eps⁻¹ < D := (lt_add_one _).trans_le hfit
     have hnorm : ∀ x : standardCapWindow D, ‖x.val‖ ≤ r+eps⁻¹ →
-        metricDerivNorm 0 g (metric.restrictOpen (standardCapWindow D))
-          (metric.restrictOpen (standardCapWindow D)) x ≤ 1 := by
+        metricDerivNorm 0 g (StandardCap.metric.restrictOpen (standardCapWindow D))
+          (StandardCap.metric.restrictOpen (standardCapWindow D)) x ≤ 1 := by
       intro x hx
       have hh := metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hclose (Nat.zero_le _) hx
       exact hh.le.trans (hηsmall.trans (by norm_num))
@@ -164,8 +164,8 @@ theorem eventually_spatial_cap_frontier_of_metric_cp_convergence
     (N : ℕ) (hN : ⌈eps⁻¹⌉₊ ≤ N)
     (g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D))
     (hconv : MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹} N g
-      (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)))
+      (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)))
     (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
     [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
     (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n))
@@ -213,8 +213,8 @@ theorem eventually_spatial_cap_frontier_of_metric_cp_convergence
   refine Filter.eventually_atTop.mpr ⟨n₀, ?_⟩
   intro n hn
   have hclose : metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹}
-      ⌈eps⁻¹⌉₊ (g n) (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η := by
+      ⌈eps⁻¹⌉₊ (g n) (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η := by
     apply (metricDerivENormSupOn_mono (subset_refl _) hN (g n) _ _).trans_lt
     rw [metricDerivENormSupOn_eq_ofReal_of_isCompact hK]
     exact (ENNReal.ofReal_lt_ofReal_iff hη).mpr (hn₀ n hn)
@@ -239,8 +239,8 @@ theorem eventually_spatial_cap_frontier_with_ball_of_metric_cp_convergence
     (N : ℕ) (hN : ⌈eps⁻¹⌉₊ ≤ N)
     (g : ℕ → SmoothRiemannianMetric ThreeSpaceModel (standardCapWindow D))
     (hconv : MetricCPConvergenceOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹} N g
-      (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)))
+      (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)))
     (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
     [∀ n, IsManifold ThreeSpaceModel ∞ (P n)] [∀ n, T2Space (P n)]
     (h : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (P n))
@@ -291,14 +291,14 @@ theorem eventually_spatial_cap_frontier_with_ball_of_metric_cp_convergence
     Filter.eventually_ge_atTop n₀] with n hn hnlarge
   obtain ⟨p,z,hp,hz,nk,K,hcarrier,hcap,hzero,hmarks,hmap,hfront,hemb,hside,hsc,hball⟩ := hn
   have hclose : metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹}
-      N (g n) (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal (min (1 / 2) η) := by
+      N (g n) (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal (min (1 / 2) η) := by
     rw [metricDerivENormSupOn_eq_ofReal_of_isCompact hcompact]
     exact (ENNReal.ofReal_lt_ofReal_iff (lt_min (by norm_num) hη)).mpr (hn₀ n hnlarge)
   have hquad := hclose.trans_le (ENNReal.ofReal_le_ofReal (min_le_left (1 / 2 : ℝ) η))
   have hclose₂ : metricDerivENormSupOn {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹}
-      2 (g n) (metric.restrictOpen (standardCapWindow D))
-      (metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η := by
+      2 (g n) (StandardCap.metric.restrictOpen (standardCapWindow D))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) < ENNReal.ofReal η := by
     exact (metricDerivENormSupOn_mono (subset_refl _) htwo (g n) _ _).trans_lt
       (hclose.trans_le (ENNReal.ofReal_le_ofReal (min_le_right (1 / 2 : ℝ) η)))
   have himage : Φ n '' {x : standardCapWindow D | ‖x.val‖ < r} ⊆ interior K.carrier := by
@@ -319,16 +319,16 @@ theorem eventually_spatial_cap_frontier_with_ball_of_metric_cp_convergence
     le_rfl (Φ n) (hΦ n) (hinj n) ?_ ?_ x (by linarith) (Φ n x) ?_ ?_
   · intro y hy v
     have hb := inner_bounds_of_metricDerivENormSupOn_lt
-      (metric.restrictOpen (standardCapWindow D)) (g n) hquad
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) (g n) hquad
       (show ‖y.val‖ ≤ r+eps⁻¹ by linarith) v
     simp only [SmoothRiemannianMetric.restrictOpen_inner, hmetric n] at hb
-    linarith only [hb.1, hb.2, metric_inner_self_nonneg metric y.val v]
+    linarith only [hb.1, hb.2, metric_inner_self_nonneg StandardCap.metric y.val v]
   · intro y hy v
     have hb := inner_bounds_of_metricDerivENormSupOn_lt
-      (metric.restrictOpen (standardCapWindow D)) (g n) hquad
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) (g n) hquad
       (show ‖y.val‖ ≤ r+eps⁻¹ by linarith) v
     simp only [SmoothRiemannianMetric.restrictOpen_inner, hmetric n] at hb
-    linarith only [hb.1, hb.2, metric_inner_self_nonneg metric y.val v]
+    linarith only [hb.1, hb.2, metric_inner_self_nonneg StandardCap.metric y.val v]
   · simp only [riemannianEDistOf_self, ENNReal.ofReal_zero, le_refl]
   · linarith
 
@@ -348,7 +348,7 @@ theorem eventually_spatial_cap_of_rescaled_window_convergence
     (N : ℕ) (hN : ⌈eps⁻¹⌉₊ ≤ N)
     (g : ℕ → SmoothRiemannianMetric ThreeModel (standardCapWindow D))
     (hconv : MetricCPConvergenceOn {y : standardCapWindow D | ‖y.val‖ ≤ r+eps⁻¹} N g
-      (metric.restrictOpen (standardCapWindow D)) (metric.restrictOpen (standardCapWindow D)))
+      (StandardCap.metric.restrictOpen (standardCapWindow D)) (StandardCap.metric.restrictOpen (standardCapWindow D)))
     (P : ℕ → Type u) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ThreeSpace (P n)]
     [∀ n, IsManifold ThreeModel ∞ (P n)] [∀ n, T2Space (P n)]
     (h : ∀ n, SmoothRiemannianMetric ThreeModel (P n)) (q : ℕ → ℝ) (hq : ∀ n, 0 < q n)

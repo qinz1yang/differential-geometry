@@ -267,61 +267,61 @@ theorem isEmbedding_neckCoreInclusion : Topology.IsEmbedding neckCoreInclusion :
     isCompact_iff_compactSpace.mp isClosed_core.isCompact
   exact (continuous_neckCoreInclusion.isClosedEmbedding injective_neckCoreInclusion).isEmbedding
 
-private theorem norm_le_one_of_mem_closedBall (v : ThreeBall) : ‖(v : ThreeSpace)‖ ≤ 1 := by
+private theorem norm_le_one_of_mem_closedBall (v : Topology.Manifold.ThreeBall) : ‖(v : ThreeSpace)‖ ≤ 1 := by
   have h := v.2
   rwa [Metric.mem_closedBall, dist_eq_norm, sub_zero] at h
 
-private theorem mem_threeBall_of_norm_le {v : ThreeSpace} (h : ‖v‖ ≤ 1) : v ∈ ThreeBall := by
+private theorem mem_threeBall_of_norm_le {v : ThreeSpace} (h : ‖v‖ ≤ 1) : v ∈ Topology.Manifold.ThreeBall := by
   rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
   exact h
 
 def capRadius : ℝ := Real.sqrt (5 / 3)
 
-def capW (v : ThreeBall) : NeckE3 := capRadius • (v : ThreeSpace)
+def capW (v : Topology.Manifold.ThreeBall) : NeckE3 := capRadius • (v : ThreeSpace)
 
-def capDen (v : ThreeBall) : ℝ := 1 + ‖capW v‖ ^ 2
+def capDen (v : Topology.Manifold.ThreeBall) : ℝ := 1 + ‖capW v‖ ^ 2
 
-def capU (v : ThreeBall) : NeckE3 := (2 / capDen v) • capW v
+def capU (v : Topology.Manifold.ThreeBall) : NeckE3 := (2 / capDen v) • capW v
 
-def capC (v : ThreeBall) : ℝ := (1 - ‖capW v‖ ^ 2) / capDen v
+def capC (v : Topology.Manifold.ThreeBall) : ℝ := (1 - ‖capW v‖ ^ 2) / capDen v
 
 private theorem capRadius_sq : capRadius ^ 2 = 5 / 3 := by
   rw [capRadius, Real.sq_sqrt (by norm_num)]
 
 private theorem capRadius_pos : 0 < capRadius := Real.sqrt_pos.mpr (by norm_num)
 
-private theorem norm_capW_sq (v : ThreeBall) :
+private theorem norm_capW_sq (v : Topology.Manifold.ThreeBall) :
     ‖capW v‖ ^ 2 = 5 / 3 * ‖(v : ThreeSpace)‖ ^ 2 := by
   rw [capW, norm_smul, mul_pow, capRadius, Real.norm_of_nonneg (Real.sqrt_nonneg _),
     Real.sq_sqrt (by norm_num)]
 
-private theorem norm_capW_sq_le (v : ThreeBall) : ‖capW v‖ ^ 2 ≤ 5 / 3 := by
+private theorem norm_capW_sq_le (v : Topology.Manifold.ThreeBall) : ‖capW v‖ ^ 2 ≤ 5 / 3 := by
   rw [norm_capW_sq]
   nlinarith [norm_nonneg (v : ThreeSpace), norm_le_one_of_mem_closedBall v]
 
-private theorem capDen_pos (v : ThreeBall) : 0 < capDen v := by
+private theorem capDen_pos (v : Topology.Manifold.ThreeBall) : 0 < capDen v := by
   rw [capDen]
   positivity
 
-private theorem capDen_ne_zero (v : ThreeBall) : capDen v ≠ 0 := ne_of_gt (capDen_pos v)
+private theorem capDen_ne_zero (v : Topology.Manifold.ThreeBall) : capDen v ≠ 0 := ne_of_gt (capDen_pos v)
 
-private theorem norm_capU_sq (v : ThreeBall) :
+private theorem norm_capU_sq (v : Topology.Manifold.ThreeBall) :
     ‖capU v‖ ^ 2 = 4 * ‖capW v‖ ^ 2 / capDen v ^ 2 := by
   rw [capU, norm_smul, mul_pow,
     Real.norm_of_nonneg (le_of_lt (div_pos (by norm_num) (capDen_pos v)))]
   ring
 
-private theorem norm_capU_sq_add_capC_sq (v : ThreeBall) :
+private theorem norm_capU_sq_add_capC_sq (v : Topology.Manifold.ThreeBall) :
     ‖capU v‖ ^ 2 + capC v ^ 2 = 1 := by
   rw [norm_capU_sq, capC, div_pow, capDen]
   field_simp
   ring
 
-private theorem capC_lower (v : ThreeBall) : -(1 / 4) ≤ capC v := by
+private theorem capC_lower (v : Topology.Manifold.ThreeBall) : -(1 / 4) ≤ capC v := by
   rw [capC, le_div_iff₀ (capDen_pos v), capDen]
   nlinarith [norm_capW_sq_le v]
 
-private theorem capC_le_one (v : ThreeBall) : capC v ≤ 1 := by
+private theorem capC_le_one (v : Topology.Manifold.ThreeBall) : capC v ≤ 1 := by
   rw [capC, div_le_iff₀ (capDen_pos v), capDen]
   nlinarith [sq_nonneg ‖capW v‖]
 
@@ -329,11 +329,11 @@ private theorem sum_ofLp_sq_eq_norm_sq (u : NeckE3) :
     (∑ i : Fin 3, (u.ofLp i) ^ 2) = ‖u‖ ^ 2 := by
   simpa [Real.norm_eq_abs, sq_abs] using (EuclideanSpace.norm_sq_eq u).symm
 
-def capPoint (side : Bool) (v : ThreeBall) : NeckE4 :=
+def capPoint (side : Bool) (v : Topology.Manifold.ThreeBall) : NeckE4 :=
   WithLp.toLp 2 (snocR (fun i : Fin 3 => (capU v).ofLp i)
     (if side then -capC v else capC v))
 
-private theorem norm_capPoint (side : Bool) (v : ThreeBall) : ‖capPoint side v‖ = 1 := by
+private theorem norm_capPoint (side : Bool) (v : Topology.Manifold.ThreeBall) : ‖capPoint side v‖ = 1 := by
   have h2 : ‖capPoint side v‖ ^ 2 =
       ‖capU v‖ ^ 2 + (if side then -capC v else capC v) ^ 2 := by
     rw [EuclideanSpace.norm_sq_eq]
@@ -351,37 +351,37 @@ private theorem norm_capPoint (side : Bool) (v : ThreeBall) : ‖capPoint side v
   rw [h3, norm_capU_sq_add_capC_sq v] at h2
   nlinarith [norm_nonneg (capPoint side v)]
 
-def standardNeckCapFun (side : Bool) (v : ThreeBall) : Sphere 3 :=
+def standardNeckCapFun (side : Bool) (v : Topology.Manifold.ThreeBall) : Sphere 3 :=
   ⟨capPoint side v, by
     rw [Metric.mem_sphere, dist_eq_norm, sub_zero]
     exact norm_capPoint side v⟩
 
-private theorem continuous_capW : Continuous fun v : ThreeBall => capW v := by
-  have h : (fun v : ThreeBall => capW v) = fun v : ThreeBall => capRadius • (v : ThreeSpace) := by
+private theorem continuous_capW : Continuous fun v : Topology.Manifold.ThreeBall => capW v := by
+  have h : (fun v : Topology.Manifold.ThreeBall => capW v) = fun v : Topology.Manifold.ThreeBall => capRadius • (v : ThreeSpace) := by
     funext v
     rw [capW]
   rw [h]
-  exact (continuous_const : Continuous fun _ : ThreeBall => capRadius).smul continuous_subtype_val
+  exact (continuous_const : Continuous fun _ : Topology.Manifold.ThreeBall => capRadius).smul continuous_subtype_val
 
-private theorem continuous_capDen : Continuous fun v : ThreeBall => capDen v := by
-  have h : (fun v : ThreeBall => capDen v) = fun v : ThreeBall => 1 + ‖capW v‖ ^ 2 := by
+private theorem continuous_capDen : Continuous fun v : Topology.Manifold.ThreeBall => capDen v := by
+  have h : (fun v : Topology.Manifold.ThreeBall => capDen v) = fun v : Topology.Manifold.ThreeBall => 1 + ‖capW v‖ ^ 2 := by
     funext v
     rw [capDen]
   rw [h]
-  exact (continuous_const : Continuous fun _ : ThreeBall => (1 : ℝ)).add
+  exact (continuous_const : Continuous fun _ : Topology.Manifold.ThreeBall => (1 : ℝ)).add
     ((continuous_norm.comp continuous_capW).pow 2)
 
 private theorem continuous_capU_coord (i : Fin 3) :
-    Continuous fun v : ThreeBall => (capU v).ofLp i := by
-  have h : (fun v : ThreeBall => (capU v).ofLp i) =
-      fun v : ThreeBall => (2 / capDen v) * (capW v).ofLp i := by
+    Continuous fun v : Topology.Manifold.ThreeBall => (capU v).ofLp i := by
+  have h : (fun v : Topology.Manifold.ThreeBall => (capU v).ofLp i) =
+      fun v : Topology.Manifold.ThreeBall => (2 / capDen v) * (capW v).ofLp i := by
     funext v
     rw [capU]
     rfl
   rw [h]
-  have hw : Continuous fun v : ThreeBall => (capW v).ofLp i := by
-    have h2 : (fun v : ThreeBall => (capW v).ofLp i) =
-        fun v : ThreeBall => capRadius * ((v : ThreeSpace).ofLp i) := by
+  have hw : Continuous fun v : Topology.Manifold.ThreeBall => (capW v).ofLp i := by
+    have h2 : (fun v : Topology.Manifold.ThreeBall => (capW v).ofLp i) =
+        fun v : Topology.Manifold.ThreeBall => capRadius * ((v : ThreeSpace).ofLp i) := by
       funext v
       rw [capW]
       rfl
@@ -389,18 +389,18 @@ private theorem continuous_capU_coord (i : Fin 3) :
     fun_prop
   exact (continuous_const.div continuous_capDen (fun v => capDen_ne_zero v)).mul hw
 
-private theorem continuous_capC : Continuous fun v : ThreeBall => capC v := by
-  have h : (fun v : ThreeBall => capC v) =
-      fun v : ThreeBall => (1 - ‖capW v‖ ^ 2) / capDen v := by
+private theorem continuous_capC : Continuous fun v : Topology.Manifold.ThreeBall => capC v := by
+  have h : (fun v : Topology.Manifold.ThreeBall => capC v) =
+      fun v : Topology.Manifold.ThreeBall => (1 - ‖capW v‖ ^ 2) / capDen v := by
     funext v
     rw [capC]
   rw [h]
-  exact ((continuous_const : Continuous fun _ : ThreeBall => (1 : ℝ)).sub
+  exact ((continuous_const : Continuous fun _ : Topology.Manifold.ThreeBall => (1 : ℝ)).sub
     ((continuous_norm.comp continuous_capW).pow 2)).div
     continuous_capDen (fun v => capDen_ne_zero v)
 
 theorem continuous_capPoint (side : Bool) : Continuous (capPoint side) := by
-  have h : capPoint side = fun v : ThreeBall =>
+  have h : capPoint side = fun v : Topology.Manifold.ThreeBall =>
       WithLp.toLp 2 (snocR (fun i : Fin 3 => (capU v).ofLp i)
         (if side then -capC v else capC v)) := by
     funext v
@@ -417,38 +417,38 @@ theorem continuous_capPoint (side : Bool) : Continuous (capPoint side) := by
     · simp only [ite_true]
       exact continuous_capC.neg
 
-def standardNeckCap (side : Bool) : C(ThreeBall, Sphere 3) :=
+def standardNeckCap (side : Bool) : C(Topology.Manifold.ThreeBall, Sphere 3) :=
   ⟨standardNeckCapFun side, (continuous_capPoint side).subtype_mk _⟩
 
-private theorem standardNeckCap_apply (side : Bool) (v : ThreeBall) :
+private theorem standardNeckCap_apply (side : Bool) (v : Topology.Manifold.ThreeBall) :
     standardNeckCap side v = standardNeckCapFun side v := rfl
 
 private def capSign (side : Bool) : ℝ := if side then -1 else 1
 
-private theorem capPoint_lastCoord (side : Bool) (v : ThreeBall) :
+private theorem capPoint_lastCoord (side : Bool) (v : Topology.Manifold.ThreeBall) :
     (capPoint side v).ofLp (Fin.last 3) = capSign side * capC v := by
   rw [capPoint, toLp_snocR_ofLp_last]
   cases side <;> simp [capSign]
 
-private theorem neckLastCoord_standardNeckCapFun (side : Bool) (v : ThreeBall) :
+private theorem neckLastCoord_standardNeckCapFun (side : Bool) (v : Topology.Manifold.ThreeBall) :
     neckLastCoord (standardNeckCapFun side v) = capSign side * capC v := by
   change (capPoint side v).ofLp (Fin.last 3) = capSign side * capC v
   exact capPoint_lastCoord side v
 
-private theorem capU_eq_of_capPoint_eq {side : Bool} {v w : ThreeBall}
+private theorem capU_eq_of_capPoint_eq {side : Bool} {v w : Topology.Manifold.ThreeBall}
     (h : capPoint side v = capPoint side w) : capU v = capU w := by
   apply WithLp.ofLp_injective 2
   funext i
   have h' := congrArg (fun p : NeckE4 => p.ofLp i.castSucc) h
   simpa only [capPoint, toLp_snocR_ofLp_castSucc] using h'
 
-private theorem capC_eq_of_capPoint_eq {side : Bool} {v w : ThreeBall}
+private theorem capC_eq_of_capPoint_eq {side : Bool} {v w : Topology.Manifold.ThreeBall}
     (h : capPoint side v = capPoint side w) : capC v = capC w := by
   have h' := congrArg (fun p : NeckE4 => p.ofLp (Fin.last 3)) h
   rw [capPoint_lastCoord, capPoint_lastCoord] at h'
   exact mul_left_cancel₀ (by cases side <;> simp [capSign]) h'
 
-private theorem norm_capW_sq_eq_of_capC_eq {v w : ThreeBall} (h : capC v = capC w) :
+private theorem norm_capW_sq_eq_of_capC_eq {v w : Topology.Manifold.ThreeBall} (h : capC v = capC w) :
     ‖capW v‖ ^ 2 = ‖capW w‖ ^ 2 := by
   have h1 : (0 : ℝ) < 1 + ‖capW v‖ ^ 2 := by positivity
   have h2 : (0 : ℝ) < 1 + ‖capW w‖ ^ 2 := by positivity
@@ -484,9 +484,9 @@ private theorem injective_standardNeckCapFun (side : Bool) :
 
 private theorem isEmbedding_standardNeckCapFun (side : Bool) :
     Topology.IsEmbedding (standardNeckCapFun side) := by
-  have hc : CompactSpace ThreeBall := isCompact_iff_compactSpace.mp (isCompact_closedBall 0 1)
+  have hc : CompactSpace Topology.Manifold.ThreeBall := isCompact_iff_compactSpace.mp (isCompact_closedBall 0 1)
   have hcont : Continuous (standardNeckCapFun side) :=
-    show Continuous fun v : ThreeBall => (⟨capPoint side v, _⟩ : Sphere 3) from
+    show Continuous fun v : Topology.Manifold.ThreeBall => (⟨capPoint side v, _⟩ : Sphere 3) from
       (continuous_capPoint side).subtype_mk _
   exact (hcont.isClosedEmbedding (injective_standardNeckCapFun side)).isEmbedding
 
@@ -499,7 +499,7 @@ private theorem capSign_sq (side : Bool) : capSign side ^ 2 = 1 := by
 private theorem capSign_ne_zero (side : Bool) : capSign side ≠ 0 := by
   cases side <;> norm_num [capSign]
 
-private theorem capSign_eq_lastCoord (side : Bool) (v : ThreeBall) :
+private theorem capSign_eq_lastCoord (side : Bool) (v : Topology.Manifold.ThreeBall) :
     (if side then -capC v else capC v) = capSign side * capC v := by
   cases side <;> simp [capSign]
 
@@ -515,7 +515,7 @@ private theorem self_toLp_snocR (z : Sphere 3) :
 
 private theorem exists_standardNeckCapFun_eq (side : Bool) {z : Sphere 3}
     (hz : -(1 / 4) ≤ capSign side * neckLastCoord z) :
-    ∃ v : ThreeBall, standardNeckCapFun side v = z := by
+    ∃ v : Topology.Manifold.ThreeBall, standardNeckCapFun side v = z := by
   set s : ℝ := capSign side with hsdef
   set c : ℝ := neckLastCoord z with hcdef
   set t : ℝ := s * c with htdef
@@ -567,7 +567,7 @@ private theorem exists_standardNeckCapFun_eq (side : Bool) {z : Sphere 3}
   have hcr : 1 ≤ capRadius := by
     rw [capRadius, Real.one_le_sqrt]
     norm_num
-  set v : ThreeBall :=
+  set v : Topology.Manifold.ThreeBall :=
     ⟨capRadius⁻¹ • (((1 + r) / 2 : ℝ) • neckInitCoord z),
       mem_threeBall_of_norm_le (by
         rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (le_of_lt capRadius_pos))]
@@ -638,7 +638,7 @@ private theorem neckLastCoord_coreBoundarySphere (b : standardNeckTubeSystem.Bou
   exact tubeMap_lastCoord (y, TubeSystem.boundaryLevel b.2)
 
 private theorem norm_sphereToThreeBall (y : Sphere 2) :
-    ‖(sphereToThreeBall y : ThreeSpace)‖ = 1 := by
+    ‖(Topology.Manifold.sphereToThreeBall y : ThreeSpace)‖ = 1 := by
   have h := y.2
   rwa [Metric.mem_sphere, dist_eq_norm, sub_zero] at h
 
@@ -650,16 +650,16 @@ private theorem ofLp_smul_apply (c : ℝ) (x : NeckE3) (j : Fin 3) :
     (c • x).ofLp j = c * x.ofLp j := rfl
 
 private theorem capW_sphereToThreeBall (y : Sphere 2) :
-    capW (sphereToThreeBall y) = capRadius • (y : ThreeSpace) := rfl
+    capW (Topology.Manifold.sphereToThreeBall y) = capRadius • (y : ThreeSpace) := rfl
 
 private theorem norm_capW_sphereToThreeBall (y : Sphere 2) :
-    ‖capW (sphereToThreeBall y)‖ ^ 2 = 5 / 3 := by
+    ‖capW (Topology.Manifold.sphereToThreeBall y)‖ ^ 2 = 5 / 3 := by
   rw [capW_sphereToThreeBall, norm_smul, mul_pow,
     Real.norm_of_nonneg (le_of_lt capRadius_pos), capRadius_sq, norm_coe_sphereTwo]
   ring
 
 private theorem capC_sphereToThreeBall (y : Sphere 2) :
-    capC (sphereToThreeBall y) = -(1 / 4) := by
+    capC (Topology.Manifold.sphereToThreeBall y) = -(1 / 4) := by
   rw [capC, capDen, norm_capW_sphereToThreeBall]
   norm_num
 
@@ -672,28 +672,28 @@ private theorem three_quarters_capRadius : (3 / 4) * capRadius = Real.sqrt (15 /
     Real.sqrt_sq (by positivity)]
 
 private theorem capU_sphereToThreeBall (y : Sphere 2) :
-    capU (sphereToThreeBall y) = Real.sqrt (15 / 16) • (y : ThreeSpace) := by
+    capU (Topology.Manifold.sphereToThreeBall y) = Real.sqrt (15 / 16) • (y : ThreeSpace) := by
   have hcoef : 2 / (1 + 5 / 3 : ℝ) = 3 / 4 := by norm_num
   rw [capU, capW_sphereToThreeBall, capDen, norm_capW_sphereToThreeBall, hcoef,
     smul_smul, three_quarters_capRadius]
 
 private theorem standardNeckCapFun_sphereToThreeBall (side : Bool) (y : Sphere 2) :
-    standardNeckCapFun side (sphereToThreeBall y) =
+    standardNeckCapFun side (Topology.Manifold.sphereToThreeBall y) =
       standardNeckTubeFun (y, TubeSystem.boundaryLevel side) := by
   apply Subtype.ext
   apply WithLp.ofLp_injective 2
   funext i
   refine Fin.lastCases ?_ ?_ i
-  · change (capPoint side (sphereToThreeBall y)).ofLp (Fin.last 3) =
+  · change (capPoint side (Topology.Manifold.sphereToThreeBall y)).ofLp (Fin.last 3) =
       (neckPoint y (TubeSystem.boundaryLevel side : ℝ)).ofLp (Fin.last 3)
     rw [capPoint_lastCoord, neckPoint, toLp_snocR_ofLp_last]
-    have h4 : capSign side * capC (sphereToThreeBall y) =
+    have h4 : capSign side * capC (Topology.Manifold.sphereToThreeBall y) =
         (TubeSystem.boundaryLevel side : ℝ) / 4 := by
       rw [capC_sphereToThreeBall]
       cases side <;> norm_num [capSign, TubeSystem.boundaryLevel]
     rw [h4]
   · intro j
-    change (capPoint side (sphereToThreeBall y)).ofLp j.castSucc =
+    change (capPoint side (Topology.Manifold.sphereToThreeBall y)).ofLp j.castSucc =
       (neckPoint y (TubeSystem.boundaryLevel side : ℝ)).ofLp j.castSucc
     rw [capPoint, toLp_snocR_ofLp_castSucc, neckPoint, toLp_snocR_ofLp_castSucc,
       capU_sphereToThreeBall]
@@ -806,16 +806,16 @@ private theorem range_neckCoreInclusion :
         simp only [coreLower, Set.mem_ofPred_eq]
         linarith [hz]), hzx]
 
-def standardNeckCapInl : C(ThreeBall, Sphere 3 ⊕ Sphere 3) :=
+def standardNeckCapInl : C(Topology.Manifold.ThreeBall, Sphere 3 ⊕ Sphere 3) :=
   ⟨fun v => Sum.inl (standardNeckCapFun false v),
     continuous_inl.comp (standardNeckCap false).continuous⟩
 
-def standardNeckCapInr : C(ThreeBall, Sphere 3 ⊕ Sphere 3) :=
+def standardNeckCapInr : C(Topology.Manifold.ThreeBall, Sphere 3 ⊕ Sphere 3) :=
   ⟨fun v => Sum.inr (standardNeckCapFun true v),
     continuous_inr.comp (standardNeckCap true).continuous⟩
 
 def standardNeckCapSum (b : standardNeckTubeSystem.Boundary) :
-    C(ThreeBall, Sphere 3 ⊕ Sphere 3) :=
+    C(Topology.Manifold.ThreeBall, Sphere 3 ⊕ Sphere 3) :=
   if b.2 then standardNeckCapInr else standardNeckCapInl
 
 private theorem standardNeckCapSum_false :
@@ -826,27 +826,27 @@ private theorem standardNeckCapSum_true :
     standardNeckCapSum (PUnit.unit, true) = standardNeckCapInr := by
   simp [standardNeckCapSum]
 
-private theorem standardNeckCapSum_false_apply (v : ThreeBall) :
+private theorem standardNeckCapSum_false_apply (v : Topology.Manifold.ThreeBall) :
     standardNeckCapSum (PUnit.unit, false) v = Sum.inl (standardNeckCapFun false v) := by
   rw [standardNeckCapSum_false]
   rfl
 
-private theorem standardNeckCapSum_true_apply (v : ThreeBall) :
+private theorem standardNeckCapSum_true_apply (v : Topology.Manifold.ThreeBall) :
     standardNeckCapSum (PUnit.unit, true) v = Sum.inr (standardNeckCapFun true v) := by
   rw [standardNeckCapSum_true]
   rfl
 
 private theorem range_standardNeckCapInl :
-    Set.range (standardNeckCapInl : ThreeBall → Sphere 3 ⊕ Sphere 3) =
+    Set.range (standardNeckCapInl : Topology.Manifold.ThreeBall → Sphere 3 ⊕ Sphere 3) =
       Sum.inl '' {z : Sphere 3 | -(1 / 4) ≤ neckLastCoord z} := by
-  have h : (standardNeckCapInl : ThreeBall → Sphere 3 ⊕ Sphere 3) =
+  have h : (standardNeckCapInl : Topology.Manifold.ThreeBall → Sphere 3 ⊕ Sphere 3) =
       Sum.inl ∘ standardNeckCapFun false := rfl
   rw [h, Set.range_comp, range_standardNeckCapFun_false]
 
 private theorem range_standardNeckCapInr :
-    Set.range (standardNeckCapInr : ThreeBall → Sphere 3 ⊕ Sphere 3) =
+    Set.range (standardNeckCapInr : Topology.Manifold.ThreeBall → Sphere 3 ⊕ Sphere 3) =
       Sum.inr '' {z : Sphere 3 | neckLastCoord z ≤ 1 / 4} := by
-  have h : (standardNeckCapInr : ThreeBall → Sphere 3 ⊕ Sphere 3) =
+  have h : (standardNeckCapInr : Topology.Manifold.ThreeBall → Sphere 3 ⊕ Sphere 3) =
       Sum.inr ∘ standardNeckCapFun true := rfl
   rw [h, Set.range_comp, range_standardNeckCapFun_true]
 
@@ -876,12 +876,12 @@ def standardNeckCapping : Capping standardNeckTubeSystem (Sphere 3 ⊕ Sphere 3)
     rintro ⟨a, s⟩ y
     cases a
     cases s
-    · change Sum.inl (standardNeckCapFun false (sphereToThreeBall y)) =
+    · change Sum.inl (standardNeckCapFun false (Topology.Manifold.sphereToThreeBall y)) =
         neckCoreInclusion (standardNeckTubeSystem.coreBoundarySphere (PUnit.unit, false) y)
       rw [standardNeckCapFun_sphereToThreeBall,
         neckCoreInclusion_of_mem_lower (mem_coreLower_coreBoundarySphere_false PUnit.unit y),
         coe_coreBoundarySphere]
-    · change Sum.inr (standardNeckCapFun true (sphereToThreeBall y)) =
+    · change Sum.inr (standardNeckCapFun true (Topology.Manifold.sphereToThreeBall y)) =
         neckCoreInclusion (standardNeckTubeSystem.coreBoundarySphere (PUnit.unit, true) y)
       rw [standardNeckCapFun_sphereToThreeBall,
         neckCoreInclusion_of_not_mem_lower
@@ -937,7 +937,7 @@ def standardNeckCapping : Capping standardNeckTubeSystem (Sphere 3 ⊕ Sphere 3)
           rw [Subtype.ext hy]
         · exact absurd (hv.trans (neckCoreInclusion_of_not_mem_lower hx)) Sum.inl_ne_inr
       · rintro ⟨y, rfl⟩
-        refine ⟨⟨_, rfl⟩, ⟨sphereToThreeBall y, ?_⟩⟩
+        refine ⟨⟨_, rfl⟩, ⟨Topology.Manifold.sphereToThreeBall y, ?_⟩⟩
         simp only [ContinuousMap.coe_mk, ContinuousMap.comp_apply]
         rw [standardNeckCapSum_false_apply, standardNeckCapFun_sphereToThreeBall,
           neckCoreInclusion_of_mem_lower (mem_coreLower_coreBoundarySphere_false PUnit.unit y),
@@ -972,7 +972,7 @@ def standardNeckCapping : Capping standardNeckTubeSystem (Sphere 3 ⊕ Sphere 3)
           simp only [ContinuousMap.coe_mk, ContinuousMap.comp_apply]
           rw [Subtype.ext hy]
       · rintro ⟨y, rfl⟩
-        refine ⟨⟨_, rfl⟩, ⟨sphereToThreeBall y, ?_⟩⟩
+        refine ⟨⟨_, rfl⟩, ⟨Topology.Manifold.sphereToThreeBall y, ?_⟩⟩
         simp only [ContinuousMap.coe_mk, ContinuousMap.comp_apply]
         rw [standardNeckCapSum_true_apply, standardNeckCapFun_sphereToThreeBall,
           neckCoreInclusion_of_not_mem_lower
@@ -1005,14 +1005,14 @@ abbrev standardNeckCutCap :
   nontrivial := Or.inl standardNeckTubeSystem_index_nonempty
 
 theorem standardNeckCutCap_cap_false_mem_range_inl :
-    ∀ y : ThreeBall, standardNeckCutCap.presentation
+    ∀ y : Topology.Manifold.ThreeBall, standardNeckCutCap.presentation
       (standardNeckCutCap.capping.cap (PUnit.unit, false) y) ∈
         Set.range (Sum.inl : Sphere 3 → Sphere 3 ⊕ Sphere 3) := by
   intro y
   exact ⟨standardNeckCapFun false y, (standardNeckCapSum_false_apply y).symm⟩
 
 theorem standardNeckCutCap_cap_true_mem_range_inr :
-    ∀ y : ThreeBall, standardNeckCutCap.presentation
+    ∀ y : Topology.Manifold.ThreeBall, standardNeckCutCap.presentation
       (standardNeckCutCap.capping.cap (PUnit.unit, true) y) ∈
         Set.range (Sum.inr : Sphere 3 → Sphere 3 ⊕ Sphere 3) := by
   intro y
@@ -1070,7 +1070,7 @@ structure StandardNeckCutCapInputs where
   core_inclusion_model : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞
     standardNeckCapping.coreInclusion
   cap_smooth :
-    letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := threeBallChartedSpace
+    letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := threeBallChartedSpace
     ∀ b, IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (standardNeckCapping.cap b)
   core_positive :
     letI : ChartedSpace (EuclideanHalfSpace 3) standardNeckTubeSystem.core :=
@@ -1091,15 +1091,15 @@ structure StandardNeckCutCapInputs where
             (sphereThreeStage.sum sphereThreeStage).orientation.orientation
               (standardNeckCapping.coreInclusion x)
   cap_positive :
-    letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := threeBallChartedSpace
-    letI : IsManifold (𝓡∂ 3) ∞ ThreeBall := threeBall_isManifold
-    ∀ b, ∀ x : ThreeBall, (𝓡∂ 3).IsInteriorPoint x →
+    letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := threeBallChartedSpace
+    letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := threeBall_isManifold
+    ∀ b, ∀ x : Topology.Manifold.ThreeBall, (𝓡∂ 3).IsInteriorPoint x →
     ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-        (Subtype.val : ThreeBall → ThreeSpace) x),
+        (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x),
     ∃ hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel (standardNeckCapping.cap b) x),
       Orientation.map (Fin 3)
         ((LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-          (Subtype.val : ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
+          (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x).toLinearMap hi).symm.trans
           (LinearEquiv.ofBijective
             (mfderiv (𝓡∂ 3) ThreeModel (standardNeckCapping.cap b) x).toLinearMap hj))
         ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =
@@ -1126,8 +1126,8 @@ def standardNeckCutCapTransition (h : StandardNeckCutCapInputs) :
     CutCapTransitionData sphereThreeStage sphereThreeStage sphereThreeStage
       (sphereThreeStage.sum sphereThreeStage) := by
   letI : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-  letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := threeBallChartedSpace
-  letI : IsManifold (𝓡∂ 3) ∞ ThreeBall := threeBall_isManifold
+  letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := threeBallChartedSpace
+  letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := threeBall_isManifold
   letI : ChartedSpace DifferentialGeometry.Manifold.EuclideanHalfSpaceProdModel
       standardNeckCutCap.tubes.core := h.coreChartsModel
   letI : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ standardNeckCutCap.tubes.core := h.coreSmoothModel

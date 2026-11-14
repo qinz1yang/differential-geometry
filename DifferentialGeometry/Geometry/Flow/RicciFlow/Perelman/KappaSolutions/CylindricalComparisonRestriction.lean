@@ -55,7 +55,7 @@ def restrictedCylinderTensor
     (epsilon : ℝ) (A : Tensor0SField (I := ThreeSpaceModel) (M := L.M) (n := ∞) 2) :
     Tensor0SField (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer epsilon) (n := ∞) 2 :=
   restrictOpen0S (I := SpatialNeckCylinderModel) 2 (V := spatialNeckBuffer epsilon)
-    (pullbackTensor02FieldCross e A)
+    (Geometry.Metric.Convergence.pullbackTensor02FieldCross e A)
 
 theorem restrictedCylinderTensor_apply
     {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)}
@@ -64,9 +64,9 @@ theorem restrictedCylinderTensor_apply
     (x : spatialNeckBuffer epsilon) (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x) :
     restrictedCylinderTensor e epsilon A x v = A (e x)
       (fun j => mfderiv SpatialNeckCylinderModel ThreeSpaceModel e (x : SpatialNeckCylinder) (v j)) :=
-  (restrictOpenTensor02Field_apply (spatialNeckBuffer epsilon)
-    (pullbackTensor02FieldCross e A) x v).trans
-      (pullbackTensor02FieldCross_apply e A (x : SpatialNeckCylinder) v)
+  (Geometry.Metric.Convergence.restrictOpenTensor02Field_apply (spatialNeckBuffer epsilon)
+    (Geometry.Metric.Convergence.pullbackTensor02FieldCross e A) x v).trans
+      (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply e A (x : SpatialNeckCylinder) v)
 
 theorem restrictedCylinderTensor_norm
     {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)}
@@ -80,14 +80,14 @@ theorem restrictedCylinderTensor_norm
           (spatialNeckBuffer epsilon)) x =
       tensor02CovDerivNormWith a A g g (e x) := by
   calc
-    _ = tensor02CovDerivNormWith a (pullbackTensor02FieldCross e A)
+    _ = tensor02CovDerivNormWith a (Geometry.Metric.Convergence.pullbackTensor02FieldCross e A)
         (DifferentialGeometry.Diffeomorph.pullbackMetricCross g e)
         (DifferentialGeometry.Diffeomorph.pullbackMetricCross g e)
         (x : SpatialNeckCylinder) := by
       unfold restrictedCylinderTensor
-      apply tensor02CovDerivNormWith_restrictOpen0S
+      apply Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S
     _ = _ := by
-      apply tensor02CovDerivNormWith_pullbackTensor02FieldCross
+      apply Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross
 
 def backwardMetricComparisonCylindricalRestriction
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)

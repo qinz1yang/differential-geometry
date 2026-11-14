@@ -62,20 +62,20 @@ theorem exists_spatial_neck_closed_ball_frontier
     {eps r : ℝ} (heps : 0 < eps) (hepssmall : eps < 1 / 11)
     (hr : transitionEnd + eps⁻¹ + 1 < r) {s : ℝ}
     (hs : s ∈ Ioo (-eps⁻¹) eps⁻¹) :
-    ∃ nk : SpatialNeck metric eps (r • (spherePoint : ThreeSpace)),
+    ∃ nk : SpatialNeck StandardCap.metric eps (r • (spherePoint : ThreeSpace)),
       (∀ z : neckBuffer eps, nk.map z.val = (r + z.val.2) • (z.val.1 : ThreeSpace)) ∧
       ∃ K : CompactDomain ThreeSpace,
         K.carrier = Metric.closedBall (0 : ThreeSpace) (r+s) ∧ Nonempty (CapCore K.carrier) ∧
         (0 : ThreeSpace) ∈ interior K.carrier ∧
         frontier K.carrier = range (fun q : Sphere 2 => nk.map (q,s)) ∧
         IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ (fun q : Sphere 2 => nk.map (q,s)) ∧
-        (∀ z ∈ frontier K.carrier, metricScalarAt metric z = 1) ∧
+        (∀ z ∈ frontier K.carrier, metricScalarAt StandardCap.metric z = 1) ∧
         (∀ q : Sphere 2, ∀ t : ℝ, s+t ∈ Ioo (-eps⁻¹) eps⁻¹ →
           (nk.map (q,s+t) ∈ K.carrier ↔ t ≤ 0)) ∧
-        (∀ z ∈ K.carrier, riemannianEDistOf metric 0 z ≤ ENNReal.ofReal (r+s)) := by
+        (∀ z ∈ K.carrier, riemannianEDistOf StandardCap.metric 0 z ≤ ENNReal.ofReal (r+s)) := by
   let d := endNeckDatum r eps heps (hepssmall.trans (by norm_num)) hr ⌈eps⁻¹⌉₊ true
   obtain ⟨nk,hmark,hmap⟩ := d.toNormalizedNeck.exists_spatialNeck le_rfl hepssmall le_rfl
-  change SpatialNeck metric eps (r • (spherePoint : ThreeSpace)) at nk
+  change SpatialNeck StandardCap.metric eps (r • (spherePoint : ThreeSpace)) at nk
   have hmap' (z : neckBuffer eps) : nk.map z.val = (r+z.val.2) • (z.val.1 : ThreeSpace) := by
     exact (hmap z).trans (endNeckMap_apply r eps z)
   have hlevel (q : Sphere 2) (v : ℝ) (hv : v ∈ Ioo (-eps⁻¹) eps⁻¹) :
@@ -109,7 +109,7 @@ theorem exists_spatial_neck_closed_ball_frontier
   · exact nk.isSmoothEmbedding_level (abs_lt.mpr hs)
   · intro z hz
     rw [hK,frontier_closedBall _ hrs.ne'] at hz
-    apply metricScalarAt_cylindrical
+    apply StandardCap.metricScalarAt_cylindrical
     have hn : ‖z‖ = r+s := by simpa only [Metric.mem_sphere,dist_zero_right] using hz
     rw [hn]
     linarith [hs.1]
@@ -124,7 +124,7 @@ theorem exists_spatial_neck_closed_ball_frontier
   · intro z hz
     rw [hK] at hz
     have hn : ‖z‖ ≤ r+s := by simpa only [Metric.mem_closedBall,dist_zero_right] using hz
-    rw [show riemannianEDistOf metric 0 z = ENNReal.ofReal ‖z‖ from edist_zero z]
+    rw [show riemannianEDistOf StandardCap.metric 0 z = ENNReal.ofReal ‖z‖ from StandardCap.edist_zero z]
     exact ENNReal.ofReal_le_ofReal hn
 
 end DifferentialGeometry.RicciFlow.StandardCap

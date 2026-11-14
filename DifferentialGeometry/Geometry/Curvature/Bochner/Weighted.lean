@@ -51,7 +51,6 @@ open DifferentialGeometry.Analysis.Integration
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Entropy
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false

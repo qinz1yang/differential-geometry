@@ -22,11 +22,11 @@ namespace ComparisonSupport
 
 theorem rfs_collapse_degree_of_localTerminalEDistComparison
     (Kc : (c' : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c')
-    (a : IntegralHomology (G.Parent c).Carrier 3) (b : IntegralHomology (G.Child c).Carrier 3)
+    (a : Topology.IntegralHomology (G.Parent c).Carrier 3) (b : Topology.IntegralHomology (G.Child c).Carrier 3)
     {k : ℤ} (hcollapse : G.LocalTerminalEDistComparison Kc)
-    (hmap : integralHomologyMap 3 (Kc c).canonicalWholeParentMap a = k • b)
-    (hgen : ∃ φ : IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
-      φ (integralHomologyMap 3 (Kc c).canonicalWholeParentMap a) = 1)
+    (hmap : Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap a = k • b)
+    (hgen : ∃ φ : Topology.IntegralHomology (G.Child c).Carrier 3 →ₗ[ℤ] ℤ,
+      φ (Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap a) = 1)
     (hk : 0 < k) :
     (Kc c).LocalTerminalLengthControl (Kc c).canonicalWholeParentMap ∧
     (∀ x ∉ (Kc c).support.region, ∃ U ∈ 𝓝 x, ∀ y ∈ U,
@@ -34,7 +34,7 @@ theorem rfs_collapse_degree_of_localTerminalEDistComparison
     (∀ x : G.transition.ChildCore c,
       (Kc c).canonicalWholeParentMap (G.transition.childCoreIntoParent c x) =
         G.transition.childCoreInclusion c x) ∧
-    integralHomologyMap 3 (Kc c).canonicalWholeParentMap a = b ∧
+    Topology.integralHomologyMap 3 (Kc c).canonicalWholeParentMap a = b ∧
     Function.Surjective (Kc c).canonicalWholeParentMap :=
   (Kc c).rfs_collapse_degree_of_localTerminalDistanceControl_and_class_generator a b
     (localTerminalDistanceControl_of_localTerminalEDistComparison Kc hcollapse) hmap hgen hk

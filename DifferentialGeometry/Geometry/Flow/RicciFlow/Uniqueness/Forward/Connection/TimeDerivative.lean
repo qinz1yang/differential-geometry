@@ -101,7 +101,7 @@ theorem connectionDifferenceLow_hasDerivAt
   let Fdot : TangentSpace I x := (Adot x (v 1)) (v 0)
   have hF : HasDerivAt F Fdot t := hA (v 0) (v 1)
   let h : TangentSpace I x →L[Real] TangentSpace I x →L[Real] Real :=
-    (-2 : Real) • DifferentialGeometry.PDE.RicciFlow.tensor0SCurryTwo
+    (-2 : Real) • Geometry.Metric.Family.tensor0SCurryTwo
       (metricRicciAt (I := I) (g₁ t) x)
   have hPDE' : ∀ X Y : TangentSpace I x,
       HasDerivAt (fun r : Real => (g₁ r).inner x X Y) (h X Y) t := by
@@ -110,16 +110,16 @@ theorem connectionDifferenceLow_hasDerivAt
         (-2 : Real) * metricRicciAt (I := I) (g₁ t) x
           (fun a : Fin 2 => if a = 0 then X else Y) := by
       simp only [h, smul_apply, smul_eq_mul,
-        DifferentialGeometry.PDE.RicciFlow.tensor0SCurryTwo_apply]
+        Geometry.Metric.Family.tensor0SCurryTwo_apply]
     rw [hh]
     exact hPDE₁ X Y
   have hAderiv : HasDerivAt F Fdot t := by
     have hlow : ∀ l : Fin (Module.finrank Real (TangentSpace I x)),
         HasDerivAt (fun r : Real => (g₁ r).inner x (F r) (b l))
           (h (F t) (b l) + (g₁ t).inner x Fdot (b l)) t :=
-      fun l => DifferentialGeometry.PDE.RicciFlow.hasDerivAt_inner_of_hasDerivAt
+      fun l => Geometry.Metric.Family.hasDerivAt_inner_of_hasDerivAt
         (I := I) g₁ b F Fdot h hPDE' hF (b l)
-    have hgen := DifferentialGeometry.PDE.RicciFlow.hasDerivAt_of_inner_basis_hasDerivAt
+    have hgen := Geometry.Metric.Family.hasDerivAt_of_inner_basis_hasDerivAt
       (I := I) g₁ b F
       (fun l => h (F t) (b l) + (g₁ t).inner x Fdot (b l)) h hPDE' hlow
     have hcoef : (fun l => h (F t) (b l) + (g₁ t).inner x Fdot (b l) -
@@ -128,7 +128,7 @@ theorem connectionDifferenceLow_hasDerivAt
       ring
     rw [hcoef, DifferentialGeometry.TensorMetric.raiseAt_lower] at hgen
     exact hgen
-  have hpair := DifferentialGeometry.PDE.RicciFlow.hasDerivAt_inner_of_hasDerivAt
+  have hpair := Geometry.Metric.Family.hasDerivAt_inner_of_hasDerivAt
     (I := I) g₁ b F Fdot h hPDE' hAderiv (v 2)
   have hfun : (fun r : Real =>
         Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) (g₁ r) (g₂ r) x) v) =
@@ -139,7 +139,7 @@ theorem connectionDifferenceLow_hasDerivAt
   convert hpair using 1
   rw [connectionDifferenceDot_apply]
   simp only [h, smul_apply, smul_eq_mul,
-    DifferentialGeometry.PDE.RicciFlow.tensor0SCurryTwo_apply, F, Fdot]
+    Geometry.Metric.Family.tensor0SCurryTwo_apply, F, Fdot]
 
 end
 
@@ -228,7 +228,7 @@ theorem connectionDifferenceVec_hasDerivAt [Finite Idx]
         ((Adot x (b j)) (b i)) t :=
     fun i j => by
       simpa only [Module.Basis.sum_repr] using
-        DifferentialGeometry.PDE.RicciFlow.hasDerivAt_of_basis_repr_hasDerivAt
+        Geometry.Metric.Family.hasDerivAt_of_basis_repr_hasDerivAt
           (I := I) b
           (fun r => CovariantDerivative.difference (metricCov (I := I) (g₁ r))
             (metricCov (I := I) (g₂ r)) x (b j) (b i))

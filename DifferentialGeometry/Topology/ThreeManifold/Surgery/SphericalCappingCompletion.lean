@@ -58,8 +58,8 @@ variable {P Q D N : OrientedThreeStage.{u}}
 noncomputable def capClosedCell (X : SmoothCutCapTransition P Q D N)
     (b : X.trace.tubes.Boundary) :
     C(DifferentialGeometry.Topology.ClosedCell 3, N.Carrier) :=
-  letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := X.ballCharts
-  letI : IsManifold (𝓡∂ 3) ∞ ThreeBall := X.ballSmooth
+  letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := X.ballCharts
+  letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := X.ballSmooth
   ⟨fun z => X.trace.capping.cap b (X.closedCellBallDiffeomorph z),
     (X.trace.capping.cap b).continuous.comp X.closedCellBallDiffeomorph.continuous⟩
 
@@ -71,7 +71,7 @@ theorem range_capClosedCell (X : SmoothCutCapTransition P Q D N)
     (b : X.trace.tubes.Boundary) :
     Set.range (X.capClosedCell b) = Set.range (X.trace.capping.cap b) :=
   Function.Surjective.range_comp (f := (X.closedCellBallDiffeomorph :
-      DifferentialGeometry.Topology.ClosedCell 3 → ThreeBall))
+      DifferentialGeometry.Topology.ClosedCell 3 → Topology.Manifold.ThreeBall))
     X.closedCellBallDiffeomorph.surjective ⇑(X.trace.capping.cap b)
 
 theorem iUnion_range_capClosedCell (X : SmoothCutCapTransition P Q D N) :
@@ -138,8 +138,8 @@ theorem capClosedCell_positive (X : SmoothCutCapTransition P Q D N)
           ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation) =
             (if b.2 then (1 : ℝˣ) else -1) •
               N.orientation.orientation (X.capClosedCell b x) :=
-  letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := X.ballCharts
-  letI : IsManifold (𝓡∂ 3) ∞ ThreeBall := X.ballSmooth
+  letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := X.ballCharts
+  letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := X.ballSmooth
   by
     have hmde : MDifferentiableAt (𝓡∂ 3) (𝓡∂ 3) (⇑X.closedCellBallDiffeomorph) x :=
       X.closedCellBallDiffeomorph.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
@@ -147,7 +147,7 @@ theorem capClosedCell_positive (X : SmoothCutCapTransition P Q D N)
         (X.closedCellBallDiffeomorph x) :=
       (X.cap_smooth b).contMDiff.contMDiffAt.mdifferentiableAt (by simp)
     have hmdψ : MDifferentiableAt (𝓡∂ 3) (𝓡 3)
-        (Subtype.val : ThreeBall → EuclideanSpace ℝ (Fin 3))
+        (Subtype.val : Topology.Manifold.ThreeBall → EuclideanSpace ℝ (Fin 3))
         (X.closedCellBallDiffeomorph x) :=
       X.ball_induced.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
     have hy : (𝓡∂ 3).IsInteriorPoint (X.closedCellBallDiffeomorph x) :=
@@ -164,7 +164,7 @@ theorem capClosedCell_positive (X : SmoothCutCapTransition P Q D N)
         (Subtype.val : DifferentialGeometry.Topology.ClosedCell 3 →
           EuclideanSpace ℝ (Fin 3)) x =
         (mfderiv (𝓡∂ 3) (𝓡 3)
-          (Subtype.val : ThreeBall → EuclideanSpace ℝ (Fin 3))
+          (Subtype.val : Topology.Manifold.ThreeBall → EuclideanSpace ℝ (Fin 3))
           (X.closedCellBallDiffeomorph x)).comp
           (mfderiv (𝓡∂ 3) (𝓡∂ 3) (⇑X.closedCellBallDiffeomorph) x) :=
       mfderiv_comp x hmdψ hmde
@@ -176,7 +176,7 @@ theorem capClosedCell_positive (X : SmoothCutCapTransition P Q D N)
         (Subtype.val : DifferentialGeometry.Topology.ClosedCell 3 →
           EuclideanSpace ℝ (Fin 3)) x).toLinearMap =
         ((mfderiv (𝓡∂ 3) (𝓡 3)
-          (Subtype.val : ThreeBall → EuclideanSpace ℝ (Fin 3))
+          (Subtype.val : Topology.Manifold.ThreeBall → EuclideanSpace ℝ (Fin 3))
           (X.closedCellBallDiffeomorph x)).toLinearMap).comp
           ((mfderiv (𝓡∂ 3) (𝓡∂ 3) (⇑X.closedCellBallDiffeomorph) x).toLinearMap) := by
       rw [hchainVal]
@@ -206,7 +206,7 @@ theorem capClosedCell_positive (X : SmoothCutCapTransition P Q D N)
           EuclideanSpace ℝ (Fin 3)) x).toLinearMap)
       ((mfderiv (𝓡∂ 3) (𝓡 3) (⇑(X.capClosedCell b)) x).toLinearMap)
       ((mfderiv (𝓡∂ 3) (𝓡 3)
-        (Subtype.val : ThreeBall → EuclideanSpace ℝ (Fin 3))
+        (Subtype.val : Topology.Manifold.ThreeBall → EuclideanSpace ℝ (Fin 3))
         (X.closedCellBallDiffeomorph x)).toLinearMap)
       ((mfderiv (𝓡∂ 3) (𝓡 3) (⇑(X.trace.capping.cap b))
         (X.closedCellBallDiffeomorph x)).toLinearMap)

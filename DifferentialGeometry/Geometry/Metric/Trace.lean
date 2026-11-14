@@ -54,12 +54,12 @@ theorem exists_ric_trace
       let cov := leviCivitaConnection (I := I) g
       have hmc : IsMetricCompatible (I := I) cov g := by
         exact leviCivitaConnection_isMetricCompatible (I := I) g
-      have hRm := iterCov_realizes (I := I) g Rm k
+      have hRm := Metric.Convergence.iterCov_realizes (I := I) g Rm k
       have hreindex := totalNabla0SRealizes_domDomCongr (I := I) cov e _ _ hRm
       have htrace := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
         (s := 2 + k) cov g hmc _ _ hreindex
       rw [← he] at htrace
-      have hric := iterCov_realizes (I := I) g
+      have hric := Metric.Convergence.iterCov_realizes (I := I) g
         (metricTraceCovariantFourField (I := I) (M := M) g Rm) k
       have hout := Tensor0SBundle.totalNabla0SRealizes_unique (I := I) hric htrace
       refine ⟨(frontExtendEquiv e).trans (traceNablaShuffle (2 + k)), ?_⟩

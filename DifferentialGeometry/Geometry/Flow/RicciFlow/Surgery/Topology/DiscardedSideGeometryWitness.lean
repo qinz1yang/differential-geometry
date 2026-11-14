@@ -115,8 +115,8 @@ noncomputable def smoothCutCapTransitionOfDiscarded (D : OrientedThreeStage.{u})
     SmoothCutCapTransition (discardedOnlyStage D) emptyStageULift D
       (discardedOnlyStage D) := by
   letI : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-  letI : ChartedSpace (EuclideanHalfSpace 3) ThreeBall := threeBallChartedSpace
-  letI : IsManifold (𝓡∂ 3) ∞ ThreeBall := threeBall_isManifold
+  letI : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := threeBallChartedSpace
+  letI : IsManifold (𝓡∂ 3) ∞ Manifold.ThreeBall := threeBall_isManifold
   letI : ChartedSpace (EuclideanHalfSpace 3) (discardedOnlyTrace D hd).tubes.core :=
     subsetChartedSpace (discardedOnlyTrace D hd).tubes.core (isOpen_discardedOnlyTrace_core D hd)
   letI : IsManifold (𝓡∂ 3) ∞ (discardedOnlyTrace D hd).tubes.core :=

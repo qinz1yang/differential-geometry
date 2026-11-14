@@ -38,7 +38,7 @@ theorem euclideanToLiftedSphereMap_apply
 def cubeSphereUnliftedLoop :
     GenLoop (Fin 3) (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1)
       (liftedSphereMap.{u} 2 (ULift.up (cubeSphereBasepoint 2))) :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (liftedSphereMap.{u} 2)
+  Topology.genLoopPostcompose (liftedSphereMap.{u} 2) _
     (cubeSphereCollapse.{u} 2)
 
 theorem cubeSphereUnliftedLoop_apply (t : Fin 3 → unitInterval) :
@@ -99,7 +99,7 @@ theorem isSphereHomologyGenerator_cubeSphereFundamentalClass_iff_reducedDegreeCo
     IsSphereHomologyGenerator.{0} 2 cubeSphereFundamentalClass.{0} ↔
       IsUnit (cubeSphereReducedDegreeCoordinate cubeSphereFundamentalClass.{0}) := by
   rw [isSphereHomologyGenerator_cubeSphereFundamentalClass_iff_isUnit]
-  exact (isUnit_apply_iff_isUnit_apply_of_linearEquiv cubeSphereReducedDegreeCoordinate
+  exact (Algebra.Module.isUnit_apply_iff_isUnit_apply_of_linearEquiv cubeSphereReducedDegreeCoordinate
     (integralLiftedSphereTopEquiv.{0} 2) cubeSphereFundamentalClass.{0}).symm
 
 theorem isSphereHomologyGenerator_cubeSphereFundamentalClass_iff_unliftedCoordinate_isUnit :

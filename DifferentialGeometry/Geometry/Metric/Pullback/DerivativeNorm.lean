@@ -174,7 +174,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_le_
         (Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real Eip) G -
           Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real Eip) g)
         a z (fun q ↦ e (slots q))| ≤ B
-  have ht := DifferentialGeometry.RicciFlow.iterCovComp_eq_iterCov (I := 𝓘(Real, Eip)) g
+  have ht := Convergence.iterCovComp_eq_iterCov (I := 𝓘(Real, Eip)) g
     (Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) G -
       Tensor0SBundle.metricTensorField (I := 𝓘(Real, Eip)) g)
     frame hframe isOpen_univ a (Set.mem_univ z) slots

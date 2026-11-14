@@ -380,7 +380,7 @@ theorem CanonicalWitness.exists_connected_singleton_cap_reset_with_capCore
   obtain ⟨V, v, neck, hmodel, hV, hWV, hcore, hVU, hfrontV, hmap, houtV, hfresh⟩ :=
     witness.exists_singleton_cap_reset_with_capCore hchart cap hdepth htag oldneck hbeta hclosed
       graph hgraph hsmall hzero hfront hout hnested
-  have hconn := isConnected_interior_of_compact_regular_neck_boundary neck
+  have hconn := Geometry.Neck.isConnected_interior_of_compact_regular_neck_boundary neck
     (by norm_num : |(1 / 2 : ℝ)| ≤ 4) V.compact V.regular_closed hfrontV
   exact ⟨V, v, neck, hmodel, hconn, hV, hWV, hcore, hVU, hfrontV, hmap, houtV, hfresh⟩
 
