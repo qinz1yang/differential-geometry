@@ -97,7 +97,7 @@ theorem hRicC_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   let tI : Icc (0 : ℝ) H.horizon := ⟨t, ht0, htσ.le.trans σ.2.2⟩
   have hatI : a ≤ tI := hat.le
   have htIσ : tI ≤ σ := htσ.le
-  have hact : H.activeStage tI = e.castSucc := activeStage_eq_of_slab H e tI hkt.le hte
+  have hact : H.activeStage tI = e.castSucc := ObservedHistory.activeStage_eq_of_mem_slab H e tI hkt.le hte
   have h1 : H.activeStage aSeed ≤ e.castSucc := (H.activeStage_mono haS).trans hka
   have h2 : e.castSucc ≤ H.activeStage Tn := hkσ.trans (H.activeStage_mono hσT)
   set dσ := riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)

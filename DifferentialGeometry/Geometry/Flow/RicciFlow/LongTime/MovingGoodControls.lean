@@ -70,7 +70,7 @@ theorem ObservedHistory.incoming_controls_of_moving_good (H : ObservedHistory.{u
   have hwT : w ≤ Tn := hw.2.le.trans htT
   let τ : Icc (0 : ℝ) H.horizon := ⟨w, hw0, hwT.trans Tn.2.2⟩
   have hact : H.activeStage τ = j.castSucc :=
-    H.activeStage_eq_of_slab j τ (hja.trans hw.1).le (hw.2.trans htj)
+    H.activeStage_eq_of_mem_slab j τ (hja.trans hw.1).le (hw.2.trans htj)
   let x : (H.stageAt τ).Carrier :=
     cast (congrArg (fun m => (H.stage m).Carrier) hact.symm) y
   have hxy : HEq x y := cast_heq _ _

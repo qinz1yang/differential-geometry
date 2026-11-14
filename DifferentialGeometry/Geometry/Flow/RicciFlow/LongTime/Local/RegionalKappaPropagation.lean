@@ -135,11 +135,11 @@ theorem regionalKappa_of_closure (H : ObservedHistory.{u})
   refine hκR j (seedTrace.point j.castSucc h1 h2) U a t (dσ.toReal + (L + 1) / Real.sqrt R) ha ht
     ?_ ?_
   · intro τ haτ hτt hτ1 hτ2 z hz zz cc hzz hcc
-    have hact : H.activeStage τ = j.castSucc := H.activeStage_eq_of_slab j τ hτ1.le hτ2
+    have hact : H.activeStage τ = j.castSucc := H.activeStage_eq_of_mem_slab j τ hτ1.le hτ2
     rw [edist_stage_eq j hact τ cc zz _ z hcc hzz]
     exact (hcl τ haτ hτt hτ1 hτ2 z hz).trans_lt hlt
   · intro τ haτ hτt hτ1 hτ2 hav hvt cc hcc
-    have hact : H.activeStage τ = j.castSucc := H.activeStage_eq_of_slab j τ hτ1.le hτ2
+    have hact : H.activeStage τ = j.castSucc := H.activeStage_eq_of_mem_slab j τ hτ1.le hτ2
     have hO := eq_of_heq ((DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
       (H.activeStage_mono hvt) h1 h2).trans hcc.symm)
     rw [hO, riemannianEDistOf_self, zero_add, hρU]

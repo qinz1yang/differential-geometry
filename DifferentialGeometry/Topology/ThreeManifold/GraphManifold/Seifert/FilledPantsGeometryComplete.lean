@@ -100,7 +100,7 @@ theorem im_ge_of_mem_domain {z : ℂ} (hz : z ∈ σ.domain) :
   rcases σ.mem_domain_iff.1 hz with h | h
   · exact im_ge_of_mem_triangle h
   · have := im_ge_of_mem_triangle h
-    rwa [refl_zero_im] at this
+    rwa [ConeShape.im_refl_zero] at this
 
 theorem low_pos (hθ : 0 < σ.θ₂) : 0 < min (Real.sin σ.θ₁) (Real.sin σ.θ₂) / 4 :=
   div_pos (lt_min σ.sin_θ₁_pos
@@ -295,7 +295,7 @@ theorem domain_subset_baseDomain {z : ℂ} (hz : z ∈ σ.domain) : z ∈ baseDo
     · exact Or.inl (Or.inl (Or.inl (Or.inl h)))
     · exact Or.inl (Or.inl (Or.inr h))
     · exact Or.inr h
-  · have him : 0 < z.im := by have := hT.1; rwa [refl_zero_im] at this
+  · have him : 0 < z.im := by have := hT.1; rwa [ConeShape.im_refl_zero] at this
     rcases triangle_subset D hθ₁ hθ₂ hT with (h | h) | h
     · exact Or.inl (Or.inl (Or.inl (Or.inr ⟨him, h⟩)))
     · exact Or.inl (Or.inr ⟨him, h⟩)
@@ -320,15 +320,15 @@ theorem exhaustFn_eq_cuspInf {p₀ : ModelCoordinates} (hp₀ : zOf p₀ ∈ σ.
       Real.log_exp]
   · have hT' := (σ.mem_domain_iff.1 hp₀).resolve_left hT
     have hv := ne_vertex_of_high D (z := σ.refl 0 (zOf p₀))
-      (by rw [refl_zero_im, im_zOf]; exact hhigh)
+      (by rw [ConeShape.im_refl_zero, im_zOf]; exact hhigh)
     have hm : zOf p₀ ∈ mirrorSet σ (mainSet D hθ₁ hθ₂) :=
       ⟨zOf_im_pos p₀, triangle_diff_subset_mainSet D hθ₁ hθ₂ hT' hv.1 hv.2⟩
     refine eventually_of_mem ((((isOpen_mirrorSet (isOpen_mainSet D hθ₁ hθ₂)).preimage
       hz).inter hO).mem_nhds ⟨hm, hhigh⟩) fun q hq => ?_
     rw [exhaustFn_of_mirrorMain C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hq.1,
       exhaust_cusp D (mainSet_props D hθ₁ hθ₂ hq.1.2).1
-        (by rw [refl_zero_im, im_zOf]; exact hq.2),
-      refl_zero_im, im_zOf, Real.log_exp]
+        (by rw [ConeShape.im_refl_zero, im_zOf]; exact hq.2),
+      ConeShape.im_refl_zero, im_zOf, Real.log_exp]
 
 end Pull
 

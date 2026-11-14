@@ -800,7 +800,7 @@ theorem exists_buffered_footprint_of_terminal_scalar_bound {P : OrientedThreeSta
   filter_upwards [hB] with k hk
   intro p' q hq hcross
   have hRq : R k = metricScalarAt ((Kh k).event (i k)).outputMetric q :=
-    (hRdef k).trans ((Kh k).metricScalarAt_eq_of_heq_stage (i k) (hi k) hq)
+    (hRdef k).trans ((Kh k).scalar_eq_of_heq (i k) (hi k) hq)
   obtain ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩ := hk p' q hq hcross
   rw [hRq] at hR'
   exact (Kh k).nonempty_bufferedFootprintData_of_terminal_scalar_bound (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross

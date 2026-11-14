@@ -299,27 +299,27 @@ theorem continuousOn_refl (i : Fin 3) : ContinuousOn (σ.refl i) (Metric.ball 0 
   · intro z hz
     rw [mem_ball_zero_iff] at hz
     have e : σ.refl 2 = fun z => HypFold.mobInv σ.vertexTwo
-        (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo z)) :=
+        (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)) :=
       funext (HypFold.refl_two_eq hσ)
     change ContinuousWithinAt (σ.refl 2) _ z
     rw [e]
     have hne : 1 - conj σ.vertexTwo * z ≠ 0 :=
       HypFold.one_sub_conj_mul_ne_zero (HypFold.norm_vertexTwo_lt_one hσ) hz
     have hm := (HypFold.contDiffAt_mob hne).continuousAt
-    have hw : ‖exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo z)‖ < 1 := by
+    have hw : ‖exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)‖ < 1 := by
       rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
       exact HypFold.norm_mob_lt_one (HypFold.norm_vertexTwo_lt_one hσ) hz
     have hd := HypFold.one_add_conj_mul_ne_zero (HypFold.norm_vertexTwo_lt_one hσ) hw
     have hg : ContinuousAt (fun z => exp (-(2 * (σ.θ₂ : ℂ) * I)) *
-        conj (HypFold.mob σ.vertexTwo z)) z :=
+        conj (Complex.diskMoebius σ.vertexTwo z)) z :=
       continuousAt_const.mul (continuous_conj.continuousAt.comp hm)
     have hinv : ContinuousAt (HypFold.mobInv σ.vertexTwo)
-        (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo z)) := by
+        (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)) := by
       unfold HypFold.mobInv
       exact (continuousAt_id.add continuousAt_const).div
         (continuousAt_const.add (continuousAt_const.mul continuousAt_id)) hd
     exact (ContinuousAt.comp (g := HypFold.mobInv σ.vertexTwo) (f := fun z =>
-      exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo z)) (x := z) hinv
+      exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)) (x := z) hinv
       hg).continuousWithinAt
 
 omit hσ in

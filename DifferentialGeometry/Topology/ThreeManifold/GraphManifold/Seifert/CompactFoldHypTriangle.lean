@@ -18,8 +18,8 @@ namespace HypFold
 
 variable {σ : CompactShape}
 
-theorem mobInv_eq_mob_neg (a w : ℂ) : mobInv a w = mob (-a) w := by
-  simp [mobInv, mob, map_neg, sub_neg_eq_add]
+theorem mobInv_eq_mob_neg (a w : ℂ) : mobInv a w = Complex.diskMoebius (-a) w := by
+  simp [mobInv, Complex.diskMoebius, map_neg, sub_neg_eq_add]
 
 theorem norm_mobInv_lt_one {a w : ℂ} (ha : ‖a‖ < 1) (hw : ‖w‖ < 1) : ‖mobInv a w‖ < 1 := by
   rw [mobInv_eq_mob_neg]
@@ -31,11 +31,11 @@ variable (h : σ.curv = .hyperbolic)
 include h
 
 theorem reflTwoAux_eq (z : ℂ) :
-    σ.reflTwoAux z = exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (mob σ.vertexTwo z) := by
+    σ.reflTwoAux z = exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z) := by
   rw [CompactShape.reflTwoAux, CompactShape.disc_eq_mob h]
 
 theorem refl_two_eq (z : ℂ) :
-    σ.refl 2 z = mobInv σ.vertexTwo (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (mob σ.vertexTwo z)) := by
+    σ.refl 2 z = mobInv σ.vertexTwo (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)) := by
   change σ.discInv σ.vertexTwo (σ.reflTwoAux z) = _
   rw [CompactShape.discInv_eq_mobInv h, reflTwoAux_eq h]
 
@@ -44,7 +44,7 @@ theorem norm_exp_two (x : ℝ) : ‖exp (2 * (x : ℂ) * I)‖ = 1 := by
   rw [show 2 * (x : ℂ) * I = ((2 * x : ℝ) : ℂ) * I by push_cast; ring,
     _root_.Complex.norm_exp_ofReal_mul_I]
 
-theorem norm_reflTwoAux {z : ℂ} : ‖σ.reflTwoAux z‖ = ‖mob σ.vertexTwo z‖ := by
+theorem norm_reflTwoAux {z : ℂ} : ‖σ.reflTwoAux z‖ = ‖Complex.diskMoebius σ.vertexTwo z‖ := by
   rw [reflTwoAux_eq h, norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
 
 theorem norm_refl_lt_one (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.refl i z‖ < 1 := by
@@ -72,7 +72,7 @@ theorem mem_reflChart (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : z ∈ σ.reflCh
       exact norm_mob_lt_one (norm_vertexTwo_lt_one h) hz
 
 theorem mob_vertexTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
-    mob σ.vertexTwo (σ.refl 2 z) = exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (mob σ.vertexTwo z) := by
+    Complex.diskMoebius σ.vertexTwo (σ.refl 2 z) = exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z) := by
   rw [refl_two_eq h, mob_mobInv (normSq_vertexTwo_ne_one h)]
   apply one_add_conj_mul_ne_zero (norm_vertexTwo_lt_one h)
   rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
@@ -150,10 +150,10 @@ theorem refl_eq_self (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (hw : σ.wallSide 
     have hc : conj (σ.rotTwo z) = σ.rotTwo z := Complex.conj_eq_iff_im.2 him
     rw [rotTwo_eq_mul_mob h, map_mul, map_neg, ← Complex.exp_conj, map_mul, Complex.conj_ofReal,
       Complex.conj_I] at hc
-    have hm : exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (mob σ.vertexTwo z) = mob σ.vertexTwo z := by
+    have hm : exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z) = Complex.diskMoebius σ.vertexTwo z := by
       have e2 := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
-      have : exp ((σ.θ₂ : ℂ) * I) * (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (mob σ.vertexTwo z)) =
-          exp ((σ.θ₂ : ℂ) * I) * mob σ.vertexTwo z := by
+      have : exp ((σ.θ₂ : ℂ) * I) * (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)) =
+          exp ((σ.θ₂ : ℂ) * I) * Complex.diskMoebius σ.vertexTwo z := by
         rw [← mul_assoc, ← Complex.exp_add, show (σ.θ₂ : ℂ) * I + -(2 * (σ.θ₂ : ℂ) * I) =
           (σ.θ₂ : ℂ) * -I by ring]
         linear_combination (-1 : ℂ) * hc
@@ -162,7 +162,7 @@ theorem refl_eq_self (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (hw : σ.wallSide 
       (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz)]
 
 omit h in
-theorem norm_mob_conj_ofReal (t : ℝ) (W : ℂ) : ‖mob (t : ℂ) (conj W)‖ = ‖mob (t : ℂ) W‖ := by
+theorem norm_mob_conj_ofReal (t : ℝ) (W : ℂ) : ‖Complex.diskMoebius (t : ℂ) (conj W)‖ = ‖Complex.diskMoebius (t : ℂ) W‖ := by
   have e := mob_conj_conj (t : ℂ) W
   rw [Complex.conj_ofReal] at e
   rw [e, Complex.norm_conj]
@@ -184,7 +184,7 @@ theorem norm_disc_refl_one_zero (z : ℂ) : ‖σ.disc 0 (σ.refl 1 z)‖ = ‖�
 theorem norm_disc_refl_one_one (z : ℂ) :
     ‖σ.disc σ.vertexOne (σ.refl 1 z)‖ = ‖σ.disc σ.vertexOne z‖ := by
   rw [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, vertexOne_eq]
-  change ‖mob ((sideOneThree σ : ℂ) * exp ((σ.θ₃ : ℂ) * I))
+  change ‖Complex.diskMoebius ((CompactShape.sideTanOne σ : ℂ) * exp ((σ.θ₃ : ℂ) * I))
     (exp (2 * (σ.θ₃ : ℂ) * I) * conj z)‖ = _
   set u := exp ((σ.θ₃ : ℂ) * I) with hu
   have hu1 : ‖u‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
@@ -196,7 +196,7 @@ theorem norm_disc_refl_one_one (z : ℂ) :
     ring_nf
   have e2 : z = u * (conj u * z) := by
     rw [← mul_assoc, mul_comm u, hcu, one_mul]
-  rw [e1, mul_comm (sideOneThree σ : ℂ) u, mob_mul_mul hu1, norm_mul, hu1, one_mul]
+  rw [e1, mul_comm (CompactShape.sideTanOne σ : ℂ) u, mob_mul_mul hu1, norm_mul, hu1, one_mul]
   conv_rhs => rw [e2, mob_mul_mul hu1, norm_mul, hu1, one_mul]
   rw [← norm_mob_conj_ofReal, map_mul, Complex.conj_conj]
 
@@ -206,7 +206,7 @@ theorem norm_disc_refl_two_two {z : ℂ} (hz : ‖z‖ < 1) :
     norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
 
 theorem norm_disc_vertexOne_eq {z : ℂ} (hz : ‖z‖ < 1) :
-    ‖σ.disc σ.vertexOne z‖ = ‖mob (sideOneTwo σ : ℂ) (σ.rotTwo z)‖ := by
+    ‖σ.disc σ.vertexOne z‖ = ‖Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z)‖ := by
   rw [CompactShape.disc_eq_mob h, ← norm_rotOne h, rotOne_eq_mob_rotTwo h hz, norm_mul,
     norm_neg, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
 
@@ -221,7 +221,7 @@ theorem wallSide_two_vertexOne : σ.wallSide 2 σ.vertexOne = 0 := by
 theorem wallSide_two_vertexTwo : σ.wallSide 2 σ.vertexTwo = 0 := by
   rw [wallSide_two_eq_rotTwo h, rotTwo_eq_mul_mob h, mob_self, mul_zero, zero_im, zero_mul]
 
-theorem wallSide_two_zero : σ.wallSide 2 0 = sideTwoThree σ * Real.sin σ.θ₂ := by
+theorem wallSide_two_zero : σ.wallSide 2 0 = CompactShape.sideTanTwo σ * Real.sin σ.θ₂ := by
   rw [wallSide_two_apply h]
   simp
 
@@ -264,13 +264,13 @@ theorem vertexOne_mem_triangle : σ.vertexOne ∈ σ.triangle := by
     · exact (wallSide_two_vertexOne h).ge
 
 theorem wallSide_two_ofReal (x : ℝ) : σ.wallSide 2 (x : ℂ) =
-    Real.sin σ.θ₂ * (sideTwoThree σ - x) * (1 - sideTwoThree σ * x) := by
+    Real.sin σ.θ₂ * (CompactShape.sideTanTwo σ - x) * (1 - CompactShape.sideTanTwo σ * x) := by
   rw [wallSide_two_apply h]
   simp only [normSq_ofReal, ofReal_re, ofReal_im, mul_zero, sub_zero]
   ring
 
-theorem wallSide_two_ray (x : ℝ) : sideOneThree σ * σ.wallSide 2 ((x : ℂ) * exp ((σ.θ₃ : ℂ) * I)) =
-    sideTwoThree σ * Real.sin σ.θ₂ * (sideOneThree σ - x) * (1 - sideOneThree σ * x) := by
+theorem wallSide_two_ray (x : ℝ) : CompactShape.sideTanOne σ * σ.wallSide 2 ((x : ℂ) * exp ((σ.θ₃ : ℂ) * I)) =
+    CompactShape.sideTanTwo σ * Real.sin σ.θ₂ * (CompactShape.sideTanOne σ - x) * (1 - CompactShape.sideTanOne σ * x) := by
   have h0 := wallSide_two_vertexOne h
   rw [wallSide_two_apply h] at h0 ⊢
   rw [vertexOne_eq] at h0

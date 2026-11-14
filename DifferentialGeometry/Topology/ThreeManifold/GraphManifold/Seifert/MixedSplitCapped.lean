@@ -62,15 +62,15 @@ theorem seamMap_zero_ne_cutMap (t : Torus) {k : Fin σ.toTorus.components.count}
   rw [σ.sidePiece_seamSide] at hy0
   rcases σ.toTorus.cutMap_eq_cases he with he' | ⟨k', ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
   · rw [he'] at hy0
-    exact hkV (TorusPresentation.eq_of_mem_piece' _ hy hy0)
+    exact hkV (TorusPresentation.piece_eq_of_mem _ hy hy0)
   · have hV : σ.seamPiece k' true = σ.seamPiece j b :=
-      TorusPresentation.eq_of_mem_piece' _ (σ.toTorus.left_owned k' h1) hy0
+      TorusPresentation.piece_eq_of_mem _ (σ.toTorus.left_owned k' h1) hy0
     obtain ⟨rfl, rfl⟩ := σ.eq_of_seamPiece_eq_of_isSplitSeam h hV
-    exact hkH (TorusPresentation.eq_of_mem_piece' _ hy (σ.toTorus.right_owned _ h2))
+    exact hkH (TorusPresentation.piece_eq_of_mem _ hy (σ.toTorus.right_owned _ h2))
   · have hV : σ.seamPiece k' false = σ.seamPiece j b :=
-      TorusPresentation.eq_of_mem_piece' _ (σ.toTorus.right_owned k' h1) hy0
+      TorusPresentation.piece_eq_of_mem _ (σ.toTorus.right_owned k' h1) hy0
     obtain ⟨rfl, rfl⟩ := σ.eq_of_seamPiece_eq_of_isSplitSeam h hV
-    exact hkH (TorusPresentation.eq_of_mem_piece' _ hy (σ.toTorus.left_owned _ h2))
+    exact hkH (TorusPresentation.piece_eq_of_mem _ hy (σ.toTorus.left_owned _ h2))
 
 theorem tubeMap_ne_cutMap {q : S2 × ℝ} (hq : |q.2| < 3) {k : Fin σ.toTorus.components.count}
     (hkV : k ≠ σ.seamPiece j b) (hkH : k ≠ σ.hostPiece j b) {y : σ.toTorus.cutCarrier.Carrier}

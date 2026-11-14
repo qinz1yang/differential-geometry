@@ -173,10 +173,10 @@ theorem im_rot_rotOne_neg {z : ℂ} (hz : ‖z‖ < 1) (h : 0 < σ.wallSide 2 z)
   have h2 := im_rotTwo_pos hσ hz h
   have hs0 := HypFold.sideOneTwo_pos hσ
   have hs1 := HypFold.sideOneTwo_lt_one hσ
-  have hne : (1 : ℂ) - (HypFold.sideOneTwo σ : ℂ) * σ.rotTwo z ≠ 0 := by
+  have hne : (1 : ℂ) - (CompactShape.sphTOneTwo σ : ℂ) * σ.rotTwo z ≠ 0 := by
     intro h0
     have hn := HypFold.norm_rotTwo_lt_one hσ hz
-    have : (HypFold.sideOneTwo σ : ℂ) * σ.rotTwo z = 1 := by linear_combination -h0
+    have : (CompactShape.sphTOneTwo σ : ℂ) * σ.rotTwo z = 1 := by linear_combination -h0
     have := congrArg norm this
     rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hs0.le, norm_one] at this
     nlinarith [norm_nonneg (σ.rotTwo z)]

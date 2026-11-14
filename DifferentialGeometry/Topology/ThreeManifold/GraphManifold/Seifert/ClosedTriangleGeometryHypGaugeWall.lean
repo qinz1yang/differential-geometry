@@ -81,17 +81,17 @@ theorem vertexTwo_real : ((σ.vertexTwo.re : ℝ) : ℂ) = σ.vertexTwo := by
 theorem one_sub_mul_eq_mob {z : ℂ} (hz : ‖z‖ < 1) :
     (1 - conj σ.vertexOne * z) * (1 - σ.vertexTwo ^ 2) =
       (1 - σ.vertexTwo * z) * ((1 - conj σ.vertexOne * σ.vertexTwo) -
-        (conj σ.vertexOne - σ.vertexTwo) * HypFold.mob σ.vertexTwo z) := by
+        (conj σ.vertexOne - σ.vertexTwo) * Complex.diskMoebius σ.vertexTwo z) := by
   have hY := HypFold.one_sub_vertexTwo_mul_ne_zero h hz
-  rw [HypFold.mob, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]
+  rw [Complex.diskMoebius, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]
   have e : (1 - σ.vertexTwo * z) * ((z - σ.vertexTwo) / (1 - σ.vertexTwo * z)) =
       z - σ.vertexTwo := by
     rw [mul_div_assoc', mul_div_cancel_left₀ _ hY]
   linear_combination (conj σ.vertexOne - σ.vertexTwo) * e
 
 theorem fixed_vertexOne :
-    exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo σ.vertexOne) =
-      HypFold.mob σ.vertexTwo σ.vertexOne := by
+    exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo σ.vertexOne) =
+      Complex.diskMoebius σ.vertexTwo σ.vertexOne := by
   have hd := HypFold.disc_vertexTwo_vertexOne h
   rw [CompactShape.disc_eq_mob h] at hd
   rw [hd, map_neg, map_mul, Complex.conj_ofReal, ← Complex.exp_conj]
@@ -101,7 +101,7 @@ theorem fixed_vertexOne :
     congr 1
     simp only [map_neg, map_mul, Complex.conj_ofReal, conj_I]
     ring
-  linear_combination (-(HypFold.sideOneTwo σ : ℂ)) * e
+  linear_combination (-(CompactShape.sphTOneTwo σ : ℂ)) * e
 
 theorem wallTwo_K (w : ℂ) :
     conj (1 - conj σ.vertexOne * σ.vertexTwo) *
@@ -109,12 +109,12 @@ theorem wallTwo_K (w : ℂ) :
           (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj w)) =
       (1 - conj σ.vertexOne * σ.vertexTwo) *
         conj ((1 - conj σ.vertexOne * σ.vertexTwo) - (conj σ.vertexOne - σ.vertexTwo) * w) := by
-  set m := HypFold.mob σ.vertexTwo σ.vertexOne with hm
+  set m := Complex.diskMoebius σ.vertexTwo σ.vertexOne with hm
   set E := exp (-(2 * (σ.θ₂ : ℂ) * I)) with hE
   have hfix : E * conj m = m := fixed_vertexOne h
   have hne := HypFold.one_sub_vertexTwo_mul_ne_zero h (HypFold.norm_vertexOne_lt_one h)
   have hmdef : m * (1 - σ.vertexTwo * σ.vertexOne) = σ.vertexOne - σ.vertexTwo := by
-    rw [hm, HypFold.mob, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _), div_mul_cancel₀ _ hne]
+    rw [hm, Complex.diskMoebius, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _), div_mul_cancel₀ _ hne]
   have hmc : conj m * (1 - σ.vertexTwo * conj σ.vertexOne) = conj σ.vertexOne - σ.vertexTwo := by
     have := congrArg conj hmdef
     simpa [map_mul, map_sub, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)] using this
@@ -140,11 +140,11 @@ theorem wallTwo_product {z : ℂ} (hz : ‖z‖ < 1) :
   have QWz := one_sub_mul_eq_mob h hz
   have QWR := one_sub_mul_eq_mob h hR
   rw [HypFold.mob_vertexTwo_refl_two h hz] at QWR
-  have K := wallTwo_K h (HypFold.mob σ.vertexTwo z)
+  have K := wallTwo_K h (Complex.diskMoebius σ.vertexTwo z)
   have hc2 := (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)
   have cQW : conj (1 - conj σ.vertexOne * z) * (1 - σ.vertexTwo ^ 2) =
       conj (1 - σ.vertexTwo * z) * conj ((1 - conj σ.vertexOne * σ.vertexTwo) -
-        (conj σ.vertexOne - σ.vertexTwo) * HypFold.mob σ.vertexTwo z) := by
+        (conj σ.vertexOne - σ.vertexTwo) * Complex.diskMoebius σ.vertexTwo z) := by
     have := congrArg conj QWz
     rw [map_mul, map_mul, map_sub (starRingEnd ℂ) 1 (σ.vertexTwo ^ 2), map_pow, hc2,
       map_one] at this
@@ -198,24 +198,24 @@ theorem continuousAt_one_sub_mul_arg (c : ℂ) {f : ℂ → ℂ} {z : ℂ} (hf :
 
 theorem continuousAt_refl_two {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (σ.refl 2) z := by
   have hξ := HypFold.norm_vertexTwo_lt_one h
-  have e : σ.refl 2 = fun w => HypFold.mob (-σ.vertexTwo)
-      (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo w)) := by
+  have e : σ.refl 2 = fun w => Complex.diskMoebius (-σ.vertexTwo)
+      (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo w)) := by
     funext w
     rw [HypFold.refl_two_eq h, HypFold.mobInv_eq_mob_neg]
   rw [e]
-  have h1 : ContinuousAt (HypFold.mob σ.vertexTwo) z :=
+  have h1 : ContinuousAt (Complex.diskMoebius σ.vertexTwo) z :=
     (HypFold.contDiffAt_mob (HypFold.one_sub_conj_mul_ne_zero hξ hz)).continuousAt
-  have h2 : ContinuousAt (fun w => exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo w))
+  have h2 : ContinuousAt (fun w => exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo w))
       z := continuousAt_const.mul (Complex.continuous_conj.continuousAt.comp h1)
-  have hw : ‖exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo z)‖ < 1 := by
+  have hw : ‖exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)‖ < 1 := by
     rw [norm_mul, Complex.norm_conj, show -(2 * (σ.θ₂ : ℂ) * I) = ((-(2 * σ.θ₂) : ℝ) : ℂ) * I by
       push_cast; ring, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
     exact HypFold.norm_mob_lt_one hξ hz
-  have h3 : ContinuousAt (HypFold.mob (-σ.vertexTwo))
-      (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo z)) :=
+  have h3 : ContinuousAt (Complex.diskMoebius (-σ.vertexTwo))
+      (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)) :=
     (HypFold.contDiffAt_mob (HypFold.one_sub_conj_mul_ne_zero (by rwa [norm_neg]) hw)).continuousAt
   exact ContinuousAt.comp (f := fun w => exp (-(2 * (σ.θ₂ : ℂ) * I)) *
-    conj (HypFold.mob σ.vertexTwo w)) h3 h2
+    conj (Complex.diskMoebius σ.vertexTwo w)) h3 h2
 
 def wallSum (σ : CompactShape) (z : ℂ) : ℝ :=
   arg (1 - conj σ.vertexOne * z) - arg (1 - σ.vertexTwo * z) +
@@ -227,7 +227,7 @@ theorem refl_two_vertexTwo : σ.refl 2 σ.vertexTwo = σ.vertexTwo := by
   rw [HypFold.mob_self, map_zero, mul_zero] at hm
   have hR := HypFold.norm_refl_lt_one h 2 hξ
   have hne := HypFold.one_sub_conj_mul_ne_zero hξ hR
-  rw [HypFold.mob, div_eq_zero_iff] at hm
+  rw [Complex.diskMoebius, div_eq_zero_iff] at hm
   rcases hm with hm | hm
   · exact sub_eq_zero.mp hm
   · exact absurd hm hne

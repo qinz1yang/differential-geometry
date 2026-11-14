@@ -25,10 +25,10 @@ local instance ballSmoothCapBallApp : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) 
 
 theorem SphereCutCapped.exists_capUnion_sphere {W : CompactCarrier.{u}} {S : SphereSeam W}
     {n : ℕ} {E : BoundaryTori W n} (X : SphereCutCapped W S E) (P : PieceEmbedding W) (j : Fin 2)
-    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ cutSideSign j * p.2)
+    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2)
     (e : P.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSphere)
-    (hhalf : ∀ z s, 0 ≤ s → s < 1 → S.collar (z, cutSideSign j * s) ∈ range P.map) :
+    (hhalf : ∀ z s, 0 ≤ s → s < 1 → S.collar (z, GraphManifold.sideSign j * s) ∈ range P.map) :
     ∃ U : TopologicalSpace.Opens X.Q.Carrier,
       (U : Set X.Q.Carrier) = range (X.liftPiece P j hside).map ∪
         range (X.capping.cap (Fin.cast X.h2.symm j)) ∧

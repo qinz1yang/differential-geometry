@@ -91,7 +91,7 @@ theorem norm_eq_one_of_cap_mem_range_core (j : Fin 2) {x : ClosedCell 3}
 section Projective
 
 variable (P : PieceEmbedding W) (j : Fin 2)
-  (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ cutSideSign j * p.2)
+  (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2)
 
 variable {P} in
 theorem liftPiece_mem_range_cap_iff (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSphere)
@@ -391,7 +391,7 @@ theorem nonempty_capUnion_closedDiffeomorph {Y : ConnectedClosedOrientedManifold
     {f : P.Piece → Y.Carrier} (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1})
     (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSphere)
-    (hhalf : ∀ z s, 0 ≤ s → s < 1 → S.collar (z, cutSideSign j * s) ∈ range P.map) :
+    (hhalf : ∀ z s, 0 ≤ s → s < 1 → S.collar (z, GraphManifold.sideSign j * s) ∈ range P.map) :
     Nonempty ((⟨_, X.isOpen_capUnion P j hside hbd hhalf⟩ : TopologicalSpace.Opens X.Q.Carrier)
       ≃ₘ⟮X.Q.model, 𝓡 3⟯ Y.Carrier) :=
   X.nonempty_closedDiffeomorph_of_capUnion P j hside c hc hf hrange hbd _ rfl
@@ -451,7 +451,7 @@ theorem isOpen_capUnion_of_boundaryImage (b : Bool)
       X.capping.cap (Fin.cast X.h2.symm (sideCopy b)) := by
     rw [D.sideCopy_vertexSide c b]
   have hhalf : ∀ z s, 0 ≤ s → s < 1 → (D.sphereSeam c).collar
-      (z, cutSideSign (sideCopy (D.vertexSide c (D.sphereSide c b))) * s) ∈
+      (z, GraphManifold.sideSign (sideCopy (D.vertexSide c (D.sphereSide c b))) * s) ∈
         range (D.vertex (D.sphereSide c b)).piece.map := by
     intro z s hs0 hs1
     rw [D.sideCopy_vertexSide c b]

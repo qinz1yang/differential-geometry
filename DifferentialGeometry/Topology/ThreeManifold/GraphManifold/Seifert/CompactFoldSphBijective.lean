@@ -37,7 +37,7 @@ include hs
 
 theorem wallSide_two_segment_sph (a b : ℂ) (s : ℝ) :
     σ.wallSide 2 (a + (s : ℂ) * (b - a)) = (1 - s) * σ.wallSide 2 a + s * σ.wallSide 2 b +
-      Real.sin σ.θ₂ * σ.sphTTwoThree * (s * (1 - s)) * ‖b - a‖ ^ 2 := by
+      Real.sin σ.θ₂ * σ.sideTanTwo * (s * (1 - s)) * ‖b - a‖ ^ 2 := by
   simp only [wallSide_two_apply_sph hs, Geometry.sq_norm_complex, add_re, add_im, mul_re, mul_im, ofReal_re,
     ofReal_im, sub_re, sub_im, zero_mul, sub_zero, add_zero]
   ring
@@ -53,7 +53,7 @@ theorem segment_mem_triangle_sph {a b : ℂ} (ha : a ∈ σ.triangle) (hb : b �
     exact segment_nonneg_sph h0 h1 a1 b1
   · rw [wallSide_two_segment_sph hs]
     have := segment_nonneg_sph h0 h1 a2 b2
-    have hk : 0 ≤ Real.sin σ.θ₂ * σ.sphTTwoThree * (s * (1 - s)) * ‖b - a‖ ^ 2 :=
+    have hk : 0 ≤ Real.sin σ.θ₂ * σ.sideTanTwo * (s * (1 - s)) * ‖b - a‖ ^ 2 :=
       mul_nonneg (mul_nonneg (mul_nonneg σ.sin_θ₂_pos_sph.le (tTwoThree_pos_sph hs).le)
         (mul_nonneg h0 (sub_nonneg.2 h1))) (sq_nonneg _)
     linarith
@@ -168,16 +168,16 @@ private theorem sphRealPreimage_of_local {F : ℂ → ℂ}
   rcases le_or_gt (3 / 2) u.re with h1 | h1
   · have hT1 := tOneThree_pos_sph hs
     have hT1' := tOneThree_le_one_sph hs
-    set a := min (min (ρ₀ / 2) (σ.sphTOneThree / 2)) ((7 - 2 * u.re) / 2) with ha
+    set a := min (min (ρ₀ / 2) (σ.sideTanOne / 2)) ((7 - 2 * u.re) / 2) with ha
     have ha0 : 0 < a := lt_min (lt_min (by linarith only [hρ₀])
       (by linarith only [hT1])) (by linarith only [a2])
     have haρ : a < ρ₀ := lt_of_le_of_lt (le_trans (min_le_left _ _) (min_le_left _ _))
       (by linarith only [hρ₀])
-    have haT : a ≤ σ.sphTOneThree / 2 := le_trans (min_le_left _ _) (min_le_right _ _)
+    have haT : a ≤ σ.sideTanOne / 2 := le_trans (min_le_left _ _) (min_le_right _ _)
     have hau : a ≤ (7 - 2 * u.re) / 2 := min_le_right _ _
     have hpow : a ^ σ.p₃ ≤ a := pow_le_of_le_one ha0.le
       (by linarith only [haT, hT1']) (by omega)
-    set t := a / σ.sphTOneThree with ht
+    set t := a / σ.sideTanOne with ht
     have ht0 : 0 < t := div_pos ha0 hT1
     have ht1 : t ≤ 1 := (div_le_one hT1).2 (by linarith only [haT, hT1])
     set g : ℝ → ℂ := fun s => (s : ℂ) * σ.vertexOne with hg
@@ -218,16 +218,16 @@ private theorem sphRealPreimage_of_local {F : ℂ → ℂ}
   rcases le_or_gt u.re (-(3 / 2)) with h2 | h2
   · have hT2 := tTwoThree_pos_sph hs
     have hT2' := tTwoThree_le_one_sph hs
-    set a := min (min (ρ₀ / 2) (σ.sphTTwoThree / 2)) ((7 + 2 * u.re) / 2) with ha
+    set a := min (min (ρ₀ / 2) (σ.sideTanTwo / 2)) ((7 + 2 * u.re) / 2) with ha
     have ha0 : 0 < a := lt_min (lt_min (by linarith only [hρ₀])
       (by linarith only [hT2])) (by linarith only [a1])
     have haρ : a < ρ₀ := lt_of_le_of_lt (le_trans (min_le_left _ _) (min_le_left _ _))
       (by linarith only [hρ₀])
-    have haT : a ≤ σ.sphTTwoThree / 2 := le_trans (min_le_left _ _) (min_le_right _ _)
+    have haT : a ≤ σ.sideTanTwo / 2 := le_trans (min_le_left _ _) (min_le_right _ _)
     have hau : a ≤ (7 + 2 * u.re) / 2 := min_le_right _ _
     have hpow : a ^ σ.p₃ ≤ a := pow_le_of_le_one ha0.le
       (by linarith only [haT, hT2']) (by omega)
-    set t := a / σ.sphTTwoThree with ht
+    set t := a / σ.sideTanTwo with ht
     have ht0 : 0 < t := div_pos ha0 hT2
     have ht1 : t ≤ 1 := (div_le_one hT2).2 (by linarith only [haT, hT2])
     set g : ℝ → ℂ := fun s => (s : ℂ) * σ.vertexTwo with hg

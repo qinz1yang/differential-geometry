@@ -66,7 +66,7 @@ theorem mfderiv_cap_bijective (j : Fin X.B.sphereCount) (x : ClosedCell 3) :
 section Side
 
 variable (P : PieceEmbedding W) (j : Fin 2)
-  (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ cutSideSign j * p.2)
+  (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2)
 
 theorem range_liftPiece_inter_cap (hzero : S.zeroSphere ⊆ range P.map) :
     range (X.liftPiece P j hside).map ∩ range (X.capping.cap (Fin.cast X.h2.symm j)) =
@@ -90,7 +90,7 @@ theorem liftPiece_mem_interior (hint : range P.map ⊆ W.interior) (q : P.Piece)
     exact X.transport_mem_interior (hint ⟨q, rfl⟩)
 
 theorem isOpen_capUnion (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSphere)
-    (hhalf : ∀ z s, 0 ≤ s → s < 1 → S.collar (z, cutSideSign j * s) ∈ range P.map) :
+    (hhalf : ∀ z s, 0 ≤ s → s < 1 → S.collar (z, GraphManifold.sideSign j * s) ∈ range P.map) :
     IsOpen (range (X.liftPiece P j hside).map ∪ range (X.capping.cap (Fin.cast X.h2.symm j))) := by
   set U := range (X.liftPiece P j hside).map ∪ range (X.capping.cap (Fin.cast X.h2.symm j))
   obtain ⟨c, s₀, μ, hs₀, hμ, hsum, hsrc, -, -, hball⟩ :=
@@ -137,7 +137,7 @@ theorem isCompact_capUnion :
 theorem nonempty_capUnion_sphereDiffeomorph
     (e : P.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSphere)
-    (hhalf : ∀ z s, 0 ≤ s → s < 1 → S.collar (z, cutSideSign j * s) ∈ range P.map) :
+    (hhalf : ∀ z s, 0 ≤ s → s < 1 → S.collar (z, GraphManifold.sideSign j * s) ∈ range P.map) :
     Nonempty ((⟨_, X.isOpen_capUnion P j hside hbd hhalf⟩ : TopologicalSpace.Opens X.Q.Carrier)
       ≃ₘ⟮X.Q.model, 𝓡 3⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := by
   set L := X.liftPiece P j hside
@@ -181,10 +181,10 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : Decompos
 
 theorem halfCollar_mem_image (b : Bool) (z : ClosureSphere.{u}) {s : ℝ} (hs0 : 0 ≤ s)
     (hs1 : s < 1) :
-    (D.sphereSeam c).collar (z, cutSideSign (sideCopy b) * s) ∈
+    (D.sphereSeam c).collar (z, GraphManifold.sideSign (sideCopy b) * s) ∈
       range (D.vertex (D.sphereSide c b)).piece.map := by
-  have hcut : cutSideSign (sideCopy b) = if b then -1 else 1 := by
-    rw [sideCopy, apply_ite cutSideSign]
+  have hcut : GraphManifold.sideSign (sideCopy b) = if b then -1 else 1 := by
+    rw [sideCopy, apply_ite GraphManifold.sideSign]
     rfl
   rw [← Vertex.image_eq_range_piece, hcut]
   cases b
@@ -218,7 +218,7 @@ theorem capUnion_ball_sphere (b : Bool) (hk : (D.vertex (D.sphereSide c b)).IsBa
   have hbd : (D.vertex v).piece.map '' (𝓡∂ 3).boundary (D.vertex v).piece.Piece =
       (D.sphereSeam c).zeroSphere := D.boundaryImage_eq_zeroSphere_of_isBall c b hk
   have hhalf : ∀ z s, 0 ≤ s → s < 1 → (D.sphereSeam c).collar
-      (z, cutSideSign (sideCopy (D.vertexSide c v)) * s) ∈ range (D.vertex v).piece.map := by
+      (z, GraphManifold.sideSign (sideCopy (D.vertexSide c v)) * s) ∈ range (D.vertex v).piece.map := by
     intro z s hs0 hs1
     rw [D.sideCopy_vertexSide c b]
     exact D.halfCollar_mem_image c b z hs0 hs1

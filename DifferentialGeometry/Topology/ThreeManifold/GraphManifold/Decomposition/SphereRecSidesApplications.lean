@@ -27,8 +27,8 @@ theorem sphereSeam_sides (c : Fin D.sphereSeamCount) :
           (D.vertex (D.sphereSide c b)).piece.map q = (D.sphereSeam c).collar p →
             0 ≤ (if b then (-1 : ℝ) else 1) * p.2 :=
   ⟨D.sphereSide_ne c, fun b _ _ hp h => by
-    have hcut : cutSideSign (sideCopy b) = if b then -1 else 1 := by
-      rw [sideCopy, apply_ite cutSideSign]
+    have hcut : GraphManifold.sideSign (sideCopy b) = if b then -1 else 1 := by
+      rw [sideCopy, apply_ite GraphManifold.sideSign]
       rfl
     rw [← hcut]
     exact D.sideVertex_side c b hp h⟩

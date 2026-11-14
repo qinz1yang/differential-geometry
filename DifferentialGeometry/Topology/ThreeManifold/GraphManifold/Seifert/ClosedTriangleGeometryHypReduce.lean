@@ -88,7 +88,7 @@ theorem wallSide_two_nonneg_of_rotOne {z : ℂ} (hz : ‖z‖ < 1)
   have ht := one_sub_sideTan_sq_pos (HypFold.sideOneTwo_pos hσ) (HypFold.sideOneTwo_lt_one hσ)
   apply wallSide_two_nonneg_of_rotTwo hσ hz
   have h1 : (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im *
-      normSq (1 - (HypFold.sideOneTwo σ : ℂ) * σ.rotTwo z) ≤ 0 :=
+      normSq (1 - (CompactShape.sphTOneTwo σ : ℂ) * σ.rotTwo z) ≤ 0 :=
     mul_nonpos_of_nonpos_of_nonneg h (normSq_nonneg _)
   rw [e] at h1
   exact (mul_nonneg_iff_of_pos_left ht).mp (neg_nonpos.mp h1)

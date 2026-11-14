@@ -698,7 +698,7 @@ theorem hasDerivAt_rotOne {z : ℂ} (hz : ‖z‖ < 1) :
     ∃ d : ℂ, d ≠ 0 ∧ HasDerivAt K.σ.rotOne d z := by
   have hd := HypFold.one_sub_conj_vertexOne_mul_ne_zero K.hσ hz
   have hm := HypFold.hasDerivAt_mob hd
-  have e : K.σ.rotOne = fun w => -exp (-((K.σ.θ₃ : ℂ) * I)) * HypFold.mob K.σ.vertexOne w :=
+  have e : K.σ.rotOne = fun w => -exp (-((K.σ.θ₃ : ℂ) * I)) * Complex.diskMoebius K.σ.vertexOne w :=
     funext (HypFold.rotOne_eq_mul_mob K.hσ)
   refine ⟨_, ?_, e ▸ hm.const_mul (-exp (-((K.σ.θ₃ : ℂ) * I)))⟩
   have hv : (1 : ℂ) - conj K.σ.vertexOne * K.σ.vertexOne ≠ 0 :=
@@ -711,7 +711,7 @@ theorem hasDerivAt_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
     rw [(show conj K.σ.vertexTwo = K.σ.vertexTwo from Complex.conj_ofReal _)]
     exact HypFold.one_sub_vertexTwo_mul_ne_zero K.hσ hz
   have hm := HypFold.hasDerivAt_mob hd
-  have e : K.σ.rotTwo = fun w => -exp ((K.σ.θ₂ : ℂ) * I) * HypFold.mob K.σ.vertexTwo w :=
+  have e : K.σ.rotTwo = fun w => -exp ((K.σ.θ₂ : ℂ) * I) * Complex.diskMoebius K.σ.vertexTwo w :=
     funext (HypFold.rotTwo_eq_mul_mob K.hσ)
   refine ⟨_, ?_, e ▸ hm.const_mul (-exp ((K.σ.θ₂ : ℂ) * I))⟩
   have hv : (1 : ℂ) - conj K.σ.vertexTwo * K.σ.vertexTwo ≠ 0 :=
@@ -722,7 +722,7 @@ theorem contDiffOn_rotOne : ContDiffOn ℝ ∞ K.σ.rotOne (Metric.ball 0 1) := 
   intro z hz
   rw [mem_ball_zero_iff] at hz
   have hm := HypFold.contDiffAt_mob (HypFold.one_sub_conj_vertexOne_mul_ne_zero K.hσ hz)
-  have e : K.σ.rotOne = fun w => -exp (-((K.σ.θ₃ : ℂ) * I)) * HypFold.mob K.σ.vertexOne w :=
+  have e : K.σ.rotOne = fun w => -exp (-((K.σ.θ₃ : ℂ) * I)) * Complex.diskMoebius K.σ.vertexOne w :=
     funext (HypFold.rotOne_eq_mul_mob K.hσ)
   rw [e]
   exact (contDiffAt_const.mul hm).contDiffWithinAt
@@ -734,7 +734,7 @@ theorem contDiffOn_rotTwo : ContDiffOn ℝ ∞ K.σ.rotTwo (Metric.ball 0 1) := 
     rw [(show conj K.σ.vertexTwo = K.σ.vertexTwo from Complex.conj_ofReal _)]
     exact HypFold.one_sub_vertexTwo_mul_ne_zero K.hσ hz
   have hm := HypFold.contDiffAt_mob hd
-  have e : K.σ.rotTwo = fun w => -exp ((K.σ.θ₂ : ℂ) * I) * HypFold.mob K.σ.vertexTwo w :=
+  have e : K.σ.rotTwo = fun w => -exp ((K.σ.θ₂ : ℂ) * I) * Complex.diskMoebius K.σ.vertexTwo w :=
     funext (HypFold.rotTwo_eq_mul_mob K.hσ)
   rw [e]
   exact (contDiffAt_const.mul hm).contDiffWithinAt
@@ -871,7 +871,7 @@ theorem rotOne_screwOne (x : ModelCoordinates) : K.σ.rotOne (hb (K.screwOne x))
   have h := mob_hb_screwAt K.m K.base_le K.hm (hypVertex K.σ.vertexOne) K.pOne K.q₁ K.ℓ x
   rw [hb_hypVertex (HypFold.norm_vertexOne_lt_one K.hσ)] at h
   rw [HypFold.rotOne_eq_mul_mob K.hσ, HypFold.rotOne_eq_mul_mob K.hσ]
-  change _ * HypFold.mob _ (hb (screwAt K.m K.base_le (hypVertex K.σ.vertexOne) K.pOne K.q₁ K.ℓ
+  change _ * Complex.diskMoebius _ (hb (screwAt K.m K.base_le (hypVertex K.σ.vertexOne) K.pOne K.q₁ K.ℓ
     x)) = _
   rw [h, coe_pOne]
   ring
@@ -881,7 +881,7 @@ theorem rotTwo_screwTwo (x : ModelCoordinates) : K.σ.rotTwo (hb (K.screwTwo x))
   have h := mob_hb_screwAt K.m K.base_le K.hm (hypVertex K.σ.vertexTwo) K.pTwo K.q₂ K.ℓ x
   rw [hb_hypVertex (HypFold.norm_vertexTwo_lt_one K.hσ)] at h
   rw [HypFold.rotTwo_eq_mul_mob K.hσ, HypFold.rotTwo_eq_mul_mob K.hσ]
-  change _ * HypFold.mob _ (hb (screwAt K.m K.base_le (hypVertex K.σ.vertexTwo) K.pTwo K.q₂ K.ℓ
+  change _ * Complex.diskMoebius _ (hb (screwAt K.m K.base_le (hypVertex K.σ.vertexTwo) K.pTwo K.q₂ K.ℓ
     x)) = _
   rw [h, coe_pTwo]
   ring

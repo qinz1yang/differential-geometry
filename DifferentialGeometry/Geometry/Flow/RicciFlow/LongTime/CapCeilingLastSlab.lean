@@ -28,7 +28,7 @@ theorem RetainedCoreHistory.activeStage_eq_succ_of_time (K : RetainedCoreHistory
   · have hlt : K.toHistory.time e2.castSucc < K.toHistory.time e2.succ :=
       K.toHistory.time_strictMono e2.castSucc_lt_succ
     rw [he2]
-    refine K.toHistory.activeStage_eq_of_slab e2 a ?_ ?_
+    refine K.toHistory.activeStage_eq_of_mem_slab e2 a ?_ ?_
     · rw [ha, ← he2]
     · rw [ha]
       change K.toHistory.time i.succ < _

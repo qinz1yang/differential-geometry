@@ -45,11 +45,11 @@ theorem ne_of_mem_block {c : Fin σ.toTorus.pairing.count} {x : σ.toTorus.cutCa
     c ≠ j := by
   rintro rfl
   rcases hb with hb | hb
-  · have := TorusPresentation.eq_of_mem_piece' _ (σ.toTorus.left_owned c hb) hx
+  · have := TorusPresentation.piece_eq_of_mem _ (σ.toTorus.left_owned c hb) hx
     rcases seamPiece_eq_or (σ := σ) (b := b) c true with e | e
     · exact hk₀.1 (this.symm.trans e)
     · exact hk₀.2 (this.symm.trans e)
-  · have := TorusPresentation.eq_of_mem_piece' _ (σ.toTorus.right_owned c hb) hx
+  · have := TorusPresentation.piece_eq_of_mem _ (σ.toTorus.right_owned c hb) hx
     rcases seamPiece_eq_or (σ := σ) (b := b) c false with e | e
     · exact hk₀.1 (this.symm.trans e)
     · exact hk₀.2 (this.symm.trans e)
@@ -79,8 +79,8 @@ theorem passive_eq_solid (k : {k : Fin σ.toTorus.components.count //
       have hk := passivePt_mem D hC q
       rw [hxy] at hk
       rcases hy with hy | hy
-      · exact k.2.1 (TorusPresentation.eq_of_mem_piece' _ hk hy)
-      · exact k.2.2 (TorusPresentation.eq_of_mem_piece' _ hk hy)
+      · exact k.2.1 (TorusPresentation.piece_eq_of_mem _ hk hy)
+      · exact k.2.2 (TorusPresentation.piece_eq_of_mem _ hk hy)
     exact exists_capSeam_of_cutMap_eq D hC k.2 (passivePt_mem D hC q) hxy hcut
 
 theorem solid_boundary_seam (t : Bool) (p : Torus) :
@@ -109,7 +109,7 @@ theorem capMap_overlap : ∀ (i i' : CapPiece σ j b) (q : capPart D hC i) (q' :
       (passive_core D hC k' q').1 he
     by_cases hxy : passivePt D hC q = passivePt D hC q'
     · left
-      have hk : k = k' := Subtype.ext (TorusPresentation.eq_of_mem_piece' _
+      have hk : k = k' := Subtype.ext (TorusPresentation.piece_eq_of_mem _
         (passivePt_mem D hC q) (hxy ▸ passivePt_mem D hC q'))
       subst hk
       have hq : q = q' := Subtype.ext hxy

@@ -223,7 +223,7 @@ theorem sector_rotOne_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 
   have hv2' : 1 + conj σ.vertexTwo * z ≠ 0 := by rw [conj_vertexTwo_sph]; exact hv2
   constructor
   · have e := wallSide_one_eq_rotOne_sph hs z
-    have : 0 < σ.wallSide 1 z * (1 + σ.sphTOneThree ^ 2) :=
+    have : 0 < σ.wallSide 1 z * (1 + σ.sideTanOne ^ 2) :=
       mul_pos (hpos 1) (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _))
     rw [e] at this
     exact (mul_pos_iff_of_pos_right (Complex.normSq_pos.2 hv1)).1 this
@@ -249,7 +249,7 @@ theorem sector_rotTwo_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 
     exact (mul_pos_iff_of_pos_right hN).1 this
   · have e := wallSide_zero_eq_rotTwo_sph hs z
     rw [im_exp_mul_conj_eq_neg_sph] at e
-    have : 0 < σ.wallSide 0 z * (1 + σ.sphTTwoThree ^ 2) :=
+    have : 0 < σ.wallSide 0 z * (1 + σ.sideTanTwo ^ 2) :=
       mul_pos (hpos 0) (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _))
     rw [e] at this
     exact (mul_pos_iff_of_pos_right hN).1 this
@@ -701,7 +701,7 @@ theorem rotTwo_of_pole_sph {z : ℂ} (h : 1 + σ.vertexTwo * z = 0) : σ.rotTwo 
 theorem sphChartTwo_dom_of_re {ζ : ℂ} (h1 : 0 ≤ ζ.re) (h2 : 0 ≤ ζ.im) :
     1 - conj σ.vertexTwo * (-exp (-((σ.θ₂ : ℂ) * I)) * ζ) ≠ 0 := by
   have e : 1 - conj σ.vertexTwo * (-exp (-((σ.θ₂ : ℂ) * I)) * ζ) =
-      1 + (σ.sphTTwoThree : ℂ) * (exp (((-σ.θ₂ : ℝ) : ℂ) * I) * ζ) := by
+      1 + (σ.sideTanTwo : ℂ) * (exp (((-σ.θ₂ : ℝ) : ℂ) * I) * ζ) := by
     rw [conj_vertexTwo_sph, vertexTwo_eq_sph, exp_neg_ofReal_mul_I_sph]
     ring
   rw [e]
@@ -710,7 +710,7 @@ theorem sphChartTwo_dom_of_re {ζ : ℂ} (h1 : 0 ≤ ζ.re) (h2 : 0 ≤ ζ.im) :
     Complex.exp_ofReal_mul_I_im, Real.cos_neg, Real.sin_neg]
   have hcos : 0 ≤ Real.cos σ.θ₂ := σ.cos_θ₂_nonneg_sph
   have hsin : 0 < Real.sin σ.θ₂ := σ.sin_θ₂_pos_sph
-  have ht23 : 0 < σ.sphTTwoThree := tTwoThree_pos_sph hs
+  have ht23 : 0 < σ.sideTanTwo := tTwoThree_pos_sph hs
   have hre : 0 ≤ Real.cos σ.θ₂ * ζ.re - -Real.sin σ.θ₂ * ζ.im := by
     nlinarith only [hcos, hsin, h1, h2]
   positivity
@@ -777,7 +777,7 @@ theorem one_add_tOneTwo_ne_of_re_sph {ζ : ℂ} (h : 0 ≤ ζ.re) : 1 + (σ.sphT
 
 theorem wallSide_one_chart_sph {z : ℂ} (hv1 : 1 + conj σ.vertexOne * z ≠ 0)
     (hv2 : 1 + σ.vertexTwo * z ≠ 0) (ht : 1 + (σ.sphTOneTwo : ℂ) * σ.rotTwo z ≠ 0) :
-    σ.wallSide 1 z * (1 + σ.sphTOneThree ^ 2) * Complex.normSq (1 + σ.sphTOneTwo * σ.rotTwo z) =
+    σ.wallSide 1 z * (1 + σ.sideTanOne ^ 2) * Complex.normSq (1 + σ.sphTOneTwo * σ.rotTwo z) =
       σ.sphChartSideOne (σ.rotTwo z) * Complex.normSq (1 + conj σ.vertexOne * z) := by
   have e := wallSide_one_eq_rotOne_sph hs z
   have e2 := im_rot_sphMoeb_real_sph σ.θ₁ σ.sphTOneTwo ht
@@ -785,7 +785,7 @@ theorem wallSide_one_chart_sph {z : ℂ} (hv1 : 1 + conj σ.vertexOne * z ≠ 0)
   ring
 
 theorem wallSide_zero_chart_sph (z : ℂ) :
-    σ.wallSide 0 z * (1 + σ.sphTTwoThree ^ 2) =
+    σ.wallSide 0 z * (1 + σ.sideTanTwo ^ 2) =
       σ.sphChartSideZero (σ.rotTwo z) * Complex.normSq (1 + σ.vertexTwo * z) :=
   wallSide_zero_eq_rotTwo_sph hs z
 
@@ -844,12 +844,12 @@ theorem mem_triangle_sphChartTwo {ζ : ℂ} (h : ζ ∈ σ.sphChartRegion) :
   refine (mem_triangle_iff_sph hs).2 ⟨?_, ?_, ?_⟩
   · have e := wallSide_zero_chart_sph hs z
     rw [hr] at e
-    have : 0 ≤ σ.wallSide 0 z * (1 + σ.sphTTwoThree ^ 2) := by
+    have : 0 ≤ σ.wallSide 0 z * (1 + σ.sideTanTwo ^ 2) := by
       rw [e]; exact mul_nonneg h.2.1 (Complex.normSq_nonneg _)
     exact nonneg_of_mul_nonneg_left this (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _))
   · have e := wallSide_one_chart_sph hs hv1 hv2 ht
     rw [hr] at e
-    have : 0 ≤ σ.wallSide 1 z * ((1 + σ.sphTOneThree ^ 2) *
+    have : 0 ≤ σ.wallSide 1 z * ((1 + σ.sideTanOne ^ 2) *
         Complex.normSq (1 + σ.sphTOneTwo * ζ)) := by
       rw [← mul_assoc, e]; exact mul_nonneg h.2.2 (Complex.normSq_nonneg _)
     refine nonneg_of_mul_nonneg_left this
@@ -874,11 +874,11 @@ theorem wallSide_pos_sphChartTwo {ζ : ℂ} (h2 : 0 < ζ.im) (h0 : 0 < σ.sphCha
   fin_cases i
   · have e := wallSide_zero_chart_sph hs z
     rw [hr] at e
-    have : 0 < σ.wallSide 0 z * (1 + σ.sphTTwoThree ^ 2) := by
+    have : 0 < σ.wallSide 0 z * (1 + σ.sideTanTwo ^ 2) := by
       rw [e]; exact mul_pos h0 (Complex.normSq_pos.2 hv2)
     exact (mul_pos_iff_of_pos_right (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _))).1 this
   · have e := wallSide_one_chart_sph hs hv1 hv2 ht
-    have : 0 < σ.wallSide 1 z * ((1 + σ.sphTOneThree ^ 2) *
+    have : 0 < σ.wallSide 1 z * ((1 + σ.sideTanOne ^ 2) *
         Complex.normSq (1 + σ.sphTOneTwo * σ.rotTwo z)) := by
       rw [← mul_assoc, e, hr]; exact mul_pos h1 (Complex.normSq_pos.2 hv1)
     exact (mul_pos_iff_of_pos_right

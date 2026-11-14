@@ -395,7 +395,7 @@ theorem holeChartPoint_solidNegSectionLift {y : PlaneLift.{u} × Circle} (hy : c
         ((circleI ^ 2 * y.2 : Circle) : ℂ)) := by
   rw [lensPair_solidNegSectionLift, Prod.swap_prod_mk]
   have h := holeChartPoint_solidPair hy (circleI ^ 2 * y.2)
-    (circleRootOf 4 (solidNegRootTarget y))⁻¹
+    (Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹
     (conePairNeg_snd y) (solidNegRootTarget_root y)
   rw [inv_inv] at h
   exact h
@@ -492,7 +492,7 @@ theorem solidSection_solidChart {y : mobiusLens.{u}.Carrier}
   have hPS : holeSum (lensPair (sphereDownPoint (solidSectionLift (solidChart y)) :
       EuclideanSpace ℝ (Fin 4))) = holeSum (lensPair x) := by
     rw [lensPair_solidSectionLift, holeSum_solidPair hg (solidChart y).2
-      (circleRootOf 4 (solidRootTarget (solidChart y))) rfl (circleRootOf_pow 4 _), hq]
+      (Circle.circleRootOf 4 (solidRootTarget (solidChart y))) rfl (circleRootOf_pow 4 _), hq]
   refine exists_lensUnit_of_holeChartPoint (norm_sq_lensPair_sphere _) (norm_sq_lensPair_sphere x)
     hP2 h2 (hPS ▸ hS) hPS ?_ ?_
   · rw [hP, hY]
@@ -550,7 +550,7 @@ theorem solidNegSection_solidNegChart {y : mobiusLens.{u}.Carrier}
   have hPS : holeSum (lensPair (sphereDownPoint (solidNegSectionLift (solidNegChart y)) :
       EuclideanSpace ℝ (Fin 4))).swap = holeSum (lensPair x).swap := by
     have h := holeSum_solidPair hg (circleI ^ 2 * (solidNegChart y).2)
-      (circleRootOf 4 (solidNegRootTarget (solidNegChart y)))⁻¹ (conePairNeg_snd _)
+      (Circle.circleRootOf 4 (solidNegRootTarget (solidNegChart y)))⁻¹ (conePairNeg_snd _)
       (solidNegRootTarget_root _)
     rw [inv_inv] at h
     rw [lensPair_solidNegSectionLift, Prod.swap_prod_mk, h, hq]
@@ -721,7 +721,7 @@ theorem mfderiv_solidSection_bijective {y : PlaneLift.{u} × Circle} (hy : coneG
       (Circle.coe_ne_zero _)
   have hS : holeSum (lensPair (sphereDownPoint (solidSectionLift y) :
       EuclideanSpace ℝ (Fin 4))) ≠ 0 := by
-    rw [lensPair_solidSectionLift, holeSum_solidPair hy y.2 (circleRootOf 4 (solidRootTarget y))
+    rw [lensPair_solidSectionLift, holeSum_solidPair hy y.2 (Circle.circleRootOf 4 (solidRootTarget y))
       rfl (circleRootOf_pow 4 _)]
     exact hy
   have hg : MDifferentiableAt (𝓡 3) PlaneCircleModel solidChart.{u} (lensUp (solidSection y)) :=
@@ -744,7 +744,7 @@ theorem mfderiv_solidNegSection_bijective {y : PlaneLift.{u} × Circle} (hy : co
       (Circle.coe_ne_zero _)
   have hS : holeSum (lensPair (sphereDownPoint (solidNegSectionLift y) :
       EuclideanSpace ℝ (Fin 4))).swap ≠ 0 := by
-    have h := holeSum_solidPair hy (circleI ^ 2 * y.2) (circleRootOf 4 (solidNegRootTarget y))⁻¹
+    have h := holeSum_solidPair hy (circleI ^ 2 * y.2) (Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹
       (conePairNeg_snd y) (solidNegRootTarget_root y)
     rw [inv_inv] at h
     rw [lensPair_solidNegSectionLift, Prod.swap_prod_mk, h]

@@ -15,11 +15,11 @@ open scoped ComplexConjugate ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def sphInnerRadial (p : ℕ) (a b τ x : ℝ) : ℝ :=
-  (1 - coneStep a b x) * x ^ p / 2 + coneStep a b x * (3 / 2 + compactProfileSlope * sphCanonF τ x)
+  (1 - Analysis.Parabolic.Energy.timeCutoff a b x) * x ^ p / 2 + Analysis.Parabolic.Energy.timeCutoff a b x * (3 / 2 + compactProfileSlope * sphCanonF τ x)
 
 def sphOuterRadial (p : ℕ) (a b τ x : ℝ) : ℝ :=
-  (1 - coneStep a b x) * (7 / 2 - x ^ p / 2) +
-    coneStep a b x * (3 - compactProfileSlope * sphCanonF τ x)
+  (1 - Analysis.Parabolic.Energy.timeCutoff a b x) * (7 / 2 - x ^ p / 2) +
+    Analysis.Parabolic.Energy.timeCutoff a b x * (3 - compactProfileSlope * sphCanonF τ x)
 
 theorem sphCanonF_ge {τ x : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hx : 0 ≤ x) : -1 < sphCanonF τ x := by
   have hd : 0 < 1 + x * τ := by nlinarith
@@ -54,7 +54,7 @@ theorem sphInnerRadial_pos {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : 
   have hp : 0 < x ^ p / 2 := by positivity
   have := convex_comb_pos hs0 hs1 hp hR
   unfold sphInnerRadial
-  linarith [show (1 - coneStep a b x) * x ^ p / 2 = (1 - coneStep a b x) * (x ^ p / 2) by ring]
+  linarith [show (1 - Analysis.Parabolic.Energy.timeCutoff a b x) * x ^ p / 2 = (1 - Analysis.Parabolic.Energy.timeCutoff a b x) * (x ^ p / 2) by ring]
 
 theorem exists_hasDerivAt_sphInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : ℝ} (hab : a < b)
     (hb : b ≤ 1) (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hx : 0 < x) :
@@ -65,9 +65,9 @@ theorem exists_hasDerivAt_sphInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
   have h := (((hasDerivAt_const x (1 : ℝ)).sub hs).mul ((hasDerivAt_pow p x).div_const 2)).add
     (hs.mul ((hasDerivAt_const x (3 / 2 : ℝ)).add (hF.const_mul compactProfileSlope)))
   have h' : HasDerivAt (sphInnerRadial p a b τ)
-      (deriv (coneStep a b) x * (3 / 2 + compactProfileSlope * sphCanonF τ x - x ^ p / 2) +
-        ((1 - coneStep a b x) * ((p : ℝ) * x ^ (p - 1) / 2) +
-          coneStep a b x * (compactProfileSlope * ((1 + τ ^ 2) / (1 + x * τ) ^ 2)))) x := by
+      (deriv (Analysis.Parabolic.Energy.timeCutoff a b) x * (3 / 2 + compactProfileSlope * sphCanonF τ x - x ^ p / 2) +
+        ((1 - Analysis.Parabolic.Energy.timeCutoff a b x) * ((p : ℝ) * x ^ (p - 1) / 2) +
+          Analysis.Parabolic.Energy.timeCutoff a b x * (compactProfileSlope * ((1 + τ ^ 2) / (1 + x * τ) ^ 2)))) x := by
     convert h using 1
     · funext s
       simp only [sphInnerRadial, Pi.add_apply, Pi.mul_apply, Pi.sub_apply]
@@ -80,7 +80,7 @@ theorem exists_hasDerivAt_sphInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
   have hs' := deriv_coneStep_nonneg hab x
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hFg := sphCanonF_ge hτ0 hτ1 hx.le
-  have h1 : 0 ≤ deriv (coneStep a b) x *
+  have h1 : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff a b) x *
       (3 / 2 + compactProfileSlope * sphCanonF τ x - x ^ p / 2) := by
     rcases le_or_gt x b with hxb | hxb
     · have : x ^ p ≤ 1 := pow_le_one₀ hx.le (le_trans hxb hb)
@@ -122,9 +122,9 @@ theorem exists_hasDerivAt_sphOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
     ((hasDerivAt_pow p x).div_const 2))).add (hs.mul ((hasDerivAt_const x (3 : ℝ)).sub
       (hF.const_mul compactProfileSlope)))
   have h' : HasDerivAt (sphOuterRadial p a b τ)
-      (deriv (coneStep a b) x * ((3 - compactProfileSlope * sphCanonF τ x) - (7 / 2 - x ^ p / 2)) +
-        ((1 - coneStep a b x) * -((p : ℝ) * x ^ (p - 1) / 2) +
-          coneStep a b x * -(compactProfileSlope * ((1 + τ ^ 2) / (1 + x * τ) ^ 2)))) x := by
+      (deriv (Analysis.Parabolic.Energy.timeCutoff a b) x * ((3 - compactProfileSlope * sphCanonF τ x) - (7 / 2 - x ^ p / 2)) +
+        ((1 - Analysis.Parabolic.Energy.timeCutoff a b x) * -((p : ℝ) * x ^ (p - 1) / 2) +
+          Analysis.Parabolic.Energy.timeCutoff a b x * -(compactProfileSlope * ((1 + τ ^ 2) / (1 + x * τ) ^ 2)))) x := by
     convert h using 1
     · funext s
       simp only [sphOuterRadial, Pi.add_apply, Pi.mul_apply, Pi.sub_apply]
@@ -136,7 +136,7 @@ theorem exists_hasDerivAt_sphOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
   have hs' := deriv_coneStep_nonneg hab x
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hFg := sphCanonF_ge hτ0 hτ1 hx.le
-  have h1 : deriv (coneStep a b) x * ((3 - compactProfileSlope * sphCanonF τ x) -
+  have h1 : deriv (Analysis.Parabolic.Energy.timeCutoff a b) x * ((3 - compactProfileSlope * sphCanonF τ x) -
       (7 / 2 - x ^ p / 2)) ≤ 0 := by
     rcases le_or_gt x b with hxb | hxb
     · have hx1 : x ^ p ≤ x := pow_le_of_le_one hx.le (by linarith) (by omega)

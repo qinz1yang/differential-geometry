@@ -287,7 +287,7 @@ theorem nonempty_bufferedFootprintData_of_terminalScalarBound_and_seedVolume {P 
   filter_upwards [hB] with k hk
   intro p' q hq hcross
   have hRq : R k = metricScalarAt ((Kh k).event (i k)).outputMetric q :=
-    (hRdef k).trans ((Kh k).metricScalarAt_eq_of_heq_stage (i k) (hi k) hq)
+    (hRdef k).trans ((Kh k).scalar_eq_of_heq (i k) (hi k) hq)
   obtain ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩ := hk p' q hq hcross
   rw [hRq] at hR'
   exact (Kh k).nonempty_bufferedFootprintData_of_terminal_scalar_bound (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
@@ -702,7 +702,7 @@ theorem hfootE_of_localSupplies_seedVol {P : OrientedThreeStage.{u}} {g : P.Metr
   obtain ⟨pp, Rc, hδ, hsc⟩ := hs
   have hsq : 0 < Real.sqrt (R k) := Real.sqrt_pos.mpr (hRpos k)
   have hRq : R k = metricScalarAt ((Kh k).event (i k)).outputMetric q :=
-    (hRdef k).trans ((Kh k).metricScalarAt_eq_of_heq_stage (i k) (hi k) hq)
+    (hRdef k).trans ((Kh k).scalar_eq_of_heq (i k) (hi k) hq)
   refine (Kh k).nonempty_bufferedFootprintData_of_terminal_scalar_bound (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross
     (lt_of_lt_of_eq (hRpos k) hRq)
     ⟨pp, Rc, QA * R k,

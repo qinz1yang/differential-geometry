@@ -98,7 +98,7 @@ theorem hprotC_top_of_ceiling
     · have hlt : KH.toHistory.time e.succ < KH.toHistory.time e2.succ := by
         rw [he2]
         exact KH.toHistory.time_strictMono e2.castSucc_lt_succ
-      exact (activeStage_eq_of_slab KH.toHistory e2 τI (by rw [← he2]) hlt).trans he2.symm
+      exact (ObservedHistory.activeStage_eq_of_mem_slab KH.toHistory e2 τI (by rw [← he2]) hlt).trans he2.symm
     · rw [hl]
       exact KH.toHistory.activeStage_eq_last_of_time_last_le τI (by rw [← hl])
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR

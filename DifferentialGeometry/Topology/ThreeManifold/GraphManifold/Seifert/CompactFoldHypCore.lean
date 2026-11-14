@@ -48,8 +48,8 @@ theorem wallSide_eq_hpForm (i : Fin 3) : ∃ α : ℝ, ∃ u : ℂ, ∀ z, σ.wa
     rw [CompactShape.wallSide_one_apply_sph, hpForm]
     simp only [mul_re, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im, mul_im]
     ring
-  · refine ⟨sideTwoThree σ * Real.sin σ.θ₂, (-((1 + sideTwoThree σ ^ 2) * Real.sin σ.θ₂) : ℝ) +
-      ((1 - sideTwoThree σ ^ 2) * Real.cos σ.θ₂ : ℝ) * I, fun z => ?_⟩
+  · refine ⟨CompactShape.sideTanTwo σ * Real.sin σ.θ₂, (-((1 + CompactShape.sideTanTwo σ ^ 2) * Real.sin σ.θ₂) : ℝ) +
+      ((1 - CompactShape.sideTanTwo σ ^ 2) * Real.cos σ.θ₂ : ℝ) * I, fun z => ?_⟩
     change σ.wallSide 2 z = _
     rw [wallSide_two_apply h, hpForm]
     simp only [mul_re, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im, mul_im]
@@ -57,10 +57,10 @@ theorem wallSide_eq_hpForm (i : Fin 3) : ∃ α : ℝ, ∃ u : ℂ, ∀ z, σ.wa
 
 theorem wallSide_mobInv_smul (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1) (hpi : 0 < σ.wallSide i p)
     (hz : ‖z‖ < 1) (hzi : 0 ≤ σ.wallSide i z) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
-    0 ≤ σ.wallSide i (mobInv p ((s : ℂ) * mob p z)) ∧
-      (s < 1 → 0 < σ.wallSide i (mobInv p ((s : ℂ) * mob p z))) := by
+    0 ≤ σ.wallSide i (mobInv p ((s : ℂ) * Complex.diskMoebius p z)) ∧
+      (s < 1 → 0 < σ.wallSide i (mobInv p ((s : ℂ) * Complex.diskMoebius p z))) := by
   obtain ⟨α, u, hw⟩ := wallSide_eq_hpForm h i
-  set Z := mob p z with hZ
+  set Z := Complex.diskMoebius p z with hZ
   have hZ1 : ‖Z‖ < 1 := norm_mob_lt_one hp hz
   have hsZ : ‖(s : ℂ) * Z‖ < 1 := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs0]
@@ -106,13 +106,13 @@ theorem wallSide_mobInv_smul (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1) (hpi : 0
 
 theorem mobInv_smul_mem_triangle {p z : ℂ} (hp : ‖p‖ < 1) (hpi : ∀ i, 0 < σ.wallSide i p)
     (hz : z ∈ σ.triangle) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
-    mobInv p ((s : ℂ) * mob p z) ∈ σ.triangle ∧
-      (s < 1 → ∀ i, 0 < σ.wallSide i (mobInv p ((s : ℂ) * mob p z))) := by
+    mobInv p ((s : ℂ) * Complex.diskMoebius p z) ∈ σ.triangle ∧
+      (s < 1 → ∀ i, 0 < σ.wallSide i (mobInv p ((s : ℂ) * Complex.diskMoebius p z))) := by
   have hz1 := norm_lt_one_of_mem h hz
-  have hZ1 : ‖mob p z‖ < 1 := norm_mob_lt_one hp hz1
-  have hsZ : ‖(s : ℂ) * mob p z‖ < 1 := by
+  have hZ1 : ‖Complex.diskMoebius p z‖ < 1 := norm_mob_lt_one hp hz1
+  have hsZ : ‖(s : ℂ) * Complex.diskMoebius p z‖ < 1 := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs0]
-    exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg (mob p z)) hs1) hZ1
+    exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg (Complex.diskMoebius p z)) hs1) hZ1
   refine ⟨⟨?_, fun i => (wallSide_mobInv_smul h i hp (hpi i) hz1 (hz.2 i) hs0 hs1).1⟩,
     fun hs i => (wallSide_mobInv_smul h i hp (hpi i) hz1 (hz.2 i) hs0 hs1).2 hs⟩
   rw [CompactShape.plane_hyp h, mem_ball_zero_iff]
@@ -129,24 +129,24 @@ theorem ne_zero_of_wallSide_pos {z : ℂ} (hz : ∀ i, 0 < σ.wallSide i z) : z 
 omit h in
 theorem continuousAt_mobInv {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) :
     ContinuousAt (mobInv p) Z := by
-  have e : mobInv p = mob (-p) := funext (mobInv_eq_mob_neg p)
+  have e : mobInv p = Complex.diskMoebius (-p) := funext (mobInv_eq_mob_neg p)
   rw [e]
   apply (contDiffAt_mob _).continuousAt
   rw [map_neg, neg_mul, sub_neg_eq_add]
   exact one_add_conj_mul_ne_zero hp hZ
 
 omit h in
-theorem mob_mobInv_of_norm {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) : mob p (mobInv p Z) = Z :=
+theorem mob_mobInv_of_norm {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) : Complex.diskMoebius p (mobInv p Z) = Z :=
   mob_mobInv (normSq_lt_one_of_norm_lt hp).ne (one_add_conj_mul_ne_zero hp hZ)
 
 omit h in
-theorem mobInv_mob_of_norm {p z : ℂ} (hp : ‖p‖ < 1) (hz : ‖z‖ < 1) : mobInv p (mob p z) = z :=
+theorem mobInv_mob_of_norm {p z : ℂ} (hp : ‖p‖ < 1) (hz : ‖z‖ < 1) : mobInv p (Complex.diskMoebius p z) = z :=
   mobInv_mob (normSq_lt_one_of_norm_lt hp).ne (one_sub_conj_mul_ne_zero hp hz)
 
 end Star
 
 variable (σ) in
-def hypCoreOut (p : ℂ) (t : ℝ) : Set ℂ := {z | z ∈ σ.triangle ∧ z ≠ 0 ∧ t < ‖mob p z‖}
+def hypCoreOut (p : ℂ) (t : ℝ) : Set ℂ := {z | z ∈ σ.triangle ∧ z ≠ 0 ∧ t < ‖Complex.diskMoebius p z‖}
 
 section CoreOut
 
@@ -155,7 +155,7 @@ include h
 
 theorem isPreconnected_hypCoreOut {p : ℂ} {t m : ℝ} (hp : ‖p‖ < 1) (hm : 0 < m) (ht : 0 < t)
     (htm : t + m < 1)
-    (hcore : ∀ z, ‖z‖ < 1 → ‖mob p z‖ < t + m → z ∈ σ.triangle ∧ ∀ i, 0 < σ.wallSide i z) :
+    (hcore : ∀ z, ‖z‖ < 1 → ‖Complex.diskMoebius p z‖ < t + m → z ∈ σ.triangle ∧ ∀ i, 0 < σ.wallSide i z) :
     IsPreconnected (hypCoreOut σ p t) := by
   have hpi : ∀ i, 0 < σ.wallSide i p :=
     (hcore p hp (by rw [mob_self, norm_zero]; linarith only [ht, hm])).2
@@ -183,7 +183,7 @@ theorem isPreconnected_hypCoreOut {p : ℂ} {t m : ℝ} (hp : ‖p‖ < 1) (hm :
   refine isPreconnected_of_forall (mobInv p (ρ₂ : ℂ)) fun z hz => ?_
   obtain ⟨hzT, hz0, hzr⟩ := hz
   have hz1 := norm_lt_one_of_mem h hzT
-  set Z := mob p z with hZ
+  set Z := Complex.diskMoebius p z with hZ
   set d := ‖Z‖ with hd
   have htd : t < d := hzr
   have hd0 : 0 < d := ht.trans htd
@@ -211,7 +211,7 @@ theorem isPreconnected_hypCoreOut {p : ℂ} {t m : ℝ} (hp : ‖p‖ < 1) (hm :
     have hn := hnorm s hs0
     rcases le_or_gt s 1 with hs1 | hs1
     · obtain ⟨hT, hpos⟩ := mobInv_smul_mem_triangle h hp hpi hzT hs0 hs1
-      have hmg : mob p (g s) = (s : ℂ) * Z := mob_mobInv_of_norm hp (by rw [hn]; exact hlt1)
+      have hmg : Complex.diskMoebius p (g s) = (s : ℂ) * Z := mob_mobInv_of_norm hp (by rw [hn]; exact hlt1)
       refine ⟨hT, ?_, by rw [hmg, hn]; exact hlo⟩
       rcases hs1.lt_or_eq with hs1 | hs1
       · exact ne_zero_of_wallSide_pos (hpos hs1)
@@ -308,7 +308,7 @@ theorem hypInnerRadial_lt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ
   have hA : ϖ ^ p / 2 < 19 / 10 := by
     have := pow_le_one₀ hϖ0 hϖ1.le (n := p)
     linarith only [this]
-  have hB : 3 / 2 + compactProfileSlope * canonForm τ ϖ < 19 / 10 := by
+  have hB : 3 / 2 + compactProfileSlope * Geometry.Hyperbolic.canonForm τ ϖ < 19 / 10 := by
     unfold compactProfileSlope
     linarith only [hc.2]
   unfold hypInnerRadial
@@ -323,7 +323,7 @@ theorem hypOuterRadial_lt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ
   have hA : 7 / 2 - ϖ ^ p / 2 < 7 / 2 := by
     have := pow_pos hϖ0 p
     linarith only [this]
-  have hB : 3 - compactProfileSlope * canonForm τ ϖ < 7 / 2 := by
+  have hB : 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm τ ϖ < 7 / 2 := by
     unfold compactProfileSlope
     linarith only [hc.1]
   unfold hypOuterRadial
@@ -563,12 +563,12 @@ theorem hypPreFold_image {L : HypLayout} (hg : 0 < L.g) {z : ℂ} (hz : z ∈ σ
   have hz1 := norm_lt_one_of_mem h hz
   have hv1 : ¬ hd σ 0 z < L.g → z ≠ σ.vertexOne := fun hc e => hc (by
     rw [e]
-    change ‖mob σ.vertexOne σ.vertexOne‖ < L.g
+    change ‖Complex.diskMoebius σ.vertexOne σ.vertexOne‖ < L.g
     rw [mob_self, norm_zero]
     exact hg)
   have hv2 : ¬ hd σ 1 z < L.g → z ≠ σ.vertexTwo := fun hc e => hc (by
     rw [e]
-    change ‖mob σ.vertexTwo σ.vertexTwo‖ < L.g
+    change ‖Complex.diskMoebius σ.vertexTwo σ.vertexTwo‖ < L.g
     rw [mob_self, norm_zero]
     exact hg)
   unfold hypPreFold
@@ -590,7 +590,7 @@ end Image
 
 theorem contDiffAt_mobInv {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) :
     ContDiffAt ℝ ∞ (mobInv p) Z := by
-  have e : mobInv p = mob (-p) := funext (mobInv_eq_mob_neg p)
+  have e : mobInv p = Complex.diskMoebius (-p) := funext (mobInv_eq_mob_neg p)
   rw [e]
   apply contDiffAt_mob
   rw [map_neg, neg_mul, sub_neg_eq_add]
@@ -598,7 +598,7 @@ theorem contDiffAt_mobInv {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) :
 
 theorem det_fderiv_mobInv_pos {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) :
     0 < (fderiv ℝ (mobInv p) Z).det := by
-  have e : mobInv p = mob (-p) := funext (mobInv_eq_mob_neg p)
+  have e : mobInv p = Complex.diskMoebius (-p) := funext (mobInv_eq_mob_neg p)
   rw [e]
   apply det_fderiv_mob_pos
   · rw [normSq_neg]
@@ -613,9 +613,9 @@ include h
 
 theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ} (hp : ‖p‖ < 1)
     (hm : 0 < m) (hmt : m < t) (htm : t + m < 1)
-    (hcore : ∀ z, ‖z‖ < 1 → ‖mob p z‖ < t + m → z ∈ σ.triangle ∧ ∀ i, 0 < σ.wallSide i z)
+    (hcore : ∀ z, ‖z‖ < 1 → ‖Complex.diskMoebius p z‖ < t + m → z ∈ σ.triangle ∧ ∀ i, 0 < σ.wallSide i z)
     (hGo : IsOpen G) (hGd : ∀ z ∈ G, ‖z‖ < 1)
-    (hGT : ∀ z ∈ σ.triangle, z ≠ 0 → t - m < ‖mob p z‖ → z ∈ G)
+    (hGT : ∀ z ∈ σ.triangle, z ≠ 0 → t - m < ‖Complex.diskMoebius p z‖ → z ∈ G)
     (hEs : ∀ z ∈ G, ContDiffAt ℝ ∞ E z)
     (hEd : ∀ z ∈ G, z ≠ σ.vertexOne → z ≠ σ.vertexTwo → 0 < (fderiv ℝ E z).det)
     (hinj : InjOn E (σ.triangle \ {0}))
@@ -624,17 +624,17 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
     {ρ : ℝ} (hρ : 0 < ρ)
     (hout : ∀ z ∈ σ.triangle, 0 < ‖z‖ → ‖z‖ < ρ → E z = compactOuterGerm σ.p₃ z) :
     ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 : ℂ) ∉ U ∧ (∀ z ∈ U, ‖z‖ < 1) ∧
-      σ.triangle \ {0} ⊆ U ∧ (∀ z ∈ G, z ≠ 0 → t < ‖mob p z‖ → z ∈ U) ∧
+      σ.triangle \ {0} ⊆ U ∧ (∀ z ∈ G, z ≠ 0 → t < ‖Complex.diskMoebius p z‖ → z ∈ U) ∧
       ContDiffOn ℝ ∞ F U ∧
       (∀ z ∈ U, z ≠ σ.vertexOne → z ≠ σ.vertexTwo → 0 < (fderiv ℝ F z).det) ∧
-      (∀ z, t ≤ ‖mob p z‖ → F z = E z) ∧
+      (∀ z, t ≤ ‖Complex.diskMoebius p z‖ → F z = E z) ∧
       InjOn F (σ.triangle \ {0}) ∧ MapsTo F (σ.triangle \ {0}) basePlusSeven := by
   have ht0 : 0 < t := hm.trans hmt
   have ht1 : t < 1 := (lt_add_of_pos_right t hm).trans htm
   set E' : ℂ → ℂ := fun Z => E (mobInv p Z) with hE'
   have hann : ∀ Z : ℂ, t - m < ‖Z‖ → ‖Z‖ < t + m → ‖Z‖ < 1 ∧ mobInv p Z ∈ σ.triangle ∧
       (∀ i, 0 < σ.wallSide i (mobInv p Z)) ∧ mobInv p Z ≠ 0 ∧ mobInv p Z ≠ σ.vertexOne ∧
-      mobInv p Z ≠ σ.vertexTwo ∧ mobInv p Z ∈ G ∧ mob p (mobInv p Z) = Z := by
+      mobInv p Z ≠ σ.vertexTwo ∧ mobInv p Z ∈ G ∧ Complex.diskMoebius p (mobInv p Z) = Z := by
     intro Z h1 h2
     have hZ1 : ‖Z‖ < 1 := h2.trans htm
     have hm' := mob_mobInv_of_norm hp hZ1
@@ -680,18 +680,18 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
   set M := ‖E' qmax‖ with hM
   have hM7 : M < 7 / 2 := (hsph qmax hqmax).2.2.2.2.1
   have hM0 : 0 ≤ M := norm_nonneg _
-  set x := min (ρ / 2) (min (sideTwoThree σ) (7 / 2 - M)) with hx
+  set x := min (ρ / 2) (min (CompactShape.sideTanTwo σ) (7 / 2 - M)) with hx
   have hx0 : 0 < x := lt_min (div_pos hρ two_pos)
     (lt_min (sideTwoThree_pos h) (sub_pos.2 hM7))
   have hxρ : x < ρ := lt_of_le_of_lt (min_le_left _ _) (half_lt_self hρ)
-  have hxv : x ≤ sideTwoThree σ := (min_le_right _ _).trans (min_le_left _ _)
+  have hxv : x ≤ CompactShape.sideTanTwo σ := (min_le_right _ _).trans (min_le_left _ _)
   have hxM : x ≤ 7 / 2 - M := (min_le_right _ _).trans (min_le_right _ _)
   have hx1 : x < 1 := lt_of_le_of_lt hxv (sideTwoThree_lt_one h)
   set zt : ℂ := (x : ℂ) with hzt
   have hztT : zt ∈ σ.triangle := σ.real_mem_triangle hx0.le hxv
   have hztn : ‖zt‖ = x := by rw [hzt, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hx0]
   have hzt0 : zt ≠ 0 := norm_pos_iff.1 (by rw [hztn]; exact hx0)
-  have hztc : t < ‖mob p zt‖ := by
+  have hztc : t < ‖Complex.diskMoebius p zt‖ := by
     by_contra hc
     push Not at hc
     have := (hcore zt (by rw [hztn]; exact hx1)
@@ -764,40 +764,40 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
       rw [← hqv]
       exact (hsph q hq).2.2.2.2
     exact disjoint_left.1 (hQc S₀ hS₀ hS₀b hΓ) huS ⟨w, hw, rfl⟩
-  have hφc : ∀ z : ℂ, ‖z‖ < 1 → ContDiffAt ℝ ∞ (mob p) z := fun z hz =>
+  have hφc : ∀ z : ℂ, ‖z‖ < 1 → ContDiffAt ℝ ∞ (Complex.diskMoebius p) z := fun z hz =>
     contDiffAt_mob (one_sub_conj_mul_ne_zero hp hz)
   classical
-  set F : ℂ → ℂ := fun z => if ‖z‖ < 1 ∧ ‖mob p z‖ < t then Q (mob p z) else E z with hFdef
-  have hF1 : ∀ z, ¬ (‖z‖ < 1 ∧ ‖mob p z‖ < t) → F z = E z := fun z hz => ite_eq_right hz
-  have hFE : ∀ z, t ≤ ‖mob p z‖ → F z = E z := fun z hz =>
+  set F : ℂ → ℂ := fun z => if ‖z‖ < 1 ∧ ‖Complex.diskMoebius p z‖ < t then Q (Complex.diskMoebius p z) else E z with hFdef
+  have hF1 : ∀ z, ¬ (‖z‖ < 1 ∧ ‖Complex.diskMoebius p z‖ < t) → F z = E z := fun z hz => ite_eq_right hz
+  have hFE : ∀ z, t ≤ ‖Complex.diskMoebius p z‖ → F z = E z := fun z hz =>
     hF1 z fun h' => absurd h'.2 (not_lt.2 hz)
-  have hFQ : ∀ z, ‖z‖ < 1 → (mob p z ∈ V ∨ ‖mob p z‖ < t) → F z = Q (mob p z) := by
+  have hFQ : ∀ z, ‖z‖ < 1 → (Complex.diskMoebius p z ∈ V ∨ ‖Complex.diskMoebius p z‖ < t) → F z = Q (Complex.diskMoebius p z) := by
     intro z hz1 hc
-    by_cases hb : ‖mob p z‖ < t
+    by_cases hb : ‖Complex.diskMoebius p z‖ < t
     · exact ite_eq_left ⟨hz1, hb⟩
     · rw [hF1 z fun h' => hb h'.2]
       rcases hc with hV | hb'
       · rw [hQV hV]
-        change E z = E (mobInv p (mob p z))
+        change E z = E (mobInv p (Complex.diskMoebius p z))
         rw [mobInv_mob_of_norm hp hz1]
       · exact absurd hb' hb
-  have hφcont : ContinuousOn (mob p) (ball (0 : ℂ) 1) := fun z hz =>
+  have hφcont : ContinuousOn (Complex.diskMoebius p) (ball (0 : ℂ) 1) := fun z hz =>
     (hφc z (mem_ball_zero_iff.1 hz)).continuousAt.continuousWithinAt
-  set W := ball (0 : ℂ) 1 ∩ mob p ⁻¹' (V ∪ ball 0 t) with hW
+  set W := ball (0 : ℂ) 1 ∩ Complex.diskMoebius p ⁻¹' (V ∪ ball 0 t) with hW
   have hWo : IsOpen W := hφcont.isOpen_inter_preimage isOpen_ball (hVo.union isOpen_ball)
-  have hWmem : ∀ z ∈ W, ‖z‖ < 1 ∧ (mob p z ∈ V ∨ ‖mob p z‖ < t) := by
+  have hWmem : ∀ z ∈ W, ‖z‖ < 1 ∧ (Complex.diskMoebius p z ∈ V ∨ ‖Complex.diskMoebius p z‖ < t) := by
     intro z hz
     refine ⟨mem_ball_zero_iff.1 hz.1, ?_⟩
     rcases hz.2 with h' | h'
     · exact Or.inl h'
     · exact Or.inr (mem_ball_zero_iff.1 h')
-  have hFW : ∀ z ∈ W, F z = Q (mob p z) := fun z hz => hFQ z (hWmem z hz).1 (hWmem z hz).2
-  set G' := G ∩ mob p ⁻¹' {w | t < ‖w‖} with hG'
+  have hFW : ∀ z ∈ W, F z = Q (Complex.diskMoebius p z) := fun z hz => hFQ z (hWmem z hz).1 (hWmem z hz).2
+  set G' := G ∩ Complex.diskMoebius p ⁻¹' {w | t < ‖w‖} with hG'
   have hG'o : IsOpen G' := ContinuousOn.isOpen_inter_preimage
     (fun z hz => (hφc z (hGd z hz)).continuousAt.continuousWithinAt) hGo
     (isOpen_lt continuous_const continuous_norm)
   have hFG : ∀ z ∈ G', F z = E z := fun z hz => hFE z (le_of_lt hz.2)
-  have hevW : ∀ z ∈ W, F =ᶠ[𝓝 z] (Q ∘ mob p) := fun z hz =>
+  have hevW : ∀ z ∈ W, F =ᶠ[𝓝 z] (Q ∘ Complex.diskMoebius p) := fun z hz =>
     Filter.eventually_of_mem (hWo.mem_nhds hz) hFW
   have hevG : ∀ z ∈ G', F =ᶠ[𝓝 z] E := fun z hz =>
     Filter.eventually_of_mem (hG'o.mem_nhds hz) hFG
@@ -810,7 +810,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
   · rintro z ⟨hzT, hz0⟩
     have hz1 := norm_lt_one_of_mem h hzT
     refine ⟨?_, hz0⟩
-    rcases lt_trichotomy ‖mob p z‖ t with hc | hc | hc
+    rcases lt_trichotomy ‖Complex.diskMoebius p z‖ t with hc | hc | hc
     · exact Or.inl ⟨mem_ball_zero_iff.2 hz1, Or.inr (mem_ball_zero_iff.2 hc)⟩
     · exact Or.inl ⟨mem_ball_zero_iff.2 hz1, Or.inl (hsV (mem_sphere_zero_iff_norm.2 hc))⟩
     · exact Or.inr ⟨hGT z hzT hz0 ((sub_lt_self t hm).trans hc), hc⟩
@@ -829,18 +829,18 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
         (one_sub_conj_mul_ne_zero hp (hWmem z hw).1))
     · rw [(hevG z hg).fderiv_eq]
       exact hEd z hg.1 h1 h2
-  · have key : ∀ a b : ℂ, a ∈ σ.triangle \ {0} → b ∈ σ.triangle \ {0} → ‖mob p a‖ < t →
-        t ≤ ‖mob p b‖ → F a = F b → False := by
+  · have key : ∀ a b : ℂ, a ∈ σ.triangle \ {0} → b ∈ σ.triangle \ {0} → ‖Complex.diskMoebius p a‖ < t →
+        t ≤ ‖Complex.diskMoebius p b‖ → F a = F b → False := by
       intro a b ha hb hna hnb hab
       have ha1 := norm_lt_one_of_mem h ha.1
       have hb1 := norm_lt_one_of_mem h hb.1
-      have hFa : F a = Q (mob p a) := hFQ a ha1 (Or.inr hna)
+      have hFa : F a = Q (Complex.diskMoebius p a) := hFQ a ha1 (Or.inr hna)
       rcases hnb.lt_or_eq with hlt | heq
       · have hbS : E b ∈ S := Or.inl ⟨b, ⟨hb.1, hb.2, hlt⟩, rfl⟩
         rw [← hFE b hnb, ← hab, hFa] at hbS
         exact disjoint_left.1 (hQc S hSc hSb hSd) hbS
-          ⟨mob p a, by rw [mem_ball_zero_iff]; exact hna, rfl⟩
-      · have hbV : mob p b ∈ V := hsV (by rw [mem_sphere_zero_iff_norm]; exact heq.symm)
+          ⟨Complex.diskMoebius p a, by rw [mem_ball_zero_iff]; exact hna, rfl⟩
+      · have hbV : Complex.diskMoebius p b ∈ V := hsV (by rw [mem_sphere_zero_iff_norm]; exact heq.symm)
         rw [hFa, hFQ b hb1 (Or.inl hbV)] at hab
         have := hQi hab
         rw [this] at hna
@@ -848,7 +848,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
     intro z hz z' hz' heq
     have hz1 := norm_lt_one_of_mem h hz.1
     have hz1' := norm_lt_one_of_mem h hz'.1
-    by_cases h1 : ‖mob p z‖ < t <;> by_cases h2 : ‖mob p z'‖ < t
+    by_cases h1 : ‖Complex.diskMoebius p z‖ < t <;> by_cases h2 : ‖Complex.diskMoebius p z'‖ < t
     · rw [hFQ z hz1 (Or.inr h1), hFQ z' hz1' (Or.inr h2)] at heq
       have := hQi heq
       rw [← mobInv_mob_of_norm hp hz1, this, mobInv_mob_of_norm hp hz1']
@@ -858,32 +858,32 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
       exact hinj hz hz' heq
   · rintro z ⟨hzT, hz0⟩
     have hz1 := norm_lt_one_of_mem h hzT
-    by_cases hc : ‖mob p z‖ < t
+    by_cases hc : ‖Complex.diskMoebius p z‖ < t
     · rw [hFQ z hz1 (Or.inr hc)]
-      have := hQball ⟨mob p z, by rw [mem_ball_zero_iff]; exact hc, rfl⟩
+      have := hQball ⟨Complex.diskMoebius p z, by rw [mem_ball_zero_iff]; exact hc, rfl⟩
       exact ⟨this.1, this.2.le⟩
     · rw [hFE z (not_lt.1 hc)]
       obtain ⟨hn, hi, -⟩ := himg z hzT hz0
       exact ⟨hn, hi⟩
 
 theorem hypFold_refl_of_far {L : HypLayout} (hab : L.a < L.b) (hb1 : L.b < 1)
-    (hc1 : canonForm (tauOne σ) L.b < -L.e) (hc2 : canonForm (tauTwo σ) L.b < -L.e)
+    (hc1 : Geometry.Hyperbolic.canonForm (tauOne σ) L.b < -L.e) (hc2 : Geometry.Hyperbolic.canonForm (tauTwo σ) L.b < -L.e)
     (hβ0 : 0 < L.β) (hβ : L.β < L.β') {F : ℂ → ℂ} {p : ℂ} {t : ℝ}
-    (hFE : ∀ z, t ≤ ‖mob p z‖ → F z = hypPreFold σ L z) (i : Fin 3)
-    (hV : ∀ z ∈ hypWallNbhd σ L i, t ≤ ‖mob p z‖) {z : ℂ} (hz : z ∈ hypWallNbhd σ L i) :
+    (hFE : ∀ z, t ≤ ‖Complex.diskMoebius p z‖ → F z = hypPreFold σ L z) (i : Fin 3)
+    (hV : ∀ z ∈ hypWallNbhd σ L i, t ≤ ‖Complex.diskMoebius p z‖) {z : ℂ} (hz : z ∈ hypWallNbhd σ L i) :
     F (σ.refl i z) = conj (F z) := by
   rw [hFE _ (hV _ (refl_mapsTo_hypWallNbhd h L i hz)), hFE z (hV z hz)]
   exact hypPreFold_refl h hab hb1 hc1 hc2 hβ0 hβ i hz
 
 theorem hypPreFold_eq_outer {L : HypLayout} (hgb : L.g < L.b) (hb1 : L.b < 1) (he : 0 < L.e)
-    (hc1 : canonForm (tauOne σ) L.b < -L.e) (hc2 : canonForm (tauTwo σ) L.b < -L.e)
+    (hc1 : Geometry.Hyperbolic.canonForm (tauOne σ) L.b < -L.e) (hc2 : Geometry.Hyperbolic.canonForm (tauTwo σ) L.b < -L.e)
     (hg₃ : L.g₃ < tauThree σ) {z : ℂ} (hz : z ∈ σ.triangle) (hzg : ‖z‖ < L.g₃) :
     hypPreFold σ L z = compactOuterGerm σ.p₃ z := by
   have hτ := tau_mem h 2
   have hz1 : ‖z‖ < tauThree σ := hzg.trans hg₃
   have hn : canon σ 2 z < 0 := by
-    change canonForm (tauThree σ) ‖z‖ < 0
-    unfold canonForm
+    change Geometry.Hyperbolic.canonForm (tauThree σ) ‖z‖ < 0
+    unfold Geometry.Hyperbolic.canonForm
     exact div_neg_of_neg_of_pos (sub_neg.2 hz1)
       (by nlinarith only [norm_nonneg z, hz1, hτ.1, tauThree_lt_one (σ := σ)])
   have h0 : ¬ hd σ 0 z < L.g := not_lt.2 (lt_hd_of_canon_nonneg h 0
@@ -894,7 +894,7 @@ theorem hypPreFold_eq_outer {L : HypLayout} (hgb : L.g < L.b) (hb1 : L.b < 1) (h
   rw [ite_eq_right h0, ite_eq_right h1, ite_eq_left hzg]
 
 theorem hypWallNbhd_far_core (i : Fin 3) {z : ℂ} (hz : z ∈ hypWallNbhd σ (hypLayout σ) i) :
-    hypCoreRadius σ ≤ ‖mob (hypCoreCenter σ) z‖ := by
+    hypCoreRadius σ ≤ ‖Complex.diskMoebius (hypCoreCenter σ) z‖ := by
   have hz1 := (hypWallNbhd_subset (hypLayout σ) (hypLayout_params h).2.2.2.2.2.2.2.2.2.2.2.1 i
     hz).1
   by_contra hc
@@ -914,17 +914,17 @@ theorem hypWallNbhd_far_core (i : Fin 3) {z : ℂ} (hz : z ∈ hypWallNbhd σ (h
 
 theorem exists_hypFoldCore_layout {G : Set ℂ} (hGo : IsOpen G) (hGd : ∀ z ∈ G, ‖z‖ < 1)
     (hGT : ∀ z ∈ σ.triangle, z ≠ 0 →
-      hypCoreRadius σ - hypCoreMargin σ < ‖mob (hypCoreCenter σ) z‖ → z ∈ G)
+      hypCoreRadius σ - hypCoreMargin σ < ‖Complex.diskMoebius (hypCoreCenter σ) z‖ → z ∈ G)
     (hEs : ∀ z ∈ G, ContDiffAt ℝ ∞ (hypPreFold σ (hypLayout σ)) z)
     (hEd : ∀ z ∈ G, z ≠ σ.vertexOne → z ≠ σ.vertexTwo →
       0 < (fderiv ℝ (hypPreFold σ (hypLayout σ)) z).det)
     (hinj : InjOn (hypPreFold σ (hypLayout σ)) (σ.triangle \ {0})) :
     ∃ F : ℂ → ℂ, ∃ U : Set ℂ, IsOpen U ∧ (0 : ℂ) ∉ U ∧ (∀ z ∈ U, ‖z‖ < 1) ∧
       σ.triangle \ {0} ⊆ U ∧
-      (∀ z ∈ G, z ≠ 0 → hypCoreRadius σ < ‖mob (hypCoreCenter σ) z‖ → z ∈ U) ∧
+      (∀ z ∈ G, z ≠ 0 → hypCoreRadius σ < ‖Complex.diskMoebius (hypCoreCenter σ) z‖ → z ∈ U) ∧
       ContDiffOn ℝ ∞ F U ∧
       (∀ z ∈ U, z ≠ σ.vertexOne → z ≠ σ.vertexTwo → 0 < (fderiv ℝ F z).det) ∧
-      (∀ z, hypCoreRadius σ ≤ ‖mob (hypCoreCenter σ) z‖ → F z = hypPreFold σ (hypLayout σ) z) ∧
+      (∀ z, hypCoreRadius σ ≤ ‖Complex.diskMoebius (hypCoreCenter σ) z‖ → F z = hypPreFold σ (hypLayout σ) z) ∧
       (∀ i, ∀ z ∈ hypWallNbhd σ (hypLayout σ) i, F (σ.refl i z) = conj (F z)) ∧
       InjOn F (σ.triangle \ {0}) ∧ MapsTo F (σ.triangle \ {0}) basePlusSeven := by
   obtain ⟨hg0, hga, hab, hb1, he, hc1, hc2, hβ0, hβ, -, -, hg₃0, hg₃a, ha₃, hb₃, -⟩ :=

@@ -259,7 +259,7 @@ theorem sphModTwo_ge_sphInj {z : ℂ} (h : σ.sphCornerRad 1 ≤ ‖σ.rotTwo z�
   unfold sphModTwo compactProfileSlope at *
   linarith
 
-theorem tau_zero_lt_tOneThree_sphInj : σ.sphTau 0 < σ.sphTOneThree := by
+theorem tau_zero_lt_tOneThree_sphInj : σ.sphTau 0 < σ.sideTanOne := by
   have e := sphTau_oplus_onethree hs
   have t0 := sphTau_pos hs 0
   have t2 := sphTau_pos hs 2
@@ -289,7 +289,7 @@ theorem tau_one_lt_tOneTwo_sphInj : σ.sphTau 1 < σ.sphTOneTwo := by
   nlinarith [mul_le_mul_of_nonneg_right h (by linarith : (0 : ℝ) ≤ 1 - σ.sphTau 0 * σ.sphTau 1),
     mul_pos (mul_pos t1 t1) t0]
 
-theorem tau_one_lt_tTwoThree_sphInj : σ.sphTau 1 < σ.sphTTwoThree := by
+theorem tau_one_lt_tTwoThree_sphInj : σ.sphTau 1 < σ.sideTanTwo := by
   have e := sphTau_oplus_twothree hs
   have t1 := sphTau_pos hs 1
   have t2 := sphTau_pos hs 2
@@ -828,7 +828,7 @@ theorem sphOuter_ge_three_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h : ‖z‖
   have hτ1 := coneStep_le_one σ.sphOuterBlendStart σ.sphOuterBlendEnd ‖z‖
   unfold sphOuterRadial compactProfileSlope
   nlinarith [mul_nonneg hτ0 (by linarith : (0 : ℝ) ≤ -(2 / 5 * sphCanonF (σ.sphTau 2) ‖z‖)),
-    mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - coneStep σ.sphOuterBlendStart σ.sphOuterBlendEnd ‖z‖)
+    mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - Analysis.Parabolic.Energy.timeCutoff σ.sphOuterBlendStart σ.sphOuterBlendEnd ‖z‖)
       (by linarith : (0 : ℝ) ≤ 7 / 2 - ‖z‖ ^ σ.p₃ / 2 - 3)]
 
 theorem sphOuter_gt_sphInj {z : ℂ} (hz : z ∈ σ.triangle) :

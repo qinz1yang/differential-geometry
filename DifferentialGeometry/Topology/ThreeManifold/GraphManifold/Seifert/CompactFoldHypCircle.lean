@@ -20,9 +20,9 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
-def hcirc (v z : ℂ) (t : ℝ) : ℂ := mobInv v (mob v z * exp ((t : ℂ) * I))
+def hcirc (v z : ℂ) (t : ℝ) : ℂ := mobInv v (Complex.diskMoebius v z * exp ((t : ℂ) * I))
 
-def hrad (v z : ℂ) : ℂ := mob v z * (1 - conj v * z) ^ 2 / (1 - (normSq v : ℂ))
+def hrad (v z : ℂ) : ℂ := Complex.diskMoebius v z * (1 - conj v * z) ^ 2 / (1 - (normSq v : ℂ))
 
 section Disc
 
@@ -33,22 +33,22 @@ theorem hcirc_zero : hcirc v z 0 = z := by
   rw [hcirc, ofReal_zero, zero_mul, Complex.exp_zero, mul_one,
     mobInv_mob (normSq_lt_one_of_norm_lt hv).ne (one_sub_conj_mul_ne_zero hv hz)]
 
-theorem norm_mob_mul_exp_lt (t : ℝ) : ‖mob v z * exp ((t : ℂ) * I)‖ < 1 := by
+theorem norm_mob_mul_exp_lt (t : ℝ) : ‖Complex.diskMoebius v z * exp ((t : ℂ) * I)‖ < 1 := by
   rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph]
   exact norm_mob_lt_one hv hz
 
 theorem norm_hcirc_lt_one (t : ℝ) : ‖hcirc v z t‖ < 1 :=
   norm_mobInv_lt_one hv (norm_mob_mul_exp_lt hv hz t)
 
-theorem mob_hcirc (t : ℝ) : mob v (hcirc v z t) = mob v z * exp ((t : ℂ) * I) :=
+theorem mob_hcirc (t : ℝ) : Complex.diskMoebius v (hcirc v z t) = Complex.diskMoebius v z * exp ((t : ℂ) * I) :=
   mob_mobInv (normSq_lt_one_of_norm_lt hv).ne
     (one_add_conj_mul_ne_zero hv (norm_mob_mul_exp_lt hv hz t))
 
-theorem norm_mob_hcirc (t : ℝ) : ‖mob v (hcirc v z t)‖ = ‖mob v z‖ := by
+theorem norm_mob_hcirc (t : ℝ) : ‖Complex.diskMoebius v (hcirc v z t)‖ = ‖Complex.diskMoebius v z‖ := by
   rw [mob_hcirc hv hz, DifferentialGeometry.Topology.ThreeManifold.Seifert.norm_mul_exp_I_sph]
 
 theorem norm_mob_hcirc_other {a : ℂ} (ha : ‖a‖ < 1) (t : ℝ) :
-    ‖mob a (hcirc v z t)‖ = ‖mob (mob v a) (mob v z * exp ((t : ℂ) * I))‖ := by
+    ‖Complex.diskMoebius a (hcirc v z t)‖ = ‖Complex.diskMoebius (Complex.diskMoebius v a) (Complex.diskMoebius v z * exp ((t : ℂ) * I))‖ := by
   have hc := norm_hcirc_lt_one hv hz t
   rw [← mob_hcirc hv hz t, norm_mob_mob_mob (normSq_lt_one_of_norm_lt hv).ne
     (one_sub_conj_mul_ne_zero hv ha) (one_sub_conj_mul_ne_zero hv hc)
@@ -58,17 +58,17 @@ theorem hasDerivAt_hcirc : HasDerivAt (hcirc v z) (I * hrad v z) 0 := by
   have hv1 := normSq_lt_one_of_norm_lt hv
   have hD : 1 - conj v * z ≠ 0 := one_sub_conj_mul_ne_zero hv hz
   have hm := norm_mob_lt_one hv hz
-  have hE : HasDerivAt (fun t : ℝ => mob v z * exp ((t : ℂ) * I)) (mob v z * I) 0 := by
+  have hE : HasDerivAt (fun t : ℝ => Complex.diskMoebius v z * exp ((t : ℂ) * I)) (Complex.diskMoebius v z * I) 0 := by
     have he : HasDerivAt (fun t : ℝ => exp ((t : ℂ) * I)) I 0 := by
       have := ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const I).cexp
       simpa using this
     exact he.const_mul _
-  have hden : 1 + conj v * (mob v z * exp (((0 : ℝ) : ℂ) * I)) ≠ 0 := by
+  have hden : 1 + conj v * (Complex.diskMoebius v z * exp (((0 : ℝ) : ℂ) * I)) ≠ 0 := by
     simpa using one_add_conj_mul_ne_zero hv hm
-  have hN : HasDerivAt (fun t : ℝ => mob v z * exp ((t : ℂ) * I) + v) (mob v z * I) 0 :=
+  have hN : HasDerivAt (fun t : ℝ => Complex.diskMoebius v z * exp ((t : ℂ) * I) + v) (Complex.diskMoebius v z * I) 0 :=
     hE.add_const v
-  have hDd : HasDerivAt (fun t : ℝ => 1 + conj v * (mob v z * exp ((t : ℂ) * I)))
-      (conj v * (mob v z * I)) 0 := (hE.const_mul _).const_add 1
+  have hDd : HasDerivAt (fun t : ℝ => 1 + conj v * (Complex.diskMoebius v z * exp ((t : ℂ) * I)))
+      (conj v * (Complex.diskMoebius v z * I)) 0 := (hE.const_mul _).const_add 1
   have h := hN.div hDd hden
   refine h.congr_deriv ?_
   simp only [ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
@@ -80,19 +80,19 @@ theorem hasDerivAt_hcirc : HasDerivAt (hcirc v z) (I * hrad v z) 0 := by
     linarith
   rw [e1, hrad]
   have hD' : 1 - z * conj v ≠ 0 := by rwa [mul_comm]
-  have e2 : mob v z + v = z * (1 - (normSq v : ℂ)) / (1 - conj v * z) := by
-    rw [mob, Complex.normSq_eq_conj_mul_self]
+  have e2 : Complex.diskMoebius v z + v = z * (1 - (normSq v : ℂ)) / (1 - conj v * z) := by
+    rw [Complex.diskMoebius, Complex.normSq_eq_conj_mul_self]
     field_simp
     ring
   rw [e2]
   field_simp
 
 theorem hasDerivAt_mob_hrad :
-    HasDerivAt (fun s : ℝ => mob v (z + (s : ℂ) * hrad v z)) (mob v z) 0 := by
+    HasDerivAt (fun s : ℝ => Complex.diskMoebius v (z + (s : ℂ) * hrad v z)) (Complex.diskMoebius v z) 0 := by
   have hD : 1 - conj v * z ≠ 0 := one_sub_conj_mul_ne_zero hv hz
   have hl : HasDerivAt (fun s : ℝ => z + (s : ℂ) * hrad v z) (hrad v z) 0 := by
     simpa using ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const (hrad v z)).const_add z
-  have hM : HasDerivAt (mob v) ((1 - conj v * v) / (1 - conj v * z) ^ 2)
+  have hM : HasDerivAt (Complex.diskMoebius v) ((1 - conj v * v) / (1 - conj v * z) ^ 2)
       (z + ((0 : ℝ) : ℂ) * hrad v z) := by
     simpa using hasDerivAt_mob hD
   have h := (hM.hasFDerivAt.restrictScalars ℝ).comp_hasDerivAt 0 hl
@@ -108,7 +108,7 @@ theorem hasDerivAt_mob_hrad :
   rw [Complex.normSq_eq_conj_mul_self] at hv0
   field_simp
 
-theorem hrad_ne_zero (hne : mob v z ≠ 0) : hrad v z ≠ 0 := by
+theorem hrad_ne_zero (hne : Complex.diskMoebius v z ≠ 0) : hrad v z ≠ 0 := by
   have hD : 1 - conj v * z ≠ 0 := one_sub_conj_mul_ne_zero hv hz
   have hv0 : (1 : ℂ) - (normSq v : ℂ) ≠ 0 := by
     intro h0
@@ -136,43 +136,43 @@ theorem differentiableAt_comp_hcirc {f : ℂ → ℝ} (hf : ContDiffAt ℝ ∞ f
 
 end Disc
 
-theorem hasDerivAt_norm_mob_circle {q m : ℂ} (h : 1 - conj q * m ≠ 0) (hne : mob q m ≠ 0) :
-    HasDerivAt (fun t : ℝ => ‖mob q (m * exp ((t : ℂ) * I))‖)
+theorem hasDerivAt_norm_mob_circle {q m : ℂ} (h : 1 - conj q * m ≠ 0) (hne : Complex.diskMoebius q m ≠ 0) :
+    HasDerivAt (fun t : ℝ => ‖Complex.diskMoebius q (m * exp ((t : ℂ) * I))‖)
       ((conj q * m).im * (1 - normSq q) * (1 - normSq m) /
-        (normSq (1 - conj q * m) ^ 2 * ‖mob q m‖)) 0 := by
-  have hn : HasDerivAt (fun t : ℝ => normSq (mob q (m * exp ((t : ℂ) * I))))
+        (normSq (1 - conj q * m) ^ 2 * ‖Complex.diskMoebius q m‖)) 0 := by
+  have hn : HasDerivAt (fun t : ℝ => normSq (Complex.diskMoebius q (m * exp ((t : ℂ) * I))))
       (2 * (conj q * m).im * (1 - normSq q) * (1 - normSq m) /
         normSq (1 - conj q * m) ^ 2) 0 := by
-    simpa only [mob, Complex.diskMoebius] using
+    simpa only [Complex.diskMoebius, Complex.diskMoebius] using
       DifferentialGeometry.Geometry.Hyperbolic.Complex.diskMoebius_hasDerivAt_norm_circle
         (p := q) (W := m) h
-  have h0 : normSq (mob q (m * exp (((0 : ℝ) : ℂ) * I))) ≠ 0 := by
+  have h0 : normSq (Complex.diskMoebius q (m * exp (((0 : ℝ) : ℂ) * I))) ≠ 0 := by
     simpa using normSq_eq_zero.not.2 hne
   have hs := hn.sqrt h0
-  have e : (fun t : ℝ => ‖mob q (m * exp ((t : ℂ) * I))‖) =
-      fun t : ℝ => Real.sqrt (normSq (mob q (m * exp ((t : ℂ) * I)))) := by
+  have e : (fun t : ℝ => ‖Complex.diskMoebius q (m * exp ((t : ℂ) * I))‖) =
+      fun t : ℝ => Real.sqrt (normSq (Complex.diskMoebius q (m * exp ((t : ℂ) * I)))) := by
     funext t
     rw [Complex.normSq_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
   rw [e]
   refine hs.congr_deriv ?_
   simp only [ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
-  rw [Complex.normSq_eq_norm_sq (mob q m), Real.sqrt_sq (norm_nonneg _)]
-  have hm : ‖mob q m‖ ≠ 0 := norm_ne_zero_iff.2 hne
+  rw [Complex.normSq_eq_norm_sq (Complex.diskMoebius q m), Real.sqrt_sq (norm_nonneg _)]
+  have hm : ‖Complex.diskMoebius q m‖ ≠ 0 := norm_ne_zero_iff.2 hne
   have hN : normSq (1 - conj q * m) ≠ 0 := normSq_eq_zero.not.2 h
   field_simp
 
 theorem hasDerivAt_norm_mob_hcirc {v z a : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1) (ha : ‖a‖ < 1)
-    (hne : mob a z ≠ 0) :
-    HasDerivAt (fun t : ℝ => ‖mob a (hcirc v z t)‖)
-      ((conj (mob v a) * mob v z).im * (1 - normSq (mob v a)) * (1 - normSq (mob v z)) /
-        (normSq (1 - conj (mob v a) * mob v z) ^ 2 * ‖mob a z‖)) 0 := by
+    (hne : Complex.diskMoebius a z ≠ 0) :
+    HasDerivAt (fun t : ℝ => ‖Complex.diskMoebius a (hcirc v z t)‖)
+      ((conj (Complex.diskMoebius v a) * Complex.diskMoebius v z).im * (1 - normSq (Complex.diskMoebius v a)) * (1 - normSq (Complex.diskMoebius v z)) /
+        (normSq (1 - conj (Complex.diskMoebius v a) * Complex.diskMoebius v z) ^ 2 * ‖Complex.diskMoebius a z‖)) 0 := by
   have hq := norm_mob_lt_one hv ha
   have hm := norm_mob_lt_one hv hz
-  have h1 : 1 - conj (mob v a) * mob v z ≠ 0 := one_sub_conj_mul_ne_zero hq hm
-  have hnn : ‖mob (mob v a) (mob v z)‖ = ‖mob a z‖ :=
+  have h1 : 1 - conj (Complex.diskMoebius v a) * Complex.diskMoebius v z ≠ 0 := one_sub_conj_mul_ne_zero hq hm
+  have hnn : ‖Complex.diskMoebius (Complex.diskMoebius v a) (Complex.diskMoebius v z)‖ = ‖Complex.diskMoebius a z‖ :=
     norm_mob_mob_mob (normSq_lt_one_of_norm_lt hv).ne (one_sub_conj_mul_ne_zero hv ha)
       (one_sub_conj_mul_ne_zero hv hz) (one_sub_conj_mul_ne_zero ha hz)
-  have hne' : mob (mob v a) (mob v z) ≠ 0 := by
+  have hne' : Complex.diskMoebius (Complex.diskMoebius v a) (Complex.diskMoebius v z) ≠ 0 := by
     rw [← norm_ne_zero_iff, hnn]
     exact norm_ne_zero_iff.2 hne
   have h := hasDerivAt_norm_mob_circle h1 hne'

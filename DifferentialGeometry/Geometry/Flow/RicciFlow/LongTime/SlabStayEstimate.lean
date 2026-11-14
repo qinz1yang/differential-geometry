@@ -90,7 +90,7 @@ theorem ObservedHistory.stay_slab_of_top {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} 
       _ ≤ _ := hmargin.le
       _ ≤ _ := add_le_add le_rfl h4
   have hact : H.activeStage s = j.castSucc :=
-    H.activeStage_eq_of_slab j s (hτ1.le.trans hs.1) (hs.2.trans_lt hv2)
+    H.activeStage_eq_of_mem_slab j s (hτ1.le.trans hs.1) (hs.2.trans_lt hv2)
   have hsd := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   exact (edist_stage_eq j hact s _ x' _ x hsd hx').trans_le hinc

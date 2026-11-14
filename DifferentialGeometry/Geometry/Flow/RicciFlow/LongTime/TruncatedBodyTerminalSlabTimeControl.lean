@@ -386,7 +386,7 @@ theorem ObservedHistory.terminalSlabUniformVariationControl_of_guardedSelection 
     let vI : Icc (0 : ℝ) (K n).toHistory.horizon :=
       ⟨v', h0, (hv'v.le.trans hvσ).trans (σ n).2.2⟩
     have hact : (K n).toHistory.activeStage vI = i.castSucc :=
-      (K n).toHistory.activeStage_eq_of_slab i vI hv'.1.le hv'.2
+      (K n).toHistory.activeStage_eq_of_mem_slab i vI hv'.1.le hv'.2
     have h1' : (K n).toHistory.activeStage (aSeed n) ≤ i.castSucc := by
       rw [← hact]
       exact (K n).toHistory.activeStage_mono (show aSeed n ≤ vI from ha)

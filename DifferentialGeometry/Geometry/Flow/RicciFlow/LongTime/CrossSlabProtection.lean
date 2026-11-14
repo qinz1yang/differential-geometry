@@ -83,7 +83,7 @@ theorem hprotC_of_ceiling
     rw [← he2]
     exact H.time_strictMono e2.castSucc_lt_succ
   have hact : H.activeStage τI = e.succ :=
-    (activeStage_eq_of_slab H e2 τI (by rw [he2]) hlt).trans he2
+    (ObservedHistory.activeStage_eq_of_mem_slab H e2 τI (by rw [he2]) hlt).trans he2
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hXle : ∀ X : ℝ≥0∞, X + ENNReal.ofReal (L / 2 / Real.sqrt R) ≤
       X + ENNReal.ofReal (L / Real.sqrt R) := fun X =>

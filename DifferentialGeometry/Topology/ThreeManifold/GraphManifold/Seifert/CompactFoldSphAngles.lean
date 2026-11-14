@@ -213,7 +213,7 @@ theorem contDiffAt_sphCofBridgeOne {z : ℂ} (hz : z ∈ σ.sphDomOne) :
   have hL := contDiffAt_exp_neg_mul (σ := σ) z
   have c0 : ContDiffAt ℝ ∞ (σ.sphCanon 0) z :=
     contDiffAt_sphCanon_of hs
-      (d := fun w => ‖sphMoeb σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * w)‖)
+      (d := fun w => ‖sphMoeb σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * w)‖)
       ((contDiffAt_norm_sphMoeb_real h2 hne).comp z hL)
       (Filter.Eventually.of_forall (sphDist_zero_eq hs))
   have c2 : ContDiffAt ℝ ∞ (σ.sphCanon 2) z :=
@@ -249,7 +249,7 @@ omit hs in
 theorem one_add_conj_vertexOne_ne_of_domOne {z : ℂ} (hz : z ∈ σ.sphDomOne) :
     1 + conj σ.vertexOne * z ≠ 0 := by
   have h2 := hz.2.1
-  have e : 1 + conj σ.vertexOne * z = 1 + σ.sphTOneThree * (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
+  have e : 1 + conj σ.vertexOne * z = 1 + σ.sideTanOne * (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
     rw [conj_vertexOne_sph]
     ring
   rw [e]
@@ -276,13 +276,13 @@ theorem one_add_vertexTwo_ne_of_domZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
 
 omit hs in
 theorem im_conj_vertexOne_mul (z : ℂ) :
-    (conj σ.vertexOne * z).im = -(σ.sphTOneThree * σ.wallSide 1 z) := by
+    (conj σ.vertexOne * z).im = -(σ.sideTanOne * σ.wallSide 1 z) := by
   rw [HypFold.wallSide_one_eq_neg_im, conj_vertexOne_sph, mul_assoc, Complex.im_ofReal_mul]
   ring
 
 omit hs in
 theorem im_conj_vertexTwo_mul (z : ℂ) :
-    (conj σ.vertexTwo * z).im = σ.sphTTwoThree * σ.wallSide 0 z := by
+    (conj σ.vertexTwo * z).im = σ.sideTanTwo * σ.wallSide 0 z := by
   rw [conj_vertexTwo_sph, vertexTwo_eq_sph, Complex.im_ofReal_mul, wallSide_zero_apply_sph]
 
 theorem exists_hasDerivAt_sphAngleOneAtThree {z : ℂ} (hz : z ∈ σ.sphDomOne)
@@ -300,7 +300,7 @@ theorem exists_hasDerivAt_sphAngleOneAtThree {z : ℂ} (hz : z ∈ σ.sphDomOne)
     (sphTau_pos hs 0).le (by simp) (by simp) (one_add_conj_vertexOne_ne_of_domOne hz)
     (sphMoeb_vertexOne_ne_of_domOne hs hz)
   have hB : HasDerivAt (fun t => σ.sphModOne (sphCirc 0 z t))
-      (σ.wallSide 1 z * (-(compactProfileSlope * σ.sphTOneThree * K))) 0 := by
+      (σ.wallSide 1 z * (-(compactProfileSlope * σ.sideTanOne * K))) 0 := by
     have e : (fun t => σ.sphModOne (sphCirc 0 z t)) = fun t => 3 / 2 + compactProfileSlope *
         sphCanonF (σ.sphTau 0) ‖sphMoeb σ.vertexOne (sphCirc 0 z t)‖ := by
       funext t
@@ -342,7 +342,7 @@ theorem exists_hasDerivAt_sphAngleOneAtThree {z : ℂ} (hz : z ∈ σ.sphDomOne)
       mul_pos hζ (Real.sqrt_pos.2 hP0)
     rw [neg_mul]
     exact div_neg_of_neg_of_pos (by linarith only [hpos']) hd
-  · have h2 : 0 < compactProfileSlope * σ.sphTOneThree * K / (3 / 2 - 0) :=
+  · have h2 : 0 < compactProfileSlope * σ.sideTanOne * K / (3 / 2 - 0) :=
       div_pos (mul_pos (mul_pos (by unfold compactProfileSlope; norm_num) (tOneThree_pos_sph hs)) hK)
         (by norm_num)
     refine DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_neg_sph (d := 3 / 2 - 0) (by norm_num) hB0 hP0 ?_
@@ -364,7 +364,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtThree {z : ℂ} (hz : z ∈ σ.sphDomZer
     (sphTau_pos hs 1).le (by simp) (by simp) (one_add_vertexTwo_ne_of_domZero hz)
     (sphMoeb_vertexTwo_ne_of_domZero hz)
   have hB : HasDerivAt (fun t => σ.sphModTwo (sphCirc 0 z t))
-      (σ.wallSide 0 z * (compactProfileSlope * σ.sphTTwoThree * K)) 0 := by
+      (σ.wallSide 0 z * (compactProfileSlope * σ.sideTanTwo * K)) 0 := by
     have e : (fun t => σ.sphModTwo (sphCirc 0 z t)) = fun t => 3 / 2 + compactProfileSlope *
         sphCanonF (σ.sphTau 1) ‖sphMoeb σ.vertexTwo (sphCirc 0 z t)‖ := by
       funext t
@@ -517,9 +517,9 @@ theorem exists_hasDerivAt_sphAngleTwoAtTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo)
 omit hs in
 theorem im_conj_sphMoeb_vertexTwo_zero_mul (z : ℂ) :
     (conj (sphMoeb σ.vertexTwo 0) * sphMoeb σ.vertexTwo z).im *
-        Complex.normSq (1 + σ.sphTTwoThree * z) =
-      -(σ.sphTTwoThree * (1 + σ.sphTTwoThree ^ 2) * σ.wallSide 0 z) := by
-  have e : conj (sphMoeb σ.vertexTwo 0) = -σ.sphTTwoThree := by
+        Complex.normSq (1 + σ.sideTanTwo * z) =
+      -(σ.sideTanTwo * (1 + σ.sideTanTwo ^ 2) * σ.wallSide 0 z) := by
+  have e : conj (sphMoeb σ.vertexTwo 0) = -σ.sideTanTwo := by
     simp [sphMoeb, vertexTwo_eq_sph]
   rw [e, vertexTwo_eq_sph, neg_mul, neg_im, Complex.im_ofReal_mul, neg_mul, mul_assoc,
     im_sphMoeb_real, wallSide_zero_apply_sph]
@@ -542,11 +542,11 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
     rw [sphModTwo, sphModTwo, sphCanon_one_eq_F hs, sphCanon_one_eq_F hs, ht]
   obtain ⟨K, hK, hd⟩ := exists_hasDerivAt_canonF_sphCirc (a := σ.vertexTwo) (b := 0)
     (z := z) (sphTau_pos hs 2).le hv2 (by simp) (by simp) (by rwa [sphMoeb_zero])
-  have hN : 0 < Complex.normSq (1 + σ.sphTTwoThree * z) :=
-    Complex.normSq_pos.2 (one_add_real_mul_ne_sph (t := σ.sphTTwoThree) (ζ := z) hz.2.1)
+  have hN : 0 < Complex.normSq (1 + σ.sideTanTwo * z) :=
+    Complex.normSq_pos.2 (one_add_real_mul_ne_sph (t := σ.sideTanTwo) (ζ := z) hz.2.1)
   have hB : HasDerivAt (fun t => σ.sphModThree (sphCirc σ.vertexTwo z t))
       (σ.wallSide 0 z * (compactProfileSlope * K *
-        (σ.sphTTwoThree * (1 + σ.sphTTwoThree ^ 2)) / Complex.normSq (1 + σ.sphTTwoThree * z)))
+        (σ.sideTanTwo * (1 + σ.sideTanTwo ^ 2)) / Complex.normSq (1 + σ.sideTanTwo * z)))
       0 := by
     have e : (fun t => σ.sphModThree (sphCirc σ.vertexTwo z t)) = fun t => 3 -
         compactProfileSlope * sphCanonF (σ.sphTau 2) ‖sphMoeb 0 (sphCirc σ.vertexTwo z t)‖ := by
@@ -583,7 +583,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
   · have hx := re_lt_of_pairDom_im_zero hz hw
     have hzr : z = (z.re : ℂ) := eq_ofReal_re_of_im_sph hw
     set x := z.re
-    set t := σ.sphTTwoThree
+    set t := σ.sideTanTwo
     have h2 : 0 < 1 + t * x := hz.2.1
     have hω : sphMoeb σ.vertexTwo z = (((x - t) / (1 + t * x) : ℝ) : ℂ) := by
       rw [vertexTwo_eq_sph, hzr, sphMoeb_ofReal]
@@ -629,11 +629,11 @@ theorem eventually_rotOne_sphCirc {z : ℂ} (h : 1 + conj σ.vertexOne * z ≠ 0
   ring
 
 theorem conj_sphMoeb_vertexOne_zero_mul (z : ℂ) :
-    conj (sphMoeb σ.vertexOne 0) * sphMoeb σ.vertexOne z = σ.sphTOneThree * σ.rotOne z := by
+    conj (sphMoeb σ.vertexOne 0) * sphMoeb σ.vertexOne z = σ.sideTanOne * σ.rotOne z := by
   have e : sphMoeb σ.vertexOne 0 = -σ.vertexOne := by simp [sphMoeb]
   rw [e, sphMoeb_vertexOne_eq_rotOne hs, map_neg, conj_vertexOne_sph]
   have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
-  linear_combination (σ.sphTOneThree * σ.rotOne z) * this
+  linear_combination (σ.sideTanOne * σ.rotOne z) * this
 
 theorem conj_sphMoeb_vertexOne_vertexTwo_mul (z : ℂ) :
     conj (sphMoeb σ.vertexOne σ.vertexTwo) * sphMoeb σ.vertexOne z =
@@ -668,7 +668,7 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
   have hN : 0 < Complex.normSq (1 + conj σ.vertexOne * z) := Complex.normSq_pos.2 hv1
   have hB : HasDerivAt (fun t => σ.sphModThree (sphCirc σ.vertexOne z t))
       (σ.wallSide 1 z * (-(compactProfileSlope * K *
-        (σ.sphTOneThree * (1 + σ.sphTOneThree ^ 2)) /
+        (σ.sideTanOne * (1 + σ.sideTanOne ^ 2)) /
           Complex.normSq (1 + conj σ.vertexOne * z)))) 0 := by
     have e : (fun t => σ.sphModThree (sphCirc σ.vertexOne z t)) = fun t => 3 -
         compactProfileSlope * sphCanonF (σ.sphTau 2) ‖sphMoeb 0 (sphCirc σ.vertexOne z t)‖ := by
@@ -679,7 +679,7 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
     have key := wallSide_one_eq_rotOne_sph hs z
     rw [conj_sphMoeb_vertexOne_zero_mul hs, Complex.im_ofReal_mul]
     field_simp
-    linear_combination (compactProfileSlope * σ.sphTOneThree) * key
+    linear_combination (compactProfileSlope * σ.sideTanOne) * key
   have hW := hasDerivAt_wallSide_one_curve_sph (σ := σ) hγ
   have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_curve (a := 3 / 2) (b := 0) (by norm_num)
     (A := σ.sphModOne) (B := σ.sphModThree) (W := σ.wallSide 1) (P := σ.sphCofBridgeOne) hγ
@@ -707,8 +707,8 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
     have hNd := hasDerivAt_normSq_curve_sph hδ
     have hR := hasDerivAt_im_curve_sph (hasDerivAt_rot_sph (σ.rotOne z))
     have h1 := (hR.mul hNd)
-    have h2 := hW.mul_const (1 + σ.sphTOneThree ^ 2)
-    have heq : (fun t => σ.wallSide 1 (sphCirc σ.vertexOne z t) * (1 + σ.sphTOneThree ^ 2)) =ᶠ[𝓝 0]
+    have h2 := hW.mul_const (1 + σ.sideTanOne ^ 2)
+    have heq : (fun t => σ.wallSide 1 (sphCirc σ.vertexOne z t) * (1 + σ.sideTanOne ^ 2)) =ᶠ[𝓝 0]
         fun t => (σ.rotOne z * exp ((t : ℂ) * I)).im *
           Complex.normSq (1 + conj σ.vertexOne * sphCirc σ.vertexOne z t) := by
       filter_upwards [eventually_rotOne_sphCirc hs hv1] with t ht
@@ -726,12 +726,12 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
       have hX0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.1 hY
       have hXt := re_lt_of_pairDom_im_zero hz hY
       rw [rotOne_eq_neg_sphMoeb hs, eq_ofReal_re_of_im_sph hY, sphMoeb_ofReal, neg_re, ofReal_re]
-      have h2' : 0 < 1 + σ.sphTOneThree * (exp (-((σ.θ₃ : ℂ) * I)) * z).re := hz.2.1
+      have h2' : 0 < 1 + σ.sideTanOne * (exp (-((σ.θ₃ : ℂ) * I)) * z).re := hz.2.1
       rw [neg_pos]
       exact div_neg_of_neg_of_pos (by linarith) h2'
     have hw' : Real.sin σ.θ₃ * V.re - Real.cos σ.θ₃ * V.im =
         (σ.rotOne z).re * Complex.normSq (1 + conj σ.vertexOne * z) /
-          (1 + σ.sphTOneThree ^ 2) := by
+          (1 + σ.sideTanOne ^ 2) := by
       have e2 : (σ.rotOne z * I).im = (σ.rotOne z).re := by simp
       rw [e2, him, zero_mul, add_zero] at hu
       field_simp

@@ -19,11 +19,11 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace HypFold
 
 theorem pseudo_triangle_rev {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hZ : ‖Z‖ < 1) :
-    τ - ‖Z‖ ≤ ‖mob (τ : ℂ) Z‖ * (1 - τ * ‖Z‖) := by
+    τ - ‖Z‖ ≤ ‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖) := by
   have hXr := Complex.abs_re_le_norm Z
   rw [abs_le] at hXr
   have hw0 := norm_nonneg Z
-  have hm0 := norm_nonneg (mob (τ : ℂ) Z)
+  have hm0 := norm_nonneg (Complex.diskMoebius (τ : ℂ) Z)
   have h1 : 0 < 1 - τ * ‖Z‖ := by nlinarith
   rcases le_or_gt τ ‖Z‖ with hle | hlt
   · nlinarith
@@ -48,27 +48,27 @@ theorem pseudo_triangle_rev {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 
     have a2 : 0 ≤ 1 - ‖Z‖ ^ 2 := by nlinarith
     have a3 : 0 ≤ 2 * τ * (‖Z‖ - Z.re) := mul_nonneg (by positivity) (by linarith)
     positivity
-  have e2 : (‖mob (τ : ℂ) Z‖ * (1 - τ * ‖Z‖)) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) =
+  have e2 : (‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖)) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) =
       ((Z.re - τ) ^ 2 + Z.im ^ 2) * (1 - τ * ‖Z‖) ^ 2 := by
     rw [← hsq]; ring
-  have key : (τ - ‖Z‖) ^ 2 ≤ (‖mob (τ : ℂ) Z‖ * (1 - τ * ‖Z‖)) ^ 2 := by
+  have key : (τ - ‖Z‖) ^ 2 ≤ (‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖)) ^ 2 := by
     have : (τ - ‖Z‖) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) ≤
-        (‖mob (τ : ℂ) Z‖ * (1 - τ * ‖Z‖)) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) := by
+        (‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖)) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) := by
       linarith
     exact le_of_mul_le_mul_right this hD
   exact le_of_pow_le_pow_left₀ two_ne_zero (by positivity) key
 
 theorem sub_le_norm_mob {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hZ : ‖Z‖ < 1) :
-    τ - ‖Z‖ ≤ ‖mob (τ : ℂ) Z‖ := by
+    τ - ‖Z‖ ≤ ‖Complex.diskMoebius (τ : ℂ) Z‖ := by
   have h := pseudo_triangle_rev hτ0 hτ1 hZ
-  have hm0 := norm_nonneg (mob (τ : ℂ) Z)
-  have : ‖mob (τ : ℂ) Z‖ * (1 - τ * ‖Z‖) ≤ ‖mob (τ : ℂ) Z‖ :=
+  have hm0 := norm_nonneg (Complex.diskMoebius (τ : ℂ) Z)
+  have : ‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖) ≤ ‖Complex.diskMoebius (τ : ℂ) Z‖ :=
     mul_le_of_le_one_right hm0 (by nlinarith [norm_nonneg Z])
   linarith
 
 theorem le_oplus_left {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) (hb0 : 0 ≤ b) :
-    a ≤ oplus a b := by
-  rw [oplus, le_div_iff₀ (by positivity)]
+    a ≤ Geometry.Hyperbolic.oplus a b := by
+  rw [Geometry.Hyperbolic.oplus, le_div_iff₀ (by positivity)]
   nlinarith [mul_nonneg hb0 (by nlinarith : (0 : ℝ) ≤ 1 - a ^ 2)]
 
 theorem continuousAt_det_fderiv {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z) :
@@ -170,16 +170,16 @@ variable (h : σ.curv = .hyperbolic)
 include h
 
 theorem hd_zero_eq_mob_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
-    hd σ 0 z = ‖mob (sideOneTwo σ : ℂ) (σ.rotTwo z)‖ := by
+    hd σ 0 z = ‖Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z)‖ := by
   rw [← norm_rotOne_eq_hd h, rotOne_eq_mob_rotTwo h hz, norm_mul, norm_neg_exp, one_mul]
 
-theorem tauMin_le_sideOneTwo : tauMin σ ≤ sideOneTwo σ := by
+theorem tauMin_le_sideOneTwo : tauMin σ ≤ CompactShape.sphTOneTwo σ := by
   rw [← oplus_tauOne_tauTwo h]
   exact le_trans tauMin_le_one
     (le_oplus_left (tauOne_pos h).le tauOne_lt_one (tauTwo_pos h).le)
 
 theorem far_of_hd_lt {z : ℂ} (hz : ‖z‖ < 1) :
-    sideOneTwo σ - hd σ 1 z ≤ hd σ 0 z := by
+    CompactShape.sphTOneTwo σ - hd σ 1 z ≤ hd σ 0 z := by
   rw [hd_zero_eq_mob_rotTwo h hz, ← norm_rotTwo_eq_hd h]
   exact sub_le_norm_mob (sideOneTwo_pos h).le (sideOneTwo_lt_one h) (norm_rotTwo_lt_one h hz)
 
@@ -208,27 +208,27 @@ theorem g_lt_hd_of_outer {z : ℂ} (hz : ‖z‖ < (hypLayout σ).g₃) :
     have : outerEnd σ ≤ tauThree σ / 2 := min_le_left _ _
     simp only [hypLayout]; linarith
   have hz1 : ‖z‖ < 1 := by linarith [hp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1]
-  have t13a : tauOne σ ≤ sideOneThree σ := by
+  have t13a : tauOne σ ≤ CompactShape.sideTanOne σ := by
     rw [← oplus_tauOne_tauThree h]
     exact le_oplus_left (tauOne_pos h).le tauOne_lt_one hτ3.le
-  have t13b : tauThree σ ≤ sideOneThree σ := by
+  have t13b : tauThree σ ≤ CompactShape.sideTanOne σ := by
     rw [← oplus_tauOne_tauThree h, oplus_comm]
     exact le_oplus_left hτ3.le tauThree_lt_one (tauOne_pos h).le
-  have t23a : tauTwo σ ≤ sideTwoThree σ := by
+  have t23a : tauTwo σ ≤ CompactShape.sideTanTwo σ := by
     rw [← oplus_tauTwo_tauThree h]
     exact le_oplus_left (tauTwo_pos h).le tauTwo_lt_one hτ3.le
-  have t23b : tauThree σ ≤ sideTwoThree σ := by
+  have t23b : tauThree σ ≤ CompactShape.sideTanTwo σ := by
     rw [← oplus_tauTwo_tauThree h, oplus_comm]
     exact le_oplus_left hτ3.le tauThree_lt_one (tauTwo_pos h).le
   have m1 := tauMin_le_one (σ := σ)
   have m2 := tauMin_le_two (σ := σ)
-  have e1 : hd σ 0 z = ‖mob (sideOneThree σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
+  have e1 : hd σ 0 z = ‖Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
     have hu : ‖exp ((σ.θ₃ : ℂ) * I)‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
-    have := mob_mul_mul hu (sideOneThree σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)
+    have := mob_mul_mul hu (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)
     rw [← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul, mul_comm (exp _)] at this
-    change ‖mob σ.vertexOne z‖ = _
+    change ‖Complex.diskMoebius σ.vertexOne z‖ = _
     rw [vertexOne_eq, this, norm_mul, hu, one_mul]
-  have e0 : hd σ 1 z = ‖mob (sideTwoThree σ : ℂ) z‖ := rfl
+  have e0 : hd σ 1 z = ‖Complex.diskMoebius (CompactShape.sideTanTwo σ : ℂ) z‖ := rfl
   have n1 : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
     rw [norm_mul, norm_exp_neg_mul_I, one_mul]
   have b1 := sub_le_norm_mob (sideOneThree_pos h).le (sideOneThree_lt_one h) (n1 ▸ hz1)
@@ -555,7 +555,7 @@ theorem norm_lt_one_of_hypGoodSet {z : ℂ} (hz : z ∈ hypGoodSet σ) : ‖z‖
 theorem hasDerivAt_rotOne_hyp {z : ℂ} (hz : ‖z‖ < 1) :
     HasDerivAt σ.rotOne (-exp (-((σ.θ₃ : ℂ) * I)) * ((1 - conj σ.vertexOne * σ.vertexOne) /
       (1 - conj σ.vertexOne * z) ^ 2)) z := by
-  have e : σ.rotOne = fun u => -exp (-((σ.θ₃ : ℂ) * I)) * mob σ.vertexOne u :=
+  have e : σ.rotOne = fun u => -exp (-((σ.θ₃ : ℂ) * I)) * Complex.diskMoebius σ.vertexOne u :=
     funext (rotOne_eq_mul_mob h)
   rw [e]
   exact (hasDerivAt_mob (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz)).const_mul _
@@ -563,7 +563,7 @@ theorem hasDerivAt_rotOne_hyp {z : ℂ} (hz : ‖z‖ < 1) :
 theorem hasDerivAt_rotTwo_hyp {z : ℂ} (hz : ‖z‖ < 1) :
     HasDerivAt σ.rotTwo (-exp ((σ.θ₂ : ℂ) * I) * ((1 - conj σ.vertexTwo * σ.vertexTwo) /
       (1 - conj σ.vertexTwo * z) ^ 2)) z := by
-  have e : σ.rotTwo = fun u => -exp ((σ.θ₂ : ℂ) * I) * mob σ.vertexTwo u :=
+  have e : σ.rotTwo = fun u => -exp ((σ.θ₂ : ℂ) * I) * Complex.diskMoebius σ.vertexTwo u :=
     funext (rotTwo_eq_mul_mob h)
   rw [e]
   exact (hasDerivAt_mob (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz)).const_mul _

@@ -129,7 +129,7 @@ def innerInv (K ρ : ℝ) : ℝ := Real.sqrt (K * (ρ - 1 / 2) / (5 / 2 - ρ))
 def outerInv (K Y₂ r : ℝ) : ℝ :=
   (Real.sqrt K - Y₂) * (1 + Y₂) / (Real.sqrt K - innerInv K (r - 3 / 2)) - 1
 
-def rampFn (a t : ℝ) : ℝ := t * coneStep a (a + 1) t
+def rampFn (a t : ℝ) : ℝ := t * Analysis.Parabolic.Energy.timeCutoff a (a + 1) t
 
 section Inverses
 
@@ -275,7 +275,7 @@ theorem log_outerY₂_nonneg : 0 ≤ Real.log (D.outerY₂ + 1) :=
 theorem neg_log_outerY₂_nonneg : 0 ≤ -Real.log (D.outerY₂ / 2) := by
   have h1 : D.outerY₂ / 2 ≤ 1 := by
     have := D.outerY₂_lt
-    have := σ.sqrt_constK_le
+    have := σ.sqrt_constK_le_half
     linarith
   have := Real.log_nonpos (by linarith [D.outerY₂_pos]) h1
   linarith
@@ -298,18 +298,18 @@ theorem exhaust_nonneg (u : ℂ) : 0 ≤ D.exhaust u :=
 theorem outerProfile_props {y : ℝ} (hy : 0 < y) :
     2 < outerProfile σ.constK D.outerY₁ D.outerY₂ y ∧
       outerProfile σ.constK D.outerY₁ D.outerY₂ y < 3 :=
-  ⟨two_lt_outerProfile σ.constK_pos σ.sqrt_constK_le D.outerY₂_pos D.outerY₂_lt hy,
-    outerProfile_lt_three σ.constK_pos σ.sqrt_constK_le D.outerY₁_pos.le D.outerY₁_lt
+  ⟨two_lt_outerProfile σ.constK_pos σ.sqrt_constK_le_half D.outerY₂_pos D.outerY₂_lt hy,
+    outerProfile_lt_three σ.constK_pos σ.sqrt_constK_le_half D.outerY₁_pos.le D.outerY₁_lt
       D.outerY₂_lt hy⟩
 
 theorem outerProfile_lt_outerProfile {y y' : ℝ} (hy : 0 < y) (h : y < y') :
     outerProfile σ.constK D.outerY₁ D.outerY₂ y < outerProfile σ.constK D.outerY₁ D.outerY₂ y' :=
-  outerProfile_mono σ.constK_pos σ.sqrt_constK_le D.outerY₁_pos.le D.outerY₁_lt D.outerY₂_lt
+  outerProfile_mono σ.constK_pos σ.sqrt_constK_le_half D.outerY₁_pos.le D.outerY₁_lt D.outerY₂_lt
     hy (lt_trans hy h) h
 
 theorem outerInv_outerProfile' {y : ℝ} (hy : D.outerY₂ ≤ y) :
     outerInv σ.constK D.outerY₂ (outerProfile σ.constK D.outerY₁ D.outerY₂ y) = y :=
-  outerInv_outerProfile σ.constK_pos σ.sqrt_constK_le D.outerY₁_pos.le D.outerY₁_lt D.outerY₂_lt hy
+  outerInv_outerProfile σ.constK_pos σ.sqrt_constK_le_half D.outerY₁_pos.le D.outerY₁_lt D.outerY₂_lt hy
 
 theorem outerInv_gt_of_lt {y r : ℝ} (hy : D.outerY₂ ≤ y)
     (h : outerProfile σ.constK D.outerY₁ D.outerY₂ y < r) (hr : r < 3) :

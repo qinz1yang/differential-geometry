@@ -105,7 +105,7 @@ theorem abs_re_le_of_mem_domain {z : ℂ} (hz : z ∈ σ.domain) : |z.re| ≤ σ
     exact abs_le.2 ⟨by linarith, by linarith⟩
   · have h0 : 0 ≤ (σ.refl 0 z).re := h.2 0
     have h1 : 0 ≤ σ.width - (σ.refl 0 z).re := h.2 1
-    rw [refl_zero_re] at h0 h1
+    rw [ConeShape.re_refl_zero] at h0 h1
     exact abs_le.2 ⟨by linarith, by linarith⟩
 
 def midSet (σ : ConeShape) (Y : ℝ) : Set ModelCoordinates :=

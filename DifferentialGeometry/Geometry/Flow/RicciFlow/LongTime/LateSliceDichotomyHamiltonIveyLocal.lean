@@ -72,7 +72,7 @@ theorem scalar_deriv_le_of_good_slab {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg 
       Ctime' * (H.event j).incoming.flow.scalar τ x ^ 2 := by
   have h0 : (0 : ℝ) ≤ τ := (H.time_nonneg _).trans hτ1.le
   let τI : Icc (0 : ℝ) H.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
-  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_slab j τI hτ1.le hτ2
+  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_mem_slab j τI hτ1.le hτ2
   have hav : aSeed ≤ τI := haτ
   have hvs : τI ≤ σ := hτσ
   let xm : (H.stage (H.activeStage τI)).Carrier :=
@@ -1005,7 +1005,7 @@ theorem ObservedHistory.uniform_volume_control_of_no_canonical_time_control {eps
     have h0 : (0 : ℝ) ≤ v' := ((Kh n).time_nonneg _).trans hv'.1.le
     let vI : Icc (0 : ℝ) (Kh n).horizon := ⟨v', h0, (hv'v.le.trans hvσ).trans (σ n).2.2⟩
     have hact : (Kh n).activeStage vI = i.castSucc :=
-      (Kh n).activeStage_eq_of_slab i vI hv'.1.le hv'.2
+      (Kh n).activeStage_eq_of_mem_slab i vI hv'.1.le hv'.2
     have h1' : (Kh n).activeStage (aSeed n) ≤ i.castSucc := by
       rw [← hact]
       exact (Kh n).activeStage_mono (show aSeed n ≤ vI from ha)

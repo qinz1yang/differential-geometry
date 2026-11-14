@@ -52,7 +52,7 @@ variable (σ : ConeShape)
 
 def foldSplit (z : ℂ) : ℝ := z.re * (1 + 1 / normSq z)
 
-def foldChi (z : ℂ) : ℝ := 1 - coneStep (σ.width / 3) (2 * σ.width / 3) (foldSplit z)
+def foldChi (z : ℂ) : ℝ := 1 - Analysis.Parabolic.Energy.timeCutoff (σ.width / 3) (2 * σ.width / 3) (foldSplit z)
 
 def foldPhase (q : ℤ) (z : ℂ) : Circle :=
   Circle.exp (q * ((1 - σ.foldChi z) * arg (coneDisc σ.vertexOne z)))

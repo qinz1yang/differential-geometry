@@ -1999,14 +1999,14 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
   have hDAT :
       RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T =
         RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
+            Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation -
           RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
             RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by
     rfl
   have hDAU :
       RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U =
         RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
+            Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation -
           RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
             RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by
     rfl
@@ -2014,9 +2014,9 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
       RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
           RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U =
         (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-              RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
+              Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation -
             RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-              RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) -
+              Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation) -
           (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
               RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -
             RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
@@ -2030,14 +2030,14 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
         (2 * (u + v)) ^ 2 := by
     rw [hsplit]
     refine (Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
-    have hpa := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation
+    have hpa := hmono Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
     have hpb := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
               (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-                  RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
+                  Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation -
                 RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-                  RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) +
+                  Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation) +
             covariantJetNormSq (I := I) (M := M) g 2
               (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
                   RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -
@@ -2953,22 +2953,22 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
   have hDAT :
       RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T =
         RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
+            Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation -
           RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
             RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by rfl
   have hDAU :
       RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U =
         RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
+            Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation -
           RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
             RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by rfl
   have hsplit :
       RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
           RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U =
         (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-              RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
+              Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation -
             RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-              RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) -
+              Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation) -
           (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
               RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -
             RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
@@ -2982,14 +2982,14 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
         (2 * (u + v)) ^ 2 := by
     rw [hsplit]
     refine (Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
-    have hpa := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation
+    have hpa := hmono Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
     have hpb := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
               (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-                  RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
+                  Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation -
                 RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-                  RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) +
+                  Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation) +
             covariantJetNormSq (I := I) (M := M) g 2
               (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
                   RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -

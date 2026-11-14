@@ -150,7 +150,7 @@ theorem hb_recentre (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
 
 theorem mob_hb_recentre (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
     (hmm : m = .hyperbolicProduct ∨ m = .universalSL2) (v x : ModelCoordinates) :
-    HypFold.mob (hb v) (hb (recentre m hm v x)) = mobUnit (uhp v) * hb x := by
+    Complex.diskMoebius (hb v) (hb (recentre m hm v x)) = mobUnit (uhp v) * hb x := by
   rw [hb_recentre m hm hmm, hb_eq_cay_uhp 0 v, hb_eq_cay_uhp 0 x, uhp_eq_shift v]
   exact mob_cay_affine _ (Real.exp_pos _) (uhp_im_pos x)
 
@@ -168,9 +168,9 @@ theorem hb_screwDiffeomorph (θ s : ℝ) (y : ModelCoordinates) :
 theorem mob_hb_screwAt (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
     (hmm : m = .hyperbolicProduct ∨ m = .universalSL2) (v : ModelCoordinates) (p : ℕ+) (q : ℤ)
     (ℓ : ℝ) (x : ModelCoordinates) :
-    HypFold.mob (hb v) (hb (screwAt m hm v p q ℓ x)) =
-      (Circle.exp (-2 * Real.pi / p) : ℂ) * HypFold.mob (hb v) (hb x) := by
-  change HypFold.mob (hb v) (hb (recentre m hm v (screwDiffeomorph (-2 * Real.pi / p)
+    Complex.diskMoebius (hb v) (hb (screwAt m hm v p q ℓ x)) =
+      (Circle.exp (-2 * Real.pi / p) : ℂ) * Complex.diskMoebius (hb v) (hb x) := by
+  change Complex.diskMoebius (hb v) (hb (recentre m hm v (screwDiffeomorph (-2 * Real.pi / p)
     (-ℓ * q / p) ((recentre m hm v).symm x)))) = _
   rw [mob_hb_recentre m hm hmm, hb_screwDiffeomorph]
   conv_rhs => rw [← (recentre m hm v).apply_symm_apply x]

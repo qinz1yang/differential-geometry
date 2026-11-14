@@ -337,7 +337,7 @@ theorem outerRadial_ge_three {z : ℂ} (hz : z ∈ σ.triangle) (h : ‖z‖ < �
   unfold outerRadial
   nlinarith only [hA, hB, hτ0, hτ1,
     mul_nonneg hτ0 (by linarith : (0 : ℝ) ≤ 3 - profileSlope * (‖z‖ - σ.radThree) - 3),
-    mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - coneStep σ.outerBlendStart σ.outerBlendEnd ‖z‖)
+    mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - Analysis.Parabolic.Energy.timeCutoff σ.outerBlendStart σ.outerBlendEnd ‖z‖)
       (by linarith : (0 : ℝ) ≤ 7 / 2 - ‖z‖ ^ σ.p₃ / 2 - 3)]
 
 theorem outerRadial_gt {z : ℂ} (hz : z ∈ σ.triangle) :

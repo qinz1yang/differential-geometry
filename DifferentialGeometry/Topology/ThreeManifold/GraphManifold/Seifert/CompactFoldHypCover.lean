@@ -28,14 +28,14 @@ theorem hd_zero_ne_zero_of_ne {z : ℂ} (hz : ‖z‖ < 1) (h1 : z ≠ σ.vertex
   exact norm_ne_zero_iff.2 (rotOne_ne_zero h hz h1)
 
 theorem b_lt_hd_of_canon {j : Fin 3} {z : ℂ} {b e : ℝ} (hb1 : b < 1)
-    (hcb : canonForm (tau σ j) b < -e) (hc : -e ≤ canon σ j z) : b < hd σ j z := by
+    (hcb : Geometry.Hyperbolic.canonForm (tau σ j) b < -e) (hc : -e ≤ canon σ j z) : b < hd σ j z := by
   by_contra hn
   push Not at hn
   rcases hn.lt_or_eq with hlt | heq
   · have := canonForm_lt_canonForm (tau_mem h j).1 (tau_mem h j).2 hlt hb1
-    change -e ≤ canonForm (tau σ j) (hd σ j z) at hc
+    change -e ≤ Geometry.Hyperbolic.canonForm (tau σ j) (hd σ j z) at hc
     linarith
-  · change -e ≤ canonForm (tau σ j) (hd σ j z) at hc
+  · change -e ≤ Geometry.Hyperbolic.canonForm (tau σ j) (hd σ j z) at hc
     rw [heq] at hc
     linarith
 
@@ -94,7 +94,7 @@ theorem blendThree_lt_neg_one {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) 
   linarith
 
 theorem mem_hypGoodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
-    (hc : hypCoreRadius σ - hypCoreMargin σ < ‖mob (hypCoreCenter σ) z‖) :
+    (hc : hypCoreRadius σ - hypCoreMargin σ < ‖Complex.diskMoebius (hypCoreCenter σ) z‖) :
     z ∈ hypGoodSet σ := by
   have hz1 := norm_lt_one_of_mem h hz
   obtain ⟨hg0, hga, hab, hb1, he, hc1, hc2, hβ0, hββ, -, -, hg30, hg3a, ha3b, hb3t, hb35⟩ :=

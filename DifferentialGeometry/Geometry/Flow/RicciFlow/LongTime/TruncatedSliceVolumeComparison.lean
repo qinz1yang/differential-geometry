@@ -133,7 +133,7 @@ theorem RetainedCoreHistory.traceDt_finalCenter_T {eps C1' C2' : ℝ} {Ctime' : 
   have hactJ : K.toHistory.activeStage vJ = Fin.last K.eventCount :=
     K.toHistory.activeStage_eq_last_of_time_last_le vJ hv1.le
   have hactI : K.toHistory.activeStage vI = i.castSucc :=
-    K.toHistory.activeStage_eq_of_slab i vI hv'.1.le hv'.2
+    K.toHistory.activeStage_eq_of_mem_slab i vI hv'.1.le hv'.2
   let z' : (K.toHistory.stageAt vJ).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hactJ.symm) z
   have hzz : HEq z' z := cast_heq _ _
@@ -1018,7 +1018,7 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_separatedRadius {eps C
     have hvIJ : vI ≤ vJ := hv'v.le
     have hvIa : aSeed n ≤ vI := ha
     have hactJ : (K n).toHistory.activeStage vJ = j'.castSucc :=
-      (K n).toHistory.activeStage_eq_of_slab j' vJ hv1.le hv2
+      (K n).toHistory.activeStage_eq_of_mem_slab j' vJ hv1.le hv2
     have hik : i.val < ((K n).prefixAt j'.castSucc).eventCount := by
       have := Fin.lt_def.mp hij
       simp only [Fin.val_castSucc] at this

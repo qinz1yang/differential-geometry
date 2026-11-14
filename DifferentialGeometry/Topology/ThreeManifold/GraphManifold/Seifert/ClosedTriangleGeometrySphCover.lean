@@ -178,13 +178,13 @@ theorem goodTwo_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide
   · exact mem_wedge_of_real (half_pos K.σ.θ₂_pos)
       (rotTwo_ne_zero K (Complex.ne_zero_of_re_pos hre.2) h2) (CompactShape.re_rotTwo_nonneg_sph K.hσ hz) him
 
-theorem discA_eq (w : ℂ) : discA K.σ.sphTTwoThree w = discV K.σ.vertexTwo w := by
+theorem discA_eq (w : ℂ) : discA K.σ.sideTanTwo w = discV K.σ.vertexTwo w := by
   unfold discA discV
   rw [CompactShape.conj_vertexTwo_sph K.σ]
   rfl
 
 theorem conj_discA_mul {z : ℂ} :
-    conj (discA K.σ.sphTTwoThree K.σ.vertexOne) * discA K.σ.sphTTwoThree z =
+    conj (discA K.σ.sideTanTwo K.σ.vertexOne) * discA K.σ.sideTanTwo z =
       (K.σ.sphTOneTwo : ℂ) * K.σ.rotTwo z := by
   rw [discA_eq, discA_eq]
   have hE := conj_exp_mul_exp_sph K.σ.θ₂
@@ -210,21 +210,21 @@ theorem conj_discA_mul {z : ℂ} :
 
 theorem psiS_sub_of_wallTwo {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide 2 z = 0) :
     psiS K.σ.vertexOne z - psiS K.σ.vertexTwo z = arg (1 + K.σ.vertexTwo * K.σ.vertexOne) := by
-  have hz' : 0 < (1 + (K.σ.sphTTwoThree : ℂ) * z).re := by
+  have hz' : 0 < (1 + (K.σ.sideTanTwo : ℂ) * z).re := by
     have := (re_pos_of_triangle K hz).2
     rwa [CompactShape.conj_vertexTwo_sph K.σ] at this
-  have hB : 0 < (1 + (K.σ.sphTTwoThree : ℂ) * K.σ.vertexOne).re := by
+  have hB : 0 < (1 + (K.σ.sideTanTwo : ℂ) * K.σ.vertexOne).re := by
     have := (re_pos_of_triangle K (CompactShape.vertexOne_mem_triangle_sph K.hσ)).2
     rwa [CompactShape.conj_vertexTwo_sph K.σ] at this
-  have hY : 0 < (1 + conj (discA K.σ.sphTTwoThree K.σ.vertexOne) *
-      discA K.σ.sphTTwoThree z).re := by
+  have hY : 0 < (1 + conj (discA K.σ.sideTanTwo K.σ.vertexOne) *
+      discA K.σ.sideTanTwo z).re := by
     rw [conj_discA_mul]
     exact one_add_mul_rotTwo_pos K hz
-  have hY' : (1 + conj (discA K.σ.sphTTwoThree K.σ.vertexOne) *
-      discA K.σ.sphTTwoThree z).im = 0 := by
+  have hY' : (1 + conj (discA K.σ.sideTanTwo K.σ.vertexOne) *
+      discA K.σ.sideTanTwo z).im = 0 := by
     rw [conj_discA_mul, add_im, one_im, im_ofReal_mul, im_rotTwo_eq_zero K hz hw, mul_zero,
       zero_add]
-  exact psiS_sub_psiS_of_wall (a := K.σ.sphTTwoThree) hz' hB hY hY'
+  exact psiS_sub_psiS_of_wall (a := K.σ.sideTanTwo) hz' hB hY hY'
 
 theorem mem_patchZero_of_wall {z : ℂ} (hz : z ∈ K.σ.triangle) (hw : K.σ.wallSide 0 z = 0)
     (h0 : z ≠ 0) (h2 : z ≠ K.σ.vertexTwo) : z ∈ patchZero K := by

@@ -918,7 +918,7 @@ theorem connectionDifferenceLowOrderOperator_eq_permCoeff_comp_slotInsertEndoCc
     (g gm : SmoothRiemannianMetric I M) :
     RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm =
       ccOperatorFieldComp (I := I) (M := M) g 3 3 3
-        (permCoeff (I := I) (M := M) g RicciDeTurckLowOrder.connectionDifferenceLowOrderPermutation)
+        (permCoeff (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation)
         (ccOperatorFieldComp (I := I) (M := M) g 3 3 3
           (slotInsertEndoCc (I := I) (M := M) g 2
             (metricComparisonEndomorphismField (I := I) (M := M) g gm))
@@ -1153,7 +1153,7 @@ theorem ricciConnectionPrincipalCoefficient_h3_uniform
         10 * (n * (Cf * (1 + N)) ^ 2) := by
     rw [connectionDifferenceLowOrderOperator_eq_permCoeff_comp_slotInsertEndoCc (I := I) (M := M) g gm, hYeq]
     exact (perm_left_jet_four_le (I := I) (M := M) g
-      RicciDeTurckLowOrder.connectionDifferenceLowOrderPermutation Y).trans hY
+      Geometry.Connection.connectionDifferenceLowOrderPermutation Y).trans hY
   have hdag : (∑ j ∈ Finset.range 4,
       ‖iteratedCovGrad (I := I) g 4 4 j
         (RicciDeTurckLowOrder.ricciConnectionPrincipalCoefficient (I := I) (M := M) g gm)‖ ^ 2) ≤
@@ -1164,7 +1164,7 @@ theorem ricciConnectionPrincipalCoefficient_h3_uniform
           ‖iteratedCovGrad (I := I) g 4 4 j
             (slotExtend (I := I) (M := M) g 3 3
               (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm))‖ ^ 2 :=
-        perm_left_jet_four_le (I := I) (M := M) g RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation _
+        perm_left_jet_four_le (I := I) (M := M) g Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation _
       _ ≤ n * (∑ j ∈ Finset.range 4,
           ‖iteratedCovGrad (I := I) g 3 3 j
             (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm)‖ ^ 2) := by
@@ -1720,7 +1720,7 @@ theorem ricciConnectionDifferenceDerivativeTransposedCoefficient_h3_of_metricWei
                   (by ring_nf; exact le_rfl)
           _ = (n4 * Wp * Qj ^ 2 + Qp ^ 2 * (n4 * Kw)) * N ^ 2 := by ring
   have htransEq : RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient (I := I) (M := M) g gm T =
-      V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation - V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by
+      V Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation - V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by
     rfl
   constructor
   · intro y
@@ -1728,22 +1728,22 @@ theorem ricciConnectionDifferenceDerivativeTransposedCoefficient_h3_of_metricWei
     refine (riemannianFiberNormSq_sub_le (I := I) (M := M) g 4 2 y _ _).trans ?_
     calc
       2 * riemannianFiberNormSq (I := I) (M := M) g 4 2 y
-          ((V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation).toSection y) +
+          ((V Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation).toSection y) +
         2 * riemannianFiberNormSq (I := I) (M := M) g 4 2 y
           ((V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap).toSection y) ≤
         2 * (Mp * x ^ 2) + 2 * (Mp * x ^ 2) :=
           add_le_add
-            (mul_le_mul_of_nonneg_left (hVpt RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation y) (by norm_num))
+            (mul_le_mul_of_nonneg_left (hVpt Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation y) (by norm_num))
             (mul_le_mul_of_nonneg_left (hVpt RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap y) (by norm_num))
       _ = (4 * Mp) * x ^ 2 := by ring
   · rw [htransEq, sub_eq_add_neg, ← neg_one_smul ℝ (V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)]
     refine (jet_four_add (I := I) (M := M) g
-      (V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) ((-1 : ℝ) • V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)).trans ?_
+      (V Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation) ((-1 : ℝ) • V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)).trans ?_
     rw [jet_four_smul]
     norm_num
     calc
       2 * ((∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g 4 2 j (V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation)‖ ^ 2) +
+          ‖iteratedCovGrad (I := I) g 4 2 j (V Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)‖ ^ 2) +
         ∑ j ∈ Finset.range 4,
           ‖iteratedCovGrad (I := I) g 4 2 j (V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)‖ ^ 2) ≤
           2 * (Km * N ^ 2 + Km * N ^ 2) :=

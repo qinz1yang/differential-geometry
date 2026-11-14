@@ -23,12 +23,12 @@ section Hyp
 variable (h : σ.curv = .hyperbolic)
 include h
 
-theorem core_far {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖mob (hypCoreCenter σ) z‖ ≤ hypCoreRadius σ) :
+theorem core_far {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖Complex.diskMoebius (hypCoreCenter σ) z‖ ≤ hypCoreRadius σ) :
     (hypLayout σ).a < hd σ 0 z ∧ (hypLayout σ).a < hd σ 1 z ∧ (hypLayout σ).b₃ < ‖z‖ := by
   have hu := coreUnit_pos h
   have hu1 := coreUnit_small (σ := σ)
   have hr : hypCoreRadius σ = 6 * coreUnit σ := rfl
-  have hc' : ‖mob (hypCoreCenter σ) z‖ < 13 / 2 * coreUnit σ := by linarith
+  have hc' : ‖Complex.diskMoebius (hypCoreCenter σ) z‖ < 13 / 2 * coreUnit σ := by linarith
   have hb := core_chart_bound h hz hc'
   have hT := (mem_openTriangle_of_core h hz (by unfold hypCoreMargin; linarith)).1
   set X := (pChart σ z).re with hXdef
@@ -74,9 +74,9 @@ theorem core_far {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖mob (hypCoreCenter σ) z�
 
 omit h in
 theorem norm_lt_one_of_mob_lt {a z : ℂ} (ha : ‖a‖ < 1) (hne : 1 - conj a * z ≠ 0)
-    (hm : ‖mob a z‖ < 1) : ‖z‖ < 1 := by
+    (hm : ‖Complex.diskMoebius a z‖ < 1) : ‖z‖ < 1 := by
   have e := one_sub_normSq_mob hne
-  have h1 : 0 < 1 - normSq (mob a z) := by
+  have h1 : 0 < 1 - normSq (Complex.diskMoebius a z) := by
     have := normSq_lt_one_of_norm_lt hm; linarith
   have h2 : 0 < 1 - normSq a := by
     have := normSq_lt_one_of_norm_lt ha; linarith
@@ -92,7 +92,7 @@ theorem norm_lt_one_of_mob_lt {a z : ℂ} (ha : ‖a‖ < 1) (hne : 1 - conj a *
   nlinarith [norm_nonneg z]
 
 theorem mem_disc_of_apexDisc {v z : ℂ} (hv : ‖v‖ < 1) {r : ℝ} (hr : r < 1)
-    (hz : z ∈ σ.apexDisc v r) : ‖z‖ < 1 ∧ ‖mob v z‖ < r := by
+    (hz : z ∈ σ.apexDisc v r) : ‖z‖ < 1 ∧ ‖Complex.diskMoebius v z‖ < r := by
   obtain ⟨hne, hm⟩ := hz
   rw [CompactShape.eps_hyp h] at hne
   rw [CompactShape.disc_eq_mob h] at hm
@@ -112,7 +112,7 @@ theorem foldData_of_injOn (hinj : InjOn (hypPreFold σ (hypLayout σ)) (σ.trian
         ((hypLayout σ).b₃ < ‖z‖ → False) →
       z ∈ U ∧ F z = hypPreFold σ (hypLayout σ) z := by
     intro z hz1 hG h0 hn
-    have hc : hypCoreRadius σ < ‖mob (hypCoreCenter σ) z‖ := by
+    have hc : hypCoreRadius σ < ‖Complex.diskMoebius (hypCoreCenter σ) z‖ := by
       by_contra hle
       push Not at hle
       obtain ⟨a0, a1, a3⟩ := core_far h hz1 hle

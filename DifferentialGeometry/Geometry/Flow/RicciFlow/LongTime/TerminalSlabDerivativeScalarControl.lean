@@ -227,7 +227,7 @@ theorem slabDeriv {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
   have hactJ : K.toHistory.activeStage vJ = Fin.last K.eventCount :=
     K.toHistory.activeStage_eq_last_of_time_last_le vJ hv1.le
   have hactI : K.toHistory.activeStage vI = i.castSucc :=
-    K.toHistory.activeStage_eq_of_slab i vI hv'.1.le hv'.2
+    K.toHistory.activeStage_eq_of_mem_slab i vI hv'.1.le hv'.2
   let z' : (K.toHistory.stageAt vJ).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hactJ.symm) z
   have hz' : HEq z' z := cast_heq _ _
@@ -795,7 +795,7 @@ theorem ObservedHistory.terminal_slab_scalar_control_of_guarded_selection {eps C
     let vI : Icc (0 : ℝ) (K n).toHistory.horizon :=
       ⟨v', h0, (hv'v.le.trans hvσ).trans (σ n).2.2⟩
     have hact : (K n).toHistory.activeStage vI = i.castSucc :=
-      (K n).toHistory.activeStage_eq_of_slab i vI hv'.1.le hv'.2
+      (K n).toHistory.activeStage_eq_of_mem_slab i vI hv'.1.le hv'.2
     have h1' : (K n).toHistory.activeStage (aSeed n) ≤ i.castSucc := by
       rw [← hact]
       exact (K n).toHistory.activeStage_mono (show aSeed n ≤ vI from ha)

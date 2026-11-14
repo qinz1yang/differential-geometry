@@ -40,12 +40,12 @@ include h
 theorem rotTwo_refl_zero (z : ℂ) :
     σ.rotTwo (σ.refl 0 z) = exp (2 * (σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z) := by
   change σ.rotTwo (conj z) = _
-  have e : mob σ.vertexTwo (conj z) = conj (mob σ.vertexTwo z) := by
+  have e : Complex.diskMoebius σ.vertexTwo (conj z) = conj (Complex.diskMoebius σ.vertexTwo z) := by
     rw [vertexTwo_eq, ← mob_conj_conj, Complex.conj_ofReal]
   rw [rotTwo_eq_mul_mob h, rotTwo_eq_mul_mob h, e, map_mul, map_neg, ← Complex.exp_conj,
     map_mul, Complex.conj_ofReal, Complex.conj_I]
-  rw [show -exp ((σ.θ₂ : ℂ) * I) * conj (mob σ.vertexTwo z) =
-      exp (2 * (σ.θ₂ : ℂ) * I) * (-exp ((σ.θ₂ : ℂ) * -I) * conj (mob σ.vertexTwo z)) by
+  rw [show -exp ((σ.θ₂ : ℂ) * I) * conj (Complex.diskMoebius σ.vertexTwo z) =
+      exp (2 * (σ.θ₂ : ℂ) * I) * (-exp ((σ.θ₂ : ℂ) * -I) * conj (Complex.diskMoebius σ.vertexTwo z)) by
     rw [← mul_assoc, mul_neg, ← Complex.exp_add]
     ring_nf]
 
@@ -53,7 +53,7 @@ theorem rotOne_refl_one (z : ℂ) : σ.rotOne (σ.refl 1 z) = conj (σ.rotOne z)
   change σ.rotOne (exp (2 * (σ.θ₃ : ℂ) * I) * conj z) = _
   set u := exp ((σ.θ₃ : ℂ) * I) with hu
   have hu1 : ‖u‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
-  have hv : σ.vertexOne = u * (sideOneThree σ : ℂ) := by rw [vertexOne_eq, mul_comm]
+  have hv : σ.vertexOne = u * (CompactShape.sideTanOne σ : ℂ) := by rw [vertexOne_eq, mul_comm]
   have hcu : conj u = exp (-((σ.θ₃ : ℂ) * I)) := by
     rw [hu, ← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]
   have e1 : exp (2 * (σ.θ₃ : ℂ) * I) * conj z = u * conj (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
@@ -61,8 +61,8 @@ theorem rotOne_refl_one (z : ℂ) : σ.rotOne (σ.refl 1 z) = conj (σ.rotOne z)
     ring_nf
   have e2 : z = u * (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
     rw [← mul_assoc, hu, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
-  have hc : mob (sideOneThree σ : ℂ) (conj (exp (-((σ.θ₃ : ℂ) * I)) * z)) =
-      conj (mob (sideOneThree σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)) := by
+  have hc : Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (conj (exp (-((σ.θ₃ : ℂ) * I)) * z)) =
+      conj (Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)) := by
     rw [← mob_conj_conj, Complex.conj_ofReal]
   rw [rotOne_eq_mul_mob h, rotOne_eq_mul_mob h, hv, e1, mob_mul_mul hu1, hc]
   conv_rhs => rw [e2, mob_mul_mul hu1]
@@ -73,14 +73,14 @@ theorem rotOne_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     σ.rotOne (σ.refl 2 z) = exp (2 * (σ.θ₁ : ℂ) * I) * conj (σ.rotOne z) := by
   rw [rotOne_eq_mob_rotTwo h (norm_refl_lt_one h 2 hz), rotTwo_refl_two h hz,
     rotOne_eq_mob_rotTwo h hz]
-  have hc : mob (sideOneTwo σ : ℂ) (conj (σ.rotTwo z)) =
-      conj (mob (sideOneTwo σ : ℂ) (σ.rotTwo z)) := by
+  have hc : Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (conj (σ.rotTwo z)) =
+      conj (Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z)) := by
     rw [← mob_conj_conj, Complex.conj_ofReal]
   rw [hc, map_mul, map_neg, ← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I]
   rw [show exp (2 * (σ.θ₁ : ℂ) * I) * (-exp ((σ.θ₁ : ℂ) * -I) *
-      conj (mob (sideOneTwo σ : ℂ) (σ.rotTwo z))) =
+      conj (Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z))) =
       -(exp (2 * (σ.θ₁ : ℂ) * I) * exp ((σ.θ₁ : ℂ) * -I)) *
-        conj (mob (sideOneTwo σ : ℂ) (σ.rotTwo z)) by ring, ← Complex.exp_add]
+        conj (Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z)) by ring, ← Complex.exp_add]
   ring_nf
 
 theorem psiOne_refl_one (z : ℂ) : psiOne σ (σ.refl 1 z) = -psiOne σ z := by
@@ -150,7 +150,7 @@ theorem angleZeroAtThree_refl_zero (z : ℂ) :
     conj_im, negHalfArg_neg]
 
 theorem cornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
-    (hc : coneStep a b (hd σ 0 z) = 0 ∨
+    (hc : Analysis.Parabolic.Energy.timeCutoff a b (hd σ 0 z) = 0 ∨
       (lensSwitch σ β β' z = 1 ∧ lensSwitch σ β β' (σ.refl 1 z) = 1)) :
     cornerOne σ a b β β' (σ.refl 1 z) = conj (cornerOne σ a b β β' z) := by
   have hn : hd σ 0 (σ.refl 1 z) = hd σ 0 z := hd_refl_one_zero h z
@@ -166,7 +166,7 @@ theorem cornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
 theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
     (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (h1 : -Real.pi < 2 * σ.θ₁ - psiOne σ z) (h2 : 2 * σ.θ₁ - psiOne σ z < Real.pi)
-    (hc : coneStep a b (hd σ 0 z) = 0 ∨
+    (hc : Analysis.Parabolic.Energy.timeCutoff a b (hd σ 0 z) = 0 ∨
       (lensSwitch σ β β' z = 0 ∧ lensSwitch σ β β' (σ.refl 2 z) = 0)) :
     cornerOne σ a b β β' (σ.refl 2 z) = conj (cornerOne σ a b β β' z) := by
   have hn : hd σ 0 (σ.refl 2 z) = hd σ 0 z := hd_refl_two_zero h hz
@@ -179,11 +179,11 @@ theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
     · rw [hc]
       linear_combination 2 * hp
     · rw [h3, h4]
-      linear_combination 2 * (1 - coneStep a b (hd σ 0 z)) * hp
+      linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b (hd σ 0 z)) * hp
   rw [cornerOne, cornerOne, hn, hΘ, EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
 
 theorem cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
-    (hc : coneStep a b (hd σ 1 z) = 0 ∨
+    (hc : Analysis.Parabolic.Energy.timeCutoff a b (hd σ 1 z) = 0 ∨
       (lensSwitch σ β β' z = 0 ∧ lensSwitch σ β β' (σ.refl 2 z) = 0)) :
     cornerTwo σ a b β β' (σ.refl 2 z) = conj (cornerTwo σ a b β β' z) := by
   have hn : hd σ 1 (σ.refl 2 z) = hd σ 1 z := hd_refl_two_one h hz
@@ -199,7 +199,7 @@ theorem cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
 theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
     (h1 : -Real.pi < 2 * σ.θ₂ - psiTwo σ z) (h2 : 2 * σ.θ₂ - psiTwo σ z < Real.pi)
-    (hc : coneStep a b (hd σ 1 z) = 0 ∨
+    (hc : Analysis.Parabolic.Energy.timeCutoff a b (hd σ 1 z) = 0 ∨
       (lensSwitch σ β β' z = 1 ∧ lensSwitch σ β β' (σ.refl 0 z) = 1)) :
     cornerTwo σ a b β β' (σ.refl 0 z) = conj (cornerTwo σ a b β β' z) := by
   have hn : hd σ 1 (σ.refl 0 z) = hd σ 1 z := hd_refl_zero_one h z
@@ -212,11 +212,11 @@ theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     · rw [hc]
       linear_combination 2 * hp
     · rw [h3, h4]
-      linear_combination 2 * (1 - coneStep a b (hd σ 1 z)) * hp
+      linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b (hd σ 1 z)) * hp
   rw [cornerTwo, cornerTwo, hn, hΘ, EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
 
 theorem cornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
-    (hc : coneStep a b ‖z‖ = 0 ∨ (nuThree σ w δ z = 0 ∧ nuThree σ w δ (σ.refl 0 z) = 0)) :
+    (hc : Analysis.Parabolic.Energy.timeCutoff a b ‖z‖ = 0 ∨ (nuThree σ w δ z = 0 ∧ nuThree σ w δ (σ.refl 0 z) = 0)) :
     cornerThree σ a b w δ (σ.refl 0 z) = conj (cornerThree σ a b w δ z) := by
   have hn : ‖σ.refl 0 z‖ = ‖z‖ := Complex.norm_conj z
   have hΘ : angleCornerThree σ a b w δ (σ.refl 0 z) =
@@ -232,7 +232,7 @@ theorem cornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
 
 theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.re)
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi)
-    (hc : coneStep a b ‖z‖ = 0 ∨ (nuThree σ w δ z = 1 ∧ nuThree σ w δ (σ.refl 1 z) = 1)) :
+    (hc : Analysis.Parabolic.Energy.timeCutoff a b ‖z‖ = 0 ∨ (nuThree σ w δ z = 1 ∧ nuThree σ w δ (σ.refl 1 z) = 1)) :
     cornerThree σ a b w δ (σ.refl 1 z) = conj (cornerThree σ a b w δ z) := by
   have hn : ‖σ.refl 1 z‖ = ‖z‖ := by
     change ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖ = ‖z‖
@@ -245,7 +245,7 @@ theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.r
     · rw [hc]
       linear_combination (-2) * hp
     · rw [h3, h4]
-      linear_combination (-2) * (1 - coneStep a b ‖z‖) * hp
+      linear_combination (-2) * (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖z‖) * hp
   rw [cornerThree, cornerThree, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.conj_polar]
 
 theorem three_halves_lt_re_bridgeOne {z : ℂ} (hz : ‖z‖ < 1) :

@@ -32,7 +32,7 @@ theorem exists_transport :
     fun i _ hp => X.transport_externalCollar i hp⟩
 
 theorem exists_liftPiece (P : PieceEmbedding W) (j : Fin 2)
-    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ cutSideSign j * p.2) :
+    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2) :
     ∃ P' : PieceEmbedding X.Q, ∃ e : P'.Piece ≃ P.Piece,
       (∀ q, X.fold (X.coreInverse (P'.map q)) = P.map (e q)) ∧
       (∀ q, P.map (e q) ∉ S.zeroSphere → P'.map q = X.transport (P.map (e q))) ∧

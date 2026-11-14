@@ -187,7 +187,7 @@ theorem outerRadial_lt {z : ℂ} (h0 : z ≠ 0) :
     linarith [σ.radThree_lt_one]
   unfold outerRadial
   nlinarith [mul_nonneg hτ0 (by linarith : (0 : ℝ) ≤ 7 / 2 - (3 - profileSlope * (‖z‖ -
-    σ.radThree))), mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - coneStep σ.outerBlendStart
+    σ.radThree))), mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - Analysis.Parabolic.Energy.timeCutoff σ.outerBlendStart
       σ.outerBlendEnd ‖z‖) hA.le]
 
 theorem norm_preFold_lt {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
@@ -488,7 +488,7 @@ theorem not_lens_of {z : ℂ} {d r : ℝ} (hr : σ.blendStart < r) (hd : ¬ d < 
 
 theorem switch_cases {z z' : ℂ} {d : ℝ} (h : d < σ.blendStart ∨ σ.switchTop < σ.wallSide 2 z)
     (h' : d < σ.blendStart ∨ σ.switchTop < σ.wallSide 2 z') :
-    coneStep σ.blendStart σ.blendEnd d = 0 ∨
+    Analysis.Parabolic.Energy.timeCutoff σ.blendStart σ.blendEnd d = 0 ∨
       (σ.lensSwitch σ.lensWidth σ.switchTop z = 1 ∧
         σ.lensSwitch σ.lensWidth σ.switchTop z' = 1) := by
   rcases h with h | h

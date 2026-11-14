@@ -23,7 +23,7 @@ namespace SphereSeam
 variable {W : CompactCarrier.{u}} (S : SphereSeam W)
 
 def openHalf (j : Fin 2) : Set W.Carrier :=
-  S.collar '' {p | p ∈ S.collar.source ∧ 0 < cutSideSign j * p.2}
+  S.collar '' {p | p ∈ S.collar.source ∧ 0 < GraphManifold.sideSign j * p.2}
 
 theorem isOpen_openHalf (j : Fin 2) : IsOpen (S.openHalf j) :=
   S.collar.toOpenPartialHomeomorph.isOpen_image_of_subset_source
@@ -31,14 +31,14 @@ theorem isOpen_openHalf (j : Fin 2) : IsOpen (S.openHalf j) :=
     fun _ hp => hp.1
 
 theorem collar_mem_openHalf {j : Fin 2} {p : ClosureSphere.{u} × ℝ} (hp : p ∈ S.collar.source)
-    (h : 0 < cutSideSign j * p.2) : S.collar p ∈ S.openHalf j :=
+    (h : 0 < GraphManifold.sideSign j * p.2) : S.collar p ∈ S.openHalf j :=
   ⟨p, ⟨hp, h⟩, rfl⟩
 
 theorem inter_openHalf_nonempty_of_mem_zeroSphere {V : Set W.Carrier} (hV : IsOpen V)
     {y : W.Carrier} (hyV : y ∈ V) (hy : y ∈ S.zeroSphere) (j : Fin 2) :
     (V ∩ S.openHalf j).Nonempty := by
   obtain ⟨z, rfl⟩ := hy
-  let γ : ℝ → ClosureSphere.{u} × ℝ := fun t => (z, cutSideSign j * t)
+  let γ : ℝ → ClosureSphere.{u} × ℝ := fun t => (z, GraphManifold.sideSign j * t)
   have hγ : Continuous γ := continuous_const.prodMk (continuous_const.mul continuous_id)
   have hγ0 : γ 0 = (z, 0) := by simp [γ]
   have hcont : ContinuousAt (fun t => S.collar (γ t)) 0 := by
@@ -59,10 +59,10 @@ theorem inter_openHalf_nonempty_of_mem_zeroSphere {V : Set W.Carrier} (hV : IsOp
     exact htε)
   have hsrc : γ t ∈ S.collar.source := by
     refine S.mem_source_iff.mpr ?_
-    have habs : |cutSideSign j * t| < 1 := by rw [abs_cutSideSign_mul, abs_of_pos ht0]; exact ht1
+    have habs : |GraphManifold.sideSign j * t| < 1 := by rw [abs_cutSideSign_mul, abs_of_pos ht0]; exact ht1
     exact abs_lt.mp habs
   refine ⟨S.collar (γ t), htV, S.collar_mem_openHalf hsrc ?_⟩
-  change 0 < cutSideSign j * (cutSideSign j * t)
+  change 0 < GraphManifold.sideSign j * (GraphManifold.sideSign j * t)
   rw [← mul_assoc, cutSideSign_mul_self, one_mul]
   exact ht0
 
@@ -75,7 +75,7 @@ theorem exists_openHalf_of_inter_target {V : Set W.Carrier} (hV : IsOpen V)
   · refine ⟨1, y, hyV, ?_⟩
     rw [← hy]
     refine S.collar_mem_openHalf hp ?_
-    simp only [cutSideSign]
+    simp only [GraphManifold.sideSign]
     norm_num
     exact hneg
   · refine ⟨0, S.inter_openHalf_nonempty_of_mem_zeroSphere hV hyV ?_ 0⟩
@@ -84,7 +84,7 @@ theorem exists_openHalf_of_inter_target {V : Set W.Carrier} (hV : IsOpen V)
   · refine ⟨0, y, hyV, ?_⟩
     rw [← hy]
     refine S.collar_mem_openHalf hp ?_
-    simp only [cutSideSign]
+    simp only [GraphManifold.sideSign]
     norm_num
     exact hpos
 
@@ -94,10 +94,10 @@ def sideCopy (b : Bool) : Fin 2 :=
   if b then 1 else 0
 
 theorem cutSideSign_sideCopy_not (b : Bool) :
-    cutSideSign (sideCopy (!b)) = -cutSideSign (sideCopy b) := by
-  have hcut : ∀ b : Bool, cutSideSign (sideCopy b) = if b then -1 else 1 := by
+    GraphManifold.sideSign (sideCopy (!b)) = -GraphManifold.sideSign (sideCopy b) := by
+  have hcut : ∀ b : Bool, GraphManifold.sideSign (sideCopy b) = if b then -1 else 1 := by
     intro b
-    rw [sideCopy, apply_ite cutSideSign]
+    rw [sideCopy, apply_ite GraphManifold.sideSign]
     rfl
   rw [hcut (!b), hcut b]
   cases b <;> norm_num
@@ -115,8 +115,8 @@ theorem openHalf_subset_image (c : Fin D.sphereSeamCount) (b : Bool) :
     (D.sphereSeam c).openHalf (sideCopy b) ⊆ (D.vertex (D.sphereSide c b)).image := by
   rintro _ ⟨p, ⟨hp, hpos⟩, rfl⟩
   have hs := (D.sphereSeam c).mem_source_iff.mp hp
-  have hcut : cutSideSign (sideCopy b) = if b then -1 else 1 := by
-    rw [sideCopy, apply_ite cutSideSign]
+  have hcut : GraphManifold.sideSign (sideCopy b) = if b then -1 else 1 := by
+    rw [sideCopy, apply_ite GraphManifold.sideSign]
     rfl
   rw [hcut] at hpos
   cases b
@@ -152,9 +152,9 @@ theorem sideVertex_side (c : Fin D.sphereSeamCount) (b : Bool)
     {q : (D.vertex (D.sphereSide c b)).piece.Piece} {p : ClosureSphere.{u} × ℝ}
     (hp : p ∈ (D.sphereSeam c).collar.source)
     (h : (D.vertex (D.sphereSide c b)).piece.map q = (D.sphereSeam c).collar p) :
-    0 ≤ cutSideSign (sideCopy b) * p.2 := by
+    0 ≤ GraphManifold.sideSign (sideCopy b) * p.2 := by
   by_contra hneg
-  have hpos : 0 < cutSideSign (sideCopy (!b)) * p.2 := by
+  have hpos : 0 < GraphManifold.sideSign (sideCopy (!b)) * p.2 := by
     rw [cutSideSign_sideCopy_not, neg_mul]
     linarith
   have hx : (D.sphereSeam c).collar p ∈ (D.vertex (D.sphereSide c b)).image := by
@@ -213,7 +213,7 @@ theorem vertex_side_condition (c : Fin D.sphereSeamCount) (k : Fin D.vertexCount
     {q : (D.vertex k).piece.Piece} {p : ClosureSphere.{u} × ℝ}
     (hp : p ∈ (D.sphereSeam c).collar.source)
     (h : (D.vertex k).piece.map q = (D.sphereSeam c).collar p) :
-    0 ≤ cutSideSign (sideCopy (D.vertexSide c k)) * p.2 := by
+    0 ≤ GraphManifold.sideSign (sideCopy (D.vertexSide c k)) * p.2 := by
   by_cases h1 : k = D.sphereSide c true
   · subst h1
     rw [D.vertexSide_sphereSide]

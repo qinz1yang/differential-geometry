@@ -18,8 +18,8 @@ namespace CompactShape
 variable {σ : CompactShape}
 
 def sphAngleCornerTwo (σ : CompactShape) (a b β β' : ℝ) (z : ℂ) : ℝ :=
-  (1 - coneStep a b ‖σ.rotTwo z‖) * (σ.p₂ * σ.sphPsiTwo z) +
-    coneStep a b ‖σ.rotTwo z‖ * ((1 - σ.sphLensSwitch β β' z) * σ.sphAngleTwoAtTwo z +
+  (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖) * (σ.p₂ * σ.sphPsiTwo z) +
+    Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖ * ((1 - σ.sphLensSwitch β β' z) * σ.sphAngleTwoAtTwo z +
       σ.sphLensSwitch β β' z * σ.sphAngleZeroAtTwo z)
 
 def sphCornerTwo (σ : CompactShape) (a b β β' : ℝ) (z : ℂ) : ℂ :=
@@ -31,7 +31,7 @@ theorem sphCornerTwo_eq_apex {σ : CompactShape} {a b β β' : ℝ} (hab : a < b
     {z : ℂ} (hd : ‖σ.rotTwo z‖ ≤ a)
     (hψ : σ.rotTwo z = 0 ∨ 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
     σ.sphCornerTwo a b β β' z = -(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2 := by
-  have hτ : coneStep a b ‖σ.rotTwo z‖ = 0 := coneStep_eq_zero hab hd
+  have hτ : Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖ = 0 := coneStep_eq_zero hab hd
   have hp : σ.p₂ ≠ 0 := by have := σ.two_le_p₂; omega
   rcases hψ with h | h
   · simp only [sphCornerTwo, sphInnerRadial, h, norm_zero]
@@ -61,7 +61,7 @@ theorem contDiffAt_sphAngleCornerTwo (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ �
     (hpos0 : 0 < σ.sphModTwo z - ((σ.sphBridgeZero z).re + 3 / 2)) :
     ContDiffAt ℝ ∞ (σ.sphAngleCornerTwo a b β β') z := by
   have hv2 : 1 + σ.vertexTwo * z ≠ 0 := hz2.1
-  have hτ : ContDiffAt ℝ ∞ (fun u => coneStep a b ‖σ.rotTwo u‖) z :=
+  have hτ : ContDiffAt ℝ ∞ (fun u => Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo u‖) z :=
     (contDiff_coneStep a b).contDiffAt.comp z
       (contDiffAt_norm_rotTwo hs hv2 (rotTwo_ne_zero_of_domTwo hz2))
   have hsw := contDiffAt_sphLensSwitch hs β β' hv2
@@ -85,15 +85,15 @@ theorem exists_hasDerivAt_sphAngleCornerTwo_circ {a b β β' : ℝ} (hβ : β < 
   have hψd := hasDerivAt_sphPsiTwo_sphCirc hs hv2 hz2.2.2.1
   have hY := hasDerivAt_sphSideTwo_sphCirc hs hv2
   have hsw : HasDerivAt (fun t => σ.sphLensSwitch β β' (sphCirc σ.vertexTwo z t))
-      (deriv (coneStep β β') (σ.sphSideTwo z) * (σ.rotTwo z).re) 0 := by
+      (deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) * (σ.rotTwo z).re) 0 := by
     have h := (hasDerivAt_coneStep β β' (σ.sphSideTwo (sphCirc σ.vertexTwo z 0))).comp
       (0 : ℝ) hY
     rw [sphCirc_zero hv2'] at h
     exact h
-  have hsw' : 0 ≤ deriv (coneStep β β') (σ.sphSideTwo z) * (σ.rotTwo z).re :=
+  have hsw' : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) * (σ.rotTwo z).re :=
     EuclidShape.lensSwitch_deriv_nonneg hβ hlam
-  set τ₀ := coneStep a b ‖σ.rotTwo z‖ with hτ₀
-  set sw' := deriv (coneStep β β') (σ.sphSideTwo z) * (σ.rotTwo z).re
+  set τ₀ := Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖ with hτ₀
+  set sw' := deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) * (σ.rotTwo z).re
   have hΘγ : HasDerivAt (fun t => σ.sphAngleCornerTwo a b β β' (sphCirc σ.vertexTwo z t))
       ((1 - τ₀) * (σ.p₂ * 1) + τ₀ * (((0 - sw') * σ.sphAngleTwoAtTwo z +
         (1 - σ.sphLensSwitch β β' z) * d₂) + (sw' * σ.sphAngleZeroAtTwo z +
@@ -218,7 +218,7 @@ theorem sphCornerTwo_eq_bridgeZero {a b β β' : ℝ} (hab : a < b) (hβ : β < 
 
 theorem sphCornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (hv1 : 1 + conj σ.vertexOne * z ≠ 0)
-    (h : coneStep a b ‖σ.rotTwo z‖ = 0 ∨
+    (h : Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖ = 0 ∨
       (σ.sphLensSwitch β β' z = 0 ∧ σ.sphLensSwitch β β' (σ.refl 2 z) = 0)) :
     σ.sphCornerTwo a b β β' (σ.refl 2 z) = conj (σ.sphCornerTwo a b β β' z) := by
   have hn : ‖σ.rotTwo (σ.refl 2 z)‖ = ‖σ.rotTwo z‖ := by
@@ -236,7 +236,7 @@ theorem sphCornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflCh
 theorem sphCornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
     (h1 : -Real.pi < 2 * σ.θ₂ - σ.sphPsiTwo z) (h2 : 2 * σ.θ₂ - σ.sphPsiTwo z < Real.pi)
-    (h : coneStep a b ‖σ.rotTwo z‖ = 0 ∨
+    (h : Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖ = 0 ∨
       (σ.sphLensSwitch β β' z = 1 ∧ σ.sphLensSwitch β β' (σ.refl 0 z) = 1)) :
     σ.sphCornerTwo a b β β' (σ.refl 0 z) = conj (σ.sphCornerTwo a b β β' z) := by
   have hn : ‖σ.rotTwo (σ.refl 0 z)‖ = ‖σ.rotTwo z‖ := by
@@ -251,7 +251,7 @@ theorem sphCornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     · rw [h]
       linear_combination 2 * hp
     · rw [h3, h4]
-      linear_combination 2 * (1 - coneStep a b ‖σ.rotTwo z‖) * hp
+      linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖) * hp
   rw [sphCornerTwo, sphCornerTwo, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_two_pi_sub, EuclidShape.conj_polar]
 
 end Spherical

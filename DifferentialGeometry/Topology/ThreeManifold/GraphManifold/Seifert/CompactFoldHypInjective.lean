@@ -21,16 +21,16 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace HypFold
 
 theorem strictMonoOn_canonForm {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) :
-    StrictMonoOn (canonForm τ) (Ico 0 1) :=
+    StrictMonoOn (Geometry.Hyperbolic.canonForm τ) (Ico 0 1) :=
   fun _ _ _ hy hxy => DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.canonForm_lt_canonForm hτ0 hτ1 hxy hy.2
 
-theorem hyp_canonForm_zero (τ : ℝ) : canonForm τ 0 = -τ := by
-  simp [canonForm]
+theorem hyp_canonForm_zero (τ : ℝ) : Geometry.Hyperbolic.canonForm τ 0 = -τ := by
+  simp [Geometry.Hyperbolic.canonForm]
 
 theorem hyp_canonForm_neg {τ ϖ : ℝ} (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ) (hϖ : ϖ < τ) :
-    canonForm τ ϖ < 0 := by
+    Geometry.Hyperbolic.canonForm τ ϖ < 0 := by
   have hD : 0 < 1 - ϖ * τ := by nlinarith
-  rw [canonForm]
+  rw [Geometry.Hyperbolic.canonForm]
   exact div_neg_of_neg_of_pos (by linarith) hD
 
 theorem strictMonoOn_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ : ℝ} (hab : a < b)
@@ -67,18 +67,18 @@ theorem hypInnerRadial_nonneg {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : ℝ} (ha : 0
   rwa [hypInnerRadial_zero hp ha hab] at this
 
 theorem hypInnerRadial_of_ge {p : ℕ} {a b τ ϖ : ℝ} (hab : a < b) (hϖ : b ≤ ϖ) :
-    hypInnerRadial p a b τ ϖ = 3 / 2 + compactProfileSlope * canonForm τ ϖ := by
+    hypInnerRadial p a b τ ϖ = 3 / 2 + compactProfileSlope * Geometry.Hyperbolic.canonForm τ ϖ := by
   rw [hypInnerRadial, coneStep_eq_one hab hϖ]
   ring
 
 theorem hypOuterRadial_of_ge {p : ℕ} {a b τ ϖ : ℝ} (hab : a < b) (hϖ : b ≤ ϖ) :
-    hypOuterRadial p a b τ ϖ = 3 - compactProfileSlope * canonForm τ ϖ := by
+    hypOuterRadial p a b τ ϖ = 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm τ ϖ := by
   rw [hypOuterRadial, coneStep_eq_one hab hϖ]
   ring
 
 theorem hypInnerRadial_lt_of_canonForm {p : ℕ} (hp : 1 ≤ p) {a b τ e ϖ : ℝ} (hab : a < b)
-    (hb1 : b < 1) (hτ0 : 0 < τ) (hτ1 : τ < 1) (hc : canonForm τ b < -e) (hϖ0 : 0 ≤ ϖ)
-    (hϖ1 : ϖ < 1) (hϖ : canonForm τ ϖ < -e) :
+    (hb1 : b < 1) (hτ0 : 0 < τ) (hτ1 : τ < 1) (hc : Geometry.Hyperbolic.canonForm τ b < -e) (hϖ0 : 0 ≤ ϖ)
+    (hϖ1 : ϖ < 1) (hϖ : Geometry.Hyperbolic.canonForm τ ϖ < -e) :
     hypInnerRadial p a b τ ϖ < 3 / 2 - compactProfileSlope * e := by
   have hκ : (0 : ℝ) < compactProfileSlope := by unfold compactProfileSlope; norm_num
   rcases lt_or_ge ϖ b with h | h
@@ -96,13 +96,13 @@ theorem hypOuterRadial_gt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ
   have h0 := coneStep_nonneg a b ϖ
   have h1 := coneStep_le_one a b ϖ
   have hA : 13 / 5 < 7 / 2 - ϖ ^ p / 2 := by linarith only [hϖp]
-  have hB : 13 / 5 < 3 - compactProfileSlope * canonForm τ ϖ := by
+  have hB : 13 / 5 < 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm τ ϖ := by
     unfold compactProfileSlope
     linarith only [hc.2]
   unfold hypOuterRadial
-  have hX : 0 ≤ coneStep a b ϖ * (3 - compactProfileSlope * canonForm τ ϖ - 13 / 5) :=
+  have hX : 0 ≤ Analysis.Parabolic.Energy.timeCutoff a b ϖ * (3 - compactProfileSlope * Geometry.Hyperbolic.canonForm τ ϖ - 13 / 5) :=
     mul_nonneg h0 (by linarith only [hB])
-  have hY : 0 ≤ (1 - coneStep a b ϖ) * (7 / 2 - ϖ ^ p / 2 - 13 / 5) :=
+  have hY : 0 ≤ (1 - Analysis.Parabolic.Energy.timeCutoff a b ϖ) * (7 / 2 - ϖ ^ p / 2 - 13 / 5) :=
     mul_nonneg (by linarith only [h1]) (by linarith only [hA])
   nlinarith only [hA, hB, h0, h1, hX, hY]
 
@@ -112,13 +112,13 @@ theorem three_le_hypOuterRadial {p : ℕ} {a b τ ϖ : ℝ} (hτ1 : τ < 1) (hϖ
   have hϖp : ϖ ^ p ≤ 1 := pow_le_one₀ hϖ0 hϖ1.le
   have h0 := coneStep_nonneg a b ϖ
   have h1 := coneStep_le_one a b ϖ
-  have hB : 3 ≤ 3 - compactProfileSlope * canonForm τ ϖ := by
+  have hB : 3 ≤ 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm τ ϖ := by
     unfold compactProfileSlope
     linarith only [hc]
   unfold hypOuterRadial
-  have hX : 0 ≤ coneStep a b ϖ * (3 - compactProfileSlope * canonForm τ ϖ - 3) :=
+  have hX : 0 ≤ Analysis.Parabolic.Energy.timeCutoff a b ϖ * (3 - compactProfileSlope * Geometry.Hyperbolic.canonForm τ ϖ - 3) :=
     mul_nonneg h0 (by linarith only [hB])
-  have hY : 0 ≤ (1 - coneStep a b ϖ) * (7 / 2 - ϖ ^ p / 2 - 3) :=
+  have hY : 0 ≤ (1 - Analysis.Parabolic.Energy.timeCutoff a b ϖ) * (7 / 2 - ϖ ^ p / 2 - 3) :=
     mul_nonneg (by linarith only [h1]) (by linarith only [hϖp])
   linarith only [hX, hY]
 
@@ -135,14 +135,14 @@ theorem norm_hypArc_arg (φ : ℝ) : ‖u * ((ϖ : ℂ) * exp ((φ : ℂ) * I))�
     Real.norm_eq_abs, abs_of_nonneg hϖ0]
   exact hϖ1
 
-theorem mob_hypArc (φ : ℝ) : mob v (hypArc v u ϖ φ) = u * ((ϖ : ℂ) * exp ((φ : ℂ) * I)) :=
+theorem mob_hypArc (φ : ℝ) : Complex.diskMoebius v (hypArc v u ϖ φ) = u * ((ϖ : ℂ) * exp ((φ : ℂ) * I)) :=
   mob_mobInv (by have := normSq_lt_one_of_norm_lt hv; linarith)
     (one_add_conj_mul_ne_zero hv (norm_hypArc_arg hu hϖ0 hϖ1 φ))
 
 theorem norm_hypArc_lt_one (φ : ℝ) : ‖hypArc v u ϖ φ‖ < 1 := by
   have h := norm_mob_lt_one (a := -v) (by rwa [norm_neg]) (norm_hypArc_arg hu hϖ0 hϖ1 φ)
   unfold hypArc mobInv
-  rw [mob] at h
+  rw [Complex.diskMoebius] at h
   simpa [sub_neg_eq_add] using h
 
 theorem hcirc_hypArc (φ t : ℝ) : hcirc v (hypArc v u ϖ φ) t = hypArc v u ϖ (φ + t) := by
@@ -212,7 +212,7 @@ theorem hypArc_eq_of_angle_anti {Θ : ℂ → ℝ} {θ ψ ψ' : ℝ} (h0 : 0 ≤
 
 end Arc
 
-theorem eq_hypArc {v u z R : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1) (hR : mob v z = u * R)
+theorem eq_hypArc {v u z R : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1) (hR : Complex.diskMoebius v z = u * R)
     (hpos : 0 < ‖R‖ + R.re) : z = hypArc v u ‖R‖ (discAngle R) := by
   have hR0 : R ≠ 0 := by
     rintro rfl
@@ -326,12 +326,12 @@ theorem hypArcOne_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
   have hw1 : 0 < σ.wallSide 1 y := by
     have e := rotOne_im_mul_normSq h hy1
     have hN := normSq_pos.2 (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hy1)
-    have : 0 < (1 - sideOneThree σ ^ 2) * σ.wallSide 1 y := by rw [← e]; positivity
+    have : 0 < (1 - CompactShape.sideTanOne σ ^ 2) * σ.wallSide 1 y := by rw [← e]; positivity
     exact pos_of_mul_pos_right this (by nlinarith only [this, t13, t13'])
   have hs3 : 0 < (σ.rotTwo y).im := by
     have e := rotOne_rot_im_mul_normSq h hy1
     have hN := normSq_pos.2 (one_sub_sideOneTwo_mul_rotTwo_ne_zero h hy1)
-    have : 0 < (1 - sideOneTwo σ ^ 2) * (σ.rotTwo y).im := by nlinarith only [e, hN, hs2]
+    have : 0 < (1 - CompactShape.sphTOneTwo σ ^ 2) * (σ.rotTwo y).im := by nlinarith only [e, hN, hs2]
     exact pos_of_mul_pos_right this (by nlinarith only [this, t12, t12'])
   have hne : (exp (-((σ.θ₃ : ℂ) * I)) * y).im ≠ 0 := by
     have := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im (σ := σ) y
@@ -370,7 +370,7 @@ theorem hypArcTwo_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
   have hw0 : 0 < σ.wallSide 0 y := by
     have e := rotTwo_rot_im_mul_normSq h y
     have hN := normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hy1)
-    have : 0 < (1 - sideTwoThree σ ^ 2) * σ.wallSide 0 y := by nlinarith only [e, hN, hs2]
+    have : 0 < (1 - CompactShape.sideTanTwo σ ^ 2) * σ.wallSide 0 y := by nlinarith only [e, hN, hs2]
     exact pos_of_mul_pos_right this (by nlinarith only [this, t23, t23'])
   have hw0' : 0 < y.im := hw0
   have d12 : y ∈ domOneTwo σ := ⟨hy1, mem_pairDom t12 t12' (norm_rotTwo_lt_one h hy1)
@@ -493,12 +493,12 @@ theorem angleCornerThree_mem_of_mem (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
 
 omit h in
 theorem hd_zero_vertexOne' : hd σ 0 σ.vertexOne = 0 := by
-  change ‖mob σ.vertexOne σ.vertexOne‖ = 0
+  change ‖Complex.diskMoebius σ.vertexOne σ.vertexOne‖ = 0
   rw [mob_self, norm_zero]
 
 omit h in
 theorem hd_one_vertexTwo' : hd σ 1 σ.vertexTwo = 0 := by
-  change ‖mob σ.vertexTwo σ.vertexTwo‖ = 0
+  change ‖Complex.diskMoebius σ.vertexTwo σ.vertexTwo‖ = 0
   rw [mob_self, norm_zero]
 
 theorem eq_vertexOne_of_hd {z : ℂ} (hz : ‖z‖ < 1) (h0 : hd σ 0 z = 0) : z = σ.vertexOne := by
@@ -525,9 +525,9 @@ theorem eq_of_cornerOne {a b β β' : ℝ} (hβ : β < β') {z w : ℂ} (hz : z 
   have hu := norm_neg_exp σ.θ₃
   have hzn := norm_lt_one_of_mem h hz
   have hwn := norm_lt_one_of_mem h hw
-  have hR : ∀ x : ℂ, mob σ.vertexOne x = -exp ((σ.θ₃ : ℂ) * I) * σ.rotOne x := fun x => by
+  have hR : ∀ x : ℂ, Complex.diskMoebius σ.vertexOne x = -exp ((σ.θ₃ : ℂ) * I) * σ.rotOne x := fun x => by
     rw [rotOne_eq_mul_mob h]
-    linear_combination (-(mob σ.vertexOne x)) * EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
+    linear_combination (-(Complex.diskMoebius σ.vertexOne x)) * EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   have pz := eq_hypArc hv hzn (hR z) (valid_one h hz hz1).1
   have pw := eq_hypArc hv hwn (hR w) (valid_one h hw hw1).1
   rw [norm_rotOne_eq_hd h] at pz pw
@@ -557,9 +557,9 @@ theorem eq_of_cornerTwo {a b β β' : ℝ} (hβ : β < β') {z w : ℂ} (hz : z 
   have hu := norm_neg_exp_neg σ.θ₂
   have hzn := norm_lt_one_of_mem h hz
   have hwn := norm_lt_one_of_mem h hw
-  have hR : ∀ x : ℂ, mob σ.vertexTwo x = -exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo x := fun x => by
+  have hR : ∀ x : ℂ, Complex.diskMoebius σ.vertexTwo x = -exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo x := fun x => by
     rw [rotTwo_eq_mul_mob h]
-    linear_combination (-(mob σ.vertexTwo x)) * EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
+    linear_combination (-(Complex.diskMoebius σ.vertexTwo x)) * EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
   have pz := eq_hypArc hv hzn (hR z) (valid_two h hz hz2).1
   have pw := eq_hypArc hv hwn (hR w) (valid_two h hw hw2).1
   rw [norm_rotTwo_eq_hd h] at pz pw
@@ -587,7 +587,7 @@ theorem eq_of_cornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z z' : �
     (hΘ : angleCornerThree σ a b w δ z = angleCornerThree σ a b w δ z') : z = z' := by
   have hv : ‖(0 : ℂ)‖ < 1 := by simp
   have hzn := norm_lt_one_of_mem h hz
-  have hR : ∀ x : ℂ, mob 0 x = 1 * x := fun x => by rw [mob_zero_left, one_mul]
+  have hR : ∀ x : ℂ, Complex.diskMoebius 0 x = 1 * x := fun x => by rw [mob_zero_left, one_mul]
   have pz := eq_hypArc hv hzn (hR z) (valid_three hz hz0)
   have pw := eq_hypArc hv (norm_lt_one_of_mem h hz') (hR z') (valid_three hz' hz0')
   rw [hr] at pw
@@ -606,7 +606,7 @@ section Layout
 
 variable {L : HypLayout}
   (hp : 0 < L.g ∧ L.g < L.a ∧ L.a < L.b ∧ L.b < 1 ∧ 0 < L.e ∧
-    canonForm (tauOne σ) L.b < -L.e ∧ canonForm (tauTwo σ) L.b < -L.e ∧ 0 < L.β ∧
+    Geometry.Hyperbolic.canonForm (tauOne σ) L.b < -L.e ∧ Geometry.Hyperbolic.canonForm (tauTwo σ) L.b < -L.e ∧ 0 < L.β ∧
     L.β < L.β' ∧ L.β' < L.a * Real.sin σ.θ₁ ∧ L.β' < L.a * Real.sin σ.θ₂ ∧ 0 < L.g₃ ∧
     L.g₃ < L.a₃ ∧ L.a₃ < L.b₃ ∧ L.b₃ < tauThree σ ∧ L.b₃ ≤ 1 / 5)
 include hp
@@ -989,7 +989,7 @@ theorem injOn_hypRegionLens
       ⟨hd_nonneg 1 w, hd_lt_one h 1 hwn⟩ k2
   have n1 : ‖σ.rotTwo z‖ = ‖σ.rotTwo w‖ := by
     rw [norm_rotTwo_eq_hd h, norm_rotTwo_eq_hd h, e1]
-  have n0 : ‖mob (sideOneTwo σ : ℂ) (σ.rotTwo w)‖ = ‖mob (sideOneTwo σ : ℂ) (σ.rotTwo z)‖ := by
+  have n0 : ‖Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo w)‖ = ‖Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z)‖ := by
     rw [← norm_disc_vertexOne_eq h hzn, ← norm_disc_vertexOne_eq h hwn,
       CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h]
     exact e0.symm
@@ -1001,12 +1001,12 @@ theorem injOn_hypRegionLens
   have qw := norm_mob_ofReal_sq (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero t0 t1 hWw)
   rw [n0] at qw
   have hm := norm_mob_ofReal_lt_one t0 t1 hWz
-  have hm0 := norm_nonneg (mob (sideOneTwo σ : ℂ) (σ.rotTwo z))
+  have hm0 := norm_nonneg (Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z))
   have sz := DifferentialGeometry.Geometry.sq_norm_complex (σ.rotTwo z)
   have sw := DifferentialGeometry.Geometry.sq_norm_complex (σ.rotTwo w)
   rw [n1] at sz
-  set m := ‖mob (sideOneTwo σ : ℂ) (σ.rotTwo z)‖ with hmdef
-  set t := sideOneTwo σ with ht
+  set m := ‖Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z)‖ with hmdef
+  set t := CompactShape.sphTOneTwo σ with ht
   set X := (σ.rotTwo z).re with hX
   set Y := (σ.rotTwo z).im with hY
   set X' := (σ.rotTwo w).re with hX'

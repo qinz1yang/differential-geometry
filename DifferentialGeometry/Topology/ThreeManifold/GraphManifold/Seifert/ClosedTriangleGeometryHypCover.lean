@@ -150,7 +150,7 @@ theorem rotOne_ray {t : ℝ} (ht : t < 1) :
     · nlinarith
     · nlinarith
   have hd' : (1 : ℂ) - (σ.sideTanOne : ℂ) * t ≠ 0 := by exact_mod_cast hd
-  rw [HypFold.rotOne_eq_mul_mob hσ, HypFold.mob, σ.vertexOne_eq_ray, map_mul, conj_ofReal,
+  rw [HypFold.rotOne_eq_mul_mob hσ, Complex.diskMoebius, σ.vertexOne_eq_ray, map_mul, conj_ofReal,
     EuclidShape.conj_exp_mul_I]
   have hEE := exp_neg_mul_exp σ.θ₃
   have e2 : 1 - (σ.sideTanOne : ℂ) * exp (-((σ.θ₃ : ℂ) * I)) * ((t : ℂ) *
@@ -173,7 +173,7 @@ theorem exp_neg_mul_rotTwo_real {x : ℝ} (hx : x < 1) :
     · nlinarith
     · nlinarith
   have hd' : (1 : ℂ) - (σ.sideTanTwo : ℂ) * x ≠ 0 := by exact_mod_cast hd
-  rw [HypFold.exp_neg_mul_rotTwo hσ, HypFold.mob, σ.vertexTwo_eq_real, conj_ofReal]
+  rw [HypFold.exp_neg_mul_rotTwo hσ, Complex.diskMoebius, σ.vertexTwo_eq_real, conj_ofReal]
   push_cast
   field_simp
   ring
@@ -237,7 +237,7 @@ theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     have hc := cOne_le_one (σ := σ)
     have hko := kap_lt_one D hσ
     have hrad := radOne_pos D
-    change HypFold.sideOneThree σ * _ = HypFold.sideTwoThree σ * _ * _ * _ at e2
+    change CompactShape.sideTanOne σ * _ = CompactShape.sideTanTwo σ * _ * _ * _ at e2
     change σ.sideTanOne * σ.wallSide 2 _ = σ.sideTanTwo * Real.sin σ.θ₂ *
       (σ.sideTanOne - t) * (1 - σ.sideTanOne * t) at e2
     rw [div_lt_iff₀ hdpos]
@@ -284,10 +284,10 @@ theorem im_exp_neg_mul_ofReal (θ R : ℝ) :
   ring
 
 omit hσ in
-theorem eq_of_mob_eq_zero {v z : ℂ} (hd : 1 - conj v * z ≠ 0) (h : HypFold.mob v z = 0) :
+theorem eq_of_mob_eq_zero {v z : ℂ} (hd : 1 - conj v * z ≠ 0) (h : Complex.diskMoebius v z = 0) :
     z = v := by
   have h' : Complex.diskMoebius v z = 0 := by
-    simpa only [HypFold.mob, Complex.diskMoebius] using h
+    simpa only [Complex.diskMoebius, Complex.diskMoebius] using h
   exact (Complex.diskMoebius_eq_zero_iff hd).mp h'
 
 theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0)
@@ -387,12 +387,12 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     have := HypFold.norm_rotTwo_lt_one hσ hz1
     rw [hrot, Complex.norm_real, Real.norm_of_nonneg hr0] at this
     exact this
-  set s := HypFold.sideOneTwo σ with hsdef
+  set s := CompactShape.sphTOneTwo σ with hsdef
   have hs0 : 0 < s := HypFold.sideOneTwo_pos hσ
   have hs1 : s < 1 := HypFold.sideOneTwo_lt_one hσ
   have hdr : 0 < 1 - s * r := by nlinarith only [hs0, hs1, hr0, hr1]
   have hR1 : exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z = (((s - r) / (1 - s * r) : ℝ) : ℂ) := by
-    rw [HypFold.exp_neg_mul_rotOne hσ hz1, hrot, HypFold.mob, conj_ofReal]
+    rw [HypFold.exp_neg_mul_rotOne hσ hz1, hrot, Complex.diskMoebius, conj_ofReal]
     have : (1 : ℂ) - (s : ℂ) * r ≠ 0 := by exact_mod_cast hdr.ne'
     push_cast
     field_simp

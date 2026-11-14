@@ -37,9 +37,9 @@ theorem uncay_pos {q : ℝ} (hq : 1 < q) : 0 < uncay q :=
   div_pos (by linarith) (by linarith)
 
 theorem cay_mul_cay {a b : ℝ} (ha0 : -1 < a) (ha1 : a < 1) (hb0 : -1 < b) (hb1 : b < 1) :
-    cay a * cay b = cay (oplus a b) := by
+    cay a * cay b = cay (Geometry.Hyperbolic.oplus a b) := by
   have hab : 0 < 1 + a * b := by nlinarith
-  unfold cay oplus
+  unfold cay Geometry.Hyperbolic.oplus
   have e1 : 1 + (a + b) / (1 + a * b) = (1 + a) * (1 + b) / (1 + a * b) := by
     field_simp
     ring
@@ -63,8 +63,8 @@ theorem radTan_lt_one (a b c : ℝ) : radTan a b c < 1 := by
   linarith
 
 theorem radTan_pos {a b c : ℝ} (ha0 : -1 < a) (ha1 : a < 1) (hb0 : -1 < b) (hb1 : b < 1)
-    (hc0 : -1 < c) (hc1 : c < 1) (h : c < oplus a b)
-    (hab1 : oplus a b < 1) : 0 < radTan a b c := by
+    (hc0 : -1 < c) (hc1 : c < 1) (h : c < Geometry.Hyperbolic.oplus a b)
+    (hab1 : Geometry.Hyperbolic.oplus a b < 1) : 0 < radTan a b c := by
   have pa := cay_pos ha0 ha1
   have pb := cay_pos hb0 hb1
   have pc := cay_pos hc0 hc1
@@ -163,43 +163,43 @@ theorem norm_add_re_pos {W : ℂ} (h : W.im ≠ 0 ∨ 0 < W.re) : 0 < ‖W‖ + 
   · linarith [le_abs_self W.re]
 
 theorem oplus_lt_one {a b : ℝ} (ha1 : a < 1) (hb1 : b < 1) (hab : 0 < 1 + a * b) :
-    oplus a b < 1 := by
-  rw [oplus, div_lt_one hab]
+    Geometry.Hyperbolic.oplus a b < 1 := by
+  rw [Geometry.Hyperbolic.oplus, div_lt_one hab]
   nlinarith
 
-theorem oplus_comm (a b : ℝ) : oplus a b = oplus b a := by
-  rw [oplus, oplus, add_comm, mul_comm]
+theorem oplus_comm (a b : ℝ) : Geometry.Hyperbolic.oplus a b = Geometry.Hyperbolic.oplus b a := by
+  rw [Geometry.Hyperbolic.oplus, Geometry.Hyperbolic.oplus, add_comm, mul_comm]
 
-theorem canon_add_aux {a b x y t : ℝ} (ht : oplus x y = t) (hxy : 0 < 1 + x * y)
+theorem canon_add_aux {a b x y t : ℝ} (ht : Geometry.Hyperbolic.oplus x y = t) (hxy : 0 < 1 + x * y)
     (ha : 1 - a * x ≠ 0) (hb : 1 - b * y ≠ 0) :
     (a - x) / (1 - a * x) + (b - y) / (1 - b * y) =
       (1 + x * y) / ((1 - a * x) * (1 - b * y)) * (a + b - t * (1 + a * b)) := by
   exact DifferentialGeometry.Geometry.Hyperbolic.canon_add_aux ht hxy ha hb
 
 theorem norm_mob_ofReal_sq {t : ℝ} {W : ℂ} (h : 1 - (t : ℂ) * W ≠ 0) :
-    ‖mob (t : ℂ) W‖ ^ 2 * ((1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2) =
+    ‖Complex.diskMoebius (t : ℂ) W‖ ^ 2 * ((1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2) =
       (W.re - t) ^ 2 + W.im ^ 2 := by
   exact DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_sq h
 
 def pairCof (t a b : ℝ) (W : ℂ) : ℝ :=
-  (1 + a * b) / ((1 - ‖W‖ * a) * (1 - ‖mob (t : ℂ) W‖ * b)) *
-    bracketCof t W.re W.im ‖W‖ ‖mob (t : ℂ) W‖
+  (1 + a * b) / ((1 - ‖W‖ * a) * (1 - ‖Complex.diskMoebius (t : ℂ) W‖ * b)) *
+    bracketCof t W.re W.im ‖W‖ ‖Complex.diskMoebius (t : ℂ) W‖
 
 theorem pairCof_eq (t a b : ℝ) (W : ℂ) :
     pairCof t a b W = _root_.DifferentialGeometry.Geometry.Hyperbolic.pairCof t a b W := rfl
 
 def pairDom (t : ℝ) : Set ℂ :=
-  {W | ‖W‖ < 1 ∧ 0 < ‖W‖ + W.re ∧ 0 < ‖mob (t : ℂ) W‖ * (1 - t * W.re) + t - W.re}
+  {W | ‖W‖ < 1 ∧ 0 < ‖W‖ + W.re ∧ 0 < ‖Complex.diskMoebius (t : ℂ) W‖ * (1 - t * W.re) + t - W.re}
 
 theorem pairDom_eq (t : ℝ) : pairDom t = _root_.DifferentialGeometry.Geometry.Hyperbolic.pairDom t := rfl
 
 theorem norm_mob_ofReal_lt_one {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W‖ < 1) :
-    ‖mob (t : ℂ) W‖ < 1 := by
+    ‖Complex.diskMoebius (t : ℂ) W‖ < 1 := by
   exact DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_lt_one ht0 ht1 hW
 
 theorem pair_bracket {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < a) (ha1 : a < 1)
-    (hb0 : 0 < b) (hb1 : b < 1) (hab : oplus a b = t) {W : ℂ} (hW : W ∈ pairDom t) :
-    (‖W‖ - a) / (1 - ‖W‖ * a) + (‖mob (t : ℂ) W‖ - b) / (1 - ‖mob (t : ℂ) W‖ * b) =
+    (hb0 : 0 < b) (hb1 : b < 1) (hab : Geometry.Hyperbolic.oplus a b = t) {W : ℂ} (hW : W ∈ pairDom t) :
+    (‖W‖ - a) / (1 - ‖W‖ * a) + (‖Complex.diskMoebius (t : ℂ) W‖ - b) / (1 - ‖Complex.diskMoebius (t : ℂ) W‖ * b) =
       W.im ^ 2 * pairCof t a b W := by
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.pair_bracket ht0 ht1 ha0 ha1 hb0 hb1 hab hW
 
@@ -211,7 +211,7 @@ theorem mem_pairDom {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W�
     (h1 : W.im ≠ 0 ∨ 0 < W.re) (h2 : W.im ≠ 0 ∨ W.re < t) : W ∈ pairDom t := by
   refine ⟨hW, norm_add_re_pos h1, ?_⟩
   have hX : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) hW
-  have hm0 := norm_nonneg (mob (t : ℂ) W)
+  have hm0 := norm_nonneg (Complex.diskMoebius (t : ℂ) W)
   rcases h2 with h2 | h2
   · exact bracket_den_pos_of_im ht0 ht1 hX h2 hm0
       (by linear_combination norm_mob_ofReal_sq (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW))
@@ -219,11 +219,11 @@ theorem mem_pairDom {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W�
 
 variable (σ : CompactShape)
 
-def tauOne : ℝ := radTan (sideOneTwo σ) (sideOneThree σ) (sideTwoThree σ)
+def tauOne : ℝ := radTan (CompactShape.sphTOneTwo σ) (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ)
 
-def tauTwo : ℝ := radTan (sideOneTwo σ) (sideTwoThree σ) (sideOneThree σ)
+def tauTwo : ℝ := radTan (CompactShape.sphTOneTwo σ) (CompactShape.sideTanTwo σ) (CompactShape.sideTanOne σ)
 
-def tauThree : ℝ := radTan (sideOneThree σ) (sideTwoThree σ) (sideOneTwo σ)
+def tauThree : ℝ := radTan (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ) (CompactShape.sphTOneTwo σ)
 
 def tau : Fin 3 → ℝ
   | 0 => tauOne σ
@@ -231,26 +231,26 @@ def tau : Fin 3 → ℝ
   | 2 => tauThree σ
 
 def hd : Fin 3 → ℂ → ℝ
-  | 0 => fun z => ‖mob σ.vertexOne z‖
-  | 1 => fun z => ‖mob σ.vertexTwo z‖
+  | 0 => fun z => ‖Complex.diskMoebius σ.vertexOne z‖
+  | 1 => fun z => ‖Complex.diskMoebius σ.vertexTwo z‖
   | 2 => fun z => ‖z‖
 
 def canon (j : Fin 3) (z : ℂ) : ℝ := (hd σ j z - tau σ j) / (1 - hd σ j z * tau σ j)
 
-def cofZeroThree (z : ℂ) : ℝ := pairCof (sideTwoThree σ) (tauThree σ) (tauTwo σ) z
+def cofZeroThree (z : ℂ) : ℝ := pairCof (CompactShape.sideTanTwo σ) (tauThree σ) (tauTwo σ) z
 
 def cofOneThree (z : ℂ) : ℝ :=
-  pairCof (sideOneThree σ) (tauThree σ) (tauOne σ) (exp (-((σ.θ₃ : ℂ) * I)) * z)
+  pairCof (CompactShape.sideTanOne σ) (tauThree σ) (tauOne σ) (exp (-((σ.θ₃ : ℂ) * I)) * z)
 
 def cofOneTwo (z : ℂ) : ℝ :=
-  pairCof (sideOneTwo σ) (tauTwo σ) (tauOne σ) (σ.rotTwo z) /
+  pairCof (CompactShape.sphTOneTwo σ) (tauTwo σ) (tauOne σ) (σ.rotTwo z) /
     normSq (1 - σ.vertexTwo * z) ^ 2
 
-def domZeroThree : Set ℂ := pairDom (sideTwoThree σ)
+def domZeroThree : Set ℂ := pairDom (CompactShape.sideTanTwo σ)
 
-def domOneThree : Set ℂ := {z | exp (-((σ.θ₃ : ℂ) * I)) * z ∈ pairDom (sideOneThree σ)}
+def domOneThree : Set ℂ := {z | exp (-((σ.θ₃ : ℂ) * I)) * z ∈ pairDom (CompactShape.sideTanOne σ)}
 
-def domOneTwo : Set ℂ := {z | ‖z‖ < 1 ∧ σ.rotTwo z ∈ pairDom (sideOneTwo σ)}
+def domOneTwo : Set ℂ := {z | ‖z‖ < 1 ∧ σ.rotTwo z ∈ pairDom (CompactShape.sphTOneTwo σ)}
 
 variable {σ}
 
@@ -260,28 +260,28 @@ variable (h : σ.curv = .hyperbolic)
 include h
 
 theorem tauOne_pos : 0 < tauOne σ := by
-  have a : 0 < sideOneTwo σ ∧ sideOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
-  have b : 0 < sideOneThree σ ∧ sideOneThree σ < 1 :=
+  have a : 0 < CompactShape.sphTOneTwo σ ∧ CompactShape.sphTOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
+  have b : 0 < CompactShape.sideTanOne σ ∧ CompactShape.sideTanOne σ < 1 :=
     ⟨sideOneThree_pos h, sideOneThree_lt_one h⟩
-  have c : 0 < sideTwoThree σ ∧ sideTwoThree σ < 1 :=
+  have c : 0 < CompactShape.sideTanTwo σ ∧ CompactShape.sideTanTwo σ < 1 :=
     ⟨sideTwoThree_pos h, sideTwoThree_lt_one h⟩
   exact radTan_pos (by linarith) a.2 (by linarith) b.2 (by linarith) c.2 (oplus_one h)
     (oplus_lt_one a.2 b.2 (by nlinarith))
 
 theorem tauTwo_pos : 0 < tauTwo σ := by
-  have a : 0 < sideOneTwo σ ∧ sideOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
-  have b : 0 < sideOneThree σ ∧ sideOneThree σ < 1 :=
+  have a : 0 < CompactShape.sphTOneTwo σ ∧ CompactShape.sphTOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
+  have b : 0 < CompactShape.sideTanOne σ ∧ CompactShape.sideTanOne σ < 1 :=
     ⟨sideOneThree_pos h, sideOneThree_lt_one h⟩
-  have c : 0 < sideTwoThree σ ∧ sideTwoThree σ < 1 :=
+  have c : 0 < CompactShape.sideTanTwo σ ∧ CompactShape.sideTanTwo σ < 1 :=
     ⟨sideTwoThree_pos h, sideTwoThree_lt_one h⟩
   exact radTan_pos (by linarith) a.2 (by linarith) c.2 (by linarith) b.2 (oplus_two h)
     (oplus_lt_one a.2 c.2 (by nlinarith))
 
 theorem tauThree_pos : 0 < tauThree σ := by
-  have a : 0 < sideOneTwo σ ∧ sideOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
-  have b : 0 < sideOneThree σ ∧ sideOneThree σ < 1 :=
+  have a : 0 < CompactShape.sphTOneTwo σ ∧ CompactShape.sphTOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
+  have b : 0 < CompactShape.sideTanOne σ ∧ CompactShape.sideTanOne σ < 1 :=
     ⟨sideOneThree_pos h, sideOneThree_lt_one h⟩
-  have c : 0 < sideTwoThree σ ∧ sideTwoThree σ < 1 :=
+  have c : 0 < CompactShape.sideTanTwo σ ∧ CompactShape.sideTanTwo σ < 1 :=
     ⟨sideTwoThree_pos h, sideTwoThree_lt_one h⟩
   exact radTan_pos (by linarith) b.2 (by linarith) c.2 (by linarith) a.2 (oplus_three h)
     (oplus_lt_one b.2 c.2 (by nlinarith))
@@ -295,29 +295,29 @@ theorem tauTwo_lt_one : tauTwo σ < 1 := radTan_lt_one _ _ _
 omit h in
 theorem tauThree_lt_one : tauThree σ < 1 := radTan_lt_one _ _ _
 
-theorem oplus_tauOne_tauThree : oplus (tauOne σ) (tauThree σ) = sideOneThree σ := by
-  have a : 0 < sideOneTwo σ ∧ sideOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
-  have b : 0 < sideOneThree σ ∧ sideOneThree σ < 1 :=
+theorem oplus_tauOne_tauThree : Geometry.Hyperbolic.oplus (tauOne σ) (tauThree σ) = CompactShape.sideTanOne σ := by
+  have a : 0 < CompactShape.sphTOneTwo σ ∧ CompactShape.sphTOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
+  have b : 0 < CompactShape.sideTanOne σ ∧ CompactShape.sideTanOne σ < 1 :=
     ⟨sideOneThree_pos h, sideOneThree_lt_one h⟩
-  have c : 0 < sideTwoThree σ ∧ sideTwoThree σ < 1 :=
+  have c : 0 < CompactShape.sideTanTwo σ ∧ CompactShape.sideTanTwo σ < 1 :=
     ⟨sideTwoThree_pos h, sideTwoThree_lt_one h⟩
   rw [tauOne, radTan_comm, tauThree]
   exact oplus_radTan (by linarith) b.2 (by linarith) a.2 (by linarith) c.2
 
-theorem oplus_tauTwo_tauThree : oplus (tauTwo σ) (tauThree σ) = sideTwoThree σ := by
-  have a : 0 < sideOneTwo σ ∧ sideOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
-  have b : 0 < sideOneThree σ ∧ sideOneThree σ < 1 :=
+theorem oplus_tauTwo_tauThree : Geometry.Hyperbolic.oplus (tauTwo σ) (tauThree σ) = CompactShape.sideTanTwo σ := by
+  have a : 0 < CompactShape.sphTOneTwo σ ∧ CompactShape.sphTOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
+  have b : 0 < CompactShape.sideTanOne σ ∧ CompactShape.sideTanOne σ < 1 :=
     ⟨sideOneThree_pos h, sideOneThree_lt_one h⟩
-  have c : 0 < sideTwoThree σ ∧ sideTwoThree σ < 1 :=
+  have c : 0 < CompactShape.sideTanTwo σ ∧ CompactShape.sideTanTwo σ < 1 :=
     ⟨sideTwoThree_pos h, sideTwoThree_lt_one h⟩
-  rw [tauTwo, radTan_comm, tauThree, radTan_comm (sideOneThree σ)]
+  rw [tauTwo, radTan_comm, tauThree, radTan_comm (CompactShape.sideTanOne σ)]
   exact oplus_radTan (by linarith) c.2 (by linarith) a.2 (by linarith) b.2
 
-theorem oplus_tauOne_tauTwo : oplus (tauOne σ) (tauTwo σ) = sideOneTwo σ := by
-  have a : 0 < sideOneTwo σ ∧ sideOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
-  have b : 0 < sideOneThree σ ∧ sideOneThree σ < 1 :=
+theorem oplus_tauOne_tauTwo : Geometry.Hyperbolic.oplus (tauOne σ) (tauTwo σ) = CompactShape.sphTOneTwo σ := by
+  have a : 0 < CompactShape.sphTOneTwo σ ∧ CompactShape.sphTOneTwo σ < 1 := ⟨sideOneTwo_pos h, sideOneTwo_lt_one h⟩
+  have b : 0 < CompactShape.sideTanOne σ ∧ CompactShape.sideTanOne σ < 1 :=
     ⟨sideOneThree_pos h, sideOneThree_lt_one h⟩
-  have c : 0 < sideTwoThree σ ∧ sideTwoThree σ < 1 :=
+  have c : 0 < CompactShape.sideTanTwo σ ∧ CompactShape.sideTanTwo σ < 1 :=
     ⟨sideTwoThree_pos h, sideTwoThree_lt_one h⟩
   exact oplus_radTan (by linarith) a.2 (by linarith) b.2 (by linarith) c.2
 
@@ -347,14 +347,14 @@ theorem abs_canon_lt_one (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : |canon σ j 
 
 omit h in
 theorem mob_ofReal_ofReal (t x : ℝ) :
-    mob (t : ℂ) (x : ℂ) = (((x - t) / (1 - t * x) : ℝ) : ℂ) := by
-  rw [mob, Complex.conj_ofReal]
+    Complex.diskMoebius (t : ℂ) (x : ℂ) = (((x - t) / (1 - t * x) : ℝ) : ℂ) := by
+  rw [Complex.diskMoebius, Complex.conj_ofReal]
   push_cast
   rfl
 
 omit h in
 theorem norm_mob_vertexOne_eq (z : ℂ) :
-    ‖mob σ.vertexOne z‖ = ‖mob (sideOneThree σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
+    ‖Complex.diskMoebius σ.vertexOne z‖ = ‖Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
   have hu : ‖exp ((σ.θ₃ : ℂ) * I)‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
   have ez : z = exp ((σ.θ₃ : ℂ) * I) * (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
     rw [← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
@@ -390,8 +390,8 @@ theorem canon_add_canon_one_two {z : ℂ} (hz : z ∈ domOneTwo σ) :
   rw [norm_rotTwo h, ← h1] at e
   have hN := normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz.1)
   rw [add_comm, wallSide_two_eq_rotTwo h, cofOneTwo]
-  change (‖mob σ.vertexTwo z‖ - tauTwo σ) / (1 - ‖mob σ.vertexTwo z‖ * tauTwo σ) +
-    (‖mob σ.vertexOne z‖ - tauOne σ) / (1 - ‖mob σ.vertexOne z‖ * tauOne σ) = _
+  change (‖Complex.diskMoebius σ.vertexTwo z‖ - tauTwo σ) / (1 - ‖Complex.diskMoebius σ.vertexTwo z‖ * tauTwo σ) +
+    (‖Complex.diskMoebius σ.vertexOne z‖ - tauOne σ) / (1 - ‖Complex.diskMoebius σ.vertexOne z‖ * tauOne σ) = _
   rw [e]
   field_simp
 
@@ -436,9 +436,9 @@ theorem mem_domZeroThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h2 :
       · have hw := hz.2 2
         rw [hx, wallSide_two_ofReal h] at hw
         have hr1 : z.re < 1 := lt_of_le_of_lt (Complex.re_le_norm z) hz1
-        have : 0 < 1 - sideTwoThree σ * z.re := by nlinarith
+        have : 0 < 1 - CompactShape.sideTanTwo σ * z.re := by nlinarith
         have := mul_pos (mul_pos (EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))
-          (show 0 < z.re - sideTwoThree σ by linarith)) this
+          (show 0 < z.re - CompactShape.sideTanTwo σ by linarith)) this
         nlinarith
       · exact h2 (by rw [hx, vertexTwo_eq, hc])
     · exact Or.inl hi
@@ -468,7 +468,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
     rwa [Complex.conj_re] at this
   have t0 := sideOneThree_pos h
   have t1 := sideOneThree_lt_one h
-  change W ∈ pairDom (sideOneThree σ)
+  change W ∈ pairDom (CompactShape.sideTanOne σ)
   apply mem_pairDom t0 t1 (by rw [hn]; exact hz1)
   · by_cases hi : W.im = 0
     · right
@@ -487,9 +487,9 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
         have hr := wallSide_two_ray h W.re
         rw [← mul_comm (exp _), ← hx, ← ez] at hr
         have hr1 : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) (by rw [hn]; exact hz1)
-        have a1 : 0 < 1 - sideOneThree σ * W.re := by nlinarith
+        have a1 : 0 < 1 - CompactShape.sideTanOne σ * W.re := by nlinarith
         have a2 := mul_pos (mul_pos (mul_pos (sideTwoThree_pos h)
-          (EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))) (show 0 < W.re - sideOneThree σ by linarith)) a1
+          (EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ))) (show 0 < W.re - CompactShape.sideTanOne σ by linarith)) a1
         nlinarith
       · exact h1 (by rw [ez, hx, vertexOne_eq, hc, mul_comm])
     · exact Or.inl hi
@@ -536,8 +536,8 @@ theorem mem_domOneTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOn
           exp_ofReal_mul_I] at hone
         simp only [neg_mul, neg_im, mul_im, add_re, add_im, ofReal_re, ofReal_im, mul_re,
           I_re, I_im, mul_zero, sub_zero, add_zero, mul_one, zero_add] at hone
-        have a1 : 0 < 1 - sideOneTwo σ * W.re := by nlinarith
-        have a2 : 0 < (W.re - sideOneTwo σ) / (1 - sideOneTwo σ * W.re) :=
+        have a1 : 0 < 1 - CompactShape.sphTOneTwo σ * W.re := by nlinarith
+        have a2 : 0 < (W.re - CompactShape.sphTOneTwo σ) / (1 - CompactShape.sphTOneTwo σ * W.re) :=
           div_pos (by linarith) a1
         have a3 := EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
         nlinarith

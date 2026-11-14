@@ -162,7 +162,7 @@ theorem hRicC_top_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   rcases Fin.eq_castSucc_or_eq_last k with ⟨e, rfl⟩ | rfl
   · have hte := hnext e rfl
     have hact : KH.toHistory.activeStage tI = e.castSucc :=
-      activeStage_eq_of_slab KH.toHistory e tI hkt.le hte
+      ObservedHistory.activeStage_eq_of_mem_slab KH.toHistory e tI hkt.le hte
     have hxR : (KH.toHistory.event e).incoming.flow.scalar t (A.point e.castSucc hka hkσ) ≤
         2 * (Qb * R) := by
       have h := hceilk e.castSucc hact hka hkσ

@@ -234,7 +234,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
           intro r har her hrs
           have hrσ : r ≤ σ := hrs.trans hs.2
           rw [hfv (mk r har hrσ) har hrσ, hFk (mk r har hrσ) har hrσ e.castSucc
-            (activeStage_eq_of_slab H e _ her (hrs.trans_lt hvs)) g1 g2 g3 g4,
+            (ObservedHistory.activeStage_eq_of_mem_slab H e _ her (hrs.trans_lt hvs)) g1 g2 g3 g4,
             stageMetric_castSucc_apply]
         let lo := max (a : ℝ) ((H.time e.castSucc + s) / 2)
         have hlo : lo < s := max_lt hs.1 (by linarith)
@@ -305,7 +305,7 @@ theorem edist_trace_le_of_firstExit_top (H : ObservedHistory.{u})
             ((le_max_right _ _).trans ((le_max_right _ _).trans hs'.1))
         have hs'2 : s' < H.time e'.succ := hτ ▸ hs'lt
         have hk : H.activeStage (mk s' hs'a hs'σ) = e'.castSucc :=
-          activeStage_eq_of_slab H e' _ hs'1 hs'2
+          ObservedHistory.activeStage_eq_of_mem_slab H e' _ hs'1 hs'2
         rw [hfv (mk s' hs'a hs'σ) hs'a hs'σ, hFk _ hs'a hs'σ e'.castSucc hk h1'
           (e'.castSucc_lt_succ.le.trans h2') h3' (e'.castSucc_lt_succ.le.trans h4')]
         have hmem : s' ∈ Ioo l (H.time e'.succ) :=

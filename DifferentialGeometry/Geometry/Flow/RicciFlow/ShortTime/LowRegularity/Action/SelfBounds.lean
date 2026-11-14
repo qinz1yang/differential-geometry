@@ -191,7 +191,7 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpa
 private lemma clSplit (g₀ : SmoothRiemannianMetric I M) :
     ∃ Z : SmoothCcTensor g₀ 3 3, ∀ g₁ : SmoothRiemannianMetric I M,
       DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁ =
-        ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 3 (permCoeff (I := I) (M := M) g₀ DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.connectionDifferenceLowOrderPermutation)
+        ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 3 (permCoeff (I := I) (M := M) g₀ Geometry.Connection.connectionDifferenceLowOrderPermutation)
           (ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 3
             (slotInsertEndoCc (I := I) (M := M) g₀ 2
               (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)) Z) :=
@@ -247,7 +247,7 @@ theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_capWindow (g
   obtain ⟨Ce1, hCe1_nn, hce1⟩ := endoAntidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀ 1
   choose SA hSA_nn hSA using
     (fun i : ℕ => exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 4 (4 + i)
-      (iteratedCovGrad (I := I) g₀ 4 4 i (permCoeff (I := I) (M := M) g₀ DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation)))
+      (iteratedCovGrad (I := I) g₀ 4 4 i (permCoeff (I := I) (M := M) g₀ Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)))
   choose SM hSM_nn hSM using
     (fun i : ℕ => exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 6 (2 + i)
       (iteratedCovGrad (I := I) g₀ 6 2 i (movingMetricPairTraceOperator (I := I) (M := M) g₀ g₀)))
@@ -276,7 +276,7 @@ theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_capWindow (g
   refine ⟨fun i => 2 * KMo i + 2 * KMo i, fun i => by have := hKMo_nn i; linarith, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hP0 hP1
   have hA : HasCapWin (I := I) (M := M) g₀ P
-      (permCoeff (I := I) (M := M) g₀ DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) SA :=
+      (permCoeff (I := I) (M := M) g₀ Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation) SA :=
     capOfBnd (I := I) (M := M) g₀ P _ hSA_nn (fun i x => hSA i x)
   have hM : HasCapWin (I := I) (M := M) g₀ P
       (movingMetricPairTraceOperator (I := I) (M := M) g₀ g₀) SM :=
@@ -332,7 +332,7 @@ theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_capWindow (g
           (capIter (I := I) (M := M) g₀ P 2
             (capDdc0 (I := I) (M := M) g₀ P _ hG)))
     exact capApp (I := I) (M := M) g₀ P _ _ hKRK_nn hKE1_nn hRK hE1
-  exact capSub (I := I) (M := M) g₀ P (hMono DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) (hMono DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)
+  exact capSub (I := I) (M := M) g₀ P (hMono Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation) (hMono DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)
 
 private theorem ptAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (s : ℕ) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1340,7 +1340,7 @@ theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_markWindow (
   obtain ⟨Ce1, hCe1_nn, hce1⟩ := endoAntidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀ 1
   choose SA hSA_nn hSA using
     (fun i : ℕ => exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 4 (4 + i)
-      (iteratedCovGrad (I := I) g₀ 4 4 i (permCoeff (I := I) (M := M) g₀ DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation)))
+      (iteratedCovGrad (I := I) g₀ 4 4 i (permCoeff (I := I) (M := M) g₀ Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)))
   choose SM hSM_nn hSM using
     (fun i : ℕ => exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 6 (2 + i)
       (iteratedCovGrad (I := I) g₀ 6 2 i (movingMetricPairTraceOperator (I := I) (M := M) g₀ g₀)))
@@ -1363,7 +1363,7 @@ theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_markWindow (
   refine ⟨fun i => 2 * KMo i + 2 * KMo i, fun i => by have := hKMo_nn i; linarith, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hP0
   have hA : HasMarkedGridWindow (I := I) (M := M) g₀ P
-      (permCoeff (I := I) (M := M) g₀ DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) 0 SA :=
+      (permCoeff (I := I) (M := M) g₀ Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation) 0 SA :=
     hasMarkedGridWindow_of_pointwise_bound (I := I) (M := M) g₀ P _ hSA_nn (fun i x => hSA i x)
   have hM : HasMarkedGridWindow (I := I) (M := M) g₀ P
       (movingMetricPairTraceOperator (I := I) (M := M) g₀ g₀) 0 SM :=
@@ -1408,7 +1408,7 @@ theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_markWindow (
           (hasMarkedGridWindow_slotExtendIter (I := I) (M := M) g₀ P 2
             (hasMarkedGridWindow_covariantDomainReindex (I := I) (M := M) g₀ P _ hG)))
     exact hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hKRK_nn hCe1_nn hRK hE1
-  exact hasMarkedGridWindow_sub (I := I) (M := M) g₀ P (hMono DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) (hMono DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)
+  exact hasMarkedGridWindow_sub (I := I) (M := M) g₀ P (hMono Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation) (hMono DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)
 
 theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_covariantJetNormSq_bound (hDim : Module.finrank ℝ E = 3)
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :

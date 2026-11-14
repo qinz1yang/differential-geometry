@@ -104,22 +104,22 @@ variable (h : σ.curv = .hyperbolic)
 include h
 
 theorem wallSide_two_klein (z : ℂ) : σ.wallSide 2 z = (1 + normSq z) / 2 *
-    (2 * sideTwoThree σ * Real.sin σ.θ₂ - (1 + sideTwoThree σ ^ 2) * Real.sin σ.θ₂ *
-      (klein z).re - (1 - sideTwoThree σ ^ 2) * Real.cos σ.θ₂ * (klein z).im) := by
+    (2 * CompactShape.sideTanTwo σ * Real.sin σ.θ₂ - (1 + CompactShape.sideTanTwo σ ^ 2) * Real.sin σ.θ₂ *
+      (klein z).re - (1 - CompactShape.sideTanTwo σ ^ 2) * Real.cos σ.θ₂ * (klein z).im) := by
   have hp : (1 + normSq z) ≠ 0 := by linarith [Complex.normSq_nonneg z]
   rw [wallSide_two_apply h, klein_re, klein_im]
   field_simp
 
 theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
-    ‖z‖ ≤ max (sideOneThree σ) (sideTwoThree σ) := by
+    ‖z‖ ≤ max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ) := by
   have hz1 := norm_lt_one_of_mem h hz
   have t10 := sideOneThree_pos h
   have t11 := sideOneThree_lt_one h
   have t20 := sideTwoThree_pos h
   have t21 := sideTwoThree_lt_one h
-  have hd₁ : 0 < 1 + sideOneThree σ ^ 2 :=
+  have hd₁ : 0 < 1 + CompactShape.sideTanOne σ ^ 2 :=
     add_pos_of_pos_of_nonneg zero_lt_one (sq_nonneg _)
-  have hd₂ : 0 < 1 + sideTwoThree σ ^ 2 :=
+  have hd₂ : 0 < 1 + CompactShape.sideTanTwo σ ^ 2 :=
     add_pos_of_pos_of_nonneg zero_lt_one (sq_nonneg _)
   have hdz : 0 < 1 + normSq z :=
     add_pos_of_pos_of_nonneg zero_lt_one (Complex.normSq_nonneg z)
@@ -131,20 +131,20 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   rw [wallSide_two_klein h] at hw2
   have hv := wallSide_two_vertexOne h
   rw [wallSide_two_klein h] at hv
-  have hv1re : σ.vertexOne.re = sideOneThree σ * Real.cos σ.θ₃ := by
+  have hv1re : σ.vertexOne.re = CompactShape.sideTanOne σ * Real.cos σ.θ₃ := by
     rw [vertexOne_eq, exp_ofReal_mul_I]
     simp only [mul_re, mul_im, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im]
     ring
-  have hv1im : σ.vertexOne.im = sideOneThree σ * Real.sin σ.θ₃ := by
+  have hv1im : σ.vertexOne.im = CompactShape.sideTanOne σ * Real.sin σ.θ₃ := by
     rw [vertexOne_eq, exp_ofReal_mul_I]
     simp only [mul_re, mul_im, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im]
     ring
-  have hnv1 : normSq σ.vertexOne = sideOneThree σ ^ 2 := by
+  have hnv1 : normSq σ.vertexOne = CompactShape.sideTanOne σ ^ 2 := by
     rw [normSq_apply, hv1re, hv1im]
     rw [← pow_two, ← pow_two, mul_pow, mul_pow, ← mul_add,
       add_comm (Real.cos σ.θ₃ ^ 2), hcs, mul_one]
   rw [klein_re, klein_im, hv1re, hv1im, hnv1] at hv
-  have hq1 : 0 < (1 + sideOneThree σ ^ 2) / 2 := div_pos hd₁ zero_lt_two
+  have hq1 : 0 < (1 + CompactShape.sideTanOne σ ^ 2) / 2 := div_pos hd₁ zero_lt_two
   have hA1 := (mul_eq_zero.1 hv).resolve_left hq1.ne'
   have hqz : 0 < (1 + normSq z) / 2 := div_pos hdz zero_lt_two
   have hA := (mul_nonneg_iff_of_pos_left hqz).1 hw2
@@ -158,32 +158,32 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
     rw [klein_re, klein_im]
     convert mul_nonneg hk this using 1
     ring
-  have hm₁ : 0 < 2 / (1 + sideOneThree σ ^ 2) * sideOneThree σ :=
+  have hm₁ : 0 < 2 / (1 + CompactShape.sideTanOne σ ^ 2) * CompactShape.sideTanOne σ :=
     mul_pos (div_pos zero_lt_two hd₁) t10
-  have hm₂ : 0 < 2 * sideTwoThree σ / (1 + sideTwoThree σ ^ 2) :=
+  have hm₂ : 0 < 2 * CompactShape.sideTanTwo σ / (1 + CompactShape.sideTanTwo σ ^ 2) :=
     div_pos (mul_pos zero_lt_two t20) hd₂
-  have hm₂t : 2 * sideTwoThree σ / (1 + sideTwoThree σ ^ 2) * (1 + sideTwoThree σ ^ 2) =
-      2 * sideTwoThree σ := div_mul_cancel₀ _ hd₂.ne'
+  have hm₂t : 2 * CompactShape.sideTanTwo σ / (1 + CompactShape.sideTanTwo σ ^ 2) * (1 + CompactShape.sideTanTwo σ ^ 2) =
+      2 * CompactShape.sideTanTwo σ := div_mul_cancel₀ _ hd₂.ne'
   have hb := bary_bound_aux (X := (klein z).re) (Y := (klein z).im) (m₁ := 2 /
-    (1 + sideOneThree σ ^ 2) * sideOneThree σ) hs (Real.cos_le_one _) hcs hm₁ hm₂ t20 hs2 hm₂t
+    (1 + CompactShape.sideTanOne σ ^ 2) * CompactShape.sideTanOne σ) hs (Real.cos_le_one _) hcs hm₁ hm₂ t20 hs2 hm₂t
     hy hw1 hA
     (by simpa only [mul_assoc] using hA1)
   have hK : ‖klein z‖ ^ 2 = (klein z).re ^ 2 + (klein z).im ^ 2 := by
     simp only [Complex.sq_norm, normSq_apply, ← pow_two]
-  have hM : max (2 / (1 + sideOneThree σ ^ 2) * sideOneThree σ)
-      (2 * sideTwoThree σ / (1 + sideTwoThree σ ^ 2)) ≤
-      2 * max (sideOneThree σ) (sideTwoThree σ) /
-        (1 + max (sideOneThree σ) (sideTwoThree σ) ^ 2) := by
+  have hM : max (2 / (1 + CompactShape.sideTanOne σ ^ 2) * CompactShape.sideTanOne σ)
+      (2 * CompactShape.sideTanTwo σ / (1 + CompactShape.sideTanTwo σ ^ 2)) ≤
+      2 * max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ) /
+        (1 + max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ) ^ 2) := by
     apply max_le
     · rw [div_mul_eq_mul_div]
       exact frac_mono t10.le (le_max_left _ _) (max_le t11.le t21.le)
     · exact frac_mono t20.le (le_max_right _ _) (max_le t11.le t21.le)
-  have hKn : ‖klein z‖ ≤ 2 * max (sideOneThree σ) (sideTwoThree σ) /
-      (1 + max (sideOneThree σ) (sideTwoThree σ) ^ 2) := by
-    have hm0 : 0 ≤ max (2 / (1 + sideOneThree σ ^ 2) * sideOneThree σ)
-        (2 * sideTwoThree σ / (1 + sideTwoThree σ ^ 2)) := le_trans hm₁.le (le_max_left _ _)
-    have : ‖klein z‖ ≤ max (2 / (1 + sideOneThree σ ^ 2) * sideOneThree σ)
-        (2 * sideTwoThree σ / (1 + sideTwoThree σ ^ 2)) := by
+  have hKn : ‖klein z‖ ≤ 2 * max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ) /
+      (1 + max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ) ^ 2) := by
+    have hm0 : 0 ≤ max (2 / (1 + CompactShape.sideTanOne σ ^ 2) * CompactShape.sideTanOne σ)
+        (2 * CompactShape.sideTanTwo σ / (1 + CompactShape.sideTanTwo σ ^ 2)) := le_trans hm₁.le (le_max_left _ _)
+    have : ‖klein z‖ ≤ max (2 / (1 + CompactShape.sideTanOne σ ^ 2) * CompactShape.sideTanOne σ)
+        (2 * CompactShape.sideTanTwo σ / (1 + CompactShape.sideTanTwo σ ^ 2)) := by
       rw [← pow_le_pow_iff_left₀ (norm_nonneg _) hm0 two_ne_zero, hK]
       exact hb
     exact le_trans this hM
@@ -191,7 +191,7 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   exact le_of_klein_le (norm_nonneg z) hz1 (max_lt t11 t21) hKn
 
 theorem triangle_eq_closed : σ.triangle =
-    Metric.closedBall 0 (max (sideOneThree σ) (sideTwoThree σ)) ∩
+    Metric.closedBall 0 (max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ)) ∩
       {z | ∀ i, 0 ≤ σ.wallSide i z} := by
   ext z
   constructor
@@ -200,7 +200,7 @@ theorem triangle_eq_closed : σ.triangle =
   · rintro ⟨h1, h2⟩
     refine ⟨?_, h2⟩
     rw [CompactShape.plane_hyp h]
-    have : ‖z‖ ≤ max (sideOneThree σ) (sideTwoThree σ) := by simpa using h1
+    have : ‖z‖ ≤ max (CompactShape.sideTanOne σ) (CompactShape.sideTanTwo σ) := by simpa using h1
     simpa using lt_of_le_of_lt this (max_lt (sideOneThree_lt_one h) (sideTwoThree_lt_one h))
 
 theorem isCompact_triangle : IsCompact σ.triangle := by

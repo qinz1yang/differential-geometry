@@ -191,7 +191,7 @@ theorem RetainedCoreHistory.traceDt_finalCenter {eps C1' C2' : â„} {Ctime' : â„
   have hactJ : K.toHistory.activeStage vJ = Fin.last K.eventCount :=
     K.toHistory.activeStage_eq_last_of_time_last_le vJ hv1.le
   have hactI : K.toHistory.activeStage vI = i.castSucc :=
-    K.toHistory.activeStage_eq_of_slab i vI hv'.1.le hv'.2
+    K.toHistory.activeStage_eq_of_mem_slab i vI hv'.1.le hv'.2
   let z' : (K.toHistory.stageAt vJ).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hactJ.symm) z
   have hzz : HEq z' z := cast_heq _ _

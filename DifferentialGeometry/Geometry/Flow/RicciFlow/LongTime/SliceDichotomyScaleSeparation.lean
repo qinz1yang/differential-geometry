@@ -361,7 +361,7 @@ theorem ObservedHistory.uniformVolumeComparison_of_selection_separation {eps C1'
     have hvIJ : vI ≤ vJ := hv'v.le
     have hvIa : aSeed n ≤ vI := ha
     have hactJ : (K n).toHistory.activeStage vJ = j'.castSucc :=
-      (K n).toHistory.activeStage_eq_of_slab j' vJ hv1.le hv2
+      (K n).toHistory.activeStage_eq_of_mem_slab j' vJ hv1.le hv2
     have hik : i.val < ((K n).prefixAt j'.castSucc).eventCount := by
       have := Fin.lt_def.mp hij
       simp only [Fin.val_castSucc] at this

@@ -138,9 +138,9 @@ theorem contDiffAt_coneRadial (p : ℕ) (a b : ℝ) {η : ℝ} (hη : 0 < η) :
   have hG := (contDiff_coneProfile σ.constK_pos).contDiffAt (x := η)
   have hq : ContDiffAt ℝ ∞ (fun s : ℝ => (s - σ.vertexOne.im) / (s + σ.vertexOne.im)) η :=
     (contDiffAt_id.sub contDiffAt_const).div (contDiffAt_id.add contDiffAt_const) hd
-  change ContDiffAt ℝ ∞ (fun s => (1 - coneStep a b s) *
+  change ContDiffAt ℝ ∞ (fun s => (1 - Analysis.Parabolic.Energy.timeCutoff a b s) *
     ((s - σ.vertexOne.im) / (s + σ.vertexOne.im)) ^ p / 2 +
-      coneStep a b s * coneProfile σ.constK s) η
+      Analysis.Parabolic.Energy.timeCutoff a b s * coneProfile σ.constK s) η
   exact (((contDiffAt_const.sub hτ).mul (hq.pow p)).div_const 2).add (hτ.mul hG)
 
 theorem contDiffAt_cornerCone (hθ : σ.θ₂ = 0) (p : ℕ) (a b φa φb : ℝ) {z : ℂ}

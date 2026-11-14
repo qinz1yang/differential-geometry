@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 namespace HypFold
 
 theorem canonForm_oplus {a b : ℝ} (ha1 : a < 1) (ha0 : -1 < a) (hab : 0 < 1 + a * b) :
-    canonForm a (oplus a b) = b := by
+    Geometry.Hyperbolic.canonForm a (Geometry.Hyperbolic.oplus a b) = b := by
   exact _root_.DifferentialGeometry.Geometry.Hyperbolic.canonForm_oplus ha1 ha0 hab
 
 theorem discAngle_mem_sector {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {w : ℂ} (hw : w ≠ 0)
@@ -73,50 +73,50 @@ variable (h : σ.curv = .hyperbolic)
 include h
 
 theorem canon_one_zero : canon σ 1 0 = tauThree σ := by
-  change canonForm (tauTwo σ) ‖mob σ.vertexTwo 0‖ = _
+  change Geometry.Hyperbolic.canonForm (tauTwo σ) ‖Complex.diskMoebius σ.vertexTwo 0‖ = _
   rw [mob_zero_right, norm_neg, norm_vertexTwo h, ← oplus_tauTwo_tauThree h]
   exact canonForm_oplus tauTwo_lt_one (by linarith [tauTwo_pos h])
     (by nlinarith [tauTwo_pos h, tauThree_pos h])
 
 omit h in
 theorem canon_two_zero : canon σ 2 0 = -tauThree σ := by
-  change canonForm (tauThree σ) ‖(0 : ℂ)‖ = _
-  rw [norm_zero, canonForm]
+  change Geometry.Hyperbolic.canonForm (tauThree σ) ‖(0 : ℂ)‖ = _
+  rw [norm_zero, Geometry.Hyperbolic.canonForm]
   simp
 
 theorem canon_zero_zero : canon σ 0 0 = tauThree σ := by
-  change canonForm (tauOne σ) ‖mob σ.vertexOne 0‖ = _
+  change Geometry.Hyperbolic.canonForm (tauOne σ) ‖Complex.diskMoebius σ.vertexOne 0‖ = _
   rw [mob_zero_right, norm_neg, norm_vertexOne h, ← oplus_tauOne_tauThree h]
   exact canonForm_oplus tauOne_lt_one (by linarith [tauOne_pos h])
     (by nlinarith [tauOne_pos h, tauThree_pos h])
 
 theorem canon_two_vertexTwo : canon σ 2 σ.vertexTwo = tauTwo σ := by
-  change canonForm (tauThree σ) ‖σ.vertexTwo‖ = _
+  change Geometry.Hyperbolic.canonForm (tauThree σ) ‖σ.vertexTwo‖ = _
   rw [norm_vertexTwo h, ← oplus_tauTwo_tauThree h, oplus_comm]
   exact canonForm_oplus tauThree_lt_one (by linarith [tauThree_pos h])
     (by nlinarith [tauTwo_pos h, tauThree_pos h])
 
 omit h in
 theorem canon_one_vertexTwo : canon σ 1 σ.vertexTwo = -tauTwo σ := by
-  change canonForm (tauTwo σ) ‖mob σ.vertexTwo σ.vertexTwo‖ = _
-  rw [mob_self, norm_zero, canonForm]
+  change Geometry.Hyperbolic.canonForm (tauTwo σ) ‖Complex.diskMoebius σ.vertexTwo σ.vertexTwo‖ = _
+  rw [mob_self, norm_zero, Geometry.Hyperbolic.canonForm]
   simp
 
 theorem canon_two_vertexOne : canon σ 2 σ.vertexOne = tauOne σ := by
-  change canonForm (tauThree σ) ‖σ.vertexOne‖ = _
+  change Geometry.Hyperbolic.canonForm (tauThree σ) ‖σ.vertexOne‖ = _
   rw [norm_vertexOne h, ← oplus_tauOne_tauThree h, oplus_comm]
   exact canonForm_oplus tauThree_lt_one (by linarith [tauThree_pos h])
     (by nlinarith [tauOne_pos h, tauThree_pos h])
 
 omit h in
 theorem canon_zero_vertexOne : canon σ 0 σ.vertexOne = -tauOne σ := by
-  change canonForm (tauOne σ) ‖mob σ.vertexOne σ.vertexOne‖ = _
-  rw [mob_self, norm_zero, canonForm]
+  change Geometry.Hyperbolic.canonForm (tauOne σ) ‖Complex.diskMoebius σ.vertexOne σ.vertexOne‖ = _
+  rw [mob_self, norm_zero, Geometry.Hyperbolic.canonForm]
   simp
 
 theorem canon_one_vertexOne : canon σ 1 σ.vertexOne = tauOne σ := by
-  change canonForm (tauTwo σ) ‖mob σ.vertexTwo σ.vertexOne‖ = _
-  have hn : ‖mob σ.vertexTwo σ.vertexOne‖ = sideOneTwo σ := by
+  change Geometry.Hyperbolic.canonForm (tauTwo σ) ‖Complex.diskMoebius σ.vertexTwo σ.vertexOne‖ = _
+  have hn : ‖Complex.diskMoebius σ.vertexTwo σ.vertexOne‖ = CompactShape.sphTOneTwo σ := by
     rw [← norm_rotTwo h, rotTwo_vertexOne h, Complex.norm_real, Real.norm_eq_abs,
       abs_of_pos (sideOneTwo_pos h)]
   rw [hn, ← oplus_tauOne_tauTwo h, oplus_comm]
@@ -124,8 +124,8 @@ theorem canon_one_vertexOne : canon σ 1 σ.vertexOne = tauOne σ := by
     (by nlinarith [tauOne_pos h, tauTwo_pos h])
 
 theorem canon_zero_vertexTwo : canon σ 0 σ.vertexTwo = tauTwo σ := by
-  change canonForm (tauOne σ) ‖mob σ.vertexOne σ.vertexTwo‖ = _
-  have hn : ‖mob σ.vertexOne σ.vertexTwo‖ = sideOneTwo σ := by
+  change Geometry.Hyperbolic.canonForm (tauOne σ) ‖Complex.diskMoebius σ.vertexOne σ.vertexTwo‖ = _
+  have hn : ‖Complex.diskMoebius σ.vertexOne σ.vertexTwo‖ = CompactShape.sphTOneTwo σ := by
     rw [← norm_rotOne h, rotOne_vertexTwo h, norm_mul, Complex.norm_real, Real.norm_eq_abs,
       abs_of_pos (sideOneTwo_pos h), _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
   rw [hn, ← oplus_tauOne_tauTwo h]

@@ -534,7 +534,7 @@ theorem exists_hasDerivAt_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
       (mul_neg_of_neg_of_pos (by norm_num : -(3 / 2) - (3 / 2 : ℝ) < 0) hsq)
 
 def angleHole (a b : ℝ) (z : ℂ) : ℝ :=
-  coneStep a b (horoX z) * σ.angleZeroHole z + (1 - coneStep a b (horoX z)) * σ.angleTwoHole z
+  Analysis.Parabolic.Energy.timeCutoff a b (horoX z) * σ.angleZeroHole z + (1 - Analysis.Parabolic.Energy.timeCutoff a b (horoX z)) * σ.angleTwoHole z
 
 def cornerZero (a b : ℝ) (z : ℂ) : ℂ :=
   (3 / 2 : ℂ) + ((coneProfile σ.constK (cuspZeroHeight z) : ℝ) : ℂ) *
@@ -586,7 +586,7 @@ theorem contDiffAt_horoX {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ horoX z 
 
 theorem contDiffAt_angleHole (hθ : σ.θ₂ = 0) (a b : ℝ) {z : ℂ} (hz : z ∈ σ.domTwo) :
     ContDiffAt ℝ ∞ (σ.angleHole a b) z := by
-  have hν : ContDiffAt ℝ ∞ (fun u => coneStep a b (horoX u)) z :=
+  have hν : ContDiffAt ℝ ∞ (fun u => Analysis.Parabolic.Energy.timeCutoff a b (horoX u)) z :=
     (contDiff_coneStep a b).contDiffAt.comp z (contDiffAt_horoX hz.1)
   exact (hν.mul (σ.contDiffAt_angleZeroHole hz.1)).add
     ((contDiffAt_const.sub hν).mul (σ.contDiffAt_angleTwoHole hθ hz))
@@ -661,15 +661,15 @@ theorem exists_hasDerivAt_angleHole (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < 
   have hn := deriv_coneStep_nonneg hab (horoX z)
   have h0 := coneStep_nonneg a b (horoX z)
   have h1 := coneStep_le_one a b (horoX z)
-  have hc : coneStep a b (horoX z) * d₀ + (1 - coneStep a b (horoX z)) * d₂ < 0 := by
+  have hc : Analysis.Parabolic.Energy.timeCutoff a b (horoX z) * d₀ + (1 - Analysis.Parabolic.Energy.timeCutoff a b (horoX z)) * d₂ < 0 := by
     rcases eq_or_lt_of_le h0 with h' | h'
     · rw [← h']
       linarith
-    · have : coneStep a b (horoX z) * d₀ < 0 := mul_neg_of_pos_of_neg h' hd₀
-      have : (1 - coneStep a b (horoX z)) * d₂ ≤ 0 :=
+    · have : Analysis.Parabolic.Energy.timeCutoff a b (horoX z) * d₀ < 0 := mul_neg_of_pos_of_neg h' hd₀
+      have : (1 - Analysis.Parabolic.Energy.timeCutoff a b (horoX z)) * d₂ ≤ 0 :=
         mul_nonpos_of_nonneg_of_nonpos (by linarith) hd₂.le
       linarith
-  have hd : deriv (coneStep a b) (horoX z) * (σ.angleZeroHole z - σ.angleTwoHole z) ≤ 0 :=
+  have hd : deriv (Analysis.Parabolic.Energy.timeCutoff a b) (horoX z) * (σ.angleZeroHole z - σ.angleTwoHole z) ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos hn (by linarith)
   nlinarith
 

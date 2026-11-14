@@ -55,7 +55,7 @@ theorem mfderiv_transport_comp_bijective {m : M → W.Carrier}
 theorem mfderiv_core_sideLift_comp_bijective
     (hdim : Module.finrank ℝ EM = 3) (j : Fin 2) {m : M → W.Carrier}
     (hm : ContMDiff IM W.model ∞ m)
-    (hside : ∀ q p, p ∈ S.collar.source → m q = S.collar p → 0 ≤ cutSideSign j * p.2) (q : M)
+    (hside : ∀ q p, p ∈ S.collar.source → m q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2) (q : M)
     (hq : Bijective (mfderiv IM W.model m q)) :
     Bijective (mfderiv IM X.Q.model (X.capping.core ∘ (X.sideLift j ∘ m)) q) := by
   have hg := X.contMDiff_sideLift_comp j hm hside
@@ -87,7 +87,7 @@ theorem mfderiv_core_sideLift_comp_bijective
 end General
 
 def liftPiece (P : PieceEmbedding W) (j : Fin 2)
-    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ cutSideSign j * p.2) :
+    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2) :
     PieceEmbedding X.Q where
   Piece := P.Piece
   map q := X.capping.core (X.sideLift j (P.map q))
@@ -98,24 +98,24 @@ def liftPiece (P : PieceEmbedding W) (j : Fin 2)
   injective := X.core_injective.comp ((X.sideLift_injective j).comp P.injective)
 
 theorem liftPiece_map (P : PieceEmbedding W) (j : Fin 2)
-    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ cutSideSign j * p.2)
+    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2)
     (q : P.Piece) :
     (X.liftPiece P j hside).map q = X.capping.core (X.sideLift j (P.map q)) :=
   rfl
 
 theorem liftPiece_map_of_notMem (P : PieceEmbedding W) (j : Fin 2)
-    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ cutSideSign j * p.2)
+    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2)
     {q : P.Piece} (hq : P.map q ∉ S.zeroSphere) :
     (X.liftPiece P j hside).map q = X.transport (P.map q) := by
   rw [liftPiece_map, X.sideLift_of_notMem j hq, transport_apply]
 
 theorem fold_coreInverse_liftPiece (P : PieceEmbedding W) (j : Fin 2)
-    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ cutSideSign j * p.2)
+    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2)
     (q : P.Piece) : X.fold (X.coreInverse ((X.liftPiece P j hside).map q)) = P.map q := by
   rw [liftPiece_map, X.coreInverse_core, X.fold_sideLift]
 
 theorem liftPiece_map_of_mem (P : PieceEmbedding W) (j : Fin 2)
-    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ cutSideSign j * p.2)
+    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2)
     {q : P.Piece} {z : ClosureSphere.{u}} (hq : P.map q = S.collar (z, 0)) :
     (X.liftPiece P j hside).map q = X.capping.core (X.cutSphere j z) := by
   rw [liftPiece_map, hq, X.sideLift_of_mem]
@@ -139,7 +139,7 @@ theorem range_liftPieceAway (P : PieceEmbedding W) (h : range P.map ⊆ S.zeroSp
   rfl
 
 theorem liftPiece_map_eq_liftPieceAway (P : PieceEmbedding W) (j : Fin 2)
-    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ cutSideSign j * p.2)
+    (hside : ∀ q p, p ∈ S.collar.source → P.map q = S.collar p → 0 ≤ GraphManifold.sideSign j * p.2)
     (h : range P.map ⊆ S.zeroSphereᶜ) (q : P.Piece) :
     (X.liftPiece P j hside).map q = (X.liftPieceAway P h).map q :=
   X.liftPiece_map_of_notMem P j hside (h ⟨q, rfl⟩)

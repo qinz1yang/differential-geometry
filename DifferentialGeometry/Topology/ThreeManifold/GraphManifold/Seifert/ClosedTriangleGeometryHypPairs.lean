@@ -373,10 +373,10 @@ theorem hb_screwOne_of_wallTwo {x : ModelCoordinates} (hw : K.σ.wallSide 2 (hb 
     have e := HypFold.rotOne_rot_im_mul_normSq K.hσ hz
     rw [h2, mul_zero, neg_zero] at e
     have hs0 := HypFold.sideOneTwo_pos K.hσ
-    have hne : (1 : ℂ) - (HypFold.sideOneTwo K.σ : ℂ) * K.σ.rotTwo (hb x) ≠ 0 := by
+    have hne : (1 : ℂ) - (CompactShape.sphTOneTwo K.σ : ℂ) * K.σ.rotTwo (hb x) ≠ 0 := by
       intro h0
       have hn := HypFold.norm_rotTwo_lt_one K.hσ hz
-      have : (HypFold.sideOneTwo K.σ : ℂ) * K.σ.rotTwo (hb x) = 1 := by linear_combination -h0
+      have : (CompactShape.sphTOneTwo K.σ : ℂ) * K.σ.rotTwo (hb x) = 1 := by linear_combination -h0
       have := congrArg norm this
       rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hs0.le, norm_one] at this
       nlinarith [norm_nonneg (K.σ.rotTwo (hb x)), HypFold.sideOneTwo_lt_one K.hσ]

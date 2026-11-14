@@ -72,7 +72,7 @@ def angleInfW (ν : ℂ → ℝ) (z : ℂ) : ℝ :=
 def cornerInfW (ν : ℂ → ℝ) (Y₁ Y₂ : ℝ) (z : ℂ) : ℂ :=
   (outerProfile σ.constK Y₁ Y₂ z.im : ℂ) * exp ((σ.angleInfW ν z : ℂ) * I)
 
-def blendWeight (z : ℂ) : ℝ := coneStep (-1 / 2) (1 / 2) (σ.blendFn z)
+def blendWeight (z : ℂ) : ℝ := Analysis.Parabolic.Energy.timeCutoff (-1 / 2) (1 / 2) (σ.blendFn z)
 
 theorem contDiffAt_angleInfW {ν : ℂ → ℝ} {z : ℂ} (hz : z ∈ σ.domOne)
     (hν : ContDiffAt ℝ ∞ ν z) : ContDiffAt ℝ ∞ (σ.angleInfW ν) z :=
@@ -245,7 +245,7 @@ theorem exists_hasDerivAt_blendWeight {z : ℂ} (hz : 0 < z.im) (h1 : z ≠ σ.v
   obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_blendFn hz h1 h2 hx0 hxW
   have hs := hasDerivAt_coneStep (-1 / 2) (1 / 2) (σ.blendFn z)
   have hc := hs.comp_of_eq (0 : ℝ) hDd (by simp)
-  have hn : 0 ≤ deriv (coneStep (-1 / 2) (1 / 2)) (σ.blendFn z) :=
+  have hn : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff (-1 / 2) (1 / 2)) (σ.blendFn z) :=
     deriv_coneStep_nonneg (a := -1 / 2) (b := 1 / 2) (by norm_num) _
   exact ⟨_, mul_nonneg hn hD.le, hc⟩
 

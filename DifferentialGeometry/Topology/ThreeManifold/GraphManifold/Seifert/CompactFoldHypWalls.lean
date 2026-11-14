@@ -246,8 +246,8 @@ theorem psiOne_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vert
   have e := rotOne_rot_im_mul_normSq h hz1
   rw [im_rotTwo_of_wallTwo h hz1 hw, mul_zero, neg_zero] at e
   have ht0 := sideOneTwo_pos h
-  have hne' : 1 - (sideOneTwo σ : ℂ) * σ.rotTwo z ≠ 0 := by
-    have := one_sub_conj_mul_ne_zero (a := (sideOneTwo σ : ℂ))
+  have hne' : 1 - (CompactShape.sphTOneTwo σ : ℂ) * σ.rotTwo z ≠ 0 := by
+    have := one_sub_conj_mul_ne_zero (a := (CompactShape.sphTOneTwo σ : ℂ))
       (by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]; exact sideOneTwo_lt_one h)
       (norm_rotTwo_lt_one h hz1)
     rwa [Complex.conj_ofReal] at this
@@ -274,7 +274,7 @@ theorem lensCoord_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
     rw [hW, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, eq_ofReal_re_of_im_sph him,
       Complex.norm_real, Real.norm_eq_abs, ofReal_re, abs_of_nonneg hre]
   have hd1 : hd σ 1 z = u.re := by
-    change ‖mob σ.vertexTwo z‖ = u.re
+    change ‖Complex.diskMoebius σ.vertexTwo z‖ = u.re
     rw [← norm_rotTwo h, hn]
   have him' : (σ.rotTwo z).im = Real.sin σ.θ₂ * u.re := by
     rw [hW, mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, him, mul_zero,
@@ -295,7 +295,7 @@ theorem lensCoord_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   have hn : ‖σ.rotOne z‖ = (σ.rotOne z).re := by
     rw [eq_ofReal_re_of_im_sph him, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre, ofReal_re]
   have hd0 : hd σ 0 z = (σ.rotOne z).re := by
-    change ‖mob σ.vertexOne z‖ = _
+    change ‖Complex.diskMoebius σ.vertexOne z‖ = _
     rw [← norm_rotOne h, hn]
   have him' : (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im = -(Real.sin σ.θ₁ * (σ.rotOne z).re) := by
     rw [exp_neg_ofReal_mul_I_eq]
@@ -348,21 +348,21 @@ theorem continuousAt_refl (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : ContinuousA
   · change ContinuousAt (fun z : ℂ => exp (2 * (σ.θ₃ : ℂ) * I) * conj z) z
     exact (continuous_const.mul Complex.continuous_conj).continuousAt
   · change ContinuousAt (σ.refl 2) z
-    have e : σ.refl 2 = fun u => mob (-σ.vertexTwo)
-        (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (mob σ.vertexTwo u)) := by
+    have e : σ.refl 2 = fun u => Complex.diskMoebius (-σ.vertexTwo)
+        (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo u)) := by
       funext u
       rw [refl_two_eq h, mobInv_eq_mob_neg]
     rw [e]
     have hv := norm_vertexTwo_lt_one h
     have h1 : 1 - conj (-σ.vertexTwo) * (exp (-(2 * (σ.θ₂ : ℂ) * I)) *
-        conj (mob σ.vertexTwo z)) ≠ 0 := by
+        conj (Complex.diskMoebius σ.vertexTwo z)) ≠ 0 := by
       rw [map_neg, neg_mul, sub_neg_eq_add]
       apply one_add_conj_mul_ne_zero hv
       rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
       exact norm_mob_lt_one hv hz
-    have hm : ContinuousAt (mob σ.vertexTwo) z :=
+    have hm : ContinuousAt (Complex.diskMoebius σ.vertexTwo) z :=
       (contDiffAt_mob (one_sub_conj_mul_ne_zero hv hz)).continuousAt
-    exact ContinuousAt.comp (g := mob (-σ.vertexTwo)) (contDiffAt_mob h1).continuousAt
+    exact ContinuousAt.comp (g := Complex.diskMoebius (-σ.vertexTwo)) (contDiffAt_mob h1).continuousAt
       (continuousAt_const.mul (Complex.continuous_conj.continuousAt.comp hm))
 
 variable (σ) in
@@ -482,9 +482,9 @@ theorem lt_hd_of_canon_nonneg (j : Fin 3) {z : ℂ} (hc : 0 ≤ canon σ j z)
 theorem continuousAt_hd_of_disc (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) :
     ContinuousAt (hd σ j) z := by
   fin_cases j
-  · change ContinuousAt (fun u => ‖mob σ.vertexOne u‖) z
+  · change ContinuousAt (fun u => ‖Complex.diskMoebius σ.vertexOne u‖) z
     exact (contDiffAt_mob (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz)).continuousAt.norm
-  · change ContinuousAt (fun u => ‖mob σ.vertexTwo u‖) z
+  · change ContinuousAt (fun u => ‖Complex.diskMoebius σ.vertexTwo u‖) z
     exact (contDiffAt_mob (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz)).continuousAt.norm
   · exact continuous_norm.continuousAt
 
@@ -509,7 +509,7 @@ theorem continuousAt_blendThree_of_disc (w δ : ℝ) {z : ℂ} (hz : ‖z‖ < 1
 omit h in
 theorem hypSwitch_cases {a b β β' d : ℝ} (hab : a < b) (hβ0 : 0 < β) (hβ : β < β') {z z' : ℂ}
     (h1 : d < a ∨ 2 * β' < lensCoord σ z) (h2 : d < a ∨ 2 * β' < lensCoord σ z') :
-    coneStep a b d = 0 ∨ (lensSwitch σ β β' z = 1 ∧ lensSwitch σ β β' z' = 1) := by
+    Analysis.Parabolic.Energy.timeCutoff a b d = 0 ∨ (lensSwitch σ β β' z = 1 ∧ lensSwitch σ β β' z' = 1) := by
   rcases h1 with h1 | h1
   · exact Or.inl (coneStep_eq_zero hab h1.le)
   rcases h2 with h2 | h2
@@ -627,7 +627,7 @@ theorem wall_mem_hypWallSetZero {L : HypLayout} (hg0 : 0 < L.g) (hgb : L.g < L.b
   · by_cases h2 : z = σ.vertexTwo
     · left
       rw [h2]
-      change ‖mob σ.vertexTwo σ.vertexTwo‖ < L.g
+      change ‖Complex.diskMoebius σ.vertexTwo σ.vertexTwo‖ < L.g
       rw [mob_self, norm_zero]
       exact hg0
     · right
@@ -666,7 +666,7 @@ theorem wall_mem_hypWallSetTwo {L : HypLayout} (hg0 : 0 < L.g) (hβ0 : 0 < L.β)
   by_cases h1 : z = σ.vertexOne
   · left
     rw [h1]
-    change ‖mob σ.vertexOne σ.vertexOne‖ < L.g
+    change ‖Complex.diskMoebius σ.vertexOne σ.vertexOne‖ < L.g
     rw [mob_self, norm_zero]
     exact hg0
   · right

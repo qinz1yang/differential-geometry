@@ -228,7 +228,7 @@ def toDiscCircle (w : T.pieceSet) : UnitDisc.{0} × Circle :=
     linarith [show T.height w.val ≤ 0 from w.2]⟩, T.fiberValue w.val)
 
 def ofDiscCircle (q : UnitDisc.{0} × Circle) : T.pieceSet :=
-  ⟨T.cover (sectionPoint e q.1 (circleRootOf p q.2)), by
+  ⟨T.cover (sectionPoint e q.1 (Circle.circleRootOf p q.2)), by
     change T.height _ ≤ 0
     rw [height_cover]
     exact (solidTorusDiscCircle.{0}.symm _).2⟩
@@ -284,7 +284,7 @@ def pieceDiffeo : T.pieceSet ≃ₘ⟮𝓡∂ 3, (𝓡∂ 2).prod (𝓡 1)⟯ Un
   invFun := T.ofDiscCircle
   left_inv w := by
     apply Subtype.ext
-    change T.cover (sectionPoint e (T.toDiscCircle w).1 (circleRootOf p (T.toDiscCircle w).2)) =
+    change T.cover (sectionPoint e (T.toDiscCircle w).1 (Circle.circleRootOf p (T.toDiscCircle w).2)) =
       w.val
     rw [toDiscCircle_of_mem, T.cover_root_eq_of_pow (fun v j => sectionPoint_toCircle_mul e _ v j)
       rfl, sectionPoint, discRotate_discRotate, ← zpow_add, add_neg_cancel, zpow_zero,
@@ -293,23 +293,23 @@ def pieceDiffeo : T.pieceSet ≃ₘ⟮𝓡∂ 3, (𝓡∂ 2).prod (𝓡 1)⟯ Un
   right_inv q := by
     obtain ⟨d, t⟩ := q
     have hz : solidTorusDiscCircle (solidTorusDiscCircle.{0}.symm
-        (discRotate (circleRootOf p t ^ e) d, circleRootOf p t)) =
-        (discRotate (circleRootOf p t ^ e) d, circleRootOf p t) :=
+        (discRotate (Circle.circleRootOf p t ^ e) d, Circle.circleRootOf p t)) =
+        (discRotate (Circle.circleRootOf p t ^ e) d, Circle.circleRootOf p t) :=
       Diffeomorph.apply_symm_apply _ _
-    have h1 : (√2 : ℝ) • sphereFirst (sectionPoint e d (circleRootOf p t)) =
-        (discRotate (circleRootOf p t ^ e) d).down.val :=
+    have h1 : (√2 : ℝ) • sphereFirst (sectionPoint e d (Circle.circleRootOf p t)) =
+        (discRotate (Circle.circleRootOf p t ^ e) d).down.val :=
       congrArg (fun q : UnitDisc.{0} × Circle => q.1.down.val) hz
-    have h2 : unitOf (sphereSecond (sectionPoint e d (circleRootOf p t))) = circleRootOf p t :=
+    have h2 : unitOf (sphereSecond (sectionPoint e d (Circle.circleRootOf p t))) = Circle.circleRootOf p t :=
       congrArg Prod.snd hz
-    have hne : sphereSecond (sectionPoint e d (circleRootOf p t)) ≠ 0 :=
+    have hne : sphereSecond (sectionPoint e d (Circle.circleRootOf p t)) ≠ 0 :=
       sphereSecond_ne_zero_of_mem (solidTorusDiscCircle.{0}.symm _).2
     refine Prod.ext ?_ ?_
     · apply ULift.ext
       apply Subtype.ext
-      change T.discValue (T.cover (sectionPoint e d (circleRootOf p t))) = d.down.val
+      change T.discValue (T.cover (sectionPoint e d (Circle.circleRootOf p t))) = d.down.val
       rw [T.discValue_cover hne, twistDiscValue, h2, h1, discRotate_val, ← mul_assoc,
         circle_zpow_neg_mul_cancel, one_mul]
-    · change T.fiberValue (T.cover (sectionPoint e d (circleRootOf p t))) = t
+    · change T.fiberValue (T.cover (sectionPoint e d (Circle.circleRootOf p t))) = t
       rw [T.fiberValue_cover hne, twistFiberValue, h2, circleRootOf_pow]
   contMDiff_toFun := by
     refine ContMDiff.prodMk ?_ ?_
@@ -332,7 +332,7 @@ def pieceDiffeo : T.pieceSet ≃ₘ⟮𝓡∂ 3, (𝓡∂ 2).prod (𝓡 1)⟯ Un
 theorem pieceDiffeo_apply (w : T.pieceSet) : T.pieceDiffeo w = T.toDiscCircle w := rfl
 
 theorem pieceDiffeo_symm_apply_val (q : UnitDisc.{0} × Circle) :
-    (T.pieceDiffeo.symm q).val = T.cover (sectionPoint e q.1 (circleRootOf p q.2)) := rfl
+    (T.pieceDiffeo.symm q).val = T.cover (sectionPoint e q.1 (Circle.circleRootOf p q.2)) := rfl
 
 end TwistedCover
 

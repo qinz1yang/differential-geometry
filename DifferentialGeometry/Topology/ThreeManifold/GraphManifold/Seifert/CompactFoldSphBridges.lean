@@ -156,10 +156,10 @@ def sphModThree (σ : CompactShape) (z : ℂ) : ℝ := 3 - compactProfileSlope *
 def sphSideTwo (σ : CompactShape) (z : ℂ) : ℝ := (σ.rotTwo z).im
 
 def sphCofZero (σ : CompactShape) (z : ℂ) : ℝ :=
-  sphPairCof σ.sphTTwoThree (σ.sphTau 2) (σ.sphTau 1) z
+  sphPairCof σ.sideTanTwo (σ.sphTau 2) (σ.sphTau 1) z
 
 def sphCofOne (σ : CompactShape) (z : ℂ) : ℝ :=
-  sphPairCof σ.sphTOneThree (σ.sphTau 2) (σ.sphTau 0) (exp (-((σ.θ₃ : ℂ) * I)) * z)
+  sphPairCof σ.sideTanOne (σ.sphTau 2) (σ.sphTau 0) (exp (-((σ.θ₃ : ℂ) * I)) * z)
 
 def sphCofTwo (σ : CompactShape) (z : ℂ) : ℝ :=
   sphPairCof σ.sphTOneTwo (σ.sphTau 1) (σ.sphTau 0) (σ.rotTwo z)
@@ -187,10 +187,10 @@ def sphBridgeTwo (σ : CompactShape) (z : ℂ) : ℂ :=
   twoCircle (3 / 2) (-(3 / 2)) (σ.sphModOne z) (σ.sphModTwo z) (σ.sphSideTwo z)
     (σ.sphCofBridgeTwo z)
 
-def sphDomZero (σ : CompactShape) : Set ℂ := {z | z ∈ sphPairDom σ.sphTTwoThree}
+def sphDomZero (σ : CompactShape) : Set ℂ := {z | z ∈ sphPairDom σ.sideTanTwo}
 
 def sphDomOne (σ : CompactShape) : Set ℂ :=
-  {z | exp (-((σ.θ₃ : ℂ) * I)) * z ∈ sphPairDom σ.sphTOneThree}
+  {z | exp (-((σ.θ₃ : ℂ) * I)) * z ∈ sphPairDom σ.sideTanOne}
 
 def sphDomTwo (σ : CompactShape) : Set ℂ :=
   {z | 1 + σ.vertexTwo * z ≠ 0 ∧ 1 + conj σ.vertexOne * z ≠ 0 ∧
@@ -244,12 +244,12 @@ theorem isOpen_sphDomTwo : IsOpen σ.sphDomTwo := by
     hc.preimage_mem_nhds ((isOpen_pairDom_sph _).mem_nhds h3)] with w e1 e2 e3
   exact ⟨e1, e2, e3⟩
 
-theorem sphDist_one_eq (z : ℂ) : σ.sphDist 1 z = ‖sphMoeb σ.sphTTwoThree z‖ := by
+theorem sphDist_one_eq (z : ℂ) : σ.sphDist 1 z = ‖sphMoeb σ.sideTanTwo z‖ := by
   change ‖σ.rotTwo z‖ = _
   rw [norm_rotTwo_sph hs, vertexTwo_eq_sph]
 
 theorem sphDist_zero_eq (z : ℂ) :
-    σ.sphDist 0 z = ‖sphMoeb σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
+    σ.sphDist 0 z = ‖sphMoeb σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
   change ‖σ.rotOne z‖ = _
   rw [rotOne_eq_neg_sphMoeb hs, norm_neg]
 
@@ -604,7 +604,7 @@ theorem contDiffAt_sphBridgeOne {z : ℂ} (hz : z ∈ σ.sphDomOne) :
   have hL := contDiffAt_exp_neg_mul (σ := σ) z
   have c0 : ContDiffAt ℝ ∞ (σ.sphCanon 0) z :=
     contDiffAt_sphCanon_of hs
-      (d := fun w => ‖sphMoeb σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * w)‖)
+      (d := fun w => ‖sphMoeb σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * w)‖)
       ((contDiffAt_norm_sphMoeb_real h2 hne).comp z hL)
       (Filter.Eventually.of_forall (sphDist_zero_eq hs))
   have c2 : ContDiffAt ℝ ∞ (σ.sphCanon 2) z :=

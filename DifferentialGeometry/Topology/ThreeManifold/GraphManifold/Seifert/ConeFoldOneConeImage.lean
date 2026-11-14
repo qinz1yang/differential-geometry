@@ -211,7 +211,7 @@ theorem coneRadial_lt_foldH {p : ℕ} (hp : 1 ≤ p) {η : ℝ} (hη : σ.vertex
   have ht1 := coneStep_le_one σ.foldA₁ σ.foldB₁ η
   unfold coneRadial
   constructor
-  · have : 0 ≤ (1 - coneStep σ.foldA₁ σ.foldB₁ η) *
+  · have : 0 ≤ (1 - Analysis.Parabolic.Energy.timeCutoff σ.foldA₁ σ.foldB₁ η) *
         ((η - σ.vertexOne.im) / (η + σ.vertexOne.im)) ^ p := mul_nonneg (by linarith) hpow0
     nlinarith
   · nlinarith

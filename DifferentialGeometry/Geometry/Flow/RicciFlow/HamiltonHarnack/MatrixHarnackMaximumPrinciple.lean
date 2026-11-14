@@ -2392,7 +2392,7 @@ private theorem hamilton_barrier_phi_gt_control_mul_psi
     (hepsilon : 0 < epsilon) (hh : 1 <= h)
     (hsmall : forall s, s ∈ Set.Icc (0 : Real) (stop - origin) ->
       C * kappa * Real.exp ((B - A) * s) < 1) :
-    C * hamiltonBarrierPsi kappa epsilon B origin t <
+    C * Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin t <
       hamiltonBarrierPhi (M := M) epsilon A origin (fun _ => h) t x := by
   have htau : t - origin ∈ Set.Icc (0 : Real) (stop - origin) := by
     constructor <;> linarith
@@ -2406,7 +2406,7 @@ private theorem hamilton_barrier_phi_gt_control_mul_psi
     rw [← Real.exp_add]
     congr 1
     ring
-  unfold hamiltonBarrierPsi hamiltonBarrierPhi
+  unfold Analysis.Parabolic.exponentialBarrierPsi hamiltonBarrierPhi
   rw [hexp]
   nlinarith
 
@@ -2414,10 +2414,10 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem hamilton_barrier_psi_derivative_gt_control_mul_psi
     {C B kappa epsilon origin t : Real}
     (hCB : C < B) (hkappa : 0 < kappa) (hepsilon : 0 < epsilon) :
-    C * hamiltonBarrierPsi kappa epsilon B origin t <
-      B * hamiltonBarrierPsi kappa epsilon B origin t := by
-  have hpsi : 0 < hamiltonBarrierPsi kappa epsilon B origin t := by
-    unfold hamiltonBarrierPsi
+    C * Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin t <
+      B * Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin t := by
+  have hpsi : 0 < Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin t := by
+    unfold Analysis.Parabolic.exponentialBarrierPsi
     positivity
   exact mul_lt_mul_of_pos_right hCB hpsi
 
@@ -2479,7 +2479,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
     (hkappa : 0 < kappa) (hepsilon : 0 < epsilon)
     (hsmall : ∀ s, s ∈ Set.Icc (0 : Real) (stop - origin) →
       reactionC * kappa * Real.exp ((barrierB - barrierA) * s) < 1)
-    (hpsi1 : hamiltonBarrierPsi kappa epsilon barrierB origin t ≤ 1)
+    (hpsi1 : Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin t ≤ 1)
     (h : M → Real) (hh : ∀ y, 1 ≤ h y)
     (x : M) {U : Set M} (hU : IsOpen U) (hxU : x ∈ U)
     (hbar : M → Real)
@@ -2493,12 +2493,12 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
       0 ≤ hamiltonPerturbedHarnackQuadraticValue
         (E := E) (I := I) (M := M) S origin
         (hamiltonBarrierPhi epsilon barrierA origin h)
-        (hamiltonBarrierPsi kappa epsilon barrierB origin) t y z)
+        (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin) t y z)
     (z : HarnackCarrierFiber (E := E) (I := I) (M := M) x)
     (hnull : hamiltonPerturbedHarnackQuadraticValue
       (E := E) (I := I) (M := M) S origin
       (hamiltonBarrierPhi epsilon barrierA origin h)
-      (hamiltonBarrierPsi kappa epsilon barrierB origin) t x z = 0) :
+      (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin) t x z = 0) :
     ∃ (extension : Real → ∀ y,
         HarnackCarrierFiber (E := E) (I := I) (M := M) y)
       (f : Real → M → Real) (timeDeriv : Real),
@@ -2506,13 +2506,13 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
       f t x = hamiltonPerturbedHarnackQuadraticValue
         (E := E) (I := I) (M := M) S origin
         (hamiltonBarrierPhi epsilon barrierA origin h)
-        (hamiltonBarrierPsi kappa epsilon barrierB origin)
+        (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin)
           t x (extension t x) ∧
       (∀ᶠ p in nhdsWithin (t, x) (Set.Ioc origin stop ×ˢ Set.univ),
         hamiltonPerturbedHarnackQuadraticValue
           (E := E) (I := I) (M := M) S origin
           (hamiltonBarrierPhi epsilon barrierA origin h)
-          (hamiltonBarrierPsi kappa epsilon barrierB origin)
+          (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin)
             p.1 p.2 (extension p.1 p.2) ≤ f p.1 p.2) ∧
       HasDerivWithinAt (fun s : Real ↦ f s x) timeDeriv
         (Set.Ioc origin stop) t ∧
@@ -2638,7 +2638,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
       hamiltonPerturbedHarnackQuadraticValue
         (E := E) (I := I) (M := M) S origin
         (hamiltonBarrierPhi epsilon barrierA origin h)
-        (hamiltonBarrierPsi kappa epsilon barrierB origin)
+        (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin)
           p.1 p.2 (extension p.1 p.2) ≤ f p.1 p.2 := by
     have hspace : Filter.Tendsto (fun p : Real × M ↦ p.2)
         (nhdsWithin (t, x) (Set.Ioc origin stop ×ˢ Set.univ))
@@ -2650,12 +2650,12 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
     have hpOrigin : origin < p.1 := hpDomain.1.1
     rw [hamiltonPerturbedHarnackQuadraticValue_of_ne_zero
       S origin (hamiltonBarrierPhi epsilon barrierA origin h)
-        (hamiltonBarrierPsi kappa epsilon barrierB origin)
+        (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin)
           p.1 hpOrigin p.2 (extension p.1 p.2) hpne]
     change hamiltonPerturbedHarnackQuadraticAt (I := I) S
         ⟨origin, p.1, hpOrigin⟩
           (hamiltonBarrierPhi epsilon barrierA origin h p.1 p.2)
-          (hamiltonBarrierPsi kappa epsilon barrierB origin p.1)
+          (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin p.1)
           p.2 (testU p.1 p.2) (testW p.1 p.2) ≤ f p.1 p.2
     have hfQp : f p.1 p.2 =
         hamiltonPerturbedHarnackQuadraticAt (I := I) S
@@ -2688,7 +2688,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
         (normSq0S_nonneg (I := I) (S.base.metric p.1) p.2 1
           (testW p.1 p.2))
     unfold hamiltonPerturbedHarnackQuadraticAt
-    dsimp only [hamiltonBarrierPhi, hamiltonBarrierPsi, a, psi,
+    dsimp only [hamiltonBarrierPhi, Analysis.Parabolic.exponentialBarrierPsi, a, psi,
       HarnackClock.elapsed]
     linarith only [hshiftLe]
   have htime : HasDerivWithinAt (fun r : Real ↦ f r x) timeDeriv
@@ -2718,12 +2718,12 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
     dsimp only [psi0, psi]
     positivity
   have hpsi0one : psi0 ≤ 1 := by
-    simpa only [psi0, psi, hamiltonBarrierPsi] using hpsi1
+    simpa only [psi0, psi, Analysis.Parabolic.exponentialBarrierPsi] using hpsi1
   have hphiPsi : reactionC * psi0 < phi0 := by
     have hraw := hamilton_barrier_phi_gt_control_mul_psi
       (M := M) (x := x) ht.1.le ht.2 hepsilon (hh x) hsmall
     simpa only [phi0, psi0, a, psi, htildeEqX, hbarEq,
-      hamiltonBarrierPhi, hamiltonBarrierPsi] using hraw
+      hamiltonBarrierPhi, Analysis.Parabolic.exponentialBarrierPsi] using hraw
   have hLphi : reactionC * phi0 < Lphi0 := by
     have hlap : laplacian (I := I)
         (leviCivitaConnection (I := I) (S.base.metric t))
@@ -2736,11 +2736,11 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
     dsimp only [phi0, Lphi0, a]
     nlinarith only [hraw]
   have hpsiDeriv : reactionC * psi0 < barrierB * psi0 := by
-    simpa only [psi0, psi, hamiltonBarrierPsi] using
+    simpa only [psi0, psi, Analysis.Parabolic.exponentialBarrierPsi] using
       (hamilton_barrier_psi_derivative_gt_control_mul_psi
         hCB hkappa hepsilon :
-          reactionC * hamiltonBarrierPsi kappa epsilon barrierB origin t <
-            barrierB * hamiltonBarrierPsi kappa epsilon barrierB origin t)
+          reactionC * Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin t <
+            barrierB * Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin t)
   have hWcoefficient : 0 < Lphi0 / clock.elapsed +
       phi0 / clock.elapsed ^ 2 - reactionC * psi0 / clock.elapsed ^ 2 -
         reactionC * phi0 / clock.elapsed := by
@@ -2773,18 +2773,18 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
     · have hvalue := hnonnegative x (U₀, W)
       rw [hamiltonPerturbedHarnackQuadraticValue_of_ne_zero
         S origin (hamiltonBarrierPhi epsilon barrierA origin h)
-          (hamiltonBarrierPsi kappa epsilon barrierB origin)
+          (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin)
             t ht.1 x (U₀, W) hcarrier] at hvalue
       simpa only [phi0, psi0, a, psi, htildeEqX, hbarEq,
-        hamiltonBarrierPhi, hamiltonBarrierPsi] using hvalue
+        hamiltonBarrierPhi, Analysis.Parabolic.exponentialBarrierPsi] using hvalue
   have hQzero : hamiltonPerturbedHarnackQuadraticAt
       (I := I) S clock phi0 psi0 x z.1 z.2 = 0 := by
     have hvalueZero := hnull
     rw [hamiltonPerturbedHarnackQuadraticValue_of_ne_zero
       S origin (hamiltonBarrierPhi epsilon barrierA origin h)
-        (hamiltonBarrierPsi kappa epsilon barrierB origin) t ht.1 x z hz] at hvalueZero
+        (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin) t ht.1 x z hz] at hvalueZero
     simpa only [phi0, psi0, a, psi, htildeEqX, hbarEq,
-      hamiltonBarrierPhi, hamiltonBarrierPsi] using hvalueZero
+      hamiltonBarrierPhi, Analysis.Parabolic.exponentialBarrierPsi] using hvalueZero
   have hRhs := hamilton_perturbed_harnack_exact_rhs_pos_of_null
     (I := I) S hS clock (hreg ht) x basis horth reactionK S0 reactionB reactionC
       phi0 Lphi0 psi0 (barrierB * psi0) hS0 (by
@@ -2839,18 +2839,18 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
                 (fun p ↦ z.2 ![basis p]) e i j) ^ 2) := by
       simpa only [f, timeDeriv, clock, phi0, Lphi0, psi0,
         W₀, tensor0SOneFormToStrongDual_apply, hWcomp, hamiltonBarrierPhi,
-        hamiltonBarrierPsi, laplacianAt, flowG, SolutionFamily.connection] using hevolution
+        Analysis.Parabolic.exponentialBarrierPsi, laplacianAt, flowG, SolutionFamily.connection] using hevolution
     rw [hevolution']
     exact hRhs
   have hvalue : f t x = hamiltonPerturbedHarnackQuadraticValue
       (E := E) (I := I) (M := M) S origin
       (hamiltonBarrierPhi epsilon barrierA origin h)
-      (hamiltonBarrierPsi kappa epsilon barrierB origin)
+      (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin)
         t x (extension t x) := by
     rw [hextension]
     rw [hamiltonPerturbedHarnackQuadraticValue_of_ne_zero
       S origin (hamiltonBarrierPhi epsilon barrierA origin h)
-        (hamiltonBarrierPsi kappa epsilon barrierB origin) t ht.1 x z hz]
+        (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin) t ht.1 x z hz]
     have hfQt : f t x = hamiltonPerturbedHarnackQuadraticAt
         (I := I) S clock phi0 psi0 x z.1 z.2 := by
       rw [hamiltonPerturbedHarnackQuadraticAt_eq_inner
@@ -2861,7 +2861,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticValue_strict_support
         Tensor0SField.domDomCongr_apply]
       ring_nf
     simpa only [clock, phi0, psi0, a, psi, htildeEqX, hbarEq,
-      hamiltonBarrierPhi, hamiltonBarrierPsi] using hfQt
+      hamiltonBarrierPhi, Analysis.Parabolic.exponentialBarrierPsi] using hfQt
   refine ⟨extension, f, timeDeriv, hextension, hvalue, hupperWithin, htime,
     hfSmooth.mdifferentiableAt (by simp),
     Filter.Eventually.of_forall (fun y ↦ hfSmooth.mdifferentiableAt (by simp)),
@@ -3022,7 +3022,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadratic_barrier_localization
             0 < hamiltonPerturbedHarnackQuadraticAt (I := I) S
               clock
               (hamiltonBarrierPhi epsilon A origin h clock.time x)
-              (hamiltonBarrierPsi kappa epsilon B origin clock.time) x U W) ∧
+              (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin clock.time) x U W) ∧
         (forall clock : HarnackClock, clock.origin = origin ->
           clock.time ∈ Set.Icc (origin + eta) stop -> forall x : M,
           x ∉ K -> forall U : HamiltonHarnackTwoForm (TangentSpace I x),
@@ -3030,7 +3030,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadratic_barrier_localization
             0 < hamiltonPerturbedHarnackQuadraticAt (I := I) S
               clock
               (hamiltonBarrierPhi epsilon A origin h clock.time x)
-              (hamiltonBarrierPsi kappa epsilon B origin clock.time) x U W) := by
+              (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin clock.time) x U W) := by
   obtain ⟨B0, hB0, hlower⟩ :=
     exists_hamiltonPerturbedHarnackQuadratic_slab_lower_bound
       (I := I) S hS hbuffer horiginStop.le hslab hreg hcomplete hC hcurv hR
@@ -3067,23 +3067,23 @@ private theorem exists_hamiltonPerturbedHarnackQuadratic_barrier_localization
             (mul_nonneg hepsilon.le (Real.exp_nonneg _))
         _ = hamiltonBarrierPhi epsilon A origin h clock.time x := rfl
     have hpsiLower : kappa * epsilon <=
-        hamiltonBarrierPsi kappa epsilon B origin clock.time := by
+        Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin clock.time := by
       calc
         kappa * epsilon = kappa * epsilon * 1 := by ring
         _ <= kappa * epsilon * Real.exp (B * (clock.time - origin)) :=
           mul_le_mul_of_nonneg_left hBexp (mul_pos hkappa hepsilon).le
-        _ = hamiltonBarrierPsi kappa epsilon B origin clock.time := rfl
+        _ = Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin clock.time := rfl
     have hpsi : 0 <
-        hamiltonBarrierPsi kappa epsilon B origin clock.time := by
-      unfold hamiltonBarrierPsi
+        Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin clock.time := by
+      unfold Analysis.Parabolic.exponentialBarrierPsi
       positivity
     have hcoefficient := hearlyCoefficient clock.elapsed
       (hamiltonBarrierPhi epsilon A origin h clock.time x)
-      (hamiltonBarrierPsi kappa epsilon B origin clock.time)
+      (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin clock.time)
       htau htauEta hphi hpsiLower
     have hQ := hlower clock htime x
       (hamiltonBarrierPhi epsilon A origin h clock.time x)
-      (hamiltonBarrierPsi kappa epsilon B origin clock.time) hpsi U W
+      (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin clock.time) hpsi U W
     exact hamiltonPerturbedHarnackQuadraticAt_pos_of_lower_bound
       (I := I) S clock x _ _ _ U W hpsi hcoefficient hne hQ
   · intro clock hclock ht x hxK U W hne
@@ -3113,15 +3113,15 @@ private theorem exists_hamiltonPerturbedHarnackQuadratic_barrier_localization
             (mul_le_mul_of_nonneg_left hAexp hepsilon.le) (le_trans zero_le_one (hh x))
         _ = hamiltonBarrierPhi epsilon A origin h clock.time x := rfl
     have hpsiLower : kappa * epsilon <=
-        hamiltonBarrierPsi kappa epsilon B origin clock.time := by
+        Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin clock.time := by
       calc
         kappa * epsilon = kappa * epsilon * 1 := by ring
         _ <= kappa * epsilon * Real.exp (B * (clock.time - origin)) :=
           mul_le_mul_of_nonneg_left hBexp (mul_pos hkappa hepsilon).le
-        _ = hamiltonBarrierPsi kappa epsilon B origin clock.time := rfl
+        _ = Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin clock.time := rfl
     have hpsi : 0 <
-        hamiltonBarrierPsi kappa epsilon B origin clock.time := by
-      unfold hamiltonBarrierPsi
+        Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin clock.time := by
+      unfold Analysis.Parabolic.exponentialBarrierPsi
       positivity
     have hcoefficient := hamilton_barrier_tail_coefficient_pos
       hB0 hn hkappa hepsilon (sub_pos.mpr horiginStop)
@@ -3129,7 +3129,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadratic_barrier_localization
         simpa only [threshold, n] using hxThreshold)
     have hQ := hlower clock htime x
       (hamiltonBarrierPhi epsilon A origin h clock.time x)
-      (hamiltonBarrierPsi kappa epsilon B origin clock.time) hpsi U W
+      (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin clock.time) hpsi U W
     exact hamiltonPerturbedHarnackQuadraticAt_pos_of_lower_bound
       (I := I) S clock x _ _ _ U W hpsi hcoefficient hne hQ
 
@@ -3804,7 +3804,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem hamiltonBarrierPsi_continuous
     {K : Set Real} (kappa epsilon B origin : Real) :
     Continuous (fun t : {t : Real // t ∈ K} =>
-      hamiltonBarrierPsi kappa epsilon B origin t.1) := by
+      Analysis.Parabolic.exponentialBarrierPsi kappa epsilon B origin t.1) := by
   have htime : Continuous (fun t : {t : Real // t ∈ K} =>
       t.1 - origin) := continuous_subtype_val.sub continuous_const
   exact continuous_const.mul
@@ -3937,7 +3937,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticAt_pos_on_connected_slab
               0 < hamiltonPerturbedHarnackQuadraticAt (I := I) S
                 ⟨origin, t, ht.1⟩
                 (hamiltonBarrierPhi epsilon barrierA origin h t x)
-                (hamiltonBarrierPsi kappa epsilon barrierB origin t) x U W := by
+                (Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin t) x U W := by
   obtain ⟨reactionK, reactionB, reactionC, hreactionK, _hreactionB,
       hreactionC, hReactionB, hReactionCphi, hReactionCpsiW,
       hReactionCpsiU, hderiv⟩ :=
@@ -3964,7 +3964,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticAt_pos_on_connected_slab
   refine ⟨h, barrierA, barrierB, kappa, epsilon0, hepsilon0, ?_⟩
   intro epsilon hepsilon
   have hpsi1 : ∀ t ∈ Set.Ioc origin stop,
-      hamiltonBarrierPsi kappa epsilon barrierB origin t ≤ 1 := by
+      Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin t ≤ 1 := by
     intro t ht
     have hexp : Real.exp (barrierB * (t - origin)) ≤
         Real.exp (barrierB * (stop - origin)) := by
@@ -3973,7 +3973,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticAt_pos_on_connected_slab
     have hfactor : 0 ≤ kappa * epsilon :=
       (mul_pos hkappa hepsilon.1).le
     calc
-      hamiltonBarrierPsi kappa epsilon barrierB origin t =
+      Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin t =
           kappa * epsilon * Real.exp (barrierB * (t - origin)) := rfl
       _ ≤ kappa * epsilon * Real.exp (barrierB * (stop - origin)) :=
         mul_le_mul_of_nonneg_left hexp hfactor
@@ -3991,7 +3991,7 @@ private theorem exists_hamiltonPerturbedHarnackQuadraticAt_pos_on_connected_slab
   let phi : Real → M → Real :=
     hamiltonBarrierPhi epsilon barrierA origin h
   let psi : Real → Real :=
-    hamiltonBarrierPsi kappa epsilon barrierB origin
+    Analysis.Parabolic.exponentialBarrierPsi kappa epsilon barrierB origin
   let gRef : SmoothRiemannianMetric I M := S.base.metric origin
   let L : Set (HarnackCarrierTotal (E := E) (I := I) (M := M)) :=
     {z | z.proj ∈ K ∧
@@ -4181,7 +4181,7 @@ private theorem hamiltonHarnackQuadraticAt_nonneg_on_connected_slab
       (fun n => hamiltonPerturbedHarnackQuadraticAt (I := I) S
         ⟨origin, t, ht.1⟩
         (hamiltonBarrierPhi (epsilon n) barrierA origin h t x)
-        (hamiltonBarrierPsi kappa (epsilon n) barrierB origin t) x U W)
+        (Analysis.Parabolic.exponentialBarrierPsi kappa (epsilon n) barrierB origin t) x U W)
       Filter.atTop (nhds q0) := by
     have hraw : Filter.Tendsto
         (fun n => q0 + epsilon n * coefficient) Filter.atTop (nhds q0) := by
@@ -4189,13 +4189,13 @@ private theorem hamiltonHarnackQuadraticAt_nonneg_on_connected_slab
         ((tendsto_const_nhds (x := q0)).add (hepsilon.mul_const coefficient))
     refine hraw.congr' (Filter.Eventually.of_forall fun n => ?_)
     simp only [hamiltonPerturbedHarnackQuadraticAt, hamiltonBarrierPhi,
-      hamiltonBarrierPsi, HarnackClock.elapsed, q0, coefficient]
+      Analysis.Parabolic.exponentialBarrierPsi, HarnackClock.elapsed, q0, coefficient]
     ring
   have hnonnegative : ∀ n : Nat, 0 ≤
       hamiltonPerturbedHarnackQuadraticAt (I := I) S
         ⟨origin, t, ht.1⟩
         (hamiltonBarrierPhi (epsilon n) barrierA origin h t x)
-        (hamiltonBarrierPsi kappa (epsilon n) barrierB origin t) x U W := by
+        (Analysis.Parabolic.exponentialBarrierPsi kappa (epsilon n) barrierB origin t) x U W := by
     intro n
     have hepsilonPos : 0 < epsilon n := by
       dsimp only [epsilon]

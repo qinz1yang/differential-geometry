@@ -22,11 +22,11 @@ variable {σ : CompactShape}
 def sphBlendThree (σ : CompactShape) (w δ : ℝ) (z : ℂ) : ℝ :=
   w * (2 * discAngle z / σ.θ₃ - 1) + w / δ * (σ.sphCanon 1 z - σ.sphCanon 0 z)
 
-def sphNuThree (σ : CompactShape) (w δ : ℝ) (z : ℂ) : ℝ := coneStep (-w) w (σ.sphBlendThree w δ z)
+def sphNuThree (σ : CompactShape) (w δ : ℝ) (z : ℂ) : ℝ := Analysis.Parabolic.Energy.timeCutoff (-w) w (σ.sphBlendThree w δ z)
 
 def sphAngleCornerThree (σ : CompactShape) (a b w δ : ℝ) (z : ℂ) : ℝ :=
-  (1 - coneStep a b ‖z‖) * (Real.pi - σ.p₃ * discAngle z) +
-    coneStep a b ‖z‖ * ((1 - σ.sphNuThree w δ z) * σ.sphAngleZeroAtThree z +
+  (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖z‖) * (Real.pi - σ.p₃ * discAngle z) +
+    Analysis.Parabolic.Energy.timeCutoff a b ‖z‖ * ((1 - σ.sphNuThree w δ z) * σ.sphAngleZeroAtThree z +
       σ.sphNuThree w δ z * σ.sphAngleOneAtThree z)
 
 def sphCornerThree (σ : CompactShape) (a b w δ : ℝ) (z : ℂ) : ℂ :=
@@ -77,7 +77,7 @@ theorem exists_hasDerivAt_sphNuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z
   obtain ⟨K₁, hK₁, hd₁⟩ := exists_hasDerivAt_canonF_sphCirc (a := 0) (b := σ.vertexOne) (z := z)
     (sphTau_pos hs 0).le (by simp) (by simp) hv1 hne1
   have hc : HasDerivAt (fun t => σ.sphCanon 1 (sphCirc 0 z t) - σ.sphCanon 0 (sphCirc 0 z t))
-      (σ.sphTTwoThree * σ.wallSide 0 z * K₂ + σ.sphTOneThree * σ.wallSide 1 z * K₁) 0 := by
+      (σ.sideTanTwo * σ.wallSide 0 z * K₂ + σ.sideTanOne * σ.wallSide 1 z * K₁) 0 := by
     have e : (fun t => σ.sphCanon 1 (sphCirc 0 z t) - σ.sphCanon 0 (sphCirc 0 z t)) =
         fun t => sphCanonF (σ.sphTau 1) ‖sphMoeb σ.vertexTwo (sphCirc 0 z t)‖ -
           sphCanonF (σ.sphTau 0) ‖sphMoeb σ.vertexOne (sphCirc 0 z t)‖ := by
@@ -88,8 +88,8 @@ theorem exists_hasDerivAt_sphNuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z
     rw [sphMoeb_zero, sphMoeb_zero, sphMoeb_zero, im_conj_vertexTwo_mul, im_conj_vertexOne_mul]
     ring
   have hB : HasDerivAt (fun t => σ.sphBlendThree w δ (sphCirc 0 z t))
-      (w * (2 * 1 / σ.θ₃) + w / δ * (σ.sphTTwoThree * σ.wallSide 0 z * K₂ +
-        σ.sphTOneThree * σ.wallSide 1 z * K₁)) 0 :=
+      (w * (2 * 1 / σ.θ₃) + w / δ * (σ.sideTanTwo * σ.wallSide 0 z * K₂ +
+        σ.sideTanOne * σ.wallSide 1 z * K₁)) 0 :=
     ((((hψd.const_mul 2).div_const σ.θ₃).sub_const 1).const_mul w).add (hc.const_mul (w / δ))
   have hN := (hasDerivAt_coneStep (-w) w (σ.sphBlendThree w δ (sphCirc 0 z 0))).comp (0 : ℝ) hB
   rw [sphCirc_zero (by simp)] at hN
@@ -109,7 +109,7 @@ theorem contDiffAt_sphAngleCornerThree (a b w δ : ℝ) {z : ℂ} (hz1 : z ∈ �
     (hpos1 : 0 < σ.sphModThree z + (σ.sphBridgeOne z).re)
     (hpos0 : 0 < σ.sphModThree z - (σ.sphBridgeZero z).re) :
     ContDiffAt ℝ ∞ (σ.sphAngleCornerThree a b w δ) z := by
-  have hτ : ContDiffAt ℝ ∞ (fun u : ℂ => coneStep a b ‖u‖) z :=
+  have hτ : ContDiffAt ℝ ∞ (fun u : ℂ => Analysis.Parabolic.Energy.timeCutoff a b ‖u‖) z :=
     (contDiff_coneStep a b).contDiffAt.comp z (contDiffAt_norm ℝ (ne_zero_of_domOne hz1))
   have hν : ContDiffAt ℝ ∞ (σ.sphNuThree w δ) z :=
     (contDiff_coneStep (-w) w).contDiffAt.comp z (contDiffAt_sphBlendThree hs w δ hψ
@@ -135,7 +135,7 @@ theorem exists_hasDerivAt_sphAngleCornerThree_circ {a b w δ : ℝ} (hw : 0 < w)
     (one_add_conj_vertexOne_ne_of_domOne hz1) (sphMoeb_vertexOne_ne_of_domOne hs hz1)
     (one_add_vertexTwo_ne_of_domZero hz0) (sphMoeb_vertexTwo_ne_of_domZero hz0) hside
   have hψd := hasDerivAt_sphPsiThree_sphCirc hψ
-  set τ₀ := coneStep a b ‖z‖ with hτ₀
+  set τ₀ := Analysis.Parabolic.Energy.timeCutoff a b ‖z‖ with hτ₀
   have hΘγ : HasDerivAt (fun t => σ.sphAngleCornerThree a b w δ (sphCirc 0 z t))
       ((1 - τ₀) * (0 - σ.p₃ * 1) + τ₀ * (((0 - ν') * σ.sphAngleZeroAtThree z +
         (1 - σ.sphNuThree w δ z) * d₀) + (ν' * σ.sphAngleOneAtThree z +
@@ -240,7 +240,7 @@ theorem sphCornerThree_eq_bridgeOne {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) 
   simp only [sub_self, zero_mul, one_mul, zero_add]
 
 theorem sphCornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
-    (h : coneStep a b ‖z‖ = 0 ∨
+    (h : Analysis.Parabolic.Energy.timeCutoff a b ‖z‖ = 0 ∨
       (σ.sphNuThree w δ z = 0 ∧ σ.sphNuThree w δ (σ.refl 0 z) = 0)) :
     σ.sphCornerThree a b w δ (σ.refl 0 z) = conj (σ.sphCornerThree a b w δ z) := by
   have hn : ‖σ.refl 0 z‖ = ‖z‖ := Complex.norm_conj z
@@ -257,7 +257,7 @@ theorem sphCornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
 
 theorem sphCornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.re)
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi)
-    (h : coneStep a b ‖z‖ = 0 ∨
+    (h : Analysis.Parabolic.Energy.timeCutoff a b ‖z‖ = 0 ∨
       (σ.sphNuThree w δ z = 1 ∧ σ.sphNuThree w δ (σ.refl 1 z) = 1)) :
     σ.sphCornerThree a b w δ (σ.refl 1 z) = conj (σ.sphCornerThree a b w δ z) := by
   have hn : ‖σ.refl 1 z‖ = ‖z‖ := norm_refl_one_sph z
@@ -269,7 +269,7 @@ theorem sphCornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + 
     · rw [h]
       linear_combination (-2) * hp
     · rw [h3, h4]
-      linear_combination (-2) * (1 - coneStep a b ‖z‖) * hp
+      linear_combination (-2) * (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖z‖) * hp
   rw [sphCornerThree, sphCornerThree, hn, hΘ, EuclidShape.conj_polar]
 
 end Spherical

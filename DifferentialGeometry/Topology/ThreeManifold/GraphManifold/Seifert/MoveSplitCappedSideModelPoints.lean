@@ -330,7 +330,7 @@ theorem cutMap_seamSide_ne_portSide (t : Bool) (τ τ' : Torus) :
     rw [he'] at h1
     rw [E.sidePiece_portSide h] at h2
     rw [E.sidePiece_seamSide] at h1
-    exact E.seamPiece_ne_hostPiece h (E.toTorus.eq_of_mem_piece' h1 h2)
+    exact E.seamPiece_ne_hostPiece h (E.toTorus.piece_eq_of_mem h1 h2)
   obtain ⟨k, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩ := E.toTorus.exists_seam_of_cutMap_sideCollar he hne
   · cases b
     · exact absurd h1 (by simp [seamSide])

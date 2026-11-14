@@ -239,12 +239,12 @@ theorem fibrePlug_product_cross_of_cutMap_eq (hn : E.toTorus.pairing.count = 1)
   have hb : ∃ τ : Torus, E.toTorus.sideCollar (E.seamSide j b) (τ, halfZero) =
       ((E.splitData h).ΘV q).val := by
     rcases E.toTorus.cutMap_eq_cases he with hxy | ⟨a, hleft | hright⟩
-    · have hvh := E.toTorus.eq_of_mem_piece' (hxy ▸ hx) hy
+    · have hvh := E.toTorus.piece_eq_of_mem (hxy ▸ hx) hy
       exact (E.seamPiece_ne_hostPiece h hvh).elim
     · rw [hi a] at hleft
       cases b
       · exact (E.seamPiece_ne_hostPiece h
-          (E.toTorus.eq_of_mem_piece' hx (E.toTorus.left_owned j hleft.1))).elim
+          (E.toTorus.piece_eq_of_mem hx (E.toTorus.left_owned j hleft.1))).elim
       · refine ⟨(E.toTorus.pairing.leftParam j).symm
           ⟨((E.splitData h).ΘV q).val, hleft.1⟩, ?_⟩
         change E.toTorus.pairing.leftCollar j
@@ -258,7 +258,7 @@ theorem fibrePlug_product_cross_of_cutMap_eq (hn : E.toTorus.pairing.count = 1)
           ((E.toTorus.pairing.rightParam j).symm ⟨_, hright.1⟩, halfZero) = _
         rw [E.toTorus.pairing.right_zero, Homeomorph.apply_symm_apply]
       · exact (E.seamPiece_ne_hostPiece h
-          (E.toTorus.eq_of_mem_piece' hx (E.toTorus.right_owned j hright.1))).elim
+          (E.toTorus.piece_eq_of_mem hx (E.toTorus.right_owned j hright.1))).elim
   obtain ⟨τ, hτ⟩ := hb
   have hpV : E.standardPort (E.seamPiece j b) h.1 0 =
       ⟨E.seamSide j b, E.sidePiece_seamSide j b⟩ := by

@@ -279,7 +279,7 @@ theorem loopFamilyVelocityExtensionProperty_of_localCover
       (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b) →
       (∀ t ∈ Icc a b, Topology.IsEmbedding (γ t)) →
       LoopFamilyVelocityExtensionLocalCover (I := I) γ a b) :
-    LoopFamilyVelocityExtensionProperty (I := I) (M := M) a b :=
+    CurveShortening.HasBoundaryIsotopyVelocityExtension (I := I) (M := M) a b :=
   fun γ hγ hi hemb => loopFamilyVelocityExtension_of_localCover (I := I) hγ (h γ hγ hi hemb)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty
@@ -310,7 +310,7 @@ theorem loopFamilyVelocityExtensionLocalCover_of_constantLoopFamily
 
 omit [CompleteSpace E] hBoundary hCompact hNonempty in
 theorem loopFamilyVelocityExtensionProperty_iff_localCover :
-    LoopFamilyVelocityExtensionProperty (I := I) (M := M) a b ↔
+    CurveShortening.HasBoundaryIsotopyVelocityExtension (I := I) (M := M) a b ↔
       ∀ γ : ℝ → ContinuousFreeLoop M,
         (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) →
         (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b) →

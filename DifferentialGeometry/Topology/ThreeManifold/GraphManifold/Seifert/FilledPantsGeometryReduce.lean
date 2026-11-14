@@ -379,7 +379,7 @@ theorem exists_foldRel_of_discTwo {y : ModelCoordinates} (hy : zOf y ∈ discTwo
   · exact Or.inl (mem_triangle_of_sector_two (zOf_im_pos _) (by linarith) hθpos hpol hβlo h1)
   · rw [← refl_zero_mem_domain_iff]
     refine Or.inl (mem_triangle_of_sector_two (β := 2 * σ.θ₂ - β) (σ.refl_im_pos (zOf_im_pos _) 0)
-      (by rw [refl_zero_re]; linarith) hθpos ?_ (by linarith) (by linarith))
+      (by rw [ConeShape.re_refl_zero]; linarith) hθpos ?_ (by linarith) (by linarith))
     rw [xi_refl_zero]
     exact polar_conj_rot hpol _
 
@@ -401,10 +401,10 @@ theorem mem_cases_of_main {w : ℂ} (hw : w ∈ mainSet D hθ₁ hθ₂) :
     · refine Or.inl (σ.mem_domain_iff.2 (Or.inr ⟨σ.refl_im_pos h0 0, fun i => ?_⟩))
       fin_cases i
       · change 0 ≤ (σ.refl 0 w).re
-        rw [refl_zero_re]
+        rw [ConeShape.re_refl_zero]
         linarith
       · change 0 ≤ σ.width - (σ.refl 0 w).re
-        rw [refl_zero_re]
+        rw [ConeShape.re_refl_zero]
         linarith
       · exact hw2'.le
   · have h' := h

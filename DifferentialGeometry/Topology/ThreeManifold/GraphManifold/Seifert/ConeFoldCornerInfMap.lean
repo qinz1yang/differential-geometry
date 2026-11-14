@@ -19,7 +19,7 @@ namespace ConeShape
 variable (σ : ConeShape)
 
 def angleInf (x₁ x₂ : ℝ) (z : ℂ) : ℝ :=
-  (1 - coneStep x₁ x₂ z.re) * σ.angleZeroInf z + coneStep x₁ x₂ z.re * σ.angleOneInf z
+  (1 - Analysis.Parabolic.Energy.timeCutoff x₁ x₂ z.re) * σ.angleZeroInf z + Analysis.Parabolic.Energy.timeCutoff x₁ x₂ z.re * σ.angleOneInf z
 
 def cornerInf (x₁ x₂ Y₁ Y₂ : ℝ) (z : ℂ) : ℂ :=
   (outerProfile σ.constK Y₁ Y₂ z.im : ℂ) * exp ((σ.angleInf x₁ x₂ z : ℂ) * I)
@@ -28,7 +28,7 @@ theorem domOne_im_pos {z : ℂ} (hz : z ∈ σ.domOne) : 0 < z.im := hz.1
 
 theorem contDiffAt_angleInf (x₁ x₂ : ℝ) {z : ℂ} (hz : z ∈ σ.domOne) :
     ContDiffAt ℝ ∞ (σ.angleInf x₁ x₂) z := by
-  have h1 : ContDiffAt ℝ ∞ (fun u : ℂ => coneStep x₁ x₂ u.re) z :=
+  have h1 : ContDiffAt ℝ ∞ (fun u : ℂ => Analysis.Parabolic.Energy.timeCutoff x₁ x₂ u.re) z :=
     (contDiff_coneStep x₁ x₂).contDiffAt.comp z reCLM.contDiff.contDiffAt
   exact ((contDiffAt_const.sub h1).mul (σ.contDiffAt_angleZeroInf hz.1)).add
     (h1.mul (σ.contDiffAt_angleOneInf hz))
@@ -37,8 +37,8 @@ theorem exists_hasDerivAt_angleInf {x₁ x₂ : ℝ} (hx : x₁ < x₂) {z : ℂ
     ∃ D : ℝ, 0 < D ∧ HasDerivAt (fun t : ℝ => σ.angleInf x₁ x₂ (z + t)) D 0 := by
   obtain ⟨a, ha, had⟩ := σ.exists_hasDerivAt_angleZeroInf hz.1
   obtain ⟨b, hb, hbd⟩ := σ.exists_hasDerivAt_angleOneInf hz
-  have hν : HasDerivAt (fun t : ℝ => coneStep x₁ x₂ (z + t).re)
-      (deriv (coneStep x₁ x₂) z.re) 0 := by
+  have hν : HasDerivAt (fun t : ℝ => Analysis.Parabolic.Energy.timeCutoff x₁ x₂ (z + t).re)
+      (deriv (Analysis.Parabolic.Energy.timeCutoff x₁ x₂) z.re) 0 := by
     have h := hasDerivAt_coneStep x₁ x₂ z.re
     have hl : HasDerivAt (fun t : ℝ => (z + t).re) 1 0 := by
       simpa using (hasDerivAt_id' (0 : ℝ)).const_add z.re
@@ -50,7 +50,7 @@ theorem exists_hasDerivAt_angleInf {x₁ x₂ : ℝ} (hx : x₁ < x₂) {z : ℂ
   have hm2 := σ.angleOneInf_mem hz
   have hc := convex_comb_pos (coneStep_nonneg x₁ x₂ (z + ((0 : ℝ) : ℂ)).re)
     (coneStep_le_one x₁ x₂ (z + ((0 : ℝ) : ℂ)).re) ha hb
-  have hd : 0 ≤ deriv (coneStep x₁ x₂) z.re * (σ.angleOneInf (z + ((0 : ℝ) : ℂ)) -
+  have hd : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff x₁ x₂) z.re * (σ.angleOneInf (z + ((0 : ℝ) : ℂ)) -
       σ.angleZeroInf (z + ((0 : ℝ) : ℂ))) := by
     apply mul_nonneg hN
     simp only [ofReal_zero, add_zero]

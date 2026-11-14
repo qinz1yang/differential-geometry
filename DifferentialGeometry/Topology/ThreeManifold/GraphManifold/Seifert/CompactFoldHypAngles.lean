@@ -37,27 +37,27 @@ theorem hasDerivAt_im_rot_circle (c φ : ℂ) :
   ring
 
 theorem hcirc_zero_left (z : ℂ) (t : ℝ) : hcirc 0 z t = z * exp ((t : ℂ) * I) := by
-  simp [hcirc, mobInv, mob]
+  simp [hcirc, mobInv, Complex.diskMoebius]
 
 theorem hasDerivAt_norm_mob_hcirc_coord {v z a u : ℂ} (hu : ‖u‖ = 1) (hv : ‖v‖ < 1)
-    (hz : ‖z‖ < 1) (ha : ‖a‖ < 1) (hne : mob a z ≠ 0) {s α : ℝ}
-    (hφ : u * mob v a = (s : ℂ) * exp ((α : ℂ) * I)) :
-    HasDerivAt (fun t : ℝ => ‖mob a (hcirc v z t)‖)
-      (s * (exp (-((α : ℂ) * I)) * (u * mob v z)).im *
-        ((1 - s ^ 2) * (1 - normSq (mob v z)) /
-          (normSq (1 - conj (mob v a) * mob v z) ^ 2 * ‖mob a z‖))) 0 := by
+    (hz : ‖z‖ < 1) (ha : ‖a‖ < 1) (hne : Complex.diskMoebius a z ≠ 0) {s α : ℝ}
+    (hφ : u * Complex.diskMoebius v a = (s : ℂ) * exp ((α : ℂ) * I)) :
+    HasDerivAt (fun t : ℝ => ‖Complex.diskMoebius a (hcirc v z t)‖)
+      (s * (exp (-((α : ℂ) * I)) * (u * Complex.diskMoebius v z)).im *
+        ((1 - s ^ 2) * (1 - normSq (Complex.diskMoebius v z)) /
+          (normSq (1 - conj (Complex.diskMoebius v a) * Complex.diskMoebius v z) ^ 2 * ‖Complex.diskMoebius a z‖))) 0 := by
   have h := hasDerivAt_norm_mob_hcirc hv hz ha hne
   have hcu : conj u * u = 1 := by
     rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, hu]
     norm_num
-  have hq : mob v a = conj u * ((s : ℂ) * exp ((α : ℂ) * I)) := by
+  have hq : Complex.diskMoebius v a = conj u * ((s : ℂ) * exp ((α : ℂ) * I)) := by
     rw [← hφ, ← mul_assoc, hcu, one_mul]
-  have e1 : conj (mob v a) * mob v z =
-      (s : ℂ) * (exp (-((α : ℂ) * I)) * (u * mob v z)) := by
+  have e1 : conj (Complex.diskMoebius v a) * Complex.diskMoebius v z =
+      (s : ℂ) * (exp (-((α : ℂ) * I)) * (u * Complex.diskMoebius v z)) := by
     rw [hq, map_mul, map_mul, Complex.conj_conj, Complex.conj_ofReal, ← Complex.exp_conj,
       map_mul, Complex.conj_ofReal, Complex.conj_I]
     ring_nf
-  have e2 : normSq (mob v a) = s ^ 2 := by
+  have e2 : normSq (Complex.diskMoebius v a) = s ^ 2 := by
     rw [hq, map_mul, map_mul, Complex.normSq_conj, Complex.normSq_eq_norm_sq u, hu,
       normSq_ofReal, Complex.normSq_eq_norm_sq (exp _), _root_.Complex.norm_exp_ofReal_mul_I]
     ring
@@ -92,12 +92,12 @@ def angleOneAtThree (z : ℂ) : ℝ :=
 def angleZeroAtThree (z : ℂ) : ℝ :=
   negHalfArg (modThree σ z) (bridgeZero σ z).re (bridgeZero σ z).im
 
-def gOne (z : ℂ) : ℝ := normSq (1 - conj σ.vertexOne * z) / (1 - sideOneThree σ ^ 2)
+def gOne (z : ℂ) : ℝ := normSq (1 - conj σ.vertexOne * z) / (1 - CompactShape.sideTanOne σ ^ 2)
 
-def gZero (z : ℂ) : ℝ := normSq (1 - σ.vertexTwo * z) / (1 - sideTwoThree σ ^ 2)
+def gZero (z : ℂ) : ℝ := normSq (1 - σ.vertexTwo * z) / (1 - CompactShape.sideTanTwo σ ^ 2)
 
 def gTwo (z : ℂ) : ℝ :=
-  normSq (1 - (sideOneTwo σ : ℂ) * σ.rotTwo z) / (1 - sideOneTwo σ ^ 2)
+  normSq (1 - (CompactShape.sphTOneTwo σ : ℂ) * σ.rotTwo z) / (1 - CompactShape.sphTOneTwo σ ^ 2)
 
 def vtx : Fin 3 → ℂ
   | 0 => σ.vertexOne
@@ -106,11 +106,11 @@ def vtx : Fin 3 → ℂ
 
 variable {σ}
 
-theorem hd_eq (j : Fin 3) (u : ℂ) : hd σ j u = ‖mob (vtx σ j) u‖ := by
+theorem hd_eq (j : Fin 3) (u : ℂ) : hd σ j u = ‖Complex.diskMoebius (vtx σ j) u‖ := by
   fin_cases j
   · rfl
   · rfl
-  · change ‖u‖ = ‖mob 0 u‖
+  · change ‖u‖ = ‖Complex.diskMoebius 0 u‖
     rw [mob_zero_left]
 
 section Hyp
@@ -127,11 +127,11 @@ theorem norm_vtx_lt_one (j : Fin 3) : ‖vtx σ j‖ < 1 := by
 
 theorem exists_hasDerivAt_canon_hcirc (j : Fin 3) {v z u : ℂ} (hu : ‖u‖ = 1) (hv : ‖v‖ < 1)
     (hz : ‖z‖ < 1) (hne : hd σ j z ≠ 0) {s α : ℝ} (hs0 : 0 < s)
-    (hφ : u * mob v (vtx σ j) = (s : ℂ) * exp ((α : ℂ) * I)) :
+    (hφ : u * Complex.diskMoebius v (vtx σ j) = (s : ℂ) * exp ((α : ℂ) * I)) :
     ∃ c : ℝ, 0 < c ∧ HasDerivAt (fun t => canon σ j (hcirc v z t))
-      ((exp (-((α : ℂ) * I)) * (u * mob v z)).im * c) 0 := by
+      ((exp (-((α : ℂ) * I)) * (u * Complex.diskMoebius v z)).im * c) 0 := by
   have ha := norm_vtx_lt_one h j
-  have hne' : mob (vtx σ j) z ≠ 0 := by
+  have hne' : Complex.diskMoebius (vtx σ j) z ≠ 0 := by
     rw [hd_eq] at hne
     exact norm_ne_zero_iff.1 hne
   have hdd := hasDerivAt_norm_mob_hcirc_coord hu hv hz ha hne' hφ
@@ -142,32 +142,32 @@ theorem exists_hasDerivAt_canon_hcirc (j : Fin 3) {v z u : ℂ} (hu : ‖u‖ = 
     rw [← h1, ← hφ, norm_mul, hu, one_mul]
     exact norm_mob_lt_one hv ha
   obtain ⟨t0, t1⟩ := tau_mem h j
-  have hd0 : ‖mob (vtx σ j) (hcirc v z 0)‖ = hd σ j z := by
+  have hd0 : ‖Complex.diskMoebius (vtx σ j) (hcirc v z 0)‖ = hd σ j z := by
     rw [hcirc_zero hv hz, hd_eq]
   have hd1 := hd_lt_one h j hz
   have hdn := hd_nonneg (σ := σ) j z
-  have hden : 1 - ‖mob (vtx σ j) (hcirc v z 0)‖ * tau σ j ≠ 0 := by
+  have hden : 1 - ‖Complex.diskMoebius (vtx σ j) (hcirc v z 0)‖ * tau σ j ≠ 0 := by
     rw [hd0]
     nlinarith
   have hc := hasDerivAt_canonForm hdd hden
   have hm := norm_mob_lt_one hv hz
-  have hm2 : 0 < 1 - normSq (mob v z) := by
+  have hm2 : 0 < 1 - normSq (Complex.diskMoebius v z) := by
     have := normSq_lt_one_of_norm_lt hm
     linarith
-  have hq : 1 - conj (mob v (vtx σ j)) * mob v z ≠ 0 :=
+  have hq : 1 - conj (Complex.diskMoebius v (vtx σ j)) * Complex.diskMoebius v z ≠ 0 :=
     one_sub_conj_mul_ne_zero (norm_mob_lt_one hv ha) hm
-  have hN : 0 < normSq (1 - conj (mob v (vtx σ j)) * mob v z) := normSq_pos.2 hq
-  have hmz : 0 < ‖mob (vtx σ j) z‖ := norm_pos_iff.2 hne'
+  have hN : 0 < normSq (1 - conj (Complex.diskMoebius v (vtx σ j)) * Complex.diskMoebius v z) := normSq_pos.2 hq
+  have hmz : 0 < ‖Complex.diskMoebius (vtx σ j) z‖ := norm_pos_iff.2 hne'
   refine ⟨(1 - tau σ j ^ 2) / (1 - hd σ j z * tau σ j) ^ 2 * s *
-    ((1 - s ^ 2) * (1 - normSq (mob v z)) /
-      (normSq (1 - conj (mob v (vtx σ j)) * mob v z) ^ 2 * ‖mob (vtx σ j) z‖)), ?_, ?_⟩
+    ((1 - s ^ 2) * (1 - normSq (Complex.diskMoebius v z)) /
+      (normSq (1 - conj (Complex.diskMoebius v (vtx σ j)) * Complex.diskMoebius v z) ^ 2 * ‖Complex.diskMoebius (vtx σ j) z‖)), ?_, ?_⟩
   · have a1 : 0 < 1 - tau σ j ^ 2 := by nlinarith
     have a2 : 0 < 1 - s ^ 2 := by nlinarith
     have a3 : 0 < 1 - hd σ j z * tau σ j := by nlinarith
     positivity
   · have e : (fun t => canon σ j (hcirc v z t)) = fun t =>
-        (‖mob (vtx σ j) (hcirc v z t)‖ - tau σ j) /
-          (1 - ‖mob (vtx σ j) (hcirc v z t)‖ * tau σ j) := by
+        (‖Complex.diskMoebius (vtx σ j) (hcirc v z t)‖ - tau σ j) /
+          (1 - ‖Complex.diskMoebius (vtx σ j) (hcirc v z t)‖ * tau σ j) := by
       funext t
       rw [canon, hd_eq]
     rw [e]
@@ -415,25 +415,25 @@ theorem gOne_pos {z : ℂ} (hz : ‖z‖ < 1) : 0 < gOne σ z := by
   have a := normSq_pos_of_ne (one_sub_conj_vertexOne_mul_ne_zero h hz)
   have b := sideOneThree_lt_one h
   have c := sideOneThree_pos h
-  have : 0 < 1 - sideOneThree σ ^ 2 := by nlinarith
+  have : 0 < 1 - CompactShape.sideTanOne σ ^ 2 := by nlinarith
   exact div_pos a this
 
 theorem gZero_pos {z : ℂ} (hz : ‖z‖ < 1) : 0 < gZero σ z := by
   have a := normSq_pos_of_ne (one_sub_vertexTwo_mul_ne_zero h hz)
   have b := sideTwoThree_lt_one h
   have c := sideTwoThree_pos h
-  have : 0 < 1 - sideTwoThree σ ^ 2 := by nlinarith
+  have : 0 < 1 - CompactShape.sideTanTwo σ ^ 2 := by nlinarith
   exact div_pos a this
 
 theorem one_sub_sideOneTwo_mul_rotTwo_ne_zero {z : ℂ} (hz : ‖z‖ < 1) :
-    1 - (sideOneTwo σ : ℂ) * σ.rotTwo z ≠ 0 :=
+    1 - (CompactShape.sphTOneTwo σ : ℂ) * σ.rotTwo z ≠ 0 :=
   Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero (sideOneTwo_pos h) (sideOneTwo_lt_one h) (norm_rotTwo_lt_one h hz)
 
 theorem gTwo_pos {z : ℂ} (hz : ‖z‖ < 1) : 0 < gTwo σ z := by
   have a := normSq_pos_of_ne (one_sub_sideOneTwo_mul_rotTwo_ne_zero h hz)
   have b := sideOneTwo_lt_one h
   have c := sideOneTwo_pos h
-  have : 0 < 1 - sideOneTwo σ ^ 2 := by nlinarith
+  have : 0 < 1 - CompactShape.sphTOneTwo σ ^ 2 := by nlinarith
   exact div_pos a this
 
 theorem wallSide_one_eq_g {z : ℂ} (hz : ‖z‖ < 1) :
@@ -441,7 +441,7 @@ theorem wallSide_one_eq_g {z : ℂ} (hz : ‖z‖ < 1) :
   have e := rotOne_im_mul_normSq h hz
   have b := sideOneThree_lt_one h
   have c := sideOneThree_pos h
-  have : 1 - sideOneThree σ ^ 2 ≠ 0 := by nlinarith
+  have : 1 - CompactShape.sideTanOne σ ^ 2 ≠ 0 := by nlinarith
   rw [gOne, ← mul_div_assoc, e]
   field_simp
 
@@ -450,7 +450,7 @@ theorem wallSide_zero_eq_g (z : ℂ) :
   have e := rotTwo_rot_im_mul_normSq h z
   have b := sideTwoThree_lt_one h
   have c := sideTwoThree_pos h
-  have : 1 - sideTwoThree σ ^ 2 ≠ 0 := by nlinarith
+  have : 1 - CompactShape.sideTanTwo σ ^ 2 ≠ 0 := by nlinarith
   rw [gZero, neg_mul, ← mul_div_assoc, e]
   field_simp
 
@@ -459,7 +459,7 @@ theorem sideTwo_eq_g {z : ℂ} (hz : ‖z‖ < 1) :
   have e := rotOne_rot_im_mul_normSq h hz
   have b := sideOneTwo_lt_one h
   have c := sideOneTwo_pos h
-  have : 1 - sideOneTwo σ ^ 2 ≠ 0 := by nlinarith
+  have : 1 - CompactShape.sphTOneTwo σ ^ 2 ≠ 0 := by nlinarith
   rw [gTwo, neg_mul, ← mul_div_assoc, e, sideTwo]
   field_simp
 

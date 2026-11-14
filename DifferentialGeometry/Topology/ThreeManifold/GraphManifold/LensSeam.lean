@@ -91,7 +91,7 @@ namespace TwistedCover
 variable {p : ℕ} [NeZero p] {e : ℤ} {W : Type} [TopologicalSpace W]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) W] (T : TwistedCover p e W)
 
-def seamMap (y : Torus × ℝ) : W := T.cover (twistSeamPoint e y (circleRootOf p y.1.2))
+def seamMap (y : Torus × ℝ) : W := T.cover (twistSeamPoint e y (Circle.circleRootOf p y.1.2))
 
 def seamInv : W → Torus × ℝ := T.descend (twistSeamInv p e)
 
@@ -113,13 +113,13 @@ theorem seamMap_eq_cover {y : Torus × ℝ} {v : Circle} (hv : v ^ p = y.1.2) :
 theorem seamInv_seamMap {y : Torus × ℝ} (hy : y ∈ signedCollarSource) :
     T.seamInv (T.seamMap y) = y := by
   obtain ⟨⟨a, b⟩, s⟩ := y
-  have hmem : ((a * circleRootOf p b ^ e, circleRootOf p b), s) ∈ cliffordSeam.{0}.source := hy
-  have hl : cliffordSeamInv (cliffordSeamMap ((a * circleRootOf p b ^ e, circleRootOf p b), s)) =
-      ((a * circleRootOf p b ^ e, circleRootOf p b), s) := cliffordSeam.{0}.left_inv hmem
-  have hx : cliffordSeamMap ((a * circleRootOf p b ^ e, circleRootOf p b), s) ∈
+  have hmem : ((a * Circle.circleRootOf p b ^ e, Circle.circleRootOf p b), s) ∈ cliffordSeam.{0}.source := hy
+  have hl : cliffordSeamInv (cliffordSeamMap ((a * Circle.circleRootOf p b ^ e, Circle.circleRootOf p b), s)) =
+      ((a * Circle.circleRootOf p b ^ e, Circle.circleRootOf p b), s) := cliffordSeam.{0}.left_inv hmem
+  have hx : cliffordSeamMap ((a * Circle.circleRootOf p b ^ e, Circle.circleRootOf p b), s) ∈
       cliffordSeamTarget := cliffordSeam.{0}.map_source hmem
   have hpt : T.seamMap ((a, b), s) =
-      T.cover (cliffordSeamMap ((a * circleRootOf p b ^ e, circleRootOf p b), s)) := rfl
+      T.cover (cliffordSeamMap ((a * Circle.circleRootOf p b ^ e, Circle.circleRootOf p b), s)) := rfl
   rw [hpt, seamInv_cover T hx.1 hx.2, twistSeamInv]
   simp only [cliffordSeamInv, Prod.mk.injEq] at hl
   obtain ⟨⟨h1, h2⟩, h3⟩ := hl
@@ -307,21 +307,21 @@ theorem pieceDiffeo_torusPoint (t : Torus) :
     (T.pieceDiffeo (T.torusPoint t)).1.down.val = t.1 ∧
       (T.pieceDiffeo (T.torusPoint t)).2 = t.2 := by
   have hval : (T.torusPoint t).val =
-      T.cover (cliffordSeamMap ((t.1 * circleRootOf p t.2 ^ e, circleRootOf p t.2), 0)) :=
+      T.cover (cliffordSeamMap ((t.1 * Circle.circleRootOf p t.2 ^ e, Circle.circleRootOf p t.2), 0)) :=
     T.torusPoint_val t
-  have hmem : ((t.1 * circleRootOf p t.2 ^ e, circleRootOf p t.2), (0 : ℝ)) ∈
+  have hmem : ((t.1 * Circle.circleRootOf p t.2 ^ e, Circle.circleRootOf p t.2), (0 : ℝ)) ∈
       cliffordSeam.{0}.source := zero_mem_signedCollarSource _
-  have hl : cliffordSeamInv (cliffordSeamMap ((t.1 * circleRootOf p t.2 ^ e,
-      circleRootOf p t.2), 0)) = ((t.1 * circleRootOf p t.2 ^ e, circleRootOf p t.2), 0) :=
+  have hl : cliffordSeamInv (cliffordSeamMap ((t.1 * Circle.circleRootOf p t.2 ^ e,
+      Circle.circleRootOf p t.2), 0)) = ((t.1 * Circle.circleRootOf p t.2 ^ e, Circle.circleRootOf p t.2), 0) :=
     cliffordSeam.{0}.left_inv hmem
   simp only [cliffordSeamInv, Prod.mk.injEq] at hl
   obtain ⟨⟨-, h2⟩, -⟩ := hl
   have hne : sphereSecond (cliffordSeamMap.{0}
-      ((t.1 * circleRootOf p t.2 ^ e, circleRootOf p t.2), 0)) ≠ 0 :=
+      ((t.1 * Circle.circleRootOf p t.2 ^ e, Circle.circleRootOf p t.2), 0)) ≠ 0 :=
     (cliffordSeam.{0}.map_source hmem).2
   constructor
   · change T.discValue (T.torusPoint t).val = t.1
-    have hsf : (√2 : ℝ) * seamFirst (((t.1 * circleRootOf p t.2 ^ e, circleRootOf p t.2),
+    have hsf : (√2 : ℝ) * seamFirst (((t.1 * Circle.circleRootOf p t.2 ^ e, Circle.circleRootOf p t.2),
         (0 : ℝ)) : Torus × ℝ).2 = 1 := sqrt_two_mul_seamFirst_zero'
     rw [hval, T.discValue_cover hne, twistDiscValue, h2, sphereFirst_cliffordSeamMap, smul_smul,
       hsf, one_smul, Circle.coe_mul, mul_left_comm, circle_zpow_neg_mul_cancel, mul_one]

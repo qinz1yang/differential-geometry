@@ -24,12 +24,12 @@ theorem isOpen_pairDom {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) : IsOpen (pairDom t
   have hne : 1 - conj (t : ℂ) * W ≠ 0 := by
     rw [Complex.conj_ofReal]
     exact Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW1
-  have cm : ContinuousAt (fun u : ℂ => ‖mob (t : ℂ) u‖) W :=
+  have cm : ContinuousAt (fun u : ℂ => ‖Complex.diskMoebius (t : ℂ) u‖) W :=
     (contDiffAt_mob hne).continuousAt.norm
   have c1 : ContinuousAt (fun u : ℂ => ‖u‖) W := continuous_norm.continuousAt
   have c2 : ContinuousAt (fun u : ℂ => ‖u‖ + u.re) W :=
     (continuous_norm.add Complex.continuous_re).continuousAt
-  have c3 : ContinuousAt (fun u : ℂ => ‖mob (t : ℂ) u‖ * (1 - t * u.re) + t - u.re) W :=
+  have c3 : ContinuousAt (fun u : ℂ => ‖Complex.diskMoebius (t : ℂ) u‖ * (1 - t * u.re) + t - u.re) W :=
     ((cm.mul (continuous_const.sub (continuous_const.mul
       Complex.continuous_re)).continuousAt).add continuousAt_const).sub
       Complex.continuous_re.continuousAt
@@ -44,11 +44,11 @@ theorem ne_zero_of_mem_pairDom {t : ℝ} {W : ℂ} (hW : W ∈ pairDom t) : W �
   simp at this
 
 theorem mob_ne_zero_of_mem_pairDom {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ}
-    (hW : W ∈ pairDom t) : mob (t : ℂ) W ≠ 0 := by
+    (hW : W ∈ pairDom t) : Complex.diskMoebius (t : ℂ) W ≠ 0 := by
   intro h0
   have h2 := hW.2.2
   have hW0 : W = (t : ℂ) := by
-    rw [mob, div_eq_zero_iff] at h0
+    rw [Complex.diskMoebius, div_eq_zero_iff] at h0
     rcases h0 with h0 | h0
     · exact sub_eq_zero.1 h0
     · rw [Complex.conj_ofReal] at h0
@@ -70,10 +70,10 @@ theorem contDiffAt_pairCof {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < 
   have hD : 0 < 1 - t * W.re := by nlinarith
   have hN : 0 < (1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2 := by positivity
   have hr : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u‖) W := contDiffAt_norm ℝ hW0
-  have hm : ContDiffAt ℝ ∞ (fun u : ℂ => ‖mob (t : ℂ) u‖) W := (contDiffAt_mob hne).norm ℝ hm0
+  have hm : ContDiffAt ℝ ∞ (fun u : ℂ => ‖Complex.diskMoebius (t : ℂ) u‖) W := (contDiffAt_mob hne).norm ℝ hm0
   have hX : ContDiffAt ℝ ∞ (fun u : ℂ => u.re) W := reCLM.contDiff.contDiffAt
   have hY : ContDiffAt ℝ ∞ (fun u : ℂ => u.im) W := imCLM.contDiff.contDiffAt
-  have hB : ContDiffAt ℝ ∞ (fun u : ℂ => bracketCof t u.re u.im ‖u‖ ‖mob (t : ℂ) u‖) W := by
+  have hB : ContDiffAt ℝ ∞ (fun u : ℂ => bracketCof t u.re u.im ‖u‖ ‖Complex.diskMoebius (t : ℂ) u‖) W := by
     unfold bracketCof
     refine ((contDiffAt_const.sub (contDiffAt_const.mul hm)).div (hr.add hX) h1.ne').add
       ((contDiffAt_const.mul ((contDiffAt_const.sub (contDiffAt_const.mul hX)).add
@@ -82,9 +82,9 @@ theorem contDiffAt_pairCof {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < 
         (((hm.mul (contDiffAt_const.sub (contDiffAt_const.mul hX))).add contDiffAt_const).sub
           hX)) (mul_pos hN h2).ne')
   have e1 : 0 < 1 - ‖W‖ * a := by nlinarith [norm_nonneg W]
-  have e2 : 0 < 1 - ‖mob (t : ℂ) W‖ * b := by nlinarith [norm_nonneg (mob (t : ℂ) W)]
+  have e2 : 0 < 1 - ‖Complex.diskMoebius (t : ℂ) W‖ * b := by nlinarith [norm_nonneg (Complex.diskMoebius (t : ℂ) W)]
   have hF : ContDiffAt ℝ ∞
-      (fun u : ℂ => (1 + a * b) / ((1 - ‖u‖ * a) * (1 - ‖mob (t : ℂ) u‖ * b))) W :=
+      (fun u : ℂ => (1 + a * b) / ((1 - ‖u‖ * a) * (1 - ‖Complex.diskMoebius (t : ℂ) u‖ * b))) W :=
     contDiffAt_const.div ((contDiffAt_const.sub (hr.mul contDiffAt_const)).mul
       (contDiffAt_const.sub (hm.mul contDiffAt_const))) (mul_pos e1 e2).ne'
   exact hF.mul hB
@@ -103,7 +103,7 @@ def modThree (z : ℂ) : ℝ := 3 - compactProfileSlope * canon σ 2 z
 
 def sideTwo (z : ℂ) : ℝ := (σ.rotTwo z).im
 
-def cofTwo (z : ℂ) : ℝ := pairCof (sideOneTwo σ) (tauTwo σ) (tauOne σ) (σ.rotTwo z)
+def cofTwo (z : ℂ) : ℝ := pairCof (CompactShape.sphTOneTwo σ) (tauTwo σ) (tauOne σ) (σ.rotTwo z)
 
 def cofBridgeOne (z : ℂ) : ℝ :=
   ((modThree σ z + modOne σ z) ^ 2 - 9 / 4) * (3 / 2 + modThree σ z - modOne σ z) *
@@ -447,7 +447,7 @@ theorem contDiffAt_canon (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (hne : hd σ j
   exact (hc.sub contDiffAt_const).div (contDiffAt_const.sub (hc.mul contDiffAt_const)) hD.ne'
 
 theorem contDiffAt_rotTwo {z : ℂ} (hz : ‖z‖ < 1) : ContDiffAt ℝ ∞ σ.rotTwo z := by
-  have e : σ.rotTwo = fun u => -exp ((σ.θ₂ : ℂ) * I) * mob σ.vertexTwo u :=
+  have e : σ.rotTwo = fun u => -exp ((σ.θ₂ : ℂ) * I) * Complex.diskMoebius σ.vertexTwo u :=
     funext (rotTwo_eq_mul_mob h)
   rw [e]
   exact contDiffAt_const.mul (contDiffAt_mob (one_sub_conj_mul_ne_zero
@@ -479,7 +479,7 @@ theorem hd_ne_zero_of_domOneThree {z : ℂ} (hz : z ∈ domOneThree σ) :
   · change ‖z‖ ≠ 0
     rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.norm_exp_neg_mul_sph]
     exact norm_ne_zero_iff.2 a
-  · change ‖mob σ.vertexOne z‖ ≠ 0
+  · change ‖Complex.diskMoebius σ.vertexOne z‖ ≠ 0
     rw [norm_mob_vertexOne_eq]
     exact norm_ne_zero_iff.2 b
 
@@ -488,10 +488,10 @@ theorem hd_ne_zero_of_domOneTwo {z : ℂ} (hz : z ∈ domOneTwo σ) :
   have a := ne_zero_of_mem_pairDom hz.2
   have b := mob_ne_zero_of_mem_pairDom (sideOneTwo_pos h) (sideOneTwo_lt_one h) hz.2
   refine ⟨?_, ?_⟩
-  · change ‖mob σ.vertexTwo z‖ ≠ 0
+  · change ‖Complex.diskMoebius σ.vertexTwo z‖ ≠ 0
     rw [← norm_rotTwo h]
     exact norm_ne_zero_iff.2 a
-  · change ‖mob σ.vertexOne z‖ ≠ 0
+  · change ‖Complex.diskMoebius σ.vertexOne z‖ ≠ 0
     have h1 := norm_disc_vertexOne_eq h hz.1
     rw [CompactShape.disc_eq_mob h] at h1
     rw [h1]

@@ -2587,21 +2587,21 @@ private theorem daTrans_pair_lip
   have htrans :
       RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient (I := I) (M := M) g gT T -
           RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient (I := I) (M := M) g gU U =
-        V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation - V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by
+        V Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation - V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by
     simp only [RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient, V]
     abel
   rw [htrans]
   calc
     secondOrderCoefficientJetNormSq (I := I) (M := M) g
-        (V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation - V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap) ≤
+        (V Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation - V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap) ≤
       2 * (secondOrderCoefficientJetNormSq (I := I) (M := M) g
-          (V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) +
+          (V Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation) +
         secondOrderCoefficientJetNormSq (I := I) (M := M) g
           (V RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)) :=
       jet3_sub_c2 (I := I) (M := M) g _ _
     _ ≤ 2 * ((K * N) ^ 2 + (K * N) ^ 2) :=
       mul_le_mul_of_nonneg_left
-        (add_le_add (hV RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation)
+        (add_le_add (hV Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
           (hV RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)) (by norm_num)
     _ = (C * N) ^ 2 := by
       dsimp only [C]
@@ -2898,7 +2898,7 @@ private theorem connLow_pair
   let K : SmoothCcTensor g 3 3 :=
     koszulOpC2 (I := I) (M := M) g
   let P : SmoothCcTensor g 3 3 :=
-    permCoeff (I := I) (M := M) g RicciDeTurckLowOrder.connectionDifferenceLowOrderPermutation
+    permCoeff (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation
   let JK : ℝ := secondOrderCoefficientJetNormSq (I := I) (M := M) g K
   let JP : ℝ := secondOrderCoefficientJetNormSq (I := I) (M := M) g P
   let AK : ℝ := Real.sqrt JK
@@ -2987,7 +2987,7 @@ private theorem connLow_bdd
   let K : SmoothCcTensor g 3 3 :=
     koszulOpC2 (I := I) (M := M) g
   let P : SmoothCcTensor g 3 3 :=
-    permCoeff (I := I) (M := M) g RicciDeTurckLowOrder.connectionDifferenceLowOrderPermutation
+    permCoeff (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation
   let JK : ℝ := secondOrderCoefficientJetNormSq (I := I) (M := M) g K
   let JP : ℝ := secondOrderCoefficientJetNormSq (I := I) (M := M) g P
   let AK : ℝ := Real.sqrt JK
@@ -3059,7 +3059,7 @@ private theorem dagTop_pair
   obtain ⟨Ca, hCa, happ⟩ :=
     operator_field_composition_h2_h2_to_h2_bound (I := I) (M := M) hDim g 4 4 4
   let P : SmoothCcTensor g 4 4 :=
-    permCoeff (I := I) (M := M) g RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation
+    permCoeff (I := I) (M := M) g Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
   let JP : ℝ := secondOrderCoefficientJetNormSq (I := I) (M := M) g P
   let AP : ℝ := Real.sqrt JP
   let C : ℝ := Ca * AP * (3 * Cc)
@@ -3141,7 +3141,7 @@ private theorem dagTop_bdd
   obtain ⟨Ca, hCa, happ⟩ :=
     operator_field_composition_h2_h2_to_h2_bound (I := I) (M := M) hDim g 4 4 4
   let P : SmoothCcTensor g 4 4 :=
-    permCoeff (I := I) (M := M) g RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation
+    permCoeff (I := I) (M := M) g Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
   let JP : ℝ := secondOrderCoefficientJetNormSq (I := I) (M := M) g P
   let AP : ℝ := Real.sqrt JP
   let B : ℝ := Ca * AP * (3 * Bc)

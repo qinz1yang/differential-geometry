@@ -364,7 +364,7 @@ private theorem exists_connectionDifferenceLowOrderOperator_covariantJetNormSq_t
       (koszulPermutationCoefficient (I := I) (M := M) g)
   obtain ⟨CP, hCP, hleft⟩ :=
     exists_covariantJetNormSq_three_operatorFieldComposition_fixed_left_bound (I := I) (M := M) hDim g 3 3 3
-      (permCoeff (I := I) (M := M) g RicciDeTurckLowOrder.connectionDifferenceLowOrderPermutation)
+      (permCoeff (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation)
   let Z : ℝ := CP * CK
   let C : ℝ := Real.sqrt Z
   let B : ℝ → ℝ := fun R => C * (3 * BF R)
@@ -386,7 +386,7 @@ private theorem exists_connectionDifferenceLowOrderOperator_covariantJetNormSq_t
   let K : SmoothCcTensor g 3 3 :=
     koszulPermutationCoefficient (I := I) (M := M) g
   let P : SmoothCcTensor g 3 3 :=
-    permCoeff (I := I) (M := M) g RicciDeTurckLowOrder.connectionDifferenceLowOrderPermutation
+    permCoeff (I := I) (M := M) g Geometry.Connection.connectionDifferenceLowOrderPermutation
   let Mid : SmoothCcTensor g 3 3 :=
     ccOperatorFieldComp (I := I) (M := M) g 3 3 3 D K
   let Q : ℝ := D3 + D2 + A * D2
@@ -514,7 +514,7 @@ theorem exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_tame_diff
   obtain ⟨Ca, hCa, happ⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 3 4 4
   let P : SmoothCcTensor g 4 4 :=
-    permCoeff (I := I) (M := M) g RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation
+    permCoeff (I := I) (M := M) g Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
   let L : ℝ := Ca * covariantJetNormSq (I := I) (M := M) g 2 P
   let C : ℝ := Real.sqrt L
   let B : ℝ → ℝ := fun R => C * BC R

@@ -263,7 +263,7 @@ private theorem prefix_deriv_selection_guarded_A6K {ε₀ : ℝ}
   have hvIJ : vI ≤ vJ := hv'v.le
   have hvIa : aSeed ≤ vI := ha
   have hactJ : K.toHistory.activeStage vJ = j'.castSucc :=
-    K.toHistory.activeStage_eq_of_slab j' vJ hv1.le hv2
+    K.toHistory.activeStage_eq_of_mem_slab j' vJ hv1.le hv2
   have hik : i.val < (K.prefixAt j'.castSucc).eventCount := Fin.lt_def.mp hij
   let ip : Fin (K.prefixAt j'.castSucc).eventCount := ⟨i.val, hik⟩
   have hfi : first.val < (K.prefixAt j'.castSucc).eventCount + 1 :=

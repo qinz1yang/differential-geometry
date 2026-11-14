@@ -297,7 +297,7 @@ variable [hBoundary : I.Boundaryless] [hCompact : CompactSpace M] [hNonempty : N
 
 omit hBoundary hCompact hNonempty in
 theorem loopFamilyVelocityExtension_exists (a b : ℝ) :
-    LoopFamilyVelocityExtensionProperty (I := I) (M := M) a b :=
+    CurveShortening.HasBoundaryIsotopyVelocityExtension (I := I) (M := M) a b :=
   fun _ hγ hi hemb => loopFamilyVelocityExtension_of_smoothOn (I := I) hγ hi hemb
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

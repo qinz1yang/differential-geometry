@@ -25,11 +25,11 @@ namespace CompactShape
 
 variable {σ : CompactShape}
 
-def sphLensSwitch (σ : CompactShape) (β β' : ℝ) (z : ℂ) : ℝ := coneStep β β' (σ.sphSideTwo z)
+def sphLensSwitch (σ : CompactShape) (β β' : ℝ) (z : ℂ) : ℝ := Analysis.Parabolic.Energy.timeCutoff β β' (σ.sphSideTwo z)
 
 def sphAngleCornerOne (σ : CompactShape) (a b β β' : ℝ) (z : ℂ) : ℝ :=
-  (1 - coneStep a b ‖σ.rotOne z‖) * (σ.p₁ * σ.sphPsiOne z) +
-    coneStep a b ‖σ.rotOne z‖ * (σ.sphLensSwitch β β' z * σ.sphAngleOneAtOne z +
+  (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotOne z‖) * (σ.p₁ * σ.sphPsiOne z) +
+    Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotOne z‖ * (σ.sphLensSwitch β β' z * σ.sphAngleOneAtOne z +
       (1 - σ.sphLensSwitch β β' z) * σ.sphAngleTwoAtOne z)
 
 def sphCornerOne (σ : CompactShape) (a b β β' : ℝ) (z : ℂ) : ℂ :=
@@ -183,7 +183,7 @@ theorem contDiffAt_sphAngleCornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ �
     (hpos2 : 0 < σ.sphModOne z - ((σ.sphBridgeTwo z).re - 3 / 2)) :
     ContDiffAt ℝ ∞ (σ.sphAngleCornerOne a b β β') z := by
   have hv1 : 1 + conj σ.vertexOne * z ≠ 0 := hz2.2.1
-  have hτ : ContDiffAt ℝ ∞ (fun u => coneStep a b ‖σ.rotOne u‖) z :=
+  have hτ : ContDiffAt ℝ ∞ (fun u => Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotOne u‖) z :=
     (contDiff_coneStep a b).contDiffAt.comp z
       (contDiffAt_norm_rotOne hs hv1 (rotOne_ne_zero_of_domOne hs hz1))
   have hsw := contDiffAt_sphLensSwitch hs β β' hz2.1
@@ -235,14 +235,14 @@ theorem exists_hasDerivAt_sphAngleCornerOne_circ {a b β β' : ℝ} (hβ : β < 
   have hψd := hasDerivAt_sphPsiOne_sphCirc hs hv1 hψ
   have hY := hasDerivAt_sphSideTwo_sphCircOne hs hv1 hv2 hζ
   have hsw : HasDerivAt (fun t => σ.sphLensSwitch β β' (sphCirc σ.vertexOne z t))
-      (deriv (coneStep β β') (σ.sphSideTwo z) *
+      (deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) *
         (((σ.rotTwo z - σ.sphTOneTwo) * (1 + σ.sphTOneTwo * σ.rotTwo z)).re /
           (1 + σ.sphTOneTwo ^ 2))) 0 := by
     have h := (hasDerivAt_coneStep β β' (σ.sphSideTwo (sphCirc σ.vertexOne z 0))).comp
       (0 : ℝ) hY
     rw [sphCirc_zero hv1] at h
     exact h
-  have hsw' : deriv (coneStep β β') (σ.sphSideTwo z) *
+  have hsw' : deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) *
       (((σ.rotTwo z - σ.sphTOneTwo) * (1 + σ.sphTOneTwo * σ.rotTwo z)).re /
         (1 + σ.sphTOneTwo ^ 2)) ≤ 0 := by
     apply EuclidShape.lensSwitch_deriv_nonpos hβ
@@ -251,8 +251,8 @@ theorem exists_hasDerivAt_sphAngleCornerOne_circ {a b β β' : ℝ} (hβ : β < 
       exact div_nonpos_of_nonpos_of_nonneg h (by positivity)
     · exact Or.inr (Or.inl h)
     · exact Or.inr (Or.inr h)
-  set τ₀ := coneStep a b ‖σ.rotOne z‖ with hτ₀
-  set sw' := deriv (coneStep β β') (σ.sphSideTwo z) *
+  set τ₀ := Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotOne z‖ with hτ₀
+  set sw' := deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) *
     (((σ.rotTwo z - σ.sphTOneTwo) * (1 + σ.sphTOneTwo * σ.rotTwo z)).re / (1 + σ.sphTOneTwo ^ 2))
   have hΘγ : HasDerivAt (fun t => σ.sphAngleCornerOne a b β β' (sphCirc σ.vertexOne z t))
       ((1 - τ₀) * (σ.p₁ * 1) + τ₀ * ((sw' * σ.sphAngleOneAtOne z + σ.sphLensSwitch β β' z * d₁) +
@@ -360,7 +360,7 @@ omit hs in
 theorem sphCornerOne_eq_apex {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
     (hd : ‖σ.rotOne z‖ ≤ a) (hψ : σ.rotOne z = 0 ∨ 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
     σ.sphCornerOne a b β β' z = 3 / 2 + σ.rotOne z ^ σ.p₁ / 2 := by
-  have hτ : coneStep a b ‖σ.rotOne z‖ = 0 := coneStep_eq_zero hab hd
+  have hτ : Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotOne z‖ = 0 := coneStep_eq_zero hab hd
   have hp : σ.p₁ ≠ 0 := by have := σ.two_le_p₁; omega
   rcases hψ with h | h
   · simp only [sphCornerOne, sphInnerRadial, h, norm_zero]
@@ -392,7 +392,7 @@ theorem sphCornerOne_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < �
   simp only [sub_self, zero_mul, one_mul, zero_add, sub_zero, zero_div]
 
 theorem sphCornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
-    (h : coneStep a b ‖σ.rotOne z‖ = 0 ∨
+    (h : Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotOne z‖ = 0 ∨
       (σ.sphLensSwitch β β' z = 1 ∧ σ.sphLensSwitch β β' (σ.refl 1 z) = 1)) :
     σ.sphCornerOne a b β β' (σ.refl 1 z) = conj (σ.sphCornerOne a b β β' z) := by
   have hn : ‖σ.rotOne (σ.refl 1 z)‖ = ‖σ.rotOne z‖ := by
@@ -417,7 +417,7 @@ theorem sphPsiOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) (hv1 : 1 + conj
 theorem sphCornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (hv1 : 1 + conj σ.vertexOne * z ≠ 0) (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (h1 : -Real.pi < 2 * σ.θ₁ - σ.sphPsiOne z) (h2 : 2 * σ.θ₁ - σ.sphPsiOne z < Real.pi)
-    (h : coneStep a b ‖σ.rotOne z‖ = 0 ∨
+    (h : Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotOne z‖ = 0 ∨
       (σ.sphLensSwitch β β' z = 0 ∧ σ.sphLensSwitch β β' (σ.refl 2 z) = 0)) :
     σ.sphCornerOne a b β β' (σ.refl 2 z) = conj (σ.sphCornerOne a b β β' z) := by
   have hn : ‖σ.rotOne (σ.refl 2 z)‖ = ‖σ.rotOne z‖ := by
@@ -432,7 +432,7 @@ theorem sphCornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflCh
     · rw [h]
       linear_combination 2 * hp
     · rw [h3, h4]
-      linear_combination 2 * (1 - coneStep a b ‖σ.rotOne z‖) * hp
+      linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotOne z‖) * hp
   rw [sphCornerOne, sphCornerOne, hn, hΘ, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_two_pi_sub, EuclidShape.conj_polar]
 
 end Spherical

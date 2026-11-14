@@ -929,16 +929,16 @@ theorem exists_ricciConnectionDifferenceDerivativeTransposedCoefficient_pairing_
         (mul_nonneg (hBw R hR) hD2) hWdiff
   let XA : SmoothCcTensor g 4 2 :=
     RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedMonomial (I := I) (M := M)
-        g gT T RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
+        g gT T Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation -
       RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedMonomial (I := I) (M := M)
-        g gU U RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation
+        g gU U Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
   let XB : SmoothCcTensor g 4 2 :=
     RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedMonomial (I := I) (M := M)
         g gT T RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -
       RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedMonomial (I := I) (M := M)
         g gU U RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap
   have hXA : covariantJetNormSq (I := I) (M := M) g 2 XA ≤ z ^ 2 := by
-    simpa only [XA] using hMono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation
+    simpa only [XA] using hMono Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
   have hXB : covariantJetNormSq (I := I) (M := M) g 2 XB ≤ z ^ 2 := by
     simpa only [XB] using hMono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap
   have hsplit :

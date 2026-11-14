@@ -112,7 +112,7 @@ def pantsRootTarget (y : PlaneLift.{u} × Circle) : Circle :=
   y.2 ^ 2 * (unitOf (pantsXi y.1.down))⁻¹
 
 def pantsSection (y : PlaneLift.{u} × Circle) : mobiusLensGroup.Orbit :=
-  mobiusCover.cover (pantsSectionPoint y (circleRootOf 4 (pantsRootTarget y)))
+  mobiusCover.cover (pantsSectionPoint y (Circle.circleRootOf 4 (pantsRootTarget y)))
 
 theorem pantsXi_ne_zero {ζ : ℂ} (h1 : ζ ≠ 3 / 2) (h2 : ζ ≠ -(3 / 2)) : pantsXi ζ ≠ 0 :=
   div_ne_zero (fun h => h1 (by linear_combination h)) (fun h => h2 (by linear_combination h))
@@ -276,11 +276,11 @@ theorem pantsFibrePoint_pantsPair {ζ : ℂ} (h1 : ζ ≠ 3 / 2) (h2 : ζ ≠ -(
     mul_div_cancel_left₀ _ (Complex.ofReal_ne_zero.mpr hAB.ne')]
 
 theorem pantsRootTarget_root (y : PlaneLift.{u} × Circle) :
-    circleRootOf 4 (pantsRootTarget y) ^ 4 = y.2 ^ 2 * (unitOf (pantsXi y.1.down))⁻¹ :=
+    Circle.circleRootOf 4 (pantsRootTarget y) ^ 4 = y.2 ^ 2 * (unitOf (pantsXi y.1.down))⁻¹ :=
   circleRootOf_pow 4 _
 
 def pantsSectionLift (y : PlaneLift.{u} × Circle) : LensSphere :=
-  pantsSectionPoint y (circleRootOf 4 (pantsRootTarget y))
+  pantsSectionPoint y (Circle.circleRootOf 4 (pantsRootTarget y))
 
 theorem pantsSection_eq (y : PlaneLift.{u} × Circle) :
     pantsSection y = mobiusLensGroup.projection (sphereDownPoint (pantsSectionLift y)) :=
@@ -289,8 +289,8 @@ theorem pantsSection_eq (y : PlaneLift.{u} × Circle) :
 theorem lensPair_pantsSectionLift (y : PlaneLift.{u} × Circle) :
     lensPair (sphereDownPoint (pantsSectionLift y) : EuclideanSpace ℝ (Fin 4)) =
       ((pantsFirstScale y.1.down : ℂ) * (y.2 : ℂ) *
-        ((circleRootOf 4 (pantsRootTarget y))⁻¹ : Circle),
-        (pantsSecondScale y.1.down : ℂ) * (circleRootOf 4 (pantsRootTarget y) : ℂ)) := by
+        ((Circle.circleRootOf 4 (pantsRootTarget y))⁻¹ : Circle),
+        (pantsSecondScale y.1.down : ℂ) * (Circle.circleRootOf 4 (pantsRootTarget y) : ℂ)) := by
   change lensPair (sphereDown _) = _
   rw [lensPair_sphereDown, pantsSectionLift, pantsSectionPoint, sphereFirst_sphereOfPair,
     sphereSecond_sphereOfPair]
@@ -599,7 +599,7 @@ theorem solidSectionPoint_twist (y : PlaneLift.{u} × Circle) (κ : Circle) (j :
 def solidRootTarget (y : PlaneLift.{u} × Circle) : Circle := y.2 * unitOf (coneSumP (conePair y))
 
 def solidSectionLift (y : PlaneLift.{u} × Circle) : LensSphere :=
-  solidSectionPoint y (circleRootOf 4 (solidRootTarget y))
+  solidSectionPoint y (Circle.circleRootOf 4 (solidRootTarget y))
 
 def solidSection (y : PlaneLift.{u} × Circle) : mobiusLensGroup.Orbit :=
   mobiusCover.cover (solidSectionLift y)
@@ -750,8 +750,8 @@ theorem coneGood_of_mem_solidSet (x : solidSet.{u}) : coneGood x.val := by
 theorem lensPair_solidSectionLift (y : PlaneLift.{u} × Circle) :
     lensPair (sphereDownPoint (solidSectionLift y) : EuclideanSpace ℝ (Fin 4)) =
       ((coneFirstScaleP (conePair y) : ℂ) * (conePair y).1 *
-        ((circleRootOf 4 (solidRootTarget y))⁻¹ : Circle),
-        (coneSecondScaleP (conePair y) : ℂ) * (circleRootOf 4 (solidRootTarget y) : ℂ)) := by
+        ((Circle.circleRootOf 4 (solidRootTarget y))⁻¹ : Circle),
+        (coneSecondScaleP (conePair y) : ℂ) * (Circle.circleRootOf 4 (solidRootTarget y) : ℂ)) := by
   change lensPair (sphereDown _) = _
   rw [lensPair_sphereDown, solidSectionLift, solidSectionPoint, sphereFirst_sphereOfPair,
     sphereSecond_sphereOfPair]
@@ -958,7 +958,7 @@ def solidNegRootTarget (y : PlaneLift.{u} × Circle) : Circle :=
   (circleI ^ 2 * y.2 * unitOf (coneSumP (conePairNeg y)))⁻¹
 
 def solidNegSectionLift (y : PlaneLift.{u} × Circle) : LensSphere :=
-  solidNegSectionPoint y (circleRootOf 4 (solidNegRootTarget y))
+  solidNegSectionPoint y (Circle.circleRootOf 4 (solidNegRootTarget y))
 
 def solidNegSection (y : PlaneLift.{u} × Circle) : mobiusLensGroup.Orbit :=
   mobiusCover.cover (solidNegSectionLift y)
@@ -1075,7 +1075,7 @@ theorem coneNegGood_of_mem_solidSet (x : solidSet.{u}) : coneNegGood x.val := by
   nlinarith [norm_nonneg x.val.1.down]
 
 theorem solidNegRootTarget_root (y : PlaneLift.{u} × Circle) :
-    (circleRootOf 4 (solidNegRootTarget y))⁻¹ ^ 4 =
+    (Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹ ^ 4 =
       (circleI ^ 2 * y.2) * unitOf (coneSumP (conePairNeg y)) := by
   rw [inv_pow, circleRootOf_pow, solidNegRootTarget, inv_inv]
 
@@ -1089,9 +1089,9 @@ theorem conePairNeg_snd (y : PlaneLift.{u} × Circle) :
 theorem lensPair_solidNegSectionLift (y : PlaneLift.{u} × Circle) :
     lensPair (sphereDownPoint (solidNegSectionLift y) : EuclideanSpace ℝ (Fin 4)) =
       ((coneSecondScaleP (conePairNeg y) : ℂ) *
-        ((circleRootOf 4 (solidNegRootTarget y))⁻¹ : Circle),
+        ((Circle.circleRootOf 4 (solidNegRootTarget y))⁻¹ : Circle),
         (coneFirstScaleP (conePairNeg y) : ℂ) * (conePairNeg y).1 *
-          (circleRootOf 4 (solidNegRootTarget y) : ℂ)) := by
+          (Circle.circleRootOf 4 (solidNegRootTarget y) : ℂ)) := by
   change lensPair (sphereDown _) = _
   rw [lensPair_sphereDown, solidNegSectionLift, solidNegSectionPoint, sphereFirst_sphereOfPair,
     sphereSecond_sphereOfPair]

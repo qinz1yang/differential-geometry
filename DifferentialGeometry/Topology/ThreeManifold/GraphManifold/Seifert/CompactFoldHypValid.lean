@@ -18,7 +18,7 @@ namespace HypFold
 
 theorem hasDerivAt_canonForm_comp {ρ : ℂ → ℝ} {z N : ℂ} {τ b : ℝ}
     (hρ : HasDerivAt (fun t : ℝ => ρ (z + t * N)) b 0) (hD : 1 - ρ z * τ ≠ 0) :
-    HasDerivAt (fun t : ℝ => canonForm τ (ρ (z + t * N)))
+    HasDerivAt (fun t : ℝ => Geometry.Hyperbolic.canonForm τ (ρ (z + t * N)))
       ((1 - τ ^ 2) / (1 - ρ z * τ) ^ 2 * b) 0 := by
   have h0 : ρ (z + ((0 : ℝ) : ℂ) * N) = ρ z := by simp
   have hc := hasDerivAt_canonForm' (τ := τ) (ϖ := ρ z) hD
@@ -103,12 +103,12 @@ theorem det_fderiv_bridgeTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ)
   have t1 := tauOne_lt_one (σ := σ)
   have hD : 1 - hd σ 0 z * tauOne σ ≠ 0 := by nlinarith
   have hev : bridgeTwo σ =ᶠ[𝓝 z] fun u => ((3 / 2 : ℝ) : ℂ) +
-      ((fun ϖ => 3 / 2 + compactProfileSlope * canonForm (tauOne σ) ϖ) (hd σ 0 u) : ℂ) *
+      ((fun ϖ => 3 / 2 + compactProfileSlope * Geometry.Hyperbolic.canonForm (tauOne σ) ϖ) (hd σ 0 u) : ℂ) *
         exp ((angleTwoAtOne σ u : ℂ) * I) := by
     filter_upwards [(isOpen_domOneTwo h).mem_nhds hz] with u hu
     exact modOne_polar h hu (hpos_two_at_one h hu)
   rw [hev.fderiv_eq]
-  have hS : HasDerivAt (fun ϖ => 3 / 2 + compactProfileSlope * canonForm (tauOne σ) ϖ)
+  have hS : HasDerivAt (fun ϖ => 3 / 2 + compactProfileSlope * Geometry.Hyperbolic.canonForm (tauOne σ) ϖ)
       (compactProfileSlope * ((1 - tauOne σ ^ 2) / (1 - hd σ 0 z * tauOne σ) ^ 2))
       (hd σ 0 z) :=
     ((hasDerivAt_canonForm' hD).const_mul _).const_add _
@@ -119,7 +119,7 @@ theorem det_fderiv_bridgeTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ)
     (contDiffAt_angleTwoAtOne h hz (hpos_two_at_one h hz)).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), hd σ 0 (hcirc σ.vertexOne z t) = hd σ 0 z :=
     Eventually.of_forall fun t => hd_hcirc h 0 hz1 t
-  have hm0 : mob σ.vertexOne z ≠ 0 := norm_ne_zero_iff.1 hne
+  have hm0 : Complex.diskMoebius σ.vertexOne z ≠ 0 := norm_ne_zero_iff.1 hne
   have hρN : HasDerivAt (fun t : ℝ => hd σ 0 (z + t * hrad σ.vertexOne z)) (hd σ 0 z) 0 :=
     hasDerivAt_norm_mob_hrad hv1 hz1 hm0
   have key := det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ)) hS hρ hΘd
@@ -128,7 +128,7 @@ theorem det_fderiv_bridgeTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ)
   have hN : 0 < ‖hrad σ.vertexOne z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero hv1 hz1 hm0)
     positivity
-  have hS0 : 0 < 3 / 2 + compactProfileSlope * canonForm (tauOne σ) (hd σ 0 z) := by
+  have hS0 : 0 < 3 / 2 + compactProfileSlope * Geometry.Hyperbolic.canonForm (tauOne σ) (hd σ 0 z) := by
     have := modOne_mem h hz1
     rw [modOne_eq_radial] at this
     linarith [this.1]
@@ -159,12 +159,12 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
   have t1 := tauThree_lt_one (σ := σ)
   have hD : 1 - ‖z‖ * tauThree σ ≠ 0 := by nlinarith
   have hev : bridgeOne σ =ᶠ[𝓝 z] fun u => ((0 : ℝ) : ℂ) +
-      ((fun ϖ => 3 - compactProfileSlope * canonForm (tauThree σ) ϖ) ((fun v : ℂ => ‖v‖) u) : ℂ) *
+      ((fun ϖ => 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm (tauThree σ) ϖ) ((fun v : ℂ => ‖v‖) u) : ℂ) *
         exp ((angleOneAtThree σ u : ℂ) * I) := by
     filter_upwards [(isOpen_domOneThree h).mem_nhds hz] with u hu
     exact bridgeOne_polar h hu
   rw [hev.fderiv_eq]
-  have hS : HasDerivAt (fun ϖ => 3 - compactProfileSlope * canonForm (tauThree σ) ϖ)
+  have hS : HasDerivAt (fun ϖ => 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm (tauThree σ) ϖ)
       (-(compactProfileSlope * ((1 - tauThree σ ^ 2) / (1 - ‖z‖ * tauThree σ) ^ 2))) ‖z‖ :=
     ((hasDerivAt_canonForm' hD).const_mul _).const_sub _
   obtain ⟨D, hD0, hΘγ⟩ := exists_hasDerivAt_angleOneAtThree h hz (hpos_one_at_three h hz1)
@@ -174,7 +174,7 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
     (contDiffAt_angleOneAtThree h hz (hpos_one_at_three h hz1)).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖hcirc 0 z t‖ = ‖z‖ :=
     Eventually.of_forall fun t => by rw [hcirc_zero_left, norm_mul_exp_I_sph]
-  have hm0 : mob 0 z ≠ 0 := by rwa [mob_zero_left]
+  have hm0 : Complex.diskMoebius 0 z ≠ 0 := by rwa [mob_zero_left]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * hrad 0 z‖) ‖z‖ 0 := by
     have := hasDerivAt_norm_mob_hrad h00 hz1 hm0
     simp only [mob_zero_left] at this
@@ -185,7 +185,7 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
   have hN : 0 < ‖hrad 0 z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero h00 hz1 hm0)
     positivity
-  have hS0 : 0 < 3 - compactProfileSlope * canonForm (tauThree σ) ‖z‖ := by
+  have hS0 : 0 < 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm (tauThree σ) ‖z‖ := by
     have := modThree_mem h hz1
     rw [modThree_eq_radial] at this
     linarith [this.1]
@@ -193,7 +193,7 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
     have : 0 < 1 - tauThree σ ^ 2 := by nlinarith
     unfold compactProfileSlope
     positivity
-  have hpos : 0 < (3 - compactProfileSlope * canonForm (tauThree σ) ‖z‖) *
+  have hpos : 0 < (3 - compactProfileSlope * Geometry.Hyperbolic.canonForm (tauThree σ) ‖z‖) *
       -(compactProfileSlope * ((1 - tauThree σ ^ 2) / (1 - ‖z‖ * tauThree σ) ^ 2)) * D * ‖z‖ := by
     have := mul_pos_of_neg_of_neg (neg_neg_of_pos hS') hD0
     have := mul_pos hS0 this
@@ -221,12 +221,12 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
   have t1 := tauThree_lt_one (σ := σ)
   have hD : 1 - ‖z‖ * tauThree σ ≠ 0 := by nlinarith
   have hev : bridgeZero σ =ᶠ[𝓝 z] fun u => ((0 : ℝ) : ℂ) +
-      ((fun ϖ => 3 - compactProfileSlope * canonForm (tauThree σ) ϖ) ((fun v : ℂ => ‖v‖) u) : ℂ) *
+      ((fun ϖ => 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm (tauThree σ) ϖ) ((fun v : ℂ => ‖v‖) u) : ℂ) *
         exp ((angleZeroAtThree σ u : ℂ) * I) := by
     filter_upwards [(isOpen_domZeroThree h).mem_nhds hz] with u hu
     exact bridgeZero_polar h hu
   rw [hev.fderiv_eq]
-  have hS : HasDerivAt (fun ϖ => 3 - compactProfileSlope * canonForm (tauThree σ) ϖ)
+  have hS : HasDerivAt (fun ϖ => 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm (tauThree σ) ϖ)
       (-(compactProfileSlope * ((1 - tauThree σ ^ 2) / (1 - ‖z‖ * tauThree σ) ^ 2))) ‖z‖ :=
     ((hasDerivAt_canonForm' hD).const_mul _).const_sub _
   obtain ⟨D, hD0, hΘγ⟩ := exists_hasDerivAt_angleZeroAtThree h hz (hpos_zero_at_three h hz1)
@@ -236,7 +236,7 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
     (contDiffAt_angleZeroAtThree h hz (hpos_zero_at_three h hz1)).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖hcirc 0 z t‖ = ‖z‖ :=
     Eventually.of_forall fun t => by rw [hcirc_zero_left, norm_mul_exp_I_sph]
-  have hm0 : mob 0 z ≠ 0 := by rwa [mob_zero_left]
+  have hm0 : Complex.diskMoebius 0 z ≠ 0 := by rwa [mob_zero_left]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * hrad 0 z‖) ‖z‖ 0 := by
     have := hasDerivAt_norm_mob_hrad h00 hz1 hm0
     simp only [mob_zero_left] at this
@@ -247,7 +247,7 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
   have hN : 0 < ‖hrad 0 z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero h00 hz1 hm0)
     positivity
-  have hS0 : 0 < 3 - compactProfileSlope * canonForm (tauThree σ) ‖z‖ := by
+  have hS0 : 0 < 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm (tauThree σ) ‖z‖ := by
     have := modThree_mem h hz1
     rw [modThree_eq_radial] at this
     linarith [this.1]
@@ -255,7 +255,7 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
     have : 0 < 1 - tauThree σ ^ 2 := by nlinarith
     unfold compactProfileSlope
     positivity
-  have hpos : 0 < (3 - compactProfileSlope * canonForm (tauThree σ) ‖z‖) *
+  have hpos : 0 < (3 - compactProfileSlope * Geometry.Hyperbolic.canonForm (tauThree σ) ‖z‖) *
       -(compactProfileSlope * ((1 - tauThree σ ^ 2) / (1 - ‖z‖ * tauThree σ) ^ 2)) * D * ‖z‖ := by
     have := mul_pos_of_neg_of_neg (neg_neg_of_pos hS') hD0
     have := mul_pos hS0 this

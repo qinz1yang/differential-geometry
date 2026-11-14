@@ -243,9 +243,9 @@ namespace CompactShape
 variable {σ : CompactShape}
 
 def sphHalfRad (σ : CompactShape) : Fin 3 → ℝ
-  | 0 => (Real.arctan σ.sphTOneTwo + Real.arctan σ.sphTOneThree - Real.arctan σ.sphTTwoThree) / 2
-  | 1 => (Real.arctan σ.sphTOneTwo + Real.arctan σ.sphTTwoThree - Real.arctan σ.sphTOneThree) / 2
-  | 2 => (Real.arctan σ.sphTOneThree + Real.arctan σ.sphTTwoThree - Real.arctan σ.sphTOneTwo) / 2
+  | 0 => (Real.arctan σ.sphTOneTwo + Real.arctan σ.sideTanOne - Real.arctan σ.sideTanTwo) / 2
+  | 1 => (Real.arctan σ.sphTOneTwo + Real.arctan σ.sideTanTwo - Real.arctan σ.sideTanOne) / 2
+  | 2 => (Real.arctan σ.sideTanOne + Real.arctan σ.sideTanTwo - Real.arctan σ.sphTOneTwo) / 2
 
 def sphTau (σ : CompactShape) (j : Fin 3) : ℝ := Real.tan (σ.sphHalfRad j)
 
@@ -279,21 +279,21 @@ variable (hs : σ.curv = .spherical)
 include hs
 
 theorem rotOne_eq_neg_sphMoeb (z : ℂ) :
-    σ.rotOne z = -sphMoeb σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
+    σ.rotOne z = -sphMoeb σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
   set w := exp (-((σ.θ₃ : ℂ) * I)) * z with hw
   have hu : conj (exp ((σ.θ₃ : ℂ) * I)) * exp ((σ.θ₃ : ℂ) * I) = 1 := conj_exp_mul_exp_sph σ.θ₃
   have hz : z = exp ((σ.θ₃ : ℂ) * I) * w := by
     rw [hw, ← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   rw [rotOne_eq_mul_sph hs, vertexOne_eq_sph]
-  conv_lhs => rw [hz, mul_comm (σ.sphTOneThree : ℂ), sphMoeb_mul_unit hu]
+  conv_lhs => rw [hz, mul_comm (σ.sideTanOne : ℂ), sphMoeb_mul_unit hu]
   have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
-  linear_combination (-sphMoeb (σ.sphTOneThree : ℂ) w) * this
+  linear_combination (-sphMoeb (σ.sideTanOne : ℂ) w) * this
 
 theorem tOneTwo_eq_norm_sph : σ.sphTOneTwo = ‖sphMoeb σ.vertexTwo σ.vertexOne‖ := by
   rw [← norm_rotTwo_sph hs, rotTwo_vertexOne_sph hs, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos (tOneTwo_pos_sph hs)]
 
-theorem tOneThree_eq_norm_sph : σ.sphTOneThree = ‖sphMoeb (σ.rotTwo 0) (σ.rotTwo σ.vertexOne)‖ := by
+theorem tOneThree_eq_norm_sph : σ.sideTanOne = ‖sphMoeb (σ.rotTwo 0) (σ.rotTwo σ.vertexOne)‖ := by
   have hu : conj (-exp ((σ.θ₂ : ℂ) * I)) * -exp ((σ.θ₂ : ℂ) * I) = 1 := conj_neg_exp_mul_sph σ.θ₂
   have h1 : 1 + conj σ.vertexTwo * σ.vertexOne ≠ 0 := by
     rw [conj_vertexTwo_sph]
@@ -302,7 +302,7 @@ theorem tOneThree_eq_norm_sph : σ.sphTOneThree = ‖sphMoeb (σ.rotTwo 0) (σ.r
     norm_sphMoeb_comp (a := σ.vertexTwo) (b := 0) (z := σ.vertexOne) h1 (by simp) (by simp),
     sphMoeb_zero, norm_vertexOne_sph hs]
 
-theorem tTwoThree_eq_norm_sph : σ.sphTTwoThree = ‖sphMoeb (σ.rotOne 0) (σ.rotOne σ.vertexTwo)‖ := by
+theorem tTwoThree_eq_norm_sph : σ.sideTanTwo = ‖sphMoeb (σ.rotOne 0) (σ.rotOne σ.vertexTwo)‖ := by
   have hu : conj (-exp (((-σ.θ₃ : ℝ) : ℂ) * I)) * -exp (((-σ.θ₃ : ℝ) : ℂ) * I) = 1 :=
     conj_neg_exp_mul_sph (-σ.θ₃)
   have h1 := one_add_conj_vertexOne_mul_vertexTwo_ne_sph hs
@@ -312,12 +312,12 @@ theorem tTwoThree_eq_norm_sph : σ.sphTTwoThree = ‖sphMoeb (σ.rotOne 0) (σ.r
     sphMoeb_zero, norm_vertexTwo_sph hs]
 
 theorem tri_three_sph :
-    Real.arctan σ.sphTOneTwo < Real.arctan σ.sphTTwoThree + Real.arctan σ.sphTOneThree := by
+    Real.arctan σ.sphTOneTwo < Real.arctan σ.sideTanTwo + Real.arctan σ.sideTanOne := by
   refine Real.arctan_lt_add_of_lt_tan_add (tTwoThree_pos_sph hs) (tTwoThree_le_one_sph hs) (tOneThree_le_one_sph
       hs)
     (tOneTwo_le_one_sph hs) fun h => ?_
   have hre : (conj σ.vertexTwo * σ.vertexOne).re =
-      σ.sphTTwoThree * σ.sphTOneThree * Real.cos σ.θ₃ := by
+      σ.sideTanTwo * σ.sideTanOne * Real.cos σ.θ₃ := by
     rw [conj_vertexTwo_sph, vertexTwo_eq_sph, vertexOne_eq_sph]
     simp only [mul_re, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
       Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero, mul_im, add_zero]
@@ -332,18 +332,18 @@ theorem tri_three_sph :
   rwa [norm_vertexTwo_sph hs, norm_vertexOne_sph hs, ← tOneTwo_eq_norm_sph hs] at this
 
 theorem tri_two_sph :
-    Real.arctan σ.sphTOneThree < Real.arctan σ.sphTTwoThree + Real.arctan σ.sphTOneTwo := by
+    Real.arctan σ.sideTanOne < Real.arctan σ.sideTanTwo + Real.arctan σ.sphTOneTwo := by
   refine Real.arctan_lt_add_of_lt_tan_add (tTwoThree_pos_sph hs) (tTwoThree_le_one_sph hs) (tOneTwo_le_one_sph
       hs)
     (tOneThree_le_one_sph hs) fun h => ?_
-  have ha : ‖σ.rotTwo 0‖ = σ.sphTTwoThree := by
+  have ha : ‖σ.rotTwo 0‖ = σ.sideTanTwo := by
     rw [rotTwo_zero_sph hs, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos (tTwoThree_pos_sph hs)]
   have hb : ‖σ.rotTwo σ.vertexOne‖ = σ.sphTOneTwo := by
     rw [rotTwo_vertexOne_sph hs, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (tOneTwo_pos_sph
         hs)]
   have hre : (conj (σ.rotTwo 0) * σ.rotTwo σ.vertexOne).re =
-      σ.sphTTwoThree * σ.sphTOneTwo * Real.cos σ.θ₂ := by
+      σ.sideTanTwo * σ.sphTOneTwo * Real.cos σ.θ₂ := by
     rw [rotTwo_zero_sph hs, rotTwo_vertexOne_sph hs, map_mul, Complex.conj_ofReal,
       EuclidShape.conj_exp_mul_I, exp_neg_ofReal_mul_I_sph]
     simp only [mul_re, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
@@ -359,17 +359,17 @@ theorem tri_two_sph :
   rwa [ha, hb, ← tOneThree_eq_norm_sph hs] at this
 
 theorem tri_one_sph :
-    Real.arctan σ.sphTTwoThree < Real.arctan σ.sphTOneThree + Real.arctan σ.sphTOneTwo := by
+    Real.arctan σ.sideTanTwo < Real.arctan σ.sideTanOne + Real.arctan σ.sphTOneTwo := by
   refine Real.arctan_lt_add_of_lt_tan_add (tOneThree_pos_sph hs) (tOneThree_le_one_sph hs) (tOneTwo_le_one_sph
       hs)
     (tTwoThree_le_one_sph hs) fun h => ?_
-  have ha : ‖σ.rotOne 0‖ = σ.sphTOneThree := by
+  have ha : ‖σ.rotOne 0‖ = σ.sideTanOne := by
     rw [rotOne_zero_sph hs, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (tOneThree_pos_sph hs)]
   have hb : ‖σ.rotOne σ.vertexTwo‖ = σ.sphTOneTwo := by
     rw [rotOne_vertexTwo_sph hs, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos (tOneTwo_pos_sph hs)]
   have hre : (conj (σ.rotOne 0) * σ.rotOne σ.vertexTwo).re =
-      σ.sphTOneThree * σ.sphTOneTwo * Real.cos σ.θ₁ := by
+      σ.sideTanOne * σ.sphTOneTwo * Real.cos σ.θ₁ := by
     rw [rotOne_zero_sph hs, rotOne_vertexTwo_sph hs, Complex.conj_ofReal]
     simp only [mul_re, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
       Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero, mul_im, add_zero]
@@ -410,12 +410,12 @@ theorem sphTau_oplus_onetwo :
     (sphHalfRad_lt hs 1) (by simp only [sphHalfRad]; ring)
 
 theorem sphTau_oplus_onethree :
-    σ.sphTau 0 + σ.sphTau 2 = σ.sphTOneThree * (1 - σ.sphTau 0 * σ.sphTau 2) :=
+    σ.sphTau 0 + σ.sphTau 2 = σ.sideTanOne * (1 - σ.sphTau 0 * σ.sphTau 2) :=
   tan_oplus_aux_sph (sphHalfRad_pos hs 0) (sphHalfRad_lt hs 0) (sphHalfRad_pos hs 2)
     (sphHalfRad_lt hs 2) (by simp only [sphHalfRad]; ring)
 
 theorem sphTau_oplus_twothree :
-    σ.sphTau 1 + σ.sphTau 2 = σ.sphTTwoThree * (1 - σ.sphTau 1 * σ.sphTau 2) :=
+    σ.sphTau 1 + σ.sphTau 2 = σ.sideTanTwo * (1 - σ.sphTau 1 * σ.sphTau 2) :=
   tan_oplus_aux_sph (sphHalfRad_pos hs 1) (sphHalfRad_lt hs 1) (sphHalfRad_pos hs 2)
     (sphHalfRad_lt hs 2) (by simp only [sphHalfRad]; ring)
 
@@ -455,27 +455,27 @@ theorem sphCanon_mem (j : Fin 3) {z : ℂ} (hz : z ∈ σ.triangle) :
     -1 < σ.sphCanon j z ∧ σ.sphCanon j z < 1 :=
   ⟨neg_one_lt_sphCanon hs j z, sphCanon_lt_one hs (sphDist_le_one_of_mem hs j hz)⟩
 
-theorem sphCanon_add_zero {z : ℂ} (h1 : 0 < ‖z‖ + z.re) (h2 : 0 < 1 + σ.sphTTwoThree * z.re)
-    (h3 : 0 < sphPairNum σ.sphTTwoThree z) :
+theorem sphCanon_add_zero {z : ℂ} (h1 : 0 < ‖z‖ + z.re) (h2 : 0 < 1 + σ.sideTanTwo * z.re)
+    (h3 : 0 < sphPairNum σ.sideTanTwo z) :
     σ.sphCanon 2 z + σ.sphCanon 1 z = (1 - σ.sphTau 2 * σ.sphTau 1) *
-      (σ.wallSide 0 z ^ 2 * sphPairQ σ.sphTTwoThree z) /
+      (σ.wallSide 0 z ^ 2 * sphPairQ σ.sideTanTwo z) /
         ((1 + σ.sphDist 2 z * σ.sphTau 2) * (1 + σ.sphDist 1 z * σ.sphTau 1)) := by
-  have hd1 : σ.sphDist 1 z = ‖sphMoeb σ.sphTTwoThree z‖ := by
+  have hd1 : σ.sphDist 1 z = ‖sphMoeb σ.sideTanTwo z‖ := by
     change ‖σ.rotTwo z‖ = _
     rw [norm_rotTwo_sph hs, vertexTwo_eq_sph]
   have hd2 : σ.sphDist 2 z = ‖z‖ := rfl
-  rw [sphCanon, sphCanon, canon_add_aux_sph (t := σ.sphTTwoThree)
+  rw [sphCanon, sphCanon, canon_add_aux_sph (t := σ.sideTanTwo)
     (by linear_combination sphTau_oplus_twothree hs)
     (one_add_sphDist_mul_pos hs 2 z).ne' (one_add_sphDist_mul_pos hs 1 z).ne', hd1, hd2,
     pair_identity_sph h1 h2 h3, wallSide_zero_apply_sph]
 
 theorem sphCanon_add_one {z : ℂ} (h1 : 0 < ‖z‖ + (exp (-((σ.θ₃ : ℂ) * I)) * z).re)
-    (h2 : 0 < 1 + σ.sphTOneThree * (exp (-((σ.θ₃ : ℂ) * I)) * z).re)
-    (h3 : 0 < sphPairNum σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * z)) :
+    (h2 : 0 < 1 + σ.sideTanOne * (exp (-((σ.θ₃ : ℂ) * I)) * z).re)
+    (h3 : 0 < sphPairNum σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * z)) :
     σ.sphCanon 2 z + σ.sphCanon 0 z = (1 - σ.sphTau 2 * σ.sphTau 0) *
-      (σ.wallSide 1 z ^ 2 * sphPairQ σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * z)) /
+      (σ.wallSide 1 z ^ 2 * sphPairQ σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * z)) /
         ((1 + σ.sphDist 2 z * σ.sphTau 2) * (1 + σ.sphDist 0 z * σ.sphTau 0)) := by
-  have hd0 : σ.sphDist 0 z = ‖sphMoeb σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
+  have hd0 : σ.sphDist 0 z = ‖sphMoeb σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
     change ‖σ.rotOne z‖ = _
     rw [rotOne_eq_neg_sphMoeb hs, norm_neg]
   have hd2 : σ.sphDist 2 z = ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ := (norm_exp_neg_mul_sph z).symm
@@ -483,7 +483,7 @@ theorem sphCanon_add_one {z : ℂ} (h1 : 0 < ‖z‖ + (exp (-((σ.θ₃ : ℂ) 
     rw [HypFold.wallSide_one_eq_neg_im]
     ring
   rw [← norm_exp_neg_mul_sph z] at h1
-  rw [sphCanon, sphCanon, canon_add_aux_sph (t := σ.sphTOneThree)
+  rw [sphCanon, sphCanon, canon_add_aux_sph (t := σ.sideTanOne)
     (by linear_combination sphTau_oplus_onethree hs)
     (one_add_sphDist_mul_pos hs 2 z).ne' (one_add_sphDist_mul_pos hs 0 z).ne', hd0, hd2,
     pair_identity_sph h1 h2 h3, hw]
@@ -508,21 +508,21 @@ theorem sphCanon_add_two {z : ℂ} (h1 : 1 + conj σ.vertexOne * z ≠ 0)
     pair_identity_sph h3 h4 h5]
 
 theorem re_le_of_wall_zero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hY : z.im = 0) :
-    z.re ≤ σ.sphTTwoThree := by
+    z.re ≤ σ.sideTanTwo := by
   have hs2 := (sector_two_sph hs hz).1
   rw [rotTwo_apply_sph hs, vertexTwo_eq_sph, DifferentialGeometry.Topology.ThreeManifold.Seifert.eq_ofReal_re_of_im_sph hY] at hs2
-  have e : -(exp ((σ.θ₂ : ℂ) * I) * ((z.re : ℂ) - σ.sphTTwoThree) / (1 + σ.sphTTwoThree * z.re)) =
-      -(exp ((σ.θ₂ : ℂ) * I) * (((z.re - σ.sphTTwoThree) / (1 + σ.sphTTwoThree * z.re) : ℝ) : ℂ)) :=
+  have e : -(exp ((σ.θ₂ : ℂ) * I) * ((z.re : ℂ) - σ.sideTanTwo) / (1 + σ.sideTanTwo * z.re)) =
+      -(exp ((σ.θ₂ : ℂ) * I) * (((z.re - σ.sideTanTwo) / (1 + σ.sideTanTwo * z.re) : ℝ) : ℂ)) :=
           by
     push_cast
     ring
   rw [e, neg_im, mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, ofReal_re,
     ofReal_im, mul_zero, zero_add] at hs2
-  have hpos : 0 < 1 + σ.sphTTwoThree * z.re := by
+  have hpos : 0 < 1 + σ.sideTanTwo * z.re := by
     have := mul_nonneg (tTwoThree_pos_sph hs).le (re_nonneg_of_mem_sph hs hz)
     linarith
   have hsin := σ.sin_θ₂_pos_sph
-  have : (z.re - σ.sphTTwoThree) / (1 + σ.sphTTwoThree * z.re) ≤ 0 := by
+  have : (z.re - σ.sideTanTwo) / (1 + σ.sideTanTwo * z.re) ≤ 0 := by
     by_contra h
     push Not at h
     nlinarith [mul_pos hsin h]
@@ -532,8 +532,8 @@ theorem re_le_of_wall_zero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hY : z.im = 0
   · linarith
 
 theorem conditions_zero_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h2 : z ≠ σ.vertexTwo) :
-    0 < ‖z‖ + z.re ∧ 0 < 1 + σ.sphTTwoThree * z.re ∧ 0 < sphPairNum σ.sphTTwoThree z ∧
-      0 < sphPairQ σ.sphTTwoThree z := by
+    0 < ‖z‖ + z.re ∧ 0 < 1 + σ.sideTanTwo * z.re ∧ 0 < sphPairNum σ.sideTanTwo z ∧
+      0 < sphPairQ σ.sideTanTwo z := by
   refine pair_conditions_sph (tTwoThree_pos_sph hs) (tTwoThree_le_one_sph hs) (re_nonneg_of_mem_sph
       hs hz) h0
     (by rwa [← vertexTwo_eq_sph]) fun hY => re_le_of_wall_zero_sph hs hz hY
@@ -551,14 +551,14 @@ theorem re_exp_neg_mul_nonneg_sph {z : ℂ} (hz : z ∈ σ.triangle) :
 
 theorem re_le_of_wall_one_sph {z : ℂ} (hz : z ∈ σ.triangle)
     (hY : (exp (-((σ.θ₃ : ℂ) * I)) * z).im = 0) :
-    (exp (-((σ.θ₃ : ℂ) * I)) * z).re ≤ σ.sphTOneThree := by
+    (exp (-((σ.θ₃ : ℂ) * I)) * z).re ≤ σ.sideTanOne := by
   have hr := re_rotOne_nonneg_sph hs hz
   rw [rotOne_eq_neg_sphMoeb hs, DifferentialGeometry.Topology.ThreeManifold.Seifert.eq_ofReal_re_of_im_sph hY, sphMoeb_ofReal, neg_re, ofReal_re] at hr
-  have hpos : 0 < 1 + σ.sphTOneThree * (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
+  have hpos : 0 < 1 + σ.sideTanOne * (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
     have := mul_nonneg (tOneThree_pos_sph hs).le (re_exp_neg_mul_nonneg_sph hs hz)
     linarith
-  have : ((exp (-((σ.θ₃ : ℂ) * I)) * z).re - σ.sphTOneThree) /
-      (1 + σ.sphTOneThree * (exp (-((σ.θ₃ : ℂ) * I)) * z).re) ≤ 0 := by linarith
+  have : ((exp (-((σ.θ₃ : ℂ) * I)) * z).re - σ.sideTanOne) /
+      (1 + σ.sideTanOne * (exp (-((σ.θ₃ : ℂ) * I)) * z).re) ≤ 0 := by linarith
   rw [div_nonpos_iff] at this
   rcases this with ⟨-, h⟩ | ⟨h, -⟩
   · linarith
@@ -566,11 +566,11 @@ theorem re_le_of_wall_one_sph {z : ℂ} (hz : z ∈ σ.triangle)
 
 theorem conditions_one_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne) :
     0 < ‖z‖ + (exp (-((σ.θ₃ : ℂ) * I)) * z).re ∧
-      0 < 1 + σ.sphTOneThree * (exp (-((σ.θ₃ : ℂ) * I)) * z).re ∧
-      0 < sphPairNum σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * z) ∧
-      0 < sphPairQ σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
+      0 < 1 + σ.sideTanOne * (exp (-((σ.θ₃ : ℂ) * I)) * z).re ∧
+      0 < sphPairNum σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * z) ∧
+      0 < sphPairQ σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
   have hne0 : exp (-((σ.θ₃ : ℂ) * I)) * z ≠ 0 := mul_ne_zero (Complex.exp_ne_zero _) h0
-  have hnet : exp (-((σ.θ₃ : ℂ) * I)) * z ≠ σ.sphTOneThree := by
+  have hnet : exp (-((σ.θ₃ : ℂ) * I)) * z ≠ σ.sideTanOne := by
     intro h
     apply h1
     rw [vertexOne_eq_sph, ← h]
@@ -632,11 +632,11 @@ theorem conditions_two_sph {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.ver
 
 theorem sphCanon_add_zero_wall {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0) :
     σ.sphCanon 2 z + σ.sphCanon 1 z = 0 := by
-  have hd1 : σ.sphDist 1 z = ‖sphMoeb σ.sphTTwoThree z‖ := by
+  have hd1 : σ.sphDist 1 z = ‖sphMoeb σ.sideTanTwo z‖ := by
     change ‖σ.rotTwo z‖ = _
     rw [norm_rotTwo_sph hs, vertexTwo_eq_sph]
   have hd2 : σ.sphDist 2 z = ‖z‖ := rfl
-  rw [sphCanon, sphCanon, canon_add_aux_sph (t := σ.sphTTwoThree)
+  rw [sphCanon, sphCanon, canon_add_aux_sph (t := σ.sideTanTwo)
     (by linear_combination sphTau_oplus_twothree hs)
     (one_add_sphDist_mul_pos hs 2 z).ne' (one_add_sphDist_mul_pos hs 1 z).ne', hd1, hd2,
     pair_wall_sph (tTwoThree_pos_sph hs) hw (re_nonneg_of_mem_sph hs hz) (re_le_of_wall_zero_sph hs
@@ -648,11 +648,11 @@ theorem sphCanon_add_one_wall {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
   have hY : (exp (-((σ.θ₃ : ℂ) * I)) * z).im = 0 := by
     rw [HypFold.wallSide_one_eq_neg_im] at hw
     linarith
-  have hd0 : σ.sphDist 0 z = ‖sphMoeb σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
+  have hd0 : σ.sphDist 0 z = ‖sphMoeb σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
     change ‖σ.rotOne z‖ = _
     rw [rotOne_eq_neg_sphMoeb hs, norm_neg]
   have hd2 : σ.sphDist 2 z = ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ := (norm_exp_neg_mul_sph z).symm
-  rw [sphCanon, sphCanon, canon_add_aux_sph (t := σ.sphTOneThree)
+  rw [sphCanon, sphCanon, canon_add_aux_sph (t := σ.sideTanOne)
     (by linear_combination sphTau_oplus_onethree hs)
     (one_add_sphDist_mul_pos hs 2 z).ne' (one_add_sphDist_mul_pos hs 0 z).ne', hd0, hd2,
     pair_wall_sph (tOneThree_pos_sph hs) hY (re_exp_neg_mul_nonneg_sph hs hz) (re_le_of_wall_one_sph

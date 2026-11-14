@@ -125,11 +125,11 @@ theorem im_rotOne_pos {z : ℂ} (hd : 1 + conj K.σ.vertexOne * z ≠ 0)
     (h : 0 < K.σ.wallSide 1 z) : 0 < (K.σ.rotOne z).im := by
   have e := CompactShape.wallSide_one_eq_rotOne_sph K.hσ z
   have hp : 0 < normSq (1 + conj K.σ.vertexOne * z) := normSq_pos.mpr hd
-  have ht : 0 < 1 + K.σ.sphTOneThree ^ 2 :=
-    add_pos_of_pos_of_nonneg one_pos (sq_nonneg K.σ.sphTOneThree)
+  have ht : 0 < 1 + K.σ.sideTanOne ^ 2 :=
+    add_pos_of_pos_of_nonneg one_pos (sq_nonneg K.σ.sideTanOne)
   by_contra hn
   rw [not_lt] at hn
-  have h1 : 0 < K.σ.wallSide 1 z * (1 + K.σ.sphTOneThree ^ 2) := mul_pos h ht
+  have h1 : 0 < K.σ.wallSide 1 z * (1 + K.σ.sideTanOne ^ 2) := mul_pos h ht
   rw [e] at h1
   exact absurd h1 (not_lt.mpr (mul_nonpos_of_nonpos_of_nonneg hn hp.le))
 
@@ -164,8 +164,8 @@ theorem im_rot_rotTwo_neg {z : ℂ} (hd : 0 < (1 + conj K.σ.vertexTwo * z).re)
     (h : 0 < K.σ.wallSide 0 z) : (exp (-((K.σ.θ₂ : ℂ) * I)) * K.σ.rotTwo z).im < 0 := by
   have e := CompactShape.wallSide_zero_eq_rotTwo_sph K.hσ z
   have hp := normSq_vertexTwo_pos K hd
-  have ht : 0 < 1 + K.σ.sphTTwoThree ^ 2 :=
-    add_pos_of_pos_of_nonneg one_pos (sq_nonneg K.σ.sphTTwoThree)
+  have ht : 0 < 1 + K.σ.sideTanTwo ^ 2 :=
+    add_pos_of_pos_of_nonneg one_pos (sq_nonneg K.σ.sideTanTwo)
   have hX : 0 < (exp ((K.σ.θ₂ : ℂ) * I) * conj (K.σ.rotTwo z)).im := by
     have hpos : 0 < (exp ((K.σ.θ₂ : ℂ) * I) * conj (K.σ.rotTwo z)).im *
         normSq (1 + K.σ.vertexTwo * z) := by

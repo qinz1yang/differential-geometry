@@ -154,8 +154,8 @@ def angleConeBlendC (φa φb : ℝ) (z : ℂ) : ℝ :=
   (1 - σ.coneLambda φa φb z) * σ.angleOneCone z + σ.coneLambda φa φb z * σ.angleTwoConeC z
 
 def angleConeC (p : ℕ) (a b φa φb : ℝ) (z : ℂ) : ℝ :=
-  (1 - coneStep a b (σ.etaOne z)) * (Real.pi - p * discAngle (σ.discOne z)) +
-    coneStep a b (σ.etaOne z) * σ.angleConeBlendC φa φb z
+  (1 - Analysis.Parabolic.Energy.timeCutoff a b (σ.etaOne z)) * (Real.pi - p * discAngle (σ.discOne z)) +
+    Analysis.Parabolic.Energy.timeCutoff a b (σ.etaOne z) * σ.angleConeBlendC φa φb z
 
 def cornerConeC (p : ℕ) (a b φa φb : ℝ) (z : ℂ) : ℂ :=
   -(3 / 2 : ℂ) + ((coneRadial p a b σ.vertexOne.im σ.constK (σ.etaOne z) : ℝ) : ℂ) *
@@ -164,7 +164,7 @@ def cornerConeC (p : ℕ) (a b φa φb : ℝ) (z : ℂ) : ℂ :=
 theorem contDiffAt_angleConeC (hθ : 0 < σ.θ₂) (p : ℕ) (a b φa φb : ℝ) {z : ℂ}
     (hz1 : z ∈ σ.domOne) (hz2 : z ∈ σ.domTwoC) :
     ContDiffAt ℝ ∞ (σ.angleConeC p a b φa φb) z := by
-  have hτ : ContDiffAt ℝ ∞ (fun u => coneStep a b (σ.etaOne u)) z :=
+  have hτ : ContDiffAt ℝ ∞ (fun u => Analysis.Parabolic.Energy.timeCutoff a b (σ.etaOne u)) z :=
     (contDiff_coneStep a b).contDiffAt.comp z (σ.contDiffAt_etaOne hz1)
   have hφ := σ.contDiffAt_discAngle hz1
   have hl : ContDiffAt ℝ ∞ (σ.coneLambda φa φb) z :=
@@ -238,7 +238,7 @@ theorem exists_hasDerivAt_angleConeC (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 ≤ 
   obtain ⟨d₁, hd₁, h₁⟩ := σ.exists_hasDerivAt_angleOneCone hz1
   obtain ⟨d₂, hd₂, h₂⟩ := σ.exists_hasDerivAt_angleTwoConeC hθ hz2
   have hφd := σ.hasDerivAt_discAngle_circle hz1
-  set τ₀ := coneStep a b (σ.etaOne z) with hτ₀
+  set τ₀ := Analysis.Parabolic.Energy.timeCutoff a b (σ.etaOne z) with hτ₀
   have hlam := (hasDerivAt_coneStep φa φb (discAngle (σ.discOne
     (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) 0)))).comp (0 : ℝ) hφd
   have h := ((hasDerivAt_const (0 : ℝ) (1 - τ₀)).mul ((hasDerivAt_const (0 : ℝ) Real.pi).sub
@@ -248,10 +248,10 @@ theorem exists_hasDerivAt_angleConeC (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 ≤ 
       σ.angleConeC p a b φa φb (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t)) =
       ((fun _ => 1 - τ₀) * ((fun _ => Real.pi) - fun t => (p : ℝ) *
         discAngle (σ.discOne (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t)))) +
-      (fun _ => τ₀) * ((((fun _ => (1 : ℝ)) - coneStep φa φb ∘ fun t =>
+      (fun _ => τ₀) * ((((fun _ => (1 : ℝ)) - Analysis.Parabolic.Energy.timeCutoff φa φb ∘ fun t =>
         discAngle (σ.discOne (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t))) *
           fun t => σ.angleOneCone (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t)) +
-        (coneStep φa φb ∘ fun t =>
+        (Analysis.Parabolic.Energy.timeCutoff φa φb ∘ fun t =>
           discAngle (σ.discOne (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t))) *
           fun t => σ.angleTwoConeC (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t)) := by
     funext t
@@ -266,22 +266,22 @@ theorem exists_hasDerivAt_angleConeC (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 ≤ 
   have hl1 := coneStep_le_one φa φb (discAngle (σ.discOne z))
   have hl' := deriv_coneStep_nonneg hφ (discAngle (σ.discOne z))
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
-  have hbr : (1 - coneStep φa φb (discAngle (σ.discOne z))) * d₁ +
-      coneStep φa φb (discAngle (σ.discOne z)) * d₂ < 0 := by
+  have hbr : (1 - Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z))) * d₁ +
+      Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z)) * d₂ < 0 := by
     have := convex_comb_pos hl0 hl1 (neg_pos.2 hd₁) (neg_pos.2 hd₂)
     linarith
-  have hlo : deriv (coneStep φa φb) (discAngle (σ.discOne z)) *
+  have hlo : deriv (Analysis.Parabolic.Energy.timeCutoff φa φb) (discAngle (σ.discOne z)) *
       (σ.angleTwoConeC z - σ.angleOneCone z) ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos hl' (by linarith)
-  have key : τ₀ * ((1 - coneStep φa φb (discAngle (σ.discOne z))) * d₁ +
-      coneStep φa φb (discAngle (σ.discOne z)) * d₂ +
-      deriv (coneStep φa φb) (discAngle (σ.discOne z)) *
+  have key : τ₀ * ((1 - Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z))) * d₁ +
+      Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z)) * d₂ +
+      deriv (Analysis.Parabolic.Energy.timeCutoff φa φb) (discAngle (σ.discOne z)) *
         (σ.angleTwoConeC z - σ.angleOneCone z)) + (1 - τ₀) * -(p : ℝ) < 0 := by
     rcases eq_or_lt_of_le hτ0 with h' | h'
     · rw [← h']
       linarith
-    · have : τ₀ * ((1 - coneStep φa φb (discAngle (σ.discOne z))) * d₁ +
-          coneStep φa φb (discAngle (σ.discOne z)) * d₂ + deriv (coneStep φa φb)
+    · have : τ₀ * ((1 - Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z))) * d₁ +
+          Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z)) * d₂ + deriv (Analysis.Parabolic.Energy.timeCutoff φa φb)
             (discAngle (σ.discOne z)) * (σ.angleTwoConeC z - σ.angleOneCone z)) < 0 :=
         mul_neg_of_pos_of_neg h' (by linarith)
       have : (1 - τ₀) * -(p : ℝ) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith)

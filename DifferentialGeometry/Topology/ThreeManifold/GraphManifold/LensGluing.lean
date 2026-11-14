@@ -245,24 +245,24 @@ theorem lensMatching_apply (t : Torus) :
 theorem lensRight_seamMap_lensMatching (t : Torus) {s : ℝ} (h₁ : -1 ≤ s) (h₂ : s ≤ 1) :
     (lensRightCover p q hpq).seamMap (lensMatching p q hpq t, -s) =
       (lensLeftCover p q hpq).seamMap (t, s) := by
-  have hu : (t.1 * circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ p =
+  have hu : (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ p =
       (lensMatching p q hpq t).2 := by
     rw [lensMatching_apply, lensMatching_pow_alg, circleRootOf_pow]
   rw [TwistedCover.seamMap_eq_cover _ (y := (lensMatching p q hpq t, -s)) hu]
-  have hv : (lensMatching p q hpq t).1 * (t.1 * circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q =
-      circleRootOf p t.2 := by
-    have h := lensMatching_first_alg p q t.1 (circleRootOf p t.2) (lensCoeff_spec p q hpq)
+  have hv : (lensMatching p q hpq t).1 * (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q =
+      Circle.circleRootOf p t.2 := by
+    have h := lensMatching_first_alg p q t.1 (Circle.circleRootOf p t.2) (lensCoeff_spec p q hpq)
     rw [circleRootOf_pow] at h
     exact h
   change lensCover p q hpq (sphereSwap (cliffordSeamMap (((lensMatching p q hpq t).1 *
-    (t.1 * circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q,
-    t.1 * circleRootOf p t.2 ^ lensCoeffQ p q hpq), -s))) =
-    lensCover p q hpq (cliffordSeamMap ((t.1 * circleRootOf p t.2 ^ lensCoeffQ p q hpq,
-      circleRootOf p t.2), s))
+    (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q,
+    t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq), -s))) =
+    lensCover p q hpq (cliffordSeamMap ((t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq,
+      Circle.circleRootOf p t.2), s))
   rw [hv]
   exact congrArg (lensCover p q hpq)
-    (sphereSwap_cliffordSeamMap_swap (t.1 * circleRootOf p t.2 ^ lensCoeffQ p q hpq,
-      circleRootOf p t.2) h₁ h₂)
+    (sphereSwap_cliffordSeamMap_swap (t.1 * Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq,
+      Circle.circleRootOf p t.2) h₁ h₂)
 
 abbrev LensCut : Type := (lensLeftCover p q hpq).pieceSet ⊕ (lensRightCover p q hpq).pieceSet
 

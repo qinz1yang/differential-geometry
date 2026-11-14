@@ -71,13 +71,13 @@ theorem exists_seam_of_cutMap_eq {x y : T.cutCarrier.Carrier} {k k' : Fin T.comp
     ∃ d τ, T.cutMap x = T.seam d (τ, 0) ∧
       ((T.leftPiece d = k ∧ T.rightPiece d = k') ∨ (T.leftPiece d = k' ∧ T.rightPiece d = k)) := by
   rcases T.cutMap_eq_cases h with rfl | ⟨d, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
-  · exact absurd (T.eq_of_mem_piece' hx hy) hkk
+  · exact absurd (T.piece_eq_of_mem hx hy) hkk
   · obtain ⟨τ, hτ⟩ := T.exists_seam_of_mem_left h1
-    exact ⟨d, τ, hτ, Or.inl ⟨T.eq_of_mem_piece' (T.left_owned d h1) hx,
-      T.eq_of_mem_piece' (T.right_owned d h2) hy⟩⟩
+    exact ⟨d, τ, hτ, Or.inl ⟨T.piece_eq_of_mem (T.left_owned d h1) hx,
+      T.piece_eq_of_mem (T.right_owned d h2) hy⟩⟩
   · obtain ⟨τ, hτ⟩ := T.exists_seam_of_mem_right h1
-    exact ⟨d, τ, hτ, Or.inr ⟨T.eq_of_mem_piece' (T.left_owned d h2) hy,
-      T.eq_of_mem_piece' (T.right_owned d h1) hx⟩⟩
+    exact ⟨d, τ, hτ, Or.inr ⟨T.piece_eq_of_mem (T.left_owned d h2) hy,
+      T.piece_eq_of_mem (T.right_owned d h1) hx⟩⟩
 
 theorem exists_seam_of_cutMap_eq_of_ne {x y : T.cutCarrier.Carrier} (hxy : x ≠ y)
     (h : T.cutMap x = T.cutMap y) :
@@ -416,11 +416,11 @@ theorem ne_of_mem_block {c : Fin E.toTorus.pairing.count}
     (hb : x ∈ E.toTorus.pairing.gluing.left c ∨ x ∈ E.toTorus.pairing.gluing.right c) : c ≠ j := by
   rintro rfl
   rcases hb with hb | hb
-  · have := E.toTorus.eq_of_mem_piece' (E.toTorus.left_owned c hb) hx
+  · have := E.toTorus.piece_eq_of_mem (E.toTorus.left_owned c hb) hx
     rcases E.seamPiece_eq_or (j := c) (b := b) true with e | e
     · exact hk₀.1 (this.symm.trans e)
     · exact hk₀.2 (this.symm.trans e)
-  · have := E.toTorus.eq_of_mem_piece' (E.toTorus.right_owned c hb) hx
+  · have := E.toTorus.piece_eq_of_mem (E.toTorus.right_owned c hb) hx
     rcases E.seamPiece_eq_or (j := c) (b := b) false with e | e
     · exact hk₀.1 (this.symm.trans e)
     · exact hk₀.2 (this.symm.trans e)
@@ -498,8 +498,8 @@ theorem seamPoint_of_pieceMap_eq_solid (D : E.SideData h K a δ₂) (hC : E.Capp
       have hk := ((E.piece k.1).trivialization q).2
       rw [hxy] at hk
       rcases hy with hy | hy
-      · exact k.2.1 (E.toTorus.eq_of_mem_piece' hk hy)
-      · exact k.2.2 (E.toTorus.eq_of_mem_piece' hk hy)
+      · exact k.2.1 (E.toTorus.piece_eq_of_mem hk hy)
+      · exact k.2.2 (E.toTorus.piece_eq_of_mem hk hy)
     obtain ⟨d, τ, hτ, hb⟩ := E.toTorus.exists_seam_of_cutMap_eq_of_ne hy' hcut
     have hd : d ≠ j := ne_of_mem_block k.2 ((E.piece k.1).trivialization q).2 hb
     refine ⟨⟨d, hd⟩, (sideTwist D ⟨d, hd⟩ true).symm τ, ?_⟩
@@ -673,7 +673,7 @@ theorem cappedMap_overlap (D : E.SideData h K a δ₂) (hC : E.CappedConditions 
     have hcut := SplitTube.coreMap_injOn K (pieceMap_core hC k q).1 (pieceMap_core hC k' q').1 he
     by_cases hxy : ((E.piece k.1).trivialization q).val = ((E.piece k'.1).trivialization q').val
     · left
-      have hk : k = k' := Subtype.ext (E.toTorus.eq_of_mem_piece'
+      have hk : k = k' := Subtype.ext (E.toTorus.piece_eq_of_mem
         ((E.piece k.1).trivialization q).2 (hxy ▸ ((E.piece k'.1).trivialization q').2))
       subst hk
       have hq : q = q' := (E.piece k.1).trivialization.injective (Subtype.ext hxy)
