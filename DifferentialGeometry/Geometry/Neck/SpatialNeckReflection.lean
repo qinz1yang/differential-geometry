@@ -183,11 +183,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N]
 
 namespace SpatialNeckWitness
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness
 
 variable {h : SmoothRiemannianMetric I N} {yStar : SpatialNeckSphere}
   {p : N} {epsilon : ℝ} (W : SpatialNeckWitness h yStar p epsilon)
 
-def reflect : SpatialNeckWitness h yStar p epsilon where
+def _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness.reflect : SpatialNeckWitness h yStar p epsilon where
   dimension_three := W.dimension_three
   complete := W.complete
   epsilon_pos := W.epsilon_pos
@@ -231,30 +232,30 @@ def reflect : SpatialNeckWitness h yStar p epsilon where
     rw [spatialNeckReflection_metricDerivNormSupOn]
     exact W.closeness
 
-@[simp] theorem reflect_embedding (x : spatialNeckBuffer epsilon) :
+@[simp] theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness.reflect_embedding (x : spatialNeckBuffer epsilon) :
     (reflect W).embedding x = W.embedding (spatialNeckReflection epsilon x) := rfl
 
-@[simp] theorem reflect_centralMap (y : SpatialNeckSphere) :
+@[simp] theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness.reflect_centralMap (y : SpatialNeckSphere) :
     (reflect W).centralMap y = W.centralMap y := by
   change W.embedding (spatialNeckReflection epsilon
     (spatialNeckCentralPoint epsilon W.epsilon_pos y)) = W.centralMap y
   rw [spatialNeckReflection_central]
   rfl
 
-@[simp] theorem reflect_centralSphere : (reflect W).centralSphere = W.centralSphere := by
+@[simp] theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness.reflect_centralSphere : (reflect W).centralSphere = W.centralSphere := by
   rw [(reflect W).centralSphere_eq_range, W.centralSphere_eq_range]
   congr 1
   funext y
   exact reflect_centralMap W y
 
-@[simp] theorem reflect_core : (reflect W).core = W.core := by
+@[simp] theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness.reflect_core : (reflect W).core = W.core := by
   change (W.embedding ∘ spatialNeckReflection epsilon) '' spatialNeckClosedCore epsilon = _
   calc
     _ = W.embedding '' (spatialNeckReflection epsilon '' spatialNeckClosedCore epsilon) :=
       (Set.image_image W.embedding (spatialNeckReflection epsilon) _).symm
     _ = W.core := congrArg (fun K => W.embedding '' K) (spatialNeckReflection_image_core epsilon)
 
-@[simp] theorem reflect_image : (reflect W).image = W.image := by
+@[simp] theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness.reflect_image : (reflect W).image = W.image := by
   ext q
   constructor
   · rintro ⟨x, hx⟩
