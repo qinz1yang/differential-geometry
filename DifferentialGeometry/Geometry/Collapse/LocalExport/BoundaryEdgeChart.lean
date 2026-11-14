@@ -83,7 +83,7 @@ theorem edge_submersion_interior (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * �
   have hqx : q = x := Subtype.ext hq
   subst hqx
   obtain ⟨hd, hη5, ht5⟩ := hqY
-  have hstage := C.stageMap_contMDiff 1
+  have hstage := C.contMDiff_stageMap 1
   have hfd := (((S.edgeKappa j).contDiff.comp_contMDiff hstage) q.val).mdifferentiableAt (by simp)
   have h1 := surjective_mfderiv_clm_comp realToFin1 hfd
     (C.submersion_edge hσ hb j hd

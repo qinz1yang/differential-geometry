@@ -123,7 +123,7 @@ theorem compactDualTetraBall_inter_faceDisk_subset_boundary
     closure_minimal sdiff_subset (u.finite_toSet.isCompact_convexHull ℝ).isClosed
   rintro x ⟨hxt, hxs⟩
   refine ⟨subset_closure hxt, fun hxint => ?_⟩
-  have hxopen : x ∈ openSimplex t.1 := by
+  have hxopen : x ∈ Analysis.Convex.openSimplex t.1 := by
     rw [← interior_convexHull_eq_openSimplex (K.indep t.2.1)
       (by rw [t.2.2, finrank_euclideanSpace_fin])]
     exact interior_mono (hsub t.1) hxint

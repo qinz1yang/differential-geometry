@@ -267,7 +267,7 @@ theorem LocallyFinitePLPieceIn.isOpen_preimage_of_carrier_class
     {G R : Set E}
     (hG : ∀ τ ∈ 𝒦.complex.faces, ∀ u ∈ τ, ∀ u' ∈ τ, u ∉ t → u' ∉ t → u ∈ G → u' ∈ G)
     (hR : ∀ z, z ∈ R ↔ z ∈ 𝒦.complex.space ∧
-      ∃ τ ∈ 𝒦.complex.faces, z ∈ openSimplex τ ∧ ∃ u ∈ τ, u ∉ t ∧ u ∈ G) :
+      ∃ τ ∈ 𝒦.complex.faces, z ∈ Analysis.Convex.openSimplex τ ∧ ∃ u ∈ τ, u ∉ t ∧ u ∈ G) :
     Disjoint R (convexHull ℝ (t : Set E)) ∧
       IsOpen ((Subtype.val : 𝒦.complex.space → E) ⁻¹' R) ∧
       IsOpen ((Subtype.val : 𝒦.complex.space → E) ⁻¹' (R ∪ convexHull ℝ (t : Set E))ᶜ) := by
@@ -283,13 +283,13 @@ theorem LocallyFinitePLPieceIn.isOpen_preimage_of_carrier_class
       IsOpen (⋂ v ∈ τ, (Subtype.val : 𝒦.complex.space → E) ⁻¹' openStar 𝒦.complex v) :=
     fun τ => isOpen_biInter_finset fun v _ => hstarOpen v
   have hmem : ∀ (z : 𝒦.complex.space) (τ : Finset E), τ ∈ 𝒦.complex.faces →
-      (z : E) ∈ openSimplex τ →
+      (z : E) ∈ Analysis.Convex.openSimplex τ →
       z ∈ ⋂ v ∈ τ, (Subtype.val : 𝒦.complex.space → E) ⁻¹' openStar 𝒦.complex v :=
     fun z τ hτ hz => mem_iInter₂.mpr fun v hv =>
       ⟨z.2, notMem_avoidingUnion_of_mem_openSimplex _ hτ hz hv⟩
   have hsup : ∀ (z : 𝒦.complex.space) (τ τ' : Finset E), τ' ∈ 𝒦.complex.faces →
       z ∈ (⋂ v ∈ τ, (Subtype.val : 𝒦.complex.space → E) ⁻¹' openStar 𝒦.complex v) →
-      (z : E) ∈ openSimplex τ' → τ ⊆ τ' := by
+      (z : E) ∈ Analysis.Convex.openSimplex τ' → τ ⊆ τ' := by
     intro z τ τ' hτ' hz hzτ' v hv
     by_contra hvτ'
     exact (mem_iInter₂.mp hz v hv).2

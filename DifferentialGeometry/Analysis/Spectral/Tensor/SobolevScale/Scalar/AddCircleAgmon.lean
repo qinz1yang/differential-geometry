@@ -138,7 +138,7 @@ private theorem exists_agmon_ccTensor_spectral
       |TensorRSField.scalar0 S.toSection z| ^ 2 ≤
         C * ‖ccTensorToHs g 0 0 S‖ * ‖ccTensorToHs g 0 1 S‖ := by
   obtain ⟨K, hK, hbound⟩ := exists_agmon_ccTensor g
-  obtain ⟨A, hA, hjet⟩ := hsJet_le g 0 0
+  obtain ⟨A, hA, hjet⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm g 0 0
   have hnormeq {a b : ℝ} (h : a = b) (S : SmoothCcTensor g 0 0) :
       ‖ccTensorToHs g 0 a S‖ = ‖ccTensorToHs g 0 b S‖ := by
     subst b

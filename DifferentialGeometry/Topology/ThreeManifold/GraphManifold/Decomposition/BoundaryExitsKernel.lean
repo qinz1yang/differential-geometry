@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageSource
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -90,8 +91,8 @@ structure BoundaryExitsKernel (d : BoundaryExitsData W Bs n ι)
   src1_eq : d.src1 = d.eParent ∩ {p | d.height p ≤ d.lvl}
   slimPiece_eq : d.slimPiece = d.src2 ∩ d.q2 ⁻¹' d.Dset
   M₁_eq : d.M₁ = (interior ((⋃ k, d.zdom k) ∪ ⋃ i, d.cuspCore i))ᶜ
-  M₂_eq : d.M₂ = d.M₁ \ relInt d.M₁ d.slimPiece
-  remainder_eq : d.remainder = d.M₂ \ relInt d.M₂ d.edgePiece
+  M₂_eq : d.M₂ = d.M₁ \ Topology.relInterior d.M₁ d.slimPiece
+  remainder_eq : d.remainder = d.M₂ \ Topology.relInterior d.M₂ d.edgePiece
   remainder_sat : d.remainder = d.src0 ∩ d.q0 ⁻¹' (d.q0 '' d.remainder)
 
 theorem BoundaryExitsKernel.rows_link {d : BoundaryExitsData W Bs n ι}

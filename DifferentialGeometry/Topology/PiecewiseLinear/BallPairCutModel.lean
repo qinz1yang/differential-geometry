@@ -34,10 +34,10 @@ variable [DecidableEq E] {F : Finset E} {c d m p q z : E} {ℓ : E →ₗ[ℝ] �
   (hT₂ : AffineIndependent ℝ ((↑) : (insert d (insert m F) : Finset E) → E))
   (hℓ : ∀ v ∈ (insert m F : Finset E), ℓ v = r) (hℓc : ℓ c < r) (hℓd : r < ℓ d)
   (hℓp : ℓ p < r)
-  (hz : z ∈ openSimplex (insert m F : Finset E)) (hzs : z ∈ segment ℝ p d)
+  (hz : z ∈ Analysis.Convex.openSimplex (insert m F : Finset E)) (hzs : z ∈ segment ℝ p d)
 
 include hFcard hcdF hdF hT in
-theorem isPLBallPair_cut_union (hp : p ∈ openSimplex (insert c (insert d F) : Finset E))
+theorem isPLBallPair_cut_union (hp : p ∈ Analysis.Convex.openSimplex (insert c (insert d F) : Finset E))
     (hcd : c ≠ d) (hpc : p ≠ c) (hpd : p ≠ d)
     (hrad : IsRadiallyInjective p ({c, d} : Set E)) :
     IsPLBallPair 2 1 (convexHull ℝ ((insert c (insert d F) : Finset E) : Set E))
@@ -54,7 +54,7 @@ theorem isPLBallPair_cut_union (hp : p ∈ openSimplex (insert c (insert d F) : 
       (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)) h2
 
 include hFcard hcmF hmF hT₁ hℓ hℓc hℓd hz hzs in
-theorem isPLBallPair_cut_left (hp₁ : p ∈ openSimplex (insert c (insert m F) : Finset E))
+theorem isPLBallPair_cut_left (hp₁ : p ∈ Analysis.Convex.openSimplex (insert c (insert m F) : Finset E))
     (hcz : c ≠ z) (hpc : p ≠ c) (hpz : p ≠ z)
     (hrad₁ : IsRadiallyInjective p ({c, z} : Set E)) :
     IsPLBallPair 2 1 (convexHull ℝ ((insert c (insert m F) : Finset E) : Set E))
@@ -94,7 +94,7 @@ theorem isPLBallPair_cut_left (hp₁ : p ∈ openSimplex (insert c (insert m F) 
         ⟨m, Finset.mem_insert_self m F⟩, fun h => hcmF (h ▸ Finset.mem_insert_self c _)⟩) hzFm
 
 include hFcard hdmF hmF hT₂ hℓ hℓc hℓd hℓp hz hzs in
-theorem isPLBallPair_cut_right (hq : q ∈ openSimplex (insert d (insert m F) : Finset E))
+theorem isPLBallPair_cut_right (hq : q ∈ Analysis.Convex.openSimplex (insert d (insert m F) : Finset E))
     (hqs : q ∈ segment ℝ z d) (hzd : z ≠ d) (hqz : q ≠ z) (hqd : q ≠ d)
     (hrad₂ : IsRadiallyInjective q ({z, d} : Set E)) :
     IsPLBallPair 2 1 (convexHull ℝ ((insert d (insert m F) : Finset E) : Set E))

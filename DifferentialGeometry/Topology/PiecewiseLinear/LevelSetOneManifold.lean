@@ -73,10 +73,10 @@ theorem exists_levelComplex_of_cofaces [FiniteDimensional ℝ E]
     (hr : ∀ v ∈ K.vertices, ℓ v ≠ r)
     (hcard : ∀ s ∈ K.faces, (convexHull ℝ (s : Set E) ∩ {x | ℓ x = r}).Nonempty → s.card ≤ 3)
     (W : Set E)
-    (hcof : ∀ s ∈ K.faces, s.card = 2 → ∀ x ∈ openSimplex s, ℓ x = r →
+    (hcof : ∀ s ∈ K.faces, s.card = 2 → ∀ x ∈ Analysis.Convex.openSimplex s, ℓ x = r →
       (x ∈ W → ∃ a, {w | w ∉ s ∧ insert w s ∈ K.faces} = {a}) ∧
       (x ∉ W → ∃ a b, a ≠ b ∧ {w | w ∉ s ∧ insert w s ∈ K.faces} = {a, b}))
-    (htri : ∀ s ∈ K.faces, s.card = 3 → ∀ x ∈ openSimplex s, ℓ x = r → x ∉ W) :
+    (htri : ∀ s ∈ K.faces, s.card = 3 → ∀ x ∈ Analysis.Convex.openSimplex s, ℓ x = r → x ∉ W) :
     ∃ G : Geometry.SimplicialComplex ℝ E, G.faces.Finite ∧
       G.space = K.space ∩ {x | ℓ x = r} ∧ (∀ u ∈ G.faces, u.card ≤ 2) ∧
       (∀ x ∈ G.space ∩ W, {x} ∈ G.faces) ∧
@@ -137,7 +137,7 @@ theorem exists_levelComplex_of_cofaces [FiniteDimensional ℝ E]
     have hvc := hcard v hv ⟨p, hpv, hGr p hpG⟩
     omega
   have hcarrierK : ∀ x ∈ G.space,
-      ∃ s ∈ K.faces, x ∈ openSimplex s ∧ (s.card = 2 ∨ s.card = 3) := by
+      ∃ s ∈ K.faces, x ∈ Analysis.Convex.openSimplex s ∧ (s.card = 2 ∨ s.card = 3) := by
     intro x hx
     have hxK : x ∈ K.space := by
       rw [hGlevel] at hx
@@ -180,7 +180,7 @@ theorem exists_levelComplex_of_cofaces [FiniteDimensional ℝ E]
   · intro x hxG
     have hx : x ∈ G.space := G.subset_space hxG (Finset.mem_singleton_self x)
     have hxr := hGr x hx
-    have hxt : x ∈ openSimplex T := hKT (by rw [← hGlevel]; exact hx)
+    have hxt : x ∈ Analysis.Convex.openSimplex T := hKT (by rw [← hGlevel]; exact hx)
     obtain ⟨s, hs, hxs, hs23⟩ := hcarrierK x hx
     have hxsv : x ∈ convexHull ℝ (s : Set E) := openSimplex_subset_convexHull s hxs
     have hst := hsup s hs x hxsv hxr

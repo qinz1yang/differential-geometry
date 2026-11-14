@@ -212,7 +212,7 @@ theorem graphDualCell_inter_residual_eq_boundary_remainder
       have hle := Finset.card_le_card hes
       simp only [e.2.2.1, Finset.card_singleton] at hle
       omega
-    have hopen : openSimplex u' ⊆ F.space \ U := by
+    have hopen : Analysis.Convex.openSimplex u' ⊆ F.space \ U := by
       intro z hz
       have hzconv := openSimplex_subset_convexHull u' hz
       refine ⟨hCRF ⟨C.convexHull_subset_space hu'C hzconv, ?_⟩, ?_⟩

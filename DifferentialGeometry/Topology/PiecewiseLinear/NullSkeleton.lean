@@ -78,7 +78,7 @@ theorem volume_space_sdiff_iUnion_openFace_eq_zero (μ : Measure E) [IsAddHaarMe
           have hcard : t.card = Module.finrank ℝ E + 1 := by
             simpa using (K.indep ht).affineSpan_eq_top_iff_card_eq_finrank_add_one.mp
               (by simpa using hspan)
-          have hopen : x ∈ DifferentialGeometry.Topology.PiecewiseLinear.openSimplex t := by
+          have hopen : x ∈ DifferentialGeometry.Analysis.Convex.openSimplex t := by
             rw [← DifferentialGeometry.Topology.PiecewiseLinear.interior_convexHull_eq_openSimplex
               (K.indep ht) hcard]
             exact hint

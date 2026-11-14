@@ -101,13 +101,13 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
             X (e ⟨s, τ • w⟩) = prof τ • Y) ∧
         (∀ x, infDist x S ≤ ℓ → ι (e.symm x) = ψ x) ∧
         (∀ x, ℓ ≤ infDist x S →
-          hittingTime φ (fun y => infDist y S) x ℓ ≤ 0 ∧
-          infDist (φ (hittingTime φ (fun y => infDist y S) x ℓ) x) S = ℓ ∧
-          e.symm x = (⟨(e.symm (φ (hittingTime φ (fun y => infDist y S) x ℓ) x)).proj,
-            ((ℓ - hittingTime φ (fun y => infDist y S) x ℓ) / ℓ) •
-              (e.symm (φ (hittingTime φ (fun y => infDist y S) x ℓ) x)).2⟩ : TotalSpace F V)) ∧
+          Topology.Flow.FlowBand.hittingTime φ (fun y => infDist y S) x ℓ ≤ 0 ∧
+          infDist (φ (Topology.Flow.FlowBand.hittingTime φ (fun y => infDist y S) x ℓ) x) S = ℓ ∧
+          e.symm x = (⟨(e.symm (φ (Topology.Flow.FlowBand.hittingTime φ (fun y => infDist y S) x ℓ) x)).proj,
+            ((ℓ - Topology.Flow.FlowBand.hittingTime φ (fun y => infDist y S) x ℓ) / ℓ) •
+              (e.symm (φ (Topology.Flow.FlowBand.hittingTime φ (fun y => infDist y S) x ℓ) x)).2⟩ : TotalSpace F V)) ∧
         ContMDiffOn I 𝓘(ℝ, ℝ) ((r - 2 : ℕ∞) : ℕ∞ω)
-          (fun x => hittingTime φ (fun y => infDist y S) x ℓ) {x | ℓ < infDist x S} := by
+          (fun x => Topology.Flow.FlowBand.hittingTime φ (fun y => infDist y S) x ℓ) {x | ℓ < infDist x S} := by
   classical
   have hr2 : 2 ≤ r := le_trans (by norm_num) hr
   have hr1 : 1 ≤ r := le_trans (by norm_num) hr
@@ -251,7 +251,7 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
     (by positivity) (by positivity) (by linarith only [hε]) (by linarith only [hε]) Φ hΦsrc hΦtgt
     (fun z hz => hΦrad z hz) φ hφs hφ0 hφadd hinc hcross hrad
   have hcrossτ : ∀ x, ε / 2 ≤ infDist x S →
-      infDist (φ (hittingTime φ (fun y => infDist y S) x (ε / 2)) x) S = ε / 2 := by
+      infDist (φ (Topology.Flow.FlowBand.hittingTime φ (fun y => infDist y S) x (ε / 2)) x) S = ε / 2 := by
     intro x hx
     obtain ⟨t, ht, -⟩ := hcross x hx
     rw [hittingTime_eq_of_infDist_eq g hr2 hnorm hSc hSne X hXc hφc hφ0 hφadd hφder hε6 hout6

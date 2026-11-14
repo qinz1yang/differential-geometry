@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem exists_height_preserving_chart_of_transverse_face
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (hK : IsCombinatorialManifold 2 K)
     (ℓ : E →L[ℝ] ℝ) {s : Finset E} (hs : s ∈ K.faces) {x d : E}
-    (hx : x ∈ openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hℓd : ℓ d ≠ 0) :
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hℓd : ℓ d ≠ 0) :
     ∃ (h : E ≃ₜ E) (P : Submodule ℝ E), IsPLHomeomorphOn h univ univ ∧ h 0 = x ∧
       Module.finrank ℝ P = 2 ∧ (∃ v ∈ P, ℓ v ≠ 0) ∧
       (∀ y, ℓ (h y) = ℓ y + ℓ x) ∧
@@ -117,7 +117,7 @@ theorem exists_height_preserving_chart_of_transverse_face
 theorem eventually_hasPLCrossingAt_image_fiber_of_transverse_face
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (hK : IsCombinatorialManifold 2 K)
     (hdimE : Module.finrank ℝ E = 3) (ℓ : E →L[ℝ] ℝ) {s : Finset E} (hs : s ∈ K.faces)
-    {x d : E} (hx : x ∈ openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hℓd : ℓ d ≠ 0)
+    {x d : E} (hx : x ∈ Analysis.Convex.openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hℓd : ℓ d ≠ 0)
     (H : E ≃ₜ E) (hH : IsPLHomeomorphOn H univ univ) (hheight : ∀ y, ℓ (H y) = ℓ y) :
     ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, HasPLCrossingAt (H '' K.space) {y | f y = f (H x)} (H x) := by
   obtain ⟨g, P, hg, hg0, hP, ⟨v, hv, hℓv⟩, hglevel, hlocal⟩ :=

@@ -158,7 +158,7 @@ theorem exists_uniform_metricCutCapEvent_volume_bound :
     retainedCoreChartedSpace ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj R
   obtain ⟨hrec, d, w, hmap, hside, hratio, hlow, hupp, hw, hcapvol⟩ := hprep L.metric
     (fun b : Bidx => x₀ b.val.1) (fun b : Bidx => precision b.val.1) (fun b : Bidx => d₀ b.val.1)
-    (fun b => (hle b.val.1).trans (min_le_left _ _)) (fun b => cuttingSign b.val.2) (fun b => cuttingSign_sq b.val.2)
+    (fun b => (hle b.val.1).trans (min_le_left _ _)) (fun b => Topology.boolSign b.val.2) (fun b => cuttingSign_sq b.val.2)
   let gRet : SmoothRiemannianMetric ThreeModel Ret := finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
     G.terminalRegularOpen L.metric R hRet c hc x₀ (fun _ => m + 6) d₀ hOriginal hrec d hmap hside w
   have hTensor := finiteFullPreparedMetric_retainedCore_inner ThreeModel hδ f hf hdisj hs

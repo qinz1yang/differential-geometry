@@ -310,7 +310,7 @@ theorem exists_small_homeomorphs_generalPosition_in_halfSpace_with_lipschitz_dis
         ∀ s ∈ C.faces, 2 ≤ s.card → (∀ v ∈ s, ℓ v = 0) → s ∈ (boundaryComplex 2 C).faces := by
     intro C hC s hs _ hs0
     let x := s.centroid ℝ id
-    have hx : x ∈ openSimplex s := centroid_mem_openSimplex (C.nonempty_of_mem_faces hs)
+    have hx : x ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (C.nonempty_of_mem_faces hs)
     have hxHull := openSimplex_subset_convexHull s hx
     have hkerHull : convexHull ℝ (s : Set E) ⊆ LinearMap.ker ℓ :=
       convexHull_min (fun v hv => hs0 v hv) (LinearMap.ker ℓ).convex

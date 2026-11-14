@@ -49,7 +49,7 @@ theorem hurewiczCubeClass_natural {x : X} (f : C(X, Y)) (c : GenLoop (Fin 3) X x
     rw [HomologicalComplex.homologyπ_naturality, ← Category.assoc,
       HomologicalComplex.liftCycles_comp_cyclesMap]
     apply congrArg (fun k :
-      Topology.integralCoefficients ⟶
+      SingularPair.integerCoefficients ⟶
         (Topology.IntegralChains Y).cycles 3 =>
       k ≫ (Topology.IntegralChains Y).homologyπ 3)
     apply (cancel_mono
@@ -57,7 +57,7 @@ theorem hurewiczCubeClass_natural {x : X} (f : C(X, Y)) (c : GenLoop (Fin 3) X x
     simp only [HomologicalComplex.liftCycles_i]
     exact Topology.hurewiczCubeChain_natural f c
   exact (congrArg (fun k :
-    Topology.integralCoefficients ⟶
+    SingularPair.integerCoefficients ⟶
       Topology.IntegralHomology Y 3 => k (ULift.up 1)) he).symm
 
 def cubeSphereCollapse (n : ℕ) : GenLoop (Fin (n + 1)) (liftedHomotopySphere.{u} n)

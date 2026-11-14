@@ -655,7 +655,7 @@ theorem exists_triangulation_doublePointSet [FiniteDimensional ℝ F]
   obtain ⟨G, hfinite, hspace, hcover⟩ := exists_simplicialComplex_of_forall_isHPolytope C hC
   refine ⟨G, hfinite, hspace.trans (doublePointSet_simplicialMap_eq_iUnion K φ hind hinj).symm,
     fun u hu => ?_⟩
-  have huc : u.centroid ℝ id ∈ openSimplex u := centroid_mem_openSimplex (G.nonempty_of_mem_faces
+  have huc : u.centroid ℝ id ∈ Analysis.Convex.openSimplex u := centroid_mem_openSimplex (G.nonempty_of_mem_faces
     hu)
   have hucG : u.centroid ℝ id ∈ G.space := G.convexHull_subset_space hu
     (openSimplex_subset_convexHull _ huc)
@@ -765,7 +765,7 @@ theorem faceStarComplex_faces_finite (K : Geometry.SimplicialComplex ℝ E) [Fin
 
 open Classical in
 theorem faceStarComplex_space (K : Geometry.SimplicialComplex ℝ E) {s : Finset E} (hs : s ∈ K.faces)
-    {x : E} (hx : x ∈ openSimplex s) : (faceStarComplex K s).space = closedStar K x := by
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) : (faceStarComplex K s).space = closedStar K x := by
   ext y
   constructor
   · intro hy
@@ -782,7 +782,7 @@ theorem faceStarComplex_space (K : Geometry.SimplicialComplex ℝ E) {s : Finset
 
 open Classical in
 theorem coneComplex_starAvoiding_space (K : Geometry.SimplicialComplex ℝ E)
-    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ openSimplex s) :
+    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) :
     (coneComplex (isConeBase_starAvoiding K hs hx)).space = closedStar K x := by
   let hcone := isConeBase_starAvoiding K hs hx
   have hxx : x ∈ closedStar K x := mem_iUnion₂.mpr
@@ -831,7 +831,7 @@ theorem IsCombinatorialManifoldWithBoundary.isPLBall_faceStarComplex [FiniteDime
     (hK : IsCombinatorialManifoldWithBoundary (n + 1) K) {s : Finset E} (hs : s ∈ K.faces) :
     IsPLBall (n + 1) (faceStarComplex K s).space := by
   let x := s.centroid ℝ id
-  have hx : x ∈ openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
+  have hx : x ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
   have hxK : x ∈ K.space := K.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
   obtain ⟨R, hR, hfinite, hxR⟩ := exists_isSubdivision_singleton_mem K hxK
   have : Finite R.faces := hfinite.to_subtype
@@ -872,7 +872,7 @@ open Classical in
 theorem mem_boundaryComplex_faceStarComplex_space_iff [FiniteDimensional ℝ E]
     {n : ℕ} (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (hK : IsCombinatorialManifoldWithBoundary (n + 1) K) {s : Finset E} (hs : s ∈ K.faces)
-    {x : E} (hx : x ∈ openSimplex s) :
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) :
     x ∈ (boundaryComplex (n + 1) (faceStarComplex K s)).space ↔
       x ∈ (boundaryComplex (n + 1) K).space := by
   have hsS : s ∈ (faceStarComplex K s).faces := ⟨hs, by rwa [Finset.union_self]⟩
@@ -1442,7 +1442,7 @@ theorem simplicialMap_nonneg_of_nonneg_vertices (K : Geometry.SimplicialComplex 
 open Classical in
 theorem simplicialMap_eq_zero_iff_of_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E)
     (φ : E → ℝ) {s : Finset E} (hs : s ∈ K.faces) (hφ : ∀ v ∈ s, 0 ≤ φ v)
-    {x : E} (hx : x ∈ openSimplex s) : simplicialMap K φ x = 0 ↔ ∀ v ∈ s, φ v = 0 := by
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) : simplicialMap K φ x = 0 ↔ ∀ v ∈ s, φ v = 0 := by
   have hxs := openSimplex_subset_convexHull s hx
   have hpos := (mem_openSimplex_self_iff (K.indep hs) hxs).mp hx
   rw [simplicialMap_eq_of_mem K φ hs hxs]
@@ -1691,7 +1691,7 @@ open Classical in
 theorem eventually_mem_space_iff_mem_unique_coface_cone [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E} (hs : s ∈ K.faces)
     (hbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1) {a x : E}
-    (hcoface : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a}) (hx : x ∈ openSimplex s) :
+    (hcoface : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a}) (hx : x ∈ Analysis.Convex.openSimplex s) :
     ∀ᶠ y in 𝓝 x, y ∈ K.space ↔ ∃ z ∈ vectorSpan ℝ (s : Set E),
       ∃ r : ℝ, 0 ≤ r ∧ y - x = z + r • (a - x) := by
   have ha : a ∉ s ∧ insert a s ∈ K.faces := by
@@ -1720,7 +1720,7 @@ theorem hasPLBoundaryCrossingAt_of_unique_cofaces [FiniteDimensional ℝ E]
     (hLb : {w | w ∉ t ∧ insert w t ∈ L.faces} = {b})
     (ℓ : E →ₗ[ℝ] ℝ) (hST : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = LinearMap.ker ℓ)
     (ha : 0 < ℓ a) (hb : 0 < ℓ b) (hx : ℓ x = 0)
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) :
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) :
     HasPLBoundaryCrossingAt {y : E | 0 ≤ ℓ y} K.space L.space x := by
   have hrank : ∀ (P : Geometry.SimplicialComplex ℝ E) (u : Finset E), u ∈ P.faces → u.card = 2 →
       Module.finrank ℝ (vectorSpan ℝ (u : Set E)) = 1 := by
@@ -1870,7 +1870,7 @@ theorem eventually_mem_inter_iff_nonneg_ray_of_unique_cofaces [FiniteDimensional
     (hLb : {w | w ∉ t ∧ insert w t ∈ L.faces} = {b})
     (ℓ : E →ₗ[ℝ] ℝ) (hST : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = LinearMap.ker ℓ)
     (ha : 0 < ℓ a) (hb : 0 < ℓ b) (hx : ℓ x = 0)
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) :
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) :
     ∃ w : E, ℓ w = 1 ∧ ∀ᶠ y in 𝓝 x,
       y ∈ K.space ∩ L.space ↔ ∃ r : ℝ, 0 ≤ r ∧ y = x + r • w := by
   have hrank : ∀ (P : Geometry.SimplicialComplex ℝ E) (u : Finset E), u ∈ P.faces → u.card = 2 →
@@ -1902,7 +1902,7 @@ theorem neighbors_singleton_of_unique_cofaces [FiniteDimensional ℝ E]
     (hLb : {w | w ∉ t ∧ insert w t ∈ L.faces} = {b})
     (ℓ : E →ₗ[ℝ] ℝ) (hST : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = LinearMap.ker ℓ)
     (ha : 0 < ℓ a) (hb : 0 < ℓ b) (hx : ℓ x = 0)
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) (hxG : {x} ∈ G.faces) :
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces) :
     ∃ c, {y | y ≠ x ∧ {x, y} ∈ G.faces} = {c} := by
   obtain ⟨w, hw, hlocal⟩ := eventually_mem_inter_iff_nonneg_ray_of_unique_cofaces K L hdim hs ht
     hscard htcard hKbound hLbound hKa hLb ℓ hST ha hb hx hxs hxt
@@ -1916,7 +1916,7 @@ theorem neighbors_singleton_of_unique_cofaces [FiniteDimensional ℝ E]
 open Classical in
 theorem linearMap_eq_zero_iff_of_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E)
     (ℓ : E →ₗ[ℝ] ℝ) {s : Finset E} (hs : s ∈ K.faces) (hℓ : ∀ v ∈ s, 0 ≤ ℓ v)
-    {x : E} (hx : x ∈ openSimplex s) : ℓ x = 0 ↔ ∀ v ∈ s, ℓ v = 0 := by
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) : ℓ x = 0 ↔ ∀ v ∈ s, ℓ v = 0 := by
   have heq := simplicialMap_eqOn_affine K ℓ.toAffineMap
     (K.convexHull_subset_space hs (openSimplex_subset_convexHull s hx))
   exact heq ▸ simplicialMap_eq_zero_iff_of_mem_openSimplex K ℓ hs hℓ hx
@@ -2241,7 +2241,7 @@ theorem IsPLHomeomorphOn.mem_boundaryComplex_image [FiniteDimensional ℝ E] [Fi
     (hs : s ∈ (boundaryComplex (n + 1) K).faces) (ht : s.image φ ∈ L.faces) :
     s.image φ ∈ (boundaryComplex (n + 1) L).faces := by
   let y := (s.image φ).centroid ℝ id
-  have hy : y ∈ openSimplex (s.image φ) := centroid_mem_openSimplex (L.nonempty_of_mem_faces ht)
+  have hy : y ∈ Analysis.Convex.openSimplex (s.image φ) := centroid_mem_openSimplex (L.nonempty_of_mem_faces ht)
   have hyHull := openSimplex_subset_convexHull (s.image φ) hy
   rw [← image_convexHull_simplicialMap K φ hs.1
     (injOn_of_injOn_simplicialMap K φ hf.1.injOn hs.1)] at hyHull
@@ -2806,12 +2806,12 @@ theorem simplicialMap_indicator_compl_subcomplex_eq_zero_iff
       x ∈ L.space := by
   let S := barycentricSubdivision K
   let c : Finset E → E := fun s => s.centroid ℝ id
-  have hc : ∀ s ∈ K.faces, c s ∈ openSimplex s := centroid_mem_openSimplex_of_mem_faces K
+  have hc : ∀ s ∈ K.faces, c s ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex_of_mem_faces K
   have hxS : x ∈ S.space := (barycentricSubdivision_isSubdivision K).space_eq.symm ▸ hx
   obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex S hxS
   obtain ⟨d, hd, hdne, rfl⟩ := (mem_derived_faces_iff K hc).mp hs
   obtain ⟨u, hu, htop⟩ := hd.exists_top hdne
-  have hxu : x ∈ openSimplex u := mem_openSimplex_top K hc hd hu htop hxs
+  have hxu : x ∈ Analysis.Convex.openSimplex u := mem_openSimplex_top K hc hd hu htop hxs
   rw [simplicialMap_eq_zero_iff_of_mem_openSimplex S _ hs (fun v _ => by split_ifs <;> norm_num)
     hxs]
   constructor
@@ -3105,7 +3105,7 @@ theorem exists_small_simplicialMap_doublePointSet_with_boundary_in_halfSpace [Fi
     := by
     intro s hs hzero
     let x := s.centroid ℝ id
-    have hx : x ∈ openSimplex s := centroid_mem_openSimplex (R.nonempty_of_mem_faces hs)
+    have hx : x ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (R.nonempty_of_mem_faces hs)
     have hxR : x ∈ R.space := R.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
     have hxzero : ℓ (simplicialMap R φ x) = 0 := by
       rw [linearMap_simplicialMap]

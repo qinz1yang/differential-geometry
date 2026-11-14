@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable (n : ℕ)
 
 theorem mem_openSimplex_stdVertices_iff {x : Fin (n + 2) → ℝ} :
-    x ∈ openSimplex (stdVertices n) ↔ (∀ i, 0 < x i) ∧ ∑ i, x i = 1 := by
+    x ∈ Analysis.Convex.openSimplex (stdVertices n) ↔ (∀ i, 0 < x i) ∧ ∑ i, x i = 1 := by
   classical
   have hsum : ∀ l : Fin (n + 2) → ℝ,
       ∑ i, l i • (Pi.single i (1 : ℝ) : Fin (n + 2) → ℝ) = l := by
@@ -122,7 +122,7 @@ theorem isOpen_stdTarget : IsOpen (stdTarget n) := by
     (PiLp.continuous_ofLp 2 _)
 
 theorem stdLift_mem_openSimplex {y : EuclideanSpace ℝ (Fin (n + 1))} (hy : y ∈ stdTarget n) :
-    stdLift n y ∈ openSimplex (stdVertices n) := by
+    stdLift n y ∈ Analysis.Convex.openSimplex (stdVertices n) := by
   rw [mem_openSimplex_stdVertices_iff]
   refine ⟨fun i => ?_, ?_⟩
   · refine Fin.lastCases ?_ (fun j => ?_) i
@@ -134,7 +134,7 @@ theorem stdLift_mem_openSimplex {y : EuclideanSpace ℝ (Fin (n + 1))} (hy : y �
     simp_rw [stdLift_apply_castSucc]
     ring
 
-theorem stdProj_mem_stdTarget {x : Fin (n + 2) → ℝ} (hx : x ∈ openSimplex (stdVertices n)) :
+theorem stdProj_mem_stdTarget {x : Fin (n + 2) → ℝ} (hx : x ∈ Analysis.Convex.openSimplex (stdVertices n)) :
     stdProj n x ∈ stdTarget n := by
   rw [mem_openSimplex_stdVertices_iff] at hx
   refine ⟨fun i => ?_, ?_⟩
@@ -145,7 +145,7 @@ theorem stdProj_mem_stdTarget {x : Fin (n + 2) → ℝ} (hx : x ∈ openSimplex 
     rw [Fin.sum_univ_castSucc] at h
     linarith [hx.1 (Fin.last (n + 1))]
 
-theorem stdLift_stdProj_of_mem {x : Fin (n + 2) → ℝ} (hx : x ∈ openSimplex (stdVertices n)) :
+theorem stdLift_stdProj_of_mem {x : Fin (n + 2) → ℝ} (hx : x ∈ Analysis.Convex.openSimplex (stdVertices n)) :
     stdLift n (stdProj n x) = x :=
   stdLift_stdProj n ((mem_openSimplex_stdVertices_iff n).mp hx).2
 

@@ -69,7 +69,7 @@ theorem exists_apply_sub_eq_mul_of_mem_convexHull_insert [DecidableEq E] {s : Fi
 
 theorem exists_pos_forall_mem_ball_mem_convexHull_insert [FiniteDimensional ℝ E] [DecidableEq E]
     {s : Finset E} {c x : E} (hind : AffineIndependent ℝ ((↑) : ↥(insert c s : Finset E) → E))
-    (hx : x ∈ openSimplex s) (hc : c ∉ s) (f : E →ₗ[ℝ] ℝ)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hc : c ∉ s) (f : E →ₗ[ℝ] ℝ)
     (hker : ∀ ζ, f ζ = 0 → ζ ∈ vectorSpan ℝ (s : Set E)) (hfc : f (c - x) ≠ 0) :
     ∃ ρ > 0, ∀ z ∈ ball x ρ, 0 ≤ f (z - x) * f (c - x) →
       z ∈ convexHull ℝ ((insert c s : Finset E) : Set E) := by
@@ -99,7 +99,7 @@ open Classical in
 theorem exists_insert_mem_faces_of_mem_closure_interior
     (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2))) [Finite K.faces]
     {σ : Finset (EuclideanSpace ℝ (Fin 2))} (hσ : σ ∈ K.faces) (h2 : σ.card = 2)
-    {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ openSimplex σ)
+    {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ Analysis.Convex.openSimplex σ)
     {S : Set (EuclideanSpace ℝ (Fin 2))} (hKS : K.space ∈ 𝓝[S] x)
     (hxS : x ∈ closure (interior S)) : ∃ c, c ∉ σ ∧ insert c σ ∈ K.faces := by
   by_contra hno

@@ -294,7 +294,7 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
   let i : {x // {x} ∈ K.faces} := ⟨a, ha⟩
   let j : {x // {x} ∈ K.faces} := ⟨w, hw⟩
   let m : E := s.centroid ℝ id
-  have hmOpen : m ∈ openSimplex s :=
+  have hmOpen : m ∈ Analysis.Convex.openSimplex s :=
     centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
   have hmHull : m ∈ convexHull ℝ (s : Set E) :=
     openSimplex_subset_convexHull s hmOpen

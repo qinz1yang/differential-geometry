@@ -42,7 +42,7 @@ def wallSystemCell (ρ : M → Ea) (s : Finset Ea) : Set M :=
   ρ ⁻¹' convexHull ℝ (s : Set Ea)
 
 def wallSystemCellInt (ρ : M → Ea) (s : Finset Ea) : Set M :=
-  ρ ⁻¹' openSimplex s
+  ρ ⁻¹' Analysis.Convex.openSimplex s
 
 def wallSystemSkeleton (Q : Geometry.SimplicialComplex ℝ Ea) (ρ : M → Ea) : Set M :=
   ⋃ s ∈ {s : Finset Ea | s ∈ Q.faces ∧ s.card ≤ 2}, wallSystemCell ρ s

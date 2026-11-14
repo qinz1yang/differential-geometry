@@ -96,7 +96,7 @@ theorem weights_sum_centroid_lt_of_notMem_min {T : Finset E}
 theorem exists_weights_of_mem_openSimplex_image [DecidableEq E] {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) {d : Finset (Finset E)}
     (hdf : IsFlag (simplexComplex T hT) d) {x : E}
-    (hx : x ∈ openSimplex (d.image fun s => s.centroid ℝ id)) :
+    (hx : x ∈ Analysis.Convex.openSimplex (d.image fun s => s.centroid ℝ id)) :
     ∃ μ : Finset E → ℝ, (∀ s ∈ d, 0 < μ s) ∧ ∑ s ∈ d, μ s = 1 ∧
       ∑ s ∈ d, μ s • s.centroid ℝ id = x :=
   (mem_openSimplex_image_iff (hdf.injOn (simplexComplex T hT)
@@ -106,7 +106,7 @@ theorem weights_lt_of_notMem_min [DecidableEq E] {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) {d : Finset (Finset E)}
     (hdf : IsFlag (simplexComplex T hT) d) {m : Finset E} (hm : m ∈ d)
     (hmin : ∀ s ∈ d, m ⊆ s) {x : E}
-    (hx : x ∈ openSimplex (d.image fun s => s.centroid ℝ id)) :
+    (hx : x ∈ Analysis.Convex.openSimplex (d.image fun s => s.centroid ℝ id)) :
     ∀ v ∈ T, v ∉ m → ∀ v₀ ∈ m, weights T x v < weights T x v₀ := by
   obtain ⟨μ, hμ₀, hμ₁, hμx⟩ := exists_weights_of_mem_openSimplex_image hT hdf hx
   have hd : ∀ s ∈ d, s.Nonempty ∧ s ⊆ T := fun s hs =>
@@ -120,7 +120,7 @@ theorem weights_eq_of_mem_min [DecidableEq E] {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) {d : Finset (Finset E)}
     (hdf : IsFlag (simplexComplex T hT) d) {m : Finset E} (hm : m ∈ d)
     (hmin : ∀ s ∈ d, m ⊆ s) {x : E}
-    (hx : x ∈ openSimplex (d.image fun s => s.centroid ℝ id)) :
+    (hx : x ∈ Analysis.Convex.openSimplex (d.image fun s => s.centroid ℝ id)) :
     ∀ v ∈ m, ∀ v₀ ∈ m, weights T x v = weights T x v₀ := by
   obtain ⟨μ, hμ₀, hμ₁, hμx⟩ := exists_weights_of_mem_openSimplex_image hT hdf hx
   have hd : ∀ s ∈ d, s.Nonempty ∧ s ⊆ T := fun s hs =>

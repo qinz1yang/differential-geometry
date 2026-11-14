@@ -54,7 +54,7 @@ theorem CuspEmbedding.mfderiv_invFunOn_comp_mfderiv (e : CuspEmbedding W g K δ 
   have hinvd : MDifferentiableAt W.model halfCollarModel (invFunOn e.toFun cuspDomain)
       (e.toFun q) :=
     (e.contMDiffOn_invFunOn.contMDiffAt
-      (e.isOpen_image_cuspDomain.mem_nhds heq)).mdifferentiableAt one_ne_zero
+      (e.isOpen_image_openness.mem_nhds heq)).mdifferentiableAt one_ne_zero
   have hed : MDifferentiableAt halfCollarModel W.model e.toFun q :=
     (e.contMDiffOn.contMDiffAt (isOpen_cuspDomain.mem_nhds hq)).mdifferentiableAt (by simp)
   have hloc : (invFunOn e.toFun cuspDomain ∘ e.toFun) =ᶠ[𝓝 q] id := by
@@ -179,7 +179,7 @@ theorem CuspEmbedding.contMDiffAt_invFunOn_two (e : CuspEmbedding W g K δ X) (h
     {q : CuspHalfSpace} (hq : q ∈ cuspDomain) :
     ContMDiffAt W.model halfCollarModel 2 (invFunOn e.toFun cuspDomain) (e.toFun q) :=
   (e.contMDiffOn_invFunOn_two hK).contMDiffAt
-    (e.isOpen_image_cuspDomain.mem_nhds (mem_image_of_mem _ hq))
+    (e.isOpen_image_openness.mem_nhds (mem_image_of_mem _ hq))
 
 theorem CuspEmbedding.isInvertible_mfderiv_invFunOn (e : CuspEmbedding W g K δ X)
     {q : CuspHalfSpace} (hq : q ∈ cuspDomain) :
@@ -209,7 +209,7 @@ theorem CuspEmbedding.mvfderiv_comp_invFunOn (e : CuspEmbedding W g K δ X)
   have hinvd : MDifferentiableAt W.model halfCollarModel (invFunOn e.toFun cuspDomain)
       (e.toFun q) :=
     (e.contMDiffOn_invFunOn.contMDiffAt
-      (e.isOpen_image_cuspDomain.mem_nhds heq)).mdifferentiableAt one_ne_zero
+      (e.isOpen_image_openness.mem_nhds heq)).mdifferentiableAt one_ne_zero
   have hed : MDifferentiableAt halfCollarModel W.model e.toFun q :=
     (e.contMDiffOn.contMDiffAt (isOpen_cuspDomain.mem_nhds hq)).mdifferentiableAt (by simp)
   have hinvq : invFunOn e.toFun cuspDomain (e.toFun q) = q :=

@@ -35,7 +35,7 @@ theorem exists_isPLHomeomorphOn_image_subset_interior_dist_lt
   have hfr : frontier C = (boundaryComplex (n + 1) K).space := by
     rw [← hKC]
     exact hfrK
-  have hfopen : f '' openSimplex (stdVertices n) = interior C := by
+  have hfopen : f '' Analysis.Convex.openSimplex (stdVertices n) = interior C := by
     rw [hfS.image_openSimplex_eq_sdiff_boundaryComplex K hKC, ← hfr, self_sdiff_frontier]
   have hcont : ContinuousOn (h ∘ f) S :=
     hh.comp hfS.isPiecewiseAffineOn.continuousOn hfS.bijOn.mapsTo
@@ -64,7 +64,7 @@ theorem exists_isPLHomeomorphOn_image_subset_interior_dist_lt
     rw [AffineEquiv.coe_homothetyUnitsMulHom_apply, AffineMap.homothety_apply]
     simp [u, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
     ring
-  have hTopen : T '' S ⊆ openSimplex (stdVertices n) := by
+  have hTopen : T '' S ⊆ Analysis.Convex.openSimplex (stdVertices n) := by
     rintro y ⟨x, hx, rfl⟩
     rw [mem_openSimplex_stdVertices_iff]
     constructor
@@ -134,8 +134,8 @@ theorem exists_isPLHomeomorphOn_image_subset_interior_dist_lt
   refine ⟨p, hp, ?_, ?_⟩
   · rintro y ⟨x, hx, rfl⟩
     have hqx : q x ∈ S := hq.bijOn.mapsTo hx
-    have hopen : T (q x) ∈ openSimplex (stdVertices n) := hTopen ⟨q x, hqx, rfl⟩
-    have himg : f (T (q x)) ∈ f '' openSimplex (stdVertices n) := mem_image_of_mem f hopen
+    have hopen : T (q x) ∈ Analysis.Convex.openSimplex (stdVertices n) := hTopen ⟨q x, hqx, rfl⟩
+    have himg : f (T (q x)) ∈ f '' Analysis.Convex.openSimplex (stdVertices n) := mem_image_of_mem f hopen
     rw [hfopen] at himg
     simpa only [p, Function.comp_apply] using himg
   · intro x hx

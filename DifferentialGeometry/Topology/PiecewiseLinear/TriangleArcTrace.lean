@@ -94,7 +94,7 @@ theorem exists_triangle_edges_of_isPLBall_boundary_inter
   have hLT : L.faces ⊆ (simplexBoundary T (K.indep hT)).faces := by
     intro u hu
     have huK := boundaryComplex_faces_subset 2 K hu.1
-    have hucent : u.centroid ℝ id ∈ openSimplex u :=
+    have hucent : u.centroid ℝ id ∈ Analysis.Convex.openSimplex u :=
       centroid_mem_openSimplex (K.nonempty_of_mem_faces huK)
     have huT : u ⊆ T := face_subset_of_mem_openSimplex_of_mem_convexHull K huK hT
       hucent (hu.2 (openSimplex_subset_convexHull u hucent))

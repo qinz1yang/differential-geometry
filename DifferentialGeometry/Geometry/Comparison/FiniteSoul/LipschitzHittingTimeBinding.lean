@@ -125,7 +125,7 @@ theorem locallyLipschitzOn_infDist_hittingTime [NeZero (Module.finrank ℝ E)] [
     (hrate : ∀ x t, 0 ≤ t → (∀ s ∈ Icc 0 t, Φ s x ∈ U) →
       infDist x S + κ * t ≤ infDist (Φ t x) S) :
     LocallyLipschitzOn (((fun x => infDist x S) ⁻¹' Icc a b) ×ˢ Icc a b)
-      (fun p : M × ℝ => hittingTime Φ (fun x => infDist x S) p.1 p.2) :=
+      (fun p : M × ℝ => Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) p.1 p.2) :=
   locallyLipschitzOn_hittingTime hΦ.continuous hΦ0 hΦadd (continuous_infDist_pt S) hU hκ hbandU
     hrate (lipschitz_infDist_pt S).locallyLipschitz
     (locallyLipschitz_of_contMDiff_prod_finite g hr hnorm hΦ)
@@ -146,12 +146,12 @@ theorem exists_outward_band_field_lipschitz [NeZero (Module.finrank ℝ E)] [Sig
         (∀ t x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => Φ s x) t
           ((1 : ℝ →L[ℝ] ℝ).smulRight (V (Φ t x)))) ∧
         LocallyLipschitzOn (((fun x => infDist x S) ⁻¹' Icc a b) ×ˢ Icc a b)
-          (fun p : M × ℝ => hittingTime Φ (fun x => infDist x S) p.1 p.2) ∧
+          (fun p : M × ℝ => Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) p.1 p.2) ∧
         (∀ {W : Type*} [MetricSpace W] {σ : W → M}, LocallyLipschitz σ →
           (∀ w, infDist (σ w) S ∈ Icc a b) → ∀ s ∈ Icc a b,
-            LocallyLipschitz (fun w => hittingTime Φ (fun x => infDist x S) (σ w) s)) ∧
+            LocallyLipschitz (fun w => Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) (σ w) s)) ∧
         ∃ e : ({x : M // infDist x S = c} × Icc a b) ≃ₜ {x : M // infDist x S ∈ Icc a b},
-          ∀ p, (e p : M) = Φ (hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1 := by
+          ∀ p, (e p : M) = Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1 := by
   obtain ⟨V, hV, hVR, O, hO, hAO, -, Φ, hΦ, hΦ0, hΦadd, hder, hrate, -, -, e, he1, -⟩ :=
     exists_outward_band_field g hr hnorm hS hSne hA ha hc hbandA w hwunit hwout
   have hbandU : (fun x => infDist x S) ⁻¹' Icc a b ⊆ O ∩ Sᶜ := fun x hx =>

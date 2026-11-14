@@ -247,7 +247,7 @@ namespace CircleRegion
 variable {Q : CompactCarrier.{u}} (R : CircleRegion Q) (DQ : Q.Components) (i : Fin DQ.count)
 
 def compBase : TopologicalSpace.Opens R.Base :=
-  ⟨R.proj '' {x | x.val ∈ DQ.piece i}, R.isOpenMap_proj _
+  ⟨R.proj '' {x | x.val ∈ DQ.piece i}, R.isOpenMap_proj_of_submersion _
     ((DQ.piece i).isOpen.preimage continuous_subtype_val)⟩
 
 variable {R DQ i} in
@@ -273,7 +273,7 @@ theorem isClosed_compBase : IsClosed (R.compBase DQ i : Set R.Base) := by
       rw [← hyx] at hb
       exact hy ((mem_compBase_iff (x := y)).mp hb)
   rw [← isOpen_compl_iff, h]
-  exact R.isOpenMap_proj _ ((DQ.closed i).isOpen_compl.preimage continuous_subtype_val)
+  exact R.isOpenMap_proj_of_submersion _ ((DQ.closed i).isOpen_compl.preimage continuous_subtype_val)
 
 abbrev compRegion : CircleRegion Q :=
   R.restrictClopen (R.isClosed_compBase DQ i)

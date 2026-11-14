@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 private theorem IsHPolytope.eventually_mem_iff_sub_smul_of_openSimplex
-    {P : Set E} (hP : IsHPolytope P) {s : Finset E} {x : E} (hx : x ∈ openSimplex s)
+    {P : Set E} (hP : IsHPolytope P) {s : Finset E} {x : E} (hx : x ∈ Analysis.Convex.openSimplex s)
     (hsP : convexHull ℝ (s : Set E) ⊆ P) {u v : E} (hu : u ∈ s) (hv : v ∈ s)
     {f : E → ℝ} (hf : ContinuousAt f x) (hfx : f x = 0) :
     ∀ᶠ y in 𝓝 x, y ∈ P ↔ y - f y • (v - u) ∈ P := by
@@ -53,7 +53,7 @@ private theorem IsHPolytope.eventually_mem_iff_sub_smul_of_openSimplex
 
 theorem eventually_mem_space_iff_sub_smul_of_mem_openSimplex
     (K L : Geometry.SimplicialComplex ℝ E) [Finite L.faces] (hLK : L.faces ⊆ K.faces)
-    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ openSimplex s)
+    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s)
     {u v : E} (hu : u ∈ s) (hv : v ∈ s)
     {f : E → ℝ} (hf : ContinuousAt f x) (hfx : f x = 0) :
     ∀ᶠ y in 𝓝 x, y ∈ L.space ↔ y - f y • (v - u) ∈ L.space := by
@@ -86,7 +86,7 @@ theorem eventually_mem_space_iff_sub_smul_of_mem_openSimplex
 
 theorem mem_interior_space_iff_mem_nhdsWithin_fiber
     (K L : Geometry.SimplicialComplex ℝ E) [Finite L.faces] (hLK : L.faces ⊆ K.faces)
-    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ openSimplex s)
+    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s)
     {u v : E} (hu : u ∈ s) (hv : v ∈ s) (ℓ : E →ₗ[ℝ] ℝ) (hℓuv : ℓ v ≠ ℓ u) :
     x ∈ interior L.space ↔ (L.space ∩ {y | ℓ y = ℓ x}) ∈ 𝓝[{y | ℓ y = ℓ x}] x := by
   let f : E → ℝ := fun y => (ℓ y - ℓ x) / (ℓ v - ℓ u)

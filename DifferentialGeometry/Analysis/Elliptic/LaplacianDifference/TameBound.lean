@@ -84,8 +84,8 @@ theorem exists_tame_bound_scalarLaplacianDifference
     cc_lap_pair (I := I) (M := M) q h k htie hδ_lt hδ_nn hsmall n
   obtain ⟨Cgap, hCgap_nn, hgap⟩ :=
     cc_dirichlet_gap (I := I) (M := M) q 0 n
-  obtain ⟨Clo, hClo_nn, hlo⟩ := hsJet_le (I := I) (M := M) q 0 n
-  obtain ⟨Chi, hChi_nn, hhi⟩ := hsJet_le (I := I) (M := M) q 0 (n + 1)
+  obtain ⟨Clo, hClo_nn, hlo⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) q 0 n
+  obtain ⟨Chi, hChi_nn, hhi⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) q 0 (n + 1)
   let P : ℝ := Clap * Clo * Chi
   refine ⟨((2 : ℝ) / 3) * Cgap + P ^ 2, by positivity, ?_⟩
   intro U
@@ -203,8 +203,8 @@ theorem exists_tame_bound_of_laplacianPair_le
   classical
   obtain ⟨Cgap, hCgap_nn, hgap⟩ :=
     cc_dirichlet_gap (I := I) (M := M) q 0 n
-  obtain ⟨Clo, hClo_nn, hlo⟩ := hsJet_le (I := I) (M := M) q 0 n
-  obtain ⟨Chi, hChi_nn, hhi⟩ := hsJet_le (I := I) (M := M) q 0 (n + 1)
+  obtain ⟨Clo, hClo_nn, hlo⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) q 0 n
+  obtain ⟨Chi, hChi_nn, hhi⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) q 0 (n + 1)
   let Pcoef : ℝ := Clap * Clo * Chi
   refine ⟨((2 : ℝ) / 3) * Cgap + Pcoef ^ 2,
     add_nonneg (mul_nonneg (by norm_num) hCgap_nn) (sq_nonneg Pcoef), ?_⟩

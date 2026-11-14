@@ -270,7 +270,7 @@ theorem exists_inner_triangle_collapse [FiniteDimensional ℝ E]
       EqOn (simplicialMap R q) id
         (SimplicialComplex.geometricFaceCostar K {a, b, c}).space ∧
       u ∈ R.faces ∧ u.card = 3 ∧
-      convexHull ℝ (u : Set E) ⊆ openSimplex {a, b, c} ∧
+      convexHull ℝ (u : Set E) ⊆ Analysis.Convex.openSimplex {a, b, c} ∧
       EqOn (simplicialMap R q) (fun _ => a) (convexHull ℝ (u : Set E)) := by
   classical
   have hfacet (L : Geometry.SimplicialComplex ℝ E) {s : Finset E}
@@ -381,10 +381,10 @@ theorem exists_inner_triangle_collapse [FiniteDimensional ℝ E]
       rw [he₃ hp₂R₂, hq₂, he₁ haK]
     · change q₁ (q₂ (q₃ p₁)) = a
       rw [he₃ (hv₂ hp₁R₁), he₂ hp₁R₁, hq₁]
-  have hmem₁ : p₁ ∈ openSimplex t := centroid_mem_openSimplex (K.nonempty_of_mem_faces ht)
-  have hmem₂ : p₂ ∈ openSimplex t₁ :=
+  have hmem₁ : p₁ ∈ Analysis.Convex.openSimplex t := centroid_mem_openSimplex (K.nonempty_of_mem_faces ht)
+  have hmem₂ : p₂ ∈ Analysis.Convex.openSimplex t₁ :=
     centroid_mem_openSimplex (R₁.nonempty_of_mem_faces ht₁)
-  have hmem₃ : p₃ ∈ openSimplex t₂ :=
+  have hmem₃ : p₃ ∈ Analysis.Convex.openSimplex t₂ :=
     centroid_mem_openSimplex (R₂.nonempty_of_mem_faces ht₂)
   have hsub₁ : convexHull ℝ (t₁ : Set E) ⊆ convexHull ℝ (t : Set E) := by
     apply convexHull_min _ (convex_convexHull ℝ _)
@@ -402,21 +402,21 @@ theorem exists_inner_triangle_collapse [FiniteDimensional ℝ E]
     · exact openSimplex_subset_convexHull _ hmem₂
     · exact subset_convexHull ℝ _ (by simp [t₁])
     · exact subset_convexHull ℝ _ (by simp [t₁])
-  have hopen : interior (convexHull ℝ (t : Set E)) = openSimplex t :=
+  have hopen : interior (convexHull ℝ (t : Set E)) = Analysis.Convex.openSimplex t :=
     interior_convexHull_eq_openSimplex (K.indep ht) (by omega)
-  have hopen₁ : interior (convexHull ℝ (t₁ : Set E)) = openSimplex t₁ :=
+  have hopen₁ : interior (convexHull ℝ (t₁ : Set E)) = Analysis.Convex.openSimplex t₁ :=
     interior_convexHull_eq_openSimplex (R₁.indep ht₁) (by omega)
-  have hopen₂ : interior (convexHull ℝ (t₂ : Set E)) = openSimplex t₂ :=
+  have hopen₂ : interior (convexHull ℝ (t₂ : Set E)) = Analysis.Convex.openSimplex t₂ :=
     interior_convexHull_eq_openSimplex (R₂.indep ht₂) (by omega)
-  have hopenSub₁ : openSimplex t₁ ⊆ openSimplex t := by
+  have hopenSub₁ : Analysis.Convex.openSimplex t₁ ⊆ Analysis.Convex.openSimplex t := by
     rw [← hopen₁, ← hopen]
     exact interior_mono hsub₁
-  have hopenSub₂ : openSimplex t₂ ⊆ openSimplex t₁ := by
+  have hopenSub₂ : Analysis.Convex.openSimplex t₂ ⊆ Analysis.Convex.openSimplex t₁ := by
     rw [← hopen₂, ← hopen₁]
     exact interior_mono hsub₂
-  have hinner : convexHull ℝ (u : Set E) ⊆ openSimplex t := by
+  have hinner : convexHull ℝ (u : Set E) ⊆ Analysis.Convex.openSimplex t := by
     apply convexHull_min _
-      (show Convex ℝ (openSimplex t) from hopen ▸ (convex_convexHull ℝ _).interior)
+      (show Convex ℝ (Analysis.Convex.openSimplex t) from hopen ▸ (convex_convexHull ℝ _).interior)
     intro v hv
     simp only [u, Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with rfl | rfl | rfl
@@ -463,7 +463,7 @@ theorem exists_boundary_fixed_collapse_of_triangle [FiniteDimensional ℝ E]
       u ∈ R.faces ∧ u.card = 3 ∧
       ({s ∈ R.faces | s.card = 3} \ {u}).ncard = 6 ∧
       (∀ v ∈ R.faces, v.card = 3 → v ≠ u →
-        Disjoint (convexHull ℝ (v : Set E)) (openSimplex u)) ∧
+        Disjoint (convexHull ℝ (v : Set E)) (Analysis.Convex.openSimplex u)) ∧
       convexHull ℝ (u : Set E) ⊆ interior R.space ∧
       EqOn q (fun _ => a) (convexHull ℝ (u : Set E)) ∧
       (R.space ∩ q ⁻¹' {a}).Infinite ∧
@@ -506,7 +506,7 @@ theorem exists_boundary_fixed_collapse_of_triangle [FiniteDimensional ℝ E]
   have hremove := Set.ncard_sdiff_singleton_add_one
     (s := {s ∈ R.faces | s.card = 3}) ⟨hu, huc⟩ (hfin.subset fun _ hs => hs.1)
   have hdis (v : Finset E) (hv : v ∈ R.faces) (hvc : v.card = 3) (hvu : v ≠ u) :
-      Disjoint (convexHull ℝ (v : Set E)) (openSimplex u) := by
+      Disjoint (convexHull ℝ (v : Set E)) (Analysis.Convex.openSimplex u) := by
     apply Set.disjoint_left.mpr
     intro x hxv hxu
     have huv := face_subset_of_mem_openSimplex_of_mem_convexHull R hu hv hxu hxv

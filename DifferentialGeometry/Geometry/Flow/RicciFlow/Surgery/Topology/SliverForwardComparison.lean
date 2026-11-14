@@ -71,8 +71,8 @@ theorem riemannNorm_le_two_mul_of_forall_riemannNorm_le {K t₀ t : ℝ} (hK : 0
     rw [rmTowerCost_zero]
     norm_num
   have hc : 0 < rmTowerCost 3 0 := by rw [hcost]; norm_num
-  have hspan : t - t₀ ≤ curvatureDoublingSpan (rmTowerCost 3 0) K := by
-    rw [curvatureDoublingSpan, hcost, le_div_iff₀ (by positivity)]
+  have hspan : t - t₀ ≤ Analysis.Parabolic.cubicDoublingTime (rmTowerCost 3 0) K := by
+    rw [Analysis.Parabolic.cubicDoublingTime, hcost, le_div_iff₀ (by positivity)]
     linarith
   have hsub := curvature_heat_subsolution_on G
     (D := RealTimeInterval.closed t₀ (t₀ + (t - t₀)) (le_add_of_nonneg_right hT0))

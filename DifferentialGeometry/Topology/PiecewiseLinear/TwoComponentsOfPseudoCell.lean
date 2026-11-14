@@ -65,15 +65,15 @@ theorem isConnected_sdiff_of_isPLBall_inter {Q₁ Q₂ DQ : Set E3} (h₁ : IsPL
 
 theorem image_stdSimplex_subset_closure_image_openSimplex {g : (Fin 4 → ℝ) → E3}
     (hgc : ContinuousOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4))) :
-    g '' Convexity.StdSimplex.coordinateSet ℝ (Fin 4) ⊆ closure (g '' openSimplex (stdVertices 2)) := by
+    g '' Convexity.StdSimplex.coordinateSet ℝ (Fin 4) ⊆ closure (g '' Analysis.Convex.openSimplex (stdVertices 2)) := by
   exact DifferentialGeometry.Topology.image_stdSimplex_subset_closure_image_openSimplex
     (n := 2) hgc
 
 theorem exists_preconnected_local_interior {g : (Fin 4 → ℝ) → E3}
     (hgc : ContinuousOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4))) (hgi : InjOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4)))
     {y : E3} (hy : y ∈ g '' Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) {O : Set E3} (hO : O ∈ 𝓝 y) :
-    ∃ L : Set E3, L ⊆ O ∧ L ⊆ g '' openSimplex (stdVertices 2) ∧ IsPreconnected L ∧
-      y ∈ closure L ∧ ∃ O' ∈ 𝓝 y, O' ∩ g '' openSimplex (stdVertices 2) ⊆ L := by
+    ∃ L : Set E3, L ⊆ O ∧ L ⊆ g '' Analysis.Convex.openSimplex (stdVertices 2) ∧ IsPreconnected L ∧
+      y ∈ closure L ∧ ∃ O' ∈ 𝓝 y, O' ∩ g '' Analysis.Convex.openSimplex (stdVertices 2) ⊆ L := by
   exact DifferentialGeometry.Topology.exists_preconnected_local_interior_of_injOn_stdSimplex
     (n := 2) hgc hgi hy hO
 
@@ -300,7 +300,7 @@ theorem exists_twoComponents_of_pseudoCell (ht : IsTube K N C D Dbd h N') (hu : 
   obtain ⟨hSgc, hSgd⟩ := hE.isOpenCell.isConnected_sdiff_singleton hPE
   obtain ⟨z₀, hz₀D, hz₀P⟩ : ∃ z₀ ∈ h '' (D {u, v} \ Dbd {u, v}), z₀ ≠ P' := by
     obtain ⟨r, hr, hrb⟩ := ht.splitCell _ he hc
-    have hopen1 : r '' openSimplex (stdVertices 1) = D {u, v} \ Dbd {u, v} := by
+    have hopen1 : r '' Analysis.Convex.openSimplex (stdVertices 1) = D {u, v} \ Dbd {u, v} := by
       rw [hrb]
       exact IsPLHomeomorphOn.image_openSimplex_stdVertices (n := 1) hr
     obtain ⟨c₂, hc₂def⟩ : ∃ c₂ : Fin 3 → ℝ, c₂ = fun i => if i = 0 then 1 / 2 else 1 / 4 :=
@@ -313,19 +313,19 @@ theorem exists_twoComponents_of_pseudoCell (ht : IsTube K N C D Dbd h N') (hu : 
     have hsum : ∑ i : Fin 3, c₂ i = 1 := by
       rw [hc₂def, Fin.sum_univ_three]
       norm_num [show ¬((2 : Fin 3) = 0) by decide]
-    have hc₁m : stdCenter 1 ∈ openSimplex (stdVertices 1) := stdCenter_mem_openSimplex 1
-    have hc₂m : c₂ ∈ openSimplex (stdVertices 1) :=
+    have hc₁m : stdCenter 1 ∈ Analysis.Convex.openSimplex (stdVertices 1) := stdCenter_mem_openSimplex 1
+    have hc₂m : c₂ ∈ Analysis.Convex.openSimplex (stdVertices 1) :=
       (mem_openSimplex_stdVertices_iff 1).mpr ⟨hpos, hsum⟩
     have hne : stdCenter 1 ≠ c₂ := by
       intro h'
       have h0 := congrFun h' 0
       rw [hc₂def] at h0
       norm_num [stdCenter] at h0
-    have hmaps : MapsTo r (openSimplex (stdVertices 1)) (D {u, v}) :=
+    have hmaps : MapsTo r (Analysis.Convex.openSimplex (stdVertices 1)) (D {u, v}) :=
       hr.bijOn.mapsTo.mono_left openSimplex_stdVertices_subset_stdSimplex
-    have hrinj : InjOn (h ∘ r) (openSimplex (stdVertices 1)) :=
+    have hrinj : InjOn (h ∘ r) (Analysis.Convex.openSimplex (stdVertices 1)) :=
       (hinj.mono hDN).comp (hr.bijOn.injOn.mono openSimplex_stdVertices_subset_stdSimplex) hmaps
-    have hmem : ∀ c ∈ openSimplex (stdVertices 1), h (r c) ∈ h '' (D {u, v} \ Dbd {u, v}) := by
+    have hmem : ∀ c ∈ Analysis.Convex.openSimplex (stdVertices 1), h (r c) ∈ h '' (D {u, v} \ Dbd {u, v}) := by
       intro c hcm
       rw [← hopen1]
       exact ⟨r c, ⟨c, hcm, rfl⟩, rfl⟩
@@ -550,7 +550,7 @@ theorem exists_twoComponents_of_pseudoCell (ht : IsTube K N C D Dbd h N') (hu : 
     have hzD : z ∉ h '' D {u, v} := fun hzD => hzE (hEbdEc (hDfr ⟨hzD, hzF⟩))
     have key : ∀ (a b : E3) (g : (Fin 4 → ℝ) → E3), ContinuousOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) →
         InjOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) → g '' Convexity.StdSimplex.coordinateSet ℝ (Fin 4) = h '' C a →
-        g '' openSimplex (stdVertices 2) = interior (h '' C a) → IsClosed (h '' C b) →
+        g '' Analysis.Convex.openSimplex (stdVertices 2) = interior (h '' C a) → IsClosed (h '' C b) →
         (Y ⊆ h '' C a ∪ h '' C b) → interior (h '' C a) ⊆ I → z ∈ h '' C a → z ∉ h '' C b →
         ∃ L : Set E3, L ⊆ O ∧ IsPreconnected L ∧ L.Nonempty ∧ z ∈ closure L ∧
           ∃ O' ∈ 𝓝 z, O' ∩ I ⊆ L := by

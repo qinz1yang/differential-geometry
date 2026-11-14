@@ -127,7 +127,7 @@ theorem exists_simplex_vertex_star_face_convexHull_subset [DecidableEq E]
     (hsub : convexHull ℝ (s : Set E) ⊆ openStar (simplexBoundary T hT) a) :
     ∃ t ∈ (starComplex (simplexBoundary T hT) a).faces,
       convexHull ℝ (s : Set E) ⊆ convexHull ℝ (t : Set E) := by
-  have hcent : s.centroid ℝ id ∈ openSimplex s := centroid_mem_openSimplex hs
+  have hcent : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex hs
   have hx := hsub (openSimplex_subset_convexHull s hcent)
   obtain ⟨t, ht, hxt⟩ := (simplexBoundary T hT).mem_space_iff.mp hx.1
   have hat : a ∈ t := by
@@ -146,10 +146,10 @@ open Classical in
 theorem exists_isConeBase_simplexAvoiding_near_vertex [FiniteDimensional ℝ E] [DecidableEq E]
     (T : Finset E) (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : 2 ≤ T.card)
     {a : E} (ha : a ∈ T) {ε : ℝ} (hε : 0 < ε) :
-    ∃ p q : E, dist p a < ε ∧ dist q a < ε ∧ p ∈ openSimplex T ∧
+    ∃ p q : E, dist p a < ε ∧ dist q a < ε ∧ p ∈ Analysis.Convex.openSimplex T ∧
       q ∉ convexHull ℝ (T : Set E) ∧
       AffineIndependent ℝ ((↑) : ↥(insert q (T.erase a) : Finset E) → E) ∧
-      a ∈ openSimplex (insert q (T.erase a)) ∧
+      a ∈ Analysis.Convex.openSimplex (insert q (T.erase a)) ∧
       ∃ (hp : IsConeBase p (simplexAvoiding T hT {T.erase a}))
         (hq : IsConeBase q (simplexAvoiding T hT {T.erase a})),
         (coneComplex hp).space ∩ (coneComplex hq).space = (simplexAvoiding T hT {T.erase a}).space ∧
@@ -173,7 +173,7 @@ theorem exists_isConeBase_simplexAvoiding_near_vertex [FiniteDimensional ℝ E] 
   have hAa (i : T.erase a) : A i a = 0 := by
     rw [hA i a ha, ite_eq_right (Finset.ne_of_mem_erase i.2).symm]
   let c := T.centroid ℝ id
-  have hc : c ∈ openSimplex T := centroid_mem_openSimplex (Finset.card_pos.mp (by omega))
+  have hc : c ∈ Analysis.Convex.openSimplex T := centroid_mem_openSimplex (Finset.card_pos.mp (by omega))
   have hcT : c ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull _ hc
   have hcpos (i : T.erase a) : 0 < A i c := by
     rw [hcoord c hcT i]
@@ -199,7 +199,7 @@ theorem exists_isConeBase_simplexAvoiding_near_vertex [FiniteDimensional ℝ E] 
     dsimp [p]
     rw [add_smul_sub_eq_combo]
     exact (convex_convexHull ℝ _) haT hcT (sub_nonneg.mpr ht1) ht.le (by ring)
-  have hpopen : p ∈ openSimplex T := by
+  have hpopen : p ∈ Analysis.Convex.openSimplex T := by
     apply (mem_openSimplex_self_iff hT hpT).mpr
     intro v hv
     have hw := weights_combo hT haT hcT (sub_nonneg.mpr ht1) ht.le (by ring : 1 - t + t = 1) v hv
@@ -258,7 +258,7 @@ theorem exists_isConeBase_simplexAvoiding_near_vertex [FiniteDimensional ℝ E] 
   have hsmulF : ∑ v ∈ T.erase a, weights T c v • v = c - weights T c a • a := by
     rw [eq_sub_iff_add_eq, add_comm, Finset.add_sum_erase T (fun v => weights T c v • v) ha,
         sum_weights_smul hcT]
-  have haopen : a ∈ openSimplex (insert q (T.erase a)) := by
+  have haopen : a ∈ Analysis.Convex.openSimplex (insert q (T.erase a)) := by
     let w : E → ℝ := fun v => if v = q then β⁻¹ else t / β * weights T c v
     have hwq : w q = β⁻¹ := ite_eq_left rfl
     have hwF : ∀ v ∈ T.erase a, w v = t / β * weights T c v :=
@@ -318,9 +318,9 @@ open Classical in
 theorem exists_isConeBase_simplexAvoiding_in_neighborhood [FiniteDimensional ℝ E] [DecidableEq E]
     (T : Finset E) (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : 2 ≤ T.card)
     {a : E} (ha : a ∈ T) {U : Set E} (hU : IsOpen U) (hTU : convexHull ℝ (T : Set E) ⊆ U) :
-    ∃ p q : E, p ∈ openSimplex T ∧ q ∉ convexHull ℝ (T : Set E) ∧
+    ∃ p q : E, p ∈ Analysis.Convex.openSimplex T ∧ q ∉ convexHull ℝ (T : Set E) ∧
       AffineIndependent ℝ ((↑) : ↥(insert q (T.erase a) : Finset E) → E) ∧
-      a ∈ openSimplex (insert q (T.erase a)) ∧
+      a ∈ Analysis.Convex.openSimplex (insert q (T.erase a)) ∧
       ∃ (hp : IsConeBase p (simplexAvoiding T hT {T.erase a}))
         (hq : IsConeBase q (simplexAvoiding T hT {T.erase a})),
         (coneComplex hp).space ∩ (coneComplex hq).space = (simplexAvoiding T hT {T.erase a}).space ∧
@@ -348,7 +348,7 @@ theorem exists_isConeBase_simplexAvoiding_in_neighborhood [FiniteDimensional ℝ
 open Classical in
 theorem coneComplex_simplexAvoiding_union_convexHull [DecidableEq E]
     (T : Finset E) (hT : AffineIndependent ℝ ((↑) : T → E)) {a : E} (ha : a ∈ T)
-    {p : E} (hpopen : p ∈ openSimplex T)
+    {p : E} (hpopen : p ∈ Analysis.Convex.openSimplex T)
     (hp : IsConeBase p (simplexAvoiding T hT {T.erase a})) :
     (coneComplex hp).space ∪ convexHull ℝ ((insert p (T.erase a) : Finset E) : Set E) =
       convexHull ℝ (T : Set E) := by

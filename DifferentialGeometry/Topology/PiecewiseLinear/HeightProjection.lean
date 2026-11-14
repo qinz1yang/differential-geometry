@@ -38,10 +38,10 @@ theorem eventually_exists_eq_height_of_mem_ray_nhds
   ring
 
 theorem eventually_exists_mem_openSimplex_eq_height
-    (ℓ : E →L[ℝ] ℝ) {s : Finset E} {x p d : E} (hx : x ∈ openSimplex s)
+    (ℓ : E →L[ℝ] ℝ) {s : Finset E} {x p d : E} (hx : x ∈ Analysis.Convex.openSimplex s)
     (hd : d ∈ vectorSpan ℝ (s : Set E)) (hlevel : ℓ x = ℓ p) (hℓd : ℓ d ≠ 0)
     {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, ∃ y ∈ openSimplex s, f y = f p ∧ dist y x < ε :=
+    ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, ∃ y ∈ Analysis.Convex.openSimplex s, f y = f p ∧ dist y x < ε :=
   eventually_exists_eq_height_of_mem_ray_nhds ℓ hlevel hℓd
     (eventually_mem_openSimplex_of_mem_vectorSpan hx hd) hε
 
@@ -50,7 +50,7 @@ theorem eventually_exists_mem_carrierFace_eq_height_of_unique_vertex_in_fiber
     (hunique : ∀ v ∈ K.vertices, ℓ v = ℓ p → v = p)
     (hx : x ∈ K.space) (hlevel : ℓ x = ℓ p) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ,
-      ∃ y ∈ openSimplex (carrierFace K x), f y = f p ∧ dist y x < ε ∧ (x ∈ K.vertices → y = x) := by
+      ∃ y ∈ Analysis.Convex.openSimplex (carrierFace K x), f y = f p ∧ dist y x < ε ∧ (x ∈ K.vertices → y = x) := by
   classical
   by_cases hxp : x = p
   · subst x
@@ -82,7 +82,7 @@ theorem eventually_exists_mem_carrierFace_eq_height
     {p x : E} (hp : p ∈ K.vertices) (hx : x ∈ K.space) (hlevel : ℓ x = ℓ p)
     {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ,
-      ∃ y ∈ openSimplex (carrierFace K x), f y = f p ∧ dist y x < ε ∧ (x ∈ K.vertices → y = x) :=
+      ∃ y ∈ Analysis.Convex.openSimplex (carrierFace K x), f y = f p ∧ dist y x < ε ∧ (x ∈ K.vertices → y = x) :=
   eventually_exists_mem_carrierFace_eq_height_of_unique_vertex_in_fiber K ℓ
     (fun _ hv h => hinj hv hp h) hx hlevel hε
 
@@ -94,7 +94,7 @@ theorem eventually_exists_vertexMap_eq_height_on_fiber_of_unique_vertex_in_fiber
       EqOn φ id Aᶜ ∧ EqOn φ id K.vertices ∧ EqOn φ id {x | ℓ x ≠ ℓ p} ∧
       (∀ v ∈ A, dist (φ v) v < ε) ∧
       (∀ v ∈ A, ℓ v = ℓ p → f (φ v) = f p) ∧
-      ∀ v ∈ A ∩ K.space, φ v ∈ openSimplex (carrierFace K v) := by
+      ∀ v ∈ A ∩ K.space, φ v ∈ Analysis.Convex.openSimplex (carrierFace K v) := by
   classical
   have hdir : ∃ d : E, ℓ d ≠ 0 := by
     by_contra! h
@@ -102,7 +102,7 @@ theorem eventually_exists_vertexMap_eq_height_on_fiber_of_unique_vertex_in_fiber
   obtain ⟨d, hd⟩ := hdir
   let R : (E →L[ℝ] ℝ) → E → E → Prop := fun f v y =>
     dist y v < ε ∧ (ℓ v = ℓ p → f y = f p) ∧
-      (v ∈ K.space → y ∈ openSimplex (carrierFace K v)) ∧
+      (v ∈ K.space → y ∈ Analysis.Convex.openSimplex (carrierFace K v)) ∧
       (ℓ v ≠ ℓ p ∨ v ∈ K.vertices → y = v)
   have hpoint : ∀ v : E, ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, ∃ y, R f v y := by
     intro v
@@ -150,7 +150,7 @@ theorem eventually_exists_vertexMap_eq_height_on_fiber
       EqOn φ id Aᶜ ∧ EqOn φ id K.vertices ∧ EqOn φ id {x | ℓ x ≠ ℓ p} ∧
       (∀ v ∈ A, dist (φ v) v < ε) ∧
       (∀ v ∈ A, ℓ v = ℓ p → f (φ v) = f p) ∧
-      ∀ v ∈ A ∩ K.space, φ v ∈ openSimplex (carrierFace K v) :=
+      ∀ v ∈ A ∩ K.space, φ v ∈ Analysis.Convex.openSimplex (carrierFace K v) :=
   eventually_exists_vertexMap_eq_height_on_fiber_of_unique_vertex_in_fiber K ℓ hℓ
     (fun _ hv h => hinj hv hp h) hA hε
 
@@ -165,7 +165,7 @@ theorem eventually_exists_isPLHomeomorphOn_move_fiber_vertices_of_unique_vertex_
       IsPLHomeomorphOn h univ univ ∧ (∀ x, dist (h x) x < ε) ∧ EqOn h id Uᶜ ∧
       EqOn h id (R.vertices ∩ K.vertices) ∧ EqOn h id (R.vertices ∩ {x | ℓ x ≠ ℓ p}) ∧
       (∀ v ∈ R.vertices, ℓ v = ℓ p → f (h v) = f p) ∧
-      (∀ v ∈ R.vertices ∩ K.space, h v ∈ openSimplex (carrierFace K v)) ∧
+      (∀ v ∈ R.vertices ∩ K.space, h v ∈ Analysis.Convex.openSimplex (carrierFace K v)) ∧
       ∀ s ∈ R.faces, ∃ a : E →ᵃ[ℝ] E, EqOn h a (convexHull ℝ (s : Set E)) := by
   obtain ⟨δ, hδ, hext⟩ := exists_isPLHomeomorphOn_extension_of_small_vertex_perturbation R hU hRU hε
   have hRfin : R.vertices.Finite :=
@@ -201,7 +201,7 @@ theorem eventually_exists_isPLHomeomorphOn_move_fiber_vertices [FiniteDimensiona
       IsPLHomeomorphOn h univ univ ∧ (∀ x, dist (h x) x < ε) ∧ EqOn h id Uᶜ ∧
       EqOn h id (R.vertices ∩ K.vertices) ∧ EqOn h id (R.vertices ∩ {x | ℓ x ≠ ℓ p}) ∧
       (∀ v ∈ R.vertices, ℓ v = ℓ p → f (h v) = f p) ∧
-      (∀ v ∈ R.vertices ∩ K.space, h v ∈ openSimplex (carrierFace K v)) ∧
+      (∀ v ∈ R.vertices ∩ K.space, h v ∈ Analysis.Convex.openSimplex (carrierFace K v)) ∧
       ∀ s ∈ R.faces, ∃ a : E →ᵃ[ℝ] E, EqOn h a (convexHull ℝ (s : Set E)) :=
   eventually_exists_isPLHomeomorphOn_move_fiber_vertices_of_unique_vertex_in_fiber K R ℓ hℓ
     (fun _ hv h => hinj hv hp h) hU hRU hε

@@ -143,18 +143,18 @@ theorem exists_outward_band_field [NeZero (Module.finrank ℝ E)] [SigmaCompactS
           ((1 : ℝ →L[ℝ] ℝ).smulRight (V (Φ t x)))) ∧
         (∀ x t, 0 ≤ t → (∀ s ∈ Icc 0 t, Φ s x ∈ O ∩ Sᶜ) →
           infDist x S + 3 / 4 * t ≤ infDist (Φ t x) S) ∧
-        ContinuousOn (fun p : M × ℝ => hittingTime Φ (fun x => infDist x S) p.1 p.2)
+        ContinuousOn (fun p : M × ℝ => Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) p.1 p.2)
           (((fun x => infDist x S) ⁻¹' Icc a b) ×ˢ Icc a b) ∧
         (∀ x, infDist x S ∈ Icc a b → ∀ s ∈ Icc a b,
-          infDist (Φ (hittingTime Φ (fun x => infDist x S) x s) x) S = s ∧
-          (∀ u ∈ uIcc 0 (hittingTime Φ (fun x => infDist x S) x s),
+          infDist (Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) x s) x) S = s ∧
+          (∀ u ∈ uIcc 0 (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) x s),
             infDist (Φ u x) S ∈ uIcc (infDist x S) s) ∧
-          3 / 4 * |hittingTime Φ (fun x => infDist x S) x s| ≤ |s - infDist x S| ∧
+          3 / 4 * |Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) x s| ≤ |s - infDist x S| ∧
           ∀ t, (∀ u ∈ uIcc 0 t, Φ u x ∈ O ∩ Sᶜ) → infDist (Φ t x) S = s →
-            hittingTime Φ (fun x => infDist x S) x s = t) ∧
+            Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) x s = t) ∧
         ∃ e : ({x : M // infDist x S = c} × Icc a b) ≃ₜ {x : M // infDist x S ∈ Icc a b},
-          (∀ p, (e p : M) = Φ (hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1) ∧
-          (∀ y, ((e.symm y).1 : M) = Φ (hittingTime Φ (fun x => infDist x S) y c) y) ∧
+          (∀ p, (e p : M) = Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1) ∧
+          (∀ y, ((e.symm y).1 : M) = Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) y c) y) ∧
           (∀ y, ((e.symm y).2 : ℝ) = infDist (y : M) S) ∧
           (∀ p, infDist (e p : M) S = p.2) ∧
           ∀ x : {x : M // infDist x S = c}, (e (x, ⟨c, hc⟩) : M) = x := by

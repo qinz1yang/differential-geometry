@@ -270,7 +270,7 @@ structure IsBlockedThickening (f : C(closedDisk, M)) (F : ℂ → M)
   H_block : ∀ i t, MapsTo (fun x => H (t, x)) (B i).carrier (B i).carrier
   twoSided : ∀ σ ∈ T.faces, σ.card = 3 →
     IsTwoSidedFace (h '' A.space) R (openImageFace F α σ) (side σ)
-  rotation : ∀ e ∈ T.faces, e.card = 2 → α '' openSimplex e ⊆ Metric.ball (0 : ℂ) 1 →
+  rotation : ∀ e ∈ T.faces, e.card = 2 → α '' Analysis.Convex.openSimplex e ⊆ Metric.ball (0 : ℂ) 1 →
     HasRealizedRotationSystem (E := E) F T α (h '' A.space) R side e
 
 variable {f : C(closedDisk, M)} {F : ℂ → M} {T : _root_.Geometry.SimplicialComplex ℝ ℂ}

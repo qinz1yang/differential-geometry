@@ -429,13 +429,13 @@ theorem nablaRicDiff_trace_le
   have hfield : Ric₁ - Ric₂ =
       DifferentialGeometry.Tensor.RSTensor.metricTraceFirstTwoField (I := I) (M := M) g₁
         (MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
-          (E := TangentSpace I) (∞ : WithTop ℕ∞) rm04TraceSlots S) := by
+          (E := TangentSpace I) (∞ : WithTop ℕ∞) Geometry.Curvature.curvatureRicciContractionSlots S) := by
     refine DFunLike.ext _ _ fun y => ?_
     have hsub : (Ric₁ - Ric₂) y = Ric₁ y - Ric₂ y := rfl
     rw [hsub, hRic₁ y, hRic₂ y, ricciDiff_eq_trace (I := I) g₁ g₂ y, ← hS y]
     rfl
   rw [hfield]
-  exact nablaTracePerm_normSq_le (I := I) (s := 2) g₁ rm04TraceSlots S x
+  exact nablaTracePerm_normSq_le (I := I) (s := 2) g₁ Geometry.Curvature.curvatureRicciContractionSlots S x
 
 end TraceCommute
 

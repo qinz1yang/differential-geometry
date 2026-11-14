@@ -28,7 +28,8 @@ open DifferentialGeometry.Analysis.Sobolev
    normSq_le_integral_of_pointwise_fiberNormSq_le_rs
    riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq rsDomDomCongrSection
    rsDomDomCongrSection_toSection tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
-open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldComposition_zero_eq_operatorFieldApply ccTensorToHs ccTensorToHs_smul cc_h1_jet_sq deTurckMetricPrincipalDefectTotal hsJet_le norm_ccHs_eq_smoothHs oneMinusConnLapSmooth one_minus_connection_laplacian_squared_pairing_h3_h1_bound pureTrace pureTrace_toSection riemannianFiberNormSq_iteratedCovGrad_slotExtend_le riemannianFiberNormSq_iteratedCovGrad_comp slotExtend smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap)
+open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldComposition_zero_eq_operatorFieldApply ccTensorToHs ccTensorToHs_smul cc_h1_jet_sq deTurckMetricPrincipalDefectTotal norm_ccHs_eq_smoothHs oneMinusConnLapSmooth one_minus_connection_laplacian_squared_pairing_h3_h1_bound pureTrace pureTrace_toSection riemannianFiberNormSq_iteratedCovGrad_slotExtend_le riemannianFiberNormSq_iteratedCovGrad_comp slotExtend smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap)
+open DifferentialGeometry.Analysis.Spectral (iteratedCovGrad_sum_le_spectralNorm)
 open DifferentialGeometry.Analysis.Sobolev (h1_norm_sq_jet)
 
 open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
@@ -306,7 +307,7 @@ private theorem edge_corner_inner_h1_of_jets_h5
     operatorFieldComposition_h1_uniform_bound (I := I) (M := M) hDim gBase hΛ 0 4 4
   obtain ⟨C11, hC11, happ11⟩ :=
     operatorFieldComposition_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 0 5 4
-  obtain ⟨CJ, hCJ, hjet4⟩ := hsJet_le (I := I) (M := M) g 2 4
+  obtain ⟨CJ, hCJ, hjet4⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 2 4
   let n : ℝ := Module.finrank ℝ E
   let Kn : ℝ := Real.sqrt n
   let K : ℝ := C20 * CB * CJ + 2 * (C11 * Kn * CB * CJ)

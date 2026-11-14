@@ -88,7 +88,7 @@ section Stellar
 
 variable [DecidableEq E] {T σ₀ : Finset E} {a c : E} (hT : AffineIndependent ℝ ((↑) : T → E))
   (hT' : AffineIndependent ℝ ((↑) : T.erase a → E)) (hσ₀T : σ₀ ⊆ T) (ha : a ∈ σ₀)
-  (hc : c ∈ openSimplex (T \ σ₀))
+  (hc : c ∈ Analysis.Convex.openSimplex (T \ σ₀))
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 include ha in
@@ -399,7 +399,7 @@ theorem isPLSphere_simplexAvoiding_pair [FiniteDimensional ℝ E] [DecidableEq E
           fun h => hsT' (Finset.Subset.antisymm hsT h)⟩
     rw [heq, simplexBoundary_space _ hT' (by omega)]
     exact isPLSphere_biUnion_erase _ hT' hcard'
-  · have hc : (T \ σ₀).centroid ℝ id ∈ openSimplex (T \ σ₀) := centroid_mem_openSimplex hτ₀ne
+  · have hc : (T \ σ₀).centroid ℝ id ∈ Analysis.Convex.openSimplex (T \ σ₀) := centroid_mem_openSimplex hτ₀ne
     have hiso := isGlueIso_stellar hT hT' hσ₀T ha hc hσ'
     have hfinJ := (simplexAvoiding_faces_finite T hT {σ₀, T \ σ₀}).to_subtype
     have hfinS := (stellarComplex_faces_finite hT' ha hc).to_subtype

@@ -79,7 +79,7 @@ theorem exists_wallProductBlock_of_triangle_crossing {BdM C : Set M} {ι : Type}
     {σ₁ σ₂ : Finset (EuclideanSpace ℝ (Fin 2))} (hσ₁ : σ₁ ∈ R.faces) (hσ₂ : σ₂ ∈ R.faces)
     (h3₁ : σ₁.card = 3) (h3₂ : σ₂.card = 3) (hdisj : Disjoint σ₁ σ₂)
     (hfr₁ : ∀ v ∈ σ₁, v ∉ Ac.space) (hfr₂ : ∀ v ∈ σ₂, v ∉ Ac.space)
-    (hx₁ : x₁ ∈ openSimplex σ₁) (hx₂ : x₂ ∈ openSimplex σ₂)
+    (hx₁ : x₁ ∈ Analysis.Convex.openSimplex σ₁) (hx₂ : x₂ ∈ Analysis.Convex.openSimplex σ₂)
     (hyE : y ∈ interior (Eb i₀)) (hyskel : y ∉ wallSystemSkeleton Q ρ)
     (hcross : ∀ w ∈ wallSystemWalls Q, y ∈ wallSystemCell ρ w →
       ∃ cm ∈ wallSystemCells Q, ∃ cp ∈ wallSystemCells Q, cm ≠ cp ∧
@@ -102,7 +102,7 @@ theorem exists_wallProductBlock_of_triangle_crossing {BdM C : Set M} {ι : Type}
     fun hσ v hv => R.down_closed hσ (Finset.singleton_subset_iff.mpr (Finset.mem_coe.mp hv))
       (Finset.singleton_nonempty v)
   have hint : ∀ {σ : Finset (EuclideanSpace ℝ (Fin 2))}, σ ∈ R.faces → σ.card = 3 →
-      interior (convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2)))) = openSimplex σ :=
+      interior (convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2)))) = Analysis.Convex.openSimplex σ :=
     fun hσ h3 => interior_convexHull_eq_openSimplex (R.indep hσ)
       (by rw [h3, finrank_euclideanSpace_fin])
   have hvσ : ∀ {σ : Finset (EuclideanSpace ℝ (Fin 2))}
@@ -124,7 +124,7 @@ theorem exists_wallProductBlock_of_triangle_crossing {BdM C : Set M} {ι : Type}
       {A : EuclideanSpace ℝ (Fin 2) →ᵃ[ℝ] EuclideanSpace ℝ (Fin 3)}
       {x : EuclideanSpace ℝ (Fin 2)}, σ ∈ R.faces → σ.card = 3 → (∀ v ∈ σ, v ∉ Ac.space) →
       EqOn (simplicialMap R φ) A (convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2)))) →
-      x ∈ openSimplex σ → Function.Injective A.linear := by
+      x ∈ Analysis.Convex.openSimplex σ → Function.Injective A.linear := by
     intro σ A x hσ h3 hfr hA hx
     have hind : AffineIndependent ℝ (fun v : σ => φ (v : EuclideanSpace ℝ (Fin 2))) :=
       affineIndependent_of_wallGuard hℓ0 hguard (hvert hσ) (by omega)
@@ -187,11 +187,11 @@ theorem exists_wallProductBlock_of_triangle_crossing {BdM C : Set M} {ι : Type}
     rw [← hvσ hσ₂ hA₂ v₀ hv₀, hAform A₂ x₂ v₀, hy'₂, ← hζ, hAform A₁ x₁ (x₁ + ζ), hy'₁,
       add_sub_cancel_left]
   have hnhds : ∀ {σ : Finset (EuclideanSpace ℝ (Fin 2))} {x : EuclideanSpace ℝ (Fin 2)},
-      σ ∈ R.faces → σ.card = 3 → x ∈ openSimplex σ →
+      σ ∈ R.faces → σ.card = 3 → x ∈ Analysis.Convex.openSimplex σ →
         convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2))) ∈ 𝓝 x :=
     fun hσ h3 hx => mem_interior_iff_mem_nhds.mp (by rw [hint hσ h3]; exact hx)
   have hfarpt : ∀ {σ τ : Finset (EuclideanSpace ℝ (Fin 2))} {x : EuclideanSpace ℝ (Fin 2)},
-      σ ∈ R.faces → τ ∈ R.faces → Disjoint σ τ → x ∈ openSimplex τ →
+      σ ∈ R.faces → τ ∈ R.faces → Disjoint σ τ → x ∈ Analysis.Convex.openSimplex τ →
         ∃ ε > 0, Disjoint (convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2)))) (ball x ε) := by
     intro σ τ x hσ hτ hd hx
     have hxn : x ∉ convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2))) := by

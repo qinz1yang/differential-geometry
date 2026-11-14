@@ -37,7 +37,7 @@ theorem isCombinatorialManifoldWithBoundary_of_space_eq_closure_connectedCompone
   have hKball : IsPLBall 3 K.space := hKspace.symm ▸
     isPLBall_convexHull_of_affineIndependent T hT hTcard
   have hK := hKball.isCombinatorialManifoldWithBoundary
-  have hint : interior K.space = openSimplex T := by
+  have hint : interior K.space = Analysis.Convex.openSimplex T := by
     rw [hKspace, interior_convexHull_eq_openSimplex hT (by omega)]
   have hRint : R.space ⊆ interior K.space := hRT.trans hint.symm.subset
   have hLR : L.space ⊆ R.space := by

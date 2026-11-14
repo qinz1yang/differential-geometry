@@ -107,7 +107,7 @@ theorem exists_compactBigonSlide_of_model_move
       (Φ '' (univ ∩ frontier (⋃ z, tgtV z))) (Φ x) at hc
     simpa only [univ_inter, hSf] using hc
   have h6 : ∀ e : CompactEdgeIndex K K', ∀ y ∈ (Φ '' fblBd s) ∩ tgtEBd e,
-      HasPLSurfaceCurveCrossingAt (frontier (⋃ z, tgtV z))
+      PiecewiseLinear.HasPLCurveCrossingOnAt (frontier (⋃ z, tgtV z))
         ((Φ '' fblBd s) ∩ frontier (⋃ z, tgtV z)) (tgtEBd e) y := by
     intro e y hy
     have hyL : y ∈ Lᶜ := (hdelete ▸

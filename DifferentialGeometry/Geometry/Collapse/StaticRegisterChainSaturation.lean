@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -63,9 +64,9 @@ theorem cut_M₃_eq_circleRegion (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
   have hM3 : (S.closedStagesAt B hT hεr A zero).cut.M₃ =
       M.ψ '' (S.goodCut B hT hεr).M₃ := by
     change (S.closedStagesAt B hT hεr A zero).cut.M₂ \
-      relInt (S.closedStagesAt B hT hεr A zero).cut.M₂
+      Topology.relInterior (S.closedStagesAt B hT hεr A zero).cut.M₂
         (S.closedStagesAt B hT hεr A zero).cut.edgeSet = _
-    refine (congrArg₂ (fun s t : Set W.Carrier => s \ relInt s t)
+    refine (congrArg₂ (fun s t : Set W.Carrier => s \ Topology.relInterior s t)
       (S.cut_M₂_eq_image B hT hεr A zero)
       (S.cut_edgeSet_eq_image B hT hεr A zero hE)).trans ?_
     rw [relInt_image M.ψ,

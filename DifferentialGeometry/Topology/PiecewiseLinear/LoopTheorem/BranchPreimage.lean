@@ -100,7 +100,7 @@ private theorem mem_boundaryComplex_faceStar_iff_of_isSubdivision
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (K R : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite R.faces]
     (hK : IsCombinatorialManifoldWithBoundary 1 K) (hR : IsSubdivision R K)
-    {x : E} (hx : {x} ∈ R.faces) (hopen : x ∈ openSimplex ({x} : Finset E)) :
+    {x : E} (hx : {x} ∈ R.faces) (hopen : x ∈ Analysis.Convex.openSimplex ({x} : Finset E)) :
     x ∈ (boundaryComplex 1 (faceStarComplex R ({x} : Finset E))).space ↔
       x ∈ (boundaryComplex 1 K).space := by
   exact (mem_boundaryComplex_faceStarComplex_space_iff
@@ -776,7 +776,7 @@ theorem exists_local_branchPreimage_manifold [T2Space M]
     refine ⟨hstarV hz, ?_⟩
     rw [← hR.space_eq]
     exact closedStar_subset_space R y hz
-  have hyOpen : y ∈ openSimplex ({y} : Finset _) := mem_openSimplex_singleton y
+  have hyOpen : y ∈ Analysis.Convex.openSimplex ({y} : Finset _) := mem_openSimplex_singleton y
   have hstarBall : IsPLBall 1 (closedStar R y) := by
     have hball :=
       (hD.singularSet.branchComplex_isManifoldWithBoundary c).of_isSubdivision hR
@@ -929,7 +929,7 @@ theorem exists_branchPreimage_simplicialComplex_aligned [T2Space M]
     obtain ⟨A, hA⟩ := hKaffine t ht
     exact ⟨A, hA.mono hst⟩
   · intro s hs
-    have hcent : s.centroid ℝ id ∈ openSimplex s :=
+    have hcent : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s :=
       centroid_mem_openSimplex (R.nonempty_of_mem_faces hs)
     have hcentR : s.centroid ℝ id ∈ R.space :=
       R.convexHull_subset_space hs (openSimplex_subset_convexHull s hcent)

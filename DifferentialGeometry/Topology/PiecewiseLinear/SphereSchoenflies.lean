@@ -96,14 +96,14 @@ private theorem closure_sdiff_closure_sdiff_eq_of_isPLBall
       by_contra hxD
       exact hx.2 (subset_closure ⟨hx.1, hxD⟩)
     · exact hD.isPolyhedron.isClosed
-  have hopen : openSimplex (stdVertices 1) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) :=
+  have hopen : Analysis.Convex.openSimplex (stdVertices 1) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) :=
     openSimplex_stdVertices_subset_stdSimplex
-  have hopenclosure : closure (openSimplex (stdVertices 1)) = Convexity.StdSimplex.coordinateSet ℝ (Fin 3) := by
+  have hopenclosure : closure (Analysis.Convex.openSimplex (stdVertices 1)) = Convexity.StdSimplex.coordinateSet ℝ (Fin 3) := by
     apply Set.Subset.antisymm
     · exact closure_minimal hopen (Convexity.StdSimplex.isCompact_coordinateSet ℝ (Fin 3)).isClosed
     · rw [← convexHull_stdVertices]
       exact convexHull_subset_closure_openSimplex (by simp [stdVertices])
-  have himageclosure : closure (q '' openSimplex (stdVertices 1)) = D := by
+  have himageclosure : closure (q '' Analysis.Convex.openSimplex (stdVertices 1)) = D := by
     have h := hq.image_closure (Convexity.StdSimplex.isCompact_coordinateSet ℝ (Fin 3)) hopen
     rw [hopenclosure, hq.image_eq] at h
     exact h.symm

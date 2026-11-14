@@ -78,7 +78,7 @@ theorem closure_space_sdiff_derivedNeighborhood_space {A K L : Geometry.Simplici
         (centroid_mem_openSimplex_of_mem_faces A) (hLA hτ) (hKA hσ.1)
         (Finset.mem_singleton.mp hτσ)
       exact hσ.2 (heq ▸ hτ)
-    have hopen : openSimplex u' ⊆ K.space \ (derivedNeighborhood K L).space := by
+    have hopen : Analysis.Convex.openSimplex u' ⊆ K.space \ (derivedNeighborhood K L).space := by
       intro z hz
       refine ⟨?_, fun hzN => hu'N ?_⟩
       · rw [← (secondDerived_isSubdivision K).space_eq]

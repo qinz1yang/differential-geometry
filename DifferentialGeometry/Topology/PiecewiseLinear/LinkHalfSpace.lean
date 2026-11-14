@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 section Facet
 
 variable [DecidableEq E] {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E)) {a : E}
-  (ha : a ∈ T) {p : E} (hp : p ∈ openSimplex (T.erase a))
+  (ha : a ∈ T) {p : E} (hp : p ∈ Analysis.Convex.openSimplex (T.erase a))
 include hT hp
 
 omit hT in
@@ -266,7 +266,7 @@ theorem isPLBall_far [FiniteDimensional ℝ E] {n : ℕ} (hcard : T.card = n + 2
     exact isPLSphere_biUnion_erase (T.erase a)
       (affineIndependent_of_subset hT (Finset.erase_subset a T)) (by omega)
 
-theorem isConeBase_far {p : E} (hp : p ∈ openSimplex (T.erase a)) (hcard : 2 ≤ T.card) :
+theorem isConeBase_far {p : E} (hp : p ∈ Analysis.Convex.openSimplex (T.erase a)) (hcard : 2 ≤ T.card) :
     IsConeBase p (starComplex (simplexBoundary T hT) a) where
   notMem_space := by
     rw [starComplex_space _ _ (singleton_apex_mem_simplexBoundary_faces hT ha hcard),
@@ -306,7 +306,7 @@ section HalfSimplex
 theorem exists_openSimplex_nhds {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] (n : ℕ) (hn : Module.finrank ℝ F = n) (p : F) {U : Set F}
     (hU : U ∈ 𝓝 p) :
-    ∃ T : Finset F, AffineIndependent ℝ ((↑) : T → F) ∧ T.card = n + 1 ∧ p ∈ openSimplex T ∧
+    ∃ T : Finset F, AffineIndependent ℝ ((↑) : T → F) ∧ T.card = n + 1 ∧ p ∈ Analysis.Convex.openSimplex T ∧
       convexHull ℝ (T : Set F) ⊆ U ∧ convexHull ℝ (T : Set F) ∈ 𝓝 p := by
   classical
   cases n with
@@ -334,7 +334,7 @@ theorem exists_halfSimplex [FiniteDimensional ℝ E] [DecidableEq E] {n : ℕ}
     (hn : Module.finrank ℝ E = n + 1)
     (ℓ : E →ₗ[ℝ] ℝ) (hℓ : ℓ ≠ 0) {p : E} (hp : ℓ p = 0) {U : Set E} (hU : U ∈ 𝓝 p) :
     ∃ (T : Finset E) (a : E), AffineIndependent ℝ ((↑) : T → E) ∧ T.card = n + 2 ∧ a ∈ T ∧
-      p ∈ openSimplex (T.erase a) ∧ convexHull ℝ (T : Set E) ⊆ U ∧
+      p ∈ Analysis.Convex.openSimplex (T.erase a) ∧ convexHull ℝ (T : Set E) ⊆ U ∧
       convexHull ℝ (T : Set E) ⊆ {x | 0 ≤ ℓ x} ∧
       convexHull ℝ (T : Set E) ∈ 𝓝[{x | 0 ≤ ℓ x}] p := by
   classical
@@ -364,7 +364,7 @@ theorem exists_halfSimplex [FiniteDimensional ℝ E] [DecidableEq E] {n : ℕ}
     affineIndependent_image_of_injOn_convexHull A hF' hAinj.injOn
   have hcardF : F.card = n + 1 := by
     rw [hFdef, Finset.card_image_of_injective _ hAinj, hcardF']
-  have hpF : p ∈ openSimplex F := by
+  have hpF : p ∈ Analysis.Convex.openSimplex F := by
     obtain ⟨w, hwpos, hwsum, hwzero⟩ := h0F'
     rw [hFdef, mem_openSimplex_image_iff hAinj.injOn]
     refine ⟨w, hwpos, hwsum, ?_⟩
@@ -488,7 +488,7 @@ variable [DecidableEq E]
 
 theorem exists_facet_convexHull_insert_subset_far (K : Geometry.SimplicialComplex ℝ E)
     {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E)) {a : E} (ha : a ∈ T) {p : E}
-    (hp : p ∈ openSimplex (T.erase a)) (hTnhds : convexHull ℝ (T : Set E) ∈ 𝓝[K.space] p)
+    (hp : p ∈ Analysis.Convex.openSimplex (T.erase a)) (hTnhds : convexHull ℝ (T : Set E) ∈ 𝓝[K.space] p)
     (hunion : ∀ v ∈ T.erase a, convexHull ℝ ((insert p (T.erase v) : Finset E) : Set E) =
       ⋃ s ∈ {s ∈ K.faces | convexHull ℝ (s : Set E) ⊆
         convexHull ℝ ((insert p (T.erase v) : Finset E) : Set E)}, convexHull ℝ (s : Set E))
@@ -496,7 +496,7 @@ theorem exists_facet_convexHull_insert_subset_far (K : Geometry.SimplicialComple
     ∃ v ∈ T.erase a, convexHull ℝ ((insert p σ : Finset E) : Set E) ⊆
       convexHull ℝ ((insert p (T.erase v) : Finset E) : Set E) := by
   set c := (insert p σ).centroid ℝ id with hc
-  have hcopen : c ∈ openSimplex (insert p σ) :=
+  have hcopen : c ∈ Analysis.Convex.openSimplex (insert p σ) :=
     centroid_mem_openSimplex (Finset.insert_nonempty p σ)
   have hcconv : c ∈ convexHull ℝ ((insert p σ : Finset E) : Set E) :=
     openSimplex_subset_convexHull _ hcopen
@@ -523,7 +523,7 @@ theorem exists_facet_convexHull_insert_subset_far (K : Geometry.SimplicialComple
   have hxconv : p + t • (c - p) ∈ convexHull ℝ ((insert p σ : Finset E) : Set E) := by
     rw [add_smul_sub_eq_combo]
     exact (convex_convexHull ℝ _) hpconv hcconv (by linarith) ht0.le (by ring)
-  have hxopen : p + t • (c - p) ∈ openSimplex (insert p σ) := by
+  have hxopen : p + t • (c - p) ∈ Analysis.Convex.openSimplex (insert p σ) := by
     rw [mem_openSimplex_self_iff (K.indep hins) hxconv]
     intro u hu
     rw [add_smul_sub_eq_combo, weights_combo (K.indep hins) hpconv hcconv (by linarith) ht0.le

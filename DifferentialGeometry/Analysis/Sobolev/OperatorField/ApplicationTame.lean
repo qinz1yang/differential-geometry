@@ -301,8 +301,8 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h2_h3
               (iteratedCovGrad (I := I) g 0 s 2 U))‖ ≤
           C * A * ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
   classical
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) g c 1
-  obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) g s 3
+  obtain ⟨Csp, hCsp, hsp⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c 1
+  obtain ⟨Cin, hCin, hin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s 3
   obtain ⟨Cgr, hCgr, hgr⟩ := hs3_grad_low2 (I := I) (M := M) hDim g s
   obtain ⟨Ccr, hCcr, hcr⟩ := grad_l2_aux (I := I) (M := M) g s c
   let d : ℝ := Module.finrank ℝ E
@@ -459,8 +459,8 @@ theorem exists_sobolev_norm_apply_second_deriv_le_of_h3_h1
           C * (B0 + B1) *
             ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
   classical
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) g c 1
-  obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) g s 3
+  obtain ⟨Csp, hCsp, hsp⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c 1
+  obtain ⟨Cin, hCin, hin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s 3
   let G0 : ℝ := diagonalGridGrowthFactor (E := E) 0
   let G1 : ℝ := diagonalGridGrowthFactor (E := E) 1
   let C0 : ℝ := Real.sqrt G0

@@ -59,7 +59,7 @@ theorem exists_corner_section {Bs : Bases C.toChain}
   have hint : W.model.IsInteriorPoint p :=
     (W.model.isInteriorPoint_iff_not_isBoundaryPoint p).mpr
       (not_isBoundaryPoint_of_mem_source WF hpX)
-  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.stageMap_contMDiff 1).continuous
+  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.contMDiff_stageMap 1).continuous
   have hN' : N ∩ Bs.edgeParent ∩ C.toChain.stageMap 1 ⁻¹' Ol ∈ 𝓝 p :=
     inter_mem (inter_mem hN (Bs.parent.isOpen_edgeParent.mem_nhds hpU))
       ((hOlo.preimage hf₂).mem_nhds hpOl)

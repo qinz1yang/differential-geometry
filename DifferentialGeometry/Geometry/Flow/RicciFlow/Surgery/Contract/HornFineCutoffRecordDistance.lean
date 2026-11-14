@@ -148,7 +148,7 @@ private theorem hasLinkedCanonicalWindow_of_high_order_finite_metric_stage
     w K hhigh hrecenter hkK hK hOutput e S hSδ hscale hwindow hcap
   choose dH hdH _ using hhigh
   choose hfitR dR hRmap hRside _ using fun j (side : Bool) =>
-    hrecenter j (dH j) (cuttingSign side) (cuttingSign_sq side)
+    hrecenter j (dH j) (Topology.boolSign side) (cuttingSign_sq side)
   choose dU wU hwU using fun b : Bidx =>
     exists_linked_upgrade (d₀ b.val.1) (dH b.val.1) (hdH b.val.1) (cuttingSign_sq b.val.2)
       (hrec b) (d b) (hmap b) (hside b) (hkK b)

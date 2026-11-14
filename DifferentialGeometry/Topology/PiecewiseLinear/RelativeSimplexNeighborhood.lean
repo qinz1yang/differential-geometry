@@ -129,7 +129,7 @@ theorem exists_mem_derivedNeighborhood_not_mem_relativeDerivedNeighborhood
     rw [centroid_pair_eq_combo a b hab]
     simp only [smul_add, smul_smul]
     module
-  have hxopen : x ∈ openSimplex ({h, g} : Finset E) := by
+  have hxopen : x ∈ Analysis.Convex.openSimplex ({h, g} : Finset E) := by
     refine ⟨fun v => if v = h then (3 / 4 : ℝ) else 1 / 4, ?_, ?_, ?_⟩
     · intro v hv
       dsimp only

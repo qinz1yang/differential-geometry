@@ -22,7 +22,7 @@ theorem isSubdivision_of_forall_convexHull_eq_biUnion (K' K : Geometry.Simplicia
       ⋃ s ∈ {s ∈ K'.faces | convexHull ℝ (s : Set E) ⊆ convexHull ℝ (t : Set E)},
         convexHull ℝ (s : Set E)) : IsSubdivision K' K := by
   refine ⟨hspace, fun f hf => ?_⟩
-  have hx : (f.centroid ℝ id) ∈ openSimplex f :=
+  have hx : (f.centroid ℝ id) ∈ Analysis.Convex.openSimplex f :=
     centroid_mem_openSimplex (K'.nonempty_of_mem_faces hf)
   have hxK : f.centroid ℝ id ∈ K.space :=
     hspace ▸ K'.convexHull_subset_space hf (openSimplex_subset_convexHull f hx)

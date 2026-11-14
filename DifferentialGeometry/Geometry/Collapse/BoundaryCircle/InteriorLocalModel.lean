@@ -90,7 +90,7 @@ theorem mem_slimEnd_of_frontier_piece {Bs : Bases C.toChain}
   have hpM1 : p ∈ interior C.toChain.zeroDomainCuspCoreInteriorComplement := by
     rw [← self_sdiff_frontier]
     exact ⟨hpM₂.1, hpM₁⟩
-  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
+  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.contMDiff_stageMap 2).continuous
   have hG : IsOpen (Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' N ∩ interior C.toChain.zeroDomainCuspCoreInteriorComplement) :=
     ((Bs.isOpen_source 2 (by decide)).inter (hN.preimage hf₃)).inter isOpen_interior
   have hpG : p ∈ Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' N ∩ interior C.toChain.zeroDomainCuspCoreInteriorComplement :=

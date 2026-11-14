@@ -27,8 +27,8 @@ theorem hasPLTwoSidedCrossingAt_of_codimension_one [FiniteDimensional ℝ E]
     (K L : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite L.faces]
     (hK : IsCombinatorialManifoldWithBoundary 2 K) (hL : IsCombinatorialManifoldWithBoundary 2 L)
     (hdimE : Module.finrank ℝ E = 3) {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces)
-    (hsc : s.card = 2) (htc : t.card = 3) {x : E} (hxs : x ∈ openSimplex s)
-    (hxt : x ∈ openSimplex t) (hsB : s ∉ (boundaryComplex 2 K).faces)
+    (hsc : s.card = 2) (htc : t.card = 3) {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s)
+    (hxt : x ∈ Analysis.Convex.openSimplex t) (hsB : s ∉ (boundaryComplex 2 K).faces)
     (hcompl : IsCompl (vectorSpan ℝ (s : Set E)) (vectorSpan ℝ (t : Set E))) :
     HasPLTwoSidedCrossingAt K.space L.space x := by
   let S := vectorSpan ℝ (s : Set E)
@@ -91,7 +91,7 @@ theorem hasPLTwoSidedCrossingAt_of_codimension_one_of_isCombinatorialManifold
     [Finite L.faces] (hK : IsCombinatorialManifold 2 K)
     (hL : IsCombinatorialManifoldWithBoundary 2 L) (hdimE : Module.finrank ℝ E = 3)
     {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces) (hsc : s.card = 2) (htc : t.card = 3)
-    {x : E} (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t)
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t)
     (hcompl : IsCompl (vectorSpan ℝ (s : Set E)) (vectorSpan ℝ (t : Set E))) :
     HasPLTwoSidedCrossingAt K.space L.space x := by
   refine hasPLTwoSidedCrossingAt_of_codimension_one K L hK.isCombinatorialManifoldWithBoundary hL

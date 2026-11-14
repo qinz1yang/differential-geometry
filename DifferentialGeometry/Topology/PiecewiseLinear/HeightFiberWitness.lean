@@ -105,7 +105,7 @@ theorem eventually_exists_lt_height_eq_image_height_of_mem_ray_nhds
 
 theorem exists_pos_height_direction_of_mem_openSimplex
     (K : Geometry.SimplicialComplex ℝ E) (ℓ : E →L[ℝ] ℝ) {s : Finset E}
-    (hs : s ∈ K.faces) {x p : E} (hx : x ∈ openSimplex s) (hxp : x ≠ p)
+    (hs : s ∈ K.faces) {x p : E} (hx : x ∈ Analysis.Convex.openSimplex s) (hxp : x ≠ p)
     (hlevel : ℓ x = ℓ p) (hunique : ∀ v ∈ K.vertices, ℓ v = ℓ p → v = p) :
     ∃ d ∈ vectorSpan ℝ (s : Set E), 0 < ℓ d := by
   have hex : ∃ v ∈ s, ℓ v ≠ ℓ p := by

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceRows
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -29,7 +30,7 @@ def rowBoundary (a : Rw.slim.RowIndex) : Set W.Carrier :=
 
 theorem regionM2_subset : slimExcisedRegion Rw.slim ⊆ Rw.circle.region ∪ Rw.edge.edgePiece := by
   intro x hx
-  by_cases h : x ∈ relInt (slimExcisedRegion Rw.slim) Rw.edge.edgePiece
+  by_cases h : x ∈ Topology.relInterior (slimExcisedRegion Rw.slim) Rw.edge.edgePiece
   · right
     obtain ⟨y, hy, rfl⟩ := h
     exact (interior_subset hy : y ∈ Subtype.val ⁻¹' Rw.edge.edgePiece)

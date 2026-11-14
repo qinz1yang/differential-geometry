@@ -18,7 +18,7 @@ theorem mem_or_exists_mem_openSimplex_erase_of_mem_simplexBoundary_space
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [DecidableEq E]
     (T : Finset E) (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : T.card = 3)
     {q : E} (hq : q ∈ (simplexBoundary T hT).space) :
-    q ∈ T ∨ ∃ a ∈ T, q ∈ openSimplex (T.erase a) := by
+    q ∈ T ∨ ∃ a ∈ T, q ∈ Analysis.Convex.openSimplex (T.erase a) := by
   obtain ⟨s, hs, hqs⟩ := exists_face_mem_openSimplex (simplexBoundary T hT) hq
   have hscard_pos : 0 < s.card := Finset.card_pos.mpr hs.2.1
   have hscard_le : s.card ≤ 2 := by

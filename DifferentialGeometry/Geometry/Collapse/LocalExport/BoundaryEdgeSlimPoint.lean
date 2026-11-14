@@ -47,7 +47,7 @@ theorem exists_slim_good_nbhd {Bs : Bases C.toChain} :
     ∃ G : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)), IsOpen G ∧
       Bs.base 2 ⊆ G ∧ ∀ q : W.Carrier, C.toChain.stageMap 2 q ∈ G →
         C.toChain.stageMap 2 q ∈ Bs.base 2 := by
-  have hf : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
+  have hf : Continuous (C.toChain.stageMap 2) := (C.contMDiff_stageMap 2).continuous
   have hXc : IsCompact (Bs.source 2)ᶜ := (Bs.isOpen_source 2 (by decide)).isClosed_compl.isCompact
   have hK : IsClosed (C.toChain.stageMap 2 '' (Bs.source 2)ᶜ) :=
     (hXc.image hf).isClosed
@@ -82,7 +82,7 @@ theorem slim_chart_regular {EF HF F : Type*} [NormedAddCommGroup EF]
     contDiff_const.mul (ℓ.contDiff.comp (contDiff_id.sub contDiff_const))
   have hGd : MDifferentiableAt W.model 𝓘(ℝ, ℝ)
       (fun q => κ' * ℓ (C.toChain.stageMap 2 q - σ 0)) (φ x₀) :=
-    ((hR.comp_contMDiff (C.stageMap_contMDiff 2)) (φ x₀)).mdifferentiableAt (by simp)
+    ((hR.comp_contMDiff (C.contMDiff_stageMap 2)) (φ x₀)).mdifferentiableAt (by simp)
   have hhd : DifferentiableAt ℝ (fun x => κ' * ℓ (σ x - σ 0)) x₀.1 :=
     ((hR.differentiable (by simp)) (σ x₀.1)).comp x₀.1 (hσdiff x₀.1)
   have hh0 : fderiv ℝ (fun x => κ' * ℓ (σ x - σ 0)) x₀.1 ≠ 0 := by

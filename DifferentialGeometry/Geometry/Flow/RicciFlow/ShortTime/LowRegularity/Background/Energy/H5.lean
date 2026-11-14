@@ -390,7 +390,7 @@ theorem exists_galerkin_action_h4_tame_bound_constants_background (hDim : Module
   obtain ⟨Ltop, Lr2, Lr1, Lrem, hLtop, hLr2, hLr1, hLrem, hlow⟩ :=
     lowerScaleActions_covariantJetNorm_two_tame_bound_background (I := I) (M := M) hDim g₀ g_bg
   obtain ⟨Kcap, hKcap, hsplit⟩ := lowData_split (I := I) (M := M) g₀ g_bg
-  obtain ⟨Chs, hChs, hhs⟩ := hs_le_jet (I := I) (M := M) g₀ 2 4
+  obtain ⟨Chs, hChs, hhs⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g₀ 2 4
   obtain ⟨C6, hC6, hjet6⟩ := galerkinRepresentation_iteratedCovGrad_sum_le (I := I) (M := M) g₀ 6
   obtain ⟨C5, hC5, hjet5⟩ := galerkinRepresentation_iteratedCovGrad_sum_le (I := I) (M := M) g₀ 5
   obtain ⟨C4, hC4, hjet4⟩ := galerkinRepresentation_iteratedCovGrad_sum_le (I := I) (M := M) g₀ 4

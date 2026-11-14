@@ -51,7 +51,7 @@ theorem isClopen_label_base (hO : IsOpen O) (hsat : ∀ x y, R.proj x = R.proj y
     DifferentialGeometry.Topology.isPreconnected_fibre_of_mem (p := R.proj)
       (fun y => R.isPreconnected_proj_preimage y) b
   exact DifferentialGeometry.Topology.isClopen_image_fibre_label
-    R.isOpenMap_proj hconn hO hsat hlab i
+    R.isOpenMap_proj_of_submersion hconn hO hsat hlab i
 
 end CircleRegion
 

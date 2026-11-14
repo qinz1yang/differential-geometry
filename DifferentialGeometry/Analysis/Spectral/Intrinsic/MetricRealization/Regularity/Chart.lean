@@ -98,8 +98,8 @@ theorem resolvent_eigenvalue_inv_eq_one_add_lambda
     (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
     (i.fst.val)⁻¹ = 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
   have hμ_ne : i.fst.val ≠ 0 := i.fst.val_ne_zero
-  change (i.fst.val)⁻¹ = 1 + tensorLaplacianEigenvalueOf i.fst.val
-  rw [tensorLaplacianEigenvalueOf]
+  change (i.fst.val)⁻¹ = 1 + Laplacian.laplacianEigenvalueOf i.fst.val
+  rw [Laplacian.laplacianEigenvalueOf]
   field_simp
   ring
 

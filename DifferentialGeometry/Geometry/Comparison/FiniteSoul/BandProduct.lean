@@ -67,16 +67,16 @@ theorem exists_flow_infDist_band_product [CompleteSpace M]
       (∀ s t x, Φ (s + t) x = Φ s (Φ t x)) ∧
       (∀ t x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => Φ s x) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (V (Φ t x)))) ∧
-      ContinuousOn (fun p : M × ℝ => hittingTime Φ (fun x => infDist x S) p.1 p.2)
+      ContinuousOn (fun p : M × ℝ => Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) p.1 p.2)
         (((fun x => infDist x S) ⁻¹' Icc a b) ×ˢ Icc a b) ∧
       (∀ x, infDist x S ∈ Icc a b → ∀ s ∈ Icc a b,
-        infDist (Φ (hittingTime Φ (fun x => infDist x S) x s) x) S = s ∧
-          (∀ u ∈ uIcc 0 (hittingTime Φ (fun x => infDist x S) x s),
+        infDist (Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) x s) x) S = s ∧
+          (∀ u ∈ uIcc 0 (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) x s),
             infDist (Φ u x) S ∈ uIcc (infDist x S) s) ∧
-          κ * |hittingTime Φ (fun x => infDist x S) x s| ≤ |s - infDist x S|) ∧
+          κ * |Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) x s| ≤ |s - infDist x S|) ∧
       ∃ e : ({x : M // infDist x S = c} × Icc a b) ≃ₜ {x : M // infDist x S ∈ Icc a b},
-        (∀ p, (e p : M) = Φ (hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1) ∧
-        (∀ y, ((e.symm y).1 : M) = Φ (hittingTime Φ (fun x => infDist x S) y c) y) ∧
+        (∀ p, (e p : M) = Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1) ∧
+        (∀ y, ((e.symm y).1 : M) = Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) y c) y) ∧
         (∀ y, ((e.symm y).2 : ℝ) = infDist (y : M) S) ∧
         (∀ p, infDist (e p : M) S = p.2) ∧
         ∀ x : {x : M // infDist x S = c}, (e (x, ⟨c, hc⟩) : M) = x := by
@@ -122,15 +122,15 @@ theorem exists_flow_infDist_halfBand_product [CompleteSpace M]
       (∀ s t x, Φ (s + t) x = Φ s (Φ t x)) ∧
       (∀ t x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => Φ s x) t
         ((1 : ℝ →L[ℝ] ℝ).smulRight (V (Φ t x)))) ∧
-      ContinuousOn (fun p : M × ℝ => hittingTime Φ (fun x => infDist x S) p.1 p.2)
+      ContinuousOn (fun p : M × ℝ => Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) p.1 p.2)
         (((fun x => infDist x S) ⁻¹' Ici a) ×ˢ Ici a) ∧
       (∀ x, infDist x S ∈ Ici a → ∀ s ∈ Ici a,
-        infDist (Φ (hittingTime Φ (fun x => infDist x S) x s) x) S = s ∧
-          ∀ u ∈ uIcc 0 (hittingTime Φ (fun x => infDist x S) x s),
+        infDist (Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) x s) x) S = s ∧
+          ∀ u ∈ uIcc 0 (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) x s),
             infDist (Φ u x) S ∈ uIcc (infDist x S) s) ∧
       ∃ e : ({x : M // infDist x S = c} × Ici a) ≃ₜ {x : M // infDist x S ∈ Ici a},
-        (∀ p, (e p : M) = Φ (hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1) ∧
-        (∀ y, ((e.symm y).1 : M) = Φ (hittingTime Φ (fun x => infDist x S) y c) y) ∧
+        (∀ p, (e p : M) = Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1) ∧
+        (∀ y, ((e.symm y).1 : M) = Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) y c) y) ∧
         (∀ y, ((e.symm y).2 : ℝ) = infDist (y : M) S) ∧
         (∀ p, infDist (e p : M) S = p.2) ∧
         ∀ x : {x : M // infDist x S = c}, (e (x, ⟨c, hc⟩) : M) = x := by
@@ -185,7 +185,7 @@ theorem exists_outward_flow_infDist_band_product [SigmaCompactSpace M] [Complete
         (∀ t x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => Φ s x) t
           ((1 : ℝ →L[ℝ] ℝ).smulRight (V (Φ t x)))) ∧
         ∃ e : ({x : M // infDist x S = c} × Icc a b) ≃ₜ {x : M // infDist x S ∈ Icc a b},
-          ∀ p, (e p : M) = Φ (hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1 := by
+          ∀ p, (e p : M) = Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1 := by
   obtain ⟨V, hV, hVR, O, hO, hAO, hOout⟩ :=
     exists_contMDiff_outward_field_minimizingDirections g hr hnorm hS hA two_pos v hvR hvout
   obtain ⟨Φ, hΦ, -, -, hder, -, -, e, he1, -⟩ := exists_flow_infDist_band_product g hr hnorm hS hSne
@@ -209,7 +209,7 @@ theorem exists_outward_flow_infDist_halfBand_product [SigmaCompactSpace M] [Comp
         (∀ t x, HasMFDerivAt 𝓘(ℝ, ℝ) I (fun s => Φ s x) t
           ((1 : ℝ →L[ℝ] ℝ).smulRight (V (Φ t x)))) ∧
         ∃ e : ({x : M // infDist x S = c} × Ici a) ≃ₜ {x : M // infDist x S ∈ Ici a},
-          ∀ p, (e p : M) = Φ (hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1 := by
+          ∀ p, (e p : M) = Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x S) p.1 p.2) p.1 := by
   have hA : IsClosed {x : M | a ≤ infDist x S} := isClosed_le continuous_const (continuous_infDist_pt S)
   obtain ⟨V, hV, hVR, O, -, hAO, hOout⟩ :=
     exists_contMDiff_outward_field_minimizingDirections g hr hnorm hS.isClosed hA two_pos v

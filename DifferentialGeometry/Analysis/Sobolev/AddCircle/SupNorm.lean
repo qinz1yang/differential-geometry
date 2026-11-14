@@ -108,7 +108,7 @@ private theorem exists_norm_ccTensorToHs_even_le_parameter_derivatives
       ‖ccTensorToHs g 0 ((2 * n : ℕ) : ℝ) S‖ ≤ C * B := by
   induction n with
   | zero =>
-      obtain ⟨C, hC, hzero⟩ := hs_le_jet g 0 0
+      obtain ⟨C, hC, hzero⟩ := Analysis.Spectral.spectralNorm_le_iteratedCovGrad_sum g 0 0
       refine ⟨C, hC, ?_⟩
       intro S B hB hbound
       have hS : ‖S‖ ≤ B := by simpa using hbound 0 (by omega)

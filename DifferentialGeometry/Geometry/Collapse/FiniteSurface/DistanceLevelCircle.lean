@@ -134,8 +134,8 @@ theorem exists_circle_range_eq_sphere_of_farPoint
     have hs' := hIcc s'.1 s'.2
     obtain ⟨hlev, hseg, -, -⟩ := hspec p (hP5 p) s hs
     obtain ⟨hlev', hseg', -, -⟩ := hspec p (hP5 p) s' hs'
-    set t := hittingTime Φ η p s with ht
-    set t' := hittingTime Φ η p s' with ht'
+    set t := Topology.Flow.FlowBand.hittingTime Φ η p s with ht
+    set t' := Topology.Flow.FlowBand.hittingTime Φ η p s' with ht'
     have hband : ∀ u ∈ Icc (min t t') (max t t'), Φ u p ∈ W ∩ ({z₀} : Set M)ᶜ := by
       intro u hu
       have hmem : u ∈ uIcc 0 t ∨ u ∈ uIcc 0 t' := by

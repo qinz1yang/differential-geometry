@@ -181,7 +181,7 @@ theorem IsTopologicalCellWithInterior.exists_isPLHomeomorphOn_of_isPolyhedron {E
     refine Subset.antisymm (closure_minimal sdiff_subset hconec) ?_
     rw [← hg.image_eq]
     rintro _ ⟨x, hx, rfl⟩
-    have hsub : openSimplex (stdVertices 1) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) :=
+    have hsub : Analysis.Convex.openSimplex (stdVertices 1) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) :=
       openSimplex_stdVertices_subset_stdSimplex (n := 1)
     refine closure_mono ?_ (((hgc x hx).mono hsub).mem_closure_image
       (stdSimplex_subset_closure_openSimplex 1 hx))

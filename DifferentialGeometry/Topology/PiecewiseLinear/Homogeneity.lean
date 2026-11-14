@@ -18,7 +18,7 @@ open Classical in
 theorem exists_isPLHomeomorphOn_simplex_fixing_boundary
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (T : Finset E) (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : 2 ≤ T.card)
-    {p q : E} (hp : p ∈ openSimplex T) (hq : q ∈ openSimplex T) :
+    {p q : E} (hp : p ∈ Analysis.Convex.openSimplex T) (hq : q ∈ Analysis.Convex.openSimplex T) :
     ∃ f : E → E, IsPLHomeomorphOn f (convexHull ℝ (T : Set E)) (convexHull ℝ (T : Set E)) ∧
       EqOn f id (simplexBoundary T hT).space ∧ f p = q := by
   let L := simplexBoundary T hT
@@ -46,7 +46,7 @@ theorem exists_isPLHomeomorphOn_Icc_fixing_endpoints {p q : ℝ}
   have hcard : T.card = 2 := by norm_num [T]
   have hconv : convexHull ℝ (T : Set ℝ) = Icc 0 1 := by
     simp only [T, Finset.coe_pair, convexHull_pair, segment_eq_Icc zero_le_one]
-  have hopen : openSimplex T = Ioo 0 1 := by
+  have hopen : Analysis.Convex.openSimplex T = Ioo 0 1 := by
     rw [← interior_convexHull_eq_openSimplex hT (by simpa only [Module.finrank_self] using hcard),
       hconv, interior_Icc]
   obtain ⟨f, hf, hfix, hfp⟩ := exists_isPLHomeomorphOn_simplex_fixing_boundary T hT hcard.ge
@@ -125,7 +125,7 @@ theorem exists_isPLHomeomorphOn_simplex_vertex_star_map_eq
     exact space_mono_of_faces_subset (simplexBoundary_erase_faces_subset_simplexAvoiding T hT a)
   have hopen : openStar (simplexBoundary T hT) a = L.space \ B.space :=
     openStar_simplexBoundary_eq_sdiff_boundary T hT (by omega) ha
-  have hgopen {x : E} (hx : x ∈ openStar (simplexBoundary T hT) a) : g x ∈ openSimplex F := by
+  have hgopen {x : E} (hx : x ∈ openStar (simplexBoundary T hT) a) : g x ∈ Analysis.Convex.openSimplex F := by
     rw [hopen] at hx
     rw [openSimplex_eq_sdiff_simplexBoundary F hF]
     refine ⟨hg.bijOn.mapsTo hx.1, ?_⟩

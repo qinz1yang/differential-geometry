@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesHoriz
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -65,7 +66,7 @@ theorem fibre_subset_residualSet_loc (Fl : R.slimPieces.ResidualFace) (Ω : Set 
 theorem localFaces_horizontal_loc (F : JunctionFaceFacts A D R)
     (cov : CutCoverFacts A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (Fl : R.slimPieces.ResidualFace) (Ω : Set W.Carrier) (hΩ : IsOpen Ω)
     (hΩF : R.slimPieces.residualSet Fl ⊆ Ω)
     (hconstH : ∀ x y : R.circle.domain,
@@ -145,8 +146,8 @@ theorem localFaces_horizontal_loc (F : JunctionFaceFacts A D R)
       ((x : W.Carrier) ∈ D.M₃ ↔ 0 ≤ R.slimPieces.residualFn Fl x) := by
     intro x hx
     obtain ⟨-, hnE⟩ := hO x hx
-    have hrel : (x : W.Carrier) ∉ relInt D.M₂ D.edgeSet := fun h => hnE (relInt_subset_right h)
-    change (x : W.Carrier) ∈ D.M₂ \ relInt D.M₂ D.edgeSet ↔ _
+    have hrel : (x : W.Carrier) ∉ Topology.relInterior D.M₂ D.edgeSet := fun h => hnE (relInt_subset_right h)
+    change (x : W.Carrier) ∈ D.M₂ \ Topology.relInterior D.M₂ D.edgeSet ↔ _
     rw [← (hP x hx).2.1]
     exact ⟨fun h => h.1, fun h => ⟨h, hrel⟩⟩
   have hcb : ∀ b : R.circle.Base, b ∈ V → (b ∈ R.circle.cbase ↔ 0 ≤ hb b) := by

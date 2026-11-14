@@ -60,7 +60,7 @@ theorem exists_riemannian_fiber_norm_sq_le_sobolev_norm_sq
   obtain ⟨Cpt, hCpt, hpt⟩ :=
     exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
       (I := I) (M := M) g 0 s
-  obtain ⟨Chs, hChs, hhs⟩ := hsJet_le (I := I) (M := M) g s k
+  obtain ⟨Chs, hChs, hhs⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s k
   refine ⟨Cpt * Chs, mul_nonneg hCpt hChs, ?_⟩
   intro T x
   have hwin : Module.finrank ℝ E / 2 + 2 ≤ k + 1 := by omega

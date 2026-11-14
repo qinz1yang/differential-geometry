@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialCircleRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialHeightRelative
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusSlimCores
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -25,14 +26,14 @@ theorem radial_slim_interior :
   exact height_interior_band _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 theorem radial_slim_relative :
-    relInt {p : carrier.Carrier | height p ≤ -(1 / 4 : ℝ)} (range slimToCarrier) =
+    Topology.relInterior {p : carrier.Carrier | height p ≤ -(1 / 4 : ℝ)} (range slimToCarrier) =
       {p | -(1 / 2 : ℝ) < height p ∧ height p ≤ -(1 / 4 : ℝ)} := by
   rw [slimToCarrier_range]
   exact height_relInt_band _ _ (by norm_num) (by norm_num) (by norm_num)
 
 theorem radial_second_remainder :
     {p : carrier.Carrier | height p ≤ -(1 / 4 : ℝ)} \
-      relInt {p : carrier.Carrier | height p ≤ -(1 / 4 : ℝ)} (range slimToCarrier) =
+      Topology.relInterior {p : carrier.Carrier | height p ≤ -(1 / 4 : ℝ)} (range slimToCarrier) =
         {p | height p ≤ -(1 / 2 : ℝ)} := by
   rw [radial_slim_relative]
   ext p
@@ -94,7 +95,7 @@ theorem radial_edge_height : radialEdgeBundle.edgePiece =
     have hn : height p < 0 := lt_of_le_of_lt hp (by norm_num)
     exact ⟨⟨p, hn⟩, ⟨mem_univ _, hp⟩, rfl⟩
 
-theorem radial_edge_relative : relInt (slimExcisedRegion radialSlims) radialEdgeBundle.edgePiece =
+theorem radial_edge_relative : Topology.relInterior (slimExcisedRegion radialSlims) radialEdgeBundle.edgePiece =
     {p : carrier.Carrier | height p < -(3 / 4 : ℝ)} := by
   rw [radialSlimRegion_eq_height_le, radial_edge_height,
     height_relInt_le _ _ (by norm_num) (by norm_num) (by norm_num)]

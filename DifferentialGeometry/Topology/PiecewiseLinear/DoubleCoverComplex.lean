@@ -173,7 +173,7 @@ def openStarVertex (v : {v // {v} ∈ K.faces}) :
   ⟨⟨v, openStar_subset_space K v (mem_openStar_self v.2)⟩, mem_openStar_self v.2⟩
 
 theorem mem_openStar_of_mem_openSimplex {t : Finset E} (ht : t ∈ K.faces) {x v : E}
-    (hx : x ∈ openSimplex t) (hv : v ∈ t) : x ∈ openStar K v :=
+    (hx : x ∈ Analysis.Convex.openSimplex t) (hv : v ∈ t) : x ∈ openStar K v :=
   ⟨K.convexHull_subset_space ht (openSimplex_subset_convexHull t hx),
     notMem_avoidingUnion_of_mem_openSimplex K ht hx hv⟩
 
@@ -227,7 +227,7 @@ theorem isCoboundary_of_section [Finite K.faces] (ε : SimplicialBoolCocycle K)
     K.down_closed hab (by simp) (Finset.singleton_nonempty b)
   let i : {v // {v} ∈ K.faces} := ⟨a, ha⟩
   let j : {v // {v} ∈ K.faces} := ⟨b, hb⟩
-  have hopen : ({a, b} : Finset E).centroid ℝ id ∈ openSimplex {a, b} :=
+  have hopen : ({a, b} : Finset E).centroid ℝ id ∈ Analysis.Convex.openSimplex {a, b} :=
     centroid_mem_openSimplex (K.nonempty_of_mem_faces hab)
   let x : K.space :=
     ⟨({a, b} : Finset E).centroid ℝ id,

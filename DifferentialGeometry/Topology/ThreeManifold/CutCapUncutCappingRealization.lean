@@ -430,7 +430,7 @@ theorem exists_core_presentation_eq_inr_component_of_isEmpty_index [IsEmpty E.tu
   have hxd : E.presentation (E.capping.coreInclusion x) = Sum.inr d := by
     rw [hx, E.presentation.apply_symm_apply]
   exact ⟨x, d, hd, hxd, (ClosedOrientedManifold.mem_componentSet M _ _).mpr rfl,
-    E.exists_cutIndices_eq_empty_of_isEmpty_index _⟩
+    E.cutIndices_eq_empty_of_isEmpty_index _⟩
 
 theorem isPoincareStandard_discardedComponent_of_cutIndices_eq_empty
     (C : ConnectedComponents M.Carrier) (hC : E.cutIndices C = ∅)

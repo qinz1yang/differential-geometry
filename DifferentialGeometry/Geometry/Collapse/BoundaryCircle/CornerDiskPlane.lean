@@ -74,7 +74,7 @@ theorem exists_edgeDiskPlane {Bs : Bases C.toChain}
     have hf₂ : MDifferentiableAt W.model
         𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
         (C.toChain.stageMap 1) (φ (0, w₀)) :=
-      (C.stageMap_contMDiff 1 _).mdifferentiableAt (by simp)
+      (C.contMDiff_stageMap 1 _).mdifferentiableAt (by simp)
     have h := DifferentialGeometry.Geometry.Submanifold.mfderiv_eq_zero_of_mem_slicePlane hφd hf₂ (fun w => by rw [hf, hf]) v hv
     have h' : mvfderiv W.model (C.toChain.stageMap 1) (φ (0, w₀)) v =
         mfderiv W.model 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))

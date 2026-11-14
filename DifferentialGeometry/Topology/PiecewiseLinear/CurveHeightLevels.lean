@@ -65,7 +65,7 @@ theorem exists_edge_of_mem_fiber_of_notMem_vertex_image [FiniteDimensional ℝ E
     (hcard : ∀ s ∈ K.faces, s.card ≤ 2) (ℓ : E →ₗ[ℝ] ℝ) {r : ℝ}
     (hr : r ∉ ℓ '' K.vertices) {x : E} (hx : x ∈ K.space ∩ {y | ℓ y = r}) :
     ∃ a b : E, a ≠ b ∧ ({a, b} : Finset E) ∈ K.faces ∧ ℓ a ≠ ℓ b ∧
-      x ∈ openSimplex ({a, b} : Finset E) ∧
+      x ∈ Analysis.Convex.openSimplex ({a, b} : Finset E) ∧
       ∀ᶠ y in 𝓝 x, y ∈ K.space ↔ ∃ t : ℝ, y = x + t • (b - a) := by
   obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex K hx.1
   have hnot : x ∉ K.vertices := fun hxv => hr ⟨x, hxv, hx.2⟩
@@ -106,7 +106,7 @@ theorem exists_regular_height_of_card_le_two [FiniteDimensional ℝ E]
     ∃ r ∈ Ioo a b, r ∉ ℓ '' K.vertices ∧ (K.space ∩ {x | ℓ x = r}).Finite ∧
       ∀ x ∈ K.space ∩ {y | ℓ y = r},
         ∃ p q : E, p ≠ q ∧ ({p, q} : Finset E) ∈ K.faces ∧ ℓ p ≠ ℓ q ∧
-          x ∈ openSimplex ({p, q} : Finset E) ∧
+          x ∈ Analysis.Convex.openSimplex ({p, q} : Finset E) ∧
           ∀ᶠ y in 𝓝 x, y ∈ K.space ↔ ∃ t : ℝ, y = x + t • (q - p) := by
   obtain ⟨r, hrab, hr⟩ := (Ioo_infinite hab).exists_notMem_finite
     ((SimplicialComplex.finite_vertices K).image ℓ)

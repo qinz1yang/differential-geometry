@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialHeightTopology
 public import Mathlib.Topology.Maps.Basic
+public import DifferentialGeometry.Topology.RelativeInterior
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Order.GroupWithZero.Basic
 import all Mathlib.Algebra.Order.GroupWithZero.Defs
@@ -101,14 +102,14 @@ theorem height_sublevel_interior_ge (u s : ℝ) (hlo : -1 < s) (hhi : s < 0)
       (isOpen_lt continuous_const (height_continuous.comp continuous_subtype_val)) hp
 
 theorem height_relInt_band (u s : ℝ) (hlo : -1 < s) (hhi : s < 0) (hsu : s < u) :
-    relInt {p : carrier.Carrier | height p ≤ u} {p | s ≤ height p ∧ height p ≤ u} =
+    Topology.relInterior {p : carrier.Carrier | height p ≤ u} {p | s ≤ height p ∧ height p ≤ u} =
       {p | s < height p ∧ height p ≤ u} := by
   have hp : (Subtype.val : {p : carrier.Carrier | height p ≤ u} → carrier.Carrier) ⁻¹'
       {p | s ≤ height p ∧ height p ≤ u} =
       {p : {p : carrier.Carrier | height p ≤ u} | s ≤ height p.val} := by
     ext p
     exact ⟨fun h => h.1, fun h => ⟨h, p.property⟩⟩
-  unfold relInt
+  unfold Topology.relInterior
   rw [hp, height_sublevel_interior_ge u s hlo hhi hsu]
   ext p
   exact ⟨fun ⟨q, hq, hqp⟩ => hqp ▸ ⟨hq, q.property⟩,
@@ -166,9 +167,9 @@ theorem height_sublevel_interior_le (u s : ℝ) (hlo : -1 < s) (hhi : s < 0)
       (isOpen_lt (height_continuous.comp continuous_subtype_val) continuous_const) hp
 
 theorem height_relInt_le (u s : ℝ) (hlo : -1 < s) (hhi : s < 0) (hsu : s < u) :
-    relInt {p : carrier.Carrier | height p ≤ u} {p | height p ≤ s} =
+    Topology.relInterior {p : carrier.Carrier | height p ≤ u} {p | height p ≤ s} =
       {p | height p < s ∧ height p ≤ u} := by
-  unfold relInt
+  unfold Topology.relInterior
   change Subtype.val '' interior {p : {p : carrier.Carrier | height p ≤ u} |
     height p.val ≤ s} = _
   rw [height_sublevel_interior_le u s hlo hhi hsu]

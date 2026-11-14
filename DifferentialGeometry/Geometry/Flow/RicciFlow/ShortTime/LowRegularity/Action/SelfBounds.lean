@@ -328,7 +328,7 @@ theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_capWindow (g
             (DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g₀ g₁)
             (covGrad (I := I) (M := M) g₀ 0 2 P)) σ) ?_
       exact capApp (I := I) (M := M) g₀ P _ _ hSM_nn hKX_nn hM
-        (capDdc (I := I) (M := M) g₀ P movingMetricPairTracePermutation
+        (capDdc (I := I) (M := M) g₀ P CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (capIter (I := I) (M := M) g₀ P 2
             (capDdc0 (I := I) (M := M) g₀ P _ hG)))
     exact capApp (I := I) (M := M) g₀ P _ _ hKRK_nn hKE1_nn hRK hE1
@@ -1404,7 +1404,7 @@ theorem exists_ricciCovariantDerivativeConnectionDifferenceLowOrder_markWindow (
             (DifferentialGeometry.RicciFlow.IntrinsicSpectral.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g₀ g₁)
             (covGrad (I := I) (M := M) g₀ 0 2 P)) σ) ?_
       exact hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hSM_nn hKX_nn hM
-        (hasMarkedGridWindow_domainReindex (I := I) (M := M) g₀ P movingMetricPairTracePermutation
+        (hasMarkedGridWindow_domainReindex (I := I) (M := M) g₀ P CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (hasMarkedGridWindow_slotExtendIter (I := I) (M := M) g₀ P 2
             (hasMarkedGridWindow_covariantDomainReindex (I := I) (M := M) g₀ P _ hG)))
     exact hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hKRK_nn hCe1_nn hRK hE1

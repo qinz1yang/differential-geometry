@@ -38,7 +38,7 @@ open Classical in
 omit [FiniteDimensional ℝ E] in
 theorem image_openSimplex_affineMap {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A : E →ᵃ[ℝ] F) (s : Finset E) (hA : InjOn A (s : Set E)) :
-    A '' openSimplex s = openSimplex (s.image A) := by
+    A '' Analysis.Convex.openSimplex s = Analysis.Convex.openSimplex (s.image A) := by
   classical
   ext y
   rw [mem_openSimplex_image_iff hA]

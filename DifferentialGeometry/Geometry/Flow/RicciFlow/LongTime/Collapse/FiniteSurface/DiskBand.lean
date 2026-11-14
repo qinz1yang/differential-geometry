@@ -113,10 +113,10 @@ theorem finiteSurface_disk_band (o : ManifoldOrientation (𝓡 2) Z 2) {r : ℕ�
         LocallyLipschitzOn
           (((fun x => infDist x ({z₀} : Set Z)) ⁻¹' Icc (1 / 2 : ℝ) (37 / 4)) ×ˢ
             Icc (1 / 2 : ℝ) (37 / 4))
-          (fun p : Z × ℝ => hittingTime Φ (fun x => infDist x ({z₀} : Set Z)) p.1 p.2) ∧
+          (fun p : Z × ℝ => Flow.FlowBand.hittingTime Φ (fun x => infDist x ({z₀} : Set Z)) p.1 p.2) ∧
         ∀ a ∈ Icc (1 : ℝ) 9, ∀ b ∈ Icc (1 : ℝ) 9,
           ∃ h : {x : Z // infDist x ({z₀} : Set Z) = a} ≃ₜ {x : Z // infDist x ({z₀} : Set Z) = b},
-            ∀ x, (h x : Z) = Φ (hittingTime Φ (fun x => infDist x ({z₀} : Set Z)) x b) x) ∧
+            ∀ x, (h x : Z) = Φ (Flow.FlowBand.hittingTime Φ (fun x => infDist x ({z₀} : Set Z)) x b) x) ∧
     ∀ a ∈ Icc (1 : ℝ) 9, IsConnected (sphere z₀ a) ∧ ∃ e : Disk 2 → Z, IsClosedEmbedding e ∧
       range e = closedBall z₀ a ∧ e '' diskSphere 2 = sphere z₀ a := by
   have : NeZero (Module.finrank ℝ E2) := ⟨by simp⟩

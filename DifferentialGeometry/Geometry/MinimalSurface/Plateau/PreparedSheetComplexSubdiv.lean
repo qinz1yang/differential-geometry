@@ -92,7 +92,7 @@ theorem exists_subdiv :
   refine ⟨R, hRfin, hRspace.trans famC_iUnion, ?_, ?_, ?_⟩
   · intro s hs hc
     have hne : s.Nonempty := Finset.card_pos.mp (by omega)
-    have hx : s.centroid ℝ id ∈ openSimplex s := centroid_mem_openSimplex hne
+    have hx : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex hne
     have hxR : s.centroid ℝ id ∈ R.space :=
       R.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
     rw [hRspace, mem_iUnion] at hxR

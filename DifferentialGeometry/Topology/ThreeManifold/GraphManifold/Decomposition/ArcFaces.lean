@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcResidual
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndOwner
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -281,7 +282,7 @@ theorem AdaptedEdgeRimWithLocalCorners.face_diff_region_subset (A : AdaptedEdgeR
   set G := sf.resLabel f
   rw [A.labelled.circleLink.region_eq] at hxr
   have hxB : x ∈ Pr.rows.slim.residualBoundary := mem_iUnion.2 ⟨G, hxG⟩
-  have hxrel : x ∈ relInt Pr.rows.slim.residualBoundary Pr.rows.edge.horizontalDisks := by
+  have hxrel : x ∈ Topology.relInterior Pr.rows.slim.residualBoundary Pr.rows.edge.horizontalDisks := by
     by_contra hn
     have : x ∈ Pr.rows.circle.region ∩ Pr.rows.slim.residualBoundary := by
       rw [Pr.rows.junctions.region_boundary]

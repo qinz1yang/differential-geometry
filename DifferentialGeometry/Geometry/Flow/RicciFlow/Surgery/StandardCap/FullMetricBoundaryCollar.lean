@@ -77,7 +77,7 @@ theorem preparedDatum_closed_collar (d : normalizedDatum g x₀ δ k) (b : Bool)
   apply congrArg d.map
   apply Subtype.ext
   rw [cuttingCollarCylinderMap_val]
-  change (q.1, cuttingSign b * (1 + q.2.val)) = (q.1, cuttingSign b + cuttingSign b * q.2.val)
+  change (q.1, Topology.boolSign b * (1 + q.2.val)) = (q.1, Topology.boolSign b + Topology.boolSign b * q.2.val)
   exact Prod.ext rfl (by ring)
 end Correspondence
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

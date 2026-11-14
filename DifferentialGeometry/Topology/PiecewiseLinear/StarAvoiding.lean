@@ -46,7 +46,7 @@ theorem starAvoiding_space_subset [DecidableEq E] (K : Geometry.SimplicialComple
   exact K.convexHull_subset_space hs.1 hys
 
 theorem not_radial_lt_one_starAvoiding [DecidableEq E] (K : Geometry.SimplicialComplex ℝ E)
-    {t : Finset E} {x : E} (hx : x ∈ openSimplex t) {x₁ x₂ : E}
+    {t : Finset E} {x : E} (hx : x ∈ Analysis.Convex.openSimplex t) {x₁ x₂ : E}
     (h₁ : x₁ ∈ (starAvoiding K t).space) (h₂ : x₂ ∈ (starAvoiding K t).space) {r : ℝ}
     (hr0 : 0 < r) (hr1 : r < 1) (hx₂ : x₂ = x + r • (x₁ - x)) : False := by
   obtain ⟨s₁, hs₁, hx₁s⟩ := (starAvoiding K t).mem_space_iff.mp h₁
@@ -78,7 +78,7 @@ theorem not_radial_lt_one_starAvoiding [DecidableEq E] (K : Geometry.SimplicialC
   nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - r) hpos, mul_nonneg hr0.le hnn]
 
 theorem isConeBase_starAvoiding [DecidableEq E] (K : Geometry.SimplicialComplex ℝ E)
-    {t : Finset E} (ht : t ∈ K.faces) {x : E} (hx : x ∈ openSimplex t) :
+    {t : Finset E} (ht : t ∈ K.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex t) :
     IsConeBase x (starAvoiding K t) where
   notMem_space := by
     intro hmem
@@ -101,7 +101,7 @@ theorem isConeBase_starAvoiding [DecidableEq E] (K : Geometry.SimplicialComplex 
 
 theorem exists_isPLHomeomorphOn_geometricLink_starAvoiding [FiniteDimensional ℝ E] [DecidableEq E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {t : Finset E} (ht : t ∈ K.faces)
-    {x : E} (hx : x ∈ openSimplex t) {K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces]
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex t) {K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces]
     (hK' : IsSubdivision K' K) (hx' : {x} ∈ K'.faces) :
     ∃ f : E → E, IsPLHomeomorphOn f (SimplicialComplex.geometricLink K' {x}).space
       (starAvoiding K t).space := by
@@ -143,7 +143,7 @@ theorem exists_isPLHomeomorphOn_geometricLink_starAvoiding [FiniteDimensional �
 
 theorem exists_isPLHomeomorphOn_geometricLink_of_mem_openSimplex [FiniteDimensional ℝ E]
     [DecidableEq E] (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {t : Finset E}
-    (ht : t ∈ K.faces) {x y : E} (hx : x ∈ openSimplex t) (hy : y ∈ openSimplex t)
+    (ht : t ∈ K.faces) {x y : E} (hx : x ∈ Analysis.Convex.openSimplex t) (hy : y ∈ Analysis.Convex.openSimplex t)
     {K₁ K₂ : Geometry.SimplicialComplex ℝ E} [Finite K₁.faces] [Finite K₂.faces]
     (hK₁ : IsSubdivision K₁ K) (hK₂ : IsSubdivision K₂ K) (hx' : {x} ∈ K₁.faces)
     (hy' : {y} ∈ K₂.faces) :

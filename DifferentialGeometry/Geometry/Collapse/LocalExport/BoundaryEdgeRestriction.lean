@@ -50,7 +50,7 @@ theorem exists_boundaryRelativeEdgeRestriction {Bs : Bases C.toChain}
   classical
   choose h hcont hsgn hG hsm using
     fun ℓ : Kc.EdgeFaceLabel => C.exists_labelFun WF Z hrd hrd4 hrdc hprem hθ Kc ℓ
-  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.stageMap_contMDiff 1).continuous
+  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.contMDiff_stageMap 1).continuous
   have himg : ∀ p ∈ Bs.source 1, C.toChain.stageMap 1 p ∈ Bs.base 1 := fun p hp =>
     Bs.image_eq 1 ▸ mem_image_of_mem _ hp
   have hnonneg : ∀ p ∈ Kc.M₂ ∩ Bs.source 1, ∀ ℓ, 0 ≤ h ℓ (C.toChain.stageMap 1 p) :=

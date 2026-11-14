@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModels
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -101,7 +102,7 @@ theorem frontier_slimSet_subset_ends (R : CutRows A D) :
 
 theorem slim (R : CutRows A D) (cov : CutCoverFacts A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (hfree : ∀ e : R.slimPieces.NewEnd, ∀ x ∈ R.slimPieces.endSet e.1,
       x ∉ frontier (zeroCuspComplement A.zero A.cusp)) :
     D.slimSet ∩ D.M₂ = ⋃ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1 := by
@@ -131,7 +132,7 @@ theorem slim (R : CutRows A D) (cov : CutCoverFacts A D)
 
 theorem frontier_M₂ (R : CutRows A D) (cov : CutCoverFacts A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (hfree : ∀ e : R.slimPieces.NewEnd, ∀ x ∈ R.slimPieces.endSet e.1,
       x ∉ frontier (zeroCuspComplement A.zero A.cusp))
     (hshare : ∀ F : NeighbourFace A.zero A.cusp, (neighbourSet F ∩ D.slimSet).Nonempty →

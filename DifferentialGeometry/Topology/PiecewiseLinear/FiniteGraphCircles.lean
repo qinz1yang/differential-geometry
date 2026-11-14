@@ -22,7 +22,7 @@ theorem convexHull_subset_of_isPLSphere_one_of_mem_openSimplex
     (G : Geometry.SimplicialComplex ℝ E) [Finite G.faces]
     (hcard : ∀ s ∈ G.faces, s.card ≤ 2) {J : Set E} (hJ : IsPLSphere 1 J)
     (hJG : J ⊆ G.space) {s : Finset E} (hs : s ∈ G.faces) (hsCard : s.card = 2)
-    {x : E} (hxs : x ∈ openSimplex s) (hxJ : x ∈ J) : convexHull ℝ (s : Set E) ⊆ J := by
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxJ : x ∈ J) : convexHull ℝ (s : Set E) ⊆ J := by
   classical
   obtain ⟨H, hHfin, hHspace⟩ := hJ.isPolyhedron.exists_simplicialComplex
   let _ : Finite H.faces := hHfin.to_subtype
@@ -33,7 +33,7 @@ theorem convexHull_subset_of_isPLSphere_one_of_mem_openSimplex
       simpa only [Fintype.card_coe] using hsCard)
     have hrange : Set.range ((↑) : s → E) = (s : Set E) := by ext y; simp
     rwa [hrange] at h
-  have hlocal : ∀ y ∈ openSimplex s, y ∈ J → J ∈ 𝓝[openSimplex s] y := by
+  have hlocal : ∀ y ∈ Analysis.Convex.openSimplex s, y ∈ J → J ∈ 𝓝[Analysis.Convex.openSimplex s] y := by
     intro y hys hyJ
     have hGlocal := eventually_mem_space_iff_sub_mem_vectorSpan G hs
       (fun t ht _ => (hcard t ht).trans_eq hsCard.symm) hys
@@ -49,19 +49,19 @@ theorem convexHull_subset_of_isPLSphere_one_of_mem_openSimplex
     refine ⟨{z | z ∈ G.space → z ∈ J}, hgerm, ?_⟩
     rintro z ⟨hz, hzs⟩
     exact hz (G.convexHull_subset_space hs (openSimplex_subset_convexHull s hzs))
-  let _ : PreconnectedSpace (openSimplex s) :=
+  let _ : PreconnectedSpace (Analysis.Convex.openSimplex s) :=
     Subtype.preconnectedSpace (convex_openSimplex s).isPreconnected
-  have hclosed : IsClosed ((↑) ⁻¹' J : Set (openSimplex s)) :=
+  have hclosed : IsClosed ((↑) ⁻¹' J : Set (Analysis.Convex.openSimplex s)) :=
     hJ.isPolyhedron.isClosed.preimage continuous_subtype_val
-  have hopen : IsOpen ((↑) ⁻¹' J : Set (openSimplex s)) := by
+  have hopen : IsOpen ((↑) ⁻¹' J : Set (Analysis.Convex.openSimplex s)) := by
     apply isOpen_iff_mem_nhds.mpr
     intro y hy
     have hn := hlocal y y.property hy
     rwa [nhdsWithin_eq_map_subtype_coe] at hn
-  have hfull : ((↑) ⁻¹' J : Set (openSimplex s)) = univ :=
+  have hfull : ((↑) ⁻¹' J : Set (Analysis.Convex.openSimplex s)) = univ :=
     IsClopen.eq_univ ⟨hclosed, hopen⟩ ⟨⟨x, hxs⟩, hxJ⟩
-  have hsub : openSimplex s ⊆ J := fun y hy =>
-    (show (⟨y, hy⟩ : openSimplex s) ∈ ((↑) ⁻¹' J : Set (openSimplex s)) by rw [hfull]; trivial)
+  have hsub : Analysis.Convex.openSimplex s ⊆ J := fun y hy =>
+    (show (⟨y, hy⟩ : Analysis.Convex.openSimplex s) ∈ ((↑) ⁻¹' J : Set (Analysis.Convex.openSimplex s)) by rw [hfull]; trivial)
   exact (convexHull_subset_closure_openSimplex (G.nonempty_of_mem_faces hs)).trans
     (closure_minimal hsub hJ.isPolyhedron.isClosed)
 

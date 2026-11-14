@@ -122,7 +122,7 @@ theorem exists_cuspFaceFun {Bs : Bases C.toChain}
       (C.isPreconnected_edgeFibre WF hy)
       (fun q hq hqf q' hq' =>
         C.toChain.cuspFront_saturated 1 i hqf (hq'.2.trans hq.2.symm))
-  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.stageMap_contMDiff 1).continuous
+  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.contMDiff_stageMap 1).continuous
   have hfrontnear : C.toChain.cuspFront i ⊆ near := fun p hp => (hfront' ▸ hp).1
   obtain ⟨h, hcont, hsign, hsm2⟩ := exists_continuous_signed_function_of_proper (X := Bs.source 1)
     (f := C.toChain.stageMap 1) (B := Bs.base 1) hf₂.continuousOn (Bs.image_eq 1) (Bs.proper 1)

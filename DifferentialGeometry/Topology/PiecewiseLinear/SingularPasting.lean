@@ -33,7 +33,7 @@ theorem faceStarComplex_space_union_geometricFaceCostar (K : Geometry.Simplicial
 
 open Classical in
 theorem notMem_geometricFaceCostar_of_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E)
-    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ openSimplex s) :
+    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) :
     x ∉ (SimplicialComplex.geometricFaceCostar K s).space := by
   intro hmem
   obtain ⟨t, ht, hxt⟩ := (SimplicialComplex.geometricFaceCostar K s).mem_space_iff.mp hmem

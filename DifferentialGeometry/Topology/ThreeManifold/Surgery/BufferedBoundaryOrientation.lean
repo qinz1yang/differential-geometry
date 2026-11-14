@@ -182,9 +182,9 @@ theorem mfderiv_buffered_boundarySphere_comp
     congr 1
     apply Subtype.ext
     change (a y, (TubeSystem.boundaryLevel b.2).val) =
-      (a y, cuttingSign b.2 + cuttingSign b.2 * 0)
+      (a y, Topology.boolSign b.2 + Topology.boolSign b.2 * 0)
     congr 1
-    cases b.2 <;> norm_num [TubeSystem.boundaryLevel, cuttingSign]
+    cases b.2 <;> norm_num [TubeSystem.boundaryLevel, Topology.boolSign]
   have hc : ContMDiff BufferedBoundaryOrientation.IR (𝓡 3) ∞ c :=
     (hs b.1).contMDiff.comp (cuttingCollarCylinderMap_contMDiff (hδ b.1) b.2)
   have hj : ContMDiff (𝓡 2) BufferedBoundaryOrientation.IR ∞ j := a.contMDiff.prodMk contMDiff_const
@@ -212,9 +212,9 @@ theorem mfderiv_buffered_outward_eq_neg_collar
   intro q hν
   let p := cuttingCollarCylinderMap (hδ b.1) b.2 q
   have hp : p.val = (y, (TubeSystem.boundaryLevel b.2).val) := by
-    change (y, cuttingSign b.2 + cuttingSign b.2 * 0) = _
+    change (y, Topology.boolSign b.2 + Topology.boolSign b.2 * 0) = _
     congr 1
-    cases b.2 <;> norm_num [TubeSystem.boundaryLevel, cuttingSign]
+    cases b.2 <;> norm_num [TubeSystem.boundaryLevel, Topology.boolSign]
   erw [mfderiv_originalTubularMap (𝓡 3) (hδ b.1) (hδ1 b.1) (f b.1)
     (hs b.1).contMDiff (y, TubeSystem.boundaryLevel b.2) p hp]
   have hc := (cuttingCollarCylinderMap_contMDiff (hδ b.1) b.2).mdifferentiableAt (x := q) (by simp)
@@ -227,13 +227,13 @@ theorem mfderiv_buffered_outward_eq_neg_collar
   erw [map_smul, hsingle]
   change mfderiv BufferedBoundaryOrientation.IC (𝓡 3) (f b.1) p
     (0, (if b.2 then (-1 : ℝ) else 1) * 1) =
-      -mfderiv BufferedBoundaryOrientation.IC (𝓡 3) (f b.1) p (0, cuttingSign b.2)
+      -mfderiv BufferedBoundaryOrientation.IC (𝓡 3) (f b.1) p (0, Topology.boolSign b.2)
   rw [mul_one]
   have heq : ((0 : E2), (if b.2 then (-1 : ℝ) else 1)) =
-      -((0 : E2), cuttingSign b.2) := by
-    cases b.2 <;> simp [cuttingSign]
+      -((0 : E2), Topology.boolSign b.2) := by
+    cases b.2 <;> simp [Topology.boolSign]
   rw [heq]
-  exact map_neg (mfderiv BufferedBoundaryOrientation.IC (𝓡 3) (f b.1) p) (0, cuttingSign b.2)
+  exact map_neg (mfderiv BufferedBoundaryOrientation.IC (𝓡 3) (f b.1) p) (0, Topology.boolSign b.2)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -329,9 +329,9 @@ theorem buffered_boundary_orientation_signed {L : ℝ} (hL : 0 < L)
     congr 1
     apply Subtype.ext
     change (a z, (TubeSystem.boundaryLevel b.2).val) =
-      (a z, cuttingSign b.2 + cuttingSign b.2 * 0)
+      (a z, Topology.boolSign b.2 + Topology.boolSign b.2 * 0)
     congr 1
-    cases b.2 <;> norm_num [TubeSystem.boundaryLevel, cuttingSign]
+    cases b.2 <;> norm_num [TubeSystem.boundaryLevel, Topology.boolSign]
   change 0 < (((TangentOrientationSection.ofSmoothOrientation o).orientation (β z)).someBasis _).det _ ↔ _
   rw [hp]
   erw [hout, htv, htw]

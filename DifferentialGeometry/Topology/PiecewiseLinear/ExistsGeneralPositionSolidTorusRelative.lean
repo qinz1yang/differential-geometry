@@ -27,7 +27,7 @@ protected theorem IsPolyhedron.frontier {P : Set E} (hP : IsPolyhedron P) : IsPo
     (Module.finrank ℝ E) rfl hP.isCompact.isBounded
   have hΔ : IsPolyhedron (convexHull ℝ (T : Set E)) :=
     (isPLBall_convexHull_of_affineIndependent T hT hTcard).isPolyhedron
-  have hint : interior (convexHull ℝ (T : Set E)) = openSimplex T :=
+  have hint : interior (convexHull ℝ (T : Set E)) = Analysis.Convex.openSimplex T :=
     interior_convexHull_eq_openSimplex hT hTcard
   have heq : _root_.frontier P = P ∩ closure (convexHull ℝ (T : Set E) \ P) := by
     apply Subset.antisymm

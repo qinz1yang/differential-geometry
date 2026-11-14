@@ -91,7 +91,7 @@ theorem exists_isGlueIso_of_isPLHomeomorphOn [FiniteDimensional ℝ E] [FiniteDi
   · rw [simplicialImage_space K₂ f hind hinj', hsm.image_eq, hspace₂, hf.image_eq]
   · rintro t ⟨σ, hσ, rfl⟩
     obtain ⟨σ₁, hσ₁, hσσ₁⟩ := hK₂.exists_face_subset hσ
-    have hxo : σ₁.centroid ℝ id ∈ openSimplex σ₁ :=
+    have hxo : σ₁.centroid ℝ id ∈ Analysis.Convex.openSimplex σ₁ :=
       centroid_mem_openSimplex (K₁.nonempty_of_mem_faces hσ₁)
     have hxσ₁ : σ₁.centroid ℝ id ∈ convexHull ℝ ((σ₁ : Finset E) : Set E) :=
       openSimplex_subset_convexHull σ₁ hxo

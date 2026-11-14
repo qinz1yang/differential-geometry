@@ -39,8 +39,8 @@ theorem appHs_h2_norm
           ‖iteratedCovGrad (I := I) g b c j Φ‖ ^ 2) ≤ A ^ 2 →
         ‖appHs (I := I) (M := M) g b c 2 Φ‖ ≤ C * A := by
   classical
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) g c 2
-  obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) g b 2
+  obtain ⟨Csp, hCsp, hsp⟩ := Analysis.Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c 2
+  obtain ⟨Cin, hCin, hin⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g b 2
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldApplication_h2_h2_h2 (I := I) (M := M) hDim g b c
   let C : ℝ := Csp * 3 * Capp * Cin

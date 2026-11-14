@@ -317,7 +317,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] in
 theorem biUnion_convexHull_superset_mem_nhdsWithin
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {t : Finset E} (ht : t ∈ K.faces)
-    {y : E} (hy : y ∈ openSimplex t) :
+    {y : E} (hy : y ∈ Analysis.Convex.openSimplex t) :
     (⋃ σ ∈ {σ ∈ K.faces | t ⊆ σ}, convexHull ℝ (σ : Set E)) ∈ 𝓝[K.space] y := by
   set B := ⋃ σ ∈ {σ ∈ K.faces | ¬ t ⊆ σ}, convexHull ℝ (σ : Set E)
   have hB : IsClosed B := ((Set.toFinite K.faces).subset fun _ h => h.1).isClosed_biUnion
@@ -336,7 +336,7 @@ theorem biUnion_convexHull_superset_mem_nhdsWithin
 omit [FiniteDimensional ℝ E] in
 open Classical in
 theorem mem_openSimplex_pair {a b : E} (hab : a ≠ b) :
-    (1 / 2 : ℝ) • a + (1 / 2 : ℝ) • b ∈ openSimplex ({a, b} : Finset E) := by
+    (1 / 2 : ℝ) • a + (1 / 2 : ℝ) • b ∈ Analysis.Convex.openSimplex ({a, b} : Finset E) := by
   refine ⟨fun _ => 1 / 2, fun _ _ => by norm_num, ?_, ?_⟩
   · rw [Finset.sum_pair hab]
     norm_num

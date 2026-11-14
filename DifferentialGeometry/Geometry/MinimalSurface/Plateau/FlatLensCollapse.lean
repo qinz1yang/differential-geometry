@@ -240,7 +240,7 @@ theorem flatDisk_ambientCollar :
     change collarCoeff (t, x) • x = x
     rw [collarCoeff, max_eq_left hx', inv_one, mul_one, sub_add_cancel, one_smul]
 
-theorem convex_openSimplex (s : Finset ℂ) : Convex ℝ (openSimplex s) := by
+theorem convex_openSimplex (s : Finset ℂ) : Convex ℝ (Analysis.Convex.openSimplex s) := by
   exact _root_.DifferentialGeometry.Topology.PiecewiseLinear.convex_openSimplex s
 
 theorem zero_notMem_triVerts : (0 : ℂ) ∉ triVerts := by
@@ -249,7 +249,7 @@ theorem zero_notMem_triVerts : (0 : ℂ) ∉ triVerts := by
   rcases h with h | h | h <;>
     simp [Complex.ext_iff, tri, triangleVertexTwo, triangleVertexThree] at h
 
-theorem openSimplex_nonempty {s : Finset ℂ} (hs : s.Nonempty) : (openSimplex s).Nonempty :=
+theorem openSimplex_nonempty {s : Finset ℂ} (hs : s.Nonempty) : (Analysis.Convex.openSimplex s).Nonempty :=
   ⟨_, centroid_mem_openSimplex hs⟩
 
 abbrev flatFace (s : Finset ℂ) : Set Euclidean3 :=
@@ -259,7 +259,7 @@ theorem flatFace_preconnected (s : Finset ℂ) : IsPreconnected (flatFace s) :=
   ((convex_openSimplex s).isPreconnected.image _
     radialGrid_continuous.continuousOn).image _ flatCLM.continuous.continuousOn
 
-theorem flatFace_subset {s : Finset ℂ} (hs : radialGrid '' openSimplex s ⊆ ball 0 1) :
+theorem flatFace_subset {s : Finset ℂ} (hs : radialGrid '' Analysis.Convex.openSimplex s ⊆ ball 0 1) :
     flatFace s ⊆ flatCLM '' ball (0 : ℂ) 1 :=
   image_mono hs
 
@@ -268,7 +268,7 @@ theorem flatFace_two_subset {s2 : Finset ℂ} (hs2 : s2 ∈ triComplex.faces)
   flatFace_subset (flatDisk_prepared.image_openSimplex_subset_ball hs2 hc)
 
 theorem not_interior_boundary_edge {e : Finset ℂ} (he : e ∈ triBoundary.faces) :
-    ¬ radialGrid '' openSimplex e ⊆ ball 0 1 := by
+    ¬ radialGrid '' Analysis.Convex.openSimplex e ⊆ ball 0 1 := by
   intro hball
   have hne : e.Nonempty := he.2.1
   have hz := centroid_mem_openSimplex hne
@@ -281,7 +281,7 @@ theorem not_interior_boundary_edge {e : Finset ℂ} (he : e ∈ triBoundary.face
   exact lt_irrefl _ h1
 
 theorem interior_edge_eq {e : Finset ℂ} (he : e ∈ triComplex.faces) (hc : e.card = 2)
-    (hball : radialGrid '' openSimplex e ⊆ ball 0 1) :
+    (hball : radialGrid '' Analysis.Convex.openSimplex e ⊆ ball 0 1) :
     ∃ v ∈ triVerts, e = {0, v} := by
   rcases (mem_coneComplex_faces_iff isConeBase_tri).mp he with h | h | ⟨τ, hτ, rfl⟩
   · exact absurd hball (not_interior_boundary_edge h)
@@ -296,9 +296,9 @@ theorem face_eq_of_flatFace_eq {e e' : Finset ℂ} (he : e ∈ triComplex.faces)
     (he' : e' ∈ triComplex.faces) (hEq : flatFace e' = flatFace e) : e' = e := by
   have hinj : Function.Injective (⇑flatCLM ∘ radialGrid) :=
     flatCLM_injective.comp radialGrid_injective
-  have hEq' : openSimplex e' = openSimplex e := by
-    have h2 : (⇑flatCLM ∘ radialGrid) '' openSimplex e' =
-        (⇑flatCLM ∘ radialGrid) '' openSimplex e := by
+  have hEq' : Analysis.Convex.openSimplex e' = Analysis.Convex.openSimplex e := by
+    have h2 : (⇑flatCLM ∘ radialGrid) '' Analysis.Convex.openSimplex e' =
+        (⇑flatCLM ∘ radialGrid) '' Analysis.Convex.openSimplex e := by
       rw [image_comp, image_comp]
       exact hEq
     exact hinj.image_injective h2
@@ -344,7 +344,7 @@ theorem half_point {v x : ℂ} (hv0 : v ≠ 0) (hx0 : x ≠ 0) (hxv : x ≠ v) :
       (by rw [smul_zero, zero_add])
 
 theorem flat_rotation {e : Finset ℂ} (he : e ∈ triComplex.faces) (hc : e.card = 2)
-    (hball : radialGrid '' openSimplex e ⊆ ball 0 1) :
+    (hball : radialGrid '' Analysis.Convex.openSimplex e ⊆ ball 0 1) :
     HasRealizedRotationSystem (E := Euclidean3) (⇑flatCLM) triComplex radialGrid
       realizationImage lensProj (fun s b => lensSide (flatFace s) b) e := by
   obtain ⟨v, hv, rfl⟩ := interior_edge_eq he hc hball
@@ -448,7 +448,7 @@ theorem flat_rotation {e : Finset ℂ} (he : e ∈ triComplex.faces) (hc : e.car
   · intro ht
     exfalso
     obtain ⟨-, ⟨w, -, hwz, hFw⟩, -⟩ :=
-      ht.2 _ (mem_image_of_mem _ (show (1 / 2 : ℝ) • v ∈ openSimplex ({0, v} : Finset ℂ) from
+      ht.2 _ (mem_image_of_mem _ (show (1 / 2 : ℝ) • v ∈ Analysis.Convex.openSimplex ({0, v} : Finset ℂ) from
         ⟨fun _ => 1 / 2, fun _ _ => by norm_num, by rw [Finset.sum_pair (Ne.symm hv0)]; norm_num,
           by rw [Finset.sum_pair (Ne.symm hv0), smul_zero, zero_add]⟩))
     exact hwz (flatCLM_injective hFw)

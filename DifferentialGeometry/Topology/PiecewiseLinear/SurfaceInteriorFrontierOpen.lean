@@ -112,7 +112,7 @@ theorem exists_connected_neighborhood_pair_sdiff_of_isCombinatorialManifoldWithB
   have hKball : IsPLBall 3 K.space := hKspace.symm ▸
     isPLBall_convexHull_of_affineIndependent T hT hTcard
   have hK := hKball.isCombinatorialManifoldWithBoundary
-  have hint : interior K.space = openSimplex T := by
+  have hint : interior K.space = Analysis.Convex.openSimplex T := by
     rw [hKspace, interior_convexHull_eq_openSimplex hT (by omega)]
   have hLint : L.space ⊆ interior K.space := hLT.trans hint.symm.subset
   have hpB : p ∉ (boundaryComplex 3 K).space := by

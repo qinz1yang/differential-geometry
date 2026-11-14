@@ -34,7 +34,7 @@ theorem exists_cell_dim_eq_of_sphere_cover
   have hTsphere : IsPLSphere n T.space := hTspace.symm ▸ hsphere
   obtain ⟨s, hs, hxs⟩ := T.mem_space_iff.mp (hTspace.symm ▸ hx)
   obtain ⟨t, ht, hst, htcard⟩ := exists_face_superset_card_eq_of_isPLSphere T hTsphere hs
-  have hyt : t.centroid ℝ id ∈ openSimplex t :=
+  have hyt : t.centroid ℝ id ∈ Analysis.Convex.openSimplex t :=
     centroid_mem_openSimplex (T.nonempty_of_mem_faces ht)
   have hyS : t.centroid ℝ id ∈ S :=
     hTspace ▸ T.convexHull_subset_space ht (openSimplex_subset_convexHull t hyt)

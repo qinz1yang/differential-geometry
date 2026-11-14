@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem affineMap_eq_iff_of_mem_openSimplex_of_ge (a : E →ᵃ[ℝ] ℝ) {s : Finset E}
-    {x : E} (hx : x ∈ openSimplex s) {r : ℝ} (hside : ∀ v ∈ s, r ≤ a v) :
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) {r : ℝ} (hside : ∀ v ∈ s, r ≤ a v) :
     a x = r ↔ ∀ v ∈ s, a v = r := by
   obtain ⟨μ, hμpos, hμsum, hμx⟩ := hx
   have hsum : ∑ v ∈ s, μ v * (a v - r) = a x - r := by
@@ -33,7 +33,7 @@ theorem affineMap_eq_iff_of_mem_openSimplex_of_ge (a : E →ᵃ[ℝ] ℝ) {s : F
     exact sub_eq_zero.mp (hsum.symm.trans hzero)
 
 theorem affineMap_eq_iff_of_mem_openSimplex_of_le (a : E →ᵃ[ℝ] ℝ) {s : Finset E}
-    {x : E} (hx : x ∈ openSimplex s) {r : ℝ} (hside : ∀ v ∈ s, a v ≤ r) :
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) {r : ℝ} (hside : ∀ v ∈ s, a v ≤ r) :
     a x = r ↔ ∀ v ∈ s, a v = r := by
   simpa only [AffineMap.coe_neg, Pi.neg_apply, neg_inj] using
     affineMap_eq_iff_of_mem_openSimplex_of_ge (-a) hx

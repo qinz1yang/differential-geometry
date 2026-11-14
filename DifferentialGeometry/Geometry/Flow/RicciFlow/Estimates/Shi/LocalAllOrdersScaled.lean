@@ -77,7 +77,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
 theorem nablaKRm04Field_cast
     {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) :
-    nablaKRm04Field (I := I) (S.cast D') t k = nablaKRm04Field (I := I) S t k := by
+    nablaKRm04Field (I := I) (S.timeRestrict D') t k = nablaKRm04Field (I := I) S t k := by
   induction k with
   | zero => simp only [nablaKRm04Field_zero, SolutionOn.cast_base]
   | succ k ih =>
@@ -89,7 +89,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
 theorem nablaKRm04NormSqIntrinsic_cast
     {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (k : ℕ) (t : Real) (x : M) :
-    nablaKRm04NormSqIntrinsic (I := I) (S.cast D') k t x =
+    nablaKRm04NormSqIntrinsic (I := I) (S.timeRestrict D') k t x =
       nablaKRm04NormSqIntrinsic (I := I) S k t x := by
   simp only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_cast (I := I) S t k,
     SolutionOn.cast_metric]
@@ -106,7 +106,7 @@ def curvatureScaleSolution
     SolutionOn (I := I) (M := M)
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
         (K * alpha) (K * omega) (mul_lt_mul_of_pos_left halphaomega hK)) :=
-  (parabolicSolution (I := I) S 0 K hK h0).cast _
+  (parabolicSolution (I := I) S 0 K hK h0).timeRestrict _
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
     [I.Boundaryless] [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M]

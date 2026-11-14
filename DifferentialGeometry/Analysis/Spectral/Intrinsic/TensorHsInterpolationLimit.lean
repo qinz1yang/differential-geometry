@@ -44,7 +44,7 @@ theorem tensorEigenIdx_one_add_lambda_lt_finite
   classical
   by_cases hΛ : 0 < Λ
   · set B : Set (TensorNonzeroResolventEigenvalue (I := I) (M := M) g r s) :=
-      {μ | 1 + tensorLaplacianEigenvalueOf μ.val < Λ} with hB_def
+      {μ | 1 + Laplacian.laplacianEigenvalueOf μ.val < Λ} with hB_def
     have hBfin : B.Finite := by
       apply Set.Finite.of_finite_image
         (f := fun μ : TensorNonzeroResolventEigenvalue (I := I) (M := M) g r s =>
@@ -65,10 +65,10 @@ theorem tensorEigenIdx_one_add_lambda_lt_finite
           tensorResolvent_eigenvalue_mem_unit_interval
             (I := I) (M := M) g r s hu_in hu_ne
         have hμ_pos : 0 < μ.val := hμ_unit.1
-        have hlt : 1 + tensorLaplacianEigenvalueOf μ.val < Λ := hμB
+        have hlt : 1 + Laplacian.laplacianEigenvalueOf μ.val < Λ := hμB
         have hinv : (μ.val)⁻¹ < Λ := by
-          have heq : (μ.val)⁻¹ = 1 + tensorLaplacianEigenvalueOf μ.val := by
-            rw [tensorLaplacianEigenvalueOf]
+          have heq : (μ.val)⁻¹ = 1 + Laplacian.laplacianEigenvalueOf μ.val := by
+            rw [Laplacian.laplacianEigenvalueOf]
             field_simp; ring
           rw [heq]; exact hlt
         have hμ_gt : 1 / Λ < μ.val := by

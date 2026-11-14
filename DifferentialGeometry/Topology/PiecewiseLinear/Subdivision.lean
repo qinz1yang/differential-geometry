@@ -38,7 +38,7 @@ protected theorem trans (h₁ : IsSubdivision K'' K') (h₂ : IsSubdivision K' K
   exact ⟨u, hu, hst.trans htu⟩
 
 theorem convexHull_subset_of_mem_openSimplex (h : IsSubdivision K' K) {t : Finset E}
-    (ht : t ∈ K.faces) {s : Finset E} (hs : s ∈ K'.faces) {x : E} (hx : x ∈ openSimplex s)
+    (ht : t ∈ K.faces) {s : Finset E} (hs : s ∈ K'.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s)
     (hxt : x ∈ convexHull ℝ (t : Set E)) :
     convexHull ℝ (s : Set E) ⊆ convexHull ℝ (t : Set E) := by
   classical

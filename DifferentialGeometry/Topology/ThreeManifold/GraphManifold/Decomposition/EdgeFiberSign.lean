@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModel
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CompactDomain
 public import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -57,7 +58,7 @@ variable {A : SmoothDecompositionGeometry W E} {D : CutChoice A} {R : CutRows A 
 
 theorem exists_cbase_sign (F : JunctionFaceFacts A D R) (cov : CutCoverFacts A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (hE : ∀ x : R.edge.source, R.edge.height x ≤ R.edge.level →
       (x : W.Carrier) ∈ D.M₂ → (x : W.Carrier) ∈ D.edgeSet)
     (e : R.edge.EdgeEnd) (b : R.edge.Base → ℝ) (N' : Set W.Carrier) (hN' : IsOpen N')
@@ -157,7 +158,7 @@ theorem mfderiv_descended_ne_zero (F : JunctionFaceFacts A D R) (e : R.edge.Edge
 
 theorem exists_hprim_of_descended (F : JunctionFaceFacts A D R) (cov : CutCoverFacts A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (hE : ∀ x : R.edge.source, R.edge.height x ≤ R.edge.level →
       (x : W.Carrier) ∈ D.M₂ → (x : W.Carrier) ∈ D.edgeSet)
     (e : R.edge.EdgeEnd) (b : R.edge.Base → ℝ) (U₀ : TopologicalSpace.Opens R.edge.Base)

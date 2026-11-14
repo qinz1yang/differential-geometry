@@ -20,7 +20,7 @@ theorem IsPLHomeomorphOn.image_openSimplex_eq_interior {n : ℕ}
     {P : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     {f : (Fin (n + 2) → ℝ) → EuclideanSpace ℝ (Fin (n + 1))}
     (hf : IsPLHomeomorphOn f (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) P) :
-    f '' openSimplex (stdVertices n) = interior P := by
+    f '' Analysis.Convex.openSimplex (stdVertices n) = interior P := by
   have hP : IsPLBall (n + 1) P := ⟨f, hf⟩
   rw [hf.image_openSimplex_stdVertices, hf.image_stdSimplexBoundary_eq_frontier,
     hP.isPolyhedron.isCompact.isClosed.frontier_eq, sdiff_sdiff_cancel_left interior_subset]
@@ -159,7 +159,7 @@ theorem IsPLBall.exists_isPLHomeomorphOn_coneSet_of_mem_interior {n : ℕ}
 theorem IsPLHomeomorphOn.exists_stdCenter_eq_of_mem_image_openSimplex {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {m : ℕ} {P : Set E}
     {g : (Fin (m + 2) → ℝ) → E} (hg : IsPLHomeomorphOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin (m + 2))) P)
-    {x : E} (hx : x ∈ g '' openSimplex (stdVertices m)) :
+    {x : E} (hx : x ∈ g '' Analysis.Convex.openSimplex (stdVertices m)) :
     ∃ f : (Fin (m + 2) → ℝ) → E,
       IsPLHomeomorphOn f (Convexity.StdSimplex.coordinateSet ℝ (Fin (m + 2))) P ∧ f (stdCenter m) = x := by
   obtain ⟨T, hT, hTcard, -, -, -⟩ :=
@@ -184,7 +184,7 @@ theorem IsPLHomeomorphOn.image_openSimplex_eq_sdiff_boundaryComplex {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [DecidableEq E] {m : ℕ}
     {P : Set E} {g : (Fin (m + 2) → ℝ) → E} (hg : IsPLHomeomorphOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin (m + 2))) P)
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (hK : K.space = P) :
-    g '' openSimplex (stdVertices m) = P \ (boundaryComplex (m + 1) K).space := by
+    g '' Analysis.Convex.openSimplex (stdVertices m) = P \ (boundaryComplex (m + 1) K).space := by
   rw [hg.image_openSimplex_stdVertices, hg.image_stdSimplexBoundary_eq_boundaryComplex K hK]
 
 theorem IsPLBall.exists_isPLHomeomorphOn_stdSimplex_stdCenter_eq_of_notMem_boundaryComplex

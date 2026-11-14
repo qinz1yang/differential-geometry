@@ -21,7 +21,7 @@ theorem isPLSphere_two_geometricLink_of_isSubdivision_of_forall_vertex
     {T : Geometry.SimplicialComplex ℝ E} [Finite T.faces] (hT : ∀ s ∈ T.faces, s.card ≤ 4)
     {t : Finset E} (ht : t ∈ T.faces)
     (hlk : ∀ w ∈ t, IsPLSphere 2 (SimplicialComplex.geometricLink T {w}).space) {x : E}
-    (hx : x ∈ openSimplex t) {J : Geometry.SimplicialComplex ℝ E} [Finite J.faces]
+    (hx : x ∈ Analysis.Convex.openSimplex t) {J : Geometry.SimplicialComplex ℝ E} [Finite J.faces]
     (hJ : IsSubdivision J T) (hxJ : ({x} : Finset E) ∈ J.faces) :
     IsPLSphere 2 (SimplicialComplex.geometricLink J {x}).space := by
   obtain ⟨w, hw⟩ := T.nonempty_of_mem_faces ht

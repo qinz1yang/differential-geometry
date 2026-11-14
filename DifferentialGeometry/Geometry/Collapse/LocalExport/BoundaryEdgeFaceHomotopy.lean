@@ -102,7 +102,7 @@ theorem abs_dedge_sub_deta_plateau (hΔ : 0 < Δ) {Hd : ℝ}
   have hE : MDifferentiableAt W.model
       𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) C.toChain.E q.val :=
     ((C.stage_smooth 3) _).mdifferentiableAt (by simp)
-  have hF := C.mdifferentiableAt_boundaryOriginalMap q.val
+  have hF := C.mdifferentiableAt_original q.val
   have hev : (fun z : W.pieceInterior ⊤ =>
       S.edgeRatio j (S.boundaryOriginalMap z.val)) =ᶠ[𝓝 q] S.edgeEta j.1 := by
     filter_upwards [(S.isOpen_edgePlateau j).mem_nhds hq] with z hz

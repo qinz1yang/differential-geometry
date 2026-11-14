@@ -59,11 +59,11 @@ private def radialClosed (p : stretchedCollarInterior) : Sphere (n := 3) × Icc 
   (p.val.1, ⟨p.val.2, p.property.2.1.le, p.property.2.2.le⟩)
 
 private theorem profile_mem (p : stretchedCollarInterior) :
-    collarStretch p.val.2 ∈ Ioo (1 / 2 : ℝ) 2 := by
-  have hm : StrictMono collarStretch :=
+    Attachment.collarStretch p.val.2 ∈ Ioo (1 / 2 : ℝ) 2 := by
+  have hm : StrictMono Attachment.collarStretch :=
     strictMono_of_deriv_pos collarStretch_deriv_pos
-  have h1 : collarStretch 1 = 1 / 2 := by norm_num [collarStretch, Real.smoothTransition.zero_of_nonpos]
-  have h2 : collarStretch 2 = 2 := by norm_num [collarStretch, Real.smoothTransition.one_of_one_le]
+  have h1 : Attachment.collarStretch 1 = 1 / 2 := by norm_num [Attachment.collarStretch, Real.smoothTransition.zero_of_nonpos]
+  have h2 : Attachment.collarStretch 2 = 2 := by norm_num [Attachment.collarStretch, Real.smoothTransition.one_of_one_le]
   exact ⟨h1 ▸ hm p.property.2.1, h2 ▸ hm p.property.2.2⟩
 
 private theorem local_comp_open
@@ -111,13 +111,13 @@ private def lowerCylinder : Diffeomorph IC IC (Sphere (n := 3) × ℝ)
 
 private theorem local_lowerCylinder (p : stretchedCollarInterior) :
     IsLocalDiffeomorphAt IC IC ∞ (fun p : stretchedCollarInterior =>
-      (p.val.1, 1 - collarStretch p.val.2)) p :=
+      (p.val.1, 1 - Attachment.collarStretch p.val.2)) p :=
   (DifferentialGeometry.isLocalDiffeomorph_subtype_val stretchedCollarInterior p).comp IC _
     (lowerCylinder.isLocalDiffeomorph p.val)
 
 private theorem local_profileCylinder (p : stretchedCollarInterior) :
     IsLocalDiffeomorphAt IC IC ∞ (fun p : stretchedCollarInterior =>
-      (p.val.1, collarStretch p.val.2)) p :=
+      (p.val.1, Attachment.collarStretch p.val.2)) p :=
   (DifferentialGeometry.isLocalDiffeomorph_subtype_val stretchedCollarInterior p).comp IC _
     (profileCylinder.isLocalDiffeomorph p.val)
 
@@ -125,13 +125,13 @@ private theorem local_radialChart
     {M : Type*} [TopologicalSpace M] [ChartedSpace SmoothCollarAbsorption.E3 M]
     (c : BallChart 3 (𝓡 3) M) (p : stretchedCollarInterior) :
     IsLocalDiffeomorphAt IC (𝓡 3) ∞
-      (fun q : stretchedCollarInterior => c.chart (collarStretch q.val.2 • q.val.1.val)) p := by
-  have hp : 0 < collarStretch p.val.2 := lt_trans (by norm_num) (profile_mem p).1
+      (fun q : stretchedCollarInterior => c.chart (Attachment.collarStretch q.val.2 • q.val.1.val)) p := by
+  have hp : 0 < Attachment.collarStretch p.val.2 := lt_trans (by norm_num) (profile_mem p).1
   have hpolar := (Geometry.Riemannian.euclideanPolarDiffeomorph (E := SmoothCollarAbsorption.E3) (n := 2)).isLocalDiffeomorphAt
-    IC (𝓡 3) ∞ (x := (p.val.1, collarStretch p.val.2)) hp
-  have hcsrc : collarStretch p.val.2 • p.val.1.val ∈ c.chart.source := by
+    IC (𝓡 3) ∞ (x := (p.val.1, Attachment.collarStretch p.val.2)) hp
+  have hcsrc : Attachment.collarStretch p.val.2 • p.val.1.val ∈ c.chart.source := by
     apply c.closedBall_subset_source
-    rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial p.val.1 (by linarith : 0 ≤ collarStretch p.val.2)]
+    rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial p.val.1 (by linarith : 0 ≤ Attachment.collarStretch p.val.2)]
     exact (profile_mem p).2.le
   exact ((local_profileCylinder p).comp (𝓡 3) _ hpolar).comp (𝓡 3) _
     (c.chart.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ hcsrc)
@@ -143,53 +143,53 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   {a : BoundaryAttachment} (s : SmoothSelfAttachment c d hcd a)
 
 include hcd in
-private theorem radial_first_core_mem (p : stretchedCollarInterior) (hp : 1 < collarStretch p.val.2) :
-    c.chart (collarStretch p.val.2 • p.val.1.val) ∈ coreInterior c.toBallChart d.toBallChart := by
+private theorem radial_first_core_mem (p : stretchedCollarInterior) (hp : 1 < Attachment.collarStretch p.val.2) :
+    c.chart (Attachment.collarStretch p.val.2 • p.val.1.val) ∈ coreInterior c.toBallChart d.toBallChart := by
   intro h
   rcases h with ⟨x, hx, he⟩ | ⟨x, hx, he⟩
-  · have hsrc : collarStretch p.val.2 • p.val.1.val ∈ c.chart.source := by
+  · have hsrc : Attachment.collarStretch p.val.2 • p.val.1.val ∈ c.chart.source := by
       apply c.closedBall_subset_source
-      rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial p.val.1 (by linarith : 0 ≤ collarStretch p.val.2)]
+      rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial p.val.1 (by linarith : 0 ≤ Attachment.collarStretch p.val.2)]
       exact (profile_mem p).2.le
     have hxs := c.closedBall_subset_source (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx)
     have hxval := c.chart.injOn hxs hsrc he
     have hnorm := mem_closedBall_zero_iff.mp hx
-    rw [hxval, BallChart.norm_radial p.val.1 (by linarith : 0 ≤ collarStretch p.val.2)] at hnorm
+    rw [hxval, BallChart.norm_radial p.val.1 (by linarith : 0 ≤ Attachment.collarStretch p.val.2)] at hnorm
     linarith
   · exact Set.disjoint_left.mp hcd
-      ⟨collarStretch p.val.2 • p.val.1.val, by
-        rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial p.val.1 (by linarith : 0 ≤ collarStretch p.val.2)]
+      ⟨Attachment.collarStretch p.val.2 • p.val.1.val, by
+        rw [Metric.mem_closedBall, dist_zero_right, BallChart.norm_radial p.val.1 (by linarith : 0 ≤ Attachment.collarStretch p.val.2)]
         exact (profile_mem p).2.le, rfl⟩
       ⟨x, _root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2) hx, he⟩
 
-private theorem lower_local_of_lt (p : stretchedCollarInterior) (hp : collarStretch p.val.2 < 1) :
+private theorem lower_local_of_lt (p : stretchedCollarInterior) (hp : Attachment.collarStretch p.val.2 < 1) :
     let _ := s.charts
     IsLocalDiffeomorphAt IC (𝓡 3) ∞
       (fun q : stretchedCollarInterior => stretchedLowerCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph (radialClosed q)) p := by
   let _ := s.charts
-  apply local_comp_open _ (fun q => (q.val.1, 1 - collarStretch q.val.2)) bandInterior
+  apply local_comp_open _ (fun q => (q.val.1, 1 - Attachment.collarStretch q.val.2)) bandInterior
     (bandInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph) p
-    (show (p.val.1, 1 - collarStretch p.val.2) ∈ bandInterior from
+    (show (p.val.1, 1 - Attachment.collarStretch p.val.2) ∈ bandInterior from
       ⟨mem_univ _, by constructor <;> linarith [(profile_mem p).1]⟩)
     (local_lowerCylinder p) (s.band_localDiffeomorph _)
   intro q hq
   rw [stretchedLowerCollar_of_le _ _ _ _ (radialClosed q)
-    (show collarStretch (radialClosed q).2 ≤ 1 from by
-      change collarStretch q.val.2 ≤ 1
-      have hq0 : 0 < 1 - collarStretch q.val.2 := hq.2.1
+    (show Attachment.collarStretch (radialClosed q).2 ≤ 1 from by
+      change Attachment.collarStretch q.val.2 ≤ 1
+      have hq0 : 0 < 1 - Attachment.collarStretch q.val.2 := hq.2.1
       linarith)]
   rfl
 
-private theorem lower_local_of_gt (p : stretchedCollarInterior) (hp : 1 < collarStretch p.val.2) :
+private theorem lower_local_of_gt (p : stretchedCollarInterior) (hp : 1 < Attachment.collarStretch p.val.2) :
     let _ := s.charts
     IsLocalDiffeomorphAt IC (𝓡 3) ∞
       (fun q : stretchedCollarInterior => stretchedLowerCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph (radialClosed q)) p := by
   let _ := s.charts
   let U : TopologicalSpace.Opens (stretchedCollarInterior) :=
-    ⟨{q | 1 < collarStretch q.val.2}, isOpen_lt continuous_const
-      (collarStretch_contDiff.continuous.comp (continuous_snd.comp continuous_subtype_val))⟩
+    ⟨{q | 1 < Attachment.collarStretch q.val.2}, isOpen_lt continuous_const
+      (Attachment.collarStretch_contDiff.continuous.comp (continuous_snd.comp continuous_subtype_val))⟩
   let g : U → coreInterior c.toBallChart d.toBallChart := fun q =>
-    ⟨c.chart (collarStretch q.val.val.2 • q.val.val.1.val), radial_first_core_mem (hcd := hcd) q.val q.property⟩
+    ⟨c.chart (Attachment.collarStretch q.val.val.2 • q.val.val.1.val), radial_first_core_mem (hcd := hcd) q.val q.property⟩
   have hg : IsLocalDiffeomorph IC (𝓡 3) ∞ g := by
     intro q
     exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
@@ -224,21 +224,21 @@ private def collarOpenDiffeomorph : Diffeomorph IC IC collarOpen CollarDomain �
     exact (ContMDiff.subtypeVal_comp_iff collarOpen _).mp
       (contMDiff_fst.prodMk (contMDiff_subtype_val.comp contMDiff_snd))
 
-private theorem lower_local_of_eq (p : stretchedCollarInterior) (hp : collarStretch p.val.2 = 1) :
+private theorem lower_local_of_eq (p : stretchedCollarInterior) (hp : Attachment.collarStretch p.val.2 = 1) :
     let _ := s.charts
     IsLocalDiffeomorphAt IC (𝓡 3) ∞
       (fun q : stretchedCollarInterior => stretchedLowerCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph (radialClosed q)) p := by
   let _ := s.charts
-  have hmem : (p.val.1, 1 - collarStretch p.val.2) ∈ collarOpen := by
+  have hmem : (p.val.1, 1 - Attachment.collarStretch p.val.2) ∈ collarOpen := by
     rw [hp]
     exact ⟨mem_univ _, by constructor <;> norm_num [ConnectedSumQuotient.collarInterval]⟩
-  apply local_comp_open _ (fun q => (q.val.1, 1 - collarStretch q.val.2)) collarOpen
+  apply local_comp_open _ (fun q => (q.val.1, 1 - Attachment.collarStretch q.val.2)) collarOpen
     (lowerCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph ∘ collarOpenDiffeomorph) p
     hmem (local_lowerCylinder p)
-  · have he : collarOpenDiffeomorph ⟨(p.val.1, 1 - collarStretch p.val.2), hmem⟩ = collarZero p.val.1 := by
+  · have he : collarOpenDiffeomorph ⟨(p.val.1, 1 - Attachment.collarStretch p.val.2), hmem⟩ = collarZero p.val.1 := by
       refine Prod.ext (by rfl) ?_
       apply Subtype.ext
-      change 1 - collarStretch p.val.2 = 0
+      change 1 - Attachment.collarStretch p.val.2 = 0
       rw [hp, sub_self]
     apply (collarOpenDiffeomorph.isLocalDiffeomorph _).comp (𝓡 3) _
     rw [he]
@@ -246,17 +246,17 @@ private theorem lower_local_of_eq (p : stretchedCollarInterior) (hp : collarStre
   · intro q hq
     change stretchedLowerCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph (radialClosed q) =
       lowerCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph
-        (q.val.1, ⟨1 - collarStretch q.val.2, hq.2⟩)
-    by_cases h : collarStretch q.val.2 < 1
+        (q.val.1, ⟨1 - Attachment.collarStretch q.val.2, hq.2⟩)
+    by_cases h : Attachment.collarStretch q.val.2 < 1
     · rw [stretchedLowerCollar_of_le _ _ _ _ (radialClosed q) h.le,
-        lowerCollar_of_pos _ _ _ _ _ (by change 0 < 1 - collarStretch q.val.2; linarith)]
+        lowerCollar_of_pos _ _ _ _ _ (by change 0 < 1 - Attachment.collarStretch q.val.2; linarith)]
       rfl
-    · have hn : 1 ≤ collarStretch q.val.2 := not_lt.mp h
-      rw [lowerCollar_of_nonpos _ _ _ _ _ (by change 1 - collarStretch q.val.2 ≤ 0; linarith)]
+    · have hn : 1 ≤ Attachment.collarStretch q.val.2 := not_lt.mp h
+      rw [lowerCollar_of_nonpos _ _ _ _ _ (by change 1 - Attachment.collarStretch q.val.2 ≤ 0; linarith)]
       rcases eq_or_lt_of_le hn with he | hg
       · rw [stretchedLowerCollar_of_le _ _ _ _ (radialClosed q) he.symm.le]
-        have hs0 : 1 - collarStretch (radialClosed q).2 = 0 := by
-          change 1 - collarStretch q.val.2 = 0
+        have hs0 : 1 - Attachment.collarStretch (radialClosed q).2 = 0 := by
+          change 1 - Attachment.collarStretch q.val.2 = 0
           rw [← he, sub_self]
         convert (seam_eq c.toBallChart d.toBallChart hcd a.val.toHomeomorph (false, q.val.1)) using 1
         · apply congrArg (bandInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
@@ -266,14 +266,14 @@ private theorem lower_local_of_eq (p : stretchedCollarInterior) (hp : collarStre
         · symm
           apply congrArg (coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
           apply Subtype.ext
-          change c.chart q.val.1.val = c.chart ((1 - (1 - collarStretch q.val.2)) • q.val.1.val)
+          change c.chart q.val.1.val = c.chart ((1 - (1 - Attachment.collarStretch q.val.2)) • q.val.1.val)
           rw [← he]
           simp
       · rw [stretchedLowerCollar_of_gt _ _ _ _ (radialClosed q) hg]
         apply congrArg (coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
         apply Subtype.ext
-        change c.chart (collarStretch q.val.2 • q.val.1.val) =
-          c.chart ((1 - (1 - collarStretch q.val.2)) • q.val.1.val)
+        change c.chart (Attachment.collarStretch q.val.2 • q.val.1.val) =
+          c.chart ((1 - (1 - Attachment.collarStretch q.val.2)) • q.val.1.val)
         congr 2
         ring
 
@@ -286,7 +286,7 @@ theorem stretchedLowerCollar_isLocalDiffeomorph :
   change IsLocalDiffeomorph IC (𝓡 3) ∞
     (fun p : stretchedCollarInterior => stretchedLowerCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph (radialClosed p))
   intro p
-  rcases lt_trichotomy (collarStretch p.val.2) 1 with hp | hp | hp
+  rcases lt_trichotomy (Attachment.collarStretch p.val.2) 1 with hp | hp | hp
   · exact lower_local_of_lt s p hp
   · exact lower_local_of_eq s p hp
   · exact lower_local_of_gt s p hp
@@ -301,47 +301,47 @@ private def shiftMinusOne : ℝ ≃ₘ[ℝ] ℝ where
 
 private theorem local_upperBand (p : stretchedCollarInterior) :
     IsLocalDiffeomorphAt IC IC ∞ (fun p : stretchedCollarInterior =>
-      (a.val.symm p.val.1, collarStretch p.val.2)) p :=
+      (a.val.symm p.val.1, Attachment.collarStretch p.val.2)) p :=
   (DifferentialGeometry.isLocalDiffeomorph_subtype_val stretchedCollarInterior p).comp IC _
     ((a.val.symm.prodCongr collarStretchDiffeomorph).isLocalDiffeomorph p.val)
 
 private theorem local_upperCylinder (p : stretchedCollarInterior) :
     IsLocalDiffeomorphAt IC IC ∞ (fun p : stretchedCollarInterior =>
-      (a.val.symm p.val.1, collarStretch p.val.2 - 1)) p :=
+      (a.val.symm p.val.1, Attachment.collarStretch p.val.2 - 1)) p :=
   (DifferentialGeometry.isLocalDiffeomorph_subtype_val stretchedCollarInterior p).comp IC _
     ((a.val.symm.prodCongr (collarStretchDiffeomorph.trans shiftMinusOne)).isLocalDiffeomorph p.val)
 
 include hcd in
-private theorem radial_second_core_mem (p : stretchedCollarInterior) (hp : 1 < collarStretch p.val.2) :
-    d.chart (collarStretch p.val.2 • p.val.1.val) ∈ coreInterior c.toBallChart d.toBallChart := by
+private theorem radial_second_core_mem (p : stretchedCollarInterior) (hp : 1 < Attachment.collarStretch p.val.2) :
+    d.chart (Attachment.collarStretch p.val.2 • p.val.1.val) ∈ coreInterior c.toBallChart d.toBallChart := by
   have hm := radial_first_core_mem (c := d) (d := c) (hcd := hcd.symm) p hp
   exact fun h => hm h.symm
 
-private theorem upper_local_of_lt (p : stretchedCollarInterior) (hp : collarStretch p.val.2 < 1) :
+private theorem upper_local_of_lt (p : stretchedCollarInterior) (hp : Attachment.collarStretch p.val.2 < 1) :
     let _ := s.charts
     IsLocalDiffeomorphAt IC (𝓡 3) ∞
       (fun q : stretchedCollarInterior => stretchedUpperCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph (radialClosed q)) p := by
   let _ := s.charts
-  apply local_comp_open _ (fun q => (a.val.symm q.val.1, collarStretch q.val.2)) bandInterior
+  apply local_comp_open _ (fun q => (a.val.symm q.val.1, Attachment.collarStretch q.val.2)) bandInterior
     (bandInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph) p
-    (show (a.val.symm p.val.1, collarStretch p.val.2) ∈ bandInterior from
+    (show (a.val.symm p.val.1, Attachment.collarStretch p.val.2) ∈ bandInterior from
       ⟨mem_univ _, by constructor <;> linarith [(profile_mem p).1]⟩)
     (local_upperBand p) (s.band_localDiffeomorph _)
   intro q hq
   rw [stretchedUpperCollar_of_le _ _ _ _ (radialClosed q)
-    (show collarStretch (radialClosed q).2 ≤ 1 from hq.2.2.le)]
+    (show Attachment.collarStretch (radialClosed q).2 ≤ 1 from hq.2.2.le)]
   rfl
 
-private theorem upper_local_of_gt (p : stretchedCollarInterior) (hp : 1 < collarStretch p.val.2) :
+private theorem upper_local_of_gt (p : stretchedCollarInterior) (hp : 1 < Attachment.collarStretch p.val.2) :
     let _ := s.charts
     IsLocalDiffeomorphAt IC (𝓡 3) ∞
       (fun q : stretchedCollarInterior => stretchedUpperCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph (radialClosed q)) p := by
   let _ := s.charts
   let U : TopologicalSpace.Opens (stretchedCollarInterior) :=
-    ⟨{q | 1 < collarStretch q.val.2}, isOpen_lt continuous_const
-      (collarStretch_contDiff.continuous.comp (continuous_snd.comp continuous_subtype_val))⟩
+    ⟨{q | 1 < Attachment.collarStretch q.val.2}, isOpen_lt continuous_const
+      (Attachment.collarStretch_contDiff.continuous.comp (continuous_snd.comp continuous_subtype_val))⟩
   let g : U → coreInterior c.toBallChart d.toBallChart := fun q =>
-    ⟨d.chart (collarStretch q.val.val.2 • q.val.val.1.val), radial_second_core_mem (hcd := hcd) q.val q.property⟩
+    ⟨d.chart (Attachment.collarStretch q.val.val.2 • q.val.val.1.val), radial_second_core_mem (hcd := hcd) q.val q.property⟩
   have hg : IsLocalDiffeomorph IC (𝓡 3) ∞ g := by
     intro q
     exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
@@ -359,22 +359,22 @@ private theorem upper_local_of_gt (p : stretchedCollarInterior) (hp : 1 < collar
       exact h)
     (DifferentialGeometry.isLocalDiffeomorph_subtype_val U ⟨p, hp⟩)
 
-private theorem upper_local_of_eq (p : stretchedCollarInterior) (hp : collarStretch p.val.2 = 1) :
+private theorem upper_local_of_eq (p : stretchedCollarInterior) (hp : Attachment.collarStretch p.val.2 = 1) :
     let _ := s.charts
     IsLocalDiffeomorphAt IC (𝓡 3) ∞
       (fun q : stretchedCollarInterior => stretchedUpperCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph (radialClosed q)) p := by
   let _ := s.charts
-  have hmem : (a.val.symm p.val.1, collarStretch p.val.2 - 1) ∈ collarOpen := by
+  have hmem : (a.val.symm p.val.1, Attachment.collarStretch p.val.2 - 1) ∈ collarOpen := by
     rw [hp]
     exact ⟨mem_univ _, by constructor <;> norm_num [ConnectedSumQuotient.collarInterval]⟩
-  apply local_comp_open _ (fun q => (a.val.symm q.val.1, collarStretch q.val.2 - 1)) collarOpen
+  apply local_comp_open _ (fun q => (a.val.symm q.val.1, Attachment.collarStretch q.val.2 - 1)) collarOpen
     (upperCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph ∘ collarOpenDiffeomorph) p
     hmem (local_upperCylinder p)
-  · have he : collarOpenDiffeomorph ⟨(a.val.symm p.val.1, collarStretch p.val.2 - 1), hmem⟩ =
+  · have he : collarOpenDiffeomorph ⟨(a.val.symm p.val.1, Attachment.collarStretch p.val.2 - 1), hmem⟩ =
         collarZero (a.val.symm p.val.1) := by
       refine Prod.ext (by rfl) ?_
       apply Subtype.ext
-      change collarStretch p.val.2 - 1 = 0
+      change Attachment.collarStretch p.val.2 - 1 = 0
       rw [hp, sub_self]
     apply (collarOpenDiffeomorph.isLocalDiffeomorph _).comp (𝓡 3) _
     rw [he]
@@ -382,20 +382,20 @@ private theorem upper_local_of_eq (p : stretchedCollarInterior) (hp : collarStre
   · intro q hq
     change stretchedUpperCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph (radialClosed q) =
       upperCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph
-        (a.val.symm q.val.1, ⟨collarStretch q.val.2 - 1, hq.2⟩)
-    by_cases h : collarStretch q.val.2 < 1
+        (a.val.symm q.val.1, ⟨Attachment.collarStretch q.val.2 - 1, hq.2⟩)
+    by_cases h : Attachment.collarStretch q.val.2 < 1
     · rw [stretchedUpperCollar_of_le _ _ _ _ (radialClosed q) h.le,
-        upperCollar_of_neg _ _ _ _ _ (by change collarStretch q.val.2 - 1 < 0; linarith)]
+        upperCollar_of_neg _ _ _ _ _ (by change Attachment.collarStretch q.val.2 - 1 < 0; linarith)]
       apply congrArg (bandInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
       refine Prod.ext (by rfl) ?_
       apply Subtype.ext
-      change collarStretch q.val.2 = 1 + (collarStretch q.val.2 - 1)
+      change Attachment.collarStretch q.val.2 = 1 + (Attachment.collarStretch q.val.2 - 1)
       ring
-    · have hn : 1 ≤ collarStretch q.val.2 := not_lt.mp h
-      rw [upperCollar_of_nonneg _ _ _ _ _ (by change 0 ≤ collarStretch q.val.2 - 1; linarith)]
+    · have hn : 1 ≤ Attachment.collarStretch q.val.2 := not_lt.mp h
+      rw [upperCollar_of_nonneg _ _ _ _ _ (by change 0 ≤ Attachment.collarStretch q.val.2 - 1; linarith)]
       rcases eq_or_lt_of_le hn with he | hg
       · rw [stretchedUpperCollar_of_le _ _ _ _ (radialClosed q) he.symm.le]
-        have hs1 : collarStretch (radialClosed q).2 = 1 := he.symm
+        have hs1 : Attachment.collarStretch (radialClosed q).2 = 1 := he.symm
         convert (seam_eq c.toBallChart d.toBallChart hcd a.val.toHomeomorph (true, a.val.symm q.val.1)) using 1
         · apply congrArg (bandInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
           refine Prod.ext (by rfl) ?_
@@ -405,14 +405,14 @@ private theorem upper_local_of_eq (p : stretchedCollarInterior) (hp : collarStre
           apply congrArg (coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
           apply Subtype.ext
           change d.chart (a.val (a.val.symm q.val.1)).val =
-            d.chart ((1 + (collarStretch q.val.2 - 1)) • (a.val (a.val.symm q.val.1)).val)
+            d.chart ((1 + (Attachment.collarStretch q.val.2 - 1)) • (a.val (a.val.symm q.val.1)).val)
           rw [← he]
           simp
       · rw [stretchedUpperCollar_of_gt _ _ _ _ (radialClosed q) hg]
         apply congrArg (coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
         apply Subtype.ext
-        change d.chart (collarStretch q.val.2 • q.val.1.val) =
-          d.chart ((1 + (collarStretch q.val.2 - 1)) • (a.val (a.val.symm q.val.1)).val)
+        change d.chart (Attachment.collarStretch q.val.2 • q.val.1.val) =
+          d.chart ((1 + (Attachment.collarStretch q.val.2 - 1)) • (a.val (a.val.symm q.val.1)).val)
         rw [a.val.apply_symm_apply]
         congr 2
         ring
@@ -426,7 +426,7 @@ theorem stretchedUpperCollar_isLocalDiffeomorph :
   change IsLocalDiffeomorph IC (𝓡 3) ∞
     (fun p : stretchedCollarInterior => stretchedUpperCollar c.toBallChart d.toBallChart hcd a.val.toHomeomorph (radialClosed p))
   intro p
-  rcases lt_trichotomy (collarStretch p.val.2) 1 with hp | hp | hp
+  rcases lt_trichotomy (Attachment.collarStretch p.val.2) 1 with hp | hp | hp
   · exact upper_local_of_lt s p hp
   · exact upper_local_of_eq s p hp
   · exact upper_local_of_gt s p hp

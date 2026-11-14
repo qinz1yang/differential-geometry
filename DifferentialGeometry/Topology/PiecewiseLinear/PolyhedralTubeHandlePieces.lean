@@ -87,7 +87,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_handlePieceSurface
       (restrict T' Jall).space = Jall → ∀ s ∈ T'.faces, ∀ y ∈ convexHull ℝ (s : Set E3),
         y ∈ Cpp v → y ∉ Jall → convexHull ℝ (s : Set E3) ⊆ Cpp v := by
     intro T' hT'sp hT'J s hs y hys hyC hyJ
-    have hopen : openSimplex s ⊆
+    have hopen : Analysis.Convex.openSimplex s ⊆
         interior N' \ ⋃ e ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2}, Ec e := by
       intro z hz
       have hzS : z ∈ frontier XK.space := by

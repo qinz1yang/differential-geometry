@@ -202,7 +202,7 @@ theorem CuspEmbedding.hessian_height_pushforward (e : CuspEmbedding W g K δ X) 
       (e.isInvertible_mfderiv_invFunOn hp) le_rfl
   have hζ2 : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 ζ (e.toFun p) :=
     (e.contMDiffOn_height_invFunOn_two hK).contMDiffAt
-      (e.isOpen_image_cuspDomain.mem_nhds (mem_image_of_mem _ hp))
+      (e.isOpen_image_openness.mem_nhds (mem_image_of_mem _ hp))
   have hσ : ContMDiffAt W.model (W.model.prod 𝓘(ℝ, ℝ)) 2 (fun y =>
       (⟨y, ζ y⟩ : TotalSpace ℝ (Bundle.Trivial W.Carrier ℝ))) (e.toFun p) :=
     (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial W.Carrier ℝ) (e.toFun p)).mpr hζ2
@@ -222,7 +222,7 @@ theorem CuspEmbedding.hessian_height_pushforward (e : CuspEmbedding W g K δ X) 
       have ht := hinvC2.continuousAt.tendsto
       rw [hinvp] at ht
       exact ht.eventually hV
-    filter_upwards [e.isOpen_image_cuspDomain.mem_nhds (mem_image_of_mem _ hp), h1] with y hy hy1
+    filter_upwards [e.isOpen_image_openness.mem_nhds (mem_image_of_mem _ hp), h1] with y hy hy1
     obtain ⟨q, hq, rfl⟩ := hy
     have hPq : P (e.toFun q) = mfderiv halfCollarModel W.model e.toFun q (V q) :=
       e.mpullback_invFunOn_apply hq (fun q => V q)
@@ -309,7 +309,7 @@ theorem CuspEmbedding.inner_leviCivita_pushforward (e : CuspEmbedding W g K δ X
         (fun q => g.inner (e.toFun q) (mfderiv halfCollarModel W.model e.toFun q (V q))
           (mfderiv halfCollarModel W.model e.toFun q (V' q))) ∘ invFunOn e.toFun cuspDomain := by
     intro V V'
-    filter_upwards [e.isOpen_image_cuspDomain.mem_nhds (mem_image_of_mem _ hp)] with y hy
+    filter_upwards [e.isOpen_image_openness.mem_nhds (mem_image_of_mem _ hp)] with y hy
     obtain ⟨q, hq, rfl⟩ := hy
     have h1 : P V (e.toFun q) = mfderiv halfCollarModel W.model e.toFun q (V q) :=
       e.mpullback_invFunOn_apply hq (fun q => V q)

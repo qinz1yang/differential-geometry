@@ -113,7 +113,7 @@ theorem compactDualResidualCell_inter_subset_boundary
     closure_minimal sdiff_subset (u.1.finite_toSet.isCompact_convexHull ℝ).isClosed
   rintro x ⟨hxs, hxt⟩
   refine ⟨subset_closure hxs, fun hxint => ?_⟩
-  have hxopen : x ∈ openSimplex s.1 := by
+  have hxopen : x ∈ Analysis.Convex.openSimplex s.1 := by
     rw [← interior_convexHull_eq_openSimplex (K.indep s.2.1)
       (by rw [s.2.2, finrank_euclideanSpace_fin])]
     exact interior_mono (hsub s) hxint

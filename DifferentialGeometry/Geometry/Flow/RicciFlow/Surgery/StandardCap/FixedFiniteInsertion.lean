@@ -247,7 +247,7 @@ theorem exists_fixed_finite_insertion :
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   have hp (b : B) := hrecenter E H I U g (x₀ b.val.1) (precision b.val.1) k (d₀ b.val.1)
-    (by omega) ((hle b.val.1).trans (min_le_left _ _)) (cuttingSign b.val.2) (cuttingSign_sq b.val.2)
+    (by omega) ((hle b.val.1).trans (min_le_left _ _)) (Topology.boolSign b.val.2) (cuttingSign_sq b.val.2)
   choose hrec d hmap hside hratio using hp
   have hlocalSmall (b : B) : c * precision b.val.1 ≤ δLocal := by
     have h : precision b.val.1 ≤ δLocal / c :=

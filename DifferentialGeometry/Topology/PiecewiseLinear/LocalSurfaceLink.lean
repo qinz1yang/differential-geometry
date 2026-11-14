@@ -125,7 +125,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] in
 theorem exists_mem_openSimplex_mem_of_mem {s : Finset E} (hs : s.Nonempty) {v : E}
-    (hv : v ∈ s) {W : Set E} (hW : W ∈ 𝓝 v) : ∃ y ∈ openSimplex s, y ∈ W := by
+    (hv : v ∈ s) {W : Set E} (hW : W ∈ 𝓝 v) : ∃ y ∈ Analysis.Convex.openSimplex s, y ∈ W := by
   have hc := centroid_mem_openSimplex hs
   have hlim : Filter.Tendsto (fun r : ℝ => s.centroid ℝ id + r • (v - s.centroid ℝ id))
       (𝓝[<] 1) (𝓝 v) := by
@@ -286,7 +286,7 @@ theorem false_of_maximal_face_of_inter_eq (K : Geometry.SimplicialComplex ℝ E)
     {M W : Set E} {U : Set (EuclideanSpace ℝ (Fin 2))} (hU : IsOpen U) (ψ : M ≃ₜ U)
     (hW : IsOpen W) (hWK : W ∩ K.space = W ∩ M) {t : Finset E} (ht : t ∈ K.faces)
     (hcard : t.card ≤ 2) (hmax : ∀ σ ∈ K.faces, t ⊆ σ → σ = t) {y : E}
-    (hyt : y ∈ openSimplex t) (hyW : y ∈ W) : False := by
+    (hyt : y ∈ Analysis.Convex.openSimplex t) (hyW : y ∈ W) : False := by
   have htne := K.nonempty_of_mem_faces ht
   have hnhds := biUnion_convexHull_superset_mem_nhdsWithin K ht hyt
   have hN : (⋃ σ ∈ {σ ∈ K.faces | t ⊆ σ}, convexHull ℝ (σ : Set E)) =
@@ -394,7 +394,7 @@ theorem exists_second_triangle_of_inter_eq (K : Geometry.SimplicialComplex ℝ E
       · exact hx
     exact hno x hxn.1 hxn.2.1 hxn.2.2 hface
   obtain ⟨t, htW, htI⟩ := exists_segment_point_mem (b := b) (hW.mem_nhds haW)
-  have hy : (1 - t) • a + t • b ∈ openSimplex ({a, b} : Finset E) := by
+  have hy : (1 - t) • a + t • b ∈ Analysis.Convex.openSimplex ({a, b} : Finset E) := by
     refine ⟨fun x => if x = a then 1 - t else t, fun x _ => ?_, ?_, ?_⟩
     · dsimp only
       split_ifs

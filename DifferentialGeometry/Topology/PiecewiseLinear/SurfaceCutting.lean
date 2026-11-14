@@ -385,10 +385,10 @@ theorem isPolyhedron_of_clopen_sdiff
     obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex T (hTK.symm ▸ hWK hx.1)
     have hsA : s ∉ A.faces := fun h => hx.2 (hA ▸ A.convexHull_subset_space h
       (openSimplex_subset_convexHull s hxs))
-    have hopenS : openSimplex s ⊆ K.space \ L.space := fun y hy =>
+    have hopenS : Analysis.Convex.openSimplex s ⊆ K.space \ L.space := fun y hy =>
       ⟨hTK ▸ T.convexHull_subset_space hs (openSimplex_subset_convexHull s hy),
         hA ▸ notMem_space_of_notMem_faces hAT hs hsA hy⟩
-    have hSW : openSimplex s ⊆ W := by
+    have hSW : Analysis.Convex.openSimplex s ⊆ W := by
       rcases DifferentialGeometry.Topology.PiecewiseLinear.subset_or_disjoint_of_closed_mem_nhdsWithin hWc hopen (convex_openSimplex s).isPreconnected
         (hopenS.trans sdiff_subset) (disjoint_left.mpr fun y hy hyL => (hopenS hy).2 hyL) with h | h
       · exact h

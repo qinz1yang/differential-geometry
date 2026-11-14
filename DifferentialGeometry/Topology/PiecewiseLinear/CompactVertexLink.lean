@@ -44,7 +44,7 @@ theorem coarse_edges_eq_of_compact_edge (e : CompactEdgeIndex K K')
 theorem exists_coarse_edge_at_subdivision_vertex (hsub : IsSubdivision K' K)
     (w : CompactVertexIndex K K') {v : E3} (hwv : w.1 = {v}) (hv : {v} ∉ K.faces)
     (e : CompactEdgeIndex K K') (hwe : w.1 ⊆ e.1) :
-    ∃ E ∈ K.faces, E.card = 2 ∧ v ∈ openSimplex E ∧
+    ∃ E ∈ K.faces, E.card = 2 ∧ v ∈ Analysis.Convex.openSimplex E ∧
       ∀ d : CompactEdgeIndex K K', w.1 ⊆ d.1 → Incident d.1 E := by
   classical
   obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_compact_edge hsub e

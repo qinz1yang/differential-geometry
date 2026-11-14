@@ -486,7 +486,7 @@ theorem exists_faceBall_of_neighborhood (hh : IsEmbedding (U.domRestrict h))
       ((hagree (c y) (hGS hxG)).self_of_nhds).2.mpr hxG⟩
   have hV1 : IsOpen {z | ∀ᶠ y in 𝓝 z, (y ∈ L.space ↔ y ∈ frontier (⋃ i, B i))} :=
     isOpen_setOfPred_eventually_nhds
-  have hK1 : ∀ σ ∈ M.faces, (openSimplex σ ∩ frontier (⋃ i, B i)).Nonempty →
+  have hK1 : ∀ σ ∈ M.faces, (Analysis.Convex.openSimplex σ ∩ frontier (⋃ i, B i)).Nonempty →
       convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 3))) ⊆ frontier (⋃ i, B i) := by
     rintro σ hσ ⟨z, hzσ, hzS⟩
     have hzL : z ∈ L.space := ((hagree z hzS).self_of_nhds).1.mpr hzS
@@ -511,12 +511,12 @@ theorem exists_faceBall_of_neighborhood (hh : IsEmbedding (U.domRestrict h))
       · exact fun y hy => (Filter.Eventually.self_of_nhds (hsub hy)).mp (hσL hy)
       · exact absurd hzS (hsub (openSimplex_subset_convexHull σ hzσ))
     · exact absurd hzL (Set.disjoint_left.mp (hMN σ hσ hσN) hzσ)
-  have hK2 : ∀ σ ∈ M.faces, (openSimplex σ ∩ ⋃ i, B i).Nonempty →
+  have hK2 : ∀ σ ∈ M.faces, (Analysis.Convex.openSimplex σ ∩ ⋃ i, B i).Nonempty →
       convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 3))) ⊆ ⋃ i, B i := by
     intro σ hσ hne
-    by_cases hS : (openSimplex σ ∩ frontier (⋃ i, B i)).Nonempty
+    by_cases hS : (Analysis.Convex.openSimplex σ ∩ frontier (⋃ i, B i)).Nonempty
     · exact (hK1 σ hσ hS).trans hTcclosed.frontier_subset
-    · have hdis : Disjoint (openSimplex σ) (frontier (⋃ i, B i)) :=
+    · have hdis : Disjoint (Analysis.Convex.openSimplex σ) (frontier (⋃ i, B i)) :=
         Set.disjoint_iff_inter_eq_empty.mpr (not_nonempty_iff_eq_empty.mp hS)
       have hsub := IsPreconnected.subset_of_disjoint_frontier
         (convex_openSimplex σ).isPreconnected hne hdis

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesCorner
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -27,7 +28,7 @@ variable {A : SmoothDecompositionGeometry W E} {D : CutChoice A} (R : CutRows A 
 theorem localFaces_corner_loc (F : JunctionFaceFacts A D R)
     (cov : CutCoverFacts A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (rimBase : R.edge.Base → R.circle.Base)
     (hrim : ∀ c ∈ R.edge.cbase, R.edge.rim c = R.circle.fibre (rimBase c))
     (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical) (hsub : D.edgeSet ⊆ D.M₂)
@@ -201,7 +202,7 @@ theorem localFaces_corner_loc (F : JunctionFaceFacts A D R)
         exact hz
       · intro h
         exact ⟨⟨x, hxS⟩, h, rfl⟩
-    change (x : W.Carrier) ∈ D.M₂ \ relInt D.M₂ D.edgeSet ↔ _
+    change (x : W.Carrier) ∈ D.M₂ \ Topology.relInterior D.M₂ D.edgeSet ↔ _
     rw [hrelint, Set.mem_sdiff, Set.mem_sdiff, hPx.2.1, hE, hVt, hπC, hT, sub_nonneg]
     constructor
     · rintro ⟨ha, hn⟩

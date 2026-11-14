@@ -357,7 +357,7 @@ theorem curvatureDoublingSpan_le_of_maximal_of_bddOn_initial
     (hQ : ∀ x : M, nablaKRm04NormSqIntrinsic (I := I) S 0 t0 x ≤ Q0 ^ 2)
     (hearly : ∃ B : Real, ∀ t : Real, ∀ x : M, alpha ≤ t -> t ≤ t0 ->
       nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ B) :
-    curvatureDoublingSpan (rmTowerCost (Module.finrank Real E) 0) Q0 ≤ omega - t0 := by
+    Analysis.Parabolic.cubicDoublingTime (rmTowerCost (Module.finrank Real E) 0) Q0 ≤ omega - t0 := by
   classical
   have hne : Module.finrank Real E ≠ 0 := by
     rw [hdim]
@@ -414,7 +414,7 @@ theorem curvatureDoublingSpan_le_of_maximal_dim_three
     {t0 Q0 : Real} (hQ0 : 0 < Q0)
     (halphat0 : alpha < t0) (ht0omega : t0 < omega)
     (hQ : ∀ x : M, nablaKRm04NormSqIntrinsic (I := I) S 0 t0 x ≤ Q0 ^ 2) :
-    curvatureDoublingSpan (rmTowerCost (Module.finrank Real E) 0) Q0 ≤ omega - t0 :=
+    Analysis.Parabolic.cubicDoublingTime (rmTowerCost (Module.finrank Real E) 0) Q0 ≤ omega - t0 :=
   curvatureDoublingSpan_le_of_maximal_of_bddOn_initial (I := I) hdim hS hmax hRm hQ0
     halphat0 ht0omega hQ
     (exists_bound_nablaKRm04NormSqIntrinsic_zero_on_initial_Icc (I := I) hS ht0omega)
@@ -438,7 +438,7 @@ theorem one_div_le_terminal_time_sub_of_maximal_of_finrank_three
     rw [rmTowerCost_zero, hdim]
     norm_num
   rw [hc] at h
-  unfold curvatureDoublingSpan at h
+  unfold Analysis.Parabolic.cubicDoublingTime at h
   exact h
 
 end DimensionThree

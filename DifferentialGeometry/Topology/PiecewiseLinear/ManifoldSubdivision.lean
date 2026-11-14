@@ -93,7 +93,7 @@ theorem starAvoiding_eq_simplexBoundary_of_forall_card_le [DecidableEq E] {m : �
 
 theorem isPLSphere_geometricLink_of_forall_card_le [FiniteDimensional ℝ E] [DecidableEq E] {m : ℕ}
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (hK : ∀ u ∈ K.faces, u.card ≤ m + 2)
-    {t : Finset E} (ht : t ∈ K.faces) (hcard : t.card = m + 2) {x : E} (hx : x ∈ openSimplex t)
+    {t : Finset E} (ht : t ∈ K.faces) (hcard : t.card = m + 2) {x : E} (hx : x ∈ Analysis.Convex.openSimplex t)
     {K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces] (hK' : IsSubdivision K' K)
     (hx' : {x} ∈ K'.faces) : IsPLSphere m (SimplicialComplex.geometricLink K' {x}).space := by
   obtain ⟨f, hf⟩ := exists_isPLHomeomorphOn_geometricLink_starAvoiding K ht hx hK' hx'

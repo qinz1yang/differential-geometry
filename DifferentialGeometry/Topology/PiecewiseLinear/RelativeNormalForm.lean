@@ -116,7 +116,7 @@ open Classical in
 theorem eventually_mem_space_iff_mem_coface_pair_foldedPlane [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E}
     (hs : s ∈ K.faces) (hbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1)
-    {x a b : E} (hx : x ∈ openSimplex s)
+    {x a b : E} (hx : x ∈ Analysis.Convex.openSimplex s)
     (hpair : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a, b}) :
     ∀ᶠ y in 𝓝 x, y ∈ K.space ↔
       y - x ∈ foldedPlane (vectorSpan ℝ (s : Set E)) (a - x) (b - x) := by
@@ -159,7 +159,7 @@ theorem hasPLCrossingAt_of_two_fold_faces [FiniteDimensional ℝ E]
     (hspan : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = LinearMap.ker ℓ)
     (haPos : 0 < ℓ (aPos - x)) (haNeg : ℓ (aNeg - x) < 0)
     (hbPos : 0 < ℓ (bPos - x)) (hbNeg : ℓ (bNeg - x) < 0)
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) :
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) :
     HasPLCrossingAt K.space L.space x := by
   have hSdim : Module.finrank ℝ (vectorSpan ℝ (s : Set E)) = 1 := by
     have h := (K.indep hs).finrank_vectorSpan
@@ -203,7 +203,7 @@ theorem IsArrangementGeneralFoldPair.hasPLCrossingAt [FiniteDimensional ℝ E]
     (hL : IsCombinatorialManifoldWithBoundary 2 L)
     (hdim : Module.finrank ℝ E = 3) {s t : Finset E}
     (hs : s ∈ K.faces) (ht : t ∈ L.faces) (hscard : s.card = 2) (htcard : t.card = 2)
-    {x : E} (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t)
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t)
     (h : IsArrangementGeneralFoldPair l K L s t x) :
     HasPLCrossingAt K.space L.space x := by
   obtain ⟨k, aPos, aNeg, bPos, bNeg, hKpair, hLpair, hx, hspan,
@@ -261,7 +261,7 @@ theorem hasPLCrossingAt_of_transverse_or_arrangement_fold [FiniteDimensional ℝ
     (hL : IsCombinatorialManifoldWithBoundary 2 L)
     (hdim : Module.finrank ℝ E = 3) {s t : Finset E}
     (hs : s ∈ K.faces) (ht : t ∈ L.faces) {x : E}
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t)
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t)
     (hgeneral : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = ⊤ ∨
       s.card = 2 ∧ t.card = 2 ∧ IsArrangementGeneralFoldPair l K L s t x) :
     HasPLCrossingAt K.space L.space x := by
@@ -345,7 +345,7 @@ theorem IsBoundaryArrangementGeneralPair.hasPLBoundaryCrossingAt [FiniteDimensio
     (hL : IsCombinatorialManifoldWithBoundary 2 L)
     (hdim : Module.finrank ℝ E = 3) {s t : Finset E}
     (hs : s ∈ K.faces) (ht : t ∈ L.faces) (hscard : s.card = 2) (htcard : t.card = 2)
-    {x : E} (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t)
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t)
     (h : IsBoundaryArrangementGeneralPair l K L s t x) :
     ∃ k, HasPLBoundaryCrossingAt {y : E | 0 ≤ l k y} K.space L.space x := by
   obtain ⟨k, a, b, hKpair, hLpair, hx, hspan, ha, hb⟩ := h

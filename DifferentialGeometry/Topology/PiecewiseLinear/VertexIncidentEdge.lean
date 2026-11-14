@@ -34,7 +34,7 @@ theorem exists_vertex_triangle
   have hsub := hframe.2.1
   have hmap := hframe.2.2.1
   let x : Ea := w.1.centroid ℝ id
-  have hxopen : x ∈ openSimplex w.1 :=
+  have hxopen : x ∈ Analysis.Convex.openSimplex w.1 :=
     centroid_mem_openSimplex (𝒦'.complex.nonempty_of_mem_faces w.2.1)
   have hxHull : x ∈ convexHull ℝ (w.1 : Set Ea) :=
     openSimplex_subset_convexHull w.1 hxopen

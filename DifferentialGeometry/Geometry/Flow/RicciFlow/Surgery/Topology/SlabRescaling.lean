@@ -28,7 +28,7 @@ def scaledFlow {D : RealTimeInterval}
     (μ : ℝ) (hμ : 0 < μ) (D' : RealTimeInterval) :
     SolutionOn (I := ThreeModel) (M := P.Carrier) D' :=
   ((parabolicSolution S D.initial μ⁻¹ (inv_pos.mpr hμ) D.initial_mem).timeShift
-    (-D.initial / μ)).cast D'
+    (-D.initial / μ)).timeRestrict D'
 
 private theorem scaledFlow_metric {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)

@@ -83,8 +83,8 @@ theorem app_hs_uniform
   obtain ⟨D, hD_nn, hD⟩ :=
     DifferentialGeometry.Analysis.Sobolev.exists_forall_iteratedCovGrad_operatorFieldApply_le_of_fiberNormSq_bounds (I := I) (M := M) g b c Φ K B hB_nn hB
   intro n
-  obtain ⟨Cout, hCout_nn, hCout⟩ := hs_le_jet (I := I) (M := M) g c n
-  obtain ⟨Cin, hCin_nn, hCin⟩ := hsJet_le (I := I) (M := M) g b n
+  obtain ⟨Cout, hCout_nn, hCout⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c n
+  obtain ⟨Cin, hCin_nn, hCin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g b n
   let Dsum : ℝ := ∑ j ∈ Finset.range (n + 1), D j
   have hDsum_nn : 0 ≤ Dsum := by
     exact Finset.sum_nonneg fun j _ ↦ hD_nn j
@@ -153,8 +153,8 @@ theorem app_hs_const
           C * Real.sqrt (∑ i ∈ Finset.range (n + 1), B i) *
             ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
   classical
-  obtain ⟨Cout, hCout_nn, hCout⟩ := hs_le_jet (I := I) (M := M) g c n
-  obtain ⟨Cin, hCin_nn, hCin⟩ := hsJet_le (I := I) (M := M) g b n
+  obtain ⟨Cout, hCout_nn, hCout⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c n
+  obtain ⟨Cin, hCin_nn, hCin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g b n
   let Gsum : ℝ := ∑ j ∈ Finset.range (n + 1),
     Real.sqrt (diagonalGridGrowthFactor (E := E) j)
   have hGsum_nn : 0 ≤ Gsum := by

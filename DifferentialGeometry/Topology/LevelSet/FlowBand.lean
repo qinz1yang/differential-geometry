@@ -13,7 +13,7 @@ open Set Filter Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.FiniteSoul (hittingTime)
+open DifferentialGeometry.Topology.Flow.FlowBand (hittingTime)
 
 variable {X : Type*} [TopologicalSpace X]
 

@@ -127,7 +127,7 @@ theorem lambda_of_mem_eigenBlock
     Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) j =
       Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i :=
   congrArg (fun μ : TensorNonzeroResolventEigenvalue (I := I) (M := M) g 0 2 =>
-    tensorLaplacianEigenvalueOf μ.val) ((mem_eigenBlock (I := I) (M := M) g).mp hj)
+    Analysis.Laplacian.laplacianEigenvalueOf μ.val) ((mem_eigenBlock (I := I) (M := M) g).mp hj)
 
 def symmMat (i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
     (I := I) (M := M) g 0 2) : ℝ :=

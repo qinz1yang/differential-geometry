@@ -22,7 +22,7 @@ theorem eventually_geometricLink_section_encard_le_two_of_triangle_facet
     (hcover : ∀ s ∈ R.faces, s ∈ M.faces ∨ s ∈ N.faces)
     (hM : IsPLBall 2 M.space) (T : Finset E)
     (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : T.card = 3)
-    {a q : E} (ha : a ∈ T) (hq : q ∈ openSimplex (T.erase a))
+    {a q : E} (ha : a ∈ T) (hq : q ∈ Analysis.Convex.openSimplex (T.erase a))
     (hNspace : N.space = convexHull ℝ (T : Set E))
     (hqM : {q} ∈ (boundaryComplex 2 M).faces)
     (hfacet : convexHull ℝ ((T.erase a : Finset E) : Set E) ⊆

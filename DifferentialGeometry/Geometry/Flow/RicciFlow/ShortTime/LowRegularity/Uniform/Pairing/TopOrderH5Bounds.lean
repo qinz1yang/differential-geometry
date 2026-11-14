@@ -244,9 +244,9 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
   obtain ⟨hact2, hact3⟩ := hKcurv.bounds g hEq hjet
   obtain ⟨K0, K2, hK0, hK2, hself⟩ :=
     selfLowJetQBackground (I := I) (M := M) hDim g gBase
-  obtain ⟨C3, hC3, hjet3⟩ := hsJet_le (I := I) (M := M) g 2 3
-  obtain ⟨C4, hC4, hjet4⟩ := hsJet_le (I := I) (M := M) g 2 4
-  obtain ⟨Ch, hCh, hhs⟩ := hs_le_jet (I := I) (M := M) g 2 3
+  obtain ⟨C3, hC3, hjet3⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 2 3
+  obtain ⟨C4, hC4, hjet4⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 2 4
+  obtain ⟨Ch, hCh, hhs⟩ := Analysis.Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g 2 3
   let A3 : ℝ := (K0 3 + K2 3 * C3 ^ 2) * (1 + C4 ^ 2)
   let A2 : ℝ := (K0 2 + K2 2 * C3 ^ 2) * (1 + C3 ^ 2)
   let Jc3 : ℝ := covariantJetNormSq (I := I) (M := M) g 3

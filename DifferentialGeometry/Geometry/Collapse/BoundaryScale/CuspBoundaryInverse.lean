@@ -56,7 +56,7 @@ theorem CuspEmbedding.exists_partialDiffeomorph_cuspDomain (e : CuspEmbedding W 
      left_inv' := fun _ hx => e.injOn_cuspDomain.leftInvOn_invFunOn hx
      right_inv' := fun _ hy => invFunOn_eq hy
      open_source := isOpen_cuspDomain
-     open_target := e.isOpen_image_cuspDomain
+     open_target := e.isOpen_image_openness
      contMDiffOn_toFun := e.contMDiffOn.of_le (by exact_mod_cast Nat.le_add_left 1 K)
      contMDiffOn_invFun := e.contMDiffOn_invFunOn }, rfl, rfl, fun _ _ => rfl, fun _ _ => rfl⟩
 

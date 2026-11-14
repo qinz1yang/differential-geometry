@@ -66,8 +66,8 @@ theorem curvatureSquarePair_self_eq_bTensorDown [Fintype Idx]
     (R : Idx → Idx → Idx → Idx → Real) (P : SlotArray Idx)
     (hP : ∀ σ : ℕ → Idx, P σ = R (σ 0) (σ 1) (σ 2) (σ 3))
     (a b c d : Idx) :
-    curvatureSquarePair P P a b c d = bTensorDown R a b c d := by
-  unfold curvatureSquarePair bTensorDown
+    curvatureSquarePair P P a b c d = Geometry.Curvature.bTensorDown R a b c d := by
+  unfold curvatureSquarePair Geometry.Curvature.bTensorDown
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [Finset.mul_sum]
@@ -81,10 +81,10 @@ theorem curvatureReactionPair_self_eq [Fintype Idx]
     (hP : ∀ σ : ℕ → Idx, P σ = R (σ 0) (σ 1) (σ 2) (σ 3))
     (s : ℕ → Idx) :
     curvatureReactionPair P P s =
-      2 * (bTensorDown R (s 0) (s 1) (s 2) (s 3) -
-          bTensorDown R (s 0) (s 1) (s 3) (s 2) +
-          bTensorDown R (s 0) (s 2) (s 1) (s 3) -
-          bTensorDown R (s 0) (s 3) (s 1) (s 2)) := by
+      2 * (Geometry.Curvature.bTensorDown R (s 0) (s 1) (s 2) (s 3) -
+          Geometry.Curvature.bTensorDown R (s 0) (s 1) (s 3) (s 2) +
+          Geometry.Curvature.bTensorDown R (s 0) (s 2) (s 1) (s 3) -
+          Geometry.Curvature.bTensorDown R (s 0) (s 3) (s 1) (s 2)) := by
   unfold curvatureReactionPair
   rw [curvatureSquarePair_self_eq_bTensorDown R P hP,
     curvatureSquarePair_self_eq_bTensorDown R P hP,

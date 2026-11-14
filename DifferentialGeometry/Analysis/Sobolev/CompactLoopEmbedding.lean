@@ -118,7 +118,7 @@ theorem continuous_sobolevClass_of_smoothImmersion
       (fun d => ccTensorToHs g 0 sigma (scalarCc g (phi i d))) := by
     intro i
     obtain ⟨m, C, hC, hbound⟩ :=
-      AddCircle.exists_norm_sub_ccTensorToHs_le_iteratedDeriv g sigma
+      AddCircle.exists_norm_sub_sobolev_le_iteratedDeriv_sup g sigma
     apply continuous_of_ambientJet_bound (fun d y => e.map (map d y)) _ m C hC
     intro c d ε hε hcd
     apply hbound _ _ ε hε.le

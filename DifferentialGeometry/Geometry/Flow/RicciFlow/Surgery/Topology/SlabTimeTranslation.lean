@@ -40,7 +40,7 @@ def translatedFlow {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
     (a : ℝ) (D' : RealTimeInterval) :
     SolutionOn (I := ThreeModel) (M := P.Carrier) D' :=
-  (S.timeShift (-a)).cast D'
+  (S.timeShift (-a)).timeRestrict D'
 
 private theorem translatedFlow_metric_eq {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)

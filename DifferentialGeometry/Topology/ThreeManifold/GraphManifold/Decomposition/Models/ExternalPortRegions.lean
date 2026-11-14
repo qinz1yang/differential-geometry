@@ -85,7 +85,7 @@ theorem junctionRegion_eq :
   simp only [mem_compl_iff, Set.mem_ofPred_eq, not_or, not_lt]
 
 theorem relInt_junctionRegion_slim :
-    relInt (Decomposition.zeroCuspComplement extportZeroDomains extportCuspCores) extportSlim.union =
+    Topology.relInterior (Decomposition.zeroCuspComplement extportZeroDomains extportCuspCores) extportSlim.union =
       {x | 1 ≤ rad x ∧ rad x < 3 / 2} := by
   rw [junctionRegion_eq, slimUnion]
   apply Subset.antisymm

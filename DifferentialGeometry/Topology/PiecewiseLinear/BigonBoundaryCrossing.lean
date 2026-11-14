@@ -86,9 +86,9 @@ private theorem exists_preconnected_diskInterior {D : Set E} {q : (Fin 3 → ℝ
     ((hqc b hb).preimage_mem_nhdsWithin hO)
   obtain ⟨T, hT, hTeq⟩ := exists_isOpen_inter_image_eq_of_isCompact
     (Convexity.StdSimplex.isCompact_coordinateSet ℝ (Fin 3)) hqc hq.bijOn.injOn (Metric.isOpen_ball (x := b) (ε := r))
-  have hsub : Metric.ball b r ∩ openSimplex (stdVertices 1) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) :=
+  have hsub : Metric.ball b r ∩ Analysis.Convex.openSimplex (stdVertices 1) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) :=
     inter_subset_right.trans openSimplex_stdVertices_subset_stdSimplex
-  refine ⟨q '' (Metric.ball b r ∩ openSimplex (stdVertices 1)), ?_, ?_, ?_, T, hT, ?_, ?_⟩
+  refine ⟨q '' (Metric.ball b r ∩ Analysis.Convex.openSimplex (stdVertices 1)), ?_, ?_, ?_, T, hT, ?_, ?_⟩
   · rintro _ ⟨z, ⟨hzr, hzo⟩, rfl⟩
     exact hball ⟨hzr, openSimplex_stdVertices_subset_stdSimplex hzo⟩
   · rw [← hq.image_openSimplex_stdVertices]

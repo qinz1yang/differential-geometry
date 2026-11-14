@@ -36,7 +36,7 @@ theorem IsCombinatorialManifold.exists_annulus_complement_of_spanning_disk
         Disjoint R.space D ∧
         IsPLHomeomorphOn q₀ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₀ ∧
         IsPLHomeomorphOn q₁ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₁ ∧
-        D ⊆ q₀ '' openSimplex (stdVertices 1) ∧ D ⊆ q₁ '' openSimplex (stdVertices 1) ∧
+        D ⊆ q₀ '' Analysis.Convex.openSimplex (stdVertices 1) ∧ D ⊆ q₁ '' Analysis.Convex.openSimplex (stdVertices 1) ∧
         D₀ ∩ D₁ = D ∧
         D₀ = D ∪ ρ '' ((r '' stdSimplexBoundary 2) ×ˢ Icc (-1 : ℝ) 0) ∧
         D₁ = D ∪ ρ '' ((r '' stdSimplexBoundary 2) ×ˢ Icc (0 : ℝ) 1) ∧

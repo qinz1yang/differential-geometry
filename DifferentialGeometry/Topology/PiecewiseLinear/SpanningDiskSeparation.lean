@@ -75,10 +75,10 @@ theorem IsCombinatorialManifoldWithBoundary.exists_polyhedral_separator_of_spann
   have hDboundary : Disjoint D (boundaryComplex 3 L).space := by
     rw [← frontier_space_eq_boundaryComplex_space_of_finrank (n := 2) hdim L hL]
     exact disjoint_left.mpr fun x hx hxF => hxF.2 (hDAL (Or.inl hx))
-  have hD₁int : D ⊆ q₁ '' openSimplex (stdVertices 1) := by
+  have hD₁int : D ⊆ q₁ '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [hq₁.image_openSimplex_stdVertices]
     exact hD₁
-  have hD₂int : D ⊆ q₂ '' openSimplex (stdVertices 1) := by
+  have hD₂int : D ⊆ q₂ '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [hq₂.image_openSimplex_stdVertices]
     exact hD₂
   have hsplit := hL.exists_surface_split_preserving_separation hdim hH hT

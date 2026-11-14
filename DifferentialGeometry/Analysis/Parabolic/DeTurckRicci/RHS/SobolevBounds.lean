@@ -528,8 +528,8 @@ theorem deTurckRHS_lipschitz_sobolev_zero {ι : Type*}
   obtain ⟨B₀, hB₀, hraw₀⟩ := DifferentialGeometry.Analysis.Parabolic.deTurckRHS_raw_lipschitz (I := I) (M := M) gBase gSeq D hD
   obtain ⟨C₀, hC₀, hL2₀⟩ := l2_le_of_raw_sum
     (I := I) (M := M) gBase 2 3 (fun i => 2 + i) B₀ hB₀
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) gBase 2 0
-  obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) gBase 2 2
+  obtain ⟨Csp, hCsp, hsp⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) gBase 2 0
+  obtain ⟨Cin, hCin, hin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) gBase 2 2
   refine ⟨Csp * C₀ * Cin, mul_nonneg (mul_nonneg hCsp hC₀) hCin, ?_⟩
   intro k₁ k₂
   let U : SmoothCcTensor gBase 0 2 :=
@@ -737,7 +737,7 @@ theorem deTurckRHS_uniform_H1_bound {ι : Type*}
     (I := I) (M := M) gBase 0 3
     (fun k => covGrad (I := I) (M := M) gBase 0 2 (S k))
     B₁ hB₁ hraw1
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) gBase 2 1
+  obtain ⟨Csp, hCsp, hsp⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) gBase 2 1
   refine ⟨Csp * (C₀ + C₁), mul_nonneg hCsp (add_nonneg hC₀ hC₁), fun k => ?_⟩
   have hsum : ∑ j ∈ Finset.range (1 + 1),
         ‖iteratedCovGrad (I := I) gBase 0 2 j (S k)‖ =
@@ -774,8 +774,8 @@ theorem deTurckRHS_lipschitz_sobolev_one {ι : Type*}
     (I := I) (M := M) gBase 2 3 (fun i => 2 + i) B₀ hB₀
   obtain ⟨C₁, hC₁, hL2₁⟩ := l2_le_of_raw_sum
     (I := I) (M := M) gBase 3 4 (fun i => 2 + i) B₁ hB₁
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) gBase 2 1
-  obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) gBase 2 3
+  obtain ⟨Csp, hCsp, hsp⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) gBase 2 1
+  obtain ⟨Cin, hCin, hin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) gBase 2 3
   refine ⟨Csp * (C₀ + C₁) * Cin,
     mul_nonneg (mul_nonneg hCsp (add_nonneg hC₀ hC₁)) hCin, ?_⟩
   intro k₁ k₂

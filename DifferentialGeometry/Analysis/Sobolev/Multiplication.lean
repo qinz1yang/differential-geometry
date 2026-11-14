@@ -34,8 +34,8 @@ theorem exists_norm_pointwiseMul_le_mul_norm
         C * ‖ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) S‖ *
           ‖ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) T‖ := by
   obtain ⟨K, hK, hKle⟩ := operatorFieldComposition_jet_mul (I := I) (M := M) g 0 0 0
-  obtain ⟨Cin, hCin, hCinle⟩ := hsJet_le (I := I) (M := M) g 0 n
-  obtain ⟨Cout, hCout, hCoutle⟩ := hs_le_jet (I := I) (M := M) g 0 n
+  obtain ⟨Cin, hCin, hCinle⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 0 n
+  obtain ⟨Cout, hCout, hCoutle⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g 0 n
   refine ⟨Cout * (n + 1) * Real.sqrt (K n) * Cin ^ 2, by positivity, ?_⟩
   intro S T
   let N (U : SmoothCcTensor g 0 0) : ℝ := ‖ccTensorToHs (I := I) (M := M) g 0 (n : ℝ) U‖

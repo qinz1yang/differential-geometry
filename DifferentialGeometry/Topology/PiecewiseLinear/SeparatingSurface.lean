@@ -34,7 +34,7 @@ theorem exists_isCombinatorialManifoldWithBoundary_neighborhood {n : ℕ}
     simplexComplex_space T hT (Finset.card_pos.mp (by omega))
   have hKball : IsPLBall (n + 1) K.space := hKspace.symm ▸
     isPLBall_convexHull_of_affineIndependent T hT hTcard
-  have hint : interior K.space = openSimplex T := by
+  have hint : interior K.space = Analysis.Convex.openSimplex T := by
     rw [hKspace, interior_convexHull_eq_openSimplex hT (by omega)]
   have hCK : C ⊆ interior K.space := hCT.trans hint.symm.subset
   obtain ⟨R, N, -, hRfin, hNR, hN, hNU, hnhds⟩ :=

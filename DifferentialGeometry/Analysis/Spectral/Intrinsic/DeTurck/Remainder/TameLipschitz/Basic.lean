@@ -819,26 +819,26 @@ private theorem lieCorrectionZeroWindow_vectorBundle_bounds (g₀ : SmoothRieman
       (fun q' hq' => hKWin q' (le_trans hq' hq))
       (fun q' hq' => hivWin q' (le_trans hq' hq))) (le_of_eq (by rw [hKin_def]))
   have htr0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
-      ((lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation).toSection x) ≤ Λdt2 :=
+      ((lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation).toSection x) ≤ Λdt2 :=
     (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) lieCorrectionZeroVectorBundleTracePermutation Λdt2
+      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation Λdt2
       (fun q => Kdt2 q * Win) i hdt20 hdt2Win).1
   have htrWin : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 4 2 q'
-          (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation)‖ ^ 2 ≤ Kdt2 q * Win :=
+          (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)‖ ^ 2 ≤ Kdt2 q * Win :=
     fun q hq => (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) lieCorrectionZeroVectorBundleTracePermutation Λdt2
+      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation Λdt2
       (fun q' => Kdt2 q' * Win) i hdt20 hdt2Win).2 q hq
   have hout0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation)
+        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4
           (slotExtendIter (I := I) (M := M) g₀ 0 3 1
             (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
           (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀))).toSection x) ≤ Λdt2 * Λin :=
     lieCorrectionZeroWindow_composition_sup (I := I) (M := M) g₀ 2 4 2
-      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation)
+      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4
         (slotExtendIter (I := I) (M := M) g₀ 0 3 1 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
         (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀)) Λdt2 Λin hΛdt2_nn htr0 hin0
@@ -846,14 +846,14 @@ private theorem lieCorrectionZeroWindow_vectorBundle_bounds (g₀ : SmoothRieman
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 2 2 q'
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-            (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation)
+            (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
             (ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4
               (slotExtendIter (I := I) (M := M) g₀ 0 3 1
                 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
               (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀)))‖ ^ 2 ≤ Kout q * Win := by
     intro q hq
     refine le_trans (operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 4 2 q Win hWin1
-      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation)
+      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4
         (slotExtendIter (I := I) (M := M) g₀ 0 3 1 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
         (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀))
@@ -861,7 +861,7 @@ private theorem lieCorrectionZeroWindow_vectorBundle_bounds (g₀ : SmoothRieman
       (fun q' hq' => htrWin q' (le_trans hq' hq))
       (fun q' hq' => hinWin q' (le_trans hq' hq))) (le_of_eq (by rw [hKout_def]))
   obtain ⟨-, hsL2⟩ := lieCorrectionZero_smul_bounds (I := I) (M := M) g₀ 2 2 (2 : ℝ)
-    (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation)
+    (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4
         (slotExtendIter (I := I) (M := M) g₀ 0 3 1 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
         (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀)))
@@ -1261,16 +1261,16 @@ private theorem exists_lieDerivativeRiemannCoeff_coeffJetEnvelope (g₀ : Smooth
     fun q hq => le_trans (hdt2K q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKdt2_nn q))
   have htr0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
-      ((lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2).toSection x) ≤ Λdt2 :=
+      ((lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks).toSection x) ≤ Λdt2 :=
     (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) lieCorrectionZeroRiemPerm2 Λdt2
+      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) Spectral.ricciQuadraticPermutationSwapBlocks Λdt2
       (fun q => Kdt2 q * Win) i hdt20 hdt2Win).1
   have htrWin : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 4 2 q'
-          (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)‖ ^ 2 ≤ Kdt2 q * Win :=
+          (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks)‖ ^ 2 ≤ Kdt2 q * Win :=
     fun q hq => (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) lieCorrectionZeroRiemPerm2 Λdt2
+      (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) Spectral.ricciQuadraticPermutationSwapBlocks Λdt2
       (fun q' => Kdt2 q' * Win) i hdt20 hdt2Win).2 q hq
   have hFrrWin : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
@@ -1281,40 +1281,40 @@ private theorem exists_lieDerivativeRiemannCoeff_coeffJetEnvelope (g₀ : Smooth
       ∑ q ∈ Finset.range (i + 1),
         ‖iteratedCovGrad (I := I) g₀ 2 2 q
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-            (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+            (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks)
             (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀))‖ ^ 2 ≤
       (∑ q ∈ Finset.range (i + 1),
         diagonalGridGrowthFactor (E := E) q * (C2 q * (Λrr * Kdt2 q + Λdt2 * Frr q))) * Win :=
     operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 4 2 i Win hWin1
-      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks)
       (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)
       C2 hC2_nn hC2 Λdt2 Λrr Kdt2 Frr hΛdt2_nn hΛrr_nn htr0 hΛrr htrWin hFrrWin
   have hcompWin' : ∀ q : ℕ, q ≤ i →
       ∑ q' ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 2 2 q'
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-            (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+            (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks)
             (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀))‖ ^ 2 ≤
       (∑ q' ∈ Finset.range (q + 1),
         diagonalGridGrowthFactor (E := E) q' * (C2 q' * (Λrr * Kdt2 q' + Λdt2 * Frr q'))) *
           Win := by
     intro q hq
     exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 4 2 q Win hWin1
-      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks)
       (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)
       C2 hC2_nn hC2 Λdt2 Λrr Kdt2 Frr hΛdt2_nn hΛrr_nn htr0 hΛrr
       (fun q' hq' => htrWin q' (le_trans hq' hq))
       (fun q' hq' => hFrrWin q' (le_trans hq' hq))
   have hcomp0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks)
         (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)).toSection x) ≤ Λdt2 * Λrr :=
     lieCorrectionZeroWindow_composition_sup (I := I) (M := M) g₀ 2 4 2
-      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks)
       (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀) Λdt2 Λrr hΛdt2_nn htr0 hΛrr
   obtain ⟨-, hsL2⟩ := lieCorrectionZero_smul_bounds (I := I) (M := M) g₀ 2 2 (-1 : ℝ)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks)
       (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀))
     (Λdt2 * Λrr)
     (fun q => (∑ q' ∈ Finset.range (q + 1),

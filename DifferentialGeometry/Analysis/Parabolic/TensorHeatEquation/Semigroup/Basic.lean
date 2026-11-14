@@ -41,7 +41,7 @@ abbrev TensorEigenIdx (g : SmoothRiemannianMetric I M) (r s : ℕ) : Type _ :=
 noncomputable abbrev TensorEigenIdx.lambda
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (i : TensorEigenIdx (I := I) (M := M) g r s) : ℝ :=
-  tensorLaplacianEigenvalueOf i.fst.val
+  Laplacian.laplacianEigenvalueOf i.fst.val
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor_lambda_nonneg

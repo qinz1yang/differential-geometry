@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModels
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -22,7 +23,7 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
 theorem faceModel_cusp (R : CutRows A D) (cov : CutCoverFacts A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (b : Fin n) {x₀ : W.Carrier} (hx₀ : x₀ ∈ cuspFront A.cusp b) (hM : x₀ ∈ D.M₂) :
     ∃ O : Set W.Carrier, IsOpen O ∧ x₀ ∈ O ∧ O ⊆ (A.cusp.near b : Set W.Carrier) ∧
       (∀ x ∈ O, x ∈ D.M₂ ↔ 0 ≤ A.cusp.cuspFn b x) ∧
@@ -36,7 +37,7 @@ theorem faceModel_cusp (R : CutRows A D) (cov : CutCoverFacts A D)
   have hx₀r : x₀ ∈ range (A.cusp.piece b).map := by
     obtain ⟨t, rfl⟩ := hx₀
     exact ⟨_, rfl⟩
-  have hM' : x₀ ∈ zeroCuspComplement A.zero A.cusp \ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet := hM
+  have hM' : x₀ ∈ zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet := hM
   have hnosl : x₀ ∉ D.slimSet := fun hs =>
     hM'.2 (hKR (cuspFrontFace A.zero A.cusp b)
       ⟨by rw [neighbourSet_cuspFrontFace]; exact hx₀, hs⟩)
@@ -59,10 +60,10 @@ theorem faceModel_cusp (R : CutRows A D) (cov : CutCoverFacts A D)
   · intro x hx
     obtain ⟨⟨⟨hxsl, hxZ⟩, hxCo⟩, hxn'⟩ := hx
     have hxint : x ∈ W.interior := A.cusp.near_interior b hxn'
-    have hxrel : x ∉ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet := fun h =>
+    have hxrel : x ∉ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet := fun h =>
       hxsl (relInt_subset_right h)
     have hM2 : x ∈ D.M₂ ↔ x ∈ zeroCuspComplement A.zero A.cusp := by
-      change x ∈ zeroCuspComplement A.zero A.cusp \ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet ↔ _
+      change x ∈ zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet ↔ _
       exact ⟨fun h => h.1, fun h => ⟨h, hxrel⟩⟩
     have hint1 : x ∈ interior ((⋃ i, range (A.zero.piece i).map) ∪
         ⋃ b', range (A.cusp.piece b').map) ↔ x ∈ interior (range (A.cusp.piece b).map) := by
@@ -115,7 +116,7 @@ theorem faceModel_cusp (R : CutRows A D) (cov : CutCoverFacts A D)
 theorem exists_faceModel_of_neighbourSet (R : CutRows A D) (cov : CutCoverFacts A D)
     (F : JunctionFaceFacts A D R)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (Fl : R.slimPieces.ResidualFace) {x₀ : W.Carrier} (hx₀ : x₀ ∈ R.slimPieces.residualSet Fl) :
     ∃ O : Set W.Carrier, IsOpen O ∧ x₀ ∈ O ∧ O ⊆ (R.slimPieces.residualNear Fl : Set W.Carrier) ∧
       (∀ x ∈ O, x ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn Fl x) ∧

@@ -50,7 +50,7 @@ theorem faces_cases_of_simplicialMap_eq_of_guard
     (htri : ∀ σ ∈ R.faces, σ.card = 3 → ¬σ ⊆ Bv)
     {σ₁ σ₂ : Finset (EuclideanSpace ℝ (Fin 2))} (hσ₁ : σ₁ ∈ R.faces) (hσ₂ : σ₂ ∈ R.faces)
     (hfr₁ : ∀ v ∈ σ₁, v ∉ Ac.space) (hfr₂ : ∀ v ∈ σ₂, v ∉ Ac.space)
-    {x₁ x₂ : EuclideanSpace ℝ (Fin 2)} (hx₁ : x₁ ∈ openSimplex σ₁) (hx₂ : x₂ ∈ openSimplex σ₂)
+    {x₁ x₂ : EuclideanSpace ℝ (Fin 2)} (hx₁ : x₁ ∈ Analysis.Convex.openSimplex σ₁) (hx₂ : x₂ ∈ Analysis.Convex.openSimplex σ₂)
     (hne : x₁ ≠ x₂) (heq : simplicialMap R φ x₁ = simplicialMap R φ x₂) :
     (σ₁.card = 3 ∧ σ₂.card = 3 ∧ (σ₁ ∩ σ₂).card ≤ 1) ∨
       (σ₁.card = 2 ∧ σ₂.card = 3 ∧ Disjoint σ₁ σ₂) ∨
@@ -146,7 +146,7 @@ theorem not_subset_boundary_of_card_eq_three_of_eqOn_affineMap (D : SingularTwoC
     have hAv : ec (D v) = A v := hA (subset_convexHull ℝ _ hv)
     rw [hAv] at h0
     exact h0
-  have hint : interior (convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2)))) = openSimplex σ :=
+  have hint : interior (convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2)))) = Analysis.Convex.openSimplex σ :=
     interior_convexHull_eq_openSimplex (R.indep hσ) (by rw [h3, finrank_euclideanSpace_fin])
   have hc := centroid_mem_openSimplex (R.nonempty_of_mem_faces hσ)
   rw [← hint] at hc
@@ -416,13 +416,13 @@ theorem exists_wallSystemCells_of_generic_crossing (D : SingularTwoCell M) {BdM 
   obtain ⟨σ₁, hσ₁, h3₁, hx₁i⟩ := hint3 x₁ ⟨hx₁S, hgx₁⟩
   obtain ⟨σ₂, hσ₂, h3₂, hx₂i⟩ := hint3 x₂ ⟨hx₂S, hgx₂⟩
   have hint₁ : interior (convexHull ℝ (σ₁ : Set (EuclideanSpace ℝ (Fin 2)))) =
-      openSimplex σ₁ :=
+      Analysis.Convex.openSimplex σ₁ :=
     interior_convexHull_eq_openSimplex (R.indep hσ₁) (by rw [h3₁, finrank_euclideanSpace_fin])
   have hint₂ : interior (convexHull ℝ (σ₂ : Set (EuclideanSpace ℝ (Fin 2)))) =
-      openSimplex σ₂ :=
+      Analysis.Convex.openSimplex σ₂ :=
     interior_convexHull_eq_openSimplex (R.indep hσ₂) (by rw [h3₂, finrank_euclideanSpace_fin])
-  have hx₁o : x₁ ∈ openSimplex σ₁ := hint₁ ▸ hx₁i
-  have hx₂o : x₂ ∈ openSimplex σ₂ := hint₂ ▸ hx₂i
+  have hx₁o : x₁ ∈ Analysis.Convex.openSimplex σ₁ := hint₁ ▸ hx₁i
+  have hx₂o : x₂ ∈ Analysis.Convex.openSimplex σ₂ := hint₂ ▸ hx₂i
   have hRx₁ : x₁ ∈ Rc.space :=
     hsub.space_eq ▸ R.convexHull_subset_space hσ₁ (interior_subset hx₁i)
   have hRx₂ : x₂ ∈ Rc.space :=
@@ -575,8 +575,8 @@ theorem exists_wallSystemCells_of_generic_crossing (D : SingularTwoCell M) {BdM 
     have hg₂ : regionGluedMap D ec R φ Rc (x₂ + t • e₂) = ec.symm (z + t • d) := by
       rw [regionGluedMap_of_mem D ec R φ hR₂, hA₂ (interior_subset h₂), hAx hA₂x he₂ t]
     refine ⟨x₁ + t • e₁, hRdom hR₁, x₂ + t • e₂, hRdom hR₂, fun heq => hσne ?_, hg₁, hg₂⟩
-    have ho₁ : x₁ + t • e₁ ∈ openSimplex σ₁ := hint₁ ▸ h₁
-    have ho₂ : x₁ + t • e₁ ∈ openSimplex σ₂ := by
+    have ho₁ : x₁ + t • e₁ ∈ Analysis.Convex.openSimplex σ₁ := hint₁ ▸ h₁
+    have ho₂ : x₁ + t • e₁ ∈ Analysis.Convex.openSimplex σ₂ := by
       rw [heq, ← hint₂]
       exact h₂
     exact Finset.Subset.antisymm

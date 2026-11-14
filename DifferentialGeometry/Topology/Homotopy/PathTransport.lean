@@ -212,7 +212,7 @@ private theorem integralHomologyMap_homotopic' {Y : Type u} [TopologicalSpace Y]
   obtain ⟨H⟩ := h
   exact @TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor (ModuleCat.{u} ℤ)
       _ _ _ (TopCat.of X) (TopCat.of Y) (TopCat.ofHom f) (TopCat.ofHom g) _ H
-        integralCoefficients n
+        SingularPair.integerCoefficients n
 
 private theorem hurewiczCubeClass_transport (p : Path x y) (c : GenLoop (Fin 3) X x) :
     hurewiczCubeClass (Topology.genLoopTransport 2 p c) = hurewiczCubeClass c := by

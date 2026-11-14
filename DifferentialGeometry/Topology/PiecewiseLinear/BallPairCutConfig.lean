@@ -48,7 +48,7 @@ theorem sum_quadruple_insert [DecidableEq E] {M : Type*} [AddCommMonoid M] {a b 
 theorem mem_openSimplex_triple [DecidableEq E] {a b c x : E} (hab : a ≠ b) (hac : a ≠ c)
     (hbc : b ≠ c) {w₁ w₂ w₃ : ℝ} (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w₃)
     (hsum : w₁ + w₂ + w₃ = 1) (hx : w₁ • a + w₂ • b + w₃ • c = x) :
-    x ∈ openSimplex ({a, b, c} : Finset E) := by
+    x ∈ Analysis.Convex.openSimplex ({a, b, c} : Finset E) := by
   obtain ⟨w, wa, wb, wc⟩ : ∃ w : E → ℝ, w a = w₁ ∧ w b = w₂ ∧ w c = w₃ :=
     ⟨fun v => if v = a then w₁ else if v = b then w₂ else w₃, by simp,
       by simp [Ne.symm hab], by simp [Ne.symm hac, Ne.symm hbc]⟩
@@ -70,7 +70,7 @@ theorem mem_openSimplex_quadruple [DecidableEq E] {a b c e x : E} (hab : a ≠ b
     (hae : a ≠ e) (hbc : b ≠ c) (hbe : b ≠ e) (hce : c ≠ e)
     {w₁ w₂ w₃ w₄ : ℝ} (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w₃) (h₄ : 0 < w₄)
     (hsum : w₁ + w₂ + w₃ + w₄ = 1) (hx : w₁ • a + w₂ • b + w₃ • c + w₄ • e = x) :
-    x ∈ openSimplex ({a, b, c, e} : Finset E) := by
+    x ∈ Analysis.Convex.openSimplex ({a, b, c, e} : Finset E) := by
   obtain ⟨w, wa, wb, wc, we⟩ : ∃ w : E → ℝ, w a = w₁ ∧ w b = w₂ ∧ w c = w₃ ∧ w e = w₄ :=
     ⟨fun v => if v = a then w₁ else if v = b then w₂ else if v = c then w₃ else w₄, by simp,
       by simp [Ne.symm hab], by simp [Ne.symm hac, Ne.symm hbc],
@@ -92,7 +92,7 @@ theorem mem_openSimplex_quadruple [DecidableEq E] {a b c e x : E} (hab : a ≠ b
 
 theorem coneSet_simplexBoundary_space {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : 2 ≤ T.card) {p : E}
-    (hp : p ∈ openSimplex T) :
+    (hp : p ∈ Analysis.Convex.openSimplex T) :
     coneSet p (simplexBoundary T hT).space = convexHull ℝ (T : Set E) := by
   classical
   rw [← coneComplex_space_eq_coneSet (isConeBase_simplexBoundary hT hcard hp),
@@ -199,18 +199,18 @@ theorem exists_cutModel_data [FiniteDimensional ℝ E] (hn : Module.finrank ℝ 
     affineIndependent_insert_midpoint_inner hT hm hcmF hdmF
   have hFm : AffineIndependent ℝ ((↑) : ↥({m, A, B} : Finset E) → E) :=
     affineIndependent_of_subset hT (Finset.subset_insert c _)
-  have hz : z ∈ openSimplex ({m, A, B} : Finset E) :=
+  have hz : z ∈ Analysis.Convex.openSimplex ({m, A, B} : Finset E) :=
     mem_openSimplex_triple hmA hmB hAB (w₁ := 1 / 3) (w₂ := 1 / 3) (w₃ := 1 / 3) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num) (by rw [hzdef]; module)
-  have hp₁ : p ∈ openSimplex ({c, m, A, B} : Finset E) :=
+  have hp₁ : p ∈ Analysis.Convex.openSimplex ({c, m, A, B} : Finset E) :=
     mem_openSimplex_quadruple hcm hcA hcB hmA hmB hAB (w₁ := (10 : ℝ)⁻¹) (w₂ := (6 : ℝ)⁻¹)
       (w₃ := 11 / 30) (w₄ := 11 / 30) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by rw [hpdef])
-  have hp : p ∈ openSimplex ({c, d, A, B} : Finset E) :=
+  have hp : p ∈ Analysis.Convex.openSimplex ({c, d, A, B} : Finset E) :=
     mem_openSimplex_quadruple hcd hcA hcB hdA hdB hAB (w₁ := 11 / 60) (w₂ := 1 / 12)
       (w₃ := 11 / 30) (w₄ := 11 / 30) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by rw [hd, hpdef]; module)
-  have hq : q ∈ openSimplex ({d, m, A, B} : Finset E) :=
+  have hq : q ∈ Analysis.Convex.openSimplex ({d, m, A, B} : Finset E) :=
     mem_openSimplex_quadruple hdm hdA hdB hmA hmB hAB (w₁ := 1 / 2) (w₂ := 1 / 6)
       (w₃ := 1 / 6) (w₄ := 1 / 6) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by rw [hqdef, hzdef]; module)

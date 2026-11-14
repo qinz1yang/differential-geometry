@@ -42,8 +42,8 @@ theorem operator_field_application_h1_h2_to_h1_bound
   classical
   obtain ⟨K, hK, hKle⟩ :=
     DifferentialGeometry.Analysis.Sobolev.exists_sobolev_norm_comp_le_of_h1_h2 (I := I) (M := M) hDim g 0 r c
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) g c 1
-  obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) g r 2
+  obtain ⟨Csp, hCsp, hsp⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c 1
+  obtain ⟨Cin, hCin, hin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g r 2
   refine ⟨Csp * Real.sqrt 2 * K * Cin, by positivity, ?_⟩
   intro Φ U A hA hΦjet
   rw [← show ((2 : ℕ) : ℝ) = (2 : ℝ) by norm_num,

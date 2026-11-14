@@ -39,7 +39,7 @@ private theorem iteratedCovGrad2_jet_le
               (iteratedCovGrad (I := I) g 0 s 2 U)‖ ≤
           C m * ‖ccTensorToHs (I := I) (M := M) g s (m : ℝ) U‖ := by
   classical
-  choose C hC hjet using fun m : ℕ => hsJet_le (I := I) (M := M) g s m
+  choose C hC hjet using fun m : ℕ => Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s m
   refine ⟨C, hC, ?_⟩
   intro n m hnm U
   refine le_trans ?_ (hjet m U)
@@ -82,7 +82,7 @@ theorem operatorFieldApplication_split_env
           C k * (A * ‖ccTensorToHs (I := I) (M := M) g s ((k + 3 : ℕ) : ℝ) U‖ +
             B * Λ) := by
   classical
-  choose Csp hCsp hsp using fun k : ℕ => hs_le_jet (I := I) (M := M) g c (k + 1)
+  choose Csp hCsp hsp using fun k : ℕ => Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c (k + 1)
   obtain ⟨Cin, hCin, hin⟩ := iteratedCovGrad2_jet_le (I := I) (M := M) g s
   choose Cg hCg hgrid using fun j : ℕ =>
     exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le

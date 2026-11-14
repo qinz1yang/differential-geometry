@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem nonempty_of_mem_openSimplex {s : Finset E} {p : E} (hp : p ∈ openSimplex s) :
+theorem nonempty_of_mem_openSimplex {s : Finset E} {p : E} (hp : p ∈ Analysis.Convex.openSimplex s) :
     s.Nonempty := by
   by_contra h
   rw [Finset.not_nonempty_iff_eq_empty] at h
@@ -76,14 +76,14 @@ variable {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
 include hT
 
 theorem weights_pos_of_mem_openSimplex_of_subset {σ₀ : Finset E} (hσ₀T : σ₀ ⊆ T) {p : E}
-    (hp : p ∈ openSimplex σ₀) {v : E} (hv : v ∈ σ₀) : 0 < weights T p v := by
+    (hp : p ∈ Analysis.Convex.openSimplex σ₀) {v : E} (hv : v ∈ σ₀) : 0 < weights T p v := by
   have hpσ : p ∈ convexHull ℝ (σ₀ : Set E) := openSimplex_subset_convexHull _ hp
   have hpos := (mem_openSimplex_self_iff (affineIndependent_of_subset hT hσ₀T) hpσ).mp hp v hv
   rwa [← weights_eq_of_subset_of_mem hT hσ₀T hpσ hv] at hpos
 
 theorem exists_mem_convexHull_insert_erase_of_mem_openSimplex [DecidableEq E] {σ₀ : Finset E}
     (hσ₀T : σ₀ ⊆ T)
-    {p : E} (hp : p ∈ openSimplex σ₀) {x : E} (hx : x ∈ convexHull ℝ (T : Set E)) :
+    {p : E} (hp : p ∈ Analysis.Convex.openSimplex σ₀) {x : E} (hx : x ∈ convexHull ℝ (T : Set E)) :
     ∃ v ∈ σ₀, x ∈ convexHull ℝ ((insert p (T.erase v) : Finset E) : Set E) := by
   have hpσ : p ∈ convexHull ℝ (σ₀ : Set E) := openSimplex_subset_convexHull _ hp
   have hpT : p ∈ convexHull ℝ (T : Set E) := convexHull_mono (Finset.coe_subset.mpr hσ₀T) hpσ
@@ -146,7 +146,7 @@ theorem exists_mem_convexHull_insert_erase_of_mem_openSimplex [DecidableEq E] {�
 
 theorem affineIndependent_insert_of_not_subset [DecidableEq E] {σ₀ : Finset E} (hσ₀T : σ₀ ⊆ T)
     {p : E}
-    (hp : p ∈ openSimplex σ₀) {s : Finset E} (hsT : s ⊆ T) (hs : ¬ σ₀ ⊆ s) :
+    (hp : p ∈ Analysis.Convex.openSimplex σ₀) {s : Finset E} (hsT : s ⊆ T) (hs : ¬ σ₀ ⊆ s) :
     AffineIndependent ℝ ((↑) : {x // x ∈ (insert p s : Finset E)} → E) := by
   obtain ⟨v, hvσ, hvs⟩ := Finset.not_subset.mp hs
   have hpT : p ∈ convexHull ℝ (T : Set E) :=
@@ -170,7 +170,7 @@ theorem affineIndependent_insert_of_not_subset [DecidableEq E] {σ₀ : Finset E
   exact hpos.ne' h
 
 variable {A : Finset (Finset E)} {σ₀ : Finset E} (hσ₀ : σ₀ ∈ A) (hσ₀T : σ₀ ⊆ T) {p : E}
-  (hp : p ∈ openSimplex σ₀)
+  (hp : p ∈ Analysis.Convex.openSimplex σ₀)
 
 include hσ₀ hσ₀T
 

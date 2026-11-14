@@ -25,7 +25,8 @@ open DifferentialGeometry.Analysis.Sobolev
   (iteratedCovGrad iteratedCovGrad_succ iteratedCovGrad_zero)
 open DifferentialGeometry.Analysis.Elliptic
   (exists_iteratedCovGrad_pointwiseTensorCurv_l2Norm_le)
-open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldComposition_zero_eq_operatorFieldApply ccTensorToHs cc_h1_jet_sq deTurckMetricPrincipalDefectTotal hsJet_le iteratedCovGrad_comp_norm norm_ccHs_eq_smoothHs oneMinusConnLapSmooth one_minus_connection_laplacian_squared_pairing_h3_h1_bound smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap)
+open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldComposition_zero_eq_operatorFieldApply ccTensorToHs cc_h1_jet_sq deTurckMetricPrincipalDefectTotal iteratedCovGrad_comp_norm norm_ccHs_eq_smoothHs oneMinusConnLapSmooth one_minus_connection_laplacian_squared_pairing_h3_h1_bound smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap)
+open DifferentialGeometry.Analysis.Spectral (iteratedCovGrad_sum_le_spectralNorm)
 open DifferentialGeometry.Analysis.Sobolev (h1_norm_sq_jet)
 
 open DifferentialGeometry.Geometry.Curvature (pointwiseTensorCurv)
@@ -55,7 +56,7 @@ private theorem defect_arg_h1_fixed
   obtain ⟨K3, hK3, hcurv3⟩ :=
     exists_iteratedCovGrad_pointwiseTensorCurv_l2Norm_le
       (I := I) (M := M) g 3
-  obtain ⟨CJ, hCJ, hjet3⟩ := hsJet_le (I := I) (M := M) g 2 3
+  obtain ⟨CJ, hCJ, hjet3⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 2 3
   let K : ℝ := K2 1 + K2 2 + K3 0 + K3 1
   let C : ℝ := K * CJ
   have hK : 0 ≤ K := by

@@ -23,7 +23,7 @@ noncomputable def carrierFace (K : Geometry.SimplicialComplex ℝ E) (x : E) : F
   if h : x ∈ K.space then Classical.choose (exists_face_mem_openSimplex K h) else ∅
 
 theorem carrierFace_spec {K : Geometry.SimplicialComplex ℝ E} {x : E} (hx : x ∈ K.space) :
-    carrierFace K x ∈ K.faces ∧ x ∈ openSimplex (carrierFace K x) := by
+    carrierFace K x ∈ K.faces ∧ x ∈ Analysis.Convex.openSimplex (carrierFace K x) := by
   rw [carrierFace, dite_eq_left hx]
   exact Classical.choose_spec (exists_face_mem_openSimplex K hx)
 
@@ -32,7 +32,7 @@ theorem carrierFace_mem {K : Geometry.SimplicialComplex ℝ E} {x : E} (hx : x �
   (carrierFace_spec hx).1
 
 theorem mem_openSimplex_carrierFace {K : Geometry.SimplicialComplex ℝ E} {x : E}
-    (hx : x ∈ K.space) : x ∈ openSimplex (carrierFace K x) :=
+    (hx : x ∈ K.space) : x ∈ Analysis.Convex.openSimplex (carrierFace K x) :=
   (carrierFace_spec hx).2
 
 theorem mem_convexHull_carrierFace {K : Geometry.SimplicialComplex ℝ E} {x : E}

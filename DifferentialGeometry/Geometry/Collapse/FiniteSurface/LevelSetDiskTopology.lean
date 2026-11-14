@@ -55,29 +55,29 @@ theorem exists_homeomorph_level_of_hittingTime {Φ : ℝ → X → X}
     (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) {η : X → ℝ} (hη : Continuous η) {U : Set X}
     (hU : IsOpen U) {κ a b : ℝ} (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)
     (hrate : ∀ x t, 0 ≤ t → (∀ s ∈ Icc 0 t, Φ s x ∈ U) → η x + κ * t ≤ η (Φ t x))
-    (hcont : ContinuousOn (fun p : X × ℝ => hittingTime Φ η p.1 p.2) ((η ⁻¹' Icc a b) ×ˢ Icc a b))
+    (hcont : ContinuousOn (fun p : X × ℝ => Flow.FlowBand.hittingTime Φ η p.1 p.2) ((η ⁻¹' Icc a b) ×ˢ Icc a b))
     {s s' : ℝ} (hs : s ∈ Icc a b) (hs' : s' ∈ Icc a b) :
     ∃ h : {x : X // η x = s} ≃ₜ {x : X // η x = s'},
-      ∀ x, (h x : X) = Φ (hittingTime Φ η x s') x := by
+      ∀ x, (h x : X) = Φ (Flow.FlowBand.hittingTime Φ η x s') x := by
   have hmap : ∀ {t t' : ℝ}, t ∈ Icc a b → t' ∈ Icc a b → ∀ x : {x : X // η x = t},
-      η (Φ (hittingTime Φ η x t') x) = t' := fun ht ht' x =>
+      η (Φ (Flow.FlowBand.hittingTime Φ η x t') x) = t' := fun ht ht' x =>
     (hittingTime_spec hΦ hΦ0 hΦadd hη hU hκ hbandU hrate (by rw [x.2]; exact ht) ht').1
   have hcont' : ∀ {t t' : ℝ}, t ∈ Icc a b → t' ∈ Icc a b →
-      Continuous (fun x : {x : X // η x = t} => Φ (hittingTime Φ η x t') x) := by
+      Continuous (fun x : {x : X // η x = t} => Φ (Flow.FlowBand.hittingTime Φ η x t') x) := by
     intro t t' ht ht'
-    have h1 : Continuous (fun x : {x : X // η x = t} => hittingTime Φ η x t') :=
+    have h1 : Continuous (fun x : {x : X // η x = t} => Flow.FlowBand.hittingTime Φ η x t') :=
       hcont.comp_continuous (continuous_subtype_val.prodMk continuous_const)
         fun x => ⟨by change η x ∈ Icc a b; rw [x.2]; exact ht, ht'⟩
     exact hΦ.comp (h1.prodMk continuous_subtype_val)
   have hinv : ∀ {t t' : ℝ}, t ∈ Icc a b → t' ∈ Icc a b → ∀ x : {x : X // η x = t},
-      Φ (hittingTime Φ η (Φ (hittingTime Φ η x t') x) t) (Φ (hittingTime Φ η x t') x) = x := by
+      Φ (Flow.FlowBand.hittingTime Φ η (Φ (Flow.FlowBand.hittingTime Φ η x t') x) t) (Φ (Flow.FlowBand.hittingTime Φ η x t') x) = x := by
     intro t t' ht ht' x
     have h := hittingTime_flow_hittingTime hΦ hΦ0 hΦadd hη hU hκ hbandU hrate
       (by rw [x.2]; exact ht) ht'
     rw [x.2] at h
     rw [h, flow_neg_apply_flow hΦ0 hΦadd]
-  refine ⟨{ toFun := fun x => ⟨Φ (hittingTime Φ η x s') x, hmap hs hs' x⟩
-            invFun := fun y => ⟨Φ (hittingTime Φ η y s) y, hmap hs' hs y⟩
+  refine ⟨{ toFun := fun x => ⟨Φ (Flow.FlowBand.hittingTime Φ η x s') x, hmap hs hs' x⟩
+            invFun := fun y => ⟨Φ (Flow.FlowBand.hittingTime Φ η y s) y, hmap hs' hs y⟩
             left_inv := fun x => Subtype.ext (hinv hs hs' x)
             right_inv := fun y => Subtype.ext (hinv hs' hs y)
             continuous_toFun := (hcont' hs hs').subtype_mk _

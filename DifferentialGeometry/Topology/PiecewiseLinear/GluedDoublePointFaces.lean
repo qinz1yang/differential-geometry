@@ -186,7 +186,7 @@ theorem not_subset_boundaryVertices_of_card_eq_three
   intro hB
   have hne : σ.Nonempty := R.nonempty_of_mem_faces hσ
   have hc := centroid_mem_openSimplex hne
-  have hint : interior (convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2)))) = openSimplex σ :=
+  have hint : interior (convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2)))) = Analysis.Convex.openSimplex σ :=
     interior_convexHull_eq_openSimplex (R.indep hσ) (by rw [h3, finrank_euclideanSpace_fin])
   rw [← hint] at hc
   have hS : convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2))) ⊆ S :=
@@ -218,7 +218,7 @@ theorem faces_cases_of_simplicialMap_eq
       simplicialMap R φ x = simplicialMap R φ z → x = z)
     {σ₁ σ₂ : Finset (EuclideanSpace ℝ (Fin 2))} (hσ₁ : σ₁ ∈ R.faces) (hσ₂ : σ₂ ∈ R.faces)
     (hfr₁ : ∀ v ∈ σ₁, v ∉ Ac.space) (hfr₂ : ∀ v ∈ σ₂, v ∉ Ac.space)
-    {x₁ x₂ : EuclideanSpace ℝ (Fin 2)} (hx₁ : x₁ ∈ openSimplex σ₁) (hx₂ : x₂ ∈ openSimplex σ₂)
+    {x₁ x₂ : EuclideanSpace ℝ (Fin 2)} (hx₁ : x₁ ∈ Analysis.Convex.openSimplex σ₁) (hx₂ : x₂ ∈ Analysis.Convex.openSimplex σ₂)
     (hne : x₁ ≠ x₂) (heq : simplicialMap R φ x₁ = simplicialMap R φ x₂) :
     Disjoint σ₁ σ₂ ∧ ((σ₁.card = 3 ∧ σ₂.card = 3) ∨ (σ₁.card = 2 ∧ σ₂.card = 3) ∨
       (σ₁.card = 3 ∧ σ₂.card = 2) ∨ (σ₁.card = 2 ∧ σ₂.card = 2 ∧ σ₁ ∪ σ₂ ⊆ Bv)) := by

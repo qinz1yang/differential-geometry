@@ -49,7 +49,7 @@ theorem hasPLCrossingAt_fiber_of_geometricLink_section
         rw [mem_singleton_iff] at hx
         subst x
         exact map_zero q.toLinearMap)
-  have h0T' : (0 : E) ∈ openSimplex T := h0T rfl
+  have h0T' : (0 : E) ∈ Analysis.Convex.openSimplex T := h0T rfl
   let P := LinearMap.ker q.toLinearMap
   have hP : Module.finrank ℝ P = 2 := by
     have hker := Module.Dual.finrank_ker_add_one_of_ne_zero hq'

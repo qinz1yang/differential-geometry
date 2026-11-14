@@ -291,7 +291,7 @@ theorem compactFaceBallInvariants_update_of_overlap
           ∀ y ∈ h '' (w.1 : Set E3), r y = y)
     (h5 : ∀ y ∈ Fb ∩ frontier (⋃ w, tgtV w), HasPLCrossingAt Fb (frontier (⋃ w, tgtV w)) y)
     (h6 : ∀ (e : CompactEdgeIndex K K'), ∀ y ∈ Fb ∩ tgtEBd e,
-      HasPLSurfaceCurveCrossingAt (frontier (⋃ w, tgtV w)) (Fb ∩ frontier (⋃ w, tgtV w))
+      PiecewiseLinear.HasPLCurveCrossingOnAt (frontier (⋃ w, tgtV w)) (Fb ∩ frontier (⋃ w, tgtV w))
         (tgtEBd e) y)
     (h7 : CarriesIntegralFirstHomologyOnto (Fb ∩ frontier (compactFaceTorus tgtV s))
       (compactFaceTorus tgtV s))
@@ -371,7 +371,7 @@ theorem compactFaceBall_fields_of_inter_eq
     {y₀ : E3} (hy₀ : y₀ ∈ fblBd s ∩ frontier (⋃ w, tgtV w)) (hy₀F : y₀ ∉ F) :
     (∀ y ∈ Fb ∩ frontier (⋃ w, tgtV w), HasPLCrossingAt Fb (frontier (⋃ w, tgtV w)) y) ∧
     (∀ e : CompactEdgeIndex K K', ∀ y ∈ Fb ∩ tgtEBd e,
-      HasPLSurfaceCurveCrossingAt (frontier (⋃ w, tgtV w)) (Fb ∩ frontier (⋃ w, tgtV w))
+      PiecewiseLinear.HasPLCurveCrossingOnAt (frontier (⋃ w, tgtV w)) (Fb ∩ frontier (⋃ w, tgtV w))
         (tgtEBd e) y) ∧
     (Fb ∩ ⋃ e : CompactEdgeIndex K K', tgtEBd e).Finite ∧
     ((fun y => connectedComponentIn (Fb ∩ frontier (⋃ w, tgtV w)) y) ''

@@ -288,7 +288,7 @@ theorem exists_decomp [DecidableEq (ι → SignType)] {d : Finset (ι → SignTy
     (hu : u ∈ d) (htop : ∀ σ ∈ d, SignLE σ u) {w : (ι → SignType) → ℝ}
     (hw₀ : ∀ σ ∈ d, 0 < w σ) (hw₁ : ∑ σ ∈ d, w σ = 1) (hrest : (d.erase u).Nonempty) :
     ∃ y : E, w u < 1 ∧ ∑ σ ∈ d, w σ • c.point σ = w u • c.point u + (1 - w u) • y ∧
-      y ∈ closedCell l u ∧ y ∉ openCell l u ∧ y ∈ openSimplex ((d.erase u).image c.point) := by
+      y ∈ closedCell l u ∧ y ∉ openCell l u ∧ y ∈ Analysis.Convex.openSimplex ((d.erase u).image c.point) := by
   have hpos : 0 < ∑ σ ∈ d.erase u, w σ :=
     Finset.sum_pos (fun σ hσ => hw₀ σ (Finset.mem_of_mem_erase hσ)) hrest
   have hsum : ∑ σ ∈ d.erase u, w σ = 1 - w u := by
@@ -321,7 +321,7 @@ theorem exists_decomp [DecidableEq (ι → SignType)] {d : Finset (ι → SignTy
 
 theorem mem_openCell_top {d : Finset (ι → SignType)} (hd : IsCellFlag l P d) {u : ι → SignType}
     (hu : u ∈ d) (htop : ∀ σ ∈ d, SignLE σ u) {x : E}
-    (hx : x ∈ openSimplex (d.image c.point)) : x ∈ openCell l u := by
+    (hx : x ∈ Analysis.Convex.openSimplex (d.image c.point)) : x ∈ openCell l u := by
   classical
   obtain ⟨w, hw₀, hw₁, hwx⟩ := (mem_openSimplex_image_iff (c.injOn_flag hd)).mp hx
   by_cases hrest : (d.erase u).Nonempty
@@ -382,7 +382,7 @@ theorem top_coeff_eq {d d' : Finset (ι → SignType)} (hd : IsCellFlag l P d)
 theorem eq_of_mem_openSimplex_image_aux :
     ∀ (n : ℕ) {d d' : Finset (ι → SignType)}, d.card ≤ n → IsCellFlag l P d →
       IsCellFlag l P d' → d.Nonempty → d'.Nonempty → ∀ {x : E},
-        x ∈ openSimplex (d.image c.point) → x ∈ openSimplex (d'.image c.point) →
+        x ∈ Analysis.Convex.openSimplex (d.image c.point) → x ∈ Analysis.Convex.openSimplex (d'.image c.point) →
           d = d' := by
   classical
   intro n
@@ -436,8 +436,8 @@ theorem eq_of_mem_openSimplex_image_aux :
 
 theorem eq_of_mem_openSimplex_image {d d' : Finset (ι → SignType)}
     (hd : IsCellFlag l P d) (hd' : IsCellFlag l P d') (hne : d.Nonempty) (hne' : d'.Nonempty)
-    {x : E} (hx : x ∈ openSimplex (d.image c.point))
-    (hx' : x ∈ openSimplex (d'.image c.point)) : d = d' :=
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex (d.image c.point))
+    (hx' : x ∈ Analysis.Convex.openSimplex (d'.image c.point)) : d = d' :=
   eq_of_mem_openSimplex_image_aux l P c d.card le_rfl hd hd' hne hne' hx hx'
 
 theorem affineIndependent_image {d : Finset (ι → SignType)} (hd : IsCellFlag l P d) :
@@ -683,12 +683,12 @@ theorem exists_decomp [DecidableEq (ι → SignType)] {d : Finset (ι → SignTy
     (hu : u ∈ d) (htop : ∀ σ ∈ d, SignLE σ u) {w : (ι → SignType) → ℝ}
     (hw₀ : ∀ σ ∈ d, 0 < w σ) (hw₁ : ∑ σ ∈ d, w σ = 1) (hrest : (d.erase u).Nonempty) :
     ∃ y : E, w u < 1 ∧ ∑ σ ∈ d, w σ • cellPt l P σ = w u • cellPt l P u + (1 - w u) • y ∧
-      y ∈ closedCell l u ∧ y ∉ openCell l u ∧ y ∈ openSimplex ((d.erase u).image (cellPt l P)) :=
+      y ∈ closedCell l u ∧ y ∉ openCell l u ∧ y ∈ Analysis.Convex.openSimplex ((d.erase u).image (cellPt l P)) :=
   CellCenters.exists_decomp l P (canonicalCellCenters l P) hd hu htop hw₀ hw₁ hrest
 
 theorem mem_openCell_top {d : Finset (ι → SignType)} (hd : IsCellFlag l P d) {u : ι → SignType}
     (hu : u ∈ d) (htop : ∀ σ ∈ d, SignLE σ u) {x : E}
-    (hx : x ∈ openSimplex (d.image (cellPt l P))) : x ∈ openCell l u :=
+    (hx : x ∈ Analysis.Convex.openSimplex (d.image (cellPt l P))) : x ∈ openCell l u :=
   CellCenters.mem_openCell_top l P (canonicalCellCenters l P) hd hu htop hx
 
 omit [DecidableEq E] in
@@ -704,14 +704,14 @@ theorem top_coeff_eq {d d' : Finset (ι → SignType)} (hd : IsCellFlag l P d)
 theorem eq_of_mem_openSimplex_image_cellPt_aux :
     ∀ (n : ℕ) {d d' : Finset (ι → SignType)}, d.card ≤ n → IsCellFlag l P d →
       IsCellFlag l P d' → d.Nonempty → d'.Nonempty → ∀ {x : E},
-        x ∈ openSimplex (d.image (cellPt l P)) → x ∈ openSimplex (d'.image (cellPt l P)) →
+        x ∈ Analysis.Convex.openSimplex (d.image (cellPt l P)) → x ∈ Analysis.Convex.openSimplex (d'.image (cellPt l P)) →
           d = d' :=
   CellCenters.eq_of_mem_openSimplex_image_aux l P (canonicalCellCenters l P)
 
 theorem eq_of_mem_openSimplex_image_cellPt {d d' : Finset (ι → SignType)}
     (hd : IsCellFlag l P d) (hd' : IsCellFlag l P d') (hne : d.Nonempty) (hne' : d'.Nonempty)
-    {x : E} (hx : x ∈ openSimplex (d.image (cellPt l P)))
-    (hx' : x ∈ openSimplex (d'.image (cellPt l P))) : d = d' :=
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex (d.image (cellPt l P)))
+    (hx' : x ∈ Analysis.Convex.openSimplex (d'.image (cellPt l P))) : d = d' :=
   CellCenters.eq_of_mem_openSimplex_image l P (canonicalCellCenters l P) hd hd' hne hne' hx hx'
 
 theorem affineIndependent_image_cellPt {d : Finset (ι → SignType)} (hd : IsCellFlag l P d) :

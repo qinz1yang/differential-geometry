@@ -19,10 +19,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 open Classical in
 private theorem exists_relative_centers
     (K A : Geometry.SimplicialComplex ℝ E) {ε : ℝ} (hε : 0 < ε) :
-    ∃ c : Finset E → E, ∀ s ∈ K.faces, c s ∈ openSimplex s ∧
+    ∃ c : Finset E → E, ∀ s ∈ K.faces, c s ∈ Analysis.Convex.openSimplex s ∧
       ((s.filter (· ∈ A.vertices)).Nonempty →
         c s ∈ cthickening ε (convexHull ℝ ((s.filter (· ∈ A.vertices) : Finset E) : Set E))) := by
-  have hex (s : Finset E) : ∃ p : E, s ∈ K.faces → p ∈ openSimplex s ∧
+  have hex (s : Finset E) : ∃ p : E, s ∈ K.faces → p ∈ Analysis.Convex.openSimplex s ∧
       ((s.filter (· ∈ A.vertices)).Nonempty →
         p ∈ cthickening ε (convexHull ℝ ((s.filter (· ∈ A.vertices) : Finset E) : Set E))) := by
     by_cases hs : s ∈ K.faces
@@ -30,7 +30,7 @@ private theorem exists_relative_centers
       · let t := s.filter (· ∈ A.vertices)
         let z := t.centroid ℝ id
         have hz : z ∈ convexHull ℝ (t : Set E) := t.centroid_mem_convexHull hne
-        have hzcl : z ∈ closure (openSimplex s) :=
+        have hzcl : z ∈ closure (Analysis.Convex.openSimplex s) :=
           convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hs)
             (convexHull_mono (Finset.coe_subset.mpr (Finset.filter_subset _ _)) hz)
         obtain ⟨p, hp, hdist⟩ := Metric.mem_closure_iff.mp hzcl ε hε
@@ -51,7 +51,7 @@ private theorem exists_refinement_small_star_of_full
       A.faces ⊆ R.faces ∧ (regularNeighborhoodIn R A.space).space ⊆ cthickening ε A.space := by
   let _ : Finite A.faces := ((Set.toFinite K.faces).subset hA).to_subtype
   obtain ⟨c, hc⟩ := exists_relative_centers K A hε
-  have hcopen : ∀ s ∈ K.faces, c s ∈ openSimplex s := fun s hs => (hc s hs).1
+  have hcopen : ∀ s ∈ K.faces, c s ∈ Analysis.Convex.openSimplex s := fun s hs => (hc s hs).1
   let R := relDerived hA (IsSubdivision.refl A) hcopen
   have hAR : A.faces ⊆ R.faces := faces_subset_relDerived hA (IsSubdivision.refl A) hcopen
   have hvertex {s : Finset E} (hs : s ∈ K.faces) {v : E} (hvA : v ∈ A.vertices)

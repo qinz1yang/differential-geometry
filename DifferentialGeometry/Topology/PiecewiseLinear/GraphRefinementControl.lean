@@ -36,7 +36,7 @@ theorem exists_graph_refinement_control
     have hpT : p ∈ T.complex.space := hR.space_eq.subset hpR
     let s := carrierFace T.complex p
     have hs : s ∈ T.complex.faces := carrierFace_mem hpT
-    have hps : p ∈ openSimplex s := mem_openSimplex_carrierFace hpT
+    have hps : p ∈ Analysis.Convex.openSimplex s := mem_openSimplex_carrierFace hpT
     have hpGraph : R.map p ∈ graphSkeletonSpace K :=
       w.2.2.2 ⟨p, subset_convexHull ℝ _ hpw, rfl⟩
     obtain ⟨t, ⟨ht, hcard⟩, q, hqt, hqp⟩ := mem_iUnion₂.mp hpGraph

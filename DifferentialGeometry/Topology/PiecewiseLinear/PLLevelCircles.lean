@@ -91,7 +91,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] in
 theorem exists_ball_subset_forall_mem_convexHull_of_mem_openSimplex
     (T : Geometry.SimplicialComplex ℝ E) [Finite T.faces] {σ : Finset E} (hσ : σ ∈ T.faces)
-    {p : E} (hpσ : p ∈ openSimplex σ) (hpT : p ∈ interior T.space) :
+    {p : E} (hpσ : p ∈ Analysis.Convex.openSimplex σ) (hpT : p ∈ interior T.space) :
     ∃ r > 0, ball p r ⊆ T.space ∧
       ∀ q ∈ ball p r, ∃ τ ∈ T.faces, σ ⊆ τ ∧ q ∈ convexHull ℝ (τ : Set E) := by
   obtain ⟨r₁, hr₁, hr₁T⟩ := Metric.isOpen_iff.mp isOpen_interior p hpT

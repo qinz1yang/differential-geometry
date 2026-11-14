@@ -13,12 +13,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem convexHull_subset_closure_connectedComponentIn_sdiff
     (K L : Geometry.SimplicialComplex ℝ E) (hLK : L.faces ⊆ K.faces)
     {s : Finset E} (hs : s ∈ K.faces) {p x : E}
-    (hxs : x ∈ openSimplex s) (hx : x ∈ connectedComponentIn (K.space \ L.space) p) :
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hx : x ∈ connectedComponentIn (K.space \ L.space) p) :
     convexHull ℝ (s : Set E) ⊆ closure (connectedComponentIn (K.space \ L.space) p) := by
   have hsL : s ∉ L.faces := fun h =>
     (connectedComponentIn_subset (K.space \ L.space) p hx).2
       (L.convexHull_subset_space h (openSimplex_subset_convexHull s hxs))
-  have hopen : openSimplex s ⊆ K.space \ L.space := fun y hy =>
+  have hopen : Analysis.Convex.openSimplex s ⊆ K.space \ L.space := fun y hy =>
     ⟨K.convexHull_subset_space hs (openSimplex_subset_convexHull s hy),
       notMem_space_of_notMem_faces hLK hs hsL hy⟩
   have hsub := (convex_openSimplex s).isPreconnected.subset_connectedComponentIn hxs hopen

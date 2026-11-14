@@ -64,7 +64,7 @@ def timeShiftSolution
     SolutionOn (I := I) (M := M)
       (RealTimeInterval.closedOpen (alpha - τ) (omega - τ)
         (sub_lt_sub_right halphaomega τ)) :=
-  (S.timeShift τ).cast _
+  (S.timeShift τ).timeRestrict _
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [I.Boundaryless] [IsManifold I 1 M]
   [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] in

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageGeometry
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -158,10 +159,10 @@ structure JunctionFaceFacts (A : SmoothDecompositionGeometry W E) (D : CutChoice
     ⋃ (e : R.edge.EdgeEnd) (_ : horizontal e = F), R.edge.disk e.1
   frontier_M2 : frontier D.M₂ = R.slimPieces.residualBoundary
   region_boundary : D.M₃ ∩ R.slimPieces.residualBoundary =
-    R.slimPieces.residualBoundary \ relInt R.slimPieces.residualBoundary R.edge.horizontalDisks
+    R.slimPieces.residualBoundary \ Topology.relInterior R.slimPieces.residualBoundary R.edge.horizontalDisks
   slim_M2 : D.slimSet ∩ D.M₂ = ⋃ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1
   shared_removed : ∀ σ : SharedFace R.slimPieces,
-    R.slimPieces.endSet σ.1 ⊆ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet
+    R.slimPieces.endSet σ.1 ⊆ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet
 
 structure JunctionRimFacts (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
     (R : CutRows A D) where

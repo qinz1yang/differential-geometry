@@ -53,7 +53,7 @@ theorem exists_convexPerturbation_covariantJetNormSq_le
               (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.convexPerturbation (I := I) g T T' s)‖ ^ 2) ≤
             (C * R) ^ 2 := by
   classical
-  obtain ⟨C, hC, hjet⟩ := hsJet_le (I := I) (M := M) g 2 n
+  obtain ⟨C, hC, hjet⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 2 n
   refine ⟨C, hC, ?_⟩
   intro T T' R hR hT hT' s hs
   have hs0 : (0 : ℝ) ≤ s := hs.1

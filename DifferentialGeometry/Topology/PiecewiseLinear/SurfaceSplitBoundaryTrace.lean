@@ -187,7 +187,7 @@ theorem exists_isSubdivision_disk_pair_with_derivedNeighborhood_boundary_trace
     (hΔ : IsPLBall 2 Δ) (hD₁ : IsPLBall 2 D₁)
     {r₂ : (Fin 3 → ℝ) → E}
     (hr₂ : IsPLHomeomorphOn r₂ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₂)
-    (hΔintD₂ : Δ ⊆ r₂ '' openSimplex (stdVertices 1))
+    (hΔintD₂ : Δ ⊆ r₂ '' Analysis.Convex.openSimplex (stdVertices 1))
     (hΔD₁ : Δ ⊆ D₁) (hΔD₂ : Δ ⊆ D₂) (hD₁D₂ : D₁ ∩ D₂ = Δ)
     (hD₁K : D₁ ⊆ K.space) (hD₂K : D₂ ⊆ K.space) (hU : U ∈ 𝓝ˢ[K.space] Δ)
     (hUdis : Disjoint U (boundaryComplex 3 K).space) :
@@ -273,7 +273,7 @@ theorem
     (hΔ : IsPLBall 2 Δ) (hD₁ : IsPLBall 2 D₁)
     {r₂ : (Fin 3 → ℝ) → E}
     (hr₂ : IsPLHomeomorphOn r₂ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₂)
-    (hΔintD₂ : Δ ⊆ r₂ '' openSimplex (stdVertices 1))
+    (hΔintD₂ : Δ ⊆ r₂ '' Analysis.Convex.openSimplex (stdVertices 1))
     (hΔD₁ : Δ ⊆ D₁) (hΔD₂ : Δ ⊆ D₂) (hD₁D₂ : D₁ ∩ D₂ = Δ)
     (hD₁K : D₁ ⊆ K.space) (hD₂K : D₂ ⊆ K.space) (hU : U ∈ 𝓝ˢ[K.space] Δ) :
     ∃ (R A A₁ A₂ : Geometry.SimplicialComplex ℝ E)

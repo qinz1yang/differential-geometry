@@ -130,7 +130,7 @@ structure IsConeBase (p : E) (L : Geometry.SimplicialComplex ℝ E) : Prop where
   indep : ∀ σ ∈ L.faces, AffineIndependent ℝ ((↑) : (insert p (σ : Set E) : Set E) → E)
   radial : IsRadiallyInjective p L.space
 
-theorem mem_openSimplex_singleton (p : E) : p ∈ openSimplex ({p} : Finset E) :=
+theorem mem_openSimplex_singleton (p : E) : p ∈ Analysis.Convex.openSimplex ({p} : Finset E) :=
   ⟨fun _ => 1, fun _ _ => one_pos, by simp, by simp⟩
 
 theorem notMem_convexHull_of_affineIndependent_insert [DecidableEq E] {p : E} {σ : Finset E}

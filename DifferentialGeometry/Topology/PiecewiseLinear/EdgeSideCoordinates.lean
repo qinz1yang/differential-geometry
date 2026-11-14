@@ -18,7 +18,7 @@ section General
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [DecidableEq E]
 
 theorem exists_eq_add_smul_of_mem_openSimplex_pair {a b x : E} (hab : a ≠ b)
-    (hx : x ∈ openSimplex ({a, b} : Finset E)) :
+    (hx : x ∈ Analysis.Convex.openSimplex ({a, b} : Finset E)) :
     ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ x = a + θ • (b - a) := by
   obtain ⟨w, hw₀, hw₁, hwx⟩ := hx
   rw [Finset.sum_pair hab] at hw₁ hwx
@@ -97,7 +97,7 @@ theorem exists_eq_insert_of_ssubset_of_card_eq_two
 
 theorem exists_edgeSideCoordinates (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
     {a b c x : EuclideanSpace ℝ (Fin 2)} (hab : a ≠ b)
-    (hx : x ∈ openSimplex ({a, b} : Finset (EuclideanSpace ℝ (Fin 2))))
+    (hx : x ∈ Analysis.Convex.openSimplex ({a, b} : Finset (EuclideanSpace ℝ (Fin 2))))
     (hc : c ∉ ({a, b} : Finset (EuclideanSpace ℝ (Fin 2))))
     (hτ : insert c ({a, b} : Finset (EuclideanSpace ℝ (Fin 2))) ∈ K.faces) :
     ∃ (G : EuclideanSpace ℝ (Fin 2) ≃ₗ[ℝ] ℝ × ℝ) (θ : ℝ), 0 < θ ∧ θ < 1 ∧

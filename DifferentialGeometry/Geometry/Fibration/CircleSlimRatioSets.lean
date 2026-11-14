@@ -147,7 +147,7 @@ theorem marker_bounds (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000
           (cgpMarkerTag P.toLocalChartFamily P.zero i) (C.E p)‖ <
           11 / 2 * ℓ * ρ (cgpMarkerCentre P.toLocalChartFamily i)) := by
   obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := C.conditions.std
-  exact Collapse.marker_bounds P.toLocalChartFamilyQ P.zero hΔ hσs hσs1 hΛ C.small_scale_bound C.E hc
+  exact Collapse.marker_bounds P.toLocalChartFamilyQ P.zero hΔ hσs hσs1 hΛ C.small C.E hc
     hℓ i (C.prefix_am0.2.2 i) C.stage_error_lt.2.2
 
 theorem proper (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3)
@@ -182,7 +182,7 @@ theorem circle_full_block (C : StageChain P Kj Ξ Γ S eg c cw)
   obtain ⟨hu, hv⟩ := cgpGlobalMap_markerBlock P.toLocalChartFamily P.zero (.inl i) p
   rw [hcut', mul_one] at hu hv
   have hsc := cgpMarkerCutoff_scale P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
-    C.small_scale_bound (.inl i) p (by rw [hcut']; exact one_pos)
+    C.small (.inl i) p (by rw [hcut']; exact one_pos)
   exact ⟨hcut, hu, hv, hsc.2⟩
 
 theorem slim_full_block (C : StageChain P Kj Ξ Γ S eg c cw)
@@ -208,7 +208,7 @@ theorem slim_full_block (C : StageChain P Kj Ξ Γ S eg c cw)
   obtain ⟨hu, hv⟩ := cgpGlobalMap_markerBlock P.toLocalChartFamily P.zero (.inr (.inl i)) p
   rw [hcut', mul_one] at hu hv
   have hsc := cgpMarkerCutoff_scale P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ
-    C.small_scale_bound (.inr (.inl i)) p (by rw [hcut']; exact one_pos)
+    C.small (.inr (.inl i)) p (by rw [hcut']; exact one_pos)
   exact ⟨hcut, hu, hv, hsc.2⟩
 
 theorem circle_first_inclusion (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)

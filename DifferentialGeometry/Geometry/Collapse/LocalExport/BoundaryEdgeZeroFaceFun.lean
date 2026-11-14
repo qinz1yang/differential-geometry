@@ -147,7 +147,7 @@ theorem exists_zeroFaceFun {Bs : Bases C.toChain}
     have h1 := (hOr q hq).1
     have h2 : 0 < C.toChain.zeroMarker k q := by nlinarith only [hR0, h1]
     exact h2.ne'
-  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.stageMap_contMDiff 1).continuous
+  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.contMDiff_stageMap 1).continuous
   obtain ⟨h, hcont, hsign, hsm⟩ := exists_continuous_signed_function_of_proper (X := Bs.source 1)
     (f := C.toChain.stageMap 1) (B := Bs.base 1) hf₂.continuousOn (Bs.image_eq 1) (Bs.proper 1)
     (R := interior (C.toChain.actualZeroDomain k)) (P := C.toChain.actualZeroFace k)

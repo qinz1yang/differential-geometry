@@ -6528,7 +6528,7 @@ theorem exists_decompositionKernelContractionMonomialField_covariantJetNormSq_tw
   let S : SmoothCcTensor g 2 6 :=
     slotExtendIter (I := I) (M := M) g 0 4 2 D
   let R : SmoothCcTensor g 2 6 :=
-    rsDomDomCongrSection (I := I) (M := M) g 2 6 movingMetricPairTracePermutation S
+    rsDomDomCongrSection (I := I) (M := M) g 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation S
   have hD :
       covariantJetNormSq (I := I) (M := M) g 2 D =
         covariantJetNormSq (I := I) (M := M) g 2 G := by
@@ -6543,7 +6543,7 @@ theorem exists_decompositionKernelContractionMonomialField_covariantJetNormSq_tw
       covariantJetNormSq (I := I) (M := M) g 2 R =
         covariantJetNormSq (I := I) (M := M) g 2 S := by
     simpa only [R] using
-      rsperm_h2 (I := I) (M := M) g movingMetricPairTracePermutation S
+      rsperm_h2 (I := I) (M := M) g CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation S
   have href :
       decompositionKernelContractionMonomialField
           (I := I) (M := M) g g G σ =
@@ -6555,7 +6555,7 @@ theorem exists_decompositionKernelContractionMonomialField_covariantJetNormSq_tw
       apply ContMDiffSection.ext
       intro x
       rfl
-    have hperm : CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation = movingMetricPairTracePermutation := by
+    have hperm : CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation = CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation := by
       rfl
     have hbase :=
       decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOperator_comp

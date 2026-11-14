@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimSmoot
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeFrontierRelInt
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHorizontalDisks
 public import DifferentialGeometry.Topology.Maps.Frontier
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -186,7 +187,7 @@ theorem region_boundary_eq_frontier_diff_relInt (A : SmoothStageBases S) (zero :
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (Bd : Set W.Carrier)
     (hBd : frontier (S.closedStagesAt B hT hεr A zero).cut.M₂ = Bd) :
     (S.closedStagesAt B hT hεr A zero).cut.M₃ ∩ Bd =
-      Bd \ relInt Bd (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
+      Bd \ Topology.relInterior Bd (edgeBundleOfCut (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut F).horizontalDisks := by
   have hE := R.edpE_numerics hT hNb hcw
   have hg7 := R.numerics hT
@@ -222,7 +223,7 @@ def junctionFaceFacts_ofPrimitives (A : SmoothStageBases S) (zero : ZeroDomainEx
         (S.closedStagesAt B hT hεr A zero).cut.M₂ =
       ⋃ e : Rw.slimPieces.NewEnd, Rw.slimPieces.endSet e.1)
     (shared_removed : ∀ σ : SharedFace Rw.slimPieces,
-      Rw.slimPieces.endSet σ.1 ⊆ relInt (zeroCuspComplement (S.closedStagesAt B hT hεr A zero).A.zero
+      Rw.slimPieces.endSet σ.1 ⊆ Topology.relInterior (zeroCuspComplement (S.closedStagesAt B hT hεr A zero).A.zero
         (S.closedStagesAt B hT hεr A zero).A.cusp)
         (S.closedStagesAt B hT hεr A zero).cut.slimSet) :
     JunctionFaceFacts (S.closedStagesAt B hT hεr A zero).A

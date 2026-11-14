@@ -113,7 +113,7 @@ theorem IsCombinatorialManifold.exists_disk_neighborhood_with_crosscuts
     (hBJ : ∀ i, IsPLBall 1 (B ∩ J i)) :
     ∃ (N : Set E) (r : (Fin 3 → ℝ) → E) (q : ι → (Fin 2 → ℝ) → E),
       IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) N ∧ N ⊆ K.space ∩ Ω ∧
-      B ⊆ r '' openSimplex (stdVertices 1) ∧
+      B ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1) ∧
       ∀ i, IsPLHomeomorphOn (q i) (Convexity.StdSimplex.coordinateSet ℝ (Fin 2)) (N ∩ J i) ∧
         (N ∩ J i) ∩ r '' stdSimplexBoundary 2 = q i '' stdSimplexBoundary 1 := by
   classical
@@ -188,7 +188,7 @@ theorem IsCombinatorialManifold.exists_disk_neighborhood_with_crosscuts
     hRM.isCombinatorialManifoldWithBoundary
       |>.isPLBall_derivedNeighborhood_of_isGlueIso_planar_subcomplex_in_surface hAR hT hIso
   obtain ⟨r, hr⟩ := hNball
-  have hBint : B ⊆ r '' openSimplex (stdVertices 1) := by
+  have hBint : B ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [hr.image_openSimplex_stdVertices]
     intro x hx
     have hnhds : N.space ∈ 𝓝[K.space] x := by

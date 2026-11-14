@@ -112,7 +112,7 @@ theorem convexHull_subset_subcomplex_of_level_face_boundary_germ
     convexHull ℝ (s : Set E) ⊆ B.space := by
   have hslevel' : convexHull ℝ (s : Set E) ⊆ {x | ℓ x = ℓ p} :=
     convexHull_min hslevel ((convex_singleton (ℓ p)).linear_preimage ℓ.toLinearMap)
-  have hvcl : v ∈ closure (openSimplex s) :=
+  have hvcl : v ∈ closure (Analysis.Convex.openSimplex s) :=
     convexHull_subset_closure_openSimplex (M.nonempty_of_mem_faces hs)
       (subset_convexHull ℝ (s : Set E) hv)
   obtain ⟨y, hys, hylocal⟩ :=

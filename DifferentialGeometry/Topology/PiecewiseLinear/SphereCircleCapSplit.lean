@@ -18,10 +18,10 @@ variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensiona
 theorem IsPLHomeomorphOn.isPreconnected_sdiff_of_subset_boundary {E β : Set F}
     {r : (Fin 3 → ℝ) → F} (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) E)
     (hβ : β ⊆ r '' stdSimplexBoundary 2) : IsPreconnected (E \ β) ∧ closure (E \ β) = E := by
-  have hO : IsPreconnected (r '' openSimplex (stdVertices 1)) :=
+  have hO : IsPreconnected (r '' Analysis.Convex.openSimplex (stdVertices 1)) :=
     (convex_openSimplex _).isPreconnected.image r
       (hr.isPiecewiseAffineOn.continuousOn.mono openSimplex_stdVertices_subset_stdSimplex)
-  have hOeq : r '' openSimplex (stdVertices 1) = E \ r '' stdSimplexBoundary 2 :=
+  have hOeq : r '' Analysis.Convex.openSimplex (stdVertices 1) = E \ r '' stdSimplexBoundary 2 :=
     IsPLHomeomorphOn.image_openSimplex_stdVertices (n := 1) hr
   have hcl : closure (E \ r '' stdSimplexBoundary 2) = E :=
     IsPLHomeomorphOn.closure_sdiff_image_stdSimplexBoundary (n := 1) hr

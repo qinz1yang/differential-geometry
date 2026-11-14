@@ -4720,7 +4720,7 @@ theorem vbmcd_perm_eq
     (g gm : SmoothRiemannianMetric I M) :
     lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gm =
       rsDomDomCongrSection (I := I) (M := M) g 1 4
-        LieCorrectionZeroFiberOperators.lieCorrectionZeroVectorBundleTracePermutation
+        Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
         (slotExtend (I := I) (M := M) g 0 3
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm g)) := by
   apply SmoothCcTensor.ext
@@ -6852,7 +6852,7 @@ private theorem decomposition_sobolev_one_lipschitz_bound
   simp only [decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOperator_comp, hiter]
   refine (happ _ _).trans ?_
   have hjet : covariantJetNormSq (I := I) (M := M) g 1
-      (rsDomDomCongrSection (I := I) (M := M) g 2 6 movingMetricPairTracePermutation
+      (rsDomDomCongrSection (I := I) (M := M) g 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtend (I := I) (M := M) g 1 5
           (slotExtend (I := I) (M := M) g 0 4
             (domDomCongrSection (I := I) g
@@ -6887,7 +6887,7 @@ private theorem decomposition_sobolev_one_lipschitz_bound
     C * covariantJetNormSq (I := I) (M := M) g 2
           (movingMetricPairTraceOperator (I := I) (M := M) g g) *
         covariantJetNormSq (I := I) (M := M) g 1
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 movingMetricPairTracePermutation
+          (rsDomDomCongrSection (I := I) (M := M) g 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtend (I := I) (M := M) g 1 5
               (slotExtend (I := I) (M := M) g 0 4
                 (domDomCongrSection (I := I) g

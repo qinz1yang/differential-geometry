@@ -38,7 +38,7 @@ private theorem jetSq_le_hs
     ∃ C : ℝ, 0 ≤ C ∧ ∀ T : SmoothCcTensor g 0 s,
       covariantJetNormSq (I := I) (M := M) g n T ≤
         (C * ‖ccTensorToHs (I := I) (M := M) g s (n : ℝ) T‖) ^ 2 := by
-  obtain ⟨C, hC, hjet⟩ := hsJet_le (I := I) (M := M) g s n
+  obtain ⟨C, hC, hjet⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s n
   refine ⟨C, hC, fun T => ?_⟩
   simp only [covariantJetNormSq]
   refine (Finset.sum_sq_le_sq_sum_of_nonneg (fun _ _ => norm_nonneg _)).trans ?_
@@ -77,7 +77,7 @@ theorem n_diff_h1_rung
   obtain ⟨Ca1, hCa1, ha1⟩ := exists_lowerScaleFirstOrderAction_secondToFirstOrder_bound (I := I) (M := M) hDim g₀
   obtain ⟨Chs2, hChs2, hjet2⟩ := jetSq_le_hs (I := I) (M := M) g₀ 2 2
   obtain ⟨Chs3, hChs3, hjet3⟩ := jetSq_le_hs (I := I) (M := M) g₀ 2 3
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) g₀ 2 1
+  obtain ⟨Csp, hCsp, hsp⟩ := Analysis.Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g₀ 2 1
   have hcc : (0 : ℝ) ≤ Capp * Cc2 := mul_nonneg hCapp hCc2
   have hden : (0 : ℝ) < 2 * (Capp * Cc2 + 1) := by linarith
   obtain ⟨ρ, hρpos, hρ2le, hsmall⟩ :

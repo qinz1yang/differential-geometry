@@ -46,7 +46,7 @@ theorem mfderiv_cuttingCollarCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool)
     (v : EuclideanSpace ℝ (Fin 2)) (t : EuclideanSpace ℝ (Fin 1)) :
     let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos hδ)
     mfderiv CuttingCollarDifferential.IR CuttingCollarDifferential.IC (cuttingCollarCylinderMap hδ b) q (v, t) =
-      (v, cuttingSign b * mvfderiv (I := (𝓡∂ 1))
+      (v, Topology.boolSign b * mvfderiv (I := (𝓡∂ 1))
         (Subtype.val : Ico (0 : ℝ) (cuttingCollarWidth δ) → ℝ) q.2 t) := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos hδ)
   let := halfClosedInterval_isManifold (cuttingCollarWidth_pos hδ)
@@ -55,9 +55,9 @@ theorem mfderiv_cuttingCollarCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool)
     (cuttingCollarCylinderMap hδ b) q]
   change mfderiv CuttingCollarDifferential.IR CuttingCollarDifferential.IC
     (fun p : CuttingCollarDifferential.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ) =>
-      (p.1, cuttingSign b + cuttingSign b * p.2.val)) q (v, t) = _
+      (p.1, Topology.boolSign b + Topology.boolSign b * p.2.val)) q (v, t) = _
   let g : Ico (0 : ℝ) (cuttingCollarWidth δ) → ℝ :=
-    fun s => cuttingSign b + cuttingSign b * s.val
+    fun s => Topology.boolSign b + Topology.boolSign b * s.val
   have hs := (isSmoothEmbedding_halfClosedInterval_inclusion (cuttingCollarWidth_pos hδ)).contMDiff
   have hg : MDifferentiableAt (𝓡∂ 1) 𝓘(ℝ) g q.2 :=
     (contMDiff_const.add (contMDiff_const.mul hs)).mdifferentiableAt (by simp)
@@ -66,13 +66,13 @@ theorem mfderiv_cuttingCollarCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool)
   change (v, mfderiv (𝓡∂ 1) 𝓘(ℝ) g q.2 t) = _
   congr 1
   have hm := congrArg (fun D => D t)
-    (mvfderiv_mul (x := q.2) (mdifferentiableAt_const (c := cuttingSign b)) (hs.mdifferentiableAt (by simp)))
-  change mfderiv (𝓡∂ 1) 𝓘(ℝ) (fun s : Ico (0 : ℝ) (cuttingCollarWidth δ) => cuttingSign b * s.val) q.2 t =
-    cuttingSign b * mvfderiv (I := (𝓡∂ 1)) (Subtype.val : Ico (0 : ℝ) (cuttingCollarWidth δ) → ℝ) q.2 t +
-      q.2.val * mvfderiv (I := (𝓡∂ 1)) (fun _ : Ico (0 : ℝ) (cuttingCollarWidth δ) => cuttingSign b) q.2 t at hm
+    (mvfderiv_mul (x := q.2) (mdifferentiableAt_const (c := Topology.boolSign b)) (hs.mdifferentiableAt (by simp)))
+  change mfderiv (𝓡∂ 1) 𝓘(ℝ) (fun s : Ico (0 : ℝ) (cuttingCollarWidth δ) => Topology.boolSign b * s.val) q.2 t =
+    Topology.boolSign b * mvfderiv (I := (𝓡∂ 1)) (Subtype.val : Ico (0 : ℝ) (cuttingCollarWidth δ) → ℝ) q.2 t +
+      q.2.val * mvfderiv (I := (𝓡∂ 1)) (fun _ : Ico (0 : ℝ) (cuttingCollarWidth δ) => Topology.boolSign b) q.2 t at hm
   erw [mvfderiv_const, zero_apply, mul_zero, add_zero] at hm
   change mfderiv (𝓡∂ 1) 𝓘(ℝ)
-    (fun s : Ico (0 : ℝ) (cuttingCollarWidth δ) => cuttingSign b + cuttingSign b * s.val) q.2 t = _
+    (fun s : Ico (0 : ℝ) (cuttingCollarWidth δ) => Topology.boolSign b + Topology.boolSign b * s.val) q.2 t = _
   erw [mfderiv_add mdifferentiableAt_const ((contMDiff_const.mul hs).mdifferentiableAt (by simp)),
     mfderiv_const, zero_add]
   exact hm

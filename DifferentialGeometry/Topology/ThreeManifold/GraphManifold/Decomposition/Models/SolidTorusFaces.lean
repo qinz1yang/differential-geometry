@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusFaceSets
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusFrontier
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -103,7 +104,7 @@ theorem horizontalDisks : rows.edge.horizontalDisks = hdisk := by
     simpa using hmem
 
 theorem relInt_hdisk :
-    relInt slimPieces.residualBoundary hdisk =
+    Topology.relInterior slimPieces.residualBoundary hdisk =
       {p | p ∈ slimPieces.residualBoundary ∧ sphereSecondRe p = 4 / 5 ∧
         RadialBand.height p < -(7 / 8 : ℝ)} := by
   ext p
@@ -177,7 +178,7 @@ def faces : JunctionFaceFacts (stageGeometry ballZeroDomainsL)
   frontier_M2 := frontier_regionTwo_eq_sphereSecondRe_level_union_height_level.trans slimPieces_boundary_eq.symm
   region_boundary := by
     change (cutChoice ballZeroDomainsL).M₃ ∩ slimPieces.residualBoundary =
-      slimPieces.residualBoundary \ relInt slimPieces.residualBoundary
+      slimPieces.residualBoundary \ Topology.relInterior slimPieces.residualBoundary
         rows.edge.horizontalDisks
     rw [regionThree_eq_sphereSecondRe_le_and_height_mem_Icc, horizontalDisks, relInt_hdisk]
     ext p

@@ -89,9 +89,9 @@ theorem exists_compactFaceDisks (hcut : CompactCutFrame C K K' src srcBd)
       rw [← hqJ', ← hq.image_eq]
       exact image_mono fun x hx => hx.1
     have hpre : IsPreconnected (D \ J s k) := by
-      have h1 : q '' openSimplex (stdVertices 1) = D \ q '' stdSimplexBoundary 2 :=
+      have h1 : q '' Analysis.Convex.openSimplex (stdVertices 1) = D \ q '' stdSimplexBoundary 2 :=
         IsPLHomeomorphOn.image_openSimplex_stdVertices hq
-      have h2 : IsPreconnected (q '' openSimplex (stdVertices 1)) :=
+      have h2 : IsPreconnected (q '' Analysis.Convex.openSimplex (stdVertices 1)) :=
         (convex_openSimplex _).isPreconnected.image q
           (hq.isPiecewiseAffineOn.continuousOn.mono openSimplex_stdVertices_subset_stdSimplex)
       rw [h1, hqJ'] at h2

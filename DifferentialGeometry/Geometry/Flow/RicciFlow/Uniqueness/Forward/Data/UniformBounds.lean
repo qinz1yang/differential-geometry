@@ -80,12 +80,12 @@ theorem ricciSlabLe (g₁ g₂ : Real → SmoothRiemannianMetric I M) (t : Real)
         (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x) ≤
       (Module.finrank Real E : Real) ^ 4 * forwardUniqueDensity (I := I) g₁ g₂ t x := by
   have hrep : normSq0S (I := I) (g₁ t) x 4
-      ((rmDiffLowAt (I := I) (g₁ t) (g₂ t) x).domDomCongr rm04TraceSlots) ≤
+      ((rmDiffLowAt (I := I) (g₁ t) (g₂ t) x).domDomCongr Geometry.Curvature.curvatureRicciContractionSlots) ≤
       rmDiffSq (I := I) (g₁ t) (g₂ t) x + (0 : Real) * metricDiffSq (I := I) (g₁ t) (g₂ t) x := by
     rw [normSq_ricciTraceRep (I := I) (g₁ t) (g₂ t) x]
     exact le_of_eq (by ring)
   refine (ricciDiffSq_le (I := I) (g₁ t) (g₂ t) x
-    ((rmDiffLowAt (I := I) (g₁ t) (g₂ t) x).domDomCongr rm04TraceSlots)
+    ((rmDiffLowAt (I := I) (g₁ t) (g₂ t) x).domDomCongr Geometry.Curvature.curvatureRicciContractionSlots)
     (ricciDiff_eq_trace (I := I) (g₁ t) (g₂ t) x) hrep).trans ?_
   have hdens := rmDiffSq_le_dens (I := I) g₁ g₂ t x
   have hpow : (0 : Real) ≤ (Module.finrank Real E : Real) ^ 4 := by positivity
@@ -294,8 +294,8 @@ theorem ricciSq_le_rm04 (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
   have hinv := onFrame_inv (I := I) g₁ basis hON
   have htr := traceNormSq_le (I := I) (s := 2) g₁ x
     ((CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
-      (metricCov_smooth (I := I) g₂) x).domDomCongr rm04TraceSlots)
-  rw [normSq0S_domDomCongr (I := I) g₁ x basis hinv rm04TraceSlots _] at htr
+      (metricCov_smooth (I := I) g₂) x).domDomCongr Geometry.Curvature.curvatureRicciContractionSlots)
+  rw [normSq0S_domDomCongr (I := I) g₁ x basis hinv Geometry.Curvature.curvatureRicciContractionSlots _] at htr
   rw [metricRicci_eq_trace_cross (I := I) g₁ g₂ x]
   exact htr
 

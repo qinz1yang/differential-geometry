@@ -435,7 +435,7 @@ theorem mem_levelComplex_faces_of_mem_space (i : ℕ) {v : EuclideanSpace ℝ (F
       (nhdsWithin_mono _ hmaps hW)
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.mp hpre
   have hσne : σ.Nonempty := ⟨v, hvσ⟩
-  have hb : σ.centroid ℝ id ∈ openSimplex σ := centroid_mem_openSimplex hσne
+  have hb : σ.centroid ℝ id ∈ Analysis.Convex.openSimplex σ := centroid_mem_openSimplex hσne
   have hvhull : v ∈ convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin (2 * n + 1)))) :=
     subset_convexHull ℝ _ (Finset.mem_coe.mpr hvσ)
   have hcts : Continuous fun r : ℝ => σ.centroid ℝ id + r • (v - σ.centroid ℝ id) := by
@@ -446,7 +446,7 @@ theorem mem_levelComplex_faces_of_mem_space (i : ℕ) {v : EuclideanSpace ℝ (F
   obtain ⟨r, ⟨hr0, hr1⟩, hr⟩ :=
     ((show ∀ᶠ r in 𝓝[<] (1 : ℝ), r ∈ Ioo (0 : ℝ) 1 from Ioo_mem_nhdsLT one_pos).and
       (hnear.filter_mono nhdsWithin_le_nhds)).exists
-  have hyopen : σ.centroid ℝ id + r • (v - σ.centroid ℝ id) ∈ openSimplex σ :=
+  have hyopen : σ.centroid ℝ id + r • (v - σ.centroid ℝ id) ∈ Analysis.Convex.openSimplex σ :=
     add_smul_sub_mem_openSimplex hb hvhull hr0.le hr1
   have hyj : σ.centroid ℝ id + r • (v - σ.centroid ℝ id) ∈
       (T.levelComplex hcard (max m (i + 2))).space :=

@@ -75,7 +75,7 @@ theorem isOpen_preimage_openStar (K : Geometry.SimplicialComplex ℝ E) [Finite 
   exact (isClosed_avoidingUnion K p).isOpen_compl.preimage continuous_subtype_val
 
 theorem notMem_avoidingUnion_of_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E) {p x : E}
-    {u : Finset E} (hu : u ∈ K.faces) (hxu : x ∈ openSimplex u) (hpu : p ∈ u) :
+    {u : Finset E} (hu : u ∈ K.faces) (hxu : x ∈ Analysis.Convex.openSimplex u) (hpu : p ∈ u) :
     x ∉ avoidingUnion K p := by
   intro hx
   obtain ⟨t, ⟨ht, hpt⟩, hxt⟩ := mem_iUnion₂.mp hx
@@ -252,8 +252,8 @@ theorem openStar_subset_closedStar (K : Geometry.SimplicialComplex ℝ E) {p : E
   · exact Or.inr ⟨z, hz, s, hs, hs'.le, hxz⟩
 
 theorem openSimplex_eq_openCone {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    (hcard : 2 ≤ T.card) {p : E} (hp : p ∈ openSimplex T) :
-    openSimplex T = {p} ∪ {x | ∃ z ∈ (simplexBoundary T hT).space,
+    (hcard : 2 ≤ T.card) {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) :
+    Analysis.Convex.openSimplex T = {p} ∪ {x | ∃ z ∈ (simplexBoundary T hT).space,
       ∃ s : ℝ, 0 < s ∧ s < 1 ∧ x = p + s • (z - p)} := by
   classical
   have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
@@ -300,7 +300,7 @@ theorem exists_starHomeo [FiniteDimensional ℝ E] (K : Geometry.SimplicialCompl
     [Finite K.faces] {p : E} (hp : {p} ∈ K.faces) {n : ℕ}
     (hsph : IsPLSphere n (SimplicialComplex.geometricLink K {p}).space) :
     ∃ g : (Fin (n + 2) → ℝ) → E, IsPLHomeomorphOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) (closedStar K p) ∧
-      g '' openSimplex (stdVertices n) = openStar K p ∧ g (stdCenter n) = p := by
+      g '' Analysis.Convex.openSimplex (stdVertices n) = openStar K p ∧ g (stdCenter n) = p := by
   obtain ⟨f, hf⟩ := hsph
   obtain ⟨f₀, hf₀⟩ := isPLSphere_simplexBoundary_std n
   have hfin : Finite (simplexBoundary (stdVertices n) (stdVertices_affineIndependent n)).faces :=

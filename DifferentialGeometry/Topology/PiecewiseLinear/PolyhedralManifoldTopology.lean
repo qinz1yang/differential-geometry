@@ -48,14 +48,14 @@ theorem IsPolyhedralManifoldWithBoundary.closure_interior {P : Set X}
       (⟨f, hf⟩ : IsPLBall (n + 1) TQ.piece.complex.space) hf
     have hstdclosed : IsClosed (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) :=
       (isHPolytope_stdSimplex (Fin (n + 2))).isPolyhedron.isClosed
-    have hclsub : closure (openSimplex (stdVertices n)) ⊆
+    have hclsub : closure (Analysis.Convex.openSimplex (stdVertices n)) ⊆
         Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) :=
       closure_minimal (openSimplex_stdVertices_subset_stdSimplex (n := n)) hstdclosed
     have hsubcl : Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) ⊆
-        closure (openSimplex (stdVertices n)) := by
+        closure (Analysis.Convex.openSimplex (stdVertices n)) := by
       rw [← convexHull_stdVertices]
       exact convexHull_subset_closure_openSimplex (by simp [stdVertices])
-    have hcont : ContinuousOn (TQ.piece.map ∘ f) (closure (openSimplex (stdVertices n))) :=
+    have hcont : ContinuousOn (TQ.piece.map ∘ f) (closure (Analysis.Convex.openSimplex (stdVertices n))) :=
       (TQ.piece.continuousOn.comp hf.isPiecewiseAffineOn.continuousOn hf.bijOn.mapsTo).mono hclsub
     apply Subset.antisymm (closure_minimal interior_subset hclosedQ)
     intro z hz

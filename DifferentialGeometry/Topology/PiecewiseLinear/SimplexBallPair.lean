@@ -68,7 +68,7 @@ theorem exists_isPLBall_pair_with_disk_inter :
   let B := simplexBoundary F hF
   let L := simplexAvoiding T hT {T.erase a}
   let p := T.centroid ℝ id
-  have hpopen : p ∈ openSimplex T := centroid_mem_openSimplex (Finset.card_pos.mp (by omega))
+  have hpopen : p ∈ Analysis.Convex.openSimplex T := centroid_mem_openSimplex (Finset.card_pos.mp (by omega))
   have hFcard : F.card = 3 := by dsimp [F]; rw [Finset.card_erase_of_mem ha, hcard]
   have hFne : F.Nonempty := Finset.card_pos.mp (by omega)
   have hpF : p ∉ F := notMem_erase_of_mem_openSimplex hT hpopen ha

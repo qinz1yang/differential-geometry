@@ -32,7 +32,7 @@ theorem isPLBall_zero_singleton (z : E) : IsPLBall 0 ({z} : Set E) := by
 
 theorem isPLBallPair_convexHull_singleton_of_mem_openSimplex {n : ℕ} {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : T.card = n + 2) {p : E}
-    (hp : p ∈ openSimplex T) :
+    (hp : p ∈ Analysis.Convex.openSimplex T) :
     IsPLBallPair n 0 (convexHull ℝ (T : Set E)) {p} := by
   classical
   have h2 : 2 ≤ T.card := by omega

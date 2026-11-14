@@ -76,7 +76,7 @@ theorem exists_ball_deriv2_sq_dist_pos
   set G := g.chartInner x₀ with hG
   set V : E × E → E × E := DifferentialGeometry.MetricKoszul.metricSpray G with hVdef
   set Θ : (E × E) × E → ℝ := fun w =>
-    secondSlotDeriv2 Q w.1 w.2 w.2 + secondSlotDeriv Q w.1 (V (w.1.2, w.2)).2 with hΘ
+    secondSlotDeriv2 Q w.1 w.2 w.2 + Analysis.Calculus.secondSlotFDeriv Q w.1 (V (w.1.2, w.2)).2 with hΘ
   have hZ : ∀ (P : TangentBundle I M) (τ : ℝ), (g.geodesicFlow P τ).proj ∈ (chartAt H x₀).source →
       HasDerivAt (fun s => T (g.geodesicFlow P s)) (V (T (g.geodesicFlow P τ))) τ :=
     fun P τ h => g.hasDerivAt_geodesicFlow_chart hr1 (hmem P τ) (⟨x₀, 0⟩ : TangentBundle I M) h
@@ -103,7 +103,7 @@ theorem exists_ball_deriv2_sq_dist_pos
     intro ξ
     have hD2 : ContinuousAt (secondSlotDeriv2 Q) (a₀, a₀) :=
       continuousAt_secondSlotDeriv2 hUo hQ hU₀'
-    have hD1 : ContinuousAt (secondSlotDeriv Q) (a₀, a₀) := continuousAt_secondSlotDeriv hQ₀
+    have hD1 : ContinuousAt (Analysis.Calculus.secondSlotFDeriv Q) (a₀, a₀) := continuousAt_secondSlotDeriv hQ₀
     have hVat : ContinuousAt V (a₀, ξ) :=
       hVc.continuousAt (prod_mem_nhds ((isOpen_extChartAt_target x₀).mem_nhds
         (mem_extChartAt_target x₀)) univ_mem)
@@ -120,9 +120,9 @@ theorem exists_ball_deriv2_sq_dist_pos
       ((ContinuousAt.comp (g := secondSlotDeriv2 Q) (f := fun w : (E × E) × E => w.1)
         (x := (((a₀, a₀) : E × E), ξ)) hD2 hfst).clm_apply continuousAt_snd).clm_apply
         continuousAt_snd
-    have h2 : ContinuousAt (fun w : (E × E) × E => secondSlotDeriv Q w.1 (V (w.1.2, w.2)).2)
+    have h2 : ContinuousAt (fun w : (E × E) × E => Analysis.Calculus.secondSlotFDeriv Q w.1 (V (w.1.2, w.2)).2)
         (((a₀, a₀) : E × E), ξ) :=
-      (ContinuousAt.comp (g := secondSlotDeriv Q) (f := fun w : (E × E) × E => w.1)
+      (ContinuousAt.comp (g := Analysis.Calculus.secondSlotFDeriv Q) (f := fun w : (E × E) × E => w.1)
         (x := (((a₀, a₀) : E × E), ξ)) hD1 hfst).clm_apply hVξ
     exact h1.add h2
   obtain ⟨ρ, hρ, hch⟩ := g.exists_uniform_normal_charts hr hnorm (isCompact_singleton (x := x₀))
@@ -182,7 +182,7 @@ theorem exists_ball_deriv2_sq_dist_pos
       rw [(hexp _ hse).2] at hd
       rw [hd]
       exact (Real.sq_sqrt (g.inner_self_nonneg' x₀ _)).trans hin
-    set h : ℝ → ℝ := fun s => secondSlotDeriv Q (a₀, (Z s).1) (Z s).2 with hh
+    set h : ℝ → ℝ := fun s => Analysis.Calculus.secondSlotFDeriv Q (a₀, (Z s).1) (Z s).2 with hh
     have hheq : ∀ᶠ s in 𝓝 (0 : ℝ), h s = 2 * c * s := by
       filter_upwards [hev1, hev2, hfeq.eventually_nhds] with s hs1 hs2 hs3
       have hsc : (g.geodesicFlow P s).proj ∈ (chartAt H x₀).source := by
@@ -214,8 +214,8 @@ theorem exists_ball_deriv2_sq_dist_pos
     intro z ξ s
     have hVs : V (z.2, s • ξ) = (s • (V (z.2, ξ)).1, (s * s) • (V (z.2, ξ)).2) :=
       DifferentialGeometry.MetricKoszul.metricSpray_smul_snd G z.2 ξ s
-    change secondSlotDeriv2 Q z (s • ξ) (s • ξ) + secondSlotDeriv Q z (V (z.2, s • ξ)).2 =
-      s ^ 2 * (secondSlotDeriv2 Q z ξ ξ + secondSlotDeriv Q z (V (z.2, ξ)).2)
+    change secondSlotDeriv2 Q z (s • ξ) (s • ξ) + Analysis.Calculus.secondSlotFDeriv Q z (V (z.2, s • ξ)).2 =
+      s ^ 2 * (secondSlotDeriv2 Q z ξ ξ + Analysis.Calculus.secondSlotFDeriv Q z (V (z.2, ξ)).2)
     rw [hVs]
     simp only [map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
     ring
@@ -268,7 +268,7 @@ theorem exists_ball_deriv2_sq_dist_pos
     change dist x (γ s) ^ 2 = dist x (κ.symm (κ (γ s))) ^ 2
     rw [κ.left_inv hs]
   have hderiv : ∀ s, γ s ∈ ball x₀ δ →
-      HasDerivAt (fun s => dist x (γ s) ^ 2) (secondSlotDeriv Q (a, (Z s).1) (Z s).2) s := by
+      HasDerivAt (fun s => dist x (γ s) ^ 2) (Analysis.Calculus.secondSlotFDeriv Q (a, (Z s).1) (Z s).2) s := by
     intro s hs
     obtain ⟨hU', -, hss, hsc⟩ := hgood s hs
     have h := hasDerivAt_comp_secondSlot (hQ.contDiffAt (hUo.mem_nhds hU')) (hZ P s hsc) (hV1 _)
@@ -280,7 +280,7 @@ theorem exists_ball_deriv2_sq_dist_pos
     hγc.continuousAt.preimage_mem_nhds (isOpen_ball.mem_nhds ht)
   have hd2 : deriv^[2] (fun s => dist x (γ s) ^ 2) t = Θ (((a, (Z t).1) : E × E), (Z t).2) := by
     have hev : deriv (fun s => dist x (γ s) ^ 2) =ᶠ[𝓝 t]
-        fun s => secondSlotDeriv Q (a, (Z s).1) (Z s).2 := by
+        fun s => Analysis.Calculus.secondSlotFDeriv Q (a, (Z s).1) (Z s).2 := by
       filter_upwards [hnear] with s hs
       exact (hderiv s hs).deriv
     obtain ⟨hU', -, -, hsc⟩ := hgood t ht

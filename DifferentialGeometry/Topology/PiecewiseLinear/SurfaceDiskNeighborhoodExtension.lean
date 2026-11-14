@@ -15,7 +15,7 @@ theorem IsCombinatorialManifold.exists_disk_chart_around_disk
     ∃ (Γ : Set (EuclideanSpace ℝ (Fin 3)))
       (r : (Fin 3 → ℝ) → EuclideanSpace ℝ (Fin 3)) (p : EuclideanSpace ℝ (Fin 3)),
       IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Γ ∧ Γ ⊆ K.space ∧
-      D ⊆ r '' openSimplex (stdVertices 1) ∧
+      D ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1) ∧
       p ∈ Γ \ r '' stdSimplexBoundary 2 ∧ p ∉ D ∧
       ∀ x ∈ D, ∀ᶠ y in 𝓝 x, y ∈ Γ ↔ y ∈ K.space := by
   classical
@@ -35,7 +35,7 @@ theorem IsCombinatorialManifold.exists_disk_chart_around_disk
     have h := derivedNeighborhood_mem_nhdsWithin hAR (hAD.symm ▸ hx)
     rwa [hR.space_eq] at h
   obtain ⟨r, hr⟩ := hNball
-  have hDint : D ⊆ r '' openSimplex (stdVertices 1) := by
+  have hDint : D ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [hr.image_openSimplex_stdVertices]
     intro x hx
     refine ⟨mem_of_mem_nhdsWithin (hDK hx) (hnhds x hx), ?_⟩
@@ -60,7 +60,7 @@ theorem IsCombinatorialManifold.exists_disk_neighborhood_of_disk_subset
     ∃ (M : Set (EuclideanSpace ℝ (Fin 3)))
       (r : (Fin 3 → ℝ) → EuclideanSpace ℝ (Fin 3)),
       IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) M ∧ M ⊆ K.space ∩ Ω ∧
-      D ⊆ r '' openSimplex (stdVertices 1) ∧
+      D ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1) ∧
       ∀ x ∈ D, ∀ᶠ y in 𝓝 x, y ∈ M ↔ y ∈ K.space := by
   obtain ⟨Γ, q, p, hq, hΓK, hDΓ, hpΓ, hpD, hag⟩ :=
     hK.exists_disk_chart_around_disk K hD hDK

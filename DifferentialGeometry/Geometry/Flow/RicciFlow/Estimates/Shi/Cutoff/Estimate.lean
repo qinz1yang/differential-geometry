@@ -315,13 +315,13 @@ private theorem cutWterms_nonpos
               ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x) +
             BernsteinTower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
               t ^ k * q ^ k * B.w k t x -
-            (3 / 2 : Real) * beta * towerFactCoeff m (k - 1) *
+            (3 / 2 : Real) * beta * BernsteinTower.towerFactCoeff m (k - 1) *
               t ^ (k - 1) * q ^ k * B.w k t x)) +
       (BernsteinTower.Gcoef (I := I) B m m *
               ((m : Real) * t ^ (m - 1) * q ^ (m + 1) * B.w m t x) +
             BernsteinTower.Gcoef (I := I) B m m * cutErrCoeff m * eps *
               t ^ m * q ^ m * B.w m t x -
-            (3 / 2 : Real) * beta * towerFactCoeff m (m - 1) *
+            (3 / 2 : Real) * beta * BernsteinTower.towerFactCoeff m (m - 1) *
               t ^ (m - 1) * q ^ m * B.w m t x +
             barTop * B.K * (t ^ m * q ^ (m + 1) * B.w m t x)) ≤ 0 := by
   classical
@@ -362,7 +362,7 @@ private theorem cutWterms_nonpos
             ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x) +
           BernsteinTower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
             t ^ k * q ^ k * B.w k t x -
-          (3 / 2 : Real) * beta * towerFactCoeff m (k - 1) *
+          (3 / 2 : Real) * beta * BernsteinTower.towerFactCoeff m (k - 1) *
             t ^ (k - 1) * q ^ k * B.w k t x ≤ 0 := by
     intro k hk
     simp only [Finset.mem_Ico] at hk
@@ -370,10 +370,10 @@ private theorem cutWterms_nonpos
     have hkm : k < m := hk.2
     have hkle : k ≤ m := hkm.le
     have hGk : BernsteinTower.Gcoef (I := I) B m k =
-        beta * towerFactCoeff m k := by
+        beta * BernsteinTower.towerFactCoeff m k := by
       rw [BernsteinTower.Gcoef, ite_eq_right (by omega : ¬ k = m)]
-    have hfac : (k : Real) * towerFactCoeff m k =
-        towerFactCoeff m (k - 1) :=
+    have hfac : (k : Real) * BernsteinTower.towerFactCoeff m k =
+        BernsteinTower.towerFactCoeff m (k - 1) :=
       nat_mul_towerFactCoeff m hk1
     have hG0 : 0 ≤ BernsteinTower.Gcoef (I := I) B m k :=
       BernsteinTower.Gcoef_nonneg (I := I) B m k
@@ -385,7 +385,7 @@ private theorem cutWterms_nonpos
     have htime :
         BernsteinTower.Gcoef (I := I) B m k *
             ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x) ≤
-          beta * towerFactCoeff m (k - 1) *
+          beta * BernsteinTower.towerFactCoeff m (k - 1) *
             (t ^ (k - 1) * q ^ k * B.w k t x) := by
       rw [hGk]
       have hpowmul : t ^ (k - 1) * q ^ (k + 1) * B.w k t x ≤
@@ -393,29 +393,29 @@ private theorem cutWterms_nonpos
         exact mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left hqpow (pow_nonneg ht0 (k - 1))) hw0
       calc
-        beta * towerFactCoeff m k *
+        beta * BernsteinTower.towerFactCoeff m k *
               ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x) =
-            (beta * ((k : Real) * towerFactCoeff m k)) *
+            (beta * ((k : Real) * BernsteinTower.towerFactCoeff m k)) *
               (t ^ (k - 1) * q ^ (k + 1) * B.w k t x) := by ring
-        _ = (beta * towerFactCoeff m (k - 1)) *
+        _ = (beta * BernsteinTower.towerFactCoeff m (k - 1)) *
               (t ^ (k - 1) * q ^ (k + 1) * B.w k t x) := by rw [hfac]
-        _ ≤ (beta * towerFactCoeff m (k - 1)) *
+        _ ≤ (beta * BernsteinTower.towerFactCoeff m (k - 1)) *
               (t ^ (k - 1) * q ^ k * B.w k t x) :=
           mul_le_mul_of_nonneg_left hpowmul
             (mul_nonneg hbeta0 (towerFactCoeff_nonneg _ _))
     have hGprev : BernsteinTower.Gcoef (I := I) B m k ≤
-        beta * towerFactCoeff m (k - 1) := by
+        beta * BernsteinTower.towerFactCoeff m (k - 1) := by
       rw [hGk, ← hfac]
-      have hfact0 : 0 ≤ towerFactCoeff m k := towerFactCoeff_nonneg _ _
+      have hfact0 : 0 ≤ BernsteinTower.towerFactCoeff m k := towerFactCoeff_nonneg _ _
       apply mul_le_mul_of_nonneg_left _ hbeta0
       calc
-        towerFactCoeff m k = 1 * towerFactCoeff m k := by ring
-        _ ≤ (k : Real) * towerFactCoeff m k :=
+        BernsteinTower.towerFactCoeff m k = 1 * BernsteinTower.towerFactCoeff m k := by ring
+        _ ≤ (k : Real) * BernsteinTower.towerFactCoeff m k :=
           mul_le_mul_of_nonneg_right (by exact_mod_cast hk1) hfact0
     have herr :
         BernsteinTower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
               t ^ k * q ^ k * B.w k t x ≤
-          (1 / 2 : Real) * (beta * towerFactCoeff m (k - 1)) *
+          (1 / 2 : Real) * (beta * BernsteinTower.towerFactCoeff m (k - 1)) *
             (t ^ (k - 1) * q ^ k * B.w k t x) := by
       have htk : t ^ k = t * t ^ (k - 1) := by
         calc
@@ -436,11 +436,11 @@ private theorem cutWterms_nonpos
               (t ^ (k - 1) * q ^ k * B.w k t x) := by
           exact mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_left he hG0) hz0
-        _ ≤ ((beta * towerFactCoeff m (k - 1)) * (1 / 2 : Real)) *
+        _ ≤ ((beta * BernsteinTower.towerFactCoeff m (k - 1)) * (1 / 2 : Real)) *
               (t ^ (k - 1) * q ^ k * B.w k t x) := by
           exact mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_right hGprev (by norm_num)) hz0
-        _ = (1 / 2 : Real) * (beta * towerFactCoeff m (k - 1)) *
+        _ = (1 / 2 : Real) * (beta * BernsteinTower.towerFactCoeff m (k - 1)) *
               (t ^ (k - 1) * q ^ k * B.w k t x) := by ring
     linarith only [htime, herr]
   have hmidsum :
@@ -449,14 +449,14 @@ private theorem cutWterms_nonpos
               ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x) +
             BernsteinTower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
               t ^ k * q ^ k * B.w k t x -
-            (3 / 2 : Real) * beta * towerFactCoeff m (k - 1) *
+            (3 / 2 : Real) * beta * BernsteinTower.towerFactCoeff m (k - 1) *
               t ^ (k - 1) * q ^ k * B.w k t x)) ≤ 0 :=
     Finset.sum_nonpos hmid
   have hGm : BernsteinTower.Gcoef (I := I) B m m = 1 := by
     rw [BernsteinTower.Gcoef]
     simp
-  have hfactm : towerFactCoeff m (m - 1) = 1 := by
-    rw [towerFactCoeff]
+  have hfactm : BernsteinTower.towerFactCoeff m (m - 1) = 1 := by
+    rw [BernsteinTower.towerFactCoeff]
     rw [div_self (by exact_mod_cast (Nat.factorial_pos (m - 1)).ne')]
   have hwm0 : 0 ≤ B.w m t x := B.quantity_nonneg m t ht x
   have hz0 : 0 ≤ t ^ (m - 1) * q ^ m * B.w m t x := by positivity
@@ -522,7 +522,7 @@ private theorem cutWterms_nonpos
               ((m : Real) * t ^ (m - 1) * q ^ (m + 1) * B.w m t x) +
             BernsteinTower.Gcoef (I := I) B m m * cutErrCoeff m * eps *
               t ^ m * q ^ m * B.w m t x -
-            (3 / 2 : Real) * beta * towerFactCoeff m (m - 1) *
+            (3 / 2 : Real) * beta * BernsteinTower.towerFactCoeff m (m - 1) *
               t ^ (m - 1) * q ^ m * B.w m t x +
             barTop * B.K * (t ^ m * q ^ (m + 1) * B.w m t x) ≤ 0 := by
     rw [hGm, hfactm, one_mul, one_mul]
@@ -551,7 +551,7 @@ private theorem cutWsum_nonpos
           ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x)) -
       (3 / 2 : Real) * beta *
         (∑ k ∈ Finset.range m,
-          towerFactCoeff m k * t ^ k * q ^ (k + 1) * B.w (k + 1) t x) +
+          BernsteinTower.towerFactCoeff m k * t ^ k * q ^ (k + 1) * B.w (k + 1) t x) +
       barTop * B.K * (t ^ m * q ^ (m + 1) * B.w m t x) +
       (∑ k ∈ Finset.range (m + 1),
         BernsteinTower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
@@ -572,7 +572,7 @@ private theorem cutWsum_nonpos
     BernsteinTower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
       t ^ k * q ^ k * B.w k t x
   let negTerm : Nat → Real := fun k =>
-    towerFactCoeff m (k - 1) * t ^ (k - 1) * q ^ k * B.w k t x
+    BernsteinTower.towerFactCoeff m (k - 1) * t ^ (k - 1) * q ^ k * B.w k t x
   have hcore' :
       (∑ k ∈ Finset.Ico 1 m, timeTerm k) +
           (∑ k ∈ Finset.Ico 1 m, errTerm k) -
@@ -593,7 +593,7 @@ private theorem cutWsum_nonpos
     BernsteinTower.sum_range_succ_split errTerm hm
   have hnegIcc :
       (∑ k ∈ Finset.range m,
-        towerFactCoeff m k * t ^ k * q ^ (k + 1) * B.w (k + 1) t x) =
+        BernsteinTower.towerFactCoeff m k * t ^ k * q ^ (k + 1) * B.w (k + 1) t x) =
         ∑ k ∈ Finset.Icc 1 m, negTerm k := by
     have hIcc : Finset.Ico 1 (m + 1) = Finset.Icc 1 m := by
       ext k
@@ -614,7 +614,7 @@ private theorem cutWsum_nonpos
     omega
   have hneg :
       (∑ k ∈ Finset.range m,
-        towerFactCoeff m k * t ^ k * q ^ (k + 1) * B.w (k + 1) t x) =
+        BernsteinTower.towerFactCoeff m k * t ^ k * q ^ (k + 1) * B.w (k + 1) t x) =
         (∑ k ∈ Finset.Ico 1 m, negTerm k) + negTerm m := by
     rw [hnegIcc, ← Finset.sum_erase_add _ _ hmIcc, herase]
   have herr0 : errTerm 0 =
@@ -625,7 +625,7 @@ private theorem cutWsum_nonpos
   change (∑ k ∈ Finset.range (m + 1), timeTerm k) -
       (3 / 2 : Real) * beta *
         (∑ k ∈ Finset.range m,
-          towerFactCoeff m k * t ^ k * q ^ (k + 1) * B.w (k + 1) t x) +
+          BernsteinTower.towerFactCoeff m k * t ^ k * q ^ (k + 1) * B.w (k + 1) t x) +
       barTop * B.K * (t ^ m * q ^ (m + 1) * B.w m t x) +
       (∑ k ∈ Finset.range (m + 1), errTerm k) ≤ errTerm 0
   rw [htime, herr, hneg]
@@ -972,8 +972,8 @@ private theorem GfunSupport_parabolic_le
         (towerBarTop B.c (towerConst B.c B.α) m +
           towerBeta B.c B.α (towerConst B.c B.α) m *
             ∑ i ∈ Finset.range m,
-              towerFactCoeff m i *
-                towerBarGood B.c (towerConst B.c B.α) i) * B.K ^ 3 +
+              BernsteinTower.towerFactCoeff m i *
+                BernsteinTower.towerBarGood B.c (towerConst B.c B.α) i) * B.K ^ 3 +
         9 * eps * BernsteinTower.Gcoef (I := I) B m 0 * B.K ^ 2 := by
   classical
   dsimp only
@@ -1150,13 +1150,13 @@ private theorem GfunSupport_parabolic_le
     BernsteinTower.Gcoef (I := I) B m i *
       ((i : Real) * t ^ (i - 1) * q ^ (i + 1) * B.w i t x)
   let negTerm : Nat → Real := fun i ↦
-    (3 / 2 : Real) * beta * towerFactCoeff m i * t ^ i * q ^ (i + 1) *
+    (3 / 2 : Real) * beta * BernsteinTower.towerFactCoeff m i * t ^ i * q ^ (i + 1) *
       B.w (i + 1) t x
   let errTerm : Nat → Real := fun i ↦
     BernsteinTower.Gcoef (I := I) B m i * cutErrCoeff i * eps *
       t ^ i * q ^ i * B.w i t x
   let forceTerm : Nat → Real := fun i ↦
-    beta * towerFactCoeff m i * towerBarGood B.c C i * B.K ^ 3
+    beta * BernsteinTower.towerFactCoeff m i * BernsteinTower.towerBarGood B.c C i * B.K ^ 3
   let lowerBound : Nat → Real := fun i ↦
     timeTerm i - negTerm i + errTerm i + forceTerm i
   let topNeg : Real := (3 / 2 : Real) * t ^ m * q ^ (m + 1) * B.w (m + 1) t x
@@ -1169,25 +1169,25 @@ private theorem GfunSupport_parabolic_le
     intro i hi
     have him : i < m := Finset.mem_range.mp hi
     have hGi : BernsteinTower.Gcoef (I := I) B m i =
-        beta * towerFactCoeff m i := by
+        beta * BernsteinTower.towerFactCoeff m i := by
       rw [BernsteinTower.Gcoef, ite_eq_right (by omega : ¬ i = m), hbeta, hC]
     have hR := BernsteinTower.tpow_mul_reactionSum_le (I := I) B i htpos
       (fun j hj ↦ hIH j (lt_of_le_of_lt hj him))
     rw [← hC] at hR
-    have hforce0 : 0 ≤ towerBarGood B.c C i * B.K ^ 3 :=
+    have hforce0 : 0 ≤ BernsteinTower.towerBarGood B.c C i * B.K ^ 3 :=
       mul_nonneg (by simpa only [hC] using towerBarGood_nonneg B.reactionConstant_nonneg B.α i)
         (pow_nonneg (le_of_lt B.curvatureBound_pos) 3)
     have hRq : q ^ (i + 1) *
         (t ^ i * towerReactionSum (M := M) B.w B.c i t x) ≤
-          towerBarGood B.c C i * B.K ^ 3 := by
+          BernsteinTower.towerBarGood B.c C i * B.K ^ 3 := by
       calc
         q ^ (i + 1) * (t ^ i * towerReactionSum (M := M) B.w B.c i t x) ≤
-            q ^ (i + 1) * (towerBarGood B.c C i * B.K ^ 3) :=
+            q ^ (i + 1) * (BernsteinTower.towerBarGood B.c C i * B.K ^ 3) :=
           mul_le_mul_of_nonneg_left hR (pow_nonneg hq0 (i + 1))
-        _ ≤ 1 * (towerBarGood B.c C i * B.K ^ 3) :=
+        _ ≤ 1 * (BernsteinTower.towerBarGood B.c C i * B.K ^ 3) :=
           mul_le_mul_of_nonneg_right (hqpow_le (i + 1)) hforce0
-        _ = towerBarGood B.c C i * B.K ^ 3 := one_mul _
-    have hcoef0 : 0 ≤ beta * towerFactCoeff m i :=
+        _ = BernsteinTower.towerBarGood B.c C i * B.K ^ 3 := one_mul _
+    have hcoef0 : 0 ≤ beta * BernsteinTower.towerFactCoeff m i :=
       mul_nonneg hbeta0 (towerFactCoeff_nonneg _ _)
     have hRqcoef := mul_le_mul_of_nonneg_left hRq hcoef0
     have hraw := hlevel i (Finset.mem_range.mpr (lt_trans him (Nat.lt_succ_self m)))
@@ -1256,7 +1256,7 @@ private theorem GfunSupport_parabolic_le
   have hforceSum :
       (∑ i ∈ Finset.range m, forceTerm i) =
         beta * (∑ i ∈ Finset.range m,
-          towerFactCoeff m i * towerBarGood B.c C i) * B.K ^ 3 := by
+          BernsteinTower.towerFactCoeff m i * BernsteinTower.towerBarGood B.c C i) * B.K ^ 3 := by
     dsimp only [forceTerm]
     rw [Finset.mul_sum, Finset.sum_mul]
     apply Finset.sum_congr rfl
@@ -1278,7 +1278,7 @@ private theorem GfunSupport_parabolic_le
       (∑ i ∈ Finset.range m, lowerBound i) + topBound ≤
         errTerm 0 +
           (barTop + beta * (∑ i ∈ Finset.range m,
-            towerFactCoeff m i * towerBarGood B.c C i)) * B.K ^ 3 := by
+            BernsteinTower.towerFactCoeff m i * BernsteinTower.towerBarGood B.c C i)) * B.K ^ 3 := by
     rw [hlowerSum, hforceSum]
     dsimp only [topBound]
     linarith only [hW', htopNeg0]
@@ -1318,8 +1318,8 @@ theorem GfunCut_parabolic_le
       (towerBarTop B.c (towerConst B.c B.α) m +
           towerBeta B.c B.α (towerConst B.c B.α) m *
             ∑ i ∈ Finset.range m,
-              towerFactCoeff m i *
-                towerBarGood B.c (towerConst B.c B.α) i) * B.K ^ 3 +
+              BernsteinTower.towerFactCoeff m i *
+                BernsteinTower.towerBarGood B.c (towerConst B.c B.α) i) * B.K ^ 3 +
         9 * cut.err n * BernsteinTower.Gcoef (I := I) B m 0 * B.K ^ 2 := by
   let support : ParabolicCutoffLowerSupportAt
       (I := I) G B.T (cut.err n) (cut.chi n) t x :=
@@ -1446,7 +1446,7 @@ theorem estimate_cutoff_at
         with haBar
       set bCore : Real :=
         (barTop + beta * ∑ i ∈ Finset.range m,
-          towerFactCoeff m i * towerBarGood B.c C i) * B.K ^ 3
+          BernsteinTower.towerFactCoeff m i * BernsteinTower.towerBarGood B.c C i) * B.K ^ 3
         with hbCore
       let bErr : Nat → Real := fun n ↦
         9 * cut.err n * BernsteinTower.Gcoef (I := I) B m 0 * B.K ^ 2
@@ -1457,7 +1457,7 @@ theorem estimate_cutoff_at
           (mul_nonneg hbeta0 (Nat.cast_nonneg (Nat.factorial (m - 1))))
           (pow_nonneg (le_of_lt B.curvatureBound_pos) 2)
       have hsum0 : 0 ≤ ∑ i ∈ Finset.range m,
-          towerFactCoeff m i * towerBarGood B.c C i := by
+          BernsteinTower.towerFactCoeff m i * BernsteinTower.towerBarGood B.c C i := by
         apply Finset.sum_nonneg
         intro i _
         exact mul_nonneg (towerFactCoeff_nonneg _ _)
@@ -1560,7 +1560,7 @@ theorem estimate_cutoff_at
           have hGc0 : BernsteinTower.Gcoef (I := I) B m 0 =
               beta * (Nat.factorial (m - 1) : Real) := by
             rw [BernsteinTower.Gcoef, ite_eq_right (by omega : ¬ (0 : Nat) = m),
-              towerFactCoeff]
+              BernsteinTower.towerFactCoeff]
             rw [Nat.factorial_zero, Nat.cast_one, div_one, ← hC, ← hbeta]
           have hchi := cut.range n 0 y h0mem
           have hw0 := B.quantity_nonneg 0 0 h0mem y
@@ -1724,7 +1724,7 @@ theorem estimate_cutoff_at
           ← hbarTop]
         have htK : t * B.K ≤ B.α := htK_slab t ht
         have hcoeff0 : 0 ≤ barTop + beta * ∑ i ∈ Finset.range m,
-            towerFactCoeff m i * towerBarGood B.c C i :=
+            BernsteinTower.towerFactCoeff m i * BernsteinTower.towerBarGood B.c C i :=
           add_nonneg hbarTop0 (mul_nonneg hbeta0 hsum0)
         have hKsq0 : 0 ≤ B.K ^ 2 := pow_nonneg (le_of_lt B.curvatureBound_pos) 2
         nlinarith only [mul_le_mul_of_nonneg_left htK (mul_nonneg hcoeff0 hKsq0)]
@@ -1759,7 +1759,7 @@ theorem estimate_barrier_at
         with haBar
       set bCore : Real :=
         (barTop + beta * ∑ i ∈ Finset.range m,
-          towerFactCoeff m i * towerBarGood B.c C i) * B.K ^ 3
+          BernsteinTower.towerFactCoeff m i * BernsteinTower.towerBarGood B.c C i) * B.K ^ 3
         with hbCore
       have hbeta0 : 0 ≤ beta := by
         simpa only [hbeta, hC] using towerBeta_nonneg B.reactionConstant_nonneg B.scale_nonneg m
@@ -1771,7 +1771,7 @@ theorem estimate_barrier_at
           (mul_nonneg hbeta0 (Nat.cast_nonneg (Nat.factorial (m - 1))))
           (pow_nonneg (le_of_lt B.curvatureBound_pos) 2)
       have hsum0 : 0 ≤ ∑ i ∈ Finset.range m,
-          towerFactCoeff m i * towerBarGood B.c C i := by
+          BernsteinTower.towerFactCoeff m i * BernsteinTower.towerBarGood B.c C i := by
         apply Finset.sum_nonneg
         intro i _
         exact mul_nonneg (towerFactCoeff_nonneg _ _)
@@ -1841,7 +1841,7 @@ theorem estimate_barrier_at
           have hGc0 : BernsteinTower.Gcoef (I := I) B m 0 =
               beta * (Nat.factorial (m - 1) : Real) := by
             rw [BernsteinTower.Gcoef, ite_eq_right (by omega : ¬ (0 : Nat) = m),
-              towerFactCoeff, Nat.factorial_zero, Nat.cast_one, div_one,
+              BernsteinTower.towerFactCoeff, Nat.factorial_zero, Nat.cast_one, div_one,
               ← hC, ← hbeta]
           have hchi := cut.range n 0 y h0mem
           have hchi_w : cut.chi n 0 y * B.w 0 0 y ≤ B.K ^ 2 := by
@@ -2056,7 +2056,7 @@ theorem estimate_barrier_at
           ← hbarTop]
         have htK : t * B.K ≤ B.α := htK_slab t ht
         have hcoeff0 : 0 ≤ barTop + beta * ∑ i ∈ Finset.range m,
-            towerFactCoeff m i * towerBarGood B.c C i :=
+            BernsteinTower.towerFactCoeff m i * BernsteinTower.towerBarGood B.c C i :=
           add_nonneg hbarTop0 (mul_nonneg hbeta0 hsum0)
         have hKsq0 : 0 ≤ B.K ^ 2 := pow_nonneg (le_of_lt B.curvatureBound_pos) 2
         nlinarith only [mul_le_mul_of_nonneg_left htK (mul_nonneg hcoeff0 hKsq0)]

@@ -95,7 +95,7 @@ theorem IsConeBase.of_isSubdivision {p : E} {L L₁ : Geometry.SimplicialComplex
       rw [← Finset.smul_sum, sum_weights_smul (hmem v hv)]
 
 theorem isConeBase_simplexBoundary {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    (hcard : 2 ≤ T.card) {p : E} (hp : p ∈ openSimplex T) :
+    (hcard : 2 ≤ T.card) {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) :
     IsConeBase p (simplexBoundary T hT) where
   notMem_space := by
     classical

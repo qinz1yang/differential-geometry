@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem IsPLBall.exists_neighborhood_pair_of_nested_disks {D M U : Set E}
     (hD : IsPLBall 2 D) (hdim : Module.finrank ℝ E = 3) {r : (Fin 3 → ℝ) → E}
     (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) M)
-    (hDM : D ⊆ r '' openSimplex (stdVertices 1)) (hU : IsOpen U) (hDU : D ⊆ U) :
+    (hDM : D ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1)) (hU : IsOpen U) (hDU : D ⊆ U) :
     ∃ N Q₁ Q₂ DQ : Set E, IsPLBall 3 N ∧ IsPLBall 3 Q₁ ∧ IsPLBall 3 Q₂ ∧
       Q₁ ∪ Q₂ = N ∧ Q₁ ∩ Q₂ = DQ ∧ IsPLBall 2 DQ ∧ N ∩ M = DQ ∧
       N ⊆ U ∧ D ⊆ DQ ∧ (∀ x ∈ D, N ∈ 𝓝 x) ∧
@@ -36,7 +36,7 @@ theorem IsPLBall.exists_neighborhood_pair_of_nested_disks {D M U : Set E}
   have hKball : IsPLBall 3 K.space := hKspace.symm ▸
     isPLBall_convexHull_of_affineIndependent T hT hTcard
   have hK := hKball.isCombinatorialManifoldWithBoundary
-  have hint : interior K.space = openSimplex T := by
+  have hint : interior K.space = Analysis.Convex.openSimplex T := by
     rw [hKspace, interior_convexHull_eq_openSimplex hT (by rw [hTcard, hdim])]
   have hMint : M ⊆ interior K.space := hMT.trans hint.symm.subset
   have hDint : D ⊆ interior K.space := hDsub.trans hMint

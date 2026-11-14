@@ -134,7 +134,7 @@ theorem openSimplex_subset_interior_of_frontier_inter_eq
     {s t : Finset E} (ht : t ∈ K.faces) (hst : s ⊆ t)
     (htrace : frontier K.space ∩ convexHull ℝ (t : Set E) =
       ⋃ v ∈ s, convexHull ℝ ((t.erase v : Finset E) : Set E)) :
-    openSimplex s ⊆ interior K.space := by
+    Analysis.Convex.openSimplex s ⊆ interior K.space := by
   let P := (faceStarComplex K s).space
   let A := ⋃ v ∈ s, convexHull ℝ ((t.erase v : Finset E) : Set E)
   let _ : Finite (faceStarComplex K s).faces := (faceStarComplex_faces_finite K s).to_subtype

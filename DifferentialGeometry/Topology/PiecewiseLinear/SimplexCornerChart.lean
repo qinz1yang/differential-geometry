@@ -58,7 +58,7 @@ theorem isPLHomeomorphOn_simplicialMap_simplex_vertex_star [FiniteDimensional �
     exact hT
   let haB : IsConeBase a B := (isConeBase_simplexComplex F hF haF hind).of_faces_subset
     (simplexBoundary_faces_subset_simplexComplex F hF)
-  have hc : c ∈ openSimplex F := centroid_mem_openSimplex hFne
+  have hc : c ∈ Analysis.Convex.openSimplex F := centroid_mem_openSimplex hFne
   let hcB : IsConeBase c B := isConeBase_simplexBoundary hF hFcard hc
   have : Finite B.faces := (simplexBoundary_faces_finite F hF).to_subtype
   have hidpl : IsPiecewiseAffineOn (id : E → E) B.space :=
@@ -155,7 +155,7 @@ theorem exists_isPLHomeomorphOn_simplex_vertex_star_to_simplex {F : Type*}
       f '' (simplexBoundary (T.erase a)
         (affineIndependent_of_subset hT (Finset.erase_subset a T))).space =
         (simplexBoundary S hS).space ∧
-      f '' openStar (simplexBoundary T hT) a = openSimplex S := by
+      f '' openStar (simplexBoundary T hT) a = Analysis.Convex.openSimplex S := by
   let L := starComplex (simplexBoundary T hT) a
   let g := simplicialMap L (Function.update id a ((T.erase a).centroid ℝ id))
   have hFcard : (T.erase a).card = n + 2 := by
@@ -267,7 +267,7 @@ theorem exists_isPLHomeomorphOn_simplex_vertex_star_euclidean [FiniteDimensional
   have hfront : (simplexBoundary S hS).space = frontier (convexHull ℝ (S : Set _)) := by
     classical
     rw [simplexBoundary_space S hS (by omega), frontier_convexHull_eq_biUnion_erase S hS hspan]
-  have hopenS : openSimplex S = interior (convexHull ℝ (S : Set _)) := by
+  have hopenS : Analysis.Convex.openSimplex S = interior (convexHull ℝ (S : Set _)) := by
     rw [openSimplex_eq_sdiff_simplexBoundary S hS, hfront,
       (S.finite_toSet.isCompact_convexHull ℝ).isClosed.frontier_eq]
     ext x

@@ -68,7 +68,7 @@ theorem exists_finite_normalFlowMap_tube_radius [NeZero (Module.finrank ℝ E)]
         range (fun s : B => e ⟨s, 0⟩) = S ∧
         (∀ x, infDist x S ≤ ℓ → ‖(e.symm x).2‖ = infDist x S) ∧
         ∀ x, ℓ ≤ infDist x S →
-          ‖(e.symm x).2‖ = ℓ - hittingTime φ (fun y => infDist y S) x ℓ ∧
+          ‖(e.symm x).2‖ = ℓ - Topology.Flow.FlowBand.hittingTime φ (fun y => infDist y S) x ℓ ∧
             ℓ ≤ ‖(e.symm x).2‖ := by
   obtain ⟨-, φ, ℓ, -, δ, -, hℓ, -, hδ, -, hℓε, -, -, -, -, -, -, -, -, -, -, -, -, -, -, e, he0,
     -, -, -, heinner, heouter, -⟩ := exists_finite_normalFlowMap_tube g hr hnorm hsec hSc hSne
@@ -83,7 +83,7 @@ theorem exists_finite_normalFlowMap_tube_radius [NeZero (Module.finrank ℝ E)]
   · rw [← hbS]
     exact congrArg range (funext he0)
   · obtain ⟨hτ0, hl, hsymm⟩ := heouter x hx
-    set τ := hittingTime φ (fun y => infDist y S) x ℓ with hτ
+    set τ := Topology.Flow.FlowBand.hittingTime φ (fun y => infDist y S) x ℓ with hτ
     have h4 : ‖(e.symm x).2‖ = ‖((ℓ - τ) / ℓ) • (e.symm (φ τ x)).2‖ := by rw [hsymm]
     have hpos : 0 ≤ (ℓ - τ) / ℓ := div_nonneg (by linarith) hℓ.le
     rw [h4, norm_smul, Real.norm_eq_abs, abs_of_nonneg hpos, hrad _ hl.le, hl,

@@ -35,7 +35,7 @@ theorem exists_edge_triangle
   have hsub := hframe.2.1
   have hmap := hframe.2.2.1
   let x : Ea := e.1.centroid ℝ id
-  have hxopen : x ∈ openSimplex e.1 :=
+  have hxopen : x ∈ Analysis.Convex.openSimplex e.1 :=
     centroid_mem_openSimplex (𝒦'.complex.nonempty_of_mem_faces e.2.1)
   have hxHull : x ∈ convexHull ℝ (e.1 : Set Ea) :=
     openSimplex_subset_convexHull e.1 hxopen

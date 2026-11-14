@@ -126,7 +126,7 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
       (by norm_num : (0 : ℝ) < 1 / 2) (U := W ∩ ({z₀} : Set Z)ᶜ)
       (fun x u hu hU => hrate x u hu fun s hs => ⟨(hU s hs).1.2, (hU s hs).2⟩)
       (fun x u hu hU => hFrate x u hu fun s hs => (hU s hs).1) hC₀W hp
-      (τ := fun s => hittingTime Φ η p s)
+      (τ := fun s => Flow.FlowBand.hittingTime Φ η p s)
       (fun s hs => (hspec p hp' s (hIcc s hs)).1) (fun s hs => (hspec p hp' s (hIcc s hs)).2.1)
       t.2 t'.2 htt'
     change F (e (p, ⟨t.1, hIcc t.1 t.2⟩) : Z) < F (e (p, ⟨t'.1, hIcc t'.1 t'.2⟩) : Z)

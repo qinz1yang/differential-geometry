@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointShell
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimRegions
 public import DifferentialGeometry.Topology.Maps.RelativeInterior
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -20,20 +21,20 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 theorem relInt_eq_diff_region {A X : Set sphereW.Carrier} (hXA : X ⊆ A)
     (hcov : A \ sphereCircleBundle.region ⊆ X)
     (hlim : ∀ p ∈ X ∩ sphereCircleBundle.region, p ∈ closure (A \ X)) :
-    relInt A X = X \ sphereCircleBundle.region := by
+    Topology.relInterior A X = X \ sphereCircleBundle.region := by
   have h := DifferentialGeometry.Topology.relInt_eq_sdiff_of_isClosed
     (A := A) (X := X) (K := sphereCircleBundle.region)
     isClosed_sphereCircleRegion hXA hcov hlim
-  simpa only [relInt] using h.1
+  simpa only [Topology.relInterior] using h.1
 
 theorem diff_relInt_eq {A X : Set sphereW.Carrier}
     (hcov : A \ sphereCircleBundle.region ⊆ X)
-    (hrel : relInt A X = X \ sphereCircleBundle.region) :
-    A \ relInt A X = sphereCircleBundle.region ∩ A := by
+    (hrel : Topology.relInterior A X = X \ sphereCircleBundle.region) :
+    A \ Topology.relInterior A X = sphereCircleBundle.region ∩ A := by
   have h := DifferentialGeometry.Topology.sdiff_relInt_eq_of_eq_sdiff
     (A := A) (X := X) (K := sphereCircleBundle.region) hcov (by
-      simpa only [relInt] using hrel)
-  simpa only [relInt] using h
+      simpa only [Topology.relInterior] using hrel)
+  simpa only [Topology.relInterior] using h
 
 theorem band_diff_region_subset_edge {x : sphereW.Carrier}
     (hx : -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5)
@@ -43,7 +44,7 @@ theorem band_diff_region_subset_edge {x : sphereW.Carrier}
   · exact absurd h hxR
 
 theorem sphere_relInt_edge :
-    relInt (slimExcisedRegion sphereSlimPieces) sphereEdgeBundle.edgePiece =
+    Topology.relInterior (slimExcisedRegion sphereSlimPieces) sphereEdgeBundle.edgePiece =
       sphereEdgeBundle.edgePiece \ sphereCircleBundle.region := by
   rw [sphere_regionM2]
   refine relInt_eq_diff_region (fun x hx => sphereHeight_edgePiece hx)
@@ -101,7 +102,7 @@ theorem sphere_boundaryM2_subset_band {x : sphereW.Carrier}
     norm_num
 
 theorem sphere_relInt_horizontal :
-    relInt sphereSlimPieces.residualBoundary sphereEdgeBundle.horizontalDisks =
+    Topology.relInterior sphereSlimPieces.residualBoundary sphereEdgeBundle.horizontalDisks =
       sphereEdgeBundle.horizontalDisks \ sphereCircleBundle.region := by
   rw [sphere_horizontalDisks_eq]
   refine relInt_eq_diff_region inter_subset_right ?_ ?_
@@ -128,7 +129,7 @@ theorem sphere_relInt_horizontal :
 theorem sphere_region_boundary :
     sphereCircleBundle.region ∩ sphereSlimPieces.residualBoundary =
       sphereSlimPieces.residualBoundary \
-        relInt sphereSlimPieces.residualBoundary sphereEdgeBundle.horizontalDisks := by
+        Topology.relInterior sphereSlimPieces.residualBoundary sphereEdgeBundle.horizontalDisks := by
   have hcov : sphereSlimPieces.residualBoundary \ sphereCircleBundle.region ⊆
       sphereEdgeBundle.horizontalDisks := by
     rw [sphere_horizontalDisks_eq]

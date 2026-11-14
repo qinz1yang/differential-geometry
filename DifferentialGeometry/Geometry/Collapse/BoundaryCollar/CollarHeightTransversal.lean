@@ -48,7 +48,7 @@ theorem CuspEmbedding.mfderiv_height_pos_of_mem (e : CuspEmbedding W g K δ X) {
   have hp : p ∈ cuspDomain := by
     change (0 : ℝ) < 100
     norm_num
-  have hU : IsOpen (e.toFun '' cuspDomain) := e.isOpen_image_cuspDomain
+  have hU : IsOpen (e.toFun '' cuspDomain) := e.isOpen_image_openness
   have hyU : e.toFun p ∈ e.toFun '' cuspDomain := mem_image_of_mem _ hp
   have hby : W.model.IsBoundaryPoint (e.toFun p) := (e.boundary_preimage hp).mpr rfl
   have hz : ContMDiffAt W.model 𝓘(ℝ, ℝ) 1 z (e.toFun p) :=
@@ -100,7 +100,7 @@ theorem CuspEmbedding.continuousOn_mfderiv_height_apply (e : CuspEmbedding W g K
     ContinuousOn (fun y => (show ℝ from mfderiv W.model 𝓘(ℝ, ℝ)
       (fun y => (invFunOn e.toFun cuspDomain y).2.val 0) y (V y))) (e.toFun '' cuspDomain) := by
   set z : W.Carrier → ℝ := fun y => (invFunOn e.toFun cuspDomain y).2.val 0 with hzdef
-  have hU : IsOpen (e.toFun '' cuspDomain) := e.isOpen_image_cuspDomain
+  have hU : IsOpen (e.toFun '' cuspDomain) := e.isOpen_image_openness
   have ht := e.contMDiffOn_height.continuousOn_tangentMapWithin le_rfl hU.uniqueMDiffOn
   have hsec : ContinuousOn (fun y => (⟨y, V y⟩ : TangentBundle W.model W.Carrier))
       (e.toFun '' cuspDomain) := hV.continuous.continuousOn

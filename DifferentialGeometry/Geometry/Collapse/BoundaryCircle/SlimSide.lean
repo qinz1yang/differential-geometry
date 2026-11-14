@@ -116,7 +116,7 @@ theorem exists_slimEnd_side {Bs : Bases C.toChain}
   have haB : a ∈ Bs.base 2 := Kc.arc_subset_base j ⟨_, hend, rfl⟩
   have hfd : ∀ p, MDifferentiableAt W.model
       𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) (C.toChain.stageMap 2) p :=
-    fun p => (C.stageMap_contMDiff 2 p).mdifferentiableAt (by simp)
+    fun p => (C.contMDiff_stageMap 2 p).mdifferentiableAt (by simp)
   rcases WF.slim_chart a haB with h | h
   · obtain ⟨σ, φ, O, h0, hσs, hσe, hσd, hO, hrσ, hφ, hr, hf⟩ := h
     obtain ⟨χ, hχs, hχa, N, hN, haN, hKN, hz, hout, hreg⟩ := slimEnd_side_of_chart h0 hσs hσe

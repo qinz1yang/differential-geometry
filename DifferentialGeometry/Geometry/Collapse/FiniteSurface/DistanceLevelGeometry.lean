@@ -51,18 +51,18 @@ theorem exists_outward_field_of_farPoint
           ((1 : ℝ →L[ℝ] ℝ).smulRight (V (Φ t x)))) ∧
         (∀ x t, 0 ≤ t → (∀ s ∈ Icc 0 t, Φ s x ∈ O ∩ ({z₀} : Set M)ᶜ) →
           infDist x ({z₀} : Set M) + 3 / 4 * t ≤ infDist (Φ t x) ({z₀} : Set M)) ∧
-        ContinuousOn (fun p : M × ℝ => hittingTime Φ (fun x => infDist x ({z₀} : Set M)) p.1 p.2)
+        ContinuousOn (fun p : M × ℝ => Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x ({z₀} : Set M)) p.1 p.2)
           (((fun x => infDist x ({z₀} : Set M)) ⁻¹' Icc (1 / 2 : ℝ) (37 / 4)) ×ˢ Icc (1 / 2 : ℝ) (37 / 4)) ∧
         (∀ x, infDist x ({z₀} : Set M) ∈ Icc (1 / 2 : ℝ) (37 / 4) → ∀ s ∈ Icc (1 / 2 : ℝ) (37 / 4),
-          infDist (Φ (hittingTime Φ (fun x => infDist x ({z₀} : Set M)) x s) x) ({z₀} : Set M) = s ∧
-          (∀ u ∈ uIcc 0 (hittingTime Φ (fun x => infDist x ({z₀} : Set M)) x s),
+          infDist (Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x ({z₀} : Set M)) x s) x) ({z₀} : Set M) = s ∧
+          (∀ u ∈ uIcc 0 (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x ({z₀} : Set M)) x s),
             infDist (Φ u x) ({z₀} : Set M) ∈ uIcc (infDist x ({z₀} : Set M)) s) ∧
-          3 / 4 * |hittingTime Φ (fun x => infDist x ({z₀} : Set M)) x s| ≤ |s - infDist x ({z₀} : Set M)| ∧
+          3 / 4 * |Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x ({z₀} : Set M)) x s| ≤ |s - infDist x ({z₀} : Set M)| ∧
           ∀ t, (∀ u ∈ uIcc 0 t, Φ u x ∈ O ∩ ({z₀} : Set M)ᶜ) → infDist (Φ t x) ({z₀} : Set M) = s →
-            hittingTime Φ (fun x => infDist x ({z₀} : Set M)) x s = t) ∧
+            Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x ({z₀} : Set M)) x s = t) ∧
         ∃ e : ({x : M // infDist x ({z₀} : Set M) = 5} × Icc (1 / 2 : ℝ) (37 / 4)) ≃ₜ {x : M // infDist x ({z₀} : Set M) ∈ Icc (1 / 2 : ℝ) (37 / 4)},
-          (∀ p, (e p : M) = Φ (hittingTime Φ (fun x => infDist x ({z₀} : Set M)) p.1 p.2) p.1) ∧
-          (∀ y, ((e.symm y).1 : M) = Φ (hittingTime Φ (fun x => infDist x ({z₀} : Set M)) y 5) y) ∧
+          (∀ p, (e p : M) = Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x ({z₀} : Set M)) p.1 p.2) p.1) ∧
+          (∀ y, ((e.symm y).1 : M) = Φ (Topology.Flow.FlowBand.hittingTime Φ (fun x => infDist x ({z₀} : Set M)) y 5) y) ∧
           (∀ y, ((e.symm y).2 : ℝ) = infDist (y : M) ({z₀} : Set M)) ∧
           (∀ p, infDist (e p : M) ({z₀} : Set M) = p.2) ∧
           ∀ x : {x : M // infDist x ({z₀} : Set M) = 5}, (e (x, ⟨5, by norm_num, by norm_num⟩) : M) = x := by

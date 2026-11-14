@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesClass
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerFacesAtFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HorizontalFacesAtFrontier
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -28,7 +29,7 @@ variable {A : SmoothDecompositionGeometry W E} {D : CutChoice A} (R : CutRows A 
 theorem localFaces_assemble_of_neighbourSet (F : JunctionFaceFacts A D R)
     (cov : CutCoverFacts A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (rimBase : R.edge.Base → R.circle.Base)
     (hrim : ∀ c ∈ R.edge.cbase, R.edge.rim c = R.circle.fibre (rimBase c))
     (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical) (hsub : D.edgeSet ⊆ D.M₂)

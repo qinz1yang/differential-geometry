@@ -467,7 +467,7 @@ private lemma lieCorrectionZeroTraceStep_toModel (g : SmoothRiemannianMetric I M
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [NeZero (Module.finrank ℝ E)] in
 private lemma lieCorrectionZero_vbArg (a b v0 v1 : E) : (fun i : Fin 4 =>
-      (Fin.cons a (Fin.cons b (![v0, v1] : Fin 2 → E)) : Fin 4 → E) (lieCorrectionZeroVectorBundleTracePermutation i)) =
+      (Fin.cons a (Fin.cons b (![v0, v1] : Fin 2 → E)) : Fin 4 → E) (Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation i)) =
       ![b, v0, v1, a] := by
   funext i
   fin_cases i <;> rfl
@@ -558,7 +558,7 @@ private lemma lieCorrectionZeroVBFib_basis_value (x : M) (D : Tensor0SSpace 2 I 
                 Tensor0SSpace.toModel D ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) ρ, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k])) := by
   classical
   rw [show lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x D =
-      (2 : ℝ) • lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroVectorBundleTracePermutation x
+      (2 : ℝ) • lieCorrectionZeroTraceStep (I := I) g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation x
         (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
           (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
             ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) D)) from by
@@ -571,7 +571,7 @@ private lemma lieCorrectionZeroVBFib_basis_value (x : M) (D : Tensor0SSpace 2 I 
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
         ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) D)
     with hP4
-  rw [lieCorrectionZeroTraceStep_toModel (I := I) g₁ 2 lieCorrectionZeroVectorBundleTracePermutation x P4
+  rw [lieCorrectionZeroTraceStep_toModel (I := I) g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation x P4
     ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j]]
   rw [show (∑ k : Fin (Module.finrank ℝ E),
       Tensor0SSpace.toModel P4
@@ -580,7 +580,7 @@ private lemma lieCorrectionZeroVBFib_basis_value (x : M) (D : Tensor0SSpace 2 I 
               ((Module.finBasis ℝ E).cDualBasis k)))
           (Fin.cons ((Module.finBasis ℝ E) k)
             (![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] : Fin 2 → E)) :
-            Fin 4 → E) (lieCorrectionZeroVectorBundleTracePermutation i'))) =
+            Fin 4 → E) (Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation i'))) =
     ∑ k : Fin (Module.finrank ℝ E),
       quadrilinearMapSlotBilinearAt (E := E) (Tensor0SSpace.toModel P4) 3 0 (by decide)
         ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j,
@@ -1075,7 +1075,7 @@ omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [NeZero (Module.finrank ℝ E)] in
 private lemma lieCorrectionZero_riemTopArg (a b v0 v1 : E) : (fun i : Fin 4 =>
       (Fin.cons a (Fin.cons b (![v0, v1] : Fin 2 → E)) : Fin 4 → E)
-        (lieCorrectionZeroRiemPerm2 i)) = ![v0, v1, a, b] := by
+        (Spectral.ricciQuadraticPermutationSwapBlocks i)) = ![v0, v1, a, b] := by
   funext i
   fin_cases i <;> rfl
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -1147,12 +1147,12 @@ private lemma lieCorrectionZeroRiemFib_basis_value (x : M) (D : Tensor0SSpace 2 
     lieCorrectionZeroTraceStep (I := I) g₀ 4 lieCorrectionZeroRiemPerm1 x
       (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x) D) with hT4
   rw [show lieCorrectionZeroRiemFib (I := I) g₀ g₁ x D =
-      (-1 : ℝ) • lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroRiemPerm2 x T4 from by
+      (-1 : ℝ) • lieCorrectionZeroTraceStep (I := I) g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks x T4 from by
     rw [lieCorrectionZeroRiemFib, hT4]
     rfl]
   rw [Tensor0SSpace.toModel_smul, smul_apply, smul_eq_mul,
     neg_one_mul, neg_inj]
-  rw [lieCorrectionZeroTraceStep_toModel (I := I) g₁ 2 lieCorrectionZeroRiemPerm2 x T4
+  rw [lieCorrectionZeroTraceStep_toModel (I := I) g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks x T4
     ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j]]
   rw [show (∑ m : Fin (Module.finrank ℝ E),
       Tensor0SSpace.toModel T4
@@ -1161,7 +1161,7 @@ private lemma lieCorrectionZeroRiemFib_basis_value (x : M) (D : Tensor0SSpace 2 
               ((Module.finBasis ℝ E).cDualBasis m)))
           (Fin.cons ((Module.finBasis ℝ E) m)
             (![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] : Fin 2 → E)) :
-            Fin 4 → E) (lieCorrectionZeroRiemPerm2 i'))) =
+            Fin 4 → E) (Spectral.ricciQuadraticPermutationSwapBlocks i'))) =
     ∑ m : Fin (Module.finrank ℝ E),
       lieCorrectionZeroSlotBilin (E := E) (Tensor0SSpace.toModel T4) 2 3 (by decide)
         ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i,

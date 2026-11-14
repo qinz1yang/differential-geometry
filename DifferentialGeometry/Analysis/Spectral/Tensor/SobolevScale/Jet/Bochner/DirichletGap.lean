@@ -1267,7 +1267,7 @@ private theorem spectralModeMass_base1
   obtain ⟨Cstep, hCstep_nn, hCstep⟩ :=
     iteratedCovGrad_l2NormSq_succ_le_rawConnLap_base_add_lower (I := I) (M := M) g₀ s 0
   obtain ⟨Csob, hCsob_nn, hCsob⟩ :=
-    hsJet_le (I := I) (M := M) g₀ s 1
+    Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g₀ s 1
   refine ⟨Cstep * Csob ^ 2, by positivity, fun u => ?_⟩
   have hS := hCstep u
   have hbase0 :
@@ -1342,7 +1342,7 @@ private theorem exists_iteratedCovGrad_l2NormSq_le_spectralModeMass_succ_add_low
         iteratedCovGrad_l2NormSq_succ_le_rawConnLap_base_add_lower (I := I) (M := M) g₀ s (N + 1)
       obtain ⟨Cih, hCih_nn, hCih⟩ := IH N (by omega)
       obtain ⟨Csob, hCsob_nn, hCsob⟩ :=
-        hsJet_le (I := I) (M := M) g₀ s (N + 2)
+        Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g₀ s (N + 2)
       refine ⟨Cstep * Csob ^ 2 + Cih, by positivity, fun u => ?_⟩
       have hS := hCstep u
       have hIH := hCih (rawTensorConnLapSmooth (I := I) g₀ 0 s u)

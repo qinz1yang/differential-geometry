@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCircleDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesDatum
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -145,7 +146,7 @@ theorem localFaces_vertical (F : JunctionFaceFacts A D R)
       · intro h
         exact ⟨⟨x, hxS⟩, ⟨hπ, h⟩, rfl⟩
     have hM2 : (x : W.Carrier) ∈ D.M₂ := interior_subset hM
-    change (x : W.Carrier) ∈ D.M₂ \ relInt D.M₂ D.edgeSet ↔ _
+    change (x : W.Carrier) ∈ D.M₂ \ Topology.relInterior D.M₂ D.edgeSet ↔ _
     rw [hrelint, hT]
     simp only [Set.mem_sdiff, hE, hVt, not_and, not_not, sub_nonneg]
     constructor

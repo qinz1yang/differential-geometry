@@ -105,10 +105,10 @@ theorem mem_geometricLink_boundaryComplex_of_height_eq_of_eventually
       · exact (hxv hxv').elim
     · intro hxq
       exact ⟨fun hxv => hqne (hxq.symm.trans hxv), Or.inl hxq⟩
-  have hqopen : q ∈ openSimplex ((insert q ({v} : Finset E)).erase v) := by
+  have hqopen : q ∈ Analysis.Convex.openSimplex ((insert q ({v} : Finset E)).erase v) := by
     rw [herase]
     exact mem_openSimplex_singleton q
-  have hropen : r t ∈ openSimplex (insert q {v}) := by
+  have hropen : r t ∈ Analysis.Convex.openSimplex (insert q {v}) := by
     apply openSegment_subset_openSimplex_of_mem_openSimplex_erase
       (M.indep hface) (by simp) hqopen
     simpa only [r, AffineMap.lineMap_apply_module', add_comm] using

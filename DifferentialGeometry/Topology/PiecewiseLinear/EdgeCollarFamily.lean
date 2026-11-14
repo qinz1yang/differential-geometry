@@ -101,7 +101,7 @@ theorem tetraRadialPoint_mem_stdSimplex {b : Fin 4 → ℝ} (hb : b ∈ Convexit
     (openSimplex_stdVertices_subset_stdSimplex (stdCenter_mem_openSimplex 2)) hb ⟨ht0, ht1⟩
 
 theorem tetraRadialPoint_mem_openSimplex {b : Fin 4 → ℝ} (hb : b ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) {t : ℝ}
-    (ht0 : 0 ≤ t) (ht1 : t < 1) : tetraRadialPoint b t ∈ openSimplex (stdVertices 2) := by
+    (ht0 : 0 ≤ t) (ht1 : t < 1) : tetraRadialPoint b t ∈ Analysis.Convex.openSimplex (stdVertices 2) := by
   refine (mem_openSimplex_stdVertices_iff 2).mpr
     ⟨fun i => ?_, (tetraRadialPoint_mem_stdSimplex hb ht0 ht1.le).2⟩
   rw [tetraRadialPoint_apply]
@@ -218,7 +218,7 @@ theorem stdCenter_notMem_tetraRadialCollar (hB : B ⊆ stdSimplexBoundary 3)
 
 theorem mem_of_mem_tetraRadialCollar_of_notMem_openSimplex (hB : B ⊆ stdSimplexBoundary 3)
     (hτ1 : ∀ b, τ b ≤ 1 / 2) {z : Fin 4 → ℝ} (hz : z ∈ tetraRadialCollar B τ)
-    (hzo : z ∉ openSimplex (stdVertices 2)) : z ∈ B := by
+    (hzo : z ∉ Analysis.Convex.openSimplex (stdVertices 2)) : z ∈ B := by
   obtain ⟨b, hb, t, ht1, ht2, rfl⟩ := hz
   rcases ht2.lt_or_eq with ht | ht
   · exact absurd (tetraRadialPoint_mem_openSimplex (hB hb).1 (by linarith [hτ1 b]) ht) hzo
@@ -363,7 +363,7 @@ theorem exists_edgeCollarFamily (ht : IsTube K N C D Dbd h N') (V : E3 → Set E
   have hmodel : ∀ a : E3, ∃ g : (Fin 4 → ℝ) → E3, ∃ δ : ℝ, a ∈ K.vertices →
       ContinuousOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) ∧ InjOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) ∧
       g '' Convexity.StdSimplex.coordinateSet ℝ (Fin 4) = h '' C a ∧ g '' stdSimplexBoundary 3 = frontier (h '' C a) ∧
-      g '' openSimplex (stdVertices 2) = interior (h '' C a) ∧ 0 < δ ∧
+      g '' Analysis.Convex.openSimplex (stdVertices 2) = interior (h '' C a) ∧ 0 < δ ∧
       ∀ x ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 4), ∀ y ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 4), dist x y < δ →
         dist (g x) (g y) < ε := by
     intro a
@@ -474,7 +474,7 @@ theorem exists_edgeCollarFamily (ht : IsTube K N C D Dbd h N') (V : E3 → Set E
     have ha := hvert e he a hae
     obtain ⟨-, -, -, -, hgint, -, -⟩ := hg a ha
     obtain ⟨w, hw, rfl⟩ := hz
-    have hwo : w ∉ openSimplex (stdVertices 2) := by
+    have hwo : w ∉ Analysis.Convex.openSimplex (stdVertices 2) := by
       intro hwo
       apply hzi
       rw [← hgint]

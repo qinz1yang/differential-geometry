@@ -3714,7 +3714,7 @@ private lemma tensorHsNorm_uniform_bdd_of_liftJointSmooth
         ‖Analysis.Sobolev.iteratedCovGrad g 0 0 j (scalarCcLift g (F x))‖ := by
       exact le_of_sq_le_sq hb (norm_nonneg _)
     simpa using hle
-  obtain ⟨K, hK, hle⟩ := hs_le_jet (I := I) (M := M) g 0 m
+  obtain ⟨K, hK, hle⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g 0 m
   let B : ℕ → ℝ := fun j => (hjet_bdd j).choose
   have hBnn (j : ℕ) : 0 ≤ B j := (hjet_bdd j).choose_spec.1
   have hjets : ∀ t ∈ Set.Icc a b,

@@ -301,8 +301,8 @@ theorem one_add_lambda_eq_inv_val
     1 + Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
         (I := I) (M := M) i = (i.fst.val)⁻¹ := by
   have hpos : 0 < i.fst.val := tensorEigenIdx_val_pos (I := I) (M := M) i
-  change 1 + tensorLaplacianEigenvalueOf i.fst.val = (i.fst.val)⁻¹
-  rw [tensorLaplacianEigenvalueOf]
+  change 1 + Laplacian.laplacianEigenvalueOf i.fst.val = (i.fst.val)⁻¹
+  rw [Laplacian.laplacianEigenvalueOf]
   field_simp
   ring
 

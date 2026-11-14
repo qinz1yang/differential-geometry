@@ -111,7 +111,7 @@ theorem abs_nablaLapComm_T2_orthoBasis_le
       (S.base.rm13 t) (S.base.rm04 t x₀)
       (solution_rm04LowersRm13At (I := I) S t x₀)
       basis horth (nablaRm04Field (I := I) S t x₀) a c sidx
-  simpa [DifferentialGeometry.RicciFlow.compNormSq4,
+  simpa [Geometry.Curvature.compNormSq4,
     DifferentialGeometry.Geometry.Curvature.compNormSq4] using hmain
 
 theorem sum_pi_fin_succ {Idx : Type*} [Fintype Idx] {k : ℕ}

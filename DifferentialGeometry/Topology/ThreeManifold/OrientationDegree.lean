@@ -105,7 +105,7 @@ private theorem degree_simplex_chain_map (f : C(M, N)) {n : ℕ}
       Topology.singularSimplexChain (f.comp s) := by
   exact SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of M))
     (TopCat.toSSet.obj (TopCat.of N)) (TopCat.toSSet.map (TopCat.ofHom f))
-    Topology.integralCoefficients ((TopCat.toSSetObjEquiv (TopCat.of M) (.op ⦋n⦌)).symm s)
+    SingularPair.integerCoefficients ((TopCat.toSSetObjEquiv (TopCat.of M) (.op ⦋n⦌)).symm s)
 
 omit [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel ∞ N] in
 theorem diffeomorph_punctured_mapsTo (e : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N) (x : M) :
@@ -152,12 +152,12 @@ private theorem local_simplex_class_natural
         (RelativeIntegralChains N ({e x}ᶜ)).homologyπ 3 := by
     rw [HomologicalComplex.homologyπ_naturality, ← Category.assoc,
       HomologicalComplex.liftCycles_comp_cyclesMap]
-    apply congrArg (fun k : Topology.integralCoefficients ⟶ (RelativeIntegralChains N ({e x}ᶜ)).cycles 3 =>
+    apply congrArg (fun k : SingularPair.integerCoefficients ⟶ (RelativeIntegralChains N ({e x}ᶜ)).cycles 3 =>
       k ≫ (RelativeIntegralChains N ({e x}ᶜ)).homologyπ 3)
     apply (cancel_mono ((RelativeIntegralChains N ({e x}ᶜ)).iCycles 3)).1
     simp only [HomologicalComplex.liftCycles_i]
     exact local_simplex_chain_natural oM oN e x S S' hS
-  exact congrArg (fun k : Topology.integralCoefficients ⟶ LocalIntegralHomology N (e x) 3 => k (ULift.up 1)) hc
+  exact congrArg (fun k : SingularPair.integerCoefficients ⟶ LocalIntegralHomology N (e x) 3 => k (ULift.up 1)) hc
 
 theorem localOrientationClass_natural_diffeomorph
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)

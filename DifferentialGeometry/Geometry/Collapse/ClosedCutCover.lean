@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -57,7 +58,7 @@ theorem cut_slimSet_eq_image :
 
 theorem cut_M₂_eq_image :
     (S.closedStagesAt B hT hεr A zero).cut.M₂ = M.ψ '' (S.goodCut B hT hεr).M₂ := by
-  change zeroCuspComplement zero.rows M.cusp \ relInt (zeroCuspComplement zero.rows M.cusp)
+  change zeroCuspComplement zero.rows M.cusp \ Topology.relInterior (zeroCuspComplement zero.rows M.cusp)
     (S.closedStagesAt B hT hεr A zero).cut.slimSet = _
   rw [S.zero_cusp_interior_complement_eq_image zero, S.cut_slimSet_eq_image B hT hεr A zero, relInt_image M.ψ,
     ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective, (S.goodCut B hT hεr).M₂_eq]

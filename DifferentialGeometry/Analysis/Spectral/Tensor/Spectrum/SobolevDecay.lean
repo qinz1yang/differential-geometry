@@ -183,7 +183,7 @@ theorem eigen_toHs_le
     exists_toHs_norm_le_iteratedCovGrad_tensorL2Norm_sum
       (I := I) (M := M) g 0 s (2 * k)
   obtain ⟨Cjet, hCjet_nn, hjet⟩ :=
-    hsJet_le (I := I) (M := M) g s (2 * (2 * k))
+    Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s (2 * (2 * k))
   refine ⟨Crev * Cjet, mul_nonneg hCrev_nn hCjet_nn, fun i => ?_⟩
   set ei := eigenvectorSmooth (I := I) (M := M) g 0 s i with hei_def
   have hrev_i := hrev ei

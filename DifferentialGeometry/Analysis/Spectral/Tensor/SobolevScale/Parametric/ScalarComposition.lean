@@ -584,7 +584,7 @@ private theorem exists_norm_ccTensorToHs_one_le_add (g : SmoothRiemannianMetric 
     ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g 0 s,
       ‖ccTensorToHs (I := I) (M := M) g s (1 : ℝ) S‖ ≤
         C * (‖S‖ + ‖covGrad (I := I) (M := M) g 0 s S‖) := by
-  obtain ⟨C, hC, h⟩ := hs_le_jet (I := I) (M := M) g s 1
+  obtain ⟨C, hC, h⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g s 1
   have hcast : ((1 : ℕ) : ℝ) = 1 := by norm_num
   rw [hcast] at h
   refine ⟨C, hC, fun S => ?_⟩
@@ -632,7 +632,7 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_sub_le_of_isCompact
   obtain ⟨A, B, hA, hB, hab⟩ := exists_norm_covGrad_scalarCompOn_sub_le_of_isCompact
     (g := g) F hF hU hK hKU
   obtain ⟨Ch, hCh, hh⟩ := exists_norm_ccTensorToHs_one_le_add g 0
-  obtain ⟨Cj, hCj, hj⟩ := hsJet_le (I := I) (M := M) g 0 1
+  obtain ⟨Cj, hCj, hj⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 0 1
   have hjet (S : SmoothCcTensor g 0 0) :
       ‖S‖ + ‖covGrad g 0 0 S‖ ≤ Cj * ‖ccTensorToHs g 0 1 S‖ := by
     have h := hj S

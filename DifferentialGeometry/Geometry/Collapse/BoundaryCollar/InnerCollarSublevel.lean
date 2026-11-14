@@ -267,7 +267,7 @@ theorem CuspEmbedding.height_bounds_of_inner_bounds (e : CuspEmbedding W g K δ 
       (hη _).mdifferentiableAt (by simp)
     have hζd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) ζ (e.toFun p) :=
       (e.contMDiffOn_height.contMDiffAt
-        (e.isOpen_image_cuspDomain.mem_nhds (mem_image_of_mem _ hp))).mdifferentiableAt
+        (e.isOpen_image_openness.mem_nhds (mem_image_of_mem _ hp))).mdifferentiableAt
           one_ne_zero
     have hchain : mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ e.toFun) p v =
         mfderiv W.model 𝓘(ℝ, ℝ) η (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p v) := by
@@ -367,7 +367,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
   have hζe : ∀ p ∈ cuspDomain, ζ (e.toFun p) = p.2.val 0 := fun p hp => e.height_apply hp
   have hζd : ∀ p ∈ cuspDomain, MDifferentiableAt W.model 𝓘(ℝ, ℝ) ζ (e.toFun p) := fun p hp =>
     (e.contMDiffOn_height.contMDiffAt
-      (e.isOpen_image_cuspDomain.mem_nhds (mem_image_of_mem _ hp))).mdifferentiableAt
+      (e.isOpen_image_openness.mem_nhds (mem_image_of_mem _ hp))).mdifferentiableAt
         one_ne_zero
   obtain ⟨t₀⟩ := (inferInstance : Nonempty Topology.Torus)
   have h0dom : ((t₀, halfZero) : CuspHalfSpace) ∈ cuspDomain := by
@@ -388,7 +388,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
   have hGzX : ∀ x ∈ X, 0 < Gz x := fun x hx => e.mfderiv_height_pos_of_mem hx (hVin x (hXb x hx))
   set Ω₀ : Set W.Carrier := O ∩ (e.toFun '' cuspDomain ∩ Gz ⁻¹' Ioi 0) with hΩ₀
   have hΩ₀o : IsOpen Ω₀ :=
-    hO.inter (hGzc.isOpen_inter_preimage e.isOpen_image_cuspDomain isOpen_Ioi)
+    hO.inter (hGzc.isOpen_inter_preimage e.isOpen_image_openness isOpen_Ioi)
   have hXΩ₀ : X ⊆ Ω₀ := by
     intro x hx
     refine ⟨hBO x (hXb x hx), ?_, hGzX x hx⟩

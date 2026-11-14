@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -23,7 +24,7 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDe
 
 theorem residualSet_disjoint [IsEmpty (Fin n)] (R : CutRows A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (hNew : ∀ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1 ⊆ D.M₂)
     {Fl Fl' : R.slimPieces.ResidualFace} (hne : Fl ≠ Fl') :
     Disjoint (R.slimPieces.residualSet Fl) (R.slimPieces.residualSet Fl') := by
@@ -45,7 +46,7 @@ theorem residualSet_disjoint [IsEmpty (Fin n)] (R : CutRows A D)
       have hrel := hKR i ⟨hbd, hsl⟩
       have hM : (A.zero.piece i).map p ∈ D.M₂ := hNew e hxe
       exact (hM : (A.zero.piece i).map p ∈ zeroCuspComplement A.zero A.cusp \
-        relInt (zeroCuspComplement A.zero A.cusp) D.slimSet).2 hrel
+        Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet).2 hrel
     · exact (IsEmpty.false b).elim
   rcases Fl with ⟨F, hF⟩ | e <;> rcases Fl' with ⟨F', hF'⟩ | e'
   · rcases F with ⟨i, Fm⟩ | ⟨b, -⟩

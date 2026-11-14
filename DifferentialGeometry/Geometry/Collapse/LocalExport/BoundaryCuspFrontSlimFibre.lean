@@ -83,7 +83,7 @@ theorem cuspFront_eq_slimFibre_direct {Bs : Bases C.toChain}
     (C.toChain.stageMap 2) (Bs.source 2) (C.toChain.cuspFront i)
     (C.toChain.stageMap 2 '' (C.toChain.cuspFront i ∩ Bs.source 2))
     (Bs.isOpen_source 2 (by decide)) (Bs.continuousOn_stageMap 2)
-    (C.isPreconnected_cuspFront_BGR hrd hrd4 hrdc hprem hθ i) hSX ⟨O, hO, hOD⟩
+    (C.isPreconnected_cuspFront hrd hrd4 hrdc hprem hθ i) hSX ⟨O, hO, hOD⟩
     (Bs.proper 2 {C.toChain.stageMap 2 p}
       (singleton_subset_iff.mpr (Bs.image_eq 2 ▸ mem_image_of_mem _ hpX)) isCompact_singleton)
     ⟨p, hpX, rfl⟩

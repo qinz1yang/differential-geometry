@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -19,12 +20,12 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem relInt_subset_right {X : Type*} [TopologicalSpace X] {A S : Set X} : relInt A S ⊆ S := by
+theorem relInt_subset_right {X : Type*} [TopologicalSpace X] {A S : Set X} : Topology.relInterior A S ⊆ S := by
   rintro _ ⟨x, hx, rfl⟩
   exact interior_subset (s := Subtype.val ⁻¹' S) hx
 
 theorem interior_subset_relInt {X : Type*} [TopologicalSpace X] {A S : Set X}
-    (h : S ⊆ A) : interior S ⊆ relInt A S := by
+    (h : S ⊆ A) : interior S ⊆ Topology.relInterior A S := by
   intro x hx
   refine ⟨⟨x, h (interior_subset hx)⟩, ?_, rfl⟩
   exact mem_interior.2 ⟨Subtype.val ⁻¹' interior S,
@@ -59,12 +60,12 @@ theorem edgePiece_eq : R.edge.edgePiece = D.edgeSet :=
   D.edgePiece_edgeBundleOfCut R.edgeFacts
 
 theorem regionM2_eq : slimExcisedRegion R.slimPieces = D.M₂ := by
-  change zeroCuspComplement A.zero A.cusp \ relInt (zeroCuspComplement A.zero A.cusp) R.slimPieces.union = _
+  change zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) R.slimPieces.union = _
   rw [R.slim.union_eq]
   rfl
 
 theorem regionM3_eq : edgeExcisedRegion R.slimPieces R.edge = D.M₃ := by
-  change slimExcisedRegion R.slimPieces \ relInt (slimExcisedRegion R.slimPieces) R.edge.edgePiece = _
+  change slimExcisedRegion R.slimPieces \ Topology.relInterior (slimExcisedRegion R.slimPieces) R.edge.edgePiece = _
   rw [R.regionM2_eq, R.edgePiece_eq]
   rfl
 
@@ -134,7 +135,7 @@ theorem cover : (⋃ a, allPieces H.rows.slimPieces H.rows.edge H.rows.circle a)
   · rw [← H.rows.slim.union_eq] at hs
     obtain ⟨j, hj⟩ := mem_iUnion.1 hs
     exact mem_iUnion.2 ⟨Sum.inl (Sum.inr (Sum.inr j)), hj⟩
-  · by_cases hrel : x ∈ relInt D.M₂ D.edgeSet
+  · by_cases hrel : x ∈ Topology.relInterior D.M₂ D.edgeSet
     · refine mem_iUnion.2 ⟨Sum.inr true, ?_⟩
       change x ∈ H.rows.edge.edgePiece
       rw [H.rows.edgePiece_eq]

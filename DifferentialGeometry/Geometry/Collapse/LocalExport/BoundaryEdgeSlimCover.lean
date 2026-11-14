@@ -63,7 +63,7 @@ theorem mem_relInterior_of_arc_interior {Bs : Bases C.toChain}
     p ∈ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece := by
   obtain ⟨ℓ, V, δ, hV, hy, hδ, -, -, hcls, -, -⟩ := C.slim_point_datum WF Kc j
     (t₀ := t) ⟨ht.1.le, ht.2.le⟩ (δ₀ := 1) one_pos
-  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
+  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.contMDiff_stageMap 2).continuous
   have hU : IsOpen (Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' V) :=
     (Bs.isOpen_source 2 (by decide)).inter (hV.preimage hf₃)
   have harc : ∀ z ∈ Bs.base 2 ∩ V, z ∈ Kc.arc j '' Icc 0 1 := by

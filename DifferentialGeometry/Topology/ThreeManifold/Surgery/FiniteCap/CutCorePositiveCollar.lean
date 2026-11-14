@@ -72,9 +72,9 @@ theorem cuttingPositiveCylinderMap_mfderiv {δ : ℝ} (hδ : 0 < δ) (b : Bool)
     (q : positiveCuttingCylinder (cuttingCollarWidth δ)) :
     mfderiv PosIC PosIC (cuttingPositiveCylinderMap hδ b) q =
       mfderiv PosIC PosIC (cylinderAxialDiffeomorph (I := 𝓡 2) (M := PosS2)
-        (cuttingSign b) (cuttingSign b) (cuttingSign_sq b)) q.val := by
+        (Topology.boolSign b) (Topology.boolSign b) (cuttingSign_sq b)) q.val := by
   let D := cylinderAxialDiffeomorph (I := 𝓡 2) (M := PosS2)
-    (cuttingSign b) (cuttingSign b) (cuttingSign_sq b)
+    (Topology.boolSign b) (Topology.boolSign b) (cuttingSign_sq b)
   have hκ := cuttingPositiveCylinderMap_contMDiff hδ b
   have hl := mfderiv_comp q
     ((contMDiff_subtype_val (I := PosIC) (U := bufferedCylinder δ) (n := ∞)).mdifferentiableAt (by simp))
@@ -101,7 +101,7 @@ theorem cuttingPositiveCylinderMap_isLocalDiffeomorph {δ : ℝ} (hδ : 0 < δ) 
   intro q
   rw [cuttingPositiveCylinderMap_mfderiv]
   exact ((cylinderAxialDiffeomorph (I := 𝓡 2) (M := PosS2)
-    (cuttingSign b) (cuttingSign b) (cuttingSign_sq b)).isLocalDiffeomorph.mfderivToContinuousLinearEquiv (by simp) q.val).injective
+    (Topology.boolSign b) (Topology.boolSign b) (cuttingSign_sq b)).isLocalDiffeomorph.mfderivToContinuousLinearEquiv (by simp) q.val).injective
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H)

@@ -63,7 +63,7 @@ theorem boundaryComplex_faceStarComplex_inter_convexHull_of_isGlueIso_planar
   have hneQ : Q.space ≠ convexHull ℝ ((t.image φ : Finset _) : Set _) := by
     intro heq
     let x := (s.image φ).centroid ℝ id
-    have hx : x ∈ openSimplex (s.image φ) := centroid_mem_openSimplex (L.nonempty_of_mem_faces hsL)
+    have hx : x ∈ Analysis.Convex.openSimplex (s.image φ) := centroid_mem_openSimplex (L.nonempty_of_mem_faces hsL)
     have hxint := openSimplex_subset_interior_of_frontier_inter_eq Q htQ hstL
       (by simpa only [Finset.coe_erase] using htraceQ) hx
     have hxfront : x ∈ frontier (convexHull ℝ ((t.image φ : Finset _) : Set _)) := by

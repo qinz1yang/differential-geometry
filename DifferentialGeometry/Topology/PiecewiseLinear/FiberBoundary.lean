@@ -55,7 +55,7 @@ theorem mem_frontier_space_iff_mem_boundaryComplex_fiber {n : ℕ}
     (K A L : Geometry.SimplicialComplex ℝ E) [Finite A.faces] [Finite L.faces]
     (hAK : A.faces ⊆ K.faces) (hdim : Module.finrank ℝ E = n + 2)
     (hL : IsPLBall (n + 1) L.space) {s : Finset E} (hs : s ∈ K.faces)
-    {x : E} (hx : x ∈ openSimplex s) (hxA : x ∈ A.space)
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) (hxA : x ∈ A.space)
     {u v : E} (hu : u ∈ s) (hv : v ∈ s) (ℓ : E →ₗ[ℝ] ℝ) (hℓuv : ℓ v ≠ ℓ u)
     (hLspace : L.space = A.space ∩ {y | ℓ y = ℓ x}) :
     x ∈ frontier A.space ↔ x ∈ (boundaryComplex (n + 1) L).space := by

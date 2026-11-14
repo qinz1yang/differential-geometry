@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialHeightLayout
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeRegistry
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -49,7 +50,7 @@ theorem radial_shared_false (e : SharedFace radialSlims) : e.val.val.2 = false :
   · simp [radialSlimKind, hb] at he
 
 theorem radial_shared_removed (e : SharedFace radialSlims) :
-    radialSlims.endSet e.val ⊆ relInt (zeroCuspComplement radialZeros radialCuspCores)
+    radialSlims.endSet e.val ⊆ Topology.relInterior (zeroCuspComplement radialZeros radialCuspCores)
       radialSlims.union := by
   intro p hp
   rw [radial_end_height, radial_shared_false e] at hp
@@ -137,10 +138,10 @@ theorem radial_horizontal_empty : radialEdgeBundle.horizontalDisks =
 
 theorem radial_region_boundary : radialCircleBundle.region ∩ radialSlims.residualBoundary =
     radialSlims.residualBoundary \
-      relInt radialSlims.residualBoundary radialEdgeBundle.horizontalDisks := by
+      Topology.relInterior radialSlims.residualBoundary radialEdgeBundle.horizontalDisks := by
   rw [radial_horizontal_empty]
-  have hi : relInt radialSlims.residualBoundary (∅ : Set carrier.Carrier) = ∅ := by
-    unfold relInt
+  have hi : Topology.relInterior radialSlims.residualBoundary (∅ : Set carrier.Carrier) = ∅ := by
+    unfold Topology.relInterior
     simp
   rw [hi, sdiff_empty, radial_boundary_height, radialCircleBundle_region]
   ext p

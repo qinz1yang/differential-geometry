@@ -54,7 +54,7 @@ theorem exists_isPLBall_transverse_of_isPLBall {P A U : Set (EuclideanSpace ℝ 
       (frontier P' ∩ C.space).Finite ∧
       ∃ M N : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)), M.faces.Finite ∧
         N.faces ⊆ M.faces ∧ M.space = frontier P' ∧ N.space = frontier P' ∩ L.space ∧
-        ∀ σ ∈ M.faces, σ ∉ N.faces → Disjoint (openSimplex σ) L.space := by
+        ∀ σ ∈ M.faces, σ ∉ N.faces → Disjoint (Analysis.Convex.openSimplex σ) L.space := by
   classical
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
   have hS : IsPLSphere 2 (frontier P) := hP.isPLSphere_frontier

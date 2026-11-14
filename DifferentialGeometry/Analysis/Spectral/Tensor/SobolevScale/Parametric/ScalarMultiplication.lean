@@ -71,8 +71,8 @@ theorem smul_hs_uniform (g : SmoothRiemannianMetric I M)
   obtain ⟨D, hD_nn, hD⟩ :=
     smul_jet_uniform (I := I) (M := M) g zeta hK hKS hzeta
   intro n
-  obtain ⟨Cout, hCout_nn, hCout⟩ := hs_le_jet (I := I) (M := M) g 0 n
-  obtain ⟨Cin, hCin_nn, hCin⟩ := hsJet_le (I := I) (M := M) g 0 n
+  obtain ⟨Cout, hCout_nn, hCout⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g 0 n
+  obtain ⟨Cin, hCin_nn, hCin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 0 n
   let Dsum : ℝ := ∑ j ∈ Finset.range (n + 1), D j
   have hDsum_nn : 0 ≤ Dsum := by
     exact Finset.sum_nonneg fun j _ ↦ hD_nn j

@@ -130,7 +130,7 @@ theorem exists_norm_representative_sub_le_sqrt_dist
         (scalarH1ToContinuous g u) (y : AddCircle (1 : ℝ))| ≤
         C * ‖u‖ * Real.sqrt |x - y| := by
   obtain ⟨C, hC, hcore⟩ := exists_scalar0_sub_le g
-  obtain ⟨A, hA, hjet⟩ := hsJet_le g 0 0
+  obtain ⟨A, hA, hjet⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm g 0 0
   let D := ‖parameterDerivativeHs g 0‖
   have hD : 0 ≤ D := norm_nonneg _
   have hnormeq {a b : ℝ} (h : a = b) (S : SmoothCcTensor g 0 0) :

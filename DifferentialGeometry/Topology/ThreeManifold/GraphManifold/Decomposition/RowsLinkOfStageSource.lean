@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsDecompositionLink
 public import DifferentialGeometry.Topology.Fiber.Preimage
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -240,15 +241,15 @@ theorem edgeSetSrc_of_stage {q : W.Carrier → Bs} {ι : A.edge.Base → Bs}
 omit [TopologicalSpace Bs] in
 theorem regionsLinkSrc_of_stage {Rw : Rows W E} (L : RowsRegionLink A D Rw)
     {M₁c pieceB edgeB M₂c M₃c : Set W.Carrier} (hM₁ : zeroCuspComplement A.zero A.cusp = M₁c)
-    (hS : D.slimSet = pieceB) (hE : D.edgeSet = edgeB) (hM₂ : M₂c = M₁c \ relInt M₁c pieceB)
-    (hM₃ : M₃c = M₂c \ relInt M₂c edgeB) :
+    (hS : D.slimSet = pieceB) (hE : D.edgeSet = edgeB) (hM₂ : M₂c = M₁c \ Topology.relInterior M₁c pieceB)
+    (hM₃ : M₃c = M₂c \ Topology.relInterior M₂c edgeB) :
     zeroCuspComplement Rw.zero Rw.cusp = M₁c ∧ slimExcisedRegion Rw.slim = M₂c ∧
       edgeExcisedRegion Rw.slim Rw.edge = M₃c ∧ Rw.circle.region = M₃c := by
   have h2 : D.M₂ = M₂c := by
-    change zeroCuspComplement A.zero A.cusp \ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet = _
+    change zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet = _
     rw [hM₁, hS, hM₂]
   have h3 : D.M₃ = M₃c := by
-    change D.M₂ \ relInt D.M₂ D.edgeSet = _
+    change D.M₂ \ Topology.relInterior D.M₂ D.edgeSet = _
     rw [h2, hE, hM₃]
   exact ⟨L.regionM1_eq.trans hM₁, L.regionM2_eq.trans h2, L.regionM3_eq.trans h3,
     L.region_M3.trans h3⟩

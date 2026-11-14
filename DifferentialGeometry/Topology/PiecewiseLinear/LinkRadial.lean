@@ -56,7 +56,7 @@ theorem exists_isPLHomeomorphOn_geometricLink_of_isConeBase [FiniteDimensional �
       ∃ s : ℝ, 0 < s ∧ u + s • (w - u) ∈ convexHull ℝ (τ : Set E) := by
     intro σ hσ
     obtain ⟨hσne, huσ, hins⟩ := (SimplicialComplex.mem_geometricLink_singleton K' u σ).mp hσ
-    obtain ⟨x, hx⟩ : ∃ x, x ∈ openSimplex (insert u σ) :=
+    obtain ⟨x, hx⟩ : ∃ x, x ∈ Analysis.Convex.openSimplex (insert u σ) :=
       ⟨_, centroid_mem_openSimplex (Finset.insert_nonempty u σ)⟩
     have hxconv : x ∈ convexHull ℝ ((insert u σ : Finset E) : Set E) :=
       openSimplex_subset_convexHull _ hx

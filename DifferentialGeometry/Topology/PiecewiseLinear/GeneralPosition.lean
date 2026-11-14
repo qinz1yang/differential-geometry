@@ -517,7 +517,7 @@ theorem exists_triangulation_inter_add_const [FiniteDimensional ℝ E]
       obtain ⟨t, ht, hxt⟩ := L.mem_space_iff.mp hxL
       exact mem_iUnion.mpr ⟨(⟨s, hs⟩, ⟨t, ht⟩), ⟨y, hys, rfl⟩, hxt⟩
   refine ⟨G, hfin, hspace', fun u hu => ?_⟩
-  have huc : u.centroid ℝ id ∈ openSimplex u := centroid_mem_openSimplex (G.nonempty_of_mem_faces
+  have huc : u.centroid ℝ id ∈ Analysis.Convex.openSimplex u := centroid_mem_openSimplex (G.nonempty_of_mem_faces
     hu)
   have hucG : u.centroid ℝ id ∈ G.space :=
     G.convexHull_subset_space hu (openSimplex_subset_convexHull u huc)
@@ -755,8 +755,8 @@ theorem exists_weights_zero_of_mem_vectorSpan {s : Finset E} {d : E}
     exact hwd.symm
 
 theorem eventually_mem_openSimplex_of_mem_vectorSpan {s : Finset E} {x d : E}
-    (hx : x ∈ openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) :
-    ∀ᶠ t : ℝ in 𝓝 0, x + t • d ∈ openSimplex s := by
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) :
+    ∀ᶠ t : ℝ in 𝓝 0, x + t • d ∈ Analysis.Convex.openSimplex s := by
   classical
   obtain ⟨α, hαpos, hαsum, hαx⟩ := hx
   obtain ⟨β, hβsum, hβd⟩ := exists_weights_zero_of_mem_vectorSpan hd
@@ -815,8 +815,8 @@ theorem IsCombinatorialManifoldWithBoundary.codimension_one_cofaces_of_notMem_bo
 
 open Classical in
 theorem eventually_mem_openSimplex_insert_of_mem_vectorSpan {s : Finset E} {x d w : E}
-    (hx : x ∈ openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hw : w ∉ s) :
-    ∀ᶠ t : ℝ in 𝓝 0, 0 < t → x + t • (w - x + d) ∈ openSimplex (insert w s) := by
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hw : w ∉ s) :
+    ∀ᶠ t : ℝ in 𝓝 0, 0 < t → x + t • (w - x + d) ∈ Analysis.Convex.openSimplex (insert w s) := by
   obtain ⟨α, hαpos, hαsum, hαx⟩ := hx
   obtain ⟨β, hβsum, hβd⟩ := exists_weights_zero_of_mem_vectorSpan hd
   have hopen : IsOpen (⋂ v : s, {t : ℝ | 0 < α v + t * (β v - α v)}) :=
@@ -849,10 +849,10 @@ theorem eventually_mem_openSimplex_insert_of_mem_vectorSpan {s : Finset E} {x d 
 
 open Classical in
 theorem exists_direction_into_simplex_of_transverse_submodule {s : Finset E} {x w : E}
-    (hx : x ∈ openSimplex s) (hw : w ∉ affineSpan ℝ (s : Set E)) (V : Submodule ℝ E)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hw : w ∉ affineSpan ℝ (s : Set E)) (V : Submodule ℝ E)
     (htrans : vectorSpan ℝ (s : Set E) ⊔ V = ⊤) :
     ∃ d ∈ V, d ≠ 0 ∧ w - x - d ∈ vectorSpan ℝ (s : Set E) ∧
-      ∀ᶠ t : ℝ in 𝓝 0, 0 < t → x + t • d ∈ openSimplex (insert w s) := by
+      ∀ᶠ t : ℝ in 𝓝 0, 0 < t → x + t • d ∈ Analysis.Convex.openSimplex (insert w s) := by
   have hmem : w - x ∈ vectorSpan ℝ (s : Set E) ⊔ V := htrans ▸ Submodule.mem_top
   obtain ⟨u, hu, d, hd, hud⟩ := Submodule.mem_sup.mp hmem
   have hdne : d ≠ 0 := by
@@ -878,11 +878,11 @@ theorem exists_direction_into_simplex_of_transverse_submodule {s : Finset E} {x 
 
 open Classical in
 theorem exists_ray_into_transverse_face {s t : Finset E} {x w a : E}
-    (hx : x ∈ openSimplex s) (hy : x + a ∈ openSimplex t)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hy : x + a ∈ Analysis.Convex.openSimplex t)
     (hw : w ∉ affineSpan ℝ (s : Set E))
     (htrans : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = ⊤) :
     ∃ d, d ≠ 0 ∧ ∀ᶠ r : ℝ in 𝓝 0, 0 < r →
-      x + r • d ∈ openSimplex (insert w s) ∧ x + a + r • d ∈ openSimplex t := by
+      x + r • d ∈ Analysis.Convex.openSimplex (insert w s) ∧ x + a + r • d ∈ Analysis.Convex.openSimplex t := by
   obtain ⟨d, hd, hdne, _, hs⟩ :=
     exists_direction_into_simplex_of_transverse_submodule hx hw (vectorSpan ℝ (t : Set E)) htrans
   have ht := eventually_mem_openSimplex_of_mem_vectorSpan hy hd
@@ -1007,7 +1007,7 @@ theorem exists_neighbor_mem_convexHull_of_eventually (K G : Geometry.SimplicialC
     (hmax : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card) {x d : E}
     (hx : {x} ∈ G.faces) (hd : d ≠ 0)
     (hray : ∀ᶠ r : ℝ in 𝓝 0, 0 < r →
-      x + r • d ∈ G.space ∧ x + r • d ∈ openSimplex s) :
+      x + r • d ∈ G.space ∧ x + r • d ∈ Analysis.Convex.openSimplex s) :
     ∃ y, y ≠ x ∧ {x, y} ∈ G.faces ∧ y ∈ convexHull ℝ (s : Set E) := by
   have hrayG : ∀ᶠ r : ℝ in 𝓝 0, 0 < r → x + r • d ∈ G.space := by
     filter_upwards [hray] with r hr
@@ -1021,7 +1021,7 @@ theorem exists_neighbor_mem_convexHull_of_eventually (K G : Geometry.SimplicialC
   have hrc : r ≤ c := le_trans (min_le_right _ _) (by linarith)
   have hmem : r ∈ ball (0 : ℝ) ε := by
     simpa only [mem_ball, dist_zero_right, Real.norm_eq_abs, abs_of_pos hr] using hrε
-  have hqs : x + r • d ∈ openSimplex s := (hball hmem hr).2
+  have hqs : x + r • d ∈ Analysis.Convex.openSimplex s := (hball hmem hr).2
   have hqedge : x + r • d ∈ convexHull ℝ (({x, x + c • d} : Finset E) : Set E) := by
     rw [Finset.coe_pair, convexHull_pair, segment_eq_image]
     refine ⟨r / c, ⟨div_nonneg hr.le hc.le, (div_le_one hc).mpr hrc⟩, ?_⟩
@@ -1042,23 +1042,23 @@ theorem existsUnique_neighbor_mem_transverse_coface (K L G : Geometry.Simplicial
     {s t : Finset E} (ht : t ∈ L.faces)
     (hsbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card) {x w : E}
-    (hx : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (hw : w ∉ s) (hws : insert w s ∈ K.faces)
     (htrans : IsCompl (vectorSpan ℝ (s : Set E)) (vectorSpan ℝ (t : Set E))) :
     ∃! y, y ≠ x ∧ {x, y} ∈ G.faces ∧
       y ∈ convexHull ℝ ((insert w s : Finset E) : Set E) := by
   have hwspan := notMem_affineSpan_of_affineIndependent_insert hw (K.indep hws)
-  have hxt0 : x + 0 ∈ openSimplex t := by simpa only [add_zero] using hxt
+  have hxt0 : x + 0 ∈ Analysis.Convex.openSimplex t := by simpa only [add_zero] using hxt
   obtain ⟨d, hd, hray⟩ := exists_ray_into_transverse_face hx hxt0 hwspan htrans.sup_eq_top
   have hcoface : ∀ u ∈ K.faces, insert w s ⊆ u → u.card ≤ (insert w s).card := by
     intro u hu hsub
     rw [Finset.card_insert_of_notMem hw]
     exact hsbound u hu (Finset.subset_insert _ _ |>.trans hsub)
   have hrayG : ∀ᶠ r : ℝ in 𝓝 0, 0 < r →
-      x + r • d ∈ G.space ∧ x + r • d ∈ openSimplex (insert w s) := by
+      x + r • d ∈ G.space ∧ x + r • d ∈ Analysis.Convex.openSimplex (insert w s) := by
     filter_upwards [hray] with r hr hpos
     have h := hr hpos
-    have hLt : x + r • d ∈ openSimplex t := by simpa only [add_zero] using h.2
+    have hLt : x + r • d ∈ Analysis.Convex.openSimplex t := by simpa only [add_zero] using h.2
     refine ⟨?_, h.1⟩
     rw [hspace]
     exact ⟨K.convexHull_subset_space hws (openSimplex_subset_convexHull _ h.1),
@@ -1104,7 +1104,7 @@ theorem existsUnique_transverse_coface_of_neighbor (K L G : Geometry.SimplicialC
     {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces)
     (hsbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card) {x y : E}
-    (hx : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) (hyx : y ≠ x)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) (hyx : y ≠ x)
     (hyface : {x, y} ∈ G.faces)
     (htrans : Disjoint (vectorSpan ℝ (s : Set E)) (vectorSpan ℝ (t : Set E))) :
     ∃! w, w ∉ s ∧ insert w s ∈ K.faces ∧
@@ -1160,7 +1160,7 @@ theorem neighbors_eq_pair_of_transverse_cofaces
     {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces)
     (hsbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card) {x : E}
-    (hx : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (htrans : IsCompl (vectorSpan ℝ (s : Set E)) (vectorSpan ℝ (t : Set E)))
     {a b : E} (hab : a ≠ b) (habset : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a, b}) :
     ∃ y z, y ≠ z ∧ {q | q ≠ x ∧ {x, q} ∈ G.faces} = {y, z} := by
@@ -1210,7 +1210,7 @@ theorem neighbors_singleton_or_pair_of_transverse_codimension_one [FiniteDimensi
       convexHull ℝ (u : Set E) ⊆ convexHull ℝ (v : Set E) ∩ convexHull ℝ (z : Set E))
     {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces) (hscard : s.card = n + 1)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card) {x : E}
-    (hx : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (htrans : IsCompl (vectorSpan ℝ (s : Set E)) (vectorSpan ℝ (t : Set E))) :
     (∃ a, {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a}) ∨
       ∃ a b, a ≠ b ∧ {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a, b} := by
@@ -1305,7 +1305,7 @@ theorem neighbors_eq_pair_of_finrank_inter_eq_one (K L G : Geometry.SimplicialCo
     {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces)
     (hsmax : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card) {x : E}
-    (hx : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (hdim : Module.finrank ℝ
       (vectorSpan ℝ (s : Set E) ⊓ vectorSpan ℝ (t : Set E) : Submodule ℝ E) = 1) :
     ∃ a b, a ≠ b ∧ {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a, b} := by
@@ -1359,7 +1359,7 @@ theorem neighbors_singleton_or_pair_of_transverse_face [FiniteDimensional ℝ E]
     (hcarrier : ∀ u ∈ G.faces, ∃ v ∈ K.faces, ∃ z ∈ L.faces,
       convexHull ℝ (u : Set E) ⊆ convexHull ℝ (v : Set E) ∩ convexHull ℝ (z : Set E))
     {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces) {x : E}
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (hst : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = ⊤) :
     (∃ a, {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a}) ∨
       ∃ a b, a ≠ b ∧ {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a, b} := by
@@ -1436,7 +1436,7 @@ theorem neighbors_eq_pair_of_transverse_face [FiniteDimensional ℝ E]
     (hcarrier : ∀ u ∈ G.faces, ∃ v ∈ K.faces, ∃ z ∈ L.faces,
       convexHull ℝ (u : Set E) ⊆ convexHull ℝ (v : Set E) ∩ convexHull ℝ (z : Set E))
     {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces) {x : E}
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (hst : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = ⊤)
     (hxK : x ∉ (boundaryComplex (m + 1) K).space) (hxL : x ∉ (boundaryComplex (n + 1) L).space) :
     ∃ a b, a ≠ b ∧ {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a, b} := by
@@ -1923,7 +1923,7 @@ theorem IsHPolytope.eventually_mem_iff_exists_pos_smul_mem [FiniteDimensional �
   exact eventually_mem_halfSpaces_iff_exists_pos_smul_mem ℓ b hx
 
 theorem exists_pos_smul_mem_convexHull_iff_mem_vectorSpan {s : Finset E} {x d : E}
-    (hx : x ∈ openSimplex s) :
+    (hx : x ∈ Analysis.Convex.openSimplex s) :
     (∃ r : ℝ, 0 < r ∧ x + r • d ∈ convexHull ℝ (s : Set E)) ↔
       d ∈ vectorSpan ℝ (s : Set E) := by
   constructor
@@ -1944,7 +1944,7 @@ theorem exists_pos_smul_mem_convexHull_iff_mem_vectorSpan {s : Finset E} {x d : 
     exact ⟨ε / 2, hpos, openSimplex_subset_convexHull _ (hball hmem)⟩
 
 theorem eventually_mem_convexHull_iff_sub_mem_vectorSpan [FiniteDimensional ℝ E]
-    {s : Finset E} (hs : AffineIndependent ℝ ((↑) : s → E)) {x : E} (hx : x ∈ openSimplex s) :
+    {s : Finset E} (hs : AffineIndependent ℝ ((↑) : s → E)) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) :
     ∀ᶠ y in 𝓝 x, y ∈ convexHull ℝ (s : Set E) ↔ y - x ∈ vectorSpan ℝ (s : Set E) := by
   have hlocal := (isHPolytope_convexHull_of_affineIndependent s
     hs).eventually_mem_iff_exists_pos_smul_mem
@@ -1954,7 +1954,7 @@ theorem eventually_mem_convexHull_iff_sub_mem_vectorSpan [FiniteDimensional ℝ 
 
 open Classical in
 theorem exists_pos_smul_mem_convexHull_insert_iff {s : Finset E} {x w d : E}
-    (hx : x ∈ openSimplex s) (hw : w ∉ s) :
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hw : w ∉ s) :
     (∃ r : ℝ, 0 < r ∧ x + r • d ∈ convexHull ℝ ((insert w s : Finset E) : Set E)) ↔
       ∃ z ∈ vectorSpan ℝ (s : Set E), ∃ t : ℝ, 0 ≤ t ∧ d = z + t • (w - x) := by
   constructor
@@ -2003,7 +2003,7 @@ theorem exists_pos_smul_mem_convexHull_insert_iff {s : Finset E} {x w d : E}
 open Classical in
 theorem eventually_mem_convexHull_insert_iff [FiniteDimensional ℝ E] {s : Finset E} {w x : E}
     (hs : AffineIndependent ℝ ((↑) : ↥(insert w s : Finset E) → E))
-    (hx : x ∈ openSimplex s) (hw : w ∉ s) :
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hw : w ∉ s) :
     ∀ᶠ y in 𝓝 x, y ∈ convexHull ℝ ((insert w s : Finset E) : Set E) ↔
       ∃ z ∈ vectorSpan ℝ (s : Set E), ∃ t : ℝ, 0 ≤ t ∧ y - x = z + t • (w - x) := by
   have hxmem : x ∈ convexHull ℝ ((insert w s : Finset E) : Set E) :=
@@ -2015,7 +2015,7 @@ theorem eventually_mem_convexHull_insert_iff [FiniteDimensional ℝ E] {s : Fins
   exact hy.trans (exists_pos_smul_mem_convexHull_insert_iff hx hw)
 
 theorem eventually_mem_space_iff_mem_coface (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
-    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ openSimplex s) :
+    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) :
     ∀ᶠ y in 𝓝 x, y ∈ K.space ↔
       ∃ u ∈ K.faces, s ⊆ u ∧ y ∈ convexHull ℝ (u : Set E) := by
   obtain ⟨U, hU, hUsub⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp (closedStar_mem_nhdsWithin K
@@ -2031,7 +2031,7 @@ theorem eventually_mem_space_iff_mem_coface (K : Geometry.SimplicialComplex ℝ 
 
 theorem eventually_mem_space_iff_sub_mem_vectorSpan [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E} (hs : s ∈ K.faces)
-    (hmax : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card) {x : E} (hx : x ∈ openSimplex s) :
+    (hmax : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) :
     ∀ᶠ y in 𝓝 x, y ∈ K.space ↔ y - x ∈ vectorSpan ℝ (s : Set E) := by
   filter_upwards [eventually_mem_space_iff_mem_coface K hs hx,
     eventually_mem_convexHull_iff_sub_mem_vectorSpan (K.indep hs) hx] with y hcoface hsimplex
@@ -2047,7 +2047,7 @@ open Classical in
 theorem eventually_mem_space_iff_mem_codimension_one_cone [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E} (hs : s ∈ K.faces)
     (hbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1)
-    (hcoface : ∃ w, w ∉ s ∧ insert w s ∈ K.faces) {x : E} (hx : x ∈ openSimplex s) :
+    (hcoface : ∃ w, w ∉ s ∧ insert w s ∈ K.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) :
     ∀ᶠ y in 𝓝 x, y ∈ K.space ↔ ∃ w, w ∉ s ∧ insert w s ∈ K.faces ∧
       ∃ z ∈ vectorSpan ℝ (s : Set E), ∃ r : ℝ, 0 ≤ r ∧ y - x = z + r • (w - x) := by
   let A : Set E := {w | w ∉ s ∧ insert w s ∈ K.faces}
@@ -2082,8 +2082,8 @@ theorem eventually_mem_space_iff_mem_codimension_one_cone [FiniteDimensional ℝ
 
 theorem not_pos_smul_of_eventually_mem_distinct_openSimplex (K : Geometry.SimplicialComplex ℝ E)
     {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ K.faces) (hst : s ≠ t) {x u v : E}
-    (hu : ∀ᶠ r : ℝ in 𝓝 0, 0 < r → x + r • u ∈ openSimplex s)
-    (hv : ∀ᶠ r : ℝ in 𝓝 0, 0 < r → x + r • v ∈ openSimplex t) :
+    (hu : ∀ᶠ r : ℝ in 𝓝 0, 0 < r → x + r • u ∈ Analysis.Convex.openSimplex s)
+    (hv : ∀ᶠ r : ℝ in 𝓝 0, 0 < r → x + r • v ∈ Analysis.Convex.openSimplex t) :
     ∀ c : ℝ, 0 < c → v ≠ c • u := by
   intro c hc heq
   have htend : Filter.Tendsto (fun r : ℝ => r / c) (𝓝 0) (𝓝 0) := by
@@ -2117,7 +2117,7 @@ open Classical in
 theorem exists_isPLHomeomorphOn_linearize_coface_pair_sub_mem [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E} (hs : s ∈ K.faces)
     (hbound : ∀ t ∈ K.faces, s ⊆ t → t.card ≤ s.card + 1) {x a b : E}
-    (hx : x ∈ openSimplex s) (hab : a ≠ b)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hab : a ≠ b)
     (hpair : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a, b}) (T : Submodule ℝ E)
     (hcompl : IsCompl (vectorSpan ℝ (s : Set E)) T) :
     ∃ (u : E) (h : E → E), u ∈ T ∧ u ≠ 0 ∧ IsPLHomeomorphOn h univ univ ∧ h x = 0 ∧
@@ -2207,7 +2207,7 @@ open Classical in
 theorem exists_isPLHomeomorphOn_linearize_coface_pair [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E} (hs : s ∈ K.faces)
     (hbound : ∀ t ∈ K.faces, s ⊆ t → t.card ≤ s.card + 1) {x a b : E}
-    (hx : x ∈ openSimplex s) (hab : a ≠ b)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hab : a ≠ b)
     (hpair : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a, b}) (T : Submodule ℝ E)
     (hcompl : IsCompl (vectorSpan ℝ (s : Set E)) T) :
     ∃ (u : E) (h : E → E), u ∈ T ∧ u ≠ 0 ∧ IsPLHomeomorphOn h univ univ ∧ h x = 0 ∧
@@ -2221,7 +2221,7 @@ open Classical in
 theorem exists_isPLHomeomorphOn_linearize_codimension_one [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {n : ℕ}
     (hK : IsCombinatorialManifoldWithBoundary (n + 1) K) {s : Finset E} (hs : s ∈ K.faces)
-    (hcard : s.card = n + 1) {x : E} (hx : x ∈ openSimplex s) (T : Submodule ℝ E)
+    (hcard : s.card = n + 1) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) (T : Submodule ℝ E)
     (hcompl : IsCompl (vectorSpan ℝ (s : Set E)) T) :
     ∃ (u : E) (h : E → E), u ∈ T ∧ u ≠ 0 ∧ IsPLHomeomorphOn h univ univ ∧ h x = 0 ∧
       (∀ y, y - x ∈ T ↔ h y ∈ T) ∧
@@ -2315,8 +2315,8 @@ theorem hasPLCrossingAt_of_codimension_one [FiniteDimensional ℝ E]
     (K L : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite L.faces]
     (hK : IsCombinatorialManifoldWithBoundary 2 K) (hL : IsCombinatorialManifoldWithBoundary 2 L)
     (hdimE : Module.finrank ℝ E = 3) {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces)
-    (hsc : s.card = 2) (htc : t.card = 3) {x : E} (hxs : x ∈ openSimplex s)
-    (hxt : x ∈ openSimplex t)
+    (hsc : s.card = 2) (htc : t.card = 3) {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s)
+    (hxt : x ∈ Analysis.Convex.openSimplex t)
     (hcompl : IsCompl (vectorSpan ℝ (s : Set E)) (vectorSpan ℝ (t : Set E))) :
     HasPLCrossingAt K.space L.space x := by
   let S := vectorSpan ℝ (s : Set E)
@@ -2386,7 +2386,7 @@ theorem hasPLCrossingAt_of_transverse_face [FiniteDimensional ℝ E]
     (K L : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite L.faces]
     (hK : IsCombinatorialManifoldWithBoundary 2 K) (hL : IsCombinatorialManifoldWithBoundary 2 L)
     (hdimE : Module.finrank ℝ E = 3) {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces)
-    {x : E} (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t)
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t)
     (hst : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = ⊤) :
     HasPLCrossingAt K.space L.space x := by
   have hfaceRank : ∀ (P : Geometry.SimplicialComplex ℝ E) (u : Finset E), u ∈ P.faces →
@@ -2514,8 +2514,8 @@ theorem exists_continuousLinearMap_injOn [FiniteDimensional ℝ E] {A : Set E}
   rw [map_sub, hxy, sub_self]
 
 theorem add_smul_sub_mem_openSimplex {s : Finset E} {x y : E}
-    (hx : x ∈ openSimplex s) (hy : y ∈ convexHull ℝ (s : Set E))
-    {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) : x + r • (y - x) ∈ openSimplex s := by
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hy : y ∈ convexHull ℝ (s : Set E))
+    {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) : x + r • (y - x) ∈ Analysis.Convex.openSimplex s := by
   obtain ⟨α, hαpos, hαsum, hαx⟩ := hx
   obtain ⟨β, hβpos, hβsum, hβy⟩ := mem_convexHull_iff_exists_weights.mp hy
   refine ⟨fun v => (1 - r) * α v + r * β v, fun v hv => ?_, ?_, ?_⟩
@@ -2532,7 +2532,7 @@ open Classical in
 theorem exists_affineIndependent_openSimplex_superset [FiniteDimensional ℝ E]
     (n : ℕ) (hn : Module.finrank ℝ E = n) {C : Set E} (hC : Bornology.IsBounded C) :
     ∃ T : Finset E, AffineIndependent ℝ ((↑) : T → E) ∧ T.card = n + 1 ∧
-      C ⊆ openSimplex T := by
+      C ⊆ Analysis.Convex.openSimplex T := by
   obtain ⟨S, hS, hScard, h0, _, hnhds⟩ := exists_openSimplex_nhds n hn (0 : E) Filter.univ_mem
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hnhds
   obtain ⟨R, hR⟩ := hC.subset_ball (0 : E)
@@ -2555,7 +2555,7 @@ theorem exists_affineIndependent_openSimplex_superset [FiniteDimensional ℝ E]
       calc a * (2 * (a⁻¹ * ‖y‖)) = 2 * ‖y‖ := by field_simp
         _ < 2 * (|R| + 1) := by linarith
         _ = a * r := haeq.symm
-    have hz : a⁻¹ • y ∈ openSimplex S := by
+    have hz : a⁻¹ • y ∈ Analysis.Convex.openSimplex S := by
       have h := add_smul_sub_mem_openSimplex h0
         (hball (by simpa only [Metric.mem_ball, dist_zero_right] using hnorm))
         (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 : ℝ) / 2 < 1)
@@ -2581,7 +2581,7 @@ theorem exists_affineIndependent_openSimplex_superset_of_subset_fiber [FiniteDim
     {n : ℕ} (hn : Module.finrank ℝ E = n + 1) (ℓ : E →ₗ[ℝ] ℝ) (hℓ : ℓ ≠ 0)
     {r : ℝ} {C : Set E} (hC : Bornology.IsBounded C) (hCr : C ⊆ {x | ℓ x = r}) :
     ∃ T : Finset E, AffineIndependent ℝ ((↑) : T → E) ∧ T.card = n + 1 ∧
-      C ⊆ openSimplex T ∧ convexHull ℝ (T : Set E) ⊆ {x | ℓ x = r} ∧
+      C ⊆ Analysis.Convex.openSimplex T ∧ convexHull ℝ (T : Set E) ⊆ {x | ℓ x = r} ∧
         vectorSpan ℝ (T : Set E) = LinearMap.ker ℓ := by
   obtain ⟨x₀, hx₀⟩ := DFunLike.ne_iff.mp hℓ
   rw [LinearMap.zero_apply] at hx₀
@@ -2680,7 +2680,7 @@ theorem exists_simplex_containing_fiber [FiniteDimensional ℝ E]
     (hdimE : Module.finrank ℝ E = n + 1) (ℓ : E →ₗ[ℝ] ℝ) (hℓ : ℓ ≠ 0) (r : ℝ) :
     ∃ T : Finset E, AffineIndependent ℝ ((↑) : T → E) ∧ T.card = n + 1 ∧
       K.space ∩ convexHull ℝ (T : Set E) = K.space ∩ {x | ℓ x = r} ∧
-      K.space ∩ {x | ℓ x = r} ⊆ openSimplex T ∧
+      K.space ∩ {x | ℓ x = r} ⊆ Analysis.Convex.openSimplex T ∧
       convexHull ℝ (T : Set E) ⊆ {x | ℓ x = r} ∧
       vectorSpan ℝ (T : Set E) = LinearMap.ker ℓ := by
   have hcompact : IsCompact (K.space ∩ {x | ℓ x = r}) :=
@@ -2701,7 +2701,7 @@ theorem exists_simplex_transverse_fiber [FiniteDimensional ℝ E]
     {r : ℝ} (hr : ∀ v, {v} ∈ K.faces → ℓ v ≠ r) :
     ∃ (T : Finset E) (hT : AffineIndependent ℝ ((↑) : T → E)), T.card = n + 1 ∧
       K.space ∩ convexHull ℝ (T : Set E) = K.space ∩ {x | ℓ x = r} ∧
-      K.space ∩ {x | ℓ x = r} ⊆ openSimplex T ∧
+      K.space ∩ {x | ℓ x = r} ⊆ Analysis.Convex.openSimplex T ∧
       vectorSpan ℝ (T : Set E) = LinearMap.ker ℓ ∧
       ∀ s ∈ K.faces, ∀ t ∈ (simplexComplex T hT).faces,
         (convexHull ℝ (s : Set E) ∩ convexHull ℝ (t : Set E)).Nonempty →
@@ -2814,7 +2814,7 @@ theorem neighbors_eq_pair_of_transverse_codimension_one [FiniteDimensional ℝ E
       convexHull ℝ (u : Set E) ⊆ convexHull ℝ (v : Set E) ∩ convexHull ℝ (z : Set E))
     {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces) (hscard : s.card = n + 1)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card) {x : E}
-    (hx : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (htrans : IsCompl (vectorSpan ℝ (s : Set E)) (vectorSpan ℝ (t : Set E))) :
     ∃ a b, a ≠ b ∧ {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a, b} := by
   have hsbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1 := by
@@ -2834,7 +2834,7 @@ theorem neighbors_eq_pair_of_transverse_maximal_face [FiniteDimensional ℝ E]
       convexHull ℝ (u : Set E) ⊆ convexHull ℝ (v : Set E) ∩ convexHull ℝ (z : Set E))
     {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces) (htcard : t.card = n + 2)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card) {x : E}
-    (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (hst : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = ⊤) :
     ∃ a b, a ≠ b ∧ {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a, b} := by
   obtain ⟨v, hv⟩ := K.nonempty_of_mem_faces hs
@@ -3042,7 +3042,7 @@ theorem exists_triangulation_fiber_of_injOn_vertices [FiniteDimensional ℝ E]
 
 theorem one_lt_card_of_mem_openSimplex_of_notMem_vertices
     (K : Geometry.SimplicialComplex ℝ E) {s : Finset E} (hs : s ∈ K.faces)
-    {x : E} (hx : x ∈ openSimplex s) (hxv : x ∉ K.vertices) : 1 < s.card := by
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) (hxv : x ∉ K.vertices) : 1 < s.card := by
   by_contra h
   have hspos := Finset.card_pos.mpr (K.nonempty_of_mem_faces hs)
   have hsc : s.card = 1 := by omega
@@ -3055,7 +3055,7 @@ theorem one_lt_card_of_mem_openSimplex_of_notMem_vertices
 
 theorem vectorSpan_sup_ker_eq_top_of_mem_openSimplex
     (K : Geometry.SimplicialComplex ℝ E) (ℓ : E →ₗ[ℝ] ℝ) (hinj : Set.InjOn ℓ K.vertices)
-    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ openSimplex s) (hxv : x ∉ K.vertices) :
+    {s : Finset E} (hs : s ∈ K.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) (hxv : x ∉ K.vertices) :
     vectorSpan ℝ (s : Set E) ⊔ LinearMap.ker ℓ = ⊤ := by
   apply vectorSpan_sup_ker_eq_top_of_injOn ℓ (hinj.mono ?_)
     (one_lt_card_of_mem_openSimplex_of_notMem_vertices K hs hx hxv)
@@ -3953,7 +3953,7 @@ open Classical in
 theorem image_openSimplex_simplicialMap {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (K : Geometry.SimplicialComplex ℝ E) (φ : E → F) {s : Finset E} (hs : s ∈ K.faces)
     (hφ : InjOn φ (s : Set E)) :
-    simplicialMap K φ '' openSimplex s = openSimplex (s.image φ) := by
+    simplicialMap K φ '' Analysis.Convex.openSimplex s = Analysis.Convex.openSimplex (s.image φ) := by
   apply Subset.antisymm
   · rintro _ ⟨x, hx, rfl⟩
     have hxs := openSimplex_subset_convexHull s hx
@@ -3963,7 +3963,7 @@ theorem image_openSimplex_simplicialMap {F : Type*} [NormedAddCommGroup F] [Norm
   · intro y hy
     obtain ⟨w, hwpos, hwsum, hwy⟩ := (mem_openSimplex_image_iff hφ).mp hy
     let x := ∑ v ∈ s, w v • v
-    have hx : x ∈ openSimplex s := ⟨w, hwpos, hwsum, rfl⟩
+    have hx : x ∈ Analysis.Convex.openSimplex s := ⟨w, hwpos, hwsum, rfl⟩
     have hxs := openSimplex_subset_convexHull s hx
     refine ⟨x, hx, ?_⟩
     rw [simplicialMap_eq_of_mem K φ hs hxs, ← hwy]
@@ -3994,9 +3994,9 @@ theorem exists_ray_preimage_openSimplex {F : Type*}
     (K : Geometry.SimplicialComplex ℝ E) (φ : E → F) {s : Finset E} (hs : s ∈ K.faces)
     (hφ : AffineIndependent ℝ (fun v : s => φ v)) {x : E}
     (hx : x ∈ convexHull ℝ (s : Set E)) {d : F} (hd : d ≠ 0)
-    (hray : ∀ᶠ r : ℝ in 𝓝 0, 0 < r → simplicialMap K φ x + r • d ∈ openSimplex (s.image φ)) :
+    (hray : ∀ᶠ r : ℝ in 𝓝 0, 0 < r → simplicialMap K φ x + r • d ∈ Analysis.Convex.openSimplex (s.image φ)) :
     ∃ e : E, e ≠ 0 ∧ ∀ᶠ r : ℝ in 𝓝 0, 0 < r →
-      x + r • e ∈ openSimplex s ∧ simplicialMap K φ (x + r • e) = simplicialMap K φ x + r • d := by
+      x + r • e ∈ Analysis.Convex.openSimplex s ∧ simplicialMap K φ (x + r • e) = simplicialMap K φ x + r • d := by
   obtain ⟨B, hB⟩ := exists_affineMap_leftInverse_simplicialMap K φ hs hφ
   have hBmap : ∀ r : ℝ, B (simplicialMap K φ x + r • d) = x + r • B.linear d := by
     intro r
@@ -4005,7 +4005,7 @@ theorem exists_ray_preimage_openSimplex {F : Type*}
     rw [B.map_vadd, B.linear.map_smul, hB x hx]
     exact add_comm _ _
   have hresult : ∀ᶠ r : ℝ in 𝓝 0, 0 < r →
-      x + r • B.linear d ∈ openSimplex s ∧
+      x + r • B.linear d ∈ Analysis.Convex.openSimplex s ∧
         simplicialMap K φ (x + r • B.linear d) = simplicialMap K φ x + r • d := by
     filter_upwards [hray] with r hr hpos
     have hy := hr hpos
@@ -4040,7 +4040,7 @@ theorem existsUnique_neighbor_mem_preimage_transverse_coface {F : Type*}
     {s : Finset E} {t : Finset F} (hs : s ∈ K.faces) (ht : t ∈ L.faces)
     (hsbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card) {x w : E}
-    (hx : x ∈ openSimplex s) (hxt : simplicialMap K φ x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : simplicialMap K φ x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (hw : w ∉ s) (hws : insert w s ∈ K.faces)
     (hφ : AffineIndependent ℝ (fun v : (insert w s : Finset E) => φ v))
     (htrans : IsCompl (vectorSpan ℝ (s.image φ : Set F)) (vectorSpan ℝ (t : Set F))) :
@@ -4056,10 +4056,10 @@ theorem existsUnique_neighbor_mem_preimage_transverse_coface {F : Type*}
     rw [← Finset.image_insert]
     exact hφdata.2
   have hwspan := notMem_affineSpan_of_affineIndependent_insert hφw hφind
-  have hxφ : simplicialMap K φ x ∈ openSimplex (s.image φ) := by
+  have hxφ : simplicialMap K φ x ∈ Analysis.Convex.openSimplex (s.image φ) := by
     rw [← image_openSimplex_simplicialMap K φ hs hφs]
     exact ⟨x, hx, rfl⟩
-  have hxt0 : simplicialMap K φ x + 0 ∈ openSimplex t := by simpa only [add_zero] using hxt
+  have hxt0 : simplicialMap K φ x + 0 ∈ Analysis.Convex.openSimplex t := by simpa only [add_zero] using hxt
   obtain ⟨d, hd, hray⟩ := exists_ray_into_transverse_face hxφ hxt0 hwspan htrans.sup_eq_top
   have hxws : x ∈ convexHull ℝ ((insert w s : Finset E) : Set E) :=
     convexHull_mono (fun _ hv => Finset.mem_insert_of_mem hv) (openSimplex_subset_convexHull s hx)
@@ -4071,7 +4071,7 @@ theorem existsUnique_neighbor_mem_preimage_transverse_coface {F : Type*}
     rw [Finset.card_insert_of_notMem hw]
     exact hsbound u hu ((Finset.subset_insert w s).trans hsub)
   have hrayG : ∀ᶠ r : ℝ in 𝓝 0, 0 < r →
-      x + r • e ∈ G.space ∧ x + r • e ∈ openSimplex (insert w s) := by
+      x + r • e ∈ G.space ∧ x + r • e ∈ Analysis.Convex.openSimplex (insert w s) := by
     filter_upwards [hray, hraye] with r hr hre hpos
     refine ⟨?_, (hre hpos).1⟩
     rw [hspace]
@@ -4144,7 +4144,7 @@ theorem existsUnique_preimage_transverse_coface_of_neighbor {F : Type*}
     (hsbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card)
     (hφ : AffineIndependent ℝ (fun v : s => φ v)) {x y : E}
-    (hx : x ∈ openSimplex s) (hxt : simplicialMap K φ x ∈ openSimplex t)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : simplicialMap K φ x ∈ Analysis.Convex.openSimplex t)
     (hyx : y ≠ x) (hyface : {x, y} ∈ G.faces)
     (htrans : Disjoint (vectorSpan ℝ (s.image φ : Set F)) (vectorSpan ℝ (t : Set F))) :
     ∃! w, w ∉ s ∧ insert w s ∈ K.faces ∧
@@ -4207,7 +4207,7 @@ theorem exists_bijOn_cofaces_preimage_neighbors {F : Type*}
     (hsbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card)
     (hind : ∀ u ∈ K.faces, s ⊆ u → AffineIndependent ℝ (fun v : u => φ v)) {x : E}
-    (hx : x ∈ openSimplex s) (hxt : simplicialMap K φ x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : simplicialMap K φ x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (htrans : IsCompl (vectorSpan ℝ (s.image φ : Set F)) (vectorSpan ℝ (t : Set F))) :
     ∃ f : E → E, BijOn f {w | w ∉ s ∧ insert w s ∈ K.faces} {y | y ≠ x ∧ {x, y} ∈ G.faces} ∧
       ∀ w, w ∉ s → insert w s ∈ K.faces → f w ∈ convexHull ℝ ((insert w s : Finset E) : Set E) := by
@@ -4253,7 +4253,7 @@ theorem neighbors_singleton_or_pair_of_preimage_transverse_codimension_one [Fini
     {s : Finset E} {t : Finset F} (hs : s ∈ K.faces) (ht : t ∈ L.faces) (hscard : s.card = n + 1)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card)
     (hind : ∀ u ∈ K.faces, s ⊆ u → AffineIndependent ℝ (fun v : u => φ v)) {x : E}
-    (hx : x ∈ openSimplex s) (hxt : simplicialMap K φ x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : simplicialMap K φ x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (htrans : IsCompl (vectorSpan ℝ (s.image φ : Set F)) (vectorSpan ℝ (t : Set F))) :
     (∃ a, {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a}) ∨
       ∃ a b, a ≠ b ∧ {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a, b} := by
@@ -4289,7 +4289,7 @@ theorem neighbors_eq_pair_of_preimage_transverse_codimension_one [FiniteDimensio
     {s : Finset E} {t : Finset F} (hs : s ∈ K.faces) (ht : t ∈ L.faces) (hscard : s.card = n + 1)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card)
     (hind : ∀ u ∈ K.faces, s ⊆ u → AffineIndependent ℝ (fun v : u => φ v)) {x : E}
-    (hx : x ∈ openSimplex s) (hxt : simplicialMap K φ x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : simplicialMap K φ x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (hxint : x ∉ (boundaryComplex (n + 1) K).space)
     (htrans : IsCompl (vectorSpan ℝ (s.image φ : Set F)) (vectorSpan ℝ (t : Set F))) :
     ∃ a b, a ≠ b ∧ {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a, b} := by
@@ -4334,7 +4334,7 @@ theorem neighbors_singleton_of_preimage_transverse_boundary_face [FiniteDimensio
     {s : Finset E} {t : Finset F} (hs : s ∈ K.faces) (ht : t ∈ L.faces) (hscard : s.card = n + 1)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card)
     (hind : ∀ u ∈ K.faces, s ⊆ u → AffineIndependent ℝ (fun v : u => φ v)) {x : E}
-    (hx : x ∈ openSimplex s) (hxt : simplicialMap K φ x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : simplicialMap K φ x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (hxB : x ∈ (boundaryComplex (n + 1) K).space)
     (htrans : IsCompl (vectorSpan ℝ (s.image φ : Set F)) (vectorSpan ℝ (t : Set F))) :
     ∃ a, {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a} := by
@@ -4360,8 +4360,8 @@ theorem preimage_openSimplex_of_affine_leftInverse {F : Type*}
     (K : Geometry.SimplicialComplex ℝ E) (φ : E → F) {s : Finset E} (hs : s ∈ K.faces)
     (hφ : InjOn φ (s : Set E)) (B : F →ᵃ[ℝ] E)
     (hB : ∀ x ∈ convexHull ℝ (s : Set E), B (simplicialMap K φ x) = x)
-    {y : F} (hy : y ∈ openSimplex (s.image φ)) :
-    B y ∈ openSimplex s ∧ simplicialMap K φ (B y) = y := by
+    {y : F} (hy : y ∈ Analysis.Convex.openSimplex (s.image φ)) :
+    B y ∈ Analysis.Convex.openSimplex s ∧ simplicialMap K φ (B y) = y := by
   rw [← image_openSimplex_simplicialMap K φ hs hφ] at hy
   obtain ⟨x, hx, rfl⟩ := hy
   rw [hB x (openSimplex_subset_convexHull s hx)]
@@ -4381,7 +4381,7 @@ theorem neighbors_eq_pair_of_preimage_finrank_inter_eq_one {F : Type*}
     (hsmax : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card)
     (htmax : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card)
     (hφ : AffineIndependent ℝ (fun v : s => φ v)) {x : E}
-    (hx : x ∈ openSimplex s) (hxt : simplicialMap K φ x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : simplicialMap K φ x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (hdim : Module.finrank ℝ
       (vectorSpan ℝ (s.image φ : Set F) ⊓ vectorSpan ℝ (t : Set F) : Submodule ℝ F) = 1) :
     ∃ a b, a ≠ b ∧ {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a, b} := by
@@ -4392,7 +4392,7 @@ theorem neighbors_eq_pair_of_preimage_finrank_inter_eq_one {F : Type*}
   have hd : d ≠ 0 := fun h => b.ne_zero 0 (Subtype.ext h)
   obtain ⟨B, hB⟩ := exists_affineMap_leftInverse_simplicialMap K φ hs hφ
   let e := B.linear d
-  have hxφ : simplicialMap K φ x ∈ openSimplex (s.image φ) := by
+  have hxφ : simplicialMap K φ x ∈ Analysis.Convex.openSimplex (s.image φ) := by
     rw [← image_openSimplex_simplicialMap K φ hs ((affineIndependent_image_iff s φ).mp hφ).1]
     exact ⟨x, hx, rfl⟩
   have hBmap : ∀ r : ℝ, B (simplicialMap K φ x + r • d) = x + r • e := by
@@ -4471,7 +4471,7 @@ theorem exists_neighbor_mem_preimage_convexHull_of_eventually {F : Type*}
     (hmax : ∀ u ∈ L.faces, s ⊆ u → u.card ≤ s.card) {x d : E}
     (hx : {x} ∈ G.faces) (hd : d ≠ 0)
     (hray : ∀ᶠ r : ℝ in 𝓝 0, 0 < r →
-      x + r • d ∈ G.space ∧ f (x + r • d) ∈ openSimplex s) :
+      x + r • d ∈ G.space ∧ f (x + r • d) ∈ Analysis.Convex.openSimplex s) :
     ∃ y, y ≠ x ∧ {x, y} ∈ G.faces ∧ f y ∈ convexHull ℝ (s : Set F) := by
   have hrayG : ∀ᶠ r : ℝ in 𝓝 0, 0 < r → x + r • d ∈ G.space := by
     filter_upwards [hray] with r hr
@@ -4485,7 +4485,7 @@ theorem exists_neighbor_mem_preimage_convexHull_of_eventually {F : Type*}
   have hrc : r ≤ c := le_trans (min_le_right _ _) (by linarith)
   have hmem : r ∈ ball (0 : ℝ) ε := by
     simpa only [mem_ball, dist_zero_right, Real.norm_eq_abs, abs_of_pos hr] using hrε
-  have hqs : f (x + r • d) ∈ openSimplex s := (hball hmem hr).2
+  have hqs : f (x + r • d) ∈ Analysis.Convex.openSimplex s := (hball hmem hr).2
   have hqedge : x + r • d ∈ convexHull ℝ (({x, x + c • d} : Finset E) : Set E) := by
     rw [Finset.coe_pair, convexHull_pair, segment_eq_image]
     refine ⟨r / c, ⟨div_nonneg hr.le hc.le, (div_le_one hc).mpr hrc⟩, ?_⟩
@@ -4511,15 +4511,15 @@ theorem existsUnique_neighbor_mem_preimage_target_coface {F : Type*}
     (hsmax : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card)
     (htbound : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card + 1)
     (hφ : AffineIndependent ℝ (fun v : s => φ v)) {x : E} {w : F}
-    (hx : x ∈ openSimplex s) (hxt : simplicialMap K φ x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : simplicialMap K φ x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (hw : w ∉ t) (hwt : insert w t ∈ L.faces)
     (htrans : IsCompl (vectorSpan ℝ (t : Set F)) (vectorSpan ℝ (s.image φ : Set F))) :
     ∃! y, y ≠ x ∧ {x, y} ∈ G.faces ∧
       simplicialMap K φ y ∈ convexHull ℝ ((insert w t : Finset F) : Set F) := by
-  have hxφ : simplicialMap K φ x ∈ openSimplex (s.image φ) := by
+  have hxφ : simplicialMap K φ x ∈ Analysis.Convex.openSimplex (s.image φ) := by
     rw [← image_openSimplex_simplicialMap K φ hs ((affineIndependent_image_iff s φ).mp hφ).1]
     exact ⟨x, hx, rfl⟩
-  have hxφ0 : simplicialMap K φ x + 0 ∈ openSimplex (s.image φ) := by
+  have hxφ0 : simplicialMap K φ x + 0 ∈ Analysis.Convex.openSimplex (s.image φ) := by
     simpa only [add_zero] using hxφ
   have hwspan := notMem_affineSpan_of_affineIndependent_insert hw (L.indep hwt)
   obtain ⟨d, hd, hray⟩ := exists_ray_into_transverse_face hxt hxφ0 hwspan htrans.sup_eq_top
@@ -4532,9 +4532,9 @@ theorem existsUnique_neighbor_mem_preimage_target_coface {F : Type*}
     rw [Finset.card_insert_of_notMem hw]
     exact htbound u hu ((Finset.subset_insert w t).trans hsub)
   have hrayG : ∀ᶠ r : ℝ in 𝓝 0, 0 < r → x + r • e ∈ G.space ∧
-      simplicialMap K φ (x + r • e) ∈ openSimplex (insert w t) := by
+      simplicialMap K φ (x + r • e) ∈ Analysis.Convex.openSimplex (insert w t) := by
     filter_upwards [hray, hraye] with r hr hre hpos
-    have htarget : simplicialMap K φ (x + r • e) ∈ openSimplex (insert w t) := by
+    have htarget : simplicialMap K φ (x + r • e) ∈ Analysis.Convex.openSimplex (insert w t) := by
       rw [(hre hpos).2]
       exact (hr hpos).1
     refine ⟨?_, htarget⟩
@@ -4600,7 +4600,7 @@ theorem existsUnique_preimage_target_coface_of_neighbor {F : Type*}
     (hsmax : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card)
     (htbound : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card + 1)
     (hφ : AffineIndependent ℝ (fun v : s => φ v)) {x y : E}
-    (hx : x ∈ openSimplex s) (hxt : simplicialMap K φ x ∈ openSimplex t)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : simplicialMap K φ x ∈ Analysis.Convex.openSimplex t)
     (hyx : y ≠ x) (hyface : {x, y} ∈ G.faces)
     (htrans : Disjoint (vectorSpan ℝ (t : Set F)) (vectorSpan ℝ (s.image φ : Set F))) :
     ∃! w, w ∉ t ∧ insert w t ∈ L.faces ∧
@@ -4665,7 +4665,7 @@ theorem exists_bijOn_target_cofaces_preimage_neighbors {F : Type*}
     (hsmax : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card)
     (htbound : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card + 1)
     (hφ : AffineIndependent ℝ (fun v : s => φ v)) {x : E}
-    (hx : x ∈ openSimplex s) (hxt : simplicialMap K φ x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : simplicialMap K φ x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (htrans : IsCompl (vectorSpan ℝ (t : Set F)) (vectorSpan ℝ (s.image φ : Set F))) :
     ∃ f : F → E, BijOn f {w | w ∉ t ∧ insert w t ∈ L.faces} {y | y ≠ x ∧ {x, y} ∈ G.faces} ∧
       ∀ w, w ∉ t → insert w t ∈ L.faces →
@@ -4710,7 +4710,7 @@ theorem neighbors_eq_pair_of_preimage_target_codimension_one {F : Type*}
     {s : Finset E} {t : Finset F} (hs : s ∈ K.faces) (ht : t ∈ L.faces) (htcard : t.card = n + 1)
     (hsmax : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card)
     (hφ : AffineIndependent ℝ (fun v : s => φ v)) {x : E}
-    (hx : x ∈ openSimplex s) (hxt : simplicialMap K φ x ∈ openSimplex t) (hxG : {x} ∈ G.faces)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hxt : simplicialMap K φ x ∈ Analysis.Convex.openSimplex t) (hxG : {x} ∈ G.faces)
     (htrans : IsCompl (vectorSpan ℝ (t : Set F)) (vectorSpan ℝ (s.image φ : Set F))) :
     ∃ a b, a ≠ b ∧ {y | y ≠ x ∧ {x, y} ∈ G.faces} = {a, b} := by
   have htbound : ∀ u ∈ L.faces, t ⊆ u → u.card ≤ t.card + 1 := by
@@ -5003,7 +5003,7 @@ theorem convexHull_subset_of_mem_interior_subcomplex (K B : Geometry.SimplicialC
     (hBK : B.faces ⊆ K.faces) {s : Finset E} (hs : s ∈ K.faces) {x : E}
     (hx : x ∈ convexHull ℝ (s : Set E)) (hxB : x ∈ interior B.space) :
     convexHull ℝ (s : Set E) ⊆ B.space := by
-  have hxcl : x ∈ closure (openSimplex s) :=
+  have hxcl : x ∈ closure (Analysis.Convex.openSimplex s) :=
     convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hs) hx
   obtain ⟨y, hyB, hys⟩ := mem_closure_iff.mp hxcl (interior B.space) isOpen_interior hxB
   obtain ⟨t, ht, hyt⟩ := B.mem_space_iff.mp (interior_subset hyB)

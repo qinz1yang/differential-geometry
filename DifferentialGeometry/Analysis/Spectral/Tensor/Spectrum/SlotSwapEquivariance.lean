@@ -197,7 +197,7 @@ private lemma lambda_eq_of_fst_eq
     TensorEigenIdx.lambda (I := I) (M := M) i =
       TensorEigenIdx.lambda (I := I) (M := M) j :=
   congrArg (fun μ : TensorNonzeroResolventEigenvalue (I := I) (M := M) g 0 2 =>
-    tensorLaplacianEigenvalueOf μ.val) h
+    Laplacian.laplacianEigenvalueOf μ.val) h
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem convex_openSimplex (s : Finset E) : Convex ℝ (openSimplex s) := by
+theorem convex_openSimplex (s : Finset E) : Convex ℝ (Analysis.Convex.openSimplex s) := by
   rintro x ⟨u, hu, hu₁, hux⟩ y ⟨v, hv, hv₁, hvy⟩ a b ha hb hab
   refine ⟨fun w => a * u w + b * v w, ?_, ?_, ?_⟩
   · intro w hw
@@ -49,16 +49,16 @@ theorem convexHull_subset_closure_of_mem_openSimplex_of_frontier_subset_subcompl
     (K L : Geometry.SimplicialComplex ℝ E) (hLK : L.faces ⊆ K.faces) {U : Set E}
     (hU : IsOpen U) (hL : frontier U ⊆ L.space) (hUL : Disjoint U L.space)
     {s : Finset E} (hs : s ∈ K.faces)
-    {x : E} (hxs : x ∈ openSimplex s) (hxU : x ∈ U) :
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxU : x ∈ U) :
     convexHull ℝ (s : Set E) ⊆ closure U := by
-  have havoid : Disjoint (openSimplex s) (frontier U) := by
+  have havoid : Disjoint (Analysis.Convex.openSimplex s) (frontier U) := by
     refine Set.disjoint_left.mpr fun z hzs hzU => ?_
     obtain ⟨t, ht, hzt⟩ := L.mem_space_iff.mp (hL hzU)
     have hst := face_subset_of_mem_openSimplex_of_mem_convexHull K hs (hLK ht) hzs hzt
     have hxL := L.convexHull_subset_space ht
       (convexHull_mono (Finset.coe_subset.mpr hst) (openSimplex_subset_convexHull s hxs))
     exact Set.disjoint_left.mp hUL hxU hxL
-  have hcover : openSimplex s ⊆ U ∪ (closure U)ᶜ := by
+  have hcover : Analysis.Convex.openSimplex s ⊆ U ∪ (closure U)ᶜ := by
     intro z hz
     by_cases hzU : z ∈ U
     · exact Or.inl hzU
@@ -68,14 +68,14 @@ theorem convexHull_subset_closure_of_mem_openSimplex_of_frontier_subset_subcompl
   have hsplit := IsPreconnected.subset_or_subset hU isClosed_closure.isOpen_compl
     (Set.disjoint_left.mpr fun _ hz hz' => hz' (subset_closure hz)) hcover
     (convex_openSimplex s).isPreconnected
-  have hopen : openSimplex s ⊆ U := hsplit.resolve_right fun h => h hxs (subset_closure hxU)
+  have hopen : Analysis.Convex.openSimplex s ⊆ U := hsplit.resolve_right fun h => h hxs (subset_closure hxU)
   exact (convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hs)).trans
     (closure_mono hopen)
 
 theorem convexHull_subset_closure_of_mem_openSimplex_of_frontier_subcomplex
     (K L : Geometry.SimplicialComplex ℝ E) (hLK : L.faces ⊆ K.faces) {U : Set E}
     (hU : IsOpen U) (hL : L.space = frontier U) {s : Finset E} (hs : s ∈ K.faces)
-    {x : E} (hxs : x ∈ openSimplex s) (hxU : x ∈ U) :
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxU : x ∈ U) :
     convexHull ℝ (s : Set E) ⊆ closure U := by
   have hUL : Disjoint U L.space := by
     refine Set.disjoint_left.mpr fun z hz hzL => ?_
@@ -653,7 +653,7 @@ theorem exists_isPLBall_pair_with_segment_inter_and_finite_frontier_inter :
     simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton]
     aesop
   let p := (T.erase a).centroid ℝ id
-  have hp : p ∈ openSimplex (T.erase a) := centroid_mem_openSimplex ⟨b, hb⟩
+  have hp : p ∈ Analysis.Convex.openSimplex (T.erase a) := centroid_mem_openSimplex ⟨b, hb⟩
   have hpb : p ∉ T.erase b := notMem_erase_of_mem_openSimplex_erase hT hp hb
   have hpc : p ∉ T.erase c := notMem_erase_of_mem_openSimplex_erase hT hp hc
   have hpa : p ≠ a := fun h => hpb (h.symm ▸ Finset.mem_erase.mpr ⟨hba.symm, ha⟩)
@@ -1025,25 +1025,25 @@ theorem restrict_arc_space_of_isCutPair
       have hxa : x = a := by simpa using openSimplex_subset_convexHull _ hxs
       subst x
       simpa using hxA
-    have hnot : ∀ z, {z} ∈ K.faces → z ∉ openSimplex s := by
+    have hnot : ∀ z, {z} ∈ K.faces → z ∉ Analysis.Convex.openSimplex s := by
       intro z hz hzs
       have hsz := face_subset_of_mem_openSimplex_of_mem_convexHull K hs hz hzs
         (subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_singleton_self z)))
       have hcard := Finset.card_le_card hsz
       exact hsmall (by simpa using hcard)
-    have havoid : Disjoint (openSimplex s) ({p, q} : Set (EuclideanSpace ℝ (Fin 2))) := by
+    have havoid : Disjoint (Analysis.Convex.openSimplex s) ({p, q} : Set (EuclideanSpace ℝ (Fin 2))) := by
       refine Set.disjoint_left.mpr fun z hz hzpq => ?_
       rcases hzpq with rfl | rfl
       · exact hnot _ hp hz
       · exact hnot _ hq hz
-    have hcover : openSimplex s ⊆ Aᶜ ∪ Bᶜ := by
+    have hcover : Analysis.Convex.openSimplex s ⊆ Aᶜ ∪ Bᶜ := by
       intro z hz
       by_cases hzA : z ∈ A
       · exact Or.inr fun hzB => Set.disjoint_left.mp havoid hz (hcut.inter_eq.subset ⟨hzA, hzB⟩)
       · exact Or.inl hzA
     have hxBc : x ∈ Bᶜ := fun hxB =>
       Set.disjoint_left.mp havoid hxs (hcut.inter_eq.subset ⟨hxA, hxB⟩)
-    have hopen : openSimplex s ⊆ A := by
+    have hopen : Analysis.Convex.openSimplex s ⊆ A := by
       intro z hz
       by_contra hzA
       obtain ⟨y, hy, hyA, hyB⟩ := (convex_openSimplex s).isPreconnected _ _

@@ -119,7 +119,7 @@ private theorem hs3_of_jet3
       ∀ (T : SmoothCcTensor g 0 2) (A : ℝ), 0 ≤ A →
         covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
           ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ≤ D * A := by
-  obtain ⟨C, hC, hhs⟩ := hs_le_jet (I := I) (M := M) g 2 3
+  obtain ⟨C, hC, hhs⟩ := Analysis.Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g 2 3
   let D : ℝ := 2 * C
   refine ⟨D, mul_nonneg (by norm_num) hC, ?_⟩
   intro T A hA hTA

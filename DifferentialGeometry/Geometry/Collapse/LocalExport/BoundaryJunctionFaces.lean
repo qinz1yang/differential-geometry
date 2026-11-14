@@ -62,7 +62,7 @@ theorem edge_faces_rows {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (Fl : R.slimPieces.ResidualFace) :
     P.cut.edgeSet ∩ R.slimPieces.residualSet Fl =
       ⋃ (e : R.edge.EdgeEnd) (_ : horizontal e = Fl), R.edge.disk e.1 :=
-  R.edgeSet_inter_residualSet_eq_iUnion_disk horizontal horizontal_disk hfr
+  R.edge_inter_residualSet horizontal horizontal_disk hfr
     (C.edgeSet_frontier_subset_disks P R hrd hrd4 hrdc hprem hθ cov) hdisj Fl
 
 include C in
@@ -96,7 +96,7 @@ theorem region_boundary_rows (geom : BoundaryGeometricExportsSourceBufferedFive 
     (hθ : θ < 1 / 100) (cov : CutCoverFacts P.stageGeometry P.cut)
     (hfr : frontier P.cut.M₂ = R.slimPieces.residualBoundary) :
     P.cut.M₃ ∩ R.slimPieces.residualBoundary =
-      R.slimPieces.residualBoundary \ relInt R.slimPieces.residualBoundary R.edge.horizontalDisks := by
+      R.slimPieces.residualBoundary \ Topology.relInterior R.slimPieces.residualBoundary R.edge.horizontalDisks := by
   rw [← hfr, C.horizontalDisks_eq P R hrd hrd4 hrdc hprem hθ cov,
     (C.cut_M₂_M₃_eq P).2, (C.cut_M₂_M₃_eq P).1]
   exact geom.pieces.2.2.2.2.2.1

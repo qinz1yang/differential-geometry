@@ -70,7 +70,7 @@ theorem convexHull_stdVertices :
     · simp [h, Ne.symm h]
   rw [coe_stdVertices, hfun, Convexity.StdSimplex.convexHull_basis_eq_coordinateSet]
 
-theorem stdCenter_mem_openSimplex : stdCenter n ∈ openSimplex (stdVertices n) := by
+theorem stdCenter_mem_openSimplex : stdCenter n ∈ Analysis.Convex.openSimplex (stdVertices n) := by
   have hn2 : ((n : ℝ) + 2) ≠ 0 := by positivity
   refine ⟨fun _ => ((n : ℝ) + 2)⁻¹, fun _ _ => inv_pos.mpr (by positivity), ?_, ?_⟩
   · rw [Finset.sum_const, card_stdVertices, nsmul_eq_mul, Nat.cast_add, Nat.cast_ofNat,

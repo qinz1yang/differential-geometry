@@ -58,8 +58,8 @@ theorem operatorFieldApplication_h2_h4_h2
               (iteratedCovGrad (I := I) g 0 s 2 U))‖ ≤
           C * A * ‖ccTensorToHs (I := I) (M := M) g s (4 : ℝ) U‖ := by
   classical
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) g c 2
-  obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) g s 4
+  obtain ⟨Csp, hCsp, hsp⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c 2
+  obtain ⟨Cin, hCin, hin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s 4
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldApplication_h2_h2_h2 (I := I) (M := M) hDim g (s + 2) c
   let C : ℝ := Csp * 3 * Capp * Cin

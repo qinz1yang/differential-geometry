@@ -128,7 +128,7 @@ theorem IsLocallyPolyhedral.of_forall_isOpen_inter_eq {S : Set E}
 
 omit [FiniteDimensional ℝ E] in
 theorem restrict_space_eq_inter_of_openSimplex (K : Geometry.SimplicialComplex ℝ E) {Z : Set E}
-    (hZ : ∀ σ ∈ K.faces, (openSimplex σ ∩ Z).Nonempty → convexHull ℝ (σ : Set E) ⊆ Z) :
+    (hZ : ∀ σ ∈ K.faces, (Analysis.Convex.openSimplex σ ∩ Z).Nonempty → convexHull ℝ (σ : Set E) ⊆ Z) :
     (restrict K Z).space = K.space ∩ Z := by
   apply Subset.antisymm
   · exact subset_inter (space_mono_of_faces_subset (restrict_faces_subset K Z))

@@ -22,7 +22,7 @@ section Faces
 variable {M : Type u}
 
 def openImageFace (F : ℂ → M) (α : ℂ → ℂ) (s : Finset ℂ) : Set M :=
-  F '' (α '' openSimplex s)
+  F '' (α '' Analysis.Convex.openSimplex s)
 
 def IsHalfSheetGerm (F : ℂ → M) (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ)
     (e σ : Finset ℂ) : Prop :=
@@ -37,7 +37,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
 def IsTransverseCollisionEdge (F : ℂ → M) (α : ℂ → ℂ) (e : Finset ℂ) : Prop :=
-  e.card = 2 ∧ ∀ z ∈ α '' openSimplex e,
+  e.card = 2 ∧ ∀ z ∈ α '' Analysis.Convex.openSimplex e,
     z ∈ Metric.ball (0 : ℂ) 1 ∧ (∃ w ∈ Metric.ball (0 : ℂ) 1, w ≠ z ∧ F w = F z) ∧
     ∀ w ∈ Metric.ball (0 : ℂ) 1, w ≠ z → F w = F z →
       Function.Surjective
@@ -83,7 +83,7 @@ def IsSectorControlledCollapse (F : ℂ → M) (T : _root_.Geometry.SimplicialCo
     (α : ℂ → ℂ) (Nb : Set M) (R : M → M) : Prop :=
   ∃ side : Finset ℂ → Bool → Set M,
     (∀ σ ∈ T.faces, σ.card = 3 → IsTwoSidedFace Nb R (openImageFace F α σ) (side σ)) ∧
-    ∀ e ∈ T.faces, e.card = 2 → α '' openSimplex e ⊆ Metric.ball (0 : ℂ) 1 →
+    ∀ e ∈ T.faces, e.card = 2 → α '' Analysis.Convex.openSimplex e ⊆ Metric.ball (0 : ℂ) 1 →
       HasRealizedRotationSystem (E := E) F T α Nb R side e
 
 end Sides
@@ -100,7 +100,7 @@ theorem IsPreparedSheetComplex.image_openSimplex_subset_ball {f : C(closedDisk, 
     {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
     (hprep : IsPreparedSheetComplex (E := E) f F T α N A φ h) {σ : Finset ℂ}
     (hσ : σ ∈ T.faces) (hcard : σ.card = 3) :
-    α '' openSimplex σ ⊆ Metric.ball (0 : ℂ) 1 := by
+    α '' Analysis.Convex.openSimplex σ ⊆ Metric.ball (0 : ℂ) 1 := by
   rintro _ ⟨z, hz, rfl⟩
   have hfr : Module.finrank ℝ ℂ + 1 = 3 := by rw [Complex.finrank_real_complex]
   rw [← interior_convexHull_eq_openSimplex (T.indep hσ) (hcard.trans hfr.symm)] at hz

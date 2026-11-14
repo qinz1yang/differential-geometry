@@ -34,7 +34,7 @@ theorem IsPiecewiseAffineOn.exists_isSubdivision_affineOn_faces
   have hQK : ∀ p, Q p ⊆ K.space := fun p => (hCA p.1 (ht p.1 p.1.2) p.2).2.1
   obtain ⟨K', hK', hfin', hunion⟩ := exists_isSubdivision_subcomplexes K Q hQ hQK
   refine ⟨K', hK', hfin', fun s hs => ?_⟩
-  have hx₀ : s.centroid ℝ id ∈ openSimplex s :=
+  have hx₀ : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s :=
     centroid_mem_openSimplex (K'.nonempty_of_mem_faces hs)
   have hx₀K : s.centroid ℝ id ∈ K.space :=
     hK'.space_eq ▸ K'.convexHull_subset_space hs (openSimplex_subset_convexHull s hx₀)

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialLocalFaces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialStageRows
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -39,7 +40,7 @@ theorem radialCut_coverFacts : CutCoverFacts radialStage radialCut where
     by_cases hx : x ∈ interior ((⋃ i, range (radialZeros.piece i).map) ∪
         ⋃ b, range (radialCuspCores.piece b).map)
     · exact Or.inl (Or.inl (interior_subset hx))
-    · by_cases h2 : x ∈ relInt (zeroCuspComplement radialZeros radialCuspCores) radialCut.slimSet
+    · by_cases h2 : x ∈ Topology.relInterior (zeroCuspComplement radialZeros radialCuspCores) radialCut.slimSet
       · exact Or.inl (Or.inr (relInt_subset_right h2))
       · exact Or.inr ⟨hx, h2⟩
   slimSet_subset_M₁ := by

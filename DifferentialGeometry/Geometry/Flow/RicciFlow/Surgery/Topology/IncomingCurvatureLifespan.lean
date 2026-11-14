@@ -75,6 +75,6 @@ theorem one_div_le_endpoint_sub_of_initial_curvature_bound
   have h := curvatureDoublingSpan_le_of_rm04NormSqUnbounded G.flow hc hQ
     (intrinsic_curvature_heat_subsolution G) (intrinsic_curvature_unbounded G hsing)
     ⟨le_rfl, G.lt⟩ hbound
-  simpa only [curvatureDoublingSpan, hcost] using h
+  simpa only [Analysis.Parabolic.cubicDoublingTime, hcost] using h
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

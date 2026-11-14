@@ -191,7 +191,7 @@ theorem compactDualCutBoundary_tetraBall_eq_union
         closure_minimal sdiff_subset (s.1.finite_toSet.isCompact_convexHull ℝ).isClosed hxs
       refine ⟨subset_closure hxR, ?_⟩
       intro hxint
-      have hxopen : x ∈ openSimplex t.1 := by
+      have hxopen : x ∈ Analysis.Convex.openSimplex t.1 := by
         rw [← interior_convexHull_eq_openSimplex (K.indep t.2.1)
           (by rw [t.2.2, finrank_euclideanSpace_fin])]
         exact interior_mono hRT hxint

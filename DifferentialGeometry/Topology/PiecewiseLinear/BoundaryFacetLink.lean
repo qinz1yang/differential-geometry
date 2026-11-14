@@ -19,7 +19,7 @@ theorem eventually_geometricLink_section_subsingleton_of_boundary_openSimplex_tw
     [dE : DecidableEq E] (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces]
     (hM : IsPLBall 2 M.space) (ℓ : E →L[ℝ] ℝ) {q : E}
     (hqB : {q} ∈ (boundaryComplex 2 M).faces) {s : Finset E}
-    (hscard : s.card = 2) (hqs : q ∈ openSimplex s)
+    (hscard : s.card = 2) (hqs : q ∈ Analysis.Convex.openSimplex s)
     (hsB : convexHull ℝ (s : Set E) ⊆ (boundaryComplex 2 M).space)
     (hhalf : ∀ᶠ x in 𝓝 q, x ∈ M.space → ℓ x ≤ ℓ q)
     (hboundary : ∀ᶠ x in 𝓝 q,

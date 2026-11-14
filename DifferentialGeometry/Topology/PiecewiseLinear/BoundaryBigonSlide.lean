@@ -69,7 +69,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_boundary_raw_bigon_slide
       (e i p : E) ∈ L ↔ p.2 = 0) :
     ∃ (N : Set E) (r : (Fin 3 → ℝ) → E) (F : E → E),
       IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) N ∧
-      N ⊆ (boundaryComplex 3 K).space ∩ Ω ∧ B ⊆ r '' openSimplex (stdVertices 1) ∧
+      N ⊆ (boundaryComplex 3 K).space ∩ Ω ∧ B ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1) ∧
       IsPLHomeomorphOn F K.space K.space ∧
       EqOn F id (closure ((boundaryComplex 3 K).space \ N)) ∧ F '' N = N ∧
       F '' J ∩ L = (J ∩ L) \ {c 0, c 1} ∧ N ∩ (J ∩ L) = {c 0, c 1} ∧

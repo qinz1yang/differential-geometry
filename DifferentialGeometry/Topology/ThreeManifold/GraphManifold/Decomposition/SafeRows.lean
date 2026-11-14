@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeTopology
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixInterior
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -26,13 +27,13 @@ local instance diskChartsSafeRows : ChartedSpace (EuclideanHalfSpace 2) (ClosedC
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem relInt_subset {X : Type*} [TopologicalSpace X] (A S : Set X) : relInt A S ⊆ A := by
+theorem relInt_subset {X : Type*} [TopologicalSpace X] (A S : Set X) : Topology.relInterior A S ⊆ A := by
   rintro _ ⟨x, -, rfl⟩
   exact x.2
 
 theorem isClosed_diff_relInt {X : Type*} [TopologicalSpace X] {A : Set X} (hA : IsClosed A)
-    (S : Set X) : IsClosed (A \ relInt A S) := by
-  have heq : A \ relInt A S = Subtype.val '' (interior ((Subtype.val : A → X) ⁻¹' S))ᶜ := by
+    (S : Set X) : IsClosed (A \ Topology.relInterior A S) := by
+  have heq : A \ Topology.relInterior A S = Subtype.val '' (interior ((Subtype.val : A → X) ⁻¹' S))ᶜ := by
     ext x
     constructor
     · rintro ⟨hxA, hx⟩

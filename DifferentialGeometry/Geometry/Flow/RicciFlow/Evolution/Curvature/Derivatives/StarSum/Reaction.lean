@@ -904,12 +904,12 @@ theorem abs_spatialBracket_nablaKRm_ortho_le
           (fun i j k l : Fin n =>
             S.base.rm04 (t : Real) x₀
               (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))) =
-        DifferentialGeometry.RicciFlow.compNormSq4
+        Geometry.Curvature.compNormSq4
           (fun i j k l : Fin n =>
             S.base.rm04 (t : Real) x₀
               (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))) := by
     simp only [DifferentialGeometry.Geometry.Curvature.compNormSq4,
-      DifferentialGeometry.RicciFlow.compNormSq4]
+      Geometry.Curvature.compNormSq4]
   rw [hsq] at hC
   rw [← compNormSqMulti_eq_compNormSq4_basis (I := I) (S.base.rm04 (t : Real) x₀) basis] at hC
   exact hC

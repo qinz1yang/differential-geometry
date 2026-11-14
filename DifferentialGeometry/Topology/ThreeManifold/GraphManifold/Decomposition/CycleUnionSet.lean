@@ -269,7 +269,7 @@ theorem cycleHandle_inter_ball_nonempty (j : Fin P.cnt) (k : Fin (P.len j)) (b :
     obtain ⟨y, rfl⟩ := hx
     exact ⟨_, rfl⟩
   · rw [P.range_ballPiece, ← P.handleEnd_handle]
-    exact D.endDisk_subset_vertex_image _ _ hx
+    exact D.endDisk_subset_image _ _ hx
 
 theorem isPreconnected_coreSet (j : Fin P.cnt) : IsPreconnected (P.coreSet j) := by
   let s : Fin (P.len j) → Set W.Carrier := fun k =>

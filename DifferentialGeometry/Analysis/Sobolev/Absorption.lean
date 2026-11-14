@@ -79,8 +79,8 @@ theorem exists_absorption_bound_scalarMul
   classical
   obtain ⟨P, hP_nn, hpair⟩ :=
     iterL_smul_uniform (I := I) (M := M) q n ζ hK hKR hζ
-  obtain ⟨Clo, hClo_nn, hlo⟩ := hsJet_le (I := I) (M := M) q 0 n
-  obtain ⟨Chi, hChi_nn, hhi⟩ := hsJet_le (I := I) (M := M) q 0 (n + 1)
+  obtain ⟨Clo, hClo_nn, hlo⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) q 0 n
+  obtain ⟨Chi, hChi_nn, hhi⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) q 0 (n + 1)
   let Q : ℝ := P * Chi * Clo
   have hQ_nn : 0 ≤ Q := by
     dsimp only [Q]

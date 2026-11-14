@@ -18,7 +18,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 theorem disjoint_openSimplex_convexHull_of_not_subset
     (K : Geometry.SimplicialComplex ℝ E) {s t : Finset E}
     (hs : s ∈ K.faces) (ht : t ∈ K.faces) (hst : ¬s ⊆ t) :
-    Disjoint (openSimplex s) (convexHull ℝ (t : Set E)) :=
+    Disjoint (Analysis.Convex.openSimplex s) (convexHull ℝ (t : Set E)) :=
   disjoint_left.mpr fun _ hxs hxt =>
     hst (face_subset_of_mem_openSimplex_of_mem_convexHull K hs ht hxs hxt)
 
@@ -26,7 +26,7 @@ theorem convexHull_subset_or_disjoint_openSimplex
     (K : Geometry.SimplicialComplex ℝ E) {s t : Finset E}
     (hs : s ∈ K.faces) (ht : t ∈ K.faces) :
     convexHull ℝ (s : Set E) ⊆ convexHull ℝ (t : Set E) ∨
-      Disjoint (openSimplex s) (convexHull ℝ (t : Set E)) := by
+      Disjoint (Analysis.Convex.openSimplex s) (convexHull ℝ (t : Set E)) := by
   by_cases hst : s ⊆ t
   · exact Or.inl (convexHull_mono hst)
   · exact Or.inr (disjoint_openSimplex_convexHull_of_not_subset K hs ht hst)
@@ -34,13 +34,13 @@ theorem convexHull_subset_or_disjoint_openSimplex
 theorem disjoint_openSimplex_convexHull_of_card_eq
     (K : Geometry.SimplicialComplex ℝ E) {s t : Finset E}
     (hs : s ∈ K.faces) (ht : t ∈ K.faces) (hcard : s.card = t.card) (hne : s ≠ t) :
-    Disjoint (openSimplex s) (convexHull ℝ (t : Set E)) :=
+    Disjoint (Analysis.Convex.openSimplex s) (convexHull ℝ (t : Set E)) :=
   disjoint_openSimplex_convexHull_of_not_subset K hs ht
     (fun hst => hne (Finset.eq_of_subset_of_card_le hst hcard.ge))
 
 theorem disjoint_openSimplex_vertices_of_one_lt_card
     (K : Geometry.SimplicialComplex ℝ E) {s : Finset E}
-    (hs : s ∈ K.faces) (hcard : 1 < s.card) : Disjoint (openSimplex s) K.vertices := by
+    (hs : s ∈ K.faces) (hcard : 1 < s.card) : Disjoint (Analysis.Convex.openSimplex s) K.vertices := by
   apply disjoint_left.mpr
   intro x hxs hxv
   have hx : x ∈ convexHull ℝ (({x} : Finset E) : Set E) :=
@@ -51,7 +51,7 @@ theorem disjoint_openSimplex_vertices_of_one_lt_card
   omega
 
 theorem openSimplex_pair_eq_openSegment [DecidableEq E] {p q : E} (hpq : p ≠ q) :
-    openSimplex ({p, q} : Finset E) = openSegment ℝ p q := by
+    Analysis.Convex.openSimplex ({p, q} : Finset E) = openSegment ℝ p q := by
   ext x
   constructor
   · rintro ⟨w, hw, hsum, hx⟩

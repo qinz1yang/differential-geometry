@@ -490,7 +490,7 @@ theorem hamiltonDivPAt_eq_rough_laplacian
         hamiltonCurvatureRicciAt (I := I) (S.family.metric (t : Real)) x := by
   let _ : IsSolutionOn (I := I) S := hS
   rw [hamiltonDivPAt,
-    show hamiltonDivPPerm = divPPerm by rfl,
+    show hamiltonDivPPerm = Tensor.RSTensor.covariantFourTracePerm by rfl,
     metricTraceFirstTwo_nabla2Ric_eq_half_hessian_add_ricciSquare_sub_curvatureRicci
       (I := I) (M := M) (S.family.metric (t : ℝ)) x,
     hamiltonScalarHessianAt_eq_hessianScalar,

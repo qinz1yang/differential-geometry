@@ -138,10 +138,10 @@ theorem exists_annular_split_ball
   have hΔpoly : IsPolyhedron Δ := hΔball.isPolyhedron
   have hΔD₁ : Δ ⊆ D₁ := fun x hx => (hΔ₁ hx).1
   have hΔD₂ : Δ ⊆ D₂ := fun x hx => (hΔ₂ hx).1
-  have hΔint₁ : Δ ⊆ r₁ '' openSimplex (stdVertices 1) := by
+  have hΔint₁ : Δ ⊆ r₁ '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [hr₁.image_openSimplex_stdVertices]
     exact hΔ₁
-  have hΔint₂ : Δ ⊆ r₂ '' openSimplex (stdVertices 1) := by
+  have hΔint₂ : Δ ⊆ r₂ '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [hr₂.image_openSimplex_stdVertices]
     exact hΔ₂
   obtain ⟨T, hT, hTcard, hTsub⟩ := exists_affineIndependent_openSimplex_superset 3 (by simp)
@@ -152,7 +152,7 @@ theorem exists_annular_split_ball
   let _ : Finite K.faces := hKfin.to_subtype
   have hKball : IsPLBall 3 K.space := hKspace.symm ▸ hTball
   have hK : IsCombinatorialManifoldWithBoundary 3 K := hKball.isCombinatorialManifoldWithBoundary
-  have hKint : interior K.space = openSimplex T := by
+  have hKint : interior K.space = Analysis.Convex.openSimplex T := by
     rw [hKspace]
     exact interior_convexHull_eq_openSimplex hT (by simp [hTcard])
   have hDK : D₁ ∪ D₂ ⊆ interior K.space := hKint ▸ hTsub

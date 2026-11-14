@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 open Classical in
 theorem coneComplex_simplexBoundary_space {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : 2 ≤ T.card) {p : E}
-    (hp : p ∈ openSimplex T) :
+    (hp : p ∈ Analysis.Convex.openSimplex T) :
     (coneComplex (isConeBase_simplexBoundary hT hcard hp)).space = convexHull ℝ (T : Set E) := by
   ext x
   rw [mem_coneComplex_space_iff]
@@ -56,7 +56,7 @@ theorem exists_isPLHomeomorphOn_push_simplex [FiniteDimensional ℝ E] [dE : Dec
         ⋃ v ∈ T, convexHull ℝ ((insert a (T.erase v) : Finset E) : Set E) := by
   cases Subsingleton.elim dE (Classical.decEq E)
   let p := T.centroid ℝ id
-  have hp : p ∈ openSimplex T := centroid_mem_openSimplex (Finset.card_pos.mp (by omega))
+  have hp : p ∈ Analysis.Convex.openSimplex T := centroid_mem_openSimplex (Finset.card_pos.mp (by omega))
   let L := simplexBoundary T hT
   have : Finite L.faces := (simplexBoundary_faces_finite T hT).to_subtype
   let γ : unitInterval → E := fun t => p + (t : ℝ) • (a - p)

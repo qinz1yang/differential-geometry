@@ -2499,7 +2499,7 @@ noncomputable def lieCorrectionZeroInsertionField (g₀ g₁ g_bg : SmoothRieman
 noncomputable def lieCorrectionZeroVectorBundleField (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 2 2 :=
   (2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation)
+    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4
       (slotExtendIter (I := I) (M := M) g₀ 0 3 1 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
       (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀))
@@ -2538,7 +2538,7 @@ noncomputable def lieCorrectionZeroMixedConnectionField (g₀ g₁ g_bg : Smooth
 noncomputable def lieCorrectionZeroRiemannField (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 2 2 :=
   (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2) (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)
+    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks) (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)
 
 end LieCorrectionZeroBoundsE3
 
@@ -2610,7 +2610,7 @@ lemma lieCorrectionZero_vb_fiber (g₀ g₁ : SmoothRiemannianMetric I M) (x : M
   have h1 : ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       (lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁).toSection x) D) =
       (2 : ℝ) • ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation).toSection x)
+        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation).toSection x)
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 4 I x from
           (slotExtendIter (I := I) (M := M) g₀ 0 3 1
             (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)).toSection x)
@@ -2625,19 +2625,19 @@ lemma lieCorrectionZero_vb_fiber (g₀ g₁ : SmoothRiemannianMetric I M) (x : M
   rw [slotExtendIter_zero_three_one_apply (I := I) (M := M) g₀
     (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀) x _]
   rw [lieCorrectionZero_kappa_fiber (I := I) (M := M) g₀ g₁ g₀ x]
-  have h2 := lieCorrectionZero_traceStep_fiber (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation x
+  have h2 := lieCorrectionZero_traceStep_fiber (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation x
   rw [show ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation).toSection x)
+      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation).toSection x)
       (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
         (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
           ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) D))) =
-      lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroVectorBundleTracePermutation x
+      lieCorrectionZeroTraceStep (I := I) g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation x
         (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
           (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
             ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) D)) from
     congrFun (congrArg DFunLike.coe h2) _]
   rw [show lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x D =
-      (2 : ℝ) • (lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroVectorBundleTracePermutation x
+      (2 : ℝ) • (lieCorrectionZeroTraceStep (I := I) g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation x
         ((DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 1) (q := 3) x
             (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x))
           (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
@@ -3190,24 +3190,24 @@ lemma lieCorrectionZero_riem_fiber (g₀ g₁ : SmoothRiemannianMetric I M) (x :
   have h1 : ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       (lieCorrectionZeroRiemannField (I := I) (M := M) g₀ g₁).toSection x) D) =
       (-1 : ℝ) • ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2).toSection x)
+        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks).toSection x)
         ((lieCorrectionZeroTraceStep (I := I) g₀ 4 lieCorrectionZeroRiemPerm1 x)
           ((DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 2) (q := 4) x
               (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x)) D))) := rfl
   rw [h1]
   rw [show ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2).toSection x)
+      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks).toSection x)
       ((lieCorrectionZeroTraceStep (I := I) g₀ 4 lieCorrectionZeroRiemPerm1 x)
         ((DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 2) (q := 4) x
             (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x)) D))) =
-      lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroRiemPerm2 x
+      lieCorrectionZeroTraceStep (I := I) g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks x
         ((lieCorrectionZeroTraceStep (I := I) g₀ 4 lieCorrectionZeroRiemPerm1 x)
           ((DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 2) (q := 4) x
               (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x)) D)) from
     congrFun (congrArg DFunLike.coe
-      (lieCorrectionZero_traceStep_fiber (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2 x)) _]
+      (lieCorrectionZero_traceStep_fiber (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks x)) _]
   rw [show lieCorrectionZeroRiemFib (I := I) g₀ g₁ x D =
-      (-1 : ℝ) • (lieCorrectionZeroTraceStep (I := I) g₁ 2 lieCorrectionZeroRiemPerm2 x
+      (-1 : ℝ) • (lieCorrectionZeroTraceStep (I := I) g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks x
         ((lieCorrectionZeroTraceStep (I := I) g₀ 4 lieCorrectionZeroRiemPerm1 x)
           ((DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 2) (q := 4) x
               (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x)) D))) from by
@@ -4191,15 +4191,15 @@ theorem lieCorrectionZero_vectorBundleField_bounds (g₀ : SmoothRiemannianMetri
     (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀)
     C2i hC2i_nn hC2i ΛK Λiv FK Fiv hΛK_nn hΛiv_nn hK0 hiv0 hKL2 hivL2
   obtain ⟨htr0, htrL2⟩ := lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) lieCorrectionZeroVectorBundleTracePermutation Λdt2 Fdt2 a hdt20 hdt2L2
+    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation Λdt2 Fdt2 a hdt20 hdt2L2
   obtain ⟨hout0, houtL2⟩ := lieCorrectionZero_composition_bounds (I := I) (M := M) g₀ 2 4 2 a
-    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation)
+    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4
       (slotExtendIter (I := I) (M := M) g₀ 0 3 1 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
       (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀))
     C2o hC2o_nn hC2o Λdt2 Λin Fdt2 Fin' hΛdt2_nn hΛin_nn htr0 hin0 htrL2 hinL2
   obtain ⟨hs0, hsL2⟩ := lieCorrectionZero_smul_bounds (I := I) (M := M) g₀ 2 2 (2 : ℝ)
-    (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation)
+    (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4
         (slotExtendIter (I := I) (M := M) g₀ 0 3 1 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
         (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀)))
@@ -4406,13 +4406,13 @@ theorem lieCorrectionZero_riemannField_bounds (g₀ : SmoothRiemannianMetric I M
   intro g₁ P htie δ hδ_le hδ0 hδ hPball
   obtain ⟨hdt20, hdt2L2⟩ := hdt2 g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨htr0, htrL2⟩ := lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
-    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) lieCorrectionZeroRiemPerm2 Λdt2 Fdt2 a hdt20 hdt2L2
+    (lieCorrectionZeroPureDeTurck (I := I) (M := M) g₀ g₁ 2) Spectral.ricciQuadraticPermutationSwapBlocks Λdt2 Fdt2 a hdt20 hdt2L2
   obtain ⟨hcomp0, hcompL2⟩ := lieCorrectionZero_composition_bounds (I := I) (M := M) g₀ 2 4 2 a
-    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2) (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)
+    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks) (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)
     C2 hC2_nn hC2 Λdt2 Λrr Fdt2 Frr hΛdt2_nn hΛrr_nn htr0 hΛrr htrL2 (fun i _ => le_rfl)
   exact lieCorrectionZero_smul_bounds (I := I) (M := M) g₀ 2 2 (-1 : ℝ)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks)
       (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀))
     (Λdt2 * Λrr)
     (fun i => ∑ q ∈ Finset.range (i + 1),

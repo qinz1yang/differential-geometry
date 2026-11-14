@@ -24,7 +24,7 @@ universe u
 theorem NearlyCuspidalBoundary.isOpen_iUnion_collar {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ) : IsOpen (⋃ i, (B.collar i).toFun '' cuspDomain) :=
-  isOpen_iUnion fun i => (B.collar i).isOpen_image_cuspDomain
+  isOpen_iUnion fun i => (B.collar i).isOpen_image_openness
 
 theorem NearlyCuspidalBoundary.boundary_subset_iUnion_collar {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}

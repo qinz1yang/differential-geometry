@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceRemoval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageSharedRemoved
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -37,7 +38,7 @@ theorem sharedFace_endSet_subset_relInt (A : SmoothStageBases S) (zero : ZeroDom
     (Rw : CutRows (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut) :
     ∀ σ : SharedFace Rw.slimPieces, Rw.slimPieces.endSet σ.1 ⊆
-      relInt (zeroCuspComplement (S.closedStagesAt B hT hεr A zero).A.zero
+      Topology.relInterior (zeroCuspComplement (S.closedStagesAt B hT hεr A zero).A.zero
         (S.closedStagesAt B hT hεr A zero).A.cusp)
         (S.closedStagesAt B hT hεr A zero).cut.slimSet :=
   shared_removed Rw (S.zero_piece_boundary_slim_relInt B hT hεr A zero)

@@ -85,7 +85,7 @@ theorem IsFlag.card_le {K : Geometry.SimplicialComplex ℝ E} {d : Finset (Finse
 section Derived
 
 variable (K : Geometry.SimplicialComplex ℝ E) {c : Finset E → E}
-  (hc : ∀ s ∈ K.faces, c s ∈ openSimplex s)
+  (hc : ∀ s ∈ K.faces, c s ∈ Analysis.Convex.openSimplex s)
 
 include hc
 

@@ -169,7 +169,7 @@ def slimLoopBoundaryKernel :
   slimPiece_eq := univ_eq_inter_preimage _
   M₁_eq := univ_eq_compl_interior_fin0 _ _
   M₂_eq := by
-    change (∅ : Set slimWc.Carrier) = univ \ relInt univ univ
+    change (∅ : Set slimWc.Carrier) = univ \ Topology.relInterior univ univ
     rw [relativeInteriorUniv_c, Set.sdiff_self]
   remainder_eq := (empty_sdiff _).symm
   remainder_sat := (empty_inter _).symm

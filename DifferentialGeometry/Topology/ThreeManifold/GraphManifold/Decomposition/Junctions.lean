@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -77,11 +78,11 @@ def zeroCuspComplement (Z : ZeroDomains W) (C : CuspCores W E) : Set W.Carrier :
   (interior ((⋃ i, range (Z.piece i).map) ∪ ⋃ b, range (C.piece b).map))ᶜ
 
 def slimExcisedRegion {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C) : Set W.Carrier :=
-  zeroCuspComplement Z C \ relInt (zeroCuspComplement Z C) S.union
+  zeroCuspComplement Z C \ Topology.relInterior (zeroCuspComplement Z C) S.union
 
 def edgeExcisedRegion {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C)
     (P : EdgeBundle W) : Set W.Carrier :=
-  slimExcisedRegion S \ relInt (slimExcisedRegion S) P.edgePiece
+  slimExcisedRegion S \ Topology.relInterior (slimExcisedRegion S) P.edgePiece
 
 def EdgeBundle.horizontalDisks (P : EdgeBundle W) : Set W.Carrier :=
   ⋃ e : P.EdgeEnd, P.disk e.1
@@ -113,9 +114,9 @@ structure Junctions (W : CompactCarrier.{u}) {n : ℕ} (E : BoundaryTori W n) (Z
   region_eq : edgeExcisedRegion S P = R.region
   frontier_slimExcisedRegion_eq_residualBoundary : frontier (slimExcisedRegion S) = S.residualBoundary
   region_boundary : R.region ∩ S.residualBoundary =
-    S.residualBoundary \ relInt S.residualBoundary P.horizontalDisks
+    S.residualBoundary \ Topology.relInterior S.residualBoundary P.horizontalDisks
   slim_union_inter_slimExcisedRegion_eq_iUnion_endSet : S.union ∩ slimExcisedRegion S = ⋃ e : S.NewEnd, S.endSet e.1
-  shared_removed : ∀ σ : SharedFace S, S.endSet σ.1 ⊆ relInt (zeroCuspComplement Z C) S.union
+  shared_removed : ∀ σ : SharedFace S, S.endSet σ.1 ⊆ Topology.relInterior (zeroCuspComplement Z C) S.union
 
 structure LabelledCornerTubes {Z : ZeroDomains W} {C : CuspCores W E} {S : SlimPieces W Z C}
     {P : EdgeBundle W} {R : CircleBundle W} (J : Junctions W E Z C S P R) where

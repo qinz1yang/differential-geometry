@@ -17,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private theorem IsHPolytope.eventually_mem_iff_add_of_openSimplex
     {P : Set E} (hP : IsHPolytope P) {s : Finset E} {x y : E}
-    (hx : x ∈ openSimplex s) (hy : y ∈ openSimplex s) (hsP : convexHull ℝ (s : Set E) ⊆ P) :
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hy : y ∈ Analysis.Convex.openSimplex s) (hsP : convexHull ℝ (s : Set E) ⊆ P) :
     ∀ᶠ z in 𝓝 x, z ∈ P ↔ z + (y - x) ∈ P := by
   obtain ⟨_, ι, hι, l, c, hP_eq⟩ := hP
   let _ : Finite ι := hι
@@ -54,7 +54,7 @@ private theorem IsHPolytope.eventually_mem_iff_add_of_openSimplex
 
 theorem eventually_mem_space_iff_add_of_mem_openSimplex
     (K A : Geometry.SimplicialComplex ℝ E) [Finite A.faces] (hAK : A.faces ⊆ K.faces)
-    {s : Finset E} (hs : s ∈ K.faces) {x y : E} (hx : x ∈ openSimplex s) (hy : y ∈ openSimplex s) :
+    {s : Finset E} (hs : s ∈ K.faces) {x y : E} (hx : x ∈ Analysis.Convex.openSimplex s) (hy : y ∈ Analysis.Convex.openSimplex s) :
     ∀ᶠ z in 𝓝 x, z ∈ A.space ↔ z + (y - x) ∈ A.space := by
   have hface : ∀ t : A.faces, ∀ᶠ z in 𝓝 x,
       z ∈ convexHull ℝ (t.val : Set E) ↔ z + (y - x) ∈ convexHull ℝ (t.val : Set E) := by
@@ -88,9 +88,9 @@ theorem eventually_mem_space_iff_add_of_mem_openSimplex
 
 theorem mem_interior_space_iff_of_mem_openSimplex
     (K A : Geometry.SimplicialComplex ℝ E) [Finite A.faces] (hAK : A.faces ⊆ K.faces)
-    {s : Finset E} (hs : s ∈ K.faces) {x y : E} (hx : x ∈ openSimplex s) (hy : y ∈ openSimplex s) :
+    {s : Finset E} (hs : s ∈ K.faces) {x y : E} (hx : x ∈ Analysis.Convex.openSimplex s) (hy : y ∈ Analysis.Convex.openSimplex s) :
     x ∈ interior A.space ↔ y ∈ interior A.space := by
-  have hstep {p q : E} (hp : p ∈ openSimplex s) (hq : q ∈ openSimplex s)
+  have hstep {p q : E} (hp : p ∈ Analysis.Convex.openSimplex s) (hq : q ∈ Analysis.Convex.openSimplex s)
       (hpint : p ∈ interior A.space) : q ∈ interior A.space := by
     have ht : Filter.Tendsto (fun z => z + (p - q)) (𝓝 q) (𝓝 p) := by
       simpa only [ContinuousAt, show q + (p - q) = p by abel] using
@@ -103,7 +103,7 @@ theorem mem_interior_space_iff_of_mem_openSimplex
 
 theorem mem_frontier_space_iff_of_mem_openSimplex
     (K A : Geometry.SimplicialComplex ℝ E) [Finite A.faces] (hAK : A.faces ⊆ K.faces)
-    {s : Finset E} (hs : s ∈ K.faces) {x y : E} (hx : x ∈ openSimplex s) (hy : y ∈ openSimplex s) :
+    {s : Finset E} (hs : s ∈ K.faces) {x y : E} (hx : x ∈ Analysis.Convex.openSimplex s) (hy : y ∈ Analysis.Convex.openSimplex s) :
     x ∈ frontier A.space ↔ y ∈ frontier A.space := by
   have hmem : x ∈ A.space ↔ y ∈ A.space := by
     have h := mem_of_mem_nhds (eventually_mem_space_iff_add_of_mem_openSimplex K A hAK hs hx hy)

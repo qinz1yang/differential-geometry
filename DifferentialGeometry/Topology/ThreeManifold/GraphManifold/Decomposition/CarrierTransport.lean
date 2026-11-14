@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
 public import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -103,7 +104,7 @@ theorem image_closure (A : Set N) : e '' closure A = closure (e '' A) :=
   e.toHomeomorph.image_closure A
 
 theorem relInt_image (A S : Set N) :
-    Decomposition.relInt (e '' A) (e '' S) = e '' Decomposition.relInt A S := by
+    Topology.relInterior (e '' A) (e '' S) = e '' Topology.relInterior A S := by
   ext y
   change y ∈ Subtype.val '' interior (Subtype.val ⁻¹' (e '' S) : Set (e '' A)) ↔
     y ∈ e '' (Subtype.val '' interior (Subtype.val ⁻¹' S : Set A))

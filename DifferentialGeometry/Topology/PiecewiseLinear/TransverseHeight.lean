@@ -42,7 +42,7 @@ theorem hasPLCrossingAt_affineSubspace_fiber (P : Submodule ℝ E)
 theorem hasPLCrossingAt_fiber_of_transverse_face (K : Geometry.SimplicialComplex ℝ E)
     [Finite K.faces] (hK : IsCombinatorialManifoldWithBoundary 2 K)
     (hdimE : Module.finrank ℝ E = 3) (ℓ : E →ₗ[ℝ] ℝ) {s : Finset E} (hs : s ∈ K.faces)
-    {x d : E} (hx : x ∈ openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hℓd : ℓ d ≠ 0) :
+    {x d : E} (hx : x ∈ Analysis.Convex.openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hℓd : ℓ d ≠ 0) :
     HasPLCrossingAt K.space {y | ℓ y = ℓ x} x := by
   classical
   have hℓ : ℓ ≠ 0 := fun hz => hℓd (by rw [hz, LinearMap.zero_apply])
@@ -74,7 +74,7 @@ theorem eventually_hasPLCrossingAt_fiber_of_transverse_face
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (hK : IsCombinatorialManifoldWithBoundary 2 K) (hdimE : Module.finrank ℝ E = 3)
     (ℓ : E →L[ℝ] ℝ) {s : Finset E} (hs : s ∈ K.faces) {x d : E}
-    (hx : x ∈ openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hℓd : ℓ d ≠ 0) :
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hℓd : ℓ d ≠ 0) :
     ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, HasPLCrossingAt K.space {y | f y = f x} x := by
   have hne : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, f d ≠ 0 :=
     (ContinuousLinearMap.apply ℝ ℝ d).continuous.continuousAt.preimage_mem_nhds

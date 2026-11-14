@@ -86,14 +86,14 @@ private theorem staircase_face_two_swap (e : Equiv.Perm (Fin 3)) :
   rw [staircaseCoordinate_face, staircaseCoordinate_face]
   fin_cases k <;> simp [Fin.sum_univ_succ, Equiv.swap_apply_def, Fin.succAbove]
 
-def cubeChain : integralCoefficients ⟶ (IntegralChains cube3).X 3 :=
+def cubeChain : SingularPair.integerCoefficients ⟶ (IntegralChains cube3).X 3 :=
   ∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) • singularSimplexChain (staircaseSimplex e)
 
-def cubeTopFaceChain (i : Fin 3) : integralCoefficients ⟶ (IntegralChains cube3).X 2 :=
+def cubeTopFaceChain (i : Fin 3) : SingularPair.integerCoefficients ⟶ (IntegralChains cube3).X 2 :=
   ∑ e : Equiv.Perm (Fin 3), if e 0 = i then
     ((e.sign : ℤˣ) : ℤ) • singularSimplexChain ((staircaseSimplex e).comp (cubeFace 0)) else 0
 
-def cubeBottomFaceChain (i : Fin 3) : integralCoefficients ⟶ (IntegralChains cube3).X 2 :=
+def cubeBottomFaceChain (i : Fin 3) : SingularPair.integerCoefficients ⟶ (IntegralChains cube3).X 2 :=
   ∑ e : Equiv.Perm (Fin 3), if e 2 = i then
     ((e.sign : ℤˣ) : ℤ) • singularSimplexChain ((staircaseSimplex e).comp (cubeFace 3)) else 0
 
@@ -109,7 +109,7 @@ private theorem nativeCubeTetrahedronBoundary (s : C(Convexity.StdSimplex ℝ (F
     singularSimplexChain s ≫ (IntegralChains cube3).d 3 2 =
       ∑ k : Fin 4, (-1 : ℤ) ^ k.val • singularSimplexChain (s.comp (cubeFace k)) :=
   (TopCat.toSSet.obj (TopCat.of cube3)).ιChainComplex_d
-    (R := integralCoefficients)
+    (R := SingularPair.integerCoefficients)
     ((TopCat.toSSetObjEquiv (TopCat.of cube3) (.op ⦋3⦌)).symm s)
 
 private theorem cubeChain_tetrahedron_boundary (e : Equiv.Perm (Fin 3)) :
@@ -178,13 +178,13 @@ private theorem moduleCat_sum_sub_apply {ι : Type*} {M N : ModuleCat ℤ} (s : 
   | insert a s ha ih => simp [Finset.sum_insert ha]
 
 abbrev cubeTetrahedralChain : (integralSingularChains (Fin 3 → unitInterval)).X 3 :=
-  cubeChain (ULift.up (1 : ℤ) : DifferentialGeometry.Topology.integralCoefficients)
+  cubeChain (ULift.up (1 : ℤ) : SingularPair.integerCoefficients)
 
 abbrev cubeTopFaceElement (i : Fin 3) : (integralSingularChains (Fin 3 → unitInterval)).X 2 :=
-  cubeTopFaceChain i (ULift.up (1 : ℤ) : DifferentialGeometry.Topology.integralCoefficients)
+  cubeTopFaceChain i (ULift.up (1 : ℤ) : SingularPair.integerCoefficients)
 
 abbrev cubeBottomFaceElement (i : Fin 3) : (integralSingularChains (Fin 3 → unitInterval)).X 2 :=
-  cubeBottomFaceChain i (ULift.up (1 : ℤ) : DifferentialGeometry.Topology.integralCoefficients)
+  cubeBottomFaceChain i (ULift.up (1 : ℤ) : SingularPair.integerCoefficients)
 
 theorem cubeTopFaceMap_mem_boundary (e : Equiv.Perm (Fin 3))
     (q : Convexity.StdSimplex ℝ (Fin 3)) :
@@ -200,10 +200,10 @@ theorem cubeTetrahedralChain_boundary :
     (integralSingularChains (Fin 3 → unitInterval)).d 3 2 cubeTetrahedralChain =
       ∑ i : Fin 3, (cubeTopFaceElement i - cubeBottomFaceElement i) := by
   have h := congrArg (fun k => k (ULift.up (1 : ℤ) :
-    DifferentialGeometry.Topology.integralCoefficients)) cubeChain_boundary
+    SingularPair.integerCoefficients)) cubeChain_boundary
   have h' : (integralSingularChains (Fin 3 → unitInterval)).d 3 2 cubeTetrahedralChain =
       (∑ i : Fin 3, (cubeTopFaceChain i - cubeBottomFaceChain i)) (ULift.up (1 : ℤ) :
-        DifferentialGeometry.Topology.integralCoefficients) := h
+        SingularPair.integerCoefficients) := h
   erw [moduleCat_sum_sub_apply Finset.univ] at h'
   exact h'
 

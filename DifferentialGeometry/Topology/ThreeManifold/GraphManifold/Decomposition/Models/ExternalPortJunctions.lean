@@ -308,7 +308,7 @@ theorem shared_eq : ∀ e F, extportSlim.endKind e = some F →
 
 theorem shared_removed : ∀ σ : SharedFace extportSlim,
     extportSlim.endSet σ.1 ⊆
-      relInt (Decomposition.zeroCuspComplement extportZeroDomains extportCuspCores) extportSlim.union := by
+      Topology.relInterior (Decomposition.zeroCuspComplement extportZeroDomains extportCuspCores) extportSlim.union := by
   intro σ
   have he : σ.1.1.2 = false := by
     obtain ⟨F, hF⟩ := Option.isSome_iff_exists.mp σ.2
@@ -321,7 +321,7 @@ theorem shared_removed : ∀ σ : SharedFace extportSlim,
 theorem region_boundary :
     extportCircle.region ∩ extportSlim.residualBoundary =
       extportSlim.residualBoundary \
-        relInt extportSlim.residualBoundary extportEdgeBundle.horizontalDisks := by
+        Topology.relInterior extportSlim.residualBoundary extportEdgeBundle.horizontalDisks := by
   have hH : extportEdgeBundle.horizontalDisks = ∅ :=
     Set.iUnion_eq_empty.mpr fun e => isEmptyElim e
   rw [hH, relInt_empty, sdiff_empty, extportCircle_region, slimBoundary_eq]

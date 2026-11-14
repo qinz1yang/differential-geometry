@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PrimitiveCornerRank
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalFacesAtFrontier
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -24,7 +25,7 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDe
 theorem exists_rims_of_primitives (R : CutRows A D) (F : JunctionFaceFacts A D R)
     (cov : CutCoverFacts A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (rimBase : R.edge.Base → R.circle.Base)
     (hsm : ContMDiffOn (𝓡 1) (𝓡 2) ∞ rimBase R.edge.cbase)
     (hrim : ∀ c ∈ R.edge.cbase, R.edge.rim c = R.circle.fibre (rimBase c))

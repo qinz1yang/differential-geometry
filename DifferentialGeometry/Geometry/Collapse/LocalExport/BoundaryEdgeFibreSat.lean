@@ -173,7 +173,7 @@ theorem relInterior_piece_of_stageMap_two_eq {Bs : Bases C.toChain}
   have hqX : q ∈ Bs.source 2 := hqS.1
   obtain ⟨V, hV, hqV, hVimg⟩ := C.exists_open_nbhd_image_slim WF hU hqX hqU
   have hsat := C.stageMap_saturated_on_of_defining WF Zd hrd hrd4 hrdc hprem hθ 2 (by decide)
-  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
+  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.contMDiff_stageMap 2).continuous
   have hpX : p ∈ Bs.source 2 := by
     rw [Bs.slim_source_eq]
     have : q ∈ Bs.source 2 := hqX

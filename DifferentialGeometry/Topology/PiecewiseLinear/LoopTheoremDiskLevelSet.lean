@@ -21,12 +21,12 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem mem_openSimplex_stdVertices_of_mem_sdiff {x : Fin 3 → ℝ}
     (hx : x ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) \ stdSimplexBoundary 2) :
-    x ∈ openSimplex (stdVertices 1) :=
+    x ∈ Analysis.Convex.openSimplex (stdVertices 1) :=
   (mem_openSimplex_stdVertices_iff 1).mpr
     ⟨fun i => lt_of_le_of_ne (hx.1.1 i) fun h => hx.2 ⟨hx.1, i, h.symm⟩, hx.1.2⟩
 
 theorem notMem_stdSimplexBoundary_of_mem_openSimplex {x : Fin 3 → ℝ}
-    (hx : x ∈ openSimplex (stdVertices 1)) : x ∉ stdSimplexBoundary 2 := by
+    (hx : x ∈ Analysis.Convex.openSimplex (stdVertices 1)) : x ∉ stdSimplexBoundary 2 := by
   rintro ⟨-, i, hi⟩
   exact (((mem_openSimplex_stdVertices_iff 1).mp hx).1 i).ne' hi
 
@@ -82,7 +82,7 @@ theorem prism_subset_or_subset {Np : Set E3} {f : (Fin 3 → ℝ) × ℝ → E3}
     (hwall : frontier X ∩ Np = f '' (stdSimplexBoundary 2 ×ˢ Icc (-1 : ℝ) 1)) :
     Np ⊆ X ∨ Np ⊆ (interior X)ᶜ := by
   have hfc := hf.isPiecewiseAffineOn.continuousOn
-  let S₀ : Set ((Fin 3 → ℝ) × ℝ) := openSimplex (stdVertices 1) ×ˢ Icc (-1 : ℝ) 1
+  let S₀ : Set ((Fin 3 → ℝ) × ℝ) := Analysis.Convex.openSimplex (stdVertices 1) ×ˢ Icc (-1 : ℝ) 1
   have hS₀sub : S₀ ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ Icc (-1 : ℝ) 1 :=
     prod_mono (openSimplex_stdVertices_subset_stdSimplex (n := 1)) subset_rfl
   have hY : IsPreconnected (f '' S₀) :=
@@ -119,7 +119,7 @@ theorem mem_restrict_faces_of_inter_isOpen {E : Type*} [NormedAddCommGroup E] [N
     (hU : IsOpen U) (hUQ : U ∩ T.space ⊆ Q) {s : Finset E} (hs : s ∈ T.faces)
     (hsU : (convexHull ℝ (s : Set E) ∩ U).Nonempty) : s ∈ (restrict T Q).faces := by
   obtain ⟨x, hxs, hxU⟩ := hsU
-  obtain ⟨p, hpU, hps⟩ : (U ∩ openSimplex s).Nonempty :=
+  obtain ⟨p, hpU, hps⟩ : (U ∩ Analysis.Convex.openSimplex s).Nonempty :=
     mem_closure_iff.mp (convexHull_subset_closure_openSimplex (T.nonempty_of_mem_faces hs) hxs)
       U hU hxU
   have hpT : p ∈ T.space := T.convexHull_subset_space hs (openSimplex_subset_convexHull s hps)
@@ -134,11 +134,11 @@ theorem restrict_isPLBall_cofaces {E : Type*} [NormedAddCommGroup E] [NormedSpac
     {Q U : Set E} {q : (Fin 3 → ℝ) → E} (hq : IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Q)
     (hQ : (restrict T Q).space = Q) (hU : IsOpen U) (hUQ : U ∩ T.space ⊆ Q) :
     (∀ s ∈ T.faces, (convexHull ℝ (s : Set E) ∩ U).Nonempty → s.card ≤ 3) ∧
-    (∀ s ∈ T.faces, s.card = 2 → ∀ x ∈ openSimplex s, x ∈ U →
+    (∀ s ∈ T.faces, s.card = 2 → ∀ x ∈ Analysis.Convex.openSimplex s, x ∈ U →
       (x ∈ q '' stdSimplexBoundary 2 → ∃ a, {w | w ∉ s ∧ insert w s ∈ T.faces} = {a}) ∧
       (x ∉ q '' stdSimplexBoundary 2 →
         ∃ a b, a ≠ b ∧ {w | w ∉ s ∧ insert w s ∈ T.faces} = {a, b})) ∧
-    (∀ s ∈ T.faces, s.card = 3 → ∀ x ∈ openSimplex s, x ∈ U →
+    (∀ s ∈ T.faces, s.card = 3 → ∀ x ∈ Analysis.Convex.openSimplex s, x ∈ U →
       x ∉ q '' stdSimplexBoundary 2) := by
   let R := restrict T Q
   have : Finite R.faces := (restrict_faces_finite T Q).to_subtype
@@ -151,7 +151,7 @@ theorem restrict_isPLBall_cofaces {E : Type*} [NormedAddCommGroup E] [NormedSpac
     fun s hs hsU => mem_restrict_faces_of_inter_isOpen T hQ hU hUQ hs hsU
   have hbd : q '' stdSimplexBoundary 2 = (boundaryComplex 2 R).space :=
     hq.image_stdSimplexBoundary_eq_boundaryComplex (m := 1) R hQ
-  have hmem : ∀ s ∈ R.faces, ∀ x ∈ openSimplex s,
+  have hmem : ∀ s ∈ R.faces, ∀ x ∈ Analysis.Convex.openSimplex s,
       x ∈ q '' stdSimplexBoundary 2 → s ∈ (boundaryComplex 2 R).faces := by
     intro s hs x hx hxq
     rw [hbd] at hxq
@@ -286,7 +286,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_prism_localDisk
             lt_of_le_of_ne hw.2.2 fun h1 => hy' ⟨w, ⟨hw.1, Or.inr h1⟩, rfl⟩⟩
         exact mem_interior_iff_mem_nhds.mp (prism_mem_interior_image hf ⟨hw.1, hw1⟩ hw2)
       have hMy : f z ∈ closure (Np \ frontier XK.space) := by
-        let S₀ : Set ((Fin 3 → ℝ) × ℝ) := openSimplex (stdVertices 1) ×ˢ {z.2}
+        let S₀ : Set ((Fin 3 → ℝ) × ℝ) := Analysis.Convex.openSimplex (stdVertices 1) ×ˢ {z.2}
         have hS₀sub : S₀ ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ Icc (-1 : ℝ) 1 := by
           rintro w ⟨hw1, hw2⟩
           exact ⟨openSimplex_stdVertices_subset_stdSimplex (n := 1) hw1,

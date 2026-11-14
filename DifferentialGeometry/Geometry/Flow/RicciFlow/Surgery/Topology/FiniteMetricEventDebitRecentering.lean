@@ -189,7 +189,7 @@ theorem exists_uniform_metricCutCapEvent_volume_bound_of_recentering (c δrec : 
     retainedCoreChartedSpace ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj R
   obtain ⟨hrec, d, w, hmap, hside, hratio, hlow, hupp, hw, hcapvol⟩ := hprep L.metric
     (fun b : Bidx => x₀ b.val.1) (fun b : Bidx => precision b.val.1) (fun b : Bidx => d₀ b.val.1)
-    (fun b => (hle b.val.1).trans (min_le_left _ _)) (fun b => cuttingSign b.val.2)
+    (fun b => (hle b.val.1).trans (min_le_left _ _)) (fun b => Topology.boolSign b.val.2)
     (fun b => cuttingSign_sq b.val.2)
   let gRet : SmoothRiemannianMetric ThreeModel Ret :=
     finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs

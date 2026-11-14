@@ -166,7 +166,7 @@ theorem slimCorner_localData {Bs : Bases C.toChain}
   have hFT : ∀ q ∈ Bs.fibre 0 y, C.toChain.heightRatio q = 4 * Δ := fun q hq => (hV hq).2
   obtain ⟨χ, hχs, hχa, N, hN, haN, hKN, hz, hout, hreg⟩ := C.exists_slimEnd_side WF Kc j e
   have hχa' : χ a = 0 := hχa
-  have hf₃s := C.stageMap_contMDiff 2
+  have hf₃s := C.contMDiff_stageMap 2
   have hf₃ : Continuous (C.toChain.stageMap 2) := hf₃s.continuous
   have hBX : ∀ q ∈ Bs.source 2, C.toChain.stageMap 2 q ∈ Bs.base 2 := fun q hq =>
     Bs.image_eq 2 ▸ mem_image_of_mem _ hq

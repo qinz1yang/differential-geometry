@@ -36,7 +36,7 @@ theorem simplexAvoiding_erase_faces_subset_simplexBoundary [DecidableEq E]
 
 theorem coneComplex_simplexAvoiding_inter_convexHull [DecidableEq E]
     (T : Finset E) (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : 2 ≤ T.card)
-    {a : E} (ha : a ∈ T) {p : E} (hpopen : p ∈ openSimplex T)
+    {a : E} (ha : a ∈ T) {p : E} (hpopen : p ∈ Analysis.Convex.openSimplex T)
     (hp : IsConeBase p (simplexAvoiding T hT {T.erase a})) :
     (coneComplex hp).space ∩ convexHull ℝ ((insert p (T.erase a) : Finset E) : Set E) =
       (coneComplex (hp.of_faces_subset (simplexBoundary_erase_faces_subset_simplexAvoiding T hT
@@ -62,7 +62,7 @@ theorem coneComplex_simplexAvoiding_inter_convexHull [DecidableEq E]
 
 theorem coneComplex_simplexAvoiding_inter_opposite_face [DecidableEq E]
     (T : Finset E) (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : 2 ≤ T.card)
-    {a : E} (ha : a ∈ T) {p : E} (hpopen : p ∈ openSimplex T)
+    {a : E} (ha : a ∈ T) {p : E} (hpopen : p ∈ Analysis.Convex.openSimplex T)
     (hp : IsConeBase p (simplexAvoiding T hT {T.erase a})) :
     (coneComplex hp).space ∩ convexHull ℝ ((T.erase a : Finset E) : Set E) =
       (simplexBoundary (T.erase a) (affineIndependent_of_subset hT (Finset.erase_subset a T))).space
@@ -88,7 +88,7 @@ theorem convexHull_insert_eq_union_coneComplex_simplexAvoiding [DecidableEq E]
     (T : Finset E) (hT : AffineIndependent ℝ ((↑) : T → E)) {a : E} (ha : a ∈ T)
     {q : E} (hqF : q ∉ T.erase a)
     (hind : AffineIndependent ℝ ((↑) : ↥(insert q (T.erase a) : Finset E) → E))
-    (haopen : a ∈ openSimplex (insert q (T.erase a)))
+    (haopen : a ∈ Analysis.Convex.openSimplex (insert q (T.erase a)))
     (hq : IsConeBase q (simplexAvoiding T hT {T.erase a})) :
     convexHull ℝ ((insert q (T.erase a) : Finset E) : Set E) =
       convexHull ℝ (T : Set E) ∪ (coneComplex hq).space := by
@@ -178,11 +178,11 @@ theorem frontier_convexHull_insert_eq_union_coneComplex [DecidableEq E]
 theorem frontier_coneComplex_simplexAvoiding_union_subset [FiniteDimensional ℝ E] [DecidableEq E]
     (T : Finset E) (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : 2 ≤ T.card)
     (hspan : affineSpan ℝ (T : Set E) = ⊤) {a : E} (ha : a ∈ T)
-    {p q : E} (hpopen : p ∈ openSimplex T)
+    {p q : E} (hpopen : p ∈ Analysis.Convex.openSimplex T)
     (hp : IsConeBase p (simplexAvoiding T hT {T.erase a}))
     (hq : IsConeBase q (simplexAvoiding T hT {T.erase a}))
     (hqind : AffineIndependent ℝ ((↑) : ↥(insert q (T.erase a) : Finset E) → E))
-    (haopen : a ∈ openSimplex (insert q (T.erase a)))
+    (haopen : a ∈ Analysis.Convex.openSimplex (insert q (T.erase a)))
     (hqinter : (coneComplex hq).space ∩ convexHull ℝ (T : Set E) =
       (simplexAvoiding T hT {T.erase a}).space) :
     frontier ((coneComplex hp).space ∪ (coneComplex hq).space) ⊆

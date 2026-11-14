@@ -33,7 +33,7 @@ theorem standardTriangleShrink_injective : Function.Injective standardTriangleSh
 
 theorem standardTriangleShrink_mem_openSimplex {x : Fin 3 → ℝ}
     (hx : x ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) :
-    standardTriangleShrink x ∈ openSimplex (stdVertices 1) := by
+    standardTriangleShrink x ∈ Analysis.Convex.openSimplex (stdVertices 1) := by
   rw [mem_openSimplex_stdVertices_iff]
   refine ⟨fun i => ?_, ?_⟩
   · rw [standardTriangleShrink_apply]
@@ -76,7 +76,7 @@ theorem IsPLHomeomorphOn.exists_inner_triangle [FiniteDimensional ℝ E] {D : Se
     ∃ q : (Fin 3 → ℝ) → E,
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (q '' Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) ∧
       IsPLSphere 1 (q '' stdSimplexBoundary 2) ∧
-      q '' Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ⊆ r '' openSimplex (stdVertices 1) ∧
+      q '' Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1) ∧
       Disjoint (q '' stdSimplexBoundary 2) (r '' stdSimplexBoundary 2) := by
   let q := r ∘ standardTriangleShrink
   have hsmall : standardTriangleShrink '' Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ⊆

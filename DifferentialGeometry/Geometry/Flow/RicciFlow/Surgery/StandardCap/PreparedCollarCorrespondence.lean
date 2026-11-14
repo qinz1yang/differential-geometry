@@ -42,7 +42,7 @@ theorem preparedDatum_positive_collar (d : normalizedDatum g x₀ δ k) (b : Boo
   apply congrArg d.map
   apply Subtype.ext
   rw [cuttingCollarCylinderMap_val]
-  change (q.val.1, cuttingSign b * (1 + q.val.2)) = (q.val.1, cuttingSign b + cuttingSign b * q.val.2)
+  change (q.val.1, Topology.boolSign b * (1 + q.val.2)) = (q.val.1, Topology.boolSign b + Topology.boolSign b * q.val.2)
   exact Prod.ext rfl (by ring)
 
 theorem exists_uniform_prepared_collar_correspondence :
@@ -63,7 +63,7 @@ theorem exists_uniform_prepared_collar_correspondence :
             ∃ out : CanonicalStaticInsertionWitness d' A hA D m ε,
               StaticInsertionAdditionalProperties C out ∧
               ∀ (q : positiveCuttingCylinder (preparedCapWidth c δ)),
-                ∃ qorig : bufferedCylinder δ, qorig.val = (q.val.1, cuttingSign b + cuttingSign b * q.val.2) ∧
+                ∃ qorig : bufferedCylinder δ, qorig.val = (q.val.1, Topology.boolSign b + Topology.boolSign b * q.val.2) ∧
                   ∃ qnew : openCylinder (c * δ)⁻¹, qnew.val = q.val ∧
                     d'.oriented.controlledMap qnew = d.map qorig := by
   obtain ⟨c, hc, C, hC, A, hA, hsmall, hmod⟩ := exists_uniform_recentered_static_preparation.{u, v, w}
@@ -72,7 +72,7 @@ theorem exists_uniform_prepared_collar_correspondence :
   obtain ⟨δ₀, hδ₀, hquarter, hprep⟩ := hmod D hD m ε hε
   refine ⟨δ₀, hδ₀, hquarter, ?_⟩
   intro δ hδ hle E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d b
-  obtain ⟨hrec, d', hmap, hside, hratio, out, hout⟩ := hprep δ hδ hle g x₀ d (cuttingSign b) (cuttingSign_sq b)
+  obtain ⟨hrec, d', hmap, hside, hratio, out, hout⟩ := hprep δ hδ hle g x₀ d (Topology.boolSign b) (cuttingSign_sq b)
   refine ⟨hrec, d', hmap, hside, hratio, out, hout, ?_⟩
   intro q
   have hwidth := preparedCapWidth_bounds c δ hc hδ

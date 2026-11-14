@@ -1243,7 +1243,7 @@ theorem IsRelFace.card_union_image
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     {K L L' : Geometry.SimplicialComplex ℝ E} (hLK : L.faces ⊆ K.faces)
     (hL' : IsSubdivision L' L) (c : Finset E → E)
-    (hc : ∀ s ∈ K.faces, c s ∈ openSimplex s)
+    (hc : ∀ s ∈ K.faces, c s ∈ Analysis.Convex.openSimplex s)
     {τ : Finset E} {d : Finset (Finset E)}
     (h : IsRelFace K L L' τ d) :
     (τ ∪ d.image c).card = τ.card + d.card := by
@@ -1682,7 +1682,7 @@ theorem IsRelFace.eq_of_union_image_eq
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     {K L L' : Geometry.SimplicialComplex ℝ E} (hLK : L.faces ⊆ K.faces)
     (hL' : IsSubdivision L' L) (c : Finset E → E)
-    (hc : ∀ s ∈ K.faces, c s ∈ openSimplex s)
+    (hc : ∀ s ∈ K.faces, c s ∈ Analysis.Convex.openSimplex s)
     {τ τ' : Finset E} {d d' : Finset (Finset E)}
     (h : IsRelFace K L L' τ d) (h' : IsRelFace K L L' τ' d')
     (heq : τ ∪ d.image c = τ' ∪ d'.image c) : τ = τ' ∧ d = d' := by
@@ -1692,7 +1692,7 @@ theorem IsRelFace.eq_of_union_image_eq
     · obtain ⟨s, hs⟩ := hd
       exact ⟨c s, Finset.mem_union_right _ (Finset.mem_image_of_mem c hs)⟩
   have hx := centroid_mem_openSimplex hne
-  have hx' : (τ ∪ d.image c).centroid ℝ id ∈ openSimplex (τ' ∪ d'.image c) := by
+  have hx' : (τ ∪ d.image c).centroid ℝ id ∈ Analysis.Convex.openSimplex (τ' ∪ d'.image c) := by
     rw [← heq]
     exact hx
   exact h.eq_of_mem_openSimplex hLK hL' hc h' hx hx'
@@ -1702,7 +1702,7 @@ noncomputable instance finite_relDerived_faces_instance
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     (K L L' : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite L'.faces]
     (hLK : L.faces ⊆ K.faces) (hL' : IsSubdivision L' L)
-    (c : Finset E → E) (hc : ∀ s ∈ K.faces, c s ∈ openSimplex s) :
+    (c : Finset E → E) (hc : ∀ s ∈ K.faces, c s ∈ Analysis.Convex.openSimplex s) :
     Finite (relDerived hLK hL' hc).faces :=
   (relDerived_faces_finite hLK hL' hc).to_subtype
 
@@ -1731,7 +1731,7 @@ theorem IsRelFace.data_subset_of_union_image_subset
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     {K L L' : Geometry.SimplicialComplex ℝ E} (hLK : L.faces ⊆ K.faces)
     (hL' : IsSubdivision L' L) (c : Finset E → E)
-    (hc : ∀ s ∈ K.faces, c s ∈ openSimplex s)
+    (hc : ∀ s ∈ K.faces, c s ∈ Analysis.Convex.openSimplex s)
     {τ τ' : Finset E} {d d' : Finset (Finset E)}
     (h : IsRelFace K L L' τ d) (h' : IsRelFace K L L' τ' d')
     (hsub : τ ∪ d.image c ⊆ τ' ∪ d'.image c) : τ ⊆ τ' ∧ d ⊆ d' := by
@@ -3022,7 +3022,7 @@ noncomputable def classicalConeComplex {E : Type*}
 open Classical in
 theorem simplexBoundary_full_coneComplex
     {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    (hcard : 2 ≤ T.card) {p : E} (hp : p ∈ openSimplex T)
+    (hcard : 2 ≤ T.card) {p : E} (hp : p ∈ Analysis.Convex.openSimplex T)
     (s : Finset E) (hs : s ∈ (coneComplex
       (isConeBase_simplexBoundary hT hcard hp)).faces)
     (hv : ∀ v ∈ s, {v} ∈ (simplexBoundary T hT).faces) :
@@ -3039,7 +3039,7 @@ open Classical in
 theorem isPLSphere_gluedCone_simplex
     [FiniteDimensional ℝ E] {n : ℕ} {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : T.card = n + 2)
-    {p : E} (hp : p ∈ openSimplex T) :
+    {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) :
     IsPLSphere (n + 1) (gluedComplex
       (coneComplex (isConeBase_simplexBoundary hT (by omega) hp))
       (simplexComplex T hT) (isGlueIso_id (simplexBoundary T hT))
@@ -7270,7 +7270,7 @@ theorem affineSimplexOrientationSign_pair_cancel
     rw [hdec, ← hbt, Finset.erase_insert hbf]
   let x := f.centroid ℝ id
   have hfK : f ∈ K.faces := K.down_closed hs hfs (Finset.card_pos.mp (by omega))
-  have hx : x ∈ openSimplex f := centroid_mem_openSimplex_of_mem_faces K f hfK
+  have hx : x ∈ Analysis.Convex.openSimplex f := centroid_mem_openSimplex_of_mem_faces K f hfK
   obtain ⟨ℓ, hℓf, hℓa, hℓb⟩ := exists_linearMap_separating_cofaces K hx haf hbf hab
     (by
       let _ := Classical.decEq E
@@ -7580,7 +7580,7 @@ theorem subdivision_carrierFace_spec
     carrierFace K (s.centroid ℝ id) ∈ K.faces ∧
       convexHull ℝ (s : Set E) ⊆
         convexHull ℝ ((carrierFace K (s.centroid ℝ id) : Finset E) : Set E) := by
-  have hx : s.centroid ℝ id ∈ openSimplex s := centroid_mem_openSimplex_of_mem_faces K' s hs
+  have hx : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex_of_mem_faces K' s hs
   have hxK : s.centroid ℝ id ∈ K.space :=
     h.space_eq ▸ K'.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
   exact ⟨carrierFace_mem hxK,

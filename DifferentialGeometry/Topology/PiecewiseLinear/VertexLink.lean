@@ -51,7 +51,7 @@ theorem exists_coarse_edge_at_section34_subdivision_vertex
     (hmap : 𝒦'.map = 𝒦.map) (w : VertexIndex 𝒦 𝒦') {v : Ea}
     (hwv : w.1 = {v}) (hv : {v} ∉ 𝒦.complex.faces)
     (e : EdgeIndex 𝒦 𝒦') (hwe : w.1 ⊆ e.1) :
-    ∃ E ∈ 𝒦.complex.faces, E.card = 2 ∧ v ∈ openSimplex E ∧
+    ∃ E ∈ 𝒦.complex.faces, E.card = 2 ∧ v ∈ Analysis.Convex.openSimplex E ∧
       ∀ d : EdgeIndex 𝒦 𝒦', w.1 ⊆ d.1 → Incident d.1 E := by
   classical
   obtain ⟨E, hE, hEcard, heE⟩ := exists_coarse_edge_of_edge hsub hmap e

@@ -60,7 +60,7 @@ theorem IsCombinatorialManifold.exists_disk_neighborhood_with_isolated_crossings
       ∀ᶠ y in 𝓝[K.space] x, y ∈ J ∩ L → y = x) :
     ∃ (N : Set E) (r : (Fin 3 → ℝ) → E) (α β : (Fin 2 → ℝ) → E),
       IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) N ∧ N ⊆ K.space ∩ Ω ∧
-      B ⊆ r '' openSimplex (stdVertices 1) ∧
+      B ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1) ∧
       IsPLHomeomorphOn α (Convexity.StdSimplex.coordinateSet ℝ (Fin 2)) (N ∩ J) ∧
       (N ∩ J) ∩ r '' stdSimplexBoundary 2 = α '' stdSimplexBoundary 1 ∧
       IsPLHomeomorphOn β (Convexity.StdSimplex.coordinateSet ℝ (Fin 2)) (N ∩ L) ∧

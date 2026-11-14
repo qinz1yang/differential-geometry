@@ -100,7 +100,7 @@ theorem exists_smooth_simplicial_skeleton
     by_cases hxΩ : (x : M) ∈ Ω
     · exact hg₀T ⟨x, (hPfin.inter_of_left Ω).mem_toFinset.mpr ⟨x.property, hxΩ⟩⟩
     · exact hg₀ext (fun hxL => hxΩ (hL₀Ω hxL)) (hout ⟨x, hxΩ⟩)
-  let E := {s : K.faces // s.val.card = 2 ∧ openSimplex s.val ⊆ interior K.space}
+  let E := {s : K.faces // s.val.card = 2 ∧ DifferentialGeometry.Analysis.Convex.openSimplex s.val ⊆ interior K.space}
   have hpairs (i : E) : ∃ p q : Plane, p ≠ q ∧ i.val.val = {p, q} :=
     Finset.card_eq_two.mp i.property.1
   choose p q hpq hpqs using hpairs
@@ -114,7 +114,7 @@ theorem exists_smooth_simplicial_skeleton
       AffineMap.lineMap (p i) (q i) '' Icc (0 : ℝ) 1 := by
     rw [hpqs i]
     simp only [Finset.coe_pair, convexHull_pair, segment_eq_image_lineMap]
-  have hopen (i : E) : openSimplex i.val.val =
+  have hopen (i : E) : DifferentialGeometry.Analysis.Convex.openSimplex i.val.val =
       AffineMap.lineMap (p i) (q i) '' Ioo (0 : ℝ) 1 := by
     rw [hpqs i]
     exact (openSimplex_pair_eq_openSegment (hpq i)).trans
@@ -123,7 +123,7 @@ theorem exists_smooth_simplicial_skeleton
     rw [image_image, show C i.val = a.symm '' convexHull ℝ (i.val.val : Set Plane) from rfl,
       hseg, image_image]
     exact image_congr fun t _ => hA i t
-  have hAO (i : E) : A i '' (σ '' Ioo (0 : ℝ) 1) = a.symm '' openSimplex i.val.val := by
+  have hAO (i : E) : A i '' (σ '' Ioo (0 : ℝ) 1) = a.symm '' DifferentialGeometry.Analysis.Convex.openSimplex i.val.val := by
     rw [image_image, hopen, image_image]
     exact image_congr fun t _ => hA i t
   have hhas (i : E) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : σ t ∈ (A i).source := by
@@ -169,7 +169,7 @@ theorem exists_smooth_simplicial_skeleton
     simpa only [hA, AffineMap.lineMap_apply_zero, AffineMap.lineMap_apply_one] using
       And.intro (mem_image_of_mem a.symm hp) (mem_image_of_mem a.symm hq)
   have hAΩ (i : E) (t : ℝ) (ht : t ∈ Ioo (0 : ℝ) 1) : A i (σ t) ∈ Ω \ P := by
-    have hx : A i (σ t) ∈ a.symm '' openSimplex i.val.val :=
+    have hx : A i (σ t) ∈ a.symm '' DifferentialGeometry.Analysis.Convex.openSimplex i.val.val :=
       hAO i ▸ mem_image_of_mem (A i) (mem_image_of_mem σ ht)
     refine ⟨image_mono i.property.2 hx, ?_⟩
     exact fun hxp => disjoint_left.mp (hdisimage
@@ -211,7 +211,7 @@ theorem exists_smooth_simplicial_skeleton
       exact hgP ⟨x, hvx ▸ mem_image_of_mem a.symm hs⟩
     · have hs2 : s.card = 2 := by omega
       obtain ⟨p, q, hpq, hspq⟩ := Finset.card_eq_two.mp hs2
-      have hopen' : openSimplex s = openSegment ℝ p q := by
+      have hopen' : DifferentialGeometry.Analysis.Convex.openSimplex s = openSegment ℝ p q := by
         rw [hspq]
         exact openSimplex_pair_eq_openSegment hpq
       have hpK : p ∈ K.space := K.subset_space hs (by rw [hspq]; simp)
@@ -221,7 +221,7 @@ theorem exists_smooth_simplicial_skeleton
         have hxS : (x : M) ∈ A i '' (σ '' Icc (0 : ℝ) 1) := (hAS i).symm ▸ x.property
         obtain ⟨_, ⟨t, ht, rfl⟩, htx⟩ := hxS
         exact htx ▸ hgseg i t ht
-      · by_cases hvopen : v ∈ openSimplex s
+      · by_cases hvopen : v ∈ DifferentialGeometry.Analysis.Convex.openSimplex s
         · have hxout : (x : M) ∉ Ω := by
             rintro ⟨w, hw, hwx⟩
             have hvw := a.symm.toOpenPartialHomeomorph.injOn

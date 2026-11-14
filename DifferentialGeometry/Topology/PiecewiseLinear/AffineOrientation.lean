@@ -192,7 +192,7 @@ open Classical in
 theorem exists_linearMap_separating_cofaces
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) {s : Finset E} {x a b : E}
-    (hx : x ∈ openSimplex s) (ha : a ∉ s) (hb : b ∉ s) (hab : a ≠ b)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (ha : a ∉ s) (hb : b ∉ s) (hab : a ≠ b)
     (haK : insert a s ∈ K.faces) (hbK : insert b s ∈ K.faces) :
     ∃ ℓ : E →ₗ[ℝ] ℝ, vectorSpan ℝ (s : Set E) ≤ LinearMap.ker ℓ ∧
       ℓ (a - x) = 1 ∧ ℓ (b - x) < 0 := by

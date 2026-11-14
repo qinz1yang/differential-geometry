@@ -52,7 +52,7 @@ theorem contMDiffAt_comp_stageMap {p : W.Carrier}
     {h : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ}
     (hh : ContDiffAt ℝ ∞ h (C.toChain.stageMap 1 p)) :
     ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ (fun q => h (C.toChain.stageMap 1 q)) p :=
-  hh.contMDiffAt.comp p (C.stageMap_contMDiff 1 p)
+  hh.contMDiffAt.comp p (C.contMDiff_stageMap 1 p)
 
 theorem surjective_comp_height {Bs : Bases C.toChain} {p : W.Carrier}
     (hp : p ∈ Bs.edgeParent) (hT : C.toChain.heightRatio p = 4 * Δ)
@@ -65,7 +65,7 @@ theorem surjective_comp_height {Bs : Bases C.toChain} {p : W.Carrier}
   have hf : MDifferentiableAt W.model
       𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (C.toChain.stageMap 1) p :=
-    (C.stageMap_contMDiff 1 p).mdifferentiableAt (by simp)
+    (C.contMDiff_stageMap 1 p).mdifferentiableAt (by simp)
   have hrank : C.toChain.stageRank 1 p = 1 := Bs.parent.edgeParent_rank p hp
   let L : TangentSpace W.model p →ₗ[ℝ]
       BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) :=

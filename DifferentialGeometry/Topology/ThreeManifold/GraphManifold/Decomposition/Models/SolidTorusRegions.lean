@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusEdgeBase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRatio
 public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -442,7 +443,7 @@ theorem frequently_above_level {p : Wc.Carrier} (hpu : sphereSecondRe p ≤ 4 / 
     nlinarith only [hε.1, hε.2]
 
 theorem relInt_edge :
-    relInt regionOneSet {p | sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)} =
+    Topology.relInterior regionOneSet {p | sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)} =
       {p | p ∈ regionOneSet ∧ RadialBand.height p < -(7 / 8 : ℝ)} := by
   ext p
   constructor
@@ -467,8 +468,8 @@ theorem relInt_edge :
       exact ⟨x.2.1, le_of_lt hx⟩
     · exact isOpen_lt (RadialBand.height_continuous.comp continuous_subtype_val) continuous_const
 
-theorem relInt_empty {X : Type*} [TopologicalSpace X] (A : Set X) : relInt A ∅ = ∅ := by
-  simp [relInt]
+theorem relInt_empty {X : Type*} [TopologicalSpace X] (A : Set X) : Topology.relInterior A ∅ = ∅ := by
+  simp [Topology.relInterior]
 
 theorem slimSet_eq : (cutChoice ballZeroDomainsL).slimSet = ∅ :=
   eq_empty_of_forall_notMem fun x ⟨h, _⟩ =>
@@ -476,7 +477,7 @@ theorem slimSet_eq : (cutChoice ballZeroDomainsL).slimSet = ∅ :=
 
 theorem regionTwo_eq_regionOneSet : (cutChoice ballZeroDomainsL).M₂ = regionOneSet := by
   change zeroCuspComplement ballZeroDomainsL RadialBand.radialCuspCores \
-    relInt (zeroCuspComplement ballZeroDomainsL RadialBand.radialCuspCores)
+    Topology.relInterior (zeroCuspComplement ballZeroDomainsL RadialBand.radialCuspCores)
       (cutChoice ballZeroDomainsL).slimSet = regionOneSet
   rw [slimSet_eq, relInt_empty, sdiff_empty]
   exact regionM1_eq
@@ -485,7 +486,7 @@ theorem regionThree_eq_sphereSecondRe_le_and_height_mem_Icc : (cutChoice ballZer
     {p | sphereSecondRe p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧
       RadialBand.height p ≤ -(1 / 4 : ℝ)} := by
   change (cutChoice ballZeroDomainsL).M₂ \
-    relInt (cutChoice ballZeroDomainsL).M₂
+    Topology.relInterior (cutChoice ballZeroDomainsL).M₂
       (cutChoice ballZeroDomainsL).edgeSet = _
   rw [regionTwo_eq_regionOneSet, edgeSet_eq, relInt_edge]
   ext p

@@ -22,7 +22,7 @@ open Classical in
 theorem compactDualFaceDisk_subset_openSimplex
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
     (hKM : K.faces ⊆ M.faces) (s : CompactSimplexIndex K 3) :
-    compactDualResidualCell M K s.1 ⊆ openSimplex s.1 := by
+    compactDualResidualCell M K s.1 ⊆ Analysis.Convex.openSimplex s.1 := by
   let S := restrict M (convexHull ℝ (s.1 : Set E3))
   let A := simplexBoundary s.1 (M.indep (hKM s.2.1))
   have hsS : s.1 ∈ S.faces := ⟨hKM s.2.1, subset_rfl⟩

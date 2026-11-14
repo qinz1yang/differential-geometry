@@ -165,7 +165,7 @@ theorem rhs_self_bg_correction_action_h2
           D * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
             (1 + ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) := by
   obtain ⟨C2, hC2, hjet2⟩ := hs2_low2 (I := I) (M := M) g 2
-  obtain ⟨C3, hC3, hjet3⟩ := hsJet_le (I := I) (M := M) g 2 3
+  obtain ⟨C3, hC3, hjet3⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 2 3
   obtain ⟨B0, B1, hB0, hB1, hcorr⟩ :=
     exists_lowOrderPathIntegrand_backgroundDifference_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g gB
       (hδ₀ := (by norm_num : (1 : ℝ) / 3 < 1))
@@ -298,7 +298,7 @@ theorem ricciDeTurck_low_order_path_action_h2_bound
           D * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
             (1 + ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2) := by
   obtain ⟨C2, hC2, hjet2⟩ := hs2_low2 (I := I) (M := M) g 2
-  obtain ⟨C3, hC3, hjet3⟩ := hsJet_le (I := I) (M := M) g 2 3
+  obtain ⟨C3, hC3, hjet3⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 2 3
   obtain ⟨K0, K2, hK0, hK2, hself⟩ :=
     selfLowJetQBackground (I := I) (M := M) hDim g gB
   obtain ⟨Ca, hCa, happ⟩ :=

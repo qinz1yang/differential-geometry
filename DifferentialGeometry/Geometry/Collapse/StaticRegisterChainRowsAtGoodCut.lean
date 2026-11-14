@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsOfExports
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutTransport
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -108,7 +109,7 @@ theorem exists_rows_link_with_values {K : ℕ} {T : ClosedStaticThresholds (earl
         ∀ j x, S.stageProjW j x =
           S.chain.toChain.laterTransport j (S.chain.toChain.stageMap j (M.ψ.symm x))) ∧
       (M.ψ '' (S.goodCut B hT hεr).M₃ = M.ψ '' (S.goodCut B hT hεr).M₂ \
-          relInt (M.ψ '' (S.goodCut B hT hεr).M₂)
+          Topology.relInterior (M.ψ '' (S.goodCut B hT hεr).M₂)
             (M.ψ '' (S.goodCut B hT hεr).edgeSet) ∧
         M.ψ '' frontier (S.goodCut B hT hεr).slimSet =
           frontier (M.ψ '' (S.goodCut B hT hεr).slimSet) ∧

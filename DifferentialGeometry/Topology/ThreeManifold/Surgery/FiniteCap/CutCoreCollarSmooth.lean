@@ -32,7 +32,7 @@ theorem cuttingCollarCylinderMap_contMDiff {δ : ℝ} (hδ : 0 < δ) (b : Bool) 
     (isSmoothEmbedding_halfClosedInterval_inclusion (cuttingCollarWidth_pos hδ)).contMDiff.comp contMDiff_snd
   have hr : ContMDiff CollarIR CollarIC ∞
       (fun q : CollarS2 × Ico (0 : ℝ) (cuttingCollarWidth δ) =>
-        (q.1, cuttingSign b + cuttingSign b * q.2.val)) :=
+        (q.1, Topology.boolSign b + Topology.boolSign b * q.2.val)) :=
     contMDiff_fst.prodMk (contMDiff_const.add (contMDiff_const.mul ht))
   dsimp only
   intro q

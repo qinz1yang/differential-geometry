@@ -21,7 +21,7 @@ section Coordinates
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem barycentricCoordinate_pos_of_mem_openSimplex {L : Geometry.SimplicialComplex ℝ E}
-    {e : Finset E} (he : e ∈ L.faces) {x : E} (hx : x ∈ openSimplex e) {v : E} (hv : v ∈ e) :
+    {e : Finset E} (he : e ∈ L.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex e) {v : E} (hv : v ∈ e) :
     0 < barycentricCoordinate L v x := by
   have hxe := openSimplex_subset_convexHull e hx
   rw [barycentricCoordinate_eq L he hxe, ite_eq_left hv]

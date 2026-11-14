@@ -384,7 +384,7 @@ theorem convex_h3_jet (g₀ : SmoothRiemannianMetric I M) :
               (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2) ≤
             (C * R) ^ 2 := by
   classical
-  obtain ⟨C, hC, hjet⟩ := hsJet_le (I := I) (M := M) g₀ 2 3
+  obtain ⟨C, hC, hjet⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g₀ 2 3
   refine ⟨C, hC, ?_⟩
   intro T T' R hR hT hT' s hs
   have hs0 : (0 : ℝ) ≤ s := hs.1
@@ -1847,25 +1847,25 @@ theorem lieCorrectionZeroRiemann_h1_bound
       (fun i _ _ => sq_nonneg _)).trans hP
   have hTr : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)‖ ^ 2) ≤
+        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)‖ ^ 2) ≤
       (Bt A) ^ 2 :=
     htrace g₁ P htie hδ_le hδ_nonneg hbound
-      lieCorrectionZeroRiemPerm2 A hA hP3
+      Analysis.Spectral.ricciQuadraticPermutationSwapBlocks A hA hP3
   have hApp := happ
-    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
     (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)
     (Bt A) Br (hBt A hA) hBr hTr hRf
   have hAppJet : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-          (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+          (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
           (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀))‖ ^ 2) ≤
       (B A) ^ 2 := by
     calc
       _ ≤ ∑ i ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g₀ 2 2 i
             (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-              (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+              (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
               (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀))‖ ^ 2 :=
         Finset.sum_le_sum_of_subset_of_nonneg
           (Finset.range_subset_range.mpr (by omega))
@@ -1937,7 +1937,7 @@ theorem lieCorrectionZeroVectorBundleField_h1_bound
   let T1i : SmoothCcTensor g₀ 3 1 :=
     lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 1 lieCorrectionZeroIVPerm
   let T2 : SmoothCcTensor g₀ 4 2 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation
+    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
   let K : SmoothCcTensor g₀ 0 3 :=
     lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀
   let Vf : SmoothCcTensor g₀ 0 1 :=
@@ -1963,7 +1963,7 @@ theorem lieCorrectionZeroVectorBundleField_h1_bound
   have hT2 : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 4 2 i T2‖ ^ 2) ≤ (Bt2 R) ^ 2 := by
     simpa only [T2] using htr2 g₁ P htie hδ_le hδ_nonneg hbound
-      lieCorrectionZeroVectorBundleTracePermutation R hR hP2
+      Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation R hR hP2
   have hK2 : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 0 3 i K‖ ^ 2) ≤ (4 * A) ^ 2 := by
     simpa only [K] using kappaSelf_h2

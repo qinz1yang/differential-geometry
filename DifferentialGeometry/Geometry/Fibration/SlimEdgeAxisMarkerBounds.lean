@@ -92,7 +92,7 @@ theorem axis_coordinate_lt_of_ratio_on_segment (C : StageChain P Kj Ξ Γ S eg c
     (hρ _) hℓ hc hblock
     (fun q => (cgpMarkerCutoff_mem_Icc P.toLocalChartFamilyQ hΔ0 i q).1)
     (C.segment_am0_param i)
-    (cgpMarkerCutoff_scale P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ C.small_scale_bound i)
+    (cgpMarkerCutoff_scale P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ C.small i)
     C.stage_error_lt.2.2 p t ht hmark hratio
   exact ⟨hpos, cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 i p hpos.ne', hη⟩
 

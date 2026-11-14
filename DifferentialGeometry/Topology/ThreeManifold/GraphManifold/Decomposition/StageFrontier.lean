@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
 public import DifferentialGeometry.Topology.Maps.ClosedMap
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -101,7 +102,7 @@ theorem exists_frontier_fibre_point {c : R.circle.Base} (hc : c ∈ frontier R.c
 
 theorem relInt_edgeSet_eq (hreg : D.edgeSet ∩ D.M₃ = R.edge.vertical)
     (hsub : D.edgeSet ⊆ D.M₂) :
-    relInt D.M₂ D.edgeSet = D.edgeSet \ R.edge.vertical := by
+    Topology.relInterior D.M₂ D.edgeSet = D.edgeSet \ R.edge.vertical := by
   ext x
   constructor
   · intro hx

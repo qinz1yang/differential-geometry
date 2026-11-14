@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.CornerRelativeInte
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerOpen
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerRankDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -25,9 +26,9 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
 theorem relInt_open {X : Type*} [TopologicalSpace X] {Q : TopologicalSpace.Opens X}
     {M Ed : Set X} {x : Q} :
-    (x : X) ∈ relInt M Ed ↔
-      x ∈ relInt (Subtype.val ⁻¹' M : Set Q) (Subtype.val ⁻¹' Ed : Set Q) := by
-  unfold relInt
+    (x : X) ∈ Topology.relInterior M Ed ↔
+      x ∈ Topology.relInterior (Subtype.val ⁻¹' M : Set Q) (Subtype.val ⁻¹' Ed : Set Q) := by
+  unfold Topology.relInterior
   rw [mem_image_interior_preimage_val_iff, mem_image_interior_preimage_val_iff]
   constructor
   · rintro ⟨hM, O, hO, hxO, hOE⟩
@@ -98,11 +99,11 @@ theorem exists_cornerRank_descended_of_local {A : SmoothDecompositionGeometry W 
       have hrel := relInt_open (Q := R.circle.domain) (M := D.M₂) (Ed := D.edgeSet) (x := x)
       have hk := (hres x hx.2).2
       change x ∈ (Subtype.val ⁻¹' D.M₂ : Set R.circle.domain) \
-        relInt (Subtype.val ⁻¹' D.M₂ : Set R.circle.domain)
+        Topology.relInterior (Subtype.val ⁻¹' D.M₂ : Set R.circle.domain)
           (Subtype.val ⁻¹' D.edgeSet : Set R.circle.domain) ↔ _ at hk
       refine hreg.trans ?_
       refine Iff.trans ?_ hk
-      change (x : W.Carrier) ∈ D.M₂ \ relInt D.M₂ D.edgeSet ↔ _
+      change (x : W.Carrier) ∈ D.M₂ \ Topology.relInterior D.M₂ D.edgeSet ↔ _
       simp only [Set.mem_sdiff, mem_preimage]
       exact and_congr Iff.rfl (not_congr hrel)
   refine ⟨{ point := p₀

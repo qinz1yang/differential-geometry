@@ -95,7 +95,7 @@ theorem exists_geometricLink_pair_openSegment_of_openSimplex_two
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [dE : DecidableEq E] (G : Geometry.SimplicialComplex ℝ E) [Finite G.faces]
     (hG : IsCombinatorialManifold 1 G) {q : E} (hq : {q} ∈ G.faces)
-    {s : Finset E} (hscard : s.card = 2) (hqs : q ∈ openSimplex s)
+    {s : Finset E} (hscard : s.card = 2) (hqs : q ∈ Analysis.Convex.openSimplex s)
     (hsG : convexHull ℝ (s : Set E) ⊆ G.space) :
     ∃ a b : E, a ≠ b ∧
       {a} ∈ (SimplicialComplex.geometricLink G {q}).faces ∧

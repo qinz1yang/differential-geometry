@@ -240,7 +240,7 @@ theorem hittingTime_eq_of_infDist_eq
     (hout : ∀ q, a ≤ infDist q S → ∀ u ∈ g.finiteMinimizingDirectionsTo S q, g.inner q (X q) u < 0)
     {q : M} {c : ℝ} (hac : a ≤ c) (hcq : c ≤ infDist q S) {t : ℝ}
     (ht : infDist (φ t q) S = c) :
-    hittingTime φ (fun x => infDist x S) q c = t := by
+    Topology.Flow.FlowBand.hittingTime φ (fun x => infDist x S) q c = t := by
   obtain ⟨t₀, ht₀, hc₀⟩ := exists_flow_infDist_eq_of_le g hr hnorm hSc hSne X hXc hφc hφ0 hφadd
     hder ha hout hac hcq
   have huniq := existsUnique_flow_infDist_eq g hr hnorm hSc hSne X hXc hφc hφ0 hφadd hder ha hout
@@ -270,7 +270,7 @@ theorem hittingTime_eq_of_infDist_eq
           (hac.trans hu1) h
         rw [hφ0] at this
         exact this.le
-  unfold hittingTime
+  unfold Topology.Flow.FlowBand.hittingTime
   rw [dite_eq_left hspec]
   exact huniq.unique hspec.choose_spec.1 ht
 

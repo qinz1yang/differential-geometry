@@ -175,7 +175,7 @@ theorem hs2_low2
       ∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 ≤
         (C * ‖ccTensorToHs (I := I) (M := M) g s (2 : ℝ) T‖) ^ 2 := by
-  obtain ⟨C, hC, hjet⟩ := hsJet_le (I := I) (M := M) g s 2
+  obtain ⟨C, hC, hjet⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s 2
   refine ⟨C, hC, ?_⟩
   intro T
   have hsum : ∑ j ∈ Finset.range 3,
@@ -206,7 +206,7 @@ theorem hs_grad_low2
   obtain ⟨Cgrad, hCgrad, hgrad⟩ :=
     ccGrad_le (I := I) (M := M) g s 1 (Module.finrank ℝ E / 2 + 1)
   obtain ⟨Cjet, hCjet, hjet⟩ :=
-    hsJet_le (I := I) (M := M) g s (Module.finrank ℝ E / 2 + 2)
+    Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s (Module.finrank ℝ E / 2 + 2)
   let C : ℝ := max (Cpt * Cgrad) Cjet + 1
   have hC : 0 ≤ C := by dsimp [C]; positivity
   have hCptC : Cpt * Cgrad ≤ C := by dsimp [C]; nlinarith [le_max_left (Cpt * Cgrad) Cjet]

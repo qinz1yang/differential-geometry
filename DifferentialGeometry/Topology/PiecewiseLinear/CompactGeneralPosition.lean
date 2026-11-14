@@ -70,7 +70,7 @@ theorem exists_compactFaceBall_transverse {C V : Set E3} {h f₁ : E3 → E3} {�
           y) ∧
       (∀ e : CompactEdgeIndex K K',
         ∀ y ∈ frontier P ∩ compactSplitDiskImage srcBd f₁ e,
-          HasPLSurfaceCurveCrossingAt (frontier (⋃ w, compactVertexBallImage src f₁ w))
+          PiecewiseLinear.HasPLCurveCrossingOnAt (frontier (⋃ w, compactVertexBallImage src f₁ w))
             (frontier P ∩ frontier (⋃ w, compactVertexBallImage src f₁ w))
             (compactSplitDiskImage srcBd f₁ e) y) ∧
       (frontier P ∩ ⋃ e : CompactEdgeIndex K K',
@@ -389,7 +389,7 @@ theorem exists_compactFaceBallsGeneralPosition
           (frontier (⋃ w, compactVertexBallImage src f₁ w)) y) ∧
       (∀ (s : CompactSimplexIndex K 3) (e : CompactEdgeIndex K K'),
         ∀ y ∈ fblBd' s ∩ compactSplitDiskImage srcBd f₁ e,
-          HasPLSurfaceCurveCrossingAt
+          PiecewiseLinear.HasPLCurveCrossingOnAt
             (frontier (⋃ w, compactVertexBallImage src f₁ w))
             (fblBd' s ∩ frontier (⋃ w, compactVertexBallImage src f₁ w))
             (compactSplitDiskImage srcBd f₁ e) y) ∧

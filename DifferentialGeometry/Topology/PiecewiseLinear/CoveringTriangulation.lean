@@ -626,8 +626,8 @@ open Classical in
 theorem coveringBaseMap_mem_openSimplex {s : Finset (coveringVertex K p)}
     (d : CoveringFaceData K p s)
     {z : EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))}
-    (hz : z ∈ openSimplex (s.image (coveringVertexPoint K p))) :
-    coveringBaseMap K p z ∈ openSimplex (s.image coveringVertex.base) := by
+    (hz : z ∈ Analysis.Convex.openSimplex (s.image (coveringVertexPoint K p))) :
+    coveringBaseMap K p z ∈ Analysis.Convex.openSimplex (s.image coveringVertex.base) := by
   have hq : s.image (coveringVertexPoint K p) ∈ (coveringComplex K p).faces :=
     ⟨s, ⟨d⟩, rfl⟩
   rw [← coveringBaseVertex_image K p s,
@@ -860,21 +860,21 @@ theorem injective_coveringSpaceMap [FiniteDimensional ℝ E]
   have hr : r ∈ (coveringComplex K p).faces := carrierFace_mem w.2
   let d := chosenCoveringGeometricFaceData K p hq
   let e := chosenCoveringGeometricFaceData K p hr
-  have hzopen : z.1 ∈ openSimplex q := mem_openSimplex_carrierFace z.2
-  have hwopen : w.1 ∈ openSimplex r := mem_openSimplex_carrierFace w.2
-  have hzsource : z.1 ∈ openSimplex (d.source.image (coveringVertexPoint K p)) := by
+  have hzopen : z.1 ∈ Analysis.Convex.openSimplex q := mem_openSimplex_carrierFace z.2
+  have hwopen : w.1 ∈ Analysis.Convex.openSimplex r := mem_openSimplex_carrierFace w.2
+  have hzsource : z.1 ∈ Analysis.Convex.openSimplex (d.source.image (coveringVertexPoint K p)) := by
     rw [d.image_eq]
     exact hzopen
-  have hwsource : w.1 ∈ openSimplex (e.source.image (coveringVertexPoint K p)) := by
+  have hwsource : w.1 ∈ Analysis.Convex.openSimplex (e.source.image (coveringVertexPoint K p)) := by
     rw [e.image_eq]
     exact hwopen
-  have hyz : coveringBaseMap K p z ∈ openSimplex
+  have hyz : coveringBaseMap K p z ∈ Analysis.Convex.openSimplex
       (d.source.image coveringVertex.base) :=
     coveringBaseMap_mem_openSimplex K p d.data hzsource
-  have hyw : coveringBaseMap K p w ∈ openSimplex
+  have hyw : coveringBaseMap K p w ∈ Analysis.Convex.openSimplex
       (e.source.image coveringVertex.base) :=
     coveringBaseMap_mem_openSimplex K p e.data hwsource
-  have hyw' : coveringBaseMap K p z ∈ openSimplex
+  have hyw' : coveringBaseMap K p z ∈ Analysis.Convex.openSimplex
       (e.source.image coveringVertex.base) := by
     rw [hbase]
     exact hyw

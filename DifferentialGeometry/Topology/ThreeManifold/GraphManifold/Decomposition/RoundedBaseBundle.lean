@@ -49,7 +49,7 @@ theorem proj_surjective : Surjective R.proj := fun b =>
     R.proj_trivialization_symm b _⟩
 
 theorem isOpenQuotientMap_proj : _root_.IsOpenQuotientMap R.proj :=
-  ⟨R.proj_surjective, R.proj.continuous, R.isOpenMap_proj⟩
+  ⟨R.proj_surjective, R.proj.continuous, R.isOpenMap_proj_of_submersion⟩
 
 theorem secondCountableTopology_base : SecondCountableTopology R.Base :=
   _root_.Topology.IsOpenQuotientMap.secondCountableTopology R.isOpenQuotientMap_proj

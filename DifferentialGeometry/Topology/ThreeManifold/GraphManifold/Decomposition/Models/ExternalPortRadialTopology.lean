@@ -164,18 +164,18 @@ theorem interior_le_rad {c : ℝ} (hc : 1 / 2 < c) :
   exact lt_of_le_of_ne hle (Ne.symm hnot)
 
 theorem not_mem_relInt {A S : Set carrierW.Carrier} {x : carrierW.Carrier}
-    (h : ∀ U ∈ 𝓝 x, ∃ y ∈ U, y ∈ A ∧ y ∉ S) : x ∉ relInt A S :=
+    (h : ∀ U ∈ 𝓝 x, ∃ y ∈ U, y ∈ A ∧ y ∉ S) : x ∉ Topology.relInterior A S :=
   DifferentialGeometry.Topology.not_mem_relInterior h
 
 theorem mem_relInt_of_isOpen {A S O : Set carrierW.Carrier} (hO : IsOpen O)
     (hOS : A ∩ O ⊆ S) {x : carrierW.Carrier} (hxA : x ∈ A) (hxO : x ∈ O) :
-    x ∈ relInt A S :=
+    x ∈ Topology.relInterior A S :=
   DifferentialGeometry.Topology.mem_relInterior_of_isOpen hO hOS hxA hxO
 
-theorem relInt_subset (A S : Set carrierW.Carrier) : relInt A S ⊆ A ∩ S :=
+theorem relInt_subset (A S : Set carrierW.Carrier) : Topology.relInterior A S ⊆ A ∩ S :=
   DifferentialGeometry.Topology.relInterior_subset A S
 
-theorem relInt_empty (A : Set carrierW.Carrier) : relInt A ∅ = ∅ :=
+theorem relInt_empty (A : Set carrierW.Carrier) : Topology.relInterior A ∅ = ∅ :=
   DifferentialGeometry.Topology.relInterior_empty A
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort

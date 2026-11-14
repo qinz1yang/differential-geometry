@@ -651,7 +651,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       (RealTimeInterval.closedOpen alpha omega hao).regular := by
     rw [parabolicInterval_closedOpen_regular hT hQpos htau_mem]
     rfl
-  set S' := P.cast (RealTimeInterval.closedOpen alpha omega hao) with hS'def
+  set S' := P.timeRestrict (RealTimeInterval.closedOpen alpha omega hao) with hS'def
   have hS'sol : IsSolutionOn (I := I) S' := isSolutionOn_cast hPsol hcarrier hregular
   clear hPsol hcarrier hregular
   have hmetric : ∀ s : ℝ, S'.base.metric s = witnessGhat (I := I) W (s - 2) := by

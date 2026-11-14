@@ -89,7 +89,7 @@ theorem mvfderiv_heightRatio_ne_zero {Bs : Bases C.toChain} {p : W.Carrier}
   have hf : MDifferentiableAt W.model
       𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (C.toChain.stageMap 1) p :=
-    (C.stageMap_contMDiff 1 p).mdifferentiableAt (by simp)
+    (C.contMDiff_stageMap 1 p).mdifferentiableAt (by simp)
   have hTd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p :=
     (C.heightRatio_contMDiff p).mdifferentiableAt (by simp)
   have hpair : (mvfderiv W.model

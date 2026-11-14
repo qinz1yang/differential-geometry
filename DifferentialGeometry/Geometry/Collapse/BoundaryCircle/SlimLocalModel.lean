@@ -112,7 +112,7 @@ theorem slimOnly_localData {Bs : Bases C.toChain}
   have hfP : ∀ q ∈ Bs.fibre 0 y, q ∉ Kc.edgePiece := fun q hq hqP =>
     hV (C.fibre_subset_verticalFace hfibM hq (hRP ⟨hqP, hfibR hq⟩))
   obtain ⟨χ, hχs, hχa, N, hN, haN, hKN, hz, hout, hreg⟩ := C.exists_slimEnd_side WF Kc j e
-  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
+  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.contMDiff_stageMap 2).continuous
   have hBX : ∀ q ∈ Bs.source 2, C.toChain.stageMap 2 q ∈ Bs.base 2 := fun q hq =>
     Bs.image_eq 2 ▸ mem_image_of_mem _ hq
   set U : Set W.Carrier := interior C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2 ∩

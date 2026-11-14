@@ -24,7 +24,7 @@ theorem IsPLHomeomorphOn.exists_surface_ball_chart_of_mem_open_disk
   have hC : IsPLBall 2 (convexHull ℝ (T : Set (EuclideanSpace ℝ (Fin 2)))) :=
     isPLBall_convexHull_of_affineIndependent T hT hcard
   obtain ⟨k, hk⟩ := hC
-  obtain ⟨z, hz, hzx⟩ : x ∈ f '' openSimplex (stdVertices 1) := by
+  obtain ⟨z, hz, hzx⟩ : x ∈ f '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rwa [hf.image_openSimplex_stdVertices]
   let g := f ∘ Function.invFunOn k (Convexity.StdSimplex.coordinateSet ℝ (Fin 3))
   have hg : IsPLHomeomorphOn g (convexHull ℝ (T : Set (EuclideanSpace ℝ (Fin 2)))) D :=

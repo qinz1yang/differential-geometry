@@ -20,7 +20,7 @@ def openFace (s : Finset E) : Set E := interior (convexHull ℝ (s : Set E)) \ (
 
 theorem notMem_openSimplex_of_mem {s : Finset E} (hs : AffineIndependent ℝ ((↑) : s → E))
     (hcard : 2 ≤ s.card) {v : E} (hv : v ∈ s) :
-    v ∉ DifferentialGeometry.Topology.PiecewiseLinear.openSimplex s := by
+    v ∉ DifferentialGeometry.Analysis.Convex.openSimplex s := by
   classical
   intro hx
   obtain ⟨w, hw0, hw1, hwx⟩ := hx
@@ -49,7 +49,7 @@ theorem notMem_openSimplex_of_mem {s : Finset E} (hs : AffineIndependent ℝ ((�
 theorem openFace_eq_openSimplex [FiniteDimensional ℝ E] {s : Finset E}
     (hs : AffineIndependent ℝ ((↑) : s → E)) (hc : s.card = Module.finrank ℝ E + 1)
     (hcard : 2 ≤ s.card) :
-    openFace s = DifferentialGeometry.Topology.PiecewiseLinear.openSimplex s := by
+    openFace s = DifferentialGeometry.Analysis.Convex.openSimplex s := by
   rw [openFace, DifferentialGeometry.Topology.PiecewiseLinear.interior_convexHull_eq_openSimplex hs hc]
   ext x
   constructor
@@ -61,7 +61,7 @@ theorem isOpen_openFace (s : Finset E) : IsOpen (openFace s) :=
   isOpen_interior.sdiff s.finite_toSet.isClosed
 
 def openFaces (K : Geometry.SimplicialComplex ℝ E) (d : ℕ) : Set E :=
-  ⋃ s ∈ {s ∈ K.faces | s.card = d + 1}, DifferentialGeometry.Topology.PiecewiseLinear.openSimplex s
+  ⋃ s ∈ {s ∈ K.faces | s.card = d + 1}, DifferentialGeometry.Analysis.Convex.openSimplex s
 
 theorem openFaces_eq_iUnion_openFace [FiniteDimensional ℝ E] (K : Geometry.SimplicialComplex ℝ E)
     {d : ℕ} (hfull : d + 1 = Module.finrank ℝ E + 1) (hd : 0 < d) :
@@ -77,7 +77,7 @@ theorem isOpen_openFaces [FiniteDimensional ℝ E] (K : Geometry.SimplicialCompl
 
 theorem openSimplex_subset_openFaces {K : Geometry.SimplicialComplex ℝ E} {s : Finset E} {d : ℕ}
     (hs : s ∈ K.faces) (hc : s.card = d + 1) :
-    DifferentialGeometry.Topology.PiecewiseLinear.openSimplex s ⊆ openFaces K d :=
+    DifferentialGeometry.Analysis.Convex.openSimplex s ⊆ openFaces K d :=
   fun _ hx => mem_iUnion₂.mpr ⟨s, ⟨hs, hc⟩, hx⟩
 
 theorem openFace_subset_openFaces [FiniteDimensional ℝ E] {K : Geometry.SimplicialComplex ℝ E}

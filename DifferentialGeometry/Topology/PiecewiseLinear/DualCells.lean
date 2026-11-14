@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem mem_faces_of_mem_openSimplex_of_mem_space {K L : Geometry.SimplicialComplex ℝ E}
     (hL : L.faces ⊆ K.faces) {s : Finset E} (hs : s ∈ K.faces) {x : E}
-    (hxs : x ∈ openSimplex s) (hxL : x ∈ L.space) : s ∈ L.faces := by
+    (hxs : x ∈ Analysis.Convex.openSimplex s) (hxL : x ∈ L.space) : s ∈ L.faces := by
   obtain ⟨t, ht, hxt⟩ := L.mem_space_iff.mp hxL
   exact L.down_closed ht (face_subset_of_mem_openSimplex_of_mem_convexHull K hs (hL ht) hxs hxt)
     (K.nonempty_of_mem_faces hs)

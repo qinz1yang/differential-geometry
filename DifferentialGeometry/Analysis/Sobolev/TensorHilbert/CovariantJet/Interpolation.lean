@@ -192,7 +192,7 @@ theorem exists_covariantJetNormSq_le_spectralSobolevNorm_sq
       ∀ S : SmoothCcTensor g 0 s,
         covariantJetNormSq (I := I) (M := M) g n S ≤
           (C * ‖ccTensorToHs (I := I) (M := M) g s (n : ℝ) S‖) ^ 2 := by
-  obtain ⟨C, hC, hjet⟩ := hsJet_le (I := I) (M := M) g s n
+  obtain ⟨C, hC, hjet⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s n
   refine ⟨C, hC, fun S => ?_⟩
   exact (covariantJetNormSq_le_sq_sum_norm (I := I) (M := M) g n S).trans
     (pow_le_pow_left₀
@@ -206,7 +206,7 @@ theorem exists_spectralSobolevNorm_le_of_covariantJetNormSq_le_sq
       ∀ (S : SmoothCcTensor g 0 s) (Q : ℝ), 0 ≤ Q →
         covariantJetNormSq (I := I) (M := M) g n S ≤ Q ^ 2 →
         ‖ccTensorToHs (I := I) (M := M) g s (n : ℝ) S‖ ≤ C * Q := by
-  obtain ⟨C₀, hC₀, hs⟩ := hs_le_jet (I := I) (M := M) g s n
+  obtain ⟨C₀, hC₀, hs⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g s n
   refine ⟨C₀ * (n + 1), mul_nonneg hC₀ (by positivity), ?_⟩
   intro S Q hQ hS
   have hterm : ∀ j ∈ Finset.range (n + 1),
@@ -243,9 +243,9 @@ theorem covariantJetNormSq_three_interpolation
         covariantJetNormSq (I := I) (M := M) g 2 S ≤ R ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 4 S ≤ A4 ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 3 S ≤ C * (R * A4) := by
-  obtain ⟨C3, hC3, hjet3⟩ := hsJet_le (I := I) (M := M) g s 3
-  obtain ⟨K2, hK2, hhs2⟩ := hs_le_jet (I := I) (M := M) g s 2
-  obtain ⟨K4, hK4, hhs4⟩ := hs_le_jet (I := I) (M := M) g s 4
+  obtain ⟨C3, hC3, hjet3⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g s 3
+  obtain ⟨K2, hK2, hhs2⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g s 2
+  obtain ⟨K4, hK4, hhs4⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g s 4
   refine ⟨C3 ^ 2 * (K2 * Real.sqrt 3) * (K4 * Real.sqrt 5),
     by positivity, ?_⟩
   intro S R A4 hR hA4 h2 h4

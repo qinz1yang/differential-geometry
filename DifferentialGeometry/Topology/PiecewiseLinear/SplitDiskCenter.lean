@@ -37,7 +37,7 @@ theorem IsTube.exists_centered_splitDisk_parametrization
     have hcfr : e.centroid ℝ id ∈ frontier N :=
       ((ht.splitProper e he hcard).symm.subset hcbd).2
     exact disjoint_left.mp disjoint_interior_frontier hcN hcfr
-  have hcopen : e.centroid ℝ id ∈ r '' openSimplex (stdVertices 1) := by
+  have hcopen : e.centroid ℝ id ∈ r '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [hr.image_openSimplex_stdVertices, ← hrbd]
     exact ⟨hcD.1, hcnot⟩
   obtain ⟨f, hf, hfc⟩ := hr.exists_stdCenter_eq_of_mem_image_openSimplex hcopen

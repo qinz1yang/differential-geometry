@@ -23,7 +23,7 @@ theorem boundary_preimage_ne_singleton_of_transverse_facet
     (hK : IsCombinatorialManifoldWithBoundary (m + 1) K)
     (hL : IsCombinatorialManifold (n + 1) L) (hdim : Module.finrank ℝ F = m + n + 1)
     {s : Finset E} (hs : s ∈ (boundaryComplex (m + 1) K).faces) (hcard : s.card = m + 1)
-    {z : E} (hz : z ∈ openSimplex s) (hind : AffineIndependent ℝ (fun v : s => φ v))
+    {z : E} (hz : z ∈ Analysis.Convex.openSimplex s) (hind : AffineIndependent ℝ (fun v : s => φ v))
     (htrans : ∀ t ∈ L.faces,
       (convexHull ℝ (s.image φ : Set F) ∩ convexHull ℝ (t : Set F)).Nonempty →
         vectorSpan ℝ (s.image φ : Set F) ⊔ vectorSpan ℝ (t : Set F) = ⊤) :
@@ -80,7 +80,7 @@ theorem boundary_preimage_ne_singleton_of_transverse_openSimplex
     (hL : IsCombinatorialManifold (n + 1) L) (hdim : Module.finrank ℝ F = m + n + 1)
     {s : Finset E} (hs : s ∈ (boundaryComplex (m + 1) K).faces) (hscard : s.card = m + 1)
     {t : Finset F} (ht : t ∈ L.faces) (htcard : t.card = n + 2)
-    {z : E} (hz : z ∈ openSimplex s) (hφz : simplicialMap K φ z ∈ openSimplex t)
+    {z : E} (hz : z ∈ Analysis.Convex.openSimplex s) (hφz : simplicialMap K φ z ∈ Analysis.Convex.openSimplex t)
     (hind : AffineIndependent ℝ (fun v : s => φ v))
     (hspan : vectorSpan ℝ (s.image φ : Set F) ⊔ vectorSpan ℝ (t : Set F) = ⊤) :
     (boundaryComplex (m + 1) K).space ∩ simplicialMap K φ ⁻¹' L.space ≠ {z} := by

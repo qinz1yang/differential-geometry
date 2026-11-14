@@ -385,8 +385,8 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isPLHomeomorphOn_splittingDis
     exact (PiecewiseLinear.derivedNeighborhood A L).convexHull_subset_space
       ((mem_derivedNeighborhood_faces_iff_of_flag hΔ hne).mpr fun σ hσ => ⟨e, he, hc σ hσ⟩) hxu
   have hflag : ∀ {Δ : Finset (Finset E)}, IsFlag (PiecewiseLinear.barycentricSubdivision A) Δ →
-      Δ.Nonempty → ∀ {x : E}, x ∈ openSimplex (Δ.image fun s => s.centroid ℝ id) →
-      ∃ T ∈ Δ, (∀ σ ∈ Δ, σ ⊆ T) ∧ x ∈ openSimplex T ∧ x ∈ convexHull ℝ (T : Set E) ∧
+      Δ.Nonempty → ∀ {x : E}, x ∈ Analysis.Convex.openSimplex (Δ.image fun s => s.centroid ℝ id) →
+      ∃ T ∈ Δ, (∀ σ ∈ Δ, σ ⊆ T) ∧ x ∈ Analysis.Convex.openSimplex T ∧ x ∈ convexHull ℝ (T : Set E) ∧
         x ∈ (PiecewiseLinear.barycentricSubdivision A).space ∧ (∀ v, barycentricCoordinate
           (PiecewiseLinear.barycentricSubdivision A) v x = if v ∈ T then weights T x v else 0) ∧
         ∃ μ : Finset E → ℝ, (∀ σ ∈ Δ, 0 < μ σ) ∧ ∑ σ ∈ Δ, μ σ = 1 ∧
@@ -394,7 +394,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isPLHomeomorphOn_splittingDis
     intro Δ hΔ hne x hx
     obtain ⟨T, hT, htop⟩ := hΔ.exists_top hne
     have hTA := hΔ.mem_faces hT
-    have hxTo : x ∈ openSimplex T := mem_openSimplex_top (PiecewiseLinear.barycentricSubdivision A)
+    have hxTo : x ∈ Analysis.Convex.openSimplex T := mem_openSimplex_top (PiecewiseLinear.barycentricSubdivision A)
       (centroid_mem_openSimplex_of_mem_faces (PiecewiseLinear.barycentricSubdivision A)) hΔ hT
       htop hx
     have hxT : x ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hxTo

@@ -556,9 +556,9 @@ theorem exterior_component (hh : IsEmbedding (U.domRestrict h))
       exact hsubZ ⟨u', subset_convexHull ℝ _
         (Finset.mem_coe.mpr (Finset.mem_filter.mpr ⟨hu', hu't⟩)), rfl⟩
     obtain ⟨R, hR⟩ : ∃ R : Set Ea, ∀ z, z ∈ R ↔ z ∈ 𝒦.complex.space ∧
-        ∃ τ ∈ 𝒦.complex.faces, z ∈ openSimplex τ ∧ ∃ u ∈ τ, u ∉ t.1 ∧
+        ∃ τ ∈ 𝒦.complex.faces, z ∈ Analysis.Convex.openSimplex τ ∧ ∃ u ∈ τ, u ∉ t.1 ∧
           u ∈ {u | h (𝒦.map u) ∈ connectedComponentIn Obᶜ y} :=
-      ⟨{z | z ∈ 𝒦.complex.space ∧ ∃ τ ∈ 𝒦.complex.faces, z ∈ openSimplex τ ∧ ∃ u ∈ τ,
+      ⟨{z | z ∈ 𝒦.complex.space ∧ ∃ τ ∈ 𝒦.complex.faces, z ∈ Analysis.Convex.openSimplex τ ∧ ∃ u ∈ τ,
         u ∉ t.1 ∧ u ∈ {u | h (𝒦.map u) ∈ connectedComponentIn Obᶜ y}}, fun z => Iff.rfl⟩
     obtain ⟨hRt, hRo, hRc⟩ := 𝒦.isOpen_preimage_of_carrier_class t.2.1 hG hR
     obtain ⟨C, hRC, hCR, hCcl⟩ :=

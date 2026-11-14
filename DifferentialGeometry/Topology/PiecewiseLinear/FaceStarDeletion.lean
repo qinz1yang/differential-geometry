@@ -45,7 +45,7 @@ theorem exists_isPLHomeomorphOn_eraseTriangleComplex_faceStarComplex
   have hne : P.space ≠ convexHull ℝ (t : Set _) := by
     intro heq
     let x := s.centroid ℝ id
-    have hx : x ∈ openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
+    have hx : x ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
     have hxint := openSimplex_subset_interior_of_frontier_inter_eq P htP hst
       (by simpa only [Finset.coe_erase] using hPtrace) hx
     have hxfront : x ∈ frontier (convexHull ℝ (t : Set _)) := by

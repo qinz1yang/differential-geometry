@@ -105,7 +105,7 @@ theorem CuspEmbedding.mfderiv_comp_sub_height (e : CuspEmbedding W g K δ X) {η
     (e.contMDiffOn.contMDiffAt (isOpen_cuspDomain.mem_nhds hp)).mdifferentiableAt (by simp)
   have hζd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) ζ (e.toFun p) :=
     (e.contMDiffOn_height_invFunOn.contMDiffAt
-      (e.isOpen_image_cuspDomain.mem_nhds (mem_image_of_mem _ hp))).mdifferentiableAt
+      (e.isOpen_image_openness.mem_nhds (mem_image_of_mem _ hp))).mdifferentiableAt
         one_ne_zero
   have hchain : mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ e.toFun) p v =
       mfderiv W.model 𝓘(ℝ, ℝ) η (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p v) := by
@@ -235,7 +235,7 @@ theorem CuspEmbedding.smooth_height_differential_bounds_of_contract (e : CuspEmb
   have hηd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) η (e.toFun p) := (hη _).mdifferentiableAt (by simp)
   have hζd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) ζ (e.toFun p) :=
     (e.contMDiffOn_height_invFunOn.contMDiffAt
-      (e.isOpen_image_cuspDomain.mem_nhds (mem_image_of_mem _ hp))).mdifferentiableAt
+      (e.isOpen_image_openness.mem_nhds (mem_image_of_mem _ hp))).mdifferentiableAt
         one_ne_zero
   have hsplit : ∀ u : TangentSpace W.model (e.toFun p), mvfderiv W.model η (e.toFun p) u =
       mvfderiv W.model (fun y => η y - ζ y) (e.toFun p) u + mvfderiv W.model ζ (e.toFun p) u := by

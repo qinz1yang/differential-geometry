@@ -17,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem IsPLHomeomorphOn.image_openSimplex_stdVertices {n : ℕ} {P : Set E}
     {f : (Fin (n + 2) → ℝ) → E} (hf : IsPLHomeomorphOn f (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) P) :
-    f '' openSimplex (stdVertices n) = P \ f '' stdSimplexBoundary (n + 1) := by
+    f '' Analysis.Convex.openSimplex (stdVertices n) = P \ f '' stdSimplexBoundary (n + 1) := by
   rw [openSimplex_eq_sdiff_simplexBoundary (stdVertices n) (stdVertices_affineIndependent n),
     convexHull_stdVertices, simplexBoundary_stdVertices_space,
     hf.bijOn.injOn.image_sdiff_subset (fun _ hx => hx.1), hf.image_eq]
@@ -27,7 +27,7 @@ theorem IsPLHomeomorphOn.closure_sdiff_image_stdSimplexBoundary {n : ℕ} {P : S
     closure (P \ f '' stdSimplexBoundary (n + 1)) = P := by
   rw [← hf.image_openSimplex_stdVertices,
     ← hf.image_closure (Convexity.StdSimplex.isCompact_coordinateSet ℝ _) openSimplex_stdVertices_subset_stdSimplex]
-  have hclosure : closure (openSimplex (stdVertices n)) = Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) := by
+  have hclosure : closure (Analysis.Convex.openSimplex (stdVertices n)) = Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) := by
     apply Subset.antisymm
       (closure_minimal openSimplex_stdVertices_subset_stdSimplex (Convexity.StdSimplex.isCompact_coordinateSet ℝ _).isClosed)
     intro x hx

@@ -50,7 +50,7 @@ private theorem exists_disk_in_surface_disk_off_circle
   obtain ⟨s, hs, -⟩ := A.mem_space_iff.mp hx
   obtain ⟨t, ht, -, htc⟩ := exists_face_superset_card_eq_of_isPLBall A hA hs
   let p := t.centroid ℝ id
-  have hpt : p ∈ openSimplex t := centroid_mem_openSimplex_of_mem_faces A t ht
+  have hpt : p ∈ Analysis.Convex.openSimplex t := centroid_mem_openSimplex_of_mem_faces A t ht
   have hpN : p ∈ N := hAN ▸ A.convexHull_subset_space ht (openSimplex_subset_convexHull t hpt)
   have hpJ : p ∉ J := by
     rw [← hCJ]

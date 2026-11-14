@@ -38,7 +38,7 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 namespace LieCorrectionZeroFiberOperators
 
 private abbrev lieCorrectionZeroVectorBundleTracePermutation :=
-  DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroVectorBundleTracePermutation
+  Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
 
 end LieCorrectionZeroFiberOperators
 

@@ -41,7 +41,7 @@ include hT
 
 theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexComplex
     (hK : IsSubdivision K (simplexComplex T hT)) {u : E} (hu : {u} ∈ K.faces) {σ₀ : Finset E}
-    (hσ₀T : σ₀ ⊆ T) (huσ : u ∈ openSimplex σ₀) :
+    (hσ₀T : σ₀ ⊆ T) (huσ : u ∈ Analysis.Convex.openSimplex σ₀) :
     ∃ f : E → E, IsPLHomeomorphOn f (SimplicialComplex.geometricLink K {u}).space
       (simplexAvoiding T hT {σ₀}).space := by
   have hfin := (simplexAvoiding_faces_finite T hT {σ₀}).to_subtype
@@ -71,7 +71,7 @@ theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexComplex
 
 theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexBoundary
     (hK : IsSubdivision K (simplexBoundary T hT)) {u : E} (hu : {u} ∈ K.faces) {σ₀ : Finset E}
-    (hσ₀T : σ₀ ⊆ T) (huσ : u ∈ openSimplex σ₀) :
+    (hσ₀T : σ₀ ⊆ T) (huσ : u ∈ Analysis.Convex.openSimplex σ₀) :
     ∃ f : E → E, IsPLHomeomorphOn f (SimplicialComplex.geometricLink K {u}).space
       (simplexAvoiding T hT {σ₀, T \ σ₀}).space := by
   have hfin := (simplexAvoiding_faces_finite T hT {σ₀, T \ σ₀}).to_subtype
@@ -130,7 +130,7 @@ theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexBoundary
 
 theorem isPLBall_geometricLink_of_isSubdivision_simplexComplex {n : ℕ} (hcard : T.card = n + 2)
     (hK : IsSubdivision K (simplexComplex T hT)) {u : E} (hu : {u} ∈ K.faces) {σ₀ : Finset E}
-    (hσ₀T : σ₀ ⊆ T) (huσ : u ∈ openSimplex σ₀) (hne : σ₀ ≠ T) :
+    (hσ₀T : σ₀ ⊆ T) (huσ : u ∈ Analysis.Convex.openSimplex σ₀) (hne : σ₀ ≠ T) :
     IsPLBall n (SimplicialComplex.geometricLink K {u}).space := by
   obtain ⟨f, hf⟩ :=
     exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexComplex hT hK hu hσ₀T huσ
@@ -139,7 +139,7 @@ theorem isPLBall_geometricLink_of_isSubdivision_simplexComplex {n : ℕ} (hcard 
 
 theorem isPLSphere_geometricLink_of_isSubdivision_simplexComplex_of_mem_openSimplex {n : ℕ}
     (hcard : T.card = n + 2) (hK : IsSubdivision K (simplexComplex T hT)) {u : E}
-    (hu : {u} ∈ K.faces) (huT : u ∈ openSimplex T) :
+    (hu : {u} ∈ K.faces) (huT : u ∈ Analysis.Convex.openSimplex T) :
     IsPLSphere n (SimplicialComplex.geometricLink K {u}).space := by
   obtain ⟨f, hf⟩ := exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexComplex hT hK hu
     (Finset.Subset.refl T) huT

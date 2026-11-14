@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimSeam
 public import DifferentialGeometry.Topology.LevelSet.Regular
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -250,7 +251,7 @@ theorem sphereSlimPieces_union :
     exact ⟨(0 : Fin 1), h⟩
 
 theorem sphere_relInt_slim :
-    relInt (zeroCuspComplement sphereZeroDomains sphereCuspCores) sphereSlimPieces.union =
+    Topology.relInterior (zeroCuspComplement sphereZeroDomains sphereCuspCores) sphereSlimPieces.union =
       {x | -15 / 17 ≤ sphereHeight x ∧ sphereHeight x < -3 / 5} := by
   have hc := contMDiff_sphereHeight.continuous
   rw [sphere_regionM1, sphereSlimPieces_union]
@@ -311,7 +312,7 @@ theorem sphere_slim :
 
 theorem sphere_shared_removed (σ : SharedFace sphereSlimPieces) :
     sphereSlimPieces.endSet σ.1 ⊆
-      relInt (zeroCuspComplement sphereZeroDomains sphereCuspCores) sphereSlimPieces.union := by
+      Topology.relInterior (zeroCuspComplement sphereZeroDomains sphereCuspCores) sphereSlimPieces.union := by
   rw [eq_sphereSharedFace σ, sphereSharedFace_set, sphere_relInt_slim]
   intro x hx
   change sphereHeight x = -15 / 17 at hx
@@ -398,7 +399,7 @@ theorem sphere_frontier :
 theorem sphereSharedSeam_slimSide_removed (z : ClosureSphere.{0}) {s : ℝ} (hs : 0 ≤ s)
     (hs' : s < 1) :
     sphereSharedSeam.collar (z, s) ∈
-      relInt (zeroCuspComplement sphereZeroDomains sphereCuspCores) sphereSlimPieces.union := by
+      Topology.relInterior (zeroCuspComplement sphereZeroDomains sphereCuspCores) sphereSlimPieces.union := by
   have hS := sphereSharedSeam_pos_mem z hs hs'
   change _ ∈ range slimMap at hS
   rw [range_slimMap] at hS

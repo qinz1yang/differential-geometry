@@ -235,7 +235,7 @@ private theorem perturbCc_bound
           (metricPerturbationCoefficientH2 (I := I) (M := M) g T)‖ ≤
         C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ := by
   classical
-  obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) g 2 2
+  obtain ⟨Cin, hCin, hin⟩ := Analysis.Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 2 2
   obtain ⟨Capp, hCapp, happ⟩ :=
     appHs_h2_norm (I := I) (M := M) hDim g 4 4
   let C : ℝ := Capp * 27 * Cin

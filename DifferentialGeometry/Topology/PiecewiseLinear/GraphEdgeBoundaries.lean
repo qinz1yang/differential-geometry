@@ -42,7 +42,7 @@ private theorem boundary_restrict_circle_subset_simplexBoundary
   subst x
   by_contra hvB
   have hvT : v ∈ convexHull ℝ (t : Set E) := hs.1.2 (by simp)
-  have hvopen : v ∈ openSimplex t := by
+  have hvopen : v ∈ Analysis.Convex.openSimplex t := by
     rw [openSimplex_eq_sdiff_simplexBoundary t (K.indep ht)]
     exact ⟨hvT, hvB⟩
   have hface : ∀ q ∈ J.faces, v ∈ q → q ∈ A.faces := by

@@ -48,7 +48,7 @@ theorem IsPseudoCell.exists_relative_push_of_coincident_patch_neighborhood
     {P : EuclideanSpace ℝ (Fin 3)} (hpc : IsPseudoCell Ec Eint Ebd P)
     {r : (Fin 3 → ℝ) → EuclideanSpace ℝ (Fin 3)}
     (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Γ)
-    (hD : IsPLBall 2 D) (hDΓ : D ⊆ r '' openSimplex (stdVertices 1))
+    (hD : IsPLBall 2 D) (hDΓ : D ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1))
     (hDE : D ⊆ Eint \ {P}) (hT : IsClosed T) (hDT : Disjoint D T)
     (hΓE : Γ ∩ Ec ⊆ D ∪ T) (hΩ : IsOpen Ω) (hDΩ : D ⊆ Ω) :
     ∃ Φ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
@@ -95,7 +95,7 @@ theorem IsPseudoCell.exists_relative_push_of_coincident_patch_neighborhood
   have hKball : IsPLBall 3 K.space := hKspace.symm ▸
     isPLBall_convexHull_of_affineIndependent F hF hFcard
   have hK := hKball.isCombinatorialManifoldWithBoundary
-  have hint : interior K.space = openSimplex F := by
+  have hint : interior K.space = Analysis.Convex.openSimplex F := by
     rw [hKspace, interior_convexHull_eq_openSimplex hF (by omega)]
   have hΓint : Γ ⊆ interior K.space :=
     (subset_union_left.trans hFM).trans hint.symm.subset
@@ -175,7 +175,7 @@ theorem IsPseudoCell.exists_relative_push_of_coincident_patch
     {P : EuclideanSpace ℝ (Fin 3)} (hpc : IsPseudoCell Ec Eint Ebd P)
     {r : (Fin 3 → ℝ) → EuclideanSpace ℝ (Fin 3)}
     (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Γ)
-    (hD : IsPLBall 2 D) (hDΓ : D ⊆ r '' openSimplex (stdVertices 1))
+    (hD : IsPLBall 2 D) (hDΓ : D ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1))
     (hDE : D ⊆ Eint \ {P}) (hT : IsClosed T) (hDT : Disjoint D T)
     (hΓE : Γ ∩ Ec ⊆ D ∪ T) (hΩ : IsOpen Ω) (hΓΩ : Γ ⊆ Ω) :
     ∃ Φ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),

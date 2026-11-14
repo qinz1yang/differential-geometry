@@ -32,7 +32,7 @@ theorem retained_mem_capComplement (i : Fin X.B.torusCount) {p : Torus × Euclid
       range X.capping.core ∩ range (X.capping.cap j) := ⟨⟨_, rfl⟩, hj⟩
   rw [X.capping.core_cap_intersection j] at hmem
   obtain ⟨z, hz⟩ := hmem
-  have he := X.core_injective' hz
+  have he := X.core_injective hz
   have hsrc : (z, halfZero) ∈ (X.B.sphere j).source := by
     rw [X.B.sphere_source]
     change (0 : ℝ) < 1

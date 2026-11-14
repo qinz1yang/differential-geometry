@@ -370,7 +370,7 @@ private theorem lieCorrectionZeroVBFib_apply_jointContMDiffOn
     refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
       (E := fun z : M => Tensor0SSpace 4 I z) pp.1 t) ?_
     rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply]
-  have htr := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 2 lieCorrectionZeroVectorBundleTracePermutation hδ hδ' _
+  have htr := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation hδ hδ' _
     hprod'
   have hs := jointTotalSpace_const_smul_local (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) (2 : ℝ) _ htr
@@ -542,7 +542,7 @@ private theorem lieCorrectionZeroRiemFib_apply_jointContMDiffOn
     rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply]
   have htr1 := lieCorrectionZeroTraceStepFixed_jointContMDiffOn (I := I) g₀ 4 lieCorrectionZeroRiemPerm1
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) _ hprod'
-  have htr2 := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 2 lieCorrectionZeroRiemPerm2
+  have htr2 := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 2 Spectral.ricciQuadraticPermutationSwapBlocks
     hδ hδ' _ htr1
   have hs := jointTotalSpace_const_smul_local (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) (-1 : ℝ) _ htr2

@@ -151,7 +151,7 @@ theorem reindexedCometricDoubleTrace_eq_pureTrace
 
 noncomputable def lieCorrectionZeroRiemannLiftFib (g₀ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x :=
-  (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 lieCorrectionZeroRiemPerm2 x).comp
+  (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 Analysis.Spectral.ricciQuadraticPermutationSwapBlocks x).comp
     ((lieCorrectionZeroTraceStep (I := I) g₀ 4 lieCorrectionZeroRiemPerm1 x).comp
       (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 2) (q := 4) x
         (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x)))
@@ -175,7 +175,7 @@ theorem lieCorrectionZeroRiemannLiftFib_contMDiff (g₀ : SmoothRiemannianMetric
   have htr1 := lieCorrectionZeroTraceStep_section_contMDiff (I := I) g₀ 4 lieCorrectionZeroRiemPerm1
     (fun x => DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x) (Y x))
     hprod
-  have hddc := Analysis.Parabolic.TensorSpectral.domDomCongr_section_contMDiff_local (I := I) (d := 4) lieCorrectionZeroRiemPerm2
+  have hddc := Analysis.Parabolic.TensorSpectral.domDomCongr_section_contMDiff_local (I := I) (d := 4) Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
     (fun x => lieCorrectionZeroTraceStep (I := I) g₀ 4 lieCorrectionZeroRiemPerm1 x
       (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (lieCorrectionZeroRiemLoweredFib (I := I) g₀ x) (Y x))) htr1
   refine hddc.congr (fun x => ?_)
@@ -262,7 +262,7 @@ private lemma lieCorrectionZeroRiemannLift_sum
     Tensor0SSpace.toModel_ofModel,
     ContinuousMultilinearMap.domDomCongr_apply]
   have htop :
-      (fun i : Fin 4 ↦ v (lieCorrectionZeroRiemPerm2 i)) =
+      (fun i : Fin 4 ↦ v (Analysis.Spectral.ricciQuadraticPermutationSwapBlocks i)) =
         ![v 2, v 3, v 0, v 1] := by
     funext i
     fin_cases i <;> rfl
@@ -387,7 +387,7 @@ theorem lieCorrectionZeroRiemannLift_eq_decomposition
     (g : SmoothRiemannianMetric I M) :
     lieCorrectionZeroRiemannLift (I := I) (M := M) g =
       -rsDomDomCongrSection (I := I) (M := M) g 2 4
-        lieCorrectionZeroVectorBundleTracePermutation
+        Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
         (reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (slotExtendIter (I := I) (M := M) g 1 3 1
             (slotFreeOpCc (I := I) (M := M) g 1))
@@ -971,7 +971,7 @@ private theorem lieCorrectionZeroInsertionDiff_metricPerturbationPath_perOrder_t
 
 noncomputable def lieCorrectionZeroVectorBundleLiftFib (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x :=
-  (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 lieCorrectionZeroVectorBundleTracePermutation x).comp
+  (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation x).comp
     ((DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 1) (q := 3) x
         (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)).comp
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
@@ -1001,7 +1001,7 @@ theorem lieCorrectionZeroVectorBundleLiftFib_contMDiff (g₀ g₁ : SmoothRieman
       ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x))
     (fun x => metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
     hip (metricConnectionDifferenceLoweredFib_contMDiff (I := I) g₁ g₁ g₀)
-  have hddc := Analysis.Parabolic.TensorSpectral.domDomCongr_section_contMDiff_local (I := I) (d := 4) lieCorrectionZeroVectorBundleTracePermutation
+  have hddc := Analysis.Parabolic.TensorSpectral.domDomCongr_section_contMDiff_local (I := I) (d := 4) Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
     (fun x => DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x
         ((RicciFlow.DeTurck.deTurckVF (I := I) g₁ g₀ : Π b : M, TangentSpace I b) x) (Y x)))
@@ -1046,7 +1046,7 @@ theorem lieCorrectionZeroVectorBundle_eq_ccOperatorFieldComp (g₀ g₁ : Smooth
 
 noncomputable def lieCorrectionZeroVectorBundleMetricConnectionDifferenceTermFiber (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 4 I x :=
-  (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 lieCorrectionZeroVectorBundleTracePermutation x).comp
+  (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation x).comp
     (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 1) (q := 3) x
       (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x))
 
@@ -1065,7 +1065,7 @@ theorem lieCorrectionZeroVectorBundleMetricConnectionDifferenceTermFiber_contMDi
   have hprod := lieCorrectionZero_prod_section_contMDiff (I := I) (p := 1) (q := 3)
     (fun x => Y x) (fun x => metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
     Y.contMDiff (metricConnectionDifferenceLoweredFib_contMDiff (I := I) g₁ g₁ g₀)
-  have hddc := Analysis.Parabolic.TensorSpectral.domDomCongr_section_contMDiff_local (I := I) (d := 4) lieCorrectionZeroVectorBundleTracePermutation
+  have hddc := Analysis.Parabolic.TensorSpectral.domDomCongr_section_contMDiff_local (I := I) (d := 4) Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
     (fun x => DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) x (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x)
       (Y x)) hprod
   refine hddc.congr (fun x => ?_)
@@ -1166,7 +1166,7 @@ lemma toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_dom
       Tensor0SSpace.toModel
           ((show Tensor0SSpace 1 I y →L[ℝ] Tensor0SSpace 4 I y from
             (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g₀ g₁).toSection y) d) =
-        ContinuousMultilinearMap.domDomCongr lieCorrectionZeroVectorBundleTracePermutation
+        ContinuousMultilinearMap.domDomCongr Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
           (Tensor0SSpace.toModel
             ((show Tensor0SSpace 1 I y →L[ℝ] Tensor0SSpace 4 I y from
               (slotExtend (I := I) (M := M) g₀ 0 3
@@ -1174,11 +1174,11 @@ lemma toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_dom
   intro y d
   rw [show ((show Tensor0SSpace 1 I y →L[ℝ] Tensor0SSpace 4 I y from
       (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g₀ g₁).toSection y) d) =
-      DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 lieCorrectionZeroVectorBundleTracePermutation y
+      DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 4 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation y
         (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 1) (q := 3) y
           (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ y) d) from rfl]
   rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply, Tensor0SSpace.toModel_ofModel]
-  exact congrArg (ContinuousMultilinearMap.domDomCongr lieCorrectionZeroVectorBundleTracePermutation)
+  exact congrArg (ContinuousMultilinearMap.domDomCongr Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
     (toModel_rightProduct_metricConnectionDifferenceLoweredFib_eq_toModel_slotExtendFib (I := I) (M := M) g₀ g₁ y d)
 
 omit [SigmaCompactSpace M] in
@@ -1190,7 +1190,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_lieCorrectionZeroVectorBundleMetricC
           ((iteratedCovGrad (I := I) g₀ 0 3 m
             (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)).toSection x) := by
   rw [DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 1 4
-    lieCorrectionZeroVectorBundleTracePermutation
+    Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
     (slotExtend (I := I) (M := M) g₀ 0 3 (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀))
     (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g₀ g₁) (toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_domDomCongr_slotExtend (I := I) (M := M) g₀ g₁) m x]
   exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 0 3

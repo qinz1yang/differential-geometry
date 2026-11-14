@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonLayers
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ModelBoundaryFace
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -307,8 +308,8 @@ theorem slimPieces_union : slimPieces.union = univ := by
   exact (wholePiece_range sphereTwoTimesCircleLift).symm ▸ mem_univ x
 
 theorem relativeInteriorUniv (X : Type*) [TopologicalSpace X] :
-    relInt (univ : Set X) univ = univ := by
-  unfold relInt
+    Topology.relInterior (univ : Set X) univ = univ := by
+  unfold Topology.relInterior
   rw [preimage_univ, interior_univ]
   refine eq_univ_of_univ_subset fun x hx => ?_
   exact ⟨⟨x, mem_univ x⟩, mem_univ _, rfl⟩

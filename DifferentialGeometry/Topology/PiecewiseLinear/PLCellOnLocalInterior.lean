@@ -34,7 +34,7 @@ theorem IsPLCellOn.exists_preconnected_sdiff_boundary {n : ℕ} {D B : Set M}
   have hbd : r '' stdSimplexBoundary (n + 1) ⊆ P := by
     rintro _ ⟨z, hz, rfl⟩
     exact hr.bijOn.mapsTo hz.1
-  have hqI : q '' openSimplex (stdVertices n) = D \ B := by
+  have hqI : q '' Analysis.Convex.openSimplex (stdVertices n) = D \ B := by
     rw [image_comp, hr.image_openSimplex_stdVertices,
       hu.injOn.image_sdiff_subset hbd, ← hDP, ← hBP]
   obtain ⟨b, hb, rfl⟩ := hqD.symm ▸ hx
@@ -43,10 +43,10 @@ theorem IsPLCellOn.exists_preconnected_sdiff_boundary {n : ℕ} {D B : Set M}
   obtain ⟨T, hT, hTeq⟩ := exists_isOpen_inter_image_eq_of_isCompact
     (Convexity.StdSimplex.isCompact_coordinateSet ℝ (Fin (n + 2))) hqc hqi
     (Metric.isOpen_ball (x := b) (ε := ε))
-  have hsub : Metric.ball b ε ∩ openSimplex (stdVertices n) ⊆
+  have hsub : Metric.ball b ε ∩ Analysis.Convex.openSimplex (stdVertices n) ⊆
       Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) :=
     inter_subset_right.trans openSimplex_stdVertices_subset_stdSimplex
-  refine ⟨q '' (Metric.ball b ε ∩ openSimplex (stdVertices n)), ?_, ?_, ?_,
+  refine ⟨q '' (Metric.ball b ε ∩ Analysis.Convex.openSimplex (stdVertices n)), ?_, ?_, ?_,
     T, hT, ?_, ?_⟩
   · rintro _ ⟨z, ⟨hzr, hzo⟩, rfl⟩
     exact hball ⟨hzr, openSimplex_stdVertices_subset_stdSimplex hzo⟩

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -158,10 +159,10 @@ def circleRegion : Set W.Carrier :=
   {x | ∃ h : x ∈ A.circle.parent, A.circle.proj ⟨x, h⟩ ∈ D.C₁}
 
 def M₂ : Set W.Carrier :=
-  zeroCuspComplement A.zero A.cusp \ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet
+  zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet
 
 def M₃ : Set W.Carrier :=
-  D.M₂ \ relInt D.M₂ D.edgeSet
+  D.M₂ \ Topology.relInterior D.M₂ D.edgeSet
 
 def edgeHeight (x : D.edgeSource) : ℝ :=
   A.edge.height (A.edge.restrictIncl D.edgeBaseOpen x)

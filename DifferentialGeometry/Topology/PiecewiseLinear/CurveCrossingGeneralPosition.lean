@@ -28,7 +28,7 @@ open Classical in
 theorem exists_isPLHomeomorphOn_linearize_coface_pair_fixing [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E} (hs : s ∈ K.faces)
     (hbound : ∀ t ∈ K.faces, s ⊆ t → t.card ≤ s.card + 1) {x a b : E}
-    (hx : x ∈ openSimplex s) (hab : a ≠ b)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hab : a ≠ b)
     (hpair : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a, b}) (T : Submodule ℝ E)
     (hcompl : IsCompl (vectorSpan ℝ (s : Set E)) T) :
     ∃ (u : E) (h : E → E), u ∈ T ∧ u ≠ 0 ∧ IsPLHomeomorphOn h univ univ ∧

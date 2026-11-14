@@ -262,8 +262,8 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞
 private lemma localSlotCLM_comp_perm
     (s : ℕ) (σ : Equiv.Perm (Fin s)) {b : M} (k : Fin s)
     (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) (i : Fin s) :
-    DifferentialGeometry.Geometry.Connection.localSlotCLM s k Φ (σ i) =
-      DifferentialGeometry.Geometry.Connection.localSlotCLM s (σ.symm k) Φ i := by
+    Geometry.Connection.slotCLM s k Φ (σ i) =
+      Geometry.Connection.slotCLM s (σ.symm k) Φ i := by
   by_cases hi : i = σ.symm k
   · subst hi
     rw [Equiv.apply_symm_apply,

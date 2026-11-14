@@ -14,7 +14,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 open Classical in
 theorem exists_transverse_segment_at_openSimplex
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E} (hs : s ∈ K.faces)
-    (hmax : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card) {x : E} (hx : x ∈ openSimplex s)
+    (hmax : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card) {x : E} (hx : x ∈ Analysis.Convex.openSimplex s)
     (hdim : Module.finrank ℝ E = s.card) :
     ∃ v : E, ∃ r : ℝ, 0 < r ∧ v ∉ vectorSpan ℝ (s : Set E) ∧
       Submodule.span ℝ {v} ⊔ vectorSpan ℝ (s : Set E) = ⊤ ∧
@@ -58,7 +58,7 @@ theorem IsCombinatorialManifold.exists_transverse_segment
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (hK : IsCombinatorialManifold 2 K) (hdim : Module.finrank ℝ E = 3)
     (hne : K.space.Nonempty) :
-    ∃ s ∈ K.faces, ∃ x ∈ openSimplex s, ∃ v : E, ∃ r : ℝ,
+    ∃ s ∈ K.faces, ∃ x ∈ Analysis.Convex.openSimplex s, ∃ v : E, ∃ r : ℝ,
       s.card = 3 ∧ 0 < r ∧ v ∉ vectorSpan ℝ (s : Set E) ∧
         Submodule.span ℝ {v} ⊔ vectorSpan ℝ (s : Set E) = ⊤ ∧
           ∀ t ∈ Icc (-r) r, x + t • v ∈ K.space ↔ t = 0 := by

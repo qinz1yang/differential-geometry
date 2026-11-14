@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -35,7 +36,7 @@ variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBa
 
 theorem zeroFrontier_slim_relInt (k : S.ZeroCentreIndex) :
     frontier (S.zeroDomain k) ∩ (S.goodCut B hT hεr).slimSet ⊆
-      relInt S.chain.toStageChainWithPlanes.outsideZeroUnionInterior (S.goodCut B hT hεr).slimSet := by
+      Topology.relInterior S.chain.toStageChainWithPlanes.outsideZeroUnionInterior (S.goodCut B hT hεr).slimSet := by
   obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec hεr
   have hDreg := S.goodCut_D₃_reg B hT hεr
   obtain ⟨hSD, -, -, -, -, hcollar, -, -, -⟩ := S.chain.slim_piece_facts hεr
@@ -62,7 +63,7 @@ theorem zero_piece_boundary_slim_relInt (A : SmoothStageBases S) (zero : ZeroDom
     (i : Fin (S.closedStagesAt B hT hεr A zero).A.zero.count) :
     pieceBoundary ((S.closedStagesAt B hT hεr A zero).A.zero.piece i) ∩
         (S.closedStagesAt B hT hεr A zero).cut.slimSet ⊆
-      relInt (zeroCuspComplement (S.closedStagesAt B hT hεr A zero).A.zero
+      Topology.relInterior (zeroCuspComplement (S.closedStagesAt B hT hεr A zero).A.zero
         (S.closedStagesAt B hT hεr A zero).A.cusp)
         (S.closedStagesAt B hT hεr A zero).cut.slimSet := by
   obtain ⟨σ, hσ⟩ := zero.link
@@ -77,7 +78,7 @@ theorem zero_piece_boundary_slim_relInt (A : SmoothStageBases S) (zero : ZeroDom
     rw [← M.ψ.injective hzz']
     exact hz's
   have hrel := S.zeroFrontier_slim_relInt B hT hεr (σ i) ⟨hz, hzs⟩
-  change M.ψ z ∈ relInt (zeroCuspComplement zero.rows M.cusp)
+  change M.ψ z ∈ Topology.relInterior (zeroCuspComplement zero.rows M.cusp)
     (S.closedStagesAt B hT hεr A zero).cut.slimSet
   rw [S.zero_cusp_interior_complement_eq_image zero, S.cut_slimSet_eq_image B hT hεr A zero, relInt_image M.ψ]
   exact ⟨z, hrel, rfl⟩

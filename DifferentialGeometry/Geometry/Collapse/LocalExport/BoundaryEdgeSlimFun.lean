@@ -213,7 +213,7 @@ theorem isOpen_slimArc_preimage {Bs : Bases C.toChain}
       linarith [ht.2]
   choose V hVo hyV hVsub using hdat
   have hN : IsOpen (⋃ t, V t) := isOpen_iUnion hVo
-  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
+  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.contMDiff_stageMap 2).continuous
   have hset : {q : W.Carrier | C.toChain.stageMap 2 q ∈ Kc.arc j '' Ioo ta tb} =
       C.toChain.stageMap 2 ⁻¹' (⋃ t, V t) ∩ Bs.source 2 := by
     ext q
@@ -296,7 +296,7 @@ theorem slim_interval_data {Bs : Bases C.toChain}
   have hcd : ContDiffOn ℝ ∞ a₀ (Va' ∪ Vb') := hcda.union_of_isOpen hcdb hVa'o hVb'o
   have hIcc : ∀ t ∈ Ioo ta tb, t ∈ Icc (0 : ℝ) 1 := fun t ht =>
     ⟨hta.trans ht.1.le, ht.2.le.trans htb⟩
-  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
+  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.contMDiff_stageMap 2).continuous
   refine ⟨a₀, Va' ∪ Vb', hVa'o.union hVb'o, Or.inl hya', Or.inr hyb', ?_, hcd, ?_, ?_⟩
   · intro q hq
     exact hGgood q (by rcases hq with h | h <;> exact h.1.2)
@@ -320,7 +320,7 @@ theorem slim_interval_data {Bs : Bases C.toChain}
       have hsm : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
           fun q => (-1 : ℝ) * ℓa (C.toChain.stageMap 2 q - Kc.arc j ta) :=
         (contDiff_const.mul (contDiff_linear_sub_BG4 ℓa (Kc.arc j ta))).comp_contMDiff
-          (C.stageMap_contMDiff 2)
+          (C.contMDiff_stageMap 2)
       refine ⟨(hsm p).congr_of_eventuallyEq heq, ?_⟩
       rw [heq.mfderiv_eq]
       exact hrega p hpX hpa (-1) (neg_ne_zero.mpr one_ne_zero)
@@ -334,7 +334,7 @@ theorem slim_interval_data {Bs : Bases C.toChain}
       have hsm : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
           fun q => (1 : ℝ) * ℓb (C.toChain.stageMap 2 q - Kc.arc j tb) :=
         (contDiff_const.mul (contDiff_linear_sub_BG4 ℓb (Kc.arc j tb))).comp_contMDiff
-          (C.stageMap_contMDiff 2)
+          (C.contMDiff_stageMap 2)
       refine ⟨(hsm p).congr_of_eventuallyEq heq, ?_⟩
       rw [heq.mfderiv_eq]
       exact hregb p hpX hpb 1 one_ne_zero
@@ -363,8 +363,8 @@ theorem exists_slimIntervalFun {Bs : Bases C.toChain}
     C.slim_interval_data WF Kc j hta hab htb
   have hta1 : ta ∈ Icc (0 : ℝ) 1 := ⟨hta, by linarith⟩
   have htb1 : tb ∈ Icc (0 : ℝ) 1 := ⟨by linarith, htb⟩
-  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.stageMap_contMDiff 1).continuous
-  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
+  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.contMDiff_stageMap 1).continuous
+  have hf₃ : Continuous (C.toChain.stageMap 2) := (C.contMDiff_stageMap 2).continuous
   have hπ : ∀ p, C.toChain.stageMap 2 p =
       (actualSlots S).stageProj 2 (C.toChain.stageMap 1 p) := fun p =>
     ((stageProj_one_two S (C.toChain.E p)).1).symm

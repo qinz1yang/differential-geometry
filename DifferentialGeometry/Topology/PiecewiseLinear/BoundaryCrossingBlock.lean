@@ -35,7 +35,7 @@ theorem exists_boundaryEdgeSheet
         AffineIndependent ℝ (fun v : s => φ (v : EuclideanSpace ℝ (Fin 2))))
     (hSball : closure (interior S) = S) {σ : Finset (EuclideanSpace ℝ (Fin 2))}
     {x : EuclideanSpace ℝ (Fin 2)} (hσ : σ ∈ R.faces) (h2 : σ.card = 2) (hσB : σ ⊆ Bv)
-    (hx : x ∈ openSimplex σ) (hRnb : R.space ∈ 𝓝[S] x)
+    (hx : x ∈ Analysis.Convex.openSimplex σ) (hRnb : R.space ∈ 𝓝[S] x)
     (hfree : ∀ τ ∈ R.faces, x ∈ convexHull ℝ (τ : Set (EuclideanSpace ℝ (Fin 2))) →
       ∀ v ∈ τ, v ∉ Ac.space) :
     ∃ (c : EuclideanSpace ℝ (Fin 2)) (A' : EuclideanSpace ℝ (Fin 2) →ᵃ[ℝ] EuclideanSpace ℝ (Fin 3))
@@ -89,7 +89,7 @@ theorem exists_boundaryEdgeSheet
     rw [Finset.union_self]
     exact hind
   have hint : interior (convexHull ℝ (((insert c ({a, b} : Finset _)) : Finset _) :
-      Set (EuclideanSpace ℝ (Fin 2)))) = openSimplex (insert c ({a, b} : Finset _)) :=
+      Set (EuclideanSpace ℝ (Fin 2)))) = Analysis.Convex.openSimplex (insert c ({a, b} : Finset _)) :=
     interior_convexHull_eq_openSimplex (R.indep hτ) (by rw [hcard3, finrank_euclideanSpace_fin])
   have hL : Function.Injective A'.linear := by
     refine linear_injective_of_injOn_of_interior_nonempty (C := convexHull ℝ
@@ -256,7 +256,7 @@ theorem exists_wallProductBlock_of_boundary_crossing {BdM C : Set M} {ι : Type}
       ∀ v ∈ σ, v ∉ Ac.space)
     {σ₁ σ₂ : Finset (EuclideanSpace ℝ (Fin 2))} (hσ₁ : σ₁ ∈ R.faces) (hσ₂ : σ₂ ∈ R.faces)
     (h2₁ : σ₁.card = 2) (h2₂ : σ₂.card = 2) (hdisj : Disjoint σ₁ σ₂) (hB : σ₁ ∪ σ₂ ⊆ Bv)
-    (hx₁ : x₁ ∈ openSimplex σ₁) (hx₂ : x₂ ∈ openSimplex σ₂)
+    (hx₁ : x₁ ∈ Analysis.Convex.openSimplex σ₁) (hx₂ : x₂ ∈ Analysis.Convex.openSimplex σ₂)
     (hyE : y ∈ interior (Eb i₀)) (hyskel : y ∉ wallSystemSkeleton Q ρ) :
     ∃ (A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ) (r tlo : ℝ)
       (SA SB : Set (EuclideanSpace ℝ (Fin 2))) (a b : ℝ × ℝ → ℝ) (La Lb : ℝ),

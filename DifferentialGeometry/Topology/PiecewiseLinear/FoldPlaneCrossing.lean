@@ -63,13 +63,13 @@ theorem apply_eq_linear_sub_of_eqOn_zero {ℓ : E →ᵃ[ℝ] ℝ} {A : Set E}
     AffineMap.eqOn_affineSpan (g := AffineMap.const ℝ E 0) hzero hx
   simpa only [vsub_eq_sub, hxzero, sub_zero] using ℓ.linearMap_vsub z x
 
-theorem mem_affineSpan_of_mem_openSimplex {s : Finset E} {x : E} (hx : x ∈ openSimplex s) :
+theorem mem_affineSpan_of_mem_openSimplex {s : Finset E} {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) :
     x ∈ affineSpan ℝ (s : Set E) :=
   convexHull_subset_affineSpan _ (openSimplex_subset_convexHull s hx)
 
 open Classical in
 private theorem mem_closure_inter_of_coface_sign (K : Geometry.SimplicialComplex ℝ E)
-    {s : Finset E} {a x : E} (haK : insert a s ∈ K.faces) (hx : x ∈ openSimplex s)
+    {s : Finset E} {a x : E} (haK : insert a s ∈ K.faces) (hx : x ∈ Analysis.Convex.openSimplex s)
     (ℓ : E →ᵃ[ℝ] ℝ) (hzero : EqOn ℓ (fun _ => 0) (s : Set E)) (P : ℝ → Prop)
     (hsign : ∀ β : ℝ, 0 < β → P (β * ℓ a)) :
     x ∈ closure (K.space ∩ {y | P (ℓ y)}) := by
@@ -96,14 +96,14 @@ private theorem mem_closure_inter_of_coface_sign (K : Geometry.SimplicialComplex
 
 open Classical in
 theorem mem_closure_inter_pos_of_coface_pos (K : Geometry.SimplicialComplex ℝ E)
-    {s : Finset E} {a x : E} (haK : insert a s ∈ K.faces) (hx : x ∈ openSimplex s)
+    {s : Finset E} {a x : E} (haK : insert a s ∈ K.faces) (hx : x ∈ Analysis.Convex.openSimplex s)
     (ℓ : E →ᵃ[ℝ] ℝ) (hzero : EqOn ℓ (fun _ => 0) (s : Set E)) (ha : 0 < ℓ a) :
     x ∈ closure (K.space ∩ {y | 0 < ℓ y}) :=
   mem_closure_inter_of_coface_sign K haK hx ℓ hzero (fun t : ℝ => 0 < t) fun _β hβ => mul_pos hβ ha
 
 open Classical in
 theorem mem_closure_inter_neg_of_coface_neg (K : Geometry.SimplicialComplex ℝ E)
-    {s : Finset E} {a x : E} (haK : insert a s ∈ K.faces) (hx : x ∈ openSimplex s)
+    {s : Finset E} {a x : E} (haK : insert a s ∈ K.faces) (hx : x ∈ Analysis.Convex.openSimplex s)
     (ℓ : E →ᵃ[ℝ] ℝ) (hzero : EqOn ℓ (fun _ => 0) (s : Set E)) (ha : ℓ a < 0) :
     x ∈ closure (K.space ∩ {y | ℓ y < 0}) :=
   mem_closure_inter_of_coface_sign K haK hx ℓ hzero (fun t : ℝ => t < 0)
@@ -113,7 +113,7 @@ open Classical in
 theorem mul_neg_of_mem_closure_inter_pos_of_mem_closure_inter_neg [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E} (hs : s ∈ K.faces)
     (hbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1)
-    {x a b : E} (hx : x ∈ openSimplex s)
+    {x a b : E} (hx : x ∈ Analysis.Convex.openSimplex s)
     (hpair : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a, b})
     (ℓ : E →ᵃ[ℝ] ℝ) (hzero : EqOn ℓ (fun _ => 0) (s : Set E))
     (hpos : x ∈ closure (K.space ∩ {y | 0 < ℓ y}))
@@ -142,7 +142,7 @@ open Classical in
 theorem exists_coface_pair_pos_neg_of_mem_closure_inter [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E} (hs : s ∈ K.faces)
     (hbound : ∀ u ∈ K.faces, s ⊆ u → u.card ≤ s.card + 1)
-    {x a b : E} (hx : x ∈ openSimplex s)
+    {x a b : E} (hx : x ∈ Analysis.Convex.openSimplex s)
     (hpair : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a, b})
     (ℓ : E →ᵃ[ℝ] ℝ) (hzero : EqOn ℓ (fun _ => 0) (s : Set E))
     (hpos : x ∈ closure (K.space ∩ {y | 0 < ℓ y}))
@@ -159,7 +159,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_cofaces_pos_neg_of_mem_closur
     [FiniteDimensional ℝ E] {n : ℕ} (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (hK : IsCombinatorialManifoldWithBoundary (n + 1) K) {s : Finset E} (hs : s ∈ K.faces)
     (hcard : s.card = n + 1) (hsB : s ∉ (boundaryComplex (n + 1) K).faces)
-    {x : E} (hx : x ∈ openSimplex s)
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex s)
     (ℓ : E →ᵃ[ℝ] ℝ) (hzero : EqOn ℓ (fun _ => 0) (s : Set E))
     (hpos : x ∈ closure (K.space ∩ {y | 0 < ℓ y}))
     (hneg : x ∈ closure (K.space ∩ {y | ℓ y < 0})) :
@@ -180,7 +180,7 @@ theorem isArrangementGeneralFoldPair_of_mem_closure_inter [FiniteDimensional ℝ
     {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces)
     (hscard : s.card = 2) (htcard : t.card = 2)
     (hsB : s ∉ (boundaryComplex 2 K).faces) (htB : t ∉ (boundaryComplex 2 L).faces)
-    {x : E} (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t)
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t)
     (k : κ) (hzeroS : EqOn (l k) (fun _ => 0) (s : Set E))
     (hzeroT : EqOn (l k) (fun _ => 0) (t : Set E))
     (hspan : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = LinearMap.ker (l k).linear)
@@ -210,7 +210,7 @@ theorem hasPLCrossingAt_of_mem_closure_inter_two_folds [FiniteDimensional ℝ E]
     {s t : Finset E} (hs : s ∈ K.faces) (ht : t ∈ L.faces)
     (hscard : s.card = 2) (htcard : t.card = 2)
     (hsB : s ∉ (boundaryComplex 2 K).faces) (htB : t ∉ (boundaryComplex 2 L).faces)
-    {x : E} (hxs : x ∈ openSimplex s) (hxt : x ∈ openSimplex t)
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxt : x ∈ Analysis.Convex.openSimplex t)
     (k : κ) (hzeroS : EqOn (l k) (fun _ => 0) (s : Set E))
     (hzeroT : EqOn (l k) (fun _ => 0) (t : Set E))
     (hspan : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (t : Set E) = LinearMap.ker (l k).linear)

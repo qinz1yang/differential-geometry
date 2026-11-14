@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsDecompositionLink
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkRelations
 public import DifferentialGeometry.Topology.Fiber.Preimage
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -240,7 +241,7 @@ theorem regionsLink_of_stage {ι : Type*} (ψ : N ≃ₘ⟮I, W'.model⟯ W'.Car
     (hz : ∃ σ : Fin A.zero.count ≃ ι, ∀ i, range (A.zero.piece i).map = ψ '' dom (σ i))
     {slimSetc edgeSetc M₁c M₂c M₃c : Set N} (hS : D.slimSet = ψ '' slimSetc)
     (hE : D.edgeSet = ψ '' edgeSetc) (hM₁ : M₁c = (interior (⋃ k, dom k))ᶜ)
-    (hM₂ : M₂c = M₁c \ relInt M₁c slimSetc) (hM₃ : M₃c = M₂c \ relInt M₂c edgeSetc) :
+    (hM₂ : M₂c = M₁c \ Topology.relInterior M₁c slimSetc) (hM₃ : M₃c = M₂c \ Topology.relInterior M₂c edgeSetc) :
     RegionsLink ψ.toEquiv Rw M₁c M₂c M₃c := by
   obtain ⟨σ, hσ⟩ := hz
   have h1 : zeroCuspComplement A.zero A.cusp = ψ '' M₁c := by
@@ -251,10 +252,10 @@ theorem regionsLink_of_stage {ι : Type*} (ψ : N ≃ₘ⟮I, W'.model⟯ W'.Car
       show (ψ '' (interior (⋃ k, dom k))ᶜ) = (ψ '' interior (⋃ k, dom k))ᶜ from
         ψ.toEquiv.image_compl _]
   have h2 : D.M₂ = ψ '' M₂c := by
-    change zeroCuspComplement A.zero A.cusp \ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet = _
+    change zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet = _
     rw [h1, hS, hM₂, relInt_image ψ, ← image_sdiff (f := (ψ : N → W'.Carrier)) ψ.injective]
   have h3 : D.M₃ = ψ '' M₃c := by
-    change D.M₂ \ relInt D.M₂ D.edgeSet = _
+    change D.M₂ \ Topology.relInterior D.M₂ D.edgeSet = _
     rw [h2, hE, hM₃, relInt_image ψ, ← image_sdiff (f := (ψ : N → W'.Carrier)) ψ.injective]
   exact ⟨L.regionM1_eq.trans h1, L.regionM2_eq.trans h2, L.regionM3_eq.trans h3⟩
 

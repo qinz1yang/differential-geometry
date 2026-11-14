@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -63,7 +64,7 @@ theorem cut_M₃_eq_image (A : SmoothStageBases S) (zero : ZeroDomainExit S)
     (S.closedStagesAt B hT hεr A zero).cut.M₃ = M.ψ '' (S.goodCut B hT hεr).M₃ := by
   have hE := S.goodCut_edgeSet_eq B hT hεr hNb hcw
   change (S.closedStagesAt B hT hεr A zero).cut.M₂ \
-    relInt (S.closedStagesAt B hT hεr A zero).cut.M₂
+    Topology.relInterior (S.closedStagesAt B hT hεr A zero).cut.M₂
       (S.closedStagesAt B hT hεr A zero).cut.edgeSet = _
   rw [S.cut_M₂_eq_image B hT hεr A zero, S.cut_edgeSet_eq_image B hT hεr A zero hE,
     relInt_image M.ψ, ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]

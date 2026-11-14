@@ -46,10 +46,10 @@ private theorem exists_isOpen_isPreconnected_inter_interior_euclidean
     rw [hV₁eq] at hxmem
     exact hxmem.1
   · exact mem_interior_iff_mem_nhds.mpr hV₀
-  · have hint : φ '' openSimplex (stdVertices n) = interior Dom :=
+  · have hint : φ '' Analysis.Convex.openSimplex (stdVertices n) = interior Dom :=
       hφ.image_openSimplex_eq_interior
     have heq : (V₁ ∩ interior V₀) ∩ interior Dom =
-        φ '' (openSimplex (stdVertices n) ∩
+        φ '' (Analysis.Convex.openSimplex (stdVertices n) ∩
           Metric.ball
             (Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) x) r) := by
       ext z

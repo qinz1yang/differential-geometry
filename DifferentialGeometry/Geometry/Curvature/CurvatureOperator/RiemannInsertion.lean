@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.SlotFree
 public import DifferentialGeometry.Geometry.Operator.Tensor.CoefficientReindexing
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.TopOrderBounds
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -54,6 +53,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
+
+def curvatureInsertionPerm : Equiv.Perm (Fin 4) :=
+  ⟨![1, 2, 3, 0], ![3, 0, 1, 2], by decide, by decide⟩
 
 noncomputable def curvatureInsertionReindexFiber (x : M)
     (A : Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x) :
@@ -145,7 +147,7 @@ private lemma curvatureInsertionReindex_toSection
 noncomputable def curvatureInsertion (g : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 4 :=
   -rsDomDomCongrSection (I := I) (M := M) g 2 4
-    ricciConnectionDifferenceDerivativeCyclicPermutation
+    curvatureInsertionPerm
     (curvatureInsertionReindex (I := I) (M := M) g
       (slotExtendIter (I := I) (M := M) g 1 3 1
         (slotFreeOpCc (I := I) (M := M) g 1)))
@@ -157,7 +159,7 @@ private lemma curvatureInsertion_trace_value
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
           (rsDomDomCongrSection (I := I) (M := M) g 2 4
-            ricciConnectionDifferenceDerivativeCyclicPermutation
+            curvatureInsertionPerm
             (curvatureInsertionReindex (I := I) (M := M) g
               (slotExtendIter (I := I) (M := M) g 1 3 1
                 (slotFreeOpCc (I := I) (M := M) g 1)))).toSection x) D) v =
@@ -179,7 +181,7 @@ private lemma curvatureInsertion_trace_value
     ContinuousMultilinearMap.domDomCongr_apply]
   rw [curvatureInsertionReindex_toSection]
   have hout :
-      (fun i : Fin 4 ↦ v (ricciConnectionDifferenceDerivativeCyclicPermutation i)) =
+      (fun i : Fin 4 ↦ v (curvatureInsertionPerm i)) =
         ![v 1, v 2, v 3, v 0] := by
     funext i
     fin_cases i <;> rfl

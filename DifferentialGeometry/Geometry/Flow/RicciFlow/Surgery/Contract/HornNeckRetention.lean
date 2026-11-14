@@ -49,15 +49,15 @@ theorem cuttingSphereComponent_mem_of_central_horn_matching
   rw [mem_scalarSublevelComponents_of_cutCore_eq D.slab.terminalRegularOpen D.terminal.metric
     (P.coreRadius^2)⁻¹ hcore x]
   have hx : (Homeomorph.setCongr hcore x).val =
-      (P.horn j.1.val j.2 (ν j spherePoint,a j.1.val j.2-cuttingSign side)).val := by
+      (P.horn j.1.val j.2 (ν j spherePoint,a j.1.val j.2-Topology.boolSign side)).val := by
     apply hmatch j _
-    cases side <;> constructor <;> norm_num [cuttingSign] <;> linarith [hi j]
+    cases side <;> constructor <;> norm_num [Topology.boolSign] <;> linarith [hi j]
   cases side
   · obtain ⟨hz,hn⟩ := (P.hornCutMap_retains_exactly_inner_side δ hδ a ha j).2 (ν j spherePoint)
     have heq : Homeomorph.setCongr hcore x =
         (⟨(P.horn j.1.val j.2 (ν j spherePoint,a j.1.val j.2+1)).val,hz⟩ : cutCore (P.hornCutMap δ a)) := by
       apply Subtype.ext
-      simpa [cuttingSign] using hx
+      simpa [Topology.boolSign] using hx
     rw [heq]
     exact iff_of_false hn (by decide)
   · obtain ⟨hz,hm⟩ := (P.hornCutMap_retains_exactly_inner_side δ hδ a ha j).1 (ν j spherePoint)

@@ -25,8 +25,8 @@ private theorem eventually_exists_face_fiber_witness_outside_closed
     {H : E → E} (hH : Continuous H) (hheight : ∀ x, ℓ (H x) = ℓ x)
     {Q D : Set E} (hQ : IsClosed Q) (hD : D ∈ levelPolygons K.space ℓ (ℓ p))
     (hDQ : ¬ D ⊆ Q) :
-    ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, ∃ s ∈ K.faces, ∃ x ∈ openSimplex s,
-      x ∉ Q ∧ f (H x) = f (H p) ∧ openSimplex s ∩ {y | ℓ y = ℓ p} ⊆ D := by
+    ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, ∃ s ∈ K.faces, ∃ x ∈ Analysis.Convex.openSimplex s,
+      x ∉ Q ∧ f (H x) = f (H p) ∧ Analysis.Convex.openSimplex s ∩ {y | ℓ y = ℓ p} ⊆ D := by
   have hex : ∃ q ∈ D, q ≠ p ∧ q ∉ Q := by
     by_contra! h
     have hsub : D \ {p} ⊆ Q := fun q hq => h q hq.1 hq.2
@@ -49,7 +49,7 @@ private theorem eventually_exists_face_fiber_witness_outside_closed
   have hsD := openSimplex_inter_fiber_subset_of_mem_levelPolygon K hK hdimE ℓ.toLinearMap
     hlinear hinj hp hD hs hqs hqD hqp
   filter_upwards [eventually_exists_eq_image_height_of_mem_ray_nhds hH ℓ hheight
-    (hD.2 hqD).2 hd (U := openSimplex s ∩ Qᶜ) hlocal] with f hf
+    (hD.2 hqD).2 hd (U := Analysis.Convex.openSimplex s ∩ Qᶜ) hlocal] with f hf
   obtain ⟨x, hx, hfx⟩ := hf
   exact ⟨s, hs, x, hx.1, hx.2, hfx, hsD⟩
 
@@ -61,8 +61,8 @@ private theorem eventually_exists_face_fiber_witness_below_upper_side
     {Q J : Set E} (hJ : J ∈ levelPolygons K.space ℓ (ℓ p))
     (hside : ∀ q ∈ J \ {p}, ∀ᶠ x in 𝓝 q, x ∈ Q → ℓ p ≤ ℓ x) :
     ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, (∀ q ∈ J \ {p}, f (H p) < f (H q)) →
-      ∃ s ∈ K.faces, ∃ x ∈ openSimplex s,
-        x ∉ Q ∧ f (H x) = f (H p) ∧ openSimplex s ∩ {y | ℓ y = ℓ p} ⊆ J := by
+      ∃ s ∈ K.faces, ∃ x ∈ Analysis.Convex.openSimplex s,
+        x ∉ Q ∧ f (H x) = f (H p) ∧ Analysis.Convex.openSimplex s ∩ {y | ℓ y = ℓ p} ⊆ J := by
   obtain ⟨q, hqJ, hqp⟩ := (hJ.1.isConnected_sdiff_singleton_one p).nonempty
   obtain ⟨s, hs, hqs⟩ := exists_face_mem_openSimplex K (hJ.2 hqJ).1
   obtain ⟨d, hds, hd⟩ := exists_pos_height_direction_of_mem_openSimplex K ℓ hs hqs hqp
@@ -81,7 +81,7 @@ private theorem eventually_exists_face_fiber_witness_below_upper_side
   have hsJ := openSimplex_inter_fiber_subset_of_mem_levelPolygon K hK hdimE ℓ.toLinearMap
     hlinear hinj hp hJ hs hqs hqJ hqp
   filter_upwards [eventually_exists_lt_height_eq_image_height_of_mem_ray_nhds hH ℓ hheight
-    (hJ.2 hqJ).2 hd (U := openSimplex s ∩ {x | x ∈ Q → ℓ p ≤ ℓ x}) hlocal] with f hf
+    (hJ.2 hqJ).2 hd (U := Analysis.Convex.openSimplex s ∩ {x | x ∈ Q → ℓ p ≤ ℓ x}) hlocal] with f hf
   intro hpush
   obtain ⟨x, hx, hxlow, hfx⟩ := hf (hpush q ⟨hqJ, hqp⟩)
   exact ⟨s, hs, x, hx.1, fun hxQ => (not_le.mpr hxlow) (hx.2 hxQ), hfx, hsJ⟩
@@ -110,8 +110,8 @@ theorem eventually_exists_isPLHomeomorphOn_fiber_deleting_levelPolygon_of_upper_
     hdimE ℓ.toLinearMap hlinear hinj (ℓ p)
   let _ : Finite C₀ := hfinite.to_subtype
   let W : (E →L[ℝ] ℝ) → Set E → Prop := fun f D =>
-    ∃ s ∈ K.faces, ∃ x ∈ openSimplex s,
-      x ∉ Q ∧ f (H x) = f (H p) ∧ openSimplex s ∩ {y | ℓ y = ℓ p} ⊆ D
+    ∃ s ∈ K.faces, ∃ x ∈ Analysis.Convex.openSimplex s,
+      x ∉ Q ∧ f (H x) = f (H p) ∧ Analysis.Convex.openSimplex s ∩ {y | ℓ y = ℓ p} ⊆ D
   have hbad : ∀ D : C₀, ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, (¬ D.val ⊆ Q) → W f D.val := by
     intro D
     by_cases hDQ : D.val ⊆ Q

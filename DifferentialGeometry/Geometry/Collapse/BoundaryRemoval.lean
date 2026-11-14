@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModels
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -32,7 +33,7 @@ theorem relInt_slimPiece_of_faces {X Y : Type*} [TopologicalSpace X] [Topologica
     (hmap : ∀ y ∈ Xs, f y ∈ Bs) (hD : Xs ∩ f ⁻¹' D = A ∩ Xs) {x : X} (hx : x ∈ Xs)
     (hxA : x ∈ A)
     (hfx : f x ∈ Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs)) :
-    x ∈ relInt A (Xs ∩ f ⁻¹' (K ∩ D)) := by
+    x ∈ Topology.relInterior A (Xs ∩ f ⁻¹' (K ∩ D)) := by
   obtain ⟨q, hq, hqx⟩ := hfx
   obtain ⟨t, hts, hto, hqt⟩ := mem_interior.1 hq
   obtain ⟨U, hU, hUt⟩ := isOpen_induced_iff.1 hto
@@ -66,7 +67,7 @@ variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 include C in
 theorem frontier_slim_relInt (zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec) {x : W.Carrier}
     (hxf : x ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement) (hxs : x ∈ dec.slim.piece) :
-    x ∈ relInt C.toChain.zeroDomainCuspCoreInteriorComplement dec.slim.piece := by
+    x ∈ Topology.relInterior C.toChain.zeroDomainCuspCoreInteriorComplement dec.slim.piece := by
   have hM1c : IsClosed C.toChain.zeroDomainCuspCoreInteriorComplement :=
     (C.regionM1_eq zc) ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_zeroCuspComplement zc.zero zc.cusp
   have hxX : x ∈ dec.bases.source 2 := hxs.1
@@ -81,12 +82,12 @@ theorem neighbourSet_inter_slimSet_subset_relInt (geom : BoundaryGeometricExport
     (P : BoundaryStageGeometryOfBufferedDecomposition zc) :
     ∀ F : NeighbourFace P.stageGeometry.zero P.stageGeometry.cusp,
       neighbourSet F ∩ P.cut.slimSet ⊆
-        relInt (zeroCuspComplement P.stageGeometry.zero P.stageGeometry.cusp) P.cut.slimSet := by
+        Topology.relInterior (zeroCuspComplement P.stageGeometry.zero P.stageGeometry.cusp) P.cut.slimSet := by
   intro F x ⟨hxF, hxs⟩
   have hM1 : zeroCuspComplement P.stageGeometry.zero P.stageGeometry.cusp = C.toChain.zeroDomainCuspCoreInteriorComplement :=
     C.regionM1_eq zc
   have hS : P.cut.slimSet = dec.slim.piece := C.cut_slimSet_eq P
-  refine (congrArg₂ relInt hM1 hS).symm ▸
+  refine (congrArg₂ Topology.relInterior hM1 hS).symm ▸
     C.frontier_slim_relInt zc ?_ (hS ▸ hxs)
   rw [geom.frontierM₁]
   rcases F with ⟨i, Fm⟩ | ⟨b, Fb⟩

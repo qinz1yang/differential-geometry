@@ -32,7 +32,7 @@ theorem capCore_sphere_not_mem_caps (j : Fin X.B.sphereCount) (z : ClosureSphere
       range X.capping.core ∩ range (X.capping.cap i) := ⟨⟨_, rfl⟩, hi⟩
   rw [X.capping.core_cap_intersection i] at hmem
   obtain ⟨z', hz'⟩ := hmem
-  have he := X.core_injective' hz'
+  have he := X.core_injective hz'
   have hs1 : (z, halfSpacePoint τ hτ0.le) ∈ (X.B.sphere j).source := by
     rw [X.B.sphere_source]
     exact hτ1

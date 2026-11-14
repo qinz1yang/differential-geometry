@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -48,7 +49,7 @@ theorem ClosedCutChoice.transport {K : ℕ} {T : ClosedStaticThresholds (earlyDa
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
     (D : ClosedCutChoice S B) :
-    M.ψ '' D.M₃ = M.ψ '' D.M₂ \ relInt (M.ψ '' D.M₂) (M.ψ '' D.edgeSet) ∧
+    M.ψ '' D.M₃ = M.ψ '' D.M₂ \ Topology.relInterior (M.ψ '' D.M₂) (M.ψ '' D.edgeSet) ∧
       M.ψ '' frontier D.slimSet = frontier (M.ψ '' D.slimSet) ∧
       (∀ j (T : Set (BlockSpace (fun _ : GlobalBlockIndex S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
           S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => EuclideanSpace ℝ (Fin 2)))),

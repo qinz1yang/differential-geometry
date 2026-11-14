@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerLocal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFrontier
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -31,7 +32,7 @@ variable {R : CutRows A D}
 theorem cornerRankDescended_of_prim [IsEmpty (Fin n)] {F : JunctionFaceFacts A D R}
     {G : JunctionRimFacts A D R}
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (e : R.edge.EdgeEnd) (d : CornerDescent F G e)
     (b : R.edge.Base → ℝ) (U : TopologicalSpace.Opens R.edge.Base) (heU : e.1 ∈ U)
     (hb : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ b U) (hbreg : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) b e.1 ≠ 0)

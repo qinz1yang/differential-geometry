@@ -212,7 +212,7 @@ theorem isPLBall_graphDualCell_inter_triangleCell [FiniteDimensional ℝ E]
     mem_faces_of_mem_openSimplex_of_mem_space (boundaryComplex_faces_subset 2 A) hvertex
       (by
         have hp : ({s.centroid ℝ id} : Finset E).centroid ℝ id ∈
-            openSimplex ({s.centroid ℝ id} : Finset E) :=
+            Analysis.Convex.openSimplex ({s.centroid ℝ id} : Finset E) :=
           centroid_mem_openSimplex (Finset.singleton_nonempty _)
         simpa only [Finset.centroid_singleton, id_eq] using hp)
       hbd

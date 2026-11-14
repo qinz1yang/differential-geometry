@@ -46,7 +46,7 @@ theorem card_le_two_of_locally_injOn_into_line
     {s : Finset E} (hs : s ∈ G.faces) : s.card ≤ 2 := by
   classical
   by_contra hcon
-  obtain ⟨x, hxopen⟩ : ∃ x, x ∈ openSimplex s :=
+  obtain ⟨x, hxopen⟩ : ∃ x, x ∈ Analysis.Convex.openSimplex s :=
     ⟨_, centroid_mem_openSimplex (G.nonempty_of_mem_faces hs)⟩
   have hxhull : x ∈ convexHull ℝ (s : Set E) := openSimplex_subset_convexHull s hxopen
   have hxspace : x ∈ G.space := G.convexHull_subset_space hs hxhull

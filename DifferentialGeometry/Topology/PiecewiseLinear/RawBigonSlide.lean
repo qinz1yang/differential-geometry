@@ -60,7 +60,7 @@ theorem IsCombinatorialManifold.exists_raw_bigon_slide
       (e i p : E) ∈ L ↔ p.2 = 0) :
     ∃ (N : Set E) (r : (Fin 3 → ℝ) → E) (H : E → E),
       IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) N ∧ N ⊆ K.space ∩ Ω ∧
-      B ⊆ r '' openSimplex (stdVertices 1) ∧ IsPLHomeomorphOn H K.space K.space ∧
+      B ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1) ∧ IsPLHomeomorphOn H K.space K.space ∧
       EqOn H id (closure (K.space \ N)) ∧ H '' N = N ∧
       H '' J ∩ L = (J ∩ L) \ {c 0, c 1} ∧
       N ∩ (J ∩ L) = {c 0, c 1} ∧ H '' J ∩ L = (J \ N) ∩ L := by

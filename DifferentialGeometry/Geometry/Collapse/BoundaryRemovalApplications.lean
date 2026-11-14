@@ -48,7 +48,7 @@ variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 include C in
 theorem shared_removed_rows (geom : BoundaryGeometricExportsSourceBufferedFive C.toChain dec) :
     ∀ σ : SharedFace R.slimPieces, R.slimPieces.endSet σ.1 ⊆
-      relInt (zeroCuspComplement P.stageGeometry.zero P.stageGeometry.cusp) P.cut.slimSet :=
+      Topology.relInterior (zeroCuspComplement P.stageGeometry.zero P.stageGeometry.cusp) P.cut.slimSet :=
   sharedFace_endSet_subset_relInt R (C.neighbourSet_inter_slimSet_subset_relInt geom P)
 
 include C in

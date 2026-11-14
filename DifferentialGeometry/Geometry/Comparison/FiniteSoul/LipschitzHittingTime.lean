@@ -22,7 +22,7 @@ theorem eq_iff_eq_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2)
     (hη : Continuous η) (hU : IsOpen U) (hκ : 0 < κ) (hbandU : η ⁻¹' Icc a b ⊆ U)
     (hrate : ∀ x t, 0 ≤ t → (∀ s ∈ Icc 0 t, Φ s x ∈ U) → η x + κ * t ≤ η (Φ t x))
     {x : X} (hx : η x ∈ Icc a b) {s : ℝ} (hs : s ∈ Icc a b) {t : ℝ}
-    (htU : ∀ u ∈ uIcc 0 t, Φ u x ∈ U) : η (Φ t x) = s ↔ t = hittingTime Φ η x s := by
+    (htU : ∀ u ∈ uIcc 0 t, Φ u x ∈ U) : η (Φ t x) = s ↔ t = Topology.Flow.FlowBand.hittingTime Φ η x s := by
   constructor
   · intro hts
     exact (hittingTime_eq_of_forall_mem hΦ hΦ0 hΦadd hη hU hκ hbandU hrate hx hs htU hts).symm
@@ -35,11 +35,11 @@ theorem locallyLipschitzOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ
     (hrate : ∀ x t, 0 ≤ t → (∀ s ∈ Icc 0 t, Φ s x ∈ U) → η x + κ * t ≤ η (Φ t x))
     (hηL : LocallyLipschitz η) (hΦL : LocallyLipschitz (fun p : ℝ × X => Φ p.1 p.2)) :
     LocallyLipschitzOn ((η ⁻¹' Icc a b) ×ˢ Icc a b)
-      (fun p : X × ℝ => hittingTime Φ η p.1 p.2) := by
+      (fun p : X × ℝ => Topology.Flow.FlowBand.hittingTime Φ η p.1 p.2) := by
   rintro ⟨x₀, s₀⟩ ⟨hx₀, hs₀⟩
   set S := (η ⁻¹' Icc a b) ×ˢ Icc a b with hS
-  set τ := fun p : X × ℝ => hittingTime Φ η p.1 p.2 with hτ
-  set t₀ := hittingTime Φ η x₀ s₀ with ht₀
+  set τ := fun p : X × ℝ => Topology.Flow.FlowBand.hittingTime Φ η p.1 p.2 with hτ
+  set t₀ := Topology.Flow.FlowBand.hittingTime Φ η x₀ s₀ with ht₀
   obtain ⟨-, h2⟩ := hittingTime_spec hΦ hΦ0 hΦadd hη hU hκ hbandU hrate hx₀ hs₀
   rw [← ht₀] at h2
   have hW : IsOpen {u : ℝ | Φ u x₀ ∈ U} :=
@@ -140,7 +140,7 @@ theorem locallyLipschitz_hittingTime_comp (hΦ : Continuous (fun p : ℝ × X =>
     (hηL : LocallyLipschitz η) (hΦL : LocallyLipschitz (fun p : ℝ × X => Φ p.1 p.2))
     {W : Type*} [MetricSpace W] {σ : W → X} (hσ : LocallyLipschitz σ)
     (hσband : ∀ w, η (σ w) ∈ Icc a b) {s : ℝ} (hs : s ∈ Icc a b) :
-    LocallyLipschitz (fun w => hittingTime Φ η (σ w) s) := by
+    LocallyLipschitz (fun w => Topology.Flow.FlowBand.hittingTime Φ η (σ w) s) := by
   intro w₀
   obtain ⟨K, N, hN, hKN⟩ := locallyLipschitzOn_hittingTime hΦ hΦ0 hΦadd hη hU hκ hbandU hrate
     hηL hΦL (show ((σ w₀, s) : X × ℝ) ∈ (η ⁻¹' Icc a b) ×ˢ Icc a b from ⟨hσband w₀, hs⟩)
@@ -159,7 +159,7 @@ theorem locallyLipschitz_hittingTime_comp (hΦ : Continuous (fun p : ℝ × X =>
   have h3 : dist ((σ w, s) : X × ℝ) (σ w', s) = dist (σ w) (σ w') := by
     simp [Prod.dist_eq]
   rw [h3] at h1
-  calc dist (hittingTime Φ η (σ w) s) (hittingTime Φ η (σ w') s) ≤ K * dist (σ w) (σ w') := h1
+  calc dist (Topology.Flow.FlowBand.hittingTime Φ η (σ w) s) (Topology.Flow.FlowBand.hittingTime Φ η (σ w') s) ≤ K * dist (σ w) (σ w') := h1
     _ ≤ K * (Kσ * dist w w') := mul_le_mul_of_nonneg_left h2 K.coe_nonneg
     _ = ↑(K * Kσ) * dist w w' := by push_cast; ring
 

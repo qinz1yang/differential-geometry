@@ -126,10 +126,10 @@ theorem isPreconnected_openStdSimplex3 : IsPreconnected openStdSimplex3 :=
   convex_openStdSimplex3.isPreconnected
 
 theorem simplexParam_mapsTo [AddCommGroup E] [Module ℝ E] (r : LinearOrder E) {S : Finset E}
-    (hS : S.card = 4) : MapsTo (simplexParam r hS) openStdSimplex3 (openSimplex S) := by
+    (hS : S.card = 4) : MapsTo (simplexParam r hS) openStdSimplex3 (Analysis.Convex.openSimplex S) := by
   intro y hy
   obtain ⟨hy0, hy1, hy2, hys⟩ := hy
-  have h : simplexParam r hS y ∈ openSimplex (Finset.univ.image (S.orderEmbOfFin hS)) := by
+  have h : simplexParam r hS y ∈ Analysis.Convex.openSimplex (Finset.univ.image (S.orderEmbOfFin hS)) := by
     refine (mem_openSimplex_image_iff (S.orderEmbOfFin hS).injective.injOn).mpr
       ⟨stdWeights y, ?_, sum_stdWeights y, (tetraParam_eq_sum _ y).symm⟩
     intro i _
@@ -329,7 +329,7 @@ theorem exists_bipyramid [NormedAddCommGroup E] [NormedSpace ℝ E] (r : LinearO
     simp only [hΦ]
     fun_prop
   let x := T.centroid ℝ id
-  have hx : x ∈ openSimplex T := centroid_mem_openSimplex_of_mem_faces K T hT
+  have hx : x ∈ Analysis.Convex.openSimplex T := centroid_mem_openSimplex_of_mem_faces K T hT
   obtain ⟨ℓ, hℓT, hℓa, hℓb⟩ := exists_linearMap_separating_cofaces K hx haT hbT hab
     (by convert hSK; ext z; simp [← haS]) (by convert hS'K; ext z; simp [← hbS'])
   have hℓt (i : Fin 3) : ℓ (t i) = ℓ x := by

@@ -22,7 +22,7 @@ theorem PLPieceIn.interior_eq_image_openSimplex
     (hT : IsPLBall (n + 1) T.complex.space)
     {f : (Fin (n + 2) → ℝ) → E}
     (hf : IsPLHomeomorphOn f (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) T.complex.space) :
-    interior P = (T.map ∘ f) '' openSimplex (stdVertices n) := by
+    interior P = (T.map ∘ f) '' Analysis.Convex.openSimplex (stdVertices n) := by
   classical
   let _ : Finite T.complex.faces := T.finite_faces.to_subtype
   have hman : IsCombinatorialManifoldWithBoundary (n + 1) T.complex :=

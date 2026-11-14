@@ -49,7 +49,7 @@ theorem mem_interior_image_of_isPLHomeomorphOn_stdSimplex
     {n : ℕ} {f : (Fin (n + 2) → ℝ) → EuclideanSpace ℝ (Fin (n + 1))}
     {P : Set (EuclideanSpace ℝ (Fin (n + 1)))}
     (hf : IsPLHomeomorphOn f (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) P)
-    {x : Fin (n + 2) → ℝ} (hx : x ∈ openSimplex (stdVertices n)) :
+    {x : Fin (n + 2) → ℝ} (hx : x ∈ Analysis.Convex.openSimplex (stdVertices n)) :
     f x ∈ interior P := by
   let g : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1)) :=
     fun y => f (stdLift n y)
@@ -123,7 +123,7 @@ private theorem not_mem_interior_of_mem_boundaryComplex_of_isPLBall
   have hinv := hf.bijOn.invOn_invFunOn.1 hyS
   change stdProj n (Function.invFunOn f (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) (f y)) ∈ stdTarget n at hgy
   rw [hinv] at hgy
-  have hopen : y ∈ openSimplex (stdVertices n) := by
+  have hopen : y ∈ Analysis.Convex.openSimplex (stdVertices n) := by
     rw [← stdLift_stdProj n (x := y) hyS.2]
     exact stdLift_mem_openSimplex n hgy
   rw [simplexBoundary_space _ _ (two_le_card_stdVertices n)] at hyB

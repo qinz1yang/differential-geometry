@@ -59,7 +59,7 @@ theorem exists_isOpen_inter_image_eq_of_isCompact {X Y : Type*} [TopologicalSpac
     exact ⟨hmem, x, hxS, rfl⟩
 
 theorem stdSimplex_subset_closure_openSimplex (n : ℕ) :
-    Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) ⊆ closure (openSimplex (stdVertices n)) := by
+    Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) ⊆ closure (Analysis.Convex.openSimplex (stdVertices n)) := by
   rw [← convexHull_stdVertices]
   exact convexHull_subset_closure_openSimplex
     (Finset.card_pos.mp (lt_of_lt_of_le (by decide : 0 < 2) (two_le_card_stdVertices n)))
@@ -180,14 +180,14 @@ theorem IsTube.exists_dualCell_model (ht : IsTube K N C D Dbd h N') {a : E3}
     ∃ g : (Fin 4 → ℝ) → E3, ContinuousOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) ∧
       InjOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) ∧ g '' Convexity.StdSimplex.coordinateSet ℝ (Fin 4) = h '' C a ∧
       g '' stdSimplexBoundary 3 = frontier (h '' C a) ∧
-      g '' openSimplex (stdVertices 2) = interior (h '' C a) := by
+      g '' Analysis.Convex.openSimplex (stdVertices 2) = interior (h '' C a) := by
   obtain ⟨f, hf⟩ := ht.dualBall a ha
   have hCN := ht.dualCell_subset ha
   have hCc : IsCompact (C a) := (ht.dualBall a ha).isPolyhedron.isCompact
   have hbd : f '' stdSimplexBoundary 3 = frontier (C a) :=
     IsPLHomeomorphOn.image_stdSimplexBoundary_eq_frontier (n := 2) hf
-  have hopen : f '' openSimplex (stdVertices 2) = interior (C a) := by
-    have h1 : f '' openSimplex (stdVertices 2) = C a \ f '' stdSimplexBoundary 3 :=
+  have hopen : f '' Analysis.Convex.openSimplex (stdVertices 2) = interior (C a) := by
+    have h1 : f '' Analysis.Convex.openSimplex (stdVertices 2) = C a \ f '' stdSimplexBoundary 3 :=
       IsPLHomeomorphOn.image_openSimplex_stdVertices (n := 2) hf
     rw [h1, hbd, self_sdiff_frontier]
   have hcont : ContinuousOn h (C a) := ht.continuousOn.mono hCN
@@ -201,7 +201,7 @@ theorem IsTube.exists_dualCell_model (ht : IsTube K N C D Dbd h N') {a : E3}
       _ = h '' frontier (C a) := by rw [hbd]
       _ = frontier (h '' C a) :=
           (frontier_image_eq_image_frontier_of_isCompact hCc hcont hinj).symm
-  · calc (h ∘ f) '' openSimplex (stdVertices 2) = h '' (f '' openSimplex (stdVertices 2)) :=
+  · calc (h ∘ f) '' Analysis.Convex.openSimplex (stdVertices 2) = h '' (f '' Analysis.Convex.openSimplex (stdVertices 2)) :=
           image_comp _ _ _
       _ = h '' interior (C a) := by rw [hopen]
       _ = interior (h '' C a) :=
@@ -268,7 +268,7 @@ theorem exists_compact_connected_to_freeFace (ht : IsTube K N C D Dbd h N')
     · have hb1 : b = 1 := by simpa only [← ha0, zero_add] using hab
       rw [← ha0, hb1, zero_smul, zero_add, one_smul, hgs] at hzD
       exact hpD hzD
-    · have hzopen : a • q + b • s ∈ openSimplex (stdVertices 2) := by
+    · have hzopen : a • q + b • s ∈ Analysis.Convex.openSimplex (stdVertices 2) := by
         refine (mem_openSimplex_stdVertices_iff 2).mpr ⟨fun i => ?_, ?_⟩
         · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
           have h1 := mul_pos ha0 (hqpos i)

@@ -30,20 +30,20 @@ theorem exists_face_notMem_diam_ge_of_isSubdivision_of_faces_subset
     ∃ s ∈ K'.faces, s ∉ L.faces ∧ τ ⊆ s ∧
       diam (convexHull ℝ (τ : Set E)) ≤ diam (convexHull ℝ (s : Set E)) := by
   classical
-  have hx : τ.centroid ℝ id ∈ openSimplex τ := centroid_mem_openSimplex (L.nonempty_of_mem_faces hτ)
+  have hx : τ.centroid ℝ id ∈ Analysis.Convex.openSimplex τ := centroid_mem_openSimplex (L.nonempty_of_mem_faces hτ)
   have hxσ : τ.centroid ℝ id ∈ convexHull ℝ (σ : Set E) :=
     convexHull_mono (Finset.coe_subset.mpr hτσ) (openSimplex_subset_convexHull τ hx)
   let F : Set (Finset E) :=
     {s ∈ K'.faces | convexHull ℝ (s : Set E) ⊆ convexHull ℝ (σ : Set E)}
   have hFfin : F.Finite := (Set.toFinite K'.faces).subset fun s hs => hs.1
-  have hcover : openSimplex σ ⊆ ⋃ s ∈ F, (convexHull ℝ (s : Set E) ∩ openSimplex σ) := by
+  have hcover : Analysis.Convex.openSimplex σ ⊆ ⋃ s ∈ F, (convexHull ℝ (s : Set E) ∩ Analysis.Convex.openSimplex σ) := by
     intro y hy
     have hyσ : y ∈ convexHull ℝ (σ : Set E) := openSimplex_subset_convexHull σ hy
     rw [hK'.convexHull_eq_biUnion hσ] at hyσ
     obtain ⟨s, hs, hys⟩ := mem_iUnion₂.mp hyσ
     exact mem_iUnion₂.mpr ⟨s, hs, hys, hy⟩
   have hxcl : τ.centroid ℝ id ∈
-      closure (⋃ s ∈ F, (convexHull ℝ (s : Set E) ∩ openSimplex σ)) :=
+      closure (⋃ s ∈ F, (convexHull ℝ (s : Set E) ∩ Analysis.Convex.openSimplex σ)) :=
     closure_mono hcover (convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hσ) hxσ)
   rw [hFfin.closure_biUnion] at hxcl
   obtain ⟨s, hsF, hxs⟩ := mem_iUnion₂.mp hxcl

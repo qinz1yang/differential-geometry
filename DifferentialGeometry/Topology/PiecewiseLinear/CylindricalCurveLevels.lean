@@ -85,7 +85,7 @@ theorem IsCylindricalDiagram.exists_finite_regular_slice
       (J ∩ f '' (P ×ˢ {r})).Finite ∧
       ∀ x ∈ L.space ∩ {y | y.2 = r},
         ∃ p q : E × ℝ, p ≠ q ∧ ({p, q} : Finset (E × ℝ)) ∈ L.faces ∧ p.2 ≠ q.2 ∧
-          x ∈ openSimplex ({p, q} : Finset (E × ℝ)) ∧
+          x ∈ Analysis.Convex.openSimplex ({p, q} : Finset (E × ℝ)) ∧
           ∀ᶠ y in 𝓝 x, y ∈ L.space ↔ ∃ t : ℝ, y = x + t • (q - p) := by
   obtain ⟨L, hLfin, hLspace, hLcard⟩ :=
     (hf.isPLHomeomorphOn_strip hP ha hb hstrip).exists_graph_preimage_of_isPLSphere_one

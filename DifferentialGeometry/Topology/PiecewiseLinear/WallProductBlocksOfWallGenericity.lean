@@ -123,7 +123,7 @@ theorem wallProductBlocks_of_wallGenericity (D : SingularTwoCell M) {BdM C W V K
     refine hinj' x (hRS hx) z (hRS hz) hd ?_
     rw [hgdef, regionGluedMap_of_mem D ec R φ hx, regionGluedMap_of_mem D ec R φ hz, hp]
   have hint3 : ∀ {σ : Finset (EuclideanSpace ℝ (Fin 2))}, σ ∈ R.faces → σ.card = 3 →
-      interior (convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2)))) = openSimplex σ :=
+      interior (convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 2)))) = Analysis.Convex.openSimplex σ :=
     fun hσ h3 => interior_convexHull_eq_openSimplex (R.indep hσ)
       (by rw [h3, finrank_euclideanSpace_fin])
   have key : ∀ y ∈ doublePointSet g S ∩ closure W,
@@ -157,7 +157,7 @@ theorem wallProductBlocks_of_wallGenericity (D : SingularTwoCell M) {BdM C W V K
     have hyskel : y ∉ wallSystemSkeleton Q ρ := hgenskel y hyd hfr
     have hyE : y ∈ interior (Eb i₀) := hWE hyW
     have hyB_of : ∀ {x : EuclideanSpace ℝ (Fin 2)} {σ : Finset (EuclideanSpace ℝ (Fin 2))},
-        σ ∈ R.faces → σ.card = 3 → x ∈ openSimplex σ → x ∈ Rc.space → g x = y → y ∉ BdM := by
+        σ ∈ R.faces → σ.card = 3 → x ∈ Analysis.Convex.openSimplex σ → x ∈ Rc.space → g x = y → y ∉ BdM := by
       intro x σ hσ h3 hx hxR hgx hyB
       have hxint : x ∈ interior S :=
         interior_mono (fun z hz => hRS (hsub.space_eq ▸ R.convexHull_subset_space hσ hz))

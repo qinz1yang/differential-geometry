@@ -58,7 +58,7 @@ private lemma riemPass_riemannianFiberNormSq
         (slotFreeOpCc (I := I) (M := M) g 1))
       (Equiv.swap (0 : Fin 2) 1)
   let Y : SmoothCcTensor g 2 4 :=
-    rsDomDomCongrSection (I := I) (M := M) g 2 4 lieCorrectionZeroVectorBundleTracePermutation X
+    rsDomDomCongrSection (I := I) (M := M) g 2 4 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation X
   have hpass : lieCorrectionZeroRiemannLift (I := I) (M := M) g = -Y := by
     simpa only [X, Y] using lieCorrectionZeroRiemannLift_eq_decomposition (I := I) (M := M) g
   have hperm :
@@ -67,7 +67,7 @@ private lemma riemPass_riemannianFiberNormSq
         riemannianFiberNormSq (I := I) (M := M) g 2 (4 + i) x
           ((iteratedCovGrad (I := I) g 2 4 i X).toSection x) := by
     exact DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
-      (I := I) (M := M) g 2 4 lieCorrectionZeroVectorBundleTracePermutation X Y
+      (I := I) (M := M) g 2 4 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation X Y
       (fun y d => by
         dsimp only [Y]
         rw [rsDomDomCongrSection_toSection,

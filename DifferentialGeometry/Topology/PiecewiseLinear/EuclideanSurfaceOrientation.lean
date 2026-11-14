@@ -31,7 +31,7 @@ theorem IsCombinatorialManifold.isOrientable_of_finrank_eq_three
   have hKball : IsPLBall 3 K.space := hKspace.symm ▸
     isPLBall_convexHull_of_affineIndependent T hT hTcard
   have hK := hKball.isCombinatorialManifoldWithBoundary
-  have hint : interior K.space = openSimplex T := by
+  have hint : interior K.space = Analysis.Convex.openSimplex T := by
     rw [hKspace, interior_convexHull_eq_openSimplex hT (by omega)]
   have hLint : L.space ⊆ interior K.space := hLT.trans hint.symm.subset
   have hLK : L.space ⊆ K.space := hLint.trans interior_subset

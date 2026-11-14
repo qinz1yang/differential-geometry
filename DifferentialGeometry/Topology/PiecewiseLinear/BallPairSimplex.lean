@@ -13,7 +13,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem isPLBallPair_convexHull_of_mem_openSimplex {n : ℕ} {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : T.card = n + 2) {p : E}
-    (hp : p ∈ openSimplex T) {J : Geometry.SimplicialComplex ℝ E}
+    (hp : p ∈ Analysis.Convex.openSimplex T) {J : Geometry.SimplicialComplex ℝ E}
     (hJ : J.faces ⊆ (simplexBoundary T hT).faces) {a b : E} (hab : a ≠ b)
     (hJs : J.space = {a, b}) :
     IsPLBallPair n 1 (convexHull ℝ (T : Set E)) (segment ℝ p a ∪ segment ℝ p b) := by

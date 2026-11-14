@@ -208,7 +208,7 @@ theorem label_eq_of_proj_eq (hsat : ∀ x y, R.proj x = R.proj y → x ∈ O →
 theorem isOpen_proj_image_label (hO : IsOpen O) (hlab : ContinuousOn lab O) (i : ι) :
     IsOpen (R.proj '' (O ∩ lab ⁻¹' {i})) := by
   exact DifferentialGeometry.Topology.isOpen_image_fibre_label
-    R.isOpenMap_proj hO hlab i
+    R.isOpenMap_proj_of_submersion hO hlab i
 
 theorem disjoint_proj_image_label (hsat : ∀ x y, R.proj x = R.proj y → x ∈ O → y ∈ O)
     (hlab : ContinuousOn lab O) {i j : ι} (hij : i ≠ j) :

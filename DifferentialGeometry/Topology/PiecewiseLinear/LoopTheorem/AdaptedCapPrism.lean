@@ -66,7 +66,7 @@ theorem exists_centeredPrism_of_isPLOn {M : Type u} [TopologicalSpace M]
   have hΔ : IsPLBall 2 (β' '' E₁) :=
     ⟨β' ∘ ψ₁, hψ₁.trans (hβ'pl.restrict hE₁.isPolyhedron hE₁E₂)⟩
   have hr₂ : IsPLHomeomorphOn (β' ∘ ψ₂) (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (β' '' E₂) := hψ₂.trans hβ'pl
-  have hΔint : β' '' E₁ ⊆ (β' ∘ ψ₂) '' openSimplex (stdVertices 1) := by
+  have hΔint : β' '' E₁ ⊆ (β' ∘ ψ₂) '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rintro _ ⟨x, hx, rfl⟩
     obtain ⟨y, hy, rfl⟩ := hψ₂.bijOn.surjOn (hE₁E₂ hx)
     refine ⟨y, ?_, rfl⟩

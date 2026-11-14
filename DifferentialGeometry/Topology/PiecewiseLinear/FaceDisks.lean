@@ -159,7 +159,7 @@ theorem exists_faceDisks
     have hinjD' : InjOn (c s).symm D' :=
       (c s).symm.injOn.mono (by rw [OpenPartialHomeomorph.symm_source]; exact hD't)
     have hpre : IsPreconnected ((c s).symm '' D' \ J s k) := by
-      have h1 : q '' openSimplex (stdVertices 1) = D' \ q '' stdSimplexBoundary 2 :=
+      have h1 : q '' Analysis.Convex.openSimplex (stdVertices 1) = D' \ q '' stdSimplexBoundary 2 :=
         IsPLHomeomorphOn.image_openSimplex_stdVertices hq
       have h2 : IsPreconnected (D' \ (c s) '' J s k) := by
         rw [← hqJ', ← h1]

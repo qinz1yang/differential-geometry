@@ -17,10 +17,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem mem_openSimplex_of_forall_mem_convexHull_iff
     (K : Geometry.SimplicialComplex ℝ E) {s : Finset E} (hs : s ∈ K.faces)
-    {x y : E} (hx : x ∈ openSimplex s) (hy : y ∈ K.space)
+    {x y : E} (hx : x ∈ Analysis.Convex.openSimplex s) (hy : y ∈ K.space)
     (hfaces : ∀ t ∈ K.faces,
       y ∈ convexHull ℝ (t : Set E) ↔ x ∈ convexHull ℝ (t : Set E)) :
-    y ∈ openSimplex s := by
+    y ∈ Analysis.Convex.openSimplex s := by
   have ht := carrierFace_mem hy
   have hyt := mem_openSimplex_carrierFace hy
   have hys : y ∈ convexHull ℝ (s : Set E) :=
@@ -37,17 +37,17 @@ theorem openSimplex_inter_fiber_subset_of_mem_levelPolygon [FiniteDimensional �
     (hdimE : Module.finrank ℝ E = 3) (ℓ : E →ₗ[ℝ] ℝ) (hℓ : ℓ ≠ 0)
     (hinj : InjOn ℓ K.vertices) {p : E} (hp : p ∈ K.vertices)
     {J : Set E} (hJ : J ∈ levelPolygons K.space ℓ (ℓ p))
-    {s : Finset E} (hs : s ∈ K.faces) {q : E} (hqs : q ∈ openSimplex s)
+    {s : Finset E} (hs : s ∈ K.faces) {q : E} (hqs : q ∈ Analysis.Convex.openSimplex s)
     (hqJ : q ∈ J) (hqp : q ≠ p) :
-    openSimplex s ∩ {x | ℓ x = ℓ p} ⊆ J := by
-  have hpnot : p ∉ openSimplex s := by
+    Analysis.Convex.openSimplex s ∩ {x | ℓ x = ℓ p} ⊆ J := by
+  have hpnot : p ∉ Analysis.Convex.openSimplex s := by
     intro hps
     have hs_eq := face_eq_of_mem_openSimplex K hs hp hps (mem_openSimplex_singleton p)
     have hqp' : q = p := by
       simpa only [hs_eq, Finset.coe_singleton, convexHull_singleton, mem_singleton_iff] using
         openSimplex_subset_convexHull s hqs
     exact hqp hqp'
-  let U := openSimplex s ∩ {x | ℓ x = ℓ p}
+  let U := Analysis.Convex.openSimplex s ∩ {x | ℓ x = ℓ p}
   have hU : IsPreconnected U :=
     ((convex_openSimplex s).inter ((convex_singleton (ℓ p)).linear_preimage ℓ)).isPreconnected
   have hUK : U ⊆ K.space ∩ {x | ℓ x = ℓ p} := fun _ hx =>

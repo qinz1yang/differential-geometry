@@ -33,11 +33,11 @@ theorem exists_isPLHomeomorphOn_eqOn_disk_of_isPLSphere_two_marked {S D : Set E}
   have hA' : IsPLBall 2 (closure (S' \ D')) := hS'.isPLBall_closure_sdiff hD' hD'S'
   obtain ⟨a₀, ha₀⟩ := id hA
   obtain ⟨a₀', ha₀'⟩ := id hA'
-  have hyc : y ∈ a₀ '' openSimplex (stdVertices 1) := by
+  have hyc : y ∈ a₀ '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [ha₀.image_openSimplex_stdVertices, hS.image_stdSimplexBoundary_complement hD hDS ha₀,
       Set.sdiff_self_inter]
     exact hy
-  have hy'c : y' ∈ a₀' '' openSimplex (stdVertices 1) := by
+  have hy'c : y' ∈ a₀' '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [ha₀'.image_openSimplex_stdVertices,
       hS'.image_stdSimplexBoundary_complement hD' hD'S' ha₀', Set.sdiff_self_inter]
     exact hy'

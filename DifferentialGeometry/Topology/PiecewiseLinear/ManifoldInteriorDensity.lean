@@ -32,7 +32,7 @@ theorem IsCombinatorialManifoldWithBoundary.space_subset_closure_sdiff_space
     intro h
     have := hcard t h
     omega
-  have hopen : openSimplex t ⊆ K.space \ L.space := fun y hy =>
+  have hopen : Analysis.Convex.openSimplex t ⊆ K.space \ L.space := fun y hy =>
     ⟨K.convexHull_subset_space ht (openSimplex_subset_convexHull t hy),
       notMem_space_of_notMem_faces hLK ht htL hy⟩
   refine closure_mono hopen (convexHull_subset_closure_openSimplex

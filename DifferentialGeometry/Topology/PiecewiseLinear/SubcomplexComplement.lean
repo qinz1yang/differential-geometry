@@ -33,7 +33,7 @@ theorem closure_space_sdiff_space_eq_subcomplexGeneratedBy
   · intro x hx
     obtain ⟨s, ⟨t, ht, hst, -⟩, hxs⟩ := R.mem_space_iff.mp hx
     have hxt : x ∈ convexHull ℝ (t : Set E) := convexHull_mono (Finset.coe_subset.mpr hst) hxs
-    apply closure_mono (s := openSimplex t) ?_
+    apply closure_mono (s := Analysis.Convex.openSimplex t) ?_
       (convexHull_subset_closure_openSimplex (A.nonempty_of_mem_faces ht.1) hxt)
     intro y hy
     exact ⟨A.convexHull_subset_space ht.1 (openSimplex_subset_convexHull t hy),

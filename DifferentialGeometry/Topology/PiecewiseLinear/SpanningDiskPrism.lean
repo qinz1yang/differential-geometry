@@ -178,7 +178,7 @@ theorem IsCombinatorialManifold.exists_centered_prism_neighborhood_of_spanning_d
     simplexComplex_space T hT (Finset.card_pos.mp (by omega))
   have hK : IsPLBall 3 K.space := hKspace.symm ▸
     isPLBall_convexHull_of_affineIndependent T hT hTcard
-  have hint : interior K.space = openSimplex T := by
+  have hint : interior K.space = Analysis.Convex.openSimplex T := by
     rw [hKspace, interior_convexHull_eq_openSimplex hT (by omega)]
   have hCK : S.space ∪ D ⊆ interior K.space := hCT.trans hint.symm.subset
   have hSK : S.space ⊆ K.space \ (boundaryComplex 3 K).space := by

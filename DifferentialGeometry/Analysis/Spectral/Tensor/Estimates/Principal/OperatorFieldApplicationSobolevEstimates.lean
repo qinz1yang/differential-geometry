@@ -294,8 +294,8 @@ theorem operatorFieldApplication_c1_h2_h1
           C * (B0 + B1) *
             ‖ccTensorToHs (I := I) (M := M) g r (2 : ℝ) U‖ := by
   classical
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) g c 1
-  obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) g r 2
+  obtain ⟨Csp, hCsp, hsp⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c 1
+  obtain ⟨Cin, hCin, hin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g r 2
   obtain ⟨Cpt, hCpt, hpt⟩ := hs2_fiber_sq (I := I) (M := M) hDim g r
   let d : ℝ := Module.finrank ℝ E
   let sd : ℝ := Real.sqrt d
@@ -476,8 +476,8 @@ theorem operatorFieldApplication_h2_cov_h1
               (covGrad (I := I) (M := M) g 0 (s + 1) U))‖ ≤
           C * A * ‖ccTensorToHs (I := I) (M := M) g (s + 1) (2 : ℝ) U‖ := by
   classical
-  obtain ⟨Csp, hCsp, hsp⟩ := hs_le_jet (I := I) (M := M) g c 1
-  obtain ⟨Cin, hCin, hin⟩ := hsJet_le (I := I) (M := M) g (s + 1) 2
+  obtain ⟨Csp, hCsp, hsp⟩ := Spectral.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g c 1
+  obtain ⟨Cin, hCin, hin⟩ := Spectral.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g (s + 1) 2
   obtain ⟨Cpt, hCpt, hpt⟩ := hs2_fiber_sq (I := I) (M := M) hDim g (s + 1)
   obtain ⟨Cjet, hCjet, hjet⟩ := hs2_low2 (I := I) (M := M) g (s + 1)
   obtain ⟨Ccr, hCcr, hcr⟩ := operatorFieldApplication_grad_l2 (I := I) (M := M) g s c

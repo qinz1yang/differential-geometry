@@ -111,7 +111,7 @@ theorem isPLBallPair_coneSet_arc_of_radial [FiniteDimensional ℝ E] {m : ℕ}
 
 theorem isPLBallPair_convexHull_arc_of_radial [FiniteDimensional ℝ E] {n : ℕ} {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : T.card = n + 2) {p v z : E}
-    (hp : p ∈ openSimplex T) (hvzL : ({v, z} : Set E) ⊆ (simplexBoundary T hT).space)
+    (hp : p ∈ Analysis.Convex.openSimplex T) (hvzL : ({v, z} : Set E) ⊆ (simplexBoundary T hT).space)
     (hvz : v ≠ z) (hpv : p ≠ v) (hpz : p ≠ z)
     (hrad : IsRadiallyInjective p ({v, z} : Set E)) :
     IsPLBallPair n 1 (convexHull ℝ (T : Set E)) (segment ℝ p v ∪ segment ℝ p z) := by

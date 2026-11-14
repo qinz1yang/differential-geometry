@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeModelsFromBundles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialResidualFaces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialStageSlim
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -80,12 +81,12 @@ theorem radialCut_circleRegion : radialCut.circleRegion = radialCircleBundle.reg
 
 theorem radialCut_slimRegion_eq : radialCut.M₂ = slimExcisedRegion radialSlims := by
   change zeroCuspComplement radialZeros radialCuspCores \
-      relInt (zeroCuspComplement radialZeros radialCuspCores) radialCut.slimSet = _
+      Topology.relInterior (zeroCuspComplement radialZeros radialCuspCores) radialCut.slimSet = _
   rw [radialCut_slimSet]
   rfl
 
 theorem radialCut_thirdRegion_eq_circleRegion : radialCut.M₃ = radialCircleBundle.region := by
-  change radialCut.M₂ \ relInt radialCut.M₂ radialCut.edgeSet = _
+  change radialCut.M₂ \ Topology.relInterior radialCut.M₂ radialCut.edgeSet = _
   rw [radialCut_slimRegion_eq, radialCut_edgeSet]
   exact radialThirdRegion_eq_circleRegion
 

@@ -47,16 +47,16 @@ theorem cutCore_ambientInclusion_isImmersionAt_collar (b : ι × Bool)
   let : IsManifold ImmCollarIR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let κ := cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b
   let qb := cuttingCollarCylinderMap (hδ b.1) b.2 q
-  let ψ := coreAmbientNormalizingHomeomorph I hdim (-1) (cuttingSign b.2) (cuttingSign_sq b.2)
+  let ψ := coreAmbientNormalizingHomeomorph I hdim (-1) (Topology.boolSign b.2) (cuttingSign_sq b.2)
   let e := (chartAt ImmCollarH qb).transHomeomorph ψ
   let d := e.lift_openEmbedding (hf b.1)
   let c := cutCoreCollarHalfChart hδ f hf hdisj b q
   have he : ContMDiffOn ImmCollarIC I ∞ e e.source :=
-    (coreAmbientNormalizingHomeomorph_contMDiff I hdim (-1) (cuttingSign b.2) (cuttingSign_sq b.2)).comp_contMDiffOn
+    (coreAmbientNormalizingHomeomorph_contMDiff I hdim (-1) (Topology.boolSign b.2) (cuttingSign_sq b.2)).comp_contMDiffOn
       (contMDiffOn_chart (I := ImmCollarIC) (n := ∞) (x := qb))
   have he' : ContMDiffOn I ImmCollarIC ∞ e.symm e.target :=
     (contMDiffOn_chart_symm (I := ImmCollarIC) (n := ∞) (x := qb)).comp
-      (coreAmbientNormalizingHomeomorph_symm_contMDiff I hdim (-1) (cuttingSign b.2) (cuttingSign_sq b.2)).contMDiffOn
+      (coreAmbientNormalizingHomeomorph_symm_contMDiff I hdim (-1) (Topology.boolSign b.2) (cuttingSign_sq b.2)).contMDiffOn
       (fun _ hz => hz)
   have hd : d ∈ maximalAtlas I ∞ M :=
     d.mem_maximalAtlas_of_contMDiffOn
@@ -86,10 +86,10 @@ theorem cutCore_ambientInclusion_isImmersionAt_collar (b : ι × Bool)
   rw [coreAmbientNormalizingHomeomorph_extend]
   change (coreAmbientLinearEquiv hdim).symm
     (chartAt (EuclideanSpace ℝ (Fin 2)) q.1 r.1,
-      -1 + cuttingSign b.2 * (cuttingSign b.2 + cuttingSign b.2 * r.2.val)) = L (z, 0)
-  have hsigned : -1 + cuttingSign b.2 * (cuttingSign b.2 + cuttingSign b.2 * r.2.val) = r.2.val := by
+      -1 + Topology.boolSign b.2 * (Topology.boolSign b.2 + Topology.boolSign b.2 * r.2.val)) = L (z, 0)
+  have hsigned : -1 + Topology.boolSign b.2 * (Topology.boolSign b.2 + Topology.boolSign b.2 * r.2.val) = r.2.val := by
     calc
-      _ = -1 + (cuttingSign b.2) ^ 2 * (1 + r.2.val) := by ring
+      _ = -1 + (Topology.boolSign b.2) ^ 2 * (1 + r.2.val) := by ring
       _ = r.2.val := by rw [cuttingSign_sq]; ring
   rw [hsigned, hfirst, hheight]
   have hzcoords : ((ImmCollarIR.symm z).1, (ImmCollarIR.symm z).2.val 0) =

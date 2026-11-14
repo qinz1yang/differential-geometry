@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -23,9 +24,9 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDe
 
 theorem shared_removed [IsEmpty (Fin n)] (R : CutRows A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet) :
+      Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet) :
     ∀ σ : SharedFace R.slimPieces,
-      R.slimPieces.endSet σ.1 ⊆ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet := by
+      R.slimPieces.endSet σ.1 ⊆ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet := by
   intro σ x hx0
   obtain ⟨F', hF'⟩ := Option.isSome_iff_exists.1 σ.2
   have hset := R.slim.shared_eq σ.1 F' hF'
