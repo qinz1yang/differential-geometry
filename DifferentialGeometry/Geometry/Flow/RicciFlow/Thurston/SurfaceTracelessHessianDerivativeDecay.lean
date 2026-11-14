@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Thurston.HeatSubsolutionTowerDecay
+public import DifferentialGeometry.Analysis.Parabolic.TowerDecay
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTensorNormLaplacian
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCurvatureTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceIteratedCovariantDerivativeEvolution
@@ -412,7 +413,8 @@ theorem surfaceFlow_tracelessHess_derivative_decay (hdim : Module.finrank ℝ E 
         = 4 * ((Tst - t) ^ 2 * normSq0S (S.family.metric t) x 2 (Mf t x)) := by ring
       _ ≤ 4 * (C₀ * (Tst - t) ^ c) := by linarith
       _ = 4 * C₀ * (Tst - t) ^ c := by ring
-  have hdec := flow_linear_tower_decay S hTT hc.le ht₀ (towerU S Tst Mf) hu hnonneg _ htower hinit
+  have hdec := DifferentialGeometry.Analysis.Parabolic.heat_tower_decay (flowG S) hTT hc.le ht₀
+    (towerU S Tst Mf) hu hnonneg _ htower hinit
   intro q
   obtain ⟨K, hK⟩ := hdec q
   refine ⟨K / 2 ^ (2 + q), c, hc, fun t ht x => ?_⟩

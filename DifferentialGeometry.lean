@@ -3877,6 +3877,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDeriva
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakDerivative.FundamentalTheorem
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakPartialRegularity
+public import DifferentialGeometry.Analysis.Parabolic.TowerDecay
 public import DifferentialGeometry.Analysis.Parabolic.TraceFreeEvolution
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.AffineLpTransport
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.AffineTransport

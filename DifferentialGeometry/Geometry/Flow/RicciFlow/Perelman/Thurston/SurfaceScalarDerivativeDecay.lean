@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.HeatSubsolutionTowerDecay
+public import DifferentialGeometry.Analysis.Parabolic.TowerDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowShiEstimate
 public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowScalarCurvatureCommutator
 public import DifferentialGeometry.Geometry.Metric.HigherDerivativeReaction
@@ -393,7 +394,8 @@ theorem surfaceFlow_scalar_derivative_decay [ConnectedSpace M] (hdim : Module.fi
       _ = Cr ^ 2 * (Tm - t) ^ (2 * δ) := by
         rw [mul_pow, ← Real.rpow_natCast ((Tm - t) ^ δ) 2, ← Real.rpow_mul hτ.le,
           Nat.cast_ofNat, mul_comm δ 2]
-  have hdec := flow_linear_tower_decay S (Tst := Tm) (c := 2 * δ) le_rfl (by positivity) ht₀
+  have hdec := DifferentialGeometry.Analysis.Parabolic.heat_tower_decay (flowG S) (Tst := Tm)
+    (c := 2 * δ) le_rfl (by positivity) ht₀
     (dTower S) (dTower_joint S hS) (fun q t ht x => dTower_nonneg S q ht.2 x) C htower h0
   intro q
   obtain ⟨K, hK⟩ := hdec (q + 1)
