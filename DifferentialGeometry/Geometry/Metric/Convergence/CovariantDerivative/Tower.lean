@@ -364,7 +364,7 @@ private theorem towerCrossOne_le
       (fun _ => le_refl 0) hEq hjet (Set.mem_univ x) 1 hacc
     nlinarith
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem sqrtRiemannianFiberNormSq_one_le
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ Λ' : ℝ}
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ)

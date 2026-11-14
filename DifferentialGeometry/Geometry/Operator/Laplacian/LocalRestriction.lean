@@ -16,6 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
+omit [I.Boundaryless] in
 theorem laplacian_restrictOpen_of_contMDiffOn
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     {f : M → ℝ} {V : Set M} (hV : IsOpen V)

@@ -1208,7 +1208,7 @@ private theorem covDeriv_doubleInsert_leibniz (g₀ : SmoothRiemannianMetric I M
   rw [h1, h2, map_add (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) p x),
     add_apply]
 
-omit [CompleteSpace E] [SigmaCompactSpace M] in
+omit [CompleteSpace E] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem covDeriv_cometricDoubleTrace_apply (g₀ : SmoothRiemannianMetric I M) (p : ℕ)
     (w : ∀ y : M, Tensor0SBundle.Tensor0SSpace (p + 2) I y)
@@ -1350,7 +1350,7 @@ private theorem covDeriv_cometricDoubleTrace_apply (g₀ : SmoothRiemannianMetri
           ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
             (leviCivitaConnection (I := I) g₀)).toFun (fun y : M => w y) x v)).symm
 
-omit [CompleteSpace E] [SigmaCompactSpace M] in
+omit [CompleteSpace E] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem cometricDoubleTraceField_covGrad_eq_zero (g₀ : SmoothRiemannianMetric I M) (p : ℕ) :
     Analysis.Parabolic.TensorSpectral.covGrad (I := I) (M := M) g₀ (p + 2) p
         (cometricDoubleTraceField (I := I) g₀ p) = 0 := by

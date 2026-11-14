@@ -150,6 +150,7 @@ theorem laplacian_eq_of_partialDiffeomorph_inner
         (fun y : V => f (y : N)) (Ψ xu) := laplacian_pullbackCross (h.restrictOpen V) Ψ (x := xu) (f := fun y : V => f (y : N)) hfV
     _ = _ := laplacian_restrictOpen_of_contMDiffAt h V (x := Ψ xu) (f := f) hf
 
+omit [BoundarylessManifold I M] [BoundarylessManifold J N] in
 theorem laplacian_comp_symm_eq_of_partialDiffeomorph_inner
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (Φ : PartialDiffeomorph I J M N ∞) {x : M} (hx : x ∈ Φ.source)

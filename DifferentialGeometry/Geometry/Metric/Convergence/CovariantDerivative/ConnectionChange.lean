@@ -760,7 +760,7 @@ theorem covStepDiff_jet_le
     _ = (s : ℝ) * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ (s + 2)) *
           (CA + (3 / 2 : Real) * (Real.sqrt (Λ ^ 3) * Λ')) * (NS + NcovS) := by ring
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem covStepDiff_of_jets
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (s : ℕ)
     (S : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
@@ -799,6 +799,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
 
+omit [I.Boundaryless] in
 theorem sqrt_normSq_covStep_diffStep_le_of_metric_jets
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
     (S : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
