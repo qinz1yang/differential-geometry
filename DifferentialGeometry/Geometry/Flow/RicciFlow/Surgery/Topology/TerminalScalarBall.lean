@@ -6,8 +6,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 
 noncomputable section
 
-open Filter Set Bundle Manifold
 open DifferentialGeometry.CheegerGromovCompactness
+
+open Filter Set Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (CanonicalWitness)

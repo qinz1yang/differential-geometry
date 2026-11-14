@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannOutward
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
 set_option autoImplicit false
 
 noncomputable section

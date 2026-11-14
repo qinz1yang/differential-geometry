@@ -27,6 +27,8 @@ public import DifferentialGeometry.Analysis.Heat.NormSquared
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Heat
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

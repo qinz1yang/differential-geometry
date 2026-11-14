@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Calculus.LogGrowth
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Hyperbolic
+
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry

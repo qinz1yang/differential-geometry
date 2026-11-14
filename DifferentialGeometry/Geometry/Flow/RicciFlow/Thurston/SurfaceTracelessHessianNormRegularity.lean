@@ -7,13 +7,15 @@ public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Integral.Measure
 open Bundle Filter Topology Set

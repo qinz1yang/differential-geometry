@@ -285,7 +285,7 @@ theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDi
         (fun R hR => hjets R hR 0))
   refine ⟨D + 1, by linarith, f, hf, x, r, hQ, hQone, (fun i => (hr i).1),
     hlarge, hQr, hcontrol, P, hcanonical, hconnected, hcompact, hsourceconn, hnested, ?_, ?_, ?_, ?_⟩
-  · apply KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains
+  · apply DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains
       P.convergence.metrics hcanonical
     intro i
     change metricScalarAt (scaleMetric (Q (P.subseq i))
@@ -297,7 +297,7 @@ theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDi
     obtain ⟨R, hR, hmaps⟩ := P.maps.exists_eventually_image_compact_subset_ball
       P.convergence.metrics href P.limit_complete (K := {y}) isCompact_singleton
     have hball := rescaled_sequence_ball_subset X f x hQ r (fun i => (hr i).1) hQr hR.le
-    apply le_of_tendsto (KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+    apply le_of_tendsto (DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
       P.convergence.metrics hcanonical y)
     filter_upwards [hmaps, P.strictMono.tendsto_atTop.eventually hball] with i hi hbi
     have hy := hi.2 (mem_image_of_mem (P.maps.map i) (mem_singleton y))

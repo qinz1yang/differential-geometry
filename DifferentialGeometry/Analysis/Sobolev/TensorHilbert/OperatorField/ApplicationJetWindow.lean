@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantJet
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Sobolev
@@ -23,7 +25,7 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization

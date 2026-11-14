@@ -4,12 +4,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Manifold MeasureTheory
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 

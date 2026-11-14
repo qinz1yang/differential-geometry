@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Riemannian

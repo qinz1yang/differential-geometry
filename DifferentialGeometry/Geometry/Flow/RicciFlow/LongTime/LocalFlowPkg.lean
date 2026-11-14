@@ -7,13 +7,15 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter TopologicalSpace Bundle
+open Set Filter TopologicalSpace Bundle
 open DifferentialGeometry.Topology.Manifold Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 universe u

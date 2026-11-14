@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff ENNReal
@@ -13,7 +15,6 @@ open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -43,7 +44,7 @@ theorem NormalizedSequence.eventually_orientedWitness_of_terminal_scalar_gt_two
     have heta : 0 < eta := by
       dsimp only [eta]
       linarith [hscalar q0 hq0]
-    obtain ⟨i0, hi0⟩ := KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
+    obtain ⟨i0, hi0⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
       P.convergence.metrics hcanonical K hK eta heta
     filter_upwards [Filter.eventually_ge_atTop i0] with i hi
     refine ⟨(hi0 i hi).1, fun q hq => ?_⟩
@@ -108,7 +109,7 @@ theorem NormalizedSequence.eventually_canonicalWitness_alternative_eq_neck_or_ca
       (metricScalar_smooth (I := ThreeSpaceModel) P.limit.metric).continuous.continuousOn
     let eta : ℝ := (metricScalarAt P.limit.metric q0 - C2) / 2
     have heta : 0 < eta := by dsimp only [eta]; linarith [hscalar q0 hq0]
-    obtain ⟨i0, hi0⟩ := KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
+    obtain ⟨i0, hi0⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
       P.convergence.metrics hcanonical K hK eta heta
     filter_upwards [Filter.eventually_ge_atTop i0] with i hi
     refine ⟨(hi0 i hi).1, fun q hq beta C1 W => ?_⟩

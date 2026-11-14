@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Clas
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
@@ -32,7 +34,7 @@ theorem IsLipschitzLoop.postcompose (g : SmoothRiemannianMetric I P)
     simpa only [ENNReal.coe_mul, mul_assoc] using
       mul_le_mul' (le_refl (L : ℝ≥0∞)) (hV x y))
 
-def LipschitzDisk.postcompose (g : SmoothRiemannianMetric I P)
+def _root_.DifferentialGeometry.Geometry.Measure.LipschitzDisk.postcompose (g : SmoothRiemannianMetric I P)
     (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
     (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
       (L : ℝ≥0∞) * riemannianEDistOf g x y)
@@ -45,7 +47,7 @@ def LipschitzDisk.postcompose (g : SmoothRiemannianMetric I P)
       simpa only [ENNReal.coe_mul, mul_assoc] using
         mul_le_mul' (le_refl (L : ℝ≥0∞)) (hV z w))
 
-def DiskCompetitor.postcompose (g : SmoothRiemannianMetric I P)
+def _root_.DifferentialGeometry.Geometry.Measure.DiskCompetitor.postcompose (g : SmoothRiemannianMetric I P)
     (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
     (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
       (L : ℝ≥0∞) * riemannianEDistOf g x y)
@@ -150,7 +152,7 @@ theorem leastArea_postcompose_le (g : SmoothRiemannianMetric I P)
           (L : ℝ) ^ 2 * diskArea g u.1.map := by
     exact (leastArea_le_competitor h (f.comp γ) (hctr.postcompose f)
       (IsLipschitzLoop.postcompose g h f L hf γ hlip)
-      (DiskCompetitor.postcompose g h f L hf γ u)).trans
+      (DifferentialGeometry.Geometry.Measure.DiskCompetitor.postcompose g h f L hf γ u)).trans
         (diskArea_lipschitz_comp g h f L hf u.1)
   by_cases hzero : (L : ℝ) = 0
   · obtain ⟨u⟩ := rfs_disk_competitor_exists g γ hctr hlip

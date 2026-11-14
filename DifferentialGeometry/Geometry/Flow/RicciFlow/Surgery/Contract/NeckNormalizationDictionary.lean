@@ -26,13 +26,14 @@ import all Mathlib.Tactic.Ring.Common
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

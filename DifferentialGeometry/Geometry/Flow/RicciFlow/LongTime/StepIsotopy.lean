@@ -6,11 +6,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness
 open Set TopologicalSpace Filter
 open Manifold
 open scoped Manifold ContDiff Topology

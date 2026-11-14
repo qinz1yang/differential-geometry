@@ -11,6 +11,10 @@ public import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.LongTime
+
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +23,6 @@ open Set Function Bundle Filter Metric
 
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
-open DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
 
@@ -159,7 +162,7 @@ theorem quasi_isometry (A : CkAtlas 𝓘(ℝ, E) M) {D2 : Set M} (hD2 : IsCompac
   have hAsum0 : 0 ≤ Asum := Finset.sum_nonneg (fun j _ => (hm j).le.trans (hmA j))
   obtain ⟨ε0, hε0, hε0le⟩ := exists_pos_forall_le_fin A.n e he
   obtain ⟨δ, hδ, hleb⟩ := lebesgue_riemannian (I := 𝓘(ℝ, E)) hD2 (fun i => A.isOpen_U i)
-    (by simpa [CkAtlas.cover] using hD2A)
+    (by simpa [DifferentialGeometry.Geometry.Riemannian.Exponential.CkAtlas.cover] using hD2A)
   obtain ⟨δ0, hδ0, hδ0le⟩ : ∃ δ0 : ℝ, 0 < δ0 ∧ ENNReal.ofReal δ0 ≤ δ := by
     rcases eq_top_or_lt_top δ with h | h
     · exact ⟨1, one_pos, by simp [h]⟩

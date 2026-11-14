@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Extinction.Width
@@ -33,7 +35,7 @@ theorem exists_spanning_disk_of_postcomposeDiffeomorph
     simp only [Diffeomorph.symm_apply_apply, one_mul, le_refl]
   let w : DiskCompetitor (Diffeomorph.pullbackMetricCross g Φ.symm)
       ((⟨Φ, Φ.continuous⟩ : C(Q, A)).comp gamma) :=
-    DiskCompetitor.postcompose g _ ⟨Φ, Φ.continuous⟩ 1 hf gamma ⟨v, htrace⟩
+    DifferentialGeometry.Geometry.Measure.DiskCompetitor.postcompose g _ ⟨Φ, Φ.continuous⟩ 1 hf gamma ⟨v, htrace⟩
   refine ⟨w, fun z => rfl, mem_spanningDiskCompetitors_of_diskCompetitor _ _ w, ?_⟩
   rw [diskArea_pullbackMetricCross]
   congr 1

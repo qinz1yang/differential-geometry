@@ -7,12 +7,13 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatur
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology
 

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalTo
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -14,7 +16,7 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

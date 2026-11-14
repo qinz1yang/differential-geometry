@@ -8,6 +8,8 @@ public import DifferentialGeometry.Analysis.ODE.Comparison.WeightedComparison
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.Geometry.Connection
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature

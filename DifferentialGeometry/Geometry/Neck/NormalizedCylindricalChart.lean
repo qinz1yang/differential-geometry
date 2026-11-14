@@ -55,12 +55,13 @@ public import DifferentialGeometry.Geometry.Neck.Chart
 
 noncomputable section
 
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.StandardCap
+
 open Set Bundle Manifold Function
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
 open scoped EuclideanSpace
 

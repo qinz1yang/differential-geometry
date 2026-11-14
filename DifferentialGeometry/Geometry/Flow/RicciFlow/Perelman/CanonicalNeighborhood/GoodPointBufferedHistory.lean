@@ -6,13 +6,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 open Set
 open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted

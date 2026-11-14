@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSm
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Filter Topology DifferentialGeometry
 open scoped Manifold ContDiff Topology NNReal ENNReal
 

@@ -9,6 +9,8 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
@@ -57,8 +59,8 @@ theorem SmoothDisk.exists_lipschitz_postcompose_diffeomorph
       w.map = (⟨fun x => Phi x, Phi.continuous⟩ : C(Q, Q)).comp u.map := by
   obtain ⟨L, hL⟩ := exists_edistOf_diffeomorph_le g Phi
   obtain ⟨ulip, hulip⟩ := u.exists_lipschitz g
-  refine ⟨LipschitzDisk.postcompose g g ⟨fun x => Phi x, Phi.continuous⟩ L hL ulip, ?_⟩
-  simp only [LipschitzDisk.postcompose]
+  refine ⟨DifferentialGeometry.Geometry.Measure.LipschitzDisk.postcompose g g ⟨fun x => Phi x, Phi.continuous⟩ L hL ulip, ?_⟩
+  simp only [DifferentialGeometry.Geometry.Measure.LipschitzDisk.postcompose]
   rw [hulip]
 
 variable {D : RealTimeInterval} {a b : ℝ}
@@ -87,7 +89,7 @@ theorem loopFamilyLeastArea_transportedArea_le
   obtain ⟨ulip, hulip⟩ := u.exists_lipschitz (W.family.metric t)
   let f : C(Q, Q) := ⟨fun x => Phi t x, (Phi t).continuous⟩
   let w : LipschitzDisk (W.family.metric t) :=
-    LipschitzDisk.postcompose (W.family.metric t) (W.family.metric t) f L hL ulip
+    DifferentialGeometry.Geometry.Measure.LipschitzDisk.postcompose (W.family.metric t) (W.family.metric t) f L hL ulip
   have htracew : ∀ theta, w.map (diskBoundary theta) = γt.toContinuousLoop (sigma.map theta) := by
     intro theta
     have hu : ulip.map (diskBoundary theta) = u.map (diskBoundary theta) := by rw [hulip]
@@ -245,7 +247,7 @@ theorem rfs_plateau_upper_comparison_of_smoothDiskDensity_and_transportedAreaDer
           Tendsto (fun j => diskArea (W.family.metric t₀) (w j).map) atTop
             (𝓝 (diskArea (W.family.metric t₀) v.1.map)))
     (hintDensity : IntegrableOn
-      (diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀))
+      (DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀))
       (Metric.closedBall (0 : ℂ) 1))
     (hintFlux : IntervalIntegrable
       (u.boundaryFluxDensity (W.family.metric t₀)
@@ -253,15 +255,15 @@ theorem rfs_plateau_upper_comparison_of_smoothDiskDensity_and_transportedAreaDer
     (hderiv : HasDerivWithinAt (u.transportedArea W.family.metric Phi)
       ((1 / 2 : ℝ) *
         (∫ z in Metric.closedBall (0 : ℂ) 1,
-          diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z) -
+          DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z) -
         u.boundaryFlux (W.family.metric t₀) (u.isotopyVelocity Phi (Icc a b) t₀ hid))
       (Icc a b) t₀) :
     let V := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension metricTerm z) -
+      (∫ z in Metric.closedBall (0 : ℂ) 1, DifferentialGeometry.Geometry.Measure.diskExtension metricTerm z) -
         u.boundaryFlux (W.family.metric t₀) V
-    IntegrableOn (diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
+    IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryFluxDensity (W.family.metric t₀) V) volume 0 1 ∧
       (∀ t ∈ Icc a b,
         loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t ≤
@@ -301,7 +303,7 @@ def SmoothDisk.const (q : Q) : SmoothDisk (I := I) (Q := Q) where
     isOpen_domain := isOpen_univ
     mem_domain := Set.mem_univ z
     smooth := contMDiffOn_const
-    agrees := fun w hw => by simp [diskExtension, hw.2] }⟩
+    agrees := fun w hw => by simp [DifferentialGeometry.Geometry.Measure.diskExtension, hw.2] }⟩
 
 omit [FiniteDimensional ℝ E] hBoundary hT2 hCompact hSigma in
 theorem exists_smoothDiskApproximation_of_trace

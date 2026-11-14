@@ -23,8 +23,10 @@ import all Mathlib.Topology.VectorBundle.Constructions
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman
+
 open Set Filter Bundle Manifold
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
@@ -117,7 +119,6 @@ noncomputable section
 
 open Set Bundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

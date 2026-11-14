@@ -7,12 +7,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold Bundle
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent

@@ -10,6 +10,8 @@ public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Metric
+
 set_option autoImplicit false
 
 noncomputable section

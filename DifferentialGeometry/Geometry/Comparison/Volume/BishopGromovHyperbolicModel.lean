@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CurvatureRadius
 
 @[expose] public section
 
+
 set_option autoImplicit false
 
 noncomputable section
@@ -14,7 +15,6 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Hyperbolic
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal NNReal Manifold Topology
-open DifferentialGeometry.RicciFlow.LongTime
 universe u
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

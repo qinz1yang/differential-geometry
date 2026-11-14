@@ -4,13 +4,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixB
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

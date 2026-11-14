@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

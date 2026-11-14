@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 

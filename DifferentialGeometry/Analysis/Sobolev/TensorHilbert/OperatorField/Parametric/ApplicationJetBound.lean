@@ -43,6 +43,8 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Sobolev
@@ -59,7 +61,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure

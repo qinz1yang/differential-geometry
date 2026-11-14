@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Parabolic.HigherCurvatureContraction
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Heat DifferentialGeometry.Analysis.Parabolic DifferentialGeometry.Geometry.Connection
+
 set_option autoImplicit false
 
 noncomputable section

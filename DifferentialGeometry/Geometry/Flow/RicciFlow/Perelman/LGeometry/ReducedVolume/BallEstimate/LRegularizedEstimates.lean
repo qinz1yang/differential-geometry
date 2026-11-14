@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsin
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +22,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
-open DifferentialGeometry.CheegerGromovCompactness
 
 universe u uE uH
 

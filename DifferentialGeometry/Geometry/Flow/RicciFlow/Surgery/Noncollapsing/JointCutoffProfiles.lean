@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Geom
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Order
+
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Surgery

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficien
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -26,7 +28,7 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)

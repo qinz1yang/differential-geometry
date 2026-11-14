@@ -6,13 +6,15 @@ public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanRegularity
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse

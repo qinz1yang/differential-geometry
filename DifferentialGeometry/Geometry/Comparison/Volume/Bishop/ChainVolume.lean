@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcoreVolume
 
 @[expose] public section
 
+
+open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
 set_option autoImplicit false
 
 noncomputable section
@@ -14,7 +17,6 @@ open scoped ContDiff ENNReal Manifold
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

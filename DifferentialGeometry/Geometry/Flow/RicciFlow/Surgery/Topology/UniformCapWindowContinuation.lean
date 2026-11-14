@@ -7,6 +7,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +22,6 @@ universe u
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 namespace RetainedCoreHistory
 

@@ -5,12 +5,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedEven
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime

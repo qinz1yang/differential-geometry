@@ -28,13 +28,15 @@ import all Mathlib.Tactic.Ring.Common
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 

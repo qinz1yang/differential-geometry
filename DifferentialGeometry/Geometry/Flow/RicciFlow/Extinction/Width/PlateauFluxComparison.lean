@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
@@ -142,12 +144,12 @@ theorem SmoothDisk.hasDerivAt_transportedArea_metricFamily
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × Q => Φ p.1 p.2) (T ×ˢ univ))
     (hΦt : Φ t₀ = Diffeomorph.refl I Q ∞)
     {J : Set ℝ} (hJ : J ∈ 𝓝 t₀) (hconf : u.IsConformal (G t₀)) :
-    IntegrableOn (diskExtension (u.metricVariationDensity
+    IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity
         (fun r => Diffeomorph.pullbackMetric (G r) (Φ r)) J t₀))
         (Metric.closedBall (0 : ℂ) 1) ∧
       HasDerivAt (fun t => u.transportedArea G Φ t)
         ((1 / 2) * ∫ z in Metric.closedBall (0 : ℂ) 1,
-          diskExtension (u.metricVariationDensity
+          DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity
             (fun r => Diffeomorph.pullbackMetric (G r) (Φ r)) J t₀) z) t₀ := by
   obtain ⟨r, _hr, hball⟩ := Metric.mem_nhds_iff.mp (inter_mem (hT.mem_nhds hTt) ht₀)
   have hi : t₀ ∈ Set.Ioo (t₀ - r) (t₀ + r) := ⟨by linarith, by linarith⟩

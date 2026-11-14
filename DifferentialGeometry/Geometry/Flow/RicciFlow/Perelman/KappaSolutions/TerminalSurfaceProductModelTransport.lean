@@ -6,6 +6,10 @@ public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct
+
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 set_option autoImplicit false
 
 noncomputable section
@@ -89,7 +93,7 @@ private theorem flatModelMetric_inner_mul (s a c : ℝ) :
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [T2Space N] [SigmaCompactSpace N]
   [ConnectedSpace N] [Nonempty N] in
-theorem TerminalSurfaceProduct.pullbackMetricCross_Phi [Inhabited N]
+theorem _root_.DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.pullbackMetricCross_Phi [Inhabited N]
     {g : SmoothRiemannianMetric I N} (P : TerminalSurfaceProduct (I := I) g) :
     Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g) P.Phi =
       P.h.prod (flatModelMetric ℝ) := by
@@ -121,7 +125,7 @@ theorem TerminalSurfaceProduct.pullbackMetricCross_Phi [Inhabited N]
 
 omit [CompleteSpace F] [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace N]
   [ConnectedSpace N] in
-theorem TerminalSurfaceProduct.pullbackMetricCross_Phi_transContinuousLinearEquiv
+theorem _root_.DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.pullbackMetricCross_Phi_transContinuousLinearEquiv
     {g : SmoothRiemannianMetric I N} (P : TerminalSurfaceProduct (I := I) g)
     (e : E ≃L[ℝ] F) :
     Diffeomorph.pullbackMetricCross
@@ -135,7 +139,7 @@ theorem TerminalSurfaceProduct.pullbackMetricCross_Phi_transContinuousLinearEqui
     SmoothRiemannianMetric.pullback_transContinuousLinearEquiv,
     P.pullbackMetricCross_Phi]
 
-def TerminalSurfaceProduct.transContinuousLinearEquiv
+def _root_.DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.transContinuousLinearEquiv
     {g : SmoothRiemannianMetric I N} (P : TerminalSurfaceProduct (I := I) g)
     (e : E ≃L[ℝ] F) :
     TerminalSurfaceProduct (I := I.transContinuousLinearEquiv e)
@@ -170,7 +174,7 @@ def TerminalSurfaceProduct.transContinuousLinearEquiv
 
 omit [CompleteSpace E] [CompleteSpace F] [FiniteDimensional ℝ E] [I.Boundaryless]
   [SigmaCompactSpace N] [ConnectedSpace N] in
-theorem TerminalSurfaceProduct.pullbackMetricCross_Phi_transContinuousLinearEquiv_symm
+theorem _root_.DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.pullbackMetricCross_Phi_transContinuousLinearEquiv_symm
     {g : SmoothRiemannianMetric I N} (e : E ≃L[ℝ] F)
     (P : TerminalSurfaceProduct (I := I.transContinuousLinearEquiv e)
       (g.transContinuousLinearEquiv e)) :
@@ -182,7 +186,7 @@ theorem TerminalSurfaceProduct.pullbackMetricCross_Phi_transContinuousLinearEqui
     liftedMetric_transContinuousLinearEquiv_symm,
     P.pullbackMetricCross_Phi]
 
-def TerminalSurfaceProduct.ofTransContinuousLinearEquiv
+def _root_.DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.ofTransContinuousLinearEquiv
     {g : SmoothRiemannianMetric I N} (e : E ≃L[ℝ] F)
     (P : TerminalSurfaceProduct (I := I.transContinuousLinearEquiv e)
       (g.transContinuousLinearEquiv e)) :

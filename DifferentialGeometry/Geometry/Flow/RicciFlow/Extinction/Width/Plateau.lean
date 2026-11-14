@@ -10,6 +10,10 @@ public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure.LipschitzAnnulus DifferentialGeometry.Geometry.Measure.LipschitzDisk
+
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology NNReal ENNReal
 open DifferentialGeometry.Geometry.Curvature

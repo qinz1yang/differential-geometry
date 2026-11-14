@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 @[expose] public section
 
 section
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter
@@ -90,7 +92,6 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 

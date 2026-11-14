@@ -11,6 +11,10 @@ import all Mathlib.Analysis.Normed.Group.Real
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Extinction.Families
+
+open DifferentialGeometry.Analysis.ODE
+
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +23,6 @@ open scoped Manifold
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 

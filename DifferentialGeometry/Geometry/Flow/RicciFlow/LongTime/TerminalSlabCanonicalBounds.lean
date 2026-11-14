@@ -6,13 +6,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalEven
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse

@@ -7,6 +7,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +21,6 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff NNReal ENNReal Topology
 

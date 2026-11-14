@@ -11,14 +11,15 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Analysis.ODE
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 

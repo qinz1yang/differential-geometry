@@ -9,12 +9,13 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependen
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Pullback
+
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Connection

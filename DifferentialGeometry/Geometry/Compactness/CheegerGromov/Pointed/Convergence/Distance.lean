@@ -51,7 +51,7 @@ theorem eventually_riemannianEDistOf_map_lt_of_metric_convergence
         ∀ z ∈ K, ∀ v : TangentSpace I z,
           ‖mfderiv I I (F.map k) z v‖ₑ ≤ ENNReal.ofReal B * ‖v‖ₑ := by
     intro K hK B hB
-    obtain ⟨N, hN⟩ := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
+    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
       C href K hK (B ^ 2 - 1) (by nlinarith)
     filter_upwards [eventually_ge_atTop N] with k hk
     refine ⟨?_, ?_⟩
@@ -125,7 +125,7 @@ theorem PointedRiemannianConvergenceMaps.exists_precompact_neighborhood_with_ima
         simp only [hv, map_zero, mul_zero, le_refl]
       · let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
         obtain ⟨N, hN⟩ :=
-          DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
+          DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
             C hreference _ hdcompact 3 (by norm_num)
         filter_upwards [eventually_ge_atTop N] with n hn
         refine ⟨(hN n hn).1, ?_⟩

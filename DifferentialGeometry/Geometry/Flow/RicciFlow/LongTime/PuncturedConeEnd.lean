@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cone
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -14,7 +16,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime

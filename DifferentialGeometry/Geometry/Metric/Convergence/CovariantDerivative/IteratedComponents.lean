@@ -9,8 +9,10 @@ public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedCompo
 
 @[expose] public section
 
+
+open DifferentialGeometry.Geometry.Connection
+
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -21,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness
 
 open scoped Manifold ContDiff BigOperators
 

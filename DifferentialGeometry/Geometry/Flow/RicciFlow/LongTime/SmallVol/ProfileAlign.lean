@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Ham
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
@@ -14,7 +16,6 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 

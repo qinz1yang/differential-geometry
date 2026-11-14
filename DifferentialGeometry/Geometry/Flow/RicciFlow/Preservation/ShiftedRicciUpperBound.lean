@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Nonnegat
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 set_option autoImplicit false
 
 noncomputable section
@@ -85,10 +87,10 @@ theorem ricciUpperBoundReact_add_smul_metric
       (tensor02OfRawAt_realizes (I := I) (M := M) (rawSym2 (I := I) (M := M) Ash) x
         (rawSym2_bilin (I := I) (M := M) hbilinSh)) hrealSh
   change ricciUpperBoundReact t g Ash x v v = ricciUpperBoundReact t g A x v v
-  rw [ricciUpperBoundReact, Tensor02ReactionAt.toRawSymm_eval_of_bilin
+  rw [ricciUpperBoundReact, DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_eval_of_bilin
       (I := I) (M := M) (fun _ g _ A => ricciUpperBoundReactAt (I := I) g A)
       t g Ash x hbilinSh,
-    Tensor02ReactionAt.toRawSymm_eval_of_bilin
+    DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_eval_of_bilin
       (I := I) (M := M) (fun _ g _ A => ricciUpperBoundReactAt (I := I) g A)
       t g A x hbilin]
   rw [hT]
@@ -407,7 +409,7 @@ theorem ricci_upper_bound_add_smul_metric_preserved
       TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M)
         (fun t : Real => S.base.metric t) (shiftSec S f)
         (fun _ x => (0 : TangentSpace I x)) (shiftReact f) T :=
-    TensorWeakMaximumPrincipleSectionCompactness.ofSmoothMetric (I := I) (M := M)
+    DifferentialGeometry.Analysis.Parabolic.TensorWeakMaximumPrincipleSectionCompactness.ofSmoothMetric (I := I) (M := M)
       (G := S.family) (S := shiftSec S f)
       (X := fun _ x => (0 : TangentSpace I x)) (N := shiftReact f) (T := T)
       hTsub hS.isSolution.smoothMetric

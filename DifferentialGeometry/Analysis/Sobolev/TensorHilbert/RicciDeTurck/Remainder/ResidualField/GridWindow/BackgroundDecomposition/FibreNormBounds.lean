@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoe
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.TensorMetric
   (coframeS coframeS_zero_eq_unitZeroSec exists_tangent_orthonormalBasis_with_norm_sum
     fiberNormSqComponent riemannianFiberNormSq riemannianFiberNormSq_add_le
@@ -28,7 +30,7 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck

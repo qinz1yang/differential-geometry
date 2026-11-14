@@ -25,13 +25,14 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Manifold TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Comparison
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Function Bundle DifferentialGeometry.Topology.ThreeManifold

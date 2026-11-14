@@ -64,7 +64,7 @@ theorem metricDifference_c2_holder_half_uniform_bound
                 α (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx)) := by
   classical
   obtain ⟨Cjet, hCjet, hjet⟩ :=
-    DifferentialGeometry.RicciFlow.metricDifference_chart_derivative_uniform_bound
+    DifferentialGeometry.Analysis.Sobolev.metricDifference_chart_derivative_uniform_bound
       (I := I) (M := M) gBase gSeq B hbdd
   let Cα : ℝ≥0 := max (2 * ⟨Cjet, hCjet⟩) ⟨Cjet, hCjet⟩
   refine ⟨Cjet, hCjet, Cα, ?_⟩

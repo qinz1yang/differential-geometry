@@ -255,7 +255,7 @@ theorem sliceLocalCompactness (M : ℕ → Type u) [∀ n, TopologicalSpace (M n
       (F'.partialDiffeomorph k).toPartialEquiv.right_inv hwt⟩
   · intro K hK ε hε
     obtain ⟨k0, hk0⟩ :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains C hdomain K hK ε hε
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains C hdomain K hK ε hε
     refine eventually_atTop.mpr ⟨k0, fun k hk x hx => ?_⟩
     have h := (hk0 k hk).2 x hx
     change |metricScalarAt (scaleMetric (Q (f k)) (hQ (f k)) (g (f k))) (F'.map k x) -

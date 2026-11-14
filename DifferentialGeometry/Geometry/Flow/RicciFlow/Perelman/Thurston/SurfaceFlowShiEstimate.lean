@@ -5,12 +5,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow
 open Set
 open scoped Manifold ContDiff
 

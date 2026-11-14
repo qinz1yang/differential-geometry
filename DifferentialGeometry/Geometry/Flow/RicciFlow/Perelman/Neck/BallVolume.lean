@@ -7,13 +7,15 @@ public import DifferentialGeometry.Geometry.Neck.BallVolume
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.CheegerGromovCompactness
+
 open Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u

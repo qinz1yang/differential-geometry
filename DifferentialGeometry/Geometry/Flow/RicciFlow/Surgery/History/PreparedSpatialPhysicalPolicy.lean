@@ -15,14 +15,15 @@ public import DifferentialGeometry.Topology.Sequences.DiagonalSubsequence
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Surgery

@@ -6,11 +6,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 
 open Set Bundle Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman

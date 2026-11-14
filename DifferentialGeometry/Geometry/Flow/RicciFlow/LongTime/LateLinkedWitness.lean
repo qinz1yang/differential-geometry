@@ -4,15 +4,15 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProf
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.CheegerGromovCompactness
 open Set
 open scoped Manifold ContDiff ENNReal NNReal
 open scoped EuclideanSpace

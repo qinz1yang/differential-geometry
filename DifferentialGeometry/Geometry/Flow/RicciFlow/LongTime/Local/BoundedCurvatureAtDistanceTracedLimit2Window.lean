@@ -342,7 +342,7 @@ theorem
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hcanonicalDomain, hradial, hcompact, hcapture,
       hmetric⟩ := hconv
   have hscalarOne : metricScalarAt P.metric P.basepoint = 1 :=
-    Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n
         change metricScalarAt (scaleMetric

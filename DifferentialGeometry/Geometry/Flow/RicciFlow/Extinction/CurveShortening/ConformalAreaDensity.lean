@@ -9,6 +9,8 @@ section
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
@@ -22,15 +24,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [IsManifold 𝓘(ℝ, E) ∞ Q] in
 theorem SmoothDiskExtension.eqOn_diskExtension {u : C(Disk, Q)} {U : ℂ → Q}
     (hU : SmoothDiskExtension (E := E) u U) :
-    EqOn (diskExtension u) U (Metric.closedBall (0 : ℂ) 1) := fun w hw =>
-  (diskExtension_coe u ⟨w, hw⟩).trans (hU.1 ⟨w, hw⟩).symm
+    EqOn (DifferentialGeometry.Geometry.Measure.diskExtension u) U (Metric.closedBall (0 : ℂ) 1) := fun w hw =>
+  (DifferentialGeometry.Geometry.Measure.diskExtension_coe u ⟨w, hw⟩).trans (hU.1 ⟨w, hw⟩).symm
 
 theorem diskJacobian_eq_diskExtension_conformalFactor (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) {U : ℂ → Q}
     (hU : SmoothDiskExtension (E := E) u.map U)
     (hball : ∀ z ∈ Metric.ball (0 : ℂ) 1, DiskMapConformalAt g U z) {z : ℂ}
     (hz : z ∈ Metric.ball (0 : ℂ) 1) :
-    diskJacobian g u.map z = diskExtension (u.conformalFactor g) z := by
+    diskJacobian g u.map z = DifferentialGeometry.Geometry.Measure.diskExtension (u.conformalFactor g) z := by
   have hzcb : z ∈ Metric.closedBall (0 : ℂ) 1 := Metric.ball_subset_closedBall hz
   have h1 : diskJacobian g u.map z =
       parametricJacobian g U (Metric.closedBall (0 : ℂ) 1) z := by
@@ -42,14 +44,14 @@ theorem diskJacobian_eq_diskExtension_conformalFactor (u : SmoothDisk (I := 𝓘
     _ = diskMapConformalCoefficient g U z := (hball z hz).coefficient_eq_energy.symm
     _ = u.conformalFactor g ⟨z, hzcb⟩ :=
         (SmoothDisk.conformalFactor_eq_diskMapConformalCoefficient u g hU ⟨z, hzcb⟩).symm
-    _ = diskExtension (u.conformalFactor g) z :=
-        (diskExtension_coe (u.conformalFactor g) ⟨z, hzcb⟩).symm
+    _ = DifferentialGeometry.Geometry.Measure.diskExtension (u.conformalFactor g) z :=
+        (DifferentialGeometry.Geometry.Measure.diskExtension_coe (u.conformalFactor g) ⟨z, hzcb⟩).symm
 
 theorem diskExtension_conformalFactor_ae_eq_riemannianAreaDensity
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U)
     (hball : ∀ z ∈ Metric.ball (0 : ℂ) 1, DiskMapConformalAt g U z) :
-    (fun z => diskExtension (u.conformalFactor g) z) =ᵐ[volume.restrict
+    (fun z => DifferentialGeometry.Geometry.Measure.diskExtension (u.conformalFactor g) z) =ᵐ[volume.restrict
       (Metric.closedBall (0 : ℂ) 1)] fun z => riemannianAreaDensity g U z := by
   filter_upwards [ae_disk_interior] with z hz
   refine (diskJacobian_eq_diskExtension_conformalFactor u g hU hball hz).symm.trans ?_
@@ -61,7 +63,7 @@ theorem integrableOn_diskExtension_conformalFactor (u : SmoothDisk (I := 𝓘(�
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) {U : ℂ → Q}
     (hU : SmoothDiskExtension (E := E) u.map U)
     (hball : ∀ z ∈ Metric.ball (0 : ℂ) 1, DiskMapConformalAt g U z) :
-    IntegrableOn (diskExtension (u.conformalFactor g)) (Metric.closedBall (0 : ℂ) 1) := by
+    IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension (u.conformalFactor g)) (Metric.closedBall (0 : ℂ) 1) := by
   obtain ⟨heq, N, hN, hDN, hUN⟩ := hU
   refine (integrableOn_riemannianAreaDensity_of_contMDiffOn g hN (hUN.of_le (by norm_num))
     (isCompact_closedBall (0 : ℂ) 1) hDN).congr_fun_ae ?_
@@ -73,7 +75,7 @@ theorem integral_diskExtension_conformalFactor_eq_diskArea
     {U : ℂ → Q}
     (hU : SmoothDiskExtension (E := E) u.map U)
     (hball : ∀ z ∈ Metric.ball (0 : ℂ) 1, DiskMapConformalAt g U z) :
-    (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension (u.conformalFactor g) z) =
+    (∫ z in Metric.closedBall (0 : ℂ) 1, DifferentialGeometry.Geometry.Measure.diskExtension (u.conformalFactor g) z) =
       diskArea g u.map := by
   rw [diskArea]
   refine (integral_congr_ae ?_).symm
@@ -112,12 +114,12 @@ theorem SmoothDisk.transportedAreaVariation_le_of_isConformal_isHarmonic
         (u.boundaryNormalVelocityError (F.metric t) gamma sigma htrace V x)
         (u.boundaryNormalVelocityError (F.metric t) gamma sigma htrace V x)) *
         u.boundarySpeed (F.metric t) x) volume (0 : ℝ) 1)
-    (hintScalar : IntegrableOn (diskExtension (fun z : Disk =>
+    (hintScalar : IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension (fun z : Disk =>
       metricScalarAt (I := 𝓘(ℝ, E)) (F.metric t) (u.map z) *
         u.conformalFactor (F.metric t) z)) (Metric.closedBall (0 : ℂ) 1))
     (hbdd : BddBelow (Set.range (F.scalar t))) :
     (1 / 2 : ℝ) * (∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity F.metric J t) z) -
+        DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity F.metric J t) z) -
         u.boundaryFlux (F.metric t) V ≤
       -2 * Real.pi -
         CurveShortening.scalarMinimum F t * diskArea (F.metric t) u.map / 2 +
@@ -182,12 +184,12 @@ theorem SmoothDisk.transportedAreaVariation_le_of_isConformal_isHarmonic_of_uniq
         (u.boundaryNormalVelocityError (F.metric t) gamma sigma htrace V x)
         (u.boundaryNormalVelocityError (F.metric t) gamma sigma htrace V x)) *
         u.boundarySpeed (F.metric t) x) volume (0 : ℝ) 1)
-    (hintScalar : IntegrableOn (diskExtension (fun z : Disk =>
+    (hintScalar : IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension (fun z : Disk =>
       metricScalarAt (I := 𝓘(ℝ, E)) (F.metric t) (u.map z) *
         u.conformalFactor (F.metric t) z)) (Metric.closedBall (0 : ℂ) 1))
     (hbdd : BddBelow (Set.range (F.scalar t))) :
     (1 / 2 : ℝ) * (∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity F.metric J t) z) -
+        DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity F.metric J t) z) -
         u.boundaryFlux (F.metric t) V ≤
       -2 * Real.pi -
         CurveShortening.scalarMinimum F t * diskArea (F.metric t) u.map / 2 +

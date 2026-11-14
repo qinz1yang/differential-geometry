@@ -4,13 +4,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCore
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -134,7 +135,6 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped NNReal
 
 theorem hn_dominated (Γ : ClosedBirthConstants) :

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgree
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -14,7 +16,6 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

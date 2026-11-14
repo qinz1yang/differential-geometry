@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 
 @[expose] public section
 
+
 namespace ModelWithCorners
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]

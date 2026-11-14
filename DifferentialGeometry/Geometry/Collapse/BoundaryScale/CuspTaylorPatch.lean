@@ -251,7 +251,7 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
     have hinj : Injective (fderiv ℝ φ y₀) := by
       exact hme ▸ e.immersion p hp
     exact ⟨((fderiv ℝ φ y₀).toLinearMap.linearEquivOfInjective hinj
-      RicciFlow.LongTime.finrank_cusp).toContinuousLinearEquiv, rfl⟩
+      DifferentialGeometry.Geometry.Collapse.finrank_cusp).toContinuousLinearEquiv, rfl⟩
   have hy₀V : y₀ ∈ V := by
     refine ⟨⟨c'.map_source hpc', ?_⟩, ?_⟩
     · change ψ y₀ ∈ d'.target

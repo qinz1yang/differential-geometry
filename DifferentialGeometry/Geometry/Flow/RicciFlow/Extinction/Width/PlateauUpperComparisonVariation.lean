@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVa
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
@@ -39,14 +41,14 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
     (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
       (univ ×ˢ T))
     (hid : ∀ q, Phi t₀ q = q) :
-    IntegrableOn (diskExtension (u.metricVariationDensity g T t₀))
+    IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity g T t₀))
         (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryFluxDensity (g t₀) (u.isotopyVelocity Phi T t₀ hid))
         volume 0 1 ∧
       HasDerivAt (u.transportedArea g Phi)
         ((1 / 2 : ℝ) *
           (∫ z in Metric.closedBall (0 : ℂ) 1,
-            diskExtension (u.metricVariationDensity g T t₀) z) -
+            DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity g T t₀) z) -
           u.boundaryFlux (g t₀) (u.isotopyVelocity Phi T t₀ hid)) t₀ := by
   obtain ⟨hintDensity, hderivMetric⟩ :=
     SmoothDisk.hasDerivAt_diskArea_metricFamily (I := I) (Q := Q) (hG := hG) c u g T ht₀
@@ -79,15 +81,15 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
     SmoothDisk.isHarmonic_comp_diffeomorph φ (g t₀) u hharm
   have hharm' : ∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapTension (g' t₀) U' z = 0 := by
     intro z hz
-    have h1 : (diskMapTension (g' t₀) (diskExtension (SmoothDisk.compDiffeomorph φ u).map) z : E)
+    have h1 : (diskMapTension (g' t₀) (DifferentialGeometry.Geometry.Measure.diskExtension (SmoothDisk.compDiffeomorph φ u).map) z : E)
         = 0 :=
       SmoothDisk.diskMapTension_eq_zero_of_isHarmonic_interior
         (SmoothDisk.compDiffeomorph φ u) (g' t₀) hwharm hz
     have hmem : Metric.closedBall (0 : ℂ) 1 ∈ 𝓝 z :=
       Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall
-    have hgerm : (diskExtension (SmoothDisk.compDiffeomorph φ u).map) =ᶠ[𝓝 z] U' := by
+    have hgerm : (DifferentialGeometry.Geometry.Measure.diskExtension (SmoothDisk.compDiffeomorph φ u).map) =ᶠ[𝓝 z] U' := by
       filter_upwards [hmem] with w hw'
-      rw [diskExtension_coe _ ⟨w, hw'⟩]
+      rw [DifferentialGeometry.Geometry.Measure.diskExtension_coe _ ⟨w, hw'⟩]
       exact (hu'eq ⟨w, hw'⟩).symm
     rw [← diskMapTension_congr_of_eventuallyEq (g' t₀) hgerm]
     exact h1
@@ -157,13 +159,13 @@ theorem SmoothDisk.hasDerivAt_transportedArea_isotopy_flux
       rw [φ.symm_apply_apply]]
   have hDensInt : (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapMetricVariationDensity g' t₀ U' z) =
       (1 / 2 : ℝ) * (∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity g T t₀) z) := by
+        DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity g T t₀) z) := by
     have ha : HasDerivAt (fun t => riemannianDiskArea (g' t) (⇑u'))
         (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapMetricVariationDensity g' t₀ U' z) t₀ :=
       (SmoothDiskExtension.hasDerivAt_area_metric (u := u') (U := U') hExt' hg' ht₀ hconf').2
     have hb : HasDerivAt (fun t => riemannianDiskArea (g' t) (⇑u'))
         ((1 / 2 : ℝ) * (∫ z in Metric.closedBall (0 : ℂ) 1,
-          diskExtension (u.metricVariationDensity g T t₀) z)) t₀ := by
+          DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity g T t₀) z)) t₀ := by
       rw [hfunFix]
       exact hderivMetric
     exact ha.unique hb
@@ -323,9 +325,9 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
     let V := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension metricTerm z) -
+      (∫ z in Metric.closedBall (0 : ℂ) 1, DifferentialGeometry.Geometry.Measure.diskExtension metricTerm z) -
         u.boundaryFlux (W.family.metric t₀) V
-    IntegrableOn (diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
+    IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryFluxDensity (W.family.metric t₀) V) volume 0 1 ∧
       (∀ t ∈ Icc a b,
         loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t ≤
@@ -364,13 +366,13 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
     ((W.smooth.coeff (u.map z) (u.differential z Complex.I) (u.differential z Complex.I)).contDiffAt
       hreg).differentiableAt (by simp)
   have hdensInt : (∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity W.family.metric (Ioo a b) t₀) z) =
+        DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Ioo a b) t₀) z) =
       ∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z := by
+        DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z := by
     refine setIntegral_congr_fun measurableSet_closedBall (fun z hz => ?_)
-    rw [show diskExtension (u.metricVariationDensity W.family.metric (Ioo a b) t₀) z =
+    rw [show DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Ioo a b) t₀) z =
         u.metricVariationDensity W.family.metric (Ioo a b) t₀ ⟨z, hz⟩ from dite_eq_left hz,
-      show diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z =
+      show DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z =
         u.metricVariationDensity W.family.metric (Icc a b) t₀ ⟨z, hz⟩ from dite_eq_left hz]
     simp only [SmoothDisk.metricVariationDensity]
     split_ifs with hpos
@@ -387,7 +389,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor
     exact hFluxIoo
   · have hb : HasDerivWithinAt (u.transportedArea W.family.metric Phi)
         ((1 / 2 : ℝ) * (∫ z in Metric.closedBall (0 : ℂ) 1,
-          diskExtension (u.metricVariationDensity W.family.metric (Ioo a b) t₀) z) -
+          DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Ioo a b) t₀) z) -
           u.boundaryFlux (W.family.metric t₀) (u.isotopyVelocity Phi (Ioo a b) t₀ hid))
         (Icc a b) t₀ := hDerivIoo.hasDerivWithinAt
     convert hb using 1
@@ -430,14 +432,14 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
     (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
       (univ ×ˢ (Icc a b)))
     (hid : ∀ q, Phi t₀ q = q) :
-    IntegrableOn (diskExtension (u.metricVariationDensity g (Icc a b) t₀))
+    IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity g (Icc a b) t₀))
         (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryFluxDensity (g t₀) (u.isotopyVelocity Phi (Icc a b) t₀ hid))
         volume 0 1 ∧
       HasDerivWithinAt (u.transportedArea g Phi)
         ((1 / 2 : ℝ) *
           (∫ z in Metric.closedBall (0 : ℂ) 1,
-            diskExtension (u.metricVariationDensity g (Icc a b) t₀) z) -
+            DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity g (Icc a b) t₀) z) -
           u.boundaryFlux (g t₀) (u.isotopyVelocity Phi (Icc a b) t₀ hid)) (Icc a b) t₀ := by
   have hab : a < b := lt_of_le_of_lt hT₀.1 hT₀.2
   have ht₀ : D.regular ∈ 𝓝 t₀ := D.regular_isOpen.mem_nhds (hreg ⟨hT₀.1, hT₀.2.le⟩)
@@ -472,15 +474,15 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
     SmoothDisk.isHarmonic_comp_diffeomorph φ (g t₀) u hharm
   have hharm' : ∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapTension (g' t₀) U' z = 0 := by
     intro z hz
-    have h1 : (diskMapTension (g' t₀) (diskExtension (SmoothDisk.compDiffeomorph φ u).map) z : E)
+    have h1 : (diskMapTension (g' t₀) (DifferentialGeometry.Geometry.Measure.diskExtension (SmoothDisk.compDiffeomorph φ u).map) z : E)
         = 0 :=
       SmoothDisk.diskMapTension_eq_zero_of_isHarmonic_interior
         (SmoothDisk.compDiffeomorph φ u) (g' t₀) hwharm hz
     have hmem : Metric.closedBall (0 : ℂ) 1 ∈ 𝓝 z :=
       Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall
-    have hgerm : (diskExtension (SmoothDisk.compDiffeomorph φ u).map) =ᶠ[𝓝 z] U' := by
+    have hgerm : (DifferentialGeometry.Geometry.Measure.diskExtension (SmoothDisk.compDiffeomorph φ u).map) =ᶠ[𝓝 z] U' := by
       filter_upwards [hmem] with w hw'
-      rw [diskExtension_coe _ ⟨w, hw'⟩]
+      rw [DifferentialGeometry.Geometry.Measure.diskExtension_coe _ ⟨w, hw'⟩]
       exact (hu'eq ⟨w, hw'⟩).symm
     rw [← diskMapTension_congr_of_eventuallyEq (g' t₀) hgerm]
     exact h1
@@ -550,13 +552,13 @@ theorem SmoothDisk.hasDerivWithinAt_transportedArea_isotopy_flux_on_Icc
       rw [φ.symm_apply_apply]]
   have hDensInt : (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapMetricVariationDensity g' t₀ U' z) =
       (1 / 2 : ℝ) * (∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity g (Icc a b) t₀) z) := by
+        DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity g (Icc a b) t₀) z) := by
     have ha : HasDerivAt (fun t => riemannianDiskArea (g' t) (⇑u'))
         (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapMetricVariationDensity g' t₀ U' z) t₀ :=
       (SmoothDiskExtension.hasDerivAt_area_metric (u := u') (U := U') hExt' hg' ht₀ hconf').2
     have hb : HasDerivAt (fun t => riemannianDiskArea (g' t) (⇑u'))
         ((1 / 2 : ℝ) * (∫ z in Metric.closedBall (0 : ℂ) 1,
-          diskExtension (u.metricVariationDensity g (Icc a b) t₀) z)) t₀ := by
+          DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity g (Icc a b) t₀) z)) t₀ := by
       rw [hfunFix]
       exact hderivMetric
     exact ha.unique hb

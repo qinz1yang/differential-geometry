@@ -157,11 +157,11 @@ theorem exists_pointed_buffered_ball_volume_le
            riemannianVolumeMeasure (I := I) (M := L.M) L.metric
              (riemannianBallOf L.metric L.basepoint r)) := by
   obtain ⟨hKcompact, kcap, hkcap⟩ :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_inverse_distance_control
+    DifferentialGeometry.CheegerGromovCompactness.exists_pointed_inverse_distance_control
       C hreference hcomplete s hs.le epsilon hepsilon
   let K := riemannianClosedBallOf L.metric L.basepoint ((1 + epsilon) * s)
   obtain ⟨kmetric, hkmetric⟩ :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
+    DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
       C hreference K hKcompact delta hdelta
   refine ⟨max kcap kmetric, ?_⟩
   intro k hk

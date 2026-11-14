@@ -6,13 +6,15 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comp
 @[expose] public section
 
 noncomputable section
+
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 namespace DifferentialGeometry.RicciFlow.Extinction.Width
 section Germ
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

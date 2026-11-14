@@ -36,7 +36,7 @@ theorem le_inv_sub_of_derivWithin_le_sq
     have : 2 * C * (0 + (b' - a)) ≤ 2 * C * (b - a) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     linarith
-  have hbar := DifferentialGeometry.RicciFlow.LongTime.backward_barrier
+  have hbar := DifferentialGeometry.Analysis.ODE.backward_barrier
     (f := f) (c := a) (b := b') (M := M) (C := C) (β := β) (σ0 := 0)
     hC hβ hβM le_rfl hden'
     (hcont.mono (Icc_subset_Icc_right hb'b.le))

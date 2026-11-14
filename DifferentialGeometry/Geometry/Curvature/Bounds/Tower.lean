@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

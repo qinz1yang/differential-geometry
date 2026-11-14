@@ -7,14 +7,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResi
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

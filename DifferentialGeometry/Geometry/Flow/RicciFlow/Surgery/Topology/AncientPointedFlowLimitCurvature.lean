@@ -26,8 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-open CanonicalNeighborhood.FiniteHorn
-  (curvatureOperator_nonnegative_of_metricCInf_admissible_pinching) in
+open DifferentialGeometry.CheegerGromovCompactness (curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference) in
 theorem curvatureOperator_nonnegative_of_local_pinching_limit
     {X : PointedRiemannianSeq.{u, uE, uH} I} {P : PointedRiemannianManifold.{u, uE, uH} I}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M} {h : ∀ k n, ℝ → SmoothRiemannianMetric I (W k n)}
@@ -82,7 +81,7 @@ theorem curvatureOperator_nonnegative_of_local_pinching_limit
     have h1 := hi t htn (φ n (ψ (i + i0)) (hi0 (i + i0) (by omega)).1 y)
     rw [curvatureOperatorLowerBoundAt_localPullMetric_iff, metricScalarAt_localPull]
     exact h1
-  have hnonneg := curvatureOperator_nonnegative_of_metricCInf_admissible_pinching seq
+  have hnonneg := DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference seq
     ((G t).restrictOpen (V n)) (P.metric.restrictOpen (V n)) hconvU hPhi
     (fun i => Q (f (ψ (i + i0)))) (fun i => (hi0 (i + i0) (by omega)).2)
     ((hQ.comp hfψ).comp (tendsto_add_atTop_nat i0)) hpinchU ⟨x, hxn⟩

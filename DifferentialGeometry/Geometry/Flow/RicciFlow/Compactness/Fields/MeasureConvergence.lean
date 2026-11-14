@@ -67,6 +67,8 @@ section
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter MeasureTheory Set _root_.Manifold
@@ -403,7 +405,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -470,7 +471,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 open Filter MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff CompactlySupported _root_.Topology ENNReal
 
 universe u uE uH

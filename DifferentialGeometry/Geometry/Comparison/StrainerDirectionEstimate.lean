@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Comparison.HingeLinearEstimate
 
 @[expose] public section
 
+
+open DifferentialGeometry.Geometry.Comparison
+
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +18,6 @@ open scoped Manifold ContDiff ENNReal InnerProductSpace
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.Geometry.Comparison
 

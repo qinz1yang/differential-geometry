@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteTriangl
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Comparison.Toponogov
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Filter Manifold Set

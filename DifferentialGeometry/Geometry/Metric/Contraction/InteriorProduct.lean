@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg riemannianFiberNormSq_zero)
 
@@ -24,7 +26,6 @@ open scoped ENNReal NNReal BigOperators Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Metric.Contraction
 
 open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral

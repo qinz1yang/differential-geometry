@@ -8,6 +8,7 @@ public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 section
 
 open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedVolume
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
 set_option autoImplicit false
 
 noncomputable section
@@ -154,7 +156,7 @@ theorem blowup_datum_R (N : ℝ) (hN : 1 ≤ N) :
     ENNReal.ofReal_le_ofReal (by linarith only [hr0])
   have hTT : ∀ p ∈ TT, a' < tm p ∧ 0 ≤ dd p ∧ dd p < 7 * r0 / 16 :=
     fun p hp => ⟨hp.1, ENNReal.toReal_nonneg, ENNReal.toReal_lt_of_lt_ofReal hp.2.2.2⟩
-  have hsel := exists_weighted_radial_selection TT T0 tm RR dd (a := a') (κ := (r0 ^ 2)⁻¹) (C := N) (B := N)
+  have hsel := DifferentialGeometry.Geometry.Curvature.exists_time_weighted_radial_selection TT T0 tm RR dd (a := a') (κ := (r0 ^ 2)⁻¹) (C := N) (B := N)
     (r := 7 * r0 / 16) (m := r0 / 16) hκ hN0 hN0 (by positivity)
     (fun p hp => ⟨hp.1, hp.2.1, hp.2.2.1, hp.2.2.2.trans_le
       (ENNReal.ofReal_le_ofReal (by linarith only [hr0]))⟩) hTT

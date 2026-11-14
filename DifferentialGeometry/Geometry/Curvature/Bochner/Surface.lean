@@ -117,7 +117,7 @@ private theorem surfaceSquares_bochner_pointwise
   let dimensionPositive : NeZero (Module.finrank Real E) := ⟨by rw [hdim]; decide⟩
   have hb := bochner_pointwise_half_grad_normSq_of_boundaryless (I := I) g f.contMDiff x
   rw [← surfaceEntropy_hessian_norm_eq_chart g f x,
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.ricciTensor_apply_of_finrank_two g hdim] at hb
+    DifferentialGeometry.Geometry.Curvature.ricciTensor_apply_of_finrank_two g hdim] at hb
   change (1 / 2 : Real) * ΔG (I := I) g
       ⟨normGradSqFun (I := I) g f, normGradSqFun_contMDiff g f.contMDiff⟩ x =
     normSq0S (I := I) g x 2 (hessTensorAt (I := I) g f x) +

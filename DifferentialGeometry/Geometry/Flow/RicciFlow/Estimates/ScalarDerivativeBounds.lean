@@ -57,6 +57,8 @@ import all Mathlib.Topology.Order.OrderClosed
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.Analysis.Calculus
+
 open Set Filter Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
@@ -220,7 +222,7 @@ theorem abs_derivWithin_scalar_le_of_terminal_curvature_jets
     simpa only [← curvNormSq_eq] using hc.eventually (Iio_mem_nhds hh)
   obtain ⟨c, hcb, hc⟩ := (mem_nhdsLE_iff_exists_Ioc_subset).mp ((hnear 0 hzero).and (hnear 2 hsecond))
   have hmax : max a c < b := max_lt hab hcb
-  apply Perelman.CanonicalNeighborhood.abs_derivWithin_Iic_le_of_interior_bound
+  apply DifferentialGeometry.Analysis.Calculus.abs_derivWithin_Iic_le_of_interior_bound
     (fun t => S.scalar t x) hmax (by positivity)
   · intro t ht
     exact (hS.scalarTime ht

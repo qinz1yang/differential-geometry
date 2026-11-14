@@ -57,7 +57,7 @@ theorem exists_eventually_scalar_bound_on_ball_of_pointed_convergence
     rw [← heq]
     exact M.converges _ hK 0
   obtain ⟨B, _, hB⟩ :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_scalar_bound_on_compact
+    DifferentialGeometry.CheegerGromovCompactness.exists_pointed_scalar_bound_on_compact
       M hcanonical _ hK
   refine ⟨B, ?_⟩
   filter_upwards [pointed_metric_eventually_inverse_ball_capture L.basepoint hR.le hfactor

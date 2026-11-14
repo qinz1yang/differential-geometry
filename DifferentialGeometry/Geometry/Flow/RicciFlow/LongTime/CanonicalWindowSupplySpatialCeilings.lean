@@ -8,12 +8,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixDeriva
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

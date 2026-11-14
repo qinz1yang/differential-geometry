@@ -86,7 +86,7 @@ private theorem surfaceProduct_curvature_fst
     exact Prod.eta (v a)
   exact (congrArg (fun w : Fin 4 → TangentSpace (I.prod 𝓘(ℝ, ℝ)) (y, s) =>
     metricRm04At (I := I.prod 𝓘(ℝ, ℝ)) gP (y, s) w) hpair).symm.trans
-    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricRm04At_product_real_of_inner_eq h gP hproduct y s
+    (DifferentialGeometry.Geometry.Curvature.metricRm04At_product_real_of_inner_eq h gP hproduct y s
       (fun a => (v a).1) (fun a => (v a).2))
 
 theorem metricRmNormSq_prod_real

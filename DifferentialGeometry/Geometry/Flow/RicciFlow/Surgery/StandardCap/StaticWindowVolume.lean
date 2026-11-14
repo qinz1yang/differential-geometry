@@ -15,13 +15,14 @@ public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff ENNReal
 

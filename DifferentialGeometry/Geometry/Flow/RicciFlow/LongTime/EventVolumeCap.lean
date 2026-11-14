@@ -59,6 +59,8 @@ import all Mathlib.Topology.Separation.Regular
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Measure
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory TopologicalSpace Manifold

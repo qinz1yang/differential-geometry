@@ -35,6 +35,10 @@ import all Mathlib.Topology.Separation.Regular
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 
 noncomputable section
@@ -43,7 +47,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.RicciFlow.Surgery.Topology Set
+open Set
 open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff ENNReal Topology
 

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureProfiles
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Neck
+
 set_option autoImplicit false
 
 noncomputable section

@@ -58,7 +58,7 @@ theorem exists_eventually_buffered_with_cap_neck_charts_of_windowed_models_of_no
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rcases (KappaSolutions.ancientKappa_three_dimensional_split_branch L hL hdim).or with hpositive | ⟨cover, hcases⟩
   · have hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (L.S.base.metric 0) :=
-      (KappaSolutions.hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
+      (DifferentialGeometry.Geometry.Curvature.hasPositiveSectionalCurvature_iff_forall_curvatureOperatorPositiveAt
         (L.S.base.metric 0) hdim).mpr (hpositive 0 le_rfl)
     obtain ⟨_eps, _A, _C0, C, _heps, _hepsTol, hC, _K, _cap, _v, _neck,
         _hKcap, _hmap, _hv, _hcount, _hchain, hsource⟩ :=
@@ -73,7 +73,7 @@ theorem exists_eventually_buffered_with_cap_neck_charts_of_windowed_models_of_no
         hS W hdelta hreg L hcomplete hphi F hcmp hL hscalar cover htrivial ha hasmall
       exact ⟨C, hC, hi.mono fun i hi => hi H⟩
     · obtain ⟨d, _hd⟩ := hantipodal.1
-      exact (KappaSolutions.pointedLimit_not_antipodalProduct_diffeomorph F orient ⟨d⟩).elim
+      exact (DifferentialGeometry.CheegerGromovCompactness.pointedLimit_not_antipodalProduct_diffeomorph F orient ⟨d⟩).elim
     · exact exists_eventually_buffered_with_cap_neck_charts_of_windowed_models_of_diagonal_cylinder_limit
         hS W hdelta hreg L hcomplete hphi F hcmp hscalar cover hdiagonal ha hasmall H
 

@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.
 
 noncomputable section
 
+
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle _root_.Manifold MeasureTheory Set
@@ -20,7 +21,6 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 

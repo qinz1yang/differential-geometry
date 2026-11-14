@@ -7,12 +7,13 @@ public import DifferentialGeometry.Geometry.Curvature.AffineRicciFamily
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open Set TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow

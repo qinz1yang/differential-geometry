@@ -43,6 +43,8 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
@@ -52,7 +54,6 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal

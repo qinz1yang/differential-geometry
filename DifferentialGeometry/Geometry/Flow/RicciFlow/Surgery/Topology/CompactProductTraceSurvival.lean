@@ -146,7 +146,7 @@ theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
     rw [ENNReal.toReal_ofReal hA]
     exact (hA₀ ⟨y,hy,rfl⟩).trans (le_max_left _ _)
   obtain ⟨c,B,hc,hB,hcB,hscalar⟩ :=
-    Perelman.KappaSolutions.exists_positive_pointed_scalar_bounds_on_compact Phi Cm hcanonical K hK hpositive
+    DifferentialGeometry.CheegerGromovCompactness.exists_positive_pointed_scalar_bounds_on_compact Phi Cm hcanonical K hK hpositive
   obtain ⟨θ,Qmin,R,εprod,ε₀,δ₀,hθ,hQmin,hR,hεprod,hεquarter,hε₀,hεhalf,hδ₀,htrace⟩ :=
     ObservedHistory.exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scalar_bounds
       D r eps a₀ c B Ctime ha₀ hc hB heps hepssmall hr hfit
@@ -338,8 +338,8 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
     rw [ENNReal.toReal_ofReal hA]
     exact (hA₀ ⟨y,hy,rfl⟩).trans (le_max_left _ _)
   obtain ⟨c,B,hc,hB,hcB,hscalar⟩ :=
-    Perelman.KappaSolutions.exists_positive_pointed_scalar_bounds_on_compact Phi Cm hcanonical K hK hpositive
-  obtain ⟨Nupper,hNupper⟩ := Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
+    DifferentialGeometry.CheegerGromovCompactness.exists_positive_pointed_scalar_bounds_on_compact Phi Cm hcanonical K hK hpositive
+  obtain ⟨Nupper,hNupper⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
     Cm hcanonical K hK 1 zero_lt_one
   obtain ⟨Qmin,R,εprod,hQmin,hR,hεprod,hεquarter,htrace⟩ := hall c hc
   have hclosed : RiemannianMetricComplete P.metric := ⟨hcomplete⟩

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceHpreserving
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +20,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Manifold DifferentialGeometry.Manifold.RegularLevel
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Geodesic

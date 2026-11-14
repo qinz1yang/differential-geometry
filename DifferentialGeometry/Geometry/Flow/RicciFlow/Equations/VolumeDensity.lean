@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Curvature
+
 namespace DifferentialGeometry
 
 open Bundle Set

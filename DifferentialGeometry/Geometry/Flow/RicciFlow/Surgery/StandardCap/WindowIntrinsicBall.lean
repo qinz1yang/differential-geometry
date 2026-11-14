@@ -7,11 +7,13 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Neck DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 

@@ -5,10 +5,12 @@ public import DifferentialGeometry.Topology.Order.StepFunction
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.LongTime
+
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
@@ -121,13 +123,13 @@ theorem transportedAreaFirstVariation_of_isotopy_smoothOn_nhds
     ((W.smooth.coeff (u.map z) (u.differential z Complex.I)
       (u.differential z Complex.I)).contDiffAt hreg).differentiableAt (by simp)
   have hdensInt : (∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity W.family.metric T t₀) z) =
+        DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric T t₀) z) =
       ∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z := by
+        DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z := by
     refine setIntegral_congr_fun measurableSet_closedBall (fun z hz => ?_)
-    rw [show diskExtension (u.metricVariationDensity W.family.metric T t₀) z =
+    rw [show DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric T t₀) z =
         u.metricVariationDensity W.family.metric T t₀ ⟨z, hz⟩ from dite_eq_left hz,
-      show diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z =
+      show DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z =
         u.metricVariationDensity W.family.metric (Icc a b) t₀ ⟨z, hz⟩ from dite_eq_left hz]
     simp only [SmoothDisk.metricVariationDensity]
     split_ifs with hpos
@@ -141,7 +143,7 @@ theorem transportedAreaFirstVariation_of_isotopy_smoothOn_nhds
     exact hFluxT
   · have hb : HasDerivWithinAt (u.transportedArea W.family.metric Phi)
         ((1 / 2 : ℝ) * (∫ z in Metric.closedBall (0 : ℂ) 1,
-          diskExtension (u.metricVariationDensity W.family.metric T t₀) z) -
+          DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric T t₀) z) -
           u.boundaryFlux (W.family.metric t₀) (u.isotopyVelocity Phi T t₀ hid))
         (Icc a b) t₀ := hDerivT.hasDerivWithinAt
     rw [← hdensInt, hvel]

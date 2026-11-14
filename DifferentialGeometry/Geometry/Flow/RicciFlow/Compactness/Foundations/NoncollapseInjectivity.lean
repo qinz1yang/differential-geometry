@@ -10,6 +10,7 @@ public import DifferentialGeometry.Topology.LocalHomeomorphism
 
 @[expose] public section
 
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -30,7 +31,6 @@ open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]

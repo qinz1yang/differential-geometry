@@ -5,12 +5,13 @@ public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature

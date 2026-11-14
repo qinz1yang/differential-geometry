@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.HigherDerivativeReaction
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -14,7 +16,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Analysis.Parabolic
 open Set

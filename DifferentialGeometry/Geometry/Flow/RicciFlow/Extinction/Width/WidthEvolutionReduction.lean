@@ -11,13 +11,15 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 noncomputable section
 
+
+open DifferentialGeometry.Analysis.ODE
+
 open Set Filter
 open scoped Topology ENNReal Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 

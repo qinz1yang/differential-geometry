@@ -8,8 +8,10 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.PinchingRea
 
 @[expose] public section
 
+
+open DifferentialGeometry.Analysis.Parabolic
+
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -1033,7 +1035,7 @@ def shiftNAt (delta : Real) : Tensor02ReactionAt (I := I) (M := M) :=
         (RicNormSq • metricTensorField (I := I) g x - R • Ric)
 
 def shiftNRaw (delta : Real) : TwoTensorReaction (I := I) (M := M) :=
-  Tensor02ReactionAt.toRawSymm (I := I) (M := M)
+  DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm (I := I) (M := M)
     (shiftNAt (I := I) (M := M) delta)
 
 omit [IsManifold I 2 M] in
@@ -1041,7 +1043,7 @@ theorem shiftNRaw_symmInputOn
     (G : Real -> SmoothRiemannianMetric I M) (U : Set Real) (delta : Real) :
     TensorReactionSymmInputOn (I := I) (M := M) G
       (shiftNRaw (I := I) (M := M) delta) U :=
-  Tensor02ReactionAt.toRawSymm_symmInputOn (I := I) (M := M) G
+  DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_symmInputOn (I := I) (M := M) G
     (shiftNAt (I := I) (M := M) delta) U
 
 omit [IsManifold I 2 M] in
@@ -1459,7 +1461,7 @@ theorem shiftNRaw_realizes_block
     (hblock : ShiftBlockAt (I := I) (M := M) g Araw x basis a b c) :
     (shiftNRaw (I := I) (M := M) delta t g Araw) x (basis 0) (basis 0) =
       shiftReactBlock3 delta a b c := by
-  rw [shiftNRaw, Tensor02ReactionAt.toRawSymm_eval_of_bilin
+  rw [shiftNRaw, DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_eval_of_bilin
     (I := I) (M := M) (shiftNAt (I := I) (M := M) delta) t g Araw x hbilin]
   let T : Tensor02At (I := I) (M := M) x :=
     tensor02OfRawAt (I := I) (M := M)
@@ -1492,7 +1494,7 @@ theorem shiftNRaw_null_symm_of_lt
       TwoTensorBilinearAt (I := I) (M := M)
         (shiftNRaw (I := I) (M := M) delta t (G t) A) x := by
     simpa [shiftNRaw] using
-      (Tensor02ReactionAt.toRawSymm_output_bilin (I := I) (M := M) G
+      (DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_output_bilin (I := I) (M := M) G
         (shiftNAt (I := I) (M := M) delta) U t ht A x)
   by_cases hv0 : v = 0
   · subst v

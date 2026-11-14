@@ -6,6 +6,10 @@ public import DifferentialGeometry.Geometry.Neck.ProductCapExclusion
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
@@ -14,7 +18,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 

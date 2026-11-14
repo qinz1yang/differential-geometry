@@ -9,6 +9,8 @@ public import DifferentialGeometry.Topology.Manifold.Background
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
 set_option autoImplicit false
 
 noncomputable section

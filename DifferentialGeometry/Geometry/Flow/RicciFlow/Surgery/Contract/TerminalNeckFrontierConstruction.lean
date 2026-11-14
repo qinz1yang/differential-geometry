@@ -9,11 +9,12 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology (SmoothTwoSidedCollar symmetricOpenInterval)
 open scoped Manifold ContDiff Topology

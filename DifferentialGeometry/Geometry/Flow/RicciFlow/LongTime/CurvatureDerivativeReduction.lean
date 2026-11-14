@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Sl
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
@@ -14,8 +16,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian Set Filter Topology
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime

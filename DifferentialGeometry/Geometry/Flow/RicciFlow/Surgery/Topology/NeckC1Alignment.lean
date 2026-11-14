@@ -5,12 +5,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Char
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Bundle Manifold Function
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold

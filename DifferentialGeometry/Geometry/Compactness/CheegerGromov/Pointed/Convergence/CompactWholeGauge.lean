@@ -10,6 +10,8 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -485,7 +487,7 @@ theorem exists_compact_whole_pullback_gauge
   have hcpt : CompactSpace P.limit.M :=
     compactSpace_limit_of_source_edist_le P.convergence.metrics href P.limit_complete D
       (fun k x y => hdiam (P.subseq k) x y)
-  obtain ⟨k0, hk0⟩ := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.compactLimit_eventually_globalizes
+  obtain ⟨k0, hk0⟩ := DifferentialGeometry.CheegerGromovCompactness.compactLimit_eventually_globalizes
     P.maps hcpt (fun _ => (inferInstance : ConnectedSpace M))
   have hex : ∀ n : ℕ, ∃ e : Diffeomorph I I P.limit.M M ∞, ∀ x, e x = P.maps.map (n + k0) x := by
     intro n

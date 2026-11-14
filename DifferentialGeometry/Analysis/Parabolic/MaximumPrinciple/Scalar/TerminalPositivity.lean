@@ -4,6 +4,9 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Te
 
 @[expose] public section
 
+
+open DifferentialGeometry.Analysis.Parabolic
+
 set_option autoImplicit false
 
 noncomputable section
@@ -14,7 +17,6 @@ open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff _root_.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

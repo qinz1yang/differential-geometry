@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat
 
 @[expose] public section
 
+
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

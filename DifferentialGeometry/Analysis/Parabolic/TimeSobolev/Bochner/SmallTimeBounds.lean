@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Integration.Lp.Bochner
 
 noncomputable section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 open MeasureTheory Filter
 open scoped NNReal ENNReal
 

@@ -8,9 +8,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.CheegerGromovCompactness
+
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
@@ -93,7 +94,6 @@ end
 noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
@@ -180,7 +180,6 @@ end
 noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
@@ -289,7 +288,6 @@ end
 noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
@@ -372,7 +370,6 @@ end
 noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
@@ -461,7 +458,6 @@ end
 noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

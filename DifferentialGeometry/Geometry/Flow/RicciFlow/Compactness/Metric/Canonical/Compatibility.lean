@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Fl
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

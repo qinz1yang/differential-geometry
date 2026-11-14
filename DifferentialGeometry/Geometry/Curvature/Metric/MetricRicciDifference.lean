@@ -72,7 +72,7 @@ private theorem ricci_difference_le_two_jets
           riemannOp (cov := leviCivitaConnection (I := I) g) x (b i) v v) (b i)| ≤
         (48 * delta + 384 * delta ^ 2) * g.inner x v v := by
     have hbi : g.inner x (b i) (b i) = 1 := by simpa only [ite_true] using hb i i
-    have hr := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannOp_difference_le_metric_jets heq h1 h2 (b i) v v
+    have hr := DifferentialGeometry.Geometry.Curvature.riemannOp_difference_le_metric_jets heq h1 h2 (b i) v v
     simp only [hbi, Real.sqrt_one, mul_one] at hr
     have hc := Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt g x
       (riemannOp (cov := leviCivitaConnection (I := I) h) x (b i) v v -

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Paramet
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow
+
 open Bundle Manifold
 open scoped Manifold Topology ContDiff BigOperators
 
@@ -16,10 +18,8 @@ namespace Connection
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

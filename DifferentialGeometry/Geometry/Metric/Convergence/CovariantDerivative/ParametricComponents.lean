@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedCompo
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Connection
+
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.RicciFlow

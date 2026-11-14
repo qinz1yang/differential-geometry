@@ -398,7 +398,7 @@ theorem curvatureOperator_nonnegative_of_local_pinching_limit_on_window
     have h1 := hi t htn (φ n (ψ (i + i0)) (hi0 (i + i0) (by omega)).1 y)
     rw [curvatureOperatorLowerBoundAt_localPullMetric_iff, metricScalarAt_localPull]
     exact h1
-  have hnonneg := curvatureOperator_nonnegative_of_metricCInf_admissible_pinching seq
+  have hnonneg := DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference seq
     ((G t).restrictOpen (V n)) (P.metric.restrictOpen (V n)) hconvU hPhi
     (fun i => Q (f (ψ (i + i0)))) (fun i => (hi0 (i + i0) (by omega)).2)
     ((hQ.comp hfψ).comp (tendsto_add_atTop_nat i0)) hpinchU ⟨x, hxn⟩

@@ -11,6 +11,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Metric
+
 set_option autoImplicit false
 
 noncomputable section

@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Hyperbolic
+
 set_option autoImplicit false
 
 noncomputable section

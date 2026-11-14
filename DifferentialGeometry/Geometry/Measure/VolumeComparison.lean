@@ -47,7 +47,7 @@ theorem riemannianVolumeMeasure_image_le_of_metric_upper
   have himage := riemannianVolumeMeasure_image_eq_of_injective_local_isometry
     k h f hf hinj hk hS
   rw [← himage]
-  exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on
+  exact DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_on
     g k hS hC (fun x hx v => by simpa only [hk x v v] using hcomp x hx v)
 
 theorem riemannianVolumeMeasure_le_image_of_metric_lower
@@ -77,7 +77,7 @@ theorem riemannianVolumeMeasure_le_image_of_metric_lower
       _ ≤ c⁻¹ * k.inner x v v :=
         mul_le_mul_of_nonneg_left (by simpa only [hk x v v] using hcomp x hx v)
           (inv_nonneg.mpr hc.le)
-  have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on
+  have hle := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_on
     k g hS (inv_pos.mpr hc) hcomp'
   have hroot_real : Real.sqrt (c ^ Module.finrank ℝ E) *
       Real.sqrt ((c⁻¹) ^ Module.finrank ℝ E) = 1 := by

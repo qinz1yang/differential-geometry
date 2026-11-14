@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorP
 
 @[expose] public section
 
+
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +16,6 @@ open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor
 open scoped Manifold ContDiff BigOperators
 

@@ -9,12 +9,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH

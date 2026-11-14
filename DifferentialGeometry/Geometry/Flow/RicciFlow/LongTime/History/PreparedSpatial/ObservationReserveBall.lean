@@ -6,12 +6,13 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.Sp
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u

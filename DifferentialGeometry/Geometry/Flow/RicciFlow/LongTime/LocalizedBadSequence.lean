@@ -40,6 +40,8 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section

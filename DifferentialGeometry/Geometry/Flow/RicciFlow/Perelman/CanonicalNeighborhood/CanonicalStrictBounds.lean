@@ -105,7 +105,7 @@ private theorem sectional_area_nonneg (g : SmoothRiemannianMetric ThreeSpaceMode
   nlinarith
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem SecLower.mono {g : SmoothRiemannianMetric ThreeSpaceModel M} {a b : ℝ} {U : Set M}
+theorem _root_.DifferentialGeometry.Geometry.Curvature.SecLower.mono {g : SmoothRiemannianMetric ThreeSpaceModel M} {a b : ℝ} {U : Set M}
     (h : SecLower g b U) (hab : a ≤ b) : SecLower g a U := by
   intro y hy v w
   exact (mul_le_mul_of_nonneg_right hab (sectional_area_nonneg g y v w)).trans (h y hy v w)

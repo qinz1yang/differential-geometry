@@ -8,14 +8,16 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Integral.Measure
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Lipsc
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

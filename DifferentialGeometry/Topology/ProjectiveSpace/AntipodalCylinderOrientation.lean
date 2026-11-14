@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinear
 
 @[expose] public section
 
+open DifferentialGeometry.Topology.VectorBundle
+
 set_option autoImplicit false
 
 noncomputable section

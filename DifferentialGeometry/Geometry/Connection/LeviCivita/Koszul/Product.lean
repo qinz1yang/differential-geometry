@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 
 noncomputable section
 
+
+
 namespace DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

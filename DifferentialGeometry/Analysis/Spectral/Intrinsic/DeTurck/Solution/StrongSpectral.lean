@@ -7,7 +7,9 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Regular
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

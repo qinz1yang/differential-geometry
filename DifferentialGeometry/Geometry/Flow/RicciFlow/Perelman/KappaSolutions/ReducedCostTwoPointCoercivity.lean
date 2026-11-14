@@ -5,6 +5,8 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Integration
+
 set_option autoImplicit false
 noncomputable section
 

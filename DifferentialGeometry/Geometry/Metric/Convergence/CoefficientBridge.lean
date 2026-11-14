@@ -38,7 +38,7 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
     (hequiv : ∀ v : E,
       C⁻¹ * ‖v‖ ^ 2 ≤ B z v v ∧ B z v v ≤ C * ‖v‖ ^ 2)
     (hcomp : ∀ slots : Fin (2 + a) → Fin (Module.finrank ℝ E),
-      |iterCovComp (I := 𝓘(ℝ, E))
+      |DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(ℝ, E))
         (fun i _ => (stdOrthonormalBasis ℝ E).toBasis i)
         (fun w i j m => (stdOrthonormalBasis ℝ E).toBasis.coord m
           (MetricKoszul.raisedKoszulOp (B w) (fderiv ℝ B w)
@@ -122,7 +122,7 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
       (MetricKoszul.raisedKoszulOp_eq (hco (w : E) w.2)
         (fderiv Real B (w : E)) (e i) (e j)).symm
   have hbaseEq :
-      frameComp0S (I := 𝓘(Real, E))
+      DifferentialGeometry.Geometry.Connection.frameComp0S (I := 𝓘(Real, E))
           (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) Gv -
             Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) gv) frame =
         fun (w : V) ↦ base (w : E) := by
@@ -138,7 +138,7 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
   have hres := DifferentialGeometry.RicciFlow.iterCovComp_restrict
     V (fun i ↦ e i) Gamma base hdiff a z slots
   calc
-    |iterCovComp (I := 𝓘(Real, E)) (M := V)
+    |DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(Real, E)) (M := V)
         (fun i _ ↦ (stdOrthonormalBasis Real E).toBasis i)
         (fun w ↦ Tensor.Coordinates.christoffelSymbolInFrame
           (Geometry.Connection.leviCivitaConnection
@@ -146,16 +146,16 @@ theorem metricDerivNorm_restrictOpen_le_of_coefficient_components
           (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i)
           (constantBasis_isLocalFrameOn V
             (stdOrthonormalBasis Real E).toBasis) w)
-        (frameComp0S (I := 𝓘(Real, E))
+        (DifferentialGeometry.Geometry.Connection.frameComp0S (I := 𝓘(Real, E))
           (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) Gv -
             Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) gv)
           (fun i (_ : V) ↦ (stdOrthonormalBasis Real E).toBasis i))
         a z slots| =
-      |iterCovComp (I := 𝓘(Real, E)) (M := V)
+      |DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(Real, E)) (M := V)
         (fun i _ ↦ e i) (fun w ↦ Gamma (w : E))
         (fun w ↦ base (w : E)) a z slots| := by
           simp only [e, frame, hchrEq, hbaseEq]
-    _ = |iterCovComp (I := 𝓘(Real, E)) (fun i _ ↦ e i)
+    _ = |DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(Real, E)) (fun i _ ↦ e i)
         Gamma base a (z : E) slots| := congrArg abs hres
     _ ≤ bnd := by simpa only [e, Gamma, base] using hcomp slots
 
@@ -202,7 +202,7 @@ theorem metricCInfConvergenceOnCompacts_restrictOpen_of_coefficient_convergence
   let base := fun k w (s : Fin 2 → Fin (Module.finrank ℝ E)) =>
     (Q k w - B w) (e (s 0)) (e (s 1))
   have htower : ∀ a : ℕ, MapCInfConvergenceOnCompacts (V : Set E)
-      (fun k => iterCovComp (I := 𝓘(ℝ, E)) (fun i _ => e i) Gamma (base k) a)
+      (fun k => DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(ℝ, E)) (fun i _ => e i) Gamma (base k) a)
       (fun _ _ => (0 : ℝ)) := by
     intro a
     exact metric_tower_convergence V.isOpen e (fun _ => B) Q B
@@ -222,11 +222,11 @@ theorem metricCInfConvergenceOnCompacts_restrictOpen_of_coefficient_convergence
     have hδ : 0 < δ := div_pos (by positivity) (by positivity)
     obtain ⟨N, hN⟩ := htower a (Subtype.val '' K) hLK hLV 0 δ hδ
     refine ⟨N, fun k hk z hz => ?_⟩
-    have hnorm : ‖iterCovComp (I := 𝓘(ℝ, E))
+    have hnorm : ‖DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(ℝ, E))
         (fun i _ => e i) Gamma (base k) a (z : E)‖ ≤ δ := by
       have hraw := hN k hk 0 le_rfl (z : E) ⟨z, hz, rfl⟩
       simp only [mapDerivNorm, norm_iteratedFDeriv_zero] at hraw
-      change ‖iterCovComp (I := 𝓘(ℝ, E)) (fun i _ => e i) Gamma (base k) a (z : E) - 0‖ ≤ δ at hraw
+      change ‖DifferentialGeometry.Geometry.Connection.iterCovComp (I := 𝓘(ℝ, E)) (fun i _ => e i) Gamma (base k) a (z : E) - 0‖ ≤ δ at hraw
       simpa only [sub_zero] using hraw
     have hc := metricDerivNorm_restrictOpen_le_of_coefficient_components V (G k) g (Q k) B
       (hQcd k) hBcd (hQ k) hB hco a z hC hδ.le (hbound z) (fun slots => by

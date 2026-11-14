@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicTorusE
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.FlatSurface
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Function

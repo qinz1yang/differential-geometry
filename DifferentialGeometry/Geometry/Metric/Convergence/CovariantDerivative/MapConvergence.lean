@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedCompo
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Connection
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

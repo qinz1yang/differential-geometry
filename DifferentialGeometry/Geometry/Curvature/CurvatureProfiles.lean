@@ -5,6 +5,8 @@ public import Mathlib.Algebra.Ring.IsFormallyReal
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Neck
+
 set_option autoImplicit false
 noncomputable section
 open Filter
@@ -74,20 +76,20 @@ theorem contDiff_tangentialSectionalValue : ContDiff ℝ ∞ tangentialSectional
     filter_upwards [eventually_gt_nhds h0] with y hy
     exact tangentialSectionalValue_of_pos hy
 
-theorem sectionalCurvature_radial_eq_profile {x v : CurvatureProfiles.E3} (hx : x ≠ 0)
+theorem sectionalCurvature_radial_eq_profile {x v : DifferentialGeometry.Geometry.Neck.CurvatureProfiles.E3} (hx : x ≠ 0)
     (hv : v ≠ 0) (hxv : ⟪x, v⟫_ℝ = 0) :
     sectionalCurvature metric x x v = radialSectionalValue ‖x‖ :=
   (sectionalCurvature_radial hx hv hxv).trans
     (radialSectionalValue_of_pos (norm_pos_iff.mpr hx)).symm
 
-theorem sectionalCurvature_tangential_eq_profile {x v w : CurvatureProfiles.E3} (hx : x ≠ 0)
+theorem sectionalCurvature_tangential_eq_profile {x v w : DifferentialGeometry.Geometry.Neck.CurvatureProfiles.E3} (hx : x ≠ 0)
     (hv : ⟪x, v⟫_ℝ = 0) (hw : ⟪x, w⟫_ℝ = 0)
     (hvw : ‖v‖ ^ 2 * ‖w‖ ^ 2 - ⟪v, w⟫_ℝ ^ 2 ≠ 0) :
     sectionalCurvature metric x v w = tangentialSectionalValue ‖x‖ :=
   (sectionalCurvature_tangential hx hv hw hvw).trans
     (tangentialSectionalValue_of_pos (norm_pos_iff.mpr hx)).symm
 
-theorem metricScalarAt_eq_profiles (x : CurvatureProfiles.E3) :
+theorem metricScalarAt_eq_profiles (x : DifferentialGeometry.Geometry.Neck.CurvatureProfiles.E3) :
     metricScalarAt metric x = 4 * radialSectionalValue ‖x‖ + 2 * tangentialSectionalValue ‖x‖ := by
   by_cases hx : x = 0
   · subst x

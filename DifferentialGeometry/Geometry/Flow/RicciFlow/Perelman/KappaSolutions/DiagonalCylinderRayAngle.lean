@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
@@ -14,7 +16,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
 
 universe u

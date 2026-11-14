@@ -33,6 +33,8 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff Topology

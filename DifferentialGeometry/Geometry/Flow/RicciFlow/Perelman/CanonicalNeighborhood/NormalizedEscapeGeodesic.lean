@@ -8,11 +8,12 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted

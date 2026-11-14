@@ -9,11 +9,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 open Bundle Manifold Set
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Calculus.ContDiff.TransferIsotopyJet
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 
 noncomputable section

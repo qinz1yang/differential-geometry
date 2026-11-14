@@ -64,7 +64,7 @@ private theorem metricScalarAt_tendsto_of_metricCInfConvergenceOnCompacts
     t2 := inferInstance, sigmaCompact := inferInstance, t2TangentBundle := inferInstance,
     basepoint := x, metric := g }
   obtain ⟨F, hF, C, hC⟩ := exists_canonical_metric_convergence_refl P G (hconv.change_reference g)
-  have h := KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains C hC x
+  have h := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains C hC x
   simpa only [hF, id_eq, P] using h
 
 private theorem secLower_zero_of_metricCInf_admissible_pinching

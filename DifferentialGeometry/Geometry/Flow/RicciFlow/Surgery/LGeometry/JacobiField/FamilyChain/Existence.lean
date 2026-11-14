@@ -5,6 +5,8 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexF
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman
+
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +17,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_stage_of_le LWindowChain.exists_contMDiff_eqOn LWindowChain.mem_regularizedStage_Ioo' mem_Ioo_of_mem_stageDomain)
 

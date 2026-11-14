@@ -8,13 +8,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 open Set Filter MeasureTheory Manifold DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Surgery

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureActi
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Connection
+
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

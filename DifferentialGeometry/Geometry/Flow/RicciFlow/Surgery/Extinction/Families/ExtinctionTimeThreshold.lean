@@ -24,6 +24,10 @@ import all Mathlib.Tactic.Ring.Common
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Extinction.Families
+
+open DifferentialGeometry.Analysis.ODE
+
 set_option autoImplicit false
 
 noncomputable section
@@ -34,7 +38,6 @@ open scoped Topology Manifold
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 

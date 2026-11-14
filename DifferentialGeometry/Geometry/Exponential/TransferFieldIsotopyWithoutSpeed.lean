@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInst
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 
 noncomputable section

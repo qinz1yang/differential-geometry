@@ -9,6 +9,8 @@ public import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.InnerProductSpace DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Measure
+
 set_option autoImplicit false
 
 noncomputable section

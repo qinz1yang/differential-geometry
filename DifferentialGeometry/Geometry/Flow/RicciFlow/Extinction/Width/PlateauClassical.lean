@@ -12,6 +12,10 @@ public import DifferentialGeometry.Topology.Connected.Component
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.Geometry.Measure.LipschitzDisk
+
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
@@ -59,19 +63,19 @@ structure HomogeneousCoordinates (g : SmoothRiemannianMetric I Q) (n : ℕ) wher
           (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)) y‖ ≤ C
 
 structure InteriorSmoothDisk where
-  map : C(Width.Disk, Q)
-  smooth : ∀ z : Width.Disk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
+  map : C(DifferentialGeometry.Geometry.Measure.Disk, Q)
+  smooth : ∀ z : DifferentialGeometry.Geometry.Measure.Disk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
     Nonempty (Width.DiskLocalExtension (I := I) map z)
 
 def InteriorSmoothDisk.differential (u : InteriorSmoothDisk (I := I) (Q := Q))
-    (z : Width.Disk) (v : ℂ) : TangentSpace I (u.map z) := by
-  simpa only [Width.diskExtension_coe] using
-    mfderivWithin 𝓘(ℝ, ℂ) I (Width.diskExtension u.map)
+    (z : DifferentialGeometry.Geometry.Measure.Disk) (v : ℂ) : TangentSpace I (u.map z) := by
+  simpa only [DifferentialGeometry.Geometry.Measure.diskExtension_coe] using
+    mfderivWithin 𝓘(ℝ, ℂ) I (DifferentialGeometry.Geometry.Measure.diskExtension u.map)
       (Metric.closedBall (0 : ℂ) 1) (z : ℂ) v
 
 def InteriorSmoothDisk.IsConformal (u : InteriorSmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) : Prop :=
-  ∀ z : Width.Disk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
+  ∀ z : DifferentialGeometry.Geometry.Measure.Disk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
     g.inner (u.map z) (u.differential z 1) (u.differential z Complex.I) = 0 ∧
     g.inner (u.map z) (u.differential z 1) (u.differential z 1) =
       g.inner (u.map z) (u.differential z Complex.I) (u.differential z Complex.I)
@@ -80,7 +84,7 @@ variable [FiniteDimensional ℝ E] [CompleteSpace E]
 
 def InteriorSmoothDisk.IsHarmonic (u : InteriorSmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) : Prop :=
-  ∀ z : Width.Disk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
+  ∀ z : DifferentialGeometry.Geometry.Measure.Disk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
     ∀ F : Width.DiskLocalExtension (I := I) u.map z,
       Width.diskLocalTension g F.map (z : ℂ) = 0
 
@@ -250,10 +254,10 @@ omit [CompleteSpace E] in
 theorem finite_lipschitz_spanning_disk [I.Boundaryless] [T2Space Q] [CompactSpace Q]
     (g : SmoothRiemannianMetric I Q) (gamma : Width.RegularLoop I Q)
     (hctr : Surgery.Topology.IsContractibleLoop gamma.toContinuousLoop) :
-    ∃ v : Width.LipschitzDisk g,
-      (∀ theta, v.map (Width.diskBoundary theta) = gamma theta) ∧
-      IntegrableOn (Width.diskJacobian g v.map) (Metric.closedBall (0 : ℂ) 1) := by
-  obtain ⟨v⟩ := Width.rfs_disk_competitor_exists g gamma.toContinuousLoop hctr
+    ∃ v : DifferentialGeometry.Geometry.Measure.LipschitzDisk g,
+      (∀ theta, v.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) ∧
+      IntegrableOn (DifferentialGeometry.Geometry.Measure.diskJacobian g v.map) (Metric.closedBall (0 : ℂ) 1) := by
+  obtain ⟨v⟩ := DifferentialGeometry.Geometry.Measure.rfs_disk_competitor_exists g gamma.toContinuousLoop hctr
     (Width.RegularLoop.isLipschitz (I := I) g gamma)
   exact ⟨v.1, v.2, v.1.integrable_jacobian g⟩
 
@@ -389,8 +393,8 @@ theorem plateau_component_topology
     ∃ U : TopologicalSpace.Opens Q,
       (U : Set Q) = connectedComponent (gamma (0 : Surgery.Topology.Circle)) ∧
       IsClosed (U : Set Q) ∧ IsCompact (U : Set Q) ∧ IsConnected (U : Set Q) ∧
-      (∀ u : C(Width.Disk, Q),
-        ((∀ theta, u (Width.diskBoundary theta) = gamma theta) ∨
+      (∀ u : C(DifferentialGeometry.Geometry.Measure.Disk, Q),
+        ((∀ theta, u (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) ∨
           Width.IsSignedWeaklyMonotoneTrace u gamma.toContinuousLoop) →
         ∀ z, u z ∈ U) ∧
       ∃ gamma0 : C(Surgery.Topology.Circle, U),
@@ -402,7 +406,7 @@ theorem plateau_component_topology
     DifferentialGeometry.Topology.exists_component_of_contractibleLoop
       gamma.toContinuousLoop hctr
   have hbd (theta : Surgery.Topology.Circle) :
-      Width.diskBoundary theta =
+      DifferentialGeometry.Geometry.Measure.diskBoundary theta =
         DifferentialGeometry.Topology.diskBoundary
           (theta : DifferentialGeometry.Topology.loopCircle) :=
     Subtype.ext rfl
@@ -423,11 +427,11 @@ theorem plateau_component_disk_geometry
     (g : SmoothRiemannianMetric I Q) (U : TopologicalSpace.Opens Q)
     (hclosed : IsClosed (U : Set Q)) (hconnected : IsConnected (U : Set Q)) :
     letI : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
-    (∀ v : C(Width.Disk, U),
+    (∀ v : C(DifferentialGeometry.Geometry.Measure.Disk, U),
       ((∃ u : Width.SmoothDisk (I := I) (Q := U), u.map = v) ↔
         ∃ u : Width.SmoothDisk (I := I) (Q := Q), ∀ z, u.map z = (v z : Q))) ∧
-    (∀ v : C(Width.Disk, U), Width.diskArea (g.restrictOpen U) v =
-      Width.diskArea g (fun z => (v z : Q))) ∧
+    (∀ v : C(DifferentialGeometry.Geometry.Measure.Disk, U), DifferentialGeometry.Geometry.Measure.diskArea (g.restrictOpen U) v =
+      DifferentialGeometry.Geometry.Measure.diskArea g (fun z => (v z : Q))) ∧
     ∀ (v : Width.SmoothDisk (I := I) (Q := U))
       (u : Width.SmoothDisk (I := I) (Q := Q)),
       (∀ z, u.map z = (v.map z : Q)) →

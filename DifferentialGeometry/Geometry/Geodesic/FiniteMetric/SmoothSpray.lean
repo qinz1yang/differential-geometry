@@ -65,7 +65,7 @@ theorem geodesicSpray_eq_geodesicVectorField
     exact chartGramBilin_extChartAt_symm_eq g α hu
   have hint : y ∈ interior (extChartAt I α).target := mem_interior_iff_mem_nhds.mpr hnhds
   have hK :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.chartChristoffelContraction_flat_eq_koszul
+    DifferentialGeometry.Geometry.Connection.chartChristoffelContraction_flat_eq_koszul
       g α hint v v
   rw [heq.fderiv_eq, chartGramBilin_extChartAt_symm_eq g α hy] at hK
   have hid (a : E) : (mfderiv 𝓘(ℝ, E) I (extChartAt I α).symm y : E →L[ℝ] E) a = a := by

@@ -86,7 +86,7 @@ theorem PartialStandardSolution.leastUpperRicciAt_zero_nonneg
     change metricAlgebraicCurvatureTensorAt (S.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone
     rw [S.initial]
-    exact DifferentialGeometry.RicciFlow.StandardCap.metric_curvatureOperator_nonnegative x
+    exact DifferentialGeometry.Geometry.Neck.metric_curvatureOperator_nonnegative x
   have hupper := ricci_upper_bound_of_metric_curvature_operator_nonnegative
     S.toSolutionOn (t := 0) (x := x) hdim hcone
   apply leastUpperRicciAt_nonneg_of_ricci_upper

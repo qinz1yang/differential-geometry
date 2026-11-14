@@ -45,7 +45,7 @@ theorem exists_iteratedFDeriv_comp_zero_le {E F : Type}
       (f := fun j => |B j|) (fun _ _ => abs_nonneg _)
       (Finset.mem_range.2 (Nat.lt_succ_of_le hi))))
   obtain ⟨C, hC0, hC⟩ :=
-    DifferentialGeometry.RicciFlow.LongTime.hadamard_jets (Z := E × (E →L[ℝ] E))
+    DifferentialGeometry.Analysis.Calculus.hadamard_jets (Z := E × (E →L[ℝ] E))
       (Ks := K) (M := M) hM0 l
   refine ⟨C, hC0, ?_⟩
   intro ζ V hV hζ x hxV hxK hjet

@@ -7,12 +7,13 @@ public import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 
 open Set Bundle Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff NNReal ENNReal
 

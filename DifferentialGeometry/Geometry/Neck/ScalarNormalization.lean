@@ -6,10 +6,12 @@ public import DifferentialGeometry.Geometry.Neck.VolumeComparison
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace

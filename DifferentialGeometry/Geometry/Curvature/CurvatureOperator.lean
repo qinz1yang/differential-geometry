@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Curvature.Curvature
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Neck
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -14,16 +16,16 @@ open scoped Manifold InnerProductSpace
 namespace DifferentialGeometry.Geometry.Neck
 abbrev CurvatureOperator.E3 := EuclideanSpace ℝ (Fin 3)
 
-theorem metric_curvatureOperator_nonnegative (x : CurvatureOperator.E3) :
+theorem metric_curvatureOperator_nonnegative (x : DifferentialGeometry.Geometry.Neck.CurvatureOperator.E3) :
     metricAlgebraicCurvatureTensorAt metric x ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 3) (M := CurvatureOperator.E3) := by
+      algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 3) (M := DifferentialGeometry.Geometry.Neck.CurvatureOperator.E3) := by
   by_cases hx : x = 0
   · subst x
     apply metricAlgebraicCurvatureTensorAt_nonnegative_of_constant_sectional_numerator
       metric 0 (K := 1 / 2) (by norm_num)
     intro u v
-    have hinner (p q : TangentSpace (𝓡 3) (0 : CurvatureOperator.E3)) :
-        metric.inner 0 p q = ⟪(show CurvatureOperator.E3 from p), (show CurvatureOperator.E3 from q)⟫_ℝ := metric_inner_zero p q
+    have hinner (p q : TangentSpace (𝓡 3) (0 : DifferentialGeometry.Geometry.Neck.CurvatureOperator.E3)) :
+        metric.inner 0 p q = ⟪(show DifferentialGeometry.Geometry.Neck.CurvatureOperator.E3 from p), (show DifferentialGeometry.Geometry.Neck.CurvatureOperator.E3 from q)⟫_ℝ := metric_inner_zero p q
     rw [hinner, hinner, hinner]
     exact metricRm04_zero u v
   · have hslope : |deriv warpingFunction ‖x‖| ≤ 1 := by

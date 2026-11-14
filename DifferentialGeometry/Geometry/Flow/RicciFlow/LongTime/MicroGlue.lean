@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Comparison
+
 set_option autoImplicit false
 
 noncomputable section

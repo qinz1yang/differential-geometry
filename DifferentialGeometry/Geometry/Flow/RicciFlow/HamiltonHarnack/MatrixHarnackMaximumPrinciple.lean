@@ -20,6 +20,8 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.Spectral
+
 set_option autoImplicit false
 
 noncomputable section

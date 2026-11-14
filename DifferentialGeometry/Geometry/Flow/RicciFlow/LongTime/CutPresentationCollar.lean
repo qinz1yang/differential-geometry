@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothTransitionStretch
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology

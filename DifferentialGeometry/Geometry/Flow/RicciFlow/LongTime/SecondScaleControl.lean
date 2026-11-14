@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Order.ENNRealMargin
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -204,7 +206,6 @@ section SliceWire
 
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.CheegerGromovCompactness
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem hhalf_of_room {Tn σ R r L : ℕ → ℝ} (hR : ∀ n, 0 < R n)

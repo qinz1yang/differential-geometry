@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section

@@ -9,6 +9,10 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.CrossBall
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct
+
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold _root_.MeasureTheory Set

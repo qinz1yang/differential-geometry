@@ -7,6 +7,10 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConverge
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 open Set Filter
@@ -15,7 +19,6 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u uE uH
 

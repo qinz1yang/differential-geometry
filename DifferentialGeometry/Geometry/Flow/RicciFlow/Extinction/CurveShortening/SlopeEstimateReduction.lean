@@ -210,19 +210,19 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space 
 theorem loopFamilyLeastArea_eq_zero_of_subsingleton [Subsingleton M]
     (g : ℝ → SmoothRiemannianMetric I M) (γ : ℝ → ContinuousFreeLoop M) (t : ℝ) :
     loopFamilyLeastArea g γ t = 0 := by
-  have hmem : Width.diskArea (g t) (fun _ : Width.Disk => γ t 0) ∈
+  have hmem : DifferentialGeometry.Geometry.Measure.diskArea (g t) (fun _ : DifferentialGeometry.Geometry.Measure.Disk => γ t 0) ∈
       Width.competitorAreas (g t) (γ t) := by
-    refine ⟨⟨Width.constantLipschitzDisk (g t) (γ t 0), fun θ => ?_⟩, rfl⟩
+    refine ⟨⟨DifferentialGeometry.Geometry.Measure.constantLipschitzDisk (g t) (γ t 0), fun θ => ?_⟩, rfl⟩
     exact Subsingleton.elim _ _
-  have h0 : Width.diskArea (g t) (fun _ : Width.Disk => γ t 0) = 0 :=
-    Width.diskArea_const (g t) (γ t 0)
+  have h0 : DifferentialGeometry.Geometry.Measure.diskArea (g t) (fun _ : DifferentialGeometry.Geometry.Measure.Disk => γ t 0) = 0 :=
+    DifferentialGeometry.Geometry.Measure.diskArea_const (g t) (γ t 0)
   rw [h0] at hmem
   refine le_antisymm ?_ ?_
   · exact csInf_le (Width.competitorAreas_bddBelow (g t) (γ t)) hmem
   · rw [loopFamilyLeastArea]
     exact le_csInf ⟨_, hmem⟩ (fun u hu => by
       rcases hu with ⟨v, rfl⟩
-      exact Width.diskArea_nonneg (g t) v.1.map)
+      exact DifferentialGeometry.Geometry.Measure.diskArea_nonneg (g t) v.1.map)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
   [CompactSpace M] [Nonempty M] [I.Boundaryless] in

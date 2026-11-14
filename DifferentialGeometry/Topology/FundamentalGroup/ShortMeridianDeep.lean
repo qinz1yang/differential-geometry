@@ -23,6 +23,8 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Hyperbolic

@@ -5,6 +5,10 @@ public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.LongTime
+
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 
 noncomputable section
@@ -14,7 +18,6 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
-open DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 section S99

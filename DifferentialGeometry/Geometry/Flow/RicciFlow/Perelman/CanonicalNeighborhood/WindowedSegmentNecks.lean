@@ -94,7 +94,7 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
           _ = L * ((1 - eps) * g.inner y v v) := mul_assoc _ _ _
           _ ≤ _ := mul_le_mul_of_nonneg_left hc.1 hL.le
       exact hbound.trans (mul_le_mul_of_nonneg_right hLsq hb)
-  have hcontrol := KappaSolutions.inverse_distance_control_on_buffered_metric_ball
+  have hcontrol := DifferentialGeometry.CheegerGromovCompactness.inverse_distance_control_on_buffered_metric_ball
     g h W.embedding W.model.basepoint hLone (add_nonneg hA.le hB) hcompact hsource
     (fun y hy v => (hquad y hy v).1) (fun y hy v => (hquad y hy v).2)
   have hbaseSource : W.model.basepoint ∈ W.embedding.source :=

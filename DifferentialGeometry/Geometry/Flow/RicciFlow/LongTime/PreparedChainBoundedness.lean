@@ -473,7 +473,7 @@ theorem exists_prepared_time_scalar_escape_bdd
   obtain ⟨f, hf, rad, hrad, hradlim, Pl, maps, M, hcanonicalDomain, hradial, hcompact,
     hcapture, hmetric⟩ := hconv
   have hscalarOne : metricScalarAt Pl.metric Pl.basepoint = 1 :=
-    Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n
         rw [metricScalarAt_scaleMetric, hanchorR (ind (f n)),

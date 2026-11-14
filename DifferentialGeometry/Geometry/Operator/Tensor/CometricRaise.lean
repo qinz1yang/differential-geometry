@@ -19,6 +19,8 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -34,7 +36,6 @@ namespace TensorSpectral
 
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -80,7 +80,7 @@ theorem exists_first_null
           let hwcont : ContinuousOn (fun u : Real => q u w) (Set.Icc a b) :=
             hcont.comp (continuous_id.prodMk continuous_const).continuousOn
               (fun _u hu => ⟨hu, hwK⟩)
-          DifferentialGeometry.RicciFlow.exists_left_neg_of_continuousOn
+          DifferentialGeometry.Analysis.Parabolic.exists_left_neg_of_continuousOn
             (a := a) (b := t) (c := b) hat ht.2
             hwcont hneg
         have hrbad : (r, w) ∈ bad :=

@@ -5,11 +5,13 @@ public import DifferentialGeometry.Geometry.Metric.Scaling
 
 @[expose] public section
 
+
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Topology DifferentialGeometry
-open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Calculus

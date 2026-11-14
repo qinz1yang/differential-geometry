@@ -8,6 +8,8 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.FlatSurface
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Function

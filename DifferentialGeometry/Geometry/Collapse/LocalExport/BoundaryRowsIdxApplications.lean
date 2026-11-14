@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBi
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -184,7 +186,6 @@ theorem eventually_exists_smooth_firstVolumeScale_strict_between_and_le_on_colla
 
 section Completion
 
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Calculus

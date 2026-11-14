@@ -11,9 +11,10 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
 open Set Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

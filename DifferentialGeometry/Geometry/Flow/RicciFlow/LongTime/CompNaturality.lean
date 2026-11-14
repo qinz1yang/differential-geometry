@@ -16,13 +16,14 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff
 

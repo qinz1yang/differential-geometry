@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Horn
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
 open Set
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff ENNReal

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +18,7 @@ open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff ENNReal Topology
 

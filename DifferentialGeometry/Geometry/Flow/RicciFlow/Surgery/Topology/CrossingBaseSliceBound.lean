@@ -6,12 +6,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Init
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

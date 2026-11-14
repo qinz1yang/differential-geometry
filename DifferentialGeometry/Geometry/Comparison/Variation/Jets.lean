@@ -92,7 +92,7 @@ theorem hasDerivAt_binomial_inner_covFstIter
             (n.choose i : Real) * q (i + 1)) +
           ∑ i ∈ Finset.range (n + 1), (n.choose i : Real) * q i) r := by
     simpa only [mul_add, Finset.sum_add_distrib] using hsumRaw
-  rw [CheegerGromovCompactness.pascal_sum n q] at hsum
+  rw [DifferentialGeometry.Geometry.Connection.pascal_sum n q] at hsum
   simpa only [q] using hsum
 
 end Variation

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Neck.StandardCap
+
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
@@ -20,25 +22,25 @@ abbrev CompactDoubleCurvature.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDoubleCurvature.S3 := Metric.sphere (0 : CompactDoubleCurvature.E4) 1
 
 theorem normSq_iterCov_compactDoubleMetric_capMap (north : CompactDoubleCurvature.S3) (R : ℝ)
-    (hR : max transitionEnd 2 + 2 ≤ R) (k : ℕ) (x : CompactDoubleCurvature.E3) (hx : x ∈ Metric.ball 0 (R + 1)) :
+    (hR : max transitionEnd 2 + 2 ≤ R) (k : ℕ) (x : DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.E3) (hx : x ∈ Metric.ball 0 (R + 1)) :
     normSq0S (compactDoubleMetric north R hR) (compactDoubleCapMap north R x) (4 + k)
       (iterCov (compactDoubleMetric north R hR) 4 (metricRm04 (compactDoubleMetric north R hR))
         k (compactDoubleCapMap north R x)) =
       normSq0S metric x (4 + k) (iterCov metric 4 (metricRm04 metric) k x) := by
-  let U : TopologicalSpace.Opens CompactDoubleCurvature.E3 := ⟨Metric.ball 0 (R + 1), Metric.isOpen_ball⟩
+  let U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.E3 := ⟨Metric.ball 0 (R + 1), Metric.isOpen_ball⟩
   exact (normSq_iterCov_metricRm04_of_metric_isometry_on_open metric
     (compactDoubleMetric north R hR) U (compactDoubleCapMap north R)
     (contMDiff_compactDoubleCapMap north R).contMDiffOn
     (fun y hy v w => (compactDoubleMetric_cap_pullback north R hR y hy v w).symm) k ⟨x, hx⟩).symm
 
-theorem normSq_iterCov_compactDoubleMetric_antipodal_capMap (north : CompactDoubleCurvature.S3) (R : ℝ)
-    (hR : max transitionEnd 2 + 2 ≤ R) (k : ℕ) (x : CompactDoubleCurvature.E3) (hx : x ∈ Metric.ball 0 (R + 1)) :
+theorem normSq_iterCov_compactDoubleMetric_antipodal_capMap (north : DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.S3) (R : ℝ)
+    (hR : max transitionEnd 2 + 2 ≤ R) (k : ℕ) (x : DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.E3) (hx : x ∈ Metric.ball 0 (R + 1)) :
     let p := sphereAntipodalDiffeomorph (n := 3) (compactDoubleCapMap north R x)
     normSq0S (compactDoubleMetric north R hR) p (4 + k)
       (iterCov (compactDoubleMetric north R hR) 4 (metricRm04 (compactDoubleMetric north R hR)) k p) =
       normSq0S metric x (4 + k) (iterCov metric 4 (metricRm04 metric) k x) := by
-  let U : TopologicalSpace.Opens CompactDoubleCurvature.E3 := ⟨Metric.ball 0 (R + 1), Metric.isOpen_ball⟩
-  let F := (sphereAntipodalDiffeomorph (n := 3) : CompactDoubleCurvature.S3 → CompactDoubleCurvature.S3) ∘ compactDoubleCapMap north R
+  let U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.E3 := ⟨Metric.ball 0 (R + 1), Metric.isOpen_ball⟩
+  let F := (sphereAntipodalDiffeomorph (n := 3) : DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.S3 → DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.S3) ∘ compactDoubleCapMap north R
   have hF : ContMDiff (𝓡 3) (𝓡 3) ∞ F :=
     (sphereAntipodalDiffeomorph (n := 3)).contMDiff.comp (contMDiff_compactDoubleCapMap north R)
   exact (normSq_iterCov_metricRm04_of_metric_isometry_on_open metric
@@ -48,7 +50,7 @@ theorem normSq_iterCov_compactDoubleMetric_antipodal_capMap (north : CompactDoub
 
 theorem exists_pos_bounds_iterCov_compactDoubleMetric :
     ∃ A : ℕ → ℝ, (∀ k, 0 < A k) ∧
-      ∀ (north : CompactDoubleCurvature.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R) (k : ℕ) (p : CompactDoubleCurvature.S3),
+      ∀ (north : DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.S3) (R : ℝ) (hR : max transitionEnd 2 + 2 ≤ R) (k : ℕ) (p : DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.S3),
         Real.sqrt (normSq0S (compactDoubleMetric north R hR) p (4 + k)
           (iterCov (compactDoubleMetric north R hR) 4
             (metricRm04 (compactDoubleMetric north R hR)) k p)) ≤ A k := by

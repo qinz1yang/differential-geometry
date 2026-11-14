@@ -8,12 +8,12 @@ public import DifferentialGeometry.Analysis.Sobolev.Multiplication
 section
 noncomputable section
 
+
 namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 open scoped ContDiff _root_.Manifold _root_.Topology BigOperators
 
 variable

@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolum
 
 @[expose] public section
 
+
+open DifferentialGeometry.Geometry.Comparison
+
 set_option autoImplicit false
 noncomputable section
 open Set
@@ -13,7 +16,6 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.RicciFlow.LongTime
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 universe u
 

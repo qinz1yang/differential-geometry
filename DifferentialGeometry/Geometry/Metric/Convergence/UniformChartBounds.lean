@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Preco
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +20,6 @@ open scoped Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

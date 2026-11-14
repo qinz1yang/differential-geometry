@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Set
@@ -14,7 +16,6 @@ namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem inner_self_nonneg {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}

@@ -6,12 +6,14 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamil
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace

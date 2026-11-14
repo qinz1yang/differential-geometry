@@ -4,13 +4,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitne
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

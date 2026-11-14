@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
 set_option autoImplicit false
 noncomputable section
 open Set Function Filter Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic

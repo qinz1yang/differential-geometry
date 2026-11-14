@@ -13,6 +13,8 @@ import all Mathlib.Order.Notation
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Pullback
+
 open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow
@@ -21,7 +23,6 @@ open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation

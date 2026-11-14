@@ -71,7 +71,7 @@ theorem MinimizingArm.mem_closedBall_of_distance_add
     _ = ENNReal.ofReal (s + (s + t)) := (ENNReal.ofReal_add hs.1 (add_nonneg hs.1 ht.1)).symm
     _ ≤ _ := ENNReal.ofReal_le_ofReal (by linarith)
 
-theorem SecLower.sectionalBoundedBelowAt_of_minimizingArm_distance_add
+theorem _root_.DifferentialGeometry.Geometry.Curvature.SecLower.sectionalBoundedBelowAt_of_minimizingArm_distance_add
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} {c A : ℝ}
     (hsec : SecLower g c (riemannianClosedBallOf g x (3 * A)))
     (a b : MinimizingArm g x) {s t : ℝ}

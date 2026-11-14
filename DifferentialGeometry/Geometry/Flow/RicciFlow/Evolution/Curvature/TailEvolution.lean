@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Tail
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature
+
 set_option autoImplicit false
 
 noncomputable section

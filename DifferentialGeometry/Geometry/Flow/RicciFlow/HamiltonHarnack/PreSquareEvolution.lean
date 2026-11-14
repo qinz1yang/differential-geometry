@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConn
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+
 set_option autoImplicit false
 
 noncomputable section

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactConfor
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Manifold Set
 open scoped Manifold ContDiff Topology
 

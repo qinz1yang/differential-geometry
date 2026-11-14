@@ -45,7 +45,7 @@ theorem constantPositiveSectionalCurvatureMetric_iff [I.Boundaryless]
       field_simp [ne_of_gt hden] at hcurv
       linarith
     · rw [Geometry.metricRm04StandardAt_eq_zero_of_not_linearIndependent g x v w hLI]
-      have hden := RicciFlow.LongTime.gram_eq_zero_of_not_li g x v w hLI
+      have hden := DifferentialGeometry.Geometry.Curvature.gram_eq_zero_of_not_li g x v w hLI
       have hden' : g.inner x v v * g.inner x w w -
           g.inner x v w * g.inner x v w = 0 := by
         simpa only [pow_two] using hden

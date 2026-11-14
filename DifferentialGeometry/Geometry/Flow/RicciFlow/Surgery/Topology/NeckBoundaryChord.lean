@@ -9,9 +9,10 @@ public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 
 noncomputable section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 open Bundle Manifold MeasureTheory Set
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal RealInnerProductSpace
 open scoped EuclideanSpace
 

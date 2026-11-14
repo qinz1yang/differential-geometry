@@ -47,6 +47,8 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Integration
+
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Entropy

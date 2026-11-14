@@ -5,13 +5,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Traced
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold NNReal Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

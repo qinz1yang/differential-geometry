@@ -14,6 +14,9 @@ import all DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Point
 
 noncomputable section
 
+
+open DifferentialGeometry.Geometry.Curvature
+
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
@@ -24,10 +27,8 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (chartConnectionBilin chartConnectionBilin_apply)
 open DifferentialGeometry.Geometry (chartMetricBilin_eq_sum)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -186,9 +187,7 @@ namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (chartConnectionBilin chartConnectionBilin_apply)
 open DifferentialGeometry.Geometry (gaussDefectModelValue secondFundamentalFormAmbientAt_apply)
 
 variable {EN HN N E H M : Type*}

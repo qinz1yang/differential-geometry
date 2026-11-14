@@ -47,6 +47,8 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Curvature
+
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
@@ -315,7 +317,7 @@ theorem pointed_source_flow_rescaled_cone_exclusion_of_local_comparison
   have hmetric0 (a b : V) : edist a b = riemannianEDistOf (g 0) a b := by rw [hg0]; rfl
   have hscalar : metricScalarAt (g 0) p = 1 := by
     rw [hg0,metricScalarAt_restrictOpen]
-    exact Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains C hcanonical hbaseOne
+    exact DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains C hcanonical hbaseOne
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (g t) 0 univ := by
     intro t ht z _ v w
     have hn := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional

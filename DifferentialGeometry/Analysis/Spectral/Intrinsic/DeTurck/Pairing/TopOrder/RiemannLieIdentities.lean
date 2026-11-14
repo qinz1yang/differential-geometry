@@ -4,12 +4,14 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.T
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq)
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

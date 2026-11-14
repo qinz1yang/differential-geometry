@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicPrimit
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.FlatSurface
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold

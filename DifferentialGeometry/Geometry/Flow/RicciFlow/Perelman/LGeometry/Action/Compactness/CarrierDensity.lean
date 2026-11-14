@@ -11,6 +11,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 
 noncomputable section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Bundle Filter Function MeasureTheory Set

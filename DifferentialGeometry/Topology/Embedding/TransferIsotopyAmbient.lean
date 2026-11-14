@@ -4,13 +4,14 @@ public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.LongTime
+
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

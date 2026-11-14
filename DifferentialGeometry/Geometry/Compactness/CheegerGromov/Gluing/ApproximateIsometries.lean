@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -44,7 +46,6 @@ theorem staircaseEngineFrontier_of_framedPairwiseApproximateIsometries
       (I := I) Y hcomplete hconnected (h Y hcomplete hconnected hinj hbounds)
   exact ⟨C.canonical, C.connected⟩
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions in
 theorem framedPairwiseApproximateIsometries_of_seqBoundedGeometry
     (Y : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hgeom : SeqBoundedGeometry (I := I) Y) :
@@ -61,7 +62,6 @@ theorem framedPairwiseApproximateIsometries_of_seqBoundedGeometry
   exact hasSubsequencePairwiseApproximateIsometries_of_seqBoundedGeometry (I := I) Y
     hcomplete hconnected hgeom hinj
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions in
 theorem staircaseEngineFrontier_of_seqBoundedGeometry
     (Y : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hgeom : SeqBoundedGeometry (I := I) Y) :

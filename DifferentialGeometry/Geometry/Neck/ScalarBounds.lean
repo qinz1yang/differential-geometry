@@ -10,6 +10,8 @@ public import DifferentialGeometry.Topology.MetricSpace.PointSelection
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
 set_option autoImplicit false
 
 noncomputable section

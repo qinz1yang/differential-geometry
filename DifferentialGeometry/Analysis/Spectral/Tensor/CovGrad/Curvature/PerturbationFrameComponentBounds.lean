@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.Curvatur
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
   exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent fiberNormSqComponent_add
@@ -26,7 +28,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 

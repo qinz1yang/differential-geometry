@@ -4,13 +4,14 @@ public import DifferentialGeometry.Geometry.Curvature.FiniteJetTransfer
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Set Filter TopologicalSpace DifferentialGeometry.TensorLieDeriv
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curvature

@@ -8,6 +8,8 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 

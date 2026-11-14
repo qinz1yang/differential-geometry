@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepReparam
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 
 noncomputable section

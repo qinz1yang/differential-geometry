@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.CheegerGromovCompactness
+
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
@@ -127,7 +129,6 @@ end
 noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
@@ -265,7 +266,6 @@ end
 noncomputable section
 open Set Function DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u

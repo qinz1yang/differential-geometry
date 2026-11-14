@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman
+
 set_option autoImplicit false
 
 noncomputable section
@@ -13,7 +15,6 @@ noncomputable section
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal

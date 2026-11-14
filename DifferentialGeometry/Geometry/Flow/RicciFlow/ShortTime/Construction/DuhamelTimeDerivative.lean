@@ -11,6 +11,8 @@ public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Pullback
+
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -20,7 +22,6 @@ open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation

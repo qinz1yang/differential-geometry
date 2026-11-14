@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ChartC1A
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 set_option autoImplicit false
 
 noncomputable section

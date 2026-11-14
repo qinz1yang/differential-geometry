@@ -7,6 +7,8 @@ public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Extensi
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +21,6 @@ namespace DifferentialGeometry.Analysis
 open DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.Topology.Manifold.SmoothApproximation
-open DifferentialGeometry.CheegerGromovCompactness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

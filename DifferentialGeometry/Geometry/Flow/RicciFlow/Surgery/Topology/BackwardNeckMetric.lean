@@ -50,8 +50,10 @@ import all Mathlib.Topology.VectorBundle.Constructions
 
 noncomputable section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 open Bundle Set Filter Manifold
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor0SBundle

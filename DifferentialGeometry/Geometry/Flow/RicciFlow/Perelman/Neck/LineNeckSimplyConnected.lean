@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Neck.LineNeckSimplyConnected
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
@@ -13,7 +15,7 @@ open scoped Manifold ContDiff Topology ENNReal ContinuousMap
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace Sphere)
 open TopologicalSpace (Opens)
 

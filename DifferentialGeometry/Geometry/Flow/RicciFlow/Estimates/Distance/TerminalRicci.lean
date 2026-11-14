@@ -7,9 +7,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Mo
 
 noncomputable section
 
+
+open DifferentialGeometry.Analysis.Calculus
+
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped ENNReal Manifold ContDiff Topology Bundle
 
 namespace DifferentialGeometry.RicciFlow

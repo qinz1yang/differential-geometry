@@ -35,6 +35,9 @@ import all Mathlib.Topology.Order.Real
 
 @[expose] public section
 
+
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.ODE
+
 set_option autoImplicit false
 
 noncomputable section
@@ -44,7 +47,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 

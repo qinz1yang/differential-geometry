@@ -9,6 +9,8 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 
 open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
@@ -26,8 +28,6 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization

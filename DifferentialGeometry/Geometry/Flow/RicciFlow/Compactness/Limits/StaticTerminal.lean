@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff ENNReal
@@ -14,7 +16,6 @@ open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.CheegerGromovCompactness
 

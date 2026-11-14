@@ -86,7 +86,7 @@ theorem volume_image_lower_of_metric_lower (gM : SmoothRiemannianMetric I M)
     rw [hcomp_mf]
     simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
     exact hcomp x.val hx v
-  have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on
+  have hle := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_on
     gp gU hS'meas (by norm_num : (0 : ℝ) < 8 / 7) hcomp'
   rw [hS2] at hle
   have hc : ENNReal.ofReal (2 / 3) *

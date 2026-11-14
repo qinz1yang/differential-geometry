@@ -8,6 +8,8 @@ public import DifferentialGeometry.Topology.LocalHomeomorphism
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman
+
 set_option autoImplicit false
 noncomputable section
 
@@ -17,8 +19,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

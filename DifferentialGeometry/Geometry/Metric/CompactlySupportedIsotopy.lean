@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Metric.Isotopy.NearIdentity
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 
 noncomputable section

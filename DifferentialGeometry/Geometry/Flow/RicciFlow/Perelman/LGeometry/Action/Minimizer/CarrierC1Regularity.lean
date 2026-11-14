@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 set_option autoImplicit false
 
 noncomputable section

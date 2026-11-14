@@ -7,6 +7,8 @@ public import DifferentialGeometry.Topology.Homotopy.LoopModel
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.CheegerGromovCompactness
+
 open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
@@ -47,7 +49,6 @@ theorem SpatialNeck.interior_eq_empty_of_frontier_neck_in_neck_chart
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 theorem SpatialNeck.interior_eq_empty_of_frontier_sectional_lower_bound
     (cut : SpatialNeck g eps p)

@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAre
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 

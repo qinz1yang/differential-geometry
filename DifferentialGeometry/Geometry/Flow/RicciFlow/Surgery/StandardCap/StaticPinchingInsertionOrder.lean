@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Neck.StandardCap
+
 set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry

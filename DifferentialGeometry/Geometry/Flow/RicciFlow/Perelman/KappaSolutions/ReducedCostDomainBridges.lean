@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 
 @[expose] public section
 
+
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section
@@ -107,7 +110,6 @@ namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped ENNReal _root_.Manifold ContDiff _root_.Topology Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -146,9 +148,9 @@ theorem upperRightDiniLE_normalized_riemannianEDistOf_of_lt_two_mul
           Real.sqrt ((S.base.metric (T - tau)).inner (y tau)
             (mfderiv 𝓘(ℝ, ℝ) I y tau (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I y tau (1 : ℝ))))) :=
-  Extinction.Families.upperRightDiniLE_const_mul
+  DifferentialGeometry.Analysis.Calculus.upperRightDiniLE_const_mul
     (inv_nonneg.mpr (Real.sqrt_nonneg tau))
-    (Extinction.Families.upperRightDiniLE_of_forall_lt fun ε hε =>
+    (DifferentialGeometry.Analysis.Calculus.upperRightDiniLE_of_forall_lt fun ε hε =>
       eventually_slope_riemannianEDistOf_lt_of_lt_two_mul
         S hS ht hcomplete hK hr x y hx hy hshort hRic ε hε)
 
@@ -181,9 +183,9 @@ theorem upperRightDiniLE_normalized_riemannianEDistOf_of_two_mul_le
           Real.sqrt ((S.base.metric (T - tau)).inner (y tau)
             (mfderiv 𝓘(ℝ, ℝ) I y tau (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I y tau (1 : ℝ))))) :=
-  Extinction.Families.upperRightDiniLE_const_mul
+  DifferentialGeometry.Analysis.Calculus.upperRightDiniLE_const_mul
     (inv_nonneg.mpr (Real.sqrt_nonneg tau))
-    (Extinction.Families.upperRightDiniLE_of_forall_lt fun ε hε =>
+    (DifferentialGeometry.Analysis.Calculus.upperRightDiniLE_of_forall_lt fun ε hε =>
       eventually_slope_riemannianEDistOf_lt_of_two_mul_le
         S hS ht hcomplete hr x y hx hy hlong hRic ε hε)
 
@@ -192,7 +194,6 @@ end DifferentialGeometry.RicciFlow
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set
-open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped _root_.Topology
 
 theorem exists_reducedCost_upperRightDiniLE (n Lm LM : ℝ) (hn : 1 ≤ n)

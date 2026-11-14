@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cros
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.ODE
+
 set_option autoImplicit false
 
 noncomputable section

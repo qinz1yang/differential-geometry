@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeB
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 open Set Filter Topology

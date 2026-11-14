@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Ri
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Comparison
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold Set

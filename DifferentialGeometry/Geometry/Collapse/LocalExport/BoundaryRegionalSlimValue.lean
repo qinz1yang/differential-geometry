@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalCh
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +18,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse

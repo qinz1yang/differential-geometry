@@ -19,6 +19,8 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -34,7 +36,6 @@ namespace CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff _root_.Topology
 open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 
-open DifferentialGeometry.RicciFlow
 
 section ZeroOrder
 

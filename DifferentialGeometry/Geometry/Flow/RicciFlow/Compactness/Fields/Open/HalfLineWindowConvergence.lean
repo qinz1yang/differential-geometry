@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Te
 
 section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
@@ -49,7 +51,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
@@ -135,7 +136,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u

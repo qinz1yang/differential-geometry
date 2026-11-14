@@ -19,6 +19,8 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 
@@ -29,7 +31,6 @@ open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.VectorField
 open scoped Manifold ContDiff
 
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Topology

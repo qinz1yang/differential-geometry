@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTracelessHessian
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 
 noncomputable section
@@ -13,7 +15,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Integral.Measure
 open Bundle Filter Topology Set MeasureTheory
 open scoped Manifold ContDiff
 

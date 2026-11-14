@@ -8,6 +8,8 @@ public import DifferentialGeometry.Analysis.ODE.JetBootstrap
 
 @[expose] public section
 
+
+
 set_option autoImplicit false
 
 open Set Metric
@@ -235,16 +237,16 @@ theorem chart_jet_bound [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[
       (univ : Set (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ))) ×ˢ (T ×ˢ (univ : Set (E →L[ℝ] E)))) :=
     (ContinuousLinearMap.isOpen_setOfPred_isInvertible.prod isOpen_univ).prod
       (hT.prod isOpen_univ)
-  have hΦ : ContDiffOn ℝ ∞ (DifferentialGeometry.RicciFlow.LongTime.chartODE P) (({A : E →L[ℝ] E →L[ℝ] ℝ | A.IsInvertible} ×ˢ
+  have hΦ : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Riemannian.Geodesic.chartODE P) (({A : E →L[ℝ] E →L[ℝ] ℝ | A.IsInvertible} ×ˢ
       (univ : Set (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ))) ×ˢ (T ×ˢ (univ : Set (E →L[ℝ] E)))) :=
-    DifferentialGeometry.RicciFlow.LongTime.contDiffOn_chartODE hT hP
-  obtain ⟨C, hC⟩ := DifferentialGeometry.RicciFlow.LongTime.bootstrap_jet_bound (E := E) (Φ := DifferentialGeometry.RicciFlow.LongTime.chartODE P) ht hΦ hK hKt B n
+    DifferentialGeometry.Geometry.Riemannian.Geodesic.contDiffOn_chartODE hT hP
+  obtain ⟨C, hC⟩ := DifferentialGeometry.Analysis.ODE.bootstrap_jet_bound (E := E) (Φ := DifferentialGeometry.Geometry.Riemannian.Geodesic.chartODE P) ht hΦ hK hKt B n
   refine ⟨η, hη, C, ?_⟩
   intro Ψ V hV hVK hΨ hΨK hjet
   obtain ⟨hGt, hmem, hγB⟩ := hval Ψ V hV hVK hΨ hΨK hjet
   have hdΨ : ContDiffOn ℝ ∞ (fderiv ℝ Ψ) V := hΨ.fderiv_of_isOpen hV (by exact_mod_cast le_top)
   have hODE : ∀ x ∈ V, fderiv ℝ (fun x => (Ψ x, fderiv ℝ Ψ x)) x =
-      DifferentialGeometry.RicciFlow.LongTime.chartODE P ((pullbackForm (P (Ψ x), fderiv ℝ Ψ x),
+      DifferentialGeometry.Geometry.Riemannian.Geodesic.chartODE P ((pullbackForm (P (Ψ x), fderiv ℝ Ψ x),
         fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) x), (Ψ x, fderiv ℝ Ψ x)) := by
     intro x hx
     have hz : Ψ x ∈ T := hKzT (hΨK hx)
@@ -254,7 +256,7 @@ theorem chart_jet_bound [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[
       exact h.1.1
     have hPd : DifferentiableAt ℝ P (Ψ x) :=
       (hP.contDiffAt (hT.mem_nhds hz)).differentiableAt (by simp)
-    exact DifferentialGeometry.RicciFlow.LongTime.fderiv_chartPair_eq hPd (hΨ.contDiffAt (hV.mem_nhds hx)) (hsym _ hz) hinv
+    exact DifferentialGeometry.Geometry.Riemannian.Geodesic.fderiv_chartPair_eq hPd (hΨ.contDiffAt (hV.mem_nhds hx)) (hsym _ hz) hinv
   have hw := hC (fun x => (pullbackForm (P (Ψ x), fderiv ℝ Ψ x),
       fderiv ℝ (fun x => pullbackForm (P (Ψ x), fderiv ℝ Ψ x)) x))
     (fun x => (Ψ x, fderiv ℝ Ψ x)) V hV (hGt.prodMk (hGt.fderiv_of_isOpen hV (by exact_mod_cast le_top)))

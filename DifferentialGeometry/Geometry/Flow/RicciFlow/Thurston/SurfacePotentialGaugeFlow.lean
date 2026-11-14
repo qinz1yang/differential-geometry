@@ -48,6 +48,8 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 set_option autoImplicit false
 
 noncomputable section
@@ -55,7 +57,6 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 

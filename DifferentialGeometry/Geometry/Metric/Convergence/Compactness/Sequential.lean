@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Window.AllOrders
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +19,6 @@ namespace CheegerGromovCompactness
 open scoped Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow
 open Filter
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]

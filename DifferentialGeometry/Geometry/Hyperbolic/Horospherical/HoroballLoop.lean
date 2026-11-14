@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.HoroballCus
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Hyperbolic.Horospherical
+
 set_option autoImplicit false
 noncomputable section
 open Set Function

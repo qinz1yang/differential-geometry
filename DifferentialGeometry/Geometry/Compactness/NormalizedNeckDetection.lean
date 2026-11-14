@@ -64,7 +64,7 @@ theorem eventually_normalized_neck_of_pointed_cylinder_limit
     intro z hz
     exact ⟨mem_univ _, hz.1.le, hz.2.le⟩
   obtain ⟨i0, hi0⟩ :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedMaps_eventually_fixedDomain_metric_close
+    DifferentialGeometry.CheegerGromovCompactness.pointedMaps_eventually_fixedDomain_metric_close
       Phi C hcanonical e (neckBuffer δ) Kbuffer hbuffer hUbuffer
       (neckClosedTest δ) (isCompact_neckClosedTest δ) k δ hδ
   filter_upwards [eventually_ge_atTop i0] with i hi

@@ -1241,10 +1241,10 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
   have hP₁arc : Schoenflies.IsArcBetween P₁ p q := by
     rw [← hΓp, ← hΓq]
     exact isArcBetween_image_Icc hΓ.continuous hinj hR0
-  have hC := RicciFlow.LongTime.isJordanCurve_sphere hR0
+  have hC := DifferentialGeometry.Analysis.Complex.isJordanCurve_sphere hR0
   have hcut := isCutPair_semicircles hR0
   have hP₁C : P₁ \ {p, q} ⊆ inside (sphere (0 : Plane) R) := by
-    rw [RicciFlow.LongTime.inside_sphere hR0]
+    rw [DifferentialGeometry.Analysis.Complex.inside_sphere hR0]
     rintro _ ⟨⟨s, hs, rfl⟩, hne⟩
     have hs' : |s| < R := by
       rcases lt_or_eq_of_le (abs_le.mpr hs) with h | h
@@ -1259,7 +1259,7 @@ theorem exists_diffeomorph_axis_line {Γ : ℝ → Plane} (hΓ : ContDiff ℝ �
     DifferentialGeometry.Topology.PlanarJordan.closed_crosscut_regions hC hP₁arc hcut hP₁C
   obtain ⟨-, -, hD₁trace₁, hD₁trace₂⟩ :=
     DifferentialGeometry.Topology.PlanarJordan.crosscut_regions hC hP₁arc hcut hP₁C
-  rw [RicciFlow.LongTime.inside_sphere hR0, sphere_union_ball] at hD₁cover
+  rw [DifferentialGeometry.Analysis.Complex.inside_sphere hR0, sphere_union_ball] at hD₁cover
   set D₀₁ := halfDisc R 1 with hD₀₁def
   set D₀₂ := halfDisc R (-1) with hD₀₂def
   set J₁₁ := semicircle R 1 ∪ P₁ with hJ₁₁def

@@ -6,10 +6,12 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RiemannRicc
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

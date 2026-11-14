@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
 
 @[expose] public section
 
+
+open DifferentialGeometry.Geometry.Curvature
+
 set_option autoImplicit false
 
 noncomputable section
@@ -232,7 +235,6 @@ end DifferentialGeometry.Geometry.Curvature.DimensionThree
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry.Dim3Reaction
-open DifferentialGeometry.RicciFlow
 open scoped BigOperators
 
 theorem curvatureOperatorReaction3_apply_eq_negative_b_comp

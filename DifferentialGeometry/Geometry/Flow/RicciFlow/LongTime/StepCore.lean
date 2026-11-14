@@ -11,11 +11,15 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepPieces
 
 @[expose] public section
 
+
+open DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness
 open Set TopologicalSpace Manifold Bundle
 open scoped Manifold ContDiff ENNReal
 
@@ -43,7 +47,7 @@ theorem exists_ckAtlas_cover {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     fun i => hrsub _⟩, fun y hy => ?_⟩
   obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.1 (ht hy)
   refine mem_iUnion.2 ⟨t.equivFin ⟨x, hx⟩, ?_⟩
-  simpa [CkAtlas.U, U] using hyx
+  simpa [DifferentialGeometry.Geometry.Riemannian.Exponential.CkAtlas.U, U] using hyx
 
 theorem step_good (H : FiniteVolumeHyperbolicModel.{u})
     {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]

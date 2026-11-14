@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.ODE.ScalarComparison
 
 noncomputable section
 
+open DifferentialGeometry.Analysis.ODE
+
 open Set Filter
 open scoped Topology
 
@@ -53,9 +55,9 @@ theorem ScalarComparisonHypotheses.rescale {c H r : ℝ} {E : Set ℝ} {W : ℝ 
       (continuous_const.mul continuous_id).continuousWithinAt
       (fun _ hs => mul_le_mul_of_nonneg_left hs hr.le)).const_mul r⁻¹
   · intro t ht
-    exact DifferentialGeometry.RicciFlow.Extinction.Families.incoming_liminf_rescale hr (h.incoming_jump (r * t) ht)
+    exact DifferentialGeometry.Analysis.Calculus.incoming_liminf_rescale hr (h.incoming_jump (r * t) ht)
   · intro t ht htE
-    have hd := DifferentialGeometry.RicciFlow.Extinction.Families.upperRightDiniLE_rescale hr (h.dini (r * t) (mul_mem_Ico hr ht) htE)
+    have hd := DifferentialGeometry.Analysis.Calculus.upperRightDiniLE_rescale hr (h.dini (r * t) (mul_mem_Ico hr ht) htE)
     have heq : -2 * Real.pi + 3 * W (r * t) / (4 * (r * t + c)) =
         -2 * Real.pi + 3 * (r⁻¹ * W (r * t)) / (4 * (t + c / r)) := by
       have htc : 0 < t + c / r := add_pos_of_nonneg_of_pos ht.1 (div_pos h.c_pos hr)

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Reta
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Extinction.Families
+
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +18,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 theorem hasExtinctObservationTower_of_retainedCoreTower_scalarLowerBound
     {M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3}

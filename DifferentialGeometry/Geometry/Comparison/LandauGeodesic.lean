@@ -5,6 +5,10 @@ public import DifferentialGeometry.Analysis.Calculus.Interpolation.Interpolation
 
 @[expose] public section
 
+
+
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +19,6 @@ open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

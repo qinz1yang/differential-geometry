@@ -50,9 +50,11 @@ import all Mathlib.Topology.Metrizable.Basic
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.CheegerGromovCompactness
+
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace

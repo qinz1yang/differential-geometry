@@ -47,7 +47,7 @@ def TerminalLimit.ofMetricCompactLimit {eps kappa sigma : ℝ} {Phi : ℝ → �
     (hconnected : ConnectedSpace P.limit.M) :
     TerminalLimit X := by
   have hscalar_one : metricScalarAt P.limit.metric P.limit.basepoint = 1 :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains
       P.convergence.metrics hcanonical
       (c := 1) (fun k => by
         have hk := X.base_one (P.subseq k)

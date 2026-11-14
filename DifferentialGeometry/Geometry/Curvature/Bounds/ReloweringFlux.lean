@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Connection
+
 namespace DifferentialGeometry.Geometry.Curvature
 
 open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow

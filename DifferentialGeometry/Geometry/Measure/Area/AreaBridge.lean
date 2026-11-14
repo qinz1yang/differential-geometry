@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Measure

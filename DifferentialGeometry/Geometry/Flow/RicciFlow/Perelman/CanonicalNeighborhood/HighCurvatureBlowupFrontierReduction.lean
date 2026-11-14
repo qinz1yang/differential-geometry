@@ -63,7 +63,7 @@ theorem metricScalar_base_eq_one_of_canonical_metricConvergence
       (X.obj (phi k)).basepoint = 1) :
     metricScalarAt (I := ThreeSpaceModel) L.metric L.basepoint = 1 := by
   have hlim :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_canonical_metric_convergence
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_canonical_metric_convergence
       (I := ThreeSpaceModel) (Phi := F) hconv L.basepoint
   have hev : (fun k => metricScalarAt (I := ThreeSpaceModel) (X.obj (phi k)).metric
       (F.map k L.basepoint)) = fun _ : ℕ => (1 : ℝ) := by

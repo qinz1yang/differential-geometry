@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.InjectivityRadius
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman
+
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +19,6 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measu
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Riemannian
 open scoped ContDiff Manifold Topology ENNReal
 
@@ -52,7 +53,7 @@ theorem standard_initial_ball_volume_lower :
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     rfl
   obtain ⟨K, hK, hcurv⟩ :=
-    DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0
+    DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0
   obtain ⟨c, hc, hinj⟩ :=
     DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius
   have hRm : ∀ p : StandardInitialVolumeLower.E3, Real.sqrt (normSq0S g p 4 (metricRm04At g p)) ≤ K :=
@@ -77,7 +78,7 @@ theorem standard_uniform_initial_reducedVolume_lower (H : ℝ) (hH : 0 < H) :
           DifferentialGeometry.RicciFlow.redVolume S.val.toSolutionOn T x T := by
   let : NeZero (Module.finrank ℝ StandardInitialVolumeLower.E3) := ⟨by simp⟩
   obtain ⟨K, hK, hinit⟩ :=
-    DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0
+    DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0
   obtain ⟨c, hc, hinj⟩ :=
     DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius
   refine ⟨standard_solution_nonempty, initialReducedVolumeLowerCoeff 3 H K c,

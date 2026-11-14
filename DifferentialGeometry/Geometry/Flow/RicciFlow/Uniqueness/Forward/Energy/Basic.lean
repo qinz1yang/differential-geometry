@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Connection
+
 set_option autoImplicit false
 
 noncomputable section

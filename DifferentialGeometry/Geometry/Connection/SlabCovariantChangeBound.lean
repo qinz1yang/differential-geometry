@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Conne
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Connection
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Set

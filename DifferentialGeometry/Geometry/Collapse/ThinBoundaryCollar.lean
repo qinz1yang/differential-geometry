@@ -6,6 +6,8 @@ public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Collapse
+
 set_option autoImplicit false
 
 noncomputable section
@@ -35,7 +37,7 @@ def CuspEmbedding.ofTruncation {W : CompactCarrier.{u}} {H : FiniteVolumeHyperbo
     (hslice : Set.range (fun t : Topology.Torus => (f ∘ T.cuspMap i) (t, halfZero)) = X)
     (hX : X ⊆ W.model.boundary W.Carrier) :
     CuspEmbedding W g K δ X :=
-  CuspEmbedding.ofSlice (T.cusp i) (f ∘ T.cuspMap i)
+  DifferentialGeometry.Geometry.Collapse.CuspEmbedding.ofSlice (T.cusp i) (f ∘ T.cuspMap i)
     ((hf.comp (T.cuspEmbedding i).contMDiff.contMDiffOn hrange).of_le
       (by exact_mod_cast le_top))
     hemb

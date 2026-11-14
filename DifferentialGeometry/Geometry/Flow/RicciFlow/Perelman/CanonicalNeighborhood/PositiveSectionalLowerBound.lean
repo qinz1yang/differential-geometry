@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (three_bivector_quadratic_realized)
+open DifferentialGeometry.Geometry.Curvature.DimensionThree (three_bivector_quadratic_realized)
 
 universe u
 

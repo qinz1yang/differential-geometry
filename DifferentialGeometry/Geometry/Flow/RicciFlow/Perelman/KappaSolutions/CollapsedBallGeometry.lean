@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Measure
+
 set_option autoImplicit false
 noncomputable section
 

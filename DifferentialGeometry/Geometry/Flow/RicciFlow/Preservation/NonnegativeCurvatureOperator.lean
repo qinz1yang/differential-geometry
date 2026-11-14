@@ -8,6 +8,8 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveSemidefini
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 set_option autoImplicit false
 
 noncomputable section
@@ -154,7 +156,7 @@ private def ricciUpperBoundCoordReact
       ricciCoordReact (I := I) S t x v
 
 noncomputable def ricciUpperBoundReact : TwoTensorReaction (I := I) (M := M) :=
-  Tensor02ReactionAt.toRawSymm (I := I) (M := M)
+  DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm (I := I) (M := M)
     (fun _t g _x A => ricciUpperBoundReactAt (I := I) g A)
 
 private theorem ricciUpperBoundReact_eval
@@ -176,7 +178,7 @@ private theorem ricciUpperBoundReact_eval
       (ricci_upper_bound_sec_symm (I := I) S Set.univ) t (by simp) x
   rw [show
       twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S) t = Araw by rfl]
-  rw [ricciUpperBoundReact, Tensor02ReactionAt.toRawSymm_eval_of_bilin
+  rw [ricciUpperBoundReact, DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_eval_of_bilin
     (I := I) (M := M) (fun _t g x A => ricciUpperBoundReactAt (I := I) g A)
     t (S.base.metric t) Araw x hbilin]
   have hrealSec :
@@ -639,7 +641,7 @@ private theorem ricciUpperBoundReact_realizes_block
         (tensor02OfRawAt (I := I) (M := M)
           (rawSym2 (I := I) (M := M) Araw) x
           (rawSym2_bilin (I := I) (M := M) hbilin)) (vec2 (I := I) (basis 0) (basis 0)) := by
-  rw [ricciUpperBoundReact, Tensor02ReactionAt.toRawSymm_eval_of_bilin
+  rw [ricciUpperBoundReact, DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_eval_of_bilin
     (I := I) (M := M) (fun _t g x A => ricciUpperBoundReactAt (I := I) g A)
     t g Araw x hbilin]
 
@@ -682,7 +684,7 @@ private theorem ricci_upper_bound_reaction_null_symm
   have hBout : TwoTensorBilinearAt (I := I) (M := M)
       (ricciUpperBoundReact t (G t) A) x := by
     simpa [ricciUpperBoundReact] using
-      (Tensor02ReactionAt.toRawSymm_output_bilin (I := I) (M := M) G
+      (DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_output_bilin (I := I) (M := M) G
         (fun _t g x A => ricciUpperBoundReactAt (I := I) g A) U t ht A x)
   by_cases hv0 : v = 0
   · subst v
@@ -721,7 +723,7 @@ private theorem ricci_upper_bound_reaction_null_symm
 private theorem ricciUpperBoundReact_symmInputOn
     (G : Real → SmoothRiemannianMetric I M) (U : Set Real) :
     TensorReactionSymmInputOn (I := I) (M := M) G ricciUpperBoundReact U :=
-  Tensor02ReactionAt.toRawSymm_symmInputOn (I := I) (M := M) G
+  DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_symmInputOn (I := I) (M := M) G
     (fun _t g _x A => ricciUpperBoundReactAt (I := I) g A) U
 
 theorem ricci_upper_bound_reaction_null
@@ -842,7 +844,7 @@ private theorem ricciUpperBoundReact_barrier_eq
         (rawSym2_bilin (I := I) (M := M) hbilinB) =
       (ricciUpperBoundSec S) t x + c • metricTensorField (I := I) (S.base.metric t) x :=
     tensor02_realizes_ext (I := I) (M := M) hrealBundled hrealB
-  rw [ricciUpperBoundReact, Tensor02ReactionAt.toRawSymm_eval_of_bilin
+  rw [ricciUpperBoundReact, DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_eval_of_bilin
     (I := I) (M := M) (fun _t g x A => ricciUpperBoundReactAt (I := I) g A)
     t (S.base.metric t) Barr x hbilinB]
   rw [hB]
@@ -1025,7 +1027,7 @@ private theorem ricciUpperBoundSecCore
     TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M)
       (fun t : Real => S.base.metric t) (ricciUpperBoundSec S)
       (fun _t x => (0 : TangentSpace I x)) ricciUpperBoundReact T := by
-  exact TensorWeakMaximumPrincipleSectionCompactness.ofSmoothMetric (I := I) (M := M)
+  exact DifferentialGeometry.Analysis.Parabolic.TensorWeakMaximumPrincipleSectionCompactness.ofSmoothMetric (I := I) (M := M)
     (G := S.family) (S := ricciUpperBoundSec S)
     (X := fun _t x => (0 : TangentSpace I x)) (N := ricciUpperBoundReact) (T := T)
     hTsub hS.smoothMetric

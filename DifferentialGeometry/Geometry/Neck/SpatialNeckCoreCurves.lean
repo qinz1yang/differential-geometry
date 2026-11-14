@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Comparison.Toponogov
+
 set_option autoImplicit false
 
 noncomputable section

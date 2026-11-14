@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 
 noncomputable section
@@ -13,7 +15,7 @@ open scoped Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 

@@ -6,10 +6,12 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOp
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Bundle
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions (three_bivector_quadratic_realized)
+open DifferentialGeometry.Geometry.Curvature.DimensionThree (three_bivector_quadratic_realized)
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

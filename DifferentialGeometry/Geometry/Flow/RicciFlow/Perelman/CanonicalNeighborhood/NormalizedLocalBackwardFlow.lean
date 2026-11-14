@@ -104,7 +104,7 @@ private theorem secLower_zero_of_local_normalized_metric_convergence
     have hh : 0 ≤ metricRm04StandardAt g x v w w v := hsec x v w
     simpa only [SecLower, zero_mul, metricRm04StandardAt_apply, hslots] using hh
   · intro ht0
-    apply KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains C hcanonical
+    apply DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains C hcanonical
     intro i
     change metricScalarAt (G i) ⟨L.basepoint, hp⟩ = 1
     rw [hscalar, hbase, ht0]

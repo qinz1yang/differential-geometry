@@ -88,7 +88,7 @@ theorem exists_backward_extension_of_model_curvature_bound
           intro K hK p epsilon hepsilon
           obtain ⟨j, hj⟩ := hconv n K hK p epsilon hepsilon
           exact ⟨j, fun i hi => hj i hi t (hsub ht)⟩)
-    have htconv := (KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+    have htconv := (DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
       Qconv hQcanonical (⟨y, hyn⟩ : U n)).abs
     have hlimit : |metricScalarAt ((G t).restrictOpen (U n)) (⟨y, hyn⟩ : U n)| ≤ C := by
       apply le_of_tendsto htconv

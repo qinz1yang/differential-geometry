@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.We
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis.Parabolic

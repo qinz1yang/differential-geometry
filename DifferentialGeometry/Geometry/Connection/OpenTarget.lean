@@ -37,7 +37,7 @@ theorem covDerivAlong_restrictOpen
       (continuous_subtype_val.continuousAt.comp hγ).eventually
         ((chartAt H (γ t : M)).open_source.mem_nhds (mem_chart_source H (γ t : M)))
     filter_upwards [hn] with s hs
-    exact congrArg (fun L => L (V s)) (RicciFlow.LongTime.tangent_trivialization_open U (γ t) (γ s) hs)
+    exact congrArg (fun L => L (V s)) (DifferentialGeometry.Geometry.Connection.tangent_trivialization_open U (γ t) (γ s) hs)
   unfold covDerivAlong
   erw [tangent_symm_trivialization_open]
   congr 1

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.Homeomorph.JordanAnnulus
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Complex
+
 set_option autoImplicit false
 noncomputable section
 open Set Metric Schoenflies DifferentialGeometry.Topology DifferentialGeometry.Topology.PlanarJordan

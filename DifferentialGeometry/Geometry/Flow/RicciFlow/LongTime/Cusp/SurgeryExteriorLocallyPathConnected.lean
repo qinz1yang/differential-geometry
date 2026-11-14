@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.LoopCol
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Hyperbolic
+
 set_option autoImplicit false
 
 noncomputable section

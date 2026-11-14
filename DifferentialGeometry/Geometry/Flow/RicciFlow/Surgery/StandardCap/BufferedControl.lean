@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 set_option autoImplicit false
 
 noncomputable section

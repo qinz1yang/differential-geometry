@@ -164,7 +164,7 @@ theorem limit_einstein_of_tracefree_ricci_zero
       DifferentialGeometry.Geometry.Curvature.tracefreeRicciEigenNormSq3 l1 l2 l3 = 0 := by
     have htf_x := htf x
     rw [DifferentialGeometry.RicciFlow.traceFreeRicciNormSq,
-      DifferentialGeometry.RicciFlow.traceFreeRicciNormSqOf,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.traceFreeRicciNormSqOf,
       hscalar, hnorm,
       DifferentialGeometry.RicciFlow.ricciNormAt_diag (I := I) (M := L.N) hdiag] at htf_x
     simpa [DifferentialGeometry.RicciFlow.traceFreeRicciNormSqAt,

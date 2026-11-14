@@ -10,6 +10,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 set_option autoImplicit false
 
 noncomputable section

@@ -34,6 +34,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Surgery
+
 set_option autoImplicit false
 
 noncomputable section
@@ -95,7 +97,6 @@ namespace DifferentialGeometry
 namespace RicciFlow
 namespace Surgery
 
-open DifferentialGeometry.RicciFlow.Perelman
 
 universe u uE uH
 
@@ -117,7 +118,6 @@ end DifferentialGeometry
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.RicciFlow.Surgery
 
 universe u uE uH
 

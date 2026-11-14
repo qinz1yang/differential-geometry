@@ -6,13 +6,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceScala
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal

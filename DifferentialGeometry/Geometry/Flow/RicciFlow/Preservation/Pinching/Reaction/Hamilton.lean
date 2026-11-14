@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

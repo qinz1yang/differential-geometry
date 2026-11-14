@@ -8,9 +8,10 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.Spectral
@@ -1980,9 +1981,9 @@ theorem scalarSub_le_dNorm
         = chartInvGramMatrix (I := I) g x x i j := by
     intro g i j
     rw [chartInvGramOnE_def, extChartAt_to_inv]
-  rw [DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq (I := I) u x
+  rw [DifferentialGeometry.Geometry.Curvature.metricScalar_chartTrace_eq (I := I) u x
       (self_mem_chartLeviCivitaGoodSet (I := I) x),
-    DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq (I := I) u' x
+    DifferentialGeometry.Geometry.Curvature.metricScalar_chartTrace_eq (I := I) u' x
       (self_mem_chartLeviCivitaGoodSet (I := I) x)]
   simp only [hbr]
   have hdiff : (∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),

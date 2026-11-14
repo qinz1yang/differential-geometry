@@ -10,6 +10,8 @@ public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.RicciFlow
+
 set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory intervalIntegral
@@ -24,7 +26,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization

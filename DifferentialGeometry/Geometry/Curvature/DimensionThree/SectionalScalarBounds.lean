@@ -85,7 +85,7 @@ theorem sqrt_normSq0S_le_of_sectional_lower_scalar_upper
   have hoperator : curvatureOperatorLowerBoundAt g x A k := by
     intro n c v w
     obtain ⟨a, b, hgram, hvalue⟩ :=
-      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.three_bivector_quadratic_realized
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.three_bivector_quadratic_realized
         g x hdim A c v w
     have hab := hsec a b
     change -k * (g.inner x a a * g.inner x b b - g.inner x a b ^ 2) ≤

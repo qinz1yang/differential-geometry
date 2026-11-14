@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Traced
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +19,6 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u v
 
@@ -139,7 +140,7 @@ theorem
         obtain ⟨first, htrace, hstart⟩ := hn.2.2
         exact ⟨hn.1, hn.2.1, first, Fin.le_last first, htrace, hstart⟩) hvol
   have hbase : metricScalarAt P.metric P.basepoint = 1 :=
-    Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M hM (by
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M hM (by
       intro n
       change metricScalarAt (scaleMetric (Q (f n)) (zero_lt_one.trans_le (hQ (f n)))
         (L (f n)).metric) (x (f n)) = 1

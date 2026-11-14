@@ -29,7 +29,7 @@ private theorem gramE_entry_continuousOn
     ContinuousOn (fun x => DifferentialGeometry.RicciFlow.gramE e g basis x i j) e.baseSet := by
   classical
   have h := (DifferentialGeometry.RicciFlow.gCompField_mdiffOn e g basis ![i, j]).continuousOn
-  simpa [DifferentialGeometry.RicciFlow.gramE, DifferentialGeometry.RicciFlow.frameComp0S_apply, Tensor0SBundle.metricTensorField_apply] using h
+  simpa [DifferentialGeometry.RicciFlow.gramE, DifferentialGeometry.Geometry.Connection.frameComp0S_apply, Tensor0SBundle.metricTensorField_apply] using h
 
 omit [Fintype Idx] [DecidableEq Idx] in
 theorem exists_pos_bound_localFrame_on_compact [Finite Idx]
@@ -151,7 +151,7 @@ theorem exists_abs_gramInv_le_of_lower_bound
     |(DifferentialGeometry.RicciFlow.gramE e g basis y)⁻¹ i j| =
         |DifferentialGeometry.RicciFlow.ginvCompField e g basis y ![i, j]| := by
       simp only [DifferentialGeometry.RicciFlow.ginvCompField, Matrix.cons_val_zero, Matrix.cons_val_one]
-    _ ≤ DifferentialGeometry.RicciFlow.compL2 (DifferentialGeometry.RicciFlow.ginvCompField e g basis y) := by
+    _ ≤ DifferentialGeometry.Geometry.Connection.compL2 (DifferentialGeometry.RicciFlow.ginvCompField e g basis y) := by
       apply Real.abs_le_sqrt
       exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ ![i, j])
     _ ≤ Real.sqrt (Fintype.card Idx) / (lam * c) := by

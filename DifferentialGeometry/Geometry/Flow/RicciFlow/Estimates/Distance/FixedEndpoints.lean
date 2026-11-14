@@ -8,6 +8,9 @@ import all DifferentialGeometry.Analysis.Calculus.DiniComparison
 
 @[expose] public section
 
+
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 noncomputable section
 
@@ -15,10 +18,8 @@ open Bundle Filter Manifold Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped ENNReal Manifold ContDiff Topology
 
-open DifferentialGeometry.RicciFlow.Extinction.Families (endpoint_le_of_no_events)
 
 namespace DifferentialGeometry.RicciFlow
 

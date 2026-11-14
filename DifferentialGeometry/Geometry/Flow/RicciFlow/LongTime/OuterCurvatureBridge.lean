@@ -6,12 +6,14 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
 open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold

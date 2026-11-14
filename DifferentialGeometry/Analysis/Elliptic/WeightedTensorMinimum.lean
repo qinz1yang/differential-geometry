@@ -120,14 +120,14 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
         ContMDiffSection I E ∞ (TangentSpace I : M → Type _) := fun _ => V
     have hraw := TensorMultilinear.contMDiff_tensor0SField_apply
       (I := I) (M := M) B Slots
-    simpa [phi, Slots, DifferentialGeometry.RicciFlow.vec2_self_eq_const] using hraw
+    simpa [phi, Slots, DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const] using hraw
   have hphix : phi x = 0 := by
-    simpa [phi, hV, tensorQuadraticForm, DifferentialGeometry.RicciFlow.vec2_self_eq_const] using hBnull
+    simpa [phi, hV, tensorQuadraticForm, DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const] using hBnull
   have hlocalmin : IsLocalMin phi x := by
     refine Filter.Eventually.of_forall ?_
     intro y
     rw [hphix]
-    simpa [phi, tensorQuadraticForm, DifferentialGeometry.RicciFlow.vec2_self_eq_const] using hBpsd y (V y)
+    simpa [phi, tensorQuadraticForm, DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const] using hBpsd y (V y)
   let du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := ∞) 1 := duSec (I := I) phi hphi
   let Hess : (y : M) →
@@ -162,7 +162,7 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
   have hslots : ∀ U W : TangentSpace I x,
       nabla2B x (metricTraceInput (I := I) U W (vec2 (I := I) v v)) =
         Hess x (vec2 (I := I) U W) :=
-    DifferentialGeometry.RicciFlow.nabla2Eval_hess_slots (I := I) (M := M) hreal1 hreal2 V hV
+    DifferentialGeometry.Analysis.Parabolic.nabla2Eval_hess_slots (I := I) (M := M) hreal1 hreal2 V hV
       hcovV hkerL hkerR hdu hHess hAreg
   have hlap_nonneg : 0 ≤ laplacian (I := I) cov g phi x := by
     exact laplacian_nonneg_at_spatial_min_of_metricCompatible
@@ -186,11 +186,11 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
     rfl
   have hdrift : nablaB x
       (Fin.cons (gradFun (I := I) g f x) (vec2 (I := I) v v)) = 0 := by
-    have hz := DifferentialGeometry.RicciFlow.nablaEval_zero (I := I) (M := M) hreal1 X
+    have hz := DifferentialGeometry.Analysis.Parabolic.nablaEval_zero (I := I) (M := M) hreal1 X
       (fun _ : Fin 2 => V) (fun _ => hV)
-      (by simpa [phi, DifferentialGeometry.RicciFlow.vec2_self_eq_const] using hphideriv)
+      (by simpa [phi, DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const] using hphideriv)
       (fun _ => hcovV X)
-    simpa [hX, phi, DifferentialGeometry.RicciFlow.vec2_self_eq_const] using hz
+    simpa [hX, phi, DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const] using hz
   have hweightedB : 0 ≤ tensorQuadraticForm (I := I) (M := M)
       (weightedRoughLaplacian0S (I := I) g f B x) v := by
     rw [weightedRoughLaplacian0S]
@@ -198,7 +198,7 @@ theorem weightedRoughLaplacian0S_quad_nonnegative_at_unit_global_min
     rw [Tensor0SSpace.sub_apply, roughLap0STensor_apply,
       tensor0S_curry_apply_cons]
     rw [show (fun _ : Fin 2 => v) = vec2 (I := I) v v by
-      exact (DifferentialGeometry.RicciFlow.vec2_self_eq_const (I := I) (M := M) v).symm]
+      exact (DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const (I := I) (M := M) v).symm]
     change 0 ≤ metricTraceFirstTwo0SAt (I := I) g (nabla2B x)
         (vec2 (I := I) v v) -
       nablaB x (Fin.cons (gradFun (I := I) g f x) (vec2 (I := I) v v))

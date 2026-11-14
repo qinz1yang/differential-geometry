@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.SolutionBasic
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 set_option autoImplicit false
 
 noncomputable section
@@ -36,7 +38,7 @@ private theorem raw_reaction_of_realization
     (B : Tensor02At (I := I) (M := M) x)
     (hB : Tensor02RealizesRawAt (I := I) (M := M) A x B)
     (v w : TangentSpace I x) :
-    Tensor02ReactionAt.toRawSymm N t g A x v w =
+    DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm N t g A x v w =
       N t g x B (vec2 (I := I) v w) := by
   have hBsym :
       Tensor02RealizesRawAt (I := I) (M := M)
@@ -49,7 +51,7 @@ private theorem raw_reaction_of_realization
       (rawSym2 (I := I) (M := M) A) x
       (rawSym2_bilin (I := I) (M := M) hbilin)
   have hident := tensor02_realizes_ext hreal hBsym
-  rw [Tensor02ReactionAt.toRawSymm_eval_of_bilin
+  rw [DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_eval_of_bilin
     N t g A x hbilin v w, hident]
 
 theorem ricci_upper_bound_reaction_in_eigenframe

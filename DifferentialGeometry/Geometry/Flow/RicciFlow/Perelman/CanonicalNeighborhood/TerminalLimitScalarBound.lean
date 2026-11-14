@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter
@@ -16,7 +18,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -59,7 +60,7 @@ theorem terminal_limit_scalar_bound_frontier {kappa sigma : ℝ} {Phi : ℝ → 
   intro x hx
   have hlarge : ∀ᶠ i in atTop,
       max 2 C < (X.term (P.subseq i)).S.scalar 0 (P.maps.map i x) :=
-    (KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+    (DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
       P.convergence.metrics hcanonical x).eventually (Ioi_mem_nhds hx)
   filter_upwards [hlarge] with i hi
   let _ : ConnectedSpace (X.term (P.subseq i)).M := X.connected (P.subseq i)

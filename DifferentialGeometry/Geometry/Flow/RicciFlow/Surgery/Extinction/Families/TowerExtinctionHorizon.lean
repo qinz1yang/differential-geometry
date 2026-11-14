@@ -12,12 +12,14 @@ import all Mathlib.Data.Nat.Basic
 
 noncomputable section
 
+
+open DifferentialGeometry.Analysis.ODE
+
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 

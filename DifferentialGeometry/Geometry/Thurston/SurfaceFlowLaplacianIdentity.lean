@@ -8,13 +8,15 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Tensor0SBundle
 open Bundle Filter Topology Set
 open scoped Manifold ContDiff
 

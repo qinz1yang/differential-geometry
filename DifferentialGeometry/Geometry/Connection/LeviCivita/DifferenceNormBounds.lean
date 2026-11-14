@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Connection
+
 namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle

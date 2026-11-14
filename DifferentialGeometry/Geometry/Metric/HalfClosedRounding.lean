@@ -30,9 +30,13 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.Geometry.Neck
+
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature.DimensionThree

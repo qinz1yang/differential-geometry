@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGe
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Riemannian.Geodesic
+
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology

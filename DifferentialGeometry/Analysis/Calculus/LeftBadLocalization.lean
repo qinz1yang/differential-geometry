@@ -5,6 +5,8 @@ public import Mathlib.Tactic.NormNum.RealSqrt
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section

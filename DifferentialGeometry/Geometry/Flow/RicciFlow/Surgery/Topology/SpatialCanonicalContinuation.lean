@@ -5,12 +5,13 @@ public import DifferentialGeometry.Topology.Connected.IntervalContinuation
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

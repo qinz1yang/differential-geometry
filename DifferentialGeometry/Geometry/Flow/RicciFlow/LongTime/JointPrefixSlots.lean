@@ -6,13 +6,16 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanon
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Collapse

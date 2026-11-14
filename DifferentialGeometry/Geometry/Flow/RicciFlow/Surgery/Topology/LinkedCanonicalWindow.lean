@@ -7,6 +7,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Neck.StandardCap
+
 set_option autoImplicit false
 noncomputable section
 

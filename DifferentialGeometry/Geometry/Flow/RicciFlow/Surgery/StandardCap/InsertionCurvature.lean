@@ -7,9 +7,13 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.Geometry.Coordinates
+
 set_option autoImplicit false
 noncomputable section
-open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal

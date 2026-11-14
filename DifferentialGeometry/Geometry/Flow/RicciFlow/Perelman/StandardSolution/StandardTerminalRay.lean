@@ -132,7 +132,7 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
           (mfderiv (𝓡 3) (𝓡 3) (maps.partialDiffeomorph n) x v)
           (mfderiv (𝓡 3) (𝓡 3) (maps.partialDiffeomorph n) x v) ≤ D ^ 2 * L.metric.inner x v v := by
     intro K hK D hD
-    obtain ⟨N, hN⟩ := Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control C.metrics
+    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control C.metrics
       (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro x hx v

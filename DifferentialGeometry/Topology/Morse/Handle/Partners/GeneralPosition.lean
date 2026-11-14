@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.Morse.StableManifold.Capture
 
 @[expose] public section
 
+
 set_option autoImplicit false
 
 open Set Filter Function

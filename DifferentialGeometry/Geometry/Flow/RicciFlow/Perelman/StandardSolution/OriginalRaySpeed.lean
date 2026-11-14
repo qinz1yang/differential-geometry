@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +19,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Calculus.Holder.MetricDifference
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 

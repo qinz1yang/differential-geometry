@@ -244,7 +244,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_loc
           (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v) ≤
             D ^ 2 * limit.metric.inner x v v := by
     intro K hK D hD
-    obtain ⟨N, hN⟩ := Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
+    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
       Mconv (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith)
     filter_upwards [eventually_ge_atTop N] with n hn
     intro x hx v

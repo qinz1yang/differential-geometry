@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.RicciFlow
@@ -1002,7 +1004,7 @@ theorem shiftNRaw_pinch
   rw [show
       twoTensorSecToFamily (I := I) (M := M)
           (pinchSec (I := I) S delta) t = Araw by rfl]
-  rw [shiftNRaw, Tensor02ReactionAt.toRawSymm_eval_of_bilin
+  rw [shiftNRaw, DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_eval_of_bilin
     (I := I) (M := M) (shiftNAt (I := I) (M := M) delta)
     t g Araw x hbilin]
   have hrealSec :
@@ -1083,7 +1085,7 @@ theorem shiftNRaw_barrier
           (twoTensorSecToFamily (I := I) (M := M)
             (pinchSec (I := I) S delta))
           epsilon d t0 t = Araw by rfl]
-  rw [shiftNRaw, Tensor02ReactionAt.toRawSymm_eval_of_bilin
+  rw [shiftNRaw, DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm_eval_of_bilin
     (I := I) (M := M) (shiftNAt (I := I) (M := M) delta)
     t (G t) Araw x hbilin]
   let Bsec : TwoTensorSecFamily (I := I) (M := M) :=

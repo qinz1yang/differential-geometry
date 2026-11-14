@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Operator.Family.Gram.StrongConvergen
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 set_option autoImplicit false
 
 noncomputable section

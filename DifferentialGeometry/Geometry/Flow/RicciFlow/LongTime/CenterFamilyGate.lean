@@ -5,15 +5,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBallBo
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Collapse
 open scoped Manifold NNReal Topology ContDiff ENNReal
@@ -272,7 +271,7 @@ theorem false_of_no_center_family_of_not_traced_region :
     filter_upwards [eventually_ge_atTop N] with k hk
     have h1 : (N : ℝ) ≤ k := by exact_mod_cast hk
     linarith only [hN, h1, hTc m k]
-  obtain ⟨κ, hκ⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_diag_pick hbad
+  obtain ⟨κ, hκ⟩ := DifferentialGeometry.Analysis.Calculus.exists_diag_pick hbad
     (E := fun m T k => (aSeed m k : ℝ) ≤ σ m k - T / R m k ∧
       (Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m k : ℝ) - T / R m k)
     (Fd := fun m T k => T + 1 ≤ L m k ∧
@@ -297,25 +296,25 @@ theorem false_of_no_center_family_of_not_traced_region :
   have hRr' : ∀ m : ℕ, (m : ℝ) + 1 ≤ R m (κ m) := fun m =>
     le_trans (by linarith only [hmk m]) (hRr m (κ m))
   have hL' : Tendsto (fun m => L m (κ m)) atTop atTop :=
-    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag fun m => by linarith only [(hκ m).2.2.1.1]
+    DifferentialGeometry.Analysis.Calculus.tendsto_of_diag fun m => by linarith only [(hκ m).2.2.1.1]
   have hroom' : Tendsto (fun m => R m (κ m) * ((σ m (κ m) : ℝ) -
       ((Tn m (κ m) : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop :=
-    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag
+    DifferentialGeometry.Analysis.Calculus.tendsto_of_diag
       (L := fun m k => R m k * ((σ m k : ℝ) - ((Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2)))
       fun m => (hκ m).2.2.1.2.1
   have hradii' : Tendsto (fun m => 1 / 200 * Real.sqrt (R m (κ m))) atTop atTop :=
-    DifferentialGeometry.RicciFlow.LongTime.tendsto_of_diag (L := fun m k => 1 / 200 * Real.sqrt (R m k))
+    DifferentialGeometry.Analysis.Calculus.tendsto_of_diag (L := fun m k => 1 / 200 * Real.sqrt (R m k))
       fun m => (hκ m).2.2.1.2.2.1
   have haS' : ∀ T : ℝ, 0 < T → ∀ᶠ m in atTop,
       (aSeed m (κ m) : ℝ) ≤ σ m (κ m) - T / R m (κ m) :=
-    DifferentialGeometry.RicciFlow.LongTime.eventually_of_diag
+    DifferentialGeometry.Analysis.Calculus.eventually_of_diag
       (E := fun m T k => (aSeed m k : ℝ) ≤ σ m k - T / R m k)
       (fun m T T' k hTT' h => le_trans h (by
         have := div_le_div_of_nonneg_right hTT' (hRpos m k).le
         linarith only [this])) fun m => (hκ m).2.1.1
   have hTnS' : ∀ T : ℝ, 0 < T → ∀ᶠ m in atTop,
       (Tn m (κ m) : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m (κ m) : ℝ) - T / R m (κ m) :=
-    DifferentialGeometry.RicciFlow.LongTime.eventually_of_diag
+    DifferentialGeometry.Analysis.Calculus.eventually_of_diag
       (E := fun m T k => (Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m k : ℝ) - T / R m k)
       (fun m T T' k hTT' h => le_trans h (by
         have := div_le_div_of_nonneg_right hTT' (hRpos m k).le

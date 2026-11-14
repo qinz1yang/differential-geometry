@@ -262,7 +262,7 @@ theorem StrongNeck.scalar_sq_mul_third_lt_derivWithin
     rw [hscalar]
     change (S.scalar t x)⁻¹ * S.scalar (t + r / S.scalar t x) (nk.map (nk.center,0)) = _
     rw [nk.center_eq]
-  have hd := CanonicalNeighborhood.derivWithin_parabolic_scalar_Iic
+  have hd := DifferentialGeometry.Analysis.Calculus.derivWithin_parabolic_scalar_Iic
     (fun r => S.scalar r x) t (S.scalar t x) nk.Q_pos hdiff
   have hh := hbound z
   rw [hzero, hfn, hd] at hh

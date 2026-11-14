@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Order
+
 set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow

@@ -5,10 +5,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Fin
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Manifold
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.MetricSmoothing DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Calculus

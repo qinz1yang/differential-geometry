@@ -6,13 +6,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGoodWind
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Collapse Set Filter
 open scoped Manifold ContDiff ENNReal Topology NNReal
 

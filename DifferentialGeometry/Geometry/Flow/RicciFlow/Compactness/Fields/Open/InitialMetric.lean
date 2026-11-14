@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Op
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

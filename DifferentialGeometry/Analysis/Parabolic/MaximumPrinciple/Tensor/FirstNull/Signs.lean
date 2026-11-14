@@ -8,6 +8,10 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 
 @[expose] public section
 
+
+
+open DifferentialGeometry.Analysis.Parabolic.TensorFirstNullData
+
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 

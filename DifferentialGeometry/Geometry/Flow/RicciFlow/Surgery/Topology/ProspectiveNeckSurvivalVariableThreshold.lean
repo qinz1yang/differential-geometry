@@ -156,10 +156,10 @@ private theorem common_backward_trace_window_of_threshold_ratio
     rw [ENNReal.toReal_ofReal hA]
     exact (hA₀ ⟨y,hy,rfl⟩).trans (le_max_left _ _)
   obtain ⟨c,B,hc,hB,hcB,hscalar⟩ :=
-    Perelman.KappaSolutions.exists_positive_pointed_scalar_bounds_on_compact Phi Cm hcanonical K
+    DifferentialGeometry.CheegerGromovCompactness.exists_positive_pointed_scalar_bounds_on_compact Phi Cm hcanonical K
         hK hpositive
   obtain ⟨Nupper,hNupper⟩ :=
-    Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
     Cm hcanonical K hK 1 zero_lt_one
   obtain ⟨Qmin,R,εprod,hQmin,hR,hεprod,hεquarter,htrace⟩ := hall c hc
   have hclosed : RiemannianMetricComplete P.metric := ⟨hcomplete⟩

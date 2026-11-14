@@ -375,7 +375,7 @@ private theorem counterBall_metricDerivNorm_val (i : ℕ) {u : ℝ} (hu : u < 1 
   rw [metricDerivNorm_roundSphereShrinkMetric, roundSphereShrinkScale, ite_eq_left hu]
 
 private theorem counterBall_curvature_le (i : ℕ) (x : ↥(ModelBall (counterBallRadius i))) :
-    curvatureNormSq ((counterBallSolution i).base.metric (counterTime i)) x
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureNormSq ((counterBallSolution i).base.metric (counterTime i)) x
       (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (counterBallRadius i)))
         ((counterBallSolution i).base.metric (counterTime i)) x) ≤
       counterCurvatureConstant ^ 2 := by
@@ -383,7 +383,7 @@ private theorem counterBall_curvature_le (i : ℕ) (x : ↥(ModelBall (counterBa
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (isSigmaCompact_of_isOpen (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (ModelBall (counterBallRadius i)).isOpen)
   refine le_trans ?_ counterCurvatureConstant_ge_bound
-  simp only [curvatureNormSq, counterBallSolution, counterGlobalSolution,
+  simp only [DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureNormSq, counterBallSolution, counterGlobalSolution,
     counterPunctureSolution, solutionOnRestrictOpen, solutionOnPullback,
     SolutionOn.timeRestrict_base, counterTime_eq]
   rw [DifferentialGeometry.Tensor0SBundle.normSq0S_restrictOpen_apply,
@@ -575,7 +575,7 @@ theorem exists_localStabilityRepair_witness :
               (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i))),
               (∀ i, IsSolutionOn (ℓ i)) ∧
               (∀ i, ∀ x : ↥(ModelBall (L i)),
-                curvatureNormSq ((ℓ i).base.metric (v i)) x
+                DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureNormSq ((ℓ i).base.metric (v i)) x
                   (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
                     ((ℓ i).base.metric (v i)) x) ≤ K ^ 2) ∧
               localStabilityInitialJetHypothesis L v hv γ ℓ ∧
@@ -622,7 +622,7 @@ def IsLocalStabilityLimitFlowInput : Prop :=
         (RealTimeInterval.closed (0 : ℝ) (v i) (le_of_lt (hv i)))),
       (∀ i, IsSolutionOn (ℓ i)) →
       (∀ i, ∀ x : ↥(ModelBall (L i)),
-        curvatureNormSq ((ℓ i).base.metric (v i)) x
+        DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureNormSq ((ℓ i).base.metric (v i)) x
           (metricRm04At (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (L i)))
             ((ℓ i).base.metric (v i)) x) ≤ K ^ 2) →
       localStabilityInitialJetHypothesis L v hv γ ℓ →

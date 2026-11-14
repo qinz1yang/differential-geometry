@@ -16,6 +16,8 @@ public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.LongTime
+
 set_option autoImplicit false
 
 noncomputable section
@@ -24,7 +26,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.LongTime Set Filter
+open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Poin
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (diffeomorphOfPartialDiffeomorphUniv)
+open DifferentialGeometry.Geometry.Curvature (diffeomorphOfPartialDiffeomorphUniv)
 
 noncomputable section
 

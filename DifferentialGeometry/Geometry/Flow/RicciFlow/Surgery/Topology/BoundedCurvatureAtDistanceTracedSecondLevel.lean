@@ -259,7 +259,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces
   have href : ∀ k, (M.domain k).referenceMetric = (M.domain k).limitMetric := fun k => by
     rw [hcanonical k]
     rfl
-  obtain ⟨k0, hk0⟩ := Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
+  obtain ⟨k0, hk0⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
     M hcanonical _ hKset 1 one_pos
   have hE2 : ∀ᶠ n in atTop, ∀ k ∈ Finset.range N,
       riemannianEDistOf (scaleMetric ((A (f n)).flow.scalar (time (f n)) (x (f n)).val)

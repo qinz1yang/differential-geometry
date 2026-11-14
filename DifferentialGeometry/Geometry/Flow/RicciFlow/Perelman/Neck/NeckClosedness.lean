@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter
@@ -17,7 +19,6 @@ namespace SpatialNeck
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature
 
 universe u

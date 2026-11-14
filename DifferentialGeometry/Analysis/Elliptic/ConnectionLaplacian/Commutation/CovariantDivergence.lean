@@ -41,6 +41,8 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_smul_left
   tensorInnerPointwise_smul_right)
 
@@ -62,7 +64,6 @@ namespace Elliptic
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

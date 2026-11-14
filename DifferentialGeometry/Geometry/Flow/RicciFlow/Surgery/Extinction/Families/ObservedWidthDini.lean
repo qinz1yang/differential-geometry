@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Fa
 
 noncomputable section
 
+open DifferentialGeometry.Analysis.Calculus
+
 open Set Filter
 open Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature

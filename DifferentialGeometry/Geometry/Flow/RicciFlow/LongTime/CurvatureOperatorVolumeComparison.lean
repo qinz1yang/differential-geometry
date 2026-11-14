@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
 set_option autoImplicit false
 
 noncomputable section

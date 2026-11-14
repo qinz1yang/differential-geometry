@@ -55,14 +55,14 @@ theorem exists_noncollapse_profile_of_levels {P : OrientedThreeStage.{u}} {g : P
       ∀ (n : ℕ) (t : ℝ), t ∈ Icc (0 : ℝ) (n : ℝ) →
         (T.history n).NoncollapsedBefore (κ' t) ρ t := by
   have hpos : ∀ n, 0 < κ n := fun n => (hnc n).1
-  refine ⟨DifferentialGeometry.RicciFlow.Surgery.commonProfile κ, DifferentialGeometry.RicciFlow.Surgery.commonProfile_pos hpos,
-    DifferentialGeometry.RicciFlow.Surgery.commonProfile_antitone κ, ?_⟩
+  refine ⟨DifferentialGeometry.Analysis.Order.commonProfile κ, DifferentialGeometry.Analysis.Order.commonProfile_pos hpos,
+    DifferentialGeometry.Analysis.Order.commonProfile_antitone κ, ?_⟩
   intro n t ht
-  have hκ : DifferentialGeometry.RicciFlow.Surgery.commonProfile κ t ≤ κ (Nat.ceil t) :=
-    (DifferentialGeometry.RicciFlow.Surgery.commonProfile_lt_budget hpos t (Nat.ceil t)
+  have hκ : DifferentialGeometry.Analysis.Order.commonProfile κ t ≤ κ (Nat.ceil t) :=
+    (DifferentialGeometry.Analysis.Order.commonProfile_lt_budget hpos t (Nat.ceil t)
       (Nat.ceil_le_floor_add_one t)).le
   have hsmall : (T.history (Nat.ceil t)).NoncollapsedBefore
-      (DifferentialGeometry.RicciFlow.Surgery.commonProfile κ t) ρ t :=
+      (DifferentialGeometry.Analysis.Order.commonProfile κ t) ρ t :=
     noncollapsedBefore_kappa_mono hκ
       ((T.history (Nat.ceil t)).noncollapsedBefore_mono (Nat.le_ceil t) (hnc (Nat.ceil t)).2)
   exact DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.noncollapsedBefore_of_isPrefixOf

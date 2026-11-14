@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 set_option autoImplicit false
 noncomputable section
 
@@ -15,7 +17,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 open Filter Set _root_.MeasureTheory Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 universe u uE uH

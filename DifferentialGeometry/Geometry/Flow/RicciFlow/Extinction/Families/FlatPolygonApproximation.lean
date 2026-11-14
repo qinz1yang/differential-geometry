@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Measure.Area.SpanningArea
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 

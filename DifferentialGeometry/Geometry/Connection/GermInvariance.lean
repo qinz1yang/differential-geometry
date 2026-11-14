@@ -11,6 +11,8 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Connection
+
 set_option autoImplicit false
 
 noncomputable section

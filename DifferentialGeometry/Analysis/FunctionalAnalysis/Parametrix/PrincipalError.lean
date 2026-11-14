@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGram
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -14,7 +16,6 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.Parametrix
 
 open scoped ContDiff Manifold _root_.Topology BigOperators
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral

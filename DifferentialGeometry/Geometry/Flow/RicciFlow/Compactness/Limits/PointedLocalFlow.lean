@@ -32,6 +32,8 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.CheegerGromovCompactness
+
 open Set Filter
 open scoped Manifold ContDiff Topology
 
@@ -107,7 +109,7 @@ theorem exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback
     · exact (isSolutionOn_timeRestrict (hS 0) hslab (Ioo_subset_Ico_self.trans hreg)).congr_metric
         (fun t _ => heq ((S 0).base.metric t) R)
     · intro t ht
-      exact curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
+      exact DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
         (fun n => (S n).base.metric t) R R
         (fun K hK m epsilon hepsilon =>
           let ⟨N, hN⟩ := hconv K hK m epsilon hepsilon
@@ -123,7 +125,7 @@ theorem exists_nonnegative_solution_subsequence_of_pointed_terminal_pullback
     intro K hK m epsilon hepsilon
     obtain ⟨N, hN⟩ := hconv K hK m epsilon hepsilon
     exact ⟨N, fun n hn => hN n hn t ht⟩
-  exact curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
+  exact DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
     (fun n => (S (rho n)).base.metric t) (g t) (P.metric.restrictOpen V) hslice hPhi
     (fun n => Q (rho n)) (fun n => hQpos (rho n)) (hQ.comp hrho.tendsto_atTop)
     (hrho.tendsto_atTop.eventually (hpinching t ht))

@@ -82,7 +82,6 @@ open Bundle _root_.Manifold Filter Set MeasureTheory TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
-open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH

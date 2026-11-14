@@ -7,10 +7,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Re
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow
+
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Filter Set
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

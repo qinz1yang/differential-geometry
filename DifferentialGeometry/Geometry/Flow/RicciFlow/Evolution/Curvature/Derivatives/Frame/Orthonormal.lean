@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.C
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Connection
+
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

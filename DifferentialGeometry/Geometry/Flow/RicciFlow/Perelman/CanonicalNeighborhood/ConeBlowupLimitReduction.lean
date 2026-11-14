@@ -207,7 +207,7 @@ theorem exists_curvatureOperatorNonnegative_and_metricScalarAt_ne_zero :
         algebraicCurvatureOperatorNonnegativeCone (I := ThreeSpaceModel) (M := ThreeSpace)) ∧
       ∃ x : ThreeSpace, metricScalarAt g x ≠ 0 :=
   ⟨DifferentialGeometry.RicciFlow.StandardCap.metric,
-    fun x => DifferentialGeometry.RicciFlow.StandardCap.metric_curvatureOperator_nonnegative x,
+    fun x => DifferentialGeometry.Geometry.Neck.metric_curvatureOperator_nonnegative x,
     0, by
       rw [DifferentialGeometry.RicciFlow.StandardCap.metricScalarAt_zero]
       norm_num⟩

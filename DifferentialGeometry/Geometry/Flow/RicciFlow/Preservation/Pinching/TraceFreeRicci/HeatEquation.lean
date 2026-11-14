@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Parabolic.TraceFreeEvolution
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 

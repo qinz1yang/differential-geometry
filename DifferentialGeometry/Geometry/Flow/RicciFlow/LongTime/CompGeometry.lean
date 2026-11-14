@@ -6,12 +6,13 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.FixedD
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set TopologicalSpace
 open scoped Manifold ContDiff

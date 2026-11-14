@@ -7,6 +7,8 @@ public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
 @[expose] public section
 
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -43,9 +45,9 @@ structure TerminalSurfaceProduct (g : SmoothRiemannianMetric I N) where
   complete : RiemannianMetricComplete (I := 𝓡 2) h
   positive : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := 𝓡 2) h
 
-attribute [instance] TerminalSurfaceProduct.topology TerminalSurfaceProduct.charted
-  TerminalSurfaceProduct.smooth TerminalSurfaceProduct.t2
-  TerminalSurfaceProduct.sigmaCompact TerminalSurfaceProduct.connected
+attribute [instance] DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.topology DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.charted
+  DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.smooth DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.t2
+  DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.sigmaCompact DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct.connected
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
 

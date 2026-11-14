@@ -10,13 +10,16 @@ public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.Analysis.Parabolic
+
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.RicciFlow
 
 noncomputable section
 

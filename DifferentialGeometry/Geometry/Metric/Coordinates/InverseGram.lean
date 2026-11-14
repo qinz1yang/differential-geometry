@@ -9,6 +9,7 @@ public import DifferentialGeometry.Analysis.Calculus.MatrixInverseLipschitz
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 

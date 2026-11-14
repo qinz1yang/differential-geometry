@@ -59,7 +59,7 @@ theorem exists_abs_chartInvGramMatrix_le_of_lower_bound
         |DifferentialGeometry.RicciFlow.ginvCompField e g (chartModelBasis E) y ![i, j]| := by
       simp only [DifferentialGeometry.RicciFlow.ginvCompField, Matrix.cons_val_zero, Matrix.cons_val_one,
         hgram, Geometry.Operator.chartInvGramMatrix]
-    _ ≤ DifferentialGeometry.RicciFlow.compL2 (DifferentialGeometry.RicciFlow.ginvCompField e g (chartModelBasis E) y) := by
+    _ ≤ DifferentialGeometry.Geometry.Connection.compL2 (DifferentialGeometry.RicciFlow.ginvCompField e g (chartModelBasis E) y) := by
       apply Real.abs_le_sqrt
       exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (Finset.mem_univ ![i, j])
     _ ≤ Real.sqrt (Module.finrank ℝ E) / (lam * c) := by

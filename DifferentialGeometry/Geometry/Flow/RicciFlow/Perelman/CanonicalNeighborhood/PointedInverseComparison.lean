@@ -63,7 +63,7 @@ theorem eventually_scalar_normalized_inverse_comparison
     linarith
   let gamma := min (1 / 2) eta
   have hgamma : 0 < gamma := lt_min (by norm_num) heta
-  obtain ⟨i0, hi0⟩ := KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
+  obtain ⟨i0, hi0⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
     C hcanonical K hK gamma hgamma
   filter_upwards [C.eventually_inverse_map_metric_approximation hcanonical K hK
     order hbeta hbeta1, eventually_ge_atTop i0] with k hInv hk

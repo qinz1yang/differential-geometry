@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Parabolic.Reaction
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Connection
+
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum TowerHeatBoundOn)
 
 open DifferentialGeometry.Geometry.Curvature

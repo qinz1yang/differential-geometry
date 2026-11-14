@@ -8,6 +8,8 @@ public import DifferentialGeometry.Analysis.Order.Approximation
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
@@ -190,7 +192,7 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transported
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
     (hintDensity : IntegrableOn
-      (diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀))
+      (DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀))
       (Metric.closedBall (0 : ℂ) 1))
     (hintFlux : IntervalIntegrable
       (u.boundaryFluxDensity (W.family.metric t₀)
@@ -198,15 +200,15 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transported
     (hderiv : HasDerivWithinAt (u.transportedArea W.family.metric Phi)
       ((1 / 2 : ℝ) *
         (∫ z in Metric.closedBall (0 : ℂ) 1,
-          diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z) -
+          DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z) -
         u.boundaryFlux (W.family.metric t₀) (u.isotopyVelocity Phi (Icc a b) t₀ hid))
       (Icc a b) t₀) :
     let V := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension metricTerm z) -
+      (∫ z in Metric.closedBall (0 : ℂ) 1, DifferentialGeometry.Geometry.Measure.diskExtension metricTerm z) -
         u.boundaryFlux (W.family.metric t₀) V
-    IntegrableOn (diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
+    IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryFluxDensity (W.family.metric t₀) V) volume 0 1 ∧
       (∀ t ∈ Icc a b,
         loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t ≤

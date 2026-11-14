@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.IntegratingFactor
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.ODE
+
 set_option autoImplicit false
 
 noncomputable section

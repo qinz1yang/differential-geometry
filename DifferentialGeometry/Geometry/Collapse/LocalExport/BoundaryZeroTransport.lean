@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.MetricSpace.RescaledBalls
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +17,6 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator

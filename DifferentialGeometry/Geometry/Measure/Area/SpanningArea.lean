@@ -28,6 +28,8 @@ public import Mathlib.Topology.Separation.CompletelyRegular
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
@@ -1807,8 +1809,8 @@ theorem diskArea_lipschitz_comp (g : SmoothRiemannianMetric I Q)
     by_cases hz : z ∈ Metric.closedBall (0 : ℂ) 1
     · simp only [diskExtension, hz, ↓reduceDIte, Function.comp_apply]
     · simp only [diskExtension, hz, ↓reduceDIte, Function.comp_apply]
-  have hUwithin := LipschitzDisk.ae_mdifferentiable g u
-  have hWwithin := LipschitzDisk.ae_mdifferentiable h ud
+  have hUwithin := DifferentialGeometry.Geometry.Measure.LipschitzDisk.ae_mdifferentiable g u
+  have hWwithin := DifferentialGeometry.Geometry.Measure.LipschitzDisk.ae_mdifferentiable h ud
   rw [hudmap, hext] at hWwithin
   have hUae : ∀ᵐ z ∂volume.restrict (Metric.closedBall (0 : ℂ) 1),
       MDifferentiableAt 𝓘(ℝ, ℂ) I (diskExtension u.map) z := by

@@ -8,6 +8,8 @@ public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -22,7 +24,6 @@ section Realization
 open scoped Manifold ContDiff _root_.Topology
 open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
 
-open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

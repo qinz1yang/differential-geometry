@@ -8,6 +8,7 @@ import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Re
 
 @[expose] public section
 
+
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise
     riemannianFiberNormSq_nonneg riemannianFiberNormSq_zero tensorInnerPointwise_smul_left
@@ -34,7 +35,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 open LieCorrectionZeroFiberOperators
 open TensorMultilinear
 

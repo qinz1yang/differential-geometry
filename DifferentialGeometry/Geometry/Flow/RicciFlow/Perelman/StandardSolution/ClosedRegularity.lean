@@ -9,10 +9,12 @@ public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold Filter DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Analysis
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Integral.DivergenceTheorem

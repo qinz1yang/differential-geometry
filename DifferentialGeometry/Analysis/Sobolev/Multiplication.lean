@@ -7,12 +7,12 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorFi
 section
 noncomputable section
 
+
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 open scoped ContDiff _root_.Manifold _root_.Topology BigOperators
 
 variable

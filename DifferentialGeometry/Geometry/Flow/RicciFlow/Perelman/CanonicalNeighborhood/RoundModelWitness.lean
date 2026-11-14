@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 open scoped Manifold ContDiff ENNReal Topology
 open scoped EuclideanSpace
 

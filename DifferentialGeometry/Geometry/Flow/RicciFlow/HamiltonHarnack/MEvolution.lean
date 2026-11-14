@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PEvol
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+
 set_option autoImplicit false
 
 noncomputable section

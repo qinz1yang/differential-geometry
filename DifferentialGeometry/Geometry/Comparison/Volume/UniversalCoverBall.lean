@@ -11,13 +11,13 @@ public import DifferentialGeometry.Topology.LocalHomeomorphism
 
 noncomputable section
 
+
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open MeasureTheory Set Bundle _root_.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

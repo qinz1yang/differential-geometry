@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Operator.CovariantTensor
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature
+
 set_option autoImplicit false
 
 noncomputable section
@@ -164,7 +166,7 @@ theorem connectionDifference_chart_jointContMDiffOn (g₁ g₂ : ℝ → SmoothR
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (K : Fin 3 → Fin (Module.finrank ℝ E)) {t : ℝ} (ht : t ∈ J) :
     ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => DifferentialGeometry.RicciFlow.connectionDifferenceLowAt
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Connection.connectionDifferenceLowAt
         (I := I) (g₁ p.1) (g₂ p.1) p.2
         (fun a : Fin 3 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2))
       (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
@@ -192,7 +194,7 @@ theorem connectionDifference_chart_jointContMDiffOn (g₁ g₂ : ℝ → SmoothR
           hnhdS)).mul
       ((hgram₁ m (K 2) ((t, x₀) : ℝ × M)
         ⟨ht, FiberBundle.mem_baseSet_trivializationAt' x₀⟩).mono_of_mem_nhdsWithin hnhdB)
-  have heq : (fun p : ℝ × M => DifferentialGeometry.RicciFlow.connectionDifferenceLowAt (I := I)
+  have heq : (fun p : ℝ × M => DifferentialGeometry.Geometry.Connection.connectionDifferenceLowAt (I := I)
         (g₁ p.1) (g₂ p.1) p.2
         (fun a : Fin 3 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2))
       =ᶠ[𝓝[J ×ˢ (Set.univ : Set M)] ((t, x₀) : ℝ × M)]
@@ -219,7 +221,7 @@ theorem riemannDifference_chart_jointContMDiffOn (g₁ g₂ : ℝ → SmoothRiem
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (K : Fin 4 → Fin (Module.finrank ℝ E)) {t : ℝ} (ht : t ∈ J) :
     ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => DifferentialGeometry.RicciFlow.rmDiffLowAt (I := I)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Curvature.rmDiffLowAt (I := I)
         (g₁ p.1) (g₂ p.1) p.2
         (fun a : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2))
       (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
@@ -248,7 +250,7 @@ theorem riemannDifference_chart_jointContMDiffOn (g₁ g₂ : ℝ → SmoothRiem
           hnhdS)).mul
       ((hgram₁ (K 3) l ((t, x₀) : ℝ × M)
         ⟨ht, FiberBundle.mem_baseSet_trivializationAt' x₀⟩).mono_of_mem_nhdsWithin hnhdB)
-  have heq : (fun p : ℝ × M => DifferentialGeometry.RicciFlow.rmDiffLowAt (I := I)
+  have heq : (fun p : ℝ × M => DifferentialGeometry.Geometry.Curvature.rmDiffLowAt (I := I)
         (g₁ p.1) (g₂ p.1) p.2
         (fun a : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2))
       =ᶠ[𝓝[J ×ˢ (Set.univ : Set M)] ((t, x₀) : ℝ × M)]

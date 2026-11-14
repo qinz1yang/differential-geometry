@@ -8,13 +8,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowE
 
 @[expose] public section
 
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow

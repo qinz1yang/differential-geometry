@@ -16,6 +16,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Co
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +32,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology BigOperators
 
 universe u uE uH

@@ -9,6 +9,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Grid.H3Bou
 
 @[expose] public section
 
+
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_add_le)
 

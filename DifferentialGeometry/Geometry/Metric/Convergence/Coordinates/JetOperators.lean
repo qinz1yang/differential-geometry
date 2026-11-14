@@ -333,7 +333,7 @@ theorem uniform_spatial_jets_metricScalar_of_gram
       rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) p]
       exact (extChartAt I p).map_target (hWt hy)
     have hxy := (extChartAt I p).right_inv (hWt hy)
-    rw [DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq h p hx]
+    rw [DifferentialGeometry.Geometry.Curvature.metricScalar_chartTrace_eq h p hx]
     dsimp only [A]
     apply Finset.sum_congr rfl
     intro i _

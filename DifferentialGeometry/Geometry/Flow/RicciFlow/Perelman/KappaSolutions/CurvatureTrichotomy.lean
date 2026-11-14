@@ -47,6 +47,10 @@ import all Mathlib.Topology.Metrizable.Basic
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct
+
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature

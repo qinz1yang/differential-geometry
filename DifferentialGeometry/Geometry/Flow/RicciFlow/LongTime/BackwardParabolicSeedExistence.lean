@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardPara
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
 set_option autoImplicit false
 
 noncomputable section

@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -26,7 +28,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization

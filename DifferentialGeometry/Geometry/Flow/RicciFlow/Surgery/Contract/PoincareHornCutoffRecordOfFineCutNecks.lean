@@ -11,6 +11,8 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Prepare
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_uniform_selected_neck_retained_append_backward nonempty_incomingBackwardNeck_record_of_selected_restrictions)
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (incoming_terminal_and_poincareStandardDiscarded_of_retainedEvent_heq)
@@ -297,7 +299,7 @@ end
 noncomputable section
 open Set Function Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u

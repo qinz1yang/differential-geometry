@@ -4,12 +4,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapW
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman
+
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

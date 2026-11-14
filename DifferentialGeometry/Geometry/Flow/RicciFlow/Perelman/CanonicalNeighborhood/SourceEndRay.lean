@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +19,6 @@ open scoped Topology NNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 
 universe u v

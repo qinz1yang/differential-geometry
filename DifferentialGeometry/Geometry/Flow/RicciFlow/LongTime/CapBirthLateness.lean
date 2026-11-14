@@ -6,13 +6,14 @@ public import DifferentialGeometry.Analysis.Calculus.ScaleFromVolume
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter MeasureTheory Bundle Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology

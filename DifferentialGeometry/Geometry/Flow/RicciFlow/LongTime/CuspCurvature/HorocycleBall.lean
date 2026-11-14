@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Horocycle
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Hyperbolic
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry

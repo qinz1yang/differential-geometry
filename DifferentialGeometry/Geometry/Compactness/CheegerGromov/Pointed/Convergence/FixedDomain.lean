@@ -44,7 +44,7 @@ theorem metricCInfConvergenceOnCompacts_of_pointed_pullback
     exact hsource i hx
   have heq (i : ℕ) : g i =
       DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.immersionInducedMetric (X.obj (f (i + N))).metric
-        (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedMaps_restrict_isSmoothEmbedding
+        (DifferentialGeometry.CheegerGromovCompactness.pointedMaps_restrict_isSmoothEmbedding
           F e U (i + N) (hU i)).isImmersion := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
@@ -75,7 +75,7 @@ theorem metricCInfConvergenceOnCompacts_of_pointed_pullback
     hK.image continuous_subtype_val
   obtain ⟨k0, hk0⟩ := C.converges _ hKimage p epsilon hepsilon
   refine ⟨k0, fun i hi => ?_⟩
-  have hs := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.canonicalSource_fixedDomain_sup_eq
+  have hs := DifferentialGeometry.CheegerGromovCompactness.canonicalSource_fixedDomain_sup_eq
     F e U (i + N) (hU i) K p
   have himage : e '' ((Subtype.val : U → L.M) '' K) =
       (Subtype.val : U → L.M) '' K := Set.image_id _

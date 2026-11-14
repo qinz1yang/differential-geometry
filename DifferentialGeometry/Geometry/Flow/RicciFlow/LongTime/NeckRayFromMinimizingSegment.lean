@@ -360,7 +360,7 @@ theorem metric_upper_of_canonical (M : MetricConvergenceData Φ)
     rw [hcanonical n]
     rfl
   intro K hK D hD
-  obtain ⟨N, hN⟩ := Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
+  obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
     M hreference K hK (D ^ 2 - 1) (by nlinarith)
   filter_upwards [eventually_ge_atTop N] with n hn
   intro y hy w
@@ -497,7 +497,7 @@ theorem rayNeck_of_segment
     rw [metricScalarAt_scaleMetric, inv_mul_eq_div]
   have hsx (v : Ico (0 : ℝ) rho) : Tendsto (fun n => metricScalarAt (G n) (Phi.map n (ray v)) /
       Q (f n)) atTop (𝓝 (metricScalarAt Pl.metric (ray v))) := by
-    have h := Perelman.KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+    have h := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
       M hcanonical (ray v)
     exact h.congr fun n => hnorm n _
   have hsg (v : Ico (0 : ℝ) rho) : Tendsto (fun n => metricScalarAt (G n) (γ n v) /

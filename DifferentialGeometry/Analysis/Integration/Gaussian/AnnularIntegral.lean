@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Integration.GaussianVolumeBound
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Integration
+
 set_option autoImplicit false
 noncomputable section
 

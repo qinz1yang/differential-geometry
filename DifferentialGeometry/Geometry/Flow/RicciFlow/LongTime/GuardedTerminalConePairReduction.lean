@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedTermi
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
@@ -12,7 +14,6 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
@@ -451,7 +452,7 @@ theorem pointedTerminalCompactness_of_cone_terminalTraceCompactness (hS1 : Guard
   have hcapture := hM.2.2.2.1
   have hmetric := hM.2.2.2.2
   have hscalarOne : metricScalarAt P.metric P.basepoint = 1 :=
-    Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n
         change metricScalarAt (scaleMetric

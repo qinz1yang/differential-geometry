@@ -4,14 +4,16 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Ti
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime

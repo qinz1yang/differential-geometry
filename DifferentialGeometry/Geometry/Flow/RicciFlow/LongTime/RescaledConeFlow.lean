@@ -312,7 +312,7 @@ theorem secondBlowup_flow_of_traced_scaled
   obtain ⟨j, hj, _rad, _hrad, _hradlim, P₂, maps2, M2, hcan2, _hradial2, _hcompact2,
     _hcapture2, _hmetric2⟩ := hconv
   have hscalarOne : metricScalarAt P₂.metric P₂.basepoint = lam⁻¹ :=
-    Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M2 hcan2 (by
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M2 hcan2 (by
       intro n
       change metricScalarAt (scaleMetric (R (j n)) (hR (j n))
         ((F.tower.history (idx (j n))).toHistory.stageMetric

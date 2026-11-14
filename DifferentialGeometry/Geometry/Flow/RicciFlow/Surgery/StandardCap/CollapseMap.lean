@@ -48,6 +48,8 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Coordinates DifferentialGeometry.Geometry.Neck.StandardCap
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold TopologicalSpace DifferentialGeometry

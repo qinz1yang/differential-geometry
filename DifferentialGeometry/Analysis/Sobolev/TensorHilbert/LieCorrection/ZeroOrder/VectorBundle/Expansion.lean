@@ -7,6 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.
 
 noncomputable section
 
+
 set_option autoImplicit false
 
 open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
@@ -17,7 +18,6 @@ namespace DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev

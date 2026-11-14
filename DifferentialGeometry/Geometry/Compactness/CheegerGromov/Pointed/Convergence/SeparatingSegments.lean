@@ -7,6 +7,10 @@ public import DifferentialGeometry.Topology.SphereSeparation.PathCrossing
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 
@@ -17,7 +21,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Geometry.Curvature
 open DifferentialGeometry.Topology.SphereSeparation
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u uE uH
 

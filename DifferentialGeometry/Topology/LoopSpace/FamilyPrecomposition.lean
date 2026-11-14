@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.LoopSpace.Family
 
 noncomputable section
 
+
 open ContinuousMap Function
 
 namespace DifferentialGeometry.Topology

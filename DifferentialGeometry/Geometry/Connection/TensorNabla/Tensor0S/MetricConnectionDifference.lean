@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Connection
+
 namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle DifferentialGeometry.Tensor0SBundle

@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarMode
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Hyperbolic
+
 set_option autoImplicit false
 noncomputable section
 open Set Function

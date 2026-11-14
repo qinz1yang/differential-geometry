@@ -19,6 +19,8 @@ public import DifferentialGeometry.Topology.Sequences.DiagonalSubsequence
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +32,6 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology NNReal ENNReal
 

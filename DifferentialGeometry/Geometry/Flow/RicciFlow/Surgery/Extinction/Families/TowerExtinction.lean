@@ -13,13 +13,15 @@ import all Mathlib.Order.Notation
 
 noncomputable section
 
+
+open DifferentialGeometry.Analysis.ODE
+
 open Set Filter
 open Bundle Manifold
 open scoped Topology ENNReal Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 

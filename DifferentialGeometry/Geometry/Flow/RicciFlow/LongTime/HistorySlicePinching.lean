@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySlice
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter
@@ -13,7 +15,7 @@ universe u
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Tensor0SBundle
 
 theorem _root_.DifferentialGeometry.RicciFlow.LongTime.exists_postMetric_fixed_hamilton_ivey_region (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧

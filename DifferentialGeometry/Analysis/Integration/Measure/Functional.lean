@@ -30,6 +30,8 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.Invers
 
 @[expose] public section
 
+
+
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Connection

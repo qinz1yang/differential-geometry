@@ -12,8 +12,9 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 noncomputable section
 
-open Set Manifold Bundle
 open DifferentialGeometry.CheegerGromovCompactness
+
+open Set Manifold Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology

@@ -272,7 +272,7 @@ theorem exists_parabolic_curvature_bound_on_normalized_end {kappa : ℝ} (hkappa
   filter_upwards [hcapture, hQ.eventually_ge_atTop 1] with n hn hQn
   obtain ⟨hQpos, hK, hradial, hcap⟩ := hn
   refine ⟨hQn, hK, hradial, ?_⟩
-  have hscalar := KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+  have hscalar := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
     conv hcanonical (x n : L.M)
   have hscalar_bounds := normalized_end_scalar_interval hQpos
   have hscalar' : ∀ᶠ i in atTop,

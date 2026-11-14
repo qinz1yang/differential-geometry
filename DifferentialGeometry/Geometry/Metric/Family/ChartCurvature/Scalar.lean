@@ -71,7 +71,7 @@ theorem scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source]
     exact (extChartAt I p).map_target hy
   change metricScalarAt (g z.1) ((extChartAt I p).symm z.2) = _
-  rw [DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq (g z.1) p hx]
+  rw [DifferentialGeometry.Geometry.Curvature.metricScalar_chartTrace_eq (g z.1) p hx]
   simp only [(extChartAt I p).right_inv hy]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   congr 1

@@ -882,7 +882,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
       |metricScalarAt (T.base.metric t) x| ≤ C := by
     intro t ht x
     obtain ⟨Ct, hcanonical⟩ := hconvergence.exists_canonical_metric_convergence ht
-    have hlimit := (KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+    have hlimit := (DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
       Ct hcanonical x).abs
     apply le_of_tendsto hlimit
     filter_upwards [hrho.tendsto_atTop.eventually

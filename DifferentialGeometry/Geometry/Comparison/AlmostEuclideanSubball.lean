@@ -39,7 +39,7 @@ theorem almost_euclidean_subball_of_almost_model_ball {σ₀ : ℝ} (hσ₀ : 0 
     DifferentialGeometry.Analysis.exists_mul_le_of_continuousOn_pos
       (f := fun x : ℝ => modelVolume (-((1 : ℝ) ^ 2)) 3 x) (σ0 := σ₀)
       (modelVolume_continuous (-((1 : ℝ) ^ 2)) 3).continuousOn
-      (fun s hs => DifferentialGeometry.RicciFlow.LongTime.modelVolume_neg_one_pos
+      (fun s hs => DifferentialGeometry.Geometry.Comparison.modelVolume_neg_one_pos
         (lt_of_lt_of_le hσ₀ hs.1)) (ε / 2) (by positivity)
   refine ⟨min (σ₀ / 2) δ, by positivity, ?_⟩
   intro X _ _ _ _ _ g p y r σ ε₁ hr hsec hsigma hsub hε₁ hvol
@@ -125,18 +125,18 @@ theorem almost_euclidean_subball_of_almost_model_ball {σ₀ : ℝ} (hσ₀ : 0 
   set V := fun c : ℝ => modelVolume (-(r ^ 2)⁻¹) 3 c with hV
   set V1 := fun c : ℝ => modelVolume (-((1 : ℝ) ^ 2)) 3 c with hV1
   have hVσ : V σ = r ^ 3 * V1 (σ / r) := by
-    have h := DifferentialGeometry.RicciFlow.LongTime.modelVolume_neg_inv_sq_scale hr (σ / r)
+    have h := DifferentialGeometry.Geometry.Comparison.modelVolume_neg_inv_sq_scale hr (σ / r)
     rw [show r * (σ / r) = σ by field_simp] at h
     exact h
   have hVσρ : V (σ + ρ) = r ^ 3 * V1 (σ / r + θ) := by
-    have h := DifferentialGeometry.RicciFlow.LongTime.modelVolume_neg_inv_sq_scale hr (σ / r + θ)
+    have h := DifferentialGeometry.Geometry.Comparison.modelVolume_neg_inv_sq_scale hr (σ / r + θ)
     rw [show r * (σ / r + θ) = σ + ρ by rw [hρ]; field_simp] at h
     exact h
   have hs0 : σ₀ ≤ σ / r := (le_div_iff₀ hr).mpr hsigma
   have hs2 : σ / r ≤ 1 / 2 := (div_le_iff₀ hr).mpr (by linarith)
   have hrat := hratio (σ / r) θ hs0 hs2 hθpos.le (min_le_right _ _)
   have hV1pos : 0 < V1 (σ / r) :=
-    DifferentialGeometry.RicciFlow.LongTime.modelVolume_neg_one_pos (by positivity)
+    DifferentialGeometry.Geometry.Comparison.modelVolume_neg_one_pos (by positivity)
   have hVσρ_le : V (σ + ρ) ≤ (1 + ε / 2) * V σ := by
     rw [hVσρ, hVσ]
     have hr3 : 0 < r ^ 3 := by positivity
@@ -147,7 +147,7 @@ theorem almost_euclidean_subball_of_almost_model_ball {σ₀ : ℝ} (hσ₀ : 0 
   have hVσρpos : 0 < V (σ + ρ) := by
     rw [hVσρ]
     exact mul_pos (by positivity)
-      (DifferentialGeometry.RicciFlow.LongTime.modelVolume_neg_one_pos (by positivity))
+      (DifferentialGeometry.Geometry.Comparison.modelVolume_neg_one_pos (by positivity))
   have hVb : euclideanUnitBallVolume 3 * b ^ 3 ≤ V b := by
     have h := euclid_le_modelVolume_neg_sq_three (q := 1 / r) (by positivity) hb.le
     have hq : (1 / r) ^ 2 = (r ^ 2)⁻¹ := by field_simp

@@ -79,7 +79,7 @@ private theorem curvatureOperator_nonnegative_of_pointed_admissible_pinching_eve
   intro x
   apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
   intro n c v w
-  have hscalar := RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+  have hscalar := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
     C hcanonical x
   have hbounded : ∀ᶠ k in atTop,
       metricScalarAt (X.obj (subseq k)).metric (F.map k x) ≤ metricScalarAt L.metric x + 1 :=

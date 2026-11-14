@@ -18,12 +18,15 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u

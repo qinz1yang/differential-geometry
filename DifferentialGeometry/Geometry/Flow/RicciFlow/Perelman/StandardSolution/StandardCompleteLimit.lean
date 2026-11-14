@@ -78,11 +78,11 @@ theorem standard_complete_pointed_limit_scalar_bounded
     maps C hcanonical hcomplete hconnected.toPreconnectedSpace hD.le hr.le hbound
   intro x hx
   have hsource : ∀ᶠ i in atTop, A < metricScalarAt (X.obj (subseq i)).metric (maps.map i x) :=
-    (Perelman.KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+    (DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
       C hcanonical x).eventually (Ioi_mem_nhds hx)
   have hbase : ∀ᶠ i in atTop, metricScalarAt (X.obj (subseq i)).metric (point (subseq i)) ≤
       metricScalarAt L.metric L.basepoint + 1 := by
-    have hh := (Perelman.KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+    have hh := (DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
       C hcanonical L.basepoint).eventually (Iio_mem_nhds (lt_add_one _))
     filter_upwards [hh] with i hi
     have he := maps.basepoint_map i
@@ -203,7 +203,7 @@ theorem PartialStandardSolution.scalar_time_mul_le_of_complete_terminal_limit
   have hr : 0 ≤ r := ENNReal.toReal_nonneg
   obtain ⟨hcompact, n₀, hcapture⟩ := DifferentialGeometry.Geometry.Metric.Convergence.exists_pointed_inverse_capture_at
     C href P.limit_complete L.basepoint hr (by norm_num : (0 : ℝ) < 1)
-  obtain ⟨n₁, happrox⟩ := Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
+  obtain ⟨n₁, happrox⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
     C hcanonical (riemannianClosedBallOf L.metric L.basepoint ((1 + 1) * r)) hcompact 1 zero_lt_one
   have hbound : ∀ᶠ n in atTop, metricScalarAt (S.metric (time (P.subseq n))) x ≤ K + 1 := by
     filter_upwards [eventually_ge_atTop n₀, eventually_ge_atTop n₁] with n hn₀ hn₁

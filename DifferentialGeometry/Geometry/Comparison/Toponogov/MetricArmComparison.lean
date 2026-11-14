@@ -7,6 +7,9 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureS
 @[expose] public section
 
 noncomputable section
+
+open DifferentialGeometry.Geometry.Comparison.Toponogov
+
 open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Curvature
@@ -15,8 +18,6 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-  (exists_intrinsicGeodesic_eq_metric_segment)
 
 universe u
 

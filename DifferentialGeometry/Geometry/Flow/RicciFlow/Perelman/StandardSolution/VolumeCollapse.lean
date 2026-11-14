@@ -11,6 +11,8 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoti
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
@@ -22,7 +24,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 abbrev VolumeCollapse.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem model_radius_buffer (A : ℝ) (hA : 1 ≤ A) :

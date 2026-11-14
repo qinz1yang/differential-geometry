@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLe
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Hyperbolic
+
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry

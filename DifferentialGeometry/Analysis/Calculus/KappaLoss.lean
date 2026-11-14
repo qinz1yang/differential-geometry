@@ -7,6 +7,8 @@ public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
+
+
 set_option autoImplicit false
 namespace DifferentialGeometry.Analysis.Calculus
 noncomputable def roundReserveBallConstant (κ A B : ℝ) : ℝ :=

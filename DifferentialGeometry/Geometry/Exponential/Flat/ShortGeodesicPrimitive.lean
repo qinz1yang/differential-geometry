@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.FlatSurface
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology Set Function DifferentialGeometry.Topology.ThreeManifold

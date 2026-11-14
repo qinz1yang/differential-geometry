@@ -17,6 +17,8 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolutio
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Spectral
+
 set_option autoImplicit false
 
 noncomputable section

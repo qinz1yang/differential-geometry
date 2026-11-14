@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Calculus.Interpolation.Interpolation
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section

@@ -7,12 +7,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
@@ -253,6 +255,6 @@ theorem PartialStandardSolution.curvatureOperator_nonnegative
       ⟨hp.le, le_rfl⟩ x
   · have hz : t = 0 := le_antisymm (le_of_not_gt hp) htime.1
     rw [hz, S.initial]
-    exact DifferentialGeometry.RicciFlow.StandardCap.metric_curvatureOperator_nonnegative x
+    exact DifferentialGeometry.Geometry.Neck.metric_curvatureOperator_nonnegative x
 
 end DifferentialGeometry.RicciFlow

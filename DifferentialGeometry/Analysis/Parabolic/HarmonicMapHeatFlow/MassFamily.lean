@@ -5,8 +5,11 @@ public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.MassRe
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.Analysis.Parabolic
+
+open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

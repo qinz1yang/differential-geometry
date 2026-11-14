@@ -5,13 +5,14 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
 open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Topology.Manifold
@@ -99,7 +100,7 @@ theorem image_volume_lower (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDi
       (mul_le_mul_of_nonneg_right hδ' hnn).trans hlo
     change (Hm).metric.inner x.val v v ≤ _
     nlinarith
-  have hle := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on gp
+  have hle := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_on gp
     ((Hm).metric.restrictOpen (dom t)) hSopen.measurableSet (by norm_num : (0 : ℝ) < 8 / 7) hcomp
   rw [hS2] at hle
   have hc : ENNReal.ofReal (2 / 3) * ENNReal.ofReal (Real.sqrt ((8 / 7 : ℝ) ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))) ≤ 1 := by

@@ -10,6 +10,8 @@ public import DifferentialGeometry.Analysis.Convex.QuadraticOptimization
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.Convex
+
 set_option autoImplicit false
 
 noncomputable section

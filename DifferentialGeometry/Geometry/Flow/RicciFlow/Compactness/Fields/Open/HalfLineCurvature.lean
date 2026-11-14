@@ -7,12 +7,13 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Coor
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle Manifold
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

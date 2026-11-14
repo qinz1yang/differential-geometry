@@ -13,6 +13,8 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.Geometry.Neck.StandardCap
+
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator

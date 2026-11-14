@@ -107,7 +107,7 @@ private theorem sum_rm04_diag
   refine Finset.sum_congr rfl ?_
   intro i _
   rw [metricRm04_apply]
-  exact DifferentialGeometry.RicciFlow.metricRm04At_inner
+  exact DifferentialGeometry.Geometry.Curvature.metricRm04At_inner
     (I := I) g x (e i) A A (e i)
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]

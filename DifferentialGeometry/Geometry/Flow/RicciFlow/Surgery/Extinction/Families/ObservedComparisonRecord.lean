@@ -28,6 +28,9 @@ import all Mathlib.Tactic.Ring.Common
 
 @[expose] public section
 
+
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.ODE
+
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +40,6 @@ open Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ENNReal Manifold ContDiff
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

@@ -109,7 +109,7 @@ theorem not_tendsto_edist_zero_of_scalar_tendsto_atTop {kappa : ℝ} (hkappa : 0
   obtain ⟨epsStar, hepsStar, hbound⟩ := eventually_scalar_le_of_edist_tendsto_zero hkappa
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X f hf p hp L maps C hcanonical x hd
-  have hc := KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
+  have hc := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
   let A : ℝ := |metricScalarAt L.metric x| + 1
   have hA : ∀ᶠ n in atTop, |(X.term (f n)).S.scalar 0 (maps.partialDiffeomorph n x)| ≤ A := by
     have hh := hc.abs.eventually (eventually_lt_nhds (lt_add_one |metricScalarAt L.metric x|))
@@ -272,7 +272,7 @@ theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ} (hkappa : 0 <
           (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) x v)
           (mfderiv ThreeSpaceModel ThreeSpaceModel (maps.partialDiffeomorph n) x v) ≤ D ^ 2 * L.metric.inner x v v := by
     intro K hK D hD
-    obtain ⟨N, hN⟩ := KappaSolutions.exists_pointed_full_ambient_quadratic_control C
+    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control C
       (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro x hx v

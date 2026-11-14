@@ -8,6 +8,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
+open DifferentialGeometry.Topology.Manifold
+
 set_option autoImplicit false
 
 noncomputable section

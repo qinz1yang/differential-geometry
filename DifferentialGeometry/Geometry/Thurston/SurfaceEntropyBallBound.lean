@@ -6,13 +6,12 @@ public import DifferentialGeometry.Topology.LocalHomeomorphism
 
 @[expose] public section
 
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.Measure
 open MeasureTheory Filter Topology Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff ENNReal

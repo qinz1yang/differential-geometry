@@ -108,7 +108,7 @@ private theorem abs_metricScalarAt_sub_bound_on_chart
       metricScalarAt (I := I) w y =
         ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
           chartInvGramOnE (I := I) w α i j z * chartRicciTensor (I := I) w α i j z := by
-    rw [DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq (I := I) w α hyg]
+    rw [DifferentialGeometry.Geometry.Curvature.metricScalar_chartTrace_eq (I := I) w α hyg]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     rw [ricciTensor_chartBasisVec_alpha_eq (I := I) w α i j hyg, hz]
   rw [hscalar u, hscalar u']

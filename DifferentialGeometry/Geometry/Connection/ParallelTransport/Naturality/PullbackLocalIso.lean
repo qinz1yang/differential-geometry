@@ -136,7 +136,7 @@ theorem covDerivAlong_map_localIso
         (trivializationAt E (TangentSpace I (M := M)) ((γU t : U) : M)).continuousLinearMapAt
           ℝ ((γU s : U) : M) (VU s)
       exact congrArg (fun L => L (VU s))
-        (RicciFlow.LongTime.tangent_trivialization_open (I := I) U (γU t) (γU s) hs)
+        (DifferentialGeometry.Geometry.Connection.tangent_trivialization_open (I := I) U (γU t) (γU s) hs)
     have h2 : chartRepAt (I := I) (fun s => ((γU s : U) : M)) VU t =ᶠ[𝓝 t]
         chartRepAt (I := I) γ V t :=
       chartRep_congr_curve (I := I)

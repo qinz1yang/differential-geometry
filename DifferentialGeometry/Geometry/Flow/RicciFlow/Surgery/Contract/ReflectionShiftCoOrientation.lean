@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndN
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 
 noncomputable section
@@ -13,7 +15,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem cylinderAxialReflectionShift_trans_apply (c d : ℝ) (y : Cylinder) :
     (cylinderAxialReflectionShift c).trans (cylinderAxialReflectionShift d) y =

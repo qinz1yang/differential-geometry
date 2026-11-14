@@ -171,7 +171,7 @@ theorem riemannOp_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
     ⟨metricRm04At (I := I) g x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩ v).mp hv a b c
   unfold tensor04StandardAt at h
-  rw [DifferentialGeometry.RicciFlow.metricRm04At_inner] at h
+  rw [DifferentialGeometry.Geometry.Curvature.metricRm04At_inner] at h
   simpa [metricCov] using h
 
 theorem ricciTensor_eq_zero_of_mem_curvatureOperatorImageAnnihilatorAt
@@ -235,7 +235,7 @@ theorem curvatureOperatorImageAt_finrank_eq_zero_of_riemannOp_eq_zero
     apply (mem_curvatureOperatorImageAnnihilatorAt_iff_tensor04StandardAt_eq_zero g x _ v).mpr
     intro a b w
     unfold tensor04StandardAt
-    rw [DifferentialGeometry.RicciFlow.metricRm04At_inner]
+    rw [DifferentialGeometry.Geometry.Curvature.metricRm04At_inner]
     change g.inner x (riemannOp (leviCivitaConnection g) x a b v) w = 0
     rw [hzero x a b v]
     simp

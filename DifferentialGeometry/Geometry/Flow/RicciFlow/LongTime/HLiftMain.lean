@@ -9,12 +9,14 @@ public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Manifold
-open DifferentialGeometry.CheegerGromovCompactness TopologicalSpace
+open TopologicalSpace
 open DifferentialGeometry.Topology.Manifold Bundle
 open scoped Manifold ContDiff Topology
 

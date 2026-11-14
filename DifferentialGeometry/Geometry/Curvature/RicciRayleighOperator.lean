@@ -6,13 +6,15 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOp
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Curvature

@@ -49,6 +49,8 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Elliptic
+
 set_option autoImplicit false
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

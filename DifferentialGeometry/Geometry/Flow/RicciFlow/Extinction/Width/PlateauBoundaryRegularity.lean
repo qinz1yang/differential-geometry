@@ -30,7 +30,7 @@ theorem exists_smoothDisk_and_circleMap_of_smooth_extension_and_lift
       (Geometry.diskMapTension g (Geometry.diskExtension q) z : E) = 0) :
     ∃ (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := M)) (σ : SmoothWeaklyMonotoneCircleMap),
       u.map = q ∧ σ.map = τ ∧ σ.lift = ψ ∧
-      (∀ θ, u.map (diskBoundary θ) = γ (σ.map θ)) ∧
+      (∀ θ, u.map (DifferentialGeometry.Geometry.Measure.diskBoundary θ) = γ (σ.map θ)) ∧
       u.IsConformal g ∧ u.IsHarmonic g := by
   let u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := M) := smoothDiskOfSmoothDiskExtension hQ
   let σ : SmoothWeaklyMonotoneCircleMap :=
@@ -116,7 +116,7 @@ theorem exists_smooth_disk_with_normalized_trace_of_minimizing_sequence
     (htrace : diskTrace q = γ.comp τ)
     : ∃ (d : SmoothDisk (I := 𝓘(ℝ, E)) (Q := M)) (σ : SmoothWeaklyMonotoneCircleMap),
       d.map = q ∧ σ.map = τ ∧
-      (∀ θ, d.map (diskBoundary θ) = γ (σ.map θ)) ∧
+      (∀ θ, d.map (DifferentialGeometry.Geometry.Measure.diskBoundary θ) = γ (σ.map θ)) ∧
       d.IsConformal g ∧ d.IsHarmonic g ∧
       σ.lift 0 = 0 ∧ σ.lift (1 / 3) = 1 / 3 ∧ σ.lift (2 / 3) = 2 / 3 := by
   obtain ⟨Q, hQ, ψ, hψ, hmono, hinc, hlift, h0, h1, h2⟩ :=

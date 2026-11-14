@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Relo
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Connection
+
 namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle DifferentialGeometry.Tensor0SBundle

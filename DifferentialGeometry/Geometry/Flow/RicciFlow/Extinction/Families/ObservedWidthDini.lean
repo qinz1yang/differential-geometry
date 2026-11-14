@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.W
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow.Extinction.Width
+
 open Set Filter
 open Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
@@ -20,7 +22,6 @@ end DifferentialGeometry.RicciFlow.Extinction.Width
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open DifferentialGeometry.RicciFlow.Extinction.Width
 
 universe u
 
@@ -48,7 +49,6 @@ end DifferentialGeometry.RicciFlow.Extinction.Families
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.RicciFlow.Extinction.Families
-open DifferentialGeometry.RicciFlow.Extinction.Width
 
 universe u
 

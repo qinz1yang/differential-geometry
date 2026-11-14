@@ -79,7 +79,7 @@ theorem eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_b
   let Bt : ℝ := Real.exp (2 * A * width)
   have hBt : 1 ≤ Bt := Real.one_le_exp (by positivity)
   have hBt0 : 0 ≤ Bt := zero_le_one.trans hBt
-  obtain ⟨N, hN⟩ := KappaSolutions.exists_pointed_full_ambient_quadratic_control
+  obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
     C hreference K hK (1 / 2) (by norm_num)
   refine ⟨2 * Bt, by linarith only [hBt], ?_⟩
   filter_upwards [hcurv, eventually_ge_atTop N] with i hi hiN

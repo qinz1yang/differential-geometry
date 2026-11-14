@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.Manifold.LoopCollarOpen
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Hyperbolic
+
 set_option autoImplicit false
 noncomputable section
 open Set Function

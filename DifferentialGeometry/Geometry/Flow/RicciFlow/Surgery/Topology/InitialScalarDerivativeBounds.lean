@@ -10,9 +10,10 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 noncomputable section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 open Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage

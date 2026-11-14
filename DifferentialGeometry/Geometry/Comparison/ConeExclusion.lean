@@ -67,6 +67,8 @@ import all Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Neck
+
 set_option autoImplicit false
 
 noncomputable section
@@ -88,9 +90,9 @@ attribute [local instance] ConeChart.topology ConeChart.charted ConeChart.smooth
   ConeChart.t2 ConeChart.sigmaCompact
 
 private theorem coneChart_false_of_norm_lt
-    (c : ℝ) (hc : 0 < c) {U : Set ConeExclusion.E3}
+    (c : ℝ) (hc : 0 < c) {U : Set DifferentialGeometry.Geometry.Neck.ConeExclusion.E3}
     (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc metric) U)
-    {x : ConeExclusion.E3} (hx : x ∈ U) (hL : ‖x‖ < transitionEnd) : False := by
+    {x : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3} (hx : x ∈ U) (hL : ‖x‖ < transitionEnd) : False := by
   have hxT : x ∈ C.map.target := C.target_eq.symm ▸ hx
   let z := C.map.symm x
   have hz : z ∈ C.map.source := C.map.map_target hxT
@@ -141,13 +143,13 @@ private theorem coneChart_false_of_norm_lt
   exact (ne_of_gt hpos) hzero
 
 theorem norm_gt_transitionEnd_of_coneChart
-    (c : ℝ) (hc : 0 < c) {U : Set ConeExclusion.E3}
+    (c : ℝ) (hc : 0 < c) {U : Set DifferentialGeometry.Geometry.Neck.ConeExclusion.E3}
     (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc metric) U)
-    {x : ConeExclusion.E3} (hx : x ∈ U) : transitionEnd < ‖x‖ := by
+    {x : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3} (hx : x ∈ U) : transitionEnd < ‖x‖ := by
   by_contra h
   have hL : ‖x‖ ≤ transitionEnd := le_of_not_gt h
   have hU : IsOpen U := C.target_eq ▸ C.map.open_target
-  have hclosure : x ∈ closure (Metric.ball (0 : ConeExclusion.E3) transitionEnd) := by
+  have hclosure : x ∈ closure (Metric.ball (0 : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) transitionEnd) := by
     rw [closure_ball _ transitionEnd_pos.ne']
     simpa only [Metric.mem_closedBall, dist_zero_right] using hL
   obtain ⟨y, hyU, hyball⟩ := mem_closure_iff_nhds.mp hclosure U (hU.mem_nhds hx)
@@ -155,9 +157,9 @@ theorem norm_gt_transitionEnd_of_coneChart
     (by simpa only [Metric.mem_ball, dist_zero_right] using hyball)
 
 theorem norm_gt_transitionEnd_of_coneChart_restrictOpen
-    (W : TopologicalSpace.Opens ConeExclusion.E3) (c : ℝ) (hc : 0 < c) {U : Set W}
+    (W : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) (c : ℝ) (hc : 0 < c) {U : Set W}
     (C : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc (metric.restrictOpen W)) U)
-    {x : W} (hx : x ∈ U) : transitionEnd < ‖(x : ConeExclusion.E3)‖ := by
+    {x : W} (hx : x ∈ U) : transitionEnd < ‖(x : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3)‖ := by
   let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓡 3) W ⟨x⟩
   let Φ := C.map.trans j
   have hj : j.source = Set.univ := W.openPartialHomeomorphSubtypeCoe_source _
@@ -165,7 +167,7 @@ theorem norm_gt_transitionEnd_of_coneChart_restrictOpen
       mfderiv ((𝓘(ℝ, ℝ)).prod (𝓡 2)) (𝓡 3) Φ z =
         mfderiv ((𝓘(ℝ, ℝ)).prod (𝓡 2)) (𝓡 3) C.map z := by
     change mfderiv ((𝓘(ℝ, ℝ)).prod (𝓡 2)) (𝓡 3)
-      ((Subtype.val : W → ConeExclusion.E3) ∘ C.map) z = _
+      ((Subtype.val : W → DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) ∘ C.map) z = _
     exact DifferentialGeometry.mfderiv_subtypeVal_comp C.map z
   let CA : ConeChart.{0, 0, 0, v} 2 (scaleMetric c hc metric) Φ.target := {
     surface := C.surface
@@ -188,9 +190,9 @@ theorem norm_gt_transitionEnd_of_coneChart_restrictOpen
     change C.map (C.map.symm x) ∈ j.source
     rw [hj]
     exact Set.mem_univ _
-  have hmem : (x : ConeExclusion.E3) ∈ Φ.target := by
+  have hmem : (x : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) ∈ Φ.target := by
     have h := Φ.map_source hz
-    change ((C.map (C.map.symm x) : W) : ConeExclusion.E3) ∈ Φ.target at h
+    change ((C.map (C.map.symm x) : W) : DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) ∈ Φ.target at h
     erw [C.map.right_inv hxT] at h
     exact h
   exact norm_gt_transitionEnd_of_coneChart c hc CA hmem
@@ -198,7 +200,7 @@ theorem norm_gt_transitionEnd_of_coneChart_restrictOpen
 open Set Filter in
 open scoped _root_.Topology in
 theorem rescaled_cone_limit_exclusion
-    (V : TopologicalSpace.Opens ConeExclusion.E3) (hV : PreconnectedSpace V) (c : ℝ) (hc : 0 < c) :
+    (V : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) (hV : PreconnectedSpace V) (c : ℝ) (hc : 0 < c) :
     let _ : PreconnectedSpace V := hV
     let g := scaleMetric c hc (metric.restrictOpen V)
     let _ : PseudoMetricSpace V := g.toPseudoMetricSpace
@@ -255,7 +257,7 @@ theorem rescaled_cone_limit_exclusion
 
 private theorem metricCPConvergenceOn_restrict_compact
     {M : Type*} [TopologicalSpace M] [T2Space M]
-    [ChartedSpace ConeExclusion.E3 M] [IsManifold (𝓡 3) ∞ M]
+    [ChartedSpace DifferentialGeometry.Geometry.Neck.ConeExclusion.E3 M] [IsManifold (𝓡 3) ∞ M]
     {K S : Set M} (hK : IsCompact K)
     (gSeq : ℕ → SmoothRiemannianMetric (𝓡 3) M)
     (gInf : SmoothRiemannianMetric (𝓡 3) M)
@@ -272,7 +274,7 @@ private theorem metricCPConvergenceOn_restrict_compact
     (hN n hn).le
 
 private theorem scaled_riemannianEDistOf_toReal
-    {W : Type*} [MetricSpace W] [ChartedSpace ConeExclusion.E3 W] [IsManifold (𝓡 3) ∞ W]
+    {W : Type*} [MetricSpace W] [ChartedSpace DifferentialGeometry.Geometry.Neck.ConeExclusion.E3 W] [IsManifold (𝓡 3) ∞ W]
     (h : SmoothRiemannianMetric (𝓡 3) W)
     (hmetric : ∀ x y : W, edist x y = riemannianEDistOf h x y)
     (a : ℝ) (ha : 0 < a) (x y : W) :
@@ -284,7 +286,7 @@ private theorem scaled_riemannianEDistOf_toReal
   rw [one_div, div_inv_eq_mul, mul_comm]
 
 private theorem scaled_riemannianClosedBallOf_eq
-    {W : Type*} [MetricSpace W] [ChartedSpace ConeExclusion.E3 W] [IsManifold (𝓡 3) ∞ W]
+    {W : Type*} [MetricSpace W] [ChartedSpace DifferentialGeometry.Geometry.Neck.ConeExclusion.E3 W] [IsManifold (𝓡 3) ∞ W]
     (h : SmoothRiemannianMetric (𝓡 3) W)
     (hmetric : ∀ x y : W, edist x y = riemannianEDistOf h x y)
     (a : ℝ) (ha : 0 < a) (x : W) (r : ℝ) (hr : 0 ≤ r) :
@@ -304,9 +306,9 @@ private theorem scaled_riemannianClosedBallOf_eq
 open Set Filter in
 open scoped _root_.Topology in
 theorem rescaled_cone_exclusion_of_metric_cp_convergence
-    (V : TopologicalSpace.Opens ConeExclusion.E3) (hV : PreconnectedSpace V)
+    (V : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) (hV : PreconnectedSpace V)
     (c : ℝ) (hc : 0 < c) (p : V) (hp : ‖p.val‖ ≤ transitionEnd)
-    {W : Type*} [MetricSpace W] [ChartedSpace ConeExclusion.E3 W] [IsManifold (𝓡 3) ∞ W]
+    {W : Type*} [MetricSpace W] [ChartedSpace DifferentialGeometry.Geometry.Neck.ConeExclusion.E3 W] [IsManifold (𝓡 3) ∞ W]
     (h : SmoothRiemannianMetric (𝓡 3) W)
     (hmetric : ∀ x y : W, edist x y = riemannianEDistOf h x y)
     (A : ℕ → ℝ) (hA : ∀ n, 0 < A n) (hAtop : Tendsto A atTop atTop)
@@ -415,13 +417,13 @@ universe u w
 open Set Filter DifferentialGeometry.CheegerGromovCompactness in
 open scoped _root_.Topology in
 theorem rescaled_cone_exclusion_of_inverse_comparison
-    (V : TopologicalSpace.Opens ConeExclusion.E3) (hV : PreconnectedSpace V)
+    (V : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.ConeExclusion.E3) (hV : PreconnectedSpace V)
     (c : ℝ) (hc : 0 < c) (p : V) (hp : ‖p.val‖ ≤ transitionEnd)
-    {W : Type u} [MetricSpace W] [ChartedSpace ConeExclusion.E3 W] [IsManifold (𝓡 3) ∞ W]
+    {W : Type u} [MetricSpace W] [ChartedSpace DifferentialGeometry.Geometry.Neck.ConeExclusion.E3 W] [IsManifold (𝓡 3) ∞ W]
     (gW : SmoothRiemannianMetric (𝓡 3) W)
     (hWmetric : ∀ x y : W, edist x y = riemannianEDistOf gW x y)
     (scale : ℕ → ℝ) (hscale : ∀ n, 0 < scale n) (hscaleTop : Tendsto scale atTop atTop)
-    (P : ℕ → Type w) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace ConeExclusion.E3 (P n)]
+    (P : ℕ → Type w) [∀ n, TopologicalSpace (P n)] [∀ n, ChartedSpace DifferentialGeometry.Geometry.Neck.ConeExclusion.E3 (P n)]
     [∀ n, IsManifold (𝓡 3) ∞ (P n)]
     (H : ∀ n, SmoothRiemannianMetric (𝓡 3) (P n))
     (A : ∀ n, PartialDiffeomorph (𝓡 3) (𝓡 3) V (P n) ∞)

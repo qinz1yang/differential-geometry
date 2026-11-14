@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature
+
 set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory

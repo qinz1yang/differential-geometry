@@ -43,12 +43,14 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 
 @[expose] public section
 
+
+open DifferentialGeometry.Geometry.Curvature
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.Measure
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal

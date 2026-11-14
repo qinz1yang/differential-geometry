@@ -9,6 +9,8 @@ import all DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 

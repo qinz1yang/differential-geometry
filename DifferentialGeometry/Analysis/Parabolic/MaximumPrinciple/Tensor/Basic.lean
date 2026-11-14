@@ -16,6 +16,9 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
 
 @[expose] public section
 
+
+
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

@@ -54,7 +54,7 @@ theorem exists_uniform_boundary_flow_of_inward
     (fun p => (O p).isOpen) (by
       intro y hy
       exact mem_iUnion.mpr ⟨⟨y, hy⟩, hO ⟨y, hy⟩⟩)
-  obtain ⟨ε, hε, hετ⟩ := RicciFlow.LongTime.exists_pos_le_finset a τ hτ
+  obtain ⟨ε, hε, hετ⟩ := DifferentialGeometry.Geometry.Riemannian.Exponential.exists_pos_le_finset a τ hτ
   let U : TopologicalSpace.Opens M :=
     ⟨⋃ p ∈ a, (O p : Set M), isOpen_iUnion fun p => isOpen_iUnion fun _ => (O p).isOpen⟩
   have hindex : ∀ y ∈ U, ∃ p, p ∈ a ∧ y ∈ O p := by

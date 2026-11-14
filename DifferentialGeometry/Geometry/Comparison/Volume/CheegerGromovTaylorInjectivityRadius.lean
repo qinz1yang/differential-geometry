@@ -12,6 +12,8 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
 
 noncomputable section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open Bundle Filter _root_.Manifold MeasureTheory
@@ -20,7 +22,6 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 

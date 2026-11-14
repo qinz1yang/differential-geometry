@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Measure
+
 set_option autoImplicit false
 
 noncomputable section

@@ -6,6 +6,10 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Local
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open DifferentialGeometry.Geometry.Measure
+
 set_option autoImplicit false
 
 noncomputable section
@@ -13,7 +17,6 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geo
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.LongTime

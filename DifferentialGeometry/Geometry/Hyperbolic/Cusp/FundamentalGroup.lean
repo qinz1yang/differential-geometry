@@ -39,7 +39,7 @@ theorem slice_injective_of_depth (Tr : HyperbolicTruncation H) (i : Fin Tr.count
     Function.Injective
       (FundamentalGroup.map ((Tr.continuousCuspMap i).comp (cuspSlice s)) x) :=
   (MonoidHom.ker_eq_bot_iff _).mp
-    ((DifferentialGeometry.RicciFlow.LongTime.cuspSlice_kernel_comp (Tr.continuousCuspMap i) r s x).symm.trans
+    ((DifferentialGeometry.Geometry.Hyperbolic.cuspSlice_kernel_comp (Tr.continuousCuspMap i) r s x).symm.trans
       ((MonoidHom.ker_eq_bot_iff _).mpr h))
 
 theorem boundaryMap_injective_of_zero_slice (Tr : HyperbolicTruncation H)

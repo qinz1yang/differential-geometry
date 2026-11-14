@@ -166,7 +166,7 @@ theorem hamilton_initial_ricci_positive
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
     (hD : P.D = DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 omega h0ω) :
     DifferentialGeometry.RicciFlow.RicciPosInitial (I := I) (M := M)
-      (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M)
+      (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M)
         P.S.ricci) := by
   intro x v hv
   have hmetric0 : P.S.family.metric 0 = g0 := by
@@ -179,7 +179,7 @@ theorem hamilton_initial_ricci_positive
         (P.S.family.metric 0) x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) := by
     rw [hmetric0]
     exact hpos x v hv
-  simpa [DifferentialGeometry.RicciFlow.twoTensorSecToFamily,
+  simpa [DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily,
     DifferentialGeometry.RicciFlow.SolutionOn.ricci,
     DifferentialGeometry.RicciFlow.SolutionOn.ricciAt,
       DifferentialGeometry.RicciFlow.SolutionFamily.ricci,

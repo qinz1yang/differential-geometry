@@ -15,6 +15,8 @@ import all Mathlib.Order.Notation
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Pullback
+
 open DifferentialGeometry.Analysis.Elliptic
 
 namespace DifferentialGeometry.Analysis.Spectral
@@ -22,9 +24,7 @@ namespace DifferentialGeometry.Analysis.Spectral
 open Bundle
 open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
 open DifferentialGeometry
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.DeTurck
-open DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation

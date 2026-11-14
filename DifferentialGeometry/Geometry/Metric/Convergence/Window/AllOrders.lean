@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -21,7 +23,6 @@ open scoped Manifold ContDiff _root_.Topology BigOperators
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
 open Filter _root_.Topology
-open DifferentialGeometry.RicciFlow
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

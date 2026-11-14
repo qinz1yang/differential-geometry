@@ -15,12 +15,14 @@ public import DifferentialGeometry.Geometry.Metric.Gluing
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness TopologicalSpace Set Manifold
+open TopologicalSpace Set Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime

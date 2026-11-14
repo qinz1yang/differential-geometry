@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModelSla
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.ParameterSelection
+
 set_option autoImplicit false
 
 noncomputable section

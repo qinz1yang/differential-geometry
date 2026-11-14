@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow
 private abbrev StandardParabolicNoncollapse.E3 := EuclideanSpace ℝ (Fin 3)
 
 def parabolicCapCurvatureBound : ℝ :=
-  Classical.choose (DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0)
+  Classical.choose (DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0)
 
 def parabolicCapInjectivityBound : ℝ :=
   Classical.choose DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius
@@ -34,7 +34,7 @@ def standardParabolicNoncollapseCoeff : ℝ :=
 theorem standardParabolicNoncollapseCoeff_pos : 0 < standardParabolicNoncollapseCoeff := by
   have hK : 0 < parabolicCapCurvatureBound :=
     (Classical.choose_spec
-      (DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0)).1
+      (DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0)).1
   have hc : 0 < parabolicCapInjectivityBound :=
     (Classical.choose_spec
       DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius).1
@@ -55,7 +55,7 @@ theorem standard_uniform_parabolic_noncollapse :
   let : NeZero (Module.finrank ℝ StandardParabolicNoncollapse.E3) := ⟨by simp⟩
   have hK : 0 < parabolicCapCurvatureBound :=
     (Classical.choose_spec
-      (DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0)).1
+      (DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0)).1
   have hc : 0 < parabolicCapInjectivityBound :=
     (Classical.choose_spec
       DifferentialGeometry.RicciFlow.StandardCap.exists_pos_le_intrinsicInjectivityRadius).1
@@ -96,7 +96,7 @@ theorem standard_uniform_parabolic_noncollapse :
     change Real.sqrt (normSq0S (S.metric 0) z 4 (metricRm04 (S.metric 0) z)) ≤ _
     rw [S.initial]
     exact (Classical.choose_spec
-      (DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04 0)).2 z
+      (DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04 0)).2 z
   have hInjT : ∀ p : StandardParabolicNoncollapse.E3, ENNReal.ofReal parabolicCapInjectivityBound ≤
       intrinsicInjectivityRadiusOf (S'.base.metric 0)
         (hcompleteT 0 ⟨le_rfl, hTpos⟩) p := by

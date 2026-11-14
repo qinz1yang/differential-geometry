@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.MFDeriv.ModelTransport
 
 @[expose] public section
 
+
 namespace DifferentialGeometry.SmoothRiemannianMetric
 
 open scoped _root_.Manifold ContDiff

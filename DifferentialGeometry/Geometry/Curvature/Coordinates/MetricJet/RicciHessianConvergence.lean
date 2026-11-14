@@ -8,6 +8,9 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Dif
 
 @[expose] public section
 
+
+open DifferentialGeometry.Geometry.Curvature
+
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
@@ -15,7 +18,6 @@ open Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Tensor.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

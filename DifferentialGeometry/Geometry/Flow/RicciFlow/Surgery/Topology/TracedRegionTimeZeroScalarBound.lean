@@ -82,7 +82,7 @@ theorem eventually_scalar_le_on_ball_of_limit_scalar_le
   have hballI := F.eventually_ball_subset_image_closed_ball Cd href hPc P.basepoint (A := A)
     (R := 2 * A) (L := 3 / 2) (by norm_num) (by linarith)
   obtain ⟨k0, hk0⟩ :=
-    Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains Cd hcan _ hKc 1
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains Cd hcan _ hKc 1
       one_pos
   filter_upwards [hballI, eventually_ge_atTop k0] with i hi hik
   intro x hx

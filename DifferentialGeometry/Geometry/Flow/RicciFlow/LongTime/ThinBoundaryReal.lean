@@ -85,9 +85,9 @@ theorem ncb_of_lifts {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.mode
   classical
   have := Fintype.ofFinite ι
   let e := Fintype.equivFin ι
-  refine ⟨NearlyCuspidalBoundary.ofCollars (Fintype.card ι) Fintype.card_pos
+  refine ⟨DifferentialGeometry.Geometry.Collapse.NearlyCuspidalBoundary.ofCollars (Fintype.card ι) Fintype.card_pos
     (fun k => range (fun t : Torus => L' (e.symm k) (t, halfZero)))
-    (fun k => CuspEmbedding.ofSlice (H (e.symm k)) (L' (e.symm k))
+    (fun k => DifferentialGeometry.Geometry.Collapse.CuspEmbedding.ofSlice (H (e.symm k)) (L' (e.symm k))
       ((hsm _).of_le (by exact_mod_cast le_top)) (hemb _) (himm _) rfl
       (by rintro _ ⟨t, rfl⟩; exact hbd _ t) (herr _))
     (fun a b hab => Set.disjoint_left.mpr (by

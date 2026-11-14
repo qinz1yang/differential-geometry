@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureC
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Comparison
+
 set_option autoImplicit false
 
 noncomputable section

@@ -8,13 +8,14 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 open Filter
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff ENNReal
 

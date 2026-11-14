@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedCalculus
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Integration
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticFormPertu
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

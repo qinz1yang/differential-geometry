@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.RemoteTriangle
 
 @[expose] public section
 
+
+open DifferentialGeometry.Geometry.Comparison.Toponogov
+
 set_option autoImplicit false
 noncomputable section
 
@@ -14,7 +17,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem comparisonAngle_lower_of_perturbed_equal_arms
     {R D a b c : ℝ} (hR : 0 < R) (hRD : 10 * D < R)

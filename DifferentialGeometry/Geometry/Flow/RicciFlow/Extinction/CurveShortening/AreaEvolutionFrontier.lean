@@ -155,10 +155,10 @@ theorem not_minimalDiskAreaVariation_of_eventually_diskArea_eq
     (hth : -2 * Real.pi - scalarMinimum B.family t *
         loopFamilyLeastArea B.family.metric γ t / 2 +
         (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t < 0)
-    (hz : ∀ (u : Width.DiskCompetitor (B.family.metric t) (γ t)) (φ : ℝ → M → M),
+    (hz : ∀ (u : DifferentialGeometry.Geometry.Measure.DiskCompetitor (B.family.metric t) (γ t)) (φ : ℝ → M → M),
       ∀ᶠ h in 𝓝[>] (0 : ℝ),
-        Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) -
-          Width.diskArea (B.family.metric t) u.1.map = 0) :
+        DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric (t + h)) (fun z : DifferentialGeometry.Geometry.Measure.Disk => φ h (u.1.map z)) -
+          DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.1.map = 0) :
     ¬ MinimalDiskAreaVariation (I := I) (M := M) B γ := by
   intro hvar
   obtain ⟨u, φ, -, -, -, -, -, c, hc, htend⟩ := hvar t ht

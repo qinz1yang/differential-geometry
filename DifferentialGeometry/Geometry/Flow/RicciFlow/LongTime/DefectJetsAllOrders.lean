@@ -4,12 +4,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DefectJetsLa
 
 @[expose] public section
 
+
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
-open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Comparison.LandauGeodesic
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Comparison
+
 set_option autoImplicit false
 
 noncomputable section
@@ -37,7 +39,7 @@ theorem abs_eval_orthonormal_le (g : SmoothRiemannianMetric I M) (y : M) {s : �
     (slots : Fin s → Fin (Module.finrank ℝ E)) :
     |A (fun k => P (slots k))| ≤ Real.sqrt (normSq0S (I := I) g y s A) := by
   classical
-  have hli := linearIndependent_of_orthonormal g y P hP
+  have hli := DifferentialGeometry.Geometry.Comparison.linearIndependent_of_orthonormal g y P hP
   let b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I y) :=
     basisOfLinearIndependentOfCardEqFinrank hli (by rw [Fintype.card_fin]; rfl)
   have hb : ∀ i, b i = P i := fun i => by simp [b]

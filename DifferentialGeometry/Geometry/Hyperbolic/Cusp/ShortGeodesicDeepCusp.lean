@@ -23,6 +23,10 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.LongTime
+
+open DifferentialGeometry.Geometry.FlatSurface
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry.Hyperbolic
@@ -31,7 +35,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.RicciFlow.LongTime
 
 theorem exists_meridian_deepCusp (H : HyperbolicCusp) :
     ∃ loop : freeLoop Torus,

@@ -124,7 +124,7 @@ private theorem nablaEval_ker_tangent
     exact hV
   have hcalc :=
     nablaEval_ker (I := I) (M := M) hreal Ysec V hV' hkerL hkerR
-  simpa [V, hYsec, RicciFlow.vec2_self_eq_const] using hcalc
+  simpa [V, hYsec, DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const] using hcalc
 
 private theorem deriv_eval_zero_left_C1
     {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}
@@ -505,7 +505,7 @@ private theorem nabla2Eval_extDeriv_oneSec_correction
     | zero =>
         simp [W, Fin.cons_zero]
     | succ a =>
-        simp [W, RicciFlow.vec2_self_eq_const, Fin.cons_succ]
+        simp [W, DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const, Fin.cons_succ]
   rw [hfun, hsum]
 
 private theorem nabla2Eval_extDeriv_oneSec_correction_phi
@@ -695,7 +695,7 @@ theorem nabla2_eval_self_eq_iterated_deriv_sub_correction
     have hfun :
         (fun q : M => B q (fun a : Fin 2 => Slots a q)) = phi := by
       funext q
-      simp [phi, Slots, RicciFlow.vec2_self_eq_const]
+      simp [phi, Slots, DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const]
     rw [hfun] at hprod
     have hsum :
         (∑ a : Fin 2,
@@ -905,7 +905,7 @@ theorem nabla2_eval_self_eq_hessian
       fun _ => V
     have hraw := TensorMultilinear.contMDiff_tensor0SField_apply
       (I := I) (M := M) B Slots
-    simpa [phi, Slots, RicciFlow.vec2_self_eq_const] using hraw
+    simpa [phi, Slots, DifferentialGeometry.Analysis.Parabolic.vec2_self_eq_const] using hraw
   intro U W
   obtain ⟨Xsec, hXsec⟩ :=
     ContMDiffSection.exists_eq_at

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 noncomputable section
 open Filter Set
@@ -13,7 +15,6 @@ open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -52,7 +53,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
   have hdist := by
     refine maps.tendsto_edist_map_zero ?_ hconv
     intro K hK D hD
-    obtain ⟨N, hN⟩ := KappaSolutions.exists_pointed_full_ambient_quadratic_control
+    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
       C hreference K hK (D ^ 2 - 1) (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro y hy v
@@ -76,7 +77,7 @@ theorem exists_eventually_strongNeck_at_pointed_images_of_minimizing_segment_lim
       (maps.partialDiffeomorph n x) (γ n tau)) atTop (𝓝 0) := by
     simpa only [metricDistance, Function.comp_def, ENNReal.toReal_zero] using
       (ENNReal.tendsto_toReal (by simp : (0 : ℝ≥0∞) ≠ ⊤)).comp hsource
-  have hscalar := KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
+  have hscalar := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
   exact hneck eps sigma Phi X heps f γ (fun n => maps.partialDiffeomorph n x)
     ell rho tau (metricScalarAt L.metric x) hell htau htr hR hsegment hscalar hnear hleft hright
 

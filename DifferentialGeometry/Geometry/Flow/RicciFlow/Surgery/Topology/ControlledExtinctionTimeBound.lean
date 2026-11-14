@@ -18,6 +18,10 @@ import all Mathlib.Tactic.Ring.Common
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Extinction.Families
+
+open DifferentialGeometry.Analysis.ODE
+
 set_option autoImplicit false
 
 noncomputable section
@@ -30,7 +34,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Extinction.Families
 open DifferentialGeometry.Topology (ClosedOrientedManifold)
 
 def HasControlledExtinctionWithin (M : ClosedOrientedManifold.{u} 3)

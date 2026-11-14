@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Palatin
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -39,7 +41,6 @@ section OneMinusConnLapNormSqContinuity
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorMultilinear
 open DifferentialGeometry.Tensor.TensorRSRiemannian
 open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.RicciFlow
 
 private theorem oneMinusConnLapSmooth_section_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M) (Sfam : ℝ → SmoothCcTensor g₀ 0 2) (S : Set ℝ)

@@ -42,7 +42,7 @@ theorem eventually_lt_comparisonAngle_of_compact_riemannian_distance_lenses
   let : PseudoMetricSpace M := g.toPseudoMetricSpace
   exact eventually_lt_comparisonAngle_of_compact_distance_lenses hK y p z u v c hr
     hmem hyu hyv hup hvz hc (fun q _ w _ hq hw hqp hwz =>
-      DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.comparisonAngle_le_of_equal_radius_minimizing_lenses
+      DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngle_le_of_equal_radius_minimizing_lenses
         g hcomplete hsec y p z q w hr hrp hrz hq hw hqp hwz) hθ
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

@@ -5,13 +5,16 @@ public import DifferentialGeometry.Geometry.Comparison.HoroballMain
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.LongTime
+
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Hyperbolic.Horospherical
+
 set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)

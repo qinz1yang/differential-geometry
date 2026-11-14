@@ -10,12 +10,13 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Poincar
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 
 open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
 open DifferentialGeometry.RicciFlow.StandardCap DifferentialGeometry.Integral.Measure

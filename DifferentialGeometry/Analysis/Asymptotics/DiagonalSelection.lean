@@ -4,11 +4,14 @@ public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
 
 @[expose] public section
 
+
+
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Topology
-open DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.Analysis.Asymptotics
 

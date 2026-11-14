@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Curvature.RadialCurvatureSelection
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature
+
 set_option autoImplicit false
 
 noncomputable section

@@ -83,7 +83,7 @@ theorem PointedRiemannianConvergenceMaps.basepoint_distance_eq_of_tendsto_invers
       ∀ x ∈ K, ∀ v : TangentSpace I x,
         ‖mfderiv I I (G i) x v‖ₑ ≤ ENNReal.ofReal L * ‖v‖ₑ := by
     intro K hK L hL
-    obtain ⟨N, hN⟩ := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control C hreference K hK
+    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control C hreference K hK
       (L ^ 2 - 1) (by nlinarith)
     filter_upwards [eventually_ge_atTop N] with i hi
     refine ⟨fun x hx => ((G i).contMDiffOn_toFun.contMDiffAt
@@ -105,7 +105,7 @@ theorem PointedRiemannianConvergenceMaps.basepoint_distance_eq_of_tendsto_invers
         (1 - e) * Q.metric.inner x v v ≤ (g i).inner (G i x)
           (mfderiv I I (G i) x v) (mfderiv I I (G i) x v) := by
     intro K hK e he
-    obtain ⟨N, hN⟩ := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control C hreference K hK e he
+    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control C hreference K hK e he
     filter_upwards [eventually_ge_atTop N] with i hi
     refine ⟨(hN i hi).1, fun x hx v => ?_⟩
     have hh := (abs_le.mp ((hN i hi).2 x hx v)).1

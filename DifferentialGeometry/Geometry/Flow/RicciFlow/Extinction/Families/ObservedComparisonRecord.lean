@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 
+
 set_option autoImplicit false
 
 noncomputable section
@@ -16,7 +17,6 @@ open Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ENNReal Manifold ContDiff
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

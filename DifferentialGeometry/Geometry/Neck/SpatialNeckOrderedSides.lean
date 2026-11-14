@@ -258,7 +258,7 @@ theorem exists_ordered_compact_end_sides [I.Boundaryless] [ConnectedSpace N] [No
   obtain ⟨W', hchoice, hsphere, hcore, himage, B, U, hB, hU, hBop, _hUop, _hBU,
     hcover, hBc, _hUnc, _hcl, hint, hfr, _hUfr, hn, _hp⟩ :=
       W.exists_oriented_compact_end_sides hsec
-  obtain ⟨e⟩ := W'.nonempty_ambient_homeomorph hsec
+  obtain ⟨e⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeckWitness.nonempty_ambient_homeomorph W' hsec
   let _ : LocallyPathConnectedSpace N := e.isOpenEmbedding.locallyPathConnectedSpace
   obtain ⟨q, hqU⟩ := hU.nonempty
   let ρ : C(N, N) := ContinuousMap.const N q

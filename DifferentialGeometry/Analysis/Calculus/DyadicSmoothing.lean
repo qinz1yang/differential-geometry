@@ -4,11 +4,13 @@ public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingGlue
 
 @[expose] public section
 
+
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Topology
-open DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Calculus

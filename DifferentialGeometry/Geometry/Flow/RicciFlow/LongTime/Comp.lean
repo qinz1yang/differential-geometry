@@ -8,12 +8,14 @@ public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.RicciFlow.Surgery.Topology Manifold DifferentialGeometry.RicciFlow.LongTime
+open Manifold DifferentialGeometry.RicciFlow.LongTime
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime

@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Te
 
 @[expose] public section
 
+
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section
@@ -11,7 +14,6 @@ noncomputable section
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
-open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.PDE.RicciFlow

@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.FinitePullbackS
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -13,7 +15,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.MetricKoszul
 open DifferentialGeometry.Geometry.MetricSmoothing
 

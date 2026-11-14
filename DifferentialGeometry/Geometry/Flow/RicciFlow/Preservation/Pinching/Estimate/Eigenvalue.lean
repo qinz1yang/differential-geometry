@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Positive
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -110,24 +112,24 @@ theorem pinchEigen3Unordered_of_pinchTensor_nonneg
     (hdiag : DifferentialGeometry.Geometry.Curvature.RicciDiagAt
       (I := I) (S.ricciAt t x) (S.scalar t x) l1 l2 l3 basis)
     (hric :
-      DifferentialGeometry.RicciFlow.TwoTensorNonnegativeAt (I := I) (M := M)
-        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci t)
+      DifferentialGeometry.Analysis.Parabolic.TwoTensorNonnegativeAt (I := I) (M := M)
+        (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci t)
           x)
     (hpinch :
-      DifferentialGeometry.RicciFlow.TwoTensorNonnegativeAt (I := I) (M := M)
+      DifferentialGeometry.Analysis.Parabolic.TwoTensorNonnegativeAt (I := I) (M := M)
         (pinchTensor (I := I) (M := M)
           (fun t : Real => S.base.metric t)
-          (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+          (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
           S.scalar delta t) x)
     (hdelta0 : 0 <= delta) :
     DifferentialGeometry.Geometry.Curvature.PinchEigen3Unordered l1 l2 l3 delta := by
   refine pinchEigen3Unordered_of_ricci_nonneg_and_shifted_pinch
     (I := I) (M := M) horth hdiag ?_ ?_ hdelta0
   · intro v
-    simpa [DifferentialGeometry.RicciFlow.twoTensorSecToFamily, SolutionOn.ricciAt] using
+    simpa [DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily, SolutionOn.ricciAt] using
       hric v
   · intro v
-    simpa [pinchTensor, DifferentialGeometry.RicciFlow.twoTensorSecToFamily,
+    simpa [pinchTensor, DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily,
       SolutionOn.ricciAt]
       using hpinch v
 
@@ -142,16 +144,16 @@ theorem cubic_reaction_sub_pinching_term_nonneg_at
     (hdelta0 : 0 <= delta)
     (hepsilon : epsilon <= 2 * delta ^ 2)
     (hric :
-      DifferentialGeometry.RicciFlow.TwoTensorNonnegativeAt
+      DifferentialGeometry.Analysis.Parabolic.TwoTensorNonnegativeAt
         (I := I) (M := M)
-        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci t)
+        (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci t)
           x)
     (hpinch :
-      DifferentialGeometry.RicciFlow.TwoTensorNonnegativeAt
+      DifferentialGeometry.Analysis.Parabolic.TwoTensorNonnegativeAt
         (I := I) (M := M)
         (pinchTensor (I := I) (M := M)
           (fun t : Real => S.base.metric t)
-          (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+          (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
           S.scalar delta t) x) :
     0 <=
       cubicQ S.scalar (ricciNorm (I := I) S) (ricciCube (I := I) S) t x

@@ -86,7 +86,7 @@ theorem pointedFlowScalarAtBase_one_of_canonicalMetricSourceConverges {T : ℝ} 
       (CanonicalMetricCompactness.canonicalSourceData (I := ThreeSpaceModel) F) K 2) :
     PointedFlowScalarAtBase (I := ThreeSpaceModel) L 1 := by
   have hlim :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_canonical_metric_convergence
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_canonical_metric_convergence
       (I := ThreeSpaceModel)
       (X := (highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0)
       (L := L.atTime (I := ThreeSpaceModel) 0) (subseq := phi) (Phi := F) hconv L.basepoint

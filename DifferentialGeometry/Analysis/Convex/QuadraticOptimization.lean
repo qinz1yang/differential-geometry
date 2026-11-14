@@ -25,9 +25,9 @@ theorem exists_bilinForm_eq_of_nonneg_quadratic
         (∑ a, ∑ b, B a b * Z a * Z b) =
           (∑ a, ∑ b, B a b * Y a * Y b)) ∧
       0 ≤ c - (1 / 2 : ℝ) * (∑ a, ∑ b, B a b * Y a * Y b) := by
-  simpa only [DifferentialGeometry.RicciFlow.ricciCovectorPairing,
-    DifferentialGeometry.RicciFlow.ricciQuadratic] using
-    DifferentialGeometry.RicciFlow.hamilton_trace_semidefinite_optimized_of_symmetric
+  simpa only [DifferentialGeometry.Analysis.Convex.ricciCovectorPairing,
+    DifferentialGeometry.Analysis.Convex.ricciQuadratic] using
+    DifferentialGeometry.Analysis.Convex.hamilton_trace_semidefinite_optimized_of_symmetric
       c B dR hB h
 
 end DifferentialGeometry.Analysis.Convex

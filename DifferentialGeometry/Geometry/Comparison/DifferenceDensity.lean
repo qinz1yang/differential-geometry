@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 
 noncomputable section
@@ -14,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Comparison
 
 open Bundle Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.TensorMetric (metricDiffSq)
 open scoped Manifold ContDiff
 

@@ -31,6 +31,8 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman
+
 set_option autoImplicit false
 noncomputable section
 
@@ -41,7 +43,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Filter _root_.Bundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {δ : ℕ → ℝ}

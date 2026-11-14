@@ -8,14 +8,15 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordina
 
 noncomputable section
 
+
+open DifferentialGeometry.Geometry.Curvature
+
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle _root_.Manifold
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology
 

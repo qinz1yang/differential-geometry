@@ -146,7 +146,7 @@ theorem metricScalar_le_one_of_canonical_metric_convergence
     ∀ y : L.M, metricScalarAt (I := ThreeSpaceModel) L.metric y ≤ 1 := by
   intro y
   have hlim :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_canonical_metric_convergence
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_canonical_metric_convergence
       (I := ThreeSpaceModel) (Phi := F) hconv y
   have hev : ∀ᶠ k in Filter.atTop,
       metricScalarAt (I := ThreeSpaceModel) (X.obj (phi k)).metric (F.map k y) ≤ 1 := by

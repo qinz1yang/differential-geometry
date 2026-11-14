@@ -8,10 +8,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
 open Set Bundle Manifold Filter
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -179,7 +180,7 @@ theorem exists_nonnegative_parabolic_historical_footprint_flow_limit
     let Lm : ℕ → SmoothRiemannianMetric ThreeModel V := fun n => (L (rho n)).base.metric t
     let sc : ℕ → ℝ := fun n => (N (phi (rho n))).scale
     have scpos : ∀ n, 0 < sc n := fun n => (N (phi (rho n))).scale_pos
-    refine FiniteHorn.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
+    refine DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
       Lm (g t) (gQ.restrictOpen V) ?_ hPhi
       sc scpos
       (hescape.comp (hphi.comp hrho).tendsto_atTop) ?_

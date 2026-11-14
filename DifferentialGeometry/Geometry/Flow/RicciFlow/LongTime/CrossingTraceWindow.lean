@@ -10,6 +10,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PairFirstExi
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section

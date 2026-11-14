@@ -14,6 +14,8 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 set_option autoImplicit false
 
 noncomputable section

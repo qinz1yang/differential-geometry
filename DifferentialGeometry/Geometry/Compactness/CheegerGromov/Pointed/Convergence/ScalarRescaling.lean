@@ -92,7 +92,7 @@ private theorem exists_source_scalar_diagonal
             (mfderiv I I (maps.partialDiffeomorph i) y v)
             (mfderiv I I (maps.partialDiffeomorph i) y v) ≤
           (1 + 1 / ((n : ℝ) + 2)) * L.metric.inner y v v := by
-    obtain ⟨N, hN⟩ := KappaSolutions.exists_pointed_full_ambient_quadratic_control
+    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
       conv href (K n) (hK n) _ (heps n)
     filter_upwards [hscalar n, eventually_ge_atTop N] with i hs hiN
     refine ⟨(hN i hiN).1, hs, ?_⟩

@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
 
@@ -27,7 +29,6 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Connection

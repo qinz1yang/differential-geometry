@@ -7,6 +7,8 @@ public import Mathlib.Topology.UniformSpace.Uniformizable
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Topology ContinuousMap Function
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Extinction.Width

@@ -118,7 +118,7 @@ theorem highCurvatureFlowSequence_pullback_limit_curvature
     obtain ⟨b, hb⟩ := Tensor0SBundle.exists_orthonormal_basis g y
     rw [KappaSolutions.metricScalarAt_eq_sum_sum_metricRm04At_of_orthonormal g b hb]
     exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => hsec y (b j) (b i)
-  · apply le_of_tendsto (KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+  · apply le_of_tendsto (DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
       C hcanonical y)
     filter_upwards [htime] with i hi
     exact highCurvatureFlowSequence_scalar_le_one_of_pastMaximum

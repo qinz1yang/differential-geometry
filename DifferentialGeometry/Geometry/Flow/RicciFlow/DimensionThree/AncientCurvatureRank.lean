@@ -227,9 +227,9 @@ theorem curvatureOperatorImageAt_finrank_eq_one_of_complete_ancient_nonflat_null
     · have hp := leastCurvatureOperatorEigenvalueAt_pos_of_image_finrank_eq_three
         (S.base.metric s) x₀ hdim (metricAlgebraicCurvatureTensorAt (S.base.metric s) x₀)
         (hR s hs x₀) (hthree x₀)
-      have hoperator := Perelman.KappaSolutions.curvatureOperatorPositiveAt_of_leastCurvatureOperatorEigenvalueAt_pos
+      have hoperator := DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureOperatorPositiveAt_of_leastCurvatureOperatorEigenvalueAt_pos
         (S.base.metric s) x₀ hdim hp
-      have hsec := (Perelman.KappaSolutions.curvatureOperatorPositiveAt_iff_sectional (S.base.metric s) x₀ hdim).mp
+      have hsec := (DifferentialGeometry.Geometry.Curvature.DimensionThree.curvatureOperatorPositiveAt_iff_sectional (S.base.metric s) x₀ hdim).mp
         hoperator v w hplane
       rw [hnull] at hsec
       exact False.elim (lt_irrefl 0 hsec)

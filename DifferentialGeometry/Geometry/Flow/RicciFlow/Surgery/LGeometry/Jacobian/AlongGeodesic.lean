@@ -8,6 +8,8 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexF
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman
+
 set_option autoImplicit false
 
 noncomputable section
@@ -18,7 +20,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stage_time_membership_of_action_eq_cost)

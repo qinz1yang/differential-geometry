@@ -8,6 +8,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -17,7 +19,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (scalar_le_of_rebase_capWindow_dichotomy scalar_le_of_right_shift)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (exists_birth_persistence_inputs_eventually)

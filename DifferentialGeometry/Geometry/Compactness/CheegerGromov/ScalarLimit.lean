@@ -33,7 +33,7 @@ theorem metricScalarAt_limit_le_of_eventually_le
       metricScalarAt (I := ThreeSpaceModel) (X.obj (f i)).metric (F.partialDiffeomorph i x) ≤ C) :
     ∀ x : P.M, metricScalarAt (I := ThreeSpaceModel) P.metric x ≤ C :=
   fun x => le_of_tendsto
-    (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+    (DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
       (I := ThreeSpaceModel) (X := X) (L := P) (subseq := f) (Phi := F) conv hcanonical x)
     (h x)
 

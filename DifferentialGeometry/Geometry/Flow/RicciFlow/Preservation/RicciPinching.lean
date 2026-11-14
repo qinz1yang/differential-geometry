@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Positive
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -707,7 +709,7 @@ theorem pinchSec_tensorWeakMaximumPrincipleSectionCompactness
       X N T) :
     TensorWeakMaximumPrincipleSectionCompactness (I := I) (M := M)
       (fun t : Real => S.base.metric t) (pinchSec (I := I) S delta) X N T := by
-  exact TensorWeakMaximumPrincipleSectionCompactness.ofSmoothMetric (I := I) (M := M)
+  exact DifferentialGeometry.Analysis.Parabolic.TensorWeakMaximumPrincipleSectionCompactness.ofSmoothMetric (I := I) (M := M)
     (G := S.family) (S := pinchSec (I := I) S delta)
     (X := X) (N := N) (T := T)
     hTsub hS.smoothMetric

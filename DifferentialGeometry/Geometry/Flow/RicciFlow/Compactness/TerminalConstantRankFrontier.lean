@@ -23,7 +23,6 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
 universe uH

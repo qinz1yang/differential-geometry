@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Connection
+
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 

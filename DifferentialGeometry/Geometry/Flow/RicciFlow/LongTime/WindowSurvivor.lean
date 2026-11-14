@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Calculus.DyadicWindow
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section

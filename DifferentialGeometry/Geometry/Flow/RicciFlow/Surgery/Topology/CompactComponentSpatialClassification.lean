@@ -12,7 +12,7 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighb
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (positive_component_restrictOpen)
-open DifferentialGeometry.RicciFlow.Surgery.Topology (diffeomorphOfPartialDiffeomorphUniv)
+open DifferentialGeometry.Geometry.Curvature (diffeomorphOfPartialDiffeomorphUniv)
 
 set_option autoImplicit false
 noncomputable section

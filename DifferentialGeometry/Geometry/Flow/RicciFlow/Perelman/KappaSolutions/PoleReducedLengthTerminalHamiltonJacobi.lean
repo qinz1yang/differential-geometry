@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.HamiltonNormaliz
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open _root_.Bundle Filter _root_.Manifold Set
@@ -14,7 +16,6 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal BigOperators
 

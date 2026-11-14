@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
@@ -35,7 +37,7 @@ theorem plateauDiskDensity_of_diffeomorph (g : SmoothRiemannianMetric I Q)
   intro v
   let v' : DiskCompetitor (Diffeomorph.pullbackMetricCross g Φ.symm)
       ((⟨fun q => Φ q, Φ.continuous⟩ : C(Q, Q')).comp γ) :=
-    DiskCompetitor.postcompose g (Diffeomorph.pullbackMetricCross g Φ.symm)
+    DifferentialGeometry.Geometry.Measure.DiskCompetitor.postcompose g (Diffeomorph.pullbackMetricCross g Φ.symm)
       ⟨fun q => Φ q, Φ.continuous⟩ 1 hf γ v
   obtain ⟨w, hw, ht⟩ := h v'
   have hv'map : ⇑v'.1.map = fun z : Disk => Φ (v.1.map z) := rfl

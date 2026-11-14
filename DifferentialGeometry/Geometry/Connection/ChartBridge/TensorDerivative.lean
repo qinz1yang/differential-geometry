@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 @[expose] public section
 
+
+open DifferentialGeometry.Geometry.Connection
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Filter Set
@@ -14,7 +17,6 @@ namespace DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Metric.BallChain
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
 set_option autoImplicit false
 
 noncomputable section

@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Spectral.BlockAlgebra
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Spectral
+
 set_option autoImplicit false
 
 noncomputable section

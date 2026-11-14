@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 
@@ -19,7 +21,6 @@ namespace DifferentialGeometry.Integral.Connection
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Sobolev
@@ -27,7 +28,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Combinatorics
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DeTurckLieConnectionDifferenceDerivativeKernelBounds
 

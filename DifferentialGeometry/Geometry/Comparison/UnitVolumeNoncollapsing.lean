@@ -6,6 +6,10 @@ public import DifferentialGeometry.Topology.Manifold.Background
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.LongTime
+
+open DifferentialGeometry.Geometry.Comparison
+
 set_option autoImplicit false
 
 noncomputable section
@@ -19,7 +23,6 @@ open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.MetricGeometry
-open DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.Geometry.Comparison
 

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Calculus.SeedWindowConstants
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 open scoped NNReal

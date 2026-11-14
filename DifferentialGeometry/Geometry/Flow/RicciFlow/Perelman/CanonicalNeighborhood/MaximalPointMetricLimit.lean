@@ -95,7 +95,7 @@ theorem exists_highCurvatureFlowSequence_terminal_metric_limit
     have hclosed : IsCompact (riemannianClosedBallOf P.limit.metric P.limit.basepoint R) :=
       RiemannianMetricComplete.closedEBall_isCompact
         ⟨MetricComplete.complete P.limit P.limit_complete⟩ P.limit.basepoint R
-    obtain ⟨N, hN⟩ := KappaSolutions.exists_pointed_full_ambient_quadratic_control
+    obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
       P.convergence.metrics hreference _ hclosed (1 / 2) (by norm_num)
     filter_upwards [eventually_ge_atTop N] with i hi
     refine ⟨(hN i hi).1, ?_⟩

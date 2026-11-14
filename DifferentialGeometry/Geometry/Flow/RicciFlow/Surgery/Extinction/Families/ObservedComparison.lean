@@ -7,12 +7,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Fini
 
 noncomputable section
 
+
+open DifferentialGeometry.Analysis.ODE
+
 open Set Filter
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 

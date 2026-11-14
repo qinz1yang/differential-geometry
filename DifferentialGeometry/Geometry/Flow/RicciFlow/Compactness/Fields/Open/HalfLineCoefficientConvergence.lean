@@ -37,6 +37,8 @@ import all Mathlib.Topology.VectorBundle.Constructions
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 open Set Filter
 open scoped Manifold ContDiff Topology
 
@@ -45,7 +47,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u uE uH
 

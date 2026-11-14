@@ -6,13 +6,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NeckClo
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 

@@ -27,9 +27,9 @@ include hBoundary hT2 hCompact hNonempty
 
 def MinimalDiskAreaVariation (B : RicciBackground (I := I) (M := M) D a b)
     (γ : ℝ → ContinuousFreeLoop M) : Prop :=
-  ∀ t ∈ Ico a b, ∃ (u : Width.DiskCompetitor (B.family.metric t) (γ t))
+  ∀ t ∈ Ico a b, ∃ (u : DifferentialGeometry.Geometry.Measure.DiskCompetitor (B.family.metric t) (γ t))
       (φ : ℝ → M → M),
-    Width.diskArea (B.family.metric t) u.1.map = loopFamilyLeastArea B.family.metric γ t ∧
+    DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.1.map = loopFamilyLeastArea B.family.metric γ t ∧
     (∀ x : M, φ 0 x = x) ∧
     (∀ h : ℝ, Continuous (φ h)) ∧
     (∀ h : ℝ, 0 < h → t + h ≤ b →
@@ -41,8 +41,8 @@ def MinimalDiskAreaVariation (B : RicciBackground (I := I) (M := M) D a b)
         loopFamilyLeastArea B.family.metric γ t / 2 +
         (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t ∧
       Tendsto (fun h : ℝ =>
-        (Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) -
-          Width.diskArea (B.family.metric t) u.1.map) / h)
+        (DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric (t + h)) (fun z : DifferentialGeometry.Geometry.Measure.Disk => φ h (u.1.map z)) -
+          DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.1.map) / h)
         (𝓝[>] (0 : ℝ)) (𝓝 c)
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
@@ -60,7 +60,7 @@ theorem rfs_csf_embedded_area_of_minimalDiskAreaVariation
   let F : ℝ → ℝ := fun s => loopFamilyLeastArea B.family.metric γ s
   let A : ℝ → ℝ := fun s =>
     if s ≤ b then
-      Width.diskArea (B.family.metric s) (fun z : Width.Disk => φ (s - t) (u.1.map z))
+      DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric s) (fun z : DifferentialGeometry.Geometry.Measure.Disk => φ (s - t) (u.1.map z))
     else F s
   have hF : F t = A t := by
     have htle : t ≤ b := htb.le
@@ -72,10 +72,10 @@ theorem rfs_csf_embedded_area_of_minimalDiskAreaVariation
     intro h hpos
     by_cases hb : t + h ≤ b
     · have hle : F (t + h) ≤
-          Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) := by
+          DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric (t + h)) (fun z : DifferentialGeometry.Geometry.Measure.Disk => φ h (u.1.map z)) := by
         obtain ⟨L, hL⟩ := hlip h hpos hb
         let f : C(M, M) := ⟨φ h, hcont h⟩
-        let hv : Width.DiskCompetitor (B.family.metric (t + h)) (γ (t + h)) :=
+        let hv : DifferentialGeometry.Geometry.Measure.DiskCompetitor (B.family.metric (t + h)) (γ (t + h)) :=
           ⟨{ map := f.comp u.1.map
              isLipschitz := by
                obtain ⟨V, hV⟩ := u.1.isLipschitz
@@ -86,8 +86,8 @@ theorem rfs_csf_embedded_area_of_minimalDiskAreaVariation
             fun θ => by
               rw [ContinuousMap.comp_apply, u.2 θ]
               exact htraj h hpos hb θ⟩
-        have hmem : Width.diskArea (B.family.metric (t + h))
-            (fun z : Width.Disk => φ h (u.1.map z))
+        have hmem : DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric (t + h))
+            (fun z : DifferentialGeometry.Geometry.Measure.Disk => φ h (u.1.map z))
             ∈ Width.competitorAreas (B.family.metric (t + h)) (γ (t + h)) :=
           ⟨hv, by
             simp only [hv, f]
@@ -98,19 +98,19 @@ theorem rfs_csf_embedded_area_of_minimalDiskAreaVariation
       exact le_rfl
   have htendA : Tendsto (fun h : ℝ => (A (t + h) - A t) / h) (𝓝[>] (0 : ℝ)) (𝓝 c) := by
     have hEq : (fun h : ℝ =>
-        (Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) -
-          Width.diskArea (B.family.metric t) u.1.map) / h) =ᶠ[𝓝 (0 : ℝ)]
+        (DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric (t + h)) (fun z : DifferentialGeometry.Geometry.Measure.Disk => φ h (u.1.map z)) -
+          DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.1.map) / h) =ᶠ[𝓝 (0 : ℝ)]
         fun h : ℝ => (A (t + h) - A t) / h := by
       filter_upwards [Iio_mem_nhds (sub_pos.mpr htb)] with h hh
       have hhlt : h < b - t := hh
       have hh' : t + h ≤ b := by linarith only [hhlt]
       have htle : t ≤ b := htb.le
       have hA1 : A (t + h) =
-          Width.diskArea (B.family.metric (t + h)) (fun z : Width.Disk => φ h (u.1.map z)) := by
+          DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric (t + h)) (fun z : DifferentialGeometry.Geometry.Measure.Disk => φ h (u.1.map z)) := by
         dsimp only [A]
         rw [ite_eq_left hh']
         simp only [add_sub_cancel_left]
-      have hA0 : A t = Width.diskArea (B.family.metric t) u.1.map := by
+      have hA0 : A t = DifferentialGeometry.Geometry.Measure.diskArea (B.family.metric t) u.1.map := by
         dsimp only [A]
         rw [ite_eq_left htle]
         simp only [sub_self, hid]

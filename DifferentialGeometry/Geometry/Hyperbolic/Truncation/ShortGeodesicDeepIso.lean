@@ -24,7 +24,7 @@ theorem deepCuspIsometry {b : ℝ} (hb : 0 ≤ b) (i : Fin T.count) (p : CuspHal
     H.metric.inner (deepCuspMap T b i p)
       (mfderiv halfCollarModel (𝓡 3) (deepCuspMap T b i) p v)
       (mfderiv halfCollarModel (𝓡 3) (deepCuspMap T b i) p w) =
-      (DifferentialGeometry.RicciFlow.LongTime.deepCusp (T.cusp i) b).metric.inner p v w := by
+      (DifferentialGeometry.Geometry.Riemannian.Geodesic.deepCusp (T.cusp i) b).metric.inner p v w := by
   have hde : MDifferentiableAt halfCollarModel (𝓡 3) (T.cuspMap i) (shift b p) :=
     (T.cuspEmbedding i).contMDiff.mdifferentiableAt (by simp)
   have hds : MDifferentiableAt halfCollarModel halfCollarModel (shift b) p :=
@@ -36,8 +36,8 @@ theorem deepCuspIsometry {b : ℝ} (hb : 0 ≤ b) (i : Fin T.count) (p : CuspHal
   rw [hcomp, mfderiv_shift hb]
   have h1 := T.cuspIsometry i (shift b p) v w
   have hf1 := (T.cusp i).metric_formula (shift b p) v w
-  have hf2 := (DifferentialGeometry.RicciFlow.LongTime.deepCusp (T.cusp i) b).metric_formula p v w
-  have h3 := DifferentialGeometry.RicciFlow.LongTime.deepCusp_torusMetric_inner (T.cusp i) b p.1 v.1 w.1
+  have hf2 := (DifferentialGeometry.Geometry.Riemannian.Geodesic.deepCusp (T.cusp i) b).metric_formula p v w
+  have h3 := DifferentialGeometry.Geometry.Riemannian.Geodesic.deepCusp_torusMetric_inner (T.cusp i) b p.1 v.1 w.1
   rw [h3] at hf2
   change H.metric.inner (T.cuspMap i (shift b p))
       (mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) (shift b p) v)

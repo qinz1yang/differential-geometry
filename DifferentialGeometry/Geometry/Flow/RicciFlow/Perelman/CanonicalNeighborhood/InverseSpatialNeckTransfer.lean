@@ -182,7 +182,7 @@ theorem eventually_spatialNeck_inverse_transport_of_mem_closedBall
   let A := riemannianClosedBallOf L.metric L.basepoint ((1 + 1) * (rho + R))
   obtain ⟨K, hK, hAK⟩ := exists_compact_superset hAcompact
   have hAK' : A ⊆ interior K := hAK
-  obtain ⟨k1, hk1⟩ := KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
+  obtain ⟨k1, hk1⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
     C hcanonical K hK 1 zero_lt_one
   filter_upwards [eventually_spatialNeck_inverse_transport_on_compact C hcanonical K hK
     ha (by linarith), eventually_ge_atTop k0, eventually_ge_atTop k1]

@@ -12,11 +12,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Wi
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.RicciFlow.Extinction.Families
+
+open DifferentialGeometry.Analysis.ODE
+
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Extinction.Families
 open DifferentialGeometry.RicciFlow.Extinction.Width
 universe u
 

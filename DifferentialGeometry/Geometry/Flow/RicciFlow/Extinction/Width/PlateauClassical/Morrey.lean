@@ -31,17 +31,17 @@ theorem classical_plateau_morrey_of_finite_lipschitz
     (hsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (Width.loopLift gamma.toContinuousLoop))
     (hemb : Topology.IsEmbedding (gamma : Surgery.Topology.Circle → Q))
     (himm : ∀ t, Width.loopVelocity (I := I) gamma.toContinuousLoop t ≠ 0)
-    (v : Width.LipschitzDisk g) (htracev : ∀ theta, v.map (Width.diskBoundary theta) = gamma theta) :
+    (v : DifferentialGeometry.Geometry.Measure.LipschitzDisk g) (htracev : ∀ theta, v.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) :
     ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
       u.IsConformal g ∧ u.IsHarmonic g ∧
       Width.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop ∧
-      IntegrableOn (Width.diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
-      (∀ w : Width.LipschitzDisk g,
-        (∀ theta, w.map (Width.diskBoundary theta) = gamma theta) →
-        Width.diskArea g u.map ≤ Width.diskArea g w.map) ∧
+      IntegrableOn (DifferentialGeometry.Geometry.Measure.diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
+      (∀ w : DifferentialGeometry.Geometry.Measure.LipschitzDisk g,
+        (∀ theta, w.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) →
+        DifferentialGeometry.Geometry.Measure.diskArea g u.map ≤ DifferentialGeometry.Geometry.Measure.diskArea g w.map) ∧
       ∀ w : Width.SmoothDisk (I := I) (Q := Q),
-        (∀ theta, w.map (Width.diskBoundary theta) = gamma theta) →
-        Width.diskArea g u.map ≤ Width.diskArea g w.map := by
+        (∀ theta, w.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) →
+        DifferentialGeometry.Geometry.Measure.diskArea g u.map ≤ DifferentialGeometry.Geometry.Measure.diskArea g w.map := by
   have hT3 : @T3Space Q d.toUniformSpace.toTopologicalSpace := by
     let _ : EMetricSpace Q := d
     infer_instance
@@ -88,13 +88,13 @@ theorem classical_plateau_morrey
     ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
       u.IsConformal g ∧ u.IsHarmonic g ∧
       Width.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop ∧
-      IntegrableOn (Width.diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
-      (∀ w : Width.LipschitzDisk g,
-        (∀ theta, w.map (Width.diskBoundary theta) = gamma theta) →
-        Width.diskArea g u.map ≤ Width.diskArea g w.map) ∧
+      IntegrableOn (DifferentialGeometry.Geometry.Measure.diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
+      (∀ w : DifferentialGeometry.Geometry.Measure.LipschitzDisk g,
+        (∀ theta, w.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) →
+        DifferentialGeometry.Geometry.Measure.diskArea g u.map ≤ DifferentialGeometry.Geometry.Measure.diskArea g w.map) ∧
       ∀ w : Width.SmoothDisk (I := I) (Q := Q),
-        (∀ theta, w.map (Width.diskBoundary theta) = gamma theta) →
-        Width.diskArea g u.map ≤ Width.diskArea g w.map := by
+        (∀ theta, w.map (DifferentialGeometry.Geometry.Measure.diskBoundary theta) = gamma theta) →
+        DifferentialGeometry.Geometry.Measure.diskArea g u.map ≤ DifferentialGeometry.Geometry.Measure.diskArea g w.map := by
   obtain ⟨v, hvtrace, _⟩ := finite_lipschitz_spanning_disk g gamma hctr
   exact classical_plateau_morrey_of_finite_lipschitz g d htop hdist hcomplete
     hcoords gamma hsmooth hemb himm v hvtrace

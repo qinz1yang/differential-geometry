@@ -15,6 +15,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBa
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section

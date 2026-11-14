@@ -21,12 +21,13 @@ import all Mathlib.Tactic.NormNum.Result
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow.Extinction.Families
+
 open Set Filter
 open scoped Topology Manifold
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 

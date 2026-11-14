@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Hyperbolic
+
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Geometry
@@ -151,7 +153,7 @@ theorem thick_point_mem_ball_of_thick (T : HyperbolicTruncation H) (x : H.Carrie
       y ∈ riemannianBallOf H.metric x (1 / (2 * w)) := by
   obtain ⟨w₀, hw₀, h⟩ := matching_radius T x
   refine ⟨w₀, hw₀, fun w hw hwle y r hr hcr hth => h w hw hwle y ?_⟩
-  rw [DifferentialGeometry.RicciFlow.LongTime.curvatureRadius_eq_two H y] at hcr
+  rw [DifferentialGeometry.Geometry.Hyperbolic.curvatureRadius_eq_two H y] at hcr
   have hr2 : r = 2 := ((ENNReal.ofReal_eq_ofReal_iff hr.le (by norm_num)).mp hcr.symm)
   subst hr2
   refine le_trans (ENNReal.ofReal_le_ofReal ?_) hth

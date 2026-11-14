@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 
 noncomputable section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set

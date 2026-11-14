@@ -7,10 +7,12 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.
 
 noncomputable section
 
+
+open DifferentialGeometry.Geometry.Curvature
+
 namespace DifferentialGeometry.Geometry.Curvature
 
 open scoped BigOperators
-open DifferentialGeometry.RicciFlow
 
 variable {ι : Type*} [Fintype ι]
 

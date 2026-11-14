@@ -10,8 +10,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CapSepa
 @[expose] public section
 
 noncomputable section
-open Set Manifold Filter
 open DifferentialGeometry.CheegerGromovCompactness
+
+open Set Manifold Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -207,7 +208,7 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 noncomputable section
 open Set Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

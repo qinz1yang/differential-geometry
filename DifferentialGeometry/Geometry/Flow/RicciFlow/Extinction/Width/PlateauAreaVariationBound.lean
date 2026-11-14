@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Disk
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 open DifferentialGeometry.Geometry
@@ -148,9 +150,9 @@ theorem SmoothDisk.transportedAreaVariation_le
       volume (0 : ℝ) 1)
     (C S Mv : ℝ)
     (hMv : Mv = -2 *
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension (u.sectionalDensity g) z) - C)
+      (∫ z in Metric.closedBall (0 : ℂ) 1, DifferentialGeometry.Geometry.Measure.diskExtension (u.sectionalDensity g) z) - C)
     (hcurv : 2 * Real.pi ≤
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension (u.sectionalDensity g) z) +
+      (∫ z in Metric.closedBall (0 : ℂ) 1, DifferentialGeometry.Geometry.Measure.diskExtension (u.sectionalDensity g) z) +
         ∫ x in (0 : ℝ)..1, u.boundaryCurvatureDensity g gamma sigma htrace x)
     (hscal : S * diskArea g u.map ≤ C) :
     (1 / 2 : ℝ) * Mv - u.boundaryFlux g V ≤

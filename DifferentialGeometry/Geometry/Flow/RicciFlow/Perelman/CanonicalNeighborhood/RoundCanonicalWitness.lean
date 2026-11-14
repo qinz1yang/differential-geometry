@@ -58,6 +58,8 @@ import all Mathlib.Topology.VectorBundle.Constructions
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 open scoped Manifold ContDiff ENNReal Topology
 open scoped Bundle
 open scoped EuclideanSpace

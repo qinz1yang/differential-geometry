@@ -7,6 +7,8 @@ public import Mathlib.Order.CompletePartialOrder
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section

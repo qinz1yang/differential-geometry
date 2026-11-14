@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +17,6 @@ open scoped Topology Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -50,7 +51,7 @@ theorem exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball
     rw [riemannianEDistOf_self]
     exact bot_le
   have hscalar : Tendsto q atTop (𝓝 Q) :=
-    KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
   have hbuf : D / Real.sqrt Q < R / 2 := by
     apply (div_lt_iff₀ (Real.sqrt_pos.mpr hQ)).mpr
     linarith only [hsep, hD]
@@ -59,7 +60,7 @@ theorem exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball
   have hreference (n : ℕ) : (C.domain n).referenceMetric = (C.domain n).limitMetric := by
     rw [hcanonical n]
     rfl
-  obtain ⟨N, hN⟩ := KappaSolutions.exists_pointed_full_ambient_quadratic_control
+  obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
     C hreference K hcompact (1 / 2) (by norm_num)
   have hcmp := eventually_rescaled_inverse_metricComparisonOn_on_compact C hcanonical K hcompact
     ⌈(2 * alpha)⁻¹⌉₊ (neckSourceTolerance_pos ha) q (fun _ => Q) hQ hscalar tendsto_const_nhds {0}

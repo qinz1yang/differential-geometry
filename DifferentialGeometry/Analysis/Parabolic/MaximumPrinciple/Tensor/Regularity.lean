@@ -5,6 +5,9 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Fi
 
 @[expose] public section
 
+
+
+
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Analysis.Parabolic
@@ -385,7 +388,7 @@ theorem toRaw
   barrierRegularity := h.barrierRegularity
   firstNullCompactness := by
     intro epsilon delta t0 hepsilon hdelta hsub
-    exact TensorFirstNullCompactnessOn.of_section_timeSlab (I := I) (M := M)
+    exact DifferentialGeometry.Analysis.Parabolic.TensorFirstNullCompactnessOn.of_section_timeSlab (I := I) (M := M)
       G S epsilon delta t0
       (h.unitSlabCompact delta t0 hdelta hsub)
       (barrierTimeCont (I := I) (M := M) G S epsilon delta t0
@@ -642,7 +645,7 @@ theorem toRaw
   barrierRegularity := h.barrierRegularity
   firstNullCompactness := by
     intro epsilon delta t0 hepsilon hdelta hsub
-    exact TensorFirstNullCompactnessOn.of_section_timeSlab (I := I) (M := M)
+    exact DifferentialGeometry.Analysis.Parabolic.TensorFirstNullCompactnessOn.of_section_timeSlab (I := I) (M := M)
       G S epsilon delta t0
       (h.unitSlabCompact delta t0 hdelta hsub)
       (barrierTimeCont (I := I) (M := M) G S epsilon delta t0

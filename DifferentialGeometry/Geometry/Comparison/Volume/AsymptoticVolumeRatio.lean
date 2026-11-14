@@ -378,7 +378,7 @@ private theorem avrComparison_ballVolume_le_add
       continuous_riemannianEDist (I := I) g p
     exact (isOpen_lt hcont continuous_const).measurableSet
   have hA : MeasurableSet A := hball.diff hK
-  have hlocal := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on h (scaleMetric Q hQ g) hA
+  have hlocal := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_on h (scaleMetric Q hQ g) hA
     (Q := 1) one_pos (fun x hx v => by
       simpa only [scaleMetric_inner, one_mul] using hmetric x hx.2 v)
   have hscale : riemannianVolumeMeasure (I := I) (M := M) (scaleMetric Q hQ g) A =

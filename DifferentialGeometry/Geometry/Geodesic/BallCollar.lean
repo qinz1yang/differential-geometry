@@ -55,7 +55,7 @@ theorem exists_unit_speed_geodesic_parallel_frame_in_ball
   have hv : g.inner x (e a) (e a) = 1 := by
     simpa using he a a
   obtain ⟨Γ, hΓsm, hΓgeo, hΓ0, hΓv, hdist⟩ :=
-    DifferentialGeometry.RicciFlow.LongTime.exists_complete_unit_geodesic
+    DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_complete_unit_geodesic
       (I := I) g hcomplete x (e a) hv
   have hΓ2 : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) Γ :=
     hΓsm.of_le (by exact_mod_cast le_top)

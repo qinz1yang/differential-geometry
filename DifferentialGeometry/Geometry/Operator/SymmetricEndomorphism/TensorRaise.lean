@@ -37,6 +37,8 @@ import all Mathlib.Topology.VectorBundle.Constructions
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.RicciFlow
+
 set_option backward.isDefEq.respectTransparency false
 
 open DifferentialGeometry.Analysis.Sobolev
@@ -57,7 +59,6 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 

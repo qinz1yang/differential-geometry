@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_zero)
 open DifferentialGeometry.Analysis.Elliptic
@@ -19,7 +21,7 @@ open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff
 
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorRSNabla
 
 namespace DifferentialGeometry

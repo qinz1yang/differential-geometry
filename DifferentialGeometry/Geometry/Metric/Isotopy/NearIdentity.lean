@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Exponential.IsotopySpeed
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 
 noncomputable section

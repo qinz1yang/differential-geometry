@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Connection
+
 set_option autoImplicit false
 
 noncomputable section

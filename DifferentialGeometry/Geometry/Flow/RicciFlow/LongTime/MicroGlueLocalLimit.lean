@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Trac
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Measure
+
 set_option autoImplicit false
 
 noncomputable section
@@ -187,7 +189,7 @@ theorem exists_pointed_convergence_at_scalar_escape_of_local_volume_test
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hcanonicalDomain, hradial, hcompact, hcapture,
       hmetric⟩ := hconv
   have hscalarOne :=
-    Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n
         change metricScalarAt (scaleMetric

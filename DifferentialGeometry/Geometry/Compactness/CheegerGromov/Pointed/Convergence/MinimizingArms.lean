@@ -67,9 +67,9 @@ theorem eventually_exists_minimizingArms_comparisonAngle_lt
         simp only [heq, DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero]
       change r < DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) at hiz
       linarith
-    obtain ⟨a, ha, hae⟩ := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.exists_minimizingArm_of_complete (X.obj (f i)).metric hcomplete'
+    obtain ⟨a, ha, hae⟩ := DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_minimizingArm_of_complete (X.obj (f i)).metric hcomplete'
       (F.map i y) (F.map i p) hyp
-    obtain ⟨b, hb, hbe⟩ := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.exists_minimizingArm_of_complete (X.obj (f i)).metric hcomplete'
+    obtain ⟨b, hb, hbe⟩ := DifferentialGeometry.Geometry.Riemannian.Geodesic.exists_minimizingArm_of_complete (X.obj (f i)).metric hcomplete'
       (F.map i y) (F.map i z) hyz
     exact ⟨a, b, ha, hb, hae, hbe, ha.symm ▸ hip, hb.symm ▸ hiz⟩
   let u := fun i => if h : E i then (Classical.choose h).point r else F.map i y

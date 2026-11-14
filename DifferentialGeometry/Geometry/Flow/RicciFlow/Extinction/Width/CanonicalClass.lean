@@ -7,6 +7,8 @@ public import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 universe u uK
 
 open Bundle Manifold Set Topology

@@ -5,12 +5,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fin
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse

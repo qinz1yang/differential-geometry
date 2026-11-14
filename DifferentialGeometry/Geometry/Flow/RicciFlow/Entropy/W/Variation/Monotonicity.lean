@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Weighted
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Integration
+
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

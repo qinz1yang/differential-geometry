@@ -7,6 +7,8 @@ public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 set_option autoImplicit false
 
 noncomputable section

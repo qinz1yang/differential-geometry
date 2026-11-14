@@ -1608,7 +1608,7 @@ theorem totalCurvature_upper_right_slope
   have htIcc : t ∈ Icc s u := ⟨ht.1, ht.2.le⟩
   have hdini := DifferentialGeometry.Analysis.upperRightDiniLE_of_sub_le_integral
     (f := fun τ => c.totalCurvature B.family.metric τ) (G := F) (t := t) ?_ ?_ ?_
-  · rw [DifferentialGeometry.RicciFlow.Extinction.Families.upperRightDiniLE_iff_increment ht.2] at hdini
+  · rw [DifferentialGeometry.Analysis.Calculus.upperRightDiniLE_iff_increment ht.2] at hdini
     intro ε hε
     obtain ⟨δ, hδpos, hδsub⟩ := (nhdsGT_basis (0 : ℝ)).mem_iff.mp (hdini ε hε)
     exact ⟨δ, hδpos, hδsub⟩

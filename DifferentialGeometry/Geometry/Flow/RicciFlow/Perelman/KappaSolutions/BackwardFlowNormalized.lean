@@ -9,13 +9,14 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow.Entropy
+
 open Set Filter MeasureTheory
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.RicciFlow.Entropy
 open scoped _root_.Manifold ContDiff _root_.Topology NNReal
 open DifferentialGeometry.Geometry.Metric.RicciSoliton
 universe u uH

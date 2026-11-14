@@ -8,8 +8,11 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamo
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.Analysis.Parabolic
+
+open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

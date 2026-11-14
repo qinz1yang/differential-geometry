@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Intrin
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise gramMatrixAt
   gramMatrixAt_inv_mul_self gramMatrixAt_isUnit tensorInnerPointwise tensorInnerPointwise_0s_succ
   tensorInnerPointwise_0s_zero_arity)

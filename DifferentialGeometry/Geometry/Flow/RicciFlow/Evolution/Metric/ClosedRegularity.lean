@@ -42,6 +42,8 @@ import all Mathlib.Topology.VectorBundle.Constructions
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Filter Set
@@ -49,7 +51,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

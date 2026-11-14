@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.Loca
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology
 open Set Function Bundle Filter

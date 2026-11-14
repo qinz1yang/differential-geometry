@@ -30,7 +30,7 @@ theorem lintegral_exp_neg_mul_dist_lt_top_of_exponential_ball_growth
   let w : ℕ → ℝ≥0∞ := fun j =>
     ENNReal.ofReal (Real.exp (|decay| - decay * ((j : ℝ) + 1)))
   have hbound :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.radial_lintegral_le_inner_add_annuli
+    DifferentialGeometry.Analysis.Integration.radial_lintegral_le_inner_add_annuli
       μ (fun x => dist q x) (r := 1) zero_lt_one
       (fun x => ENNReal.ofReal (Real.exp (-decay * dist q x)))
       (ENNReal.ofReal (Real.exp |decay|)) w

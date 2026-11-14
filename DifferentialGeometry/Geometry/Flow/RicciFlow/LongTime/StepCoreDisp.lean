@@ -4,11 +4,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepCore
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.CheegerGromovCompactness
 open Set TopologicalSpace Manifold Bundle
 open scoped Manifold ContDiff ENNReal
 

@@ -95,6 +95,8 @@ public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 
 noncomputable section
@@ -114,7 +116,6 @@ end DifferentialGeometry.RicciFlow.Extinction.Families
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 universe u
 
@@ -124,7 +125,5 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Extinction.Families
 
 end DifferentialGeometry.RicciFlow.Surgery

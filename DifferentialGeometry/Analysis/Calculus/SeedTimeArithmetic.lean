@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis.Calculus

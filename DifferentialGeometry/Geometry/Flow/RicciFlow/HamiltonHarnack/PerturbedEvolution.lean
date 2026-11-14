@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+
 set_option autoImplicit false
 
 noncomputable section

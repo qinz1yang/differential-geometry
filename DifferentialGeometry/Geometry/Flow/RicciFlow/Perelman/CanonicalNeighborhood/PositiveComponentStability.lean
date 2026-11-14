@@ -10,6 +10,8 @@ public import DifferentialGeometry.Geometry.Metric.ConnectedComponent
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology

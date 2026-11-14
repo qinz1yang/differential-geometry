@@ -16,6 +16,8 @@ public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.LongTime
+
 set_option autoImplicit false
 
 noncomputable section
@@ -23,7 +25,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
-open Manifold DifferentialGeometry.RicciFlow.LongTime
+open Manifold
 open scoped Manifold ContDiff ENNReal
 universe u
 

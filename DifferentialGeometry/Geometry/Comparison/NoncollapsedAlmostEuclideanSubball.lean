@@ -5,6 +5,10 @@ public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubballRed
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.LongTime
+
+open DifferentialGeometry.Geometry.Comparison
+
 set_option autoImplicit false
 
 noncomputable section
@@ -20,7 +24,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 

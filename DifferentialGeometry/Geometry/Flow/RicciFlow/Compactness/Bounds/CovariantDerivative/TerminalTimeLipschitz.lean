@@ -41,6 +41,8 @@ section
 
 noncomputable section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 namespace DifferentialGeometry.RicciFlow
 
 open _root_.Bundle Filter Set
@@ -151,7 +153,6 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 

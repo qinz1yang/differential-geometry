@@ -12,10 +12,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 
 noncomputable section
 
+
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.Integration
+
 open Bundle Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.Extinction.Families
 open scoped ENNReal Manifold ContDiff Topology Bundle
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

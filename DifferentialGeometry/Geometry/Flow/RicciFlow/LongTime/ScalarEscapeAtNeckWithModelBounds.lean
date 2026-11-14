@@ -253,7 +253,7 @@ theorem scalar_escape_of_local_curvature_derivative_bound_with_model_bounds
   obtain ⟨f, hf, rad, hrad, hradlim, Pl, maps, M, hcanonicalDomain, hradial, hcompact,
     hcapture, hmetric⟩ := hconv
   have hscalarOne : metricScalarAt Pl.metric Pl.basepoint = 1 :=
-    Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n
         change metricScalarAt (scaleMetric (Qbase (ind (f n))) (hQbase (ind (f n)))

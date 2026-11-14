@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySuppl
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Geodesic
+
 set_option autoImplicit false
 noncomputable section
 

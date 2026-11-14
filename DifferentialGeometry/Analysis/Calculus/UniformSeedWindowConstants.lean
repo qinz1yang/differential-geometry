@@ -4,13 +4,15 @@ public import DifferentialGeometry.Analysis.Calculus.SeedWindowScale
 
 @[expose] public section
 
+
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 open scoped NNReal
 
 namespace DifferentialGeometry.Analysis.Calculus
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 theorem exists_uniform_seed_window_constants
     {H Δ γ : ℝ} (hH : 4 ≤ H) (Ctime Cgrad : ℝ≥0) (hΔ : 0 < Δ) (hγ : 0 < γ) :

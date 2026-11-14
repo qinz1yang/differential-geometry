@@ -23,8 +23,9 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

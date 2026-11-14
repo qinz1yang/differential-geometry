@@ -5,12 +5,15 @@ public import DifferentialGeometry.Analysis.Calculus.TransitionDeficit
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.StandardCap
+
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.RicciFlow.StandardCap
 open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Analysis.Calculus

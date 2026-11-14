@@ -55,7 +55,7 @@ theorem centre_ball_volume_lower_bound
     simpa only [inv_pow] using hsec z hz
   have hq0 : 0 ≤ ρ⁻¹ := inv_nonneg.mpr hρ.le
   have hq' : riemannianEDistOf g p q < ENNReal.ofReal ρ := hq
-  obtain ⟨m, hpm, hmq⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_intermediate_point g (c := ρ / 2) (D := ρ) (by positivity)
+  obtain ⟨m, hpm, hmq⟩ := DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_intermediate_point g (c := ρ / 2) (D := ρ) (by positivity)
     (by linarith) hq'
   have hmq' : riemannianEDistOf g q m < ENNReal.ofReal (ρ / 2) := by
     rw [riemannianEDistOf_comm]

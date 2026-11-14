@@ -8,6 +8,8 @@ public import DifferentialGeometry.Analysis.Integration.Gaussian.VolumeTail
 
 noncomputable section
 
+open DifferentialGeometry.Analysis.Integration
+
 open Filter Set MeasureTheory intervalIntegral
 open scoped Topology
 

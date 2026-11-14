@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 
 noncomputable section
@@ -15,7 +17,6 @@ open Bundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff Topology BigOperators
 

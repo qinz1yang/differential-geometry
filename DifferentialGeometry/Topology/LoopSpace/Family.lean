@@ -8,6 +8,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace
 
 noncomputable section
 
+
 open ContinuousMap
 
 namespace DifferentialGeometry.Topology

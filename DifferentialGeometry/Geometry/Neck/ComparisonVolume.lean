@@ -11,6 +11,8 @@ public import DifferentialGeometry.Geometry.Metric.Gluing
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Measure
+
 set_option autoImplicit false
 noncomputable section
 open Set MeasureTheory TopologicalSpace

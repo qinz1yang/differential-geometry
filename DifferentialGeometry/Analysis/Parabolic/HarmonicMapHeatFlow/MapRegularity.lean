@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Energy
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 

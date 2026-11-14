@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Calculus.Asymptotics.FlatTransition
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Coordinates
+
 set_option autoImplicit false
 
 noncomputable section

@@ -84,8 +84,8 @@ theorem hamilton_rescaled_tracefree_ricci_norm_sq_identity
   intro s x
   simp only [hamiltonRescaledSolution,
     DifferentialGeometry.RicciFlow.traceFreeRicciNormSq,
-    DifferentialGeometry.RicciFlow.traceFreeRicciNormSqOf,
-    DifferentialGeometry.RicciFlow.traceFreeRicciNormSqAtOf,
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.traceFreeRicciNormSqOf,
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.traceFreeRicciNormSqAtOf,
     DifferentialGeometry.RicciFlow.parabolicSolution_scalar,
     DifferentialGeometry.RicciFlow.parabolicSolution_ricciNorm]
   ring
@@ -135,7 +135,7 @@ def hamiltonFixedPinching
       forall T : Real, 0 <= T -> T < omega ->
         DifferentialGeometry.RicciFlow.PinchPres (I := I) (M := M)
           (fun t : Real => P.S.base.metric t)
-          (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M)
+          (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M)
             P.S.ricci)
           P.S.scalar T delta
 
@@ -143,8 +143,8 @@ def hamiltonRicciNonnegative
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0) (omega : Real) : Prop :=
   forall T : Real, 0 <= T -> T < omega ->
-    DifferentialGeometry.RicciFlow.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
-      (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) P.S.ricci)
+    DifferentialGeometry.Analysis.Parabolic.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
+      (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) P.S.ricci)
       (Set.Icc 0 T)
 
 def hamiltonPinchingEstimate
@@ -616,16 +616,16 @@ theorem hamilton_fixed_pinching
   let : Nonempty M := inferInstance
   have hpos0 :
       DifferentialGeometry.RicciFlow.RicciPosInitial (I := I) (M := M)
-        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M)
+        (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M)
           P.S.ricci) :=
     hamilton_initial_ricci_positive (I := I) (M := M) h0ω hpos P hD
   have hinit : DifferentialGeometry.RicciFlow.PinchInitialLt (I := I) (M := M)
       (fun t : Real => P.S.base.metric t)
-      (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) P.S.ricci)
+      (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) P.S.ricci)
       P.S.scalar :=
     DifferentialGeometry.RicciFlow.pinchInitialLt_pos (I := I) (M := M)
       (G := fun t : Real => P.S.base.metric t)
-      (Ric := DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M)
+      (Ric := DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M)
         P.S.ricci)
       (scalar := P.S.scalar)
       (DifferentialGeometry.RicciFlow.initialMetricRicciDataOfSolution
@@ -673,17 +673,17 @@ theorem hamilton_ricci_nonnegative
   let : I.Boundaryless := hboundaryless
   let : Nonempty M := inferInstance
   have hpos0 := hamilton_initial_ricci_positive (I := I) (M := M) h0ω hpos P hD
-  have hinit : DifferentialGeometry.RicciFlow.TwoTensorFamilyNonnegativeAtTime
+  have hinit : DifferentialGeometry.Analysis.Parabolic.TwoTensorFamilyNonnegativeAtTime
       (I := I) (M := M)
-      (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) P.S.ricci)
+      (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) P.S.ricci)
         0 := by
     intro x v
     by_cases hv : v = 0
     · subst v
-      have hbilin := DifferentialGeometry.RicciFlow.twoTensorSecToFamily_bilin
+      have hbilin := DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily_bilin
         (I := I) (M := M) P.S.ricci 0 x
       have hzero :
-          (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M)
+          (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M)
             P.S.ricci)
               0 x 0 0 = 0 := by
         have h := hbilin.smul_left 0
@@ -755,7 +755,7 @@ theorem hamilton_rescaled_ricci_nonnegative
   have htau : hamiltonRescaledTime (I := I) P Q i s ∈ Set.Icc 0 (Q.time i) :=
     ⟨htau0, htauT⟩
   have hraw := hnonneg (hamiltonRescaledTime (I := I) P Q i s) htau x v
-  simpa [DifferentialGeometry.RicciFlow.twoTensorSecToFamily,
+  simpa [DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily,
     DifferentialGeometry.RicciFlow.SolutionOn.ricci,
     DifferentialGeometry.RicciFlow.SolutionOn.ricciAt,
       DifferentialGeometry.RicciFlow.SolutionFamily.ricci,

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Connection
+
 set_option autoImplicit false
 
 noncomputable section

@@ -15,6 +15,9 @@ public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 noncomputable section
 
+
+
+
 open Bundle Manifold Set DifferentialGeometry MeasureTheory Metric
 open DifferentialGeometry.Topology DifferentialGeometry.Analysis
 open scoped Topology Manifold ContDiff ENNReal NNReal
@@ -118,9 +121,9 @@ def diskBoundary (θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
     simpa only [Metric.mem_closedBall, dist_zero_right] using (AddCircle.toCircle θ).norm_coe.le⟩
 
 theorem diskBoundary_coe (t : ℝ) :
-    (diskBoundary (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) : ℂ) =
+    (DifferentialGeometry.Geometry.Measure.diskBoundary (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) : ℂ) =
       (_root_.Circle.exp (2 * Real.pi * t) : ℂ) := by
-  simp [diskBoundary, AddCircle.toCircle_apply_mk]
+  simp [DifferentialGeometry.Geometry.Measure.diskBoundary, AddCircle.toCircle_apply_mk]
 
 private theorem norm_toCircle_sub_one_le (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
     ‖(AddCircle.toCircle x : ℂ) - 1‖ ≤ (2 * Real.pi) * ‖x‖ := by
@@ -170,18 +173,18 @@ private theorem annulusRectangle_compact : IsCompact annulusRectangle := by
   exact Metric.isCompact_of_isClosed_isBounded (isClosed_Icc.reProdIm isClosed_Icc)
     (isCompact_Icc.isBounded.reProdIm isCompact_Icc.isBounded)
 
-def diskExtension (u : Disk → Q) (z : ℂ) : Q := by
+def diskExtension (u : DifferentialGeometry.Geometry.Measure.Disk → Q) (z : ℂ) : Q := by
   classical
-  exact if hz : z ∈ Metric.closedBall (0 : ℂ) 1 then u ⟨z, hz⟩ else u diskCenter
+  exact if hz : z ∈ Metric.closedBall (0 : ℂ) 1 then u ⟨z, hz⟩ else u DifferentialGeometry.Geometry.Measure.diskCenter
 
 omit [TopologicalSpace Q] in
-@[simp] theorem diskExtension_coe (u : Disk → Q) (z : Disk) :
-    diskExtension u (z : ℂ) = u z := by
-  simp [diskExtension, z.property]
+@[simp] theorem diskExtension_coe (u : DifferentialGeometry.Geometry.Measure.Disk → Q) (z : DifferentialGeometry.Geometry.Measure.Disk) :
+    DifferentialGeometry.Geometry.Measure.diskExtension u (z : ℂ) = u z := by
+  simp [DifferentialGeometry.Geometry.Measure.diskExtension, z.property]
 
 structure LipschitzDisk (g : SmoothRiemannianMetric I Q) where
-  map : C(Disk, Q)
-  isLipschitz : ∃ L : ℝ≥0, ∀ z w : Disk,
+  map : C(DifferentialGeometry.Geometry.Measure.Disk, Q)
+  isLipschitz : ∃ L : ℝ≥0, ∀ z w : DifferentialGeometry.Geometry.Measure.Disk,
     riemannianEDistOf g (map z) (map w) ≤ (L : ℝ≥0∞) * edist z w
 
 def LipschitzDisk.changeMetric (g h : SmoothRiemannianMetric I Q)
@@ -194,7 +197,7 @@ def LipschitzDisk.changeMetric (g h : SmoothRiemannianMetric I Q)
       u.isLipschitz
 
 abbrev DiskCompetitor (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q) :=
-  {u : LipschitzDisk g // ∀ θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, u.map (diskBoundary θ) = γ θ}
+  {u : LipschitzDisk g // ∀ θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, u.map (DifferentialGeometry.Geometry.Measure.diskBoundary θ) = γ θ}
 
 def diskBasis (i : Fin 2) : ℂ := if i = 0 then 1 else Complex.I
 
@@ -207,10 +210,10 @@ def parametricJacobian (g : SmoothRiemannianMetric I Q) (u : ℂ → Q)
         (mfderivWithin 𝓘(ℝ, ℂ) I u s z (diskBasis j))))
   else 0
 
-def diskJacobian (g : SmoothRiemannianMetric I Q) (u : Disk → Q) (z : ℂ) : ℝ :=
-  parametricJacobian g (diskExtension u) (Metric.closedBall (0 : ℂ) 1) z
+def diskJacobian (g : SmoothRiemannianMetric I Q) (u : DifferentialGeometry.Geometry.Measure.Disk → Q) (z : ℂ) : ℝ :=
+  parametricJacobian g (DifferentialGeometry.Geometry.Measure.diskExtension u) (Metric.closedBall (0 : ℂ) 1) z
 
-def diskArea (g : SmoothRiemannianMetric I Q) (u : Disk → Q) : ℝ :=
+def diskArea (g : SmoothRiemannianMetric I Q) (u : DifferentialGeometry.Geometry.Measure.Disk → Q) : ℝ :=
   ∫ z in Metric.closedBall (0 : ℂ) 1, diskJacobian g u z
 
 def annulusExtension (u : Annulus → Q) (z : ℂ) : Q := by
@@ -305,7 +308,7 @@ private theorem annulusArea_eq_riemannianArea (g : SmoothRiemannianMetric I Q) (
     (Filter.mem_of_superset (isOpen_interior.mem_nhds hz) interior_subset)
 
 
-private theorem diskArea_eq_riemannianArea (g : SmoothRiemannianMetric I Q) (u : Disk → Q) :
+private theorem diskArea_eq_riemannianArea (g : SmoothRiemannianMetric I Q) (u : DifferentialGeometry.Geometry.Measure.Disk → Q) :
     diskArea g u =
       Geometry.riemannianArea g (Geometry.diskExtension u) (Metric.closedBall (0 : ℂ) 1) := by
   rw [diskArea, Geometry.riemannianArea]
@@ -317,7 +320,7 @@ private theorem diskArea_eq_riemannianArea (g : SmoothRiemannianMetric I Q) (u :
     (v := Geometry.diskExtension u) g ?_
     (Metric.ball_subset_closedBall hz)).trans ?_
   · intro w hw
-    simp only [diskExtension, dite_eq_left hw, Geometry.diskExtension, Function.comp_apply]
+    simp only [DifferentialGeometry.Geometry.Measure.diskExtension, dite_eq_left hw, Geometry.diskExtension, Function.comp_apply]
     rw [Geometry.diskRetraction_coe ⟨w, hw⟩]
   · exact parametricJacobian_eq_riemannianAreaDensity_of_mem_nhds g (Geometry.diskExtension u) hs
 
@@ -487,8 +490,8 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
     let b : Disk := ⟨(AddCircle.toCircle θ : ℂ), by
       simpa only [Metric.mem_closedBall, dist_zero_right] using
         (AddCircle.toCircle θ).norm_coe.le⟩
-    have hb : b = diskBoundary θ := Subtype.ext rfl
-    have hdr : Geometry.diskRetraction (AddCircle.toCircle θ : ℂ) = diskBoundary θ := by
+    have hb : b = DifferentialGeometry.Geometry.Measure.diskBoundary θ := Subtype.ext rfl
+    have hdr : Geometry.diskRetraction (AddCircle.toCircle θ : ℂ) = DifferentialGeometry.Geometry.Measure.diskBoundary θ := by
       rw [← hb]
       exact Geometry.diskRetraction_coe b
     have hp : proj (0, θ) = ((⟨0, by simp⟩ : Icc (0 : ℝ) 1), θ) := by
@@ -504,10 +507,10 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
   have harea := Geometry.attachDiskAnnulus_area g' hU' hH' hglue
   have hcont : Continuous (DifferentialGeometry.Topology.attachDiskAnnulus U H') :=
     Geometry.continuous_of_riemannian_lipschitz g' hKa
-  let vmap : C(Disk, Q) :=
+  let vmap : C(DifferentialGeometry.Geometry.Measure.Disk, Q) :=
     ⟨fun z => Φ.symm (DifferentialGeometry.Topology.attachDiskAnnulus U H' (z : ℂ)),
       (Φ.symm.continuous.comp hcont).comp continuous_subtype_val⟩
-  have hvlip : ∃ L : ℝ≥0, ∀ z w : Disk,
+  have hvlip : ∃ L : ℝ≥0, ∀ z w : DifferentialGeometry.Geometry.Measure.Disk,
       riemannianEDistOf g (vmap z) (vmap w) ≤ (L : ℝ≥0∞) * edist z w := by
     refine ⟨Ka, fun z w => ?_⟩
     simp only [vmap, ContinuousMap.coe_mk]
@@ -515,9 +518,9 @@ theorem _root_.DifferentialGeometry.Geometry.exists_diskCompetitor_diskArea_eq_a
       (DifferentialGeometry.Topology.attachDiskAnnulus U H' (z : ℂ))
       (DifferentialGeometry.Topology.attachDiskAnnulus U H' (w : ℂ))]
     exact hKa (z : ℂ) (w : ℂ)
-  have hvtrace : ∀ θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, vmap (diskBoundary θ) = γ₁ θ := by
+  have hvtrace : ∀ θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, vmap (DifferentialGeometry.Geometry.Measure.diskBoundary θ) = γ₁ θ := by
     intro θ
-    have hb : DifferentialGeometry.Topology.attachDiskAnnulus U H' (diskBoundary θ : ℂ) =
+    have hb : DifferentialGeometry.Topology.attachDiskAnnulus U H' (DifferentialGeometry.Geometry.Measure.diskBoundary θ : ℂ) =
         H' (1, θ) :=
       DifferentialGeometry.Topology.attachDiskAnnulus_boundary U H' θ
     have hp1 : proj (1, θ) = ((⟨1, by simp⟩ : Icc (0 : ℝ) 1), θ) := by

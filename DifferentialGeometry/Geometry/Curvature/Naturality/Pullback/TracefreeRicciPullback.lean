@@ -34,7 +34,7 @@ theorem trace_free_ricci_norm_sq_cross
     [IsManifold I 1 M]
     [IsManifold J 1 N]
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N) (x : M) :
-    DifferentialGeometry.RicciFlow.traceFreeRicciNormSqAtOf
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.traceFreeRicciNormSqAtOf
         (metricScalarAt (I := I)
           (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x)
         (normSq0S (I := I)
@@ -42,7 +42,7 @@ theorem trace_free_ricci_norm_sq_cross
           x 2
           (metricRicci (I := I)
             (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x)) =
-      DifferentialGeometry.RicciFlow.traceFreeRicciNormSqAtOf
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.traceFreeRicciNormSqAtOf
         (metricScalarAt (I := J) g (Phi x))
         (normSq0S (I := J) g (Phi x) 2
           (metricRicci (I := J) g (Phi x))) := by

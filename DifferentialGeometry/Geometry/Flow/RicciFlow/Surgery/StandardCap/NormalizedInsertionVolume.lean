@@ -53,8 +53,10 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.CheegerGromovCompactness
+
 open Set Bundle Manifold TopologicalSpace MeasureTheory
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Measure DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.Manifold.Attachment

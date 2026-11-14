@@ -18,6 +18,8 @@ import all Mathlib.Topology.UniformSpace.Pi
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 set_option autoImplicit false
 
 noncomputable section

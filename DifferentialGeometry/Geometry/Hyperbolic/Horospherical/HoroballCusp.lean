@@ -7,6 +7,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Hyperbolic.Horospherical
+
 set_option autoImplicit false
 noncomputable section
 open Set Function

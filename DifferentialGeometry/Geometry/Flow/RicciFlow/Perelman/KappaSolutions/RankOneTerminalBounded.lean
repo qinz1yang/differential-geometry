@@ -6,6 +6,10 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNonnegative
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct
+
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 set_option autoImplicit false
 
 noncomputable section

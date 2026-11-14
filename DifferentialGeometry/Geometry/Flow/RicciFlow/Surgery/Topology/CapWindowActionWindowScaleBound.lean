@@ -5,12 +5,13 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal ENNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

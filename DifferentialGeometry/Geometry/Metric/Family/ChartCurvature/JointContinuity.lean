@@ -503,7 +503,7 @@ private theorem continuousOn_metricScalarAt_of_chartGram_jets
           ricciTensor (I := I) (g q.1) q.2
             (chartBasisVecFiber (I := I) α i q.2)
             (chartBasisVecFiber (I := I) α j q.2)) S).congr
-    (fun q hq => DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq
+    (fun q hq => DifferentialGeometry.Geometry.Curvature.metricScalar_chartTrace_eq
       (I := I) (g q.1) α (hgood q hq))
   refine continuousOn_finsetSum _ (fun i _ => continuousOn_finsetSum _ (fun j _ => ?_))
   exact (jointInvGram_continuousOn g α S hgood

@@ -52,7 +52,7 @@ theorem exists_linked_window_birth_jets
   have hjfloor : j + 2 ≤ ⌊δ⁻¹⌋₊ := Nat.le_floor (by push_cast; linarith)
   have hjk : j + 2 ≤ k := by omega
   obtain ⟨hAB, hfit, hclose⟩ := hwindow δ d.precision_pos hδw'
-  have htip : StandardCap.collapseTip fixed.collarLength ∈
+  have htip : DifferentialGeometry.Geometry.Neck.StandardCap.collapseTip fixed.collarLength ∈
       Ioo (-δ⁻¹) (-2 * fixed.collarLength - StandardCap.transitionEnd) :=
     w.properties.profileTip_eq ▸ w.properties.profileTip_location
   let w' := StandardCap.canonicalStaticInsertionWitness d

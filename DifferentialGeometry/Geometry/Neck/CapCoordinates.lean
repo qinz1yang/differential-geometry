@@ -97,9 +97,9 @@ def standardCapConformalCoordinate (r : Ioi (0 : ℝ)) : ℝ :=
 
 theorem standardCapConformalCoordinate_eq_conformalCoordinate (r : Ioi (0 : ℝ)) :
     standardCapConformalCoordinate r =
-      DifferentialGeometry.RicciFlow.StandardCap.conformalCoordinate r.1 := by
+      DifferentialGeometry.Geometry.Coordinates.conformalCoordinate r.1 := by
   simp only [standardCapConformalCoordinate,
-    DifferentialGeometry.RicciFlow.StandardCap.conformalCoordinate, standardCapL,
+    DifferentialGeometry.Geometry.Coordinates.conformalCoordinate, standardCapL,
     standardCapA0, DifferentialGeometry.RicciFlow.StandardCap.transitionEnd,
     DifferentialGeometry.RicciFlow.StandardCap.transitionStart, div_eq_mul_inv]
   simp only [standardCapWarp_eq_warpingFunction]
@@ -112,25 +112,25 @@ theorem standardCapConformalCoordinate_bijective :
     apply Subtype.ext
     rw [standardCapConformalCoordinate_eq_conformalCoordinate a,
       standardCapConformalCoordinate_eq_conformalCoordinate b] at hab
-    exact DifferentialGeometry.RicciFlow.StandardCap.strictMonoOn_conformalCoordinate.injOn
+    exact DifferentialGeometry.Geometry.Coordinates.strictMonoOn_conformalCoordinate.injOn
       a.2 b.2 hab
   · intro y
-    refine ⟨⟨DifferentialGeometry.RicciFlow.StandardCap.conformalRadius y,
-      DifferentialGeometry.RicciFlow.StandardCap.conformalRadius_pos y⟩, ?_⟩
+    refine ⟨⟨DifferentialGeometry.Geometry.Coordinates.conformalRadius y,
+      DifferentialGeometry.Geometry.Coordinates.conformalRadius_pos y⟩, ?_⟩
     rw [standardCapConformalCoordinate_eq_conformalCoordinate,
-      DifferentialGeometry.RicciFlow.StandardCap.conformalCoordinate_conformalRadius]
+      DifferentialGeometry.Geometry.Coordinates.conformalCoordinate_conformalRadius]
 
 def standardCapRadiusOfZ (z : ℝ) : ℝ :=
   (Function.invFun standardCapConformalCoordinate z).1
 
 theorem standardCapRadiusOfZ_eq_conformalRadius (z : ℝ) :
-    standardCapRadiusOfZ z = DifferentialGeometry.RicciFlow.StandardCap.conformalRadius z := by
+    standardCapRadiusOfZ z = DifferentialGeometry.Geometry.Coordinates.conformalRadius z := by
   let r : Ioi (0 : ℝ) :=
-    ⟨DifferentialGeometry.RicciFlow.StandardCap.conformalRadius z,
-      DifferentialGeometry.RicciFlow.StandardCap.conformalRadius_pos z⟩
+    ⟨DifferentialGeometry.Geometry.Coordinates.conformalRadius z,
+      DifferentialGeometry.Geometry.Coordinates.conformalRadius_pos z⟩
   have hr : standardCapConformalCoordinate r = z := by
     rw [standardCapConformalCoordinate_eq_conformalCoordinate]
-    exact DifferentialGeometry.RicciFlow.StandardCap.conformalCoordinate_conformalRadius z
+    exact DifferentialGeometry.Geometry.Coordinates.conformalCoordinate_conformalRadius z
   have he : Function.invFun standardCapConformalCoordinate z = r := by
     apply standardCapConformalCoordinate_bijective.injective
     rw [Function.rightInverse_invFun standardCapConformalCoordinate_bijective.surjective, hr]

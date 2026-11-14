@@ -8,12 +8,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle Manifold
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold Topology ContDiff BigOperators

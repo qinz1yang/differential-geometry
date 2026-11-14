@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Hyperbolic.ThickBallVolume
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
@@ -19,8 +21,6 @@ open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Rieman
 open DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.LongTime
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Hyperbolic
@@ -75,6 +75,6 @@ theorem exists_late_cut_family_of_enhanced {P : OrientedThreeStage.{u}} {g : P.M
     (hStrong := strongCanonicalWitnesses_of_supply _ E.strong) (hprof := modelConstraints_of_profile _ E.model_constraints)
     (heps := epsilonBound_of_coneEpsilonSupply _ E.epsilon_cone) (hRFCa := frontierCollarClause_of_fullSupply _ E.frontier_collar_full)
     (hCapWin := capWindowClause_of_profile _)
-    (hHG06 := exists_global_diffeomorph_of_smoothEmbedding_ckErr.{u}) (hMGL := DifferentialGeometry.RicciFlow.LongTime.External.exists_thick_ball_volume_lower.{u})
+    (hHG06 := exists_global_diffeomorph_of_smoothEmbedding_ckErr.{u}) (hMGL := DifferentialGeometry.Geometry.Hyperbolic.exists_thick_ball_volume_lower.{u})
 
 end DifferentialGeometry.RicciFlow.LongTime

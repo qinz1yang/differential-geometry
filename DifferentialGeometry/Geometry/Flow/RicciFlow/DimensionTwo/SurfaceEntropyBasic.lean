@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntrop
 
 @[expose] public section
 
+
+
 set_option autoImplicit false
 
 noncomputable section

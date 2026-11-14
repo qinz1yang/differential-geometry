@@ -45,7 +45,7 @@ theorem PartialStandardSolution.initial_curvature_derivative_norm (S : PartialSt
 theorem standard_initial_curvature_derivative_bounds :
     ∃ A : ℕ → ℝ, (∀ k, 0 < A k) ∧ ∀ S : PartialStandardSolution, ∀ k : ℕ, ∀ x : StandardCurvatureBounds.E3,
       Real.sqrt (nablaKRm04NormSqIntrinsic S.toSolutionOn k 0 x) ≤ A k := by
-  choose A hA hbound using DifferentialGeometry.RicciFlow.StandardCap.exists_pos_bound_iterCov_metricRm04
+  choose A hA hbound using DifferentialGeometry.Geometry.Neck.exists_pos_bound_iterCov_metricRm04
   refine ⟨A, hA, ?_⟩
   intro S k x
   rw [S.initial_curvature_derivative_norm]

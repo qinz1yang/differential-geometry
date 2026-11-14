@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubball
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Comparison
+
 set_option autoImplicit false
 
 noncomputable section

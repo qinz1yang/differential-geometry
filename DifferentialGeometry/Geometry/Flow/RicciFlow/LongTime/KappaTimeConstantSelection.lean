@@ -4,9 +4,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOute
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
 open scoped NNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime

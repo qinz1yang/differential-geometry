@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseJets
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 open Set Filter Topology

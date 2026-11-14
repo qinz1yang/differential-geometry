@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -177,13 +179,13 @@ theorem cubic_reaction_sub_pinching_term_nonneg
     (hepsilon : epsilon <= 2 * delta ^ 2)
     (ht : t ∈ Set.Icc 0 T)
     (hric :
-      DifferentialGeometry.RicciFlow.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
-        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+      DifferentialGeometry.Analysis.Parabolic.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
+        (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
         (Set.Icc 0 T))
     (hpinch :
       PinchPres (I := I) (M := M)
         (fun t : Real => S.base.metric t)
-        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+        (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
         S.scalar T delta) :
     0 <=
       cubicQ S.scalar (ricciNorm (I := I) S) (ricciCube (I := I) S) t x
@@ -262,13 +264,13 @@ theorem pinch_evolution_rhs_le_drift_of_solution
     (hepsilon : epsilon <= 2 * delta ^ 2)
     (ht : t ∈ Set.Icc 0 T)
     (hric :
-      DifferentialGeometry.RicciFlow.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
-        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+      DifferentialGeometry.Analysis.Parabolic.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
+        (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
         (Set.Icc 0 T))
     (hpinch :
       PinchPres (I := I) (M := M)
         (fun t : Real => S.base.metric t)
-        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+        (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
         S.scalar T delta) :
     pinchEvolutionRHS (I := I) (flowG (I := I) S)
         S.scalar (ricciNorm (I := I) S) (scalarGradientNormSq (I := I) S)
@@ -306,13 +308,13 @@ theorem pinchQuotient_parabolic_nonpos
     (heps0 : 0 < epsilon) (heps1 : epsilon < 1)
     (hepsilon : epsilon <= 2 * delta ^ 2)
     (hric :
-      DifferentialGeometry.RicciFlow.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
-        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+      DifferentialGeometry.Analysis.Parabolic.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
+        (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
         (Set.Icc 0 T))
     (hpinch :
       PinchPres (I := I) (M := M)
         (fun t : Real => S.base.metric t)
-        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+        (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
         S.scalar T delta) :
     ∀ t : Real, t ∈ Set.Icc 0 T -> 0 < t -> ∀ x : M,
       DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift (I := I)
@@ -792,13 +794,13 @@ theorem pinchQuot_slab_bound
     (heps0 : 0 < epsilon) (heps1 : epsilon < 1)
     (hepsilon : epsilon <= 2 * delta ^ 2)
     (hric :
-      DifferentialGeometry.RicciFlow.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
-        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+      DifferentialGeometry.Analysis.Parabolic.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
+        (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
         (Set.Icc 0 T))
     (hpinch :
       PinchPres (I := I) (M := M)
         (fun t : Real => S.base.metric t)
-        (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+        (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
         S.scalar T delta)
     (hinit : ∀ x : M, pinchQuotient (I := I) S epsilon 0 x <= C)
     (hw_cont : ContinuousOn
@@ -1024,13 +1026,13 @@ theorem exists_pinching_estimate_of_smooth_solution
           ∀ T : Real, 0 ≤ T -> T < omega ->
             PinchPres (I := I) (M := M)
               (fun t : Real => S.base.metric t)
-              (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M)
+              (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M)
                 S.ricci)
               S.scalar T delta)
     (hric :
       ∀ T : Real, 0 ≤ T -> T < omega ->
-        DifferentialGeometry.RicciFlow.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
-          (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+        DifferentialGeometry.Analysis.Parabolic.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
+          (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
           (Set.Icc 0 T)) :
     ∃ epsilon C : Real,
       0 < epsilon ∧ epsilon < 1 ∧ 0 ≤ C ∧
@@ -1117,13 +1119,13 @@ theorem exists_global_pinching_estimate_fields_of_smooth_solution
           ∀ T : Real, 0 ≤ T -> T < omega ->
             PinchPres (I := I) (M := M)
               (fun t : Real => S.base.metric t)
-              (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M)
+              (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M)
                 S.ricci)
               S.scalar T delta)
     (hric :
       ∀ T : Real, 0 ≤ T -> T < omega ->
-        DifferentialGeometry.RicciFlow.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
-          (DifferentialGeometry.RicciFlow.twoTensorSecToFamily (I := I) (M := M) S.ricci)
+        DifferentialGeometry.Analysis.Parabolic.TwoTensorFamilyNonnegativeOn (I := I) (M := M)
+          (DifferentialGeometry.Analysis.Parabolic.twoTensorSecToFamily (I := I) (M := M) S.ricci)
           (Set.Icc 0 T)) :
     ∃ tracefreeRicciNormSq scalar weight : Real -> M -> Real, ∃ C : Real,
       PinchEstimateOn (M := M) tracefreeRicciNormSq scalar weight C Set.univ := by

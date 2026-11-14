@@ -167,13 +167,13 @@ theorem Tensor02ReactionAt.toRawSymm_eval_of_bilin
     (A : RawTwoTensorField (I := I) (M := M)) (x : M)
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x)
     (v w : TangentSpace I x) :
-    Tensor02ReactionAt.toRawSymm (I := I) (M := M) N t g A x v w =
+    DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm (I := I) (M := M) N t g A x v w =
       N t g x
         (tensor02OfRawAt (I := I) (M := M)
           (rawSym2 (I := I) (M := M) A) x
           (rawSym2_bilin (I := I) (M := M) hA))
         (vec2 (I := I) v w) := by
-  unfold Tensor02ReactionAt.toRawSymm
+  unfold DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm
   rw [dite_eq_left (rawSym2_bilin (I := I) (M := M) hA)]
 
 omit [IsManifold I 1 M] [IsManifold I 2 M] in
@@ -181,9 +181,9 @@ theorem Tensor02ReactionAt.toRawSymm_symmInputOn
     (G : Real -> SmoothRiemannianMetric I M)
     (N : Tensor02ReactionAt (I := I) (M := M)) (U : Set Real) :
     TensorReactionSymmInputOn (I := I) (M := M) G
-      (Tensor02ReactionAt.toRawSymm (I := I) (M := M) N) U := by
+      (DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm (I := I) (M := M) N) U := by
   intro t ht A x v
-  unfold Tensor02ReactionAt.toRawSymm
+  unfold DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm
   rw [rawSym2_idem (I := I) (M := M) A]
 
 def TensorReactionOutputBilinearOn
@@ -197,7 +197,7 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
     (G : Real -> SmoothRiemannianMetric I M)
     (N : Tensor02ReactionAt (I := I) (M := M)) (U : Set Real) :
     TensorReactionOutputBilinearOn (I := I) (M := M) G
-      (Tensor02ReactionAt.toRawSymm (I := I) (M := M) N) U := by
+      (DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm (I := I) (M := M) N) U := by
   intro t ht A x
   by_cases hA : TwoTensorBilinearAt (I := I) (M := M)
       (rawSym2 (I := I) (M := M) A) x
@@ -206,7 +206,7 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
         (rawSym2 (I := I) (M := M) A) x hA)
     constructor
     · intro X Y Z
-      dsimp [Tensor02ReactionAt.toRawSymm]
+      dsimp [DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm]
       rw [dite_eq_left hA, dite_eq_left hA, dite_eq_left hA]
       change T (vec2 (I := I) (X + Y) Z) =
         T (vec2 (I := I) X Z) + T (vec2 (I := I) Y Z)
@@ -227,7 +227,7 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
           Function.update]
       simpa [hleft, hX, hY] using hmap
     · intro c X Z
-      dsimp [Tensor02ReactionAt.toRawSymm]
+      dsimp [DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm]
       rw [dite_eq_left hA, dite_eq_left hA]
       change T (vec2 (I := I) (c • X) Z) =
         c * T (vec2 (I := I) X Z)
@@ -244,7 +244,7 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
           Function.update]
       simpa [hleft, hX, smul_eq_mul] using hmap
     · intro X Y Z
-      dsimp [Tensor02ReactionAt.toRawSymm]
+      dsimp [DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm]
       rw [dite_eq_left hA, dite_eq_left hA, dite_eq_left hA]
       change T (vec2 (I := I) X (Y + Z)) =
         T (vec2 (I := I) X Y) + T (vec2 (I := I) X Z)
@@ -265,7 +265,7 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
           Function.update]
       simpa [hleft, hY, hZ] using hmap
     · intro c X Z
-      dsimp [Tensor02ReactionAt.toRawSymm]
+      dsimp [DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm]
       rw [dite_eq_left hA, dite_eq_left hA]
       change T (vec2 (I := I) X (c • Z)) =
         c * T (vec2 (I := I) X Z)
@@ -281,7 +281,7 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
         fin_cases i <;> simp [m, vec2, DifferentialGeometry.Geometry.Curvature.vec2,
           Function.update]
       simpa [hleft, hZ, smul_eq_mul] using hmap
-  · constructor <;> simp [Tensor02ReactionAt.toRawSymm, hA]
+  · constructor <;> simp [DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm, hA]
 
 end
 end DifferentialGeometry.Analysis.Parabolic

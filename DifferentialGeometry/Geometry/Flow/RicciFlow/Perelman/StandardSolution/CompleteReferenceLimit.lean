@@ -7,12 +7,14 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Time.ChartJets
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 noncomputable section
 
 open Set Bundle Manifold Filter DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff BigOperators Topology
 

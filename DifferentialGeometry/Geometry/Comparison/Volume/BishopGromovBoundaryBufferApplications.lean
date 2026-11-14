@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBounda
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 set_option autoImplicit false
 
 noncomputable section
@@ -13,7 +15,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGe
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology
-open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 open scoped ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry.Collapse

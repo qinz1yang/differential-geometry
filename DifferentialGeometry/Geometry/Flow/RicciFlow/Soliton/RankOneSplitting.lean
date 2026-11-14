@@ -7,13 +7,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureRank
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 open Curvature Operator Connection
-open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Soliton
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover

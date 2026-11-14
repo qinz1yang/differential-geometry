@@ -10,6 +10,8 @@ public import DifferentialGeometry.Analysis.ODE.ScalarThreshold
 
 noncomputable section
 
+open DifferentialGeometry.Analysis.ODE
+
 open Set Filter
 open scoped Topology
 

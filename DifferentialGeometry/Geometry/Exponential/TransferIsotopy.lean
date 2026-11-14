@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric

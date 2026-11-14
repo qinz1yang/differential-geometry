@@ -159,7 +159,7 @@ theorem mapCInfConvergence_chartRmComponent_of_gram
       hW (fun z : ℝ × ℝ => z.1 * z.2)
       (contDiff_fst.mul contDiff_snd) (hR l) (hgram (slots 3) l)
       (fun n => hRc (g n) l) (hRc g₀ l) (fun n => hGc (g n) l) (hGc g₀ l)
-  have hsum := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.mapCInfConvergence_sumOn
+  have hsum := DifferentialGeometry.Geometry.Curvature.mapCInfConvergence_sumOn
     hW Finset.univ hp
     (fun l n => (hRc (g n) l).mul (hGc (g n) l)) (fun l => (hRc g₀ l).mul (hGc g₀ l))
   exact hsum.congr hW (fun n y hy => chartRmComponent_eq (g n) p slots (hWt hy))

@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 noncomputable section
 
@@ -22,7 +24,6 @@ universe u
 section WindowQuadraticBound
 
 open StandardCap DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.CheegerGromovCompactness
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]

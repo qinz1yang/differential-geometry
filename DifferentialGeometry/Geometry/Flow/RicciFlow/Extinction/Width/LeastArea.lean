@@ -13,6 +13,8 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMet
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 universe uK
 
 open Bundle Manifold Set MeasureTheory Topology

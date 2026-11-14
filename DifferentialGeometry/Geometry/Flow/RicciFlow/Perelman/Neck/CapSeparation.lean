@@ -8,6 +8,8 @@ public import DifferentialGeometry.Topology.Homotopy.LoopModel
 @[expose] public section
 
 noncomputable section
+open DifferentialGeometry.CheegerGromovCompactness
+
 open Set Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
@@ -261,7 +263,6 @@ theorem exists_neck_separation_tolerance_of_ricci_lower_bound
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness
 
 theorem SpatialNeck.disjoint_unit_slab_of_frontier_sectional_lower_bound
     (cut : SpatialNeck g eps p)

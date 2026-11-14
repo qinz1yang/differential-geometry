@@ -195,7 +195,7 @@ theorem rm04Cont_of_joint [I.Boundaryless]
   have hcomp := hsum.comp hincl hmaps
   refine hcomp.congr ?_
   intro q hq
-  exact DifferentialGeometry.RicciFlow.coord_eq (I := I) (g q.1.1) x₀ idx hq
+  exact DifferentialGeometry.Geometry.Curvature.coord_eq (I := I) (g q.1.1) x₀ idx hq
 
 omit [CompactSpace M] in
 omit [I.Boundaryless]
@@ -612,7 +612,7 @@ theorem scalarTime_of_joint [I.Boundaryless]
         chartInvGramOnE (I := I) (g s') x i j (extChartAt I x x) *
           chartRicciTensor (I := I) (g s') x i j (extChartAt I x x) := by
     intro s'
-    rw [DifferentialGeometry.RicciFlow.metricScalar_chartTrace_eq (I := I) (g s') x hgood]
+    rw [DifferentialGeometry.Geometry.Curvature.metricScalar_chartTrace_eq (I := I) (g s') x hgood]
     refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
     rw [ricciTensor_chartBasisVec_alpha_eq (I := I) (g s') x i j hgood]
   exact ((hcd.congr (fun s' _ => hsum_eq s')).differentiableOn (by simp)) t ht

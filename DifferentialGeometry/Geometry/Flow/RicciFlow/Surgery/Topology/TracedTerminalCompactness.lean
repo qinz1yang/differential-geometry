@@ -356,7 +356,7 @@ theorem exists_normalized_terminal_pointed_convergence_of_backward_traces_and_vo
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hM, hradial, hcompactP, hcapture, hbounds⟩ :=
     exists_pointed_convergence_with_uniform_metric_bounds_on_base_components X hrho hcompact hjets hvolX
   have hbase : metricScalarAt P.metric P.basepoint = 1 :=
-    Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M hM (by
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M hM (by
       intro n
       change metricScalarAt (scaleMetric (Q (f n)) (zero_lt_one.trans_le (hQ (f n)))
         (L (f n)).metric) (x (f n)) = 1
@@ -759,7 +759,7 @@ theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_te
       x q Q hq hqQ hQ (fun n j _ => hderiv n j) hfinal (fun n j _ => hpinch n j)
       hpinchFinal hrho hbuffer' hvol
   have hbase : metricScalarAt P.metric P.basepoint = 1 :=
-    Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M hM (by
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M hM (by
       intro n
       change metricScalarAt (scaleMetric (Q (f n)) (zero_lt_one.trans_le (hQ (f n)))
         (L (f n)).metric) (x (f n)) = 1
@@ -2561,7 +2561,7 @@ theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scal
     filter_upwards [hψ.tendsto_atTop.eventually (eventually_ge_atTop (N n))] with i hi
     simp only [Function.comp_apply, Nat.sub_add_cancel hi]
     rfl
-  refine Perelman.CanonicalNeighborhood.FiniteHorn.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
+  refine DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
     (fun i => (S n (ψ i - N n)).base.metric t) (g n t) (P.metric.restrictOpen (V n))
     ?_ hPhi (fun i => Q (ind (f (ψ i - N n + N n))))
     (fun i => zero_lt_one.trans_le (hQ (ind (f (ψ i - N n + N n))))) hscale ?_

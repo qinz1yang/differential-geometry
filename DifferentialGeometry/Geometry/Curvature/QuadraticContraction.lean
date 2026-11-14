@@ -10,6 +10,9 @@ public import Mathlib.Tactic.Ring
 
 noncomputable section
 
+
+
+
 namespace DifferentialGeometry.Geometry.Curvature
 
 open scoped BigOperators

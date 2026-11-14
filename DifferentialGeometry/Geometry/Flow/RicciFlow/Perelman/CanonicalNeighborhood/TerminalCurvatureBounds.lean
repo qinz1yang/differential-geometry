@@ -140,7 +140,7 @@ theorem exists_eventually_curvature_bound_of_terminal_metric_scalar_le
     hprop eps heps hle sigma hsigma Phi hPhi (A + 1)
   refine ⟨delta, B, hdelta, hB, ?_⟩
   intro X L f hf F C hcanonical K hK hlimit
-  obtain ⟨N, hN⟩ := KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
+  obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
     C hcanonical K hK 1 one_pos
   have hcurvSubseq := hf.tendsto_atTop.eventually (hcurv X)
   have hdepth := (X.depth_tendsto.comp hf.tendsto_atTop).eventually

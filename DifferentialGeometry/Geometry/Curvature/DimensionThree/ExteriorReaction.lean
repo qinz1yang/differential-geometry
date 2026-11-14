@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Curvature.QuadraticTensor
 
 @[expose] public section
 
+
+open DifferentialGeometry.Geometry.Curvature
+
 set_option autoImplicit false
 
 noncomputable section
@@ -123,10 +126,10 @@ theorem curvatureOperatorReactionEndomorphism3_traceNormalizedCurvatureEndomorph
       let c := (bivectorIndex3 i).2
       let d := (bivectorIndex3 j).2
       let e := (bivectorIndex3 j).1
-      4 * ((-DifferentialGeometry.RicciFlow.bComp delta3 R a c d e) -
-        (-DifferentialGeometry.RicciFlow.bComp delta3 R a c e d) +
-        (-DifferentialGeometry.RicciFlow.bComp delta3 R a d c e) -
-        (-DifferentialGeometry.RicciFlow.bComp delta3 R a e c d)) := by
+      4 * ((-DifferentialGeometry.Geometry.Curvature.bComp delta3 R a c d e) -
+        (-DifferentialGeometry.Geometry.Curvature.bComp delta3 R a c e d) +
+        (-DifferentialGeometry.Geometry.Curvature.bComp delta3 R a d c e) -
+        (-DifferentialGeometry.Geometry.Curvature.bComp delta3 R a e c d)) := by
   let R := fun a c d e : Fin 3 => T ![b a, b c, b d, b e]
   have hR : AlgebraicCurvatureSymmetries3 R := by
     refine ⟨?_, ?_, ?_⟩
@@ -159,10 +162,10 @@ private theorem inner_reaction_curvatureBivectorBasis
       let c := (bivectorIndex3 i).2
       let d := (bivectorIndex3 j).1
       let e := (bivectorIndex3 j).2
-      4 * (DifferentialGeometry.RicciFlow.bComp delta3 R a c d e -
-        DifferentialGeometry.RicciFlow.bComp delta3 R a c e d +
-        DifferentialGeometry.RicciFlow.bComp delta3 R a d c e -
-        DifferentialGeometry.RicciFlow.bComp delta3 R a e c d) := by
+      4 * (DifferentialGeometry.Geometry.Curvature.bComp delta3 R a c d e -
+        DifferentialGeometry.Geometry.Curvature.bComp delta3 R a c e d +
+        DifferentialGeometry.Geometry.Curvature.bComp delta3 R a d c e -
+        DifferentialGeometry.Geometry.Curvature.bComp delta3 R a e c d) := by
   have h := curvatureOperatorReactionEndomorphism3_traceNormalizedCurvatureEndomorphism_apply_eq_negative_b_comp
     b T hT i j
   rw [LinearMap.toMatrix_apply, OrthonormalBasis.coe_toBasis_repr_apply,
@@ -219,19 +222,19 @@ theorem endomorphismTensor_curvatureOperatorReactionEndomorphism3_basis
           (exteriorPower.traceNormalizedCurvatureEndomorphism T hT).toLinearMap).toContinuousLinearMap
         ![b a, b c, b d, b e] =
       let R := fun a c d e : Fin 3 => T ![b a, b c, b d, b e]
-      4 * (DifferentialGeometry.RicciFlow.bComp delta3 R a c d e -
-        DifferentialGeometry.RicciFlow.bComp delta3 R a c e d +
-        DifferentialGeometry.RicciFlow.bComp delta3 R a d c e -
-        DifferentialGeometry.RicciFlow.bComp delta3 R a e c d) := by
+      4 * (DifferentialGeometry.Geometry.Curvature.bComp delta3 R a c d e -
+        DifferentialGeometry.Geometry.Curvature.bComp delta3 R a c e d +
+        DifferentialGeometry.Geometry.Curvature.bComp delta3 R a d c e -
+        DifferentialGeometry.Geometry.Curvature.bComp delta3 R a e c d) := by
   let R := fun a c d e : Fin 3 => T ![b a, b c, b d, b e]
-  have hR : DifferentialGeometry.RicciFlow.Rm04Symm R :=
+  have hR : DifferentialGeometry.Geometry.Curvature.Rm04Symm R :=
     ⟨fun a c d e => hT.anti_first _ _ _ _, fun a c d e => hT.anti_last _ _ _ _,
       fun a c d e => hT.pair_swap _ _ _ _, fun a c d e => hT.bianchi _ _ _ _⟩
-  let B := DifferentialGeometry.RicciFlow.bComp delta3 R
+  let B := DifferentialGeometry.Geometry.Curvature.bComp delta3 R
   have hswap (a c d e : Fin 3) : B a c d e = B c a e d :=
-    DifferentialGeometry.RicciFlow.bComp_swap delta3 hR a c d e
+    DifferentialGeometry.Geometry.Curvature.bComp_swap delta3 hR a c d e
   have hpair (a c d e : Fin 3) : B a c d e = B d e a c := by
-    simp [B, DifferentialGeometry.RicciFlow.bComp, delta3, mul_comm]
+    simp [B, DifferentialGeometry.Geometry.Curvature.bComp, delta3, mul_comm]
   let Q := fun a c d e => 4 * (B a c d e - B a c e d + B a d c e - B a e c d)
   have hQ1 (a c d e : Fin 3) : Q a c d e = -Q c a d e := by
     dsimp only [Q]
@@ -281,8 +284,8 @@ theorem endomorphismTensor_curvatureOperatorReactionEndomorphism3_eq_curvatureQu
   rw [endomorphismTensor_curvatureOperatorReactionEndomorphism3_basis,
     curvatureQuadraticReaction_apply]
   have hB (a c d e : Fin 3) : curvatureQuadraticContraction b T ![b a, b c, b d, b e] =
-      -DifferentialGeometry.RicciFlow.bComp delta3 (fun a c d e => T ![b a, b c, b d, b e]) a c d e := by
-    simp [curvatureQuadraticContraction_apply, DifferentialGeometry.RicciFlow.bComp, delta3]
+      -DifferentialGeometry.Geometry.Curvature.bComp delta3 (fun a c d e => T ![b a, b c, b d, b e]) a c d e := by
+    simp [curvatureQuadraticContraction_apply, DifferentialGeometry.Geometry.Curvature.bComp, delta3]
   dsimp only
   rw [hB, hB, hB, hB]
   ring
@@ -370,7 +373,6 @@ end DifferentialGeometry.Geometry.Curvature.DimensionThree
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Bundle
-open DifferentialGeometry.RicciFlow
 open Tensor0SBundle
 open scoped Manifold ContDiff BigOperators RealInnerProductSpace
 

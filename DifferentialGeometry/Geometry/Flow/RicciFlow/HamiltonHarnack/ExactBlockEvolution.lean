@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Geometry.Connection
+
 set_option autoImplicit false
 
 noncomputable section

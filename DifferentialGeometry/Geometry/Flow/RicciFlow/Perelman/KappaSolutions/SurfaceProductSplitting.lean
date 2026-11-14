@@ -5,6 +5,10 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.Basepoint
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.TerminalSurfaceProduct
+
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+
 set_option autoImplicit false
 noncomputable section
 open scoped _root_.Manifold ContDiff

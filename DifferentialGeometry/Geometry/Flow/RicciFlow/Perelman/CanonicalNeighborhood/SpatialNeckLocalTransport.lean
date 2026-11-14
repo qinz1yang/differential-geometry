@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
 set_option autoImplicit false
 noncomputable section
 open Set
@@ -19,7 +21,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
@@ -275,7 +276,7 @@ private theorem eventually_scalar_normalized_forward_comparison
     change delta * (8 * q * B) ≤ eps at h
     nlinarith
   have hnear : ∀ᶠ k in atTop, |c k - q| < eta := by
-    have ht := KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical p
+    have ht := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical p
     simpa only [Real.dist_eq] using (Metric.tendsto_nhds.mp ht) eta heta
   filter_upwards [C.eventually_map_metric_approximation hcanonical K hK order hd hd1,
     hnear] with k hk hck

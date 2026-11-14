@@ -72,7 +72,7 @@ theorem mem_curvatureOperatorImageAnnihilatorAt_of_ricciTensor_self_eq_zero_aux
     rw [MetricFiberData.toCore_inner D]
     change g.inner x (ob i) (riemannOp (leviCivitaConnection g) x (ob i) v v) = _
     rw [g.symm]
-    exact (DifferentialGeometry.RicciFlow.metricRm04At_inner g x (ob i) v v (ob i)).symm
+    exact (DifferentialGeometry.Geometry.Curvature.metricRm04At_inner g x (ob i) v v (ob i)).symm
   have hsec (i) : 0 ≤ R (ob i) v v (ob i) := by
     have h := mem_algebraicCurvatureOperatorNonnegativeCone.mp hR 1
       (fun _ => 1) (fun _ => ob i) (fun _ => v)

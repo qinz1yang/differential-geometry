@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageScalarR
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
 set_option autoImplicit false
 
 noncomputable section
@@ -185,7 +187,7 @@ theorem exists_stage_escape_scalar_ray
       hrad hell hradlim helllim (fun n y hy => htarget n
         (show riemannianEDistOf _ _ _ ≤ _ from hy.le)) hlower (by
         intro K hK D hD
-        obtain ⟨N, hN⟩ := Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
+        obtain ⟨N, hN⟩ := DifferentialGeometry.CheegerGromovCompactness.exists_pointed_full_ambient_quadratic_control
           M (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith)
         filter_upwards [eventually_ge_atTop N] with n hn
         intro x hx v

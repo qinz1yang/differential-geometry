@@ -202,7 +202,7 @@ theorem sqrt_normSq0S_add_le [FiniteDimensional Real E]
     normSq0S_identity_eq_sum_sq (I := I) gRef x s basis hinv,
     normSq0S_identity_eq_sum_sq (I := I) gRef x s basis hinv]
   simp only [component0S_add]
-  exact DifferentialGeometry.RicciFlow.compL2_add_le
+  exact DifferentialGeometry.Geometry.Connection.compL2_add_le
     (component0S (I := I) basis u) (component0S (I := I) basis v)
 
 omit [Module.Finite ℝ E] in

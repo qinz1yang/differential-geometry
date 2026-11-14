@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecove
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Pullback
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -18,7 +20,6 @@ open _root_.Bundle
 open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.RicciFlow.Pullback
 
 theorem ricci_flow_short_time_existence
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

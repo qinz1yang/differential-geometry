@@ -7,6 +7,8 @@ import all DifferentialGeometry.Geometry.Metric.CovariantTimeDerivative
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Connection
+
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle

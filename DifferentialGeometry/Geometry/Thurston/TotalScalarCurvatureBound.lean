@@ -6,14 +6,13 @@ public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 
+
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 open MeasureTheory Filter Topology Set
 open scoped Manifold ContDiff ENNReal

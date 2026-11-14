@@ -87,7 +87,7 @@ theorem volume_image_le_of_quadratic_bound
     _ = riemannianVolumeMeasure (I := I) (M := U) gP B := hpres.symm
     _ ≤ ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
         riemannianVolumeMeasure (I := I) (M := U) gU B :=
-      DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on gU gP hB hQ hcomp
+      DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_le_on gU gP hB hQ hcomp
     _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
         riemannianVolumeMeasure (I := I) (M := M) g A := by
       rw [DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_restrictOpen_apply, hvalB]

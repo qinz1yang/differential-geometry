@@ -6,6 +6,8 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighb
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 open DifferentialGeometry.Geometry.Metric (exists_diagonal_quotient_ball_slab_sandwich)
 
 set_option autoImplicit false
@@ -18,7 +20,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
 open Surgery.Topology
 open KappaSolutions
 

@@ -9,11 +9,13 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.
 
 noncomputable section
 
+
+open DifferentialGeometry.Analysis.Spectral
+
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff RealInnerProductSpace BigOperators
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeo
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Measure
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
 open DifferentialGeometry.Geometry
@@ -84,9 +86,9 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy
     let V := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension metricTerm z) -
+      (∫ z in Metric.closedBall (0 : ℂ) 1, DifferentialGeometry.Geometry.Measure.diskExtension metricTerm z) -
         u.boundaryFlux (W.family.metric t₀) V
-    IntegrableOn (diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
+    IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryFluxDensity (W.family.metric t₀) V) volume 0 1 ∧
       (∀ t ∈ Icc a b,
         loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t ≤
@@ -116,13 +118,13 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy
     ((W.smooth.coeff (u.map z) (u.differential z Complex.I) (u.differential z Complex.I)).contDiffAt
       hreg).differentiableAt (by simp)
   have hdensInt : (∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity W.family.metric T t₀) z) =
+        DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric T t₀) z) =
       ∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z := by
+        DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z := by
     refine setIntegral_congr_fun measurableSet_closedBall (fun z hz => ?_)
-    rw [show diskExtension (u.metricVariationDensity W.family.metric T t₀) z =
+    rw [show DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric T t₀) z =
         u.metricVariationDensity W.family.metric T t₀ ⟨z, hz⟩ from dite_eq_left hz,
-      show diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z =
+      show DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z =
         u.metricVariationDensity W.family.metric (Icc a b) t₀ ⟨z, hz⟩ from dite_eq_left hz]
     simp only [SmoothDisk.metricVariationDensity]
     split_ifs with hpos
@@ -151,12 +153,12 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_of_openIsotopy
     exact hFluxT
   have hderivIcc : HasDerivWithinAt (u.transportedArea W.family.metric Phi)
       ((1 / 2 : ℝ) * (∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z) -
+        DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z) -
         u.boundaryFlux (W.family.metric t₀) (u.isotopyVelocity Phi (Icc a b) t₀ hid))
       (Icc a b) t₀ := by
     have hb : HasDerivWithinAt (u.transportedArea W.family.metric Phi)
         ((1 / 2 : ℝ) * (∫ z in Metric.closedBall (0 : ℂ) 1,
-          diskExtension (u.metricVariationDensity W.family.metric T t₀) z) -
+          DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric T t₀) z) -
           u.boundaryFlux (W.family.metric t₀) (u.isotopyVelocity Phi T t₀ hid))
         (Icc a b) t₀ :=
       hDerivT.hasDerivWithinAt (s := Icc a b)
@@ -197,9 +199,9 @@ theorem rfs_plateau_upper_comparison_of_minimizingSmoothDisk_of_density
     let V := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension metricTerm z) -
+      (∫ z in Metric.closedBall (0 : ℂ) 1, DifferentialGeometry.Geometry.Measure.diskExtension metricTerm z) -
         u.boundaryFlux (W.family.metric t₀) V
-    IntegrableOn (diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
+    IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryFluxDensity (W.family.metric t₀) V) volume 0 1 ∧
       (∀ t ∈ Icc a b,
         loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t ≤
@@ -252,9 +254,9 @@ theorem rfs_plateau_upper_comparison_of_minimizingSmoothDisk_of_density_of_openI
     let V := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension metricTerm z) -
+      (∫ z in Metric.closedBall (0 : ℂ) 1, DifferentialGeometry.Geometry.Measure.diskExtension metricTerm z) -
         u.boundaryFlux (W.family.metric t₀) V
-    IntegrableOn (diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
+    IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryFluxDensity (W.family.metric t₀) V) volume 0 1 ∧
       (∀ t ∈ Icc a b,
         loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t ≤
@@ -319,9 +321,9 @@ theorem rfs_plateau_upper_comparison
     let V := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension metricTerm z) -
+      (∫ z in Metric.closedBall (0 : ℂ) 1, DifferentialGeometry.Geometry.Measure.diskExtension metricTerm z) -
         u.boundaryFlux (W.family.metric t₀) V
-    IntegrableOn (diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
+    IntegrableOn (DifferentialGeometry.Geometry.Measure.diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryFluxDensity (W.family.metric t₀) V) volume 0 1 ∧
       (∀ t ∈ Icc a b,
         loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t ≤

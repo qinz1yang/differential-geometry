@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Integration.L2.Tensor.SlotPermutatio
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.TensorMetric (
   coframeS coframeS_zero_eq_unitZeroSec fiberNormSqComponent riemannianFiberNormSq
   riemannianFiberNormSq_sub_le tensorInnerPointwise tensorInnerPointwise_eq_sum_componentS_mul)
@@ -14,7 +16,7 @@ open DifferentialGeometry.TensorMetric (
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 

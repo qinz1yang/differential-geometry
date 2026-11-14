@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.F.Variation.T
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Integration
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 

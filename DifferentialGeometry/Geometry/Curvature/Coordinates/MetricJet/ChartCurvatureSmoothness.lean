@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 
 @[expose] public section
 
+
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold DifferentialGeometry
@@ -68,7 +69,6 @@ private theorem gramPi_static (t : ℝ) (x₀ : M) :
 
 end DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.Geometry.Curvature
 

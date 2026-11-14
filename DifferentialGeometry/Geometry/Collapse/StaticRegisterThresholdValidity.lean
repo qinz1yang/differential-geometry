@@ -6,6 +6,8 @@ import all Mathlib.Geometry.Manifold.Submersion
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -14,7 +16,7 @@ open Set Metric Filter Bundle Function
 open DifferentialGeometry DifferentialGeometry.Analysis DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Analysis.Calculus
 open scoped BigOperators NNReal ContDiff Manifold Topology ENNReal
 

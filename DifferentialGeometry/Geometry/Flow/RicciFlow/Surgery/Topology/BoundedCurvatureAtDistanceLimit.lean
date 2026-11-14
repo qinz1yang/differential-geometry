@@ -395,7 +395,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_slab_
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hcanonicalDomain, hradial, hcompact, hcapture,
       hmetric⟩ := hconv
   have hscalarOne : metricScalarAt P.metric P.basepoint = 1 :=
-    Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n
         exact endpoint_normalized_scalar_eq_one (A (ind (f n))) (x (ind (f n)))

@@ -39,6 +39,8 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
 set_option autoImplicit false
 noncomputable section
 
@@ -49,8 +51,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Filter _root_.Bundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.RicciFlow.Perelman
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {δ : ℕ → ℝ}
@@ -107,7 +107,7 @@ private theorem curvatureOperator_nonnegative_of_neck_metric_limits
     obtain ⟨k, hk⟩ := hconv n K hK p η hη
     exact ⟨k, fun i hi => hk i hi t ht⟩
   have hconeU :=
-    FiniteHorn.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching
+    DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_reference
       (fun i => (S n (j i)).base.metric t)
       ((G t).restrictOpen U) (roundCylinderMetric.restrictOpen U)
       hconvU hPhi (fun i => Q (j i + N n)) hqj hjq hpinchj ⟨x, hxn⟩

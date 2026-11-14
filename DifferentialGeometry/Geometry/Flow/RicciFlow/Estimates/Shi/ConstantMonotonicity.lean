@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Laplaci
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -53,7 +55,7 @@ private theorem sqrt_max_one_le (x : Real) :
 
 theorem polynomialAbsorptionBound_mono {a a' b b' c e e' : Real} (hc : 0 < c)
     (ha : a ≤ a') (hb : b ≤ b') (he : e ≤ e') :
-    polynomialAbsorptionBound a b c e ≤ polynomialAbsorptionBound a' b' c e' := by
+    DifferentialGeometry.Analysis.Parabolic.polynomialAbsorptionBound a b c e ≤ DifferentialGeometry.Analysis.Parabolic.polynomialAbsorptionBound a' b' c e' := by
   have hmono : ∀ u v : Real, u ≤ v → 4 * u / c ≤ 4 * v / c := by
     intro u v huv
     exact div_le_div_right_of_nonneg (by linarith) hc.le
@@ -63,7 +65,7 @@ theorem polynomialAbsorptionBound_mono {a a' b b' c e e' : Real} (hc : 0 < c)
       (max_le_max (hmono a a' ha) (max_le_max (hmono b b' hb) (hmono e e' he)))
   have h0 : (0 : Real) ≤ max 1 (max (4 * a / c) (max (4 * b / c) (4 * e / c))) :=
     le_trans zero_le_one (le_max_left _ _)
-  unfold polynomialAbsorptionBound
+  unfold DifferentialGeometry.Analysis.Parabolic.polynomialAbsorptionBound
   rw [pow_two, pow_two]
   exact mul_self_le_mul_self h0 hinner
 
@@ -291,7 +293,7 @@ private theorem shiHigherStepBound_eq_max (d m : ℕ) {T A e : Real}
     field_simp
   have hnum : (4 : Real) * (3 * e * T) = 12 * (e * T) := by ring
   have hzero : (4 : Real) * 0 = 0 := by ring
-  unfold shiHigherStepBound bernsteinMaximumBound polynomialAbsorptionBound shiHigherShift
+  unfold shiHigherStepBound bernsteinMaximumBound DifferentialGeometry.Analysis.Parabolic.polynomialAbsorptionBound shiHigherShift
   rw [hzero, hnum]
   simp only [hdiv]
   rw [max_mul_right_of_nonneg hz.le, zero_mul,

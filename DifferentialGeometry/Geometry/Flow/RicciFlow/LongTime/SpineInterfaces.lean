@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.Sequences.SeedGuardRegime
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 set_option autoImplicit false
 
 noncomputable section
@@ -76,7 +78,6 @@ theorem guard_or_native_of_tendsto {nr : ℝ → ℝ} {t r : ℕ → ℝ}
 
 section Hsec
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 end Hsec
 

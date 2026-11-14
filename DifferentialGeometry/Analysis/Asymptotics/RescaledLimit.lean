@@ -8,6 +8,8 @@ public import DifferentialGeometry.Analysis.Asymptotics.LogarithmicGrowth
 
 @[expose] public section
 
+
+
 set_option autoImplicit false
 
 open Filter Topology

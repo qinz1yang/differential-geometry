@@ -206,8 +206,8 @@ theorem tracefree_ricci_decay_at_zero_of_smooth_cgh
     have hric := L.cgh.ricciNorm_converges 0 h0 x
     simpa only [
       DifferentialGeometry.RicciFlow.traceFreeRicciNormSq,
-      DifferentialGeometry.RicciFlow.traceFreeRicciNormSqOf,
-      DifferentialGeometry.RicciFlow.traceFreeRicciNormSqAtOf] using
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.traceFreeRicciNormSqOf,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.traceFreeRicciNormSqAtOf] using
       hric.sub ((hsc.pow 2).div_const 3)
   have hdecay :=
     hamilton_rescaled_pinching_error_tendsto_zero (I := I) h0omega P hD Q hsel L
@@ -249,7 +249,7 @@ theorem tracefree_ricci_decay_at_zero_of_smooth_cgh
                 (L.sourceToOrig i (L.cgh.spatial.maps.map k x)) := by
           simp only [
             DifferentialGeometry.RicciFlow.traceFreeRicciNormSq,
-            DifferentialGeometry.RicciFlow.traceFreeRicciNormSqOf,
+            DifferentialGeometry.Geometry.Curvature.DimensionThree.traceFreeRicciNormSqOf,
             DifferentialGeometry.RicciFlow.ricciNorm,
             DifferentialGeometry.RicciFlow.SolutionOn.scalar,
             DifferentialGeometry.RicciFlow.SolutionOn.ricci,

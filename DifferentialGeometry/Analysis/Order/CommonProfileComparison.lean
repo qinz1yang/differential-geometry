@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Order.CommonProfileDecay
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Order
+
 set_option autoImplicit false
 
 open Filter Set

@@ -49,7 +49,7 @@ private theorem comparisonAngle_shorten_first_local
   let F : ℝ → ℝ := fun s => s ^ 2 + b ^ 2 -
     (riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm o u s)
       (intrinsicGeodesic (I := I) g hEnorm o v b)).toReal ^ 2
-  have hbase := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.convexOn_sq_sub_sq_of_sectional_nonnegative_on_minimizing_lenses (I := I)
+  have hbase := DifferentialGeometry.Geometry.Comparison.convexOn_sq_sub_sq_of_sectional_nonnegative_on_minimizing_lenses (I := I)
     g hEnorm (intrinsicGeodesic (I := I) g hEnorm o v b) o u hu
     (convex_Icc 0 a2) hsec
   have hF : ConvexOn ℝ (Icc 0 a2) F := by

@@ -98,7 +98,7 @@ theorem exists_fineCapRealization_of_canonicalInsertion (fixed : StaticCapScaffo
   have hδm : δ ≤ ((m' : ℝ) + 1)⁻¹ := hδ.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hmk : m' ≤ k := le_order_of_delta_le hδ0 hδm hk
   obtain ⟨hAB', hfit, hclose⟩ := hwin δ hδ0 hδw'
-  have htip := StandardCap.collapseTip_mem_buffer fixed.collar_pos hδ0 hδt
+  have htip := DifferentialGeometry.Geometry.Neck.StandardCap.collapseTip_mem_buffer fixed.collar_pos hδ0 hδt
   have hc := hclose k hmk E.terminal.metric x₀ d.oriented
   let w := StandardCap.canonicalStaticInsertionWitness d fixed.collarLength fixed.collar_pos D'
     hD'pos m' ε' hAB' hfit htip hc

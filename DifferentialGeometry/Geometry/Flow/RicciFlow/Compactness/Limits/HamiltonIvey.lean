@@ -8,6 +8,8 @@ public import DifferentialGeometry.Analysis.Asymptotics.RescaledLimit
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Asymptotics
+
 set_option autoImplicit false
 
 noncomputable section

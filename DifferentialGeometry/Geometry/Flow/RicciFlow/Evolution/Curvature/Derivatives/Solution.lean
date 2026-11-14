@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.D
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Heat
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false

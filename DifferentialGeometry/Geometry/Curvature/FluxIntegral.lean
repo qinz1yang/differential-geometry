@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryM
 
 @[expose] public section
 
+open DifferentialGeometry.Geometry.Curvature
+
 set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory

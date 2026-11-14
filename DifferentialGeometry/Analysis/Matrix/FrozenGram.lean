@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Matrix.UniformEllipticInverse
 
 @[expose] public section
 
+
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 

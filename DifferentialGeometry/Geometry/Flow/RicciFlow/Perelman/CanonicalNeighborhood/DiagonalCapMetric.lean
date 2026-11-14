@@ -12,6 +12,8 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonal
 
 @[expose] public section
 
+open DifferentialGeometry.CheegerGromovCompactness
+
 set_option autoImplicit false
 
 noncomputable section
@@ -22,7 +24,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
 open Surgery.Topology
 open KappaSolutions
 

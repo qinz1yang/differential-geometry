@@ -331,7 +331,7 @@ theorem exists_terminal_pointed_convergence_of_not_boundedAtDistance
       obtain ⟨N, hN⟩ := hmetrics eta heta
       filter_upwards [eventually_ge_atTop N] with k hk
       exact fun x hx v => (hN k hk x hx v).2
-  · apply KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains C.metrics hcanonical
+  · apply DifferentialGeometry.CheegerGromovCompactness.pointedScalar_base_eq_of_metricCG_canonical_domains C.metrics hcanonical
     intro k
     exact X.base_one (f (g k))
   · apply sectional_nonnegative_of_pointed_admissible_pinching C.metrics hcanonical hPhi

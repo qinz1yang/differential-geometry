@@ -7,6 +7,8 @@ public import DifferentialGeometry.Topology.FiniteSubdivision
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 set_option autoImplicit false
 
 noncomputable section

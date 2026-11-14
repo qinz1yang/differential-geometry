@@ -60,7 +60,7 @@ theorem exists_eventually_spatialNeck_scalar_upper_bound :
   obtain ⟨hK, k0, hk0⟩ := DifferentialGeometry.Geometry.Metric.Convergence.exists_pointed_inverse_capture_at C hreference
     hcomplete L.basepoint hrho (show (0 : ℝ) < 1 by norm_num)
   let K := riemannianClosedBallOf L.metric L.basepoint ((1 + 1) * rho)
-  obtain ⟨k1, hk1⟩ := KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
+  obtain ⟨k1, hk1⟩ := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains
     C hcanonical K hK 1 zero_lt_one
   filter_upwards [eventually_spatialNeck_inverse_transport_of_mem_closedBall
     C hcanonical hcomplete ha hsmall rho hrho, eventually_ge_atTop k0,
@@ -167,7 +167,7 @@ theorem metricScalarAt_le_of_eventually_comparable_spatialNeck
       rwa [← ENNReal.ofReal_add hrho.le hr] at htri
     exact hcompare.trans (mul_le_mul_of_nonneg_left (hb v hvball neck) hC)
   exact (le_of_tendsto
-    (KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+    (DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
       conv hcanonical x) hsource).trans (le_max_right _ _)
 
 theorem NormalizedSequence.metricScalarAt_le_of_eventually_canonicalWitness_neck_center
@@ -208,7 +208,7 @@ theorem NormalizedSequence.metricScalarAt_le_of_eventually_canonicalWitness_neck
       (by norm_num : (1 : ℝ) < 2).trans ((le_max_right A 2).trans_lt hx)
     have hscalar : ∀ᶠ i in atTop,
         1 < (X.term (P.subseq i)).S.scalar 0 (P.maps.map i x) :=
-      (KappaSolutions.pointedScalar_tendsto_of_metricCG_canonical_domains
+      (DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains
         P.convergence.metrics hcanonical x).eventually (Ioi_mem_nhds hOne)
     filter_upwards [hcenters x hAx, hscalar] with i hi hQ
     obtain ⟨beta, W, v, hv, ⟨neck⟩⟩ := hi

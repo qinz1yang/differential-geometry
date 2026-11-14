@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Calculus.Estimates.Barrier
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Parabolic
+
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

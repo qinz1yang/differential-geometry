@@ -14,10 +14,11 @@ public import Mathlib.Topology.Algebra.ProperAction.Basic
 
 @[expose] public section
 
+open DifferentialGeometry.RicciFlow
+
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.RicciFlow
 open Bundle Set
 open scoped Manifold ContDiff
 

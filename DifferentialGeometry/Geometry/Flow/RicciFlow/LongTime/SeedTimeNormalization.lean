@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Calculus.SeedTimeArithmetic
 
 @[expose] public section
 
+open DifferentialGeometry.Analysis.Calculus
+
 set_option autoImplicit false
 
 noncomputable section

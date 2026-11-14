@@ -1690,7 +1690,7 @@ theorem hasDerivWithinAt_chartChristoffelContraction_metricFamily_joint
   rw [hfuneq]
   refine hsum.congr_deriv ?_
   rw [chartChristoffelContraction_def, chartChristoffelContraction_def,
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.chartChristoffelContraction_fderiv_apply
+    DifferentialGeometry.Geometry.Curvature.chartChristoffelContraction_fderiv_apply
       (I := I) (g t) β (y t) hy₀' (P t) (Q t) y']
   rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
@@ -2015,7 +2015,7 @@ theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
   have hRint' : Sc x ∈ interior (extChartAt I β).target := hRint
   have hcurv := DifferentialGeometry.Geometry.Riemannian.Variation.CurvatureCoordinateExpansion.curvPart_eq_chartRiemannCLM
     (I := I) (B.family.metric t) β (Uc x) (deriv Sc x) (Yc x)
-  have hfd1 := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.chartChristoffelContraction_fderiv_apply
+  have hfd1 := DifferentialGeometry.Geometry.Curvature.chartChristoffelContraction_fderiv_apply
     (I := I) (B.family.metric t) β (Sc x) hRint' (deriv Sc x) (Yc x) (Uc x)
   have hScself : Sc x = extChartAt I β β := rfl
   have hA2short : A2' =
