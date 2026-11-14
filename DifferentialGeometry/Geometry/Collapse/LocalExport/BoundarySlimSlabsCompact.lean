@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
 public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelInputs
 
 @[expose] public section
 
@@ -24,37 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-
-section Centre
-
-variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
-  [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
-  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
-  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
-
-theorem SlimCentreOn.isCompact_closedSlab (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j)
-    {a : ℝ} (ha : a < 905 * 10 ^ 3 * Δ) :
-    IsCompact {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |c.coord x| ≤ a} := by
-  have hr := hρ j
-  have hS : {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |c.coord x| ≤ a} =
-      {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (10 ^ 6 * Δ) ∧
-        |c.coord x| ≤ a} := by
-    ext x
-    exact and_congr_left' (DifferentialGeometry.Geometry.Collapse.mem_ball_rescale_iff (m := mX) hr (k := (10 ^ 6 * Δ))).symm
-  rw [hS]
-  let Pk := c.zeroLevelChart
-  let iZ := c.instZ
-  let hMc : CompleteSpace X := ‹CompleteSpace X›
-  let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
-  let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-    radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-  exact Pk.isCompact_closedSlab ha
-
-end Centre
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
@@ -92,7 +62,7 @@ theorem BoundarySupplyCore.isCompact_slimSlabs (S : BoundarySupplyCore K A β β
     have h1 : (1000000 : ℝ) = 10 ^ 6 := by norm_num
     rw [h1, congrFun hη x]
   rw [hset]
-  exact (S.family.slim.centre j hj).isCompact_closedSlab (by nlinarith)
+  exact (S.family.slim.centre j hj).isCompact_slab (by nlinarith)
 
 theorem BoundarySupplyCore.isCompact_val_slimSlabs (S : BoundarySupplyCore K A β βd εN Λ w Δ
     σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM) (hΔ : 0 < Δ) :

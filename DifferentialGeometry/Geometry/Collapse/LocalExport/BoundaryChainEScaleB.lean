@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 public import DifferentialGeometry.Analysis.Calculus.LinearBlend
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDerivativeBounds
 
 @[expose] public section
 
@@ -426,12 +427,12 @@ namespace BoundaryStageChain
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (Collapse.actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   (C : BoundaryStageChain DP.toBoundaryAugmentedData Kj Ξ Sg eg c cw bcut bder κ)
 
 theorem scale_eq_blend :
-    C.scale = (fun z => S.scaleMarker z + (actualSlots S).cutoff 0 z *
+    C.scale = (fun z => S.scaleMarker z + (Collapse.actualSlots S).cutoff 0 z *
       (S.scaleMarker ((C.slot 0).map z) - S.scaleMarker z)) ∘ S.boundaryOriginalMap := by
   funext p
   rw [Function.comp_apply, C.scale_eq_g₁, C.g₁_apply_of_augmentedPlane,
@@ -439,8 +440,8 @@ theorem scale_eq_blend :
 
 theorem scaleBlend_eq_of_notMem
     {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
-    (hy : y ∉ tsupport ((actualSlots S).cutoff 0)) :
-    (fun z => S.scaleMarker z + (actualSlots S).cutoff 0 z *
+    (hy : y ∉ tsupport ((Collapse.actualSlots S).cutoff 0)) :
+    (fun z => S.scaleMarker z + (Collapse.actualSlots S).cutoff 0 z *
       (S.scaleMarker ((C.slot 0).map z) - S.scaleMarker z)) =ᶠ[𝓝 y]
       S.scaleMarker := by
   filter_upwards [(isClosed_tsupport _).isOpen_compl.mem_nhds hy] with z hz
@@ -473,12 +474,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
-include C in
-theorem mdifferentiableAt_boundaryOriginalMap (p : W.Carrier) :
-    MDifferentiableAt W.model 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
-      S.boundaryOriginalMap p :=
-  ((C.stage_smooth 0) p).mdifferentiableAt (by simp)
-
 theorem scale_error_lt_of_mem_tsupport {p : W.Carrier}
     (hy : S.boundaryOriginalMap p ∈ tsupport ((actualSlots S).cutoff 0)) :
     DifferentiableAt ℝ (fun z => S.scaleMarker z + (actualSlots S).cutoff 0 z *
@@ -495,7 +490,7 @@ theorem scale_error_lt_of_mem_tsupport {p : W.Carrier}
   have hcw : 0 ≤ cw 0 := (hN.1 0).2.2.2.2.2
   have hbder := C.bder_nonneg p
   have hbcut := C.bcut_nonneg p
-  have hF := C.mdifferentiableAt_boundaryOriginalMap p
+  have hF := C.mdifferentiableAt_original p
   obtain ⟨q, rfl, j, hj, hd, hη⟩ := C.toChain.cutoff_bindings.1.2.2.2.1 p hy
   obtain ⟨hda, hval, hder⟩ := scale_smv_zero DP hΛ hΔ1 hΛΔ hV hβ1 hb (C.toChain.slot 0)
     hΞ0 hsg hsgΞ hcw ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ q hd hη
@@ -552,7 +547,7 @@ theorem scale_eq_rho_of_not_mem_tsupport {p : W.Carrier}
   have hΛ : 0 ≤ Λ := C.std.1
   have hev := C.toChain.scaleBlend_eq_of_notMem hy
   have hφd := S.scaleMarker.differentiableAt.congr_of_eventuallyEq hev
-  have hF := C.mdifferentiableAt_boundaryOriginalMap p
+  have hF := C.mdifferentiableAt_original p
   have hs := C.toChain.scale_eq_blend
   refine ⟨hφd, ?_, fun v => ?_⟩
   · rw [hs, Function.comp_apply, hev.eq_of_nhds, S.scaleMarker_boundaryOriginalMap]
@@ -575,7 +570,7 @@ theorem scaleBlend_bounds :
   have h100 := oneHundred_le_scaleBlendCoefficient (C.bder_nonneg p₀) (C.bcut_nonneg p₀)
     (div_nonneg hcw hsg.le)
   refine ⟨h100, fun p => ?_⟩
-  have hF := C.mdifferentiableAt_boundaryOriginalMap p
+  have hF := C.mdifferentiableAt_original p
   have hs := C.toChain.scale_eq_blend
   have hρ := S.rho_pos p
   have hΛρ : 0 ≤ Λ * S.rho p := mul_nonneg hΛ hρ.le

@@ -207,9 +207,4 @@ theorem CuspEmbedding.isOpen_image {W : CompactCarrier.{u}}
       rintro _ ⟨q, hq, rfl⟩
       exact ⟨q, hq.1, rfl⟩)
 
-theorem CuspEmbedding.isOpen_image_cuspDomain {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
-    (e : CuspEmbedding W g K δ X) : IsOpen (e.toFun '' cuspDomain) :=
-  e.isOpen_image isOpen_cuspDomain subset_rfl
-
 end DifferentialGeometry.Geometry.Collapse

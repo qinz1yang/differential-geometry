@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeUnitLower
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBufferSupply
 
 @[expose] public section
 
@@ -58,13 +59,6 @@ theorem norm_edgeKappa_le (j : S.EdgeIdx) : ‖S.edgeKappa j‖ ≤ (S.rho j.1)�
       ≤ (S.rho j.1)⁻¹ * 1 := mul_le_mul_of_nonneg_left h1 (inv_pos.mpr hr).le
     _ = (S.rho j.1)⁻¹ := mul_one _
 
-theorem edgeEta_eq_coord_fun (j : S.EdgeIdx) :
-    S.edgeEta j.1 =
-      (letI := inducedMetricSpace S.completion.metric
-       letI := S.completion.complete
-       S.family.edgeB.coord j.1) :=
-  funext (S.edgeEta_eq_coord j)
-
 theorem edge_plateau_mem_nhds (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 100 * Δ * S.rho j.1)
@@ -77,7 +71,7 @@ theorem edge_plateau_mem_nhds (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hball : ball j.1 (100 * Δ * S.rho j.1) ∈ 𝓝 q := isOpen_ball.mem_nhds hq
   have hcont : ContinuousAt (S.edgeEta j.1) q := by
-    rw [S.edgeEta_eq_coord_fun j]
+    rw [S.edgeEta_fun_eq j]
     exact (S.family.edgeB.contMDiffOn_coord hj).continuousOn.continuousAt hball
   have hpre : S.edgeEta j.1 ⁻¹' {t | |t| < 6 * Δ} ∈ 𝓝 q :=
     hcont.preimage_mem_nhds ((isOpen_lt continuous_abs continuous_const).mem_nhds hη)
@@ -171,7 +165,7 @@ theorem edge_unit_lower (hΔ1 : 1 ≤ Δ) (hb0 : 0 < b) (hb : b ≤ 1 / (1000 * 
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   obtain ⟨u, hu1, hu2⟩ := S.family.edgeB.unit_lower hΔ1 hb0 hb hj (mem_ball.mpr hq)
   refine ⟨u, hu1, ?_⟩
-  rw [S.edgeEta_eq_coord_fun j]
+  rw [S.edgeEta_fun_eq j]
   exact hu2
 
 end BoundarySupplyCore

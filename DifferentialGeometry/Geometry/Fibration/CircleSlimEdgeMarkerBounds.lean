@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
 
 @[expose] public section
 
@@ -35,14 +36,6 @@ namespace StageChain
 variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-
-theorem small_scale_bound (C : StageChain P Kj Ξ Γ S eg c cw) : Λ * (1000000 * Δ) ≤ 1 / 4 := by
-  have hstd := by
-    rcases C with ⟨-, -, conditions, -⟩
-    exact conditions.std
-  obtain ⟨-, -, -, -, hLΛ, -⟩ := hstd
-  have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
-  linarith
 
 theorem segment_am0_param (C : StageChain P Kj Ξ Γ S eg c cw)
     (i : RetainedMarkerIndex P.toLocalChartFamily) :
@@ -79,7 +72,7 @@ theorem coordinate_lt_of_ratio_on_segment (C : StageChain P Kj Ξ Γ S eg c cw) 
   obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := hstd
   have hΔ0 : 0 < Δ := by linarith
   obtain ⟨hpos, hη⟩ := segment_localization P.toLocalChartFamilyQ P.zero hΔ hσs hσs1 hΛ
-    C.small_scale_bound C.E hc hℓ i (C.segment_am0_param i) C.stage_error_lt.2.2 p t ht hmark
+    C.small C.E hc hℓ i (C.segment_am0_param i) C.stage_error_lt.2.2 p t ht hmark
     hratio
   exact ⟨hpos, cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 i p hpos.ne', hη⟩
 

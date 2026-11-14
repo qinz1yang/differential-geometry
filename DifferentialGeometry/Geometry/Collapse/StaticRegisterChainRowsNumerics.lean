@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeBaseTotal
 public import DifferentialGeometry.Geometry.Fibration.EdgeHeightProperties
 public import DifferentialGeometry.Geometry.Fibration.EdgeDiskBundleSublevel
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
 
 @[expose] public section
 
@@ -30,47 +31,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 namespace ClosedStaticRegister
 
 variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
-
-private lemma qe_le_thousandth_of_theta_bounds_RNUM {q θ : ℝ}
-    (hq : q < θ ^ 2 / 10 ^ 8) (hθ : θ < 1 / 100) (hθ0 : 0 < θ) :
-    q ≤ 1 / 1000 := by
-  have hsq : θ ^ 2 / 10 ^ 8 ≤ 1 / 1000 := by
-    rw [div_le_iff₀ (by norm_num)]
-    nlinarith only [hθ, hθ0]
-  exact hq.le.trans hsq
-
-private lemma b_mul_le_of_scaled_cap_RNUM {b b' Δ : ℝ}
-    (hΔ : 0 < Δ) (hb : b < 1 / 10 ^ 5 * b')
-    (hb' : b' ≤ 1 / (10 ^ 6 * Δ)) : b * (1000 * Δ) ≤ 1 := by
-  have hb2 : b < 1 / 10 ^ 5 * (1 / (10 ^ 6 * Δ)) :=
-    hb.trans_le (mul_le_mul_of_nonneg_left hb' (by norm_num))
-  have e : 1 / 10 ^ 5 * (1 / (10 ^ 6 * Δ)) * (1000 * Δ) = 1 / 10 ^ 8 := by
-    field_simp [ne_of_gt hΔ]
-    norm_num
-  have h := mul_lt_mul_of_pos_right hb2 (by positivity : 0 < 1000 * Δ)
-  rw [e] at h
-  exact h.le.trans (by norm_num)
-
-theorem qe_le_thousandth_RNUM (R : ClosedStaticRegister (earlyDataShared K) T) :
-    R.later.err.co.qe ≤ 1 / 1000 := by
-  exact qe_le_thousandth_of_theta_bounds_RNUM
-    (R.later.qe_lt.trans_le ((min_le_left _ _).trans (min_le_left _ _)))
-    R.later.θe_lt_hundredth R.later.θe_pos
-
-theorem b_mul_le_RNUM
-    (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-    (R : ClosedStaticRegister (earlyDataShared K) T) :
-    R.later.split.b * (1000 * R.later.excl.Δ) ≤ 1 := by
-  have hlf := hT.complete_caps.2.1
-  have hnum := R.numeric_of_below hlf
-  have hb'W := hnum.1.2.1
-  have hb := hnum.2.2.2.2
-  have hW : coarseBorderBound R.later.excl.Δ R.later.err.bd.τ ≤ 1 / (10 ^ 6 * R.later.excl.Δ) :=
-    (min_le_left _ _).trans (min_le_right _ _)
-  have hb1 : R.later.split.b < 1 / 10 ^ 5 * R.later.err.wk.b' :=
-    hb.trans_le (mul_le_mul_of_nonneg_left ((min_le_right _ _).trans (min_le_left _ _))
-      (by norm_num))
-  exact b_mul_le_of_scaled_cap_RNUM R.later.Δ_pos hb1 (hb'W.le.trans hW)
 
 theorem beta_two_le
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
@@ -108,13 +68,13 @@ theorem edge_height_row (N : ClosedRowsNumerics S) :
     type_of% (S.chain.toStageChainWithPlanes.edge_height_row R.two_le_Δ
       R.stage.c_two_bounds.2.2.1 (R.chain_scale_small N.nb_eq N.cw_eq) R.later.ε_pos.le
       (R.eps_lt N.strategy_below).2 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
-      R.qe_le_thousandth_RNUM (R.b_mul_le_RNUM N.strategy_below)
+      R.qe_le_thousandth (R.b_mul_le N.strategy_below)
       (R.collar_le N.strategy_below).1 (R.collar_le N.strategy_below).2.1.le
       (R.collar_le N.strategy_below).2.2.le) :=
   S.chain.toStageChainWithPlanes.edge_height_row R.two_le_Δ
     R.stage.c_two_bounds.2.2.1 (R.chain_scale_small N.nb_eq N.cw_eq) R.later.ε_pos.le
     (R.eps_lt N.strategy_below).2 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
-    R.qe_le_thousandth_RNUM (R.b_mul_le_RNUM N.strategy_below)
+    R.qe_le_thousandth (R.b_mul_le N.strategy_below)
     (R.collar_le N.strategy_below).1 (R.collar_le N.strategy_below).2.1.le
     (R.collar_le N.strategy_below).2.2.le
 
@@ -122,13 +82,13 @@ theorem edge_disk_bundle_partial_row (N : ClosedRowsNumerics S) :
     type_of% (S.chain.edge_disk_bundle_partial_row R.two_le_Δ
       R.stage.c_two_bounds.2.2.1 (R.chain_scale_small N.nb_eq N.cw_eq) R.later.ε_pos.le
       (R.eps_lt N.strategy_below).2 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
-      R.qe_le_thousandth_RNUM (R.b_mul_le_RNUM N.strategy_below)
+      R.qe_le_thousandth (R.b_mul_le N.strategy_below)
       (R.collar_le N.strategy_below).1 (R.collar_le N.strategy_below).2.1.le
       (R.collar_le N.strategy_below).2.2.le) :=
   S.chain.edge_disk_bundle_partial_row R.two_le_Δ
     R.stage.c_two_bounds.2.2.1 (R.chain_scale_small N.nb_eq N.cw_eq) R.later.ε_pos.le
     (R.eps_lt N.strategy_below).2 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
-    R.qe_le_thousandth_RNUM (R.b_mul_le_RNUM N.strategy_below)
+    R.qe_le_thousandth (R.b_mul_le N.strategy_below)
     (R.collar_le N.strategy_below).1 (R.collar_le N.strategy_below).2.1.le
     (R.collar_le N.strategy_below).2.2.le
 

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontierSaturation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimZeroFibreIsolation
 public import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponent
 
 @[expose] public section
 
@@ -138,40 +139,6 @@ theorem cuspFront_level_data {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (cuspTolerance_le_thousandth _ _ _) hu C.toChain.c_two_pos.le hR
     (fun y _ => (hBI y).1) (C.derivative_on_boundary_chain i) (le_of_eq hx40)
 
-theorem isPreconnected_cuspFront_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
-    (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
-    (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hθ : θ < 1 / 100) (i : Fin S.boundaryCollar.cusp.count) :
-    IsPreconnected (C.toChain.cuspFront i) := by
-  have hcomp := (C.cuspCore_on_boundary_chain_component hrd hrd4 hrdc hprem hθ).1 i
-  obtain ⟨cs, -, -, -, D, -, hD1⟩ := hcomp.labelled_smooth_product
-  have hfr := hcomp.relative_frontier_eq
-  have hcl : IsClosed (S.boundaryCollar.toBoundaryCollar.cuspCore i
-      (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)) :=
-    hcomp.compact_core.isClosed
-  have hsub := hcl.frontier_subset
-  rw [hfr] at hsub
-  have hrange : C.toChain.cuspFront i = range (fun t : Topology.Torus =>
-      ((D (t, (⟨1, by norm_num, le_rfl⟩ : Icc (0 : ℝ) 1)) :
-        S.boundaryCollar.toBoundaryCollar.cuspCore i (chainBoundaryU C.toChain.E)
-          (chainBoundaryV C.toChain.E)) : W.Carrier)) := by
-    ext x
-    constructor
-    · intro hx
-      obtain ⟨p, hp⟩ := D.surjective ⟨x, hsub hx⟩
-      have hxp : (D p : W.Carrier) = x := congrArg Subtype.val hp
-      have hp2 : (p.2 : ℝ) = 1 := (hD1 p).mp (by rw [hxp]; exact hx)
-      refine ⟨p.1, ?_⟩
-      have : (p.1, (⟨1, by norm_num, le_rfl⟩ : Icc (0 : ℝ) 1)) = p :=
-        Prod.ext rfl (Subtype.ext hp2.symm)
-      beta_reduce
-      rw [this, hxp]
-    · rintro ⟨t, rfl⟩
-      exact (hD1 _).mpr rfl
-  rw [hrange]
-  exact isPreconnected_range (continuous_subtype_val.comp
-    (D.continuous.comp (Continuous.prodMk continuous_id continuous_const)))
-
 theorem cuspFront_eq_slimFibre {Bs : Bases C.toChain}
     (WF : WholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -204,7 +171,7 @@ theorem cuspFront_eq_slimFibre {Bs : Bases C.toChain}
     (C.toChain.stageMap 2) (Bs.source 2) (C.toChain.cuspFront i)
     (C.toChain.stageMap 2 '' (C.toChain.cuspFront i ∩ Bs.source 2))
     (Bs.isOpen_source 2 (by decide)) (Bs.continuousOn_stageMap 2)
-    (C.isPreconnected_cuspFront_BGR hrd hrd4 hrdc hprem hθ i) hSX ⟨O, hO, hOD⟩
+    (C.isPreconnected_cuspFront hrd hrd4 hrdc hprem hθ i) hSX ⟨O, hO, hOD⟩
     (Bs.proper 2 {C.toChain.stageMap 2 p}
       (singleton_subset_iff.mpr (Bs.image_eq 2 ▸ mem_image_of_mem _ hpX)) isCompact_singleton)
     ⟨p, hpX, rfl⟩

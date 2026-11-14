@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 
 @[expose] public section
 
@@ -17,7 +18,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.RSTensor
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -29,23 +30,17 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 section TraceSlots
 
-def rm04TraceSlots : Equiv.Perm (Fin 4) where
-  toFun := ![0, 2, 3, 1]
-  invFun := ![0, 3, 1, 2]
-  left_inv := by decide
-  right_inv := by decide
-
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 private theorem traceInput_domDomCongr {x : M}
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (X Y : TangentSpace I x) (tail : Fin 2 -> TangentSpace I x) :
-    Rm04.domDomCongr rm04TraceSlots
+    Rm04.domDomCongr curvatureRicciContractionSlots
         (metricTraceInput (I := I) X Y tail) =
       Rm04 (vec4 (I := I) X (tail 0) (tail 1) Y) := by
   have h :
-      Rm04.domDomCongr rm04TraceSlots
+      Rm04.domDomCongr curvatureRicciContractionSlots
           (metricTraceInput (I := I) X Y tail) =
-        Rm04 (fun m => metricTraceInput (I := I) X Y tail (rm04TraceSlots m)) := rfl
+        Rm04 (fun m => metricTraceInput (I := I) X Y tail (curvatureRicciContractionSlots m)) := rfl
   rw [h]
   congr 1
   funext m
@@ -76,7 +71,7 @@ theorem ricci_eq_trace_rm04 (g : SmoothRiemannianMetric I M) {x : M}
     (hLower : Rm04LowersRm13At (I := I) g x Rm13 Rm04) :
     ricciFromRm13At (I := I) (M := M) Rm13 =
       metricTraceFirstTwo0STensor (I := I) g
-        (Rm04.domDomCongr rm04TraceSlots) := by
+        (Rm04.domDomCongr curvatureRicciContractionSlots) := by
   classical
   set basis := Module.finBasis Real (TangentSpace I x) with hbasisdef
   set gInv := basisInvMetric (I := I) g x basis with hgInvdef
@@ -87,7 +82,7 @@ theorem ricci_eq_trace_rm04 (g : SmoothRiemannianMetric I M) {x : M}
     ricciFromRm13At (I := I) (M := M) Rm13 with hLdef
   set R : ContinuousMultilinearMap Real (fun _ : Fin 2 => TangentSpace I x) Real :=
     metricTraceFirstTwo0STensor (I := I) g
-      (Rm04.domDomCongr rm04TraceSlots) with hRdef
+      (Rm04.domDomCongr curvatureRicciContractionSlots) with hRdef
   suffices h : L.toMultilinearMap = R.toMultilinearMap by
     exact congrArg
       (fun T : MultilinearMap Real (fun _ : Fin 2 => TangentSpace I x) Real => T u) h
@@ -106,7 +101,7 @@ theorem ricci_eq_trace_rm04 (g : SmoothRiemannianMetric I M) {x : M}
           gInv a k * rm04CompAt (I := I) basis Rm04 a (v 0) (v 1) k := by
     rw [hRdef]
     change metricTraceFirstTwo0STensor (I := I) g
-      (Rm04.domDomCongr rm04TraceSlots)
+      (Rm04.domDomCongr curvatureRicciContractionSlots)
         (fun i => basis (v i)) = _
     rw [metricTraceFirstTwo0STensor_apply,
       ← metricTrace0S2InBasis_eq_metricTrace (I := I) g basis gInv hinv]
@@ -122,7 +117,7 @@ omit [SigmaCompactSpace M] [T2Space M] in
 theorem metricRicci_eq_trace (g : SmoothRiemannianMetric I M) (x : M) :
     metricRicciAt (I := I) g x =
       metricTraceFirstTwo0STensor (I := I) g
-        ((metricRm04At (I := I) g x).domDomCongr rm04TraceSlots) :=
+        ((metricRm04At (I := I) g x).domDomCongr curvatureRicciContractionSlots) :=
   ricci_eq_trace_rm04 (I := I) g (metricRm13At (I := I) g x) (metricRm04At (I := I) g x)
     (fun X Y Z W =>
       CovariantDerivative.riemannCurvature04At_eq_lower_riemannCurvatureAt
@@ -134,7 +129,7 @@ theorem metricRicci_eq_trace_cross (g₁ g₂ : SmoothRiemannianMetric I M) (x :
       metricTraceFirstTwo0STensor (I := I) g₁
         ((CovariantDerivative.riemannCurvature04At (I := I) g₁
           (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x).domDomCongr
-            rm04TraceSlots) :=
+            curvatureRicciContractionSlots) :=
   ricci_eq_trace_rm04 (I := I) g₁ (metricRm13At (I := I) g₂ x) _
     (fun X Y Z W =>
       CovariantDerivative.riemannCurvature04At_eq_lower_riemannCurvatureAt
@@ -197,32 +192,32 @@ omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciDiff_eq_trace (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x =
       metricTraceFirstTwo0STensor (I := I) g₁
-        ((rmDiffLowAt (I := I) g₁ g₂ x).domDomCongr rm04TraceSlots) := by
+        ((rmDiffLowAt (I := I) g₁ g₂ x).domDomCongr curvatureRicciContractionSlots) := by
   have h₁ := metricRicci_eq_trace (I := I) g₁ x
   have h₂ := metricRicci_eq_trace_cross (I := I) g₁ g₂ x
-  have h₃ := domDomCongr_sub (I := I) (x := x) rm04TraceSlots
+  have h₃ := domDomCongr_sub (I := I) (x := x) curvatureRicciContractionSlots
     (metricRm04At (I := I) g₁ x)
     (CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
       (metricCov_smooth (I := I) g₂) x)
   have h₄ := trace_sub (I := I) (s := 2) g₁
-    ((metricRm04At (I := I) g₁ x).domDomCongr rm04TraceSlots)
+    ((metricRm04At (I := I) g₁ x).domDomCongr curvatureRicciContractionSlots)
     ((CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
-      (metricCov_smooth (I := I) g₂) x).domDomCongr rm04TraceSlots)
+      (metricCov_smooth (I := I) g₂) x).domDomCongr curvatureRicciContractionSlots)
   calc metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x
       = metricTraceFirstTwo0STensor (I := I) g₁
-            ((metricRm04At (I := I) g₁ x).domDomCongr rm04TraceSlots) -
+            ((metricRm04At (I := I) g₁ x).domDomCongr curvatureRicciContractionSlots) -
           metricTraceFirstTwo0STensor (I := I) g₁
             ((CovariantDerivative.riemannCurvature04At (I := I) g₁
               (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x).domDomCongr
-                rm04TraceSlots) := by
+                curvatureRicciContractionSlots) := by
         rw [h₁, h₂]
     _ = metricTraceFirstTwo0STensor (I := I) g₁
-          ((metricRm04At (I := I) g₁ x).domDomCongr rm04TraceSlots -
+          ((metricRm04At (I := I) g₁ x).domDomCongr curvatureRicciContractionSlots -
             (CovariantDerivative.riemannCurvature04At (I := I) g₁
               (metricCov (I := I) g₂) (metricCov_smooth (I := I) g₂) x).domDomCongr
-                rm04TraceSlots) := h₄
+                curvatureRicciContractionSlots) := h₄
     _ = metricTraceFirstTwo0STensor (I := I) g₁
-          ((rmDiffLowAt (I := I) g₁ g₂ x).domDomCongr rm04TraceSlots) :=
+          ((rmDiffLowAt (I := I) g₁ g₂ x).domDomCongr curvatureRicciContractionSlots) :=
         congrArg (metricTraceFirstTwo0STensor (I := I) g₁) h₃.symm
 
 end RicciTrace
@@ -241,13 +236,13 @@ private theorem onFrame_inv {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem normSq_ricciTraceRep (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     normSq0S (I := I) g₁ x 4
-        ((rmDiffLowAt (I := I) g₁ g₂ x).domDomCongr rm04TraceSlots) =
+        ((rmDiffLowAt (I := I) g₁ g₂ x).domDomCongr curvatureRicciContractionSlots) =
       rmDiffSq (I := I) g₁ g₂ x := by
   classical
   obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
   rw [rmDiffSq_def]
   exact normSq0S_domDomCongr (I := I) g₁ x basis (onFrame_inv (I := I) g₁ basis hON)
-    rm04TraceSlots (rmDiffLowAt (I := I) g₁ g₂ x)
+    curvatureRicciContractionSlots (rmDiffLowAt (I := I) g₁ g₂ x)
 
 end TraceNorm
 

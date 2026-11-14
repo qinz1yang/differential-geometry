@@ -6,10 +6,12 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Af
 public import DifferentialGeometry.Geometry.Operator.LaplacianLinearity
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Metric.SolutionBasic
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
 
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum TowerHeatBoundOn scalar_subsolution_affine_bound)
+open DifferentialGeometry.Analysis.Parabolic.BernsteinTower (towerBarGood towerFactCoeff)
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -32,14 +34,8 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [CompleteSpace E] [T2Space M]
 
-def towerBarGood (c : Real) (C : ℕ -> Real) (k : ℕ) : Real :=
-  c * C k * ∑ j ∈ Finset.range (k + 1), C j * C (k - j)
-
 def towerBarTop (c : Real) (C : ℕ -> Real) (m : ℕ) : Real :=
   2 * c + c * (∑ j ∈ Finset.Ico 1 m, C j * C (m - j)) / 2
-
-def towerFactCoeff (m i : ℕ) : Real :=
-  (Nat.factorial (m - 1) : Real) / (Nat.factorial i : Real)
 
 def towerBeta (c α : Real) (C : ℕ -> Real) (m : ℕ) : Real :=
   towerBarTop c C m * α + (m : Real)

@@ -21,9 +21,6 @@ section ComponentAlgebra
 
 variable {Idx : Type*} [Fintype Idx]
 
-def compNormSq4 (R : Idx → Idx → Idx → Idx → Real) : Real :=
-  ∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, (R a b c d) ^ 2
-
 theorem compNormSq4_nonneg (R : Idx → Idx → Idx → Idx → Real) :
     0 ≤ compNormSq4 R := by
   unfold compNormSq4
@@ -66,10 +63,6 @@ theorem abs_le_sqrt_compNormSq4
     |R a b c d| ≤ Real.sqrt (compNormSq4 R) := by
   rw [← Real.sqrt_sq_eq_abs]
   exact Real.sqrt_le_sqrt (sq_le_compNormSq4 R a b c d)
-
-def bTensorDown (R : Idx → Idx → Idx → Idx → Real)
-    (a b c d : Idx) : Real :=
-  ∑ e : Idx, ∑ f : Idx, R a e b f * R c e d f
 
 theorem abs_bTensorDown_le
     (R : Idx → Idx → Idx → Idx → Real) (a b c d : Idx) :
@@ -127,9 +120,7 @@ theorem abs_rmReactionDown_le
     |rmReactionDown R| ≤
       16 * (Fintype.card Idx : Real) ^ 6 *
         (compNormSq4 R * Real.sqrt (compNormSq4 R)) := by
-  simpa only [rmReactionDown, bTensorDown, compNormSq4,
-    DifferentialGeometry.Geometry.Curvature.bTensorDown,
-    DifferentialGeometry.Geometry.Curvature.compNormSq4] using
+  simpa only [rmReactionDown] using
     (DifferentialGeometry.Geometry.Curvature.abs_rmReaction_le R)
 
 end ComponentAlgebra

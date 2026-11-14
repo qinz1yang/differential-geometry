@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionExistence
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MFDerivSurjectivity
+public import DifferentialGeometry.Topology.Manifold.RegularSublevel
 
 @[expose] public section
 
@@ -30,32 +31,6 @@ attribute [local instance] interiorCharted interiorManifold
 section Carrier
 
 variable {W : CompactCarrier.{0}} {ι : Type*}
-
-theorem interior_sublevel_eq {t : W.Carrier → ℝ} (ht : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ t)
-    (hreg : ∀ x, t x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) t x ≠ 0)
-    (hint : ∀ x, t x = 0 → W.model.IsInteriorPoint x) :
-    interior {x | t x ≤ 0} = {x | t x < 0} := by
-  refine Subset.antisymm (fun x hx => ?_) (interior_maximal (fun y (hy : t y < 0) => hy.le)
-    (isOpen_lt ht.continuous continuous_const))
-  have hle' : x ∈ {x | t x ≤ 0} := interior_subset hx
-  have hle : t x ≤ 0 := hle'
-  rcases hle.lt_or_eq with hlt | h0
-  · exact hlt
-  · exfalso
-    have hd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) t x := (ht x).mdifferentiableAt (by simp)
-    have hne : mfderiv W.model 𝓘(ℝ, ℝ) (fun y => 0 - t y) x ≠ 0 := by
-      intro h0'
-      apply hreg x h0
-      have h := DifferentialGeometry.Manifold.mfderiv_const_sub_real hd 0
-      have h' : -(show E3 →L[ℝ] ℝ from mfderiv W.model 𝓘(ℝ, ℝ) t x) = 0 := h.symm.trans h0'
-      exact neg_eq_zero.mp h'
-    have hcl := mem_closure_lt_of_mfderiv_ne_zero (f := fun y => 0 - t y) (hint x h0) hne
-    rw [mem_closure_iff_nhds] at hcl
-    obtain ⟨y, hyU, hy⟩ := hcl _ (mem_interior_iff_mem_nhds.mp hx)
-    have h1 : t y ≤ 0 := hyU
-    have h2 : 0 - t y < 0 - t x := hy
-    rw [h0] at h2
-    linarith
 
 theorem compl_interior_iUnion_sublevel [Fintype ι] {t : ι → W.Carrier → ℝ}
     (hsm : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (t i))

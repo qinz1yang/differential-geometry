@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalRegularityFrontier
 
 @[expose] public section
 
@@ -26,21 +27,6 @@ structure CurveShorteningRegularityData where
   radius_pos : 0 < radius
   radius_le_one : radius ≤ 1
 
-abbrev curveShorteningCurveEstimateStatement (B : RicciBackground (I := I) (M := M) D a b)
-    (L₀ Θ₀ delta radius : ℝ) (coefficient : ℕ → ℝ) : Prop :=
-  ∀ (T : ℝ), a < T → T ≤ b → ∀ J : Set ℝ, (J = Ico a T ∨ J = Icc a T) →
-    ∀ c : CurveMap M, c.IsSolutionOn B.family.metric J →
-      c.length B.family.metric a ≤ L₀ → c.totalCurvature B.family.metric a ≤ Θ₀ →
-      ∀ tstar ∈ Ico a T, ∀ r : ℝ, 0 < r → r ≤ radius →
-        r ≤ c.length B.family.metric tstar →
-        (∀ p q : ℝ, p ≤ q → q ≤ p + 1 →
-          c.arcLength B.family.metric p q tstar = r →
-          c.arcTotalCurvature B.family.metric p q tstar ≤ delta) →
-        ∀ m x t, t ∈ J → tstar < t → t ≤ tstar + delta * r ^ 2 →
-          c.normSq B.family.metric
-            (c.iteratedDs B.family.metric m (c.curvatureVector B.family.metric)) x t ≤
-              coefficient m * (t - tstar) ^ (-((m : ℤ) + 1))
-
 abbrev productCurveShorteningEstimateStatement (B : RicciBackground (I := I) (M := M) D a b)
     (L₀ Θ₀ delta radius : ℝ) (coefficient : ℕ → ℝ) : Prop :=
   ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
@@ -61,12 +47,12 @@ abbrev productCurveShorteningEstimateStatement (B : RicciBackground (I := I) (M 
 
 structure CurveShorteningRegularityEstimate (B : RicciBackground (I := I) (M := M) D a b)
     (L₀ Θ₀ : ℝ) (data : CurveShorteningRegularityData) : Prop where
-  curve : curveShorteningCurveEstimateStatement B L₀ Θ₀ data.delta data.radius data.coefficient
+  curve : CurveDerivativeEstimate B L₀ Θ₀ data.delta data.radius data.coefficient
   product : productCurveShorteningEstimateStatement B L₀ Θ₀ data.delta data.radius data.coefficient
 
 structure CurveShorteningRegularityCurveEstimate (B : RicciBackground (I := I) (M := M) D a b)
     (L₀ Θ₀ : ℝ) (data : CurveShorteningRegularityData) : Prop where
-  curve : curveShorteningCurveEstimateStatement B L₀ Θ₀ data.delta data.radius data.coefficient
+  curve : CurveDerivativeEstimate B L₀ Θ₀ data.delta data.radius data.coefficient
 
 structure CurveShorteningRegularityProductEstimate (B : RicciBackground (I := I) (M := M) D a b)
     (L₀ Θ₀ : ℝ) (data : CurveShorteningRegularityData) : Prop where

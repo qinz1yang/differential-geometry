@@ -32,60 +32,6 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem nonempty_homeomorph_zeroLevel_of_graph {Z X : Type*} [TopologicalSpace Z] [CompactSpace Z]
-    [TopologicalSpace X] [T2Space X] {P : ℝ × Z → X} {b c : ℝ}
-    (hP : ContinuousOn P (Icc (-b) b ×ˢ univ)) (hPinj : InjOn P (Icc (-b) b ×ˢ univ))
-    {η : X → ℝ} (hη : Continuous η)
-    (hmono : ∀ z, StrictMonoOn (fun t => η (P (t, z))) (Icc (-b) b))
-    (hval : ∀ t ∈ Icc (-b) b, ∀ z, |η (P (t, z)) - t| < c) (hc : 0 < c) (hcb : c ≤ b)
-    {S : Set X} (hS : ∀ t ∈ Ioo (-b) b, ∀ z, η (P (t, z)) = 0 → P (t, z) ∈ S)
-    (hencl : ∀ x ∈ S, η x = 0 → ∃ t ∈ Icc (-b) b, ∃ z, P (t, z) = x) :
-    Nonempty ({x // x ∈ S ∧ η x = 0} ≃ₜ Z) := by
-  have hb : -b ≤ b := by linarith
-  let ρ : ℝ × Z → ℝ × Z := fun q => (max (-b) (min b q.1), q.2)
-  have hρc : Continuous ρ :=
-    ((continuous_const.max (continuous_const.min continuous_fst))).prodMk continuous_snd
-  have hρmem : ∀ q, ρ q ∈ Icc (-b) b ×ˢ (univ : Set Z) := fun q =>
-    ⟨⟨le_max_left _ _, max_le hb (min_le_left _ _)⟩, mem_univ _⟩
-  have hρid : ∀ t ∈ Icc (-b) b, ∀ z, ρ (t, z) = (t, z) := by
-    intro t ht z
-    simp only [ρ, min_eq_right ht.2, max_eq_right ht.1]
-  let f : ℝ × Z → ℝ := fun q => η (P (ρ q))
-  have hf : Continuous f := hη.comp (hP.comp_continuous hρc hρmem)
-  have hfeq : ∀ t ∈ Icc (-b) b, ∀ z, f (t, z) = η (P (t, z)) := by
-    intro t ht z
-    simp only [f, hρid t ht z]
-  have hfmono : ∀ z, StrictMonoOn (fun t => f (t, z)) (Icc (-b) b) := by
-    intro z s hs t ht hst
-    simp only [hfeq s hs z, hfeq t ht z]
-    exact hmono z hs ht hst
-  have hfval : ∀ t ∈ Icc (-b) b, ∀ z, |f (t, z) - t| < c := by
-    intro t ht z
-    rw [hfeq t ht z]
-    exact hval t ht z
-  obtain ⟨T, hTc, hT⟩ := DifferentialGeometry.Analysis.exists_continuousOn_unique_root (a := 0) hf hfmono hfval hc (by linarith)
-  have h0 : (0 : ℝ) ∈ Icc (-0 : ℝ) 0 := ⟨by norm_num, le_rfl⟩
-  have hTmem : ∀ z, T (0, z) ∈ Icc (-b) b := fun z => Ioo_subset_Icc_self (hT 0 h0 z).1
-  have hTroot : ∀ z, η (P (T (0, z), z)) = 0 := fun z => by
-    rw [← hfeq _ (hTmem z) z]
-    exact (hT 0 h0 z).2.1
-  let G : Z → {x // x ∈ S ∧ η x = 0} := fun z =>
-    ⟨P (T (0, z), z), hS _ (hT 0 h0 z).1 z (hTroot z), hTroot z⟩
-  have hT0c : Continuous fun z : Z => T (0, z) :=
-    hTc.comp_continuous (continuous_const.prodMk continuous_id) fun z => ⟨h0, mem_univ _⟩
-  have hGc : Continuous G :=
-    (hP.comp_continuous (hT0c.prodMk continuous_id) fun z => ⟨hTmem z, mem_univ _⟩).subtype_mk _
-  have hGinj : Injective G := by
-    intro z z' h
-    have h' := hPinj ⟨hTmem z, mem_univ _⟩ ⟨hTmem z', mem_univ _⟩ (congrArg Subtype.val h)
-    exact congrArg Prod.snd h'
-  have hGsurj : Surjective G := by
-    rintro ⟨x, hxS, hx0⟩
-    obtain ⟨t, ht, z, rfl⟩ := hencl x hxS hx0
-    have htT : t = T (0, z) := (hT 0 h0 z).2.2.2 t ht (by rw [hfeq t ht z]; exact hx0)
-    exact ⟨z, Subtype.ext (by simp only [G, ← htT])⟩
-  exact ⟨(hGc.homeoOfEquivCompactToT2 (f := Equiv.ofBijective G ⟨hGinj, hGsurj⟩)).symm⟩
-
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 

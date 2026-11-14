@@ -15,15 +15,9 @@ open Set Filter Topology
 
 namespace DifferentialGeometry.Geometry.FiniteSoul
 
+open DifferentialGeometry.Topology.Flow.FlowBand (hittingTime)
+
 variable {X : Type*}
-
-def hittingTime (Φ : ℝ → X → X) (η : X → ℝ) (x : X) (s : ℝ) : ℝ :=
-  open Classical in
-  if h : ∃ t : ℝ, η (Φ t x) = s ∧ ∀ u ∈ uIcc 0 t, η (Φ u x) ∈ uIcc (η x) s then h.choose else 0
-
-private theorem hittingTime_eq_flowBandHittingTime (Φ : ℝ → X → X) (η : X → ℝ) (x : X) (s : ℝ) :
-    hittingTime Φ η x s =
-      DifferentialGeometry.Topology.Flow.FlowBand.hittingTime Φ η x s := rfl
 
 theorem flow_neg_apply_flow {Φ : ℝ → X → X} (hΦ0 : ∀ x, Φ 0 x = x)
     (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x)) (t : ℝ) (x : X) : Φ (-t) (Φ t x) = x := by
@@ -155,7 +149,7 @@ theorem hittingTime_spec (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
       ∀ u ∈ uIcc 0 (hittingTime Φ η x s), η (Φ u x) ∈ uIcc (η x) s := by
   have h := (DifferentialGeometry.Topology.Flow.FlowBand.exists_hittingTime_product
     (a := a) (b := b) (c := s) hΦ hΦ0 hΦadd hη hU hκ hs hbandU hrate).2.1 x hx s hs
-  simpa only [hittingTime_eq_flowBandHittingTime] using ⟨h.1, h.2.1⟩
+  exact ⟨h.1, h.2.1⟩
 
 theorem hittingTime_eq_of_forall_mem (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
@@ -213,7 +207,7 @@ theorem mul_abs_hittingTime_le (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2
     κ * |hittingTime Φ η x s| ≤ |s - η x| := by
   have h := (DifferentialGeometry.Topology.Flow.FlowBand.exists_hittingTime_product
     (a := a) (b := b) (c := s) hΦ hΦ0 hΦadd hη hU hκ hs hbandU hrate).2.1 x hx s hs
-  simpa only [hittingTime_eq_flowBandHittingTime] using h.2.2
+  exact h.2.2
 
 theorem continuousOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p.2))
     (hΦ0 : ∀ x, Φ 0 x = x) (hΦadd : ∀ s t x, Φ (s + t) x = Φ s (Φ t x))
@@ -221,7 +215,7 @@ theorem continuousOn_hittingTime (hΦ : Continuous (fun p : ℝ × X => Φ p.1 p
     (hrate : ∀ x t, 0 ≤ t → (∀ s ∈ Icc 0 t, Φ s x ∈ U) → η x + κ * t ≤ η (Φ t x)) :
     ContinuousOn (fun p : X × ℝ => hittingTime Φ η p.1 p.2) ((η ⁻¹' Icc a b) ×ˢ Icc a b) := by
   by_cases hab : a ≤ b
-  · simpa only [hittingTime_eq_flowBandHittingTime] using
+  · exact
       (DifferentialGeometry.Topology.Flow.FlowBand.exists_hittingTime_product
         (a := a) (b := b) (c := a) hΦ hΦ0 hΦadd hη hU hκ ⟨le_rfl, hab⟩ hbandU hrate).1
   · rw [show Icc a b = ∅ from Icc_eq_empty hab]
@@ -244,7 +238,7 @@ theorem exists_homeomorph_of_hittingTime {Φ : ℝ → X → X}
       (∀ y, ((e.symm y).2 : ℝ) = η y) ∧
       (∀ p, η (e p) = p.2) ∧
       ∀ x : {x : X // η x = c}, (e (x, ⟨c, hc⟩) : X) = x := by
-  simpa only [hittingTime_eq_flowBandHittingTime] using
+  exact
     (DifferentialGeometry.Topology.Flow.FlowBand.exists_homeomorph_of_hittingTime
       hΦ hΦ0 hΦadd hη hc hcont hspec hback hself)
 
@@ -265,7 +259,7 @@ theorem exists_hittingTime_band_product {Φ : ℝ → X → X}
         (∀ y, ((e.symm y).2 : ℝ) = η y) ∧
         (∀ p, η (e p) = p.2) ∧
         ∀ x : {x : X // η x = c}, (e (x, ⟨c, hc⟩) : X) = x := by
-  simpa only [hittingTime_eq_flowBandHittingTime] using
+  exact
     (DifferentialGeometry.Topology.Flow.FlowBand.exists_hittingTime_product
       (a := a) (b := b) (c := c) hΦ hΦ0 hΦadd hη hU hκ hc hbandU hrate)
 

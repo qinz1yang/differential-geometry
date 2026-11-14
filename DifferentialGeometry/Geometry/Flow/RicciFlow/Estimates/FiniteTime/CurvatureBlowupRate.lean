@@ -20,27 +20,18 @@ open scoped Manifold ContDiff BigOperators
 
 section Barrier
 
-def curvatureCubicReaction (c0 a : Real) : Real :=
-  c0 * (a * Real.sqrt a)
-
 def curvatureNormSqBarrier (c0 Q0 t : Real) : Real :=
   Q0 ^ 2 / ((1 - c0 * Q0 * t / 2) * (1 - c0 * Q0 * t / 2))
 
-def curvatureDoublingSpan (c0 Q0 : Real) : Real :=
-  1 / (c0 * Q0)
-
 theorem curvatureCubicReaction_monotone
     {c0 : Real} (hc0 : 0 ≤ c0) {a b : Real} (hba : b ≤ a) :
-    curvatureCubicReaction c0 b ≤ curvatureCubicReaction c0 a := by
-  change cubicReaction c0 b ≤ cubicReaction c0 a
+    cubicReaction c0 b ≤ cubicReaction c0 a := by
   exact cubicReaction_monotone hc0 hba
 
 theorem lipschitzOnWith_curvatureCubicReaction
     {c0 R : Real} (hc0 : 0 ≤ c0) :
     LipschitzOnWith (Real.toNNReal (3 * c0 * Real.sqrt R))
-      (fun a : Real => curvatureCubicReaction c0 a) (Set.Iic R) := by
-  change LipschitzOnWith (Real.toNNReal (3 * c0 * Real.sqrt R))
-    (fun a : Real => cubicReaction c0 a) (Set.Iic R)
+      (fun a : Real => cubicReaction c0 a) (Set.Iic R) := by
   exact lipschitzOnWith_cubicReaction hc0
 
 theorem curvatureNormSqBarrier_zero (c0 Q0 : Real) :
@@ -50,37 +41,37 @@ theorem curvatureNormSqBarrier_zero (c0 Q0 : Real) :
 
 theorem curvatureDoublingSpan_mul_le_one
     {c0 Q0 t : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (ht : t ≤ curvatureDoublingSpan c0 Q0) :
+    (ht : t ≤ cubicDoublingTime c0 Q0) :
     c0 * Q0 * t ≤ 1 := by
   have ht' : t ≤ cubicDoublingTime c0 Q0 := ht
   exact cubicDoublingTime_mul_le_one hc0 hQ0 ht'
 
 theorem curvatureNormSqBarrier_denominator_pos
     {c0 Q0 t : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (ht : t ≤ curvatureDoublingSpan c0 Q0) :
+    (ht : t ≤ cubicDoublingTime c0 Q0) :
     (1 : Real) / 2 ≤ 1 - c0 * Q0 * t / 2 := by
   have ht' : t ≤ cubicDoublingTime c0 Q0 := ht
   exact cubicBarrier_denominator_pos hc0 hQ0 ht'
 
 theorem curvatureNormSqBarrier_hasDerivWithinAt
     (s : Set Real) {c0 Q0 t : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (ht : t ≤ curvatureDoublingSpan c0 Q0) :
+    (ht : t ≤ cubicDoublingTime c0 Q0) :
     HasDerivWithinAt (curvatureNormSqBarrier c0 Q0)
-      (curvatureCubicReaction c0 (curvatureNormSqBarrier c0 Q0 t)) s t := by
+      (cubicReaction c0 (curvatureNormSqBarrier c0 Q0 t)) s t := by
   change HasDerivWithinAt (cubicBarrier c0 Q0)
     (cubicReaction c0 (cubicBarrier c0 Q0 t)) s t
   exact cubicBarrier_hasDerivWithinAt s hc0 hQ0 ht
 
 theorem curvatureNormSqBarrier_continuousOn
     {c0 Q0 T : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (hT : T ≤ curvatureDoublingSpan c0 Q0) :
+    (hT : T ≤ cubicDoublingTime c0 Q0) :
     ContinuousOn (curvatureNormSqBarrier c0 Q0) (Set.Icc 0 T) := by
   change ContinuousOn (cubicBarrier c0 Q0) (Set.Icc 0 T)
   exact cubicBarrier_continuousOn hc0 hQ0 hT
 
 theorem curvatureNormSqBarrier_le_four_mul_sq
     {c0 Q0 t : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (ht : t ≤ curvatureDoublingSpan c0 Q0) :
+    (ht : t ≤ cubicDoublingTime c0 Q0) :
     curvatureNormSqBarrier c0 Q0 t ≤ 4 * Q0 ^ 2 := by
   change cubicBarrier c0 Q0 t ≤ 4 * Q0 ^ 2
   exact cubicBarrier_le_four_mul_sq hc0 hQ0 ht
@@ -102,7 +93,7 @@ theorem cubic_heat_subsolution_le_curvatureNormSqBarrier
     [CompactSpace M] [VectorBundle Real E (TangentSpace I : M -> Type _)]
     (G : MetricConnectionFamily (I := I) (M := M) Real)
     {c0 Q0 T : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (hT0 : 0 ≤ T) (hTspan : T ≤ curvatureDoublingSpan c0 Q0)
+    (hT0 : 0 ≤ T) (hTspan : T ≤ cubicDoublingTime c0 Q0)
     (u : Real -> M -> Real)
     (hsub : IsHeatPotSubsolutionOn (RealTimeInterval.closed 0 T hT0) G
       (fun t x => c0 * Real.sqrt (u t x)) u)
@@ -118,7 +109,7 @@ theorem curvature_norm_sq_doubling
     [CompactSpace M] [VectorBundle Real E (TangentSpace I : M -> Type _)]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     {t0 T c0 Q0 : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (hT0 : 0 ≤ T) (hTspan : T ≤ curvatureDoublingSpan c0 Q0)
+    (hT0 : 0 ≤ T) (hTspan : T ≤ cubicDoublingTime c0 Q0)
     (hsub : IsHeatPotSubsolutionOn
       (RealTimeInterval.closed t0 (t0 + T) (le_add_of_nonneg_right hT0))
       (flowG (I := I) S)
@@ -179,10 +170,10 @@ theorem curvatureDoublingSpan_le_of_rm04NormSqUnbounded
     (hunb : Rm04NormSqUnboundedOn (I := I) S)
     (ht0 : t0 ∈ Set.Ico alpha omega)
     (hQ : ∀ x : M, nablaKRm04NormSqIntrinsic (I := I) S 0 t0 x ≤ Q0 ^ 2) :
-    curvatureDoublingSpan c0 Q0 ≤ omega - t0 := by
+    cubicDoublingTime c0 Q0 ≤ omega - t0 := by
   classical
   by_contra hnot
-  have hlt : omega - t0 < curvatureDoublingSpan c0 Q0 := lt_of_not_ge hnot
+  have hlt : omega - t0 < cubicDoublingTime c0 Q0 := lt_of_not_ge hnot
   have hearly_cont : ContinuousOn
       (fun p : Real × M => nablaKRm04NormSqIntrinsic (I := I) S 0 p.1 p.2)
       (Set.Icc alpha t0 ×ˢ (Set.univ : Set M)) := by
@@ -200,7 +191,7 @@ theorem curvatureDoublingSpan_le_of_rm04NormSqUnbounded
       nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ 4 * Q0 ^ 2 := by
     intro t x h1 h2
     have hT0 : (0 : Real) ≤ t - t0 := by linarith
-    have hTspan : t - t0 ≤ curvatureDoublingSpan c0 Q0 := by linarith
+    have hTspan : t - t0 ≤ cubicDoublingTime c0 Q0 := by linarith
     have hcar : (RealTimeInterval.closed t0 (t0 + (t - t0))
         (le_add_of_nonneg_right hT0)).carrier ⊆
         (RealTimeInterval.closedOpen alpha omega halphaomega).carrier := by

@@ -64,14 +64,6 @@ private theorem metricRicciIdentityAt (g : SmoothRiemannianMetric I M) (x : M) :
     (metricCurvatureSections g).rm13Realizes rfl rfl
     (metricNabla2Ric_nabla20SRealizesAt g x)
 
-def divPPerm : Equiv.Perm (Fin 4) where
-  toFun q := if q = 0 then 0 else if q = 1 then 2 else if q = 2 then 3 else 1
-  invFun q := if q = 0 then 0 else if q = 1 then 3 else if q = 2 then 1 else 2
-  left_inv q := by
-    fin_cases q <;> simp
-  right_inv q := by
-    fin_cases q <;> simp
-
 def ricciSquarePerm : Equiv.Perm (Fin 4) where
   toFun q := if q = 0 then 2 else if q = 1 then 0 else if q = 2 then 1 else 3
   invFun q := if q = 0 then 1 else if q = 1 then 2 else if q = 2 then 0 else 3
@@ -210,7 +202,7 @@ private theorem metricTraceFirstTwo_divPPerm_apply_orthonormal
       g.inner x (basis i) (basis j) = if i = j then 1 else 0)
     (A B : TangentSpace I x) :
     metricTraceFirstTwo0STensor (I := I) g
-        ((metricNabla2Ric (I := I) (M := M) g x).domDomCongr divPPerm)
+        ((metricNabla2Ric (I := I) (M := M) g x).domDomCongr covariantFourTracePerm)
         (vec2 A B) =
       ∑ i : Idx,
         metricNabla2Ric (I := I) (M := M) g x
@@ -225,7 +217,7 @@ private theorem metricTraceFirstTwo_divPPerm_apply_orthonormal
   simp only [Tensor0SSpace.domDomCongr_apply]
   have hinput (i j : Idx) :
       (fun q => metricTraceInput (I := I) (basis i) (basis j) (vec2 A B)
-        (divPPerm q)) = vec4 (basis i) A B (basis j) := by
+        (covariantFourTracePerm q)) = vec4 (basis i) A B (basis j) := by
     funext q
     fin_cases q <;> rfl
   simp only [hinput, delta, identityInvMetric, diagonalInvMetric]
@@ -497,7 +489,7 @@ private theorem curvatureAction_sum_eq_ricciSquare_sub_rmRicci
 theorem metricTraceFirstTwo_nabla2Ric_eq_half_hessian_add_ricciSquare_sub_curvatureRicci
     (g : SmoothRiemannianMetric I M) (x : M) :
     metricTraceFirstTwo0STensor (I := I) g
-        ((metricNabla2Ric (I := I) (M := M) g x).domDomCongr divPPerm) =
+        ((metricNabla2Ric (I := I) (M := M) g x).domDomCongr covariantFourTracePerm) =
       (1 / 2 : ℝ) • hessianScalar (I := I) (M := M) g x +
         ricciSquare (I := I) (M := M) g x -
         rmRicciContraction (I := I) (M := M) g x := by

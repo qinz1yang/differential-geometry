@@ -47,12 +47,6 @@ def connectionDifferenceOutAt (g : SmoothRiemannianMetric I M)
       (TensorRSSpace.toModel (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (connectionDifferenceTensorAt (I := I) cov cov' x)))
 
-def connectionDifferenceStandardPerm : Equiv.Perm (Fin 3) where
-  toFun i := if i = 0 then 2 else if i = 1 then 0 else 1
-  invFun i := if i = 0 then 1 else if i = 1 then 2 else 0
-  left_inv i := by fin_cases i <;> simp
-  right_inv i := by fin_cases i <;> simp
-
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem connectionDifferenceOutAt_apply (g : SmoothRiemannianMetric I M)
     (cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _)) (x : M)
@@ -89,7 +83,7 @@ private theorem connectionDifferenceOutAt_apply (g : SmoothRiemannianMetric I M)
 
 def connectionDifferenceLowAt (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 3 I x :=
-  ContinuousMultilinearMap.domDomCongr connectionDifferenceStandardPerm
+  ContinuousMultilinearMap.domDomCongr lowerStdPerm
     (connectionDifferenceOutAt (I := I) g₁ (metricCov (I := I) g₁) (metricCov (I := I) g₂) x)
 
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -105,7 +99,7 @@ theorem connectionDifferenceLowAt_apply (g₁ g₂ : SmoothRiemannianMetric I M)
         (CovariantDerivative.difference (metricCov (I := I) g₁) (metricCov (I := I) g₂) x
           (v 1) (v 0)) :=
     connectionDifferenceOutAt_apply (I := I) g₁ (metricCov (I := I) g₁) (metricCov (I := I) g₂) x
-      (fun i : Fin 3 => v (connectionDifferenceStandardPerm i))
+      (fun i : Fin 3 => v (lowerStdPerm i))
   rw [h]
   exact g₁.symm x (v 2)
     (CovariantDerivative.difference (metricCov (I := I) g₁) (metricCov (I := I) g₂) x

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
 public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
 
 @[expose] public section
 
@@ -52,12 +53,6 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem stageMap_contMDiff (st : Fin 3) :
-    ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) ∞
-      (C.toChain.stageMap st) :=
-  ((actualSlots S).stageProj st).contDiff.comp_contMDiff (C.stage_smooth 3)
-
 theorem heightRatio_contMDiff :
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ C.toChain.heightRatio := by
   have hE := C.stage_smooth 3
@@ -79,7 +74,7 @@ theorem edgePairRank_eq_two_of_surjective (p : W.Carrier)
   have hf : MDifferentiableAt W.model
       𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
       (C.toChain.stageMap 1) p :=
-    (C.stageMap_contMDiff 1 p).mdifferentiableAt (by simp)
+    (C.contMDiff_stageMap 1 p).mdifferentiableAt (by simp)
   have hT : MDifferentiableAt W.model 𝓘(ℝ, ℝ) C.toChain.heightRatio p :=
     (C.heightRatio_contMDiff p).mdifferentiableAt (by simp)
   have hpair : (mvfderiv W.model
@@ -133,7 +128,7 @@ def edgeParentOfRim
   edgeParent_cut := hcut
   edgeParent_subset := hsub
   edgeParent_smooth := fun p _ =>
-    ⟨C.stageMap_contMDiff 1 p, C.heightRatio_contMDiff p⟩
+    ⟨C.contMDiff_stageMap 1 p, C.heightRatio_contMDiff p⟩
   edgeParent_rank := hrk
   edgeParent_rank_two := fun p hp hT => by
     obtain ⟨ℓ, hℓ⟩ := hrim p hp hT

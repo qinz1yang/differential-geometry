@@ -26,17 +26,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-def localSlotCLM (s : ℕ) {b : M}
-    (k : Fin s) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b)
-    (i : Fin s) : TangentSpace I b →L[ℝ] TangentSpace I b :=
-  if i = k then Φ else ContinuousLinearMap.id ℝ (TangentSpace I b)
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [T2Space M] in
 @[simp] lemma localSlotCLM_self (s : ℕ) {b : M}
     (k : Fin s) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) :
-    localSlotCLM (I := I) s k Φ k = Φ := by
-  unfold localSlotCLM
+    slotCLM (I := I) s k Φ k = Φ := by
+  unfold slotCLM
   simp
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
@@ -44,8 +39,8 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaComp
 lemma localSlotCLM_other (s : ℕ) {b : M}
     (k : Fin s) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b)
     {i : Fin s} (h : i ≠ k) :
-    localSlotCLM (I := I) s k Φ i = ContinuousLinearMap.id ℝ (TangentSpace I b) := by
-  unfold localSlotCLM
+    slotCLM (I := I) s k Φ i = ContinuousLinearMap.id ℝ (TangentSpace I b) := by
+  unfold slotCLM
   simp [h]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -57,7 +52,7 @@ lemma chartTensor0SSlotCorrection_eq_localSlotCLM_compose (s : ℕ)
       ContinuousMultilinearMap.compContinuousLinearMap
         (show ContinuousMultilinearMap ℝ
             (fun _ : Fin s => TangentSpace I b) ℝ from T b)
-        (localSlotCLM (I := I) s k
+        (slotCLM (I := I) s k
           (chartLeviCivitaParallelCLM (I := I) g α b X)) := by
   rfl
 
@@ -69,7 +64,7 @@ lemma chartTensor0SSlotCorrection_apply_localSlotCLM (s : ℕ)
     (m : Fin s → TangentSpace I b) :
     Tensor0SSpace.eval (chartTensor0SSlotCorrection (I := I) s g α T X b k) m =
       Tensor0SSpace.eval (T b) (fun i : Fin s =>
-        localSlotCLM (I := I) s k
+        slotCLM (I := I) s k
             (chartLeviCivitaParallelCLM (I := I) g α b X) i (m i)) := by
   rw [chartTensor0SSlotCorrection_eq_localSlotCLM_compose
     (I := I) s g α T X b k]
@@ -94,10 +89,10 @@ private lemma slot_shift_tuple_eq (s : ℕ) {b : M}
     (k : Fin s) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b)
     (w : TangentSpace I b) (m : Fin s → TangentSpace I b) :
     (fun i : Fin (s + 1) =>
-        localSlotCLM (I := I) (s + 1) k.succ Φ i
+        slotCLM (I := I) (s + 1) k.succ Φ i
           ((Fin.cons w m : Fin (s + 1) → TangentSpace I b) i)) =
       (Fin.cons w (fun j : Fin s =>
-        localSlotCLM (I := I) s k Φ j (m j))
+        slotCLM (I := I) s k Φ j (m j))
         : Fin (s + 1) → TangentSpace I b) := by
   classical
   funext i
@@ -108,10 +103,10 @@ private lemma slot_shift_tuple_eq (s : ℕ) {b : M}
     have hL_cons : (Fin.cons w m : Fin (s + 1) → TangentSpace I b) 0 = w :=
       Fin.cons_zero (α := fun _ : Fin (s + 1) => TangentSpace I b) w m
     have hR_cons : (Fin.cons w (fun j : Fin s =>
-        localSlotCLM (I := I) s k Φ j (m j))
+        slotCLM (I := I) s k Φ j (m j))
         : Fin (s + 1) → TangentSpace I b) 0 = w :=
       Fin.cons_zero (α := fun _ : Fin (s + 1) => TangentSpace I b) w _
-    change localSlotCLM (I := I) (s + 1) k.succ Φ 0
+    change slotCLM (I := I) (s + 1) k.succ Φ 0
         ((Fin.cons w m : Fin (s + 1) → TangentSpace I b) 0) =
       (Fin.cons w _ : Fin (s + 1) → TangentSpace I b) 0
     rw [hL_cons, hR_cons]
@@ -121,18 +116,18 @@ private lemma slot_shift_tuple_eq (s : ℕ) {b : M}
     have hL_cons : (Fin.cons w m : Fin (s + 1) → TangentSpace I b) j.succ = m j :=
       Fin.cons_succ (α := fun _ : Fin (s + 1) => TangentSpace I b) w m j
     have hR_cons : (Fin.cons w (fun j' : Fin s =>
-        localSlotCLM (I := I) s k Φ j' (m j'))
+        slotCLM (I := I) s k Φ j' (m j'))
         : Fin (s + 1) → TangentSpace I b) j.succ =
-      localSlotCLM (I := I) s k Φ j (m j) :=
+      slotCLM (I := I) s k Φ j (m j) :=
       Fin.cons_succ (α := fun _ : Fin (s + 1) => TangentSpace I b) w _ j
-    change localSlotCLM (I := I) (s + 1) k.succ Φ j.succ
+    change slotCLM (I := I) (s + 1) k.succ Φ j.succ
         ((Fin.cons w m : Fin (s + 1) → TangentSpace I b) j.succ) =
       (Fin.cons w _ : Fin (s + 1) → TangentSpace I b) j.succ
     rw [hL_cons, hR_cons]
     have hCLM_eq :
-        localSlotCLM (I := I) (s + 1) k.succ Φ j.succ =
-          localSlotCLM (I := I) s k Φ j := by
-      unfold localSlotCLM
+        slotCLM (I := I) (s + 1) k.succ Φ j.succ =
+          slotCLM (I := I) s k Φ j := by
+      unfold slotCLM
       by_cases hjk : j = k
       · subst hjk; simp
       · have hsucc_ne : (j.succ : Fin (s + 1)) ≠ k.succ := by
@@ -166,7 +161,7 @@ theorem chartTensor0SSlotCorrection_succ_eq_partialEval
   rw [tensor0SPartialEval_apply_tangent (s := s) (T := T)
     (Y := chartParallelExtend (I := I) α b v) (b := b)
     (vs := fun j : Fin s =>
-      localSlotCLM (I := I) s k Φ j (m j))]
+      slotCLM (I := I) s k Φ j (m j))]
   congr 1
   exact slot_shift_tuple_eq (I := I) s k Φ w m
 
