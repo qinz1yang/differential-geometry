@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.MaximumPrinciple
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 public import DifferentialGeometry.Analysis.Pinching.Admissible
-public import DifferentialGeometry.Analysis.Pinching.Envelope
+public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
 
 @[expose] public section
 
