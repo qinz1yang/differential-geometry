@@ -49,17 +49,8 @@ private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 def ricciQuadraticPermutationCycleZeroThreeOneTwo : Equiv.Perm (Fin 4) :=
   ⟨![3, 2, 0, 1], ![2, 3, 1, 0], by decide, by decide⟩
 
-def ricciQuadraticPermutationSwapBlocks : Equiv.Perm (Fin 4) :=
-  ⟨![2, 3, 0, 1], ![2, 3, 0, 1], by decide, by decide⟩
-
 def ricciQuadraticPermutationCycleZeroThreeTwo : Equiv.Perm (Fin 4) :=
   ⟨![3, 1, 0, 2], ![2, 1, 3, 0], by decide, by decide⟩
-
-def ricciQuadraticPermutationCycleZeroOneThreeTwo : Equiv.Perm (Fin 4) :=
-  ⟨![1, 3, 0, 2], ![2, 0, 3, 1], by decide, by decide⟩
-
-def ricciQuadraticPermutationCycleZeroOneTwo : Equiv.Perm (Fin 4) :=
-  ⟨![1, 2, 0, 3], ![2, 0, 1, 3], by decide, by decide⟩
 
 def ricciQuadraticPermutationSwapZeroTwo : Equiv.Perm (Fin 4) :=
   ⟨![2, 1, 0, 3], ![2, 1, 0, 3], by decide, by decide⟩
@@ -69,12 +60,6 @@ def ricPerm3012 : Equiv.Perm (Fin 4) :=
 
 def ricPerm2013 : Equiv.Perm (Fin 4) :=
   ⟨![2, 0, 1, 3], ![1, 2, 0, 3], by decide, by decide⟩
-
-def ricciQuadraticPermutationSwapZeroOne : Equiv.Perm (Fin 3) :=
-  ⟨![1, 0, 2], ![1, 0, 2], by decide, by decide⟩
-
-def ricciQuadraticPermutationRotateInputs : Equiv.Perm (Fin 3) :=
-  ⟨![1, 2, 0], ![2, 0, 1], by decide, by decide⟩
 
 omit [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] in
@@ -1077,13 +1062,13 @@ theorem ricFour_eval (g gm : SmoothRiemannianMetric I M)
           unitModel (I := I) (M := M) g 2
             (operatorFieldApply (I := I) (M := M) g 4 2
               (cometricDoubleTraceCoefficient (I := I) (M := M) g gm)
-              (domDomCongrSection (I := I) g fourTraceDoubleTranspositionPerm Z)) x v) := by
+              (domDomCongrSection (I := I) g ricciQuadraticPermutationSwapBlocks Z)) x v) := by
   let Z1 : SmoothCcTensor g 0 4 :=
     domDomCongrSection (I := I) g fourTraceCyclePerm123 Z
   let Z2 : SmoothCcTensor g 0 4 :=
     domDomCongrSection (I := I) g fourTraceSwap13Perm Z
   let Z3 : SmoothCcTensor g 0 4 :=
-    domDomCongrSection (I := I) g fourTraceDoubleTranspositionPerm Z
+    domDomCongrSection (I := I) g ricciQuadraticPermutationSwapBlocks Z
   have h1 := reindexCoefficientInputSlots_operatorFieldApplication_eq (I := I) (M := M) g 4
     (cometricDoubleTraceCoefficient (I := I) (M := M) g gm)
     fourTraceCyclePerm123 Z Z1
@@ -1096,9 +1081,9 @@ theorem ricFour_eval (g gm : SmoothRiemannianMetric I M)
       fourTraceSwap13Perm Z y) x
   have h3 := reindexCoefficientInputSlots_operatorFieldApplication_eq (I := I) (M := M) g 4
     (cometricDoubleTraceCoefficient (I := I) (M := M) g gm)
-    fourTraceDoubleTranspositionPerm Z Z3
+    ricciQuadraticPermutationSwapBlocks Z Z3
     (fun y => domDomCongrSection_unitModel (I := I) g
-      fourTraceDoubleTranspositionPerm Z y) x
+      ricciQuadraticPermutationSwapBlocks Z y) x
   rw [ricciCometricFourTraceCoefficient_eq_reindex_combination]
   simp only [operatorFieldApplication_smul_left, operatorFieldApplication_add_left, operatorFieldApplication_sub_left]
   rw [ricUnit_smul, unitModel_sub, unitModel_sub, unitModel_add]
@@ -1217,7 +1202,7 @@ theorem ricciCovariantDerivativeConnectionDifference_raw_expansion (g gm : Smoot
             tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g x i x),
             v 0, v 1] : Fin 4 → E)
-          (fourTraceDoubleTranspositionPerm k)) =
+          (ricciQuadraticPermutationSwapBlocks k)) =
         ![v 0, v 1,
           tangentSpaceModelContinuousLinearEquiv (I := I) x
             (metricComparisonEndomorphismField (I := I) (M := M) g gm x
@@ -1256,7 +1241,7 @@ private lemma ricW_symm (g : SmoothRiemannianMetric I M)
   simpa only [tangentSpaceModelContinuousLinearEquiv_apply] using
     huv.trans ((hWsymm x u v).trans hvu.symm)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma ricW_D (g gm : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2) (x : M)
     (p u v z : TangentSpace I x) :
@@ -1396,7 +1381,7 @@ private lemma ricMove2 (g gm : SmoothRiemannianMetric I M)
     Wm.curryLeft r
   let Bm : ContinuousMultilinearMap Real
       (fun _ : Fin 1 => TangentSpace I x) Real :=
-    (((Dm.domDomCongr fourTraceDoubleTranspositionPerm).curryLeft u).curryLeft v).curryLeft r
+    (((Dm.domDomCongr ricciQuadraticPermutationSwapBlocks).curryLeft u).curryLeft v).curryLeft r
   have horth : ∀ i j, g.inner x (e i) (e j) =
       if i = j then (1 : Real) else 0 :=
     fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
@@ -1407,7 +1392,7 @@ private lemma ricMove2 (g gm : SmoothRiemannianMetric I M)
   have hAm (q : TangentSpace I x) : Am ![q] = Wm ![r, q] := by
     rfl
   have hBm (q : TangentSpace I x) : Bm ![q] = Dm ![r, q, u, v] := by
-    change Dm (fun i => ![u, v, r, q] (fourTraceDoubleTranspositionPerm i)) =
+    change Dm (fun i => ![u, v, r, q] (ricciQuadraticPermutationSwapBlocks i)) =
       Dm ![r, q, u, v]
     congr 1
     funext k

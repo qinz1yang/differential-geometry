@@ -21,10 +21,6 @@ def hamiltonTraceWedge {ι : Type*} [DecidableEq ι]
   (1 / 2 : Real) *
     (v a * hamiltonTraceWeight r b - v b * hamiltonTraceWeight r a)
 
-def hamiltonRicciContraction {ι : Type*} [Fintype ι]
-    (R : ι → ι → ι → ι → Real) (a b : ι) : Real :=
-  ∑ r, R r a b r
-
 theorem hamilton_trace_M_contraction
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (M : ι → ι → Real) :
@@ -83,8 +79,8 @@ theorem hamilton_trace_curvature_contraction
     (hPair : ∀ a b c d, R a b c d = R c d a b) :
     (∑ r, ∑ p, ∑ i, ∑ q, ∑ j,
         R p i j q * hamiltonTraceWedge v r p i * hamiltonTraceWedge v r q j) =
-      ∑ a, ∑ b, hamiltonRicciContraction R a b * v a * v b := by
-  simpa only [hamiltonTraceWedge, hamiltonTraceWeight, hamiltonRicciContraction,
+      ∑ a, ∑ b, DifferentialGeometry.Tensor.Contraction.ricciContraction R a b * v a * v b := by
+  simpa only [hamiltonTraceWedge, hamiltonTraceWeight,
     DifferentialGeometry.Tensor.Contraction.traceWedge,
     DifferentialGeometry.Tensor.Contraction.ricciContraction] using
       DifferentialGeometry.Tensor.Contraction.curvature_reaction_eq_ricci

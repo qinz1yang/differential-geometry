@@ -75,7 +75,8 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
-def deTurckLieConnectionDifferenceDerivativeInputPermutation : Equiv.Perm (Fin 6) :=
+def _root_.DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation :
+    Equiv.Perm (Fin 6) :=
   ⟨fun i => (![1, 3, 4, 5, 0, 2] : Fin 6 → Fin 6) i,
    fun i => (![4, 0, 5, 1, 2, 3] : Fin 6 → Fin 6) i,
    by decide, by decide⟩

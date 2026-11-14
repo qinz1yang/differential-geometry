@@ -41,9 +41,6 @@ def koszulOp
       permCoeff (I := I) (M := M) g (finRotate 3) -
       permCoeff (I := I) (M := M) g (Equiv.swap (1 : Fin 3) 2))
 
-def connectionDifferenceLowOrderPermutation : Equiv.Perm (Fin 3) :=
-  ⟨![2, 0, 1], ![1, 2, 0], by decide, by decide⟩
-
 def connectionDifferenceLowOrderOperator
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 3 3 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 3 3

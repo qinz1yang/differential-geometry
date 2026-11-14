@@ -617,14 +617,6 @@ theorem potentialTerm_holderWith
     holderWith_smul_of_norm_le hc hu hcNorm huNorm
   exact h
 
-def lowerOrderSupConst
-    (Bb : n → NNReal) (Bc Mdu Mu : NNReal) : NNReal :=
-  (∑ i, Bb i * Mdu) + Bc * Mu
-
-def lowerOrderHolderConst
-    (Kb Bb : n → NNReal) (Kc Kdu Ku Mdu Bc Mu : NNReal) : NNReal :=
-  (∑ i, (Bb i * Kdu + Mdu * Kb i)) + (Bc * Ku + Mu * Kc)
-
 omit [DecidableEq n] [Nonempty n] [CompleteSpace F] in
 theorem norm_lowerOrderTerm_le
     (b : n → BoundedContinuousFunction (LowerOrder.Euc n) Real)

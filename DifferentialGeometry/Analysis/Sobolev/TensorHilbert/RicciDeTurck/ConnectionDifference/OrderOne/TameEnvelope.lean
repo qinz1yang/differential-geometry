@@ -150,7 +150,8 @@ def fourTraceCyclePerm123 : Equiv.Perm (Fin 4) :=
 def fourTraceSwap13Perm : Equiv.Perm (Fin 4) :=
   ⟨![0, 3, 2, 1], ![0, 3, 2, 1], by decide, by decide⟩
 
-def fourTraceDoubleTranspositionPerm : Equiv.Perm (Fin 4) :=
+def _root_.DifferentialGeometry.Analysis.Spectral.ricciQuadraticPermutationSwapBlocks :
+    Equiv.Perm (Fin 4) :=
   ⟨![2, 3, 0, 1], ![2, 3, 0, 1], by decide, by decide⟩
 
 abbrev fourTraceArgPerm0231 : Equiv.Perm (Fin 4) :=
@@ -160,7 +161,7 @@ abbrev fourTraceArgPerm0321 : Equiv.Perm (Fin 4) :=
   fourTraceSwap13Perm
 
 abbrev fourTraceArgumentDoubleTransposition : Equiv.Perm (Fin 4) :=
-  fourTraceDoubleTranspositionPerm
+  ricciQuadraticPermutationSwapBlocks
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -176,7 +177,7 @@ theorem ricciCometricFourTraceCoefficient_eq_reindex_combination
           - cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁
           - reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
               (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)
-                fourTraceDoubleTranspositionPerm) := by
+                ricciQuadraticPermutationSwapBlocks) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
@@ -373,7 +374,7 @@ theorem ricciCometricFourTraceCoefficient_fiberNormSq_sup_and_jetL2_bound_of_uni
   set R2 : SmoothCcTensor g₀ 4 2 :=
     reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF fourTraceSwap13Perm with hR2_def
   set R3 : SmoothCcTensor g₀ 4 2 :=
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF fourTraceDoubleTranspositionPerm with hR3_def
+    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF ricciQuadraticPermutationSwapBlocks with hR3_def
   have hcomb : ricciCometricFourTraceCoefficient (I := I) g₀ g₁ =
       ((1 : ℝ) / 2) • (R1 + R2 - pureF - R3) := by
     have h := ricciCometricFourTraceCoefficient_eq_reindex_combination (I := I) g₀ g₁
@@ -393,7 +394,7 @@ theorem ricciCometricFourTraceCoefficient_fiberNormSq_sup_and_jetL2_bound_of_uni
       ‖iteratedCovGrad (I := I) g₀ 4 2 q pureF‖ := by
     intro q
     rw [hR3_def]
-    exact fourTrace_norm_iterated_reindex (I := I) g₀ pureF fourTraceDoubleTranspositionPerm q
+    exact fourTrace_norm_iterated_reindex (I := I) g₀ pureF ricciQuadraticPermutationSwapBlocks q
   have hcast_norm : ∀ q : ℕ,
       ‖iteratedCovGrad (I := I) g₀ 4 2 q (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)‖ ≤
         2 * ‖iteratedCovGrad (I := I) g₀ 4 2 q pureF‖ := by
@@ -665,7 +666,7 @@ theorem ricciCometricFourTraceCoefficient_fiberNormSq_sup_and_jetL2_bound_of_uni
       have hR3x : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (R3.toSection x) =
           riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (pureF.toSection x) := by
         rw [hR3_def]
-        exact fourTrace_fiberNormSq_reindex (I := I) g₀ pureF fourTraceDoubleTranspositionPerm x
+        exact fourTrace_fiberNormSq_reindex (I := I) g₀ pureF ricciQuadraticPermutationSwapBlocks x
       have hA := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 4 2 x
         (R1.toSection x) (R2.toSection x)
       have hB := riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ 4 2 x
@@ -727,24 +728,25 @@ def kernelOutputSlotCycleOneThreeTwo : Equiv.Perm (Fin 4) :=
 def kernelOutputSlotSwapOneTwo : Equiv.Perm (Fin 4) :=
   ⟨![0, 2, 1, 3], ![0, 2, 1, 3], by decide, by decide⟩
 
-def kernelOutputSlotDoubleTransposition : Equiv.Perm (Fin 4) :=
-  ⟨![2, 3, 0, 1], ![2, 3, 0, 1], by decide, by decide⟩
-
-def kernelOutputSlotCycleZeroOneThreeTwo : Equiv.Perm (Fin 4) :=
+def _root_.DifferentialGeometry.Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo :
+    Equiv.Perm (Fin 4) :=
   ⟨![1, 3, 0, 2], ![2, 0, 3, 1], by decide, by decide⟩
 
-def kernelOutputSlotCycleZeroOneTwo : Equiv.Perm (Fin 4) :=
+def _root_.DifferentialGeometry.Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo :
+    Equiv.Perm (Fin 4) :=
   ⟨![1, 2, 0, 3], ![2, 0, 1, 3], by decide, by decide⟩
 
-def kernelInnerSlotSwap01Perm : Equiv.Perm (Fin 3) :=
+def _root_.DifferentialGeometry.Analysis.Spectral.ricciQuadraticPermutationSwapZeroOne :
+    Equiv.Perm (Fin 3) :=
   ⟨![1, 0, 2], ![1, 0, 2], by decide, by decide⟩
 
-def kernelInnerSlotCyclePerm : Equiv.Perm (Fin 3) :=
+def _root_.DifferentialGeometry.Analysis.Spectral.ricciQuadraticPermutationRotateInputs :
+    Equiv.Perm (Fin 3) :=
   ⟨![1, 2, 0], ![2, 0, 1], by decide, by decide⟩
 
-def kernelInputSlotSwapZeroOne : Equiv.Perm (Fin 3) := kernelInnerSlotSwap01Perm
+def kernelInputSlotSwapZeroOne : Equiv.Perm (Fin 3) := ricciQuadraticPermutationSwapZeroOne
 
-def kernelInputSlotCycleZeroOneTwo : Equiv.Perm (Fin 3) := kernelInnerSlotCyclePerm
+def kernelInputSlotCycleZeroOneTwo : Equiv.Perm (Fin 3) := ricciQuadraticPermutationRotateInputs
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
@@ -825,22 +827,22 @@ theorem kernelField_eq_neg_term_combination (g₀ g₁ : SmoothRiemannianMetric 
       -(reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
           (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4
             (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotCycleOneThreeTwo)
-            (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInnerSlotSwap01Perm
+            (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ricciQuadraticPermutationSwapZeroOne
         + reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
             (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4
               (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotSwapOneTwo)
-              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInnerSlotCyclePerm
+              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ricciQuadraticPermutationRotateInputs
         + ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4
-          (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotDoubleTransposition)
+          (slotPermCc (I := I) (M := M) g₀ ricciQuadraticPermutationSwapBlocks)
             (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)
         + reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
             (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4
-              (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotCycleZeroOneThreeTwo)
-              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInnerSlotSwap01Perm
+              (slotPermCc (I := I) (M := M) g₀ ricciQuadraticPermutationCycleZeroOneThreeTwo)
+              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ricciQuadraticPermutationSwapZeroOne
         + reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
             (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4
-              (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotCycleZeroOneTwo)
-              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInnerSlotCyclePerm) := by
+              (slotPermCc (I := I) (M := M) g₀ ricciQuadraticPermutationCycleZeroOneTwo)
+              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ricciQuadraticPermutationRotateInputs) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
@@ -969,10 +971,11 @@ lemma norm_add_five_le_of_norm_eq {V : Type*} [SeminormedAddCommGroup V] {a b c 
   have t4 := norm_add_le a b
   linarith
 
-def connectionDifferenceContrInsertionReindexPerm : Equiv.Perm (Fin 3) :=
+def _root_.DifferentialGeometry.Geometry.Connection.connectionDifferenceLowOrderPermutation :
+    Equiv.Perm (Fin 3) :=
   ⟨![2, 0, 1], ![1, 2, 0], by decide, by decide⟩
 
-def connectionDifferenceContractionInputCycleZeroTwoOne : Equiv.Perm (Fin 3) := connectionDifferenceContrInsertionReindexPerm
+def connectionDifferenceContractionInputCycleZeroTwoOne : Equiv.Perm (Fin 3) := connectionDifferenceLowOrderPermutation
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -983,7 +986,7 @@ theorem connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_tw
       reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
         (slotExtend (I := I) (M := M) g₀ 2 3
           (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)))
-        connectionDifferenceContrInsertionReindexPerm := by
+        connectionDifferenceLowOrderPermutation := by
   classical
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
@@ -1006,25 +1009,25 @@ theorem connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_tw
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
           (slotExtend (I := I) (M := M) g₀ 2 3
             (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)))
-          connectionDifferenceContrInsertionReindexPerm).toSection x) D) u =
+          connectionDifferenceLowOrderPermutation).toSection x) D) u =
       Tensor0SSpace.toModel D
         ![((RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x ((u 2 : E)) ((u 3 : E)) :
             TangentSpace I x) : E), u 0, u 1] := by
     set D' : Tensor0SSpace 3 I x := Tensor0SSpace.ofModel (I := I) (x := x)
-      (ContinuousMultilinearMap.domDomCongr connectionDifferenceContrInsertionReindexPerm
+      (ContinuousMultilinearMap.domDomCongr connectionDifferenceLowOrderPermutation
         (Tensor0SSpace.toModel D)) with hD'_def
     let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
     have h1 : ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 4 I x from
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
           (slotExtend (I := I) (M := M) g₀ 2 3
             (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)))
-          connectionDifferenceContrInsertionReindexPerm).toSection x) D) =
+          connectionDifferenceLowOrderPermutation).toSection x) D) =
         slotExtendPointwise (I := I) (M := M) 2 3 x
           (slotExtendPointwise (I := I) (M := M) 1 2 x
             (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
               (connectionDifferenceSection (I := I) g₁ g₀).toSection x)) D' := by
       rw [hD'_def]
-      exact reindexCoefficientInputSlotsFiber_apply (I := I) 3 4 connectionDifferenceContrInsertionReindexPerm x _ D
+      exact reindexCoefficientInputSlotsFiber_apply (I := I) 3 4 connectionDifferenceLowOrderPermutation x _ D
     rw [h1]
     conv_lhs => rw [show u = Fin.cons (u 0) (Matrix.vecTail u) from (Fin.cons_self_tail u).symm]
     rw [slotExtendFib_apply_eval (I := I) (M := M) 2 3 x
@@ -1149,7 +1152,7 @@ theorem connectionDifferenceContravariantInsertionField_order0sup_perOrder_l2_ta
         exact riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 4
           (slotExtend (I := I) (M := M) g₀ 2 3
             (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)))
-          connectionDifferenceContrInsertionReindexPerm l x
+          connectionDifferenceLowOrderPermutation l x
       have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + l) x
           ((iteratedCovGrad (I := I) g₀ 3 4 l
             (slotExtend (I := I) (M := M) g₀ 2 3
@@ -1362,43 +1365,43 @@ theorem linearizedRicciConnectionDifferenceOrder1KernelField_order0sup_perOrder_
         -((reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
             (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4
               (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotCycleOneThreeTwo)
-              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInnerSlotSwap01Perm).toSection x
+              (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ricciQuadraticPermutationSwapZeroOne).toSection x
           + (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
               (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4
                 (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotSwapOneTwo)
-                (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInnerSlotCyclePerm).toSection x
+                (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ricciQuadraticPermutationRotateInputs).toSection x
           + (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4
-            (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotDoubleTransposition)
+            (slotPermCc (I := I) (M := M) g₀ ricciQuadraticPermutationSwapBlocks)
               (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)).toSection x
           + (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
               (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4
-                (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotCycleZeroOneThreeTwo)
-                (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInnerSlotSwap01Perm).toSection x
+                (slotPermCc (I := I) (M := M) g₀ ricciQuadraticPermutationCycleZeroOneThreeTwo)
+                (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ricciQuadraticPermutationSwapZeroOne).toSection x
           + (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
               (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4
-                (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotCycleZeroOneTwo)
-                (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInnerSlotCyclePerm).toSection
+                (slotPermCc (I := I) (M := M) g₀ ricciQuadraticPermutationCycleZeroOneTwo)
+                (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ricciQuadraticPermutationRotateInputs).toSection
                   x) := by
       rw [hcomb]
       rfl
     rw [hx]
     set b1 := (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
       (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotCycleOneThreeTwo)
-        (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInnerSlotSwap01Perm).toSection x with
+        (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ricciQuadraticPermutationSwapZeroOne).toSection x with
           hb1
     set b2 := (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
       (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotSwapOneTwo)
-        (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInnerSlotCyclePerm).toSection x with hb2
+        (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ricciQuadraticPermutationRotateInputs).toSection x with hb2
     set b3 := (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4
-      (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotDoubleTransposition)
+      (slotPermCc (I := I) (M := M) g₀ ricciQuadraticPermutationSwapBlocks)
       (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)).toSection x with hb3
     set b4 := (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotCycleZeroOneThreeTwo)
-        (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInnerSlotSwap01Perm).toSection x with
+      (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (slotPermCc (I := I) (M := M) g₀ ricciQuadraticPermutationCycleZeroOneThreeTwo)
+        (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ricciQuadraticPermutationSwapZeroOne).toSection x with
           hb4
     set b5 := (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (slotPermCc (I := I) (M := M) g₀ kernelOutputSlotCycleZeroOneTwo)
-        (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInnerSlotCyclePerm).toSection x with hb5
+      (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (slotPermCc (I := I) (M := M) g₀ ricciQuadraticPermutationCycleZeroOneTwo)
+        (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ricciQuadraticPermutationRotateInputs).toSection x with hb5
     have hneg : riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
         (-(b1 + b2 + b3 + b4 + b5)) =
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x (b1 + b2 + b3 + b4 + b5) := by
@@ -1410,25 +1413,25 @@ theorem linearizedRicciConnectionDifferenceOrder1KernelField_order0sup_perOrder_
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
           ((connectionDifferenceContravariantInsertionField (I := I) g₀ g₁).toSection x) := by
       rw [hb1]; exact term_riemannianFiberNormSq0_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotCycleOneThreeTwo
-        kernelInnerSlotSwap01Perm x
+        ricciQuadraticPermutationSwapZeroOne x
     have e2 : riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x b2 =
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
           ((connectionDifferenceContravariantInsertionField (I := I) g₀ g₁).toSection x) := by
-      rw [hb2]; exact term_riemannianFiberNormSq0_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotSwapOneTwo kernelInnerSlotCyclePerm
+      rw [hb2]; exact term_riemannianFiberNormSq0_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotSwapOneTwo ricciQuadraticPermutationRotateInputs
         x
     have e3 : riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x b3 =
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
           ((connectionDifferenceContravariantInsertionField (I := I) g₀ g₁).toSection x) := by
-      rw [hb3]; exact termOuter_riemannianFiberNormSq0_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotDoubleTransposition x
+      rw [hb3]; exact termOuter_riemannianFiberNormSq0_eq (I := I) (M := M) g₀ g₁ ricciQuadraticPermutationSwapBlocks x
     have e4 : riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x b4 =
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
           ((connectionDifferenceContravariantInsertionField (I := I) g₀ g₁).toSection x) := by
-      rw [hb4]; exact term_riemannianFiberNormSq0_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotCycleZeroOneThreeTwo
-        kernelInnerSlotSwap01Perm x
+      rw [hb4]; exact term_riemannianFiberNormSq0_eq (I := I) (M := M) g₀ g₁ ricciQuadraticPermutationCycleZeroOneThreeTwo
+        ricciQuadraticPermutationSwapZeroOne x
     have e5 : riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x b5 =
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
           ((connectionDifferenceContravariantInsertionField (I := I) g₀ g₁).toSection x) := by
-      rw [hb5]; exact term_riemannianFiberNormSq0_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotCycleZeroOneTwo kernelInnerSlotCyclePerm
+      rw [hb5]; exact term_riemannianFiberNormSq0_eq (I := I) (M := M) g₀ g₁ ricciQuadraticPermutationCycleZeroOneTwo ricciQuadraticPermutationRotateInputs
         x
     have hA1 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 3 4 x b1 b2
     have hA2 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 3 4 x (b1 + b2) b3
@@ -1446,11 +1449,11 @@ theorem linearizedRicciConnectionDifferenceOrder1KernelField_order0sup_perOrder_
       rw [hcomb, iteratedCovGrad_neg, norm_neg, iteratedCovGrad_add, iteratedCovGrad_add,
         iteratedCovGrad_add, iteratedCovGrad_add]
       exact norm_add_five_le_of_norm_eq
-        (term_norm_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotCycleOneThreeTwo kernelInnerSlotSwap01Perm l)
-        (term_norm_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotSwapOneTwo kernelInnerSlotCyclePerm l)
-        (termOuter_norm_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotDoubleTransposition l)
-        (term_norm_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotCycleZeroOneThreeTwo kernelInnerSlotSwap01Perm l)
-        (term_norm_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotCycleZeroOneTwo kernelInnerSlotCyclePerm l)
+        (term_norm_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotCycleOneThreeTwo ricciQuadraticPermutationSwapZeroOne l)
+        (term_norm_eq (I := I) (M := M) g₀ g₁ kernelOutputSlotSwapOneTwo ricciQuadraticPermutationRotateInputs l)
+        (termOuter_norm_eq (I := I) (M := M) g₀ g₁ ricciQuadraticPermutationSwapBlocks l)
+        (term_norm_eq (I := I) (M := M) g₀ g₁ ricciQuadraticPermutationCycleZeroOneThreeTwo ricciQuadraticPermutationSwapZeroOne l)
+        (term_norm_eq (I := I) (M := M) g₀ g₁ ricciQuadraticPermutationCycleZeroOneTwo ricciQuadraticPermutationRotateInputs l)
     have hsq := pow_le_pow_left₀ (norm_nonneg (iteratedCovGrad (I := I) g₀ 3 4 l
       (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁))) h5 2
     have h25 : (5 * ‖iteratedCovGrad (I := I) g₀ 3 4 l

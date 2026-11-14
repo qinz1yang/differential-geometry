@@ -523,11 +523,11 @@ theorem parabolicGradientComponent_holderWith_restrict
     rw [ENNReal.ofReal_mul Kdu.coe_nonneg, ENNReal.ofReal_coe_nnreal,
       ENNReal.ofReal_rpow_of_nonneg dist_nonneg alpha.coe_nonneg])
 
-def parabolicLowerOrderSupConst
+def _root_.DifferentialGeometry.Analysis.Schauder.lowerOrderSupConst
     (Bb : n → NNReal) (Bc Mdu Mu : NNReal) : NNReal :=
   (∑ i, Bb i * Mdu) + Bc * Mu
 
-def parabolicLowerOrderHolderConst
+def _root_.DifferentialGeometry.Analysis.Schauder.lowerOrderHolderConst
     (Kb Bb : n → NNReal) (Kc Kdu Ku Mdu Bc Mu : NNReal) : NNReal :=
   (∑ i, (Bb i * Kdu + Mdu * Kb i)) + (Bc * Ku + Mu * Kc)
 
@@ -535,10 +535,10 @@ omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
   [NormedSpace Real F] in
 theorem parabolicLowerOrderSupConst_add
     (Bb : n → NNReal) (Bc Mdu₁ Mdu₂ Mu₁ Mu₂ : NNReal) :
-    parabolicLowerOrderSupConst Bb Bc (Mdu₁ + Mdu₂) (Mu₁ + Mu₂) =
-      parabolicLowerOrderSupConst Bb Bc Mdu₁ Mu₁ +
-        parabolicLowerOrderSupConst Bb Bc Mdu₂ Mu₂ := by
-  unfold parabolicLowerOrderSupConst
+    lowerOrderSupConst Bb Bc (Mdu₁ + Mdu₂) (Mu₁ + Mu₂) =
+      lowerOrderSupConst Bb Bc Mdu₁ Mu₁ +
+        lowerOrderSupConst Bb Bc Mdu₂ Mu₂ := by
+  unfold lowerOrderSupConst
   simp only [mul_add, Finset.sum_add_distrib]
   ring
 
@@ -546,9 +546,9 @@ omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
   [NormedSpace Real F] in
 theorem parabolicLowerOrderSupConst_nnreal_mul
     (d : NNReal) (Bb : n → NNReal) (Bc Mdu Mu : NNReal) :
-    parabolicLowerOrderSupConst Bb Bc (d * Mdu) (d * Mu) =
-      d * parabolicLowerOrderSupConst Bb Bc Mdu Mu := by
-  unfold parabolicLowerOrderSupConst
+    lowerOrderSupConst Bb Bc (d * Mdu) (d * Mu) =
+      d * lowerOrderSupConst Bb Bc Mdu Mu := by
+  unfold lowerOrderSupConst
   rw [mul_add, Finset.mul_sum]
   congr 1
   · apply Finset.sum_congr rfl
@@ -561,11 +561,11 @@ omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
 theorem parabolicLowerOrderHolderConst_add
     (Kb Bb : n → NNReal) (Kc Bc : NNReal)
     (Kdu₁ Kdu₂ Ku₁ Ku₂ Mdu₁ Mdu₂ Mu₁ Mu₂ : NNReal) :
-    parabolicLowerOrderHolderConst Kb Bb Kc
+    lowerOrderHolderConst Kb Bb Kc
         (Kdu₁ + Kdu₂) (Ku₁ + Ku₂) (Mdu₁ + Mdu₂) Bc (Mu₁ + Mu₂) =
-      parabolicLowerOrderHolderConst Kb Bb Kc Kdu₁ Ku₁ Mdu₁ Bc Mu₁ +
-        parabolicLowerOrderHolderConst Kb Bb Kc Kdu₂ Ku₂ Mdu₂ Bc Mu₂ := by
-  unfold parabolicLowerOrderHolderConst
+      lowerOrderHolderConst Kb Bb Kc Kdu₁ Ku₁ Mdu₁ Bc Mu₁ +
+        lowerOrderHolderConst Kb Bb Kc Kdu₂ Ku₂ Mdu₂ Bc Mu₂ := by
+  unfold lowerOrderHolderConst
   simp only [mul_add, add_mul, Finset.sum_add_distrib]
   ring
 
@@ -574,10 +574,10 @@ omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
 theorem parabolicLowerOrderHolderConst_nnreal_mul
     (d : NNReal) (Kb Bb : n → NNReal)
     (Kc Bc Kdu Ku Mdu Mu : NNReal) :
-    parabolicLowerOrderHolderConst Kb Bb Kc
+    lowerOrderHolderConst Kb Bb Kc
         (d * Kdu) (d * Ku) (d * Mdu) Bc (d * Mu) =
-      d * parabolicLowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu := by
-  unfold parabolicLowerOrderHolderConst
+      d * lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu := by
+  unfold lowerOrderHolderConst
   rw [mul_add, Finset.mul_sum]
   congr 1
   · apply Finset.sum_congr rfl
@@ -587,24 +587,24 @@ theorem parabolicLowerOrderHolderConst_nnreal_mul
 
 def parabolicLowerOrderInterpolationSupConst
     (Bb : n → NNReal) (Bc epsilon C M : NNReal) : NNReal :=
-  parabolicLowerOrderSupConst Bb Bc (2 * M / epsilon + C * epsilon) M
+  lowerOrderSupConst Bb Bc (2 * M / epsilon + C * epsilon) M
 
 def parabolicLowerOrderInterpolationHolderConst
     (Kb Bb : n → NNReal)
     (Kc Bc epsilon alpha C M : NNReal) : NNReal :=
-  parabolicLowerOrderHolderConst Kb Bb Kc
+  lowerOrderHolderConst Kb Bb Kc
     (parabolicSpatialGradientInterpolationConst epsilon alpha C M)
     (parabolicValueInterpolationConst epsilon alpha C M)
     (2 * M / epsilon + C * epsilon) Bc M
 
 def bufferedParabolicLowerOrderInterpolationSupConst
     (Bb : n → NNReal) (Bc epsilon C M : NNReal) : NNReal :=
-  parabolicLowerOrderSupConst Bb Bc (2 * M / epsilon + C * epsilon) M
+  lowerOrderSupConst Bb Bc (2 * M / epsilon + C * epsilon) M
 
 def bufferedParabolicLowerOrderInterpolationHolderConst
     (Kb Bb : n → NNReal)
     (Kc Bc epsilon delta alpha C M : NNReal) : NNReal :=
-  parabolicLowerOrderHolderConst Kb Bb Kc
+  lowerOrderHolderConst Kb Bb Kc
     (bufferedParabolicSpatialGradientInterpolationConst
       epsilon delta alpha C M)
     (parabolicValueInterpolationConst epsilon alpha C M)
@@ -767,8 +767,8 @@ theorem norm_parabolicLowerOrderTerm_le
     (hu : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu)
     (p : ParabolicPoint (LowerOrder.Euc n)) (hp : p ∈ Q) :
     ‖parabolicLowerOrderTerm b c u p‖ ≤
-      parabolicLowerOrderSupConst Bb Bc Mdu Mu := by
-  rw [parabolicLowerOrderTerm_apply, parabolicLowerOrderSupConst,
+      lowerOrderSupConst Bb Bc Mdu Mu := by
+  rw [parabolicLowerOrderTerm_apply, lowerOrderSupConst,
     NNReal.coe_add]
   exact (norm_add_le _ _).trans (add_le_add
     (norm_parabolicDriftTerm_le b u Bb Mdu hb hdu p hp)
@@ -785,7 +785,7 @@ theorem eSupNormOn_parabolicLowerOrderTerm_le
     (hdu : ∀ p, p ∈ Q → ‖parabolicSpatialJet 1 u p‖ ≤ Mdu)
     (hu : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu) :
     eSupNormOn Q (parabolicLowerOrderTerm b c u) ≤
-      parabolicLowerOrderSupConst Bb Bc Mdu Mu := by
+      lowerOrderSupConst Bb Bc Mdu Mu := by
   rw [eSupNormOn_le]
   intro p hp
   rw [ENNReal.ofReal_le_coe]
@@ -808,7 +808,7 @@ theorem parabolicLowerOrderTerm_holderWith_restrict
     (hcNorm : ∀ p, p ∈ Q → ‖c p‖ ≤ Bc)
     (hduNorm : ∀ p, p ∈ Q → ‖parabolicSpatialJet 1 u p‖ ≤ Mdu)
     (huNorm : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu) :
-    HolderWith (parabolicLowerOrderHolderConst
+    HolderWith (lowerOrderHolderConst
       Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
       (Q.domRestrict (parabolicLowerOrderTerm b c u)) := by
   exact (parabolicDriftTerm_holderWith_restrict
@@ -1108,10 +1108,10 @@ theorem parabolic_nondivergence_schauder_estimate_of_frozen_representation
     eParabolicC2HolderGaugeOn alpha
         (parabolicCylinder (Ioc (0 : Real) T) Set.univ) u ≤
       spdHeatPotentialSchauderConst (fun i j ↦ a i j p0) hA alpha
-        ((KL + parabolicLowerOrderHolderConst
+        ((KL + lowerOrderHolderConst
           Kb Bb Kc Kdu Ku X Bc X) +
             X * parabolicMatrixFreezeHolderConst Ka omega)
-        ((BL + parabolicLowerOrderSupConst Bb Bc X X) +
+        ((BL + lowerOrderSupConst Bb Bc X X) +
           X * parabolicMatrixFreezeSupConst omega) T := by
   let Q : Set (ParabolicPoint (LowerOrder.Euc n)) :=
     parabolicCylinder (Icc (0 : Real) S) Set.univ
@@ -1122,8 +1122,8 @@ theorem parabolic_nondivergence_schauder_estimate_of_frozen_representation
     have hzero := parabolicSpatialJet_norm_le hu (j := 0) (by omega) hp
     simpa only [parabolicSpatialJet, norm_iteratedFDeriv_zero] using hzero
   exact parabolic_variable_coefficient_schauder_estimate_of_lower_order_source
-    (Klo := parabolicLowerOrderHolderConst Kb Bb Kc Kdu Ku X Bc X)
-    (Blo := parabolicLowerOrderSupConst Bb Bc X X)
+    (Klo := lowerOrderHolderConst Kb Bb Kc Kdu Ku X Bc X)
+    (Blo := lowerOrderSupConst Bb Bc X X)
     halpha0 halpha1 hT hTS a p0 hA b c u g hrep hgfrozen
     hsourceBound hsourceHolder
     (eSupNormOn_parabolicLowerOrderTerm_le b c u Bb Bc X X
@@ -1185,9 +1185,9 @@ theorem parabolic_nondivergence_schauder_estimate_of_small_freeze_defect
     eParabolicC2HolderGaugeOn alpha
         (parabolicCylinder (Ioc (0 : Real) T) Set.univ) u ≤
       (spdHeatPotentialSchauderConst (fun i j ↦ a i j p0) hA alpha
-        (KL + parabolicLowerOrderHolderConst
+        (KL + lowerOrderHolderConst
           Kb Bb Kc Kdu Ku X Bc X)
-        (BL + parabolicLowerOrderSupConst Bb Bc X X) T /
+        (BL + lowerOrderSupConst Bb Bc X X) T /
         (1 - spdParabolicSchauderDefectConst
           (fun i j ↦ a i j p0) hA alpha Ka omega T) : NNReal) := by
   have hraw := parabolic_nondivergence_schauder_estimate_of_frozen_representation

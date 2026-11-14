@@ -245,9 +245,6 @@ def lieCorrectionZeroMixedConnectionHalfExpansion (g₀ g₁ gB : SmoothRiemanni
           (slotExtendIter (I := I) (M := M) g₀ 0 3 2
             (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)))))
 
-def lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation : Equiv.Perm (Fin 4) :=
-  ⟨![0, 1, 3, 2], ![0, 1, 3, 2], by decide, by decide⟩
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma lieCorrectionZeroMixedConnection_trace_output_swap (g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (x : M) (Z : Tensor0SSpace 4 I x) :

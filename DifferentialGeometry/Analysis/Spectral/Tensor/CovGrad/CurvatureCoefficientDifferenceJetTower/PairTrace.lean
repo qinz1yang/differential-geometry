@@ -249,11 +249,6 @@ lemma phiDtPair_covGrad_zero (g₀ : SmoothRiemannianMetric I M) :
     (slotExtend (I := I) (M := M) g₀ 4 2 (cometricDoubleTraceField (I := I) g₀ 2))]
   rw [add_zero]
 
-def pairTraceSlotPermutation : Equiv.Perm (Fin 6) :=
-  ⟨fun i => (![1, 3, 4, 5, 0, 2] : Fin 6 → Fin 6) i,
-   fun i => (![4, 0, 5, 1, 2, 3] : Fin 6 → Fin 6) i,
-   by decide, by decide⟩
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 lemma slotExtend_toModel_cons_pairTrace
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
