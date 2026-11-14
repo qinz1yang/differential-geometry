@@ -194,6 +194,7 @@ theorem exists_sobolev_pointwise_bound_first_order (g₀ : SmoothRiemannianMetri
       Tensor0SBundle.TensorRSSpace 0 (2 + 1) I x)‖ := norm_nonneg _
   nlinarith only [h1', hb, hnn, mul_nonneg hCsob_nn hR]
 
+omit [I.Boundaryless] in
 private theorem riemannCurvatureCoefficientFieldGridWindow (g₀ : SmoothRiemannianMetric I M) (Λ0 : ℝ)
     (hΛ0 : 0 ≤ Λ0) :
     ∃ C : ℕ → ℝ, (∀ w, 0 ≤ C w) ∧

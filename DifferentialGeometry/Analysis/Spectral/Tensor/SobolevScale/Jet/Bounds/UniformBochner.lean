@@ -86,7 +86,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [CompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem rawLap_le_secGrad_dim
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     ‖rawTensorConnLapSmooth (I := I) g₀ 0 s S‖ ≤
@@ -274,7 +274,7 @@ theorem bochner_step_uniform
       (covGrad (I := I) (M := M) g₀ 0 (s + k) P).toFun)
   exact bochner_scalar_close hbase_le hpair_bound hneg_le
 
-omit [CompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem roughLapComm_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -989,7 +989,7 @@ theorem hsCovsum_uniform
   rw [Real.sqrt_sq hnorm_nn, Real.sqrt_sq hrhs_nn] at hsqrt
   simpa only [hSall_def] using hsqrt
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem iterLapGradComm_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -1766,7 +1766,7 @@ theorem covsum_hs_three
       dsimp [C₂, C₃, N, h3CovsumC]
       ring
 
-omit [CompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem roughLapComm_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -1987,7 +1987,7 @@ theorem rawConnLapIter_const
           (mul_le_mul_of_nonneg_left hsub_le hCfun_nn)
     _ = ((Module.finrank ℝ E : ℝ) + roughLapCommC Fc a 0) * FULL := by ring
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem baseAddLower_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -2372,7 +2372,7 @@ theorem jetEven_const
     _ = ((2 * k + 1 : ℕ) : ℝ) * (ellipticEngC Fc (Module.finrank ℝ E) (2 * k) * ((k : ℝ) + 1)) * Nspec := by
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; push_cast; ring
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem iterRawLap_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)

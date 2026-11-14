@@ -173,7 +173,7 @@ theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (σ a r : 
   rw [hiter a X, hiter (a - r) X, hiter r Y] at h
   simpa only [SmoothCcTensor.inner_def] using h
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem termLadder_pairing_abs_le_transport (g : SmoothRiemannianMetric I M)
     (σ a r : ℕ) (hr : r ≤ a) (X Y : SmoothCcTensor g 0 σ) :
     |tensorL2Inner (I := I) (M := M) g 0 σ
@@ -259,7 +259,7 @@ theorem termAsm_iterL_norm_le (g₀ : SmoothRiemannianMetric I M) (σ a : ℕ) :
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem termAsm_shifted_jetSum_le (g₀ : SmoothRiemannianMetric I M) (base c : ℕ)
     (u₀ : SmoothCcTensor g₀ 0 2) :
     ∑ a ∈ Finset.range c,

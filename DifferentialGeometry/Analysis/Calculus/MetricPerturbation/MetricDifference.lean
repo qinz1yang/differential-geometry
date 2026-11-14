@@ -301,7 +301,7 @@ theorem metricDifference_order0_bound (gBase g₀ : SmoothRiemannianMetric I M) 
 omit [NeZero (Module.finrank ℝ E)] in
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem metricDifference_orderPos_bound (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (a : ℕ) (hjet : MetricCovDerivOrderBoundOn Set.univ (a + 1) g₀ gBase Λ) (x : M) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + (a + 1)) I b) :=

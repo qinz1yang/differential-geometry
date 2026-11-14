@@ -128,7 +128,7 @@ private lemma ofReal_tensorL2Norm_toFun_eq_nnnorm_toCcTensor
   rw [← h_norm_eq, ← coe_nnnorm_eq_ofReal_norm]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma nnnorm_toCcTensor_le_nnnorm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) :

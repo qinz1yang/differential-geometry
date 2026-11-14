@@ -215,7 +215,7 @@ lemma unitModel_rawConnLap_eq_frame_sum_covariantTensor
   exact secondCovDeriv_frame_unitEval_eq_iteratedCovGrad_gen (I := I) g₀ t W x v i
 
 omit [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem rawTensorConnLapSmooth_eq_operatorFieldApplication_cometricDoubleTrace_of_rank
     (g₀ : SmoothRiemannianMetric I M) (t : ℕ) (W : SmoothCcTensor g₀ 0 t) :
     rawTensorConnLapSmooth (I := I) g₀ 0 t W =
@@ -466,7 +466,7 @@ private lemma unitModel_operatorFieldApplication_slotExtend_slotExtend_cometric
   rw [TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)]
   rfl
 
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iteratedCovGrad_two_operatorFieldApplication_cometricDoubleTrace_eq
     (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (W : SmoothCcTensor g₀ 0 (p + 2)) :
     iteratedCovGrad (I := I) g₀ 0 p 2

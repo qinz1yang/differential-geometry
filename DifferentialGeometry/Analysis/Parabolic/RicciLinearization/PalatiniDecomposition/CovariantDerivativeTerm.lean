@@ -2541,7 +2541,7 @@ private theorem palatiniXd_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
   rw [hswap]
   exact palatiniCovDerivTerm_fourfold_scalar hhalf
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma palatiniCovDerivTerm_slotTower_le
     (g : SmoothRiemannianMetric I M) (X : SmoothCcTensor g 0 4) (l : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 (6 + l) x

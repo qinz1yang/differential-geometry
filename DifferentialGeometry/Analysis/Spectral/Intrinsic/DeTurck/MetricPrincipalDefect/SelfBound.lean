@@ -139,7 +139,7 @@ private theorem pureSelf_grid
   rw [pureSelf_eq (I := I) (M := M) g]
   exact doubleTrace_grid (I := I) (M := M) g i x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem ricciSelf_riemannianFiberNormSq_le
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x

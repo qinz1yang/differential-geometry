@@ -644,6 +644,7 @@ lemma lieFirstOrder_normSq_iteratedCovGrad_raiseDomDom_eq (g₀ : SmoothRiemanni
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_raiseDomDom_eq (I := I) (M := M) g₀ σ κ' n x
 
+omit [I.Boundaryless] in
 private theorem lieFirstOrder_operatorFieldApplication12_normSq_le (g₀ : SmoothRiemannianMetric I M)
     (Φ : SmoothCcTensor g₀ 1 2) (W : SmoothCcTensor g₀ 1 1) (q : ℕ)
     (C2q ΛΦ ΛW FΦq FWq : ℝ) (hC2q : 0 ≤ C2q) (hΛΦ : 0 ≤ ΛΦ) (hΛW : 0 ≤ ΛW)

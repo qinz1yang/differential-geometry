@@ -64,7 +64,7 @@ private lemma norm_iteratedCovGrad_domDomCongrSection_eq
       riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) g σ S n x
   rw [hpt]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma norm_iteratedCovGrad_ccTensor02Symm_le
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2) (m : ℕ) :
     ‖iteratedCovGrad (I := I) g 0 2 m (ccTensor02Symm (I := I) g P)‖ ≤

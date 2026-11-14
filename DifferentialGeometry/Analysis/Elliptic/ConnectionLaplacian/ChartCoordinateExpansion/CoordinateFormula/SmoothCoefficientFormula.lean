@@ -732,6 +732,7 @@ private lemma linearFormula_algebra
   rw [hLeib_partial_collapse, hLeib_partial_factor.symm, hLeib_zeroth_match]
   exact linearFormula_reassemble _ _ _ _ _ _ _
 
+omit [BoundarylessManifold I M] in
 private theorem rawTensorConnLap_chartα_raw_eq_T₀_linear_formula_pointwise
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))

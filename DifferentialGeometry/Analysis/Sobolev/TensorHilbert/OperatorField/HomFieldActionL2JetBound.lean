@@ -77,7 +77,7 @@ theorem sqrt_finset_sum_sq_le_sum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
         Real.sqrt_le_sqrt hsq
     _ = ∑ i ∈ s, f i := Real.sqrt_sq hsum_nn
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem exists_homTensorRSFieldApply_iteratedCovGrad_l2_window_bound
     (g : SmoothRiemannianMetric I M) (r m c : ℕ)
     (Q : HomTensorRSField (E := E) (M := M) r m c I) :

@@ -117,7 +117,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_neg (g : SmoothRiemannianMetric I M)
     Pi.smul_apply, riemannianFiberNormSqSmul]
   norm_num
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma riemannianFiberNormSqTermEq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (l : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + l) x

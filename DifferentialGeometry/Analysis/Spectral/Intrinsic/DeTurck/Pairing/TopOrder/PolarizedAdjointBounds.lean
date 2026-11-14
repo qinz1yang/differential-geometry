@@ -61,7 +61,7 @@ private local instance edgePartnerBiTensorRSFiberBundle (r s : ℕ) :
   Tensor0SBundle.tensorRSBundleFiber r s
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma edgeRaise_zero_mul (g gm : SmoothRiemannianMetric I M)
     (W P : SmoothCcTensor g 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),

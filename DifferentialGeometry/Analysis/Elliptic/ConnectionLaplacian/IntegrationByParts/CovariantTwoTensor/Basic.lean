@@ -543,6 +543,7 @@ lemma divergence_dirichletVF_eq
         (smoothOrthoFrame (I := I) g b i) (smoothOrthoFrame (I := I) g b i)
         (fun y : M => T.toSection y) b) Finset.univ
 
+omit [BoundarylessManifold I M] in
 theorem green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) :
     tensorL2Inner (I := I) (M := M) g 0 (2 + 1)

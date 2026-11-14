@@ -372,7 +372,7 @@ private lemma b4_bP_le_grid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (m : ℕ) 
     (fun n _ => Finset.sum_nonneg (fun e _ =>
       Finset.prod_nonneg (fun k _ => hb (e k)))) hmem1
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma b4_slotIter_le (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (Φ : SmoothCcTensor g r s) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g (r + w) ((s + w) + i) x
@@ -424,7 +424,7 @@ private lemma b4JoinK_nonneg (u v : ℕ) (A B : ℕ → ℝ)
   exact mul_nonneg (mul_nonneg (hA i) (hB j))
     (Combinatorics.antidiagonalTupleGridWindowMulConst_nonneg (i + u) (j + v))
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma b4_join_antidiagonalTupleGridWindow (g : SmoothRiemannianMetric I M)
     (p a b u v n : ℕ) (Φ : SmoothCcTensor g a b) (W : SmoothCcTensor g p a)
     (x : M) (grid : ℕ → ℝ) (hgrid : ∀ j, 0 ≤ grid j)
@@ -1568,7 +1568,7 @@ theorem metricLoweredConnectionDifferenceCorrection_metric_difference_sobolev_tw
   rw [heq]
   simpa only [b4Jet2, W, W₁, W₂] using hraw
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma b4_pk3_riemannianFiberNormSq_le (g₀ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2) (q : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (5 + q) x

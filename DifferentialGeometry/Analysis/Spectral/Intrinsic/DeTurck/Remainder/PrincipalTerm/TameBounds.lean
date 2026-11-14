@@ -1281,6 +1281,7 @@ section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
 
+omit [I.Boundaryless] in
 lemma DeTurckRemainderPrincipalTerm.slotExtend_norm_bound (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g₀ r s) :
     ‖slotExtend (I := I) (M := M) g₀ r s Φ‖ ≤

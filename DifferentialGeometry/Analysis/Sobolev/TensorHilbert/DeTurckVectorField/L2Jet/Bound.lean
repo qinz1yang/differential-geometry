@@ -1235,7 +1235,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceVariatio
         riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 0 1 i
           (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg) x
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma deTurckVectorFieldCovariantDerivativeEndomorphismBilinCovGradTerm_iteratedCovGrad_norm_eq_succ (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 0 2 i

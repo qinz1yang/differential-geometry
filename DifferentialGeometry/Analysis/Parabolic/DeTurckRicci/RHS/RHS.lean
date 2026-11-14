@@ -331,7 +331,7 @@ theorem uniformCovDerivVF_of
   dsimp [vfZeroC, C₀, C₁]
   ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem uniformCovDerivVF
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
@@ -353,7 +353,7 @@ theorem uniformCovDerivVF
 noncomputable def rhsZeroC (Λ Kb : ℝ) : ℝ :=
   2 * ricciZeroC (E := E) Λ Kb + 2 * vfZeroC (E := E) Λ
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem uniformRHSBilin_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
     {Kb : ℝ} (hKb0 : 0 ≤ Kb)

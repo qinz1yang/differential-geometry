@@ -163,6 +163,7 @@ private theorem repr_lap_inner
       (reprScalar0_smooth (I := I) (M := M) v hv) x Fin.elim0
   rw [hlap, hrepr]
 
+omit [BoundarylessManifold I M] in
 theorem grad_energy_eq
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)

@@ -763,7 +763,7 @@ theorem normalForm_zeroRS (g : SmoothRiemannianMetric I M) (r : ℕ)
   rfl
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem normalForm_of_baseRS (g : SmoothRiemannianMetric I M) (r : ℕ)
     (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + p))
     (covGrad_op : ∀ (p rr : ℕ) (W : SmoothCcTensor g r rr),
@@ -811,7 +811,7 @@ theorem operatorFieldApplication_iteratedCovGrad_succ_of_covGrad (g : SmoothRiem
     castRankCc_operatorFieldComposition_iteratedCovGrad_covGrad (g := g) 0 p r k Ψ W
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem isIteratedCovGradNormalForm_succ (g : SmoothRiemannianMetric I M)
     (op : ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p))
     (covGrad_op : ∀ (p r : ℕ) (W : SmoothCcTensor g 0 r),

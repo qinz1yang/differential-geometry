@@ -274,7 +274,7 @@ theorem unitModel_covGrad_of_unitModel_domDomCongr
     (fun _ : Fin s => TangentSpace I y) ℝ => T (Matrix.vecTail w)) h
   exact happ
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem homTensorRSFieldApply_swap_rawConnLap_comm (g : SmoothRiemannianMetric I M) (t : ℕ)
     (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
     (hF : ∀ (x : M) (T : TensorRSSpace 0 (t + 2) I x) (D : Tensor0SSpace 0 I x)

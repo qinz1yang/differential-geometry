@@ -378,7 +378,7 @@ lemma curry_covApply_unitGradFieldCovariantTensor_eq_abstractHess
     ((leviCivitaConnection (I := I) g).toFun w y (B y))]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 lemma covGrad_covDeriv_leadingSlot_secondOrder_eq_abstract
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {B w : Π b : M, TangentSpace I b}

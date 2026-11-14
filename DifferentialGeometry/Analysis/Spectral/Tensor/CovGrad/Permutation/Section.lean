@@ -63,7 +63,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (sigma : Equiv.Perm (Fin s))
     (R : SmoothCcTensor g r s) (i : ℕ) (x : M) :

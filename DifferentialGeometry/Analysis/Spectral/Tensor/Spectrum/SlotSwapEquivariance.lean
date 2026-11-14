@@ -105,7 +105,7 @@ theorem norm_domDomCongrSection {s : ℕ} (σ : Equiv.Perm (Fin s))
   have h2 : (0 : ℝ) ≤ ‖U‖ := norm_nonneg _
   rw [← Real.sqrt_sq h1, ← Real.sqrt_sq h2, hsq]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem inner_domDomCongrSection_swap (A B : SmoothCcTensor g 0 2) :
     ⟪domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) A, B⟫_ℝ =
       ⟪A, domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) B⟫_ℝ := by
@@ -134,7 +134,7 @@ private lemma inner_toL2_domDomCongrSection_swap (A B : SmoothCcTensor g 0 2) :
   rw [SmoothCcTensor.inner_toL2, SmoothCcTensor.inner_toL2]
   exact inner_domDomCongrSection_swap (I := I) (M := M) g A B
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem rawTensorConnLapSmooth_domDomCongrSection {s : ℕ}
     (σ : Equiv.Perm (Fin s)) (U : SmoothCcTensor g 0 s) :
     rawTensorConnLapSmooth (I := I) g 0 s (domDomCongrSection (I := I) g σ U) =

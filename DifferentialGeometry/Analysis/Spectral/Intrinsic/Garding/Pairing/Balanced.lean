@@ -92,7 +92,7 @@ private theorem iterL_norm_le (g : SmoothRiemannianMetric I M) (s a : ℕ) :
   refine ⟨C 0, hC_nn 0, fun v => ?_⟩
   simpa only [Nat.zero_add, iteratedCovGrad_zero] using hC 0 v
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem iterL_pair_le (g : SmoothRiemannianMetric I M)
     (s a r : ℕ) (hr : r ≤ a) (A B : SmoothCcTensor g 0 s) :
     |tensorL2Inner (I := I) (M := M) g 0 s

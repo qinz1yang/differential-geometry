@@ -674,7 +674,7 @@ def connectionDifferenceCovariantDerivativeContraction (g gm : SmoothRiemannianM
         tangentSpaceModelContinuousLinearEquiv (I := I) x c])
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank Real E)] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem connectionDifferenceCovariantDerivativeContraction_pairing (g gm : SmoothRiemannianMetric I M) (x : M)
     (r p u v : TangentSpace I x) :
     g.inner x (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x p u v) r =
@@ -1282,7 +1282,7 @@ private lemma ricW_D (g gm : SmoothRiemannianMetric I M)
       (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x p u v),
     connectionDifferenceCovariantDerivativeContraction_pairing]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem ricciCovariantDerivativeConnectionDifference_reduced_expansion (g gm : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2)
     (hWsymm : ∀ (x : M) (u v : TangentSpace I x),

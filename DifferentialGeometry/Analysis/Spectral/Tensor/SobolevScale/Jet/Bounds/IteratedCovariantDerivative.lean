@@ -170,7 +170,7 @@ private theorem h1_norm_sq_jet_core
       (covGrad (I := I) (M := M) g r s S)]
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem h1_norm_second_covGrad_le_four_jet
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :

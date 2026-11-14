@@ -59,6 +59,7 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_slotExtend_norm_sq_le
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
     (Φ : SmoothCcTensor g r s) :
@@ -154,6 +155,7 @@ theorem reindexCoefficientInputSlots_sub
     reindexCoefficientInputSlotsFiber_apply, reindexCoefficientInputSlotsFiber_apply,
     sub_apply]
 
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_rsDomDomCongrSection_norm_sq
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g r s) (i : ℕ) :

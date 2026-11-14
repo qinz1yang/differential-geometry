@@ -148,7 +148,7 @@ theorem oneMinusConnLapSmoothIter_add
     rw [show k + 1 + b = (k + b) + 1 from by omega, oneMinusConnLapSmoothIter_succ,
       oneMinusConnLapSmoothIter_succ, ih]
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmoothIter_l2Inner_sym_split
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a b : ℕ)
     (A B : SmoothCcTensor g r s) :

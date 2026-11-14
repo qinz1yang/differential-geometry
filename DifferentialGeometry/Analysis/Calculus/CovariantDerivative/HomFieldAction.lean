@@ -240,7 +240,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_order_congr (g : SmoothRiemannianM
 
 end NormedIteratedCovGrad
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem exists_homTensorRSFieldApply_on_jet_iteratedCovGrad_window_bound (g : SmoothRiemannianMetric I M)
     (r s j c : ℕ) (Q : HomTensorRSField (E := E) (M := M) r (s + j) c I) :
     ∃ cc : ℕ → ℝ, (∀ k, 0 ≤ cc k) ∧

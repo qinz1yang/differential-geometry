@@ -74,6 +74,7 @@ lemma rawConnLap_l2Inner_covGrad_split_covariantTensor
   have h : CompactSpace M := inferInstance
   exact rawTensorConnLap_l2Inner_covGrad_split_rs (I := I) (M := M) g 0 s S
 
+omit [BoundarylessManifold I M] in
 theorem weitzenbock_integrated_covGrad_l2_normSq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     tensorL2Norm (I := I) (M := M) g 0 (s + 1 + 1)

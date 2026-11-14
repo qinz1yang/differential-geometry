@@ -81,7 +81,7 @@ lemma contMDiff_curried_covApply_unitGradField
     (contMDiff_covApply_unitGradField (I := I) (M := M) g T₀ hX)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 lemma curriedSection_covApply_unitGradField_eq
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X Y : Π b : M, TangentSpace I b}

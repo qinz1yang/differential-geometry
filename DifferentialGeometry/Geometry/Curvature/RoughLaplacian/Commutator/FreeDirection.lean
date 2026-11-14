@@ -113,7 +113,7 @@ lemma frame_trace_third_eq_swap_unit
   rw [hswap, add_apply, sum_apply]
 
 omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 lemma curry_unitGradAbstractRoughLap_along
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) :

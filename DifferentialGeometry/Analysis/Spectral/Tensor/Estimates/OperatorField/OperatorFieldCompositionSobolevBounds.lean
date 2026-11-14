@@ -123,7 +123,7 @@ private theorem rs_l6_l3_l2
           (riemannianVolumeMeasure (I := I) (M := M) g) :=
   general_rs_l6_l3_l2 g p r c Φ W
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem operator_field_composition_h1_bound_of_embedding_bounds
     (g : SmoothRiemannianMetric I M) (p r c : ℕ)
     (Cpt CΦ CG : ℝ) (hCpt : 0 ≤ Cpt) (hCΦ : 0 ≤ CΦ) (hCG : 0 ≤ CG)
@@ -290,7 +290,7 @@ theorem operator_field_composition_h1_bound_of_embedding_bounds
     _ ≤ Cpt * A * B + (Cpt + Ks) * A * B := add_le_add hY0 hY1
     _ = K * A * B := by dsimp [K, Ks, sd]; ring
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem operator_field_composition_h2_bound_of_embedding_bounds
     (g : SmoothRiemannianMetric I M) (p r c : ℕ)
     (Cpt CG CW : ℝ) (hCpt : 0 ≤ Cpt) (hCG : 0 ≤ CG) (hCW : 0 ≤ CW)

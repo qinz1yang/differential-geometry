@@ -169,6 +169,7 @@ theorem lieCorrectionZero_twoTerm_fn (g₀ : SmoothRiemannianMetric I M) (r₁ r
   choose C2 hC2_nn hC2 using h
   exact ⟨C2, hC2_nn, hC2⟩
 
+omit [I.Boundaryless] in
 theorem lieCorrectionZero_operatorFieldComposition_normSq_le (g₀ : SmoothRiemannianMetric I M)
     (p a b : ℕ) (Φ : SmoothCcTensor g₀ a b) (W : SmoothCcTensor g₀ p a) (q : ℕ)
     (C2q ΛΦ ΛW FΦq FWq : ℝ) (hC2q : 0 ≤ C2q) (hΛΦ : 0 ≤ ΛΦ) (hΛW : 0 ≤ ΛW)
@@ -3595,7 +3596,7 @@ lemma lieCorrectionZero_riemannianFiberNormSq_toSection_sub_le (g : SmoothRieman
   refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g r s x _ _) ?_
   rw [riemannianFiberNormSq_neg_fib (I := I) (M := M) g r s x (B.toSection x)]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 lemma lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_slotExtendIter_le (g₀ : SmoothRiemannianMetric I M)
     (b₀ s₀ : ℕ) (w : ℕ) (K : SmoothCcTensor g₀ b₀ s₀) (q : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ (b₀ + w) ((s₀ + w) + q) x

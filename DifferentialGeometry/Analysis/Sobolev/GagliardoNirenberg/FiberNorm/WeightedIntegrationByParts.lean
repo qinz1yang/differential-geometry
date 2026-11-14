@@ -1006,6 +1006,7 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityLimit_rs
       (Filter.Eventually.of_forall (fun x =>
         (tendsto_const_nhds.mul (hrpow_lim x)).mul tendsto_const_nhds))
 
+omit [BoundarylessManifold I M] in
 theorem weightedCovIBP_lpFiberJet_fin_rs
     (g : SmoothRiemannianMetric I M) (k m i r : ℕ) (_hk : 1 ≤ k) (_hi : 1 ≤ i) (_hik : i + 1 < k)
     (w : Integral.L2.SmoothCcTensor g r m) :

@@ -506,6 +506,7 @@ theorem mixedCoeff_backgroundDifference_eq_pairTrace
 
 end CurvatureCoefficientDifferenceJetTower
 
+omit [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_riemannMixedCoeff_backgroundDifference_le_loweredDifference
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

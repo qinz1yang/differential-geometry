@@ -1013,6 +1013,7 @@ theorem harmonicMapFlowFormH1_nonneg
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 theorem harmonicMapFlowMassH1_diag_le
     (q h : SmoothRiemannianMetric I M) (C : ℝ≥0∞)
     (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
@@ -1032,7 +1033,7 @@ theorem harmonicMapFlowMassH1_diag_le
         (SmoothCcTensorH1.l2NormSq_le_h1NormSq (I := I) (M := M) S)
         ENNReal.toReal_nonneg
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem harmonicMapFlowFormH1_diag_le
     (q h : SmoothRiemannianMetric I M) (C : ℝ≥0∞)
     (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
@@ -1060,7 +1061,7 @@ theorem harmonicMapFlowFormH1_diag_le
     q h C hC0 hCtop hvol k htie hδ_lt hδ_nn hδ S.toCcTensor).trans
       (mul_le_mul_of_nonneg_left hfrozen hcoef)
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem harmonicMapFlowH1_coercive
     (q h : SmoothRiemannianMetric I M) (C : ℝ≥0∞)
     (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
@@ -1292,6 +1293,7 @@ noncomputable def harmonicMapFlowExtend
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private theorem harmonicMapFlowExtend_coe
     (q : SmoothRiemannianMetric I M)
     (F : SmoothCcTensorH1 q 0 1 →L[ℝ]

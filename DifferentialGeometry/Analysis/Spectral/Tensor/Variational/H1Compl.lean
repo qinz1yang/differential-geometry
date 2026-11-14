@@ -104,7 +104,7 @@ lemma SmoothCcTensorH1.l2Norm_le_h1Norm
   exact abs_le_of_sq_le_sq' h_sq h_rhs_nn |>.2
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma SmoothCcTensorH1.l2Norm_le_one_mul_h1Norm
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensorH1 g r s) :

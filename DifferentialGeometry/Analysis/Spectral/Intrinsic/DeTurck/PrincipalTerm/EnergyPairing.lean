@@ -636,7 +636,7 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
   rw [tangentLinearMapToModel_apply, ContinuousLinearEquiv.symm_apply_apply,
     Fin.update_cons_zero]
 
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem termResidual_covDivergence_split (g₀ g₁ : SmoothRiemannianMetric I M)
     (u₀ : SmoothCcTensor g₀ 0 2) :
     covDivergence (I := I) (M := M) g₀ 2
@@ -727,6 +727,7 @@ def edgeTermCoeff (g₀ g₁ : SmoothRiemannianMetric I M) :
       (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
         (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
 
+omit [BoundarylessManifold I M] in
 theorem deTurckTerm_residual_ibp_zero
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     ∀ (u₀ : SmoothCcTensor g₀ 0 2),
@@ -917,7 +918,7 @@ private theorem termJet_jetSum_mono (g₀ : SmoothRiemannianMetric I M) (s : ℕ
     (fun _ _ _ => norm_nonneg _)
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem termJet_jetSum_covGrad_le (g₀ : SmoothRiemannianMetric I M) (s m : ℕ)
     (v : SmoothCcTensor g₀ 0 s) :
     ∑ q ∈ Finset.range m,
@@ -1049,7 +1050,7 @@ private theorem term_g0Term_abs_le_jetProduct (g₀ g₁ : SmoothRiemannianMetri
           · exact mul_nonneg (hCfL_nn 0)
               (mul_nonneg (hCfR_nn 0) (Finset.sum_nonneg (fun q _ => hCfG_nn q)))
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 private theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (σ a r : ℕ)
     (hr : r ≤ a) (X Y : SmoothCcTensor g 0 σ) :
     tensorL2Inner (I := I) (M := M) g 0 σ
@@ -1165,7 +1166,7 @@ private theorem termAsm_iterL_norm_le (g₀ : SmoothRiemannianMetric I M) (σ a 
   simpa only [Nat.zero_add, iteratedCovGrad_zero] using h
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem termAsm_shifted_jetSum_le (g₀ : SmoothRiemannianMetric I M) (base c : ℕ)
     (u₀ : SmoothCcTensor g₀ 0 2) :
     ∑ a ∈ Finset.range c,

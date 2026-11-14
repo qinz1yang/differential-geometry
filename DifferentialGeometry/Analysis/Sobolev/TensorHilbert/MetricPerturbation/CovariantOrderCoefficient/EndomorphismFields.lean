@@ -103,7 +103,7 @@ lemma sharpTermEndo_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma endoCov_eq_connTerm_add_sharpTerm (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (v0 : TangentSpace I x) :
     (endoCovariantDerivative (I := I) (M := M) g₀)

@@ -59,6 +59,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [I.Boundaryless] in
 theorem slotIteratedCovGradSq (g : SmoothRiemannianMetric I M) (r s i : ℕ)
     (A : SmoothCcTensor g r s) :
     ‖iteratedCovGrad (I := I) g (r + 1) (s + 1) i
@@ -178,6 +179,7 @@ theorem slotExtendIter_sub (g : SmoothRiemannianMetric I M) (r s w : ℕ)
           (slotExtendIter (I := I) (M := M) g r s w B)
     rw [ih, slotExtend_sub]
 
+omit [I.Boundaryless] in
 theorem rspermSq (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (σ : Equiv.Perm (Fin s)) (A : SmoothCcTensor g r s) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g r s i

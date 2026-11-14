@@ -162,7 +162,7 @@ private theorem aaKer_split (g gm : SmoothRiemannianMetric I M) :
         aaQuad4 (I := I) (M := M) g gm +
         aaQuad5 (I := I) (M := M) g gm := rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem aa_out_riemannianFiberNormSq
     (g : SmoothRiemannianMetric I M) {r d : Nat}
     (rho : Equiv.Perm (Fin d)) (Q : SmoothCcTensor g r d) (x : M) :
@@ -198,7 +198,7 @@ private theorem aa_in_riemannianFiberNormSq
     riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
       (I := I) (M := M) g r s Q rho 0 x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem aa_inner_le
     (g gm : SmoothRiemannianMetric I M) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 3 x
@@ -221,7 +221,7 @@ private theorem aa_inner_le
     riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
       (I := I) (M := M) g 1 2 A 0 x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_connectionDifferenceContravariantInsertionField_le
     (g gm : SmoothRiemannianMetric I M) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 3 4 x

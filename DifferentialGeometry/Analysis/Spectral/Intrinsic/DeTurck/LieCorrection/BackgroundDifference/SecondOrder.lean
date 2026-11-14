@@ -58,6 +58,7 @@ theorem covariantJetNormSq_three_component_two_le
       mul_nonneg hSY hSZ, sq_nonneg SZ]
   exact hsum.trans hsq
 
+omit [I.Boundaryless] in
 theorem exists_deTurckLieCoefficient_background_difference_covariantJetNormSq_two_tame_bound
     (g gB : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧

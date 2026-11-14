@@ -54,7 +54,7 @@ variable (g₀ : SmoothRiemannianMetric I M)
 open DifferentialGeometry.Tensor0SBundle in
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma rawTensorConnLap_frame_sum_apply (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (x : M) (D : Tensor0SSpace r I x)
     (m : Fin s → TangentSpace I x) :

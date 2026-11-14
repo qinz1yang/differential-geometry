@@ -742,7 +742,7 @@ private theorem hlp_real (a : ℕ → ℝ) (ha : ∀ i, 0 ≤ a i) (M : ℝ) (hM
 
 end DiscreteLogConvex
 
-omit [CompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm
     (g : SmoothRiemannianMetric I M) :
     ∃ K : ℝ, 1 ≤ K ∧
@@ -837,6 +837,7 @@ private theorem l2Norm_le_sup_mul_sqrt_vol
   apply Real.sqrt_le_sqrt
   rw [mul_comm (Λ₀ ^ 2) V]; exact hsq_le
 
+omit [BoundarylessManifold I M] in
 private theorem l2Interp_pow_iteratedCovGrad
     (g : SmoothRiemannianMetric I M) (s k : ℕ) (_hk : 1 ≤ k) :
     ∃ C : ℝ, 0 ≤ C ∧

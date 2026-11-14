@@ -147,7 +147,7 @@ private lemma koszulResidual_comp_normSq_le
   rw [operatorFieldComposition_toSection]
   exact riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ r b c x _ _
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma koszulResidual_permutation_normSq_eq
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) (τ : Equiv.Perm (Fin s))
     (T : SmoothCcTensor g₀ r s) (x : M) :

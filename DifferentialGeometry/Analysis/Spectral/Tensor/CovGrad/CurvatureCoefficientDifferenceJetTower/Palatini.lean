@@ -290,7 +290,7 @@ private lemma palatini_permuted_toModel
   rw [htup]
   exact palatini_covGradQuadratic_toModel g₀ g₁ x om X Y Z
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannLoweredBackgroundDifference_palatini_repr
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     cometricRaiseSlot0Field (I := I) (M := M) g₀ 2

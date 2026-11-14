@@ -153,7 +153,7 @@ private lemma ccTensor02Symm_eq_half (g₀ : SmoothRiemannianMetric I M)
 
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma domDomCongrSection_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) :
     domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
@@ -662,7 +662,7 @@ private theorem order0KernelField_eq_term_combination (g₀ g₁ : SmoothRiemann
   simp only [slotPermutationCc0_toSection]
   simp only [ContinuousLinearMap.comp_assoc]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem operatorFieldComp24_riemannianFiberNormSq_eq (g₀ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (W : SmoothCcTensor g₀ 2 4) (q : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + q) x
@@ -683,7 +683,7 @@ private theorem operatorFieldComp24_riemannianFiberNormSq_eq (g₀ : SmoothRiema
   rw [hy, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.slotPermCLM_apply,
     Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem operatorFieldComp23_riemannianFiberNormSq_eq (g₀ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 3)) (W : SmoothCcTensor g₀ 2 3) (q : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 2 (3 + q) x
@@ -712,7 +712,7 @@ private lemma sum_antidiagonalTupleGrid_eq_boundedFactorGridWindow (b : ℕ → 
   rw [Finset.mem_range] at hk
   exact Combinatorics.antidiagonalTupleGrid_eq_boundedFactorGrid b (by omega)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem connectionDifferenceContravariantInsertionField_le (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + n) x
         ((iteratedCovGrad (I := I) g₀ 3 4 n
@@ -738,7 +738,7 @@ private theorem connectionDifferenceContravariantInsertionField_le (g₀ g₁ : 
   exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 2
     (connectionDifferenceSection (I := I) g₁ g₀) n x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem connectionDifferenceContrInsertionInnerField_le (g₀ g₁ : SmoothRiemannianMetric I M) (m : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 2 (3 + m) x
         ((iteratedCovGrad (I := I) g₀ 2 3 m
@@ -757,7 +757,7 @@ private theorem connectionDifferenceContrInsertionInnerField_le (g₀ g₁ : Smo
   exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 2
     (connectionDifferenceSection (I := I) g₁ g₀) m x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem connectionDifferenceGradContrInsertionField_le (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
         ((iteratedCovGrad (I := I) g₀ 2 4 i
@@ -780,7 +780,7 @@ private theorem connectionDifferenceGradContrInsertionField_le (g₀ g₁ : Smoo
   exact le_of_eq (riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 1 2 i
     (connectionDifferenceSection (I := I) g₁ g₀) x)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem operatorFieldComposition_capped_grid_bound (g₀ : SmoothRiemannianMetric I M)
     (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     (core : SmoothCcTensor g₀ 3 4) (W23 : SmoothCcTensor g₀ 2 3)

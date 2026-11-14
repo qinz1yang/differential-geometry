@@ -33,6 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable (g : SmoothRiemannianMetric I M)
 variable (s : ℕ)
 
+omit [BoundarylessManifold I M] in
 private lemma tensorResolventL2_oneMinus (U : SmoothCcTensor g 0 s) :
     tensorResolventL2 (I := I) (M := M) g 0 s
         (SmoothCcTensor.toL2 (oneMinusConnLapSmooth (I := I) g 0 s U)) =

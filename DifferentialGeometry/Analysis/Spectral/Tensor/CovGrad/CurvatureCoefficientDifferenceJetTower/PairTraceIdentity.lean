@@ -36,7 +36,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 def pairTraceKernel (g₀ : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 6 2 :=
   CurvatureCoefficientDifferenceJetTower.phiDtPair (I := I) (M := M) g₀
 
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 lemma phiDtPair_covGrad_zero (g₀ : SmoothRiemannianMetric I M) :
     covGrad (I := I) (M := M) g₀ 6 2 (pairTraceKernel (I := I) (M := M) g₀) = 0 := by
   unfold pairTraceKernel

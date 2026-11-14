@@ -176,7 +176,7 @@ lemma frameTraceSummand_unit_eq_abstract
   exact covDeriv_unit_eval_eq_two (I := I) (M := M) g τ x (B x)
 
 omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGradRoughLapCurv_curry_eq_of_slot0Matching
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x)

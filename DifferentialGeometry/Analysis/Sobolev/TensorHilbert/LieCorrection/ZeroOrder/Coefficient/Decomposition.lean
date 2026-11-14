@@ -439,7 +439,7 @@ theorem lieCorrectionZeroRiemann_eq_ccOperatorFieldComp (g₀ g₁ : SmoothRiema
   rw [SmoothCcTensor.toSection_neg, ContMDiffSection.coe_neg, Pi.neg_apply, operatorFieldComposition_toSection]
   exact lieCorrectionZeroRiemannFib_eq (I := I) (M := M) g₀ g₁ x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_reindexedCometricDoubleTrace_le (g₀ g₁ : SmoothRiemannianMetric I M) (m : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + m) x
         ((iteratedCovGrad (I := I) g₀ 4 2 m
@@ -1181,7 +1181,7 @@ lemma toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_dom
   exact congrArg (ContinuousMultilinearMap.domDomCongr Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
     (toModel_rightProduct_metricConnectionDifferenceLoweredFib_eq_toModel_slotExtendFib (I := I) (M := M) g₀ g₁ y d)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 lemma riemannianFiberNormSq_iteratedCovGrad_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_le (g₀ g₁ : SmoothRiemannianMetric I M) (m : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 1 (4 + m) x
         ((iteratedCovGrad (I := I) g₀ 1 4 m (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g₀ g₁)).toSection x) ≤

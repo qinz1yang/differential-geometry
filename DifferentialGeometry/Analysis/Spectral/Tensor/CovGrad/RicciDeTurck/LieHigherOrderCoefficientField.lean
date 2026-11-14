@@ -1367,7 +1367,7 @@ private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x 
     abel
   exact hcancel _ _ _ _ _ _ _
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem dLieTheta_toModel (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
     (w0 w1 w2 w3 : E) :
     Tensor0SBundle.Tensor0SSpace.toModel
@@ -1415,7 +1415,7 @@ private theorem dLieTheta_toModel (g₀ g₁ g_bg : SmoothRiemannianMetric I M) 
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm w3)
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckVectorFieldFlat_metricPerturbationPath_jointContMDiffOn (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)

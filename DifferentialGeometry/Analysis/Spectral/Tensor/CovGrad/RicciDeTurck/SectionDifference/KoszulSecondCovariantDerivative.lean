@@ -939,7 +939,7 @@ private lemma koszulSecondCovGrad_algebra
       (1 / 2 : ℝ) * (p + q - r) + (1 / 2 : ℝ) * (a + b + d + e - h - i) := by
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem koszulCovGradCovec_covDeriv_eq_secondCovGrad
     (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (hbil : ∀ (b : M) (u w : TangentSpace I b),

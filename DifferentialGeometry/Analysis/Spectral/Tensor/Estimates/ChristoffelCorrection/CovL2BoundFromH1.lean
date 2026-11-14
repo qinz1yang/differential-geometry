@@ -269,7 +269,7 @@ private lemma sq_eLpNorm_chartWeight_mul_sqrt_sum_le_const_mul_h1NormSq
   exact sq_eLpNorm_two_le_ofReal_mul_of_sq_le_mul hC_nn (norm_nonneg S) hf_ae
     h_grad_int h_grad_nn h_pt_sq h_int_le
 
-omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_eLpNorm_chartWeight_mul_sqrt_sum_chartRSTwistInv_cov_norm_sq_le_const_mul_h1Norm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (w : M → ℝ) {K_M : Set M}

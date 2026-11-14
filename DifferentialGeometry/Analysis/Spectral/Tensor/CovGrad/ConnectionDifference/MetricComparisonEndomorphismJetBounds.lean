@@ -204,7 +204,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_exp_congr (g : SmoothRiemann
         ((iteratedCovGrad (I := I) g r s e₂ Φ).toSection x) := by
   subst h; rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_le
     (g : SmoothRiemannianMetric I M) (b c : ℕ) (Φ : SmoothCcTensor g b c) (x : M) :
     ∀ i k p d : ℕ, k + d = i →

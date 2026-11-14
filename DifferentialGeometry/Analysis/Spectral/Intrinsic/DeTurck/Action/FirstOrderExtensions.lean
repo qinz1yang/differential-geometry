@@ -71,7 +71,7 @@ noncomputable def firstOrderActionSecondToFirstOrder
   (firstOrderActionCore (I := I) (M := M) g C₀ C₁ (1 : ℝ)).extendOfNorm
     (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ))
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_two_iteratedCovGrad_le_three
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (W : SmoothCcTensor g 0 s) :
@@ -87,7 +87,7 @@ theorem covariantJetNormSq_two_iteratedCovGrad_le_three
   rw [h0, h1, h2]
   nlinarith only [sq_nonneg ‖W‖]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_one_iteratedCovGrad_le_two
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (W : SmoothCcTensor g 0 s) :

@@ -215,7 +215,7 @@ private theorem kernel_split
               (slotPermutationCoefficient (I := I) (M := M) g₀ ko1203)
               (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ki120) := rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem term_riemannianFiberNormSq
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (q : ℕ) (x : M) :

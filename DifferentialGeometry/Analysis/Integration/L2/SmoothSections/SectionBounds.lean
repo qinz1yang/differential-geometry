@@ -51,7 +51,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
   MixedSection.toMultilinearSection_fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
     (E := (TangentSpace I : M → Type _)) ∞ A
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_smoothCompactTensorOfField_eq (g : SmoothRiemannianMetric I M) (s j : ℕ)
     (A : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s)
     (x : M) :
@@ -132,7 +132,7 @@ theorem riemannianFiberNormSq_riemannCurvatureSection_eq (g : SmoothRiemannianMe
         (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) j x) :=
   riemannianFiberNormSq_smoothCompactTensorOfField_eq (I := I) g 4 j (metricRm04 (I := I) (M := M) g) x
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iterCovGrad_riemannCurvatureSection (g : SmoothRiemannianMetric I M) (a : ℕ) :
     iteratedCovGrad (I := I) g 0 4 a (riemannCurvatureSection (I := I) (M := M) g) =
       smoothCompactTensorOfField (I := I) g (4 + a)

@@ -41,7 +41,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem appRS_jet_bdd
     (q : SmoothRiemannianMetric I M) {alpha : Type*} {p a b : ℕ}
     (Phi : alpha → SmoothCcTensor q a b) (W : alpha → SmoothCcTensor q p a)

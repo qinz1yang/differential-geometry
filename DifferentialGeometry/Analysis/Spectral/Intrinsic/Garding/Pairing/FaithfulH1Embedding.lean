@@ -349,6 +349,7 @@ theorem oneMinus_coeff
       (T : TensorL2 0 s g),
     one_add_lambda_eq_inv_val (I := I) (M := M) i]
 
+omit [BoundarylessManifold I M] in
 theorem rawLap_coeff
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 s))
@@ -372,6 +373,7 @@ theorem rawLap_coeff
     oneMinus_coeff (I := I) (M := M) g s h_compact T i]
   ring
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Coeff_ofCompact_oneMinusConnLapSmooth
     (g : SmoothRiemannianMetric I M)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2))

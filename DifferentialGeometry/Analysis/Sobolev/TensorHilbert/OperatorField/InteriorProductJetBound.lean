@@ -339,6 +339,7 @@ private lemma ipjb_riemannianFiberNormSq_trace_succ (g : SmoothRiemannianMetric 
       (0 : TensorRSSpace 3 (2 + i) I x) from rfl]
   exact riemannianFiberNormSq_zero (I := I) (M := M) g 3 (1 + 1 + i) x
 
+omit [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_ipLow_le (g : SmoothRiemannianMetric I M) :
     ∃ c : ℕ → ℝ, (∀ l, 0 ≤ c l) ∧
       ∀ (om : SmoothCcTensor g 0 1) (l : ℕ) (x : M),

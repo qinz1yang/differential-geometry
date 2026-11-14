@@ -386,6 +386,7 @@ private theorem integral_pou_tensorCovDerivPointwiseInner_eq_frame_sum
   exact perDir_integrable_of_continuous (I := I) g
     (hρ_cont.mul (perDirCross_continuous (I := I) (M := M) g T v α i))
 
+omit [BoundarylessManifold I M] in
 theorem integral_pou_tensorCovDerivPointwiseInner_eq_neg_second_div_weight
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M) :

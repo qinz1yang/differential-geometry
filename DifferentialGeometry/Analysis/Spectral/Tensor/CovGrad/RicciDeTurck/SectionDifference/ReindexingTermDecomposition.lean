@@ -1396,7 +1396,7 @@ theorem connectionDifference_three_metrics_order_split (g₀ g₁ g₁' : Smooth
   rw [map_sub (inverseMetricSharpFib (I := I) g₁' x)]
   abel
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem order1CocycleLeg_flat_eq_explicit
     (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (S S' : SmoothCcTensor g₀ 0 2)
     (hbil : ∀ (b : M) (u w : TangentSpace I b),

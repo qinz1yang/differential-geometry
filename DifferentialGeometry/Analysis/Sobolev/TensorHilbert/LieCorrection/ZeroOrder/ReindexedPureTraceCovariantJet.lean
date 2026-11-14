@@ -36,7 +36,7 @@ theorem reindexedPureTrace_sub
           pureTrace (I := I) (M := M) g gU p) σ := by
   rw [reindexedPureTrace, reindexedPureTrace, ← reindexCoefficientInputSlots_sub]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covariantJetNormSq_reindexedPureTrace
     (g gm : SmoothRiemannianMetric I M) (p m : ℕ)
     (σ : Equiv.Perm (Fin (p + 2))) :

@@ -165,6 +165,7 @@ private def slotStage (g : SmoothRiemannianMetric I M) (σ m k : ℕ)
     (slotExtendIter (I := I) (M := M) g σ σ m C)
     (iteratedCovGrad (I := I) g 0 σ m V)
 
+omit [BoundarylessManifold I M] in
 private theorem slot_step_exp (g : SmoothRiemannianMetric I M) (σ k : ℕ)
     (C : SmoothCcTensor g σ σ) (V : SmoothCcTensor g 0 σ) :
     slotEnergy (I := I) (M := M) g σ (k + 1) C V =
@@ -203,7 +204,7 @@ private theorem slot_step_exp (g : SmoothRiemannianMetric I M) (σ k : ℕ)
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem jet_shift_le (g : SmoothRiemannianMetric I M) (σ m c : ℕ)
     (V : SmoothCcTensor g 0 σ) :
     ∑ p ∈ Finset.range c,
@@ -234,7 +235,7 @@ private theorem jet_shift_le (g : SmoothRiemannianMetric I M) (σ m c : ℕ)
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem jet_one_win (g : SmoothRiemannianMetric I M) (σ m : ℕ)
     (V : SmoothCcTensor g 0 σ) (p : ℕ) :
     ‖iteratedCovGrad (I := I) g 0 (σ + m) p
@@ -292,7 +293,7 @@ private theorem shift_win_of_bdd (g : SmoothRiemannianMetric I M)
   rw [show p + 1 + m = p + m + 1 from by omega] at hshift
   exact hshift
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem slot_iter_bdd (g : SmoothRiemannianMetric I M) (sigma : ℕ)
     {α : Type*} (C : α → SmoothCcTensor g sigma sigma) (A : Set α)
     (B : ℕ → ℝ)

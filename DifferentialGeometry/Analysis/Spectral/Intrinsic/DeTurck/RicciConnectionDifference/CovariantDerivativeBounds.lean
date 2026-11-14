@@ -94,7 +94,7 @@ theorem tensorL2Norm_le_of_riemannianFiberNormSq_le
       _ = (c * ‖B‖) ^ 2 := by ring
   · exact hright
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem ric_perm_norm_le
     (g : SmoothRiemannianMetric I M) {s : Nat}
     (Q : SmoothCcTensor g 0 s) (sigma : Equiv.Perm (Fin s)) (j : Nat) :

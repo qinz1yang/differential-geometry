@@ -147,7 +147,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le
         · exact mul_le_mul_of_nonneg_left hRB (by norm_num)
     _ = R ^ 2 := by ring
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma riemannianFiberNormSq_iteratedCovGrad_domDomCongr_ccTensor02SymmCovGrad3_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (T : SmoothCcTensor g₀ 0 2)
     {R : ℝ}

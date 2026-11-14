@@ -81,7 +81,7 @@ theorem operatorFieldComposition_permutation_eq_reindexCoefficient
       Φ.toSection x) (slotPermCLM (I := I) ρ x D) = _
   rw [slotPermCLM_apply]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem riemannianFiberNormSq_permutation_left
     (g : SmoothRiemannianMetric I M) {d : ℕ}
     (ρ : Equiv.Perm (Fin d)) (S : SmoothCcTensor g d d) (x : M) :

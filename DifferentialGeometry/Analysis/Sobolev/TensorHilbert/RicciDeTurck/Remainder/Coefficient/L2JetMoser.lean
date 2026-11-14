@@ -804,7 +804,7 @@ private theorem ricciFirstOrderKoszulCoeff_topTerm_normSq_le
   rw [← lieFirstOrder_normSq_eq_integral (I := I) (M := M) g₀ 0 (2 + (i + 1))
     (iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P)]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem ricciFirstOrderKoszulCoeff_lowerTerms_pointwise_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) (hipos : 1 ≤ i)
     (K1 : SmoothCcTensor g₀ 1 2) (W1 : SmoothCcTensor g₀ 3 1)

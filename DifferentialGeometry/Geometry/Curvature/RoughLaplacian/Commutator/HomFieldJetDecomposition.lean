@@ -88,7 +88,7 @@ private theorem ricciDefect_eval (g : SmoothRiemannianMetric I M) (r t : ℕ)
     tensorSecondCovDeriv_antisymm_eq_riemannOp (I := I) g r t hXsm hYsm
       W.toSection.contMDiff]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem ricciDefect_value_local (g : SmoothRiemannianMetric I M) (r t : ℕ)
     (W₁ W₂ : SmoothCcTensor g r t) (x : M)
     (hW : W₁.toSection x = W₂.toSection x) :

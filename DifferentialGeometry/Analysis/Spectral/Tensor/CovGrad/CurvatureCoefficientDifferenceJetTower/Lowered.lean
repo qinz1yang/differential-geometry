@@ -441,7 +441,7 @@ lemma riemannianFiberNormSq_smul_pt (g : SmoothRiemannianMetric I M) (r s : ℕ)
     tensorInnerPointwise_smul_right]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_pointwise (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x
@@ -669,7 +669,7 @@ private lemma topOrderSeparated_mul_le {A B G q S R Q : ℝ}
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hSR hQ0) hGq
     _ = G * (10 * R) * (q * Q) := by ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma topOrderSeparated_remainder_le
     (g₀ : SmoothRiemannianMetric I M) (U : SmoothCcTensor g₀ 1 2)
     (V : SmoothCcTensor g₀ 1 1) (b S : ℕ → ℝ)

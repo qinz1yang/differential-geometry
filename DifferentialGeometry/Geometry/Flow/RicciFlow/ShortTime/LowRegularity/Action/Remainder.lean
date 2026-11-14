@@ -263,8 +263,7 @@ def ricciConnectionDifferenceDerivativeFirstPairSwap : Equiv.Perm (Fin 4) :=
   ⟨![1, 0, 2, 3], ![1, 0, 2, 3], by decide, by decide⟩
 private def gradRotate : Equiv.Perm (Fin 4) :=
   ⟨![0, 2, 3, 1], ![0, 3, 1, 2], by decide, by decide⟩
-omit [NeZero (Module.finrank ℝ E)] in
-omit sigmaCompactSpace [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] sigmaCompactSpace in
 private theorem ricciConnectionDifferenceCovariantDerivativeTensor_reindex
     (g gm : SmoothRiemannianMetric I M) :
     ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm =
@@ -2342,7 +2341,7 @@ private theorem lieLow_decomp
   abel
 
 omit sigmaCompactSpace in
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] in
 private theorem selfLow_decomp
     [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
@@ -2393,7 +2392,7 @@ private def oldRicci
   (-2 : ℝ) • ricciPalatiniHalfCoefficient (I := I) (M := M) g gm +
     ricciDecomposition0 (I := I) (M := M) g gm (s • T)
 
-omit [SigmaCompactSpace M] [I.Boundaryless] in
+omit [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] in
 private theorem selfLow_eq
     [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
@@ -3227,7 +3226,7 @@ private theorem slot_h2
           ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
       rw [Finset.mul_sum]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem reindex_h2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (ρ : Equiv.Perm (Fin r)) :
@@ -4073,8 +4072,7 @@ private theorem hp_const
   refine ⟨covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g S, ?_⟩
   rw [pow_zero, mul_one]
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem hp_add
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A B : ℝ}
@@ -4100,8 +4098,7 @@ private theorem hp_add
     _ = 2 * (A + B) *
         (1 + covariantJetNormSq (I := I) (M := M) g 3 P) ^ n := by ring
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem hp_sub
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A B : ℝ}
@@ -4123,8 +4120,7 @@ private theorem hp_sub
     _ = 2 * (A + B) *
         (1 + covariantJetNormSq (I := I) (M := M) g 3 P) ^ n := by ring
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem hp_smul
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A : ℝ} {S : SmoothCcTensor g r s}
@@ -4159,7 +4155,7 @@ private theorem hp_raise
   exact mul_le_mul_of_nonneg_left
     (pow_le_pow_right₀ hbase hnm) hS.1
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem hp_reindex
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A : ℝ} {S : SmoothCcTensor g r s}
@@ -5006,7 +5002,7 @@ private theorem aa_h2_of
   simpa only [pow_zero, mul_one] using hout'.2
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] in
 theorem norm_iteratedCovGrad_covGrad_sq_eq
     [I.Boundaryless] [T2Space M] [sigmaCompactSpace : SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
@@ -6001,8 +5997,7 @@ theorem exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_two_radiu
     hp_app_of (I := I) (M := M) g P C hC (happ _ _) hp hg
   simpa only [K, ricciConnectionDerivativeCoefficient, Nat.zero_add, H2Poly, pow_one] using hout.2
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem gradP_hp
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2) :
     H2Poly (I := I) (M := M) g P 1 1
@@ -6056,7 +6051,7 @@ private theorem dagAct_h2_rf
     hp_app_of (I := I) (M := M) g P C hC (happ _ _) hd hPgrad
   simpa only [K, mul_one, Nat.reduceAdd, H2Poly] using hout.2
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem domperm_l2_sq
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g 0 s) (i : ℕ) :
@@ -12818,7 +12813,7 @@ theorem exists_lowerScaleFirstOrderAction_thirdToSecondOrder_bound
       mul_le_mul_of_nonneg_right hcoef (sq_nonneg _)
     _ = (C * B * D) ^ 2 := by simp only [C]; ring
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 theorem exists_lowerScaleFirstOrderAction_secondToFirstOrder_bound
     [BoundarylessManifold I M] [T2Space M] [sigmaCompactSpace : SigmaCompactSpace M]
     (hDim : Module.finrank ℝ E = 3)

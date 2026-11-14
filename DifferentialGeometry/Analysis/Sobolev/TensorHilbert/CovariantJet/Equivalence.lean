@@ -82,6 +82,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [BoundarylessManifold I M] in
 private theorem oneMinusIter_coeff
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (h_compact : IsCompactOperator

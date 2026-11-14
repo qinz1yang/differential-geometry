@@ -1272,7 +1272,7 @@ theorem iteratedCovGrad_operatorFieldApplication_eq_coeffCorner_add_lower (g : S
   rw [hf0]
   exact add_comm _ _
 
-omit [SigmaCompactSpace M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [CompleteSpace E] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplication_coeffLower_le (g : SmoothRiemannianMetric I M)
     (b s : ℕ) (Φ : SmoothCcTensor g b s) (W : SmoothCcTensor g 0 b) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (s + i) x
@@ -1310,7 +1310,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplication_coeffLowe
   exact riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_window_le (I := I) (M := M) g b s Φ i (k + 1) 0 hk_le x
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iteratedCovGrad_operatorFieldComposition_eq_argCorner_add_lower (g : SmoothRiemannianMetric I M)
     (p a b : ℕ) (Θ : SmoothCcTensor g a b) (X : SmoothCcTensor g p a) (i : ℕ) :
     iteratedCovGrad (I := I) g p b i (ccOperatorFieldComp (I := I) (M := M) g p a b Θ X) =
@@ -1325,7 +1325,7 @@ theorem iteratedCovGrad_operatorFieldComposition_eq_argCorner_add_lower (g : Smo
   rw [Finset.sum_range_succ]
   exact add_comm _ _
 
-omit [SigmaCompactSpace M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [CompleteSpace E] [I.Boundaryless] in
 theorem riemannianFiberNormSq_operatorFieldComposition_argLower_le (g : SmoothRiemannianMetric I M)
     (p a b : ℕ) (Θ : SmoothCcTensor g a b) (X : SmoothCcTensor g p a) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g p (b + i) x
@@ -1780,7 +1780,7 @@ abbrev rsDomDomCongr {r s : ℕ} {x : M} (σ : Equiv.Perm (Fin s))
 
 abbrev operatorFieldApplicationGdiag (j : ℕ) : ℝ := diagonalGridGrowthFactor (E := E) j
 
-omit [SigmaCompactSpace M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [CompleteSpace E] [I.Boundaryless] in
 theorem operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le
     (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
     (C : SmoothCcTensor g b₀ s₀) (W : SmoothCcTensor g 0 b₀) (j : ℕ) (x : M) :

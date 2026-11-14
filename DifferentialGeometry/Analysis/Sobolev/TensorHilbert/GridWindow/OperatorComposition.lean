@@ -63,7 +63,7 @@ lemma operatorFieldCompositionGridConstant_nonneg {u v : ℕ} {KΦ KW : ℕ → 
   exact mul_nonneg (mul_nonneg (hKΦ i') (hKW l))
     (Combinatorics.antidiagonalTupleGridWindowMulConst_nonneg _ _)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem operatorFieldComposition_antidiagonalTupleGridWindow_bound (g₀ : SmoothRiemannianMetric I M) {p a b : ℕ} (u v : ℕ)
     (Φ : SmoothCcTensor g₀ a b) (W : SmoothCcTensor g₀ p a)
     {rb sb : ℕ} (P : SmoothCcTensor g₀ rb sb) {KΦ KW : ℕ → ℝ}
