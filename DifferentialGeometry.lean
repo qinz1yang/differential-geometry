@@ -23154,6 +23154,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 public import DifferentialGeometry.Topology.FundamentalGroup.SphericalQuotient
 public import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
 public import DifferentialGeometry.Topology.FundamentalGroup.Torus
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusDiffeomorphMatrix
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrix
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrixCoherence
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
@@ -30761,7 +30762,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabProof.TwoArcSlab
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Slope
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SplitMove
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SquareArc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SurfaceCoreDecomposition

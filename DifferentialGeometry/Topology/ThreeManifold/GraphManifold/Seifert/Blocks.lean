@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Slope
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusDiffeomorphMatrix
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
@@ -259,8 +259,6 @@ theorem fillingSlope_fst_pos (d : SeifertData) (m : Fin d.fillingCount) :
     exact one_pos
 
 end SeifertData
-
-def meridianSlope : PrimitiveSlope := PrimitiveSlope.mk (1, 0) (by decide)
 
 def fiberSlope : PrimitiveSlope := PrimitiveSlope.mk (0, 1) (by decide)
 

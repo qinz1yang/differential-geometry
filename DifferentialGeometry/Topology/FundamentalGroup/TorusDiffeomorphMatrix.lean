@@ -1,14 +1,16 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
 @[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
@@ -98,30 +100,39 @@ theorem torusMapMatrix_id : torusMapMatrix (ContinuousMap.id Torus) = 1 := by
   rw [torusMapMatrix, torusAut_id, ← LinearMap.toMatrix'_id]
   exact congrArg _ (LinearMap.ext fun v => by simp [coordinateLinear])
 
-def torusMatrix (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) : Matrix (Fin 2) (Fin 2) ℤ :=
+def torusMatrix (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
+    Matrix (Fin 2) (Fin 2) ℤ :=
   torusMapMatrix ⟨φ, φ.continuous⟩
 
-theorem torusMatrix_well_defined (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
+theorem torusMatrix_well_defined (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus)
     (γ : Path torusBase (φ torusBase)) :
     torusMatrix φ = LinearMap.toMatrix'
       (coordinateLinear (DifferentialGeometry.Topology.markedMap ⟨φ, φ.continuous⟩ torusBase γ)) := by
   rw [torusMatrix, torusMapMatrix, torusAut_eq _ γ]
 
-theorem torusMatrix_trans (φ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
+theorem torusMatrix_trans (φ ψ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
     torusMatrix (φ.trans ψ) = torusMatrix ψ * torusMatrix φ :=
   torusMapMatrix_comp ⟨φ, φ.continuous⟩ ⟨ψ, ψ.continuous⟩
 
-theorem torusMatrix_refl : torusMatrix (Diffeomorph.refl torusModel Torus ∞) = 1 :=
+theorem torusMatrix_refl : torusMatrix (Diffeomorph.refl ((𝓡 1).prod (𝓡 1)) Torus ∞) = 1 :=
   torusMapMatrix_id
 
-def torusUnit (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) : GL (Fin 2) ℤ :=
+def torusUnit (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) : GL (Fin 2) ℤ :=
   ⟨torusMatrix φ, torusMatrix φ.symm,
     by rw [← torusMatrix_trans, Diffeomorph.symm_trans_self, torusMatrix_refl],
     by rw [← torusMatrix_trans, Diffeomorph.self_trans_symm, torusMatrix_refl]⟩
 
-theorem torusMatrix_det (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
+theorem torusMatrix_det (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
     (torusMatrix φ).det = 1 ∨ (torusMatrix φ).det = -1 :=
   Int.isUnit_iff.mp (Matrix.isUnits_det_units (torusUnit φ))
+
+namespace ElementaryPresentation
+
+theorem torusUnit_symm (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
+    torusUnit φ.symm = (torusUnit φ)⁻¹ :=
+  Units.ext rfl
+
+end ElementaryPresentation
 
 def IsPrimitive (v : ℤ × ℤ) : Prop := Int.gcd v.1 v.2 = 1
 
@@ -259,5 +270,32 @@ theorem val_unitOfDet (A : Matrix (Fin 2) (Fin 2) ℤ) (hA : A.det = 1 ∨ A.det
   rfl
 
 end PrimitiveSlope
+
+def meridianSlope : PrimitiveSlope := PrimitiveSlope.mk (1, 0) (by decide)
+
+def primitiveFillingCorrection
+    (φ φ' ψ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
+    Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus :=
+  (φ.trans ψ).trans φ'.symm
+
+theorem primitiveFillingCorrection_square
+    (φ φ' ψ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) (t : Torus) :
+    φ' (primitiveFillingCorrection φ φ' ψ t) = ψ (φ t) :=
+  φ'.apply_symm_apply (ψ (φ t))
+
+private theorem primitiveFillingUnit_trans
+    (φ ψ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
+    torusUnit (φ.trans ψ) = torusUnit ψ * torusUnit φ := by
+  apply Units.ext
+  exact torusMatrix_trans φ ψ
+
+theorem primitiveFillingCorrection_preserves_meridian
+    (φ φ' ψ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus)
+    (α α' : PrimitiveSlope) (hφ : torusUnit φ • meridianSlope = α)
+    (hφ' : torusUnit φ' • meridianSlope = α') (hψ : torusUnit ψ • α = α') :
+    torusUnit (primitiveFillingCorrection φ φ' ψ) • meridianSlope = meridianSlope := by
+  rw [primitiveFillingCorrection, primitiveFillingUnit_trans, primitiveFillingUnit_trans,
+    ElementaryPresentation.torusUnit_symm, mul_smul, mul_smul, hφ, hψ, ← hφ']
+  exact inv_smul_smul (torusUnit φ') meridianSlope
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

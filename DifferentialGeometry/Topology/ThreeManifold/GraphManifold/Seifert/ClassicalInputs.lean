@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Slope
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusDiffeomorphMatrix
 
 @[expose] public section
 

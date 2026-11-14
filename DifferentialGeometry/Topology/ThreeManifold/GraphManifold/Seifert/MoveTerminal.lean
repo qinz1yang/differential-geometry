@@ -1482,10 +1482,6 @@ protected def flip (E : ElementaryPresentation W) (σ : Fin E.toTorus.pairing.co
   kind_mem := E.kind_mem
   piece i := (E.piece i).flip σ
 
-theorem torusUnit_symm (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    torusUnit φ.symm = (torusUnit φ)⁻¹ :=
-  Units.ext rfl
-
 variable (E : ElementaryPresentation W) (σ : Fin E.toTorus.pairing.count → Bool)
 
 theorem complexity_flip : (E.flip σ).complexity = E.complexity := rfl

@@ -177,31 +177,6 @@ structure PrimitiveFillingPieces (C : CompactCarrier.{u}) (D : C.Components)
   boundary_exhausted : C.model.boundary C.Carrier = (⋃ j, P.gluing.block j) ∪ E.image
   external_disjoint : Disjoint (⋃ j, P.gluing.block j) E.image
 
-def primitiveFillingCorrection
-    (φ φ' ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
-  (φ.trans ψ).trans φ'.symm
-
-theorem primitiveFillingCorrection_square
-    (φ φ' ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (t : Torus) :
-    φ' (primitiveFillingCorrection φ φ' ψ t) = ψ (φ t) :=
-  φ'.apply_symm_apply (ψ (φ t))
-
-private theorem primitiveFillingUnit_trans
-    (φ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    torusUnit (φ.trans ψ) = torusUnit ψ * torusUnit φ := by
-  apply Units.ext
-  exact torusMatrix_trans φ ψ
-
-theorem primitiveFillingCorrection_preserves_meridian
-    (φ φ' ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
-    (α α' : PrimitiveSlope) (hφ : torusUnit φ • meridianSlope = α)
-    (hφ' : torusUnit φ' • meridianSlope = α') (hψ : torusUnit ψ • α = α') :
-    torusUnit (primitiveFillingCorrection φ φ' ψ) • meridianSlope = meridianSlope := by
-  rw [primitiveFillingCorrection, primitiveFillingUnit_trans, primitiveFillingUnit_trans,
-    ElementaryPresentation.torusUnit_symm, mul_smul, mul_smul, hφ, hψ, ← hφ']
-  exact inv_smul_smul (torusUnit φ') meridianSlope
-
 namespace PrimitiveFillingPresentation
 
 variable {W : CompactCarrier.{u}} {n r : ℕ} (B : PrimitiveFillingPresentation W n r)
