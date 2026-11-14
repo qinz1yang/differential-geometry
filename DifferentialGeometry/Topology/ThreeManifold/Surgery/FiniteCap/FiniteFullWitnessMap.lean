@@ -26,13 +26,11 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FullWE3 := EuclideanSpace ℝ (Fin 3)
 abbrev FullWIC := (𝓡 2).prod 𝓘(ℝ)
-abbrev FullWAttachment {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :=
-  AdjunctionSpace (radialCapBoundary hL) (retainedBoundary hB)
-local instance instChartedSpaceFiniteFullWitnessMap {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : ChartedSpace FullWE3 (FullWAttachment hL hB) :=
+local instance instChartedSpaceFiniteFullWitnessMap {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : ChartedSpace FullWE3 (RadialManifold.CapAdjunction hL hB) :=
   radialCapAttachmentChartedSpace hL hB
-private local instance {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (FullWAttachment hL hB) :=
+private local instance {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (RadialManifold.CapAdjunction hL hB) :=
   radialCapAttachment_isManifold hL hB
-private local instance {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : T2Space (FullWAttachment hL hB) :=
+private local instance {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : T2Space (RadialManifold.CapAdjunction hL hB) :=
   radialCapAttachment_t2Space hL hB
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -51,7 +49,7 @@ local notation "FullWB" => {b : ι × Bool // cuttingSphereComponent hδ f hf hd
 def finiteFullWitnessMap (b : FullWB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace FullWE3 FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    FullWAttachment hL (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1 → FullWRet := by
+    RadialManifold.CapAdjunction hL (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1 → FullWRet := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
   let : ChartedSpace FullWE3 FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   exact Opens.inclusion (finiteCapRestrictedNeighborhood_subset_retained hL hδ f hf hdisj R b.val b.property ((c * precision b.val.1)⁻¹)) ∘
@@ -66,7 +64,7 @@ theorem contMDiff_finiteFullWitnessMap (b : FullWB) :
   exact (contMDiff_inclusion (n := ∞) (finiteCapRestrictedNeighborhood_subset_retained hL hδ f hf hdisj R b.val b.property ((c * precision b.val.1)⁻¹))).comp
     (finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b.val (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1).symm.contMDiff
 
-theorem finiteFullWitnessMap_mfderiv (b : FullWB) (q : FullWAttachment hL (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1) :
+theorem finiteFullWitnessMap_mfderiv (b : FullWB) (q : RadialManifold.CapAdjunction hL (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace FullWE3 FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     mfderiv (𝓡 3) (𝓡 3) (finiteFullWitnessMap I hdim hL hδ f hf hdisj hs R c hc b) q =

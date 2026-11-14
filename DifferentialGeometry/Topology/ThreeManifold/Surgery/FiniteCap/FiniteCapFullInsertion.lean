@@ -14,8 +14,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FullE3 := EuclideanSpace ℝ (Fin 3)
 abbrev FullS2 := Metric.sphere (0 : FullE3) 1
 abbrev FullIC := (𝓡 2).prod 𝓘(ℝ)
-abbrev FullAttachment {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :=
-  AdjunctionSpace (radialCapBoundary hL) (retainedBoundary hB)
 
 theorem preparedFullCapWidth_bounds (c δ : ℝ) (hc : 4 ≤ c) (hδ : 0 < δ) :
     0 < (c * δ)⁻¹ ∧ (c * δ)⁻¹ < cuttingCollarWidth δ := by
@@ -41,28 +39,28 @@ local notation "FullPatch" => finiteCapRestrictedNeighborhood hL hδ f hf hdisj 
 
 def finiteCapFullInsertionDiffeomorph :
     let : ChartedSpace FullE3 FullQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    let : ChartedSpace FullE3 (FullAttachment hL hB) := radialCapAttachmentChartedSpace hL hB
-    FullPatch ≃ₘ⟮𝓡 3, 𝓡 3⟯ FullAttachment hL hB := by
+    let : ChartedSpace FullE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+    FullPatch ≃ₘ⟮𝓡 3, 𝓡 3⟯ RadialManifold.CapAdjunction hL hB := by
   let : ChartedSpace FullE3 FullQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-  let : ChartedSpace FullE3 (FullAttachment hL hB) := radialCapAttachmentChartedSpace hL hB
+  let : ChartedSpace FullE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
   exact (finiteCapRestrictedDiffeomorph I hdim hL hδ f hf hdisj hs b B hfit).trans
     (radialCapAttachmentDiffeomorph hL hB).symm
 
 theorem finiteCapFullInsertionDiffeomorph_apply (q : FullPatch) :
     let : ChartedSpace FullE3 FullQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    let : ChartedSpace FullE3 (FullAttachment hL hB) := radialCapAttachmentChartedSpace hL hB
+    let : ChartedSpace FullE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
     finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b hfit hB q =
       finiteCapInsertionMap I hdim hL hδ f hf hdisj hs b B hfit hB le_rfl q := rfl
 
 theorem finiteCapFullInsertionDiffeomorph_symm_cap (x : {v : FullE3 // ‖v‖ ≤ L}) :
     let : ChartedSpace FullE3 FullQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    let : ChartedSpace FullE3 (FullAttachment hL hB) := radialCapAttachmentChartedSpace hL hB
+    let : ChartedSpace FullE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
     (finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b hfit hB).symm
       (adjunctionCell (radialCapBoundary hL) (retainedBoundary hB) x) =
         ⟨finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩,
           finiteCapInclusion_mem_restrictedNeighborhood hL hδ f hf hdisj b hB x⟩ := by
   let : ChartedSpace FullE3 FullQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-  let : ChartedSpace FullE3 (FullAttachment hL hB) := radialCapAttachmentChartedSpace hL hB
+  let : ChartedSpace FullE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
   let D := finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b hfit hB
   apply D.injective
   exact (D.apply_symm_apply _).trans
@@ -71,7 +69,7 @@ theorem finiteCapFullInsertionDiffeomorph_symm_cap (x : {v : FullE3 // ‖v‖ �
 
 theorem finiteCapFullInsertionDiffeomorph_symm_collar (q : FullS2 × Ico (0 : ℝ) B) :
     let : ChartedSpace FullE3 FullQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    let : ChartedSpace FullE3 (FullAttachment hL hB) := radialCapAttachmentChartedSpace hL hB
+    let : ChartedSpace FullE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
     (finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b hfit hB).symm
       (adjunctionLower (i := radialCapBoundary hL) (retainedBoundary hB) q) =
         ⟨finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
@@ -79,7 +77,7 @@ theorem finiteCapFullInsertionDiffeomorph_symm_collar (q : FullS2 × Ico (0 : �
             (q.1, ⟨q.2.val, q.2.property.1, q.2.property.2.trans_le hfit⟩)),
           (finiteCapRestrictedNeighborhood_collar_iff hL hδ f hf hdisj b B _).mpr q.2.property.2⟩ := by
   let : ChartedSpace FullE3 FullQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-  let : ChartedSpace FullE3 (FullAttachment hL hB) := radialCapAttachmentChartedSpace hL hB
+  let : ChartedSpace FullE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
   let D := finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b hfit hB
   apply D.injective
   exact (D.apply_symm_apply _).trans

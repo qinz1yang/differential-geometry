@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctLocalMaps
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.FactorBallImage
 
@@ -347,7 +348,6 @@ variable {V : Type v} {E : Type w}
   (s : E)
 
 abbrev PairedBallLoop.RemainingVertex := {v // v ≠ endpoint s false}
-abbrev RemainingFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s false}
 
 def loopFactor : Option (PairedBallLoop.RemainingVertex endpoint s) → ConnectedClosedOrientedManifold.{u} 3
   | none => connectedSum (N (endpoint s false)) sphereTwoTimesCircleLift
@@ -365,7 +365,7 @@ def loopVertex (v : V) : Option (PairedBallLoop.RemainingVertex endpoint s) := b
   simp [loopVertex, v.property]
 
 def loopFlag
-    (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
     (e : {e // e ≠ s}) (t : Bool) :
     Σ v, OrientedBallChart (loopFactor N endpoint s v).toClosedOrientedManifold := by
@@ -375,7 +375,7 @@ def loopFlag
   else ⟨some ⟨endpoint e.val t, hi⟩, chart e.val t⟩
 
 theorem loopFlag_fst
-    (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
     (e : {e // e ≠ s}) (t : Bool) :
     (loopFlag N endpoint chart s b e t).fst = loopVertex endpoint s (endpoint e.val t) := by
@@ -384,7 +384,7 @@ theorem loopFlag_fst
   split_ifs <;> rfl
 
 theorem loopFlag_flagMap_selected
-    (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
     (e : {e // e ≠ s}) (t : Bool) (hi : endpoint e.val t = endpoint s false) (x : PairedBallLoop.E3) :
     flagMap (loopFactor N endpoint s)
@@ -400,7 +400,7 @@ theorem loopFlag_flagMap_selected
     (⟨p.fst, p.snd.chart x⟩ : Σ v, (loopFactor N endpoint s v).Carrier)) h
 
 theorem loopFlag_flagMap_remaining
-    (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
     (e : {e // e ≠ s}) (t : Bool) (hi : endpoint e.val t ≠ endpoint s false) (x : PairedBallLoop.E3) :
     flagMap (loopFactor N endpoint s)
@@ -417,7 +417,7 @@ theorem loopFlag_flagMap_remaining
     (⟨p.fst, p.snd.chart x⟩ : Σ v, (loopFactor N endpoint s v).Carrier)) h
 
 theorem pairwise_disjoint_loopFlag_image
-    (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
     (hdisj : Pairwise fun p q =>
       Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallLoop.E3) 2)
@@ -446,7 +446,7 @@ theorem pairwise_disjoint_loopFlag_image
       | ⟨none, x⟩ => Sum.inl x
       | ⟨some v, x⟩ => Sum.inr ⟨v.val, x⟩
   have hclass (p : O) (x : PairedBallLoop.E3) :
-      (∃ j : RemainingFlag endpoint s, j.val = original p ∧ P (F p x) = Sum.inl ((b j).chart x)) ∨
+      (∃ j : PairedBallDistinctLocalMaps.LFlag endpoint s, j.val = original p ∧ P (F p x) = Sum.inl ((b j).chart x)) ∨
       P (F p x) = Sum.inr (flagMap N endpoint chart (original p) x) := by
     by_cases hi : endpoint p.1.val p.2 = endpoint s false
     · refine Or.inl ⟨⟨original p, p.1.property, hi⟩, rfl, ?_⟩
@@ -469,7 +469,7 @@ theorem pairwise_disjoint_loopFlag_image
     exact disjoint_left.mp (hdisj (fun h => hpq (horiginal h))) ⟨x, hx, hv⟩ ⟨y, hy, rfl⟩
 
 theorem loopFlag_holes_none
-    (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
     (S : Set PairedBallLoop.E3) :
     (fun x : (loopFactor N endpoint s none).Carrier =>
@@ -520,7 +520,7 @@ private theorem loop_sigma_some_eq (v v' : PairedBallLoop.RemainingVertex endpoi
   rw [hinj h]
 
 theorem loopFlag_holes_some
-    (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
     (hloop : endpoint s true = endpoint s false) (v : PairedBallLoop.RemainingVertex endpoint s) (S : Set PairedBallLoop.E3) :
     (fun x : (N v.val).Carrier =>
@@ -567,7 +567,7 @@ theorem loopFlag_holes_some
       (loop_sigma_some_eq N endpoint s ⟨endpoint p.1 p.2, hi⟩ v ((chart p.1 p.2).chart y) x hyx)
 
 def loopPuncturedFactorHomeomorphSplit
-    (b : RemainingFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s → OrientedBallChart (loopFactor N endpoint s
         none).toClosedOrientedManifold)
     (hloop : endpoint s true = endpoint s false) :
     (Σ v, PuncturedFactor (loopFactor N endpoint s)
@@ -612,7 +612,7 @@ variable {V : Type v} {E : Type w}
   (s : E)
 
 private def loopSplitVal
-    (b : RemainingFlag endpoint s →
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s →
       OrientedBallChart (loopFactor N endpoint s none).toClosedOrientedManifold) :
     ({x : (loopFactor N endpoint s none).Carrier //
         x ∉ ⋃ p, (b p).chart '' ball (0 : PairedBallLoop.E3) 1} ⊕
@@ -621,7 +621,7 @@ private def loopSplitVal
   Sum.elim (fun x => Sum.inl x.val) (fun p => Sum.inr ⟨p.fst.val, p.snd.val⟩)
 
 private theorem loopSplitVal_injective
-    (b : RemainingFlag endpoint s →
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s →
       OrientedBallChart (loopFactor N endpoint s none).toClosedOrientedManifold) :
     Function.Injective (loopSplitVal N endpoint chart s b) := by
   rintro (x | ⟨v, x⟩) (y | ⟨w, y⟩) h
@@ -647,7 +647,7 @@ private def loopAmbientSplit :
   | ⟨some v, x⟩ => Sum.inr ⟨v.val, x⟩
 
 private theorem loopPuncturedFactorHomeomorphSplit_val
-    (b : RemainingFlag endpoint s →
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s →
       OrientedBallChart (loopFactor N endpoint s none).toClosedOrientedManifold)
     (hloop : endpoint s true = endpoint s false)
     (x : Σ v, PuncturedFactor (loopFactor N endpoint s)

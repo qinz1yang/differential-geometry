@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctLocalMaps
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallMerge
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
 import all Mathlib.Algebra.Group.Action.Pi
@@ -246,13 +247,7 @@ variable {V : Type v} {E : Type w}
       (flagMap N endpoint chart q '' closedBall (0 : PairedBallDistinctRadial.E3) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
 
-abbrev PairedBallDistinctRadial.LFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s false}
-abbrev PairedBallDistinctRadial.RFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s true}
-abbrev PairedBallDistinctRadial.CS := (smoothConnectedSum (N (endpoint s false)) (N (endpoint s true))
-  (chart s false) (chart s true) a).toConnectedClosedOrientedManifold
-abbrev PairedBallDistinctRadial.Rest := {v // v ≠ endpoint s false ∧ v ≠ endpoint s true}
-
-variable (b : PairedBallDistinctRadial.LFlag endpoint s ⊕ PairedBallDistinctRadial.RFlag endpoint s → OrientedBallChart (PairedBallDistinctRadial.CS N endpoint chart s a).toClosedOrientedManifold)
+variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.CS N endpoint chart s a).toClosedOrientedManifold)
   (H : Quot (seamRel N endpoint chart hdisj s a) ≃ₜ
     (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
       (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
@@ -269,7 +264,7 @@ variable
         (H (Quot.mk _ ⟨endpoint s true, x⟩)) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
         a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s true hends x).val)
-  (hu : ∀ (v : PairedBallDistinctRadial.Rest endpoint s) (x : PuncturedFactor N endpoint chart v.val),
+  (hu : ∀ (v : PairedBallDistinctLocalMaps.Rest endpoint s) (x : PuncturedFactor N endpoint chart v.val),
     mergePuncturedFactorHomeomorph N endpoint chart s a b hends
       (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩)
 
@@ -314,7 +309,7 @@ theorem merge_homeomorph_radialPoint (e : {e // e ≠ s}) (t : Bool)
           (fun e t => (mergeFlag N endpoint chart s a b e t).snd) hb e t z r hr⟩ := by
   let split := mergePuncturedFactorHomeomorph N endpoint chart s a b hends
   by_cases hi : endpoint e.val t = endpoint s false
-  · let p : PairedBallDistinctRadial.LFlag endpoint s := ⟨(e.val,t),e.property,hi⟩
+  · let p : PairedBallDistinctLocalMaps.LFlag endpoint s := ⟨(e.val,t),e.property,hi⟩
     obtain ⟨y,hy,hyval⟩ := left_radial_representative_of_factor_representatives
       N endpoint chart hdisj s a hends p (b (Sum.inl p)) (hbL p) (split ∘ H) hL (z,⟨r,hr⟩)
     obtain ⟨q,hq,hqval⟩ := (mergePuncturedFactorHomeomorph_eq_inl_iff N endpoint chart s a hends b _ y).mp hy
@@ -326,7 +321,7 @@ theorem merge_homeomorph_radialPoint (e : {e // e ≠ s}) (t : Bool)
         (fun e t => (mergeFlag N endpoint chart s a b e t).snd) (e,t) (r • z.val)
     rw [mergeFlag_flagMap_left N endpoint chart s a b e t hi, hqval, hyval]
   · by_cases hj : endpoint e.val t = endpoint s true
-    · let p : PairedBallDistinctRadial.RFlag endpoint s := ⟨(e.val,t),e.property,hj⟩
+    · let p : PairedBallDistinctLocalMaps.RFlag endpoint s := ⟨(e.val,t),e.property,hj⟩
       obtain ⟨y,hy,hyval⟩ := right_radial_representative_of_factor_representatives
         N endpoint chart hdisj s a hends p (b (Sum.inr p)) (hbR p) (split ∘ H) hR (z,⟨r,hr⟩)
       obtain ⟨q,hq,hqval⟩ := (mergePuncturedFactorHomeomorph_eq_inl_iff N endpoint chart s a hends b _ y).mp hy
@@ -337,7 +332,7 @@ theorem merge_homeomorph_radialPoint (e : {e // e ≠ s}) (t : Bool)
           (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
           (fun e t => (mergeFlag N endpoint chart s a b e t).snd) (e,t) (r • z.val)
       rw [mergeFlag_flagMap_right N endpoint chart s a b e t hi hj, hqval, hyval]
-    · let v : PairedBallDistinctRadial.Rest endpoint s := ⟨endpoint e.val t,hi,hj⟩
+    · let v : PairedBallDistinctLocalMaps.Rest endpoint s := ⟨endpoint e.val t,hi,hj⟩
       let x := radialPoint N endpoint chart hdisj e.val t z r hr
       obtain ⟨q,hq,hqval⟩ := (mergePuncturedFactorHomeomorph_eq_inr_iff N endpoint chart s a hends b v _ x).mp (hu v x)
       rw [hq]
