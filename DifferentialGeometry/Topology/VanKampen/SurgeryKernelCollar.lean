@@ -12,7 +12,7 @@ noncomputable section
 open Set DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.VanKampen
 
 universe u v w
 
@@ -176,4 +176,4 @@ theorem injective_component_compl_collars
 
 end Main
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.VanKampen

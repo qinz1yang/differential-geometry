@@ -17,7 +17,7 @@ open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology
 
 theorem cut_data_of_triangulation {M : Type*} [TopologicalSpace M]
@@ -102,4 +102,4 @@ theorem cut_data_of_triangulation {M : Type*} [TopologicalSpace M]
   · rintro ⟨z, hz⟩
     exact ⟨z, by rw [← h₀.symm_apply_apply k', ← hz]⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.ThreeManifold

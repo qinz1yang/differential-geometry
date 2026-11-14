@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.PrimitiveCurveReduc
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry.Topology DifferentialGeometry.Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 theorem addcomm_aux {A : Type*} [AddCommGroup A] (x y : A) (a b p q : ℤ)
     (hab : a * p + b * q = 1) :
@@ -167,4 +167,4 @@ theorem exists_primitive_of_embedded :
         e (loopDegreeClass γ 1) = (Multiplicative.ofAdd 1, 1) :=
   primitive_of_coprime hcop
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.ThreeManifold

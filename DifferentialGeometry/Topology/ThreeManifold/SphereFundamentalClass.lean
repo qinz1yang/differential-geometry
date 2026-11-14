@@ -9,7 +9,9 @@ import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -20,4 +22,4 @@ theorem exists_unique_fundamentalClass_sphereThree
   ThreeManifold.exists_unique_fundamentalClass_sphereThree_of_localClassTransport o
     (localClassTransport_of_preconnectedSpace o)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

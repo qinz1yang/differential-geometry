@@ -21,7 +21,7 @@ open DifferentialGeometry.Topology.PiecewiseLinear
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped ContDiff Manifold
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology
 universe u
 
@@ -63,4 +63,4 @@ theorem exists_essential_embedded_null_of_bicollared_boundary
   · rintro ⟨z, hz⟩
     exact ⟨z, (hφ z).symm.trans (congrArg Subtype.val hz)⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.ThreeManifold

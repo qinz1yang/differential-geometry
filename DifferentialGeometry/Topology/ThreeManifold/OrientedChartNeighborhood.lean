@@ -15,7 +15,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -42,7 +44,7 @@ theorem exists_open_orientedChartSimplex (o : TangentOrientationSection M) (p : 
   have hp : p ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt ThreeSpace (TangentSpace ThreeModel) p
   obtain ⟨L, hL⟩ := exists_orientation_adjustment
-    (Orientation.map (Fin 3) (tangentChartEquiv M p p hp) (o.orientation p))
+    (Orientation.map (Fin 3) (DifferentialGeometry.RicciFlow.Surgery.Topology.tangentChartEquiv M p p hp) (o.orientation p))
   obtain ⟨U, hUopen, hpU, hU, hconst⟩ := o.locally_constant p p hp
   let e₀ := chartAt ThreeSpace p
   let e : OpenPartialHomeomorph M ThreeSpace :=
@@ -60,7 +62,7 @@ theorem exists_open_orientedChartSimplex (o : TangentOrientationSection M) (p : 
   have hd : MDifferentiableAt ThreeModel ThreeModel e y :=
     hLd.mdifferentiableAt.comp y hd₀
   have hD : (mfderiv ThreeModel ThreeModel e₀ y).toLinearMap =
-      (tangentChartEquiv M p y (hU hy)).toLinearMap := by
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.tangentChartEquiv M p y (hU hy)).toLinearMap := by
     rw [mfderiv_chartAt_eq_tangentCoordChange hy₀]
     rfl
   have hderiv : mfderiv ThreeModel ThreeModel e y =
@@ -73,15 +75,15 @@ theorem exists_open_orientedChartSimplex (o : TangentOrientationSection M) (p : 
   have hbij₀ : Function.Bijective (mfderiv ThreeModel ThreeModel e₀ y) := by
     change Function.Bijective (mfderiv ThreeModel ThreeModel e₀ y).toLinearMap
     rw [hD]
-    exact (tangentChartEquiv M p y (hU hy)).bijective
+    exact (DifferentialGeometry.RicciFlow.Surgery.Topology.tangentChartEquiv M p y (hU hy)).bijective
   have hbij : Function.Bijective (mfderiv ThreeModel ThreeModel e y) := by
     rw [hderiv]
     exact L.bijective.comp hbij₀
   have hlinear :
       LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel e y).toLinearMap hbij =
-        (tangentChartEquiv M p y (hU hy)).trans L.toLinearEquiv := by
+        (DifferentialGeometry.RicciFlow.Surgery.Topology.tangentChartEquiv M p y (hU hy)).trans L.toLinearEquiv := by
     ext v
-    change mfderiv ThreeModel ThreeModel e y v = L (tangentChartEquiv M p y (hU hy) v)
+    change mfderiv ThreeModel ThreeModel e y v = L (DifferentialGeometry.RicciFlow.Surgery.Topology.tangentChartEquiv M p y (hU hy) v)
     rw [hderiv]
     exact congrArg L (DFunLike.congr_fun hD v)
   have hpositive : Orientation.map (Fin 3)
@@ -89,7 +91,7 @@ theorem exists_open_orientedChartSimplex (o : TangentOrientationSection M) (p : 
         (o.orientation y) = standardThreeOrientation := by
     refine (congrArg (fun f => Orientation.map (Fin 3) f (o.orientation y)) hlinear).trans ?_
     exact (DifferentialGeometry.VectorBundle.map_orientation_trans_between
-      (tangentChartEquiv M p y (hU hy)) L.toLinearEquiv (o.orientation y)).symm.trans
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.tangentChartEquiv M p y (hU hy)) L.toLinearEquiv (o.orientation y)).symm.trans
         ((congrArg (Orientation.map (Fin 3) L.toLinearEquiv) (hconst y hy)).trans hL)
   obtain ⟨r, hr, hins⟩ :=
     DifferentialGeometry.Analysis.exists_pos_forall_add_smul_mem_of_compact positiveTetrahedron
@@ -107,4 +109,4 @@ theorem exists_open_orientedChartSimplex (o : TangentOrientationSection M) (p : 
     radius_pos := hr
     simplex_inside := hins' }, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

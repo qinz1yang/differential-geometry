@@ -9,7 +9,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.Homology
 noncomputable section
 open Bundle Manifold Set CategoryTheory CategoryTheory.Limits AlgebraicTopology
 open scoped Manifold ContDiff Simplicial
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
@@ -207,4 +209,4 @@ theorem integralHomologyMap_fundamentalClass_eq_iff_orientedDegree_eq_one
       Topology.ThreeManifold.orientedDegree oM oN f = 1 := by
   rw [Topology.ThreeManifold.orientedDegree_eq_iff, one_smul]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold

@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 open Set Topology DifferentialGeometry.Topology DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -113,4 +113,4 @@ theorem sideHyps_of_bicollar {X : Type*} [TopologicalSpace X] {ι : Type*}
     filter_upwards [Ioo_mem_nhdsLT (show (-1 : ℝ) < 0 by norm_num)] with s hs
     exact fun hw => absurd ((hside _ (hsrc x s hs.1 (by linarith [hs.2]))).mp hw) (not_le.mpr hs.2)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.ThreeManifold

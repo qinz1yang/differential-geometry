@@ -16,7 +16,7 @@ open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology
 universe u v
 
@@ -165,4 +165,4 @@ theorem exists_essential_embedded_null_of_cut {E : Type} [NormedAddCommGroup E]
   · rw [hγd]
     exact diskTrace_nullhomotopic d
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.ThreeManifold

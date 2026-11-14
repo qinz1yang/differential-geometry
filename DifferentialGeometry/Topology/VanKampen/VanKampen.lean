@@ -19,7 +19,7 @@ noncomputable section
 open Set Function Filter Topology
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.VanKampen
 
 theorem SimplyConnectedCover.trans_mem {X : Type*} [TopologicalSpace X] {s : Set X} {x y z : X}
     (p : Path x y) (q : Path y z) (hp : ∀ t, p t ∈ s) (hq : ∀ t, q t ∈ s) :
@@ -171,13 +171,13 @@ def FundamentalGroupVanKampen.pathIn {X : Type*} [TopologicalSpace X] {S : Set X
 @[simp]
 theorem FundamentalGroupVanKampen.pathIn_apply {X : Type*} [TopologicalSpace X] {S : Set X}
     {x y : X} (p : Path x y) (hx : x ∈ S) (hy : y ∈ S) (hp : ∀ t, p t ∈ S) (t : (unitInterval)) :
-    (pathIn p hx hy hp t : X) = p t :=
+    (FundamentalGroupVanKampen.pathIn p hx hy hp t : X) = p t :=
   rfl
 
 @[simp]
 theorem FundamentalGroupVanKampen.pathIn_map {X : Type*} [TopologicalSpace X] {S : Set X}
     {x y : X} (p : Path x y) (hx : x ∈ S) (hy : y ∈ S) (hp : ∀ t, p t ∈ S) :
-    (pathIn p hx hy hp).map continuous_subtype_val = p := by
+    (FundamentalGroupVanKampen.pathIn p hx hy hp).map continuous_subtype_val = p := by
   ext t
   rfl
 
@@ -232,7 +232,7 @@ theorem TriangleRegularBaseFundamentalGroup.pathClass_induction_of_open_cover {X
       Path.Homotopic.Quotient.mk p := by
     rw [← Path.Homotopic.Quotient.mk_cast, Path.subpath_zero_one]
     rfl
-  have htransport := pathClass_property_cast P _ p.source.symm p.target.symm hfull
+  have htransport := TriangleRegularBaseFundamentalGroup.pathClass_property_cast P _ p.source.symm p.target.symm hfull
   rwa [hp] at htransport
 
 theorem TriangleRegularBaseFundamentalGroup.quotient_symm_trans_cancel {X : Type*}
@@ -249,15 +249,15 @@ def TriangleRegularBaseFundamentalGroup.basedLoop {X : Type*} [TopologicalSpace 
 @[simp]
 theorem TriangleRegularBaseFundamentalGroup.basedLoop_refl {X : Type*} [TopologicalSpace X]
     {o : X} (F : ∀ x, Path.Homotopic.Quotient o x) (x : X) :
-    basedLoop F (Path.Homotopic.Quotient.refl x) = 1 := by
-  simp only [basedLoop, Path.Homotopic.Quotient.trans_refl, Path.Homotopic.Quotient.trans_symm,
+    TriangleRegularBaseFundamentalGroup.basedLoop F (Path.Homotopic.Quotient.refl x) = 1 := by
+  simp only [TriangleRegularBaseFundamentalGroup.basedLoop, Path.Homotopic.Quotient.trans_refl, Path.Homotopic.Quotient.trans_symm,
     FundamentalGroup.one_def]
 
 theorem TriangleRegularBaseFundamentalGroup.basedLoop_trans {X : Type*} [TopologicalSpace X]
     {o x y z : X} (F : ∀ x, Path.Homotopic.Quotient o x) (p : Path.Homotopic.Quotient x y)
-    (q : Path.Homotopic.Quotient y z) : basedLoop F (p.trans q) = basedLoop F q * basedLoop F p :=
+    (q : Path.Homotopic.Quotient y z) : TriangleRegularBaseFundamentalGroup.basedLoop F (p.trans q) = TriangleRegularBaseFundamentalGroup.basedLoop F q * TriangleRegularBaseFundamentalGroup.basedLoop F p :=
   by
-  simp only [basedLoop, FundamentalGroup.mul_def, Path.Homotopic.Quotient.trans_assoc,
+  simp only [TriangleRegularBaseFundamentalGroup.basedLoop, FundamentalGroup.mul_def, Path.Homotopic.Quotient.trans_assoc,
     quotient_symm_trans_cancel]
 
 theorem FundamentalGroupVanKampen.TwoOpenCover.hom_ext {X : Type*} [TopologicalSpace X]
@@ -361,9 +361,9 @@ theorem SphereHomology.twoOpenCover_fundamentalGroup_eq_one {X : Type*} [Topolog
 theorem SphereHomology.twoOpenCover_simplyConnectedSpace {X : Type*} [TopologicalSpace X]
     (D : FundamentalGroupVanKampen.TwoOpenCover X) [SimplyConnectedSpace D.U]
     [SimplyConnectedSpace D.V] : SimplyConnectedSpace X := by
-  let := twoOpenCover_pathConnectedSpace D
+  let := SphereHomology.twoOpenCover_pathConnectedSpace D
   exact
     simplyConnectedSpace_of_fundamentalGroup_eq_one D.base
-      (twoOpenCover_fundamentalGroup_eq_one D)
+      (SphereHomology.twoOpenCover_fundamentalGroup_eq_one D)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.VanKampen

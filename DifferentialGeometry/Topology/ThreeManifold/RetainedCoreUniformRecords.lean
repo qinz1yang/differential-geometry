@@ -104,25 +104,11 @@ open Set Filter
 open Bundle Manifold
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.Analysis.Calculus
 
 def UpperRightDiniSlopeBound (W : ℝ → ℝ) (c t : ℝ) : Prop :=
   ∃ m : ℝ, -3 / (4 * (t + c)) ≤ m ∧
     ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ,
       (W (t + h) - W t) / h ≤ -2 * Real.pi - m * W t + ε
 
-end DifferentialGeometry.RicciFlow.Extinction.Families
-
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
-
-
-universe u
-
-end DifferentialGeometry.RicciFlow.Surgery.Topology
-
-namespace DifferentialGeometry.RicciFlow.Surgery
-
-universe u
-
-
-end DifferentialGeometry.RicciFlow.Surgery
+end DifferentialGeometry.Analysis.Calculus

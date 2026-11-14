@@ -9,7 +9,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology
 
@@ -246,12 +248,12 @@ theorem nonempty_linearEquiv_int_of_closedThreeManifoldInfiniteCyclicTopHomology
     (ThreeManifold.subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
       h.1 x₀)).mpr (h.2 M)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.ThreeManifold
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let ns : Name := `DifferentialGeometry.RicciFlow.Surgery.Topology
+  let ns : Name := `DifferentialGeometry.Topology.ThreeManifold
   let decls : List String :=
     ["HasTopHomologyDegreeFunctional",
       "hasTopHomologyDegreeFunctional_of_punctured_subsingleton_two",

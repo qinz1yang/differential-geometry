@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.VanKampen
 
 universe u v
 
@@ -27,4 +27,4 @@ theorem injective_of_thin_overlap {Y : Type u} [TopologicalSpace Y] (U W : Set Y
     (Homeomorph.setCongr hUW).toHomotopyEquiv
     (subsingleton_pathHomotopicQuotient_iUnion_of_pairwise_disjoint V hV hdisj hsc) a b
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.VanKampen

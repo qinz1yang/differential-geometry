@@ -9,7 +9,7 @@ noncomputable section
 
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.VanKampen
 
 def homotopyEquivOfRetraction {K U : Type*} [TopologicalSpace K] [TopologicalSpace U]
     (i : C(K, U)) (r : C(U, K)) (hri : r.comp i = ContinuousMap.id K)
@@ -40,4 +40,4 @@ theorem simplyConnectedSpace_of_homotopySection {K U : Type*} [TopologicalSpace 
     SimplyConnectedSpace K :=
   (simplyConnectedSpace_iff_of_homotopyRetract i r hri hh).mpr ‹_›
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.VanKampen

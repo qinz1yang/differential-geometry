@@ -13,7 +13,7 @@ open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Hyp
   DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -63,4 +63,4 @@ theorem exists_pieceLift {C : CompactCarrier.{u}} (D : C.Components) (j : Fin D.
     · exact congrArg Subtype.val (dite_eq_left (hmem q hq))
     · exact congrArg Subtype.val (dite_eq_left (hmem p hp))
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.ThreeManifold
