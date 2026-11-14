@@ -512,6 +512,7 @@ lemma iteratedCovGrad_le_connLap_add (g₀ : SmoothRiemannianMetric I M) (k : �
           (Real.sqrt 2 + Real.sqrt Cgap) *
             ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) S‖ := by ring
 
+omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 lemma term_l2_le (g₀ g₁ : SmoothRiemannianMetric I M)
     (h : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)

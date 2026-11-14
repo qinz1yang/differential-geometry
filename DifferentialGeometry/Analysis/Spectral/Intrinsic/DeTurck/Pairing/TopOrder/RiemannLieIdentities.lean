@@ -58,6 +58,7 @@ theorem riemannTopOrderPairing_cancellation
   simp only [ricciPalatiniHalfCoefficient, operatorFieldApplication_add_left, operatorFieldApplication_smul_left]
   module
 
+omit [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
 theorem deTurckLieTopOrderPairing_inner
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)

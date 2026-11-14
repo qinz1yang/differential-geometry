@@ -401,6 +401,7 @@ lemma exists_iteratedCovGrad_rawTensorConnLapSmooth_window_le (g : SmoothRiemann
       ≤ (1 + 2 * cG b) * Sb + KT b 0 * Sb := add_le_add hpiece1 hpiece2
     _ = (1 + 2 * cG b + KT b 0) * Sb := by ring
 
+omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma connLapIterate_one_expansion (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :

@@ -52,6 +52,7 @@ section BalLadder
 variable (g₀ : SmoothRiemannianMetric I M)
 
 open DifferentialGeometry.Tensor0SBundle in
+omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
 omit [SigmaCompactSpace M] in
 private lemma rawTensorConnLap_frame_sum_apply (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -131,6 +132,7 @@ private lemma operatorFieldComposition_cometricDoubleTrace_apply (g : SmoothRiem
           K.toSection x) D))
       (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i))
 
+omit [BoundarylessManifold I M] in
 open DifferentialGeometry.Tensor0SBundle in
 omit [SigmaCompactSpace M] in
 private lemma rawTensorConnLap_toSection_eq_cometricDoubleTrace (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -155,6 +157,7 @@ private lemma rawTensorConnLap_toSection_eq_cometricDoubleTrace (g : SmoothRiema
           (iteratedCovGrad (I := I) g r s 2 Φ).toSection x) D))
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i))).symm
 
+omit [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 theorem rawTensorConnLapSmooth_eq_operatorFieldComposition_cometricDoubleTrace_rs
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (Φ : SmoothCcTensor g r s) :

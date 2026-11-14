@@ -2309,6 +2309,7 @@ section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
 
+omit [I.Boundaryless] in
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

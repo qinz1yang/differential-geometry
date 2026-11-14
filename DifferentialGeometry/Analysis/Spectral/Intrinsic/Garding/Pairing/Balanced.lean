@@ -191,6 +191,7 @@ theorem iterL_window_pair (g : SmoothRiemannianMetric I M)
             ‖iteratedCovGrad (I := I) g 0 s₀ j u‖)) := by
       ring
 
+omit [I.Boundaryless] in
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

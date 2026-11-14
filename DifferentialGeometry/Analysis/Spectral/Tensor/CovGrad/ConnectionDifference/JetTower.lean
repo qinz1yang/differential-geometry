@@ -1315,6 +1315,7 @@ private lemma cotangentToCLM_eq_metricFlat_g0Flat_sharp
   rw [cotangentToCLM_apply_vec, ← cotangentToDual_apply,
     cotangentToDual_g0FlatCLM, DifferentialGeometry.Geometry.Connection.metricFlat_apply]
 
+omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma tensor0SDeriv_one_D_eq_dualToCotangent_cotangentCov
@@ -1389,6 +1390,7 @@ private lemma sharpFlat_tensorCovDerivAt_homSplit
   rw [tensorCovDerivAt_def, ContinuousLinearEquiv.symm_apply_apply]
   exact hLeibniz
 
+omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma cotangentToCLM_tensor0SDeriv_metricFlat

@@ -266,6 +266,7 @@ theorem exists_sum_tensorInner_cov_chartBasis_diagonal_le_const_mul_covDerivInne
   rw [hdiag_eq, ← hcov_quad_eq, hquad_eq]
   exact hsum_bound
 
+omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_sum_tensorInner_cov_chartBasis_diagonal_le_const_mul_covDerivInner_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :

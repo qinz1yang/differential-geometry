@@ -222,6 +222,7 @@ theorem ricciDecomposition_app
   rw [htwice]
   module
 
+omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem lieDecomposition_app
     (g g₁ g_bg : SmoothRiemannianMetric I M)

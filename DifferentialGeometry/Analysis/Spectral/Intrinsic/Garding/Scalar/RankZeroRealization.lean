@@ -253,6 +253,7 @@ theorem grad_repr_apply
           (reprScalar0 (I := I) (M := M) v hv) x X)) = _
   rw [ContinuousLinearEquiv.apply_symm_apply]
 
+omit [BoundarylessManifold I M] in
 theorem grad2_repr_diag
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)

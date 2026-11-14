@@ -34,6 +34,7 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
+omit [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

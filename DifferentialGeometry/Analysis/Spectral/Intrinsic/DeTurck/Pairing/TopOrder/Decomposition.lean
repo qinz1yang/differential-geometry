@@ -1074,6 +1074,7 @@ def ricciDeTurckTopOrderPairingAdjoint (g : SmoothRiemannianMetric I M)
       riemannTopOrderPairingFamilyAdjoint (I := I) (M := M) g T hdelta hdeltaZ qA qB s +
     deTurckLieTopOrderPairingAdjoint (I := I) (M := M) g T hdelta hdeltaZ q epsilon s
 
+omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 theorem ricciDeTurckTopOrderPairingCoefficient_apply

@@ -148,6 +148,7 @@ private theorem tensor0SCovariantDerivative02_consEval_leibnizDefect
   rw [hpeel2, hbase, hcorr2]
   ring
 
+omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem covGrad02_unitModel_eval_eq_leibnizDefect
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
@@ -206,6 +207,7 @@ private lemma unitEvalSection_eval_eq_ccTensorBilin
   funext k
   fin_cases k <;> rfl
 
+omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem covGrad02_unitModel_eval_eq_metricCovDeriv_sub
     (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
@@ -265,6 +267,7 @@ theorem covGrad02_unitModel_eval_eq_metricCovDeriv_sub
   rw [metricCovDeriv, metricCovDeriv]
   ring
 
+omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem covGrad02_unitModel_eval_eq_metricDiffCovDeriv_sub
     (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
@@ -296,6 +299,7 @@ private lemma bilinEvalFn_unitEvalSection_eq_eval
       Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 2 S b)
         (Fin.cons (Y b) ![Z b]) := rfl
 
+omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem covGrad_domDomCongrSection_swap_eval
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)

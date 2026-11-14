@@ -60,6 +60,7 @@ private local instance edgePartnerTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
   Tensor0SBundle.tensorRSBundleFiber r s
 
+omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank Real E)] in
 set_option backward.isDefEq.respectTransparency false in
@@ -99,6 +100,7 @@ private lemma edge_cov_insert_id (g : SmoothRiemannianMetric I M) (s : Nat) :
       slotInsertEndoFib_smul_left, zero_smul]]
   simp [SmoothCcTensor.toSection_zero]
 
+omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank Real E)] in
 set_option backward.isDefEq.respectTransparency false in

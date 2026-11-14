@@ -301,6 +301,7 @@ private theorem grad_cc_apply
         (mvfderiv (I := I) f x X)) = _
   rw [ContinuousLinearEquiv.apply_symm_apply]
 
+omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem grad2_cc_diag

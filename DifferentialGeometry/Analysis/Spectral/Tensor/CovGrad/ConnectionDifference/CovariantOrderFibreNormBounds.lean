@@ -612,6 +612,7 @@ private lemma covDerivRaisedKoszulVec_eq_endoCov_add_sharpFlat
         gradY (Z x) = RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x gradY (Z x) from rfl]
   abel_nf
 
+omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem endoCov_sharpFlatRaiseField_apply
@@ -675,6 +676,7 @@ private theorem endoCov_sharpFlatRaiseField_apply
     exact sharpFlatRaiseEndo_apply (I := I) g₀ g₁ x gradY
   rw [show (leviCivitaConnection (I := I) g₀) (fun y => Y y) x v = gradY from rfl, hΛx]
 
+omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem g0_inner_endoCov_sharpFlatRaise_eq

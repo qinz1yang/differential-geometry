@@ -240,6 +240,7 @@ include hT2Space in
       metricDifference02 (I := I) g₁ g₂ x (v 0) (v 1) :=
   rfl
 
+omit hIBoundaryless in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -346,12 +347,14 @@ omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 include hIBoundaryless hT2Space in
+omit hIBoundaryless in
 @[simp] theorem metricDifference02CovField_toModel_apply
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) (v : Fin 3 → TangentSpace I x) :
     metricDifference02CovField (I := I) g₀ g₁ g₂ x v =
       metricDifference02Cov (I := I) g₀ g₁ g₂ x (v 0) (v 1) (v 2) :=
   rfl
 
+omit hIBoundaryless in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -471,6 +474,7 @@ omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 include hIBoundaryless hT2Space in
+omit hIBoundaryless in
 @[simp] theorem metricDifference02CovIterateField_toModel_apply
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) (v : Fin 4 → TangentSpace I x) :
     metricDifference02CovIterateField (I := I) g₀ g₁ g₂ x v =

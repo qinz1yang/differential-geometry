@@ -289,6 +289,7 @@ private lemma ricPerm2_eval (x : M) (D : Tensor0SSpace 2 I x)
     ContinuousMultilinearMap.domDomCongr_apply]
   exact congrArg _ (funext fun j => by fin_cases j <;> rfl)
 
+omit [I.Boundaryless] in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank Real E)] in
 theorem ricciCovariantDerivativeConnectionDifferenceKernel_fiber_apply (g gm : SmoothRiemannianMetric I M) (x : M)
@@ -686,6 +687,7 @@ theorem connectionDifferenceCovariantDerivativeContraction_pairing (g gm : Smoot
   simpa only [connectionDifferenceCovariantDerivativeContraction] using
     ricciConnectionDifferenceCovariantDerivativeTensor_pairing (I := I) (M := M) g gm x r p u v
 
+omit [I.Boundaryless] in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank Real E)] in
 theorem ricciCovariantDerivativeConnectionDifferenceKernel_operatorFieldApply (g gm : SmoothRiemannianMetric I M)
@@ -1118,6 +1120,7 @@ theorem ricFour_eval (g gm : SmoothRiemannianMetric I M)
           (cometricDoubleTraceCoefficient (I := I) (M := M) g gm) Z3) x v)
   rw [h1, h2, h3]
 
+omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem ricciCovariantDerivativeConnectionDifference_raw_expansion (g gm : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2) (x : M) (v : Fin 2 → E) :

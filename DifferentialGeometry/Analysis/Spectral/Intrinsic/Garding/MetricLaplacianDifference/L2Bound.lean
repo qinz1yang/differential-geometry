@@ -73,6 +73,7 @@ noncomputable def lapDiff
     (g_fam (T : Real))).toContinuousLinearMap.comp
       (lapDiffL2 (I := I) (M := M) g_fam T s)
 
+omit [BoundarylessManifold I M] in
 @[simp] theorem lapDiff_apply
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
@@ -85,6 +86,7 @@ noncomputable def lapDiff
         (lapDiffL2 (I := I) (M := M) g_fam T s v) :=
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem lapDiff_norm_eq_lapDiffL2
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
@@ -95,6 +97,7 @@ theorem lapDiff_norm_eq_lapDiffL2
   exact (L2Bound.scalarL2ToH0 (I := I) (M := M)
     (g_fam (T : Real))).norm_toContinuousLinearMap_comp
 
+omit [BoundarylessManifold I M] in
 theorem lapDiff_continuousOn_of_lapDiffL2
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
