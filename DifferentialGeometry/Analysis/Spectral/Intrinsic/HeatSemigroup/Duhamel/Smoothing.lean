@@ -9,7 +9,6 @@ open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold MeasureTheory Set Filter intervalIntegral
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -18,42 +17,6 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
-
-section Scalar
-
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-
-abbrev duhamelKernelSqIntegral :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.duhamelKernelSqIntegral
-
-theorem two_lambda_mul_duhamelKernelSqIntegral (lam t : ℝ) :
-    (2 * lam) * duhamelKernelSqIntegral lam t = 1 - Real.exp (-(2 * lam * t)) :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.two_lambda_mul_duhamelKernelSqIntegral
-    lam t
-
-theorem duhamelKernelSqIntegral_nonneg {lam t : ℝ} (ht : 0 ≤ t) :
-    0 ≤ duhamelKernelSqIntegral lam t :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.duhamelKernelSqIntegral_nonneg ht
-
-theorem duhamelKernelSqIntegral_le_t {lam t : ℝ} (hlam : 0 ≤ lam) (ht : 0 ≤ t) :
-    duhamelKernelSqIntegral lam t ≤ t :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.duhamelKernelSqIntegral_le_t hlam ht
-
-theorem one_add_lambda_mul_duhamel_kernel_sq_integral_le {lam t : ℝ}
-    (hlam : 0 ≤ lam) (ht : 0 ≤ t) :
-    (1 + lam) * duhamelKernelSqIntegral lam t ≤ t + 1 / 2 :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.one_add_lambda_mul_duhamel_kernel_sq_integral_le
-    hlam ht
-
-variable {f : ℝ → ℝ}
-
-theorem perModeConvolution_endpoint_sq_le (lam : ℝ) (hf : Continuous f) {t : ℝ}
-    (ht : 0 ≤ t) :
-    (perModeConvolution lam f t) ^ 2
-      ≤ duhamelKernelSqIntegral lam t * ∫ s in (0 : ℝ)..t, f s ^ 2 :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.perModeConvolution_endpoint_sq_le lam hf ht
-
-end Scalar
 
 section
 
