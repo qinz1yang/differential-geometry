@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SlimExitExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimExitExistence
 public import DifferentialGeometry.Geometry.Collapse.SlimEndFunctionFibre
 
 @[expose] public section

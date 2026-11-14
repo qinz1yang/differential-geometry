@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerDescent
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceRemoval
-public import DifferentialGeometry.Geometry.Collapse.SlimEndCircleFibre
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimEndCircleFibre
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesHoriz
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesHoriz
 

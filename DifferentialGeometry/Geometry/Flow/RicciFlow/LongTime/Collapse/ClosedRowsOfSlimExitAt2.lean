@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSaturation
-public import DifferentialGeometry.Geometry.Collapse.SlimExitChoice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimExitChoice
 
 @[expose] public section
 

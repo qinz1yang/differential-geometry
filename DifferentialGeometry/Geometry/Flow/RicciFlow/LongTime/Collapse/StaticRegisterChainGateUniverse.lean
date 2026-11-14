@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedRowsConsequences
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainGate
 
 @[expose] public section
 

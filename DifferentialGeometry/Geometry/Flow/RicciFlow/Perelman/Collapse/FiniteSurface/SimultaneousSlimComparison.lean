@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreDiffeomorphApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimFibreDiffeomorphApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabsWithCurvatureModulusAndUniformScaleThresholds
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

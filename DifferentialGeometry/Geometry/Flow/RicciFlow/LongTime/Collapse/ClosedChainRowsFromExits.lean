@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSlim
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainRowsFromJunctionSlim
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSaturation
 
 @[expose] public section

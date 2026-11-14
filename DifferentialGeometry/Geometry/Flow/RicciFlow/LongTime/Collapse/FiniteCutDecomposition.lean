@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StageRowAndCutCover
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainGate
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutFiniteComponents
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainCutDecomposition
 

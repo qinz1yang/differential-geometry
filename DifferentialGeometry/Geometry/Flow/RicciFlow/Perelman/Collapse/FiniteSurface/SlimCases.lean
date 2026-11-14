@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimSurfaceFactorApplications
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas

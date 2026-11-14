@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
-public import DifferentialGeometry.Geometry.Fibration.SlimBundle
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.SlimBundle
 
 @[expose] public section
 

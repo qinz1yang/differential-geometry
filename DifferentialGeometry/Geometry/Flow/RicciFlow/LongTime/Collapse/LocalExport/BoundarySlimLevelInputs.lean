@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelOrientation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.LocalExport.SlimFibreStandardType
 public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
 
 @[expose] public section
