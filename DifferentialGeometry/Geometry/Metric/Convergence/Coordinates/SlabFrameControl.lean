@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff BigOperators Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 
@@ -106,4 +106,4 @@ theorem exists_local_uniform_frame_comparison
     (fun i j => gramInv_symm (I := I) e₀ (g q.1) basisE q.2 i j) hQlb A
   exact hkey
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric.Convergence

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -93,4 +93,4 @@ theorem tensor02CovDerivNormWith_pullbackCross [SigmaCompactSpace M]
   exact normSq0S_pullbackCross_eval_of_orthonormal gnorm Phi x (a + 2) basis hON
     _ _ (covDerivOfField_pullbackCross gcov Phi A B hAB a x)
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Convergence

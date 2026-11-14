@@ -16,7 +16,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open Bundle Set TopologicalSpace
 open DifferentialGeometry.CheegerGromovCompactness
@@ -154,6 +154,6 @@ theorem metricDerivNormSupOn_fixedDomainPullback
     rw [metricDerivNorm_fixedDomainPullback]
     exact hr
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end

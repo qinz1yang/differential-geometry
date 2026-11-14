@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -99,4 +99,4 @@ theorem iterCovComp_eq_iterCov
     (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) gRef)
     T frame hframe hu a hx n
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

@@ -36,7 +36,7 @@ private local instance compactEntropyOnePointFirstCountable :
       rw [OnePoint.nhds_coe_eq]
       infer_instance
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [SigmaCompactSpace M] [BoundarylessManifold I M] in
@@ -160,11 +160,9 @@ theorem metric_integrals_continuous_onePoint [Nonempty M]
     continuousOn_univ.mp (totalScalarCurvature_continuousOn isCompact_univ hGram hScalar),
     continuousOn_univ.mp (surfaceEntropy_continuousOn isCompact_univ hGram hScalar)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 namespace DifferentialGeometry.Geometry.Metric.Convergence
-
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem metric_integrals_tendsto_of_metricCInf [Nonempty M]

@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordi
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology BigOperators
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -50,4 +50,4 @@ theorem metricCovDerivNorm_joint_continuousOn (gRef : SmoothRiemannianMetric I M
       (J ×ˢ (univ : Set M)) := by
   exact (DifferentialGeometry.Geometry.Metric.contDiffOn_metricCovDerivNorm g gRef J hgram a).2.2.2
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

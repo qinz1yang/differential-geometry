@@ -226,7 +226,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Connection
@@ -514,6 +514,6 @@ theorem metricScalar_joint_continuous_onePoint [CompactSpace M]
   | infty => rfl
   | coe k => rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Curvature
 
 end

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.BasisEvaluat
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Tensor.Coordinates
 open Bundle Manifold Set
@@ -131,4 +131,4 @@ theorem tensor02CovDerivNormWith_pullbackTensor02FieldCross [SigmaCompactSpace M
   tensor02CovDerivNormWith_pullbackCross gcov gnorm Phi (pullbackTensor02FieldCross Phi A) A
     (pullbackTensor02FieldCross_apply Phi A) a x
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Convergence

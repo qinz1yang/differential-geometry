@@ -18,7 +18,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -567,4 +567,4 @@ theorem exists_connection_difference_component_bound_in_trivialization
       (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) e₀.open_baseSet gK gRef hy)
     hGinv hK⟩
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

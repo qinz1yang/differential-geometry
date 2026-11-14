@@ -18,7 +18,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -740,4 +740,4 @@ theorem movingGinv_le
     _ = Real.sqrt (Fintype.card Idx) * (2 * Beq) := by
         rw [one_div, div_eq_mul_inv, inv_inv]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

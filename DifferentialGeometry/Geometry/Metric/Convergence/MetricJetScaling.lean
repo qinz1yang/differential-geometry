@@ -6,15 +6,4 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-
-
-
-noncomputable abbrev metricJetScaleLoss := CheegerGromovCompactness.metricJetScaleLoss
-
-
-
-
-
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

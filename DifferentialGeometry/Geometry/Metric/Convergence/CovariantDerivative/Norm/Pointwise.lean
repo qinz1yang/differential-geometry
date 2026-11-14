@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -91,6 +91,6 @@ theorem weighted_error_covariant_norm_tendsto_at_point
   filter_upwards [heq] with n hn
   rw [hn]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restrict
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open Bundle Set
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -60,4 +60,4 @@ theorem hasDerivWithinAt_restrictOpenTensor02Field (U : TopologicalSpace.Opens M
     HasDerivWithinAt (fun s => restrictOpen0S (I := I) 2 (V := U) (A s) x v)
       (restrictOpen0S (I := I) 2 (V := U) A' x v) times t := hA
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Convergence

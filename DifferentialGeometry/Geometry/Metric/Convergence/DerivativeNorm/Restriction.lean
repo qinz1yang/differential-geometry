@@ -298,7 +298,7 @@ end FixedManifold
 end CheegerGromovCompactness
 end DifferentialGeometry
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open scoped Manifold ContDiff _root_.Topology
 
@@ -360,4 +360,4 @@ theorem iterCovComp_restrict {r : Nat} (U : TopologicalSpace.Opens E)
         (hdiff a x (Fin.tail n))]
       simp_rw [ih, tangentSpaceModelContinuousLinearEquiv_symm_apply]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.CheegerGromovCompactness

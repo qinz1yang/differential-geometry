@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff BigOperators
@@ -282,4 +282,4 @@ theorem iter_comp_zero
       (fun (_ : E) (_ : Fin r → Idx) ↦ (0 : Real))
       hchr hbase hchr_cd hchrInf_cd hbase_cd contDiffOn_const a
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Connection
 
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -43,4 +43,4 @@ theorem iterCovComp_joint_contMDiffOn {Idx : Type*} [Fintype Idx]
     · exact ContMDiffWithinAt.sum fun s _ => ContMDiffWithinAt.sum fun j _ =>
         (hchr (n 0) (Fin.tail n s) j p hp).mul (ih (Function.update (Fin.tail n) s j) p hp)
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open scoped ContDiff Manifold _root_.Topology BigOperators
 open DifferentialGeometry.CheegerGromovCompactness
@@ -156,4 +156,4 @@ theorem fineGram3_bnd
   exact (hbound q' z k y hy i j).trans
     (Finset.single_le_sum (fun m _ => hCq m) (Finset.mem_univ q'))
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

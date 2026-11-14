@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -1498,4 +1498,4 @@ theorem exists_iterated_covariant_tensor_bound_of_koszul_contraction {u : Set M}
     inverse_contraction_affine_recurrence_constant_nonneg C0 (|c₁| + |c₂| + |c₃|) K m,
     iterated_covariant_tensor_bound_of_koszul_contraction hu frame chr hframe hchr c₁ c₂ c₃ P₁ P₂ P₃ C0 K m⟩
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

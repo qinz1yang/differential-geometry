@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -1351,4 +1351,4 @@ theorem exists_iterated_covariant_derivative_comparison_bound_of_unit_metric_der
     C0 1 eps zero_le_one heps0 heps1 hGinv p ?_
   simpa only [one_mul] using hgK
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence
