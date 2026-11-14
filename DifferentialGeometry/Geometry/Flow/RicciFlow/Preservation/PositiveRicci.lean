@@ -1823,7 +1823,7 @@ noncomputable def pinchMetricDerivs
 @[simp]
 theorem pinchMetric_nabla
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (x : M) (slots : Fin 3 -> TangentSpace I x) :
     (pinchMetricDerivs (I := I) S t).nablaA x slots = 0 := by
@@ -1832,7 +1832,7 @@ theorem pinchMetric_nabla
 @[simp]
 theorem pinchMetric_nabla2
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [T2Space M]
+    [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (x : M) (slots : Fin 4 -> TangentSpace I x) :
     (pinchMetricDerivs (I := I) S t).nabla2A x slots = 0 := by

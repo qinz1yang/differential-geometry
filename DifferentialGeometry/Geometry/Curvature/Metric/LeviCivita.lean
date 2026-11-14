@@ -33,19 +33,6 @@ theorem leviCivita_contMDiffCovariantDerivativeLocally (g : SmoothRiemannianMetr
   simpa [metricCov] using (metricCov_smooth (I := I) g)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [SigmaCompactSpace M] [T2Space M] in
-omit completeSpaceE in
-theorem connectionRiemannCurvatureField_lcOfMetric_eq_leviCivita
-    (g : SmoothRiemannianMetric I M)
-    (X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (x : M) :
-    connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) g)
-        (fun p => X p) (fun p => Y p) (fun p => Z p) x
-      = connectionRiemannCurvatureField (I := I) (leviCivitaConnection (I := I) g)
-        (fun p => X p) (fun p => Y p) (fun p => Z p) x := by
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 theorem riemannCurvatureAt_lcOfMetric_eq_leviCivita
     (g : SmoothRiemannianMetric I M)

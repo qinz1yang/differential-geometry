@@ -15,10 +15,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem normalizedTotalVolume_eq_self {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {T : ObservationTower P g} (s : RegularSlice T) :
-    normalizedTotalVolume s = normalizedTotalVolume s := rfl
-
 theorem normalizedVolumeBounded_of_eventBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hB : ∀ n (i : Fin (F.tower.history n).eventCount),

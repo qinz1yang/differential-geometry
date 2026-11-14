@@ -74,7 +74,7 @@ private theorem tensor0S_hasDerivAt_of_pullback_of_endomorphism
   convert hd using 1 <;> rfl
 
 private theorem tensor0S_hasDerivAt_laplacian_of_pullback
-    [I.Boundaryless] [T2Space M] {k : ℕ} {t : ℝ}
+    [T2Space M] {k : ℕ} {t : ℝ}
     (g : SmoothRiemannianMetric I M)
     (A : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) k)
     (B : ∀ y, Tensor0SSpace k I y)
@@ -115,7 +115,7 @@ private theorem tensor0S_hasDerivAt_laplacian_of_pullback
 open DifferentialGeometry.Geometry.Curvature
 
 private theorem hamilton_test_jets_of_pullback
-    [I.Boundaryless] [T2Space M] {t : ℝ}
+    [T2Space M] {t : ℝ}
     (gSource : RiemannianMetric (TangentSpace I : M → Type _))
     (g : SmoothRiemannianMetric I M) (x : M) (τ : ℝ)
     (Ric : Tensor0SSpace 2 I x)
