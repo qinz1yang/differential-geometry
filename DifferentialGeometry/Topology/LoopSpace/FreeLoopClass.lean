@@ -10,7 +10,8 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Topology unitInterval Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 universe u v
 
@@ -799,9 +800,9 @@ theorem sphereFactor_natural {P Q : Type u} [TopologicalSpace P] [TopologicalSpa
     (g : C(P, Q)) {x : ContinuousFreeLoop P}
     (c : GenLoop (Fin 2) (ContinuousFreeLoop P) x) :
     (loopPostcompose g).comp (sphereFactor c) =
-      sphereFactor (genLoopPostcompose (loopPostcompose g) c) := by
+      sphereFactor (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (loopPostcompose g) c) := by
   refine (Classical.choose_spec (exists_unique_sphereFactor
-    (genLoopPostcompose (loopPostcompose g) c))).2 _ ?_
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (loopPostcompose g) c))).2 _ ?_
   dsimp only
   rw [ContinuousMap.comp_assoc, sphereFactor_eq c]
   rfl
@@ -814,7 +815,7 @@ theorem forgetBasedSphere_natural {P Q : Type u} [TopologicalSpace P] [Topologic
   induction a using Quotient.inductionOn with
   | h c =>
     change FreeHomotopyClass.mk ((loopPostcompose g).comp (sphereFactor c)) =
-      FreeHomotopyClass.mk (sphereFactor (genLoopPostcompose (loopPostcompose g) c))
+      FreeHomotopyClass.mk (sphereFactor (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (loopPostcompose g) c))
     rw [sphereFactor_natural g c]
 
 theorem sphereFactor_genLoopTransport_homotopic {x y : X} (γ : Path x y)
@@ -908,7 +909,7 @@ private theorem continuous_circleQuotLift {Y : Type v} [TopologicalSpace Y]
 private def circleLift {Y : Type v} [TopologicalSpace Y] [LocallyCompactSpace Y]
     (φ : C(Y × Icc (0 : ℝ) (0 + 1), X))
     (hφ : ∀ y : Y, φ (y, zeroPt) = φ (y, onePt)) :
-    C(Y × Topology.Circle, X) where
+    C(Y × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, X) where
   toFun q := circleQuotLift φ hφ (q.1, AddCircle.homeoIccQuot (1 : ℝ) 0 q.2)
   continuous_toFun :=
     (continuous_circleQuotLift φ hφ).comp
@@ -916,7 +917,7 @@ private def circleLift {Y : Type v} [TopologicalSpace Y] [LocallyCompactSpace Y]
         ((AddCircle.homeoIccQuot (1 : ℝ) 0).continuous.comp continuous_snd))
 
 private theorem homeoIccQuot_coe {t : ℝ} (ht : t ∈ Ico (0 : ℝ) (0 + 1)) :
-    AddCircle.homeoIccQuot (1 : ℝ) 0 (t : Topology.Circle) =
+    AddCircle.homeoIccQuot (1 : ℝ) 0 (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) =
       Quot.mk (AddCircle.EndpointIdent (1 : ℝ) 0) ⟨t, Ico_subset_Icc_self ht⟩ := by
   have h := congr_fun (AddCircle.equivIccQuot_comp_mk_eq_toIcoMod (1 : ℝ) 0) t
   simp only [Function.comp_apply] at h
@@ -927,7 +928,7 @@ private theorem homeoIccQuot_coe {t : ℝ} (ht : t ∈ Ico (0 : ℝ) (0 + 1)) :
 
 private theorem circleLift_apply {Y : Type v} [TopologicalSpace Y] [LocallyCompactSpace Y]
     (φ : C(Y × Icc (0 : ℝ) (0 + 1), X))
-    (hφ : ∀ y : Y, φ (y, zeroPt) = φ (y, onePt)) (q : Y × Topology.Circle) :
+    (hφ : ∀ y : Y, φ (y, zeroPt) = φ (y, onePt)) (q : Y × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
     circleLift φ hφ q =
       circleQuotLift φ hφ (q.1, AddCircle.homeoIccQuot (1 : ℝ) 0 q.2) := rfl
 
@@ -935,7 +936,7 @@ private theorem circleLift_coe {Y : Type v} [TopologicalSpace Y] [LocallyCompact
     (φ : C(Y × Icc (0 : ℝ) (0 + 1), X))
     (hφ : ∀ y : Y, φ (y, zeroPt) = φ (y, onePt))
     (y : Y) {t : ℝ} (ht : t ∈ Ico (0 : ℝ) (0 + 1)) :
-    circleLift φ hφ (y, (t : Topology.Circle)) = φ (y, ⟨t, Ico_subset_Icc_self ht⟩) := by
+    circleLift φ hφ (y, (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) = φ (y, ⟨t, Ico_subset_Icc_self ht⟩) := by
   rw [circleLift_apply, homeoIccQuot_coe ht]
   simp only [circleQuotLift]
 
@@ -962,7 +963,7 @@ private theorem genLoopCircleCurry_cube_coe (c : GenLoop (Fin 3) X x)
     (p : I^(Fin 2)) (t : I) :
     ((DifferentialGeometry.Topology.genLoopCircleCurry 1 x c :
       GenLoop (Fin 2) (BasedContinuousLoop x) (basedConstantLoop x)) p).1
-        ((t : ℝ) : Topology.Circle) = c ![p 0, p 1, t] := by
+        ((t : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = c ![p 0, p 1, t] := by
   have h := DifferentialGeometry.Topology.genLoopCircleCurry_coe 1 x c p t
   rw [cubeCircleCoordinates_one] at h
   exact h
@@ -970,7 +971,7 @@ private theorem genLoopCircleCurry_cube_coe (c : GenLoop (Fin 3) X x)
 theorem exists_unique_cubeAdjunct (c : GenLoop (Fin 3) X x) :
     ∃! A : GenLoop (Fin 2) (BasedContinuousLoop x) (basedConstantLoop x),
       ∀ p : I^(Fin 2), ∀ t : I,
-        (A p).1 ((t : ℝ) : Topology.Circle) = c ![p 0, p 1, t] := by
+        (A p).1 ((t : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = c ![p 0, p 1, t] := by
   refine ⟨DifferentialGeometry.Topology.genLoopCircleCurry 1 x c, ?_, ?_⟩
   · exact genLoopCircleCurry_cube_coe c
   · intro A hA
@@ -993,7 +994,7 @@ private theorem cubeAdjunct_eq_genLoopCircleCurry (c : GenLoop (Fin 3) X x) :
   ((Classical.choose_spec (exists_unique_cubeAdjunct c)).2 _ (genLoopCircleCurry_cube_coe c)).symm
 
 theorem cubeAdjunct_apply (c : GenLoop (Fin 3) X x) (p : I^(Fin 2)) (t : I) :
-    (cubeAdjunct c p).1 ((t : ℝ) : Topology.Circle) = c ![p 0, p 1, t] := by
+    (cubeAdjunct c p).1 ((t : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = c ![p 0, p 1, t] := by
   rw [cubeAdjunct_eq_genLoopCircleCurry]
   exact genLoopCircleCurry_cube_coe c p t
 
@@ -1074,13 +1075,13 @@ private theorem freeLoopAdjunction_apply_eq_basedCircleInclusion
         ((DifferentialGeometry.Topology.basedCirclePiTwoMulEquiv x).symm a) := by
   induction a using Quotient.inductionOn with
   | h c =>
-    change (Quotient.mk _ (genLoopPostcompose (basedLoopInclusion x) (cubeAdjunct c)) :
+    change (Quotient.mk _ (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (basedLoopInclusion x) (cubeAdjunct c)) :
         HomotopyGroup (Fin 2) (ContinuousFreeLoop X) (constantLoops x)) =
       (DifferentialGeometry.Topology.basedCircleInclusionHom x
         (Quotient.mk _ (DifferentialGeometry.Topology.genLoopCircleCurry 1 x c)) :
         HomotopyGroup (Fin 2) (ContinuousFreeLoop X) (constantLoops x))
     rw [cubeAdjunct_eq_genLoopCircleCurry]
-    change (Quotient.mk _ (genLoopPostcompose (basedLoopInclusion x)
+    change (Quotient.mk _ (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (basedLoopInclusion x)
         (DifferentialGeometry.Topology.genLoopCircleCurry 1 x c)) :
         HomotopyGroup (Fin 2) (ContinuousFreeLoop X) (constantLoops x)) =
       (Quotient.mk _ (DifferentialGeometry.Topology.genLoopBasedMap
@@ -1216,7 +1217,7 @@ theorem positiveFreeLoopClass_nontrivial (o : TangentOrientationSection M) (q : 
 omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] hT2 hCompact hConnected in
 theorem every_continuousLoop_contractible (γ : ContinuousFreeLoop M) : IsContractibleLoop γ := by
   let pγ : Path (γ 0) (γ 0) :=
-    { toFun := fun u : I => γ ((u : ℝ) : Topology.Circle)
+    { toFun := fun u : I => γ ((u : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
       continuous_toFun :=
         γ.continuous.comp ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_subtype_val)
       source' := rfl
@@ -1292,4 +1293,4 @@ theorem positiveFreeContractibleClass_natural (oM : TangentOrientationSection M)
       (toContractibleLoops (M := N)).comp (loopPostcompose f) := rfl
   rw [hcomp, FreeHomotopyClass.map_comp, positiveFreeLoopClass_natural oM oN f hf]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

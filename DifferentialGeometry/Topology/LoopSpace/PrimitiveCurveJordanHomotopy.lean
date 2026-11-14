@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry.Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 theorem coe_mk_eq_exp (x : ℝ) :
     AddCircle.homeomorphCircle (one_ne_zero : (1 : ℝ) ≠ 0) (x : loopCircle) =
@@ -112,4 +112,4 @@ theorem degree_eq_of_homotopy (G : unitInterval × ℝ → Circle) (hG : Continu
     linarith
   exact_mod_cast this.symm
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

@@ -9,7 +9,8 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology (integralSingularHomology)
 
@@ -29,4 +30,4 @@ theorem rfs_homotopy_groups_of_canonical_inputs (o : TangentOrientationSection M
   exact DifferentialGeometry.Topology.rfs_homotopy_groups_of_sphereHurewiczCanonical
     q hH₂ hgen hcanonTwo hcanonThree
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

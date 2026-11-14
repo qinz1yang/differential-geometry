@@ -63,8 +63,8 @@ theorem orientedBallChartIsotopicAwayFromCompact_of_common_center {U : Type u}
     (hdisj' : Disjoint (b'.chart '' Metric.closedBall (0 : ThreeSpace) 1) C)
     (hcenter : b.chart (0 : ThreeSpace) = b'.chart (0 : ThreeSpace)) :
     orientedBallChartIsotopicAwayFromCompact o b b' C :=
-  orientedBallChartIsotopicAwayFromCompact_of_center_eq o b b' C hC hdisj hdisj'
-    (b.transition_fderiv_det_pos b' (ballChart_center_mem_target_of_center_eq b.toBallChart
+  DifferentialGeometry.Topology.Manifold.orientedBallChartIsotopicAwayFromCompact_of_center_eq o b b' C hC hdisj hdisj'
+    (b.transition_fderiv_det_pos b' (DifferentialGeometry.Topology.Manifold.ballChart_center_mem_target_of_center_eq b.toBallChart
       b'.toBallChart hcenter))
     hcenter
 
@@ -368,16 +368,16 @@ theorem centerAligned_center_mem_target (c c' : OrientedBallChart M)
     (h : c'.chart (0 : EuclideanSpace ℝ (Fin 3)) ∈ c.chart.target)
     (hp : ‖c.chart.symm (c'.chart 0)‖ < 2) :
     (c.centerAligned c' hp).chart (0 : EuclideanSpace ℝ (Fin 3)) ∈ c'.chart.target :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.ballChart_center_mem_target_of_center_eq
+  DifferentialGeometry.Topology.Manifold.ballChart_center_mem_target_of_center_eq
     _ _ (c.centerAligned_chart_zero c' h hp)
 
 theorem centerAligned_centerTubeWithin (c c' : OrientedBallChart M)
     (h : c'.chart (0 : EuclideanSpace ℝ (Fin 3)) ∈ c.chart.target)
     (hp : ‖c.chart.symm (c'.chart 0)‖ < 2) {C : Set M.Carrier}
     (hdisj : Disjoint (c'.chart '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1) C) :
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ballChartCenterTubeWithin
+    DifferentialGeometry.Topology.Manifold.ballChartCenterTubeWithin
       (c.centerAligned c' hp).toBallChart c'.toBallChart C :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.ballChartCenterTubeWithin_of_center_eq
+  DifferentialGeometry.Topology.Manifold.ballChartCenterTubeWithin_of_center_eq
     _ _ (c.centerAligned_chart_zero c' h hp) hdisj
 
 end OrientedBallChart

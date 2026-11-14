@@ -14,11 +14,12 @@ noncomputable section
 open Set Function Relation
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.Manifold
 
 abbrev ThreeBall := Metric.closedBall (0 : ThreeSpace) 1
 
 def sphereToThreeBall : C(Sphere 2, ThreeBall) :=
   ⟨fun x => ⟨x.1, le_of_eq x.2⟩, continuous_subtype_val.subtype_mk _⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology.Manifold

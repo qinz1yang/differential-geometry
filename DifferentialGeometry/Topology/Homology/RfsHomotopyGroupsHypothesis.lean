@@ -9,7 +9,8 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology (integralSingularHomology)
 
@@ -43,4 +44,4 @@ theorem rfs_homotopy_groups_of_hypothesis [h : RfsHomotopyGroupsHypothesis M]
   rfs_homotopy_groups_of_canonical_inputs o q h.subsingleton_homology_two
     h.isSphereHomologyGenerator h.hurewiczLowDegree.1 h.hurewiczLowDegree.2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

@@ -12,6 +12,7 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set
 open scoped Simplicial Manifold ContDiff Topology
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.Topology
 
 universe u
@@ -40,7 +41,7 @@ theorem subsingleton_integralSingularHomology_succ_of_isCompact_subset_contracti
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology
 
@@ -183,4 +184,4 @@ theorem not_surjective_absoluteToRelative_threeSpace_compl_origin :
     (integralAbsoluteToRelative 3 ({0}ᶜ : Set (EuclideanSpace ℝ (Fin 3))))
   exact not_surjective_absoluteToRelative_euclideanSpace_compl_origin 3 (by norm_num)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

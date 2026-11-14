@@ -11,7 +11,9 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 universe uK
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -20,21 +22,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem edist_le_loopLength (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
-    (θ : Surgery.Topology.Circle) :
+    (θ : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
     riemannianEDistOf g (γ.toContinuousLoop 0) (γ.toContinuousLoop θ) ≤
       ENNReal.ofReal (loopLength g γ.toContinuousLoop) := by
   let : RiemannianBundle (TangentSpace I : Q → Type _) := ⟨g.toRiemannianMetric⟩
   let a := AddCircle.equivIco (1 : ℝ) 0 θ
-  have ha : (a.val : Surgery.Topology.Circle) = θ := AddCircle.coe_equivIco
+  have ha : (a.val : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = θ := AddCircle.coe_equivIco
   have ha0 : 0 ≤ a.val := a.property.1
   have ha1 : a.val ≤ 1 := by simpa using a.property.2.le
   have hp := Manifold.riemannianEDist_le_pathELength (I := I) γ.contMDiff_lift.contMDiffOn
-    (rfl : (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) 0
+    (rfl : (fun t : ℝ => γ.toContinuousLoop (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) 0
       = γ.toContinuousLoop 0)
-    (rfl : (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) a.val
-      = γ.toContinuousLoop (a.val : Surgery.Topology.Circle)) ha0
-  have hpa : pathELength I (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) 0 a.val ≤
-      pathELength I (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) 0 1 := by
+    (rfl : (fun t : ℝ => γ.toContinuousLoop (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) a.val
+      = γ.toContinuousLoop (a.val : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ha0
+  have hpa : pathELength I (fun t : ℝ => γ.toContinuousLoop (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) 0 a.val ≤
+      pathELength I (fun t : ℝ => γ.toContinuousLoop (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) 0 1 := by
     rw [pathELength_eq_lintegral_mfderiv_Icc, pathELength_eq_lintegral_mfderiv_Icc]
     exact lintegral_mono_set (Set.Icc_subset_Icc_right ha1)
   have hspeed_cont : ContinuousOn (fun t : ℝ => Real.sqrt (g.inner (loopLift γ.toContinuousLoop t)
@@ -47,11 +49,11 @@ theorem edist_le_loopLength (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I
       (loopVelocity (I := I) γ.toContinuousLoop t))) (Icc (0 : ℝ) 1) :=
     hspeed_cont.integrableOn_Icc
   calc riemannianEDistOf g (γ.toContinuousLoop 0) (γ.toContinuousLoop θ)
-      = riemannianEDistOf g ((fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) 0)
-          ((fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) a.val) := by
+      = riemannianEDistOf g ((fun t : ℝ => γ.toContinuousLoop (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) 0)
+          ((fun t : ℝ => γ.toContinuousLoop (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) a.val) := by
         simp only [ha, AddCircle.coe_zero]
-    _ ≤ pathELength I (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) 0 a.val := hp
-    _ ≤ pathELength I (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) 0 1 := hpa
+    _ ≤ pathELength I (fun t : ℝ => γ.toContinuousLoop (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) 0 a.val := hp
+    _ ≤ pathELength I (fun t : ℝ => γ.toContinuousLoop (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) 0 1 := hpa
     _ = ∫⁻ t in Icc (0:ℝ) 1, ENNReal.ofReal (Real.sqrt (g.inner (loopLift γ.toContinuousLoop t)
           (loopVelocity (I := I) γ.toContinuousLoop t)
           (loopVelocity (I := I) γ.toContinuousLoop t))) := by
@@ -112,15 +114,15 @@ theorem exists_short_regularFamily_contracting_radius (g : SmoothRiemannianMetri
   refine ⟨δ, hδ, ?_⟩
   intro K _ _ Γ hshort
   have hbase : Continuous (fun k : K => (Γ k).1.toContinuousLoop 0) :=
-    (Surgery.Topology.loopEvaluation (Q := Q)).continuous.comp
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.loopEvaluation (Q := Q)).continuous.comp
       (regularLoopInclusion.continuous.comp (continuous_subtype_val.comp Γ.continuous))
   have hloopcont : Continuous (fun k : K =>
       (constantRegularLoop (I := I) (Q := Q) ((Γ k).1.toContinuousLoop 0) : RegularLoop I Q)) := by
-    refine (continuous_regularLoop_iff (I := I) (Q := Q) e _).mpr ⟨?_, ?_⟩
-    · have h1 : (fun p : K × Surgery.Topology.Circle =>
+    refine (DifferentialGeometry.RicciFlow.Extinction.Width.continuous_regularLoop_iff (I := I) (Q := Q) e _).mpr ⟨?_, ?_⟩
+    · have h1 : (fun p : K × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle =>
           e.map ((constantRegularLoop (I := I) (Q := Q)
             ((Γ p.1).1.toContinuousLoop 0)).toContinuousLoop p.2))
-          = fun p : K × Surgery.Topology.Circle => e.map ((Γ p.1).1.toContinuousLoop 0) := by
+          = fun p : K × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle => e.map ((Γ p.1).1.toContinuousLoop 0) := by
         funext p
         rfl
       rw [h1]
@@ -128,10 +130,10 @@ theorem exists_short_regularFamily_contracting_radius (g : SmoothRiemannianMetri
     · have h2 : (fun p : K × ℝ => deriv (fun t : ℝ =>
           e.map ((constantRegularLoop (I := I) (Q := Q)
             ((Γ p.1).1.toContinuousLoop 0)).toContinuousLoop
-            (t : Surgery.Topology.Circle))) p.2) = fun _ : K × ℝ => 0 := by
+            (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) p.2) = fun _ : K × ℝ => 0 := by
         funext p
         have hconst : (fun t : ℝ => e.map ((constantRegularLoop (I := I) (Q := Q)
-              ((Γ p.1).1.toContinuousLoop 0)).toContinuousLoop (t : Surgery.Topology.Circle)))
+              ((Γ p.1).1.toContinuousLoop 0)).toContinuousLoop (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)))
             = fun _ : ℝ => e.map ((Γ p.1).1.toContinuousLoop 0) := by
           funext t
           rfl
@@ -153,7 +155,7 @@ theorem exists_short_regularFamily_contracting_radius (g : SmoothRiemannianMetri
       ((ENNReal.ofReal_lt_ofReal_iff hδ).mpr (hshort k))
   obtain ⟨R, hRc, hR0, hR1, _⟩ := hnear K (fun k => (Γ k).1) (fun k => (Δ k).1)
     (continuous_subtype_val.comp Γ.continuous) (continuous_subtype_val.comp Δ.continuous) hclose
-  have hn : ∀ p : unitInterval × K, Surgery.Topology.IsContractibleLoop ((R p).toContinuousLoop) :=
+  have hn : ∀ p : unitInterval × K, DifferentialGeometry.RicciFlow.Surgery.Topology.IsContractibleLoop ((R p).toContinuousLoop) :=
     regular_homotopy_contractible R hRc (fun k => by rw [hR0 k]; exact (Γ k).2)
   refine ⟨{ toFun := fun p => ⟨R (p.1, p.2), hn (p.1, p.2)⟩, continuous_toFun := ?_ }, ?_, ?_⟩
   · exact hRc.subtype_mk _
@@ -162,29 +164,29 @@ theorem exists_short_regularFamily_contracting_radius (g : SmoothRiemannianMetri
   · intro k
     exact Subtype.ext (hR1 k)
 
-theorem exists_short_sphere_family_null_radius (g : SmoothRiemannianMetric I Q) :
+theorem exists_short_sphere_family_null_radius_regularFamily (g : SmoothRiemannianMetric I Q) :
     ∃ σ : ℝ, 0 < σ ∧
       ((∀ q : Q, Subsingleton (HomotopyGroup (Fin 2) Q q)) →
-        ∀ Γ : RegularFamily (I := I) (Q := Q) (Surgery.Topology.Sphere 2),
+        ∀ Γ : RegularFamily (I := I) (Q := Q) (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2),
           (∀ k, loopLength g (Γ k).1.toContinuousLoop < σ) →
           ∃ q : Q, ContinuousMap.Homotopic (contractibleRegularLoopInclusion.comp Γ)
-            (ContinuousMap.const (Surgery.Topology.Sphere 2)
-              (⟨Surgery.Topology.constantLoops q,
-                Surgery.Topology.isContractibleLoop_constant q⟩  :
-                  Surgery.Topology.ContractibleContinuousLoop Q))) := by
+            (ContinuousMap.const (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2)
+              (⟨DifferentialGeometry.RicciFlow.Surgery.Topology.constantLoops q,
+                DifferentialGeometry.RicciFlow.Surgery.Topology.isContractibleLoop_constant q⟩  :
+                  DifferentialGeometry.RicciFlow.Surgery.Topology.ContractibleContinuousLoop Q))) := by
   obtain ⟨σ, hσ, hcontract⟩ := exists_short_regularFamily_contracting_radius (I := I) (Q := Q) g
   refine ⟨σ, hσ, fun hpi Γ hshort => ?_⟩
   obtain ⟨F, hF0, hF1⟩ := hcontract Γ hshort
-  have hb : Continuous (fun k : Surgery.Topology.Sphere 2 => (Γ k).1.toContinuousLoop 0) :=
-    (Surgery.Topology.loopEvaluation (Q := Q)).continuous.comp
+  have hb : Continuous (fun k : DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2 => (Γ k).1.toContinuousLoop 0) :=
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.loopEvaluation (Q := Q)).continuous.comp
       (regularLoopInclusion.continuous.comp (continuous_subtype_val.comp Γ.continuous))
-  let b : C(Surgery.Topology.Sphere 2, Q) := ⟨fun k => (Γ k).1.toContinuousLoop 0, hb⟩
+  let b : C(DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2, Q) := ⟨fun k => (Γ k).1.toContinuousLoop 0, hb⟩
   obtain ⟨q, hq⟩ := DifferentialGeometry.Topology.familySphereMap_nullhomotopic_of_piTwo hpi b
-  let Φ : C(Q, Surgery.Topology.ContractibleContinuousLoop Q) :=
-    ⟨fun q => ⟨Surgery.Topology.constantLoops q,
-      Surgery.Topology.isContractibleLoop_constant q⟩,
-      (Surgery.Topology.constantLoops (Q := Q)).continuous.subtype_mk _⟩
-  let Δc : C(Surgery.Topology.Sphere 2, ContractibleRegularLoop (I := I) (Q := Q)) :=
+  let Φ : C(Q, DifferentialGeometry.RicciFlow.Surgery.Topology.ContractibleContinuousLoop Q) :=
+    ⟨fun q => ⟨DifferentialGeometry.RicciFlow.Surgery.Topology.constantLoops q,
+      DifferentialGeometry.RicciFlow.Surgery.Topology.isContractibleLoop_constant q⟩,
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.constantLoops (Q := Q)).continuous.subtype_mk _⟩
+  let Δc : C(DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2, ContractibleRegularLoop (I := I) (Q := Q)) :=
     ⟨fun k => F (⟨1, by simp⟩, k), F.continuous.comp (continuous_const.prodMk continuous_id)⟩
   have hK1 : ContinuousMap.Homotopic (contractibleRegularLoopInclusion.comp Γ) (Φ.comp b) := by
     refine ⟨{
@@ -200,18 +202,18 @@ theorem exists_short_sphere_family_null_radius (g : SmoothRiemannianMetric I Q) 
       exact Subtype.ext rfl
   obtain ⟨H⟩ := hq
   have hK2 : ContinuousMap.Homotopic (Φ.comp b)
-      (Φ.comp (ContinuousMap.const (Surgery.Topology.Sphere 2) q)) :=
+      (Φ.comp (ContinuousMap.const (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2) q)) :=
     ⟨{
       toContinuousMap := Φ.comp H.toContinuousMap
       map_zero_left := fun k => congrArg Φ (H.map_zero_left k)
       map_one_left := fun k => congrArg Φ (H.map_one_left k) }⟩
   refine ⟨q, hK1.trans (hK2.trans ?_)⟩
-  have h2 : Φ.comp (ContinuousMap.const (Surgery.Topology.Sphere 2) q) =
-      ContinuousMap.const (Surgery.Topology.Sphere 2)
-        (⟨Surgery.Topology.constantLoops q, Surgery.Topology.isContractibleLoop_constant q⟩ :
-          Surgery.Topology.ContractibleContinuousLoop Q) := by
+  have h2 : Φ.comp (ContinuousMap.const (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2) q) =
+      ContinuousMap.const (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2)
+        (⟨DifferentialGeometry.RicciFlow.Surgery.Topology.constantLoops q, DifferentialGeometry.RicciFlow.Surgery.Topology.isContractibleLoop_constant q⟩ :
+          DifferentialGeometry.RicciFlow.Surgery.Topology.ContractibleContinuousLoop Q) := by
     ext k
     rfl
   rw [h2]
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Topology

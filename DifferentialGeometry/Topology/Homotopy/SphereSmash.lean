@@ -11,6 +11,7 @@ noncomputable section
 open Set Filter
 open scoped Topology unitInterval Manifold ContDiff
 
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -420,16 +421,16 @@ theorem sphere_smash_sphere_homeomorph (m n : ℕ) :
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 def smashSphereNorth : Sphere 2 :=
   ⟨EuclideanSpace.single 2 1, by
     simp [Sphere, PiLp.norm_single]⟩
 
-def sphereCircleWedge : Set (Sphere 2 × Topology.Circle) :=
+def sphereCircleWedge : Set (Sphere 2 × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :=
   {p | p.1 = smashSphereNorth ∨ p.2 = 0}
 
-def sphereCircleSmashSetoid : Setoid (Sphere 2 × Topology.Circle) where
+def sphereCircleSmashSetoid : Setoid (Sphere 2 × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) where
   r a b := a = b ∨ (a ∈ sphereCircleWedge ∧ b ∈ sphereCircleWedge)
   iseqv := by
     constructor
@@ -448,14 +449,14 @@ def sphereCircleSmashSetoid : Setoid (Sphere 2 × Topology.Circle) where
 
 abbrev SphereCircleSmash := Quotient sphereCircleSmashSetoid
 
-def sphereCircleSmashQuotient : C(Sphere 2 × Topology.Circle, SphereCircleSmash) :=
+def sphereCircleSmashQuotient : C(Sphere 2 × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle, SphereCircleSmash) :=
   ⟨Quotient.mk _, continuous_quotient_mk'⟩
 
 def sphereCircleSmashBase : SphereCircleSmash :=
   sphereCircleSmashQuotient (smashSphereNorth, 0)
 
-def cubeSphereCircleParameter : C(I^(Fin 3), Sphere 2 × Topology.Circle) where
-  toFun z := (sphereCubeParameter ![z 0, z 1], ((z 2 : ℝ) : Topology.Circle))
+def cubeSphereCircleParameter : C(I^(Fin 3), Sphere 2 × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) where
+  toFun z := (sphereCubeParameter ![z 0, z 1], ((z 2 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
   continuous_toFun := by
     apply Continuous.prodMk
     · exact sphereCubeParameter.continuous.comp (by fun_prop)
@@ -1316,12 +1317,12 @@ private lemma sp_threeParameter_fiber (a b : I^(Fin 3)) :
     · rfl
     · rw [sp_threeCubeParameter_eq_north a ha, sp_threeCubeParameter_eq_north b hb]
 
-private lemma sp_mem_wedge_iff (p : Sphere 2 × Topology.Circle) :
+private lemma sp_mem_wedge_iff (p : Sphere 2 × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) :
     p ∈ sphereCircleWedge ↔ p.1 = smashSphereNorth ∨ p.2 = 0 := by
   simp only [sphereCircleWedge, Set.mem_ofPred_eq]
 
 private lemma sp_circle_coe_eq_zero_iff {t : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1) :
-    (t : Topology.Circle) = 0 ↔ t = 0 ∨ t = 1 := by
+    (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = 0 ↔ t = 0 ∨ t = 1 := by
   constructor
   · intro h
     by_cases ht : t = 1
@@ -1330,22 +1331,22 @@ private lemma sp_circle_coe_eq_zero_iff {t : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1) 
       have hmem : t ∈ Ico (0 : ℝ) 1 := ⟨h0, lt_of_le_of_ne h1 ht⟩
       exact (AddCircle.coe_eq_zero_iff_of_mem_Ico (p := (1 : ℝ)) hmem).mp h
   · rintro (rfl | rfl)
-    · exact (AddCircle.coe_zero (p := (1 : ℝ)) : ((0 : ℝ) : Topology.Circle) = 0)
-    · exact (AddCircle.coe_period (p := (1 : ℝ)) : ((1 : ℝ) : Topology.Circle) = 0)
+    · exact (AddCircle.coe_zero (p := (1 : ℝ)) : ((0 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = 0)
+    · exact (AddCircle.coe_period (p := (1 : ℝ)) : ((1 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = 0)
 
 private lemma sp_circle_coe_inj {t s : ℝ} (ht : t ∈ Icc 0 1) (hs : s ∈ Icc 0 1)
-    (h : (t : Topology.Circle) = (s : Topology.Circle)) :
+    (h : (t : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = (s : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) :
     t = s ∨ (t = 0 ∧ s = 1) ∨ (t = 1 ∧ s = 0) := by
   by_cases ht1 : t = 1
   · subst ht1
-    have hper : ((1 : ℝ) : Topology.Circle) = 0 := AddCircle.coe_period (p := (1 : ℝ))
+    have hper : ((1 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = 0 := AddCircle.coe_period (p := (1 : ℝ))
     rw [hper] at h
     rcases (sp_circle_coe_eq_zero_iff hs.1 hs.2).mp h.symm with h' | h'
     · exact Or.inr (Or.inr ⟨rfl, h'⟩)
     · exact Or.inl h'.symm
   · by_cases hs1 : s = 1
     · subst hs1
-      have hper : ((1 : ℝ) : Topology.Circle) = 0 := AddCircle.coe_period (p := (1 : ℝ))
+      have hper : ((1 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = 0 := AddCircle.coe_period (p := (1 : ℝ))
       rw [hper] at h
       rcases (sp_circle_coe_eq_zero_iff ht.1 ht.2).mp h with h' | h'
       · exact Or.inr (Or.inl ⟨h', rfl⟩)
@@ -1368,19 +1369,19 @@ private lemma sp_smash_boundary_wedge (z : I^(Fin 3)) (hz : z ∈ Cube.boundary 
     rw [h2, h3]
     exact sphereCubeVector_eq_north_of_mem_boundary _ h
   · right
-    change ((z 2 : ℝ) : Topology.Circle) = 0
+    change ((z 2 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = 0
     rw [h]
-    exact (AddCircle.coe_zero (p := (1 : ℝ)) : ((0 : ℝ) : Topology.Circle) = 0)
+    exact (AddCircle.coe_zero (p := (1 : ℝ)) : ((0 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = 0)
   · right
-    change ((z 2 : ℝ) : Topology.Circle) = 0
+    change ((z 2 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = 0
     rw [h]
-    exact (AddCircle.coe_period (p := (1 : ℝ)) : ((1 : ℝ) : Topology.Circle) = 0)
+    exact (AddCircle.coe_period (p := (1 : ℝ)) : ((1 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = 0)
 
 private lemma sp_smash_boundary_eq (z w : I^(Fin 3)) (hz : z ∈ Cube.boundary (Fin 3))
     (hw : w ∈ Cube.boundary (Fin 3)) : smashCubeParameter z = smashCubeParameter w := by
-  have h1 : (cubeSphereCircleParameter z : Sphere 2 × Topology.Circle) ∈ sphereCircleWedge :=
+  have h1 : (cubeSphereCircleParameter z : Sphere 2 × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) ∈ sphereCircleWedge :=
     sp_smash_boundary_wedge z hz
-  have h2 : (cubeSphereCircleParameter w : Sphere 2 × Topology.Circle) ∈ sphereCircleWedge :=
+  have h2 : (cubeSphereCircleParameter w : Sphere 2 × DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) ∈ sphereCircleWedge :=
     sp_smash_boundary_wedge w hw
   have h3 : Quotient.mk sphereCircleSmashSetoid (cubeSphereCircleParameter z) =
       Quotient.mk sphereCircleSmashSetoid (cubeSphereCircleParameter w) :=
@@ -1401,7 +1402,7 @@ private lemma sp_smash_fiber (a b : I^(Fin 3)) :
     rcases h' with heq | ⟨hwa, hwb⟩
     · have h1 : sphereCubeParameter ![a 0, a 1] = sphereCubeParameter ![b 0, b 1] :=
         congrArg Prod.fst heq
-      have h2 : ((a 2 : ℝ) : Topology.Circle) = ((b 2 : ℝ) : Topology.Circle) := congrArg Prod.snd heq
+      have h2 : ((a 2 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = ((b 2 : ℝ) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) := congrArg Prod.snd heq
       have hv : sphereCubeVector ![a 0, a 1] = sphereCubeVector ![b 0, b 1] := by
         have hh := congrArg (fun y : Sphere 2 => (y : ThreeSpace)) h1
         have h4 : ((sphereCubeParameter ![a 0, a 1] : Sphere 2) : ThreeSpace) =
@@ -1465,7 +1466,7 @@ private lemma sp_smash_rep (y : SphereCircleSmash) :
       refine Prod.ext ?_ ?_
       · change sphereCubeParameter ![z 0, z 1] = x.1
         rw [hpair, hz]
-      · change ((tt : I) : Topology.Circle) = x.2
+      · change ((tt : I) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = x.2
         rw [htt]
         exact htc
     rw [← hx]
@@ -1497,7 +1498,7 @@ theorem exists_unique_standardSmashHomeomorph :
     refine Prod.ext ?_ ?_
     · change sphereCubeParameter ![z 0, z 1] = p
       rw [hpair, hz]
-    · change ((tt : I) : Topology.Circle) = c
+    · change ((tt : I) : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) = c
       rw [htt]
       exact htc
   have h₁ : Topology.IsQuotientMap smashCubeParameter := by
@@ -2825,4 +2826,4 @@ theorem standardSmashHomeomorph_interior (z : I^(Fin 3))
   dsimp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, sphereThreeCubeParameter] at h
   simpa [sphereThreeCubeVector, hz] using h
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

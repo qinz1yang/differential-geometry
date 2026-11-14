@@ -12,9 +12,10 @@ universe u
 open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Extinction.Width
+open DifferentialGeometry.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.Topology
 
-open Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -94,4 +95,4 @@ theorem canonical_regularClass_existsUnique (g : SmoothRiemannianMetric ThreeMod
 
 end Canonical
 
-end DifferentialGeometry.RicciFlow.Extinction.Width
+end DifferentialGeometry.Topology

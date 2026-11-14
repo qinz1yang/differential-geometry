@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry.Topology DifferentialGeometry.Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 theorem circleFG_conj_eq {a b : FundamentalGroup Circle (1 : Circle)}
     (h : ConjClasses.mk a = ConjClasses.mk b) : a = b := by
@@ -149,4 +149,4 @@ theorem torusClass_of_lifts (γ : freeLoop DifferentialGeometry.Topology.Torus) 
     rw [nat₂]
     exact h2
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

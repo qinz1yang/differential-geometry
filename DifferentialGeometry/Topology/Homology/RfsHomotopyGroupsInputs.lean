@@ -9,7 +9,8 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology (integralSingularHomology noncompactPoincareDualityTwoOne
   noncompactPoincareDualityTwoOne_iff_subsingleton_integralSingularHomology_two_compl_singleton
@@ -46,4 +47,4 @@ theorem rfsHomotopyGroupsHypothesis_of_subsingleton_punctured_homology_two {M : 
     (DifferentialGeometry.Topology.subsingleton_integralSingularHomology_two_of_subsingleton_compl_singleton x hH₂)
     hgen hHLD
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

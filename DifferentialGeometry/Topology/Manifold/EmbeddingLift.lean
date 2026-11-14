@@ -15,7 +15,7 @@ open Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Hyp
   DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -65,4 +65,4 @@ theorem immersion_lift (hc : ContMDiff P.model W₀.model ∞ c)
 
 end Props
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.Manifold

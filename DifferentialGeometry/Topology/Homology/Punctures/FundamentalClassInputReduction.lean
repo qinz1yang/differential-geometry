@@ -10,7 +10,8 @@ noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Set
 open scoped Manifold ContDiff Topology Simplicial
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology
 
@@ -114,9 +115,9 @@ theorem exists_unique_fundamentalClass_of_locallyConstant_and_connecting_eq_zero
   exact exists_unique_fundamentalClass_of_surjective_and_injective o hprop x₀ hsurj
     (absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology
 
@@ -129,19 +130,19 @@ theorem exists_unique_fundamentalClass_sphereThree_of_localClassRealizationLocal
     (subsingleton_integralSingularHomology_two_punctured_threeSphere sphereThreeNorth)
     (subsingleton_integralSingularHomology_three_punctured_threeSphere sphereThreeNorth)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology
 
 open Lean in
 run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  for n in [``DifferentialGeometry.RicciFlow.Surgery.Topology.subsingleton_localIntegralHomology_four_compl_singleton,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.injective_subsingletonInclusion_of_subsingleton_localIntegralHomology_four,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.subsingleton_integralSingularHomology_three_compl_singleton_of_subsingleton,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.subsingleton_integralSingularHomology_three_compl_singleton_iff_injective,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.subsingleton_integralHomology_compl_singleton_three_of_subsingleton,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.exists_unique_fundamentalClass_of_locallyConstant_and_connecting_eq_zero_and_subsingleton,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.exists_unique_fundamentalClass_sphereThree_of_localClassRealizationLocallyConstant] do
+  for n in [``DifferentialGeometry.Topology.subsingleton_localIntegralHomology_four_compl_singleton,
+      ``DifferentialGeometry.Topology.injective_subsingletonInclusion_of_subsingleton_localIntegralHomology_four,
+      ``DifferentialGeometry.Topology.subsingleton_integralSingularHomology_three_compl_singleton_of_subsingleton,
+      ``DifferentialGeometry.Topology.subsingleton_integralSingularHomology_three_compl_singleton_iff_injective,
+      ``DifferentialGeometry.Topology.subsingleton_integralHomology_compl_singleton_three_of_subsingleton,
+      ``DifferentialGeometry.Topology.subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative,
+      ``DifferentialGeometry.Topology.exists_unique_fundamentalClass_of_locallyConstant_and_connecting_eq_zero_and_subsingleton,
+      ``DifferentialGeometry.Topology.exists_unique_fundamentalClass_sphereThree_of_localClassRealizationLocallyConstant] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected axioms for {n}: {axs}"

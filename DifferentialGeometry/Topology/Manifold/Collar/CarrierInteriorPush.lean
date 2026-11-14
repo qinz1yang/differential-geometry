@@ -20,7 +20,7 @@ open scoped Manifold ContDiff Topology ContinuousMap unitInterval
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology.Manifold
 
 def pushHeight (τ a : ℝ) : ℝ := a + τ * max 0 (1 / 2 - a)
 
@@ -233,4 +233,4 @@ theorem isInteriorPoint_pushOne (hbd : C.model.boundary C.Carrier = T.image) (p 
 
 end Push
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology.Manifold

@@ -14,7 +14,7 @@ open Filter Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
 
@@ -57,4 +57,4 @@ theorem isEmbedding_val_comp (U : Opens X) {q : C(closedDisk, U)}
 
 end OpenSubset
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Topology

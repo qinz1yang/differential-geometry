@@ -10,10 +10,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman
+namespace DifferentialGeometry.Topology.Manifold
 
 open Bundle Function Set
-open scoped Manifold Topology Interval
+open scoped _root_.Manifold _root_.Topology Interval
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
@@ -193,4 +193,4 @@ theorem exists_continuous_curve_of_chartH1_segment_replacement
       exact hrep j hr
   exact ⟨gammaV, hgammaV, hstart, hlast, hsrcV, hrepV⟩
 
-end DifferentialGeometry.RicciFlow.Perelman
+end DifferentialGeometry.Topology.Manifold

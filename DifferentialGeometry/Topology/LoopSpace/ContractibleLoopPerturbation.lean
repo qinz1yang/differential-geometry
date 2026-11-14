@@ -11,9 +11,9 @@ open Set Function Bundle Manifold
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Topology
 
-open Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {F : Type*} [NormedAddCommGroup F]
@@ -58,12 +58,12 @@ theorem exists_ne_isContractibleLoop_of_norm_sub_lt (e : M → F) {δ : ℝ} {x 
   refine ⟨constantLoops y, ?_, ?_, isContractibleLoop_constant y⟩
   · intro hxy
     exact hne (congrArg
-      (fun γ : ContinuousFreeLoop M => γ (0 : Surgery.Topology.Circle)) hxy).symm
+      (fun γ : ContinuousFreeLoop M => γ (0 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) hxy).symm
   · intro z
     change ‖e y - e x‖ < δ
     exact h
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Topology
 
 end
 
@@ -73,9 +73,9 @@ open Set
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Topology
 
-open Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
@@ -84,9 +84,9 @@ theorem loopFamily_norm_sub_lt_of_iteratedFDerivWithin_zero
     (γ Γ : ℝ → ContinuousFreeLoop M) (J : Set ℝ) (δ : ℝ)
     (h : ∀ p ∈ Icc (0 : ℝ) 1 ×ˢ J,
       ‖iteratedFDerivWithin ℝ 0
-          (fun q : ℝ × ℝ => e (Γ q.2 (q.1 : Surgery.Topology.Circle))) (univ ×ˢ J) p -
+          (fun q : ℝ × ℝ => e (Γ q.2 (q.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) (univ ×ˢ J) p -
         iteratedFDerivWithin ℝ 0
-          (fun q : ℝ × ℝ => e (γ q.2 (q.1 : Surgery.Topology.Circle))) (univ ×ˢ J) p‖ < δ) :
+          (fun q : ℝ × ℝ => e (γ q.2 (q.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) (univ ×ˢ J) p‖ < δ) :
     ∀ t ∈ J, ∀ z, ‖e (Γ t z) - e (γ t z)‖ < δ := by
   exact DifferentialGeometry.Topology.FreeLoop.loopFamily_norm_sub_lt_of_iteratedFDerivWithin_zero
     e γ Γ J δ h
@@ -103,11 +103,11 @@ theorem exists_pos_forall_loopFamily_isContractibleLoop_of_iteratedFDerivWithin_
       (∀ t ∈ J, IsContractibleLoop (γ t)) →
       (∀ p ∈ Icc (0 : ℝ) 1 ×ˢ J,
         ‖iteratedFDerivWithin ℝ 0
-            (fun q : ℝ × ℝ => e (Γ q.2 (q.1 : Surgery.Topology.Circle))) (univ ×ˢ J) p -
+            (fun q : ℝ × ℝ => e (Γ q.2 (q.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) (univ ×ˢ J) p -
           iteratedFDerivWithin ℝ 0
-            (fun q : ℝ × ℝ => e (γ q.2 (q.1 : Surgery.Topology.Circle))) (univ ×ˢ J) p‖ < δ) →
+            (fun q : ℝ × ℝ => e (γ q.2 (q.1 : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))) (univ ×ˢ J) p‖ < δ) →
       ∀ t ∈ J, IsContractibleLoop (Γ t) := by
   exact DifferentialGeometry.Topology.FreeLoop.exists_pos_forall_loopFamily_nullhomotopic_of_iteratedFDerivWithin_zero
     g e he
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Topology

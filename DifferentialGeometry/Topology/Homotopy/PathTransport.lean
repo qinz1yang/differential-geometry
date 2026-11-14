@@ -10,7 +10,8 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Topology unitInterval Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 universe u
 
@@ -121,7 +122,7 @@ theorem pathTransport_natural {Y : Type u} [TopologicalSpace Y] (f : C(X, Y))
   induction a using Quotient.inductionOn with
   | h c =>
     simp only [basedHomotopyMap_mk, pathTransport_pathTransportClass,
-      pathTransportClass_eq_mk_genLoopTransport n (p.map f.continuous) (genLoopPostcompose f c),
+      pathTransportClass_eq_mk_genLoopTransport n (p.map f.continuous) (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose f c),
       pathTransportClass_eq_mk_genLoopTransport n p c]
     exact congrArg (fun r : GenLoop (Fin (n + 1)) Y (f y) =>
       (⟦r⟧ : HomotopyGroup (Fin (n + 1)) Y (f y)))
@@ -178,7 +179,7 @@ private def collapsedCubeFactor (c : GenLoop (Fin 3) X x) : C(CollapsedCube.{u},
   continuous_toFun := (c.val.continuous.comp continuous_uliftDown).quotient_lift _
 
 private theorem collapsedCubeFactor_class (c : GenLoop (Fin 3) X x) :
-    hurewiczCubeClass (genLoopPostcompose (collapsedCubeFactor c) universalCollapsedLoop) =
+    hurewiczCubeClass (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (collapsedCubeFactor c) universalCollapsedLoop) =
       hurewiczCubeClass c := rfl
 
 private def collapsedCubeHomotopy {c : GenLoop (Fin 3) X x} {d : GenLoop (Fin 3) X y}
@@ -223,7 +224,7 @@ private theorem hurewiczCubeClass_transport (p : Path x y) (c : GenLoop (Fin 3) 
       integralHomologyMap 3 (collapsedCubeFactor (Topology.genLoopTransport 2 p c)) :=
     integralHomologyMap_homotopic' 3 hhom
   calc hurewiczCubeClass (Topology.genLoopTransport 2 p c)
-      = hurewiczCubeClass (genLoopPostcompose
+      = hurewiczCubeClass (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose
           (collapsedCubeFactor (Topology.genLoopTransport 2 p c)) universalCollapsedLoop) :=
         (collapsedCubeFactor_class (Topology.genLoopTransport 2 p c)).symm
     _ = integralHomologyMap 3 (collapsedCubeFactor (Topology.genLoopTransport 2 p c))
@@ -232,7 +233,7 @@ private theorem hurewiczCubeClass_transport (p : Path x y) (c : GenLoop (Fin 3) 
     _ = integralHomologyMap 3 (collapsedCubeFactor c)
           (hurewiczCubeClass universalCollapsedLoop) :=
         congrArg (fun k => k (hurewiczCubeClass universalCollapsedLoop)) hm.symm
-    _ = hurewiczCubeClass (genLoopPostcompose (collapsedCubeFactor c) universalCollapsedLoop) :=
+    _ = hurewiczCubeClass (DifferentialGeometry.RicciFlow.Surgery.Topology.genLoopPostcompose (collapsedCubeFactor c) universalCollapsedLoop) :=
         (cubeClass_natural _ _).symm
     _ = hurewiczCubeClass c := collapsedCubeFactor_class c
 
@@ -277,4 +278,4 @@ theorem positiveHomotopyClass_degree_one_to_basepoint (oM : TangentOrientationSe
       positiveHomotopyClass oN q := by
   rw [rfs_degree_class_transport, hf, zpow_one, positiveHomotopyClass_pathTransport]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology
