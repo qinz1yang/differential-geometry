@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCore
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -36,13 +38,10 @@ def capFold (x : X.Q.Carrier) : W.Carrier :=
   let := X.cutCarrier_nonempty
   X.fold (Function.invFun X.capping.core x)
 
-theorem core_injective' : Injective X.capping.core :=
-  X.capping.core_embedding.isEmbedding.injective
-
 theorem capFold_core (y : X.C.Carrier) : X.capFold (X.capping.core y) = X.fold y := by
   let := X.cutCarrier_nonempty
   change X.fold (Function.invFun X.capping.core (X.capping.core y)) = X.fold y
-  rw [Function.leftInverse_invFun X.core_injective' y]
+  rw [Function.leftInverse_invFun X.core_injective y]
 
 theorem capFold_comp_core : X.capFold ∘ X.capping.core = X.fold :=
   funext X.capFold_core
@@ -52,13 +51,6 @@ def capComplement : Set X.Q.Carrier := (⋃ j, range (X.capping.cap j))ᶜ
 theorem isOpen_capComplement : IsOpen X.capComplement := by
   exact isOpen_compl_iff.mpr
     (isClosed_iUnion_of_finite fun j => (isCompact_range (X.capping.cap j).continuous).isClosed)
-
-theorem fold_mfderiv_bijective (x : X.C.Carrier) :
-    Bijective (mfderiv X.C.model W.model X.fold x) := by
-  obtain ⟨L, hL, -⟩ := X.oriented x
-  have he : ⇑(mfderiv X.C.model W.model X.fold x) = ⇑L := funext fun v => (hL v).symm
-  rw [he]
-  exact L.bijective
 
 theorem not_mem_sphere_of_core_mem {y : X.C.Carrier}
     (hy : X.capping.core y ∈ X.capComplement) (j : Fin X.B.sphereCount) (z : ClosureSphere.{u}) :
@@ -84,7 +76,7 @@ theorem isLocalDiffeomorphAt_capFold {x : X.Q.Carrier} (hx : x ∈ X.capCompleme
   · have hfold : IsLocalDiffeomorphAt X.C.model W.model ∞ (X.capFold ∘ X.capping.core) y := by
       rw [X.capFold_comp_core]
       exact isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective X.smooth hi
-        (X.fold_mfderiv_bijective y)
+        (X.bijective_mfderiv_fold y)
     have hcore : IsLocalDiffeomorphAt X.C.model X.Q.model ∞ X.capping.core y :=
       isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective X.capping.core_embedding.contMDiff hi
         (X.capping.core_positive y hi).1
@@ -152,7 +144,7 @@ theorem capFold_image :
     have hmem : X.capping.core y ∈ range X.capping.core ∩ range (X.capping.cap j) := ⟨⟨y, rfl⟩, hj⟩
     rw [X.capping.core_cap_intersection j] at hmem
     obtain ⟨z, hz⟩ := hmem
-    have hy := X.core_injective' hz
+    have hy := X.core_injective hz
     exact hw ⟨z, by rw [← hy, X.fold_sphere_zero]⟩
 
 def capComplementOpens : TopologicalSpace.Opens X.Q.Carrier :=

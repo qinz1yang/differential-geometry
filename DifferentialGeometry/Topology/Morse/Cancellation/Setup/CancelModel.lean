@@ -7,6 +7,7 @@ public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
+public import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
 
 @[expose] public section
 
@@ -18,39 +19,38 @@ open scoped ContDiff _root_.Topology RealInnerProductSpace
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_piNorm_le morseNorm_sq_eq_negPart_add_posPart)
 open DifferentialGeometry.Topology.ModelField
+open DifferentialGeometry.Analysis.Calculus (cutoffProfile)
 
 noncomputable section
 
-def decreasingTransition (t : ℝ) : ℝ := Real.smoothTransition (1 - t)
-
-theorem contDiff_decreasingTransition : ContDiff ℝ ∞ decreasingTransition :=
+theorem contDiff_decreasingTransition : ContDiff ℝ ∞ cutoffProfile :=
   Real.smoothTransition.contDiff.comp (contDiff_const.sub contDiff_id)
 
-theorem continuous_decreasingTransition : Continuous decreasingTransition := contDiff_decreasingTransition.continuous
+theorem continuous_decreasingTransition : Continuous cutoffProfile := contDiff_decreasingTransition.continuous
 
-theorem decreasingTransition_nonneg (t : ℝ) : 0 ≤ decreasingTransition t := Real.smoothTransition.nonneg _
+theorem decreasingTransition_nonneg (t : ℝ) : 0 ≤ cutoffProfile t := Real.smoothTransition.nonneg _
 
-theorem decreasingTransition_le_one (t : ℝ) : decreasingTransition t ≤ 1 := Real.smoothTransition.le_one _
+theorem decreasingTransition_le_one (t : ℝ) : cutoffProfile t ≤ 1 := Real.smoothTransition.le_one _
 
-theorem decreasingTransition_eq_one {t : ℝ} (ht : t ≤ 0) : decreasingTransition t = 1 :=
+theorem decreasingTransition_eq_one {t : ℝ} (ht : t ≤ 0) : cutoffProfile t = 1 :=
   Real.smoothTransition.one_of_one_le (by linarith)
 
-theorem decreasingTransition_eq_zero {t : ℝ} (ht : 1 ≤ t) : decreasingTransition t = 0 :=
+theorem decreasingTransition_eq_zero {t : ℝ} (ht : 1 ≤ t) : cutoffProfile t = 0 :=
   Real.smoothTransition.zero_of_nonpos (by linarith)
 
-theorem decreasingTransition_eq_one_iff {t : ℝ} : decreasingTransition t = 1 ↔ t ≤ 0 := by
-  rw [decreasingTransition, Real.smoothTransition.eq_one_iff_one_le]; constructor <;> intro h <;> linarith
+theorem decreasingTransition_eq_one_iff {t : ℝ} : cutoffProfile t = 1 ↔ t ≤ 0 := by
+  rw [cutoffProfile, Real.smoothTransition.eq_one_iff_one_le]; constructor <;> intro h <;> linarith
 
-theorem decreasingTransition_eq_zero_iff {t : ℝ} : decreasingTransition t = 0 ↔ 1 ≤ t := by
-  rw [decreasingTransition, Real.smoothTransition.zero_iff_nonpos]; constructor <;> intro h <;> linarith
+theorem decreasingTransition_eq_zero_iff {t : ℝ} : cutoffProfile t = 0 ↔ 1 ≤ t := by
+  rw [cutoffProfile, Real.smoothTransition.zero_iff_nonpos]; constructor <;> intro h <;> linarith
 
-theorem decreasingTransition_pos_of_lt_one {t : ℝ} (ht : t < 1) : 0 < decreasingTransition t :=
+theorem decreasingTransition_pos_of_lt_one {t : ℝ} (ht : t < 1) : 0 < cutoffProfile t :=
   Real.smoothTransition.pos_of_pos (by linarith)
 
-theorem decreasingTransition_lt_one_of_pos {t : ℝ} (ht : 0 < t) : decreasingTransition t < 1 :=
+theorem decreasingTransition_lt_one_of_pos {t : ℝ} (ht : 0 < t) : cutoffProfile t < 1 :=
   Real.smoothTransition.lt_one_of_lt_one (by linarith)
 
-theorem decreasingTransition_antitone : Antitone decreasingTransition := fun s t hst =>
+theorem decreasingTransition_antitone : Antitone cutoffProfile := fun s t hst =>
   Real.smoothTransition.monotone (by linarith)
 
 theorem smoothTransition_add_one_sub (x : ℝ) :
@@ -59,9 +59,9 @@ theorem smoothTransition_add_one_sub (x : ℝ) :
   simp only [Real.smoothTransition, sub_sub_cancel]
   rw [add_comm (expNegInvGlue (1 - x)), ← add_div, div_self h.ne']
 
-theorem decreasingTransition_add_decreasingTransition_one_sub (t : ℝ) : decreasingTransition t + decreasingTransition (1 - t) = 1 := by
+theorem decreasingTransition_add_decreasingTransition_one_sub (t : ℝ) : cutoffProfile t + cutoffProfile (1 - t) = 1 := by
   have := smoothTransition_add_one_sub (1 - t)
-  simp only [decreasingTransition, sub_sub_cancel] at this ⊢
+  simp only [cutoffProfile, sub_sub_cancel] at this ⊢
   linarith
 
 theorem smoothTransition_ge_half {x : ℝ} (hx : 1 / 2 ≤ x) :
@@ -71,7 +71,7 @@ theorem smoothTransition_ge_half {x : ℝ} (hx : 1 / 2 ≤ x) :
     Real.smoothTransition.monotone (by linarith)
   linarith
 
-def cut (lo hi t : ℝ) : ℝ := decreasingTransition ((t - lo) / (hi - lo))
+def cut (lo hi t : ℝ) : ℝ := cutoffProfile ((t - lo) / (hi - lo))
 
 theorem contDiff_cut (lo hi : ℝ) : ContDiff ℝ ∞ (cut lo hi) :=
   contDiff_decreasingTransition.comp ((contDiff_id.sub contDiff_const).div_const _)
@@ -405,8 +405,8 @@ section PSide
 variable (δ τ : ℝ) (e₁ : Fin n → ℝ)
 
 def βp (y : Fin n → ℝ) : ℝ :=
-  decreasingTransition ((perpSq e₁ y - τ ^ 2 * axial e₁ y ^ 2 - δ ^ 2) / δ ^ 2) *
-    decreasingTransition ((-axial e₁ y - δ / 2) / (δ / 2))
+  cutoffProfile ((perpSq e₁ y - τ ^ 2 * axial e₁ y ^ 2 - δ ^ 2) / δ ^ 2) *
+    cutoffProfile ((-axial e₁ y - δ / 2) / (δ / 2))
 
 theorem contDiff_βp : ContDiff ℝ ∞ (βp δ τ e₁) :=
   (contDiff_decreasingTransition.comp ((((contDiff_perpSq e₁).sub
@@ -676,8 +676,8 @@ protected theorem posPart_zero : posPart hk (0 : Fin n → ℝ) = 0 := by ext j;
 variable (δ τ σ : ℝ)
 
 def βq (y : Fin n → ℝ) : ℝ :=
-  decreasingTransition ((‖posPart hk y‖ ^ 2 - τ ^ 2 * uq hk hk1 y ^ 2 - δ ^ 2) / δ ^ 2) *
-    decreasingTransition ((-(σ * uq hk hk1 y) - δ / 2) / (δ / 2))
+  cutoffProfile ((‖posPart hk y‖ ^ 2 - τ ^ 2 * uq hk hk1 y ^ 2 - δ ^ 2) / δ ^ 2) *
+    cutoffProfile ((-(σ * uq hk hk1 y) - δ / 2) / (δ / 2))
 
 theorem contDiff_βq : ContDiff ℝ ∞ (βq hk hk1 δ τ σ) :=
   (contDiff_decreasingTransition.comp ((((contDiff_normSq_posPart hk).sub

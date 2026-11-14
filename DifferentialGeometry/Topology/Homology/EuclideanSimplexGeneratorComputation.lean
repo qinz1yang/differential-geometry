@@ -62,31 +62,25 @@ theorem euclideanStandardSimplexClass_eq_simplexLocalClass :
         liftedTetrahedronSimplex_face_ne_zero =
       euclideanStandardSimplexClass.{u} := rfl
 
-def liftedSimplexBoundarySphereMap :
-    C(({(0 : liftedSphereSpace.{u} 1)}ᶜ : Set (liftedSphereSpace.{u} 1)),
-      liftedHomotopySphere.{u} 1) :=
-  (liftedSphereHomeomorph.{u} 1).toHomotopyEquiv.invFun.comp
-    (puncturedSpaceSphereHomotopyEquiv (liftedSphereSpace.{u} 1)).toFun
-
 def simplexBoundaryLiftedChain :
     integralSingularCoefficients ⟶
       (integralSingularChains (liftedHomotopySphere.{u} 1)).X 2 :=
   euclideanStandardSimplexBoundaryChain ≫
-    (integralSingularChainMap liftedSimplexBoundarySphereMap).f 2
+    (integralSingularChainMap SimplexDegree.boundarySphereMap).f 2
 
 theorem simplexBoundaryLiftedChain_boundary :
     simplexBoundaryLiftedChain ≫
       (integralSingularChains (liftedHomotopySphere.{u} 1)).d 2 1 = 0 := by
   rw [simplexBoundaryLiftedChain, Category.assoc,
-    (integralSingularChainMap liftedSimplexBoundarySphereMap).comm 2 1, ← Category.assoc,
+    (integralSingularChainMap SimplexDegree.boundarySphereMap).comm 2 1, ← Category.assoc,
     euclideanStandardSimplexBoundaryChain_boundary, Limits.zero_comp]
 
 theorem euclideanStandardSimplexBoundarySphereClass_eq_map :
     ThreeManifold.euclideanStandardSimplexBoundarySphereClass.{u} =
-      integralSingularHomologyMap 2 liftedSimplexBoundarySphereMap
+      integralSingularHomologyMap 2 SimplexDegree.boundarySphereMap
         euclideanStandardSimplexBoundaryClass.{u} := by
   unfold ThreeManifold.euclideanStandardSimplexBoundarySphereClass
-  rw [show integralSingularHomologyMap 2 liftedSimplexBoundarySphereMap =
+  rw [show integralSingularHomologyMap 2 SimplexDegree.boundarySphereMap =
       (integralSingularHomologyMap 2
         (liftedSphereHomeomorph.{u} 1).toHomotopyEquiv.invFun).comp
       (integralSingularHomologyMap 2

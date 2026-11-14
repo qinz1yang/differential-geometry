@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.LocalDegree.BallBoundaryHomotopy
 public import DifferentialGeometry.Topology.LocalDegree.Determinant
 public import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
 public import DifferentialGeometry.Topology.PuncturedConnected
+public import DifferentialGeometry.Geometry.Metric.CloudCrossData
 
 @[expose] public section
 
@@ -18,6 +19,7 @@ noncomputable section
 
 open Set Metric Filter
 open scoped Topology unitInterval
+open DifferentialGeometry.MetricGeometry.CloudCounterexample (realPlaneIso)
 
 namespace DifferentialGeometry.Topology
 
@@ -303,51 +305,48 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.LocalDegree
 
-abbrev complexPlaneCoordinates : ℂ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
-  Complex.orthonormalBasisOneI.repr
-
 theorem isolatedZero_complexPlaneCoordinates {F : ℂ → ℂ} {a : ℂ}
     (h : isolatedZero (fun z => F z - F a) a) :
     isolatedZero (fun x : EuclideanSpace ℝ (Fin 2) =>
-      complexPlaneCoordinates (F (complexPlaneCoordinates.symm x) - F a))
-      (complexPlaneCoordinates a) := by
+      realPlaneIso (F (realPlaneIso.symm x) - F a))
+      (realPlaneIso a) := by
   have hdist (x : EuclideanSpace ℝ (Fin 2)) :
-      dist (complexPlaneCoordinates.symm x) a = dist x (complexPlaneCoordinates a) := by
+      dist (realPlaneIso.symm x) a = dist x (realPlaneIso a) := by
     rw [dist_eq_norm, dist_eq_norm]
-    have hsub : complexPlaneCoordinates.symm x - a =
-        complexPlaneCoordinates.symm (x - complexPlaneCoordinates a) := by
+    have hsub : realPlaneIso.symm x - a =
+        realPlaneIso.symm (x - realPlaneIso a) := by
       rw [map_sub, LinearIsometryEquiv.symm_apply_apply]
     rw [hsub, LinearIsometryEquiv.norm_map]
   obtain ⟨S, hS⟩ := h
   refine ⟨S, hS.pos, ?_, ?_⟩
-  · exact complexPlaneCoordinates.continuous.comp_continuousOn
-      (hS.continuousOn.comp complexPlaneCoordinates.symm.continuous.continuousOn (by
+  · exact realPlaneIso.continuous.comp_continuousOn
+      (hS.continuousOn.comp realPlaneIso.symm.continuous.continuousOn (by
         intro x hx
         rw [mem_closedBall] at hx ⊢
         simpa only [hdist] using hx))
   · intro x hx
-    have hx' : complexPlaneCoordinates.symm x ∈ Metric.closedBall a S := by
+    have hx' : realPlaneIso.symm x ∈ Metric.closedBall a S := by
       rw [mem_closedBall] at hx ⊢
       simpa only [hdist] using hx
     constructor
     · intro hx0
-      have h0 : F (complexPlaneCoordinates.symm x) - F a = 0 := by
-        simpa only [complexPlaneCoordinates, LinearIsometryEquiv.map_eq_zero_iff] using hx0
-      have hxa : complexPlaneCoordinates.symm x = a := (hS.zero_iff _ hx').mp h0
+      have h0 : F (realPlaneIso.symm x) - F a = 0 := by
+        simpa only [realPlaneIso, LinearIsometryEquiv.map_eq_zero_iff] using hx0
+      have hxa : realPlaneIso.symm x = a := (hS.zero_iff _ hx').mp h0
       calc
-        x = complexPlaneCoordinates (complexPlaneCoordinates.symm x) :=
-          (complexPlaneCoordinates.apply_symm_apply x).symm
-        _ = complexPlaneCoordinates a := by rw [hxa]
+        x = realPlaneIso (realPlaneIso.symm x) :=
+          (realPlaneIso.apply_symm_apply x).symm
+        _ = realPlaneIso a := by rw [hxa]
     · intro hx0
       subst x
-      simp only [complexPlaneCoordinates, LinearIsometryEquiv.symm_apply_apply,
+      simp only [realPlaneIso, LinearIsometryEquiv.symm_apply_apply,
         sub_self, map_zero]
 
 def complexLocalDegree (F : ℂ → ℂ) (a : ℂ)
     (h : isolatedZero (fun z => F z - F a) a) : ℤ :=
   euclideanLocalDegree (fun x : EuclideanSpace ℝ (Fin 2) =>
-    complexPlaneCoordinates (F (complexPlaneCoordinates.symm x) - F a))
-    (complexPlaneCoordinates a) (isolatedZero_complexPlaneCoordinates h)
+    realPlaneIso (F (realPlaneIso.symm x) - F a))
+    (realPlaneIso a) (isolatedZero_complexPlaneCoordinates h)
 
 end DifferentialGeometry.LocalDegree
 
@@ -369,7 +368,7 @@ theorem isCoveringMapOn_punctured_ball_of_localDegree
       ∀ y ∈ Metric.ball (F a) δ \ {F a},
         ((fun z : Metric.closedBall a r => F z) ⁻¹' {y}).encard = n := by
   classical
-  let e := complexPlaneCoordinates
+  let e := realPlaneIso
   let a0 := e a
   let H : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) :=
     fun x => e (F (e.symm x) - F a)
@@ -483,7 +482,7 @@ theorem isCoveringMapOn_punctured_ball_of_localDegree
   intro y hy
   have hy0 : e (y - F a) ∈ Sδ := by
     refine ⟨?_, ?_⟩
-    · simpa only [Sδ, mem_ball, dist_zero_right, e, complexPlaneCoordinates,
+    · simpa only [Sδ, mem_ball, dist_zero_right, e, realPlaneIso,
         LinearIsometryEquiv.norm_map, dist_eq_norm, sub_zero] using hy.1
     · intro h0
       rw [mem_singleton_iff] at h0

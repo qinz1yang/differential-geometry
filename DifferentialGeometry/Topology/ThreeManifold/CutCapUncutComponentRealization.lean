@@ -278,10 +278,6 @@ theorem noTubeRealization_of_uncutCappingRealization_of_cappedPresentationRealiz
   rw [hfac] at ρ₂
   exact ⟨ρ₁.trans ρ₂⟩
 
-theorem exists_cutIndices_eq_empty_of_isEmpty_index [IsEmpty E.tubes.Index]
-    (C : ConnectedComponents M.Carrier) : E.cutIndices C = ∅ :=
-  Finset.not_nonempty_iff_eq_empty.mp fun h => h.elim fun a _ => isEmptyElim a
-
 theorem noTubeRealization_of_uncutCappingRealization_of_retained_of_discarded
     (h₀ : E.UncutCappingRealization) (h₁ : E.CappedRetainedPresentationRealization)
     (h₂ : E.CappedDiscardedPresentationRealization) : E.NoTubeRealization :=

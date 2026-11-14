@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpaceApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
 
 @[expose] public section
 
@@ -128,41 +129,11 @@ theorem openHalf_subset_interior_image (c : Fin D.sphereSeamCount) (b : Bool) :
     (D.sphereSeam c).openHalf (sideCopy b) ⊆ interior (D.vertex (D.sphereSide c b)).image :=
   interior_maximal (D.openHalf_subset_image c b) ((D.sphereSeam c).isOpen_openHalf _)
 
-theorem sphereSide_true_ne_false (c : Fin D.sphereSeamCount) :
-    D.sphereSide c true ≠ D.sphereSide c false := by
-  intro hk
-  set k := D.sphereSide c true with hkdef
-  have hT : (D.sphereSeam c).collar.target ⊆ (D.vertex k).image := by
-    intro x hx
-    have hp := (D.sphereSeam c).collar.map_target hx
-    have hs := (D.sphereSeam c).mem_source_iff.mp hp
-    rw [← (D.sphereSeam c).collar_collar_symm hx]
-    rcases le_or_gt ((D.sphereSeam c).collar.symm x).2 0 with hle | hgt
-    · exact D.sphereSide_neg c _ _ hle hs.1
-    · rw [hk]
-      exact D.sphereSide_pos c _ _ hgt.le hs.2
-  have hTi : (D.sphereSeam c).collar.target ⊆ interior (D.vertex k).image :=
-    interior_maximal hT (D.sphereSeam c).collar.open_target
-  let z₀ : ClosureSphere.{u} :=
-    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
-  obtain ⟨f, hfo, hfk⟩ := D.sphereSeam_face c true
-  have hface := (D.face_sphereSeam f c true hfk).1
-  have hx : (D.sphereSeam c).collar (z₀, 0) ∈ D.face f := by
-    rw [hface]
-    exact ⟨z₀, rfl⟩
-  have hxb : (D.sphereSeam c).collar (z₀, 0) ∈ (D.vertex k).boundaryImage := by
-    rw [← D.face_exhausted k]
-    exact mem_iUnion₂.mpr ⟨f, hfo, hx⟩
-  have hxT : (D.sphereSeam c).collar (z₀, 0) ∈ (D.sphereSeam c).collar.target :=
-    (D.sphereSeam c).collar.map_source ((D.sphereSeam c).zero_mem_source z₀)
-  exact Vertex.boundaryImage_inter_interior_subset _ ⟨hxb, hTi hxT⟩
-    ((D.sphereSeam c).target_interior hxT)
-
 theorem sphereSide_ne_not (c : Fin D.sphereSeamCount) (b : Bool) :
     D.sphereSide c b ≠ D.sphereSide c (!b) := by
   cases b
-  · exact (D.sphereSide_true_ne_false c).symm
-  · exact D.sphereSide_true_ne_false c
+  · exact (D.sphereSide_ne c).symm
+  · exact D.sphereSide_ne c
 
 theorem disjoint_image_openHalf_not (c : Fin D.sphereSeamCount) (b : Bool) :
     Disjoint (D.vertex (D.sphereSide c b)).image ((D.sphereSeam c).openHalf (sideCopy (!b))) := by
@@ -235,7 +206,7 @@ def vertexSide (c : Fin D.sphereSeamCount) (k : Fin D.vertexCount) : Bool :=
 theorem vertexSide_sphereSide (c : Fin D.sphereSeamCount) (b : Bool) :
     D.vertexSide c (D.sphereSide c b) = b := by
   cases b
-  · exact decide_eq_false (D.sphereSide_true_ne_false c).symm
+  · exact decide_eq_false (D.sphereSide_ne c).symm
   · exact decide_eq_true rfl
 
 theorem vertex_side_condition (c : Fin D.sphereSeamCount) (k : Fin D.vertexCount)

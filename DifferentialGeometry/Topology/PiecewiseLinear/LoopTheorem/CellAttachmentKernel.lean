@@ -14,6 +14,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace
 public import DifferentialGeometry.Topology.FundamentalGroup.Circle
 public import DifferentialGeometry.Topology.Homotopy.ClosedCell
 public import DifferentialGeometry.Topology.VanKampen.Based
+public import DifferentialGeometry.Topology.VanKampen.CellAttachment
 
 @[expose] public section
 
@@ -460,20 +461,13 @@ noncomputable def puncturedCellInteriorHomeomorphBoundaryRadius (n : ℕ) :
   continuous_toFun := continuous_puncturedCellInteriorToBoundaryRadius n
   continuous_invFun := continuous_boundaryRadiusToPuncturedCellInterior n
 
-noncomputable def prodHomotopyEquivLeftOfContractible
-    (A B : Type*) [TopologicalSpace A] [TopologicalSpace B] [ContractibleSpace B] :
-    A × B ≃ₕ A :=
-  ((ContinuousMap.HomotopyEquiv.refl A).prodCongr
-      (ContractibleSpace.hequiv_unit B).some).trans
-    (Homeomorph.prodUnique A Unit).toHomotopyEquiv
-
 noncomputable def puncturedCellInteriorTwoHomotopyEquivCircle :
     PuncturedCellInterior 2 ≃ₕ Circle := by
   let _ : ContractibleSpace cellRadiusInterval :=
     (convex_Ioo (0 : ℝ) 1).contractibleSpace
       ⟨(1 / 2 : ℝ), by norm_num⟩
   exact (puncturedCellInteriorHomeomorphBoundaryRadius 2).toHomotopyEquiv |>.trans
-    (prodHomotopyEquivLeftOfContractible (CellBoundary 2) cellRadiusInterval) |>.trans
+    (CellAttachment.prodHomotopyEquivLeftOfContractible (CellBoundary 2) cellRadiusInterval) |>.trans
       cellBoundaryTwoHomeomorphCircle.toHomotopyEquiv
 
 noncomputable def puncturedCellInteriorTwoFundamentalGroupEquivInt

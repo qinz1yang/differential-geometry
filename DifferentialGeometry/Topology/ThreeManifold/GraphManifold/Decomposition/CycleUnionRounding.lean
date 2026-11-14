@@ -215,16 +215,6 @@ theorem exists_pos_roundedFunction_of_mem_nhds {y : W.Carrier} (hyd : y ∈ D.ci
       hyint hρ (D.circ.roundedFunction_regular y hyd hρ) hN').1
   exact ⟨z, hzN.1, hzN.2, hzpos⟩
 
-theorem endDisk_subset_vertex_image
-    (h : Fin D.handleCount) (b : Bool) :
-    (D.handle h).endDisk b ⊆ (D.vertex (D.handleEnd h b)).image := by
-  intro x hx
-  have h1 := D.face_subset_boundaryImage (D.handleFace h b) (D.handleEnd_face h b hx)
-  rw [D.handleFace_owner] at h1
-  obtain ⟨q, -, hq⟩ := h1
-  rw [Vertex.image_eq_range_piece]
-  exact ⟨q, hq⟩
-
 end DecompositionCertificate
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

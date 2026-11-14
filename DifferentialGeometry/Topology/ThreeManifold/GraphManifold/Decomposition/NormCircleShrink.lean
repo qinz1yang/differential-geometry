@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormBoxBlend
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertCircle
 
 @[expose] public section
 
@@ -46,10 +47,6 @@ theorem mem_source_of_mem_rimBox (k : Fin R.cornerCount) {v : ℝ × ℝ} (hv : 
     v ∈ (R.cornerChart k).source := by
   rw [R.cornerChart_source]
   exact hv
-
-theorem mem_target_of_mem_rimBox (k : Fin R.cornerCount) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
-    R.cornerChart k v ∈ (R.cornerChart k).target :=
-  (R.cornerChart k).map_source (R.mem_source_of_mem_rimBox k hv)
 
 theorem symm_mem_rimBox (k : Fin R.cornerCount) {b : R.Base} (hb : b ∈ (R.cornerChart k).target) :
     (R.cornerChart k).symm b ∈ rimBox 2 := by
@@ -133,7 +130,7 @@ theorem not_mem_changeBox_of_not_mem_target {b : R.Base} (hb : ∀ k, b ∉ (R.c
     b ∉ ⋃ k, R.cornerChart k '' changeBox := by
   intro h
   obtain ⟨k, v, hv, rfl⟩ := mem_iUnion.mp h
-  exact hb k (R.mem_target_of_mem_rimBox k (changeBox_subset_rimBox_two hv))
+  exact hb k (R.cornerChart_mem_target k (changeBox_subset_rimBox_two hv))
 
 theorem contMDiffAt_chartRounding (ε : ℝ) {k : Fin R.cornerCount} {b : R.Base}
     (hb : b ∈ (R.cornerChart k).target) :
@@ -227,7 +224,7 @@ theorem shrinkChart_target {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (k : 
     exact ⟨_, hbs, (R.cornerChart k).right_inv hb⟩
   · rintro ⟨w, hw, rfl⟩
     have hw2 : w ∈ rimBox 2 := rimBox_mono (by linarith) hw
-    refine ⟨R.mem_target_of_mem_rimBox k hw2, ?_⟩
+    refine ⟨R.cornerChart_mem_target k hw2, ?_⟩
     have h := R.cornerChart_symm_apply k hw2
     change (R.cornerChart k).symm (R.cornerChart k w) ∈ rimBox (2 * ε)
     rw [h]
@@ -280,7 +277,7 @@ theorem shrink_rounding_chart (k : Fin R.cornerCount) (v : ℝ × ℝ) (hv : v �
     R.shrinkRounding ε (R.shrinkChart ε hε k v) =
       -(ε * R.cornerScale k * standardRimRounding v) := by
   have hv2 := shrink_mem_rimBox hε hε1 hv
-  rw [shrinkChart_apply, R.shrinkRounding_of_mem ε (R.mem_target_of_mem_rimBox k hv2),
+  rw [shrinkChart_apply, R.shrinkRounding_of_mem ε (R.cornerChart_mem_target k hv2),
     R.cornerChart_symm_apply k hv2, boxBlend_smul hε hε1 hv]
   ring
 
@@ -311,7 +308,7 @@ theorem shrink_rounding_agree :
       have hU1 : b ∉ ⋃ k, R.cornerChart k '' rimBox 1 := by
         intro h1
         obtain ⟨k, v, hv, rfl⟩ := mem_iUnion.mp h1
-        exact h ⟨k, R.mem_target_of_mem_rimBox k (rimBox_mono (by norm_num) hv)⟩
+        exact h ⟨k, R.cornerChart_mem_target k (rimBox_mono (by norm_num) hv)⟩
       exact (CircleRegion.rounding_le_zero_iff hU1).mp hb
   · rintro ⟨hb, hU⟩
     refine ⟨?_, hU⟩
@@ -331,7 +328,7 @@ theorem shrink_rounding_agree :
       have hU1 : b ∉ ⋃ k, R.cornerChart k '' rimBox 1 := by
         intro h1
         obtain ⟨k, v, hv, rfl⟩ := mem_iUnion.mp h1
-        exact h ⟨k, R.mem_target_of_mem_rimBox k (rimBox_mono (by norm_num) hv)⟩
+        exact h ⟨k, R.cornerChart_mem_target k (rimBox_mono (by norm_num) hv)⟩
       exact (CircleRegion.rounding_le_zero_iff hU1).mpr hb
 
 omit hε hε1 in

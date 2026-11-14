@@ -43,20 +43,10 @@ theorem CircleRegion.defining_nonpos {c : R.Base} (hc : c ∈ R.cornerBase)
   rw [R.cornerBase_eq] at hc
   exact hc l
 
-theorem surjective_of_ne_zero {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
-    (L : V →L[ℝ] ℝ) (h : L ≠ 0) : Surjective L := by
-  obtain ⟨v, hv⟩ : ∃ v, L v ≠ 0 := by
-    by_contra hc
-    exact h (ContinuousLinearMap.ext fun v => not_not.mp fun hn => hc ⟨v, hn⟩)
-  intro t
-  refine ⟨(t / L v) • v, ?_⟩
-  rw [map_smul, smul_eq_mul]
-  field_simp
-
 theorem CircleRegion.defining_mfderiv_surjective {l : Fin R.definingCount} {c : R.Base}
     (hc : R.defining l c = 0) :
     Surjective (mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (R.defining l) c) :=
-  surjective_of_ne_zero _ (R.defining_regular l c hc)
+  DifferentialGeometry.Topology.Manifold.surjective_of_ne_zero _ (R.defining_regular l c hc)
 
 theorem exists_restrict_sliceChart_pos {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]

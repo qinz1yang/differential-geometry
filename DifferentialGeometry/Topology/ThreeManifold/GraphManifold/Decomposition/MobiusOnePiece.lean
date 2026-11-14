@@ -19,14 +19,11 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] finrank_real_complex_fact'
 
-def mobiusRegularDeck (p : (Circle × unitInterval) × Circle) :
-    (Circle × unitInterval) × Circle := ((-p.1.1, unitInterval.symm p.1.2), p.2⁻¹)
-
 def mobiusRegularModel (p : (Circle × unitInterval) × Circle) : ℂ × ℂ :=
   ((p.1.1 : ℂ), mobiusRegularAnnulusPoint p.2 (2 * (p.1.2 : ℝ) - 1))
 
 theorem mobiusRegularModel_deck (p : (Circle × unitInterval) × Circle) :
-    mobiusRegularModel (mobiusRegularDeck p) = modelDeck (mobiusRegularModel p) := by
+    mobiusRegularModel (mobiusDeck p) = modelDeck (mobiusRegularModel p) := by
   apply Prod.ext
   · rfl
   · change mobiusRegularAnnulusPoint p.2⁻¹ (2 * (1 - (p.1.2 : ℝ)) - 1) = _
@@ -76,7 +73,7 @@ def mobiusRegularTotalCover (p : (Circle × unitInterval) × Circle) :
 
 theorem mobiusRegularTotalCover_eq_iff (p q : (Circle × unitInterval) × Circle) :
     mobiusRegularTotalCover.{u} p = mobiusRegularTotalCover.{u} q ↔
-      q = p ∨ q = mobiusRegularDeck p := by
+      q = p ∨ q = mobiusDeck p := by
   have he : mobiusRegularTotalCover.{u} p = mobiusRegularTotalCover.{u} q ↔
       mobiusLensGroup.projection (mobiusRegularSphere p) =
         mobiusLensGroup.projection (mobiusRegularSphere q) := by
@@ -439,18 +436,18 @@ theorem isLocalDiffeomorph_mobiusSphereParam :
   DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
     contMDiff_mobiusSphereParam mobiusSphereParam_derivative_injective (by simp)
 
-theorem mobiusRegularDeck_involutive : Function.Involutive mobiusRegularDeck := by
+theorem mobiusRegularDeck_involutive : Function.Involutive mobiusDeck := by
   intro p
   apply Prod.ext
   · exact Prod.ext (neg_neg _) (unitInterval.symm_symm _)
   · exact inv_inv _
 
-theorem continuous_mobiusRegularDeck : Continuous mobiusRegularDeck :=
+theorem continuous_mobiusRegularDeck : Continuous mobiusDeck :=
   (continuous_fst.fst.neg.prodMk (unitInterval.continuous_symm.comp continuous_fst.snd)).prodMk
     continuous_snd.inv
 
 theorem mobiusRegularDeck_ne_self (p : (Circle × unitInterval) × Circle) :
-    mobiusRegularDeck p ≠ p := by
+    mobiusDeck p ≠ p := by
   intro h
   have hz := congrArg (fun q : (Circle × unitInterval) × Circle => (q.1.1 : ℂ)) h
   change -(p.1.1 : ℂ) = (p.1.1 : ℂ) at hz
@@ -459,20 +456,20 @@ theorem mobiusRegularDeck_ne_self (p : (Circle × unitInterval) × Circle) :
 
 theorem mobiusRegularTotalCover_preimage_image (s : Set ((Circle × unitInterval) × Circle)) :
     mobiusRegularTotalCover.{u} ⁻¹' (mobiusRegularTotalCover.{u} '' s) =
-      s ∪ mobiusRegularDeck ⁻¹' s := by
+      s ∪ mobiusDeck ⁻¹' s := by
   ext p
   constructor
   · rintro ⟨q, hq, he⟩
     rcases (mobiusRegularTotalCover_eq_iff q p).mp he with hp | hp
     · exact Or.inl (hp ▸ hq)
     · exact Or.inr (by
-        change mobiusRegularDeck p ∈ s
+        change mobiusDeck p ∈ s
         rw [hp, mobiusRegularDeck_involutive]
         exact hq)
   · rintro (hp | hp)
     · exact ⟨p, hp, rfl⟩
-    · exact ⟨mobiusRegularDeck p, hp,
-        ((mobiusRegularTotalCover_eq_iff p (mobiusRegularDeck p)).mpr (Or.inr rfl)).symm⟩
+    · exact ⟨mobiusDeck p, hp,
+        ((mobiusRegularTotalCover_eq_iff p (mobiusDeck p)).mpr (Or.inr rfl)).symm⟩
 
 theorem isOpenMap_mobiusRegularTotalCover : IsOpenMap mobiusRegularTotalCover.{u} := by
   have hc := contMDiff_mobiusRegularTotalCover.continuous
@@ -487,7 +484,7 @@ theorem isLocalHomeomorph_mobiusRegularTotalCover :
   intro p
   obtain ⟨A, B, hA, hB, hpA, hpB, hAB⟩ :=
     t2_separation (mobiusRegularDeck_ne_self p).symm
-  let S := A ∩ mobiusRegularDeck ⁻¹' B
+  let S := A ∩ mobiusDeck ⁻¹' B
   have hS : IsOpen S := hA.inter (hB.preimage continuous_mobiusRegularDeck)
   have hpS : p ∈ S := ⟨hpA, hpB⟩
   have hinj : Set.InjOn mobiusRegularTotalCover.{u} S := by

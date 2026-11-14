@@ -47,9 +47,6 @@ theorem Component.subset {X : Type*} [TopologicalSpace X] {S : Set X}
   rw [hx]
   exact connectedComponentIn_subset S x
 
-def relInt {X : Type*} [TopologicalSpace X] (A S : Set X) : Set X :=
-  Subtype.val '' interior ((Subtype.val : A → X) ⁻¹' S)
-
 def pieceBoundary {W : CompactCarrier.{u}} (P : PieceEmbedding W) : Set W.Carrier :=
   P.map '' (𝓡∂ 3).boundary P.Piece
 

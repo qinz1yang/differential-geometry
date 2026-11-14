@@ -13,6 +13,7 @@ public import DifferentialGeometry.Analysis.Convex.OpenSimplex
 @[expose] public section
 
 open Set
+open DifferentialGeometry.Analysis.Convex (openSimplex)
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -64,9 +65,6 @@ theorem mem_of_mem_convexHull_of_affineIndependent {s t : Finset E}
   have hvv := eq_on_of_sum_smul_eq hs hw'₁ hδ₁ (hw'x.trans hδx.symm) v hv
   by_contra hvt
   simp [w', δ, hvt] at hvv
-
-def openSimplex (s : Finset E) : Set E :=
-  {x | ∃ w : E → ℝ, (∀ v ∈ s, 0 < w v) ∧ ∑ v ∈ s, w v = 1 ∧ ∑ v ∈ s, w v • v = x}
 
 theorem openSimplex_subset_convexHull (s : Finset E) :
     openSimplex s ⊆ convexHull ℝ (s : Set E) := by

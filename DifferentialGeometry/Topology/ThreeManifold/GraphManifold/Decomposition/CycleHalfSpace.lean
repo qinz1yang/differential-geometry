@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinea
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import DifferentialGeometry.Topology.Manifold.InteriorBoundaryImage
+public import DifferentialGeometry.Topology.Manifold.BallComplement
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PortCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.Inhabitants.CircleChart
@@ -26,38 +27,6 @@ section Banach
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
-
-theorem halfSpace_cone_estimate {ℓ : E →L[ℝ] ℝ} {A : E ≃L[ℝ] F} {v : E} {d : F} {c : ℝ}
-    (hc : 0 ≤ c) (hNc : ‖(A.symm : F →L[ℝ] E)‖ * c ≤ 1 / 2)
-    (hd : ‖d - (A : E →L[ℝ] F) v‖ ≤ c * ‖v‖) :
-    ‖v‖ ≤ 2 * ‖(A.symm : F →L[ℝ] E)‖ * ‖d‖ ∧
-      |ℓ (A.symm d) - ℓ v| ≤ 2 * ‖ℓ‖ * ‖(A.symm : F →L[ℝ] E)‖ ^ 2 * c * ‖d‖ := by
-  set N := ‖(A.symm : F →L[ℝ] E)‖ with hN
-  have hN0 : 0 ≤ N := norm_nonneg _
-  set e : F := d - (A : E →L[ℝ] F) v with he
-  have hsplit : A.symm d = v + A.symm e := by
-    simp only [he, map_sub, ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.symm_apply_apply]
-    abel
-  have hAe : ‖A.symm e‖ ≤ N * ‖e‖ := (A.symm : F →L[ℝ] E).le_opNorm e
-  have hAd : ‖A.symm d‖ ≤ N * ‖d‖ := (A.symm : F →L[ℝ] E).le_opNorm d
-  have hv : ‖v‖ ≤ 2 * N * ‖d‖ := by
-    have h1 : v = A.symm d - A.symm e := by rw [hsplit]; abel
-    have h2 : ‖v‖ ≤ ‖A.symm d‖ + ‖A.symm e‖ := by rw [h1]; exact norm_sub_le _ _
-    have h3 : N * ‖e‖ ≤ N * (c * ‖v‖) := mul_le_mul_of_nonneg_left hd hN0
-    have h4 : N * (c * ‖v‖) ≤ 1 / 2 * ‖v‖ := by
-      rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right hNc (norm_nonneg _)
-    linarith
-  refine ⟨hv, ?_⟩
-  have hdiff : ℓ (A.symm d) - ℓ v = ℓ (A.symm e) := by rw [hsplit, map_add]; ring
-  rw [hdiff]
-  calc |ℓ (A.symm e)| = ‖ℓ (A.symm e)‖ := (Real.norm_eq_abs _).symm
-    _ ≤ ‖ℓ‖ * ‖A.symm e‖ := ℓ.le_opNorm _
-    _ ≤ ‖ℓ‖ * (N * (c * ‖v‖)) :=
-        mul_le_mul_of_nonneg_left (hAe.trans (mul_le_mul_of_nonneg_left hd hN0)) (norm_nonneg ℓ)
-    _ ≤ ‖ℓ‖ * (N * (c * (2 * N * ‖d‖))) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hv hc) hN0)
-          (norm_nonneg ℓ)
-    _ = 2 * ‖ℓ‖ * N ^ 2 * c * ‖d‖ := by ring
 
 theorem halfSpace_exterior_estimate {Q : Set E} {ℓ : E →L[ℝ] ℝ} {f : E → F} {A : E ≃L[ℝ] F}
     {x₀ : E} (hQ : ∀ z ∈ Q, ℓ x₀ ≤ ℓ z) (hf : HasFDerivWithinAt f (A : E →L[ℝ] F) Q x₀)
@@ -85,7 +54,7 @@ theorem halfSpace_exterior_estimate {Q : Set E} {ℓ : E →L[ℝ] ℝ} {f : E �
       _ ≤ ε := h2
   filter_upwards [hf.isLittleO.def hηpos, self_mem_nhdsWithin] with x hx hxQ
   have hd : ‖(f x - f x₀) - (A : E →L[ℝ] F) (x - x₀)‖ ≤ η * ‖x - x₀‖ := hx
-  obtain ⟨-, hest⟩ := halfSpace_cone_estimate (ℓ := ℓ) hηpos.le hNη hd
+  obtain ⟨-, hest⟩ := DifferentialGeometry.Topology.Manifold.halfSpace_cone_estimate (ℓ := ℓ) hηpos.le hNη hd
   have hℓx : 0 ≤ ℓ (x - x₀) := by rw [map_sub]; linarith [hQ x hxQ]
   have hlow := (abs_le.mp hest).1
   have hεd : 2 * ‖ℓ‖ * N ^ 2 * η * ‖f x - f x₀‖ ≤ ε * ‖f x - f x₀‖ :=
@@ -231,7 +200,7 @@ theorem halfSpace_entering {ℓ : E →L[ℝ] ℝ} {n : E} (hn : ℓ n = 1) {f :
     have h := happrox x hxr x₀ hx₀r
     rw [hGx, hGx₀] at h
     exact h
-  obtain ⟨-, hest⟩ := halfSpace_cone_estimate (ℓ := ℓ) hcpos.le hNc hd
+  obtain ⟨-, hest⟩ := DifferentialGeometry.Topology.Manifold.halfSpace_cone_estimate (ℓ := ℓ) hcpos.le hNc hd
   have hlow := (abs_le.mp hest).2
   have hcd : 2 * ‖ℓ‖ * N ^ 2 * c * ‖y - f x₀‖ ≤ ε * ‖y - f x₀‖ :=
     mul_le_mul_of_nonneg_right hcε (norm_nonneg _)
@@ -318,24 +287,6 @@ theorem symm_writtenInExtChartAt_mem_interior_range (hdim : Module.finrank ℝ E
     exact hxT.1
   · exact hxI
 
-omit [FiniteDimensional ℝ E] in
-theorem exists_support_of_mem_frontier_range {x₀ : E} (hx : x₀ ∈ frontier (range I)) :
-    ∃ ℓ : E →L[ℝ] ℝ, ℓ ≠ 0 ∧ ∀ z ∈ range I, ℓ x₀ ≤ ℓ z := by
-  have hconv : Convex ℝ (interior (range I)) := I.convex_range.interior
-  obtain ⟨f, hf⟩ := geometric_hahn_banach_open_point hconv isOpen_interior hx.2
-  obtain ⟨a, ha⟩ := I.nonempty_interior
-  refine ⟨-f, fun h => ?_, fun z hz => ?_⟩
-  · have h' : f = 0 := neg_eq_zero.mp h
-    have := hf a ha
-    simp [h'] at this
-  · have hz' : z ∈ closure (interior (range I)) := by
-      rw [I.convex_range.closure_interior_eq_closure_of_nonempty_interior I.nonempty_interior]
-      exact subset_closure hz
-    have hcl : closure (interior (range I)) ⊆ {a | f a ≤ f x₀} :=
-      closure_minimal (fun a ha => (hf a ha).le) (isClosed_le f.continuous continuous_const)
-    have := hcl hz'
-    simpa using this
-
 omit [IsManifold I ∞ M] in
 theorem not_mem_interior_range_of_isBoundaryPoint [CompactSpace M]
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q))
@@ -345,7 +296,7 @@ theorem not_mem_interior_range_of_isBoundaryPoint [CompactSpace M]
   set φ := extChartAt I q with hφ
   set ψ := extChartAt W.model (F q) with hψ
   set g := writtenInExtChartAt I W.model q F with hg
-  obtain ⟨ℓ, hℓ0, hℓ⟩ := exists_support_of_mem_frontier_range (I := I) hq
+  obtain ⟨ℓ, hℓ0, hℓ⟩ := DifferentialGeometry.Topology.Manifold.exists_support_of_mem_frontier_range (I := I) hq
   obtain ⟨A, hA⟩ := exists_continuousLinearEquiv_mfderiv hbij q
   have hd : HasFDerivWithinAt g (A : E →L[ℝ] EuclideanSpace ℝ (Fin 3)) (range I) (φ q) := by
     rw [hA]

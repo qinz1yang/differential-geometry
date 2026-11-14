@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimOnlyCutGeometry
+public import DifferentialGeometry.Topology.RelativeInterior
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -107,11 +108,11 @@ def slimLoopSlimCut : SlimCutPieces slimLoopDecompositionGeometry slimLoopCutCho
 
 theorem slimRegionM1_c : zeroCuspComplement (W := slimWc) slimZero slimCusps = univ := slimRegionM1
 
-theorem relativeInteriorUniv_c : relInt (univ : Set slimWc.Carrier) univ = univ :=
+theorem relativeInteriorUniv_c : relInterior (univ : Set slimWc.Carrier) univ = univ :=
   relativeInteriorUniv _
 
 theorem slimLoopCutChoice74_M₂ : slimLoopCutChoice.M₂ = ∅ := by
-  change zeroCuspComplement (W := slimWc) slimZero slimCusps \ relInt (zeroCuspComplement (W := slimWc) slimZero
+  change zeroCuspComplement (W := slimWc) slimZero slimCusps \ relInterior (zeroCuspComplement (W := slimWc) slimZero
     slimCusps) slimLoopCutChoice.slimSet = ∅
   rw [slimRegionM1_c, slimLoopCutChoice_slimSet, relativeInteriorUniv_c, sdiff_self]
 

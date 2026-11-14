@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -23,9 +24,9 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothDe
 
 theorem sharedFace_endSet_subset_relInt (R : CutRows A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet) :
+      relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet) :
     ∀ σ : SharedFace R.slimPieces,
-      R.slimPieces.endSet σ.1 ⊆ relInt (zeroCuspComplement A.zero A.cusp) D.slimSet := by
+      R.slimPieces.endSet σ.1 ⊆ relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet := by
   intro σ x hx0
   obtain ⟨F', hF'⟩ := Option.isSome_iff_exists.1 σ.2
   have hset := R.slim.shared_eq σ.1 F' hF'
@@ -37,7 +38,7 @@ theorem sharedFace_endSet_subset_relInt (R : CutRows A D)
 
 theorem residualSet_disjoint_of_neighbourSet (R : CutRows A D) (cov : CutCoverFacts A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
+      relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
     (hNew : ∀ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1 ⊆ D.M₂)
     {Fl Fl' : R.slimPieces.ResidualFace} (hne : Fl ≠ Fl') :
     Disjoint (R.slimPieces.residualSet Fl) (R.slimPieces.residualSet Fl') := by
@@ -52,7 +53,7 @@ theorem residualSet_disjoint_of_neighbourSet (R : CutRows A D) (cov : CutCoverFa
     have hrel := hKR F ⟨hxz, hsl⟩
     have hM : x ∈ D.M₂ := hNew e hxe
     exact (hM : x ∈ zeroCuspComplement A.zero A.cusp \
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet).2 hrel
+      relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet).2 hrel
   have hzc : ∀ (i : Fin A.zero.count) (b : Fin n) (Fm : ModelBoundaryFace (A.zero.piece i))
       (Fb : ModelBoundaryFace (A.cusp.piece b)),
       Disjoint ((A.zero.piece i).map '' Fm.1) ((A.cusp.piece b).map '' Fb.1) := by
@@ -92,39 +93,5 @@ theorem residualSet_disjoint_of_neighbourSet (R : CutRows A D) (cov : CutCoverFa
   · exact disjoint_left.2 fun x hx hx' => disjoint_left.1
       (R.slimPieces.endSet_disjoint (e := e.1) (e' := e'.1)
         (fun h => hne (congrArg Sum.inr (Subtype.ext h)))) hx hx'
-
-namespace CutRows
-
-variable (R : CutRows A D)
-
-theorem edgeSet_inter_residualSet_eq_iUnion_disk (horizontal : R.edge.EdgeEnd → R.slimPieces.ResidualFace)
-    (horizontal_disk : ∀ e, R.edge.disk e.1 ⊆ R.slimPieces.residualSet (horizontal e))
-    (hfr : frontier D.M₂ = R.slimPieces.residualBoundary)
-    (hcover : ∀ x ∈ D.edgeSet ∩ frontier D.M₂, ∃ e : R.edge.EdgeEnd, x ∈ R.edge.disk e.1)
-    (hdisj : ∀ {Fl Fl' : R.slimPieces.ResidualFace}, Fl ≠ Fl' →
-      Disjoint (R.slimPieces.residualSet Fl) (R.slimPieces.residualSet Fl'))
-    (Fl : R.slimPieces.ResidualFace) :
-    D.edgeSet ∩ R.slimPieces.residualSet Fl =
-      ⋃ (e : R.edge.EdgeEnd) (_ : horizontal e = Fl), R.edge.disk e.1 := by
-  have hedge : R.edge.edgePiece = D.edgeSet := D.edgePiece_edgeBundleOfCut R.edgeFacts
-  ext x
-  constructor
-  · rintro ⟨hxE, hxF⟩
-    have hxfr : x ∈ frontier D.M₂ := by
-      rw [hfr]
-      exact mem_iUnion.2 ⟨Fl, hxF⟩
-    obtain ⟨e, hxd⟩ := hcover x ⟨hxE, hxfr⟩
-    have hFe : horizontal e = Fl := by
-      by_contra hne
-      exact disjoint_left.1 (hdisj hne) (horizontal_disk e hxd) hxF
-    exact mem_iUnion₂.2 ⟨e, hFe, hxd⟩
-  · intro hx
-    obtain ⟨e, hFe, hxd⟩ := mem_iUnion₂.1 hx
-    refine ⟨?_, hFe ▸ horizontal_disk e hxd⟩
-    obtain ⟨z, ⟨hz1, hz2⟩, hzx⟩ := hxd
-    rw [← hedge]
-    exact ⟨z, ⟨hz1 ▸ R.edge.frontier_cbase_subset e.2, hz2⟩, hzx⟩
-
-end CutRows
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

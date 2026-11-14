@@ -11,6 +11,7 @@ public import Mathlib.Analysis.RCLike.Lemmas
 public import Mathlib.RingTheory.Finiteness.Prod
 public import Mathlib.Topology.LocallyConstant.Basic
 public import DifferentialGeometry.Topology.Covering.Sections
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
 public import Mathlib.Geometry.Manifold.Notation
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.Basis.Defs
@@ -94,15 +95,12 @@ theorem normalFirstOrientation_basis_independent (e : (ℝ × F) ≃ₗ[ℝ] E)
     (b b' : Basis (Fin m) ℝ F) (o : Orientation ℝ E (Fin (m + 1))) :
     normalFirstOrientation e b o = normalFirstOrientation e b' o := rfl
 
-def normalFirstReflection : (ℝ × F) ≃ₗ[ℝ] (ℝ × F) :=
-  (LinearEquiv.neg ℝ : ℝ ≃ₗ[ℝ] ℝ).prodCongr (LinearEquiv.refl ℝ F)
-
 private theorem normalFirstContraction_reflect (e : (ℝ × F) ≃ₗ[ℝ] E)
     (form : E [⋀^Fin (m + 1)]→ₗ[ℝ] ℝ) :
-    normalFirstContraction (normalFirstReflection.trans e) form =
+    normalFirstContraction (Topology.Manifold.normalFirstReflection.trans e) form =
       -normalFirstContraction e form := by
   ext v
-  simp only [normalFirstContraction_apply, normalFirstReflection, LinearEquiv.trans_apply,
+  simp only [normalFirstContraction_apply, Topology.Manifold.normalFirstReflection, LinearEquiv.trans_apply,
     LinearEquiv.prodCongr_apply, LinearEquiv.neg_apply, LinearEquiv.refl_apply, neg_zero,
     AlternatingMap.neg_apply]
   change form.curryLeft (e (-1, 0)) (fun i => e (0, v i)) =
@@ -115,7 +113,7 @@ private theorem normalFirstContraction_reflect (e : (ℝ × F) ≃ₗ[ℝ] E)
 
 theorem normalFirstOrientation_reflect_normal (e : (ℝ × F) ≃ₗ[ℝ] E)
     (b : Basis (Fin m) ℝ F) (o : Orientation ℝ E (Fin (m + 1))) :
-    normalFirstOrientation (normalFirstReflection.trans e) b o =
+    normalFirstOrientation (Topology.Manifold.normalFirstReflection.trans e) b o =
       -normalFirstOrientation e b o := by
   induction o using Module.Ray.ind with
   | h form hform =>

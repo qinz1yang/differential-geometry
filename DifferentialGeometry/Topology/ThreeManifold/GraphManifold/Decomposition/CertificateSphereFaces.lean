@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateFaces
+public import DifferentialGeometry.Topology.Manifold.SubmersionOpenMapApplications
 
 @[expose] public section
 
@@ -15,30 +16,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-namespace CircleRegion
-
-variable {W : CompactCarrier.{u}}
-
-theorem isOpenMap_proj (R : CircleRegion W) : IsOpenMap R.proj := by
-  intro U hU
-  rw [isOpen_iff_forall_mem_open]
-  rintro _ ⟨a, ha, rfl⟩
-  have haV : a ∈ TopologicalSpace.Opens.comap R.proj (R.neighborhood (R.proj a)) := by
-    rw [TopologicalSpace.Opens.mem_comap]
-    exact R.mem_neighborhood _
-  have hU' : IsOpen (Subtype.val ⁻¹' U :
-      Set (TopologicalSpace.Opens.comap R.proj (R.neighborhood (R.proj a)))) :=
-    hU.preimage continuous_subtype_val
-  have h1 := (R.trivialization (R.proj a)).toHomeomorph.isOpenMap _ hU'
-  have h2 := isOpenMap_fst _ h1
-  have h3 := (R.neighborhood (R.proj a)).isOpen.isOpenMap_subtype_val _ h2
-  refine ⟨_, ?_, h3, ?_⟩
-  · rintro _ ⟨_, ⟨_, ⟨v, hv, rfl⟩, rfl⟩, rfl⟩
-    exact ⟨v.val, hv, (R.projection_trivialization _ v).symm⟩
-  · exact ⟨_, ⟨_, ⟨⟨a, haV⟩, ha, rfl⟩, rfl⟩, R.projection_trivialization _ _⟩
-
-end CircleRegion
 
 namespace DecompositionCertificate
 
@@ -76,7 +53,7 @@ theorem exists_loopProjection (f : Fin D.faceCount)
   · exact hemb.toHomeomorph.symm.continuous.comp
       (D.circ.proj.continuous.restrictPreimage.comp ψ.continuous)
   · exact hemb.toHomeomorph.symm.isOpenMap.comp
-      ((D.circ.isOpenMap_proj.restrictPreimage _).comp ψ.isOpenMap)
+      ((D.circ.isOpenMap_proj_of_submersion.restrictPreimage _).comp ψ.isOpenMap)
 
 theorem faceStratum_base (f : Fin D.faceCount) (j : D.FaceStratum f)
     (hj : (Finset.univ.filter fun i => D.faceSide f i = j).card = 0) :

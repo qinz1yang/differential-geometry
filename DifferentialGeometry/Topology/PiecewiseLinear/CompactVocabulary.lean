@@ -9,6 +9,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 public import DifferentialGeometry.Topology.Embedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPush
 
@@ -419,19 +420,6 @@ theorem CompactGraphFrame.carriesFundamentalGroupOnto
 
 end Vocabulary
 
-section CurveCrossing
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-def HasPLSurfaceCurveCrossingAt (S A B : Set E) (x : E) : Prop :=
-  ∃ (U V : Set E) (φ : E → E) (T P Q : Submodule ℝ E),
-    IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ IsPLHomeomorphOn φ U V ∧ φ x = 0 ∧
-      Module.finrank ℝ T = 2 ∧ Module.finrank ℝ P = 1 ∧ Module.finrank ℝ Q = 1 ∧
-      P ≤ T ∧ Q ≤ T ∧ P ⊓ Q = ⊥ ∧ ∀ᶠ y in 𝓝 x,
-        (y ∈ S ↔ φ y ∈ T) ∧ (y ∈ A ↔ φ y ∈ P) ∧ (y ∈ B ↔ φ y ∈ Q)
-
-end CurveCrossing
-
 section FirstHomology
 
 variable {Y : Type} [TopologicalSpace Y]
@@ -534,7 +522,7 @@ def CompactFaceBallInvariants
     HasPLCrossingAt (fblBd s) (frontier (⋃ w, tgtV w)) y) ∧
   (∀ (s : CompactSimplexIndex K 3) (e : CompactEdgeIndex K K'),
     ∀ y ∈ fblBd s ∩ tgtEBd e,
-      HasPLSurfaceCurveCrossingAt (frontier (⋃ w, tgtV w))
+      HasPLCurveCrossingOnAt (frontier (⋃ w, tgtV w))
         (fblBd s ∩ frontier (⋃ w, tgtV w)) (tgtEBd e) y) ∧
   (∀ s, CarriesIntegralFirstHomologyOnto
     (fblBd s ∩ frontier (compactFaceTorus tgtV s)) (compactFaceTorus tgtV s)) ∧

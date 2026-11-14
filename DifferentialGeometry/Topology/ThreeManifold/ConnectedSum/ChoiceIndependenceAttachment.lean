@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCollarExtension
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AttachmentIndependence
 
 @[expose] public section
 
@@ -12,15 +13,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology
 
 universe u v
-
-def SmoothConnectedSumDataUniqueness {M : ClosedOrientedManifold.{u} 3}
-    {N : ClosedOrientedManifold.{v} 3} (c : OrientedBallChart M)
-    (d : OrientedBallChart N) (a : BoundaryAttachment) : Prop :=
-  ∀ s s' : SmoothConnectedSum c d a,
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      s.toConnectedClosedOrientedManifold.toClosedOrientedManifold
-      s'.toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-
 
 theorem nonempty_orientedDiffeomorph_smoothConnectedSum_of_charts_and_attachment
     {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
@@ -40,8 +32,8 @@ theorem connectedSum_choice_independent_of_smoothConnectedSumDataUniqueness
     (c c' : OrientedBallChart M.toClosedOrientedManifold)
     (d d' : OrientedBallChart N.toClosedOrientedManifold)
     (a a' : BoundaryAttachment)
-    (h : SmoothConnectedSumDataUniqueness c d a)
-    (h' : SmoothConnectedSumDataUniqueness c' d' a')
+    (h : SmoothConnectedSumRealizationsDiffeomorphic c d a)
+    (h' : SmoothConnectedSumRealizationsDiffeomorphic c' d' a')
     (hiso : BoundaryAttachmentIsotopic a a')
     (hsmooth : boundaryAttachmentCollarExtensionOrientedDiffeomorphism M N c' d')
     (s : SmoothConnectedSum c d a) (s' : SmoothConnectedSum c' d' a') :
