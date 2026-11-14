@@ -39,6 +39,7 @@ lemma tensorL2Inner_covGrad_self_eq_neg_rawConnLap_inner_covariantTensor
           (rawTensorConnLapSmooth (I := I) g 0 s S).toFun S.toFun :=
   tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_covariantTensor (I := I) (M := M) g s S S
 
+omit [BoundarylessManifold I M] in
 theorem covGrad_l2NormSq_le_rawConnLap_mul_self_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     tensorL2Norm (I := I) (M := M) g 0 (s + 1)

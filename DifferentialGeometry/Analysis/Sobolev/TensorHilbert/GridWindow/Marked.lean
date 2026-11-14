@@ -362,7 +362,7 @@ theorem hasMarkedGridWindow_smul (g₀ : SmoothRiemannianMetric I M) (P : Smooth
   exact mul_le_mul_of_nonneg_left (hX i x) (sq_nonneg t)
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem hasMarkedGridWindow_neg (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {r c u : ℕ} {X : SmoothCcTensor g₀ r c} {K : ℕ → ℝ}
     (hX : HasMarkedGridWindow (I := I) (M := M) g₀ P X u K) :
@@ -384,7 +384,7 @@ theorem hasMarkedGridWindow_sub (g₀ : SmoothRiemannianMetric I M) (P : SmoothC
   rwa [← sub_eq_add_neg] at h
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem hasMarkedGridWindow_reindex (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {r c u : ℕ} {X : SmoothCcTensor g₀ r c} {K : ℕ → ℝ} (ρ : Equiv.Perm (Fin r))
     (hX : HasMarkedGridWindow (I := I) (M := M) g₀ P X u K) :
@@ -407,7 +407,7 @@ theorem hasMarkedGridWindow_domainReindex (g₀ : SmoothRiemannianMetric I M) (P
   exact hX i x
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem hasMarkedGridWindow_covariantDomainReindex (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {c u : ℕ} {X : SmoothCcTensor g₀ 0 c} {K : ℕ → ℝ} (σ : Equiv.Perm (Fin c))
     (hX : HasMarkedGridWindow (I := I) (M := M) g₀ P X u K) :

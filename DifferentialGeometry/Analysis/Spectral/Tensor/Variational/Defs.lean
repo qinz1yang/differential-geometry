@@ -79,7 +79,7 @@ noncomputable def tensorH1ComplLaxMilgramEquiv
   IsCoercive.continuousLinearEquivOfBilin
     (tensorH1ComplBilin_isCoercive (I := I) (M := M) g r s)
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] lemma tensorH1ComplLaxMilgramEquiv_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u w : TensorH1Compl g r s) :

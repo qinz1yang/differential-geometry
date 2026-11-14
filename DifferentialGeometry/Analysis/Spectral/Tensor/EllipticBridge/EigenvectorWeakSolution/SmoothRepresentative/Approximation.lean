@@ -41,7 +41,7 @@ abbrev TensorEigenIdx
       (tensorResolventEigenspace (I := I) (M := M) g r s μ.val))
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma inner_smoothToTensorH1Compl
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S T : SmoothCcTensorH1 g r s) :
@@ -53,7 +53,7 @@ private lemma inner_smoothToTensorH1Compl
   exact SmoothCcTensorH1.inner_def S T
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma inner_smoothToTensorH1Compl_eq_l2_add_dirichlet
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S T : SmoothCcTensorH1 g r s) :

@@ -36,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem ricciDefect_eval (g : SmoothRiemannianMetric I M) (r t : ℕ)
     (W : SmoothCcTensor g r t) (x : M) (D : Tensor0SSpace r I x)
     (v0 v1 : TangentSpace I x) (m : Fin t → TangentSpace I x) :
@@ -381,7 +381,7 @@ private theorem bracket_sub_sub_add
     x - (y - c) = (x - y) + c := by
   abel
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem headDifferenceDrop_bracket (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (RA_s : HomTensorRSField (E := E) (M := M) r s (s + 2) I)
     (RA_s1 : HomTensorRSField (E := E) (M := M) r (s + 1) (s + 3) I)

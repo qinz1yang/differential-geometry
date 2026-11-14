@@ -203,7 +203,7 @@ attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace
   Bundle.continuousMultilinearMap.mixedInstNormedAddCommGroup
   Bundle.continuousMultilinearMap.mixedInstNormedSpace in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem normBridge (h gBase : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
       Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 (2 + j)

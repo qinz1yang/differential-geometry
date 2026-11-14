@@ -496,7 +496,7 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local4
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem norm_iteratedCovGrad_domDomCongrSection_eq
     (g₀ : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 2))
     (T : SmoothCcTensor g₀ 0 2) (k : ℕ) :

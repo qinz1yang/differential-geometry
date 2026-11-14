@@ -87,7 +87,7 @@ theorem covGrad_operatorFieldApplication_cometricDoubleTrace_eq (g₀ : SmoothRi
   rw [cometricDoubleTraceField_covGrad_eq_zero (I := I) g₀ p]
   exact add_eq_right.mpr (DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_zero_left (I := I) (M := M) g₀ (p + 2) (p + 1) W)
 
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_covGrad_operatorFieldApplication_cometricDoubleTrace_eq (g₀ : SmoothRiemannianMetric I M) (p : ℕ)
     (W : SmoothCcTensor g₀ 0 (p + 2)) :
     covGrad (I := I) (M := M) g₀ 0 (p + 1)
@@ -172,7 +172,7 @@ private lemma secondCovDeriv_frame_unitEval_eq_iteratedCovGrad_gen
   exact hbridge.symm
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 lemma unitModel_rawConnLap_eq_frame_sum_covariantTensor
     (g₀ : SmoothRiemannianMetric I M) (t : ℕ) (W : SmoothCcTensor g₀ 0 t) (x : M)
     (v : Fin t → E) :

@@ -195,7 +195,7 @@ theorem deTurckVF_eq_orthonormal_trace
   rw [bilin_ortho_family_diag_eq_chartGram_trace (I := I) g hx hxsrc F hF
     (connectionDifference (I := I) g g_bg x)]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckVF_eq_orthoFrame_trace
     (g g_bg : SmoothRiemannianMetric I M) (x : M) :
     (deTurckVF (I := I) g g_bg :

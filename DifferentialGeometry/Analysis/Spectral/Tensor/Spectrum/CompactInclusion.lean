@@ -78,7 +78,7 @@ lemma denseRange_smoothToTensorH1Compl
   exact UniformSpace.Completion.denseRange_coe
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma exists_smoothCcTensorH1_norm_sub_lt
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (v : TensorH1Compl g r s) {δ : ℝ} (hδ : 0 < δ) :

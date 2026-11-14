@@ -63,7 +63,7 @@ theorem metricTrace2_covDeriv_comm
       (fun z : M => T.toSection z) y).symm]
   exact covDeriv_rawConnLap_eq_frozenFrameTrace_sum (I := I) g r s hT x w
 
-omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem metricTrace2_covDeriv_comm_map
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (x : M) :

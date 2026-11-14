@@ -114,7 +114,7 @@ noncomputable def bracketThirdCurvFieldFib
           (unitZeroSec (I := I) (M := M) x) -
         covGradRoughLapMovingFrameResidualCovariantTensor (I := I) (M := M) g s S x (e a)) m
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem pointwiseTensorCurv_toSection_eq_genuine_add_bracket_field
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     ∃ (n : ℕ) (e : Fin n → TangentSpace I x),

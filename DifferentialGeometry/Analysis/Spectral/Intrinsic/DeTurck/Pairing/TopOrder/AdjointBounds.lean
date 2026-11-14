@@ -105,6 +105,7 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank Real E)] in
 set_option backward.isDefEq.respectTransparency false in
+omit [I.Boundaryless] in
 private theorem edge_cov_full_eq
     (g gm : SmoothRiemannianMetric I M) (s : Nat) :
     covGrad (I := I) (M := M) g (s + 1) (s + 1)
@@ -233,7 +234,7 @@ lemma riemannianFiberNormSq_operatorFieldApply_le_mul (g : SmoothRiemannianMetri
     (I := I) (M := M) g 0 r s x (Phi.toSection x) (W.toSection x)
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank Real E)] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem slotInsertionCoefficient_norm_bound
     (g gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),

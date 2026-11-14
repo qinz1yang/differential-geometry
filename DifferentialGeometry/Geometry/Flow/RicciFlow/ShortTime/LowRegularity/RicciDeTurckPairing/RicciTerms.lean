@@ -530,7 +530,7 @@ private theorem exists_ricciQuadraticConnectionBlock_covariantJetNormSq_differen
     (by simp only [OT, OU]; ring)
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem covariantJetNormSq_ricciQuadraticConnectionKernel_sum_le
     (g : SmoothRiemannianMetric I M)
     (Y0 Y1 Y2 Y3 Y4 Y5 : SmoothCcTensor g 2 4)

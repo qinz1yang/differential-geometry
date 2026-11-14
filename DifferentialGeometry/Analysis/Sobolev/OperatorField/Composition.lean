@@ -227,7 +227,7 @@ theorem tensorL2Inner_covGrad_self_eq_integral_tensorCovDerivPointwiseInner
     (I := I) (M := M) g r s S S x).symm
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem h1_norm_sq_jet
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :

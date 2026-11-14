@@ -220,7 +220,7 @@ private lemma curry_covGrad_unit_read (g : SmoothRiemannianMetric I M) (k : ℕ)
   curry_unitGradFieldCovariantTensor_eq (I := I) (M := M) g k P y w
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma slotRead_covGrad_dir (g : SmoothRiemannianMetric I M) (k : ℕ)
     (P : SmoothCcTensor g 0 k) (y : M) (w : TangentSpace I y) :
     tensor0SToTensorRS (I := I) (M := M) y
@@ -233,7 +233,7 @@ private lemma slotRead_covGrad_dir (g : SmoothRiemannianMetric I M) (k : ℕ)
   exact tensor0SToTensorRS_unitZeroSec (I := I) (M := M) k y _
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma slotRead_covGrad_section (g : SmoothRiemannianMetric I M) (k : ℕ)
     (P : SmoothCcTensor g 0 k) (B : Π b : M, TangentSpace I b) :
     (fun y : M => tensor0SToTensorRS (I := I) (M := M) y

@@ -34,6 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [BoundarylessManifold I M] in
 private theorem inner_oneMinusConnLap_pathIntegral_data
     (g : SmoothRiemannianMetric I M)
     (V : SmoothCcTensor g 0 2) (Φ : ℝ → SmoothCcTensor g 0 2)

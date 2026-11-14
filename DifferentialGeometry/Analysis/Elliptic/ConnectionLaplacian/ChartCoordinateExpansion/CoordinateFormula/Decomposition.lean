@@ -123,7 +123,7 @@ lemma chartInvGramPrincipal_plus_LeibnizRemainder_eq_frameWeighted
   unfold chartLeibnizRemainder
   exact (add_comm _ _).trans (sub_add_cancel _ _)
 
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem chartPushed_rawConnLap_chart_α_proj_eq_chartInvGram_secondCovDeriv_plus_corrections
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)

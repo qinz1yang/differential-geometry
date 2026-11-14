@@ -416,7 +416,7 @@ theorem scalar_trace_factor
   rw [← trace_retag_eq (I := I) (M := M) q h,
     ← trace_retag_eq (I := I) (M := M) q q, traceCast_self]
 
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem scalar_flux_split
     (q h : SmoothRiemannianMetric I M) (U : SmoothCcTensor q 0 0) :
     operatorFieldApply (I := I) (M := M) q 2 0 (scalarTraceCoeff (I := I) q h)

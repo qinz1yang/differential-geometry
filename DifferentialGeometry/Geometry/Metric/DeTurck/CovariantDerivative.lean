@@ -120,7 +120,7 @@ theorem frameDiag_indep (g : SmoothRiemannianMetric I M) (x : M)
   rw [Finset.sum_congr rfl (fun j _ => hinner j)]
   simp
 
-omit [InnerProductSpace ℝ E] [SigmaCompactSpace M] in
+omit [InnerProductSpace ℝ E] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem deTurckVF_frame_trace (g g_bg : SmoothRiemannianMetric I M) (x : M)
     (B : Fin (Module.finrank ℝ E) → TangentSpace I x)
     (hB : ∀ i j : Fin (Module.finrank ℝ E),

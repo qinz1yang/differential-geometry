@@ -108,7 +108,7 @@ theorem rhs_curry_eq_swap_add_residual
   rw [sub_add_cancel]
 
 omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_rawConnLap_curry_eq_swap_add_residual
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) :
@@ -123,7 +123,7 @@ theorem covGrad_rawConnLap_curry_eq_swap_add_residual
   exact rhs_curry_eq_swap_add_residual (I := I) (M := M) g T₀ x w
 
 omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem frame_trace_thirdW_eq_covGrad_rawConnLap_sub_residual_add_curv
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) :
@@ -239,7 +239,7 @@ theorem rhs_curry_eq_swap_add_residual_covariantTensor
   rw [sub_add_cancel]
 
 omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_rawConnLap_curry_eq_swap_add_residual_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T₀ : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :
@@ -292,7 +292,7 @@ lemma frame_trace_third_eq_swap_unit_covariantTensor
   simpa only [sum_apply, add_apply] using happ
 
 omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem frame_trace_thirdW_eq_covGrad_rawConnLap_sub_residual_add_curv_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T₀ : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :

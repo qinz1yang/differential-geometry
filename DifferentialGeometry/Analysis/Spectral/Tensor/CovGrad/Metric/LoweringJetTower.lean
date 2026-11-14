@@ -238,7 +238,7 @@ private lemma lowerCc_grad_riemannianFiberNormSq (g : SmoothRiemannianMetric I M
     (covGrad (I := I) (M := M) g r s T) x
   simpa only [iteratedCovGrad_zero, Nat.add_zero] using hperm.trans hlower
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem lowerCc_jet_riemannianFiberNormSq (g : SmoothRiemannianMetric I M) (r s j : ℕ)
     (T : SmoothCcTensor g r s) (hj : j ≤ 2) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 ((r + s) + j) x
@@ -267,7 +267,7 @@ theorem lowerCc_jet_riemannianFiberNormSq (g : SmoothRiemannianMetric I M) (r s 
     simpa only [iteratedCovGrad_succ, iteratedCovGrad_zero, Nat.add_zero] using
       hperm.trans hnext
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem lowerCc_jet_norm (g : SmoothRiemannianMetric I M) (r s j : ℕ)
     (T : SmoothCcTensor g r s) (hj : j ≤ 2) :
     ‖Analysis.Sobolev.iteratedCovGrad

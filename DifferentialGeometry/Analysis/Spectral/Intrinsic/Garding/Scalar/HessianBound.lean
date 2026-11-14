@@ -87,6 +87,7 @@ private theorem rawLap_repr_delta
   rw [laplacian_levi_eq (I := I) g
     (reprScalar0_smooth (I := I) (M := M) v hv) x]
 
+omit [BoundarylessManifold I M] in
 theorem lap_energy_eq
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)
@@ -115,6 +116,7 @@ theorem lap_energy_eq
   rw [inner_toRS0_scalar (I := I) (M := M) g x]
   ring
 
+omit [BoundarylessManifold I M] in
 private theorem repr_lap_inner
     (g : SmoothRiemannianMetric I M)
     (v : TensorHs (I := I) (M := M) g 0 0 2)

@@ -114,7 +114,7 @@ theorem covariantJetNormSq_slotExtend_le
           ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
       rw [Finset.mul_sum]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covariantJetNormSq_reindexCoefficientInputSlots
     (g : SmoothRiemannianMetric I M) {r s m : ℕ}
     (R : SmoothCcTensor g r s) (σ : Equiv.Perm (Fin r)) :
@@ -184,7 +184,7 @@ theorem covariantJetNormSq_rsDomDomCongrSection
   exact iteratedCovGrad_rsDomDomCongrSection_norm_sq
     (I := I) (M := M) g σ S i
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covariantJetNormSq_domDomCongrSection
     (g : SmoothRiemannianMetric I M) {s m : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g 0 s) :

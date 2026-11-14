@@ -133,7 +133,7 @@ theorem term_g0Term_abs_le_jetProduct (g₀ g₁ : SmoothRiemannianMetric I M) (
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem termLadder_pairing_transport (g : SmoothRiemannianMetric I M) (σ a r : ℕ)
     (hr : r ≤ a) (X Y : SmoothCcTensor g 0 σ) :
     tensorL2Inner (I := I) (M := M) g 0 σ
@@ -285,7 +285,7 @@ private theorem termAsm_shifted_jetSum_le (g₀ : SmoothRiemannianMetric I M) (b
   rw [Finset.mem_range]
   omega
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem termAsm_operatorFieldApplication_jet_window (g₀ : SmoothRiemannianMetric I M) (base c : ℕ)
     (Φ : SmoothCcTensor g₀ (2 + base) c) :
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
@@ -348,7 +348,7 @@ theorem exists_operatorFieldApplication_homTensorRSFieldApply_iteratedCovGrad_je
   rw [show p + 1 + base = p + base + 1 from by omega] at hwin
   exact hwin
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem termAsm_covGrad_operatorFieldApplication_jet_window (g₀ : SmoothRiemannianMetric I M) (base : ℕ)
     (Φ : SmoothCcTensor g₀ (2 + base) (2 + base)) :
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
@@ -518,7 +518,7 @@ private theorem termLadder_oneMinusConnLapSmooth_sub (g : SmoothRiemannianMetric
   abel
 
 omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem termLadder_iterL_sub (g : SmoothRiemannianMetric I M) (r s : ℕ) (j : ℕ)
     (A B : SmoothCcTensor g r s) :
     oneMinusConnLapSmoothIter (I := I) g r s j (A - B) =

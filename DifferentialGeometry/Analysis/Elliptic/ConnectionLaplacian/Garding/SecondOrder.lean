@@ -35,6 +35,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+omit [BoundarylessManifold I M] in
 theorem rawConnLap_three_l2Inner_covGrad_eq
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (Curv : SmoothCcTensor g 0 3)
@@ -99,6 +100,7 @@ private lemma second_order_garding_real
     mul_le_mul_of_nonneg_left (horder.trans hyoung) hC
   nlinarith [sq_nonneg nT]
 
+omit [BoundarylessManifold I M] in
 theorem secondCovGrad_l2NormSq_le_rawConnLap_add_self
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (Curv : SmoothCcTensor g 0 3) (C₀ : ℝ) (hC₀ : 0 ≤ C₀)

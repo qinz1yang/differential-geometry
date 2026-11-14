@@ -43,7 +43,7 @@ section GeneralValenceRS
 open _root_.Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
     DifferentialGeometry.TensorRSNabla DifferentialGeometry.TensorMultilinear
 
-omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem secondCovDeriv_frame_diag_fiberNormSq_sum_le_rs
     (g : SmoothRiemannianMetric I M) (r m : ℕ)
     (w : Integral.L2.SmoothCcTensor g r m) (x : M) :

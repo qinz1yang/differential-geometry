@@ -412,7 +412,7 @@ private lemma connLapIterate_one_expansion (g : SmoothRiemannianMetric I M) (r s
   rfl
 
 omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma connLapIterate_succ_expansion (g : SmoothRiemannianMetric I M) (r s : ℕ) (q : ℕ)
     (S : SmoothCcTensor g r s) :
     oneMinusConnLapSmoothIter (I := I) g r s (q + 1) S =

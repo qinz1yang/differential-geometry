@@ -56,7 +56,7 @@ theorem covariantOperatorNormalForm_zero (g : SmoothRiemannianMetric I M) (r d :
   rw [hbase W, Finset.sum_range_one]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_sum_homTensorRSFieldApply_iteratedCovGrad (g : SmoothRiemannianMetric I M) (r d p rr : ℕ)
     (Q : (k : ℕ) → HomTensorRSField (E := E) (M := M) r (rr + k) (rr + d + p) I)
     (W : SmoothCcTensor g r rr) :
@@ -103,7 +103,7 @@ theorem castRankCc_homTensorRSFieldApply_iteratedCovGrad_covGrad (g : SmoothRiem
   exact castCcTensorRank_heq g r (by omega : (rr + 1) + k = rr + (k + 1))
     (iteratedCovGrad g r (rr + 1) k (covGrad g r rr W))
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantOperatorNormalForm_succ (g : SmoothRiemannianMetric I M) (r d : ℕ)
     (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + d + p))
     (covGrad_op : ∀ (p rr : ℕ) (W : SmoothCcTensor g r rr),
@@ -165,7 +165,7 @@ theorem covariantOperatorNormalForm_succ (g : SmoothRiemannianMetric I M) (r d :
   simp only [iteratedCovGrad_zero]
   abel
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem covariantOperatorNormalForm_of_base (g : SmoothRiemannianMetric I M) (r d : ℕ)
     (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + d + p))
     (covGrad_op : ∀ (p rr : ℕ) (W : SmoothCcTensor g r rr),

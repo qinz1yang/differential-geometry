@@ -427,7 +427,7 @@ theorem covGrad_termSlotEndoCc_toSection_eq (g : SmoothRiemannianMetric I M) (s 
   rw [tensorCovDerivAt_termSlotEndoCc_eq (I := I) (M := M) g s Term x (v 0)]
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem covGrad_inverseMetricDifferenceSlotCoefficient_eq_slotInsert_section
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     covGrad (I := I) (M := M) g₀ 2 2 (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁) =

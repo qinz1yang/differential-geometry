@@ -337,7 +337,7 @@ private lemma b4_riemannianFiberNormSq_smul (g : SmoothRiemannianMetric I M) (r 
     tensorInnerPointwise_smul_right]
   ring
 
-omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma b4_trace_succ (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 5 (3 + (i + 1)) x
         ((iteratedCovGrad (I := I) g 5 3 (i + 1)

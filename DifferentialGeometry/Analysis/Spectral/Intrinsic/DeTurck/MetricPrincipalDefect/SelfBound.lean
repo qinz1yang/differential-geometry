@@ -116,7 +116,7 @@ private theorem pureSelf_eq (g : SmoothRiemannianMetric I M) :
   intro x
   rw [cometricDoubleTraceCoefficient_toSection, cometricDoubleTraceField_toSection]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem traceSelf_grid
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
@@ -129,7 +129,7 @@ private theorem traceSelf_grid
     (cometricDoubleTraceField (I := I) g 2) traceHessianSlotPerm i x]
   exact doubleTrace_grid (I := I) (M := M) g i x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem pureSelf_grid
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x

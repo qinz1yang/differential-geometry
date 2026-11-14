@@ -1208,7 +1208,7 @@ private lemma norm_iteratedCovGrad_connectionDifferenceRaisedEndomorphism_eq_con
     (M := M) g₀ g₁ n x
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceVariationTraceGrad_eq_succ
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (i : ℕ) (x : M) :

@@ -82,7 +82,7 @@ private lemma domDomCongrSection_swap_swap (T : SmoothCcTensor g 0 2) :
   funext k
   rw [Equiv.swap_apply_self]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem norm_domDomCongrSection {s : ℕ} (σ : Equiv.Perm (Fin s))
     (U : SmoothCcTensor g 0 s) :
     ‖domDomCongrSection (I := I) g σ U‖ = ‖U‖ := by

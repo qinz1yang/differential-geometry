@@ -937,7 +937,7 @@ private theorem jet3_add_c2
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet3_sub_c2
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A B : SmoothCcTensor g r s) :

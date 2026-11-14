@@ -240,7 +240,7 @@ private theorem h2_smul_eq
       rw [Finset.mul_sum]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem h2_six_le
     (g : SmoothRiemannianMetric I M) {r s : Nat}
     (A B C D F G : SmoothCcTensor g r s) :

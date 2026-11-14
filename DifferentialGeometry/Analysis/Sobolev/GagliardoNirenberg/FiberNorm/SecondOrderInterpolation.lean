@@ -214,6 +214,7 @@ theorem secondOrderInterp_lpFiberJet_fin_rs
           apply mul_le_mul_of_nonneg_right hcoef_le (mul_nonneg hAw_nn hC_nn)
       _ = K' * Aw * C := by ring
 
+omit [BoundarylessManifold I M] in
 theorem secondOrderInterp_lpFiberJet_sup_rs
     (g : SmoothRiemannianMetric I M) (k r : ℕ) (_hk : 1 ≤ k) :
     ∃ K' : ℝ, K' = gnStepConst (Module.finrank ℝ E) k ∧ 1 ≤ K' ∧

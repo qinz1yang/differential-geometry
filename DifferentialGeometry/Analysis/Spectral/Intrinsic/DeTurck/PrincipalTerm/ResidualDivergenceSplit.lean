@@ -162,7 +162,7 @@ private lemma termResidual_slot01_transpose (g₀ g₁ : SmoothRiemannianMetric 
   rw [hco]
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (u₀ : SmoothCcTensor g₀ 0 2) (b : M) (D : Tensor0SSpace 0 I b) (m : Fin 2 → E)
     (i : Fin (Module.finrank ℝ E)) :
@@ -358,7 +358,7 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
   rw [tangentLinearMapToModel_apply, ContinuousLinearEquiv.symm_apply_apply,
     Fin.update_cons_zero]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem termResidual_covDivergence_split (g₀ g₁ : SmoothRiemannianMetric I M)
     (u₀ : SmoothCcTensor g₀ 0 2) :
     covDivergence (I := I) (M := M) g₀ 2

@@ -269,6 +269,7 @@ theorem smoothEigen_h1_eq
     map_smul]
   exact eigenvector_eq_resolvent_smul (I := I) (M := M) g 0 s i
 
+omit [BoundarylessManifold I M] in
 theorem smoothToTensorH1Compl_eigenvectorSmooth_eq
     (g : SmoothRiemannianMetric I M)
     (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
@@ -306,6 +307,7 @@ theorem one_add_lambda_eq_inv_val
   field_simp
   ring
 
+omit [BoundarylessManifold I M] in
 theorem oneMinus_coeff
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 s))

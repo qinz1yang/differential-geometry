@@ -1660,7 +1660,7 @@ lemma norm_iteratedCovGrad_connectionDifferenceRaisedEndomorphism_eq_connectionD
   exact connectionDifferenceRaisedEndomorphism_iteratedCovGrad_fiber_norm_sq_eq_section (I := I) (M := M) g₀ g₁ n x
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma riemannianFiberNormSq_iteratedCovGrad_deTurckVectorFieldCovariantDerivativeLoweredBase_eq_succ_covector (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x

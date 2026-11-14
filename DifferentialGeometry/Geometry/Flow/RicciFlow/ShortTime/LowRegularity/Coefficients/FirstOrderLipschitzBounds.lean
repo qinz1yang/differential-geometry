@@ -726,7 +726,7 @@ theorem covariantJetNormSq_one_covGrad_le_two
   rw [h0, h1]
   nlinarith [sq_nonneg ‖S‖]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem covariantJetNormSq_one_domDomCongrSection
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g 0 s) :
@@ -2916,7 +2916,7 @@ private theorem four_sub
     smul_sub]
   module
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem four_h2
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 4 2) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -3629,7 +3629,7 @@ private theorem perturb_h2_eq
     _ = covariantJetNormSq (I := I) (M := M) g 2 D := by rw [hD]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_neg
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (S : SmoothCcTensor g r s) :
@@ -5361,7 +5361,7 @@ private theorem twice_scaled_sq_add_scaled_sq_le
     _ = (c * Q) ^ 2 := (mul_pow c Q 2).symm
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet14
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (Q : ℝ)

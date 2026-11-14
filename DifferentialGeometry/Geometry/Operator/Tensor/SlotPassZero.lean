@@ -339,7 +339,7 @@ private lemma exists_iteratedCovGrad_termSlotEndoPassZeroCc_toSection_eq
       (iteratedCovGrad (I := I) g 2 3 j (termSlotEndoPassZeroCc (I := I) (M := M) g Term))
       hτ x d v
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_termSlotEndoPassZeroCc_eq
     (g : SmoothRiemannianMetric I M)
     (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞

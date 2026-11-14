@@ -1193,7 +1193,7 @@ theorem symm_grad3_sub
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_sub,
     DifferentialGeometry.Analysis.Spectral.covGrad_sub]
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem koszul_covec_sub
     (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2) :
     koszulCovecCc (I := I) g (T - U) =
@@ -2304,7 +2304,7 @@ theorem deTurckLieLowerOrderTail_decomposition
   rw [deTurckLieLowerOrderTail_split (I := I) (M := M) g₀ g₁ g_bg,
     tail_base_split (I := I) (M := M) g₀ g₁ g_bg]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem deTurckLieLowerOrderTail_h1_bound_of_component_bounds
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (Bd Bi Bv Ba Br : ℝ)
@@ -2454,6 +2454,7 @@ theorem exists_rhs_zero_coefficient_sobolev_one_bound
   rw [hrhs, Real.sq_sqrt hinside]
   simpa only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero] using hsum
 
+omit [I.Boundaryless] in
 theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_bound_of_component_bounds
     (g₀ g_bg : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
@@ -2520,7 +2521,7 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_bound_of_component_bounds
   simpa only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
     add_zero] using hsum
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem rhs_one_coefficient_sobolev_two_bound
     (g₀ g_bg : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)

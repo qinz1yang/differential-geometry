@@ -138,7 +138,7 @@ private theorem jet_sub
       nlinarith [sq_nonneg a, sq_nonneg b, mul_nonneg ha hb]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet_add_mul
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (A B : SmoothCcTensor g r s) (L a b : ℝ)
@@ -152,7 +152,7 @@ private theorem jet_add_mul
   convert h using 1 ; ring
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet_sub_mul
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (A B : SmoothCcTensor g r s) (L a b : ℝ)

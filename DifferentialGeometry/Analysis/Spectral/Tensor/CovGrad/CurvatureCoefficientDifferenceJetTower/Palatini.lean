@@ -255,7 +255,7 @@ private lemma palatini_sub_toModel
     rfl]
   rw [Tensor0SSpace.toModel_sub, sub_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma palatini_permuted_toModel
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) (om : Tensor0SSpace 1 I x)
     (v : Fin 3 → E) (σ : Equiv.Perm (Fin 3))

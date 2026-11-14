@@ -1935,7 +1935,7 @@ private lemma lrICG2_argswap (g₀ : SmoothRiemannianMetric I M)
   fin_cases i <;> rfl
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma lrCovGradKT_unitModel (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) (x : M) (w0 w1 w2 w3 : TangentSpace I x) :
     unitModel (I := I) (M := M) g₀ 4

@@ -210,7 +210,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp 
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_riemannianFiberNormSq_iteratedCovGrad_singleSum_le (Φ : RankRaisingDiffBilinOp g c) :
     ∃ C : ℕ → ℕ → ℝ, (∀ r j, 0 ≤ C r j) ∧
       ∀ (r : ℕ) (W : SmoothCcTensor g c r) (j : ℕ) (x : M),

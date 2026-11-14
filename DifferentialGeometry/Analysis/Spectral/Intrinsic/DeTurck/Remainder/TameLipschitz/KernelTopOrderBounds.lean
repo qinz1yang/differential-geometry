@@ -141,7 +141,7 @@ private lemma domDomCongrSection_comp (g : SmoothRiemannianMetric I M) {s : ℕ}
 
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma ccTensor02Symm_eq_half (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) :
     ccTensor02Symm (I := I) (M := M) g₀ T =

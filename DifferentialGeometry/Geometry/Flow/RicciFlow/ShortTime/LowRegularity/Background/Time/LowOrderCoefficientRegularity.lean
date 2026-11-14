@@ -64,7 +64,7 @@ private theorem zeroData_a1
     operatorFieldComposition_zero_left, zero_add]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_zero
     (g : SmoothRiemannianMetric I M) (r s m : ℕ) :
     covariantJetNormSq (I := I) (M := M) g m

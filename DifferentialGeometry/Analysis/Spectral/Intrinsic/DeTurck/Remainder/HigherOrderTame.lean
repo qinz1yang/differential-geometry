@@ -777,7 +777,7 @@ theorem normSq_iteratedCovGrad_iteratedCovGrad_eq
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem jetSum_iteratedCovGrad_iteratedCovGrad_le
     (g₀ : SmoothRiemannianMetric I M) (q m : ℕ) (W : SmoothCcTensor g₀ 0 2) :
     (∑ l ∈ Finset.range (q + 1),

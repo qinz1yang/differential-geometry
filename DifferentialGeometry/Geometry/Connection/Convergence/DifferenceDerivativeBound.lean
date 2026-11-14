@@ -107,6 +107,7 @@ theorem covGrad_connectionDifferenceSection_flat_eval_eq_inner
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
+omit [I.Boundaryless] in
 theorem covDerivConnectionDifference_fibreNorm_le
     (g₂ g₁ : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 1 3 I b) :=

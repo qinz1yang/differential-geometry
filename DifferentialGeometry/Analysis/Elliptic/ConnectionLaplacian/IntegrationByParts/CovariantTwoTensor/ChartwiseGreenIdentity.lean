@@ -333,6 +333,7 @@ private theorem integral_pou_perDirCross_eq
           (integral_congr_ae (μ := μ) (Filter.Eventually.of_forall hRHS_pt)))))
   linarith only [hscalar]
 
+omit [BoundarylessManifold I M] in
 private theorem pou_tensorCovDerivPointwiseInner_eq_perDirCross_sum
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M) (b : M) :
@@ -358,6 +359,7 @@ private theorem pou_tensorCovDerivPointwiseInner_eq_perDirCross_sum
       image_eq_zero_of_notMem_tsupport hb_support
     rw [hp0, zero_mul, zero_mul]
 
+omit [BoundarylessManifold I M] in
 private theorem integral_pou_tensorCovDerivPointwiseInner_eq_frame_sum
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M) :

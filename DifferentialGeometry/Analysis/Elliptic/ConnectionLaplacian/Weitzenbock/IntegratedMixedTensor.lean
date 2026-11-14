@@ -68,7 +68,7 @@ lemma covGrad_rawTensorConnLap_l2Inner_covGrad_eq_neg_normSq_rs
   rw [tensorL2Norm_sq_toFun (I := I) (M := M) g r s
     (rawTensorConnLapSmooth (I := I) g r s S)]
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 lemma rawTensorConnLap_l2Inner_covGrad_split_rs
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g r s) :
     tensorL2Inner (I := I) (M := M) g r (s + 1)
@@ -99,7 +99,7 @@ lemma rawTensorConnLap_l2Inner_covGrad_split_rs
   rw [hGΔ_def, hGS_def]
   rw [covGrad_rawTensorConnLap_l2Inner_covGrad_eq_neg_normSq_rs (I := I) (M := M) g r s S]
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem weitzenbock_integrated_covGrad_l2_normSq_rs
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g r s) :
     tensorL2Norm (I := I) (M := M) g r (s + 1 + 1)

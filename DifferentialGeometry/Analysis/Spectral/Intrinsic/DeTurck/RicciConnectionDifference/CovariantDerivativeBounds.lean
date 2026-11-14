@@ -49,7 +49,7 @@ private local instance ricTensorRSNormedAddCommGroupOfRiemannianBundle
     (E := fun y : M => TensorRSSpace r s I y) x
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma ric_perm_riemannianFiberNormSq (g : SmoothRiemannianMetric I M)
     {s : Nat} (Q : SmoothCcTensor g 0 s) (sigma : Equiv.Perm (Fin s))
     (j : Nat) (x : M) :

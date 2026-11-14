@@ -203,7 +203,7 @@ private theorem secondCovDeriv_frame_diag_fiberNormSq_sum_le
           (Fin.cons i (Fin.cons b J))) ^ 2)
     (fun b _ => Finset.sum_nonneg (fun J _ => sq_nonneg _)) (Finset.mem_univ i)
 
-omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem rawConnLap_innerWith_sqrt_finrank_bound
     (g : SmoothRiemannianMetric I M) (m : ℕ)
     (w : Integral.L2.SmoothCcTensor g 0 m) (x : M) :
@@ -458,7 +458,7 @@ private theorem mfderiv_riemannianFiberNormSq_eq_two_mul_covDeriv_inner
   rw [hbridge]
   ring
 
-omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le
     (g : SmoothRiemannianMetric I M) (p : ℕ)
     (Q : Integral.L2.SmoothCcTensor g 0 p) (x : M) :
@@ -557,7 +557,7 @@ private theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le
     _ = 4 * rQ * riemannianFiberNormSq (I := I) (M := M) g 0 (p + 1) x
           ((covGrad (I := I) (M := M) g 0 p Q).toSection x) := by rw [hframe]; ring
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem covDerivCrossLeft_weight_bound
     (g : SmoothRiemannianMetric I M) (k m : ℕ) (_hk : 1 ≤ k)
     (w : Integral.L2.SmoothCcTensor g 0 m) (A : ℝ) (_hA : 0 ≤ A)
@@ -805,6 +805,7 @@ private theorem regularizedWeightedCross_sqrt_bound
       mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hfac0 hfac 2)
         (mul_nonneg (sq_nonneg q) (mul_nonneg (mul_nonneg (by norm_num) ha) hc))
 
+omit [BoundarylessManifold I M] in
 private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
     (g : SmoothRiemannianMetric I M) (k m i : ℕ) (_hk : 1 ≤ k) (_hi : 1 ≤ i) (_hik : i + 1 < k)
     (w : Integral.L2.SmoothCcTensor g 0 m) (ε : ℝ) (_hε : 0 < ε) :

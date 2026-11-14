@@ -488,7 +488,7 @@ private theorem smoothCcChartRepr_euclid_jointContDiffWithinAt
   exact hself
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem smoothCcCovApplyChartRepr_euclid_jointContDiffWithinAt
     [modelBoundaryless : I.Boundaryless]
     (g₀ : SmoothRiemannianMetric I M)

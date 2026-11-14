@@ -5240,7 +5240,7 @@ theorem exists_connectionDifferenceQuadraticTermDerivativeCoefficients_pairing_s
   exact ⟨hq, ha⟩
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem covariantJetNormSq_sum_six_sq_le
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A B C D E' F : SmoothCcTensor g r s) (X : ℝ)

@@ -324,7 +324,7 @@ theorem lieFirstOrder_normSq_eq_integral (g : SmoothRiemannianMetric I M) (r s :
   rw [SmoothCcTensor.norm_def (I := I) (M := M) W,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r s W]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem lieFirstOrder_normSq_iteratedCovGrad_domDom_eq (g : SmoothRiemannianMetric I M) {s : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g 0 s) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g 0 s i (domDomCongrSection (I := I) g σ S)‖ ^ 2 =
@@ -370,7 +370,7 @@ theorem lieFirstOrder_riemannianFiberNormSq_deTurckLieTraceCoeff_toSection_eq (g
     (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
       (traceHessianCoeff (I := I) (M := M) g₀ g₁).toSection x)
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem lieFirstOrder_normSq_iteratedCovGrad_deTurckLieTraceCoeff_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ' : Equiv.Perm (Fin 4)) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 4 2 i (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ')‖ ^ 2 =

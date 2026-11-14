@@ -186,7 +186,7 @@ private theorem aa_out_riemannianFiberNormSq
   simpa only [iteratedCovGrad_zero, Nat.add_zero] using h
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem aa_in_riemannianFiberNormSq
     (g : SmoothRiemannianMetric I M) {r s : Nat}
     (Q : SmoothCcTensor g r s) (rho : Equiv.Perm (Fin r)) (x : M) :

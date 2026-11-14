@@ -322,7 +322,7 @@ lemma gradTermFib_apply
   rw [curvatureGradContractionFib, LinearMap.coe_toContinuousLinearMap']
   rfl
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 lemma gradTermFib_covGrad_slice_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (a : Fin (Module.finrank ℝ E)) :

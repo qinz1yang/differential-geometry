@@ -1169,7 +1169,7 @@ theorem metricCorrection_pair
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem jet_zero_lip
     (g : SmoothRiemannianMetric I M) {r s m : ℕ} :
     covariantJetNormSq (I := I) (M := M) g m
@@ -2260,7 +2260,7 @@ private theorem affine_pair_sq_le_weight_lip
     _ = (2 * b0 ^ 2 + 2 * b1 ^ 2) * (pl * u) := by ring
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jet_add_bound_step_lip
     (g : SmoothRiemannianMetric I M) (m : ℕ)
     (X Y : SmoothCcTensor g 2 4) (a q : ℝ)
@@ -4787,7 +4787,7 @@ private theorem vbmcd_bounds_lip
   · exact (mul_le_mul_of_nonneg_left hU hfr).trans_eq (by ring)
   · exact (mul_le_mul_of_nonneg_left hd hfr).trans_eq (by ring)
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem app_pair_h21_lip
     (g : SmoothRiemannianMetric I M) {p r c : ℕ}
     (C a b d e : ℝ) (hC : 0 ≤ C) (ha : 0 ≤ a) (hd : 0 ≤ d)
@@ -4824,7 +4824,7 @@ private theorem app_pair_h21_lip
   exact (covariantJetNormSq_add_le (I := I) (M := M) g 1 _ _).trans
     (mul_le_mul_of_nonneg_left (add_le_add h1 h2) (by norm_num))
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem app_pair_h12_h21_lip
     (g : SmoothRiemannianMetric I M) {p r c : ℕ}
     (C12 C21 a b d e : ℝ) (hC12 : 0 ≤ C12) (hC21 : 0 ≤ C21)

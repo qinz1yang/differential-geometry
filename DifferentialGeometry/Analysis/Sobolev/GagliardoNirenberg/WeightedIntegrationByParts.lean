@@ -563,6 +563,7 @@ private theorem weightedCovIBP_lpFiberJet_arbitraryExponent_regularityLimit_rs
       (Filter.Eventually.of_forall (fun x =>
         (tendsto_const_nhds.mul (hrpow_lim x)).mul tendsto_const_nhds))
 
+omit [BoundarylessManifold I M] in
 private theorem weightedCovIBP_lpFiberJet_arbitraryExponent_rs
     (g : SmoothRiemannianMetric I M) (p : ℝ) (_hp : 1 < p) (m r : ℕ)
     (w : Integral.L2.SmoothCcTensor g r m) :
@@ -618,6 +619,7 @@ open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad)
 
+omit [BoundarylessManifold I M] in
 theorem integral_covGrad_rpow_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (p : ℝ) (hp : 1 < p)
     (u : Integral.L2.SmoothCcTensor g r s) :

@@ -244,7 +244,7 @@ def ricciCovariantDerivativeConnectionDifferenceTerm (g gm : SmoothRiemannianMet
     (ricciCovariantDerivativeConnectionDifferenceKernel (I := I) (M := M) g gm)
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank Real E)] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem ricciCoeff_split (g gm : SmoothRiemannianMetric I M) :
     linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g gm =
       ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gm +
@@ -455,7 +455,7 @@ def ricciCovariantDerivativeConnectionDifferenceFluxReindex (g gm : SmoothRieman
     (ricciCovariantDerivativeConnectionDifferenceFlux (I := I) (M := M) g gm W)
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank Real E)] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem ricciFlux_riemannianFiberNormSq (g gm : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2) (j : Nat) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (4 + j) x
@@ -497,7 +497,7 @@ theorem ricciFlux_riemannianFiberNormSq (g gm : SmoothRiemannianMetric I M)
     _ = _ := by rfl
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank Real E)] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem ricciPart_riemannianFiberNormSq (g gm : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2) (j : Nat) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (4 + j) x
@@ -558,7 +558,7 @@ theorem covConnRaise_eq (g gm : SmoothRiemannianMetric I M) :
   rfl
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank Real E)] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem ricciConnectionDifferenceCovariantDerivativeTensor_pairing (g gm : SmoothRiemannianMetric I M) (x : M)
     (r p u v : TangentSpace I x) :
     g.inner x
@@ -718,7 +718,7 @@ theorem ricciCovariantDerivativeConnectionDifferenceKernel_operatorFieldApply (g
         W.toSection x) (unitTensor (I := I) (M := M) x)) v
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank Real E)] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem connectionDifferenceCovariantDerivativeContraction_symm (g gm : SmoothRiemannianMetric I M) (x : M)
     (a b c : TangentSpace I x) :
     connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x a b c =

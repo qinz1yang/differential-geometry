@@ -79,7 +79,7 @@ lemma metricPerturbationCoefficientH2_smul
       a • metricPerturbationCoefficientH2 (I := I) (M := M) g T := by
   simp only [metricPerturbationCoefficientH2, symmRaiseEndo_smul, slotInsertEndoCc_smul]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma perm_iteratedCovGrad_norm
     (g : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 2))
     (T : SmoothCcTensor g 0 2) (k : ℕ) :

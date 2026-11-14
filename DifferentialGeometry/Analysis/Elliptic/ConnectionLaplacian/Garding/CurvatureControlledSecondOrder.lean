@@ -91,6 +91,7 @@ private lemma second_order_garding_sobolev_curv_real
   linarith only [hstep3, hgrad_term1, hgrad_term2, hTG_term, hslack_lap, hslack_T,
     sq_nonneg nT]
 
+omit [BoundarylessManifold I M] in
 theorem secondCovGrad_l2NormSq_le_rawConnLap_covariantTensor
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     (Curv : SmoothCcTensor g 0 3) (C₀ : ℝ) (hC₀ : 0 ≤ C₀)

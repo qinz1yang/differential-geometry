@@ -145,7 +145,7 @@ private theorem hs3_of_jet3
     _ = D * A := by simp only [D]; ring
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem h2Jet_sub
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W Z : SmoothCcTensor g r s) (A B : ℝ)
@@ -163,7 +163,7 @@ private theorem h2Jet_sub
     sum_iteratedCovGrad_normSq_add_le (I := I) (M := M) g r s n W (-Z) A B hW hZneg
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem h2Jet_sum4
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W X Y Z : SmoothCcTensor g r s) (A B C D : ℝ)

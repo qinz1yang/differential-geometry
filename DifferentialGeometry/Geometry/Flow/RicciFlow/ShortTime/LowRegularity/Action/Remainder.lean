@@ -4081,7 +4081,7 @@ private theorem hp_const
   rw [pow_zero, mul_one]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem hp_add
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A B : ℝ}
@@ -4108,7 +4108,7 @@ private theorem hp_add
         (1 + covariantJetNormSq (I := I) (M := M) g 3 P) ^ n := by ring
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem hp_sub
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A B : ℝ}
@@ -4131,7 +4131,7 @@ private theorem hp_sub
         (1 + covariantJetNormSq (I := I) (M := M) g 3 P) ^ n := by ring
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem hp_smul
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A : ℝ} {S : SmoothCcTensor g r s}
@@ -4166,7 +4166,7 @@ private theorem hp_raise
   exact mul_le_mul_of_nonneg_left
     (pow_le_pow_right₀ hbase hnm) hS.1
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem hp_reindex
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A : ℝ} {S : SmoothCcTensor g r s}
@@ -6062,7 +6062,7 @@ private theorem dagAct_h2_rf
     hp_app_of (I := I) (M := M) g P C hC (happ _ _) hd hPgrad
   simpa only [K, mul_one, Nat.reduceAdd, H2Poly] using hout.2
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem domperm_l2_sq
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g 0 s) (i : ℕ) :

@@ -78,7 +78,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq
     (fun y d => by
       rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) i x
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2) (k : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (2 + k) x

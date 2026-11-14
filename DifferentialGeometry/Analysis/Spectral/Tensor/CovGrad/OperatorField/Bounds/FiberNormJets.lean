@@ -749,7 +749,7 @@ lemma exists_iteratedCovGrad_slotExtend_rsDomDomCongr
         (covGrad_slotExtend_toSection_rsDomDomCongr (I := I) (M := M) g r (s + i)
           (iteratedCovGrad (I := I) g r s i Φ) x)
 
-omit [SigmaCompactSpace M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [CompleteSpace E] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g (r + 1) ((s + 1) + i) x
@@ -777,7 +777,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
 theorem operatorFieldApplicationGdiag_nonneg (j : ℕ) : 0 ≤ diagonalGridGrowthFactor (E := E) j := by
   rw [diagonalGridGrowthFactor]; positivity
 
-omit [SigmaCompactSpace M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [CompleteSpace E] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_le (g : SmoothRiemannianMetric I M) :
     ∀ (j a b : ℕ) (Φ : SmoothCcTensor g a b) (W : SmoothCcTensor g 0 a) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g 0 (b + j) x
@@ -1136,7 +1136,7 @@ lemma operatorFieldApplicationLeibnizPsi_succ_succ_eq (g : SmoothRiemannianMetri
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))) from rfl]
   rw [castCcTensorRank, castCcTensorSourceRank]
 
-omit [SigmaCompactSpace M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [CompleteSpace E] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_window_le (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : SmoothCcTensor g b c) :
     ∀ (i k m : ℕ), k ≤ i → ∀ x : M,
@@ -1651,7 +1651,7 @@ theorem riemannianFiberNormSq_operatorFieldComposition_operatorFieldApplicationL
     (show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x)
     (show Tensor0SSpace p I x →L[ℝ] Tensor0SSpace (b + i) I x from U.toSection x)
 
-omit [SigmaCompactSpace M] [CompleteSpace E] in
+omit [SigmaCompactSpace M] [CompleteSpace E] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (g : SmoothRiemannianMetric I M) :
     ∀ (j p a b : ℕ) (Φ : SmoothCcTensor g a b) (W : SmoothCcTensor g p a) (x : M),

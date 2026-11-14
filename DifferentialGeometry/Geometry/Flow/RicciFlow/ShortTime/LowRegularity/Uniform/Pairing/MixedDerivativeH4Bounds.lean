@@ -102,7 +102,7 @@ private theorem fiber_app_app_le
       (Real.sqrt_nonneg _))] using hsqrt
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iteratedCovGrad_comp_normSq_eq
     (g : SmoothRiemannianMetric I M) (r s l m : ℕ)
     (S : SmoothCcTensor g r s) :

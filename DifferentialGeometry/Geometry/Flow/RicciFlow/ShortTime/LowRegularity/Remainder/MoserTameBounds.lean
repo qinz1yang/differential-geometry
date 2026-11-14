@@ -107,7 +107,7 @@ theorem HasMoserTameBounds.const (g : SmoothRiemannianMetric I M) {r c : ℕ}
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem HasMoserTameBounds.add {g : SmoothRiemannianMetric I M} {r c : ℕ}
     {T : SmoothCcTensor g 0 2} {A B : ℕ → ℝ} {S U : ℝ}
     {X Y : SmoothCcTensor g r c}
@@ -129,7 +129,7 @@ theorem HasMoserTameBounds.add {g : SmoothRiemannianMetric I M} {r c : ℕ}
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem HasMoserTameBounds.sub {g : SmoothRiemannianMetric I M} {r c : ℕ}
     {T : SmoothCcTensor g 0 2} {A B : ℕ → ℝ} {S U : ℝ}
     {X Y : SmoothCcTensor g r c}
@@ -153,7 +153,7 @@ omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem HasMoserTameBounds.smul {g : SmoothRiemannianMetric I M} {r c : ℕ}
     {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S : ℝ} {X : SmoothCcTensor g r c}
     (a : ℝ) (h : HasMoserTameBounds (I := I) (M := M) g T A S X) :
@@ -352,7 +352,7 @@ theorem HasMoserTameBounds.of_pointwise_and_jet_bounds
       _ = (∑ i ∈ Finset.range (n + 1), Cj i) * A n *
           (1 + covariantJetNormSq (I := I) (M := M) g n T) := by ring
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem HasMoserTameBounds.reindexContravariantSlots
     {g : SmoothRiemannianMetric I M} {r c : ℕ}
     {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S : ℝ} {R : SmoothCcTensor g r c}
@@ -434,7 +434,7 @@ theorem HasMoserTameBounds.reference {g : SmoothRiemannianMetric I M}
   linarith
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem riemannianFiberNormSq_ccTensor02Symm_le (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
@@ -1005,7 +1005,7 @@ private lemma convexPerturbation_zero (g : SmoothRiemannianMetric I M)
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem metricPerturbationPath_isControlledMetricPerturbation
     (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) {δ₀ δ : ℝ} (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ δ₀)

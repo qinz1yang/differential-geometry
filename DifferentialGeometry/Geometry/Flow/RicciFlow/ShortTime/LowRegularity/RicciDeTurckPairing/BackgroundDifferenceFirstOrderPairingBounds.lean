@@ -46,7 +46,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem covariantJetNormSq_zero'
     (g : SmoothRiemannianMetric I M) {r s m : ℕ} :
     covariantJetNormSq (I := I) (M := M) g m
@@ -1908,7 +1908,7 @@ theorem deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_eq
   rw [← domDomCongrSection_sub, ← covGrad_sub]
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDifference_sub
     (g g_bg gT gU : SmoothRiemannianMetric I M) :
     (deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g gT g_bg -
@@ -2197,7 +2197,7 @@ private theorem ccTensor02SymmCovGrad3_sub
     ccTensor02Symm_sub, covGrad_sub]
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem koszulCovecCc_sub
     (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2) :
     koszulCovecCc (I := I) g (T - U) =

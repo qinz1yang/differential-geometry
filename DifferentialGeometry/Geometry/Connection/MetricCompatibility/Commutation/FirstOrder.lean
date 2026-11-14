@@ -104,7 +104,7 @@ lemma curriedSection_unitGradFieldCovariantTensor_apply
   exact covDeriv_unit_eval_eq (I := I) (M := M) g s S.toSection x w
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 lemma curriedSection_unitGradFieldCovariantTensor_eq_covApply_abstract
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (Z : Π b : M, TangentSpace I b) :
@@ -175,7 +175,7 @@ lemma contMDiff_unitEvalSection (g : SmoothRiemannianMetric I M) (s : ℕ)
     (E₁ := fun z : M => Tensor0SSpace 0 I z) (E₂ := fun z : M => Tensor0SSpace s I z)
     (F₁ := Tensor0SModel 0 ℝ E) (F₂ := Tensor0SModel s ℝ E) hϕ hv
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 lemma covGrad_covDeriv_leadingSlot_eq_abstractHess
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {Y Z : Π b : M, TangentSpace I b}

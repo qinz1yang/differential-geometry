@@ -60,7 +60,7 @@ private lemma tensorL2Inner_covGrad_self_eq_dirichlet
   exact (tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad
     (I := I) (M := M) g r s S S x).symm
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma covGrad_l2NormSq_le_h1NormSq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) :
@@ -84,7 +84,7 @@ private lemma covGrad_l2NormSq_le_h1NormSq
     tensorL2Inner_nonneg (I := I) (M := M) g r s S.toCcTensor.toFun
   linarith
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma covGrad_l2Norm_le_h1Norm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) :

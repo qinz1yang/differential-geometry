@@ -443,7 +443,7 @@ private theorem ptSelf (g : SmoothRiemannianMetric I M) (p : ℕ) :
       DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
         (I := I) g p := rfl
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem ptDiag (gBase g : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ) (p : ℕ) :
     (∑ j ∈ Finset.range 3,
@@ -495,7 +495,7 @@ private theorem iteratedCovGradNormSq_add_le (g : SmoothRiemannianMetric I M) {r
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem jetAbs (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A B : SmoothCcTensor g r s) {d b : ℝ}
     (hd : (∑ j ∈ Finset.range 3,

@@ -29,6 +29,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [BoundarylessManifold I M] in
 lemma covGrad_l2Inner_self_eq_neg_rawConnLap_inner_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1 + 1)
@@ -43,6 +44,7 @@ lemma covGrad_l2Inner_self_eq_neg_rawConnLap_inner_covariantTensor
   have h : CompactSpace M := inferInstance
   exact covGrad_l2Inner_self_eq_neg_rawTensorConnLap_inner_rs (I := I) (M := M) g 0 s S
 
+omit [BoundarylessManifold I M] in
 lemma covGrad_rawConnLap_l2Inner_covGrad_eq_neg_normSq_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1)
@@ -54,6 +56,7 @@ lemma covGrad_rawConnLap_l2Inner_covGrad_eq_neg_normSq_covariantTensor
   have h : CompactSpace M := inferInstance
   exact covGrad_rawTensorConnLap_l2Inner_covGrad_eq_neg_normSq_rs (I := I) (M := M) g 0 s S
 
+omit [BoundarylessManifold I M] in
 lemma rawConnLap_l2Inner_covGrad_split_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1)

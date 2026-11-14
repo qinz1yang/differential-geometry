@@ -3906,7 +3906,7 @@ private lemma diagonalProductGrid_smul_le (g₀ : SmoothRiemannianMetric I M)
 
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization in
 open DifferentialGeometry.Integral.Measure in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma phiTot_jet_bound_of_coefficient_bounds
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) (Cth Cr : ℝ)
     (hth : ‖iteratedCovGrad (I := I) g₀ 4 2 i

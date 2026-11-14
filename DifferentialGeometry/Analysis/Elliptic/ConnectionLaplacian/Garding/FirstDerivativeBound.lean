@@ -55,6 +55,7 @@ lemma tensorL2Inner_covGrad_self_eq_neg_rawConnLap_inner
   tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_covariantTensor
     (I := I) (M := M) g 2 T T
 
+omit [BoundarylessManifold I M] in
 theorem covGrad_l2NormSq_le_rawConnLap_mul_self
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     tensorL2Norm (I := I) (M := M) g 0 (2 + 1)
@@ -82,6 +83,7 @@ theorem covGrad_l2NormSq_le_rawConnLap_mul_self
     SmoothCcTensor.norm_def] at h
   exact h
 
+omit [BoundarylessManifold I M] in
 theorem covGrad_l2Norm_le_geomMean
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     tensorL2Norm (I := I) (M := M) g 0 (2 + 1)

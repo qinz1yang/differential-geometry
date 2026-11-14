@@ -344,7 +344,7 @@ lemma covGrad_covDeriv_innerSlot_secondOrder_eq_abstract
   rw [cov_toFun_sub nab h1 h2]
   simp only [sub_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 lemma curry_covApply_unitGradFieldCovariantTensor_eq_abstractHess
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {B w : Π b : M, TangentSpace I b}

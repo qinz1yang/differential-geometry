@@ -205,7 +205,7 @@ theorem homTensorRSFieldApply_swap_involutive (g : SmoothRiemannianMetric I M) (
   funext k
   rw [Equiv.swap_apply_self]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem homTensorRSFieldApply_swap_l2Inner_hop (g : SmoothRiemannianMetric I M) (t : ℕ)
     (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
     (hF : ∀ (x : M) (T : TensorRSSpace 0 (t + 2) I x) (D : Tensor0SSpace 0 I x)

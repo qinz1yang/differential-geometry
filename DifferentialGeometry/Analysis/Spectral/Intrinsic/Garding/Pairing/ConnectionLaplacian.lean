@@ -117,7 +117,7 @@ theorem oneMinusConnLapSmoothIter_oneMinusConnLapSmooth_comm
   | succ p ih =>
     rw [oneMinusConnLapSmoothIter_succ, ih, oneMinusConnLapSmoothIter_succ]
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmoothIter_l2Inner_selfAdjoint
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (n : ℕ)
     (T v : SmoothCcTensor g r s) :
@@ -161,7 +161,7 @@ theorem oneMinusConnLapSmoothIter_l2Inner_sym_split
   rw [oneMinusConnLapSmoothIter_l2Inner_selfAdjoint (I := I) (M := M) g r s a
     (oneMinusConnLapSmoothIter (I := I) g r s b A) B]
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmoothIter_l2Inner_eq_add_sum_covGrad
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (n : ℕ)
     (A B : SmoothCcTensor g r s) :
@@ -248,7 +248,7 @@ theorem connLapIter_one (g : SmoothRiemannianMetric I M) (r s : ℕ)
   rw [oneMinusConnLapSmoothIter_succ, oneMinusConnLapSmoothIter_zero]
 
 omit [SigmaCompactSpace M] in
-omit [CompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covGrad_iterL (g : SmoothRiemannianMetric I M) (s j : ℕ) :
     ∀ S : SmoothCcTensor g 0 s,
       covGrad (I := I) (M := M) g 0 s

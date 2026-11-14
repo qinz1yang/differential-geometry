@@ -47,7 +47,7 @@ lemma chartCoeff_eq_repr_trivToE (α : M)
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem chartCoeff_deTurckVF_eq_chartDeTurckVFComp
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
     (k : Fin (Module.finrank ℝ E)) {x : M}
@@ -87,7 +87,7 @@ theorem chartCoeff_deTurckVF_eq_chartDeTurckVFComp
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem chartCoeffOnE_deTurckVF_eqOn_goodSet_image
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
     (k : Fin (Module.finrank ℝ E)) :

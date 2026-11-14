@@ -578,7 +578,7 @@ theorem harmonicMapFlowMass_self
     harmonicMapFlowMass (I := I) (M := M) q q S T =
       tensorL2Inner (I := I) (M := M) q 0 1 S.toFun T.toFun := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem harmonicMapFlowH1_self
     (q : SmoothRiemannianMetric I M) (S T : SmoothCcTensor q 0 1) :
     harmonicMapFlowMass (I := I) (M := M) q q S T +
@@ -1240,6 +1240,7 @@ omit [BoundarylessManifold I M] in
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 private lemma hmf_dense
     (q : SmoothRiemannianMetric I M) :
     DenseRange (smoothToTensorH1Compl (I := I) (M := M) q 0 1) :=

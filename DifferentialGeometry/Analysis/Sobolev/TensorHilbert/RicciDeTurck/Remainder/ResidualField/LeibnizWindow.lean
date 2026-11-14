@@ -351,7 +351,7 @@ private lemma covGrad_slotExtend (g : SmoothRiemannianMetric I M) (r s : ℕ)
     rsDomDomCongrSection_toSection]
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma exists_iteratedCovGrad_ricciContractionRemainderArgument_eq (g₀ : SmoothRiemannianMetric I M)
     (V : SmoothCcTensor g₀ 0 4) (i : ℕ) :
     ∃ τ : Equiv.Perm (Fin (((4 + i) + 1) + 1)),

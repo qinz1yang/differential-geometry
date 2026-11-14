@@ -463,7 +463,7 @@ private lemma connectionDifference_metricPerturbationPath_inner_koszul
   rw [← hUM X Y Z, ← hUM Y X Z, ← hUM Z X Y]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem connectionDifference_metricPerturbationPath_eq_smul_sharp
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)

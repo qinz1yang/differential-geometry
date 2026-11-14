@@ -659,7 +659,7 @@ theorem decompositionKernelContractionField_zero_weight (g₀ g₁ : SmoothRiema
     decompositionKernelContractionField_zero_argument]
 
 omit [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem decompositionKernelContractionField_self (g₀ : SmoothRiemannianMetric I M)
     (σ₁ σ₂ σ₃ σ₄ : Equiv.Perm (Fin 4)) :
     decompositionKernelContractionField (I := I) (M := M) g₀ g₀

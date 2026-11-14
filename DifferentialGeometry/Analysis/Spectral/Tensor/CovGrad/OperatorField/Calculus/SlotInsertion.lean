@@ -321,7 +321,7 @@ lemma homTensorRSFieldApply_idHomTensorRSField (g : SmoothRiemannianMetric I M) 
   rw [homTensorRSFieldApply_toSection, idHomTensorRSField_apply, ContinuousLinearMap.id_apply]
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iteratedCovGrad_slotInsertEndoCc_expansion (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞ (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
     (k : ℕ) :

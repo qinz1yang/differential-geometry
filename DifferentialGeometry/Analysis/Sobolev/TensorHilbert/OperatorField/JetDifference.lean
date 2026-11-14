@@ -39,7 +39,7 @@ theorem operatorFieldComposition_sub
     (fun Φ W₁ W₂ => ccOperatorFieldComp_sub_right (I := I) (M := M) g a b c Φ W₁ W₂)
     Φ₁ Φ₂ W₁ W₂
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem covariantJetNormSq_operatorFieldComposition_sub_le
     (g : SmoothRiemannianMetric I M) (m a b c : ℕ)
     (C Xd YT XU Yd : ℝ) (hC : 0 ≤ C)

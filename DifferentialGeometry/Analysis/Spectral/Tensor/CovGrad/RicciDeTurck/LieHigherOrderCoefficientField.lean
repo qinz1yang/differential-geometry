@@ -797,7 +797,7 @@ private noncomputable def dLieFlatPack (g₀ : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem dLieFlatCovGradVal_eval (g₀ : SmoothRiemannianMetric I M)
     (V : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M)
     (z t : TangentSpace I x) :
@@ -1240,7 +1240,7 @@ private theorem dLieCorrectionC_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I 
     (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (w 3) (w 0))]
   exact congrArg _ (hupd _).symm
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
     (w0 w1 w2 w3 : TangentSpace I x) :
     Tensor0SBundle.Tensor0SSpace.eval

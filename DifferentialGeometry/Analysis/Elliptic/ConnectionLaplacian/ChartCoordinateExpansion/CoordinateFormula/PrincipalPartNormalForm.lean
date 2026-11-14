@@ -849,7 +849,7 @@ private lemma rawConnLap_chartα_minus_invGramPrincipalSum_smooth_coeff_form
     (I := I) (M := M) g r s α T₀ Idx Jdx hb]
   exact hEq T₀ hb
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private lemma rawConnLap_chartα_firstOrder_remainder_smooth_coeff_form
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -985,7 +985,7 @@ private lemma rawConnLap_chartα_firstOrder_remainder_smooth_coeff_form
   rw [hReduce]
   exact hDiff T₀ hb
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem exists_connLaplacian_chartComponent_sub_invGramPrincipal_eq_smoothCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
