@@ -31,7 +31,7 @@ open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
 open DifferentialGeometry.Analysis.Spectral
   (operatorFieldApply ccTensorToHs ccToHs_norm_mono covsum_hs_three
     deTurckMetricPrincipalDefectTotal h3CovsumC h3CovsumC_nonneg hs2_fiber_sq_action
-    hs2FibreActionC hs2FibreAct_nonneg hsJet_le hs_le_jet norm_ccHs_eq_smoothHs oneMinusConnLapSmooth
+    hs2FibreActionC hs2FibreAct_nonneg iteratedCovGrad_sum_le_spectralNorm spectralNorm_le_iteratedCovGrad_sum norm_ccHs_eq_smoothHs oneMinusConnLapSmooth
     oneMinusConnLapSmoothIter metricPrincipalDefectCurvCoeff smoothCcToTensorHs
     smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap smoothCcToTensorHs_coeff
     tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter

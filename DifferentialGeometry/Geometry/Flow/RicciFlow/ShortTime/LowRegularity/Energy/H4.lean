@@ -22,7 +22,7 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
 open DifferentialGeometry.Analysis.Spectral
-  (cc_partial_le_norm smoothCcTensorBilinForm_ccTensor02Symm_symm eigenIdxFinset galerkinEnergy hs_le_jet
+  (cc_partial_le_norm smoothCcTensorBilinForm_ccTensor02Symm_symm eigenIdxFinset galerkinEnergy spectralNorm_le_iteratedCovGrad_sum
     iteratedCovGrad_add smoothCcToTensorHs)
 open DifferentialGeometry.Analysis.Parabolic (zero_mem_lowerState)
 

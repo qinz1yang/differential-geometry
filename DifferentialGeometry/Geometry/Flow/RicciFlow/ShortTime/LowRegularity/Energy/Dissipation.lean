@@ -23,7 +23,7 @@ open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
 open DifferentialGeometry.Analysis.Spectral
   (ccTensorToHs ccTensorToHs_add deTurckSmoothRemainder
-    hsJet_le hs_le_jet)
+    spectralNorm_le_iteratedCovGrad_sum)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

@@ -206,7 +206,6 @@ private lemma connectionDifferenceLowOrderOperator_eq_comparison
         (I := I) (M := M) g₀ g₁ := by
   rw [DifferentialGeometry.Geometry.Comparison.connectionDifferenceLowOrderOperator]
   rw [connectionDifferenceLowOrderOperator_eq_permCoeff_comp_slotInsertEndoCc]
-  rfl
 
 private theorem clAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
