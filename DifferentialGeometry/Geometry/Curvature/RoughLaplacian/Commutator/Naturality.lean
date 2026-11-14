@@ -43,6 +43,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 lemma contMDiff_covApply_unitGradField
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X : Π b : M, TangentSpace I b}
@@ -63,6 +64,7 @@ lemma contMDiff_covApply_unitGradField
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 lemma contMDiff_curried_covApply_unitGradField
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X : Π b : M, TangentSpace I b}
@@ -79,6 +81,7 @@ lemma contMDiff_curried_covApply_unitGradField
     (contMDiff_covApply_unitGradField (I := I) (M := M) g T₀ hX)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma curriedSection_covApply_unitGradField_eq
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X Y : Π b : M, TangentSpace I b}
@@ -106,6 +109,7 @@ lemma curriedSection_covApply_unitGradField_eq
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 lemma curry_abstract_covDeriv_covApply_unitGrad_unfold
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X Vfield Y : Π b : M, TangentSpace I b} {x : M}
@@ -136,6 +140,7 @@ lemma curry_abstract_covDeriv_covApply_unitGrad_unfold
     ((hY x).mdifferentiableAt (by simp))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma curry_abstract_covDeriv_covApply_unitGrad_unfold_inner
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X Vfield Y : Π b : M, TangentSpace I b} {x : M}

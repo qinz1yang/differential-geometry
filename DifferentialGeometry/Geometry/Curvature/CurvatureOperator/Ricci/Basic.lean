@@ -486,6 +486,7 @@ private lemma metric_compat_two
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] in
 theorem riemannSec_metric_skew
     (g : SmoothRiemannianMetric I M)
     {X Y Z W : Π b : M, TangentSpace I b} {x : M}

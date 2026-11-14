@@ -285,6 +285,7 @@ theorem exists_curvatureGradContractionSection_homTensorRSFieldApply (g : Smooth
     (fun W₁ W₂ x hW => curvatureGradContractionSection_value_local (I := I) (M := M) g s W₁ W₂ x hW)
 
 omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma pointwiseTensorCurv_toSection_add
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S₁ S₂ : SmoothCcTensor g 0 s) (x : M) :
     (pointwiseTensorCurv (I := I) (M := M) g s (S₁ + S₂)).toSection x =
@@ -343,6 +344,7 @@ lemma pointwiseTensorCurv_toSection_add
   abel
 
 omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma pointwiseTensorCurv_toSection_smul
     (g : SmoothRiemannianMetric I M) (s : ℕ) (c : ℝ) (S : SmoothCcTensor g 0 s) (x : M) :
     (pointwiseTensorCurv (I := I) (M := M) g s (c • S)).toSection x =

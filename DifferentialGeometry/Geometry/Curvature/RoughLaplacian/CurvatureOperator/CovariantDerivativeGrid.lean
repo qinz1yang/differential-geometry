@@ -91,6 +91,7 @@ private theorem covGrad_heq_congr_tw (g : SmoothRiemannianMetric I M) {a b : ℕ
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem iteratedCovGrad_covGrad_comm_heq_tw (g : SmoothRiemannianMetric I M)
     (s q : ℕ) (X : SmoothCcTensor g 0 s) :
     HEq (iteratedCovGrad g 0 (s + 1) q (covGrad (I := I) (M := M) g 0 s X))

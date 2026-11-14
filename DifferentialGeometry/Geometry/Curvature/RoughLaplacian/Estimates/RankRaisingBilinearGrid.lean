@@ -47,6 +47,7 @@ theorem covGrad_heq_congr_dbRS (g : SmoothRiemannianMetric I M) (c : ℕ) {a b :
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem iteratedCovGrad_covGrad_comm_heq_dbRS (g : SmoothRiemannianMetric I M) (c s m : ℕ)
     (X : SmoothCcTensor g c s) :
     HEq (iteratedCovGrad g c (s + 1) m (covGrad g c s X))
@@ -70,6 +71,7 @@ theorem riemannianFiberNormSq_toSection_heq_congr (g : SmoothRiemannianMetric I 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_of_contravariant_rank (g : SmoothRiemannianMetric I M)
     (c s m : ℕ) (W : SmoothCcTensor g c s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g c ((s + 1) + m) x

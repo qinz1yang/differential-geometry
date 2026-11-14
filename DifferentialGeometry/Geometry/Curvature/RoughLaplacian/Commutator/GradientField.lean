@@ -58,6 +58,7 @@ lemma covGrad_contMDiff_totalSpaceMk
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 lemma rawTensorConnLap_covGrad_eq_frame_trace
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     rawTensorConnLap (I := I) g 0 3
@@ -243,6 +244,7 @@ noncomputable def covApplyCovGradSection
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 @[simp] lemma covApplyCovGradSection_apply
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X : Π b : M, TangentSpace I b}
@@ -271,6 +273,7 @@ omit [I.Boundaryless] in
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 lemma tensorSecondCovDeriv_covGrad_unit_eval_two
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {B : Π b : M, TangentSpace I b}
@@ -406,6 +409,7 @@ lemma contMDiff_unitGradFieldCovariantTensor (g : SmoothRiemannianMetric I M) (s
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 lemma contMDiff_curried_unitGradFieldCovariantTensor (g : SmoothRiemannianMetric I M) (s : ℕ)
     (S : SmoothCcTensor g 0 s) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel s ℝ E)) ∞
@@ -459,6 +463,7 @@ noncomputable def covApplyCovGradSectionCovariantTensor
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 @[simp] lemma covApplyCovGradSectionCovariantTensor_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {X : Π b : M, TangentSpace I b}
@@ -488,6 +493,7 @@ lemma covApply_unit_eval_eq
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 lemma tensorSecondCovDeriv_covGrad_unit_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {B : Π b : M, TangentSpace I b}

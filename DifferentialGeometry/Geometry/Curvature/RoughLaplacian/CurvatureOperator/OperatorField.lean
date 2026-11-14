@@ -522,6 +522,7 @@ private theorem pureRGenuineDiffOp_pointwise_linear_local
               pureRGenuineEndoFib (I := I) (M := M) g m W₂ x from rfl,
           pureRGenuineEndoFib_local_of_perturbation (I := I) (M := M) g m W₁ W₂ x hx]
 
+omit [I.Boundaryless] in
 theorem exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (g : SmoothRiemannianMetric I M) :
     ∃ Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0),
       ∀ (r : ℕ) (W : SmoothCcTensor g 0 r),

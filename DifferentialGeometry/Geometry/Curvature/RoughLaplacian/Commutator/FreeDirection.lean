@@ -65,6 +65,7 @@ lemma covGrad_rawConnLap_unit_eval_curry
   exact this
 
 omit [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 lemma rawConnLapSection_eq_frame_trace_secondCovDeriv_section
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     (rawTensorConnLapSmooth g 0 2 T₀).toSection x =
@@ -112,6 +113,7 @@ lemma frame_trace_third_eq_swap_unit
   rw [hswap, add_apply, sum_apply]
 
 omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma curry_unitGradAbstractRoughLap_along
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) :

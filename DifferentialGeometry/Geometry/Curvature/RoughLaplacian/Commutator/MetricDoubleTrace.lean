@@ -267,6 +267,7 @@ lemma metricDoubleTraceField_apply (g : SmoothRiemannianMetric I M) (r t : ℕ) 
         metricDoubleTraceField (I := I) (M := M) (E := E) g r t x) =
       metricDoubleTraceFib (I := I) (M := M) g r t x := rfl
 
+omit [BoundarylessManifold I M] in
 theorem roughLap_eq_metricDoubleTrace (g : SmoothRiemannianMetric I M) (r t : ℕ)
     (W : SmoothCcTensor g r t) :
     rawTensorConnLapSmooth (I := I) g r t W =

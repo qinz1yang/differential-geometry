@@ -35,6 +35,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_movingFrameRemainder_eq_zero_of_pointwise_divergence
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (Gcurv GcurvDeriv : SmoothCcTensor g 0 (s + 1))
@@ -51,6 +52,7 @@ theorem tensorL2Inner_movingFrameRemainder_eq_zero_of_pointwise_divergence
     (pointwiseTensorCurv (I := I) (M := M) g s S - Gcurv - GcurvDeriv)
     (covGrad (I := I) (M := M) g 0 s S) X hdiv
 
+omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_genuineFields_covGrad_eq_pointwiseTensorCurv_of_pointwise_divergence
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (Gcurv GcurvDeriv : SmoothCcTensor g 0 (s + 1))
@@ -92,6 +94,7 @@ theorem tensorL2Inner_genuineFields_covGrad_eq_pointwiseTensorCurv_of_pointwise_
   rw [hnull] at hsplit
   linarith [hsplit]
 
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorL2Inner_genuineFields_covGrad_eq_pointwiseTensorCurv_of_movingFrameRemainder_nullity
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (Gcurv GcurvDeriv : SmoothCcTensor g 0 (s + 1))

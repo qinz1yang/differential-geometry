@@ -1770,6 +1770,7 @@ private theorem frameNablaCap_of
   rw [hsum_eq]
   exact frameSum_sq_le (I := I) (M := M) g x C1 hC1 u F hF_len
 omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma covDeriv_dir_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (w : TangentSpace I x) {Kbase : ℝ} (hw : g.inner x w w ≤ Kbase) :
@@ -1816,6 +1817,7 @@ private lemma riemannianFiberNormSq_finSum_le
       ring
 
 omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma covDeriv_sum_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     {n : ℕ} (w : Fin n → TangentSpace I x) {Kbase : ℝ}

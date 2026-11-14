@@ -442,6 +442,7 @@ theorem nablaTensor0SCurv_zero_eq_zero
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma tensor0S_curry_nablaTensor0SCurv_succ_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -543,6 +544,7 @@ lemma tensor0S_curry_nablaTensor0SCurv_succ_eq
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem nablaTensor0SCurv_succ_consEval
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -596,6 +598,7 @@ theorem nablaTensor0SCurv_succ_consEval
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem nablaTensor0SCurv_apply_eval
     (g : SmoothRiemannianMetric I M) (t : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -748,6 +751,7 @@ theorem nablaTensorCurv_frame_trace_eq_nablaRicci
     smoothExtensionTangent_contMDiff (I := I) x w
   exact (nablaRicci_eq_frame_trace_nablaCurvSec (I := I) g hX hV hext).symm
 
+omit [BoundarylessManifold I M] in
 theorem frame_sum_nablaTensor0SCurv_baseSlot_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -843,6 +847,7 @@ theorem nablaCurvSec_diag_frame_trace_eq_nablaRicci_sub
   rw [hterm2, hterm3]
   ring
 
+omit [BoundarylessManifold I M] in
 theorem frame_sum_nablaTensor0SCurv_diag_baseSlot_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)

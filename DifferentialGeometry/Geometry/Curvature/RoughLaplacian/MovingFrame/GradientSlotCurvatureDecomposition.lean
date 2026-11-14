@@ -82,6 +82,7 @@ theorem gradSlotCurv_toModel_eq_baseSlot_sum
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem gradSlotCurv_toModel_eq_leading_add_tail
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (X W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -139,6 +140,7 @@ theorem ricEndoRaisedFib_inner_eq_frame_trace
   exact htrace.symm
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem ricTraceSection_apply_leadingSlot
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (x : M) (v0 : TangentSpace I x) (vs : Fin s → TangentSpace I x) :

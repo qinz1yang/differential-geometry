@@ -78,6 +78,7 @@ lemma rawConnLap_covGrad_curry_eq_abstractRoughLap_curry
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 lemma covApply_unit_eval_eq_two
     (g : SmoothRiemannianMetric I M)
     (σ : Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun y : M => TensorRSSpace 0 2 I y)⟯)
@@ -105,6 +106,7 @@ noncomputable def covApplyT₀Section
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 @[simp] lemma covApplyT₀Section_apply
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X : Π b : M, TangentSpace I b} (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X)) (y : M) :
@@ -126,6 +128,7 @@ noncomputable def covApplyBcovApplyT₀Section
         T₀.toSection.contMDiff hW) hB)
 
 omit [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 lemma frameTraceSummand_unit_eq_abstract
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x) (i : Fin (Module.finrank ℝ E)) :
@@ -173,6 +176,7 @@ lemma frameTraceSummand_unit_eq_abstract
   exact covDeriv_unit_eval_eq_two (I := I) (M := M) g τ x (B x)
 
 omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covGradRoughLapCurv_curry_eq_of_slot0Matching
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (x : M) (w : TangentSpace I x)

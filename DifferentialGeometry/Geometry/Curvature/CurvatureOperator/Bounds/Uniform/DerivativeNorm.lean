@@ -141,6 +141,7 @@ private lemma nablaBaseSlotCurv_chartBasisVec_alpha_value
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma nablaBaseSlotCurv_zero_left
     (g : SmoothRiemannianMetric I M)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (u : TangentSpace I x) :
@@ -152,6 +153,7 @@ private lemma nablaBaseSlotCurv_zero_left
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma nablaBaseSlotCurv_zero_Z
     (g : SmoothRiemannianMetric I M)
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (u : TangentSpace I x) :
@@ -164,6 +166,7 @@ private lemma nablaBaseSlotCurv_zero_Z
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma nablaBaseSlotCurv_finsetSum_left
     (g : SmoothRiemannianMetric I M) {ι : Type*} (t : Finset ι)
     (X : ι → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -179,6 +182,7 @@ private lemma nablaBaseSlotCurv_finsetSum_left
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma nablaBaseSlotCurv_finsetSum_right
     (g : SmoothRiemannianMetric I M) {ι : Type*} (t : Finset ι)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -199,6 +203,7 @@ private lemma nablaBaseSlotCurv_finsetSum_right
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma nablaBaseSlotCurv_smul_Z
     (g : SmoothRiemannianMetric I M) (c : ℝ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (u : TangentSpace I x) :
@@ -210,6 +215,7 @@ private lemma nablaBaseSlotCurv_smul_Z
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma nablaBaseSlotCurv_finsetSum_Z
     (g : SmoothRiemannianMetric I M) {ι : Type*} (t : Finset ι)
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)

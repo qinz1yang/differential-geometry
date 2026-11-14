@@ -258,6 +258,7 @@ private def covApplyCovGradCc (g : SmoothRiemannianMetric I M) (s : ℕ)
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma covApply_covApplyCovGradCc_slot_read
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {V X : Π b : M, TangentSpace I b}
@@ -347,6 +348,7 @@ private lemma covApply_covApplyCovGradCc_slot_read
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma covApplyCovGradCc_connection_slot_read
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {V X : Π b : M, TangentSpace I b}
@@ -443,6 +445,7 @@ private lemma riemannOp_self_eq_connection_covApply
   rw [riemannSec_def, hbrx, map_sub]
 
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_expansion
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {V X : Π b : M, TangentSpace I b}

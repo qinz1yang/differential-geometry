@@ -75,6 +75,7 @@ theorem pointwiseTensorCurv_toSection_eq_sub
 
 omit [CompactSpace M] in
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_gradTensor_toSection_eq_frame_trace_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
@@ -170,6 +171,7 @@ theorem abs_pointwiseTensorCurvPairing_le
   exact hcs
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem pointwiseTensorCurv_pairing_bound
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (K_R K_dR : ℝ)

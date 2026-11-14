@@ -117,6 +117,7 @@ noncomputable def genuineCurvPureRSubtracted
     SmoothCcTensor g 0 (s + 1) :=
   pointwiseTensorCurv (I := I) (M := M) g s S - genuineCurvatureOnlySection (I := I) (M := M) g s S
 
+omit [I.Boundaryless] in
 @[simp] lemma genuineCurvPureRSubtracted_toSection
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     (genuineCurvPureRSubtracted (I := I) (M := M) g s S).toSection =

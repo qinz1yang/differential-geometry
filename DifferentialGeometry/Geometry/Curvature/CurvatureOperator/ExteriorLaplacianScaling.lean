@@ -115,6 +115,7 @@ private theorem scaled_selfAdjoint_laplacian (c : ℝ) (hc : 0 < c) (g : SmoothR
     (D.exteriorPower 2) (C.exteriorPower 2) (hD.exteriorPower 2) (hC.exteriorPower 2)
     (exteriorPower_contMDiff D 2) hEC c⁻¹ A x
 
+omit [BoundarylessManifold I M] in
 private theorem metric_curvature_selfAdjoint_laplacian_scaled
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (ι κ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -180,6 +181,7 @@ private theorem metric_curvature_selfAdjoint_laplacian_scaled
   exact hscaled
 
 omit [∀ y, FiniteDimensional ℝ (V y)] in
+omit [BoundarylessManifold I M] in
 theorem traceNormalizedCurvatureSelfAdjoint_pullback_laplacian_scaleMetric
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (ι κ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
