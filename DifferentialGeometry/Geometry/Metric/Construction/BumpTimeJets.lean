@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
@@ -64,4 +64,4 @@ theorem exists_bump_metric_time_jets_of_tower
     exact hd.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => hmetric s x) (hmetric t x)
   | succ q => exact hCderiv (q + 1) t ht x
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric

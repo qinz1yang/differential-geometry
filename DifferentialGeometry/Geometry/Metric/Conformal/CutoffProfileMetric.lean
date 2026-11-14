@@ -13,7 +13,7 @@ open Bundle Manifold Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric
 
 def smoothCutoff (a r : ℝ) : ℝ := 1 - Real.smoothTransition (2 * r / a - 1)
 
@@ -86,14 +86,6 @@ theorem contMDiff_neg_log_on_positive_domain {δ : M → ℝ}
       hd.contMDiffAt
   exact hlog.neg
 
-def canonicalPositiveDomainMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    {δ : M → ℝ} (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
-    (U : TopologicalSpace.Opens M) (hU : ∀ x : M, x ∈ U ↔ 0 < δ x) :
-    SmoothRiemannianMetric 𝓘(ℝ, E) U :=
-  DifferentialGeometry.Geometry.Metric.conformalMetricOfContDiff (g.restrictOpen U)
-    (fun x : U => -Real.log (δ (x : M)))
-    (contMDiff_neg_log_on_positive_domain hδ U hU)
-
 end PositiveDomain
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric

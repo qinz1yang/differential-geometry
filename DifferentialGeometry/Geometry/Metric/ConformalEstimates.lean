@@ -12,7 +12,8 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Analysis
 
 theorem conformalRadius_lt_transitionEnd {z : ℝ} (hz : z < 0) :
@@ -127,4 +128,4 @@ theorem exists_conformal_collar {ε : ℝ} (hε : 0 < ε) :
       (hb.2.2.trans (mul_le_mul_of_nonneg_right hεs hb.1.le))
   · simpa only [zero_sub] using hnorm A hA.le hAd
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

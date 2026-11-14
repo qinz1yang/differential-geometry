@@ -33,13 +33,14 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 abbrev CompactDoublePatch.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDoublePatch.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDoublePatch.S3 := Metric.sphere (0 : CompactDoublePatch.E4) 1
@@ -215,4 +216,4 @@ theorem compactDoubleTruncationMetric_inner_exterior (north : CompactDoublePatch
       (compactDoubleMetric north R hR).inner p v w :=
   compactDoublePatchedMetric_inner_exterior north R hR _ _ p hp v w
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

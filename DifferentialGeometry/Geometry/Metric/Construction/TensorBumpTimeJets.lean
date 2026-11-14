@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Ra
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle
@@ -87,4 +87,4 @@ theorem exists_tensor_bump_time_tower (U : TopologicalSpace.Opens M) (r : ℕ)
     exact hBout q t x hx
   · exact hBderiv
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric

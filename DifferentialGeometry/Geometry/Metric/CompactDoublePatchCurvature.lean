@@ -14,7 +14,8 @@ open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundl
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 abbrev CompactDoublePatchCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDoublePatchCurvature.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev CompactDoublePatchCurvature.S3 := Metric.sphere (0 : CompactDoublePatchCurvature.E4) 1
@@ -78,4 +79,4 @@ theorem exists_uniform_bounds_iterCov_compactDoublePatchedMetric (A : ℕ → �
   · rw [normSq_iterCov_compactDoublePatchedMetric_exterior north R hR g hend k p hp]
     exact (hc north R hR k p).trans (le_max_right _ _)
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

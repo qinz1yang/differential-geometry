@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Bundle.Section.SectionBumpExtension
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
@@ -61,4 +61,4 @@ theorem exists_tensor_bump_extension (U : TopologicalSpace.Opens M) (r : ℕ)
   · intro x hx
     exact hBout x hx
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric

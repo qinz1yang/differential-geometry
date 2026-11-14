@@ -13,9 +13,7 @@ open Bundle Filter Manifold Set
 open scoped _root_.Topology ContDiff Manifold ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
-open CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 universe u
 
@@ -78,7 +76,7 @@ theorem inverse_mem_closedBall_of_metric_lower
     (y : M) (hy : y ∈ riemannianClosedBallOf (I := I) g (F p) r) :
     y ∈ F.target ∧ F.symm y ∈ riemannianClosedBallOf (I := I) h p R := by
   obtain ⟨x, hx, rfl⟩ :=
-    CanonicalNeighborhood.closedBall_subset_image_of_metric_lower
+    closedBall_subset_image_of_metric_lower
       h g F p hR hL hr hcpt hsource hlower hy
   refine ⟨F.map_source' (hsource hx), ?_⟩
   have hleft : F.symm (F x) = x := F.left_inv' (hsource hx)
@@ -154,6 +152,6 @@ theorem edistOf_symm_pair_le_of_metric_lower_on_compact_ball
 
 end Capture
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 end

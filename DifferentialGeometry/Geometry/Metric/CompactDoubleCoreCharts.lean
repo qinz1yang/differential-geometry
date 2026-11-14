@@ -26,6 +26,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 
 set_option autoImplicit false
 
@@ -34,7 +35,7 @@ noncomputable section
 open Set Manifold DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 abbrev CompactDoubleCoreCharts.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CompactDoubleCoreCharts.E4 := EuclideanSpace ℝ (Fin 4)
@@ -112,4 +113,4 @@ theorem compactDoubleCorePartialDiffeomorph_truncation_pullback
   exact compactDoubleTruncationMetric_cap_pullback_core
     north R hR g x hn.le v w
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

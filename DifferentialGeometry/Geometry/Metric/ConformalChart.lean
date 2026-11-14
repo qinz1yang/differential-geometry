@@ -21,7 +21,8 @@ open Bundle Set TopologicalSpace DifferentialGeometry DifferentialGeometry.Geome
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff InnerProductSpace Topology
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev ConformalChart.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ConformalChart.S2 := Metric.sphere (0 : ConformalChart.E3) 1
@@ -255,4 +256,4 @@ theorem conformalChart_linearIsometryEquiv (f : ConformalChart.E3 ≃ₗᵢ[ℝ]
       f (conformalChart q : ConformalChart.E3) :=
   (f.map_smul (conformalRadius q.2) (q.1 : ConformalChart.E3)).symm
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

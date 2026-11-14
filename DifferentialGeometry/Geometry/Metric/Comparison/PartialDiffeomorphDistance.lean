@@ -13,7 +13,7 @@ open Bundle Filter Manifold MeasureTheory Set
 open scoped _root_.Topology ContDiff Manifold ENNReal
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -163,7 +163,7 @@ theorem edistOf_map_le_of_metric_upper_on_buffered_ball
   exact edistOf_map_le_of_metric_upper_on_ball h g F x y hmargin hL
     (hball.trans hsource) (fun z hz => hupper z (hball hz)) hxy
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -209,7 +209,7 @@ theorem abs_edist_map_sub_le_of_metric_close
   have hdR : riemannianEDistOf gL O x < ENNReal.ofReal R := by
     rw [← ENNReal.ofReal_toReal hfin]
     exact (ENNReal.ofReal_lt_ofReal_iff hR0).mpr (lt_of_le_of_lt hD hDR')
-  have hU := DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+  have hU := Comparison.edistOf_map_le_of_metric_upper_on_ball
     gL h Φ O x hR0 (Real.sqrt_pos.mpr (by linarith : (0 : ℝ) < 1 + ε)) hsub
     (fun z hz v => by
       rw [Real.sq_sqrt (by linarith)]

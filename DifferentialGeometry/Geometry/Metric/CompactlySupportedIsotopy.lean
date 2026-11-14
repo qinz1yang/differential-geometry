@@ -12,7 +12,7 @@ noncomputable section
 open scoped Manifold ContDiff Topology ENNReal
 open Set Function Bundle Filter Metric
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential DifferentialGeometry.Geometry.Hyperbolic
 
@@ -113,4 +113,4 @@ theorem exists_compactly_supported_isotopy_of_ck_close_in_open_hyperbolic (Hm : 
       Hm.metric hE A hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk
 
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Metric
