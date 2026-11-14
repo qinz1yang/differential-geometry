@@ -8303,6 +8303,7 @@ public import DifferentialGeometry.Geometry.Comparison.CradleSmallHinges
 public import DifferentialGeometry.Geometry.Comparison.CrossAngleArithmetic
 public import DifferentialGeometry.Geometry.Comparison.CrossingLineCoordinates
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRadius
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
 public import DifferentialGeometry.Geometry.Comparison.DenseAngularFrames
 public import DifferentialGeometry.Geometry.Comparison.DenseEuclideanTangents
@@ -8774,6 +8775,7 @@ public import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
 public import DifferentialGeometry.Geometry.Comparison.RankExclusionLower
 public import DifferentialGeometry.Geometry.Comparison.RankOneComparison
 public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
+public import DifferentialGeometry.Geometry.Comparison.RayAngle
 public import DifferentialGeometry.Geometry.Comparison.RayChord
 public import DifferentialGeometry.Geometry.Comparison.RayChordInnerProduct
 public import DifferentialGeometry.Geometry.Comparison.RayCoordinate

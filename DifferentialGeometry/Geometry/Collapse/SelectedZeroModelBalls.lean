@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleModel
 
@@ -110,7 +111,7 @@ theorem exists_uniform_scale_zero_model_data {mdim : ℕ}
   obtain ⟨δ, hδ0, hδ1, hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
   obtain ⟨V, hTV, α₀, hGC⟩ := exists_uniform_scale_interval_joint_witnesses hdim g hmetric ρ hρ
     gN hgN hsecN n o Hc hcone hmodel (T := T) hδ0 hδ1 hε hε1 he he1
-  obtain ⟨α₁, hbuf⟩ := eventually_original_buffer_of_sequential_curvature g ρ hρ
+  obtain ⟨α₁, hbuf⟩ := eventually_sectionalBound_of_sequential_normalized_bound g ρ hρ
     (fun a ha z => by
       obtain ⟨-, k, hk, -, -, Hb, hHb, hsec⟩ := hmodel a ha z
       exact ⟨k, hk, Hb, hHb, hsec⟩) V

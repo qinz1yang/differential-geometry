@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -83,7 +84,7 @@ theorem eventually_original_buffer_of_expanding_bounds
     ∃ α₁ : ℕ, ∀ α, α₁ < α → ∀ p : M α, ∀ s : ℝ, 0 < s → s ≤ V →
       ∀ y ∈ Metric.ball p (400 * (s * ρ α p)),
         SectionalBoundedBelowAt (g α) y (-((1 / 60) ^ 2 * (s * ρ α p)⁻¹ ^ 2)) :=
-  eventually_original_buffer_of_sequential_curvature g ρ hρ
+  eventually_sectionalBound_of_sequential_normalized_bound g ρ hρ
     (fun a ha z => ⟨id, strictMono_id, fun j => Hs (a j), hHs.comp ha,
       fun j y hy => hbd (a j) (z j) y hy⟩) V
 

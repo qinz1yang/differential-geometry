@@ -5,6 +5,10 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Geometry.Metric.Distance.Neighborhood
+public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+public import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 public import DifferentialGeometry.Geometry.Metric.Scaling
 
 public import Mathlib.Tactic.FieldSimp
@@ -182,5 +186,108 @@ theorem curvatureRadius_scaleMetric
       mul_assoc _ _ _
     _ ≤ ENNReal.ofReal (Real.sqrt c) * curvatureRadius g p :=
       mul_le_mul' le_rfl hback
+
+end DifferentialGeometry.Geometry.Riemannian
+
+namespace DifferentialGeometry.Geometry.Riemannian
+
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Tensor0SBundle
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M]
+
+private theorem curvatureRadius_pos (g : SmoothRiemannianMetric I M) (p : M) :
+    0 < curvatureRadius g p := by
+  have hcont : Continuous (fun y : M =>
+      normSq0S (I := I) g y 4 (metricRm04 (I := I) (M := M) g y)) :=
+    Tensor0SBundle.normSq0S_cont (I := I) g (metricRm04 (I := I) (M := M) g)
+  have hU : {y : M | normSq0S (I := I) g y 4 (metricRm04 (I := I) (M := M) g y) <
+      normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1} ∈ 𝓝 p :=
+    hcont.continuousAt.preimage_mem_nhds (Iio_mem_nhds (lt_add_one _))
+  obtain ⟨r₀, hr₀, hsub⟩ := exists_riemannianBallOf_subset_of_mem_nhds g p hU
+  have hK0 : 0 ≤ Real.sqrt (normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1) :=
+    Real.sqrt_nonneg _
+  have hden : 0 < Real.sqrt (normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1) + 1 := by
+    linarith
+  obtain ⟨r, hr⟩ : ∃ r : ℝ, r = min r₀
+      (1 / (Real.sqrt (normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1) + 1)) :=
+    ⟨_, rfl⟩
+  have hrpos : 0 < r := by
+    rw [hr]
+    exact lt_min hr₀ (by positivity)
+  have hrr₀ : r ≤ r₀ := by
+    rw [hr]
+    exact min_le_left _ _
+  have hrK : r ≤ 1 / (Real.sqrt (normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1) + 1) := by
+    rw [hr]
+    exact min_le_right _ _
+  have hr1 : r ≤ 1 := by
+    refine hrK.trans ?_
+    rw [div_le_one hden]
+    linarith
+  have hr2 : r ^ 2 ≤ r := by nlinarith
+  have hmul : r * (Real.sqrt (normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1) + 1) ≤ 1 := by
+    rwa [le_div_iff₀ hden] at hrK
+  have hKr2 : Real.sqrt (normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1) * r ^ 2 ≤ 1 := by
+    nlinarith
+  have hKr : Real.sqrt (normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1) ≤ (r ^ 2)⁻¹ := by
+    rw [← one_div, le_div_iff₀ (pow_pos hrpos 2)]
+    exact hKr2
+  have hP : ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹) := by
+    intro q hq
+    have hqU := hsub (riemannianBallOf_mono g p hrr₀ hq)
+    have hqC : normSq0S (I := I) g q 4 (metricRm04At (I := I) (M := M) g q) ≤
+        normSq0S (I := I) g p 4 (metricRm04 (I := I) (M := M) g p) + 1 := by
+      simp only [Set.mem_ofPred_eq, metricRm04_apply] at hqU
+      exact hqU.le
+    have hsec := Curvature.sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
+      (I := I) g q hqC
+    exact hsec.mono (by linarith)
+  calc (0 : ℝ≥0∞) < ENNReal.ofReal r := ENNReal.ofReal_pos.mpr hrpos
+    _ ≤ curvatureRadius g p := by
+      unfold curvatureRadius
+      exact le_iSup_of_le r (le_iSup_of_le hrpos (le_iSup_of_le hP le_rfl))
+
+theorem exists_pos_le_curvatureRadius [CompactSpace M] (g : SmoothRiemannianMetric I M) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∀ p : M, ENNReal.ofReal ρ ≤ curvatureRadius g p := by
+  have hloc : ∀ p : M, ∃ r : ℝ, 0 < r ∧ ENNReal.ofReal (2 * r) < curvatureRadius g p := by
+    intro p
+    obtain ⟨s, hs0, hs, hsR⟩ := ENNReal.lt_iff_exists_real_btwn.mp (curvatureRadius_pos g p)
+    have hspos : 0 < s := ENNReal.ofReal_pos.mp hs
+    refine ⟨s / 2, by positivity, ?_⟩
+    rwa [mul_div_cancel₀ s two_ne_zero]
+  choose r hr0 hrR using hloc
+  have hball : ∀ p q : M, q ∈ riemannianBallOf g p (r p) →
+      ENNReal.ofReal (r p) ≤ curvatureRadius g q := by
+    intro p q hq
+    have hq' : riemannianEDistOf (I := I) g p q < ENNReal.ofReal (r p) := hq
+    have hsum : ENNReal.ofReal (r p) + ENNReal.ofReal (r p) <
+        curvatureRadius g q + ENNReal.ofReal (r p) :=
+      calc ENNReal.ofReal (r p) + ENNReal.ofReal (r p) = ENNReal.ofReal (2 * r p) := by
+            rw [← ENNReal.ofReal_add (hr0 p).le (hr0 p).le, two_mul]
+        _ < curvatureRadius g p := hrR p
+        _ ≤ curvatureRadius g q + riemannianEDistOf (I := I) g p q :=
+            curvatureRadius_le_add_riemannianEDistOf g p q
+        _ ≤ curvatureRadius g q + ENNReal.ofReal (r p) := add_le_add le_rfl hq'.le
+    exact ((ENNReal.add_lt_add_iff_right ENNReal.ofReal_ne_top).mp hsum).le
+  have hself : ∀ p : M, p ∈ riemannianBallOf g p (r p) := by
+    intro p
+    change riemannianEDistOf (I := I) g p p < ENNReal.ofReal (r p)
+    rw [riemannianEDistOf_self]
+    exact ENNReal.ofReal_pos.mpr (hr0 p)
+  obtain ⟨t, -, ht⟩ := isCompact_univ.elim_nhds_subcover
+    (fun p : M => riemannianBallOf g p (r p))
+    (fun p _ => (Metric.isOpen_riemannianBallOf g p (r p)).mem_nhds (hself p))
+  rcases t.eq_empty_or_nonempty with hempty | hne
+  · refine ⟨1, one_pos, fun p => ?_⟩
+    have hp := ht (mem_univ p)
+    simp [hempty] at hp
+  · obtain ⟨p₀, hp₀, hmin⟩ := t.exists_min_image r hne
+    refine ⟨r p₀, hr0 p₀, fun q => ?_⟩
+    obtain ⟨p, hp, hq⟩ := mem_iUnion₂.mp (ht (mem_univ q))
+    exact (ENNReal.ofReal_le_ofReal (hmin p hp)).trans (hball p q hq)
 
 end DifferentialGeometry.Geometry.Riemannian

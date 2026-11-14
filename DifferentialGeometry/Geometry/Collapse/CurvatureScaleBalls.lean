@@ -92,45 +92,6 @@ theorem sectionalBoundedBelowAt_of_curvatureRadius_ne_top (g : SmoothRiemannianM
     exact (((continuousAt_id.pow 2).inv₀ hne).neg).mul continuousAt_const
   exact le_of_tendsto (hcont.tendsto.mono_left nhdsWithin_le_nhds) hev
 
-theorem exists_pos_le_curvatureRadius [CompactSpace M] (g : SmoothRiemannianMetric I M) :
-    ∃ ρ : ℝ, 0 < ρ ∧ ∀ p : M, ENNReal.ofReal ρ ≤ curvatureRadius g p := by
-  have hloc : ∀ p : M, ∃ r : ℝ, 0 < r ∧ ENNReal.ofReal (2 * r) < curvatureRadius g p := by
-    intro p
-    obtain ⟨s, hs0, hs, hsR⟩ := ENNReal.lt_iff_exists_real_btwn.mp (curvatureRadius_pos g p)
-    have hspos : 0 < s := ENNReal.ofReal_pos.mp hs
-    refine ⟨s / 2, by positivity, ?_⟩
-    rwa [mul_div_cancel₀ s two_ne_zero]
-  choose r hr0 hrR using hloc
-  have hball : ∀ p q : M, q ∈ riemannianBallOf g p (r p) →
-      ENNReal.ofReal (r p) ≤ curvatureRadius g q := by
-    intro p q hq
-    have hq' : riemannianEDistOf (I := I) g p q < ENNReal.ofReal (r p) := hq
-    have hsum : ENNReal.ofReal (r p) + ENNReal.ofReal (r p) <
-        curvatureRadius g q + ENNReal.ofReal (r p) :=
-      calc ENNReal.ofReal (r p) + ENNReal.ofReal (r p) = ENNReal.ofReal (2 * r p) := by
-            rw [← ENNReal.ofReal_add (hr0 p).le (hr0 p).le, two_mul]
-        _ < curvatureRadius g p := hrR p
-        _ ≤ curvatureRadius g q + riemannianEDistOf (I := I) g p q :=
-            curvatureRadius_le_add_riemannianEDistOf g p q
-        _ ≤ curvatureRadius g q + ENNReal.ofReal (r p) := add_le_add le_rfl hq'.le
-    exact ((ENNReal.add_lt_add_iff_right ENNReal.ofReal_ne_top).mp hsum).le
-  have hself : ∀ p : M, p ∈ riemannianBallOf g p (r p) := by
-    intro p
-    change riemannianEDistOf (I := I) g p p < ENNReal.ofReal (r p)
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr (hr0 p)
-  obtain ⟨t, -, ht⟩ := isCompact_univ.elim_nhds_subcover
-    (fun p : M => riemannianBallOf g p (r p))
-    (fun p _ => (Metric.isOpen_riemannianBallOf g p (r p)).mem_nhds (hself p))
-  rcases t.eq_empty_or_nonempty with hempty | hne
-  · refine ⟨1, one_pos, fun p => ?_⟩
-    have hp := ht (mem_univ p)
-    simp [hempty] at hp
-  · obtain ⟨p₀, hp₀, hmin⟩ := t.exists_min_image r hne
-    refine ⟨r p₀, hr0 p₀, fun q => ?_⟩
-    obtain ⟨p, hp, hq⟩ := mem_iUnion₂.mp (ht (mem_univ q))
-    exact (ENNReal.ofReal_le_ofReal (hmin p hp)).trans (hball p q hq)
-
 omit [SigmaCompactSpace M] in
 theorem sectionalBoundedBelowAt_scaleMetric_iff {c : ℝ} (hc : 0 < c)
     {g : SmoothRiemannianMetric I M} {x : M} {K : ℝ} :
