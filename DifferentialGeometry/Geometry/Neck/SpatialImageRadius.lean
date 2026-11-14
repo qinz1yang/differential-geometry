@@ -18,7 +18,8 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -107,4 +108,4 @@ theorem exists_uniform_spatial_neck_image_radius {beta alpha : ℝ}
   rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
   exact mul_le_mul_of_nonneg_left href bot_le
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

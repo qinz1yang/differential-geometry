@@ -11,7 +11,8 @@ set_option autoImplicit false
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -336,4 +337,4 @@ theorem exists_spatial_neck_thin_level_slab_tolerance :
   · linarith [(abs_lt.mp hvabs).2]
   · rw [← hmap₁, heq, hmap₀, add_sub_cancel]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

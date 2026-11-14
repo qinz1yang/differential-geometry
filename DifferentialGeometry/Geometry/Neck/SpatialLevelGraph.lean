@@ -11,7 +11,8 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -123,4 +124,4 @@ theorem exists_spatial_neck_level_graph_tolerance :
             ∀ q, nk₁.map (q, h q) = nk₀.map (η q, a) := by
   exact exists_spatial_neck_level_graph_tolerance_of_error (1 / 10) (by norm_num)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

@@ -9,8 +9,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
 
@@ -62,6 +63,13 @@ theorem exists_spatial_neck_shared_collar_tolerance :
     have hl := hcr.trans_le (min_le_left _ _)
     have hu := hcr.trans_le (min_le_right _ _)
     constructor <;> linarith [x.2.property.1, x.2.property.2]
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology
 
 theorem SpatialNeck.unit_slab_local_sides
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]

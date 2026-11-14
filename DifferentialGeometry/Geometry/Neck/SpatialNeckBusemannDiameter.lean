@@ -14,13 +14,19 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Topology
 open scoped Manifold ContDiff _root_.Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 theorem spatialNeckControlEpsilon_lt_inverse_five_pi :
     spatialNeckControlEpsilon < (5 * Real.pi)⁻¹ := by
   have h := one_div_lt_one_div_of_lt (by positivity : 0 < 5 * Real.pi)
     (by linarith [Real.pi_pos] : 5 * Real.pi < 100 * (1 + Real.pi))
   simpa only [spatialNeckControlEpsilon, inv_eq_one_div] using h
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

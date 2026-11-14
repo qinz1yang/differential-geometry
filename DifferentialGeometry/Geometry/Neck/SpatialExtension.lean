@@ -23,6 +23,14 @@ private theorem SpatialNeck.axial_map
       (Real.sqrt (metricScalarAt g p))⁻¹ * z.2 :=
   nk.cylindricalChart.axial_chart ⟨z, hz⟩
 
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 universe u
 
 theorem exists_spatial_neck_frontier_step_tolerance :
@@ -176,4 +184,4 @@ theorem exists_spatial_neck_frontier_annulus_tolerance :
     rw [uIcc_of_le (by linarith [(hpos x.1).1] : (0 : ℝ) ≤ h x.1)]
     exact ⟨hx.2.1, hx.2.2.trans (hpos x.1).1.le⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

@@ -11,8 +11,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -150,6 +151,13 @@ theorem exists_spatial_neck_center_isotopy_tolerance :
     rw [hHfun] at h
     exact h
 
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 theorem SpatialNeck.continuous_center_sphere
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
@@ -158,6 +166,16 @@ theorem SpatialNeck.continuous_center_sphere
     (continuous_id.prodMk continuous_const)
   intro q
   exact nk.domain ⟨mem_univ _, neg_lt_zero.mpr (inv_pos.mpr nk.eps_pos), inv_pos.mpr nk.eps_pos⟩
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
 
 theorem exists_spatial_neck_center_homotopy_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
@@ -186,6 +204,13 @@ theorem exists_spatial_neck_center_homotopy_tolerance :
     ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
     (fun x => ⟨x.1.property, mem_univ _⟩)
 
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 private theorem SpatialNeck.center_mem_buffer
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
@@ -194,6 +219,16 @@ private theorem SpatialNeck.center_mem_buffer
   have hlen : (1 : ℝ) < eps⁻¹ :=
     (one_lt_inv₀ nk.eps_pos).mpr (nk.eps_small.trans (by norm_num))
   exact ⟨(q, 0), ⟨mem_univ _, by constructor <;> linarith⟩, rfl⟩
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
 
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_spatial_neck_centers_homotopic_in_region :
@@ -280,4 +315,4 @@ theorem exists_spatial_neck_centers_homotopic_of_preconnected :
   obtain ⟨η, H, _⟩ := hhom eps heps M g C univ hC neck (fun _ _ => subset_univ _) a b
   exact ⟨η, ⟨H⟩⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

@@ -42,6 +42,13 @@ theorem SpatialNeck.edist_lower_bound_of_scalar_gt
   filter_upwards [Ioo_mem_nhdsLT (inv_pos.mpr nk.eps_pos)] with r hr
   exact hb r hr.1 hr.2
 
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 universe u
 
 theorem endpoint_distance_lower_bound_of_spatial_necks_of_scalar_tendsto_atTop
@@ -80,6 +87,12 @@ theorem endpoint_distance_lower_bound_of_spatial_necks_of_scalar_tendsto_atTop
   have hd : 0 < d := ENNReal.ofReal_pos.mp ((ENNReal.ofReal_pos.mpr hnum).trans_le hlim)
   exact (ENNReal.ofReal_le_ofReal_iff hd.le).mp hlim
 
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
 private theorem window_radius_lt_half_neck_depth
     {eps alpha : ℝ} (heps : 0 < eps)
     (halpha : 0 < alpha) (halpha1 : alpha ≤ 1) (hsmall : 64 * eps ≤ alpha) :
@@ -106,6 +119,15 @@ private theorem window_radius_lt_half_neck_depth
     _ < eps⁻¹ * Real.sqrt (1 - eps) := by
       have h := mul_lt_mul_of_pos_left hminus (inv_pos.mpr heps)
       linarith
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
 
 theorem eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
     (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace ThreeSpace (M n)]
@@ -164,6 +186,12 @@ theorem eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
     _ = ENNReal.ofReal (t + W / Real.sqrt (metricScalarAt (g n) (x n))) :=
       (ENNReal.ofReal_add ht (by positivity)).symm
     _ < ENNReal.ofReal r := (ENNReal.ofReal_lt_ofReal_iff (ht.trans_lt htr)).mpr hwidthn
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section
 

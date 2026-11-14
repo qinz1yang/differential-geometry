@@ -36,10 +36,16 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor.RSTensor Bundle.continuousMultilinearMap
 open scoped Manifold ContDiff BigOperators
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
 def ricciSlotPermutation (s : ℕ) (q : Fin s) : Fin (2 + s) ≃ Fin (s + 2) :=
   (finCongr (Nat.add_comm 2 s)).trans (Equiv.swap 0 q.succ.succ)
+
+end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.Geometry.Curvature
 
 def CurvatureExpression.ricci : CurvatureExpression 2 :=
   .trace (.perm covariantFourTracePerm (.curvature 0))

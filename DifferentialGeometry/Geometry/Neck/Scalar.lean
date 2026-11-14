@@ -14,7 +14,8 @@ noncomputable section
 open Bundle DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold InnerProductSpace
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
 abbrev Scalar.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev Scalar.E4 := EuclideanSpace ℝ (Fin 4)
 
@@ -83,4 +84,4 @@ theorem metricScalarAt_cylindrical {x : Scalar.E3} (hx : transitionEnd ≤ ‖x�
     warpingFunction_eq_sqrt_two hx]
   norm_num
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

@@ -45,8 +45,9 @@ theorem SpatialNeck.signed_collar_connectedComponentIn
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -143,4 +144,4 @@ theorem spatial_neck_component_union_meeting
     exact ⟨fun h => (hinside q t ht).mp (interior_mono hRW h),
       fun h => interior_mono hCsub ((hopenSide q t ht).mpr h)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
