@@ -10,7 +10,8 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 private theorem sqrt_two_ne_zero : Real.sqrt 2 ≠ 0 := by positivity
 
@@ -123,4 +124,4 @@ theorem one_sub_deriv_warpingFunction_sq_div_eq_half_of_transitionEnd_le
     warpingFunction_eq_sqrt_two hr, Topology.ThreeManifold.GraphManifold.sqrt_two_sq]
   norm_num
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck.StandardCap

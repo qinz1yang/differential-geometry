@@ -11,7 +11,8 @@ open Set Filter Manifold
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -46,4 +47,4 @@ theorem exists_normalizedNeck_sequence_of_pointed_cylinder_limit
   choose N hcenter hscale hmarks hcharts using hnecks
   exact ⟨tau,htau,N,hcenter,hscale,hmarks,hcharts⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck

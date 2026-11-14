@@ -60,7 +60,8 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
 theorem isSmoothEmbedding_opens_inclusion {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -71,7 +72,7 @@ theorem isSmoothEmbedding_opens_inclusion {E : Type*} [NormedAddCommGroup E] [No
     (TopologicalSpace.Opens.inclusion hVU) ?_
   exact IsSmoothEmbedding.of_opens (I := I) V
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
@@ -100,10 +101,10 @@ theorem metricDerivNormSupOn_restrictOpenOfSubset {U V : TopologicalSpace.Opens 
 
 end DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
 
 namespace GeometricCutoffScaleFrontier
 
 end GeometricCutoffScaleFrontier
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck

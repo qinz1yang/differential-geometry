@@ -49,7 +49,7 @@ open DifferentialGeometry.Integral.Connection
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Neck
 
 noncomputable section
 
@@ -142,4 +142,4 @@ end MainTheorem
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Neck

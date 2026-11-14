@@ -41,7 +41,8 @@ def NormalizedNeck.monoDelta {M : Type u} [TopologicalSpace M] [ChartedSpace Thr
     NormalizedNeck g δ' k := by
   have hle : neckBuffer δ' ≤ neckBuffer δ := neckBuffer_le_of_le N.delta_pos h
   have hincl : IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞
-      (TopologicalSpace.Opens.inclusion hle) := isSmoothEmbedding_opens_inclusion hle
+      (TopologicalSpace.Opens.inclusion hle) :=
+        _root_.DifferentialGeometry.Geometry.Neck.isSmoothEmbedding_opens_inclusion hle
   have hchart : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞
       (fun x : neckBuffer δ' => N.chart (TopologicalSpace.Opens.inclusion hle x)) :=
     IsSmoothEmbedding.comp N.chart_smooth hincl (by decide)
