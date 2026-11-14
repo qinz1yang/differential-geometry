@@ -21,7 +21,7 @@ open DifferentialGeometry.Geometry.Riemannian.HopfRinow
 open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -151,6 +151,6 @@ theorem convexOn_sq_sub_sq_of_sectional_nonnegative_on_minimizing_lenses
       rw [second_deriv_id_sq_sub_sq hw, hvalue]
       nlinarith [mul_nonneg hdelta.le (sq_nonneg (deriv w x))]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Comparison
 
 end

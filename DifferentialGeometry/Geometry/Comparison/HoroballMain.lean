@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Set Function Bundle DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Comparison
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -53,4 +53,4 @@ theorem horo_hadamard (Hm : FiniteVolumeHyperbolicModel.{u}) {a : ℝ} (ha : 0 <
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) g z v
   exact geodesic_loop_const_of_nullhomotopic (I := 𝓡 3) g hEg hR ha hgeo hcont P hP hnull
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Comparison

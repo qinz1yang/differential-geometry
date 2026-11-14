@@ -16,7 +16,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem cos_comparisonAngle_one_eq {X : Type*} [MetricSpace X] (x A y : X)
     (hA : A ≠ x) (hy : y ≠ x) :
@@ -133,4 +133,4 @@ theorem inner_lt_sin_of_pairedAngleComparison_cross
 
 end Packet
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Comparison

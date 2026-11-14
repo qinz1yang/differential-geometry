@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -57,4 +57,4 @@ theorem almost_euclidean_subball_of_core
   exact hgen (X := X) (g := g) (p := p) (y := y) (r := r) (σ := σ) (ε₁ := ε / 2)
     hr hsec hsigma hsub le_rfl hyvol
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Comparison

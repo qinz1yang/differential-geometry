@@ -12,7 +12,7 @@ open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundl
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -143,4 +143,4 @@ theorem sqrt_step_bound {X N α β ℓ : ℝ} (hα : 0 ≤ α) (hℓ : 0 < ℓ) 
         mul_le_mul h2 (by linarith) hM0 hN0
     _ = _ := by ring
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Comparison

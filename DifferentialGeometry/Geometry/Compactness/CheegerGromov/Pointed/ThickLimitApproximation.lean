@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Curvature
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.CheegerGromovCompactness
 universe u
 
 attribute [local instance] PointedRiemannianManifold.topology
@@ -113,4 +113,4 @@ theorem exists_canonical_convergence_of_approximations
     exact (canonical_sup_le_of_approximation Φ n U hU K hKA D').trans_lt hηε)
   exact ⟨k, hk, Φ, C, hC⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.CheegerGromovCompactness

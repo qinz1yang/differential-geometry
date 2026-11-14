@@ -20,7 +20,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 universe u
 
@@ -365,6 +365,6 @@ theorem sliceLocalCompactness (M : ℕ → Type u) [∀ n, TopologicalSpace (M n
     have := hCb x (le_of_lt hx)
     exact (le_abs_self _).trans (by simpa [Real.norm_eq_abs] using this)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

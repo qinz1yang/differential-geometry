@@ -76,7 +76,9 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.StandardCap
 
 universe v
 
@@ -523,4 +525,4 @@ theorem rescaled_cone_exclusion_of_inverse_comparison
         edist_dist, ENNReal.toReal_ofReal dist_nonneg]
     rwa [hgdist] at hh
 
-end DifferentialGeometry.RicciFlow.StandardCap
+end DifferentialGeometry.Geometry.Neck

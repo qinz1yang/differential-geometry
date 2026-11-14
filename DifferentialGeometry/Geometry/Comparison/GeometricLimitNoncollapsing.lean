@@ -40,7 +40,9 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.MetricGeometry
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Comparison
+
+open DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
@@ -172,4 +174,4 @@ theorem eventually_almost_euclidean_ball [∀ i, ProperSpace (X i)]
   have hh := (le_div_iff₀ (show 0 < 42 * K by positivity)).mp hsK
   linarith
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Comparison

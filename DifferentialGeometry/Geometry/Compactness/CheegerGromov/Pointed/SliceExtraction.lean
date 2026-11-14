@@ -18,7 +18,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 universe u
 
@@ -130,6 +130,6 @@ theorem sliceLocalCG (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     rw [metricScalarAt_scaleMetric] at h
     rwa [div_eq_inv_mul]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

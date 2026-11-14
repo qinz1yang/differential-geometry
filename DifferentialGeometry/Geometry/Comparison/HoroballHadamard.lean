@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Function Bundle
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Comparison
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
@@ -110,4 +110,4 @@ theorem geodesic_loop_const_of_nullhomotopic [ConnectedSpace M]
     rw [this]; simp [hΓ₂]
   rw [hconst]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Comparison

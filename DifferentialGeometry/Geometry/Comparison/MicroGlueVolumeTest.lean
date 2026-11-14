@@ -20,7 +20,7 @@ open DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -71,4 +71,4 @@ theorem exists_local_ball_volume_lower_bound_of_volume_test (w : ℝ) (hw : 0 < 
   rw [hcoef] at h
   rwa [← ENNReal.ofReal_pow hb.le, ← ENNReal.ofReal_mul (by positivity)]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Comparison

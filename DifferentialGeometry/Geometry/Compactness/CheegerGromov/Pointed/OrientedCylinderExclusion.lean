@@ -13,7 +13,9 @@ noncomputable section
 
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set _root_.Manifold
 open DifferentialGeometry.CheegerGromovCompactness
@@ -60,4 +62,4 @@ theorem pointedLimit_not_antipodalProduct_diffeomorph
   exact (SphereAntipodalQuotient.productProjection_eq_iff p (-p.1, p.2)).mpr
     (Or.inr rfl) |>.symm
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.CheegerGromovCompactness
