@@ -389,28 +389,6 @@ end DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-def polynomialAbsorptionBound (a b c d : Real) : Real :=
-  max 1 (max (4 * a / c) (max (4 * b / c) (4 * d / c))) ^ 2
-
-private theorem polynomialAbsorptionBound_eq (a b c d : Real) :
-    polynomialAbsorptionBound a b c d =
-      DifferentialGeometry.Analysis.polynomialAbsorptionBound a b c d := rfl
-
-theorem one_le_polynomialAbsorptionBound (a b c d : Real) :
-    1 ≤ polynomialAbsorptionBound a b c d := by
-  simpa only [polynomialAbsorptionBound,
-    DifferentialGeometry.Analysis.polynomialAbsorptionBound]
-    using DifferentialGeometry.Analysis.one_le_polynomialAbsorptionBound a b c d
-
-theorem polynomial_absorption {a b c d z : Real}
-    (hz : 0 ≤ z) (hc : 0 < c)
-    (hineq : c * z ^ 2 ≤ a * z ^ ((3 : Real) / 2) + b * z + d) :
-    z ≤ polynomialAbsorptionBound a b c d := by
-  have h := DifferentialGeometry.Analysis.le_polynomialAbsorptionBound_of_quadratic_le
-    hz hc hineq
-  simpa only [polynomialAbsorptionBound,
-    DifferentialGeometry.Analysis.polynomialAbsorptionBound] using h
-
 theorem bernstein_maximum_of_fixed_cutoff_of_initial_bound
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     {T eps c C η A : Real}
@@ -445,7 +423,7 @@ theorem bernstein_maximum_of_fixed_cutoff_of_initial_bound
         (by simpa only [cut', ShiFixedCutoff.toParabolicCutoff] using hx))
   simpa only [cut', ShiFixedCutoff.toParabolicCutoff,
     bernsteinMaximumBound, DifferentialGeometry.Analysis.Parabolic.bernsteinMaximumBound,
-    polynomialAbsorptionBound, DifferentialGeometry.Analysis.polynomialAbsorptionBound] using h
+    DifferentialGeometry.Analysis.polynomialAbsorptionBound] using h
 
 theorem bernstein_maximum_of_fixed_cutoff
     {G : MetricConnectionFamily (I := I) (M := M) Real}
@@ -478,7 +456,7 @@ theorem bernstein_maximum_of_fixed_cutoff
         (by simpa only [cut', ShiFixedCutoff.toParabolicCutoff] using hx))
   simpa only [cut', ShiFixedCutoff.toParabolicCutoff,
     bernsteinMaximumBound, DifferentialGeometry.Analysis.Parabolic.bernsteinMaximumBound,
-    polynomialAbsorptionBound, DifferentialGeometry.Analysis.polynomialAbsorptionBound] using h
+    DifferentialGeometry.Analysis.polynomialAbsorptionBound] using h
 
 theorem bernstein_maximum_sq_of_fixed_cutoff
     {G : MetricConnectionFamily (I := I) (M := M) Real}
