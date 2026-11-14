@@ -17,14 +17,13 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
 
 abbrev StandardCylinderPointedMaps.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev StandardCylinderPointedMaps.Q := cylinderReferenceCopy.Q
 private theorem copied_chart_subtype_deriv
-    (Ψ : PartialDiffeomorph (𝓡 3) (𝓡 3) StandardCylinderPointedMaps.Q StandardCylinderPointedMaps.E3 ∞)
-    (U : TopologicalSpace.Opens StandardCylinderPointedMaps.Q) (q : U) (hq : q.val ∈ Ψ.source) (u : StandardCylinderPointedMaps.E3) :
+    (Ψ : PartialDiffeomorph (𝓡 3) (𝓡 3) CylinderReferenceInitialCharts.Q StandardCylinderPointedMaps.E3 ∞)
+    (U : TopologicalSpace.Opens CylinderReferenceInitialCharts.Q) (q : U) (hq : q.val ∈ Ψ.source) (u : StandardCylinderPointedMaps.E3) :
     mfderiv (𝓡 3) (𝓡 3) (fun y : U => Ψ y.val) q u =
       mfderiv (𝓡 3) (𝓡 3) Ψ q.val u := by
   have hh := mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3)
-    (f := (Subtype.val : U → StandardCylinderPointedMaps.Q)) (g := Ψ) q
+    (f := (Subtype.val : U → CylinderReferenceInitialCharts.Q)) (g := Ψ) q
     (Ψ.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0) hq)
     ((hasMFDerivAt_subtype_val (I := 𝓡 3) U q).mdifferentiableAt) u
   exact hh.trans (congrArg (mfderiv (𝓡 3) (𝓡 3) Ψ q.val)
@@ -45,7 +44,7 @@ def standardCylinderPointedMaps (τ : ℝ) (hτ : 0 < τ)
   partialDiffeomorph k := cylinderReferenceInitialMap
     (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k)
   source_exhausts := by
-    change @ExhaustsByOpen StandardCylinderPointedMaps.Q cylinderReferenceCopy.topos
+    change @ExhaustsByOpen CylinderReferenceInitialCharts.Q cylinderReferenceCopy.topos
       (fun k : ℕ => (cylinderReferenceInitialMap
         (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k)).source)
     simpa only [cylinderReferenceInitialMap_source] using
@@ -73,7 +72,7 @@ variable (τ : ℝ) (hτ : 0 < τ)
 
 theorem standardCylinderPointedMaps_source (k : ℕ) :
     (standardCylinderPointedMaps τ hτ hlt S x φ hfit).source k =
-      (cylinderReferenceOpenCylinder ((k : ℝ) + 1) : Set StandardCylinderPointedMaps.Q) :=
+      (cylinderReferenceOpenCylinder ((k : ℝ) + 1) : Set CylinderReferenceInitialCharts.Q) :=
   cylinderReferenceInitialMap_source _ _ _ _
 
 theorem standardCylinderPointedMaps_target (k : ℕ) :

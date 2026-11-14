@@ -4798,10 +4798,6 @@ def hamiltonBarrierPhi
     (epsilon A origin : Real) (h : M -> Real) (t : Real) (x : M) : Real :=
   epsilon * Real.exp (A * (t - origin)) * h x
 
-def hamiltonBarrierPsi
-    (kappa epsilon B origin t : Real) : Real :=
-  kappa * epsilon * Real.exp (B * (t - origin))
-
 omit [SigmaCompactSpace M] in
 private theorem hamiltonPerturbedHarnackRayleigh_compact_representatives
     [NeZero (Module.finrank Real E)]

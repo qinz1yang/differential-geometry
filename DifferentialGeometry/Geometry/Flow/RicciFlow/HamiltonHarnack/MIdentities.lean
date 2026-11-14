@@ -26,37 +26,9 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def hamiltonDivPPerm : Equiv.Perm (Fin 4) where
-  toFun q := if q = 0 then 0 else if q = 1 then 2 else if q = 2 then 3 else 1
-  invFun q := if q = 0 then 0 else if q = 1 then 3 else if q = 2 then 1 else 2
-  left_inv q := by
-    fin_cases q <;> simp
-  right_inv q := by
-    fin_cases q <;> simp
-
 def hamiltonScalarHessianPerm : Equiv.Perm (Fin 4) where
   toFun q := if q = 0 then 2 else if q = 1 then 3 else if q = 2 then 0 else 1
   invFun q := if q = 0 then 2 else if q = 1 then 3 else if q = 2 then 0 else 1
-  left_inv q := by
-    fin_cases q <;> simp
-  right_inv q := by
-    fin_cases q <;> simp
-
-def hamiltonRicciSquarePerm : Equiv.Perm (Fin 4) where
-  toFun q := if q = 0 then 2 else if q = 1 then 0 else if q = 2 then 1 else 3
-  invFun q := if q = 0 then 1 else if q = 1 then 2 else if q = 2 then 0 else 3
-  left_inv q := by
-    fin_cases q <;> simp
-  right_inv q := by
-    fin_cases q <;> simp
-
-def hamiltonCurvatureRicciPerm : Equiv.Perm (Fin 6) where
-  toFun q :=
-    if q = 0 then 4 else if q = 1 then 0 else if q = 2 then 2 else
-      if q = 3 then 5 else if q = 4 then 1 else 3
-  invFun q :=
-    if q = 0 then 1 else if q = 1 then 4 else if q = 2 then 2 else
-      if q = 3 then 5 else if q = 4 then 0 else 3
   left_inv q := by
     fin_cases q <;> simp
   right_inv q := by
@@ -131,7 +103,7 @@ noncomputable def hamiltonDivPAt
     Tensor02At (I := I) (M := M) x :=
   roughLap0STensor (I := I) g (metricNabla2Ric (I := I) (M := M) g x) -
     metricTraceFirstTwo0STensor (I := I) g
-      ((metricNabla2Ric (I := I) (M := M) g x).domDomCongr hamiltonDivPPerm)
+      ((metricNabla2Ric (I := I) (M := M) g x).domDomCongr DifferentialGeometry.Tensor.RSTensor.covariantFourTracePerm)
 
 noncomputable def hamiltonScalarHessianAt
     (g : SmoothRiemannianMetric I M) (x : M) :
@@ -146,7 +118,7 @@ noncomputable def hamiltonRicciSquareAt
   metricTraceFirstTwo0STensor (I := I) g
     ((Tensor0SSpace.product
       (metricRicci (I := I) (M := M) g x)
-      (metricRicci (I := I) (M := M) g x)).domDomCongr hamiltonRicciSquarePerm)
+      (metricRicci (I := I) (M := M) g x)).domDomCongr DifferentialGeometry.Geometry.Curvature.ricciSquarePerm)
 
 noncomputable def hamiltonCurvatureRicciAt
     (g : SmoothRiemannianMetric I M) (x : M) :
@@ -156,7 +128,7 @@ noncomputable def hamiltonCurvatureRicciAt
       ((Tensor0SSpace.product
         (metricRm04 (I := I) (M := M) g x)
         (metricRicci (I := I) (M := M) g x)).domDomCongr
-          hamiltonCurvatureRicciPerm))
+          DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm))
 
 noncomputable def hamiltonMbarAt
     (g : SmoothRiemannianMetric I M) (x : M) :
@@ -207,7 +179,7 @@ theorem hamiltonDivPAt_apply
     rw [Tensor0SSpace.domDomCongr_apply]
     have hslots :
         (fun q => metricTraceInput (I := I) (basis i) (basis j) (vec2 A B)
-          (hamiltonDivPPerm q)) = vec4 (basis i) A B (basis j) := by
+          (DifferentialGeometry.Tensor.RSTensor.covariantFourTracePerm q)) = vec4 (basis i) A B (basis j) := by
       funext q
       fin_cases q <;> rfl
     rw [hslots]
@@ -261,13 +233,13 @@ theorem hamiltonRicciSquareAt_apply
   rw [Tensor0SSpace.domDomCongr_apply, Tensor0SSpace.product_apply]
   have hleft :
       ((fun q => metricTraceInput (I := I) (basis i) (basis j) (vec2 A B)
-        (hamiltonRicciSquarePerm q)) ∘ Fin.castAdd 2) =
+        (DifferentialGeometry.Geometry.Curvature.ricciSquarePerm q)) ∘ Fin.castAdd 2) =
         vec2 A (basis i) := by
     funext q
     fin_cases q <;> rfl
   have hright :
       ((fun q => metricTraceInput (I := I) (basis i) (basis j) (vec2 A B)
-        (hamiltonRicciSquarePerm q)) ∘ Fin.natAdd 2) =
+        (DifferentialGeometry.Geometry.Curvature.ricciSquarePerm q)) ∘ Fin.natAdd 2) =
         vec2 (basis j) B := by
     funext q
     fin_cases q <;> rfl
@@ -308,7 +280,7 @@ theorem hamiltonCurvatureRicciAt_apply
       ((fun q =>
         metricTraceInput (I := I) (basis k) (basis l)
           (metricTraceInput (I := I) (basis i) (basis j) (vec2 A B))
-          (hamiltonCurvatureRicciPerm q)) ∘ Fin.castAdd 2) =
+          (DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm q)) ∘ Fin.castAdd 2) =
         vec4 A (basis k) (basis i) B := by
     funext q
     fin_cases q <;> rfl
@@ -316,7 +288,7 @@ theorem hamiltonCurvatureRicciAt_apply
       ((fun q =>
         metricTraceInput (I := I) (basis k) (basis l)
           (metricTraceInput (I := I) (basis i) (basis j) (vec2 A B))
-          (hamiltonCurvatureRicciPerm q)) ∘ Fin.natAdd 4) =
+          (DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm q)) ∘ Fin.natAdd 4) =
         vec2 (basis l) (basis j) := by
     funext q
     fin_cases q <;> rfl

@@ -28,21 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem closedWindow_metric_time_jet_components_contDiffOn {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    {a c b t : ℝ} (hac : a < c) (hcb : c < b)
-    (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular) (ht : t ∈ Icc c b)
-    (q : ℕ) (x₀ : M) {W : Set E} (hWt : W ⊆ (extChartAt I x₀).target)
-    (slots : Fin 2 → CoordinateIdx (𝕜 := ℝ) E) :
-    ContDiffOn ℝ ∞ (fun y =>
-      (iteratedDerivWithin q
-        (fun s => metricTensorField (S.base.metric s) ((extChartAt I x₀).symm y)) (Icc c b) t)
-        (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y))) W := by
-  exact ordinary_metric_time_jet_components_contDiffOn_of_closed_interval
-    S hS hac hcb hcarrier hregular ht q x₀ hWt slots
-
 theorem closedWindow_metric_time_jet_components_mapCInf_of_gram {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
     (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)

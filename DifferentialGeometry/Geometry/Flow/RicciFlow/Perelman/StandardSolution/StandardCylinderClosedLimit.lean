@@ -43,21 +43,20 @@ local instance instChartedSpaceStandardCylinderClosedLimit : ChartedSpace Standa
 local instance StandardCylinderClosedLimit.instT2SpaceMEuclideanSpaceRealFinOfNatNatCylinderPointedReference : T2Space cylinderPointedReference.M := cylinderPointedReference.t2
 local instance instIsManifoldStandardCylinderClosedLimit : IsManifold (𝓡 3) ∞ cylinderPointedReference.M := cylinderPointedReference.smooth
 local instance instSigmaCompactSpaceStandardCylinderClosedLimit : SigmaCompactSpace cylinderPointedReference.M := cylinderPointedReference.sigmaCompact
-abbrev StandardCylinderClosedLimit.Q := cylinderReferenceCopy.Q
 
 private theorem interior_solution_of_closed_gram
-    (τ : ℝ) (g : ℝ → SmoothRiemannianMetric (𝓡 3) StandardCylinderClosedLimit.Q)
-    (hgram : ∀ (q : StandardCylinderClosedLimit.Q) (i j : Fin (Module.finrank ℝ StandardCylinderClosedLimit.E3)),
+    (τ : ℝ) (g : ℝ → SmoothRiemannianMetric (𝓡 3) CylinderReferenceInitialCharts.Q)
+    (hgram : ∀ (q : CylinderReferenceInitialCharts.Q) (i j : Fin (Module.finrank ℝ StandardCylinderClosedLimit.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × StandardCylinderClosedLimit.Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) q p.2 i j)
+        (fun p : ℝ × CylinderReferenceInitialCharts.Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) q p.2 i j)
         (Icc 0 τ ×ˢ (trivializationAt StandardCylinderClosedLimit.E3 (TangentSpace (𝓡 3)) q).baseSet))
-    (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : StandardCylinderClosedLimit.Q) (v w : TangentSpace (𝓡 3) q),
+    (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : CylinderReferenceInitialCharts.Q) (v w : TangentSpace (𝓡 3) q),
       HasDerivAt (fun s => (g s).inner q v w)
         (-2 * ricciTensor (g t) q v w) t)
     (a b : ℝ) (ha : 0 < a) (hab : a < b) (hb : b ≤ τ) :
     IsSolutionOn
       ({ base := { metric := g } } :
-        SolutionOn (I := 𝓡 3) (M := StandardCylinderClosedLimit.Q) (RealTimeInterval.closedOpen a b hab)) := by
+        SolutionOn (I := 𝓡 3) (M := CylinderReferenceInitialCharts.Q) (RealTimeInterval.closedOpen a b hab)) := by
   apply solutionOn_of_joint hab g
   · intro q i j
     exact (hgram q i j).mono (Set.prod_mono_left (by
@@ -93,30 +92,30 @@ theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
             Diffeomorph.pullbackMetricCross (co.gInf 0) cylinderReferenceCopy.equiv =
               roundCylinderMetric (E := StandardCylinderClosedLimit.E3) (n := 2) ∧
             (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (co.gInf t)) ∧
-            (∀ (r : ℕ) (q : StandardCylinderClosedLimit.Q) (i j : Fin (Module.finrank ℝ StandardCylinderClosedLimit.E3)),
+            (∀ (r : ℕ) (q : CylinderReferenceInitialCharts.Q) (i j : Fin (Module.finrank ℝ StandardCylinderClosedLimit.E3)),
               ContinuousOn
                 (fun p : ℝ × StandardCylinderClosedLimit.E3 => iteratedFDeriv ℝ r
                   (chartGramOnE (co.gInf p.1) q i j) p.2)
                 (Icc 0 τ ×ˢ interior (extChartAt (𝓡 3) q).target)) ∧
-            (∀ (q : StandardCylinderClosedLimit.Q) (i j : Fin (Module.finrank ℝ StandardCylinderClosedLimit.E3)),
+            (∀ (q : CylinderReferenceInitialCharts.Q) (i j : Fin (Module.finrank ℝ StandardCylinderClosedLimit.E3)),
               ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                (fun p : ℝ × StandardCylinderClosedLimit.Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
+                (fun p : ℝ × CylinderReferenceInitialCharts.Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
                 (Icc 0 τ ×ˢ (trivializationAt StandardCylinderClosedLimit.E3 (TangentSpace (𝓡 3)) q).baseSet)) ∧
-            (∀ t ∈ Ioo 0 τ, ∀ (q : StandardCylinderClosedLimit.Q) (v w : TangentSpace (𝓡 3) q),
+            (∀ t ∈ Ioo 0 τ, ∀ (q : CylinderReferenceInitialCharts.Q) (v w : TangentSpace (𝓡 3) q),
               HasDerivAt (fun s => (co.gInf s).inner q v w)
                 (-2 * ricciTensor (co.gInf t) q v w) t) ∧
             (∀ (a b : ℝ) (_ha : 0 < a) (hab : a < b), b ≤ τ →
               IsSolutionOn
                 ({ base := { metric := co.gInf } } :
-                  SolutionOn (I := 𝓡 3) (M := StandardCylinderClosedLimit.Q) (RealTimeInterval.closedOpen a b hab))) ∧
-            (∀ K : Set StandardCylinderClosedLimit.Q, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
+                  SolutionOn (I := 𝓡 3) (M := CylinderReferenceInitialCharts.Q) (RealTimeInterval.closedOpen a b hab))) ∧
+            (∀ K : Set CylinderReferenceInitialCharts.Q, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
               ∃ k₀ : ℕ, ∀ k ≥ k₀,
                 K ⊆ Φ.source (co.φ k) ∧
                 ∀ t ∈ Icc 0 τ,
                   (SourceDomainMetricData.ofRestrictPullback
                     (Φ := Φ) (k := co.φ k) (hsrc (co.φ k))
                     (fun _ => sourceMetricRestriction Φ cylinderReferenceMetric (co.φ k)) co.gInf).derivNormSupOn (I := 𝓡 3) K p t < ε) ∧
-            (∀ K : Set StandardCylinderClosedLimit.Q, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
+            (∀ K : Set CylinderReferenceInitialCharts.Q, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
               ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ a : ℕ, a ≤ p → ∀ q ∈ K,
                 metricDerivNorm a (co.gInf s) (co.gInf t) cylinderReferenceMetric q ≤
                   Lp * |s - t|) := by

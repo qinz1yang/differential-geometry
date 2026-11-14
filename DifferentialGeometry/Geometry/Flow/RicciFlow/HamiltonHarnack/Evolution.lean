@@ -883,33 +883,13 @@ theorem hamiltonNablaPField_apply
   funext q
   fin_cases q <;> rfl
 
-def hamiltonRicciSquareFieldPerm : Equiv.Perm (Fin 4) where
-  toFun q := if q = 0 then 2 else if q = 1 then 0 else if q = 2 then 1 else 3
-  invFun q := if q = 0 then 1 else if q = 1 then 2 else if q = 2 then 0 else 3
-  left_inv q := by
-    fin_cases q <;> simp
-  right_inv q := by
-    fin_cases q <;> simp
-
-def hamiltonCurvatureRicciFieldPerm : Equiv.Perm (Fin 6) where
-  toFun q :=
-    if q = 0 then 4 else if q = 1 then 0 else if q = 2 then 2 else
-      if q = 3 then 5 else if q = 4 then 1 else 3
-  invFun q :=
-    if q = 0 then 1 else if q = 1 then 4 else if q = 2 then 2 else
-      if q = 3 then 5 else if q = 4 then 0 else 3
-  left_inv q := by
-    fin_cases q <;> simp
-  right_inv q := by
-    fin_cases q <;> simp
-
 noncomputable def hamiltonRicciSquareField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
   metricTraceFirstTwoField (I := I) (M := M) g
-    (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) hamiltonRicciSquareFieldPerm
+    (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) DifferentialGeometry.Geometry.Curvature.ricciSquarePerm
       (tensor0SFieldProduct (∞ : WithTop ℕ∞)
         (metricRicci (I := I) (M := M) g)
         (metricRicci (I := I) (M := M) g)))
@@ -922,7 +902,7 @@ noncomputable def hamiltonCurvatureRicciField
   metricTraceFirstTwoField (I := I) (M := M) g
     (metricTraceFirstTwoField (I := I) (M := M) g
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-        hamiltonCurvatureRicciFieldPerm
+        DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm
         (tensor0SFieldProduct (∞ : WithTop ℕ∞)
           (metricRm04 (I := I) (M := M) g)
           (metricRicci (I := I) (M := M) g))))
@@ -994,7 +974,7 @@ noncomputable def hamiltonNablaRicciSquareField
   metricTraceFirstTwoField (I := I) (M := M) g
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle 2)
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-        (frontExtendEquiv hamiltonRicciSquareFieldPerm)
+        (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.ricciSquarePerm)
         (hamiltonRicciSquareProductNablaField (I := I) g)))
 
 noncomputable def hamiltonCurvatureRicciProductNablaField
@@ -1019,7 +999,7 @@ noncomputable def hamiltonCurvatureRicciInnerNablaField
   metricTraceFirstTwoField (I := I) (M := M) g
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle 4)
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-        (frontExtendEquiv hamiltonCurvatureRicciFieldPerm)
+        (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm)
         (hamiltonCurvatureRicciProductNablaField (I := I) g)))
 
 noncomputable def hamiltonNablaCurvatureRicciField
@@ -1065,7 +1045,7 @@ private theorem hamiltonNablaCurvatureRicciField_realizes
   have hProduct := nabla0S_product_realizes (I := I) cov
     Rm Ric nablaRm nablaRic hRm hRic
   have hPerm := totalNabla0SRealizes_domDomCongr (I := I) cov
-    hamiltonCurvatureRicciFieldPerm
+    DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm
     (tensor0SFieldProduct (∞ : WithTop ℕ∞) Rm Ric)
     (hamiltonCurvatureRicciProductNablaField (I := I) g)
     (by simpa [Rm, Ric, nablaRm, nablaRic,
@@ -1073,16 +1053,16 @@ private theorem hamiltonNablaCurvatureRicciField_realizes
   have hInner := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
     (s := 4) cov g hmc
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-      hamiltonCurvatureRicciFieldPerm
+      DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm
       (tensor0SFieldProduct (∞ : WithTop ℕ∞) Rm Ric))
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-      (frontExtendEquiv hamiltonCurvatureRicciFieldPerm)
+      (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm)
       (hamiltonCurvatureRicciProductNablaField (I := I) g)) hPerm
   have hOuter := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
     (s := 2) cov g hmc
     (metricTraceFirstTwoField (I := I) (M := M) g
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-        hamiltonCurvatureRicciFieldPerm
+        DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm
         (tensor0SFieldProduct (∞ : WithTop ℕ∞) Rm Ric)))
     (hamiltonCurvatureRicciInnerNablaField (I := I) g)
     (by simpa [hamiltonCurvatureRicciInnerNablaField] using hInner)
@@ -1301,7 +1281,7 @@ private noncomputable def hamiltonNabla2CurvatureRicciExpectedField
             (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
               (frontExtendEquiv (traceNablaShuffle 4))
               (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-                (frontExtendEquiv (frontExtendEquiv hamiltonCurvatureRicciFieldPerm))
+                (frontExtendEquiv (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm))
                 (hamiltonCurvatureRicciProductNabla2Field (I := I) g)))))))
 
 noncomputable def hamiltonCurvatureRicciRoughLaplacianField
@@ -1398,36 +1378,36 @@ private theorem hamiltonNabla2CurvatureRicciField_eq_expected
       hamiltonCurvatureRicciProductNabla2Field] using
       TotalNabla0SRealizes.add hLeft hRight
   have hPerm := totalNabla0SRealizes_domDomCongr (I := I) cov
-    (frontExtendEquiv hamiltonCurvatureRicciFieldPerm) PNabla PNabla2 hPNabla
+    (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm) PNabla PNabla2 hPNabla
   have hInnerPerm := totalNabla0SRealizes_domDomCongr (I := I) cov
     (traceNablaShuffle 4)
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-      (frontExtendEquiv hamiltonCurvatureRicciFieldPerm) PNabla)
+      (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm) PNabla)
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-      (frontExtendEquiv (frontExtendEquiv hamiltonCurvatureRicciFieldPerm)) PNabla2)
+      (frontExtendEquiv (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm)) PNabla2)
     hPerm
   have hInner := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
     (s := 5) cov g hmc
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle 4)
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-        (frontExtendEquiv hamiltonCurvatureRicciFieldPerm) PNabla))
+        (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm) PNabla))
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
       (frontExtendEquiv (traceNablaShuffle 4))
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-        (frontExtendEquiv (frontExtendEquiv hamiltonCurvatureRicciFieldPerm)) PNabla2))
+        (frontExtendEquiv (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm)) PNabla2))
     hInnerPerm
   have hOuterPerm := totalNabla0SRealizes_domDomCongr (I := I) cov
     (traceNablaShuffle 2)
     (metricTraceFirstTwoField (I := I) (M := M) g
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle 4)
         (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-          (frontExtendEquiv hamiltonCurvatureRicciFieldPerm) PNabla)))
+          (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm) PNabla)))
     (metricTraceFirstTwoField (I := I) (M := M) g
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle 5)
         (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
           (frontExtendEquiv (traceNablaShuffle 4))
           (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-            (frontExtendEquiv (frontExtendEquiv hamiltonCurvatureRicciFieldPerm)) PNabla2))))
+            (frontExtendEquiv (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm)) PNabla2))))
     hInner
   have hExpected := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
     (s := 3) cov g hmc
@@ -1435,7 +1415,7 @@ private theorem hamiltonNabla2CurvatureRicciField_eq_expected
       (metricTraceFirstTwoField (I := I) (M := M) g
         (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (traceNablaShuffle 4)
           (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-            (frontExtendEquiv hamiltonCurvatureRicciFieldPerm) PNabla))))
+            (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm) PNabla))))
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
       (frontExtendEquiv (traceNablaShuffle 2))
       (metricTraceFirstTwoField (I := I) (M := M) g
@@ -1443,7 +1423,7 @@ private theorem hamiltonNabla2CurvatureRicciField_eq_expected
           (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
             (frontExtendEquiv (traceNablaShuffle 4))
             (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-              (frontExtendEquiv (frontExtendEquiv hamiltonCurvatureRicciFieldPerm))
+              (frontExtendEquiv (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm))
               PNabla2)))))
     hOuterPerm
   have hCanonical : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
@@ -2037,7 +2017,7 @@ private theorem hamiltonCurvatureRicciRoughLaplacianField_apply_orthonormal
             (traceNablaShuffle 3 (frontExtendEquiv (traceNablaShuffle 2) i)))
         (traceNablaShuffle 5
           (frontExtendEquiv (traceNablaShuffle 4)
-            (frontExtendEquiv (frontExtendEquiv hamiltonCurvatureRicciFieldPerm) i)))
+            (frontExtendEquiv (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm) i)))
   change (∑ e : Fin n, ∑ d : Fin n, ∑ c : Fin n,
       hamiltonCurvatureRicciProductNabla2Field (I := I) g x (slots e d c)) = _
   have hslots (e d c : Fin n) :
@@ -3547,13 +3527,13 @@ private theorem hamiltonRicciSquareField_apply_basis
     tensor0SField_product_apply]
   have hleft :
       ((fun q => metricTraceInput (I := I) (basis i) (basis j)
-        (vec2 (I := I) A B) (hamiltonRicciSquareFieldPerm q)) ∘ Fin.castAdd 2) =
+        (vec2 (I := I) A B) (DifferentialGeometry.Geometry.Curvature.ricciSquarePerm q)) ∘ Fin.castAdd 2) =
         vec2 (I := I) A (basis i) := by
     funext q
     fin_cases q <;> rfl
   have hright :
       ((fun q => metricTraceInput (I := I) (basis i) (basis j)
-        (vec2 (I := I) A B) (hamiltonRicciSquareFieldPerm q)) ∘ Fin.natAdd 2) =
+        (vec2 (I := I) A B) (DifferentialGeometry.Geometry.Curvature.ricciSquarePerm q)) ∘ Fin.natAdd 2) =
         vec2 (I := I) (basis j) B := by
     funext q
     fin_cases q <;> rfl
@@ -3596,7 +3576,7 @@ private theorem hamiltonCurvatureRicciField_apply_basis
       ((fun q =>
         metricTraceInput (I := I) (basis k) (basis l)
           (metricTraceInput (I := I) (basis i) (basis j) (vec2 (I := I) A B))
-          (hamiltonCurvatureRicciFieldPerm q)) ∘ Fin.castAdd 2) =
+          (DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm q)) ∘ Fin.castAdd 2) =
         vec4 (I := I) A (basis k) (basis i) B := by
     funext q
     fin_cases q <;> rfl
@@ -3604,7 +3584,7 @@ private theorem hamiltonCurvatureRicciField_apply_basis
       ((fun q =>
         metricTraceInput (I := I) (basis k) (basis l)
           (metricTraceInput (I := I) (basis i) (basis j) (vec2 (I := I) A B))
-          (hamiltonCurvatureRicciFieldPerm q)) ∘ Fin.natAdd 4) =
+          (DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm q)) ∘ Fin.natAdd 4) =
         vec2 (I := I) (basis l) (basis j) := by
     funext q
     fin_cases q <;> rfl
@@ -7831,22 +7811,22 @@ private theorem metricNablaRicciTimeDerivativeExpandedField_realizes
   have hSquareProduct := nabla0S_product_realizes (I := I) cov
     Ric Ric nablaRic nablaRic hRic hRic
   have hSquarePerm := totalNabla0SRealizes_domDomCongr (I := I) cov
-    hamiltonRicciSquareFieldPerm
+    DifferentialGeometry.Geometry.Curvature.ricciSquarePerm
     (tensor0SFieldProduct (∞ : WithTop ℕ∞) Ric Ric)
     (hamiltonRicciSquareProductNablaField (I := I) g)
     (by simpa [Ric, nablaRic, hamiltonRicciSquareProductNablaField] using hSquareProduct)
   have hSquare := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
     (s := 2) cov g hmc
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-      hamiltonRicciSquareFieldPerm
+      DifferentialGeometry.Geometry.Curvature.ricciSquarePerm
       (tensor0SFieldProduct (∞ : WithTop ℕ∞) Ric Ric))
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-      (frontExtendEquiv hamiltonRicciSquareFieldPerm)
+      (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.ricciSquarePerm)
       (hamiltonRicciSquareProductNablaField (I := I) g)) hSquarePerm
   have hCurvatureProduct := nabla0S_product_realizes (I := I) cov
     Rm Ric nablaRm nablaRic hRm hRic
   have hCurvaturePerm := totalNabla0SRealizes_domDomCongr (I := I) cov
-    hamiltonCurvatureRicciFieldPerm
+    DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm
     (tensor0SFieldProduct (∞ : WithTop ℕ∞) Rm Ric)
     (hamiltonCurvatureRicciProductNablaField (I := I) g)
     (by simpa [Rm, Ric, nablaRm, nablaRic,
@@ -7854,16 +7834,16 @@ private theorem metricNablaRicciTimeDerivativeExpandedField_realizes
   have hCurvatureInner := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
     (s := 4) cov g hmc
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-      hamiltonCurvatureRicciFieldPerm
+      DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm
       (tensor0SFieldProduct (∞ : WithTop ℕ∞) Rm Ric))
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-      (frontExtendEquiv hamiltonCurvatureRicciFieldPerm)
+      (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm)
       (hamiltonCurvatureRicciProductNablaField (I := I) g)) hCurvaturePerm
   have hCurvature := nablaRealizes_metricTraceFirstTwo (I := I) (M := M)
     (s := 2) cov g hmc
     (metricTraceFirstTwoField (I := I) (M := M) g
       (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-        hamiltonCurvatureRicciFieldPerm
+        DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm
         (tensor0SFieldProduct (∞ : WithTop ℕ∞) Rm Ric)))
     (hamiltonCurvatureRicciInnerNablaField (I := I) g)
     (by simpa [hamiltonCurvatureRicciInnerNablaField] using hCurvatureInner)
@@ -7969,7 +7949,7 @@ private theorem hamiltonNablaRicciSquareField_apply_orthonormal
       (fun i => metricTraceInput (I := I) (basis d) (basis d)
           (vec3 (I := I) (basis a) (basis b) (basis c))
             (traceNablaShuffle 2
-              (frontExtendEquiv hamiltonRicciSquareFieldPerm i))) =
+              (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.ricciSquarePerm i))) =
         vec5 (I := I) (basis a) (basis b) (basis d) (basis d) (basis c) := by
     funext q
     fin_cases q <;> rfl
@@ -8046,7 +8026,7 @@ private theorem hamiltonCurvatureRicciInnerNablaField_apply_orthonormal
       (fun i => metricTraceInput (I := I) (basis d) (basis d)
           (vec5 (I := I) (basis a) (basis e) (basis e) (basis b) (basis c))
             (traceNablaShuffle 4
-              (frontExtendEquiv hamiltonCurvatureRicciFieldPerm i))) = slots := by
+              (frontExtendEquiv DifferentialGeometry.Geometry.Curvature.curvatureRicciPerm i))) = slots := by
     funext q
     fin_cases q <;> rfl
   rw [hslots, hamiltonCurvatureRicciProductNablaField]

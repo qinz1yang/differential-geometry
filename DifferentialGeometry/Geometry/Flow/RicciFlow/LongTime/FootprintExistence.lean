@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Footprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
 
 @[expose] public section
 
@@ -77,20 +78,6 @@ end MetricCutCapEvent
 
 namespace ObservedHistory
 
-theorem metricScalarAt_eq_of_heq_stage (H : ObservedHistory.{u}) (i : Fin H.eventCount)
-    {σ : Icc (0 : ℝ) H.horizon} (hσ : (σ : ℝ) = H.time i.succ) {y : (H.stageAt σ).Carrier}
-    {q : (H.stage i.succ).Carrier} (hq : HEq y q) :
-    metricScalarAt (H.stageMetric (H.activeStage σ) σ) y =
-      metricScalarAt (H.event i).outputMetric q := by
-  obtain rfl : σ = H.stageTime i.succ := Subtype.ext hσ
-  have hP : H.stageAt (H.stageTime i.succ) = H.stage i.succ :=
-    congrArg H.stage (H.activeStage_stageTime i.succ)
-  have hg : HEq (H.stageMetric (H.activeStage (H.stageTime i.succ)) (H.stageTime i.succ))
-      (H.event i).outputMetric :=
-    (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
-      (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
-  exact DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq hP hg hq
-
 theorem not_good_of_scalar_nonpos (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {v : Icc (0 : ℝ) H.horizon} {z : (H.stageAt v).Carrier}
     (hle : metricScalarAt (H.stageMetric (H.activeStage v) v) z ≤ 0) :
@@ -141,7 +128,7 @@ theorem scalar_pos_of_hfoot {P : OrientedThreeStage.{u}} {g : P.Metric}
     ⟨cast (congrArg OrientedThreeStage.Carrier hP).symm q, cast_heq _ _⟩
   have hle : metricScalarAt (H.stageMetric (H.activeStage (H.stageTime i.succ))
       (H.stageTime i.succ)) y ≤ 0 :=
-    (H.metricScalarAt_eq_of_heq_stage i rfl hq).trans_le (not_lt.mp hneg)
+    (H.scalar_eq_of_heq i rfl hq).trans_le (not_lt.mp hneg)
   obtain ⟨D⟩ := hfoot nn cc hcc i (H.stageTime i.succ) y rfl
     (H.not_good_of_scalar_nonpos hle) p' q hq hcross
   exact hneg D.Q_pos
@@ -276,7 +263,7 @@ theorem eventually_nonempty_bufferedFootprintData_of_terminal_scalar_bound {P : 
   filter_upwards [hB] with k hk
   intro p' q hq hcross
   have hRq : R k = metricScalarAt ((Kh k).event (i k)).outputMetric q :=
-    (hRdef k).trans ((Kh k).metricScalarAt_eq_of_heq_stage (i k) (hi k) hq)
+    (hRdef k).trans ((Kh k).scalar_eq_of_heq (i k) (hi k) hq)
   obtain ⟨pp, Rc, Lb, R', hδ, hsc, hR', hLb⟩ := hk p' q hq hcross
   rw [hRq] at hR'
   exact (Kh k).nonempty_bufferedFootprintData_of_terminal_scalar_bound (i k) hε0 hε hC1f hC2f hm0 hm1 hkk hcross

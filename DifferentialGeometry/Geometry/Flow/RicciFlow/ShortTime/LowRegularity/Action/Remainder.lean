@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Polarization
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.PathIntegral
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.LowOrderRicciBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.TopOrderBounds
 
 @[expose] public section
 
@@ -128,8 +129,6 @@ theorem metricComparisonEndomorphismField_inner_eq
         cotangentToDual (I := I) (x := x)
           (g0FlatCLM (I := I) g x v) w from rfl]
   rw [cotangentToDual_g0FlatCLM]
-def connectionDifferenceLowOrderPermutation : Equiv.Perm (Fin 3) :=
-  ⟨![2, 0, 1], ![1, 2, 0], by decide, by decide⟩
 def connectionDifferenceLowOrderOperator
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 3 3 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 3 3
@@ -260,8 +259,6 @@ private theorem connLowOp_app
       exact koszulOp_app (I := I) (M := M) g T hT]
   exact connLowerK (I := I) (M := M) g gm T htie
 
-def ricciConnectionDifferenceDerivativeCyclicPermutation : Equiv.Perm (Fin 4) :=
-  ⟨![1, 2, 3, 0], ![3, 0, 1, 2], by decide, by decide⟩
 def ricciConnectionDifferenceDerivativeFirstPairSwap : Equiv.Perm (Fin 4) :=
   ⟨![1, 0, 2, 3], ![1, 0, 2, 3], by decide, by decide⟩
 private def gradRotate : Equiv.Perm (Fin 4) :=
@@ -2347,6 +2344,7 @@ private theorem lieLow_decomp
 omit sigmaCompactSpace in
 omit [I.Boundaryless] in
 private theorem selfLow_decomp
+    [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}
     (hδ : gFibreOpBound (I := I) (M := M) g
@@ -2397,6 +2395,7 @@ private def oldRicci
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem selfLow_eq
+    [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}
     (hδ : gFibreOpBound (I := I) (M := M) g
@@ -3367,12 +3366,6 @@ noncomputable def lowerScaleActionCoefficients
     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g
 
 namespace RicciDeTurckLowOrder
-
-def connectionDifferenceLowOrderPermutation : Equiv.Perm (Fin 3) :=
-  ⟨![2, 0, 1], ![1, 2, 0], by decide, by decide⟩
-
-def ricciConnectionDifferenceDerivativeCyclicPermutation : Equiv.Perm (Fin 4) :=
-  ⟨![1, 2, 3, 0], ![3, 0, 1, 2], by decide, by decide⟩
 
 def ricciConnectionDifferenceDerivativeFirstPairSwap : Equiv.Perm (Fin 4) :=
   ⟨![1, 0, 2, 3], ![1, 0, 2, 3], by decide, by decide⟩
@@ -5015,6 +5008,7 @@ private theorem aa_h2_of
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem norm_iteratedCovGrad_covGrad_sq_eq
+    [I.Boundaryless] [T2Space M] [sigmaCompactSpace : SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
     (S : SmoothCcTensor g r s) :
     ‖iteratedCovGrad (I := I) g r (s + 1) i
@@ -9160,13 +9154,13 @@ theorem exists_ricciConnectionDerivativeTransposedCoefficient_covariantJetNormSq
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
             (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedMonomial (I := I) (M := M)
-              g g₁ W RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) +
+              g g₁ W ricciConnectionDifferenceDerivativeCyclicPermutation) +
           covariantJetNormSq (I := I) (M := M) g 2
             (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedMonomial (I := I) (M := M)
               g g₁ W RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)) ≤
         2 * (Cm * Kpair * Zw R + Cm * Kpair * Zw R) :=
           mul_le_mul_of_nonneg_left
-            (add_le_add (hMono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation)
+            (add_le_add (hMono ricciConnectionDifferenceDerivativeCyclicPermutation)
               (hMono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)) (by norm_num)
       _ = Zt R := by simp only [Zt]; ring
   have hDag : covariantJetNormSq (I := I) (M := M) g 2
@@ -12826,6 +12820,7 @@ theorem exists_lowerScaleFirstOrderAction_thirdToSecondOrder_bound
 
 omit [BoundarylessManifold I M] in
 theorem exists_lowerScaleFirstOrderAction_secondToFirstOrder_bound
+    [BoundarylessManifold I M] [T2Space M] [sigmaCompactSpace : SigmaCompactSpace M]
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧

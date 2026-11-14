@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BoundaryIsotopy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BoundaryIsotopyFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionEuclidean
 
 @[expose] public section
@@ -24,16 +25,9 @@ variable [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace
     [hNonempty : Nonempty M] [SigmaCompactSpace M]
 variable {a b : ℝ}
 
-def LoopFamilyVelocityExtensionProperty (a b : ℝ) : Prop :=
-  ∀ γ : ℝ → ContinuousFreeLoop M,
-    (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) →
-    (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b) →
-    (∀ t ∈ Icc a b, Topology.IsEmbedding (γ t)) →
-    LoopFamilyVelocityExtension (I := I) a b γ
-
 omit [CompleteSpace E] hNonempty in
 theorem loopFamily_boundary_isotopy_of_velocityExtensionProperty
-    (h : LoopFamilyVelocityExtensionProperty (I := I) (M := M) a b)
+    (h : HasBoundaryIsotopyVelocityExtension (I := I) (M := M) a b)
     (γ : ℝ → ContinuousFreeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
@@ -55,7 +49,7 @@ theorem loopFamilyVelocityExtensionProperty_of_allWindows
       (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a' b') →
       (∀ t ∈ Icc a' b', Topology.IsEmbedding (γ t)) →
       LoopFamilyVelocityExtension (I := I) a' b' γ) :
-    LoopFamilyVelocityExtensionProperty (I := I) (M := M) a b :=
+    HasBoundaryIsotopyVelocityExtension (I := I) (M := M) a b :=
   fun γ hγ hi hemb => h a b γ hγ hi hemb
 
 end Manifold

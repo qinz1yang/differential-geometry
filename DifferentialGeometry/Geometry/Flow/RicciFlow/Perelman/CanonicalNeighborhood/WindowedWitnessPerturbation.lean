@@ -42,117 +42,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem weighted_error_covariant_norm_tendsto_of_uniform_perturbation
-    (g : ℝ → SmoothRiemannianMetric I M)
-    (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (A' : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2) (p : M)
-    {V : Set E} (hV : IsOpen V) (hVt : V ⊆ (extChartAt I p).target)
-    {J L : Set ℝ}
-    (hgram : ∀ i j : Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun z : ℝ × E => chartGramOnE (I := I) (g z.1) p i j z.2) (L ×ˢ V))
-    (hA : ∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun z : ℝ × E => A z.1 ((extChartAt I p).symm z.2)
-        (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z.2))) (J ×ˢ V))
-    (hB : ∀ slots : Fin 2 → Fin (Module.finrank ℝ E), ContDiffOn ℝ ∞
-      (fun z : ℝ × E => B z.1 ((extChartAt I p).symm z.2)
-        (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z.2))) (L ×ˢ V))
-    (hunif : ∀ slots : Fin 2 → Fin (Module.finrank ℝ E),
-      ∀ Q : Set E, IsCompact Q → Q ⊆ V → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
-      ∃ N : ℕ, ∀ n ≥ N, ∀ τ ∈ J, ∀ z ∈ Q,
-        ‖iteratedFDeriv ℝ r (fun w => (A' n τ - A τ) ((extChartAt I p).symm w)
-          (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm w))) z‖ ≤ ε)
-    (m : ℕ → ℕ) (hm : Tendsto m atTop atTop)
-    (tau upsilon : ℕ → ℝ) (htau : ∀ n, tau n ∈ J) (hupsilon : ∀ n, upsilon n ∈ L)
-    {t u : ℝ} (ht : t ∈ J) (hu : u ∈ L)
-    (htlim : Tendsto tau atTop (𝓝 t)) (hulim : Tendsto upsilon atTop (𝓝 u))
-    (c alpha beta : ℕ → ℝ) (hc : ∀ n, 0 < c n)
-    {c₀ alpha₀ beta₀ : ℝ} (hc₀ : 0 < c₀)
-    (hclim : Tendsto c atTop (𝓝 c₀))
-    (halim : Tendsto alpha atTop (𝓝 alpha₀)) (hblim : Tendsto beta atTop (𝓝 beta₀))
-    {K : Set E} (hK : IsCompact K) (hKV : K ⊆ V)
-    (z : ℕ → E) (hzK : ∀ n, z n ∈ K) {z₀ : E} (hz₀ : z₀ ∈ K)
-    (hz : Tendsto z atTop (𝓝 z₀)) (a : ℕ) :
-    Tendsto (fun n => tensor02CovDerivNormWith (I := I) a
-      (alpha n • A' (m n) (tau n) - beta n • B (upsilon n))
-      (scaleMetric (c n) (hc n) (g (upsilon n)))
-      (scaleMetric (c n) (hc n) (g (upsilon n))) ((extChartAt I p).symm (z n)))
-      atTop (𝓝 (tensor02CovDerivNormWith (I := I) a
-        (alpha₀ • A t - beta₀ • B u)
-        (scaleMetric c₀ hc₀ (g u)) (scaleMetric c₀ hc₀ (g u)) ((extChartAt I p).symm z₀))) := by
-  apply tensor02_covariant_norm_tendsto_of_smooth_chart_convergence
-    (fun n => scaleMetric (c n) (hc n) (g (upsilon n))) (scaleMetric c₀ hc₀ (g u))
-    (fun n => alpha n • A' (m n) (tau n) - beta n • B (upsilon n))
-    (alpha₀ • A t - beta₀ • B u) p hV hVt ?_ ?_ hK hKV z hzK hz₀ hz a
-  · intro i j
-    convert mapCInfConvergenceOnCompacts_smul_of_tendsto_parameter
-      (G := fun s y => chartGramOnE (I := I) (g s) p i j y)
-      hV (hgram i j) upsilon hupsilon hu hulim c hclim using 1
-    · funext n y
-      simp [chartGramOnE,
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
-    · funext y
-      simp [chartGramOnE,
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
-  · intro slots
-    let comp (X : Tensor0SField (I := I) (M := M) (n := ∞) 2) (y : E) : ℝ :=
-      X ((extChartAt I p).symm y)
-        (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm y))
-    have hcomp (X : Tensor0SField (I := I) (M := M) (n := ∞) 2) : ContDiffOn ℝ ∞ (comp X) V :=
-      tensor_field_chart_components_contDiffOn X p hVt slots
-    let f (s : ℝ) (y : E) := A s ((extChartAt I p).symm y)
-      (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm y))
-    let k (s : ℝ) (y : E) := B s ((extChartAt I p).symm y)
-      (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm y))
-    have hfc (s : ℝ) (hs : s ∈ J) : ContDiffOn ℝ ∞ (f s) V :=
-      (hA slots).comp (f := fun y => (s, y)) (contDiffOn_const.prodMk contDiffOn_id)
-        (fun _ hy => ⟨hs, hy⟩)
-    have hkc (s : ℝ) (hs : s ∈ L) : ContDiffOn ℝ ∞ (k s) V :=
-      (hB slots).comp (f := fun y => (s, y)) (contDiffOn_const.prodMk contDiffOn_id)
-        (fun _ hy => ⟨hs, hy⟩)
-    have hsub := mapCInfConvergence_prodMk hV
-      (mapCInfConvergenceOnCompacts_smul_of_tendsto_parameter
-        (G := f) hV (hA slots) tau htau ht htlim alpha halim)
-      (mapCInfConvergenceOnCompacts_smul_of_tendsto_parameter
-        (G := k) hV (hB slots) upsilon hupsilon hu hulim beta hblim)
-      (fun n => contDiffOn_const.mul (hfc (tau n) (htau n)))
-      (contDiffOn_const.mul (hfc t ht))
-      (fun n => contDiffOn_const.mul (hkc (upsilon n) (hupsilon n)))
-      (contDiffOn_const.mul (hkc u hu))
-    have hsubc : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ => z.1 - z.2) Set.univ :=
-      contDiffOn_fst.sub contDiffOn_snd
-    have hmain : MapCInfConvergenceOnCompacts V
-        (fun n => comp (alpha n • A (tau n) - beta n • B (upsilon n)))
-        (comp (alpha₀ • A t - beta₀ • B u)) := by
-      have hh := MapCInfConvergenceOnCompacts.comp hV isOpen_univ hsub
-        (mapCInfConvergence_const (U := (Set.univ : Set (ℝ × ℝ))) (fun z : ℝ × ℝ => z.1 - z.2))
-        (fun n => (contDiffOn_const.mul (hfc (tau n) (htau n))).prodMk
-          (contDiffOn_const.mul (hkc (upsilon n) (hupsilon n))))
-        ((contDiffOn_const.mul (hfc t ht)).prodMk (contDiffOn_const.mul (hkc u hu)))
-        (fun _ => hsubc) hsubc (mapsTo_univ _ _) (fun _ => mapsTo_univ _ _)
-      simpa only [comp, f, k, ContMDiffSection.coe_sub, ContMDiffSection.coe_smul, Pi.sub_apply,
-        Pi.smul_apply, Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul] using hh
-    have hdiff : MapCInfConvergenceOnCompacts V
-        (fun n => comp (A' (m n) (tau n) - A (tau n))) (fun _ => 0) :=
-      Analysis.mapCInfConvergence_zero_of_uniform_sampled_jets hV (fun n s => comp (A' n s - A s))
-        (fun n s _ => hcomp _) (fun Q hQ hQV r ε hε => hunif slots Q hQ hQV r ε hε)
-        m hm tau htau
-    have hweight : MapCInfConvergenceOnCompacts V (fun n (_ : E) => alpha n • (1 : ℝ))
-        (fun _ => alpha₀ • (1 : ℝ)) :=
-      mapCInfConvergenceOnCompacts_smul_of_tendsto_parameter
-        (G := fun (_ : ℝ) (_ : E) => (1 : ℝ)) (A := Set.univ) hV contDiffOn_const
-        (fun _ => (0 : ℝ)) (fun _ => mem_univ _) (mem_univ _) tendsto_const_nhds alpha halim
-    have hprod := mapCInfConvergence_mul hV hweight hdiff (fun _ => contDiffOn_const)
-      contDiffOn_const (fun n => hcomp _) contDiffOn_const
-    have hsum := mapCInf_add_on_open hV hmain hprod (fun n => hcomp _) (hcomp _)
-      (fun n => contDiffOn_const.mul (hcomp _)) (contDiffOn_const.mul contDiffOn_const)
-    convert hsum using 1
-    · funext n y
-      simp only [comp, ContMDiffSection.coe_sub, ContMDiffSection.coe_smul, Pi.sub_apply,
-        Pi.smul_apply, Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
-      ring
-    · funext y
-      simp only [comp, mul_zero, add_zero]
-
 theorem weighted_error_covariant_norm_tendsto_at_point_of_uniform_perturbation
     (g : ℝ → SmoothRiemannianMetric I M)
     (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
@@ -191,7 +80,7 @@ theorem weighted_error_covariant_norm_tendsto_at_point_of_uniform_perturbation
         (scaleMetric c₀ hc₀ (g u)) (scaleMetric c₀ hc₀ (g u)) p)) := by
   obtain ⟨K, z, hK, hKV, hpK, hzK, hz, heq⟩ :=
     Geometry.Metric.Convergence.exists_compact_chart_sequence p hV hpV y hy
-  have hn := weighted_error_covariant_norm_tendsto_of_uniform_perturbation g A B A' p hV hVt
+  have hn := DifferentialGeometry.Geometry.Metric.weighted_error_covariant_norm_tendsto_of_uniform_perturbation g A B A' p hV hVt
     hgram hA hB hunif m hm tau upsilon htau hupsilon ht hu htlim hulim c alpha beta hc hc₀
     hclim halim hblim hK hKV z hzK hpK hz a
   rw [(extChartAt I p).left_inv (mem_extChartAt_source p)] at hn

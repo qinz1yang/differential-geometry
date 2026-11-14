@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceCopy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CylinderReferenceInitialCharts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedLimitCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.BufferedReference
@@ -88,13 +89,12 @@ private theorem solutionOn_closed_of_joint_gram
 end
 
 abbrev StandardCylinderIdentification.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev StandardCylinderIdentification.Q := cylinderReferenceCopy.Q
 private abbrev C := Metric.sphere (0 : StandardCylinderIdentification.E3) 1 × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance : ConnectedSpace (Metric.sphere (0 : StandardCylinderIdentification.E3) 1) :=
   Subtype.connectedSpace (isConnected_sphere
     (Module.one_lt_rank_of_one_lt_finrank (by simp [StandardCylinderIdentification.E3])) (0 : StandardCylinderIdentification.E3) zero_le_one)
-private local instance : ConnectedSpace StandardCylinderIdentification.Q :=
+private local instance : ConnectedSpace CylinderReferenceInitialCharts.Q :=
   cylinderReferenceCopy.equiv.toHomeomorph.connectedSpace_iff.mp inferInstance
 
 private theorem shrinkingCylinder_curvature_bound {b : ℝ} (hb : b < 1) :
@@ -140,20 +140,20 @@ private theorem shrinkingCylinder_curvature_bound {b : ℝ} (hb : b < 1) :
   exact mul_le_mul hisq hrm (normSq0S_nonneg _ _ _ _) (sq_nonneg _)
 
 private theorem cylinder_limit_eq_shrinking_of_closed_solution
-    {τ : ℝ} (hτ : 0 < τ) (g : ℝ → SmoothRiemannianMetric (𝓡 3) StandardCylinderIdentification.Q)
-    (hgram : ∀ (q : StandardCylinderIdentification.Q) (i j : Fin (Module.finrank ℝ StandardCylinderIdentification.E3)),
+    {τ : ℝ} (hτ : 0 < τ) (g : ℝ → SmoothRiemannianMetric (𝓡 3) CylinderReferenceInitialCharts.Q)
+    (hgram : ∀ (q : CylinderReferenceInitialCharts.Q) (i j : Fin (Module.finrank ℝ StandardCylinderIdentification.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × StandardCylinderIdentification.Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) q p.2 i j)
+        (fun p : ℝ × CylinderReferenceInitialCharts.Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) q p.2 i j)
         (Icc 0 τ ×ˢ (trivializationAt StandardCylinderIdentification.E3 (TangentSpace (𝓡 3)) q).baseSet))
-    (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : StandardCylinderIdentification.Q) (v w : TangentSpace (𝓡 3) q),
+    (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : CylinderReferenceInitialCharts.Q) (v w : TangentSpace (𝓡 3) q),
       HasDerivAt (fun s => (g s).inner q v w) (-2 * ricciTensor (g t) q v w) t)
     (hzero : g 0 = cylinderReferenceMetric)
-    (hcurv : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc 0 τ, ∀ q : StandardCylinderIdentification.Q,
+    (hcurv : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Icc 0 τ, ∀ q : CylinderReferenceInitialCharts.Q,
       normSq0S (g t) q 4 (metricRm04 (g t) q) ≤ K) :
     ∀ t ∈ Icc 0 τ, t < 1 →
       Diffeomorph.pullbackMetricCross (g t) cylinderReferenceCopy.equiv =
         shrinkingCylinderMetric (E := StandardCylinderIdentification.E3) t := by
-  let S₁ : SolutionOn (I := 𝓡 3) (M := StandardCylinderIdentification.Q) (RealTimeInterval.closed 0 τ hτ.le) :=
+  let S₁ : SolutionOn (I := 𝓡 3) (M := CylinderReferenceInitialCharts.Q) (RealTimeInterval.closed 0 τ hτ.le) :=
     { base := { metric := g } }
   have hS₁ : IsSolutionOn S₁ := solutionOn_closed_of_joint_gram hτ g hgram hpde
   let S₂c : SolutionOn (I := IC) (M := C)
@@ -226,12 +226,12 @@ theorem standard_cylinder_closed_limit_eq_shrinking
     (bf : BumpFamily Φ)
     (co : FlowMetricConvergenceData Φ cylinderReferenceMetric bf hsrc htgt 0 τ)
     (hzero : co.gInf 0 = cylinderReferenceMetric)
-    (hgram : ∀ (q : StandardCylinderIdentification.Q) (i j : Fin (Module.finrank ℝ StandardCylinderIdentification.E3)),
+    (hgram : ∀ (q : CylinderReferenceInitialCharts.Q) (i j : Fin (Module.finrank ℝ StandardCylinderIdentification.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × StandardCylinderIdentification.Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (fun p : ℝ × CylinderReferenceInitialCharts.Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
           (co.gInf p.1) q p.2 i j)
         (Icc 0 τ ×ˢ (trivializationAt StandardCylinderIdentification.E3 (TangentSpace (𝓡 3)) q).baseSet))
-    (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : StandardCylinderIdentification.Q) (v w : TangentSpace (𝓡 3) q),
+    (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : CylinderReferenceInitialCharts.Q) (v w : TangentSpace (𝓡 3) q),
       HasDerivAt (fun s => (co.gInf s).inner q v w)
         (-2 * ricciTensor (co.gInf t) q v w) t) :
     ∀ t ∈ Icc 0 τ, t < 1 →

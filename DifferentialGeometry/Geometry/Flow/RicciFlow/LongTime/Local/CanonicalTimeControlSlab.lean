@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceAnchorOpen
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
 
 @[expose] public section
 
@@ -22,13 +23,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 universe u
 
 namespace ObservedHistory
-
-theorem activeStage_eq_of_slab (H : ObservedHistory.{u}) (j : Fin H.eventCount)
-    (τ : Icc (0 : ℝ) H.horizon) (h1 : H.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < H.time j.succ) :
-    H.activeStage τ = j.castSucc :=
-  (H.mem_stageDomain_iff τ j.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-      (show (τ : ℝ) ∈ Ico (H.time j.castSucc) (H.time j.succ) from ⟨h1, h2⟩))
 
 theorem witness_of_stage (H : ObservedHistory.{u}) (j : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : m = j.castSucc) (τ : ℝ) {eps C1 C2 : ℝ}
@@ -75,7 +69,7 @@ theorem witness_of_hgood_slab {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       W.capTubeHasNeckChart eps := by
   have h0 : (0 : ℝ) ≤ τ := (H.time_nonneg _).trans hτ1.le
   let τI : Icc (0 : ℝ) H.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
-  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_slab j τI hτ1.le hτ2
+  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_mem_slab j τI hτ1.le hτ2
   have hav : aSeed ≤ τI := haτ
   have hvs : τI ≤ σ := hτσ
   let xm : (H.stage (H.activeStage τI)).Carrier :=

@@ -21,15 +21,11 @@ open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-def RadialScaleWindowCover (rho : ℕ → ℝ) (e : ℝ) : Prop :=
-  ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ a : ℝ, 0 < a → a < a₀ →
-    ∃ j : ℕ, a ≤ rho j ∧ rho j < (1 + e) * a
-
 def RadialScaleCover (rho : ℕ → ℝ) : Prop :=
-  ∀ e : ℝ, 0 < e → e < 1 / 10 → RadialScaleWindowCover rho e
+  ∀ e : ℝ, 0 < e → e < 1 / 10 → DifferentialGeometry.Analysis.ScaleWindowCover rho e
 
 theorem radialScaleWindowCover_mono {rho : ℕ → ℝ} {e e' : ℝ} (hee : e ≤ e')
-    (h : RadialScaleWindowCover rho e) : RadialScaleWindowCover rho e' := by
+    (h : DifferentialGeometry.Analysis.ScaleWindowCover rho e) : DifferentialGeometry.Analysis.ScaleWindowCover rho e' := by
   obtain ⟨a₀, ha₀, hcov⟩ := h
   refine ⟨a₀, ha₀, fun a ha ha' => ?_⟩
   obtain ⟨j, hlo, hhi⟩ := hcov a ha ha'
@@ -76,8 +72,7 @@ theorem radialScaleCover_of_one_div_nat :
       _ = (1 + e) * a * m := (mul_assoc _ _ _).symm
 
 theorem not_radialScaleWindowCover_of_sparseLevels {e : ℝ} (he : 0 < e) (he8 : 1 + e < 8) :
-    ¬ RadialScaleWindowCover (fun j : ℕ => (1 / 8 : ℝ) ^ j) e := by
-  change ¬ DifferentialGeometry.Analysis.ScaleWindowCover (fun j : ℕ => (1 / 8 : ℝ) ^ j) e
+    ¬ DifferentialGeometry.Analysis.ScaleWindowCover (fun j : ℕ => (1 / 8 : ℝ) ^ j) e := by
   exact DifferentialGeometry.Analysis.not_scaleWindowCover_geometric
     (c := (1 / 8 : ℝ)) (e := e) (by norm_num) (by norm_num) he (by simpa using he8)
 

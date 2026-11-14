@@ -147,40 +147,6 @@ private local instance backgroundJetC2 : IsManifold J 2 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [SigmaCompactSpace N] in
-theorem tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov (g : SmoothRiemannianMetric J N)
-    (A : Tensor0SField (I := J) (M := N) (n := ∞) 2) (a : ℕ) (y : N) :
-    tensor02CovDerivNormWith (I := J) a A g g y
-      = Real.sqrt (normSq0S (I := J) g y (2 + a) (iterCov (I := J) g 2 A a y)) := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := J) g y
-  exact tensor02CovDerivNormWith_eq_iterCov (I := J) A g a (x := y) basis
-    (metricInverseInBasis_of_orthonormal (I := J) g basis hON)
-
-omit [SigmaCompactSpace N] in
-theorem iterCov_metricTensorField_succ_eq_diff (h g₁ : SmoothRiemannianMetric J N) (j : ℕ) :
-    iterCov (I := J) h 2 (metricTensorField (I := J) g₁) (j + 1)
-      = iterCov (I := J) h 2
-          (metricTensorField (I := J) g₁ - metricTensorField (I := J) h) (j + 1) := by
-  have hsplit : metricTensorField (I := J) g₁
-      = (metricTensorField (I := J) g₁ - metricTensorField (I := J) h)
-        + metricTensorField (I := J) h := by
-    rw [sub_add_cancel]
-  conv_lhs => rw [hsplit]
-  rw [iterCov_add, iterCov_metric_zero, add_zero]
-
-omit [SigmaCompactSpace N] in
-theorem iterCov_metricTensorField_succ_eq_neg_diff (h g₁ : SmoothRiemannianMetric J N) (j : ℕ) :
-    iterCov (I := J) g₁ 2 (metricTensorField (I := J) h) (j + 1)
-      = -iterCov (I := J) g₁ 2
-          (metricTensorField (I := J) g₁ - metricTensorField (I := J) h) (j + 1) := by
-  have hsplit : metricTensorField (I := J) h
-      = metricTensorField (I := J) g₁
-        - (metricTensorField (I := J) g₁ - metricTensorField (I := J) h) :=
-    (sub_sub_cancel _ _).symm
-  conv_lhs => rw [hsplit]
-  rw [iterCov_sub, iterCov_metric_zero, zero_sub]
-
-omit [SigmaCompactSpace N] in
 theorem tensor02CovDerivNormWith_le_of_metric_close
     (order : ℕ) {α : ℝ} (hα : 0 < α) (hα' : α ≤ backgroundJetSmallness E' order)
     (h g₁ : SmoothRiemannianMetric J N) {U : Set N} (hU : IsOpen U)
@@ -219,7 +185,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
   have hΔnorm : ∀ x ∈ U, ∀ k, k ≤ order →
       Real.sqrt (normSq0S (I := J) h x (2 + k) (iterCov (I := J) h 2 Δ k x)) ≤ α := by
     intro x hx k hk
-    rw [← tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov]
+    rw [← DifferentialGeometry.Geometry.Metric.tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov]
     exact hjets k hk x hx
   have hequivA : ∀ x ∈ U, ∀ v : TangentSpace J x,
       (1 + 2 * α)⁻¹ * h.inner x v v ≤ g₁.inner x v v ∧
@@ -245,7 +211,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
     have hrw : iterCov (I := J) h 2 (metricTensorField (I := J) g₁) (j' + 1)
         = iterCov (I := J) h 2 Δ (j' + 1) := by
       rw [hΔdef]
-      exact iterCov_metricTensorField_succ_eq_diff h g₁ j'
+      exact DifferentialGeometry.Geometry.Metric.iterCov_metricTensorField_succ_eq_diff h g₁ j'
     rw [hrw]
     exact le_trans (hΔnorm x hx (j' + 1) hjp) (by linarith only [hα.le])
   have hstepA := iterated_covariant_derivative_norm_comparison_bound (I := J) (q₂ := 2)
@@ -259,7 +225,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
     have hrw : iterCov (I := J) g₁ 2 (metricTensorField (I := J) h) (j' + 1)
         = -iterCov (I := J) g₁ 2 Δ (j' + 1) := by
       rw [hΔdef]
-      exact iterCov_metricTensorField_succ_eq_neg_diff h g₁ j'
+      exact DifferentialGeometry.Geometry.Metric.iterCov_metricTensorField_succ_eq_neg_diff h g₁ j'
     rw [hrw]
     simp only [ContMDiffSection.coe_neg, Pi.neg_apply, DifferentialGeometry.Tensor0SBundle.normSq0S_neg]
     refine le_trans (hstepA x hx (j' + 1) (Nat.succ_pos _) hjp) ?_
@@ -349,7 +315,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
     hU h g₁ T order ε₂ hε₂0.le hε₂1 hequivB hgKB
   have hN0 : ∀ k : ℕ, (0 : ℝ) ≤ tensor02CovDerivNormWith (I := J) k T g₁ g₁ y := by
     intro k
-    rw [tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov]
+    rw [DifferentialGeometry.Geometry.Metric.tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov]
     exact Real.sqrt_nonneg _
   have hKeq : backgroundJetConstant E' order =
       Real.sqrt ((2 : ℝ) ^ (2 + order)) *
@@ -383,7 +349,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
         (mul_nonneg (Real.sqrt_nonneg ((2 : ℝ) ^ (2 + order))) hCc0) hs0]
     exact hstep1.trans hstep2
   · have hmain := hstepB y hy a hapos ha
-    rw [tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov]
+    rw [DifferentialGeometry.Geometry.Metric.tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov]
     refine le_trans hmain ?_
     have hfac : Real.sqrt ((1 + ε₂) ^ (2 + a)) ≤ Real.sqrt ((2 : ℝ) ^ (2 + order)) := by
       refine Real.sqrt_le_sqrt ?_
@@ -394,7 +360,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
     have hconv : ∀ k : ℕ,
         Real.sqrt (normSq0S (I := J) g₁ y (2 + k) (iterCov (I := J) g₁ 2 T k y))
           = tensor02CovDerivNormWith (I := J) k T g₁ g₁ y :=
-      fun k => (tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov g₁ T k y).symm
+      fun k => (DifferentialGeometry.Geometry.Metric.tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov g₁ T k y).symm
     simp only [hconv]
     have hsplit : ∑ k ∈ Finset.range (a + 1),
           tensor02CovDerivNormWith (I := J) k T g₁ g₁ y

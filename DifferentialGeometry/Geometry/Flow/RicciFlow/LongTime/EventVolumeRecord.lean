@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolumeCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolumeTopology
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandShift
 
 @[expose] public section
 
@@ -127,13 +128,11 @@ theorem seg (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y : Sph
   rw [← this]
   exact hxx
 
-def lvl (b : (H.event i).RetainedBoundaryIndex) : ℝ := if b.1.2 then 1 else -1
+theorem lvl_sq (b : (H.event i).RetainedBoundaryIndex) : retainedSign b * retainedSign b = 1 := by
+  unfold retainedSign; split_ifs <;> norm_num
 
-theorem lvl_sq (b : (H.event i).RetainedBoundaryIndex) : lvl b * lvl b = 1 := by
-  unfold lvl; split_ifs <;> norm_num
-
-theorem abs_lvl (b : (H.event i).RetainedBoundaryIndex) : |lvl b| = 1 := by
-  unfold lvl; split_ifs <;> norm_num
+theorem abs_lvl (b : (H.event i).RetainedBoundaryIndex) : |retainedSign b| = 1 := by
+  unfold retainedSign; split_ifs <;> norm_num
 
 theorem inv_static_delta (b : (H.event i).RetainedBoundaryIndex) :
     (R.delta b.1.1)⁻¹ ≥ ((R.static b).delta)⁻¹ + 3 := by
@@ -151,12 +150,12 @@ theorem inv_static_delta (b : (H.event i).RetainedBoundaryIndex) :
 
 theorem recenter_buf (b : (H.event i).RetainedBoundaryIndex)
     (q : neckBuffer (R.static b).delta) :
-    (q.1.1, lvl b * (1 + q.1.2)) ∈ neckBuffer (R.delta b.1.1) := by
+    (q.1.1, retainedSign b * (1 + q.1.2)) ∈ neckBuffer (R.delta b.1.1) := by
   have h3 := inv_static_delta R b
   have h1 : -((R.static b).delta)⁻¹ - 1 < q.1.2 := q.2.1
   have h2 : q.1.2 < ((R.static b).delta)⁻¹ + 1 := q.2.2
-  have hl : |lvl b| = 1 := abs_lvl b
-  have hab : |lvl b * (1 + q.1.2)| < ((R.static b).delta)⁻¹ + 2 := by
+  have hl : |retainedSign b| = 1 := abs_lvl b
+  have hab : |retainedSign b * (1 + q.1.2)| < ((R.static b).delta)⁻¹ + 2 := by
     rw [abs_mul, hl, one_mul]
     rw [abs_lt]; constructor <;> linarith
   rw [abs_lt] at hab
@@ -165,7 +164,7 @@ theorem recenter_buf (b : (H.event i).RetainedBoundaryIndex)
 theorem static_chart_eq (b : (H.event i).RetainedBoundaryIndex)
     (q : neckBuffer (R.static b).delta) :
     (((R.static b).neck.chart q) : (H.event i).incoming.terminalRegularOpen).1 =
-      chartPt R b.1.1 q.1.1 (lvl b * (1 + q.1.2)) (recenter_buf R b q) := by
+      chartPt R b.1.1 q.1.1 (retainedSign b * (1 + q.1.2)) (recenter_buf R b q) := by
   have := R.recenter_chart b q (recenter_buf R b q)
   unfold chartPt
   rw [this]
@@ -177,7 +176,7 @@ theorem band_not_offTube (b : (H.event i).RetainedBoundaryIndex)
       offTubeRetained (H.event i) := by
   rintro ⟨hnt, hret⟩
   rw [static_chart_eq R b q] at hnt hret
-  set za : ℝ := lvl b * (1 + q.1.2) with hza
+  set za : ℝ := retainedSign b * (1 + q.1.2) with hza
   have hq1 : q.1.2 ≤ 1 := hq.2
   have hbq := b.2
   have hb' : (H.event i).RetainedBoundary (b.1.1, b.1.2) := b.2
@@ -189,7 +188,7 @@ theorem band_not_offTube (b : (H.event i).RetainedBoundaryIndex)
     exact mem_iUnion.mpr ⟨b.1.1, ⟨(q.1.1, ⟨za, hz⟩), tube_eq_chartPt R b.1.1 q.1.1 za hz⟩⟩
   · rw [not_le] at h2
     cases hσ : b.1.2
-    · have hl : lvl b = -1 := by simp [lvl, hσ]
+    · have hl : retainedSign b = -1 := by simp [retainedSign, hσ]
       have hza2 : 2 < za := by
         rcases lt_abs.mp h2 with h | h
         · exact h
@@ -197,7 +196,7 @@ theorem band_not_offTube (b : (H.event i).RetainedBoundaryIndex)
       have := (seg R b.1.1 true q.1.1 za hxbuf (fun _ => by linarith) (by simp)).2 hret
       rw [hσ] at hb'
       exact (hos.mp this) hb'
-    · have hl : lvl b = 1 := by simp [lvl, hσ]
+    · have hl : retainedSign b = 1 := by simp [retainedSign, hσ]
       have hza2 : za < -2 := by
         rcases lt_abs.mp h2 with h | h
         · exfalso; rw [hza, hl] at h; linarith
@@ -283,21 +282,21 @@ theorem cover (q : (H.stage i.succ).Carrier) :
       have hseg := seg R α σ y zz (R.tube_in_buffer α (y, ⟨zz, hz⟩)) hσ1 hσ2
       have hb : (H.event i).RetainedBoundary (α, σ) := hseg.2 (hxe' ▸ hretP)
       let b : (H.event i).RetainedBoundaryIndex := ⟨(α, σ), hb⟩
-      have hlvl : lvl b * zz ≥ 1 := by
+      have hlvl : retainedSign b * zz ≥ 1 := by
         by_cases hs : σ = true
-        · have : lvl b = 1 := by simp [lvl, b, hs]
+        · have : retainedSign b = 1 := by simp [retainedSign, b, hs]
           rw [this]; linarith [hσ1 hs]
         · have hs' : σ = false := by simpa using hs
-          have : lvl b = -1 := by simp [lvl, b, hs']
+          have : retainedSign b = -1 := by simp [retainedSign, b, hs']
           rw [this]; linarith [hσ2 hs']
-      have hlvl2 : lvl b * zz ≤ 2 := by
-        have habs : |lvl b * zz| = |zz| := by rw [abs_mul, abs_lvl, one_mul]
+      have hlvl2 : retainedSign b * zz ≤ 2 := by
+        have habs : |retainedSign b * zz| = |zz| := by rw [abs_mul, abs_lvl, one_mul]
         have : |zz| ≤ 2 := abs_le.mpr hz
         rw [← habs] at this
         exact (abs_le.mp this).2
       have hδ1 := one_lt_inv_delta (R.static b)
       let x' : neckRetainedCollar (R.static b).delta :=
-        ⟨(y, lvl b * zz - 1), by linarith, by linarith⟩
+        ⟨(y, retainedSign b * zz - 1), by linarith, by linarith⟩
       have hx'buf : x'.1 ∈ neckBuffer (R.static b).delta := by
         have := inv_pos.mpr (R.static b).neck.delta_pos
         exact ⟨by have := x'.2.1; linarith, by have := x'.2.2; linarith⟩
@@ -307,8 +306,8 @@ theorem cover (q : (H.stage i.succ).Carrier) :
         rw [this, hxe']
         apply chartPt_congr
         have := lvl_sq b
-        change lvl b * (1 + (lvl b * zz - 1)) = zz
-        calc lvl b * (1 + (lvl b * zz - 1)) = (lvl b * lvl b) * zz := by ring
+        change retainedSign b * (1 + (retainedSign b * zz - 1)) = zz
+        calc retainedSign b * (1 + (retainedSign b * zz - 1)) = (retainedSign b * retainedSign b) * zz := by ring
           _ = zz := by rw [this, one_mul]
       have hxx : ((R.static b).retainedPoint x').1 = x := Subtype.ext hpt
       have hre := (R.static b).retained_eq x'
@@ -318,7 +317,7 @@ theorem cover (q : (H.stage i.succ).Carrier) :
       refine ⟨b, ?_⟩
       rw [hqe]
       exact ⟨_, retained_mem_collapse_image (R.static b) x' (by
-        change lvl b * zz - 1 ≤ 1; linarith), rfl⟩
+        change retainedSign b * zz - 1 ≤ 1; linarith), rfl⟩
     · left
       have hxold : x ∈ (H.event i).old := (H.event i).old_contains_outside x hxret (fun α hα => by
         obtain ⟨w, _, hw⟩ := hα
