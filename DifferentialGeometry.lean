@@ -7071,7 +7071,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZer
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroRawTcp
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartCircle
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartKernel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartLocal
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartRecord
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
@@ -15327,7 +15326,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarIsotopy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapComparisonTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreCylinderAbsorption
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSimplyConnected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCoreSphereFilling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapDepthDeformation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapExterior
@@ -24705,6 +24703,7 @@ public import DifferentialGeometry.Topology.Manifold.PrescribedVelocityHomotopy
 public import DifferentialGeometry.Topology.Manifold.ProductBoundary
 public import DifferentialGeometry.Topology.Manifold.ProductBoundaryExtension
 public import DifferentialGeometry.Topology.Manifold.ProductBoundaryMap
+public import DifferentialGeometry.Topology.Manifold.ProductChart
 public import DifferentialGeometry.Topology.Manifold.ProductChartCollar
 public import DifferentialGeometry.Topology.Manifold.ProductChartGluing
 public import DifferentialGeometry.Topology.Manifold.ProductChartGraph
@@ -29095,6 +29094,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapComponentDiffeomorp
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreSimplyConnected
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
 public import DifferentialGeometry.Topology.ThreeManifold.CapNormalization
 public import DifferentialGeometry.Topology.ThreeManifold.CapShell

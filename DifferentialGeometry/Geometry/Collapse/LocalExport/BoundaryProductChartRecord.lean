@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceFibres
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryProductChartKernel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBaseChartKernel
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
+public import DifferentialGeometry.Topology.Manifold.ProductChart
 
 @[expose] public section
 
@@ -118,7 +120,7 @@ theorem smoothProductChartAt_of_record {k : ℕ} (hk : 0 < k)
       refine ⟨hxR.1, ?_⟩
       rw [hpoint x hxR, show g x = κ y from hxg, hσy]
   obtain ⟨ε', hε', hball, Φ, hΦemb, hΦrange, hΦg⟩ :=
-    exists_productChart_of_proper_submersion hk hdim IF g hg R hR hε
+    exists_smoothProductChart_of_proper_submersion hk hdim IF g hg R hR hε
       (fun x hx => hx.2.2) (fun x hx => hreg x hx.1 hx.2.1.1 hx.2.1.2) hhprop hhsurj ψ hψ hψr'
   obtain ⟨h0, hσsm, hσemb, hσinj, hκσ, hσrange⟩ := baseChart_of_record κ σ₀ Wb Mk
     (O' ∩ Pi) ha hb hc hy' hε' (hball.trans hsub) (fun b hb' => hO b (hball hb'))
