@@ -11,7 +11,7 @@ open Set
 open scoped Manifold ContDiff
 
 theorem contMDiffOn_unitSphereNormalize
-    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)] :
     ContMDiffOn 𝓘(ℝ, E) (𝓡 n) ∞
       (fun v : (⟨{v : E | v ≠ 0}, isOpen_ne⟩ : TopologicalSpace.Opens E) =>

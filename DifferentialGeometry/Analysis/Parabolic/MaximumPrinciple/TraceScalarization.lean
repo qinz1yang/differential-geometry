@@ -24,7 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I 1 F V]
 
 theorem parabolicOperatorWithDrift_trace
-    [BoundarylessManifold I M]
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : CovariantDerivative I F V)
     (hcov : cov.IsMetricCompatible) (hsmooth : ContMDiffCovariantDerivative cov ∞)

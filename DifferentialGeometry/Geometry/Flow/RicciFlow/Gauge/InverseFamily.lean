@@ -113,7 +113,7 @@ open DifferentialGeometry.RicciFlow.DeTurck
 
 omit [CompactSpace M]
   [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless] [SigmaCompactSpace M] in
+  [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem gauge_velocity_refl
     (g g_bg : SmoothRiemannianMetric I M) (x : M) :
     Diffeomorph.pushforward (Diffeomorph.refl I M ∞)

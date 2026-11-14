@@ -92,7 +92,7 @@ private theorem covariant_derivative_step_accumulation_scalar_bound
       (mul_nonneg (mul_nonneg hCA1nn hCA0nn) hp2nn))
     (mul_nonneg hCA1nn hp0nn)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem covariant_derivative_step_accumulation_two_le_comparison_constant
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
     {Λ Λ' Λ'' Λ''' : ℝ}
@@ -228,7 +228,7 @@ theorem covariant_derivative_step_accumulation_two_le_comparison_constant
     _ ≤ (C₂ + CA1 * (cs0 + CA0 + 1)) * (p0 + p1 + p2) := hSle
     _ ≤ max 0 (C₂ + CA1 * (cs0 + CA0 + 1)) * (p0 + p1 + p2) := hfin
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem exists_covariant_derivative_step_accumulation_two_bound
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
     {Λ Λ' Λ'' Λ''' : ℝ}
@@ -257,7 +257,7 @@ noncomputable def thirdIteratedCovariantDerivativeComparisonConstant (r : ℕ) (
         (3 / 2 * Λ ^ 4 * (Λ'' + Λ * Λ' ^ 2) +
           (3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ'))
     else if m = 2 then covariantDerivativeStepAccumulationTwoComparisonConstant (E := E) r Λ Λ' Λ'' Λ''' else 0) 3)
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem third_iterated_covariant_derivative_le_comparison_constant
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
     {Λ Λ' Λ'' Λ''' : ℝ}
@@ -326,7 +326,7 @@ theorem third_iterated_covariant_derivative_le_comparison_constant
       (Finset.sum_nonneg fun k _ => Real.sqrt_nonneg _)
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 theorem exists_third_iterated_covariant_derivative_comparison_bound
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
     {Λ Λ' Λ'' Λ''' : ℝ}

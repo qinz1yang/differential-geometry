@@ -2617,7 +2617,7 @@ noncomputable def secondCovariantDerivativeStepDifferenceConstant (s : ℕ) (Λ 
     mixedCommC (E := E) s Λ Λ' Λ'' Λ''')
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 theorem second_covariant_derivative_step_difference_le
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (s : ℕ)
     {Λ Λ' Λ'' Λ''' : ℝ}
@@ -2700,7 +2700,7 @@ theorem second_covariant_derivative_step_difference_le
     mul_nonneg (sub_nonneg.mpr (le_max_right 0 (K1 + Cbr)))
       (add_nonneg (add_nonneg ha hb) hc), ha, hb, hc, hK1nn, hCbr_nn]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem exists_second_covariant_derivative_step_difference_bound
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (s : ℕ)
     {Λ Λ' Λ'' Λ''' : ℝ}
