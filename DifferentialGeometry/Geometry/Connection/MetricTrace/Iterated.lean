@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.RSTensor
@@ -68,4 +68,4 @@ theorem iterCov_metricTrace_normSq_le
   exact htrace.trans_eq
     (congrArg (fun z => (Module.finrank ℝ E : ℝ) ^ ((r + k) + 2) * z) hperm)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Connection

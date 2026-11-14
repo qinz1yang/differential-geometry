@@ -57,7 +57,7 @@ theorem rawBundleConnLap_multilinear_eq_roughLap0STensor
 
 end DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
@@ -73,8 +73,8 @@ theorem rawBundleConnLap_multilinear_eq_roughLap0SField
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (A : Tensor0SField (𝕜 := Real) (I := I) (M := M) (n := ∞) s) (x : M) :
     rawBundleConnLap g ((leviCivitaConnection g).multilinear s) (fun y => A y) x =
-      roughLap0SField g A x := by
+      DifferentialGeometry.RicciFlow.roughLap0SField g A x := by
   exact rawBundleConnLap_multilinear_eq_roughLap0STensor g A
     (totalNabla0S_regularity s (metricCov g) (metricCov_smooth g) A) x
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection

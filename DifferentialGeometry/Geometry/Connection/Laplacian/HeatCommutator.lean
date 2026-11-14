@@ -35,7 +35,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open scoped BigOperators
 
@@ -919,4 +919,4 @@ theorem uhlenbeck_heat_covariantDerivative_commutator_one
     (fun _ : Fin 1 ↦ b)]
   exact curvatureSlotActionContraction_one R DA a b
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Connection
@@ -179,4 +179,4 @@ theorem chartGramBilin_injective_on_source (g : SmoothRiemannianMetric I M) (p :
   rw [(trivializationAt E (TangentSpace (I)) (p)).continuousLinearMapAt_symmL (R := ℝ) hbase, map_zero] at hback
   exact sub_eq_zero.mp hback
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Connection

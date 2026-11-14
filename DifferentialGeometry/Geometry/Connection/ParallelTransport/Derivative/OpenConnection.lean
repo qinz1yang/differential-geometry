@@ -11,7 +11,7 @@ open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Connection
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -27,4 +27,4 @@ theorem covDerivAlong_restrictOpen (g : SmoothRiemannianMetric I M) (U : Opens M
   let : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
   exact DifferentialGeometry.Geometry.covDerivAlong_restrictOpen g U gamma V t hgamma
 
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Connection

@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open scoped BigOperators
 
@@ -24,7 +24,7 @@ def iterDl (D : ∀ {r : ℕ}, ((Fin r → Idx) → Real) → ((Fin (r + 1) → 
 def iterateCovariantDerivativeUpper (DU : ∀ {r : ℕ}, ((Fin (r + 1) → Idx) → Real) → ((Fin (r + 2) → Idx) → Real))
     {p : ℕ} : (c : ℕ) → ((Fin (p + 1) → Idx) → Real) → ((Fin ((p + c) + 1) → Idx) → Real)
   | 0, A => A
-  | (c + 1), A => DU (RicciFlow.iterateCovariantDerivativeUpper DU c A)
+  | (c + 1), A => DU (iterateCovariantDerivativeUpper DU c A)
 
 omit [Fintype Idx] [DecidableEq Idx] in
 @[simp] theorem iterDl_zero
@@ -48,4 +48,4 @@ omit [Fintype Idx] [DecidableEq Idx] in
     {p : ℕ} (c : ℕ) (A : (Fin (p + 1) → Idx) → Real) :
     iterateCovariantDerivativeUpper DU (c + 1) A = DU (iterateCovariantDerivativeUpper DU c A) := rfl
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection

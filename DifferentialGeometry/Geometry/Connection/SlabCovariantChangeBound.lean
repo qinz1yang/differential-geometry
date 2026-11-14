@@ -9,7 +9,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.Tensor.Coordinates
 
@@ -48,7 +48,7 @@ theorem exists_uniform_covariant_connection_change_bound
       (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrR y d i j) u) →
       (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrK y d i j) u) →
       (∀ c, c < a → ∀ y ∈ u,
-        compL2 (iterCovCompU (I := I) frame chrR
+        compL2 (DifferentialGeometry.RicciFlow.iterCovCompU (I := I) frame chrR
           (fun z (m : Fin (2 + 1) → Idx) =>
             chrK z (m 0) (m 1) (m 2) - chrR z (m 0) (m 1) (m 2)) c y) ≤ CA c) →
       ∀ B : M → (Fin (Q + 1) → Idx) → ℝ,
@@ -72,7 +72,7 @@ theorem exists_uniform_covariant_connection_change_bound
           (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrR y d i j) u) →
           (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrK y d i j) u) →
           (∀ m, m < a' - c → ∀ y ∈ u,
-            compL2 (iterCovCompU (I := I) frame chrR
+            compL2 (DifferentialGeometry.RicciFlow.iterCovCompU (I := I) frame chrR
               (fun z (n : Fin (2 + 1) → Idx) =>
                 chrK z (n 0) (n 1) (n 2) - chrR z (n 0) (n 1) (n 2)) m y) ≤ CA m) →
           ∀ B : M → (Fin (Q + 1) → Idx) → ℝ,
@@ -96,9 +96,9 @@ theorem exists_uniform_covariant_connection_change_bound
         fun k => (hchrK (k 0) (k 1) (k 2)).sub (hchrR (k 0) (k 1) (k 2))
       have hB'sm : ∀ k : Fin (Q + 1 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
           (fun z => iterCovComp (I := I) frame chrK B 1 z k) u :=
-        iterCovComp_contMDiffOn hu frame chrK B hframe hchrK hB 1
+        DifferentialGeometry.RicciFlow.iterCovComp_contMDiffOn hu frame chrK B hframe hchrK hB 1
       have hakActSm : ∀ k : Fin (Q + 1 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-          (fun z => akAct
+          (fun z => DifferentialGeometry.RicciFlow.akAct
             (fun m => chrK z (m 0) (m 1) (m 2) - chrR z (m 0) (m 1) (m 2)) (B z) k) u := by
         intro k
         change ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun z =>
@@ -112,7 +112,7 @@ theorem exists_uniform_covariant_connection_change_bound
           compL2 (iterCovComp (I := I) frame chrK
             (fun w => iterCovComp (I := I) frame chrK B 1 w) j z) ≤ S (j + 1) := by
         intro j hj z hz
-        rw [← compL2_iterCovComp_shift frame chrK B j z]
+        rw [← DifferentialGeometry.RicciFlow.compL2_iterCovComp_shift frame chrK B j z]
         exact hKt (j + 1) (by omega) z hz
       have hfirst := hC1 chrR chrK hchrR hchrK
         (fun c hc => hCA c (by omega))
@@ -126,35 +126,35 @@ theorem exists_uniform_covariant_connection_change_bound
       calc compL2 (iterCovComp (I := I) frame chrR B (a' + 1) y)
           = compL2 (iterCovComp (I := I) frame chrR
               (fun z => iterCovComp (I := I) frame chrR B 1 z) a' y) :=
-            compL2_iterCovComp_shift frame chrR B a' y
+            DifferentialGeometry.RicciFlow.compL2_iterCovComp_shift frame chrR B a' y
         _ = compL2 (iterCovComp (I := I) frame chrR
               (fun z (n : Fin (Q + 1 + 1) → Idx) =>
                 iterCovComp (I := I) frame chrK B 1 z n +
-                  akAct (fun m => chrK z (m 0) (m 1) (m 2) - chrR z (m 0) (m 1) (m 2))
+                  DifferentialGeometry.RicciFlow.akAct (fun m => chrK z (m 0) (m 1) (m 2) - chrR z (m 0) (m 1) (m 2))
                     (B z) n) a' y) := by
-            refine congrArg compL2 (iterCovComp_congr_on hu frame chrR ?_ a' y hy)
+            refine congrArg compL2 (DifferentialGeometry.RicciFlow.iterCovComp_congr_on hu frame chrR ?_ a' y hy)
             intro z _
             funext n
-            exact iterCov_chr_convert frame chrR chrK B z n
+            exact DifferentialGeometry.RicciFlow.iterCov_chr_convert frame chrR chrK B z n
         _ = compL2 (fun n : Fin (Q + 1 + 1 + a') → Idx =>
               iterCovComp (I := I) frame chrR
                 (fun z => iterCovComp (I := I) frame chrK B 1 z) a' y n +
               iterCovComp (I := I) frame chrR
-                (fun z => akAct
+                (fun z => DifferentialGeometry.RicciFlow.akAct
                   (fun m => chrK z (m 0) (m 1) (m 2) - chrR z (m 0) (m 1) (m 2)) (B z))
                 a' y n) :=
-            congrArg compL2 (funext fun n => iterCovComp_add hu frame chrR _ _ hframe hchrR
+            congrArg compL2 (funext fun n => DifferentialGeometry.RicciFlow.iterCovComp_add hu frame chrR _ _ hframe hchrR
               hB'sm hakActSm a' y hy n)
         _ ≤ compL2 (iterCovComp (I := I) frame chrR
               (fun z => iterCovComp (I := I) frame chrK B 1 z) a' y) +
             compL2 (iterCovComp (I := I) frame chrR
-              (fun z => akAct
+              (fun z => DifferentialGeometry.RicciFlow.akAct
                 (fun m => chrK z (m 0) (m 1) (m 2) - chrR z (m 0) (m 1) (m 2)) (B z))
               a' y) := compL2_add_le _ _
         _ ≤ C1 + (Q + 1 : ℝ) * ∑ c ∈ Finset.range (a' + 1),
               (a'.choose c : ℝ) * CA c * Cm c := by
             refine add_le_add hfirst ?_
-            refine le_trans (compL2_akAct_le hu frame chrR hframe hchrR
+            refine le_trans (DifferentialGeometry.RicciFlow.compL2_akAct_le hu frame chrR hframe hchrR
               (fun z (m : Fin (2 + 1) → Idx) =>
                 chrK z (m 0) (m 1) (m 2) - chrR z (m 0) (m 1) (m 2)) B
               hakSm hB a' hy) ?_
@@ -179,7 +179,7 @@ theorem exists_linear_covariant_connection_change_bound
       (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrR y d i j) u) →
       (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrK y d i j) u) →
       (∀ c, c < a → ∀ y ∈ u,
-        compL2 (iterCovCompU (I := I) frame chrR
+        compL2 (DifferentialGeometry.RicciFlow.iterCovCompU (I := I) frame chrR
           (fun z (m : Fin (2 + 1) → Idx) =>
             chrK z (m 0) (m 1) (m 2) - chrR z (m 0) (m 1) (m 2)) c y) ≤ CA c) →
       ∀ (eps : ℝ), 0 < eps → ∀ B : M → (Fin (Q + 1) → Idx) → ℝ,
@@ -201,7 +201,7 @@ theorem exists_linear_covariant_connection_change_bound
         eps⁻¹ * compL2 (iterCovComp (I := I) frame chr B r z) := by
     have heq : iterCovComp (I := I) frame chr scaled r z =
         fun n => eps⁻¹ * iterCovComp (I := I) frame chr B r z n :=
-      funext (iterCovComp_smul hu frame chr eps⁻¹ B hframe hchr hB r z hz)
+      funext (DifferentialGeometry.RicciFlow.iterCovComp_smul hu frame chr eps⁻¹ B hframe hchr hB r z hz)
     rw [heq, compL2_smul, abs_of_pos (inv_pos.mpr heps)]
   have hscaledBound : ∀ j, j ≤ a → ∀ z ∈ u,
       compL2 (iterCovComp (I := I) frame chrK scaled j z) ≤ 1 := by
@@ -214,4 +214,4 @@ theorem exists_linear_covariant_connection_change_bound
   have hmul := mul_le_mul_of_nonneg_left hfinal heps.le
   simpa only [← mul_assoc, mul_inv_cancel₀ heps.ne', one_mul, mul_comm eps C] using hmul
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Connection

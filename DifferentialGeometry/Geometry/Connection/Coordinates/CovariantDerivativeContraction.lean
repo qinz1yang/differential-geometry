@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open scoped BigOperators
 
@@ -202,4 +202,4 @@ theorem covDerivStepCompU_contrTail_leibniz {p q : ℕ}
   simp only [← Finset.sum_mul, ← Finset.mul_sum] at hcancel ⊢
   linarith [hcancel]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection

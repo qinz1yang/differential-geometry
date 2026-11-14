@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -149,4 +149,4 @@ theorem koszulVec_lineProduct_scale_independent
         (lineProductMetricDerivative D d) v w :=
   (koszulVec_lineProduct B hB D c hc v w).trans (koszulVec_lineProduct B hB D d hd v w).symm
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Connection

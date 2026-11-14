@@ -19,7 +19,7 @@ open DifferentialGeometry.Geometry.Riemannian
 open AlongCurve CovariantDerivativeAlong Geodesic
 open scoped Bundle Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -108,4 +108,4 @@ theorem chartRepAt_open (U : TopologicalSpace.Opens M) (γ : ℝ → U)
   filter_upwards [hn] with s hs
   exact congrArg (fun L => L (V s)) (tangent_trivialization_open U (γ t) (γ s) hs)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Connection

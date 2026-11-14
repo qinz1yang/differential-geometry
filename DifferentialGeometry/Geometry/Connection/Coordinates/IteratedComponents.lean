@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle
 open scoped BigOperators
@@ -58,11 +58,11 @@ theorem iterCovComp_succ {r : ℕ}
         (chr x)
         (iterCovComp (I := I) frame chr base a x) := rfl
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
 open scoped BigOperators

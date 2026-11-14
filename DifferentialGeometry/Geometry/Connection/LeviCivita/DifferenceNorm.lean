@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -130,6 +130,6 @@ theorem connectionDifferenceSq_def (g₁ g₂ : SmoothRiemannianMetric I M) (x :
     connectionDifferenceSq (I := I) g₁ g₂ x =
       normSq0S (I := I) g₁ x 3 (connectionDifferenceLowAt (I := I) g₁ g₂ x) := rfl
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection
 
 end

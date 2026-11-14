@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
@@ -47,7 +47,7 @@ private theorem koszul_combination_bound
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞
         (fun z => c * iterCovComp (I := I) frame chr g 1 z (fun j => k (P j))) u :=
     fun c P k => contMDiffOn_const.mul
-      (iterCovComp_contMDiffOn hu frame chr g hframe hchr hg 1 (fun j => k (P j)))
+      (DifferentialGeometry.RicciFlow.iterCovComp_contMDiffOn hu frame chr g hframe hchr hg 1 (fun j => k (P j)))
   have hterm (c : ℝ) (P : Fin 3 ≃ Fin 3) :
       compL2 (iterCovComp (I := I) frame chr
         (fun z (k : Fin 3 → Idx) => c * iterCovComp (I := I) frame chr g 1 z
@@ -59,12 +59,12 @@ private theorem koszul_combination_bound
         fun n => c * iterCovComp (I := I) frame chr
           (fun z (k : Fin 3 → Idx) => iterCovComp (I := I) frame chr g 1 z
             (fun j => k (P j))) m x n from
-      funext (iterCovComp_smul hu frame chr c _ hframe hchr
-        (fun k => iterCovComp_contMDiffOn hu frame chr g hframe hchr hg 1
+      funext (DifferentialGeometry.RicciFlow.iterCovComp_smul hu frame chr c _ hframe hchr
+        (fun k => DifferentialGeometry.RicciFlow.iterCovComp_contMDiffOn hu frame chr g hframe hchr hg 1
           (fun j => k (P j))) m x hx),
       compL2_smul,
-      compL2_iterCovComp_compReindex P frame chr (iterCovComp (I := I) frame chr g 1) m x,
-      ← compL2_iterCovComp_shift frame chr g m x]
+      DifferentialGeometry.RicciFlow.compL2_iterCovComp_compReindex P frame chr (iterCovComp (I := I) frame chr g 1) m x,
+      ← DifferentialGeometry.RicciFlow.compL2_iterCovComp_shift frame chr g m x]
   rw [show iterCovComp (I := I) frame chr
         (fun z (k : Fin 3 → Idx) =>
           c₁ * iterCovComp (I := I) frame chr g 1 z (fun j => k (P₁ j)) +
@@ -77,7 +77,7 @@ private theorem koszul_combination_bound
           (fun z (k : Fin 3 → Idx) =>
             c₂ * iterCovComp (I := I) frame chr g 1 z (fun j => k (P₂ j)) +
               c₃ * iterCovComp (I := I) frame chr g 1 z (fun j => k (P₃ j))) m x n from
-      funext (iterCovComp_add hu frame chr _ _ hframe hchr (hsm c₁ P₁)
+      funext (DifferentialGeometry.RicciFlow.iterCovComp_add hu frame chr _ _ hframe hchr (hsm c₁ P₁)
         (fun k => (hsm c₂ P₂ k).add (hsm c₃ P₃ k)) m x hx)]
   refine (compL2_add_le _ _).trans ?_
   rw [hterm c₁ P₁,
@@ -91,7 +91,7 @@ private theorem koszul_combination_bound
         iterCovComp (I := I) frame chr
           (fun z (k : Fin 3 → Idx) => c₃ * iterCovComp (I := I) frame chr g 1 z
             (fun j => k (P₃ j))) m x n from
-      funext (iterCovComp_add hu frame chr _ _ hframe hchr (hsm c₂ P₂) (hsm c₃ P₃) m x hx)]
+      funext (DifferentialGeometry.RicciFlow.iterCovComp_add hu frame chr _ _ hframe hchr (hsm c₂ P₂) (hsm c₃ P₃) m x hx)]
   have h23 := compL2_add_le
     (iterCovComp (I := I) frame chr
       (fun z (k : Fin 3 → Idx) => c₂ * iterCovComp (I := I) frame chr g 1 z
@@ -115,7 +115,7 @@ theorem exists_uniform_lowered_connection_difference_bound
         (fun y => chr y d i j) u) →
       ∀ (gK gRef : SmoothRiemannianMetric I M),
       (∀ c, c < a → ∀ y ∈ u,
-        compL2 (iterCovCompU (I := I) (fun d z => e₀.localFrame basisE d z) chr
+        compL2 (DifferentialGeometry.RicciFlow.iterCovCompU (I := I) (fun d z => e₀.localFrame basisE d z) chr
           (fun z (n : Fin 3 → Idx) =>
             christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
               (fun d w => e₀.localFrame basisE d w)
@@ -131,12 +131,12 @@ theorem exists_uniform_lowered_connection_difference_bound
             (fun d z => e₀.localFrame basisE d z)) (j + 1) y) ≤ eps) →
       ∀ y ∈ u,
         compL2 (iterCovComp (I := I) (fun d z => e₀.localFrame basisE d z) chr
-          (fun z => contrTail (akCompField (I := I) e₀ gK gRef basisE z)
+          (fun z => contrTail (DifferentialGeometry.RicciFlow.akCompField (I := I) e₀ gK gRef basisE z)
             (frameComp0S (I := I) (metricTensorField (I := I) gK)
               (fun d w => e₀.localFrame basisE d w) z)) a y) ≤ C * eps := by
   classical
   let frame : Idx → (x : M) → TangentSpace I x := fun d z => e₀.localFrame basisE d z
-  have hf := fun d => (frame_e_mdiffOn (I := I) e₀ basisE d).mono hub
+  have hf := fun d => (DifferentialGeometry.RicciFlow.frame_e_mdiffOn (I := I) e₀ basisE d).mono hub
   obtain ⟨C, hC0, hC⟩ := exists_linear_covariant_connection_change_bound
     hu frame hf CA hCA0 a 2
   refine ⟨C * (3 / 2), mul_nonneg hC0 (by norm_num), ?_⟩
@@ -145,9 +145,9 @@ theorem exists_uniform_lowered_connection_difference_bound
     (leviCivitaConnection (I := I) gRef) frame
     (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) z
   let G := frameComp0S (I := I) (metricTensorField (I := I) gK) frame
-  let F := fun z => contrTail (akCompField (I := I) e₀ gK gRef basisE z) (G z)
-  have hchrRef := fun d i j => (lcChrist_e_mdiffOn (I := I) e₀ gRef basisE d i j).mono hub
-  have hG := fun k => (gCompField_mdiffOn (I := I) e₀ gK basisE k).mono hub
+  let F := fun z => contrTail (DifferentialGeometry.RicciFlow.akCompField (I := I) e₀ gK gRef basisE z) (G z)
+  have hchrRef := fun d i j => (DifferentialGeometry.RicciFlow.lcChrist_e_mdiffOn (I := I) e₀ gRef basisE d i j).mono hub
+  have hG := fun k => (DifferentialGeometry.RicciFlow.gCompField_mdiffOn (I := I) e₀ gK basisE k).mono hub
   have hkos : ∀ z ∈ u, F z = fun k : Fin 3 → Idx =>
       (1 / 2 : ℝ) * iterCovComp (I := I) frame chrRef G 1 z k +
       ((1 / 2 : ℝ) * iterCovComp (I := I) frame chrRef G 1 z
@@ -155,11 +155,11 @@ theorem exists_uniform_lowered_connection_difference_bound
       (-(1 / 2) : ℝ) * iterCovComp (I := I) frame chrRef G 1 z
         (fun j => k ((finRotate 3).symm j))) := by
     intro z hz
-    exact koszulComp_at frame (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE)
+    exact DifferentialGeometry.RicciFlow.koszulComp_at frame (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE)
       e₀.open_baseSet gK gRef (hub hz)
   have hF : ∀ k, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun z => F z k) u := by
     intro k z hz
-    have hs := iterCovComp_contMDiffOn hu frame chrRef G hf hchrRef hG 1
+    have hs := DifferentialGeometry.RicciFlow.iterCovComp_contMDiffOn hu frame chrRef G hf hchrRef hG 1
     have hsum := ((contMDiffOn_const (c := (1 / 2 : ℝ))).mul (hs k)).add
       (((contMDiffOn_const (c := (1 / 2 : ℝ))).mul
         (hs (fun j => k (Equiv.swap (0 : Fin 3) 1 j)))).add
@@ -172,7 +172,7 @@ theorem exists_uniform_lowered_connection_difference_bound
   have hFbound : ∀ j, j ≤ a → ∀ z ∈ u,
       compL2 (iterCovComp (I := I) frame chrRef F j z) ≤ (3 / 2) * eps := by
     intro j hj z hz
-    rw [iterCovComp_congr_on hu frame chrRef hkos j z hz]
+    rw [DifferentialGeometry.RicciFlow.iterCovComp_congr_on hu frame chrRef hkos j z hz]
     have hb := koszul_combination_bound hu frame chrRef hf hchrRef G hG
       (1 / 2) (1 / 2) (-(1 / 2)) (Equiv.refl (Fin 3))
       (Equiv.swap (0 : Fin 3) 1) ((finRotate 3).symm) j hz
@@ -215,7 +215,7 @@ theorem metric_component_succ_le_metric_error
     simpa [identityInvMetric, diagonalInvMetric] using h i j
   rw [hnorm, DifferentialGeometry.CheegerGromovCompactness.metricCovDerivNorm_eq_iterCov
     (I := I) gK gRef (a + 1) basis hinv]
-  exact compL2_tower_le gRef gRef (metricTensorField (I := I) gK)
+  exact DifferentialGeometry.RicciFlow.compL2_tower_le gRef gRef (metricTensorField (I := I) gK)
     frame hframe hu hy hcomp (a + 1)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Connection

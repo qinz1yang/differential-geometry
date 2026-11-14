@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -89,4 +89,4 @@ theorem connChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
   rw [inner_sum_left]
   exact Finset.sum_congr rfl fun m _ => by rw [chartGramMatrix_apply]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection

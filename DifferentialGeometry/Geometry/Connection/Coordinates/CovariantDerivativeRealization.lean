@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
@@ -170,4 +170,4 @@ theorem covDerivStepComp_frameComp_eq {s : ℕ}
 
 end StepBridge
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection

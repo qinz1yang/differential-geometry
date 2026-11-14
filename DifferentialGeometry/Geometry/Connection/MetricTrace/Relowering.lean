@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Connection
@@ -116,6 +116,6 @@ theorem trace_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
     refine Finset.sum_congr rfl fun b _ => ?_
     ring
   simp only [hL, hR]
-  exact sum_four_swap _
+  exact DifferentialGeometry.RicciFlow.sum_four_swap _
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection

@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open scoped BigOperators
 
@@ -183,9 +183,9 @@ theorem compL2_smul {r : ℕ} (c : Real) (T : (Fin r → Idx) → Real) :
       exact Finset.sum_congr rfl fun idx _ => by ring,
     Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Connection
 
 open scoped BigOperators
 
@@ -214,4 +214,4 @@ theorem pascal_sum_notop (m : ℕ) (g : ℕ → ℝ) :
   simp only [Nat.cast_one, one_mul] at h
   linarith
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Connection

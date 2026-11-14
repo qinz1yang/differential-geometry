@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -126,4 +126,4 @@ theorem connectionDifferenceSq_le_of_common_connection_bounds
   have h₂ := hbound₂ v w
   exact h.trans (by dsimp [V₁, V₂] at *; nlinarith only [h₁, h₂])
 
-end DifferentialGeometry.RicciFlow
+end DifferentialGeometry.Geometry.Connection
