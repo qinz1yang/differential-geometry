@@ -22758,6 +22758,7 @@ public import DifferentialGeometry.Topology.Double.ZeroDimensionalManifold
 public import DifferentialGeometry.Topology.DoublePointSet
 public import DifferentialGeometry.Topology.EMetricSpace.BallChain
 public import DifferentialGeometry.Topology.EMetricSpace.Cauchy
+public import DifferentialGeometry.Topology.EMetricSpace.ChainBall
 public import DifferentialGeometry.Topology.EMetricSpace.CompactImage
 public import DifferentialGeometry.Topology.EMetricSpace.Convergence
 public import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz

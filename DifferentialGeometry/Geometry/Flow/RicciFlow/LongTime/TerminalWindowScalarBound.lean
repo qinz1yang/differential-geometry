@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.EMetricSpace.BallChain
+public import DifferentialGeometry.Topology.EMetricSpace.ChainBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceLateRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceRebaseWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
@@ -53,25 +54,9 @@ theorem edist_chain_le {M : Type*} [TopologicalSpace M]
   change ∀ k ≤ N, edist (p 0) (p k) ≤ ENNReal.ofReal (k * r₀)
   change ∀ k < N, edist (p k) (p (k + 1)) < ENNReal.ofReal r₀ at hchain
   intro k hk
-  rcases Nat.eq_zero_or_pos k with rfl | hkpos
-  · rw [edist_self]
-    exact zero_le
-  · have hr₀pos : 0 < r₀ := by
-      by_contra h
-      have h0 : r₀ = 0 := le_antisymm (not_lt.mp h) hr₀
-      have hlt := hchain 0 (by omega)
-      rw [h0, ENNReal.ofReal_zero] at hlt
-      exact absurd hlt (not_lt.mpr zero_le)
-    have hlt := DifferentialGeometry.Topology.edist_lt_sum_of_mem_ball_chain
-      (p := p) (δ := fun _ => r₀) (N := k - 1)
-      (fun _ _ => hr₀pos) (fun j hj => hchain j (by omega))
-      (k - 1) le_rfl (p k) (by
-        have hw : edist (p (k - 1)) (p (k - 1 + 1)) < ENNReal.ofReal r₀ :=
-          hchain (k - 1) (by omega)
-        simpa [Nat.sub_add_cancel hkpos] using hw)
-    rw [show k - 1 + 1 = k by omega, Finset.sum_const, Finset.card_range,
-      nsmul_eq_mul] at hlt
-    exact hlt.le
+  rw [ENNReal.ofReal_mul' hr₀, ENNReal.ofReal_natCast]
+  exact DifferentialGeometry.Topology.edist_le_nat_mul_of_chain p
+    (fun j hj => (hchain j hj).le) k hk
 
 theorem rebase_ball_subset {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
