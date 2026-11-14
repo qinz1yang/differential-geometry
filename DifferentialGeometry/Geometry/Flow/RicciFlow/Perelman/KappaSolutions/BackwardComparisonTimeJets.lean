@@ -144,7 +144,7 @@ theorem backwardMetricComparison_hasDerivWithinAt
     intro t ht
     rw [strongNeckBackgroundMetric_of_nonpos epsilon (1 - t) (sub_nonpos.mpr ht.1),
       SmoothRiemannianMetric.restrictOpen_inner]
-    erw [scalarOneShrinkingCylinderMetric_inner]
+    erw [Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner]
     dsimp only [horizontal, axial]
     ring
   have hregular : ContDiffOn ℝ ∞

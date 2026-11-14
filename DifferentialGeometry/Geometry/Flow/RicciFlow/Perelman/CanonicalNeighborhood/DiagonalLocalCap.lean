@@ -32,7 +32,7 @@ theorem exists_localCap_diagonal_slab
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
-          scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
+          Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (p : Cylinder) (L : ℝ) (hp : |p.2| < L) (hL : eps⁻¹ ≤ L) :
     let U := d '' (cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-(L + 1)) (L + 1)))

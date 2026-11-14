@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Exponential.TransferField
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

@@ -167,11 +167,11 @@ private local instance : IsManifold (𝓡∂ 3) ∞
     {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} :=
   closedBall_isManifold StandardCap.transitionEnd_pos
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
+attribute [local instance] Topology.ThreeManifold.Surgery.threeBallChartedSpace Topology.ThreeManifold.Surgery.threeBall_isManifold
 
 def standardCapBallDiffeomorph :
     ThreeBall ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} :=
-  threeBallDiffeomorph.symm.trans
+  Topology.ThreeManifold.Surgery.threeBallDiffeomorph.symm.trans
     (closedBallUnitDiffeomorph StandardCap.transitionEnd_pos).symm
 
 @[simp] theorem standardCapBallDiffeomorph_apply_val (x : ThreeBall) :
@@ -197,7 +197,7 @@ local instance quotientBallChartedSpace {B : ℝ} {hB : 0 < B} :
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance quotientBallIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
+attribute [local instance] Topology.ThreeManifold.Surgery.threeBallChartedSpace Topology.ThreeManifold.Surgery.threeBall_isManifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]

@@ -14,7 +14,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
-open _root_.DifferentialGeometry.RicciFlow.LongTime
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
@@ -85,7 +84,7 @@ end DifferentialGeometry.Geometry.Riemannian.Exponential
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-  DifferentialGeometry.Geometry.Riemannian.Exponential DifferentialGeometry.RicciFlow.LongTime
+  DifferentialGeometry.Geometry.Riemannian.Exponential
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace

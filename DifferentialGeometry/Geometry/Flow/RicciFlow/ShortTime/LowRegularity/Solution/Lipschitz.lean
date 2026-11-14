@@ -6564,7 +6564,7 @@ private theorem connIns_pair_h1
       connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
         (I := I) (M := M) g gU,
       slotExtend_sub, slotExtend_sub, reindexCoefficientInputSlots_sub]
-    rw [show connectionDifferenceContrInsertionReindexPerm = connectionDifferenceContractionInputCycleZeroTwoOne from rfl]
+    rw [show Geometry.Connection.connectionDifferenceLowOrderPermutation = connectionDifferenceContractionInputCycleZeroTwoOne from rfl]
   rw [hsub, covariantJetNormSq_reindexCoefficientInputSlots]
   calc
     covariantJetNormSq (I := I) (M := M) g 1

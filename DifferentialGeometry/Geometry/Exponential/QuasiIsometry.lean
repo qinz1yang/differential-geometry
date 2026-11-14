@@ -11,7 +11,6 @@ public import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Geometry.Riemannian.Exponential
 

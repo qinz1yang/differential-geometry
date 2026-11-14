@@ -1175,11 +1175,11 @@ theorem parabolic_nondivergence_ball_interior_schauder_estimate_of_local_source_
         (fun t x ↦ u t x) ≤
       parabolicBallInteriorSchauderConst a p0 hA alpha
         aTime t₀ t₁ bTime r R
-        (Ksource + parabolicLowerOrderHolderConst
+        (Ksource + Schauder.lowerOrderHolderConst
           Kb Bb Kc Kdu Ku Mdu Bc Mu)
         (parabolicBallCutoffOperatorCommutatorHolderConst
           aTime t₀ t₁ bTime center hr hrR A Ka Kdu Ku Mdu Mu)
-        (Bsource + parabolicLowerOrderSupConst Bb Bc Mdu Mu)
+        (Bsource + Schauder.lowerOrderSupConst Bb Bc Mdu Mu)
         (parabolicBallCutoffOperatorCommutatorSupConst
           aTime t₀ t₁ bTime r R A Mdu Mu)
         X Ka omega T := by
@@ -1224,7 +1224,7 @@ theorem parabolic_nondivergence_ball_interior_schauder_estimate_of_local_source_
     intro p hp
     exact huNorm p (hQlocalQ hp)
   have hlowerHolder : HolderWith
-      (parabolicLowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
+      (Schauder.lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
       (Qlocal.domRestrict
         (parabolicLowerOrderTerm b c (fun t x ↦ u t x))) :=
     parabolicLowerOrderTerm_holderWith_restrict
@@ -1232,7 +1232,7 @@ theorem parabolic_nondivergence_ball_interior_schauder_estimate_of_local_source_
         huHolderLocal hbNorm hcNorm hjetNorm huNormLocal
   have hlowerNorm : ∀ p, p ∈ Qlocal →
       ‖parabolicLowerOrderTerm b c (fun t x ↦ u t x) p‖ ≤
-        parabolicLowerOrderSupConst Bb Bc Mdu Mu := by
+        Schauder.lowerOrderSupConst Bb Bc Mdu Mu := by
     intro p hp
     exact norm_parabolicLowerOrderTerm_le b c (fun t x ↦ u t x)
       Bb Bc Mdu Mu hbNorm hcNorm hjetNorm huNormLocal p hp
@@ -1428,10 +1428,10 @@ theorem nondivergence_ball_schauder_estimate_of_local_source_bounds_of_small_def
         (fun t x ↦ u t x) ≤
       parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
         a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-        (Ksource + parabolicLowerOrderHolderConst
+        (Ksource + Schauder.lowerOrderHolderConst
           Kb Bb Kc Kdu Ku Mdu Bc Mu)
         Kdu Ku
-        (Bsource + parabolicLowerOrderSupConst Bb Bc Mdu Mu)
+        (Bsource + Schauder.lowerOrderSupConst Bb Bc Mdu Mu)
         Mdu Mu A Ka omega T := by
   let Q := parabolicCylinder (Icc (0 : Real) S) (Set.univ : Set (BallInteriorLocalSource.Euc n))
   let Qlocal := parabolicCylinder (Icc (0 : Real) S) (Metric.ball center R)
@@ -1474,7 +1474,7 @@ theorem nondivergence_ball_schauder_estimate_of_local_source_bounds_of_small_def
     intro p hp
     exact huNorm p (hQlocalQ hp)
   have hlowerHolder : HolderWith
-      (parabolicLowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
+      (Schauder.lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
       (Qlocal.domRestrict
         (parabolicLowerOrderTerm b c (fun t x ↦ u t x))) :=
     parabolicLowerOrderTerm_holderWith_restrict
@@ -1482,7 +1482,7 @@ theorem nondivergence_ball_schauder_estimate_of_local_source_bounds_of_small_def
         huHolderLocal hbNorm hcNorm hjetNorm huNormLocal
   have hlowerNorm : ∀ p, p ∈ Qlocal →
       ‖parabolicLowerOrderTerm b c (fun t x ↦ u t x) p‖ ≤
-        parabolicLowerOrderSupConst Bb Bc Mdu Mu := by
+        Schauder.lowerOrderSupConst Bb Bc Mdu Mu := by
     intro p hp
     exact norm_parabolicLowerOrderTerm_le b c (fun t x ↦ u t x)
       Bb Bc Mdu Mu hbNorm hcNorm hjetNorm huNormLocal p hp
@@ -1523,7 +1523,7 @@ def parabolicNondivergenceBufferedBallInteriorRpowGaugeFactor
     (A Ka omega : n → n → NNReal) (T : Real) : NNReal :=
   parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
     a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-    (parabolicLowerOrderHolderConst Kb Bb Kc
+    (Schauder.lowerOrderHolderConst Kb Bb Kc
       (bufferedParabolicSpatialGradientConst 1 delta + 2) 2 0 Bc 0)
     (bufferedParabolicSpatialGradientConst 1 delta + 2) 2 0 0 0
     A Ka omega T
@@ -1538,8 +1538,8 @@ def parabolicNondivergenceBufferedBallInteriorLinearGaugeFactor
     (A Ka omega : n → n → NNReal) (T : Real) : NNReal :=
   parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
     a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-    (parabolicLowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
-    0 0 (parabolicLowerOrderSupConst Bb Bc 1 0) 1 0 A Ka omega T
+    (Schauder.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
+    0 0 (Schauder.lowerOrderSupConst Bb Bc 1 0) 1 0 A Ka omega T
 
 def parabolicNondivergenceBufferedBallInteriorDataConst
     (a : n → n → ParabolicPoint (BallInteriorLocalSource.Euc n) → Real)
@@ -1765,18 +1765,18 @@ theorem parabolicNondivergenceBufferedBallInteriorGaugeFactor_eq_rpow_add_linear
     ring
   have hlo : bufferedParabolicLowerOrderInterpolationHolderConst
       Kb Bb Kc Bc epsilon delta alpha 1 0 =
-    q * parabolicLowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0 +
-      epsilon * parabolicLowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0 := by
+    q * Schauder.lowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0 +
+      epsilon * Schauder.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0 := by
     unfold bufferedParabolicLowerOrderInterpolationHolderConst
     rw [hdu, hu]
     simp only [mul_zero, zero_div, zero_add, one_mul]
     calc
-      _ = parabolicLowerOrderHolderConst Kb Bb Kc
+      _ = Schauder.lowerOrderHolderConst Kb Bb Kc
           (q * G + epsilon * 0) (q * 2 + epsilon * 0)
           (q * 0 + epsilon * 1) Bc (q * 0 + epsilon * 0) := by simp only [mul_zero, add_zero, zero_add, mul_one]
-      _ = parabolicLowerOrderHolderConst Kb Bb Kc
+      _ = Schauder.lowerOrderHolderConst Kb Bb Kc
             (q * G) (q * 2) (q * 0) Bc (q * 0) +
-          parabolicLowerOrderHolderConst Kb Bb Kc
+          Schauder.lowerOrderHolderConst Kb Bb Kc
             (epsilon * 0) (epsilon * 0) (epsilon * 1) Bc
               (epsilon * 0) :=
         parabolicLowerOrderHolderConst_add Kb Bb Kc Bc
@@ -1786,7 +1786,7 @@ theorem parabolicNondivergenceBufferedBallInteriorGaugeFactor_eq_rpow_add_linear
         rw [parabolicLowerOrderHolderConst_nnreal_mul,
           parabolicLowerOrderHolderConst_nnreal_mul]
   have hsup : bufferedParabolicLowerOrderInterpolationSupConst
-      Bb Bc epsilon 1 0 = epsilon * parabolicLowerOrderSupConst Bb Bc 1 0 := by
+      Bb Bc epsilon 1 0 = epsilon * Schauder.lowerOrderSupConst Bb Bc 1 0 := by
     unfold bufferedParabolicLowerOrderInterpolationSupConst
     simp only [mul_zero, zero_div, zero_add, one_mul]
     simpa using parabolicLowerOrderSupConst_nnreal_mul epsilon Bb Bc 1 0
@@ -1795,27 +1795,27 @@ theorem parabolicNondivergenceBufferedBallInteriorGaugeFactor_eq_rpow_add_linear
   calc
     _ = parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
         a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-        (q * parabolicLowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0 +
-          epsilon * parabolicLowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
+        (q * Schauder.lowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0 +
+          epsilon * Schauder.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
         (q * G + epsilon * 0) (q * 2 + epsilon * 0)
-        (q * 0 + epsilon * parabolicLowerOrderSupConst Bb Bc 1 0)
+        (q * 0 + epsilon * Schauder.lowerOrderSupConst Bb Bc 1 0)
         (q * 0 + epsilon * 1) (q * 0 + epsilon * 0) A Ka omega T := by simp only [mul_zero, add_zero, zero_add, mul_one]
     _ = parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
           a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-          (q * parabolicLowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0)
+          (q * Schauder.lowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0)
           (q * G) (q * 2) (q * 0) (q * 0) (q * 0) A Ka omega T +
         parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
           a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-          (epsilon * parabolicLowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
+          (epsilon * Schauder.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
           (epsilon * 0) (epsilon * 0)
-          (epsilon * parabolicLowerOrderSupConst Bb Bc 1 0)
+          (epsilon * Schauder.lowerOrderSupConst Bb Bc 1 0)
           (epsilon * 1) (epsilon * 0) A Ka omega T := by
       exact parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst_add
         halpha1 a p0 hA aTime t₀ t₁ bTime center hr hrR
-        (q * parabolicLowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0)
-        (epsilon * parabolicLowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
+        (q * Schauder.lowerOrderHolderConst Kb Bb Kc G 2 0 Bc 0)
+        (epsilon * Schauder.lowerOrderHolderConst Kb Bb Kc 0 0 1 Bc 0)
         (q * G) (epsilon * 0) (q * 2) (epsilon * 0)
-        (q * 0) (epsilon * parabolicLowerOrderSupConst Bb Bc 1 0)
+        (q * 0) (epsilon * Schauder.lowerOrderSupConst Bb Bc 1 0)
         (q * 0) (epsilon * 1) (q * 0) (epsilon * 0) A Ka omega hT
     _ = _ := by
       rw [parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst_nnreal_mul,
@@ -2463,19 +2463,19 @@ theorem nondivergence_centered_ball_schauder_estimate_of_small_defect
       parabolicC2HolderRescaleConst 1 alpha
         (parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
           a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-          (Ksource + parabolicLowerOrderHolderConst
+          (Ksource + Schauder.lowerOrderHolderConst
             Kb Bb Kc Kdu Ku Mdu Bc Mu)
           Kdu Ku
-          (Bsource + parabolicLowerOrderSupConst Bb Bc Mdu Mu)
+          (Bsource + Schauder.lowerOrderSupConst Bb Bc Mdu Mu)
           Mdu Mu A Ka omega T) := by
   apply eParabolicC2HolderGaugeOn_centered_ball_le_of_parabolicCylinder
     hr htimeRadius center alpha
     (parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
       a p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-      (Ksource + parabolicLowerOrderHolderConst
+      (Ksource + Schauder.lowerOrderHolderConst
         Kb Bb Kc Kdu Ku Mdu Bc Mu)
       Kdu Ku
-      (Bsource + parabolicLowerOrderSupConst Bb Bc Mdu Mu)
+      (Bsource + Schauder.lowerOrderSupConst Bb Bc Mdu Mu)
       Mdu Mu A Ka omega T)
     u du d2u
   · intro s hs

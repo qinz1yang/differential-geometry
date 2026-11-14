@@ -134,10 +134,10 @@ theorem parabolic_nondivergence_interior_schauder_estimate_in_euclideanChart_of_
         (parabolicChartPrincipalCoefficientExtension (I := I)
           center R Rext g chartCenter p0)
         p0 hA alpha aTime t₀ t₁ bTime center hr hrR
-        (Ksource + parabolicLowerOrderHolderConst
+        (Ksource + Schauder.lowerOrderHolderConst
           Kb Bb Kc Kdu Ku Mdu Bc Mu)
         Kdu Ku
-        (Bsource + parabolicLowerOrderSupConst Bb Bc Mdu Mu)
+        (Bsource + Schauder.lowerOrderSupConst Bb Bc Mdu Mu)
         Mdu Mu A Ka omega T := by
   let aext := parabolicChartPrincipalCoefficientExtension (I := I)
     center R Rext g chartCenter p0

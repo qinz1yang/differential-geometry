@@ -160,7 +160,7 @@ theorem OrientedThreeStage.ClosedSlab.not_singularEndpoint {P : OrientedThreeSta
   fun h => OrientedThreeStage.IncomingSlab.terminalRegularRegion_ne_univ_of_singularEndpoint _
     h (G.terminalRegularRegion_eq_univ P)
 
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
+attribute [local instance] Topology.ThreeManifold.Surgery.threeBallChartedSpace Topology.ThreeManifold.Surgery.threeBall_isManifold
 
 private abbrev standardNeckFrameEquiv
     (hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel

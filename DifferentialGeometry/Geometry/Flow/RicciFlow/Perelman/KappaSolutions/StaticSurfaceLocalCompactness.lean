@@ -48,11 +48,11 @@ theorem exists_staticScalarNormalized_metric_compactness
     (hexpand : Tendsto (fun i => r i * Real.sqrt (metricScalarAt (I := I) g (x i)))
       atTop atTop)
     (hinj : BaseInjBound (I := I)
-      (spatialRescaledPointedSeq g x
+      (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i)))) :
     ∃ P : MetricCompactLimit (I := I)
-      (spatialRescaledPointedSeq g x
+      (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i))),
       (∀ k, P.convergence.metrics.domain k =
@@ -61,9 +61,9 @@ theorem exists_staticScalarNormalized_metric_compactness
        ConnectedSpace P.limit.M) := by
   let lam := fun i => Real.sqrt (metricScalarAt (I := I) g (x i))
   let hlam : ∀ i, 0 < lam i := fun i => Real.sqrt_pos.mpr (hQ i)
-  let X := spatialRescaledPointedSeq g x lam hlam
+  let X := Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x lam hlam
   have hcomplete : SeqMetricComplete (I := I) X :=
-    spatialRescaledPointedSeq_complete g hg x lam hlam
+    Geometry.Comparison.Toponogov.spatialRescaledPointedSeq_complete g hg x lam hlam
   have hlocalJets : ∀ A : ℝ, 0 < A → ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop, ∀ y : M,
         riemannianEDistOf (I := I) (X.obj i).metric (x i) y ≤ ENNReal.ofReal A →

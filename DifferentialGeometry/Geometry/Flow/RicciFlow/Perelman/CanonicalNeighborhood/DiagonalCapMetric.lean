@@ -37,7 +37,7 @@ theorem pullbackMetric_diagonal_at_zero
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
-          scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) :
+          Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) :
     Diffeomorph.pullbackMetricCross (S.base.metric 0) d = cylinderDiagonalQuotientMetric := by
   apply localPullMetric_injective_of_surjective cylinderDiagonalQuotientMap
     cylinderDiagonalQuotientMap_isLocalDiffeomorph cylinderDiagonalQuotientMap_surjective
@@ -50,7 +50,7 @@ theorem scalar_eq_one_of_diagonal_shrinking_model
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
-          scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) (x : M) :
+          Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) (x : M) :
     S.scalar 0 x = 1 := by
   obtain ⟨z, rfl⟩ := d.surjective x
   obtain ⟨p, rfl⟩ := cylinderDiagonalQuotientMap_surjective z
@@ -58,10 +58,10 @@ theorem scalar_eq_one_of_diagonal_shrinking_model
   let hj := isLocalDiffeomorph_comp
     (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
     (cylinderLineTranslation 0).isLocalDiffeomorph
-  have hlocal : localPullMetric (S.base.metric 0) j hj = scalarOneShrinkingCylinderMetric 0 (by norm_num) :=
+  have hlocal : localPullMetric (S.base.metric 0) j hj = Metric.Cylinder.scalarOneShrinkingCylinderMetric 0 (by norm_num) :=
     localPullMetric_diagonal_projection_translate (S.base.metric 0) d 0 0 _ (hmetric 0 le_rfl)
   have hh := metricScalarAt_localPull (S.base.metric 0) j hj p
-  rw [hlocal, scalarOneShrinkingCylinderMetric_zero, doubleSphereCylinderMetric_scalar_native] at hh
+  rw [hlocal, Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero, doubleSphereCylinderMetric_scalar_native] at hh
   change metricScalarAt (S.base.metric 0) (d (cylinderDiagonalQuotientMap p)) = 1
   simpa only [j, Function.comp_apply, cylinderLineTranslation_apply, add_zero, Prod.mk.eta] using hh.symm
 

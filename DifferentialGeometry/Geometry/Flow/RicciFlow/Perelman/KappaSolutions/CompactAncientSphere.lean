@@ -54,7 +54,7 @@ theorem nonempty_diffeomorph_sphere_of_compact_ordinary_cylinder
     (P : PointedRiemannianManifold (𝓡 3)) (g : SmoothRiemannianMetric (𝓡 3) P.M)
     (f : C^∞⟮(𝓡 3), P.M; ℝ⟯)
     (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, (𝓡 3)⟯ P.M)
-    (hmetric : Diffeomorph.pullbackMetricCross g d = scalarOneShrinkingCylinderMetric 0 (by norm_num))
+    (hmetric : Diffeomorph.pullbackMetricCross g d = Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric 0 (by norm_num))
     (hpotential : ∀ z : SpatialNeckCylinder, f (d z) = 1 + z.2 ^ 2 / 4)
     (hmass : normalizedShrinkerMass g f = asymptoticReducedVolume F.S b p) :
     Nonempty (DifferentialGeometry.Topology.SphereThree ≃ₘ⟮(𝓡 3), ThreeSpaceModel⟯ F.M) := by

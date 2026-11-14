@@ -19,14 +19,14 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 
 theorem scalarOneShrinkingCylinderMetric_pullback_lineTranslation
     (t : ℝ) (ht : t < 1) (c : ℝ) :
-    Diffeomorph.pullbackMetricCross (scalarOneShrinkingCylinderMetric t ht)
-      (cylinderLineTranslation c) = scalarOneShrinkingCylinderMetric t ht := by
+    Diffeomorph.pullbackMetricCross (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht)
+      (cylinderLineTranslation c) = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht := by
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y, s⟩ ⟨v, a⟩ ⟨w, b⟩
   erw [Diffeomorph.pullbackMetricCross_inner]
   simp only [cylinderLineTranslation_apply]
   erw [mfderiv_cylinderLineTranslation, mfderiv_cylinderLineTranslation]
-  erw [scalarOneShrinkingCylinderMetric_inner, scalarOneShrinkingCylinderMetric_inner]
+  erw [Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner, Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner]
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -37,13 +37,13 @@ theorem cylinderLineTranslation_centered_pullback
     (g : ℝ → SmoothRiemannianMetric I M)
     (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I⟯ M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0, Diffeomorph.pullbackMetricCross (g t) d =
-      scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) (p : M) :
+      Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) (p : M) :
     let z := d.symm p
     let e := (cylinderLineTranslation z.2).trans d
     e (z.1, 0) = p ∧
       (∀ y : SpatialNeckCylinder, e y = d (y.1, y.2 + z.2)) ∧
       ∀ t : ℝ, ∀ ht : t ≤ 0, Diffeomorph.pullbackMetricCross (g t) e =
-        scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
+        Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
   dsimp only
   refine ⟨?_, fun _ => rfl, ?_⟩
   · change d ((d.symm p).1, 0 + (d.symm p).2) = p

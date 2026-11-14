@@ -1070,7 +1070,7 @@ structure StandardNeckCutCapInputs where
   core_inclusion_model : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞
     standardNeckCapping.coreInclusion
   cap_smooth :
-    letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := threeBallChartedSpace
+    letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := Topology.ThreeManifold.Surgery.threeBallChartedSpace
     ∀ b, IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (standardNeckCapping.cap b)
   core_positive :
     letI : ChartedSpace (EuclideanHalfSpace 3) standardNeckTubeSystem.core :=
@@ -1091,8 +1091,8 @@ structure StandardNeckCutCapInputs where
             (sphereThreeStage.sum sphereThreeStage).orientation.orientation
               (standardNeckCapping.coreInclusion x)
   cap_positive :
-    letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := threeBallChartedSpace
-    letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := threeBall_isManifold
+    letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := Topology.ThreeManifold.Surgery.threeBallChartedSpace
+    letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := Topology.ThreeManifold.Surgery.threeBall_isManifold
     ∀ b, ∀ x : Topology.Manifold.ThreeBall, (𝓡∂ 3).IsInteriorPoint x →
     ∃ hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
         (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) x),
@@ -1126,8 +1126,8 @@ def standardNeckCutCapTransition (h : StandardNeckCutCapInputs) :
     CutCapTransitionData sphereThreeStage sphereThreeStage sphereThreeStage
       (sphereThreeStage.sum sphereThreeStage) := by
   letI : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-  letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := threeBallChartedSpace
-  letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := threeBall_isManifold
+  letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := Topology.ThreeManifold.Surgery.threeBallChartedSpace
+  letI : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall := Topology.ThreeManifold.Surgery.threeBall_isManifold
   letI : ChartedSpace DifferentialGeometry.Manifold.EuclideanHalfSpaceProdModel
       standardNeckCutCap.tubes.core := h.coreChartsModel
   letI : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ standardNeckCutCap.tubes.core := h.coreSmoothModel

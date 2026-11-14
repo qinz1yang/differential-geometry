@@ -64,12 +64,12 @@ theorem localPullMetric_diagonal_projection_translate
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     (a t : ℝ) (ht : t < 1)
     (hmetric : localPullMetric (Diffeomorph.pullbackMetricCross g d) cylinderDiagonalQuotientMap
-      cylinderDiagonalQuotientMap_isLocalDiffeomorph = scalarOneShrinkingCylinderMetric t ht) :
+      cylinderDiagonalQuotientMap_isLocalDiffeomorph = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) :
     let j : Cylinder → M := (d ∘ cylinderDiagonalQuotientMap) ∘ cylinderLineTranslation a
     let hj := isLocalDiffeomorph_comp
       (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
       (cylinderLineTranslation a).isLocalDiffeomorph
-    localPullMetric g j hj = scalarOneShrinkingCylinderMetric t ht := by
+    localPullMetric g j hj = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht := by
   dsimp only
   have hfun : localPullMetric g ((d ∘ cylinderDiagonalQuotientMap) ∘ cylinderLineTranslation a)
       (isLocalDiffeomorph_comp
@@ -93,7 +93,7 @@ theorem exists_strongNeck_diagonal_projection_translate
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
-          scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
+          Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (p : Sphere 2) (a : ℝ) (ha : eps⁻¹ ≤ a) :
     ∃ nk : StrongNeck S eps (d (cylinderDiagonalQuotientMap (p, a))) 0,
@@ -104,11 +104,11 @@ theorem exists_strongNeck_diagonal_projection_translate
     (isLocalDiffeomorph_comp d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph)
     (cylinderLineTranslation a).isLocalDiffeomorph
   have hlocal (t : ℝ) (ht : t ≤ 0) : localPullMetric (S.base.metric t) j hj =
-      scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) :=
+      Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) :=
     localPullMetric_diagonal_projection_translate (S.base.metric t) d a t _ (hmetric t ht)
   have hscalar : S.scalar 0 (d (cylinderDiagonalQuotientMap (p, a))) = 1 := by
     have hh := metricScalarAt_localPull (S.base.metric 0) j hj (p, 0)
-    rw [hlocal 0 le_rfl, scalarOneShrinkingCylinderMetric_zero,
+    rw [hlocal 0 le_rfl, Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero,
       doubleSphereCylinderMetric_scalar_native] at hh
     change metricScalarAt (S.base.metric 0) (d (cylinderDiagonalQuotientMap (p, a))) = 1
     simpa only [j, Function.comp_apply, cylinderLineTranslation_apply, zero_add] using hh.symm
@@ -119,7 +119,7 @@ theorem exists_strongNeck_diagonal_projection_translate
     metric := fun t => localPullMetric (S.base.metric t) j hj
     inner_eq := fun t ht y v w => by
       rw [hlocal t ht]
-      exact scalarOneShrinkingCylinderMetric_inner t _ y.1 y.2 v.1 w.1 v.2 w.2 }
+      exact Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner t _ y.1 y.2 v.1 w.1 v.2 w.2 }
   have hscale : rescaledMetric S 0 (S.scalar 0 (d (cylinderDiagonalQuotientMap (p, a)))) hQ =
       S.base.metric := by
     funext s

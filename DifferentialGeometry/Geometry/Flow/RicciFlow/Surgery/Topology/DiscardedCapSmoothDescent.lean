@@ -106,7 +106,7 @@ theorem discardedDesc_contMDiff_of_collar_profiles
     (hprofileCore : ∀ b q (hq : 0 ≤ q.2.1), profile b q = fCore
       ⟨G.coreCollar b.1 ((H.event i).transition.trace.capping.attaching b.1 q.1,
           ⟨q.2.1, hq, lt_of_lt_of_le q.2.2.2 (hwidth b)⟩),
-        G.coreCollar_not_mem_retainedCore_of_capDiscarded b.1 b.2 sphereNorth _⟩)
+        G.coreCollar_not_mem_retainedCore_of_capDiscarded b.1 b.2 Topology.SphericalCapping.sphereNorth _⟩)
     (hprofileCap : ∀ b q (hq : q.2.1 ≤ 0), profile b q = fCap b (capSide b ⟨q, hq⟩)) :
     ContMDiff ThreeModel J ∞ ((H.event i).transition.trace.discardedDesc fCore fCap hboundary) := by
   let : ChartedSpace (EuclideanHalfSpace 3) {x : (H.event i).transition.trace.tubes.core //

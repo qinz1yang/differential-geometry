@@ -44,7 +44,7 @@ theorem exists_pos_negative_half_collar_mem_discardedCap
       E.discardedCoreInclusion_isEmbedding.injective
   let c : Sphere 2 × Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1)) →
       {x : E.tubes.core // x ∉ E.retainedCore} := fun q =>
-    ⟨G.coreCollar b q, G.coreCollar_not_mem_retainedCore_of_capDiscarded b hb sphereNorth q⟩
+    ⟨G.coreCollar b q, G.coreCollar_not_mem_retainedCore_of_capDiscarded b hb Topology.SphericalCapping.sphereNorth q⟩
   have hc : IsOpenMap c := by
     intro V hV
     have himage : c '' V = Subtype.val ⁻¹' (G.coreCollar b '' V) := by

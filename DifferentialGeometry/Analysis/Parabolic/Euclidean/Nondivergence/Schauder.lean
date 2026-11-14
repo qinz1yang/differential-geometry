@@ -53,11 +53,11 @@ def parabolicNondivergenceRescaledInteriorSchauderConst
       (1 / 4) (5 / 16) (7 / 16) (1 / 2) 0
       (by norm_num : (0 : Real) ≤ 1 / 4)
       (by norm_num : (1 / 4 : Real) < 1 / 2)
-      (sourceHolder + parabolicLowerOrderHolderConst
+      (sourceHolder + Schauder.lowerOrderHolderConst
         driftHolder driftBound potentialHolder spatialDerivativeHolder
         solutionHolder spatialDerivativeBound potentialBound Mu)
       spatialDerivativeHolder solutionHolder
-      (sourceBound + parabolicLowerOrderSupConst
+      (sourceBound + Schauder.lowerOrderSupConst
         driftBound potentialBound spatialDerivativeBound Mu)
       spatialDerivativeBound Mu principalBound principalHolder
       principalHolder (5 / 8))

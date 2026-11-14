@@ -838,7 +838,7 @@ theorem linearizedRicciConnectionDifferenceOrder0KernelField_jet_norm_sq_le_anti
       exact riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 4
         (slotExtend (I := I) (M := M) g₀ 2 3
           (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)))
-        connectionDifferenceContrInsertionReindexPerm n x
+        Geometry.Connection.connectionDifferenceLowOrderPermutation n x
     rw [h0]
     refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 2 3
       (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)) n x) ?_
@@ -1277,12 +1277,12 @@ theorem ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGr
       ((iteratedCovGrad (I := I) g₀ 4 2 n
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
           (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)
-          fourTraceDoubleTranspositionPerm)).toSection x) =
+          Spectral.ricciQuadraticPermutationSwapBlocks)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + n) x
         ((iteratedCovGrad (I := I) g₀ 4 2 n
           (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)).toSection x) :=
     riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
-      (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁) fourTraceDoubleTranspositionPerm n x
+      (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁) Spectral.ricciQuadraticPermutationSwapBlocks n x
   have hsec : (iteratedCovGrad (I := I) g₀ 4 2 n
       (ricciCometricFourTraceCoefficient (I := I) g₀ g₁)).toSection x =
       ((1 : ℝ) / 2) •
@@ -1299,7 +1299,7 @@ theorem ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGr
         - (iteratedCovGrad (I := I) g₀ 4 2 n
           (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
             (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)
-            fourTraceDoubleTranspositionPerm)).toSection x) := by
+            Spectral.ricciQuadraticPermutationSwapBlocks)).toSection x) := by
     rw [ricciCometricFourTraceCoefficient_eq_reindex_combination (I := I) g₀ g₁,
       iteratedCovGrad_smul, iteratedCovGrad_sub, iteratedCovGrad_sub, iteratedCovGrad_add,
       SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
@@ -1341,7 +1341,7 @@ theorem ricciCometricFourTraceCoefficient_fiberNormSq_jet_le_antidiagonalTupleGr
     ((iteratedCovGrad (I := I) g₀ 4 2 n
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
         (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)
-        fourTraceDoubleTranspositionPerm)).toSection x)
+        Spectral.ricciQuadraticPermutationSwapBlocks)).toSection x)
   rw [hR1, hR2] at c12
   rw [hR3] at c4
   have hgoal : 6 * (2 * SΦ n + 2 * CD n) *

@@ -20,8 +20,8 @@ theorem shrinkingCylinder_metricCovDerivStep_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1) (a : ℕ)
     (A : Tensor0SField (I := SpatialNeckCylinderModel)
       (M := SpatialNeckCylinder) (n := ∞) (a + 2)) :
-    metricCovDerivStep (scalarOneShrinkingCylinderMetric s hs) a A =
-      metricCovDerivStep (scalarOneShrinkingCylinderMetric t ht) a A := by
+    metricCovDerivStep (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) a A =
+      metricCovDerivStep (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) a A := by
   apply ContMDiffSection.ext
   intro x
   rw [metricCovDerivStep_apply, metricCovDerivStep_apply]
@@ -32,15 +32,15 @@ theorem shrinkingCylinder_tensor02CovDeriv_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (A : Tensor0SField (I := SpatialNeckCylinderModel)
       (M := SpatialNeckCylinder) (n := ∞) 2) (a : ℕ) :
-    tensor02CovDeriv A (scalarOneShrinkingCylinderMetric s hs) a =
-      tensor02CovDeriv A (scalarOneShrinkingCylinderMetric t ht) a := by
+    tensor02CovDeriv A (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) a =
+      tensor02CovDeriv A (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) a := by
   have hstep :
       (fun (b : ℕ) (B : Tensor0SField (I := SpatialNeckCylinderModel)
         (M := SpatialNeckCylinder) (n := ∞) (b + 2)) =>
-          metricCovDerivStep (scalarOneShrinkingCylinderMetric s hs) b B) =
+          metricCovDerivStep (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) b B) =
       (fun (b : ℕ) (B : Tensor0SField (I := SpatialNeckCylinderModel)
         (M := SpatialNeckCylinder) (n := ∞) (b + 2)) =>
-          metricCovDerivStep (scalarOneShrinkingCylinderMetric t ht) b B) := by
+          metricCovDerivStep (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) b B) := by
     funext b B
     exact shrinkingCylinder_metricCovDerivStep_eq s t hs ht b B
   unfold tensor02CovDeriv
@@ -52,8 +52,8 @@ theorem shrinkingCylinder_tensor02CovDerivNormWith_eq
       (M := SpatialNeckCylinder) (n := ∞) 2) (a : ℕ)
     (gNorm : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder)
     (x : SpatialNeckCylinder) :
-    tensor02CovDerivNormWith a A (scalarOneShrinkingCylinderMetric s hs) gNorm x =
-      tensor02CovDerivNormWith a A (scalarOneShrinkingCylinderMetric t ht) gNorm x := by
+    tensor02CovDerivNormWith a A (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) gNorm x =
+      tensor02CovDerivNormWith a A (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) gNorm x := by
   rw [tensor02CovDerivNormWith, tensor02CovDerivNormWith,
     shrinkingCylinder_tensor02CovDeriv_eq s t hs ht]
 

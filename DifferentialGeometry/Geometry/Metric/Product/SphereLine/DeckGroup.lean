@@ -14,7 +14,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.SphericalProduct
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
@@ -150,7 +149,7 @@ theorem sphere_eq_neg_of_lineSign_neg {γ : CylinderIsometry} (hγ : γ ∈ G)
     intro h
     rw [h, Prod.snd_one, lineSign_one] at hsign
     norm_num at hsign
-  apply cylinderDeck_involution_eq_neg_of_sphere_free γ.1
+  apply Analysis.InnerProductSpace.cylinderDeck_involution_eq_neg_of_sphere_free γ.1
   · intro v
     have h := congrArg (fun δ : CylinderIsometry => δ.1 v) hsq
     simpa only [Prod.fst_mul, LinearIsometryEquiv.coe_mul, Function.comp_apply, Prod.fst_one,

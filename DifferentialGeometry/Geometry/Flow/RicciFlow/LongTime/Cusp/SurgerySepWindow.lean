@@ -192,10 +192,10 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 theorem mem_cutSphere_of_middle (e : X ≃ₜ Y) {δ : ℝ} (c : neckBuffer δ → X)
     (hc : Function.Injective c) {y : Y} (hN : y ∈ e '' range c)
-    (hZ : chartHeight c (e.symm y) - 50 = 0) :
+    (hZ : Geometry.Neck.chartHeight c (e.symm y) - 50 = 0) :
     y ∈ e '' (c '' {y' | y'.1.2 ∈ ({50} : Set ℝ)}) := by
   obtain ⟨_, ⟨y', rfl⟩, rfl⟩ := hN
-  rw [e.symm_apply_apply, chartHeight_chart hc] at hZ
+  rw [e.symm_apply_apply, Geometry.Neck.chartHeight_chart hc] at hZ
   exact ⟨c y', ⟨y', by simpa [sub_eq_zero] using hZ, rfl⟩, rfl⟩
 
 end Middle

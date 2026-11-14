@@ -32,7 +32,7 @@ theorem exists_orderedNeckChain_diagonal_tube
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0,
       localPullMetric (Diffeomorph.pullbackMetricCross (S.base.metric t) d) cylinderDiagonalQuotientMap
         cylinderDiagonalQuotientMap_isLocalDiffeomorph =
-          scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
+          Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)))
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11)
     (p : Sphere 2) (L R : ℝ) (hL : eps⁻¹ ≤ L) (hLR : L < R) (hwidth : R - L < eps⁻¹) :
     ∃ nk : StrongNeck S eps (d (cylinderDiagonalQuotientMap (p, L))) 0,

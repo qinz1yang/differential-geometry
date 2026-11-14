@@ -122,7 +122,7 @@ theorem strongNeckBackgroundMetric_eq_shrinkingCylinderMetric (δ v : ℝ) :
         (neckBuffer δ) := by
   apply SmoothRiemannianMetric.ext_inner
   intro z V W
-  have hs := scalarOneShrinkingCylinderMetric_inner (min v 0)
+  have hs := Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner (min v 0)
     ((min_le_right v 0).trans_lt zero_lt_one) z.1.1 z.1.2 V.1 W.1 V.2 W.2
   have hmodel := (Classical.choose_spec (exists_unique_shrinkingCylinderMetric
     (⟨min v 0, (min_le_right v 0).trans_lt zero_lt_one⟩ : Iio (1 : ℝ)))).1 z.1 V W

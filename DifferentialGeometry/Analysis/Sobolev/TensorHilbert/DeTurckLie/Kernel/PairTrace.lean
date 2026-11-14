@@ -117,7 +117,7 @@ private lemma deTurckLieConnectionDifferenceDerivativePairTraceOperator_toModel 
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (deTurckLieConnectionDifferenceDerivativePairTraceOperator (I := I) (M := M) g₀ gm)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieConnectionDifferenceDerivativeInputPermutation
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X))).toSection x) D) v =
       ∑ b : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel D
@@ -133,7 +133,7 @@ private lemma deTurckLieConnectionDifferenceDerivativePairTraceOperator_toModel 
   classical
   set Y : Tensor0SSpace 6 I x :=
     (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieConnectionDifferenceDerivativeInputPermutation
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)).toSection x) D with hY_def
   have hYval : ∀ w : Fin 6 → E,
       Tensor0SSpace.toModel Y w =
@@ -142,24 +142,24 @@ private lemma deTurckLieConnectionDifferenceDerivativePairTraceOperator_toModel 
     intro w
     rw [hY_def]
     rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieConnectionDifferenceDerivativeInputPermutation
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)).toSection x) D) =
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-          tensorRSDomDomCongr deTurckLieConnectionDifferenceDerivativeInputPermutation
+          tensorRSDomDomCongr CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             ((slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x)) D) from by
       rw [rsDomDomCongrSection_toSection]]
-    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) deTurckLieConnectionDifferenceDerivativeInputPermutation
+    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
       ((slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [show (fun i => w (deTurckLieConnectionDifferenceDerivativeInputPermutation i)) =
+    rw [show (fun i => w (CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation i)) =
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-            (w (deTurckLieConnectionDifferenceDerivativeInputPermutation i)))) from by
+            (w (CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation i)))) from by
       funext i
       rw [ContinuousLinearEquiv.apply_symm_apply]]
     rw [slotExtendIter_two_toModel_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ X x D
       (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-        (w (deTurckLieConnectionDifferenceDerivativeInputPermutation i)))]
+        (w (CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation i)))]
     simp only [ContinuousLinearEquiv.apply_symm_apply]
     refine congrArg₂ (· * ·) ?_ ?_
     · refine congrArg _ ?_
@@ -170,7 +170,7 @@ private lemma deTurckLieConnectionDifferenceDerivativePairTraceOperator_toModel 
       fin_cases k <;> rfl
   rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (deTurckLieConnectionDifferenceDerivativePairTraceOperator (I := I) (M := M) g₀ gm)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieConnectionDifferenceDerivativeInputPermutation
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X))).toSection x) D) =
       cometricDoubleTraceFib (I := I) gm 2 x
         (cometricDoubleTraceFib (I := I) gm 4 x Y) from by
@@ -522,7 +522,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_eq_pairTrace
     deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg =
       (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (deTurckLieConnectionDifferenceDerivativePairTraceOperator (I := I) (M := M) g₀ g₁)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieConnectionDifferenceDerivativeInputPermutation
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (deTurckLieConnectionDifferenceDerivativeSymCc (I := I) (M := M) g₀ T g₁ g_bg))) := by
   classical
@@ -537,22 +537,22 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_eq_pairTrace
   have hsmul : ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
       (((-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (deTurckLieConnectionDifferenceDerivativePairTraceOperator (I := I) (M := M) g₀ g₁)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieConnectionDifferenceDerivativeInputPermutation
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (deTurckLieConnectionDifferenceDerivativeSymCc (I := I) (M := M) g₀ T g₁ g_bg)))).toSection x)) D) =
       (-1 : ℝ) • ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (deTurckLieConnectionDifferenceDerivativePairTraceOperator (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieConnectionDifferenceDerivativeInputPermutation
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (deTurckLieConnectionDifferenceDerivativeSymCc (I := I) (M := M) g₀ T g₁ g_bg)))).toSection x)) D) := by
     rw [show ((((-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (deTurckLieConnectionDifferenceDerivativePairTraceOperator (I := I) (M := M) g₀ g₁)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieConnectionDifferenceDerivativeInputPermutation
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (deTurckLieConnectionDifferenceDerivativeSymCc (I := I) (M := M) g₀ T g₁ g_bg)))).toSection x)) =
         (-1 : ℝ) • ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
           (deTurckLieConnectionDifferenceDerivativePairTraceOperator (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieConnectionDifferenceDerivativeInputPermutation
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (deTurckLieConnectionDifferenceDerivativeSymCc (I := I) (M := M) g₀ T g₁ g_bg)))).toSection x) from by
       rw [SmoothCcTensor.toSection_smul]

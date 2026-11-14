@@ -45,11 +45,11 @@ private theorem cylinder_scalar_basis_inr {Idx : Type*} {x : SphereTwo}
       (Module.Basis.singleton_apply Unit ℝ i))
 
 private theorem cylinder_scalar_native_from_connection (p : SpatialNeckCylinder) :
-    metricScalarAt doubleSphereCylinderMetric p = 1 := by
+    metricScalarAt Metric.Cylinder.doubleSphereCylinderMetric p = 1 := by
   classical
   rcases p with ⟨x, s⟩
   let h := scaleMetric 2 (by norm_num) sphereMetric
-  let gP := doubleSphereCylinderMetric
+  let gP := Metric.Cylinder.doubleSphereCylinderMetric
   have hproduct (y : SphereTwo) (z : ℝ)
       (v w : TangentSpace (𝓡 2) y) (a c : ℝ) :
       gP.inner (y, z) (v, a) (w, c) = h.inner y v w + a * c := by
@@ -80,7 +80,7 @@ private theorem cylinder_scalar_native_from_connection (p : SpatialNeckCylinder)
       metricRm04StandardAt h x (bP j).1 (bP i).1 (bP i).1 (bP j).1
     have hc := shrinkingCylinder_metricRm04StdAt 0 (by norm_num) (x, s)
       (bP j) (bP i) (bP i) (bP j)
-    rw [scalarOneShrinkingCylinderMetric_zero] at hc
+    rw [Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero] at hc
     have hh := DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale (I := 𝓡 2) 2 (by norm_num) sphereMetric x
       (bP j).1 (bP i).1 (bP i).1 (bP j).1
     exact hc.trans (by simpa only [sub_zero, mul_one] using hh.symm)
@@ -124,7 +124,7 @@ private theorem cylinder_scalar_native_from_connection (p : SpatialNeckCylinder)
   norm_num
 
 theorem doubleSphereCylinderMetric_scalar_native (p : SpatialNeckCylinder) :
-    metricScalarAt doubleSphereCylinderMetric p = 1 := by
+    metricScalarAt Metric.Cylinder.doubleSphereCylinderMetric p = 1 := by
   exact cylinder_scalar_native_from_connection p
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

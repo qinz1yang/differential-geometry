@@ -63,7 +63,7 @@ theorem pointedCylinderFlowLimit_eventually_neckWitnesses
     (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ s : ℝ, ∀ hs : s ≤ 0,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
-        scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
+        Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
     (epsilon eta : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1)
     (heta : 0 < eta) :
     ∀ᶠ i in atTop,
@@ -75,14 +75,14 @@ theorem pointedCylinderFlowLimit_eventually_neckWitnesses
             W.embedding z = Phi.map i (e (z : SpatialNeckCylinder))) ∧
           (∀ z : spatialNeckBuffer eta,
             V.embedding z = Phi.map i
-              (e (cylinderAxialScale (Real.sqrt 2) (by positivity)
+              (e (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
                 (z : SpatialNeckCylinder)))) ∧
           W.embedding '' spatialNeckCentralDomain epsilon = V.centralSphere := by
   have hstrong := pointedCylinderFlowLimit_eventually_strongNeckWitness Phi hD hscalar
     hconvergence yStar e hmarked hmetric epsilon hepsilon hepsilon_one
   have hzero : DifferentialGeometry.Diffeomorph.pullbackMetricCross
-      (L.S.base.metric 0) e = doubleSphereCylinderMetric :=
-    (hmetric 0 le_rfl).trans scalarOneShrinkingCylinderMetric_zero
+      (L.S.base.metric 0) e = Geometry.Metric.Cylinder.doubleSphereCylinderMetric :=
+    (hmetric 0 le_rfl).trans Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero
   obtain ⟨i0, hi0⟩ := pointedCylinderLimit_eventually_spatialNeckWitness
     (Phi.atTime (L := L) 0) C0 hC0 (by simp [ThreeSpace]) hcomplete hscalar
     yStar e hmarked hzero eta heta
@@ -91,7 +91,7 @@ theorem pointedCylinderFlowLimit_eventually_neckWitnesses
   have hiV : ∃ V : SpatialNeckWitness ((X.term (phi i)).S.base.metric 0) yStar
       (X.term (phi i)).basepoint eta,
       ∀ z : spatialNeckBuffer eta, V.embedding z = Phi.map i
-        (e (cylinderAxialScale (Real.sqrt 2) (by positivity) (z : SpatialNeckCylinder))) :=
+        (e (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) (z : SpatialNeckCylinder))) :=
     hi0 i hindex
   obtain ⟨V, hV⟩ := hiV
   refine ⟨W, V, hW, hV, ?_⟩
@@ -102,8 +102,8 @@ theorem pointedCylinderFlowLimit_eventually_neckWitnesses
     refine ⟨z.val.1, ?_⟩
     change V.embedding (spatialNeckCentralPoint eta V.epsilon_pos z.val.1) = W.embedding z
     rw [hV, hW]
-    change Phi.map i (e (cylinderAxialScale (Real.sqrt 2) (by positivity) (z.val.1, 0))) = _
-    rw [cylinderAxialScale_central]
+    change Phi.map i (e (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) (z.val.1, 0))) = _
+    rw [Geometry.Metric.Cylinder.cylinderAxialScale_central]
     exact congrArg (fun x => Phi.map i (e x)) (Prod.ext rfl hz.symm)
   · rintro ⟨y, rfl⟩
     refine ⟨spatialNeckCentralPoint epsilon hepsilon y, rfl, ?_⟩
@@ -111,7 +111,7 @@ theorem pointedCylinderFlowLimit_eventually_neckWitnesses
       V.embedding (spatialNeckCentralPoint eta V.epsilon_pos y)
     rw [hW, hV]
     change Phi.map i (e (y, 0)) =
-      Phi.map i (e (cylinderAxialScale (Real.sqrt 2) (by positivity) (y, 0)))
-    rw [cylinderAxialScale_central]
+      Phi.map i (e (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) (y, 0)))
+    rw [Geometry.Metric.Cylinder.cylinderAxialScale_central]
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

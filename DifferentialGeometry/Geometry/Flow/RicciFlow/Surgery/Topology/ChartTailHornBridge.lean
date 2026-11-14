@@ -163,16 +163,16 @@ theorem neckChartSide_nonempty_of
   have hb : -((δ α)⁻¹) - 1 < -2 := by linarith
   have hup : 2 < (δ α)⁻¹ + 1 := by linarith
   cases s
-  · refine ⟨(neck α).chart ⟨(sphereNorth, -(2 + ((δ α)⁻¹ + 1)) / 2), ?_⟩,
-      ⟨⟨(sphereNorth, -(2 + ((δ α)⁻¹ + 1)) / 2), ?_⟩, ?_, rfl⟩⟩
+  · refine ⟨(neck α).chart ⟨(Topology.SphericalCapping.sphereNorth, -(2 + ((δ α)⁻¹ + 1)) / 2), ?_⟩,
+      ⟨⟨(Topology.SphericalCapping.sphereNorth, -(2 + ((δ α)⁻¹ + 1)) / 2), ?_⟩, ?_, rfl⟩⟩
     · rw [mem_neckBuffer_iff]
       constructor <;> linarith
     · rw [mem_neckBuffer_iff]
       constructor <;> linarith
     · change -(2 + ((δ α)⁻¹ + 1)) / 2 < -2
       linarith
-  · refine ⟨(neck α).chart ⟨(sphereNorth, (2 + ((δ α)⁻¹ + 1)) / 2), ?_⟩,
-      ⟨⟨(sphereNorth, (2 + ((δ α)⁻¹ + 1)) / 2), ?_⟩, ?_, rfl⟩⟩
+  · refine ⟨(neck α).chart ⟨(Topology.SphericalCapping.sphereNorth, (2 + ((δ α)⁻¹ + 1)) / 2), ?_⟩,
+      ⟨⟨(Topology.SphericalCapping.sphereNorth, (2 + ((δ α)⁻¹ + 1)) / 2), ?_⟩, ?_, rfl⟩⟩
     · rw [mem_neckBuffer_iff]
       constructor <;> linarith
     · rw [mem_neckBuffer_iff]

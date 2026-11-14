@@ -728,7 +728,7 @@ private theorem connectionDifferenceContravariantInsertionField_le (g₀ g₁ : 
   rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 4
     (slotExtend (I := I) (M := M) g₀ 2 3
       (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)))
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionReindexPerm n x]
+    Geometry.Connection.connectionDifferenceLowOrderPermutation n x]
   refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 2 3
     (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)) n x) ?_
   rw [show ((Module.finrank ℝ E : ℝ)) ^ 2 = (Module.finrank ℝ E : ℝ) *

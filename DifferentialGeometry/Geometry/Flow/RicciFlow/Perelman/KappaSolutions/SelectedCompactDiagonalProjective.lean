@@ -60,7 +60,7 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
           ({ P with metric := co.gInf 0 } : PointedRiemannianManifold ThreeSpaceModel) (co.gInf 0) f ∧
         ((∃ d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ P.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0, Diffeomorph.pullbackMetricCross (co.gInf t) d =
-        scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
+        Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       (∀ x : SpatialNeckCylinder, f (d x) = 1 + x.2 ^ 2 / 4) ∧
       let z := d.symm P.basepoint
       let e := (cylinderLineTranslation z.2).trans d
@@ -80,13 +80,13 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
         localPullMetric (Diffeomorph.pullbackMetricCross (co.gInf t)
           (cylinderAntipodalQuotientDiffeomorph.trans d)) cylinderAntipodalQuotientMap
           cylinderAntipodalQuotientMap_isLocalDiffeomorph =
-            scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
+            Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       ∀ x : DifferentialGeometry.RealProjectivePlane × ℝ, f (d x) = 1 + x.2 ^ 2 / 4) ∨
     (∃ d : DifferentialGeometry.Geometry.CylinderDiagonalQuotient ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ P.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0,
         localPullMetric (Diffeomorph.pullbackMetricCross (co.gInf t) d) cylinderDiagonalQuotientMap
           cylinderDiagonalQuotientMap_isLocalDiffeomorph =
-            scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
+            Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       (∀ x : DifferentialGeometry.Geometry.CylinderDiagonalQuotient,
         f (d x) = cylinderDiagonalQuotientPotential x) ∧
       (∀ alpha : ℝ, 0 < alpha → 2 * alpha < 1 / 11 → ∀ y : Surgery.Topology.Sphere 2,

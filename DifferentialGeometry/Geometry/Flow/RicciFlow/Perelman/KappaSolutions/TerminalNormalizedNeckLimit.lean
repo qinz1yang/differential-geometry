@@ -49,13 +49,13 @@ theorem exists_terminalNormalized_neckWitnesses_limit_of_diffeomorph_euclidean
           (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M),
           e (mark, 0) = L.basepoint ∧
           (∀ s : ℝ, ∀ hs : s ≤ 0, Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
-            scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num))) ∧
+            Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num))) ∧
           ∀ epsilon eta : ℝ, 0 < epsilon → epsilon < 1 → 0 < eta → ∀ᶠ i in atTop,
             ∃ W : StrongNeckWitness F.S mark (x (phi i)) 0 epsilon,
               ∃ V : SpatialNeckWitness (F.S.base.metric 0) mark (x (phi i)) eta,
                 (∀ z : spatialNeckBuffer epsilon, W.embedding z = Phi.map i (e (z : SpatialNeckCylinder))) ∧
                 (∀ z : spatialNeckBuffer eta, V.embedding z = Phi.map i
-                  (e (cylinderAxialScale (Real.sqrt 2) (by positivity) (z : SpatialNeckCylinder)))) ∧
+                  (e (Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) (z : SpatialNeckCylinder)))) ∧
                 W.embedding '' spatialNeckCentralDomain epsilon = V.centralSphere := by
   intro hK Y
   have hterms (i : ℕ) : IsAncientKappaSolution kappa (Y.term i) :=
@@ -73,12 +73,12 @@ theorem exists_terminalNormalized_neckWitnesses_limit_of_diffeomorph_euclidean
   obtain ⟨mark, e, hmarked, _hzero, hflow⟩ := exists_marked_normalized_cylinder
     L.S.base.metric T hT d hmetric L.basepoint hLbase
   have hmodel (s : ℝ) (hs : s ≤ 0) : Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
-      scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)) := by
+      Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)) := by
       apply SmoothRiemannianMetric.ext_inner
       intro z V W
       have hpull := Diffeomorph.pullbackMetricCross_inner (L.S.base.metric s) e z V W
       have hh := hflow s hs z.1 z.2 V.1 W.1 V.2 W.2
-      have hm := scalarOneShrinkingCylinderMetric_inner s (hs.trans_lt (by norm_num)) z.1 z.2 V.1 W.1 V.2 W.2
+      have hm := Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner s (hs.trans_lt (by norm_num)) z.1 z.2 V.1 W.1 V.2 W.2
       exact hpull.trans (hh.trans hm.symm)
   refine ⟨L, phi, hphi, hPhi, hL, hLbase, hcmp, mark, e, hmarked, hmodel, ?_⟩
   intro epsilon eta hepsilon hepsilon1 heta
@@ -93,7 +93,7 @@ theorem exists_terminalNormalized_neckWitnesses_limit_of_diffeomorph_euclidean
   let property (g : SmoothRiemannianMetric ThreeSpaceModel F.M) : Prop :=
     ∃ Vs : SpatialNeckWitness g mark (x (phi i)) eta,
       (∀ z : spatialNeckBuffer eta, Vs.embedding z = hPhi.map i
-        (e (cylinderAxialScale (Real.sqrt 2) (by positivity) (z : SpatialNeckCylinder)))) ∧
+        (e (Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) (z : SpatialNeckCylinder)))) ∧
       W.embedding '' spatialNeckCentralDomain epsilon = Vs.centralSphere
   have hproperty : property ((Y.term (phi i)).S.base.metric 0) := ⟨V, hV, hcentral⟩
   have heq := terminalCurvatureNormalizedFlowSeq_metric F hK x hQ (phi i)
@@ -168,13 +168,13 @@ theorem ancientKappaThree_exists_ascr_strongNeck_limit_of_diffeomorph_euclidean
           (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M),
           e (mark, 0) = L.basepoint ∧
           (∀ s : ℝ, ∀ hs : s ≤ 0, Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
-            scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num))) ∧
+            Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num))) ∧
           ∀ epsilon eta : ℝ, 0 < epsilon → epsilon < 1 → 0 < eta → ∀ᶠ i in atTop,
             ∃ W : StrongNeckWitness F.S mark (x (phi i)) 0 epsilon,
               ∃ V : SpatialNeckWitness (F.S.base.metric 0) mark (x (phi i)) eta,
                 (∀ z : spatialNeckBuffer epsilon, W.embedding z = Phi.map i (e (z : SpatialNeckCylinder))) ∧
                 (∀ z : spatialNeckBuffer eta, V.embedding z = Phi.map i
-                  (e (cylinderAxialScale (Real.sqrt 2) (by positivity) (z : SpatialNeckCylinder)))) ∧
+                  (e (Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) (z : SpatialNeckCylinder)))) ∧
                 W.embedding '' spatialNeckCentralDomain epsilon = V.centralSphere := by
   intro hK distance
   have hnoncompact : NoncompactSpace F.M := by

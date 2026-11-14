@@ -23,7 +23,7 @@ abbrev CapE3 := EuclideanSpace ℝ (Fin 3)
 abbrev CapE4 := EuclideanSpace ℝ (Fin 4)
 abbrev CapS3 := Metric.sphere (0 : CapE4) 1
 
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
+attribute [local instance] Topology.ThreeManifold.Surgery.threeBallChartedSpace Topology.ThreeManifold.Surgery.threeBall_isManifold
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (isEmbedding_standardNeckCapFun)
 
@@ -431,7 +431,7 @@ private theorem capStereographicMapTrue_isImmersion :
 private theorem standardNeckCapFun_false_isImmersion :
     IsImmersion (𝓡∂ 3) (𝓡 3) ∞ (standardNeckCapFun false) := by
   have h := IsImmersion.comp_of_smoothBoundary
-    (isSmoothEmbedding_threeBall_inclusion.isImmersion) capStereographicMap_isImmersion
+    (Topology.ThreeManifold.Surgery.isSmoothEmbedding_threeBall_inclusion.isImmersion) capStereographicMap_isImmersion
   refine IsImmersion.congr h ?_
   funext v
   exact standardNeckCapFun_false_eq_stereographic v
@@ -439,7 +439,7 @@ private theorem standardNeckCapFun_false_isImmersion :
 private theorem standardNeckCapFun_true_isImmersion :
     IsImmersion (𝓡∂ 3) (𝓡 3) ∞ (standardNeckCapFun true) := by
   have h := IsImmersion.comp_of_smoothBoundary
-    (isSmoothEmbedding_threeBall_inclusion.isImmersion) capStereographicMapTrue_isImmersion
+    (Topology.ThreeManifold.Surgery.isSmoothEmbedding_threeBall_inclusion.isImmersion) capStereographicMapTrue_isImmersion
   refine IsImmersion.congr h ?_
   funext v
   exact standardNeckCapFun_true_eq_stereographic v
@@ -455,7 +455,7 @@ theorem standardNeckCapFun_isSmoothEmbedding (side : Bool) :
   ⟨standardNeckCapIsImmersion side, isEmbedding_standardNeckCapFun side⟩
 
 theorem standardNeckCapping_cap_isSmoothEmbedding :
-    letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := threeBallChartedSpace
+    letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := Topology.ThreeManifold.Surgery.threeBallChartedSpace
     ∀ b, IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (standardNeckCapping.cap b) := by
   intro b
   have hb : b = standardNeckBoundaryFalse ∨ b = standardNeckBoundaryTrue := by

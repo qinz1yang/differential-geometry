@@ -42,7 +42,7 @@ theorem strongNeckBackgroundMetric_eq_cylFam (ε s : ℝ) (hs : s ≤ 0) :
   have hs1 : s < 1 := by linarith
   rw [strongNeckBackgroundMetric_of_nonpos ε s hs, SmoothRiemannianMetric.restrictOpen_inner,
     SmoothRiemannianMetric.restrictOpen_inner]
-  exact (scalarOneShrinkingCylinderMetric_inner s hs1 x.val.1 x.val.2 v.1 w.1 v.2 w.2).trans
+  exact (Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner s hs1 x.val.1 x.val.2 v.1 w.1 v.2 w.2).trans
     (cylFam_inner hs1 x.val v w).symm
 
 theorem cylFam_chartGram_contDiffOn (x : SpatialNeckCylinder)

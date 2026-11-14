@@ -48,7 +48,7 @@ theorem nonempty_spatialNeck_of_metric_close_of_far
     e.toContinuousLinearEquiv.toDiffeomorph.isLocalDiffeomorph
   let g' := pullbackMetricOfInjectiveLocalDiffeomorph g e he e.injective
   have hmet := metric_pullback_linearIsometryEquiv_eq e he
-  have hclose' : metricDerivENormSupOn (endNeckMap ‖x‖ eps '' controlledCylinder eps)
+  have hclose' : metricDerivENormSupOn (StandardCap.endNeckMap ‖x‖ eps '' controlledCylinder eps)
       ⌈eps⁻¹⌉₊ g' StandardCap.metric StandardCap.metric < ENNReal.ofReal η := by
     apply lt_of_le_of_lt _ ((ENNReal.ofReal_lt_ofReal_iff hη).mpr (half_lt_self hη))
     refine iSup_le fun j => iSup_le fun hj => iSup_le fun y => iSup_le fun _ => ?_

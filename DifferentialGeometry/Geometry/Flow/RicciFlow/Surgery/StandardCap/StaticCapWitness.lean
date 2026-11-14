@@ -84,8 +84,8 @@ def toStaticCapWitness (hD : 0 < D) :
       d.oriented.toNormalizedNeck fixed D m ε := by
   letI := neckRetainedCollarChartedSpace d.precision_pos
   letI := neckRetainedCollar_isManifold d.precision_pos
-  letI := threeBallChartedSpace
-  letI := threeBall_isManifold
+  letI := ThreeManifold.Surgery.threeBallChartedSpace
+  letI := ThreeManifold.Surgery.threeBall_isManifold
   letI := standardCapCoreChartedSpace
   letI := standardCapCore_isManifold
   letI := w.properties.secondCountable
@@ -117,7 +117,7 @@ def toStaticCapWitness (hD : 0 < D) :
       retained_induced := neckRetainedCollar_inclusion_isSmoothEmbedding d.precision_pos
       ballCharts := inferInstance
       ballSmooth := inferInstance
-      ball_induced := isSmoothEmbedding_threeBall_inclusion
+      ball_induced := ThreeManifold.Surgery.isSmoothEmbedding_threeBall_inclusion
       retained := up.comp w.retainedMap
       cap := up.comp w.cap
       retained_smooth := isSmoothEmbedding_diffeomorph_comp _ _ _ w.retainedMap_isSmoothEmbedding e

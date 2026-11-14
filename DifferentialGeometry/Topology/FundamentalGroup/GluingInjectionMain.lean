@@ -13,7 +13,7 @@ open scoped Topology ContinuousMap
 
 universe u
 
-open DifferentialGeometry.RicciFlow.LongTime (inclusionInjective injective_inclusion_trans)
+open DifferentialGeometry.Topology (inclusionInjective injective_inclusion_trans)
 
 namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.Seifert

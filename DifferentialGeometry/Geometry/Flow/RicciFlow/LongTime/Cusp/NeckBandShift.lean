@@ -38,7 +38,7 @@ theorem sliceChart_apply (R : GeometricCutoffRecord H i p)
 theorem sliceHeight_sliceChart (R : GeometricCutoffRecord H i p)
     (α : (H.event i).transition.trace.tubes.Index) (y : neckBuffer (R.delta α)) :
     (R.backward α).sliceHeight ((R.backward α).sliceChart y) = y.1.2 :=
-  chartHeight_chart
+  Geometry.Neck.chartHeight_chart
     ((R.backward α).stageChart_smooth i le_rfl _).isEmbedding.injective y
 
 theorem neckSlab_subset_height (R : GeometricCutoffRecord H i p)

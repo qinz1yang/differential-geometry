@@ -29,19 +29,19 @@ abbrev CylinderConnection.SphereModel := EuclideanSpace ℝ (Fin 2)
 abbrev CylinderConnection.CylinderModel := CylinderConnection.SphereModel × ℝ
 
 private theorem scalarOneShrinkingCylinderMetric_eq_prod (s : ℝ) (hs : s < 1) :
-    scalarOneShrinkingCylinderMetric s hs =
+    Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs =
       (scaleMetric (2 * (1 - s))
         (mul_pos (by norm_num) (sub_pos.mpr hs))
         (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
         (euclideanMetric (E := ℝ)) := by
   apply SmoothRiemannianMetric.ext_inner
   change ∀ (y : SpatialNeckCylinder) (v w : CylinderConnection.CylinderModel),
-    (scalarOneShrinkingCylinderMetric s hs).inner y v w =
+    (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).inner y v w =
       ((scaleMetric (2 * (1 - s)) (mul_pos (by norm_num) (sub_pos.mpr hs))
         (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
         (euclideanMetric (E := ℝ))).inner y v w
   rintro ⟨y, z⟩ ⟨v, a⟩ ⟨w, b⟩
-  rw [scalarOneShrinkingCylinderMetric_inner s hs y z v w a b]
+  rw [Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner s hs y z v w a b]
   rw [SmoothRiemannianMetric.prod_inner (g := scaleMetric (2 * (1 - s))
     (mul_pos (by norm_num) (sub_pos.mpr hs))
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)))
@@ -63,7 +63,7 @@ private theorem scalarOneShrinkingCylinderMetric_eq_prod (s : ℝ) (hs : s < 1) 
 theorem shrinkingCylinder_chartChristoffelContraction (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderConnection.CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) (v w : CylinderConnection.CylinderModel) :
-    chartChristoffelContraction (scalarOneShrinkingCylinderMetric s hs) p v w y =
+    chartChristoffelContraction (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p v w y =
       (chartChristoffelContraction
         (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) p.1 v.1 w.1 y.1, 0) := by
   rw [scalarOneShrinkingCylinderMetric_eq_prod s hs]
@@ -103,8 +103,8 @@ theorem shrinkingCylinder_chartChristoffel_eq (s t : ℝ) (hs : s < 1) (ht : t <
     (p : SpatialNeckCylinder) (y : CylinderConnection.CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target)
     (i j k : Fin (Module.finrank ℝ CylinderConnection.CylinderModel)) :
-    chartChristoffel (scalarOneShrinkingCylinderMetric s hs) p i j k y =
-      chartChristoffel (scalarOneShrinkingCylinderMetric t ht) p i j k y := by
+    chartChristoffel (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p i j k y =
+      chartChristoffel (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) p i j k y := by
   classical
   have hcontraction :=
     (shrinkingCylinder_chartChristoffelContraction s hs p y hy
@@ -122,8 +122,8 @@ theorem shrinkingCylinder_leviCivita_apply_eq (s t : ℝ) (hs : s < 1) (ht : t <
     (sigma : (y : SpatialNeckCylinder) → TangentSpace SpatialNeckCylinderModel y)
     (hsigma : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel.tangent
       (T% sigma) x) (v : TangentSpace SpatialNeckCylinderModel x) :
-    leviCivitaConnection (scalarOneShrinkingCylinderMetric s hs) sigma x v =
-      leviCivitaConnection (scalarOneShrinkingCylinderMetric t ht) sigma x v := by
+    leviCivitaConnection (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) sigma x v =
+      leviCivitaConnection (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) sigma x v := by
   have _ : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel.tangent
       (T% sigma) x := hsigma
   rw [scalarOneShrinkingCylinderMetric_eq_prod s hs,
@@ -140,7 +140,7 @@ theorem shrinkingCylinder_leviCivita_apply_eq (s t : ℝ) (hs : s < 1) (ht : t <
 theorem shrinkingCylinder_connectionDifference_eq_zero
     (s t : ℝ) (hs : s < 1) (ht : t < 1) :
     DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
-      (scalarOneShrinkingCylinderMetric s hs) (scalarOneShrinkingCylinderMetric t ht) = 0 := by
+      (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht) = 0 := by
   classical
   funext x
   apply ContinuousLinearMap.ext
@@ -151,21 +151,21 @@ theorem shrinkingCylinder_connectionDifference_eq_zero
     (I := SpatialNeckCylinderModel) (n := (⊤ : ℕ∞))
     (F := CylinderConnection.CylinderModel) (V := (TangentSpace SpatialNeckCylinderModel : SpatialNeckCylinder → Type _)) x w
   have hdiff := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
-    (scalarOneShrinkingCylinderMetric s hs) (scalarOneShrinkingCylinderMetric t ht)
+    (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht)
     sigma.mdifferentiableAt v
   have heq := shrinkingCylinder_leviCivita_apply_eq s t hs ht x (fun y => sigma y)
     sigma.mdifferentiableAt v
   have hzero : DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
-      (scalarOneShrinkingCylinderMetric s hs) (scalarOneShrinkingCylinderMetric t ht)
+      (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht)
         x (sigma x) v = 0 := hdiff.trans (sub_eq_zero.mpr heq)
   simpa only [hsigma, Pi.zero_apply, zero_apply] using hzero
 
 theorem shrinkingCylinder_connectionEndomorphism_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1) (p : SpatialNeckCylinder) (y : CylinderConnection.CylinderModel) :
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
-      (leviCivitaConnection (scalarOneShrinkingCylinderMetric s hs)) p y =
+      (leviCivitaConnection (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs)) p y =
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
-      (leviCivitaConnection (scalarOneShrinkingCylinderMetric t ht)) p y := by
+      (leviCivitaConnection (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht)) p y := by
   classical
   apply ContinuousLinearMap.ext
   intro X

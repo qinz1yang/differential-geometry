@@ -1034,7 +1034,7 @@ private theorem connIns_sub_eq
       (I := I) (M := M) g gU,
     ← reindex_sub_c1 (I := I) (M := M) g,
     ← slotExtend_sub, ← slotExtend_sub]
-  rw [show connectionDifferenceContrInsertionReindexPerm = connectionDifferenceContractionInputCycleZeroTwoOne from rfl]
+  rw [show Geometry.Connection.connectionDifferenceLowOrderPermutation = connectionDifferenceContractionInputCycleZeroTwoOne from rfl]
 
 private def kO0312 : Equiv.Perm (Fin 4) :=
   ⟨![0, 3, 1, 2], ![0, 2, 3, 1], by decide, by decide⟩
@@ -3000,7 +3000,7 @@ private theorem connIns_zero
   rw [connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
     (I := I) (M := M) g g,
     connectionDifferenceSection_self (I := I) (M := M) g]
-  rw [show connectionDifferenceContrInsertionReindexPerm = connectionDifferenceContractionInputCycleZeroTwoOne from rfl]
+  rw [show Geometry.Connection.connectionDifferenceLowOrderPermutation = connectionDifferenceContractionInputCycleZeroTwoOne from rfl]
   simpa only [sub_self] using h.symm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in

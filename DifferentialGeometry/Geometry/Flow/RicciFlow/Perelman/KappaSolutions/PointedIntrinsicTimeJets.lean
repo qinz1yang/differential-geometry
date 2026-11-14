@@ -70,7 +70,7 @@ theorem pointed_error_jets_uniform_on_compacts
   have hc : RiemannianMetricComplete (I := I) (L.S.base.metric 0) :=
     ⟨MetricComplete.complete (I := I) (L.atTime (I := I) 0) hcomplete⟩
   obtain ⟨V, hKV, hV, A, hA, hVA⟩ :=
-    exists_precompact_bounded_comparison_open (L.S.base.metric 0) hc L.basepoint hK
+    Geometry.Metric.exists_precompact_bounded_comparison_open (L.S.base.metric 0) hc L.basepoint hK
   let F : ℕ → ℝ → Tensor0SField (I := I) (M := L.M) (n := ∞) 2 :=
     fun n t => B n q t - C q t
   apply DifferentialGeometry.Geometry.Metric.uniform_on_compact_of_restricted_chart_bounds (I := I) V hK hKV

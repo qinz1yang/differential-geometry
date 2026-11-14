@@ -24,7 +24,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 universe u
 
 theorem doubleSphereCylinderMetric_eq_roundThreeCylinderShrinkerMetric :
-    doubleSphereCylinderMetric = roundThreeCylinderShrinkerMetric := by
+    Metric.Cylinder.doubleSphereCylinderMetric = roundThreeCylinderShrinkerMetric := by
   have hsphere : roundTwoSphereShrinkerMetric =
       scaleMetric 2 (by norm_num) (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) := by
     apply SmoothRiemannianMetric.ext_inner
@@ -40,7 +40,7 @@ theorem doubleSphereCylinderMetric_eq_roundThreeCylinderShrinkerMetric :
   rw [Real.inner_apply]
 
 theorem doubleSphereCylinderMetric_eq_roundCylinderMetric :
-    doubleSphereCylinderMetric =
+    Metric.Cylinder.doubleSphereCylinderMetric =
       Geometry.Metric.roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2) := by
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y, s⟩ ⟨v, a⟩ ⟨w, b⟩
@@ -52,7 +52,7 @@ private theorem roundThreeCylinderShrinkerMetric_inner_evolution
     (v w : TangentSpace SpatialNeckCylinderModel x) :
     roundThreeCylinderShrinkerMetric.inner x v w -
         2 * t * ricciTensor roundThreeCylinderShrinkerMetric x v w =
-      (scalarOneShrinkingCylinderMetric t ht).inner x v w := by
+      (Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).inner x v w := by
   rcases x with ⟨y, s⟩
   rcases v with ⟨v, a⟩
   rcases w with ⟨w, b⟩
@@ -61,7 +61,7 @@ private theorem roundThreeCylinderShrinkerMetric_inner_evolution
     roundSphereShrinkerMetric_ricciTensor (by decide : 2 ≤ 2),
     euclideanMetric_ricciTensor, roundSphereShrinkerMetric, scaleMetric_inner,
     roundSphereShrinkerRadius_sq (by decide : 2 ≤ 2),
-    scalarOneShrinkingCylinderMetric_inner]
+    Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner]
   change 2 * ((2 : ℝ) - 1) *
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v w +
       inner ℝ a b - 2 * t *
@@ -81,7 +81,7 @@ theorem localPullMetric_eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci
     (j : SpatialNeckCylinder → M) (hj : IsLocalDiffeomorph SpatialNeckCylinderModel J ∞ j)
     (hzero : localPullMetric g₀ j hj = roundThreeCylinderShrinkerMetric)
     (ht : t < 1) :
-    localPullMetric g j hj = scalarOneShrinkingCylinderMetric t ht := by
+    localPullMetric g j hj = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   erw [localPullMetric_inner, hflow]
@@ -96,7 +96,7 @@ theorem localPullMetric_eq_shrinkingCylinderMetric_of_affine_ricci
     (j : SpatialNeckCylinder → M) (hj : IsLocalDiffeomorph SpatialNeckCylinderModel J ∞ j)
     (hzero : localPullMetric (g 0) j hj = roundThreeCylinderShrinkerMetric)
     (t : ℝ) (ht : t ≤ 0) :
-    localPullMetric (g t) j hj = scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
+    localPullMetric (g t) j hj = Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
   exact localPullMetric_eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci
     (g t) (g 0) (hflow t ht) j hj hzero (ht.trans_lt (by norm_num))
 
@@ -104,8 +104,8 @@ theorem eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci
     (g g₀ : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder) {t : ℝ}
     (hflow : ∀ x : SpatialNeckCylinder, ∀ v w : TangentSpace SpatialNeckCylinderModel x,
       g.inner x v w = g₀.inner x v w - 2 * t * ricciTensor g₀ x v w)
-    (hzero : g₀ = doubleSphereCylinderMetric) (ht : t < 1) :
-    g = scalarOneShrinkingCylinderMetric t ht := by
+    (hzero : g₀ = Metric.Cylinder.doubleSphereCylinderMetric) (ht : t < 1) :
+    g = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht := by
   have hs := localPullMetric_eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci
     g g₀ hflow (Diffeomorph.refl SpatialNeckCylinderModel SpatialNeckCylinder ∞)
     (Diffeomorph.refl SpatialNeckCylinderModel SpatialNeckCylinder ∞).isLocalDiffeomorph
@@ -125,7 +125,7 @@ theorem eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci_of_roundCylinde
           2 * t * ricciTensor
             (Geometry.Metric.roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) x v w)
     (ht : t < 1) :
-    g = scalarOneShrinkingCylinderMetric t ht :=
+    g = Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht :=
   eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci g _ hflow
     doubleSphereCylinderMetric_eq_roundCylinderMetric.symm ht
 
@@ -137,7 +137,7 @@ theorem pullbackMetric_eq_shrinkingCylinderMetric_of_affine_ricci
     (hzero : Diffeomorph.pullbackMetricCross (g 0) d = roundThreeCylinderShrinkerMetric)
     (t : ℝ) (ht : t ≤ 0) :
     Diffeomorph.pullbackMetricCross (g t) d =
-      scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
+      Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
   rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric] at hzero ⊢
   exact localPullMetric_eq_shrinkingCylinderMetric_of_affine_ricci g hflow d
     d.isLocalDiffeomorph hzero t ht
@@ -151,7 +151,7 @@ theorem pullback_diagonalQuotient_metric_eq_shrinkingCylinderMetric_of_affine_ri
     (t : ℝ) (ht : t ≤ 0) :
     localPullMetric (Diffeomorph.pullbackMetricCross (g t) d) cylinderDiagonalQuotientMap
       cylinderDiagonalQuotientMap_isLocalDiffeomorph =
-        scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
+        Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
   let h := fun s => Diffeomorph.pullbackMetricCross (g s) d
   have hflow' : ∀ s : ℝ, s ≤ 0 → ∀ x, ∀ v w : TangentSpace SpatialNeckCylinderModel x,
       (h s).inner x v w = (h 0).inner x v w - 2 * s * ricciTensor (h 0) x v w := by
@@ -173,7 +173,7 @@ theorem pullback_antipodalQuotient_metric_eq_shrinkingCylinderMetric_of_affine_r
     (t : ℝ) (ht : t ≤ 0) :
     localPullMetric (Diffeomorph.pullbackMetricCross (g t) d) cylinderAntipodalQuotientMap
       cylinderAntipodalQuotientMap_isLocalDiffeomorph =
-        scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
+        Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
   let h := fun s => Diffeomorph.pullbackMetricCross (g s) d
   have hflow' : ∀ s : ℝ, s ≤ 0 → ∀ x, ∀ v w : TangentSpace SpatialNeckCylinderModel x,
       (h s).inner x v w = (h 0).inner x v w - 2 * s * ricciTensor (h 0) x v w := by

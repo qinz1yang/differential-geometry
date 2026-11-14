@@ -399,7 +399,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_covariantJ
   let R2 : SmoothCcTensor g₀ 4 2 :=
     reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF fourTraceSwap13Perm
   let R3 : SmoothCcTensor g₀ 4 2 :=
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF fourTraceDoubleTranspositionPerm
+    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
   have hcomb : ricciCometricFourTraceCoefficient (I := I) g₀ g₁ =
       ((1 : ℝ) / 2) • (R1 + R2 - pureF - R3) := by
     simpa only [pureF, R1, R2, R3] using
@@ -459,7 +459,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_covariantJ
           exact hreindex fourTraceSwap13Perm i] at h1
     rw [show ‖iteratedCovGrad (I := I) g₀ 4 2 i R3‖ =
         ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ by
-          exact hreindex fourTraceDoubleTranspositionPerm i] at h3
+          exact hreindex Analysis.Spectral.ricciQuadraticPermutationSwapBlocks i] at h3
     linarith [norm_nonneg
       (iteratedCovGrad (I := I) g₀ 4 2 i pureF)]
   have hcast : (∑ i ∈ Finset.range 3,

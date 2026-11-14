@@ -21,7 +21,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv
 open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.Manifold
+open DifferentialGeometry.Manifold
 open Bundle Set Metric Filter
 open scoped Manifold ContDiff Topology
 

@@ -59,12 +59,12 @@ theorem terminalCurvatureNormalizedFlowSeq_limit_eventually_spatialNeckWitness
     ∃ (yStar : SpatialNeckSphere)
       (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I⟯ G.M),
       e (yStar, 0) = G.basepoint ∧
-      Diffeomorph.pullbackMetricCross (G.S.family.metric 0) e = doubleSphereCylinderMetric ∧
+      Diffeomorph.pullbackMetricCross (G.S.family.metric 0) e = Metric.Cylinder.doubleSphereCylinderMetric ∧
       ∀ epsilon : ℝ, 0 < epsilon → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
         ∃ W : SpatialNeckWitness (F.S.base.metric 0) yStar (x (psi k)) epsilon,
           ∀ z : spatialNeckBuffer epsilon,
             W.embedding z = Phi.map k
-              (e (cylinderAxialScale (Real.sqrt 2) (by positivity)
+              (e (Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
                 (z : SpatialNeckCylinder))) := by
   obtain ⟨T, hT, d, hproduct⟩ :=
     exists_cylinder_of_terminalCurvatureNormalizedFlowSeq_limit
@@ -89,7 +89,7 @@ theorem terminalCurvatureNormalizedFlowSeq_limit_eventually_spatialNeckWitness
           yStar (x (psi k)) epsilon,
         ∀ z : spatialNeckBuffer epsilon,
           W.embedding z = Phi.map k
-            (e (cylinderAxialScale (Real.sqrt 2) (by positivity)
+            (e (Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
               (z : SpatialNeckCylinder))) := by
     rw [← terminalCurvatureNormalizedFlowSeq_metric F hK x hQ (psi k)]
     exact hk0 k hk

@@ -41,7 +41,7 @@ theorem standard_complete_pointed_limit_scalar_bounded
   intro X L subseq maps C hcanonical hcomplete hconnected
   have hoperator : ∀ x : L.M, metricAlgebraicCurvatureTensorAt L.metric x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 3) := by
-    apply Perelman.KappaSolutions.curvatureOperator_nonnegative_of_canonical_metricCGConvergence C hcanonical
+    apply Geometry.Curvature.curvatureOperator_nonnegative_of_canonical_metricCGConvergence C hcanonical
     intro K hK
     exact Eventually.of_forall fun k z _ _ =>
       (S (subseq k)).curvatureOperator_nonnegative (time (subseq k)) (htime (subseq k)).1 (maps.map k z)

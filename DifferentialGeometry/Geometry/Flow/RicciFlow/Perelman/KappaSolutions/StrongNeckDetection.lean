@@ -198,7 +198,7 @@ private theorem cylindricalComparison_witness
     (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ s : ℝ, ∀ hs : s ≤ 0,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
-        scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
+        Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1)
     (K : Set SpatialNeckCylinder) (hUK : (spatialNeckBuffer epsilon : Set SpatialNeckCylinder) ⊆ K)
     (i : ℕ)
@@ -285,7 +285,7 @@ theorem pointedCylinderFlowLimit_eventually_strongNeckWitness
     (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ s : ℝ, ∀ hs : s ≤ 0,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
-        scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
+        Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1) :
     ∀ᶠ i in atTop, ∃ W : StrongNeckWitness (X.term (phi i)).S yStar
         (X.term (phi i)).basepoint 0 epsilon,
@@ -325,7 +325,7 @@ theorem pointedCylinderFlowLimit_eventually_isStrongNeckCenter
     (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ s : ℝ, ∀ hs : s ≤ 0,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (L.S.base.metric s) e =
-        scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
+        Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1) :
     ∀ᶠ i in atTop, IsStrongNeckCenter (X.term (phi i)).S yStar
       (X.term (phi i)).basepoint 0 epsilon := by

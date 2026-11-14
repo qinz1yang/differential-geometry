@@ -14,7 +14,6 @@ open Set Function Bundle Filter Metric
 
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace

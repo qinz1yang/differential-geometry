@@ -168,7 +168,7 @@ theorem ancientKappa_fixed_cylinder_deck_fibres {kappa : ℝ}
       have hne : rho gamma₀ ≠ 1 := by
         intro h
         exact hgamma₀ (hinjective (h.trans rho.map_one.symm))
-      have htwo := cylinderFreeGroup_eq_zpowers_and_two_elements
+      have htwo := Metric.Cylinder.cylinderFreeGroup_eq_zpowers_and_two_elements
         rho.range hfree hnoTranslation (rho gamma₀) hmem hne
       have hsquare : gamma₀ * gamma₀ = 1 := by
         apply hinjective
@@ -179,12 +179,12 @@ theorem ancientKappa_fixed_cylinder_deck_fibres {kappa : ℝ}
         rcases (htwo.2.2 (rho gamma)).mp (MonoidHom.mem_range.mpr ⟨gamma, rfl⟩) with h | h
         · exact Or.inl (hinjective (h.trans rho.map_one.symm))
         · exact Or.inr (hinjective h)
-      have hsphere := cylinderFreeGroup_sphere_eq_antipodal
+      have hsphere := Metric.Cylinder.cylinderFreeGroup_sphere_eq_antipodal
         rho.range hfree hnoTranslation (rho gamma₀) hmem hne
       have hfibres := ancientDeck_proj_eq_iff_two_elements Psi rho hdeck gamma₀ helements
       right
       refine ⟨⟨gamma₀, hgamma₀, hsquare, helements⟩, ?_⟩
-      rcases cylinderFreeGroup_line_eq_one_or_reflection
+      rcases Metric.Cylinder.cylinderFreeGroup_line_eq_one_or_reflection
         rho.range hnoTranslation (rho gamma₀) hmem with hline | ⟨c, hline⟩
       · left
         intro p q

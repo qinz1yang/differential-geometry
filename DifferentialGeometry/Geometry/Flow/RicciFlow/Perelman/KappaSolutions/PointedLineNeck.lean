@@ -48,7 +48,7 @@ theorem pointedAncientKappaLimit_normalized_cylinder_of_intrinsic_line
       e (yStar, 0) = F.basepoint ∧
       ∀ t : ℝ, ∀ ht : t ≤ 0,
         Diffeomorph.pullbackMetricCross (F.S.family.metric t) e =
-          scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
+          Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
   obtain ⟨A, htrivial | hantipodal⟩ :=
     ancientKappa_cylinder_branch_of_intrinsic_line F hF (by simp [ThreeSpace]) ht₀ γ hline
   · obtain ⟨d, hd⟩ := htrivial.1
@@ -76,7 +76,7 @@ theorem pointedAncientKappaLimit_normalized_cylinder_of_intrinsic_line
     rcases w with ⟨w, b⟩
     exact (Diffeomorph.pullbackMetricCross_inner (F.S.family.metric t) e
       (y, s) (v, a) (w, b)).trans ((hinner t ht y s v w a b).trans
-        (scalarOneShrinkingCylinderMetric_inner t (ht.trans_lt (by norm_num)) y s v w a b).symm)
+        (Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner t (ht.trans_lt (by norm_num)) y s v w a b).symm)
   · obtain ⟨d, _⟩ := hantipodal.1
     exact (pointedLimit_not_antipodalProduct_diffeomorph Phi horient ⟨d⟩).elim
 
@@ -95,18 +95,18 @@ theorem pointedAncientKappaLimit_eventually_spatialNeckWitness_of_intrinsic_line
     ∃ (yStar : SpatialNeckSphere)
       (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeModel⟯ F.M),
       e (yStar, 0) = F.basepoint ∧
-      Diffeomorph.pullbackMetricCross (F.S.family.metric 0) e = doubleSphereCylinderMetric ∧
+      Diffeomorph.pullbackMetricCross (F.S.family.metric 0) e = Metric.Cylinder.doubleSphereCylinderMetric ∧
       ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
         ∃ W : SpatialNeckWitness (X.obj (subseq k)).metric yStar
             (X.obj (subseq k)).basepoint epsilon,
           ∀ x : spatialNeckBuffer epsilon,
             W.embedding x = Phi.map k
-              (e (cylinderAxialScale (Real.sqrt 2) (by positivity)
+              (e (Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
                 (x : SpatialNeckCylinder))) := by
   obtain ⟨yStar, e, hmarked, hmetric⟩ :=
     pointedAncientKappaLimit_normalized_cylinder_of_intrinsic_line Phi C hcanonical
       horient hscalar hF ht₀ γ hline
-  have hpull := (hmetric 0 le_rfl).trans scalarOneShrinkingCylinderMetric_zero
+  have hpull := (hmetric 0 le_rfl).trans Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero
   exact ⟨yStar, e, hmarked, hpull,
     pointedCylinderLimit_eventually_spatialNeckWitness Phi C hcanonical
       (by simp [ThreeSpace]) hcomplete hscalar yStar e hmarked hpull epsilon hepsilon⟩

@@ -81,12 +81,12 @@ local instance neckDetectionApproxSigma (k : ℕ) :
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
 private theorem neckDetection_normalized_reference
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I⟯ L.M)
-    (hmetric : Diffeomorph.pullbackMetricCross L.metric e = doubleSphereCylinderMetric) :
+    (hmetric : Diffeomorph.pullbackMetricCross L.metric e = Geometry.Metric.Cylinder.doubleSphereCylinderMetric) :
     scaleMetric (1 / 2) (by norm_num)
         (Diffeomorph.pullbackMetricCross L.metric
-          ((cylinderAxialScale (Real.sqrt 2) (by positivity)).trans e)) =
+          ((Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)).trans e)) =
       unitCylinderMetric := by
-  let Psi := cylinderAxialScale (Real.sqrt 2) (by positivity)
+  let Psi := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
   have hcomp : Diffeomorph.pullbackMetric
         (Diffeomorph.pullbackMetricCross L.metric e) Psi =
       Diffeomorph.pullbackMetricCross L.metric (Psi.trans e) := by
@@ -103,7 +103,7 @@ private theorem neckDetection_normalized_reference
     rw [hd, hd]
     rfl
   rw [← hcomp, hmetric]
-  exact cylinderAxialScale_normalized_doubleSphereCylinderMetric
+  exact Geometry.Metric.Cylinder.cylinderAxialScale_normalized_doubleSphereCylinderMetric
 
 theorem pointedCylinderLimit_eventually_spatialNeckWitness
     (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
@@ -115,15 +115,15 @@ theorem pointedCylinderLimit_eventually_spatialNeckWitness
     (yStar : SpatialNeckSphere)
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I⟯ L.M)
     (hmarked : e (yStar, 0) = L.basepoint)
-    (hmetric : Diffeomorph.pullbackMetricCross L.metric e = doubleSphereCylinderMetric)
+    (hmetric : Diffeomorph.pullbackMetricCross L.metric e = Geometry.Metric.Cylinder.doubleSphereCylinderMetric)
     (epsilon : ℝ) (hepsilon : 0 < epsilon) :
     ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
       ∃ W : SpatialNeckWitness (X.obj (subseq k)).metric yStar
           (X.obj (subseq k)).basepoint epsilon,
         ∀ x : spatialNeckBuffer epsilon,
           W.embedding x = Phi.map k
-            (e (cylinderAxialScale (Real.sqrt 2) (by positivity) (x : SpatialNeckCylinder))) := by
-  let Psi := cylinderAxialScale (Real.sqrt 2) (by positivity)
+            (e (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) (x : SpatialNeckCylinder))) := by
+  let Psi := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
   let e' := Psi.trans e
   let U := spatialNeckBuffer epsilon
   let Kbuffer : Set SpatialNeckCylinder :=
@@ -159,7 +159,7 @@ theorem pointedCylinderLimit_eventually_spatialNeckWitness
       (X.obj (subseq k)).basepoint := by
     rw [hfmap]
     change Phi.map k (e (Psi (yStar, 0))) = _
-    rw [cylinderAxialScale_central, hmarked]
+    rw [Geometry.Metric.Cylinder.cylinderAxialScale_central, hmarked]
     exact Phi.basepoint_map k
   let gk := Geometry.Metric.immersionInducedMetric (X.obj (subseq k)).metric hf.isImmersion
   have hnormalized : spatialNeckNormalizedMetric (X.obj (subseq k)).metric
@@ -201,7 +201,7 @@ theorem pointedCylinderLimit_eventually_isSpatialNeckCenter
     (yStar : SpatialNeckSphere)
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I⟯ L.M)
     (hmarked : e (yStar, 0) = L.basepoint)
-    (hmetric : Diffeomorph.pullbackMetricCross L.metric e = doubleSphereCylinderMetric)
+    (hmetric : Diffeomorph.pullbackMetricCross L.metric e = Geometry.Metric.Cylinder.doubleSphereCylinderMetric)
     (epsilon : ℝ) (hepsilon : 0 < epsilon) :
     ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
       IsSpatialNeckCenter (X.obj (subseq k)).metric yStar

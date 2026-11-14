@@ -31,7 +31,7 @@ theorem not_exists_precision_lt_one_and_buffer_le_two :
 theorem exists_neckBuffer_two_lt_abs_snd {δ : ℝ} (h0 : 0 < δ) (h1 : δ < 1) :
     ∃ z : NeckCylinder, z ∈ neckBuffer δ ∧ 2 < |z.2| := by
   have hinv : 1 < δ⁻¹ := (one_lt_inv₀ h0).mpr h1
-  refine ⟨(sphereNorth, (2 + (δ⁻¹ + 1)) / 2), ?_, ?_⟩
+  refine ⟨(Topology.SphericalCapping.sphereNorth, (2 + (δ⁻¹ + 1)) / 2), ?_, ?_⟩
   · rw [mem_neckBuffer_iff]
     constructor <;> linarith
   · rw [abs_of_pos (show (0 : ℝ) < (2 + (δ⁻¹ + 1)) / 2 by linarith)]
@@ -185,7 +185,7 @@ theorem exists_chartCentral_disjoint_not_chartTail_disjoint :
     have hz2 : |z'.1.2| ≤ 2 := hz'
     simp only [bridgeTestChart, ite_eq_left hz1, ite_eq_left hz2] at hzx
     norm_num at hzx
-  · let z₀ : neckBuffer (1 / 2) := ⟨(sphereNorth, 5 / 2), by
+  · let z₀ : neckBuffer (1 / 2) := ⟨(Topology.SphericalCapping.sphereNorth, 5 / 2), by
       rw [mem_neckBuffer_iff]
       constructor <;> norm_num⟩
     have hzt : z₀ ∈ {z : neckBuffer (1 / 2) | 2 < |z.1.2|} := by

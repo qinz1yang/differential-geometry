@@ -1147,9 +1147,9 @@ private theorem strongNeckBackgroundMetric_eq_cylinder (ε s : ℝ) (hs : s ≤ 
   rw [strongNeckBackgroundMetric_of_nonpos ε s hs, shrinkingCylinderMetric_eq_flow]
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  change (scalarOneShrinkingCylinderMetric s (hs.trans_lt zero_lt_one)).inner x.val v w =
+  change (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt zero_lt_one)).inner x.val v w =
     (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) s).inner x.val v w
-  exact (scalarOneShrinkingCylinderMetric_inner s (hs.trans_lt zero_lt_one) x.val.1 x.val.2 v.1 w.1 v.2 w.2).trans
+  exact (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner s (hs.trans_lt zero_lt_one) x.val.1 x.val.2 v.1 w.1 v.2 w.2).trans
     (DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner (E := ThreeSpace)
       (hs.trans_lt zero_lt_one) x.val v w).symm
 

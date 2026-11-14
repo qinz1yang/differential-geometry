@@ -168,7 +168,7 @@ theorem hamilton_trace_harnack
     intro a b c d
     exact hForm.pair_swap _ _ _ _
   have hAlgebra : 0 ≤ (∑ a, Mc a a) + ∑ a, dR a * v a +
-      ∑ a, ∑ b, hamiltonRicciContraction R a b * v a * v b :=
+      ∑ a, ∑ b, Tensor.Contraction.ricciContraction R a b * v a * v b :=
     hamilton_trace_from_block_nonneg R P Mc v dR hBlock hPFirst hPSecond
       hRFirst hRLast hRPair
   have ht : clock.time ∈ D.regular :=
@@ -230,16 +230,16 @@ theorem hamilton_trace_harnack
       hinv (metricRicci (I := I) (M := M) g)
       (metricRm13 (I := I) (M := M) g)
       (metricRm04 (I := I) (M := M) g) K.ricciRealizes hLower
-  have hRicCoord : ∀ a b, hamiltonRicciContraction R a b =
+  have hRicCoord : ∀ a b, Tensor.Contraction.ricciContraction R a b =
       Ric (vec2 (basis a) (basis b)) := by
     intro a b
     have h := hRicTrace a b
-    simpa [hamiltonRicciContraction, R, Ric, g, identityInvMetric,
+    simpa [Tensor.Contraction.ricciContraction, R, Ric, g, identityInvMetric,
       diagonalInvMetric, SolutionFamily.rm04, SolutionFamily.rm04At] using h.symm
   have hRicExpand := tensor0S_apply_eq_sum (I := I) basis Ric (vec2 V V)
   rw [sum_fin_two_fun] at hRicExpand
   have hRicSum :
-      (∑ a, ∑ b, hamiltonRicciContraction R a b * v a * v b) =
+      (∑ a, ∑ b, Tensor.Contraction.ricciContraction R a b * v a * v b) =
         Ric (vec2 V V) := by
     rw [hRicExpand]
     apply Finset.sum_congr rfl

@@ -38,7 +38,7 @@ theorem staticScalarNormalized_limit_scalar_one
     (g : SmoothRiemannianMetric I M) (x : ℕ → M)
     (hQ : ∀ i, 0 < metricScalarAt (I := I) g (x i))
     (Phi : PointedRiemannianConvergenceMaps (I := I)
-      (spatialRescaledPointedSeq g x (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
+      (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i))) L subseq)
     (C : MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k) :
@@ -65,7 +65,7 @@ theorem false_of_static_surface_scalar_normalized_compactness
     (hscaled : Tendsto (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)) *
       (riemannianEDistOf (I := I) g p (x i)).toReal) atTop atTop)
     (P : MetricCompactLimit (I := I)
-      (spatialRescaledPointedSeq g x (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
+      (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i))))
     (hcanonical : ∀ k, P.convergence.metrics.domain k =
       CanonicalMetricCompactness.canonicalSourceData P.maps k)

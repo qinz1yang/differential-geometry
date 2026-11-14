@@ -16,7 +16,6 @@ public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 set_option autoImplicit false
 

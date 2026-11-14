@@ -29,7 +29,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (standardNeckCapSum_false_apply)
 
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
+attribute [local instance] Topology.ThreeManifold.Surgery.threeBallChartedSpace Topology.ThreeManifold.Surgery.threeBall_isManifold
 
 theorem SmoothCutCapTransition.attachingFrameReversing_of_attaching_eq_refl
     {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
@@ -164,7 +164,7 @@ theorem threeBall_isInteriorPoint_zero : (𝓡∂ 3).IsInteriorPoint (0 : Topolo
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
   intro h
   have hb : (0 : Topology.Manifold.ThreeBall) ∈ (𝓡∂ 3).boundary Topology.Manifold.ThreeBall := h
-  rw [threeBall_boundary_eq_sphere] at hb
+  rw [Topology.ThreeManifold.Surgery.threeBall_boundary_eq_sphere] at hb
   obtain ⟨y, hy⟩ := hb
   have hy1 : (y : ThreeSpace) = 0 := by
     have h2 := congrArg (fun z : Topology.Manifold.ThreeBall => (z : ThreeSpace)) hy

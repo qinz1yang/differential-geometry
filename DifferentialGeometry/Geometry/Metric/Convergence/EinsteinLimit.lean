@@ -177,7 +177,7 @@ theorem ricci_eq_of_ricciDefect_tendsto_zero
   let B := L.metric.inner x v v
   have hB : 0 ≤ B := metric_inner_self_nonneg L.metric x v
   have ha : Tendsto a atTop (𝓝 A) :=
-    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.pointedRicci_tendsto_of_metricCG_canonical_domains
+    Geometry.Curvature.pointedRicci_tendsto_of_metricCG_canonical_domains
       C hcan x v
   have hb : Tendsto b atTop (𝓝 B) := by
     apply pointed_metric_inner_tendsto (Phi := Φ) _ x v v

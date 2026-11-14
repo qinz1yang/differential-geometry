@@ -36,7 +36,7 @@ theorem ShrinkingCylinderCover.exists_diagonal_shrinking_model
       ∀ t : ℝ, ∀ ht : t ≤ 0,
         localPullMetric (Diffeomorph.pullbackMetricCross (P.S.base.metric t) d)
           cylinderDiagonalQuotientMap cylinderDiagonalQuotientMap_isLocalDiffeomorph =
-            scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
+            Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
   obtain ⟨d, hd⟩ := hdiagonal.1
   have hprojection (p : SpatialNeckCylinder) :
       d (cylinderDiagonalQuotientMap p) = C.projection p := hd p
@@ -45,13 +45,13 @@ theorem ShrinkingCylinderCover.exists_diagonal_shrinking_model
   refine ⟨d, hprojection, ?_⟩
   intro t ht
   have hmetric : localPullMetric (P.S.base.metric t) C.projection C.projection_local =
-      scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
+      Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro z V W
     have hpull := localPullMetric_inner (P.S.base.metric t) C.projection C.projection_local z V W
     have hh := C.projection_metric t ht z.1 z.2 V.1 W.1 V.2 W.2
     rw [C.extinctionTime_eq_one_of_scalar_at_base_one hbase] at hh
-    exact hpull.trans (hh.trans (scalarOneShrinkingCylinderMetric_inner t _ z.1 z.2 V.1 W.1 V.2 W.2).symm)
+    exact hpull.trans (hh.trans (Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner t _ z.1 z.2 V.1 W.1 V.2 W.2).symm)
   rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric]
   have hcompose := localPullMetric_comp (P.S.base.metric t) d cylinderDiagonalQuotientMap
     d.isLocalDiffeomorph cylinderDiagonalQuotientMap_isLocalDiffeomorph

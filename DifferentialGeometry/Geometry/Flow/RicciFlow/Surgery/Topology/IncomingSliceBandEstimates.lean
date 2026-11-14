@@ -28,7 +28,7 @@ def IncomingBackwardNeck.sliceChart (B : IncomingBackwardNeck H i neck r) :
 
 def IncomingBackwardNeck.sliceHeight (B : IncomingBackwardNeck H i neck r) :
     (H.stage i.castSucc).Carrier → ℝ :=
-  chartHeight (B.sliceChart : neckBuffer δ → (H.stage i.castSucc).Carrier)
+  Neck.chartHeight (B.sliceChart : neckBuffer δ → (H.stage i.castSucc).Carrier)
 
 def IncomingBackwardNeck.sliceMetric (B : IncomingBackwardNeck H i neck r) (s : ℝ) :
     SmoothRiemannianMetric ThreeModel (H.stage i.castSucc).Carrier :=

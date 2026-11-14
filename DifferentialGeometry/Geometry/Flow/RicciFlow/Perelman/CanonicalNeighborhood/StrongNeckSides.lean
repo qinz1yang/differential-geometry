@@ -138,14 +138,14 @@ theorem exists_localCapOfCompactSide_outer_radius :
       refine ⟨y, ?_⟩
       change W.embedding (spatialNeckCentralPoint _ W.epsilon_pos y) = nk.map (y, 0)
       rw [hW]
-      change nk.map (cylinderAxialScale (Real.sqrt 2) _ (y, 0)) = nk.map (y, 0)
-      rw [cylinderAxialScale_central]
+      change nk.map (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) _ (y, 0)) = nk.map (y, 0)
+      rw [Geometry.Metric.Cylinder.cylinderAxialScale_central]
     · rintro ⟨y, rfl⟩
       refine ⟨(y, 0), ⟨mem_univ _, rfl⟩, ?_⟩
       change nk.map (y, 0) = W.embedding (spatialNeckCentralPoint _ W.epsilon_pos y)
       rw [hW]
-      change nk.map (y, 0) = nk.map (cylinderAxialScale (Real.sqrt 2) _ (y, 0))
-      rw [cylinderAxialScale_central]
+      change nk.map (y, 0) = nk.map (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) _ (y, 0))
+      rw [Geometry.Metric.Cylinder.cylinderAxialScale_central]
   obtain ⟨B, U, hB, hU, hBop, _hUop, _hBU, hcover, hBc, _hUnc,
     _hcl, hint, hfr, _hUfr, horient⟩ := W.compact_end_sides_of_homeomorph psi.toHomeomorph
   obtain ⟨q, hq⟩ := hU.nonempty
@@ -185,7 +185,7 @@ theorem exists_localCapOfCompactSide_outer_radius :
       intro z hz
       rw [W.reflect_embedding]
       apply hpOrient
-      rw [spatialNeckReflection_val]
+      rw [Geometry.Neck.spatialNeckReflection_val]
       exact neg_pos.mpr hz
   obtain ⟨W', hsphere', ⟨D⟩⟩ := horiented
   have hsides := (nk.bicollar_zero_sides_eq_of_centralSphere_eq psi D

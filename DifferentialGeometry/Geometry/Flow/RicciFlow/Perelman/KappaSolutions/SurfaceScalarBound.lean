@@ -67,7 +67,7 @@ theorem exists_staticScalarNormalized_metric_compactness_of_seedFrontier
     (hg : RiemannianMetricComplete (I := I) g)
     (x : ℕ → M) (r : ℕ → ℝ) (hQ : ∀ i, 0 < metricScalarAt (I := I) g (x i))
     (hseed : LocalCurvatureJetSeedFrontier (I := I)
-      (spatialRescaledPointedSeq g x
+      (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i))))
     (hlocal : ∀ i z, (riemannianEDistOf (I := I) g z (x i)).toReal < r i →
@@ -75,11 +75,11 @@ theorem exists_staticScalarNormalized_metric_compactness_of_seedFrontier
     (hexpand : Tendsto (fun i => r i * Real.sqrt (metricScalarAt (I := I) g (x i)))
       atTop atTop)
     (hinj : BaseInjBound (I := I)
-      (spatialRescaledPointedSeq g x
+      (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i)))) :
     ∃ P : MetricCompactLimit (I := I)
-      (spatialRescaledPointedSeq g x
+      (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i))),
       (∀ k, P.convergence.metrics.domain k =
@@ -88,9 +88,9 @@ theorem exists_staticScalarNormalized_metric_compactness_of_seedFrontier
        ConnectedSpace P.limit.M) := by
   let lam := fun i => Real.sqrt (metricScalarAt (I := I) g (x i))
   let hlam : ∀ i, 0 < lam i := fun i => Real.sqrt_pos.mpr (hQ i)
-  let X := spatialRescaledPointedSeq g x lam hlam
+  let X := Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x lam hlam
   have hcomplete : SeqMetricComplete (I := I) X :=
-    spatialRescaledPointedSeq_complete g hg x lam hlam
+    Geometry.Comparison.Toponogov.spatialRescaledPointedSeq_complete g hg x lam hlam
   have hlocalJets : LocalCurvatureJetBound (I := I) X := by
     intro A hA m
     obtain ⟨C, hC, hbound⟩ := hjets A hA m
@@ -114,7 +114,7 @@ theorem exists_staticScalarNormalized_metric_compactness_of_seedFrontier
 theorem static_surface_scalar_bddAbove_of_local_normalized_jets_and_seedFrontier
     (hseed : ∀ (x : ℕ → M) (hQ : ∀ i, 0 < metricScalarAt (I := I) g (x i)),
       LocalCurvatureJetSeedFrontier (I := I)
-        (spatialRescaledPointedSeq g x
+        (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
           (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
           (fun i => Real.sqrt_pos.mpr (hQ i))))
     (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 2)

@@ -94,7 +94,7 @@ theorem exists_far_spatialNeck_unbounded_separated_component_of_nonnegative
     have hcenter (y : SpatialNeckSphere) : W.centralMap y = nk.map (y, 0) := by
       unfold SpatialNeckWitness.centralMap
       rw [hW]
-      exact congrArg nk.map (cylinderAxialScale_central (Real.sqrt 2) (by positivity) y)
+      exact congrArg nk.map (Geometry.Metric.Cylinder.cylinderAxialScale_central (Real.sqrt 2) (by positivity) y)
     ext z
     constructor
     · rintro ⟨y, rfl⟩

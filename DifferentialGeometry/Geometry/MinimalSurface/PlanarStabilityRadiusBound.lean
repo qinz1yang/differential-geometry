@@ -11,7 +11,6 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.Geometry.MinimalSurface
 

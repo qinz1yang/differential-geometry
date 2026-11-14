@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
+attribute [local instance] Topology.ThreeManifold.Surgery.threeBallChartedSpace Topology.ThreeManifold.Surgery.threeBall_isManifold
 
 structure CutCapTransitionData (P Q D N : OrientedThreeStage.{u}) where
   trace : CutCapTopology P.Carrier Q.Carrier D.Carrier N.Carrier
@@ -77,10 +77,10 @@ def CutCapTransitionData.toSmoothCutCapTransition {P Q D N : OrientedThreeStage.
   core_induced := S.core_induced
   core_boundary := S.core_boundary
   core_inclusion_smooth := S.core_inclusion_smooth
-  ballCharts := threeBallChartedSpace
-  ballSmooth := threeBall_isManifold
-  ball_induced := isSmoothEmbedding_threeBall_inclusion
-  ball_boundary := threeBall_boundary_eq_sphere
+  ballCharts := Topology.ThreeManifold.Surgery.threeBallChartedSpace
+  ballSmooth := Topology.ThreeManifold.Surgery.threeBall_isManifold
+  ball_induced := Topology.ThreeManifold.Surgery.isSmoothEmbedding_threeBall_inclusion
+  ball_boundary := Topology.ThreeManifold.Surgery.threeBall_boundary_eq_sphere
   cap_smooth := S.cap_smooth
   attaching := S.attaching
   attaching_eq := S.attaching_eq

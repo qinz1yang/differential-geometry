@@ -26,7 +26,7 @@ theorem endNeckNormalizedNeck_cylindricalChart_target
     (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) (y : Sphere 2) :
     ((endNeckNormalizedNeck r δ hδ hδ1 hr k y).cylindricalChart.target : Set ThreeSpace) =
-      Set.range fun z : neckBuffer δ => endNeckMap r δ z := by
+      Set.range fun z : neckBuffer δ => Neck.StandardCap.endNeckMap r δ z := by
   rw [NormalizedNeck.cylindricalChart_target, endNeckNormalizedNeck_chart]
 
 theorem endNeckNormalizedNeck_cylindricalChart_metricCloseOn

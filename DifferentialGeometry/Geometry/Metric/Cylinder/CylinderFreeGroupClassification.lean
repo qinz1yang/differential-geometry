@@ -11,7 +11,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 namespace DifferentialGeometry.Geometry.Metric.Cylinder
 
 local notation "SphereAmbient" => EuclideanSpace ℝ (Fin 3)
@@ -94,7 +93,7 @@ theorem cylinderFreeGroup_square_eq_one (gamma : CylinderIsometry) (hgamma : gam
   by_contra hne
   have hline := (cylinderFree_line_square_and_fixed gamma.2
     (cylinderFreeGroup_line_eq_one_or_reflection G hnoTranslation gamma hgamma)).1
-  obtain ⟨y, hy⟩ := sphereOrthogonal_square_has_fixed_point gamma.1
+  obtain ⟨y, hy⟩ := Topology.sphereOrthogonal_square_has_fixed_point gamma.1
   apply hfree (gamma * gamma) (G.mul_mem hgamma hgamma) hne (y, 0)
   refine Prod.ext hy ?_
   exact congrArg (fun b : LineIsometry => b 0) hline
@@ -125,7 +124,7 @@ theorem cylinderFreeGroup_nonidentity_unique
     obtain ⟨s, hs⟩ := (cylinderFree_line_square_and_fixed (gamma * delta).2
       (cylinderFreeGroup_line_eq_one_or_reflection G hnoTranslation
         (gamma * delta) (G.mul_mem hgamma hdelta))).2
-    obtain ⟨y, -⟩ := sphereOrthogonal_square_has_fixed_point (1 : OrthogonalThree)
+    obtain ⟨y, -⟩ := Topology.sphereOrthogonal_square_has_fixed_point (1 : OrthogonalThree)
     apply hfree (gamma * delta) (G.mul_mem hgamma hdelta) hne (y, s)
     refine Prod.ext ?_ hs
     change gamma.1 (delta.1 (y : SphereAmbient)) = (y : SphereAmbient)

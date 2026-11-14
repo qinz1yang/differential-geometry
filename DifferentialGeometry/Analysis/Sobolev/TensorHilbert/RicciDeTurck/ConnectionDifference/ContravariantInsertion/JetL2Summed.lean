@@ -192,7 +192,7 @@ theorem connectionDifferenceContravariantInsertionField_perOrder_l2_topOrderSepa
             (I := I) (M := M) g₀ 3 4
             (slotExtend (I := I) (M := M) g₀ 2 3
               (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)))
-            connectionDifferenceContrInsertionReindexPerm i x
+            Geometry.Connection.connectionDifferenceLowOrderPermutation i x
         have h1 := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 2 3
           (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)) i x
         have h2 := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 2

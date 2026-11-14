@@ -57,19 +57,19 @@ theorem staticScalarNormalized_rmNormSq_le
       metricScalarAt (I := I) g z ≤ 4 * metricScalarAt (I := I) g (x i))
     (z : M)
     (hz : (riemannianEDistOf (I := I)
-      ((spatialRescaledPointedSeq g x
+      ((Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun j => Real.sqrt (metricScalarAt (I := I) g (x j)))
         (fun j => Real.sqrt_pos.mpr (hQ j))).obj i).metric z (x i)).toReal <
       r * Real.sqrt (metricScalarAt (I := I) g (x i))) :
     Tensor0SBundle.normSq0S (I := I)
-      ((spatialRescaledPointedSeq g x
+      ((Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun j => Real.sqrt (metricScalarAt (I := I) g (x j)))
         (fun j => Real.sqrt_pos.mpr (hQ j))).obj i).metric z 4
       (metricRm04At (I := I)
-        ((spatialRescaledPointedSeq g x
+        ((Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
           (fun j => Real.sqrt (metricScalarAt (I := I) g (x j)))
           (fun j => Real.sqrt_pos.mpr (hQ j))).obj i).metric z) ≤ 16 := by
-  rw [spatialRescaledPointedSeq_dist, mul_comm r] at hz
+  rw [Geometry.Comparison.Toponogov.spatialRescaledPointedSeq_dist, mul_comm r] at hz
   have hz0 := (mul_lt_mul_iff_right₀ (Real.sqrt_pos.mpr (hQ i))).mp hz
   have hscalar := hlocal z hz0
   rw [metricRm_normSq_eq_scalar_sq_of_finrank_two _ hdim]
@@ -103,11 +103,11 @@ theorem staticScalarNormalized_smallBall_volume
     {s : ℝ} (hs : 0 < s) (hsHalf : s ≤ 1 / 2) :
     ENNReal.ofReal kappa * ENNReal.ofReal s ^ Module.finrank ℝ E ≤
       riemannianVolumeMeasure (I := I) (M := M)
-        ((spatialRescaledPointedSeq g x
+        ((Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
           (fun j => Real.sqrt (metricScalarAt (I := I) g (x j)))
           (fun j => Real.sqrt_pos.mpr (hQ j))).obj i).metric
         (riemannianBallOf (I := I)
-          ((spatialRescaledPointedSeq g x
+          ((Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
             (fun j => Real.sqrt (metricScalarAt (I := I) g (x j)))
             (fun j => Real.sqrt_pos.mpr (hQ j))).obj i).metric (x i) s) := by
   let Q := metricScalarAt (I := I) g (x i)
@@ -184,7 +184,7 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
       metricScalarAt (I := I) g z ≤ 4 * metricScalarAt (I := I) g (x i))
     (hlarge : ∀ i, 1 / 2 < r i * Real.sqrt (metricScalarAt (I := I) g (x i))) :
     BaseInjBound (I := I)
-      (spatialRescaledPointedSeq g x
+      (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
         (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
         (fun i => Real.sqrt_pos.mpr (hQ i))) := by
   classical
@@ -203,7 +203,7 @@ def staticScalarNormalizedBaseInjBound [ConnectedSpace M]
   have hsHalf : R / 8 ≤ 1 / 2 := by linarith
   have hη : 0 < selectedCGTInjRadius E kappa R :=
     selectedCGTInjRadius_pos (E := E) hkappa hR
-  let Y := spatialRescaledPointedSeq g x
+  let Y := Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
     (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
     (fun i => Real.sqrt_pos.mpr (hQ i))
   have hconn : ConnectedSpace M := inferInstance
@@ -317,11 +317,11 @@ theorem exists_static_surface_blowup_with_baseInjBound [ConnectedSpace M]
       (∀ i z, (riemannianEDistOf (I := I) g z (x i)).toReal < r i →
         metricScalarAt (I := I) g z ≤ 4 * metricScalarAt (I := I) g (x i)) ∧
       Nonempty (BaseInjBound (I := I)
-        (spatialRescaledPointedSeq g x
+        (Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
           (fun i => Real.sqrt (metricScalarAt (I := I) g (x i)))
           (fun i => Real.sqrt_pos.mpr (hQ i)))) ∧
       (∀ i, metricScalarAt (I := I)
-        ((spatialRescaledPointedSeq g x
+        ((Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x
           (fun j => Real.sqrt (metricScalarAt (I := I) g (x j)))
           (fun j => Real.sqrt_pos.mpr (hQ j))).obj i).metric (x i) = 1) := by
   obtain ⟨x, r, hr, hQescape, hQr, hdist, _hratio, hlocal⟩ :=

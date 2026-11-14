@@ -39,7 +39,7 @@ private theorem harnackLine_of_exact_rescaled_sequence
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     (p : M) (x : ℕ → M) (lam : ℕ → ℝ) (hlam : ∀ i, 0 < lam i)
-    (hX : X = spatialRescaledPointedSeq g x lam hlam)
+    (hX : X = Geometry.Comparison.Toponogov.spatialRescaledPointedSeq g x lam hlam)
     (hescape : Tendsto (fun i => (riemannianEDistOf (I := I) g p (x i)).toReal)
       atTop atTop)
     (hscaled : Tendsto (fun i => lam i *

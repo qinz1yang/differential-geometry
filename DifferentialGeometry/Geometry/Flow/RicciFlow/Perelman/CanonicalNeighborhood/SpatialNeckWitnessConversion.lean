@@ -87,7 +87,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private theorem cylinderReference_zero_eq_double (C : CylinderReference) :
-    C.metric 0 = doubleSphereCylinderMetric := by
+    C.metric 0 = Geometry.Metric.Cylinder.doubleSphereCylinderMetric := by
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
   have hC := C.inner_eq 0 le_rfl z v w
@@ -114,18 +114,18 @@ private theorem metricDerivNorm_eq_tensor02_error
 private theorem cylinderReference_axial_normalized_inner (C : CylinderReference)
     (w : SpatialNeckCylinder) (v v' : TangentSpace SpatialNeckCylinderModel w) :
     unitCylinderMetric.inner w v v' = (1 / 2) * (C.metric 0).inner
-      (cylinderAxialScale (Real.sqrt 2) (by positivity) w)
+      (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) w)
       (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel
-        (cylinderAxialScale (Real.sqrt 2) (by positivity)) w v)
+        (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)) w v)
       (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel
-        (cylinderAxialScale (Real.sqrt 2) (by positivity)) w v') := by
-  let D := cylinderAxialScale (Real.sqrt 2) (by positivity)
+        (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)) w v') := by
+  let D := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
   let gD := DifferentialGeometry.Diffeomorph.pullbackMetricCross (C.metric 0) D
   have href : scaleMetric (1 / 2) (by norm_num) gD = unitCylinderMetric := by
     dsimp only [gD]
     rw [cylinderReference_zero_eq_double,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
-    exact cylinderAxialScale_normalized_doubleSphereCylinderMetric
+    exact Geometry.Metric.Cylinder.cylinderAxialScale_normalized_doubleSphereCylinderMetric
   calc
     unitCylinderMetric.inner w v v' =
         (scaleMetric (1 / 2) (by norm_num) gD).inner w v v' :=
@@ -141,17 +141,17 @@ private theorem spatialNeck_axial_embedding_deriv
     (nk : SpatialNeck g eta p)
     (Phi : C(spatialNeckBuffer eps, M))
     (hPhi : ∀ z : spatialNeckBuffer eps,
-      Phi z = nk.map (cylinderAxialScale (Real.sqrt 2) (by positivity) z.val))
+      Phi z = nk.map (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val))
     (hdomain : ∀ z : spatialNeckBuffer eps,
-      cylinderAxialScale (Real.sqrt 2) (by positivity) z.val ∈
+      Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val ∈
         univ ×ˢ Ioo (-eta⁻¹) eta⁻¹)
     (w : spatialNeckBuffer eps) (v : TangentSpace SpatialNeckCylinderModel w) :
     mfderiv SpatialNeckCylinderModel ThreeSpaceModel Phi w v =
       mfderiv SpatialNeckCylinderModel ThreeSpaceModel nk.map
-        (cylinderAxialScale (Real.sqrt 2) (by positivity) w.val)
+        (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) w.val)
         (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel
-          (cylinderAxialScale (Real.sqrt 2) (by positivity)) w.val v) := by
-  let D := cylinderAxialScale (Real.sqrt 2) (by positivity)
+          (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)) w.val v) := by
+  let D := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
   have hfun : (Phi : spatialNeckBuffer eps → M) = fun z => nk.map (D z.val) := funext hPhi
   have hnk := nk.map.mdifferentiableAt (by simp) (nk.domain (hdomain w))
   have hD := D.mdifferentiable (by simp) w.val
@@ -170,16 +170,16 @@ private theorem spatialNeck_normalized_error
     (Phi : C(spatialNeckBuffer eps, M))
     (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ Phi)
     (hPhi : ∀ z : spatialNeckBuffer eps,
-      Phi z = nk.map (cylinderAxialScale (Real.sqrt 2) (by positivity) z.val))
+      Phi z = nk.map (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val))
     (hdomain : ∀ z : spatialNeckBuffer eps,
-      cylinderAxialScale (Real.sqrt 2) (by positivity) z.val ∈
+      Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val ∈
         univ ×ˢ Ioo (-eta⁻¹) eta⁻¹)
     : metricTensorField (spatialNeckNormalizedMetric g p nk.Q_pos hemb) -
         metricTensorField (unitCylinderMetric.restrictOpen (spatialNeckBuffer eps)) =
       restrictOpen0S (I := SpatialNeckCylinderModel) 2 (V := spatialNeckBuffer eps)
         ((1 / 2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross
-          (cylinderAxialScale (Real.sqrt 2) (by positivity)) (nk.comparison.jet 0 0)) := by
-  let D := cylinderAxialScale (Real.sqrt 2) (by positivity)
+          (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)) (nk.comparison.jet 0 0)) := by
+  let D := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
   ext w v
   have hG := spatialNeckNormalizedMetric_inner g p nk.Q_pos hemb w (v 0) (v 1)
   rw [spatialNeckScale_inv_sq g p nk.Q_pos,
@@ -204,9 +204,9 @@ private theorem spatialNeck_normalized_derivNorm
     (Phi : C(spatialNeckBuffer eps, M))
     (hemb : Manifold.IsSmoothEmbedding SpatialNeckCylinderModel ThreeSpaceModel ∞ Phi)
     (hPhi : ∀ z : spatialNeckBuffer eps,
-      Phi z = nk.map (cylinderAxialScale (Real.sqrt 2) (by positivity) z.val))
+      Phi z = nk.map (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val))
     (hdomain : ∀ z : spatialNeckBuffer eps,
-      cylinderAxialScale (Real.sqrt 2) (by positivity) z.val ∈
+      Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val ∈
         univ ×ˢ Ioo (-eta⁻¹) eta⁻¹)
     (a : ℕ) (z : spatialNeckBuffer eps) :
     metricDerivNorm a (spatialNeckNormalizedMetric g p nk.Q_pos hemb)
@@ -215,8 +215,8 @@ private theorem spatialNeck_normalized_derivNorm
       (Real.sqrt (2 ^ (a + 2)) * (1 / 2)) *
         tensor02CovDerivNormWith a (nk.comparison.jet 0 0)
           (nk.cylinder.metric 0) (nk.cylinder.metric 0)
-          (cylinderAxialScale (Real.sqrt 2) (by positivity) z.val) := by
-  let D := cylinderAxialScale (Real.sqrt 2) (by positivity)
+          (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val) := by
+  let D := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity)
   let U := spatialNeckBuffer eps
   let G := spatialNeckNormalizedMetric g p nk.Q_pos hemb
   let gD := DifferentialGeometry.Diffeomorph.pullbackMetricCross (nk.cylinder.metric 0) D
@@ -224,7 +224,7 @@ private theorem spatialNeck_normalized_derivNorm
     dsimp only [gD]
     rw [cylinderReference_zero_eq_double,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
-    exact cylinderAxialScale_normalized_doubleSphereCylinderMetric
+    exact Geometry.Metric.Cylinder.cylinderAxialScale_normalized_doubleSphereCylinderMetric
   let A := (1 / 2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross D (nk.comparison.jet 0 0)
   have herror := spatialNeck_normalized_error nk Phi hemb hPhi hdomain
   calc
@@ -256,7 +256,7 @@ theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
         ∀ nk : SpatialNeck g eta p,
         ∃ W : SpatialNeckWitness g nk.center p eps,
           ∀ z : spatialNeckBuffer eps,
-            W.embedding z = nk.map (cylinderAxialScale (Real.sqrt 2) (by positivity) z.val) := by
+            W.embedding z = nk.map (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) (by positivity) z.val) := by
   let n := ⌈eps⁻¹⌉₊
   let B : ℝ := 2 ^ (n + 2)
   let R := eps⁻¹ + 1
@@ -273,7 +273,7 @@ theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
   have hrad' : 2 * Real.sqrt 2 * R ≤ eta⁻¹ := by
     simpa only [inv_inv] using inv_anti₀ nk.eps_pos hrad
   have hord : n ≤ ⌈eta⁻¹⌉₊ := Nat.ceil_le_ceil (inv_anti₀ nk.eps_pos hepsle)
-  let D := cylinderAxialScale (Real.sqrt 2) hsqrt.ne'
+  let D := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2) hsqrt.ne'
   let U := spatialNeckBuffer eps
   have hdomain (z : U) : D z.val ∈ univ ×ˢ Ioo (-eta⁻¹) eta⁻¹ := by
     have hz' : -eps⁻¹ - 1 < z.val.2 ∧ z.val.2 < eps⁻¹ + 1 := z.property
@@ -283,7 +283,7 @@ theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
     have hlo := mul_lt_mul_of_pos_left hz.1 hsqrt
     have hhi := mul_lt_mul_of_pos_left hz.2 hsqrt
     refine ⟨mem_univ _, ?_, ?_⟩ <;>
-      dsimp only [D, cylinderAxialScale_apply] <;> nlinarith
+      dsimp only [D, Geometry.Metric.Cylinder.cylinderAxialScale_apply] <;> nlinarith
   let P := D.toPartialDiffeomorph.trans nk.map
   have hUsource (z : U) : z.val ∈ P.source := ⟨mem_univ _, nk.domain (hdomain z)⟩
   have hlocal : IsLocalDiffeomorph SpatialNeckCylinderModel ThreeSpaceModel ∞ (fun z : U => nk.map (D z.val)) :=
@@ -319,7 +319,7 @@ theorem exists_spatialNeckWitness_of_spatialNeck {eps : ℝ} (heps : 0 < eps) :
   refine ⟨SpatialNeckWitness.ofEmbedding g nk.center p eps (by simp [ThreeSpace])
     hg heps nk.Q_pos Phi hemb' ?_ hclose, fun _ => rfl⟩
   change nk.map (D (nk.center, 0)) = p
-  rw [cylinderAxialScale_central]
+  rw [Geometry.Metric.Cylinder.cylinderAxialScale_central]
   exact nk.center_eq
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
@@ -374,11 +374,11 @@ private theorem spatialNeckWitness_partialDiffeomorph
 private theorem cylinderReference_zero_eq_inverse_axial :
     cylinderReferenceMetric 0 = scaleMetric 2 (by norm_num)
       (DifferentialGeometry.Diffeomorph.pullbackMetricCross unitCylinderMetric
-        (cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity))) := by
+        (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity))) := by
   rw [← DifferentialGeometry.Diffeomorph.pullbackMetricCross_scaleMetric,
     DifferentialGeometry.Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-    ← cylinderAxialScale_symm]
-  change cylinderReferenceMetric 0 = doubleSphereCylinderMetric
+    ← Geometry.Metric.Cylinder.cylinderAxialScale_symm]
+  change cylinderReferenceMetric 0 = Geometry.Metric.Cylinder.doubleSphereCylinderMetric
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
   have hC := cylinderReferenceMetric_zero_inner z v w
@@ -412,18 +412,18 @@ private theorem spatialNeckWitness_inverse_derivNorm
           (metricTensorField W.normalizedMetric -
             metricTensorField (unitCylinderMetric.restrictOpen (spatialNeckBuffer eta))) x v)
     (a : ℕ) (z : Cylinder)
-    (hz : cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ univ ×ˢ Ioo (-eta⁻¹) eta⁻¹)
-    (hzu : cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ spatialNeckBuffer eta) :
+    (hz : Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ univ ×ˢ Ioo (-eta⁻¹) eta⁻¹)
+    (hzu : Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ spatialNeckBuffer eta) :
     tensor02CovDerivNormWith a
       ((2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross
-        (cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)) Eext)
+        (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)) Eext)
       (cylinderReferenceMetric 0) (cylinderReferenceMetric 0) z =
     (Real.sqrt ((2 : ℝ)⁻¹ ^ (a + 2)) * 2) *
       metricDerivNorm a W.normalizedMetric
         (unitCylinderMetric.restrictOpen (spatialNeckBuffer eta))
         (unitCylinderMetric.restrictOpen (spatialNeckBuffer eta))
-        ⟨cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z, hzu⟩ := by
-  let D := cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)
+        ⟨Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z, hzu⟩ := by
+  let D := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)
   let U := spatialNeckBuffer eta
   let V : Set Cylinder := univ ×ˢ Ioo (-eta⁻¹) eta⁻¹
   let E : Tensor0SField (I := CylinderModel) (M := U) (n := ∞) 2 :=
@@ -472,19 +472,19 @@ private theorem spatialNeckWitness_inverse_tensor
           (metricTensorField W.normalizedMetric -
             metricTensorField (unitCylinderMetric.restrictOpen (spatialNeckBuffer eta))) x v)
     (z : Cylinder)
-    (hz : cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ univ ×ˢ Icc (-eta⁻¹) eta⁻¹)
-    (hzu : cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ spatialNeckBuffer eta)
+    (hz : Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ univ ×ˢ Icc (-eta⁻¹) eta⁻¹)
+    (hzu : Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ spatialNeckBuffer eta)
     (v : Fin 2 → TangentSpace SpatialNeckCylinderModel z) :
     (((2 : ℝ) • Geometry.Metric.Convergence.pullbackTensor02FieldCross
-      (cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)) Eext) +
+      (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)) Eext) +
       metricTensorField (cylinderReferenceMetric 0)) z v =
       (scaleMetric (metricScalarAt g p) W.scalar_pos g).inner
-        (((cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)).toPartialDiffeomorph.trans F) z)
+        (((Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)).toPartialDiffeomorph.trans F) z)
         (mfderiv SpatialNeckCylinderModel ThreeSpaceModel
-          ((cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)).toPartialDiffeomorph.trans F) z (v 0))
+          ((Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)).toPartialDiffeomorph.trans F) z (v 0))
         (mfderiv SpatialNeckCylinderModel ThreeSpaceModel
-          ((cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)).toPartialDiffeomorph.trans F) z (v 1)) := by
-  let D := cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)
+          ((Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)).toPartialDiffeomorph.trans F) z (v 1)) := by
+  let D := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)
   let Phi := D.toPartialDiffeomorph.trans F
   let x : spatialNeckBuffer eta := ⟨D z, hzu⟩
   have hF := F.mdifferentiableAt (by simp) (by rw [hsource]; exact x.property)
@@ -544,14 +544,14 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNec
     ∃ nk : SpatialNeck g eps p,
       nk.center = yStar ∧
       nk.map.source =
-        (cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)) ⁻¹' spatialNeckBuffer eta ∧
+        (Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)) ⁻¹' spatialNeckBuffer eta ∧
       ∀ z : Cylinder,
-        ∀ hz : cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ spatialNeckBuffer eta,
-          nk.map z = W.embedding ⟨cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z, hz⟩ := by
+        ∀ hz : Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ spatialNeckBuffer eta,
+          nk.map z = W.embedding ⟨Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z, hz⟩ := by
   classical
   let : IsManifold CylinderModel ∞ Cylinder := inferInstance
   let : T2Space Cylinder := inferInstance
-  let D := cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)
+  let D := Geometry.Metric.Cylinder.cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)
   let U := spatialNeckBuffer eta
   let : IsManifold CylinderModel ∞ U := inferInstance
   let : T2Space U := inferInstance
@@ -659,12 +659,12 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNec
     domain := ?_
     comparison := cmp }, rfl, hPhiSource, hPhi⟩
   · have hz : D (yStar, 0) ∈ U := by
-      rw [cylinderAxialScale_central]
+      rw [Geometry.Metric.Cylinder.cylinderAxialScale_central]
       exact (spatialNeckCentralPoint eta W.epsilon_pos yStar).property
     rw [hPhi (yStar, 0) hz]
     convert W.marked using 1
     apply congrArg W.embedding
-    exact Subtype.ext (cylinderAxialScale_central _ _ _)
+    exact Subtype.ext (Geometry.Metric.Cylinder.cylinderAxialScale_central _ _ _)
   · intro z hz
     rw [hPhiSource]
     exact hKU (hVK (hdomain z hz))

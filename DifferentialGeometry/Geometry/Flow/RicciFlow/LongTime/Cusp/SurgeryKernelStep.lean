@@ -38,7 +38,7 @@ theorem kernel_eq_of_regularCrossing {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     unfold SmoothCutCapTransition.childCoreComponent CutCapTopology.childCore
     rw [Equiv.symm_apply_eq]
     change ConnectedComponents.mk _ = _
-    simp only [Capping.componentEquiv, Equiv.ofBijective_apply, Capping.componentMap_mk]
+    simp only [Capping.componentEquiv]
     congr 1
     exact (Etr.trace.presentation.symm_apply_eq).mpr (hpres x).symm
   have hmem : ∀ y, ConnectedComponents.mk (a₀ y) = Etr.childCoreComponent c := by

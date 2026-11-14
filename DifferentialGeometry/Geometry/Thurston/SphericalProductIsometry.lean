@@ -151,7 +151,7 @@ theorem isometry_scaled (p : SpatialNeckCylinder) (lam : ℝ) (v w : E2) (a c : 
 include hΦ in
 theorem exists_cylinderIsometry_of_isometry :
     ∃ γ : CylinderIsometry, ∀ p : SpatialNeckCylinder, Φ p = cylinderAct γ p := by
-  obtain ⟨e, ε, c, hε, hform⟩ := cylinderDeck_exists_orthogonal_product Φ
+  obtain ⟨e, ε, c, hε, hform⟩ := Metric.Cylinder.cylinderDeck_exists_orthogonal_product Φ
     (T := 1) (t₀ := 1 / 2) (t₁ := 0) (by norm_num)
     (fun t _ p v w a c => isometry_scaled Φ hΦ p _ v w a c)
   have hε' : (ε - 1) * (ε + 1) = 0 := by linear_combination hε

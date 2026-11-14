@@ -18,7 +18,7 @@ open scoped Manifold ContDiff BigOperators
 
 def polynomialArrayBound {ι σ : Type*} [Fintype ι] [Fintype σ]
     (P : ι → MvPolynomial σ ℝ) (C : σ → ℝ) : ℝ :=
-  ∑ i : ι, polynomialCoefficientBound (P i) C
+  ∑ i : ι, Analysis.Calculus.polynomialCoefficientBound (P i) C
 
 theorem polynomialArrayBound_nonneg {ι σ : Type*} [Fintype ι] [Fintype σ]
     (P : ι → MvPolynomial σ ℝ) {C : σ → ℝ} (hC : ∀ i, 0 ≤ C i) :
@@ -30,8 +30,8 @@ theorem abs_polynomial_eval_le_arrayBound {ι σ : Type*} [Fintype ι] [Fintype 
     (hC : ∀ i, 0 ≤ C i) (hv : ∀ i, |v i| ≤ C i) (j : ι) :
     |MvPolynomial.eval v (P j)| ≤ polynomialArrayBound P C := by
   classical
-  have hmain : |MvPolynomial.eval v (P j)| ≤ polynomialCoefficientBound (P j) C := by
-    simpa only [polynomialCoefficientBound] using
+  have hmain : |MvPolynomial.eval v (P j)| ≤ Analysis.Calculus.polynomialCoefficientBound (P j) C := by
+    simpa only [Analysis.Calculus.polynomialCoefficientBound] using
       DifferentialGeometry.Analysis.abs_mvPolynomial_eval_le_coefficientBound (P j) hv
   exact hmain.trans
     (Finset.single_le_sum (fun i _ => polynomialCoefficientBound_nonneg (P i) hC)
@@ -108,8 +108,8 @@ theorem norm_le_curvatureJetPolynomialNormBound
   have hcomp (slots : Fin r → Fin n) : |component0S (I := I) basis A slots| ≤ W := by
     rw [hP slots]
     have hmain : |MvPolynomial.eval (curvatureJetPolynomialValues S N t basis) (P slots)| ≤
-        polynomialCoefficientBound (P slots) (curvatureJetVariableBound n N C) := by
-      simpa only [polynomialCoefficientBound] using
+        Analysis.Calculus.polynomialCoefficientBound (P slots) (curvatureJetVariableBound n N C) := by
+      simpa only [Analysis.Calculus.polynomialCoefficientBound] using
         DifferentialGeometry.Analysis.abs_mvPolynomial_eval_le_coefficientBound
           (P slots) hv
     exact hmain.trans

@@ -56,11 +56,11 @@ private theorem sphere_contraction_differentiableAt
 theorem shrinkingCylinder_contraction_fderiv
     (s : ℝ) (hs : s < 1) (p : SpatialNeckCylinder) (y : CylinderCurvature.CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) (v w u : CylinderCurvature.CylinderModel) :
-    fderiv ℝ (chartChristoffelContraction (scalarOneShrinkingCylinderMetric s hs) p v w) y u =
+    fderiv ℝ (chartChristoffelContraction (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p v w) y u =
       (fderiv ℝ (chartChristoffelContraction sphereMetric p.1 v.1 w.1) y.1 u.1, 0) := by
   have hyprod := hy
   rw [extChartAt_prod] at hyprod
-  have hlocal : chartChristoffelContraction (scalarOneShrinkingCylinderMetric s hs) p v w =ᶠ[𝓝 y]
+  have hlocal : chartChristoffelContraction (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p v w =ᶠ[𝓝 y]
       (fun z : CylinderCurvature.CylinderModel => (chartChristoffelContraction sphereMetric p.1 v.1 w.1 z.1, (0 : ℝ))) := by
     filter_upwards [(isOpen_extChartAt_target (I := SpatialNeckCylinderModel) p).mem_nhds hy]
       with z hz
@@ -95,7 +95,7 @@ private theorem native_curvature_expression
 private theorem cylinder_curvature_expression
     (s : ℝ) (hs : s < 1) (p : SpatialNeckCylinder) (y : CylinderCurvature.CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) (v w u : CylinderCurvature.CylinderModel) :
-    curvatureExpression (chartChristoffelContraction (scalarOneShrinkingCylinderMetric s hs) p)
+    curvatureExpression (chartChristoffelContraction (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p)
         y v w u =
       (curvatureExpression (chartChristoffelContraction sphereMetric p.1) y.1 v.1 w.1 u.1, 0) := by
   simp only [curvatureExpression, shrinkingCylinder_contraction_fderiv s hs p y hy,
@@ -105,7 +105,7 @@ private theorem cylinder_curvature_expression
 theorem shrinkingCylinder_chartRiemannCLM
     (s : ℝ) (hs : s < 1) (p : SpatialNeckCylinder)
     (X Y Z : TangentSpace SpatialNeckCylinderModel p) :
-    chartRiemannCLM (scalarOneShrinkingCylinderMetric s hs) p X Y Z =
+    chartRiemannCLM (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p X Y Z =
       (chartRiemannCLM sphereMetric p.1 X.1 Y.1 Z.1, 0) := by
   let y := extChartAt SpatialNeckCylinderModel p p
   have hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target :=
@@ -114,7 +114,7 @@ theorem shrinkingCylinder_chartRiemannCLM
     dsimp only [y]
     rw [extChartAt_prod]
     rfl
-  have hc := native_curvature_expression (scalarOneShrinkingCylinderMetric s hs) p X Y Z
+  have hc := native_curvature_expression (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p X Y Z
   have hS := native_curvature_expression sphereMetric p.1 X.1 Y.1 Z.1
   have hYZ : ((centeredChartTangentEquiv (I := SpatialNeckCylinderModel) p Y,
       centeredChartTangentEquiv (I := SpatialNeckCylinderModel) p Z) : CylinderCurvature.CylinderModel × CylinderCurvature.CylinderModel) =
@@ -123,7 +123,7 @@ theorem shrinkingCylinder_chartRiemannCLM
     Prod.ext (cylinder_centeredChartTangentEquiv p Y) (cylinder_centeredChartTangentEquiv p Z)
   have hcoords := congrArg₂
     (fun v : CylinderCurvature.CylinderModel => fun wu : CylinderCurvature.CylinderModel × CylinderCurvature.CylinderModel =>
-      curvatureExpression (chartChristoffelContraction (scalarOneShrinkingCylinderMetric s hs) p)
+      curvatureExpression (chartChristoffelContraction (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p)
         y v wu.1 wu.2)
     (cylinder_centeredChartTangentEquiv p X)
     hYZ
@@ -146,13 +146,13 @@ theorem shrinkingCylinder_chartRiemannCLM
 theorem shrinkingCylinder_metricRm04StdAt
     (s : ℝ) (hs : s < 1) (p : SpatialNeckCylinder)
     (X Y Z W : TangentSpace SpatialNeckCylinderModel p) :
-    metricRm04StandardAt (scalarOneShrinkingCylinderMetric s hs) p X Y Z W =
+    metricRm04StandardAt (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p X Y Z W =
       (2 * (1 - s)) * metricRm04StandardAt sphereMetric p.1 X.1 Y.1 Z.1 W.1 := by
   erw [metricRm04StandardAt_eq_chartRiemannCLM, shrinkingCylinder_chartRiemannCLM,
     metricRm04StandardAt_eq_chartRiemannCLM]
   rcases p with ⟨y, z⟩
   rcases W with ⟨w, a⟩
-  erw [scalarOneShrinkingCylinderMetric_inner]
+  erw [Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner]
   simp only [mul_zero, add_zero]
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Metric.Isotopy.NearIdentity
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 

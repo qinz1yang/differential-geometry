@@ -344,7 +344,7 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
   have hη₀eps : 20000 * η₀ ≤ eps := by
     have h := min_le_right (1 / 40000 : ℝ) (eps / 20000)
     linarith only [h]
-  have hsup : metricDerivENormSupOn (endNeckMap r eps '' controlledCylinder eps) ⌈eps⁻¹⌉₊
+  have hsup : metricDerivENormSupOn (StandardCap.endNeckMap r eps '' controlledCylinder eps) ⌈eps⁻¹⌉₊
       g StandardCap.metric StandardCap.metric < ENNReal.ofReal η₀ := by
     apply lt_of_le_of_lt _ ((ENNReal.ofReal_lt_ofReal_iff hη₀).mpr (half_lt_self hη₀))
     exact iSup_le fun j => iSup_le fun hj => iSup_le fun y => iSup_le fun _ =>

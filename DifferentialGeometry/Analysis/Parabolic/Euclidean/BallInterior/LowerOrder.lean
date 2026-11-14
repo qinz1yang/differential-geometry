@@ -181,11 +181,11 @@ theorem parabolic_nondivergence_ball_interior_schauder_estimate
         (fun t x ↦ u t x) ≤
       parabolicBallInteriorSchauderConst a p0 hA alpha
         aTime t₀ t₁ bTime r R
-        (Ksource + parabolicLowerOrderHolderConst
+        (Ksource + Schauder.lowerOrderHolderConst
           Kb Bb Kc Kdu Ku Mdu Bc Mu)
         (parabolicBallCutoffOperatorCommutatorHolderConst
           aTime t₀ t₁ bTime center hr hrR A Ka Kdu Ku Mdu Mu)
-        (Bsource + parabolicLowerOrderSupConst Bb Bc Mdu Mu)
+        (Bsource + Schauder.lowerOrderSupConst Bb Bc Mdu Mu)
         (parabolicBallCutoffOperatorCommutatorSupConst
           aTime t₀ t₁ bTime r R A Mdu Mu)
         X Ka omega T := by
@@ -215,14 +215,14 @@ theorem parabolic_nondivergence_ball_interior_schauder_estimate
     exact ((e.norm_map _).symm.trans
       (congrArg (fun x => ‖x‖) (heq p hp))).trans_le (hduNorm p hp)
   have hlowerHolder : HolderWith
-      (parabolicLowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
+      (Schauder.lowerOrderHolderConst Kb Bb Kc Kdu Ku Mdu Bc Mu) alpha
       (Q.domRestrict (parabolicLowerOrderTerm b c (fun t x ↦ u t x))) :=
     parabolicLowerOrderTerm_holderWith_restrict
       b c (fun t x ↦ u t x) Kb Bb Mdu Bc Mu hb hc hjetHolder huHolder
         hbNorm hcNorm hjetNorm huNorm
   have hlowerNorm : ∀ p, p ∈ Q →
       ‖parabolicLowerOrderTerm b c (fun t x ↦ u t x) p‖ ≤
-        parabolicLowerOrderSupConst Bb Bc Mdu Mu := by
+        Schauder.lowerOrderSupConst Bb Bc Mdu Mu := by
     intro p hp
     exact norm_parabolicLowerOrderTerm_le b c (fun t x ↦ u t x)
       Bb Bc Mdu Mu hbNorm hcNorm hjetNorm huNorm p hp

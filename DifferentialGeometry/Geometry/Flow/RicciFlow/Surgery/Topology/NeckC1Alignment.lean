@@ -148,25 +148,25 @@ private theorem abs_sub_mul_le_of_abs_le (c z b : ℝ) (hz : |z| ≤ b) :
 theorem cylinderAxialAlignment_axialScale {δ : ℝ} (A : Set (neckBuffer δ))
     {R : ℝ} (hR : ∀ x ∈ A, |x.1.2| ≤ R) (c₀ : ℝ) (hc₀ : c₀ ≠ 0) :
     cylinderAxialAlignment (roundCylinderMetric.restrictOpen (neckBuffer δ)) A
-      ((Perelman.KappaSolutions.cylinderAxialScale c₀ hc₀) ∘ Subtype.val) 1 1 0
+      ((Cylinder.cylinderAxialScale c₀ hc₀) ∘ Subtype.val) 1 1 0
       (|c₀ - 1| * max 1 R) := by
   have hd : ∀ x : neckBuffer δ, MDifferentiableAt NeckCylinderModel NeckCylinderModel
-      (Perelman.KappaSolutions.cylinderAxialScale c₀ hc₀) x.1 := fun x =>
-    (Perelman.KappaSolutions.cylinderAxialScale c₀ hc₀).contMDiff_toFun
+      (Cylinder.cylinderAxialScale c₀ hc₀) x.1 := fun x =>
+    (Cylinder.cylinderAxialScale c₀ hc₀).contMDiff_toFun
       |>.mdifferentiableAt (by simp)
   refine ⟨Or.inl rfl, ?_, ?_⟩
   · intro x hx
-    simpa only [Function.comp_apply, Perelman.KappaSolutions.cylinderAxialScale_apply,
+    simpa only [Function.comp_apply, Cylinder.cylinderAxialScale_apply,
       one_mul, sub_zero] using
       abs_sub_mul_le_of_abs_le c₀ x.1.2 (max 1 R)
         ((hR x hx).trans (le_max_right 1 R))
   · intro x _ V
     have hmf : (mfderiv NeckCylinderModel NeckCylinderModel
-        ((Perelman.KappaSolutions.cylinderAxialScale c₀ hc₀) ∘ Subtype.val) x V).2 =
+        ((Cylinder.cylinderAxialScale c₀ hc₀) ∘ Subtype.val) x V).2 =
         c₀ * V.2 :=
       (congrArg Prod.snd (mfderiv_subtypeVal_comp_opens _ hd x V)).trans
         (congrArg Prod.snd
-          (Perelman.KappaSolutions.cylinderAxialScale_mfderiv c₀ hc₀ x.1 V))
+          (Cylinder.cylinderAxialScale_mfderiv c₀ hc₀ x.1 V))
     have hV : |V.2| ≤ Real.sqrt (roundCylinderMetric.inner x.1 V V) :=
       abs_axial_le_sqrt_roundCylinderMetric_inner x.1 V
     have hm : |c₀ - 1| ≤ |c₀ - 1| * max 1 R := by
@@ -180,14 +180,14 @@ theorem cylinderAxialAlignment_axialScale {δ : ℝ} (A : Set (neckBuffer δ))
 theorem not_cylinderAxialAlignment_axialScale_zero {δ : ℝ} (A : Set (neckBuffer δ))
     {c₀ : ℝ} (hc₀ : c₀ ≠ 0) (hc₁ : c₀ ≠ 1) (hne : ∃ x ∈ A, x.1.2 ≠ 0) :
     ¬ cylinderAxialAlignment (roundCylinderMetric.restrictOpen (neckBuffer δ)) A
-      ((Perelman.KappaSolutions.cylinderAxialScale c₀ hc₀) ∘ Subtype.val) 1 1 0 0 := by
+      ((Cylinder.cylinderAxialScale c₀ hc₀) ∘ Subtype.val) 1 1 0 0 := by
   rintro ⟨-, h0, -⟩
   obtain ⟨x, hx, hxne⟩ := hne
   have h := h0 x hx
   have h3 : x.1.2 - 1 * 1 *
-      (((Perelman.KappaSolutions.cylinderAxialScale c₀ hc₀) ∘ Subtype.val :
+      (((Cylinder.cylinderAxialScale c₀ hc₀) ∘ Subtype.val :
         neckBuffer δ → NeckCylinder) x).2 - 0 = x.1.2 * (1 - c₀) := by
-    simp only [Function.comp_apply, Perelman.KappaSolutions.cylinderAxialScale_apply]
+    simp only [Function.comp_apply, Cylinder.cylinderAxialScale_apply]
     ring
   rw [h3, abs_nonpos_iff] at h
   have hc : (1 : ℝ) - c₀ ≠ 0 := sub_ne_zero.mpr (Ne.symm hc₁)

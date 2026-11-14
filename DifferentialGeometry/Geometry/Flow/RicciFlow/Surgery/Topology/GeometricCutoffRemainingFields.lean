@@ -312,7 +312,7 @@ theorem twoBallCutCap_one_retained_side :
         twoBallCutCap.retainedCore) ↔
       ¬ (∀ z : Sphere 2, twoBallCutCap.tubes.coreBoundarySphere (PUnit.unit, false) z ∈
         twoBallCutCap.retainedCore) :=
-  ⟨fun h => absurd h (fun h' => twoBallCutCap_retainedBoundary_true sphereNorth (h' sphereNorth)),
+  ⟨fun h => absurd h (fun h' => twoBallCutCap_retainedBoundary_true Topology.SphericalCapping.sphereNorth (h' Topology.SphericalCapping.sphereNorth)),
     fun h => absurd (fun z => twoBallCutCap_retainedBoundary_false z) h⟩
 
 theorem not_twoBallRetainedCutCap_one_retained_side :

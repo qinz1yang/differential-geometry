@@ -143,14 +143,14 @@ theorem strongNeckBackground_time_difference_tensor
     strongNeckBackgroundMetric_of_nonpos ε (-1) (by norm_num),
     strongNeckBackgroundMetric_of_nonpos ε 0 le_rfl]
   simp only [SmoothRiemannianMetric.restrictOpen_inner]
-  have h (t : ℝ) (ht : t < 1) := scalarOneShrinkingCylinderMetric_inner t ht x.1.1 x.1.2
+  have h (t : ℝ) (ht : t < 1) := Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner t ht x.1.1 x.1.2
     (w 0).1 (w 1).1 (w 0).2 (w 1).2
   have heq (t : ℝ) (ht : t < 1) :
-      (scalarOneShrinkingCylinderMetric t ht).inner x.1 (w 0) (w 1) =
+      (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).inner x.1 (w 0) (w 1) =
         2 * (1 - t) * (Geometry.roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner
           x.1.1 (w 0).1 (w 1).1 + (w 0).2 * (w 1).2 := h t ht
-  change (scalarOneShrinkingCylinderMetric u _).inner x.1 (w 0) (w 1) -
-    (scalarOneShrinkingCylinderMetric v _).inner x.1 (w 0) (w 1) = _
+  change (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric u _).inner x.1 (w 0) (w 1) -
+    (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric v _).inner x.1 (w 0) (w 1) = _
   simp only [heq]
   ring
 

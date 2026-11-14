@@ -105,7 +105,7 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
   let _ : PathConnectedSpace L.M := hL
   have hoperator : ∀ x : L.M, metricAlgebraicCurvatureTensorAt L.metric x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 3) := by
-    apply Perelman.KappaSolutions.curvatureOperator_nonnegative_of_canonical_metricCGConvergence
+    apply Geometry.Curvature.curvatureOperator_nonnegative_of_canonical_metricCGConvergence
       C.metrics hcanonical
     intro K hK
     exact Eventually.of_forall fun k z _ _ =>

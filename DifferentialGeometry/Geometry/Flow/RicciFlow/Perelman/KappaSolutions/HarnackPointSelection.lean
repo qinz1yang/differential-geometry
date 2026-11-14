@@ -58,9 +58,9 @@ theorem terminalCurvatureNormalizedFlowSeq_metric (hK : KLim kappa F)
 theorem terminalCurvatureNormalizedFlowSeq_atZero_eq (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) :
     (terminalCurvatureNormalizedFlowSeq F hK x hQ).atZero (I := I) =
-      spatialRescaledPointedSeq (F.S.base.metric 0) x
+      Geometry.Comparison.Toponogov.spatialRescaledPointedSeq (F.S.base.metric 0) x
         (fun i => Real.sqrt (F.S.scalar 0 (x i))) (fun i => Real.sqrt_pos.mpr (hQ i)) := by
-  unfold PointedFlowSeq.atZero PointedFlowSeq.atTime spatialRescaledPointedSeq
+  unfold PointedFlowSeq.atZero PointedFlowSeq.atTime Geometry.Comparison.Toponogov.spatialRescaledPointedSeq
   congr 1
   funext i
   dsimp only [terminalCurvatureNormalizedFlowSeq, curvatureNormalizedFlow,

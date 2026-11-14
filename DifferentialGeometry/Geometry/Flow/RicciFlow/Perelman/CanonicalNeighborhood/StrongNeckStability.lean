@@ -101,7 +101,7 @@ theorem isSolutionOn_strongNeckBackground (ε a : ℝ) (ha : a ≤ 0) :
       (E := EuclideanSpace ℝ (Fin 3)) t) Subtype.val _).inner x v w = _
   rw [localPullMetric_inner, mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
   exact (_root_.DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner hs1 x.val v
-    w).trans (scalarOneShrinkingCylinderMetric_inner t hs1 x.val.1 x.val.2 v.1 w.1 v.2 w.2).symm
+    w).trans (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner t hs1 x.val.1 x.val.2 v.1 w.1 v.2 w.2).symm
 
 theorem exists_strongNeckJets_of_uniform_close {ε μ : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
     (hμ : 0 < μ) :

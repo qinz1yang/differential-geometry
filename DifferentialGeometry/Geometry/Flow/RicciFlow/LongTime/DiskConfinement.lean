@@ -64,7 +64,7 @@ theorem confined_of_neck_bands_of_scaled_metric_and_intrinsic_radius_bound (g : 
     (hsep : ∀ x, (∀ b, ¬ (x ∈ N b ∧ Z b x = 0)) → x ∈ Us ∪ V) (hUK : Us ⊆ K₀)
     (hγ : ∀ θ, γ θ ∈ Us) : range v ⊆ K₀ :=
   confined_of_neck_bands_of_intrinsic_radius_bound (scaleMetric c hc g) hv
-    (radius_bound_scale c hc g hg (σ := 1 / 2) (by norm_num)) N Z hN hZ hcl hdz hR
+    (Metric.radius_bound_scale c hc g hg (σ := 1 / 2) (by norm_num)) N Z hN hZ hcl hdz hR
     htr hγband hUs hV hUV hsep hUK hγ
 
 end DifferentialGeometry.RicciFlow.LongTime

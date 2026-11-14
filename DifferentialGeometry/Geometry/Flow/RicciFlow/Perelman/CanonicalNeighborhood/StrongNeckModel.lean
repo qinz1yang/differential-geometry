@@ -28,9 +28,9 @@ private theorem strongNeckBackgroundMetric_eq_reference (epsilon s : ℝ) (hs : 
   rw [strongNeckBackgroundMetric_of_nonpos epsilon s hs]
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  change (scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num))).inner x.val v w =
+  change (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num))).inner x.val v w =
     (cylinderReferenceMetric s).inner x.val v w
-  exact (scalarOneShrinkingCylinderMetric_inner s (hs.trans_lt (by norm_num))
+  exact (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner s (hs.trans_lt (by norm_num))
     x.val.1 x.val.2 v.1 w.1 v.2 w.2).trans
       (cylinderReferenceMetric_inner s hs x.val v w).symm
 

@@ -13,7 +13,6 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.Geometry.MinimalSurface
 
@@ -83,7 +82,7 @@ private theorem ofReal_abs_sub_le_mul_curveELength_level_NK
     have hD : derivWithin f (Icc a b) y =
         mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) Z (γ y) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ y (1 : ℝ)) := by
       rw [derivWithin_of_mem_nhds (Icc_mem_nhds hy.1 hy.2)]
-      exact deriv_comp_curve hZd hγd
+      exact Metric.deriv_comp_curve hZd hγd
     have hsq := hdz y hy (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ y (1 : ℝ))
     have h0 := metric_inner_self_nonneg g (γ y) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ y (1 : ℝ))
     have hle : |derivWithin f (Icc a b) y| ≤ L * riemannianCurveSpeed g γ y := by

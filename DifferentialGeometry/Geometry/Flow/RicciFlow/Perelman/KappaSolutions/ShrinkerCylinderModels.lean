@@ -103,20 +103,20 @@ theorem NoncompactShrinkerIsometryModels.exists_shrinking_quotient_models
       (g t).inner x v w = (g 0).inner x v w - 2 * t * ricciTensor (g 0) x v w) :
     (∃ d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, I⟯ L.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0, Diffeomorph.pullbackMetricCross (g t) d =
-        scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
+        Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       ∀ x : SpatialNeckCylinder, f (d x) = 1 + x.2 ^ 2 / 4) ∨
     (∃ d : (DifferentialGeometry.RealProjectivePlane × ℝ) ≃ₘ⟮SpatialNeckCylinderModel, I⟯ L.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0,
         localPullMetric (Diffeomorph.pullbackMetricCross (g t)
           (cylinderAntipodalQuotientDiffeomorph.trans d)) cylinderAntipodalQuotientMap
           cylinderAntipodalQuotientMap_isLocalDiffeomorph =
-            scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
+            Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       ∀ x : DifferentialGeometry.RealProjectivePlane × ℝ, f (d x) = 1 + x.2 ^ 2 / 4) ∨
     (∃ d : DifferentialGeometry.Geometry.CylinderDiagonalQuotient ≃ₘ⟮SpatialNeckCylinderModel, I⟯ L.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0,
         localPullMetric (Diffeomorph.pullbackMetricCross (g t) d) cylinderDiagonalQuotientMap
           cylinderDiagonalQuotientMap_isLocalDiffeomorph =
-            scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
+            Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       ∀ x : DifferentialGeometry.Geometry.CylinderDiagonalQuotient,
         f (d x) = cylinderDiagonalQuotientPotential x) := by
   rcases h with ⟨d, hd, hf⟩ | ⟨d, hd, hf⟩ | ⟨d, hd, hf⟩

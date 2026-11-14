@@ -119,7 +119,7 @@ theorem pullback_normalizedMetric
     localPullMetric (scaleMetric N.scale N.scale_pos (localPullMetric g f hf)) Φ hΦ =
       N.normalizedMetric := by
   have hchart : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ N.chart :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.isLocalDiffeomorph_of_embedding N.chart_smooth
+    Geometry.Neck.isLocalDiffeomorph_of_embedding N.chart_smooth
   have hcomp' : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (f ∘ Φ) := by
     rw [hcomp]
     exact hchart

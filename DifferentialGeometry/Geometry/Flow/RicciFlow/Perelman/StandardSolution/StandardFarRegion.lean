@@ -32,13 +32,13 @@ private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private theorem scale_pullback_shrinkingCylinderMetric {s : ℝ} (hs : s < 1) :
     scaleMetric (1 - s)⁻¹ (inv_pos.mpr (sub_pos.mpr hs))
       (Diffeomorph.pullbackMetricCross (shrinkingCylinderMetric (E := StandardFarRegion.E3) s)
-        (cylinderAxialScale (Real.sqrt (1 - s)) (Real.sqrt_pos.mpr (sub_pos.mpr hs)).ne')) =
+        (Cylinder.cylinderAxialScale (Real.sqrt (1 - s)) (Real.sqrt_pos.mpr (sub_pos.mpr hs)).ne')) =
       roundCylinderMetric (E := StandardFarRegion.E3) (n := 2) := by
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
   have h1 : (0 : ℝ) < 1 - s := sub_pos.mpr hs
-  rw [scaleMetric_inner, Diffeomorph.pullbackMetricCross_inner, cylinderAxialScale_mfderiv,
-    cylinderAxialScale_mfderiv, cylinderAxialScale_apply]
+  rw [scaleMetric_inner, Diffeomorph.pullbackMetricCross_inner, Cylinder.cylinderAxialScale_mfderiv,
+    Cylinder.cylinderAxialScale_mfderiv, Cylinder.cylinderAxialScale_apply]
   erw [shrinkingCylinderMetric_inner hs, roundCylinderMetric_inner, Geometry.roundMetric_inner]
   have hsq : Real.sqrt (1 - s) ^ 2 = 1 - s := Real.sq_sqrt h1.le
   field_simp
@@ -283,7 +283,7 @@ private theorem exists_spatialNeck_of_pullback_close
   have hc1 : Real.sqrt (1 - s) ≤ 1 := Real.sqrt_le_one.mpr (by linarith only [hs0])
   have hq : 0 < (1 - s)⁻¹ := inv_pos.mpr h1
   have hi : 0 < eps⁻¹ := inv_pos.mpr heps
-  obtain ⟨A, hA⟩ : ∃ A, A = cylinderAxialScale (Real.sqrt (1 - s)) hc.ne' := ⟨_, rfl⟩
+  obtain ⟨A, hA⟩ : ∃ A, A = Cylinder.cylinderAxialScale (Real.sqrt (1 - s)) hc.ne' := ⟨_, rfl⟩
   have hAapp : ∀ z : S2 × ℝ, A z = (z.1, Real.sqrt (1 - s) * z.2) := by
     intro z
     rw [hA]
@@ -333,8 +333,8 @@ private theorem exists_spatialNeck_of_pullback_close
       (hsrc z)).mfderivToContinuousLinearEquiv (by simp)).injective
     have h2 := hFinj hvw
     rw [hA] at h2
-    have e1 := cylinderAxialScale_mfderiv (Real.sqrt (1 - s)) hc.ne' z.val v
-    have e2 := cylinderAxialScale_mfderiv (Real.sqrt (1 - s)) hc.ne' z.val w
+    have e1 := Cylinder.cylinderAxialScale_mfderiv (Real.sqrt (1 - s)) hc.ne' z.val v
+    have e2 := Cylinder.cylinderAxialScale_mfderiv (Real.sqrt (1 - s)) hc.ne' z.val w
     have h3 := e1.symm.trans (h2.trans e2)
     have ha := congrArg Prod.fst h3
     have hb := congrArg Prod.snd h3

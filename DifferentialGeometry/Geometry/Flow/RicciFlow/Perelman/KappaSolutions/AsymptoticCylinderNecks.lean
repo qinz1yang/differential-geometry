@@ -78,7 +78,7 @@ theorem backwardCylinderLimit_eventually_strongNeckWitness
     (yStar : SpatialNeckSphere) (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ theta : ℝ, ∀ htheta : theta ∈ Icc (1 : ℝ) 3,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (h theta) e =
-        scalarOneShrinkingCylinderMetric (1 - theta)
+        Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric (1 - theta)
           (sub_lt_self 1 (lt_of_lt_of_le zero_lt_one htheta.1)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1) :
     ∀ᶠ i in atTop,
@@ -126,13 +126,13 @@ theorem asymptoticCylinder_eventually_isStrongNeckCenter
     (yStar : SpatialNeckSphere) (hmarked : e (yStar, 0) = L.basepoint)
     (hmetric : ∀ theta : ℝ, ∀ htheta : theta ∈ Icc (1 : ℝ) 3,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (h theta) e =
-        scalarOneShrinkingCylinderMetric (1 - theta)
+        Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric (1 - theta)
           (sub_lt_self 1 (lt_of_lt_of_le zero_lt_one htheta.1)))
     (epsilon : ℝ) (hepsilon : 0 < epsilon) (hepsilon_one : epsilon < 1) :
     ∀ᶠ i in atTop, IsStrongNeckCenter F.S yStar (q (phi i)) (-tau (phi i)) epsilon := by
   have hzero : DifferentialGeometry.Diffeomorph.pullbackMetricCross L.metric e =
       doubleSphereCylinderMetric := by
-    simpa only [htimeOne, sub_self, scalarOneShrinkingCylinderMetric_zero] using
+    simpa only [htimeOne, sub_self, Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero] using
       hmetric 1 (by norm_num)
   have hscalar : metricScalarAt L.metric L.basepoint = 1 := by
     have hcross := metricScalar_cross L.metric e (yStar, 0)
@@ -158,7 +158,7 @@ theorem cylindricalAsymptoticLimit_eventually_strongNecks
     (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
     (hmetric : ∀ theta : ℝ, ∀ htheta : theta ∈ Icc (1 : ℝ) 3,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (h theta) d =
-        scalarOneShrinkingCylinderMetric (1 - theta)
+        Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric (1 - theta)
           (sub_lt_self 1 (lt_of_lt_of_le zero_lt_one htheta.1))) :
     ∃ yStar : SpatialNeckSphere, ∀ epsilon : ℝ, 0 < epsilon → epsilon < 1 →
       ∀ᶠ i in atTop, IsStrongNeckCenter F.S yStar (q (phi i)) (-tau (phi i)) epsilon := by
@@ -180,7 +180,7 @@ theorem cylindricalAsymptoticLimit_eventually_strongNecks
     exact hcomp
   have hmetric_e (theta : ℝ) (htheta : theta ∈ Icc (1 : ℝ) 3) :
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (h theta) e =
-        scalarOneShrinkingCylinderMetric (1 - theta)
+        Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric (1 - theta)
           (sub_lt_self 1 (lt_of_lt_of_le zero_lt_one htheta.1)) := by
     apply SmoothRiemannianMetric.ext_inner
     rintro ⟨y, z⟩ ⟨v, a⟩ ⟨w, b⟩
@@ -190,12 +190,12 @@ theorem cylindricalAsymptoticLimit_eventually_strongNecks
       sub_lt_self 1 (lt_of_lt_of_le zero_lt_one htheta.1)
     have hpull_d := DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner
       (h theta) d (y, z + pStar.2) (v, a) (w, b)
-    have hmodel_d := scalarOneShrinkingCylinderMetric_inner
+    have hmodel_d := Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner
       (1 - theta) htime y (z + pStar.2) v w a b
     have hform := hpull_d.symm.trans (hh.trans hmodel_d)
     have hpull_e := DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner
       (h theta) e (y, z) (v, a) (w, b)
-    have hmodel_e := scalarOneShrinkingCylinderMetric_inner
+    have hmodel_e := Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner
       (1 - theta) htime y z v w a b
     have hderivs := congrArg₂
       (fun V W : TangentSpace ThreeSpaceModel (d (y, z + pStar.2)) =>

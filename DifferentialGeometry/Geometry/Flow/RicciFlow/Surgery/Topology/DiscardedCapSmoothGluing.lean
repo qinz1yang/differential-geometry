@@ -48,7 +48,7 @@ theorem discardedDesc_contMDiffOn_of_collar_profile
     (hprofileCore : ∀ q (hq : 0 ≤ q.2.1), profile q = fCore
       ⟨G.coreCollar b ((H.event i).transition.trace.capping.attaching b q.1,
           ⟨q.2.1, hq, lt_of_lt_of_le q.2.2.2 hwidth⟩),
-        G.coreCollar_not_mem_retainedCore_of_capDiscarded b hb sphereNorth _⟩)
+        G.coreCollar_not_mem_retainedCore_of_capDiscarded b hb Topology.SphericalCapping.sphereNorth _⟩)
     (hprofileCap : ∀ q (hq : q.2.1 ≤ 0), profile q = fCap ⟨b, hb⟩ (capSide ⟨q, hq⟩)) :
     ContMDiffOn ThreeModel J ∞ ((H.event i).transition.trace.discardedDesc fCore fCap hboundary) c.neighborhood := by
   have hcomp : ((H.event i).transition.trace.discardedDesc fCore fCap hboundary : (H.event i).discarded.Carrier → Y) ∘ c.toFun = profile := by

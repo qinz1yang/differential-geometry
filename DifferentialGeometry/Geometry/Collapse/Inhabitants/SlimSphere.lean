@@ -81,7 +81,7 @@ theorem slimSphereMetric_sectional_nonneg (x : M) :
     rw [Curvature.metricRm04StandardAt_apply]
     rw [Curvature.metricRm04StandardAt_apply g x.1 v.1 w.1 w.1 v.1]
     rw [slimSphereMetric]
-    exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.metricRm04At_prod_real_apply
+    exact Curvature.metricRm04At_prod_real_apply
       g (euclideanMetric (E := ℝ)) x.1 x.2 (Curvature.vec4 v w w v)
   have hval := roundMetric_sec_value x.1 v.1 w.1
   have hden := sectionalCurvatureDenominator_nonneg g x.1 v.1 w.1

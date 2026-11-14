@@ -201,7 +201,7 @@ def discardedCoreCollar (b : (H.event i).transition.trace.tubes.Boundary)
     C(Sphere 2 × Ico (0 : ℝ) (cuttingCollarWidth (G.delta b.1)), (H.event i).discarded.Carrier) :=
   (H.event i).transition.trace.discardedCoreInclusion.comp
     ⟨fun q => ⟨G.coreCollar b q,
-        G.coreCollar_not_mem_retainedCore_of_capDiscarded b hb sphereNorth q⟩,
+        G.coreCollar_not_mem_retainedCore_of_capDiscarded b hb Topology.SphericalCapping.sphereNorth q⟩,
       (G.coreCollar_isOpenEmbedding b).continuous.subtype_mk _⟩
 
 @[simp] theorem inr_discardedCoreCollar

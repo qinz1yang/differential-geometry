@@ -59,20 +59,20 @@ theorem exists_poleEndpoint_cylindrical_flow_limit_of_not_round
           ({ P with metric := co.gInf 0 } : PointedRiemannianManifold ThreeSpaceModel) (co.gInf 0) f ∧
         ((∃ d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ P.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0, Diffeomorph.pullbackMetricCross (co.gInf t) d =
-        scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
+        Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       ∀ x : SpatialNeckCylinder, f (d x) = 1 + x.2 ^ 2 / 4) ∨
     (∃ d : (DifferentialGeometry.RealProjectivePlane × ℝ) ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ P.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0,
         localPullMetric (Diffeomorph.pullbackMetricCross (co.gInf t)
           (cylinderAntipodalQuotientDiffeomorph.trans d)) cylinderAntipodalQuotientMap
           cylinderAntipodalQuotientMap_isLocalDiffeomorph =
-            scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
+            Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       ∀ x : DifferentialGeometry.RealProjectivePlane × ℝ, f (d x) = 1 + x.2 ^ 2 / 4) ∨
     (∃ d : DifferentialGeometry.Geometry.CylinderDiagonalQuotient ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ P.M,
       (∀ t : ℝ, ∀ ht : t ≤ 0,
         localPullMetric (Diffeomorph.pullbackMetricCross (co.gInf t) d) cylinderDiagonalQuotientMap
           cylinderDiagonalQuotientMap_isLocalDiffeomorph =
-            scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
+            Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) ∧
       ∀ x : DifferentialGeometry.Geometry.CylinderDiagonalQuotient,
         f (d x) = cylinderDiagonalQuotientPotential x))) ∧
       (∀ y : P.M, 0 < metricScalarAt (co.gInf 0) y) ∧

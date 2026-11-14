@@ -4512,7 +4512,7 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
     have hs1 := hp_slot (I := I) (M := M) g P hc
     have hs2 := hp_slot (I := I) (M := M) g P hs1
     have hr := hp_reindex (I := I) (M := M) g P
-      connectionDifferenceContrInsertionReindexPerm hs2
+      Geometry.Connection.connectionDifferenceLowOrderPermutation hs2
     rw [connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two (I := I) (M := M) g g₁]
     exact hr
   have hp102 :
@@ -4808,7 +4808,7 @@ private theorem aa_h2_of
     have hs1 := hp_slot (I := I) (M := M) g Z hc
     have hs2 := hp_slot (I := I) (M := M) g Z hs1
     have hr := hp_reindex (I := I) (M := M) g Z
-      connectionDifferenceContrInsertionReindexPerm hs2
+      Geometry.Connection.connectionDifferenceLowOrderPermutation hs2
     simpa only [fr,
       connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two] using hr
   have hp102 :
@@ -5002,7 +5002,7 @@ private theorem aa_h2_of
   simpa only [pow_zero, mul_one] using hout'.2
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [I.Boundaryless] sigmaCompactSpace in
 theorem norm_iteratedCovGrad_covGrad_sq_eq
     [I.Boundaryless] [T2Space M] [sigmaCompactSpace : SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
@@ -12094,13 +12094,13 @@ private theorem ricciKer_h2_rf
         (connectionDifferenceContravariantInsertionField (I := I) g g₁) := by
     have hs := hp_slot2 (I := I) (M := M) g P hc
     have hr := hp_reindex (I := I) (M := M) g P
-      connectionDifferenceContrInsertionReindexPerm hs
+      Geometry.Connection.connectionDifferenceLowOrderPermutation hs
     rw [connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two]
     change H2Poly (I := I) (M := M) g P 1 Ko
       (reindexCoefficientInputSlots (I := I) (M := M) g 3 (2 + 2)
         (slotExtendIter (I := I) (M := M) g 1 2 2
           (connectionDifferenceSection (I := I) g₁ g))
-        connectionDifferenceContrInsertionReindexPerm)
+        Geometry.Connection.connectionDifferenceLowOrderPermutation)
     simpa only [Ko, fr, mul_assoc] using hr
   let O : SmoothCcTensor g 3 4 :=
     connectionDifferenceContravariantInsertionField (I := I) g g₁
@@ -12813,7 +12813,7 @@ theorem exists_lowerScaleFirstOrderAction_thirdToSecondOrder_bound
       mul_le_mul_of_nonneg_right hcoef (sq_nonneg _)
     _ = (C * B * D) ^ 2 := by simp only [C]; ring
 
-omit [BoundarylessManifold I M] [T2Space M] in
+omit [BoundarylessManifold I M] [T2Space M] sigmaCompactSpace in
 theorem exists_lowerScaleFirstOrderAction_secondToFirstOrder_bound
     [BoundarylessManifold I M] [T2Space M] [sigmaCompactSpace : SigmaCompactSpace M]
     (hDim : Module.finrank ℝ E = 3)

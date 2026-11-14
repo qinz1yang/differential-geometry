@@ -240,7 +240,7 @@ theorem riemannianFiberNormSq_connectionDifferenceContravariantInsertionField_le
       (I := I) (M := M) g gm]
     exact aa_in_riemannianFiberNormSq (I := I) (M := M) g
       (slotExtend (I := I) (M := M) g 2 3 B)
-        connectionDifferenceContrInsertionReindexPerm x
+        Geometry.Connection.connectionDifferenceLowOrderPermutation x
   have hout := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
     (I := I) (M := M) g 2 3 B 0 x
   have hin := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le

@@ -35,10 +35,10 @@ theorem exists_window_spatialNeck_of_metric_close
       ∃ nk : SpatialNeck g eps p,
         (∀ z : neckBuffer eps, (nk.map z.val).val = (r+z.val.2) • (z.val.1 : ThreeSpace)) ∧
         |metricScalarAt g p - 1| ≤ 4323 * η := by
-  let old := endNeckDatum r eps heps (hsmall.trans (by norm_num)) hr ⌈eps⁻¹⌉₊ true
+  let old := StandardCap.endNeckDatum r eps heps (hsmall.trans (by norm_num)) hr ⌈eps⁻¹⌉₊ true
   have hmem (z : bufferedCylinder eps) : old.map z ∈ standardCapWindow D := by
-    change ‖endNeckMap r eps z‖ < D+1
-    rw [endNeckMap_norm hr]
+    change ‖StandardCap.endNeckMap r eps z‖ < D+1
+    rw [StandardCap.endNeckMap_norm hr]
     linarith only [hfit, z.property.2]
   let Φ : bufferedCylinder eps → standardCapWindow D := fun z => ⟨old.map z,hmem z⟩
   let hold := isLocalDiffeomorph_of_injective_mfderiv old.map old.smooth old.immersion (by simp)
@@ -54,10 +54,10 @@ theorem exists_window_spatialNeck_of_metric_close
         referenceMetric eps := by
       have hscalar : metricScalarAt StandardCap.metric (r • (spherePoint : ThreeSpace)) = 1 := by
         rw [← old.center_eq]
-        exact endNeckMap_scalar hr _
+        exact StandardCap.endNeckMap_scalar hr _
       apply (show pullbackMetricOfInjectiveLocalDiffeomorph StandardCap.metric old.map hold old.injective =
           old.normalizedMetric from ?_).trans
-        (endNeckDatum_normalizedMetric r eps heps (hsmall.trans (by norm_num)) hr ⌈eps⁻¹⌉₊ true)
+        (StandardCap.endNeckDatum_normalizedMetric r eps heps (hsmall.trans (by norm_num)) hr ⌈eps⁻¹⌉₊ true)
       apply SmoothRiemannianMetric.ext_inner
       intro z v w
       rw [pullbackMetricOfInjectiveLocalDiffeomorph_inner,old.normalizedMetric_inner,
@@ -74,8 +74,8 @@ theorem exists_window_spatialNeck_of_metric_close
   have himage : Φ '' controlledCylinder eps ⊆
       {x : standardCapWindow D | ‖x.val‖ ≤ r+eps⁻¹} := by
     rintro x ⟨z,hz,rfl⟩
-    change ‖endNeckMap r eps z‖ ≤ r+eps⁻¹
-    rw [endNeckMap_norm hr]
+    change ‖StandardCap.endNeckMap r eps z‖ ≤ r+eps⁻¹
+    rw [StandardCap.endNeckMap_norm hr]
     linarith only [hz.2]
   have hraw : metricDerivENormSupOn (controlledCylinder eps) ⌈eps⁻¹⌉₊
       (pullbackMetricOfInjectiveLocalDiffeomorph g Φ hΦ hinj)
@@ -97,7 +97,7 @@ theorem exists_window_spatialNeck_of_metric_close
   refine ⟨Φ (cylinderCenter eps heps),old.center_eq,nk,?_,?_⟩
   · intro z
     have hm := (hmap z).trans (congrFun hd z)
-    exact (congrArg Subtype.val hm).trans (endNeckMap_apply r eps z)
+    exact (congrArg Subtype.val hm).trans (StandardCap.endNeckMap_apply r eps z)
   · simpa only [div_one] using hscalar
 
 theorem exists_window_spatial_cap_frontier_of_metric_close

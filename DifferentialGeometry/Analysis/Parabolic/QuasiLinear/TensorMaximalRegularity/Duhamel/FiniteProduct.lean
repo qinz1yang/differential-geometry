@@ -297,7 +297,8 @@ theorem maximalRegularityDuhamelVectorField_zero_zero
     maximalRegularityDuhamelVectorField (I := I) (M := M) (g := g)
       (r := r) (s := s) (a := a) (ι := ι) hT 0 0 = 0 := by
   simp only [maximalRegularityDuhamelVectorField, map_zero]
-  change (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T)).symm (maximalRegularityDuhamelSolutionFieldPi hT (fun _ : ι => 0) 0) = 0
+  change (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T)).symm (maximalRegularityDuhamelSolutionFieldPi (I := I) (M := M) (g := g) (r := r) (s := s) (a := a) (ι := ι) hT
+      (fun _ : ι => 0) 0) = 0
   rw [maximalRegularityDuhamelSolutionFieldPi_zero_zero hT, map_zero]
 
 theorem maximalRegularityDuhamelVectorField_sub (hT : 0 < T)

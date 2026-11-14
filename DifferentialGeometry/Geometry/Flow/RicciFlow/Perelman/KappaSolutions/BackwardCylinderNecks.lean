@@ -65,7 +65,7 @@ theorem backwardCylinderLimit_eventually_strongNeck_with_map
         (Icc (1 : ℝ) 3) order eta))
     (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)
     (hmetric : ∀ t : ℝ, ∀ ht : t ≤ 0, DifferentialGeometry.Diffeomorph.pullbackMetricCross (h t) d =
-      scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) :
+      Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.trans_lt (by norm_num))) :
     let z := d.symm L.basepoint
     let e := (cylinderLineTranslation z.2).trans d
     e (z.1, 0) = L.basepoint ∧
@@ -83,7 +83,7 @@ theorem backwardCylinderLimit_eventually_strongNeck_with_map
   obtain ⟨hmarked, hmap, hemetric⟩ := cylinderLineTranslation_centered_pullback h d hmetric L.basepoint
   have hterminal : DifferentialGeometry.Diffeomorph.pullbackMetricCross L.metric e =
       doubleSphereCylinderMetric := by
-    simpa only [hzero, scalarOneShrinkingCylinderMetric_zero] using hemetric 0 le_rfl
+    simpa only [hzero, Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero] using hemetric 0 le_rfl
   have hscalar : metricScalarAt L.metric L.basepoint = 1 := by
     have hh := metricScalar_cross L.metric e (z.1, 0)
     rw [hterminal, hmarked, doubleSphereCylinderMetric_scalar_native] at hh
@@ -93,7 +93,7 @@ theorem backwardCylinderLimit_eventually_strongNeck_with_map
   have hepsone : eps < 1 := hsmall.trans (by norm_num)
   have htmetric : ∀ theta : ℝ, ∀ ht : theta ∈ Icc (1 : ℝ) 3,
       DifferentialGeometry.Diffeomorph.pullbackMetricCross (h (1 - theta)) e =
-        scalarOneShrinkingCylinderMetric (1 - theta)
+        Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric (1 - theta)
           (sub_lt_self 1 (lt_of_lt_of_le zero_lt_one ht.1)) :=
     fun theta ht => hemetric _ (sub_nonpos.mpr ht.1)
   filter_upwards [backwardCylinderLimit_eventually_strongNeckWitness F tau htau q Phi C

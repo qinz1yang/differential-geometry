@@ -49,12 +49,12 @@ theorem exists_oriented_compact_end_sides
     · intro x hx
       rw [W.reflect_embedding]
       apply hp
-      rw [spatialNeckReflection_val]
+      rw [Geometry.Neck.spatialNeckReflection_val]
       exact neg_pos.mpr hx
     · intro x hx
       rw [W.reflect_embedding]
       apply hn
-      rw [spatialNeckReflection_val]
+      rw [Geometry.Neck.spatialNeckReflection_val]
       exact neg_neg_of_pos hx
 
 omit [T2Space (TangentBundle I N)] in
@@ -87,12 +87,12 @@ theorem exists_oriented_compact_end_sides_of_homotopic_disjoint
     · intro x hx
       rw [W.reflect_embedding]
       apply hp
-      rw [spatialNeckReflection_val]
+      rw [Geometry.Neck.spatialNeckReflection_val]
       exact neg_pos.mpr hx
     · intro x hx
       rw [W.reflect_embedding]
       apply hn
-      rw [spatialNeckReflection_val]
+      rw [Geometry.Neck.spatialNeckReflection_val]
       exact neg_neg_of_pos hx
 
 end SpatialNeckWitness

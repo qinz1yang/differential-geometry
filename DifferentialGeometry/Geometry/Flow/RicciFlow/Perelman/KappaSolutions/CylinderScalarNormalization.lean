@@ -62,8 +62,8 @@ theorem metricScalarAt_roundCylinder_of_inner_eq
   ring
 
 theorem doubleSphereCylinderMetric_scalar (p : SpatialNeckCylinder) :
-    metricScalarAt (I := SpatialNeckCylinderModel) doubleSphereCylinderMetric p = 1 := by
-  have h := metricScalarAt_roundCylinder_of_inner_eq doubleSphereCylinderMetric 2
+    metricScalarAt (I := SpatialNeckCylinderModel) Metric.Cylinder.doubleSphereCylinderMetric p = 1 := by
+  have h := metricScalarAt_roundCylinder_of_inner_eq Metric.Cylinder.doubleSphereCylinderMetric 2
     (by norm_num) DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner p
   norm_num at h ⊢
   exact h
@@ -134,7 +134,7 @@ theorem exists_marked_normalized_cylinder
     (p : M) (hscalar : metricScalarAt (I := I) (g 0) p = 1) :
     ∃ (yStar : SphereTwo) (e : Cylinder ≃ₘ⟮CylinderI, I⟯ M),
       e (yStar, 0) = p ∧
-      Diffeomorph.pullbackMetricCross (g 0) e = doubleSphereCylinderMetric ∧
+      Diffeomorph.pullbackMetricCross (g 0) e = Metric.Cylinder.doubleSphereCylinderMetric ∧
       ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
         (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
         (g t).inner (e (x, s)) (mfderiv CylinderI I e (x, s) (v, a))

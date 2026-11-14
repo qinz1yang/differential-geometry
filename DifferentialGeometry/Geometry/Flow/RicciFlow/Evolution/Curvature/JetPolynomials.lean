@@ -21,7 +21,7 @@ abbrev CurvatureJetPolynomialVariable (n N : ℕ) :=
 
 theorem polynomialCoefficientBound_nonneg {σ : Type*} [Fintype σ]
     (P : MvPolynomial σ ℝ) {C : σ → ℝ} (hC : ∀ i, 0 ≤ C i) :
-    0 ≤ polynomialCoefficientBound P C := by
+    0 ≤ Analysis.Calculus.polynomialCoefficientBound P C := by
   exact Finset.sum_nonneg fun d _ => mul_nonneg (abs_nonneg _)
     (Finset.prod_nonneg fun i _ => pow_nonneg (hC i) _)
 

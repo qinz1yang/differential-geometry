@@ -97,7 +97,7 @@ theorem tensor0SFamilyContinuousOn_metricRm04
         (fun p : ℝ × E =>
           chartRiemannTensor (I := 𝓘(ℝ, E)) (g p.1) x₀ i j k l p.2)
         (K ×ˢ interior (extChartAt 𝓘(ℝ, E) x₀).target) :=
-    (DifferentialGeometry.RicciFlow.chartRiemann_contDiffOn
+    (Curvature.chartRiemann_contDiffOn
       (I := 𝓘(ℝ, E)) (M := E) g K hK hgram x₀ i j k l).continuousOn
   have hincl : ContinuousOn
       (fun q : {t : ℝ // t ∈ K} × E =>

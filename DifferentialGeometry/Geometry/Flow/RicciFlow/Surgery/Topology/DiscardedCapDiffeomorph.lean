@@ -101,7 +101,7 @@ theorem exists_discardedDesc_diffeomorph_of_collar_profiles
     (hprofileCore : ∀ b q (hq : 0 ≤ q.2.val), profile b q = fCore
       ⟨G.coreCollar b.1 ((H.event i).transition.trace.capping.attaching b.1 q.1,
           ⟨q.2.val, hq, q.2.property.2.trans_le (hwidth b)⟩),
-        G.coreCollar_not_mem_retainedCore_of_capDiscarded b.1 b.2 sphereNorth _⟩)
+        G.coreCollar_not_mem_retainedCore_of_capDiscarded b.1 b.2 Topology.SphericalCapping.sphereNorth _⟩)
     (hprofileCap : ∀ b q (hq : q.2.val ≤ 0), profile b q = fCap b (capSide b ⟨q, hq⟩)) :
     ∃ e : Diffeomorph ThreeModel ThreeModel (H.event i).discarded.Carrier Y ∞,
       (e : (H.event i).discarded.Carrier → Y) =

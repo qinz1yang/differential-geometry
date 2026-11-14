@@ -189,8 +189,8 @@ theorem standardNeckCutCap_one_retained_side :
           standardNeckCutCap.retainedCore) := by
   constructor
   · intro h
-    exact absurd (h sphereNorth)
-      (standardNeckCutCap_coreBoundarySphere_true_not_mem_retainedCore sphereNorth)
+    exact absurd (h Topology.SphericalCapping.sphereNorth)
+      (standardNeckCutCap_coreBoundarySphere_true_not_mem_retainedCore Topology.SphericalCapping.sphereNorth)
   · intro h
     exact absurd (fun z =>
       standardNeckCutCap_coreBoundarySphere_false_mem_retainedCore z) h

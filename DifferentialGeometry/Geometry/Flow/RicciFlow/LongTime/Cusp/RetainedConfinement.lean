@@ -114,7 +114,7 @@ theorem range_subset_of_retained_bands (M : PrescribedCuspMeridianTop cores) {s 
     hv hN hZ hcl hdz hR
     (diskTrace_not_mem_of_weakTrace htr fun θ =>
       transported_not_mem_closure_of_scalar_nonneg M hs hneg hS θ)
-    (radius_bound_scale c hc _ hg (by norm_num))
+    (Metric.radius_bound_scale c hc _ hg (by norm_num))
 
 theorem exists_retained_confinement (M : PrescribedCuspMeridianTop cores) (N : ℕ)
     (i : Fin (F.observation.history N).eventCount) {p : CutoffParameters}

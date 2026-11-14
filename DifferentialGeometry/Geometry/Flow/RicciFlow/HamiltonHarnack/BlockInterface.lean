@@ -130,7 +130,7 @@ theorem hamilton_trace_from_quadratic_nonneg
     (hRLast : ∀ a b c d, R a b c d = -R a b d c)
     (hRPair : ∀ a b c d, R a b c d = R c d a b) :
     0 ≤ (∑ a, M a a) + ∑ a, dR a * v a +
-      ∑ a, ∑ b, hamiltonRicciContraction R a b * v a * v b := by
+      ∑ a, ∑ b, Tensor.Contraction.ricciContraction R a b * v a * v b := by
   classical
   apply hamilton_trace_from_block_nonneg R P M v dR
   · intro r
@@ -431,7 +431,7 @@ theorem hamilton_trace_from_shifted_quadratic_nonneg
     (hRLast : ∀ a b c d, R a b c d = -R a b d c)
     (hRPair : ∀ a b c d, R a b c d = R c d a b) :
     0 ≤ (∑ a, M a a) + ∑ a, dR a * v a +
-      ∑ a, ∑ b, hamiltonRicciContraction R a b * v a * v b := by
+      ∑ a, ∑ b, Tensor.Contraction.ricciContraction R a b * v a * v b := by
   apply hamilton_trace_from_quadratic_nonneg R P M v dR
   · intro U W
     rw [← hamiltonBlockQuadratic_eq_hamiltonQuadraticForm
@@ -462,7 +462,7 @@ theorem hamilton_trace_from_shifted
     (hRLast : ∀ a b c d, R a b c d = -R a b d c)
     (hRPair : ∀ a b c d, R a b c d = R c d a b) :
     0 ≤ (∑ a, M a a) + ∑ a, dR a * v a +
-      ∑ a, ∑ b, hamiltonRicciContraction R a b * v a * v b := by
+      ∑ a, ∑ b, Tensor.Contraction.ricciContraction R a b * v a * v b := by
   apply hamilton_trace_from_shifted_quadratic_nonneg t R P M Ric v dR
   · intro α hα U W
     exact hshift α hα U W

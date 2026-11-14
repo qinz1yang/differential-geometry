@@ -94,7 +94,7 @@ theorem cylinder_trivFromE (p x : SpatialNeckCylinder)
 
 theorem shrinkingCylinder_chartGramBilin (s : ℝ) (hs : s < 1)
     (p x : SpatialNeckCylinder) (hx : x.1 ∈ (chartAt CylinderChartMetric.SphereModel p.1).source) :
-    chartGramBilin (scalarOneShrinkingCylinderMetric s hs) p x =
+    chartGramBilin (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p x =
       lineProductMetricForm
         (chartGramBilin (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) p.1 x.1)
         (2 * (1 - s)) := by
@@ -103,7 +103,7 @@ theorem shrinkingCylinder_chartGramBilin (s : ℝ) (hs : s < 1)
   apply ContinuousLinearMap.ext
   intro w
   calc
-    _ = (scalarOneShrinkingCylinderMetric s hs).inner x
+    _ = (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).inner x
         (trivFromE (I := SpatialNeckCylinderModel) p x v)
         (trivFromE (I := SpatialNeckCylinderModel) p x w) := by
       simp only [chartGramBilin_eq_innerJinv, modelInnerAt_apply, chartJinv_apply,
@@ -113,7 +113,7 @@ theorem shrinkingCylinder_chartGramBilin (s : ℝ) (hs : s < 1)
           (trivFromE (I := 𝓡 2) p.1 x.1 v.1) (trivFromE (I := 𝓡 2) p.1 x.1 w.1) +
         v.2 * w.2 := by
       rw [cylinder_trivFromE p x hx v, cylinder_trivFromE p x hx w]
-      exact scalarOneShrinkingCylinderMetric_inner s hs x.1 x.2 _ _ v.2 w.2
+      exact Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner s hs x.1 x.2 _ _ v.2 w.2
     _ = _ := by
       simp only [lineProductMetricForm_apply, chartGramBilin_eq_innerJinv,
         modelInnerAt_apply, chartJinv_apply, ContinuousLinearEquiv.symm_apply_apply]
@@ -121,7 +121,7 @@ theorem shrinkingCylinder_chartGramBilin (s : ℝ) (hs : s < 1)
 theorem shrinkingCylinder_chartGramBilin_in_coordinates (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderChartMetric.CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) :
-    chartGramBilin (scalarOneShrinkingCylinderMetric s hs) p
+    chartGramBilin (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p
         ((extChartAt SpatialNeckCylinderModel p).symm y) =
       lineProductMetricForm
         (chartGramBilin (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
@@ -141,7 +141,7 @@ theorem shrinkingCylinder_chartGramBilin_in_coordinates (s : ℝ) (hs : s < 1)
 theorem shrinkingCylinder_chartGramBilin_hasFDerivAt (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderChartMetric.CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) :
-    HasFDerivAt (fun u => chartGramBilin (scalarOneShrinkingCylinderMetric s hs) p
+    HasFDerivAt (fun u => chartGramBilin (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p
         ((extChartAt SpatialNeckCylinderModel p).symm u))
       (lineProductMetricDerivative
         (fderiv ℝ (fun u => chartGramBilin
@@ -162,7 +162,7 @@ theorem shrinkingCylinder_chartGramBilin_hasFDerivAt (s : ℝ) (hs : s < 1)
 theorem shrinkingCylinder_chartGramBilin_fderiv (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderChartMetric.CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) :
-    fderiv ℝ (fun u => chartGramBilin (scalarOneShrinkingCylinderMetric s hs) p
+    fderiv ℝ (fun u => chartGramBilin (Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs) p
         ((extChartAt SpatialNeckCylinderModel p).symm u)) y =
       lineProductMetricDerivative
         (fderiv ℝ (fun u => chartGramBilin

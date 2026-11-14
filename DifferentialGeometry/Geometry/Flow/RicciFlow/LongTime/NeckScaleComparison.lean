@@ -71,8 +71,8 @@ theorem exists_scale_match :
       rw [scaleMetric_inner, hslab z V W, hsv])
     (fun z hz => (B.band_cyl (G₂.two_le_order α) hδ v ⟨hvhalf, hv0.le⟩ z hz).1)
     (fun z hz => (B.band_cyl (G₂.two_le_order α) hδ v ⟨hvhalf, hv0.le⟩ z hz).2)
-  have hheight : chartHeight (B.stageChart nx hnx hn) (B.stageChart nx hnx hn w) =
-      w.1.2 := chartHeight_chart (B.stageChart_smooth nx hnx hn).isEmbedding.injective w
+  have hheight : Geometry.Neck.chartHeight (B.stageChart nx hnx hn) (B.stageChart nx hnx hn w) =
+      w.1.2 := Geometry.Neck.chartHeight_chart (B.stageChart_smooth nx hnx hn).isEmbedding.injective w
   have hR := hband.1 _ ⟨w, rfl⟩ (by rw [hheight]; exact abs_le.mp hw)
   rw [DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric, inv_inv] at hR
   have hgs : gs = (H.event e₁).outputMetric := by

@@ -27,10 +27,10 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 set_option backward.isDefEq.respectTransparency false in
 theorem scalarOneShrinkingCylinderMetric_zero_eq_roundShrinker :
-    scalarOneShrinkingCylinderMetric 0 (by norm_num) = roundThreeCylinderShrinkerMetric := by
+    Metric.Cylinder.scalarOneShrinkingCylinderMetric 0 (by norm_num) = roundThreeCylinderShrinkerMetric := by
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y, z⟩ ⟨v, a⟩ ⟨w, b⟩
-  rw [scalarOneShrinkingCylinderMetric_inner]
+  rw [Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner]
   simp [roundThreeCylinderShrinkerMetric, roundTwoSphereShrinkerMetric,
     roundSphereShrinkerMetric, SmoothRiemannianMetric.prod_inner,
     scaleMetric_inner, euclideanMetric_inner, mul_comm]
@@ -39,7 +39,7 @@ theorem normalizedShrinkerMass_eq_of_ordinary_cylinder
     (P : PointedRiemannianManifold (𝓡 3)) (g : SmoothRiemannianMetric (𝓡 3) P.M)
     (f : C^∞⟮(𝓡 3), P.M; ℝ⟯)
     (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, (𝓡 3)⟯ P.M)
-    (hmetric : Diffeomorph.pullbackMetricCross g d = scalarOneShrinkingCylinderMetric 0 (by norm_num))
+    (hmetric : Diffeomorph.pullbackMetricCross g d = Metric.Cylinder.scalarOneShrinkingCylinderMetric 0 (by norm_num))
     (hpotential : ∀ z : SpatialNeckCylinder, f (d z) = 1 + z.2 ^ 2 / 4) :
     normalizedShrinkerMass g f = ENNReal.ofReal (2 * Real.exp (-1)) := by
   rw [normalizedShrinkerMass_pullbackMetricCross (M := P.M) (N := SpatialNeckCylinder)
@@ -55,7 +55,7 @@ theorem one_half_lt_asymptoticReducedVolume_of_ordinary_cylinder
     (P : PointedRiemannianManifold (𝓡 3)) (g : SmoothRiemannianMetric (𝓡 3) P.M)
     (f : C^∞⟮(𝓡 3), P.M; ℝ⟯)
     (d : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, (𝓡 3)⟯ P.M)
-    (hmetric : Diffeomorph.pullbackMetricCross g d = scalarOneShrinkingCylinderMetric 0 (by norm_num))
+    (hmetric : Diffeomorph.pullbackMetricCross g d = Metric.Cylinder.scalarOneShrinkingCylinderMetric 0 (by norm_num))
     (hpotential : ∀ z : SpatialNeckCylinder, f (d z) = 1 + z.2 ^ 2 / 4)
     (hmass : normalizedShrinkerMass g f = asymptoticReducedVolume S b p) :
     (1 / 2 : ℝ≥0∞) < asymptoticReducedVolume S b p := by

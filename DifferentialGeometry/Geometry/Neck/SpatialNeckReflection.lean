@@ -22,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 def neckReflectionMap (epsilon : ℝ) (x : spatialNeckBuffer epsilon) :
     spatialNeckBuffer epsilon :=
-  ⟨cylinderAxialScale (-1) (by norm_num) x.val, by
+  ⟨Metric.Cylinder.cylinderAxialScale (-1) (by norm_num) x.val, by
     obtain ⟨hlo, hhi⟩ := x.property
     change -epsilon⁻¹ - 1 < -1 * x.val.2 ∧ -1 * x.val.2 < epsilon⁻¹ + 1
     constructor <;> linarith⟩
@@ -38,7 +38,7 @@ theorem neckReflectionMap_smooth (epsilon : ℝ) :
     ContMDiff SpatialNeckCylinderModel SpatialNeckCylinderModel ∞
       (neckReflectionMap epsilon) := by
   apply (ContMDiff.subtypeVal_comp_iff (spatialNeckBuffer epsilon) _).mp
-  exact (cylinderAxialScale (-1) (by norm_num)).contMDiff.comp
+  exact (Metric.Cylinder.cylinderAxialScale (-1) (by norm_num)).contMDiff.comp
     (contMDiff_subtype_val (I := SpatialNeckCylinderModel))
 
 def spatialNeckReflection (epsilon : ℝ) :
@@ -97,7 +97,7 @@ theorem spatialNeckReflection_mfderiv (epsilon : ℝ) (x : spatialNeckBuffer eps
     mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel
       (spatialNeckReflection epsilon) x V = (V.1, -V.2) := by
   let ρ := spatialNeckReflection epsilon
-  let ψ := cylinderAxialScale (-1) (by norm_num)
+  let ψ := Metric.Cylinder.cylinderAxialScale (-1) (by norm_num)
   have hv : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel
       (Subtype.val : spatialNeckBuffer epsilon → SpatialNeckCylinder) x :=
     (contMDiff_subtype_val (I := SpatialNeckCylinderModel) (n := ∞)).mdifferentiableAt (by decide)
@@ -118,7 +118,7 @@ theorem spatialNeckReflection_mfderiv (epsilon : ℝ) (x : spatialNeckBuffer eps
     hchain
   change mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel ψ x.val V =
     mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel ρ x V at hvalue
-  have hscale := cylinderAxialScale_mfderiv (-1) (by norm_num) x.val V
+  have hscale := Metric.Cylinder.cylinderAxialScale_mfderiv (-1) (by norm_num) x.val V
   change (mfderiv SpatialNeckCylinderModel SpatialNeckCylinderModel ψ x.val V :
     EuclideanSpace ℝ (Fin 2) × ℝ) = (V.1, -1 * V.2) at hscale
   simp only [neg_one_mul] at hscale

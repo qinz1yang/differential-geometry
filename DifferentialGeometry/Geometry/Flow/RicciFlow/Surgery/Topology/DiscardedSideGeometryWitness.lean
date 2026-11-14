@@ -115,8 +115,8 @@ noncomputable def smoothCutCapTransitionOfDiscarded (D : OrientedThreeStage.{u})
     SmoothCutCapTransition (discardedOnlyStage D) emptyStageULift D
       (discardedOnlyStage D) := by
   letI : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-  letI : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := threeBallChartedSpace
-  letI : IsManifold (𝓡∂ 3) ∞ Manifold.ThreeBall := threeBall_isManifold
+  letI : ChartedSpace (EuclideanHalfSpace 3) Manifold.ThreeBall := ThreeManifold.Surgery.threeBallChartedSpace
+  letI : IsManifold (𝓡∂ 3) ∞ Manifold.ThreeBall := ThreeManifold.Surgery.threeBall_isManifold
   letI : ChartedSpace (EuclideanHalfSpace 3) (discardedOnlyTrace D hd).tubes.core :=
     subsetChartedSpace (discardedOnlyTrace D hd).tubes.core (isOpen_discardedOnlyTrace_core D hd)
   letI : IsManifold (𝓡∂ 3) ∞ (discardedOnlyTrace D hd).tubes.core :=
@@ -134,10 +134,10 @@ noncomputable def smoothCutCapTransitionOfDiscarded (D : OrientedThreeStage.{u})
       core_boundary := ?_
       core_inclusion_smooth := subset_inclusion_isSmoothEmbedding
         (discardedOnlyTrace D hd).tubes.core (isOpen_discardedOnlyTrace_core D hd)
-      ballCharts := threeBallChartedSpace
-      ballSmooth := threeBall_isManifold
-      ball_induced := isSmoothEmbedding_threeBall_inclusion
-      ball_boundary := threeBall_boundary_eq_sphere
+      ballCharts := ThreeManifold.Surgery.threeBallChartedSpace
+      ballSmooth := ThreeManifold.Surgery.threeBall_isManifold
+      ball_induced := ThreeManifold.Surgery.isSmoothEmbedding_threeBall_inclusion
+      ball_boundary := ThreeManifold.Surgery.threeBall_boundary_eq_sphere
       cap_smooth := fun b => ((discardedOnlyTrace_boundary_isEmpty D hd).false b).elim
       attaching := fun b => ((discardedOnlyTrace_boundary_isEmpty D hd).false b).elim
       attaching_eq := fun b => ((discardedOnlyTrace_boundary_isEmpty D hd).false b).elim

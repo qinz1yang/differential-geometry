@@ -26,8 +26,8 @@ theorem shrinkingCylinder_open_connectionDifference_eq_zero
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (U : TopologicalSpace.Opens SpatialNeckCylinder) :
     DifferentialGeometry.RicciFlow.DeTurck.connectionDifference
-      ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
-      ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U) = 0 := by
+      ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
+      ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).restrictOpen U) = 0 := by
   classical
   funext x
   apply ContinuousLinearMap.ext
@@ -40,13 +40,13 @@ theorem shrinkingCylinder_open_connectionDifference_eq_zero
     (V := (TangentSpace SpatialNeckCylinderModel : SpatialNeckCylinder → Type _))
     (x : SpatialNeckCylinder) w
   have hdiff := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
-    ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
-    ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
+    ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
+    ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
     (mdiffAt_restrictOpen_section U sigma x) v
   have heq :
-      metricCov ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
+      metricCov ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
         (restrictOpenTangentField U (fun y => sigma y)) x v =
-      metricCov ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
+      metricCov ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
         (restrictOpenTangentField U (fun y => sigma y)) x v := by
     rw [metricCov_restrictOpen_globalSection, metricCov_restrictOpen_globalSection]
     exact shrinkingCylinder_leviCivita_apply_eq s t hs ht _ _
@@ -60,30 +60,30 @@ theorem shrinkingCylinder_open_leviCivita_apply_eq
     (sigma : (y : U) → TangentSpace SpatialNeckCylinderModel y)
     (hsigma : MDifferentiableAt SpatialNeckCylinderModel SpatialNeckCylinderModel.tangent
       (T% sigma) x) (v : TangentSpace SpatialNeckCylinderModel x) :
-    leviCivitaConnection ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
+    leviCivitaConnection ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
         sigma x v =
-      leviCivitaConnection ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
+      leviCivitaConnection ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
         sigma x v := by
   have hz := congrArg (fun D => D x (sigma x) v)
     (shrinkingCylinder_open_connectionDifference_eq_zero s t hs ht U)
   simp only [Pi.zero_apply, zero_apply] at hz
   have hdiff := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
-    ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
-    ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U) hsigma v
+    ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
+    ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).restrictOpen U) hsigma v
   exact sub_eq_zero.mp (hdiff.symm.trans hz)
 
 theorem shrinkingCylinder_open_connectionEndomorphism_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (U : TopologicalSpace.Opens SpatialNeckCylinder) (p : U) (y : CylinderOpenCovariantJets.CylinderModel) :
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
-      (leviCivitaConnection ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)) p y =
+      (leviCivitaConnection ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).restrictOpen U)) p y =
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
-      (leviCivitaConnection ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)) p y := by
+      (leviCivitaConnection ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).restrictOpen U)) p y := by
   classical
   let Cs := leviCivitaConnection
-    ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
+    ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
   let Ct := leviCivitaConnection
-    ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
+    ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
   change DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL Cs p y =
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL Ct p y
   apply ContinuousLinearMap.ext
@@ -108,8 +108,8 @@ theorem shrinkingCylinder_open_metricCovDerivStep_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (U : TopologicalSpace.Opens SpatialNeckCylinder) (a : ℕ)
     (A : Tensor0SField (I := SpatialNeckCylinderModel) (M := U) (n := ∞) (a + 2)) :
-    metricCovDerivStep ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U) a A =
-      metricCovDerivStep ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U) a A := by
+    metricCovDerivStep ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).restrictOpen U) a A =
+      metricCovDerivStep ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).restrictOpen U) a A := by
   apply ContMDiffSection.ext
   intro x
   rw [metricCovDerivStep_apply, metricCovDerivStep_apply]
@@ -120,15 +120,15 @@ theorem shrinkingCylinder_open_tensor02CovDeriv_eq
     (s t : ℝ) (hs : s < 1) (ht : t < 1)
     (U : TopologicalSpace.Opens SpatialNeckCylinder)
     (A : Tensor0SField (I := SpatialNeckCylinderModel) (M := U) (n := ∞) 2) (a : ℕ) :
-    tensor02CovDeriv A ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U) a =
-      tensor02CovDeriv A ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U) a := by
+    tensor02CovDeriv A ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).restrictOpen U) a =
+      tensor02CovDeriv A ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).restrictOpen U) a := by
   have hstep :
       (fun (b : ℕ) (B : Tensor0SField (I := SpatialNeckCylinderModel)
         (M := U) (n := ∞) (b + 2)) =>
-          metricCovDerivStep ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U) b B) =
+          metricCovDerivStep ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).restrictOpen U) b B) =
       (fun (b : ℕ) (B : Tensor0SField (I := SpatialNeckCylinderModel)
         (M := U) (n := ∞) (b + 2)) =>
-          metricCovDerivStep ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U) b B) := by
+          metricCovDerivStep ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).restrictOpen U) b B) := by
     funext b B
     exact shrinkingCylinder_open_metricCovDerivStep_eq s t hs ht U b B
   unfold tensor02CovDeriv
@@ -139,8 +139,8 @@ theorem shrinkingCylinder_open_tensor02CovDerivNormWith_eq
     (U : TopologicalSpace.Opens SpatialNeckCylinder)
     (A : Tensor0SField (I := SpatialNeckCylinderModel) (M := U) (n := ∞) 2) (a : ℕ)
     (gNorm : SmoothRiemannianMetric SpatialNeckCylinderModel U) (x : U) :
-    tensor02CovDerivNormWith a A ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U) gNorm x =
-      tensor02CovDerivNormWith a A ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U) gNorm x := by
+    tensor02CovDerivNormWith a A ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s hs).restrictOpen U) gNorm x =
+      tensor02CovDerivNormWith a A ((Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric t ht).restrictOpen U) gNorm x := by
   rw [tensor02CovDerivNormWith, tensor02CovDerivNormWith,
     shrinkingCylinder_open_tensor02CovDeriv_eq s t hs ht U]
 

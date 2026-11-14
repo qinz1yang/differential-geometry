@@ -26,12 +26,12 @@ universe u uE uH
 
 def strongNeckBackgroundMetric (epsilon s : ℝ) :
     SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon) :=
-  (scalarOneShrinkingCylinderMetric (min s 0)
+  (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric (min s 0)
     ((min_le_right s 0).trans_lt (by norm_num))).restrictOpen (spatialNeckBuffer epsilon)
 
 theorem strongNeckBackgroundMetric_of_nonpos (epsilon s : ℝ) (hs : s ≤ 0) :
     strongNeckBackgroundMetric epsilon s =
-      (scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num))).restrictOpen
+      (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt (by norm_num))).restrictOpen
         (spatialNeckBuffer epsilon) := by
   simp only [strongNeckBackgroundMetric, min_eq_left hs]
 

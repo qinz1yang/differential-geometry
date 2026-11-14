@@ -463,7 +463,7 @@ theorem hasFDerivAt_standardNeckCapPointAmbient (side : Bool) :
     simpa [Function.comp_def] using h
   rwa [← standardNeckCapPointAmbient_eq_stereo] at hcomp
 
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
+attribute [local instance] Topology.ThreeManifold.Surgery.threeBallChartedSpace Topology.ThreeManifold.Surgery.threeBall_isManifold
 
 theorem contMDiff_standardNeckCapPointAmbient (side : Bool) :
     ContMDiff 𝓘(ℝ, ChartE3) 𝓘(ℝ, ChartE4) ∞ (standardNeckCapPointAmbient side) := by
@@ -543,7 +543,7 @@ theorem standardNeckCapAmbient_eq (side : Bool) :
 theorem contMDiff_standardNeckCapAmbient (side : Bool) :
     ContMDiff (𝓡∂ 3) 𝓘(ℝ, ChartE4) ∞ (standardNeckCapAmbient side) :=
   (contMDiff_standardNeckCapPointAmbient side).comp
-    isSmoothEmbedding_threeBall_inclusion.contMDiff
+    Topology.ThreeManifold.Surgery.isSmoothEmbedding_threeBall_inclusion.contMDiff
 
 theorem contMDiff_standardNeckCapFun (side : Bool) :
     ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (standardNeckCapFun side) := by
@@ -596,7 +596,7 @@ theorem mfderiv_standardNeckCapPointAmbient (side : Bool) :
 
 theorem mdifferentiableAt_threeBall_val :
     MDifferentiableAt (𝓡∂ 3) (𝓘(ℝ, ChartE3)) (Subtype.val : Topology.Manifold.ThreeBall → ChartE3) 0 :=
-  isSmoothEmbedding_threeBall_inclusion.contMDiff.contMDiffAt.mdifferentiableAt (by norm_num)
+  Topology.ThreeManifold.Surgery.isSmoothEmbedding_threeBall_inclusion.contMDiff.contMDiffAt.mdifferentiableAt (by norm_num)
 
 theorem hasMFDerivAt_standardNeckCapPointAmbient_zero (side : Bool) :
     HasMFDerivAt 𝓘(ℝ, ChartE3) 𝓘(ℝ, ChartE4) (standardNeckCapPointAmbient side) 0

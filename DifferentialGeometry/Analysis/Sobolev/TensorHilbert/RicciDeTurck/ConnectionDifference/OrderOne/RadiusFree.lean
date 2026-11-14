@@ -72,13 +72,13 @@ theorem linearizedRicciConnectionDifferenceOrderOneKernel_expansion (g₀ g₁ :
         + reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
             (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotSwapOneTwo
               (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInputSlotCycleZeroOneTwo
-        + rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotDoubleTransposition
+        + rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 Analysis.Spectral.ricciQuadraticPermutationSwapBlocks
             (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)
         + reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotCycleZeroOneThreeTwo
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo
               (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInputSlotSwapZeroOne
         + reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotCycleZeroOneTwo
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo
               (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) kernelInputSlotCycleZeroOneTwo) := by
   rw [kernelField_eq_neg_term_combination (I := I) (M := M) g₀ g₁]
   simp only [permAppEqRs, kernelInputSlotSwapZeroOne, kernelInputSlotCycleZeroOneTwo]
@@ -158,7 +158,7 @@ theorem insertAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {�
   rw [DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 4
     (slotExtend (I := I) (M := M) g₀ 2 3
       (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)))
-    connectionDifferenceContrInsertionReindexPerm l x]
+    Geometry.Connection.connectionDifferenceLowOrderPermutation l x]
   refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 2 3
     (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)) l x) ?_
   refine le_trans (mul_le_mul_of_nonneg_left
@@ -208,13 +208,13 @@ theorem ricciKerAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) 
     reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
       (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotSwapOneTwo O) kernelInputSlotCycleZeroOneTwo with hA1_def
   set A2 : SmoothCcTensor g₀ 3 4 :=
-    rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotDoubleTransposition O with hA2_def
+    rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 Analysis.Spectral.ricciQuadraticPermutationSwapBlocks O with hA2_def
   set A3 : SmoothCcTensor g₀ 3 4 :=
     reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotCycleZeroOneThreeTwo O) kernelInputSlotSwapZeroOne with hA3_def
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneThreeTwo O) kernelInputSlotSwapZeroOne with hA3_def
   set A4 : SmoothCcTensor g₀ 3 4 :=
     reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 4
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 kernelOutputSlotCycleZeroOneTwo O) kernelInputSlotCycleZeroOneTwo with hA4_def
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 Analysis.Spectral.ricciQuadraticPermutationCycleZeroOneTwo O) kernelInputSlotCycleZeroOneTwo with hA4_def
   set F : SmoothCcTensor g₀ 3 4 → ℝ := fun X =>
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + l) x
       ((iteratedCovGrad (I := I) g₀ 3 4 l X).toSection x) with hF_def
@@ -235,7 +235,7 @@ theorem ricciKerAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) 
     exact riemannianFiberNormSqTermEq (I := I) (M := M) g₀ g₁ σ l x
   have h0 : F A0 = F O := harm _ _
   have h1 : F A1 = F O := harm _ _
-  have h2 : F A2 = F O := riemannianFiberNormSqTermEq (I := I) (M := M) g₀ g₁ kernelOutputSlotDoubleTransposition l x
+  have h2 : F A2 = F O := riemannianFiberNormSqTermEq (I := I) (M := M) g₀ g₁ Analysis.Spectral.ricciQuadraticPermutationSwapBlocks l x
   have h3 : F A3 = F O := harm _ _
   have h4 : F A4 = F O := harm _ _
   have hOnn : 0 ≤ F O := hFnn O

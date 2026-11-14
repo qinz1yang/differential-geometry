@@ -51,12 +51,12 @@ theorem cap_retained_or_discarded (E : CutCapTopology M Q D N) (b : E.tubes.Boun
   have hpc : IsPreconnected
       (Set.range fun y : Topology.Manifold.ThreeBall => E.presentation (E.capping.cap b y)) :=
     isPreconnected_range (E.presentation.continuous.comp (E.capping.cap b).continuous)
-  have hbase : E.presentation (E.capping.cap b threeBallNorth) ∈
+  have hbase : E.presentation (E.capping.cap b Topology.SphericalCapping.threeBallNorth) ∈
       Set.range fun y : Topology.Manifold.ThreeBall => E.presentation (E.capping.cap b y) :=
-    ⟨threeBallNorth, rfl⟩
+    ⟨Topology.SphericalCapping.threeBallNorth, rfl⟩
   have hsame : ∀ y : Topology.Manifold.ThreeBall,
       E.presentation (E.capping.cap b y) ∈
-        connectedComponent (E.presentation (E.capping.cap b threeBallNorth)) :=
+        connectedComponent (E.presentation (E.capping.cap b Topology.SphericalCapping.threeBallNorth)) :=
     fun y => hpc.subset_connectedComponent hbase ⟨y, rfl⟩
   have hsum : ∀ x : Q ⊕ D, x ∈ Set.range (Sum.inl : Q → Q ⊕ D) ∨
       x ∈ Set.range (Sum.inr : D → Q ⊕ D) := by
@@ -64,13 +64,13 @@ theorem cap_retained_or_discarded (E : CutCapTopology M Q D N) (b : E.tubes.Boun
     cases x with
     | inl q => exact Or.inl ⟨q, rfl⟩
     | inr d => exact Or.inr ⟨d, rfl⟩
-  by_cases h : E.presentation (E.capping.cap b threeBallNorth) ∈
+  by_cases h : E.presentation (E.capping.cap b Topology.SphericalCapping.threeBallNorth) ∈
       Set.range (Sum.inl : Q → Q ⊕ D)
   · left
     intro y
     exact isClopen_range_inl.connectedComponent_subset h (hsame y)
   · right
-    rcases hsum (E.presentation (E.capping.cap b threeBallNorth)) with h' | h'
+    rcases hsum (E.presentation (E.capping.cap b Topology.SphericalCapping.threeBallNorth)) with h' | h'
     · exact absurd h' h
     · intro y
       exact isClopen_range_inr.connectedComponent_subset h' (hsame y)
@@ -79,8 +79,8 @@ theorem capDiscarded_iff_not_capRetained (E : CutCapTopology M Q D N) (b : E.tub
     E.capDiscarded b ↔ ¬ E.capRetained b := by
   constructor
   · intro hd hr
-    obtain ⟨d, hd'⟩ := hd (Topology.Manifold.sphereToThreeBall sphereNorth)
-    obtain ⟨q, hq⟩ := hr (Topology.Manifold.sphereToThreeBall sphereNorth)
+    obtain ⟨d, hd'⟩ := hd (Topology.Manifold.sphereToThreeBall Topology.SphericalCapping.sphereNorth)
+    obtain ⟨q, hq⟩ := hr (Topology.Manifold.sphereToThreeBall Topology.SphericalCapping.sphereNorth)
     exact Sum.inr_ne_inl (hd'.trans hq.symm)
   · intro hr
     rcases E.cap_retained_or_discarded b with h | h
@@ -133,7 +133,7 @@ theorem capRetained_iff_coreBoundarySphere_mem_retainedCore (E : CutCapTopology 
   · intro h z
     exact E.capRetained_coreBoundarySphere_mem_retainedCore b h z
   · intro h
-    exact E.capRetained_of_coreBoundarySphere_mem_retainedCore b sphereNorth (h sphereNorth)
+    exact E.capRetained_of_coreBoundarySphere_mem_retainedCore b Topology.SphericalCapping.sphereNorth (h Topology.SphericalCapping.sphereNorth)
 
 end CutCapTopology
 

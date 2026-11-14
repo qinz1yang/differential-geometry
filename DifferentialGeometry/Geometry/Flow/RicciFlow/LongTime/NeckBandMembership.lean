@@ -32,19 +32,19 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem mem_band_of_riemannianEDistOf_lt (g : SmoothRiemannianMetric ThreeModel M)
     {δ : ℝ} {c : neckBuffer δ → M} (hc : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ c)
     {L : ℝ} (hL : L ≤ δ⁻¹) {K : ℝ≥0} (hK : 0 < K)
-    (hdz : ∀ p ∈ Set.range c, |chartHeight c p| ≤ L → ∀ v : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight c) p v) ^ 2 ≤
+    (hdz : ∀ p ∈ Set.range c, |Neck.chartHeight c p| ≤ L → ∀ v : TangentSpace ThreeModel p,
+      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (Neck.chartHeight c) p v) ^ 2 ≤
         (K : ℝ) ^ 2 * g.inner p v v)
     (w₀ : neckBuffer δ) {h₀ : ℝ} (hh₀ : |w₀.1.2| ≤ h₀) (hh₀L : h₀ < L)
     {q : M} (hq : riemannianEDistOf g (c w₀) q < ENNReal.ofReal (L - h₀) / K) :
-    q ∈ Set.range c ∧ |chartHeight c q| < L := by
+    q ∈ Set.range c ∧ |Neck.chartHeight c q| < L := by
   refine DifferentialGeometry.Geometry.mem_range_of_riemannianEDistOf_lt_of_height_bound
-    g (isOpen_range_chart_of_embedding hc) ((contMDiffOn_chartHeight hc).of_le (by norm_num)) ?_ hK hdz
+    g (Neck.isOpen_range_chart_of_embedding hc) ((Neck.contMDiffOn_chartHeight hc).of_le (by norm_num)) ?_ hK hdz
     w₀ ?_ hh₀L hq
   · simpa only [Set.mem_Icc, abs_le] using
       closure_height_set_chart hc (T := Set.Icc (-L) L)
         (fun z hz => (abs_le.mpr hz).trans hL)
-  · simpa only [chartHeight_chart hc.isEmbedding.injective] using hh₀
+  · simpa only [Neck.chartHeight_chart hc.isEmbedding.injective] using hh₀
 
 end Band
 
@@ -113,9 +113,9 @@ theorem mem_backwardNeck_range_of_dist_lt {H : ObservedHistory.{u}}
     change (Real.sqrt 2 / r) ^ 2 = _
     rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), div_eq_mul_inv]
   have hdz : ∀ p ∈ Set.range (B.stageChart nx hnx hn),
-      |chartHeight (B.stageChart nx hnx hn) p| ≤ (G₂.delta α)⁻¹ →
+      |Neck.chartHeight (B.stageChart nx hnx hn) p| ≤ (G₂.delta α)⁻¹ →
       ∀ w : TangentSpace ThreeModel p,
-      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (chartHeight (B.stageChart nx hnx hn)) p w) ^ 2 ≤
+      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (Neck.chartHeight (B.stageChart nx hnx hn)) p w) ^ 2 ≤
         (K : ℝ) ^ 2 * (H.event e₁).outputMetric.inner p w w := by
     intro p hp hZp w
     have h := hband.2 p hp (abs_le.mp hZp) w

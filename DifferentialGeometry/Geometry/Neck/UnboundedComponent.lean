@@ -215,7 +215,7 @@ theorem exists_separated_dist_gt_of_reference_ray [NoncompactSpace N] [ProperSpa
       intro z hz
       rw [W.reflect_embedding]
       apply hpositive
-      rw [spatialNeckReflection_val]
+      rw [Geometry.Neck.spatialNeckReflection_val]
       exact neg_pos.mpr hz
     obtain ⟨D⟩ := side_data_of_oriented W.reflect ρ hρ havoid' U hU hUop hUc hUfr' hnegative'
     have hp' : p ∉ W.reflect.core := by simpa only [W.reflect_core] using hp

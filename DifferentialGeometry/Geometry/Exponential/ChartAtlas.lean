@@ -19,8 +19,7 @@ namespace DifferentialGeometry.Geometry.Riemannian.Exponential
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.RicciFlow.LongTime
-  (contMDiff_scaledExp)
+open DifferentialGeometry.Geometry.Riemannian.Exponential (contMDiff_scaledExp)
 open DifferentialGeometry.Analysis.Calculus (calc_C1_small)
 open DifferentialGeometry.Geometry.Riemannian.Exponential (tanLen tanLen_smul exists_pos_le_finset)
 

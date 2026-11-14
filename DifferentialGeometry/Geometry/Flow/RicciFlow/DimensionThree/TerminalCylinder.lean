@@ -63,7 +63,7 @@ theorem metric_eq_scalarOneShrinkingCylinderMetric_of_terminal_roundCylinderMetr
     (hzero : S.family.metric 0 = Geometry.Metric.roundCylinderMetric
       (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) :
     ∀ t, ∀ ht : t ∈ Icc a 0, S.family.metric t =
-      scalarOneShrinkingCylinderMetric t (ht.2.trans_lt zero_lt_one) := by
+      Metric.Cylinder.scalarOneShrinkingCylinderMetric t (ht.2.trans_lt zero_lt_one) := by
   let _ : SimplyConnectedSpace SpatialNeckCylinder :=
     DifferentialGeometry.Topology.simplyConnectedSpace_sphereTwo_prod_real
   have hcomplete : RiemannianMetricComplete (S.base.metric 0) := by
@@ -111,7 +111,7 @@ theorem metric_eq_shrinkingCylinderMetric_of_terminal_roundCylinderMetric
     S hS ha hcar hreg hR hbound hzero t ht]
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨y,z⟩ ⟨v,c⟩ ⟨w,d⟩
-  erw [scalarOneShrinkingCylinderMetric_inner,
+  erw [Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner,
     DifferentialGeometry.RicciFlow.shrinkingCylinderMetric_inner
       (ht.2.trans_lt zero_lt_one)]
 

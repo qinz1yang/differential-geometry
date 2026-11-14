@@ -39,10 +39,10 @@ theorem spatialRescaledPointedSeq_sectional_nonnegative
       tensor04SectionalNonnegativeCone (I := I) (M := M))
     (x : ℕ → M) (lam : ℕ → ℝ) (hlam : ∀ i, 0 < lam i) (i : ℕ) (y : M) :
     metricRm04At (I := I)
-      ((spatialRescaledPointedSeq g x lam hlam).obj i).metric y ∈
+      ((Toponogov.spatialRescaledPointedSeq g x lam hlam).obj i).metric y ∈
         tensor04SectionalNonnegativeCone (I := I) (M := M) := by
   apply (metricRm04At_mem_tensor04SectionalNonnegativeCone_iff (I := I)
-    ((spatialRescaledPointedSeq g x lam hlam).obj i).metric y).mpr
+    ((Toponogov.spatialRescaledPointedSeq g x lam hlam).obj i).metric y).mpr
   intro v w
   change 0 ≤ metricRm04StandardAt (I := I)
     (scaleMetric (lam i ^ 2) (sq_pos_of_pos (hlam i)) g) y v w w v
@@ -159,8 +159,8 @@ theorem timeZero_surface_product_in_rescaled_metricCompactness
       atTop atTop)
     (hscaled : Tendsto (fun i => lam i *
       (riemannianEDistOf (I := I) g p (x i)).toReal) atTop atTop)
-    (inp : MetricCompactnessAssumptions (I := I) (spatialRescaledPointedSeq g x lam hlam)) :
-    let C := inp.metricCompactness (spatialRescaledPointedSeq_complete g hg x lam hlam)
+    (inp : MetricCompactnessAssumptions (I := I) (Toponogov.spatialRescaledPointedSeq g x lam hlam)) :
+    let C := inp.metricCompactness (Toponogov.spatialRescaledPointedSeq_complete g hg x lam hlam)
       (fun _ => inferInstance)
     let L := C.limit
     let _ : TopologicalSpace L.M := L.topology
@@ -203,12 +203,12 @@ theorem timeZero_surface_product_in_rescaled_metricCompactness
   intro C L instTop instChart instSmooth instT2 instSigma
   let _ : T2Space (TangentBundle I L.M) := L.t2TangentBundle
   let _ : ConnectedSpace L.M := metricCompactness_limit_connected inp
-    (spatialRescaledPointedSeq_complete g hg x lam hlam)
+    (Toponogov.spatialRescaledPointedSeq_complete g hg x lam hlam)
     (fun _ => inferInstance)
   have hLsec : ∀ q : L.M, metricRm04At (I := I) L.metric q ∈
       tensor04SectionalNonnegativeCone (I := I) :=
     sectional_nonnegative_in_metricCompactness inp
-      (spatialRescaledPointedSeq_complete g hg x lam hlam)
+      (Toponogov.spatialRescaledPointedSeq_complete g hg x lam hlam)
       (fun _ => inferInstance)
       (spatialRescaledPointedSeq_sectional_nonnegative g hsec x lam hlam)
   have hLcomplete : RiemannianMetricComplete (I := I) L.metric :=

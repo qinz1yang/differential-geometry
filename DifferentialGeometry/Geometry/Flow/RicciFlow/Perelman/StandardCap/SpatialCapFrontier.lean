@@ -73,11 +73,11 @@ theorem exists_spatial_neck_closed_ball_frontier
         (∀ q : Sphere 2, ∀ t : ℝ, s+t ∈ Ioo (-eps⁻¹) eps⁻¹ →
           (nk.map (q,s+t) ∈ K.carrier ↔ t ≤ 0)) ∧
         (∀ z ∈ K.carrier, riemannianEDistOf StandardCap.metric 0 z ≤ ENNReal.ofReal (r+s)) := by
-  let d := endNeckDatum r eps heps (hepssmall.trans (by norm_num)) hr ⌈eps⁻¹⌉₊ true
+  let d := StandardCap.endNeckDatum r eps heps (hepssmall.trans (by norm_num)) hr ⌈eps⁻¹⌉₊ true
   obtain ⟨nk,hmark,hmap⟩ := d.toNormalizedNeck.exists_spatialNeck le_rfl hepssmall le_rfl
   change SpatialNeck StandardCap.metric eps (r • (spherePoint : ThreeSpace)) at nk
   have hmap' (z : neckBuffer eps) : nk.map z.val = (r+z.val.2) • (z.val.1 : ThreeSpace) := by
-    exact (hmap z).trans (endNeckMap_apply r eps z)
+    exact (hmap z).trans (StandardCap.endNeckMap_apply r eps z)
   have hlevel (q : Sphere 2) (v : ℝ) (hv : v ∈ Ioo (-eps⁻¹) eps⁻¹) :
       nk.map (q,v) = (r+v) • (q : ThreeSpace) :=
     hmap' ⟨(q,v),by constructor <;> linarith [hv.1,hv.2]⟩

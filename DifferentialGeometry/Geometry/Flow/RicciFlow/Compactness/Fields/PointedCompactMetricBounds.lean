@@ -79,7 +79,7 @@ theorem exists_eventually_pointed_extension_metric_bounds_on_compact
   intro T hT p K hK
   have hP : RiemannianMetricComplete P.metric := ⟨MetricComplete.complete P hPcomplete⟩
   obtain ⟨V, hKV, _hVc, A, hA, hVA⟩ :=
-    exists_precompact_bounded_comparison_open P.metric hP P.basepoint hK
+    Geometry.Metric.exists_precompact_bounded_comparison_open P.metric hP P.basepoint hK
   have hKA := hKV.trans hVA
   have hcar : Icc (-T) 0 ⊆ X.D.carrier := by
     rw [hD, ancientTimeInterval_carrier]

@@ -89,7 +89,7 @@ theorem not_tendsto_scalar_spatialNeck_centers_of_nonnegative
   have htail : Tendsto (fun n => dist (centers 0) (centers (i0 + n))) atTop atTop :=
     hrad.comp hshift
   obtain ⟨phi, hphi, hballs⟩ :=
-    exists_disjoint_closedBall_subsequence (centers 0) htail 1 (by norm_num)
+    Topology.exists_disjoint_closedBall_subsequence (centers 0) htail 1 (by norm_num)
   let psi : ℕ → ℕ := fun n => i0 + phi n
   have hpsi : StrictMono psi := fun i j hij => Nat.add_lt_add_left (hphi hij) i0
   have hcores (n : ℕ) : (W (psi n)).core ⊆ Metric.closedBall (centers (psi n)) 1 :=

@@ -85,10 +85,10 @@ private theorem cylinderReference_inner_eq_background
     (C.metric v).inner z.1 (w 0) (w 1) =
       (strongNeckBackgroundMetric δ v).inner z (w 0) (w 1) := by
   have hC := C.inner_eq v hv z.1 (w 0) (w 1)
-  have hS := scalarOneShrinkingCylinderMetric_inner v (hv.trans_lt zero_lt_one)
+  have hS := Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner v (hv.trans_lt zero_lt_one)
     z.1.1 z.1.2 (w 0).1 (w 1).1 (w 0).2 (w 1).2
   have hrestrict := SmoothRiemannianMetric.restrictOpen_inner
-    (scalarOneShrinkingCylinderMetric v (hv.trans_lt zero_lt_one)) (spatialNeckBuffer δ)
+    (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric v (hv.trans_lt zero_lt_one)) (spatialNeckBuffer δ)
       (show spatialNeckBuffer δ from z) (w 0) (w 1)
   have hbg := strongNeckBackgroundMetric_of_nonpos δ v hv
   rw [hbg]
@@ -214,10 +214,10 @@ private theorem strongNeckBackground_zero_eq_round (δ : ℝ) :
   apply SmoothRiemannianMetric.ext_inner
   intro x V W
   rw [strongNeckBackgroundMetric_of_nonpos δ 0 le_rfl, roundCylinderMetric_eq_geometry]
-  have hS := scalarOneShrinkingCylinderMetric_inner 0 (by norm_num)
+  have hS := Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner 0 (by norm_num)
     x.1.1 x.1.2 V.1 W.1 V.2 W.2
   have hR := Geometry.Metric.roundCylinderMetric_inner x.1 V W
-  change (scalarOneShrinkingCylinderMetric 0 (by norm_num)).inner x.1 V W =
+  change (Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric 0 (by norm_num)).inner x.1 V W =
     Geometry.Metric.roundCylinderMetric.inner x.1 V W
   apply hS.trans
   apply Eq.trans _ hR.symm
@@ -271,7 +271,7 @@ theorem TerminalLimitMetric.strongNeck_timeJet_error_bound
     apply SmoothRiemannianMetric.ext_inner
     intro y V W
     have hC := nk.cylinder.inner_eq v hv.2 y.1 V W
-    have hS := scalarOneShrinkingCylinderMetric_inner v (hv.2.trans_lt zero_lt_one)
+    have hS := Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner v (hv.2.trans_lt zero_lt_one)
       y.1.1 y.1.2 V.1 W.1 V.2 W.2
     have hmetric := strongNeckBackgroundMetric_of_nonpos δ v hv.2
     rw [hmetric]
