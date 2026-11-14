@@ -59,7 +59,8 @@ theorem SpatialNeckSideData.exists_scalar_bounded_subsequence
     exact noncompact_univ N hcompact
   obtain ⟨c, hc⟩ := hray
   obtain ⟨q, _hvalue, hmin⟩ := (D 0).exists_busemann_minimum hEnorm hsmall hsec hc
-  obtain ⟨phi, hphi, _havoid, hnested⟩ := exists_outward_spatialNeck_subsequence W D
+  obtain ⟨phi, hphi, _havoid, hnested⟩ :=
+    DifferentialGeometry.Geometry.Neck.exists_outward_spatialNeck_subsequence W D
     hEnorm hsmall hsec hc q hmin hcores hescape
   have horder (n : ℕ) :
       closure ((D (phi 0)).lower 0) ⊆ (D (phi (n + 1))).lower 0 := by

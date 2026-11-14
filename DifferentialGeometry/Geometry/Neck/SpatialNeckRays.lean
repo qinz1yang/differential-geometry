@@ -122,8 +122,9 @@ theorem eventually_rays_cross_spatialNeck_core_of_scaled_distance_tendsto_atTop
   have hescape' : Tendsto centers atTop (cocompact N) :=
     tendsto_cocompact_of_tendsto_dist_comp_atTop p (by
       simpa only [dist_comm] using hescape)
-  have hlower := eventually_mem_spatialNeck_lower W' D hEnorm hsmall hsec.toNonnegative
-    hc p havoid hescape'
+  have hlower :=
+    DifferentialGeometry.Geometry.Neck.eventually_mem_spatialNeck_lower W' D hEnorm hsmall
+      hsec.toNonnegative hc p havoid hescape'
   have hzero : |(0 : ℝ)| < epsilon⁻¹ + 1 := by
     have heps := (W 0).epsilon_pos
     rw [abs_zero]
