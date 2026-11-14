@@ -12,7 +12,9 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
+
+namespace DifferentialGeometry.Geometry.MinimalSurface
 
 theorem stab_components_of_norm {Ω : Set ℂ} (hΩ : IsOpen Ω) {W : ℂ → ℝ}
     (hW : ContinuousOn W Ω) {ψ : ℂ → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -54,4 +56,4 @@ theorem radius_bound_of_normStability [FiniteDimensional ℝ E]
       ((((contDiffOn_diskConformalFactor g hq).mul hVJ).continuousOn).mono hΩb) hψ hψc hψΩ
       (hstab Ω hΩb ψ hψ hψc hψΩ)
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface

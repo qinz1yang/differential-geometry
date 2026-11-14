@@ -12,7 +12,9 @@ open Set Filter Bundle Manifold MeasureTheory Metric DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
+
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 theorem restriction_pair_critical_values_locally_finite
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -48,4 +50,4 @@ theorem riemannianDiskArea_pullback_eq_iff
   rw [riemannianDiskArea_pullback_immersion_of_smoothInterior g p hp himm u hu,
     riemannianDiskArea_pullback_immersion_of_smoothInterior g p hp himm v hv]
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

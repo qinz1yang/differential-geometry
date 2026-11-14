@@ -34,7 +34,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -95,4 +97,4 @@ theorem exists_isManifold_of_finite_spatial_neck_levels
     C.image_interior_subtype_val hC⟩
   exact C.image_boundary_subtype_val (hregular ▸ isClosed_closure) hC
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

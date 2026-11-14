@@ -13,7 +13,9 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
+
+namespace DifferentialGeometry.Geometry.MinimalSurface
 
 theorem exists_diskBoundary_eq (ζ : closedDisk) (h : ‖(ζ : ℂ)‖ = 1) :
     ∃ θ : ℝ, diskBoundary (θ : loopCircle) = ζ := by
@@ -645,4 +647,4 @@ theorem not_mem_middle_sphere_of_weighted_stability
 end Main
 
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface

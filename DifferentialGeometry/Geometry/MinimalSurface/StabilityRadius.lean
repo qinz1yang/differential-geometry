@@ -12,7 +12,9 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
+
+namespace DifferentialGeometry.Geometry.MinimalSurface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -67,4 +69,4 @@ theorem radius_bound_of_eigen [FiniteDimensional ℝ E]
   rw [hself]
   rfl
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface

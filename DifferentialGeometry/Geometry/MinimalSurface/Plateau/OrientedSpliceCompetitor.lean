@@ -13,7 +13,9 @@ open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
+
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -82,4 +84,4 @@ theorem morrey_oriented_splice_competitor
   obtain ⟨-, -, -, -, -, htr, -, -, -, hW, hJ, -, -, -, harea⟩ := hF
   exact ⟨F, htr, harea, hW, hJ⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

@@ -11,7 +11,9 @@ open Set MeasureTheory Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff ENNReal NNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
+
+namespace DifferentialGeometry.Geometry.MinimalSurface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -134,4 +136,4 @@ theorem exists_diskEDist_le {q : C(closedDisk, M)} (hq : DiskSmoothInterior (E :
 
 end Basic
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface

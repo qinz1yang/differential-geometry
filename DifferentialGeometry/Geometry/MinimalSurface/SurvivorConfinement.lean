@@ -9,7 +9,7 @@ noncomputable section
 open Set
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.MinimalSurface
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -45,4 +45,4 @@ theorem confined_in_survivor_of_neck_exclusion {ι : Type*} (v : C(closedDisk, X
     hsep x fun b hb => hx ⟨b, hb⟩
   exact (range_subset_of_separation v hU hV hUV hsep' hS hζ₀).trans hUK
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface

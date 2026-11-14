@@ -10,7 +10,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open Set Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
@@ -35,4 +35,4 @@ theorem spanningDiskCompetitors_nonempty_of_filling
       hγ q hq isOpen_univ (subset_univ _)
   exact ⟨v, hvtr, hV.lipschitz g⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau

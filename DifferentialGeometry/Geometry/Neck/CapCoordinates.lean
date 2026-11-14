@@ -19,7 +19,9 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 universe u
 
@@ -136,4 +138,4 @@ theorem standardCapRadiusOfZ_eq_conformalRadius (z : ℝ) :
     rw [Function.rightInverse_invFun standardCapConformalCoordinate_bijective.surjective, hr]
   exact congrArg Subtype.val he
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck.StandardCap

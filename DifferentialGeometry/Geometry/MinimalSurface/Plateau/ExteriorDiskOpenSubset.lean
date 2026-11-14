@@ -12,7 +12,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.MinimalSurface
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.RicciFlow.LongTime
+
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
   [IsManifold (𝓡 3) ∞ X] [T3Space X]
@@ -73,4 +75,4 @@ theorem exists_attaining_exteriorDisk_of_open_target
   exact ⟨_, hexact, isExteriorSpanningDisk.attains_positive_leastExteriorDiskArea_of_morrey_open
     g U G hWU hmetric hMor hsm huW hexact (harea g)⟩
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau
