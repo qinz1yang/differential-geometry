@@ -20,7 +20,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -122,4 +124,4 @@ theorem tensor02CovDerivNormWith_le_of_partial_pullback_comparison
   rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S U (h s) (h s) B a ⟨y, hy⟩] at hbound
   simpa only [hnatural] using hbound
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric.Comparison

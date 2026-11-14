@@ -206,7 +206,5 @@ structure CanonicalWitness {D : RealTimeInterval}
       Real.sqrt ((S.base.metric t).inner x v v)
   time_derivative : |derivWithin (fun s => S.scalar s x) (Set.Iic t) t| ≤ C2 * S.scalar t x ^ 2
 
-abbrev ConeChart (g : SmoothRiemannianMetric ThreeSpaceModel M) (U : Set M) :=
-  DifferentialGeometry.Geometry.Riemannian.ConeChart.{u, 0, 0, u} 2 g U
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

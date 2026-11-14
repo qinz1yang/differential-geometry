@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.BallCapture
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Comparison
 
 open Bundle Filter _root_.Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry.Riemannian
@@ -451,4 +451,4 @@ theorem crossModel_toReal_transfer [FiniteDimensional ℝ E'] [T2Space M] [T2Spa
 
 end CrossModel
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Comparison
