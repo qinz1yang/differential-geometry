@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeCoefficientContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.SpatialCurvatureJetContinuity
 public import DifferentialGeometry.Geometry.Compactness.CurvaturePolynomialConvergence
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialConvergence
 
 @[expose] public section
 
@@ -84,7 +85,7 @@ theorem curvature_jet_polynomial_mapCInf_of_gram {D D₀ : RealTimeInterval}
     MapCInfConvergenceOnCompacts W
       (fun n y => MvPolynomial.eval (chartCurvatureJetPolynomialValues (S n) N (τ n) p y) P)
       (fun y => MvPolynomial.eval (chartCurvatureJetPolynomialValues S₀ N t₀ p y) P) := by
-  apply mapCInfConvergence_polynomial_eval hW
+  apply DifferentialGeometry.Analysis.Calculus.TimeJet.mapCInfConvergence_polynomial_eval hW
     (hv := fun n => chartCurvatureJetPolynomialValues_contDiffOn (S n) N (τ n) p hWt)
     (hv₀ := chartCurvatureJetPolynomialValues_contDiffOn S₀ N t₀ p hWt)
   intro v

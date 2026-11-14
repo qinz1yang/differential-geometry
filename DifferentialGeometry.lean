@@ -921,6 +921,7 @@ public import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJetsAlongCurve
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ParabolicTowerEstimate
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ParametricSmoothing
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialConvergence
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Seam
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceBootstrap
@@ -28648,6 +28649,7 @@ public import DifferentialGeometry.Topology.ProjectiveSpace.DiskCharacteristicMa
 public import DifferentialGeometry.Topology.ProjectiveSpace.EulerCharacteristic
 public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
 public import DifferentialGeometry.Topology.ProjectiveSpace.Projectivization
+public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedProjectiveSpace
 public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
 public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
 public import DifferentialGeometry.Topology.ProjectiveSpace.Real

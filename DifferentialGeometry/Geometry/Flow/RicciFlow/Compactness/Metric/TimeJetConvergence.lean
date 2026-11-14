@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedCurvatureConvergence
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialConvergence
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
@@ -183,7 +184,8 @@ private theorem ordinary_metric_time_jet_components_mapCInf_of_jets {D D₀ : Re
       cases z with
       | inl ij => exact (chartInvGramOnE_contDiffOn (I := I) (S₀.base.metric t₀) x₀ ij.1 ij.2).mono hWt
       | inr rs => exact hcurvc₀ rs.1 rs.2
-    have hpoly := mapCInfConvergence_polynomial_eval hW hv hvc hvc₀ (ordinaryMetricJetPolynomial q slots)
+    have hpoly := DifferentialGeometry.Analysis.Calculus.TimeJet.mapCInfConvergence_polynomial_eval
+      hW hv hvc hvc₀ (ordinaryMetricJetPolynomial q slots)
     have hcomp {D' : RealTimeInterval} (T : SolutionOn (I := I) (M := M) D')
         (J' : Set ℝ) (s : ℝ)
         (hformulaT : ∀ (x : M) (basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x)),
