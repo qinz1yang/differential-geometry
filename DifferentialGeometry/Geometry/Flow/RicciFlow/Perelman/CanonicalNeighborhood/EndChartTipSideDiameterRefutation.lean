@@ -11,6 +11,8 @@ noncomputable section
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
@@ -22,7 +24,7 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem endChart_tipSide_pair_height_and_dist {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChart_tipSide_pair_height_and_dist {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))

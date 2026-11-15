@@ -11,6 +11,8 @@ noncomputable section
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
@@ -26,7 +28,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem hornRadialExitPositionAtEndChart_of_hornRadialOuterPosition
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialExitPositionAtEndChart_of_hornRadialOuterPosition
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hout : HornRadialOuterPosition g H ray d) :
     HornRadialExitPositionAtEndChart g H ray d := by
@@ -38,7 +40,7 @@ theorem hornRadialExitPositionAtEndChart_of_hornRadialOuterPosition
   exact hi x hxfar
 
 omit [SigmaCompactSpace W] in
-theorem hornRadialExitPositionAtEndChart_iff_hornRadialOuterPosition
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialExitPositionAtEndChart_iff_hornRadialOuterPosition
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) :
@@ -53,7 +55,7 @@ theorem hornRadialExitPositionAtEndChart_iff_hornRadialOuterPosition
   rw [htube]
   exact hi hgood x hxfar
 
-theorem hornRadialPosition_iff_hornRadialExitPositionAtEndChart
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_iff_hornRadialExitPositionAtEndChart
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -63,7 +65,7 @@ theorem hornRadialPosition_iff_hornRadialExitPositionAtEndChart
   (hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).trans
     (hornRadialExitPositionAtEndChart_iff_hornRadialOuterPosition H ray d hd hzero).symm
 
-theorem finite_horn_barriers_iff_without_endGeometry (g : SmoothRiemannianMetric ThreeSpaceModel W) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_barriers_iff_without_endGeometry (g : SmoothRiemannianMetric ThreeSpaceModel W) :
     (∀ (H : Geometry.Neck.FiniteHorn g) (_endData : Geometry.Neck.FiniteHorn.EndGeometry H) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ),
         (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
         Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -80,7 +82,7 @@ theorem finite_horn_barriers_iff_without_endGeometry (g : SmoothRiemannianMetric
   · intro h H _endData ray d hd hzero hlarge
     exact h H ray d hd hzero hlarge
 
-private theorem tendsto_natCast_add_one_atTop :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.tendsto_natCast_add_one_atTop :
     Filter.Tendsto (fun i : ℕ => (i : ℝ) + 1) Filter.atTop Filter.atTop := by
   rw [Filter.tendsto_atTop_atTop]
   intro b
@@ -89,7 +91,7 @@ private theorem tendsto_natCast_add_one_atTop :
   have hNn : (N : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
   linarith
 
-theorem exists_scaleSequence_mem_Ioc_tendsto_zero (L : ℝ) (hL : 0 < L) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_scaleSequence_mem_Ioc_tendsto_zero (L : ℝ) (hL : 0 < L) :
     ∃ d : ℕ → ℝ,
       (∀ i, d i ∈ Set.Ioc 0 L) ∧ Filter.Tendsto d Filter.atTop (nhds 0) := by
   refine ⟨fun i => L / ((i : ℝ) + 1), ?_, ?_⟩
@@ -101,7 +103,7 @@ theorem exists_scaleSequence_mem_Ioc_tendsto_zero (L : ℝ) (hL : 0 < L) :
   · have h := Analysis.Sobolev.Chart.tendsto_one_div_natCast_add_one.const_mul L
     simpa [div_eq_mul_inv, mul_comm, mul_left_comm] using h
 
-theorem exists_scaleSequence_scalar_mul_sq_tendsto_atTop (L : ℝ) (hL : 0 < L) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_scaleSequence_scalar_mul_sq_tendsto_atTop (L : ℝ) (hL : 0 < L) :
     ∃ s d : ℕ → ℝ,
       (∀ i, d i ∈ Set.Ioc 0 L) ∧ Filter.Tendsto d Filter.atTop (nhds 0) ∧
       Filter.Tendsto (fun i => s i * d i ^ 2) Filter.atTop Filter.atTop := by
@@ -121,7 +123,7 @@ theorem exists_scaleSequence_scalar_mul_sq_tendsto_atTop (L : ℝ) (hL : 0 < L) 
     rw [hfun]
     exact tendsto_natCast_add_one_atTop
 
-theorem exists_scaleSequence_not_scalar_mul_sq_tendsto_atTop (L : ℝ) (hL : 0 < L) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_scaleSequence_not_scalar_mul_sq_tendsto_atTop (L : ℝ) (hL : 0 < L) :
     ∃ s d : ℕ → ℝ,
       (∀ i, d i ∈ Set.Ioc 0 L) ∧ Filter.Tendsto d Filter.atTop (nhds 0) ∧
       ¬ Filter.Tendsto (fun i => s i * d i ^ 2) Filter.atTop Filter.atTop := by

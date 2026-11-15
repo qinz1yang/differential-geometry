@@ -13,6 +13,8 @@ open Filter
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
@@ -21,17 +23,17 @@ open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-def RadialScaleCover (rho : ℕ → ℝ) : Prop :=
+def _root_.DifferentialGeometry.Geometry.Neck.RadialScaleCover (rho : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → DifferentialGeometry.Analysis.ScaleWindowCover rho e
 
-theorem radialScaleWindowCover_mono {rho : ℕ → ℝ} {e e' : ℝ} (hee : e ≤ e')
+theorem _root_.DifferentialGeometry.Geometry.Neck.radialScaleWindowCover_mono {rho : ℕ → ℝ} {e e' : ℝ} (hee : e ≤ e')
     (h : DifferentialGeometry.Analysis.ScaleWindowCover rho e) : DifferentialGeometry.Analysis.ScaleWindowCover rho e' := by
   obtain ⟨a₀, ha₀, hcov⟩ := h
   refine ⟨a₀, ha₀, fun a ha ha' => ?_⟩
   obtain ⟨j, hlo, hhi⟩ := hcov a ha ha'
   exact ⟨j, hlo, lt_of_lt_of_le hhi (mul_le_mul_of_nonneg_right (by simpa only [add_comm] using add_le_add_left hee 1) ha.le)⟩
 
-theorem radialScaleCover_of_one_div_nat :
+theorem _root_.DifferentialGeometry.Geometry.Neck.radialScaleCover_of_one_div_nat :
     RadialScaleCover (fun j : ℕ => 1 / ((j : ℝ) + 1)) := by
   intro e he he10
   have h1e : (0 : ℝ) < 1 + e := add_pos_of_pos_of_nonneg zero_lt_one he.le
@@ -71,12 +73,12 @@ theorem radialScaleCover_of_one_div_nat :
       _ < (1 + e) * (a * m) := h3
       _ = (1 + e) * a * m := (mul_assoc _ _ _).symm
 
-theorem not_radialScaleWindowCover_of_sparseLevels {e : ℝ} (he : 0 < e) (he8 : 1 + e < 8) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.not_radialScaleWindowCover_of_sparseLevels {e : ℝ} (he : 0 < e) (he8 : 1 + e < 8) :
     ¬ DifferentialGeometry.Analysis.ScaleWindowCover (fun j : ℕ => (1 / 8 : ℝ) ^ j) e := by
   exact DifferentialGeometry.Analysis.not_scaleWindowCover_geometric
     (c := (1 / 8 : ℝ)) (e := e) (by norm_num) (by norm_num) he (by simpa using he8)
 
-theorem not_radialScaleCover_of_sparseLevels :
+theorem _root_.DifferentialGeometry.Geometry.Neck.not_radialScaleCover_of_sparseLevels :
     ¬ RadialScaleCover (fun j : ℕ => (1 / 8 : ℝ) ^ j) :=
   fun h => not_radialScaleWindowCover_of_sparseLevels (e := 1 / 20) (by norm_num) (by norm_num)
     (h (1 / 20) (by norm_num) (by norm_num))
@@ -84,14 +86,14 @@ theorem not_radialScaleCover_of_sparseLevels :
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-def SubendRadialScaleCover (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) : Prop :=
+def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.SubendRadialScaleCover (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → ∃ a₀ : ℝ, 0 < a₀ ∧
     ∀ a : ℝ, 0 < a → a < a₀ → ∃ j : ℕ,
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < a} ⊆ H.subend j ∧
       H.subend j ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * a}
 
 omit [SigmaCompactSpace W] in
-theorem subendRadialScaleCover_of_calibratedLevels {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialScaleCover_of_calibratedLevels {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (rho : ℕ → ℝ)
     (hinner : ∀ j : ℕ, ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < rho j → x ∈ H.subend j)
@@ -106,7 +108,7 @@ theorem subendRadialScaleCover_of_calibratedLevels {g : SmoothRiemannianMetric T
     fun x hx => lt_trans (houter j hx) hhi⟩
 
 omit [SigmaCompactSpace W] in
-theorem subendRadialNesting_of_subendRadialScaleCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialNesting_of_subendRadialScaleCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (d : ℕ → ℝ) (hd : ∀ i : ℕ, 0 < d i)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) (h : SubendRadialScaleCover g H) :
     SubendRadialNesting g H d := by
@@ -137,7 +139,7 @@ theorem subendRadialNesting_of_subendRadialScaleCover {g : SmoothRiemannianMetri
   rwa [hprod] at h
 
 omit [SigmaCompactSpace W] in
-theorem subendRadialNesting_raySubendScale_of_subendRadialScaleCover
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialNesting_raySubendScale_of_subendRadialScaleCover
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (h : SubendRadialScaleCover g H) :
     SubendRadialNesting g H (raySubendScale g H ray) :=
@@ -145,7 +147,7 @@ theorem subendRadialNesting_raySubendScale_of_subendRadialScaleCover
     (fun i => raySubendScale_pos g H ray i) (tendsto_raySubendScale_zero g H ray) h
 
 omit [SigmaCompactSpace W] in
-theorem hornRadialOuterPosition_of_subendRadialScaleCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialOuterPosition_of_subendRadialScaleCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -155,7 +157,7 @@ theorem hornRadialOuterPosition_of_subendRadialScaleCover {g : SmoothRiemannianM
   hornRadialOuterPosition_of_subendRadialNesting H ray d hd hzero hlarge
     (subendRadialNesting_of_subendRadialScaleCover H d (fun i => (hd i).1) hzero h)
 
-theorem hornRadialPosition_of_subendRadialScaleCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_of_subendRadialScaleCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -165,7 +167,7 @@ theorem hornRadialPosition_of_subendRadialScaleCover {g : SmoothRiemannianMetric
   hornRadialPosition_of_subendRadialNesting H ray d hd hzero hlarge
     (subendRadialNesting_of_subendRadialScaleCover H d (fun i => (hd i).1) hzero h)
 
-theorem nonempty_hornBarriers_of_subendRadialScaleCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.nonempty_hornBarriers_of_subendRadialScaleCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))

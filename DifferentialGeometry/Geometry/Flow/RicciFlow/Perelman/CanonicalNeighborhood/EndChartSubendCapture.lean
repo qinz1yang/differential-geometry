@@ -11,6 +11,8 @@ noncomputable section
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
@@ -23,12 +25,12 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-noncomputable def subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+noncomputable def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (R : ℝ) : ℕ :=
   sInf {j : ℕ | H.subend j ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < R}}
 
 omit [SigmaCompactSpace W] in
-theorem subend_subset_ball_subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceModel W)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subend_subset_ball_subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : Geometry.Neck.FiniteHorn g) {R : ℝ} (hR : 0 < R) :
     H.subend (subendRadialLevel g H R) ⊆
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < R} :=
@@ -39,14 +41,14 @@ theorem subend_subset_ball_subendRadialLevel (g : SmoothRiemannianMetric ThreeSp
       exact ⟨j, hj⟩)
 
 omit [SigmaCompactSpace W] in
-theorem subendRadialLevel_le (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) {R : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialLevel_le (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) {R : ℝ}
     {j : ℕ} (h : H.subend j ⊆
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < R}) :
     subendRadialLevel g H R ≤ j :=
   Nat.sInf_le h
 
 omit [SigmaCompactSpace W] in
-theorem subendRadialLevel_mono (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) {R R' : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialLevel_mono (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) {R R' : ℝ}
     (hR : 0 < R) (hRR' : R ≤ R') : subendRadialLevel g H R' ≤ subendRadialLevel g H R := by
   refine subendRadialLevel_le g H ?_
   refine Set.Subset.trans (subend_subset_ball_subendRadialLevel g H hR) ?_
@@ -54,7 +56,7 @@ theorem subendRadialLevel_mono (g : SmoothRiemannianMetric ThreeSpaceModel W) (H
   exact lt_of_lt_of_le hx hRR'
 
 omit [SigmaCompactSpace W] in
-theorem eventually_lt_subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.eventually_lt_subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (d : ℕ → ℝ) (hd : ∀ i, 0 < d i) (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     {e : ℝ} (he : 0 < e) (J : ℕ) :
     ∀ᶠ i in Filter.atTop, J < subendRadialLevel g H ((1 + e) * d i) := by
@@ -74,7 +76,7 @@ theorem eventually_lt_subendRadialLevel (g : SmoothRiemannianMetric ThreeSpaceMo
   linarith
 
 omit [SigmaCompactSpace W] in
-theorem endChartSectionSubendCapture_iff_exists_tipSide_subendCover
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChartSectionSubendCapture_iff_exists_tipSide_subendCover
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) :
     EndChartSectionSubendCapture g H ray d ↔
@@ -107,7 +109,7 @@ theorem endChartSectionSubendCapture_iff_exists_tipSide_subendCover
     exact htip hx _ hheight.le
 
 omit [SigmaCompactSpace W] in
-theorem subendRadialNesting_iff_radialLevelCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialNesting_iff_radialLevelCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (d : ℕ → ℝ) (hd : ∀ i, 0 < d i) :
     SubendRadialNesting g H d ↔
       ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
@@ -125,7 +127,7 @@ theorem subendRadialNesting_iff_radialLevelCover {g : SmoothRiemannianMetric Thr
       subend_subset_ball_subendRadialLevel g H (mul_pos (by linarith) (hd i))⟩
 
 omit [SigmaCompactSpace W] in
-theorem endChartSectionSubendCapture_of_radialLevelCover
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChartSectionSubendCapture_of_radialLevelCover
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -197,7 +199,7 @@ theorem endChartSectionSubendCapture_of_radialLevelCover
     linarith
   exact lt_trans hstrict (mul_lt_mul_of_pos_right (by linarith) hdpos)
 
-theorem finite_horn_barriers_of_radialLevelCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_radialLevelCover {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (endData : Geometry.Neck.FiniteHorn.EndGeometry H) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -210,7 +212,7 @@ theorem finite_horn_barriers_of_radialLevelCover {g : SmoothRiemannianMetric Thr
   finite_horn_barriers_of_endChartSectionSubendCapture H endData ray d hd hzero hlarge
     (endChartSectionSubendCapture_of_radialLevelCover H ray d hd hlarge hcover)
 
-theorem ball_subset_subendRadialLevel_of_endChartSectionSubendCapture
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.ball_subset_subendRadialLevel_of_endChartSectionSubendCapture
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))

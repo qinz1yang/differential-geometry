@@ -10,6 +10,8 @@ noncomputable section
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -58,7 +60,7 @@ theorem terminalParabolicScalarBallBoundAtSameTime_of_rmBallBoundAtSameTime
   exact le_trans (le_abs_self _) (le_trans hscal
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)))
 
-private theorem exists_forall_lt_rescalePinchingFunction_le (Phi : ℝ → ℝ) (Q : ℕ → ℝ) (B : ℝ) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_forall_lt_rescalePinchingFunction_le (Phi : ℝ → ℝ) (Q : ℕ → ℝ) (B : ℝ) :
     ∀ N : ℕ, ∃ tol : ℝ, ∀ i, i < N → DifferentialGeometry.Analysis.rescalePinchingFunction (Q i) Phi B ≤ tol := by
   intro N
   induction N with
@@ -71,7 +73,7 @@ private theorem exists_forall_lt_rescalePinchingFunction_le (Phi : ℝ → ℝ) 
     · subst heq
       exact le_max_right _ _
 
-private theorem pinchingTolerance_of_tendsto {Phi : ℝ → ℝ}
+private theorem _root_.DifferentialGeometry.Geometry.Neck.pinchingTolerance_of_tendsto {Phi : ℝ → ℝ}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {Q : ℕ → ℝ} (hQ : ∀ i, 0 < Q i)
     (hQtend : Filter.Tendsto Q Filter.atTop Filter.atTop) (B : ℝ) :
     ∃ tol : ℝ, 0 < tol ∧ ∀ i, ∀ u ∈ Set.Icc 0 B,

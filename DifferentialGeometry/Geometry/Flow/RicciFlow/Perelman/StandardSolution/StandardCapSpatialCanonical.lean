@@ -10,11 +10,13 @@ open Set
 open scoped Manifold ContDiff InnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem exists_tip_cap_spatialCanonicalWitness_with_margins
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_tip_cap_spatialCanonicalWitness_with_margins
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (B K G Λ D : ℝ) (hΛ : 1 ≤ Λ)
     (hD : 0 < D) :
     ∃ C1 C2 : ℝ, 1 ≤ C2 ∧ ∀ g : SmoothRiemannianMetric ThreeSpaceModel ThreeSpace,
@@ -41,6 +43,8 @@ private theorem exists_tip_cap_spatialCanonicalWitness_with_margins
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology

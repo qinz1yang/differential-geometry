@@ -13,13 +13,15 @@ open Set
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 variable {E H M Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [MetricSpace Y]
 
-theorem exists_local_distance_cone_of_scaled_embedding
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_local_distance_cone_of_scaled_embedding
     (g : SmoothRiemannianMetric I M) {D : Set (ℝ × Y)} (hD : IsOpen D)
     (hpos : ∀ x ∈ D, 0 < x.1) (F : D → M) (hF : Topology.IsEmbedding F)
     (o : D) (honto : range F ∈ 𝓝 (F o)) {lambda : ℝ} (hlambda : 0 < lambda)
@@ -65,6 +67,8 @@ open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology

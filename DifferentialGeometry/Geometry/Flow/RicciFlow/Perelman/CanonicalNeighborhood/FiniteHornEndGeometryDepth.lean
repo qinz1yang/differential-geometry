@@ -11,12 +11,14 @@ open Filter Set Manifold
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_finiteHorn_end_geometry_depth :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_end_geometry_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W]
       [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W], ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
       H₀ ≤ H.collarDepth →
@@ -42,13 +44,13 @@ theorem exists_finiteHorn_end_geometry_depth :
   · intro angles
     exact Geometry.Neck.FiniteHorn.exists_d_endComparisonAngle_le_angle H hd hm angles
 
-def hornEndGeometryDepth : ℝ :=
+def _root_.DifferentialGeometry.Geometry.Neck.hornEndGeometryDepth : ℝ :=
   Classical.choose exists_finiteHorn_end_geometry_depth.{u}
 
-theorem hornEndGeometryDepth_pos : 0 < hornEndGeometryDepth.{u} :=
+theorem _root_.DifferentialGeometry.Geometry.Neck.hornEndGeometryDepth_pos : 0 < hornEndGeometryDepth.{u} :=
   (Classical.choose_spec exists_finiteHorn_end_geometry_depth.{u}).1
 
-theorem hornEndGeometryDepth_spec
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornEndGeometryDepth_spec
     (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W]
     [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
@@ -63,14 +65,14 @@ theorem hornEndGeometryDepth_spec
         Geometry.Neck.endComparisonAngle a b s t ≤ angles.angle a b :=
   (Classical.choose_spec exists_finiteHorn_end_geometry_depth.{u}).2 W g H hdepth
 
-noncomputable def hornDepthThreshold : ℝ := max hornEndGeometryDepth.{u} 1
+noncomputable def _root_.DifferentialGeometry.Geometry.Neck.hornDepthThreshold : ℝ := max hornEndGeometryDepth.{u} 1
 
-theorem hornEndGeometryDepth_le_hornDepthThreshold :
+theorem _root_.DifferentialGeometry.Geometry.Neck.hornEndGeometryDepth_le_hornDepthThreshold :
     hornEndGeometryDepth.{u} ≤ hornDepthThreshold.{u} := le_max_left _ _
 
-theorem one_le_hornDepthThreshold : (1 : ℝ) ≤ hornDepthThreshold.{u} := le_max_right _ _
+theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_hornDepthThreshold : (1 : ℝ) ≤ hornDepthThreshold.{u} := le_max_right _ _
 
-theorem hornDepthThreshold_pos : 0 < hornDepthThreshold.{u} :=
+theorem _root_.DifferentialGeometry.Geometry.Neck.hornDepthThreshold_pos : 0 < hornDepthThreshold.{u} :=
   zero_lt_one.trans_le one_le_hornDepthThreshold.{u}
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

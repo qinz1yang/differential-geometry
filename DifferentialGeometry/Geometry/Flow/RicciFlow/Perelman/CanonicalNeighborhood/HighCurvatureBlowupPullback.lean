@@ -13,6 +13,8 @@ noncomputable section
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
@@ -28,11 +30,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private local instance manifoldTwoOfInfty {X : Type*} [TopologicalSpace X]
+private local instance _root_.DifferentialGeometry.Geometry.Neck.manifoldTwoOfInfty {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeSpaceModel ∞ X] : IsManifold ThreeSpaceModel 2 X :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance manifoldThreeOfInfty {X : Type*} [TopologicalSpace X]
+private local instance _root_.DifferentialGeometry.Geometry.Neck.manifoldThreeOfInfty {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeSpaceModel ∞ X] : IsManifold ThreeSpaceModel 3 X :=
   IsManifold.of_le (n := ∞) (by decide)
 

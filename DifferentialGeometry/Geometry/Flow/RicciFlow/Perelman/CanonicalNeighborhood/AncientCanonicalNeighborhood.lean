@@ -9,6 +9,8 @@ noncomputable section
 open scoped _root_.Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -29,7 +31,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem tensor02CovDerivNormWith_zero_le {eps : ℝ} (heps : 0 ≤ eps)
+theorem _root_.DifferentialGeometry.Geometry.Neck.tensor02CovDerivNormWith_zero_le {eps : ℝ} (heps : 0 ≤ eps)
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (a : ℕ) (x : M) :
     tensor02CovDerivNormWith (I := ThreeSpaceModel) a
       (0 : Tensor0SField (I := ThreeSpaceModel) (M := M) (n := ∞) 2) g g x ≤ eps := by
@@ -59,7 +61,7 @@ theorem tensor02CovDerivNormWith_zero_le {eps : ℝ} (heps : 0 ≤ eps)
   exact heps
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem preservesTangentOrientationAt_refl (o : TangentOrientationSection M) (y : M)
+theorem _root_.DifferentialGeometry.Geometry.Neck.preservesTangentOrientationAt_refl (o : TangentOrientationSection M) (y : M)
     (hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel
       (PartialDiffeomorph.refl (I := ThreeSpaceModel) M : M → M) y)) :
     PreservesTangentOrientationAt o o (PartialDiffeomorph.refl (I := ThreeSpaceModel) M : M → M) y hf := by

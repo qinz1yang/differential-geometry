@@ -11,6 +11,8 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -19,7 +21,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem mul_metricDistance_ge_of_neckChain {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.mul_metricDistance_ge_of_neckChain {g : SmoothRiemannianMetric ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps L : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹)
     (c : ℕ → M) (nk : ∀ k, SpatialNeck g eps (c k)) {x : M} {i n : ℕ} (hin : i < n)
     (hstep : ∀ k, i ≤ k → k < n → c (k + 1) = (nk k).map ((nk k).center, L))
@@ -92,7 +94,7 @@ theorem mul_metricDistance_ge_of_neckChain {g : SmoothRiemannianMetric ThreeSpac
   have hcast : ((n - i : ℕ) : ℝ) * (A / 2) = A * ((n - i : ℕ) : ℝ) / 2 := by ring
   linarith
 
-theorem exists_minimizingArms_of_localNeckChain {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_minimizingArms_of_localNeckChain {g : SmoothRiemannianMetric ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps L D : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹)
     (hLD : 3 * L ≤ D) (c : ℕ → M) (nk : ∀ k, SpatialNeck g eps (c k)) {m : ℕ}
     (hstep : ∀ k < 2 * m, c (k + 1) = (nk k).map ((nk k).center, L))
@@ -132,6 +134,8 @@ theorem exists_minimizingArms_of_localNeckChain {g : SmoothRiemannianMetric Thre
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

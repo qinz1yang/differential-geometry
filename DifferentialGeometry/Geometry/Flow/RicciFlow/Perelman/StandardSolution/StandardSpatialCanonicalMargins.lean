@@ -16,6 +16,8 @@ open Set Filter Function Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal InnerProductSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
@@ -23,7 +25,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_uniform_spatialNeck_canonicalWitness_with_margins (B K G : ℝ) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_uniform_spatialNeck_canonicalWitness_with_margins (B K G : ℝ) :
     ∃ C : ℝ, 1 ≤ C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -148,6 +150,8 @@ theorem exists_uniform_spatialNeck_canonicalWitness_with_margins (B K G : ℝ) :
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure

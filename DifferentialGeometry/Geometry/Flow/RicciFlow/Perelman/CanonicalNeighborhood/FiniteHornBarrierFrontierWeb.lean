@@ -12,6 +12,8 @@ noncomputable section
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
@@ -26,7 +28,7 @@ attribute [local instance] RealizedFiniteHorn.metricSpace RealizedFiniteHorn.cha
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem hornRadialPosition_of_hornRadialOuterPosition {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_of_hornRadialOuterPosition {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -35,7 +37,7 @@ theorem hornRadialPosition_of_hornRadialOuterPosition {g : SmoothRiemannianMetri
     (houter : HornRadialOuterPosition g H ray d) : HornRadialPosition g H ray d :=
   (hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mpr houter
 
-theorem hornRadialOuterPosition_of_hornRadialExitPositionAtEndChart
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialOuterPosition_of_hornRadialExitPositionAtEndChart
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -46,7 +48,7 @@ theorem hornRadialOuterPosition_of_hornRadialExitPositionAtEndChart
   (hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mp
     (hornRadialPosition_of_hornRadialExitPositionAtEndChart g H ray d hd hzero hlarge hexit)
 
-theorem hornRadialOuterPosition_of_endChartTipSideDiameterBound
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialOuterPosition_of_endChartTipSideDiameterBound
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -56,7 +58,7 @@ theorem hornRadialOuterPosition_of_endChartTipSideDiameterBound
   hornRadialOuterPosition_of_hornRadialExitPositionAtEndChart H ray d hd hzero hlarge
     (hornRadialExitPositionAtEndChart_of_endChartTipSideDiameterBound g H ray d hd hlarge hdiam)
 
-theorem hornRadialOuterPosition_of_neckEndScaleWindow {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialOuterPosition_of_neckEndScaleWindow {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -66,7 +68,7 @@ theorem hornRadialOuterPosition_of_neckEndScaleWindow {g : SmoothRiemannianMetri
   (hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mp
     (hornRadialPosition_of_neckEndScaleWindow g H ray d hd hzero hlarge hscale)
 
-theorem hornRadialOuterPosition_of_neckEndScale {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialOuterPosition_of_neckEndScale {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -76,7 +78,7 @@ theorem hornRadialOuterPosition_of_neckEndScale {g : SmoothRiemannianMetric Thre
   hornRadialOuterPosition_of_neckEndScaleWindow H ray d hd hzero hlarge
     (neckEndScaleWindow_of_neckEndScale g H ray d hscale)
 
-theorem nonempty_hornBarriers_of_hornRadialExitPositionAtEndChart
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.nonempty_hornBarriers_of_hornRadialExitPositionAtEndChart
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
@@ -86,7 +88,7 @@ theorem nonempty_hornBarriers_of_hornRadialExitPositionAtEndChart
   nonempty_hornBarriers_of_hornRadialPosition g H ray d hd hzero
     (hornRadialPosition_of_hornRadialExitPositionAtEndChart g H ray d hd hzero hlarge hexit)
 
-theorem nonempty_hornBarriers_of_endChartTipSideDiameterBound
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.nonempty_hornBarriers_of_endChartTipSideDiameterBound
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))

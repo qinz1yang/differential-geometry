@@ -10,6 +10,8 @@ noncomputable section
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -201,7 +203,7 @@ theorem boundedAtDistanceShell_of_smallScale_and_exhaustion
   boundedAtDistanceShell_of_uniformTerminalScalarUpperBoundShell
     (uniformTerminalScalarUpperBoundShell_of_smallScale_and_exhaustion h)
 
-private theorem exists_forall_inv_le_of_tendsto_atTop (Q : ℕ → ℝ) {c : ℝ} (hc : 0 < c)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_forall_inv_le_of_tendsto_atTop (Q : ℕ → ℝ) {c : ℝ} (hc : 0 < c)
     (hQ : ∀ i : ℕ, 0 < Q i) (htend : Filter.Tendsto Q Filter.atTop Filter.atTop) :
     ∃ C : ℝ, 0 < C ∧ ∀ i : ℕ, (Q i)⁻¹ ≤ C := by
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp (htend.eventually (Filter.eventually_ge_atTop c))

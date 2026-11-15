@@ -14,6 +14,8 @@ noncomputable section
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -32,7 +34,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 section Bookkeeping
 
-theorem parabolicTime_mem_backwardCarrier {Hd s B u : ℝ} (hB : 0 < B)
+theorem _root_.DifferentialGeometry.Geometry.Neck.parabolicTime_mem_backwardCarrier {Hd s B u : ℝ} (hB : 0 < B)
     (hs0 : s ≤ 0)
     (hlo : -(B * (2 * Hd + s)) ≤ u) (hhi : u ≤ 0) :
     DifferentialGeometry.RicciFlow.parabolicTime s B u ∈ Set.Icc (-(2 * Hd)) 0 := by
@@ -46,7 +48,7 @@ theorem parabolicTime_mem_backwardCarrier {Hd s B u : ℝ} (hB : 0 < B)
     dsimp only [DifferentialGeometry.RicciFlow.parabolicTime]
     linarith
 
-theorem parabolicTime_mem_backwardRegular {Hd s B u : ℝ} (hB : 0 < B)
+theorem _root_.DifferentialGeometry.Geometry.Neck.parabolicTime_mem_backwardRegular {Hd s B u : ℝ} (hB : 0 < B)
     (hs0 : s ≤ 0) (hlo : -(B * (2 * Hd + s)) < u) (hhi : u < 0) :
     DifferentialGeometry.RicciFlow.parabolicTime s B u ∈ Set.Ioo (-(2 * Hd)) 0 := by
   constructor
@@ -59,7 +61,7 @@ theorem parabolicTime_mem_backwardRegular {Hd s B u : ℝ} (hB : 0 < B)
     dsimp only [DifferentialGeometry.RicciFlow.parabolicTime]
     linarith
 
-theorem sqrt_mul_renormalizedScale {B scale sigma : ℝ} (hB : 0 ≤ B) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.sqrt_mul_renormalizedScale {B scale sigma : ℝ} (hB : 0 ≤ B) :
     Real.sqrt (B * scale) * sigma = Real.sqrt B * (Real.sqrt scale * sigma) := by
   rw [Real.sqrt_mul hB]
   ring

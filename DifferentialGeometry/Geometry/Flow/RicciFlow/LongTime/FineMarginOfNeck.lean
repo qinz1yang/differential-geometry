@@ -12,6 +12,8 @@ open Set Filter
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -21,7 +23,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
 
-theorem exists_hasMargins_of_neck {eps C1 C2 alpha : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_of_neck {eps C1 C2 alpha : ℝ}
     (W : SpatialCanonicalWitness g eps C1 C2 x) (hneck : ∃ n, W.alternative = .neck n) :
     ∃ W' : SpatialCanonicalWitness g eps (max C1 9) C2 x,
       W'.capTubeHasNeckChart alpha ∧ W'.HasMargins (1 / 20) ∧ W'.domain = W.domain := by
@@ -92,7 +94,7 @@ theorem exists_hasMargins_of_neck {eps C1 C2 alpha : ℝ}
     rw [halt] at heq
     cases heq
 
-theorem fineMarginGood_of_neck {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
+theorem _root_.DifferentialGeometry.Geometry.Neck.fineMarginGood_of_neck {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
     (hη' : η' < 1 / 11) (hC1 : max C1 9 ≤ C1') (hC2 : C2 ≤ C2') (hm : m ≤ 1 / 20)
     (W : SpatialCanonicalWitness g η C1 C2 x) (hneck : ∃ n, W.alternative = .neck n) :
     ∃ W' : SpatialCanonicalWitness g η' C1' C2' x, W'.capTubeHasNeckChart η' ∧ W'.HasMargins m := by
@@ -102,7 +104,7 @@ theorem fineMarginGood_of_neck {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
   exact ⟨(W₁.monoEps hη hη').enlargeConstants hC1 hC2,
     (hW₁.mono_eps hη hη' hη hη').enlarge_constants hC1 hC2, hM₃⟩
 
-theorem exists_hasMargins_or_cap_or_wholeComponent {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_or_cap_or_wholeComponent {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
     (hη' : η' < 1 / 11) (hC1 : max C1 9 ≤ C1') (hC2 : C2 ≤ C2') (hm : m ≤ 1 / 20)
     (hgood : ∃ W : SpatialCanonicalWitness g η C1 C2 x, W.capTubeHasNeckChart η) :
     (∃ W' : SpatialCanonicalWitness g η' C1' C2' x, W'.capTubeHasNeckChart η' ∧ W'.HasMargins m) ∨
@@ -115,14 +117,14 @@ theorem exists_hasMargins_or_cap_or_wholeComponent {η η' C1 C2 C1' C2' m : ℝ
   | positive whole data sec => exact Or.inr ⟨W, hW, Or.inr whole⟩
   | round whole data => exact Or.inr ⟨W, hW, Or.inr whole⟩
 
-theorem neck_free_of_not_fineMarginGood {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
+theorem _root_.DifferentialGeometry.Geometry.Neck.neck_free_of_not_fineMarginGood {η η' C1 C2 C1' C2' m : ℝ} (hη : η ≤ η')
     (hη' : η' < 1 / 11) (hC1 : max C1 9 ≤ C1') (hC2 : C2 ≤ C2') (hm : m ≤ 1 / 20)
     (hbad : ¬ ∃ W' : SpatialCanonicalWitness g η' C1' C2' x,
       W'.capTubeHasNeckChart η' ∧ W'.HasMargins m)
     (W : SpatialCanonicalWitness g η C1 C2 x) : ¬ ∃ n, W.alternative = .neck n :=
   fun hneck => hbad (fineMarginGood_of_neck hη hη' hC1 hC2 hm W hneck)
 
-theorem cap_or_whole_of_not_neck {η C1 C2 : ℝ} (W : SpatialCanonicalWitness g η C1 C2 x)
+theorem _root_.DifferentialGeometry.Geometry.Neck.cap_or_whole_of_not_neck {η C1 C2 : ℝ} (W : SpatialCanonicalWitness g η C1 C2 x)
     (h : ¬ ∃ n, W.alternative = .neck n) :
     (∃ c d, W.alternative = .cap c d) ∨ W.domain.carrier = connectedComponent x := by
   cases hA : W.alternative with
@@ -134,6 +136,8 @@ theorem cap_or_whole_of_not_neck {η C1 C2 : ℝ} (W : SpatialCanonicalWitness g
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open Perelman.CanonicalNeighborhood.FiniteHorn
@@ -141,6 +145,8 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 universe u
 
 namespace MetricCutCapEvent
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {p : P.Carrier} {q : Q.Carrier} {ηfine ηout C1' C2 m : ℝ} {k : ℕ}
