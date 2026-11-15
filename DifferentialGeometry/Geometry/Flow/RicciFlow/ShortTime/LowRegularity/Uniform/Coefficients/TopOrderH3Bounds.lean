@@ -1579,6 +1579,7 @@ theorem ricciConnectionDifferenceDerivativeMetricWeight_h3_of_metricComparison
               (by ring_nf; exact le_rfl)
           _ = (4 * C2 ^ 2 * Cf ^ 2 + Fq * C3 ^ 2) * N ^ 2 := by ring
 
+omit [I.Boundaryless] in
 theorem ricciConnectionDifferenceDerivativeTransposedCoefficient_h3_of_metricWeight
     (g : SmoothRiemannianMetric I M)
     (gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
@@ -1839,6 +1840,7 @@ theorem ricciConnectionDifferenceTopOrderCoefficient_h3_of_transposed_and_princi
                 _ = (Tp * (4 * Dj ^ 2)) * N ^ 2 := by ring)
         _ = (Dp ^ 2 * Kt + Tp * (4 * Dj ^ 2)) * N ^ 2 := by ring
 
+omit [I.Boundaryless] in
 theorem ricciConnectionDifferenceTopOrderCoefficient_h3_of_metricWeight_and_principal
     (g : SmoothRiemannianMetric I M)
     (gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)

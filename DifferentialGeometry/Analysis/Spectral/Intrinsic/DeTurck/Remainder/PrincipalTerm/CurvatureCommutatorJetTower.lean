@@ -89,6 +89,7 @@ private lemma shift_sq_sum_le (u : ℕ → ℝ) (hu : ∀ b, 0 ≤ u b) (j m : �
   have := Finset.mem_range.mp hi
   exact Finset.mem_range.mpr (by omega)
 
+omit [I.Boundaryless] in
 private lemma pointwiseTensorCurvRS_jet_le (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ K : ℕ → ℝ, (∀ j, 0 ≤ K j) ∧
       ∀ (j : ℕ) (S : SmoothCcTensor g r s),

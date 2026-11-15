@@ -1383,6 +1383,7 @@ private theorem deTurckLieConnectionDifferenceDerivativeBackgroundTransfer_sub
   unfold deTurckLieConnectionDifferenceDerivativeBackgroundTransfer
   rw [slotExtendIter_sub, rsDomDomCongr_sub]
 
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_two_deTurckLieConnectionDifferenceDerivativeBackgroundTransfer_le
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 4) :
     covariantJetNormSq (I := I) (M := M) g 2

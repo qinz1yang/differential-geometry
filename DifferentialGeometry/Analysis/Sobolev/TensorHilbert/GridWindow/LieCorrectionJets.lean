@@ -82,6 +82,7 @@ private theorem mcd_correction_sub (g₀ : SmoothRiemannianMetric I M)
   rw [hA, hB]
   module
 
+omit [I.Boundaryless] in
 theorem mcdBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMetric I M) :
     ∃ K : ℕ → ℝ, (∀ j, 0 ≤ K j) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)

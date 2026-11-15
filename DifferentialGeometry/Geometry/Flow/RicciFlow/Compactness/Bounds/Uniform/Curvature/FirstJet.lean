@@ -788,7 +788,7 @@ theorem uniformRmJetOne
     · exact (hjet3 x (Set.mem_univ x)).trans
         (le_mul_of_one_le_right (le_trans zero_le_one hΛ) hsqrt))
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem uniformRmSecOne_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ Kb₀ Kb₁ : ℝ}
     (hΛ : 1 ≤ Λ)

@@ -2230,7 +2230,7 @@ private theorem lieCorrectionZeroKappa_self_sub
     kappa_self (I := I) (M := M) g gU U hUtie,
     ← domDomCongrSection_sub, ← koszulCovecCc_sub]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem covariantJetNormSq_one_lieCorrectionZeroKappa_self_le
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2) :
     covariantJetNormSq (I := I) (M := M) g 1

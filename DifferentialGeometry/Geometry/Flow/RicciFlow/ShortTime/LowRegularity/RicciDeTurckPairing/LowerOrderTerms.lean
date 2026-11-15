@@ -55,6 +55,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_slotExtendIter_two_le
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 3) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -80,6 +81,7 @@ private theorem covariantJetNormSq_slotExtendIter_two_le
         covariantJetNormSq (I := I) (M := M) g 2 T := by
       rw [pow_two, mul_assoc]
 
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_slotExtendIter_three_le
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 3) :
     covariantJetNormSq (I := I) (M := M) g 2

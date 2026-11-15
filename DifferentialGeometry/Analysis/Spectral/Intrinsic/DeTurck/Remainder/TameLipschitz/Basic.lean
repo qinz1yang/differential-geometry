@@ -261,6 +261,7 @@ private lemma l2JetWindow_mono (g₀ : SmoothRiemannianMetric I M) (P : SmoothCc
     (fun (j : ℕ) _ _ => sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖)
   linarith
 
+omit [I.Boundaryless] in
 private theorem operatorFieldComposition_l2JetWindow_le (g₀ : SmoothRiemannianMetric I M)
     (p a b : ℕ) (i : ℕ) (WinVal : ℝ) (_hWin1 : 1 ≤ WinVal)
     (Φ : SmoothCcTensor g₀ a b) (W : SmoothCcTensor g₀ p a)

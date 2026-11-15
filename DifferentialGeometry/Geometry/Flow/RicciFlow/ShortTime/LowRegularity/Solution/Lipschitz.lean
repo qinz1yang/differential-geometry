@@ -4624,6 +4624,7 @@ private theorem lieCov_pair_h1
       simp only [B]
       ring
 
+omit [I.Boundaryless] in
 private theorem ipLowCc_bounds_lip
     (g : SmoothRiemannianMetric I M)
     (C1 C2 J Wb Wm p u : ℝ)
@@ -4736,6 +4737,7 @@ theorem vbmcd_perm_eq
   rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]
   exact toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_domDomCongr_slotExtend (I := I) (M := M) g gm x d
 
+omit [I.Boundaryless] in
 theorem vbmcd_h2_lip
     (g gm : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 2 (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gm) ≤
@@ -4745,6 +4747,7 @@ theorem vbmcd_h2_lip
   rw [vbmcd_perm_eq, covariantJetNormSq_rsDomDomCongrSection]
   exact covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _
 
+omit [I.Boundaryless] in
 private theorem vbmcd_sub_h1_lip
     (g gT gU : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 1
@@ -4758,6 +4761,7 @@ private theorem vbmcd_sub_h1_lip
     covariantJetNormSq_rsDomDomCongrSection]
   exact covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _
 
+omit [I.Boundaryless] in
 private theorem vbmcd_bounds_lip
     (g gT gU : SmoothRiemannianMetric I M)
     (bm b0 b1 p u : ℝ)

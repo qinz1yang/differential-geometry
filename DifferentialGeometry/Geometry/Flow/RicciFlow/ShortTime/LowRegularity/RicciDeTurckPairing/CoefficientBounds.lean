@@ -547,7 +547,7 @@ theorem reindexedCometricDoubleTrace_metricPerturbationPath_jointlySmooth
       (metricPerturbationPath (I := I) g T 0 hδ hδZ q.2) q.1)
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_metricPerturbationPath_jointlySmooth
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}
@@ -664,7 +664,7 @@ theorem lieCorrectionZeroVectorBundleDerivativeCoefficient_metricPerturbationPat
   simpa only [linearizedRicciCovariantJetJointSmoothness, lieCorrectionZeroVectorBundleDerivativeCoefficient] using hs
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem slotExtendedMetricConnectionDifferenceLoweredCoefficient_metricPerturbationPath_jointlySmooth
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}
@@ -4329,6 +4329,7 @@ theorem exists_lieCorrectionZeroVectorBundleDerivativeCoefficient_secondOrder_bo
         congrArg (fun x : ℝ => x * (1 + A) ^ 2) hBR.symm
     _ ≤ (B R * (1 + A)) ^ 2 := le_rfl
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_slotExtendIter_three_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) :
@@ -5766,6 +5767,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureDerivativeCoefficient_covar
     _ = (B R * (1 + A)) ^ 2 := by ring
     _ ≤ (B R * (1 + A)) ^ 2 := le_rfl
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_slotExtendIter_two_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) :

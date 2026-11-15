@@ -54,6 +54,7 @@ lemma sq_le_one_add_sq {A : ℝ} (hA : 0 ≤ A) :
 private local instance instCompleteSpaceE_linearTerms : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_sub_le
     (g gT gU : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 2

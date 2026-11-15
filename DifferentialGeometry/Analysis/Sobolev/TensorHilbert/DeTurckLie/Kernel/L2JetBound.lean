@@ -435,7 +435,7 @@ noncomputable abbrev deTurckLieConnectionDifferenceDerivativeSym := @deTurckLieC
 noncomputable abbrev deTurckLieConnectionDifferenceDerivativePairTrace := @deTurckLieConnectionDifferenceDerivativePairTraceOperator
 abbrev deTurckLieConnectionDifferenceDerivativeSigma := @CurvatureCoefficientDifferenceJetTower.pairTraceSlotPermutation
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem quad_tower
     (g₀ ga gb : SmoothRiemannianMetric I M)
     (j : ℕ) (x : M) (b : ℕ → ℝ) (hb : ∀ l, 0 ≤ b l)

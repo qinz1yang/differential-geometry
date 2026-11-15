@@ -887,7 +887,7 @@ private lemma palatiniTermSlotEndoCc_two_eq_reindex_slotExtend (g₀ : SmoothRie
   rw [← Tensor0SSpace.eval_eq, ← Tensor0SSpace.eval_eq]
   rw [hLHS, e1, e2, e3, e4, e5, e6]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 lemma palatiniTermSlot2_riemannianFiberNormSq_le (g₀ g₁ : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + j) x
         ((iteratedCovGrad (I := I) g₀ 3 4 j
@@ -984,7 +984,7 @@ def deTurckLieCovariantDerivativeSecondOrderCoefficient (g₀ g₁ : SmoothRiema
   bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 2
     (connectionDifferenceEndomorphism (I := I) (M := M) g₀ g₁)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_l2 (g₀ g₁ : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + j) x
         ((iteratedCovGrad (I := I) g₀ 3 4 j
@@ -1001,7 +1001,7 @@ theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_l2 (g₀ g₁ : Smoo
       (connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero
         (I := I) (M := M) g₀ g₁).symm j x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem deTurckLieCovariantDerivativeSecondOrderCoefficient_sub_l2
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + j) x

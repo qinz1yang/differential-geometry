@@ -178,6 +178,7 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
   exact hK (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) (convexPerturbation (I := I) g₀ T T' s)
     hδP_le hδP htie hPball i hi
 
+omit [I.Boundaryless] in
 theorem ricciDeTurckPrincipalCoefficient_sub_jet_l2_sq_le
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -322,6 +323,7 @@ theorem traceHessianCoeff_sub_eq_reindex_deTurckPrincipalCometricCoeff
     traceHessianFib, traceHessianFib, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.comp_apply, domDomCongrFib_apply]
 
+omit [I.Boundaryless] in
 theorem traceHessianCoeff_sub_jet_norm_sq_le
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -343,6 +345,7 @@ theorem traceHessianCoeff_sub_jet_norm_sq_le
       (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁) traceHessianSlotPerm i x]
   exact hC g₁ i x
 
+omit [I.Boundaryless] in
 theorem traceHessianCoeff_sub_background_jetL2_le_inverseMetricDifferenceSlotCoefficient_jetL2
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧

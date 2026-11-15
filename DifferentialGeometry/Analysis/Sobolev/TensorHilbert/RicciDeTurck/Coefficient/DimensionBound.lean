@@ -76,7 +76,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem ricciJetC_nonneg (i : ℕ) : 0 ≤ ricciJetC (E := E) i := by
   exact mul_nonneg (by norm_num) (pccJetC_nonneg (E := E) i)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem pcc_riemannianFiberNormSq_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i) x
@@ -93,7 +93,7 @@ theorem pcc_riemannianFiberNormSq_le
   simp only [pccJetC]
   ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem ricci_riemannianFiberNormSq_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i) x
@@ -143,7 +143,7 @@ theorem traceCoeff_sub_eq
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     domDomCongrFib_apply]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem trace_riemannianFiberNormSq_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i) x
@@ -203,6 +203,7 @@ private theorem jetL2_of_riemannianFiberNormSq
     (I := I) (M := M) g 2 (2 + j)
     (iteratedCovGrad (I := I) g 2 2 j B)).symm
 
+omit [I.Boundaryless] in
 theorem pcc_l2_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 4 2 i
@@ -215,6 +216,7 @@ theorem pcc_l2_le
     (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁) (pccJetC (E := E) i) i
     (pcc_riemannianFiberNormSq_le (I := I) (M := M) g₀ g₁ i)
 
+omit [I.Boundaryless] in
 theorem ricci_l2_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 4 2 i
@@ -229,6 +231,7 @@ theorem ricci_l2_le
     (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁) (ricciJetC (E := E) i) i
     (ricci_riemannianFiberNormSq_le (I := I) (M := M) g₀ g₁ i)
 
+omit [I.Boundaryless] in
 theorem trace_l2_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 4 2 i

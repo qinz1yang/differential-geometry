@@ -84,7 +84,7 @@ theorem orthonormalFrame_parseval_expand
   · intro b _ hba; rw [horth a b, ite_eq_right (fun h => hba h.symm), mul_zero]
   · intro h; exact absurd (Finset.mem_univ a) h
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem pointwiseTensorCurv_toSection_eq_genuine_add_bracket_ofOrthonormal
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x)

@@ -221,7 +221,7 @@ theorem metricDifference_orderPos_bound (gBase g₀ : SmoothRiemannianMetric I M
         TensorRSSpace 0 (2 + (a + 1)) I x)‖ ≤ Λ := by
   exact DifferentialGeometry.Geometry.Metric.metricDifference_orderPos_bound (I := I) (M := M) gBase g₀ a hjet x
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 theorem metricDifference_jetEnvelope (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}

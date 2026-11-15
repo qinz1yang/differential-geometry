@@ -42,6 +42,7 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorMultilinear
 open DifferentialGeometry.Tensor.TensorRSRiemannian
 open DifferentialGeometry.Tensor.Tensor0SRiemannian
 
+omit [BoundarylessManifold I M] in
 private theorem oneMinusConnLapSmooth_section_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M) (Sfam : ℝ → SmoothCcTensor g₀ 0 2) (S : Set ℝ)
     (hSfam : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
@@ -69,6 +70,7 @@ private theorem oneMinusConnLapSmooth_section_jointContMDiffOn
       SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
   rw [hsec]
 
+omit [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmoothIter_section_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M) (Sfam : ℝ → SmoothCcTensor g₀ 0 2) (S : Set ℝ) (k : ℕ)
     (hSfam : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
@@ -185,6 +187,7 @@ private theorem tensorInnerPointwise_diag_section_jointContMDiffOn
     (fun p => loweredCompose (I := I) (M := M) g₀ 0 2 α p.1 ((Sfam p.2).toFun p.1))
     hcoeff_S hcoeff_S
 
+omit [BoundarylessManifold I M] in
 theorem deTurckRHSReconSection_oneMinusConnLapIter_normSq_continuousOn
     (g₀ : SmoothRiemannianMetric I M) {T : ℝ}
     (Rjt : ℝ → SmoothCcTensor g₀ 0 2) (k : ℕ)

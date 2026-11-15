@@ -510,6 +510,7 @@ private lemma curvSmul (g₀ : SmoothRiemannianMetric I M)
             (riemannLoweredContractionB (I := I) (M := M) g₀) T)
   rw [operatorFieldComposition_smul_right, operatorFieldComposition_smul_right, smul_add]
 
+omit [I.Boundaryless] in
 private theorem curvCap (g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ1 : 1 ≤ Λ) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2)
@@ -893,6 +894,7 @@ theorem pairMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ�
   exact hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _
     hC2_nn hC4_nn hP2 hP4
 
+omit [I.Boundaryless] in
 theorem curvMark (g₀ : SmoothRiemannianMetric I M) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2),
