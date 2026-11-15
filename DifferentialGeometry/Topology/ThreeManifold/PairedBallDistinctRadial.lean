@@ -264,7 +264,7 @@ variable
         (H (Quot.mk _ ⟨endpoint s true, x⟩)) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
         a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s true hends x).val)
-  (hu : ∀ (v : PairedBallDistinctLocalMaps.Rest endpoint s) (x : PuncturedFactor N endpoint chart v.val),
+  (hu : ∀ (v : PairedBallMerge.RemainingVertex endpoint s) (x : PuncturedFactor N endpoint chart v.val),
     mergePuncturedFactorHomeomorph N endpoint chart s a b hends
       (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩)
 
@@ -332,7 +332,7 @@ theorem merge_homeomorph_radialPoint (e : {e // e ≠ s}) (t : Bool)
           (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
           (fun e t => (mergeFlag N endpoint chart s a b e t).snd) (e,t) (r • z.val)
       rw [mergeFlag_flagMap_right N endpoint chart s a b e t hi hj, hqval, hyval]
-    · let v : PairedBallDistinctLocalMaps.Rest endpoint s := ⟨endpoint e.val t,hi,hj⟩
+    · let v : PairedBallMerge.RemainingVertex endpoint s := ⟨endpoint e.val t,hi,hj⟩
       let x := radialPoint N endpoint chart hdisj e.val t z r hr
       obtain ⟨q,hq,hqval⟩ := (mergePuncturedFactorHomeomorph_eq_inr_iff N endpoint chart s a hends b v _ x).mp (hu v x)
       rw [hq]

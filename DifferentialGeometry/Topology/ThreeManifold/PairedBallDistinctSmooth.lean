@@ -68,7 +68,7 @@ variable
         (H (Quot.mk _ ⟨endpoint s true, x⟩)) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
         a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s true hends x).val)
-  (hu : ∀ (v : PairedBallDistinctLocalMaps.Rest endpoint s) (x : PuncturedFactor N endpoint chart v.val),
+  (hu : ∀ (v : PairedBallMerge.RemainingVertex endpoint s) (x : PuncturedFactor N endpoint chart v.val),
     mergePuncturedFactorHomeomorph N endpoint chart s a b hends
       (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩)
 
@@ -120,14 +120,14 @@ theorem exists_smooth_distinct_merge_of_representatives
   let _ : ChartedSpace (EuclideanHalfSpace 3)
       ↥((⋃ p, (b p).chart '' ball (0 : PairedBallDistinctSmooth.E3) 1)ᶜ) := D.toChartedSpace
   let _ : ChartedSpace (EuclideanHalfSpace 3)
-      (Σ v : PairedBallDistinctLocalMaps.Rest endpoint s, PuncturedFactor N endpoint chart v.val) :=
-    sigmaChartedSpace (M := fun v : PairedBallDistinctLocalMaps.Rest endpoint s => PuncturedFactor N endpoint chart v.val)
+      (Σ v : PairedBallMerge.RemainingVertex endpoint s, PuncturedFactor N endpoint chart v.val) :=
+    sigmaChartedSpace (M := fun v : PairedBallMerge.RemainingVertex endpoint s => PuncturedFactor N endpoint chart v.val)
   dsimp only
   let split : (Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
       (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
       (fun e t => (mergeFlag N endpoint chart s a b e t).snd) v) ≃ₜ
       (↥((⋃ p, (b p).chart '' ball (0 : PairedBallDistinctSmooth.E3) 1)ᶜ) ⊕
-        (Σ v : PairedBallDistinctLocalMaps.Rest endpoint s, PuncturedFactor N endpoint chart v.val)) :=
+        (Σ v : PairedBallMerge.RemainingVertex endpoint s, PuncturedFactor N endpoint chart v.val)) :=
     mergePuncturedFactorHomeomorph N endpoint chart s a b hends
   have hsplit : IsLocalDiffeomorph (𝓡∂ 3) (𝓡∂ 3) ∞ split :=
     mergePuncturedFactorHomeomorph_isLocalDiffeomorph N endpoint chart s a hends b C D C'
@@ -201,7 +201,7 @@ variable
         (H (Quot.mk _ ⟨endpoint s true, x⟩)) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
         a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s true hends x).val)
-  (hu : ∀ (v : PairedBallDistinctLocalMaps.Rest endpoint s) (x : PuncturedFactor N endpoint chart v.val),
+  (hu : ∀ (v : PairedBallMerge.RemainingVertex endpoint s) (x : PuncturedFactor N endpoint chart v.val),
     mergePuncturedFactorHomeomorph N endpoint chart s a b hends
       (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩)
 
@@ -286,7 +286,7 @@ variable
         (H (Quot.mk _ ⟨endpoint s true, x⟩)) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
         a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s true hends x).val)
-  (hu : ∀ (v : PairedBallDistinctLocalMaps.Rest endpoint s) (x : PuncturedFactor N endpoint chart v.val),
+  (hu : ∀ (v : PairedBallMerge.RemainingVertex endpoint s) (x : PuncturedFactor N endpoint chart v.val),
     mergePuncturedFactorHomeomorph N endpoint chart s a b hends
       (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩)
 
@@ -309,7 +309,7 @@ theorem exists_smooth_distinct_merge_atlas
     ∃ C : (v : V) → SmoothBoundaryAtlas (𝓡 3) 3
         {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
           ⋃ p, flagMap N endpoint chart p '' ball (0 : PairedBallDistinctSmooth.E3) 1},
-      ∃ C' : (v : Option (PairedBallDistinctLocalMaps.Rest endpoint s)) → SmoothBoundaryAtlas (𝓡 3) 3
+      ∃ C' : (v : Option (PairedBallMerge.RemainingVertex endpoint s)) → SmoothBoundaryAtlas (𝓡 3) 3
         {x : (mergeFactor N endpoint chart s a v).Carrier |
           (⟨v, x⟩ : Σ v, (mergeFactor N endpoint chart s a v).Carrier) ∉
             ⋃ p, flagMap (mergeFactor N endpoint chart s a)
@@ -493,7 +493,7 @@ theorem exists_smooth_merge_homeomorph
     ∃ C : (v : V) → SmoothBoundaryAtlas (𝓡 3) 3
         {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
           ⋃ p, flagMap N endpoint chart p '' ball (0 : PairedBallDistinctSmooth.E3) 1},
-      ∃ C' : (v : Option (PairedBallDistinctLocalMaps.Rest endpoint s)) → SmoothBoundaryAtlas (𝓡 3) 3
+      ∃ C' : (v : Option (PairedBallMerge.RemainingVertex endpoint s)) → SmoothBoundaryAtlas (𝓡 3) 3
         {x : (mergeFactor N endpoint chart s a v).Carrier |
           (⟨v, x⟩ : Σ v, (mergeFactor N endpoint chart s a v).Carrier) ∉
             ⋃ p, flagMap (mergeFactor N endpoint chart s a)

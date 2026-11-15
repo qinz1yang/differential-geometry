@@ -37,28 +37,28 @@ theorem tail_records_bound
     recs ha hpref hpres hrecent hkm
 
 theorem neckRadius_band (ps : ℕ → CutoffParameters) (r : ℕ → ℝ)
-    (hbefore : ∀ m t, t ≤ activation m →
+    (hbefore : ∀ m t, t ≤ Surgery.PreparedSpatialChain.activation m →
       (ps (m + 1)).neckRadius t = (ps m).neckRadius t)
-    (hafter : ∀ m t, activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
+    (hafter : ∀ m t, Surgery.PreparedSpatialChain.activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
     (k m : ℕ) (hkm : k + 1 ≤ m) {t : ℝ}
-    (hleft : activation k < t) (hright : t ≤ activation (k + 1)) :
+    (hleft : Surgery.PreparedSpatialChain.activation k < t) (hright : t ≤ Surgery.PreparedSpatialChain.activation (k + 1)) :
     (ps m).neckRadius t = r (k + 1) := by
   induction m, hkm using Nat.le_induction with
   | base => exact hafter k t hleft
   | succ m hkm ih =>
-    exact (hbefore m t (hright.trans (activation_strictMono.monotone hkm))).trans ih
+    exact (hbefore m t (hright.trans (Surgery.PreparedSpatialChain.activation_strictMono.monotone hkm))).trans ih
 
 theorem neckRadius_band_of_compat (q : CutoffParameters) (ps : ℕ → CutoffParameters)
     (r : ℕ → ℝ)
-    (hbefore : ∀ m t, t ≤ activation m →
+    (hbefore : ∀ m t, t ≤ Surgery.PreparedSpatialChain.activation m →
       (ps (m + 1)).neckRadius t = (ps m).neckRadius t)
-    (hafter : ∀ m t, activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
+    (hafter : ∀ m t, Surgery.PreparedSpatialChain.activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
     (hq : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ), q.neckRadius t = (ps (n + 1)).neckRadius t)
-    (k : ℕ) {t : ℝ} (hleft : activation k < t) (hright : t ≤ activation (k + 1)) :
+    (k : ℕ) {t : ℝ} (hleft : Surgery.PreparedSpatialChain.activation k < t) (hright : t ≤ Surgery.PreparedSpatialChain.activation (k + 1)) :
     q.neckRadius t = r (k + 1) := by
   have hkt : (k : ℝ) < t := (nat_le_activation k).trans_lt hleft
   have hkceil : k ≤ Nat.ceil t := by exact_mod_cast hkt.le.trans (Nat.le_ceil t)
-  have ht0 : 0 ≤ t := (activation_pos k).le.trans hleft.le
+  have ht0 : 0 ≤ t := (Surgery.PreparedSpatialChain.activation_pos k).le.trans hleft.le
   rw [hq (Nat.ceil t) t ⟨ht0, Nat.le_ceil t⟩]
   exact neckRadius_band ps r hbefore hafter k (Nat.ceil t + 1)
     (Nat.succ_le_succ hkceil) hleft hright

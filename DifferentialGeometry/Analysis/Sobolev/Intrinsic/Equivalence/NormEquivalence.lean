@@ -398,7 +398,7 @@ private lemma contDiff_chartSmoothExt_local
     (hf_support : tsupport f ⊆ (chartAt H α).source)
     (hf_compact : IsCompact (tsupport f)) :
     ContDiff ℝ ∞
-      (Chart.smoothExtensionScalar
+      (Chart.smoothExtension
         (I := I) (M := M) α f) := by
   classical
   rw [contDiff_iff_contDiffAt]
@@ -449,7 +449,7 @@ private lemma contDiff_chartSmoothExt_local
       exact (toEuclidean (E := E)).symm_apply_apply w
     have htarget_at_z : (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target := by
       rw [hsymm_eq]; exact hw_target
-    change Chart.smoothExtensionScalar
+    change Chart.smoothExtension
         (I := I) (M := M) α f z =
       f ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
     change (if (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target then
@@ -665,7 +665,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
   have h_step1 := hCbridge_bound h_gNormGrad_meas h_gNormGrad_support
   refine h_step1.trans ?_
   have h_chartSmoothExt_smooth : ContDiff ℝ ∞
-      (Chart.smoothExtensionScalar
+      (Chart.smoothExtension
         (I := I) (M := M) α f) :=
     contDiff_chartSmoothExt_local (I := I) (M := M) α hf_smooth hf_support_chart hf_compact
   have h_pt_bound : ∀ y : EuclN_E,
@@ -673,7 +673,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
         (gNormGrad (I := I) (M := M) g f) y ≤
         Real.sqrt M_g_α * Real.sqrt B *
           ‖fderiv ℝ
-            (Chart.smoothExtensionScalar
+            (Chart.smoothExtension
               (I := I) (M := M) α f) y‖ := by
     intro y
     by_cases hy_in : y ∈
@@ -749,7 +749,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
                 ((toEuclidean (E := E)).symm y))^2) ≤
             Real.sqrt B *
               ‖fderiv ℝ
-                (Chart.smoothExtensionScalar
+                (Chart.smoothExtension
                   (I := I) (M := M) α f) y‖ := by
           have h_sqrt_le := Real.sqrt_le_sqrt h_sq_le
           rw [Real.sqrt_mul hB_nn] at h_sqrt_le
@@ -768,12 +768,12 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
             ≤ Real.sqrt M_g_α *
               (Real.sqrt B *
                 ‖fderiv ℝ
-                  (Chart.smoothExtensionScalar
+                  (Chart.smoothExtension
                     (I := I) (M := M) α f) y‖) :=
               mul_le_mul_of_nonneg_left h_sqrt_partial_le h_sqrt_M_nn
           _ = Real.sqrt M_g_α * Real.sqrt B *
               ‖fderiv ℝ
-                (Chart.smoothExtensionScalar
+                (Chart.smoothExtension
                   (I := I) (M := M) α f) y‖ := by ring
       · have hz_off_f : z ∉ tsupport f := fun hin => hz_pou (hf_support hin)
         rw [gNormGrad_eq_zero_of_notMem_tsupport (I := I) (M := M) g hf_smooth hz_off_f]
@@ -791,7 +791,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
       eLpNorm
         (fun y : EuclN_E => Real.sqrt M_g_α * Real.sqrt B *
           ‖fderiv ℝ
-            (Chart.smoothExtensionScalar
+            (Chart.smoothExtension
               (I := I) (M := M) α f) y‖) p
         ((volume : Measure EuclN_E).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -821,20 +821,20 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
   have h_csqrt_nn : 0 ≤ Csqrt := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   have h_eq_fun : (fun y : EuclN_E => Real.sqrt M_g_α * Real.sqrt B *
         ‖fderiv ℝ
-          (Chart.smoothExtensionScalar
+          (Chart.smoothExtension
             (I := I) (M := M) α f) y‖) =
       (fun y : EuclN_E => Csqrt *
         ‖fderiv ℝ
-          (Chart.smoothExtensionScalar
+          (Chart.smoothExtension
             (I := I) (M := M) α f) y‖) := by
     funext y
     show Real.sqrt M_g_α * Real.sqrt B *
         ‖fderiv ℝ
-          (Chart.smoothExtensionScalar
+          (Chart.smoothExtension
             (I := I) (M := M) α f) y‖ =
       Csqrt *
         ‖fderiv ℝ
-          (Chart.smoothExtensionScalar
+          (Chart.smoothExtension
             (I := I) (M := M) α f) y‖
     rw [show Csqrt = Real.sqrt M_g_α * Real.sqrt B from rfl]
   rw [h_eq_fun] at h_eLpNorm_le
@@ -842,7 +842,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
       eLpNorm
         (fun y : EuclN_E => Csqrt *
           ‖fderiv ℝ
-            (Chart.smoothExtensionScalar
+            (Chart.smoothExtension
               (I := I) (M := M) α f) y‖) p
         ((volume : Measure EuclN_E).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -851,7 +851,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
       eLpNorm
         (fun y : EuclN_E =>
           ‖fderiv ℝ
-            (Chart.smoothExtensionScalar
+            (Chart.smoothExtension
               (I := I) (M := M) α f) y‖) p
         ((volume : Measure EuclN_E).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -863,7 +863,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
       (c := Csqrt)
       (f := fun y : EuclN_E =>
         ‖fderiv ℝ
-          (Chart.smoothExtensionScalar
+          (Chart.smoothExtension
             (I := I) (M := M) α f) y‖)
     exact h
   rw [h_eLp_const] at h_eLpNorm_le
@@ -871,7 +871,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
     DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
       (I := I) (M := M) (α := α)
   have h_support_smooth_ext : tsupport
-      (Chart.smoothExtensionScalar
+      (Chart.smoothExtension
         (I := I) (M := M) α f) ⊆
       DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α := by
@@ -887,7 +887,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
         hf_compact.image_of_continuousOn h_cont
       exact h1.image (toEuclidean (E := E)).continuous
     have h_sub_image : tsupport
-        (Chart.smoothExtensionScalar
+        (Chart.smoothExtension
           (I := I) (M := M) α f) ⊆
         (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) := by
       apply closure_minimal _ hK_compact.isClosed
@@ -904,7 +904,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
       exact hf_support_chart hx
     exact ⟨extChartAt I α x, (extChartAt I α).map_source hxsource, rfl⟩
   have h_compact_smooth_ext : HasCompactSupport
-      (Chart.smoothExtensionScalar
+      (Chart.smoothExtension
         (I := I) (M := M) α f) := by
     have hK_compact : IsCompact ((toEuclidean (E := E)) ''
         ((extChartAt I α) '' (tsupport f))) := by
@@ -918,7 +918,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
         hf_compact.image_of_continuousOn h_cont
       exact h1.image (toEuclidean (E := E)).continuous
     have h_sub_image : tsupport
-        (Chart.smoothExtensionScalar
+        (Chart.smoothExtension
           (I := I) (M := M) α f) ⊆
         (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) := by
       apply closure_minimal _ hK_compact.isClosed

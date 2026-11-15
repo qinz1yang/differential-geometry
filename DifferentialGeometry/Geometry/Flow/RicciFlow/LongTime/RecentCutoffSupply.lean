@@ -19,18 +19,18 @@ universe u
 theorem recentCutoffSupply_of_tailBound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : CutoffRecords F q) (r : ℕ → ℝ) (hr_pos : ∀ k, 0 < r k)
-    (hband : ∀ (k : ℕ) (t : ℝ), activation k < t → t ≤ activation (k + 1) →
+    (hband : ∀ (k : ℕ) (t : ℝ), Surgery.PreparedSpatialChain.activation k < t → t ≤ Surgery.PreparedSpatialChain.activation (k + 1) →
       q.neckRadius t = r (k + 1))
     (hrec : ∀ (k n : ℕ) (i : Fin (F.tower.history n).eventCount),
       Surgery.preparedSpatialHorizon k < (F.tower.history n).time i.succ →
       ∀ h, (records n i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1)) :
     RecentCutoffSupply records := by
   intro η hη
-  refine ⟨activation (Nat.ceil η⁻¹ + 1), activation_pos _, ?_⟩
+  refine ⟨Surgery.PreparedSpatialChain.activation (Nat.ceil η⁻¹ + 1), Surgery.PreparedSpatialChain.activation_pos _, ?_⟩
   intro t ht n i hi h
   obtain ⟨k, hNk, hleft, hright⟩ := exists_activation_band (Nat.ceil η⁻¹) t ht
   have hafter : Surgery.preparedSpatialHorizon k < (F.tower.history n).time i.succ := by
-    have hhalf : activation k / 2 < t / 2 := by linarith
+    have hhalf : Surgery.PreparedSpatialChain.activation k / 2 < t / 2 := by linarith
     exact ((fullHorizon_lt_half_activation k).trans hhalf).trans_le hi.1
   calc (records n i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1) := hrec k n i hafter h
     _ ≤ η * r (k + 1) :=
@@ -110,9 +110,9 @@ theorem recentCutoffSupply_of_chain {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hrecent : ∀ k (i : Fin (Hs (k + 1)).eventCount),
       (Hs k).horizon < (Hs (k + 1)).time i.succ →
       ∀ h, (recs (k + 1) i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1))
-    (hbefore : ∀ m t, t ≤ activation m →
+    (hbefore : ∀ m t, t ≤ Surgery.PreparedSpatialChain.activation m →
       (ps (m + 1)).neckRadius t = (ps m).neckRadius t)
-    (hafter : ∀ m t, activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
+    (hafter : ∀ m t, Surgery.PreparedSpatialChain.activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
     (hq : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ), q.neckRadius t = (ps (n + 1)).neckRadius t)
     (hbridge : ∀ (n : ℕ) (i : Fin (F.tower.history n).eventCount),
       ∃ j : Fin (Hs (n + 1)).eventCount,

@@ -53,10 +53,10 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma chartSmoothExt_pou_value_bounded
     (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ y : EuclN, |Chart.smoothExtensionScalar (I := I) (M := M) α
+      ∀ y : EuclN, |Chart.smoothExtension (I := I) (M := M) α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y| ≤ C := by
   classical
-  let f : EuclN → ℝ := Chart.smoothExtensionScalar (I := I) (M := M) α
+  let f : EuclN → ℝ := Chart.smoothExtension (I := I) (M := M) α
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
   have hCD : ContDiff ℝ (⊤ : ℕ∞) f :=
     contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
@@ -94,7 +94,7 @@ lemma chartSmoothExt_pou_value_bounded
       have hf : f y = 0 := by
         by_contra hfy
         exact h (by simp [Function.support, hfy])
-      rw [show Chart.smoothExtensionScalar (I := I) (M := M) α
+      rw [show Chart.smoothExtension (I := I) (M := M) α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y = 0 by simpa [f] using hf]
       simp
 
@@ -704,11 +704,11 @@ lemma iteratedWeakSobolevNorm_tensorChartComp_le_rawClassical
           eLpNorm (fun y =>
             ‖iteratedFDeriv ℝ m (chartPushedRaw (I := I) (M := M) α
               (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx)) y‖) 2
-            (volume.restrict (tsupport (Chart.smoothExtensionScalar (I := I) (M := M) α
+            (volume.restrict (tsupport (Chart.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))))) := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set η : EuclN → ℝ := Chart.smoothExtensionScalar (I := I) (M := M) α
+  set η : EuclN → ℝ := Chart.smoothExtension (I := I) (M := M) α
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hη_def
   set v : EuclN → ℝ := chartPushedRaw (I := I) (M := M) α
     (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx) with hv_def
@@ -764,7 +764,7 @@ lemma iteratedWeakSobolevNorm_tensorChartComp_le_rawClassical
       · obtain ⟨z, hz_target, hzy⟩ := hy_target
         have hy_symm : (toEuclidean (E := E)).symm y = z := by
           rw [← hzy]; exact (toEuclidean (E := E)).symm_apply_apply z
-        have hval : Chart.smoothExtensionScalar (I := I) (M := M) α
+        have hval : Chart.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y =
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
@@ -1277,7 +1277,7 @@ lemma chartPushedRaw_raw_eq_sum_transCoeffE_raw_on_pou_tsupport
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tsupport_chartSmoothExt_pou_subset_chartImage
     (α : M) :
-    tsupport (Chart.smoothExtensionScalar (I := I) (M := M) α
+    tsupport (Chart.smoothExtension (I := I) (M := M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆
       (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) ''
         (tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
@@ -1288,7 +1288,7 @@ lemma tsupport_chartSmoothExt_pou_subset_chartImage
   have hPOU_tsupp : tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆
       (chartAt H α).source :=
     chartAtlasPOU_isSubordinate (I := I) (M := M) α
-  have hη_support_KP : Function.support (Chart.smoothExtensionScalar (I := I) (M := M) α
+  have hη_support_KP : Function.support (Chart.smoothExtension (I := I) (M := M) α
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆ KP := by
     intro y hy
     by_contra hyK
@@ -1297,7 +1297,7 @@ lemma tsupport_chartSmoothExt_pou_subset_chartImage
     · obtain ⟨z, hz_target, hzy⟩ := hy_target
       have hy_symm : (toEuclidean (E := E)).symm y = z := by
         rw [← hzy]; exact (toEuclidean (E := E)).symm_apply_apply z
-      have hval : Chart.smoothExtensionScalar (I := I) (M := M) α
+      have hval : Chart.smoothExtension (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y =
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
@@ -1397,7 +1397,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
     (γ α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∫⁻ y in chartTargetEuclid (I := I) (M := M) α ∩
-          tsupport (Chart.smoothExtensionScalar (I := I) (M := M) α
+          tsupport (Chart.smoothExtension (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)),
         ENNReal.ofReal (
           ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
@@ -1420,7 +1420,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
   set v_γ : (Q : TensorCompIdx (E := E) r s) → EuclN → ℝ := fun Q =>
     chartPushedRaw (I := I) (M := M) γ
       (tensorChartComponentRaw (I := I) (M := M) g r s T γ Q.1 Q.2) with hvγ_def
-  set K_α : Set EuclN := tsupport (Chart.smoothExtensionScalar (I := I) (M := M) α
+  set K_α : Set EuclN := tsupport (Chart.smoothExtension (I := I) (M := M) α
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) with hKα_def
   set K_M : Set M := tsupport
       ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) ∩

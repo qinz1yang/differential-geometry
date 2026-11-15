@@ -54,7 +54,7 @@ private lemma chartPushedPartial_eq_fderiv_chartSmoothExt
     (v : SmoothScalar g) {y : EuclN}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushedPartial (I := I) (M := M) g α j v y =
-      (fderiv ℝ (Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+      (fderiv ℝ (Sobolev.Chart.smoothExtension (I := I) (M := M) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
         (EuclideanSpace.single j 1) := by
   classical
@@ -75,7 +75,7 @@ private lemma chartPushedPartial_eq_fderiv_chartSmoothExt
     unfold chartPushed
     rfl
   rw [h_chartPushed]
-  have h_chartSmoothExt : Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+  have h_chartSmoothExt : Sobolev.Chart.smoothExtension (I := I) (M := M) α
       (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x) z =
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) *
@@ -96,7 +96,7 @@ private lemma chartPushedPartial_aeEq_fderiv_chartSmoothExt
     chartPushedPartial (I := I) (M := M) g α j v =ᵐ[
         (chartPulledWeightedMeasure (I := I) g α).restrict
           (chartTargetEuclid (I := I) (M := M) α)]
-      (fun y : EuclN => (fderiv ℝ (Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+      (fun y : EuclN => (fderiv ℝ (Sobolev.Chart.smoothExtension (I := I) (M := M) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
         (EuclideanSpace.single j 1)) := by
   refine (MeasureTheory.ae_restrict_iff'
@@ -110,7 +110,7 @@ private lemma chartPushedPartial_aeEq_fderiv_chartSmoothExt_volume
     (v : SmoothScalar g) :
     chartPushedPartial (I := I) (M := M) g α j v =ᵐ[
         (volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)]
-      (fun y : EuclN => (fderiv ℝ (Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+      (fun y : EuclN => (fderiv ℝ (Sobolev.Chart.smoothExtension (I := I) (M := M) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
         (EuclideanSpace.single j 1)) := by
   refine (MeasureTheory.ae_restrict_iff'
@@ -459,7 +459,7 @@ theorem chartPushedPartial_h1_lipschitz
     · exact hC_grad_nn
   refine ⟨C, hC_nn, ?_⟩
   intro v
-  let f : EuclN → ℝ := Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+  let f : EuclN → ℝ := Sobolev.Chart.smoothExtension (I := I) (M := M) α
     (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)
   let df : EuclN → ℝ := fun y => (fderiv ℝ f y) (EuclideanSpace.single j 1)
   have h_funeq : f = smoothChartExt (I := I) (M := M) g α v := by

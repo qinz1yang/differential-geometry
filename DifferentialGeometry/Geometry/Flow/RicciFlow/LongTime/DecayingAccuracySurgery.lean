@@ -36,9 +36,9 @@ theorem exists_surgery_with_decaying_accuracy_of_cutoffRecords {P : OrientedThre
     (hrecent : ∀ k (i : Fin (Hs (k + 1)).eventCount),
       (Hs k).horizon < (Hs (k + 1)).time i.succ →
       ∀ h, (recs (k + 1) i).nominalRadius h ≤ (1 / ((k : ℝ) + 2)) * r (k + 1))
-    (hbefore : ∀ m t, t ≤ activation m →
+    (hbefore : ∀ m t, t ≤ Surgery.PreparedSpatialChain.activation m →
       (ps (m + 1)).neckRadius t = (ps m).neckRadius t)
-    (hafter : ∀ m t, activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
+    (hafter : ∀ m t, Surgery.PreparedSpatialChain.activation m < t → (ps (m + 1)).neckRadius t = r (m + 1))
     (hq : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ), q.neckRadius t = (ps (n + 1)).neckRadius t)
     (hbridge : ∀ (n : ℕ) (i : Fin (F.tower.history n).eventCount),
       ∃ j : Fin (Hs (n + 1)).eventCount,

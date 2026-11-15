@@ -45,17 +45,17 @@ theorem fderiv_chartPushed_tensorChartComponentScalar_eq_leibniz_on_target
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
           (tensorChartComponentScalar (I := I) (M := M)
             g r s S α Idx Jdx)) y =
-      Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+      Sobolev.Chart.smoothExtension (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y •
           fderiv ℝ
-            (Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+            (Sobolev.Chart.smoothExtension (I := I) (M := M) α
               (tensorChartComponentScalar (I := I) (M := M)
                 g r s S α Idx Jdx)) y +
-        Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+        Sobolev.Chart.smoothExtension (I := I) (M := M) α
             (tensorChartComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx) y •
           fderiv ℝ
-            (Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+            (Sobolev.Chart.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y := by
   classical
   exact fderiv_chartPushed_pou_eq_leibniz_on_target
@@ -77,17 +77,17 @@ theorem fderiv_chartPushed_tensorChartComponentScalar_eventuallyEq_leibniz
             (tensorChartComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx)) z) =ᶠ[nhds y]
       (fun z : ComponentScalarFderivLeibniz.EuclN E =>
-        Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+        Sobolev.Chart.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z •
             fderiv ℝ
-              (Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+              (Sobolev.Chart.smoothExtension (I := I) (M := M) α
                 (tensorChartComponentScalar (I := I) (M := M)
                   g r s S α Idx Jdx)) z +
-          Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+          Sobolev.Chart.smoothExtension (I := I) (M := M) α
               (tensorChartComponentScalar (I := I) (M := M)
                 g r s S α Idx Jdx) z •
             fderiv ℝ
-              (Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+              (Sobolev.Chart.smoothExtension (I := I) (M := M) α
                 ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) z) := by
   classical
   refine Filter.eventually_of_mem
@@ -107,17 +107,17 @@ theorem fderiv_chartPushed_tensorChartComponentPou_eq_leibniz_on_target
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
           (tensorChartComponentPou (I := I) (M := M)
             g r s S α Idx Jdx)) y =
-      Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+      Sobolev.Chart.smoothExtension (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y •
           fderiv ℝ
-            (Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+            (Sobolev.Chart.smoothExtension (I := I) (M := M) α
               (tensorChartComponentPou (I := I) (M := M)
                 g r s S α Idx Jdx)) y +
-        Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+        Sobolev.Chart.smoothExtension (I := I) (M := M) α
             (tensorChartComponentPou (I := I) (M := M)
               g r s S α Idx Jdx) y •
           fderiv ℝ
-            (Sobolev.Chart.smoothExtensionScalar (I := I) (M := M) α
+            (Sobolev.Chart.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y := by
   exact fderiv_chartPushed_pou_eq_leibniz_on_target
     (I := I) (M := M) (α := α)

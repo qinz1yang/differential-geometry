@@ -263,17 +263,17 @@ private lemma contDiff_chartSmoothExt
       (e := chartAt (EuclideanHalfSpace n) α) (x := x) (by simp)
       (chart_mem_atlas (EuclideanHalfSpace n) α) hxsrc).mpr hzint
   have hgen : ContDiff ℝ ∞
-      (Chart.smoothExtensionScalar
+      (Chart.smoothExtension
         (I := I_hs) (M := M) α f) :=
     DifferentialGeometry.Analysis.Sobolev.Chart.contDiff_chartSmoothExt_of_tsupport_subset_interior
       (I := I_hs) (M := M) α hf hf_support hf_int
   have hcomp : ContDiff ℝ ∞ (fun y : EuN =>
-      Chart.smoothExtensionScalar (I := I_hs) (M := M) α f
+      Chart.smoothExtension (I := I_hs) (M := M) α f
         (toEuclidean (E := EuN) y)) :=
     hgen.comp (ContinuousLinearEquiv.contDiff (toEuclidean (E := EuN)))
   convert hcomp using 1
   funext y
-  simp only [chartSmoothExt, Chart.smoothExtensionScalar,
+  simp only [chartSmoothExt, Chart.smoothExtension,
     ContinuousLinearEquiv.symm_apply_apply]
 
 omit [IsManifold I_hs ∞ M] in

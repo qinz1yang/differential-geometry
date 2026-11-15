@@ -65,7 +65,7 @@ private lemma wkpNorm_chartPushedRaw_lapPiece_le_etaTimesV
           (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   obtain ⟨b, hb_smooth, _, hb_one_on_tsupp, hb_support⟩ :=
-    exists_chart_cutoff_M (I := I) (M := M) α
+    Sobolev.Chart.exists_chart_cutoff (I := I) (M := M) α
   set bΔρα : M → ℝ := fun x : M =>
     b x * (laplacianOfChartPOU (I := I) (M := M) g α : M → ℝ) x with hbΔρα_def
   have hbΔρα_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ bΔρα :=
@@ -79,11 +79,11 @@ private lemma wkpNorm_chartPushedRaw_lapPiece_le_etaTimesV
       (g := ((laplacianOfChartPOU (I := I) (M := M) g α : C^∞⟮I, M; ℝ⟯) : M → ℝ))).trans
       hb_support
   obtain ⟨C, hC_nn, hC_bound⟩ :=
-    smoothExtensionScalar_iteratedFDeriv_bound (I := I) (M := M) α
+    Sobolev.Chart.smoothExtension_iteratedFDeriv_bound (I := I) (M := M) α
       hbΔρα_smooth hbΔρα_support 1
-  set Λ : EuclN → ℝ := smoothExtensionScalar (I := I) (M := M) α bΔρα with hΛ_def
+  set Λ : EuclN → ℝ := Sobolev.Chart.smoothExtension (I := I) (M := M) α bΔρα with hΛ_def
   have hΛ_smooth : ContDiff ℝ (⊤ : ℕ∞) Λ :=
-    contDiff_smoothExtensionScalar (I := I) (M := M) α hbΔρα_smooth hbΔρα_support
+    Sobolev.Chart.contDiff_smoothExtension (I := I) (M := M) α hbΔρα_smooth hbΔρα_support
   have hΛ_bound : ∀ j ≤ 1, ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
       ‖iteratedFDeriv ℝ j Λ y‖ ≤ C := fun j hj y _ => hC_bound j hj y
   obtain ⟨K, hK_pos, hK_bound⟩ :=
@@ -163,7 +163,7 @@ private lemma Λgrad_iteratedFDeriv_bound
     ∃ C : ℝ, 0 ≤ C ∧ ∀ j ≤ 1, ∀ y : EuclN,
       ‖iteratedFDeriv ℝ j (Λgrad (I := I) (M := M) g α i) y‖ ≤ C := by
   unfold Λgrad
-  exact smoothExtensionScalar_iteratedFDeriv_bound (I := I) (M := M) α
+  exact Sobolev.Chart.smoothExtension_iteratedFDeriv_bound (I := I) (M := M) α
     (gradInnerCoefI_M_smooth (I := I) (M := M) g α i)
     (tsupport_gradInnerCoefI_M_subset (I := I) (M := M) g α i) 1
 
@@ -717,7 +717,7 @@ private lemma wkpNorm_chartPushedRaw_gradInnerPiece_le
       ∀ l ≤ 1, ∀ x : EuclN,
         ‖iteratedFDeriv ℝ l (Λgrad (I := I) (M := M) g α i) x‖ ≤ C_i := by
     intro i
-    exact DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar_iteratedFDeriv_bound
+    exact Sobolev.Chart.smoothExtension_iteratedFDeriv_bound
       (I := I) (M := M) α
       (gradInnerCoefI_M_smooth (I := I) (M := M) g α i)
       (tsupport_gradInnerCoefI_M_subset (I := I) (M := M) g α i) 1
@@ -884,7 +884,7 @@ private lemma wkpNorm_chartPushedRaw_lapPiece_le
         (fun x : M => v.toFun x) := by
   classical
   obtain ⟨b, hb_smooth, _, hb_one_on_tsupp, hb_support⟩ :=
-    exists_chart_cutoff_M (I := I) (M := M) α
+    Sobolev.Chart.exists_chart_cutoff (I := I) (M := M) α
   set bΔρα : M → ℝ := fun x : M =>
     b x * (laplacianOfChartPOU (I := I) (M := M) g α : M → ℝ) x with hbΔρα_def
   have hbΔρα_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ bΔρα :=
@@ -898,11 +898,11 @@ private lemma wkpNorm_chartPushedRaw_lapPiece_le
       (g := ((laplacianOfChartPOU (I := I) (M := M) g α : C^∞⟮I, M; ℝ⟯) : M → ℝ))).trans
       hb_support
   obtain ⟨CΛ, hCΛ_nn, hCΛ_bound⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar_iteratedFDeriv_bound
+    Sobolev.Chart.smoothExtension_iteratedFDeriv_bound
       (I := I) (M := M) α hbΔρα_smooth hbΔρα_support 1
-  set Λ : EuclN → ℝ := smoothExtensionScalar (I := I) (M := M) α bΔρα with hΛ_def
+  set Λ : EuclN → ℝ := Sobolev.Chart.smoothExtension (I := I) (M := M) α bΔρα with hΛ_def
   have hΛ_smooth : ContDiff ℝ (⊤ : ℕ∞) Λ :=
-    contDiff_smoothExtensionScalar (I := I) (M := M) α hbΔρα_smooth hbΔρα_support
+    Sobolev.Chart.contDiff_smoothExtension (I := I) (M := M) α hbΔρα_smooth hbΔρα_support
   obtain ⟨C, hC_pos, hC⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smoothCoefficient_differentialOperator_le
       (d := Module.finrank ℝ E) (p := 2) (by norm_num) (by norm_num)

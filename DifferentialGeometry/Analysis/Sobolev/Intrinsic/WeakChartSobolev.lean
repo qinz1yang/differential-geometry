@@ -55,7 +55,7 @@ theorem MemW1pIntrinsicLp.memWkpChart [CompactSpace M] [T2Space M] [I.Boundaryle
       Function.notMem_support.mp (fun h => hx (support_gradFun_subset g ρ h))
     dsimp only [V]
     rw [hρx, hgrad, zero_smul, smul_zero, add_zero]
-  obtain ⟨χ, hχ, _hχrange, hχone, hχs⟩ := Chart.exists_chart_cutoff_M (I := I) α
+  obtain ⟨χ, hχ, _hχrange, hχone, hχs⟩ := Chart.exists_chart_cutoff (I := I) α
   have hraw : DeGiorgi.MemW1p p (Chart.chartPushedRaw I α v)
       (Chart.chartTargetEuclid (I := I) α) := by
     refine ⟨memLp_chartPushedRaw_of_support g α hv hvs, fun i => ?_⟩

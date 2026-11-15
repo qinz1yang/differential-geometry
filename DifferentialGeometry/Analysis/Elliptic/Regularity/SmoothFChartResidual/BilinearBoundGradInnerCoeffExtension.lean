@@ -187,7 +187,7 @@ lemma tsupport_gradInnerCoefI_M_subset
 noncomputable def Λgrad
     (g : SmoothRiemannianMetric I M) (α : M)
     (i : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
-  smoothExtensionScalar (I := I) (M := M) α
+  Sobolev.Chart.smoothExtension (I := I) (M := M) α
     (gradInnerCoefficient (I := I) (M := M) g α i)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -196,7 +196,7 @@ lemma Λgrad_contDiff
     (i : Fin (Module.finrank ℝ E)) :
     ContDiff ℝ (⊤ : ℕ∞) (Λgrad (I := I) (M := M) g α i) := by
   unfold Λgrad
-  exact contDiff_smoothExtensionScalar (I := I) (M := M) α
+  exact Sobolev.Chart.contDiff_smoothExtension (I := I) (M := M) α
     (gradInnerCoefI_M_smooth (I := I) (M := M) g α i)
     (tsupport_gradInnerCoefI_M_subset (I := I) (M := M) g α i)
 

@@ -27,7 +27,7 @@ theorem contDiff_chartSmoothExt_of_tsupport_subset_interior
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hsrc : tsupport f ⊆ (chartAt H α).source)
     (hint : tsupport f ⊆ I.interior M) :
-    ContDiff ℝ ∞ (Chart.smoothExtensionScalar (I := I) (M := M) α f) := by
+    ContDiff ℝ ∞ (Chart.smoothExtension (I := I) (M := M) α f) := by
   classical
   set K : Set EuclN :=
     toEuclidean '' (extChartAt I α '' tsupport f) with hK_def
@@ -83,19 +83,19 @@ theorem contDiff_chartSmoothExt_of_tsupport_subset_interior
       rcases hz' with ⟨w, hw, hwz⟩
       rw [← hwz]
       simpa only [ContinuousLinearEquiv.symm_apply_apply] using hw
-    simp only [Chart.smoothExtensionScalar, ite_eq_left hzT]
-  · have hzero : (fun y : EuclN => Chart.smoothExtensionScalar (I := I) (M := M) α f y) =ᶠ[𝓝 y]
+    simp only [Chart.smoothExtension, ite_eq_left hzT]
+  · have hzero : (fun y : EuclN => Chart.smoothExtension (I := I) (M := M) α f y) =ᶠ[𝓝 y]
         fun _ => (0 : ℝ) := by
       filter_upwards [hK_closed.isOpen_compl.mem_nhds hyK] with z hz
       by_cases hzT : toEuclidean.symm z ∈ (extChartAt I α).target
-      · rw [Chart.smoothExtensionScalar, ite_eq_left hzT]
+      · rw [Chart.smoothExtension, ite_eq_left hzT]
         by_contra hne
         apply hz
         let w : M := (extChartAt I α).symm (toEuclidean.symm z)
         have hw : w ∈ tsupport f := subset_tsupport _ (Function.mem_support.mpr hne)
         refine ⟨extChartAt I α w, ⟨w, hw, rfl⟩, ?_⟩
         rw [(extChartAt I α).right_inv hzT, ContinuousLinearEquiv.apply_symm_apply]
-      · rw [Chart.smoothExtensionScalar, ite_eq_right hzT]
+      · rw [Chart.smoothExtension, ite_eq_right hzT]
     exact ContDiffAt.congr_of_eventuallyEq contDiffAt_const hzero
 
 end Chart

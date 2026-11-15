@@ -419,7 +419,7 @@ private theorem chartMul_mem
       (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   obtain ⟨b, hb_smooth, _, hb_one, hb_support⟩ :=
-    Chart.exists_chart_cutoff_M (I := I) (M := M) α
+    Chart.exists_chart_cutoff (I := I) (M := M) α
   have hbφ_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => b x * (φ : M → ℝ) x) :=
     hb_smooth.mul φ.contMDiff
@@ -433,17 +433,17 @@ private theorem chartMul_mem
     exact (tsupport_smul_subset_left (f := b)
       (g := (φ : M → ℝ))).trans hb_support
   obtain ⟨C, _hC, hC⟩ :=
-    Chart.smoothExtensionScalar_iteratedFDeriv_bound
+    Chart.smoothExtension_iteratedFDeriv_bound
       (I := I) (M := M) α hbφ_smooth hbφ_support k
   let Ω : Set EuclN :=
     Chart.chartTargetEuclid (I := I) (M := M) α
   let Λ : EuclN → ℝ :=
-    Chart.smoothExtensionScalar (I := I) (M := M) α
+    Chart.smoothExtension (I := I) (M := M) α
       (fun x : M => b x * (φ : M → ℝ) x)
   have hΩ : IsOpen Ω :=
     Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hΛ : ContDiff ℝ (⊤ : ℕ∞) Λ := by
-    exact Chart.contDiff_smoothExtensionScalar
+    exact Chart.contDiff_smoothExtension
       (I := I) (M := M) α hbφ_smooth hbφ_support
   have hfactor :
       Chart.chartPushed (I := I) (M := M) (chartAtlasPOU I M) α

@@ -104,7 +104,7 @@ theorem chartPushedRaw_mul_eq_chartSmoothExt_mul_chartPushedRaw
     (α : M) (ρ u : M → ℝ)
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
     chartPushedRaw (I := I) (M := M) α (fun x : M => ρ x * u x) y =
-      Chart.smoothExtensionScalar (I := I) (M := M) α ρ y *
+      Chart.smoothExtension (I := I) (M := M) α ρ y *
         chartPushedRaw (I := I) (M := M) α u y := by
   classical
   by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
@@ -130,7 +130,7 @@ theorem chartPushedRaw_mul_eq_chartSmoothExt_mul_chartPushedRaw_funext
     (α : M) (ρ u : M → ℝ) :
     (chartPushedRaw (I := I) (M := M) α (fun x : M => ρ x * u x)) =
       (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        Chart.smoothExtensionScalar (I := I) (M := M) α ρ y *
+        Chart.smoothExtension (I := I) (M := M) α ρ y *
           chartPushedRaw (I := I) (M := M) α u y) := by
   funext y
   exact chartPushedRaw_mul_eq_chartSmoothExt_mul_chartPushedRaw
@@ -144,7 +144,7 @@ theorem tensorChartComp_eq_chartSmoothExt_mul_chartPushedRaw
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     tensorChartComp (I := I) (M := M) g r s T α Idx Jdx =
       (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        Chart.smoothExtensionScalar (I := I) (M := M) α
+        Chart.smoothExtension (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y *
           chartPushedRaw (I := I) (M := M) α
             (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx) y) := by
@@ -233,7 +233,7 @@ theorem exists_iteratedFDeriv_bound_chartSmoothExt_chartAtlasPOU
       ∀ (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) (j : ℕ),
         j ≤ m →
         ‖iteratedFDeriv ℝ j
-            (Chart.smoothExtensionScalar (I := I) (M := M) α
+            (Chart.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y‖ ≤ C :=
   DifferentialGeometry.Analysis.Calculus.exists_uniform_iteratedFDeriv_bound_of_hasCompactSupport
     (contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α)
@@ -246,7 +246,7 @@ theorem exists_per_chart_leibniz_multiplier_bound
         MemWkp (d := Module.finrank ℝ E) (2 * k) 2 u
             (chartTargetEuclid (I := I) (M := M) α) →
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 * k) 2
-            (fun y => Chart.smoothExtensionScalar (I := I) (M := M) α
+            (fun y => Chart.smoothExtension (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y *
               u y)
             (chartTargetEuclid (I := I) (M := M) α) ≤
@@ -255,7 +255,7 @@ theorem exists_per_chart_leibniz_multiplier_bound
               (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set η : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-    Chart.smoothExtensionScalar (I := I) (M := M) α
+    Chart.smoothExtension (I := I) (M := M) α
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hη_def
   have hη_smooth : ContDiff ℝ (⊤ : ℕ∞) η :=
     contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α

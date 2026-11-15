@@ -409,7 +409,7 @@ lemma chartPushedRaw_lapPiece_factor
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushedRaw (I := I) (M := M) α
         (lapPiece (I := I) (M := M) g α v) y =
-      smoothExtensionScalar (I := I) (M := M) α
+      Sobolev.Chart.smoothExtension (I := I) (M := M) α
           (fun x => b x *
             (laplacianOfChartPOU (I := I) (M := M) g α : M → ℝ) x) y *
         chartPushedRaw (I := I) (M := M) α
@@ -421,7 +421,7 @@ lemma chartPushedRaw_lapPiece_factor
       lapPiece (I := I) (M := M) g α v x := by
     rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α
       (lapPiece (I := I) (M := M) g α v) hy]
-  have hRHS_smooth : smoothExtensionScalar (I := I) (M := M) α
+  have hRHS_smooth : Sobolev.Chart.smoothExtension (I := I) (M := M) α
       (fun x => b x * (laplacianOfChartPOU (I := I) (M := M) g α : M → ℝ) x) y =
       b x * (laplacianOfChartPOU (I := I) (M := M) g α : M → ℝ) x := by
     have h_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
