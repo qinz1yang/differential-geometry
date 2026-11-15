@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Cayley
 
 @[expose] public section
 
@@ -11,12 +12,10 @@ open scoped ContDiff
 
 namespace Complex
 
-def cayley (Z : ℂ) : ℂ := (I * Z + 1) / (Z + I)
-
 def cayleyInv (w : ℂ) : ℂ := (1 - I * w) / (w - I)
 
-theorem cayleyInv_cayley {Z : ℂ} (hZ : Z + I ≠ 0) : cayleyInv (cayley Z) = Z := by
-  unfold cayleyInv cayley
+theorem cayleyInv_cayley {Z : ℂ} (hZ : Z + I ≠ 0) : cayleyInv (cay Z) = Z := by
+  unfold cayleyInv cay
   have hn : 1 - I * ((I * Z + 1) / (Z + I)) = 2 * Z / (Z + I) := by
     rw [eq_div_iff hZ, sub_mul, mul_assoc, div_mul_cancel₀ _ hZ]
     linear_combination (-Z) * I_sq
@@ -26,9 +25,9 @@ theorem cayleyInv_cayley {Z : ℂ} (hZ : Z + I ≠ 0) : cayleyInv (cayley Z) = Z
   rw [hn, hd, div_div_div_cancel_right₀ hZ]
   ring
 
-theorem cayley_cayleyInv {w : ℂ} (hw : w ≠ I) : cayley (cayleyInv w) = w := by
+theorem cayley_cayleyInv {w : ℂ} (hw : w ≠ I) : cay (cayleyInv w) = w := by
   have h1 : w - I ≠ 0 := sub_ne_zero.mpr hw
-  unfold cayley cayleyInv
+  unfold cay cayleyInv
   have hn : I * ((1 - I * w) / (w - I)) + 1 = 2 * w / (w - I) := by
     rw [eq_div_iff h1, add_mul, mul_assoc, div_mul_cancel₀ _ h1]
     linear_combination (-w) * I_sq

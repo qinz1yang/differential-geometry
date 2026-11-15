@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Thurston.Descent
 public import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
 public import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
 public import DifferentialGeometry.Geometry.ModelGeometry.RadialProfile
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 
 @[expose] public section
 
@@ -15,9 +16,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-abbrev ConeModel.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
-  PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
-
 theorem planeDot_comm (v w : ModelCoordinates) : planeDot v w = planeDot w v := by
   unfold planeDot; ring
 
@@ -28,13 +26,13 @@ variable (P : RadialProfile)
 theorem inner_symm (p v w : ModelCoordinates) : P.inner p v w = P.inner p w v := by
   unfold inner; rw [planeDot_comm v w]; ring
 
-def dotForm (p : ModelCoordinates) : ModelCoordinates →L[ℝ] ℝ := p 0 • ConeModel.coord 0 + p 1 • ConeModel.coord 1
+def dotForm (p : ModelCoordinates) : ModelCoordinates →L[ℝ] ℝ := p 0 • CoordinateMetrics.coord 0 + p 1 • CoordinateMetrics.coord 1
 
 def fibreForm (p : ModelCoordinates) : ModelCoordinates →L[ℝ] ℝ :=
-  ConeModel.coord 2 + P.twist (planeDot p p) • (p 0 • ConeModel.coord 1 - p 1 • ConeModel.coord 0)
+  CoordinateMetrics.coord 2 + P.twist (planeDot p p) • (p 0 • CoordinateMetrics.coord 1 - p 1 • CoordinateMetrics.coord 0)
 
 def planeForm : ModelCoordinates →L[ℝ] ModelCoordinates →L[ℝ] ℝ :=
-  (ConeModel.coord 0).smulRight (ConeModel.coord 0) + (ConeModel.coord 1).smulRight (ConeModel.coord 1)
+  (CoordinateMetrics.coord 0).smulRight (CoordinateMetrics.coord 0) + (CoordinateMetrics.coord 1).smulRight (CoordinateMetrics.coord 1)
 
 def bilinear (p : ModelCoordinates) : ModelCoordinates →L[ℝ] ModelCoordinates →L[ℝ] ℝ :=
   let B₀ : ModelCoordinates →L[ℝ] ModelCoordinates →L[ℝ] ℝ := P.base (planeDot p p) • planeForm
@@ -53,7 +51,7 @@ theorem bilinear_apply (p v w : ModelCoordinates) : P.bilinear p v w = P.inner p
 
 theorem contDiff_comp_planeDot {f : ℝ → ℝ} (hf : ContDiffOn ℝ ∞ f (Set.Ioi (-1))) :
     ContDiff ℝ ∞ fun p : ModelCoordinates => f (planeDot p p) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (ConeModel.coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (CoordinateMetrics.coord j).contDiff
   refine hf.comp_contDiff (f := fun p : ModelCoordinates => planeDot p p)
     (by unfold planeDot; fun_prop) fun p => ?_
   have := planeDot_self_nonneg p
@@ -61,7 +59,7 @@ theorem contDiff_comp_planeDot {f : ℝ → ℝ} (hf : ContDiffOn ℝ ∞ f (Set
   linarith
 
 theorem contDiff_bilinear : ContDiff ℝ ∞ P.bilinear := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (ConeModel.coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (CoordinateMetrics.coord j).contDiff
   have hb := contDiff_comp_planeDot P.contDiffOn_base
   have hr := contDiff_comp_planeDot P.contDiffOn_radial
   have ht := contDiff_comp_planeDot P.contDiffOn_twist
@@ -288,21 +286,21 @@ theorem RadialProfile.hasThurstonAtlas_quotient (P : RadialProfile) {k : Thursto
   hP.quotient P.metric_invariant
 
 private theorem hasFDerivAt_coord (p : ModelCoordinates) (i : Fin 3) :
-    HasFDerivAt (fun q : ModelCoordinates => q i) (ConeModel.coord i) p :=
+    HasFDerivAt (fun q : ModelCoordinates => q i) (CoordinateMetrics.coord i) p :=
   PiLp.hasFDerivAt_apply 2 p i
 
 private theorem fderiv_apply_coord {f : ModelCoordinates → ModelCoordinates} {p : ModelCoordinates}
     (hf : DifferentiableAt ℝ f p) (v : ModelCoordinates) (i : Fin 3) :
     fderiv ℝ f p v i = fderiv ℝ (fun q => f q i) p v := by
-  have h := ((ConeModel.coord i).hasFDerivAt.comp p hf.hasFDerivAt).fderiv
-  rw [show (fun q => f q i) = (ConeModel.coord i) ∘ f from rfl, h]
+  have h := ((CoordinateMetrics.coord i).hasFDerivAt.comp p hf.hasFDerivAt).fderiv
+  rw [show (fun q => f q i) = (CoordinateMetrics.coord i) ∘ f from rfl, h]
   rfl
 
 def shearMap (l : ℝ) (p : ModelCoordinates) : ModelCoordinates :=
   !₂[p 0, p 1, p 2 - l / 2 * (p 0 * p 1)]
 
 theorem contDiff_shearMap (l : ℝ) : ContDiff ℝ ∞ (shearMap l) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (ConeModel.coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (CoordinateMetrics.coord j).contDiff
   refine contDiff_euclidean.2 fun i => ?_
   fin_cases i
   · exact hc 0
@@ -359,7 +357,7 @@ def hyperboloidMap (l : ℝ) (p : ModelCoordinates) : ModelCoordinates :=
     p 2 + 2 * l * Real.arctan (p 0 / (Real.exp (p 1) + 1))]
 
 theorem contDiff_hyperboloidMap (l : ℝ) : ContDiff ℝ ∞ (hyperboloidMap l) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (ConeModel.coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (CoordinateMetrics.coord j).contDiff
   refine contDiff_euclidean.2 fun i => ?_
   fin_cases i
   · change ContDiff ℝ ∞ (fun q : ModelCoordinates => q 0 * Real.exp (-q 1))
@@ -386,11 +384,11 @@ def hyperboloidInv (l : ℝ) (q : ModelCoordinates) : ModelCoordinates :=
     q 2 - 2 * l * Real.arctan (q 0 / (1 + (hyperboloidHeight q - q 1)))]
 
 theorem contDiff_hyperboloidHeight : ContDiff ℝ ∞ hyperboloidHeight := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (ConeModel.coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (CoordinateMetrics.coord j).contDiff
   exact ContDiff.sqrt (by fun_prop) fun q => by positivity
 
 theorem contDiff_hyperboloidInv (l : ℝ) : ContDiff ℝ ∞ (hyperboloidInv l) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (ConeModel.coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (CoordinateMetrics.coord j).contDiff
   have hd : ContDiff ℝ ∞ (fun q : ModelCoordinates => hyperboloidHeight q - q 1) :=
     contDiff_hyperboloidHeight.sub (hc 1)
   have hne (q : ModelCoordinates) : hyperboloidHeight q - q 1 ≠ 0 :=

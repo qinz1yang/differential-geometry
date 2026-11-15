@@ -20,28 +20,21 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-def foldStep (t : ℝ) : ℝ := Real.smoothTransition (4 * t - 1)
+def foldStretch (a s₀ μ t : ℝ) : ℝ := a * t + DifferentialGeometry.Analysis.smoothStep t * (s₀ + (μ - a) * t)
 
-def foldStretch (a s₀ μ t : ℝ) : ℝ := a * t + foldStep t * (s₀ + (μ - a) * t)
-
-theorem foldStep_of_le {t : ℝ} (ht : t ≤ 1 / 4) : foldStep t = 0 := by
-  change DifferentialGeometry.Analysis.smoothStep t = 0
+theorem foldStep_of_le {t : ℝ} (ht : t ≤ 1 / 4) : DifferentialGeometry.Analysis.smoothStep t = 0 := by
   exact DifferentialGeometry.Analysis.smoothStep_of_le ht
 
-theorem foldStep_of_ge {t : ℝ} (ht : 1 / 2 ≤ t) : foldStep t = 1 := by
-  change DifferentialGeometry.Analysis.smoothStep t = 1
+theorem foldStep_of_ge {t : ℝ} (ht : 1 / 2 ≤ t) : DifferentialGeometry.Analysis.smoothStep t = 1 := by
   exact DifferentialGeometry.Analysis.smoothStep_of_ge ht
 
-theorem foldStep_nonneg (t : ℝ) : 0 ≤ foldStep t := by
-  change 0 ≤ DifferentialGeometry.Analysis.smoothStep t
+theorem foldStep_nonneg (t : ℝ) : 0 ≤ DifferentialGeometry.Analysis.smoothStep t := by
   exact DifferentialGeometry.Analysis.smoothStep_nonneg t
 
-theorem monotone_foldStep : Monotone foldStep := by
-  change Monotone DifferentialGeometry.Analysis.smoothStep
+theorem monotone_foldStep : Monotone DifferentialGeometry.Analysis.smoothStep := by
   exact DifferentialGeometry.Analysis.monotone_smoothStep
 
-theorem contDiff_foldStep : ContDiff ℝ ∞ foldStep := by
-  change ContDiff ℝ ∞ DifferentialGeometry.Analysis.smoothStep
+theorem contDiff_foldStep : ContDiff ℝ ∞ DifferentialGeometry.Analysis.smoothStep := by
   exact DifferentialGeometry.Analysis.contDiff_smoothStep
 
 theorem foldStretch_of_le (a s₀ μ : ℝ) {t : ℝ} (ht : t ≤ 1 / 4) :
@@ -72,7 +65,7 @@ theorem continuous_foldStretch (a s₀ μ : ℝ) : Continuous (foldStretch a s�
 
 theorem hasDerivAt_foldStretch (a s₀ μ t : ℝ) :
     HasDerivAt (foldStretch a s₀ μ)
-      (a + (deriv foldStep t * (s₀ + (μ - a) * t) + foldStep t * (μ - a))) t := by
+      (a + (deriv DifferentialGeometry.Analysis.smoothStep t * (s₀ + (μ - a) * t) + DifferentialGeometry.Analysis.smoothStep t * (μ - a))) t := by
   change HasDerivAt (DifferentialGeometry.Analysis.smoothStretch a s₀ μ)
     (a + (deriv (DifferentialGeometry.Analysis.smoothStep) t * (s₀ + (μ - a) * t) +
       DifferentialGeometry.Analysis.smoothStep t * (μ - a))) t

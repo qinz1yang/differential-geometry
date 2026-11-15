@@ -27,17 +27,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-@[reducible] def rawRSTriv (r s : ℕ) (α : M) :
-    Trivialization (TensorRSModel r s ℝ E)
-      (Bundle.TotalSpace.proj (F := TensorRSModel r s ℝ E)
-        (E := fun y : M => TensorRSSpace r s I y)) :=
-  trivializationAt (TensorRSModel r s ℝ E)
-    (fun y : M => TensorRSSpace r s I y) α
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem rawRSTriv_base (r s : ℕ) (α : M) :
-    (rawRSTriv (E := E) (I := I) (M := M) r s α).baseSet =
+    (rsTriv (E := E) (I := I) (M := M) r s α).baseSet =
       (chartAt H α).source := by
   classical
   change ((trivializationAt (Tensor0SModel r ℝ E)
@@ -57,10 +50,10 @@ private theorem coordChange_apply
     (r s : ℕ) (γ α : M) {x : M}
     (hxγ : x ∈ (chartAt H γ).source) (hxα : x ∈ (chartAt H α).source)
     (w : TensorRSModel r s ℝ E) :
-    ((rawRSTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
-        (rawRSTriv (E := E) (I := I) (M := M) r s α) x) w =
-      (rawRSTriv (E := E) (I := I) (M := M) r s α).continuousLinearMapAt ℝ x
-        ((rawRSTriv (E := E) (I := I) (M := M) r s γ).symmL ℝ x w) := by
+    ((rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
+        (rsTriv (E := E) (I := I) (M := M) r s α) x) w =
+      (rsTriv (E := E) (I := I) (M := M) r s α).continuousLinearMapAt ℝ x
+        ((rsTriv (E := E) (I := I) (M := M) r s γ).symmL ℝ x w) := by
   let : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
     tensorRSModelNormedAddCommGroup r s
   let : NormedSpace ℝ (TensorRSModel r s ℝ E) :=
@@ -72,11 +65,11 @@ private theorem coordChange_apply
       (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
   have hxγ' : x ∈
-      (rawRSTriv (E := E) (I := I) (M := M) r s γ).baseSet := by
+      (rsTriv (E := E) (I := I) (M := M) r s γ).baseSet := by
     rw [rawRSTriv_base]
     exact hxγ
   have hxα' : x ∈
-      (rawRSTriv (E := E) (I := I) (M := M) r s α).baseSet := by
+      (rsTriv (E := E) (I := I) (M := M) r s α).baseSet := by
     rw [rawRSTriv_base]
     exact hxα
   rw [Bundle.Trivialization.coordChangeL_apply _ _ ⟨hxγ', hxα'⟩,
@@ -91,8 +84,8 @@ theorem secTriv_trans
     (r s : ℕ) (S : RSTensorSection I M r s) (γ α : M) {x : M}
     (hxγ : x ∈ (chartAt H γ).source) (hxα : x ∈ (chartAt H α).source) :
     secTriv (I := I) (M := M) r s S α x =
-      ((rawRSTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
-        (rawRSTriv (E := E) (I := I) (M := M) r s α) x)
+      ((rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
+        (rsTriv (E := E) (I := I) (M := M) r s α) x)
         (secTriv (I := I) (M := M) r s S γ x) := by
   let : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
     tensorRSModelNormedAddCommGroup r s
@@ -105,14 +98,14 @@ theorem secTriv_trans
       (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
   have hxγ' : x ∈
-      (rawRSTriv (E := E) (I := I) (M := M) r s γ).baseSet := by
+      (rsTriv (E := E) (I := I) (M := M) r s γ).baseSet := by
     rw [rawRSTriv_base]
     exact hxγ
   rw [coordChange_apply (E := E) (I := I) (M := M)
     r s γ α hxγ hxα]
   unfold secTriv
   rw [Bundle.Trivialization.symmL_continuousLinearMapAt
-    (rawRSTriv (E := E) (I := I) (M := M) r s γ) hxγ' (S x)]
+    (rsTriv (E := E) (I := I) (M := M) r s γ) hxγ' (S x)]
 private theorem component_sum_smul
     {V ι : Type*} [AddCommMonoid V] [Module ℝ V] [Fintype ι]
     {FL : Type*} [FunLike FL V V] [LinearMapClass FL ℝ V V]
@@ -158,8 +151,8 @@ theorem secCompRaw_trans
     tensorRSModelNormedSpace r s
   let v : TensorRSModel r s ℝ E := secTriv (I := I) (M := M) r s S γ x
   let L : TensorRSModel r s ℝ E ≃L[ℝ] TensorRSModel r s ℝ E :=
-    (rawRSTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
-      (rawRSTriv (E := E) (I := I) (M := M) r s α) x
+    (rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
+      (rsTriv (E := E) (I := I) (M := M) r s α) x
   let p := tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
   change p (secTriv (I := I) (M := M) r s S α x) =
     ∑ Q : TensorCompIdx (E := E) r s,
@@ -183,13 +176,13 @@ theorem secPull_triv_eq
         (secModelPull (I := I) (M := M) r s α v) α x =
       v (toEuclidean (extChartAt I α x)) := by
   have hx' : x ∈
-      (rawRSTriv (E := E) (I := I) (M := M) r s α).baseSet := by
+      (rsTriv (E := E) (I := I) (M := M) r s α).baseSet := by
     rw [rawRSTriv_base]
     exact hx
   unfold secTriv secModelPull
   rw [dite_eq_left hx]
   exact Bundle.Trivialization.continuousLinearMapAt_symmL
-    (rawRSTriv (E := E) (I := I) (M := M) r s α) hx' _
+    (rsTriv (E := E) (I := I) (M := M) r s α) hx' _
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 theorem secPull_raw_eq

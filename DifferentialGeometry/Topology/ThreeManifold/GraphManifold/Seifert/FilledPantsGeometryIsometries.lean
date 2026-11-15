@@ -12,9 +12,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-abbrev FilledPantsGeometryIsometries.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
-  PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
-
 def pairingDiffeo (g : GL (Fin 2) ℝ) (hg : 0 < g.det.val) (t : ℝ) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates where
   toFun := mobiusLogMap g t

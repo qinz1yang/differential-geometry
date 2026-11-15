@@ -27,27 +27,22 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open DifferentialGeometry.Integral.Measure
 
-def smoothSmul (φ : M → ℝ) (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-  ⟨fun x : M => φ x • X x, hφ.smul_section X.contMDiff⟩
-
 omit [Module.Finite ℝ E] in
 @[simp] lemma smoothSmul_apply (φ : M → ℝ) (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    (smoothSmul (I := I) φ hφ X) x = φ x • X x := rfl
+    (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X) x = φ x • X x := rfl
 
 lemma chartCoeff_smoothSmul (α : M)
     (φ : M → ℝ) (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (i : Fin (Module.finrank ℝ E))
     {x : M} (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    chartCoeff (I := I) α (smoothSmul (I := I) φ hφ X) i x =
+    chartCoeff (I := I) α (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X) i x =
       φ x * chartCoeff (I := I) α X i x := by
   classical
   set T : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)) :=
     trivializationAt E (TangentSpace I) α
-  have hlin : (T ⟨x, (smoothSmul (I := I) φ hφ X) x⟩).2 =
+  have hlin : (T ⟨x, (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X) x⟩).2 =
       φ x • (T ⟨x, X x⟩).2 := by
     have h := (T.linear ℝ hx).map_smul (φ x) (X x)
     change (T ⟨x, φ x • X x⟩).2 = φ x • (T ⟨x, X x⟩).2
@@ -62,7 +57,7 @@ lemma chartCoeffOnE_smoothSmul (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (i : Fin (Module.finrank ℝ E))
     {y : E} (hy : y ∈ (extChartAt I α).target) :
-    chartCoeffOnE (I := I) α (smoothSmul (I := I) φ hφ X) i y =
+    chartCoeffOnE (I := I) α (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X) i y =
       scalarOnE (I := I) α φ y * chartCoeffOnE (I := I) α X i y := by
   have hsymm_source : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
     (extChartAt I α).map_target hy
@@ -80,12 +75,10 @@ theorem divergence_g_smoothSmul [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     (φ : M → ℝ) (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    ∀ x : M, divergenceG (I := I) g (smoothSmul (I := I) φ hφ X) x =
+    ∀ x : M, divergenceG (I := I) g (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X) x =
       φ x * divergenceG (I := I) g X x +
         tangentSectionAction (I := I) X φ x := by
   intro x
-  have hsm : smoothSmul (I := I) φ hφ X =
-      DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X := rfl
   have hρ : ContMDiffOn I 𝓘(ℝ) ∞ (chartDensity (I := I) g x) (chartAt H x).source := by
     simpa [trivializationAt_baseSet_eq_chartAt_source] using
       chartDensity_contMDiffOn (I := I) g x
@@ -93,10 +86,9 @@ theorem divergence_g_smoothSmul [I.Boundaryless]
     chartDensity_pos (I := I) g x (by
       rw [trivializationAt_baseSet_eq_chartAt_source]
       exact mem_chart_source H x)
-  rw [show divergenceG (I := I) g (smoothSmul (I := I) φ hφ X) x =
+  rw [show divergenceG (I := I) g (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X) x =
       DifferentialGeometry.Geometry.Connection.divergenceDensity (I := I)
-        (chartDensity (I := I) g x) (smoothSmul (I := I) φ hφ X) x from rfl]
-  rw [hsm]
+        (chartDensity (I := I) g x) (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) φ hφ X) x from rfl]
   rw [DifferentialGeometry.Geometry.Connection.divergenceDensity_smul
     (I := I) (chartDensity (I := I) g x) x hρ hρpos φ hφ X]
   rw [show DifferentialGeometry.Geometry.Connection.divergenceDensity (I := I)
@@ -250,15 +242,15 @@ theorem divergence_g_pou_tsum [I.Boundaryless] (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ∀ x : M, divergenceG (I := I) g X x =
       ∑' α : M, divergenceG (I := I) g
-        (smoothSmul (I := I) (ρ α : M → ℝ) (ρ α).contMDiff X) x := by
+        (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) (ρ α : M → ℝ) (ρ α).contMDiff X) x := by
   intro x
   classical
   set S : Finset M := ρ.fintsupport x with hS_def
   have h_tsum_eq_sum :
       (∑' α : M, divergenceG (I := I) g
-          (smoothSmul (I := I) (ρ α : M → ℝ) (ρ α).contMDiff X) x) =
+          (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) (ρ α : M → ℝ) (ρ α).contMDiff X) x) =
         ∑ α ∈ S, divergenceG (I := I) g
-          (smoothSmul (I := I) (ρ α : M → ℝ) (ρ α).contMDiff X) x := by
+          (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) (ρ α : M → ℝ) (ρ α).contMDiff X) x := by
     refine tsum_eq_sum ?_
     intro α hα
     have hxnotin : x ∉ tsupport (ρ α : M → ℝ) := by
@@ -284,7 +276,7 @@ theorem divergence_g_pou_tsum [I.Boundaryless] (g : SmoothRiemannianMetric I M)
   rw [h_tsum_eq_sum]
   have h_each : ∀ α ∈ S,
       divergenceG (I := I) g
-        (smoothSmul (I := I) (ρ α : M → ℝ) (ρ α).contMDiff X) x =
+        (DifferentialGeometry.Geometry.Connection.sectionSmul (I := I) (ρ α : M → ℝ) (ρ α).contMDiff X) x =
         (ρ α : M → ℝ) x * divergenceG (I := I) g X x +
           tangentSectionAction (I := I) X (ρ α : M → ℝ) x := by
     intro α _

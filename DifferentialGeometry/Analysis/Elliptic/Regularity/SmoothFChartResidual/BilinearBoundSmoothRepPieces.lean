@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualChain
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualMemW1p
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
 public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
 public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.StrictCutoff
@@ -94,18 +95,10 @@ lemma tsupport_etaTimesV_subset (α : M) (v : M → ℝ) :
       (isClosed_tsupport _)
   exact h_tsupp_subset.trans (chartStrictCutoff_tsupport_subset (I := I) (M := M) α)
 
-noncomputable def smoothRep
-    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) : M → ℝ :=
-  fun x : M =>
-    -((2 : ℝ) * g.inner x (gradFun (I := I) g
-        (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x)
-      (gradFun (I := I) g v.toFun x)) -
-    (laplacianOfChartPOU (I := I) (M := M) g α : M → ℝ) x * v.toFun x
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma smoothRep_apply (g : SmoothRiemannianMetric I M) (α : M)
     (v : SmoothScalar g) (x : M) :
-    smoothRep (I := I) (M := M) g α v x =
+    DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v x =
       -((2 : ℝ) * g.inner x (gradFun (I := I) g
           (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x)
         (gradFun (I := I) g v.toFun x)) -
@@ -115,7 +108,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma smoothRep_eq_zero_off_tsupport_chartAtlasPOU
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) {x : M}
     (hx : x ∉ tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :
-    smoothRep (I := I) (M := M) g α v x = 0 := by
+    DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v x = 0 := by
   classical
   have h_open : IsOpen
       (tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))ᶜ :=
@@ -181,7 +174,7 @@ private lemma etaTimesV_eq_of_eventuallyOne
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma smoothRep_eq_etaTimesV
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) (x : M) :
-    smoothRep (I := I) (M := M) g α v x =
+    DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v x =
     -((2 : ℝ) * g.inner x
         (gradFun (I := I) g
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
@@ -200,7 +193,7 @@ private lemma smoothRep_eq_etaTimesV
     have h_eta_v : etaTimesV (I := I) (M := M) α v.toFun x = v.toFun x :=
       etaTimesV_eq_of_eventuallyOne (I := I) (M := M) α h_one
     rw [smoothRep_apply, ← h_grad, ← h_eta_v]
-  · have hLHS : smoothRep (I := I) (M := M) g α v x = 0 :=
+  · have hLHS : DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v x = 0 :=
       smoothRep_eq_zero_off_tsupport_chartAtlasPOU
         (I := I) (M := M) g α v hx_support
     rw [hLHS]
@@ -265,7 +258,7 @@ lemma lapPiece_apply (g : SmoothRiemannianMetric I M) (α : M)
 omit [NeZero (Module.finrank ℝ E)] in
 lemma smoothRep_eq_pieces
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
-    smoothRep (I := I) (M := M) g α v =
+    DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v =
       fun x => -gradInnerPiece (I := I) (M := M) g α v.toFun x -
         lapPiece (I := I) (M := M) g α v.toFun x := by
   funext x

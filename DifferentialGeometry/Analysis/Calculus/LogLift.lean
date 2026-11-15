@@ -4,6 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Thurston.Models
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
@@ -21,9 +22,6 @@ open scoped ContDiff ComplexConjugate Manifold
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-abbrev ConeFoldDescentLocal.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
-  PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
 private theorem injective_of_det_ne_zero {A : ℂ →L[ℝ] ℂ} (h : A.det ≠ 0) :
     Function.Injective A := by
@@ -63,7 +61,7 @@ theorem isLocalDiffeomorphAt_logLift {f : ℂ → ℂ} {θ : ℂ → ℝ} {O : S
   have hS : IsOpen S := hO.preimage hLc.continuous
   have hK : ContDiffOn ℝ ∞ (fun p : ModelCoordinates => (f (L p), p 2 - θ (L p))) S :=
     (hf.comp hLc.contDiffOn (mapsTo_preimage L O)).prodMk
-      ((ConeFoldDescentLocal.coord 2).contDiff.contDiffOn.sub (hθ.comp hLc.contDiffOn (mapsTo_preimage L O)))
+      ((DifferentialGeometry.Geometry.CoordinateMetrics.coord 2).contDiff.contDiffOn.sub (hθ.comp hLc.contDiffOn (mapsTo_preimage L O)))
   refine isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv hS hp₀
     (contMDiffOn_iff_contDiffOn.2 hK) ?_
   have hfd : HasFDerivAt f (fderiv ℝ f (L p₀)) (L p₀) :=
@@ -72,10 +70,10 @@ theorem isLocalDiffeomorphAt_logLift {f : ℂ → ℂ} {θ : ℂ → ℝ} {O : S
     ((hθ.contDiffAt (hO.mem_nhds hp₀)).differentiableAt (by simp)).hasFDerivAt
   have hL : HasFDerivAt L (logPointDeriv p₀) p₀ := hasFDerivAt_logPoint p₀
   have h1 := hfd.comp p₀ hL
-  have h2 := ((ConeFoldDescentLocal.coord 2).hasFDerivAt (x := p₀)).sub (hθd.comp p₀ hL)
+  have h2 := ((DifferentialGeometry.Geometry.CoordinateMetrics.coord 2).hasFDerivAt (x := p₀)).sub (hθd.comp p₀ hL)
   have hK' : HasFDerivAt (fun p : ModelCoordinates => (f (L p), p 2 - θ (L p)))
       ((fderiv ℝ f (L p₀) ∘L logPointDeriv p₀).prod
-        (ConeFoldDescentLocal.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) p₀ := h1.prodMk h2
+        (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) p₀ := h1.prodMk h2
   rw [hK'.hasMFDerivAt.mfderiv]
   apply isInvertible_of_injective_of_finrank_eq
     (finrank_euclideanSpace_fin.trans finrank_complex_prod_real.symm)

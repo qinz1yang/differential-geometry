@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentSecondFormula
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.SmoothExtensionExpansion
 public import DifferentialGeometry.Geometry.Connection.CovApplyCovRSChartBasisExtension
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
 
@@ -33,21 +34,13 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
-def packageAsCc
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
-                fun b : M => TensorRSSpace r s I b⟯) :
-    SmoothCcTensor g r s where
-  toSection := S
-  hasCompactSupport := HasCompactSupport.of_compactSpace _
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma packageAsCc_toSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
                 fun b : M => TensorRSSpace r s I b⟯) :
-    (packageAsCc (I := I) (M := M) g r s S).toSection = S := rfl
+    (packageAsCcExp (I := I) (M := M) g r s S).toSection = S := rfl
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
@@ -72,7 +65,7 @@ theorem exists_chartProjection_secondCovDeriv_eq_covDerivComponentEuclid
                   (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) T₀.toSection) b
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))) =
         covDerivComponentEuclid (I := I) (M := M) g r s α
-          (packageAsCc (I := I) (M := M) g r s S_k_ext) l Idx Jdx
+          (packageAsCcExp (I := I) (M := M) g r s S_k_ext) l Idx Jdx
           ((toEuclidean (E := E)) ((extChartAt I α) b)) := by
   classical
   let _h_top : TopologicalSpace
@@ -97,7 +90,7 @@ theorem exists_chartProjection_secondCovDeriv_eq_covDerivComponentEuclid
   set σ' : Π y : M, TensorRSSpace r s I y :=
     fun y : M => (S_k_ext : Π y' : M, TensorRSSpace r s I y') y with hσ'_def
   set S_k_packed : SmoothCcTensor g r s :=
-    packageAsCc (I := I) (M := M) g r s S_k_ext with hS_k_packed_def
+    packageAsCcExp (I := I) (M := M) g r s S_k_ext with hS_k_packed_def
   have hσ'_eq_packed :
       σ' = (fun y : M => S_k_packed.toSection y) := by
     funext y

@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
+public import DifferentialGeometry.Analysis.Calculus.SmoothStretch
 
 @[expose] public section
 
@@ -20,41 +21,39 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def dominatedCutoffProfile (t : ℝ) : ℝ := Real.smoothTransition (4 * t - 1)
-
 namespace dominatedCutoffProfile
 
-@[simp] theorem zero : dominatedCutoffProfile 0 = 0 := by
-  unfold dominatedCutoffProfile
+@[simp] theorem zero : DifferentialGeometry.Analysis.smoothStep 0 = 0 := by
+  unfold DifferentialGeometry.Analysis.smoothStep
   have h : (4 : ℝ) * 0 - 1 ≤ 0 := by norm_num
   exact Real.smoothTransition.zero_of_nonpos h
 
-theorem zero_of_le_quarter {t : ℝ} (ht : t ≤ 1 / 4) : dominatedCutoffProfile t = 0 := by
-  unfold dominatedCutoffProfile
+theorem zero_of_le_quarter {t : ℝ} (ht : t ≤ 1 / 4) : DifferentialGeometry.Analysis.smoothStep t = 0 := by
+  unfold DifferentialGeometry.Analysis.smoothStep
   have h : (4 : ℝ) * t - 1 ≤ 0 := by linarith
   exact Real.smoothTransition.zero_of_nonpos h
 
-theorem one_of_half_le {t : ℝ} (ht : (1 : ℝ) / 2 ≤ t) : dominatedCutoffProfile t = 1 := by
-  unfold dominatedCutoffProfile
+theorem one_of_half_le {t : ℝ} (ht : (1 : ℝ) / 2 ≤ t) : DifferentialGeometry.Analysis.smoothStep t = 1 := by
+  unfold DifferentialGeometry.Analysis.smoothStep
   have h : (1 : ℝ) ≤ 4 * t - 1 := by linarith
   exact Real.smoothTransition.one_of_one_le h
 
-theorem nonneg (t : ℝ) : 0 ≤ dominatedCutoffProfile t :=
+theorem nonneg (t : ℝ) : 0 ≤ DifferentialGeometry.Analysis.smoothStep t :=
   Real.smoothTransition.nonneg _
 
-theorem le_one (t : ℝ) : dominatedCutoffProfile t ≤ 1 :=
+theorem le_one (t : ℝ) : DifferentialGeometry.Analysis.smoothStep t ≤ 1 :=
   Real.smoothTransition.le_one _
 
-theorem le_four_mul {t : ℝ} (ht : 0 ≤ t) : dominatedCutoffProfile t ≤ 4 * t := by
+theorem le_four_mul {t : ℝ} (ht : 0 ≤ t) : DifferentialGeometry.Analysis.smoothStep t ≤ 4 * t := by
   by_cases h : t ≤ 1/4
   · rw [zero_of_le_quarter h]
     linarith
   · have h' : (1 : ℝ)/4 < t := lt_of_not_ge h
     have h1 : (1 : ℝ) < 4 * t := by linarith
-    have h2 : dominatedCutoffProfile t ≤ 1 := le_one t
+    have h2 : DifferentialGeometry.Analysis.smoothStep t ≤ 1 := le_one t
     linarith
 
-theorem contDiff : ContDiff ℝ ∞ dominatedCutoffProfile := by
+theorem contDiff : ContDiff ℝ ∞ DifferentialGeometry.Analysis.smoothStep := by
   have h_affine : ContDiff ℝ ∞ (fun t : ℝ => 4 * t - 1) :=
     (contDiff_const.mul contDiff_id).sub contDiff_const
   have h_trans : ContDiff ℝ ∞ Real.smoothTransition :=
@@ -74,9 +73,9 @@ theorem exists_chartAtlasPOU_dominated_cutoff
   set ρ : C^∞⟮I, M; ℝ⟯ := chartAtlasPOU I M α with hρ_def
   have hρ_contMDiff : ContMDiff I 𝓘(ℝ, ℝ) ∞ (ρ : M → ℝ) := ρ.contMDiff
   have hχ_contMDiff : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => dominatedCutoffProfile ((ρ : M → ℝ) x)) :=
+      (fun x : M => DifferentialGeometry.Analysis.smoothStep ((ρ : M → ℝ) x)) :=
     dominatedCutoffProfile.contDiff.comp_contMDiff hρ_contMDiff
-  refine ⟨⟨fun x => dominatedCutoffProfile ((ρ : M → ℝ) x), hχ_contMDiff⟩,
+  refine ⟨⟨fun x => DifferentialGeometry.Analysis.smoothStep ((ρ : M → ℝ) x), hχ_contMDiff⟩,
           4, 1/2, ?_, ?_, ?_, ?_, ?_⟩
   · norm_num
   · norm_num
@@ -88,8 +87,8 @@ theorem exists_chartAtlasPOU_dominated_cutoff
       exact dominatedCutoffProfile.le_four_mul hρ_nonneg
   · intro x hx
     exact dominatedCutoffProfile.one_of_half_le hx
-  · have h_zero : dominatedCutoffProfile 0 = 0 := dominatedCutoffProfile.zero
-    have h_subset : tsupport (dominatedCutoffProfile ∘ (ρ : M → ℝ)) ⊆
+  · have h_zero : DifferentialGeometry.Analysis.smoothStep 0 = 0 := dominatedCutoffProfile.zero
+    have h_subset : tsupport (DifferentialGeometry.Analysis.smoothStep ∘ (ρ : M → ℝ)) ⊆
         tsupport (ρ : M → ℝ) :=
       tsupport_comp_subset h_zero (ρ : M → ℝ)
     exact h_subset

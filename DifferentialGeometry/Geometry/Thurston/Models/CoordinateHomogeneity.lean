@@ -11,26 +11,23 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-abbrev proj (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
-  PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
-
 def coordinateShiftLinear (k : CoordinateModel) (a b : ModelCoordinates) :
     ModelCoordinates →L[ℝ] ModelCoordinates :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi (match k with
-      | .hyperbolic => ![Real.exp (b 2 - a 2) • proj 0,
-          Real.exp (b 2 - a 2) • proj 1, proj 2]
+      | .hyperbolic => ![Real.exp (b 2 - a 2) • CoordinateMetrics.coord 0,
+          Real.exp (b 2 - a 2) • CoordinateMetrics.coord 1, CoordinateMetrics.coord 2]
       | .hyperbolicProduct | .universalSL2 =>
-          ![Real.exp (b 1 - a 1) • proj 0, proj 1, proj 2]
-      | .nil => ![proj 0, proj 1, proj 2 + (b 0 - a 0) • proj 1]
-      | .sol => ![Real.exp (a 2 - b 2) • proj 0,
-          Real.exp (b 2 - a 2) • proj 1, proj 2]))
+          ![Real.exp (b 1 - a 1) • CoordinateMetrics.coord 0, CoordinateMetrics.coord 1, CoordinateMetrics.coord 2]
+      | .nil => ![CoordinateMetrics.coord 0, CoordinateMetrics.coord 1, CoordinateMetrics.coord 2 + (b 0 - a 0) • CoordinateMetrics.coord 1]
+      | .sol => ![Real.exp (a 2 - b 2) • CoordinateMetrics.coord 0,
+          Real.exp (b 2 - a 2) • CoordinateMetrics.coord 1, CoordinateMetrics.coord 2]))
 
 theorem coordinateShiftLinear_inverse (k : CoordinateModel)
     (a b v : ModelCoordinates) :
     coordinateShiftLinear k b a (coordinateShiftLinear k a b v) = v := by
   cases k <;> ext i <;> fin_cases i <;>
-    simp [coordinateShiftLinear, proj, Real.exp_sub] <;> field_simp
+    simp [coordinateShiftLinear, CoordinateMetrics.coord, Real.exp_sub] <;> field_simp
   all_goals ring
 
 def coordinateShift (k : CoordinateModel) (a b x : ModelCoordinates) : ModelCoordinates :=
@@ -68,7 +65,7 @@ theorem coordinateShift_preserves_coframe (k : CoordinateModel)
     coordinateCoframe k (coordinateShift k a b x) (coordinateShiftLinear k a b v) =
       coordinateCoframe k x v := by
   cases k <;> ext i <;> fin_cases i <;>
-    simp [coordinateCoframe, coordinateShift, coordinateShiftLinear, proj,
+    simp [coordinateCoframe, coordinateShift, coordinateShiftLinear, CoordinateMetrics.coord,
       Real.exp_sub, Real.exp_add, Real.exp_neg] <;> field_simp
   all_goals ring
 

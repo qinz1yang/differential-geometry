@@ -16,9 +16,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-abbrev ConeFoldDescentComplete.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
-  PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
-
 theorem abs_one_le_sqrt_coordinateInner (p v : ModelCoordinates) :
     |v 1| ≤ Real.sqrt (coordinateInner .hyperbolicProduct p v v) := by
   apply Real.abs_le_sqrt
