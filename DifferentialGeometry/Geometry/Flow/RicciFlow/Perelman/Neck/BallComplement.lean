@@ -13,7 +13,9 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -88,6 +90,6 @@ theorem exists_uniform_pathConnected_ball_complement_of_metricNoncollapsed
   rw [hballEq] at hcomp
   exact hcomp
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

@@ -13,7 +13,9 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -96,7 +98,7 @@ theorem exists_eventually_spatialNeck_scalar_upper_bound :
         _ = 3 := by norm_num
     exact hsource.trans (le_max_left _ _)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 noncomputable section
@@ -120,7 +122,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-theorem metricScalarAt_le_of_eventually_comparable_spatialNeck
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_le_of_eventually_comparable_spatialNeck
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X L subseq)

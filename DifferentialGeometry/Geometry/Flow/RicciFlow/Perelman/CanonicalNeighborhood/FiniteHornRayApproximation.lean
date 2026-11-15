@@ -18,14 +18,14 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem exists_finiteHorn_ray_approximation_in_subend_depth :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approximation_in_subend_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) → (∀ k, lo k ≤ hi k) →
           hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
           ∃ A : RayApproximation H a b lo hi, A.connectorIndex = outer := by
   classical
-  obtain ⟨H₀, hH₀, hpairs⟩ := exists_finiteHorn_approximate_pair_depth (W := W)
+  obtain ⟨H₀, hH₀, hpairs⟩ := Geometry.Neck.exists_finiteHorn_approximate_pair_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth outer
   obtain ⟨target, middle, D, hD, htarget, hmiddle, hcapture, hpair⟩ := hpairs g H hdepth outer
@@ -141,13 +141,13 @@ theorem exists_finiteHorn_ray_approximation_in_subend_depth :
       constructor <;> linarith
   }, rfl⟩
 
-theorem exists_finiteHorn_ray_approximation_depth :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_ray_approximation_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) → (∀ k, lo k ≤ hi k) →
           hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
           Nonempty (RayApproximation H a b lo hi) := by
-  obtain ⟨H₀, hH₀, happ⟩ := exists_finiteHorn_ray_approximation_in_subend_depth (W := W)
+  obtain ⟨H₀, hH₀, happ⟩ := Geometry.Neck.exists_finiteHorn_ray_approximation_in_subend_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth
   obtain ⟨d, hd, hlocal⟩ := happ g H hdepth 0
@@ -157,7 +157,7 @@ theorem exists_finiteHorn_ray_approximation_depth :
   exact ⟨A⟩
 
 omit [SigmaCompactSpace W] in
-theorem finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (hsave : ∀ a b : EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
@@ -168,7 +168,7 @@ theorem finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum
   classical
   intro outer
   obtain ⟨target, middle, D, hD, htarget, hmiddle, hcapture, hpair⟩ :=
-    finiteHorn_approximate_pair_of_endRay_dist_lt_sum g H hsave outer
+    Geometry.Neck.FiniteHorn.finiteHorn_approximate_pair_of_endRay_dist_lt_sum g H hsave outer
   refine ⟨D / 4, by positivity, ?_⟩
   intro a b lo hi hlo hia hib hid
   let ray : Fin 2 → EndRay H.endpoint := ![a, b]

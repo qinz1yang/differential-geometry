@@ -10,7 +10,9 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Curvature
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -63,4 +65,4 @@ theorem curvatureOperator_nonnegative_of_metricCInf_admissible_pinching_of_inner
   exact curvatureOperator_nonnegative_of_pointed_admissible_pinching_eventually
     C hC hPhi Q hQpos hQ hpinching x
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Curvature

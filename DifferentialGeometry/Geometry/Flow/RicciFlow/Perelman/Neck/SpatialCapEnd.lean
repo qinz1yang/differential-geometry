@@ -13,14 +13,16 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (RecordedNeckSphere NeckFrontierState OrdinaryNeckMoveAtCentral OrdinaryNeckMoveAt OrdinaryNeckMove)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.RecordedNeckSphere (map range_map point neck level bound param mk isPreconnected_range)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.NeckFrontierState (region compact nonempty regular alive sphere frontier disjoint mk exists_step_at_of_neck_central exists_step_at_of_neck_preserving_incident_components alive_nonempty exists_saved_end_family_of_fair_process exists_scheduled_process_of_transition exists_proper_end_of_process)
+open DifferentialGeometry.Geometry.Neck (RecordedNeckSphere NeckFrontierState OrdinaryNeckMoveAtCentral OrdinaryNeckMoveAt OrdinaryNeckMove)
+open DifferentialGeometry.Geometry.Neck.RecordedNeckSphere (map range_map point neck level bound param mk isPreconnected_range)
+open DifferentialGeometry.Geometry.Neck.NeckFrontierState (region compact nonempty regular alive sphere frontier disjoint mk exists_step_at_of_neck_central exists_step_at_of_neck_preserving_incident_components alive_nonempty exists_saved_end_family_of_fair_process exists_scheduled_process_of_transition exists_proper_end_of_process)
 
 universe u v
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -1168,4 +1170,4 @@ theorem exists_spatial_neck_saved_end_decomposition_covering_scalar_sublevel_tol
   exact hproduce eps heps M g W hW hne hreg ι point neck level
     hlevel hpair hfront A (Or.inr ⟨hlow, hlowne⟩) hmodels hcompact
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

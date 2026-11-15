@@ -18,7 +18,7 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem exists_finiteHorn_approximate_pair_depth :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_approximate_pair_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ (target middle : ℕ) (D : ℝ),
         0 < D ∧ closure (H.subend target) ⊆ H.subend middle ∧
@@ -114,7 +114,7 @@ theorem exists_finiteHorn_approximate_pair_depth :
   simpa only [C, z, mul_div_cancel₀ _ (hr k).ne', UniformSpace.Completion.dist_eq, dist_comm] using h
 
 omit [SigmaCompactSpace W] in
-theorem finiteHorn_approximate_pair_of_endRay_dist_lt_sum
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_approximate_pair_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (hsave : ∀ a b : EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :

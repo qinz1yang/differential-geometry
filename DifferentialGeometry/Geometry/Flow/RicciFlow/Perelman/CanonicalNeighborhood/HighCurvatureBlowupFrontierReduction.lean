@@ -52,7 +52,7 @@ theorem highCurvatureFlowSequence_scalar_at_base {T : ℝ} (hT : 0 < T)
     ring]
   exact inv_mul_cancel₀ (hpos i).ne'
 
-theorem metricScalar_base_eq_one_of_canonical_metricConvergence
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricScalar_base_eq_one_of_canonical_metricConvergence
     {X : PointedRiemannianSeq.{u, 0, 0} (I := ThreeSpaceModel)}
     {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)}
     {phi : ℕ → ℕ}

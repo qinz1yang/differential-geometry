@@ -234,10 +234,10 @@ def FlowSequence.ofPointedFlowSeq (Y : PointedFlowSeq.{u, 0, 0} (I := ThreeSpace
     (FlowSequence.ofPointedFlowSeq Y).atTime t = Y.atTime t :=
   rfl
 
-theorem ancient_carrier_window {a : ℝ} : Set.Icc a 0 ⊆ ancientTimeInterval.carrier :=
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.ancient_carrier_window {a : ℝ} : Set.Icc a 0 ⊆ ancientTimeInterval.carrier :=
   fun _ ht => ht.2
 
-theorem ancient_regular_window {a : ℝ} : Set.Ioo a 0 ⊆ ancientTimeInterval.regular :=
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.ancient_regular_window {a : ℝ} : Set.Ioo a 0 ⊆ ancientTimeInterval.regular :=
   fun _ ht => ht.2
 
 def TerminalSlabBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -322,25 +322,7 @@ theorem first_backward_slab_of_terminal_limit_slab_inputs {kappa sigma : ℝ} {P
   obtain ⟨depthBound, hdepth, hb, _hd0, han⟩ := hI eps heps hle X L
   exact first_backward_slab_of_terminal L hdepth hb han
 
-theorem metricSourceCapture_of_metric_lower_crossModel
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
-    {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f)
-    (hcomplete : MetricComplete P) {L : ℝ} (hL : 0 < L)
-    (hlower : ∀ R : ℝ, 0 < R → ∀ᶠ i in Filter.atTop,
-      riemannianClosedBallOf (I := ThreeSpaceModel) P.metric P.basepoint R ⊆
-        (F.partialDiffeomorph i).source ∧
-      ∀ y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) P.metric P.basepoint R,
-        ∀ v : TangentSpace ThreeSpaceModel y,
-          P.metric.inner y v v ≤ L ^ 2 * (X.obj (f i)).metric.inner
-            (F.partialDiffeomorph i y)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) y v)
-            (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph i) y v)) :
-    MetricSourceCapture F := by
-  simpa only [MetricSourceCapture] using
-    _root_.DifferentialGeometry.CheegerGromovCompactness.metricSourceCapture_of_metric_lower_crossModel
-      (I := ThreeSpaceModel) F hcomplete hL hlower
-
-theorem isCompact_closure_source_of_subset_closedBall
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.isCompact_closure_source_of_subset_closedBall
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f)
     (hcomplete : MetricComplete P)

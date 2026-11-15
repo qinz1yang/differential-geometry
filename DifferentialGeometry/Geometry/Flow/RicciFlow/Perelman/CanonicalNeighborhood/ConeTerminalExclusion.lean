@@ -46,7 +46,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-private theorem ricci_nonnegative_of_secLower {g : SmoothRiemannianMetric ThreeSpaceModel M}
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.ricci_nonnegative_of_secLower {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {U : Set M} (hsec : SecLower g 0 U) {x : M} (hx : x ∈ U)
     (v : TangentSpace ThreeSpaceModel x) : 0 ≤ metricRicciAt g x (vec2 v v) := by
   rw [metricRicciAt_apply_eq_ricciTensor]
@@ -59,7 +59,7 @@ private theorem ricci_nonnegative_of_secLower {g : SmoothRiemannianMetric ThreeS
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using hsec x hx u w
 
 omit [SigmaCompactSpace M] in
-private theorem scalar_nonnegative_of_secLower {g : SmoothRiemannianMetric ThreeSpaceModel M}
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.scalar_nonnegative_of_secLower {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {U : Set M} (hsec : SecLower g 0 U) {x : M} (hx : x ∈ U) :
     0 ≤ metricScalarAt g x := by
   classical

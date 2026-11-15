@@ -35,9 +35,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2TangentBundle
 
 
-def modelNoncollapseFactor : ℝ := 250 * 30 ^ 3
+def _root_.DifferentialGeometry.CheegerGromovCompactness.modelNoncollapseFactor : ℝ := 250 * 30 ^ 3
 
-theorem modelNoncollapseFactor_pos : 0 < modelNoncollapseFactor := by
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.modelNoncollapseFactor_pos : 0 < modelNoncollapseFactor := by
   unfold modelNoncollapseFactor
   norm_num
 
@@ -76,7 +76,7 @@ def TerminalDerivativeBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
       curvDerivNorm (I := ThreeSpaceModel) a ((X.term i).S.base.metric 0) y ≤ C
 
-def subsequenceMaps {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
+def _root_.DifferentialGeometry.CheegerGromovCompactness.subsequenceMaps {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
     {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X P f) (k : ℕ → ℕ) (hk : StrictMono k) :
     PointedRiemannianConvergenceMaps X P (f ∘ k) where

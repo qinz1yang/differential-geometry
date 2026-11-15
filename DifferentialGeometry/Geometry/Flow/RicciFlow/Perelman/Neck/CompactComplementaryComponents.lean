@@ -9,7 +9,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -136,4 +138,4 @@ theorem exists_spatial_neck_compact_bridging_component_tolerance :
   exact DifferentialGeometry.Topology.isCompact_closed_exterior_component_of_connected_intersections
     K hK E (by rw [hcover]; exact subset_univ _) hcomponents hbaseConnected hp hq hne
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

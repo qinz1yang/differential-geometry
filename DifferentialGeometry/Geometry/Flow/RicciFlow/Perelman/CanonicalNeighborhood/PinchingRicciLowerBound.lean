@@ -31,7 +31,9 @@ theorem exists_forall_rescalePinchingFunction_le_of_tendsto {Phi : ℝ → ℝ}
 
 end DifferentialGeometry.RicciFlow.Perelman
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Curvature
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff
@@ -48,6 +50,6 @@ theorem neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt {M :
   norm_num at hric
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Curvature
 
 end

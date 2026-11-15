@@ -133,7 +133,7 @@ noncomputable def blowupLimitOfSlabCompactness
               linarith [hAd]
             exact ⟨by linarith [hs.1, hle], lt_of_le_of_lt hs.2 (htmem (phi i)).2⟩ }
 
-theorem metricScalar_le_one_of_canonical_metric_convergence
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricScalar_le_one_of_canonical_metric_convergence
     (X : PointedRiemannianSeq.{u, 0, 0} (I := ThreeSpaceModel))
     (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
     {phi : ℕ → ℕ}

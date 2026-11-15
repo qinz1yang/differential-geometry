@@ -14,7 +14,9 @@ noncomputable section
 open Bundle Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 
@@ -112,6 +114,6 @@ theorem exists_spatialNeck_of_pointed_spatialNecks_on_compact_ball
     (neckSourceTolerance_pos ha).le le_rfl le_rfl hbase houter hVsource
   exact ⟨nk'⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

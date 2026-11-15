@@ -23,7 +23,7 @@ universe u
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem comparison_of_complete_metric_segments
+private theorem _root_.DifferentialGeometry.Geometry.Comparison.comparison_of_complete_metric_segments
     {W : Type u} [TopologicalSpace W] [T2Space W] [ChartedSpace ThreeSpace W]
     [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] [ConnectedSpace W]
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (hcomplete : RiemannianMetricComplete g)
@@ -97,7 +97,7 @@ private theorem comparison_of_complete_metric_segments
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem exists_finiteHorn_arm_comparison_depth :
+theorem _root_.DifferentialGeometry.Geometry.Comparison.exists_finiteHorn_arm_comparison_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∃ inner : ℕ,
         ∀ (arm : Fin 2 → ℝ → W) (L : Fin 2 → ℝ), (∀ k, 0 < L k) →
@@ -110,7 +110,7 @@ theorem exists_finiteHorn_arm_comparison_depth :
             0 < b1 → b1 ≤ b2 → b2 ≤ L 1 →
             comparisonAngle a2 b2 (dist (arm 0 a2) (arm 1 b2)) ≤
               comparisonAngle a1 b1 (dist (arm 0 a1) (arm 1 b1)) := by
-  obtain ⟨H₀, hH₀, hcomplete⟩ := exists_finiteHorn_compact_complete_metric_depth (W := W)
+  obtain ⟨H₀, hH₀, hcomplete⟩ := Geometry.Neck.exists_finiteHorn_compact_complete_metric_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth
   obtain ⟨inner, _hbuffer, hfamily⟩ := hcomplete g H hdepth 0
@@ -141,9 +141,9 @@ theorem exists_finiteHorn_arm_comparison_depth :
         riemannianEDistOf g' (arm 0 s) (arm 1 t)) :
       metricRm04At (I := ThreeSpaceModel) g' y ∈ tensor04SectionalNonnegativeCone (I := ThreeSpaceModel) (M := W) := by
     have hpair := hdata (arm 0 s) (hSarm 0 s hs) (arm 1 t) (hSarm 1 t ht)
-    exact auxiliary_sectional_nonnegative_of_distance_add g H g' hU heq hle
+    exact Geometry.Neck.FiniteHorn.auxiliary_sectional_nonnegative_of_distance_add g H g' hU heq hle
       hpair.1 heta.le (fun z hz => hKU ((hpair.2.1 z hz).2)) hy
-  have h := comparison_of_complete_metric_segments g' hcomplete' arm L hL hstart hmetric' hsec
+  have h := Geometry.Comparison.comparison_of_complete_metric_segments g' hcomplete' arm L hL hstart hmetric' hsec
     a1 a2 b1 b2 ha1 ha12 haL hb1 hb12 hbL
   have hd₁ := (hdata (arm 0 a1) (hSarm 0 a1 ⟨ha1.le, ha12.trans haL⟩)
     (arm 1 b1) (hSarm 1 b1 ⟨hb1.le, hb12.trans hbL⟩)).1
@@ -152,7 +152,7 @@ theorem exists_finiteHorn_arm_comparison_depth :
   simpa only [hd₁, hd₂, ENNReal.toReal_ofReal dist_nonneg] using h
 
 omit [SigmaCompactSpace W] in
-theorem finiteHorn_arm_comparison_of_endRay_dist_lt_sum
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_arm_comparison_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (hsave : ∀ a b : EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
@@ -173,7 +173,7 @@ theorem finiteHorn_arm_comparison_of_endRay_dist_lt_sum
   rw [H.tube.map.toPartialEquiv.image_source_eq_target, H.tube.target_eq] at himage
   let : SigmaCompactSpace W := isSigmaCompact_univ_iff.mp himage
   obtain ⟨inner, _hbuffer, hfamily⟩ :=
-    finiteHorn_compact_complete_metric_of_endRay_dist_lt_sum g H hsave 0
+    Geometry.Neck.FiniteHorn.finiteHorn_compact_complete_metric_of_endRay_dist_lt_sum g H hsave 0
   refine ⟨inner, ?_⟩
   intro arm L hmem hstart hmetric a1 a2 b1 b2 ha1 ha12 haL hb1 hb12 hbL
   have hL (k : Fin 2) : 0 < L k := by
@@ -212,9 +212,9 @@ theorem finiteHorn_arm_comparison_of_endRay_dist_lt_sum
         riemannianEDistOf g' (arm 0 s) (arm 1 t)) :
       metricRm04At (I := ThreeSpaceModel) g' y ∈ tensor04SectionalNonnegativeCone (I := ThreeSpaceModel) (M := W) := by
     have hpair := hdata (arm 0 s) (hSarm 0 s hs) (arm 1 t) (hSarm 1 t ht)
-    exact auxiliary_sectional_nonnegative_of_distance_add g H g' hU heq hle
+    exact Geometry.Neck.FiniteHorn.auxiliary_sectional_nonnegative_of_distance_add g H g' hU heq hle
       hpair.1 heta.le (fun z hz => hKU ((hpair.2.1 z hz).2)) hy
-  have h := comparison_of_complete_metric_segments g' hcomplete' arm L hL hstart hmetric' hsec
+  have h := Geometry.Comparison.comparison_of_complete_metric_segments g' hcomplete' arm L hL hstart hmetric' hsec
     a1 a2 b1 b2 ha1 ha12 haL hb1 hb12 hbL
   have hd₁ := (hdata (arm 0 a1) (hSarm 0 a1 ⟨ha1.le, ha12.trans haL⟩)
     (arm 1 b1) (hSarm 1 b1 ⟨hb1.le, hb12.trans hbL⟩)).1

@@ -19,7 +19,7 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem exists_finiteHorn_compact_complete_metric_depth :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_compact_complete_metric_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g),
       H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ inner : ℕ,
         closure (H.subend inner) ⊆ H.subend outer ∧
@@ -125,7 +125,7 @@ theorem exists_finiteHorn_compact_complete_metric_depth :
   simpa only [H.edist_eq_ofReal_dist] using htrap x hx y hy
 
 omit [SigmaCompactSpace W] in
-theorem auxiliary_sectional_nonnegative_of_distance_add
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.auxiliary_sectional_nonnegative_of_distance_add
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (g' : SmoothRiemannianMetric ThreeSpaceModel W) {U : Set W}
     (hU : IsOpen U) (heq : ∀ z ∈ U, g'.inner z = g.inner z)
@@ -151,7 +151,7 @@ theorem auxiliary_sectional_nonnegative_of_distance_add
     fin_cases i <;> rfl
   simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using H.nonnegative z (mem_univ z) v w
 
-theorem finiteHorn_compact_complete_metric_of_endRay_dist_lt_sum
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_compact_complete_metric_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (hsave : ∀ a b : EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :

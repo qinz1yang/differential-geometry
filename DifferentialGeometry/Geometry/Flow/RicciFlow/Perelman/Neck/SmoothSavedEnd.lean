@@ -10,7 +10,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -456,4 +458,4 @@ theorem exists_spatial_neck_smooth_saved_end_decomposition_covering_scalar_suble
   obtain ⟨N, hcenter, _, _⟩ := nk.exists_normalizedNeck_of_two_mul_le hreserve
   exact ⟨2 * (13000 * eps), ⌊ε⁻¹⌋₊ + 1, N, hcenter, hreserve, le_rfl⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
