@@ -22,7 +22,9 @@ namespace DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -145,7 +147,7 @@ private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric ThreeSpace
   · exact ⟨a, hla, hT hpT, hdist ell ⟨hellpos.le, hla⟩⟩
   · exact absurd (hT hyT) (disjoint_left.mp hWW' hyW)
 
-theorem SpatialNeck.exists_minimizing_arms_of_locally_separating_central_sphere
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_minimizing_arms_of_locally_separating_central_sphere
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
     {D r : ℝ} (hD : 28 ≤ D) (hr : 3 * (D / Real.sqrt (metricScalarAt g x)) < r)
     (hK : IsCompact (riemannianClosedBallOf g x r))

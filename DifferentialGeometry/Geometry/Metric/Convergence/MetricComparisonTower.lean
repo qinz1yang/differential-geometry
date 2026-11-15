@@ -17,7 +17,8 @@ namespace DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -43,7 +44,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-def MetricComparisonOn.mono {h : ℝ → SmoothRiemannianMetric J N}
+def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.mono {h : ℝ → SmoothRiemannianMetric J N}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : N → M} {U U' : Set N} {times : Set ℝ}
     {order order' : ℕ} {eps eps' : ℝ}
     (C : MetricComparisonOn h g F U times order eps)
@@ -120,7 +121,7 @@ theorem quadratic_comparison_of_error_norm
   constructor <;> nlinarith [hh.1, hh.2]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem MetricComparisonOn.hasDerivWithinAt_jet
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.hasDerivWithinAt_jet
     {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (c : MetricComparisonOn h g F U times order eps) {b : ℕ} {s : ℝ} {x : N}
@@ -136,7 +137,7 @@ theorem MetricComparisonOn.hasDerivWithinAt_jet
   rw [c.jet_succ b s hs x hx]
   exact (hdiff (fun j => basis (slots j))).hasDerivWithinAt
 
-def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
+def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
     {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {G : N → P} {F : P → M} {U : Set N} {V : Set P} {times times' : Set ℝ}
     {order order' : ℕ} {alpha eps K : ℝ}

@@ -18,10 +18,12 @@ noncomputable section
 open Set MeasureTheory TopologicalSpace
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 universe u v
 
@@ -35,7 +37,7 @@ private local instance volumeTransportOpensMeasurable (W : Opens M) :
 private local instance volumeTransportOpensBorel (W : Opens M) : BorelSpace W := ⟨rfl⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem MetricComparisonOn.inner_image_bounds
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.inner_image_bounds
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     [CompleteSpace E'] {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
@@ -220,7 +222,7 @@ private theorem comparison_volume_bounds
   · intro y hy v
     exact (C.inner_image_bounds hs (hVU hy) v).2
 
-theorem MetricComparisonOn.volume_image_ge
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.volume_image_ge
     {h : ℝ → SmoothRiemannianMetric J P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     (F : PartialDiffeomorph J ThreeSpaceModel P M ∞)
     {U : Set P} {times : Set ℝ} {order : ℕ} {eps : ℝ}
@@ -247,7 +249,7 @@ theorem MetricComparisonOn.volume_image_ge
     _ = riemannianVolumeMeasure ThreeSpaceModel M (g s) ((F : P → M) '' K) := by
         rw [← mul_assoc, hinv, one_mul]
 
-theorem MetricComparisonOn.volume_image_le
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.volume_image_le
     {h : ℝ → SmoothRiemannianMetric J P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     (F : PartialDiffeomorph J ThreeSpaceModel P M ∞)
     {U : Set P} {times : Set ℝ} {order : ℕ} {eps : ℝ}
@@ -322,6 +324,6 @@ theorem volume_reserve_image_of_scaled_comparison
     ENNReal.div_le_iff hne ENNReal.ofReal_ne_top]
   exact hchain
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end

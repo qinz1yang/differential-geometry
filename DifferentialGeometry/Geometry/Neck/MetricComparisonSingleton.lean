@@ -9,10 +9,11 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 set_option autoImplicit false
 
 noncomputable section
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 open Set Filter DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold
 open scoped _root_.Manifold ContDiff
 
 variable {E H N M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -60,6 +61,6 @@ def MetricComparisonOn.singleton
       simpa only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
         MetricFiberData.inner, map_zero, Real.sqrt_zero] using heps
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 end

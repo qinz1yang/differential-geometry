@@ -45,20 +45,21 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle MeasureTheory
+open DifferentialGeometry.Topology.Manifold
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-abbrev ThreeSpaceModel := ThreeModel
-abbrev Cylinder := Sphere 2 × ℝ
+abbrev _root_.DifferentialGeometry.Topology.Manifold.ThreeSpaceModel := ThreeModel
+abbrev _root_.DifferentialGeometry.Geometry.Neck.Cylinder := Sphere 2 × ℝ
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-def metricDistance (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) : ℝ :=
+def _root_.DifferentialGeometry.Geometry.Metric.metricDistance (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) : ℝ :=
   (riemannianEDistOf (I := ThreeSpaceModel) g x y).toReal
 
-structure CompactDomain (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] where
+structure _root_.DifferentialGeometry.Geometry.Neck.CompactDomain (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] where
   carrier : Set M
   compact : IsCompact carrier
   connected : IsConnected carrier
@@ -68,7 +69,7 @@ structure CompactDomain (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpa
       x ∈ F.source ∧ (F x) 0 = 0 ∧
       ∀ y ∈ F.source, (y ∈ carrier ↔ (F y) 0 ≤ 0)
 
-structure MetricComparisonOn
+structure _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [CompleteSpace E']
     {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
@@ -91,7 +92,7 @@ structure MetricComparisonOn
   close : ∀ a b, a + 2 * b ≤ order → ∀ s ∈ times, ∀ y ∈ U,
     tensor02CovDerivNormWith (I := J) a (jet b s) (h s) (h s) y ≤ eps
 
-structure ProjectivePresentation
+structure _root_.DifferentialGeometry.Geometry.Neck.ProjectivePresentation
     (Z : Type*) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] where
   quotient : Sphere 3 → Z
   smooth : ContMDiff (𝓡 3) ThreeSpaceModel ∞ quotient
@@ -100,25 +101,25 @@ structure ProjectivePresentation
     quotient a = quotient b ↔ a = b ∨ (a : EuclideanSpace ℝ (Fin 4)) = -(b : EuclideanSpace ℝ (Fin 4))
   local_diffeo : ∀ a, Function.Bijective (mfderiv (𝓡 3) ThreeSpaceModel quotient a)
 
-inductive CapCore (X : Set M) : Type (u + 1)
+inductive _root_.DifferentialGeometry.Geometry.Neck.CapCore (X : Set M) : Type (u + 1)
   | ball (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞)
       (contains : Metric.closedBall (0 : ThreeSpace) 1 ⊆ F.source)
       (image_eq : F '' Metric.closedBall (0 : ThreeSpace) 1 = X) : CapCore X
   | projective (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
       [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
-      (presentation : ProjectivePresentation Z)
+      (presentation : DifferentialGeometry.Geometry.Neck.ProjectivePresentation Z)
       (ball : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
       (contains_ball : Metric.closedBall (0 : ThreeSpace) 2 ⊆ ball.source)
       (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
       (contains : (ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ ⊆ F.source)
       (image_eq : F '' (ball '' Metric.ball (0 : ThreeSpace) 1)ᶜ = X) : CapCore X
 
-inductive PositiveComponent (U : Set M) : Type (u + 1)
+inductive _root_.DifferentialGeometry.Geometry.Neck.PositiveComponent (U : Set M) : Type (u + 1)
   | sphere (F : PartialDiffeomorph (𝓡 3) ThreeSpaceModel (Sphere 3) M ∞)
       (source_eq : F.source = Set.univ) (target_eq : F.target = U) : PositiveComponent U
   | projective (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
       [IsManifold ThreeSpaceModel ∞ Z] [T2Space Z] [CompactSpace Z]
-      (presentation : ProjectivePresentation Z)
+      (presentation : DifferentialGeometry.Geometry.Neck.ProjectivePresentation Z)
       (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z M ∞)
       (source_eq : F.source = Set.univ) (target_eq : F.target = U) : PositiveComponent U
 

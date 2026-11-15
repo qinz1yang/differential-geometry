@@ -6,12 +6,14 @@ public import DifferentialGeometry.Geometry.Neck.CylinderReference
 @[expose] public section
 
 open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
@@ -37,7 +39,7 @@ structure SpatialNeck (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ)
     (fun _ => scaleMetric (metricScalarAt g x) Q_pos g) map
     (Set.univ ×ˢ Set.Ioo (-eps⁻¹) eps⁻¹) {0} (⌈eps⁻¹⌉₊) eps
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 
@@ -45,7 +47,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Curvature
@@ -89,4 +91,4 @@ def SpatialNeck.scaleMetric (nk : SpatialNeck g eps p) (c : ℝ) (hc : 0 < c) :
 @[simp] theorem SpatialNeck.scaleMetric_cylinder (nk : SpatialNeck g eps p) (c : ℝ) (hc : 0 < c) :
     (nk.scaleMetric c hc).cylinder = nk.cylinder := rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

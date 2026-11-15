@@ -35,12 +35,17 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 section ChainRule
 
@@ -88,7 +93,7 @@ theorem hasDerivWithinAt_rescaledTensorTimeTower
     (fun q r hr => hA q r hr y) q s hs
   exact hd
 
-theorem exists_uniform_rescaled_pullback_time_tower
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.exists_uniform_rescaled_pullback_time_tower
     [I.Boundaryless] [SigmaCompactSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
@@ -129,7 +134,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [T2Space N] [SigmaCompactSpace N]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem MetricComparisonOn.jet_eq_of_genuine_towers
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.jet_eq_of_genuine_towers
     {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {U : Set N} {J : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn h g F U J order eps) (hJ : UniqueDiffOn ℝ J)
@@ -156,6 +161,6 @@ theorem MetricComparisonOn.jet_eq_of_genuine_towers
 
 end Comparison
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end

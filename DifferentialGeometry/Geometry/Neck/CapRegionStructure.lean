@@ -89,8 +89,9 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
+open DifferentialGeometry.Topology.Manifold
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -122,7 +123,7 @@ theorem CapCore.isCompact_carrier {X : Set M} (c : CapCore X) : IsCompact X := b
       (F.contMDiffOn_toFun.continuousOn.mono hc)
 
 omit [IsManifold ThreeSpaceModel ∞ M] [SigmaCompactSpace M] in
-open Metric in
+open _root_.Metric in
 theorem CapCore.closure_interior_carrier {X : Set M} (cap : CapCore X) :
     closure (interior X) = X := by
   have hXclosed : IsClosed X := cap.isCompact_carrier.isClosed
@@ -227,7 +228,7 @@ section NeckChain
 
 end NeckChain
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 
@@ -236,7 +237,8 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.Geometry.Curvature
@@ -247,13 +249,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval}
   {eps t : ℝ} {p : M} {U : Set M}
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 
 end
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 
@@ -265,18 +268,19 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 section
 
-open Set Metric
+open Set _root_.Metric
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 section
 
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 
@@ -284,6 +288,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end

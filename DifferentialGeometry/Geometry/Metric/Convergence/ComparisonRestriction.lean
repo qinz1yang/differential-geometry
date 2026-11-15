@@ -9,9 +9,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -40,6 +40,6 @@ def MetricComparisonOn.restrictTimes {h : ℝ → SmoothRiemannianMetric J N}
   equivalence s hs := C.equivalence s (hsub hs)
   close a b hab s hs := C.close a b hab s (hsub hs)
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 end

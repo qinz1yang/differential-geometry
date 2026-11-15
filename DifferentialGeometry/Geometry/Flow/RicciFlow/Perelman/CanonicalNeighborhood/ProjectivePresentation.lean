@@ -17,9 +17,10 @@ open Set Topology
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold
 
 variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
   [IsManifold ThreeSpaceModel ∞ Z]
@@ -58,4 +59,4 @@ theorem ProjectivePresentation.exists_realProjectiveThree_diffeomorph
     f pr.isLocalDiffeomorph d hd
   exact ⟨D, fun a => (congrFun hD (realProjectiveSpaceQuotientMap a)).trans (hd a)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

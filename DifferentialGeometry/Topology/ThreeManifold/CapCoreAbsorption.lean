@@ -16,7 +16,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -24,7 +25,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [T2Space M]
 
-theorem CapCore.nonempty_union_cylinder
+theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.nonempty_union_cylinder
     {X : Set M} (cap : CapCore X) (T : PartialDiffeomorph Geometry.Neck.CylinderModel ThreeSpaceModel Cylinder M ∞)
     (hT : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
     (hfront : frontier X = range (fun q : Sphere 2 => T (q, 0)))

@@ -14,9 +14,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold
 
 universe u v
 
@@ -173,6 +174,6 @@ def CompactDomain.map (U : CompactDomain M)
     (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel M N ∞) (hU : U.carrier ⊆ F.source) :
     (U.map F hU).carrier = F '' U.carrier := rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end

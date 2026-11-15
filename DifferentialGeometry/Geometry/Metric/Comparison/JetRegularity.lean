@@ -25,9 +25,9 @@ theorem contDiffOn_of_derivWithin_tower
 
 end DifferentialGeometry.Analysis
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set
 open scoped Manifold ContDiff
@@ -56,4 +56,4 @@ theorem MetricComparisonOn.jet_contDiffOn
   intro b s hs
   exact ((hjet b s hs).derivWithin (hJ s hs)).symm
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Metric.Comparison

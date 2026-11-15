@@ -15,9 +15,10 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M]
@@ -35,6 +36,6 @@ theorem MetricComparisonOn.jet_succ_eq_derivWithin
     (hdiff : ∀ v : Fin 2 → TangentSpace I x,
       DifferentiableWithinAt ℝ (fun a => c.jet b a x v) times s) :
     c.jet (b + 1) s x = derivWithin (fun a => c.jet b a x) times s :=
-  ((DifferentialGeometry.Geometry.Metric.MetricComparisonOn.hasDerivWithinAt_jet c hs hx hdiff).derivWithin hunique).symm
+  ((DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.hasDerivWithinAt_jet c hs hx hdiff).derivWithin hunique).symm
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric.Comparison

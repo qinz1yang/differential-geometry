@@ -114,11 +114,14 @@ noncomputable def sphereDiffeomorphOfSubsingletonDeckGroup
 
 end DifferentialGeometry.Geometry.RoundSphereQuotient
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry (RealProjectiveThreeSpace)
 
 universe u
@@ -212,7 +215,7 @@ theorem nonempty_positiveComponent_of_univ_eq {U : Set M} (h : Set.univ = U)
   h ▸ hP
 
 omit [SigmaCompactSpace M] in
-theorem nonempty_canonicalAlternative_positive_of_diffeomorph_sphereThree
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.nonempty_canonicalAlternative_positive_of_diffeomorph_sphereThree
     {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D)
     {eps C c : ℝ} {x : M} {t : ℝ}
     (hwhole : Set.univ = connectedComponent x)
@@ -226,7 +229,7 @@ theorem nonempty_canonicalAlternative_positive_of_diffeomorph_sphereThree
   canonicalAlternative_positive_of_scaleInvariant_lower_bound S hwhole
     (positiveComponentOfDiffeomorphSphereThree e) hQ hc h
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 
@@ -237,10 +240,11 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold
 
 variable {Z M : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -261,7 +265,7 @@ def ProjectivePresentation.map (pr : ProjectivePresentation Z) (e : Z ≃ₘ⟮T
     (e : Z ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M) (a : Sphere 3) :
     (pr.map e).quotient a = e (pr.quotient a) := rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 

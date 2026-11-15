@@ -9,9 +9,9 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 
@@ -151,4 +151,4 @@ theorem MetricComparisonOn.congr_reference
     rw [hj b s hs, heq hs]
     exact C.close a b hab s hs y hy
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Metric.Comparison
