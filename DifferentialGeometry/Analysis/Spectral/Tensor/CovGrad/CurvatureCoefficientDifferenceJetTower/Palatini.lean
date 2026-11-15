@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.BracketDivergenceForm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Grid
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredRepresentation
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 import all DifferentialGeometry.Geometry.TensorField.Defs
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
@@ -427,48 +428,18 @@ lemma gridSum_mul_gridSum_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (m1 m2 m3
           (∑ k ∈ Finset.range m3, Combinatorics.compositionGrid b k) := by
         rw [Finset.sum_mul]
 
-def perturbationSharpEndoFib (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) (x : M) :
-    TangentSpace I x →L[ℝ] TangentSpace I x :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun v => metricSharp (I := I) g₀ x
-        (ccTensorBilinSymm (I := I) g₀ T x v).toLinearMap
-      map_add' := fun v v' => by
-        have h : ((ccTensorBilinSymm (I := I) g₀ T x (v + v')).toLinearMap) =
-            (ccTensorBilinSymm (I := I) g₀ T x v).toLinearMap +
-              (ccTensorBilinSymm (I := I) g₀ T x v').toLinearMap := by
-          ext w
-          simp [map_add]
-        rw [show metricSharp (I := I) g₀ x
-            (ccTensorBilinSymm (I := I) g₀ T x (v + v')).toLinearMap =
-            (metricFlatMap (I := I) g₀ x).symm
-              (ccTensorBilinSymm (I := I) g₀ T x (v + v')).toLinearMap from rfl,
-          h, map_add]
-        rfl
-      map_smul' := fun c v => by
-        have h : ((ccTensorBilinSymm (I := I) g₀ T x (c • v)).toLinearMap) =
-            c • (ccTensorBilinSymm (I := I) g₀ T x v).toLinearMap := by
-          ext w
-          simp [map_smul]
-        rw [show metricSharp (I := I) g₀ x
-            (ccTensorBilinSymm (I := I) g₀ T x (c • v)).toLinearMap =
-            (metricFlatMap (I := I) g₀ x).symm
-              (ccTensorBilinSymm (I := I) g₀ T x (c • v)).toLinearMap from rfl,
-          h, map_smul]
-        rfl }
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma perturbationSharpEndoFib_apply (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) (x : M) (v : TangentSpace I x) :
-    perturbationSharpEndoFib (I := I) (M := M) g₀ T x v =
+    deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x v =
       metricSharp (I := I) g₀ x (ccTensorBilinSymm (I := I) g₀ T x v).toLinearMap := by
-  rw [perturbationSharpEndoFib, LinearMap.coe_toContinuousLinearMap']
+  rw [deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib, LinearMap.coe_toContinuousLinearMap']
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma inner_perturbationSharpEndoFib (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) (x : M) (v w : TangentSpace I x) :
-    g₀.inner x (perturbationSharpEndoFib (I := I) (M := M) g₀ T x v) w =
+    g₀.inner x (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x v) w =
       ccTensorBilinSymm (I := I) g₀ T x v w := by
   rw [perturbationSharpEndoFib_apply]
   exact inner_metricSharp (I := I) g₀ x
@@ -481,10 +452,10 @@ theorem perturbationSharpEndoFib_contMDiff (g₀ : SmoothRiemannianMetric I M)
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E)
         (E := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y) x
-        (perturbationSharpEndoFib (I := I) (M := M) g₀ T x)) := by
+        (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x)) := by
   apply contMDiff_continuousLinearMap_section_of_apply (I := I) (M := M)
     (F₂ := E) (V₂ := fun y : M => TangentSpace I y)
-    (φ := fun x : M => perturbationSharpEndoFib (I := I) (M := M) g₀ T x)
+    (φ := fun x : M => deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x)
   intro Y
   have hcv : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
       ContMDiffOn I 𝓘(ℝ) ∞
@@ -522,14 +493,14 @@ theorem perturbationSharpEndoFib_contMDiff (g₀ : SmoothRiemannianMetric I M)
   intro x
   change TotalSpace.mk' E x
       (metricSharp (I := I) g₀ x (ccTensorBilinSymm (I := I) g₀ T x (Y x)).toLinearMap) =
-    TotalSpace.mk' E x (perturbationSharpEndoFib (I := I) (M := M) g₀ T x (Y x))
+    TotalSpace.mk' E x (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x (Y x))
   rw [perturbationSharpEndoFib_apply]
 
 def perturbationSharpEndoField (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) :
     ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) where
-  toFun := fun x : M => perturbationSharpEndoFib (I := I) (M := M) g₀ T x
+  toFun := fun x : M => deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x
   contMDiff_toFun := perturbationSharpEndoFib_contMDiff (I := I) (M := M) g₀ T
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -583,9 +554,9 @@ lemma slotInsert_perturbationSharp_eq_raise_ccTensor02Symm (g₀ : SmoothRiemann
     rw [Function.update_self, tangentLinearMapToModel_apply,
       ContinuousLinearEquiv.symm_apply_apply]
     rw [show (perturbationSharpEndoField (I := I) (M := M) g₀ T x) =
-        perturbationSharpEndoFib (I := I) (M := M) g₀ T x from rfl]
+        deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x from rfl]
     rw [DifferentialGeometry.Analysis.Sobolev.cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ x om
-      (perturbationSharpEndoFib (I := I) (M := M) g₀ T x
+      (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0)))]
     rw [inner_perturbationSharpEndoFib]
   rw [hLHS]
@@ -732,7 +703,7 @@ lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMet
           ((fun i' => m ((Equiv.swap (0 : Fin 4) 1) i')) 0)))
         ((Equiv.swap (0 : Fin 4) 1) i)) =
       (![m 0, tangentLinearMapToModel
-          (perturbationSharpEndoFib (I := I) (M := M) g₀ T x) (m 1),
+          (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x) (m 1),
         m 2, m 3] : Fin 4 → E) from by
     funext i
     fin_cases i
@@ -748,7 +719,7 @@ lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMet
             (perturbationSharpEndoField (I := I) (M := M) g₀ T x)
             (m ((Equiv.swap (0 : Fin 4) 1) 0)))) ((Equiv.swap (0 : Fin 4) 1) 1) =
         tangentLinearMapToModel
-          (perturbationSharpEndoFib (I := I) (M := M) g₀ T x) (m 1)
+          (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x) (m 1)
       rw [show ((Equiv.swap (0 : Fin 4) 1) 1) = (0 : Fin 4) from by decide]
       rw [Function.update_self]
       rw [show ((Equiv.swap (0 : Fin 4) 1) 0) = (1 : Fin 4) from by decide]
@@ -769,21 +740,21 @@ lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMet
       rw [show ((Equiv.swap (0 : Fin 4) 1) 3) = (3 : Fin 4) from by decide]]
   rw [riemannLoweredCc_unitModel_apply (I := I) (M := M) g₀ g₀ g₁ x]
   rw [show (![m 0, tangentLinearMapToModel
-      (perturbationSharpEndoFib (I := I) (M := M) g₀ T x) (m 1),
+      (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x) (m 1),
     m 2, m 3] : Fin 4 → E) 0 = m 0 from rfl]
   rw [show (![m 0, tangentLinearMapToModel
-      (perturbationSharpEndoFib (I := I) (M := M) g₀ T x) (m 1),
+      (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x) (m 1),
     m 2, m 3] : Fin 4 → E) 1 = tangentLinearMapToModel
-      (perturbationSharpEndoFib (I := I) (M := M) g₀ T x) (m 1) from rfl]
+      (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x) (m 1) from rfl]
   rw [show (![m 0, tangentLinearMapToModel
-      (perturbationSharpEndoFib (I := I) (M := M) g₀ T x) (m 1),
+      (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x) (m 1),
     m 2, m 3] : Fin 4 → E) 2 = m 2 from rfl]
   rw [show (![m 0, tangentLinearMapToModel
-      (perturbationSharpEndoFib (I := I) (M := M) g₀ T x) (m 1),
+      (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x) (m 1),
     m 2, m 3] : Fin 4 → E) 3 = m 3 from rfl]
   simp only [tangentLinearMapToModel_apply, ContinuousLinearEquiv.symm_apply_apply]
   rw [g₀.symm x (riemannOp (leviCivitaConnection (I := I) g₁) x (mt 0) (mt 2) (mt 3))
-    (perturbationSharpEndoFib (I := I) (M := M) g₀ T x (mt 1))]
+    (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x (mt 1))]
   rw [inner_perturbationSharpEndoFib (I := I) (M := M) g₀ T x (mt 1)
     (riemannOp (leviCivitaConnection (I := I) g₁) x (mt 0) (mt 2) (mt 3))]
   rw [ccTensorBilinSymm_symm (I := I) g₀ T x (mt 1)

@@ -31,11 +31,8 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-abbrev SecondOrderAffineRegularity.metricH4 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
-
 abbrev a2HiOp (g : SmoothRiemannianMetric I M) :=
-  SecondOrderAffineRegularity.metricH4 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
+  PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
 
 abbrev SecondOrderAffineRegularity.a2LoOp (g : SmoothRiemannianMetric I M) :=
   DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g
@@ -56,7 +53,7 @@ noncomputable abbrev SecondOrderAffineRegularity.incl12
 
 noncomputable abbrev incl34
     (g : SmoothRiemannianMetric I M) :
-    SecondOrderAffineRegularity.metricH4 (I := I) (M := M) g →L[ℝ]
+    PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
@@ -483,8 +480,8 @@ theorem affineSecondOrderActionBackground_measurable_and_bounded
         g hρ hδ0 hδ_le hreal u) (timeMeasure T) := by
     have hraw :=
       (ContinuousLinearMap.compL ℝ
-        (SecondOrderAffineRegularity.metricH4 (I := I) (M := M) g)
-        (SecondOrderAffineRegularity.metricH4 (I := I) (M := M) g)
+        (PrincipalOperatorH2.rank2H4 (I := I) (M := M) g)
+        (PrincipalOperatorH2.rank2H4 (I := I) (M := M) g)
         (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)).continuous₂
           |>.comp_aestronglyMeasurable₂ hAHi hR4
     with_unfolding_all

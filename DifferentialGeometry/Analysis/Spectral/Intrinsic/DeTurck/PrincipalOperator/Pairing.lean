@@ -42,12 +42,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private abbrev rank2H4 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
 
-abbrev rank2H3 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (3 : ℝ)
-
-abbrev Pairing.rank2H2 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
-
 abbrev rank2H1 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)
 
@@ -98,9 +92,9 @@ private theorem incl_core
 
 noncomputable def secondCovariantDerivativeH3ToH1
     (g : SmoothRiemannianMetric I M) :
-    rank2H3 (I := I) (M := M) g →L[ℝ]
+    metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
       rank4H1 (I := I) (M := M) g := by
-  let J : rank2H3 (I := I) (M := M) g →L[ℝ]
+  let J : metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2
         (((1 : ℕ) : ℝ) + (2 : ℝ)) :=
     (TensorHs.castEquiv (I := I) (M := M)
@@ -426,7 +420,7 @@ private theorem invPerturbH1_norm
 noncomputable def lowRegularityPrincipalOperatorH1
     (g : SmoothRiemannianMetric I M)
     (T : metricH2 (I := I) (M := M) g) :
-    rank2H3 (I := I) (M := M) g →L[ℝ]
+    metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
       rank2H1 (I := I) (M := M) g :=
   (cometricDoubleTraceH1 (I := I) (M := M) g).comp
     ((invPerturbH1 (I := I) (M := M) g T).comp
@@ -482,12 +476,12 @@ theorem lowRegularityPrincipalOperatorH1_continuousOn
     have hin : Continuous fun B : rank4End1 (I := I) (M := M) g =>
         B.comp (secondCovariantDerivativeH3ToH1 (I := I) (M := M) g) :=
       (ContinuousLinearMap.compL ℝ
-        (rank2H3 (I := I) (M := M) g)
+        (metricThirdOrderSobolev (I := I) (M := M) g)
         (rank4H1 (I := I) (M := M) g)
         (rank4H1 (I := I) (M := M) g)).continuous₂.comp
           (continuous_id.prodMk continuous_const)
     exact (ContinuousLinearMap.compL ℝ
-      (rank2H3 (I := I) (M := M) g)
+      (metricThirdOrderSobolev (I := I) (M := M) g)
       (rank4H1 (I := I) (M := M) g)
       (rank2H1 (I := I) (M := M) g)).continuous₂.comp
         (continuous_const.prodMk hin)
@@ -522,13 +516,13 @@ theorem lowRegularityPrincipalOperatorH1_continuousOn
 private noncomputable def inc43
     (g : SmoothRiemannianMetric I M) :
     rank2H4 (I := I) (M := M) g →L[ℝ]
-      rank2H3 (I := I) (M := M) g :=
+      metricThirdOrderSobolev (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num : (3 : ℝ) ≤ (4 : ℝ))
 
 private noncomputable def inc21
     (g : SmoothRiemannianMetric I M) :
-    Pairing.rank2H2 (I := I) (M := M) g →L[ℝ]
+    metricH2 (I := I) (M := M) g →L[ℝ]
       rank2H1 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2)

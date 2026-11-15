@@ -44,37 +44,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-abbrev Actions.metricH4 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
-
-abbrev solutionH3 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 2)
-
-abbrev opH3 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (3 : ℝ)
-
-abbrev a1Op (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
-    TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
-
-abbrev a2Op (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) →L[ℝ]
-    TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
-
-abbrev a1LoOp (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) →L[ℝ]
-    TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
-
-abbrev Actions.a2LoOp (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
-    TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
-
 private abbrev pLoOp (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
     TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)
 
 abbrev solutionToOpH3 (g : SmoothRiemannianMetric I M) :
-    solutionH3 (I := I) (M := M) g ≃ₗᵢ[ℝ] opH3 (I := I) (M := M) g :=
+    PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g ≃ₗᵢ[ℝ] DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g :=
   tensorHsCongr (I := I) (M := M) g 0 2
     (show (1 : ℝ) + 2 = (3 : ℝ) by norm_num)
 
@@ -92,7 +67,7 @@ def lowRegularityFirstOrderActionTime
   fun t => lowerScaleFirstOrderActionThirdToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
     (solutionToOpH3 (I := I) (M := M) g
       (maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-        (0 : solutionH3 (I := I) (M := M) g) f t))
+        (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t))
 
 theorem lowRegularityFirstOrderActionTime_memLp
     (g : SmoothRiemannianMetric I M) {ρ δ : ℝ}
@@ -104,8 +79,8 @@ theorem lowRegularityFirstOrderActionTime_memLp
     (hcont : Continuous
       (lowerScaleFirstOrderActionThirdToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal))
     {Φ : ℝ} (hΦ : 0 ≤ Φ)
-    (hlin : ∀ v : opH3 (I := I) (M := M) g,
-      ‖show a1Op (I := I) (M := M) g from
+    (hlin : ∀ v : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g,
+      ‖show lowerScaleFirstOrderActionThirdToSecondOrderSpace (I := I) (M := M) g from
         lowerScaleFirstOrderActionThirdToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ Φ * (1 + ‖v‖))
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
@@ -115,17 +90,17 @@ theorem lowRegularityFirstOrderActionTime_memLp
       (∀ᵐ t ∂timeMeasure T,
         ‖lowRegularityFirstOrderActionTime (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f t‖ ≤
           Φ * (1 + ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-            (0 : solutionH3 (I := I) (M := M) g) f t‖)) ∧
+            (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t‖)) ∧
       MemLp (lowRegularityFirstOrderActionTime (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f) 2
         (timeMeasure T) := by
   have hufield : AEStronglyMeasurable
       (fun t => maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-        (0 : solutionH3 (I := I) (M := M) g) f t) (timeMeasure T) :=
+        (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t) (timeMeasure T) :=
     Lp.aestronglyMeasurable _
   have hiso : AEStronglyMeasurable
       (fun t => solutionToOpH3 (I := I) (M := M) g
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-          (0 : solutionH3 (I := I) (M := M) g) f t)) (timeMeasure T) :=
+          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)) (timeMeasure T) :=
     (LinearIsometry.toContinuousLinearMap
       (solutionToOpH3 (I := I) (M := M) g).toLinearIsometry).continuous
         |>.comp_aestronglyMeasurable hufield
@@ -136,26 +111,26 @@ theorem lowRegularityFirstOrderActionTime_memLp
   have hbound : ∀ᵐ t ∂timeMeasure T,
       ‖lowRegularityFirstOrderActionTime (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f t‖ ≤
         Φ * (1 + ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-          (0 : solutionH3 (I := I) (M := M) g) f t‖) := by
+          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t‖) := by
     refine Eventually.of_forall fun t => ?_
     have h := hlin (solutionToOpH3 (I := I) (M := M) g
       (maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-        (0 : solutionH3 (I := I) (M := M) g) f t))
+        (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t))
     rwa [LinearIsometryEquiv.norm_map] at h
   have haffine : ∀ᵐ t ∂timeMeasure T,
       ‖lowRegularityFirstOrderActionTime (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f t‖ ≤
         Φ + Φ * ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-          (0 : solutionH3 (I := I) (M := M) g) f t‖ := by
+          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t‖ := by
     filter_upwards [hbound] with t ht
     calc
       _ ≤ Φ * (1 + ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-            (0 : solutionH3 (I := I) (M := M) g) f t‖) := ht
+            (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t‖) := ht
       _ = Φ + Φ * ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-            (0 : solutionH3 (I := I) (M := M) g) f t‖ := by ring
+            (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t‖ := by ring
   obtain ⟨hmem, -⟩ :=
     memLp_clm_affine (T := T)
       (maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-        (0 : solutionH3 (I := I) (M := M) g) f)
+        (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f)
       (lowRegularityFirstOrderActionTime (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f)
       hmeas hΦ hΦ haffine
   exact ⟨hmeas, hbound, hmem⟩
@@ -227,10 +202,10 @@ theorem lowerScaleFirstOrderAction_lipschitz
   have hdense : DenseRange (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ)) :=
     ccToHsLin_dense (I := I) (M := M) g 2 (by positivity)
   let FHi : LowerScaleTime.ThirdOrderDenseCore (I := I) (M := M) g →
-      a1Op (I := I) (M := M) g :=
+      lowerScaleFirstOrderActionThirdToSecondOrderSpace (I := I) (M := M) g :=
     LowerScaleTime.firstOrderActionThirdToSecondOrderOnDenseCore (I := I) (M := M) g hρ.le hδ0 hδ_le hreal
   let FLo : LowerScaleTime.ThirdOrderDenseCore (I := I) (M := M) g →
-      a1LoOp (I := I) (M := M) g :=
+      lowerScaleFirstOrderActionSecondToFirstOrderSpace (I := I) (M := M) g :=
     LowerScaleTime.firstOrderActionSecondToFirstOrderOnDenseCore (I := I) (M := M) g hρ.le hδ0 hδ_le hreal
   have hFHi : LipschitzWith ⟨C, hC⟩ FHi :=
     lipschitzWith_of_norm_sub_le hC FHi
@@ -350,7 +325,7 @@ def lowRegularityFirstOrderActionLowerScaleTime
   fun t => lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
     (solutionToOpH3 (I := I) (M := M) g
       (maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-        (0 : solutionH3 (I := I) (M := M) g) f t))
+        (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t))
 
 theorem lowRegularityFirstOrderActionTime_extensions_commute
     (hDim : Module.finrank ℝ E = 3)
@@ -398,8 +373,8 @@ theorem lowRegularityFirstOrderActionLowerScaleTime_memLp
     (hcont : Continuous
       (lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal))
     {Φ : ℝ} (hΦ : 0 ≤ Φ)
-    (hlin : ∀ v : opH3 (I := I) (M := M) g,
-      ‖show a1LoOp (I := I) (M := M) g from
+    (hlin : ∀ v : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g,
+      ‖show lowerScaleFirstOrderActionSecondToFirstOrderSpace (I := I) (M := M) g from
         lowerScaleFirstOrderActionSecondToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ Φ * (1 + ‖v‖))
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
@@ -410,12 +385,12 @@ theorem lowRegularityFirstOrderActionLowerScaleTime_memLp
         (timeMeasure T) := by
   have hufield : AEStronglyMeasurable
       (fun t => maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-        (0 : solutionH3 (I := I) (M := M) g) f t) (timeMeasure T) :=
+        (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t) (timeMeasure T) :=
     Lp.aestronglyMeasurable _
   have hiso : AEStronglyMeasurable
       (fun t => solutionToOpH3 (I := I) (M := M) g
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-          (0 : solutionH3 (I := I) (M := M) g) f t)) (timeMeasure T) :=
+          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)) (timeMeasure T) :=
     (LinearIsometry.toContinuousLinearMap
       (solutionToOpH3 (I := I) (M := M) g).toLinearIsometry).continuous
         |>.comp_aestronglyMeasurable hufield
@@ -426,21 +401,21 @@ theorem lowRegularityFirstOrderActionLowerScaleTime_memLp
   have haffine : ∀ᵐ t ∂timeMeasure T,
       ‖lowRegularityFirstOrderActionLowerScaleTime (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f t‖ ≤
         Φ + Φ * ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-          (0 : solutionH3 (I := I) (M := M) g) f t‖ := by
+          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t‖ := by
     refine Filter.Eventually.of_forall fun t => ?_
     have h := hlin (solutionToOpH3 (I := I) (M := M) g
       (maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-        (0 : solutionH3 (I := I) (M := M) g) f t))
+        (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t))
     rw [LinearIsometryEquiv.norm_map] at h
     calc
       _ ≤ Φ * (1 + ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-            (0 : solutionH3 (I := I) (M := M) g) f t‖) := h
+            (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t‖) := h
       _ = Φ + Φ * ‖maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-            (0 : solutionH3 (I := I) (M := M) g) f t‖ := by ring
+            (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t‖ := by ring
   obtain ⟨hmem, -⟩ :=
     memLp_clm_affine (T := T)
       (maximalRegularityDuhamelSolutionField (I := I) (M := M) (1 : ℝ) hT
-        (0 : solutionH3 (I := I) (M := M) g) f)
+        (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f)
       (lowRegularityFirstOrderActionLowerScaleTime (I := I) (M := M) g hρ hδ0 hδ_le hreal hT f)
       hmeas hΦ hΦ haffine
   exact ⟨hmeas, hmem⟩
@@ -461,7 +436,7 @@ def lowRegularitySecondOrderActionTotal
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           (1 : ℝ) hT
-          (0 : solutionH3 (I := I) (M := M) g) f t)‖ ≤ R) :
+          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
     ℝ → (TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)) :=
   fun t =>
@@ -487,16 +462,16 @@ private theorem a2Hi_total_le
       ‖(lowCoreActionCoefficients (I := I) (M := M) g hρ hδ0 hδ_le hreal S).secondOrderActionFourthToSecondOrder
         (I := I) (M := M)‖ ≤ c)
     (v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :
-    ‖show a2Op (I := I) (M := M) g from
+    ‖show lowerScaleSecondOrderActionFourthToSecondOrderSpace (I := I) (M := M) g from
       lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ c := by
   have hdense : DenseRange (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)) :=
     ccToHsLin_dense (I := I) (M := M) g 2 (by norm_num)
   have hclosed : IsClosed {w : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g |
-      ‖show a2Op (I := I) (M := M) g from
+      ‖show lowerScaleSecondOrderActionFourthToSecondOrderSpace (I := I) (M := M) g from
         lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal w‖ ≤ c} :=
     isClosed_le
       (Continuous.comp
-        (continuous_norm (E := a2Op (I := I) (M := M) g)) hcont)
+        (continuous_norm (E := lowerScaleSecondOrderActionFourthToSecondOrderSpace (I := I) (M := M) g)) hcont)
       continuous_const
   refine hdense.induction_on v hclosed ?_
   intro S
@@ -522,16 +497,16 @@ private theorem a2Lo_total_le
       ‖(lowCoreActionCoefficients (I := I) (M := M) g hρ hδ0 hδ_le hreal S).secondOrderActionThirdToFirstOrder
         (I := I) (M := M)‖ ≤ c)
     (v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :
-    ‖show Actions.a2LoOp (I := I) (M := M) g from
+    ‖show lowerScaleSecondOrderActionThirdToFirstOrderSpace (I := I) (M := M) g from
       lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ c := by
   have hdense : DenseRange (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)) :=
     ccToHsLin_dense (I := I) (M := M) g 2 (by norm_num)
   have hclosed : IsClosed {w : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g |
-      ‖show Actions.a2LoOp (I := I) (M := M) g from
+      ‖show lowerScaleSecondOrderActionThirdToFirstOrderSpace (I := I) (M := M) g from
         lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal w‖ ≤ c} :=
     isClosed_le
       (Continuous.comp
-        (continuous_norm (E := Actions.a2LoOp (I := I) (M := M) g)) hcont)
+        (continuous_norm (E := lowerScaleSecondOrderActionThirdToFirstOrderSpace (I := I) (M := M) g)) hcont)
       continuous_const
   refine hdense.induction_on v hclosed ?_
   intro S
@@ -556,10 +531,10 @@ theorem lowerScaleSecondOrderAction_small
         Continuous (lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal') ∧
           Continuous (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal') ∧
           (∀ v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
-            ‖show a2Op (I := I) (M := M) g from
+            ‖show lowerScaleSecondOrderActionFourthToSecondOrderSpace (I := I) (M := M) g from
               lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal' v‖ ≤ C * ρ) ∧
           (∀ v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
-            ‖show Actions.a2LoOp (I := I) (M := M) g from
+            ‖show lowerScaleSecondOrderActionThirdToFirstOrderSpace (I := I) (M := M) g from
               lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal' v‖ ≤ C * ρ) ∧
           (∀ v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
             (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
@@ -603,10 +578,10 @@ theorem lowerScaleSecondOrderAction_norm_lt_one
         Continuous (lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal') ∧
           Continuous (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal') ∧
           (∀ v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
-            ‖show a2Op (I := I) (M := M) g from
+            ‖show lowerScaleSecondOrderActionFourthToSecondOrderSpace (I := I) (M := M) g from
               lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal' v‖ ≤ C * ρ) ∧
           (∀ v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
-            ‖show Actions.a2LoOp (I := I) (M := M) g from
+            ‖show lowerScaleSecondOrderActionThirdToFirstOrderSpace (I := I) (M := M) g from
               lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal' v‖ ≤ C * ρ) ∧
           (∀ v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
             (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
@@ -669,7 +644,7 @@ theorem lowRegularitySecondOrderActionTotal_measurable_and_bounded
               (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
               (maximalRegularityDuhamelSolutionField (I := I) (M := M)
                 (1 : ℝ) hT
-                (0 : solutionH3 (I := I) (M := M) g) f t)‖ ≤ R),
+                (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R),
           AEStronglyMeasurable
               (lowRegularitySecondOrderActionTotal (I := I) (M := M)
                 g hρ0 hδ0 hδ_le hreal' hT f hR hball)
@@ -702,14 +677,14 @@ theorem lowRegularitySecondOrderActionTotal_measurable_and_bounded
         (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball))
   refine ⟨hmeasP.add hstate, ?_⟩
   filter_upwards [hboundP] with t ht
-  have ht' : ‖show a2Op (I := I) (M := M) g from
+  have ht' : ‖show lowerScaleSecondOrderActionFourthToSecondOrderSpace (I := I) (M := M) g from
       lowRegularityPrincipalSecondOrderActionTime (I := I) (M := M) g hT f hR hball t‖ ≤ (CP : ℝ) * R := ht
   calc
     ‖lowRegularitySecondOrderActionTotal (I := I) (M := M)
         g hρ0 hδ0 hδ_le hreal' hT f hR hball t‖ ≤
-        ‖show a2Op (I := I) (M := M) g from
+        ‖show lowerScaleSecondOrderActionFourthToSecondOrderSpace (I := I) (M := M) g from
             lowRegularityPrincipalSecondOrderActionTime (I := I) (M := M) g hT f hR hball t‖ +
-          ‖show a2Op (I := I) (M := M) g from
+          ‖show lowerScaleSecondOrderActionFourthToSecondOrderSpace (I := I) (M := M) g from
             lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal'
               (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball t)‖ :=
       ContinuousLinearMap.opNorm_add_le _ _
@@ -731,7 +706,7 @@ def lowRegularitySecondOrderActionLowerScaleTime
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           (1 : ℝ) hT
-          (0 : solutionH3 (I := I) (M := M) g) f t)‖ ≤ R) :
+          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
     ℝ → (TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)) :=
   fun t =>
@@ -754,12 +729,12 @@ theorem lowRegularitySecondOrderActionLowerScaleTime_measurable_bounded_and_comp
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           (1 : ℝ) hT
-          (0 : solutionH3 (I := I) (M := M) g) f t)‖ ≤ R),
+          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R),
           AEStronglyMeasurable
               (lowRegularitySecondOrderActionLowerScaleTime (I := I) (M := M) g hT f hR hball)
               (timeMeasure T) ∧
             (∀ t : ℝ,
-              ‖show Actions.a2LoOp (I := I) (M := M) g from
+              ‖show lowerScaleSecondOrderActionThirdToFirstOrderSpace (I := I) (M := M) g from
                 lowRegularitySecondOrderActionLowerScaleTime (I := I) (M := M) g hT f hR hball t‖ ≤
                   C * R) ∧
             (∀ t : ℝ,
@@ -810,7 +785,7 @@ theorem lowRegularitySecondOrderActionLowerScaleTime_measurable_bounded_and_comp
           (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball) t).1‖ ≤ R :=
       (aeSetLift (principalOperatorDomainBall_zero (I := I) (M := M) g hR)
         (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball) t).2
-    have heq : ‖show Actions.a2LoOp (I := I) (M := M) g from
+    have heq : ‖show lowerScaleSecondOrderActionThirdToFirstOrderSpace (I := I) (M := M) g from
           lowRegularitySecondOrderActionLowerScaleTime (I := I) (M := M) g hT f hR hball t‖ =
         ‖show pLoOp (I := I) (M := M) g from
           lowRegularityPrincipalOperatorH1 (I := I) (M := M) g
@@ -855,7 +830,7 @@ def lowRegularitySecondOrderActionTotalLowerScale
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           (1 : ℝ) hT
-          (0 : solutionH3 (I := I) (M := M) g) f t)‖ ≤ R) :
+          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
     ℝ → (TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)) :=
   fun t =>
@@ -886,7 +861,7 @@ theorem lowRegularitySecondOrderActionTotalLowerScale_measurable_bounded_and_com
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           (1 : ℝ) hT
-          (0 : solutionH3 (I := I) (M := M) g) f t)‖ ≤ R),
+          (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R),
           AEStronglyMeasurable
               (lowRegularitySecondOrderActionTotalLowerScale (I := I) (M := M)
                 g hρ0 hδ0 hδ_le hreal' hT f hR hball)
@@ -931,9 +906,9 @@ theorem lowRegularitySecondOrderActionTotalLowerScale_measurable_bounded_and_com
     calc
       ‖lowRegularitySecondOrderActionTotalLowerScale (I := I) (M := M)
           g hρ0 hδ0 hδ_le hreal' hT f hR hball t‖ ≤
-          ‖show Actions.a2LoOp (I := I) (M := M) g from
+          ‖show lowerScaleSecondOrderActionThirdToFirstOrderSpace (I := I) (M := M) g from
               lowRegularitySecondOrderActionLowerScaleTime (I := I) (M := M) g hT f hR hball t‖ +
-            ‖show Actions.a2LoOp (I := I) (M := M) g from
+            ‖show lowerScaleSecondOrderActionThirdToFirstOrderSpace (I := I) (M := M) g from
               lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ0 hδ0 hδ_le hreal'
                 (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball t)‖ :=
         ContinuousLinearMap.opNorm_add_le _ _

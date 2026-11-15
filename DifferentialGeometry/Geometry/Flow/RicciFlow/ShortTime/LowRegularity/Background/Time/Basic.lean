@@ -83,10 +83,6 @@ theorem lowCoreBackground_split
   rw [← hA] at hs'
   simpa only [S] using hs'
 
-abbrev lowA2LoBackgroundOp (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
-    TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
-
 noncomputable def lowBackgroundRep
     (g : SmoothRiemannianMetric I M)
     (x : LowerScaleTime.SecondOrderDenseCore (I := I) (M := M) g) :
@@ -1258,7 +1254,7 @@ noncomputable def lowerScaleSecondOrderActionThirdToFirstOrderBackground
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ) :
-    DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g → lowA2LoBackgroundOp (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g → lowerScaleSecondOrderActionThirdToFirstOrderSpace (I := I) (M := M) g :=
   Dense.extend
     (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
     (lowBackgroundCore (I := I) (M := M) g gB hρ hδ0 hδ_le hreal

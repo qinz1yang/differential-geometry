@@ -1045,21 +1045,11 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
     cutoffComponentLpCLM (I := I) (M := M) g r s α P₀ S =
       cutoffComponentLp (I := I) (M := M) g r s S α P₀.1 P₀.2 := rfl
 
-def smoothToTensorL2Cutoff (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    SmoothCcTensor g r s →L[ℝ] TensorL2 r s g :=
-  UniformSpace.Completion.toComplL
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-@[simp] private lemma smoothToTensorL2Cutoff_apply
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    smoothToTensorL2Cutoff (I := I) (M := M) g r s S = (S : TensorL2 r s g) := rfl
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma denseRange_smoothToTensorL2Cutoff
+private lemma denseRange_smoothToTensorL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    DenseRange (smoothToTensorL2Cutoff (I := I) (M := M) g r s) := by
-  rw [show (smoothToTensorL2Cutoff (I := I) (M := M) g r s :
+    DenseRange (smoothToTensorL2 (I := I) (M := M) g r s) := by
+  rw [show (smoothToTensorL2 (I := I) (M := M) g r s :
         SmoothCcTensor g r s → TensorL2 r s g) =
       ((↑) : SmoothCcTensor g r s →
         UniformSpace.Completion (SmoothCcTensor g r s)) from
@@ -1067,10 +1057,10 @@ private lemma denseRange_smoothToTensorL2Cutoff
   exact UniformSpace.Completion.denseRange_coe
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma isUniformInducing_smoothToTensorL2Cutoff
+private lemma isUniformInducing_smoothToTensorL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    IsUniformInducing (smoothToTensorL2Cutoff (I := I) (M := M) g r s) := by
-  rw [show (smoothToTensorL2Cutoff (I := I) (M := M) g r s :
+    IsUniformInducing (smoothToTensorL2 (I := I) (M := M) g r s) := by
+  rw [show (smoothToTensorL2 (I := I) (M := M) g r s :
         SmoothCcTensor g r s → TensorL2 r s g) =
       ((↑) : SmoothCcTensor g r s →
         UniformSpace.Completion (SmoothCcTensor g r s)) from
@@ -1084,7 +1074,7 @@ def tensorL2ChartComponentCutoff
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
   ContinuousLinearMap.extend
     (cutoffComponentLpCLM (I := I) (M := M) g r s α P₀)
-    (smoothToTensorL2Cutoff (I := I) (M := M) g r s) u
+    (smoothToTensorL2 (I := I) (M := M) g r s) u
 
 def tensorL2ChartComponentCutoffCLM
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -1092,7 +1082,7 @@ def tensorL2ChartComponentCutoffCLM
     TensorL2 r s g →L[ℝ] Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
   ContinuousLinearMap.extend
     (cutoffComponentLpCLM (I := I) (M := M) g r s α P₀)
-    (smoothToTensorL2Cutoff (I := I) (M := M) g r s)
+    (smoothToTensorL2 (I := I) (M := M) g r s)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -1117,15 +1107,15 @@ private lemma tensorL2ChartComponentCutoff_smoothToTensorL2_eq
   classical
   have h_extend :
       tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-          (smoothToTensorL2Cutoff (I := I) (M := M) g r s S) α P₀ =
+          (smoothToTensorL2 (I := I) (M := M) g r s S) α P₀ =
         cutoffComponentLpCLM (I := I) (M := M) g r s α P₀ S := by
     unfold tensorL2ChartComponentCutoff
     exact ContinuousLinearMap.extend_eq
       (cutoffComponentLpCLM (I := I) (M := M) g r s α P₀)
-      (e := smoothToTensorL2Cutoff (I := I) (M := M) g r s)
-      (denseRange_smoothToTensorL2Cutoff (I := I) (M := M) g r s)
-      (isUniformInducing_smoothToTensorL2Cutoff (I := I) (M := M) g r s) S
-  rw [smoothToTensorL2Cutoff_apply] at h_extend
+      (e := smoothToTensorL2 (I := I) (M := M) g r s)
+      (denseRange_smoothToTensorL2 (I := I) (M := M) g r s)
+      (isUniformInducing_smoothToTensorL2 (I := I) (M := M) g r s) S
+  rw [smoothToTensorL2_apply] at h_extend
   rw [h_extend, cutoffComponentLpCLM_apply]
   rfl
 

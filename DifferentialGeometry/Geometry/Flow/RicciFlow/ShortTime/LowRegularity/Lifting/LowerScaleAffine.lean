@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.Affine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.StaticForcing
 public import DifferentialGeometry.Analysis.Integration.Lp.Isometry
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
 
 @[expose] public section
@@ -37,17 +38,8 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-abbrev loH2 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
-
-abbrev loH3 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (3 : ℝ)
-
-abbrev loH4 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
-
 noncomputable abbrev LowerScaleAffine.incl32 (g : SmoothRiemannianMetric I M) :
-    loH3 (I := I) (M := M) g →L[ℝ] loH2 (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
@@ -55,7 +47,7 @@ def affState
     (g : SmoothRiemannianMetric I M) {T : ℝ}
     (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ) :
-    loH3 (I := I) (M := M) g :=
+    DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g :=
   tensorHsCongr (I := I) (M := M) g 0 2
     (show (1 : ℝ) + 2 = 3 by norm_num)
     (maximalRegularityDuhamelSolutionField (I := I) (M := M)
@@ -94,7 +86,7 @@ def duhamelH3
     (g : SmoothRiemannianMetric I M) {T : ℝ}
     (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
-    timeL2 (loH3 (I := I) (M := M) g) T :=
+    timeL2 (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g) T :=
   (tensorHsCongrL (I := I) (M := M) g 0 2
     (show (1 : ℝ) + 2 = (3 : ℝ) by norm_num)).compLpL
       2 (timeMeasure T)
@@ -242,7 +234,7 @@ theorem lowAffineSecondOrderAction_measurable_and_bounded
     (hcont : Continuous
       (lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal))
     {C : ℝ} (hC : 0 ≤ C)
-    (hbd : ∀ v : loH2 (I := I) (M := M) g,
+    (hbd : ∀ v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
       ‖lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ C)
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
@@ -253,7 +245,7 @@ theorem lowAffineSecondOrderAction_measurable_and_bounded
         (∀ᵐ t ∂timeMeasure T,
           ‖lowAffineSecondOrderAction (I := I) (M := M)
             g hρ hδ0 hδ_le hreal hT f t‖ ≤ (C2 : ℝ)) := by
-  let u : ℝ → loH3 (I := I) (M := M) g :=
+  let u : ℝ → DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g :=
     affState (I := I) (M := M) g hT f
   have hfield : AEStronglyMeasurable
       (fun t => maximalRegularityDuhamelSolutionField (I := I) (M := M)
@@ -294,8 +286,8 @@ theorem lowAffineSecondOrderAction_measurable_and_bounded
             (show (1 : ℝ) + 2 = 3 by norm_num))) (timeMeasure T) :=
     (ContinuousLinearMap.compL ℝ
       (TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 2))
-      (loH3 (I := I) (M := M) g)
-      (loH3 (I := I) (M := M) g)).continuous₂
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)).continuous₂
         |>.comp_aestronglyMeasurable₂ hR3 hQ
   have hmeas : AEStronglyMeasurable
       (lowAffineSecondOrderAction (I := I) (M := M)
@@ -303,7 +295,7 @@ theorem lowAffineSecondOrderAction_measurable_and_bounded
     have hraw :=
       (ContinuousLinearMap.compL ℝ
         (TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 2))
-        (loH3 (I := I) (M := M) g)
+        (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)
         (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g)).continuous₂
           |>.comp_aestronglyMeasurable₂ hA2 hR3Q
     with_unfolding_all
@@ -336,7 +328,7 @@ def lowAffineSecondOrderActionHigh
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ℝ → TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + 2) →L[ℝ]
-      loH2 (I := I) (M := M) g :=
+      DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   fun t =>
     (lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal
         (LowerScaleAffine.incl32 (I := I) (M := M) g
@@ -396,7 +388,7 @@ theorem lowAffineSecondOrderActionHigh_measurable_and_bounded
     (hcont : Continuous
       (lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal))
     {C : ℝ} (hC : 0 ≤ C)
-    (hbd : ∀ v : loH2 (I := I) (M := M) g,
+    (hbd : ∀ v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
       ‖lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v‖ ≤ C)
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
@@ -437,8 +429,8 @@ theorem lowAffineSecondOrderActionHigh_measurable_and_bounded
             (show (2 : ℝ) + 2 = 4 by norm_num))) (timeMeasure T) :=
     (ContinuousLinearMap.compL ℝ
       (TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + 2))
-      (loH4 (I := I) (M := M) g)
-      (loH4 (I := I) (M := M) g)).continuous₂
+      (PrincipalOperatorH2.rank2H4 (I := I) (M := M) g)
+      (PrincipalOperatorH2.rank2H4 (I := I) (M := M) g)).continuous₂
         |>.comp_aestronglyMeasurable₂ hR4 hQ
   have hmeas : AEStronglyMeasurable
       (lowAffineSecondOrderActionHigh (I := I) (M := M)
@@ -446,13 +438,13 @@ theorem lowAffineSecondOrderActionHigh_measurable_and_bounded
     have hraw :=
       (ContinuousLinearMap.compL ℝ
         (TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + 2))
-        (loH4 (I := I) (M := M) g)
-        (loH2 (I := I) (M := M) g)).continuous₂
+        (PrincipalOperatorH2.rank2H4 (I := I) (M := M) g)
+        (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)).continuous₂
           |>.comp_aestronglyMeasurable₂ hA2 hR4Q
     with_unfolding_all
       change @AEStronglyMeasurable ℝ
         (TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + 2) →L[ℝ]
-          loH2 (I := I) (M := M) g)
+          DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)
         PseudoMetricSpace.toUniformSpace.toTopologicalSpace
         Real.measurableSpace Real.measurableSpace
         (lowAffineSecondOrderActionHigh (I := I) (M := M)
@@ -470,7 +462,7 @@ theorem lowAffineSecondOrderAction_compatible
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
-    (hsq : ∀ v : loH2 (I := I) (M := M) g,
+    (hsq : ∀ v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
       (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show (1 : ℝ) ≤ (2 : ℝ) by norm_num)).comp
           (lowerScaleSecondOrderActionFourthToSecondOrder (I := I) (M := M) g hρ hδ0 hδ_le hreal v) =
@@ -518,8 +510,8 @@ theorem lowAffineSecondOrderAction_compatible
 
 def lowFirstOrderAffineOperator
     (g : SmoothRiemannianMetric I M) (ρ : ℝ)
-    (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
+    (FLo : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ℝ → TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 1) →L[ℝ]
@@ -535,8 +527,8 @@ def lowFirstOrderAffineOperator
 
 theorem lowFirstOrderAffineOperator_norm_le
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
+    (FLo : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ) :
     ‖lowFirstOrderAffineOperator (I := I) (M := M) g ρ FLo hT f t‖ ≤
@@ -565,8 +557,8 @@ theorem lowFirstOrderAffineOperator_norm_le
 
 theorem lowFirstOrderAffineOperator_aestronglyMeasurable
     (g : SmoothRiemannianMetric I M) (ρ : ℝ)
-    (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
+    (FLo : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     (hFLo : Continuous FLo)
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
@@ -601,13 +593,13 @@ theorem lowFirstOrderAffineOperator_aestronglyMeasurable
             (show (1 : ℝ) + 1 = 2 by norm_num))) (timeMeasure T) :=
     (ContinuousLinearMap.compL ℝ
       (TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 1))
-      (loH2 (I := I) (M := M) g)
-      (loH2 (I := I) (M := M) g)).continuous₂
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)).continuous₂
         |>.comp_aestronglyMeasurable₂ hR2 hQ
   have hraw :=
     (ContinuousLinearMap.compL ℝ
       (TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 1))
-      (loH2 (I := I) (M := M) g)
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)
       (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g)).continuous₂
         |>.comp_aestronglyMeasurable₂ hA1 hR2Q
   with_unfolding_all
@@ -623,11 +615,11 @@ theorem lowFirstOrderAffineOperator_aestronglyMeasurable
 
 theorem lowFirstOrderAffineOperator_memLp
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
+    (FLo : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     (hFLo : Continuous FLo)
     {Z L : ℝ} (hZ : 0 ≤ Z) (hL : 0 ≤ L)
-    (hFbd : ∀ x : loH3 (I := I) (M := M) g, ‖FLo x‖ ≤ Z + L * ‖x‖)
+    (hFbd : ∀ x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g, ‖FLo x‖ ≤ Z + L * ‖x‖)
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ∃ hmem : MemLp
@@ -642,12 +634,12 @@ theorem lowFirstOrderAffineOperator_memLp
 
 def highFirstOrderAffineOperator
     (g : SmoothRiemannianMetric I M) (ρ : ℝ)
-    (FHi : loH3 (I := I) (M := M) g →
-      (loH3 (I := I) (M := M) g →L[ℝ] loH2 (I := I) (M := M) g))
+    (FHi : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g))
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ℝ → TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + 1) →L[ℝ]
-      loH2 (I := I) (M := M) g :=
+      DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   fun t =>
     (FHi (affState (I := I) (M := M) g hT f t)).comp
       ((radialCLM (I := I) (M := M) g
@@ -659,8 +651,8 @@ def highFirstOrderAffineOperator
 
 theorem highFirstOrderAffineOperator_norm_le
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (FHi : loH3 (I := I) (M := M) g →
-      (loH3 (I := I) (M := M) g →L[ℝ] loH2 (I := I) (M := M) g))
+    (FHi : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g))
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ) :
     ‖highFirstOrderAffineOperator (I := I) (M := M) g ρ FHi hT f t‖ ≤
@@ -689,8 +681,8 @@ theorem highFirstOrderAffineOperator_norm_le
 
 theorem highFirstOrderAffineOperator_aestronglyMeasurable
     (g : SmoothRiemannianMetric I M) (ρ : ℝ)
-    (FHi : loH3 (I := I) (M := M) g →
-      (loH3 (I := I) (M := M) g →L[ℝ] loH2 (I := I) (M := M) g))
+    (FHi : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g))
     (hFHi : Continuous FHi)
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
@@ -725,19 +717,19 @@ theorem highFirstOrderAffineOperator_aestronglyMeasurable
             (show (2 : ℝ) + 1 = 3 by norm_num))) (timeMeasure T) :=
     (ContinuousLinearMap.compL ℝ
       (TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + 1))
-      (loH3 (I := I) (M := M) g)
-      (loH3 (I := I) (M := M) g)).continuous₂
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)).continuous₂
         |>.comp_aestronglyMeasurable₂ hR3 hQ
   have hraw :=
     (ContinuousLinearMap.compL ℝ
       (TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + 1))
-      (loH3 (I := I) (M := M) g)
-      (loH2 (I := I) (M := M) g)).continuous₂
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g)
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)).continuous₂
         |>.comp_aestronglyMeasurable₂ hA1 hR3Q
   with_unfolding_all
     change @AEStronglyMeasurable ℝ
       (TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + 1) →L[ℝ]
-        loH2 (I := I) (M := M) g)
+        DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g)
       PseudoMetricSpace.toUniformSpace.toTopologicalSpace
       Real.measurableSpace Real.measurableSpace
       (highFirstOrderAffineOperator (I := I) (M := M) g ρ FHi hT f)
@@ -747,11 +739,11 @@ theorem highFirstOrderAffineOperator_aestronglyMeasurable
 
 theorem highFirstOrderAffineOperator_memLp
     (g : SmoothRiemannianMetric I M) {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (FHi : loH3 (I := I) (M := M) g →
-      (loH3 (I := I) (M := M) g →L[ℝ] loH2 (I := I) (M := M) g))
+    (FHi : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g))
     (hFHi : Continuous FHi)
     {Z L : ℝ} (hZ : 0 ≤ Z) (hL : 0 ≤ L)
-    (hFbd : ∀ x : loH3 (I := I) (M := M) g, ‖FHi x‖ ≤ Z + L * ‖x‖)
+    (hFbd : ∀ x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g, ‖FHi x‖ ≤ Z + L * ‖x‖)
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) :
     ∃ hmem : MemLp
@@ -766,11 +758,11 @@ theorem highFirstOrderAffineOperator_memLp
 
 theorem firstOrderAffineOperators_compatible
     (g : SmoothRiemannianMetric I M) (ρ : ℝ)
-    (FHi : loH3 (I := I) (M := M) g →
-      (loH3 (I := I) (M := M) g →L[ℝ] loH2 (I := I) (M := M) g))
-    (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
-    (hFComm : ∀ x : loH3 (I := I) (M := M) g,
+    (FHi : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g))
+    (FLo : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
+    (hFComm : ∀ x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g,
       (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show (1 : ℝ) ≤ (2 : ℝ) by norm_num)).comp (FHi x) =
         (FLo x).comp (LowerScaleAffine.incl32 (I := I) (M := M) g))
@@ -836,8 +828,8 @@ private theorem firstOrderAffineOperator_self
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
-    (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
+    (FLo : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     {T : ℝ} (hT : 0 < T)
     (f : timeL2 (DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g) T) (t : ℝ)
     (v : TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 1))
@@ -904,8 +896,8 @@ theorem low_order_forcing_eq_affine_fixed_point
           (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) S) =
         (combinedLowerScaleActionCoefficients (I := I) (M := M) g
           hρ.le hδ0 hδ_le hreal' S).secondOrderActionThirdToFirstOrder (I := I) (M := M))
-    (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
+    (FLo : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     (hFLo : Continuous FLo)
     (hFcore : ∀ S : SmoothCcTensor g 0 2,
       FLo (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) =
@@ -1094,13 +1086,13 @@ theorem exists_affine_forcing_operator_with_bounds
         (combinedLowerScaleActionCoefficients (I := I) (M := M) g
           hρ.le hδ0 hδ_le hreal' S).secondOrderActionThirdToFirstOrder (I := I) (M := M))
     (hB2 : 0 ≤ B2)
-    (hA2bd : ∀ v : loH2 (I := I) (M := M) g,
+    (hA2bd : ∀ v : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g,
       ‖lowerScaleSecondOrderActionThirdToFirstOrder (I := I) (M := M) g hρ.le hδ0 hδ_le hreal' v‖ ≤ B2)
     (hZ : 0 ≤ Z) (hL : 0 ≤ L)
-    (FHi : loH3 (I := I) (M := M) g →
-      (loH3 (I := I) (M := M) g →L[ℝ] loH2 (I := I) (M := M) g))
-    (FLo : loH3 (I := I) (M := M) g →
-      (loH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
+    (FHi : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g))
+    (FLo : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g →
+      (DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g →L[ℝ] DifferentialGeometry.Analysis.Spectral.metricH1 (I := I) (M := M) g))
     (hFHi : Continuous FHi) (hFLo : Continuous FLo)
     (hFLoCore : ∀ S : SmoothCcTensor g 0 2,
       FLo (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) =
@@ -1108,9 +1100,9 @@ theorem exists_affine_forcing_operator_with_bounds
             g hρ.le hδ0 hδ_le hreal' S).firstOrderActionSecondToFirstOrder (I := I) (M := M) +
           (firstOrderCoreActionCoefficients (I := I) (M := M)
             g hρ.le hδ0 hδ_le hreal' S).firstOrderActionSecondToFirstOrder (I := I) (M := M))
-    (hFHiBd : ∀ x : loH3 (I := I) (M := M) g, ‖FHi x‖ ≤ Z + L * ‖x‖)
-    (hFLoBd : ∀ x : loH3 (I := I) (M := M) g, ‖FLo x‖ ≤ Z + L * ‖x‖)
-    (hFComm : ∀ x : loH3 (I := I) (M := M) g,
+    (hFHiBd : ∀ x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g, ‖FHi x‖ ≤ Z + L * ‖x‖)
+    (hFLoBd : ∀ x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g, ‖FLo x‖ ≤ Z + L * ‖x‖)
+    (hFComm : ∀ x : DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g,
       (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show (1 : ℝ) ≤ (2 : ℝ) by norm_num)).comp (FHi x) =
         (FLo x).comp (LowerScaleAffine.incl32 (I := I) (M := M) g))

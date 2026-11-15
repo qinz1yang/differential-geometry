@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct
 public import DifferentialGeometry.Analysis.Sobolev.OperatorField.Composition
 import all DifferentialGeometry.Analysis.Sobolev.OperatorField.Composition
 
@@ -18,9 +19,9 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Sobolev (rsFiberFun fiber_rs_cont fiber_rs_nonneg fiber_rs_lp2 rsFiber_slotExtend rsFiber3_le_6 rs_l6_l3_l2)
+open DifferentialGeometry.Analysis.Sobolev (fiber_rs_cont fiber_rs_nonneg fiber_rs_lp2 rsFiber_slotExtend rsFiber3_le_6 rs_l6_l3_l2)
 
-local notation "general_rsFiberFun" => rsFiberFun
+local notation "general_rsFiberFun" => DifferentialGeometry.Analysis.Sobolev.rsFiberFun
 
 local notation "general_fiber_rs_cont" => fiber_rs_cont
 
@@ -54,31 +55,25 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-noncomputable def rsFiberFun
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) : M → ℝ := fun x =>
-  Real.sqrt
-    (riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x))
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem rsFiberFun_eq_general
+private theorem fiberLpFun_eq_general
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
-    rsFiberFun g r s S = general_rsFiberFun g r s S := rfl
+    fiberLpFun g r s S = general_rsFiberFun g r s S := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 private theorem fiber_rs_cont
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) : Continuous (rsFiberFun g r s S) :=
+    (S : SmoothCcTensor g r s) : Continuous (fiberLpFun g r s S) :=
   general_fiber_rs_cont g r s S
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 private theorem fiber_rs_nonneg
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (x : M) : 0 ≤ rsFiberFun g r s S x :=
+    (S : SmoothCcTensor g r s) (x : M) : 0 ≤ fiberLpFun g r s S x :=
   general_fiber_rs_nonneg g r s S x
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -86,7 +81,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
 private theorem fiber_rs_lp2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
-    lpNorm (rsFiberFun g r s S) 2
+    lpNorm (fiberLpFun g r s S) 2
         (riemannianVolumeMeasure (I := I) (M := M) g) = ‖S‖ :=
   general_fiber_rs_lp2 g r s S
 
@@ -94,11 +89,11 @@ omit [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem rsFiber_slotExtend
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (q : ℝ≥0∞) :
-    lpNorm (rsFiberFun g (r + 1) (s + 1)
+    lpNorm (fiberLpFun g (r + 1) (s + 1)
         (slotExtend (I := I) (M := M) g r s S)) q
         (riemannianVolumeMeasure (I := I) (M := M) g) =
       Real.sqrt (Module.finrank ℝ E) *
-        lpNorm (rsFiberFun g r s S) q
+        lpNorm (fiberLpFun g r s S) q
           (riemannianVolumeMeasure (I := I) (M := M) g) :=
   general_rsFiber_slotExtend g r s S q
 
@@ -106,9 +101,9 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 private theorem rsFiber3_le_6
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g r s,
-      lpNorm (rsFiberFun g r s S) 3
+      lpNorm (fiberLpFun g r s S) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-        C * lpNorm (rsFiberFun g r s S) 6
+        C * lpNorm (fiberLpFun g r s S) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) :=
   general_rsFiber3_le_6 g r s
 
@@ -117,9 +112,9 @@ private theorem rs_l6_l3_l2
     (g : SmoothRiemannianMetric I M) (p r c : ℕ)
     (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) :
     ‖ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ≤
-      lpNorm (rsFiberFun g r c Φ) 6
+      lpNorm (fiberLpFun g r c Φ) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) *
-        lpNorm (rsFiberFun g p r W) 3
+        lpNorm (fiberLpFun g p r W) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) :=
   general_rs_l6_l3_l2 g p r c Φ W
 
@@ -133,10 +128,10 @@ theorem operator_field_composition_h1_bound_of_embedding_bounds
         Cpt ^ 2 * (∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2))
     (hΦ6 : ∀ S : SmoothCcTensorH1 g r c,
-      lpNorm (rsFiberFun g r c S.toCcTensor) 6
+      lpNorm (fiberLpFun g r c S.toCcTensor) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CΦ * ‖S‖)
     (hG3 : ∀ S : SmoothCcTensorH1 g p (r + 1),
-      lpNorm (rsFiberFun g p (r + 1) S.toCcTensor) 3
+      lpNorm (fiberLpFun g p (r + 1) S.toCcTensor) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CG * ‖S‖) :
     ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
       0 ≤ A → 0 ≤ B →
@@ -197,23 +192,23 @@ theorem operator_field_composition_h1_bound_of_embedding_bounds
       exact hGsq
     nlinarith only [hsq, hB, norm_nonneg (⟨G⟩ : SmoothCcTensorH1 g p (r + 1))]
   have hΦ6' :
-      lpNorm (rsFiberFun g r c Φ) 6
+      lpNorm (fiberLpFun g r c Φ) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CΦ * A := by
     calc
       _ ≤ CΦ * ‖(⟨Φ⟩ : SmoothCcTensorH1 g r c)‖ := by
-        simpa only [rsFiberFun] using
+        simpa only [fiberLpFun_eq_general] using
           hΦ6 (⟨Φ⟩ : SmoothCcTensorH1 g r c)
       _ ≤ CΦ * A := mul_le_mul_of_nonneg_left hΦH1 hCΦ
   have hG3' :
-      lpNorm (rsFiberFun g p (r + 1) G) 3
+      lpNorm (fiberLpFun g p (r + 1) G) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CG * B := by
     calc
       _ ≤ CG * ‖(⟨G⟩ : SmoothCcTensorH1 g p (r + 1))‖ := by
-        simpa only [rsFiberFun] using
+        simpa only [fiberLpFun_eq_general] using
           hG3 (⟨G⟩ : SmoothCcTensorH1 g p (r + 1))
       _ ≤ CG * B := mul_le_mul_of_nonneg_left hGH1 hCG
   have hslot6 :
-      lpNorm (rsFiberFun g (r + 1) (c + 1)
+      lpNorm (fiberLpFun g (r + 1) (c + 1)
           (slotExtend (I := I) (M := M) g r c Φ)) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         sd * (CΦ * A) := by
@@ -247,10 +242,10 @@ theorem operator_field_composition_h1_bound_of_embedding_bounds
     have hp := rs_l6_l3_l2 (I := I) (M := M) g p (r + 1) (c + 1)
       (slotExtend (I := I) (M := M) g r c Φ) G
     calc
-      _ ≤ lpNorm (rsFiberFun g (r + 1) (c + 1)
+      _ ≤ lpNorm (fiberLpFun g (r + 1) (c + 1)
               (slotExtend (I := I) (M := M) g r c Φ)) 6
               (riemannianVolumeMeasure (I := I) (M := M) g) *
-            lpNorm (rsFiberFun g p (r + 1) G) 3
+            lpNorm (fiberLpFun g p (r + 1) G) 3
               (riemannianVolumeMeasure (I := I) (M := M) g) := hp
       _ ≤ (sd * (CΦ * A)) * (CG * B) :=
         mul_le_mul hslot6 hG3' lpNorm_nonneg
@@ -300,10 +295,10 @@ theorem operator_field_composition_h2_bound_of_embedding_bounds
         Cpt ^ 2 * (∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2))
     (hG6 : ∀ S : SmoothCcTensorH1 g r (c + 1),
-      lpNorm (rsFiberFun g r (c + 1) S.toCcTensor) 6
+      lpNorm (fiberLpFun g r (c + 1) S.toCcTensor) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CG * ‖S‖)
     (hW3 : ∀ S : SmoothCcTensorH1 g p r,
-      lpNorm (rsFiberFun g p r S.toCcTensor) 3
+      lpNorm (fiberLpFun g p r S.toCcTensor) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CW * ‖S‖) :
     ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
       0 ≤ A → 0 ≤ B →
@@ -382,19 +377,19 @@ theorem operator_field_composition_h2_bound_of_embedding_bounds
       exact hWsq
     nlinarith only [hsq, hB, norm_nonneg (⟨W⟩ : SmoothCcTensorH1 g p r)]
   have hGΦ6' :
-      lpNorm (rsFiberFun g r (c + 1) GΦ) 6
+      lpNorm (fiberLpFun g r (c + 1) GΦ) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CG * A := by
     calc
       _ ≤ CG * ‖(⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))‖ := by
-        simpa only [rsFiberFun] using
+        simpa only [fiberLpFun_eq_general] using
           hG6 (⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))
       _ ≤ CG * A := mul_le_mul_of_nonneg_left hGΦH1 hCG
   have hW3' :
-      lpNorm (rsFiberFun g p r W) 3
+      lpNorm (fiberLpFun g p r W) 3
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤ CW * B := by
     calc
       _ ≤ CW * ‖(⟨W⟩ : SmoothCcTensorH1 g p r)‖ := by
-        simpa only [rsFiberFun] using
+        simpa only [fiberLpFun_eq_general] using
           hW3 (⟨W⟩ : SmoothCcTensorH1 g p r)
       _ ≤ CW * B := mul_le_mul_of_nonneg_left hWH1 hCW
   have hslotSup : ∀ x : M,
@@ -430,9 +425,9 @@ theorem operator_field_composition_h2_bound_of_embedding_bounds
         Kcross * A * B := by
     have hp := rs_l6_l3_l2 (I := I) (M := M) g p r (c + 1) GΦ W
     calc
-      _ ≤ lpNorm (rsFiberFun g r (c + 1) GΦ) 6
+      _ ≤ lpNorm (fiberLpFun g r (c + 1) GΦ) 6
             (riemannianVolumeMeasure (I := I) (M := M) g) *
-          lpNorm (rsFiberFun g p r W) 3
+          lpNorm (fiberLpFun g p r W) 3
             (riemannianVolumeMeasure (I := I) (M := M) g) := hp
       _ ≤ (CG * A) * (CW * B) :=
         mul_le_mul hGΦ6' hW3' lpNorm_nonneg (mul_nonneg hCG hA)

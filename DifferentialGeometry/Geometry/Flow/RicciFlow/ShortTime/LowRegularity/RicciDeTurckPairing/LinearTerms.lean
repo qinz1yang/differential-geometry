@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Estimates.QuarticInterpolation
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetDifference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Lipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LinearizedCoreIdentity
 
 @[expose] public section
@@ -10,8 +11,6 @@ import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDe
 section
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
-
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 
@@ -946,7 +945,7 @@ theorem exists_riemannCurvatureCoefficientField_covariantJetNormSq_bound
           (riemannLoweredContractionB (I := I) (M := M) g)) *
         covariantJetNormSq (I := I) (M := M) g 2 T := by ring
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem covariantJetNormSq_connectionDifferenceQuadraticCurvatureTerm_decomposition_le
     (g : SmoothRiemannianMetric I M)
     (X Y : SmoothCcTensor g 0 4) {K : ℝ}
@@ -2399,13 +2398,6 @@ theorem operatorFieldComposition_slotExtendIter_two_apply
   rw [operatorFieldComposition_slotExtend_apply (I := I) (M := M) g (a + 1) (b + 1) (c + 1)]
   rw [operatorFieldComposition_slotExtend_apply (I := I) (M := M) g a b c]
 
-noncomputable def koszulCovectorCoefficient
-    (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 3 3 :=
-  (1 / 2 : ℝ) •
-    (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 3) 2) +
-      permCoeff (I := I) (M := M) g (finRotate 3) -
-      permCoeff (I := I) (M := M) g (Equiv.swap (1 : Fin 3) 2))
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
@@ -2415,7 +2407,7 @@ theorem koszulCovectorCoefficient_apply
       ccTensorBilin (I := I) g T x u v =
         ccTensorBilin (I := I) g T x v u) :
     ccOperatorFieldComp (I := I) (M := M) g 0 3 3
-        (koszulCovectorCoefficient (I := I) (M := M) g)
+        (DifferentialGeometry.RicciFlow.IntrinsicSpectral.koszulOp (I := I) (M := M) g)
         (covGrad (I := I) (M := M) g 0 2 T) =
       koszulCovecCc (I := I) g T := by
   have hs := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self
@@ -2429,7 +2421,7 @@ theorem koszulCovectorCoefficient_apply
     simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
       ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g ρ
         (covGrad (I := I) (M := M) g 0 2 T)
-  rw [operatorFieldComposition_zero_eq_operatorFieldApply, koszulCovectorCoefficient, operatorFieldApplication_smul_left,
+  rw [operatorFieldComposition_zero_eq_operatorFieldApply, DifferentialGeometry.RicciFlow.IntrinsicSpectral.koszulOp, operatorFieldApplication_smul_left,
     operatorFieldApplication_sub_left, operatorFieldApplication_add_left, hp, hp, hp]
   rw [koszulCovecCc, ccTensor02SymmCovGrad3, hs]
 
@@ -2437,7 +2429,7 @@ noncomputable def metricConnectionDifferenceLoweringCoefficient
     (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 3 3 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 3 3
     (permCoeff (I := I) (M := M) g (finRotate 3).symm)
-    (koszulCovectorCoefficient (I := I) (M := M) g)
+    (DifferentialGeometry.RicciFlow.IntrinsicSpectral.koszulOp (I := I) (M := M) g)
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -2455,7 +2447,7 @@ theorem metricConnectionDifferenceLoweringCoefficient_apply
       lieCorrectionZeroKappa (I := I) (M := M) g gm g := by
   rw [operatorFieldComposition_zero_eq_operatorFieldApply, metricConnectionDifferenceLoweringCoefficient, ← Analysis.Spectral.operatorFieldApply_assoc]
   rw [show operatorFieldApply (I := I) (M := M) g 3 3
-      (koszulCovectorCoefficient (I := I) (M := M) g)
+      (DifferentialGeometry.RicciFlow.IntrinsicSpectral.koszulOp (I := I) (M := M) g)
       (covGrad (I := I) (M := M) g 0 2 T) =
         koszulCovecCc (I := I) g T by
       simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using

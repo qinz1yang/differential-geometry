@@ -29,11 +29,8 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-abbrev InverseH2.rank4H2 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 4 (2 : ℝ)
-
 abbrev InverseH2.rank4End (g : SmoothRiemannianMetric I M) :=
-  InverseH2.rank4H2 (I := I) (M := M) g →L[ℝ] InverseH2.rank4H2 (I := I) (M := M) g
+  H2.rank4H2 (I := I) (M := M) g →L[ℝ] H2.rank4H2 (I := I) (M := M) g
 
 private local instance InverseH2.rank4EndNorm
     (g : SmoothRiemannianMetric I M) :
@@ -125,7 +122,7 @@ theorem exists_inverseMetricPerturbationCorrectionH2_norm_bound
       have hnorm1 :
           ‖(1 : InverseH2.rank4End (I := I) (M := M) g)‖ ≤ 1 := by
         change ‖ContinuousLinearMap.id ℝ
-          (InverseH2.rank4H2 (I := I) (M := M) g)‖ ≤ 1
+          (H2.rank4H2 (I := I) (M := M) g)‖ ≤ 1
         exact ContinuousLinearMap.norm_id_le
       exact Analysis.Calculus.norm_inverse_one_add_sub_one_le
         (metricPerturbationOperatorH2 (I := I) (M := M) g T) hnorm1 hsmall
@@ -171,7 +168,7 @@ theorem exists_inverseMetricPerturbationCorrectionH2_lipschitz_bound
   have hnorm1 :
       ‖(1 : InverseH2.rank4End (I := I) (M := M) g)‖ ≤ 1 := by
     change ‖ContinuousLinearMap.id ℝ
-      (InverseH2.rank4H2 (I := I) (M := M) g)‖ ≤ 1
+      (H2.rank4H2 (I := I) (M := M) g)‖ ≤ 1
     exact ContinuousLinearMap.norm_id_le
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro T U hT hU

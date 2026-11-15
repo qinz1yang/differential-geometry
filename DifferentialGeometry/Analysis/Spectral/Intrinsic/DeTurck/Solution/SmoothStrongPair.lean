@@ -14,7 +14,6 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 open Bundle Manifold Set Filter MeasureTheory DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators NNReal
 
@@ -211,17 +210,6 @@ theorem smoothPath_strong
       have ht0 : t = 0 := le_antisymm (le_trans ht.2 hTnonpos) ht.1
       simp [u, ht0, hzero]
 
-def deTurckRHSBase (g₀ g_bg : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ T) δ) : SmoothCcTensor g₀ 0 2 where
-  toSection :=
-    (deTurckRHSSection (I := I) g_bg
-      (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ)).toSection
-  hasCompactSupport :=
-    (deTurckRHSSection (I := I) g_bg
-      (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ)).hasCompactSupport
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem metricDifference_pde
@@ -240,7 +228,7 @@ theorem metricDifference_pde
         (fun tau => unitModel (I := I) (M := M) q 2
           (metricDifferenceCcTensor (I := I) (M := M) q (G tau)) x slots)
         (unitModel (I := I) (M := M) q 2
-          (deTurckRHSBase (I := I) (M := M) q g_bg
+          (deTurckRHSTerm (I := I) (M := M) q g_bg
             (metricDifferenceCcTensor (I := I) (M := M) q (G t)) hδ_lt
             (hsmall t ht)) x slots) t := by
   intro t ht x slots
@@ -248,7 +236,7 @@ theorem metricDifference_pde
     (q.inner x (slots 0) (slots 1))
   have hrhs :
       unitModel (I := I) (M := M) q 2
-          (deTurckRHSBase (I := I) (M := M) q g_bg
+          (deTurckRHSTerm (I := I) (M := M) q g_bg
             (metricDifferenceCcTensor (I := I) (M := M) q (G t)) hδ_lt
             (hsmall t ht)) x slots =
         deTurckRicciRHS (I := I) g_bg (G t) x (slots 0) (slots 1) := by
@@ -256,7 +244,7 @@ theorem metricDifference_pde
       (I := I) (M := M) q g_bg
       (metricDifferenceCcTensor (I := I) (M := M) q (G t)) hδ_lt
       (hsmall t ht)
-      (deTurckRHSBase (I := I) (M := M) q g_bg
+      (deTurckRHSTerm (I := I) (M := M) q g_bg
         (metricDifferenceCcTensor (I := I) (M := M) q (G t)) hδ_lt
         (hsmall t ht)) rfl x slots
     rw [realize_metricDifference (I := I) (M := M) q (G t) hδ_lt
@@ -271,10 +259,10 @@ theorem rhsBase_eq_lap_rem (g₀ g_bg : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ) :
-    deTurckRHSBase (I := I) (M := M) g₀ g_bg T hδ_lt hδ =
+    deTurckRHSTerm (I := I) (M := M) g₀ g_bg T hδ_lt hδ =
       rawTensorConnLapSmooth (I := I) g₀ 0 2 T +
         deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ := by
-  unfold deTurckRHSBase deTurckSmoothRemainder
+  unfold deTurckRHSTerm deTurckSmoothRemainder
   abel
 
 theorem smoothLap_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
@@ -358,7 +346,7 @@ theorem smoothGeom_strong
         HasDerivAt
           (fun tau => unitModel (I := I) (M := M) g₀ 2 (Phi tau) x slots)
           (unitModel (I := I) (M := M) g₀ 2
-            (deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi t) hδ_lt
+            (deTurckRHSTerm (I := I) (M := M) g₀ g_bg (Phi t) hδ_lt
               (hsmall t ht)) x slots) t) :
     ∃ force : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T,
       ∃ u : timeH1 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T,
@@ -386,7 +374,7 @@ theorem smoothGeom_strong
   obtain ⟨dPhi, hdPhi, hcomp, hHs⟩ :=
     smoothHs_deriv (I := I) (M := M) g₀ Phi hS hPhi
   have hdPhi_eq : ∀ (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T),
-      dPhi t = deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi t)
+      dPhi t = deTurckRHSTerm (I := I) (M := M) g₀ g_bg (Phi t)
         hδ_lt (hsmall t ht) := by
     intro t ht
     refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀ (fun x => ?_)
@@ -394,7 +382,7 @@ theorem smoothGeom_strong
     intro slots
     change unitModel (I := I) (M := M) g₀ 2 (dPhi t) x slots =
       unitModel (I := I) (M := M) g₀ 2
-        (deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi t) hδ_lt
+        (deTurckRHSTerm (I := I) (M := M) g₀ g_bg (Phi t) hδ_lt
           (hsmall t ht)) x slots
     exact (hcomp t (hIcc ht) x (unitTensor (I := I) (M := M) x) slots).unique
       (hPDE t ht x slots)
@@ -445,7 +433,7 @@ theorem smoothGeom_strong
     calc
       smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (dPhi t) =
           smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
-            (deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi t)
+            (deTurckRHSTerm (I := I) (M := M) g₀ g_bg (Phi t)
               hδ_lt (hsmall t ht)) := by rw [hdPhi_eq t ht]
       _ = smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
             (rawTensorConnLapSmooth (I := I) g₀ 0 2 (Phi t) +
@@ -648,14 +636,14 @@ theorem smoothGeom_unique
         HasDerivAt
           (fun tau => unitModel (I := I) (M := M) g₀ 2 (Phi₁ tau) x slots)
           (unitModel (I := I) (M := M) g₀ 2
-            (deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi₁ t) hδ_lt
+            (deTurckRHSTerm (I := I) (M := M) g₀ g_bg (Phi₁ t) hδ_lt
               (hsmall₁ t ht)) x slots) t)
     (hPDE₂ : ∀ (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T), ∀ x : M,
       ∀ slots : Fin 2 → E,
         HasDerivAt
           (fun tau => unitModel (I := I) (M := M) g₀ 2 (Phi₂ tau) x slots)
           (unitModel (I := I) (M := M) g₀ 2
-            (deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi₂ t) hδ_lt
+            (deTurckRHSTerm (I := I) (M := M) g₀ g_bg (Phi₂ t) hδ_lt
               (hsmall₂ t ht)) x slots) t)
     (hNbound₁ : ∀ t ∈ Icc (0 : ℝ) T,
       ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a

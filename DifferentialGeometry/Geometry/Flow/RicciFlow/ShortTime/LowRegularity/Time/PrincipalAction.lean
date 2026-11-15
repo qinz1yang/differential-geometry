@@ -30,9 +30,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 abbrev PrincipalAction.metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 2)
 
-abbrev PrincipalAction.metricH4 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
-
 def orderOneH2Iso (g : SmoothRiemannianMetric I M) :
     TensorHs (I := I) (M := M) g 0 2 ((1 : ℝ) + 1) ≃ₗᵢ[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g := by
@@ -128,7 +125,7 @@ def lowRegularityPrincipalSecondOrderActionTime
         (maximalRegularityDuhamelSolutionField (I := I) (M := M)
           (1 : ℝ) hT
           (0 : PrincipalAction.metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
-    ℝ → (PrincipalAction.metricH4 (I := I) (M := M) g →L[ℝ]
+    ℝ → (PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :=
   timeDependentPrincipalOperatorH2 (I := I) (M := M) g hR
     (lowRegularityStateL2 (I := I) (M := M)

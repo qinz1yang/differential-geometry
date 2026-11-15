@@ -35,16 +35,10 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 abbrev PrincipalOperatorH2.rank2H4 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
 
-abbrev PrincipalOperatorH2.rank2H2 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
-
-abbrev PrincipalOperatorH2.rank4H2 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 4 (2 : ℝ)
-
 noncomputable def secondCovariantDerivativeH4ToH2
     (g : SmoothRiemannianMetric I M) :
     PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
-      PrincipalOperatorH2.rank4H2 (I := I) (M := M) g := by
+      H2.rank4H2 (I := I) (M := M) g := by
   let J : PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + (2 : ℝ)) :=
     (TensorHs.castEquiv (I := I) (M := M)
@@ -53,8 +47,8 @@ noncomputable def secondCovariantDerivativeH4ToH2
 
 noncomputable def cometricDoubleTraceH2
     (g : SmoothRiemannianMetric I M) :
-    PrincipalOperatorH2.rank4H2 (I := I) (M := M) g →L[ℝ]
-      PrincipalOperatorH2.rank2H2 (I := I) (M := M) g :=
+    H2.rank4H2 (I := I) (M := M) g →L[ℝ]
+      DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   appHs (I := I) (M := M) g 4 2 2
     (cometricDoubleTraceField (I := I) g 2)
 
@@ -96,7 +90,7 @@ noncomputable def lowRegularityPrincipalOperatorH2
     (g : SmoothRiemannianMetric I M)
     (T : DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g) :
     PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
-      PrincipalOperatorH2.rank2H2 (I := I) (M := M) g :=
+      DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g :=
   (cometricDoubleTraceH2 (I := I) (M := M) g).comp
     ((inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T).comp
       (secondCovariantDerivativeH4ToH2 (I := I) (M := M) g))
