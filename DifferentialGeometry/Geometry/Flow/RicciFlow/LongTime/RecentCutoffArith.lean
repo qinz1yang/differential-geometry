@@ -13,6 +13,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
+open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (activation activation_pos activation_succ activation_strictMono)
+
 
 theorem nat_le_activation (n : ℕ) : (n : ℝ) ≤ activation n := by
   induction n with
