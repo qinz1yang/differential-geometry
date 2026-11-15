@@ -49,6 +49,7 @@ open Set Manifold
 open scoped Manifold ContDiff Topology ENNReal ContinuousMap
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace Sphere)
@@ -64,17 +65,17 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
   [ConnectedSpace N] [SigmaCompactSpace N]
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-private def diffeomorphOfOpensEq {U₁ U₂ : Opens M} (h : U₁ = U₂) : U₁ ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ U₂ :=
+private def _root_.DifferentialGeometry.Geometry.Neck.diffeomorphOfOpensEq {U₁ U₂ : Opens M} (h : U₁ = U₂) : U₁ ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ U₂ :=
   h ▸ Diffeomorph.refl ThreeSpaceModel U₁ ∞
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-private theorem diffeomorphOfOpensEq_val {U₁ U₂ : Opens M} (h : U₁ = U₂) (x : U₁) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.diffeomorphOfOpensEq_val {U₁ U₂ : Opens M} (h : U₁ = U₂) (x : U₁) :
     ((diffeomorphOfOpensEq h x : U₂) : M) = x := by
   subst h
   rfl
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-private theorem mfderiv_diffeomorphOfOpensEq {U₁ U₂ : Opens M} (h : U₁ = U₂) (x : U₁)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.mfderiv_diffeomorphOfOpensEq {U₁ U₂ : Opens M} (h : U₁ = U₂) (x : U₁)
     (v : TangentSpace ThreeSpaceModel x) : mfderiv ThreeSpaceModel ThreeSpaceModel (diffeomorphOfOpensEq h) x v = v := by
   subst h
   change mfderiv ThreeSpaceModel ThreeSpaceModel (Diffeomorph.refl ThreeSpaceModel U₁ ∞) x v = v
@@ -82,7 +83,7 @@ private theorem mfderiv_diffeomorphOfOpensEq {U₁ U₂ : Opens M} (h : U₁ = U
   rfl
 
 omit [SigmaCompactSpace M] in
-theorem SpatialNeck.exists_diffeomorph_sphere_of_product_structure
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_diffeomorph_sphere_of_product_structure
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (heps : eps ≤ 1 / 1000) (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (Phi : (N × ℝ) ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ M)
@@ -131,7 +132,7 @@ theorem SpatialNeck.exists_diffeomorph_sphere_of_product_structure
   have heps0 : 0 < eps := nk.eps_pos
   have hs : (0 : ℝ) ∈ Ioo (-eps⁻¹) eps⁻¹ :=
     ⟨neg_lt_zero.mpr (inv_pos.mpr heps0), inv_pos.mpr heps0⟩
-  obtain ⟨ψ, -, -, -⟩ := nk.exists_diffeomorph_graph_in_product_chart heps hs h hdim O VO ι
+  obtain ⟨ψ, -, -, -⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_diffeomorph_graph_in_product_chart nk heps hs h hdim O VO ι
     (fun _ => Set.mem_univ _) (η := 0) (by norm_num) (by simpa using nk.Q_pos)
     (fun y _ m _ => by simp only [hpull, metricDerivNorm_self, le_refl])
   exact ⟨ψ⟩
@@ -143,7 +144,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {X : Type*} [TopologicalSpace X] [ChartedSpace H' X] [IsManifold I ∞ X] [T2Space X]
   [ConnectedSpace X]
 
-theorem not_compactSpace_of_line (g : SmoothRiemannianMetric I X) {gamma : ℝ → X}
+theorem _root_.DifferentialGeometry.Geometry.Neck.not_compactSpace_of_line (g : SmoothRiemannianMetric I X) {gamma : ℝ → X}
     (hline : ∀ s t : ℝ, riemannianEDistOf g (gamma s) (gamma t) = ENNReal.ofReal |s - t|) :
     ¬ CompactSpace X := by
   intro hc

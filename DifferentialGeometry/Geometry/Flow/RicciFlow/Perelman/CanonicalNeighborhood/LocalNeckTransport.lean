@@ -60,6 +60,7 @@ open Set
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -212,7 +213,7 @@ theorem StrongNeck.exists_transport_of_local_comparisons
     (neckModelTolerance_le alpha) hbase (fun y hy => houter y (hWU hy)) hVsource htime, rfl⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem SpatialNeck.exists_transport_of_local_comparisons
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_transport_of_local_comparisons
     {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} {alpha eps : ℝ} {V : Set P} {order' : ℕ}
     (nk : SpatialNeck gm (neckModelTolerance alpha) p) (hQ : 0 < metricScalarAt g x)

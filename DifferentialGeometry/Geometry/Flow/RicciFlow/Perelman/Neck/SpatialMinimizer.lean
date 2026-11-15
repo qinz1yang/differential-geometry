@@ -14,13 +14,14 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {δ α : ℝ} {v : M}
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-theorem SpatialNeck.exists_at_minimizing_point_of_frontier_eq_slice
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_minimizing_point_of_frontier_eq_slice
     (nk : SpatialNeck g δ v)
     (hα : α < 1 / 11) (hreserve : 13000 * δ ≤ α)
     {K : Set M} (hfront : frontier K = range (fun z : Sphere 2 => nk.map (z, 1 / 2)))
@@ -41,7 +42,7 @@ theorem SpatialNeck.exists_at_minimizing_point_of_frontier_eq_slice
       have habs : |w| ≤ 50 := abs_le.mpr hw.2
       have hh := mul_le_mul_of_nonneg_right habs nk.eps_pos.le
       linarith only [hh, hδ]
-    obtain ⟨N, _, _⟩ := nk.exists_at_coordinate_of_tolerance hα hreserve z hshift
+    obtain ⟨N, _, _⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_coordinate_of_tolerance nk hα hreserve z hshift
     exact heq ▸ ⟨N⟩
   · have hlen : (50 : ℝ) < δ⁻¹ := by
       apply (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr

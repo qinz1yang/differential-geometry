@@ -14,12 +14,13 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps : ℝ}
 
-theorem SpatialNeck.interior_eq_empty_of_frontier_neck_in_neck_chart
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.interior_eq_empty_of_frontier_neck_in_neck_chart
     (cut : SpatialNeck g eps p) {epsb : ℝ} {pb : M}
     (boundary : SpatialNeck g epsb pb) (hb : epsb ≤ 1 / 1000)
     {s : ℝ} (hs : s ∈ Ioo (-epsb⁻¹) epsb⁻¹)
@@ -37,7 +38,7 @@ theorem SpatialNeck.interior_eq_empty_of_frontier_neck_in_neck_chart
   have hratio : metricScalarAt gQ pb = metricScalarAt g pb / metricScalarAt g p := by
     rw [metricScalarAt_scaleMetric]
     ring
-  apply (boundary.scaleMetric (metricScalarAt g p) cut.Q_pos).interior_eq_empty_of_frontier_in_product_chart
+  apply DifferentialGeometry.Geometry.Neck.SpatialNeck.interior_eq_empty_of_frontier_in_product_chart (boundary.scaleMetric (metricScalarAt g p) cut.Q_pos)
     hb hs h (by simp) cut.cylindricalChart.domain cut.cylindricalChart.target
       cut.cylindricalChart.chart hK hcapture hfront heps
       (by rw [hratio]; exact hsmall)
@@ -50,7 +51,7 @@ theorem SpatialNeck.interior_eq_empty_of_frontier_neck_in_neck_chart
 section
 
 
-theorem SpatialNeck.interior_eq_empty_of_frontier_sectional_lower_bound
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.interior_eq_empty_of_frontier_sectional_lower_bound
     (cut : SpatialNeck g eps p)
     (f : Sphere 2 → M) (hf : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ f)
     {K : Set M} (hK : IsCompact K)

@@ -13,13 +13,14 @@ open Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
-private theorem SpatialNeck.exists_signed_germ_of_segment
+private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_signed_germ_of_segment
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (b : ℝ) {a c : ℝ} (hac : a < c) (γ : ℝ → M) (hγ : ContinuousOn γ (Icc a c))
@@ -50,7 +51,7 @@ private theorem SpatialNeck.exists_signed_germ_of_segment
   · simpa only [hTsymm] using hsign
   · simpa only [hTvalue] using hgerm
 
-theorem exists_spatial_neck_half_collar_cover_tolerance :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_half_collar_cover_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -135,7 +136,7 @@ theorem exists_spatial_neck_half_collar_cover_tolerance :
     rw [disjoint_left]
     intro z hz hzs
     exact connectedComponentIn_subset _ _ hz (mem_iUnion₂.mpr ⟨j, hj, hzs⟩)
-  obtain ⟨ν, hν, hsign, hgerm⟩ := (nk j).exists_signed_germ_of_segment (a j) hc.2 γ
+  obtain ⟨ν, hν, hsign, hgerm⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_signed_germ_of_segment (nk j) (a j) hc.2 γ
     (hγ.mono (Icc_subset_Icc hc.1 le_rfl))
     (fun t ht => hγtarget t ⟨hc.1.trans ht.1, ht.2⟩) hbase htailV havoidV
   refine ⟨j, hj, ν, hν, ?_, hgerm⟩

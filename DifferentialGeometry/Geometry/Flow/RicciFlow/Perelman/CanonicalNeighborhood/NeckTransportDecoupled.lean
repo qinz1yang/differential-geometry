@@ -67,6 +67,7 @@ open Set
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -78,7 +79,7 @@ section Threshold
 
 variable (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-theorem two_mul_sq_le_three_halves_pow {n : ℕ} (hn : 16 ≤ n) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.two_mul_sq_le_three_halves_pow {n : ℕ} (hn : 16 ≤ n) :
     2 * (n : ℝ) ^ 2 ≤ (3 / 2 : ℝ) ^ n := by
   induction n, hn using Nat.le_induction with
   | base => norm_num
@@ -92,7 +93,7 @@ theorem two_mul_sq_le_three_halves_pow {n : ℕ} (hn : 16 ≤ n) :
     rw [hpow]
     linarith
 
-theorem sqrt_add_two_le_backgroundJetBudget (order : ℕ) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.sqrt_add_two_le_backgroundJetBudget (order : ℕ) :
     Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) + 2 ≤ Geometry.Metric.backgroundJetBudget E' order := by
   have hCc : (0 : ℝ) ≤ metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
     metric_covariant_derivative_comparison_constant_nonneg (E := E') 2 order
@@ -105,7 +106,7 @@ theorem sqrt_add_two_le_backgroundJetBudget (order : ℕ) :
   rw [heq]
   nlinarith [mul_nonneg (mul_nonneg hs hCc) hord]
 
-theorem backgroundJetSmallness_le_inv_sqrt (order : ℕ) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.backgroundJetSmallness_le_inv_sqrt (order : ℕ) :
     Geometry.Metric.backgroundJetSmallness E' order ≤ (Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)))⁻¹ := by
   have hpos : (0 : ℝ) < Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) :=
     Real.sqrt_pos.mpr (by positivity)
@@ -113,7 +114,7 @@ theorem backgroundJetSmallness_le_inv_sqrt (order : ℕ) :
   have h := sqrt_add_two_le_backgroundJetBudget E' order
   linarith
 
-theorem backgroundJetSmallness_lt_of_inv_le {alpha : ℝ} (halpha : 0 < alpha) {n : ℕ}
+theorem _root_.DifferentialGeometry.Geometry.Neck.backgroundJetSmallness_lt_of_inv_le {alpha : ℝ} (halpha : 0 < alpha) {n : ℕ}
     (h16 : 16 ≤ n) (hn : (2 * alpha)⁻¹ ≤ (n : ℝ)) :
     Geometry.Metric.backgroundJetSmallness E' n < alpha := by
   have h2 : (0 : ℝ) < 2 * alpha := by linarith
@@ -143,7 +144,7 @@ theorem backgroundJetSmallness_lt_of_inv_le {alpha : ℝ} (halpha : 0 < alpha) {
     exact h3
   exact lt_of_le_of_lt (Geometry.Metric.backgroundJetSmallness_le_inv E' n) hfin
 
-theorem backgroundJetSmallness_ceil_lt_self {alpha : ℝ} (halpha : 0 < alpha)
+theorem _root_.DifferentialGeometry.Geometry.Neck.backgroundJetSmallness_ceil_lt_self {alpha : ℝ} (halpha : 0 < alpha)
     (hsmall : alpha < 1 / 32) :
     Geometry.Metric.backgroundJetSmallness E' ⌈(2 * alpha)⁻¹⌉₊ < alpha := by
   have h2 : (0 : ℝ) < 2 * alpha := by linarith
@@ -157,7 +158,7 @@ theorem backgroundJetSmallness_ceil_lt_self {alpha : ℝ} (halpha : 0 < alpha)
   have hcast : (16 : ℝ) ≤ ((⌈(2 * alpha)⁻¹⌉₊ : ℕ) : ℝ) := le_trans h16 (Nat.le_ceil _)
   exact_mod_cast hcast
 
-theorem not_le_backgroundJetSmallness_ceil {alpha : ℝ} (halpha : 0 < alpha)
+theorem _root_.DifferentialGeometry.Geometry.Neck.not_le_backgroundJetSmallness_ceil {alpha : ℝ} (halpha : 0 < alpha)
     (hsmall : alpha < 1 / 32) :
     ¬ alpha ≤ Geometry.Metric.backgroundJetSmallness E' ⌈(2 * alpha)⁻¹⌉₊ :=
   not_le.mpr (backgroundJetSmallness_ceil_lt_self E' halpha hsmall)
@@ -166,32 +167,32 @@ end Threshold
 
 section Tolerances
 
-def neckModelTolerance (alpha : ℝ) : ℝ :=
+def _root_.DifferentialGeometry.Geometry.Neck.neckModelTolerance (alpha : ℝ) : ℝ :=
   min alpha (Geometry.Metric.backgroundJetSmallness (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊)
 
-def neckSourceTolerance (alpha : ℝ) : ℝ :=
+def _root_.DifferentialGeometry.Geometry.Neck.neckSourceTolerance (alpha : ℝ) : ℝ :=
   alpha / (Geometry.Metric.backgroundJetConstant (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ *
     ((⌈(2 * alpha)⁻¹⌉₊ : ℝ) + 1))
 
-theorem neckModelTolerance_pos {alpha : ℝ} (ha : 0 < alpha) : 0 < neckModelTolerance alpha :=
+theorem _root_.DifferentialGeometry.Geometry.Neck.neckModelTolerance_pos {alpha : ℝ} (ha : 0 < alpha) : 0 < neckModelTolerance alpha :=
   lt_min ha (Geometry.Metric.backgroundJetSmallness_pos _ _)
 
-theorem neckModelTolerance_le (alpha : ℝ) : neckModelTolerance alpha ≤ alpha :=
+theorem _root_.DifferentialGeometry.Geometry.Neck.neckModelTolerance_le (alpha : ℝ) : neckModelTolerance alpha ≤ alpha :=
   min_le_left _ _
 
-theorem neckModelTolerance_le_smallness (alpha : ℝ) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.neckModelTolerance_le_smallness (alpha : ℝ) :
     neckModelTolerance alpha ≤
       Geometry.Metric.backgroundJetSmallness (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ :=
   min_le_right _ _
 
-theorem neckSourceTolerance_pos {alpha : ℝ} (ha : 0 < alpha) : 0 < neckSourceTolerance alpha := by
+theorem _root_.DifferentialGeometry.Geometry.Neck.neckSourceTolerance_pos {alpha : ℝ} (ha : 0 < alpha) : 0 < neckSourceTolerance alpha := by
   have hK : 0 < Geometry.Metric.backgroundJetConstant (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ :=
     Geometry.Metric.backgroundJetConstant_pos _ _
   have hfac : 0 < Geometry.Metric.backgroundJetConstant (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ *
       ((⌈(2 * alpha)⁻¹⌉₊ : ℝ) + 1) := by positivity
   exact div_pos ha hfac
 
-theorem backgroundJetConstant_mul_le_of_le_neckSourceTolerance {alpha eps : ℝ} (ha : 0 < alpha)
+theorem _root_.DifferentialGeometry.Geometry.Neck.backgroundJetConstant_mul_le_of_le_neckSourceTolerance {alpha eps : ℝ} (ha : 0 < alpha)
     (heps : eps ≤ neckSourceTolerance alpha) :
     Geometry.Metric.backgroundJetConstant (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ *
       ((⌈(2 * alpha)⁻¹⌉₊ : ℝ) + 1) * eps ≤ alpha := by
@@ -206,14 +207,14 @@ theorem backgroundJetConstant_mul_le_of_le_neckSourceTolerance {alpha eps : ℝ}
   rw [heq] at hmono
   exact hmono
 
-theorem exists_model_tolerance (alpha : ℝ) (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_model_tolerance (alpha : ℝ) (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) :
     ∃ beta : ℝ, 0 < beta ∧ beta ≤ alpha ∧ beta < 1 / 11 ∧
       beta ≤ Geometry.Metric.backgroundJetSmallness (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ :=
   ⟨neckModelTolerance alpha, neckModelTolerance_pos ha, neckModelTolerance_le alpha,
     lt_of_le_of_lt (neckModelTolerance_le alpha) (by linarith),
     neckModelTolerance_le_smallness alpha⟩
 
-theorem exists_source_tolerance (alpha : ℝ) (ha : 0 < alpha) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_source_tolerance (alpha : ℝ) (ha : 0 < alpha) :
     ∃ eps₀ : ℝ, 0 < eps₀ ∧ ∀ eps, 0 ≤ eps → eps ≤ eps₀ →
       Geometry.Metric.backgroundJetConstant (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ *
         ((⌈(2 * alpha)⁻¹⌉₊ : ℝ) + 1) * eps ≤ alpha :=
@@ -244,7 +245,7 @@ def StrongNeck.mono {D : RealTimeInterval} {M : Type u} [TopologicalSpace M]
     exact Geometry.Metric.MetricComparisonOn.mono neck.comparison (Set.prod_mono (subset_refl _)
       (Set.Ioo_subset_Ioo (neg_le_neg hle) hle)) (Nat.ceil_mono hle) heps
 
-theorem neck_window_subset_of_le {alpha beta : ℝ} (hbeta : 0 < beta) (hle : beta ≤ alpha) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.neck_window_subset_of_le {alpha beta : ℝ} (hbeta : 0 < beta) (hle : beta ≤ alpha) :
     (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹ : Set Cylinder) ⊆
       Set.univ ×ˢ Set.Ioo (-beta⁻¹) beta⁻¹ := by
   have hinv : (2 * alpha)⁻¹ ≤ beta⁻¹ := inv_anti₀ hbeta
@@ -309,7 +310,7 @@ def StrongNeck.transport' {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSp
         hmapdiff (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy))) hjet)
       (subset_refl _) le_rfl (by linarith)
 
-def SpatialNeck.transport' {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
+def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transport' {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} {alpha beta eps K : ℝ} {V : Set P}
     {times' : Set ℝ} {order' : ℕ}
     (nk : SpatialNeck gm beta p) (hQ : 0 < metricScalarAt g x)
@@ -400,7 +401,7 @@ def StrongNeck.transportOfComparisons' {Dm : RealTimeInterval}
       horder heps hbeta_pos hbeta_small hdiff)
     hsmall hbeta_le hKeps hbase hcore hVsource htime hjet
 
-def SpatialNeck.transportOfComparisons' {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
+def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisons' {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} {alpha beta eps : ℝ} {V : Set P} {order' : ℕ}
     (nk : SpatialNeck gm beta p) (hQ : 0 < metricScalarAt g x)
     (Fmap : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
@@ -470,7 +471,7 @@ def StrongNeck.transportOfComparisonsOfTolerances {Dm : RealTimeInterval}
     (backgroundJetConstant_mul_le_of_le_neckSourceTolerance ha heps') horder hbase hcore hVsource
     htime hdiff hjet
 
-def SpatialNeck.transportOfComparisonsOfTolerances {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
+def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisonsOfTolerances {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} {alpha eps : ℝ} {V : Set P} {order' : ℕ}
     (nk : SpatialNeck gm (neckModelTolerance alpha) p) (hQ : 0 < metricScalarAt g x)
     (Fmap : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)

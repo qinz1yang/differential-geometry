@@ -11,6 +11,7 @@ open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -18,7 +19,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
-theorem SpatialNeck.edist_lower_of_scalar_gt
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.edist_lower_of_scalar_gt
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {z x : M}
     (N : SpatialNeck g eps z)
     (hscalar : (1 + 4323 * eps) * metricScalarAt g z < metricScalarAt g x) :
@@ -38,7 +39,7 @@ theorem SpatialNeck.edist_lower_of_scalar_gt
     exact ⟨hq.1,by constructor <;> linarith [hq.2.1,hq.2.2]⟩
   exact (not_lt_of_ge (N.scalar_bounds_on_image_window hwindow).2) hscalar
 
-theorem edist_lower_of_scalar_gt_on_neck_centers
+theorem _root_.DifferentialGeometry.Geometry.Neck.edist_lower_of_scalar_gt_on_neck_centers
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps B : ℝ}
     (Z : Set M) (hneck : ∀ z ∈ Z, Nonempty (SpatialNeck g eps z))
     (hscalar : ∀ z ∈ Z, metricScalarAt g z ≤ B)
@@ -49,12 +50,12 @@ theorem edist_lower_of_scalar_gt_on_neck_centers
   have hc : 0 ≤ 1 + 4323 * eps := by linarith [N.eps_pos]
   have hxs : (1 + 4323 * eps)*metricScalarAt g z < metricScalarAt g x :=
     (mul_le_mul_of_nonneg_left (hscalar z hz) hc).trans_lt hx
-  have hb := N.edist_lower_of_scalar_gt hxs
+  have hb := DifferentialGeometry.Geometry.Neck.SpatialNeck.edist_lower_of_scalar_gt N hxs
   rw [riemannianEDistOf_comm] at hb
   exact (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_left (Real.sqrt_nonneg _)
     (Real.sqrt_pos.mpr N.Q_pos) (Real.sqrt_le_sqrt (hscalar z hz)))).trans hb
 
-theorem eventually_scaled_ball_disjoint_neck_centers
+theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_scaled_ball_disjoint_neck_centers
     {A : ℕ → Type*} [∀ n, TopologicalSpace (A n)] [∀ n, ChartedSpace ThreeSpace (A n)]
     [∀ n, IsManifold ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
     (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (A n)) (x : ∀ n, A n)
@@ -88,7 +89,7 @@ theorem eventually_scaled_ball_disjoint_neck_centers
         mul_le_mul' le_rfl hb
   exact (not_lt_of_ge hz) hfar
 
-theorem eventually_scaled_ball_disjoint_spatial_neck_sphere
+theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_scaled_ball_disjoint_spatial_neck_sphere
     {A : ℕ → Type*} [∀ n, TopologicalSpace (A n)] [∀ n, ChartedSpace ThreeSpace (A n)]
     [∀ n, IsManifold ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
     (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (A n)) (p x : ∀ n, A n)
@@ -110,7 +111,7 @@ theorem eventually_scaled_ball_disjoint_spatial_neck_sphere
     Q hQ hQeq hQlim R
   · intro n z hz
     obtain ⟨q,rfl⟩ := hz
-    obtain ⟨_,N,_,_⟩ := (neck n).exists_at_coordinate_mul heps q (hlevel n)
+    obtain ⟨_,N,_,_⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_coordinate_mul (neck n) heps q (hlevel n)
     exact ⟨N⟩
   · intro n z hz
     obtain ⟨q,rfl⟩ := hz
@@ -120,7 +121,7 @@ theorem eventually_scaled_ball_disjoint_spatial_neck_sphere
     exact ((neck n).scalar_bounds_on_image_window ⟨(q,level n),hsrc,rfl⟩).2.trans
       (mul_le_mul_of_nonneg_left (hbase n) (by positivity))
 
-theorem eventually_scaled_closedBall_subset_of_frontier_necks
+theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_scaled_closedBall_subset_of_frontier_necks
     {A : ℕ → Type*} [∀ n, TopologicalSpace (A n)] [∀ n, ChartedSpace ThreeSpace (A n)]
     [∀ n, IsManifold ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
     (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (A n)) (x : ∀ n, A n)
@@ -147,7 +148,7 @@ theorem eventually_scaled_closedBall_subset_of_frontier_necks
   intro y hy
   exact hb (hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR').mpr hRR))
 
-theorem eventually_scaled_closedBall_subset_of_spatial_neck_frontier
+theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_scaled_closedBall_subset_of_spatial_neck_frontier
     {A : ℕ → Type*} [∀ n, TopologicalSpace (A n)] [∀ n, ChartedSpace ThreeSpace (A n)]
     [∀ n, IsManifold ThreeSpaceModel ∞ (A n)] [∀ n, T2Space (A n)]
     (g : ∀ n, SmoothRiemannianMetric ThreeSpaceModel (A n)) (p x : ∀ n, A n)
@@ -169,7 +170,7 @@ theorem eventually_scaled_closedBall_subset_of_spatial_neck_frontier
   · intro n z hz
     rw [hfront n] at hz
     obtain ⟨q,rfl⟩ := hz
-    obtain ⟨_,N,_,_⟩ := (neck n).exists_at_coordinate_mul heps q (hlevel n)
+    obtain ⟨_,N,_,_⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_coordinate_mul (neck n) heps q (hlevel n)
     exact ⟨N⟩
   · intro n z hz
     rw [hfront n] at hz

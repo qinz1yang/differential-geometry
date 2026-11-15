@@ -21,6 +21,7 @@ open Set
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -88,6 +89,7 @@ open Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -102,7 +104,7 @@ variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}
   {L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps X L subseq}
 
-private theorem eventually_scalar_normalized_forward_comparison
+private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.eventually_scalar_normalized_forward_comparison
     (C : MetricConvergenceData Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (K : Set L.M) (hK : IsCompact K) (order : ℕ) {eps : ℝ} (heps : 0 < eps)
@@ -173,7 +175,7 @@ private theorem eventually_scalar_normalized_forward_comparison
   change _ + |c k / q - 1| * n ≤ eps
   linarith
 
-theorem SpatialNeck.eventually_transport_of_metric_convergence
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.eventually_transport_of_metric_convergence
     (C : MetricConvergenceData Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32)
@@ -204,7 +206,7 @@ theorem SpatialNeck.eventually_transport_of_metric_convergence
     (⌈(2 * alpha)⁻¹⌉₊) (neckSourceTolerance_pos ha) p nk.Q_pos] with k hk
   obtain ⟨hc, hcmp⟩ := hk.2
   obtain ⟨cmp⟩ := hcmp A hAK
-  exact nk.exists_transport_of_local_comparisons hc (Phi.partialDiffeomorph k) cmp
+  exact DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_transport_of_local_comparisons nk hc (Phi.partialDiffeomorph k) cmp
     ha (by linarith) (neckSourceTolerance_pos ha).le le_rfl le_rfl rfl houter
     ((hAK.trans interior_subset).trans hk.1)
 

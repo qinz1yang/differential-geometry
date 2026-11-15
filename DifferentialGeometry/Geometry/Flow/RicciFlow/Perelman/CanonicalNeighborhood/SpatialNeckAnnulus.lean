@@ -13,6 +13,7 @@ open Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -20,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M]
 
-theorem SpatialNeck.image_graphBand_subset_closedBalls
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.image_graphBand_subset_closedBalls
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps₀ eps₁ r : ℝ} {x y : M}
     (nk₀ : SpatialNeck g eps₀ x) (nk₁ : SpatialNeck g eps₁ y)
     (eta : Sphere 2 → Sphere 2) (height : Sphere 2 → ℝ)
@@ -63,7 +64,7 @@ theorem SpatialNeck.image_graphBand_subset_closedBalls
 
 variable [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x y : M}
 
-theorem SpatialNeck.exists_annulus_in_nearby_neck
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_annulus_in_nearby_neck
     (nk₀ : SpatialNeck g eps x) (nk₁ : SpatialNeck g eps y)
     (hsmall : eps < 1 / 1000000)
     (hy : y ∈ nk₀.map '' (univ ×ˢ Icc (-(eps⁻¹ / 10)) (eps⁻¹ / 10)))
@@ -134,7 +135,7 @@ theorem SpatialNeck.exists_annulus_in_nearby_neck
   · intro z
     simpa only [zero_add, sub_zero] using hval z
 
-theorem SpatialNeck.exists_annulus_in_intersection_closedBalls
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_annulus_in_intersection_closedBalls
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps r : ℝ} {x y : M}
     (nk₀ : SpatialNeck g eps x) (nk₁ : SpatialNeck g eps y)
     (hsmall : eps < 1 / 1000000) (hfit : r ≤ eps⁻¹ / 10)
@@ -175,7 +176,7 @@ theorem SpatialNeck.exists_annulus_in_intersection_closedBalls
     exact ⟨hz.1, (neg_le_neg hfit).trans hz.2.1, hz.2.2.trans hfit⟩
   obtain ⟨eta, Ψ, hsource, hleft, hright, hcompact, hfront, hwindow, height,
     hheight_smooth, hheightmem, hval⟩ :=
-    nk₀.exists_annulus_in_nearby_neck nk₁ hsmall hy hdisjoint
+    DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_annulus_in_nearby_neck nk₀ nk₁ hsmall hy hdisjoint
   have hgraph : ∀ p, nk₀.map (p, height p) = nk₁.map (eta p, 0) := by
     intro p
     have h := hval (p, 1)
@@ -196,7 +197,7 @@ theorem SpatialNeck.exists_annulus_in_intersection_closedBalls
     have hs : height p ∈ Icc (-r) r := by simpa only [heq'] using hz.2
     exact abs_le.mpr hs
   refine ⟨eta, Ψ, hsource, hleft, hright, hcompact, hfront, hwindow, ?_⟩
-  apply Subset.trans _ (nk₀.image_graphBand_subset_closedBalls nk₁ eta height hfit' hheight hgraph)
+  apply Subset.trans _ (DifferentialGeometry.Geometry.Neck.SpatialNeck.image_graphBand_subset_closedBalls nk₀ nk₁ eta height hfit' hheight hgraph)
   rintro y ⟨⟨p, t⟩, ht, rfl⟩
   refine ⟨(p, height p * t), ?_, (hval (p, t)).symm⟩
   change height p * t ∈ uIcc 0 (height p)

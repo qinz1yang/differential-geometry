@@ -12,6 +12,7 @@ open Set Manifold
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -28,7 +29,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [FiniteDimensional ℝ F]
   [J.Boundaryless] [T2Space N] [ConnectedSpace N] [IsManifold J ∞ N] [SigmaCompactSpace N] in
-private theorem false_of_isOpen_isCompact_subset_product_chart
+private theorem _root_.DifferentialGeometry.Geometry.Neck.false_of_isOpen_isCompact_subset_product_chart
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
     (Φ : O ≃ₘ⟮J.prod 𝓘(ℝ), ThreeSpaceModel⟯ V) {C : Set M} (hCo : IsOpen C) (hCc : IsCompact C)
     (hCV : C ⊆ V) (hne : C.Nonempty) : False := by
@@ -63,7 +64,7 @@ private theorem false_of_isOpen_isCompact_subset_product_chart
     exact hc
   exact hQne.ne_empty (_root_.Topology.eq_empty_of_isOpen_isCompact hQo hQc)
 
-theorem SpatialCanonicalWitness.exists_localNeck_of_product_chart
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists_localNeck_of_product_chart
     (W : SpatialCanonicalWitness g epsc C1 C2 y) (hchart : W.capTubeHasNeckChart eps)
     (heps : eps ≤ 1 / 1000) (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
@@ -111,14 +112,14 @@ theorem SpatialCanonicalWitness.exists_localNeck_of_product_chart
       ⟨neg_lt_zero.mpr (inv_pos.mpr bnk.eps_pos), inv_pos.mpr bnk.eps_pos⟩
     have hsmallv : 720 * eta < metricScalarAt g v / 16 :=
       hsmall.trans_le (div_le_div_of_nonneg_right (W.scalar_bounds v hvdom).1 (by norm_num))
-    have hempty := bnk.interior_eq_empty_of_frontier_in_product_chart heps hs h hdim O V Φ
+    have hempty := DifferentialGeometry.Geometry.Neck.SpatialNeck.interior_eq_empty_of_frontier_in_product_chart bnk heps hs h hdim O V Φ
       cap.core.compact (hcoreDom.trans hcapture) hfront heta hsmallv
       (fun z hz m hm => hclose z (hfrontDom hz) m hm)
     have hy := cap.center_inside
     rw [hempty] at hy
     exact hy
 
-theorem SpatialCanonicalWitness.exists_localNeck_of_ball_product_chart
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists_localNeck_of_ball_product_chart
     (W : SpatialCanonicalWitness g epsc C1 C2 y) (hchart : W.capTubeHasNeckChart eps)
     (heps : eps ≤ 1 / 1000) (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
     (O : TopologicalSpace.Opens (N × ℝ)) (V : TopologicalSpace.Opens M)
@@ -135,7 +136,7 @@ theorem SpatialCanonicalWitness.exists_localNeck_of_ball_product_chart
   have hsub : W.domain.carrier ⊆
       riemannianBallOf g y (2 * (C1 / Real.sqrt (metricScalarAt g y))) := fun z hz =>
     (W.inside_ball hz).trans_le (ENNReal.ofReal_le_ofReal (by linarith [W.radius_upper]))
-  exact W.exists_localNeck_of_product_chart hchart heps h hdim O V Φ (hsub.trans hcapture)
+  exact DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists_localNeck_of_product_chart W hchart heps h hdim O V Φ (hsub.trans hcapture)
     heta hsmall (fun z hz m hm => hclose z (hsub hz) m hm)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

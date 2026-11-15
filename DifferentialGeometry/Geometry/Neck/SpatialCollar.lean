@@ -67,11 +67,12 @@ theorem exists_spatial_neck_shared_collar_tolerance :
 end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
 
-theorem SpatialNeck.unit_slab_local_sides
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.unit_slab_local_sides
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1) :

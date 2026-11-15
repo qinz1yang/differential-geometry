@@ -54,7 +54,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
-def MetricComparisonOn.rescaleStatic
+def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rescaleStatic
     {h : SmoothRiemannianMetric I N} {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {K : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparisonOn (fun _ => h) (fun _ => g) F K times order eps)

@@ -11,11 +11,12 @@ open Set Filter Manifold
 open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem SpatialNeck.exists_at_graph_band_point_of_tolerance
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_graph_band_point_of_tolerance
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
@@ -32,12 +33,12 @@ theorem SpatialNeck.exists_at_graph_band_point_of_tolerance
     have hf := abs_lt.mp (hfsmall q)
     rw [abs_le]
     constructor <;> nlinarith [ht.1, ht.2, hf.1, hf.2]
-  obtain ⟨_, out, hcenter, hmap⟩ := nk.exists_at_coordinate_mul heps q ha
+  obtain ⟨_, out, hcenter, hmap⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_coordinate_mul nk heps q ha
   rw [hformula]
   refine ⟨out, hcenter, ?_⟩
   exact hmap
 
-theorem SpatialNeck.exists_at_central_band_point_of_tolerance
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_central_band_point_of_tolerance
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
@@ -48,7 +49,7 @@ theorem SpatialNeck.exists_at_central_band_point_of_tolerance
     (q : Sphere 2) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
     ∃ out : SpatialNeck g (13000 * eps) (A (q,t)), ∃ u, out.center = u := by
   obtain ⟨⟨u,a⟩, ha, hEq⟩ := hcentral ⟨(q,t), ⟨mem_univ _, ht⟩, rfl⟩
-  obtain ⟨_, out, hcenter, _⟩ := nk.exists_at_coordinate_mul heps u (abs_le.mpr ha.2)
+  obtain ⟨_, out, hcenter, _⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_coordinate_mul nk heps u (abs_le.mpr ha.2)
   rw [← hEq]
   exact ⟨out, u, hcenter⟩
 

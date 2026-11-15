@@ -15,6 +15,7 @@ open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -26,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
 
-theorem SpatialNeck.exists_diffeomorph_graph_in_product_chart
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_diffeomorph_graph_in_product_chart
     (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 1000)
     {s : ℝ} (hs : s ∈ Ioo (-eps⁻¹) eps⁻¹)
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
@@ -45,7 +46,7 @@ theorem SpatialNeck.exists_diffeomorph_graph_in_product_chart
     h (by simpa using hdim.symm) (by simp) O V Φ himage hη hsmallη hsmall
     (fun q u v => nk.metricRm04_section_lower_bound heps hs q u v)
 
-theorem SpatialNeck.interior_eq_empty_of_frontier_in_product_chart
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.interior_eq_empty_of_frontier_in_product_chart
     (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 1000)
     {s : ℝ} (hs : s ∈ Ioo (-eps⁻¹) eps⁻¹)
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
@@ -67,6 +68,7 @@ theorem SpatialNeck.interior_eq_empty_of_frontier_in_product_chart
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open Filter
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -78,6 +80,7 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry
 open scoped ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 

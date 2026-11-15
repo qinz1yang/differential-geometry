@@ -13,6 +13,7 @@ open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -27,6 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open Filter
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -40,7 +42,7 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [ConnectedSpace N] [SigmaCompactSpace N]
 
-theorem eventually_interior_eq_empty_of_frontier_necks_of_product_convergence
+theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_interior_eq_empty_of_frontier_necks_of_product_convergence
     (g : ∀ i, SmoothRiemannianMetric ThreeSpaceModel (M i)) (eps : ℕ → ℝ) (p : ∀ i, M i)
     (nk : ∀ i, SpatialNeck (g i) (eps i) (p i))
     (heps : ∀ᶠ i in atTop, eps i ≤ 1 / 1000)
@@ -67,7 +69,7 @@ theorem eventually_interior_eq_empty_of_frontier_necks_of_product_convergence
     linarith
   obtain ⟨j, hj⟩ := hconv η hη
   filter_upwards [heps, hfrontA, hscalar, eventually_ge_atTop j] with i hei hAi hqi hji
-  apply (nk i).interior_eq_empty_of_frontier_in_product_chart hei (hs i) h hdim O (V i) (Φ i)
+  apply DifferentialGeometry.Geometry.Neck.SpatialNeck.interior_eq_empty_of_frontier_in_product_chart (nk i) hei (hs i) h hdim O (V i) (Φ i)
     (hK i) (hKV i) (hfront i) hηquarter
     (hηq.trans_le (div_le_div_of_nonneg_right hqi (by norm_num)))
   intro y hy m hm
@@ -78,6 +80,7 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry
 open scoped ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -85,7 +88,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 omit [T2Space M] in
-private theorem scale_metric_ratio (g : SmoothRiemannianMetric ThreeSpaceModel M)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.scale_metric_ratio (g : SmoothRiemannianMetric ThreeSpaceModel M)
     {q Q : ℝ} (hq : 0 < q) (hQ : 0 < Q) :
     scaleMetric (Q / q) (div_pos hQ hq) (DifferentialGeometry.scaleMetric q hq g) = scaleMetric Q hQ g := by
   apply SmoothRiemannianMetric.ext_inner
@@ -94,7 +97,7 @@ private theorem scale_metric_ratio (g : SmoothRiemannianMetric ThreeSpaceModel M
   field_simp
 
 omit [T2Space M] in
-private theorem cap_subset_ball_at_mem_of_scale_ratio
+private theorem _root_.DifferentialGeometry.Geometry.Neck.cap_subset_ball_at_mem_of_scale_ratio
     (g : SmoothRiemannianMetric ThreeSpaceModel M) {q Q A R : ℝ}
     (hq : 0 < q) (hQ : 0 < Q) (hA : 0 < A) (hR : 0 < R)
     (hratio : Q / q ≤ A) {K : Set M} {x z : M} (hx : x ∈ K)
@@ -121,7 +124,7 @@ private theorem cap_subset_ball_at_mem_of_scale_ratio
   rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg A)] at hb
   convert hb using 1; congr 1; ring
 
-theorem SpatialNeck.not_mem_interior_of_frontier_in_scaled_product_chart
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.not_mem_interior_of_frontier_in_scaled_product_chart
     (g : SmoothRiemannianMetric ThreeSpaceModel M) {q Q A b R eps : ℝ}
     (hq : 0 < q) (hQ : 0 < Q) (hb : 0 ≤ b)
     (hratio : Q / q ≤ A) {p x z : M}
@@ -171,7 +174,7 @@ theorem SpatialNeck.not_mem_interior_of_frontier_in_scaled_product_chart
   have hsmall : 720*δ < metricScalarAt (DifferentialGeometry.scaleMetric (Q / q) hc (DifferentialGeometry.scaleMetric q hq g)) p / 16 := by
     rw [heq]
     exact hδsmall.trans_le (div_le_div_of_nonneg_right hscaled (by norm_num))
-  have hempty := nk'.interior_eq_empty_of_frontier_in_product_chart heps hs hprod hdim
+  have hempty := DifferentialGeometry.Geometry.Neck.SpatialNeck.interior_eq_empty_of_frontier_in_product_chart nk' heps hs hprod hdim
     O V Φ hK hKV hfront' hδ hsmall hmetricClose
   simp only [hempty,mem_empty_iff_false] at hx
 

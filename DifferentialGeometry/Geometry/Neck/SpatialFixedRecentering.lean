@@ -13,6 +13,7 @@ open Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature Surgery.Topology
 open DifferentialGeometry.Geometry.Metric
@@ -21,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps alpha a : ℝ}
 
-theorem SpatialNeck.exists_at_coordinate_of_tolerance
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_coordinate_of_tolerance
     (nk : SpatialNeck g eps p) (hsmall : alpha < 1 / 11)
     (hreserve : 13000 * eps ≤ alpha) (u : Sphere 2)
     (hshift : |a| * eps ≤ 1 / 2) :
@@ -56,18 +57,18 @@ theorem SpatialNeck.exists_at_coordinate_of_tolerance
   exact nk.exists_at_coordinate_of_scalar_close hsmall hbudget u hfit
     (nk.abs_scalar_ratio_sub_one_le hwindow)
 
-theorem SpatialNeck.exists_at_coordinate
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_coordinate
     (nk : SpatialNeck g eps p) (hsmall : alpha < 1 / 11)
     (hreserve : 13000 * eps ≤ alpha) (u : Sphere 2) (ha : |a| ≤ 4) :
     ∃ out : SpatialNeck g alpha (nk.map (u, a)), out.center = u ∧
       out.map = partialDiffeomorphTransMixed
         (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
         nk.map := by
-  apply nk.exists_at_coordinate_of_tolerance hsmall hreserve u
+  apply DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_coordinate_of_tolerance nk hsmall hreserve u
   have hmul := mul_le_mul_of_nonneg_right ha nk.eps_pos.le
   linarith [nk.eps_small]
 
-theorem SpatialNeck.exists_at_coordinate_mul
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_coordinate_mul
     (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 156000)
     (u : Sphere 2) (ha : |a| ≤ 4) :
     13000 * eps < 1 / 11 ∧
@@ -77,10 +78,10 @@ theorem SpatialNeck.exists_at_coordinate_mul
             a 1 (by norm_num)).toPartialDiffeomorph
           nk.map := by
   have hsmall : 13000 * eps < 1 / 11 := by linarith
-  exact ⟨hsmall, nk.exists_at_coordinate hsmall le_rfl u ha⟩
+  exact ⟨hsmall, DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_at_coordinate nk hsmall le_rfl u ha⟩
 
 omit [T2Space M] in
-theorem SpatialNeck.translated_map_apply
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.translated_map_apply
     (nk : SpatialNeck g eps p) (u : Sphere 2)
     (out : SpatialNeck g alpha (nk.map (u, a)))
     (hmap : out.map = partialDiffeomorphTransMixed
@@ -97,6 +98,7 @@ open Filter
 open scoped Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 

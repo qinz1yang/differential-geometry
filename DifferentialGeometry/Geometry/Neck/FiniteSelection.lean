@@ -14,11 +14,12 @@ open Set Manifold
 open scoped Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem mem_unit_slab_of_edist_le
+private theorem _root_.DifferentialGeometry.Geometry.Neck.mem_unit_slab_of_edist_le
     {M : Type*} [EMetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
@@ -40,7 +41,7 @@ private theorem mem_unit_slab_of_edist_le
     _ < ENNReal.ofReal (1 / 2 : ℝ) :=
       (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr hsmall
 
-private theorem exists_finite_connected_spatial_neck_cover_containing_of_scale_bound
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finite_connected_spatial_neck_cover_containing_of_scale_bound
     {M : Type*} [EMetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
@@ -82,7 +83,7 @@ private theorem exists_finite_connected_spatial_neck_cover_containing_of_scale_b
         (by simpa only [edist_comm] using hpq.le) (hp q),
       mem_unit_slab_of_edist_le g hmetric (neck p (hSC p.property)) hpq.le (hp p)⟩
 
-private theorem exists_finite_connected_spatial_neck_cover_containing_of_edist_eq
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finite_connected_spatial_neck_cover_containing_of_edist_eq
     {M : Type*} [EMetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
@@ -124,7 +125,7 @@ private theorem exists_finite_connected_spatial_neck_cover_containing_of_edist_e
 open scoped _root_.Bundle in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_finite_connected_spatial_neck_cover_containing
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finite_connected_spatial_neck_cover_containing
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeSpaceModel M)
@@ -151,7 +152,7 @@ theorem exists_finite_connected_spatial_neck_cover_containing
   exact exists_finite_connected_spatial_neck_cover_containing_of_edist_eq g (fun _ _ => rfl)
     hC hconn hA hAC neck
 
-theorem exists_spatial_neck_chain_with_disjoint_nonadjacent_slabs
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_chain_with_disjoint_nonadjacent_slabs
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M]
     (g : SmoothRiemannianMetric ThreeSpaceModel M)
@@ -200,7 +201,7 @@ theorem exists_spatial_neck_chain_with_disjoint_nonadjacent_slabs
 
 universe u
 
-theorem exists_spatial_neck_chain_with_controlled_overlaps :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_chain_with_controlled_overlaps :
     ∃ eta : ℝ, 0 < eta ∧ eta < 1 / 200000 ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -240,7 +241,7 @@ theorem exists_spatial_neck_chain_with_controlled_overlaps :
     (neck (p j.castSucc) (p j.castSucc).property)
     (neck (p j.succ) (p j.succ).property) (hmeet j)⟩
 
-theorem exists_spatial_neck_chain_with_ordered_overlap_bands :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_chain_with_ordered_overlap_bands :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -292,7 +293,7 @@ theorem exists_spatial_neck_chain_with_ordered_overlap_bands :
       (neck (p j.castSucc) (p j.castSucc).property)
       (neck (p j.succ) (p j.succ).property) z hz₀ hz₁)
 
-theorem exists_spatial_neck_chain_with_ordered_neighbor_slabs :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_chain_with_ordered_neighbor_slabs :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -339,7 +340,7 @@ theorem exists_spatial_neck_chain_with_ordered_neighbor_slabs :
     (neck (p i) (p i).property) (neck (p j) (p j).property) (neck (p k) (p k).property)
     hleft hright (hdisj i k (by omega))
 
-theorem exists_spatial_neck_chain_with_shared_collars :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_chain_with_shared_collars :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -387,7 +388,7 @@ section
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
 
-private theorem SpatialNeck.scalar_le_twice_of_intersect_unit_slabs
+private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.scalar_le_twice_of_intersect_unit_slabs
     {x y : M} (nx : SpatialNeck g eps x) (ny : SpatialNeck g eps y) (heps : eps ≤ 1 / 20000)
     (hmeet : (nx.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩ ny.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty) :
     metricScalarAt g y ≤ 2 * metricScalarAt g x := by
@@ -402,7 +403,7 @@ private theorem SpatialNeck.scalar_le_twice_of_intersect_unit_slabs
   have hposy := ny.Q_pos
   nlinarith
 
-private theorem scalar_le_pow_two_of_neck_chain
+private theorem _root_.DifferentialGeometry.Geometry.Neck.scalar_le_pow_two_of_neck_chain
     {n : ℕ} (p : Fin (n + 1) → M) (neck : ∀ j, SpatialNeck g eps (p j))
     (heps : eps ≤ 1 / 20000)
     (hmeet : ∀ j : Fin n,
@@ -413,7 +414,7 @@ private theorem scalar_le_pow_two_of_neck_chain
     induction j using Fin.induction with
     | zero => simp
     | succ j ih =>
-      have hs := (neck j.castSucc).scalar_le_twice_of_intersect_unit_slabs (neck j.succ) heps (hmeet j)
+      have hs := DifferentialGeometry.Geometry.Neck.SpatialNeck.scalar_le_twice_of_intersect_unit_slabs (neck j.castSucc) (neck j.succ) heps (hmeet j)
       calc
         metricScalarAt g (p j.succ) ≤ 2 * metricScalarAt g (p j.castSucc) := hs
         _ ≤ 2 * ((2 : ℝ) ^ j.val * metricScalarAt g (p 0)) := by
@@ -423,7 +424,7 @@ private theorem scalar_le_pow_two_of_neck_chain
           ring
   exact hb (Fin.last n)
 
-theorem exists_long_spatial_neck_chain_of_scalar_ratio
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_long_spatial_neck_chain_of_scalar_ratio
     {C : Set M} (hC : IsPreconnected C)
     (neck : ∀ p ∈ C, SpatialNeck g eps p) (heps : eps ≤ 1 / 20000)
     (a b : C) (N : ℕ)

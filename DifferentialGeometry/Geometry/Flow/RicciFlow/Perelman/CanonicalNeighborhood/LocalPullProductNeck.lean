@@ -59,6 +59,7 @@ open Set Manifold Function
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -75,31 +76,31 @@ variable {M Y : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsMani
   [ConnectedSpace N] [SigmaCompactSpace N]
 
 omit [IsManifold ThreeSpaceModel ∞ Y] [T2Space Y] in
-private def diffeomorphOfOpensEq {U₁ U₂ : Opens Y} (h : U₁ = U₂) : U₁ ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ U₂ :=
+private def _root_.DifferentialGeometry.Geometry.Neck.diffeomorphOfOpensEq {U₁ U₂ : Opens Y} (h : U₁ = U₂) : U₁ ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ U₂ :=
   h ▸ Diffeomorph.refl ThreeSpaceModel U₁ ∞
 
 omit [IsManifold ThreeSpaceModel ∞ Y] [T2Space Y] in
-private theorem diffeomorphOfOpensEq_val {U₁ U₂ : Opens Y} (h : U₁ = U₂) (x : U₁) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.diffeomorphOfOpensEq_val {U₁ U₂ : Opens Y} (h : U₁ = U₂) (x : U₁) :
     ((diffeomorphOfOpensEq h x : U₂) : Y) = x := by
   subst h
   rfl
 
 omit [IsManifold ThreeSpaceModel ∞ Y] [T2Space Y] in
-private theorem mfderiv_diffeomorphOfOpensEq {U₁ U₂ : Opens Y} (h : U₁ = U₂) (x : U₁)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.mfderiv_diffeomorphOfOpensEq {U₁ U₂ : Opens Y} (h : U₁ = U₂) (x : U₁)
     (v : TangentSpace ThreeSpaceModel x) : mfderiv ThreeSpaceModel ThreeSpaceModel (diffeomorphOfOpensEq h) x v = v := by
   subst h
   change mfderiv ThreeSpaceModel ThreeSpaceModel (Diffeomorph.refl ThreeSpaceModel U₁ ∞) x v = v
   rw [Diffeomorph.coe_refl, mfderiv_id]
   rfl
 
-private theorem localPullProduct_inner_lower_arithmetic
+private theorem _root_.DifferentialGeometry.Geometry.Neck.localPullProduct_inner_lower_arithmetic
     {a b η : ℝ} (ha : 0 ≤ a) (hη : η ≤ 1 / 8) (hbound : (1 - η) * a ≤ b) :
     a ≤ 2 * b := by
   have hhalf : (1 / 2 : ℝ) ≤ 1 - η := by linarith only [hη]
   have hhalfBound := (mul_le_mul_of_nonneg_right hhalf ha).trans hbound
   linarith only [hhalfBound]
 
-theorem SpatialCanonicalWitness.exists_localNeck_of_localPull_product_close
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists_localNeck_of_localPull_product_close
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (gY : SmoothRiemannianMetric ThreeSpaceModel Y)
     {V : Opens Y} {Fm : V → M} (hFm : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ Fm) (hinj : Injective Fm)
     (h : SmoothRiemannianMetric J N) (hdim : Module.finrank ℝ F = 2)
@@ -215,7 +216,7 @@ theorem SpatialCanonicalWitness.exists_localNeck_of_localPull_product_close
   let _ : IsManifold ThreeSpaceModel 2 V := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold ThreeSpaceModel ((∞ : WithTop ℕ∞) + 1) V := by
     simpa using (inferInstance : IsManifold ThreeSpaceModel ∞ V)
-  refine W.exists_localNeck_of_product_chart hW heps h hdim O V' Φ hcapV
+  refine DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists_localNeck_of_product_chart W hW heps h hdim O V' Φ hcapV
     (by linarith only [hη]) hsmall ?_
   intro w hw m hm
   rw [hpull, hprodO, metricDerivNorm_pullbackCross]
