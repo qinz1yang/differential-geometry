@@ -65,7 +65,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.mfderiv_restrict_open_apply {L M : Type u} [TopologicalSpace L]
+private theorem mfderiv_restrict_open_apply {L M : Type u} [TopologicalSpace L]
     [ChartedSpace ThreeSpace L] [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞)
     (V : Opens L) (hV : (V : Set L) ⊆ Φ.source) (z : V) (v : TangentSpace ThreeSpaceModel z) :
@@ -77,7 +77,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.mfderiv_restrict_open_
   simp only [mfderiv_subtype_val_apply] at hc
   exact hc
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.isLocalDiffeomorph_restrict_open {L M : Type u} [TopologicalSpace L]
+private theorem isLocalDiffeomorph_restrict_open {L M : Type u} [TopologicalSpace L]
     [ChartedSpace ThreeSpace L] [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (Φ : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞)
     (V : Opens L) (hV : (V : Set L) ⊆ Φ.source) :
@@ -85,7 +85,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.isLocalDiffeomorph_res
   DifferentialGeometry.isLocalDiffeomorph_restrict_open V
     (fun y => Φ.isLocalDiffeomorphAt ThreeSpaceModel ThreeSpaceModel ∞ (hV y.property))
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.localPullMetric_restrictOpen_eq_of_val_comp {L M : Type u} [TopologicalSpace L]
+private theorem localPullMetric_restrictOpen_eq_of_val_comp {L M : Type u} [TopologicalSpace L]
     [ChartedSpace ThreeSpace L] [IsManifold ThreeSpaceModel ∞ L] [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [T2Space L]
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (V : Opens L) (W : Opens M) (φ : V → W)
@@ -103,7 +103,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.localPullMetric_restri
   rw [hd, hd, ← heq z]
   rfl
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.scaleMetric_restrictOpen_eq {M : Type u} [TopologicalSpace M]
+private theorem scaleMetric_restrictOpen_eq {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Opens M) {c : ℝ} (hc : 0 < c) :
     scaleMetric c hc (g.restrictOpen W) = (scaleMetric c hc g).restrictOpen W := by
@@ -207,7 +207,7 @@ theorem exists_canonicalWitness_of_ancient_pointed_flow_limit
     fun i => hVF k (m i) (hi₀ _ (hm i)).1
   let p : ∀ i, V k → (X.obj (f (m i))).M := fun i y => F.partialDiffeomorph (m i) y
   have hp : ∀ i, IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ (p i) := fun i =>
-    Geometry.Neck.isLocalDiffeomorph_restrict_open (F.partialDiffeomorph (m i)) (V k) (hsrc i)
+    isLocalDiffeomorph_restrict_open (F.partialDiffeomorph (m i)) (V k) (hsrc i)
   have hcarw : ∀ i, Icc (t (f (m i)) - (T + 1) / R (f (m i))) (t (f (m i))) ⊆
       (D (f (m i))).carrier := fun i => (hi₀ _ (hm i)).2.1.1
   have hregw : ∀ i, Ioo (t (f (m i)) - (T + 1) / R (f (m i))) (t (f (m i))) ⊆
@@ -339,7 +339,7 @@ theorem exists_canonicalWitness_of_ancient_pointed_flow_limit
   obtain ⟨l, rfl⟩ : ∃ l, i = l + i₀ := ⟨i - i₀, by omega⟩
   exact hi₁ l (by omega)
 
-private noncomputable def _root_.DifferentialGeometry.Geometry.Neck.opensInclusion {M : Type u} [TopologicalSpace M]
+private noncomputable def opensInclusion {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] (U : Opens M) (x : U) :
     PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel U M ∞ := by
   classical
@@ -381,7 +381,7 @@ private noncomputable def _root_.DifferentialGeometry.Geometry.Neck.opensInclusi
             · rfl
             · exact absurd hy h) }
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.opensInclusion_symm_apply {M : Type u} [TopologicalSpace M]
+private theorem opensInclusion_symm_apply {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] (U : Opens M) (x : U) {y : M}
     (hy : y ∈ U) : (opensInclusion U x).symm y = ⟨y, hy⟩ := by
   classical

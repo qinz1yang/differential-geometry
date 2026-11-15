@@ -25,8 +25,7 @@ open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometr
 open KappaSolutions
 open DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison mfderiv_restrict_open_apply)
-open DifferentialGeometry.Geometry.Neck (scaleMetric_restrictOpen_eq)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison mfderiv_restrict_open_apply scaleMetric_restrictOpen_eq)
 
 universe u
 
@@ -38,7 +37,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.localPullMetric_inner_of_eq_partialDiffeomorph
+private theorem localPullMetric_inner_of_eq_partialDiffeomorph
     {A B : Type u} [TopologicalSpace A] [ChartedSpace ThreeSpace A] [IsManifold ThreeSpaceModel ∞ A]
     [T2Space A] [TopologicalSpace B] [ChartedSpace ThreeSpace B] [IsManifold ThreeSpaceModel ∞ B]
     (U : Opens A) (g : SmoothRiemannianMetric ThreeSpaceModel B)
@@ -50,8 +49,8 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.localPullMetric_inner_
         g.inner (e x) (mfderiv ThreeSpaceModel ThreeSpaceModel e (x : A) v) (mfderiv ThreeSpaceModel ThreeSpaceModel e (x : A) w) := by
   intro x v w
   have hfun : φ = fun z : U => e z := funext fun z => (heq z).symm
-  rw [localPullMetric_inner, hfun, FiniteHorn.mfderiv_restrict_open_apply _ _ hsrc,
-    FiniteHorn.mfderiv_restrict_open_apply _ _ hsrc]
+  rw [localPullMetric_inner, hfun, mfderiv_restrict_open_apply _ _ hsrc,
+    mfderiv_restrict_open_apply _ _ hsrc]
 
 theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit
     {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11) :
@@ -160,7 +159,7 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.2 (by rw [hk3]; positivity)
   let E : ∀ i, PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P.M (W k (f (m i))) ∞ := fun i =>
-    (F.partialDiffeomorph (m i)).trans (FiniteHorn.opensInclusion (W k (f (m i))) ⟨_, hyW i⟩).symm
+    (F.partialDiffeomorph (m i)).trans (opensInclusion (W k (f (m i))) ⟨_, hyW i⟩).symm
   have hsrcE : ∀ i, (V k : Set P.M) ⊆ (E i).source := by
     intro i z hz
     refine ⟨hVF k (m i) (hNk i) hz, ?_⟩
@@ -173,8 +172,8 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
       have h1 := (φ k (m i) (hNk i) z).2
       rw [hφF] at h1
       exact h1
-    change (FiniteHorn.opensInclusion (W k (f (m i))) ⟨_, hyW i⟩).symm ((F.partialDiffeomorph (m i)) z) = _
-    rw [FiniteHorn.opensInclusion_symm_apply _ _ hmem]
+    change (opensInclusion (W k (f (m i))) ⟨_, hyW i⟩).symm ((F.partialDiffeomorph (m i)) z) = _
+    rw [opensInclusion_symm_apply _ _ hmem]
     exact Subtype.ext (hφF k (m i) (hNk i) z).symm
   let Sw : ∀ i, SolutionOn (I := ThreeSpaceModel) (M := V k)
       (RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) := fun i =>
@@ -260,9 +259,9 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
         exact w.2
       refine ⟨(F.partialDiffeomorph (m i)).toPartialEquiv.symm w,
         ⟨(F.partialDiffeomorph (m i)).toPartialEquiv.map_target hwT, hmem⟩, ?_⟩
-      change (FiniteHorn.opensInclusion _ _).symm ((F.partialDiffeomorph (m i))
+      change (opensInclusion _ _).symm ((F.partialDiffeomorph (m i))
         ((F.partialDiffeomorph (m i)).toPartialEquiv.symm w)) = w
-      rw [FiniteHorn.opensInclusion_symm_apply _ _ hmem]
+      rw [opensInclusion_symm_apply _ _ hmem]
       exact Subtype.ext hzw
     let Wit := windowedModelWitnessOfLimitComparison hL (h k (f (m i)))
       ⟨_, hyW i⟩ hQ1 (κ := κ) hδ hδ1 (by rw [hk2]; linarith only [hk, hrad, hC]) P G hG hG0 hanc hbase (E i)
@@ -288,7 +287,7 @@ section Conversion
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_cast_metric {g g' : SmoothRiemannianMetric ThreeSpaceModel M} (hg : g = g')
+private theorem exists_neck_of_cast_metric {g g' : SmoothRiemannianMetric ThreeSpaceModel M} (hg : g = g')
     {ε C1 C2 : ℝ} {x : M} (W : SpatialCanonicalWitness g ε C1 C2 x)
     (hW : W.capTubeHasNeckChart ε) :
     ∃ W' : SpatialCanonicalWitness g' ε C1 C2 x, W'.capTubeHasNeckChart ε ∧
@@ -297,7 +296,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_cast_me
   subst hg
   exact ⟨W, hW, id, rfl⟩
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_cast_point {g : SmoothRiemannianMetric ThreeSpaceModel M} {ε C1 C2 : ℝ}
+private theorem exists_neck_of_cast_point {g : SmoothRiemannianMetric ThreeSpaceModel M} {ε C1 C2 : ℝ}
     {p q : M} (hpq : p = q) (W : SpatialCanonicalWitness g ε C1 C2 p)
     (h : ∃ n, (hpq ▸ W : SpatialCanonicalWitness g ε C1 C2 q).alternative = .neck n) :
     ∃ n, W.alternative = .neck n := by
@@ -305,7 +304,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_cast_po
   exact h
 
 omit [SigmaCompactSpace M] in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_alternative_pushforward_eq_neck
+private theorem exists_neck_of_alternative_pushforward_eq_neck
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
     [T2Space N] {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {h : SmoothRiemannianMetric ThreeSpaceModel N} {eps C : ℝ} {x : N} {V : Set N}
@@ -326,7 +325,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_alterna
   | positive whole data sec => cases heq
   | round whole data => cases heq
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.domain_subset_of_ball_subset {N : Type u} [TopologicalSpace N]
+private theorem domain_subset_of_ball_subset {N : Type u} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
     {h : SmoothRiemannianMetric ThreeSpaceModel N} {eps C1 C2 : ℝ} {x : N}
     (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
@@ -337,7 +336,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.domain_subset_of_ball_
   exact le_of_lt (lt_trans hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR))
 
 omit [SigmaCompactSpace M] in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_le_image {N : Type u} [TopologicalSpace N]
+private theorem metricDistance_le_image {N : Type u} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {h : SmoothRiemannianMetric ThreeSpaceModel N} {eps C1 C2 : ℝ} {x : N}
     (W : SpatialCanonicalWitness h eps C1 C2 x) (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
@@ -358,7 +357,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_le_imag
     exact ⟨y, W.inside_ball hy, rfl⟩
   exact lt_trans hy2 ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR)
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_witness_pushforward_eq_neck
+private theorem exists_neck_of_witness_pushforward_eq_neck
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
     [T2Space N] [SigmaCompactSpace N] {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {h : SmoothRiemannianMetric ThreeSpaceModel N} {eps C1 C2 : ℝ} {x : N}
@@ -379,7 +378,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_witness
   exact exists_neck_of_alternative_pushforward_eq_neck heq
 
 omit [SigmaCompactSpace M] in
-private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_alternative_scaleMetric_eq_neck
+private theorem exists_neck_of_alternative_scaleMetric_eq_neck
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C : ℝ} {x : M} {V : Set M} {c : ℝ} {hc : 0 < c}
     {A : SpatialCanonicalAlternative g eps C x V}
     {n : SpatialLocalNeck (scaleMetric c hc g) eps x V}
