@@ -74,14 +74,6 @@ theorem plane_le_stageQ (DP : BoundaryAugmentedPlaneModel S Φ Γ Sg eg) (st : F
 
 end BoundaryAugmentedPlaneModel
 
-theorem norm_id_sub_starProjection_le {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] (L : Submodule ℝ H) [L.HasOrthogonalProjection] :
-    ‖ContinuousLinearMap.id ℝ H - L.starProjection‖ ≤ 1 := by
-  have h : ContinuousLinearMap.id ℝ H - L.starProjection = Lᗮ.starProjection := by
-    rw [L.id_eq_sum_starProjection_self_orthogonalComplement, add_sub_cancel_left]
-  rw [h]
-  exact Lᗮ.starProjection_norm_le
-
 theorem adjust_step_deriv_abstract {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     (Q L : Submodule ℝ H) (hLQ : L ≤ Q) (a : H → H) (ψ : H → ℝ) (y x : H)
