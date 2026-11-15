@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacesLabelsLayer
 public import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
 
 @[expose] public section
@@ -230,5 +231,123 @@ theorem circle_corners_base (geom : BoundaryGeometricExportsSourceBufferedFive C
 end BoundaryStageChainWithBounds
 
 end CircleCorners
+
+end DifferentialGeometry.Geometry.Collapse
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+namespace BoundaryStage
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] interiorCharted interiorManifold
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
+  {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ} {n : ℕ}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+  {P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN)}
+  {M : BoundaryCompletion W g}
+  {Bscale : BoundaryScale W g w Λ}
+  {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
+  {Φ : Slots P M F} {D : AugmentedData P M Bscale F Φ}
+  {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
+  {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
+
+local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
+local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
+
+namespace BaseCornerCharts
+
+theorem circle_corners_base
+    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
+    (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
+        markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
+      markerCore7 M Bscale F m ⊆ Φ.stageCore st)
+    (htr : boundaryTransportBall M Bscale β Δ V b)
+    (hztm : boundaryTransportZeroBallMetrics M F)
+    {dec : BoundaryDecompositionSourceBufferedFive C.toChain}
+    {zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec}
+    (G : BoundaryStageGeometryOfBufferedDecomposition zc)
+    (geom : BoundaryGeometricExportsSourceBufferedFive C.toChain dec)
+    (hS : IsCompact (Subtype.val ⁻¹' G.cut.C₁ : Set G.cut.circleBaseOpen))
+    (hιc : ContMDiff (𝓡 2) 𝓘(ℝ, BA) ∞ G.ιcircle)
+    {c' : G.cut.circleBaseOpen}
+    (hc : c' ∈ frontier (Subtype.val ⁻¹' G.cut.C₁ : Set G.cut.circleBaseOpen)) :
+    ∃ U : TopologicalSpace.Opens G.cut.circleBaseOpen, c' ∈ U ∧
+      ∃ (L : Finset (CircleFaceLabel dec.slim))
+        (φ : CircleFaceLabel dec.slim → G.cut.circleBaseOpen → ℝ),
+        1 ≤ L.card ∧ L.card ≤ 2 ∧
+        (∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U ∧ φ f c' = 0 ∧
+          {b | b ∈ U ∧ b.1 ∈ G.cut.C₁ ∧ φ f b = 0} =
+            {b | b ∈ U ∧ b.1 ∈ G.cut.C₁ ∧
+              {z | C.toChain.stageMap 0 z = G.ιcircle b.1} ⊆ circleFaceSet dec.slim f}) ∧
+        (Surjective fun w : TangentSpace (𝓡 2) c' =>
+          fun f : L => mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ f) c' w) ∧
+        (Subtype.val ⁻¹' G.cut.C₁ : Set G.cut.circleBaseOpen) ∩ U =
+          {b | b ∈ U ∧ ∀ f ∈ L, φ f b ≤ 0} := by
+  obtain ⟨hcC, hmem, hnri⟩ := BoundaryStageChainWithBounds.frontier_circle_cbase (C := C.toChain) G hS hc
+  obtain ⟨O, L, φ, hO, hyO, hc1, hc2, hface, hsurj, hsign⟩ := geom.circleCorners _ hmem hnri
+  have hιV : ContMDiff (𝓡 2) 𝓘(ℝ, BoundaryAmbient BI
+      (Fin P.cusp.count)) ∞ (fun b : G.cut.circleBaseOpen => G.ιcircle b.1) :=
+    hιc.comp (contMDiff_subtype_val (I := 𝓡 2) (U := G.cut.circleBaseOpen))
+  let U : TopologicalSpace.Opens G.cut.circleBaseOpen :=
+    ⟨(fun b : G.cut.circleBaseOpen => G.ιcircle b.1) ⁻¹' O, hO.preimage hιV.continuous⟩
+  have hZ : ∀ b : G.cut.circleBaseOpen, G.ιcircle b.1 ∈ C.toChain.stageMap 0 ''
+      dec.slim.remainder ↔ b.1 ∈ G.cut.C₁ := by
+    intro b
+    rw [← G.cut_C₁]
+    exact ⟨fun h => by
+      obtain ⟨b', hb', hbb⟩ := h
+      rw [← G.circle_ident.emb.injective hbb]
+      exact hb', fun h => ⟨b.1, h, rfl⟩⟩
+  have hfib : ∀ b : G.cut.circleBaseOpen, {z | C.toChain.stageMap 0 z = G.ιcircle b.1} =
+      dec.bases.fibre 0 (G.ιcircle b.1) := by
+    intro b
+    ext z
+    constructor
+    · intro hz
+      refine ⟨?_, hz⟩
+      rw [dec.bases.circle_source_eq, mem_preimage, hz]
+      exact G.circle_range ⟨b.1, rfl⟩
+    · intro hz
+      exact hz.2
+  refine ⟨U, hyO, L, fun f b => φ f (G.ιcircle b.1), hc1, hc2, ?_, ?_, ?_⟩
+  · intro f hf
+    obtain ⟨hsm, hφ0, hzero⟩ := hface f hf
+    refine ⟨(hsm.contMDiffOn).comp hιV.contMDiffOn (fun b hb => hb), hφ0, ?_⟩
+    ext b
+    have hb := Set.ext_iff.1 hzero (G.ιcircle b.1)
+    simp only [Set.mem_ofPred_eq] at hb ⊢
+    rw [hfib b]
+    constructor
+    · rintro ⟨hbU, hbC, h0⟩
+      exact ⟨hbU, hbC, ((hb.1 ⟨hbU, (hZ b).2 hbC, h0⟩).2.2)⟩
+    · rintro ⟨hbU, hbC, h0⟩
+      exact ⟨hbU, hbC, ((hb.2 ⟨hbU, (hZ b).2 hbC, h0⟩).2.2)⟩
+  · exact BoundaryStageChainWithBounds.circle_corners_surj C hmap hcore htr hztm G L φ hO hιc hyO
+      (fun f hf => (hface f hf).1) hsurj
+  · ext b
+    have hb := Set.ext_iff.1 hsign (G.ιcircle b.1)
+    have hbase : G.ιcircle b.1 ∈ dec.bases.base 0 := G.circle_range ⟨b.1, rfl⟩
+    constructor
+    · rintro ⟨hbC, hbU⟩
+      have := hb.1 ⟨(hZ b).2 hbC, hbU⟩
+      exact ⟨hbU, this.2⟩
+    · rintro ⟨hbU, hfs⟩
+      have := hb.2 ⟨⟨hbU, hbase⟩, hfs⟩
+      exact ⟨(hZ b).1 this.1, hbU⟩
+
+
+end BaseCornerCharts
+
+end BoundaryStage
 
 end DifferentialGeometry.Geometry.Collapse

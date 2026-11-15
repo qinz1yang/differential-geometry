@@ -6263,9 +6263,13 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.ChainExtensio
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreBase
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreLayer1
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreLayer2
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CuspCornerSupport
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CuspOnlySupport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CuspZeroLayer
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Existence
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacePartitionRowsSupport
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacePartitionSupport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacesLabelsLayer
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Indices
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.LocalRowsLayer
@@ -6280,6 +6284,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Stratificatio
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WholeFiber
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.ZeroDomains
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.ZeroOnlySupport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStandingSequenceMonotonicity
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
 public import DifferentialGeometry.Geometry.Collapse.BoundaryTorusProductGraphPresentation
@@ -31405,4 +31410,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope

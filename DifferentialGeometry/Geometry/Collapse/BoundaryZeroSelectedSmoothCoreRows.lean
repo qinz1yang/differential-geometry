@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreExistence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsCertificate
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.LocalRowsLayer
 
 @[expose] public section
 
@@ -73,5 +74,76 @@ theorem boundary_graphPresentation_of_decomposition_with_zeroSelectedCores
   exact boundary_graphPresentation_of_rows S Rw hEt
 
 end BoundaryStageChainWithBounds
+
+end DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Collapse
+
+namespace BoundaryStage
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] interiorCharted interiorManifold
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
+  {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ} {n : ℕ}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+  {P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN)}
+  {M : BoundaryCompletion W g}
+  {Bscale : BoundaryScale W g w Λ}
+  {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
+  {Φ : Slots P M F} {D : AugmentedData P M Bscale F Φ}
+  {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg} {Kj : ℕ}
+  {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
+
+local notation "BI" => BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)
+local notation "BA" => BoundaryAmbient BI (Fin P.cusp.count)
+
+namespace BoundaryZeroSelectedSmoothCoreRows
+
+theorem boundary_rows_of_decomposition_with_zeroSelectedCores
+    (C : WithBounds P M Bscale F Φ DP Kj Ξ c cw bcut bder κ cadj)
+    (hmap : Φ.stageMap = boundaryOriginalMap P M Bscale F)
+    (hcusp : ∀ (r : ℝ), 0 < r →
+      1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
+      ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
+        Bscale.rho ((P.cusp.collar i).toFun q) < r)
+    (hcircle : boundaryCircleHeightAlignment θ P.toBoundaryCollar M Bscale F)
+    (hedge : boundaryEdgeHeightAlignment θ P.toBoundaryCollar M Bscale F)
+    (hslim : boundarySlimHeightAlignment θ P.toBoundaryCollar M Bscale F)
+    (hrow0 : DP.circleRow = circleRow P M Bscale F (h := hcircle))
+    (hrow1 : DP.edgeRow = edgeRow P M Bscale F (h := hedge))
+    (hrow2 : DP.slimRow = slimRow P M Bscale F (h := hslim))
+    (hcore : ∀ st, ⋃ m ∈ {m : MarkerIdx (M := M) (Bscale := Bscale) (F := F) |
+        markerStage (M := M) (Bscale := Bscale) (F := F) m = st},
+      markerCore7 M Bscale F m ⊆ Φ.stageCore st)
+    (htr : boundaryTransportBall M Bscale β Δ V b)
+    (hztm : boundaryTransportZeroBallMetrics M F)
+    (Q : ∀ k : ZeroIdx (M := M) (Bscale := Bscale) (F := F),
+      SelectedSmoothCore.{0, 0} {q : W.pieceInterior ⊤ | zeroRadial M Bscale F k q ≤ 2 / 5})
+    (dec : BoundaryDecompositionSourceBufferedFive C.toChain)
+    (geom : BoundaryGeometricExportsWithCircleCorners C.toChain dec)
+    {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+    (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
+    (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
+    (hθ : θ < 1 / 100)
+    (hlift : ∀ zc : BoundaryZeroCuspExitOfBufferedDecomposition C.toChain dec,
+      ∃ X : BoundaryLandingExitsOfBufferedDecomposition C.toChain dec, X.zc = zc) :
+    ∃ Et : BoundaryTori W P.cusp.count,
+      (∀ i, range (Et.torusMap i) = P.cusp.component i) ∧
+      ∃ Rw : Rows W Et, BoundaryRowsLinkSourceBufferedFive C.toChain dec Et Rw :=
+  BoundaryStageChainWithBounds.boundary_rows_of_smoothDecomposition C hmap hcusp hcircle hedge
+    hslim hrow0 hrow1 hrow2 hcore htr hztm dec geom.toExportsWithSmoothFibres Q hrd hrd4 hrdc
+    hprem hθ hlift
+
+end BoundaryZeroSelectedSmoothCoreRows
+
+end BoundaryStage
 
 end DifferentialGeometry.Geometry.Collapse
