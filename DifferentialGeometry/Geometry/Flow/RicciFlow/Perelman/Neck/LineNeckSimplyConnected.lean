@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 public import DifferentialGeometry.Geometry.Neck.LineNeckSimplyConnected
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 open DifferentialGeometry.CheegerGromovCompactness
 
@@ -37,7 +39,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 end LineNotCompact
 
-theorem SpatialNeck.simplyConnectedSpace_of_line [ConnectedSpace M]
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.simplyConnectedSpace_of_line [ConnectedSpace M]
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (hg : RiemannianMetricComplete g)
     (hRic : ∀ (x : M) (v : TangentSpace ThreeSpaceModel x), 0 ≤ ricciTensor g x v v)
     {gamma : ℝ → M}
@@ -72,7 +74,7 @@ theorem SpatialNeck.simplyConnectedSpace_of_line [ConnectedSpace M]
     exact e.simplyConnectedSpace
   exact Phi.symm.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace
 
-theorem SpatialNeck.simplyConnectedSpace_of_line_of_scaleMetric [ConnectedSpace M]
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.simplyConnectedSpace_of_line_of_scaleMetric [ConnectedSpace M]
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (hg : RiemannianMetricComplete g)
     (hRic : ∀ (x : M) (v : TangentSpace ThreeSpaceModel x), 0 ≤ ricciTensor g x v v)
     {gamma : ℝ → M}
@@ -81,8 +83,8 @@ theorem SpatialNeck.simplyConnectedSpace_of_line_of_scaleMetric [ConnectedSpace 
     (nk : SpatialNeck (DifferentialGeometry.scaleMetric c hc g) eps p)
     (heps : eps ≤ 1 / 1000) : SimplyConnectedSpace M := by
   have hsc : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
-  refine nk.simplyConnectedSpace_of_line (DifferentialGeometry.scaleMetric c hc g) ?_ ?_
-    (gamma := fun t => gamma (t / Real.sqrt c)) ?_ heps
+  refine DifferentialGeometry.Geometry.Neck.SpatialNeck.simplyConnectedSpace_of_line (DifferentialGeometry.scaleMetric c hc g) ?_ ?_
+    (gamma := fun t => gamma (t / Real.sqrt c)) ?_ nk heps
   · exact RiemannianMetricComplete.of_lower hg hc fun x v =>
       le_of_eq (scaleMetric_inner _ _ _ _ _ _).symm
   · intro x v

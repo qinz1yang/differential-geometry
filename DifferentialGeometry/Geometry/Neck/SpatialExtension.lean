@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Neck.SpatialIsotopy
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem SpatialNeck.axial_map
+private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_map
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
     (nk : SpatialNeck g eps p) {z : Cylinder}
@@ -69,11 +71,11 @@ theorem exists_spatial_neck_frontier_step_tolerance :
   obtain ⟨η, h, hh, hmem, heq⟩ := hgraph eps heps₁ M g p₁ p₀ nk₁ nk₀ ⟨p₁, h₁, h₀⟩
   obtain ⟨σ, hσ, hest⟩ := hbound eps heps₀ M g p₁ p₀ nk₁ nk₀ p₁ h₁ h₀
   have hax₁ : nk₁.cylindricalChart.axial p₁ = 0 := by
-    have hh := nk₁.axial_map (hunit (show (nk₁.center, (0 : ℝ)) ∈ univ ×ˢ Icc (-1 : ℝ) 1 from
+    have hh := (DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_map nk₁) (hunit (show (nk₁.center, (0 : ℝ)) ∈ univ ×ˢ Icc (-1 : ℝ) 1 from
       ⟨mem_univ _, by norm_num⟩))
     simpa only [nk₁.center_eq, mul_zero] using hh
   have hax₀ : nk₀.cylindricalChart.axial p₁ = (Real.sqrt (metricScalarAt g p₀))⁻¹ := by
-    rw [← hcenter, nk₀.axial_map (hunit ⟨mem_univ _, by norm_num⟩), mul_one]
+    rw [← hcenter, (DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_map nk₀) (hunit ⟨mem_univ _, by norm_num⟩), mul_one]
   have hratio := nk₀.scalar_ratio_of_common_point nk₁ (heps₀.trans_lt hsmall₀)
     ((image_mono hunit) h₀) ((image_mono hunit) h₁)
   have hQ : metricScalarAt g p₀ ≤ 4 * metricScalarAt g p₁ := by
@@ -94,8 +96,8 @@ theorem exists_spatial_neck_frontier_step_tolerance :
   have hqfull : (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     have hx := hmem q
     exact ⟨hx.1, by constructor <;> linarith only [hx.2.1, hx.2.2]⟩
-  rw [nk₁.axial_map (hunit ⟨mem_univ _, by norm_num⟩), mul_zero,
-    hax₁, hax₀, ← heq q, nk₀.axial_map hqfull] at hv
+  rw [(DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_map nk₁) (hunit ⟨mem_univ _, by norm_num⟩), mul_zero,
+    hax₁, hax₀, ← heq q, (DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_map nk₀) hqfull] at hv
   have habs : |(Real.sqrt (metricScalarAt g p₀))⁻¹ * (h q - 1)| ≤
       C * eps / Real.sqrt (metricScalarAt g p₁) := by
     have he : 0 - σ * ((Real.sqrt (metricScalarAt g p₀))⁻¹ * h q) -

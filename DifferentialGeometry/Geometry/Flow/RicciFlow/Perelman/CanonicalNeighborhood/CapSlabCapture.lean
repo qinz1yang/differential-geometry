@@ -5,6 +5,9 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 noncomputable section
 
@@ -21,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps epsc t : ℝ} {p y : M} {U : Set M}
 
-theorem SpatialNeck.image_slab_subset_cap_core_of_center_in_slab
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.image_slab_subset_cap_core_of_center_in_slab
     (nk : SpatialNeck (S.base.metric t) eps p) (heps : eps ≤ 1 / 8646)
     (q : Sphere 2) {level : ℝ} (hlevel : |level| ≤ 4) (hy : nk.map (q, level) = y)
     (cap : LocalCap S epsc y t U)

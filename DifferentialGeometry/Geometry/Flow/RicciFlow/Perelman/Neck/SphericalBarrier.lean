@@ -10,6 +10,8 @@ import all DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 public import DifferentialGeometry.Geometry.Neck.CompactDomain
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 open DifferentialGeometry.Geometry.Neck (exists_compactDomain_of_cylinder_slab)
 
@@ -49,7 +51,7 @@ private theorem SpatialNeck.exists_slice_collar (nk : SpatialNeck g eps p)
       (by norm_num : (0 : ℝ) < 1)
   exact ⟨c, hc, fun q => by simpa only [one_mul] using hcoord q⟩
 
-theorem SpatialNeck.exists_short_spherical_barrier
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_short_spherical_barrier
     (nk : SpatialNeck g eps p) (heps : eps < 1 / 8646)
     (A C2 : ℝ) (hA : 0 < A) (hC2 : 1 ≤ C2) (hscale : metricScalarAt g p = 4 * C2 * A) :
     ∃ K : CompactDomain M,
@@ -107,14 +109,14 @@ theorem SpatialNeck.exists_short_spherical_barrier
     ⟨neg_lt_neg h3,(by norm_num : (-3 : ℝ) < 3).trans h3⟩
   have hplus : (3 : ℝ) ∈ Ioo (-eps⁻¹) eps⁻¹ :=
     ⟨(neg_lt_neg h3).trans (by norm_num : (-3 : ℝ) < 3),h3⟩
-  obtain ⟨cm,hcm,hcmmap⟩ := nk.exists_slice_collar hminus
-  obtain ⟨cp,hcp,hcpmap⟩ := nk.exists_slice_collar hplus
+  obtain ⟨cm,hcm,hcmmap⟩ := (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.exists_slice_collar nk) hminus
+  obtain ⟨cp,hcp,hcpmap⟩ := (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.exists_slice_collar nk) hplus
   refine ⟨K,hK,?_,?_,?_,?_,?_,hband,?_,?_,cm.reverse,cp,hcm,hcp,?_,?_⟩
   · rw [hK]
-    have hopen := nk.isOpen_image_openSlab hminus.1.le hplus.2.le
+    have hopen := (DifferentialGeometry.Geometry.Neck.SpatialNeck.isOpen_image_openSlab nk) hminus.1.le hplus.2.le
     apply hopen.subset_interior_iff.mpr (image_mono (prod_mono subset_rfl Ioo_subset_Icc_self))
     exact ⟨(nk.center,0),⟨mem_univ _,by norm_num⟩,nk.center_eq⟩
-  · rw [hK,nk.frontier_image_slab hminus.1 hplus.2 (by norm_num)]
+  · rw [hK,(DifferentialGeometry.Geometry.Neck.SpatialNeck.frontier_image_slab nk) hminus.1 hplus.2 (by norm_num)]
     ext y
     constructor
     · rintro ⟨⟨z,t⟩,⟨_,ht⟩,rfl⟩
@@ -130,8 +132,8 @@ theorem SpatialNeck.exists_short_spherical_barrier
     norm_num at hh
   · intro t ht
     rcases ht with rfl | rfl
-    · exact nk.slice_isSmoothEmbedding hminus
-    · exact nk.slice_isSmoothEmbedding hplus
+    · exact (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.slice_isSmoothEmbedding nk) hminus
+    · exact (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.slice_isSmoothEmbedding nk) hplus
   · rw [hK]
     rintro y ⟨z,hz,rfl⟩
     exact hband z ⟨hz.1,by constructor <;> linarith only [hz.2.1,hz.2.2]⟩

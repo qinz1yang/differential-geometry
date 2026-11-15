@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.Spatial
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.HalfCollarRetraction
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 set_option autoImplicit false
 noncomputable section
@@ -42,11 +44,11 @@ private def SpatialNeck.signedLevelChart (nk : SpatialNeck g eps p)
 
 private theorem SpatialNeck.signedLevelChart_apply (nk : SpatialNeck g eps p)
     (a ν : ℝ) (hν : ν = 1 ∨ ν = -1) (z : Cylinder) :
-    nk.signedLevelChart a ν hν z = nk.map (z.1, a + ν * z.2) := rfl
+    (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.signedLevelChart nk) a ν hν z = nk.map (z.1, a + ν * z.2) := rfl
 
 private theorem SpatialNeck.signedLevelChart_source (nk : SpatialNeck g eps p)
     (a ν : ℝ) (hν : ν = 1 ∨ ν = -1) (ha : |a| ≤ 3) :
-    univ ×ˢ Icc (0 : ℝ) (1 / 2) ⊆ (nk.signedLevelChart a ν hν).source := by
+    univ ×ˢ Icc (0 : ℝ) (1 / 2) ⊆ ((DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.signedLevelChart nk) a ν hν).source := by
   have hlen : (4 : ℝ) < eps⁻¹ :=
     (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small])
   rintro ⟨q, t⟩ ⟨_, ht⟩
@@ -55,9 +57,9 @@ private theorem SpatialNeck.signedLevelChart_source (nk : SpatialNeck g eps p)
   refine ⟨mem_univ _, ?_, ?_⟩ <;> rcases hν with rfl | rfl <;>
     nlinarith [(abs_le.mp ha).1, (abs_le.mp ha).2, ht.1, ht.2]
 
-private theorem SpatialNeck.signedLevelChart_image (nk : SpatialNeck g eps p)
+private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.signedLevelChart_image (nk : SpatialNeck g eps p)
     (a ν : ℝ) (hν : ν = 1 ∨ ν = -1) (D : Set ℝ) :
-    nk.signedLevelChart a ν hν '' (univ ×ˢ D) =
+    (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.signedLevelChart nk) a ν hν '' (univ ×ˢ D) =
       nk.map '' {z : Cylinder | ν * (z.2 - a) ∈ D} := by
   ext x
   constructor
@@ -68,13 +70,13 @@ private theorem SpatialNeck.signedLevelChart_image (nk : SpatialNeck g eps p)
     exact heq.symm ▸ ht.2
   · rintro ⟨⟨q, t⟩, ht, rfl⟩
     refine ⟨(q, ν * (t - a)), ⟨mem_univ _, ht⟩, ?_⟩
-    rw [nk.signedLevelChart_apply]
+    rw [(DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.signedLevelChart_apply nk)]
     have heq : a + ν * (ν * (t - a)) = t := by rcases hν with rfl | rfl <;> ring
     rw [heq]
 
 universe u v
 
-private theorem exists_spatial_neck_complement_retraction_tolerance :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_complement_retraction_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -101,7 +103,7 @@ private theorem exists_spatial_neck_complement_retraction_tolerance :
   let ν : Bool → ℝ := fun b => if b then 1 else - 1
   have hν (b : Bool) : ν b = 1 ∨ ν b = -1 := by cases b <;> simp [ν]
   let T : ι × Bool → OpenPartialHomeomorph Cylinder M :=
-    fun j => (nk j.1).signedLevelChart (a j.1) (ν j.2) (hν j.2)
+    fun j => (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.signedLevelChart (nk j.1)) (a j.1) (ν j.2) (hν j.2)
   let J : Finset (ι × Bool) := Finset.univ.filter (fun j =>
     ∀ r : ℝ, 0 < r → ∃ q : Sphere 2, ∃ t ∈ Ioo (0 : ℝ) r,
       (nk j.1).map (q, a j.1 + ν j.2 * t) ∈ V)
@@ -138,17 +140,17 @@ private theorem exists_spatial_neck_complement_retraction_tolerance :
   have hVavoid (i : ι) : Disjoint V (range fun q : Sphere 2 => (nk i).map (q, a i)) :=
     disjoint_left.mpr (fun z hz hi => connectedComponentIn_subset _ x hz (mem_iUnion.mpr ⟨i, hi⟩))
   have hTsource (j : ι × Bool) : univ ×ˢ Icc (0 : ℝ) (1 / 2) ⊆ (T j).source :=
-    (nk j.1).signedLevelChart_source (a j.1) (ν j.2) (hν j.2) (ha j.1)
+    (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.signedLevelChart_source (nk j.1)) (a j.1) (ν j.2) (hν j.2) (ha j.1)
   have hTzero (j : ι × Bool) : Disjoint (range fun q : Sphere 2 => T j (q, 0)) V := by
-    simpa only [T, SpatialNeck.signedLevelChart_apply, mul_zero, add_zero] using (hVavoid j.1).symm
+    simpa only [T, DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.signedLevelChart_apply, mul_zero, add_zero] using (hVavoid j.1).symm
   have hTpos (j : ι × Bool) (hj : j ∈ J) : T j '' (univ ×ˢ Ioo (0 : ℝ) (1 / 2)) ⊆ V := by
-    rw [show T j = (nk j.1).signedLevelChart (a j.1) (ν j.2) (hν j.2) from rfl,
-      SpatialNeck.signedLevelChart_image]
+    rw [show T j = (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.signedLevelChart (nk j.1)) (a j.1) (ν j.2) (hν j.2) from rfl,
+      DifferentialGeometry.Geometry.Neck.SpatialNeck.signedLevelChart_image]
     exact hcomponent eps (heps.trans (min_le_left _ _)) M g ι p nk a ha hdis
       j.1 (ν j.2) A x (hν j.2) (hA j.1) hVlow (Finset.mem_filter.mp hj).2
   have hTK (j : ι × Bool) : T j '' (univ ×ˢ Icc (0 : ℝ) (1 / 8)) ⊆ K := by
-    rw [show T j = (nk j.1).signedLevelChart (a j.1) (ν j.2) (hν j.2) from rfl,
-      SpatialNeck.signedLevelChart_image]
+    rw [show T j = (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.signedLevelChart (nk j.1)) (a j.1) (ν j.2) (hν j.2) from rfl,
+      DifferentialGeometry.Geometry.Neck.SpatialNeck.signedLevelChart_image]
     rintro z ⟨w, hw, rfl⟩
     apply mem_iUnion.mpr
     refine ⟨j.1, w, ⟨mem_univ _, ?_, ?_⟩, rfl⟩ <;>
@@ -192,12 +194,12 @@ private theorem exists_spatial_neck_complement_retraction_tolerance :
         (ha i.1) (ha j.1) (hν i.2) (hν j.2) (hA i.1) (hA j.1) (hdis hindex)
         V isPreconnected_connectedComponentIn hVlow hVboth
         (Finset.mem_filter.mp hi).2 (Finset.mem_filter.mp hj).2
-      have heq (k : ι × Bool) := (nk k.1).signedLevelChart_image (a k.1) (ν k.2) (hν k.2)
+      have heq (k : ι × Bool) := (DifferentialGeometry.Geometry.Neck.SpatialNeck.signedLevelChart_image (nk k.1)) (a k.1) (ν k.2) (hν k.2)
         (Icc (0 : ℝ) (1 / 8))
       have hTsmall : Disjoint (T i '' (univ ×ˢ Icc (0 : ℝ) (1 / 8)))
           (T j '' (univ ×ˢ Icc (0 : ℝ) (1 / 8))) := by
-        change Disjoint ((nk i.1).signedLevelChart _ _ _ '' _)
-          ((nk j.1).signedLevelChart _ _ _ '' _)
+        change Disjoint ((DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.signedLevelChart (nk i.1)) _ _ _ '' _)
+          ((DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.signedLevelChart (nk j.1)) _ _ _ '' _)
         rw [heq i, heq j]
         exact hsmall
       exact hTsmall.mono inter_subset_right inter_subset_right
@@ -242,13 +244,13 @@ private theorem exists_spatial_neck_complement_retraction_tolerance :
       Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa only [hb] using hgerm⟩
     apply hfwavoid
     refine mem_iUnion₂.mpr ⟨(j, b), hjJ, ?_⟩
-    rw [show T (j, b) = (nk j).signedLevelChart (a j) (ν b) (hν b) from rfl,
-      SpatialNeck.signedLevelChart_image]
+    rw [show T (j, b) = (DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck.signedLevelChart (nk j)) (a j) (ν b) (hν b) from rfl,
+      DifferentialGeometry.Geometry.Neck.SpatialNeck.signedLevelChart_image]
     simpa only [hb, add_sub_cancel, heq, mem_Ioo] using hpoint
   · exact isCompact_iUnion (fun i => (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
       ((nk i).map.contMDiffOn_toFun.continuousOn.mono (hsource4 i)))
 
-theorem exists_finite_disjoint_spatial_neck_barriers_tolerance :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finite_disjoint_spatial_neck_barriers_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]

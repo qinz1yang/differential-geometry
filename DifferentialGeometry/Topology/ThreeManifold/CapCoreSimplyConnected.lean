@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Homeomorph.Quotient
 public import DifferentialGeometry.Geometry.Neck.CapRegionStructure
+public import DifferentialGeometry.Geometry.Neck.ScalarSeparation
 public import DifferentialGeometry.Topology.Manifold.InverseFunction
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SphereBoundarySimplyConnected
@@ -14,6 +15,9 @@ noncomputable section
 
 open Set Topology
 open scoped Manifold ContDiff
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -42,7 +46,7 @@ private theorem ProjectivePresentation.nonempty_realProjectiveThree_homeomorph
     (realProjectiveSpaceQuotientMap_eq_iff (x := x) (y := y)).trans (pr.fibers x y).symm
   exact ⟨(hq.homeomorph.symm.trans (Homeomorph.Quotient.congrRight hker)).trans hf.homeomorph⟩
 
-theorem ProjectivePresentation.not_simplyConnectedSpace_ball_complement
+theorem _root_.DifferentialGeometry.Geometry.Neck.ProjectivePresentation.not_simplyConnectedSpace_ball_complement
     (pr : ProjectivePresentation Z)
     (ball : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace Z ∞)
     (hball : Metric.closedBall (0 : ThreeSpace) 2 ⊆ ball.source) :
@@ -101,7 +105,7 @@ theorem exists_ball_of_simplyConnected_capCore [SimplyConnectedSpace M] {K : Set
   | projective Z pr b hb F hF hK =>
     have hb1 : Metric.closedBall (0 : ThreeSpace) 1 ⊆ b.source :=
       (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)).trans hb
-    exact (pr.not_simplyConnectedSpace_ball_complement b hb
+    exact ((DifferentialGeometry.Geometry.Neck.ProjectivePresentation.not_simplyConnectedSpace_ball_complement pr) b hb
       (DifferentialGeometry.Topology.Manifold.simplyConnectedSpace_ball_complement_of_closed_image
         b F hb1 hF
         (CapCore.isCompact_carrier (CapCore.projective Z pr b hb F hF rfl)).isClosed)).elim
@@ -115,7 +119,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
-theorem CapCore.exists_ball_of_componentwiseSimplyConnected
+theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.exists_ball_of_componentwiseSimplyConnected
     (hsc : ∀ x : M, SimplyConnectedSpace (connectedComponent x))
     {K : Set M} (cap : CapCore K) :
     ∃ F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞,

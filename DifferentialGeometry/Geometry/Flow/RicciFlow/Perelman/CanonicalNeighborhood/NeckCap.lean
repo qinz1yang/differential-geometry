@@ -10,6 +10,9 @@ import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 section
 
@@ -30,7 +33,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {e : SphereTwo → M}
 
-def CompactDomain.ofSphereSides
+def _root_.DifferentialGeometry.Geometry.Neck.CompactDomain.ofSphereSides
     {A : Set M}
     (he : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e)
     (d : SphereSides A) (hA : Set.range e = A) : CompactDomain M where
@@ -78,11 +81,11 @@ def CompactDomain.ofSphereSides
       rw [neg_nonpos]
       exact c.mem_closure_iff_coordinate_nonneg hyneighborhood
 
-@[simp] theorem CompactDomain.ofSphereSides_carrier
+@[simp] theorem _root_.DifferentialGeometry.Geometry.Neck.CompactDomain.ofSphereSides_carrier
     {A : Set M}
     (he : Manifold.IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ e)
     (d : SphereSides A) (hA : Set.range e = A) :
-    (CompactDomain.ofSphereSides he d hA).carrier = closure d.compactSide := rfl
+    (DifferentialGeometry.Geometry.Neck.CompactDomain.ofSphereSides he d hA).carrier = closure d.compactSide := rfl
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -118,7 +121,7 @@ namespace StrongNeck
 def compactSideDomain (nk : StrongNeck S eps v t)
     (ψ : Diffeomorph ThreeSpaceModel ThreeSpaceModel M ThreeSpace ∞) (c : AxialInterval eps⁻¹) :
     CompactDomain M :=
-  CompactDomain.ofSphereSides
+  DifferentialGeometry.Geometry.Neck.CompactDomain.ofSphereSides
     (isSmoothEmbedding_bicollarSliceMap nk.bicollar nk.bicollar_isSmoothEmbedding c)
     (nk.bicollarSides ψ c) (range_bicollarSliceMap nk.bicollar c)
 
@@ -318,13 +321,13 @@ theorem nonempty_capCore_compactSide (nk : StrongNeck S eps v t)
       d'.isOpen_compactSide d'.isOpen_endSide d'.isConnected_compactSide
       d'.isConnected_endSide d'.disjoint hunion d'.isCompact_closure_compactSide
       d'.not_isCompact_closure_endSide).1.symm
-  have hcore : F '' Metric.closedBall (0 : ThreeSpace) 1 =
+  have hcore : F '' _root_.Metric.closedBall (0 : ThreeSpace) 1 =
       ψ '' closure (nk.bicollarSides ψ c).compactSide := by
     rw [← hfill, hside]
     exact (ψ.toHomeomorph.image_closure _).symm
   let G : Diffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace M ∞ := F.trans ψ.symm
   refine ⟨CapCore.ball G.toPartialDiffeomorph (subset_univ _) ?_⟩
-  change (ψ.symm ∘ F) '' Metric.closedBall (0 : ThreeSpace) 1 = _
+  change (ψ.symm ∘ F) '' _root_.Metric.closedBall (0 : ThreeSpace) 1 = _
   rw [image_comp, hcore]
   exact ψ.toHomeomorph.symm_image_image _
 

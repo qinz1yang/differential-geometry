@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Neck.CapSeparation
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 noncomputable section
 open DifferentialGeometry.CheegerGromovCompactness
@@ -19,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {p : M} {eps : ℝ}
 
-theorem SpatialNeck.set_subset_image_slab_of_intersects_unit_slab
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.set_subset_image_slab_of_intersects_unit_slab
     (nk : SpatialNeck g eps p) {K : Set M} {q C D : ℝ}
     (hq : 0 < q) (hC : 0 < C) (hD : 0 ≤ D)
     (heps : 4323 * eps ≤ 1 / 2)
@@ -89,7 +91,7 @@ theorem SpatialNeck.set_subset_image_slab_of_intersects_unit_slab
   apply (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
   linarith only
 
-theorem SpatialNeck.disjoint_unit_slab_of_frontier_neck_of_subset
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab_of_frontier_neck_of_subset
     (cut : SpatialNeck g eps p) {epsb : ℝ} {pb : M}
     (boundary : SpatialNeck g epsb pb) (hb : epsb ≤ 1 / 1000)
     {s : ℝ} (hs : s ∈ Ioo (-epsb⁻¹) epsb⁻¹)
@@ -107,7 +109,7 @@ theorem SpatialNeck.disjoint_unit_slab_of_frontier_neck_of_subset
   apply disjoint_iff_inter_eq_empty.mpr
   apply Set.eq_empty_iff_forall_notMem.mpr
   intro x hx
-  obtain ⟨hQ, hcapture⟩ := cut.set_subset_image_slab_of_intersects_unit_slab
+  obtain ⟨hQ, hcapture⟩ := (DifferentialGeometry.Geometry.Neck.SpatialNeck.set_subset_image_slab_of_intersects_unit_slab cut)
     hq hC hD heps hscalar hdiam ⟨x, hx⟩ hfit
   have htarget : K ⊆ cut.cylindricalChart.target := by
     apply hcapture.trans
@@ -127,7 +129,7 @@ theorem SpatialNeck.disjoint_unit_slab_of_frontier_neck_of_subset
   exact Set.not_nonempty_empty (hempty ▸ hinterior)
 
 omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-theorem exists_neck_cap_separation_tolerance_of_subset
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_cap_separation_tolerance_of_subset
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -159,10 +161,10 @@ theorem exists_neck_cap_separation_tolerance_of_subset
   have hsmall : 23040 * C * eps < c := by
     have hh := (le_div_iff₀ (by positivity : 0 < 46080 * C)).mp hepsc
     nlinarith
-  exact cut.disjoint_unit_slab_of_frontier_neck_of_subset boundary hb hs hLK hL hLi hfront
+  exact (DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab_of_frontier_neck_of_subset cut) boundary hb hs hLK hL hLi hfront
     hq hC hD (by linarith) hscalar hboundary hdiam hfit hsmall
 
-theorem SpatialNeck.disjoint_unit_slab_of_frontier_neck
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab_of_frontier_neck
     (cut : SpatialNeck g eps p) {epsb : ℝ} {pb : M}
     (boundary : SpatialNeck g epsb pb) (hb : epsb ≤ 1 / 1000)
     {s : ℝ} (hs : s ∈ Ioo (-epsb⁻¹) epsb⁻¹)
@@ -177,11 +179,11 @@ theorem SpatialNeck.disjoint_unit_slab_of_frontier_neck
     (hfit : 2 * (15 + Real.sqrt (2 * C) * D) < eps⁻¹)
     (hsmall : 23040 * C * eps < c) :
     Disjoint K (cut.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
-  exact cut.disjoint_unit_slab_of_frontier_neck_of_subset boundary hb hs Subset.rfl hK hinterior hfront
+  exact (DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab_of_frontier_neck_of_subset cut) boundary hb hs Subset.rfl hK hinterior hfront
     hq hC hD heps hscalar hboundary hdiam hfit hsmall
 
 omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-theorem exists_neck_cap_separation_tolerance
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_cap_separation_tolerance
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -203,7 +205,7 @@ theorem exists_neck_cap_separation_tolerance
   exact hsep M g eps epsb p pb heps cut boundary hb s hs K K Subset.rfl hK hKi hfront q hq
     hscalar hboundary hdiam
 
-theorem SpatialNeck.disjoint_unit_slab_of_ricci_lower_bound
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab_of_ricci_lower_bound
     (nk : SpatialNeck g eps p) {K : Set M} {q C D κ : ℝ} {z : M}
     (hq : 0 < q) (hC : 0 < C) (hD : 0 ≤ D)
     (heps : 4323 * eps ≤ 1 / 2)
@@ -218,7 +220,7 @@ theorem SpatialNeck.disjoint_unit_slab_of_ricci_lower_bound
   apply Set.disjoint_iff_inter_eq_empty.mpr
   apply Set.eq_empty_iff_forall_notMem.mpr
   intro x hx
-  obtain ⟨hQ, hcapture⟩ := nk.set_subset_image_slab_of_intersects_unit_slab hq hC hD
+  obtain ⟨hQ, hcapture⟩ := (DifferentialGeometry.Geometry.Neck.SpatialNeck.set_subset_image_slab_of_intersects_unit_slab nk) hq hC hD
     heps hscalar hdiam ⟨x, hx⟩ hfit
   have hzwindow : z ∈ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
     apply image_mono _ (hcapture hz)
@@ -229,7 +231,7 @@ theorem SpatialNeck.disjoint_unit_slab_of_ricci_lower_bound
   have hstrict := mul_lt_mul_of_pos_right hκ hq
   nlinarith
 
-theorem exists_neck_separation_tolerance_of_ricci_lower_bound
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_separation_tolerance_of_ricci_lower_bound
     {C D κ : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hκ : 0 < κ) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -258,13 +260,13 @@ theorem exists_neck_separation_tolerance_of_ricci_lower_bound
   have hsmall : 11544 * C * eps < κ := by
     have hh := (le_div_iff₀ (by positivity : 0 < 23088 * C)).mp hepsc
     nlinarith
-  exact cut.disjoint_unit_slab_of_ricci_lower_bound hq hC hD (by linarith)
+  exact (DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab_of_ricci_lower_bound cut) hq hC hD (by linarith)
     hscalar hdiam hz hRic hfit hsmall
 
 section
 
 
-theorem SpatialNeck.disjoint_unit_slab_of_frontier_sectional_lower_bound
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab_of_frontier_sectional_lower_bound
     (cut : SpatialNeck g eps p)
     (f : Sphere 2 → M) (hf : IsSmoothEmbedding SphereModel ThreeSpaceModel ∞ f)
     {L K : Set M} (hLK : L ⊆ K) (hL : IsCompact L) (hinterior : (interior L).Nonempty)
@@ -286,7 +288,7 @@ theorem SpatialNeck.disjoint_unit_slab_of_frontier_sectional_lower_bound
   apply disjoint_iff_inter_eq_empty.mpr
   apply Set.eq_empty_iff_forall_notMem.mpr
   intro x hx
-  obtain ⟨hQ, hcapture⟩ := cut.set_subset_image_slab_of_intersects_unit_slab
+  obtain ⟨hQ, hcapture⟩ := (DifferentialGeometry.Geometry.Neck.SpatialNeck.set_subset_image_slab_of_intersects_unit_slab cut)
     hq hC hD heps hscalar hdiam ⟨x, hx⟩ hfit
   have htarget : K ⊆ cut.cylindricalChart.target := by
     apply hcapture.trans
@@ -305,7 +307,7 @@ theorem SpatialNeck.disjoint_unit_slab_of_frontier_sectional_lower_bound
   exact Set.not_nonempty_empty (hempty ▸ hinterior)
 
 omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] in
-theorem exists_neck_cap_separation_tolerance_of_frontier_sectional_lower_bound
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_cap_separation_tolerance_of_frontier_sectional_lower_bound
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -340,7 +342,7 @@ theorem exists_neck_cap_separation_tolerance_of_frontier_sectional_lower_bound
   have hsmall : 1440 * C * eps < c := by
     have hh := (le_div_iff₀ (by positivity : 0 < 2880 * C)).mp hepsc
     nlinarith
-  exact cut.disjoint_unit_slab_of_frontier_sectional_lower_bound f hf hLK hL hLi hfront
+  exact (DifferentialGeometry.Geometry.Neck.SpatialNeck.disjoint_unit_slab_of_frontier_sectional_lower_bound cut) f hf hLK hL hLi hfront
     hq hC hD (by linarith) hscalar hdiam hfit hsmall hsec
 
 end

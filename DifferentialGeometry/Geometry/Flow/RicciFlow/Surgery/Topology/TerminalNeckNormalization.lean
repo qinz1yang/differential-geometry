@@ -9,6 +9,9 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Normalized
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Topology.Manifold
 
 noncomputable section
 
@@ -75,7 +78,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem SpatialNeck.exists_terminal_neckBuffer_pullback_bound
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_terminal_neckBuffer_pullback_bound
     (G : P.IncomingSlab a s) {eps δ t : ℝ} {x : G.terminalRegularOpen}
     (nk : SpatialNeck (G.flow.base.metric t) eps x.val) (hfit : δ⁻¹ + 1 ≤ eps⁻¹)
     (hregular : ∀ z : neckBuffer δ, nk.map z.val ∈ G.terminalRegularRegion) :
@@ -132,7 +135,7 @@ theorem StrongNeck.exists_terminal_neckBuffer_pullback_bound
               (((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).restrictOpen V) Φ))
           (Surgery.Topology.roundCylinderMetric.restrictOpen (neckBuffer δ))
           (Surgery.Topology.roundCylinderMetric.restrictOpen (neckBuffer δ)) z ≤ eps := by
-  exact nk.toSpatialNeck.exists_terminal_neckBuffer_pullback_bound G hfit hregular
+  exact DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_terminal_neckBuffer_pullback_bound G nk.toSpatialNeck hfit hregular
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -250,7 +253,7 @@ private theorem scalar_difference_tendsto_zero
     (x : ℕ → G.terminalRegularOpen) (hx : ∀ᶠ n in atTop, x n ∈ K) :
     Tendsto (fun n => metricScalarAt L.metric (x n) - G.flow.scalar (τ n) (x n).val)
       atTop (𝓝 0) := by
-  apply Metric.tendsto_nhds.mpr
+  apply _root_.Metric.tendsto_nhds.mpr
   intro eta heta
   filter_upwards [hx, hτ.eventually (L.eventually_scalar_close_on_compact hK heta)] with n hn hc
   rw [Real.dist_eq, sub_zero, abs_sub_comm]
@@ -259,7 +262,7 @@ private theorem scalar_difference_tendsto_zero
 private theorem center_mem_compact
     {τ : ℕ → ℝ} (x : ℕ → G.terminalRegularOpen)
     {eps δ : ℝ} (hδ : 0 < δ)
-    (neck : ∀ n, Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck (G.flow.base.metric (τ n)) eps (x n).val)
+    (neck : ∀ n, SpatialNeck (G.flow.base.metric (τ n)) eps (x n).val)
     {K : Set G.terminalRegularOpen}
     (hcapture : ∀ᶠ n in atTop, ∀ z ∈ neckClosedTest δ,
       (neck n).map z.1 ∈ Subtype.val '' K) :
@@ -280,7 +283,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks
     (x : ℕ → G.terminalRegularOpen) (hx : ∀ n, 0 < metricScalarAt L.metric (x n))
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck (G.flow.base.metric (τ n)) eps (x n).1)
+    (neck : ∀ n, SpatialNeck (G.flow.base.metric (τ n)) eps (x n).1)
     (hregular : ∀ n, ∀ z : neckBuffer δ,
       (neck n).map z.1 ∈ G.terminalRegularRegion)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
@@ -293,8 +296,8 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks
       N.center = x n ∧ N.sphereMark = (neck n).center ∧
         ∀ z, (N.chart z).1 = (neck n).map z.1 := by
   classical
-  have hcharts := fun n => (neck n).exists_terminal_neckBuffer_pullback_bound
-    G hfit (hregular n)
+  have hcharts := fun n => DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_terminal_neckBuffer_pullback_bound
+    G (neck n) hfit (hregular n)
   choose V Φ hmap hsource using hcharts
   let gC := Surgery.Topology.roundCylinderMetric.restrictOpen (neckBuffer δ)
   let gSource := fun n => Diffeomorph.pullbackMetricCross
@@ -405,7 +408,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_spatialNecks
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck (G.flow.base.metric (τ n)) eps x.1)
+    (neck : ∀ n, SpatialNeck (G.flow.base.metric (τ n)) eps x.1)
     (hregular : ∀ n, ∀ z : neckBuffer δ,
       (neck n).map z.1 ∈ G.terminalRegularRegion)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
@@ -452,7 +455,7 @@ private theorem TerminalLimitMetric.eventually_normalizedNeck_of_spatialNecks_of
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck
+    (neck : ∀ n, SpatialNeck
       (G.flow.base.metric (τ n)) eps x.1) :
     ∀ᶠ n in atTop, ∃ N : NormalizedNeck L.metric δ k,
       N.center = x ∧ N.sphereMark = (neck n).center ∧
@@ -517,7 +520,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_spatialNecks_of_scalar_
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck
+    (neck : ∀ n, SpatialNeck
       (G.flow.base.metric (τ n)) eps x.1) :
     ∀ᶠ n in atTop, ∃ N : NormalizedNeck L.metric δ k,
       N.center = x ∧ N.sphereMark = (neck n).center ∧
@@ -579,7 +582,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_moving_spatialNecks_of_
     (x : ℕ → P.Carrier)
     {eps δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hepsδ : eps < δ)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) (k : ℕ) (hk : k ≤ ⌈eps⁻¹⌉₊)
-    (neck : ∀ n, Perelman.CanonicalNeighborhood.FiniteHorn.SpatialNeck (G.flow.base.metric (τ n)) eps (x n))
+    (neck : ∀ n, SpatialNeck (G.flow.base.metric (τ n)) eps (x n))
     {qmin qmax : ℝ} (hqmin : 0 < qmin)
     (hrange : ∀ᶠ n in atTop,
       qmin ≤ G.flow.scalar (τ n) (x n) ∧ G.flow.scalar (τ n) (x n) ≤ qmax) :

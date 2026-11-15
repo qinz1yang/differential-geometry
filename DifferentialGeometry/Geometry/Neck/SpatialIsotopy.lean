@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Neck.FiniteSelection
 public import DifferentialGeometry.Topology.Manifold.GraphIsotopy
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 set_option autoImplicit false
 noncomputable section
@@ -158,7 +160,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem SpatialNeck.continuous_center_sphere
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p) :
     Continuous (fun q : Sphere 2 => nk.map (q, 0)) := by
@@ -188,8 +190,8 @@ theorem exists_spatial_neck_center_homotopy_tolerance :
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
           ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
             (⟨fun q => nk₀.map (η q, 0),
-              nk₀.continuous_center_sphere.comp η.continuous⟩ : C(Sphere 2, M)).Homotopic
-                ⟨fun q => nk₁.map (q, 0), nk₁.continuous_center_sphere⟩ := by
+              (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere nk₀).comp η.continuous⟩ : C(Sphere 2, M)).Homotopic
+                ⟨fun q => nk₁.map (q, 0), (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere nk₁)⟩ := by
   obtain ⟨eta, heta, hisotopy⟩ := exists_spatial_neck_center_isotopy_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g p₀ p₁ nk₀ nk₁ hmeet
@@ -211,7 +213,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem SpatialNeck.center_mem_buffer
+private theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.center_mem_buffer
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (q : Sphere 2) :
@@ -243,15 +245,15 @@ theorem exists_spatial_neck_centers_homotopic_in_region :
           ∀ a b : C, ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
             ∃ H : ContinuousMap.Homotopy
               (⟨fun q => (neck a a.property).map (η q, 0),
-                (neck a a.property).continuous_center_sphere.comp η.continuous⟩ : C(Sphere 2, M))
+                (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere (neck a a.property)).comp η.continuous⟩ : C(Sphere 2, M))
               ⟨fun q => (neck b b.property).map (q, 0),
-                (neck b b.property).continuous_center_sphere⟩,
+                (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere (neck b b.property))⟩,
               ∀ x, H x ∈ U := by
   obtain ⟨eta, heta, hiso⟩ := exists_spatial_neck_center_isotopy_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g C U hC neck hbuffer a b
   let f (p : C) : C(Sphere 2, M) :=
-    ⟨fun q => (neck p p.property).map (q, 0), (neck p p.property).continuous_center_sphere⟩
+    ⟨fun q => (neck p p.property).map (q, 0), (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere (neck p p.property))⟩
   have hstep (a b : C)
       (hinter : ((neck a a.property).map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
         (neck b b.property).map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty) :
@@ -276,7 +278,7 @@ theorem exists_spatial_neck_centers_homotopic_in_region :
     induction k with
     | zero =>
       exact ⟨Diffeomorph.refl SphereModel (Sphere 2) ∞, ContinuousMap.Homotopy.refl (f (p 0)),
-        fun x => hbuffer (p 0) (p 0).property ((neck (p 0) (p 0).property).center_mem_buffer x.2)⟩
+        fun x => hbuffer (p 0) (p 0).property ((DifferentialGeometry.Geometry.Neck.SpatialNeck.center_mem_buffer (neck (p 0) (p 0).property)) x.2)⟩
     | succ k ih =>
       obtain ⟨η, H, hH⟩ := ih (by omega)
       let j : Fin n := ⟨k, by omega⟩
@@ -305,10 +307,10 @@ theorem exists_spatial_neck_centers_homotopic_of_preconnected :
           ∀ (neck : ∀ p ∈ C, SpatialNeck g eps p) (a b : C),
           ∃ η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2,
             (⟨fun q => (neck a a.property).map (η q, 0),
-              (neck a a.property).continuous_center_sphere.comp η.continuous⟩ :
+              (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere (neck a a.property)).comp η.continuous⟩ :
                 C(Sphere 2, M)).Homotopic
                 ⟨fun q => (neck b b.property).map (q, 0),
-                  (neck b b.property).continuous_center_sphere⟩ := by
+                  (DifferentialGeometry.Geometry.Neck.SpatialNeck.continuous_center_sphere (neck b b.property))⟩ := by
   obtain ⟨eta, heta, hhom⟩ := exists_spatial_neck_centers_homotopic_in_region.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g C hC neck a b

@@ -8,6 +8,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.FiniteFrontierEnd
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 set_option autoImplicit false
 noncomputable section
@@ -28,7 +30,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
 
-private theorem CapCore.exists_extension_of_spatial_neck_frontier
+private theorem _root_.DifferentialGeometry.Geometry.Neck.CapCore.exists_extension_of_spatial_neck_frontier
     {W : Set M} (cap : CapCore W)
     {x : M} (old : SpatialNeck g eps x) (a : ℝ) (ha : |a| ≤ 4)
     (hfront : frontier W = range (fun q : Sphere 2 => old.map (q, a)))
@@ -114,7 +116,7 @@ private theorem CapCore.exists_extension_of_spatial_neck_frontier
   · obtain ⟨i, _⟩ := hr
     exact PEmpty.elim i
 
-private structure CapNeckRegion where
+private structure _root_.DifferentialGeometry.Geometry.Neck.CapNeckRegion where
   region : Set M
   cap : CapCore region
   point : M
@@ -123,7 +125,7 @@ private structure CapNeckRegion where
   level_bound : |level| ≤ 4
   frontier_eq : frontier region = range (fun q : Sphere 2 => neck.map (q, level))
 
-theorem exists_spatial_neck_cap_frontier_non_neck_tolerance :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_spatial_neck_cap_frontier_non_neck_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M]
@@ -161,7 +163,7 @@ theorem exists_spatial_neck_cap_frontier_non_neck_tolerance :
         ∃ (p : M) (nk : SpatialNeck g eps p),
           nk.map '' (univ ×ˢ Icc (1 : ℝ) 2) ⊆ U.val.region \ T.val.region := by
     obtain ⟨V, p, nk, A, hcap, hsub, hregular, hfrontier, _, _, _, _, _, _, hband, _⟩ :=
-      T.val.cap.exists_extension_of_spatial_neck_frontier T.val.neck
+      (DifferentialGeometry.Geometry.Neck.CapCore.exists_extension_of_spatial_neck_frontier T.val.cap) T.val.neck
         T.val.level T.val.level_bound T.val.frontier_eq heps₁ heps₂ (hneck T.val T.property)
     let U : CapNeckRegion (g := g) (eps := eps) :=
       ⟨V, hcap.some, p, nk, 3, by norm_num, hfrontier⟩

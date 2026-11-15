@@ -8,6 +8,9 @@ public import DifferentialGeometry.Geometry.Neck.SpatialCapConnectedInterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.QuarterBandPacking
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 noncomputable section
 
@@ -24,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
   {eps epsc t : ℝ} {p : M} {U W : Set M}
 
-theorem SpatialNeck.quarter_band_subset_cap_core_sdiff_of_outward_graph
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.quarter_band_subset_cap_core_sdiff_of_outward_graph
     (nk : SpatialNeck (S.base.metric t) eps p) (heps : eps ≤ 1 / 8646)
     (cap : LocalCap S epsc p t U)
     (hdepth : ∀ z ∈ cap.tube,
@@ -34,7 +37,7 @@ theorem SpatialNeck.quarter_band_subset_cap_core_sdiff_of_outward_graph
     (hfront : frontier W = range (fun q : Sphere 2 => nk.map (q, f q)))
     (hout : ∃ r > 0, ∀ a, 0 < a → a < r → nk.map (nk.center, a) ∉ W) :
     nk.map '' (univ ×ˢ Icc (1 / 8 : ℝ) (3 / 8)) ⊆ interior cap.core.carrier \ W := by
-  have hcap := nk.image_slab_subset_cap_core_of_center_in_slab heps nk.center
+  have hcap := (DifferentialGeometry.Geometry.Neck.SpatialNeck.image_slab_subset_cap_core_of_center_in_slab nk) heps nk.center
     (by norm_num : |(0 : ℝ)| ≤ 4) nk.center_eq cap hdepth
   have hlen : (1 : ℝ) < eps⁻¹ :=
     (one_lt_inv₀ nk.eps_pos).mpr (by linarith [nk.eps_small])
@@ -106,7 +109,7 @@ theorem not_exists_monotone_singleton_cap_resets_in_compact
     (hout : ∀ n, ∃ r > 0, ∀ a, 0 < a → a < r → (neck n).map ((neck n).center, a) ∉ W n)
     (habsorbed : ∀ n, (cap n).core.carrier ⊆ W (n + 1))
     (hquarter : ∀ n, (neck n).map ((neck n).center, 1 / 4) ∈ K) : False := by
-  have hband (n : ℕ) := (neck n).quarter_band_subset_cap_core_sdiff_of_outward_graph
+  have hband (n : ℕ) := (DifferentialGeometry.Geometry.Neck.SpatialNeck.quarter_band_subset_cap_core_sdiff_of_outward_graph (neck n))
     (by linarith) (cap n) (hdepth n) (f n) (hf n) (hsmall n) (hzero n)
     (hclosed n) (hfront n) (hout n)
   apply Geometry.Neck.not_exists_monotone_fresh_neck_quarter_bands_in_compact
@@ -203,7 +206,7 @@ theorem not_exists_monotone_anchored_singleton_cap_resets
     calc
       S.scalar t (p n) = C2 * (C2⁻¹ * S.scalar t (p n)) := by field_simp
       _ ≤ C2 * S.scalar t anchor := mul_le_mul_of_nonneg_left hb hC2.le
-  have hband (n : ℕ) := (neck n).quarter_band_subset_cap_core_sdiff_of_outward_graph
+  have hband (n : ℕ) := (DifferentialGeometry.Geometry.Neck.SpatialNeck.quarter_band_subset_cap_core_sdiff_of_outward_graph (neck n))
     (by linarith) (cap n) (hdepth n) (f n) (hf n) (hsmall n) (hzero n)
     (hclosed n) (hfront n) (hout n)
   apply Geometry.Neck.not_exists_monotone_fresh_neck_quarter_bands_on_scalar_sublevels
@@ -325,7 +328,7 @@ theorem CanonicalWitness.exists_singleton_cap_reset_with_capCore
       q (by constructor <;> linarith : 1 / 2 + a ∈ Icc (0 : ℝ) 1)).mp h
     linarith
   · intro x hx
-    have hh := oldneck.quarter_band_subset_cap_core_sdiff_of_outward_graph hbeta cap hdepth
+    have hh := (DifferentialGeometry.Geometry.Neck.SpatialNeck.quarter_band_subset_cap_core_sdiff_of_outward_graph oldneck) hbeta cap hdepth
       graph hgraph hsmall hzero hclosed hfront hout hx
     exact ⟨hV ▸ Or.inl (interior_subset hh.1), hh.2⟩
 

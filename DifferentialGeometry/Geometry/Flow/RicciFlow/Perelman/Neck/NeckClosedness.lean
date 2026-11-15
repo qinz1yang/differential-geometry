@@ -20,6 +20,8 @@ namespace SpatialNeck
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 universe u
 
@@ -46,7 +48,7 @@ private theorem endpoint_midpoint_bounds {r rho : ℝ} (hr : 0 < r) (hrho : r < 
   · linarith only [hr, hrho]
   · linarith only [hrho]
 
-theorem nonempty_of_pointed_limit_blowup
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.nonempty_of_pointed_limit_blowup
     (C : MetricConvergenceData F)
     (hcanonical : ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
     {alpha : ℝ} (halpha : 0 < alpha) (halphaSmall : alpha < 1 / 11)

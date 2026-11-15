@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 set_option autoImplicit false
 
@@ -27,7 +29,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps eta : ℝ} {x v : M} {U : Set M}
 
 omit [SigmaCompactSpace M] in
-theorem SpatialLocalCap.exists_collar_push (L : SpatialLocalCap g eps x U)
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.exists_collar_push (L : SpatialLocalCap g eps x U)
     (nk : SpatialNeck g eta v) (hnk : ∀ z, L.tubeMap z = nk.map z) (hwin : (4 : ℝ) < eta⁻¹) :
     ∃ Ψ : M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M, Ψ x = x ∧
       (∀ (θ : Sphere 2) (t : ℝ), t ∈ Icc (0 : ℝ) 1 → Ψ (nk.map (θ, t)) = nk.map (θ, t + 1)) ∧
@@ -146,7 +148,7 @@ theorem SpatialLocalCap.exists_collar_push (L : SpatialLocalCap g eps x U)
       exact hp
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private theorem shift_image_Icc_CXCC {nk : SpatialNeck g eta v} {v' : M} {eta' : ℝ}
+private theorem _root_.DifferentialGeometry.Geometry.Neck.shift_image_Icc_CXCC {nk : SpatialNeck g eta v} {v' : M} {eta' : ℝ}
     {nk' : SpatialNeck g eta' v'}
     (hnk' : ∀ (θ : Sphere 2) (t : ℝ), nk'.map (θ, t) = nk.map (θ, 1 + t))
     (a b : ℝ) :
@@ -164,7 +166,7 @@ private theorem shift_image_Icc_CXCC {nk : SpatialNeck g eta v} {v' : M} {eta' :
     ring
 
 omit [SigmaCompactSpace M] in
-theorem SpatialLocalCap.exists_collar_extension (L : SpatialLocalCap g eps x U)
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.exists_collar_extension (L : SpatialLocalCap g eps x U)
     (hUc : IsCompact U) (nk : SpatialNeck g eta v) (hnk : ∀ z, L.tubeMap z = nk.map z)
     {eta' : ℝ} (heta : 13000 * eta ≤ eta') (heta' : eta' < 1 / 11) :
     ∃ Ψ : M ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M, Ψ x = x ∧ U ⊆ Ψ '' U ∧
@@ -177,7 +179,7 @@ theorem SpatialLocalCap.exists_collar_extension (L : SpatialLocalCap g eps x U)
   have hwin : (4 : ℝ) < eta⁻¹ := by
     rw [lt_inv_comm₀ (by norm_num) hη]
     linarith
-  obtain ⟨Ψ, hΨx, hΨt, hUsub, hΨU⟩ := L.exists_collar_push nk hnk hwin
+  obtain ⟨Ψ, hΨx, hΨt, hUsub, hΨU⟩ := (DifferentialGeometry.Geometry.Neck.SpatialLocalCap.exists_collar_push L) nk hnk hwin
   obtain ⟨nk', -, hmap'⟩ := nk.exists_at_coordinate_of_tolerance heta' heta nk.center
     (a := 1) (by rw [abs_one, one_mul]; linarith)
   have hnk' : ∀ (θ : Sphere 2) (t : ℝ), nk'.map (θ, t) = nk.map (θ, 1 + t) :=
@@ -212,7 +214,7 @@ theorem SpatialLocalCap.exists_collar_extension (L : SpatialLocalCap g eps x U)
         have := i.isLt
         have := j.isLt
         omega }
-  let L₀ := L.pushforward Ψ' (fun y _ => mem_univ y) hUc chain0
+  let L₀ := (DifferentialGeometry.Geometry.Neck.SpatialLocalCap.pushforward L) Ψ' (fun y _ => mem_univ y) hUc chain0
   have hL₀tube : L₀.tube = Ψ '' L.tube := rfl
   let L' : SpatialLocalCap g eta' x (Ψ '' U) :=
     { core := L₀.core

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 set_option autoImplicit false
 noncomputable section
@@ -23,7 +25,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
 omit [T2Space M] in
-theorem SpatialNeck.isCompact_image_slab
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.isCompact_image_slab
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (ha : -eps⁻¹ < a) (hb : b < eps⁻¹) :
     IsCompact (nk.map '' (univ ×ˢ Icc a b)) := by
@@ -33,7 +35,7 @@ theorem SpatialNeck.isCompact_image_slab
   exact nk.domain ⟨hy.1, ha.trans_le hy.2.1, hy.2.2.trans_lt hb⟩
 
 omit [T2Space M] in
-theorem SpatialNeck.isOpen_image_openSlab
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.isOpen_image_openSlab
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (ha : -eps⁻¹ ≤ a) (hb : b ≤ eps⁻¹) :
     IsOpen (nk.map '' (univ ×ˢ Ioo a b)) := by
@@ -42,7 +44,7 @@ theorem SpatialNeck.isOpen_image_openSlab
   intro y hy
   exact nk.domain ⟨hy.1, ha.trans_lt hy.2.1, hy.2.2.trans_le hb⟩
 
-theorem SpatialNeck.frontier_image_slab
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.frontier_image_slab
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (ha : -eps⁻¹ < a) (hb : b < eps⁻¹) (hab : a ≤ b) :
     frontier (nk.map '' (univ ×ˢ Icc a b)) = nk.map '' (univ ×ˢ ({a, b} : Set ℝ)) := by
@@ -50,7 +52,7 @@ theorem SpatialNeck.frontier_image_slab
     intro y hy
     exact nk.domain ⟨hy.1, ha.trans_le hy.2.1, hy.2.2.trans_lt hb⟩
   have h := nk.map.toOpenPartialHomeomorph.image_frontier_of_subset_source hsub
-    (isClosed_univ.prod isClosed_Icc) (nk.isCompact_image_slab ha hb).isClosed
+    (isClosed_univ.prod isClosed_Icc) ((DifferentialGeometry.Geometry.Neck.SpatialNeck.isCompact_image_slab nk) ha hb).isClosed
   rw [frontier_univ_prod_eq, frontier_Icc hab] at h
   exact h.symm
 
@@ -64,7 +66,7 @@ theorem StrongNeck.frontier_region {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNec
       (inv_lt_inv₀ (by norm_num : (0 : ℝ) < 1 / 11) nk.eps_pos).2 nk.eps_small
     norm_num at h
     linarith
-  exact nk.toSpatialNeck.frontier_image_slab (by linarith) h11 (by norm_num)
+  exact (DifferentialGeometry.Geometry.Neck.SpatialNeck.frontier_image_slab nk.toSpatialNeck) (by linarith) h11 (by norm_num)
 
 def StrongNeck.toLocalNeck {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t) :
     LocalNeck S eps x t nk.region where

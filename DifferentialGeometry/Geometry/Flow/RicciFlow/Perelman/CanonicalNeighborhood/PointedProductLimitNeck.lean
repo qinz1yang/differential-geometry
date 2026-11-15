@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
@@ -32,7 +34,7 @@ variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N] [T2Space N]
   [ConnectedSpace N] [SigmaCompactSpace N]
 
-theorem eventually_exists_localNeck_of_pointed_product_limit
+theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_exists_localNeck_of_pointed_product_limit
     (Phi : PointedRiemannianConvergenceMaps X L subseq) (C : MetricConvergenceData Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete L)
@@ -159,17 +161,17 @@ theorem eventually_exists_localNeck_of_pointed_product_limit
     rw [hmetric, ← hemetric]
     exact ((derivNorm_le_sup hA' hm _ _ _ (hpreA z hz)).trans_lt hfclose).le)
 
-theorem SpatialCanonicalWitness.exists_neck_of_scaleMetric {M : Type u} [TopologicalSpace M]
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists_neck_of_scaleMetric {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 c : ℝ} {x : M} (hc : 0 < c)
     (W : SpatialCanonicalWitness g eps C1 C2 x)
     (h : ∃ neck : SpatialLocalNeck (DifferentialGeometry.scaleMetric c hc g) eps x
-      (W.scaleMetric c hc).domain.carrier,
-      (W.scaleMetric c hc).alternative = SpatialCanonicalAlternative.neck neck) :
+      (DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.scaleMetric c hc W).domain.carrier,
+      (DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.scaleMetric c hc W).alternative = SpatialCanonicalAlternative.neck neck) :
     ∃ neck : SpatialLocalNeck g eps x W.domain.carrier,
       W.alternative = SpatialCanonicalAlternative.neck neck := by
   obtain ⟨n, hn⟩ := h
-  change W.alternative.scaleMetric c hc = _ at hn
+  change DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.scaleMetric c hc W.alternative = _ at hn
   cases halt : W.alternative with
   | neck data => exact ⟨data, rfl⟩
   | cap data deep =>
@@ -182,7 +184,7 @@ theorem SpatialCanonicalWitness.exists_neck_of_scaleMetric {M : Type u} [Topolog
     rw [halt] at hn
     cases hn
 
-theorem eventually_exists_localNeck_of_scaled_pointed_product_limit
+theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_exists_localNeck_of_scaled_pointed_product_limit
     (Phi : PointedRiemannianConvergenceMaps X L subseq) (C : MetricConvergenceData Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (hcomplete : MetricComplete L)
@@ -204,8 +206,8 @@ theorem eventually_exists_localNeck_of_scaled_pointed_product_limit
     Phi C hcanonical hcomplete h hdim e hemetric (A := A) hq] with k hk
   intro x hxA hqx epsc eps W hW heps
   rw [hX (subseq k)] at hk hxA hqx
-  exact W.exists_neck_of_scaleMetric (hc (subseq k))
-    (hk x hxA hqx (W.scaleMetric (c (subseq k)) (hc (subseq k)))
-      (hW.scaleMetric (c (subseq k)) (hc (subseq k))) heps)
+  exact DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.exists_neck_of_scaleMetric (hc (subseq k)) W
+    (hk x hxA hqx (DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.scaleMetric (c (subseq k)) (hc (subseq k)) W)
+      (DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.capTubeHasNeckChart.scaleMetric (c (subseq k)) (hc (subseq k)) hW) heps)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

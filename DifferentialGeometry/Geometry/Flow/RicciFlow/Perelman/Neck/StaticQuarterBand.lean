@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.Connected.Frontier
 public import DifferentialGeometry.Topology.GraphBand
 
 @[expose] public section
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.Manifold
 
 noncomputable section
 open Set Manifold
@@ -19,7 +21,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric ThreeSpaceModel M}
   {eps : ℝ} {p : M} {W : Set M}
 
-theorem SpatialNeck.quarter_band_subset_ball_sdiff_of_outward_graph
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.quarter_band_subset_ball_sdiff_of_outward_graph
     (nk : SpatialNeck g eps p) (heps : eps ≤ 1 / 8646)
     {V : Set M}
     (hball : riemannianBallOf g p (1000 / Real.sqrt (metricScalarAt g p)) ⊆ V)
@@ -28,7 +30,7 @@ theorem SpatialNeck.quarter_band_subset_ball_sdiff_of_outward_graph
     (hfront : frontier W = range (fun q : Sphere 2 => nk.map (q, f q)))
     (hout : ∃ r > 0, ∀ a, 0 < a → a < r → nk.map (nk.center, a) ∉ W) :
     nk.map '' (univ ×ˢ Icc (1 / 8 : ℝ) (3 / 8)) ⊆ V \ W := by
-  have hcap := nk.image_slab_subset_of_ball_subset heps nk.center
+  have hcap := (DifferentialGeometry.Geometry.Neck.SpatialNeck.image_slab_subset_of_ball_subset nk) heps nk.center
     (by norm_num) nk.center_eq hball
   have hlen : (1 : ℝ) < eps⁻¹ :=
     (one_lt_inv₀ nk.eps_pos).mpr (by linarith only [nk.eps_small])
