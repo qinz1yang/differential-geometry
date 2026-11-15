@@ -23,7 +23,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem sqrt_scalarAt_mul_le_three_of_rm_le {M : Type u} [TopologicalSpace M]
+theorem _root_.DifferentialGeometry.Geometry.Curvature.sqrt_scalarAt_mul_le_three_of_rm_le {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (x : M)
     {r : ℝ} (hcurv : r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1) :

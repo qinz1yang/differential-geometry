@@ -113,7 +113,7 @@ theorem exists_compact_canonical_neck_cap_cover_alternatives_tolerance :
             Nonempty (CapCore K) ∧ Nonempty (CapCore L) ∧ |level| ≤ 4 ∧
             frontier K = range (fun q : Sphere 2 => neck.map (q, level)) ∧
             L ∩ K = frontier K ∧ frontier L = frontier K ∧ K ∪ L = univ := by
-  obtain ⟨eta, heta, hcover⟩ := exists_compact_spatial_neck_cap_cover_alternatives_tolerance.{u}
+  obtain ⟨eta, heta, hcover⟩ := _root_.DifferentialGeometry.Geometry.Neck.exists_compact_spatial_neck_cap_cover_alternatives_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ _ _ D S C1 C2 t W hchart
   classical

@@ -33,7 +33,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-private theorem riemannOp_norm_le_of_rmNormSq_le
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.riemannOp_norm_le_of_rmNormSq_le
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
     (g : SmoothRiemannianMetric ThreeSpaceModel N) (z : N) {K : ℝ} (hK : 0 ≤ K)
@@ -87,7 +87,7 @@ private theorem windowed_metric_inner_sub_le
         (Real.sqrt_nonneg ((W.model.S.base.metric s).inner (y : W.model.M) w w))))
 
 omit [SigmaCompactSpace M] in
-theorem secLower_of_metricCovDerivClose
+theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_of_metricCovDerivClose
     {g ĝ : SmoothRiemannianMetric ThreeSpaceModel M} {U : Set M} {δ R K c c' L : ℝ}
     (hδ : 0 ≤ δ) (hc' : 0 ≤ c') (hL : 0 ≤ L)
     (hmetric : ∀ y ∈ U, ∀ u v : TangentSpace ThreeSpaceModel y,

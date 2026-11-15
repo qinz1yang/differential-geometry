@@ -11,7 +11,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 
@@ -102,4 +103,4 @@ theorem eventually_spatial_neck_on_limit_ray_of_source_necks
     halpha halphaSmall (fun n => gamma n t) (fun n => gamma n (ell n)) (g t)
     t.property.1 t.property.2 hcompact ht (hconv t) hblow ell hell hdist hbase hsourceNecks
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.CheegerGromovCompactness

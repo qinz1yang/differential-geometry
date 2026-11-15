@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Riemannian
 
 universe u uE uH
 
@@ -617,4 +617,4 @@ theorem local_metric_injectivity [I.Boundaryless] [NeZero (Module.finrank ℝ E)
 
 end LocalMetricInjectivity
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Riemannian

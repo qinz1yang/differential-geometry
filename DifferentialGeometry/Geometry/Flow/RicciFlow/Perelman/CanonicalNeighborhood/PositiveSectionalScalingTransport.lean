@@ -27,14 +27,14 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem secLower_iff_eigenvalue_lower_bound (g : SmoothRiemannianMetric ThreeSpaceModel M) (c : ℝ)
+theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_iff_eigenvalue_lower_bound (g : SmoothRiemannianMetric ThreeSpaceModel M) (c : ℝ)
     (U : Set M) :
     SecLower g c U ↔ ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel) g y
       (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := M) g y) :=
   secLower_iff_le_leastCurvatureOperatorEigenvalueAt g (by simp [ThreeSpace]) c U
 
 omit [SigmaCompactSpace M] in
-theorem secLower_iff_scaled_eigenvalue_lower_bound {a c : ℝ} (ha : 0 < a)
+theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_iff_scaled_eigenvalue_lower_bound {a c : ℝ} (ha : 0 < a)
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (U : Set M) :
     SecLower (scaleMetric (I := ThreeSpaceModel) a ha g) c U ↔
       ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel)
@@ -45,7 +45,7 @@ theorem secLower_iff_scaled_eigenvalue_lower_bound {a c : ℝ} (ha : 0 < a)
     (by simp [ThreeSpace]) c U
 
 omit [SigmaCompactSpace M] in
-theorem secLower_of_scaled_eigenvalue_lower_bound {a c : ℝ} (ha : 0 < a)
+theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_of_scaled_eigenvalue_lower_bound {a c : ℝ} (ha : 0 < a)
     (g : SmoothRiemannianMetric ThreeSpaceModel M) {U : Set M}
     (h : ∀ y ∈ U, c ≤ leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel)
       (scaleMetric (I := ThreeSpaceModel) a ha g) y
@@ -72,7 +72,7 @@ theorem canonicalAlternative_transport_positive_of_scaled_eigenvalue_lower_bound
 
 end ScaledEigenvalue
 
-theorem secLower_scaleMetric_roundMetricSphereThree {a : ℝ} (ha : 0 < a) :
+theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_scaleMetric_roundMetricSphereThree {a : ℝ} (ha : 0 < a) :
     SecLower (M := Sphere 3)
       (scaleMetric (I := ThreeSpaceModel) a ha
         (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))) a⁻¹ Set.univ :=
@@ -81,7 +81,7 @@ theorem secLower_scaleMetric_roundMetricSphereThree {a : ℝ} (ha : 0 < a) :
       rw [inv_mul_cancel₀ ha.ne']
       exact secLower_roundMetricSphereThree)
 
-theorem one_le_leastCurvatureOperatorEigenvalueAt_roundMetricSphereThree :
+theorem _root_.DifferentialGeometry.Geometry.Curvature.one_le_leastCurvatureOperatorEigenvalueAt_roundMetricSphereThree :
     ∀ y : Sphere 3, 1 ≤ leastCurvatureOperatorEigenvalueAt (I := ThreeSpaceModel)
       (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) y
       (metricAlgebraicCurvatureTensorAt (I := ThreeSpaceModel) (M := Sphere 3)
@@ -108,7 +108,7 @@ variable {M N : Type u}
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
 
-theorem secLower_image_of_openPullbackMetric
+theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_image_of_openPullbackMetric
     (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) {U : Set N} (hU : U ⊆ F.source)
     (g : SmoothRiemannianMetric ThreeSpaceModel M) {c : ℝ}
     (h : SecLower (openPullbackMetric F (sourceOpen F) (sourceOpen_subset F) g) c

@@ -174,7 +174,7 @@ theorem StrongNeck.exists_rescaled_transport_tolerances
     exact nk.comparison_jet_differentiableWithinAt_of_buffer hS hbuffer hslab hreg q hs y
       (hsub hy) v
 
-theorem exists_tolerance_abs_metricScalarAt_sub_lt (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel P)
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_tolerance_abs_metricScalarAt_sub_lt (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel P)
     (s : ℝ) (y : P) {eta : ℝ} (heta : 0 < eta) :
     ∃ delta : ℝ, 0 < delta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
@@ -231,7 +231,7 @@ theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
   obtain ⟨eta, beta, heta, hbeta, htransfer⟩ := nk.exists_rescaled_transport_tolerances hS ha
     hsmall hbuffer' hslab hreg U hUcompact hK hKU houter
   obtain ⟨delta₁, hdelta₁, hscalar⟩ :=
-    exists_tolerance_abs_metricScalarAt_sub_lt S.base.metric t p (lt_min heta (half_pos hQ))
+    _root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_tolerance_abs_metricScalarAt_sub_lt S.base.metric t p (lt_min heta (half_pos hQ))
   set order := ⌈(2 * alpha)⁻¹⌉₊
   set L := (max 1 (Real.sqrt (Q / 2))⁻¹) ^ order
   have hL1 : 1 ≤ L := one_le_pow₀ (le_max_left _ _)

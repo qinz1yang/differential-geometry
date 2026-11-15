@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open _root_.Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -117,6 +117,6 @@ theorem sectional_nonnegative_of_pointed_admissible_pinching
   exact sectional_nonnegative_of_pointed_admissible_pinching_eventually C hcanonical hPhi
     Q hQpos hQ (Eventually.of_forall fun k => hpinching (subseq k))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

@@ -9,7 +9,8 @@ public import DifferentialGeometry.Topology.LocalHomeomorphism
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Riemannian
@@ -115,6 +116,6 @@ theorem crossModel_room_of_length_scale_bound {eps Lplus : ℝ}
   rw [hLHS, div_lt_iff₀ hLm, hRHS]
   nlinarith [hA, hB1, hB2, hL]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 end

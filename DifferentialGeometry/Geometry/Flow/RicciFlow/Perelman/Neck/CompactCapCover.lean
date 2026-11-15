@@ -15,7 +15,8 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -168,4 +169,4 @@ theorem exists_compact_spatial_neck_cap_cover_alternatives_tolerance :
     (fun n => out (T n)) (fun _ => mem_univ _) (fun n => (T n).region) hmono
     (fun n => by rw [hT]; exact hband (T n)) (fun n => hfresh (T n))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

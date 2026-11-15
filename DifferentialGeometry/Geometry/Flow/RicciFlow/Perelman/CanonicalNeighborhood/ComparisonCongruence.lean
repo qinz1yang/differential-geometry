@@ -10,7 +10,8 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
@@ -29,6 +30,6 @@ theorem nonempty_metricComparisonOn_congr_reference
     Nonempty (MetricComparisonOn h' g F U times order eps) := by
   exact DifferentialGeometry.Geometry.Metric.MetricComparisonOn.congr_reference C heq
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 end

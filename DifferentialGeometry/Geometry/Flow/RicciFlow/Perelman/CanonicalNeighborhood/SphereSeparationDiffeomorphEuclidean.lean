@@ -9,7 +9,8 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -42,4 +43,4 @@ theorem sphere_separation_of_diffeomorph_euclidean
             z ∉ connectedComponentIn (Set.range f)ᶜ p :=
   open_nonnegative_sphere_separation P f (smoothSphereSidesOpenThreeSpace f he ψ).toTwoSidedSeparation
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology.ThreeManifold

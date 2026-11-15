@@ -32,7 +32,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-private theorem abs_ricciTensor_le_of_rmNormSq_le
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_le_of_rmNormSq_le
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
     (g : SmoothRiemannianMetric ThreeSpaceModel N) (z : N) {K : ℝ} (hK : 0 ≤ K)
@@ -98,7 +98,7 @@ theorem WindowedModelWitness.scalar_sub_le_of_model_curvature_bound
   simpa only [show Module.finrank ℝ ThreeSpace = 3 from by simp [ThreeSpace], Nat.cast_ofNat,
     scalarComparisonC, witnessRiemannC, F, h, ghat, y', SolutionOn.scalar, SolutionFamily.scalar] using hmain
 
-private theorem scalar_ratio_sub_one_le_of_error
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.scalar_ratio_sub_one_le_of_error
     {a b m C delta : ℝ} (ha : a ≠ 0) (hm : 0 < m) (hC : 0 ≤ C) (hd : 0 ≤ delta)
     (hprod : 1 ≤ C * m) (herror : |a⁻¹ * b - m| ≤ 243 * (1 + 3 * C) * delta) :
     |b / (a * m) - 1| ≤ 243 * C * (1 + 3 * C) * delta := by

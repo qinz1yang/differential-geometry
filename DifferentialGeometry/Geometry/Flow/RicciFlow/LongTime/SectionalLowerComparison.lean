@@ -13,7 +13,8 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -89,7 +90,7 @@ theorem secLower_image_of_comparison {g : SmoothRiemannianMetric ThreeSpaceModel
   have hs := C.secLower_image U hU hUA (s := 0) rfl hδ1 horder (by positivity) hK hsec hrm'
   exact hs.mono (secLower_constant_real hC2 hC2' hRlow hQ hQ' hδ0 hδ)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

@@ -86,7 +86,7 @@ theorem LocalCap.exists_transport_tolerance_of_metricComparisonOn
   exact ⟨LocalCap.map L₂ F hW (orderedNeckChainTransport L₂.chain F htube necks hmap),
     rfl, rfl, rfl⟩
 
-theorem exists_tolerance_depth_image_of_metricComparisonOn
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_tolerance_depth_image_of_metricComparisonOn
     (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel P) (s : ℝ) (x : P) {A : Set P}
     {rho R margin : ℝ} (hmargin : 0 < margin) (hQ : 0 < metricScalarAt (h s) x)
     (hrho : 0 ≤ rho) (hroom : 3 * rho < R)
@@ -128,7 +128,7 @@ theorem exists_tolerance_depth_image_of_metricComparisonOn
       _ < Real.sqrt Q ^ 2 := pow_lt_pow_left₀ hXl h0 (by norm_num)
       _ = Q := Real.sq_sqrt hQ.le
   obtain ⟨delta₁, hdelta₁, hscalar⟩ :=
-    exists_tolerance_abs_metricScalarAt_sub_lt h s x (sub_pos.mpr hlowQ)
+    _root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_tolerance_abs_metricScalarAt_sub_lt h s x (sub_pos.mpr hlowQ)
   have hc₁ : Continuous fun e : ℝ =>
       Real.sqrt (1 - e) * R - Real.sqrt (1 + e) * (3 * rho) := by fun_prop
   have hc₂ : Continuous fun e : ℝ => Real.sqrt (1 - e) * (A₀ + margin) - X := by fun_prop
@@ -195,7 +195,7 @@ theorem exists_tolerance_depth_image_of_metricComparisonOn
     change riemannianEDistOf (I := ThreeSpaceModel) (h s) x x ≤ ENNReal.ofReal rho
     rw [riemannianEDistOf_self]
     exact zero_le
-  have htransfer := (crossModel_metricDistance_transfer (h s) (g s) F x hRpos hd0 hd1 hrho hcpt
+  have htransfer := (_root_.DifferentialGeometry.Geometry.Metric.Comparison.crossModel_metricDistance_transfer (h s) (g s) F x hRpos hd0 hd1 hrho hcpt
     (hball.trans hsource) hequiv hroom' x hxrho z (hA hz)).1
   have hmid : X ≤ Real.sqrt (1 - d) * (A₀ + margin) := by
     have hh : X ≤ Real.sqrt (1 - e) * (A₀ + margin) := (sub_pos.mp he₂).le
@@ -236,7 +236,7 @@ theorem LocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
   have hcpt : IsCompact (riemannianClosedBallOf (I := ThreeSpaceModel) (S.base.metric t) x R) :=
     hK.of_isClosed_subset
       (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hball
-  obtain ⟨delta₂, hdelta₂, hdepth⟩ := exists_tolerance_depth_image_of_metricComparisonOn
+  obtain ⟨delta₂, hdelta₂, hdepth⟩ := _root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_tolerance_depth_image_of_metricComparisonOn
     S.base.metric t x hmargin hQ hrho hroom hcpt htube hdeep
   refine ⟨min delta₁ delta₂, lt_min hdelta₁ hdelta₂, ?_⟩
   intro N _ _ _ _ _ D' S' hS' hslab' hreg' F hF C

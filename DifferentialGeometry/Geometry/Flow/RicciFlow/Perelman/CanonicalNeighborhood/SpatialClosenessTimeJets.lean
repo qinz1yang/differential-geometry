@@ -20,7 +20,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem exists_identity_metricComparisonOn_of_timeJets
+private theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_identity_metricComparisonOn_of_timeJets
     (h g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (U : Set M) {c b : ℝ} (hcb : c < b)
     (order : ℕ) (eps : ℝ) (A B : ℕ → ℝ → Tensor0SField (I := ThreeSpaceModel) (M := M) (n := ∞) 2)
     (hA₀ : ∀ s, A 0 s = metricTensorField (g s))
@@ -107,7 +107,7 @@ theorem exists_metricComparisonOn_of_uniform_metricDerivNorm_lt
       (fun n q t ht x => (hB n q t ht x).2) (fun q t ht x => (hC q t ht x).2) hK i j eps heps
   choose N hN using hbound
   let n := (Finset.range (order + 1)).sup fun i => (Finset.range (order + 1)).sup (N i)
-  refine hfail n (exists_identity_metricComparisonOn_of_timeJets S₀.base.metric
+  refine hfail n (_root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_identity_metricComparisonOn_of_timeJets S₀.base.metric
     (S n).base.metric K hcb order eps (B n) C (hBzero n) hCzero
     (fun q s hs y => (hB n q s hs y).2) (fun q s hs y => (hC q s hs y).2) ?_)
   intro i j hij s hs y hy

@@ -11,7 +11,8 @@ noncomputable section
 open Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Toponogov
@@ -28,7 +29,7 @@ theorem endComparisonAngle_eq_comparisonAngle {E : UniformSpace.Completion W} (a
   rfl
 
 omit [SigmaCompactSpace W] in
-private theorem endComparisonAngle_mono_of_ray_approximation {g : SmoothRiemannianMetric ThreeSpaceModel W}
+private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endComparisonAngle_mono_of_ray_approximation {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) {inner : ℕ} {d : ℝ}
     (hcmp : ∀ (arm : Fin 2 → ℝ → W) (L : Fin 2 → ℝ), (∀ k, 0 < L k) →
       (∀ k, ContMDiffOn 𝓘(ℝ, ℝ) ThreeSpaceModel ∞ (arm k) (Icc 0 (L k))) →
@@ -183,10 +184,10 @@ theorem finite_horn_end_angle_monotone :
     intro a b
     constructor
     · intro s₁ s₂ t hs₁ hs₂ ht hs₁₂
-      exact endComparisonAngle_mono_of_ray_approximation H hinner hlocal a b
+      exact _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endComparisonAngle_mono_of_ray_approximation H hinner hlocal a b
         hs₁.1 hs₁₂ hs₂.2 ht.1 le_rfl ht.2
     · intro s t₁ t₂ hs ht₁ ht₂ ht₁₂
-      exact endComparisonAngle_mono_of_ray_approximation H hinner hlocal a b
+      exact _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endComparisonAngle_mono_of_ray_approximation H hinner hlocal a b
         hs.1 le_rfl hs.2 ht₁.1 ht₁₂ ht₂.2
   refine ⟨d, hd, fun a b => ?_⟩
   have hfun : radialComparisonAngle (endRayFamily H.endpoint) a b = Geometry.Neck.endComparisonAngle a b :=
@@ -204,7 +205,7 @@ theorem finite_horn_end_angle_of_depth :
   exact finite_horn_end_angle_of_monotone H d hd hmono'
 
 omit [SigmaCompactSpace W] in
-theorem finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum
+theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
     (hsave : ∀ a b : Geometry.Neck.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
@@ -219,12 +220,12 @@ theorem finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum
     intro a b
     constructor
     · intro s1 s2 t hs1 hs2 ht hs12
-      exact endComparisonAngle_mono_of_ray_approximation H
+      exact _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endComparisonAngle_mono_of_ray_approximation H
         (fun arm L _hL _hsmooth hmem hstart hmetric => hcmp arm L hmem hstart hmetric)
         (fun a b lo hi hlo _hlohi hia hib hid => hlocal a b lo hi hlo hia hib hid) a b
         hs1.1 hs12 hs2.2 ht.1 le_rfl ht.2
     · intro s t1 t2 hs ht1 ht2 ht12
-      exact endComparisonAngle_mono_of_ray_approximation H
+      exact _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endComparisonAngle_mono_of_ray_approximation H
         (fun arm L _hL _hsmooth hmem hstart hmetric => hcmp arm L hmem hstart hmetric)
         (fun a b lo hi hlo _hlohi hia hib hid => hlocal a b lo hi hlo hia hib hid) a b
         hs.1 le_rfl hs.2 ht1.1 ht12 ht2.2
@@ -234,4 +235,4 @@ theorem finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum
   rw [endRayLength, endRayLength, hfun]
   exact hfull a b
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

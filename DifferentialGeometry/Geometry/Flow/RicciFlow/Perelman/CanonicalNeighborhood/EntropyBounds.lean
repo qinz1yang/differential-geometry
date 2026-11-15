@@ -39,7 +39,7 @@ theorem mu_monotone [I.Boundaryless] {D : RealTimeInterval}
   exact DifferentialGeometry.PDE.RicciFlow.Entropy.muSmooth_monotone_of_ricci_flow
     (I := I) (M := M) S hS hle hreg htau
 
-theorem mu_compact_scale_lower [I.Boundaryless]
+theorem _root_.DifferentialGeometry.Geometry.Riemannian.mu_compact_scale_lower [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 3)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     ∃ L : ℝ, ∀ tau ∈ Set.Icc a b, (L : EReal) ≤ muSmooth g tau := by

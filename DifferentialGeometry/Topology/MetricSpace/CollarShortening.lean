@@ -45,7 +45,7 @@ noncomputable section
 open Set
 open scoped ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -80,4 +80,4 @@ theorem exists_shorter_path_of_collar_excursion {a x y b : X}
   exact Path.exists_shorter_path_of_excursion prefixPath excursion suffix hprefix hsuffix
     hr hD hgap s hleft hright shortcut hshort hdelta
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology

@@ -30,7 +30,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem metric_inner_sq_le (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M)
+theorem _root_.DifferentialGeometry.Geometry.Curvature.metric_inner_sq_le (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M)
     (v w : TangentSpace ThreeSpaceModel x) :
     (g.inner x v w) ^ 2 ≤ g.inner x v v * g.inner x w w := by
   let D := (tangentMetricData (I := ThreeSpaceModel) g x).metric
@@ -51,7 +51,7 @@ theorem metric_inner_sq_le (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M
   simpa [Real.norm_eq_abs, pow_two, sq_abs] using hcs
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem secLower_nonneg_of_constant_nonnegative_curvature
+theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_nonneg_of_constant_nonnegative_curvature
     (g : SmoothRiemannianMetric ThreeSpaceModel M) {c : ℝ} (hc : 0 ≤ c)
     (hcurv : ∀ (z : M) (v w : TangentSpace ThreeSpaceModel z),
       metricRm04At g z (vec4 v w w v) =
@@ -62,7 +62,7 @@ theorem secLower_nonneg_of_constant_nonnegative_curvature
   exact metricRm04At_vec4_nonneg_of_constant_nonnegative_curvature g y hc (hcurv y) v w
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem secLower_zero_of_constantCurvature (g : SmoothRiemannianMetric ThreeSpaceModel M)
+theorem _root_.DifferentialGeometry.Geometry.Curvature.secLower_zero_of_constantCurvature (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hcurv : ∀ (z : M) (v w : TangentSpace ThreeSpaceModel z),
       metricRm04At g z (vec4 v w w v) =
         (1 / 6 : ℝ) * (g.inner z v v * g.inner z w w - (g.inner z v w) ^ 2)) :
@@ -70,7 +70,7 @@ theorem secLower_zero_of_constantCurvature (g : SmoothRiemannianMetric ThreeSpac
   secLower_nonneg_of_constant_nonnegative_curvature g (c := 1 / 6) (by norm_num) hcurv
 
 omit [SigmaCompactSpace M] in
-theorem curvatureOperatorLowerBoundAt_of_constantCurvature
+theorem _root_.DifferentialGeometry.Geometry.Curvature.curvatureOperatorLowerBoundAt_of_constantCurvature
     (g : SmoothRiemannianMetric ThreeSpaceModel M)
     (hcurv : ∀ (z : M) (v w : TangentSpace ThreeSpaceModel z),
       metricRm04At g z (vec4 v w w v) =
@@ -86,7 +86,7 @@ theorem curvatureOperatorLowerBoundAt_of_constantCurvature
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_ball_eq_univ_of_compact (g : SmoothRiemannianMetric ThreeSpaceModel M)
+theorem _root_.DifferentialGeometry.Geometry.Curvature.exists_ball_eq_univ_of_compact (g : SmoothRiemannianMetric ThreeSpaceModel M)
     [CompactSpace M] [PreconnectedSpace M] (x : M) :
     ∃ R : ℝ, 0 < R ∧ (Set.univ : Set M) ⊆ riemannianBallOf g x R := by
   have : Nonempty M := ⟨x⟩
@@ -180,7 +180,7 @@ theorem roundComponent_of_constantCurvature (g : SmoothRiemannianMetric ThreeSpa
     have hnn : 0 ≤ g.inner z v v := metric_inner_self_nonneg g z v
     constructor <;> linarith
 
-private theorem one_le_sqrt_three : (1 : ℝ) ≤ Real.sqrt 3 := by
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.one_le_sqrt_three : (1 : ℝ) ≤ Real.sqrt 3 := by
   nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg 3]
 
 theorem exists_canonicalWitness_of_constantCurvature
@@ -207,7 +207,7 @@ theorem exists_canonicalWitness_of_constantCurvature
     change metricScalarAt g y = 1
     exact hscalar y
   have hRnonneg : 0 ≤ R := hRpos.le
-  refine ⟨max R 1, Real.sqrt 3, le_max_right _ _, one_le_sqrt_three, ?_⟩
+  refine ⟨max R 1, Real.sqrt 3, le_max_right _ _, _root_.DifferentialGeometry.Geometry.Curvature.one_le_sqrt_three, ?_⟩
   refine ⟨{
     Q_pos := hQ
     time_mem := Set.mem_univ 0
@@ -257,8 +257,8 @@ theorem exists_canonicalWitness_of_constantCurvature
   · intro y hy
     rw [hsx, hsall y]
     constructor
-    · simpa only [mul_one, one_mul] using inv_le_one_of_one_le₀ one_le_sqrt_three
-    · simpa only [mul_one, one_mul] using one_le_sqrt_three
+    · simpa only [mul_one, one_mul] using inv_le_one_of_one_le₀ _root_.DifferentialGeometry.Geometry.Curvature.one_le_sqrt_three
+    · simpa only [mul_one, one_mul] using _root_.DifferentialGeometry.Geometry.Curvature.one_le_sqrt_three
   · intro y hy
     have hnn : curvatureOperatorLowerBoundAt (I := ThreeSpaceModel)
         ((SolutionOn.const g (RealTimeInterval.univ 0)).base.metric 0) y
@@ -293,7 +293,7 @@ theorem exists_canonicalWitness_of_constantCurvature
     rw [h]
     simp
 
-noncomputable def roundSphereQuotientUnitMetric
+noncomputable def _root_.DifferentialGeometry.Geometry.Curvature.roundSphereQuotientUnitMetric
     (Dq : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3) :
     SmoothRiemannianMetric (𝓡 3) Dq.Q :=
   scaleMetric (I := 𝓡 3) (6 * Classical.choose Dq.gQuot_constPosSec)
