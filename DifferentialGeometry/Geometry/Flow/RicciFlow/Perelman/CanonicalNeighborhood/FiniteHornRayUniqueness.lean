@@ -80,7 +80,7 @@ theorem FiniteHorn.finiteHorn_endRay_unique_inward
     ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint, ∀ t : ℝ,
       0 < t → t < min a.length d → t ≤ b.length → a.point t = b.point t →
       ∀ s ∈ Ioc 0 t, a.point s = b.point s := by
-  obtain ⟨d, hd, hregular⟩ := finiteHorn_endRay_smooth_geodesic g H
+  obtain ⟨d, hd, hregular⟩ := FiniteHorn.finiteHorn_endRay_smooth_geodesic g H
   refine ⟨d, hd, ?_⟩
   intro a b t ht htd htb hcontact
   have hta : t < a.length := htd.trans_le (min_le_left _ _)

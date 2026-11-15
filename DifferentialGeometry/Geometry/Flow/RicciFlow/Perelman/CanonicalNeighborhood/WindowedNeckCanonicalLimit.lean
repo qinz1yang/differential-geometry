@@ -33,20 +33,20 @@ variable {M : ℕ → Type u} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpa
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.neck_image_constant_bounds (c : ℝ) (hc : 0 < c) :
     let C := max (sourceCurvatureBound 3 c)
-      (max (4 * c) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 c)))
+      (max (4 * c) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 c)))
     4 * c ≤ C ∧ sourceCurvatureBound 3 c ≤ C ∧
-      2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 c) ≤ C ∧
-      windowedGoodPointConstant (18 * sourceCurvatureBound 3 c) ≤ C ∧
+      2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 c) ≤ C ∧
+      Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 c) ≤ C ∧
       C⁻¹ ≤ (2 * c)⁻¹ ∧ C⁻¹ ≤ (4 * c)⁻¹ ∧ 2 * c ≤ C := by
   dsimp only
   let C := max (sourceCurvatureBound 3 c)
-    (max (4 * c) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 c)))
+    (max (4 * c) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 c)))
   have hC4 : 4 * c ≤ C := (le_max_left _ _).trans (le_max_right _ _)
   have hCcurv : sourceCurvatureBound 3 c ≤ C := le_max_left _ _
-  have hCgrad : 2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 c) ≤ C :=
+  have hCgrad : 2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 c) ≤ C :=
     (le_max_right _ _).trans (le_max_right _ _)
-  have hCtime : windowedGoodPointConstant (18 * sourceCurvatureBound 3 c) ≤ C := by
-    linarith only [hCgrad, windowedGoodPointConstant_pos (18 * sourceCurvatureBound 3 c)]
+  have hCtime : Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 c) ≤ C := by
+    linarith only [hCgrad, Geometry.Neck.windowedGoodPointConstant_pos (18 * sourceCurvatureBound 3 c)]
   have hCtwo : 2 * c ≤ C := by linarith only [hc, hC4]
   have hCinv2 : C⁻¹ ≤ (2 * c)⁻¹ := by
     simpa only [one_div] using one_div_le_one_div_of_le (by positivity : 0 < 2 * c) hCtwo
@@ -78,7 +78,7 @@ theorem CanonicalWitness.eventually_neck_image_of_windowed_models
     (heps : eps < Geometry.Neck.neckModelTolerance alpha) :
     ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2)
         (max (sourceCurvatureBound 3 C2)
-          (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
+          (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
       K'.domain.carrier =
         (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' K.domain.carrier ∧
@@ -92,7 +92,7 @@ theorem CanonicalWitness.eventually_neck_image_of_windowed_models
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
   let C := max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
+    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   obtain ⟨hC4, hCcurv, hCgrad, hCtime, hCinv2, hCinv4, hCtwo⟩ :=
     _root_.DifferentialGeometry.Geometry.Neck.neck_image_constant_bounds C2 hC2
@@ -232,7 +232,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_neck
     (heps : eps < Geometry.Neck.neckModelTolerance alpha) :
     ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2)
         (max (sourceCurvatureBound 3 C2)
-          (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
+          (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
       K'.domain.carrier =
         (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
@@ -246,13 +246,13 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_neck
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
   let C := max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
+    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
   have hC4 : 4 * C2 ≤ C := (le_max_left _ _).trans (le_max_right _ _)
   have hCcurv : sourceCurvatureBound 3 C2 ≤ C := le_max_left _ _
-  have hCgrad : 2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C :=
+  have hCgrad : 2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C :=
     (le_max_right _ _).trans (le_max_right _ _)
-  have hCtime : windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C := by
-    linarith [windowedGoodPointConstant_pos (18 * sourceCurvatureBound 3 C2)]
+  have hCtime : Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C := by
+    linarith [Geometry.Neck.windowedGoodPointConstant_pos (18 * sourceCurvatureBound 3 C2)]
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   have hCinv2 : C⁻¹ ≤ (2 * C2)⁻¹ := by
     simpa only [one_div] using one_div_le_one_div_of_le (by positivity : 0 < 2 * C2)

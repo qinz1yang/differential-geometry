@@ -29,7 +29,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_isCompac
   refine ⟨delta / 4, by positivity, ?_⟩
   intro x hx R hR
   have ha : 0 < dist (x : UniformSpace.Completion W) H.endpoint - R := sub_pos.mpr hR
-  apply (finiteHorn_isCompact_radial_annulus g H 0 ha).of_isClosed_subset
+  apply (Geometry.Neck.FiniteHorn.finiteHorn_isCompact_radial_annulus g H 0 ha).of_isClosed_subset
     Metric.isClosed_closedBall
   intro y hy
   have hyx : dist y x ≤ R := hy

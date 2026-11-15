@@ -30,7 +30,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_c
   exact DifferentialGeometry.Topology.exists_compact_near_minimizing_hull
     H.endpoint (H.subend i) (fun a ha => by
       simpa only [DifferentialGeometry.Topology.completion_coe_mem_closure_image_iff]
-        using finiteHorn_isCompact_radial_annulus g H i ha)
+        using Geometry.Neck.FiniteHorn.finiteHorn_isCompact_radial_annulus g H i ha)
     hA hB hgap
 
 variable [SigmaCompactSpace W]

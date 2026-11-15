@@ -306,12 +306,12 @@ theorem CanonicalWitness.eventually_scalar_derivative_bounds_of_windowed_models
     ∀ᶠ i in atTop,
       (∀ v : TangentSpace Topology.Manifold.ThreeSpaceModel (x (phi i)),
         |scalarDifferential (S (phi i)) (t (phi i)) (x (phi i)) v| ≤
-          2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) *
+          2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) *
             (S (phi i)).scalar (t (phi i)) (x (phi i)) *
               Real.sqrt ((S (phi i)).scalar (t (phi i)) (x (phi i))) *
                 Real.sqrt (((S (phi i)).base.metric (t (phi i))).inner (x (phi i)) v v)) ∧
       |derivWithin (fun s => (S (phi i)).scalar s (x (phi i))) (Iic (t (phi i))) (t (phi i))| ≤
-        windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) *
+        Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) *
           (S (phi i)).scalar (t (phi i)) (x (phi i)) ^ 2 := by
   have hmodel := K.eventually_ancient_curvature_bounds_of_comparisons
     (fun i => (W i).model) (fun i => (W i).model_ancient) L hcomplete F (by

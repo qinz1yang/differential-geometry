@@ -56,7 +56,7 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
     ∀ᶠ i in atTop, ∀ tolerance : ℝ, 0 < tolerance → tolerance < 1 →
       ∃ K' : CanonicalWitness (S (phi i)) tolerance (max C1 2)
         (max (sourceCurvatureBound 3 C2)
-          (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
+          (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
         K'.domain.carrier =
           (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' K.domain.carrier ∧
@@ -67,13 +67,13 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
   let C := max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
+    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
   have hC4 : 4 * C2 ≤ C := (le_max_left _ _).trans (le_max_right _ _)
   have hCcurv : sourceCurvatureBound 3 C2 ≤ C := le_max_left _ _
-  have hCgrad : 2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C :=
+  have hCgrad : 2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C :=
     (le_max_right _ _).trans (le_max_right _ _)
-  have hCtime : windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C := by
-    linarith only [hCgrad, windowedGoodPointConstant_pos (18 * sourceCurvatureBound 3 C2)]
+  have hCtime : Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C := by
+    linarith only [hCgrad, Geometry.Neck.windowedGoodPointConstant_pos (18 * sourceCurvatureBound 3 C2)]
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   have hCdouble : 2 * C2 ≤ C :=
     (mul_le_mul_of_nonneg_right (by norm_num : (2 : ℝ) ≤ 4) hC2.le).trans hC4
@@ -135,7 +135,7 @@ theorem CanonicalWitness.eventually_positive_image_of_windowed_models
       (by rw [hKuniv]; exact isOpen_univ) hsrc (interior_subset K.center_inside)
     change Psi i '' K.domain.carrier = connectedComponent (Psi i L.basepoint) at hh
     rwa [hbase] at hh
-  obtain ⟨data'⟩ := positiveComponent_transport_of_partialDiffeomorph data (Psi i) hsrc
+  obtain ⟨data'⟩ := Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph data (Psi i) hsrc
   let V : TopologicalSpace.Opens L.M := ⊤
   have hVsrc : (V : Set L.M) ⊆ (Psi i).source := by rw [show (V : Set L.M) = univ from rfl, ← hKuniv]; exact hsrc
   have hVK : (V : Set L.M) ⊆ K.domain.carrier := by rw [hKuniv]; exact subset_univ _
@@ -245,7 +245,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_positive_compone
     (ha : 0 < alpha) (ha1 : alpha < 1) :
     ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) alpha (max C1 2)
         (max (sourceCurvatureBound 3 C2)
-          (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
+          (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
       K'.domain.carrier =
         (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''
@@ -257,13 +257,13 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_positive_compone
   let _ : T2Space L.M := L.t2
   let _ : SigmaCompactSpace L.M := L.sigmaCompact
   let C := max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
+    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
   have hC4 : 4 * C2 ≤ C := (le_max_left _ _).trans (le_max_right _ _)
   have hCcurv : sourceCurvatureBound 3 C2 ≤ C := le_max_left _ _
-  have hCgrad : 2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C :=
+  have hCgrad : 2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C :=
     (le_max_right _ _).trans (le_max_right _ _)
-  have hCtime : windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C := by
-    linarith [windowedGoodPointConstant_pos (18 * sourceCurvatureBound 3 C2)]
+  have hCtime : Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2) ≤ C := by
+    linarith [Geometry.Neck.windowedGoodPointConstant_pos (18 * sourceCurvatureBound 3 C2)]
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   have hCinv2 : C⁻¹ ≤ (2 * C2)⁻¹ := by
     simpa only [one_div] using one_div_le_one_div_of_le (by positivity : 0 < 2 * C2)
@@ -314,7 +314,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_positive_compone
       (by rw [hKuniv]; exact isOpen_univ) hsrc (interior_subset K.center_inside)
     change Psi i '' K.domain.carrier = connectedComponent (Psi i L.basepoint) at hh
     rwa [hbase] at hh
-  obtain ⟨data'⟩ := positiveComponent_transport_of_partialDiffeomorph data (Psi i) hsrc
+  obtain ⟨data'⟩ := Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph data (Psi i) hsrc
   have hsrcsec : SecLower ((S (phi i)).base.metric (t (phi i)))
       (C⁻¹ * (S (phi i)).scalar (t (phi i)) (x (phi i))) U.carrier := by
     let V : TopologicalSpace.Opens L.M := ⊤

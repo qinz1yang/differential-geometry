@@ -45,13 +45,13 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck_of_radial_res
             K.domain.carrier ⊆ riemannianBallOf (W.model.S.base.metric 0) W.model.basepoint b →
             Nonempty (CanonicalWitness S eps (max C1 2) C x t) := by
   let C := max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * windowedGoodPointConstant (2 * C2)))
+    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (2 * C2)))
   have hC4 : 4 * C2 ≤ C := (le_max_left _ _).trans (le_max_right _ _)
   have hCcurv : sourceCurvatureBound 3 C2 ≤ C := le_max_left _ _
-  have hCgrad : 2 * windowedGoodPointConstant (2 * C2) ≤ C :=
+  have hCgrad : 2 * Geometry.Neck.windowedGoodPointConstant (2 * C2) ≤ C :=
     (le_max_right _ _).trans (le_max_right _ _)
-  have hCtime : windowedGoodPointConstant (2 * C2) ≤ C := by
-    linarith only [hCgrad, windowedGoodPointConstant_pos (2 * C2)]
+  have hCtime : Geometry.Neck.windowedGoodPointConstant (2 * C2) ≤ C := by
+    linarith only [hCgrad, Geometry.Neck.windowedGoodPointConstant_pos (2 * C2)]
   refine ⟨C, (by linarith only [hC2, hC4]), ?_⟩
   intro eps heps hepssmall a b margin ha haC hmargin hreserve
   obtain ⟨d, hd, hneck⟩ := exists_windowed_neck_transfer_threshold.{u}

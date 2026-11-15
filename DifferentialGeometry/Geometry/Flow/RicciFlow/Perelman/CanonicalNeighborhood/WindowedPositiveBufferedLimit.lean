@@ -53,7 +53,7 @@ theorem CanonicalWitness.exists_eventually_buffered_with_cap_tube_neck_chart_of_
       ∃ B : BufferedCanonical (S (phi i)) alpha C H (x (phi i)) (t (phi i)),
         B.witness.capTubeHasNeckChart alpha := by
   let C0 := max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
+    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
   have hC : 1 ≤ max (max C1 2) C0 + 1 := by
     linarith [le_max_left (max C1 2) C0, le_max_right C1 2]
   refine ⟨max (max C1 2) C0 + 1, hC, ?_⟩

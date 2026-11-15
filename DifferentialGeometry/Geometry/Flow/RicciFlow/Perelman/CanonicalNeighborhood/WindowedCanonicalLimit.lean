@@ -52,7 +52,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models
       (Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈(2 * alpha)⁻¹⌉₊)) :
     ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2)
         (max (sourceCurvatureBound 3 C2)
-          (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
+          (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
         (x (phi i)) (t (phi i)),
       K'.domain.carrier =
         (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) ''

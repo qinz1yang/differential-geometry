@@ -119,7 +119,7 @@ theorem StrongNeck.axialReflection_map_symm_apply (nk : StrongNeck S eps x t) {w
   have hsrc : nk.map.symm w ∈ nk.map.source := nk.map.map_target' hw
   rw [StrongNeck.axialReflection_map]
   conv_lhs => rw [← nk.map.right_inv' hw]
-  exact PartialDiffeomorph.trans_symm_apply Geometry.Neck.cylinderAxialReflection nk.map hsrc
+  exact Geometry.Neck.PartialDiffeomorph.trans_symm_apply Geometry.Neck.cylinderAxialReflection nk.map hsrc
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.axialReflection_transition_axial_fderiv_flip {nk₀ nk₁ : StrongNeck S eps x t}

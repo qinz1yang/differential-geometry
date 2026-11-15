@@ -60,7 +60,7 @@ theorem exists_buffered_image_with_cap_neck_charts_of_windowed_models_of_noncomp
           ∀ᶠ i in atTop,
             ∃ Ki : CanonicalWitness (S (phi i)) (2 * (alpha / 4)) (max A 2)
                 (max (sourceCurvatureBound 3 C0)
-                  (max (4 * C0) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C0))))
+                  (max (4 * C0) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C0))))
                 (x (phi i)) (t (phi i)),
               Ki.domain.carrier =
                 (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' K.domain.carrier ∧
@@ -148,7 +148,7 @@ theorem exists_buffered_image_of_windowed_models_of_noncompact_positive_limit
           ∀ᶠ i in atTop,
             ∃ Ki : CanonicalWitness (S (phi i)) (2 * (alpha / 4)) (max A 2)
                 (max (sourceCurvatureBound 3 C0)
-                  (max (4 * C0) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C0))))
+                  (max (4 * C0) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C0))))
                 (x (phi i)) (t (phi i)),
               Ki.domain.carrier =
                 (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' K.domain.carrier ∧

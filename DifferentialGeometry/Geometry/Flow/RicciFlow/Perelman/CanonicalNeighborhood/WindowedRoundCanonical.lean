@@ -44,13 +44,13 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_round_component
           (∃ whole R, K0.alternative = CanonicalAlternative.round whole R) →
           Nonempty (CanonicalWitness S eps (2 * C1) C x t) := by
   let C := max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * windowedGoodPointConstant (2 * C2)))
+    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (2 * C2)))
   have hC4 : 4 * C2 ≤ C := (le_max_left _ _).trans (le_max_right _ _)
   have hCcurv : sourceCurvatureBound 3 C2 ≤ C := le_max_left _ _
-  have hCgrad : 2 * windowedGoodPointConstant (2 * C2) ≤ C :=
+  have hCgrad : 2 * Geometry.Neck.windowedGoodPointConstant (2 * C2) ≤ C :=
     (le_max_right _ _).trans (le_max_right _ _)
-  have hCtime : windowedGoodPointConstant (2 * C2) ≤ C := by
-    linarith only [hCgrad, windowedGoodPointConstant_pos (2 * C2)]
+  have hCtime : Geometry.Neck.windowedGoodPointConstant (2 * C2) ≤ C := by
+    linarith only [hCgrad, Geometry.Neck.windowedGoodPointConstant_pos (2 * C2)]
   have hC2pos : 0 < C2 := lt_of_lt_of_le zero_lt_one hC2
   refine ⟨C, (by linarith only [hC4, hC2]), ?_⟩
   intro eps heps hepshalf

@@ -113,7 +113,7 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
   have hsec0 := sectional_nonnegative_of_secLower_zero L.space.metric L.nonnegative
   obtain ⟨Rn, hRn, hcenter⟩ := hneck heps X L hnoncompact A hA p
   obtain ⟨Rs, Cs, hRs, hCs, hseparate⟩ := hsep L.space.M L.space.metric hcomplete0 hsec0 p A hA
-  obtain ⟨Cd, hCd, hdiam⟩ := exists_uniform_spatial_neck_core_diameter (M := L.space.M)
+  obtain ⟨Cd, hCd, hdiam⟩ := Geometry.Neck.exists_uniform_spatial_neck_core_diameter (M := L.space.M)
   let R := max Rn (max Rs r) + 1
   let C := max 4 (max Cs ((Cd / r) ^ 2)) + 1
   have hR : 0 < R := by

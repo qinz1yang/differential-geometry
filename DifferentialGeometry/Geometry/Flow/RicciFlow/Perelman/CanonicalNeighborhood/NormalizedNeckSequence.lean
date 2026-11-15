@@ -301,7 +301,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_disjoint_neck_se
       (fun nk => nk.mono (by linarith only [ha]) (by linarith only [hsmall]))
   refine ⟨phi, γ, s, g, hphi, hg, hgbase, hγ, hconv, hno, hblow,
     q, hq, hdist, hmissing, hquant, hnecksWide, ?_⟩
-  exact exists_spatialNeck_sequence_with_punctured_completion L.metric (fun _ _ => rfl)
+  exact Geometry.Neck.exists_spatialNeck_sequence_with_punctured_completion L.metric (fun _ _ => rfl)
     F.radius_pos ha hsmall hsec g hg hblow q hq hnecks'
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

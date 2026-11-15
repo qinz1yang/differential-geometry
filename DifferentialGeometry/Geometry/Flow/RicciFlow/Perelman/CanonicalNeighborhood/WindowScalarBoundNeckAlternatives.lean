@@ -66,7 +66,7 @@ theorem exists_scalar_bound_far_of_neck_alternatives :
     hκ (le_max_right K 0) P hPc ‹_› hnc (fun x => (hK x).trans (le_max_left K 0))
   obtain ⟨D0, C0, hD0, hC0, hseparate⟩ :=
     hsep P.M P.metric hcomplete0 (hsecOf P.metric hcone0) p A hA
-  obtain ⟨Cd, hCd, hdiam⟩ := exists_uniform_spatial_neck_core_diameter (M := P.M)
+  obtain ⟨Cd, hCd, hdiam⟩ := Geometry.Neck.exists_uniform_spatial_neck_core_diameter (M := P.M)
   set C2 := max C 1 with hC2def
   have hC2 : 1 ≤ C2 := le_max_right _ _
   refine ⟨max D0 r + 3, max q (C2 * max C0 ((Cd / r) ^ 2)) + 1, ?_⟩

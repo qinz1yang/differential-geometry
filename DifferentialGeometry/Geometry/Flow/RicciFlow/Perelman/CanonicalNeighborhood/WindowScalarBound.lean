@@ -139,7 +139,7 @@ theorem exists_scalar_bound_far_of_spatialCanonicalWitness :
     hκ (le_max_right K 0) P hPc ‹_› hnc (fun x => (hK x).trans (le_max_left K 0))
   obtain ⟨D0, C0, hD0, hC0, hseparate⟩ :=
     hsep P.M P.metric hcomplete0 (hsecOf P.metric hcone0) p A hA
-  obtain ⟨Cd, hCd, hdiam⟩ := exists_uniform_spatial_neck_core_diameter (M := P.M)
+  obtain ⟨Cd, hCd, hdiam⟩ := Geometry.Neck.exists_uniform_spatial_neck_core_diameter (M := P.M)
   refine ⟨max D0 r + 2, max q (max (4 * C1 ^ 2) (max C2 1 * max C0 ((Cd / r) ^ 2))) + 1, ?_⟩
   intro g hg hcone hW herror y hy
   by_contra hnot

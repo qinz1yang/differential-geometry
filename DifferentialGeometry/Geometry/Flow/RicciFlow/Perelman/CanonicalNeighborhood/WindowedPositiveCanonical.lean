@@ -41,16 +41,16 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
           (∃ whole data sec, K0.alternative = CanonicalAlternative.positive whole data sec) →
           Nonempty (CanonicalWitness S eps (2 * C1) C x t) := by
   let C := max (8 * C2) (max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * windowedGoodPointConstant (2 * C2))))
+    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (2 * C2))))
   have hC8 : 8 * C2 ≤ C := le_max_left _ _
   have hC4 : 4 * C2 ≤ C :=
     ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
   have hCcurv : sourceCurvatureBound 3 C2 ≤ C :=
     (le_max_left _ _).trans (le_max_right _ _)
-  have hCgrad : 2 * windowedGoodPointConstant (2 * C2) ≤ C :=
+  have hCgrad : 2 * Geometry.Neck.windowedGoodPointConstant (2 * C2) ≤ C :=
     ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
-  have hCtime : windowedGoodPointConstant (2 * C2) ≤ C := by
-    linarith [windowedGoodPointConstant_pos (2 * C2)]
+  have hCtime : Geometry.Neck.windowedGoodPointConstant (2 * C2) ≤ C := by
+    linarith [Geometry.Neck.windowedGoodPointConstant_pos (2 * C2)]
   have hC2pos : 0 < C2 := by linarith
   let c := C2⁻¹
   have hc : 0 < c := inv_pos.mpr hC2pos
@@ -102,7 +102,7 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_positive_component
   have hwhole : U.carrier = connectedComponent x :=
     W.image_canonical_domain_eq_connectedComponent_of_isOpen K hbuffer
       (by rw [hKuniv]; exact isOpen_univ)
-  obtain ⟨data'⟩ := positiveComponent_transport_of_partialDiffeomorph data W.embedding
+  obtain ⟨data'⟩ := Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph data W.embedding
     (W.canonical_domain_subset_source K hbuffer)
   have hCinv2 : C⁻¹ ≤ (2 * C2)⁻¹ := inv_anti₀ (by positivity) (by linarith)
   have hCinv4 : C⁻¹ ≤ (4 * C2)⁻¹ := inv_anti₀ (by positivity) hC4

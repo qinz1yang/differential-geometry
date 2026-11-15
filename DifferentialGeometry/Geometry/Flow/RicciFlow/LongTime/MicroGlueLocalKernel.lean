@@ -135,7 +135,7 @@ theorem exists_normalized_scalar_bound_of_local_volume_test
   let _ : MetricSpace Pl.M := EMetricSpace.toMetricSpace hfin
   obtain ⟨qc, hqc, _⟩ :=
     DifferentialGeometry.Geometry.exists_completion_endpoint_of_isometry hrho hg
-  obtain ⟨W, hWc, hrest⟩ := exists_punctured_cone_end_of_spatial_necks Pl.metric
+  obtain ⟨W, hWc, hrest⟩ := Geometry.Neck.exists_punctured_cone_end_of_spatial_necks Pl.metric
     (fun _ _ => rfl) hrho halpha (by norm_num) hsec g hg hblow qc hqc hnecks
   let _ : PathConnectedSpace W := hWc
   let mW : MetricSpace W :=

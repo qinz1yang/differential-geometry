@@ -142,7 +142,7 @@ theorem finite_ray_exclusion_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkap
   let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
     (fun x y => riemannianEDistOf_ne_top L.metric x y)
   intro b alpha hb ha hsmall hsec g hg hblow q hq hnecks
-  obtain ⟨W, hW, hrest⟩ := exists_punctured_cone_end_of_spatial_necks L.metric
+  obtain ⟨W, hW, hrest⟩ := Geometry.Neck.exists_punctured_cone_end_of_spatial_necks L.metric
     (fun _ _ => rfl) hb ha hsmall hsec g hg hblow q hq hnecks
   let _ : PathConnectedSpace W := hW
   let mW : MetricSpace W :=

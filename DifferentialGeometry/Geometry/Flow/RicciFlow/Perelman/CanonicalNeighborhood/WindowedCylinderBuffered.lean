@@ -64,7 +64,7 @@ theorem exists_eventually_buffered_with_cap_tube_neck_chart_of_windowed_models_o
   obtain ⟨C0, hC0, K, _hKregion, _hKradius, data, hKalt, _hKneck⟩ := nk.exists_canonicalWitness_of_scalar_pos
     (fun y _ => KappaSolutions.ancientKappa_scalar_pos L hL le_rfl y)
   let C1 := max (sourceCurvatureBound 3 C0)
-    (max (4 * C0) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C0)))
+    (max (4 * C0) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C0)))
   have hC1 : 1 ≤ max (max 9 2) C1 + 1 := by norm_num
   refine ⟨max (max 9 2) C1 + 1, hC1, ?_⟩
   filter_upwards [K.eventually_neck_image_of_windowed_models hS W hdelta hreg L hcomplete hphi F hcmp

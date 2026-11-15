@@ -63,7 +63,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_
       (tendsto_natCast_div_add_atTop (1 : ℝ)).const_mul r
   have hspheres (n : ℕ) : ∃ y : W, dist x y = rho n ∧
       dist (y : UniformSpace.Completion W) H.endpoint < 2 * (r - rho n) :=
-    finiteHorn_exists_sphere_point_near_endpoint g H x (hrho n) (hrhol n)
+    Geometry.Neck.FiniteHorn.finiteHorn_exists_sphere_point_near_endpoint g H x (hrho n) (hrhol n)
   choose y hyDist hyEnd using hspheres
   have hcurves (n : ℕ) := hmin x hrd (y n) (by rw [hyDist n]; exact hrhol n)
   choose R hRl hRh hRc gamma hg0 hg1 hgSmooth hgMem hgLength hgSub using hcurves
@@ -135,7 +135,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_of_c
     simpa only [mul_div_cancel₀ _ hr.ne'] using h
   have hrealized (s : ℝ) (hs : s ∈ Ioc (0 : ℝ) r) :
       ∃ z : W, (z : UniformSpace.Completion W) = f (tau s hs) := by
-    apply finiteHorn_mem_range_of_mem_closure_subend g H 0 (hfK (tau s hs))
+    apply Geometry.Neck.FiniteHorn.finiteHorn_mem_range_of_mem_closure_subend g H 0 (hfK (tau s hs))
     intro heq
     have hd := htau s hs
     rw [heq, dist_self] at hd

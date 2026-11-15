@@ -63,7 +63,7 @@ theorem positiveComponent_of_survivor (E : MetricCutCapEvent P Q a s) {p : P.Car
     Nonempty (Geometry.Neck.PositiveComponent (M := Q.Carrier) (connectedComponent q)) := by
   obtain ⟨J, -, hsub, himage, -, -⟩ := E.wholeComponent_survivor hcross hcomp
   rw [← himage]
-  exact positiveComponent_transport_of_partialDiffeomorph data J hsub
+  exact Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph data J hsub
 
 end MetricCutCapEvent
 

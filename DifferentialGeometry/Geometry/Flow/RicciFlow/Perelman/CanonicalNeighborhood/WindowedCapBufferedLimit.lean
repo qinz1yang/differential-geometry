@@ -60,7 +60,7 @@ theorem CanonicalWitness.exists_eventually_buffered_image_of_windowed_models_of_
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop,
       ∃ Ki : CanonicalWitness (S (phi i)) (2 * (alpha / 4)) (max C1 2)
           (max (sourceCurvatureBound 3 C2)
-            (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
+            (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
           (x (phi i)) (t (phi i)),
         Ki.domain.carrier =
           (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' K.domain.carrier ∧
@@ -78,7 +78,7 @@ theorem CanonicalWitness.exists_eventually_buffered_image_of_windowed_models_of_
               B.witness.radius = Ki.radius ∧
               ∃ capB depthB, B.witness.alternative = CanonicalAlternative.cap capB depthB ∧ HEq capB capi := by
   let C0 := max (sourceCurvatureBound 3 C2)
-    (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
+    (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2)))
   have hC2 : 1 ≤ C2 := K.one_le_comparison_constant
   have hC0 : 1 ≤ C0 := by
     have hh : 4 * C2 ≤ C0 := (le_max_left _ _).trans (le_max_right _ _)
@@ -186,7 +186,7 @@ theorem CanonicalWitness.exists_eventually_buffered_image_of_windowed_models_of_
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop,
       ∃ Ki : CanonicalWitness (S (phi i)) (2 * (alpha / 4)) (max C1 2)
           (max (sourceCurvatureBound 3 C2)
-            (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
+            (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
           (x (phi i)) (t (phi i)),
         Ki.domain.carrier =
           (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' K.domain.carrier ∧
@@ -268,7 +268,7 @@ theorem CanonicalWitness.exists_eventually_buffered_image_of_windowed_models_of_
     ∃ C : ℝ, 1 ≤ C ∧ ∀ᶠ i in atTop,
       ∃ Ki : CanonicalWitness (S (phi i)) (2 * (alpha / 4)) (max C1 2)
           (max (sourceCurvatureBound 3 C2)
-            (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
+            (max (4 * C2) (2 * Geometry.Neck.windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
           (x (phi i)) (t (phi i)),
         Ki.domain.carrier =
           (Geometry.Metric.partialDiffeomorphTransMixed (F.partialDiffeomorph i) (W (phi i)).embedding) '' K.domain.carrier ∧

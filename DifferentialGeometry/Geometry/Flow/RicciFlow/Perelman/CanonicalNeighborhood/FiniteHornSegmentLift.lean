@@ -31,7 +31,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_lift_com
   have hU : ∀ z, z ∈ closure ((fun y : W => (y : UniformSpace.Completion W)) '' H.subend i) →
       z ≠ H.endpoint → ∃ y : W, (y : UniformSpace.Completion W) = z := by
     intro z hz hne
-    obtain ⟨y, hy⟩ := finiteHorn_mem_range_of_mem_closure_subend g H i hz hne
+    obtain ⟨y, hy⟩ := Geometry.Neck.FiniteHorn.finiteHorn_mem_range_of_mem_closure_subend g H i hz hne
     exact ⟨y, hy⟩
   obtain ⟨a, haLength, haEnd, haPoint⟩ :=
     DifferentialGeometry.Geometry.EndRay.of_isometric_completionSegment

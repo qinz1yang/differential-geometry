@@ -46,7 +46,7 @@ theorem exists_horn_normalized_neck_compact_side_exclusion_tolerance :
               have hp := inv_pos.mpr N.delta_pos
               constructor <;> linarith⟩) →
             ¬ Nonempty (SphereSides S) := by
-  obtain ⟨eta,heta,hexclude⟩ := exists_spatial_neck_open_image_side_exclusion_tolerance
+  obtain ⟨eta,heta,hexclude⟩ := Geometry.Neck.exists_spatial_neck_open_image_side_exclusion_tolerance
   refine ⟨min eta (1/12),lt_min heta (by norm_num),?_⟩
   intro D ε Λ P hε c e δ k N hδ hk S hS
   have hsmall : ε < 1/11 := lt_of_le_of_lt (hε.trans (min_le_right _ _)) (by norm_num)

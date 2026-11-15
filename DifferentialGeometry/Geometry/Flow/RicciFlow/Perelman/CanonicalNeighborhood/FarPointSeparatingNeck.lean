@@ -64,7 +64,7 @@ theorem exists_far_point_separating_neck
   have hsec0 := sectional_nonnegative_of_secLower_zero L.space.metric L.nonnegative
   obtain ⟨Rn, hRn, hcenter⟩ := hneck heps X L hnoncompact D hD p
   obtain ⟨Rs, Cs, hRs, hCs, hsep⟩ := hseparate L.space.M L.space.metric hcomplete0 hsec0 p D hD
-  obtain ⟨Cd, hCd, hdiam⟩ := exists_uniform_spatial_neck_core_diameter (M := L.space.M)
+  obtain ⟨Cd, hCd, hdiam⟩ := Neck.exists_uniform_spatial_neck_core_diameter (M := L.space.M)
   let D0 := max Rn (max Rs (Cd + D)) + 1
   let C0 := max 4 (max Cs Cd) + 1
   have hD0 : 0 < D0 := by

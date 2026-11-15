@@ -82,7 +82,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimiz
   let K : Set W := {z | (z : UniformSpace.Completion W) ∈
     closure ((fun w : W => (w : UniformSpace.Completion W)) '' H.subend i) ∧
     low ≤ dist (z : UniformSpace.Completion W) H.endpoint}
-  have hK : IsCompact K := finiteHorn_isCompact_radial_annulus g H i hlow
+  have hK : IsCompact K := Geometry.Neck.FiniteHorn.finiteHorn_isCompact_radial_annulus g H i hlow
   have hfinite : riemannianEDistOf g x y ≠ ⊤ := by
     rw [H.edist_eq_ofReal_dist]
     exact ENNReal.ofReal_ne_top
@@ -226,7 +226,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_min
   let K : Set W := {z | (z : UniformSpace.Completion W) ∈
     closure ((fun w : W => (w : UniformSpace.Completion W)) '' H.subend i) ∧
     low ≤ dist (z : UniformSpace.Completion W) H.endpoint}
-  have hK : IsCompact K := finiteHorn_isCompact_radial_annulus g H i hlow
+  have hK : IsCompact K := Geometry.Neck.FiniteHorn.finiteHorn_isCompact_radial_annulus g H i hlow
   have hfinite : riemannianEDistOf g x y ≠ ⊤ := by
     rw [H.edist_eq_ofReal_dist]
     exact ENNReal.ofReal_ne_top
