@@ -58,7 +58,7 @@ def ricciQuadraticPermutationSwapZeroTwo : Equiv.Perm (Fin 4) :=
 def ricPerm3012 : Equiv.Perm (Fin 4) :=
   ⟨![3, 0, 1, 2], ![1, 2, 3, 0], by decide, by decide⟩
 
-def ricPerm2013 : Equiv.Perm (Fin 4) :=
+def LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne : Equiv.Perm (Fin 4) :=
   ⟨![2, 0, 1, 3], ![1, 2, 0, 3], by decide, by decide⟩
 
 omit [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
@@ -157,7 +157,7 @@ def ricDer1 (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 4 :=
   reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
-      (permCoeff (I := I) (M := M) g ricPerm2013)
+      (permCoeff (I := I) (M := M) g LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
       (connectionDifferenceGradContrInsertionField (I := I) g gm))
     innerContractionSwapPerm
 
@@ -208,7 +208,7 @@ theorem ricciKer_split (g gm : SmoothRiemannianMetric I M) :
       show ricciQuadraticPermutationCycleZeroOneTwo = perm41203 from rfl,
       show ricciQuadraticPermutationSwapZeroTwo = perm42103 from rfl,
       show ricPerm3012 = perm43012 from rfl,
-      show ricPerm2013 = perm42013 from rfl,
+      show LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne = perm42013 from rfl,
       show ricciQuadraticPermutationSwapZeroOne = perm3102 from rfl,
       show ricciQuadraticPermutationRotateInputs = perm3120 from rfl]
     unfold linearizedRicciConnectionDifferenceOrder0CLM
@@ -255,7 +255,7 @@ omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [T2Space M] [SigmaCompactSpace M] in
 private lemma ricPerm2013_eval (x : M) (D : Tensor0SSpace 4 I x)
     (a b c d : E) :
-    Tensor0SSpace.toModel (slotPermCLM (I := I) ricPerm2013 x D)
+    Tensor0SSpace.toModel (slotPermCLM (I := I) LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne x D)
         ![a, b, c, d] =
       Tensor0SSpace.toModel D ![c, a, b, d] := by
   rw [slotPermCLM_apply, Tensor0SSpace.toModel_ofModel,
@@ -302,7 +302,7 @@ theorem ricciCovariantDerivativeConnectionDifferenceKernel_fiber_apply (g gm : S
   change Tensor0SSpace.toModel
       (((-(slotPermCLM (I := I) ricPerm3012 x).comp
           (connContrCLM (I := I) 1 2 x DA) -
-        (slotPermCLM (I := I) ricPerm2013 x).comp
+        (slotPermCLM (I := I) LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne x).comp
           ((connContrCLM (I := I) 1 2 x DA).comp
             (slotPermCLM (I := I) innerContractionSwapPerm x))) T))
         v = _

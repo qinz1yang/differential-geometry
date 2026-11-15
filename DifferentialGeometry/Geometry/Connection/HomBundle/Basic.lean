@@ -58,14 +58,6 @@ private theorem mdiffAt_apply
     MDiffAtV I M F V (fun y => τ y (Y y)) x := by
   exact MDifferentiableAt.clm_bundle_apply (b := id) hτ hY
 
-def Psi
-    (cov_U : CovariantDerivative I E_U U)
-    (cov_V : CovariantDerivative I F V)
-    (τ : Π x : M, (U x →L[ℝ] V x))
-    (V_field : Π x : M, TangentSpace I x)
-    (Y : Π x : M, U x) (x : M) : V x :=
-  cov_V (fun y => τ y (Y y)) x (V_field x) - τ x (cov_U Y x (V_field x))
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
     [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [VectorBundle ℝ E_U U]
     [ContMDiffVectorBundle ∞ E_U U I] [FiniteDimensional ℝ F] [CompleteSpace F] [VectorBundle ℝ F V]

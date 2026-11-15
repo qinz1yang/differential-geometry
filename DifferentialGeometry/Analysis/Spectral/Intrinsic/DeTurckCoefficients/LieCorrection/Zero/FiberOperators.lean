@@ -156,9 +156,6 @@ def lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour : Equiv.Perm (Fi
 def lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne : Equiv.Perm (Fin 6) :=
   ⟨![2, 0, 3, 1, 4, 5], ![1, 3, 0, 2, 4, 5], by decide, by decide⟩
 
-def lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne : Equiv.Perm (Fin 4) :=
-  ⟨![2, 0, 1, 3], ![1, 2, 0, 3], by decide, by decide⟩
-
 noncomputable def lieCorrectionZeroMixedConnectionHalfFib
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x :=

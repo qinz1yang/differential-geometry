@@ -16,7 +16,6 @@ open scoped Manifold ContDiff Topology
 open Bundle CovariantDerivative
 
 namespace DifferentialGeometry
-namespace HomConnectionGen
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -38,6 +37,22 @@ variable
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [ContMDiffVectorBundle ∞ F V I]
+
+namespace HomConnection
+
+def Psi
+    (cov_U : CovariantDerivative I E_U U)
+    (cov_V : CovariantDerivative I F V)
+    (τ : Π x : M, (U x →L[ℝ] V x))
+    (V_field : Π x : M, TangentSpace I x)
+    (Y : Π x : M, U x) (x : M) : V x :=
+  cov_V (fun y => τ y (Y y)) x (V_field x) - τ x (cov_U Y x (V_field x))
+
+end HomConnection
+
+namespace HomConnectionGen
+
+open HomConnection
 
 abbrev MDiffAtHom
     (τ : Π x : M, (U x →L[ℝ] V x)) (x : M) : Prop :=
@@ -63,14 +78,6 @@ private theorem mdiffAt_apply
     (hτ : MDiffAtHom I M E_U U F V τ x) (hY : MDiffAtU I M E_U U Y x) :
     MDiffAtV I M F V (fun y => τ y (Y y)) x := by
   exact MDifferentiableAt.clm_bundle_apply (b := id) hτ hY
-
-def Psi
-    (cov_U : CovariantDerivative I E_U U)
-    (cov_V : CovariantDerivative I F V)
-    (τ : Π x : M, (U x →L[ℝ] V x))
-    (V_field : Π x : M, TangentSpace I x)
-    (Y : Π x : M, U x) (x : M) : V x :=
-  cov_V (fun y => τ y (Y y)) x (V_field x) - τ x (cov_U Y x (V_field x))
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
     [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [VectorBundle ℝ E_U U]

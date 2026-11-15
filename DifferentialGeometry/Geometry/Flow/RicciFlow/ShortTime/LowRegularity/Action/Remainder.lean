@@ -79,12 +79,7 @@ theorem ccOperatorFieldComp_smul_left
   exact ContinuousLinearMap.smul_comp k
     (show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x)
     (show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace b I x from W.toSection x)
-def koszulOp
-    (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 3 3 :=
-  (1 / 2 : ℝ) •
-    (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 3) 2) +
-      permCoeff (I := I) (M := M) g (finRotate 3) -
-      permCoeff (I := I) (M := M) g (Equiv.swap (1 : Fin 3) 2))
+
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit sigmaCompactSpace in
 omit [I.Boundaryless] in
@@ -944,6 +939,7 @@ private theorem unit_sub
   rw [hfun, sub_apply]
 
 omit sigmaCompactSpace in
+omit [I.Boundaryless] in
 private theorem ricciCovariantDerivativeConnectionDifference_action
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2)
     (hW : ∀ (x : M) (u v : TangentSpace I x),

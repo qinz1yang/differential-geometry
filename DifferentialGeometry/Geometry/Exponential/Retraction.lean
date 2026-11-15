@@ -17,30 +17,30 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-def retractionGraphMap (e : M → F) (r : F → M) (x : F) : M × F :=
+def retractionGraph (e : M → F) (r : F → M) (x : F) : M × F :=
   (r x, x - e (r x))
 
-theorem retractionGraphMap_contMDiff
+theorem contMDiff_retractionGraph
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {r : F → M} {U : TopologicalSpace.Opens F}
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) :
     ContMDiff 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F)) ∞
-      (fun x : U => retractionGraphMap e r x) := by
+      (fun x : U => retractionGraph e r x) := by
   have hR : ContMDiff 𝓘(ℝ, F) I ∞ (fun x : U => r x) :=
     hr.comp_contMDiff contMDiff_subtype_val (fun x => x.2)
   exact hR.prodMk (contMDiff_subtype_val.sub (he.comp hR))
 
-theorem retractionGraphMap_injective_mfderiv
+theorem injective_mfderiv_retractionGraph
     {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
     {r : F → M} {U : TopologicalSpace.Opens F}
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) (x : U) :
     Function.Injective (mfderiv 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F))
-      (fun x : U => retractionGraphMap e r x) x) := by
+      (fun x : U => retractionGraph e r x) x) := by
   let p : M × F → F := fun y => e y.1 + y.2
   have hp : ContMDiff (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F) ∞ p :=
     (he.comp contMDiff_fst).add contMDiff_snd
-  have hG := retractionGraphMap_contMDiff he hr
-  have hcomp : p ∘ (fun x : U => retractionGraphMap e r x) = Subtype.val := by
+  have hG := contMDiff_retractionGraph he hr
+  have hcomp : p ∘ (fun x : U => retractionGraph e r x) = Subtype.val := by
     funext x
     change e (r x) + ((x : F) - e (r x)) = x
     abel
@@ -50,7 +50,7 @@ theorem retractionGraphMap_injective_mfderiv
   have hv := DFunLike.congr_fun hd v
   have hw := DFunLike.congr_fun hd w
   exact hv.trans ((congrArg (mfderiv (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F) p
-    (retractionGraphMap e r x)) hvw).trans hw.symm)
+    (retractionGraph e r x)) hvw).trans hw.symm)
 
 end DifferentialGeometry.Geometry.Riemannian
 
@@ -66,8 +66,8 @@ def retractionMetricOfRetraction (g : SmoothRiemannianMetric I M)
     {r : F → M} {U : TopologicalSpace.Opens F}
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) : SmoothRiemannianMetric 𝓘(ℝ, F) U :=
   (g.prod (euclideanMetric (E := F))).pullback
-    (fun x : U => retractionGraphMap e r x) (retractionGraphMap_contMDiff he hr)
-    (retractionGraphMap_injective_mfderiv he hr)
+    (fun x : U => retractionGraph e r x) (contMDiff_retractionGraph he hr)
+    (injective_mfderiv_retractionGraph he hr)
 
 end DifferentialGeometry.Geometry.Riemannian
 
@@ -90,9 +90,9 @@ private theorem retractionMetricOfRetraction_inner_map_aux
     (retractionMetricOfRetraction g he hr).inner ⟨e p, hEU (mem_range_self p)⟩
       (mfderiv I 𝓘(ℝ, F) e p v) (mfderiv I 𝓘(ℝ, F) e p w) = g.inner p v w := by
   let j : M → U := fun q => ⟨e q, hEU (mem_range_self q)⟩
-  let G : U → M × F := fun x => retractionGraphMap e r x
+  let G : U → M × F := fun x => retractionGraph e r x
   have hG : ContMDiff 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F)) ∞ G :=
-    retractionGraphMap_contMDiff he hr
+    contMDiff_retractionGraph he hr
   have hcomp : G ∘ j = (fun q : M => (q, (0 : F))) := by
     funext q
     apply Prod.ext
@@ -148,10 +148,10 @@ theorem exists_isometric_immersion_of_retraction
     {r : F → M} {U : TopologicalSpace.Opens F}
     (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) :
     ContMDiff 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F)) ∞
-        (fun x : U => retractionGraphMap e r x) ∧
+        (fun x : U => retractionGraph e r x) ∧
       (∀ x : U, Function.Injective
         (mfderiv 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F))
-          (fun x : U => retractionGraphMap e r x) x)) ∧
+          (fun x : U => retractionGraph e r x) x)) ∧
       (∀ (g : SmoothRiemannianMetric I M) (hEU : range e ⊆ U)
         (_hleft : ∀ p, r (e p) = p),
         ∃ gF : SmoothRiemannianMetric 𝓘(ℝ, F) U,
@@ -160,8 +160,8 @@ theorem exists_isometric_immersion_of_retraction
             gF.inner ⟨e p, hEU (mem_range_self p)⟩
               (mfderiv I 𝓘(ℝ, F) e p v) (mfderiv I 𝓘(ℝ, F) e p w) =
                 g.inner p v w) := by
-  refine ⟨retractionGraphMap_contMDiff he hr,
-    fun x => retractionGraphMap_injective_mfderiv he hr x, ?_⟩
+  refine ⟨contMDiff_retractionGraph he hr,
+    fun x => injective_mfderiv_retractionGraph he hr x, ?_⟩
   intro g hEU hleft
   exact ⟨retractionMetricOfRetraction g he hr, rfl,
     fun p v w => retractionMetricOfRetraction_inner_map_aux g he hr hEU hleft p v w⟩

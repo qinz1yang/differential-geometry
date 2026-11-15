@@ -30,13 +30,11 @@ open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf 
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.Surgery (PreparedSpatialChain)
 
-def witnessModelOrder : ℝ≥0 → ℕ → ℕ := fun _ n => n + 2
-
 theorem tuple_premises :
     (∀ (C : ℝ≥0) (n : ℕ), 0 < cexCb C n ∧ cexCb C n ≤ 1 / ((n : ℝ) + 1) ^ (2 : ℕ)) ∧
     (∀ (C : ℝ≥0) (n : ℕ), 0 < cexDelta C n ∧ cexDelta C n ≤ 1 / ((n : ℝ) + 1)) ∧
     (∀ (C : ℝ≥0) (n : ℕ), (n : ℝ) + 1 ≤ cexRn C n) ∧
-    (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ witnessModelOrder C n) :=
+    (∀ (C : ℝ≥0) (n : ℕ), n + 2 ≤ counterexampleModelOrder C n) :=
   ⟨fun _ n => ⟨by
       unfold cexCb
       exact one_div_pos.mpr (pow_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) 2),
@@ -165,7 +163,7 @@ theorem false_of_uniform_cutoff_derivative_residual_and_not_surgeryParamCompat (
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hbad : ¬ SurgeryParamCompat (LongTime.chainDiagonal T.toChain) 2) : False := by
   obtain ⟨h1, h2, h3, h4⟩ := tuple_premises
-  obtain ⟨Θ, hΘ⟩ := _hresJ cexCb cexRn cexDelta cexDelta witnessModelOrder h1 h2 h2 h3 h4
+  obtain ⟨Θ, hΘ⟩ := _hresJ cexCb cexRn cexDelta cexDelta counterexampleModelOrder h1 h2 h2 h3 h4
     hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc hrad hord ha₀ hHI
   have hpc := (hΘ (T₀ := Θ) rfl rfl rfl rfl rfl (fun _ => le_rfl)).1
   exact hbad (paramCompat_of_eqOn hpc fun t ht => ⟨(hq t ht).1.symm, (hq t ht).2.symm⟩)
@@ -215,7 +213,7 @@ theorem false_of_uniform_depth_extendability_residual_and_not_surgeryParamCompat
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hbad : ¬ SurgeryParamCompat (LongTime.chainDiagonal T.toChain) 2) : False := by
   obtain ⟨h1, h2, h3, h4⟩ := tuple_premises
-  obtain ⟨Θ, hΘ⟩ := _hresJ8 cexCb cexRn cexDelta cexDelta witnessModelOrder h1 h2 h2 h3 h4
+  obtain ⟨Θ, hΘ⟩ := _hresJ8 cexCb cexRn cexDelta cexDelta counterexampleModelOrder h1 h2 h2 h3 h4
     hfine he1 he2 Cdist εR T hbud hS F q hFT hq hacc hrad hord ha₀ hHI
   have hpc := (hΘ (T₀ := Θ) rfl rfl rfl rfl rfl (fun _ => le_rfl)).1
   exact hbad (paramCompat_of_eqOn hpc fun t ht => ⟨(hq t ht).1.symm, (hq t ht).2.symm⟩)

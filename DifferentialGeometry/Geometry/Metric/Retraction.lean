@@ -72,28 +72,6 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-def retractionGraph (e : M → F) (r : F → M) (x : F) : M × F :=
-  (r x, x - e (r x))
-
-theorem contMDiff_retractionGraph
-    {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
-    {r : F → M} {U : TopologicalSpace.Opens F}
-    (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) :
-    ContMDiff 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F)) ∞
-      (fun x : U => retractionGraph e r x) := by
-  have h := retractionGraphMap_contMDiff (I := I) he hr
-  simpa only [retractionGraph, retractionGraphMap] using h
-
-theorem injective_mfderiv_retractionGraph
-    {e : M → F} (he : ContMDiff I 𝓘(ℝ, F) ∞ e)
-    {r : F → M} {U : TopologicalSpace.Opens F}
-    (hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U) (x : U) :
-    Function.Injective (mfderiv 𝓘(ℝ, F) (I.prod 𝓘(ℝ, F))
-      (fun x : U => retractionGraph e r x) x) := by
-  have h := retractionGraphMap_injective_mfderiv (I := I) he hr x
-  dsimp only [retractionGraph, retractionGraphMap] at h ⊢
-  exact h
-
 end DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Riemannian
