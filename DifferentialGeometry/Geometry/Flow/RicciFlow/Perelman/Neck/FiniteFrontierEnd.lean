@@ -42,7 +42,7 @@ def RecordedNeckSphere.map (S : RecordedNeckSphere g eps) (q : Sphere 2) : M :=
   S.neck.map (S.param q, S.level)
 
 omit [T2Space M] in
-private theorem RecordedNeckSphere.range_map (S : RecordedNeckSphere g eps) :
+theorem RecordedNeckSphere.range_map (S : RecordedNeckSphere g eps) :
     range S.map = range (fun q => S.neck.map (q, S.level)) := by
   ext x
   constructor
@@ -94,7 +94,7 @@ private theorem RecordedNeckSphere.isPreconnected_range (S : RecordedNeckSphere 
       linarith [(abs_le.mp S.bound).1, (abs_le.mp S.bound).2]⟩)
 
 omit [T2Space M] in
-private theorem NeckFrontierState.alive_nonempty [PreconnectedSpace M] [NoncompactSpace M]
+theorem NeckFrontierState.alive_nonempty [PreconnectedSpace M] [NoncompactSpace M]
     (S : NeckFrontierState g eps ι) : S.alive.Nonempty := by
   obtain ⟨x, hx⟩ := DifferentialGeometry.Topology.frontier_nonempty_of_compact_nonempty
     S.compact S.nonempty
@@ -102,7 +102,7 @@ private theorem NeckFrontierState.alive_nonempty [PreconnectedSpace M] [Noncompa
   obtain ⟨i, hi, _⟩ := mem_iUnion₂.mp hx
   exact ⟨i, hi⟩
 
-private theorem NeckFrontierState.exists_outward_graph_of_neck
+theorem NeckFrontierState.exists_outward_graph_of_neck
     (S : NeckFrontierState g eps ι) (i : ι) (hi : i ∈ S.alive)
     (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hneck : Nonempty (SpatialNeck g eps
@@ -296,7 +296,7 @@ private theorem NeckFrontierState.adapt_frontier
     · obtain ⟨j, hxj⟩ := mem_iUnion.mp hxr
       exact mem_iUnion₂.mpr ⟨j.val, j.property.1, (S.sphere j.val).range_map.symm ▸ hxj⟩
 
-private theorem NeckFrontierState.exists_step_at_of_neck_central
+theorem NeckFrontierState.exists_step_at_of_neck_central
     (S : NeckFrontierState g eps ι) (i : ι) (hi : i ∈ S.alive)
     (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
@@ -1381,7 +1381,7 @@ private theorem NeckFrontierState.exists_original_end_family
     (fun i hi => (hfair i hi).mono (fun _ hn => hn.2))
   exact ⟨S, hsub, halive, Θ, hends, hdisjoint, hfull⟩
 
-private theorem NeckFrontierState.exists_saved_end_family_of_fair_process
+theorem NeckFrontierState.exists_saved_end_family_of_fair_process
     [PreconnectedSpace M]
     (S₀ : NeckFrontierState g eps ι)
     (hepsrec : eps ≤ 1 / 156000)
@@ -1626,7 +1626,7 @@ private theorem NeckFrontierState.exists_end_family
   intro i
   simpa only [hsphere] using hends i
 
-private theorem NeckFrontierState.exists_proper_end_of_process
+theorem NeckFrontierState.exists_proper_end_of_process
     (S₀ : NeckFrontierState g eps ι)
     (hepsrec : eps ≤ 1 / 156000)
     (hcompact : ∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B})
