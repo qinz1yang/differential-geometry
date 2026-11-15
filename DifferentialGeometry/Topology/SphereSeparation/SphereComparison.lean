@@ -4,6 +4,7 @@ public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 public import Mathlib.Topology.Homotopy.Contractible
 public import DifferentialGeometry.Topology.SphereSeparation.SphereCohomology
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
+public import DifferentialGeometry.Topology.SphereSeparation.SubdivisionPrism
 
 @[expose] public section
 
@@ -130,20 +131,15 @@ noncomputable def dualCochainHomotopyEquiv
     exact (dualCochainHomotopy e.homotopyHomInvId).trans
       (_root_.Homotopy.ofEq (dualCochainMap_id _))
 
-noncomputable abbrev comparisonSingularChainComplex (X : TopCat) :
-    ChainComplex (ModuleCat ℤ) ℕ :=
-  ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
-    (ModuleCat.of ℤ ℤ)).obj X
-
 noncomputable abbrev integerSingularChains (X : TopCat) :
     ChainComplex (ModuleCat ℤ) ℕ :=
-  comparisonSingularChainComplex X
+  PrismChains X
 
 noncomputable def singularChainHomotopyEquivOfHomotopyEquiv
     {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (e : ContinuousMap.HomotopyEquiv X Y) :
-    HomotopyEquiv (comparisonSingularChainComplex (TopCat.of X))
-      (comparisonSingularChainComplex (TopCat.of Y)) where
+    HomotopyEquiv (PrismChains (TopCat.of X))
+      (PrismChains (TopCat.of Y)) where
   hom := ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
     (ModuleCat.of ℤ ℤ)).map (TopCat.ofHom e.toFun)
   inv := ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj

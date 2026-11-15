@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Geometry.Manifold.Submersion
+public import DifferentialGeometry.Topology.Manifold.LinearChartSubmanifold
 
 @[expose] public section
 
@@ -82,12 +83,9 @@ end Chart
 
 variable {ι : Type*}
 
-def linearChartIdx (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ i, O i) (y : W) : ι :=
-  Classical.choose (mem_iUnion.mp (hcov y.2))
-
 omit [NormedAddCommGroup H] [NormedSpace ℝ H] in
 theorem mem_linearChartIdx (W : Set H) (O : ι → Set H) (hcov : W ⊆ ⋃ i, O i) (y : W) :
-    y.1 ∈ O (linearChartIdx W O hcov y) :=
+    y.1 ∈ O (continuousLinearChartIndex W O hcov y) :=
   Classical.choose_spec (mem_iUnion.mp (hcov y.2))
 
 def linearChartAt (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff ℝ ∞ (κ i))
@@ -96,9 +94,9 @@ def linearChartAt (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff ℝ 
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (y : W) : OpenPartialHomeomorph W E :=
-  linearChart W (κ (linearChartIdx W O hcov y))
-    (hκs (linearChartIdx W O hcov y)) (φ (linearChartIdx W O hcov y))
-    (O (linearChartIdx W O hcov y)) r (hO _) (hφs _).continuousOn (hφ _) (hκ _) y
+  linearChart W (κ (continuousLinearChartIndex W O hcov y))
+    (hκs (continuousLinearChartIndex W O hcov y)) (φ (continuousLinearChartIndex W O hcov y))
+    (O (continuousLinearChartIndex W O hcov y)) r (hO _) (hφs _).continuousOn (hφ _) (hκ _) y
 
 theorem linearChartAt_symm_val (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff ℝ ∞ (κ i))
     (φ : ι → E → H)
@@ -107,7 +105,7 @@ theorem linearChartAt_symm_val (W : Set H) (κ : ι → H → E) (hκs : ∀ i, 
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (y : W) {b : E} (hb : b ∈ ball (0 : E) r) :
     ((linearChartAt W κ hκs φ O r hO hφs hφ hκ hcov y).symm b : H) =
-      φ (linearChartIdx W O hcov y) b :=
+      φ (continuousLinearChartIndex W O hcov y) b :=
   linearChart_symm_val _ _ _ _ _ _ _ _ _ _ _ hb
 
 @[reducible]
@@ -138,9 +136,9 @@ theorem linearIsManifold (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDi
   change ContDiffOn ℝ ∞ (𝓘(ℝ, E) ∘ _ ∘ (𝓘(ℝ, E)).symm) _
   simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
     Function.comp_id, Function.id_comp, Set.preimage_id, Set.range_id, Set.inter_univ]
-  refine ((hκs (linearChartIdx W O hcov y)).comp_contDiffOn
-    ((hφs (linearChartIdx W O hcov x)).mono fun b hb => hb.1)).congr fun b hb => ?_
-  exact congrArg (κ (linearChartIdx W O hcov y))
+  refine ((hκs (continuousLinearChartIndex W O hcov y)).comp_contDiffOn
+    ((hφs (continuousLinearChartIndex W O hcov x)).mono fun b hb => hb.1)).congr fun b hb => ?_
+  exact congrArg (κ (continuousLinearChartIndex W O hcov y))
     (linearChartAt_symm_val W κ hκs φ O r hO hφs hφ hκ hcov x hb.1)
 
 theorem contMDiff_linearInclusion (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff ℝ ∞
@@ -160,7 +158,7 @@ theorem contMDiff_linearInclusion (W : Set H) (κ : ι → H → E) (hκs : ∀ 
     ((linearChartAt W κ hκs φ O r hO hφs hφ hκ hcov x) x)
   have hc : ContDiffOn ℝ ∞
       (Subtype.val ∘ (linearChartAt W κ hκs φ O r hO hφs hφ hκ hcov x).symm) (ball 0 r) :=
-    (hφs (linearChartIdx W O hcov x)).congr fun b hb =>
+    (hφs (continuousLinearChartIndex W O hcov x)).congr fun b hb =>
       linearChartAt_symm_val W κ hκs φ O r hO hφs hφ hκ hcov x hb
   exact hc.contMDiffOn.contMDiffAt (isOpen_ball.mem_nhds
     ((linearChartAt W κ hκs φ O r hO hφs hφ hκ hcov x).map_source (mem_chart_source E x)))
@@ -182,9 +180,9 @@ theorem mfderiv_linearInclusion_injective (W : Set H) (κ : ι → H → E)
     ⟨(contMDiffOn_chart (n := ∞)).mdifferentiableOn (by simp),
       (contMDiffOn_chart_symm (n := ∞)).mdifferentiableOn (by simp)⟩
   have hci := hcd.mfderiv_injective (mem_chart_source E x)
-  let gk : H → E := κ (linearChartIdx W O hcov x)
+  let gk : H → E := κ (continuousLinearChartIndex W O hcov x)
   have hgd : MDifferentiableAt 𝓘(ℝ, H) 𝓘(ℝ, E) gk (x : H) :=
-    (((hκs (linearChartIdx W O hcov x)).differentiable (by simp)) (x : H)).mdifferentiableAt
+    (((hκs (continuousLinearChartIndex W O hcov x)).differentiable (by simp)) (x : H)).mdifferentiableAt
   have hid := ((contMDiff_linearInclusion W κ hκs φ O r hO hφs hφ hκ hcov) x).mdifferentiableAt
     (by simp)
   have hd : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) c x =

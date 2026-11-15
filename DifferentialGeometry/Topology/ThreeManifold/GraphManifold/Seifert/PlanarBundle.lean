@@ -203,8 +203,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-def holeOut (a b : ℝ) : Set ℂ := {z | 1 / 4 ≤ (z.re - a) ^ 2 + (z.im - b) ^ 2}
-
 def holeHeight (a b x : ℝ) : ℝ := b + Real.sqrt (1 / 4 - (x - a) ^ 2)
 
 theorem continuous_holeHeight (a b : ℝ) : Continuous (holeHeight a b) := by
@@ -296,10 +294,8 @@ private theorem convex_comb_lt {c u v t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (
 
 theorem contractibleSpace_planarBox_inter_holeOut {a b x₁ x₂ y₁ y₂ : ℝ} (hy₁ : b ≤ y₁)
     (hw : b + 1 / 2 < y₂ ∨ (x₂ - x₁) ^ 2 < 4 * (1 / 4 - (y₂ - b) ^ 2))
-    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ holeOut a b).Nonempty) :
-    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ holeOut a b) := by
-  change ContractibleSpace ↥(DifferentialGeometry.Topology.Planar.planarBox x₁ x₂ y₁ y₂ ∩
-    DifferentialGeometry.Topology.Planar.holeOut a b)
+    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut a b).Nonempty) :
+    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut a b) := by
   exact DifferentialGeometry.Topology.contractibleSpace_planarBox_inter_holeOut hy₁ hw hne
 
 theorem contractibleSpace_of_mem_iff (φ : ℂ ≃ₜ ℂ) {S S' : Set ℂ} (h : ∀ z, z ∈ S ↔ φ z ∈ S')
@@ -331,17 +327,17 @@ theorem reflectAt_im (c : ℝ) (z : ℂ) : (reflectAt c z).im = z.im := by
 
 theorem contractibleSpace_planarBox_inter_holeOut_below {c x₁ x₂ y₁ y₂ : ℝ} (hy₂ : y₂ ≤ 0)
     (hw : y₁ < -(1 / 2) ∨ (x₂ - x₁) ^ 2 < 4 * (1 / 4 - y₁ ^ 2))
-    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0).Nonempty) :
-    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0) := by
-  have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0 ↔
-      Complex.conjCLE.toHomeomorph z ∈ planarBox x₁ x₂ (-y₂) (-y₁) ∩ holeOut c 0 := by
+    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0).Nonempty) :
+    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0) := by
+  have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0 ↔
+      Complex.conjCLE.toHomeomorph z ∈ planarBox x₁ x₂ (-y₂) (-y₁) ∩ DifferentialGeometry.Topology.Planar.holeOut c 0 := by
     intro z
-    change z ∈ planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0 ↔
-      starRingEnd ℂ z ∈ planarBox x₁ x₂ (-y₂) (-y₁) ∩ holeOut c 0
-    simp only [planarBox, holeOut, mem_inter_iff, mem_ofPred_eq, Complex.conj_re, Complex.conj_im]
+    change z ∈ planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0 ↔
+      starRingEnd ℂ z ∈ planarBox x₁ x₂ (-y₂) (-y₁) ∩ DifferentialGeometry.Topology.Planar.holeOut c 0
+    simp only [planarBox, DifferentialGeometry.Topology.Planar.holeOut, mem_inter_iff, mem_ofPred_eq, Complex.conj_re, Complex.conj_im]
     constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
       refine ⟨⟨h1, h2, by linarith only [h4], by linarith only [h3]⟩, by nlinarith only [h5]⟩
-  have : ContractibleSpace ↥(planarBox x₁ x₂ (-y₂) (-y₁) ∩ holeOut c 0) :=
+  have : ContractibleSpace ↥(planarBox x₁ x₂ (-y₂) (-y₁) ∩ DifferentialGeometry.Topology.Planar.holeOut c 0) :=
     contractibleSpace_planarBox_inter_holeOut (by linarith only [hy₂])
       (by rcases hw with hw | hw
           · exact Or.inl (by linarith only [hw])
@@ -351,31 +347,31 @@ theorem contractibleSpace_planarBox_inter_holeOut_below {c x₁ x₂ y₁ y₂ :
 
 theorem contractibleSpace_planarBox_inter_holeOut_right {c x₁ x₂ y₁ y₂ : ℝ} (hx₁ : c ≤ x₁)
     (hw : c + 1 / 2 < x₂ ∨ (y₂ - y₁) ^ 2 < 4 * (1 / 4 - (x₂ - c) ^ 2))
-    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0).Nonempty) :
-    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0) := by
-  have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0 ↔
-      swapReImHomeomorph z ∈ planarBox y₁ y₂ x₁ x₂ ∩ holeOut 0 c := by
+    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0).Nonempty) :
+    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0) := by
+  have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0 ↔
+      swapReImHomeomorph z ∈ planarBox y₁ y₂ x₁ x₂ ∩ DifferentialGeometry.Topology.Planar.holeOut 0 c := by
     intro z
     change _ ↔ swapReIm z ∈ _
-    simp only [planarBox, holeOut, mem_inter_iff, mem_ofPred_eq, swapReIm_re, swapReIm_im]
+    simp only [planarBox, DifferentialGeometry.Topology.Planar.holeOut, mem_inter_iff, mem_ofPred_eq, swapReIm_re, swapReIm_im]
     constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
       refine ⟨⟨by assumption, by assumption, by assumption, by assumption⟩,
         by nlinarith only [h5]⟩
-  have : ContractibleSpace ↥(planarBox y₁ y₂ x₁ x₂ ∩ holeOut 0 c) :=
+  have : ContractibleSpace ↥(planarBox y₁ y₂ x₁ x₂ ∩ DifferentialGeometry.Topology.Planar.holeOut 0 c) :=
     contractibleSpace_planarBox_inter_holeOut hx₁ hw (nonempty_of_mem_iff _ h hne)
   exact contractibleSpace_of_mem_iff _ h
 
 theorem contractibleSpace_planarBox_inter_holeOut_left {c x₁ x₂ y₁ y₂ : ℝ} (hx₂ : x₂ ≤ c)
     (hw : x₁ < c - 1 / 2 ∨ (y₂ - y₁) ^ 2 < 4 * (1 / 4 - (x₁ - c) ^ 2))
-    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0).Nonempty) :
-    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0) := by
-  have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0 ↔
-      reflectAt c z ∈ planarBox (2 * c - x₂) (2 * c - x₁) y₁ y₂ ∩ holeOut c 0 := by
+    (hne : (planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0).Nonempty) :
+    ContractibleSpace ↥(planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0) := by
+  have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0 ↔
+      reflectAt c z ∈ planarBox (2 * c - x₂) (2 * c - x₁) y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0 := by
     intro z
-    simp only [planarBox, holeOut, mem_inter_iff, mem_ofPred_eq, reflectAt_re, reflectAt_im]
+    simp only [planarBox, DifferentialGeometry.Topology.Planar.holeOut, mem_inter_iff, mem_ofPred_eq, reflectAt_re, reflectAt_im]
     constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
       refine ⟨⟨by linarith only [h2], by linarith only [h1], h3, h4⟩, by nlinarith only [h5]⟩
-  have : ContractibleSpace ↥(planarBox (2 * c - x₂) (2 * c - x₁) y₁ y₂ ∩ holeOut c 0) :=
+  have : ContractibleSpace ↥(planarBox (2 * c - x₂) (2 * c - x₁) y₁ y₂ ∩ DifferentialGeometry.Topology.Planar.holeOut c 0) :=
     contractibleSpace_planarBox_inter_holeOut_right (by linarith only [hx₂])
       (by rcases hw with hw | hw
           · exact Or.inl (by linarith)
@@ -383,7 +379,7 @@ theorem contractibleSpace_planarBox_inter_holeOut_left {c x₁ x₂ y₁ y₂ : 
       (nonempty_of_mem_iff _ h hne)
   exact contractibleSpace_of_mem_iff _ h
 
-theorem mem_holeOut_iff (c : ℝ) (z : ℂ) : z ∈ holeOut c 0 ↔ 1 / 2 ≤ ‖z - c‖ := by
+theorem mem_holeOut_iff (c : ℝ) (z : ℂ) : z ∈ DifferentialGeometry.Topology.Planar.holeOut c 0 ↔ 1 / 2 ≤ ‖z - c‖ := by
   have h : ‖z - c‖ ^ 2 = (z.re - c) ^ 2 + (z.im - 0) ^ 2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]
     simp only [Complex.sub_re, Complex.ofReal_re, Complex.sub_im, Complex.ofReal_im, sub_zero]
@@ -397,14 +393,14 @@ theorem mem_holeOut_iff (c : ℝ) (z : ℂ) : z ∈ holeOut c 0 ↔ 1 / 2 ≤ �
   · intro h1
     nlinarith only [h1, h0]
 
-theorem planarModel_two : planarModel 2 = Metric.closedBall (0 : ℂ) 3 ∩ holeOut 0 0 := by
+theorem planarModel_two : planarModel 2 = Metric.closedBall (0 : ℂ) 3 ∩ DifferentialGeometry.Topology.Planar.holeOut 0 0 := by
   ext z
   simp only [planarModel, mem_ofPred_eq, mem_inter_iff, Metric.mem_closedBall, dist_zero_right,
     mem_holeOut_iff, Fin.forall_fin_two]
   simp [planarCenter]
 
 theorem planarModel_three : planarModel 3 =
-    Metric.closedBall (0 : ℂ) 3 ∩ holeOut (3 / 2) 0 ∩ holeOut (-(3 / 2)) 0 := by
+    Metric.closedBall (0 : ℂ) 3 ∩ DifferentialGeometry.Topology.Planar.holeOut (3 / 2) 0 ∩ DifferentialGeometry.Topology.Planar.holeOut (-(3 / 2)) 0 := by
   ext z
   simp only [planarModel, mem_ofPred_eq, mem_inter_iff, Metric.mem_closedBall, dist_zero_right,
     mem_holeOut_iff, Fin.forall_fin_succ]
@@ -446,9 +442,9 @@ theorem sq_le_sq_of_nonneg_of_le {y A : ℝ} (h0 : 0 ≤ y) (h1 : y ≤ A) : y ^
 private theorem contractibleSpace_box_aux {h : ℝ} (hh : 0 < h) (hh8 : h ≤ 1 / 8) {N : ℤ}
     (hN' : (N : ℝ) * h = 1 / 2) (g i j : ℤ)
     (hne : (planarBox ((i + 3 / 4) * h - h / 2) ((i + 3 / 4) * h) ((j + 3 / 4) * h - h / 2)
-      ((j + 3 / 4) * h + h) ∩ holeOut (g * h) 0).Nonempty) :
+      ((j + 3 / 4) * h + h) ∩ DifferentialGeometry.Topology.Planar.holeOut (g * h) 0).Nonempty) :
     ContractibleSpace ↥(planarBox ((i + 3 / 4) * h - h / 2) ((i + 3 / 4) * h)
-      ((j + 3 / 4) * h - h / 2) ((j + 3 / 4) * h + h) ∩ holeOut (g * h) 0) := by
+      ((j + 3 / 4) * h - h / 2) ((j + 3 / 4) * h + h) ∩ DifferentialGeometry.Topology.Planar.holeOut (g * h) 0) := by
   rcases le_or_gt 0 j with hj | hj
   · refine contractibleSpace_planarBox_inter_holeOut ?_ ?_ hne
     · have : (0 : ℝ) ≤ j := by exact_mod_cast hj
@@ -522,8 +518,8 @@ private theorem contractibleSpace_box_aux {h : ℝ} (hh : 0 < h) (hh8 : h ≤ 1 
         nlinarith
 
 theorem contractibleSpace_gridBox_inter_holeOut {n : ℕ} (hn : 0 < n) (g i j : ℤ)
-    (hne : (gridBox n i j ∩ holeOut (g * gridH n) 0).Nonempty) :
-    ContractibleSpace ↥(gridBox n i j ∩ holeOut (g * gridH n) 0) := by
+    (hne : (gridBox n i j ∩ DifferentialGeometry.Topology.Planar.holeOut (g * gridH n) 0).Nonempty) :
+    ContractibleSpace ↥(gridBox n i j ∩ DifferentialGeometry.Topology.Planar.holeOut (g * gridH n) 0) := by
   have hh8 : gridH n ≤ 1 / 8 := by
     unfold gridH
     have : (1 : ℝ) ≤ n := by exact_mod_cast hn
@@ -572,7 +568,7 @@ theorem norm_sub_lt_of_mem_gridBox {n : ℕ} (hn : 0 < n) {i j : ℤ} {z w : ℂ
 theorem gridBox_inter_eq_of_hole {n : ℕ} (hn : 0 < n) {i j : ℤ} {γ : ℝ} {T : Set ℂ}
     (hT : ∀ z : ℂ, ‖z - γ‖ < 1 → z ∈ T) {p : ℂ} (hp : p ∈ gridBox n i j)
     (hpγ : ‖p - γ‖ < 1 / 2) :
-    gridBox n i j ∩ (T ∩ holeOut γ 0) = gridBox n i j ∩ holeOut γ 0 := by
+    gridBox n i j ∩ (T ∩ DifferentialGeometry.Topology.Planar.holeOut γ 0) = gridBox n i j ∩ DifferentialGeometry.Topology.Planar.holeOut γ 0 := by
   ext z
   constructor
   · rintro ⟨hz, -, hz'⟩
@@ -599,15 +595,15 @@ theorem twelve_mul_gridH {n : ℕ} (hn : 0 < n) : (((12 * n : ℕ) : ℤ) : ℝ)
 theorem contractibleSpace_gridBox_inter_of_hole {n : ℕ} (hn : 0 < n) {i j : ℤ} (g : ℤ)
     {T : Set ℂ} (hT : ∀ z : ℂ, ‖z - ((g * gridH n : ℝ) : ℂ)‖ < 1 → z ∈ T)
     (hp : ∃ p ∈ gridBox n i j, ‖p - ((g * gridH n : ℝ) : ℂ)‖ < 1 / 2)
-    (hne : (gridBox n i j ∩ (T ∩ holeOut (g * gridH n) 0)).Nonempty) :
-    ContractibleSpace ↥(gridBox n i j ∩ (T ∩ holeOut (g * gridH n) 0)) := by
+    (hne : (gridBox n i j ∩ (T ∩ DifferentialGeometry.Topology.Planar.holeOut (g * gridH n) 0)).Nonempty) :
+    ContractibleSpace ↥(gridBox n i j ∩ (T ∩ DifferentialGeometry.Topology.Planar.holeOut (g * gridH n) 0)) := by
   obtain ⟨p, hp, hpγ⟩ := hp
   rw [gridBox_inter_eq_of_hole hn hT hp hpγ] at hne ⊢
   exact contractibleSpace_gridBox_inter_holeOut hn g i j hne
 
 theorem gridBox_inter_eq_of_not_hole {n : ℕ} {i j : ℤ} {γ : ℝ} {T : Set ℂ}
     (hp : ¬ ∃ p ∈ gridBox n i j, ‖p - (γ : ℂ)‖ < 1 / 2) :
-    gridBox n i j ∩ (T ∩ holeOut γ 0) = gridBox n i j ∩ T := by
+    gridBox n i j ∩ (T ∩ DifferentialGeometry.Topology.Planar.holeOut γ 0) = gridBox n i j ∩ T := by
   push Not at hp
   ext z
   constructor
@@ -642,7 +638,7 @@ theorem contractibleSpace_gridBox_inter_planarModel {n : ℕ} (hn : 0 < n) {k : 
   · rw [planarModel_one] at hne ⊢
     exact contractibleSpace_gridBox_inter_ball hne
   · have he2 : planarModel 2 =
-        Metric.closedBall (0 : ℂ) 3 ∩ holeOut (((0 : ℤ) : ℝ) * gridH n) 0 := by
+        Metric.closedBall (0 : ℂ) 3 ∩ DifferentialGeometry.Topology.Planar.holeOut (((0 : ℤ) : ℝ) * gridH n) 0 := by
       rw [planarModel_two, h0]
     rw [he2] at hne ⊢
     by_cases hp : ∃ p ∈ gridBox n i j, ‖p - (((0 : ℤ) * gridH n : ℝ) : ℂ)‖ < 1 / 2
@@ -654,8 +650,8 @@ theorem contractibleSpace_gridBox_inter_planarModel {n : ℕ} (hn : 0 < n) {k : 
     · rw [gridBox_inter_eq_of_not_hole hp] at hne ⊢
       exact contractibleSpace_gridBox_inter_ball hne
   · have he : planarModel 3 = (Metric.closedBall (0 : ℂ) 3 ∩
-        holeOut ((-((12 * n : ℕ) : ℤ) : ℤ) * gridH n) 0) ∩
-        holeOut (((12 * n : ℕ) : ℤ) * gridH n) 0 := by
+        DifferentialGeometry.Topology.Planar.holeOut ((-((12 * n : ℕ) : ℤ) : ℤ) * gridH n) 0) ∩
+        DifferentialGeometry.Topology.Planar.holeOut (((12 * n : ℕ) : ℤ) * gridH n) 0 := by
       rw [planarModel_three, h32, hm32]
       ext z
       simp only [mem_inter_iff]
@@ -761,7 +757,7 @@ theorem hSliceGood_stripPiece {a b L R x₀ : ℝ} (hx₀ : x₀ ∈ Ioo L R) :
     exact ⟨hy.1, hy.2, hx₀.1, hx₀.2⟩
 
 theorem ofReal_add_mem_holeOut_iff (x y γ b : ℝ) :
-    (x : ℂ) + (y : ℂ) * I ∈ holeOut γ b ↔ 1 / 4 ≤ (x - γ) ^ 2 + (y - b) ^ 2 := by
+    (x : ℂ) + (y : ℂ) * I ∈ DifferentialGeometry.Topology.Planar.holeOut γ b ↔ 1 / 4 ≤ (x - γ) ^ 2 + (y - b) ^ 2 := by
   change 1 / 4 ≤ (((x : ℂ) + (y : ℂ) * I).re - γ) ^ 2 + (((x : ℂ) + (y : ℂ) * I).im - b) ^ 2 ↔ _
   rw [(re_im_ofReal_add x y).1, (re_im_ofReal_add x y).2]
 
@@ -808,7 +804,7 @@ theorem hSliceGood_stripPiece_ball {a b L R x₀ : ℝ} (hx₀ : x₀ ∈ Ioo L 
 
 theorem hSliceGood_stripPiece_holeOut {a b L R x₀ γ : ℝ} (hx₀ : x₀ ∈ Ioo L R)
     (hγ : γ ≤ L ∨ R ≤ γ) (hx₀γ : 1 / 4 ≤ (x₀ - γ) ^ 2) :
-    HSliceGood (stripPiece a b L R ∩ holeOut γ 0) x₀ a b := by
+    HSliceGood (stripPiece a b L R ∩ DifferentialGeometry.Topology.Planar.holeOut γ 0) x₀ a b := by
   have hP := hSliceGood_stripPiece (a := a) (b := b) hx₀
   refine ⟨fun z hz t ht => ⟨hP.1 z hz.1 t ht, ?_⟩,
     fun z hz y₀ hy₀ t ht => ⟨hP.2 z hz.1 y₀ hy₀ t ht, ?_⟩⟩
@@ -1139,7 +1135,7 @@ theorem gridStrip_decomp {B : Type*} [TopologicalSpace B] {ε : B → ℂ}
       · exact ⟨1, by simp; linarith only [h.2, h4], by simp; linarith only [h.2, h4]⟩
     · intro i hne
       have hse : ∀ T : Set ℂ, T ∩ planarModel 2 =
-          (T ∩ Metric.closedBall (0 : ℂ) 3) ∩ (T ∩ holeOut 0 0) := by
+          (T ∩ Metric.closedBall (0 : ℂ) 3) ∩ (T ∩ DifferentialGeometry.Topology.Planar.holeOut 0 0) := by
         intro T
         rw [planarModel_two, Set.inter_inter_distrib_left]
       rw [hse] at hne ⊢
@@ -1173,7 +1169,7 @@ theorem gridStrip_decomp {B : Type*} [TopologicalSpace B] {ε : B → ℂ}
       · exact ⟨2, by simp; linarith only [h.2, h6], by simp; linarith only [h.2, h6]⟩
     · intro i hne
       have hse : ∀ T : Set ℂ, T ∩ planarModel 3 = ((T ∩ Metric.closedBall (0 : ℂ) 3) ∩
-          (T ∩ holeOut (3 / 2) 0)) ∩ (T ∩ holeOut (-(3 / 2)) 0) := by
+          (T ∩ DifferentialGeometry.Topology.Planar.holeOut (3 / 2) 0)) ∩ (T ∩ DifferentialGeometry.Topology.Planar.holeOut (-(3 / 2)) 0) := by
         intro T
         rw [planarModel_three]
         ext z

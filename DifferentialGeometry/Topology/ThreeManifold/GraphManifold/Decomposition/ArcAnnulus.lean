@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRow
 
 @[expose] public section
 
@@ -308,14 +309,6 @@ theorem CircleRegion.exists_annulusOn (γ : ℝ → R.Base) (hγ : Continuous γ
   rw [hM1] at h1 h2 h3 h4
   exact ⟨A, h1, h2, h3, h4⟩
 
-def sphereCircleHomeomorph :
-    Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ≃ₜ Circle :=
-  (Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype fun z => by
-    change z ∈ Metric.sphere (0 : ℂ) 1 ↔
-      Complex.orthonormalBasisOneI.repr z ∈ Metric.sphere 0 1
-    rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm,
-      Complex.orthonormalBasisOneI.repr.norm_map]).symm
-
 theorem CircleRegion.exists_annulus (γ : Icc (0 : ℝ) 1 → R.Base) (hγ : Continuous γ)
     (hinj : Injective γ) :
     ∃ A : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1 → W.Carrier,
@@ -333,7 +326,7 @@ theorem CircleRegion.exists_annulus (γ : Icc (0 : ℝ) 1 → R.Base) (hγ : Con
     have := hinj ((hγ'v ⟨t, ht⟩).symm.trans (h.trans (hγ'v ⟨t', ht'⟩)))
     exact congrArg Subtype.val this
   obtain ⟨A, h1, h2, h3, h4⟩ := R.exists_annulusOn γ' hγ' hinj' x₀
-  let e := sphereCircleHomeomorph
+  let e := DifferentialGeometry.Topology.Surface.sphereTwoCircleHomeomorph
   have hmem : ∀ q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1,
       (e q.1, q.2.1) ∈ (univ : Set Circle) ×ˢ Icc (0 : ℝ) 1 := fun q => ⟨mem_univ _, q.2.2⟩
   refine ⟨fun q => A (e q.1, q.2.1), ?_, ?_, ?_, ?_⟩

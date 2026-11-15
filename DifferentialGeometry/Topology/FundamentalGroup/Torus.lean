@@ -7,24 +7,17 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+public import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRow
 
 @[expose] public section
 
 namespace DifferentialGeometry.Topology
 
-noncomputable def euclideanCircleHomeomorph :
-    Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ≃ₜ Circle :=
-  (Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype fun z => by
-    change z ∈ Metric.sphere (0 : ℂ) 1 ↔
-      Complex.orthonormalBasisOneI.repr z ∈ Metric.sphere 0 1
-    rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm,
-      Complex.orthonormalBasisOneI.repr.norm_map]).symm
-
 noncomputable def fundamentalGroupTorusEquivIntProd
     (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ×
       Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :
     FundamentalGroup _ p ≃* Multiplicative ℤ × Multiplicative ℤ := by
-  let e := euclideanCircleHomeomorph.prodCongr euclideanCircleHomeomorph
+  let e := DifferentialGeometry.Topology.Surface.sphereTwoCircleHomeomorph.prodCongr DifferentialGeometry.Topology.Surface.sphereTwoCircleHomeomorph
   let c := fun z : Circle =>
     (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected z (1 : Circle)).trans
       fundamentalGroupCircleEquivInt

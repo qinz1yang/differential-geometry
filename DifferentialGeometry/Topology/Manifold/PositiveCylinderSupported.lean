@@ -13,16 +13,14 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
 
 abbrev PositiveCylinderSupported.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-abbrev PositiveCylinderSupported.Pos : TopologicalSpace.Opens SphereCylinder :=
-  ⟨univ ×ˢ Ioi (0 : ℝ),isOpen_univ.prod isOpen_Ioi⟩
 
 theorem exists_supported_diffeomorph_matching_positive_cylinder_sphere
-    (σ : PositiveCylinderSupported.S2 → PositiveCylinderSupported.Pos) (hσ : IsSmoothEmbedding (𝓡 2) SphereCylinderModel ∞ σ)
+    (σ : PositiveCylinderSupported.S2 → TruncatedCylinderAnnulus.Pos) (hσ : IsSmoothEmbedding (𝓡 2) SphereCylinderModel ∞ σ)
     (p : SphereSeparation.ComplementPair (range σ))
     (hleft : range σ ⊆ closure p.left) (hright : range σ ⊆ closure p.right)
-    (hK : IsCompact (closure ((Subtype.val : PositiveCylinderSupported.Pos → SphereCylinder) '' p.left)))
+    (hK : IsCompact (closure ((Subtype.val : TruncatedCylinderAnnulus.Pos → SphereCylinder) '' p.left)))
     {ρ a b : ℝ} (ha : 0 < a) (hρa : ρ < a) (hab : a < b)
-    (hlow : ∀ q : PositiveCylinderSupported.Pos, q.val.2 < b → q ∈ p.left)
+    (hlow : ∀ q : TruncatedCylinderAnnulus.Pos, q.val.2 < b → q ∈ p.left)
     (hdepth : ∀ q : PositiveCylinderSupported.S2, b < (σ q).val.2) :
     ∃ (F : SphereCylinder ≃ₘ⟮SphereCylinderModel,SphereCylinderModel⟯ SphereCylinder)
       (η : Diffeomorph (𝓡 2) (𝓡 2) PositiveCylinderSupported.S2 PositiveCylinderSupported.S2 ∞),

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Topology.Manifold.Collar.InwardHomotopy
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -156,16 +157,14 @@ theorem isOpen_image_of_isLocalDiffeomorphAt {f : M → N} {U : Set M} (hU : IsO
 
 end InteriorInverse
 
-def clampHalf (s : ℝ) : EuclideanHalfSpace 1 := halfSpacePoint (max s 0) (le_max_right s 0)
-
-theorem continuous_clampHalf : Continuous clampHalf :=
+theorem continuous_clampHalf : Continuous DifferentialGeometry.Topology.Manifold.collarHalfPoint :=
   Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp
     (continuous_pi fun _ => continuous_id.max continuous_const)) _
 
-theorem clampHalf_of_nonneg {s : ℝ} (hs : 0 ≤ s) : clampHalf s = halfSpacePoint s hs :=
-  (halfPoint_eq_self (clampHalf s) hs (max_eq_left hs).symm).symm
+theorem clampHalf_of_nonneg {s : ℝ} (hs : 0 ≤ s) : DifferentialGeometry.Topology.Manifold.collarHalfPoint s = halfSpacePoint s hs :=
+  (halfPoint_eq_self (DifferentialGeometry.Topology.Manifold.collarHalfPoint s) hs (max_eq_left hs).symm).symm
 
-theorem clampHalf_zero : clampHalf 0 = halfZero := clampHalf_of_nonneg le_rfl
+theorem clampHalf_zero : DifferentialGeometry.Topology.Manifold.collarHalfPoint 0 = halfZero := clampHalf_of_nonneg le_rfl
 
 instance (k : CarrierModel) : Nonempty k.Space := by
   cases k
@@ -405,16 +404,16 @@ theorem fold_rightPt (c : Fin S.seamCount) (t : Torus) :
   S.fold_rightCollar c (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t)
 
 def leftSweep (c : Fin S.seamCount) (p : Torus × ℝ) : S.Cut :=
-  S.sideCollar (S.side c true) (p.1, clampHalf (-p.2))
+  S.sideCollar (S.side c true) (p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint (-p.2))
 
 def rightSweep (c : Fin S.seamCount) (p : Torus × ℝ) : S.Cut :=
-  S.sideCollar (S.side c false) (S.matching c p.1, clampHalf p.2)
+  S.sideCollar (S.side c false) (S.matching c p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint p.2)
 
 theorem continuousAt_leftSweep (c : Fin S.seamCount) (t : Torus) :
     ContinuousAt (S.leftSweep c) (t, 0) := by
-  have hin : Continuous fun p : Torus × ℝ => (p.1, clampHalf (-p.2)) :=
+  have hin : Continuous fun p : Torus × ℝ => (p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint (-p.2)) :=
     continuous_fst.prodMk (continuous_clampHalf.comp continuous_snd.neg)
-  have hpt : (fun p : Torus × ℝ => (p.1, clampHalf (-p.2))) (t, 0) = (t, halfZero) := by
+  have hpt : (fun p : Torus × ℝ => (p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint (-p.2))) (t, 0) = (t, halfZero) := by
     simp only [neg_zero, clampHalf_zero]
   refine ContinuousAt.comp_of_eq ?_ hin.continuousAt hpt
   exact (S.sideCollar _).contMDiffOn.continuousOn.continuousAt
@@ -423,10 +422,10 @@ theorem continuousAt_leftSweep (c : Fin S.seamCount) (t : Torus) :
 
 theorem continuousAt_rightSweep (c : Fin S.seamCount) (t : Torus) :
     ContinuousAt (S.rightSweep c) (t, 0) := by
-  have hin : Continuous fun p : Torus × ℝ => (S.matching c p.1, clampHalf p.2) :=
+  have hin : Continuous fun p : Torus × ℝ => (S.matching c p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint p.2) :=
     ((S.matching c).continuous.comp continuous_fst).prodMk
       (continuous_clampHalf.comp continuous_snd)
-  have hpt : (fun p : Torus × ℝ => (S.matching c p.1, clampHalf p.2)) (t, 0) =
+  have hpt : (fun p : Torus × ℝ => (S.matching c p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint p.2)) (t, 0) =
       (S.matching c t, halfZero) := by
     simp only [clampHalf_zero]
   refine ContinuousAt.comp_of_eq ?_ hin.continuousAt hpt
@@ -435,37 +434,37 @@ theorem continuousAt_rightSweep (c : Fin S.seamCount) (t : Torus) :
       ((S.sideCollar_source _).symm ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource _))
 
 theorem leftSweep_zero (c : Fin S.seamCount) (t : Torus) : S.leftSweep c (t, 0) = S.leftPt c t := by
-  change S.sideCollar _ (t, clampHalf (-0)) = S.sideCollar _ (t, halfZero)
+  change S.sideCollar _ (t, DifferentialGeometry.Topology.Manifold.collarHalfPoint (-0)) = S.sideCollar _ (t, halfZero)
   rw [neg_zero, clampHalf_zero]
 
 theorem rightSweep_zero (c : Fin S.seamCount) (t : Torus) :
     S.rightSweep c (t, 0) = S.rightPt c t := by
-  change S.sideCollar _ (S.matching c t, clampHalf 0) = S.sideCollar _ (S.matching c t, halfZero)
+  change S.sideCollar _ (S.matching c t, DifferentialGeometry.Topology.Manifold.collarHalfPoint 0) = S.sideCollar _ (S.matching c t, halfZero)
   rw [clampHalf_zero]
 
 theorem fold_leftSweep (c : Fin S.seamCount) {p : Torus × ℝ} (hp : p ∈ signedCollarSource)
     (h0 : p.2 ≤ 0) : S.fold (S.leftSweep c p) = S.seam c p := by
   have hn : 0 ≤ -p.2 := neg_nonneg.mpr h0
-  have hmem : (p.1, clampHalf (-p.2)) ∈ halfCollarSource := by
-    change (clampHalf (-p.2)).val 0 < 1
+  have hmem : (p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint (-p.2)) ∈ halfCollarSource := by
+    change (DifferentialGeometry.Topology.Manifold.collarHalfPoint (-p.2)).val 0 < 1
     rw [clampHalf_of_nonneg hn]
     change -p.2 < 1
     linarith [hp.1]
   have h := S.fold_leftCollar c hmem
   rw [clampHalf_of_nonneg hn] at h
-  change S.fold (S.sideCollar _ (p.1, clampHalf (-p.2))) = _
+  change S.fold (S.sideCollar _ (p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint (-p.2))) = _
   rw [clampHalf_of_nonneg hn, h]
   change S.seam c (p.1, -(-p.2)) = S.seam c p
   rw [neg_neg]
 
 theorem fold_rightSweep (c : Fin S.seamCount) {p : Torus × ℝ} (hp : p ∈ signedCollarSource)
     (h0 : 0 ≤ p.2) : S.fold (S.rightSweep c p) = S.seam c p := by
-  have hmem : (p.1, clampHalf p.2) ∈ halfCollarSource := by
-    change (clampHalf p.2).val 0 < 1
+  have hmem : (p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint p.2) ∈ halfCollarSource := by
+    change (DifferentialGeometry.Topology.Manifold.collarHalfPoint p.2).val 0 < 1
     rw [clampHalf_of_nonneg h0]
     exact hp.2
   have h := S.fold_rightCollar c hmem
-  change S.fold (S.sideCollar _ (S.matching c p.1, clampHalf p.2)) = _
+  change S.fold (S.sideCollar _ (S.matching c p.1, DifferentialGeometry.Topology.Manifold.collarHalfPoint p.2)) = _
   rw [h, clampHalf_of_nonneg h0]
   rfl
 

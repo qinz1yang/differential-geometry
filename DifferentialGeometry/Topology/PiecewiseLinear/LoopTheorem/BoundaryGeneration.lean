@@ -286,18 +286,6 @@ theorem loopClassMeets_postcompose_map
   rw [ConjClasses.mem_carrier_iff_mk_eq.mp hgC]
 
 open Classical in
-noncomputable def attachedTwoCellOverlapPoint
-    {Y : Type u} [TopologicalSpace Y] {X D : Set Y}
-    (e : ClosedCell 2 ≃ₜ D)
-    (hboundary : ∀ d : ClosedCell 2, (e d : Y) ∈ X ↔
-      ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1) :
-    ↑(attachedCellOuter (X := X) e ∩ attachedCellInner X D) := by
-  let _ : PathConnectedSpace
-      ↑(attachedCellOuter (X := X) e ∩ attachedCellInner X D) :=
-    pathConnectedSpace_attachedCellOverlap_two e hboundary
-  exact Classical.choice inferInstance
-
-open Classical in
 theorem attachedCellOverlapTwoGeneratorCircle_surjective
     {Y : Type u} [TopologicalSpace Y] {X D : Set Y}
     (e : ClosedCell 2 ≃ₜ D)
@@ -538,8 +526,8 @@ noncomputable def attachedTwoCellBoundaryFreeLoop
       ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1) :
     freeLoop X :=
   attachedTwoCellBoundaryLoop e hX hD hboundary
-    (attachedTwoCellOverlapPoint e hboundary).1
-    (attachedTwoCellOverlapPoint e hboundary).2
+    (attachedCellOverlapBasepoint e hboundary).1
+    (attachedCellOverlapBasepoint e hboundary).2
 
 theorem attachedTwoCellBoundaryFreeLoop_mem_attached_cell
     {Y : Type u} [TopologicalSpace Y] {X D : Set Y}
@@ -548,8 +536,8 @@ theorem attachedTwoCellBoundaryFreeLoop_mem_attached_cell
       ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1) (θ : loopCircle) :
     ((attachedTwoCellBoundaryFreeLoop e hX hD hboundary θ : X) : Y) ∈ D :=
   attachedTwoCellBoundaryLoop_mem_attached_cell e hX hD hboundary
-    (attachedTwoCellOverlapPoint e hboundary).1
-    (attachedTwoCellOverlapPoint e hboundary).2 θ
+    (attachedCellOverlapBasepoint e hboundary).1
+    (attachedCellOverlapBasepoint e hboundary).2 θ
 
 open Classical in
 theorem ker_attachedTwoCellFundamentalGroupHom_le_of_loopClassMeets
@@ -567,7 +555,7 @@ theorem ker_attachedTwoCellFundamentalGroupHom_le_of_loopClassMeets
   let pU := attachedCellBaseToOuter e hboundary p
   let j := VanKampen.subsetToAmbient U
   let i := FundamentalGroup.map j pU
-  let x := attachedTwoCellOverlapPoint e hboundary
+  let x := attachedCellOverlapBasepoint e hboundary
   let x₀ : A := x.1
   have hx₀ : x₀ ∈ U ∩ attachedCellInner X D := x.2
   let xU := VanKampen.leftBasepoint U x₀ hx₀.1
@@ -1072,7 +1060,7 @@ theorem diskBoundaryLoopInRemovedSphere_range [FiniteDimensional ℝ E]
   let hboundary : ∀ d : ClosedCell 2, (e d : E) ∈ X ↔
       ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1 :=
     diskClosedCellHomeomorph_mem_stage_iff q hB hq hDB hdisj hil
-  let x := attachedTwoCellOverlapPoint e hboundary
+  let x := attachedCellOverlapBasepoint e hboundary
   calc
     Set.range (fun θ =>
         ((diskBoundaryLoopInRemovedSphere q hB hq hDB hdisj hil θ :

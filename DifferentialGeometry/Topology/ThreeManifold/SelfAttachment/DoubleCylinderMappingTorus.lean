@@ -198,27 +198,24 @@ def mappingTorusHomeomorph : Space f ≃ₜ SphereMappingTorus f where
 
 abbrev DoubleCylinderMappingTorus.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
-def seamDomain : TopologicalSpace.Opens (SphereTwo × ℝ) :=
-  ⟨univ ×ˢ Ioo (-(1 / 4 : ℝ)) (1 / 4), isOpen_univ.prod isOpen_Ioo⟩
-
-def lowerSeam (p : seamDomain) : Space f :=
+def lowerSeam (p : sphereMappingTorusSeamDomain) : Space f :=
   if ht : 0 ≤ p.val.2 then
     core f (p.val.1, ⟨p.val.2, ht, by linarith [p.property.2.2]⟩)
   else band f (p.val.1, ⟨-p.val.2, by constructor <;> linarith [not_le.mp ht, p.property.2.1]⟩)
 
-def upperSeam (p : seamDomain) : Space f :=
+def upperSeam (p : sphereMappingTorusSeamDomain) : Space f :=
   if ht : 0 ≤ p.val.2 then
     band f (f p.val.1, ⟨1 - p.val.2, by constructor <;> linarith [p.property.2.2]⟩)
   else core f (p.val.1, ⟨1 + p.val.2, by constructor <;> linarith [not_le.mp ht, p.property.2.1]⟩)
 
-def halfSeam (p : seamDomain) : sphereMappingTorusSeamDomain :=
+def halfSeam (p : sphereMappingTorusSeamDomain) : sphereMappingTorusSeamDomain :=
   ⟨(p.val.1, p.val.2 / 2), mem_univ _, by constructor <;> linarith [p.property.2.1, p.property.2.2]⟩
 
-def middleSeam (p : seamDomain) : sphereMappingTorusInteriorDomain :=
+def middleSeam (p : sphereMappingTorusSeamDomain) : sphereMappingTorusInteriorDomain :=
   ⟨(p.val.1, (1 + p.val.2) / 2), mem_univ _,
     by constructor <;> linarith [p.property.2.1, p.property.2.2]⟩
 
-theorem toMappingTorus_lowerSeam (p : seamDomain) :
+theorem toMappingTorus_lowerSeam (p : sphereMappingTorusSeamDomain) :
     toMappingTorus f (lowerSeam f p) = sphereMappingTorusSeam f (halfSeam p) := by
   unfold lowerSeam
   split_ifs with ht
@@ -230,7 +227,7 @@ theorem toMappingTorus_lowerSeam (p : seamDomain) :
     congr 1
     exact Prod.ext rfl (Subtype.ext (by dsimp [halfSeam]; ring))
 
-theorem toMappingTorus_upperSeam (p : seamDomain) :
+theorem toMappingTorus_upperSeam (p : sphereMappingTorusSeamDomain) :
     toMappingTorus f (upperSeam f p) = sphereMappingTorusInterior f (middleSeam p) := by
   unfold upperSeam
   split_ifs with ht
@@ -257,18 +254,18 @@ theorem lowerSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy) :
   let _ := sphereMappingTorusChartedSpace D.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ)
     (mappingTorusHomeomorph D.target)
-  have hloc := DifferentialGeometry.isLocalDiffeomorph_restrict_open seamDomain
-    ((axialAffine 0).isLocalDiffeomorph.isLocalDiffeomorphOn seamDomain)
+  have hloc := DifferentialGeometry.isLocalDiffeomorph_restrict_open sphereMappingTorusSeamDomain
+    ((axialAffine 0).isLocalDiffeomorph.isLocalDiffeomorphOn sphereMappingTorusSeamDomain)
   have hseam := sphereMappingTorusSeam_isLocalDiffeomorph D
-  have hh : IsLocalDiffeomorph DoubleCylinderMappingTorus.IC DoubleCylinderMappingTorus.IC ∞ (halfSeam : seamDomain → sphereMappingTorusSeamDomain) := by
+  have hh : IsLocalDiffeomorph DoubleCylinderMappingTorus.IC DoubleCylinderMappingTorus.IC ∞ (halfSeam : sphereMappingTorusSeamDomain → sphereMappingTorusSeamDomain) := by
     intro p
     have hx := hloc p
-    have hmem : ∀ q : seamDomain, (axialAffine 0) q.val ∈ sphereMappingTorusSeamDomain := by
+    have hmem : ∀ q : sphereMappingTorusSeamDomain, (axialAffine 0) q.val ∈ sphereMappingTorusSeamDomain := by
       intro q
       change (q.val.1, (0 + q.val.2) / 2) ∈ _
       simpa only [halfSeam, zero_add] using (halfSeam q).property
     have h := DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hmem hx
-    have heq : (fun y : seamDomain => (⟨(axialAffine 0) y.val, hmem y⟩ : sphereMappingTorusSeamDomain)) =
+    have heq : (fun y : sphereMappingTorusSeamDomain => (⟨(axialAffine 0) y.val, hmem y⟩ : sphereMappingTorusSeamDomain)) =
         halfSeam := by
       funext y
       apply Subtype.ext
@@ -301,19 +298,19 @@ theorem upperSeam_isLocalDiffeomorph (D : SphereMappingTorusIsotopy)
   let _ := sphereMappingTorusChartedSpace D.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
     (H := ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) (mappingTorusHomeomorph D.target)
-  have hloc := DifferentialGeometry.isLocalDiffeomorph_restrict_open seamDomain
-    ((axialAffine 1).isLocalDiffeomorph.isLocalDiffeomorphOn seamDomain)
+  have hloc := DifferentialGeometry.isLocalDiffeomorph_restrict_open sphereMappingTorusSeamDomain
+    ((axialAffine 1).isLocalDiffeomorph.isLocalDiffeomorphOn sphereMappingTorusSeamDomain)
   have hseam := sphereMappingTorusInterior_isLocalDiffeomorph D.flatten
     (D.contMDiff_flatten_apply hD) (D.contMDiff_flatten_symm_apply hDi)
-  have hh : IsLocalDiffeomorph DoubleCylinderMappingTorus.IC DoubleCylinderMappingTorus.IC ∞ (middleSeam : seamDomain → sphereMappingTorusInteriorDomain) := by
+  have hh : IsLocalDiffeomorph DoubleCylinderMappingTorus.IC DoubleCylinderMappingTorus.IC ∞ (middleSeam : sphereMappingTorusSeamDomain → sphereMappingTorusInteriorDomain) := by
     intro p
     have hx := hloc p
-    have hmem : ∀ q : seamDomain, (axialAffine 1) q.val ∈ sphereMappingTorusInteriorDomain := by
+    have hmem : ∀ q : sphereMappingTorusSeamDomain, (axialAffine 1) q.val ∈ sphereMappingTorusInteriorDomain := by
       intro q
       change q.val.1 ∈ univ ∧ (1 + q.val.2) / 2 ∈ Ioo (0 : ℝ) 1
       exact (middleSeam q).property
     have h := DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hmem hx
-    have heq : (fun y : seamDomain => (⟨(axialAffine 1) y.val, hmem y⟩ : sphereMappingTorusInteriorDomain)) =
+    have heq : (fun y : sphereMappingTorusSeamDomain => (⟨(axialAffine 1) y.val, hmem y⟩ : sphereMappingTorusInteriorDomain)) =
         middleSeam := by
       funext y
       exact Subtype.ext rfl

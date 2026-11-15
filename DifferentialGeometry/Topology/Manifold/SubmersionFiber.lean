@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.Submersion
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.LocalSliceManifold
 
 @[expose] public section
 
@@ -14,62 +15,6 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Topology.Manifold
 
 variable {X A B : Type*} [TopologicalSpace X] [TopologicalSpace A] [TopologicalSpace B]
-
-def sliceChart (s : Set X) (x₀ : s) (e : OpenPartialHomeomorph X (A × B))
-    (a : A) (hs : ∀ x ∈ e.source, x ∈ s ↔ (e x).1 = a) :
-    OpenPartialHomeomorph s B := by
-  classical
-  have hinv : ∀ z, (a, z) ∈ e.target → e.symm (a, z) ∈ s := by
-    intro z hz
-    exact (hs _ (e.map_target hz)).mpr (congrArg Prod.fst (e.right_inv hz))
-  let inv : B → s := fun z ↦ if hz : (a, z) ∈ e.target then ⟨e.symm (a, z), hinv z hz⟩ else x₀
-  have hp : ∀ x : s, x.1 ∈ e.source → (a, (e x.1).2) = e x.1 := by
-    intro x hx
-    exact Prod.ext ((hs _ hx).mp x.2).symm rfl
-  refine
-    { toFun := fun x ↦ (e x.1).2
-      invFun := inv
-      source := Subtype.val ⁻¹' e.source
-      target := (fun z ↦ (a, z)) ⁻¹' e.target
-      map_source' := ?_
-      map_target' := ?_
-      left_inv' := ?_
-      right_inv' := ?_
-      open_source := e.open_source.preimage continuous_subtype_val
-      open_target := e.open_target.preimage (continuous_const.prodMk continuous_id)
-      continuousOn_toFun := ?_
-      continuousOn_invFun := ?_ }
-  · intro x hx
-    change (a, (e x.1).2) ∈ e.target
-    rw [hp x hx]
-    exact e.map_source hx
-  · intro z hz
-    change (a, z) ∈ e.target at hz
-    change (inv z).1 ∈ e.source
-    simpa only [inv, dite_eq_left hz] using e.map_target hz
-  · intro x hx
-    have hz : (a, (e x.1).2) ∈ e.target := by rw [hp x hx]; exact e.map_source hx
-    apply Subtype.ext
-    simp only [inv, dite_eq_left hz]
-    rw [hp x hx]
-    exact e.left_inv hx
-  · intro z hz
-    change (a, z) ∈ e.target at hz
-    simp only [inv, dite_eq_left hz]
-    exact congrArg Prod.snd (e.right_inv hz)
-  · exact continuous_snd.comp_continuousOn
-      (e.continuousOn.comp continuous_subtype_val.continuousOn (fun _ hx ↦ hx))
-  · rw [continuousOn_iff_continuous_domRestrict]
-    apply Continuous.subtype_mk
-    have hc : Continuous (fun z : (fun z ↦ (a, z)) ⁻¹' e.target ↦ e.symm (a, z.1)) := by
-      apply continuousOn_univ.mp
-      exact e.symm.continuousOn.comp
-        (continuous_const.prodMk continuous_subtype_val).continuousOn (fun z _ ↦ z.2)
-    apply hc.congr
-    intro z
-    have hz : (a, z.1) ∈ e.target := z.2
-    have hv : inv z.1 = ⟨e.symm (a, z.1), hinv z.1 hz⟩ := dite_eq_left hz
-    exact (congrArg Subtype.val hv).symm
 
 variable {E F K H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -133,7 +78,7 @@ private theorem projectionChart_fiber_iff
 def fiberChart (y : N) (x₀ : {z : M // f z = y})
     (h : Manifold.IsSubmersionAtOfComplement K I J ∞ f x₀.1) :
     OpenPartialHomeomorph {z : M // f z = y} K :=
-  sliceChart {z : M | f z = y} x₀ (projectionChart h) ((h.codChart.extend J) y)
+  subsetSliceChart {z : M | f z = y} x₀ (projectionChart h) ((h.codChart.extend J) y)
     (fun z hz ↦ by
       change f z = y ↔ _
       simpa only [x₀.2] using projectionChart_fiber_iff h hz)

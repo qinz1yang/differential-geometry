@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.Homology.CirclePunctureSplitting
 public import DifferentialGeometry.Topology.VanKampen.SeamGluing
 public import DifferentialGeometry.Topology.VanKampen.OpenCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
 import all DifferentialGeometry.Topology.VanKampen.SeamGluing
 
 @[expose] public section
@@ -532,18 +533,16 @@ theorem circleHom_pantsRetractionLeft_right (y : pantsRight) (a : FundamentalGro
   rw [hp] at hn ⊢
   exact div_pos (by linarith) hn
 
-def pantsQuarter : Circle := Circle.exp (Real.pi / 2)
-
-theorem coe_pantsQuarter : (pantsQuarter : ℂ) = Complex.I := by
-  unfold pantsQuarter
+theorem coe_pantsQuarter : (circleI : ℂ) = Complex.I := by
+  unfold circleI
   rw [Circle.coe_exp]
   push_cast
   exact Complex.exp_pi_div_two_mul_I
 
-def pantsOuter : C(Circle, PantsPlane) := (pantsCircle 0).comp (circleRotate pantsQuarter)
+def pantsOuter : C(Circle, PantsPlane) := (pantsCircle 0).comp (circleRotate circleI)
 
 theorem coe_pantsOuter (t : Circle) : ((pantsOuter t : PantsPlane) : ℂ) = 3 * Complex.I * t := by
-  change planarCircleMap 3 0 (pantsQuarter * t) = _
+  change planarCircleMap 3 0 (circleI * t) = _
   simp [planarCircleMap, planarCenter, planarRadius, coe_pantsQuarter]
   ring
 
@@ -811,7 +810,7 @@ theorem circleDegree_pantsRetraction_pantsOuter (B : PlanarBase.{u} 3) (j : Fin 
     (hj : j.val ≠ 0) (hc : |planarCenter 3 j| < 3) :
     circleDegree ((pantsRetraction j hj).comp pantsOuter) = -1 := by
   have h1 : (pantsRetraction j hj).comp pantsOuter =
-      ((pantsRetraction j hj).comp (pantsCircle 0)).comp (circleRotate pantsQuarter) := rfl
+      ((pantsRetraction j hj).comp (pantsCircle 0)).comp (circleRotate circleI) := rfl
   have h2 : (pantsRetraction j hj).comp (pantsCircle 0) =
       (B.boundaryRetraction (by norm_num) j).comp (B.boundaryCircle 0) := by
     refine ContinuousMap.ext fun t => Circle.coe_injective ?_
@@ -888,13 +887,13 @@ theorem pantsHom_outer (B : PlanarBase.{u} 3) (u v : G)
     ∀ δ : Path pantsBase.1 (pantsCircle 0 1), ∃ k : G, ∀ a,
       κ (DifferentialGeometry.Topology.markedMap (pantsCircle 0) 1 δ a) =
         k * (v * u)⁻¹ ^ toAdd (fundamentalGroupCircleEquivInt a) * k⁻¹ := by
-  have hc : pantsOuter.comp (circleRotate pantsQuarter⁻¹) = pantsCircle 0 := by
+  have hc : pantsOuter.comp (circleRotate circleI⁻¹) = pantsCircle 0 := by
     refine ContinuousMap.ext fun t => ?_
-    change pantsCircle 0 (pantsQuarter * (pantsQuarter⁻¹ * t)) = _
+    change pantsCircle 0 (circleI * (circleI⁻¹ * t)) = _
     rw [mul_inv_cancel_left]
   rw [← hc]
   refine forall_conj_of_exists κ _ 1 _ ⟨(Path.refl _).trans
-    ((PathConnectedSpace.somePath 1 (circleRotate pantsQuarter⁻¹ 1)).map
+    ((PathConnectedSpace.somePath 1 (circleRotate circleI⁻¹ 1)).map
       pantsOuter.continuous), 1, fun a => ?_⟩
   rw [← markedMap_comp_markedMap, MonoidHom.comp_apply, markedMap_refl,
     pantsHom_outer_map B u v κ hL hR, circleInt_markedMap, circleDegree_circleRotate, one_mul]

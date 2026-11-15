@@ -14,12 +14,8 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-def liftedTetrahedronFace (i : Fin 4) : C(Convexity.StdSimplex ℝ (Fin 3), Convexity.StdSimplex ℝ (Fin 4)) :=
-  ⟨Convexity.StdSimplex.map (SimplexCategory.δ i).toOrderHom,
-    Convexity.StdSimplex.continuous_map ℝ (SimplexCategory.δ i).toOrderHom⟩
-
 theorem liftedTetrahedronFace_zero (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)) :
-    (liftedTetrahedronFace i q).weights i = 0 := by
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.orientedSimplexFace i q).weights i = 0 := by
   change (q.weights.mapDomain i.succAbove) i = 0
   apply Finsupp.mapDomain_of_notMem_range
   rintro ⟨j, hj⟩
@@ -33,9 +29,9 @@ def liftedTetrahedronSimplex : C(Convexity.StdSimplex ℝ (Fin 4), liftedSphereS
       positiveTetrahedron.continuous
 
 theorem liftedTetrahedronSimplex_face_ne_zero (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)) :
-    liftedTetrahedronSimplex (liftedTetrahedronFace i q) ≠ (0 : liftedSphereSpace.{u} 1) := by
+    liftedTetrahedronSimplex (DifferentialGeometry.RicciFlow.Surgery.Topology.orientedSimplexFace i q) ≠ (0 : liftedSphereSpace.{u} 1) := by
   intro hh
-  exact positiveTetrahedron_face_ne_zero (liftedTetrahedronFace i q) i
+  exact positiveTetrahedron_face_ne_zero (DifferentialGeometry.RicciFlow.Surgery.Topology.orientedSimplexFace i q) i
     (liftedTetrahedronFace_zero i q) (ULift.up_inj.mp hh)
 
 def euclideanStandardSimplexBoundaryChain :

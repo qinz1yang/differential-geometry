@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
 public import DifferentialGeometry.Topology.Manifold.ProductOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusCollar
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi
@@ -39,16 +40,12 @@ attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIs
 attribute [local instance] finrank_real_complex_fact'
 open scoped EuclideanSpace
 
-def circleSphereCoordinates :
-    Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
-  LinearIsometryEquiv.sphereDiffeomorph (n := 1) Complex.orthonormalBasisOneI.repr
-
 def circleSmoothOrientation : SmoothOrientation (𝓡 1) Circle :=
-  pullbackSmoothOrientation (𝓡 1) (𝓡 1) circleSphereCoordinates
-    circleSphereCoordinates.contMDiff
+  pullbackSmoothOrientation (𝓡 1) (𝓡 1) circleToDiskSphere
+    circleToDiskSphere.contMDiff
     (fun x => by
       rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe (hn := by simp)]
-      exact (circleSphereCoordinates.mfderivToContinuousLinearEquiv (by simp) x).bijective)
+      exact (circleToDiskSphere.mfderivToContinuousLinearEquiv (by simp) x).bijective)
     (smoothOrientationOfManifoldOrientation (𝓡 1)
       (ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 1)
         (finCongr (by simp : 1 = Module.finrank ℝ (EuclideanSpace ℝ (Fin 1))))
@@ -64,8 +61,8 @@ theorem circlePositiveOrientation_coordinates :
     (LinearIsometryEquiv.sphereDiffeomorph (n := 1) Complex.orthonormalBasisOneI.repr).preservesOrientation circlePositiveOrientation
       (sphereOrientation 1 (by norm_num)) := by
   apply Diffeomorph.preservesOrientation_of_pullbackSmoothOrientation
-    circleSphereCoordinates circleSphereCoordinates.contMDiff
-    (fun x => (circleSphereCoordinates.mfderivToContinuousLinearEquiv (by simp) x).bijective)
+    circleToDiskSphere circleToDiskSphere.contMDiff
+    (fun x => (circleToDiskSphere.mfderivToContinuousLinearEquiv (by simp) x).bijective)
     (smoothOrientationOfManifoldOrientation (𝓡 1)
       (ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 1)
         (finCongr (by simp : 1 = Module.finrank ℝ (EuclideanSpace ℝ (Fin 1))))

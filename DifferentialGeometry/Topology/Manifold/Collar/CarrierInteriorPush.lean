@@ -22,22 +22,18 @@ universe u
 
 namespace DifferentialGeometry.Topology.Manifold
 
-def pushHeight (τ a : ℝ) : ℝ := a + τ * max 0 (1 / 2 - a)
-
-theorem continuous_pushHeight : Continuous fun p : ℝ × ℝ => pushHeight p.1 p.2 := by
-  unfold pushHeight
+theorem continuous_pushHeight : Continuous fun p : ℝ × ℝ => collarPushHeight p.1 p.2 := by
+  unfold collarPushHeight
   fun_prop
 
-def halfSpacePosPart (s : ℝ) : EuclideanHalfSpace 1 := halfSpacePoint (max s 0) (le_max_right s 0)
-
-theorem continuous_halfSpacePosPart : Continuous halfSpacePosPart :=
+theorem continuous_halfSpacePosPart : Continuous collarHalfPoint :=
   Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp
     (continuous_pi fun _ => continuous_id.max continuous_const)) _
 
-theorem halfSpacePosPart_val (s : ℝ) : (halfSpacePosPart s).val 0 = max s 0 := rfl
+theorem halfSpacePosPart_val (s : ℝ) : (collarHalfPoint s).val 0 = max s 0 := rfl
 
 def pushColl (τ : ℝ) (q : Torus × EuclideanHalfSpace 1) : Torus × EuclideanHalfSpace 1 :=
-  (q.1, halfSpacePosPart (pushHeight τ (q.2.val 0)))
+  (q.1, collarHalfPoint (collarPushHeight τ (q.2.val 0)))
 
 theorem continuous_pushColl :
     Continuous fun p : ℝ × (Torus × EuclideanHalfSpace 1) => pushColl p.1 p.2 := by
@@ -48,27 +44,27 @@ theorem continuous_pushColl :
     (continuous_subtype_val.comp (continuous_snd.comp continuous_snd))
 
 theorem pushColl_height {τ : ℝ} (q : Torus × EuclideanHalfSpace 1) :
-    (pushColl τ q).2.val 0 = max (pushHeight τ (q.2.val 0)) 0 := rfl
+    (pushColl τ q).2.val 0 = max (collarPushHeight τ (q.2.val 0)) 0 := rfl
 
 theorem pushHeight_lt {τ a : ℝ} (hτ1 : τ ≤ 1) (ha : a < 1) :
-    pushHeight τ a < 1 := by
-  unfold pushHeight
+    collarPushHeight τ a < 1 := by
+  unfold collarPushHeight
   rcases le_total a (1 / 2) with h | h
   · rw [max_eq_right (by linarith)]
     nlinarith
   · rw [max_eq_left (by linarith)]
     linarith
 
-theorem pushHeight_zero (a : ℝ) : pushHeight 0 a = a := by
-  simp [pushHeight]
+theorem pushHeight_zero (a : ℝ) : collarPushHeight 0 a = a := by
+  simp [collarPushHeight]
 
-theorem pushHeight_of_half_le {τ a : ℝ} (h : 1 / 2 ≤ a) : pushHeight τ a = a := by
-  unfold pushHeight
+theorem pushHeight_of_half_le {τ a : ℝ} (h : 1 / 2 ≤ a) : collarPushHeight τ a = a := by
+  unfold collarPushHeight
   rw [max_eq_left (by linarith)]
   ring
 
-theorem pushHeight_one (a : ℝ) : pushHeight 1 a = max a (1 / 2) := by
-  unfold pushHeight
+theorem pushHeight_one (a : ℝ) : collarPushHeight 1 a = max a (1 / 2) := by
+  unfold collarPushHeight
   rcases le_total a (1 / 2) with h | h
   · rw [max_eq_right (by linarith), max_eq_right h]; ring
   · rw [max_eq_left (by linarith), max_eq_left h]; ring
@@ -77,7 +73,7 @@ theorem pushColl_zero (q : Torus × EuclideanHalfSpace 1) : pushColl 0 q = q := 
   refine Prod.ext rfl ?_
   refine Subtype.ext (PiLp.ext fun j => ?_)
   rw [Subsingleton.elim j 0]
-  change max (pushHeight 0 (q.2.val 0)) 0 = q.2.val 0
+  change max (collarPushHeight 0 (q.2.val 0)) 0 = q.2.val 0
   rw [pushHeight_zero]
   exact max_eq_left q.2.property
 
@@ -86,7 +82,7 @@ theorem pushColl_of_half_le (τ : ℝ) {q : Torus × EuclideanHalfSpace 1}
   refine Prod.ext rfl ?_
   refine Subtype.ext (PiLp.ext fun j => ?_)
   rw [Subsingleton.elim j 0]
-  change max (pushHeight τ (q.2.val 0)) 0 = q.2.val 0
+  change max (collarPushHeight τ (q.2.val 0)) 0 = q.2.val 0
   rw [pushHeight_of_half_le h]
   exact max_eq_left q.2.property
 
@@ -121,14 +117,14 @@ theorem pushMap_of_not_mem (τ : ℝ) {p : C.Carrier} (hp : ∀ j, p ∉ (T.coll
   rw [pushMap, dite_eq_right (fun ⟨j, hj⟩ => hp j hj)]
 
 def shell (j : Fin n) : Set C.Carrier :=
-  (T.collar j) '' ((fun p : Torus × ℝ => (p.1, halfSpacePosPart p.2)) '' (Set.univ ×ˢ Set.Icc 0 (1 / 2)))
+  (T.collar j) '' ((fun p : Torus × ℝ => (p.1, collarHalfPoint p.2)) '' (Set.univ ×ˢ Set.Icc 0 (1 / 2)))
 
 theorem shell_subset_source (j : Fin n) :
-    ((fun p : Torus × ℝ => (p.1, halfSpacePosPart p.2)) '' (Set.univ ×ˢ Set.Icc (0 : ℝ) (1 / 2))) ⊆
+    ((fun p : Torus × ℝ => (p.1, collarHalfPoint p.2)) '' (Set.univ ×ˢ Set.Icc (0 : ℝ) (1 / 2))) ⊆
       (T.collar j).source := by
   rintro _ ⟨⟨t, s⟩, ⟨-, hs⟩, rfl⟩
   rw [T.source_eq]
-  change (halfSpacePosPart s).val 0 < 1
+  change (collarHalfPoint s).val 0 < 1
   rw [halfSpacePosPart_val, max_eq_left hs.1]
   linarith [hs.2]
 
@@ -150,8 +146,8 @@ theorem half_lt_of_not_mem_shell {j : Fin n} {p : C.Carrier} (hp : p ∈ (T.coll
   set q := (T.collar j).symm p with hq
   refine ⟨q, ⟨(q.1, (q.2.val 0)), ⟨Set.mem_univ _, q.2.property, hle⟩, ?_⟩, ?_⟩
   · refine Prod.ext rfl ?_
-    change halfSpacePosPart (q.2.val 0) = q.2
-    rw [halfSpacePosPart]
+    change collarHalfPoint (q.2.val 0) = q.2
+    rw [collarHalfPoint]
     exact halfPoint_eq_self q.2 (le_max_right _ _) (max_eq_left q.2.property)
   · exact (T.collar j).right_inv' hp
 
@@ -229,7 +225,6 @@ theorem image_subset_targets {p : C.Carrier} (hp : p ∈ T.image) : ∃ j, p ∈
 theorem isInteriorPoint_pushOne (hbd : C.model.boundary C.Carrier = T.image) (p : C.Carrier) :
     C.model.IsInteriorPoint (pushOne T p) :=
   DifferentialGeometry.Topology.Manifold.isInteriorPoint_collarPushOne T hbd p
-
 
 end Push
 

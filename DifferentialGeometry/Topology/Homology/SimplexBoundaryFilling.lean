@@ -17,61 +17,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-def integralChainLiftCycle (n : ℕ) (c : (integralSingularChains X).X (n + 1))
-    (hc : (integralSingularChains X).d (n + 1) n c = 0) :
-    integralSingularCoefficients ⟶ ((integralSingularChains X).sc (n + 1)).cycles :=
-  (integralSingularChains X).liftCycles (integralChainHom (n + 1) c) n
-    ((ComplexShape.down ℕ).next_eq' (by rfl))
-    (by rw [integralChainHom_d n c, hc, integralChainHom_zero])
-
-theorem integralChainLiftCycle_apply (n : ℕ) (c : (integralSingularChains X).X (n + 1))
-    (hc : (integralSingularChains X).d (n + 1) n c = 0) :
-    (integralSingularChains X).iCycles (n + 1)
-      (integralChainLiftCycle n c hc (ULift.up (1 : ℤ))) = c := by
-  have h := congrArg (fun f : integralSingularCoefficients ⟶
-      (integralSingularChains X).X (n + 1) => f (ULift.up (1 : ℤ)))
-    ((integralSingularChains X).liftCycles_i (integralChainHom (n + 1) c) n
-      ((ComplexShape.down ℕ).next_eq' (by rfl))
-      (by rw [integralChainHom_d n c, hc, integralChainHom_zero]))
-  rw [ModuleCat.comp_apply, SimplexDegree.integralChainHom_apply_one] at h
-  rw [integralChainLiftCycle]
-  exact h
-
-def integralSingularCycleOfChain (n : ℕ) (c : (integralSingularChains X).X (n + 1))
-    (hc : (integralSingularChains X).d (n + 1) n c = 0) :
-    LinearMap.ker (((integralSingularChains X).sc (n + 1)).g.hom) :=
-  ((integralSingularChains X).sc (n + 1)).moduleCatCyclesIso.hom
-    (integralChainLiftCycle n c hc (ULift.up 1))
-
-theorem integralSingularCycleOfChain_val (n : ℕ)
-    (c : (integralSingularChains X).X (n + 1))
-    (hc : (integralSingularChains X).d (n + 1) n c = 0) :
-    (integralSingularCycleOfChain n c hc).val = c := by
-  have h₁ := SimplexDegree.moduleCatCyclesIso_hom_val ((integralSingularChains X).sc (n + 1))
-    (integralChainLiftCycle n c hc (ULift.up 1))
-  rw [integralSingularCycleOfChain, h₁]
-  exact integralChainLiftCycle_apply n c hc
-
-theorem integralHomologyClass_eq_moduleHomologyClass (n : ℕ)
-    (c : (integralSingularChains X).X (n + 1))
-    (hc : (integralSingularChains X).d (n + 1) n c = 0) :
-    integralHomologyClass n c hc =
-      moduleHomologyClass ((integralSingularChains X).sc (n + 1))
-        (integralSingularCycleOfChain n c hc) := by
-  have h : moduleHomologyClass ((integralSingularChains X).sc (n + 1))
-      (integralSingularCycleOfChain n c hc) =
-      ((integralSingularChains X).sc (n + 1)).homologyπ
-        (integralChainLiftCycle n c hc (ULift.up (1 : ℤ))) := by
-    rw [moduleHomologyClass, integralSingularCycleOfChain]
-    change (((integralSingularChains X).sc (n + 1)).homologyπ.hom ∘ₗ
-        ((integralSingularChains X).sc (n + 1)).moduleCatCyclesIso.inv.hom)
-      (((integralSingularChains X).sc (n + 1)).moduleCatCyclesIso.hom
-        (integralChainLiftCycle n c hc (ULift.up (1 : ℤ)))) = _
-    rw [LinearMap.comp_apply, Iso.hom_inv_id_apply]
-  rw [h, integralHomologyClass, integralHomologyClassOf, integralChainLiftCycle,
-    ModuleCat.comp_apply]
-  rfl
-
 theorem simplexBoundaryLiftedChain_apply_boundary :
     (integralSingularChains (liftedHomotopySphere.{u} 1)).d 2 1
       (simplexBoundaryLiftedChain.{u} (ULift.up (1 : ℤ))) = 0 := by

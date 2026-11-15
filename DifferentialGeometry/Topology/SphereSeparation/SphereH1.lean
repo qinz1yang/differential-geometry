@@ -146,17 +146,14 @@ theorem isZero_integerSingularHomology_one_of_openCover
     (asIso (HomologicalComplex.homologyMap
       (smallSingularChainInclusion X A B) 1)).symm
 
-noncomputable def sphereTwoNorthPoint : SphereTwo :=
-  ⟨EuclideanSpace.single 0 1, by simp [SphereTwo]⟩
-
 noncomputable def sphereTwoSouthPoint : SphereTwo :=
   ⟨EuclideanSpace.single 0 (-1), by simp [SphereTwo]⟩
 
 theorem sphereTwoNorthPoint_ne_southPoint :
-    sphereTwoNorthPoint ≠ sphereTwoSouthPoint := by
+    SphereCohomology.sphereTwoBasepoint ≠ sphereTwoSouthPoint := by
   intro h
   have hcoord := congrArg (fun x : SphereTwo ↦ x.1 0) h
-  norm_num [sphereTwoNorthPoint, sphereTwoSouthPoint] at hcoord
+  norm_num [SphereCohomology.sphereTwoBasepoint, sphereTwoSouthPoint] at hcoord
 
 theorem sphereTwoPunctureIntersection_pathConnectedSpace
     (p q : SphereTwo) (hpq : p ≠ q) :
@@ -189,7 +186,7 @@ theorem sphereTwoPunctureIntersection_pathConnectedSpace
 
 theorem isZero_integerSingularHomology_sphereTwo_one :
     IsZero (integerSingularHomology (TopCat.of SphereTwo) 1) := by
-  let p := sphereTwoNorthPoint
+  let p := SphereCohomology.sphereTwoBasepoint
   let q := sphereTwoSouthPoint
   have hpq : p ≠ q := sphereTwoNorthPoint_ne_southPoint
   let : ContractibleSpace ({p}ᶜ : Set SphereTwo) :=

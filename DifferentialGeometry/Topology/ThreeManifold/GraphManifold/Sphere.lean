@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
 @[expose] public section
 
@@ -229,13 +230,7 @@ abbrev cliffordPairing : TorusPairing cliffordCutCarrier.{u} where
   right_zero _ _ := rfl
   reversing _ := cliffordReversing
 
-def emptyBoundaryTori (C : CompactCarrier.{u}) : BoundaryTori C 0 where
-  collar i := i.elim0
-  source_eq i := i.elim0
-  boundary_zero i := i.elim0
-  disjoint i := i.elim0
-
-theorem emptyBoundaryTori_image (C : CompactCarrier.{u}) : (emptyBoundaryTori C).image = ∅ := by
+theorem emptyBoundaryTori_image (C : CompactCarrier.{u}) : (BoundaryTori.empty C).image = ∅ := by
   simp [BoundaryTori.image]
 
 theorem cliffordPairing_blocks :
@@ -371,8 +366,8 @@ def standardThreeSphereLiftRawGraphPresentation :
   fibration := cliffordFibration
   pairing := cliffordPairing
   externalCount := 0
-  external := emptyBoundaryTori _
-  cutExternal := emptyBoundaryTori _
+  external := BoundaryTori.empty _
+  cutExternal := BoundaryTori.empty _
   external_exhausted := by
     rw [emptyBoundaryTori_image]
     exact ModelWithCorners.Boundaryless.boundary_eq_empty

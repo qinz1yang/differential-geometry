@@ -4,6 +4,7 @@ public import Mathlib.Topology.UnitInterval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+public import DifferentialGeometry.Topology.Homology.SquareFundamentalChain
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.RingTheory.Etale.Weakly
@@ -627,27 +628,25 @@ theorem torusMonodromyIntervalReflection_tangent (s : unitInterval)
   erw [zero_sub]
   rfl
 
-def torusMonodromyMidpoint : unitInterval := ⟨1 / 2, by norm_num⟩
-
 theorem torusMonodromyIntervalReflection_midpoint :
-    torusMonodromyIntervalReflection torusMonodromyMidpoint = torusMonodromyMidpoint := by
+    torusMonodromyIntervalReflection DifferentialGeometry.Topology.halfPoint = DifferentialGeometry.Topology.halfPoint := by
   apply Subtype.ext
   change 1 - (1 / 2 : ℝ) = 1 / 2
   norm_num
 
 theorem torusMonodromyIntervalReflection_midpoint_derivative :
-    mfderiv (𝓡∂ 1) (𝓡∂ 1) torusMonodromyIntervalReflection torusMonodromyMidpoint =
+    mfderiv (𝓡∂ 1) (𝓡∂ 1) torusMonodromyIntervalReflection DifferentialGeometry.Topology.halfPoint =
       -ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)) := by
   ext v
   apply (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc
-    torusMonodromyMidpoint).injective
-  have h := torusMonodromyIntervalReflection_tangent torusMonodromyMidpoint v
+    DifferentialGeometry.Topology.halfPoint).injective
+  have h := torusMonodromyIntervalReflection_tangent DifferentialGeometry.Topology.halfPoint v
   rw [torusMonodromyIntervalReflection_midpoint] at h
   change DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc
-      torusMonodromyMidpoint
+      DifferentialGeometry.Topology.halfPoint
       (mfderiv (𝓡∂ 1) (𝓡∂ 1) torusMonodromyIntervalReflection
-        torusMonodromyMidpoint v) =
-    DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc torusMonodromyMidpoint (-v)
+        DifferentialGeometry.Topology.halfPoint v) =
+    DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc DifferentialGeometry.Topology.halfPoint (-v)
   rw [map_neg]
   exact h
 

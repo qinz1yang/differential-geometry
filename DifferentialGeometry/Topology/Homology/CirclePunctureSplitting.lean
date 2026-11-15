@@ -186,23 +186,21 @@ def circleLowerArc :
       ring]
     exact circleElement_two_pi
 
-def circleHalfPoint : unitInterval := ⟨1 / 2, by norm_num⟩
-
 theorem circleUpperArc_halfPoint :
-    ((circleUpperArc circleHalfPoint : ↥antipolePunctured) : PunctureCircle) = circlePole := by
-  have h : Real.pi * ((circleHalfPoint : ℝ)) = Real.pi / 2 := by
-    rw [show ((circleHalfPoint : unitInterval) : ℝ) = 1 / 2 from rfl]
+    ((circleUpperArc halfPoint : ↥antipolePunctured) : PunctureCircle) = circlePole := by
+  have h : Real.pi * ((halfPoint : ℝ)) = Real.pi / 2 := by
+    rw [show ((halfPoint : unitInterval) : ℝ) = 1 / 2 from rfl]
     ring
-  change circleElement (Real.pi * (circleHalfPoint : ℝ)) = circlePole
+  change circleElement (Real.pi * (halfPoint : ℝ)) = circlePole
   rw [h]
   rfl
 
 theorem circleLowerArc_halfPoint :
-    ((circleLowerArc circleHalfPoint : ↥polePunctured) : PunctureCircle) = -circlePole := by
-  have h : Real.pi + Real.pi * ((circleHalfPoint : ℝ)) = 3 * Real.pi / 2 := by
-    rw [show ((circleHalfPoint : unitInterval) : ℝ) = 1 / 2 from rfl]
+    ((circleLowerArc halfPoint : ↥polePunctured) : PunctureCircle) = -circlePole := by
+  have h : Real.pi + Real.pi * ((halfPoint : ℝ)) = 3 * Real.pi / 2 := by
+    rw [show ((halfPoint : unitInterval) : ℝ) = 1 / 2 from rfl]
     ring
-  change circleElement (Real.pi + Real.pi * (circleHalfPoint : ℝ)) = -circlePole
+  change circleElement (Real.pi + Real.pi * (halfPoint : ℝ)) = -circlePole
   rw [h]
   exact circleElement_three_pi_div_two
 
