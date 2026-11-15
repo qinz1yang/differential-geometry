@@ -224,7 +224,7 @@ theorem exists_shared_edge_smoothing_with_profiles (g : SmoothRiemannianMetric I
     have hηx := hFx.div hρx (hρpos x).ne'
     have hhat : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => ρ y / r) x :=
       ((hρs.div_const r).contMDiffAt (x := x)).mdifferentiableAt (by simp)
-    have herr := edgeQuotient_gradient_error g hEnorm hscale hε.le hε1 hμ1 hFL
+    have herr := DifferentialGeometry.Geometry.Operator.edge_quotient_gradient_error g hEnorm hscale hε.le hε1 hμ1 hFL
       (hval x).le hFx hρhat (div_self hr.ne') hhat hsmall hx.1 hx.2.2
     have heq : (fun y => F y / (ρ y / r)) = r • (fun y => F y / ρ y) := by
       funext y

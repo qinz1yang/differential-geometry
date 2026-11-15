@@ -211,7 +211,7 @@ theorem exists_edge_profile_smoothing_of_directions (g : SmoothRiemannianMetric 
       have hd0 : 0 ≤ infDist x A := infDist_nonneg
       rw [abs_le]
       constructor <;> nlinarith
-    have h := sqrt_gInner_gradFun_div_sub_le g hEnorm hFx hρx hFgrad hρgrad hr (by nlinarith) hFb
+    have h := DifferentialGeometry.Geometry.Operator.sqrt_gInner_gradFun_div_sub_le g hEnorm hFx hρx hFgrad hρgrad hr (by nlinarith) hFb
     refine h.trans ?_
     have hΔΛ : 0 ≤ Δ * Λ := by positivity
     nlinarith [mul_le_mul_of_nonneg_left hε1.le hΔΛ]

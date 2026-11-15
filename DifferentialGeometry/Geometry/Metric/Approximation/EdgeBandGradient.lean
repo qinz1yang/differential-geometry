@@ -253,7 +253,7 @@ theorem edgeBand_vertical_gradient (g : SmoothRiemannianMetric I M) (hEnorm : Is
     hexcess hκ hκΔ hsec hv hw
   have hFdiff := hFs y hyC
   have hρdiff := (hρs.contMDiffAt (x := y)).mdifferentiableAt (by simp : (∞ : WithTop ℕ∞) ≠ 0)
-  have hquot' := edgeQuotient_gradient_error g hEnorm hΔpos hε hε1 hμ1 hFL
+  have hquot' := DifferentialGeometry.Geometry.Operator.edge_quotient_gradient_error g hEnorm hΔpos hε hε1 hμ1 hFL
     (hval y) hFdiff hρ hρp hρdiff hlam (by linarith only [hypdist, hΔpos]) hyA'
   have hFG : ‖gradFun g F y + v‖ < ε := by
     rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]
