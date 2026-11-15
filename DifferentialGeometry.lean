@@ -733,6 +733,7 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.UniformEllipticity
 public import DifferentialGeometry.Analysis.Calculus.PeriodicDistance
 public import DifferentialGeometry.Analysis.Calculus.PerturbedIdentity
 public import DifferentialGeometry.Analysis.Calculus.PerturbedProjection
+public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
 public import DifferentialGeometry.Analysis.Calculus.PinchingRadius
 public import DifferentialGeometry.Analysis.Calculus.PointSelection
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
@@ -831,6 +832,7 @@ public import DifferentialGeometry.Analysis.Calculus.Seminorm.Radial
 public import DifferentialGeometry.Analysis.Calculus.SeparationConstants
 public import DifferentialGeometry.Analysis.Calculus.Sequences.SplitLimit
 public import DifferentialGeometry.Analysis.Calculus.Sign
+public import DifferentialGeometry.Analysis.Calculus.SliceSmoothness
 public import DifferentialGeometry.Analysis.Calculus.SlopeLimits
 public import DifferentialGeometry.Analysis.Calculus.SlopeObstruction
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Bilinear
@@ -3037,6 +3039,7 @@ public import DifferentialGeometry.Analysis.ODE.Uniqueness
 public import DifferentialGeometry.Analysis.ODE.Uniqueness.Interval
 public import DifferentialGeometry.Analysis.ODE.WidthComparisonBound
 public import DifferentialGeometry.Analysis.ODE.Wronskian
+public import DifferentialGeometry.Analysis.Order.AntitoneLimit
 public import DifferentialGeometry.Analysis.Order.Approximation
 public import DifferentialGeometry.Analysis.Order.Archimedean
 public import DifferentialGeometry.Analysis.Order.CommonProfile
@@ -19755,6 +19758,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SmallErrorKlein
 public import DifferentialGeometry.Geometry.Metric.Approximation.SmallFactorExclusion
 public import DifferentialGeometry.Geometry.Metric.Approximation.SmoothGradientApproximation
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingCompatibilityTransfer
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingDerivative
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclosure
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
@@ -31414,4 +31418,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope

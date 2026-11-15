@@ -13,6 +13,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialA
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclosure
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingDerivative
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
 public import DifferentialGeometry.Geometry.Metric.BallConnected
@@ -32,15 +33,6 @@ open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Collapse
-
-section L2
-
-variable {Y : Type*} [MetricSpace Y]
-
-theorem abs_fst_sub_le_dist_withLp (u v : WithLp 2 (ℝ × Y)) : |u.fst - v.fst| ≤ dist u v := by
-  simpa only [Real.dist_eq] using WithLp.dist_fst_le u v
-
-end L2
 
 section Metric
 
@@ -89,70 +81,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem exists_unit_lt_mvfderiv_of_rankOne (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm g) {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β L T σ r : ℝ}
-    (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β) {η : M → ℝ}
-    (h19 : ∀ x ∈ ball p L, ∀ x' ∈ ball p T, L < dist x x' →
-      ∀ w : TangentSpace I x, g.inner x w w = 1 →
-      intrinsicGeodesic g hEnorm x w (dist x x') = x' →
-      |mvfderiv (I := I) η x w - ((α.toFun x').fst - (α.toFun x).fst) / dist x x'| < σ)
-    (hrL : r ≤ L) (hL3 : 3 * β < L) (hT : r + 2 * L + 3 * β < T)
-    (hβ : r + 2 * L + 2 * β < β⁻¹) {x : M} (hx : x ∈ ball p r) :
-    ∃ w : TangentSpace I x, g.inner x w w = 1 ∧
-      (2 * L - 2 * β) / (2 * L + 3 * β) - σ < mvfderiv (I := I) η x w := by
-  have hβ0 := α.error_pos
-  have hr0 : 0 ≤ r := dist_nonneg.trans (mem_ball.mp hx).le
-  have hxβ : x ∈ ball p β⁻¹ := _root_.Metric.ball_subset_ball (by linarith) hx
-  set y : WithLp 2 (ℝ × Y) :=
-    WithLp.toLp 2 ((α.toFun x).fst + 2 * L, (α.toFun x).snd) with hy
-  have hyx : dist y (α.toFun x) ≤ 2 * L := by
-    have h := dist_withLp_le_sqrt (u := y) (v := α.toFun x) (c := 2 * L) (D := 0)
-      (by simp [hy, abs_of_pos (show 0 < 2 * L by linarith)]) (by simp [hy])
-    rwa [zero_pow two_ne_zero, add_zero, Real.sqrt_sq (by linarith)] at h
-  have hxq : dist (α.toFun x) (WithLp.toLp 2 ((0 : ℝ), y₀)) ≤ dist x p + β := by
-    have := α.radial_error x hxβ
-    have := (abs_le.mp this).2
-    linarith
-  have hyq : dist y (WithLp.toLp 2 ((0 : ℝ), y₀)) < β⁻¹ - β := by
-    have := dist_triangle y (α.toFun x) (WithLp.toLp 2 ((0 : ℝ), y₀))
-    have := mem_ball.mp hx
-    linarith
-  obtain ⟨x', hx'β, hyx'⟩ := α.coverage_witness y hyq
-  have hdistort := abs_le.mp (α.distortion x hxβ x' hx'β)
-  have hfst : |y.fst - (α.toFun x').fst| ≤ dist y (α.toFun x') := abs_fst_sub_le_dist_withLp _ _
-  have hyfst : y.fst = (α.toFun x).fst + 2 * L := by simp [hy]
-  rw [hyfst] at hfst
-  have hnum : 2 * L - 2 * β ≤ (α.toFun x').fst - (α.toFun x).fst := by
-    linarith [(abs_le.mp (hfst.trans hyx'.le)).2]
-  have hαα : dist (α.toFun x) (α.toFun x') ≤ 2 * L + 2 * β := by
-    have := dist_triangle (α.toFun x) y (α.toFun x')
-    rw [dist_comm] at hyx
-    linarith
-  have hαα' : 2 * L - 2 * β ≤ dist (α.toFun x) (α.toFun x') := by
-    have := abs_fst_sub_le_dist_withLp (α.toFun x') (α.toFun x)
-    rw [dist_comm] at this
-    linarith [le_abs_self ((α.toFun x').fst - (α.toFun x).fst)]
-  have hdup : dist x x' ≤ 2 * L + 3 * β := by linarith [hdistort.2]
-  have hdlo : L < dist x x' := by linarith [hdistort.1]
-  have hx'T : x' ∈ ball p T := by
-    rw [mem_ball]
-    have := dist_triangle x' x p
-    rw [dist_comm x' x] at this
-    linarith [mem_ball.mp hx]
-  have hdpos : 0 < dist x x' := by linarith
-  obtain ⟨w, hw, hwend⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x x'
-    (by rw [riemannianEDist_toReal_eq_dist_of_isRiemannian]; exact hdpos)
-  rw [riemannianEDist_toReal_eq_dist_of_isRiemannian] at hwend
-  have h := h19 x (_root_.Metric.ball_subset_ball hrL hx) x' hx'T hdlo w hw hwend
-  refine ⟨w, hw, ?_⟩
-  have hratio : (2 * L - 2 * β) / (2 * L + 3 * β) ≤
-      ((α.toFun x').fst - (α.toFun x).fst) / dist x x' := by
-    calc (2 * L - 2 * β) / (2 * L + 3 * β) ≤ (2 * L - 2 * β) / dist x x' := by
-          gcongr
-          linarith
-      _ ≤ ((α.toFun x').fst - (α.toFun x).fst) / dist x x' := by gcongr
-  linarith [(abs_lt.mp h).1]
-
 theorem Icc_subset_image_ball_of_rankOne (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β L c e : ℝ}
     (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β) {η : M → ℝ} (hηc : Continuous η)
@@ -175,7 +103,7 @@ theorem Icc_subset_image_ball_of_rankOne (g : SmoothRiemannianMetric I M)
       have h := dist_withLp_le_sqrt (u := y) (v := WithLp.toLp 2 ((0 : ℝ), y₀)) (c := c) (D := 0)
         (by simp [hy, hc']) (by simp [hy])
       rwa [zero_pow two_ne_zero, add_zero, Real.sqrt_sq hc] at h
-    have hfst := abs_fst_sub_le_dist_withLp (α.toFun x) y
+    have hfst := DifferentialGeometry.Geometry.abs_fst_sub_le_dist_withLp (α.toFun x) y
     have hyfst : y.fst = c' := by simp [hy]
     rw [hyfst] at hfst
     refine ⟨x, mem_ball.mpr ?_, hfst.trans_lt ?_⟩
