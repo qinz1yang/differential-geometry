@@ -27,6 +27,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
 
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+namespace DifferentialGeometry.Geometry.Neck
+
 private theorem static_rescaling_weight_bound {K q c delta : ℝ} (hK : 1 ≤ K)
     (hq : K⁻¹ ≤ q) (hc0 : 0 ≤ c) (hc : c ≤ 2 * K) (hdelta : 0 ≤ delta)
     (hnear : |c - q| ≤ 243 * (1 + 3 * K) * delta) {a n : ℕ} (ha : a ≤ n) :
@@ -55,6 +59,25 @@ private theorem static_rescaling_weight_bound {K q c delta : ℝ} (hK : 1 ≤ K)
         (mul_le_mul hroot hc hc0 (by positivity)) hdelta)
         (mul_le_mul_of_nonneg_right hratio (Real.sqrt_nonneg _))
     _ = _ := by ring
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+
+open DifferentialGeometry.Geometry.Neck
 
 theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_of_curvature_bounds
     {delta kappa K : ℝ} {x : M} {t : ℝ}

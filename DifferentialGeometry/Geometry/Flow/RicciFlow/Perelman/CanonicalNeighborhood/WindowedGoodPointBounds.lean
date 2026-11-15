@@ -15,6 +15,8 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Integral.Measure
@@ -27,11 +29,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-def windowedGoodPointConstant (K : ℝ) : ℝ :=
+def _root_.DifferentialGeometry.Geometry.Neck.windowedGoodPointConstant (K : ℝ) : ℝ :=
   max (9 * |Geometry.Neck.windowedShiConstant K 1|)
     (3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2) + 1
 
-theorem windowedGoodPointConstant_pos (K : ℝ) : 0 < windowedGoodPointConstant K := by
+theorem _root_.DifferentialGeometry.Geometry.Neck.windowedGoodPointConstant_pos (K : ℝ) : 0 < windowedGoodPointConstant K := by
   have hh := le_max_left (9 * |Geometry.Neck.windowedShiConstant K 1|)
     (3 ^ 6 * |Geometry.Neck.windowedShiConstant K 2| + 2 * 3 ^ 4 * Geometry.Neck.windowedShiConstant K 0 ^ 2)
   have ha := abs_nonneg (Geometry.Neck.windowedShiConstant K 1)

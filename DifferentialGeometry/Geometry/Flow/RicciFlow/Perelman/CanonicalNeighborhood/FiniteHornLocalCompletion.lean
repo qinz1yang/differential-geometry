@@ -10,7 +10,9 @@ noncomputable section
 open Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -33,4 +35,4 @@ theorem finiteHorn_exists_local_complete_metric
   exact Geometry.exists_riemannianMetricComplete_eqOn_ball g
     (fun x y => (edist_dist x y).trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y).symm) p
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck.FiniteHorn

@@ -272,6 +272,10 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+namespace DifferentialGeometry.Geometry.Neck
+
 private theorem pinching_term_le_of_scale_ge_one
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {scale Q L : ℝ} (hs : 1 ≤ scale) (hQ : 1 ≤ Q) (hL : L ≤ 3 * Q) :
@@ -291,6 +295,19 @@ private theorem pinching_term_le_of_scale_ge_one
   have hPhi1 : 0 < Phi 1 := hPhi.pos 1
   rw [div_le_iff₀ hspos]
   nlinarith
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+
+open DifferentialGeometry.Geometry.Neck
 
 theorem exists_local_curvature_cylinder_at_scale
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} Topology.Manifold.ThreeSpaceModel kappa) :

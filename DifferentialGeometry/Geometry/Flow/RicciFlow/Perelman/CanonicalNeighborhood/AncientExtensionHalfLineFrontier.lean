@@ -11,7 +11,26 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.CheegerGromovCompactness
+
+universe u
+
+private theorem subsequenceMaps_strictMono_congr {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
+    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
+    (F : PointedRiemannianConvergenceMaps X P f) {k : ℕ → ℕ}
+    (hk₁ hk₂ : StrictMono k) :
+    subsequenceMaps F k hk₁ = subsequenceMaps F k hk₂ := by
+  cases Subsingleton.elim hk₁ hk₂
+  rfl
+
+end DifferentialGeometry.Geometry.Neck
+
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
@@ -25,14 +44,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-
-private theorem subsequenceMaps_strictMono_congr {X : PointedRiemannianSeq.{u, 0, 0} Topology.Manifold.ThreeSpaceModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X P f) {k : ℕ → ℕ}
-    (hk₁ hk₂ : StrictMono k) :
-    subsequenceMaps F k hk₁ = subsequenceMaps F k hk₂ := by
-  cases Subsingleton.elim hk₁ hk₂
-  rfl
 
 private theorem convergesOn_subsequenceMaps_of_eq {X : FlowSequence.{u}}
     {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}

@@ -12,13 +12,15 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 
 universe u
 
-theorem partialDiffeomorph_trans_apply {n : WithTop ℕ∞}
+theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_trans_apply {n : WithTop ℕ∞}
     {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
     {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
@@ -29,7 +31,7 @@ theorem partialDiffeomorph_trans_apply {n : WithTop ℕ∞}
     (Φ : PartialDiffeomorph I J M N n) (Ψ : PartialDiffeomorph J K N P n) (x : M) :
     (Φ.trans Ψ) x = Ψ (Φ x) := rfl
 
-theorem partialDiffeomorph_trans_source {n : WithTop ℕ∞}
+theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_trans_source {n : WithTop ℕ∞}
     {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
     {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
@@ -40,7 +42,7 @@ theorem partialDiffeomorph_trans_source {n : WithTop ℕ∞}
     (Φ : PartialDiffeomorph I J M N n) (Ψ : PartialDiffeomorph J K N P n) :
     (Φ.trans Ψ).source = Φ.source ∩ Φ ⁻¹' Ψ.source := rfl
 
-theorem partialDiffeomorph_trans_target {n : WithTop ℕ∞}
+theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_trans_target {n : WithTop ℕ∞}
     {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
     {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
@@ -54,7 +56,7 @@ theorem partialDiffeomorph_trans_target {n : WithTop ℕ∞}
     PartialEquiv.trans_target'']
   rfl
 
-theorem partialDiffeomorph_image_trans {n : WithTop ℕ∞}
+theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_image_trans {n : WithTop ℕ∞}
     {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
     {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
@@ -71,20 +73,20 @@ theorem partialDiffeomorph_image_trans {n : WithTop ℕ∞}
   · rintro ⟨z, ⟨x, hx, rfl⟩, hz⟩
     exact ⟨x, hx, hz⟩
 
-theorem homeomorph_image_connectedComponent {P : Type*} [TopologicalSpace P]
+theorem _root_.DifferentialGeometry.Geometry.Neck.homeomorph_image_connectedComponent {P : Type*} [TopologicalSpace P]
     {M : Type*} [TopologicalSpace M] (e : P ≃ₜ M) (p : P) :
     e '' connectedComponent p = connectedComponent (e p) := by
   simpa [connectedComponentIn_univ] using
     e.image_connectedComponentIn (s := univ) (x := p) (mem_univ p)
 
-theorem diffeomorph_image_connectedComponent {P : Type*} [TopologicalSpace P]
+theorem _root_.DifferentialGeometry.Geometry.Neck.diffeomorph_image_connectedComponent {P : Type*} [TopologicalSpace P]
     [ChartedSpace ThreeSpace P]
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (e : P ≃ₘ⟮Topology.Manifold.ThreeSpaceModel, Topology.Manifold.ThreeSpaceModel⟯ M) (p : P) :
     e '' connectedComponent p = connectedComponent (e p) :=
   homeomorph_image_connectedComponent (Diffeomorph.toHomeomorph e) p
 
-theorem capCore_transport_of_partialDiffeomorph {P : Type u} {M : Type u}
+theorem _root_.DifferentialGeometry.Geometry.Neck.capCore_transport_of_partialDiffeomorph {P : Type u} {M : Type u}
     [TopologicalSpace P] [ChartedSpace ThreeSpace P]
     [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     {X : Set P} (c : Geometry.Neck.CapCore (M := P) X) (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P M ∞)
@@ -101,7 +103,7 @@ theorem capCore_transport_of_partialDiffeomorph {P : Type u} {M : Type u}
       (fun y hy => ⟨hc hy, he (hx ▸ ⟨y, hy, rfl⟩)⟩)
       (by rw [partialDiffeomorph_image_trans])⟩
 
-theorem nonempty_capCore_transport_of_image {M : Type}
+theorem _root_.DifferentialGeometry.Geometry.Neck.nonempty_capCore_transport_of_image {M : Type}
     [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ThreeSpace M ∞)
     (he : Metric.closedBall (0 : ThreeSpace) 1 ⊆ e.source) :
@@ -109,7 +111,7 @@ theorem nonempty_capCore_transport_of_image {M : Type}
   obtain ⟨c⟩ := Geometry.Neck.capCore_closedBall_self
   exact capCore_transport_of_partialDiffeomorph c e he
 
-theorem positiveComponent_transport_of_partialDiffeomorph {P : Type u} {M : Type u}
+theorem _root_.DifferentialGeometry.Geometry.Neck.positiveComponent_transport_of_partialDiffeomorph {P : Type u} {M : Type u}
     [TopologicalSpace P] [ChartedSpace ThreeSpace P]
     [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     {U : Set P} (c : Geometry.Neck.PositiveComponent (M := P) U)
@@ -133,7 +135,7 @@ theorem positiveComponent_transport_of_partialDiffeomorph {P : Type u} {M : Type
     · rw [partialDiffeomorph_trans_target, htgt]
       exact congrArg (fun s => ↑e.toPartialEquiv '' s) (Set.inter_eq_self_of_subset_right he)
 
-theorem nonempty_positiveComponent_transport_sphereThree {M : Type}
+theorem _root_.DifferentialGeometry.Geometry.Neck.nonempty_positiveComponent_transport_sphereThree {M : Type}
     [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (Sphere 3) M ∞) (hsrc : e.source = Set.univ) :
     Nonempty (Geometry.Neck.PositiveComponent (M := M) (e '' Set.univ)) := by
@@ -285,7 +287,7 @@ theorem canonicalAlternative_transport_round {P : Type u} [TopologicalSpace P]
     (Classical.choice (roundComponent_transport_of_comparison R hQ Fmap cmp order eps'
       horderR hepsR hepsR_small horder heps hge horder' heps'half hbase hU_source hUV Phi hPhi))
 
-theorem exists_round_transport_parameters (order : ℕ) (horder : 2 ≤ order) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_round_transport_parameters (order : ℕ) (horder : 2 ≤ order) :
     ∃ epsR eps' eps : ℝ,
       0 < epsR ∧ epsR ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order ∧
       0 < eps' ∧ eps' ≤ 1 / 2 ∧ 0 ≤ eps ∧

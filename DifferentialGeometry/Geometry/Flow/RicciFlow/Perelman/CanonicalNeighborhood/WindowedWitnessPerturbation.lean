@@ -13,12 +13,9 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.CheegerGromovCompactness
 
 section Calculus
 
@@ -35,6 +32,37 @@ private theorem mapCInf_add_on_open {V : Set E} (hV : IsOpen V)
 
 end Calculus
 
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+section PullbackAmbient
+
+universe u
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
+
+private local instance pullbackAmbientC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
+  IsManifold.of_le (n := ∞) (by decide)
+
+end PullbackAmbient
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Riemannian
+
+
 section Generic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -42,7 +70,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem weighted_error_covariant_norm_tendsto_at_point_of_uniform_perturbation
+theorem _root_.DifferentialGeometry.Geometry.Neck.weighted_error_covariant_norm_tendsto_at_point_of_uniform_perturbation
     (g : ℝ → SmoothRiemannianMetric I M)
     (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
     (A' : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2) (p : M)
@@ -89,7 +117,7 @@ theorem weighted_error_covariant_norm_tendsto_at_point_of_uniform_perturbation
   rw [hn]
 
 variable [SigmaCompactSpace M] in
-theorem eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturbation
+theorem _root_.DifferentialGeometry.Geometry.Neck.eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturbation
     (g : ℝ → SmoothRiemannianMetric I M)
     (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
     (A' : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
@@ -205,8 +233,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
 
-private local instance pullbackAmbientC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+attribute [local instance] pullbackAmbientC1
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem pullback_tower_chart_eq {D : RealTimeInterval}

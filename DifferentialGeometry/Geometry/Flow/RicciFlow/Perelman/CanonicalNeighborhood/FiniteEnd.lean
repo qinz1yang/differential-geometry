@@ -25,7 +25,9 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -1192,4 +1194,4 @@ theorem exists_punctured_cone_end_of_spatial_necks
   exact ⟨W, hW, qW, delta, hdelta, hmissing, hmap, hcompact, hcover, x, times,
     hux, htimes, hx, hxdist, hQ, hlower, hupper', happrox⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

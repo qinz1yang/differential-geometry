@@ -15,6 +15,12 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
 section Orientation
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
@@ -34,7 +40,7 @@ private theorem isOpen_setOf_orientation_eq (o₁ o₂ : TangentOrientationSecti
   obtain ⟨U₁, hU₁, hx₁, hs₁, h₁⟩ := o₁.locally_constant x x hb
   obtain ⟨U₂, hU₂, hx₂, hs₂, h₂⟩ := o₂.locally_constant x x hb
   refine ⟨U₁ ∩ U₂, fun y hy => ?_, hU₁.inter hU₂, hx₁, hx₂⟩
-  apply (Orientation.map (Fin 3) (Surgery.Topology.tangentChartEquiv M x y (hs₁ hy.1))).injective
+  apply (Orientation.map (Fin 3) (DifferentialGeometry.RicciFlow.Surgery.Topology.tangentChartEquiv M x y (hs₁ hy.1))).injective
   have hx' : o₁.orientation x = o₂.orientation x := hx
   rw [h₁ y hy.1, hx']
   exact (h₂ y hy.2).symm
@@ -93,6 +99,12 @@ private theorem exists_preserves_of_preconnected [PreconnectedSpace M]
     rw [ho, Orientation.map_neg, hp]
 
 end Orientation
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Neck
 
 section WitnessGeometry
 

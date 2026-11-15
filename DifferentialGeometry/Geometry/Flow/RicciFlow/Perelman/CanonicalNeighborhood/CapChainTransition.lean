@@ -12,12 +12,14 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 section CylinderReparametrization
 
-def cylinderAxialShift (c : ℝ) : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel Geometry.Neck.Cylinder Geometry.Neck.Cylinder ∞ where
+def _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift (c : ℝ) : PartialDiffeomorph Geometry.Neck.CylinderModel Geometry.Neck.CylinderModel Geometry.Neck.Cylinder Geometry.Neck.Cylinder ∞ where
   toPartialEquiv :=
     { toFun := fun y : Geometry.Neck.Cylinder => (y.1, y.2 + c)
       invFun := fun y : Geometry.Neck.Cylinder => (y.1, y.2 - c)
@@ -32,7 +34,7 @@ def cylinderAxialShift (c : ℝ) : PartialDiffeomorph Geometry.Neck.CylinderMode
   contMDiffOn_toFun := (contMDiff_fst.prodMk (contMDiff_snd.add contMDiff_const)).contMDiffOn
   contMDiffOn_invFun := (contMDiff_fst.prodMk (contMDiff_snd.sub contMDiff_const)).contMDiffOn
 
-theorem cylinderAxialShift_symm_axial_fderiv (c : ℝ) (z : Geometry.Neck.Cylinder) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.cylinderAxialShift_symm_axial_fderiv (c : ℝ) (z : Geometry.Neck.Cylinder) :
     fderiv ℝ (fun a : ℝ => ((cylinderAxialShift c).symm (z.1, a)).2) z.2 1 = 1 := by
   have h : (fun a : ℝ => ((cylinderAxialShift c).symm (z.1, a)).2) = fun a : ℝ => a - c := rfl
   rw [h]
@@ -52,7 +54,7 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {B : Type*} [TopologicalSpace B] [ChartedSpace H₂ B]
   {C : Type*} [TopologicalSpace C] [ChartedSpace H₃ C]
 
-theorem PartialDiffeomorph.trans_symm_apply (Φ : PartialDiffeomorph J₁ J₂ A B ∞)
+theorem _root_.DifferentialGeometry.Geometry.Neck.PartialDiffeomorph.trans_symm_apply (Φ : PartialDiffeomorph J₁ J₂ A B ∞)
     (Ψ : PartialDiffeomorph J₂ J₃ B C ∞) {y : B} (hy : y ∈ Ψ.source) :
     (Φ.trans Ψ).symm (Ψ y) = Φ.symm y := by
   simp only [PartialDiffeomorph.symm_toPartialEquiv, PartialDiffeomorph.trans_toPartialEquiv,

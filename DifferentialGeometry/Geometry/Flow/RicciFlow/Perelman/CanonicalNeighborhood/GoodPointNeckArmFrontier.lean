@@ -11,6 +11,8 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -144,11 +146,11 @@ theorem metricDistance_core_le_of_neckCoreDiameterBound
     simpa only [mul_comm] using hreal
   simpa only [Geometry.Metric.metricDistance] using hdiv
 
-theorem two_mul_lt_one_div_eleven_of_lt_one_div_fortyfour {a : ℝ} (h : a < 1 / 44) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.two_mul_lt_one_div_eleven_of_lt_one_div_fortyfour {a : ℝ} (h : a < 1 / 44) :
     2 * a < 1 / 11 := by
   linarith
 
-theorem ten_lt_inv_two_mul_of_pos_of_lt_one_div_fortyfour {a : ℝ} (ha : 0 < a) (h : a < 1 / 44) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.ten_lt_inv_two_mul_of_pos_of_lt_one_div_fortyfour {a : ℝ} (ha : 0 < a) (h : a < 1 / 44) :
     10 < (2 * a)⁻¹ := by
   have hpos : 0 < 2 * a := by linarith
   rw [inv_eq_one_div, lt_div_iff₀ hpos]

@@ -11,6 +11,8 @@ noncomputable section
 open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Metric.Convergence
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -27,7 +29,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem connectedSpace_of_exhaustsByOpen_isConnected {M : Type*} [TopologicalSpace M]
+theorem _root_.DifferentialGeometry.Geometry.Neck.connectedSpace_of_exhaustsByOpen_isConnected {M : Type*} [TopologicalSpace M]
     {U : ℕ → Set M} (hU : ExhaustsByOpen U) (hconn : ∀ k, IsConnected (U k)) :
     ConnectedSpace M := by
   have hcover : (⋃ k, U k) = Set.univ := by
@@ -48,13 +50,13 @@ theorem connectedSpace_of_exhaustsByOpen_isConnected {M : Type*} [TopologicalSpa
   obtain ⟨x, hx⟩ := (hconn 0).nonempty
   exact ⟨x, Set.subset_iUnion U 0 hx⟩
 
-theorem not_connectedSpace_bool : ¬ ConnectedSpace Bool := by
+theorem _root_.DifferentialGeometry.Geometry.Neck.not_connectedSpace_bool : ¬ ConnectedSpace Bool := by
   intro hconn
   exact Bool.false_ne_true
     (PreconnectedSpace.constant hconn.toPreconnectedSpace (f := id) continuous_id
       (x := false) (y := true))
 
-theorem exists_exhaustsByOpen_not_connected :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_exhaustsByOpen_not_connected :
     ∃ U : ℕ → Set Bool, ExhaustsByOpen U ∧ ¬ ConnectedSpace Bool :=
   ⟨fun _ => Set.univ,
     ⟨fun _ => isOpen_univ, fun _ => Set.subset_univ _,

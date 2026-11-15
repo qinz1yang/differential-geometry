@@ -14,6 +14,8 @@ open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
+open DifferentialGeometry.Geometry.Neck
+
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
@@ -31,7 +33,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-theorem tendsto_add_const_atTop_nat (N : ℕ) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.tendsto_add_const_atTop_nat (N : ℕ) :
     Filter.Tendsto (fun n : ℕ => n + N) Filter.atTop Filter.atTop := by
   refine Filter.tendsto_atTop_atTop.mpr (fun b => ⟨b, fun x hx => ?_⟩)
   exact le_trans (Nat.le_add_right b N) (Nat.add_le_add_right hx N)

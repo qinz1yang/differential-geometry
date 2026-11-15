@@ -86,7 +86,9 @@ noncomputable section
 open Bundle Manifold Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
@@ -184,7 +186,7 @@ private theorem eventually_strict_weighted_error_norm_on_compact
   have hge := ge_of_tendsto hnorm (Filter.Eventually.of_forall (fun n => hbadnorm (phi n)))
   exact (not_le_of_gt (hstrict w.1 hw.1 w.2 hw.2)) hge
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 end
@@ -470,7 +472,7 @@ private theorem eventually_strict_reparametrized_error_norm_on_compact
   have hcoef : Tendsto (fun n => scale n * (scale n)⁻¹ ^ q) atTop (𝓝 1) := by
     simpa only [inv_one, one_pow, one_mul] using
       hscale.mul ((hscale.inv₀ one_ne_zero).pow q)
-  have hlim := eventually_strict_weighted_error_norm_on_compact g A B hK
+  have hlim := DifferentialGeometry.Geometry.Neck.eventually_strict_weighted_error_norm_on_compact g A B hK
     (J := Icc c 0) (L := Icc c 0) hregular
     time scale (fun _ => 1) (fun n => scale n * (scale n)⁻¹ ^ q) (fun _ => 1)
     (t₀ := 0) (Q₀ := 1) (c₀ := 1) (alpha₀ := 1) (beta₀ := 1)

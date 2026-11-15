@@ -289,6 +289,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+namespace DifferentialGeometry.Geometry.Neck
+
 private theorem scalar_weighted_bound_of_normalized_scalar_lower_bound
     (C a b v w : ℝ) (hC : 0 ≤ C) (ha : 0 < a)
     (hs : (1 / 2 : ℝ) ≤ a⁻¹ * b) (hw : 0 ≤ w) (hv : v ≤ C * a ^ w) :
@@ -304,6 +308,22 @@ private theorem scalar_weighted_bound_of_normalized_scalar_lower_bound
     calc a ^ w ≤ (2 * b) ^ w := Real.rpow_le_rpow ha.le htwice hw
       _ = 2 ^ w * b ^ w := Real.mul_rpow zero_le_two hb.le
   exact ⟨hb, hv.trans ((mul_le_mul_of_nonneg_left hpow hC).trans_eq (mul_assoc _ _ _).symm)⟩
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open KappaSolutions
+
+universe u
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+  PointedFlowData.t2TangentBundle
+
+open DifferentialGeometry.Geometry.Neck
 
 theorem exists_windowedModelWitness_scalar_weighted_mixedCurvatureNorm_bound
     (K : ℝ) (hK : 0 ≤ K) (p q : ℕ) :
