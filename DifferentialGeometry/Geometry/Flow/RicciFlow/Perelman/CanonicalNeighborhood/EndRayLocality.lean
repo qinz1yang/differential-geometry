@@ -9,8 +9,9 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 
 universe u
@@ -54,18 +55,18 @@ protected theorem EventuallyEqual.trans {E : UniformSpace.Completion W} {a b c :
 
 end EndRay
 
-variable [ChartedSpace Surgery.Topology.ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
+variable [ChartedSpace RicciFlow.Surgery.Topology.ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
 
-theorem EndAngles.angle_eq_zero_iff_eventuallyEqual
+theorem FiniteHorn.EndAngles.angle_eq_zero_iff_eventuallyEqual
     {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} (A : EndAngles H)
     (a b : EndRay H.endpoint) : A.angle a b = 0 ↔ a.EventuallyEqual b :=
   Geometry.Comparison.EndAngles.angle_eq_zero_iff_eventuallyEqual a b (A.limit a b)
     (A.monotone a b)
 
-theorem EndAngles.classOf_eq_iff_eventuallyEqual
+theorem FiniteHorn.EndAngles.classOf_eq_iff_eventuallyEqual
     {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} (A : EndAngles H)
     (a b : EndRay H.endpoint) : A.classOf a = A.classOf b ↔ a.EventuallyEqual b := by
   let := A.metric
   rw [← dist_eq_zero, A.distance, A.angle_eq_zero_iff_eventuallyEqual]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

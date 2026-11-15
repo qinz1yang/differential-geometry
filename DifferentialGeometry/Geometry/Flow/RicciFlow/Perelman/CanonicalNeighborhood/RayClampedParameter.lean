@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open Set
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 private theorem clamp_gap_bound {r R s : ℝ} (hrR : r ≤ R) (hsR : s ≤ R) :
     |min s r - s| ≤ R - r := by
@@ -64,4 +64,4 @@ theorem EndRay.dist_lt_of_clamped_approximation {E : UniformSpace.Completion W}
   exact (dist_triangle _ (a.point (min s r)) _).trans_lt
     (add_lt_add_of_lt_of_le (happrox _ hm) hgap)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

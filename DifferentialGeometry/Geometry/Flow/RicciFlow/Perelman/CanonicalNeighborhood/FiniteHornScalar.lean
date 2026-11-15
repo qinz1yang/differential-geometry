@@ -8,8 +8,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 noncomputable section
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -30,7 +31,7 @@ theorem metricScalarAt_tendsto_atTop_of_tendsto_endpoint
   filter_upwards [hw.eventually (Metric.ball_mem_nhds H.endpoint hδ)] with i hi
   exact (hj _ (hball _ hi)).le
 
-theorem EndRay.metricScalarAt_tendsto_atTop
+theorem _root_.DifferentialGeometry.Geometry.Neck.EndRay.metricScalarAt_tendsto_atTop
     {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) (a : EndRay H.endpoint)
     {α : Type v} {l : Filter α} {d : α → ℝ}
     (hd : ∀ᶠ i in l, d i ∈ Set.Ioc 0 a.length)
@@ -83,7 +84,7 @@ theorem not_continuousAt_ambient_scalar_extension
   rw [hscalar _ hmemi] at hsc
   exact (not_lt_of_ge hi.le) hsc
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 end
 
@@ -105,7 +106,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact RealizedFiniteHorn.metricSpace
   RealizedFiniteHorn.charted RealizedFiniteHorn.smooth RealizedFiniteHorn.sigmaCompact
-  FiniteHorn.ambientMetric
+  Geometry.Neck.FiniteHorn.ambientMetric
 
 theorem RealizedFiniteHorn.scalar_tendsto {X : FlowSequence.{u}}
     (H : RealizedFiniteHorn X) (x : H.space) :

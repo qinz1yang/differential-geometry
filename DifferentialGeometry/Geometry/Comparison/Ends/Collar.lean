@@ -14,8 +14,9 @@ open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -34,6 +35,8 @@ protected theorem GlobalNeckTube.isConnected_univ (T : GlobalNeckTube W) :
       (isConnected_Ioo (by norm_num : (0 : ℝ) < 1))
   have himage := hsource.image T.map T.map.contMDiffOn_toFun.continuousOn
   simpa only [T.map.toPartialEquiv.image_source_eq_target, T.target_eq] using himage
+
+namespace FiniteHorn
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -187,5 +190,6 @@ theorem collar_endpoint_distance_lower_bound
   have hdist := radius_le_endpoint_dist_of_isCompact_closedBall g H (F (p, 0)) hactual
   simpa only [mul_comm] using (div_le_iff₀ hsqrt).mp hdist
 
+end FiniteHorn
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

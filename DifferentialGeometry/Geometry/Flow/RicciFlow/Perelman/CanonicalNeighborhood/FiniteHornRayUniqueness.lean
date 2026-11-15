@@ -12,8 +12,9 @@ open scoped Topology Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -90,7 +91,7 @@ private theorem geodesics_eqOn_of_common_germ
 
 variable [SigmaCompactSpace W]
 
-theorem finiteHorn_endRay_unique_inward
+theorem FiniteHorn.finiteHorn_endRay_unique_inward
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint, ∀ t : ℝ,
       0 < t → t < min a.length d → t ≤ b.length → a.point t = b.point t →
@@ -121,4 +122,4 @@ theorem finiteHorn_endRay_unique_inward
   change (if s ≤ t then b.point s else a.point s) = a.point s at h
   simpa only [ite_eq_left hs.2] using h.symm
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

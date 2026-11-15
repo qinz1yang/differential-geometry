@@ -13,8 +13,9 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -27,6 +28,8 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 attribute [local instance] FiniteHorn.ambientMetric
+
+namespace FiniteHorn
 
 structure EndGeometry {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) where
   unique_endpoint : (⋂ i, closure ((fun x : W => (x : UniformSpace.Completion W)) '' H.subend i)) =
@@ -79,8 +82,12 @@ structure RayApproximation {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : F
       |dist (arm 0 i (parameter 0 i s)) (arm 1 i (parameter 1 i t)) -
         dist (a.point s) (b.point t)| < eta
 
+end FiniteHorn
+
 def endComparisonAngle {E : UniformSpace.Completion W} (a b : EndRay E) (s t : ℝ) : ℝ :=
   Real.arccos ((s ^ 2 + t ^ 2 - dist (a.point s) (b.point t) ^ 2) / (2 * s * t))
+
+namespace FiniteHorn
 
 structure EndAngles {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : FiniteHorn g) where
   angle : EndRay H.endpoint → EndRay H.endpoint → ℝ
@@ -150,4 +157,6 @@ structure NeckSectionBarrier {g : SmoothRiemannianMetric ThreeSpaceModel W} (H :
       1 + eta < dist (c ⟨1, by simp⟩ : UniformSpace.Completion W) H.endpoint / d i →
       ∃ t, c t ∈ (tube i).sectionSet (1 / 2)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end FiniteHorn
+
+end DifferentialGeometry.Geometry.Neck

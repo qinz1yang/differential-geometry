@@ -11,8 +11,9 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {W : Type*} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
@@ -46,7 +47,7 @@ def AnnularConvergence.compSubseq (C : AnnularConvergence H angles ray d)
   error_zero a b ha hab := (C.error_zero a b ha hab).comp hs.tendsto_atTop
   annuli a b ha hab := hs.tendsto_atTop.eventually (C.annuli a b ha hab)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 end
 
@@ -58,8 +59,9 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -105,7 +107,7 @@ theorem AnnularConvergence.exists_annular_selection
   simpa only [selected, dite_eq_left hi] using
     Classical.choose_spec (Classical.choose_spec (hi p))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 end
 
@@ -117,15 +119,16 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
 
-attribute [local instance] EndAngles.metric
+attribute [local instance] FiniteHorn.EndAngles.metric
 
 private theorem tendsto_of_sub_tendsto_zero
     {f h : ℕ → ℝ} {c : ℝ} (hf : Tendsto f atTop (𝓝 c))
@@ -133,7 +136,7 @@ private theorem tendsto_of_sub_tendsto_zero
     Tendsto h atTop (𝓝 c) := by
   simpa only [sub_sub_cancel, sub_zero] using hf.sub hsub
 
-theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
+theorem FiniteHorn.AnnularConvergence.exists_curvature_rescaled_marked_representatives
     {g : SmoothRiemannianMetric ThreeSpaceModel W} {H : FiniteHorn g} {angles : EndAngles H}
     [CompactSpace (UniformSpace.Completion angles.quotient)]
     {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : AnnularConvergence H angles ray d)
@@ -192,7 +195,7 @@ theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
   exact ⟨y, w, hyx, hrel, hscaled',
     hscaled'.eventually (eventually_lt_nhds hA)⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 
@@ -204,8 +207,9 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -255,7 +259,7 @@ theorem AnnularConvergence.tendsto_curvature_scaled_distance_of_representatives
     simpa only [mul_zero] using hmul
   simpa only [Function.comp_apply, sub_sub_cancel, sub_zero] using (hscale.mul hcone).sub hdiff
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 end
 
@@ -267,8 +271,9 @@ noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -380,7 +385,7 @@ theorem AnnularConvergence.rescaled_cone_distance_le_of_captured_limit
     y (fun i => ray.point (d i)) z v tendsto_const_nhds hy hbase hz hnear
   exact le_of_tendsto ht hbound
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck.FiniteHorn
 
 end
 

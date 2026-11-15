@@ -15,8 +15,9 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Topology Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -57,7 +58,7 @@ theorem exists_finiteHorn_transverse_axis_bound :
   apply (le_div_iff₀ (Real.sqrt_pos.mpr hQ)).mpr
   nlinarith
 
-theorem finiteHorn_subend_near_axis (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
+theorem FiniteHorn.finiteHorn_subend_near_axis (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     {eta : ℝ} (heta : 0 < eta) :
     ∃ i, ∀ x ∈ H.subend i, ∃ s ∈ Ioc (0 : ℝ) H.axial.length,
       dist x (H.axial.point s) < eta := by
@@ -89,7 +90,7 @@ private theorem endRay_continuousOn {E : UniformSpace.Completion W} (a : EndRay 
       using (le_rfl : |s - t| ≤ |s - t|)
   exact hlip.continuousOn
 
-theorem finiteHorn_subend_separated_from_compact (g : SmoothRiemannianMetric ThreeSpaceModel W)
+theorem FiniteHorn.finiteHorn_subend_separated_from_compact (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) {K : Set W} (hK : IsCompact K) :
     ∃ i, ∃ delta : ℝ, 0 < delta ∧
       ∀ x ∈ H.subend i, ∀ y ∈ K, delta ≤ dist x y := by
@@ -119,7 +120,7 @@ theorem finiteHorn_subend_separated_from_compact (g : SmoothRiemannianMetric Thr
     intro _x _hx y hy
     exact (hne ⟨y, hy⟩).elim
 
-theorem finiteHorn_subend_radial_small (g : SmoothRiemannianMetric ThreeSpaceModel W)
+theorem FiniteHorn.finiteHorn_subend_radial_small (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (H : FiniteHorn g) {eta : ℝ} (heta : 0 < eta) :
     ∃ i, ∀ x ∈ H.subend i, dist (x : UniformSpace.Completion W) H.endpoint < eta := by
   let r : ℝ := min (eta / 2) (H.axial.length / 2)
@@ -258,7 +259,7 @@ theorem GlobalNeckCrossSection.outer_side_of_center_in_subend
       exact H.tube.map.right_inv' (by rw [H.tube.target_eq]; trivial)
     exact (not_isCompact_upper_half G.tube hcompact).elim
 
-theorem finiteHorn_exists_inner_collar
+theorem FiniteHorn.finiteHorn_exists_inner_collar
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g) (x y : W)
     {eta : ℝ} (heta : 0 < eta) :
     ∃ (w : W) (C : CylinderReference) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder W ∞)
@@ -343,7 +344,7 @@ theorem GlobalNeckCrossSection.endRay_meets_center
     (a : EndRay H.endpoint) (houter : (1 / 2 : ℝ) < G.tube.height (a.point a.length)) :
     ∃ s ∈ Ioc (0 : ℝ) a.length, ∃ p : Sphere 2, F (p, 0) = a.point s := by
   obtain ⟨j, hj⟩ := G.deep_side
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H j
+  obtain ⟨delta, hdelta, hball⟩ := FiniteHorn.finiteHorn_ball_subset_subend g H j
   let s₀ : ℝ := min delta a.length / 2
   have hs₀ : 0 < s₀ := half_pos (lt_min hdelta a.length_pos)
   have hslen : s₀ ≤ a.length := by
@@ -376,4 +377,4 @@ theorem GlobalNeckCrossSection.endRay_meets_center
   exact hys
 
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

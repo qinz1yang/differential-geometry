@@ -12,8 +12,9 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -135,7 +136,7 @@ theorem GlobalNeckCrossSection.path_meets_center
   exact ⟨s, hs, y.1, (G.center_eq y.1).symm.trans
     ((congrArg G.tube.map hpair).trans heq)⟩
 
-structure _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+structure FiniteHorn
     (g : SmoothRiemannianMetric ThreeSpaceModel W) where
   intrinsic : ∀ x y : W, dist x y = metricDistance g x y
   endpoint : UniformSpace.Completion W
@@ -194,4 +195,4 @@ structure _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.F
       dist (inclusion x) ambientEnd
 
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
