@@ -230,7 +230,7 @@ private theorem slabReparametrize_source (A : PartialDiffeomorph CylinderModel T
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ (slabReparametrize A η).source :=
   fun _ hz => ⟨mem_univ _, hA ⟨mem_univ _, hz.2⟩⟩
 
-private def OrdinaryNeckMoveAt (S T : NeckFrontierState g eps ι) (i : ι) : Prop :=
+def OrdinaryNeckMoveAt (S T : NeckFrontierState g eps ι) (i : ι) : Prop :=
   T.alive = S.alive ∧ i ∈ S.alive ∧ ∃ (p : M) (nk : SpatialNeck g eps p)
     (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
@@ -245,10 +245,10 @@ private def OrdinaryNeckMoveAt (S T : NeckFrontierState g eps ι) (i : ι) : Pro
     p ∈ range (S.sphere i).map ∧
     P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4)
 
-private abbrev OrdinaryNeckMoveAtCentral (S T : NeckFrontierState g eps ι) (i : ι) : Prop :=
+abbrev OrdinaryNeckMoveAtCentral (S T : NeckFrontierState g eps ι) (i : ι) : Prop :=
   OrdinaryNeckMoveAt g eps ι S T i
 
-private def OrdinaryNeckMove (S T : NeckFrontierState g eps ι) : Prop :=
+def OrdinaryNeckMove (S T : NeckFrontierState g eps ι) : Prop :=
   T.alive = S.alive ∧ ∃ i ∈ S.alive, ∃ (p : M) (nk : SpatialNeck g eps p)
     (P : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞),
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧

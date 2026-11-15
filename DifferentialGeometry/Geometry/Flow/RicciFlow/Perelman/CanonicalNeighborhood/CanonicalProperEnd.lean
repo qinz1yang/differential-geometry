@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (OrdinaryNeckMoveAtCentral OrdinaryNeckMoveAt OrdinaryNeckMove)
+open DifferentialGeometry.Geometry.Neck (OrdinaryNeckMoveAtCentral OrdinaryNeckMoveAt OrdinaryNeckMove)
 open DifferentialGeometry.Geometry.Neck (RecordedNeckSphere NeckFrontierState)
 open DifferentialGeometry.Geometry.Neck.RecordedNeckSphere (range_map point neck level bound param mk)
 open DifferentialGeometry.Geometry.Neck.RecordedNeckSphere (map)
