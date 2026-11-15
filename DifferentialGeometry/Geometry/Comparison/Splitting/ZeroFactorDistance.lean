@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFactor
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFactor
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 

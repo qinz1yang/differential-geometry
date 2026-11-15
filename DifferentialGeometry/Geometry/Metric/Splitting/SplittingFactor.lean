@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.Applications
+public import DifferentialGeometry.Geometry.Metric.Splitting.FirstCoordinate
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Topology.Manifold.RegularZero.ManifoldTangent

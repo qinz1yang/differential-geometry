@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
+public import DifferentialGeometry.Geometry.Metric.Splitting.RealLineSplitting
 public import DifferentialGeometry.Geometry.Metric.Isometry.FiniteRegularity
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 public import Mathlib.Order.CompletePartialOrder

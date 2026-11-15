@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.CoordinateLines
+public import DifferentialGeometry.Geometry.Metric.Splitting.CoordinateLines
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

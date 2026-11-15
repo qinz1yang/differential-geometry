@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductMap
+public import DifferentialGeometry.Geometry.Metric.Splitting.ProductMap
 public import DifferentialGeometry.Geometry.Metric.Distance.FiniteProductDifferential
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Order.CompletePartialOrder

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductMetric
+public import DifferentialGeometry.Geometry.Metric.Splitting.ProductMetric
 public import DifferentialGeometry.Geometry.Metric.Isometry.FiniteManifoldRegularity
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

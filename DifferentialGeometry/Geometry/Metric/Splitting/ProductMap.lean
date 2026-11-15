@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFactor
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameRegularity
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFactor
+public import DifferentialGeometry.Geometry.Metric.Splitting.RealLineSplitting
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrameRegularity
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.Taylor
