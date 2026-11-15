@@ -82,7 +82,7 @@ theorem backwardCylinderLimit_eventually_strongNeck_with_map
   let e := (cylinderLineTranslation z.2).trans d
   obtain ⟨hmarked, hmap, hemetric⟩ := cylinderLineTranslation_centered_pullback h d hmetric L.basepoint
   have hterminal : DifferentialGeometry.Diffeomorph.pullbackMetricCross L.metric e =
-      doubleSphereCylinderMetric := by
+      Geometry.Metric.Cylinder.doubleSphereCylinderMetric := by
     simpa only [hzero, Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero] using hemetric 0 le_rfl
   have hscalar : metricScalarAt L.metric L.basepoint = 1 := by
     have hh := metricScalar_cross L.metric e (z.1, 0)

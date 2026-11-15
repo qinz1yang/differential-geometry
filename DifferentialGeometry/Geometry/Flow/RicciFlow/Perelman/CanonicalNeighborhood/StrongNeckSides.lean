@@ -76,7 +76,10 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 open DifferentialGeometry.Topology.SphereSeparation (axialZero IsAxiallyOriented)
 open KappaSolutions (SpatialNeckWitness SpatialNeckSideData spatialNeckControlEpsilon
   spatialNeckControlEpsilon_pos spatialNeckScale spatialNeckScale_pos spatialNeckBuffer
-  spatialNeckCentralPoint cylinderAxialScale cylinderAxialScale_central spatialNeckReflection_val)
+  spatialNeckCentralPoint)
+open DifferentialGeometry.Geometry.Metric.Cylinder (cylinderAxialScale)
+open DifferentialGeometry.Geometry.Metric.Cylinder (cylinderAxialScale_central)
+open DifferentialGeometry.Geometry.Neck (spatialNeckReflection_val)
 open DifferentialGeometry.Geometry.Topology (busemann)
 
 universe u
