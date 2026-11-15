@@ -43,19 +43,6 @@ theorem carrierSublevel_contMDiff_val :
     ContMDiff (𝓡∂ 3) W.model ∞ (Subtype.val : {x : W.Carrier // f x ≤ c} → W.Carrier) :=
   DifferentialGeometry.Topology.Manifold.regularSublevel_contMDiff_val W f c hf hreg hint
 
-theorem carrierSublevel_mfderiv_val_bijective (x : {x : W.Carrier // f x ≤ c}) :
-    letI := carrierSublevelChartedSpace W f c hf hreg hint
-    Bijective (mfderiv (𝓡∂ 3) W.model
-      (Subtype.val : {x : W.Carrier // f x ≤ c} → W.Carrier) x) :=
-  DifferentialGeometry.Topology.Manifold.regularSublevel_mfderiv_val_bijective W f c hf hreg hint x
-
-variable {W f c} in
-theorem carrierSublevel_isBoundaryPoint_iff {x : {x : W.Carrier // f x ≤ c}} :
-    letI := carrierSublevelChartedSpace W f c hf hreg hint
-    (𝓡∂ 3).IsBoundaryPoint x ↔ (W.model.IsBoundaryPoint x.1 ∨ f x.1 = c) :=
-  DifferentialGeometry.Topology.Manifold.regularSublevel_isBoundaryPoint_iff
-    (W := W) (f := f) (c := c) hf hreg hint
-
 include hf hreg hint in
 def carrierSublevelComponent (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) :
     TopologicalSpace.Opens {x : W.Carrier // f x ≤ c} := by
@@ -105,7 +92,7 @@ def carrierSublevelPiece (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) 
           (Subtype.val : carrierSublevelComponent W f c hf hreg hint i →
             {x : W.Carrier // f x ≤ c})) q)
       rw [hcomp, DifferentialGeometry.mfderiv_subtype_val]
-      exact carrierSublevel_mfderiv_val_bijective W f c hf hreg hint q
+      exact DifferentialGeometry.Topology.Manifold.regularSublevel_mfderiv_val_bijective W f c hf hreg hint q
     injective := Subtype.val_injective.comp Subtype.val_injective }
 
 theorem range_carrierSublevelPiece (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) :

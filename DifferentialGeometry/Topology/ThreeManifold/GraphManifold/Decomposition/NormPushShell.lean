@@ -36,13 +36,6 @@ abbrev radialPushProfile (η r : ℝ) : ℝ :=
 theorem contDiff_radialPushProfile (η : ℝ) : ContDiff ℝ ∞ (radialPushProfile η) :=
   DifferentialGeometry.Topology.Manifold.contDiff_radialPushProfile η
 
-theorem radialPushProfile_of_le_one (η : ℝ) {r : ℝ} (hr : r ≤ 1) :
-    radialPushProfile η r = r + η :=
-  DifferentialGeometry.Topology.Manifold.radialPushProfile_of_le_one η hr
-
-theorem radialPushProfile_of_ge (η : ℝ) {r : ℝ} (hr : 3 / 2 ≤ r) : radialPushProfile η r = r :=
-  DifferentialGeometry.Topology.Manifold.radialPushProfile_of_ge η hr
-
 theorem hasDerivAt_radialPushProfile (η r : ℝ) :
     HasDerivAt (radialPushProfile η)
       (1 - η * (deriv Real.smoothTransition (2 * (r - 1)) * 2)) r :=
@@ -73,9 +66,6 @@ theorem radialPush_eq_polar (η : ℝ) (z : Metric.sphere (0 : EuclideanSpace �
         EuclideanSpace ℝ (Fin 3)) :=
   DifferentialGeometry.Topology.Manifold.radialPush_eq_polar (n := 2) η z hv
 
-theorem le_radialPushProfile {η : ℝ} (hη : 0 ≤ η) (r : ℝ) : r ≤ radialPushProfile η r :=
-  DifferentialGeometry.Topology.Manifold.le_radialPushProfile hη r
-
 theorem norm_radialPush {η : ℝ} (hη : 0 ≤ η) {v : EuclideanSpace ℝ (Fin 3)} (hv : v ≠ 0) :
     ‖radialPush η v‖ = radialPushProfile η ‖v‖ :=
   DifferentialGeometry.Topology.Manifold.norm_radialPush (n := 2) hη hv
@@ -89,9 +79,6 @@ theorem isLocalDiffeomorphAt_radialPush {B η : ℝ} (hB : ∀ x, |deriv Real.sm
     IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
       (radialPush η) v :=
   DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_radialPush (n := 2) hB hη hηB hv
-
-theorem radialPushProfile_three_halves (η : ℝ) : radialPushProfile η (3 / 2) = 3 / 2 :=
-  DifferentialGeometry.Topology.Manifold.radialPushProfile_three_halves η
 
 theorem norm_radialPush_lt_two {B η : ℝ} (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B)
     (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) {v : EuclideanSpace ℝ (Fin 3)} (hv0 : v ≠ 0)

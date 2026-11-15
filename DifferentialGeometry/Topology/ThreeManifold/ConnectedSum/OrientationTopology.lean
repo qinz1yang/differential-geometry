@@ -45,10 +45,6 @@ theorem range_interiorLeft_disjoint_range_interiorRight :
   rintro x ⟨u, rfl⟩ ⟨v, hv⟩
   exact interiorLeft_ne_interiorRight c.toBallChart d.toBallChart aD u v hv.symm
 
-theorem mem_seamShell_of_norm_one (z : csSphere) :
-    (z : csModel) ∈ SeamShell :=
-  ConnectedSumQuotient.mem_SeamShell_of_norm_one z
-
 omit [ChartedSpace csModel (ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph)]
   [IsManifold (𝓡 3) ∞ (ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph)] in
 theorem seamMap_of_unit (z : csSphere) :

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortCusps
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -13,6 +14,7 @@ noncomputable section
 open Set Function Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
+open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExternalPort
@@ -28,11 +30,9 @@ local instance carrierSmoothCircle : IsManifold (𝓡∂ 3) ∞ carrierW.Carrier
   change IsManifold (𝓡∂ 3) ∞ (productSet.{0} 2)
   exact inferInstance
 
-def toE2 : ℂ ≃ₗᵢ[ℝ] E2 := Complex.orthonormalBasisOneI.repr
+theorem norm_toE2 (z : ℂ) : ‖cplxEquiv z‖ = ‖z‖ := cplxEquiv.norm_map z
 
-theorem norm_toE2 (z : ℂ) : ‖toE2 z‖ = ‖z‖ := toE2.norm_map z
-
-theorem norm_toE2_symm (w : E2) : ‖toE2.symm w‖ = ‖w‖ := toE2.symm.norm_map w
+theorem norm_toE2_symm (w : E2) : ‖cplxEquiv.symm w‖ = ‖w‖ := cplxEquiv.symm.norm_map w
 
 def circleBaseOpens : TopologicalSpace.Opens E2 :=
   ⟨{w | 5 / 4 < ‖w‖ ∧ ‖w‖ < 9 / 4},
@@ -48,12 +48,12 @@ theorem mem_circleDomain {x : carrierW.Carrier} :
   Iff.rfl
 
 def circlePoint (w : circleBaseOpens) (θ : Circle) : carrierW.Carrier :=
-  ⟨(ULift.up (toE2.symm w.val), θ), by
+  ⟨(ULift.up (cplxEquiv.symm w.val), θ), by
     have hw := w.2
     change 5 / 4 < ‖w.val‖ ∧ ‖w.val‖ < 9 / 4 at hw
     apply (mem_planarSet_iff (Or.inl rfl) _).mpr
     apply (mem_planarModel_two _).mpr
-    change ‖toE2.symm w.val‖ ≤ 3 ∧ 1 / 2 ≤ ‖toE2.symm w.val‖
+    change ‖cplxEquiv.symm w.val‖ ≤ 3 ∧ 1 / 2 ≤ ‖cplxEquiv.symm w.val‖
     rw [norm_toE2_symm]
     constructor <;> linarith [hw.1, hw.2]⟩
 
@@ -67,9 +67,9 @@ theorem circlePoint_mem (w : circleBaseOpens) (θ : Circle) :
   exact w.2
 
 def circleTrivMap (x : circleDomain) : circleBaseOpens × Circle :=
-  (⟨toE2 x.val.val.1.down, by
+  (⟨cplxEquiv x.val.val.1.down, by
     have hx := x.2
-    change 5 / 4 < ‖toE2 x.val.val.1.down‖ ∧ ‖toE2 x.val.val.1.down‖ < 9 / 4
+    change 5 / 4 < ‖cplxEquiv x.val.val.1.down‖ ∧ ‖cplxEquiv x.val.val.1.down‖ < 9 / 4
     rw [norm_toE2]
     exact hx⟩, x.val.val.2)
 
@@ -82,12 +82,12 @@ theorem circleTrivMap_smooth :
       (fun x : circleDomain => x.val.val) :=
     contMDiff_carrierVal.comp contMDiff_subtype_val
   have hz : ContMDiff (𝓡∂ 3) (𝓡 2) ∞
-      (fun x : circleDomain => toE2 x.val.val.1.down) :=
-    (toE2.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contMDiff.comp
+      (fun x : circleDomain => cplxEquiv x.val.val.1.down) :=
+    (cplxEquiv.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contMDiff.comp
       (contMDiff_planeLift_down.comp (contMDiff_fst.comp hval)))
   refine ContMDiff.prodMk (fun x => ?_) (contMDiff_snd.comp hval)
   exact codRestr_contMDiffAt (V := circleBaseOpens)
-    (f := fun x : circleDomain => toE2 x.val.val.1.down)
+    (f := fun x : circleDomain => cplxEquiv x.val.val.1.down)
     (fun x => (circleTrivMap x).1.2) (hz x)
 
 theorem circleTrivInv_smooth :
@@ -96,8 +96,8 @@ theorem circleTrivInv_smooth :
       (fun q : circleBaseOpens × Circle => circlePoint q.1 q.2) := by
     apply ((productAtlas.{0} 2).contMDiff_iff_subtype_val _).mpr
     have hw : ContMDiff ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
-        (fun q : circleBaseOpens × Circle => toE2.symm q.1.val) :=
-      toE2.symm.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contMDiff.comp
+        (fun q : circleBaseOpens × Circle => cplxEquiv.symm q.1.val) :=
+      cplxEquiv.symm.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contMDiff.comp
         (contMDiff_subtype_val.comp contMDiff_fst)
     exact (contMDiff_planeLift_up.comp hw).prodMk contMDiff_snd
   intro q
@@ -112,13 +112,13 @@ def circleTriv :
   left_inv x := by
     apply Subtype.ext
     apply Subtype.ext
-    change ((ULift.up (toE2.symm (toE2 x.val.val.1.down)), x.val.val.2) :
+    change ((ULift.up (cplxEquiv.symm (cplxEquiv x.val.val.1.down)), x.val.val.2) :
       PlaneLift.{0} × Circle) = x.val.val
     rw [LinearIsometryEquiv.symm_apply_apply]
   right_inv q := by
     apply Prod.ext
     · apply Subtype.ext
-      change toE2 (toE2.symm q.1.val) = q.1.val
+      change cplxEquiv (cplxEquiv.symm q.1.val) = q.1.val
       exact LinearIsometryEquiv.apply_symm_apply _ _
     · rfl
   contMDiff_toFun := circleTrivMap_smooth
@@ -127,7 +127,7 @@ def circleTriv :
 def circleProj (x : circleDomain) : circleBaseOpens := (circleTriv x).1
 
 theorem circleProj_val (x : circleDomain) :
-    (circleProj x).val = toE2 x.val.val.1.down :=
+    (circleProj x).val = cplxEquiv x.val.val.1.down :=
   rfl
 
 theorem contMDiff_circleProj : ContMDiff (𝓡∂ 3) (𝓡 2) ∞ circleProj :=
@@ -208,7 +208,7 @@ theorem extportCircle_proj (x : circleDomain) :
 
 theorem extportCircle_tube (V : Set circleBaseOpens) :
     extportCircle.tube V =
-      {x : carrierW.Carrier | toE2 x.val.1.down ∈ Subtype.val '' V} := by
+      {x : carrierW.Carrier | cplxEquiv x.val.1.down ∈ Subtype.val '' V} := by
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -227,7 +227,7 @@ theorem extportCircle_tube (V : Set circleBaseOpens) :
     exact hc
 
 theorem extportCircle_fibre (c : circleBaseOpens) :
-    extportCircle.fibre c = {x : carrierW.Carrier | toE2 x.val.1.down = c.val} := by
+    extportCircle.fibre c = {x : carrierW.Carrier | cplxEquiv x.val.1.down = c.val} := by
   have h := extportCircle_tube {c}
   rw [image_singleton] at h
   exact h
@@ -240,7 +240,7 @@ theorem circlePoint_mem_fibre (c : circleBaseOpens) (θ : Circle) :
 theorem rad_of_mem_fibre {c : circleBaseOpens} {x : carrierW.Carrier}
     (hx : x ∈ extportCircle.fibre c) : rad x = ‖c.val‖ := by
   rw [extportCircle_fibre] at hx
-  change toE2 x.val.1.down = c.val at hx
+  change cplxEquiv x.val.1.down = c.val at hx
   rw [← hx, norm_toE2]
   rfl
 
@@ -257,12 +257,12 @@ theorem extportCircle_region :
     rw [Set.mem_ofPred_eq, hr]
     exact hc
   · intro hx
-    refine ⟨⟨toE2 x.val.1.down, ?_⟩, ?_, rfl⟩
-    · change 5 / 4 < ‖toE2 x.val.1.down‖ ∧ ‖toE2 x.val.1.down‖ < 9 / 4
+    refine ⟨⟨cplxEquiv x.val.1.down, ?_⟩, ?_, rfl⟩
+    · change 5 / 4 < ‖cplxEquiv x.val.1.down‖ ∧ ‖cplxEquiv x.val.1.down‖ < 9 / 4
       rw [norm_toE2]
       change 5 / 4 < rad x ∧ rad x < 9 / 4
       constructor <;> linarith [hx.1, hx.2]
-    · change 3 / 2 ≤ ‖toE2 x.val.1.down‖ ∧ ‖toE2 x.val.1.down‖ ≤ 2
+    · change 3 / 2 ≤ ‖cplxEquiv x.val.1.down‖ ∧ ‖cplxEquiv x.val.1.down‖ ≤ 2
       rw [norm_toE2]
       exact hx
 

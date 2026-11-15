@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseBicollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
@@ -96,6 +97,7 @@ noncomputable section
 open Set Function TopologicalSpace Topology Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -1103,9 +1105,7 @@ end AnnulusPiece
 
 section Disc
 
-def planeToE2 : ℂ ≃ₗᵢ[ℝ] E2 := Complex.orthonormalBasisOneI.repr
-
-def discScale (R : ℝ) (z : discSet.{u}) : E2 := (R / 3) • planeToE2 z.val.down
+def discScale (R : ℝ) (z : discSet.{u}) : E2 := (R / 3) • cplxEquiv z.val.down
 
 theorem norm_discScale {R : ℝ} (hR : 0 < R) (z : discSet.{u}) : ‖discScale R z‖ ≤ R := by
   have hz := (mem_discSet_iff z.val).mp z.2
@@ -1117,8 +1117,8 @@ theorem contMDiff_discScale (R : ℝ) :
     ContMDiff (𝓡∂ 2) 𝓘(ℝ, E2) ∞ (discScale.{u} R) := by
   have h1 : ContMDiff (𝓡∂ 2) 𝓘(ℝ, ℂ) ∞ (fun z : discSet.{u} => z.val.down) :=
     (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ).symm.contMDiff.comp discAtlas.contMDiff_subtype_val
-  have h2 : ContDiff ℝ ∞ (fun w : ℂ => (R / 3) • planeToE2 w) :=
-    planeToE2.toContinuousLinearEquiv.contDiff.const_smul (R / 3)
+  have h2 : ContDiff ℝ ∞ (fun w : ℂ => (R / 3) • cplxEquiv w) :=
+    cplxEquiv.toContinuousLinearEquiv.contDiff.const_smul (R / 3)
   exact h2.contMDiff.comp h1
 
 variable {f : B.Carrier → ℝ} {a b : ℝ}
@@ -1177,10 +1177,10 @@ def pieceToDisc (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
     (himg : χ '' closedBall 0 R =
       opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b)
     (y : slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) : discSet.{u} :=
-  ⟨ULift.up (planeToE2.symm ((3 / R) • χ.symm (opensVal _ y.val))), by
+  ⟨ULift.up (cplxEquiv.symm ((3 / R) • χ.symm (opensVal _ y.val))), by
     rw [mem_discSet_iff]
     have h := mem_closedBall_zero_iff.mp (symm_opensVal_mem_ball hf hab hreg x₀ χ hball himg y).1
-    change ‖planeToE2.symm ((3 / R) • χ.symm (opensVal _ y.val))‖ ≤ 3
+    change ‖cplxEquiv.symm ((3 / R) • χ.symm (opensVal _ y.val))‖ ≤ 3
     rw [LinearIsometryEquiv.norm_map, norm_smul, Real.norm_of_nonneg (by positivity)]
     calc 3 / R * ‖χ.symm (opensVal _ y.val)‖ ≤ 3 / R * R := by gcongr
       _ = 3 := by field_simp⟩
@@ -1192,7 +1192,7 @@ theorem pieceToDisc_discToPiece (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.sour
     pieceToDisc hf hab hreg x₀ χ hR hball himg (discToPiece hf hab hreg x₀ χ hR himg z) = z := by
   apply Subtype.ext
   apply ULift.ext
-  change planeToE2.symm ((3 / R) • χ.symm (opensVal _
+  change cplxEquiv.symm ((3 / R) • χ.symm (opensVal _
     (discToPiece hf hab hreg x₀ χ hR himg z).val)) = z.val.down
   rw [opensVal_discToPiece]
   have hl : χ.symm (χ (discScale R z)) = discScale R z :=
@@ -1208,7 +1208,7 @@ theorem discToPiece_pieceToDisc (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.sour
   apply Subtype.ext
   apply (isOpenEmbedding_opensVal _).injective
   rw [opensVal_discToPiece]
-  change χ ((R / 3) • planeToE2 (planeToE2.symm ((3 / R) • χ.symm (opensVal _ y.val)))) = _
+  change χ ((R / 3) • cplxEquiv (cplxEquiv.symm ((3 / R) • χ.symm (opensVal _ y.val)))) = _
   rw [LinearIsometryEquiv.apply_symm_apply, smul_smul, div_mul_div_comm, mul_comm R 3,
     div_self (by positivity), one_smul]
   exact χ.right_inv (symm_opensVal_mem_ball hf hab hreg x₀ χ hball himg y).2
@@ -1239,8 +1239,8 @@ theorem contMDiff_pieceToDisc (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source
     (contMDiff_opensVal _).comp (shiftAtlas (pieceAtlas hf hab hreg x₀)).contMDiff_subtype_val
   have h2 := χ.symm.contMDiffOn.comp_contMDiff h1
     fun y => (symm_opensVal_mem_ball hf hab hreg x₀ χ hball himg y).2
-  have h3 : ContDiff ℝ ∞ (fun w : E2 => planeToE2.symm ((3 / R) • w)) :=
-    planeToE2.symm.toContinuousLinearEquiv.contDiff.comp (contDiff_id.const_smul (3 / R))
+  have h3 : ContDiff ℝ ∞ (fun w : E2 => cplxEquiv.symm ((3 / R) • w)) :=
+    cplxEquiv.symm.toContinuousLinearEquiv.contDiff.comp (contDiff_id.const_smul (3 / R))
   exact (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ).contMDiff.comp (h3.contMDiff.comp h2)
 
 def discPieceDiffeo (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
