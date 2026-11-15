@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Metric.Scaling.RadialNormalization
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Geometry.Operator.Gradient.Quotient
 
 @[expose] public section
 
@@ -135,7 +136,7 @@ theorem normalized_low_collar_clauses (g : SmoothRiemannianMetric I M)
       have h3 := (abs_lt.mp h1).2
       have h4 := mul_le_mul_of_nonneg_right hμ1 (le_of_lt (mul_pos hΔ hr))
       nlinarith
-    have hq := sqrt_gInner_gradFun_div_sub_le gR hnR hFd hρd hFg hρg hρy (by linarith) hFy
+    have hq := DifferentialGeometry.Geometry.Operator.sqrt_gInner_gradFun_div_sub_le gR hnR hFd hρd hFg hρg hρy (by linarith) hFy
     calc _ ≤ 2 * (20 * Δ * Λ) * (1 + ε) + 4 * (11 * Δ) * Λ := hq
       _ ≤ 100 * Δ * Λ := by
         have hΛ0 : (0 : ℝ) ≤ Λ := Λ.coe_nonneg

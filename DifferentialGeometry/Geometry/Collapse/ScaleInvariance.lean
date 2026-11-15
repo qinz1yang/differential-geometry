@@ -22,18 +22,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [CompleteSpace E] in
-theorem ballVolume_scaleMetric_finrank (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
-    (p : M) (r : ℝ) :
-    ballVolume (scaleMetric c hc g) p (Real.sqrt c * r) =
-      ENNReal.ofReal (Real.sqrt c) ^ Module.finrank ℝ E * ballVolume g p r :=
-  volume_riemannianBallOf_scaleMetric c hc g p r
-
-omit [CompleteSpace E] in
 theorem ballVolume_scaleMetric (hdim : Module.finrank ℝ E = 3) (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) :
     ballVolume (scaleMetric c hc g) p (Real.sqrt c * r) =
       ENNReal.ofReal (Real.sqrt c) ^ 3 * ballVolume g p r := by
-  rw [ballVolume_scaleMetric_finrank, hdim]
+  rw [DifferentialGeometry.Geometry.Riemannian.ballVolume_scaleMetric_finrank, hdim]
 
 omit [SigmaCompactSpace M] in
 theorem ofReal_mul_lt_curvatureRadius_scaleMetric_iff (c : ℝ) (hc : 0 < c)

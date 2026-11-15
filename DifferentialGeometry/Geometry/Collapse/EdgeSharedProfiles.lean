@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeBandGradient
 public import DifferentialGeometry.Geometry.Collapse.EdgeSharedSmoothing
+public import DifferentialGeometry.Geometry.Operator.Gradient.Quotient
 
 @[expose] public section
 
@@ -122,11 +123,11 @@ theorem exists_shared_edge_smoothing_with_profiles (g : SmoothRiemannianMetric I
       (hFO.contMDiffAt (hO.mem_nhds (hCO hx))).mdifferentiableAt (by simp)
     have hρx : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ x :=
       (hρs.contMDiffAt (x := x)).mdifferentiableAt (by simp)
-    refine ⟨fun w => mvfderiv_div_apply hFx hρx (hρpos x).ne' w, ?_⟩
+    refine ⟨fun w => DifferentialGeometry.Geometry.Collapse.mvfderiv_div_apply hFx hρx (hρpos x).ne' w, ?_⟩
     have hηx := hFx.div hρx (hρpos x).ne'
     have hhat : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => ρ y / r) x :=
       ((hρs.div_const r).contMDiffAt (x := x)).mdifferentiableAt (by simp)
-    have herr := edgeQuotient_gradient_error g hEnorm hscale hε.le hε1 hμ1 hFL
+    have herr := DifferentialGeometry.Geometry.Operator.edge_quotient_gradient_error g hEnorm hscale hε.le hε1 hμ1 hFL
       (hval x).le hFx hρhat (div_self hr.ne') hhat hsmall hx.1 hx.2.2
     have heq : (fun y => F y / (ρ y / r)) = r • (fun y => F y / ρ y) := by
       funext y

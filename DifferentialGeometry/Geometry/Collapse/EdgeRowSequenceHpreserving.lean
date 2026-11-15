@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabHpreserving
+public import DifferentialGeometry.Topology.Compactness.Sublevel
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section

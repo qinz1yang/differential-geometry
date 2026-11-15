@@ -21870,6 +21870,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.Product
 public import DifferentialGeometry.Geometry.Operator.Gradient.ProductEstimate
 public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
 public import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
+public import DifferentialGeometry.Geometry.Operator.Gradient.Quotient
 public import DifferentialGeometry.Geometry.Operator.Gradient.Radial
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 public import DifferentialGeometry.Geometry.Operator.Gradient.SpacetimeQuadraticForm
@@ -22211,6 +22212,7 @@ public import DifferentialGeometry.Geometry.Thurston.SurfaceScalarRate
 public import DifferentialGeometry.Geometry.Thurston.TotalScalarCurvatureBound
 public import DifferentialGeometry.Geometry.Thurston.Transport
 public import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
+public import DifferentialGeometry.Geometry.Torus.DehnFilling
 public import DifferentialGeometry.Geometry.VectorField.Bump
 public import DifferentialGeometry.Geometry.VectorField.ConstantPushforward
 public import DifferentialGeometry.Geometry.VectorField.Derivation
@@ -22449,6 +22451,7 @@ public import DifferentialGeometry.Topology.Compactness.RunningMaximum
 public import DifferentialGeometry.Topology.Compactness.Separation
 public import DifferentialGeometry.Topology.Compactness.SignPreservation
 public import DifferentialGeometry.Topology.Compactness.Strip
+public import DifferentialGeometry.Topology.Compactness.Sublevel
 public import DifferentialGeometry.Topology.Compactness.SublevelCapture
 public import DifferentialGeometry.Topology.Compactness.SublevelComponents
 public import DifferentialGeometry.Topology.Compactness.SublevelEscape

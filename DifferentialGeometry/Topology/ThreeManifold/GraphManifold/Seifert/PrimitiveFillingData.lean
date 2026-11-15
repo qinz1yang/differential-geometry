@@ -117,6 +117,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
+public import DifferentialGeometry.Geometry.Torus.DehnFilling
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Int.Defs
@@ -198,7 +199,8 @@ theorem correction_preserves_meridian {W' : CompactCarrier.{u}}
     torusUnit (primitiveFillingCorrection (B.presentation.pairing.matching (B.seam m))
       (B'.presentation.pairing.matching (B'.seam m)) (ψ (.inr m))) • meridianSlope =
         meridianSlope :=
-  primitiveFillingCorrection_preserves_meridian _ _ _ _ _ (B.slope_eq m) (B'.slope_eq m)
+  DifferentialGeometry.Geometry.primitiveFillingCorrection_preserves_meridian _ _ _ _ _
+    (B.slope_eq m) (B'.slope_eq m)
     (hψ m)
 
 end PrimitiveFillingPresentation

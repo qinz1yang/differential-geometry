@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
+public import DifferentialGeometry.Topology.Compactness.Sublevel
 
 @[expose] public section
 

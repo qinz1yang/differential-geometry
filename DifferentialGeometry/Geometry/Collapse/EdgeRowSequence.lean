@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelChart
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlab
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
+public import DifferentialGeometry.Topology.Compactness.Sublevel
 public import DifferentialGeometry.Geometry.Collapse.EdgeValueComparison
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit

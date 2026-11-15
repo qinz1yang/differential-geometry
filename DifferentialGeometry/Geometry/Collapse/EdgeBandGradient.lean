@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBandEnclosure
+public import DifferentialGeometry.Geometry.Operator.Gradient.Quotient
 
 @[expose] public section
 
@@ -155,36 +156,6 @@ private theorem edgeVertical_hinge (g : SmoothRiemannianMetric I M) (hEnorm : Is
   rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]
   exact Real.sqrt_le_sqrt hpair
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompleteSpace M] in
-theorem edgeQuotient_gradient_error (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
-    {A : Set M} {p y : M} {F ρ : M → ℝ} {Δ ε μ : ℝ} {Λ : ℝ≥0}
-    (hΔ : 0 < Δ) (hε : 0 ≤ ε) (hε1 : ε < 1 / 100) (hμ1 : μ < 1 / 100)
-    (hFL : LipschitzWith (Real.toNNReal (1 + ε)) F)
-    (hval : |F y - infDist y A| ≤ μ * Δ)
-    (hFs : MDifferentiableAt I 𝓘(ℝ, ℝ) F y)
-    (hρ : LipschitzWith Λ ρ) (hρp : ρ p = 1)
-    (hρs : MDifferentiableAt I 𝓘(ℝ, ℝ) ρ y) (hlam : 100 * Δ * Λ ≤ 1 / 100)
-    (hyp : dist y p ≤ 20 * Δ) (hyA : infDist y A ≤ 21 / 2 * Δ) :
-    ‖gradFun g (fun z => F z / ρ z) y - gradFun g F y‖ ≤ 100 * Δ * Λ
- := by
-  have hFg := sqrt_gInner_gradFun_le_of_lipschitzWith g hEnorm hFL hFs
-  rw [Real.coe_toNNReal _ (by linarith)] at hFg
-  have hρg := sqrt_gInner_gradFun_le_of_lipschitzWith g hEnorm hρ hρs
-  have hρclose : |ρ y - 1| ≤ 20 * Δ * Λ := by
-    have hh := hρ.dist_le_mul y p
-    rw [Real.dist_eq, hρp] at hh
-    nlinarith [mul_nonneg hΔ.le Λ.coe_nonneg]
-  have hFb : |F y| ≤ 1061 / 100 * Δ := by
-    have hh := abs_le.mp hval
-    rw [abs_le]
-    constructor <;> nlinarith [infDist_nonneg (x := y) (s := A)]
-  have hquot := sqrt_gInner_gradFun_div_sub_le g hEnorm hFs hρs hFg hρg hρclose
-    (by nlinarith) hFb
-  rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]
-  refine hquot.trans ?_
-  have hΔΛ : 0 ≤ Δ * Λ := by positivity
-  nlinarith [mul_le_mul_of_nonneg_left hε1.le hΔΛ]
-
 theorem edgeBand_vertical_gradient (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {A : Set M} (hA : IsClosed A) {p x a : M} {Q : M → WithLp 2 (ℝ × ℝ)}
     {F ρ : M → ℝ} {Δ τ κ ε μ ι : ℝ} {Λ : ℝ≥0}
@@ -268,7 +239,7 @@ theorem edgeBand_vertical_gradient (g : SmoothRiemannianMetric I M) (hEnorm : Is
     hexcess hκ hκΔ hsec hv hw
   have hFdiff := hFs y hyC
   have hρdiff := (hρs.contMDiffAt (x := y)).mdifferentiableAt (by simp : (∞ : WithTop ℕ∞) ≠ 0)
-  have hquot' := edgeQuotient_gradient_error g hEnorm hΔpos hε hε1 hμ1 hFL
+  have hquot' := DifferentialGeometry.Geometry.Operator.edge_quotient_gradient_error g hEnorm hΔpos hε hε1 hμ1 hFL
     (hval y) hFdiff hρ hρp hρdiff hlam (by linarith only [hypdist, hΔpos]) hyA'
   have hFG : ‖gradFun g F y + v‖ < ε := by
     rw [DifferentialGeometry.Geometry.Metric.norm_tangent_eq_sqrt_gInner hEnorm]

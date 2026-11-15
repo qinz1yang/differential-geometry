@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBi
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
 public import DifferentialGeometry.Geometry.Metric.MetricAgreement
+public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 @[expose] public section
@@ -39,7 +40,7 @@ theorem ballVolume_normalizedCenterMetric_one (hdim : Module.finrank ℝ E = 3)
   have hs : Real.sqrt ((ρ ^ 2)⁻¹) = ρ⁻¹ := by
     rw [Real.sqrt_inv, Real.sqrt_sq_eq_abs, abs_of_pos hρ]
   have he : Real.sqrt ((ρ ^ 2)⁻¹) * ρ = 1 := by rw [hs, inv_mul_cancel₀ hρ.ne']
-  have hv := ballVolume_scaleMetric_finrank (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g p ρ
+  have hv := DifferentialGeometry.Geometry.Riemannian.ballVolume_scaleMetric_finrank (ρ ^ 2)⁻¹ (inv_pos.mpr (sq_pos_of_pos hρ)) g p ρ
   rw [he, hdim] at hv
   unfold normalizedCenterMetric
   rw [hv, ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal (Real.sqrt_nonneg _), hs]
