@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 public import Mathlib.Order.CompletePartialOrder
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocityTower
 
 @[expose] public section
 
@@ -90,30 +91,22 @@ def MovingShiBoundOn
         (Tensor0SBundle.normSq0S (I := I) (gSeq i t) x (2 + s)
           (ricCovTower (I := I) (gSeq i t) (gSeq i t) s x)) <= KShi
 
-noncomputable def ricKg (N : Nat) (Cg : Nat → Real) : Real :=
-  ∑ j ∈ Finset.range N, 2 ^ (2 + j) * max (Cg j) 0
 
-noncomputable def ricInvC (d : Nat) (Bmax : Real) : Real :=
-  Real.sqrt d * (2 * Bmax)
 
-noncomputable def ricShiC (N : Nat) (Bmax KShi : Real) : Real :=
-  2 ^ (2 + N) * Bmax ^ (2 + N) * KShi
 
 noncomputable def ricCL
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) : Real :=
-  Geometry.Metric.Convergence.inverseContractionAffineRecurrenceConstant (ricInvC d Bmax) (3 / 2) (ricKg N Cg) c
+  Geometry.Metric.Convergence.inverseContractionAffineRecurrenceConstant (velInvC d Bmax) (3 / 2) (velKg N Cg) c
 
 noncomputable def ricDBound
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) : Real :=
-  ricCL d N Bmax Cg c * (1 + ricKg N Cg)
+  ricCL d N Bmax Cg c * (1 + velKg N Cg)
 
 noncomputable def ricCompC
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (KShi : Real) : Real × Real :=
   aNConst 2 N (ricDBound d N Bmax Cg)
-    (ricCL d N Bmax Cg (N - 1)) (ricShiC N Bmax KShi)
+    (ricCL d N Bmax Cg (N - 1)) (velShiC N Bmax KShi)
 
-noncomputable def ricFrameC (d : Nat) : Real :=
-  (3 / 2) * ((d : Real) + 1)
 
 structure RicTowerCoeffs where
   slope : Real
@@ -122,19 +115,19 @@ structure RicTowerCoeffs where
 noncomputable def ricTowerCoeffs
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (KShi : Real) :
     RicTowerCoeffs :=
-  { slope := ricFrameC d ^ (2 + N) *
+  { slope := velFrameC d ^ (2 + N) *
       (ricCompC d N Bmax Cg KShi).1 * 2 ^ (2 + N)
-    offset := ricFrameC d ^ (2 + N) *
+    offset := velFrameC d ^ (2 + N) *
       (ricCompC d N Bmax Cg KShi).2 }
 
 private theorem ricKg_nonneg (N : Nat) (Cg : Nat → Real) :
-    0 ≤ ricKg N Cg := by
+    0 ≤ velKg N Cg := by
   exact Finset.sum_nonneg fun j _ => by positivity
 
 private theorem ricShiC_nonneg
     {N : Nat} {Bmax KShi : Real} (hBmax1 : 1 ≤ Bmax) (hKShi0 : 0 ≤ KShi) :
-    0 ≤ ricShiC N Bmax KShi := by
-  unfold ricShiC
+    0 ≤ velShiC N Bmax KShi := by
+  unfold velShiC
   positivity
 
 private theorem ricCL_nonneg
@@ -171,12 +164,12 @@ theorem ricCoeffs_nonneg
       0 ≤ (ricTowerCoeffs d N Bmax Cg KShi).offset := by
   have hComp1 := ricCompC_fst_nonneg d N Bmax Cg KShi hBmax1 hKShi0
   have hComp2 := ricCompC_snd_nonneg d N Bmax Cg KShi hBmax1 hKShi0
-  have hFrame : 0 ≤ ricFrameC d := by
-    unfold ricFrameC
+  have hFrame : 0 ≤ velFrameC d := by
+    unfold velFrameC
     positivity
   change
-    0 ≤ ricFrameC d ^ (2 + N) * (ricCompC d N Bmax Cg KShi).1 * 2 ^ (2 + N) ∧
-      0 ≤ ricFrameC d ^ (2 + N) * (ricCompC d N Bmax Cg KShi).2
+    0 ≤ velFrameC d ^ (2 + N) * (ricCompC d N Bmax Cg KShi).1 * 2 ^ (2 + N) ∧
+      0 ≤ velFrameC d ^ (2 + N) * (ricCompC d N Bmax Cg KShi).2
   exact ⟨mul_nonneg (mul_nonneg (pow_nonneg hFrame _) hComp1) (by positivity),
     mul_nonneg (pow_nonneg hFrame _) hComp2⟩
 
@@ -242,8 +235,8 @@ private theorem perDomain_bound
               (ricCompC (Module.finrank Real E) N Bmax Cg KShi).2 := by
   classical
   have hBmax0 : (0 : Real) < Bmax := lt_of_lt_of_le one_pos hBmax1
-  have hKg0 : 0 ≤ ricKg N Cg := ricKg_nonneg N Cg
-  have hKShiC0 : 0 ≤ ricShiC N Bmax KShi :=
+  have hKg0 : 0 ≤ velKg N Cg := ricKg_nonneg N Cg
+  have hKShiC0 : 0 ≤ velShiC N Bmax KShi :=
     ricShiC_nonneg hBmax1 hKShi0
   have hCLb := fun c : ℕ => connection_difference_component_bound_in_frame (I := I) hwopen gRef
     (fun a y' => e₀.localFrame basisE a y')
@@ -253,7 +246,7 @@ private theorem perDomain_bound
       (fun z hz => Geometry.Metric.Convergence.chrInFrame_mono (I := I) (leviCivitaConnection (I := I) gRef)
         (fun a y' => e₀.localFrame basisE a y')
         (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) hwsub hz d i j))
-    (ricInvC (Module.finrank Real E) Bmax) (ricKg N Cg) c
+    (velInvC (Module.finrank Real E) Bmax) (velKg N Cg) c
   have hCL0 := fun c : ℕ =>
     ricCL_nonneg (Module.finrank Real E) N Bmax Cg c
   have haN := aN_component_bound (r₀ := 2) (rg := 2) (I := I) hwopen
@@ -270,7 +263,7 @@ private theorem perDomain_bound
     N hN (ricDBound (Module.finrank Real E) N Bmax Cg)
     (fun c => ricDBound_nonneg (Module.finrank Real E) N Bmax Cg c)
     (ricCL (Module.finrank Real E) N Bmax Cg (N - 1))
-    (ricShiC N Bmax KShi) hKShiC0
+    (velShiC N Bmax KShi) hKShiC0
   intro g hequivW hmcd hShiPt x hx
   have hchrGw : ∀ d i j : Fin (Module.finrank Real E), ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
@@ -284,9 +277,9 @@ private theorem perDomain_bound
   have hgsmW := fun k => (Geometry.Metric.Convergence.gCompField_mdiffOn e₀ g basisE k).mono hwsub
   have hRicSmW := fun k => (Geometry.Metric.Convergence.ricCompField_mdiffOn e₀ g basisE k).mono hwsub
   have hGinvW : ∀ z ∈ w, compL2 (Geometry.Metric.Convergence.ginvCompField (I := I) e₀ g basisE z) ≤
-      ricInvC (Module.finrank Real E) Bmax := by
+      velInvC (Module.finrank Real E) Bmax := by
     intro z hz
-    simpa only [ricInvC, Fintype.card_fin] using
+    simpa only [velInvC, Fintype.card_fin] using
       Geometry.Metric.Convergence.movingGinv_le (I := I) e₀ g gRef basisE Bmax hBmax0
         (fun v => (hequivW z hz v).1) eps heps0 hepsSm (fun i j => hGnear z hz i j)
   have hinvW : ∀ z ∈ w, ∀ c e : Fin (Module.finrank Real E),
@@ -304,7 +297,7 @@ private theorem perDomain_bound
           (fun a y'' => e₀.localFrame basisE a y'')
           ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).mono hwsub) y')
         (frameComp0S (I := I) (metricTensorField (I := I) g)
-          (fun a y' => e₀.localFrame basisE a y')) j z) ≤ ricKg N Cg := by
+          (fun a y' => e₀.localFrame basisE a y')) j z) ≤ velKg N Cg := by
     intro z hz j h1 hjN
     have htow := Geometry.Metric.Convergence.compL2_tower_le (I := I) gRef gRef
       (Tensor0SBundle.metricTensorField (I := I) g)
@@ -313,8 +306,8 @@ private theorem perDomain_bound
       (fun s A => hFwd z (hwsub hz) hz s A) j
     have hmc := mcdNorm_eq_at (I := I) g gRef j z
     have hcg := hmcd z hz j h1 (by omega)
-    have hKgterm : (2 : Real) ^ (2 + j) * max (Cg j) 0 ≤ ricKg N Cg := by
-      rw [ricKg]
+    have hKgterm : (2 : Real) ^ (2 + j) * max (Cg j) 0 ≤ velKg N Cg := by
+      rw [velKg]
       exact Finset.single_le_sum
         (f := fun j' => (2 : Real) ^ (2 + j') * max (Cg j') 0)
         (fun j' _ => by positivity) (Finset.mem_range.mpr (by omega))
@@ -333,7 +326,7 @@ private theorem perDomain_bound
       _ = 2 ^ (2 + j) * metricCovDerivNorm (I := I) j g gRef z := by rw [hmc]
       _ ≤ 2 ^ (2 + j) * max (Cg j) 0 :=
           mul_le_mul_of_nonneg_left (le_trans hcg (le_max_left _ _)) h2p
-      _ ≤ ricKg N Cg := hKgterm
+      _ ≤ velKg N Cg := hKgterm
   have hDlow : ∀ c : ℕ, c < N - 1 → ∀ z ∈ w,
       compL2 (Geometry.Metric.Convergence.iterCovCompU (I := I)
         (fun a y' => e₀.localFrame basisE a y')
@@ -408,7 +401,7 @@ private theorem perDomain_bound
             (leviCivitaConnection (I := I) g)
             (leviCivitaConnection_contMDiffCovariantDerivativeLocally
               (I := I) (M := M) g))
-          (fun a y' => e₀.localFrame basisE a y')) s z) ≤ ricShiC N Bmax KShi := by
+          (fun a y' => e₀.localFrame basisE a y')) s z) ≤ velShiC N Bmax KShi := by
     intro z hz s hsN
     have htow := Geometry.Metric.Convergence.compL2_tower_le (I := I) g gRef
       (CovariantDerivative.ricciSection (I := I) (M := M)
@@ -518,7 +511,7 @@ private theorem perDomain_bound
                 mul_le_mul_of_nonneg_right h2mono hnn2
             _ ≤ 2 ^ (2 + N) * (Bmax ^ (2 + N) * KShi) :=
                 mul_le_mul_of_nonneg_left hb (by positivity)
-      _ = ricShiC N Bmax KShi := by rw [ricShiC]; ring
+      _ = velShiC N Bmax KShi := by rw [velShiC]; ring
   exact haN
     (fun y' => christoffelSymbolInFrame
       (leviCivitaConnection (I := I) g)
@@ -598,11 +591,11 @@ theorem ric_tower_on
   have hxbase : x ∈
       (trivializationAt E (TangentSpace I : M → Type _) x).baseSet :=
     hsubB hxu
-  have hCu1 : (1 : Real) ≤ ricFrameC (Module.finrank Real E) := by
-    unfold ricFrameC
+  have hCu1 : (1 : Real) ≤ velFrameC (Module.finrank Real E) := by
+    unfold velFrameC
     have hd0 : (0 : Real) ≤ Module.finrank Real E := Nat.cast_nonneg _
     nlinarith
-  have hCuP0 : (0 : Real) ≤ ricFrameC (Module.finrank Real E) ^ (2 + N) := by
+  have hCuP0 : (0 : Real) ≤ velFrameC (Module.finrank Real E) ^ (2 + N) := by
     positivity
   have hframeBase :=
     (trivializationAt E (TangentSpace I : M → Type _) x)
@@ -616,7 +609,7 @@ theorem ric_tower_on
     (fun a y' => (trivializationAt E (TangentSpace I : M → Type _) x).localFrame
       basisE a y')
     hframeW
-    hwopen hxw (ricFrameC (Module.finrank Real E)) hCu1
+    hwopen hxw (velFrameC (Module.finrank Real E)) hCu1
     (fun s A => by
       have hsum :
           (∑ I0, Tensor0SBundle.component0S (I := I)
@@ -626,7 +619,7 @@ theorem ric_tower_on
         apply Finset.sum_congr rfl
         intro I0 _
         congr 1
-      rw [ricFrameC, hsum]
+      rw [velFrameC, hsum]
       simpa only [Fintype.card_fin] using hRev x hxbase hxu s A) N
   have hRHS := Geometry.Metric.Convergence.compL2_tower_le (I := I) gRef gRef
     (Tensor0SBundle.metricTensorField (I := I) g)
@@ -643,7 +636,7 @@ theorem ric_tower_on
     Real.sqrt
         (Tensor0SBundle.normSq0S (I := I) gRef x (2 + N)
           (ricCovTower (I := I) g gRef N x))
-        ≤ ricFrameC (Module.finrank Real E) ^ (2 + N) *
+        ≤ velFrameC (Module.finrank Real E) ^ (2 + N) *
             compL2 (iterCovComp (I := I)
               (fun a y' => (trivializationAt E
                 (TangentSpace I : M → Type _) x).localFrame basisE a y')
@@ -661,7 +654,7 @@ theorem ric_tower_on
                     (I := I) (M := M) g))
                 (fun a y' => (trivializationAt E
                   (TangentSpace I : M → Type _) x).localFrame basisE a y')) N x) := hLHS
-    _ ≤ ricFrameC (Module.finrank Real E) ^ (2 + N) *
+    _ ≤ velFrameC (Module.finrank Real E) ^ (2 + N) *
           ((ricCompC (Module.finrank Real E) N Bmax Cg KShi).1 *
               compL2 (iterCovComp (I := I)
                 (fun a y' => (trivializationAt E
@@ -678,7 +671,7 @@ theorem ric_tower_on
                     (TangentSpace I : M → Type _) x).localFrame basisE a y')) N x) +
             (ricCompC (Module.finrank Real E) N Bmax Cg KShi).2) :=
       mul_le_mul_of_nonneg_left hAN hCuP0
-    _ ≤ ricFrameC (Module.finrank Real E) ^ (2 + N) *
+    _ ≤ velFrameC (Module.finrank Real E) ^ (2 + N) *
           ((ricCompC (Module.finrank Real E) N Bmax Cg KShi).1 *
               (2 ^ (2 + N) * metricCovDerivNorm (I := I) N g gRef x) +
             (ricCompC (Module.finrank Real E) N Bmax Cg KShi).2) := by
@@ -709,14 +702,14 @@ theorem ric_tower_on
           metricCovDerivNorm (I := I) N g gRef x +
         (ricTowerCoeffs (Module.finrank Real E) N Bmax Cg KShi).offset := by
       change
-        ricFrameC (Module.finrank Real E) ^ (2 + N) *
+        velFrameC (Module.finrank Real E) ^ (2 + N) *
             ((ricCompC (Module.finrank Real E) N Bmax Cg KShi).1 *
                 (2 ^ (2 + N) * metricCovDerivNorm (I := I) N g gRef x) +
               (ricCompC (Module.finrank Real E) N Bmax Cg KShi).2) =
-          (ricFrameC (Module.finrank Real E) ^ (2 + N) *
+          (velFrameC (Module.finrank Real E) ^ (2 + N) *
               (ricCompC (Module.finrank Real E) N Bmax Cg KShi).1 * 2 ^ (2 + N)) *
               metricCovDerivNorm (I := I) N g gRef x +
-            ricFrameC (Module.finrank Real E) ^ (2 + N) *
+            velFrameC (Module.finrank Real E) ^ (2 + N) *
               (ricCompC (Module.finrank Real E) N Bmax Cg KShi).2
       ring
 

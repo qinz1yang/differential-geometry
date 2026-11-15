@@ -40,18 +40,15 @@ theorem eligibility_of_quarterLag {δ : ℝ → ℝ} (hpos : ∀ t, 0 ≤ t → 
   DifferentialGeometry.Analysis.Calculus.lt_twelve_mul_max_one_of_quarterLag
     hpos hanti hlag hs (by simpa only [diagonalAccuracy] using hsmall)
 
-def clock3 : ℕ → ℝ
-  | 0 => 0
-  | n + 1 => (3 : ℝ) ^ n
 
-theorem clock3_lt (n : ℕ) : clock3 n < clock3 (n + 1) := by
+theorem clock3_lt (n : ℕ) : DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n < DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon (n + 1) := by
   cases n with
-  | zero => norm_num [clock3]
+  | zero => norm_num [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon]
   | succ k =>
     change (3 : ℝ) ^ k < (3 : ℝ) ^ (k + 1)
     exact pow_lt_pow_right₀ (by norm_num) (Nat.lt_succ_self k)
 
-theorem clock3_ge (n : ℕ) : (n : ℝ) ≤ clock3 (n + 1) :=
+theorem clock3_ge (n : ℕ) : (n : ℝ) ≤ DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon (n + 1) :=
   (DifferentialGeometry.RicciFlow.Surgery.nat_lt_three_pow n).le
 
 theorem chain_diagonal_delta_block (E : ℕ → ℝ) (hElt : ∀ n, E n < E (n + 1))
@@ -73,24 +70,24 @@ theorem chain_diagonal_delta_block (E : ℕ → ℝ) (hElt : ∀ n, E n < E (n +
   exact hafter n s hs1
 
 theorem chain_quarter_lag (L : ℕ → CutoffParameters)
-    (hpast : ∀ n : ℕ, ∀ t : ℝ, t ≤ clock3 n →
+    (hpast : ∀ n : ℕ, ∀ t : ℝ, t ≤ DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n →
       (L (n + 1)).delta t = (L n).delta t ∧
       (L (n + 1)).neckRadius t = (L n).neckRadius t ∧
       (L (n + 1)).protectedRadius t = (L n).protectedRadius t)
     (hanti : ∀ n : ℕ, AntitoneOn (L n).delta (Ici 0))
-    (a : ℕ → ℝ) (hafter : ∀ n : ℕ, ∀ t : ℝ, clock3 n < t → (L (n + 1)).delta t = a n)
+    (a : ℕ → ℝ) (hafter : ∀ n : ℕ, ∀ t : ℝ, DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n < t → (L (n + 1)).delta t = a n)
     (hdrop : ∀ n : ℕ, a (n + 1) ≤ a n / 4) (s : ℝ) (hs : 0 ≤ s) :
     (CutoffParameters.diagonal fun k => L (k + 1)).delta (3 * max 1 s) ≤
       (CutoffParameters.diagonal fun k => L (k + 1)).delta s / 4 := by
-  have hD := chain_diagonal_delta_antitone clock3 clock3_lt clock3_ge L
+  have hD := chain_diagonal_delta_antitone DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon clock3_lt clock3_ge L
     hpast hanti
-  have hblock := fun (n : ℕ) (s : ℝ) (h1 : clock3 n < s) (h2 : s ≤ clock3 (n + 1)) =>
-    chain_diagonal_delta_block clock3 clock3_lt clock3_ge L hpast a
+  have hblock := fun (n : ℕ) (s : ℝ) (h1 : DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n < s) (h2 : s ≤ DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon (n + 1)) =>
+    chain_diagonal_delta_block DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon clock3_lt clock3_ge L hpast a
       hafter n h1 h2
   by_cases hs1 : s ≤ 1
   · have hmax : max 1 s = 1 := max_eq_left hs1
-    have h3 := hblock 1 3 (by norm_num [clock3]) (by norm_num [clock3])
-    have h1' := hblock 0 1 (by norm_num [clock3]) (by norm_num [clock3])
+    have h3 := hblock 1 3 (by norm_num [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon]) (by norm_num [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon])
+    have h1' := hblock 0 1 (by norm_num [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon]) (by norm_num [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon])
     have hle := hD (mem_Ici.2 hs) (mem_Ici.2 (zero_le_one)) hs1
     have hd := hdrop 0
     rw [hmax, mul_one, h3]
@@ -107,8 +104,8 @@ theorem chain_quarter_lag (L : ℕ → CutoffParameters)
     | succ k =>
       have hlow : (3 : ℝ) ^ k < s := lt_of_not_ge (hmin k (Nat.lt_succ_self k))
       have hmax : max 1 s = s := max_eq_right hs1'.le
-      have hsrc := hblock (k + 1) s (by simpa only [clock3] using hlow)
-        (by simpa only [clock3] using hn)
+      have hsrc := hblock (k + 1) s (by simpa only [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon] using hlow)
+        (by simpa only [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon] using hn)
       have htgt := hblock (k + 2) (3 * s)
         (by
           change (3 : ℝ) ^ (k + 1) < 3 * s
@@ -123,18 +120,18 @@ theorem chain_quarter_lag (L : ℕ → CutoffParameters)
       linarith
 
 theorem chain_eligibility (L : ℕ → CutoffParameters)
-    (hpast : ∀ n : ℕ, ∀ t : ℝ, t ≤ clock3 n →
+    (hpast : ∀ n : ℕ, ∀ t : ℝ, t ≤ DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n →
       (L (n + 1)).delta t = (L n).delta t ∧
       (L (n + 1)).neckRadius t = (L n).neckRadius t ∧
       (L (n + 1)).protectedRadius t = (L n).protectedRadius t)
     (hanti : ∀ n : ℕ, AntitoneOn (L n).delta (Ici 0))
-    (a : ℕ → ℝ) (hafter : ∀ n : ℕ, ∀ t : ℝ, clock3 n < t → (L (n + 1)).delta t = a n)
+    (a : ℕ → ℝ) (hafter : ∀ n : ℕ, ∀ t : ℝ, DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n < t → (L (n + 1)).delta t = a n)
     (hdrop : ∀ n : ℕ, a (n + 1) ≤ a n / 4)
     (q : CutoffParameters)
     (hq : ∀ n : ℕ, ∀ t ∈ Icc (0 : ℝ) (n : ℝ), q.delta t = (L (n + 1)).delta t)
     (A s : ℝ) (hs : 0 ≤ s) (hsmall : q.delta s < diagonalAccuracy q.delta A s) :
     A < 12 * max 1 s := by
-  have hD := chain_diagonal_delta_antitone clock3 clock3_lt clock3_ge L
+  have hD := chain_diagonal_delta_antitone DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon clock3_lt clock3_ge L
     hpast hanti
   have hqeq := fun (t : ℝ) (ht : 0 ≤ t) => chain_q_eq_diagonal L q hq ht
   have hqanti : AntitoneOn q.delta (Ici 0) := by

@@ -128,11 +128,7 @@ theorem seg (α : (H.event i).transition.trace.tubes.Index) (σ : Bool) (y : Sph
   rw [← this]
   exact hxx
 
-theorem lvl_sq (b : (H.event i).RetainedBoundaryIndex) : retainedSign b * retainedSign b = 1 := by
-  unfold retainedSign; split_ifs <;> norm_num
 
-theorem abs_lvl (b : (H.event i).RetainedBoundaryIndex) : |retainedSign b| = 1 := by
-  unfold retainedSign; split_ifs <;> norm_num
 
 theorem inv_static_delta (b : (H.event i).RetainedBoundaryIndex) :
     (R.delta b.1.1)⁻¹ ≥ ((R.static b).delta)⁻¹ + 3 := by
@@ -154,7 +150,7 @@ theorem recenter_buf (b : (H.event i).RetainedBoundaryIndex)
   have h3 := inv_static_delta R b
   have h1 : -((R.static b).delta)⁻¹ - 1 < q.1.2 := q.2.1
   have h2 : q.1.2 < ((R.static b).delta)⁻¹ + 1 := q.2.2
-  have hl : |retainedSign b| = 1 := abs_lvl b
+  have hl : |retainedSign b| = 1 := abs_retainedSign b
   have hab : |retainedSign b * (1 + q.1.2)| < ((R.static b).delta)⁻¹ + 2 := by
     rw [abs_mul, hl, one_mul]
     rw [abs_lt]; constructor <;> linarith
@@ -290,7 +286,7 @@ theorem cover (q : (H.stage i.succ).Carrier) :
           have : retainedSign b = -1 := by simp [retainedSign, b, hs']
           rw [this]; linarith [hσ2 hs']
       have hlvl2 : retainedSign b * zz ≤ 2 := by
-        have habs : |retainedSign b * zz| = |zz| := by rw [abs_mul, abs_lvl, one_mul]
+        have habs : |retainedSign b * zz| = |zz| := by rw [abs_mul, abs_retainedSign, one_mul]
         have : |zz| ≤ 2 := abs_le.mpr hz
         rw [← habs] at this
         exact (abs_le.mp this).2
@@ -305,7 +301,7 @@ theorem cover (q : (H.stage i.succ).Carrier) :
         have := static_chart_eq R b ⟨x'.1, hx'buf⟩
         rw [this, hxe']
         apply chartPt_congr
-        have := lvl_sq b
+        have := retainedSign_mul_self b
         change retainedSign b * (1 + (retainedSign b * zz - 1)) = zz
         calc retainedSign b * (1 + (retainedSign b * zz - 1)) = (retainedSign b * retainedSign b) * zz := by ring
           _ = zz := by rw [this, one_mul]

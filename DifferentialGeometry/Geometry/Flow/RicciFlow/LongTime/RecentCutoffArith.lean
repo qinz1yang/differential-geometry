@@ -12,9 +12,6 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-def fullHorizon : ℕ → ℝ
-  | 0 => 0
-  | n + 1 => (3 : ℝ) ^ n
 
 def activation (n : ℕ) : ℝ := (5 / 6 : ℝ) * 3 ^ n
 
@@ -44,25 +41,25 @@ theorem nat_le_activation (n : ℕ) : (n : ℝ) ≤ activation n := by
     linarith
 
 theorem fullHorizon_lt_half_activation (n : ℕ) :
-    fullHorizon n < activation n / 2 := by
+    DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon n < activation n / 2 := by
   cases n with
-  | zero => norm_num [fullHorizon, activation]
+  | zero => norm_num [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon, activation]
   | succ n =>
     have hp : (0 : ℝ) < 3 ^ n := pow_pos (by norm_num) n
-    simp only [fullHorizon, activation, pow_succ]
+    simp only [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon, activation, pow_succ]
     nlinarith
 
-theorem nat_le_fullHorizon_add_one (k : ℕ) : (k : ℝ) ≤ fullHorizon k + 1 := by
+theorem nat_le_fullHorizon_add_one (k : ℕ) : (k : ℝ) ≤ DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon k + 1 := by
   cases k with
-  | zero => norm_num [fullHorizon]
+  | zero => norm_num [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon]
   | succ n =>
     have h := DifferentialGeometry.RicciFlow.Surgery.nat_lt_three_pow n
-    simp only [fullHorizon, Nat.cast_add, Nat.cast_one]
+    simp only [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon, Nat.cast_add, Nat.cast_one]
     linarith
 
-theorem fullHorizon_nonneg (k : ℕ) : 0 ≤ fullHorizon k := by
+theorem fullHorizon_nonneg (k : ℕ) : 0 ≤ DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon k := by
   cases k with
-  | zero => norm_num [fullHorizon]
+  | zero => norm_num [DifferentialGeometry.RicciFlow.Surgery.preparedSpatialHorizon]
   | succ n => exact (pow_pos (by norm_num) n).le
 
 theorem exists_activation_band (N : ℕ) (t : ℝ)

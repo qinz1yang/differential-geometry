@@ -47,14 +47,10 @@ private local instance :
     ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I :=
   TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
 
-noncomputable def extSec1 (x : M) (v : TangentSpace I x) :
-    ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-  ContMDiffSection.mk (smoothExtensionTangent (I := I) x v)
-    (smoothExtensionTangent_contMDiff (I := I) x v)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 @[simp] private theorem extSec1_apply (x : M) (v : TangentSpace I x) :
-    extSec1 (I := I) x v x = v :=
+    extSec (I := I) x v x = v :=
   smoothExtensionTangent_eq (I := I) x v
 
 noncomputable def curvConnAt
@@ -74,12 +70,12 @@ theorem nablaRm_split
     nablaRiemannOp (I := I) g₀ x D X Y Z =
       curvConnAt (I := I) gBase g₀ x D X Y Z +
         covDerivPalatini (I := I) gBase g₀
-          (extSec1 (I := I) x D) (extSec1 (I := I) x X)
-          (extSec1 (I := I) x Y) (extSec1 (I := I) x Z) x +
+          (extSec (I := I) x D) (extSec (I := I) x X)
+          (extSec (I := I) x Y) (extSec (I := I) x Z) x +
         nablaRiemannOp (I := I) gBase x D X Y Z := by
   have h := nablaRiemannOp_eq_base_add_palatini_add_connectionDifference (I := I) gBase g₀ x
-    (extSec1 (I := I) x D) (extSec1 (I := I) x X)
-    (extSec1 (I := I) x Y) (extSec1 (I := I) x Z)
+    (extSec (I := I) x D) (extSec (I := I) x X)
+    (extSec (I := I) x Y) (extSec (I := I) x Z)
   simp only [extSec1_apply] at h
   rw [h]
   simp only [curvConnAt]
@@ -601,8 +597,8 @@ theorem uniformRmOpOne_of
   let Vc : TangentSpace I x := curvConnAt (I := I) gBase g₀ x D X Y Z
   let Vp : TangentSpace I x :=
     covDerivPalatini (I := I) gBase g₀
-      (extSec1 (I := I) x D) (extSec1 (I := I) x X)
-      (extSec1 (I := I) x Y) (extSec1 (I := I) x Z) x
+      (extSec (I := I) x D) (extSec (I := I) x X)
+      (extSec (I := I) x Y) (extSec (I := I) x Z) x
   let Vb : TangentSpace I x := nablaRiemannOp (I := I) gBase x D X Y Z
   have hΛ0 : 0 ≤ Λ := le_trans zero_le_one hΛ
   have h0B : ∀ v : TangentSpace I x, L₀ v ≤ S * LB v := by

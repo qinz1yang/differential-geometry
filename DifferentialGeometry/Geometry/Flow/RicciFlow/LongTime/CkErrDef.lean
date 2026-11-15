@@ -5,6 +5,7 @@ public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
 
 @[expose] public section
 
@@ -20,14 +21,5 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (k : ℕ)
-    (p : H.Carrier) : ℝ :=
-  tensor0SFiberNorm H.metric p (2 + k)
-    (iteratedMetricCovariantDerivative H.metric 2
-      (fun q : H.Carrier =>
-        ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
-          (c • localPullInner g' f q - H.metric.inner q)).uncurryLeft) k p)
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
 
 @[expose] public section
 
@@ -23,19 +24,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def profileConeTolerance : ℝ :=
-  min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) / (13000 * 13000)
 
-theorem profile_cone_tolerance_pos : 0 < profileConeTolerance := by
+theorem profile_cone_tolerance_pos : 0 < DifferentialGeometry.RicciFlow.Surgery.Topology.coneAccuracy := by
   have hmin : 0 < min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) :=
     lt_min (neckModelTolerance_pos (by norm_num)) (by norm_num)
-  unfold profileConeTolerance
+  unfold DifferentialGeometry.RicciFlow.Surgery.Topology.coneAccuracy
   positivity
 
-theorem profile_cone_tolerance_lt_one_hundredth : profileConeTolerance < 1 / 100 := by
+theorem profile_cone_tolerance_lt_one_hundredth : DifferentialGeometry.RicciFlow.Surgery.Topology.coneAccuracy < 1 / 100 := by
   have hmin : min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) ≤
       1 / 4000000 / 26000 / 64 := min_le_right _ _
-  unfold profileConeTolerance
+  unfold DifferentialGeometry.RicciFlow.Surgery.Topology.coneAccuracy
   rw [div_lt_iff₀ (by norm_num)]
   linarith
 
@@ -122,7 +121,7 @@ def CollarWindowSupply.{v} (q : CutoffParameters) : Prop :=
     capWindowRadius + 1 ≤ q.modelRadius
 
 def ConeEpsilonSupply (ε : ℝ) : Prop :=
-  ε ≤ profileConeTolerance
+  ε ≤ DifferentialGeometry.RicciFlow.Surgery.Topology.coneAccuracy
 
 def LateLinkedRecordsSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) : Prop :=

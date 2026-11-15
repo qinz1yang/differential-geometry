@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Product
 public import DifferentialGeometry.Topology.Manifold.ChartedSpaceTransportDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ScalarPositiveSectional
+public import DifferentialGeometry.Topology.Morse.EuclideanModel
 
 @[expose] public section
 
@@ -24,9 +25,6 @@ open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Topology.Morse
 open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 
-noncomputable def morseModelEuclideanModelEquiv (n : ℕ) :
-    MorseModel n ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
-  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ)).symm
 
 theorem nonempty_terminalSurfaceProduct_of_hasCurvatureSurfaceProductSplitting
     {H : Type*} [TopologicalSpace H]
@@ -58,9 +56,9 @@ theorem nonempty_terminalSurfaceProduct_of_hasCurvatureSurfaceProductSplitting
   let _ : T2Space P.N := P.t2N
   let _ : SigmaCompactSpace P.N := P.sigmaN
   let e : DifferentialGeometry.Topology.Morse.MorseModel 2 ≃ₜ EuclideanSpace ℝ (Fin 2) :=
-    (morseModelEuclideanModelEquiv 2).toHomeomorph
+    (DifferentialGeometry.Topology.Morse.morseModelEuclideanModelEquiv 2).toHomeomorph
   let L : DifferentialGeometry.Topology.Morse.MorseModel 2 ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
-    morseModelEuclideanModelEquiv 2
+    DifferentialGeometry.Topology.Morse.morseModelEuclideanModelEquiv 2
   have hcompat : ∀ y : MorseModel 2,
       (𝓡 2) (e y) = L (𝓘(ℝ, MorseModel 2) y) :=
     fun _ => rfl

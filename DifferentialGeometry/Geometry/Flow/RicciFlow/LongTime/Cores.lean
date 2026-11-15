@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchMono
 public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicDeepExterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardWindowDef
 
 @[expose] public section
 
@@ -22,15 +23,6 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-def scaledPullbackMetricError (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u} [TopologicalSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (k : ℕ)
-    (p : H.Carrier) : ℝ :=
-  tensor0SFiberNorm H.metric p (2 + k)
-    (iteratedMetricCovariantDerivative H.metric 2
-      (fun q : H.Carrier =>
-        ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
-          (c • localPullInner g' f q - H.metric.inner q)).uncurryLeft) k p)
 
 theorem sum_le_half {n : ℕ} (f : Fin n → ℝ) {e : ℝ} (he : 0 < e)
     (hf : ∀ i, f i ≤ e / (2 * ((n : ℝ) + 1))) : ∑ i, f i ≤ e / 2 := by
@@ -62,7 +54,7 @@ theorem exists_bufferedCores_of_family {P : OrientedThreeStage.{u}} {g : P.Metri
         (2 * (α i t)⁻¹) ⊆ sourceSlice (Ω i) t) ∧
       (∀ i t (ht : start i ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α i t)⁻¹⌉₊ →
         ∀ p ∈ riemannianBallOf (model i).metric (model i).basepoint (2 * (α i t)⁻¹),
-          scaledPullbackMetricError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
+          metricPullbackError (model i) (postMetric F.observation t) t⁻¹ (map i t ht) k p < α i t) ∧
       (∀ i t (_ht : start i ≤ t), ∀ x ∈ sourceSlice (Ω i) t,
         Nonempty (PersistentModelPatch F (model i) (start i) (α i)
           (sourceSlice (Ω i)) (map i) t x)) ∧

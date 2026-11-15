@@ -61,22 +61,6 @@ def LargerBallCanonicalLateLargeSupply {P : OrientedThreeStage.{u}} {g : P.Metri
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ε C1 C2 : ℝ) : Prop :=
   ∀ A, 1 < A → LargerBallCanonicalLateAt F ε C1 C2 A
 
-def largerBallCanonicalLateSupplyOnRegularSlice {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ε C1 C2 : ℝ) : Prop :=
-  ∀ A : ℝ, 0 < A → ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
-    ∀ s : DifferentialGeometry.RicciFlow.LongTime.RegularSlice F.observation, T ≤ s.time →
-    ∀ (p : (s.history.stageAt ⟨s.time, s.positive.le, le_rfl⟩).Carrier) (r : ℝ),
-      2 * r ^ 2 < s.time →
-      DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature s.history ⟨s.time, s.positive.le, le_rfl⟩ p r →
-      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (s.history.stageMetric
-        (s.history.activeStage ⟨s.time, s.positive.le, le_rfl⟩) s.time) p r →
-      ∀ y ∈ riemannianBallOf (s.history.stageMetric
-        (s.history.activeStage ⟨s.time, s.positive.le, le_rfl⟩) s.time) p (A * r),
-        K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (s.history.stageMetric
-          (s.history.activeStage ⟨s.time, s.positive.le, le_rfl⟩) s.time) y →
-        ∃ W : SpatialCanonicalWitness (s.history.stageMetric
-          (s.history.activeStage ⟨s.time, s.positive.le, le_rfl⟩) s.time)
-          ε C1 C2 y, W.capTubeHasNeckChart ε
 
 def largerBallCanonicalAndScalarSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (ε C1 C2 : ℝ) : Prop :=

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTorusFamilyComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongTori
 
 @[expose] public section
 
@@ -40,12 +41,6 @@ theorem sliceDecomp {K : ℕ} {cores : PersistentHyperbolicCores F K} {t : ℝ}
   obtain ⟨G, port, hG⟩ := sliceTorusDecomposition D ht
   exact ⟨G, port, fun C b x => (cast_eq _ _).trans (hG C b x).symm⟩
 
-def emptyFamily (N : Type*) [TopologicalSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] : CollaredTorusFamily N where
-  count := 0
-  collar := fun i => i.elim0
-  source_eq := fun i => i.elim0
-  disjoint := fun i => i.elim0
 
 def trunc {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) (level : ℕ → ℝ)
@@ -97,7 +92,7 @@ theorem exists_decomposition {P : OrientedThreeStage.{u}} {g : P.Metric}
       exact ⟨G, fun _ => ⟨port, hG⟩⟩
     · choose G _ using fun C : ConnectedComponents (slices j).stage.Carrier =>
         cutAlongTori ((slices j).stage.toClosedOrientedManifold.component C)
-          (emptyFamily _)
+          (CollaredTorusFamily.empty _)
       exact ⟨G, fun h => absurd h hj⟩
   choose dec hdec using key
   exact ⟨dec, fun j hj => (hdec j hj).choose, fun j hj => (hdec j hj).choose_spec⟩

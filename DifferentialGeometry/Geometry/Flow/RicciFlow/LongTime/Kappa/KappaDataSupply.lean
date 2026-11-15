@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.ProfileAlign
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaUREBlock
 
 @[expose] public section
 
@@ -99,13 +100,11 @@ theorem nativeDataOfSupplies_params {P : OrientedThreeStage.{u}} {g : P.Metric}
       hrecent).params = q :=
   rfl
 
-def blockKappa (A : ℝ) : ℝ :=
-  (max A 1)⁻¹ * Real.exp (-57) / (512 * (100 : ℝ) ^ 3)
 
-theorem blockKappa_pos : ∀ A : ℝ, 0 < A → 0 < blockKappa A := by
+theorem blockKappa_pos : ∀ A : ℝ, 0 < A → 0 < ureBlockKappa A := by
   intro A _
   have h : 0 < max A 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
-  unfold blockKappa
+  unfold ureBlockKappa
   positivity
 
 theorem hsmallScale_of_wideSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :

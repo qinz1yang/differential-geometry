@@ -103,16 +103,6 @@ def SmoothDisk.boundaryUnitTangent (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
     TangentSpace 𝓘(ℝ, E) (u.map (diskBoundary (x : Surgery.Topology.Circle))) :=
   (u.boundarySpeed g x)⁻¹ • u.boundaryTangent (diskBoundary (x : Surgery.Topology.Circle))
 
-def SmoothDisk.boundaryNormalVelocityProjection (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : RegularLoop 𝓘(ℝ, E) Q)
-    (sigma : SmoothWeaklyMonotoneCircleMap)
-    (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) :
-    TangentSpace 𝓘(ℝ, E) (u.map (diskBoundary (x : Surgery.Topology.Circle))) :=
-  let T := u.boundaryTangent (diskBoundary (x : Surgery.Topology.Circle))
-  let W := u.boundaryNormalVelocity g gamma sigma htrace V x
-  W - (g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle))) W T /
-    g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle))) T T) • T
 
 def SmoothDisk.boundaryNormalVelocityErrorDensity (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : RegularLoop 𝓘(ℝ, E) Q)
@@ -120,8 +110,8 @@ def SmoothDisk.boundaryNormalVelocityErrorDensity (u : SmoothDisk (I := 𝓘(ℝ
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
     (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) : ℝ :=
   Real.sqrt (g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
-      (u.boundaryNormalVelocityProjection g gamma sigma htrace V x)
-      (u.boundaryNormalVelocityProjection g gamma sigma htrace V x)) * u.boundarySpeed g x
+      (u.boundaryNormalVelocityError g gamma sigma htrace V x)
+      (u.boundaryNormalVelocityError g gamma sigma htrace V x)) * u.boundarySpeed g x
 
 theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_unitTangentProjection
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
@@ -140,7 +130,7 @@ theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_unitTangentProjection
             u.boundaryUnitTangent g x)) * u.boundarySpeed g x := by
   simp only [SmoothDisk.boundaryNormalVelocityErrorDensity, SmoothDisk.boundaryUnitTangent,
     SmoothDisk.boundarySpeed, SmoothDisk.boundaryTangent,
-    SmoothDisk.boundaryNormalVelocityProjection]
+    SmoothDisk.boundaryNormalVelocityError]
   rw [orthogonalProjection_eq_unitTangentProjection]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ Q] in
@@ -201,17 +191,17 @@ theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_curve
   · have hz0 : u.boundarySpeed (G t) x = 0 := by rw [hsp, ha0, zero_mul]
     simp only [SmoothDisk.boundaryNormalVelocityErrorDensity]
     rw [hz0, mul_zero, ha0, mul_zero]
-  · have hproj : u.boundaryNormalVelocityProjection (G t) gamma sigma htrace V x =
+  · have hproj : u.boundaryNormalVelocityError (G t) gamma sigma htrace V x =
         c.normalVelocityError G J (sigma.lift x) t := by
-      simp only [SmoothDisk.boundaryNormalVelocityProjection, CurveMap.normalVelocityError,
+      simp only [SmoothDisk.boundaryNormalVelocityError, CurveMap.normalVelocityError,
         CurveMap.unitTangent, CurveMap.speed]
       rw [← hpointx, hW, hT]
       exact orthogonalProjection_smul_eq_unitTangentProjection (G t) (c.lift (sigma.lift x) t)
         (c.velocity J (sigma.lift x) t - c.curvatureVector G (sigma.lift x) t)
         (c.X (sigma.lift x) t) a ha0
     have hsqrt : Real.sqrt ((G t).inner (u.map z)
-          (u.boundaryNormalVelocityProjection (G t) gamma sigma htrace V x)
-          (u.boundaryNormalVelocityProjection (G t) gamma sigma htrace V x)) =
+          (u.boundaryNormalVelocityError (G t) gamma sigma htrace V x)
+          (u.boundaryNormalVelocityError (G t) gamma sigma htrace V x)) =
         Real.sqrt ((G t).inner (c.lift (sigma.lift x) t)
           (c.normalVelocityError G J (sigma.lift x) t)
           (c.normalVelocityError G J (sigma.lift x) t)) := by

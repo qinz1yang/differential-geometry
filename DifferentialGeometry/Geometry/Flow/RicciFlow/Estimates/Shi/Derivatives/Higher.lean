@@ -34,11 +34,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [CompleteSpace E] [T2Space M]
 
-def towerBarTop (c : Real) (C : ℕ -> Real) (m : ℕ) : Real :=
-  2 * c + c * (∑ j ∈ Finset.Ico 1 m, C j * C (m - j)) / 2
 
-def towerBeta (c α : Real) (C : ℕ -> Real) (m : ℕ) : Real :=
-  towerBarTop c C m * α + (m : Real)
 
 noncomputable def towerConstSq (c α : Real) (m : ℕ) : Real :=
   Nat.strongRec (fun n ih =>
@@ -46,9 +42,9 @@ noncomputable def towerConstSq (c α : Real) (m : ℕ) : Real :=
     else
       let C : ℕ -> Real := fun j =>
         if hj : j < n then Real.sqrt (ih j hj) else 0
-      towerBeta c α C n * (Nat.factorial (n - 1) : Real) +
-        (towerBarTop c C n +
-          towerBeta c α C n *
+      DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta c α C n * (Nat.factorial (n - 1) : Real) +
+        (DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop c C n +
+          DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta c α C n *
             ∑ i ∈ Finset.range n, towerFactCoeff n i * towerBarGood c C i) * α) m
 
 noncomputable def towerConst (c α : Real) (m : ℕ) : Real :=
@@ -78,8 +74,8 @@ theorem towerBarGood_congr (c : Real) {C C' : ℕ -> Real} {k : ℕ}
 
 theorem towerBarTop_congr (c : Real) {C C' : ℕ -> Real} {m : ℕ}
     (h : ∀ j ∈ Finset.range m, C j = C' j) :
-    towerBarTop c C m = towerBarTop c C' m := by
-  unfold towerBarTop
+    DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop c C m = DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop c C' m := by
+  unfold DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop
   have hsum : (∑ j ∈ Finset.Ico 1 m, C j * C (m - j)) =
       ∑ j ∈ Finset.Ico 1 m, C' j * C' (m - j) := by
     apply Finset.sum_congr rfl
@@ -91,15 +87,15 @@ theorem towerBarTop_congr (c : Real) {C C' : ℕ -> Real} {m : ℕ}
 
 theorem towerBeta_congr (c α : Real) {C C' : ℕ -> Real} {m : ℕ}
     (h : ∀ j ∈ Finset.range m, C j = C' j) :
-    towerBeta c α C m = towerBeta c α C' m := by
-  unfold towerBeta
+    DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta c α C m = DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta c α C' m := by
+  unfold DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta
   rw [towerBarTop_congr c h]
 
 theorem towerConstSq_pos (c α : Real) {n : ℕ} (hn : 0 < n) :
     towerConstSq c α n =
-      towerBeta c α (towerConst c α) n * (Nat.factorial (n - 1) : Real) +
-        (towerBarTop c (towerConst c α) n +
-          towerBeta c α (towerConst c α) n *
+      DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta c α (towerConst c α) n * (Nat.factorial (n - 1) : Real) +
+        (DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop c (towerConst c α) n +
+          DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta c α (towerConst c α) n *
             ∑ i ∈ Finset.range n, towerFactCoeff n i * towerBarGood c (towerConst c α) i) * α := by
   set Cloc : ℕ -> Real := fun j =>
     if hj : j < n then Real.sqrt (towerConstSq c α j) else 0 with hCloc
@@ -109,9 +105,9 @@ theorem towerConstSq_pos (c α : Real) {n : ℕ} (hn : 0 < n) :
     simp only [dite_eq_left (Finset.mem_range.mp hj)]
     rw [towerConst]
   have hLHS : towerConstSq c α n =
-      towerBeta c α Cloc n * (Nat.factorial (n - 1) : Real) +
-        (towerBarTop c Cloc n +
-          towerBeta c α Cloc n *
+      DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta c α Cloc n * (Nat.factorial (n - 1) : Real) +
+        (DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop c Cloc n +
+          DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta c α Cloc n *
             ∑ i ∈ Finset.range n, towerFactCoeff n i * towerBarGood c Cloc i) * α := by
     conv_lhs => rw [towerConstSq, Nat.strongRec_eq]
     rw [ite_eq_right (by omega : ¬ n = 0)]
@@ -148,8 +144,8 @@ theorem towerBarGood_nonneg {c : Real} (hc : 0 <= c) (α : Real) (k : ℕ) :
   exact mul_nonneg (towerConst_nonneg _ _ _) (towerConst_nonneg _ _ _)
 
 theorem towerBarTop_nonneg {c : Real} (hc : 0 <= c) (α : Real) (m : ℕ) :
-    0 <= towerBarTop c (towerConst c α) m := by
-  rw [towerBarTop]
+    0 <= DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop c (towerConst c α) m := by
+  rw [DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop]
   have h1 : (0 : Real) <= 2 * c := by linarith
   have h2 : 0 <= c * (∑ j ∈ Finset.Ico 1 m, towerConst c α j * towerConst c α (m - j)) / 2 := by
     apply div_nonneg _ (by norm_num)
@@ -160,8 +156,8 @@ theorem towerBarTop_nonneg {c : Real} (hc : 0 <= c) (α : Real) (m : ℕ) :
   linarith
 
 theorem towerBeta_nonneg {c α : Real} (hc : 0 <= c) (hα : 0 <= α) (m : ℕ) :
-    0 <= towerBeta c α (towerConst c α) m := by
-  rw [towerBeta]
+    0 <= DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta c α (towerConst c α) m := by
+  rw [DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta]
   have := towerBarTop_nonneg hc α m
   positivity
 
@@ -177,10 +173,10 @@ theorem towerConstSq_nonneg {c α : Real} (hc : 0 <= c) (hα : 0 <= α) (m : ℕ
       apply Finset.sum_nonneg
       intro i _
       exact mul_nonneg (towerFactCoeff_nonneg _ _) (towerBarGood_nonneg hc α i)
-    have h1 : 0 <= towerBeta c α (towerConst c α) m * (Nat.factorial (m - 1) : Real) :=
+    have h1 : 0 <= DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta c α (towerConst c α) m * (Nat.factorial (m - 1) : Real) :=
       by positivity
-    have h2 : 0 <= (towerBarTop c (towerConst c α) m +
-        towerBeta c α (towerConst c α) m *
+    have h2 : 0 <= (DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop c (towerConst c α) m +
+        DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta c α (towerConst c α) m *
           ∑ i ∈ Finset.range m, towerFactCoeff m i * towerBarGood c (towerConst c α) i) * α := by
       apply mul_nonneg _ hα; positivity
     linarith
@@ -339,7 +335,7 @@ theorem reactionSum_top_le (B : BernsteinTower (I := I) G) {m : ℕ} (hm : 1 <= 
     (hmem : t ∈ Set.Icc 0 B.T)
     (hIH : ∀ j, j < m -> t ^ j * B.w j t x <= (towerConst B.c B.α j) ^ 2 * B.K ^ 2) :
     towerReactionSum (M := M) B.w B.c m t x <=
-      towerBarTop B.c (towerConst B.c B.α) m * B.K *
+      DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop B.c (towerConst B.c B.α) m * B.K *
         (B.w m t x + B.K ^ 2 / t ^ m) := by
   classical
   set C : ℕ -> Real := towerConst B.c B.α with hC
@@ -449,9 +445,9 @@ theorem reactionSum_top_le (B : BernsteinTower (I := I) G) {m : ℕ} (hm : 1 <= 
           rw [Finset.mul_sum]
           apply Finset.sum_congr rfl
           intro j _; ring
-  have hStop : towerBarTop B.c C m = 2 * B.c + B.c * (∑ j ∈ Finset.Ico 1 m, C j * C (m - j)) /
+  have hStop : DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop B.c C m = 2 * B.c + B.c * (∑ j ∈ Finset.Ico 1 m, C j * C (m - j)) /
     2 := by
-    rw [towerBarTop]
+    rw [DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop]
   have hKtm_nonneg : 0 <= B.K ^ 2 / t ^ m := by positivity
   rw [hStop]
   set S : Real := ∑ j ∈ Finset.Ico 1 m, C j * C (m - j) with hS
@@ -459,7 +455,7 @@ theorem reactionSum_top_le (B : BernsteinTower (I := I) G) {m : ℕ} (hm : 1 <= 
     hwm_nonneg, hKtm_nonneg, B.reactionConstant_nonneg, le_of_lt B.curvatureBound_pos]
 
 def Gcoef (B : BernsteinTower (I := I) G) (m i : ℕ) : Real :=
-  if i = m then 1 else towerBeta B.c B.α (towerConst B.c B.α) m * towerFactCoeff m i
+  if i = m then 1 else DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta B.c B.α (towerConst B.c B.α) m * towerFactCoeff m i
 omit [CompleteSpace E] [T2Space M] in
 theorem Gcoef_nonneg (B : BernsteinTower (I := I) G) (m i : ℕ) :
     0 ≤ Gcoef (I := I) B m i := by
@@ -568,14 +564,14 @@ theorem Wterms_nonpos (B : BernsteinTower (I := I) G) {m : ℕ} (hm : 1 <= m)
     {t : Real} (htmem : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (htK : t * B.K <= B.α) (x : M) :
     (∑ i ∈ Finset.range (m + 1),
         Gcoef (I := I) B m i * ((i : Real) * t ^ (i - 1) * B.w i t x)) +
-      towerBarTop B.c (towerConst B.c B.α) m * B.K * (t ^ m * B.w m t x) -
-        2 * towerBeta B.c B.α (towerConst B.c B.α) m *
+      DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop B.c (towerConst B.c B.α) m * B.K * (t ^ m * B.w m t x) -
+        2 * DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta B.c B.α (towerConst B.c B.α) m *
           (∑ i ∈ Finset.range m,
             towerFactCoeff m i * t ^ i * B.w (i + 1) t x) <= 0 := by
   classical
   set C : ℕ -> Real := towerConst B.c B.α with hC
-  set β : Real := towerBeta B.c B.α C m with hβ
-  set bt : Real := towerBarTop B.c C m with hbt
+  set β : Real := DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta B.c B.α C m with hβ
+  set bt : Real := DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop B.c C m with hbt
   have hβ_nonneg : 0 <= β := towerBeta_nonneg B.reactionConstant_nonneg B.scale_nonneg m
   have hbt_nonneg : 0 <= bt := towerBarTop_nonneg B.reactionConstant_nonneg B.α m
   have hht : (0 : Real) <= t := le_of_lt htpos
@@ -657,7 +653,7 @@ theorem Wterms_nonpos (B : BernsteinTower (I := I) G) {m : ℕ} (hm : 1 <= m)
     have htfac : t ^ m = t * t ^ (m - 1) := by
       rw [← pow_succ']; congr 1; omega
     have hβeq : β = bt * B.α + (m : Real) := by
-      rw [hβ, towerBeta, ← hbt]
+      rw [hβ, DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta, ← hbt]
     have hwtm_nonneg : 0 <= t ^ (m - 1) * B.w m t x :=
       mul_nonneg (pow_nonneg hht (m - 1)) (hwnn m)
     have hcoef_nonpos : (m : Real) - 2 * β + bt * B.K * t <= 0 := by
@@ -685,16 +681,16 @@ theorem Gfun_dissipative (B : BernsteinTower (I := I) G)
     DifferentialGeometry.Analysis.Parabolic.parabolicOperatorWithDrift (I := I) G B.T
         (fun _t y => (0 : TangentSpace I y)) (Gfun (I := I) B m) t x +
       2 * (t ^ m * B.w (m + 1) t x) ≤
-        (towerBarTop B.c (towerConst B.c B.α) m +
-          towerBeta B.c B.α (towerConst B.c B.α) m *
+        (DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop B.c (towerConst B.c B.α) m +
+          DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta B.c B.α (towerConst B.c B.α) m *
             ∑ i ∈ Finset.range m,
               towerFactCoeff m i * towerBarGood B.c (towerConst B.c B.α) i) *
           B.K ^ 3 := by
   classical
   set C : ℕ → Real := towerConst B.c B.α with hC
-  set β : Real := towerBeta B.c B.α C m with hβ
+  set β : Real := DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta B.c B.α C m with hβ
   have hβ_nonneg : 0 ≤ β := towerBeta_nonneg B.reactionConstant_nonneg B.scale_nonneg m
-  set bt : Real := towerBarTop B.c C m with hbt
+  set bt : Real := DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop B.c C m with hbt
   have hht : (0 : Real) ≤ t := le_of_lt htpos
   have htm_pos : 0 < t ^ m := pow_pos htpos m
   have htK : t * B.K ≤ B.α := by
@@ -853,9 +849,9 @@ theorem estimate [CompactSpace M] (B : BernsteinTower (I := I) G) :
       exact B.initial_order_bound t htmem x
     · classical
       set C : ℕ -> Real := towerConst B.c B.α with hC
-      set β : Real := towerBeta B.c B.α C m with hβ
+      set β : Real := DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBeta B.c B.α C m with hβ
       have hβ_nonneg : 0 <= β := towerBeta_nonneg B.reactionConstant_nonneg B.scale_nonneg m
-      set bt : Real := towerBarTop B.c C m with hbt
+      set bt : Real := DifferentialGeometry.Analysis.Parabolic.BernsteinTower.towerBarTop B.c C m with hbt
       have hbt_nonneg : 0 <= bt := towerBarTop_nonneg B.reactionConstant_nonneg B.α m
       set aBar : Real := β * (Nat.factorial (m - 1) : Real) * B.K ^ 2 with haBar
       set bBar : Real :=
