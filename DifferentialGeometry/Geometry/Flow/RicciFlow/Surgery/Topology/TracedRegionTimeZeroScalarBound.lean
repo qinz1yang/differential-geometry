@@ -41,17 +41,15 @@ theorem closedBall_one_subset_of_ball_eq {M : Type*} [TopologicalSpace M]
     _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
         (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (neckModelTolerance
-) in
-open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives)
+open Perelman.CanonicalNeighborhood.FiniteHorn (neckModelTolerance) in
+open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives) in
 def crossingNeckAccuracy : ℝ :=
   neckModelTolerance
     (min ((Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose /
       2) (1 / 44))
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (neckModelTolerance_pos
-) in
-open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives)
+open Perelman.CanonicalNeighborhood.FiniteHorn (neckModelTolerance_pos) in
+open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives) in
 theorem crossingNeckAccuracy_pos : 0 < crossingNeckAccuracy.{u} :=
   neckModelTolerance_pos (lt_min (half_pos
     (Geometry.Neck.exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose_spec.1)
