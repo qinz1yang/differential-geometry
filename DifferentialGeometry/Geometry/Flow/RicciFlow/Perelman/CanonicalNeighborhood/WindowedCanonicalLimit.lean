@@ -49,7 +49,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models
     (hscalar : L.S.scalar 0 L.basepoint = 1)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)
     (heps : eps < min (neckModelTolerance (neckModelTolerance alpha / 4))
-      (backgroundJetSmallness ThreeSpace ⌈(2 * alpha)⁻¹⌉₊)) :
+      (Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈(2 * alpha)⁻¹⌉₊)) :
     ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) (2 * alpha) (max C1 2)
         (max (sourceCurvatureBound 3 C2)
           (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
@@ -66,7 +66,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models
   have hea : eps < 2 * alpha := by
     have hb := neckModelTolerance_le alpha
     linarith
-  have hround : eps ≤ backgroundJetSmallness ThreeSpace ⌈(2 * alpha)⁻¹⌉₊ :=
+  have hround : eps ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈(2 * alpha)⁻¹⌉₊ :=
     heps.le.trans (min_le_right _ _)
   cases halt : K.alternative with
   | neck nk =>

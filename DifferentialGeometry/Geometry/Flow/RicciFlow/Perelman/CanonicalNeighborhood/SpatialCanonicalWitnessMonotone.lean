@@ -108,7 +108,7 @@ def SpatialRoundComponent.monoEps {eps eps' : ℝ} {x : M} {U : Set M}
       target_eq := R.target_eq
       center_eq := R.center_eq
       Q_pos := R.Q_pos
-      comparison := R.comparison.mono (subset_refl _)
+      comparison := Geometry.Metric.MetricComparisonOn.mono R.comparison (subset_refl _)
         (Nat.ceil_mono (inv_anti₀ hpos heps)) heps
       metric_bounds := R.metric_bounds }
 

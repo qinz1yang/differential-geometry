@@ -33,7 +33,7 @@ theorem NormalizedSequence.eventually_hasInjRadiusAt_on_closed_ball_of_curvature
     ∃ eta : ℝ, 0 < eta ∧ ∀ᶠ i in atTop, ∀ y : (X.term i).M,
       riemannianEDistOf ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ ENNReal.ofReal r →
         HasInjRadiusAt ((X.term i).atTime 0) y eta := by
-  obtain ⟨iota, hiota, hinj⟩ := local_metric_injectivity (I := ThreeSpaceModel) hnc.1
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hnc.1
   let a : ℝ := min ((C ^ 2 + 1)⁻¹) (R - r)
   have ha : 0 < a := lt_min (by positivity) (sub_pos.mpr hrR)
   have haC : a ≤ (C ^ 2 + 1)⁻¹ := min_le_left _ _

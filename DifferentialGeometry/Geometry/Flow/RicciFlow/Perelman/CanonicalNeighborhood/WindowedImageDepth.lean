@@ -63,7 +63,7 @@ theorem eventually_image_depth_of_windowed_models
       hK zero_lt_one 0 (by norm_num)
   have hc : RiemannianMetricComplete (L.S.base.metric 0) :=
     ⟨MetricComplete.complete (L.atTime 0) hcomplete⟩
-  have hdist := eventually_metricDistance_bounds_on_compact_of_comparisons
+  have hdist := Geometry.Metric.Comparison.eventually_metricDistance_bounds_on_compact_of_comparisons
     L.S.base.metric g Psi (show (0 : ℝ) ∈ Icc (-1 : ℝ) 0 by norm_num)
     (by norm_num : (0 : ℝ) ≤ 1 / 4) (by norm_num : (1 : ℝ) / 4 < 1)
     hc hcompare (hV.insert L.basepoint)

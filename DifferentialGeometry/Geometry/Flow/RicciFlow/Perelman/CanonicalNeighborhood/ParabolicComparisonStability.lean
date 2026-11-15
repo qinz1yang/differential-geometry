@@ -43,12 +43,12 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
         (Icc (-depth) 0) order beta →
       Nonempty (MetricComparisonOn (rescaledMetric S t Q hQ) T.base.metric F K
         (Icc (-depth) 0) order eps) := by
-  let alpha := min (eps / 2) (backgroundJetSmallness ThreeSpace order)
-  have halpha : 0 < alpha := lt_min (by positivity) (backgroundJetSmallness_pos _ _)
+  let alpha := min (eps / 2) (Geometry.Metric.backgroundJetSmallness ThreeSpace order)
+  have halpha : 0 < alpha := lt_min (by positivity) (Geometry.Metric.backgroundJetSmallness_pos _ _)
   have halphaeps : alpha ≤ eps / 2 := min_le_left _ _
-  have halphasmall : alpha ≤ backgroundJetSmallness ThreeSpace order := min_le_right _ _
-  let B := backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)
-  have hBpos : 0 < B := mul_pos (backgroundJetConstant_pos _ _) (by positivity)
+  have halphasmall : alpha ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order := min_le_right _ _
+  let B := Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)
+  have hBpos : 0 < B := mul_pos (Geometry.Metric.backgroundJetConstant_pos _ _) (by positivity)
   let beta := (eps / 2) / B
   have hbeta : 0 < beta := div_pos (by positivity) hBpos
   have herror : alpha + B * beta ≤ eps := by
@@ -83,7 +83,8 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
     simpa only [Metric.mem_ball, Real.dist_eq] using hclose)
   let Phi := PartialDiffeomorph.refl (I := ThreeSpaceModel) P
   let C : MetricComparisonOn (rescaledMetric S t Q hQ) (rescaledMetric S t c hc)
-      Phi U (Icc (-depth) 0) order alpha := C₀.mono subset_closure le_rfl le_rfl
+      Phi U (Icc (-depth) 0) order alpha :=
+    Geometry.Metric.MetricComparisonOn.mono C₀ subset_closure le_rfl le_rfl
   have hscaledDomain (R : ℝ) (hR : 0 < R) (hstartR : a < parabolicTime t R start) :
       Icc start 0 ⊆ (parabolicInterval D t R ht).carrier := by
     intro s hs
@@ -119,7 +120,7 @@ theorem exists_rescaledMetric_comparison_tolerance_on_compact
       obtain ⟨y, hy, rfl⟩ := hz
       exact (C'.jet_contDiffOn_of_solutions Sc hSc T hT hstart hb
         (neg_lt_zero.mpr hdepth) hcDomain hcRegular hTdomain hTregular q y hy v s hs).differentiableWithinAt (by simp)) hK hKU
-  exact ⟨Cfinal.mono subset_rfl le_rfl herror⟩
+  exact ⟨Geometry.Metric.MetricComparisonOn.mono Cfinal subset_rfl le_rfl herror⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

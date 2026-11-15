@@ -74,12 +74,13 @@ theorem witness_of_frequently_positive (S : P.ClosedSlab a σ) {y : P.Carrier}
     (half_pos hQ) hδ.le hδ1 hδθ hδK hδsec (S.flow.base.metric t) y W hW hlo
     (S.flow.base.metric σ)
     (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier)
-    le_rfl (fun _ _ => mem_univ _) (C.mono (subset_univ _) le_rfl le_rfl) hε0 hε1 h1 h2 hgrad
+    le_rfl (fun _ _ => mem_univ _)
+    (Geometry.Metric.MetricComparisonOn.mono C (subset_univ _) le_rfl le_rfl) hε0 hε1 h1 h2 hgrad
   exact ⟨W', hW'⟩
 
 theorem witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hη0 : 0 < η₁) (hηlt : η₁ < ε) (hεhalf : ε ≤ 1 / 2)
-    (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (h1 : 2 * C1₁ ≤ C1) (h2 : 1000 * C2₁ ≤ C2)
     (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y)
     (hgrad : ∀ w : TangentSpace ThreeModel y,
@@ -92,8 +93,8 @@ theorem witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
     ∃ W : SpatialCanonicalWitness (S.flow.base.metric σ) ε C1 C2 y,
       W.capTubeHasNeckChart ε := by
   set order := ⌈ε⁻¹⌉₊ with horderdef
-  set K := backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) with hKdef
-  have hK : 0 < K := mul_pos (backgroundJetConstant_pos ThreeSpace order) (by positivity)
+  set K := Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) with hKdef
+  have hK : 0 < K := mul_pos (Geometry.Metric.backgroundJetConstant_pos ThreeSpace order) (by positivity)
   set epsc := (ε - η₁) / K with hepscdef
   have hepsc : 0 < epsc := div_pos (by linarith) hK
   have hge : K * epsc ≤ ε - η₁ := by
@@ -109,14 +110,15 @@ theorem witness_of_frequently_round (S : P.ClosedSlab a σ) {y : P.Carrier}
   obtain ⟨W', hW', -, -⟩ := exists_round_wholeComponent_transport hC1₁ hC2₁ (half_pos hQ)
     hδ.le hδ1 hδθ hδK hδc (S.flow.base.metric t) y W hW hlo (S.flow.base.metric σ)
     (DifferentialGeometry.PartialDiffeomorph.refl (I := ThreeModel) P.Carrier) (le_max_left _ _)
-    (fun _ _ => mem_univ _) (C.mono (subset_univ _) le_rfl le_rfl) order horderR hη0 hsmall
-    (le_max_right _ _) hge le_rfl hεhalf h1 h2 hgrad
+    (fun _ _ => mem_univ _)
+    (Geometry.Metric.MetricComparisonOn.mono C (subset_univ _) le_rfl le_rfl) order horderR
+    hη0 hsmall (le_max_right _ _) hge le_rfl hεhalf h1 h2 hgrad
   exact ⟨W', hW'⟩
 
 theorem closedSlab_frequently_bad (S : P.ClosedSlab a σ) {y : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
-    (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
     (h1 : 2 * (max C1₁ 9 + Real.sqrt C2₁) ≤ C1) (h2 : 1200000 * C2₁ ≤ C2)
     (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y)
     (hnot : ¬ ∃ W : SpatialCanonicalWitness (S.flow.base.metric σ) ε C1 C2 y,
@@ -171,7 +173,7 @@ theorem closedSlab_frequently_bad (S : P.ClosedSlab a σ) {y : P.Carrier}
 theorem closedSlab_localizedBad_noMargin (S : P.ClosedSlab a σ) {y o : P.Carrier}
     {ε η₁ C1₁ C2₁ C1 C2 : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
-    (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
     (h1 : 2 * (max C1₁ 9 + Real.sqrt C2₁) ≤ C1) (h2 : 1200000 * C2₁ ≤ C2)
     (hQ : 0 < metricScalarAt (S.flow.base.metric σ) y)
     (hnot : ¬ ∃ W : SpatialCanonicalWitness (S.flow.base.metric σ) ε C1 C2 y,
@@ -240,7 +242,7 @@ theorem edist_eq (h : H.time (Fin.last H.eventCount) < H.horizon)
 theorem hlocH_history (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {η₁ C1₁ C2₁ : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
-    (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
     (h1 : 2 * (max C1₁ 9 + Real.sqrt C2₁) ≤ C1) (h2 : 1200000 * C2₁ ≤ C2) :
       ∀ (Tn aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ Tn) (pT : (H.stageAt Tn).Carrier)
         (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
@@ -352,7 +354,7 @@ theorem hlocH_of_transfers {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {η₁ C1₁ C2₁ : ℝ} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
-    (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
     (h1 : 2 * (max C1₁ 9 + Real.sqrt C2₁) ≤ C1) (h2 : 1200000 * C2₁ ≤ C2) :
     ∀ (nn : ℕ) (cc : ℝ) (hcc : 0 < cc),
       let H : ObservedHistory.{u} := ((F.tower.history nn).rescale cc hcc).toHistory
@@ -385,7 +387,7 @@ theorem hbd_hor_late_of_transfers {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {η₁ C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0} (hε0 : 0 < ε) (hε : ε < 1 / 11)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
-    (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊)
     (h1 : 2 * (max C1₁ 9 + Real.sqrt C2₁) ≤ C1) (h2 : 1200000 * C2₁ ≤ C2)
     (hrerunF8 :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),

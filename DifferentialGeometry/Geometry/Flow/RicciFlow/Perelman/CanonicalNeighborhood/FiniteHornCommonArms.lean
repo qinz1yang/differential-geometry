@@ -128,7 +128,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_common_arms_
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_common_arms_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    (hsave : ∀ a b : Geometry.Neck.EndRay H.endpoint,
+    (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ outer : ℕ, ∃ target middle : ℕ,
         closure (H.subend target) ⊆ H.subend middle ∧

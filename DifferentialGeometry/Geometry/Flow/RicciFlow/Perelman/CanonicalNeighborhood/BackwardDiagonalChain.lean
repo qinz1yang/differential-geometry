@@ -131,7 +131,7 @@ theorem exists_diagonal_tube_chain_of_backward_comparisons
         (F.S.base.metric (parabolicTime (-tau (rho i)) (tau (rho i) + b)⁻¹ s)) = _
       rw [parabolicTime, div_inv_eq_mul, mul_comm s]
     rw [heq]
-    exact ⟨C.mono subset_closure le_rfl le_rfl⟩
+    exact ⟨Geometry.Metric.MetricComparisonOn.mono C subset_closure le_rfl le_rfl⟩
   have houter : ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ K :=
     fun z hz => ⟨z, ⟨hz.1, hz.2.1.le, hz.2.2.le⟩, rfl⟩
   refine ⟨nk, hsource, hmap, ?_⟩

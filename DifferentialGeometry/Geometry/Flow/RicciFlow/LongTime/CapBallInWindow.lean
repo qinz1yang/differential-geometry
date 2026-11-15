@@ -43,7 +43,6 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 set_option autoImplicit false
 

@@ -57,7 +57,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.SubendRadialNesting (g 
     H.subend j ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e) * d i}
 
 def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.HornRadialOuterPosition (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
+    (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ) : Prop :=
   ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop,
     ∀ x : W, (1 + e) * d i < dist (x : UniformSpace.Completion W) H.endpoint →
       (1 / 2 : ℝ) < (neckTube g H ray d i).height x
@@ -84,19 +84,19 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subend_inside_ball 
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialNesting_of_neckEndScaleWindow {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hscale : NeckEndScaleWindow g H ray d) : SubendRadialNesting g H d :=
   hscale.2
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialNesting_of_neckEndScale {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hscale : NeckEndScale g H ray d) : SubendRadialNesting g H d :=
   subendRadialNesting_of_neckEndScaleWindow H ray d
     (neckEndScaleWindow_of_neckEndScale g H ray d hscale)
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_iff_hornRadialOuterPosition {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -121,7 +121,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_
 
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialOuterPosition_of_subendRadialNesting {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -182,7 +182,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialOuterPosi
   rwa [htube]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_of_subendRadialNesting {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -192,7 +192,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_
     (hornRadialOuterPosition_of_subendRadialNesting H ray d hd hzero hlarge hnest)
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_subendRadialNesting {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -202,7 +202,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barrier
     (hornRadialPosition_of_subendRadialNesting H ray d hd hzero hlarge hnest)
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_hornRadialOuterPosition {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)

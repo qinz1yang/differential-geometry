@@ -63,7 +63,7 @@ theorem tendsto_original_base_scalar_of_backward_comparisons
         (Icc (-1 : ℝ) 0) 2 delta) := by
     intro delta hdelta
     filter_upwards [hcompare (closure U) hUc 2 delta hdelta] with i hi
-    exact ⟨hi.some.mono subset_closure le_rfl le_rfl⟩
+    exact ⟨Geometry.Metric.MetricComparisonOn.mono hi.some subset_closure le_rfl le_rfl⟩
   have hlim := tendsto_metricScalarAt_of_comparisons Sm.base.metric g
     (fun i => Phi.partialDiffeomorph i) O (by norm_num : (0 : ℝ) ∈ Icc (-1 : ℝ) 0)
     le_rfl (hpU (mem_singleton P.basepoint)) hsource hcmp
@@ -103,7 +103,7 @@ theorem eventually_original_image_depth_of_backward_comparisons
     obtain ⟨N, hN⟩ := Phi.source_subset hK
     filter_upwards [eventually_ge_atTop N, hcompare K hK 0 (1 / 4) (by norm_num)] with i hi hci
     exact ⟨hN i hi, hci⟩
-  have hdist := eventually_metricDistance_bounds_on_compact_of_comparisons
+  have hdist := Metric.Comparison.eventually_metricDistance_bounds_on_compact_of_comparisons
     Sm.base.metric g (fun i => Phi.partialDiffeomorph i)
     (by norm_num : (0 : ℝ) ∈ Icc (-1 : ℝ) 0) (by norm_num : (0 : ℝ) ≤ 1 / 4)
     (by norm_num : (1 / 4 : ℝ) < 1) hcomplete hcmp (hV.insert P.basepoint)

@@ -49,7 +49,7 @@ theorem clamped_ray_parameter_error {L r R s : ℝ} (hr : 0 < r)
 
 variable {W : Type*} [MetricSpace W]
 
-theorem EndRay.dist_lt_of_clamped_approximation {E : UniformSpace.Completion W}
+theorem _root_.DifferentialGeometry.Geometry.EndRay.dist_lt_of_clamped_approximation {E : UniformSpace.Completion W}
     (a : EndRay E) {r R L eps : ℝ} (hr : 0 < r) (hrR : r ≤ R) (hR : R ≤ a.length)
     (gamma : ℝ → W)
     (happrox : ∀ t ∈ Ioc (0 : ℝ) r, dist (gamma (L * (t / r))) (a.point t) < eps)

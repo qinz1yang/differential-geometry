@@ -150,7 +150,7 @@ theorem LocalCap.eventually_transport_with_depth_of_windowed_models
       hK zero_lt_one 0 heta
   have hc : RiemannianMetricComplete (L.S.base.metric 0) :=
     ⟨MetricComplete.complete (L.atTime 0) hcomplete⟩
-  have hdist := eventually_metricDistance_bounds_on_compact_of_comparisons
+  have hdist := Geometry.Metric.Comparison.eventually_metricDistance_bounds_on_compact_of_comparisons
     L.S.base.metric g Psi (show (0 : ℝ) ∈ Icc (-1 : ℝ) 0 by norm_num)
     heta.le (lt_of_le_of_lt heta4 (by norm_num : (1 / 4 : ℝ) < 1))
     hc hcompare (cap.isCompact_tube.insert L.basepoint)

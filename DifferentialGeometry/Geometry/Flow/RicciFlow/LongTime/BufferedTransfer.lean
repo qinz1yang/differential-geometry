@@ -189,7 +189,7 @@ theorem spatialWitness_of_bufferedTransfer
     exact D.gradient_bound hC2
   obtain ⟨Wo, hWo, -⟩ := hT (E.incoming.flow.base.metric (D.v n)) p (W.monoEps hle hnt) hW'c
     hW'm hQn D.U hcpt hfoot Q.Carrier E.outputMetric D.J D.U_sub
-    (Cmp.mono (subset_refl _) hord le_rfl) C2out h2 hgrad
+    (Geometry.Metric.MetricComparisonOn.mono Cmp (subset_refl _) hord le_rfl) C2out h2 hgrad
   rw [← h2α, ← D.J_apply]
   exact ⟨Wo.enlargeConstants h1 le_rfl, hWo.enlarge_constants h1 le_rfl⟩
 

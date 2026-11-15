@@ -42,7 +42,7 @@ private theorem exists_endRay_of_convergent_curves {ell : ℝ} (hell : 0 < ell)
     (f : W → ℝ) (hf : Continuous f)
     (hlower : ∀ s ∈ Ico 0 ell, ∀ w : W,
       Tendsto (fun i => beta i s) atTop (𝓝 w) → 1 ≤ f w * (ell - s) ^ 2) :
-    ∃ (E : UniformSpace.Completion W) (a : Geometry.Neck.EndRay E),
+    ∃ (E : UniformSpace.Completion W) (a : Geometry.EndRay E),
       a.length = ell ∧
       (∀ s ∈ Ioc 0 ell, Tendsto (fun i => beta i (ell - s)) atTop (𝓝 (a.point s))) ∧
       (∀ s ∈ Ioc 0 ell, 1 ≤ f (a.point s) * s ^ 2) ∧
@@ -82,7 +82,7 @@ private theorem exists_endRay_subseq_of_equicontinuous {ell : ℝ} (hell : 0 < e
     (hlower : ∀ (phi : ℕ → ℕ), StrictMono phi → ∀ (s : Ico 0 ell) (w : W),
       Tendsto (fun i => beta (phi i) s) atTop (𝓝 w) →
         1 ≤ f w * (ell - s) ^ 2) :
-    ∃ (phi : ℕ → ℕ) (E : UniformSpace.Completion W) (a : Geometry.Neck.EndRay E),
+    ∃ (phi : ℕ → ℕ) (E : UniformSpace.Completion W) (a : Geometry.EndRay E),
       StrictMono phi ∧ a.length = ell ∧
       (∀ s : Ico 0 ell,
         Tendsto (fun i => beta (phi i) s) atTop (𝓝 (a.point (ell - s)))) ∧
@@ -120,7 +120,7 @@ theorem exists_endRay_subseq_of_scalar_distance_lower_bound {ell : ℝ} (hell : 
       Tendsto (fun i => q i s - f (beta i s)) atTop (𝓝 0))
     (hr : ∀ s : Ico 0 ell, Tendsto (fun i => r i s) atTop (𝓝 (ell - s)))
     (hlower : ∀ s : Ico 0 ell, ∀ᶠ i in atTop, 1 ≤ q i s * r i s ^ 2) :
-    ∃ (phi : ℕ → ℕ) (E : UniformSpace.Completion W) (a : Geometry.Neck.EndRay E),
+    ∃ (phi : ℕ → ℕ) (E : UniformSpace.Completion W) (a : Geometry.EndRay E),
       StrictMono phi ∧ a.length = ell ∧
       (∀ s : Ico 0 ell,
         Tendsto (fun i => beta (phi i) s) atTop (𝓝 (a.point (ell - s)))) ∧
@@ -148,7 +148,7 @@ theorem exists_endRay_subseq_of_eventually_lipschitzOnWith {ell : ℝ} (hell : 0
     (hlower : ∀ (phi : ℕ → ℕ), StrictMono phi → ∀ s ∈ Ico 0 ell, ∀ w : W,
       Tendsto (fun i => beta (phi i) s) atTop (𝓝 w) →
         1 ≤ f w * (ell - s) ^ 2) :
-    ∃ (phi : ℕ → ℕ) (E : UniformSpace.Completion W) (a : Geometry.Neck.EndRay E),
+    ∃ (phi : ℕ → ℕ) (E : UniformSpace.Completion W) (a : Geometry.EndRay E),
       StrictMono phi ∧ a.length = ell ∧
       (∀ r : ℝ, r < ell → TendstoUniformlyOn
         (fun i (s : Ico 0 ell) => beta (phi i) s)

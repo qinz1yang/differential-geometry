@@ -276,7 +276,7 @@ theorem exists_uniform_injectivityRadius_of_base_ball_volume
   let kappa : ℝ := w / b ^ n
   have hkappa : 0 < kappa := div_pos hw (pow_pos hb _)
   obtain ⟨eta, heta, hinj⟩ :=
-    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.local_metric_injectivity
+    Riemannian.local_metric_injectivity
       (I := I) hkappa
   refine ⟨eta * b, mul_pos heta hb, ?_⟩
   intro X hcomplete hvol hRm x hx

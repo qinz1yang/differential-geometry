@@ -226,7 +226,7 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
         _ < (9 / 10) * (8 * W.radius) := by linarith only [hr0]
         _ ≤ Real.sqrt (1 - δ) * (8 * W.radius) :=
           mul_le_mul_of_nonneg_right hsm hRb.le
-    have htr := crossModel_edist_transfer_of_comparison g g' F C x hRb hδ0 hδlt
+    have htr := Metric.Comparison.crossModel_edist_transfer_of_comparison g g' F C x hRb hδ0 hδlt
       (by positivity : (0 : ℝ) ≤ 2 * W.radius) hcpt hball (hball.trans hsrc) hroom
     rintro _ ⟨y, hy, rfl⟩
     have hyb := W.inside_ball hy
@@ -299,7 +299,7 @@ theorem exists_positive_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 
       _ ≤ _ := hV
   have hsec' : SecLower g' (C2'⁻¹ * Q') ((F : P → N) '' W.domain.carrier) := by
     rw [whole]
-    exact secLower_image_of_comparison C U hsrc subset_rfl horder hδ0 hδhalf hδsec
+    exact Metric.Comparison.secLower_image_of_comparison C U hsrc subset_rfl horder hδ0 hδhalf hδsec
       hC2 hC2' hRlow hRx hQ'4
       (by change SecLower g (C2⁻¹ * Q) (connectedComponent x); rw [← whole]; exact sec) hrmW'
   have hxint : F x ∈ interior (W.domain.map F hdomF).carrier := by
@@ -343,7 +343,7 @@ theorem exists_positiveDelta {C2 Rlow : ℝ} (hC2 : 1 ≤ C2) (hRlow : 0 < Rlow)
       40 * δ ≤ C2 * Rlow ∧ δ ≤ C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2)) := by
   have hC2p : 0 < C2 := by linarith
   have hA : 0 < 243 * (Rlow⁻¹ + 3 * C2) := by positivity
-  have hsec := secDelta_pos hC2 hRlow
+  have hsec := Geometry.Metric.Comparison.secDelta_pos hC2 hRlow
   refine ⟨min (1 / 10) (min (1 / (2 * C2) / (243 * (Rlow⁻¹ + 3 * C2)))
     (min (C2 * Rlow / 40) (C2⁻¹ / (8 * (C2⁻¹ + 360 / Rlow + C2))))),
     lt_min (by norm_num) (lt_min (by positivity) (lt_min (by positivity) hsec)),

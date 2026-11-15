@@ -90,7 +90,7 @@ theorem thirteenK_mul_fineEta_le (ε : ℝ) :
   linarith
 
 theorem smallEta_le_backgroundJetSmallness (ε : ℝ) :
-    p6FineEta ε ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊ :=
+    p6FineEta ε ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊ :=
   (min_le_right _ _).trans (min_le_right _ _)
 
 theorem fineEta_lt_neckTol {ε : ℝ} (hε : 0 < ε) :

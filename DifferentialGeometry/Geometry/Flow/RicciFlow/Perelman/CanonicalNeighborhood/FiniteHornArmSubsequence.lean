@@ -20,7 +20,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_arm_subsequence_eq_endRay
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
-    ∃ d : ℝ, 0 < d ∧ ∀ a : Geometry.Neck.EndRay H.endpoint, ∀ r : ℝ,
+    ∃ d : ℝ, 0 < d ∧ ∀ a : Geometry.EndRay H.endpoint, ∀ r : ℝ,
       0 < r → r < min a.length d → ∀ i : ℕ,
       ∀ (length : ℕ → ℝ) (c : ℕ → Icc (0 : ℝ) 1 → W),
         (∀ n, 0 ≤ length n) → Tendsto length atTop (𝓝 r) →

@@ -78,7 +78,7 @@ theorem FiniteControlledRadius.exists_eventually_hasInjRadiusAt_on_closedBall
         (mul_nonneg hrho.le hK.le) (by norm_num)
       _ = 1 := by norm_num
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  obtain ⟨iota, hiota, hinj⟩ := local_metric_injectivity (I := ThreeSpaceModel) hnc.1
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hnc.1
   refine ⟨iota * rho, mul_pos hiota hrho, ?_⟩
   filter_upwards [hnc.2] with i hnc_i
   intro y hy

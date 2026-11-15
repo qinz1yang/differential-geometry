@@ -50,7 +50,7 @@ theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_carrier
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   obtain ⟨kappa, hkappa, hbelow⟩ :=
     spatial_no_local_collapsing (I := ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
-  obtain ⟨iota, hiota, hinj⟩ := local_metric_injectivity (I := ThreeSpaceModel) hkappa
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hkappa
   refine ⟨iota * (1 / 4), mul_pos hiota (by norm_num), ?_⟩
   have hrm := highCurvatureFlowSequence_rmNormSq_eventually_le_of_past_scalar_maximum
     hT S hS x t htmem htpos hpos hmax hscalar

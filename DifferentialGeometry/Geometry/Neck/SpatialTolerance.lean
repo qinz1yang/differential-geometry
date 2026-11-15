@@ -49,7 +49,7 @@ def SpatialNeck.mono {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M
     exact fun y hy => nk.domain ⟨hy.1, (neg_le_neg hinv).trans_lt hy.2.1, hy.2.2.trans_le hinv⟩
   comparison := by
     have hinv := inv_anti₀ nk.eps_pos hef
-    exact nk.comparison.mono
+    exact Geometry.Metric.MetricComparisonOn.mono nk.comparison
       (fun y hy => ⟨hy.1, (neg_le_neg hinv).trans_lt hy.2.1, hy.2.2.trans_le hinv⟩)
       (Nat.ceil_le_ceil hinv) hef
 

@@ -52,11 +52,11 @@ structure HornOnLimit (X : FlowSequence.{u}) (L : CheegerGromovLimit X) where
   radii_zero : Filter.Tendsto radii Filter.atTop (nhds 0)
   directionNet : ScaleDirectionNet L.metric horn
   separatedRays : ScaleSeparatedEndRays L.metric horn
-  coneRealization : ∀ (angles : FiniteHorn.EndAngles horn) (ray : EndRay horn.endpoint) (d : ℕ → ℝ),
+  coneRealization : ∀ (angles : FiniteHorn.EndAngles horn) (ray : Geometry.EndRay horn.endpoint) (d : ℕ → ℝ),
     (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
     FiniteHorn.ConeDistanceRealization horn angles ray d
   depth_ok : hornDepthThreshold.{u} ≤ horn.collarDepth
-  curvatureUpper : ScaleCurvatureUpperBound horn horn.axial radii
+  curvatureUpper : FiniteHorn.ScaleCurvatureUpperBound horn horn.axial radii
 
 namespace RealizedFiniteHorn
 
@@ -216,7 +216,7 @@ theorem not_nonempty_hornOnLimit_of_ricciTensor_eq_zero {X : FlowSequence.{u}}
 
 theorem hornOnLimit_annularConvergence {X : FlowSequence.{u}} (L : CheegerGromovLimit X)
     (K : HornOnLimit X L) (endData : FiniteHorn.EndGeometry K.horn) (angles : FiniteHorn.EndAngles K.horn)
-    (ray : EndRay K.horn.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+    (ray : Geometry.EndRay K.horn.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) :
     Nonempty (FiniteHorn.AnnularConvergence K.horn angles ray d) :=
   (RealizedFiniteHorn.ofParts L K).cone_convergence endData angles ray d hd hzero

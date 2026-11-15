@@ -83,7 +83,7 @@ theorem RealizedFiniteHorn.exists_marked_original_source_local_distance_cone
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (H : RealizedFiniteHorn X.toFlowSequence)
     (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn) [CompactSpace (UniformSpace.Completion angles.quotient)]
-    (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ)
+    (ray : Geometry.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ)
     (C : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles ray d)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length)
     (j psi nseq : ℕ → ℕ) (hpsi : StrictMono psi) (hnseq : StrictMono nseq)

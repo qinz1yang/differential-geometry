@@ -57,7 +57,7 @@ theorem exists_complete_metric_extension_with_injectivity
               Set.InjOn (fun v : TangentSpace I y => expMap g' y v)
                 {v | Real.sqrt (g'.inner y v v) < eta * rho} := by
   obtain ⟨iota, hiota, hinj⟩ :=
-    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.local_metric_injectivity
+    Riemannian.local_metric_injectivity
       (I := I) hkappa
   refine ⟨iota, hiota, ?_⟩
   intro M _ _ _ _ _ _ g x a rho R ha hrho hR hcompact hcurv hvol

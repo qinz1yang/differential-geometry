@@ -115,7 +115,7 @@ theorem exists_window_cap_spatialCanonicalWitness_of_standard_close {ε Θ r : �
     exact hgrad
   obtain ⟨W', hW', hdom⟩ := htr (Q.val.metric T) z.val W0 hW0 hM0 hR1
     (standardCapWindow (D - 1)) hcpt hsub (standardCapWindow D) g F hUF
-    (Cmp.mono subset_rfl le_rfl (min_le_left _ _)) C2 hC2' hgrad'
+    (Geometry.Metric.MetricComparisonOn.mono Cmp subset_rfl le_rfl (min_le_left _ _)) C2 hC2' hgrad'
   have hr0 : 0 < W0.radius := lt_of_lt_of_le (inv_pos.mpr (Real.sqrt_pos.mpr W0.Q_pos))
     W0.radius_lower
   have hdomsrc : W0.domain.carrier ⊆ F.source := by

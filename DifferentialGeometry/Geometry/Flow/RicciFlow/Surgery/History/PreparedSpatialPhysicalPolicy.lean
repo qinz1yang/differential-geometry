@@ -15,12 +15,11 @@ public import DifferentialGeometry.Topology.Sequences.DiagonalSubsequence
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Perelman
 
 set_option autoImplicit false
 noncomputable section
 
-open Set Filter DifferentialGeometry DifferentialGeometry.RicciFlow
+open Set Filter DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle

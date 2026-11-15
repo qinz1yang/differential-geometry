@@ -868,7 +868,7 @@ private theorem translated_error_time_deriv {δ ε t q : ℝ}
   have hL (V : Tensor0SSpace 2 NeckCylinderModel (f x)) : L V = V := by
     ext v
     rfl
-  have hdA := hasDerivWithinAt_rescaled_time_tower (fun b r => A b r (f x)) t q hmap
+  have hdA := Perelman.CanonicalNeighborhood.FiniteHorn.hasDerivWithinAt_rescaled_time_tower_parabolicTime (fun b r => A b r (f x)) t q hmap
     (fun b r hr => hA b r hr (f x)) b s hs
   have hdB := (hB b s (hsub hs) (f x)).mono hsub
   have hd := L.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt s (hdA.sub hdB)

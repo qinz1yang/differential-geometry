@@ -117,10 +117,10 @@ theorem WindowedModelWitness.eventually_composed_comparison
     exact hh.trans (mul_le_mul_of_nonneg_right (by norm_num) hn)
   obtain ⟨R, hR, himage⟩ := F.exists_eventually_image_compact_subset_ball_of_metric_upper
     hcomplete (by norm_num : (0 : ℝ) < 2) hupper hUcompact
-  let alpha := min (eta / 2) (backgroundJetSmallness ThreeSpace order)
-  have halpha : 0 < alpha := lt_min (by positivity) (backgroundJetSmallness_pos _ _)
+  let alpha := min (eta / 2) (Geometry.Metric.backgroundJetSmallness ThreeSpace order)
+  have halpha : 0 < alpha := lt_min (by positivity) (Geometry.Metric.backgroundJetSmallness_pos _ _)
   have halphaeta : alpha ≤ eta / 2 := min_le_left _ _
-  have halphasmall : alpha ≤ backgroundJetSmallness ThreeSpace order := min_le_right _ _
+  have halphasmall : alpha ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order := min_le_right _ _
   have hd : Tendsto (fun i => delta (phi i)) atTop (𝓝 0) := hdelta.comp hphi
   have hdpos : ∀ᶠ i in atTop, 0 < delta (phi i) := .of_forall fun i => (W (phi i)).eps_pos
   have hdinv : Tendsto (fun i => (delta (phi i))⁻¹) atTop atTop :=
@@ -130,9 +130,9 @@ theorem WindowedModelWitness.eventually_composed_comparison
     apply tendsto_nhdsWithin_iff.mpr
     exact ⟨by simpa using hd.sqrt, hdpos.mono fun i hi => Real.sqrt_pos.mpr hi⟩
   have herr : ∀ᶠ i in atTop,
-      backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * delta (phi i) < eta / 2 := by
-    have hh := hd.const_mul (backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1))
-    have hh' : Tendsto (fun i => backgroundJetConstant ThreeSpace order *
+      Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * delta (phi i) < eta / 2 := by
+    have hh := hd.const_mul (Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1))
+    have hh' : Tendsto (fun i => Geometry.Metric.backgroundJetConstant ThreeSpace order *
         ((order : ℝ) + 1) * delta (phi i)) atTop (𝓝 0) := by simpa only [mul_zero] using hh
     exact hh'.eventually_lt_const (by positivity : (0 : ℝ) < eta / 2)
   filter_upwards [himage, hdrad.eventually_ge_atTop R, hdinv.eventually_gt_atTop A,
@@ -152,8 +152,8 @@ theorem WindowedModelWitness.eventually_composed_comparison
   obtain ⟨C⟩ := hiCmp
   obtain ⟨C'⟩ := (W (phi i)).exists_composed_comparison (hS (phi i)) (hreg (phi i)) L
     Phi U' hsource him hA hdepth horder' halpha halphasmall
-    (C.mono subset_closure le_rfl le_rfl) hK hKU
-  refine ⟨?_, ⟨C'.mono subset_rfl le_rfl (by linarith)⟩⟩
+    (Geometry.Metric.MetricComparisonOn.mono C subset_closure le_rfl le_rfl) hK hKU
+  refine ⟨?_, ⟨Geometry.Metric.MetricComparisonOn.mono C' subset_rfl le_rfl (by linarith)⟩⟩
   intro y hy
   refine ⟨hsource (hKU hy), ?_⟩
   exact (W (phi i)).buffered_ball

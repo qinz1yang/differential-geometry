@@ -49,7 +49,7 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
     (hround : ∃ whole R, K.alternative = CanonicalAlternative.round whole R)
     (ha : 0 < alpha) (hahalf : alpha ≤ 1 / 2)
     (heps : eps < alpha)
-    (hsmall : eps ≤ backgroundJetSmallness ThreeSpace ⌈alpha⁻¹⌉₊) :
+    (hsmall : eps ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈alpha⁻¹⌉₊) :
     ∀ᶠ i in atTop, ∃ K' : CanonicalWitness (S (phi i)) alpha (max C1 2)
         (max (sourceCurvatureBound 3 C2)
           (max (4 * C2) (2 * windowedGoodPointConstant (18 * sourceCurvatureBound 3 C2))))
@@ -100,11 +100,11 @@ theorem CanonicalWitness.eventually_image_of_windowed_models_of_round_component
       rw [htarget] at hh
       exact hh }
   let order := ⌈alpha⁻¹⌉₊
-  let B := backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)
-  have hB : 0 < B := mul_pos (backgroundJetConstant_pos ThreeSpace order) (by positivity)
+  let B := Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)
+  have hB : 0 < B := mul_pos (Geometry.Metric.backgroundJetConstant_pos ThreeSpace order) (by positivity)
   let eta := (alpha - eps) / B
   have heta : 0 < eta := div_pos (sub_pos.mpr heps) hB
-  have herror : backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * eta ≤
+  have herror : Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * eta ≤
       alpha - eps := by
     dsimp only [eta]
     rw [mul_div_cancel₀ _ hB.ne']

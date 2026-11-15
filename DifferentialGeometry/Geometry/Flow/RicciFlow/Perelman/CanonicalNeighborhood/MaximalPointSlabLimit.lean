@@ -178,7 +178,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.orientedConvergence
       (mfderiv ThreeSpaceModel ThreeSpaceModel ((PartialDiffeomorph.refl (I := ThreeSpaceModel) P.M) : P.M → P.M) y)
     rw [hd]
     exact Function.bijective_id
-  · exact preservesTangentOrientationAt_refl o y _
+  · exact Geometry.Neck.preservesTangentOrientationAt_refl o y _
 
 theorem slabSourceBallCapture_of_canonicalMetricComparison {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))

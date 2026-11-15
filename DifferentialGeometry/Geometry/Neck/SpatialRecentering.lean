@@ -231,7 +231,7 @@ theorem SpatialNeck.exists_at_coordinate_of_scalar_close
     domain := by
       intro y hy
       exact ⟨mem_univ _, nk.domain (hdomain y hy)⟩
-    comparison := shifted.mono (subset_refl _) horder le_rfl }
+    comparison := Geometry.Metric.MetricComparisonOn.mono shifted (subset_refl _) horder le_rfl }
   exact ⟨out, rfl, rfl⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

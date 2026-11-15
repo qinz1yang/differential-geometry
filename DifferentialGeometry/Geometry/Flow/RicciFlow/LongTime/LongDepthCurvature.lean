@@ -14,7 +14,7 @@ public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
 @[expose] public section
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 

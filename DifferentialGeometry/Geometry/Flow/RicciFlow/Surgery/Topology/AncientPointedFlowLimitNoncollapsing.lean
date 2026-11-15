@@ -23,7 +23,8 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply mfderiv_restrict_open_apply)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply)
+open DifferentialGeometry (mfderiv_restrict_open)
 
 universe u
 
@@ -162,13 +163,14 @@ private theorem localPullMetric_inner_eq_partialDiffeomorph
     [T2Space L]
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (V : Opens L)
     (E : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞) (φ : V → M)
-    (hφ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ φ) (hsrc : (V : Set L) ⊆ E.source)
+    (hφ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ φ)
     (heq : ∀ z : V, E z = φ z) (x : V) (v w : TangentSpace ThreeSpaceModel x) :
     (localPullMetric g φ hφ).inner x v w =
       g.inner (E x) (mfderiv ThreeSpaceModel ThreeSpaceModel E (x : L) v) (mfderiv ThreeSpaceModel ThreeSpaceModel E (x : L) w) := by
   have hfun : φ = fun z : V => E z := funext fun z => (heq z).symm
-  rw [localPullMetric_inner, hfun, mfderiv_restrict_open_apply _ _ hsrc,
-    mfderiv_restrict_open_apply _ _ hsrc]
+  rw [localPullMetric_inner, hfun]
+  simp only [DifferentialGeometry.mfderiv_restrict_open]
+  rfl
 
 theorem isKappaNoncollapsed_of_local_flow_limit
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
@@ -301,7 +303,7 @@ theorem isKappaNoncollapsed_of_local_flow_limit
     change (localPullMetric (h k (f (m i)) s) (φ k (m i) (hNk i)) (hφ k (m i) (hNk i))).inner
       x v w = _
     exact localPullMetric_inner_eq_partialDiffeomorph (h k (f (m i)) s) (V k)
-      (E i) (φ k (m i) (hNk i)) (hφ k (m i) (hNk i)) (hsrcE i) (hEφ i) x v w
+      (E i) (φ k (m i) (hNk i)) (hφ k (m i) (hNk i)) (hEφ i) x v w
   have hconvW : ∀ K : Set (V k), IsCompact K → ∀ q : ℕ, ∀ e : ℝ, 0 < e →
       ∃ N' : ℕ, ∀ i ≥ N', ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
         metricDerivNormSupOn K q ((Sw i).base.metric s)

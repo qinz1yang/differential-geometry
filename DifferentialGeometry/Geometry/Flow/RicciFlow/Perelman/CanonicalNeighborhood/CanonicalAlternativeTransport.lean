@@ -165,9 +165,9 @@ theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
       (fun _ => scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t))
       (Fmap : P → M) V {0} order' eps)
     (order : ℕ) (eps' : ℝ) (horderR : order ≤ ⌈epsR⁻¹⌉₊)
-    (hepsR : 0 < epsR) (hepsR_small : epsR ≤ backgroundJetSmallness ThreeSpace order)
+    (hepsR : 0 < epsR) (hepsR_small : epsR ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order)
     (horder : order ≤ order') (heps : 0 ≤ eps)
-    (hge : backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR)
+    (hge : Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR)
     (horder' : ⌈eps'⁻¹⌉₊ ≤ order) (heps'half : eps' ≤ 1 / 2)
     (hbase : Fmap p = x) (hU_source : R.map.target ⊆ Fmap.source) (hUV : R.map.target ⊆ V) :
     letI : TopologicalSpace R.Z := R.topology
@@ -191,9 +191,9 @@ theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
   have hc₁ : MetricComparisonOn (fun _ => R.metric)
       (fun _ => scaleMetric (I := ThreeSpaceModel) (Sm.scalar 0 p) R.Q_pos (Sm.base.metric 0))
       (R.map : R.Z → P) Set.univ {0} order epsR :=
-    R.comparison.mono (subset_refl _) horderR le_rfl
+    Geometry.Metric.MetricComparisonOn.mono R.comparison (subset_refl _) horderR le_rfl
   have hV' : ∀ y ∈ (Set.univ : Set R.Z), Phi y ∈ V := fun y _ => hPhi y ▸ hUV (hmap_mem y)
-  have hT := TransportedErrorTower.ofPullbackCrossOfClose cmp (fun _ => R.metric) Phi
+  have hT := Geometry.Metric.MetricTransportedErrorTower.ofPullbackCrossOfClose cmp (fun _ => R.metric) Phi
     (R.map : R.Z → P) (fun y => (hPhi y).symm) hc₁ isOpen_univ hV' horder heps
     hepsR hepsR_small
     (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton)
@@ -203,9 +203,9 @@ theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
   have hF : ∀ y ∈ (Set.univ : Set R.Z),
       MDifferentiableAt ThreeSpaceModel ThreeSpaceModel (Fmap : P → M) (R.map y) :=
     fun y _ => Fmap.mdifferentiableAt (by decide) (hU_source (hmap_mem y))
-  have hcc := hc₁.trans cmp hT hGV hG hF
+  have hcc := Geometry.Metric.MetricComparisonOn.trans hc₁ cmp hT hGV hG hF
     (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton)
-  have hcc' := hcc.mono (subset_refl _) horder' (by linarith)
+  have hcc' := Geometry.Metric.MetricComparisonOn.mono hcc (subset_refl _) horder' (by linarith)
   refine
     { Z := R.Z
       topology := R.topology
@@ -260,9 +260,9 @@ theorem canonicalAlternative_transport_round {P : Type u} [TopologicalSpace P]
       (fun _ => scaleMetric (I := ThreeSpaceModel) (S.scalar t x) hQ (S.base.metric t))
       (Fmap : P → M) V {0} order' eps)
     (order : ℕ) (eps' : ℝ) (horderR : order ≤ ⌈epsR⁻¹⌉₊)
-    (hepsR : 0 < epsR) (hepsR_small : epsR ≤ backgroundJetSmallness ThreeSpace order)
+    (hepsR : 0 < epsR) (hepsR_small : epsR ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order)
     (horder : order ≤ order') (heps : 0 ≤ eps)
-    (hge : backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR)
+    (hge : Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR)
     (horder' : ⌈eps'⁻¹⌉₊ ≤ order) (heps'half : eps' ≤ 1 / 2)
     (hbase : Fmap p = x) (hU_source : R.map.target ⊆ Fmap.source) (hUV : R.map.target ⊆ V) :
     letI : TopologicalSpace R.Z := R.topology
@@ -287,33 +287,33 @@ theorem canonicalAlternative_transport_round {P : Type u} [TopologicalSpace P]
 
 theorem exists_round_transport_parameters (order : ℕ) (horder : 2 ≤ order) :
     ∃ epsR eps' eps : ℝ,
-      0 < epsR ∧ epsR ≤ backgroundJetSmallness ThreeSpace order ∧
+      0 < epsR ∧ epsR ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order ∧
       0 < eps' ∧ eps' ≤ 1 / 2 ∧ 0 ≤ eps ∧
-      backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR ∧
+      Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR ∧
       order ≤ ⌈epsR⁻¹⌉₊ ∧ ⌈eps'⁻¹⌉₊ ≤ order := by
   have hord : (0 : ℝ) < (order : ℝ) := by exact_mod_cast (by omega : 0 < order)
-  have hK : 0 < backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) :=
-    mul_pos (backgroundJetConstant_pos ThreeSpace order) (by positivity)
-  have hsmall_pos : 0 < backgroundJetSmallness ThreeSpace order / 2 := by
-    have := backgroundJetSmallness_pos ThreeSpace order
+  have hK : 0 < Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) :=
+    mul_pos (Geometry.Metric.backgroundJetConstant_pos ThreeSpace order) (by positivity)
+  have hsmall_pos : 0 < Geometry.Metric.backgroundJetSmallness ThreeSpace order / 2 := by
+    have := Geometry.Metric.backgroundJetSmallness_pos ThreeSpace order
     linarith
   have hhalf_inv_pos : 0 < (2 * (order : ℝ))⁻¹ := by positivity
   have h2inv : (2 * (order : ℝ))⁻¹ ≤ (order : ℝ)⁻¹ :=
     (inv_le_inv₀ (by positivity : (0 : ℝ) < 2 * order) hord).mpr (by linarith)
-  have hmin_le : min ((2 * (order : ℝ))⁻¹) (backgroundJetSmallness ThreeSpace order / 2)
+  have hmin_le : min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness ThreeSpace order / 2)
       ≤ (order : ℝ)⁻¹ :=
     (min_le_left _ _).trans h2inv
   have hinv_ge : (order : ℝ) ≤ (min ((2 * (order : ℝ))⁻¹)
-      (backgroundJetSmallness ThreeSpace order / 2))⁻¹ := by
+      (Geometry.Metric.backgroundJetSmallness ThreeSpace order / 2))⁻¹ := by
     have := (inv_le_inv₀ (inv_pos.mpr hord) (lt_min hhalf_inv_pos hsmall_pos)).mpr hmin_le
     rwa [inv_inv] at this
-  refine ⟨min ((2 * (order : ℝ))⁻¹) (backgroundJetSmallness ThreeSpace order / 2),
+  refine ⟨min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness ThreeSpace order / 2),
     (order : ℝ)⁻¹,
-    ((order : ℝ)⁻¹ - min ((2 * (order : ℝ))⁻¹) (backgroundJetSmallness ThreeSpace order / 2)) /
-      (backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)), ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    ((order : ℝ)⁻¹ - min ((2 * (order : ℝ))⁻¹) (Geometry.Metric.backgroundJetSmallness ThreeSpace order / 2)) /
+      (Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)), ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact lt_min hhalf_inv_pos hsmall_pos
   · exact (min_le_right _ _).trans (le_of_lt (by
-      have := backgroundJetSmallness_pos ThreeSpace order
+      have := Geometry.Metric.backgroundJetSmallness_pos ThreeSpace order
       linarith))
   · exact inv_pos.mpr hord
   · rw [← inv_eq_one_div]
@@ -322,7 +322,7 @@ theorem exists_round_transport_parameters (order : ℕ) (horder : 2 ≤ order) :
   · rw [mul_div_cancel₀ _ hK.ne']
   · calc order = ⌈(order : ℝ)⌉₊ := (Nat.ceil_natCast order).symm
       _ ≤ ⌈(min ((2 * (order : ℝ))⁻¹)
-            (backgroundJetSmallness ThreeSpace order / 2))⁻¹⌉₊ := Nat.ceil_mono hinv_ge
+            (Geometry.Metric.backgroundJetSmallness ThreeSpace order / 2))⁻¹⌉₊ := Nat.ceil_mono hinv_ge
   · rw [inv_inv, Nat.ceil_natCast]
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

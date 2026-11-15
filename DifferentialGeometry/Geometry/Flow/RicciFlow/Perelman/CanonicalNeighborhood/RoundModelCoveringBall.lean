@@ -80,7 +80,7 @@ theorem metricDistance_le_of_roundComponent_diameterBound
   have hzmem : z ∈ riemannianClosedBallOf (I := ThreeSpaceModel) RC.metric RC.p (Dia + 1) := by
     change riemannianEDistOf (I := ThreeSpaceModel) RC.metric RC.p z ≤ ENNReal.ofReal (Dia + 1)
     exact (hDia z).trans (ENNReal.ofReal_le_ofReal (by linarith))
-  obtain ⟨-, hhi⟩ := crossModel_edist_transfer_of_comparison RC.metric
+  obtain ⟨-, hhi⟩ := Metric.Comparison.crossModel_edist_transfer_of_comparison RC.metric
     (scaleMetric (I := ThreeSpaceModel) (S.scalar t x) RC.Q_pos (S.base.metric t)) RC.map
     RC.comparison RC.p hRpos heps0 heps1 (by linarith) hcpt
     (fun _ _ => trivial) (by rw [RC.source_eq]; exact subset_univ _) hroom RC.p hpmem z hzmem

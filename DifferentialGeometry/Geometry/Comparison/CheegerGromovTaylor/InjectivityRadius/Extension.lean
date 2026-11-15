@@ -49,7 +49,7 @@ theorem exists_uniform_injectivity_of_complete_metric_extension
           ∀ x ∈ riemannianClosedBallOf P.metric P.basepoint r,
             HasInjRadiusAt { P with metric := g' } x (iota * a) := by
   obtain ⟨iota, hiota, hinj⟩ :=
-    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.local_metric_injectivity
+    Riemannian.local_metric_injectivity
       (I := I) hκ
   refine ⟨iota, hiota, ?_⟩
   intro P g' U hcomplete hU r a R C hr ha hra hac hRU hsame hmono hcurv hvol x hx

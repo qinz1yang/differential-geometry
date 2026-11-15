@@ -116,7 +116,8 @@ theorem WindowedModelWitness.exists_source_curvature_normalized_comparison
     mul_le_mul_of_nonneg_right
       (pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _)) (max_le_max_left _ hsqrt) p)
       W.eps_pos.le
-  let C := (W.parabolicComparison hS hreg c hdc p hp).mono (subset_refl _) le_rfl hloss
+  let C := Geometry.Metric.MetricComparisonOn.mono (W.parabolicComparison hS hreg c hdc p hp)
+    (subset_refl _) le_rfl hloss
   have hcQ : c * S.scalar t x = S.scalar t (W.embedding y) :=
     div_mul_cancel₀ _ W.scalar_pos.ne'
   refine ⟨hQ, ?_⟩

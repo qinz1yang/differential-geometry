@@ -195,7 +195,8 @@ noncomputable def axialReflectionMetricComparison
       (fun y => F (cylinderAxialReflectionIsometry y))
       (cylinderAxialReflectionIsometry ⁻¹' U) times order eps :=
     CG.comp_model_isometry cylinderAxialReflectionIsometry hT hF'
-  exact (ofGeneralMetricComparison CG').mono (fun y hy => hU y hy) le_rfl le_rfl
+  exact Geometry.Metric.MetricComparisonOn.mono (ofGeneralMetricComparison CG')
+    (fun y hy => hU y hy) le_rfl le_rfl
 
 end Reflection
 

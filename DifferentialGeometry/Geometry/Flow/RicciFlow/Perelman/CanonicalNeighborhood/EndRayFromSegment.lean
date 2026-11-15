@@ -16,7 +16,7 @@ variable {W : Type*} [MetricSpace W]
 theorem exists_endRay_of_isometry_Ico {L : ℝ} (hL : 0 < L) {γ : ℝ → W}
     (hγ : Isometry (fun s : Ico 0 L => γ s)) {f : W → ℝ} (hf : Continuous f)
     (hdiv : Tendsto (f ∘ γ) (𝓝[<] L) atTop) :
-    ∃ (E : UniformSpace.Completion W) (a : Geometry.Neck.EndRay E),
+    ∃ (E : UniformSpace.Completion W) (a : Geometry.EndRay E),
       a.length = L ∧ (∀ s, a.point s = γ (L - s)) ∧
       (∀ x : W, (x : UniformSpace.Completion W) ≠ E) := by
   have hcomp : Isometry (fun s : Ico 0 L => (γ s : UniformSpace.Completion W)) :=
@@ -24,7 +24,7 @@ theorem exists_endRay_of_isometry_Ico {L : ℝ} (hL : 0 < L) {γ : ℝ → W}
   obtain ⟨E, ⟨hE, hdist⟩, _⟩ := Isometry.exists_endpoint_Ico (X := UniformSpace.Completion W) (γ := fun s => (γ s : UniformSpace.Completion W)) hL hcomp
   have hmem {s : ℝ} (hs : s ∈ Ioc 0 L) : L - s ∈ Ico 0 L := by
     constructor <;> linarith [hs.1, hs.2]
-  let a : Geometry.Neck.EndRay E :=
+  let a : Geometry.EndRay E :=
     { length := L
       length_pos := hL
       point := fun s => γ (L - s)

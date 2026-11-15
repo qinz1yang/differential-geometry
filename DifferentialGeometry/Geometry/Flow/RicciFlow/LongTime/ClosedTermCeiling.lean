@@ -61,11 +61,11 @@ theorem p6CapCs_spec {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
 
 def p6FineEta (η : ℝ) : ℝ :=
   min (η / 2) (min (neckModelTolerance (η / 2) / 13000)
-    (backgroundJetSmallness ThreeSpace ⌈η⁻¹⌉₊))
+    (Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈η⁻¹⌉₊))
 
 theorem p6FineEta_pos {η : ℝ} (hη : 0 < η) : 0 < p6FineEta η :=
   lt_min (by linarith) (lt_min (div_pos (neckModelTolerance_pos (by linarith)) (by norm_num))
-    (backgroundJetSmallness_pos _ _))
+    (Geometry.Metric.backgroundJetSmallness_pos _ _))
 
 theorem p6FineEta_le (η : ℝ) : p6FineEta η ≤ η / 2 :=
   min_le_left _ _

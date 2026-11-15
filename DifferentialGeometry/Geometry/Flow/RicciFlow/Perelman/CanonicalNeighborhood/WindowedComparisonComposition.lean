@@ -67,14 +67,14 @@ theorem WindowedModelWitness.exists_composed_comparison
       W.model.basepoint (modelRadius delta)))
     {A alpha : ℝ} (hA : 0 < A) (hdepth : A < modelDepth delta)
     {order : ℕ} (horder : order ≤ modelOrder delta)
-    (halpha : 0 < alpha) (hsmall : alpha ≤ backgroundJetSmallness E order)
+    (halpha : 0 < alpha) (hsmall : alpha ≤ Geometry.Metric.backgroundJetSmallness E order)
     (C : MetricComparisonOn L.S.base.metric W.model.S.base.metric Phi U
       (Icc (-A) 0) order alpha)
     {K : Set L.M} (hK : IsCompact K) (hKU : K ⊆ U) :
     Nonempty (MetricComparisonOn L.S.base.metric
       (rescaledMetric S t (S.scalar t x) W.scalar_pos)
       (fun y => W.embedding (Phi y)) K (Icc (-A) 0) order
-      (alpha + backgroundJetConstant E order * ((order : ℝ) + 1) * delta)) := by
+      (alpha + Geometry.Metric.backgroundJetConstant E order * ((order : ℝ) + 1) * delta)) := by
   have htimes : Icc (-A) 0 ⊆ Icc (-modelDepth delta) 0 :=
     Icc_subset_Icc (neg_le_neg hdepth.le) le_rfl
   have hderiv (b : ℕ) {s : ℝ} (hs : s ∈ Icc (-A) 0) (y : W.model.M)

@@ -47,7 +47,7 @@ theorem NormalizedSequence.basepoint_distance_and_compact_ball_on_affine_endRay
     letI : TopologicalSpace.MetrizableSpace Q.M := Manifold.metrizableSpace ThreeSpaceModel Q.M
     letI : T3Space Q.M := inferInstance
     letI : MetricSpace Q.M := Geometry.Riemannian.HopfRinow.riemMetricSpace (I := ThreeSpaceModel)
-    ∀ (E : UniformSpace.Completion Q.M) (ray : Geometry.Neck.EndRay E), ray.length = ell →
+    ∀ (E : UniformSpace.Completion Q.M) (ray : Geometry.EndRay E), ray.length = ell →
       (∀ r : ℝ, r < ell → TendstoUniformlyOn
         (fun i (s : Ico 0 ell) => (F.partialDiffeomorph i).symm
           (gamma i (start i + (length i - start i) * s / ell)))

@@ -117,7 +117,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_of_c
     (hfK : ∀ s, f s ∈ closure ((fun y : W => (y : UniformSpace.Completion W)) '' H.subend 0))
     (hfDist : ∀ s t, dist (f s) (f t) =
       dist (x : UniformSpace.Completion W) H.endpoint * dist s t) :
-    ∃ a : Geometry.Neck.EndRay H.endpoint, a.point a.length = x := by
+    ∃ a : Geometry.EndRay H.endpoint, a.point a.length = x := by
   classical
   let r : ℝ := dist (x : UniformSpace.Completion W) H.endpoint
   have hr : 0 < r := dist_pos.mpr (H.endpoint_missing x)
@@ -147,7 +147,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_of_c
     dsimp only [point]
     rw [dite_eq_left hs]
     exact Classical.choose_spec (hrealized s hs)
-  let a : Geometry.Neck.EndRay H.endpoint := {
+  let a : Geometry.EndRay H.endpoint := {
     length := r
     length_pos := hr
     point := point
@@ -182,7 +182,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_i
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
     ∃ d : ℝ, 0 < d ∧ ∀ x : W,
       dist (x : UniformSpace.Completion W) H.endpoint < d →
-      ∃ a : Geometry.Neck.EndRay H.endpoint, a.point a.length = x := by
+      ∃ a : Geometry.EndRay H.endpoint, a.point a.length = x := by
   obtain ⟨d, hd, hsegment⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_completion_segment g H
   refine ⟨d, hd, ?_⟩
   intro x hx
@@ -190,7 +190,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_i
   exact _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endRay_of_completion_segment g H x f hf0 hf1 hfK hfDist
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_intrinsic_rays (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g) :
-    ∃ i, ∀ x ∈ H.subend i, ∃ a : Geometry.Neck.EndRay H.endpoint, a.point a.length = x := by
+    ∃ i, ∀ x ∈ H.subend i, ∃ a : Geometry.EndRay H.endpoint, a.point a.length = x := by
   obtain ⟨d, hd, hrays⟩ := _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_intrinsic_endRay_near_endpoint g H
   obtain ⟨i, hi⟩ := Geometry.Neck.FiniteHorn.finiteHorn_subend_radial_small g H hd
   exact ⟨i, fun x hx => hrays x (hi x hx)⟩

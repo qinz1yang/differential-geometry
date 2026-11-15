@@ -84,7 +84,7 @@ theorem terminalLimitBallInjectivity_of_curvatureAndNoncollapse
       _ ≤ rho * 1 := mul_le_mul_of_nonneg_left hrhoC hrho_pos.le
       _ = rho := mul_one rho
       _ ≤ 1 := hrho_one
-  obtain ⟨iota, hiota, hinj⟩ := local_metric_injectivity (I := ThreeSpaceModel) hnc.1
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hnc.1
   refine ⟨iota * rho, mul_pos hiota hrho_pos, ?_⟩
   filter_upwards [hnc.2] with i hnc_i
   intro x hx

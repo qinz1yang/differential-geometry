@@ -70,7 +70,7 @@ theorem WindowedModelWitness.metricDistance_bounds_on_model_ball
     have hlo := mul_le_mul_of_nonneg_right hlower hR.le
     have hup := mul_le_mul_of_nonneg_right hupper (by positivity : 0 ≤ 3 * rho)
     nlinarith
-  have hh := crossModel_metricDistance_transfer (W.model.S.base.metric 0)
+  have hh := Geometry.Metric.Comparison.crossModel_metricDistance_transfer (W.model.S.base.metric 0)
     (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) W.embedding W.model.basepoint
     hR W.eps_pos.le W.eps_lt_one hrho hcpt hsource hequiv hroom
   simpa only [rescaledMetric, parabolicTime_zero, metricDistance, edistOf_scale,

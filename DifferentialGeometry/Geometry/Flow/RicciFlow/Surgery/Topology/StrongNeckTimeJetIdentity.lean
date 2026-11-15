@@ -149,7 +149,7 @@ theorem TerminalLimitMetric.strongNeck_comparison_timeJet_eq
     (fun q u => nk.comparison.jet q u z.1 w) F
     (fun q u hu => nk.comparison.jet_succ q u hu z.1 hdomain w) ?_ ?_ q v hv
   · intro b u hu
-    have hB := hasDerivWithinAt_rescaled_time_tower
+    have hB := Perelman.CanonicalNeighborhood.FiniteHorn.hasDerivWithinAt_rescaled_time_tower_parabolicTime
       (fun q u => B q u (N.chart z) slots) t Q
       (fun u hu => (htime u hu).imp_right le_of_lt)
       (fun q u hu => (tensor0SEvalCLM (I := ThreeModel) slots).hasFDerivAt.comp_hasDerivWithinAt

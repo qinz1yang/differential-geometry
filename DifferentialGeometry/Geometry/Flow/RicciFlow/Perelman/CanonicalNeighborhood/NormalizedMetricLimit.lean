@@ -138,7 +138,7 @@ private theorem rescaled_sequence_local_injectivity
       ∀ y ∈ riemannianClosedBallOf ((X.terminalCurvatureRescaledSequence f x hQ).obj i).metric
         (x i) R, HasInjRadiusAt ((X.terminalCurvatureRescaledSequence f x hQ).obj i) y rho := by
   intro R hR
-  obtain ⟨iota, hiota, hinj⟩ := local_metric_injectivity (I := ThreeSpaceModel) hnc.1
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hnc.1
   obtain ⟨C, hC, hbound⟩ := hjets (R + 1) (by linarith)
   let r : ℝ := (C ^ 2 + 1)⁻¹
   have hr : 0 < r := by dsimp only [r]; positivity

@@ -35,9 +35,9 @@ private theorem WindowedModelWitness.round_component_of_round_model
     (R : RoundComponent W.model.S epsR W.model.basepoint 0 univ)
     (order : ℕ) (horderR : order ≤ ⌈epsR⁻¹⌉₊)
     (hepsR : 0 < epsR) (hepsR1 : epsR < 1)
-    (hsmall : epsR ≤ backgroundJetSmallness ThreeSpace order)
+    (hsmall : epsR ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order)
     (horder : order ≤ modelOrder delta)
-    (herror : backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * delta ≤ eps - epsR)
+    (herror : Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * delta ≤ eps - epsR)
     (horder' : ⌈eps⁻¹⌉₊ ≤ order) (hepshalf : eps ≤ 1 / 2)
     (hbuffer : 2 * (Real.pi / Real.sqrt (1 / 6)) + 1 ≤ modelRadius delta) :
     Nonempty (RoundComponent S eps x t (connectedComponent x)) := by
@@ -131,14 +131,14 @@ theorem exists_windowedModelWitness_round_component_of_model_round_component {ep
         RoundComponent W.model.S eta W.model.basepoint 0 univ →
         Nonempty (RoundComponent S eps x t (connectedComponent x)) := by
   let order := ⌈eps⁻¹⌉₊
-  let epsR := min (eps / 2) (backgroundJetSmallness ThreeSpace order)
+  let epsR := min (eps / 2) (Geometry.Metric.backgroundJetSmallness ThreeSpace order)
   let B := 2 * (Real.pi / Real.sqrt (1 / 6)) + 1
-  let K := backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)
-  have hR : 0 < epsR := lt_min (by positivity) (backgroundJetSmallness_pos ThreeSpace order)
+  let K := Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)
+  have hR : 0 < epsR := lt_min (by positivity) (Geometry.Metric.backgroundJetSmallness_pos ThreeSpace order)
   have hReps : epsR ≤ eps / 2 := min_le_left _ _
-  have hRsmall : epsR ≤ backgroundJetSmallness ThreeSpace order := min_le_right _ _
+  have hRsmall : epsR ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order := min_le_right _ _
   have hB : 0 < B := by dsimp [B]; positivity
-  have hK : 0 < K := mul_pos (backgroundJetConstant_pos ThreeSpace order) (by positivity)
+  have hK : 0 < K := mul_pos (Geometry.Metric.backgroundJetConstant_pos ThreeSpace order) (by positivity)
   have hgap : 0 < eps - epsR := by linarith
   refine ⟨epsR, hR, (by linarith), min eps (min ((eps - epsR) / K) (B⁻¹ ^ 2)),
     lt_min heps (lt_min (div_pos hgap hK) (sq_pos_of_pos (inv_pos.mpr hB))), ?_⟩

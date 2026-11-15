@@ -57,7 +57,7 @@ def TruncatedNeck.mono {x : M} (neck : TruncatedNeck S eps depth x t) {eps' : �
   time_domain := neck.time_domain
   comparison := by
     have hle : eps'⁻¹ ≤ eps⁻¹ := inv_anti₀ neck.eps_pos heps
-    exact neck.comparison.mono (prod_mono (subset_refl _)
+    exact Geometry.Metric.MetricComparisonOn.mono neck.comparison (prod_mono (subset_refl _)
       (Ioo_subset_Ioo (neg_le_neg hle) hle)) (Nat.ceil_mono hle) heps
 
 def TruncatedNeck.restrictOpen {U : TopologicalSpace.Opens M}

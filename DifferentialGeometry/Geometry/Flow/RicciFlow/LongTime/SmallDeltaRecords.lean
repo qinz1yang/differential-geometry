@@ -77,7 +77,7 @@ theorem transverse_estimate_of_late_linked_records {P : OrientedThreeStage.{u}} 
     {qc : CutoffParameters} (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F qc)
     (hδq : Tendsto qc.delta atTop (𝓝 0)) (hε : 0 < ε) (hη₁ : 0 < η₁)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
-    (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (hC1f : max C1₁ 9 + Real.sqrt C2₁ ≤ C1f) (hC2f : 1200 * C2₁ ≤ C2f) (hm : m ≤ 1 / 20)
     (hm' : m ≤ 1 / (10 * C1₁ * Real.sqrt C2₁)) (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2) :
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
@@ -229,7 +229,7 @@ theorem stage_late_bound_of_late_linked_records {P : OrientedThreeStage.{u}} {g 
     {qc : CutoffParameters} (hP5L : DifferentialGeometry.RicciFlow.LongTime.LateLinkedRecordsSupply F qc)
     (hδq : Tendsto qc.delta atTop (𝓝 0)) (hε : 0 < ε) (hη₁ : 0 < η₁)
     (hη : 13000 * η₁ ≤ neckModelTolerance (ε / 2))
-    (hsmall : η₁ ≤ backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
+    (hsmall : η₁ ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ε⁻¹⌉₊) (hC1₁ : 1 ≤ C1₁) (hC2₁ : 1 ≤ C2₁)
     (hC1f : max C1₁ 9 + Real.sqrt C2₁ ≤ C1f) (hC2f : 1200 * C2₁ ≤ C2f) (hm : m ≤ 1 / 20)
     (hm' : m ≤ 1 / (10 * C1₁ * Real.sqrt C2₁)) (h1 : 2 * C1f ≤ C1) (h2 : 1000 * C2f ≤ C2)
     (hrerunE8 :

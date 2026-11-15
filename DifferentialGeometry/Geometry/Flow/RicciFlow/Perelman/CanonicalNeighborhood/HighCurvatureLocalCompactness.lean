@@ -42,7 +42,7 @@ theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_closed_ball
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   obtain ⟨kappa, hkappa, hbelow⟩ :=
     spatial_no_local_collapsing (I := ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
-  obtain ⟨iota, hiota, hinj⟩ := local_metric_injectivity (I := ThreeSpaceModel) hkappa
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hkappa
   obtain ⟨C, hC, hbounds⟩ := exists_high_curvature_rescaled_curvature_bounds.{u}
   obtain ⟨Q0, hQ0, hbound⟩ := hbounds M T hT S hS o (R + 1) 0 (by linarith) le_rfl
   let r : ℝ := (C (R + 1) + 1)⁻¹

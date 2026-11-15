@@ -36,7 +36,7 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {W : Type*} [MetricSpace W] {E : UniformSpace.Completion W}
 
-theorem comparisonAngle_le_angle_near_endpoint (a b : Neck.EndRay E) {θ : ℝ}
+theorem comparisonAngle_le_angle_near_endpoint (a b : Geometry.EndRay E) {θ : ℝ}
     (hlimit : ∀ η : ℝ, 0 < η → ∃ d : ℝ, 0 < d ∧ d ≤ min a.length b.length ∧
       ∀ s ∈ Ioc 0 d, ∀ t ∈ Ioc 0 d,
         |comparisonAngle s t (dist (a.point s) (b.point t)) - θ| < η)
@@ -63,7 +63,7 @@ theorem comparisonAngle_le_angle_near_endpoint (a b : Neck.EndRay E) {θ : ℝ}
   have hclose := (abs_lt.mp (hlim q ⟨hq, hqe⟩ q ⟨hq, hqe⟩)).2
   linarith
 
-theorem angle_eq_zero_iff_eventuallyEqual (a b : Neck.EndRay E) {θ : ℝ}
+theorem angle_eq_zero_iff_eventuallyEqual (a b : Geometry.EndRay E) {θ : ℝ}
     (hlimit : ∀ η : ℝ, 0 < η → ∃ d : ℝ, 0 < d ∧ d ≤ min a.length b.length ∧
       ∀ s ∈ Ioc 0 d, ∀ t ∈ Ioc 0 d,
         |comparisonAngle s t (dist (a.point s) (b.point t)) - θ| < η)

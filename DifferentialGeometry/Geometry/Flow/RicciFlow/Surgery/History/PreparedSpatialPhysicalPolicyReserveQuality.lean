@@ -12,7 +12,6 @@ public import DifferentialGeometry.Topology.Sequences.DiagonalSubsequence
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman
 
 set_option autoImplicit false
 noncomputable section

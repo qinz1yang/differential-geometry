@@ -27,7 +27,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
 theorem exists_no_endpoint_shortcut_depth_uniform_in_manifold :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (W : Type u) [MetricSpace W] [ChartedSpace ThreeSpace W]
       [IsManifold ThreeSpaceModel ∞ W], ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Neck.FiniteHorn g),
-      H₀ ≤ H.collarDepth → ∀ a b : Neck.EndRay H.endpoint,
+      H₀ ≤ H.collarDepth → ∀ a b : Geometry.EndRay H.endpoint,
         dist (a.point a.length) (b.point b.length) < a.length + b.length := by
   obtain ⟨D, hD, hshortcuts⟩ := Metric.exists_transverse_shortcuts_uniform_in_manifold.{u}
   refine ⟨4 * (D + 1), by positivity, ?_⟩
@@ -79,7 +79,7 @@ theorem exists_no_endpoint_shortcut_depth_uniform_in_manifold :
 
 theorem exists_no_endpoint_shortcut_depth :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Neck.FiniteHorn g),
-      H₀ ≤ H.collarDepth → ∀ a b : Neck.EndRay H.endpoint,
+      H₀ ≤ H.collarDepth → ∀ a b : Geometry.EndRay H.endpoint,
         dist (a.point a.length) (b.point b.length) < a.length + b.length := by
   obtain ⟨H₀, hH₀, hsave⟩ := exists_no_endpoint_shortcut_depth_uniform_in_manifold
   exact ⟨H₀, hH₀, hsave W⟩

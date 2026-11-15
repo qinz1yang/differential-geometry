@@ -164,7 +164,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimiz
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_deep_minimizers_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    (hsave : ∀ a b : Geometry.Neck.EndRay H.endpoint,
+    (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ i : ℕ, ∃ j : ℕ, closure (H.subend j) ⊆ H.subend i ∧
         ∀ x ∈ H.subend j, ∀ y ∈ H.subend j,

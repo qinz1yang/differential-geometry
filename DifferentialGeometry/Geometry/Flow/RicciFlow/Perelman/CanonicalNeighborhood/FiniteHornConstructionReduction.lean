@@ -71,7 +71,8 @@ theorem FiniteHorn.exists_finiteHorn_neck_precision_eq_of_le {g : SmoothRiemanni
   refine ⟨i, fun x hx => ?_⟩
   obtain ⟨cyl, F, p, hcenter, hcross, hsource, hQ, hcmp⟩ := hi x hx
   obtain ⟨cmp⟩ := hcmp
-  exact ⟨cyl, F, p, hcenter, hcross, hsource, hQ, ⟨cmp.mono (subset_refl _) horder hle⟩⟩
+  exact ⟨cyl, F, p, hcenter, hcross, hsource, hQ,
+    ⟨Geometry.Metric.MetricComparisonOn.mono cmp (subset_refl _) horder hle⟩⟩
 
 omit [SigmaCompactSpace W] in
 theorem exists_finiteHorn_neck_precision_eq_iff_le {g : SmoothRiemannianMetric ThreeSpaceModel W} {alpha : ℝ}
@@ -99,7 +100,7 @@ theorem FiniteHorn.exists_finiteHorn_collar_depth_eq_of_le {g : SmoothRiemannian
   obtain ⟨cyl, F, p, hcenter, hcross, hsource', hQ, hcmp⟩ := hi x hx
   obtain ⟨cmp⟩ := hcmp
   exact ⟨cyl, F, p, hcenter, hcross, Set.Subset.trans hsource hsource', hQ,
-    ⟨cmp.mono hsource le_rfl le_rfl⟩⟩
+    ⟨Geometry.Metric.MetricComparisonOn.mono cmp hsource le_rfl le_rfl⟩⟩
 
 omit [SigmaCompactSpace W] in
 theorem exists_finiteHorn_collar_depth_eq_iff_le {g : SmoothRiemannianMetric ThreeSpaceModel W} {collar : ℝ}

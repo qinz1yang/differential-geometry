@@ -174,7 +174,7 @@ theorem StrongNeck.exists_transport_of_local_comparisons
   let C : MetricComparisonOn nk.cylinder.metric
       (rescaledMetric Sm t₀ (Sm.scalar t₀ p) nk.Q_pos) nk.map
       (W : Set Cylinder) (Set.Icc (-1) 0) ⌈(2 * alpha)⁻¹⌉₊ (neckModelTolerance alpha) :=
-    nk.comparison.mono hsub hord le_rfl
+    Geometry.Metric.MetricComparisonOn.mono nk.comparison hsub hord le_rfl
   have hsmall' : neckModelTolerance alpha ≤
       DifferentialGeometry.Geometry.Metric.backgroundJetSmallness
         (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ := by
@@ -256,8 +256,9 @@ theorem SpatialNeck.exists_transport_of_local_comparisons
   have hord : ⌈(2 * alpha)⁻¹⌉₊ ≤ ⌈(neckModelTolerance alpha)⁻¹⌉₊ :=
     Nat.ceil_mono (inv_anti₀ (neckModelTolerance_pos ha)
       ((neckModelTolerance_le alpha).trans (by linarith)))
-  obtain ⟨T⟩ := DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.nonempty_of_partial_pullback cmp (fun _ => nk.cylinder.metric 0) nk.map
-    U W hU hWU houter chi hchi hsupp hchiW (nk.comparison.mono hsub hord le_rfl)
+  obtain ⟨T⟩ := Geometry.Metric.MetricTransportedErrorTower.nonempty_of_partial_pullback cmp
+    (fun _ => nk.cylinder.metric 0) nk.map U W hU hWU houter chi hchi hsupp hchiW
+    (Geometry.Metric.MetricComparisonOn.mono nk.comparison hsub hord le_rfl)
     horder heps (neckModelTolerance_pos ha) (neckModelTolerance_le_smallness alpha) (by
       intro b s hs z hz v
       have hs0 : s = 0 := hs

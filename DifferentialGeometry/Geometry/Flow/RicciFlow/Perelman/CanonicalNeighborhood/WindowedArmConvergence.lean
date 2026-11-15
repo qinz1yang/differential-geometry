@@ -134,7 +134,7 @@ theorem WindowedModelWitness.tendsto_composed_inverse_arm_distance_sub
       (hcbs.2.2 _ ⟨hbs.1, le_rfl⟩).2.1,
       (hcar.2.2 _ ⟨har.1, le_rfl⟩).2.2.2,
       (hcbs.2.2 _ ⟨hbs.1, le_rfl⟩).2.2.2⟩
-  have he := tendsto_metricDistance_sub_of_comparisons L.S.base.metric g Psi
+  have he := Geometry.Metric.Comparison.tendsto_metricDistance_sub_of_comparisons L.S.base.metric g Psi
     (show (0 : ℝ) ∈ Icc (-1) 0 by norm_num)
     (⟨MetricComplete.complete _ hcomplete⟩ : RiemannianMetricComplete (L.S.base.metric 0))
     (fun eps heps K' hK' => WindowedModelWitness.eventually_composed_comparison hS W hdelta hreg L hcomplete

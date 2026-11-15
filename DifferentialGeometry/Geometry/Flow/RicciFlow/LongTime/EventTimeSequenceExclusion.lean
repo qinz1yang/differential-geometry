@@ -44,7 +44,7 @@ theorem not_good_of_not_fineMargin {H : ObservedHistory.{u}}
       W.capTubeHasNeckChart ηfine ∧ W.HasMargins m) :
     ¬ H.HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ t z := by
   intro hg
-  rcases exists_hasMargins_or_cap_or_wholeComponent hη₁ hηf hC1₁ hC2₁ hm hg.1 with h | ⟨W, hW, hcap⟩
+  rcases Geometry.Neck.exists_hasMargins_or_cap_or_wholeComponent hη₁ hηf hC1₁ hC2₁ hm hg.1 with h | ⟨W, hW, hcap⟩
   · exact hbad h
   · exact hbad (hcw _ _ _ W hW hcap)
 

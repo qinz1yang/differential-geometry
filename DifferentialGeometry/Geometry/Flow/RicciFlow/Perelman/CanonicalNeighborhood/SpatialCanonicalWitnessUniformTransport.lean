@@ -81,7 +81,8 @@ theorem MetricComparisonOn.rmNormSq_image_le_of_mem_opens
     change riemannianEDistOf g₀ y y ≤ ENNReal.ofReal R
     rw [riemannianEDistOf_self]
     exact zero_le
-  exact (C.mono hball le_rfl le_rfl).rmNormSq_image_le_of_rmNormSq_le g₀ hcomplete y hR
+  have C' := Geometry.Metric.MetricComparisonOn.mono C hball le_rfl le_rfl
+  exact C'.rmNormSq_image_le_of_rmNormSq_le g₀ hcomplete y hR
     hdelta0 hdelta hK horder (mem_singleton 0) (hU hy) hyball hrm
 
 theorem SpatialNeck.exists_scale_invariant_transport_tolerance {alpha Lam : ℝ} (ha : 0 < alpha)
@@ -240,7 +241,7 @@ private theorem edist_transfer_of_comparison_two_radius
       mul_le_mul (by linarith) (by linarith) (by linarith) (by linarith)
     have h2 : 9 / 10 * Rb ≤ Real.sqrt (1 - δ) * Rb := mul_le_mul_of_nonneg_right hsm hRb0.le
     linarith
-  exact crossModel_edist_transfer_of_comparison g g' F C x hRb0 hδ0 (by linarith)
+  exact Geometry.Metric.Comparison.crossModel_edist_transfer_of_comparison g g' F C x hRb0 hδ0 (by linarith)
     (by linarith : (0 : ℝ) ≤ 2 * r) hcpt hball (hball.trans hUF) hroom
 
 private theorem one_le_margin_factor {m δ : ℝ} (hm : 0 < m) (hm1 : m ≤ 1 / 2)

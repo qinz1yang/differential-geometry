@@ -53,8 +53,8 @@ theorem closedSlab_eventually_comparison (S : P.ClosedSlab u σ) (k : ℕ) {δ :
           hb t ht x (mem_univ x))
   filter_upwards [hmain] with t ht
   obtain ⟨D⟩ := ht
-  exact ⟨(MetricComparisonOn.ofMapMetricApproximation D {0}).mono subset_rfl le_rfl
-    (min_le_left _ _)⟩
+  exact ⟨Geometry.Metric.MetricComparisonOn.mono (MetricComparisonOn.ofMapMetricApproximation D {0})
+    subset_rfl le_rfl (min_le_left _ _)⟩
 
 theorem mem_terminalRegularOpen (S : P.ClosedSlab u σ) (y : P.Carrier) :
     y ∈ (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen := by

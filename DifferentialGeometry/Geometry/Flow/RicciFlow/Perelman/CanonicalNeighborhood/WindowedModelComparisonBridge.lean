@@ -145,7 +145,7 @@ def modelComparisonRefl (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (
         constructor <;> nlinarith
       close := by
         intro a b hab s hs y hy
-        exact tensor02CovDerivNormWith_zero_le heps.le (g s) a y }
+        exact Geometry.Neck.tensor02CovDerivNormWith_zero_le heps.le (g s) a y }
   exact MetricComparisonOn.toModelComparison (C := C)
     (hext := { pullback_eq_source := by
                  intro s y hy v

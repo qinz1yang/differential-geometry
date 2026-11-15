@@ -188,7 +188,7 @@ theorem standard_injectivity_radius_lower_of_terminal_scalar_bound
       _ = 1 := by norm_num
   have hkappa : 0 < standardParabolicNoncollapseCoeff / 1000000 :=
     div_pos standardParabolicNoncollapseCoeff_pos (by norm_num)
-  obtain ⟨iota, hiota, hinj⟩ := Perelman.CanonicalNeighborhood.FiniteHorn.local_metric_injectivity
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity
     (I := 𝓡 3) hkappa
   refine ⟨iota * rho, mul_pos hiota hrho, ?_⟩
   intro S t ht htaut ht1 p hscalar y hy

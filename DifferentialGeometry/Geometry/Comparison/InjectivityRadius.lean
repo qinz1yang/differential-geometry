@@ -39,7 +39,7 @@ theorem exists_uniform_injectivity_of_metricNoncollapsed
             r ^ 4 * Tensor0SBundle.normSq0S P.metric y 4 (metricRm04At P.metric y) ≤ 1) →
           HasInjRadiusAt P p (iota * r) := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  obtain ⟨iota, hiota, hinj⟩ := local_metric_injectivity (I := ThreeSpaceModel) hkappa
+  obtain ⟨iota, hiota, hinj⟩ := Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hkappa
   refine ⟨iota, hiota, ?_⟩
   intro P scales hcomplete hnc p r hrs hr hcurv
   have hvol := hnc p r hrs hr hcurv

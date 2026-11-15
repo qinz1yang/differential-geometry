@@ -167,7 +167,7 @@ theorem chain12_positive (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 �
 theorem chain13_round (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ}
     (hC₁ : C₁ ≤ p6FineC.{u} Γ.epsilon) (hC₂ : C₂ ≤ p6FineC.{u} Γ.epsilon) :
     0 < p6FineEta Γ.epsilon ∧ p6FineEta Γ.epsilon < Γ.epsilon ∧ Γ.epsilon ≤ 1 / 2 ∧
-      p6FineEta Γ.epsilon ≤ backgroundJetSmallness ThreeSpace ⌈Γ.epsilon⁻¹⌉₊ ∧
+      p6FineEta Γ.epsilon ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈Γ.epsilon⁻¹⌉₊ ∧
       2 * C₁ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
       1000 * C₂ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ := by
   have hε := epsilon_mem Γ
@@ -248,7 +248,7 @@ theorem fineGood_neck (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ}
         W.capTubeHasNeckChart (p6FineEta Γ.epsilon) ∧
           ((∃ c d, W.alternative = .cap c d) ∨ W.domain.carrier = connectedComponent x) := by
   have h8 := chain08_neck.{u} Γ hC₁ hC₂
-  exact exists_hasMargins_or_cap_or_wholeComponent h8.1 (chain09_capPrecision Γ).2 h8.2.1
+  exact Geometry.Neck.exists_hasMargins_or_cap_or_wholeComponent h8.1 (chain09_capPrecision Γ).2 h8.2.1
     h8.2.2.1 h8.2.2.2 hgood
 
 theorem fineMarginGood_cap (Γ : ClosedBirthConstants) {C₁ C₂ : ℝ} (h1 : 1 ≤ C₁)
@@ -347,7 +347,7 @@ theorem frequently_neckFree (Γ : ClosedBirthConstants) {E : Topology.MetricCutC
   have h4 := chain04_etaFine Γ
   have h5 := chain05_recover.{u} Γ
   exact ⟨D, (MetricCutCapEvent.frequently_not_fineMargin (ηfine := p6EtaN Γ) D h4.1
-    h5.1 h5.2 hnot).mono fun n hn W => neck_free_of_not_fineMarginGood h8.1 h4.2.2
+    h5.1 h5.2 hnot).mono fun n hn W => Geometry.Neck.neck_free_of_not_fineMarginGood h8.1 h4.2.2
     h8.2.1 h8.2.2.1 h8.2.2.2 hn W⟩
 
 theorem frequently_not_wholeComponent (Γ : ClosedBirthConstants)

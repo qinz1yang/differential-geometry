@@ -153,7 +153,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.auxiliary_sectional
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_compact_complete_metric_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    (hsave : ∀ a b : Geometry.Neck.EndRay H.endpoint,
+    (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
     ∀ outer : ℕ, ∃ inner : ℕ,
         closure (H.subend inner) ⊆ H.subend outer ∧

@@ -246,7 +246,8 @@ theorem eventually_rescaled_inverse_metricComparisonOn_on_compact
   let _ : T2Space (X.obj (subseq k)).M := (X.obj (subseq k)).t2
   let _ : SigmaCompactSpace (X.obj (subseq k)).M := (X.obj (subseq k)).sigmaCompact
   obtain ⟨Ck⟩ := hk.2
-  exact ⟨(Ck.rescaleStatic (t := 0) (by simp) hdelta.le (c k) (d k) hck hdk times).mono
+  exact ⟨Geometry.Metric.MetricComparisonOn.mono
+    (Ck.rescaleStatic (t := 0) (by simp) hdelta.le (c k) (d k) hck hdk times)
     subset_rfl le_rfl herror.le⟩
 
 end DifferentialGeometry.CheegerGromovCompactness

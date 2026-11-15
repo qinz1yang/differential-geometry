@@ -23,7 +23,8 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometric_on_compact_ball)
 open KappaSolutions
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison mfderiv_restrict_open_apply scaleMetric_restrictOpen_eq)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison)
+open DifferentialGeometry (mfderiv_restrict_open scaleMetric_restrictOpen)
 
 universe u
 
@@ -187,8 +188,9 @@ theorem eventually_exists_canonicalWitness_survivor_of_normalized_local_flow_lim
     have hfun : φ k (m i) (hNk i) = fun z : V k => E i z := funext fun z => (hEφ i z).symm
     change (localPullMetric (h k (f (m i)) s) (φ k (m i) (hNk i)) (hφ k (m i) (hNk i))).inner
       x v w = _
-    rw [localPullMetric_inner, hfun, mfderiv_restrict_open_apply _ _ (hsrcE i),
-      mfderiv_restrict_open_apply _ _ (hsrcE i)]
+    rw [localPullMetric_inner, hfun]
+    simp only [DifferentialGeometry.mfderiv_restrict_open]
+    rfl
   have hconvW : ∀ K : Set (V k), IsCompact K → ∀ r : ℕ, ∀ e : ℝ, 0 < e →
       ∃ N' : ℕ, ∀ i ≥ N', ∀ s ∈ Icc (-T) 0,
         metricDerivNormSupOn K r ((Sw i).base.metric s)

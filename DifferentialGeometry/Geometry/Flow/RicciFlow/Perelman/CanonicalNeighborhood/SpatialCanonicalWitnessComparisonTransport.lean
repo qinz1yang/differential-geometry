@@ -54,14 +54,15 @@ theorem SpatialNeck.exists_transport_tolerance_of_metricComparisonOn {alpha : �
   set eta := min (q / 2) (q * target / (2 * (n + 1)))
   have heta : 0 < eta := lt_min (by positivity) (by positivity)
   obtain ⟨delta₁, hdelta₁, hscalar⟩ :=
-    exists_tolerance_abs_metricScalarAt_sub_lt (fun _ => g) 0 p heta
+    Geometry.Metric.Comparison.exists_tolerance_abs_metricScalarAt_sub_lt (fun _ => g) 0 p heta
   have hd₂ : 0 < target / (4 * q * B) := by positivity
   refine ⟨min delta₁ (target / (4 * q * B)), lt_min hdelta₁ hd₂, ?_⟩
   intro N _ _ _ _ _ g' F hUF C
   have hp : p ∈ U := by
     have h0 := hout (nk.center, 0) ⟨trivial, neg_neg_of_pos (inv_pos.mpr ha), inv_pos.mpr ha⟩
     rwa [nk.center_eq] at h0
-  have hclose := hscalar N (C.mono (subset_refl _) le_rfl (min_le_left _ _)) U hUF
+  have hclose := hscalar N
+    (Geometry.Metric.MetricComparisonOn.mono C (subset_refl _) le_rfl (min_le_left _ _)) U hUF
     (subset_refl _) rfl (two_le_ceil_inv_two_mul ha hsmall) hp
   set c := metricScalarAt g' (F p)
   change |c - q| < eta at hclose
@@ -119,7 +120,7 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
     ((L.chain.necks i).mono heps hmodel).exists_transport_tolerance_of_metricComparisonOn
       ha hsmall U (hout i)
   choose delta hdelta htr using htr
-  obtain ⟨deltaD, hdeltaD, hdepth⟩ := exists_tolerance_depth_image_of_metricComparisonOn
+  obtain ⟨deltaD, hdeltaD, hdepth⟩ := Geometry.Metric.Comparison.exists_tolerance_depth_image_of_metricComparisonOn
     (fun _ => g) 0 x hmargin hQ hrho hroom hcpt htube hdeep
   have hne : (Finset.univ : Finset (Fin L.chain.count)).Nonempty :=
     ⟨⟨0, L.chain.count_pos⟩, Finset.mem_univ _⟩
@@ -129,7 +130,7 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
   intro N _ _ _ _ _ g' F hUF C
   have hneck : ∀ i, ∃ nk' : SpatialNeck g' (2 * alpha) (F (L.chain.centers i)),
       nk'.map = (L.chain.necks i).map.trans F := fun i =>
-    htr i N g' F hUF (C.mono (subset_refl _) le_rfl
+    htr i N g' F hUF (Geometry.Metric.MetricComparisonOn.mono C (subset_refl _) le_rfl
       ((min_le_left _ _).trans (Finset.inf'_le _ (Finset.mem_univ i))))
   choose necks hmap using hneck
   have htubeF : L.tube ⊆ F.source :=
@@ -139,7 +140,8 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
     L.pushforward_tubeMap F (hWU.trans hUF) hWc chain,
     L.pushforward_tube F (hWU.trans hUF) hWc chain, ?_⟩
   have hd := hdepth N (g := fun _ => g') (F := F) (U := U) (times := {0})
-    (order := ⌈(2 * alpha)⁻¹⌉₊) (C.mono (subset_refl _) le_rfl (min_le_right _ _)) hball hUF
+    (order := ⌈(2 * alpha)⁻¹⌉₊)
+    (Geometry.Metric.MetricComparisonOn.mono C (subset_refl _) le_rfl (min_le_right _ _)) hball hUF
     (mem_singleton 0) (two_le_ceil_inv_two_mul ha hsmall)
   rw [L.pushforward_tube F (hWU.trans hUF) hWc chain]
   exact hd

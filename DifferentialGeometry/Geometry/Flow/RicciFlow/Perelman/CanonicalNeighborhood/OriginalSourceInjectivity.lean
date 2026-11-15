@@ -70,7 +70,7 @@ theorem RealizedFiniteHorn.exists_original_source_curvature_derivative_bounds_an
   obtain ⟨B, hB, hsolutions'⟩ := hsolutions eps heps (hepsStar'.trans (min_le_left _ _)) sigma
     hsigma Phi hPhi
   obtain ⟨kappa', hkappa', hncX⟩ := hncAll Phi hPhi
-  obtain ⟨iota, hiota, hinj⟩ := local_metric_injectivity (I := ThreeSpaceModel) hkappa'
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := ThreeSpaceModel) hkappa'
   let K : ℝ := C * (3 + 13 * Phi 1)
   have hK : 0 < K := mul_pos hC (by linarith [hPhi.pos 1])
   let r : ℝ := c / Real.sqrt 3

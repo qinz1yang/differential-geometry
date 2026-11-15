@@ -26,7 +26,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 theorem RealizedFiniteHorn.exists_original_source_forward_inverse_capture
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (H : RealizedFiniteHorn X.toFlowSequence)
-    (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ)
+    (ray : Geometry.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ)
     (j psi nseq : ℕ → ℕ) (hpsi : StrictMono psi)
     (hQ : ∀ n, 0 < metricScalarAt H.metric (ray.point (d (N + n))))
     {R : ℝ} (hR : 0 < R)
@@ -174,7 +174,7 @@ theorem RealizedFiniteHorn.range_mem_nhds_of_marked_original_source_inverse_fami
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (H : RealizedFiniteHorn X.toFlowSequence)
     (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn) [CompactSpace (UniformSpace.Completion angles.quotient)]
-    (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ)
+    (ray : Geometry.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ)
     (C : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles ray d)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length)
     (j psi nseq : ℕ → ℕ) (hpsi : StrictMono psi) (hnseq : StrictMono nseq)
@@ -253,7 +253,7 @@ theorem RealizedFiniteHorn.range_mem_nhds_of_marked_original_source_inverse_fami
       exact add_le_add (show (k : ℝ) ≤ (psi (nseq k) : ℝ) from Nat.cast_le.mpr hik)
         (le_rfl : (2 : ℝ) ≤ 2)
     exact ⟨pair.1, pair.2.map (fun cmp =>
-      cmp.mono (subset_refl _) (Nat.zero_le _) heps)⟩
+      Geometry.Metric.MetricComparisonOn.mono cmp (subset_refl _) (Nat.zero_le _) heps)⟩
   obtain ⟨delta, hdelta, _, honto⟩ := Cs.exists_capture_radius_subset_range ha hlambda ha1 h1b hR
     (fun k => hd (N + nseq k)) (fun k => hQ (nseq k)) hscale target
     (fun k => H.maps (j (psi (nseq k)))) hcompare g V q rK f herror D hD hoD
@@ -269,7 +269,7 @@ theorem RealizedFiniteHorn.range_mem_nhds_of_marked_original_source_inverse_fami
   have hdiagonal' (i n : ℕ) (hni : n ≤ i) :=
     let pair := hdiagonal i n hni
     And.intro ((hsub n).trans pair.1)
-      (pair.2.map (fun cmp => cmp.mono (hsub n) le_rfl le_rfl))
+      (pair.2.map (fun cmp => Geometry.Metric.MetricComparisonOn.mono cmp (hsub n) le_rfl le_rfl))
   obtain ⟨r0, hr0, _, _, hforward⟩ := H.exists_original_source_forward_inverse_capture X ray d N
     j psi nseq hpsi hQ hR' hcompact' hdiagonal' g V U hVU q hq f G hG hsource hmetric hbase
   let r := min r0 rK
@@ -333,7 +333,7 @@ theorem RealizedFiniteHorn.exists_marked_original_source_local_cone_embedding
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (H : RealizedFiniteHorn X.toFlowSequence)
     (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn) [CompactSpace (UniformSpace.Completion angles.quotient)]
-    (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ)
+    (ray : Geometry.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ)
     (C : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles ray d)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length)
     (j psi nseq : ℕ → ℕ) (hpsi : StrictMono psi) (hnseq : StrictMono nseq)
@@ -403,7 +403,8 @@ theorem RealizedFiniteHorn.exists_marked_original_source_local_cone_embedding
     apply Eventually.of_forall
     intro k
     obtain ⟨hsrc, ⟨cmp⟩⟩ := hdiagonal (psi (nseq k)) (nseq k) (hpsi.id_le _)
-    refine ⟨hcompact (nseq k), hsrc, ⟨cmp.mono (subset_refl _) (Nat.zero_le _) ?_⟩⟩
+    refine ⟨hcompact (nseq k), hsrc,
+      ⟨Geometry.Metric.MetricComparisonOn.mono cmp (subset_refl _) (Nat.zero_le _) ?_⟩⟩
     apply one_div_le_one_div_of_le (by positivity)
     have hik : k ≤ psi (nseq k) := (hnseq.id_le k).trans (hpsi.id_le _)
     exact_mod_cast Nat.add_le_add_right hik 2

@@ -98,7 +98,7 @@ theorem BlowupLimit.eventually_deep_image
     exact hh
   intro y hy
   obtain ⟨z, hz, rfl⟩ := hy
-  have hd := (crossModel_metricDistance_transfer g gi (L.map i) p hR
+  have hd := (Geometry.Metric.Comparison.crossModel_metricDistance_transfer g gi (L.map i) p hR
     (by norm_num) (by norm_num) hrho.le hc hsource hequiv hroom p hp z (hKrho hz)).1
   have hdpos : 0 ≤ metricDistance g p z := ENNReal.toReal_nonneg
   have htwo : 2 * H ≤ metricDistance g p z := hdeep z hz

@@ -76,17 +76,17 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.subendRadialNesting_of_inner_s
     fun x hx => lt_of_le_of_lt (hsharp j hx) hhi⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialLevelInner_raySubendScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    (ray : Geometry.Neck.EndRay H.endpoint) : SubendRadialLevelInner g H (raySubendScale g H ray) :=
+    (ray : Geometry.EndRay H.endpoint) : SubendRadialLevelInner g H (raySubendScale g H ray) :=
   ⟨fun i => raySubendScale_pos g H ray i,
     fun i _ hx => mem_subend_of_lt_raySubendScale g H ray i hx⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.raySubendScale_mem_Ioc (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    (ray : Geometry.Neck.EndRay H.endpoint) (i : ℕ) :
+    (ray : Geometry.EndRay H.endpoint) (i : ℕ) :
     raySubendScale g H ray i ∈ Set.Ioc 0 ray.length :=
   ⟨raySubendScale_pos g H ray i, raySubendScale_le_length g H ray i⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.antitone_raySubendScale (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    (ray : Geometry.Neck.EndRay H.endpoint) : Antitone (fun i => raySubendScale g H ray i) := by
+    (ray : Geometry.EndRay H.endpoint) : Antitone (fun i => raySubendScale g H ray i) := by
   intro i j hij
   refine csSup_le (raySubendScale_set_nonempty g H ray j) (fun R hR => ?_)
   have hmono : H.subend j ⊆ H.subend i := antitone_nat_of_succ_le H.nested hij
@@ -94,7 +94,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.antitone_raySubendS
     ⟨hR.1, fun x hx => hmono (hR.2 x hx)⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.radialLevelDensity_raySubendScale_of_ratio_tendsto_one {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    {H : Geometry.Neck.FiniteHorn g} {ray : Geometry.Neck.EndRay H.endpoint}
+    {H : Geometry.Neck.FiniteHorn g} {ray : Geometry.EndRay H.endpoint}
     (hratio : Filter.Tendsto (fun j : ℕ =>
       raySubendScale g H ray j / raySubendScale g H ray (j + 1)) Filter.atTop (nhds 1)) :
     RadialLevelDensity (raySubendScale g H ray) :=
@@ -103,7 +103,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.radialLevelDensity_raySubendSc
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.rayLength_le_of_subendRadialLevelSharpness {g : SmoothRiemannianMetric ThreeSpaceModel W}
     {H : Geometry.Neck.FiniteHorn g} {rho : ℕ → ℝ} (h : SubendRadialLevelSharpness g H rho) :
-    ∀ i, ∀ a : Geometry.Neck.EndRay H.endpoint, a.point a.length ∈ H.subend i → a.length ≤ rho i := by
+    ∀ i, ∀ a : Geometry.EndRay H.endpoint, a.point a.length ∈ H.subend i → a.length ≤ rho i := by
   intro i a ha
   have hthis : dist (a.point a.length : UniformSpace.Completion W) H.endpoint ≤ rho i := h i ha
   rwa [a.radial a.length ⟨a.length_pos, le_rfl⟩] at hthis
@@ -111,8 +111,8 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.rayLength_le_of_subendRadialLe
 theorem _root_.DifferentialGeometry.Geometry.Neck.subendRadialLevelSharpness_of_forall_rayLength_le {g : SmoothRiemannianMetric ThreeSpaceModel W}
     {H : Geometry.Neck.FiniteHorn g} {rho : ℕ → ℝ} {i₀ : ℕ}
     (hrays : ∀ i, i₀ ≤ i → ∀ x ∈ H.subend i,
-      ∃ a : Geometry.Neck.EndRay H.endpoint, a.point a.length = x)
-    (hlen : ∀ i, i₀ ≤ i → ∀ a : Geometry.Neck.EndRay H.endpoint, a.point a.length ∈ H.subend i →
+      ∃ a : Geometry.EndRay H.endpoint, a.point a.length = x)
+    (hlen : ∀ i, i₀ ≤ i → ∀ a : Geometry.EndRay H.endpoint, a.point a.length ∈ H.subend i →
       a.length ≤ rho i) :
     ∀ i, i₀ ≤ i → H.subend i ⊆
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint ≤ rho i} := by
@@ -127,11 +127,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.subendRadialLevelSharpness_of_
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.exists_hrays_of_endGeometry {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
     (endData : Geometry.Neck.FiniteHorn.EndGeometry H) :
     ∃ i₀, ∀ i, i₀ ≤ i → ∀ x ∈ H.subend i,
-      ∃ a : Geometry.Neck.EndRay H.endpoint, a.point a.length = x := by
+      ∃ a : Geometry.EndRay H.endpoint, a.point a.length = x := by
   obtain ⟨i₀, hi₀⟩ := endData.rays
   exact ⟨i₀, fun i hi x hx => hi₀ x (antitone_nat_of_succ_le H.nested hi hx)⟩
 
-private def _root_.DifferentialGeometry.Geometry.Neck.endRayToRay {E : UniformSpace.Completion W} (a : Geometry.Neck.EndRay E) :
+private def _root_.DifferentialGeometry.Geometry.Neck.endRayToRay {E : UniformSpace.Completion W} (a : Geometry.EndRay E) :
     DifferentialGeometry.Topology.Ray E where
   length := a.length
   length_pos := a.length_pos
@@ -140,7 +140,7 @@ private def _root_.DifferentialGeometry.Geometry.Neck.endRayToRay {E : UniformSp
 
 omit [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W] in
 private theorem _root_.DifferentialGeometry.Geometry.Neck.length_eq_of_ray_point_eq_endRay {E : UniformSpace.Completion W}
-    {a : DifferentialGeometry.Topology.Ray E} {b : Geometry.Neck.EndRay E}
+    {a : DifferentialGeometry.Topology.Ray E} {b : Geometry.EndRay E}
     (h : a.point a.length = (b.point b.length : UniformSpace.Completion W)) :
     a.length = b.length := by
   have ha := a.radial a.length ⟨a.length_pos, le_rfl⟩
@@ -150,9 +150,9 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.length_eq_of_ray_point
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.subend_subset_closedBall_iff_forall_rayLength_le {g : SmoothRiemannianMetric ThreeSpaceModel W}
     {H : Geometry.Neck.FiniteHorn g} {i : ℕ} {r : ℝ}
-    (hrays : ∀ x ∈ H.subend i, ∃ a : Geometry.Neck.EndRay H.endpoint, a.point a.length = x) :
+    (hrays : ∀ x ∈ H.subend i, ∃ a : Geometry.EndRay H.endpoint, a.point a.length = x) :
     H.subend i ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint ≤ r} ↔
-      ∀ a : Geometry.Neck.EndRay H.endpoint, a.point a.length ∈ H.subend i → a.length ≤ r := by
+      ∀ a : Geometry.EndRay H.endpoint, a.point a.length ∈ H.subend i → a.length ≤ r := by
   have hrays' : ∀ y ∈ (fun x : W => (x : UniformSpace.Completion W)) '' H.subend i,
       ∃ a : DifferentialGeometry.Topology.Ray H.endpoint, a.point a.length = y := by
     rintro y ⟨x, hx, rfl⟩
@@ -187,7 +187,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.subend_subset_closedBall_iff_f
 
 variable [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_inner_sharpness_density {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (rho : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (rho : ℕ → ℝ)
     (hd : ∀ i, rho i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto rho Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (rho i)) * rho i ^ 2)
@@ -199,7 +199,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barrier
 
 variable [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_raySubendScale_sharpness_density
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (raySubendScale g H ray i)) *
       raySubendScale g H ray i ^ 2) Filter.atTop Filter.atTop)
     (hsharp : SubendRadialLevelSharpness g H (raySubendScale g H ray))
@@ -211,7 +211,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barrier
 
 variable [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_raySubendScale_sharpness_ratio
-    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint)
+    {g : SmoothRiemannianMetric ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint)
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (raySubendScale g H ray i)) *
       raySubendScale g H ray i ^ 2) Filter.atTop Filter.atTop)
     (hsharp : SubendRadialLevelSharpness g H (raySubendScale g H ray))

@@ -25,7 +25,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem RealizedFiniteHorn.exists_original_source_rescaled_ball_capture
     {X : FlowSequence.{u}} (H : RealizedFiniteHorn X) (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn)
-    (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ)
+    (ray : Geometry.EndRay H.horn.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length) (hzero : Tendsto d atTop (𝓝 0))
     (C : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles ray d) :
     ∃ R : ℝ, 0 < R ∧ ∀ᶠ i in atTop,
@@ -156,7 +156,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem RealizedFiniteHorn.exists_original_source_rescaled_diagonal
     {X : FlowSequence.{u}} (H : RealizedFiniteHorn X) (angles : Geometry.Neck.FiniteHorn.EndAngles H.horn)
-    (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ)
+    (ray : Geometry.EndRay H.horn.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Ioc 0 ray.length) (hzero : Tendsto d atTop (𝓝 0))
     (C : Geometry.Neck.FiniteHorn.AnnularConvergence H.horn angles ray d) (lowerIndex : ℕ → ℕ) :
     ∃ N : ℕ, ∃ R : ℝ, ∃ j : ℕ → ℕ, 0 < R ∧ StrictMono j ∧
@@ -260,7 +260,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.charted RealizedFiniteHorn.smooth RealizedFiniteHorn.sigmaCompact
 
 variable {X : FlowSequence.{u}} (H : RealizedFiniteHorn X)
-  (ray : Geometry.Neck.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ) (j : ℕ → ℕ)
+  (ray : Geometry.EndRay H.horn.endpoint) (d : ℕ → ℝ) (N : ℕ) (j : ℕ → ℕ)
   (hQ : ∀ i, 0 < metricScalarAt H.metric (ray.point (d (N + i))))
 
 def RealizedFiniteHorn.rescaledSourceSeq : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel where

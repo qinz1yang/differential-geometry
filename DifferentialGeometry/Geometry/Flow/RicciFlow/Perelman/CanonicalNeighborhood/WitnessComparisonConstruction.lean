@@ -56,7 +56,7 @@ def metricComparisonOnOfGenuineTimeTowers
     exact (hd.derivWithin (hJ s hs)).symm
   equivalence := by
     intro s hs y hy v
-    apply quadratic_comparison_of_error_norm (h s) (A 0 s) (A 0 s - B 0 s) y ?_
+    apply Geometry.Metric.quadratic_comparison_of_error_norm (h s) (A 0 s) (A 0 s - B 0 s) y ?_
       (hbound 0 0 (by simp) s hs y hy) v
     intro w
     change A 0 s y w - B 0 s y w = _

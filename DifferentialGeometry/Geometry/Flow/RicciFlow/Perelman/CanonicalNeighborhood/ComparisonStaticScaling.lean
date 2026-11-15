@@ -116,7 +116,7 @@ def MetricComparisonOn.rescaleStatic
     simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte]
     simp
   · intro s hs y hy v
-    exact quadratic_comparison_of_error_norm (scaleMetric c hc h) (d • C.pullback t)
+    exact Geometry.Metric.quadratic_comparison_of_error_norm (scaleMetric c hc h) (d • C.pullback t)
       A y (hzero y) (hclose 0 (Nat.zero_le order) y hy) v
   · intro a b hab s hs y hy
     split_ifs with hb

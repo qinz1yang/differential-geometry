@@ -33,7 +33,7 @@ theorem exists_compact_spatial_poincareStandard_tolerance :
             frontier K.carrier = range (fun q : Sphere 2 => nk.map (q, a)) ∧
             riemannianBallOf g x (1000 / Real.sqrt (metricScalarAt g x)) ⊆ interior K.carrier) →
         isPoincareStandard M.Carrier := by
-  obtain ⟨eta₀, hη₀, hcover⟩ := exists_compact_spatial_neck_cap_cover_alternatives_tolerance.{u}
+  obtain ⟨eta₀, hη₀, hcover⟩ := Geometry.Neck.exists_compact_spatial_neck_cap_cover_alternatives_tolerance.{u}
   obtain ⟨eta₁, hη₁, hneck⟩ := exists_spatial_neck_standard_factor_tolerance.{u}
   refine ⟨min eta₀ eta₁, lt_min hη₀ hη₁, ?_⟩
   intro eps heps M g hmodels

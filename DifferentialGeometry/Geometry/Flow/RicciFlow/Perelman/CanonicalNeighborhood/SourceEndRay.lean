@@ -53,7 +53,7 @@ theorem exists_endRay_subseq_of_source_scalar_convergence
               (∀ s ∈ Ico 0 ell, Tendsto
                 (fun i => metricDistance ((X.term i).S.base.metric 0) (y i s) (points i))
                 atTop (𝓝 (ell - s))) →
-              ∃ (phi : ℕ → ℕ) (E : UniformSpace.Completion W) (a : Geometry.Neck.EndRay E),
+              ∃ (phi : ℕ → ℕ) (E : UniformSpace.Completion W) (a : Geometry.EndRay E),
                 StrictMono phi ∧ a.length = ell ∧
                 (∀ r : ℝ, r < ell → TendstoUniformlyOn
                   (fun i (s : Ico 0 ell) => beta (phi i) s)

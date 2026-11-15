@@ -20,7 +20,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W]
 
 theorem finite_horn_two_scale_lower_bound {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Tendsto d atTop (nhds 0)) :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ i in atTop,
@@ -36,7 +36,7 @@ theorem finite_horn_two_scale_lower_bound {g : SmoothRiemannianMetric ThreeSpace
   simpa only [ray.radial (d i) (hd i)] using hlower (ray.point (d i)) hmem
 
 theorem finite_horn_two_scale_comparison_of_upper_bound {g : SmoothRiemannianMetric ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.Neck.EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Tendsto d atTop (nhds 0))
     (hupper : ∃ C : ℝ, 0 < C ∧ ∀ᶠ i in atTop,

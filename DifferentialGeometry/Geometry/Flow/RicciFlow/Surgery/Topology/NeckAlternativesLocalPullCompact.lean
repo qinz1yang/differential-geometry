@@ -60,7 +60,7 @@ theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitnes
       g.inner (Φ y) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y v) (mfderiv ThreeSpaceModel ThreeSpaceModel Φ y w) = gp.inner y v w := by
     intro y _ v w
     rw [hgp, localPullMetric_inner, hΦf]
-  have hisoS := isometryOn_symm_of_isometryOn Φ hiso
+  have hisoS := Metric.isometryOn_symm_of_isometryOn Φ hiso
   have hleft : ∀ y : N, (Φ.symm : M → N) (f y) = y := fun y => by
     rw [← hΦf]
     exact Φ.left_inv' (by rw [hsrc]; exact mem_univ y)

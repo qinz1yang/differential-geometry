@@ -23,7 +23,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
 omit [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W] in
-theorem endComparisonAngle_eq_comparisonAngle {E : UniformSpace.Completion W} (a b : Geometry.Neck.EndRay E)
+theorem endComparisonAngle_eq_comparisonAngle {E : UniformSpace.Completion W} (a b : Geometry.EndRay E)
     (s t : ℝ) :
     Geometry.Neck.endComparisonAngle a b s t = comparisonAngle s t (dist (a.point s) (b.point t)) :=
   rfl
@@ -39,10 +39,10 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endComparis
       ∀ a1 a2 b1 b2 : ℝ, 0 < a1 → a1 ≤ a2 → a2 ≤ L 0 → 0 < b1 → b1 ≤ b2 → b2 ≤ L 1 →
         comparisonAngle a2 b2 (dist (arm 0 a2) (arm 1 b2)) ≤
           comparisonAngle a1 b1 (dist (arm 0 a1) (arm 1 b1)))
-    (hrx : ∀ a b : Geometry.Neck.EndRay H.endpoint, ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →
+    (hrx : ∀ a b : Geometry.EndRay H.endpoint, ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →
       (∀ k, lo k ≤ hi k) → hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
       ∃ A : Geometry.Neck.FiniteHorn.RayApproximation H a b lo hi, A.connectorIndex = inner)
-    (a b : Geometry.Neck.EndRay H.endpoint) {s₁ s₂ t₁ t₂ : ℝ}
+    (a b : Geometry.EndRay H.endpoint) {s₁ s₂ t₁ t₂ : ℝ}
     (hs₁ : 0 < s₁) (hs₁₂ : s₁ ≤ s₂) (hs₂ : s₂ ≤ min a.length d)
     (ht₁ : 0 < t₁) (ht₁₂ : t₁ ≤ t₂) (ht₂ : t₂ ≤ min b.length d) :
     Geometry.Neck.endComparisonAngle a b s₂ t₂ ≤ Geometry.Neck.endComparisonAngle a b s₁ t₁ := by
@@ -170,7 +170,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endComparis
 
 theorem finite_horn_end_angle_monotone :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g),
-      H₀ ≤ H.collarDepth → ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.Neck.EndRay H.endpoint,
+      H₀ ≤ H.collarDepth → ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
         CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
           (radialComparisonAngle (endRayFamily H.endpoint) a b) := by
   obtain ⟨H₁, hH₁, hcmp⟩ := Geometry.Comparison.exists_finiteHorn_arm_comparison_depth (W := W)
@@ -179,7 +179,7 @@ theorem finite_horn_end_angle_monotone :
   intro g H hdepth
   obtain ⟨inner, hinner⟩ := hcmp g H ((le_max_left H₁ H₂).trans hdepth)
   obtain ⟨d, hd, hlocal⟩ := happ g H ((le_max_right H₁ H₂).trans hdepth) inner
-  have hfull : ∀ a b : Geometry.Neck.EndRay H.endpoint,
+  have hfull : ∀ a b : Geometry.EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (min a.length d) (min b.length d) (Geometry.Neck.endComparisonAngle a b) := by
     intro a b
     constructor
@@ -207,15 +207,15 @@ theorem finite_horn_end_angle_of_depth :
 omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_end_angle_monotone_of_endRay_dist_lt_sum
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    (hsave : ∀ a b : Geometry.Neck.EndRay H.endpoint,
+    (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
-    ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.Neck.EndRay H.endpoint,
+    ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (endRayLength H.endpoint d a) (endRayLength H.endpoint d b)
         (radialComparisonAngle (endRayFamily H.endpoint) a b) := by
   obtain ⟨inner, hcmp⟩ := Geometry.Neck.FiniteHorn.finiteHorn_arm_comparison_of_endRay_dist_lt_sum g H hsave
   obtain ⟨d, hd, hlocal⟩ :=
     Geometry.Neck.FiniteHorn.finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum g H hsave inner
-  have hfull : ∀ a b : Geometry.Neck.EndRay H.endpoint,
+  have hfull : ∀ a b : Geometry.EndRay H.endpoint,
       CoordinatewiseNonincreasingOn (min a.length d) (min b.length d) (Geometry.Neck.endComparisonAngle a b) := by
     intro a b
     constructor

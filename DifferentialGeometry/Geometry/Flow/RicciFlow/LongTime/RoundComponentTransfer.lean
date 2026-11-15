@@ -56,9 +56,9 @@ def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric ThreeSpace
     (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L P ∞) (hsrc : G.source = univ) {order : ℕ} {alpha : ℝ}
     (c₁ : MetricComparisonOn h k G univ {0} order alpha) (hV : ∀ y, G y ∈ V)
     (horder : order ≤ order') (heps : 0 ≤ eps) (halpha : 0 < alpha)
-    (halpha' : alpha ≤ backgroundJetSmallness ThreeSpace order) :
-    TransportedErrorTower c h G univ {0} order
-      (backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)) := by
+    (halpha' : alpha ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order) :
+    Geometry.Metric.MetricTransportedErrorTower c h G univ {0} order
+      (Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1)) := by
   have hKG : (univ : Set L) ⊆ G.source := hsrc ▸ subset_rfl
   choose B hB using fun (b : ℕ) (s : ℝ) =>
     exists_tensor0SField_eq_partialPullback G isCompact_univ hKG (c.jet b s)
@@ -76,7 +76,7 @@ def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric ThreeSpace
       close := by
         intro a b hab s hs y _
         have hale : a ≤ order := by omega
-        have hbound := Geometry.Metric.Comparison.tensor02CovDerivNormWith_le_of_partial_pullback_comparison G
+        have hbound := Geometry.Metric.tensor02CovDerivNormWith_le_of_partial_pullback_comparison G
           ⟨univ, isOpen_univ⟩ hKG c₁ halpha halpha' hs (c.jet b s) (B b s)
           (fun z _ v => hB b s z (mem_univ z) v) hale (mem_univ y)
         refine hbound.trans ?_
@@ -95,10 +95,10 @@ def partialTower [CompactSpace L] {k : ℝ → SmoothRiemannianMetric ThreeSpace
         have hcast : ((a : ℝ) + 1) * eps ≤ ((order : ℝ) + 1) * eps := by
           have hle : (a : ℝ) ≤ (order : ℝ) := by exact_mod_cast hale
           nlinarith
-        have hK := (backgroundJetConstant_pos ThreeSpace order).le
-        calc _ ≤ backgroundJetConstant ThreeSpace order * (((a : ℝ) + 1) * eps) :=
+        have hK := (Geometry.Metric.backgroundJetConstant_pos ThreeSpace order).le
+        calc _ ≤ Geometry.Metric.backgroundJetConstant ThreeSpace order * (((a : ℝ) + 1) * eps) :=
               mul_le_mul_of_nonneg_left hsum hK
-          _ ≤ backgroundJetConstant ThreeSpace order * (((order : ℝ) + 1) * eps) :=
+          _ ≤ Geometry.Metric.backgroundJetConstant ThreeSpace order * (((order : ℝ) + 1) * eps) :=
               mul_le_mul_of_nonneg_left hcast hK
           _ = _ := by ring }
 
@@ -121,9 +121,9 @@ theorem SpatialRoundComponent.transport {g : SmoothRiemannianMetric ThreeSpaceMo
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g' (F x)) hQ' g') F U {0}
       order' eps)
     (order : ℕ) (eps' : ℝ) (horderR : order ≤ ⌈epsR⁻¹⌉₊) (hepsR : 0 < epsR)
-    (hepsR_small : epsR ≤ backgroundJetSmallness ThreeSpace order) (horder : order ≤ order')
+    (hepsR_small : epsR ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order) (horder : order ≤ order')
     (heps : 0 ≤ eps)
-    (hge : backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR)
+    (hge : Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * eps ≤ eps' - epsR)
     (horder' : ⌈eps'⁻¹⌉₊ ≤ order) (heps'half : eps' ≤ 1 / 2) (hUF : U ⊆ F.source) :
     Nonempty (SpatialRoundComponent g' eps' (F x) ((F : P → N) '' U)) := by
   let _ : TopologicalSpace R.Z := R.topology
@@ -139,15 +139,16 @@ theorem SpatialRoundComponent.transport {g : SmoothRiemannianMetric ThreeSpaceMo
     rwa [R.target_eq] at h
   have hc₁ : MetricComparisonOn (fun _ => R.metric)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g x) R.Q_pos g)
-      (R.map : R.Z → P) univ {0} order epsR := R.comparison.mono (subset_refl _) horderR le_rfl
+      (R.map : R.Z → P) univ {0} order epsR :=
+    Geometry.Metric.MetricComparisonOn.mono R.comparison (subset_refl _) horderR le_rfl
   have hG : ∀ y ∈ (univ : Set R.Z), MDifferentiableAt ThreeSpaceModel ThreeSpaceModel (R.map : R.Z → P) y :=
     fun y _ => R.map.mdifferentiableAt (by decide) (by rw [R.source_eq]; trivial)
   have hF : ∀ y ∈ (univ : Set R.Z), MDifferentiableAt ThreeSpaceModel ThreeSpaceModel (F : P → N) (R.map y) :=
     fun y _ => F.mdifferentiableAt (by decide) (hUF (hV y))
-  have hcc := hc₁.trans cmp
+  have hcc := Geometry.Metric.MetricComparisonOn.trans hc₁ cmp
     (partialTower cmp (fun _ => R.metric) R.map R.source_eq hc₁ hV horder heps hepsR
       hepsR_small) (fun y _ => hV y) hG hF (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton)
-  have hcc' := hcc.mono (subset_refl _) horder' (by linarith)
+  have hcc' := Geometry.Metric.MetricComparisonOn.mono hcc (subset_refl _) horder' (by linarith)
   have htgt : R.map.target ⊆ F.source := by
     rw [R.target_eq]
     exact hUF
@@ -240,8 +241,8 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
     (horder2 : 2 ≤ order') (hsrc : connectedComponent x ⊆ F.source)
     (C : MetricComparisonOn (fun _ => g) (fun _ => g') F (connectedComponent x) {0} order' δ)
     (order : ℕ) {eps' C1' C2' : ℝ} (horderR : order ≤ ⌈eps⁻¹⌉₊) (heps0 : 0 < eps)
-    (hsmall : eps ≤ backgroundJetSmallness ThreeSpace order) (horder : order ≤ order')
-    (hge : backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * epsc ≤ eps' - eps)
+    (hsmall : eps ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace order) (horder : order ≤ order')
+    (hge : Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * epsc ≤ eps' - eps)
     (horder' : ⌈eps'⁻¹⌉₊ ≤ order) (heps'half : eps' ≤ 1 / 2) (hC1' : 2 * C1 ≤ C1')
     (hC2' : 1000 * C2 ≤ C2')
     (hgrad : ∀ v : TangentSpace ThreeSpaceModel (F x),
@@ -315,7 +316,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
       have h2 : 9 / 10 * (8 * W.radius) ≤ Real.sqrt (1 - δ) * (8 * W.radius) :=
         mul_le_mul_of_nonneg_right hsm hRb.le
       linarith
-    have htr := crossModel_edist_transfer_of_comparison g g' F C x hRb hδ0 (by linarith)
+    have htr := Geometry.Metric.Comparison.crossModel_edist_transfer_of_comparison g g' F C x hRb hδ0 (by linarith)
       (by linarith : (0 : ℝ) ≤ 2 * W.radius) hcpt hball (hball.trans hsrc) hroom
     rintro _ ⟨y, hy, rfl⟩
     have hyb := W.inside_ball hy
@@ -367,15 +368,16 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
   have hdim : Real.sqrt (Module.finrank ℝ ThreeSpace : ℝ) = Real.sqrt 3 := by
     rw [show Module.finrank ℝ ThreeSpace = 3 from finrank_euclideanSpace_fin]
     norm_num
-  have cmp := (C.staticRescale (mem_singleton 0) Q Q' hQ hQ' hepsc (fun a ha => by
-    rw [hdim]
-    exact (round_weight_real hRlow hRx hQ'4 hδ0 (hscal0 x hxc) ha).trans hδc)).mono
-      (le_of_eq whole) le_rfl le_rfl
+  have cmp := Geometry.Metric.MetricComparisonOn.mono
+    (C.staticRescale (mem_singleton 0) Q Q' hQ hQ' hepsc (fun a ha => by
+      rw [hdim]
+      exact (round_weight_real hRlow hRx hQ'4 hδ0 (hscal0 x hxc) ha).trans hδc))
+    (le_of_eq whole) le_rfl le_rfl
   obtain ⟨R'⟩ := R.transport F hQ' cmp order eps' horderR heps0 hsmall horder hepsc hge
     horder' heps'half hdomF
   have heps'0 : 0 < eps' := by
-    have : 0 ≤ backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * epsc :=
-      mul_nonneg (mul_nonneg (backgroundJetConstant_pos ThreeSpace order).le (by positivity))
+    have : 0 ≤ Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * epsc :=
+      mul_nonneg (mul_nonneg (Geometry.Metric.backgroundJetConstant_pos ThreeSpace order).le (by positivity))
         hepsc
     linarith
   have hxint : F x ∈ interior (W.domain.map F hdomF).carrier := by
@@ -476,7 +478,7 @@ theorem wholeComponent_round_transfer (E : MetricCutCapEvent P Q a s) {p : P.Car
     (hfine : ∃ᶠ n in atTop, ∃ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (v n))
       ηfine C1 C2 p, ∃ wh R, W.alternative = .round wh R)
     {ηout C1out C2out : ℝ} (hη0 : 0 < ηfine) (hηlt : ηfine < ηout) (hηhalf : ηout ≤ 1 / 2)
-    (hsmall : ηfine ≤ backgroundJetSmallness ThreeSpace ⌈ηout⁻¹⌉₊) (h1 : 2 * C1 ≤ C1out)
+    (hsmall : ηfine ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ηout⁻¹⌉₊) (h1 : 2 * C1 ≤ C1out)
     (h2 : 1000 * C2 ≤ C2out) :
     ∃ W : SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout ∧ W.domain.carrier = connectedComponent q ∧
@@ -484,8 +486,8 @@ theorem wholeComponent_round_transfer (E : MetricCutCapEvent P Q a s) {p : P.Car
   obtain ⟨J, hJ, hsub, -, -, hcmp⟩ := E.wholeComponent_survivor hcross
     (E.connectedComponent_subset_interior_old hcross htube)
   set order := ⌈ηout⁻¹⌉₊ with horderdef
-  set K := backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) with hKdef
-  have hK : 0 < K := mul_pos (backgroundJetConstant_pos ThreeSpace order) (by positivity)
+  set K := Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) with hKdef
+  have hK : 0 < K := mul_pos (Geometry.Metric.backgroundJetConstant_pos ThreeSpace order) (by positivity)
   set epsc := (ηout - ηfine) / K with hepscdef
   have hepsc : 0 < epsc := div_pos (by linarith) hK
   have hge : K * epsc ≤ ηout - ηfine := by
@@ -516,7 +518,7 @@ theorem wholeComponent_transfer (E : MetricCutCapEvent P Q a s) {p : P.Carrier}
       ηfine C1 C2 p, (∃ wh d sc, W.alternative = .positive wh d sc) ∨
         ∃ wh R, W.alternative = .round wh R)
     {ηout C1out C2out : ℝ} (hη0 : 0 < ηfine) (hηlt : ηfine < ηout) (hηhalf : ηout ≤ 1 / 2)
-    (hsmall : ηfine ≤ backgroundJetSmallness ThreeSpace ⌈ηout⁻¹⌉₊) (h1 : 2 * C1 ≤ C1out)
+    (hsmall : ηfine ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ηout⁻¹⌉₊) (h1 : 2 * C1 ≤ C1out)
     (h2 : 1000 * C2 ≤ C2out) :
     ∃ W : SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout ∧ W.domain.carrier = connectedComponent q := by
@@ -545,7 +547,7 @@ theorem frequently_not_wholeComponent (E : MetricCutCapEvent P Q a s) {p : P.Car
     {v : ℕ → ℝ} (hv : ∀ n, v n ∈ Ioo a s) (hvt : Tendsto v atTop (𝓝 s))
     (hQ : 0 < metricScalarAt E.outputMetric q) {ηfine C1 C2 : ℝ} (hC1 : 1 ≤ C1) (hC2 : 1 ≤ C2)
     {ηout C1out C2out : ℝ} (hη0 : 0 < ηfine) (hηlt : ηfine < ηout) (hηhalf : ηout ≤ 1 / 2)
-    (hsmall : ηfine ≤ backgroundJetSmallness ThreeSpace ⌈ηout⁻¹⌉₊) (h1 : 2 * C1 ≤ C1out)
+    (hsmall : ηfine ≤ Geometry.Metric.backgroundJetSmallness ThreeSpace ⌈ηout⁻¹⌉₊) (h1 : 2 * C1 ≤ C1out)
     (h2 : 1000 * C2 ≤ C2out)
     (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric ηout C1out C2out q,
       W.capTubeHasNeckChart ηout) :
