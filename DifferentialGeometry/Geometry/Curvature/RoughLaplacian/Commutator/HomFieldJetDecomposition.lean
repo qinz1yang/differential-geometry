@@ -170,7 +170,7 @@ private lemma ricciDefect_toSection_smul (g : SmoothRiemannianMetric I M) (r t :
     swapTwoSec (I := I) (M := M) (E := E) r t x)]
   rw [smul_sub]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem exists_ricciDefect_homField (g : SmoothRiemannianMetric I M) (r t : ℕ) :
     ∃ RActF : HomTensorRSField (E := E) (M := M) r t (t + 2) I,
       ∀ W : SmoothCcTensor g r t,
@@ -500,6 +500,7 @@ private theorem map_sub_of_four_term_decomposition
   rw [← hsub, hxy, hadd, hadd, hadd, ha, hb, hc, hd, hp]
   abel
 
+omit [I.Boundaryless] in
 private theorem exists_headDifferenceDrop_metricDoubleTrace (g : SmoothRiemannianMetric I M)
     (r s : ℕ) :
     ∃ (P₀ : HomTensorRSField (E := E) (M := M) r s (s + 1) I)
@@ -590,6 +591,7 @@ private theorem exists_headDifferenceDrop_metricDoubleTrace (g : SmoothRiemannia
     (homTensorRSFieldApply_add_left (I := I) (M := M) g r (s + 1) (s + 1) PA PB
       (covGrad (I := I) (M := M) g r s S))
 
+omit [I.Boundaryless] in
 private theorem exists_roughLapCommutatorTrace_homField
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ (Tr : (t : ℕ) → HomTensorRSField (E := E) (M := M) r (t + 2) t I)
@@ -617,6 +619,7 @@ private theorem exists_roughLapCommutatorTrace_homField
   intro t W
   exact roughLap_eq_metricDoubleTrace (I := I) (M := M) (E := E) g r t W
 
+omit [I.Boundaryless] in
 theorem exists_pointwiseTensorCurvRS_homField_jetDecomposition
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ (Q₀ : HomTensorRSField (E := E) (M := M) r s (s + 1) I)
@@ -649,7 +652,7 @@ theorem exists_pointwiseTensorCurvRS_homField_jetDecomposition
   rw [sub_add_eq_sub_sub, sub_right_comm, hhead S]
   abel
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_secondCovGrad_swap_ricciDefect_homField (g : SmoothRiemannianMetric I M)
     (r t : ℕ) :
     ∃ (F : HomTensorRSField (E := E) (M := M) r (t + 2) (t + 2) I)

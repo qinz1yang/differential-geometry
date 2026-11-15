@@ -83,7 +83,7 @@ private theorem slot_extend_sq_h5
   exact hsq
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem iter_two_jet_two_le_four_h5
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
@@ -103,7 +103,7 @@ private theorem iter_two_jet_two_le_four_h5
     sq_nonneg ‖iteratedCovGrad (I := I) g r s 1 S‖]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem iter_two_jet_three_le_five_h5
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
@@ -131,7 +131,7 @@ private theorem iter_two_jet_three_le_five_h5
     norm_nonneg (iteratedCovGrad (I := I) g r s 4 S)]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem iter_three_jet_two_le_five_h5
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :

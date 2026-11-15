@@ -174,7 +174,7 @@ private lemma domDomCongrSection_ccTensor02Symm (g₀ : SmoothRiemannianMetric I
 
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma ccTensor02Symm_toModel_relation (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) :
     ∀ (y : M) (d : Tensor0SBundle.Tensor0SSpace 0 I y),
@@ -200,7 +200,7 @@ private lemma ccTensor02Symm_toModel_relation (g₀ : SmoothRiemannianMetric I M
   rw [← hunit]
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma ccTensor02SymmCovGrad3_swap12 (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) :
     domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)
@@ -296,7 +296,7 @@ private lemma riemannianFiberNormSq_add_sub_expand (g : SmoothRiemannianMetric I
   ring
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_le_iteratedCovGrad_symmetrization_succ
     (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) (u : ℕ) (x : M) :

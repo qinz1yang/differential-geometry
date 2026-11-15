@@ -393,6 +393,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_covariantJetNormSq_tame_di
     _ = (B R * (D3 + D2 + A * D2)) ^ 2 := by
       rw [mul_pow, hBsq]
 
+omit [I.Boundaryless] in
 private theorem iteratedCovGrad_slotInsertEndoCc_succ_norm_sq_le
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -465,6 +466,7 @@ private theorem iteratedCovGrad_slotInsertEndoCc_succ_norm_sq_le
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_slotInsertEndoCc_succ_le
     (g : SmoothRiemannianMetric I M) (s m : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞

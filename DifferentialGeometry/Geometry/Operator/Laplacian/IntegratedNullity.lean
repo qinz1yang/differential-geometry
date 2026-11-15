@@ -63,6 +63,7 @@ theorem integral_frameSummed_covDeriv_combined_eq_zero
   exact integral_tensorInner_covDeriv_combined_eq_zero (I := I) (M := M) g r s
     (W i).toSection Z.toSection (V i)
 
+omit [BoundarylessManifold I M] in
 theorem weitzenbock_curvature_crossPairing_value
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     tensorL2Inner (I := I) (M := M) g 0 (s + 1)

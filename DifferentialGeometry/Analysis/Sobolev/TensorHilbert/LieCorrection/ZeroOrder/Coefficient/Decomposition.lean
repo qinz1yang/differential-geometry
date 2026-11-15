@@ -451,6 +451,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_reindexedCometricDoubleTrace_le (g
   exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 3 1
     (cometricCastG0 (I := I) g₀ g₁) m x
 
+omit [I.Boundaryless] in
 theorem norm_iteratedCovGrad_reindexedCometricDoubleTrace_sq_le (g₀ g₁ : SmoothRiemannianMetric I M) (m : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 4 2 m (reindexedCometricDoubleTrace (I := I) (M := M) g₀ g₁)‖ ^ 2 ≤
       (Module.finrank ℝ E : ℝ) *
@@ -1196,6 +1197,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_lieCorrectionZeroVectorBundleMetricC
   exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 0 3
     (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀) m x
 
+omit [I.Boundaryless] in
 lemma norm_iteratedCovGrad_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_sq_le (g₀ g₁ : SmoothRiemannianMetric I M) (m : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 1 4 m (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g₀ g₁)‖ ^ 2 ≤
       (Module.finrank ℝ E : ℝ) *

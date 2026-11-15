@@ -192,6 +192,7 @@ private theorem insertSucc_eq_c2
           (Fin.succ (Fin.succ k₂)))
       rw [Equiv.swap_apply_of_ne_of_ne hne0 hne1]
 
+omit [I.Boundaryless] in
 private theorem insertSucc_iteratedCovGrad_sq
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -271,6 +272,7 @@ private noncomputable def secondOrderCoefficientJetNormSq
   ∑ j ∈ Finset.range 3,
     ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2
 
+omit [I.Boundaryless] in
 private theorem insertSucc_jet_c2
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -296,6 +298,7 @@ private theorem insertSucc_jet_c2
             (endoSlotZeroCcTensor (I := I) (M := M) g s Λ)‖ ^ 2 := by
       rw [Finset.mul_sum]
 
+omit [I.Boundaryless] in
 private theorem insert3_jet_c2
     (g : SmoothRiemannianMetric I M)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -323,6 +326,7 @@ private theorem insert3_jet_c2
         secondOrderCoefficientJetNormSq (I := I) (M := M) g
           (endoSlotZeroCcTensor (I := I) (M := M) g 1 Λ) := by ring
 
+omit [I.Boundaryless] in
 private theorem insert5_jet_c2
     (g : SmoothRiemannianMetric I M)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -360,6 +364,7 @@ private theorem insert5_jet_c2
         secondOrderCoefficientJetNormSq (I := I) (M := M) g
           (endoSlotZeroCcTensor (I := I) (M := M) g 1 Λ) := by ring
 
+omit [I.Boundaryless] in
 private theorem slot_jet_c2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (A : SmoothCcTensor g r s) :
@@ -381,6 +386,7 @@ private theorem slot_jet_c2
           ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 := by
       rw [Finset.mul_sum]
 
+omit [I.Boundaryless] in
 private theorem slot4_jet_c2
     (g : SmoothRiemannianMetric I M)
     (A : SmoothCcTensor g 0 2) :
@@ -428,6 +434,7 @@ private theorem slot4_jet_c2
     _ = (Module.finrank ℝ E : ℝ) ^ 4 *
         secondOrderCoefficientJetNormSq (I := I) (M := M) g A := by ring
 
+omit [I.Boundaryless] in
 private theorem rsperm_jet_c2
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (σ : Equiv.Perm (Fin s)) (A : SmoothCcTensor g r s) :
@@ -532,6 +539,7 @@ private theorem monoExt_sub_c2
   rw [monoExtC2, slot4_sub_c2, rsDomDomCongrSection_sub]
   rfl
 
+omit [I.Boundaryless] in
 private theorem monoExt_jet_c2
     (g : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 4))
     (S : SmoothCcTensor g 0 2) :
@@ -719,7 +727,7 @@ theorem invSlot_sub_factor
   simpa only [fullSlot2, perturbSlot2] using
     invSlot_factor (I := I) (M := M) g gT gU T U hTtie hUtie
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem symm_jet_c2
     (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) :
@@ -4713,6 +4721,7 @@ theorem trace_one_sobolev_two_bound
         add_le_add hdiff le_rfl
     _ = Z := rfl
 
+omit [I.Boundaryless] in
 private theorem insert4_jet_c2
     (g : SmoothRiemannianMetric I M)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞

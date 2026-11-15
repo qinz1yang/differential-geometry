@@ -97,7 +97,7 @@ private theorem endo_slot_succ_eq
   simpa only [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
     slotInsertEndoCc_succ_eq_reindex_slotExtend (I := I) (M := M) g q P
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem endo_slot_succ_pointwise
     (g : SmoothRiemannianMetric I M) (q i : ℕ)
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -128,6 +128,7 @@ private theorem endo_slot_succ_pointwise
   exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g (q + 1) (q + 1)
     (endoSlotZeroCcTensor (I := I) (M := M) g q P) i x
 
+omit [I.Boundaryless] in
 private theorem endo_slot_succ_sq
     (g : SmoothRiemannianMetric I M) (q i : ℕ)
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -167,6 +168,7 @@ private theorem endo_slot_succ_sq
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 private theorem endo_slot_succ_jet
     (g : SmoothRiemannianMetric I M) (q n : ℕ)
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -182,7 +184,7 @@ private theorem endo_slot_succ_jet
   exact Finset.sum_le_sum fun j _ =>
     endo_slot_succ_sq (I := I) (M := M) g q j P
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem endo_slot_three_pointwise
     (g : SmoothRiemannianMetric I M)
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -211,6 +213,7 @@ private theorem endo_slot_three_pointwise
         (endo_slot_succ_pointwise (I := I) (M := M) g 1 i P x) hfr
     _ = _ := by ring
 
+omit [I.Boundaryless] in
 private theorem endo_slot_three_jet
     (g : SmoothRiemannianMetric I M)
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -239,7 +242,7 @@ private theorem endo_slot_three_jet
         (endo_slot_succ_jet (I := I) (M := M) g 1 n P) hfr
     _ = _ := by ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem endo_slot_five_pointwise
     (g : SmoothRiemannianMetric I M)
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -281,6 +284,7 @@ private theorem endo_slot_five_pointwise
         (sq_nonneg _)
     _ = _ := by ring
 
+omit [I.Boundaryless] in
 private theorem endo_slot_five_jet
     (g : SmoothRiemannianMetric I M)
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -760,7 +764,7 @@ private theorem slot_iter_pointwise
             riemannianFiberNormSq (I := I) (M := M) g r s x
               (A.toSection x) := by rw [pow_succ]; ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem mono_ext_pointwise
     (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (tau : Equiv.Perm (Fin (s + w)))
@@ -844,7 +848,7 @@ private theorem reindex_jet_four_eq
   rw [iteratedCovGrad_reindexCoefficientInputSlots,
     norm_reindexCoefficientInputSlots_eq (I := I) (M := M)]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem perm_left_pointwise_jet
     (g : SmoothRiemannianMetric I M) {d : ℕ}
     (e : Equiv.Perm (Fin d)) (A : SmoothCcTensor g d d)
@@ -867,6 +871,7 @@ private theorem perm_left_pointwise_jet
               A.toSection y) D)) = _
       rw [slotPermCLM_apply, Tensor0SSpace.toModel_ofModel]) j x
 
+omit [I.Boundaryless] in
 private theorem perm_left_sq_le
     (g : SmoothRiemannianMetric I M) {d : ℕ}
     (e : Equiv.Perm (Fin d)) (A : SmoothCcTensor g d d) (j : ℕ) :
@@ -899,6 +904,7 @@ private theorem perm_left_sq_le
         (I := I) (M := M) g d (d + j)]
   exact hsq.trans_eq hint
 
+omit [I.Boundaryless] in
 private theorem perm_left_jet_four_le
     (g : SmoothRiemannianMetric I M) {d : ℕ}
     (e : Equiv.Perm (Fin d)) (A : SmoothCcTensor g d d) :
@@ -928,6 +934,7 @@ theorem connectionDifferenceLowOrderOperator_eq_permCoeff_comp_slotInsertEndoCc
               permCoeff (I := I) (M := M) g
                 (Equiv.swap (1 : Fin 3) 2)))) := rfl
 
+omit [I.Boundaryless] in
 private theorem slot_extend_sq
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A : SmoothCcTensor g r s) (j : ℕ) :

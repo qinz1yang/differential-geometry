@@ -103,7 +103,7 @@ theorem hamilton_constant_positive_sectional_curvature_of_pinching
     (I := I) (M := M) h0omega hM P hD Q hsel hrm hwindow
     hscalar hpinch V hV
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem hamilton_admits_constant_positive_sectional_curvature
     (hM : isClosedThreeManifold (I := I) (M := M))
     (hpos : admitsPositiveRicci (I := I) (M := M)) :

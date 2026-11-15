@@ -39,6 +39,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
       [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_spectralCoefficient
     (g_bg : SmoothRiemannianMetric I M)
     (Tsm : Integral.L2.SmoothCcTensor g_bg 0 2)

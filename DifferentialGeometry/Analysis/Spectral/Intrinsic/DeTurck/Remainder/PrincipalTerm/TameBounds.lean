@@ -1894,6 +1894,7 @@ private lemma connLapIterate_composed_bound
     _ ≤ (εa * u + KE * (1 + f)) * Bm := mul_le_mul_of_nonneg_right hφ' hBm_nn
     _ = Bm * εa * u + Bm * (KE * (1 + f)) := by ring
 
+omit [I.Boundaryless] in
 private lemma slotExtend_operatorFieldApplication_l2_product_bound
     (g₀ : SmoothRiemannianMetric I M) (Φ : SmoothCcTensor g₀ 2 2)
     (T : SmoothCcTensor g₀ 0 2) (n : ℕ) (hn : n = Module.finrank ℝ E)
@@ -2948,6 +2949,7 @@ theorem exists_smoothCcToTensorHs_deTurckPrincipalCometricTerm_opNorm_le
       mul_le_mul_of_nonneg_left hshift hCEκ_nn
     linarith
 
+omit [I.Boundaryless] in
 theorem exists_coeffAction_iteratedCovGrad_l2_dataJetWindow_le
     (g₀ : SmoothRiemannianMetric I M) (m : ℕ) :
     ∃ Cgrid : ℕ → ℝ, (∀ q, 0 ≤ Cgrid q) ∧

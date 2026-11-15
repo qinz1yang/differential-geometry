@@ -246,7 +246,7 @@ private theorem term_riemannianFiberNormSq
             (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁).toSection y) d) := rfl
   rw [hy, slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem fullTerm_riemannianFiberNormSq
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3))
@@ -267,6 +267,7 @@ private theorem fullTerm_riemannianFiberNormSq
       (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ρ q x]
   exact term_riemannianFiberNormSq (I := I) (M := M) g₀ g₁ σ q x
 
+omit [I.Boundaryless] in
 private theorem term_norm
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (q : ℕ) :
@@ -286,6 +287,7 @@ private theorem term_norm
     (Filter.Eventually.of_forall fun x =>
       term_riemannianFiberNormSq (I := I) (M := M) g₀ g₁ σ q x)
 
+omit [I.Boundaryless] in
 private theorem fullTerm_norm
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3)) (q : ℕ) :
@@ -306,6 +308,7 @@ private theorem fullTerm_norm
     (Filter.Eventually.of_forall fun x =>
       fullTerm_riemannianFiberNormSq (I := I) (M := M) g₀ g₁ σ ρ q x)
 
+omit [I.Boundaryless] in
 private theorem kernel_h2
     (g₀ g₁ : SmoothRiemannianMetric I M) (A : ℝ)
     (hA : (∑ i ∈ Finset.range 3,

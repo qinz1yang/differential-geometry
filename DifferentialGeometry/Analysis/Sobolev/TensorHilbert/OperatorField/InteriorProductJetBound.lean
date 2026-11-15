@@ -434,6 +434,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ipLow_le (g : SmoothRiemannianMetr
     _ = operatorFieldApplicationGdiag (E := E) l * NC * (n * n) * ∑ m ∈ Finset.range (l + 1), Wj m := by
         ring
 
+omit [I.Boundaryless] in
 theorem norm_iteratedCovGrad_ipLow_le (g : SmoothRiemannianMetric I M) :
     ∃ c : ℕ → ℝ, (∀ l, 0 ≤ c l) ∧
       ∀ (om : SmoothCcTensor g 0 1) (l : ℕ),

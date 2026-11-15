@@ -123,7 +123,7 @@ theorem inner_domDomCongrSection_swap (A B : SmoothCcTensor g 0 2) :
     norm_domDomCongrSection (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1) A,
     norm_domDomCongrSection (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1) B]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma inner_toL2_domDomCongrSection_swap (A B : SmoothCcTensor g 0 2) :
     ⟪SmoothCcTensor.toL2
         (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) A),

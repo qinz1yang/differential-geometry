@@ -200,7 +200,7 @@ theorem antidiagonalTupleGridWindow_covariantDerivative_shift (g₀ : SmoothRiem
   rw [← covariantDerivative_grid (I := I) (M := M) g₀ P x, mul_assoc]
   exact mul_le_mul_of_nonneg_left hshift (hKX i)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem antidiagonalTupleGridWindow_covariantDerivative_bound (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
     (hP0 : ∀ x : M, covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x 0 ≤ Λ)

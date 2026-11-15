@@ -100,7 +100,7 @@ private theorem lieJetKernelField_eq_neg_term_combination (g₀ g₁ : SmoothRie
   intro x
   rfl
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem termOuter_riemannianFiberNormSq_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (q : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + q) x
@@ -124,7 +124,7 @@ private theorem termOuter_riemannianFiberNormSq_eq (g₀ g₁ : SmoothRiemannian
           (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁).toSection y) d) := rfl
   rw [hy, slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem term_riemannianFiberNormSq_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3)) (q : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + q) x
@@ -140,6 +140,7 @@ private theorem term_riemannianFiberNormSq_eq (g₀ g₁ : SmoothRiemannianMetri
       (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ρ q x]
   exact termOuter_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ q x
 
+omit [I.Boundaryless] in
 private theorem termOuter_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (q : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 3 4 q
@@ -154,6 +155,7 @@ private theorem termOuter_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (Filter.Eventually.of_forall fun x =>
       termOuter_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ q x)
 
+omit [I.Boundaryless] in
 private theorem term_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3)) (q : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 3 4 q
@@ -169,6 +171,7 @@ private theorem term_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (Filter.Eventually.of_forall fun x =>
       term_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ ρ q x)
 
+omit [I.Boundaryless] in
 private theorem lie_normSq_le_25 (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 3 4 i
         (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁)‖ ^ 2 ≤

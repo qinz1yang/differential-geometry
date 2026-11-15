@@ -398,9 +398,7 @@ private lemma chartDeTurckVFComp_joint_contMDiffOn
   have hcomp := hE'.comp hΦ_smooth hmaps
   exact hcomp
 
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma deTurckVF_trivSnd_eq_chartModelBasis_sum
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
     {x : M} (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :

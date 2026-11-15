@@ -1061,6 +1061,7 @@ private noncomputable def deTurckLieBackgroundDifferencePairTrace
   rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
     (slotExtendIter (I := I) (M := M) g 0 4 2 S)
 
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_one_slotExtend_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
@@ -1082,6 +1083,7 @@ private theorem covariantJetNormSq_one_slotExtend_le
           ‖iteratedCovGrad (I := I) g r s i S‖ ^ 2 := by
       rw [Finset.mul_sum]
 
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_one_slotExtendIter_two_le
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 4) :
     covariantJetNormSq (I := I) (M := M) g 1
@@ -1119,6 +1121,7 @@ private theorem slotExtendIter_two_sub
         (slotExtend (I := I) (M := M) g 0 4 B)
   rw [slotExtend_sub, slotExtend_sub]
 
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_one_rsDomDomCongrSection
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g r s) :
@@ -1139,6 +1142,7 @@ private theorem deTurckLieBackgroundDifferencePairTrace_sub
   unfold deTurckLieBackgroundDifferencePairTrace
   rw [slotExtendIter_two_sub, Analysis.Sobolev.rsDomDomCongr_sub]
 
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_one_deTurckLieBackgroundDifferencePairTrace_le
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 4) :
     covariantJetNormSq (I := I) (M := M) g 1

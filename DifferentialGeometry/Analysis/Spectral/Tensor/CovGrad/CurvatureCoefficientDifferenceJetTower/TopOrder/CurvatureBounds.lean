@@ -186,7 +186,7 @@ lemma iteratedCovGrad_operatorFieldComposition_eq_coefficient_head_add_tail (g�
   rw [hf0]
   exact add_comm _ _
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 lemma riemannianFiberNormSq_operatorFieldComposition_parallel_argument_residual_le (g₀ : SmoothRiemannianMetric I M) (p a b : ℕ)
     (Φ : SmoothCcTensor g₀ a b)
     (hΦ : covGrad (I := I) (M := M) g₀ a b Φ = 0)

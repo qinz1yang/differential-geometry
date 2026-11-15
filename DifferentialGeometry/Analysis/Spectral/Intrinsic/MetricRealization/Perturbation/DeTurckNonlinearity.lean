@@ -735,7 +735,7 @@ private theorem smoothCcCovApplyChartRepr_manifold_jointContMDiffOn
     rw [φ.left_inv hpsrc]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem smoothCcCovApplySection_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
@@ -924,7 +924,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
       fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z⟯) :
     (toSmoothCcTensor (I := I) g₀ σ).toSection = σ := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem covApplyFamily_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (S : Set ℝ)
@@ -1002,7 +1002,7 @@ omit [BoundarylessManifold I M] [T2Space M] in
     christoffelSelfField (I := I) g₀ B y =
       covApply (leviCivitaConnection (I := I) g₀) B.toFun B.toFun y := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem traceTerm1_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
@@ -1032,7 +1032,7 @@ private theorem traceTerm1_jointContMDiffOn
   exact hStep
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem traceTerm2_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
@@ -1125,6 +1125,7 @@ omit [BoundarylessManifold I M] in
         (fun z : M => T.toSection z) y
         ((leviCivitaConnection (I := I) g₀).toFun B.toFun y (B.toFun y)) := rfl
 
+omit [BoundarylessManifold I M] in
 private theorem fixedFrameTrace_chartRepr_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
@@ -1233,6 +1234,7 @@ private theorem fixedFrameTrace_chartRepr_jointContMDiffOn
       change L (_ - _) = L _ - L _
       exact ContinuousLinearMap.map_sub L _ _
 
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLapSmooth_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M)
     (F : ℝ → SmoothCcTensor g₀ 0 2)

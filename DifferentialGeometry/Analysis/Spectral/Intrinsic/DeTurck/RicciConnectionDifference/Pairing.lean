@@ -1483,7 +1483,7 @@ private lemma ricMove4 (g gm : SmoothRiemannianMetric I M)
           ricW_symm (I := I) (M := M) g W hWsymm x r (L (e p))
       rw [hw]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem ricciCovariantDerivativeConnectionDifference_finiteSum_expansion (g gm : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2)
     (hWsymm : ∀ (x : M) (u v : TangentSpace I x),
@@ -1593,7 +1593,7 @@ theorem ricciCovariantDerivativeConnectionDifference_finiteSum_expansion (g gm :
     ring
   exact hscalar _ _
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 set_option backward.isDefEq.respectTransparency false in
 private theorem ricciCovariantDerivativeConnectionDifference_pointwise_pairing (g gm : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2)
@@ -1691,6 +1691,7 @@ private theorem ricciCovariantDerivativeConnectionDifference_pointwise_pairing (
     rfl
   exact ricPair_alg w h d
 
+omit [I.Boundaryless] in
 theorem ricciCovariantDerivativeConnectionDifference_pairing (g gm : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2)
     (hWsymm : ∀ (x : M) (u v : TangentSpace I x),

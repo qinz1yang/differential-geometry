@@ -514,6 +514,7 @@ lemma ricciContractionRemainderField_eq_decomposition (S : SmoothCcTensor g₀ 0
   rw [hfold]
   ring
 
+omit [I.Boundaryless] in
 lemma exists_riemannianFiberNormSq_iteratedCovGrad_ricciContractionWeight_boundedFactorGridWindow_le
     (σ : Equiv.Perm (Fin 6))
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -839,8 +840,7 @@ lemma bgRCommCoeffField_eq_decomposition (g : SmoothRiemannianMetric I M) :
   rw [mul_comm]
 
 open DifferentialGeometry.Integral.DivergenceTheorem in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma sharpRaisedKoszulVec_ccTensor02Symm_eq_connectionDifference (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
@@ -871,8 +871,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 variable (g₀ g₁ : SmoothRiemannianMetric I M)
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
@@ -1036,7 +1035,7 @@ lemma koszulConnectionDifferenceContractionWeight_unitModel (σ : Equiv.Perm (Fi
 
 end NormedKoszulConnectionDifferenceContractionIdentity
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
@@ -1241,7 +1240,7 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
     sharpRaisedKoszulVec_ccTensor02Symm_eq_connectionDifference (I := I) (M := M) g₀ g₁ P htie x q p]
   rw [hT1, hT2, hT3, hT4]
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 lemma sharpGradKoszulResidualField_eq_decomposition (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w) :

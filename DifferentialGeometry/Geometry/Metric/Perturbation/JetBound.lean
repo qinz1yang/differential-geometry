@@ -209,7 +209,7 @@ theorem metricDifference_order0_bound (gBase g₀ : SmoothRiemannianMetric I M) 
         TensorRSSpace 0 2 I x)‖ ≤ (Module.finrank ℝ E : ℝ) * (Λ - 1) := by
   exact DifferentialGeometry.Geometry.Metric.metricDifference_order0_bound (I := I) (M := M) gBase g₀ hΛ hcomp x
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 theorem metricDifference_orderPos_bound (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}

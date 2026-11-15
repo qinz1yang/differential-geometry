@@ -91,6 +91,7 @@ private theorem inner_oneMinusConnLap_pathIntegral_data
   · rw [hfun]
     exact hbaseInt
 
+omit [BoundarylessManifold I M] in
 private theorem inner_centered_pathIntegral_data
     (g : SmoothRiemannianMetric I M) (V : SmoothCcTensor g 0 2)
     (A B C D : ℝ → SmoothCcTensor g 0 2)

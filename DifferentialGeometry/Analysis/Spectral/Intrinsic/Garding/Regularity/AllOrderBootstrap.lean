@@ -474,6 +474,7 @@ theorem allOrder_covGrad_l2Norm_le_lapIter_sum
     _ = (∑ j ∈ Finset.range (2 * k + 1), Cmix j) * Sk := by rw [Finset.sum_mul]
     _ = Cmax * Sk := by rw [hCmax_def]
 
+omit [BoundarylessManifold I M] in
 theorem order1Control_rank_two
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 2) :
     ‖covGrad (I := I) (M := M) g 0 2 S‖ ^ 2 ≤
@@ -481,12 +482,14 @@ theorem order1Control_rank_two
   simpa only [SmoothCcTensor.norm_def] using
     covGrad_l2NormSq_le_rawConnLap_mul_self (I := I) (M := M) g S
 
+omit [BoundarylessManifold I M] in
 theorem order1ControlFamily_holds (g : SmoothRiemannianMetric I M) :
     Order1ControlFamily (I := I) (M := M) g := by
   intro s S
   simpa only [SmoothCcTensor.norm_def] using
     covGrad_l2NormSq_le_rawConnLap_mul_self_covariantTensor (I := I) (M := M) g s S
 
+omit [BoundarylessManifold I M] in
 theorem order2Garding_rank_two_of_pointwise_curv_bound
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 2) (C₀ : ℝ) (hC₀ : 0 ≤ C₀)
     (hpt : ∀ x : M,

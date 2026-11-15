@@ -69,6 +69,7 @@ private lemma tensorResolventL2_oneMinus (U : SmoothCcTensor g 0 s) :
     _ = b.repr (SmoothCcTensor.toL2 U) i := by
       rw [← mul_assoc, hval, one_mul]
 
+omit [BoundarylessManifold I M] in
 private lemma tensorResolventL2_pow_oneMinusIter (n : ℕ) (U : SmoothCcTensor g 0 s) :
     ((tensorResolventL2 (I := I) (M := M) g 0 s) ^ n)
         (SmoothCcTensor.toL2
@@ -87,6 +88,7 @@ private lemma tensorResolventL2_pow_oneMinusIter (n : ℕ) (U : SmoothCcTensor g
       rw [tensorResolventL2_oneMinus]
       exact ih
 
+omit [BoundarylessManifold I M] in
 theorem cc_iter_coeff
     (g : SmoothRiemannianMetric I M) (s n : ℕ)
     (U : SmoothCcTensor g 0 s)
@@ -129,6 +131,7 @@ theorem cc_iter_coeff
     rw [← inv_pow, ← one_add_lambda_eq_inv_val (I := I) (M := M) (g := g) i]
   rw [hcoef]
 
+omit [BoundarylessManifold I M] in
 theorem cc_pair_tsum
     (g : SmoothRiemannianMetric I M) (s n : ℕ)
     (U A : SmoothCcTensor g 0 s) :
@@ -157,6 +160,7 @@ theorem cc_pair_tsum
   rw [hweight]
   ring
 
+omit [BoundarylessManifold I M] in
 theorem cc_pair_tsum_split
     (g : SmoothRiemannianMetric I M) (s a b : ℕ)
     (U A : SmoothCcTensor g 0 s) :
@@ -188,6 +192,7 @@ theorem cc_pair_tsum_split
   rw [hweight, pow_add]
   ring
 
+omit [BoundarylessManifold I M] in
 theorem finite_pair_split
     (g : SmoothRiemannianMetric I M)
     (F : Finset
@@ -277,7 +282,7 @@ private theorem connIter_smul
           (oneMinusConnLapSmoothIter (I := I) g r s k T)
       rw [hraw, smul_sub]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem connIter_ccTensor02Symm
     (g : SmoothRiemannianMetric I M) (k : ℕ) (T : SmoothCcTensor g 0 2) :
     oneMinusConnLapSmoothIter (I := I) g 0 2 k
@@ -423,6 +428,7 @@ theorem finite_repr_norm
         exact hi (hT.mem_toFinset.mpr (Function.mem_support.mpr hne))
       norm_num [hcoeff]
 
+omit [BoundarylessManifold I M] in
 theorem finite_cc_pair
     (g : SmoothRiemannianMetric I M) (s n : ℕ)
     (T : TensorHs (I := I) (M := M) g 0 s 0)

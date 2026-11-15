@@ -872,7 +872,7 @@ private theorem termOuter_riemannianFiberNormSq_eq (g₀ g₁ : SmoothRiemannian
           (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁).toSection y) d) := rfl
   rw [hy, slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem term_riemannianFiberNormSq_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3)) (q : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + q) x
@@ -888,7 +888,7 @@ private theorem term_riemannianFiberNormSq_eq (g₀ g₁ : SmoothRiemannianMetri
       (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ρ q x]
   exact termOuter_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ q x
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem termOuter_riemannianFiberNormSq0_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
@@ -899,7 +899,7 @@ private theorem termOuter_riemannianFiberNormSq0_eq (g₀ g₁ : SmoothRiemannia
   have h := termOuter_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ 0 x
   simpa only [iteratedCovGrad_zero] using h
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem term_riemannianFiberNormSq0_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3)) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x
@@ -911,6 +911,7 @@ private theorem term_riemannianFiberNormSq0_eq (g₀ g₁ : SmoothRiemannianMetr
   have h := term_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ ρ 0 x
   simpa only [iteratedCovGrad_zero] using h
 
+omit [I.Boundaryless] in
 private theorem termOuter_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (q : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 3 4 q
@@ -935,6 +936,7 @@ private theorem termOuter_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     funext fun x => termOuter_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ q x
   rw [hpt]
 
+omit [I.Boundaryless] in
 private theorem term_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3)) (q : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 3 4 q

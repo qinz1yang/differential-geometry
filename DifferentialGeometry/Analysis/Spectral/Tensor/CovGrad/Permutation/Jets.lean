@@ -104,6 +104,7 @@ theorem slotIteratedCovGradSq (g : SmoothRiemannianMetric I M) (r s i : ℕ)
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 theorem slotJet (g : SmoothRiemannianMetric I M) (r s m : ℕ)
     (A : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range (m + 1),
@@ -125,6 +126,7 @@ theorem slotJet (g : SmoothRiemannianMetric I M) (r s m : ℕ)
           ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 := by
       rw [Finset.mul_sum]
 
+omit [I.Boundaryless] in
 theorem slotIterJet (g : SmoothRiemannianMetric I M) (r s m w : ℕ)
     (A : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range (m + 1),
@@ -198,6 +200,7 @@ theorem rspermSq (g : SmoothRiemannianMetric I M) {r s : ℕ}
         rw [rsDomDomCongrSection_toSection,
           toModel_rsDomDomCongr_apply]) i x
 
+omit [I.Boundaryless] in
 theorem rspermJet (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (σ : Equiv.Perm (Fin s)) (A : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range (m + 1),
@@ -224,6 +227,7 @@ theorem monoExtSub (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     Analysis.Sobolev.rsDomDomCongr_sub]
   rfl
 
+omit [I.Boundaryless] in
 theorem monoExtJet (g : SmoothRiemannianMetric I M) (r s w m : ℕ)
     (τ : Equiv.Perm (Fin (s + w))) (A : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range (m + 1),

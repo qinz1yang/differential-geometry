@@ -80,7 +80,7 @@ private theorem endoSlotZero_succ_eq_reindex_slotExtend
       (Equiv.swap (0 : Fin (q + 1 + 1)) 1)
   exact slotInsertEndoCc_succ_eq_reindex_slotExtend (I := I) (M := M) g q P
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem insSuccPt (g : SmoothRiemannianMetric I M) (q : ℕ)
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
@@ -110,6 +110,7 @@ private theorem insSuccPt (g : SmoothRiemannianMetric I M) (q : ℕ)
   exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g (q + 1) (q + 1)
     (endoSlotZeroCcTensor (I := I) (M := M) g q P) i x
 
+omit [I.Boundaryless] in
 private theorem insSuccSq (g : SmoothRiemannianMetric I M) (q : ℕ)
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
@@ -150,6 +151,7 @@ private theorem insSuccSq (g : SmoothRiemannianMetric I M) (q : ℕ)
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 private theorem insSuccJet (g : SmoothRiemannianMetric I M) (q : ℕ)
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
@@ -163,6 +165,7 @@ private theorem insSuccJet (g : SmoothRiemannianMetric I M) (q : ℕ)
   rw [Finset.mul_sum]
   exact Finset.sum_le_sum fun j _ => insSuccSq (I := I) (M := M) g q P j
 
+omit [I.Boundaryless] in
 private theorem ins3Jet (g : SmoothRiemannianMetric I M)
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
@@ -191,6 +194,7 @@ private theorem ins3Jet (g : SmoothRiemannianMetric I M)
       mul_le_mul_of_nonneg_left (insSuccJet (I := I) (M := M) g 1 P) hfr
     _ = _ := by ring
 
+omit [I.Boundaryless] in
 private theorem ins5Jet (g : SmoothRiemannianMetric I M)
     (P : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :

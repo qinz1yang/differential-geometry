@@ -662,7 +662,7 @@ private lemma wOmega_two_mul_bounds {f h l X Y α β : ℝ}
         (mul_le_mul_of_nonneg_left hlower (by norm_num))
     _ = (2 * α) * X + (2 * β) * Y := by ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem wOmega_fiberNormSq_iteratedCovGrad_comp_le
     (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 3 1) (T : SmoothCcTensor g₀ 0 3)

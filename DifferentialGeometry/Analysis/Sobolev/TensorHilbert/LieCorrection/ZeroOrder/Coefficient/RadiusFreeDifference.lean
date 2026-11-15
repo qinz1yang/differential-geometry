@@ -620,6 +620,7 @@ private theorem b4_jet2_smul
   rw [iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs,
     mul_pow, sq_abs]
 
+omit [I.Boundaryless] in
 private theorem b4_slot_h2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) :
@@ -696,6 +697,7 @@ private theorem b4_app_h2_mul
         b4Jet2 (I := I) (M := M) g p r W := by
       rw [mul_pow, mul_pow, hsΦ, hsW]
 
+omit [I.Boundaryless] in
 private theorem b4_pk3_h2
     (g : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g 0 2) :
@@ -1602,6 +1604,7 @@ private lemma b4_pk3_riemannianFiberNormSq_le (g₀ : SmoothRiemannianMetric I M
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + q) x
             ((iteratedCovGrad (I := I) g₀ 0 2 q P).toSection x) := by ring
 
+omit [I.Boundaryless] in
 lemma metricPerturbationLoweringCoefficient_antidiagonalTupleGridWindow_bound (g₀ : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 5))
     {Λ₀ : ℝ} :
     ∃ Kphi : ℕ → ℝ, (∀ l, 0 ≤ Kphi l) ∧

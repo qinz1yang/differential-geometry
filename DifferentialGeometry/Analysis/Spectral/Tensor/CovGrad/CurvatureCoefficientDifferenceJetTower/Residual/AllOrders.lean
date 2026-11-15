@@ -392,7 +392,7 @@ theorem ricciOrderZeroBaseCoeff_perOrder_l2_topOrderSeparated
 
 section TopOrderSeparatedKoszulExport
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem koszul_l2_succ
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (n : ℕ) :

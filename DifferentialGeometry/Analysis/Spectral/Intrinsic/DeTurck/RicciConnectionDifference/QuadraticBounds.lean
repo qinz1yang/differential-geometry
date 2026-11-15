@@ -262,7 +262,7 @@ theorem riemannianFiberNormSq_connectionDifferenceContravariantInsertionField_le
       simp only [A]
       ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem aa_mid_le
     (g gm : SmoothRiemannianMetric I M)
     (Q : SmoothCcTensor g 2 3)
@@ -309,7 +309,7 @@ private theorem aa_mid_le
       simp only [d, A]
       ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem aa_quad_le
     (g gm : SmoothRiemannianMetric I M)
     (rho : Equiv.Perm (Fin 3)) (x : M) :
@@ -328,7 +328,7 @@ private theorem aa_quad_le
     (connectionDifferenceContrInsertionInnerField (I := I) g gm) y]
   exact aa_inner_le (I := I) (M := M) g gm y
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem ricciConnectionDifferenceQuadraticKernel_fiberNormSq_le
     (g gm : SmoothRiemannianMetric I M) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 4 x

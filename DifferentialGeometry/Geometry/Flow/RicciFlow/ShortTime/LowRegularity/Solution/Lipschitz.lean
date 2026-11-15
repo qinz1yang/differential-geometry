@@ -2675,7 +2675,7 @@ private theorem r4_pair_h1
       linarith
     _ ≤ (2 * Cc + 2 * Cq) * (a + b) := by nlinarith only [hCc, hCq, ha0, hb0]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem riemannianFiberNormSq_term_le_lip
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
@@ -2734,6 +2734,7 @@ private theorem riemannianFiberNormSq_term_le_lip
           rw [pow_succ]
           ring
 
+omit [I.Boundaryless] in
 private theorem term_l2_lip
     (g : SmoothRiemannianMetric I M) (s i : ℕ)
     (A : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
@@ -2775,6 +2776,7 @@ private theorem term_l2_lip
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 private theorem term_h1_lip
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
@@ -2801,6 +2803,7 @@ private theorem term_h1_lip
             (bilinearSlotInsertionCoefficient (I := I) (M := M) g 0 A)‖ ^ 2 := by
       rw [Finset.mul_sum]
 
+omit [I.Boundaryless] in
 private theorem term_h2_lip
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
@@ -4883,7 +4886,7 @@ private theorem vb_inner_pair_factor_lip
         (C21 * Vb * Im) * ((pl2 * pl2) * u)) := by
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem vb_inner_bounds_lip
     (g : SmoothRiemannianMetric I M)
     (C12 C21 Vd Ib Vb Im p u : ℝ)
@@ -4940,7 +4943,7 @@ private theorem vb_outer_factorization_lip
         (x ^ 4 * (d ^ 2 + n ^ 2)) := by
   ring
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem vb_outer_bounds_lip
     (g gT gU : SmoothRiemannianMetric I M)
     (C Ct Bt Sin Kv Ki p u : ℝ)
@@ -6687,7 +6690,7 @@ private theorem connInn_pair_h1
   exact (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 2 _).trans
     (mul_le_mul_of_nonneg_left hp hfr)
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem fourtrace_jet_le
     (g : SmoothRiemannianMetric I M) (F : SmoothCcTensor g 4 2) :
     covariantJetNormSq (I := I) (M := M) g 2

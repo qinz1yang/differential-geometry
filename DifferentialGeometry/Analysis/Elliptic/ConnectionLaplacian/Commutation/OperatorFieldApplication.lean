@@ -173,8 +173,7 @@ theorem cometricTrace_ccOperatorFieldComp (g₀ : SmoothRiemannianMetric I M) (r
   rw [← ContinuousLinearMap.comp_assoc, ← ContinuousLinearMap.comp_assoc,
     cometricDoubleTraceFib_comp_slotExtend_two_eq (I := I) g₀ b s Φ x]
 
-omit [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem rawTensorConnLap_operatorFieldApplication_comm_of_rank (g₀ : SmoothRiemannianMetric I M) (b s : ℕ)
     (Φ : SmoothCcTensor g₀ b s) (W : SmoothCcTensor g₀ 0 b) :
     rawTensorConnLapSmooth (I := I) g₀ 0 s (operatorFieldApply (I := I) (M := M) g₀ b s Φ W) =
@@ -272,8 +271,7 @@ theorem rawConnLap_iteratedCovGrad_two_comm (g₀ : SmoothRiemannianMetric I M) 
         (covGrad (I := I) (M := M) g₀ 0 s (rawTensorConnLapSmooth (I := I) g₀ 0 s S)) := rfl
   rw [hxeq2]
 
-omit [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem rawConnLap_operatorFieldApplication_iteratedCovGrad_two_comm (g₀ : SmoothRiemannianMetric I M) (s t : ℕ)
     (C : SmoothCcTensor g₀ (s + 2) t) (S : SmoothCcTensor g₀ 0 s) :
     rawTensorConnLapSmooth (I := I) g₀ 0 t

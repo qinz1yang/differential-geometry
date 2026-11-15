@@ -281,6 +281,7 @@ theorem HasMoserTameBounds.operatorFieldComposition
       _ = C n * (U ^ 2 * A n + S ^ 2 * B n) *
           (1 + covariantJetNormSq (I := I) (M := M) g n T) := by ring
 
+omit [I.Boundaryless] in
 theorem HasMoserTameBounds.slotExtend {g : SmoothRiemannianMetric I M} {r c : ℕ}
     {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S : ℝ} {Φ : SmoothCcTensor g r c}
     (h : HasMoserTameBounds (I := I) (M := M) g T A S Φ) :
@@ -374,6 +375,7 @@ theorem HasMoserTameBounds.reindexContravariantSlots
     rw [one_mul] at hstep
     exact hstep.trans (h.2.2 n)
 
+omit [I.Boundaryless] in
 theorem HasMoserTameBounds.permuteCovariantSlots
     {g : SmoothRiemannianMetric I M} {r c : ℕ}
     {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S : ℝ} {Φ : SmoothCcTensor g r c}
@@ -467,7 +469,7 @@ private theorem riemannianFiberNormSq_ccTensor02Symm_le (g : SmoothRiemannianMet
   nlinarith [riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (2 + j) x
     ((iteratedCovGrad (I := I) g 0 2 j T).toSection x)]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem HasMoserTameBounds.symmetrization
     (g : SmoothRiemannianMetric I M) {δ₀ : ℝ}
     (hδ₀0 : 0 ≤ δ₀) :

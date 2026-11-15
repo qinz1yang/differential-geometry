@@ -41,7 +41,7 @@ def idTension (g h : SmoothRiemannianMetric I M) :
       (smoothOrthoFrame (I := I) g x i x)
       (smoothOrthoFrame (I := I) g x i x)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem idTension_eq (g h : SmoothRiemannianMetric I M) (x : M) :
     idTension (I := I) g h x =
       -(deTurckVF (I := I) g h :
@@ -59,7 +59,7 @@ def idTensionVF (g h : SmoothRiemannianMetric I M) :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
   -(deTurckVF (I := I) g h)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 @[simp] theorem idTensionVF_apply
     (g h : SmoothRiemannianMetric I M) (x : M) :
     idTensionVF (I := I) g h x = idTension (I := I) g h x := by
@@ -71,7 +71,7 @@ def diffeoTension (g h : SmoothRiemannianMetric I M)
   Diffeomorph.pushforward Φ
     (idTension (I := I) g (Diffeomorph.pullbackMetric h Φ))
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem tension_image (g h : SmoothRiemannianMetric I M)
     (Φ : M ≃ₘ⟮I, I⟯ M) (x : M) :
     diffeoTension (I := I) g h Φ (Φ x) =
@@ -81,7 +81,7 @@ theorem tension_image (g h : SmoothRiemannianMetric I M)
   rw [diffeoTension, Diffeomorph.pushforward_image,
     idTension_eq, map_neg]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem tension_eq_push (g h : SmoothRiemannianMetric I M)
     (Φ : M ≃ₘ⟮I, I⟯ M) (y : M) :
     diffeoTension (I := I) g h Φ y =
@@ -101,7 +101,7 @@ theorem tension_eq (g h : SmoothRiemannianMetric I M)
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) y := by
   rw [tension_eq_push, push_deTurckVF]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem harmonic_map_flow_has_negative_pushforward_deTurck_velocity
     (g : ℝ → SmoothRiemannianMetric I M)
     (h : SmoothRiemannianMetric I M) (T : ℝ)
@@ -143,7 +143,7 @@ theorem harmonic_map_flow_has_negative_deTurck_velocity
   intro x t ht
   simpa only [tension_eq] using hHMF x t ht
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
 @[simp] theorem tension_refl
     (g h : SmoothRiemannianMetric I M) (x : M) :
     diffeoTension (I := I) g h (Diffeomorph.refl I M ∞) x =

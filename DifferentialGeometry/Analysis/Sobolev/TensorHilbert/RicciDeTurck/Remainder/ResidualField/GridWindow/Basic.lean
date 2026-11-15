@@ -297,7 +297,7 @@ private lemma sharpGradKoszul_grid_convolution_bound
         Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) :=
   Combinatorics.boundedFactorGridWindow_convolution_le b c1 c2 p q i hb hc1 hc2 hp hq hq_nn
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma sharpGradKoszul_four_weight_norm_bound
     (g₀ : SmoothRiemannianMetric I M) (w : ℕ) (x : M)
     (Q1 Q2 Q3 Q4 : SmoothCcTensor g₀ 0 4) (c1 c2 c3 c4 W : ℝ)
@@ -1137,7 +1137,7 @@ private def sigmaQ2 : Equiv.Perm (Fin 6) :=
    fun i => (![2, 4, 1, 3, 5, 0] : Fin 6 → Fin 6) i,
    by decide, by decide⟩
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma qCommContractionWeights_unitModel_eq_kernel (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
@@ -1329,7 +1329,7 @@ private lemma qCommContractionWeights_unitModel_eq_kernel (P : SmoothCcTensor g�
   rw [connectionDifferenceIteratedCommutatorKernel_apply (I := I) g₀ g₁ x p q v0 v1]
   rw [hT1, hT2]
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma ricciOrderZeroAACommCoeffField_eq_decomposition (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w) :

@@ -264,6 +264,7 @@ theorem exists_deTurckVectorFieldCovector_markWindow (g₀ : SmoothRiemannianMet
   simpa using hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hKcg_nn hKwx_nn hCast
     (hwx g₁ P htie hδ_le hδ0 hδ)
 
+omit [I.Boundaryless] in
 theorem ipLowMark (g₀ : SmoothRiemannianMetric I M) :
     ∃ c : ℕ → ℝ, (∀ l, 0 ≤ c l) ∧
       ∀ (P : SmoothCcTensor g₀ 0 2) {u : ℕ} (om : SmoothCcTensor g₀ 0 1)

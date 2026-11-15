@@ -511,7 +511,7 @@ private lemma toModel_apply_tangent {n : ℕ} (x : M)
 
 end NormedToModelApply
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem cotangentCov_linearizedKoszul_eval
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
@@ -858,7 +858,7 @@ private lemma lkc_eq_endpoint_flat
   rw [hinner, smul_eq_mul]
   field_simp
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma lkc_basis_contMDiffOn
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
@@ -916,7 +916,7 @@ private lemma lkc_basis_contMDiffOn
     contMDiffOn_const.mul hbase
   exact hcomb.congr heq
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma metricSharp_linearizedKoszulCovec_contMDiff
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
@@ -940,7 +940,7 @@ private lemma metricSharp_linearizedKoszulCovec_contMDiff
   exact lkc_basis_contMDiffOn (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs Y Z α j
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem covDerivLinearizedConn_inner_towers
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
@@ -1607,7 +1607,7 @@ private lemma lichnerowiczCoefficient_unitTensorEval
   rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
 
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma linearizedKoszulCovec_eq_koszulCovGradCovec_general
     (g G : SmoothRiemannianMetric I M) (D : SmoothCcTensor g 0 2)
@@ -1646,7 +1646,7 @@ private lemma linearizedKoszulCovec_eq_koszulCovGradCovec_general
   rw [linearizedKoszulCovec_apply]
   rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem cotangentCov_linearizedKoszul_eval_general
     (g G : SmoothRiemannianMetric I M) (D : SmoothCcTensor g 0 2)

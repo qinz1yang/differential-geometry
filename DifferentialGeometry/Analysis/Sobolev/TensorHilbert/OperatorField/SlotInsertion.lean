@@ -383,7 +383,7 @@ private lemma bilinearSlotInsertionCoefficient_two_eq_reindex_slotExtend (g₀ :
   rw [← Tensor0SSpace.eval_eq, ← Tensor0SSpace.eval_eq]
   rw [hLHS, e1, e2, e3, e4, e5, e6]
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_iteratedCovGrad_bilinearSlotInsertionCoefficient_two_le
     (g₀ : SmoothRiemannianMetric I M)
     (A : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞

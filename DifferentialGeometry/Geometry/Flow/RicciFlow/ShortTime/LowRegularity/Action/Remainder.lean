@@ -263,7 +263,7 @@ def ricciConnectionDifferenceDerivativeFirstPairSwap : Equiv.Perm (Fin 4) :=
   ⟨![1, 0, 2, 3], ![1, 0, 2, 3], by decide, by decide⟩
 private def gradRotate : Equiv.Perm (Fin 4) :=
   ⟨![0, 2, 3, 1], ![0, 3, 1, 2], by decide, by decide⟩
-omit [NeZero (Module.finrank ℝ E)] sigmaCompactSpace in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] sigmaCompactSpace in
 private theorem ricciConnectionDifferenceCovariantDerivativeTensor_reindex
     (g gm : SmoothRiemannianMetric I M) :
     ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm =
@@ -3205,6 +3205,7 @@ private theorem conn_h2_rf
   simpa only [covariantJetNormSq, Nat.reduceAdd] using
     hFlow g₁ P htie hδ_le hδ0 hδ hsup 2 (by omega)
 
+omit [I.Boundaryless] in
 private theorem slot_h2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) :
@@ -3226,7 +3227,7 @@ private theorem slot_h2
           ‖iteratedCovGrad (I := I) g r s i Φ‖ ^ 2 := by
       rw [Finset.mul_sum]
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem reindex_h2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (ρ : Equiv.Perm (Fin r)) :
@@ -4072,7 +4073,7 @@ private theorem hp_const
   refine ⟨covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g S, ?_⟩
   rw [pow_zero, mul_one]
 
-omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem hp_add
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A B : ℝ}
@@ -4098,7 +4099,7 @@ private theorem hp_add
     _ = 2 * (A + B) *
         (1 + covariantJetNormSq (I := I) (M := M) g 3 P) ^ n := by ring
 
-omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem hp_sub
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A B : ℝ}
@@ -4120,7 +4121,7 @@ private theorem hp_sub
     _ = 2 * (A + B) *
         (1 + covariantJetNormSq (I := I) (M := M) g 3 P) ^ n := by ring
 
-omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [I.Boundaryless] [CompactSpace M] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem hp_smul
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A : ℝ} {S : SmoothCcTensor g r s}
@@ -4155,7 +4156,7 @@ private theorem hp_raise
   exact mul_le_mul_of_nonneg_left
     (pow_le_pow_right₀ hbase hnm) hS.1
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem hp_reindex
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A : ℝ} {S : SmoothCcTensor g r s}
@@ -4167,6 +4168,7 @@ private theorem hp_reindex
   rw [reindex_h2]
   exact hS.2
 
+omit [I.Boundaryless] in
 private theorem hp_slot
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A : ℝ} {S : SmoothCcTensor g r s}
@@ -4188,6 +4190,7 @@ private theorem hp_slot
     _ = ((Module.finrank ℝ E : ℝ) * A) *
         (1 + covariantJetNormSq (I := I) (M := M) g 3 P) ^ n := by ring
 
+omit [I.Boundaryless] in
 private theorem hp_slot2
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A : ℝ} {S : SmoothCcTensor g r s}
@@ -4200,6 +4203,7 @@ private theorem hp_slot2
   simpa only [slotExtendIter, Nat.add_zero, Nat.zero_add,
     Nat.reduceAdd] using h2
 
+omit [I.Boundaryless] in
 private theorem hp_slot3
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A : ℝ} {S : SmoothCcTensor g r s}
@@ -6051,7 +6055,7 @@ private theorem dagAct_h2_rf
     hp_app_of (I := I) (M := M) g P C hC (happ _ _) hd hPgrad
   simpa only [K, mul_one, Nat.reduceAdd, H2Poly] using hout.2
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem domperm_l2_sq
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g 0 s) (i : ℕ) :
@@ -6067,7 +6071,7 @@ private theorem domperm_l2_sq
   exact riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
     (I := I) (M := M) g σ S i x
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem covariantJetNormSq_two_domDomCongrSection
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g 0 s) :
@@ -6079,6 +6083,7 @@ theorem covariantJetNormSq_two_domDomCongrSection
   intro i _
   exact domperm_l2_sq (I := I) (M := M) g σ S i
 
+omit [I.Boundaryless] in
 private theorem rsperm_h2
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g r s) :
@@ -6090,7 +6095,7 @@ private theorem rsperm_h2
   intro i _
   exact rspermSq (I := I) (M := M) g σ S i
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 private theorem hp_domperm
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {s n : ℕ} {A : ℝ} {S : SmoothCcTensor g 0 s}
@@ -6102,6 +6107,7 @@ private theorem hp_domperm
   rw [covariantJetNormSq_two_domDomCongrSection]
   exact hS.2
 
+omit [I.Boundaryless] in
 private theorem hp_rsperm
     (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
     {r s n : ℕ} {A : ℝ} {S : SmoothCcTensor g r s}
@@ -6113,6 +6119,7 @@ private theorem hp_rsperm
   rw [rsperm_h2]
   exact hS.2
 
+omit [I.Boundaryless] in
 private theorem slot_iter2_h2
     (g : SmoothRiemannianMetric I M) (G : SmoothCcTensor g 0 4) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -6389,6 +6396,7 @@ private theorem curvMono_pair
     funext j
     fin_cases j <;> rfl
 
+omit [I.Boundaryless] in
 private theorem slot_iter4_h2
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 2) :
     covariantJetNormSq (I := I) (M := M) g 2

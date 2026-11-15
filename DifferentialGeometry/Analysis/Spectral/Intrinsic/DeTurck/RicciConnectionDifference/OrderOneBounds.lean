@@ -132,7 +132,7 @@ private theorem oneKer_split
         oneTerm3 (I := I) (M := M) g gm +
         oneTerm4 (I := I) (M := M) g gm) := rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem oneTerm_riemannianFiberNormSq
     (g gm : SmoothRiemannianMetric I M)
     (sigma : Equiv.Perm (Fin 4)) (q : Nat) (x : M) :
@@ -163,7 +163,7 @@ private theorem oneTerm_riemannianFiberNormSq
             (connectionDifferenceContravariantInsertionField (I := I) g gm).toSection y) d) := rfl
   rw [hy, slotPermCLM_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem reindexedOneTerm_riemannianFiberNormSq
     (g gm : SmoothRiemannianMetric I M)
     (sigma : Equiv.Perm (Fin 4)) (rho : Equiv.Perm (Fin 3))
@@ -184,7 +184,7 @@ private theorem reindexedOneTerm_riemannianFiberNormSq
       (connectionDifferenceContravariantInsertionField (I := I) g gm)) rho q x]
   exact oneTerm_riemannianFiberNormSq (I := I) (M := M) g gm sigma q x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem linearizedRicciConnectionDifferenceOrderOneKernel_fiberNormSq_le
     (g gm : SmoothRiemannianMetric I M) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 3 4 x

@@ -127,6 +127,7 @@ private theorem norm_add_cross_scalar_close
       base + (Cfun0 ^ 2 + 2 * (Crc * (dimR * Cfun1))) * sum ^ 2 := by
   nlinarith
 
+omit [BoundarylessManifold I M] in
 theorem bochner_step_uniform
     (g₀ : SmoothRiemannianMetric I M) (s k : ℕ)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -423,7 +424,7 @@ theorem roughLapComm_uniform
         ≤ Fc p * fullSum + Cm (p + 1) * fullSum := add_le_add harm1 harm2
       _ = (Fc p + Cm (p + 1)) * fullSum := hfinal
 
-omit [CompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem rawConnLapIter_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -648,6 +649,7 @@ theorem baseAddLower_uniform
       linarith [this]
     exact norm_add_cross_scalar_close hcross_le hDnorm_sq
 
+omit [BoundarylessManifold I M] in
 theorem bochner_step_hcurv
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -701,7 +703,7 @@ private theorem lap_shift_le
   have hnn : 0 ≤ ‖rawTensorConnLapIter (I := I) g₀ 0 s 0 S‖ := norm_nonneg _
   linarith [key, hmono, hnn]
 
-omit [CompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iterRawLap_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -989,7 +991,7 @@ theorem hsCovsum_uniform
   rw [Real.sqrt_sq hnorm_nn, Real.sqrt_sq hrhs_nn] at hsqrt
   simpa only [hSall_def] using hsqrt
 
-omit [CompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iterLapGradComm_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -1159,7 +1161,7 @@ theorem iterLapGradComm_uniform
         _ = (Fc p * (∑ a ∈ Finset.range (p + 2), Cmaster a) +
               coefB p * (∑ q ∈ Finset.range (p + 3), Cfun q)) * FULL := by ring
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem rawConnLapCovComm_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -1357,6 +1359,7 @@ private lemma baseAddLower_tail
     A + 2 * I + D ≤ A + (C0 + 2 * (X * Y)) * S ^ 2 := by
   nlinarith
 
+omit [BoundarylessManifold I M] in
 theorem bochner_step_action
     (g₀ : SmoothRiemannianMetric I M) (s k : ℕ)
     (K : ℝ) (hact : IsCurvAction0 (I := I) (M := M) g₀ (s + k) K)
@@ -1911,7 +1914,7 @@ theorem roughLapComm_const
         ≤ Fc p * fullSum + roughLapCommC Fc m (p + 1) * fullSum := add_le_add harm1 harm2
       _ = (Fc p + roughLapCommC Fc m (p + 1)) * fullSum := hfinal
 
-omit [CompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem rawConnLapIter_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -2132,6 +2135,7 @@ theorem baseAddLower_const
       (roughLapCommC Fc (j + 1) 0 ^ 2)
       hcross_le' hDnorm_sq
 
+omit [BoundarylessManifold I M] in
 theorem bochnerStep_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -2179,6 +2183,7 @@ private theorem elliptic_engine_step_scalar_close
   rw [heq]
   exact hsq
 
+omit [BoundarylessManifold I M] in
 private theorem elliptic_engine_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -2303,6 +2308,7 @@ private theorem elliptic_engine_const
       exact mul_le_mul_of_nonneg_right (le_max_right _ _)
         (Finset.sum_nonneg (fun _ _ => norm_nonneg _))
 
+omit [BoundarylessManifold I M] in
 theorem ellipticLapSum_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -2372,7 +2378,7 @@ theorem jetEven_const
     _ = ((2 * k + 1 : ℕ) : ℝ) * (ellipticEngC Fc (Module.finrank ℝ E) (2 * k) * ((k : ℝ) + 1)) * Nspec := by
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; push_cast; ring
 
-omit [CompactSpace M] [BoundarylessManifold I M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iterRawLap_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -2669,7 +2675,7 @@ theorem hsCovsum_uniform_const
   rw [Real.sqrt_sq hnorm_nn, Real.sqrt_sq hrhs_nn] at hsqrt
   simpa only [hSall_def] using hsqrt
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem lapGradComm_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -2846,7 +2852,7 @@ theorem lapGradComm_const
               (∑ q ∈ Finset.range (p + 3), lapGradCommC Fc (Module.finrank ℝ E) i q)) * FULL := by
           ring
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem lapCovComm_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -3039,6 +3045,7 @@ theorem covsum_hs_uniform_const
     subst hn
     exact jetOdd_const (I := I) (M := M) g₀ Fc hFc hcurv s k S
 
+omit [BoundarylessManifold I M] in
 theorem elliptic_lapSum_uniform
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)

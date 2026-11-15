@@ -889,6 +889,7 @@ private theorem connSec_h1_eq
   rw [connSec_sub_eq (I := I) (M := M) g gT gU]
   exact raisePerm_h1 (I := I) (M := M) g _
 
+omit [I.Boundaryless] in
 private theorem slotExt_norm_le
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
     (Φ : SmoothCcTensor g r s) :
@@ -949,6 +950,7 @@ private theorem reindex_sub_c1
     reindexCoefficientInputSlotsFiber_apply, reindexCoefficientInputSlotsFiber_apply,
     sub_apply]
 
+omit [I.Boundaryless] in
 private theorem insert_h2
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
@@ -1098,7 +1100,7 @@ private theorem kerOfIns_sub
     reindex_sub_c1 (I := I) (M := M)]
   module
 
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem outPerm_riemannianFiberNormSq
     (g : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (Q : SmoothCcTensor g 3 4)
@@ -1123,6 +1125,7 @@ private theorem outPerm_riemannianFiberNormSq
             Q.toSection y) d) := rfl
   rw [hy, slotPermCLM_apply, Tensor0SSpace.toModel_ofModel]
 
+omit [I.Boundaryless] in
 private theorem outPerm_norm
     (g : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (Q : SmoothCcTensor g 3 4)
@@ -1139,6 +1142,7 @@ private theorem outPerm_norm
     (Filter.Eventually.of_forall fun x =>
       outPerm_riemannianFiberNormSq (I := I) (M := M) g σ Q q x)
 
+omit [I.Boundaryless] in
 private theorem fullPerm_norm
     (g : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3))
@@ -1156,6 +1160,7 @@ private theorem fullPerm_norm
         norm_reindexCoefficientInputSlots_eq (I := I) (M := M)]
     _ = _ := outPerm_norm (I := I) (M := M) g σ Q q
 
+omit [I.Boundaryless] in
 private theorem kerOfIns_h2
     (g : SmoothRiemannianMetric I M)
     (Q : SmoothCcTensor g 3 4) :
@@ -2755,6 +2760,7 @@ theorem covariantJetNormSq_two_reindexCoefficientInputSlots
   rw [iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M),
     norm_reindexCoefficientInputSlots_eq (I := I) (M := M)]
 
+omit [I.Boundaryless] in
 private theorem correctionPk3_h2
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
@@ -3391,6 +3397,7 @@ theorem deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace
   rw [reindexCoefficientInputSlotsFiber_apply, deTurckLieTraceFib,
     ContinuousLinearMap.comp_apply, domDomCongrFibPerm_apply]
 
+omit [I.Boundaryless] in
 private theorem slots_h2
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (Ψ : SmoothCcTensor g 1 2) :

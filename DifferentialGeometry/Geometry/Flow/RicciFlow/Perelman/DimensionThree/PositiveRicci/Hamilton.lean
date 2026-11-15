@@ -30,7 +30,7 @@ variable [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-omit [NeZero (Module.finrank Real E)] in
+omit [I.Boundaryless] [NeZero (Module.finrank Real E)] in
 theorem hamilton_positive_ricci
     (hM : isClosedThreeManifold (I := I) (M := M))
     (hpos : admitsPositiveRicci (I := I) (M := M)) :

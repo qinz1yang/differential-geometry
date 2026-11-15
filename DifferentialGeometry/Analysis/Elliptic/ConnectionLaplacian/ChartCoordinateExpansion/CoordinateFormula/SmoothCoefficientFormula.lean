@@ -902,6 +902,7 @@ private theorem rawTensorConnLap_chartα_raw_eq_T₀_linear_formula_pointwise
   rw [hLeibniz_pair']
   exact linearFormula_algebra Idx Jdx P R PP IG GC GC0 CF DCF LC Γ1 Γ0
 
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_chartα_raw_eq_T₀_linear_formula
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))

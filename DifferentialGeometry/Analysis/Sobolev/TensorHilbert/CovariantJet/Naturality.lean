@@ -94,6 +94,7 @@ theorem iteratedCovGrad_slotExtend_norm_sq_le
   rw [integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_slotExtend_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) {m : ℕ}
     (Φ : SmoothCcTensor g r s) :
@@ -174,6 +175,7 @@ theorem iteratedCovGrad_rsDomDomCongrSection_norm_sq
         rw [rsDomDomCongrSection_toSection,
           toModel_rsDomDomCongr_apply]) i x
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_rsDomDomCongrSection
     (g : SmoothRiemannianMetric I M) {r s m : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g r s) :
@@ -233,6 +235,7 @@ theorem domDomCongrSection_sub
   simp only [sub_apply,
     ContinuousMultilinearMap.domDomCongr_apply]
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_bilinearSlotInsertionCoefficient_succ_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) {m : ℕ}
     (A : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
@@ -249,6 +252,7 @@ theorem covariantJetNormSq_bilinearSlotInsertionCoefficient_succ_le
   exact covariantJetNormSq_slotExtend_le
     (I := I) (M := M) g (s + 1) (s + 1 + 1) _
 
+omit [I.Boundaryless] in
 theorem covariantJetNormSq_bilinearSlotInsertionCoefficient_two_le
     (g : SmoothRiemannianMetric I M) {m : ℕ}
     (A : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
