@@ -24,16 +24,17 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry (roundMetric roundMetric_ricciTensor)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
-theorem CylinderReference.metric_eq_cylinderReferenceMetric (C : CylinderReference) {s : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Neck.CylinderReference.metric_eq_cylinderReferenceMetric (C : CylinderReference) {s : ℝ}
     (hs : s ≤ 0) : C.metric s = cylinderReferenceMetric s := by
   apply SmoothRiemannianMetric.ext_inner
   intro y v w
   rw [C.inner_eq s hs, cylinderReferenceMetric_inner s hs]
 
-theorem sqrt_inner_ricciSharp_cylinderReferenceMetric_le {s : ℝ} (hs : s ≤ 0) (y : Cylinder)
+theorem _root_.DifferentialGeometry.Geometry.Curvature.sqrt_inner_ricciSharp_cylinderReferenceMetric_le {s : ℝ} (hs : s ≤ 0) (y : Cylinder)
     (v : TangentSpace CylinderModel y) :
     Real.sqrt ((cylinderReferenceMetric s).inner y (ricciSharp (cylinderReferenceMetric s) y v)
         (ricciSharp (cylinderReferenceMetric s) y v)) ≤

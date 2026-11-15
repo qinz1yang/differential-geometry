@@ -15,13 +15,14 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
-theorem collar_ball_subset_image_of_eps_lt_one (C : CylinderReference)
+theorem _root_.DifferentialGeometry.Geometry.Neck.collar_ball_subset_image_of_eps_lt_one (C : CylinderReference)
     (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph CylinderModel ThreeSpaceModel Cylinder M ∞)
     {U : Set Cylinder} {times : Set ℝ} {order : ℕ} {eps R : ℝ}
     {h : ℝ → SmoothRiemannianMetric CylinderModel Cylinder}

@@ -12,10 +12,11 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private theorem abs_sub_le_of_path_bound
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
@@ -43,7 +44,7 @@ theorem exists_spatial_neck_slab_oscillation_constant :
         ∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1),
           ∀ y ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1),
             |f x - f y| ≤ D * L / Real.sqrt (metricScalarAt g p) := by
-  obtain ⟨D, hD, htrans⟩ := exists_transverse_shortcuts_uniform_in_manifold.{u}
+  obtain ⟨D, hD, htrans⟩ := Geometry.Metric.exists_transverse_shortcuts_uniform_in_manifold.{u}
   have hshort : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold ThreeSpaceModel ∞ M] (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (p : M)
       (nk : SpatialNeck g eps p), ∀ x ∈ nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1),
@@ -187,4 +188,4 @@ theorem exists_spatial_neck_slab_oscillation_constant :
   exact DifferentialGeometry.Geometry.Neck.exists_uniform_neck_slab_oscillation
     D 2 hD (by norm_num) hshort haxial
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

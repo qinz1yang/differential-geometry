@@ -16,10 +16,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open KappaSolutions.CylinderDiagonalQuotient
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -48,7 +49,7 @@ theorem exists_compact_domain_diagonal_slab_with_cap_core
   rw [hr]
   exact nonempty_cap_core_diagonal_slab d hL
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 
@@ -61,9 +62,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem exists_compact_domain_diagonal_slab_with_cap_core_around_point
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -78,7 +80,7 @@ theorem exists_compact_domain_diagonal_slab_with_cap_core_around_point
   rw [hK]
   exact (Geometry.Metric.Cylinder.CylinderDiagonalQuotient.mem_interior_image_slab_iff d L p).2 hp
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 
@@ -93,10 +95,11 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open KappaSolutions.CylinderDiagonalQuotient
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem exists_compact_domain_diagonal_slab_with_cap_core_and_collar
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -129,7 +132,7 @@ theorem exists_compact_domain_diagonal_slab_with_cap_core_and_collar
   exact ⟨Geometry.Metric.Cylinder.CylinderDiagonalQuotient.image_slab_subset_interior_of_lt d hLR, htube, hdom, himage, hin, hout,
     hunion, hover, hfront, hdisj⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 

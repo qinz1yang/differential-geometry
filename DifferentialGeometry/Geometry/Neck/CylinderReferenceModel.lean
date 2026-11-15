@@ -45,13 +45,14 @@ open scoped Manifold ContDiff ENNReal Topology
 open scoped Bundle
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 def cylinderReferenceMetric (s : ℝ) : SmoothRiemannianMetric CylinderModel Cylinder :=
   cylinderMetric (I := SphereModel)
@@ -137,4 +138,4 @@ theorem cylinderReferenceMetric_zero_ne_neg_one (y : Cylinder) :
   rw [h1] at h2
   norm_num at h2
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

@@ -32,7 +32,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 section Calculus
 
@@ -57,6 +57,10 @@ theorem hasDerivWithinAt_iteratedDerivWithin_time
   exact h.congr_deriv heq.symm
 
 end Calculus
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

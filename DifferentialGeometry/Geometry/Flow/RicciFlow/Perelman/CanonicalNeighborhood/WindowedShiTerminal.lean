@@ -20,6 +20,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Conne
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Integral.Measure
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -31,7 +32,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-def windowedShiConstant (K : ℝ) (m : ℕ) : ℝ :=
+def _root_.DifferentialGeometry.Geometry.Neck.windowedShiConstant (K : ℝ) (m : ℕ) : ℝ :=
   shiLocalUniformBound 3 m (sourceCurvatureBound 3 K) (Real.sqrt (sourceCurvatureBound 3 K)) *
     sourceCurvatureBound 3 K
 
@@ -330,6 +331,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -429,6 +431,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 

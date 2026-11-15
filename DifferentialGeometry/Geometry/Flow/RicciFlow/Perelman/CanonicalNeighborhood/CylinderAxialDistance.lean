@@ -9,9 +9,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem CylinderReference.axial_edist_le (C : CylinderReference) (p : Sphere 2) (a b : ℝ) :
     riemannianEDistOf (C.metric 0) (p, a) (p, b) ≤ ENNReal.ofReal |a - b| := by
@@ -29,7 +30,7 @@ theorem CylinderReference.axial_edist_le (C : CylinderReference) (p : Sphere 2) 
 theorem exists_cylinderReference_axial_distance_error :
     ∃ D : ℝ, 0 < D ∧ ∀ (C : CylinderReference) (x y : Cylinder),
       |((riemannianEDistOf (C.metric 0) x y).toReal - |x.2 - y.2|)| ≤ D := by
-  obtain ⟨B, hB, hpaths⟩ := exists_roundSphere_path_length_bound
+  obtain ⟨B, hB, hpaths⟩ := Geometry.Metric.exists_roundSphere_path_length_bound
   refine ⟨Real.sqrt 2 * B, mul_pos (Real.sqrt_pos.mpr (by norm_num)) hB, ?_⟩
   intro C x y
   obtain ⟨gamma, hg0, hg1, hg, hlen⟩ := hpaths x.1 y.1
@@ -56,4 +57,4 @@ theorem exists_cylinderReference_axial_distance_error :
   rw [abs_le]
   constructor <;> linarith [mul_pos (Real.sqrt_pos.mpr (show (0 : ℝ) < 2 by norm_num)) hB]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

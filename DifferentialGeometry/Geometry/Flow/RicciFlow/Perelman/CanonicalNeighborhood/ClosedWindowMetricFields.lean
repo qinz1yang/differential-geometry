@@ -80,7 +80,7 @@ private theorem metric_timeJet_eval
   exact he
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem exists_field_of_chart_components
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_field_of_chart_components
     (T : (x : M) → Bundle.continuousMultilinearMap ℝ 2 E (TangentSpace I) x)
     (hT : ∀ p : M, ∀ slots : Fin 2 → Fin (Module.finrank ℝ E),
       ContMDiffAt I 𝓘(ℝ) ∞
@@ -113,7 +113,7 @@ private theorem exists_metric_timeJet_field
         (fun s => metricTensorField (S.base.metric s) x) (Icc c b) t := by
   let T := fun x => iteratedDerivWithin q
     (fun s => metricTensorField (S.base.metric s) x) (Icc c b) t
-  apply exists_field_of_chart_components T
+  apply Geometry.Neck.exists_field_of_chart_components T
   intro p slots
   obtain ⟨V, hV, hpV, hVt, hjets⟩ :=
     solution_chartGram_timeJets_contDiffOn_closed S hS hac hcb hslab hreg p

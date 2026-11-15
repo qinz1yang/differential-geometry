@@ -29,11 +29,12 @@ theorem not_subsingleton_fundamentalGroup_realProjectiveThree :
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -73,4 +74,4 @@ theorem subsingleton_fundamentalGroup_sphereThree (x₀ : Sphere 3) :
       (E := EuclideanSpace ℝ (Fin 4)) (n := 3) (by norm_num)
   exact inferInstance
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

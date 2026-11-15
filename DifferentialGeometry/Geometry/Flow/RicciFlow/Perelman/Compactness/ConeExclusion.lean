@@ -51,7 +51,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [SigmaCompactSpace M] {W : Type*} [MetricSpace W]
 
-private theorem actual_curvature_scale_bounds
+private theorem _root_.DifferentialGeometry.Geometry.Neck.actual_curvature_scale_bounds
     (Q A d : ℕ → ℝ) (hA : ∀ i, 0 < A i) (hd : ∀ i, 0 ≤ d i)
     (hQ : Tendsto Q atTop atTop)
     (hratio : Tendsto (fun i => A i / Q i) atTop (𝓝 1))
@@ -124,7 +124,7 @@ theorem rescaled_end_cone_exclusion
       Q (j n) * dist (x (j n) : UniformSpace.Completion W) q0 ^ 2 ≤ B := by
     obtain ⟨B, hB⟩ := hupper
     exact ⟨B, hj.tendsto_atTop hB⟩
-  obtain ⟨hAtop, B, hcenter⟩ := actual_curvature_scale_bounds (fun n => Q (j n)) A
+  obtain ⟨hAtop, B, hcenter⟩ := Geometry.Neck.actual_curvature_scale_bounds (fun n => Q (j n)) A
     (fun n => dist (x (j n) : UniformSpace.Completion W) q0) hA (fun _ => dist_nonneg)
     (hQ.comp hj.tendsto_atTop) hratio hc (hj.tendsto_atTop hlower) hupper'
   exact riemannian_rescaled_cone_solution_exclusion gW hWmetric cone (fun n => x (j n)) A hA hAtop (Real.sqrt (c / 2)) B

@@ -288,22 +288,24 @@ theorem nonempty_closedModelCounterexample {eps kappa sigma r : ℝ} {Phi : ℝ 
               one_le_T := hT, S := S, hyp := hyp, point := x, time := t, time_mem := ht
               scalar_ge := hR, bad := hbad }⟩
 
-private def adapterDepth (small : ℝ) (n : ℕ) : ℝ := max (modelDepth small) (n : ℝ)
+open DifferentialGeometry.Geometry.Neck
 
-private def adapterRadius (eps small : ℝ) (n : ℕ) : ℝ :=
+private def _root_.DifferentialGeometry.Geometry.Neck.adapterDepth (small : ℝ) (n : ℕ) : ℝ := max (modelDepth small) (n : ℝ)
+
+private def _root_.DifferentialGeometry.Geometry.Neck.adapterRadius (eps small : ℝ) (n : ℕ) : ℝ :=
   min (Real.sqrt eps) (1 / (8 * adapterDepth small n + 1))
 
-private theorem adapterDepth_nonneg (small : ℝ) (n : ℕ) : 0 ≤ adapterDepth small n :=
+private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterDepth_nonneg (small : ℝ) (n : ℕ) : 0 ≤ adapterDepth small n :=
   le_trans (Nat.cast_nonneg n) (le_max_right _ _)
 
-private theorem modelDepth_le_adapterDepth (small : ℝ) (n : ℕ) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.modelDepth_le_adapterDepth (small : ℝ) (n : ℕ) :
     modelDepth small ≤ adapterDepth small n := le_max_left _ _
 
-private theorem adapterDepth_pos {small : ℝ} (hsmall : 0 < small) (n : ℕ) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterDepth_pos {small : ℝ} (hsmall : 0 < small) (n : ℕ) :
     0 < adapterDepth small n :=
   lt_of_lt_of_le (inv_pos.mpr hsmall) (le_max_left _ _)
 
-private theorem adapterDepth_tendsto (small : ℝ) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterDepth_tendsto (small : ℝ) :
     Filter.Tendsto (adapterDepth small) Filter.atTop Filter.atTop := by
   have hnat : Filter.Tendsto (fun i : ℕ => (i : ℝ)) Filter.atTop Filter.atTop := by
     refine Filter.tendsto_atTop_atTop.2 fun b => ⟨⌈b⌉₊, fun n hn => ?_⟩
@@ -311,15 +313,15 @@ private theorem adapterDepth_tendsto (small : ℝ) :
     exact_mod_cast hn
   exact Filter.tendsto_atTop_mono (fun n => le_max_right _ _) hnat
 
-private theorem adapterRadius_pos {eps : ℝ} (small : ℝ) (heps : 0 < eps) (n : ℕ) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterRadius_pos {eps : ℝ} (small : ℝ) (heps : 0 < eps) (n : ℕ) :
     0 < adapterRadius eps small n := by
   have hd := adapterDepth_nonneg small n
   exact lt_min (Real.sqrt_pos.mpr heps) (div_pos one_pos (by linarith))
 
-private theorem adapterRadius_le_sqrt (eps small : ℝ) (n : ℕ) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterRadius_le_sqrt (eps small : ℝ) (n : ℕ) :
     adapterRadius eps small n ≤ Real.sqrt eps := min_le_left _ _
 
-private theorem adapterDepth_le_threshold {eps : ℝ} (small : ℝ) (heps : 0 < eps) (n : ℕ) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterDepth_le_threshold {eps : ℝ} (small : ℝ) (heps : 0 < eps) (n : ℕ) :
     8 * adapterDepth small n + 1 ≤ (adapterRadius eps small n)⁻¹ ^ 2 := by
   have hd := adapterDepth_nonneg small n
   have hA : (0:ℝ) < 8 * adapterDepth small n + 1 := by linarith

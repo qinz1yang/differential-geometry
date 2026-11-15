@@ -68,7 +68,7 @@ theorem WindowedModelWitness.curvature_bound_on_canonical_domain
   rw [← mul_assoc, mul_inv_cancel₀ W.scalar_pos.ne', one_mul] at hh
   simpa only [mul_comm] using hh
 
-private theorem canonicalBounds_volume_lower_bound_of_scale
+private theorem _root_.DifferentialGeometry.Geometry.Neck.canonicalBounds_volume_lower_bound_of_scale
     {a b q : ℝ} {vModel vScaled vSource : ℝ≥0∞}
     (ha : 0 ≤ a) (hq : 0 < q)
     (hmodel : ENNReal.ofReal b ≤ vModel)
@@ -124,7 +124,7 @@ theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain
   have hscale := volume_scale_apply (I := ThreeSpaceModel) (S.scalar t x) W.scalar_pos
     (S.base.metric t) (W.embedding '' K.domain.carrier)
   rw [hdim] at hscale hge
-  exact canonicalBounds_volume_lower_bound_of_scale
+  exact Geometry.Neck.canonicalBounds_volume_lower_bound_of_scale
     (Real.sqrt_nonneg _) W.scalar_pos hmodel hge hscale
 
 theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain_of_le_half

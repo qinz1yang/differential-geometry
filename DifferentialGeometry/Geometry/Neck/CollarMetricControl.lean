@@ -13,9 +13,10 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped Topology Manifold ContDiff ENNReal EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -156,4 +157,4 @@ theorem collar_crossing_length_lower (C : CylinderReference)
     (edistOf_le_metricPathELength (C.metric 0) hab hgamma))).trans
       (DifferentialGeometry.Geometry.Metric.Collar.collar_pathELength_bounds
         C g F cmp hmetric heps hzero hsource hgamma hU).1
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

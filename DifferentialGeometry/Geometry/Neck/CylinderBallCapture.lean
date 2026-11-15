@@ -9,10 +9,11 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem CylinderReference.closedBall_subset_slab (C : CylinderReference)
     (p : Cylinder) {R : ℝ} (hR : 0 ≤ R) :
@@ -114,4 +115,4 @@ theorem collar_length_lower_of_leaves (C : CylinderReference)
   exact hnot (collar_short_curve_stays C g F cmp hmetric heps hzero hR hsource hslab
     p hgamma hstart hshort s hs)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

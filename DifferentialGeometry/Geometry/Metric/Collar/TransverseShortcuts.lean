@@ -14,10 +14,12 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped Topology Manifold ContDiff ENNReal EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Metric.Collar
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -25,7 +27,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem CylinderReference.transverse_length_le (C : CylinderReference)
+theorem _root_.DifferentialGeometry.Geometry.Neck.CylinderReference.transverse_length_le (C : CylinderReference)
     (z : ℝ) {gamma : ℝ → Sphere 2} {a b : ℝ}
     (hgamma : ContMDiffOn 𝓘(ℝ, ℝ) SphereModel 1 gamma (Icc a b)) :
     metricPathELength (C.metric 0) (fun s => (gamma s, z)) a b ≤
@@ -136,12 +138,13 @@ theorem exists_transverse_shortcuts_uniform_in_manifold :
         rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.sqrt_nonneg _), ← pow_two,
           Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), ← ENNReal.ofReal_mul (by norm_num)]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric.Collar
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -160,7 +163,7 @@ theorem exists_uniform_transverse_shortcuts :
         (∀ s ∈ Icc (0 : ℝ) 1, gamma s ∈ F '' (univ ×ˢ ({z} : Set ℝ))) ∧
         metricPathELength (g 0) gamma 0 1 ≤ ENNReal.ofReal D := by
   obtain ⟨D, hD, hshortcuts⟩ :=
-    DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.exists_transverse_shortcuts_uniform_in_manifold
+    DifferentialGeometry.Geometry.Metric.exists_transverse_shortcuts_uniform_in_manifold
   exact ⟨D, hD, hshortcuts M⟩
 
 end DifferentialGeometry.Geometry.Metric.Collar

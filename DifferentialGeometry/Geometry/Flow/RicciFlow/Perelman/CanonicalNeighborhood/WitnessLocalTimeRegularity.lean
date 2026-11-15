@@ -38,7 +38,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
   [SigmaCompactSpace N]
 
-private local instance localTimeAmbientC1 : IsManifold I 1 M :=
+private local instance _root_.DifferentialGeometry.Geometry.Neck.localTimeAmbientC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private theorem local_time_tower_chart_contDiffOn_closed

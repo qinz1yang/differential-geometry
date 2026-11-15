@@ -23,7 +23,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem metricDistance_scaleMetric (c : ℝ) (hc : 0 < c)
+theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_scaleMetric (c : ℝ) (hc : 0 < c)
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (x y : M) :
     metricDistance (scaleMetric (I := ThreeSpaceModel) c hc g) x y =
       Real.sqrt c * metricDistance g x y := by
@@ -101,7 +101,7 @@ theorem metricDistance_le_of_roundComponent_diameterBound
     rw [metricDistance]
     exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hb).trans_eq
       (ENNReal.toReal_ofReal (by positivity))
-  rw [metricDistance_scaleMetric (S.scalar t x) RC.Q_pos (S.base.metric t)
+  rw [Geometry.Neck.metricDistance_scaleMetric (S.scalar t x) RC.Q_pos (S.base.metric t)
     (RC.map RC.p) (RC.map z)] at hmd
   rw [le_div_iff₀ hspos]
   simpa only [mul_comm] using hmd
@@ -138,7 +138,7 @@ theorem metricDistance_le_of_roundComponent_edistDiameter {Dia : ℝ}
   let : CompactSpace RC.Z := RC.compact
   exact metricDistance_le_of_roundComponent_diameterBound RC heps0 heps1 h.1 (h.2 RC)
 
-theorem exists_roundSphereThree_edistDiameterBound (x : RoundSphereThree) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_roundSphereThree_edistDiameterBound (x : RoundSphereThree) :
     ∃ Dia : ℝ, 0 ≤ Dia ∧ ∀ z : RoundSphereThree,
       riemannianEDistOf (I := ThreeSpaceModel) roundSphereThreeMetric x z ≤ ENNReal.ofReal Dia := by
   obtain ⟨R, hRpos, hRball⟩ := exists_roundSphereThree_ball_eq_univ x
