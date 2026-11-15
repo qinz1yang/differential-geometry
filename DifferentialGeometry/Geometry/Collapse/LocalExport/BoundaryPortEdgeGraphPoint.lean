@@ -282,7 +282,7 @@ theorem edge_model_tag_comparison
       (hda w hw)).2
   · have hkc : k.1 ∈ P.zero.centres := (Set.Finite.mem_toFinset _).mp k.2
     refine ⟨fun hl => ?_, fun hl => Or.inl fun hxs => hl ⟨hkc, x, hxs, hxD⟩⟩
-    have hkl : k.1 ∈ zeroMeetingList_BPE P.zero i (20 * Δ) := hl
+    have hkl : k.1 ∈ Collapse.zeroMeetingListOn P.zero i (20 * Δ) := hl
     obtain ⟨hk', hmeet⟩ := hkl
     obtain ⟨hshell, O, hO, hDO, hsm⟩ := hcl k.1 hk' hmeet
     have hrad : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.zero.zero k.1 hkc).radial x :=
@@ -342,7 +342,7 @@ theorem edge_model_comparison
               aZ k * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) y w| < θ)
     {x : X} (hx : x ∈ ball i (100 * Δ * ρ i)) (hη : |P.edgeB.coord i x| ≤ 8 * Δ)
     (ht : edgeHeight P.toLocalChartFamilyWithEdgeFamilyOn x ≤ 8 * Δ) :
-    ‖(ρ i)⁻¹ • blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
+    ‖(ρ i)⁻¹ • Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
         x -
         edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i
           (edgeModelBlockSign P.toLocalChartFamilyWithEdgeFamilyOn P.zero aS aE aZ)
@@ -350,7 +350,7 @@ theorem edge_model_comparison
         (edgeSlimListCountBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
         ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-            (blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero))
+            (Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero))
                 x w -
           fderiv ℝ (edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i
             (edgeModelBlockSign P.toLocalChartFamilyWithEdgeFamilyOn P.zero aS aE aZ)
@@ -423,7 +423,7 @@ theorem edge_model_comparison
       · simp only [hQt, ↓reduceIte, smul_zero, hcomp0 t hl]
         simp
   · intro w hw
-    have hfun : blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn
+    have hfun : Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn
         P.zero) =
         fun y => blockRestrict (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
           (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero y) := rfl

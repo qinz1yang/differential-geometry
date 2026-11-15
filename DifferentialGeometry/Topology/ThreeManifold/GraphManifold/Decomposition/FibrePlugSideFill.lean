@@ -27,10 +27,10 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
 
 theorem boundedPlugSideLevel_of_le (t : Bool) {q : ℂ × Circle} (h2 : ‖q.1‖ ≤ 2) :
-    E.boundedPlugSideLevel h t q = stripLevel (E.boundedPlugSideHost h)
-      ((vRadius (E.boundedPlugSideHost h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ)) := by
+    E.boundedPlugSideLevel h t q = stripLevel (E.plugHostSide h)
+      ((vRadius (E.plugHostSide h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ)) := by
   unfold boundedPlugSideLevel
-  rw [(sideData (E.boundedPlugSideHost h) t).point_of_le_two (q := (q.2, ‖q.1‖)) h2]
+  rw [(sideData (E.plugHostSide h) t).point_of_le_two (q := (q.2, ‖q.1‖)) h2]
 
 variable (hlin : E.IsLinearSeam j)
 
@@ -41,7 +41,7 @@ theorem boundedPlugSideCharts_tube_cover (t : Bool) {q : ℂ × Circle} (hq : E.
       (E.boundedPlugSideCharts h hlin).liftMap t q := by
   have he₁ := (E.boundedPlugSideCharts h hlin).he₁
   by_cases h32 : ‖q.1‖ ≤ 3 / 2
-  · have hR : 2 ≤ vRadius (E.boundedPlugSideHost h) (2 * ‖q.1‖) :=
+  · have hR : 2 ≤ vRadius (E.plugHostSide h) (2 * ‖q.1‖) :=
       two_le_vRadius _ (by positivity) (by linarith)
     rw [E.boundedPlugSideLevel_of_le h t (by linarith)] at hlev ⊢
     have hu := eq_exp_of_level hR hlev
@@ -57,7 +57,7 @@ theorem boundedPlugSideCharts_tube_cover (t : Bool) {q : ℂ × Circle} (hq : E.
     rw [SplitCharts.tubeMap_of_nonpos _ (E.boundedPlugSideCharts_seam_zero h hlin) _ hsp,
       planeOf_capPoint s hz, SplitCharts.liftMap_of_le _ t h32]
     have hside : SplitCharts.side (capPoint s ((1 / 3 : ℝ) • q.1),
-        stripLevel (E.boundedPlugSideHost h) ((vRadius (E.boundedPlugSideHost h) (2 * ‖q.1‖) :
+        stripLevel (E.plugHostSide h) ((vRadius (E.plugHostSide h) (2 * ‖q.1‖) :
             ℂ) * (q.2 : ℂ))) = s := by
       apply SplitCharts.side_eq_of_sgnR
       rw [heightOf_capPoint s hz, ← mul_assoc, sgnR_mul_self, one_mul]
@@ -66,7 +66,7 @@ theorem boundedPlugSideCharts_tube_cover (t : Bool) {q : ℂ × Circle} (hq : E.
     unfold SplitCharts.liftV
     norm_num
   · push Not at h32
-    set l := E.boundedPlugSideHost h with hl
+    set l := E.plugHostSide h with hl
     have hwn : ‖(sideData l t).point (q.2, ‖q.1‖)‖ < hostRadius l.val 0 :=
       (norm_point_le l t (q := (q.2, ‖q.1‖)) h32.le hq.1).2 h32
     have hY : |((sideData l t).point (q.2, ‖q.1‖)).im| * angleScale (E.boundedPlugSideLevel h t q) <
@@ -105,7 +105,7 @@ theorem boundedPlugSideCharts_lift_cover (t : Bool) (p : S2) {lv : ℝ} (hlv : |
           (p, lv) := by
   have he₁ := (E.boundedPlugSideCharts h hlin).he₁
   have hε := neg_three_lt_sgnR_mul (t := t) hlv
-  set l := E.boundedPlugSideHost h with hl
+  set l := E.plugHostSide h with hl
   by_cases hsp : seamHeight (heightOf p) ≤ 0
   · set s := SplitCharts.side (p, lv)
     have hpl : ‖planeOf p‖ ≤ 1 / 2 := by
@@ -352,7 +352,7 @@ theorem boundedPlugSideLevel_continuousOn (t : Bool) :
     ContinuousOn (E.boundedPlugSideLevel h t) {q : ℂ × Circle | ‖q.1‖ ≤ 3} := by
   have hcn : Continuous fun q : ℂ × Circle => ‖q.1‖ := continuous_norm.comp continuous_fst
   refine (contDiff_stripLevel _).continuous.comp_continuousOn ?_
-  exact (sideData (E.boundedPlugSideHost h) t).continuousOn_point.comp
+  exact (sideData (E.plugHostSide h) t).continuousOn_point.comp
     (continuous_snd.prodMk hcn).continuousOn fun q hq => ⟨mem_univ _, norm_nonneg _, hq⟩
 
 theorem boundedPlugSideLevel_gt_three (t : Bool) {q : ℂ × Circle} (h1 : 5 / 2 ≤ ‖q.1‖)
@@ -373,7 +373,7 @@ theorem boundedPlugSideFakeSet_open (t : Bool) : IsOpen (E.boundedPlugSideFakeSe
 
 theorem boundedPlugSideFakeSet_preconnected (t : Bool) : IsPreconnected
     (E.boundedPlugSideFakeSet h t) := by
-  set l := E.boundedPlugSideHost h
+  set l := E.plugHostSide h
   have hS := isPreconnected_levelPoints l t
   have himg : (fun x : Circle × (Circle × ℝ) => ((x.2.2 : ℝ) • (x.1 : ℂ), x.2.1)) ''
       (univ ×ˢ {p : Circle × ℝ | p.2 ∈ Icc (0 : ℝ) 3 ∧

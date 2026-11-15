@@ -823,7 +823,7 @@ theorem isIso_excise_tubes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
   unfold Handle.inclPair
   rw [SingularPair.relativeHomologyMap_eq_of_eq SingularPair.integerCoefficients hcomp,
     SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients _ _ (SingularPair.mapsTo_homeoHom e himg)
-      ((Handle.mapsTo_incl_subtype U V))]
+      ((SingularPair.mapsTo_incl_subtype U V))]
   infer_instance
 
 theorem tube_disjoint (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)

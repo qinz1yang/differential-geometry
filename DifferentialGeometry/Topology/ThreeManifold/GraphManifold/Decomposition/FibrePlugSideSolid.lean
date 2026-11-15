@@ -493,7 +493,7 @@ theorem boundedPlugSideLiftMap_external (hc : E.toTorus.components.count = 2)
   let τ := germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
     (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p
   have hp : (τ, halfSpacePoint s hs0) ∈ halfCollarSource := by change s < 1; linarith
-  have hh := (E.splitData h).hH (sidePort (E.boundedPlugSideHost h) t)
+  have hh := (E.splitData h).hH (sidePort (E.plugHostSide h) t)
     (τ, halfSpacePoint s hs0) hp hδ
   have hv := congrArg (fun z => E.toTorus.cutMap z.val) hh
   rw [E.toTorus.pieceCollar_apply _ _ hp] at hv

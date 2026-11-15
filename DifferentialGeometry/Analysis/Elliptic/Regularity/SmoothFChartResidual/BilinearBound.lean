@@ -371,7 +371,7 @@ section HeadlineAssembly
 omit [NeZero (Module.finrank ℝ E)] in
 lemma smoothRep_contMDiff (g : SmoothRiemannianMetric I M) (α : M)
     (v : SmoothScalar g) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (smoothRep (I := I) (M := M) g α v) := by
+    ContMDiff I 𝓘(ℝ, ℝ) ∞ (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) := by
   rw [smoothRep_eq_pieces (I := I) (M := M) g α v]
   exact ((gradInnerPiece_smooth (I := I) (M := M) g α v).neg).sub
     (lapPiece_smooth (I := I) (M := M) g α v)
@@ -379,10 +379,10 @@ lemma smoothRep_contMDiff (g : SmoothRiemannianMetric I M) (α : M)
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tsupport_smoothRep_subset_source
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
-    tsupport (smoothRep (I := I) (M := M) g α v) ⊆ (chartAt H α).source := by
+    tsupport (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) ⊆ (chartAt H α).source := by
   classical
   have h_eq := smoothRep_eq_pieces (I := I) (M := M) g α v
-  have h_support_sub : Function.support (smoothRep (I := I) (M := M) g α v) ⊆
+  have h_support_sub : Function.support (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) ⊆
       tsupport (gradInnerPiece (I := I) (M := M) g α v.toFun) ∪
         tsupport (lapPiece (I := I) (M := M) g α v.toFun) := by
     intro x hx
@@ -403,7 +403,7 @@ lemma tsupport_smoothRep_subset_source
     change -gradInnerPiece (I := I) (M := M) g α v.toFun x -
         lapPiece (I := I) (M := M) g α v.toFun x = 0
     rw [h_grad_zero, h_lap_zero]; ring
-  have h_tsupp_sub : tsupport (smoothRep (I := I) (M := M) g α v) ⊆
+  have h_tsupp_sub : tsupport (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) ⊆
       tsupport (gradInnerPiece (I := I) (M := M) g α v.toFun) ∪
         tsupport (lapPiece (I := I) (M := M) g α v.toFun) :=
     closure_minimal h_support_sub
@@ -420,7 +420,7 @@ lemma smoothFChartResidual_ae_eq_chartPushedRaw_smoothRep
         (volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α)]
       chartPushedRaw (I := I) (M := M) α
-        (smoothRep (I := I) (M := M) g α v) := by
+        (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) := by
   classical
   unfold
     DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidual.smoothFChartResidual
@@ -436,11 +436,11 @@ lemma smoothFChartResidual_ae_eq_chartPushedRaw_smoothRep
           (I := I) (M := M) g α (smoothToH1Compl (I := I) (M := M) g v) :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) :=
     (Lp.stronglyMeasurable _).measurable
-  have h_rep_meas : Measurable (smoothRep (I := I) (M := M) g α v) :=
+  have h_rep_meas : Measurable (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) :=
     (smoothRep_contMDiff (I := I) (M := M) g α v).continuous.measurable
   have h_smoothRep_eq_fHRep :
       Analysis.Laplacian.DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep
-        (I := I) (M := M) g α v = smoothRep (I := I) (M := M) g α v := by
+        (I := I) (M := M) g α v = DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v := by
     funext x
     rfl
   rw [h_smoothRep_eq_fHRep] at h_lp_ae
@@ -456,7 +456,7 @@ lemma smoothFChartResidual_ae_eq_chartPushedRaw_smoothRep
           (chartPulledWeightedMeasure (I := I) g α).restrict
             (chartTargetEuclid (I := I) (M := M) α)]
         chartPushedRaw (I := I) (M := M) α
-          (smoothRep (I := I) (M := M) g α v) :=
+          (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) :=
     h_fChart_ae.trans h_chartPushed_lp_ae
   have h_vol_abs_weighted : (volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α) ≪
@@ -497,11 +497,11 @@ private lemma memWkp_chartPushedRaw_smoothRep
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) 1 2
       (chartPushedRaw (I := I) (M := M) α
-        (smoothRep (I := I) (M := M) g α v))
+        (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v))
       (chartTargetEuclid (I := I) (M := M) α) := by
   have h_w1p :=
     memW1p_chartPushedRaw_of_contMDiff_tsupport
-      (I := I) (M := M) (f := smoothRep (I := I) (M := M) g α v) (α := α)
+      (I := I) (M := M) (f := DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) (α := α)
       (smoothRep_contMDiff (I := I) (M := M) g α v)
       (tsupport_smoothRep_subset_source (I := I) (M := M) g α v) 2
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p).mpr h_w1p
@@ -510,7 +510,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma chartPushedRaw_smoothRep_eq
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) (y : EuclN) :
     chartPushedRaw (I := I) (M := M) α
-        (smoothRep (I := I) (M := M) g α v) y =
+        (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) y =
       -chartPushedRaw (I := I) (M := M) α
           (gradInnerPiece (I := I) (M := M) g α v.toFun) y -
         chartPushedRaw (I := I) (M := M) α
@@ -989,7 +989,7 @@ theorem wkpNorm_smoothFChartResidual_le_wkpNormChart
         (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
         (chartTargetEuclid_isOpen (I := I) (M := M) α) h_ae]
   have h_ptwise : chartPushedRaw (I := I) (M := M) α
-        (smoothRep (I := I) (M := M) g α v) =
+        (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) =
       fun y => -chartPushedRaw (I := I) (M := M) α
           (gradInnerPiece (I := I) (M := M) g α v.toFun) y -
         chartPushedRaw (I := I) (M := M) α

@@ -373,7 +373,7 @@ theorem outerGerm_bounds_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
   have hp0 : 0 < ‖z‖ ^ σ.p₃ := pow_pos (norm_pos_iff.2 h0) _
   obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₃_pos_sph σ.θ₃_le_sph h0
     (sector_three_sph hs hz)
-  have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₃_mul_sph d0 d1
+  have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₃_mul d0 d1
   refine ⟨?_, ?_⟩
   · rw [im_outerGerm_eq_sph hψ]
     exact mul_nonneg (by linarith only [hp1]) (Real.sin_nonneg_of_nonneg_of_le_pi hb.1 hb.2)
@@ -386,7 +386,7 @@ theorem im_outerGerm_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0
   obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₃_pos_sph σ.θ₃_le_sph
     (sector_three_pos_sph hpos)
   have hp1 : ‖z‖ ^ σ.p₃ ≤ 1 := pow_le_one₀ (norm_nonneg z) hn
-  have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₃; omega) σ.θ₃_mul_sph d0 d1
+  have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₃; omega) σ.θ₃_mul d0 d1
   rw [im_outerGerm_eq_sph hψ]
   exact mul_pos (by linarith only [hp1]) (Real.sin_pos_of_pos_of_lt_pi hb.1 hb.2)
 
@@ -471,7 +471,7 @@ theorem sphAngleCornerThree_mem_Icc (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     0 ≤ σ.sphAngleCornerThree a b w δ z ∧ σ.sphAngleCornerThree a b w δ z ≤ Real.pi := by
   obtain ⟨-, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₃_pos_sph σ.θ₃_le_sph h0
     (sector_three_sph hs hz)
-  have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₃_mul_sph d0 d1
+  have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₃_mul d0 d1
   have hb' : 0 ≤ Real.pi - σ.p₃ * discAngle z ∧ Real.pi - σ.p₃ * discAngle z ≤ Real.pi :=
     ⟨by linarith only [hb.2], by linarith only [hb.1]⟩
   have r0 := re_add_nonneg_sph (norm_sphBridgeZero hs (mem_sphDomZero hs hz h0 h2)).1
@@ -488,7 +488,7 @@ theorem sphAngleCornerThree_mem_Ioo (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   obtain ⟨h0, h1, h2⟩ := ne_vertices_of_pos_sph hs hpos
   obtain ⟨-, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₃_pos_sph σ.θ₃_le_sph
     (sector_three_pos_sph hpos)
-  have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₃; omega) σ.θ₃_mul_sph d0 d1
+  have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₃; omega) σ.θ₃_mul d0 d1
   have hb' : 0 < Real.pi - σ.p₃ * discAngle z ∧ Real.pi - σ.p₃ * discAngle z < Real.pi :=
     ⟨by linarith only [hb.2], by linarith only [hb.1]⟩
   have hd0 := mem_sphDomZero hs hz h0 h2

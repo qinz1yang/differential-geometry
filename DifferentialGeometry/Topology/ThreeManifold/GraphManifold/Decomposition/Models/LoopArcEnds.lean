@@ -15,15 +15,15 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 private theorem arcEnd_radius (b : Bool) :
     loopBallArcImageRadius (iccEnd b) = neckRadius (1/16) 1 0 := by
-  change ballRadius (1/16) (Real.sqrt (1-loopBallArcHeight (iccEnd b)^2))
-    (loopBallArcHeight (iccEnd b)) = _
-  have hh : 1/4 ≤ |loopBallArcHeight (iccEnd b)| := by
-    cases b <;> norm_num [loopBallArcHeight,iccEnd]
-  have hu : |loopBallArcHeight (iccEnd b)| ≤ 1 := by
-    cases b <;> norm_num [loopBallArcHeight,iccEnd]
+  change ballRadius (1/16) (Real.sqrt (1-GraphManifold.latitudeHeight (iccEnd b)^2))
+    (GraphManifold.latitudeHeight (iccEnd b)) = _
+  have hh : 1/4 ≤ |GraphManifold.latitudeHeight (iccEnd b)| := by
+    cases b <;> norm_num [GraphManifold.latitudeHeight,iccEnd]
+  have hu : |GraphManifold.latitudeHeight (iccEnd b)| ≤ 1 := by
+    cases b <;> norm_num [GraphManifold.latitudeHeight,iccEnd]
   rw [(ballRadius_sphere (by norm_num) (by norm_num) hh hu).1]
   congr 1
-  cases b <;> norm_num [loopBallArcHeight,iccEnd,Real.sqrt_eq_iff_eq_sq]
+  cases b <;> norm_num [GraphManifold.latitudeHeight,iccEnd,Real.sqrt_eq_iff_eq_sq]
 
 private theorem arcEnd_rimModel (b : Bool) (θ : Circle) :
     standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ,(0,0)) =
@@ -59,11 +59,11 @@ theorem loopBallAnnulus_end (b : Bool) (θ : Circle) :
   rw [loopBallAnnulus_model,arcEnd_radius,arcEnd_rimModel]
   cases b
   · congr 1
-    norm_num [loopBallArcHeight,iccEnd]
+    norm_num [GraphManifold.latitudeHeight,iccEnd]
   · have hp := modelSphere_add_period.{0} (by norm_num : 0 < 1)
       (neckRadius (1/16) 1 0 • planeOfCircle θ,(-3/5 : ℝ)) (1 : ℤ)
-    have he : -loopBallArcHeight (iccEnd true) = (-3/5 : ℝ) := by
-      norm_num [loopBallArcHeight,iccEnd]
+    have he : -GraphManifold.latitudeHeight (iccEnd true) = (-3/5 : ℝ) := by
+      norm_num [GraphManifold.latitudeHeight,iccEnd]
     rw [he]
     convert hp.symm using 1
     all_goals norm_num

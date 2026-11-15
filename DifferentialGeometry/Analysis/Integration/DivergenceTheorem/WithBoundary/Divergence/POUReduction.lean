@@ -86,7 +86,7 @@ private lemma localDivergenceWithin_at_self_smoothSmul
     (φ : M → ℝ) (hφ : ContMDiff I 𝓘(ℝ) ∞ φ)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     localDivergenceWithin (I := I) g x
-        (smoothSmul
+        (Geometry.Connection.sectionSmul
           (I := I) φ hφ X) x =
       φ x * localDivergenceWithin (I := I) g x X x +
         tangentSectionAction (I := I) X φ x := by
@@ -113,7 +113,7 @@ private lemma localDivergenceWithin_at_self_smoothSmul
   have hintegrand_eq : ∀ y ∈ (extChartAt I x).target,
       ∀ i : Fin (Module.finrank ℝ E),
         chartCoeffOnE (I := I) x
-          (smoothSmul
+          (Geometry.Connection.sectionSmul
             (I := I) φ hφ X) i y *
           chartDensityOnE (I := I) g x y =
         u y * v i y := by
@@ -127,7 +127,7 @@ private lemma localDivergenceWithin_at_self_smoothSmul
   have hpartial_eq : ∀ i : Fin (Module.finrank ℝ E),
       partialDerivWithin (E := E) (extChartAt I x).target i
         (fun y => chartCoeffOnE (I := I) x
-          (smoothSmul
+          (Geometry.Connection.sectionSmul
             (I := I) φ hφ X) i y *
           chartDensityOnE (I := I) g x y) y₀ =
       partialDerivWithin (E := E) (extChartAt I x).target i
@@ -154,7 +154,7 @@ private lemma localDivergenceWithin_at_self_smoothSmul
       ∑ i : Fin (Module.finrank ℝ E),
         partialDerivWithin (E := E) (extChartAt I x).target i
           (fun y => chartCoeffOnE (I := I) x
-            (smoothSmul
+            (Geometry.Connection.sectionSmul
               (I := I) φ hφ X) i y *
             chartDensityOnE (I := I) g x y) y₀ =
       ∑ i : Fin (Module.finrank ℝ E),
@@ -225,7 +225,7 @@ theorem divergence_g_with_boundary_smoothSmul
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ∀ x : M,
       divergenceGWithBoundary (I := I) g
-        (smoothSmul
+        (Geometry.Connection.sectionSmul
           (I := I) φ hφ X) x =
         φ x * divergenceGWithBoundary (I := I) g X x +
           tangentSectionAction (I := I) X φ x := by
@@ -413,17 +413,17 @@ theorem divergence_g_with_boundary_pou_tsum (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ∀ x : M, divergenceGWithBoundary (I := I) g X x =
       ∑' α : M, divergenceGWithBoundary (I := I) g
-        (smoothSmul
+        (Geometry.Connection.sectionSmul
           (I := I) (ρ α : M → ℝ) (ρ α).contMDiff X) x := by
   intro x
   classical
   set S : Finset M := ρ.fintsupport x with hS_def
   have h_tsum_eq_sum :
       (∑' α : M, divergenceGWithBoundary (I := I) g
-          (smoothSmul
+          (Geometry.Connection.sectionSmul
             (I := I) (ρ α : M → ℝ) (ρ α).contMDiff X) x) =
         ∑ α ∈ S, divergenceGWithBoundary (I := I) g
-          (smoothSmul
+          (Geometry.Connection.sectionSmul
             (I := I) (ρ α : M → ℝ) (ρ α).contMDiff X) x := by
     refine tsum_eq_sum ?_
     intro α hα
@@ -451,7 +451,7 @@ theorem divergence_g_with_boundary_pou_tsum (g : SmoothRiemannianMetric I M)
   rw [h_tsum_eq_sum]
   have h_each : ∀ α ∈ S,
       divergenceGWithBoundary (I := I) g
-        (smoothSmul
+        (Geometry.Connection.sectionSmul
           (I := I) (ρ α : M → ℝ) (ρ α).contMDiff X) x =
         (ρ α : M → ℝ) x * divergenceGWithBoundary (I := I) g X x +
           tangentSectionAction (I := I) X (ρ α : M → ℝ) x := by

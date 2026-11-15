@@ -48,7 +48,7 @@ theorem exists_smoothChartedBase (B : Set H)
   rw [contMDiffAt_iff_target]
   refine ⟨((Topology.IsInducing.subtypeVal.continuous_iff).2 hg.continuous).continuousAt, ?_⟩
   have hgx : ContMDiffAt IM 𝓘(ℝ, H) ∞ (fun z => (g z : H)) x := hg x
-  have h1 := ((hκs (linearChartIdx B O hcov (g x))).contMDiff).contMDiffAt.comp x hgx
+  have h1 := ((hκs (Manifold.continuousLinearChartIndex B O hcov (g x))).contMDiff).contMDiffAt.comp x hgx
   exact h1
 
 end DifferentialGeometry.Topology.Manifold

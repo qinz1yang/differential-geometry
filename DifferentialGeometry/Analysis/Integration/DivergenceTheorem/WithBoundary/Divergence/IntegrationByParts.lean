@@ -81,14 +81,14 @@ omit [Module.Finite ℝ E] in
 lemma support_smoothSmul_subset
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    Function.support ((smoothSmul (I := I) f hf X) : ∀ x, TangentSpace I x) ⊆
+    Function.support ((Geometry.Connection.sectionSmul (I := I) f hf X) : ∀ x, TangentSpace I x) ⊆
       Function.support (X : ∀ x, TangentSpace I x) := by
   intro x hx
   by_contra hneX
   have hXzero : X x = 0 := by
     change ¬X x ≠ 0 at hneX
     exact not_ne_iff.mp hneX
-  have hYx : (smoothSmul (I := I) f hf X : ∀ x, TangentSpace I x) x =
+  have hYx : (Geometry.Connection.sectionSmul (I := I) f hf X : ∀ x, TangentSpace I x) x =
       (0 : TangentSpace I x) := by
     change f x • X x = (0 : TangentSpace I x)
     rw [hXzero]; exact smul_zero _
@@ -98,7 +98,7 @@ omit [Module.Finite ℝ E] in
 lemma support_smoothSmul_subset_left
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    Function.support ((smoothSmul (I := I) f hf X) : ∀ x, TangentSpace I x) ⊆
+    Function.support ((Geometry.Connection.sectionSmul (I := I) f hf X) : ∀ x, TangentSpace I x) ⊆
       Function.support f := by
   intro x hx
   by_contra hne
@@ -112,7 +112,7 @@ omit [Module.Finite ℝ E] in
 lemma tsupport_smoothSmul_subset
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    tsupport ((smoothSmul (I := I) f hf X) : ∀ x, TangentSpace I x) ⊆ tsupport X :=
+    tsupport ((Geometry.Connection.sectionSmul (I := I) f hf X) : ∀ x, TangentSpace I x) ⊆ tsupport X :=
   closure_minimal
     ((support_smoothSmul_subset (I := I) hf X).trans (subset_tsupport _))
     (isClosed_tsupport _)
@@ -121,7 +121,7 @@ omit [Module.Finite ℝ E] in
 lemma tsupport_smoothSmul_subset_left
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    tsupport ((smoothSmul (I := I) f hf X) : ∀ x, TangentSpace I x) ⊆ tsupport f :=
+    tsupport ((Geometry.Connection.sectionSmul (I := I) f hf X) : ∀ x, TangentSpace I x) ⊆ tsupport f :=
   closure_minimal
     ((support_smoothSmul_subset_left (I := I) hf X).trans (subset_tsupport f))
     (isClosed_tsupport _)
@@ -131,7 +131,7 @@ lemma hasCompactSupport_smoothSmul
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX : HasCompactSupport X) :
-    HasCompactSupport (smoothSmul (I := I) f hf X) :=
+    HasCompactSupport (Geometry.Connection.sectionSmul (I := I) f hf X) :=
   hX.mono' ((support_smoothSmul_subset (I := I) hf X).trans (subset_tsupport _))
 
 omit [Module.Finite ℝ E] in
@@ -139,7 +139,7 @@ lemma tsupport_smoothSmul_subset_interior
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hX_int : tsupport X ⊆ I.interior M) :
-    tsupport ((smoothSmul (I := I) f hf X) : ∀ x, TangentSpace I x) ⊆ I.interior M :=
+    tsupport ((Geometry.Connection.sectionSmul (I := I) f hf X) : ∀ x, TangentSpace I x) ⊆ I.interior M :=
   (tsupport_smoothSmul_subset (I := I) hf X).trans hX_int
 
 theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_boundary_of_integrable
@@ -147,15 +147,15 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (hprod : HasCompactSupport (smoothSmul (I := I) f hf X))
-    (hprod_int : tsupport (smoothSmul (I := I) f hf X) ⊆ I.interior M)
+    (hprod : HasCompactSupport (Geometry.Connection.sectionSmul (I := I) f hf X))
+    (hprod_int : tsupport (Geometry.Connection.sectionSmul (I := I) f hf X) ⊆ I.interior M)
     (hact_int : Integrable (tangentSectionAction (I := I) X f)
       (riemannianVolumeMeasure (I := I) (M := M) g)) :
     ∫ x, tangentSectionAction (I := I) X f x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       -∫ x, f x * divergenceGWithBoundary (I := I) g X x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  let Y := smoothSmul (I := I) f hf X
+  let Y := Geometry.Connection.sectionSmul (I := I) f hf X
   have hdiv_zero :
       ∫ x, divergenceGWithBoundary (I := I) g Y x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 :=
@@ -189,7 +189,7 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
     refine (hdiv_int.sub hact_int).congr (Filter.Eventually.of_forall fun x => ?_)
     change divergenceGWithBoundary (I := I) g Y x -
         tangentSectionAction (I := I) X f x = _
-    rw [show Y = smoothSmul (I := I) f hf X from rfl,
+    rw [show Y = Geometry.Connection.sectionSmul (I := I) f hf X from rfl,
       divergence_g_with_boundary_smoothSmul (I := I) g f hf X x]
     ring
   have hsplit :
@@ -253,7 +253,7 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
   set Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    smoothSmul (I := I) f hf X with hY_def
+    Geometry.Connection.sectionSmul (I := I) f hf X with hY_def
   have hY_cs : HasCompactSupport Y :=
     hasCompactSupport_smoothSmul (I := I) hf X hX
   have hY_int : tsupport (Y : ∀ x, TangentSpace I x) ⊆ I.interior M :=

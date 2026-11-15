@@ -78,8 +78,8 @@ theorem exists_isManifold_of_sublevel_set {S : Set W.Carrier} (f : W.Carrier →
   exact ⟨DifferentialGeometry.Topology.ThreeManifold.GraphManifold.carrierSublevelChartedSpace W f 0 hf hreg hint,
     DifferentialGeometry.Topology.ThreeManifold.GraphManifold.carrierSublevel_isManifold W f 0 hf hreg hint,
     DifferentialGeometry.Topology.ThreeManifold.GraphManifold.carrierSublevel_contMDiff_val W f 0 hf hreg hint,
-    fun x => DifferentialGeometry.Topology.ThreeManifold.GraphManifold.carrierSublevel_mfderiv_val_bijective W f 0 hf hreg hint x,
-    fun x => DifferentialGeometry.Topology.ThreeManifold.GraphManifold.carrierSublevel_isBoundaryPoint_iff hf hreg hint
+    fun x => Manifold.regularSublevel_mfderiv_val_bijective W f 0 hf hreg hint x,
+    fun x => Manifold.regularSublevel_isBoundaryPoint_iff hf hreg hint
       (x := x)⟩
 
 theorem isManifold_compl_interior_union [Finite ι] {t : ι → W.Carrier → ℝ}

@@ -26,7 +26,7 @@ theorem loopBallAnnulus_endDisk_coordinates (b : Bool) (θ : Circle)
   have h := congrArg (fun p => (ballCoord (loopBallChart.symm p)).2) he
   rw [loopBallAnnulus_ballInverse, loopHandleEnd_ballHeight] at h
   have hc := loopBallLatitudePoint_coordinates θ t
-  have hheight : (ballCoord (loopBallLatitudePoint θ t).val).2 = loopBallArcHeight t := by
+  have hheight : (ballCoord (loopBallLatitudePoint θ t).val).2 = GraphManifold.latitudeHeight t := by
     change (ballCoord (loopBallLatitudePoint θ t).val).2 = -3 / 5 + (6 / 5) * t.val
     exact congrArg Prod.snd hc
   rw [hheight] at h
@@ -34,9 +34,9 @@ theorem loopBallAnnulus_endDisk_coordinates (b : Bool) (θ : Circle)
   have hlo := annulusIncidence_cos_lower w
   have hcos : capCos ‖w.val‖ = 3 / 5 := by
     cases b
-    · change loopBallArcHeight t = -capCos ‖w.val‖ at h
+    · change GraphManifold.latitudeHeight t = -capCos ‖w.val‖ at h
       linarith only [h, hb.1, hlo]
-    · change loopBallArcHeight t = capCos ‖w.val‖ at h
+    · change GraphManifold.latitudeHeight t = capCos ‖w.val‖ at h
       linarith only [h, hb.2, hlo]
   have hone : capCos (1 : ℝ) = 3 / 5 := capCos_one
   have hw := capCos_injOn (norm_nonneg w.val) zero_le_one (hcos.trans hone.symm)
@@ -45,12 +45,12 @@ theorem loopBallAnnulus_endDisk_coordinates (b : Bool) (θ : Circle)
   apply Subtype.ext
   cases b
   · change t.val = 0
-    change loopBallArcHeight t = -(3 / 5 : ℝ) at h
-    dsimp only [loopBallArcHeight] at h
+    change GraphManifold.latitudeHeight t = -(3 / 5 : ℝ) at h
+    dsimp only [GraphManifold.latitudeHeight] at h
     linarith only [h]
   · change t.val = 1
-    change loopBallArcHeight t = (3 / 5 : ℝ) at h
-    dsimp only [loopBallArcHeight] at h
+    change GraphManifold.latitudeHeight t = (3 / 5 : ℝ) at h
+    dsimp only [GraphManifold.latitudeHeight] at h
     linarith only [h]
 
 theorem loopBallAnnulus_endDisk_time (b : Bool) {θ : Circle} {t : Set.Icc (0 : ℝ) 1}

@@ -36,12 +36,12 @@ omit [IsManifold I ∞ M] in
 private lemma raw_eq_smooth
     (α : M) (f : M → ℝ) :
     DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f =
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+      Chart.smoothExtensionScalar
         (I := I) (M := M) α f := by
   classical
   funext y
   unfold DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+    Chart.smoothExtensionScalar
   rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_eq_preimage_symm
     (I := I) (M := M) α]
   rfl
@@ -99,19 +99,19 @@ private lemma raw_sub_lip
   let fv : M → ℝ := fun x =>
     (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x * v x
   have hv_smooth : ContDiff ℝ ∞
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+      (Chart.smoothExtensionScalar
         (I := I) (M := M) α fv) := by
     exact DifferentialGeometry.Analysis.Sobolev.Chart.contDiff_chartSmoothExt_pou_mul
       (I := I) (M := M) α (chartAtlasPOU I M)
         (chartAtlasPOU_isSubordinate I M) hv
   have hv_compact : HasCompactSupport
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+      (Chart.smoothExtensionScalar
         (I := I) (M := M) α fv) := by
     exact DifferentialGeometry.Analysis.Sobolev.Chart.hasCompactSupport_chartSmoothExt_pou_mul
       (I := I) (M := M) α (chartAtlasPOU I M)
         (chartAtlasPOU_isSubordinate I M) v
   obtain ⟨Cv, hv_lip0⟩ : ∃ Cv : NNReal, LipschitzWith Cv
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+      (Chart.smoothExtensionScalar
         (I := I) (M := M) α fv) :=
     ContDiff.lipschitzWith_of_hasCompactSupport hv_compact hv_smooth (by simp)
   have hv_lip : LipschitzWith Cv

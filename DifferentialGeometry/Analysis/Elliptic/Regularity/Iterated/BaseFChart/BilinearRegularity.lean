@@ -575,7 +575,7 @@ theorem wkpNorm_smoothFChartResidual_le_wkpNormChart_wkpM
         (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
         (chartTargetEuclid_isOpen (I := I) (M := M) α) h_ae]
   have h_ptwise : chartPushedRaw (I := I) (M := M) α
-        (smoothRep (I := I) (M := M) g α v) =
+        (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) =
       fun y => -chartPushedRaw (I := I) (M := M) α
           (gradInnerPiece (I := I) (M := M) g α v.toFun) y -
         chartPushedRaw (I := I) (M := M) α
@@ -730,7 +730,7 @@ lemma smoothFChartResidual_memWkp_m
   have h_ae := smoothFChartResidual_ae_eq_chartPushedRaw_smoothRep
     (I := I) (M := M) g α v
   have h_ptwise : chartPushedRaw (I := I) (M := M) α
-        (smoothRep (I := I) (M := M) g α v) =
+        (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) =
       fun y => -chartPushedRaw (I := I) (M := M) α
           (gradInnerPiece (I := I) (M := M) g α v.toFun) y -
         chartPushedRaw (I := I) (M := M) α
@@ -817,7 +817,7 @@ lemma smoothFChartResidual_memWkp_m
         (-1 : ℝ) * chartPushedRaw (I := I) (M := M) α
           (lapPiece (I := I) (M := M) g α v.toFun) y) =
       chartPushedRaw (I := I) (M := M) α
-        (smoothRep (I := I) (M := M) g α v) := by
+        (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) := by
     funext y
     rw [h_ptwise]
     ring

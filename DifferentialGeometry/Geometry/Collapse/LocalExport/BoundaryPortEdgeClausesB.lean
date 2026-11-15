@@ -264,7 +264,7 @@ theorem not_zeroMeets_edge (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    k.1 ∉ zeroMeetingList_BPE S.family.zero a.1 (20 * Δ) := by
+    k.1 ∉ Collapse.zeroMeetingListOn S.family.zero a.1 (20 * Δ) := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN

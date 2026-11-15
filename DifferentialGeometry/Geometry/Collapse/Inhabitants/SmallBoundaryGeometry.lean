@@ -21,7 +21,7 @@ theorem doubleCuspBoundary_distance (a : ℝ) (ha : 0 < a) (D : ℝ) (hD : 0 ≤
     (hbound : ∀ x y : Topology.Torus,
       riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D)
     (K : ℕ) (i : Fin 2) {x y : annulusCircleCarrier.{u}.Carrier}
-    (hx : x ∈ doubleCuspBoundary i) (hy : y ∈ doubleCuspBoundary i) :
+    (hx : x ∈ Collapse.cuspTruncationBoundaryComponent i) (hy : y ∈ Collapse.cuspTruncationBoundaryComponent i) :
     riemannianEDistOf (doubleCuspMetric a ha) x y ≤ ENNReal.ofReal (a * D) := by
   rw [← doubleCuspCollar_boundary_image] at hx hy
   rcases hx with ⟨t, rfl⟩
@@ -52,7 +52,7 @@ def doubleCuspNearlyCuspidalBoundary (a : ℝ) (ha : 0 < a) (D : ℝ) (hD : 0 �
     NearlyCuspidalBoundary annulusCircleCarrier.{u} (doubleCuspMetric a ha) K (a * D) where
   count := 2
   count_pos := by norm_num
-  component := doubleCuspBoundary
+  component := Collapse.cuspTruncationBoundaryComponent
   connected := doubleCuspBoundary_connected
   closed := doubleCuspBoundary_closed
   disjoint := doubleCuspBoundary_disjoint
@@ -70,7 +70,7 @@ theorem doubleCuspNearlyCuspidalBoundary_component (a : ℝ) (ha : 0 < a) (D : �
       riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D)
     (K : ℕ) (i : Fin 2) :
     (doubleCuspNearlyCuspidalBoundary.{u} a ha D hD hbound K).component i =
-      doubleCuspBoundary i := rfl
+      Collapse.cuspTruncationBoundaryComponent i := rfl
 
 def doubleCuspNearlyCuspidalBoundaryAt (a : ℝ) (ha : 0 < a) (D : ℝ) (hD : 0 ≤ D)
     (hbound : ∀ x y : Topology.Torus,
@@ -90,6 +90,6 @@ theorem doubleCuspNearlyCuspidalBoundaryAt_component (a : ℝ) (ha : 0 < a) (D :
       riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D)
     (K : ℕ) (w : ℝ) (hw : a * D ≤ w) (i : Fin 2) :
     (doubleCuspNearlyCuspidalBoundaryAt.{u} a ha D hD hbound K w hw).component i =
-      doubleCuspBoundary i := rfl
+      Collapse.cuspTruncationBoundaryComponent i := rfl
 
 end DifferentialGeometry.Geometry.Collapse

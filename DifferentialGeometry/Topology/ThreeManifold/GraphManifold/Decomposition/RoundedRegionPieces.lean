@@ -159,7 +159,7 @@ theorem contMDiff_roundedTotal_val :
 
 theorem mfderiv_roundedTotal_val_bijective (x : R.RoundedTotal) :
     Bijective (mfderiv (𝓡∂ 3) W.model (Subtype.val : R.RoundedTotal → W.Carrier) x) :=
-  carrierSublevel_mfderiv_val_bijective W R.roundedExtension 0 R.contMDiff_roundedExtension
+  Manifold.regularSublevel_mfderiv_val_bijective W R.roundedExtension 0 R.contMDiff_roundedExtension
     R.roundedExtension_regular R.roundedExtension_interior x
 
 variable {R} in
@@ -174,7 +174,7 @@ theorem contMDiff_roundedTotal_iff {F G X : Type*} [NormedAddCommGroup F] [Norme
 variable {R} in
 theorem roundedTotal_isBoundaryPoint_iff {x : R.RoundedTotal} :
     (𝓡∂ 3).IsBoundaryPoint x ↔ R.roundedFunction x.1 = 0 := by
-  rw [carrierSublevel_isBoundaryPoint_iff (hf := R.contMDiff_roundedExtension)
+  rw [Manifold.regularSublevel_isBoundaryPoint_iff (hf := R.contMDiff_roundedExtension)
     (hreg := R.roundedExtension_regular) (hint := R.roundedExtension_interior)]
   have hx := roundedExtension_le_zero_iff.mp x.2
   constructor

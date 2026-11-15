@@ -83,8 +83,8 @@ theorem dIncl_mlieBracket
       (embedDeriv (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w) : sphere (0 : E) 1 → ℝ) p
         = ⟪w, dIncl (n := n) p (Z p)⟫ := by
     intro Z p
-    change vectorFieldAction (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w) p = _
-    simp only [vectorFieldAction]
+    change VectorField.smoothVectorFieldAction (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w) p = _
+    simp only [VectorField.smoothVectorFieldAction]
     rw [show mvfderiv (I := 𝓡 n) (innerCoordFun w) p (Z p)
           = mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (innerCoordFun (E := E) (n := n) w) p (Z p) from rfl,
       mfderiv_innerCoordFun]
@@ -100,9 +100,9 @@ theorem dIncl_mlieBracket
     have hg : (⇑(embedDeriv (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w)) : sphere (0 : E) 1 → ℝ)
         = fun p => ⟪w, dInclField (n := n) (⇑Z) p⟫ := by
       funext p; rw [hact Z p]; rfl
-    change vectorFieldAction (𝓡 n) (sphere (0 : E) 1) W
+    change VectorField.smoothVectorFieldAction (𝓡 n) (sphere (0 : E) 1) W
       (embedDeriv (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w)) x = _
-    simp only [vectorFieldAction]
+    simp only [VectorField.smoothVectorFieldAction]
     rw [show mvfderiv (I := 𝓡 n) (embedDeriv (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w)) x
       (W x)
           = mfderiv (𝓡 n) 𝓘(ℝ, ℝ)

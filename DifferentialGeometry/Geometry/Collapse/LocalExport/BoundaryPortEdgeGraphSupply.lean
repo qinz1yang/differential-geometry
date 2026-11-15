@@ -58,7 +58,7 @@ theorem edge_model_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
                 sgn c) a‖ ≤ egpGraphConst) ∧
             ∀ x : W.pieceInterior ⊤, dist x i < 100 * Δ * S.rho i → |S.edgeEta i x| ≤ 8 * Δ →
               S.edgeHeightRaw x ≤ 8 * Δ →
-              ‖(S.rho i)⁻¹ • blockProjection
+              ‖(S.rho i)⁻¹ • Collapse.projectedGlobalMap
                   S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
                   (edgeModelBlockTags S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.toLocalChartFamilyWithEdgeFamilyOn
                     S.family.zero) x -

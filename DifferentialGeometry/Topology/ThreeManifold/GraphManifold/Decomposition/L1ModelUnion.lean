@@ -54,8 +54,8 @@ theorem norm_zoneChartMap_middle (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) 
   have hq1 := capCos_le_one s
   have hb0 := Real.smoothTransition.nonneg (3 * y.2 - 1)
   have hb1 := Real.smoothTransition.le_one (3 * y.2 - 1)
-  have hUdef : zoneHeight s y.2 = (1 + y.2) * capCos s + zoneBlend y.2 * (4 - 3 * capCos s) := rfl
-  have hblend : zoneBlend y.2 = Real.smoothTransition (3 * y.2 - 1) := rfl
+  have hUdef : zoneHeight s y.2 = (1 + y.2) * capCos s + VectorField.collarTransition y.2 * (4 - 3 * capCos s) := rfl
+  have hblend : VectorField.collarTransition y.2 = Real.smoothTransition (3 * y.2 - 1) := rfl
   rcases le_total (zoneHeight s y.2) 2 with h2 | h2
   · rw [zoneRadius_eq_lower hε hε' hs0 (by linarith) h2 (by linarith [hU.1])]
     apply neckRadius_eq_left hε

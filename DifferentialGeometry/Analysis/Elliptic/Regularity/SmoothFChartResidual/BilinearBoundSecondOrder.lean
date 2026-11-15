@@ -505,7 +505,7 @@ theorem wkpNorm_smoothFChartResidual_le_wkpNormChart_w22
         (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
         (chartTargetEuclid_isOpen (I := I) (M := M) α) h_ae]
   have h_ptwise : chartPushedRaw (I := I) (M := M) α
-        (smoothRep (I := I) (M := M) g α v) =
+        (DiffChartBilinearH1ComplResidualMemW1p.fHLeibnizResidualSmoothRep (I := I) (M := M) g α v) =
       fun y => -chartPushedRaw (I := I) (M := M) α
           (gradInnerPiece (I := I) (M := M) g α v.toFun) y -
         chartPushedRaw (I := I) (M := M) α

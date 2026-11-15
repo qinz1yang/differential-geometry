@@ -150,7 +150,7 @@ theorem green_first_with_boundary_family
       ∫ x, f x * ΔGWithBoundary (I := I) (g_fam t) hh hh_int x
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
       boundaryFaceSum (I := I) (g_fam t)
-        (smoothSmul (I := I) f hf
+        (Geometry.Connection.sectionSmul (I := I) f hf
           (gradGWithBoundarySection (I := I) (g_fam t) hh hh_int)) := by
   exact green_first_with_boundary (I := I) (g_fam t) hf hh hh_int
 
@@ -165,10 +165,10 @@ theorem green_second_with_boundary_family
             h x * ΔGWithBoundary (I := I) (g_fam t) hf hf_int x)
         ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t) =
       boundaryFaceSum (I := I) (g_fam t)
-        (smoothSmul (I := I) f hf
+        (Geometry.Connection.sectionSmul (I := I) f hf
           (gradGWithBoundarySection (I := I) (g_fam t) hh hh_int)) -
       boundaryFaceSum (I := I) (g_fam t)
-        (smoothSmul (I := I) h hh
+        (Geometry.Connection.sectionSmul (I := I) h hh
           (gradGWithBoundarySection (I := I) (g_fam t) hf hf_int)) := by
   exact green_second_with_boundary (I := I) (g_fam t) hf hh hf_int hh_int
 

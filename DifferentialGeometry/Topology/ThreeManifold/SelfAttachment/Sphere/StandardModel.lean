@@ -60,8 +60,8 @@ theorem sphereSelfAttachmentStandardHomeomorph_core
         sphereSelfAttachmentCoreToSphereProduct P a D hI h0 h1 J hJtarget x := rfl
 
 private theorem identity_change_model_isLocalDiffeomorph
-    (f : DoubleCylinder.seamDomain → SphereSelfAttachment P a)
-    (x : DoubleCylinder.seamDomain)
+    (f : Topology.sphereMappingTorusSeamDomain → SphereSelfAttachment P a)
+    (x : Topology.sphereMappingTorusSeamDomain)
     (hf : let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
       IsLocalDiffeomorphAt StandardModel.IC StandardModel.IC ∞ f x) :
     let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
@@ -85,7 +85,7 @@ theorem sphereSelfAttachmentStandard_lowerCollar_isLocalDiffeomorphAt
     (hlow : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : StandardModel.S2) :
     let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
     IsLocalDiffeomorphAt StandardModel.IC (𝓡 3) ∞ (sphereSelfAttachmentLowerCollar P a)
-      (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain) :=
+      (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain) :=
   identity_change_model_isLocalDiffeomorph P a D hI h0 h1 J hJtarget _ _
     (sphereSelfAttachmentLowerCollar_isLocalDiffeomorphAt P a D hI h0 h1 J hJtarget hlow z)
 
@@ -95,7 +95,7 @@ theorem sphereSelfAttachmentStandard_upperCollar_isLocalDiffeomorphAt
     (hupp : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : StandardModel.S2) :
     let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
     IsLocalDiffeomorphAt StandardModel.IC (𝓡 3) ∞ (sphereSelfAttachmentUpperCollar P a)
-      (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain) :=
+      (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain) :=
   identity_change_model_isLocalDiffeomorph P a D hI h0 h1 J hJtarget _ _
     (sphereSelfAttachmentUpperCollar_isLocalDiffeomorphAt P a D hI h0 h1 J hJtarget hJ hJi hupp z)
 

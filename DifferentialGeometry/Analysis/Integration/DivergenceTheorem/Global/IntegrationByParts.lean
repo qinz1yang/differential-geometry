@@ -76,7 +76,7 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence
       -∫ x, f x * divergenceG (I := I) g X x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
-  set Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := smoothSmul (I := I) f hf X with hY_def
+  set Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := Geometry.Connection.sectionSmul (I := I) f hf X with hY_def
   have hY_support : Function.support (Y : ∀ x, TangentSpace I x) ⊆
       Function.support (X : ∀ x, TangentSpace I x) := by
     intro x hx

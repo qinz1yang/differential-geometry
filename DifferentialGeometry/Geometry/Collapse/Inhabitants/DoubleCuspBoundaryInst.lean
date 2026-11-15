@@ -41,7 +41,7 @@ theorem exists_doubleCuspScale {D δ : ℝ} (hD : 0 < D) (hδ : 0 < δ) :
 theorem exists_doubleCuspNearlyCuspidalBoundary (K : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ a : ℝ, ∃ ha : 0 < a, a ≤ 1 ∧
       ∃ B : NearlyCuspidalBoundary annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K δ,
-        ∃ hc : B.count = 2, (∀ i, B.component i = doubleCuspBoundary.{u} (Fin.cast hc i)) ∧
+        ∃ hc : B.count = 2, (∀ i, B.component i = Collapse.cuspTruncationBoundaryComponent.{u} (Fin.cast hc i)) ∧
         (∀ i, (B.collar i).cusp = doubleCuspReference a ha) ∧
         ∀ i (k : ℕ) (p : CuspHalfSpace), p ∈ cuspDomain →
           iteratedMetricCovariantDerivative (B.collar i).cusp.metric 2

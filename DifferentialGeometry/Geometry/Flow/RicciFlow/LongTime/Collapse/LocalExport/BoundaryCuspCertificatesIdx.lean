@@ -146,7 +146,7 @@ theorem eventually_exists_cusp_adapted_boundary_collar
               ∀ y, riemannianEDistOf (g n) p y < ENNReal.ofReal (C * ρ p) →
                 ∃ q ∈ cuspDomain, (P.cusp.collar b).toFun q = y ∧ 19 < q.2.val 0 ∧
                   q.2.val 0 < 91 ∧ 19 < P.height b y ∧ P.height b y < 91) ∧
-          letI := interiorChartedT (W n)
+          letI := Collapse.interiorCharted (W n)
           haveI := interiorManifoldT (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),

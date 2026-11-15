@@ -78,7 +78,7 @@ theorem eventually_exists_boundaryCollar_with_cuspTolerance_successor
               w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
             ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
               ρ ((P.cusp.collar i).toFun q) < r) ∧
-          letI := interiorChartedT (W n)
+          letI := Collapse.interiorCharted (W n)
           haveI := interiorManifoldT (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),

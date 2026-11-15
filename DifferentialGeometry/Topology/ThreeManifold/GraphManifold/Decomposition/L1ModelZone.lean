@@ -191,7 +191,7 @@ theorem injective_fderiv_zoneLift (y : ModelSpace) (hy : ‖y.1‖ < 2) :
     (hasDerivAt_const y.2 y.1).prodMk (hasDerivAt_id y.2)
   have hcomp := hφd.hasFDerivAt.comp_hasDerivAt y.2 hline
   have h2 : HasDerivAt (fun t : ℝ => zoneHeightSq (‖y.1‖ ^ 2) t)
-      (capCos ‖y.1‖ + deriv zoneBlend y.2 * (4 - 3 * capCos ‖y.1‖)) y.2 := by
+      (capCos ‖y.1‖ + deriv VectorField.collarTransition y.2 * (4 - 3 * capCos ‖y.1‖)) y.2 := by
     have := hasDerivAt_zoneHeight ‖y.1‖ y.2
     exact this
   have heq := hcomp.unique h2

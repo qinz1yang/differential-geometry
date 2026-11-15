@@ -78,7 +78,7 @@ theorem exists_smooth_submersion_of_charts
         rw [contMDiffAt_iff_target]
         refine ⟨((Topology.IsInducing.subtypeVal.continuous_iff).2 hsm.continuous).continuousAt, ?_⟩
         have hgx : ContMDiffAt I 𝓘(ℝ, H') ∞ (fun z : X => f z) x := hsm x
-        have h1 := ((hκs (linearChartIdx B O hcov (π x))).contMDiff).contMDiffAt.comp x hgx
+        have h1 := ((hκs (Topology.Manifold.continuousLinearChartIndex B O hcov (π x))).contMDiff).contMDiffAt.comp x hgx
         exact h1
       have hsubm : ∀ x : X, Function.Surjective (mfderiv I (𝓡 k) π x) := by
         intro x

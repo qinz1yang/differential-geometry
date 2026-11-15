@@ -141,7 +141,7 @@ theorem wholeProductVertex_end
     (j : Fin 2) :
     range (fun t : Torus => (wholeProductPiece e).map
         (annulusCircleCarrierDiffeomorphTorusInterval.{u}.symm (t, iccEnd (decide (j = 1))))) =
-      e '' doubleCuspBoundary.{u} j := by
+      e '' Geometry.Collapse.cuspTruncationBoundaryComponent.{u} j := by
   have hb : (if j = 0 then (0 : unitInterval) else 1) = iccEnd (decide (j = 1)) := by
     fin_cases j <;> rfl
   ext x
@@ -320,7 +320,7 @@ theorem wholeProductCertificate_ends {g : SmoothRiemannianMetric W.model W.Carri
     {δ : ℝ} (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
     ∃ σ : Fin B.count ≃ Fin 2, ∀ i,
-      B.component i = e '' doubleCuspBoundary.{u} (σ i) ∧
+      B.component i = e '' Geometry.Collapse.cuspTruncationBoundaryComponent.{u} (σ i) ∧
       (wholeProductCertificate B e).face i = B.component i ∧
       B.component i = range (fun t : Torus => (wholeProductPiece e).map
         (annulusCircleCarrierDiffeomorphTorusInterval.{u}.symm (t, iccEnd (decide (σ i = 1))))) := by
@@ -332,7 +332,7 @@ theorem exists_strongCertificate_of_product_shape {g : SmoothRiemannianMetric W.
     {K : ℕ} {δ : ℝ} (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
     B.count = 2 ∧
-    ∃ σ : Fin B.count ≃ Fin 2, (∀ i, B.component i = e '' doubleCuspBoundary.{u} (σ i)) ∧
+    ∃ σ : Fin B.count ≃ Fin 2, (∀ i, B.component i = e '' Geometry.Collapse.cuspTruncationBoundaryComponent.{u} (σ i)) ∧
     ∃ E : BoundaryTori W B.count, (∀ i, range (E.torusMap i) = B.component i) ∧
     ∃ D : StrongCertificate W E,
       D.1.circ = CircleRegion.empty W ∧ D.1.vertexCount = 1 ∧

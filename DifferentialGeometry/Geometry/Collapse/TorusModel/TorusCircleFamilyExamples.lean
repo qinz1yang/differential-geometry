@@ -34,12 +34,12 @@ def torC1_circleFamily :
     80000000 torC1 torus_circle_periods_second_axis_eq_eighty_million torC1_hβ3
 
 theorem torC1_origin_centre :
-    DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (torNode 1 0 0) ∈ torC1_circleFamily.centres :=
+    DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (FlatTorus.torNode 1 0 0) ∈ torC1_circleFamily.centres :=
   ⟨(0, 0), ⟨by simp, by simp⟩, rfl⟩
 
 theorem torC1_origin_cutoff :
-    torC1_circleFamily.cutoff (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (torNode 1 0 0))
-      (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (torNode 1 0 0)) = 1 :=
+    torC1_circleFamily.cutoff (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (FlatTorus.torNode 1 0 0))
+      (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (FlatTorus.torNode 1 0 0)) = 1 :=
   torC1_circleFamily.plateau _ torC1_origin_centre _
     (mem_ball_self (by norm_num))
 

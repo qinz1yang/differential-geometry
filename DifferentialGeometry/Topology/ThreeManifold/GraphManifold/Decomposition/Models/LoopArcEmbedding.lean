@@ -21,12 +21,12 @@ private theorem arcRecover_left (t : Set.Icc (0 : ℝ) 1) :
   unfold arcRecover
   rw [loopBallArcBase_arg]
   have hk := modelAngleScale_pos (by norm_num : 0 < 1)
-  have hd : (-modelAngleScale 1 * loopBallArcHeight t) / modelAngleScale 1 =
-      -loopBallArcHeight t := by
+  have hd : (-modelAngleScale 1 * GraphManifold.latitudeHeight t) / modelAngleScale 1 =
+      -GraphManifold.latitudeHeight t := by
     rw [div_eq_iff hk.ne']
     ring
   rw [hd]
-  unfold loopBallArcHeight
+  unfold GraphManifold.latitudeHeight
   ring
 
 private theorem arcRecover_smooth (t : Set.Icc (0 : ℝ) 1) :

@@ -108,7 +108,7 @@ section Inhabitant
 
 def doubleCuspEmbeddingOfSlice (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
     CuspEmbedding annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K 0
-      (doubleCuspBoundary.{u} i) :=
+      (Collapse.cuspTruncationBoundaryComponent.{u} i) :=
   DifferentialGeometry.Geometry.Collapse.CuspEmbedding.ofSlice (doubleCuspEmbedding.{u} a ha K i).cusp
     (doubleCuspEmbedding.{u} a ha K i).toFun (doubleCuspEmbedding.{u} a ha K i).contMDiffOn
     (doubleCuspEmbedding.{u} a ha K i).isEmbedding (doubleCuspEmbedding.{u} a ha K i).immersion
@@ -120,7 +120,7 @@ def doubleCuspNearlyCuspidalBoundary_of_collars (a : ℝ) (ha : 0 < a) (K : ℕ)
     (hbound : ∀ x y : Topology.Torus, riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D) :
     NearlyCuspidalBoundary annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K
       (max 0 (Real.sqrt (1 + 0) * (a * D))) :=
-  DifferentialGeometry.Geometry.Collapse.NearlyCuspidalBoundary.ofCollars 2 (by norm_num) doubleCuspBoundary.{u}
+  DifferentialGeometry.Geometry.Collapse.NearlyCuspidalBoundary.ofCollars 2 (by norm_num) Collapse.cuspTruncationBoundaryComponent.{u}
     (fun i => doubleCuspEmbeddingOfSlice.{u} a ha K i) doubleCuspBoundary_disjoint
     doubleCuspBoundary_cover.{u} (a * D) (mul_nonneg ha.le hD) (fun i x y => by
       change riemannianEDistOf (doubleCuspEmbedding.{u} a ha K i).cusp.torusMetric x y ≤ _

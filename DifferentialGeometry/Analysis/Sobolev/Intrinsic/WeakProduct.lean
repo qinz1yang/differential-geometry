@@ -109,7 +109,7 @@ theorem HasWeakRiemannianGradLp.smooth_mul [I.Boundaryless]
       (hu.aestronglyMeasurable.mul (hZ X).aestronglyMeasurable)
     exact hm.congr (Eventually.of_forall fun x => (hpair X x).symm)
   · intro X _hX
-    let Y := smoothSmul φ hφ X
+    let Y := Geometry.Connection.sectionSmul φ hφ X
     have hY : HasCompactSupport (fun x : M => (Y x : E)) :=
       (isClosed_tsupport _).isCompact
     have hweak := hG.pairing_eq Y hY

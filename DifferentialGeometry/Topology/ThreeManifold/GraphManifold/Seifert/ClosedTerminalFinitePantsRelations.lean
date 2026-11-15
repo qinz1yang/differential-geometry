@@ -30,11 +30,11 @@ theorem closedPants_mem_of_norm (z : ℂ) (hz : ‖z‖ = 3) : z ∈ planarModel
   linarith
 
 def closedPantsOuter : C(Circle, ClosedPants) :=
-  (closedPantsCircle 0).comp (circleRotate pantsQuarter)
+  (closedPantsCircle 0).comp (circleRotate Seifert.circleI)
 
 theorem coe_closedPantsOuter (t : Circle) :
     ((closedPantsOuter t : ClosedPants) : ℂ) = 3 * Complex.I * t := by
-  change planarCircleMap 3 0 (pantsQuarter * t) = _
+  change planarCircleMap 3 0 (Seifert.circleI * t) = _
   simp [planarCircleMap, planarCenter, planarRadius, coe_pantsQuarter]
   ring
 
@@ -280,13 +280,13 @@ theorem exists_closedPants_outerBoundaryPath :
       DifferentialGeometry.Topology.markedMap (closedPantsCircle 0) 1 β
         (FundamentalGroup.fromPath ⟦circleLoop⟧) =
           FundamentalGroup.map closedPantsOuter 1 (FundamentalGroup.fromPath ⟦circleLoop⟧) := by
-  have hc : closedPantsOuter.comp (circleRotate pantsQuarter⁻¹) = closedPantsCircle 0 := by
+  have hc : closedPantsOuter.comp (circleRotate Seifert.circleI⁻¹) = closedPantsCircle 0 := by
     apply ContinuousMap.ext
     intro t
-    change closedPantsCircle 0 (pantsQuarter * (pantsQuarter⁻¹ * t)) = _
+    change closedPantsCircle 0 (Seifert.circleI * (Seifert.circleI⁻¹ * t)) = _
     rw [mul_inv_cancel_left]
   rw [← hc]
-  let γ := PathConnectedSpace.somePath (1 : Circle) (circleRotate pantsQuarter⁻¹ 1)
+  let γ := PathConnectedSpace.somePath (1 : Circle) (circleRotate Seifert.circleI⁻¹ 1)
   refine ⟨(Path.refl _).trans (γ.map closedPantsOuter.continuous), ?_⟩
   rw [← markedMap_comp_markedMap, MonoidHom.comp_apply, markedMap_refl]
   apply congrArg (FundamentalGroup.map closedPantsOuter 1)

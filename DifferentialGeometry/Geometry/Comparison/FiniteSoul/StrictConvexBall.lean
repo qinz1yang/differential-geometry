@@ -76,7 +76,7 @@ theorem exists_ball_deriv2_sq_dist_pos
   set G := g.chartInner x₀ with hG
   set V : E × E → E × E := DifferentialGeometry.MetricKoszul.metricSpray G with hVdef
   set Θ : (E × E) × E → ℝ := fun w =>
-    secondSlotDeriv2 Q w.1 w.2 w.2 + Analysis.Calculus.secondSlotFDeriv Q w.1 (V (w.1.2, w.2)).2 with hΘ
+    Analysis.Calculus.secondSlotFDerivFDeriv Q w.1 w.2 w.2 + Analysis.Calculus.secondSlotFDeriv Q w.1 (V (w.1.2, w.2)).2 with hΘ
   have hZ : ∀ (P : TangentBundle I M) (τ : ℝ), (g.geodesicFlow P τ).proj ∈ (chartAt H x₀).source →
       HasDerivAt (fun s => T (g.geodesicFlow P s)) (V (T (g.geodesicFlow P τ))) τ :=
     fun P τ h => g.hasDerivAt_geodesicFlow_chart hr1 (hmem P τ) (⟨x₀, 0⟩ : TangentBundle I M) h
@@ -101,7 +101,7 @@ theorem exists_ball_deriv2_sq_dist_pos
       (fun y hy => g.isCoercive_chartInner x₀ hy)).continuousOn
   have hΘc : ∀ ξ : E, ContinuousAt Θ (((a₀, a₀) : E × E), ξ) := by
     intro ξ
-    have hD2 : ContinuousAt (secondSlotDeriv2 Q) (a₀, a₀) :=
+    have hD2 : ContinuousAt (Analysis.Calculus.secondSlotFDerivFDeriv Q) (a₀, a₀) :=
       continuousAt_secondSlotDeriv2 hUo hQ hU₀'
     have hD1 : ContinuousAt (Analysis.Calculus.secondSlotFDeriv Q) (a₀, a₀) := continuousAt_secondSlotDeriv hQ₀
     have hVat : ContinuousAt V (a₀, ξ) :=
@@ -115,9 +115,9 @@ theorem exists_ball_deriv2_sq_dist_pos
       continuous_snd.continuousAt.comp (ContinuousAt.comp (g := V) hVat hm)
     have hfst : ContinuousAt (fun w : (E × E) × E => w.1) (((a₀, a₀) : E × E), ξ) :=
       continuousAt_fst
-    have h1 : ContinuousAt (fun w : (E × E) × E => secondSlotDeriv2 Q w.1 w.2 w.2)
+    have h1 : ContinuousAt (fun w : (E × E) × E => Analysis.Calculus.secondSlotFDerivFDeriv Q w.1 w.2 w.2)
         (((a₀, a₀) : E × E), ξ) :=
-      ((ContinuousAt.comp (g := secondSlotDeriv2 Q) (f := fun w : (E × E) × E => w.1)
+      ((ContinuousAt.comp (g := Analysis.Calculus.secondSlotFDerivFDeriv Q) (f := fun w : (E × E) × E => w.1)
         (x := (((a₀, a₀) : E × E), ξ)) hD2 hfst).clm_apply continuousAt_snd).clm_apply
         continuousAt_snd
     have h2 : ContinuousAt (fun w : (E × E) × E => Analysis.Calculus.secondSlotFDeriv Q w.1 (V (w.1.2, w.2)).2)
@@ -214,8 +214,8 @@ theorem exists_ball_deriv2_sq_dist_pos
     intro z ξ s
     have hVs : V (z.2, s • ξ) = (s • (V (z.2, ξ)).1, (s * s) • (V (z.2, ξ)).2) :=
       DifferentialGeometry.MetricKoszul.metricSpray_smul_snd G z.2 ξ s
-    change secondSlotDeriv2 Q z (s • ξ) (s • ξ) + Analysis.Calculus.secondSlotFDeriv Q z (V (z.2, s • ξ)).2 =
-      s ^ 2 * (secondSlotDeriv2 Q z ξ ξ + Analysis.Calculus.secondSlotFDeriv Q z (V (z.2, ξ)).2)
+    change Analysis.Calculus.secondSlotFDerivFDeriv Q z (s • ξ) (s • ξ) + Analysis.Calculus.secondSlotFDeriv Q z (V (z.2, s • ξ)).2 =
+      s ^ 2 * (Analysis.Calculus.secondSlotFDerivFDeriv Q z ξ ξ + Analysis.Calculus.secondSlotFDeriv Q z (V (z.2, ξ)).2)
     rw [hVs]
     simp only [map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
     ring

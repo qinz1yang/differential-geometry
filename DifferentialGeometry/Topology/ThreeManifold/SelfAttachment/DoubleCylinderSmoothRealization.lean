@@ -147,13 +147,13 @@ theorem isLocalDiffeomorph_ambient_of_collar_equations
       exact hband _
     exact heq ▸ hh
   have hls (z : SphereTwo) : IsLocalDiffeomorphAt DoubleCylinderSmoothRealization.IC I ∞ (H₀ ∘ lowerSeam J.target)
-      (⟨(z,0),mem_univ _,by norm_num⟩ : seamDomain) := by
-    let p₀ : seamDomain := ⟨(z,0),mem_univ _,by norm_num⟩
-    have hlocal : IsLocalDiffeomorphAt DoubleCylinderSmoothRealization.IC I ∞ (fun p : seamDomain => c p.val) p₀ :=
-      (DifferentialGeometry.isLocalDiffeomorph_subtype_val seamDomain p₀).comp I M
+      (⟨(z,0),mem_univ _,by norm_num⟩ : Topology.sphereMappingTorusSeamDomain) := by
+    let p₀ : Topology.sphereMappingTorusSeamDomain := ⟨(z,0),mem_univ _,by norm_num⟩
+    have hlocal : IsLocalDiffeomorphAt DoubleCylinderSmoothRealization.IC I ∞ (fun p : Topology.sphereMappingTorusSeamDomain => c p.val) p₀ :=
+      (DifferentialGeometry.isLocalDiffeomorph_subtype_val Topology.sphereMappingTorusSeamDomain p₀).comp I M
         (c.isLocalDiffeomorphAt _ _ ∞ (hc ⟨mem_univ _,by constructor <;> norm_num⟩))
-    have ht : Tendsto (fun p : seamDomain => (p.val.1,-p.val.2)) (𝓝 p₀) (𝓝 (z,0)) := by
-      have hh : Continuous (fun p : seamDomain => (p.val.1,-p.val.2)) :=
+    have ht : Tendsto (fun p : Topology.sphereMappingTorusSeamDomain => (p.val.1,-p.val.2)) (𝓝 p₀) (𝓝 (z,0)) := by
+      have hh : Continuous (fun p : Topology.sphereMappingTorusSeamDomain => (p.val.1,-p.val.2)) :=
         (continuous_fst.comp continuous_subtype_val).prodMk (continuous_snd.comp continuous_subtype_val).neg
       simpa only [p₀,neg_zero] using hh.tendsto p₀
     apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ hlocal
@@ -167,23 +167,23 @@ theorem isLocalDiffeomorph_ambient_of_collar_equations
       change a (p.val.1,-p.val.2) = c (p.val.1,- -p.val.2) at hp
       simpa only [neg_neg,Prod.mk.eta] using hp
   have hus (z : SphereTwo) : IsLocalDiffeomorphAt DoubleCylinderSmoothRealization.IC I ∞ (H₀ ∘ upperSeam J.target)
-      (⟨(z,0),mem_univ _,by norm_num⟩ : seamDomain) := by
-    let p₀ : seamDomain := ⟨(z,0),mem_univ _,by norm_num⟩
+      (⟨(z,0),mem_univ _,by norm_num⟩ : Topology.sphereMappingTorusSeamDomain) := by
+    let p₀ : Topology.sphereMappingTorusSeamDomain := ⟨(z,0),mem_univ _,by norm_num⟩
     let T : (SphereTwo × ℝ) ≃ₘ⟮DoubleCylinderSmoothRealization.IC,DoubleCylinderSmoothRealization.IC⟯ (SphereTwo × ℝ) :=
       Diffeomorph.fiberwiseAffine (fun _ => (1:ℝ)) (fun _ => (1:ℝ))
         contMDiff_const contMDiff_const (fun _ => one_ne_zero)
     have hT (q : SphereTwo × ℝ) : T q = (q.1,1+q.2) := by
       change (q.1,1+1*q.2) = _
       rw [one_mul]
-    have hlocT := (DifferentialGeometry.isLocalDiffeomorph_subtype_val seamDomain p₀).comp DoubleCylinderSmoothRealization.IC (SphereTwo × ℝ)
+    have hlocT := (DifferentialGeometry.isLocalDiffeomorph_subtype_val Topology.sphereMappingTorusSeamDomain p₀).comp DoubleCylinderSmoothRealization.IC (SphereTwo × ℝ)
       (T.isLocalDiffeomorph p₀.val)
     have hmem : T p₀.val ∈ c.source := by
       rw [hT]
       exact hc ⟨mem_univ _,by constructor <;> norm_num [p₀]⟩
     have hlocal := hlocT.comp I M (c.isLocalDiffeomorphAt _ _ ∞ hmem)
-    have ht : Tendsto (fun p : seamDomain => (J.target p.val.1,1-p.val.2))
+    have ht : Tendsto (fun p : Topology.sphereMappingTorusSeamDomain => (J.target p.val.1,1-p.val.2))
         (𝓝 p₀) (𝓝 (J.target z,1)) := by
-      have hh : Continuous (fun p : seamDomain => (J.target p.val.1,1-p.val.2)) :=
+      have hh : Continuous (fun p : Topology.sphereMappingTorusSeamDomain => (J.target p.val.1,1-p.val.2)) :=
         (J.target.continuous.comp (continuous_fst.comp continuous_subtype_val)).prodMk
           (continuous_const.sub (continuous_snd.comp continuous_subtype_val))
       simpa only [p₀,sub_zero] using hh.tendsto p₀

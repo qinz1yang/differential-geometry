@@ -254,7 +254,7 @@ theorem green_first_eq_boundary_surface_integral
     (h_chart_iden : ∀ α ∈ chartAtlasPOUFinset
         (I := modelWithCornersEuclideanHalfSpace n) (M := M),
       chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
-        g α (smoothSmul (I := modelWithCornersEuclideanHalfSpace n) f hf
+        g α (Geometry.Connection.sectionSmul (I := modelWithCornersEuclideanHalfSpace n) f hf
               (gradFunSection (M := M) (n := n) g hh))
         ((chartAtlasPOU (modelWithCornersEuclideanHalfSpace n) M) α : M → ℝ))
     (h_int : Integrable
@@ -263,7 +263,7 @@ theorem green_first_eq_boundary_surface_integral
           (outwardNormal
               (I := modelWithCornersEuclideanHalfSpace n) (M := M) g b :
             TangentSpace _ b.val)
-          ((smoothSmul (I := modelWithCornersEuclideanHalfSpace n) f hf
+          ((Geometry.Connection.sectionSmul (I := modelWithCornersEuclideanHalfSpace n) f hf
               (gradFunSection (M := M) (n := n) g hh)) b.val))
       (surfaceMeasure
         (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)) :

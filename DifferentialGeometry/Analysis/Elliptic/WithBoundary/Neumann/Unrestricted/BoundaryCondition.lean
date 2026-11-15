@@ -331,7 +331,7 @@ theorem unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLapClassical_mul_neuma
         (I := BoundaryCondition.I_half n) (M := M),
       chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
         g α
-        (smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
+        (Geometry.Connection.sectionSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
           (gradFunSection (M := M) (n := n) g u.smooth))
         ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ))
     (h_int : Integrable
@@ -340,7 +340,7 @@ theorem unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLapClassical_mul_neuma
           (outwardNormal
               (I := BoundaryCondition.I_half n) (M := M) g b :
             TangentSpace _ b.val)
-          ((smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
+          ((Geometry.Connection.sectionSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
               (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
       (surfaceMeasure
         (I := BoundaryCondition.I_half n) (M := M) g)) :
@@ -469,7 +469,7 @@ theorem unrestrictedSmoothScalarH1Inner_eq_lpInner_oneSubLapClassical_neumann
         (I := BoundaryCondition.I_half n) (M := M),
       chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
         g α
-        (smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
+        (Geometry.Connection.sectionSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
           (gradFunSection (M := M) (n := n) g u.smooth))
         ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ))
     (h_int : Integrable
@@ -478,7 +478,7 @@ theorem unrestrictedSmoothScalarH1Inner_eq_lpInner_oneSubLapClassical_neumann
           (outwardNormal
               (I := BoundaryCondition.I_half n) (M := M) g b :
             TangentSpace _ b.val)
-          ((smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
+          ((Geometry.Connection.sectionSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
               (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
       (surfaceMeasure
         (I := BoundaryCondition.I_half n) (M := M) g)) :
@@ -520,7 +520,7 @@ theorem unrestrictedSmoothScalar_bilin_eq_lpFunctional_smooth_neumann
         (I := BoundaryCondition.I_half n) (M := M),
       chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
         g α
-        (smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
+        (Geometry.Connection.sectionSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
           (gradFunSection (M := M) (n := n) g u.smooth))
         ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ))
     (h_int : Integrable
@@ -529,7 +529,7 @@ theorem unrestrictedSmoothScalar_bilin_eq_lpFunctional_smooth_neumann
           (outwardNormal
               (I := BoundaryCondition.I_half n) (M := M) g b :
             TangentSpace _ b.val)
-          ((smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
+          ((Geometry.Connection.sectionSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
               (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
       (surfaceMeasure
         (I := BoundaryCondition.I_half n) (M := M) g)) :
@@ -557,7 +557,7 @@ theorem smoothToUnrestrictedH1Compl_bilin_eq_lpFunctional_neumann
       ∀ α ∈ chartAtlasPOUFinset (I := BoundaryCondition.I_half n) (M := M),
       chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
         g α
-        (smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
+        (Geometry.Connection.sectionSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
           (gradFunSection (M := M) (n := n) g u.smooth))
         ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ))
     (h_int : ∀ (v : UnrestrictedSmoothScalar g),
@@ -567,7 +567,7 @@ theorem smoothToUnrestrictedH1Compl_bilin_eq_lpFunctional_neumann
             (outwardNormal
                 (I := BoundaryCondition.I_half n) (M := M) g b :
               TangentSpace _ b.val)
-            ((smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
+            ((Geometry.Connection.sectionSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
                 (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
         (surfaceMeasure
           (I := BoundaryCondition.I_half n) (M := M) g))
@@ -604,7 +604,7 @@ theorem smoothToUnrestrictedH1Compl_eq_unrestrictedNeumannResolvent_oneSubLap_ne
       ∀ α ∈ chartAtlasPOUFinset (I := BoundaryCondition.I_half n) (M := M),
       chartFaceIntegralEqualsSurfaceIntegralOnChart (n := n) (M := M)
         g α
-        (smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
+        (Geometry.Connection.sectionSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
           (gradFunSection (M := M) (n := n) g u.smooth))
         ((chartAtlasPOU (BoundaryCondition.I_half n) M) α : M → ℝ))
     (h_int : ∀ (v : UnrestrictedSmoothScalar g),
@@ -614,7 +614,7 @@ theorem smoothToUnrestrictedH1Compl_eq_unrestrictedNeumannResolvent_oneSubLap_ne
             (outwardNormal
                 (I := BoundaryCondition.I_half n) (M := M) g b :
               TangentSpace _ b.val)
-            ((smoothSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
+            ((Geometry.Connection.sectionSmul (I := BoundaryCondition.I_half n) v.toFun v.smooth
                 (gradFunSection (M := M) (n := n) g u.smooth)) b.val))
         (surfaceMeasure
           (I := BoundaryCondition.I_half n) (M := M) g)) :

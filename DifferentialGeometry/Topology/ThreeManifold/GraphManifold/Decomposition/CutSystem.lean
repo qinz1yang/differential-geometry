@@ -219,13 +219,13 @@ theorem portPoint_not_mem_portTarget_flip (c : Fin D.seamCount) {b b' : Bool} (h
     have h0 : 0 ≤ q'.2.val 0 := q'.2.property
     cases b <;> cases b' <;> simp at hb hs <;> linarith
   intro hz
-  let γ : ℝ → Torus × EuclideanHalfSpace 1 := fun ε => (p.1, clampHalf (p.2.val 0 + ε))
+  let γ : ℝ → Torus × EuclideanHalfSpace 1 := fun ε => (p.1, Manifold.collarHalfPoint (p.2.val 0 + ε))
   have hγ : Continuous γ := by
-    change Continuous fun ε : ℝ => (p.1, clampHalf (p.2.val 0 + ε))
+    change Continuous fun ε : ℝ => (p.1, Manifold.collarHalfPoint (p.2.val 0 + ε))
     exact continuous_const.prodMk (continuous_clampHalf.comp (by fun_prop : Continuous fun ε : ℝ => p.2.val 0 + ε))
   have hγ0 : γ 0 = p := by
     refine Prod.ext rfl ?_
-    change clampHalf (p.2.val 0 + 0) = p.2
+    change Manifold.collarHalfPoint (p.2.val 0 + 0) = p.2
     rw [add_zero, clampHalf_of_nonneg p.2.property]
     exact halfPoint_eq_self p.2 p.2.property rfl
   have hcont : ContinuousAt (fun ε => D.portPoint (.inl (c, b)) (γ ε)) 0 := by

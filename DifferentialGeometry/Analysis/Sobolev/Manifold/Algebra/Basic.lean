@@ -27,7 +27,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private lemma chartPushed_mul_eq_smoothExtension_mul_chartPushed
+private lemma chartPushed_mul_eq_mul_chartPushed_of_eq_one_on_tsupport
     [T2Space M] [SigmaCompactSpace M]
     (α : M) {b u v : M → ℝ}
     (hb_one : ∀ x ∈ tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
@@ -121,7 +121,7 @@ private lemma per_chart_mul_smooth_bound
       (I := I) (M := M) α)).mpr ?_
     refine Filter.Eventually.of_forall (fun y hy => ?_)
     rw [hη_def]
-    exact chartPushed_mul_eq_smoothExtension_mul_chartPushed
+    exact chartPushed_mul_eq_mul_chartPushed_of_eq_one_on_tsupport
       (I := I) (M := M) α (b := b) (u := u) (v := v) hb_one_on_tsupp hy
   have hv_chartPushed_mem :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp

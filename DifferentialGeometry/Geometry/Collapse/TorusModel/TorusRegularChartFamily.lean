@@ -161,7 +161,7 @@ theorem torusRegularChartFamilyWithZeroSublevelTypes_to_local_chart_family {Kf :
   rfl
 
 def torRegOrigin : torRegTorus R :=
-  DifferentialGeometry.FlatTorus.torPi (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos) (torNode 1 0 0)
+  DifferentialGeometry.FlatTorus.torPi (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos) (FlatTorus.torNode 1 0 0)
 
 variable {Kf : ℕ} {δ εr Λz : ℝ}
 

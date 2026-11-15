@@ -84,7 +84,7 @@ omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 lemma tangentSectionAction_smoothSmul
     (ρ : M → ℝ) (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (f : M → ℝ) (x : M) :
-    tangentSectionAction (I := I) (smoothSmul (I := I) ρ hρ B) f x =
+    tangentSectionAction (I := I) (Geometry.Connection.sectionSmul (I := I) ρ hρ B) f x =
       ρ x * tangentSectionAction (I := I) B f x := by
   rw [tangentSectionAction_def, tangentSectionAction_def]
   rw [smoothSmul_apply]
@@ -127,7 +127,7 @@ theorem integral_weighted_secondOrder_combined_eq_neg_weightDeriv
   have hf_smooth : ContMDiff I 𝓘(ℝ) ∞ f :=
     tensorInnerScalar_contMDiff (I := I) (M := M) g 0 2 W v
   set Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    smoothSmul (I := I) ρ hρ B with hY_def
+    Geometry.Connection.sectionSmul (I := I) ρ hρ B with hY_def
   have hY_cs : HasCompactSupport (Y : ∀ x, TangentSpace I x) :=
     HasCompactSupport.of_compactSpace _
   have hIBP := integral_tangentSectionAction_eq_neg_integral_smul_divergence

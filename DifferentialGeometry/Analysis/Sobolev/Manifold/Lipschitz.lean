@@ -61,7 +61,7 @@ theorem chart_pou_lip
   let raw : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
     chartPushedRaw (I := I) (M := M) α u
   let ρE : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-    chartSmoothExt (I := I) (M := M) α ρ
+    Chart.smoothExtensionScalar (I := I) (M := M) α ρ
   let v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
     chartPushedRaw (I := I) (M := M) α (fun x => ρ x * u x)
   have hρ_nonneg (x : M) : 0 ≤ ρ x := by

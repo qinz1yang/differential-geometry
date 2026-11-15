@@ -47,7 +47,7 @@ theorem exists_boundary_edge_collar_decomposition (K : ℕ) (hK : 10 ≤ K) (A :
             ((n + 1 : ℕ) : ℝ) P.Λ P.w P.β P.Δ P.σs P.σc P.μ P.b P.s P.b' P.s' P.ε P.γc P.βc
             (c14Lmax Rq.toStagedRequestParameters.toStagedRequests P V) P.τ P.γ δ P.εr P.e P.T V P.vs P.ζ P.Λz
             (bdryβdOfRequests Rq P V) (bdryεNOfRequests Rq P V) ∧
-          letI := interiorChartedT (W n)
+          letI := Collapse.interiorCharted (W n)
           haveI := interiorManifoldT (W n)
           ∀ (ρ : (W n).Carrier → ℝ) (hρpos : ∀ p, 0 < ρ p)
             (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤)),

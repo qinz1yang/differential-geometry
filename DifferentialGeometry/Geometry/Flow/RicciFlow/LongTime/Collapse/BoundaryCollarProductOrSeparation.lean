@@ -49,7 +49,7 @@ theorem exists_boundary_collar_with_product_or_separation {K : ℕ} {hK : 10 ≤
         ((n + 1 : ℕ) : ℝ) * (distanceToBoundary (S.W n) (S.g n) p).toReal /
             ((distanceToBoundary (S.W n) (S.g n) p).toReal + 3) <
           (distanceToBoundary (S.W n) (S.g n) p).toReal / ρ p) ∧
-      letI := interiorChartedT (S.W n)
+      letI := Collapse.interiorCharted (S.W n)
       haveI := interiorManifoldT (S.W n)
       ∃ _ : ConnectedSpace ((S.W n).pieceInterior ⊤),
       ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((S.W n).pieceInterior ⊤),

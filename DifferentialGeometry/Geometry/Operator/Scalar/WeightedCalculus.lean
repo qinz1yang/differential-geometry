@@ -313,7 +313,7 @@ def connTraceVec
     (hpotential : ContMDiff I 𝓘(Real, Real) ∞ potential)
     (traceVec : Cₛ^∞⟮I; E, (TangentSpace I : M -> Type _)⟯) :
     Cₛ^∞⟮I; E, (TangentSpace I : M -> Type _)⟯ :=
-  DifferentialGeometry.Integral.DivergenceTheorem.smoothSmul
+  Connection.sectionSmul
     (I := I) (expNegPotentialDensity potential)
     (expNegPotentialDensity_contMDiff (I := I) hpotential) traceVec
 

@@ -20,7 +20,7 @@ universe u
 theorem doubleCuspBoundary_components_eq_torus_product
     {g : SmoothRiemannianMetric annulusCircleCarrier.{u}.model annulusCircleCarrier.{u}.Carrier}
     {K : ℕ} {δ : ℝ} (B : NearlyCuspidalBoundary annulusCircleCarrier.{u} g K δ)
-    (hc : B.count = 2) (hcomp : ∀ i, B.component i = doubleCuspBoundary.{u} (Fin.cast hc i)) :
+    (hc : B.count = 2) (hcomp : ∀ i, B.component i = Collapse.cuspTruncationBoundaryComponent.{u} (Fin.cast hc i)) :
     ∃ (i j : Fin B.count), i ≠ j ∧
       ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) annulusCircleCarrier.{u}.model
           (Topology.Torus × Set.Icc (0 : ℝ) 1) annulusCircleCarrier.{u}.Carrier ∞,

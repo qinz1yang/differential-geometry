@@ -811,7 +811,7 @@ theorem HasWeakRiemannianGradLp.pairing_diff_smooth_aeEq_zero
     hf_int.locallyIntegrable ?_
   intro φ hφ_smooth hφ_support
   set φσ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    smoothSmul (I := I) φ hφ_smooth σ with hφσ_def
+    Geometry.Connection.sectionSmul (I := I) φ hφ_smooth σ with hφσ_def
   have hφσ_support : HasCompactSupport (fun x : M => (φσ x : E)) := by
     have hsupp_sub : Function.support (fun x : M => (φσ x : E)) ⊆
         Function.support φ := by

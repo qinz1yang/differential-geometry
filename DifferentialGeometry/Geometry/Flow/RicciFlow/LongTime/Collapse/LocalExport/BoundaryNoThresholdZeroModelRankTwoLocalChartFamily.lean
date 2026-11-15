@@ -81,7 +81,7 @@ theorem eventually_nonempty_boundaryZeroModelRankTwoLocalChartFamily_of_no_thres
             (n : ℝ) * (distanceToBoundary (W n) (g n) p).toReal /
                 ((distanceToBoundary (W n) (g n) p).toReal + 3) <
               (distanceToBoundary (W n) (g n) p).toReal / ρ p) ∧
-          letI := interiorChartedT (W n)
+          letI := Collapse.interiorCharted (W n)
           haveI := interiorManifoldT (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),
@@ -357,7 +357,7 @@ theorem exists_boundaryCollar_and_zeroModelRankTwoLocalChartFamily_of_no_thresho
             (n : ℝ) * (distanceToBoundary (W n) (g n) p).toReal /
                 ((distanceToBoundary (W n) (g n) p).toReal + 3) <
               (distanceToBoundary (W n) (g n) p).toReal / ρ p) ∧
-          letI := interiorChartedT (W n)
+          letI := Collapse.interiorCharted (W n)
           haveI := interiorManifoldT (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),

@@ -64,7 +64,7 @@ theorem divergence_comp_normGradSq_smul_gradientFun
     (x : M)
     (hphi : ContDiffAt Real 1 phi (normGradSqFun (I := I) g f x)) :
     divergenceG (I := I) g
-        (smoothSmul (I := I)
+        (Connection.sectionSmul (I := I)
           (fun y : M => phi (normGradSqFun (I := I) g f y))
           hphi_smooth (gradG (I := I) g ⟨f, hf⟩)) x =
       phi (normGradSqFun (I := I) g f x) * ΔG (I := I) g ⟨f, hf⟩ x +

@@ -88,7 +88,7 @@ theorem triangle_sector_three {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) 
 end Sectors
 
 theorem hb_ofPlane_hypDiscInv {z : ℂ} (hz : ‖z‖ < 1) (t : ℝ) :
-    hb (ofPlane (hypDiscInv z) t) = z := by
+    hb (ofPlane (Complex.poincareDiskInv z) t) = z := by
   rw [hb, planeOf_ofPlane, hypDisc_hypDiscInv hz]
 
 section Surj
@@ -174,7 +174,7 @@ theorem surjective_hypMap (q : W.pieceInterior ⊤) :
         rintro rfl; exact hy2 (hfz.symm.trans (𝒦).D.f_vertexTwo)
       have hzn : ‖z‖ < 1 := HypFold.norm_lt_one_of_mem hσ hzT
       obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq (y.2 * ((𝒦).psiC z)⁻¹)
-      set x := ofPlane (hypDiscInv z) ((𝒦).ℓ * s) with hx
+      set x := ofPlane (Complex.poincareDiskInv z) ((𝒦).ℓ * s) with hx
       have hpx : hb x = z := hb_ofPlane_hypDiscInv hzn _
       obtain ⟨hF, hdom⟩ := hypMap_of_triangle C hc h3 hχ D (x := x) (hpx ▸ hzT) (hpx ▸ hz0)
         (hpx ▸ hz1) (hpx ▸ hz2)
@@ -199,7 +199,7 @@ theorem surjective_hypMap (q : W.pieceInterior ⊤) :
         rwa [Complex.conj_conj, map_neg, map_div₀, map_ofNat, map_ofNat] at this
       have hzn : ‖conj z‖ < 1 := by rw [Complex.norm_conj]; exact HypFold.norm_lt_one_of_mem hσ hzT
       obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq (y.2⁻¹ * ((𝒦).psiC z)⁻¹)
-      set x := ofPlane (hypDiscInv (conj z)) ((𝒦).c₀ - (𝒦).ℓ * s) with hx
+      set x := ofPlane (Complex.poincareDiskInv (conj z)) ((𝒦).c₀ - (𝒦).ℓ * s) with hx
       have hpx : conj (hb x) = z := by rw [hx, hb_ofPlane_hypDiscInv hzn, Complex.conj_conj]
       obtain ⟨hF, hdom⟩ := hypMap_of_conjTriangle C hc h3 hχ D (x := x) (hpx ▸ hzT)
         (hpx ▸ hz0) (hpx ▸ hz1) (hpx ▸ hz2)
@@ -213,7 +213,7 @@ theorem surjective_hypMap (q : W.pieceInterior ⊤) :
   · obtain ⟨j, rfl⟩ := (C.closedHoleEquiv hc h3).surjective m
     fin_cases j
     · obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq w
-      set x := ofPlane (hypDiscInv 0) ((𝒦).ℓ * (s / (𝒦).σ.p₃ - (𝒦).betaThree)) with hx
+      set x := ofPlane (Complex.poincareDiskInv 0) ((𝒦).ℓ * (s / (𝒦).σ.p₃ - (𝒦).betaThree)) with hx
       have hpx : hb x = 0 := hb_ofPlane_hypDiscInv (by simp) _
       have hd : hb x ∈ discThree (𝒦).D := by
         change ‖hb x‖ < _; rw [hpx, norm_zero]; exact radThree_pos _
@@ -227,7 +227,7 @@ theorem surjective_hypMap (q : W.pieceInterior ⊤) :
         rw [hpx, mul_zero, zero_mul, hx, ofPlane_apply_two, mul_div_cancel_left₀ _ hℓ,
           sub_add_cancel, mul_div_cancel₀ _ (by exact_mod_cast (𝒦).p₃_pos.ne'), hs]
     · obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq w
-      set x := ofPlane (hypDiscInv (𝒦).σ.vertexOne)
+      set x := ofPlane (Complex.poincareDiskInv (𝒦).σ.vertexOne)
         ((𝒦).ℓ * (s / (𝒦).σ.p₁ - (𝒦).betaOne (𝒦).σ.vertexOne)) with hx
       have hpx : hb x = (𝒦).σ.vertexOne :=
         hb_ofPlane_hypDiscInv (HypFold.norm_vertexOne_lt_one hσ) _
@@ -243,7 +243,7 @@ theorem surjective_hypMap (q : W.pieceInterior ⊤) :
           mul_div_cancel_left₀ _ hℓ, sub_add_cancel,
           mul_div_cancel₀ _ (by exact_mod_cast (𝒦).p₁_pos.ne'), hs]
     · obtain ⟨s, hs⟩ := DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.exists_eC_eq w
-      set x := ofPlane (hypDiscInv (𝒦).σ.vertexTwo)
+      set x := ofPlane (Complex.poincareDiskInv (𝒦).σ.vertexTwo)
         ((𝒦).ℓ * (s / (𝒦).σ.p₂ - (𝒦).betaTwo (𝒦).σ.vertexTwo)) with hx
       have hpx : hb x = (𝒦).σ.vertexTwo :=
         hb_ofPlane_hypDiscInv (HypFold.norm_vertexTwo_lt_one hσ) _

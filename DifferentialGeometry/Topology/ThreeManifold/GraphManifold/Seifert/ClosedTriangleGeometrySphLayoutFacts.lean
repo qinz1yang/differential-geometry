@@ -126,11 +126,11 @@ theorem mem_apexDisc_two {z : ℂ} (hz : z ∈ L.discTwo) :
     exact lt_of_lt_of_le hz.2 L.radTwo_le_apex
 
 theorem f_of_mem_discOne {z : ℂ} (hz : z ∈ L.discOne) :
-    z ∈ K.D.U ∧ K.D.f z = apexOneS K.σ z :=
+    z ∈ K.D.U ∧ K.D.f z = CompactShape.sphApexOne K.σ z :=
   K.D.f_apexOne z (L.mem_apexDisc_one hz)
 
 theorem f_of_mem_discTwo {z : ℂ} (hz : z ∈ L.discTwo) :
-    z ∈ K.D.U ∧ K.D.f z = apexTwoS K.σ z :=
+    z ∈ K.D.U ∧ K.D.f z = CompactShape.sphApexTwo K.σ z :=
   K.D.f_apexTwo z (L.mem_apexDisc_two hz)
 
 theorem f_of_mem_discThree {z : ℂ} (hz : z ∈ L.discThree) (h0 : z ≠ 0) :
@@ -159,20 +159,20 @@ theorem norm_rotOne_pow_le {z : ℂ} (hz : z ∈ L.discOne) : ‖K.σ.rotOne z�
 theorem norm_rotTwo_pow_le {z : ℂ} (hz : z ∈ L.discTwo) : ‖K.σ.rotTwo z‖ ^ K.σ.p₂ ≤ 1 :=
   (pow_le_of_lt_half (L.norm_rotTwo_lt hz) _ K.σ.two_le_p₂).trans (by norm_num)
 
-theorem re_apexOne_gt {z : ℂ} (hz : z ∈ L.discOne) : -(3 / 2) < (apexOneS K.σ z).re := by
+theorem re_apexOne_gt {z : ℂ} (hz : z ∈ L.discOne) : -(3 / 2) < (CompactShape.sphApexOne K.σ z).re := by
   have h := pow_le_of_lt_half (L.norm_rotOne_lt hz) _ K.σ.two_le_p₁
   have hre := abs_re_le_norm (K.σ.rotOne z ^ K.σ.p₁ / 2)
   rw [norm_div, norm_pow] at hre
-  simp only [apexOneS, add_re, div_ofNat_re]
+  simp only [CompactShape.sphApexOne, add_re, div_ofNat_re]
   norm_num at hre ⊢
   have := (abs_le.1 hre).1
   linarith
 
-theorem re_apexTwo_lt {z : ℂ} (hz : z ∈ L.discTwo) : (apexTwoS K.σ z).re < 3 / 2 := by
+theorem re_apexTwo_lt {z : ℂ} (hz : z ∈ L.discTwo) : (CompactShape.sphApexTwo K.σ z).re < 3 / 2 := by
   have h := pow_le_of_lt_half (L.norm_rotTwo_lt hz) _ K.σ.two_le_p₂
   have hre := abs_re_le_norm (K.σ.rotTwo z ^ K.σ.p₂ / 2)
   rw [norm_div, norm_pow] at hre
-  simp only [apexTwoS, add_re, neg_re, div_ofNat_re]
+  simp only [CompactShape.sphApexTwo, add_re, neg_re, div_ofNat_re]
   norm_num at hre ⊢
   have := (abs_le.1 hre).2
   linarith

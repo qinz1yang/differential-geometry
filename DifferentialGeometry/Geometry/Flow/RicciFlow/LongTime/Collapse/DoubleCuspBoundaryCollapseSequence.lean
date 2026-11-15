@@ -75,7 +75,7 @@ theorem exists_doubleCusp_boundary_collapse_sequence
             ρ p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
           (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
             ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
-          letI := interiorChartedT (W n)
+          letI := Collapse.interiorCharted (W n)
           haveI := interiorManifoldT (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),
@@ -279,7 +279,7 @@ theorem exists_doubleCusp_boundary_collapse_sequence_with_local_models
             (n : ℝ) * (distanceToBoundary (W n) (g n) p).toReal /
                 ((distanceToBoundary (W n) (g n) p).toReal + 3) <
               (distanceToBoundary (W n) (g n) p).toReal / ρ p) ∧
-          letI := interiorChartedT (W n)
+          letI := Collapse.interiorCharted (W n)
           haveI := interiorManifoldT (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),

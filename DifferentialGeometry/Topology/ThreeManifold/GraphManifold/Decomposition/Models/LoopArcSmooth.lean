@@ -11,31 +11,31 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem loopBallArcHeight_smooth : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ loopBallArcHeight :=
+theorem loopBallArcHeight_smooth : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ GraphManifold.latitudeHeight :=
   contMDiff_const.add (contMDiff_const.mul contMDiff_subtypeVal_Icc)
 
 private def arcSmoothRadius (t : Set.Icc (0 : ℝ) 1) : ℝ :=
-  Real.sqrt (1 - loopBallArcHeight t ^ 2)
+  Real.sqrt (1 - GraphManifold.latitudeHeight t ^ 2)
 
 private theorem arcSmoothRadius_pos (t : Set.Icc (0 : ℝ) 1) : 0 < arcSmoothRadius t := by
   apply Real.sqrt_pos.mpr
   have ht := loopBallArcHeight_bounds t
-  have hsq : loopBallArcHeight t ^ 2 ≤ (3 / 5 : ℝ) ^ 2 := by
-    have habs : |loopBallArcHeight t| ≤ 3 / 5 := abs_le.mpr ⟨by linarith only [ht.1], ht.2⟩
-    calc loopBallArcHeight t ^ 2 = |loopBallArcHeight t| ^ 2 := (sq_abs _).symm
+  have hsq : GraphManifold.latitudeHeight t ^ 2 ≤ (3 / 5 : ℝ) ^ 2 := by
+    have habs : |GraphManifold.latitudeHeight t| ≤ 3 / 5 := abs_le.mpr ⟨by linarith only [ht.1], ht.2⟩
+    calc GraphManifold.latitudeHeight t ^ 2 = |GraphManifold.latitudeHeight t| ^ 2 := (sq_abs _).symm
       _ ≤ (3 / 5 : ℝ) ^ 2 := pow_le_pow_left₀ (abs_nonneg _) habs 2
   linarith only [hsq]
 
 private theorem arcSmoothRadius_smooth : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ arcSmoothRadius := by
   intro t
-  have hp : 0 < 1 - loopBallArcHeight t ^ 2 := Real.sqrt_pos.mp (arcSmoothRadius_pos t)
+  have hp : 0 < 1 - GraphManifold.latitudeHeight t ^ 2 := Real.sqrt_pos.mp (arcSmoothRadius_pos t)
   exact (Real.contDiffAt_sqrt hp.ne').contMDiffAt.comp t
     (contMDiff_const.sub (loopBallArcHeight_smooth.pow 2)).contMDiffAt
 
 theorem loopBallArcImageRadius_smooth : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞
     loopBallArcImageRadius := by
   have hp : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ × ℝ) ∞
-      (fun t : Set.Icc (0 : ℝ) 1 => (arcSmoothRadius t ^ 2, loopBallArcHeight t)) :=
+      (fun t : Set.Icc (0 : ℝ) 1 => (arcSmoothRadius t ^ 2, GraphManifold.latitudeHeight t)) :=
     (arcSmoothRadius_smooth.pow 2).prodMk_space loopBallArcHeight_smooth
   have hr := (contDiff_ballRatioSq (by norm_num : (0 : ℝ) < 1 / 16)
     (by norm_num : (1 / 16 : ℝ) ≤ 1 / 8)).contMDiff.comp hp
@@ -45,7 +45,7 @@ private def arcSlabChart : PartialDiffeomorph 𝓘(ℝ, ModelSpace) (𝓡 3)
     ModelSpace SphereCarrier.{0} ∞ := modelSphereChart (by norm_num : 0 < 1) (-2)
 
 private theorem arcSlabSource (t : Set.Icc (0 : ℝ) 1) :
-    (loopBallArcImageRadius t • planeOfCircle 1, -loopBallArcHeight t) ∈ arcSlabChart.source := by
+    (loopBallArcImageRadius t • planeOfCircle 1, -GraphManifold.latitudeHeight t) ∈ arcSlabChart.source := by
   rw [arcSlabChart, modelSphereChart_source]
   dsimp only [modelSlab, mem_ofPred_eq, Prod.fst, Prod.snd]
   simp only [Nat.cast_one]
@@ -58,7 +58,7 @@ private theorem arcSlabSource (t : Set.Icc (0 : ℝ) 1) :
 
 private theorem arcModel_smooth : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ModelSpace) ∞
     (fun t : Set.Icc (0 : ℝ) 1 =>
-      (loopBallArcImageRadius t • planeOfCircle 1, -loopBallArcHeight t)) := by
+      (loopBallArcImageRadius t • planeOfCircle 1, -GraphManifold.latitudeHeight t)) := by
   have hp : ContMDiff (𝓡∂ 1) (𝓡 2) ∞
       (fun _ : Set.Icc (0 : ℝ) 1 => planeOfCircle 1) := contMDiff_const
   exact (loopBallArcImageRadius_smooth.smul hp).prodMk_space loopBallArcHeight_smooth.neg
@@ -67,7 +67,7 @@ theorem loopBallAnnulus_one_smooth : ContMDiff (𝓡∂ 1) (𝓡 3) ∞
     (fun t : Set.Icc (0 : ℝ) 1 => loopBallAnnulus (1, t)) := by
   have hf : ContMDiff (𝓡∂ 1) (𝓡 3) ∞
       (fun t : Set.Icc (0 : ℝ) 1 => arcSlabChart
-        (loopBallArcImageRadius t • planeOfCircle 1, -loopBallArcHeight t)) := by
+        (loopBallArcImageRadius t • planeOfCircle 1, -GraphManifold.latitudeHeight t)) := by
     intro t
     exact (arcSlabChart.contMDiffOn_toFun.contMDiffAt
       (arcSlabChart.open_source.mem_nhds (arcSlabSource t))).comp t arcModel_smooth.contMDiffAt
@@ -83,10 +83,10 @@ theorem loopBallArcBase_smooth : ContMDiff (𝓡∂ 1) (𝓡 2) ∞ loopBallArcB
 
 theorem loopBallArcBase_arg (t : Set.Icc (0 : ℝ) 1) :
     Complex.arg (modelPlaneComplex (loopBallArcBase t).val) =
-      -modelAngleScale 1 * loopBallArcHeight t := by
+      -modelAngleScale 1 * GraphManifold.latitudeHeight t := by
   have hs := arcSlabSource t
   have ha := arg_modelSecond_mul_exp (by norm_num : 0 < 1)
-    (a := -2) (p := (loopBallArcImageRadius t • planeOfCircle 1, -loopBallArcHeight t)) hs
+    (a := -2) (p := (loopBallArcImageRadius t • planeOfCircle 1, -GraphManifold.latitudeHeight t)) hs
   have hangle : modelSlabAngle 1 (-2) = 0 := by norm_num [modelSlabAngle]
   rw [hangle, neg_zero, Circle.exp_zero, Circle.coe_one, mul_one, sub_zero] at ha
   have hn : ‖loopBallArcImageRadius t • planeOfCircle 1‖ ^ 2 ≤ 2 := by
@@ -101,7 +101,7 @@ theorem loopBallArcBase_arg (t : Set.Icc (0 : ℝ) 1) :
   change Complex.arg (sphereSecond (loopBallAnnulus (1, t))) = _
   rw [loopBallAnnulus_model]
   have he := sphereSecond_modelSphere.{0} 1
-    (p := (loopBallArcImageRadius t • planeOfCircle 1, -loopBallArcHeight t)) hn
+    (p := (loopBallArcImageRadius t • planeOfCircle 1, -GraphManifold.latitudeHeight t)) hn
   rw [he, ha]
   ring
 
@@ -109,7 +109,7 @@ theorem loopBallArcBase_slit (t : Set.Icc (0 : ℝ) 1) :
     modelPlaneComplex (loopBallArcBase t).val ∈ Complex.slitPlane := by
   have ht := arcSlabChart.map_source (arcSlabSource t)
   have he : arcSlabChart
-      (loopBallArcImageRadius t • planeOfCircle 1, -loopBallArcHeight t) =
+      (loopBallArcImageRadius t • planeOfCircle 1, -GraphManifold.latitudeHeight t) =
       loopBallAnnulus (1, t) := (loopBallAnnulus_model 1 t).symm
   rw [he] at ht
   change _ ∧ sphereSecond (loopBallAnnulus (1, t)) *
@@ -126,10 +126,10 @@ theorem loopBallArcBase_injective : Function.Injective loopBallArcBase := by
   have hh := congrArg (fun z : loopCircleBase => Complex.arg (modelPlaneComplex z.val)) he
   rw [loopBallArcBase_arg, loopBallArcBase_arg] at hh
   have hk := modelAngleScale_pos (by norm_num : 0 < 1)
-  have hheight : loopBallArcHeight t = loopBallArcHeight s :=
+  have hheight : GraphManifold.latitudeHeight t = GraphManifold.latitudeHeight s :=
     mul_left_cancel₀ (neg_ne_zero.mpr hk.ne') hh
   apply Subtype.ext
-  unfold loopBallArcHeight at hheight
+  unfold GraphManifold.latitudeHeight at hheight
   linarith only [hheight]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

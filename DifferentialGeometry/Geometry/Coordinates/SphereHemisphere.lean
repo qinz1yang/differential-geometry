@@ -94,7 +94,7 @@ theorem discToClosedHemisphere_smooth (b : Bool) :
     · exact hn.sub contMDiff_const
   have hval : ContMDiff (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
       (fun z => (discToClosedHemisphere b z).val) :=
-    spherePlaneHeightCoordinates.symm.contDiff.contMDiff.comp ((hs.smul hw).prodMk_space hh)
+    ThreeManifold.Seifert.SplitTube.splitCoords.symm.contDiff.contMDiff.comp ((hs.smul hw).prodMk_space hh)
   exact ContMDiff.codRestrict_sphere hval (fun z => (discToClosedHemisphere b z).property)
 
 theorem discToClosedHemisphere_mfderiv_bijective (b : Bool) (z : UnitDisc.{0}) :

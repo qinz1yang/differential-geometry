@@ -47,7 +47,7 @@ theorem sphereSelfAttachmentLowerCollar_isLocalDiffeomorphAt
     (hlow : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : Smooth.S2) :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
     IsLocalDiffeomorphAt Smooth.IC Smooth.IC ∞ (sphereSelfAttachmentLowerCollar P a)
-      (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain) := by
+      (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain) := by
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
@@ -59,7 +59,7 @@ theorem sphereSelfAttachmentLowerCollar_isLocalDiffeomorphAt
   have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hH hbase
   have heq := sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam_eventually P a D hI h0 h1 hlow z
   exact IsLocalDiffeomorphAt.of_eventuallyEq heq.symm
-    (hcomp (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain))
+    (hcomp (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain))
 
 theorem sphereSelfAttachmentUpperCollar_isLocalDiffeomorphAt
     (hJ : ContMDiff Smooth.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
@@ -67,7 +67,7 @@ theorem sphereSelfAttachmentUpperCollar_isLocalDiffeomorphAt
     (hupp : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : Smooth.S2) :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
     IsLocalDiffeomorphAt Smooth.IC Smooth.IC ∞ (sphereSelfAttachmentUpperCollar P a)
-      (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain) := by
+      (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain) := by
   let J' := monodromyIsotopy a J hJtarget
   let _ := sphereMappingTorusChartedSpace J'.flatten
   let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
@@ -79,7 +79,7 @@ theorem sphereSelfAttachmentUpperCollar_isLocalDiffeomorphAt
   have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hH hbase
   have heq := sphereSelfAttachmentReparametrizedHomeomorph_upperSeam_eventually P a D hI h0 h1 hupp z
   exact IsLocalDiffeomorphAt.of_eventuallyEq heq.symm
-    (hcomp (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain))
+    (hcomp (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain))
 
 theorem sphereSelfAttachment_isManifold :
     let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget

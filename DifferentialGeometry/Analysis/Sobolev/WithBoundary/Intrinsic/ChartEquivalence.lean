@@ -109,7 +109,7 @@ private theorem integral_tangentSectionAction_eq_neg_no_u_interior_support
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
   set Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    smoothSmul (I := I) u hu X with hY_def
+    Geometry.Connection.sectionSmul (I := I) u hu X with hY_def
   have hY_cs : HasCompactSupport Y :=
     hasCompactSupport_smoothSmul (I := I) hu X hX
   have hY_int : tsupport (Y : ∀ x, TangentSpace I x) ⊆ I.interior M :=

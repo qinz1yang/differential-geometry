@@ -99,9 +99,9 @@ theorem green_second_identity_of_hasCompactSupport
   let gradH : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     gradG (I := I) g ⟨h, hh⟩
   let X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    smoothSmul (I := I) f hf gradH
+    Geometry.Connection.sectionSmul (I := I) f hf gradH
   let Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    smoothSmul (I := I) (-h) hh.neg gradF
+    Geometry.Connection.sectionSmul (I := I) (-h) hh.neg gradF
   let Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := X + Y
   have hXY_cs : HasCompactSupport X ∧ HasCompactSupport Y := by
     rcases hsupp with hf_cs | hh_cs
@@ -159,8 +159,8 @@ theorem green_second_identity_of_hasCompactSupport
     change divergenceG (I := I) g (X + Y) x = _
     rw [divergence_g_add (I := I) g X Y x]
     change
-      divergenceG (I := I) g (smoothSmul (I := I) f hf gradH) x +
-          divergenceG (I := I) g (smoothSmul (I := I) (-h) hh.neg gradF) x = _
+      divergenceG (I := I) g (Geometry.Connection.sectionSmul (I := I) f hf gradH) x +
+          divergenceG (I := I) g (Geometry.Connection.sectionSmul (I := I) (-h) hh.neg gradF) x = _
     rw [divergence_g_smoothSmul (I := I) g f hf gradH x]
     rw [divergence_g_smoothSmul (I := I) g (-h) hh.neg gradF x]
     rw [hact_f x, hact_neg_h x]
@@ -266,7 +266,7 @@ theorem expNegLap
   have hsection :
       (gradG (I := I) g expNegMap :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) =
-        smoothSmul (I := I) phi hphi (gradG (I := I) g fMap) := by
+        Geometry.Connection.sectionSmul (I := I) phi hphi (gradG (I := I) g fMap) := by
     ext y
     rw [grad_g_apply, smoothSmul_apply, grad_g_apply]
     change gradFun (I := I) g (fun y : M => Real.exp (-(f y))) y =

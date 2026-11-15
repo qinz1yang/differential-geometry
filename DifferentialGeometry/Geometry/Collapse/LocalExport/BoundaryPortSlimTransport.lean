@@ -63,11 +63,11 @@ theorem blockProjection_eq_blockRestrict_stageTags_two (x : W.pieceInterior ⊤)
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    blockProjection S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
+    Collapse.projectedGlobalMap S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
       (slimOrZeroTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x =
       (blockRestrict (S.stageTags 2) (S.interiorMapOn x) :
         BlockSpace (fun _ : S.IntTag => ℝ²)) := by
-  unfold blockProjection
+  unfold Collapse.projectedGlobalMap
   rw [← S.interiorMapOn_eq_cgpGlobalMap]
   exact blockRestrict_congr _ _ (S.stageTags_two_eq_slimOrZeroTags) _
 
@@ -225,7 +225,7 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
     rw [← congrFun (S.slimEta_eq_coord_of_mem hi) x]
     linarith only [hη]
   have h5 := hrest x hx' hη'
-  have hfun : blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+  have hfun : Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero
       (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) =
       (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) := by
     funext y
@@ -236,7 +236,7 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
       S.slimModelOf i sgn c zsgn zc :=
     (S.slimModelOf_eq_BPS i sgn c zsgn zc).symm
   refine ⟨?_, ?_⟩
-  · have hvalA : (S.rho i.1)⁻¹ • blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+  · have hvalA : (S.rho i.1)⁻¹ • Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero
         (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x =
         (S.rho i.1)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x) := by
       rw [hfun]
@@ -247,7 +247,7 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
     exact (congrArg (fun t : ℝ => t < eg) (by rw [hvalA, hvalB])).mp h5.1
   · intro w
     have hA : (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-        (blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+        (Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero
           (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)) x w =
         (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
           (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w :=

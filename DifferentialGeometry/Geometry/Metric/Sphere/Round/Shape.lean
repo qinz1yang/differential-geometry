@@ -106,8 +106,8 @@ theorem ambDeriv_bracket_symm
   set gw := embedDeriv (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun (E := E) (n := n) w) with hgwdef
   have hgw : (⇑gw : sphere (0 : E) 1 → ℝ) = fun p => ⟪w, dInclField (n := n) (⇑Z) p⟫ := by
     funext p
-    change vectorFieldAction (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w) p = _
-    simp only [vectorFieldAction]
+    change VectorField.smoothVectorFieldAction (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w) p = _
+    simp only [VectorField.smoothVectorFieldAction]
     rw [show mvfderiv (I := 𝓡 n) (innerCoordFun w) p (Z p)
           = mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (innerCoordFun (E := E) (n := n) w) p (Z p) from rfl,
       mfderiv_innerCoordFun, dInclField_apply]
@@ -117,8 +117,8 @@ theorem ambDeriv_bracket_symm
         = fun p => ⟪w, ambDeriv (n := n) (⇑Z) p (W p)⟫ := by
     intro W
     funext p
-    change vectorFieldAction (𝓡 n) (sphere (0 : E) 1) W gw p = _
-    simp only [vectorFieldAction]
+    change VectorField.smoothVectorFieldAction (𝓡 n) (sphere (0 : E) 1) W gw p = _
+    simp only [VectorField.smoothVectorFieldAction]
     rw [hgw, mvfderiv_inner_left w (hZdiff p) (W p), ambDeriv_apply]
   have hsecond : ∀ (V W : Cₛ^∞⟮𝓡 n; EuclideanSpace ℝ (Fin n),
         (TangentSpace (𝓡 n) : sphere (0 : E) 1 → Type _)⟯),
@@ -128,9 +128,9 @@ theorem ambDeriv_bracket_symm
         = ⟪w, mvfderiv (𝓡 n)
             (fun p => ambDeriv (n := n) (⇑Z) p (W p)) x (V x)⟫ := by
     intro V W hD
-    change vectorFieldAction (𝓡 n) (sphere (0 : E) 1) V
+    change VectorField.smoothVectorFieldAction (𝓡 n) (sphere (0 : E) 1) V
       (embedDeriv (𝓡 n) (sphere (0 : E) 1) W gw) x = _
-    simp only [vectorFieldAction]
+    simp only [VectorField.smoothVectorFieldAction]
     rw [hWlevel W, mvfderiv_inner_left w hD (V x)]
   have hbr := embedDeriv_mlieBracket (I := 𝓡 n) (M := sphere (0 : E) 1) X Y gw
   have hbrx : (embedDeriv (𝓡 n) (sphere (0 : E) 1)

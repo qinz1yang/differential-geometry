@@ -39,9 +39,9 @@ theorem boundedPlugSideSolid_lift_cover (t : Bool) {z : ℂ} (hz : ‖z‖ ≤ 3
   have hs := (E.fibrePlug_solid_side_iff h hlin hn (clampDisc z, w) t).mp hside
   have hlev : 0 < sgnR t * E.boundedPlugSideLevel h t q := by
     rw [E.boundedPlugSideLevel_of_le h t (by linarith)]
-    have hR : 2 ≤ vRadius (E.boundedPlugSideHost h) (2 * ‖q.1‖) :=
+    have hR : 2 ≤ vRadius (E.plugHostSide h) (2 * ‖q.1‖) :=
       two_le_vRadius _ (by positivity) (by linarith)
-    have hh := (fibrePlug_strip_boundary_sign (E.boundedPlugSideHost h) t hR
+    have hh := (fibrePlug_strip_boundary_sign (E.plugHostSide h) t hR
       (w ^ (E.boundedSplitCharts h hlin).e₀)).mpr hs
     convert hh using 1
   refine ⟨q, ⟨hq3, by linarith⟩, hlev, ?_⟩
@@ -57,14 +57,14 @@ theorem boundedPlugSideSolid_lift_cover (t : Bool) {z : ℂ} (hz : ‖z‖ ≤ 3
 
 theorem boundedPlugSideSolidMap_host_boundary (τ : Torus) :
     E.boundedPlugSideSolidMap h ((3 : ℝ) • (τ.1 : ℂ), τ.2) =
-      E.boundedPlugSideHostMap h (planarCollarFormula 3 (E.boundedPlugSideHost h)
+      E.boundedPlugSideHostMap h (planarCollarFormula 3 (E.plugHostSide h)
         (((E.crossMap j b τ).1 : ℂ), 0), (E.crossMap j b τ).2) := by
   change E.toTorus.cutMap (E.boundedPlugSideSolidPoint h ((3 : ℝ) • (τ.1 : ℂ)) τ.2) =
     E.toTorus.cutMap (E.boundedPlugSideHostPoint h
-      (planarCollarFormula 3 (E.boundedPlugSideHost h) (((E.crossMap j b τ).1 : ℂ), 0))
+      (planarCollarFormula 3 (E.plugHostSide h) (((E.crossMap j b τ).1 : ℂ), 0))
       (E.crossMap j b τ).2)
   rw [E.boundedPlugSideSolidPoint_boundary h, E.boundedPlugSideHostPoint_collar h]
-  unfold boundedPlugSideHost
+  unfold ElementaryPresentation.plugHostSide
   rw [Equiv.apply_symm_apply]
   have e0 := E.cutMap_sideCollar_eq_seam j b τ 0 le_rfl zero_lt_one
   have e1 := E.cutMap_sideCollar_eq_seam j (!b) (E.crossMap j b τ) 0 le_rfl zero_lt_one
@@ -82,7 +82,7 @@ theorem boundedPlugSideHost_lift_cover (t : Bool) {z : ℂ} (hz : z ∈ planarMo
       0 < sgnR t * E.boundedPlugSideLevel h t q ∧
       E.boundedPlugSideLiftMap h hlin t q = E.boundedPlugSideHostMap h (z, ν) := by
   have he₁ := (E.boundedSplitCharts h hlin).he₁
-  set l := E.boundedPlugSideHost h with hl
+  set l := E.plugHostSide h with hl
   have ht : 0 < sgnR t * stripLevel l (hostInv l z) := by
     have hh := (E.fibrePlug_host_side_iff h hlin hn (clampPants z, ν) t).mp hside
     change 0 < sgnR t * stripLevel l (hostInv l (clampPants z).val.down) at hh
@@ -121,8 +121,8 @@ theorem boundedPlugSideHost_lift_cover (t : Bool) {z : ℂ} (hz : z ∈ planarMo
       linarith
     · unfold boundedPlugSideLiftMap boundedPlugSideLiftPoint
       rw [ite_eq_right (by rw [hnorm]; linarith)]
-      have e1 : hostChart (E.boundedPlugSideHost h)
-          ((sideData (E.boundedPlugSideHost h) t).point (q.2, ‖q.1‖)) = z := by
+      have e1 : hostChart (E.plugHostSide h)
+          ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖)) = z := by
         rw [hnorm]
         change hostChart l ((sideData l t).point (u, ρ)) = z
         rw [hpt, hostChart_hostInv]
@@ -174,20 +174,20 @@ theorem boundedPlugSideLift_mem_side (hn : E.toTorus.pairing.count = 1) (t : Boo
       (clampDisc ((2 : ℝ) • q.1), q.2 ^ (E.boundedSplitCharts h hlin).e₀) t).mpr
     rw [AnnulusStraightening.zpow_sign_zpow_sign (E.boundedSplitCharts h hlin).he₀]
     rw [E.boundedPlugSideLevel_of_le h t (by linarith)] at hl
-    have hR : 2 ≤ vRadius (E.boundedPlugSideHost h) (2 * ‖q.1‖) :=
+    have hR : 2 ≤ vRadius (E.plugHostSide h) (2 * ‖q.1‖) :=
       two_le_vRadius _ (by positivity) (by linarith)
-    apply (fibrePlug_strip_boundary_sign (E.boundedPlugSideHost h) t hR q.2).mp
+    apply (fibrePlug_strip_boundary_sign (E.plugHostSide h) t hR q.2).mp
     convert hl using 1
   · have hz := E.boundedPlugSide_hostPoint_planar h hq (lt_of_not_ge h32).le
     unfold boundedPlugSideLiftMap boundedPlugSideLiftPoint
     rw [ite_eq_right h32]
     apply (E.fibrePlug_host_side_iff h hlin hn
-      (clampPants (hostChart (E.boundedPlugSideHost h)
-        ((sideData (E.boundedPlugSideHost h) t).point (q.2, ‖q.1‖))),
+      (clampPants (hostChart (E.plugHostSide h)
+        ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖))),
         E.boundedPlugSideFibre h hlin q) t).mpr
-    change 0 < sgnR t * stripLevel (E.boundedPlugSideHost h)
-      (hostInv (E.boundedPlugSideHost h) (clampPants (hostChart (E.boundedPlugSideHost h)
-        ((sideData (E.boundedPlugSideHost h) t).point (q.2, ‖q.1‖)))).val.down)
+    change 0 < sgnR t * stripLevel (E.plugHostSide h)
+      (hostInv (E.plugHostSide h) (clampPants (hostChart (E.plugHostSide h)
+        ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖)))).val.down)
     rw [clampPants_val hz, hostInv_hostChart]
     exact hl
 

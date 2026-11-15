@@ -261,7 +261,7 @@ theorem sphCornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + 
       (σ.sphNuThree w δ z = 1 ∧ σ.sphNuThree w δ (σ.refl 1 z) = 1)) :
     σ.sphCornerThree a b w δ (σ.refl 1 z) = conj (σ.sphCornerThree a b w δ z) := by
   have hn : ‖σ.refl 1 z‖ = ‖z‖ := norm_refl_one_sph z
-  have hp : (σ.p₃ : ℝ) * σ.θ₃ = Real.pi := by rw [mul_comm]; exact σ.θ₃_mul_sph
+  have hp : (σ.p₃ : ℝ) * σ.θ₃ = Real.pi := by rw [mul_comm]; exact σ.θ₃_mul
   have hΘ : σ.sphAngleCornerThree a b w δ (σ.refl 1 z) = -σ.sphAngleCornerThree a b w δ z := by
     rw [sphAngleCornerThree, sphAngleCornerThree, hn, sphPsiThree_refl_one hψ h1 h2,
       sphAngleOneAtThree_refl_one hs]

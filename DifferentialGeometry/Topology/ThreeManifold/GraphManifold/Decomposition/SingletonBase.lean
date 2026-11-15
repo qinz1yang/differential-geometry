@@ -74,7 +74,7 @@ def wholePiece (Q : ConnectedClosedOrientedManifold.{0} 3) :
   map := Subtype.val
   smooth := carrierSublevel_contMDiff_val (NoCuts.carrier Q) (wholeFunction Q) 0
     (wholeFunction_smooth Q) (wholeFunction_regular Q) (wholeFunction_interior Q)
-  mfderiv_bijective := carrierSublevel_mfderiv_val_bijective (NoCuts.carrier Q)
+  mfderiv_bijective := Manifold.regularSublevel_mfderiv_val_bijective (NoCuts.carrier Q)
     (wholeFunction Q) 0 (wholeFunction_smooth Q) (wholeFunction_regular Q)
     (wholeFunction_interior Q)
   injective := Subtype.val_injective
@@ -89,7 +89,7 @@ theorem wholePiece_boundary (Q : ConnectedClosedOrientedManifold.{0} 3) :
     (𝓡∂ 3).boundary (wholePiece Q).Piece = ∅ := by
   apply eq_empty_of_forall_notMem
   intro x hx
-  have hb := (carrierSublevel_isBoundaryPoint_iff (wholeFunction_smooth Q)
+  have hb := (Manifold.regularSublevel_isBoundaryPoint_iff (wholeFunction_smooth Q)
     (wholeFunction_regular Q) (wholeFunction_interior Q)).mp hx
   rcases hb with hb | hz
   · have hclosed := closedCarrier_boundary_eq_empty Q

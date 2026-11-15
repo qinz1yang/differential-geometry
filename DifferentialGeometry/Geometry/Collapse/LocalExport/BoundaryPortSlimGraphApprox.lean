@@ -51,20 +51,20 @@ def stageDomain : BlockTag L Z → Set X
   | _ => ∅
 
 theorem proj_map_apply_of_not_mem {t : Finset (BlockTag L Z)} {a : BlockTag L Z} (ha : a ∉ t)
-    (p : X) : blockProjection L Z t p a = 0 := by
-  simp only [blockProjection, blockRestrict_apply, ha, ite_false]
+    (p : X) : Collapse.projectedGlobalMap L Z t p a = 0 := by
+  simp only [Collapse.projectedGlobalMap, blockRestrict_apply, ha, ite_false]
 
 theorem stage_projection_eq_block_map :
-    blockProjection L Z (slimOrZeroTags L Z) = blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) := by
+    Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) = blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) := by
   funext p
   refine PiLp.ext fun t => ?_
-  have hz : ∀ t, inSlimOrZeroBlock L Z t = false → blockProjection L Z (slimOrZeroTags L Z) p t =
+  have hz : ∀ t, inSlimOrZeroBlock L Z t = false → Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) p t =
       blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) p t := by
     intro t ht
     have hmem : t ∉ slimOrZeroTags L Z := by simp [slimOrZeroTags, ht]
     rw [proj_map_apply_of_not_mem L Z hmem, blockMap_apply]
     rcases t with j | j | j | k | bb <;> simp_all [inSlimOrZeroBlock, stageCutoff] <;> rfl
-  have hq : ∀ t, inSlimOrZeroBlock L Z t = true → blockProjection L Z (slimOrZeroTags L Z) p t =
+  have hq : ∀ t, inSlimOrZeroBlock L Z t = true → Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) p t =
       globalBlockMap L Z p t := by
     intro t ht
     exact blockProjection_apply_of_mem L Z (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht⟩) p
@@ -79,7 +79,7 @@ theorem stage_projection_eq_block_map :
 
 theorem contMDiff_stage_projection (hΔ : 0 < Δ) (he : e ≤ 1 / 8) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
-      (blockProjection L Z (slimOrZeroTags L Z)) := by
+      (Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z)) := by
   rw [stage_projection_eq_block_map]
   have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
   refine contMDiff_blockMap (U := stageDomain L Z) (fun i => ?_) (fun i => ?_) (fun i => ?_)
@@ -138,7 +138,7 @@ theorem contMDiff_stage_projection (hΔ : 0 < Δ) (he : e ≤ 1 / 8) :
 
 theorem mvfderiv_stage_projection_apply (hΔ : 0 < Δ) (he : e ≤ 1 / 8) (x : X)
     (w : TangentSpace 𝓘(ℝ, E3) x) (t : BlockTag L Z) :
-    mvfderiv 𝓘(ℝ, E3) (blockProjection L Z (slimOrZeroTags L Z)) x w t =
+    mvfderiv 𝓘(ℝ, E3) (Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z)) x w t =
       mvfderiv 𝓘(ℝ, E3)
         (fun y => blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) y t) x w := by
   have hF := (contMDiff_stage_projection L Z hΔ he x).mdifferentiableAt (by simp)
@@ -633,12 +633,12 @@ theorem graph_approximation (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * 
     (huniq : ∀ k₁ (hk₁ : k₁ ∈ Z.centres) k₂ (hk₂ : k₂ ∈ Z.centres),
       zeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₁ hk₁ → zeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₂ hk₂ →
       k₁ = k₂) :
-    ‖(ρ i.1)⁻¹ • blockProjection Q Z (slimOrZeroTags Q Z) x -
+    ‖(ρ i.1)⁻¹ • Collapse.projectedGlobalMap Q Z (slimOrZeroTags Q Z) x -
       fullGraph Q Z i sgn c zsgn zc
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ ≤
       Real.sqrt ((((slimList Q.slim i.1).ncard : ℝ) + 2) * (4 * sgpBlockBound * θ) ^ 2) ∧
     ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-        (blockProjection Q Z (slimOrZeroTags Q Z)) x w -
+        (Collapse.projectedGlobalMap Q Z (slimOrZeroTags Q Z)) x w -
       fderiv ℝ (fullGraph Q Z i sgn c zsgn zc)
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x
@@ -713,12 +713,12 @@ theorem exists_slim_chart_model_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ �
           ∀ x ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
             |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x| ≤
               8 * 10 ^ 5 * Δ →
-            ‖(ρ i.1)⁻¹ • blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+            ‖(ρ i.1)⁻¹ • Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero
                 (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x -
               fullGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c zsgn zc
                 ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ < eg ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-              ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (blockProjection P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+              ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero
                   (slimOrZeroTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)) x w -
                 fderiv ℝ (fullGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c zsgn zc)
                   ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)

@@ -19,9 +19,9 @@ universe u
 theorem NearlyCuspidalBoundary.annulusComponentEquiv
     {g : SmoothRiemannianMetric annulusCircleCarrier.{u}.model annulusCircleCarrier.{u}.Carrier}
     {K : ℕ} {δ : ℝ} (B : NearlyCuspidalBoundary annulusCircleCarrier.{u} g K δ) :
-    ∃ e : Fin B.count ≃ Fin 2, ∀ i, B.component i = doubleCuspBoundary.{u} (e i) := by
+    ∃ e : Fin B.count ≃ Fin 2, ∀ i, B.component i = Collapse.cuspTruncationBoundaryComponent.{u} (e i) := by
   exact DifferentialGeometry.Topology.finite_connected_partitions_equiv
-    B.component doubleCuspBoundary B.connected doubleCuspBoundary_connected
+    B.component Collapse.cuspTruncationBoundaryComponent B.connected doubleCuspBoundary_connected
     B.closed doubleCuspBoundary_closed B.disjoint doubleCuspBoundary_disjoint
     (B.covers.trans doubleCuspBoundary_cover.symm)
 

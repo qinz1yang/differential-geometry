@@ -172,8 +172,8 @@ omit [Module.Finite ℝ E] [T2Space M] [SigmaCompactSpace M] in
 private lemma vectorFieldAction_eq_zero_of_vectorField_eq_zero
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (f : C^∞⟮I, M; ℝ⟯)
     {x : M} (hx : X x = 0) :
-    vectorFieldAction I M X f x = 0 := by
-  simp [vectorFieldAction, hx]
+    Geometry.VectorField.smoothVectorFieldAction I M X f x = 0 := by
+  simp [Geometry.VectorField.smoothVectorFieldAction, hx]
 
 omit [Module.Finite ℝ E] [T2Space M] [SigmaCompactSpace M] in
 theorem compactlySupportedSmoothTangentSections_action_mem
@@ -185,7 +185,7 @@ theorem compactlySupportedSmoothTangentSections_action_mem
     ((vectorFieldActionSmooth I M X f : C^∞⟮I, M; ℝ⟯) : M → ℝ)
   have hcoe :
       ((vectorFieldActionSmooth I M X f : C^∞⟮I, M; ℝ⟯) : M → ℝ) =
-        vectorFieldAction I M X f := rfl
+        Geometry.VectorField.smoothVectorFieldAction I M X f := rfl
   rw [hcoe]
   refine HasCompactSupport.mono
     (f := fun x : M => tangentSpaceModelContinuousLinearEquiv (I := I) x (X x)) hX ?_
@@ -208,7 +208,7 @@ theorem compactlySupportedSmoothFunctions_action_of_smooth_section
     ((vectorFieldActionSmooth I M X f : C^∞⟮I, M; ℝ⟯) : M → ℝ)
   have hcoe :
       ((vectorFieldActionSmooth I M X f : C^∞⟮I, M; ℝ⟯) : M → ℝ) =
-        vectorFieldAction I M X f := rfl
+        Geometry.VectorField.smoothVectorFieldAction I M X f := rfl
   rw [hcoe]
   refine HasCompactSupport.mono' (f := (f : M → ℝ)) hf ?_
   intro x hx
@@ -223,7 +223,7 @@ theorem compactlySupportedSmoothFunctions_action_of_smooth_section
       rw [hmfd]
       exact mfderiv_const
     simp [mvfderiv, hmfd_zero]
-  simpa [vectorFieldAction] using this
+  simpa [Geometry.VectorField.smoothVectorFieldAction] using this
 
 end DirectionalDerivative
 

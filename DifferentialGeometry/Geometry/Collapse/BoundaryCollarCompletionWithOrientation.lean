@@ -120,7 +120,7 @@ def BoundaryCollarCompletionWithOrientation (W : CompactCarrier.{0}) [ConnectedS
       idx * (distanceToBoundary W g p).toReal /
           ((distanceToBoundary W g p).toReal + 3) <
         (distanceToBoundary W g p).toReal / ρ p) ∧
-    letI := interiorChartedT W
+    letI := Collapse.interiorCharted W
     haveI := interiorManifoldT W
     ∃ _ : ConnectedSpace (W.pieceInterior ⊤),
     ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤),

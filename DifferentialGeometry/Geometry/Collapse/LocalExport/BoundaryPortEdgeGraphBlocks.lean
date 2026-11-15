@@ -315,7 +315,7 @@ theorem edge_graph_zero_block
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {i : X}
     (sgn c : BlockTag L Z → ℝ) (k : Z.finite_centres.toFinset)
-    (hkl : k.1 ∈ zeroMeetingList_BPE Z i (20 * Δ))
+    (hkl : k.1 ∈ Collapse.zeroMeetingListOn Z i (20 * Δ))
     (hs : 1 ≤ (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i) {θ : ℝ}
     (hθ1 : θ ≤ 1) (hσ : |sgn (.inr (.inr (.inr (.inl k))))| ≤ 1) {x : X}
     (hrad : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)

@@ -73,8 +73,8 @@ theorem contDiffAt_pairCof {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < 
   have hm : ContDiffAt ℝ ∞ (fun u : ℂ => ‖Complex.diskMoebius (t : ℂ) u‖) W := (contDiffAt_mob hne).norm ℝ hm0
   have hX : ContDiffAt ℝ ∞ (fun u : ℂ => u.re) W := reCLM.contDiff.contDiffAt
   have hY : ContDiffAt ℝ ∞ (fun u : ℂ => u.im) W := imCLM.contDiff.contDiffAt
-  have hB : ContDiffAt ℝ ∞ (fun u : ℂ => bracketCof t u.re u.im ‖u‖ ‖Complex.diskMoebius (t : ℂ) u‖) W := by
-    unfold bracketCof
+  have hB : ContDiffAt ℝ ∞ (fun u : ℂ => Geometry.Hyperbolic.bracketCof t u.re u.im ‖u‖ ‖Complex.diskMoebius (t : ℂ) u‖) W := by
+    unfold Geometry.Hyperbolic.bracketCof
     refine ((contDiffAt_const.sub (contDiffAt_const.mul hm)).div (hr.add hX) h1.ne').add
       ((contDiffAt_const.mul ((contDiffAt_const.sub (contDiffAt_const.mul hX)).add
         contDiffAt_const)).div ((((contDiffAt_const.sub (contDiffAt_const.mul hX)).pow 2).add
@@ -90,7 +90,7 @@ theorem contDiffAt_pairCof {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < 
   exact hF.mul hB
 
 theorem pairCof_conj {t a b : ℝ} (W : ℂ) : pairCof t a b (conj W) = pairCof t a b W := by
-  unfold pairCof bracketCof
+  unfold pairCof Geometry.Hyperbolic.bracketCof
   rw [norm_mob_conj_ofReal, Complex.norm_conj, Complex.conj_re, Complex.conj_im, neg_sq]
 
 variable (σ : CompactShape)

@@ -88,7 +88,7 @@ def edgeModelComponent (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ 
           (sgn (.inr (.inr (.inl j))) * a + c (.inr (.inr (.inl j)))))
       else 0
   | .inr (.inr (.inr (.inl k))) =>
-      if k.1 ∈ zeroMeetingList_BPE Z i (20 * Δ) then
+      if k.1 ∈ Collapse.zeroMeetingListOn Z i (20 * Δ) then
         fun a => blockLift (zeroModelBlock
           ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
           (sgn (.inr (.inr (.inr (.inl k)))) * a + c (.inr (.inr (.inr (.inl k))))))
@@ -108,7 +108,7 @@ def edgeModelListed (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ 
   | .inl _ => False
   | .inr (.inl j) => j.1 ∈ slimComparisonList L i
   | .inr (.inr (.inl j)) => j.1 = i ∨ j.1 ∈ edgeComparisonList L i
-  | .inr (.inr (.inr (.inl k))) => k.1 ∈ zeroMeetingList_BPE Z i (20 * Δ)
+  | .inr (.inr (.inr (.inl k))) => k.1 ∈ Collapse.zeroMeetingListOn Z i (20 * Δ)
   | .inr (.inr (.inr (.inr _))) => False
 
 open Classical in
@@ -204,7 +204,7 @@ theorem edge_model_kernel_bounds
     (sgn c : BlockTag L Z → ℝ) (hΔ : 1 ≤ Δ) (hsgn : ∀ t, |sgn t| ≤ 1)
     (hS : ∀ j ∈ slimComparisonList L i, 99 / 100 ≤ ρ j / ρ i)
     (hE : ∀ j ∈ edgeComparisonList L i, 99 / 100 ≤ ρ j / ρ i)
-    (hZ : ∀ k (hk : k ∈ Z.centres), k ∈ zeroMeetingList_BPE Z i (20 * Δ) →
+    (hZ : ∀ k (hk : k ∈ Z.centres), k ∈ Collapse.zeroMeetingListOn Z i (20 * Δ) →
       1 ≤ (Z.zero k hk).radius / ρ i)
     (hcount : ((Finset.univ.filter (edgeModelListed L Z i)).card : ℝ) ≤ edgeSlimListCountBound + 2)
     (a : ℝ) :
@@ -243,7 +243,7 @@ theorem edge_model_kernel_bounds
         exact lifted_affine_bounds ((contDiff_scaledModelBlock _ _).of_le (by simp))
           (hsgn _) hB (fun y => (hW y).1.trans (by rw [hBdef]; linarith only [hPe]))
           (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPe])) a
-    · have hl' : k.1 ∈ zeroMeetingList_BPE Z i (20 * Δ) := hl
+    · have hl' : k.1 ∈ Collapse.zeroMeetingListOn Z i (20 * Δ) := hl
       have hW (y : ℝ) := zeroModelBlock_derivative_bounds
         (hZ k.1 ((Set.Finite.mem_toFinset _).mp k.2) hl') y
       simp only [edgeModelComponent, hl', ite_true]
@@ -341,7 +341,7 @@ theorem edgeModelListed_card_le
   let SE := Finset.univ.filter fun j : L.edgeB.finite_centres.toFinset =>
     j.1 = i ∨ j.1 ∈ edgeComparisonList L i
   let SZ := Finset.univ.filter fun k : P.zero.finite_centres.toFinset =>
-    k.1 ∈ zeroMeetingList_BPE P.zero i (20 * Δ)
+    k.1 ∈ Collapse.zeroMeetingListOn P.zero i (20 * Δ)
   have hcard : (Finset.univ.filter (edgeModelListed L P.zero i)).card ≤
       SS.card + SE.card + SZ.card :=
     card_le_three_tag_finsets_BPEm _ SS SE SZ
@@ -370,9 +370,9 @@ theorem edgeModelListed_card_le
     linarith only [h1, h2]
   have hZ1 := ncard_zeroMeetingList_le_one_BPE P.zero P.lipschitz_scale he hT0 i
     (by positivity : (0 : ℝ) < 20 * Δ) hsmall
-  have hfinZ : (zeroMeetingList_BPE P.zero i (20 * Δ)).Finite :=
+  have hfinZ : (Collapse.zeroMeetingListOn P.zero i (20 * Δ)).Finite :=
     P.zero.finite_centres.subset fun _ hy => hy.1
-  have hSZ : SZ.card ≤ (zeroMeetingList_BPE P.zero i (20 * Δ)).ncard :=
+  have hSZ : SZ.card ≤ (Collapse.zeroMeetingListOn P.zero i (20 * Δ)).ncard :=
     card_filter_centres_le_ncard_BPEm P.zero.finite_centres hfinZ
   have hlist := edge_and_slim_list_count L hΛ hΔ0 hLΛ i
   have hcardR : ((Finset.univ.filter (edgeModelListed L P.zero i)).card : ℝ) ≤
@@ -430,7 +430,7 @@ theorem edge_model_bounds
       refine ⟨y₀, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
       nlinarith only [hρ j, hΔ0]
     exact (edge_comparison_list_edge_bounds hρL hri (hρ j) hΔ hLΛ' hm).1.le
-  have hZ : ∀ k (hk : k ∈ P.zero.centres), k ∈ zeroMeetingList_BPE P.zero i (20 * Δ) →
+  have hZ : ∀ k (hk : k ∈ P.zero.centres), k ∈ Collapse.zeroMeetingListOn P.zero i (20 * Δ) →
       1 ≤ (P.zero.zero k hk).radius / ρ i := by
     intro k hk hmeet
     obtain ⟨hk', hm⟩ := hmeet

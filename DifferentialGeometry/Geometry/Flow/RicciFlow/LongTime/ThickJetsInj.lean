@@ -91,7 +91,7 @@ theorem hinj_of_supplies
   obtain ⟨b, w2, hb, hw2, hev⟩ := eventualBallSeedsAt Hp hdec hneg hLTF03 S ha hv hseed hρ
   obtain ⟨T', C, hC0, hC⟩ := curvDeriv_of_seed Hp hW2 hb hw2 0
   have hA : 0 < max C 1 := lt_max_of_lt_right one_pos
-  obtain ⟨ι, hι, hX⟩ := exists_uniform_injRadius_of_pointed_bounds.{u} 3 (by norm_num)
+  obtain ⟨ι, hι, hX⟩ := Geometry.Riemannian.exists_uniform_injectivityRadius_of_base_ball_volume.{u} 3 (by norm_num)
     (r := a) (v := v * a ^ 3) (S := R + 1) (A := max C 1) ha (by positivity) (by linarith) hA
   refine ⟨ι, hι, ?_⟩
   have htime' : ∀ᶠ n in atTop, T' ≤ (S.slices n).time :=

@@ -164,7 +164,7 @@ theorem own_coordinate (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X �
     ∃ Pc : BlockSpace (fun _ : BlockTag L Z => ℝ²) →L[ℝ] ℝ, (∀ z, ‖Pc z‖ ≤ ‖z‖) ∧
       (∀ u, Pc (fullGraph L Z i sgn c zsgn zc u) = u) ∧
       ∀ q, L.slim.cutoff i.1 q = 1 →
-        Pc ((ρ i.1)⁻¹ • blockProjection L Z (slimOrZeroTags L Z) q) =
+        Pc ((ρ i.1)⁻¹ • Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) q) =
           (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q := by
   let f : BlockSpace (fun _ : BlockTag L Z => ℝ²) →ₗ[ℝ] ℝ :=
     { toFun := fun z => (z (.inr (.inl i))).fst 0
@@ -186,10 +186,10 @@ theorem own_coordinate (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X �
     simp [planeAxis_apply]
   · rw [LinearMap.mkContinuous_apply]
     have hi := (Set.Finite.mem_toFinset _).mp i.2
-    have h1 : blockProjection L Z (slimOrZeroTags L Z) q (.inr (.inl i)) =
+    have h1 : Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) q (.inr (.inl i)) =
         globalBlockMap L Z q (.inr (.inl i)) :=
       blockProjection_apply_of_mem L Z (slimTag_mem_slimOrZeroTags L Z i) q
-    change (((ρ i.1)⁻¹ • blockProjection L Z (slimOrZeroTags L Z) q) (.inr (.inl i))).fst 0 = _
+    change (((ρ i.1)⁻¹ • Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) q) (.inr (.inl i))).fst 0 = _
     rw [PiLp.smul_apply, h1, cgpGlobalMap_slim_block, hq, mul_one]
     have hc : (ρ i.1)⁻¹ * (ρ i.1 * (L.slim.centre i.1 hi).coord q) =
         (L.slim.centre i.1 hi).coord q := by

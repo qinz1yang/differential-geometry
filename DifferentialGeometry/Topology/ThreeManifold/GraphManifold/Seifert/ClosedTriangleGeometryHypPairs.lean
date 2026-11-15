@@ -75,7 +75,7 @@ theorem eq_deck_of {y y' : ModelCoordinates} (hp : hb y' = hb y) {n : ℤ}
     (h2 : y' 2 / K.ℓ = y 2 / K.ℓ + n) : y' = K.deck n y := by
   apply modelCoordinates_ext
   · rw [K.planeOf_deck, ← hypDiscInv_hypDisc (planeOf y'), ← hypDiscInv_hypDisc (planeOf y)]
-    exact congrArg hypDiscInv hp
+    exact congrArg Complex.poincareDiskInv hp
   · rw [K.two_deck]
     have hℓ := K.ℓ_ne
     field_simp at h2

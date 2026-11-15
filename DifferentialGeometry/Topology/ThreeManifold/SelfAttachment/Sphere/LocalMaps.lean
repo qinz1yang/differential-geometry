@@ -96,21 +96,21 @@ private def collarProductDiffeomorph :
     exact contMDiff_fst.prodMk (contMDiff_subtype_val.comp contMDiff_snd)
 
 private def reverseParameter (b : LocalMaps.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ LocalMaps.S2)
-    (p : DoubleCylinder.seamDomain) : SelfAttachment.CollarDomain :=
+    (p : Topology.sphereMappingTorusSeamDomain) : SelfAttachment.CollarDomain :=
   (b p.val.1, ⟨-p.val.2, by
     constructor <;> linarith [p.property.2.1, p.property.2.2]⟩)
 
 private theorem reverseParameter_isLocalDiffeomorph (b : LocalMaps.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ LocalMaps.S2) :
     IsLocalDiffeomorph LocalMaps.IC LocalMaps.IC ∞ (reverseParameter b) := by
   let F := b.prodCongr (ContinuousLinearEquiv.neg ℝ : ℝ ≃L[ℝ] ℝ).toDiffeomorph
-  have hres := DifferentialGeometry.isLocalDiffeomorph_restrict_open DoubleCylinder.seamDomain
-    (F.isLocalDiffeomorph.isLocalDiffeomorphOn DoubleCylinder.seamDomain)
-  have hmem (p : DoubleCylinder.seamDomain) : F p.val ∈ collarProductOpen := by
+  have hres := DifferentialGeometry.isLocalDiffeomorph_restrict_open Topology.sphereMappingTorusSeamDomain
+    (F.isLocalDiffeomorph.isLocalDiffeomorphOn Topology.sphereMappingTorusSeamDomain)
+  have hmem (p : Topology.sphereMappingTorusSeamDomain) : F p.val ∈ collarProductOpen := by
     refine ⟨mem_univ _, ?_⟩
     change -(1 / 2 : ℝ) < -p.val.2 ∧ -p.val.2 < 1 / 2
     constructor <;> linarith [p.property.2.1, p.property.2.2]
   have hloc : IsLocalDiffeomorph LocalMaps.IC LocalMaps.IC ∞
-      (fun p : DoubleCylinder.seamDomain => (⟨F p.val, hmem p⟩ : collarProductOpen)) := by
+      (fun p : Topology.sphereMappingTorusSeamDomain => (⟨F p.val, hmem p⟩ : collarProductOpen)) := by
     intro p
     exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hmem (hres p)
   exact DifferentialGeometry.isLocalDiffeomorph_comp collarProductDiffeomorph.isLocalDiffeomorph hloc
@@ -123,7 +123,7 @@ theorem sphereSelfAttachmentStandard_lower_localDiffeomorph
         (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph)
       (SelfAttachment.collarZero z) := by
   let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
-  let p : DoubleCylinder.seamDomain := ⟨(z, 0), mem_univ _, by norm_num⟩
+  let p : Topology.sphereMappingTorusSeamDomain := ⟨(z, 0), mem_univ _, by norm_num⟩
   have hparam := reverseParameter_isLocalDiffeomorph (Diffeomorph.refl (𝓡 2) LocalMaps.S2 ∞) p
   have hraw := sphereSelfAttachmentStandard_lowerCollar_isLocalDiffeomorphAt
     P a D hI h0 h1 J hJtarget hlow z
@@ -148,7 +148,7 @@ theorem sphereSelfAttachmentStandard_upper_localDiffeomorph
       (SelfAttachment.collarZero z) := by
   let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
   let b := sphereSelfAttachmentMonodromy a
-  let p : DoubleCylinder.seamDomain := ⟨(b.symm z, 0), mem_univ _, by norm_num⟩
+  let p : Topology.sphereMappingTorusSeamDomain := ⟨(b.symm z, 0), mem_univ _, by norm_num⟩
   have hparam := reverseParameter_isLocalDiffeomorph b p
   have hraw := sphereSelfAttachmentStandard_upperCollar_isLocalDiffeomorphAt
     P a D hI h0 h1 J hJtarget hJ hJi hupp (b.symm z)

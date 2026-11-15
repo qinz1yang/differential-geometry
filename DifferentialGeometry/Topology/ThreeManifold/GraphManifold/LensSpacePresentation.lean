@@ -351,8 +351,8 @@ def lensSpaceRawGraphPresentation :
   fibration := lensFibration p q hpq
   pairing := lensPairing p q hpq
   externalCount := 0
-  external := emptyBoundaryTori _
-  cutExternal := emptyBoundaryTori _
+  external := BoundaryTori.empty _
+  cutExternal := BoundaryTori.empty _
   external_exhausted := by
     rw [emptyBoundaryTori_image]
     exact ModelWithCorners.Boundaryless.boundary_eq_empty

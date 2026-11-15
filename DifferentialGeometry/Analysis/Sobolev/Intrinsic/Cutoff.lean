@@ -175,7 +175,7 @@ theorem hasWeakRiemannianGradLp_of_lipschitz_of_hasCompactSupport
     obtain ⟨χ, hχsmooth, hχcs, hχone⟩ :=
       DifferentialGeometry.Analysis.exists_bump_nhds (I := I) (M := M) hcs.isCompact
     let Yχ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-      smoothSmul (I := I) χ hχsmooth Y
+      Connection.sectionSmul (I := I) χ hχsmooth Y
     have hYχsupport : Function.support (fun x : M => (Yχ x : E)) ⊆
         Function.support χ := by
       intro x hx

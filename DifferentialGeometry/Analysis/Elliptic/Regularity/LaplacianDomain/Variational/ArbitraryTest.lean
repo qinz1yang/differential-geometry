@@ -114,10 +114,10 @@ private lemma grad_g_smul_smooth_section_eq
     (gradG (I := I) g
         (⟨φ * v, hφ.mul hv⟩ : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯) :
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) =
-      smoothSmul (I := I) φ hφ
+      Geometry.Connection.sectionSmul (I := I) φ hφ
           (gradG (I := I) g (⟨v, hv⟩ : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯) :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) +
-        smoothSmul (I := I) v hv
+        Geometry.Connection.sectionSmul (I := I) v hv
           (gradG (I := I) g (⟨φ, hφ⟩ : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯) :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) := by
   let φvMap : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯ := ⟨φ * v, hφ.mul hv⟩
@@ -125,20 +125,20 @@ private lemma grad_g_smul_smooth_section_eq
   let φMap : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯ := ⟨φ, hφ⟩
   change (gradG (I := I) g φvMap :
       Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) =
-    smoothSmul (I := I) φ hφ
+    Geometry.Connection.sectionSmul (I := I) φ hφ
         (gradG (I := I) g vMap :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) +
-      smoothSmul (I := I) v hv
+      Geometry.Connection.sectionSmul (I := I) v hv
         (gradG (I := I) g φMap :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
   ext x
   rw [ContMDiffSection.coe_add]
   rw [grad_g_apply]
   change gradFun (I := I) g (fun y : M => φ y * v y) x =
-    (smoothSmul (I := I) φ hφ
+    (Geometry.Connection.sectionSmul (I := I) φ hφ
         (gradG (I := I) g vMap :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)) x +
-      (smoothSmul (I := I) v hv
+      (Geometry.Connection.sectionSmul (I := I) v hv
         (gradG (I := I) g φMap :
           Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)) x
   rw [smoothSmul_apply, smoothSmul_apply]

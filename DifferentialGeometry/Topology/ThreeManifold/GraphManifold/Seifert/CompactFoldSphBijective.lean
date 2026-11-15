@@ -205,7 +205,7 @@ private theorem sphRealPreimage_of_local {F : ℂ → ℂ}
         _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
     have hFt : (F (g t)).re = 7 / 2 - a ^ σ.p₃ / 2 := by
       rw [hgerm _ (hgm t ⟨le_rfl, ht1⟩).1.1 (by rw [hnt]; exact ha0) (by rw [hnt]; exact haρ),
-        hgt, outerGerm_ray σ.θ₃_mul_sph ha0, ofReal_re]
+        hgt, outerGerm_ray σ.θ₃_mul ha0, ofReal_re]
     have hF1 : (F (g 1)).re = 3 / 2 := by
       norm_num [hg, hv1]
     obtain ⟨s, hs', hsu⟩ := intermediate_value_Icc' ht1

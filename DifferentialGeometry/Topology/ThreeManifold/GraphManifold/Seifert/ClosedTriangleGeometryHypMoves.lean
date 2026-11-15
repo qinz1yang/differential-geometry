@@ -130,12 +130,12 @@ end Deck
 section Screws
 
 theorem apexOne_screwOne (x : ModelCoordinates) :
-    hypApexOne K.σ (hb (K.screwOne x)) = hypApexOne K.σ (hb x) := by
-  simp only [hypApexOne, K.rotOne_screwOne, mul_pow, circle_exp_pow_eq_one K.p₁_pos, one_mul]
+    CompactShape.sphApexOne K.σ (hb (K.screwOne x)) = CompactShape.sphApexOne K.σ (hb x) := by
+  simp only [CompactShape.sphApexOne, K.rotOne_screwOne, mul_pow, circle_exp_pow_eq_one K.p₁_pos, one_mul]
 
 theorem apexTwo_screwTwo (x : ModelCoordinates) :
-    hypApexTwo K.σ (hb (K.screwTwo x)) = hypApexTwo K.σ (hb x) := by
-  simp only [hypApexTwo, K.rotTwo_screwTwo, mul_pow, circle_exp_pow_eq_one K.p₂_pos, one_mul]
+    CompactShape.sphApexTwo K.σ (hb (K.screwTwo x)) = CompactShape.sphApexTwo K.σ (hb x) := by
+  simp only [CompactShape.sphApexTwo, K.rotTwo_screwTwo, mul_pow, circle_exp_pow_eq_one K.p₂_pos, one_mul]
 
 theorem sOne_screwOne (x : ModelCoordinates) :
     K.sOne (K.screwOne x) = K.sOne x - K.q₁ / K.σ.p₁ := by

@@ -33,7 +33,7 @@ theorem normalizedGradientRicciSoliton_regularized_gradient_divergence
     (h : normalizedGradientRicciSoliton (I := I) g f)
     (hdim : Module.finrank Real E = 2) (ε : Real) (hε : 0 < ε) (x : M) :
     divergenceG (I := I) g
-        (smoothSmul (I := I)
+        (Connection.sectionSmul (I := I)
           (fun y : M =>
             (normGradSqFun (I := I) g f y + ε)⁻¹)
           (by
@@ -114,7 +114,7 @@ theorem normalizedGradientRicciSoliton_regularized_gradient_integral_eq_zero
     exact ne_of_gt (by simpa [d, U] using hpos)
   have hphi_smooth : ContMDiff I 𝓘(Real, Real) ∞ (fun y : M => (d y)⁻¹) := by
     exact hd_smooth.inv₀ hd_ne
-  let X := smoothSmul (I := I) (fun y : M => (d y)⁻¹)
+  let X := Connection.sectionSmul (I := I) (fun y : M => (d y)⁻¹)
     hphi_smooth (gradG (I := I) g f)
   have hzero := integral_divergence_eq_zero_of_compact (I := I) g X
   have hpoint : ∀ y : M,

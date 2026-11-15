@@ -152,7 +152,7 @@ theorem edgeModelOf_zero_eq_zero (k : S.ZeroIdx)
       letI := S.family.instMetricN
       letI := S.family.instChartedN
       letI := S.family.instMetricC
-      k.1 ∉ zeroMeetingList_BPE S.family.zero a.1 (20 * Δ)) (u : ℝ) :
+      k.1 ∉ Collapse.zeroMeetingListOn S.family.zero a.1 (20 * Δ)) (u : ℝ) :
     S.edgeModelOf a sgn c u (S.zeroTag k) = 0 := by
   classical
   let _ := inducedMetricSpace S.completion.metric

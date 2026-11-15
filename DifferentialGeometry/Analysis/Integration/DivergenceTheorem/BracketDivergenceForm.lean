@@ -122,7 +122,7 @@ theorem loweredCovDeriv_bracketChannel_combined_eq_divergence_smoothSmul
     (W' Z : SmoothCcTensor g r s)
     (V : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     divergenceG (I := I) g
-        (smoothSmul (I := I)
+        (Geometry.Connection.sectionSmul (I := I)
           (tensorInnerScalar (I := I) (M := M) g r s W'.toSection Z.toSection)
           (tensorInnerScalar_contMDiff (I := I) (M := M) g r s W'.toSection Z.toSection)
           V) x =
@@ -168,7 +168,7 @@ theorem frameSummed_covDerivAlongVF_leibniz_combined_eq_divergence
     (V : ι → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (W : ι → SmoothCcTensor g r s) (Z : SmoothCcTensor g r s) (x : M) :
     divergenceG (I := I) g
-        (∑ i, smoothSmul (I := I)
+        (∑ i, Geometry.Connection.sectionSmul (I := I)
           (tensorInnerScalar (I := I) (M := M) g r s (W i).toSection Z.toSection)
           (tensorInnerScalar_contMDiff (I := I) (M := M) g r s (W i).toSection Z.toSection)
           (V i)) x =

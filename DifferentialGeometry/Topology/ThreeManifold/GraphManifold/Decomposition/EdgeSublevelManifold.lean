@@ -203,7 +203,7 @@ theorem contMDiff_total_val :
 
 theorem mfderiv_total_val_bijective (x : P.Total hB hBk) :
     Bijective (mfderiv (𝓡∂ 3) W.model (Subtype.val : P.Total hB hBk → W.Carrier) x) :=
-  carrierSublevel_mfderiv_val_bijective W (P.sublevelFn hB hBk) P.level
+  Manifold.regularSublevel_mfderiv_val_bijective W (P.sublevelFn hB hBk) P.level
     P.contMDiff_sublevelFn P.sublevelFn_regular P.sublevelFn_interior x
 
 theorem contMDiff_total_iff {F' G' X : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
@@ -225,7 +225,7 @@ theorem total_mem_source (x : P.Total hB hBk) : x.1 ∈ P.source :=
 
 theorem total_isBoundaryPoint_iff {x : P.Total hB hBk} :
     (𝓡∂ 3).IsBoundaryPoint x ↔ P.heightExt x.1 = P.level := by
-  rw [carrierSublevel_isBoundaryPoint_iff (hf := P.contMDiff_sublevelFn)
+  rw [Manifold.regularSublevel_isBoundaryPoint_iff (hf := P.contMDiff_sublevelFn)
     (hreg := P.sublevelFn_regular) (hint := P.sublevelFn_interior)]
   constructor
   · rintro (hb | h0)

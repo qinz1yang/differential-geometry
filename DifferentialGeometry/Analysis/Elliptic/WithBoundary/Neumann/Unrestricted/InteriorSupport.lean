@@ -49,7 +49,7 @@ private theorem boundaryFaceSum_smoothSmul_grad_eq_zero_of_h_interior_support
     (hh : ContMDiff (InteriorSupport.I_half n) 𝓘(ℝ, ℝ) ∞ h)
     (hh_int : tsupport h ⊆ (InteriorSupport.I_half n).interior M) :
     boundaryFaceSum (I := InteriorSupport.I_half n) g
-        (smoothSmul (I := InteriorSupport.I_half n) f hf
+        (Geometry.Connection.sectionSmul (I := InteriorSupport.I_half n) f hf
           (gradGWithBoundarySection (I := InteriorSupport.I_half n) g hh hh_int)) = 0 := by
   classical
   set X : Cₛ^∞⟮InteriorSupport.I_half n; EuclideanSpace ℝ (Fin n),
@@ -57,7 +57,7 @@ private theorem boundaryFaceSum_smoothSmul_grad_eq_zero_of_h_interior_support
     gradGWithBoundarySection (I := InteriorSupport.I_half n) g hh hh_int with hX_def
   set Y : Cₛ^∞⟮InteriorSupport.I_half n; EuclideanSpace ℝ (Fin n),
       (TangentSpace (InteriorSupport.I_half n) : M → Type _)⟯ :=
-    smoothSmul (I := InteriorSupport.I_half n) f hf X with hY_def
+    Geometry.Connection.sectionSmul (I := InteriorSupport.I_half n) f hf X with hY_def
   have hY_cs : HasCompactSupport Y := HasCompactSupport.of_compactSpace _
   have hX_int : tsupport (X : ∀ x, TangentSpace (InteriorSupport.I_half n) x) ⊆
       (InteriorSupport.I_half n).interior M :=
@@ -122,11 +122,11 @@ theorem unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLap_mul_of_interior_su
             ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x
           ∂(riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) =
       boundaryFaceSum (I := InteriorSupport.I_half n) g
-        (smoothSmul (I := InteriorSupport.I_half n) v.toFun v.smooth
+        (Geometry.Connection.sectionSmul (I := InteriorSupport.I_half n) v.toFun v.smooth
           (gradGWithBoundarySection (I := InteriorSupport.I_half n) g u.smooth hu_int)) :=
     green_first_with_boundary (I := InteriorSupport.I_half n) g v.smooth u.smooth hu_int
   have h_face : boundaryFaceSum (I := InteriorSupport.I_half n) g
-        (smoothSmul (I := InteriorSupport.I_half n) v.toFun v.smooth
+        (Geometry.Connection.sectionSmul (I := InteriorSupport.I_half n) v.toFun v.smooth
           (gradGWithBoundarySection (I := InteriorSupport.I_half n) g u.smooth hu_int)) = 0 :=
     boundaryFaceSum_smoothSmul_grad_eq_zero_of_h_interior_support
       (g := g) v.smooth u.smooth hu_int

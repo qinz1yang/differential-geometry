@@ -23,37 +23,37 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 namespace dominatedCutoffProfile
 
-@[simp] theorem zero : DifferentialGeometry.Analysis.smoothStep 0 = 0 := by
+@[simp] theorem _root_.DifferentialGeometry.Analysis.smoothStep.zero : DifferentialGeometry.Analysis.smoothStep 0 = 0 := by
   unfold DifferentialGeometry.Analysis.smoothStep
   have h : (4 : ℝ) * 0 - 1 ≤ 0 := by norm_num
   exact Real.smoothTransition.zero_of_nonpos h
 
-theorem zero_of_le_quarter {t : ℝ} (ht : t ≤ 1 / 4) : DifferentialGeometry.Analysis.smoothStep t = 0 := by
+theorem _root_.DifferentialGeometry.Analysis.smoothStep.zero_of_le_quarter {t : ℝ} (ht : t ≤ 1 / 4) : DifferentialGeometry.Analysis.smoothStep t = 0 := by
   unfold DifferentialGeometry.Analysis.smoothStep
   have h : (4 : ℝ) * t - 1 ≤ 0 := by linarith
   exact Real.smoothTransition.zero_of_nonpos h
 
-theorem one_of_half_le {t : ℝ} (ht : (1 : ℝ) / 2 ≤ t) : DifferentialGeometry.Analysis.smoothStep t = 1 := by
+theorem _root_.DifferentialGeometry.Analysis.smoothStep.one_of_half_le {t : ℝ} (ht : (1 : ℝ) / 2 ≤ t) : DifferentialGeometry.Analysis.smoothStep t = 1 := by
   unfold DifferentialGeometry.Analysis.smoothStep
   have h : (1 : ℝ) ≤ 4 * t - 1 := by linarith
   exact Real.smoothTransition.one_of_one_le h
 
-theorem nonneg (t : ℝ) : 0 ≤ DifferentialGeometry.Analysis.smoothStep t :=
+theorem _root_.DifferentialGeometry.Analysis.smoothStep.nonneg (t : ℝ) : 0 ≤ DifferentialGeometry.Analysis.smoothStep t :=
   Real.smoothTransition.nonneg _
 
-theorem le_one (t : ℝ) : DifferentialGeometry.Analysis.smoothStep t ≤ 1 :=
+theorem _root_.DifferentialGeometry.Analysis.smoothStep.le_one (t : ℝ) : DifferentialGeometry.Analysis.smoothStep t ≤ 1 :=
   Real.smoothTransition.le_one _
 
-theorem le_four_mul {t : ℝ} (ht : 0 ≤ t) : DifferentialGeometry.Analysis.smoothStep t ≤ 4 * t := by
+theorem _root_.DifferentialGeometry.Analysis.smoothStep.le_four_mul {t : ℝ} (ht : 0 ≤ t) : DifferentialGeometry.Analysis.smoothStep t ≤ 4 * t := by
   by_cases h : t ≤ 1/4
-  · rw [zero_of_le_quarter h]
+  · rw [Analysis.smoothStep.zero_of_le_quarter h]
     linarith
   · have h' : (1 : ℝ)/4 < t := lt_of_not_ge h
     have h1 : (1 : ℝ) < 4 * t := by linarith
-    have h2 : DifferentialGeometry.Analysis.smoothStep t ≤ 1 := le_one t
+    have h2 : DifferentialGeometry.Analysis.smoothStep t ≤ 1 := Analysis.smoothStep.le_one t
     linarith
 
-theorem contDiff : ContDiff ℝ ∞ DifferentialGeometry.Analysis.smoothStep := by
+theorem _root_.DifferentialGeometry.Analysis.smoothStep.contDiff : ContDiff ℝ ∞ DifferentialGeometry.Analysis.smoothStep := by
   have h_affine : ContDiff ℝ ∞ (fun t : ℝ => 4 * t - 1) :=
     (contDiff_const.mul contDiff_id).sub contDiff_const
   have h_trans : ContDiff ℝ ∞ Real.smoothTransition :=
@@ -74,19 +74,19 @@ theorem exists_chartAtlasPOU_dominated_cutoff
   have hρ_contMDiff : ContMDiff I 𝓘(ℝ, ℝ) ∞ (ρ : M → ℝ) := ρ.contMDiff
   have hχ_contMDiff : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => DifferentialGeometry.Analysis.smoothStep ((ρ : M → ℝ) x)) :=
-    dominatedCutoffProfile.contDiff.comp_contMDiff hρ_contMDiff
+    Analysis.smoothStep.contDiff.comp_contMDiff hρ_contMDiff
   refine ⟨⟨fun x => DifferentialGeometry.Analysis.smoothStep ((ρ : M → ℝ) x), hχ_contMDiff⟩,
           4, 1/2, ?_, ?_, ?_, ?_, ?_⟩
   · norm_num
   · norm_num
   · intro x
     refine ⟨?_, ?_⟩
-    · exact dominatedCutoffProfile.nonneg _
+    · exact Analysis.smoothStep.nonneg _
     · have hρ_nonneg : 0 ≤ (ρ : M → ℝ) x := by
         exact (chartAtlasPOU I M).nonneg α x
-      exact dominatedCutoffProfile.le_four_mul hρ_nonneg
+      exact Analysis.smoothStep.le_four_mul hρ_nonneg
   · intro x hx
-    exact dominatedCutoffProfile.one_of_half_le hx
+    exact Analysis.smoothStep.one_of_half_le hx
   · have h_zero : DifferentialGeometry.Analysis.smoothStep 0 = 0 := dominatedCutoffProfile.zero
     have h_subset : tsupport (DifferentialGeometry.Analysis.smoothStep ∘ (ρ : M → ℝ)) ⊆
         tsupport (ρ : M → ℝ) :=

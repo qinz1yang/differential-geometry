@@ -49,7 +49,7 @@ theorem graph_presentation_or_separated_export {K : ℕ} {hK : 10 ≤ K} {A : �
         ((n + 1 : ℕ) : ℝ) * (distanceToBoundary (S.W n) (S.g n) p).toReal /
             ((distanceToBoundary (S.W n) (S.g n) p).toReal + 3) <
           (distanceToBoundary (S.W n) (S.g n) p).toReal / ρ p) ∧
-      letI := interiorChartedT (S.W n)
+      letI := Collapse.interiorCharted (S.W n)
       haveI := interiorManifoldT (S.W n)
       ∃ _ : ConnectedSpace ((S.W n).pieceInterior ⊤),
       ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((S.W n).pieceInterior ⊤),
@@ -139,7 +139,7 @@ theorem graph_threshold_or_counterexample_separated (K : ℕ) (hK : 10 ≤ K) (A
           ((n + 1 : ℕ) : ℝ) * (distanceToBoundary (S.W n) (S.g n) p).toReal /
               ((distanceToBoundary (S.W n) (S.g n) p).toReal + 3) <
             (distanceToBoundary (S.W n) (S.g n) p).toReal / ρ p) ∧
-        letI := interiorChartedT (S.W n)
+        letI := Collapse.interiorCharted (S.W n)
         haveI := interiorManifoldT (S.W n)
         ∃ _ : ConnectedSpace ((S.W n).pieceInterior ⊤),
         ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((S.W n).pieceInterior ⊤),

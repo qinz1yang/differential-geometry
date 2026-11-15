@@ -75,8 +75,8 @@ theorem torC1_cover (p : DifferentialGeometry.FlatTorus.Tor torPeriodsC1) :
     (by norm_num) (by rw [torus_circle_periods_third_axis_eq_ten_millionth]; norm_num) p
 
 theorem torC1_sep :
-    1 ≤ dist (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (torNode 1 0 0))
-      (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (torNode 1 1 0)) :=
+    1 ≤ dist (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (FlatTorus.torNode 1 0 0))
+      (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (FlatTorus.torNode 1 1 0)) :=
   torCentres_sep torPeriodsC1 80000000 torC1 torus_circle_periods_second_axis_eq_eighty_million one_pos
     (a := 0) (b := 0) (a' := 1) (b' := 0)
     (by simp) (by simp) (by simp) (by simp) (by simp)

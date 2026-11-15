@@ -186,13 +186,13 @@ theorem green_first_with_boundary
       ∫ x, f x * ΔGWithBoundary (I := I) g hh hh_int x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       boundaryFaceSum (I := I) g
-        (smoothSmul (I := I) f hf
+        (Geometry.Connection.sectionSmul (I := I) f hf
           (gradGWithBoundarySection (I := I) g hh hh_int)) := by
   classical
   set X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     gradGWithBoundarySection (I := I) g hh hh_int with hX_def
   set Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    smoothSmul (I := I) f hf X with hY_def
+    Geometry.Connection.sectionSmul (I := I) f hf X with hY_def
   have hStokes :=
     integral_divergence_with_boundary_eq_boundaryFaceSum (I := I) g Y
   have h_leibniz : ∀ x : M,
@@ -245,13 +245,13 @@ theorem green_first_with_boundary_face_sum_eq_zero_of_interior_support
     {f h : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hh : ContMDiff I 𝓘(ℝ, ℝ) ∞ h)
     (hh_int : tsupport h ⊆ I.interior M) :
     boundaryFaceSum (I := I) g
-        (smoothSmul (I := I) f hf
+        (Geometry.Connection.sectionSmul (I := I) f hf
           (gradGWithBoundarySection (I := I) g hh hh_int)) = 0 := by
   classical
   set X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     gradGWithBoundarySection (I := I) g hh hh_int with hX_def
   set Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    smoothSmul (I := I) f hf X with hY_def
+    Geometry.Connection.sectionSmul (I := I) f hf X with hY_def
   have hY_cs : HasCompactSupport Y := HasCompactSupport.of_compactSpace _
   have hX_int : tsupport (X : ∀ x, TangentSpace I x) ⊆ I.interior M :=
     tsupport_grad_g_with_boundary_section_subset_interior (I := I) g hh hh_int
@@ -277,7 +277,7 @@ private theorem green_first_with_boundary_swap
       ∫ x, h x * ΔGWithBoundary (I := I) g hf hf_int x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       boundaryFaceSum (I := I) g
-        (smoothSmul (I := I) h hh
+        (Geometry.Connection.sectionSmul (I := I) h hh
           (gradGWithBoundarySection (I := I) g hf hf_int)) :=
   green_first_with_boundary (I := I) g hh hf hf_int
 
@@ -291,10 +291,10 @@ theorem green_second_with_boundary
             h x * ΔGWithBoundary (I := I) g hf hf_int x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       boundaryFaceSum (I := I) g
-        (smoothSmul (I := I) f hf
+        (Geometry.Connection.sectionSmul (I := I) f hf
           (gradGWithBoundarySection (I := I) g hh hh_int)) -
       boundaryFaceSum (I := I) g
-        (smoothSmul (I := I) h hh
+        (Geometry.Connection.sectionSmul (I := I) h hh
           (gradGWithBoundarySection (I := I) g hf hf_int)) := by
   classical
   have h_main := green_first_with_boundary (I := I) g hf hh hh_int

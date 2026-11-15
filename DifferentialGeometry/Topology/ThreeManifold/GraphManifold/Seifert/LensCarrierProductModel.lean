@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 abbrev ProductSphere := sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 def productSphereCoordinates : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] ℂ × ℝ :=
-  DifferentialGeometry.Geometry.spherePlaneHeightCoordinates
+  SplitTube.splitCoords
 
 theorem productSphereCoordinates_norm_sq (x : EuclideanSpace ℝ (Fin 3)) :
     ‖x‖ ^ 2 = ‖(productSphereCoordinates x).1‖ ^ 2 + (productSphereCoordinates x).2 ^ 2 := by

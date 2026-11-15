@@ -61,7 +61,7 @@ theorem integral_mul_weightedLaplacian_eq_neg_integral_inner_grad
   let q : M → Real := fun x => e x * u x
   have hq : ContMDiff I (modelWithCornersSelf Real Real) ∞ q := he.mul u.contMDiff
   let X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    smoothSmul (I := I) q hq V
+    Geometry.Connection.sectionSmul (I := I) q hq V
   have hX : HasCompactSupport X := by
     have hsupp : Function.support (X : ∀ x, TangentSpace I x) ⊆
         Function.support (V : ∀ x, TangentSpace I x) := by
@@ -80,7 +80,7 @@ theorem integral_mul_weightedLaplacian_eq_neg_integral_inner_grad
         Real.exp (-f x) *
           (u x * weightedLaplacian (I := I) g f v x +
             g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x)) := by
-    rw [show X = smoothSmul (I := I) q hq V by rfl,
+    rw [show X = Geometry.Connection.sectionSmul (I := I) q hq V by rfl,
       divergence_g_smoothSmul (I := I) g q hq V x]
     dsimp only [q]
     change e x * u x * divergenceG (I := I) g V x +

@@ -23,16 +23,16 @@ theorem exists_productEndEquiv {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
-    ∃ σ : Fin B.count ≃ Fin 2, ∀ i, B.component i = e '' doubleCuspBoundary.{u} (σ i) := by
+    ∃ σ : Fin B.count ≃ Fin 2, ∀ i, B.component i = e '' Geometry.Collapse.cuspTruncationBoundaryComponent.{u} (σ i) := by
   refine DifferentialGeometry.Topology.finite_connected_partitions_equiv B.component
-    (fun j => e '' doubleCuspBoundary.{u} j) B.connected
+    (fun j => e '' Geometry.Collapse.cuspTruncationBoundaryComponent.{u} j) B.connected
     (fun j => (doubleCuspBoundary_connected j).image _ e.continuous.continuousOn)
     B.closed (fun j => e.toHomeomorph.isClosedMap _ (doubleCuspBoundary_closed j))
     B.disjoint
     (fun i j hij => (Set.disjoint_image_iff e.injective).2 (doubleCuspBoundary_disjoint hij)) ?_
-  have h1 : (⋃ j, e '' doubleCuspBoundary.{u} j) =
+  have h1 : (⋃ j, e '' Geometry.Collapse.cuspTruncationBoundaryComponent.{u} j) =
       e '' annulusCircleCarrier.{u}.model.boundary annulusCircleCarrier.{u}.Carrier :=
-    calc (⋃ j, e '' doubleCuspBoundary.{u} j) = e '' (⋃ j, doubleCuspBoundary.{u} j) :=
+    calc (⋃ j, e '' Geometry.Collapse.cuspTruncationBoundaryComponent.{u} j) = e '' (⋃ j, Geometry.Collapse.cuspTruncationBoundaryComponent.{u} j) :=
           image_iUnion.symm
       _ = e '' annulusCircleCarrier.{u}.model.boundary annulusCircleCarrier.{u}.Carrier :=
           congrArg (e '' ·) doubleCuspBoundary_cover

@@ -14,17 +14,17 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def loopBallAnnulusNative (q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ×
     Set.Icc (0 : ℝ) 1) : SphereCarrier.{0} :=
-  loopBallAnnulus (sphereCircleHomeomorph q.1,q.2)
+  loopBallAnnulus (Surface.sphereTwoCircleHomeomorph q.1,q.2)
 
 theorem loopBallAnnulusNative_continuous : Continuous loopBallAnnulusNative :=
   loopBallAnnulus_continuous.comp
-    ((sphereCircleHomeomorph.continuous.comp continuous_fst).prodMk continuous_snd)
+    ((Surface.sphereTwoCircleHomeomorph.continuous.comp continuous_fst).prodMk continuous_snd)
 
 theorem loopBallAnnulusNative_injective : Function.Injective loopBallAnnulusNative := by
   intro q r he
   have hp := loopBallAnnulus_injective he
   apply Prod.ext
-  · exact sphereCircleHomeomorph.injective (congrArg Prod.fst hp)
+  · exact Surface.sphereTwoCircleHomeomorph.injective (congrArg Prod.fst hp)
   · exact congrArg (fun v : Circle × Set.Icc (0 : ℝ) 1 => v.2) hp
 
 theorem loopBallAnnulusNative_range :
@@ -32,18 +32,18 @@ theorem loopBallAnnulusNative_range :
   ext p
   constructor
   · rintro ⟨q,rfl⟩
-    exact ⟨(sphereCircleHomeomorph q.1,q.2),rfl⟩
+    exact ⟨(Surface.sphereTwoCircleHomeomorph q.1,q.2),rfl⟩
   · rintro ⟨⟨θ,t⟩,rfl⟩
-    exact ⟨(sphereCircleHomeomorph.symm θ,t),
+    exact ⟨(Surface.sphereTwoCircleHomeomorph.symm θ,t),
       congrArg (fun θ' : Circle => loopBallAnnulus (θ',t))
-        (sphereCircleHomeomorph.apply_symm_apply θ)⟩
+        (Surface.sphereTwoCircleHomeomorph.apply_symm_apply θ)⟩
 
 theorem loopBallAnnulusNative_projection (q : Metric.sphere
     (0 : EuclideanSpace ℝ (Fin 2)) 1 × Set.Icc (0 : ℝ) 1) :
     ∃ hd : loopBallAnnulusNative q ∈ loopCircleDomain,
       loopCircleProjection ⟨loopBallAnnulusNative q,hd⟩ = loopBallArcBase q.2 :=
-  ⟨loopBallAnnulus_domain (sphereCircleHomeomorph q.1) q.2,
-    loopBallAnnulus_projection (sphereCircleHomeomorph q.1) q.2⟩
+  ⟨loopBallAnnulus_domain (Surface.sphereTwoCircleHomeomorph q.1) q.2,
+    loopBallAnnulus_projection (Surface.sphereTwoCircleHomeomorph q.1) q.2⟩
 
 theorem loopBallAnnulusNative_end (b : Bool) :
     loopBallAnnulusNative '' {q | q.2 = iccEnd b} =
@@ -51,13 +51,13 @@ theorem loopBallAnnulusNative_end (b : Bool) :
   ext p
   constructor
   · rintro ⟨q,hq,rfl⟩
-    exact ⟨sphereCircleHomeomorph q.1,
+    exact ⟨Surface.sphereTwoCircleHomeomorph q.1,
       (congrArg (fun t : Set.Icc (0 : ℝ) 1 =>
-        loopBallAnnulus (sphereCircleHomeomorph q.1,t)) hq).symm⟩
+        loopBallAnnulus (Surface.sphereTwoCircleHomeomorph q.1,t)) hq).symm⟩
   · rintro ⟨θ,rfl⟩
-    exact ⟨(sphereCircleHomeomorph.symm θ,iccEnd b),rfl,
+    exact ⟨(Surface.sphereTwoCircleHomeomorph.symm θ,iccEnd b),rfl,
       congrArg (fun θ' : Circle => loopBallAnnulus (θ',iccEnd b))
-        (sphereCircleHomeomorph.apply_symm_apply θ)⟩
+        (Surface.sphereTwoCircleHomeomorph.apply_symm_apply θ)⟩
 
 theorem loopBallAnnulus_projection_range :
     Set.range loopBallAnnulus = loopCircleLift (Set.range loopBallArcBase) := by
@@ -75,7 +75,7 @@ theorem loopBallAnnulus_projection_range :
 theorem loopBallAnnulusNative_region (q : Metric.sphere
     (0 : EuclideanSpace ℝ (Fin 2)) 1 × Set.Icc (0 : ℝ) 1) :
     loopBallAnnulusNative q ∈ loopCircleRegion := by
-  let θ := sphereCircleHomeomorph q.1
+  let θ := Surface.sphereTwoCircleHomeomorph q.1
   refine ⟨⟨loopBallAnnulusNative q,loopBallAnnulus_domain θ q.2⟩,?_,rfl⟩
   change loopCircleProjection ⟨loopBallAnnulus (θ,q.2),loopBallAnnulus_domain θ q.2⟩
     ∈ loopCircleCornerBase

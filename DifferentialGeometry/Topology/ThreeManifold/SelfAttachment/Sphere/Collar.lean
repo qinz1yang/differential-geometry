@@ -77,15 +77,15 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_band (p : DoubleCylinder.Cy
   rw [sphereSelfAttachmentReparametrizedHomeomorph, Homeomorph.trans_apply,
     DoubleCylinder.reparametrizationHomeomorph_band, doubleCylinderSphereSelfAttachmentHomeomorph_band]
 
-def reversedCollarParameter (p : DoubleCylinder.seamDomain) : SelfAttachment.CollarDomain :=
+def reversedCollarParameter (p : Topology.sphereMappingTorusSeamDomain) : SelfAttachment.CollarDomain :=
   (p.val.1, ⟨-p.val.2, by constructor <;> linarith [p.property.2.1, p.property.2.2]⟩)
 
-def sphereSelfAttachmentLowerCollar (p : DoubleCylinder.seamDomain) : SphereSelfAttachment P a :=
+def sphereSelfAttachmentLowerCollar (p : Topology.sphereMappingTorusSeamDomain) : SphereSelfAttachment P a :=
   SelfAttachment.lowerCollar (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
     (stereographicSmallBallChart_disjoint P) a.toHomeomorph (reversedCollarParameter p)
 
 theorem sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam
-    (p : DoubleCylinder.seamDomain) (hgerm : D p.val.2 = p.val.2 / 15) :
+    (p : Topology.sphereMappingTorusSeamDomain) (hgerm : D p.val.2 = p.val.2 / 15) :
     sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1
       (DoubleCylinder.lowerSeam (sphereSelfAttachmentMonodromy a) p) =
       sphereSelfAttachmentLowerCollar P a p := by
@@ -109,15 +109,15 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam
 
 theorem sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam_eventually
     (hgerm : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : Collar.S2) :
-    (fun p : DoubleCylinder.seamDomain =>
+    (fun p : Topology.sphereMappingTorusSeamDomain =>
       sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1
         (DoubleCylinder.lowerSeam (sphereSelfAttachmentMonodromy a) p)) =ᶠ[
-          𝓝 (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain)]
+          𝓝 (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain)]
       sphereSelfAttachmentLowerCollar P a := by
-  have ht : Continuous (fun p : DoubleCylinder.seamDomain => p.val.2) :=
+  have ht : Continuous (fun p : Topology.sphereMappingTorusSeamDomain => p.val.2) :=
     continuous_snd.comp continuous_subtype_val
   filter_upwards [hgerm.comp_tendsto (ht.tendsto
-    (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain))] with p hp
+    (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain))] with p hp
   exact sphereSelfAttachmentReparametrizedHomeomorph_lowerSeam P a D hI h0 h1 p hp
 
 theorem oppositeStereographicSmallBallChart_radial (z : Collar.S2) {r : ℝ} (hr : 0 < r) :
@@ -136,16 +136,16 @@ theorem oppositeStereographicSmallBallChart_radial (z : Collar.S2) {r : ℝ} (hr
   field_simp
   ring
 
-def reversedUpperCollarParameter (p : DoubleCylinder.seamDomain) : SelfAttachment.CollarDomain :=
+def reversedUpperCollarParameter (p : Topology.sphereMappingTorusSeamDomain) : SelfAttachment.CollarDomain :=
   ((sphereSelfAttachmentMonodromy a) p.val.1,
     ⟨-p.val.2, by constructor <;> linarith [p.property.2.1, p.property.2.2]⟩)
 
-def sphereSelfAttachmentUpperCollar (p : DoubleCylinder.seamDomain) : SphereSelfAttachment P a :=
+def sphereSelfAttachmentUpperCollar (p : Topology.sphereMappingTorusSeamDomain) : SphereSelfAttachment P a :=
   SelfAttachment.upperCollar (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
     (stereographicSmallBallChart_disjoint P) a.toHomeomorph (reversedUpperCollarParameter a p)
 
 theorem sphereSelfAttachmentReparametrizedHomeomorph_upperSeam
-    (p : DoubleCylinder.seamDomain)
+    (p : Topology.sphereMappingTorusSeamDomain)
     (hgerm : D (1 + p.val.2) = (16 / (2 - (1 + p.val.2)) - 1) / 15) :
     sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1
       (DoubleCylinder.upperSeam (sphereSelfAttachmentMonodromy a) p) =
@@ -190,17 +190,17 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_upperSeam
 
 theorem sphereSelfAttachmentReparametrizedHomeomorph_upperSeam_eventually
     (hgerm : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : Collar.S2) :
-    (fun p : DoubleCylinder.seamDomain =>
+    (fun p : Topology.sphereMappingTorusSeamDomain =>
       sphereSelfAttachmentReparametrizedHomeomorph P a D hI h0 h1
         (DoubleCylinder.upperSeam (sphereSelfAttachmentMonodromy a) p)) =ᶠ[
-          𝓝 (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain)]
+          𝓝 (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain)]
       sphereSelfAttachmentUpperCollar P a := by
-  have ht : Continuous (fun p : DoubleCylinder.seamDomain => 1 + p.val.2) :=
+  have ht : Continuous (fun p : Topology.sphereMappingTorusSeamDomain => 1 + p.val.2) :=
     continuous_const.add (continuous_snd.comp continuous_subtype_val)
-  have htend : Tendsto (fun p : DoubleCylinder.seamDomain => 1 + p.val.2)
-      (𝓝 (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain)) (𝓝 1) := by
+  have htend : Tendsto (fun p : Topology.sphereMappingTorusSeamDomain => 1 + p.val.2)
+      (𝓝 (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain)) (𝓝 1) := by
     simpa only [zero_add, add_zero] using ht.tendsto
-      (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain)
+      (⟨(z, 0), mem_univ _, by norm_num⟩ : Topology.sphereMappingTorusSeamDomain)
   filter_upwards [hgerm.comp_tendsto htend] with p hp
   exact sphereSelfAttachmentReparametrizedHomeomorph_upperSeam P a D hI h0 h1 p hp
 

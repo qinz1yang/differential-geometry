@@ -64,7 +64,7 @@ lemma gradInner_leibniz_pointwise
           (gradFun (I := I) g v.toFun x) =
       g.inner x (gradFun (I := I) g ρα x)
           (gradFun (I := I) g
-            (smoothScalarMulFun (I := I) (M := M) g ρα v).toFun x) -
+            (Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g ρα v).toFun x) -
         (gradRhoSqSmooth (I := I) (M := M) g ρα : M → ℝ) x * v.toFun x := by
   classical
   have h_grad := gradFun_smoothScalarMulFun (I := I) (M := M) g ρα v x
@@ -80,7 +80,7 @@ theorem gradInner_leibniz_smooth_Lp
     smoothMulLp (I := I) (M := M) g ρα
         (gradInnerSmooth (I := I) (M := M) g ρα v) =
       gradInnerSmooth (I := I) (M := M) g ρα
-          (smoothScalarMulFun (I := I) (M := M) g ρα v) -
+          (Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g ρα v) -
         smoothMulLp (I := I) (M := M) g
           (gradRhoSqSmooth (I := I) (M := M) g ρα)
           (smoothToLp (I := I) (M := M) g v) := by
@@ -91,8 +91,8 @@ theorem gradInner_leibniz_smooth_Lp
   let Sv : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     gradG (I := I) g ⟨v.toFun, v.smooth⟩
   let S1 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    smoothSmul (I := I) (ρα : M → ℝ) ρα.contMDiff Sv +
-      smoothSmul (I := I) v.toFun v.smooth Sφ
+    Geometry.Connection.sectionSmul (I := I) (ρα : M → ℝ) ρα.contMDiff Sv +
+      Geometry.Connection.sectionSmul (I := I) v.toFun v.smooth Sφ
   have hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ (ρα : M → ℝ) := ρα.contMDiff
   have hφv : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => (ρα : M → ℝ) x * v.toFun x) :=
     hφ.mul v.smooth
@@ -153,15 +153,15 @@ theorem gradInner_leibniz_smooth_Lp
     filter_upwards [h2] with x hx
     rw [hx]
   have h_rhs1_aeEq : (gradInnerSmooth (I := I) (M := M) g ρα
-        (smoothScalarMulFun (I := I) (M := M) g ρα v) :
+        (Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g ρα v) :
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =ᵐ[
         riemannianVolumeMeasure (I := I) (M := M) g]
       fun x : M =>
         g.inner x (gradFun (I := I) g ρα x)
           (gradFun (I := I) g
-            (smoothScalarMulFun (I := I) (M := M) g ρα v).toFun x) :=
+            (Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g ρα v).toFun x) :=
     gradInnerSmooth_coeFn (I := I) (M := M) g ρα
-      (smoothScalarMulFun (I := I) (M := M) g ρα v)
+      (Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g ρα v)
   have h_rhs2_aeEq : (smoothMulLp (I := I) (M := M) g
         (gradRhoSqSmooth (I := I) (M := M) g ρα)
         (smoothToLp (I := I) (M := M) g v) :
@@ -181,7 +181,7 @@ theorem gradInner_leibniz_smooth_Lp
     rw [hx]
   have h_diff_coe := MeasureTheory.Lp.coeFn_sub
     (gradInnerSmooth (I := I) (M := M) g ρα
-      (smoothScalarMulFun (I := I) (M := M) g ρα v))
+      (Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g ρα v))
     (smoothMulLp (I := I) (M := M) g
       (gradRhoSqSmooth (I := I) (M := M) g ρα)
       (smoothToLp (I := I) (M := M) g v))
@@ -490,7 +490,7 @@ theorem chartPushedRawLpFromLp_gradInner_leibniz_smoothToH1Compl
       (fun y =>
         ((chartPushedRawLpFromLp (I := I) (M := M) g α
           (gradInnerSmooth (I := I) (M := M) g ρα
-            (smoothScalarMulFun (I := I) (M := M) g ρα v)) :
+            (Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g ρα v)) :
           Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
             (chartTargetEuclid (I := I) (M := M) α))) : EuclN → ℝ) y -
         chartPushedRaw (I := I) α
@@ -512,14 +512,14 @@ theorem chartPushedRawLpFromLp_gradInner_leibniz_smoothToH1Compl
   have h_smoothMul_smooth : smoothMulH1Compl (I := I) (M := M) g ρα
         (smoothToH1Compl (I := I) (M := M) g v) =
       smoothToH1Compl (I := I) (M := M) g
-        (smoothScalarMulFun (I := I) (M := M) g ρα v) :=
+        (Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g ρα v) :=
     smoothMulH1Compl_smoothToH1Compl (I := I) (M := M) g ρα v
   rw [h_smoothMul_smooth] at h_gen
   have h_grad_smooth_2 : gradInnerCLM (I := I) (M := M) g ρα
         (smoothToH1Compl (I := I) (M := M) g
-          (smoothScalarMulFun (I := I) (M := M) g ρα v)) =
+          (Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g ρα v)) =
       gradInnerSmooth (I := I) (M := M) g ρα
-        (smoothScalarMulFun (I := I) (M := M) g ρα v) :=
+        (Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g ρα v) :=
     gradInnerCLM_smoothToH1Compl (I := I) (M := M) g ρα _
   rw [h_grad_smooth_2] at h_gen
   have h_H1ComplToLp_smooth : H1ComplToLp (I := I) (M := M) g

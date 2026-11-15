@@ -201,7 +201,7 @@ theorem tubeOne_screwChart {x : ModelCoordinates}
   rw [tubeOne_eq_sphTube, tubeOne_eq_sphTube]
   refine sphTube_screwChart K.p₁_pos K.bez₁ K.ℓ_ne K.period hx hy hx' ?_
   have hd := disc_screwChart hx hy hx'
-  unfold betaHatOne apexOneS
+  unfold betaHatOne CompactShape.sphApexOne
   rw [rotOne_eq_of_sph K.hσ, rotOne_eq_of_sph K.hσ, hd, mul_pow, mul_pow, mul_pow,
     exp_screw_pow K.p₁_pos, one_mul]
 
@@ -216,7 +216,7 @@ theorem tubeTwo_screwChart {x : ModelCoordinates}
   rw [tubeTwo_eq_sphTube, tubeTwo_eq_sphTube]
   refine sphTube_screwChart K.p₂_pos K.bez₂ K.ℓ_ne K.period hx hy hx' ?_
   have hd := disc_screwChart hx hy hx'
-  unfold betaHatTwo apexTwoS
+  unfold betaHatTwo CompactShape.sphApexTwo
   rw [rotTwo_eq_of_sph K.hσ, rotTwo_eq_of_sph K.hσ, hd, mul_pow, mul_pow, mul_pow,
     exp_screw_pow K.p₂_pos, one_mul]
 

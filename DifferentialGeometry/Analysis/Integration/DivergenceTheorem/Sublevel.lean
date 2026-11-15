@@ -69,7 +69,7 @@ theorem integral_laplacian_nonneg_on_lt_sublevel_of_compact
     change f x < t at hxU
     exact hxU.le
   let X : Nat → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := fun n =>
-    smoothSmul (I := I) (chi n) (hchi_smooth n) (gradG (I := I) g f)
+    Geometry.Connection.sectionSmul (I := I) (chi n) (hchi_smooth n) (gradG (I := I) g f)
   have hX_cs (n : Nat) : HasCompactSupport (X n) := by
     refine HasCompactSupport.of_support_subset_isCompact (hchi_cs n : IsCompact (tsupport (chi n))) ?_
     intro x hx
