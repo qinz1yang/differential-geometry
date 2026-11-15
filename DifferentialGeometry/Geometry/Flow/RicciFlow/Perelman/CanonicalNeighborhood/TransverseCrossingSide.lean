@@ -10,8 +10,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.ThreeManifold
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.SphereSeparation (TwoSidedSeparation)
@@ -39,10 +40,13 @@ theorem TransversePath.strip_subset_source {p z : M} {sphere : Set M}
 omit [IsManifold ThreeSpaceModel ∞ M] in
 theorem TransversePath.bands_opposite_sides {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) (d : TwoSidedSeparation sphere) :
-    (c.negativeBand ⊆ d.positiveSide ∧ c.positiveBand ⊆ d.negativeSide) ∨
-      (c.negativeBand ⊆ d.negativeSide ∧ c.positiveBand ⊆ d.positiveSide) :=
+    (DifferentialGeometry.Topology.ThreeManifold.TransversePath.negativeBand c ⊆ d.positiveSide ∧
+        DifferentialGeometry.Topology.ThreeManifold.TransversePath.positiveBand c ⊆ d.negativeSide) ∨
+      (DifferentialGeometry.Topology.ThreeManifold.TransversePath.negativeBand c ⊆ d.negativeSide ∧
+        DifferentialGeometry.Topology.ThreeManifold.TransversePath.positiveBand c ⊆ d.positiveSide) :=
   collar_bands_opposite_sides c.collar.toOpenPartialHomeomorph (a := -1) (b := 1)
-    (by norm_num) (by norm_num) c.strip_subset_source c.central_eq d
+    (by norm_num) (by norm_num)
+    (DifferentialGeometry.Topology.ThreeManifold.TransversePath.strip_subset_source c) c.central_eq d
 
 omit [IsManifold ThreeSpaceModel ∞ M] in
 private theorem TransversePath.odd_card_crossings_of_intersection {p z : M} {sphere : Set M}
@@ -66,9 +70,10 @@ theorem TransversePath.not_mem_connectedComponentIn_of_intersection
     (d : TwoSidedSeparation sphere) (hint : c.intersection = 1 ∨ c.intersection = -1) :
     z ∉ connectedComponentIn sphereᶜ p := by
   have h := not_mem_connectedComponentIn_of_odd_card_crossings c.collar.toOpenPartialHomeomorph
-    (a := -1) (b := 1) (by norm_num) (by norm_num) c.strip_subset_source c.central_eq d
+    (a := -1) (b := 1) (by norm_num) (by norm_num)
+    (DifferentialGeometry.Topology.ThreeManifold.TransversePath.strip_subset_source c) c.central_eq d
     c.continuous c.crossings_interior c.crossings_eq c.transverse
-    (c.odd_card_crossings_of_intersection hint)
+    (DifferentialGeometry.Topology.ThreeManifold.TransversePath.odd_card_crossings_of_intersection c hint)
   rwa [c.start, c.finish] at h
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology.ThreeManifold

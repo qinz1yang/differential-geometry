@@ -11,8 +11,9 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -226,4 +227,4 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.enlarge_constants
     rw [halt] at heq
     cases heq
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

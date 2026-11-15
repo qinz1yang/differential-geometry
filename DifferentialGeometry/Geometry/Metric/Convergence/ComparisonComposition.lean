@@ -13,8 +13,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -111,11 +112,11 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
 
 end NeckTransport
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric
 
 end
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 
@@ -209,4 +210,4 @@ theorem MetricComparisonOn.exists_trans_on_compact
     hScompact hclosureSU
   exact ⟨DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono T hKS le_rfl le_rfl⟩
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Metric.Comparison

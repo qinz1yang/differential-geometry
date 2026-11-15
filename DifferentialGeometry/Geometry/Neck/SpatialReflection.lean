@@ -10,8 +10,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -43,6 +44,6 @@ def SpatialNeck.axialReflection (nk : SpatialNeck g eps p) : SpatialNeck g eps p
 
 @[simp] theorem SpatialNeck.axialReflection_apply
     (nk : SpatialNeck g eps p) (q : Sphere 2) (t : ℝ) :
-    nk.axialReflection.map (q, t) = nk.map (q, -t) := rfl
+    (SpatialNeck.axialReflection nk).map (q, t) = nk.map (q, -t) := rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

@@ -47,8 +47,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -69,7 +70,7 @@ theorem tensor_metric_cov_norm_le (g : SmoothRiemannianMetric I N) (a : ℕ) (y 
   | zero => exact le_of_eq (metricCovDerivNorm_self_zero g y)
   | succ a => rw [covNorm_self_succ]; exact Real.sqrt_nonneg _
 
-def MetricComparisonOn.staticRescale
+def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.staticRescale
     {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : N → M} {U : Set N} {J : Set ℝ} {order : ℕ} {eps delta : ℝ}
     (C : MetricComparisonOn h g F U J order eps) {t : ℝ} (ht : t ∈ J)
@@ -135,7 +136,7 @@ def MetricComparisonOn.staticRescale
       simpa only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
         MetricFiberData.inner, map_zero, Real.sqrt_zero] using hdelta
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric
 
 end
 
@@ -143,8 +144,9 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.CheegerGromovCompactness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -171,7 +173,7 @@ def MetricComparisonOn.staticRescaleOfOneLe
     (mul_nonneg (by linarith : 0 ≤ 1 + eta) heps)
     (mul_nonneg heta (Real.sqrt_nonneg _))).trans hbudget
   have hratio' : c / q ≤ 1 + eta := by linarith [(abs_le.mp hratio).2]
-  refine C.staticRescale ht q c hqpos hc hdelta ?_
+  refine DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.staticRescale C ht q c hqpos hc hdelta ?_
   intro a _ha
   have hinv : q⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hq
   have hpower : Real.sqrt (q⁻¹ ^ a) ≤ 1 := by
@@ -190,4 +192,4 @@ def MetricComparisonOn.staticRescaleOfOneLe
   exact (add_le_add (mul_le_mul_of_nonneg_right hfactor heps)
     (mul_le_mul_of_nonneg_right hratio (Real.sqrt_nonneg _))).trans hbudget
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric.Comparison

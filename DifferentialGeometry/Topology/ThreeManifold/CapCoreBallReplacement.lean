@@ -79,7 +79,9 @@ open Set Metric Manifold
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -115,7 +117,7 @@ theorem CapCore.nonempty_ball_replacement
   rw [← hJimage]
   exact cap.image_of_partialDiffeomorph J hJ
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 section
 
@@ -123,7 +125,9 @@ open Set Metric Manifold
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 variable {Z M : Type u} {ι : Type*}
@@ -165,6 +169,6 @@ theorem CapCore.nonempty_finite_ball_replacement
   rw [← himage]
   exact cap.image_of_partialDiffeomorph J hJ
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end

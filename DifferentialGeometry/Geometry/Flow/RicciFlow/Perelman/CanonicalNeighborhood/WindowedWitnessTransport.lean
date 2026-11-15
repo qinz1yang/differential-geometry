@@ -36,7 +36,7 @@ variable {N M : Type u}
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem MetricComparisonOn.openPullback_metricDerivNorm
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.openPullback_metricDerivNorm
     {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {K : Set N} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} (P : MetricComparisonOn h g F K times order eps)
@@ -64,7 +64,7 @@ variable {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N}
   {order : ℕ} {eps : ℝ}
 
 omit [T2Space M] [T2Space (TangentBundle ThreeSpaceModel N)] in
-theorem MetricComparisonOn.jet_zero_eq
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.jet_zero_eq
     (C : MetricComparisonOn h g F K J order eps) (s : ℝ) :
     C.jet 0 s = C.pullback s - metricTensorField (h s) := by
   refine DFunLike.ext _ _ (fun y => ?_)
@@ -76,7 +76,7 @@ theorem MetricComparisonOn.jet_zero_eq
     rw [C.jet_zero, Tensor0SSpace.sub_apply, metricTensorField_apply])
 
 omit [T2Space (TangentBundle ThreeSpaceModel N)] in
-theorem MetricComparisonOn.metricUniformEquivalentOn
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.metricUniformEquivalentOn
     (C : MetricComparisonOn h g F K J order eps)
     (heps : 0 ≤ eps) (heps1 : eps < 1) {s : ℝ} (hs : s ∈ J) :
     MetricUniformEquivalentOn (Subtype.val ⁻¹' K : Set (sourceOpen F))
@@ -95,7 +95,7 @@ theorem MetricComparisonOn.metricUniformEquivalentOn
     exact hhigh.trans (mul_le_mul_of_nonneg_right (one_add_le_witnessLambda heps heps1)
       (HasCurvDerivBound.inner_self_nonneg (h s) (y : N) v))
 
-theorem MetricComparisonOn.metricCovDerivOrderBoundOn
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.metricCovDerivOrderBoundOn
     (g₀ : SmoothRiemannianMetric ThreeSpaceModel N) (hg₀ : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
     (C : MetricComparisonOn h g F (riemannianClosedBallOf g₀ p R) J order eps)
@@ -140,7 +140,7 @@ theorem MetricComparisonOn.metricCovDerivOrderBoundOn
     Geometry.Metric.Convergence.tensor02CovDerivNormWith_restrictOpen0S V (h s) (h s) (C.pullback s) a y
   have hfield : tensor02CovDeriv (C.pullback s) (h s) a = tensor02CovDeriv (C.jet 0 s) (h s) a := by
     obtain ⟨b, rfl⟩ : ∃ b : ℕ, a = b + 1 := ⟨a - 1, by omega⟩
-    rw [C.jet_zero_eq, tensor02CovDeriv_sub_metricTensorField]
+    rw [DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.jet_zero_eq C, tensor02CovDeriv_sub_metricTensorField]
   have hjetnorm : tensor02CovDerivNormWith a (C.pullback s) (h s) (h s) (y : N) =
       tensor02CovDerivNormWith a (C.jet 0 s) (h s) (h s) (y : N) := by
     unfold tensor02CovDerivNormWith
@@ -148,7 +148,7 @@ theorem MetricComparisonOn.metricCovDerivOrderBoundOn
   rw [hactual, hnorm, hrestrict, hjetnorm]
   exact C.close a 0 (by simpa only [mul_zero, add_zero] using ha) s hs (y : N) hy
 
-theorem MetricComparisonOn.riemannOp_sub_norm_le
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.riemannOp_sub_norm_le
     (g₀ : SmoothRiemannianMetric ThreeSpaceModel N) (hg₀ : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
     (C : MetricComparisonOn h g F (riemannianClosedBallOf g₀ p R) J order eps)
@@ -163,15 +163,15 @@ theorem MetricComparisonOn.riemannOp_sub_norm_le
       witnessRiemannC eps * Real.sqrt ((witnessModelMetric F h s).inner y v v) *
         Real.sqrt ((witnessModelMetric F h s).inner y w w) *
         Real.sqrt ((witnessModelMetric F h s).inner y u u) := by
-  have hEq := C.metricUniformEquivalentOn heps heps1 hs
-  have hJet1 := C.metricCovDerivOrderBoundOn g₀ hg₀ p hR hs (a := 1) le_rfl (by omega)
-  have hJet2 := C.metricCovDerivOrderBoundOn g₀ hg₀ p hR hs (a := 2) (by omega) horder
+  have hEq := DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.metricUniformEquivalentOn C heps heps1 hs
+  have hJet1 := DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.metricCovDerivOrderBoundOn g₀ hg₀ p hR C hs (a := 1) le_rfl (by omega)
+  have hJet2 := DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.metricCovDerivOrderBoundOn g₀ hg₀ p hR C hs (a := 2) (by omega) horder
   have hh := riemannDiff_gJet_le (witnessModelMetric F h s) (witnessPullbackMetric F g s)
     hEq hJet1 hJet2 hy v w u
   exact sqrt_le_mul_sqrt_of_le_sq_mul (witnessRiemannC_nonneg heps heps1)
     (HasCurvDerivBound.inner_self_nonneg _ _ _) (HasCurvDerivBound.inner_self_nonneg _ _ _) (HasCurvDerivBound.inner_self_nonneg _ _ _) hh
 
-theorem MetricComparisonOn.riemannOp_norm_le
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.riemannOp_norm_le
     (g₀ : SmoothRiemannianMetric ThreeSpaceModel N) (hg₀ : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
     (C : MetricComparisonOn h g F (riemannianClosedBallOf g₀ p R) J order eps)
@@ -196,7 +196,7 @@ theorem MetricComparisonOn.riemannOp_norm_le
   let href := witnessModelMetric F h s
   let pb := witnessPullbackMetric F g s
   let L := witnessLambda eps
-  have hEq := C.metricUniformEquivalentOn heps heps1 hs
+  have hEq := DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.metricUniformEquivalentOn C heps heps1 hs
   have hL1 : 1 ≤ L := hEq.1
   have hLpos : 0 < L := zero_lt_one.trans_le hL1
   have hL0 : 0 ≤ L := hLpos.le
@@ -219,7 +219,7 @@ theorem MetricComparisonOn.riemannOp_norm_le
       Real.sqrt (href.inner y (Rv - Rh) (Rv - Rh)) + Real.sqrt (href.inner y Rh Rh) := by
     have hh := sqrt_inner_add_le href y (Rv - Rh) Rh
     rwa [sub_add_cancel] at hh
-  have hDb := C.riemannOp_sub_norm_le g₀ hg₀ p hR heps heps1 horder hs hy v w u
+  have hDb := DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.riemannOp_sub_norm_le g₀ hg₀ p hR C heps heps1 horder hs hy v w u
   have hRhb : Real.sqrt (href.inner y Rh Rh) ≤
       Real.sqrt Kb * Real.sqrt (href.inner y v v) * Real.sqrt (href.inner y w w) *
         Real.sqrt (href.inner y u u) := by

@@ -16,8 +16,9 @@ noncomputable section
 open Set MeasureTheory TopologicalSpace
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -48,6 +49,6 @@ theorem CompactDomain.map_volume_reserve
   exact volume_reserve_image_of_scaled_comparison F hQ C hs heps heps1 hV hVU hVsrc
     Dom.compact hDV hmodel
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end

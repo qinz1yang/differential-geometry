@@ -25,7 +25,7 @@ variable {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem CompactDomain.map_strict_ball_sandwich
+theorem _root_.DifferentialGeometry.Geometry.Neck.CompactDomain.map_strict_ball_sandwich
     (U : CompactDomain N) (h : SmoothRiemannianMetric ThreeSpaceModel N)
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
     (p : N) (hU : U.carrier ⊆ F.source) {a b A L : ℝ}
@@ -59,7 +59,7 @@ theorem CompactDomain.map_strict_ball_sandwich
     field_simp [hr.ne']
   exact ⟨margin, hm, by nlinarith, hcapture, hmap⟩
 
-theorem MetricComparisonOn.map_strict_ball_sandwich
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.map_strict_ball_sandwich
     [SigmaCompactSpace N]
     {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {V : Set N} {times : Set ℝ}
@@ -95,7 +95,7 @@ theorem MetricComparisonOn.map_strict_ball_sandwich
     have he := (cmp.equivalence s hs y (hcompare hy) v).2
     rw [cmp.pullback_eq s y (hcompare hy) (fun _ => v)] at he
     exact he.trans (mul_le_mul_of_nonneg_right hLcomp (CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg (h s) y v))
-  exact U.map_strict_ball_sandwich (h s) (g s) F p (houter.trans hsource)
+  exact DifferentialGeometry.Geometry.Neck.CompactDomain.map_strict_ball_sandwich U (h s) (g s) F p (houter.trans hsource)
     ha hA hL hinner houter hsource hlow hupp hreserve
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

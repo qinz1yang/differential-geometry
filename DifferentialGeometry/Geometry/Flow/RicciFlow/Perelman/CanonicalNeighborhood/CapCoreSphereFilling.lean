@@ -13,8 +13,9 @@ noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [T2Space M]
@@ -26,7 +27,7 @@ theorem CapCore.exists_compact_side_of_sphere_embedding
     ∃ K : Set M, IsCompact K ∧ closure (interior K) = K ∧
       frontier K = range e ∧ K ⊆ interior U := by
   obtain ⟨K, _, hcompact, hreg, hfront, hsubset⟩ :=
-    DifferentialGeometry.Topology.ThreeManifold.CapCore.exists_cap_core_side_of_sphere_embedding cap e he hinside
+    DifferentialGeometry.Geometry.Neck.CapCore.exists_cap_core_side_of_sphere_embedding cap e he hinside
   exact ⟨K, hcompact, hreg, hfront, hsubset⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

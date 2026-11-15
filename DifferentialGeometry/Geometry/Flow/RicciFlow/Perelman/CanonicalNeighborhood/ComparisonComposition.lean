@@ -64,6 +64,9 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric.Comparison
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -151,11 +154,11 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {C : Type*} [TopologicalSpace C] [ChartedSpace H₃ C]
 
 @[simp]
-theorem coe_partialDiffeomorphTransMixed
+theorem _root_.DifferentialGeometry.Geometry.Neck.coe_partialDiffeomorphTransMixed
     (Φ : PartialDiffeomorph I₁ I₂ A B ∞) (Ψ : PartialDiffeomorph I₂ I₃ B C ∞) :
     (partialDiffeomorphTransMixed Φ Ψ : A → C) = fun y => Ψ (Φ y) := rfl
 
-theorem source_partialDiffeomorphTransMixed
+theorem _root_.DifferentialGeometry.Geometry.Neck.source_partialDiffeomorphTransMixed
     (Φ : PartialDiffeomorph I₁ I₂ A B ∞) (Ψ : PartialDiffeomorph I₂ I₃ B C ∞) :
     (partialDiffeomorphTransMixed Φ Ψ).source = Φ.source ∩ (Φ : A → B) ⁻¹' Ψ.source := rfl
 
@@ -169,7 +172,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
   [T2Space P] [SigmaCompactSpace P]
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace P] in
-theorem neck_window_subset {alpha : ℝ} (halpha : 0 < alpha) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.neck_window_subset {alpha : ℝ} (halpha : 0 < alpha) :
     (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹ : Set Cylinder) ⊆
       Set.univ ×ˢ Set.Ioo (-alpha⁻¹) alpha⁻¹ := by
   have hinv : (2 * alpha)⁻¹ ≤ alpha⁻¹ := inv_anti₀ halpha (by linarith)
@@ -225,7 +228,7 @@ def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSpa
         (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy))) hjet)
       (subset_refl _) le_rfl (by linarith)
 
-def SpatialNeck.transport {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
+def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transport {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} {alpha eps K : ℝ} {V : Set P}
     {times' : Set ℝ} {order' : ℕ}
     (nk : SpatialNeck gm alpha p) (hQ : 0 < metricScalarAt g x)

@@ -54,8 +54,9 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -75,21 +76,21 @@ def SpatialNeck.cylindricalChart (nk : SpatialNeck g eps p) :
     scale_pos := nk.Q_pos }
 
 @[simp] theorem SpatialNeck.cylindricalChart_domain (nk : SpatialNeck g eps p) :
-    (nk.cylindricalChart.domain : Set Cylinder) = univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := rfl
+    ((SpatialNeck.cylindricalChart nk).domain : Set Cylinder) = univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := rfl
 
 @[simp] theorem SpatialNeck.cylindricalChart_target (nk : SpatialNeck g eps p) :
-    (nk.cylindricalChart.target : Set M) = nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := rfl
+    ((SpatialNeck.cylindricalChart nk).target : Set M) = nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := rfl
 
 @[simp] theorem SpatialNeck.cylindricalChart_scale (nk : SpatialNeck g eps p) :
-    nk.cylindricalChart.scale = metricScalarAt g p := rfl
+    (SpatialNeck.cylindricalChart nk).scale = metricScalarAt g p := rfl
 
 @[simp] theorem SpatialNeck.cylindricalChart_apply (nk : SpatialNeck g eps p)
-    (z : nk.cylindricalChart.domain) :
-    (nk.cylindricalChart.chart z : M) = nk.map z := rfl
+    (z : (SpatialNeck.cylindricalChart nk).domain) :
+    ((SpatialNeck.cylindricalChart nk).chart z : M) = nk.map z := rfl
 
 @[simp] theorem SpatialNeck.cylindricalChart_symm_apply (nk : SpatialNeck g eps p)
-    (z : nk.cylindricalChart.target) :
-    (nk.cylindricalChart.chart.symm z : Cylinder) = nk.map.symm z := rfl
+    (z : (SpatialNeck.cylindricalChart nk).target) :
+    ((SpatialNeck.cylindricalChart nk).chart.symm z : Cylinder) = nk.map.symm z := rfl
 
 private theorem cylinderReference_zero_eq_round (C : Geometry.Neck.CylinderReference) :
     C.metric 0 = Geometry.Metric.roundCylinderMetric := by
@@ -104,8 +105,8 @@ private theorem cylinderReference_zero_eq_round (C : Geometry.Neck.CylinderRefer
 variable [T2Space M]
 
 theorem SpatialNeck.cylindricalChart_metricCloseOn (nk : SpatialNeck g eps p) :
-    nk.cylindricalChart.metricCloseOn g eps univ := by
-  let C := nk.cylindricalChart
+    (SpatialNeck.cylindricalChart nk).metricCloseOn g eps univ := by
+  let C := (SpatialNeck.cylindricalChart nk)
   let G := Diffeomorph.pullbackMetricCross
     (DifferentialGeometry.scaleMetric C.scale C.scale_pos (g.restrictOpen C.target)) C.chart
   let h := nk.cylinder.metric 0
@@ -140,23 +141,24 @@ theorem SpatialNeck.cylindricalChart_metricCloseOn (nk : SpatialNeck g eps p) :
 
 omit [T2Space M] in
 @[simp] theorem SpatialNeck.cylindricalChart_region_univ (nk : SpatialNeck g eps p) :
-    nk.cylindricalChart.region univ = nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
+    (SpatialNeck.cylindricalChart nk).region univ = nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
   ext x
   constructor
   · rintro ⟨y, ⟨z, _, rfl⟩, rfl⟩
     exact ⟨z.val, z.property, rfl⟩
   · rintro ⟨z, hz, rfl⟩
-    exact ⟨nk.cylindricalChart.chart ⟨z, hz⟩, ⟨⟨z, hz⟩, mem_univ _, rfl⟩, rfl⟩
+    exact ⟨(SpatialNeck.cylindricalChart nk).chart ⟨z, hz⟩, ⟨⟨z, hz⟩, mem_univ _, rfl⟩, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 
 noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.Geometry.Curvature Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {p : M}
@@ -170,16 +172,16 @@ theorem SpatialNeck.exists_sign_axial_gradient_bound_on_preconnected
     (hS₁ : S ⊆ nk₁.map '' (univ ×ˢ Ioo (-eps₁⁻¹) eps₁⁻¹)) :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ x ∈ S,
       Real.sqrt (g.inner x
-        (Geometry.Operator.gradFun g nk₀.cylindricalChart.axial x -
-          σ • Geometry.Operator.gradFun g nk₁.cylindricalChart.axial x)
-        (Geometry.Operator.gradFun g nk₀.cylindricalChart.axial x -
-          σ • Geometry.Operator.gradFun g nk₁.cylindricalChart.axial x)) ≤
+        (Geometry.Operator.gradFun g (SpatialNeck.cylindricalChart nk₀).axial x -
+          σ • Geometry.Operator.gradFun g (SpatialNeck.cylindricalChart nk₁).axial x)
+        (Geometry.Operator.gradFun g (SpatialNeck.cylindricalChart nk₀).axial x -
+          σ • Geometry.Operator.gradFun g (SpatialNeck.cylindricalChart nk₁).axial x)) ≤
         184712 * (eps₀ + eps₁) := by
-  apply nk₀.cylindricalChart.exists_sign_axial_gradient_bound_on_preconnected
-    nk₁.cylindricalChart g isOpen_univ isOpen_univ eps₀ eps₁ hε₀ hε₁
-    nk₀.cylindricalChart_metricCloseOn nk₁.cylindricalChart_metricCloseOn hS
-  · simpa only [nk₀.cylindricalChart_region_univ] using hS₀
-  · simpa only [nk₁.cylindricalChart_region_univ] using hS₁
+  apply (SpatialNeck.cylindricalChart nk₀).exists_sign_axial_gradient_bound_on_preconnected
+    (SpatialNeck.cylindricalChart nk₁) g isOpen_univ isOpen_univ eps₀ eps₁ hε₀ hε₁
+    (SpatialNeck.cylindricalChart_metricCloseOn nk₀) (SpatialNeck.cylindricalChart_metricCloseOn nk₁) hS
+  · simpa only [SpatialNeck.cylindricalChart_region_univ nk₀] using hS₀
+  · simpa only [SpatialNeck.cylindricalChart_region_univ nk₁] using hS₁
 
 theorem SpatialNeck.scalar_ratio_of_common_point {p₀ p₁ : M}
     (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
@@ -187,12 +189,12 @@ theorem SpatialNeck.scalar_ratio_of_common_point {p₀ p₁ : M}
     (hx₀ : x ∈ nk₀.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹))
     (hx₁ : x ∈ nk₁.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) :
     |metricScalarAt g p₀ / metricScalarAt g p₁ - 1| ≤ 17292 * eps := by
-  apply nk₀.cylindricalChart.scale_ratio_of_metricCloseOn nk₁.cylindricalChart g eps hε
-    nk₀.cylindricalChart_metricCloseOn nk₁.cylindricalChart_metricCloseOn x
-  · simpa only [nk₀.cylindricalChart_region_univ] using hx₀
-  · simpa only [nk₁.cylindricalChart_region_univ] using hx₁
+  apply (SpatialNeck.cylindricalChart nk₀).scale_ratio_of_metricCloseOn (SpatialNeck.cylindricalChart nk₁) g eps hε
+    (SpatialNeck.cylindricalChart_metricCloseOn nk₀) (SpatialNeck.cylindricalChart_metricCloseOn nk₁) x
+  · simpa only [SpatialNeck.cylindricalChart_region_univ nk₀] using hx₀
+  · simpa only [SpatialNeck.cylindricalChart_region_univ nk₁] using hx₁
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end
 
@@ -201,8 +203,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -210,23 +213,23 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
 
 theorem SpatialNeck.cylindricalChart_region (nk : SpatialNeck g eps x)
-    (A : Set nk.cylindricalChart.domain) :
-    nk.cylindricalChart.region A = nk.map '' (Subtype.val '' A) := by
+    (A : Set (SpatialNeck.cylindricalChart nk).domain) :
+    (SpatialNeck.cylindricalChart nk).region A = nk.map '' (Subtype.val '' A) := by
   ext y
   constructor
   · rintro ⟨z, ⟨w, hw, rfl⟩, rfl⟩
     exact ⟨w, ⟨w, hw, rfl⟩, rfl⟩
   · rintro ⟨z, ⟨w, hw, rfl⟩, rfl⟩
-    exact ⟨nk.cylindricalChart.chart w, ⟨w, hw, rfl⟩, rfl⟩
+    exact ⟨(SpatialNeck.cylindricalChart nk).chart w, ⟨w, hw, rfl⟩, rfl⟩
 
 variable [T2Space M]
 
 theorem SpatialNeck.abs_scalar_ratio_sub_one_le (nk : SpatialNeck g eps x)
     {y : Cylinder} (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) :
     |metricScalarAt g (nk.map y) / metricScalarAt g x - 1| ≤ 4323 * eps := by
-  apply nk.cylindricalChart.scalar_comparison_of_metricCloseOn g eps
-    (by linarith [nk.eps_small]) nk.cylindricalChart_metricCloseOn
-  rw [nk.cylindricalChart_region]
+  apply (SpatialNeck.cylindricalChart nk).scalar_comparison_of_metricCloseOn g eps
+    (by linarith [nk.eps_small]) (SpatialNeck.cylindricalChart_metricCloseOn nk)
+  rw [SpatialNeck.cylindricalChart_region nk]
   exact ⟨y, ⟨⟨y, hy⟩, mem_univ _, rfl⟩, rfl⟩
 
 theorem SpatialNeck.scalar_bounds_on_image_window (nk : SpatialNeck g eps x)
@@ -234,7 +237,7 @@ theorem SpatialNeck.scalar_bounds_on_image_window (nk : SpatialNeck g eps x)
     (1 - 4323 * eps) * metricScalarAt g x ≤ metricScalarAt g y ∧
       metricScalarAt g y ≤ (1 + 4323 * eps) * metricScalarAt g x := by
   obtain ⟨z, hz, rfl⟩ := hy
-  obtain ⟨hl, hu⟩ := abs_le.mp (nk.abs_scalar_ratio_sub_one_le hz)
+  obtain ⟨hl, hu⟩ := abs_le.mp (SpatialNeck.abs_scalar_ratio_sub_one_le nk hz)
   constructor
   · apply (le_div_iff₀ nk.Q_pos).mp
     linarith
@@ -248,10 +251,10 @@ theorem SpatialNeck.not_mem_image_window_of_ricci_lower_bound
     (hRic : ∀ v : TangentSpace ThreeSpaceModel x, κ * g.inner x v v ≤ ricciTensor g x v v)
     (hκ : 5772 * metricScalarAt g p * eps < κ) :
     x ∉ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
-  rw [← nk.cylindricalChart_region_univ]
-  exact nk.cylindricalChart.not_mem_region_of_ricci_lower_bound g (nk.eps_small.le.trans (by norm_num))
-    nk.cylindricalChart_metricCloseOn hRic hκ
+  rw [← SpatialNeck.cylindricalChart_region_univ nk]
+  exact (SpatialNeck.cylindricalChart nk).not_mem_region_of_ricci_lower_bound g (nk.eps_small.le.trans (by norm_num))
+    (SpatialNeck.cylindricalChart_metricCloseOn nk) hRic hκ
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end

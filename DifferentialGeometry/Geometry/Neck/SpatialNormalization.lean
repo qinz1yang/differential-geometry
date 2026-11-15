@@ -17,8 +17,9 @@ open Set Manifold
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -76,7 +77,7 @@ theorem SpatialNeck.exists_normalizedNeck (nk : SpatialNeck g eps x)
     (hfit : δ⁻¹ + 1 ≤ eps⁻¹) :
     ∃ N : NormalizedNeck g δ k,
       N.center = x ∧ N.sphereMark = nk.center ∧ ∀ z, N.chart z = nk.map z.val := by
-  obtain ⟨V, Φ, hmap, hbound⟩ := nk.exists_neckBuffer_pullback_bound hfit
+  obtain ⟨V, Φ, hmap, hbound⟩ := SpatialNeck.exists_neckBuffer_pullback_bound nk hfit
   have hδ : 0 < δ := nk.eps_pos.trans hepsδ
   let G := DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos
     (Diffeomorph.pullbackMetricCross (g.restrictOpen V) Φ)
@@ -150,7 +151,7 @@ theorem SpatialNeck.exists_normalizedNeck_of_two_mul_le (nk : SpatialNeck g eps 
     ∃ N : NormalizedNeck g (2 * eps) (⌊ε⁻¹⌋₊ + 1),
       N.center = x ∧ N.sphereMark = nk.center ∧ ∀ z, N.chart z = nk.map z.val := by
   have hδ1 : 2 * eps < 1 := by linarith [nk.eps_small]
-  exact nk.exists_normalizedNeck hδ1 (by linarith [nk.eps_pos]) (⌊ε⁻¹⌋₊ + 1)
+  exact SpatialNeck.exists_normalizedNeck nk hδ1 (by linarith [nk.eps_pos]) (⌊ε⁻¹⌋₊ + 1)
     (doubled_precision_order nk hreserve) (doubled_precision_buffer nk)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

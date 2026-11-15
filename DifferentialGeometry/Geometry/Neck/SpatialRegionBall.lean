@@ -15,8 +15,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal Bundle
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -149,7 +150,7 @@ theorem SpatialNeck.image_window_subset_ball
       ((eps⁻¹ + 6) * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt g x)) := by
   rintro y ⟨⟨p, z⟩, hz, rfl⟩
   have habs : |z| < eps⁻¹ := abs_lt.mpr hz.2
-  have hbound := nk.image_slab_subset_closedBall (abs_nonneg z) habs
+  have hbound := SpatialNeck.image_slab_subset_closedBall nk (abs_nonneg z) habs
     ⟨(p, z), ⟨mem_univ _, neg_abs_le z, le_abs_self z⟩, rfl⟩
   change riemannianEDistOf g x (nk.map (p, z)) ≤
     ENNReal.ofReal ((|z| + 6) * Real.sqrt (1 + eps) / Real.sqrt (metricScalarAt g x)) at hbound
@@ -167,7 +168,7 @@ theorem SpatialNeck.central_sphere_subset_closedBall
       riemannianClosedBallOf g x (7 / Real.sqrt (metricScalarAt g x)) := by
   intro z hz
   have hz' : z ∈ nk.map '' (univ ×ˢ Icc (-(0 : ℝ)) 0) := by simpa using hz
-  have hb := nk.image_slab_subset_closedBall le_rfl (inv_pos.mpr nk.eps_pos) hz'
+  have hb := SpatialNeck.image_slab_subset_closedBall nk le_rfl (inv_pos.mpr nk.eps_pos) hz'
   have hnum : ((0 : ℝ) + 6) * Real.sqrt (1 + eps) ≤ 7 := by
     have hh := Real.sq_sqrt (by linarith [nk.eps_pos] : 0 ≤ 1 + eps)
     nlinarith [nk.eps_small, Real.sqrt_nonneg (1 + eps)]
@@ -209,4 +210,4 @@ theorem SpatialNeck.ball_subset_image_slab
   rw [mul_div_cancel₀ _ hQ.ne'] at heq
   simpa only [heq] using hscaled
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

@@ -12,8 +12,10 @@ open Set
 open scoped Manifold ContDiff
 
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -41,7 +43,7 @@ private theorem comparison_constant_le {eps K : ℝ} (heps : 0 ≤ eps)
   rw [Real.sqrt_sq hK]
   linarith
 
-theorem MetricComparisonOn.rmNormSq_le_on_closedBall
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_le_on_closedBall
     (g₀ : SmoothRiemannianMetric ThreeSpaceModel N) (hcomplete : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
     {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
@@ -77,7 +79,7 @@ theorem MetricComparisonOn.rmNormSq_le_on_closedBall
           Real.sqrt ((witnessPullbackMetric F g s).inner y' b b) *
           Real.sqrt ((witnessPullbackMetric F g s).inner y' c c) := by
     intro a b c
-    exact C.riemannOp_norm_le g₀ hcomplete p hR heps heps1 horder hs hy (sq_nonneg K) hKb a b c
+    exact DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.riemannOp_norm_le g₀ hcomplete p hR C heps heps1 horder hs hy (sq_nonneg K) hKb a b c
   have hCop0 : 0 ≤ Cop := mul_nonneg (sq_nonneg _)
     (add_nonneg (witnessRiemannC_nonneg heps heps1) (Real.sqrt_nonneg _))
   have hCople : Cop ≤ 10 + 2 * K := comparison_constant_le heps heps4 hK
@@ -96,6 +98,6 @@ theorem MetricComparisonOn.rmNormSq_le_on_closedBall
   norm_num at hpull hscale ⊢
   nlinarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end

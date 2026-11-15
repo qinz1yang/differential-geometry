@@ -12,7 +12,7 @@ noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -79,4 +79,4 @@ theorem CapCore.exists_cap_core_side_of_sphere_embedding
       refine ⟨CapCore.projective Z pr B' hB' F hBF ?_⟩
       rw [hBo, ← hK]
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Geometry.Neck

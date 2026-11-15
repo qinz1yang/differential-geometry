@@ -12,8 +12,9 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -88,7 +89,7 @@ def SpatialNeck.restrictOpen (nk : SpatialNeck g eps (x : M))
 @[simp]
 theorem SpatialNeck.restrictOpen_map_source (nk : SpatialNeck g eps (x : M))
     (hmap : nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ U) :
-    (nk.restrictOpen hmap).map.source = nk.map.source ∩ nk.map ⁻¹' (U : Set M) := by
+    (SpatialNeck.restrictOpen nk hmap).map.source = nk.map.source ∩ nk.map ⁻¹' (U : Set M) := by
   change (nk.map.trans
     (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U ⟨x⟩).symm).source = _
   rw [PartialDiffeomorph.trans_source]
@@ -99,7 +100,7 @@ theorem SpatialNeck.restrictOpen_map_source (nk : SpatialNeck g eps (x : M))
 theorem SpatialNeck.restrictOpen_map_coe (nk : SpatialNeck g eps (x : M))
     (hmap : nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ U)
     {y : Cylinder} (hy : nk.map y ∈ U) :
-    ((nk.restrictOpen hmap).map y : M) = nk.map y := by
+    ((SpatialNeck.restrictOpen nk hmap).map y : M) = nk.map y := by
   let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeSpaceModel) U ⟨x⟩
   change (((nk.map.trans i.symm) y) : M) = nk.map y
   rw [PartialDiffeomorph.trans_apply]
@@ -110,6 +111,6 @@ theorem SpatialNeck.restrictOpen_map_coe (nk : SpatialNeck g eps (x : M))
 @[simp]
 theorem SpatialNeck.restrictOpen_map_symm (nk : SpatialNeck g eps (x : M))
     (hmap : nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ U) (y : U) :
-    (nk.restrictOpen hmap).map.symm y = nk.map.symm (y : M) := rfl
+    (SpatialNeck.restrictOpen nk hmap).map.symm y = nk.map.symm (y : M) := rfl
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
