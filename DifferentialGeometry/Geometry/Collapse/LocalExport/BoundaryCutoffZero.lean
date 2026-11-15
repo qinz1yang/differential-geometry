@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
+public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
 
 @[expose] public section
 
@@ -26,11 +27,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 
-def circleCountReal : ℝ :=
-  modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
-    modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3)
 
-def circleCount : ℕ := ⌊circleCountReal⌋₊
+def circleCount : ℕ := ⌊slimChartCountBound⌋₊
 
 def cutoffZeroConst : ℝ :=
   10 ^ 4 * ((circleCount : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Slots
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
 
 @[expose] public section
 
@@ -41,8 +42,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
   {Φ : Slots P M F}
 
-def smallBlockFactor : Fin 3 → ℝ :=
-  ![1 / 2, 99 / 100, 99 / 100]
 
 def markerCLM (m : MarkerIdx (M := M) (Bscale := Bscale) (F := F)) :
     BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F)) (Fin P.cusp.count) →L[ℝ] ℝ :=
@@ -161,7 +160,7 @@ structure BoundaryEnhancedPlaneSpecWithComparableRadii
   small_block : ∀ x (hx : x ∈ Φ.stageCloud st)
     (m : MarkerIdx (M := M) (Bscale := Bscale) (F := F)),
     Bscale.rho (markerCentre (M := M) (Bscale := Bscale) (F := F) m) ≤
-      smallBlockFactor st * Bscale.rho (R.planes.ref ⟨x, hx⟩) →
+      DifferentialGeometry.Geometry.Collapse.smallBlockFactor st * Bscale.rho (R.planes.ref ⟨x, hx⟩) →
       R.planes.plane x ≤ LinearMap.ker ((markerBlockCLM (P := P) (M := M) (Bscale := Bscale) (F := F) m :
           BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
             (Fin P.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ)))

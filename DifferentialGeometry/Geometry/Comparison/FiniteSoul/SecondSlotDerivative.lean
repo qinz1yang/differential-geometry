@@ -21,8 +21,6 @@ open DifferentialGeometry.Analysis.Calculus (secondSlotFDeriv)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-def secondSlotDeriv2 (Q : E × E → ℝ) (z : E × E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  fderiv ℝ (fun b => fderiv ℝ (fun b' => Q (z.1, b')) b) z.2
 
 theorem contDiffAt_secondSlotDeriv {Q : E × E → ℝ} {z : E × E} (hQ : ContDiffAt ℝ 2 Q z) :
     ContDiffAt ℝ 1 (secondSlotFDeriv Q) z := by
@@ -39,7 +37,7 @@ theorem continuousAt_secondSlotDeriv {Q : E × E → ℝ} {z : E × E} (hQ : Con
 
 theorem continuousAt_secondSlotDeriv2 {Q : E × E → ℝ} {U : Set (E × E)} (hU : IsOpen U)
     (hQ : ContDiffOn ℝ 2 Q U) {z : E × E} (hz : z ∈ U) :
-    ContinuousAt (secondSlotDeriv2 Q) z := by
+    ContinuousAt (DifferentialGeometry.Analysis.Calculus.secondSlotFDerivFDeriv Q) z := by
   have hQz : ContDiffAt ℝ 2 Q z := hQ.contDiffAt (hU.mem_nhds hz)
   have hm : ContDiffAt ℝ 1 (fun p : (E × E) × E => (p.1.1, p.2)) (z, z.2) :=
     (contDiff_fst.comp contDiff_fst).prodMk contDiff_snd |>.contDiffAt
@@ -63,11 +61,10 @@ theorem hasDerivAt_secondSlotDeriv_comp {Q : E × E → ℝ} {a : E} {Z : ℝ �
     {t : ℝ} (hQ : ContDiffAt ℝ 2 Q (a, (Z t).1)) (hZ : HasDerivAt Z Z' t)
     (hZ1 : Z'.1 = (Z t).2) :
     HasDerivAt (fun s => secondSlotFDeriv Q (a, (Z s).1) (Z s).2)
-      (secondSlotDeriv2 Q (a, (Z t).1) (Z t).2 (Z t).2 +
+      (DifferentialGeometry.Analysis.Calculus.secondSlotFDerivFDeriv Q (a, (Z t).1) (Z t).2 (Z t).2 +
         secondSlotFDeriv Q (a, (Z t).1) Z'.2) t := by
   have h := DifferentialGeometry.Analysis.Calculus.hasDerivAt_secondSlotFDeriv_comp
     (Q := Q) (a := a) (Z := Z) (Z' := Z') (t := t) hQ hZ hZ1
-  simpa only [secondSlotDeriv2, secondSlotFDeriv,
-    DifferentialGeometry.Analysis.Calculus.secondSlotFDerivFDeriv] using h
+  simpa only [DifferentialGeometry.Analysis.Calculus.secondSlotFDerivFDeriv, secondSlotFDeriv] using h
 
 end DifferentialGeometry.Geometry.FiniteSoul

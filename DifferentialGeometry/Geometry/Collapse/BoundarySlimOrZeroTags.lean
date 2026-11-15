@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
+public import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloud
 
 @[expose] public section
 
@@ -44,18 +45,14 @@ def inSlimOrZeroBlock : BlockTag L Z → Bool
 def slimOrZeroTags : Finset (BlockTag L Z) :=
   Finset.univ.filter fun t => inSlimOrZeroBlock L Z t = true
 
-open Classical in
-def blockProjection (t : Finset (BlockTag L Z)) (p : X) :
-    BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
-  blockRestrict t (globalBlockMap L Z p)
 
 theorem blockProjection_apply_of_mem {t : Finset (BlockTag L Z)} {a : BlockTag L Z}
-    (ha : a ∈ t) (p : X) : blockProjection L Z t p a = globalBlockMap L Z p a := by
-  simp only [blockProjection, blockRestrict_apply, ha, ite_true]
+    (ha : a ∈ t) (p : X) : DifferentialGeometry.Geometry.Collapse.projectedGlobalMap L Z t p a = globalBlockMap L Z p a := by
+  simp only [DifferentialGeometry.Geometry.Collapse.projectedGlobalMap, blockRestrict_apply, ha, ite_true]
 
 theorem cgpProjMap_apply_of_notMem {t : Finset (BlockTag L Z)} {a : BlockTag L Z}
-    (ha : a ∉ t) (p : X) : blockProjection L Z t p a = 0 := by
-  simp only [blockProjection, blockRestrict_apply, ha, ite_false]
+    (ha : a ∉ t) (p : X) : DifferentialGeometry.Geometry.Collapse.projectedGlobalMap L Z t p a = 0 := by
+  simp only [DifferentialGeometry.Geometry.Collapse.projectedGlobalMap, blockRestrict_apply, ha, ite_false]
 
 theorem slimTag_mem_slimOrZeroTags (j : L.slim.finite_centres.toFinset) :
     (.inr (.inl j) : BlockTag L Z) ∈ slimOrZeroTags L Z := by

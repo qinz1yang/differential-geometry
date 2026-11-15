@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGlobalDerivativeBound
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -26,17 +27,15 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-def boundaryProfileBound : ℝ :=
-  Classical.choose exists_boundaryBlock_derivative_bounds
 
 def boundaryDerivBound : ℝ :=
-  1000 * ((supportCountBound : ℝ) + 2) * cgpProfileBound ^ 2 + 2 * boundaryProfileBound
+  1000 * ((supportCountBound : ℝ) + 2) * cgpProfileBound ^ 2 + 2 * DifferentialGeometry.Geometry.Collapse.bmConst
 
-theorem one_le_boundaryProfileBound : 1 ≤ boundaryProfileBound :=
+theorem one_le_boundaryProfileBound : 1 ≤ DifferentialGeometry.Geometry.Collapse.bmConst :=
   (Classical.choose_spec exists_boundaryBlock_derivative_bounds).1
 
 theorem norm_fderiv_boundaryBlock_le (t : ℝ) :
-    ‖fderiv ℝ boundaryBlock t‖ ≤ boundaryProfileBound :=
+    ‖fderiv ℝ boundaryBlock t‖ ≤ DifferentialGeometry.Geometry.Collapse.bmConst :=
   (Classical.choose_spec exists_boundaryBlock_derivative_bounds).2.1 t
 
 section Generic
@@ -453,7 +452,7 @@ theorem norm_mvfderiv_boundaryOriginalMap_le
     ‖mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
       boundaryDerivBound * Real.sqrt (g.inner p v v) := by
   have hν := Real.sqrt_nonneg (g.inner p v v)
-  have hP0 : 0 ≤ boundaryProfileBound := by
+  have hP0 : 0 ≤ DifferentialGeometry.Geometry.Collapse.bmConst := by
     linarith only [one_le_boundaryProfileBound]
   have hint := S.norm_mvfderiv_interiorMapW_le hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hΔ1 hLΛ hLmax
     he40 hT hσs hσc hγc hεr p v

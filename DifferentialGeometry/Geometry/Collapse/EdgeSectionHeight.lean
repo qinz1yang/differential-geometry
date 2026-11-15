@@ -22,9 +22,6 @@ section Endpoint
 
 variable {N : Type*} [MetricSpace N] {W : Type*} [MetricSpace W]
 
-def edgeEndpointHeight {S : Type*} (Q : S → WithLp 2 (ℝ × ℝ)) (j : N → S)
-    (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) (w : W) : ℝ :=
-  (Q (j (Φ.symm (WithLp.toLp 2 ((0 : ℝ), w))))).snd
 
 theorem eventually_edgeSectionHeight_approximate_isometry {M : ℕ → Type*} [∀ i, MetricSpace (M i)]
     (j : ∀ i, N → M i) (q : N)
@@ -43,13 +40,13 @@ theorem eventually_edgeSectionHeight_approximate_isometry {M : ℕ → Type*} [�
     (hcoord : TendstoUniformlyOn (fun i x => (Q i (j i x)).fst)
       (fun x => (Φ x).fst) atTop (closedBall q (100 * Δ))) :
     ∀ᶠ i in atTop,
-      edgeEndpointHeight (Q i) (j i) Φ z₀ = 0 ∧
-      (∀ w ∈ closedBall z₀ (10 * Δ), 0 ≤ edgeEndpointHeight (Q i) (j i) Φ w) ∧
+      DifferentialGeometry.Geometry.Metric.endpointHeight (Q i) (j i) Φ z₀ = 0 ∧
+      (∀ w ∈ closedBall z₀ (10 * Δ), 0 ≤ DifferentialGeometry.Geometry.Metric.endpointHeight (Q i) (j i) Φ w) ∧
       (∀ w ∈ closedBall z₀ (10 * Δ), ∀ w' ∈ closedBall z₀ (10 * Δ),
-        |dist (edgeEndpointHeight (Q i) (j i) Φ w) (edgeEndpointHeight (Q i) (j i) Φ w') -
+        |dist (DifferentialGeometry.Geometry.Metric.endpointHeight (Q i) (j i) Φ w) (DifferentialGeometry.Geometry.Metric.endpointHeight (Q i) (j i) Φ w') -
           dist w w'| ≤ 2 * τ * Δ) ∧
       ∀ s ∈ Icc (0 : ℝ) (10 * Δ), ∃ w ∈ closedBall z₀ (10 * Δ),
-        |edgeEndpointHeight (Q i) (j i) Φ w - s| ≤ 13 * τ * Δ := by
+        |DifferentialGeometry.Geometry.Metric.endpointHeight (Q i) (j i) Φ w - s| ≤ 13 * τ * Δ := by
   exact DifferentialGeometry.Geometry.Metric.eventually_endpoint_model_of_metric_approximation
     j q hdist hcov Φ hΦq hΔ hτ hτ1 Q hQp hQdist hheight hdense hcoord
 

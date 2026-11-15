@@ -6,6 +6,7 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 @[expose] public section
 
@@ -18,36 +19,26 @@ open scoped Manifold ContDiff Topology BigOperators EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
-def spherePlaneHeightCoordinates : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] ℂ × ℝ :=
-  LinearEquiv.toContinuousLinearEquiv
-    { toFun := fun x => (⟨x 0, x 1⟩, x 2)
-      invFun := fun z => !₂[z.1.re, z.1.im, z.2]
-      map_add' := fun x y => by
-        refine Prod.ext (Complex.ext ?_ ?_) ?_ <;> simp
-      map_smul' := fun c x => by
-        refine Prod.ext (Complex.ext ?_ ?_) ?_ <;> simp
-      left_inv := fun x => by ext i; fin_cases i <;> simp
-      right_inv := fun z => by ext <;> simp }
 
 theorem spherePlaneHeightCoordinates_norm_sq (x : EuclideanSpace ℝ (Fin 3)) :
-    ‖x‖ ^ 2 = ‖(spherePlaneHeightCoordinates x).1‖ ^ 2 + (spherePlaneHeightCoordinates x).2 ^ 2 := by
+    ‖x‖ ^ 2 = ‖(DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords x).1‖ ^ 2 + (DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords x).2 ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three, Complex.sq_norm]
-  have he : spherePlaneHeightCoordinates x = (⟨x 0, x 1⟩, x 2) := rfl
+  have he : DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords x = (⟨x 0, x 1⟩, x 2) := rfl
   rw [he, Complex.normSq_apply]
   simp only [Real.norm_eq_abs, sq_abs]
   ring
 
 def sphereOfPlaneHeight (z : ℂ) (h : ℝ) (he : ‖z‖ ^ 2 + h ^ 2 = 1) : SphereTwo :=
-  ⟨spherePlaneHeightCoordinates.symm (z, h), by
+  ⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.symm (z, h), by
     rw [mem_sphere_zero_iff_norm]
-    have hs : ‖spherePlaneHeightCoordinates.symm (z, h)‖ ^ 2 = 1 := by
+    have hs : ‖DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.symm (z, h)‖ ^ 2 = 1 := by
       rw [spherePlaneHeightCoordinates_norm_sq, ContinuousLinearEquiv.apply_symm_apply]
       exact he
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp hs⟩
 
-def spherePlane (x : SphereTwo) : ℂ := (spherePlaneHeightCoordinates x.val).1
+def spherePlane (x : SphereTwo) : ℂ := (DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords x.val).1
 
-def sphereHeight (x : SphereTwo) : ℝ := (spherePlaneHeightCoordinates x.val).2
+def sphereHeight (x : SphereTwo) : ℝ := (DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords x.val).2
 
 theorem sphere_coordinates (x : SphereTwo) :
     ‖spherePlane x‖ ^ 2 + sphereHeight x ^ 2 = 1 := by
@@ -57,16 +48,16 @@ theorem sphere_coordinates (x : SphereTwo) :
 theorem sphere_ext {x y : SphereTwo} (hz : spherePlane x = spherePlane y)
     (hh : sphereHeight x = sphereHeight y) : x = y := by
   apply Subtype.ext
-  apply spherePlaneHeightCoordinates.injective
+  apply DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.injective
   exact Prod.ext hz hh
 
 theorem spherePlane_ofPlaneHeight (z : ℂ) (h : ℝ) (he : ‖z‖ ^ 2 + h ^ 2 = 1) :
     spherePlane (sphereOfPlaneHeight z h he) = z :=
-  congrArg Prod.fst (spherePlaneHeightCoordinates.apply_symm_apply (z, h))
+  congrArg Prod.fst (DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.apply_symm_apply (z, h))
 
 theorem sphereHeight_ofPlaneHeight (z : ℂ) (h : ℝ) (he : ‖z‖ ^ 2 + h ^ 2 = 1) :
     sphereHeight (sphereOfPlaneHeight z h he) = h :=
-  congrArg Prod.snd (spherePlaneHeightCoordinates.apply_symm_apply (z, h))
+  congrArg Prod.snd (DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.apply_symm_apply (z, h))
 
 theorem sphereHeight_bounds (x : SphereTwo) :
     -1 ≤ sphereHeight x ∧ sphereHeight x ≤ 1 := by
@@ -76,12 +67,12 @@ theorem sphereHeight_bounds (x : SphereTwo) :
 
 theorem spherePlane_smooth : ContMDiff (𝓡 2) 𝓘(ℝ, ℂ) ∞ spherePlane := by
   let c := (ContinuousLinearMap.fst ℝ ℂ ℝ).comp
-    spherePlaneHeightCoordinates.toContinuousLinearMap
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.toContinuousLinearMap
   exact c.contDiff.contMDiff.comp contMDiff_coe_sphere
 
 theorem sphereHeight_smooth : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ sphereHeight := by
   let c := (ContinuousLinearMap.snd ℝ ℂ ℝ).comp
-    spherePlaneHeightCoordinates.toContinuousLinearMap
+    DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.toContinuousLinearMap
   exact c.contDiff.contMDiff.comp contMDiff_coe_sphere
 
 def sphereEquatorRadius (s : ℝ) : ℝ := √(1 - seamClamp s ^ 2)
@@ -190,7 +181,7 @@ def sphereEquatorCoordinates :
       apply hs.congr
       intro y hy
       exact seamClamp_of_mem hy.1.le hy.2.le
-    exact spherePlaneHeightCoordinates.symm.contDiff.contMDiff.comp_contMDiffOn
+    exact DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube.splitCoords.symm.contDiff.contMDiff.comp_contMDiffOn
       (hp.prodMk_space hh)
   contMDiffOn_invFun :=
     (contMDiffOn_unitOf.comp spherePlane_smooth.contMDiffOn (fun x hx => hx)).prodMk

@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfa
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreExistence
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedCoreOfCompactModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedCoreOfSublevel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
 
 @[expose] public section
 
@@ -43,8 +44,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Bscale : BoundaryScale W g w Λ}
   {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
 
-def boundaryStageDomain (Δ : ℝ) : Fin 3 → ℝ :=
-  ![10, 20 * Δ, 950000 * Δ]
 
 def scaleMarker
     (M : BoundaryCompletion W g)
@@ -447,7 +446,7 @@ def boundaryList
     (P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN))
     (Bscale : BoundaryScale W g w Λ) {Δ : ℝ}
     (st : Fin 3) (a : W.pieceInterior ⊤) : Set (Fin P.cusp.count) :=
-  P.toBoundaryCollar.boundarySupportList a.val (boundaryStageDomain Δ st * Bscale.rho a)
+  P.toBoundaryCollar.boundarySupportList a.val (DifferentialGeometry.Geometry.Collapse.boundaryStageDomain Δ st * Bscale.rho a)
 
 def zeroRadial
     (M : BoundaryCompletion W g)

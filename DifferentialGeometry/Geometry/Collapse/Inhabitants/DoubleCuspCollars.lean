@@ -226,12 +226,10 @@ theorem doubleCuspCollar_inner (a : ℝ) (ha : 0 < a) (i : Fin 2) {p : CuspHalfS
       (a ^ 2 * standardCuspTorusMetric.inner p.1 v.1 w.1)
   split_ifs <;> ring
 
-def doubleCuspBoundary (i : Fin 2) : Set (productSet.{u} 2) :=
-  torusMonodromyEnd.{u} (if i = 0 then 0 else 1)
 
 theorem doubleCuspCollar_boundary_image (i : Fin 2) :
     Set.range (fun t : Topology.Torus => doubleCuspCollar.{u} i (t, halfZero)) =
-      doubleCuspBoundary.{u} i := by
+      cuspTruncationBoundaryComponent.{u} i := by
   have hz : doubleCuspInterval i halfZero = (if i = 0 then 0 else 1) := by
     apply Subtype.ext
     rw [doubleCuspInterval_val i (by change (0 : ℝ) < 100; norm_num)]
@@ -334,7 +332,7 @@ theorem doubleCuspMetricError_iterated_zero (a : ℝ) (ha : 0 < a) (i : Fin 2)
 
 def doubleCuspEmbedding (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
     CuspEmbedding annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K 0
-      (doubleCuspBoundary.{u} i) where
+      (cuspTruncationBoundaryComponent.{u} i) where
   cusp := doubleCuspReference a ha
   toFun := doubleCuspCollar.{u} i
   contMDiffOn := (doubleCuspCollar_smooth.{u} i).of_le (by simp)
@@ -354,19 +352,19 @@ theorem doubleCuspEmbedding_apply (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2)
     (p : CuspHalfSpace) : (doubleCuspEmbedding.{u} a ha K i).toFun p =
       torusMonodromyPolarDiffeomorph.{u}.symm (p.1, doubleCuspInterval i p.2) := rfl
 
-theorem doubleCuspBoundary_connected (i : Fin 2) : IsConnected (doubleCuspBoundary.{u} i) := by
+theorem doubleCuspBoundary_connected (i : Fin 2) : IsConnected (cuspTruncationBoundaryComponent.{u} i) := by
   apply isConnected_iff_connectedSpace.mpr
   exact (torusMonodromyEndParam.{u} (if i = 0 then 0 else 1)).connectedSpace_iff.mp
     inferInstance
 
-theorem doubleCuspBoundary_closed (i : Fin 2) : IsClosed (doubleCuspBoundary.{u} i) := by
+theorem doubleCuspBoundary_closed (i : Fin 2) : IsClosed (cuspTruncationBoundaryComponent.{u} i) := by
   change IsClosed {x : productSet.{u} 2 |
     (torusMonodromyPolarDiffeomorph x).2 = if i = 0 then 0 else 1}
   exact isClosed_eq (continuous_snd.comp torusMonodromyPolarDiffeomorph.continuous)
     continuous_const
 
 theorem doubleCuspBoundary_disjoint : Pairwise
-    (fun i j : Fin 2 => Disjoint (doubleCuspBoundary.{u} i) (doubleCuspBoundary.{u} j)) := by
+    (fun i j : Fin 2 => Disjoint (cuspTruncationBoundaryComponent.{u} i) (cuspTruncationBoundaryComponent.{u} j)) := by
   intro i j hij
   apply Set.disjoint_left.mpr
   intro x hx hy
@@ -383,7 +381,7 @@ theorem doubleCuspBoundary_disjoint : Pairwise
   · exact hij rfl
 
 theorem doubleCuspBoundary_cover :
-    ⋃ i, doubleCuspBoundary.{u} i = (𝓡∂ 3).boundary (productSet.{u} 2) :=
+    ⋃ i, cuspTruncationBoundaryComponent.{u} i = (𝓡∂ 3).boundary (productSet.{u} 2) :=
   cuspTruncationBoundaryComponent_cover.{u}
 
 end DifferentialGeometry.Geometry.Collapse

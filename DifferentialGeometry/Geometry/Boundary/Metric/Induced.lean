@@ -20,6 +20,7 @@ public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 public import DifferentialGeometry.Geometry.Bundle.TangentSpace
 public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
 public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
 
 @[expose] public section
 
@@ -300,15 +301,11 @@ lemma dincl_injective (x : BoundaryManifold I M) :
       BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
     exact (IsEmpty.false x).elim
 
-noncomputable def ambientMetricInnerModel
-    (g : SmoothRiemannianMetric I M) (x : M) : E →L[ℝ] E →L[ℝ] ℝ :=
-  let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
-  e.arrowCongr (e.arrowCongr (ContinuousLinearEquiv.refl ℝ ℝ)) (g.inner x)
 
 omit [FiniteDimensional ℝ E] hI in
 @[simp] private lemma ambientMetricInnerModel_apply
     (g : SmoothRiemannianMetric I M) (x : M) (v w : E) :
-    ambientMetricInnerModel g x v w =
+    DifferentialGeometry.TensorMetric.modelInnerAt g x v w =
       g.inner x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm w) := by
@@ -317,7 +314,7 @@ omit [FiniteDimensional ℝ E] hI in
 noncomputable def inducedMetricInnerModel
     (g : SmoothRiemannianMetric I M) (x : BoundaryManifold I M) :
     hI.boundaryE →L[ℝ] hI.boundaryE →L[ℝ] ℝ :=
-  (ambientMetricInnerModel g (x : M)).bilinearComp
+  (DifferentialGeometry.TensorMetric.modelInnerAt g (x : M)).bilinearComp
     (boundaryInclusionModelMfderiv x) (boundaryInclusionModelMfderiv x)
 
 omit [FiniteDimensional ℝ E] in

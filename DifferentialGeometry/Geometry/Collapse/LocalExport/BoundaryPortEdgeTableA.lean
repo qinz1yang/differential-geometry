@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeClauses
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTransport
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimTable
 
 @[expose] public section
 
@@ -30,22 +31,13 @@ section GenericAxis
 
 variable {τ : Type*} [Fintype τ]
 
-def blockAxisCLM (t : τ) : BlockSpace (fun _ : τ => ℝ²) →L[ℝ] ℝ :=
-  LinearMap.mkContinuous
-    { toFun := fun z => (z t).fst 0
-      map_add' := fun z w => by simp
-      map_smul' := fun r z => by simp } 1 (fun z => by
-        rw [one_mul]
-        calc ‖(z t).fst 0‖ ≤ ‖(z t).fst‖ := PiLp.norm_apply_le _ 0
-          _ ≤ ‖z t‖ := WithLp.norm_fst_le _ _
-          _ ≤ ‖z‖ := PiLp.norm_apply_le _ _)
 
 theorem blockAxisCLM_apply (t : τ) (z : BlockSpace (fun _ : τ => ℝ²)) :
-    blockAxisCLM t z = (z t).fst 0 :=
+    DifferentialGeometry.Geometry.Collapse.blockAxisCLM_BPS t z = (z t).fst 0 :=
   rfl
 
 theorem norm_blockAxisCLM_apply_le (t : τ) (z : BlockSpace (fun _ : τ => ℝ²)) :
-    ‖blockAxisCLM t z‖ ≤ ‖z‖ := by
+    ‖DifferentialGeometry.Geometry.Collapse.blockAxisCLM_BPS t z‖ ≤ ‖z‖ := by
   rw [blockAxisCLM_apply]
   calc ‖(z t).fst 0‖ ≤ ‖(z t).fst‖ := PiLp.norm_apply_le _ 0
     _ ≤ ‖z t‖ := WithLp.norm_fst_le _ _
@@ -109,14 +101,14 @@ def edgeStageOwn (a : W.pieceInterior ⊤) : BlockSpace (fun _ : S.IntTag => ℝ
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if h : a ∈ S.family.edgeB.centres then
-    blockAxisCLM (.inr (.inr (.inl ⟨a, (Set.Finite.mem_toFinset _).mpr h⟩))) else 0
+    DifferentialGeometry.Geometry.Collapse.blockAxisCLM_BPS (.inr (.inr (.inl ⟨a, (Set.Finite.mem_toFinset _).mpr h⟩))) else 0
 
 theorem edgeStageOwn_of_mem {a : W.pieceInterior ⊤}
     (ha : a ∈ (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       S.family.edgeB.centres)) :
     S.edgeStageOwn a =
-      blockAxisCLM (.inr (.inr (.inl ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩))) := by
+      DifferentialGeometry.Geometry.Collapse.blockAxisCLM_BPS (.inr (.inr (.inl ⟨a, (Set.Finite.mem_toFinset _).mpr ha⟩))) := by
   unfold edgeStageOwn
   rw [dite_eq_left ha]
 

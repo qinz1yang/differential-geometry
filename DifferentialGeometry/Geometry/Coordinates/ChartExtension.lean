@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureCom
 public import DifferentialGeometry.Geometry.Coordinates.Chart.Extension
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 public import Mathlib.Topology.UniformSpace.Uniformizable
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
 
 @[expose] public section
 
@@ -25,12 +26,6 @@ namespace Analysis
 namespace Sobolev
 namespace Chart
 
-def chartSmoothExt (α : M) (f : M → ℝ) : EuclN → ℝ := by
-  classical
-  exact fun y =>
-    if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
-      f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-    else 0
 
 end Chart
 end Sobolev
@@ -109,7 +104,7 @@ private lemma chartSmoothExt_eq_zero_off_image_tsupport
     (α : M) {f : M → ℝ} {y : EuclN}
     (hy_off : y ∉ (toEuclidean (E := E)) ''
       ((extChartAt I α) '' (tsupport f))) :
-    chartSmoothExt (I := I) (M := M) α f y = 0 := by
+    smoothExtensionScalar (I := I) (M := M) α f y = 0 := by
   classical
   change (if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
       f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
@@ -130,7 +125,7 @@ theorem chartSmoothExt_hasCompactSupport_of_isCompact_tsupport
     (α : M) {f : M → ℝ}
     (hs : tsupport f ⊆ (chartAt H α).source)
     (hc : IsCompact (tsupport f)) :
-    HasCompactSupport (chartSmoothExt (I := I) (M := M) α f) := by
+    HasCompactSupport (smoothExtensionScalar (I := I) (M := M) α f) := by
   classical
   let K : Set EuclN :=
     (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f))
@@ -152,7 +147,7 @@ theorem chartSmoothExt_hasCompactSupport_of_isCompact_tsupport
 omit [IsManifold I ∞ M] in
 theorem chartSmoothExt_eventuallyEq_formula
     (α : M) (f : M → ℝ) :
-    chartSmoothExt (I := I) (M := M) α f =ᵐ[volume.restrict
+    smoothExtensionScalar (I := I) (M := M) α f =ᵐ[volume.restrict
       (chartTargetEuclid (I := I) (M := M) α)]
       (fun y => f ((extChartAt I α).symm
         ((toEuclidean (E := E)).symm y))) := by
@@ -172,9 +167,9 @@ theorem chartSmoothExt_contDiff_hasCompactSupport_of_tsupport_subset
     (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ) ∞ f)
     (hs : tsupport f ⊆ (chartAt H α).source)
     (hc : IsCompact (tsupport f)) :
-    ContDiff ℝ ∞ (chartSmoothExt (I := I) (M := M) α f) ∧
-      HasCompactSupport (chartSmoothExt (I := I) (M := M) α f) ∧
-      chartSmoothExt (I := I) (M := M) α f =ᵐ[volume.restrict
+    ContDiff ℝ ∞ (smoothExtensionScalar (I := I) (M := M) α f) ∧
+      HasCompactSupport (smoothExtensionScalar (I := I) (M := M) α f) ∧
+      smoothExtensionScalar (I := I) (M := M) α f =ᵐ[volume.restrict
         (chartTargetEuclid (I := I) (M := M) α)]
         (fun y => f ((extChartAt I α).symm
           ((toEuclidean (E := E)).symm y))) := by
@@ -186,7 +181,7 @@ theorem chartSmoothExt_contDiff_hasCompactSupport_of_tsupport_subset
     Geometry.exists_contDiff_compactSupport_chartExtension
       (I := I) (M := M) (G := EuclN) (e := euclideanChart (I := I) α)
       (euclideanChart_contMDiffOn_symm (I := I) (M := M) α) hf hc hs_ext
-  have h_eq : chartSmoothExt (I := I) (M := M) α f = F := by
+  have h_eq : smoothExtensionScalar (I := I) (M := M) α f = F := by
     funext y
     by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
     · have hyt : y ∈ (euclideanChart (I := I) α).target := by

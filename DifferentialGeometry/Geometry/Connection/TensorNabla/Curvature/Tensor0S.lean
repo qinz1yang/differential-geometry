@@ -26,10 +26,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
 
-abbrev TensorSmooth (t : ℕ) (A : Π b : M, Tensor0SSpace t I b) : Prop :=
-  ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel t ℝ E)) ∞
-    (fun b => TotalSpace.mk' (Tensor0SModel t ℝ E)
-      (E := fun z : M => Tensor0SSpace t I z) b (A b))
 
 omit [CompleteSpace E] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -48,7 +44,7 @@ omit [BoundarylessManifold I M] in
 theorem riemannSec_tensor0SCov_zero_eq_zero
     (g : SmoothRiemannianMetric I M)
     (X W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace 0 I b) (hA : TensorSmooth (I := I) 0 A) (x : M) :
+    (A : Π b : M, Tensor0SSpace 0 I b) (hA : tensorPowerSmooth (I := I) 0 A) (x : M) :
     riemannSec (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g))
       (fun b => X b) (fun b => W b) A x = 0 := by
   classical
@@ -139,7 +135,7 @@ omit [BoundarylessManifold I M] in
 lemma tensor0S_curry_riemannSec_tensor0SCov_succ_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : TensorSmooth (I := I) (s + 1) A) (x : M) :
+    (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : tensorPowerSmooth (I := I) (s + 1) A) (x : M) :
     tensor0SCurry (I := I) (M := M) s x
         (riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
           (fun b => X b) (fun b => W b) A x) =
@@ -187,7 +183,7 @@ omit [BoundarylessManifold I M] in
 theorem riemannSec_tensor0SCov_succ_consEval
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : TensorSmooth (I := I) (s + 1) A)
+    (A : Π b : M, Tensor0SSpace (s + 1) I b) (hA : tensorPowerSmooth (I := I) (s + 1) A)
     (x : M) (u₀ : TangentSpace I x) (u' : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
         (riemannSec (tensor0SCovariantDerivative I M (s + 1) (leviCivitaConnection (I := I) g))
@@ -209,7 +205,7 @@ omit [BoundarylessManifold I M] in
 theorem riemannSec_tensor0SCov_apply_eval
     (g : SmoothRiemannianMetric I M) (t : ℕ)
     (X W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    ∀ (A : Π b : M, Tensor0SSpace t I b), TensorSmooth (I := I) t A →
+    ∀ (A : Π b : M, Tensor0SSpace t I b), tensorPowerSmooth (I := I) t A →
       ∀ (x : M) (u : Fin t → TangentSpace I x),
       Tensor0SSpace.eval
           (riemannSec (tensor0SCovariantDerivative I M t (leviCivitaConnection (I := I) g))

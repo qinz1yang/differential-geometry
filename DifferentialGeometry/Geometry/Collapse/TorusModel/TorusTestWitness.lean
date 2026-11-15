@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.LatticeTorusPlaneChart
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusGeodesic
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+public import DifferentialGeometry.Geometry.Thurston.Descent
 
 @[expose] public section
 
@@ -27,15 +28,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
-def torusFirstAxisUnitVector : E3 := EuclideanSpace.single 0 1
 
-theorem norm_torusFirstAxisUnitVector : ‖torusFirstAxisUnitVector‖ = 1 := by
-  simp [torusFirstAxisUnitVector]
+theorem norm_torusFirstAxisUnitVector : ‖DifferentialGeometry.Geometry.kleinAxis‖ = 1 := by
+  simp [DifferentialGeometry.Geometry.kleinAxis]
 
-theorem norm_planeL_torusFirstAxisUnitVector : ‖planeL torusFirstAxisUnitVector‖ = 1 := by
-  have h : planeL torusFirstAxisUnitVector = EuclideanSpace.single 0 1 := by
+theorem norm_planeL_torusFirstAxisUnitVector : ‖planeL DifferentialGeometry.Geometry.kleinAxis‖ = 1 := by
+  have h : planeL DifferentialGeometry.Geometry.kleinAxis = EuclideanSpace.single 0 1 := by
     ext i
-    fin_cases i <;> simp [torusFirstAxisUnitVector]
+    fin_cases i <;> simp [DifferentialGeometry.Geometry.kleinAxis]
   rw [h]
   simp
 
@@ -46,12 +46,12 @@ variable (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {R : ℝ} (hR : 0 
 include hR in
 theorem torPi_line_dist (xt : E3) {D : ℝ} (hD : 0 ≤ D)
     (hDL : D * R ≤ planePeriod Λ / 2) :
-    dist (DifferentialGeometry.FlatTorus.torPi Λ xt) (DifferentialGeometry.FlatTorus.torPi Λ (xt + D • (R • torusFirstAxisUnitVector))) = D * R := by
+    dist (DifferentialGeometry.FlatTorus.torPi Λ xt) (DifferentialGeometry.FlatTorus.torPi Λ (xt + D • (R • DifferentialGeometry.Geometry.kleinAxis))) = D * R := by
   have hDR : 0 ≤ D * R := mul_nonneg hD hR.le
-  have hn : ‖xt - (xt + D • (R • torusFirstAxisUnitVector))‖ = D * R := by
+  have hn : ‖xt - (xt + D • (R • DifferentialGeometry.Geometry.kleinAxis))‖ = D * R := by
     rw [sub_add_cancel_left, norm_neg, norm_smul, norm_smul, norm_torusFirstAxisUnitVector, Real.norm_of_nonneg hD,
       Real.norm_of_nonneg hR.le, mul_one]
-  have hp : ‖planeL (xt - (xt + D • (R • torusFirstAxisUnitVector)))‖ = D * R := by
+  have hp : ‖planeL (xt - (xt + D • (R • DifferentialGeometry.Geometry.kleinAxis)))‖ = D * R := by
     rw [sub_add_cancel_left, map_neg, norm_neg, map_smul, map_smul, norm_smul, norm_smul,
       norm_planeL_torusFirstAxisUnitVector, Real.norm_of_nonneg hD, Real.norm_of_nonneg hR.le, mul_one]
   refine le_antisymm ?_ ?_
@@ -152,27 +152,27 @@ theorem torTest_witness (j : DifferentialGeometry.FlatTorus.Tor Λ) (hLp : 404 *
         intrinsicGeodesic gR hnR x w (dist x z) = z := by
   intro hMc gR hnR
   obtain ⟨xt, hxj⟩ := DifferentialGeometry.FlatTorus.torPi_surjective Λ j
-  have hgeo := torIntrinsic_line Λ hR xt (R • torusFirstAxisUnitVector)
+  have hgeo := torIntrinsic_line Λ hR xt (R • DifferentialGeometry.Geometry.kleinAxis)
   have hd := torPi_line_dist Λ hR xt (D := 202) (by norm_num) (by linarith only [hLp])
-  have hv : ‖R • torusFirstAxisUnitVector‖ = R := by
+  have hv : ‖R • DifferentialGeometry.Geometry.kleinAxis‖ = R := by
     rw [norm_smul, norm_torusFirstAxisUnitVector, Real.norm_of_nonneg hR.le, mul_one]
   have hinner : gR.inner (DifferentialGeometry.FlatTorus.torPi Λ xt)
-      (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • torusFirstAxisUnitVector))
-      (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • torusFirstAxisUnitVector)) = 1 := by
+      (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis))
+      (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis)) = 1 := by
     have h1 := localPullMetric_inner (DifferentialGeometry.FlatTorus.torMetric Λ) (DifferentialGeometry.FlatTorus.torPi Λ)
-      (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ) xt (R • torusFirstAxisUnitVector) (R • torusFirstAxisUnitVector)
+      (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis) (R • DifferentialGeometry.Geometry.kleinAxis)
     rw [DifferentialGeometry.FlatTorus.torMetric_localPull] at h1
     have h2 : gR.inner (DifferentialGeometry.FlatTorus.torPi Λ xt)
-        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • torusFirstAxisUnitVector))
-        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • torusFirstAxisUnitVector)) =
+        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis))
+        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis)) =
         (R⁻¹ ^ 2) * (DifferentialGeometry.FlatTorus.torMetric Λ).inner (DifferentialGeometry.FlatTorus.torPi Λ xt)
-          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • torusFirstAxisUnitVector))
-          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • torusFirstAxisUnitVector)) :=
+          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis))
+          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis)) :=
       scaleMetric_inner _ _ _ _ _ _
-    have h1' : inner ℝ (R • torusFirstAxisUnitVector) (R • torusFirstAxisUnitVector) =
+    have h1' : inner ℝ (R • DifferentialGeometry.Geometry.kleinAxis) (R • DifferentialGeometry.Geometry.kleinAxis) =
         (DifferentialGeometry.FlatTorus.torMetric Λ).inner (DifferentialGeometry.FlatTorus.torPi Λ xt)
-          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • torusFirstAxisUnitVector))
-          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • torusFirstAxisUnitVector)) := h1
+          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis))
+          (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis)) := h1
     rw [h2, ← h1', real_inner_self_eq_norm_sq, hv]
     rw [inv_pow, inv_mul_cancel₀ (pow_ne_zero 2 hR.ne')]
   let _ := (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
@@ -185,19 +185,19 @@ theorem torTest_witness (j : DifferentialGeometry.FlatTorus.Tor Λ) (hLp : 404 *
   let _ : CompleteSpace (DifferentialGeometry.FlatTorus.Tor Λ) :=
     ((DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
   have hdR : @dist _ ((DifferentialGeometry.FlatTorus.torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)).toDist
-      (DifferentialGeometry.FlatTorus.torPi Λ xt) (DifferentialGeometry.FlatTorus.torPi Λ (xt + (202 : ℝ) • (R • torusFirstAxisUnitVector))) = 202 := by
+      (DifferentialGeometry.FlatTorus.torPi Λ xt) (DifferentialGeometry.FlatTorus.torPi Λ (xt + (202 : ℝ) • (R • DifferentialGeometry.Geometry.kleinAxis))) = 202 := by
     change R⁻¹ * @dist _ (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).toDist _ _ = 202
     rw [hd, mul_left_comm, inv_mul_cancel₀ hR.ne', mul_one]
-  have hgeo2 : (fun t : ℝ => DifferentialGeometry.FlatTorus.torPi Λ (xt + t • (R • torusFirstAxisUnitVector))) =
+  have hgeo2 : (fun t : ℝ => DifferentialGeometry.FlatTorus.torPi Λ (xt + t • (R • DifferentialGeometry.Geometry.kleinAxis))) =
       intrinsicGeodesic gR hnR (DifferentialGeometry.FlatTorus.torPi Λ xt)
-        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • torusFirstAxisUnitVector)) := hgeo
-  refine ⟨DifferentialGeometry.FlatTorus.torPi Λ xt, ?_, DifferentialGeometry.FlatTorus.torPi Λ (xt + (202 : ℝ) • (R • torusFirstAxisUnitVector)), ?_, ?_,
-    mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • torusFirstAxisUnitVector), hinner, ?_⟩
+        (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis)) := hgeo
+  refine ⟨DifferentialGeometry.FlatTorus.torPi Λ xt, ?_, DifferentialGeometry.FlatTorus.torPi Λ (xt + (202 : ℝ) • (R • DifferentialGeometry.Geometry.kleinAxis)), ?_, ?_,
+    mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) xt (R • DifferentialGeometry.Geometry.kleinAxis), hinner, ?_⟩
   · change R⁻¹ * @dist _ (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).toDist (DifferentialGeometry.FlatTorus.torPi Λ xt) j < 200
     rw [hxj, @dist_self _ (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).toPseudoMetricSpace, mul_zero]
     norm_num
   · change R⁻¹ * @dist _ (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).toDist
-      (DifferentialGeometry.FlatTorus.torPi Λ (xt + (202 : ℝ) • (R • torusFirstAxisUnitVector))) j < 201 * 10000
+      (DifferentialGeometry.FlatTorus.torPi Λ (xt + (202 : ℝ) • (R • DifferentialGeometry.Geometry.kleinAxis))) j < 201 * 10000
     rw [← hxj, @dist_comm _ (DifferentialGeometry.FlatTorus.torusMetricSpace Λ).toPseudoMetricSpace, hd, mul_left_comm,
       inv_mul_cancel₀ hR.ne', mul_one]
     norm_num

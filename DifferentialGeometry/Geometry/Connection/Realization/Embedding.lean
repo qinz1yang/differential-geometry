@@ -64,13 +64,10 @@ variable
   (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-noncomputable def vectorFieldAction
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (f : C^∞⟮I, M; ℝ⟯) : M → ℝ :=
-  fun x => mvfderiv (I := I) f x (X x)
 
 noncomputable def vectorFieldActionSmooth
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (f : C^∞⟮I, M; ℝ⟯) : C^∞⟮I, M; ℝ⟯ :=
-  ⟨vectorFieldAction I M X f, by
+  ⟨smoothVectorFieldAction I M X f, by
     convert (smoothVectorFieldActionSmooth I M X f).2 using 1
     ext x
     rfl⟩

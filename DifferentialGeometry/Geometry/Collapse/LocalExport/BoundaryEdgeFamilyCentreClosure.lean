@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
 
 @[expose] public section
 
@@ -31,11 +32,9 @@ section Interior
 
 variable (W : CompactCarrier.{u})
 
-@[reducible] def interiorChartedT : ChartedSpace E3 (W.pieceInterior ⊤) :=
-  Manifold.interiorChartedSpace W.model ∞
 
 theorem interiorManifoldT :
-    letI := interiorChartedT W
+    letI := interiorCharted W
     IsManifold 𝓘(ℝ, E3) ∞ (W.pieceInterior ⊤) :=
   Manifold.interiorIsManifold W.model ∞
 
