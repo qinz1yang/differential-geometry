@@ -17,7 +17,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (exists_smooth_saved_end_charts)
+open DifferentialGeometry.Geometry.Neck (exists_smooth_saved_end_charts)
 
 theorem exists_spatial_neck_smooth_saved_end_decomposition_of_canonical_witnesses_tolerance :
     ∃ eta : ℝ, 0 < eta ∧

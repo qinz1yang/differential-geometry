@@ -18,7 +18,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 
-private theorem exists_smooth_saved_end_charts
+theorem exists_smooth_saved_end_charts
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ) (K : Set M) (m : ℕ)

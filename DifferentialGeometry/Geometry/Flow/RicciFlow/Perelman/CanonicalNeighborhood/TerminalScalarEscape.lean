@@ -158,7 +158,7 @@ theorem uniform_terminal_scalar_bound_of_bounded_distance_and_no_curvature_escap
         ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, CurvatureBoundedWithin X r)
     (hesc : NoSubsequenceCurvatureEscapeShell.{u} kappa sigma Phi) :
     UniformTerminalScalarUpperBoundShell.{u} kappa sigma Phi :=
-  Geometry.Neck.FiniteHorn.uniformTerminalScalarUpperBoundShell_of_boundedAtDistanceShell_and_boundedDistanceToBasepointShell
+  uniformTerminalScalarUpperBoundShell_of_boundedAtDistanceShell_and_boundedDistanceToBasepointShell
     (boundedAtDistanceShell_of_noSubsequenceCurvatureEscapeShell hsmall hesc) hdiam
 
 theorem terminalScalarBoundedAbove_of_curvatureBoundedWithin_and_exhaustedWithinRadius

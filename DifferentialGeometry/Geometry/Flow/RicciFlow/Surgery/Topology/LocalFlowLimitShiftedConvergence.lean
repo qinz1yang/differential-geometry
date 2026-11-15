@@ -163,7 +163,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
   have hlipK : ∀ r : ℕ, r ≤ p → metricDerivNormSupOn K r A Z Z ≤ L' * |σi - 0| := by
     intro r hr
     refine metricDerivNormSupOn_le_of_forall K r _ _ _ _ (by positivity) fun a ha x _ => ?_
-    rw [Geometry.Neck.FiniteHorn.metricDerivNorm_localPullMetric_of_injective _ _ _ _ hinj]
+    rw [metricDerivNorm_localPullMetric_of_injective _ _ _ _ hinj]
     exact (hLi σi hσI 0 h0c _ (hball x) a (ha.trans hr)).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (abs_nonneg _))
   have hswapK := metricDerivNormSupOn_le_of_reference_swap_of_covDerivNorm hK hu hKu A Z g₁ Z p

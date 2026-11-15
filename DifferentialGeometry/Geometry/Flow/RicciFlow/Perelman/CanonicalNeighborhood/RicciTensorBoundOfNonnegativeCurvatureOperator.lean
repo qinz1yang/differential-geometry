@@ -145,7 +145,7 @@ theorem
         (hb eps heps (hle.trans (min_le_left epsStar epsStar')) X)
         (fun i t ht =>
           hcone' eps heps (hle.trans (min_le_right epsStar epsStar')) X i t ht))
-    (Geometry.Neck.FiniteHorn.uniformRicciTensorBound_of_uniformScalarBoundShell_and_uniformNonnegativeCurvatureOperatorShell
+    (uniformRicciTensorBound_of_uniformScalarBoundShell_and_uniformNonnegativeCurvatureOperatorShell
       hscal hcone)
 
 theorem
@@ -157,7 +157,7 @@ theorem
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X ∧ TerminalDerivativeBounds X :=
   bounded_curvature_at_distance_of_terminalDerivativeBoundShell
-    (Geometry.Neck.FiniteHorn.terminalDerivativeBoundShell_of_uniformScalarBoundShell_and_uniformNonnegativeCurvatureOperatorShell
+    (terminalDerivativeBoundShell_of_uniformScalarBoundShell_and_uniformNonnegativeCurvatureOperatorShell
       hscal hcone)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
