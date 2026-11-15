@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.StaticRescalingComparison
-public import DifferentialGeometry.Geometry.Neck.MetricComparisonRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedScalarComparison
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
 

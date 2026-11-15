@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposi
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
 public import DifferentialGeometry.Geometry.Metric.CylinderAxial
 public import DifferentialGeometry.Geometry.Neck.CylinderReference
-public import DifferentialGeometry.Geometry.Neck.MetricComparisonRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
 public import DifferentialGeometry.Geometry.Neck.Spatial
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

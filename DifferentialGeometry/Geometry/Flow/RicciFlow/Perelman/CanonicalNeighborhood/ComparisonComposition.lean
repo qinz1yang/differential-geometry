@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Norm
-public import DifferentialGeometry.Geometry.Neck.MetricComparisonRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
 public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposition
@@ -94,23 +94,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 private local instance comparisonCompositionMidC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
-structure TransportedErrorTower {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
-    {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : P → M} {V : Set P} {times' : Set ℝ}
-    {order' : ℕ} {eps : ℝ} (c : MetricComparisonOn k g F V times' order' eps)
-    (h : ℝ → SmoothRiemannianMetric J N) (G : N → P)
-    (U : Set N) (times : Set ℝ) (order : ℕ) (K : ℝ) where
-  tower : ℕ → ℝ → Tensor0SField (I := J) (M := N) (n := ∞) 2
-  zero_eq : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace J y,
-    tower 0 s y v = c.jet 0 s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q))
-  succ_eq : ∀ b s, s ∈ times → ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace J y,
-    tower (b + 1) s y v = derivWithin (fun a => tower b a y v) times s
-  differentiableWithinAt : ∀ b s, s ∈ times → UniqueDiffWithinAt ℝ times s →
-    ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace J y,
-      DifferentiableWithinAt ℝ (fun a => tower b a y v) times s
-  close : ∀ a b, a + 2 * b ≤ order → ∀ s ∈ times, ∀ y ∈ U,
-    tensor02CovDerivNormWith (I := J) a (tower b s) (h s) (h s) y ≤ K * eps
-
-def TransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+def _root_.DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : P → M} {V : Set P} {times : Set ℝ}
     {order' : ℕ} {eps : ℝ} (c : MetricComparisonOn k g F V times order' eps)
     (h : ℝ → SmoothRiemannianMetric J N) (Phi : N ≃ₘ⟮J, ThreeSpaceModel⟯ P)
@@ -126,7 +110,7 @@ def TransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric Th
         K * tensor02CovDerivNormWith a (Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b s))
           (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi)
           (DifferentialGeometry.Diffeomorph.pullbackMetricCross (k s) Phi) y) :
-    TransportedErrorTower c h Phi U times order K where
+    DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower c h Phi U times order K where
   tower b s := Geometry.Metric.Convergence.pullbackTensor02FieldCross Phi (c.jet b s)
   zero_eq s y _ v := Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Phi (c.jet 0 s) y v
   succ_eq := by
@@ -151,81 +135,6 @@ def TransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric Th
     rw [Geometry.Metric.Convergence.tensor02CovDerivNormWith_pullbackTensor02FieldCross (k s) (k s) Phi (c.jet b s) a y]
     exact mul_le_mul_of_nonneg_left
       (c.close a b (hab.trans horder) s hs (Phi y) (hV y hy)) hK
-
-protected def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
-    {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
-    {G : N → P} {F : P → M} {U : Set N} {V : Set P} {times times' : Set ℝ}
-    {order order' : ℕ} {alpha eps K : ℝ}
-    (c₁ : MetricComparisonOn h k G U times order alpha)
-    (c₂ : MetricComparisonOn k g F V times' order' eps)
-    (T : TransportedErrorTower c₂ h G U times order K)
-    (hGV : ∀ y ∈ U, G y ∈ V)
-    (hG : ∀ y ∈ U, MDifferentiableAt J ThreeSpaceModel G y)
-    (hF : ∀ y ∈ U, MDifferentiableAt ThreeSpaceModel ThreeSpaceModel F (G y))
-    (hc₁ : ∀ b s, s ∈ times → UniqueDiffWithinAt ℝ times s → ∀ y ∈ U,
-      ∀ v : Fin 2 → TangentSpace J y,
-        DifferentiableWithinAt ℝ (fun a => c₁.jet b a y v) times s) :
-    MetricComparisonOn h g (fun y => F (G y)) U times order (alpha + K * eps) where
-  pullback s := c₁.pullback s + T.tower 0 s
-  pullback_eq := by
-    intro s y hy v
-    have h1 : c₁.pullback s y v =
-        (k s).inner (G y) (mfderiv J ThreeSpaceModel G y (v 0)) (mfderiv J ThreeSpaceModel G y (v 1)) :=
-      c₁.pullback_eq s y hy v
-    have h2 : T.tower 0 s y v = c₂.jet 0 s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) :=
-      T.zero_eq s y hy v
-    have h3 : c₂.jet 0 s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) =
-        c₂.pullback s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) -
-          (k s).inner (G y) (mfderiv J ThreeSpaceModel G y (v 0)) (mfderiv J ThreeSpaceModel G y (v 1)) :=
-      c₂.jet_zero s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q))
-    have h4 : c₂.pullback s (G y) (fun q => mfderiv J ThreeSpaceModel G y (v q)) =
-        (g s).inner (F (G y))
-          (mfderiv ThreeSpaceModel ThreeSpaceModel F (G y) (mfderiv J ThreeSpaceModel G y (v 0)))
-          (mfderiv ThreeSpaceModel ThreeSpaceModel F (G y) (mfderiv J ThreeSpaceModel G y (v 1))) :=
-      c₂.pullback_eq s (G y) (hGV y hy) (fun q => mfderiv J ThreeSpaceModel G y (v q))
-    have hchain : ∀ z : TangentSpace J y,
-        mfderiv J ThreeSpaceModel (fun r => F (G r)) y z =
-          mfderiv ThreeSpaceModel ThreeSpaceModel F (G y) (mfderiv J ThreeSpaceModel G y z) := by
-      intro z
-      simpa only [Function.comp_def] using
-        mfderiv_comp_apply (I := J) (I' := ThreeSpaceModel) (I'' := ThreeSpaceModel) y (hF y hy) (hG y hy) z
-    change c₁.pullback s y v + T.tower 0 s y v =
-      (g s).inner (F (G y)) (mfderiv J ThreeSpaceModel (fun r => F (G r)) y (v 0))
-        (mfderiv J ThreeSpaceModel (fun r => F (G r)) y (v 1))
-    rw [h1, h2, h3, h4, hchain (v 0), hchain (v 1)]
-    ring
-  jet b s := c₁.jet b s + T.tower b s
-  jet_zero := by
-    intro s y v
-    change c₁.jet 0 s y v + T.tower 0 s y v =
-      c₁.pullback s y v + T.tower 0 s y v - (h s).inner y (v 0) (v 1)
-    rw [c₁.jet_zero s y v]
-    ring
-  jet_succ := by
-    intro b s hs y hy v
-    change c₁.jet (b + 1) s y v + T.tower (b + 1) s y v =
-      derivWithin (fun a => c₁.jet b a y v + T.tower b a y v) times s
-    exact (DifferentialGeometry.Geometry.Metric.derivWithin_add_of_eq (c₁.jet_succ b s hs y hy v).symm
-      (T.succ_eq b s hs y hy v).symm
-      (fun hu => ⟨hc₁ b s hs hu y hy v, T.differentiableWithinAt b s hs hu y hy v⟩)).symm
-  equivalence := by
-    intro s hs y hy v
-    refine quadratic_comparison_of_error_norm (I := J) (h s)
-      (c₁.pullback s + T.tower 0 s) (c₁.jet 0 s + T.tower 0 s) y
-      (eps := alpha + K * eps) ?_ ?_ v
-    · intro w
-      change c₁.jet 0 s y w + T.tower 0 s y w =
-        c₁.pullback s y w + T.tower 0 s y w - (h s).inner y (w 0) (w 1)
-      rw [c₁.jet_zero s y w]
-      ring
-    · refine le_trans (DifferentialGeometry.Geometry.Connection.tensor02CovDerivNorm_add_le (J := J) 0 (c₁.jet 0 s)
-        (T.tower 0 s) (h s) (h s) y) ?_
-      exact add_le_add (c₁.close 0 0 (by simp) s hs y hy) (T.close 0 0 (by simp) s hs y hy)
-  close := by
-    intro a b hab s hs y hy
-    refine le_trans (DifferentialGeometry.Geometry.Connection.tensor02CovDerivNorm_add_le (J := J) a (c₁.jet b s)
-      (T.tower b s) (h s) (h s) y) ?_
-    exact add_le_add (c₁.close a b hab s hs y hy) (T.close a b hab s hs y hy)
 
 end Composition
 
@@ -273,7 +182,7 @@ def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSpa
     (Fmap : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)
     (cmp : MetricComparisonOn (rescaledMetric Sm 0 (Sm.scalar 0 p) nk.Q_pos)
       (rescaledMetric S t (S.scalar t x) hQ) Fmap V times' order' eps)
-    (T : TransportedErrorTower cmp nk.cylinder.metric nk.map
+    (T : DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower cmp nk.cylinder.metric nk.map
       (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹) (Set.Icc (-1) 0)
       ⌈(2 * alpha)⁻¹⌉₊ K)
     (hsmall : 2 * alpha < 1 / 11) (hKeps : K * eps ≤ alpha)
@@ -309,8 +218,11 @@ def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := ThreeSpa
     have hmapdiff : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
         MDifferentiableAt Geometry.Neck.CylinderModel ThreeSpaceModel (nk.map : Cylinder → P) y := fun y hy =>
       nk.map.mdifferentiableAt (by simp) (nk.domain (hsub hy))
-    exact ((nk.comparison.mono hsub horder le_rfl).trans cmp T hcore hmapdiff
-      (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy))) hjet).mono
+    exact DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono
+      (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.trans
+        (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono nk.comparison hsub horder le_rfl)
+        cmp T hcore hmapdiff
+        (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy))) hjet)
       (subset_refl _) le_rfl (by linarith)
 
 def SpatialNeck.transport {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
@@ -322,7 +234,7 @@ def SpatialNeck.transport {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt gm p) nk.Q_pos gm)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g x) hQ g)
       Fmap V times' order' eps)
-    (T : TransportedErrorTower cmp (fun _ => nk.cylinder.metric 0) nk.map
+    (T : DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower cmp (fun _ => nk.cylinder.metric 0) nk.map
       (Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹) {0} ⌈(2 * alpha)⁻¹⌉₊ K)
     (hsmall : 2 * alpha < 1 / 11) (hKeps : K * eps ≤ alpha)
     (hbase : Fmap p = x)
@@ -350,9 +262,12 @@ def SpatialNeck.transport {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P
     have hmapdiff : ∀ y ∈ Set.univ ×ˢ Set.Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹,
         MDifferentiableAt Geometry.Neck.CylinderModel ThreeSpaceModel (nk.map : Cylinder → P) y := fun y hy =>
       nk.map.mdifferentiableAt (by simp) (nk.domain (hsub hy))
-    exact ((nk.comparison.mono hsub horder le_rfl).trans cmp T hcore hmapdiff
-      (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy)))
-      (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton)).mono
+    exact DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono
+      (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.trans
+        (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono nk.comparison hsub horder le_rfl)
+        cmp T hcore hmapdiff
+        (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy)))
+        (fun _ _ _ _ _ _ _ => DifferentiableWithinAt.singleton))
       (subset_refl _) le_rfl (by linarith)
 
 end NeckTransport

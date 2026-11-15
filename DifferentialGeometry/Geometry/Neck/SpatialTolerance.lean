@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.Spatial
-public import DifferentialGeometry.Geometry.Neck.MetricComparisonRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Pi

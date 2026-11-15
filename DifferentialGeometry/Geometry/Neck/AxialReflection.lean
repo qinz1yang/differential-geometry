@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.GeneralMetricComparison
 public import DifferentialGeometry.Geometry.Neck.CylinderReference
-public import DifferentialGeometry.Geometry.Neck.MetricComparisonRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
 public import DifferentialGeometry.Geometry.Metric.CylinderAxial
 public import DifferentialGeometry.Geometry.Metric.Comparison.Naturality
 

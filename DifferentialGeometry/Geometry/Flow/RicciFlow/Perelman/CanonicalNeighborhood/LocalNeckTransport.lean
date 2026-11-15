@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckTransportDecoupled
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PartialErrorTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonJetDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackgroundJetTransfer
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTowerNonempty
+public import DifferentialGeometry.Geometry.Metric.Convergence.PartialPullbackComparison
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -64,20 +67,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem backgroundJetSmallness_eq (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (order : ℕ) :
-    DifferentialGeometry.Geometry.Metric.backgroundJetSmallness E order =
-      backgroundJetSmallness E order := by
-  simp only [DifferentialGeometry.Geometry.Metric.backgroundJetSmallness,
-    DifferentialGeometry.Geometry.Metric.backgroundJetBudget,
-    backgroundJetSmallness, backgroundJetBudget]
 
-private theorem backgroundJetConstant_eq (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (order : ℕ) :
-    DifferentialGeometry.Geometry.Metric.backgroundJetConstant E order =
-      backgroundJetConstant E order := by
-  simp only [DifferentialGeometry.Geometry.Metric.backgroundJetConstant,
-    backgroundJetConstant]
 
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
@@ -188,13 +178,12 @@ theorem StrongNeck.exists_transport_of_local_comparisons
   have hsmall' : neckModelTolerance alpha ≤
       DifferentialGeometry.Geometry.Metric.backgroundJetSmallness
         (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ := by
-    rw [backgroundJetSmallness_eq]
     exact neckModelTolerance_le_smallness alpha
   have hC : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 → UniqueDiffWithinAt ℝ (Set.Icc (-1 : ℝ) 0) s →
       ∀ y ∈ (W : Set Cylinder), ∀ v : Fin 2 → TangentSpace Geometry.Neck.CylinderModel y,
         DifferentiableWithinAt ℝ (fun a => C.jet b a y v) (Set.Icc (-1 : ℝ) 0) s := by
     intro b s hs hu y hy v
-    dsimp only [C, MetricComparisonOn.mono]
+    dsimp only [C, DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono]
     exact hjet b s hs hu y hy v
   have hC' : ∀ b s, s ∈ Set.Icc (-1 : ℝ) 0 →
       ∀ z ∈ nk.map '' (U : Set Cylinder), ∀ v : Fin 2 → TangentSpace ThreeSpaceModel z,
@@ -213,7 +202,6 @@ theorem StrongNeck.exists_transport_of_local_comparisons
     have hconst : DifferentialGeometry.Geometry.Metric.backgroundJetConstant
         (EuclideanSpace ℝ (Fin 2) × ℝ) ⌈(2 * alpha)⁻¹⌉₊ *
         ((⌈(2 * alpha)⁻¹⌉₊ : ℝ) + 1) * eps ≤ alpha := by
-      rw [backgroundJetConstant_eq]
       exact backgroundJetConstant_mul_le_of_le_neckSourceTolerance ha heps'
     linarith
   have comp' : MetricComparisonOn nk.cylinder.metric
@@ -268,7 +256,7 @@ theorem SpatialNeck.exists_transport_of_local_comparisons
   have hord : ⌈(2 * alpha)⁻¹⌉₊ ≤ ⌈(neckModelTolerance alpha)⁻¹⌉₊ :=
     Nat.ceil_mono (inv_anti₀ (neckModelTolerance_pos ha)
       ((neckModelTolerance_le alpha).trans (by linarith)))
-  obtain ⟨T⟩ := TransportedErrorTower.nonempty_of_partial_pullback cmp (fun _ => nk.cylinder.metric 0) nk.map
+  obtain ⟨T⟩ := DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.nonempty_of_partial_pullback cmp (fun _ => nk.cylinder.metric 0) nk.map
     U W hU hWU houter chi hchi hsupp hchiW (nk.comparison.mono hsub hord le_rfl)
     horder heps (neckModelTolerance_pos ha) (neckModelTolerance_le_smallness alpha) (by
       intro b s hs z hz v

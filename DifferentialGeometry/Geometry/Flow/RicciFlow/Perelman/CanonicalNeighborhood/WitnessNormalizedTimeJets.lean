@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessPullbackTimeTower
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
 public import DifferentialGeometry.Analysis.Calculus.RescaledTimeTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
@@ -43,7 +44,7 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section ChainRule
 
-theorem hasDerivWithinAt_rescaled_time_tower
+theorem hasDerivWithinAt_rescaled_time_tower_parabolicTime
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (A : ℕ → ℝ → V) (t Q : ℝ) {J K : Set ℝ}
     (hmap : MapsTo (parabolicTime t Q) J K)
@@ -83,7 +84,7 @@ theorem hasDerivWithinAt_rescaledTensorTimeTower
     (q : ℕ) (s : ℝ) (hs : s ∈ J) (y : N) :
     HasDerivWithinAt (fun r => rescaledTensorTimeTower A t Q q r y)
       (rescaledTensorTimeTower A t Q (q + 1) s y) J s := by
-  have hd := hasDerivWithinAt_rescaled_time_tower (fun q r => A q r y) t Q hmap
+  have hd := hasDerivWithinAt_rescaled_time_tower_parabolicTime (fun q r => A q r y) t Q hmap
     (fun q r hr => hA q r hr y) q s hs
   exact hd
 
@@ -126,28 +127,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-
-omit [SigmaCompactSpace N] in
-theorem quadratic_comparison_of_error_norm
-    (g : SmoothRiemannianMetric I N)
-    (P A : Tensor0SField (I := I) (M := N) (n := ∞) 2) (x : N) {eps : ℝ}
-    (hzero : ∀ v : Fin 2 → TangentSpace I x,
-      A x v = P x v - g.inner x (v 0) (v 1))
-    (hbound : tensor02CovDerivNormWith (I := I) 0 A g g x ≤ eps)
-    (v : TangentSpace I x) :
-    (1 - eps) * g.inner x v v ≤ P x (fun _ => v) ∧
-      P x (fun _ => v) ≤ (1 + eps) * g.inner x v v := by
-  have hnonneg : 0 ≤ g.inner x v v := by
-    rcases eq_or_ne v 0 with hv | hv
-    · rw [hv]; simp
-    · exact (g.pos x v hv).le
-  have habs := abs_apply_le_norm0S g x 2 (A x) (fun _ => v)
-  have hproduct : (∏ _j : Fin 2, Real.sqrt (g.inner x v v)) = g.inner x v v := by
-    simp only [Fin.prod_univ_two, Real.mul_self_sqrt hnonneg]
-  rw [hproduct, hzero (fun _ => v)] at habs
-  have hn : Real.sqrt (normSq0S (I := I) g x 2 (A x)) ≤ eps := hbound
-  have hh := abs_le.mp (habs.trans (mul_le_mul_of_nonneg_right hn hnonneg))
-  constructor <;> nlinarith [hh.1, hh.2]
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem MetricComparisonOn.jet_eq_of_genuine_towers

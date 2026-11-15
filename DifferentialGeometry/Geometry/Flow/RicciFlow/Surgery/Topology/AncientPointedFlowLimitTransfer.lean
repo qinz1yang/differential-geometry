@@ -332,18 +332,6 @@ theorem mfderiv_apply_mfderiv_symm_apply_of_mem_target {A B : Type*} [Topologica
   rw [hloc.mfderiv_eq, mfderiv_id] at h1
   exact h1.symm
 
-theorem isometryOn_symm_of_isometryOn {A B : Type*} [TopologicalSpace A]
-    [ChartedSpace ThreeSpace A] [IsManifold ThreeSpaceModel ∞ A] [TopologicalSpace B]
-    [ChartedSpace ThreeSpace B] [IsManifold ThreeSpaceModel ∞ B] (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel A B ∞)
-    {gA : SmoothRiemannianMetric ThreeSpaceModel A} {gB : SmoothRiemannianMetric ThreeSpaceModel B}
-    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
-      gB.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = gA.inner z v w) :
-    ∀ z ∈ e.symm.source, ∀ v w : TangentSpace ThreeSpaceModel z,
-      gA.inner (e.symm z) (mfderiv ThreeSpaceModel ThreeSpaceModel e.symm z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e.symm z w) =
-        gB.inner z v w := by
-  exact DifferentialGeometry.Geometry.Metric.isometryOn_symm_of_isometryOn
-    (I := ThreeSpaceModel) e hiso
-
 theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) (hr₀ : 0 < r₀) :
     ∃ delta eta : ℝ, 0 < delta ∧ 0 < eta ∧
@@ -423,7 +411,7 @@ theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 <
     rw [← hz]
     convert hzK using 1
     exact Φ.left_inv' (hΦs ▸ mem_univ z)
-  let nkV := nk.pushforward Φ.symm (isometryOn_symm_of_isometryOn Φ hisoΦ) hwin
+  let nkV := nk.pushforward Φ.symm (DifferentialGeometry.Geometry.Metric.isometryOn_symm_of_isometryOn Φ hisoΦ) hwin
   have hnmt : neckModelTolerance alpha ≤ alpha := neckModelTolerance_le alpha
   have hnmt0 : 0 < neckModelTolerance alpha := neckModelTolerance_pos ha
   have hinv : alpha⁻¹ ≤ (neckModelTolerance alpha)⁻¹ := inv_anti₀ hnmt0 hnmt
@@ -459,7 +447,7 @@ theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 <
     hscal _ (hKin_big hpKin)
   obtain ⟨nk2⟩ := htr (P := V) (g := gh) nkV (by rw [hscalar_p]; exact hp0)
     (by rw [hscalar_p]; exact hp1) U hout (g.restrictOpen V)
-    (PartialDiffeomorph.refl (I := ThreeSpaceModel) V) (fun _ _ => trivial) (C.mono hUK le_rfl le_rfl) hclose
+    (PartialDiffeomorph.refl (I := ThreeSpaceModel) V) (fun _ _ => trivial) (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono C hUK le_rfl le_rfl) hclose
   have hisoV : ∀ z ∈ (Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel V ⟨x⟩).source,
       ∀ v w : TangentSpace ThreeSpaceModel z,
         g.inner (Manifold.openSubtypePartialDiffeomorph ThreeSpaceModel V ⟨x⟩ z)

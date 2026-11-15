@@ -58,15 +58,6 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-theorem timeJets_restrict (J : ℕ → ℝ → ℝ) {a b c : ℝ}
-    (hab : a < b) (hbc : b < c)
-    (hzero : ContDiffOn ℝ ∞ (J 0) (Set.Ioo a c))
-    (hstep : ∀ k s, s ∈ Set.Icc a c →
-      J (k + 1) s = derivWithin (J k) (Set.Icc a c) s) :
-    ∀ k s, s ∈ Set.Icc b c →
-      J (k + 1) s = derivWithin (J k) (Set.Icc b c) s := by
-  exact DifferentialGeometry.Analysis.timeJets_restrict J hab hbc hzero hstep
-
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
@@ -125,7 +116,7 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
       have h := one_div_lt_one_div_of_lt W.eps_pos hlt
       simpa only [one_div, modelDepth, neg_lt_neg_iff] using h
     have hright : -modelDepth eps < 0 := neg_lt_zero.mpr (inv_pos.mpr heps)
-    apply timeJets_restrict (fun n a => W.comparison.jet n a y v) hleft hright ?_
+    apply DifferentialGeometry.Analysis.timeJets_restrict (fun n a => W.comparison.jet n a y v) hleft hright ?_
       (fun n a ha => W.comparison.jet_succ n a ha y (hball hy) v) k s hs
     have htime : ContDiff ℝ ∞ (parabolicTime t (S.scalar t x)) :=
       contDiff_const.add (contDiff_id.div_const _)
