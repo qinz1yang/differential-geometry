@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.CylinderReference
 public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Geometry.Geodesic.Completion
 
 @[expose] public section
 
@@ -22,16 +23,9 @@ universe u
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
-structure EndRay (E : UniformSpace.Completion W) where
-  length : ℝ
-  length_pos : 0 < length
-  point : ℝ → W
-  radial : ∀ s ∈ Set.Ioc 0 length,
-    dist (point s : UniformSpace.Completion W) E = s
-  minimizing : ∀ s ∈ Set.Ioc 0 length, ∀ t ∈ Set.Ioc 0 length,
-    dist (point s) (point t) = |s - t|
 
-def EndRay.EventuallyEqual {E : UniformSpace.Completion W} (a b : EndRay E) : Prop :=
+def _root_.DifferentialGeometry.Geometry.EndRay.EventuallyEqual
+    {E : UniformSpace.Completion W} (a b : DifferentialGeometry.Geometry.EndRay E) : Prop :=
   ∃ d : ℝ, 0 < d ∧ d ≤ min a.length b.length ∧
     ∀ s ∈ Set.Ioc 0 d, a.point s = b.point s
 

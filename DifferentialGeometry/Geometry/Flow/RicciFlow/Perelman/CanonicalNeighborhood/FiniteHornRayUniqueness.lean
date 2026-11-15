@@ -20,22 +20,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {W : Type u} [MetricSpace W]
 
-private def EndRay.toGeneral {E : UniformSpace.Completion W}
-    (a : EndRay E) : DifferentialGeometry.Geometry.EndRay E where
-  length := a.length
-  length_pos := a.length_pos
-  point := a.point
-  radial := a.radial
-  minimizing := a.minimizing
-
-private def EndRay.ofGeneral {E : UniformSpace.Completion W}
-    (a : DifferentialGeometry.Geometry.EndRay E) : EndRay E where
-  length := a.length
-  length_pos := a.length_pos
-  point := a.point
-  radial := a.radial
-  minimizing := a.minimizing
-
 private theorem endRay_cross_distance {E : UniformSpace.Completion W}
     (a b : EndRay E) {t s r : ℝ}
     (ht : t ∈ Ioc 0 a.length) (htb : t ≤ b.length)
@@ -43,7 +27,7 @@ private theorem endRay_cross_distance {E : UniformSpace.Completion W}
     (hs : s ∈ Ioc 0 a.length) (hr : r ∈ Ioc 0 b.length)
     (hrt : r ≤ t) (hts : t ≤ s) : dist (a.point s) (b.point r) = s - r :=
   DifferentialGeometry.Geometry.EndRay.dist_eq_sub_of_meet
-    a.toGeneral b.toGeneral ht htb hcontact hs hr hrt hts
+    a b ht htb hcontact hs hr hrt hts
 
 private def spliceEndRay {E : UniformSpace.Completion W}
     (a b : EndRay E) {t : ℝ} (ht : t ∈ Ioc 0 a.length)
@@ -100,9 +84,8 @@ theorem FiniteHorn.finiteHorn_endRay_unique_inward
   refine ⟨d, hd, ?_⟩
   intro a b t ht htd htb hcontact
   have hta : t < a.length := htd.trans_le (min_le_left _ _)
-  let c : EndRay H.endpoint := EndRay.ofGeneral
-    (DifferentialGeometry.Geometry.EndRay.splice a.toGeneral b.toGeneral
-      ⟨ht, hta.le⟩ htb hcontact)
+  let c : EndRay H.endpoint :=
+    DifferentialGeometry.Geometry.EndRay.splice a b ⟨ht, hta.le⟩ htb hcontact
   obtain ⟨haSmooth, haGeo⟩ := hregular a
   obtain ⟨hcSmooth, hcGeo⟩ := hregular c
   let L : ℝ := min a.length d
