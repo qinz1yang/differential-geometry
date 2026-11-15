@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.CheegerGromovCompactness (metricDerivNorm_localPullMetric_of_injective)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (metricDerivNorm_localPullMetric_of_injective)
 open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
 
 universe w
