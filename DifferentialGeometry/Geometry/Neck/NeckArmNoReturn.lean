@@ -40,8 +40,9 @@ noncomputable section
 open Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.ThreeManifold
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -64,4 +65,4 @@ theorem MinimizingArm.edistOf_start {g : SmoothRiemannianMetric ThreeSpaceModel 
     exact (by simp : (0 : ℝ≥0∞) ≠ ⊤) htop
   · exact (ENNReal.ofReal_toReal hne).symm.trans (congrArg ENNReal.ofReal hd)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology.ThreeManifold

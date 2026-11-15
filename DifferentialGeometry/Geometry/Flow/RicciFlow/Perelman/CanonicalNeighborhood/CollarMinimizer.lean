@@ -16,8 +16,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric.Collar
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -103,4 +105,4 @@ theorem exists_finiteHorn_collar_minimizer_depth :
   exact (ENNReal.mul_right_inj
     (ENNReal.ofReal_ne_zero_iff.mpr (Real.sqrt_pos.mpr hQ)) ENNReal.ofReal_ne_top).mp hlength
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

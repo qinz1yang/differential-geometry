@@ -17,8 +17,9 @@ open DifferentialGeometry.Geometry.Riemannian.HopfRinow
 open DifferentialGeometry.Geometry.Topology
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -157,4 +158,4 @@ theorem exists_far_spatialNeck_unbounded_separated_component_of_nonnegative
   · simpa only [href] using hzfar
   · simpa only [hsphere] using hzcomp
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

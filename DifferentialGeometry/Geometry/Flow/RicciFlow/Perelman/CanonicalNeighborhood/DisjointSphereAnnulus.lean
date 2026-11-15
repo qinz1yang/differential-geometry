@@ -18,8 +18,9 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
@@ -427,4 +428,4 @@ theorem exists_finite_disjoint_spatial_neck_spheres_tolerance :
                   range (fun q : Sphere 2 => (nk j).map (q, h q)) := by
   exact exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error (1 / 10) (by norm_num)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

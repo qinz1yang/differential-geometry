@@ -38,8 +38,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.ThreeManifold
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -55,4 +56,4 @@ structure MinimizingArm (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M) w
   minimizing : ∀ s ∈ Set.Icc 0 length, ∀ t ∈ Set.Icc 0 length,
     metricDistance g (point s) (point t) = |s - t|
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology.ThreeManifold

@@ -12,8 +12,10 @@ open Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -43,4 +45,4 @@ theorem finiteHorn_scalar_radius_lower_bound
   rw [mul_pow, Real.sq_sqrt hQ.le] at hsq
   nlinarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck.FiniteHorn

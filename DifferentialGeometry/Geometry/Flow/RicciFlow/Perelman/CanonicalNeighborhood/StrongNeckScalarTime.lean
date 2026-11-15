@@ -72,12 +72,9 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
-  {eps t : ℝ} {x : M}
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 private theorem hasDerivWithinAt_ricci_component_of_metric_jet
     {u r e0 e1 : ℝ → ℝ} {a b A B e2 : ℝ} (hab : a < b)
@@ -100,6 +97,17 @@ private theorem hasDerivWithinAt_ricci_component_of_metric_jet
 
 private def cylinderDomain (eps : ℝ) : TopologicalSpace.Opens Cylinder :=
   ⟨univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, isOpen_univ.prod isOpen_Ioo⟩
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Neck
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
+  {eps t : ℝ} {x : M}
 
 private def StrongNeck.domainMap (nk : StrongNeck S eps x t) : cylinderDomain eps → M :=
   fun z => nk.map z.val

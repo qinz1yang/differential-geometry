@@ -8,7 +8,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 section CylinderCoOrientation
 
@@ -31,12 +33,6 @@ private theorem cylinder_axial_differentiableAt
   exact (((hmap.comp y.2 hcurve).snd).mdifferentiableAt (by simp)).differentiableAt
 
 end CylinderCoOrientation
-
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-
-namespace DifferentialGeometry.Geometry
-
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 theorem CylinderCoOriented.axial_fderiv_symm_pos {Ψ : PartialDiffeomorph CylinderModel CylinderModel Cylinder Cylinder ∞}
     (h : CylinderCoOriented Ψ) {z : Cylinder} (hz : z ∈ Ψ.target) :
@@ -74,4 +70,4 @@ theorem CylinderCoOriented.axial_fderiv_symm_pos {Ψ : PartialDiffeomorph Cylind
     exact hid
   exact pos_of_mul_pos_left (by rw [hfinal]; exact zero_lt_one) (le_of_lt hG)
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Geometry.Neck

@@ -41,8 +41,10 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -54,7 +56,7 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold Th
   [SigmaCompactSpace W]
 
 omit [SigmaCompactSpace W] in
-theorem exists_finiteHorn_neck_precision_eq_of_le {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem FiniteHorn.exists_finiteHorn_neck_precision_eq_of_le {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : FiniteHorn g) {alpha : ℝ} (halpha : 0 < alpha) (hsmall : alpha < 1 / 11)
     (hle : H.neckPrecision ≤ alpha) :
     ∃ H' : FiniteHorn g, H'.neckPrecision = alpha ∧ H'.collarDepth = H.collarDepth := by
@@ -77,11 +79,11 @@ theorem exists_finiteHorn_neck_precision_eq_iff_le {g : SmoothRiemannianMetric T
     (∃ H : FiniteHorn g, H.neckPrecision = alpha) ↔
       ∃ H : FiniteHorn g, H.neckPrecision ≤ alpha :=
   ⟨fun ⟨H, hH⟩ => ⟨H, hH.le⟩,
-    fun ⟨H, hH⟩ => (exists_finiteHorn_neck_precision_eq_of_le H halpha hsmall hH).imp
+    fun ⟨H, hH⟩ => (FiniteHorn.exists_finiteHorn_neck_precision_eq_of_le H halpha hsmall hH).imp
       fun _ h => h.1⟩
 
 omit [SigmaCompactSpace W] in
-theorem exists_finiteHorn_collar_depth_eq_of_le {g : SmoothRiemannianMetric ThreeSpaceModel W}
+theorem FiniteHorn.exists_finiteHorn_collar_depth_eq_of_le {g : SmoothRiemannianMetric ThreeSpaceModel W}
     (H : FiniteHorn g) {collar : ℝ} (hcollar : 0 < collar) (hle : collar ≤ H.collarDepth) :
     ∃ H' : FiniteHorn g, H'.collarDepth = collar ∧ H'.neckPrecision = H.neckPrecision := by
   have hsource : (Set.univ : Set (Sphere 2)) ×ˢ Set.Icc (-collar) collar ⊆
@@ -105,6 +107,6 @@ theorem exists_finiteHorn_collar_depth_eq_iff_le {g : SmoothRiemannianMetric Thr
     (∃ H : FiniteHorn g, H.collarDepth = collar) ↔
       ∃ H : FiniteHorn g, collar ≤ H.collarDepth :=
   ⟨fun ⟨H, hH⟩ => ⟨H, hH.symm.le⟩,
-    fun ⟨H, hH⟩ => (exists_finiteHorn_collar_depth_eq_of_le H hcollar hH).imp fun _ h => h.1⟩
+    fun ⟨H, hH⟩ => (FiniteHorn.exists_finiteHorn_collar_depth_eq_of_le H hcollar hH).imp fun _ h => h.1⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

@@ -9,8 +9,9 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -134,7 +135,7 @@ protected theorem CylinderCoOriented.symm (h : CylinderCoOriented Ψ) : Cylinder
   · rw [PartialDiffeomorph.symm_symm]
     exact h.1
   · intro z hz
-    exact DifferentialGeometry.Geometry.CylinderCoOriented.axial_fderiv_symm_pos h hz
+    exact DifferentialGeometry.Geometry.Neck.CylinderCoOriented.axial_fderiv_symm_pos h hz
 
 protected theorem CylinderCoOriented.trans (hΦ : CylinderCoOriented Φ) (hΨ : CylinderCoOriented Ψ) :
     CylinderCoOriented (Φ.trans Ψ) := by
@@ -239,4 +240,4 @@ theorem cylinderAxialShift_trans_cooriented (c d : ℝ) :
 
 end Distinctness
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

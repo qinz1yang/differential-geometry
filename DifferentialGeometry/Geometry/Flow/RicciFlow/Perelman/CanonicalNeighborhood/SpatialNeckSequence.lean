@@ -14,8 +14,9 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -439,4 +440,4 @@ theorem exists_spatialNeck_sequence_along_isometric_curve
     exact ⟨eta, Ψ, fun n => ⟨hsource n, hleft n, hright n, hc n, hf n, hsub n, hballs n⟩,
       hsepAnn, hpair, hinter, hseam⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

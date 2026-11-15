@@ -25,7 +25,9 @@ open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
@@ -142,6 +144,14 @@ private theorem spatial_neck_scalar_coefficient_CXSP (B0 B2 Q : ℝ) :
     3 ^ 6 * (B2 * Q ^ 2) + 2 * (3 ^ 4 * (B0 * Q) ^ 2) =
       (3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2) * Q ^ 2 := by
   ring
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Neck
+
+universe u
 
 theorem exists_spatial_neck_scalar_time_constant :
     ∃ Cneck : ℝ, 0 < Cneck ∧

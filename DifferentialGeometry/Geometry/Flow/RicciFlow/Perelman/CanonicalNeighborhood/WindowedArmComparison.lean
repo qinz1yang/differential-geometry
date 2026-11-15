@@ -14,8 +14,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.ThreeManifold
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Comparison
@@ -39,7 +40,7 @@ noncomputable def MinimizingArm.scaleMetric
     have ht' : t / Real.sqrt Q ∈ Icc 0 a.length :=
       ⟨div_nonneg ht.1 hq.le, (div_le_iff₀ hq).mpr (by simpa only [mul_comm] using ht.2)⟩
     change (riemannianEDistOf (DifferentialGeometry.scaleMetric _ _ _) _ _).toReal = _
-    rw [edistOf_scale, DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a hs' ht', ENNReal.toReal_mul,
+    rw [edistOf_scale, DifferentialGeometry.Topology.ThreeManifold.MinimizingArm.edistOf_eq a hs' ht', ENNReal.toReal_mul,
       ENNReal.toReal_ofReal hq.le, ENNReal.toReal_ofReal (abs_nonneg _),
       ← sub_div, abs_div, abs_of_pos hq, mul_div_cancel₀ _ hq.ne']
 
@@ -82,7 +83,7 @@ theorem _root_.DifferentialGeometry.Geometry.Curvature.SecLower.sectionalBounded
   intro v w
   exact hsec y hball v w
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology.ThreeManifold
 end
 
 end
@@ -92,7 +93,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -126,7 +127,7 @@ private theorem tendsto_inverse_sq_mul_max_of_linear_length_bound
     ((hn i).le.trans ((hL i 0).1.trans (le_max_left _ _)))) hbound (by simpa only [mul_zero] using hinv.const_mul 2)
   simpa only [mul_zero] using hh
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 end
 
 end
@@ -141,6 +142,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -226,6 +229,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -271,7 +275,7 @@ theorem exists_windowed_tolerances_for_original_arm_comparisonAngles :
       (v : ℝ) (hv : v ∈ Icc 0 (L i j)) :
       riemannianEDistOf (g i) ((normalized i j).point s) ((normalized i j).point v) =
         ENNReal.ofReal |s - v| :=
-    DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq (normalized i j) ⟨hs.1, hs.2.trans (hLlength i j)⟩
+    DifferentialGeometry.Topology.ThreeManifold.MinimizingArm.edistOf_eq (normalized i j) ⟨hs.1, hs.2.trans (hLlength i j)⟩
       ⟨hv.1, hv.2.trans (hLlength i j)⟩
   have hend (i : ℕ) (j : Fin 2) : (normalized i j).point (L i j) = (arms i j).point (ell i j) := by
     change (arms i j).point ((Real.sqrt (Q i) * ell i j) / Real.sqrt (Q i)) = _

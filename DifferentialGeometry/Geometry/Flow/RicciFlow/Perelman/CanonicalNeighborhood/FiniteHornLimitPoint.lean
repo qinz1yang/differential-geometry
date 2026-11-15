@@ -11,8 +11,10 @@ noncomputable section
 open Filter Manifold Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -96,4 +98,4 @@ theorem finiteHorn_isCompact_closure_subend (g : SmoothRiemannianMetric ThreeSpa
       exact mem_iUnion.mpr ⟨y, mem_iUnion.mpr ⟨mem_insert_of_mem _ hyT, hxy⟩⟩
   exact isCompact_iff_totallyBounded_isComplete.mpr ⟨htb.closure, isClosed_closure.isComplete⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck.FiniteHorn

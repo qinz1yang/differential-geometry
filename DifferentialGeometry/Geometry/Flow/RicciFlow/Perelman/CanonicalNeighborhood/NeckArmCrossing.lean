@@ -18,6 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -34,7 +35,7 @@ theorem StrongNeck.exists_arm_slice_crossing
   have hgamma : ContinuousOn (fun v => (neck.map.symm (a.point v)).2) (Icc 0 s) :=
     continuous_snd.continuousOn.comp
       (neck.map.symm.contMDiffOn_toFun.continuousOn.comp
-        ((DifferentialGeometry.Geometry.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc le_rfl hs.2)) himage)
+        ((DifferentialGeometry.Topology.ThreeManifold.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc le_rfl hs.2)) himage)
       (mapsTo_univ _ _)
   have hzero : (neck.map.symm (a.point 0)).2 = 0 := by
     have hcenter : (neck.center, (0 : ℝ)) ∈ neck.map.source :=
@@ -70,8 +71,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.ThreeManifold
 
+open DifferentialGeometry.RicciFlow (SolutionOn)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -106,7 +109,7 @@ theorem MinimizingArm.not_mem_centralSphere_of_scaled_radius
   have hmono := mul_le_mul_of_nonneg_left hw.1 hQ.le
   nlinarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology.ThreeManifold
 end
 
 end
@@ -116,8 +119,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.ThreeManifold
 
+open DifferentialGeometry.RicciFlow (SolutionOn)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -142,6 +147,19 @@ theorem MinimizingArm.not_mem_centralSphere_of_height_reserve
   rw [ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) hR.le),
     ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) hs.1)] at hreal
   exact a.not_mem_centralSphere_of_scaled_radius nk (hreserve.trans hreal)
+
+end DifferentialGeometry.Topology.ThreeManifold
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
+
+universe u
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem exists_transversePath_of_opposite_slices_of_radial_reserve
     {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}

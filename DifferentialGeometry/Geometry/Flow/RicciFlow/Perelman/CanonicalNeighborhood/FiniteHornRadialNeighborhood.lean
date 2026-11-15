@@ -13,8 +13,10 @@ open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
@@ -29,4 +31,4 @@ theorem finiteHorn_eventually_mem_subend (g : SmoothRiemannianMetric ThreeSpaceM
   have hnear := hw.eventually (Metric.ball_mem_nhds H.endpoint hdelta)
   exact hnear.mono (fun n hn => hball (w n) hn)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck.FiniteHorn

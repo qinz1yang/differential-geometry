@@ -9,7 +9,7 @@ open Bundle Manifold Set
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -47,7 +47,7 @@ protected theorem MinimizingArm.continuousOn_point [T2Space M] {g : SmoothRieman
     intro y hy z hz
     rw [IsRiemannianManifold.out (I := ThreeSpaceModel) (a.point y) (a.point z), ENNReal.coe_one,
       one_mul, edist_dist, Real.dist_eq]
-    exact le_of_eq (DifferentialGeometry.Geometry.MinimizingArm.edistOf_eq a hy hz)
+    exact le_of_eq (DifferentialGeometry.Topology.ThreeManifold.MinimizingArm.edistOf_eq a hy hz)
   exact hlip.continuousOn
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.ThreeManifold

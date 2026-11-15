@@ -12,8 +12,9 @@ noncomputable section
 open Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -39,6 +40,15 @@ private theorem distance_toReal_oscillation_le
     have hlower := riemannianEDistOf_toReal_triangle g p z v hpz hzv
     rw [riemannianEDistOf_comm g z v] at hlower
     exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -142,7 +152,7 @@ theorem StrongNeck.le_edistOf_of_height [T2Space M] {J : RealTimeInterval}
   have hb : |l| ≤ R := abs_le.mpr ⟨hz.2.1, hz.2.2⟩
   linarith
 
-theorem MinimizingArm.not_mem_centralSphere_of_far [T2Space M] {J : RealTimeInterval}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.MinimizingArm.not_mem_centralSphere_of_far [T2Space M] {J : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ}
     (a : MinimizingArm (S.base.metric t) x) (neck : StrongNeck S eps x t)
     {Dc : ℝ} (hDc : 0 ≤ Dc)
