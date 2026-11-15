@@ -50,7 +50,7 @@ theorem kochLammEarly0_int {T t : ℝ} {A₁ A_q : ℝ≥0}
       _ = ∑' k : ℕ, shellMass t f x k := by rfl
       _ ≤ ∑' k : ℕ,
           nearHeatC V * (A₁ : ℝ≥0∞) *
-            ENNReal.ofReal (shellWeight (Module.finrank ℝ V) k) := by
+            ENNReal.ofReal (kochLammLateLinWt (Module.finrank ℝ V) k) := by
         exact ENNReal.tsum_le_tsum (shellMass_le ht htT f x hsrc)
       _ = earlyHeatC V * (A₁ : ℝ≥0∞) := by
         rw [ENNReal.tsum_mul_left]

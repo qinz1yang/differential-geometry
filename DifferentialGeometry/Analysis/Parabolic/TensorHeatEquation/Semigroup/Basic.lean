@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.EigenBasis
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Approximation
 
 @[expose] public section
 
@@ -32,11 +33,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-abbrev TensorEigenIdx (g : SmoothRiemannianMetric I M) (r s : ℕ) : Type _ :=
-  Σ μ : TensorNonzeroResolventEigenvalue (I := I) (M := M) g r s,
-    Fin (Module.finrank ℝ
-      (tensorResolventEigenspace (I := I) (M := M) g r s μ.val))
 
 noncomputable abbrev TensorEigenIdx.lambda
     {g : SmoothRiemannianMetric I M} {r s : ℕ}

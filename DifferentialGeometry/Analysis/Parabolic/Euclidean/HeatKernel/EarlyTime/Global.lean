@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Covering.Quantitative
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Near
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Series
 
 @[expose] public section
 
@@ -16,11 +17,7 @@ namespace Analysis
 namespace Parabolic
 namespace Euclidean
 
-def shellWeight (d k : ℕ) : ℝ :=
-  (5 * ((k + 1 : ℕ) : ℝ)) ^ d *
-    Real.exp (-(4 : ℝ)⁻¹ * (k : ℝ))
-
-theorem shellWeight_sum (d : ℕ) : Summable (shellWeight d) := by
+theorem shellWeight_sum (d : ℕ) : Summable (kochLammLateLinWt d) := by
   have hbase := Real.summable_pow_mul_exp_neg_nat_mul d
     (by norm_num : 0 < (4 : ℝ)⁻¹)
   have hsucc := hbase.comp_injective Nat.succ_injective
@@ -29,7 +26,7 @@ theorem shellWeight_sum (d : ℕ) : Summable (shellWeight d) := by
   refine hmul.congr ?_
   intro k
   symm
-  simp only [shellWeight, Function.comp_apply, Nat.cast_succ]
+  simp only [kochLammLateLinWt, Function.comp_apply, Nat.cast_succ]
   rw [mul_pow]
   calc
     5 ^ d * (k + 1 : ℝ) ^ d *
@@ -49,7 +46,7 @@ theorem shellWeight_sum (d : ℕ) : Summable (shellWeight d) := by
     _ = _ := rfl
 
 def shellSeries (d : ℕ) : ℝ≥0∞ :=
-  ∑' k : ℕ, ENNReal.ofReal (shellWeight d k)
+  ∑' k : ℕ, ENNReal.ofReal (kochLammLateLinWt d k)
 
 def earlyHeatC (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     : ℝ≥0∞ :=
@@ -155,7 +152,7 @@ theorem shellMass_le {T t : ℝ} {C : ℝ≥0∞}
     (hsrc : SourceCarlesonBound T C f) (k : ℕ) :
     shellMass t f x k ≤
       nearHeatC V * C *
-        ENNReal.ofReal (shellWeight (Module.finrank ℝ V) k) := by
+        ENNReal.ofReal (kochLammLateLinWt (Module.finrank ℝ V) k) := by
   let rho := heatScale t
   have hrho : 0 < rho := heatScale_pos ht
   obtain ⟨s, hcard, hcover⟩ := exists_shell_cover x hrho k
@@ -317,7 +314,7 @@ theorem shellMass_le {T t : ℝ} {C : ℝ≥0∞}
             Real.exp (-(4 : ℝ)⁻¹ * (k : ℝ))) := by
       gcongr
     _ = nearHeatC V * C *
-          ENNReal.ofReal (shellWeight (Module.finrank ℝ V) k) := rfl
+          ENNReal.ofReal (kochLammLateLinWt (Module.finrank ℝ V) k) := rfl
 
 def heatEarly0 (t : ℝ) (f : ℝ × V → F) (x : V) : F :=
   ∫ z in (Set.Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)),
@@ -348,7 +345,7 @@ theorem heatEarly0_norm {T t : ℝ} {C : ℝ≥0∞}
     _ = ∑' k : ℕ, shellMass t f x k := by rfl
     _ ≤ ∑' k : ℕ,
         nearHeatC V * C *
-          ENNReal.ofReal (shellWeight (Module.finrank ℝ V) k) := by
+          ENNReal.ofReal (kochLammLateLinWt (Module.finrank ℝ V) k) := by
       exact ENNReal.tsum_le_tsum (shellMass_le ht htT f x hsrc)
     _ = earlyHeatC V * C := by
       rw [ENNReal.tsum_mul_left]

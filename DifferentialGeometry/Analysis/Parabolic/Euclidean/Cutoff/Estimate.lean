@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Basic
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.Basic
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.Cutoff
 
 @[expose] public section
 
@@ -19,29 +20,15 @@ abbrev Estimate.Euc (n : Type*) := EuclideanSpace Real n
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F]
 
-def parabolicMatrixCutoffCommutatorSupConst
-    (A : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal) : NNReal :=
-  (∑ i, ∑ j, 2 * (A i j * Mdchi * Mdu)) +
-    ∑ i, ∑ j, A i j * Md2chi * Mu
-
-def parabolicMatrixCutoffCommutatorHolderConst
-    (A Ka : n → n → NNReal)
-    (Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu : NNReal) : NNReal :=
-  ∑ i, ∑ j,
-    (2 * ((A i j * Mdchi) * Kdu +
-      Mdu * (A i j * Kdchi + Mdchi * Ka i j)) +
-    (A i j * Md2chi) * Ku +
-      Mu * (A i j * Kd2chi + Md2chi * Ka i j))
-
 omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
   [NormedSpace Real F] in
 theorem parabolicMatrixCutoffCommutatorSupConst_add
     (A : n → n → NNReal) (Mdchi Md2chi Mdu₁ Mdu₂ Mu₁ Mu₂ : NNReal) :
-    parabolicMatrixCutoffCommutatorSupConst A Mdchi
+    matrixCutoffCommutatorSupConst A Mdchi
         (Mdu₁ + Mdu₂) Md2chi (Mu₁ + Mu₂) =
-      parabolicMatrixCutoffCommutatorSupConst A Mdchi Mdu₁ Md2chi Mu₁ +
-        parabolicMatrixCutoffCommutatorSupConst A Mdchi Mdu₂ Md2chi Mu₂ := by
-  unfold parabolicMatrixCutoffCommutatorSupConst
+      matrixCutoffCommutatorSupConst A Mdchi Mdu₁ Md2chi Mu₁ +
+        matrixCutoffCommutatorSupConst A Mdchi Mdu₂ Md2chi Mu₂ := by
+  unfold matrixCutoffCommutatorSupConst
   simp only [mul_add, Finset.sum_add_distrib]
   ring
 
@@ -50,10 +37,10 @@ omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
 theorem parabolicMatrixCutoffCommutatorSupConst_nnreal_mul
     (d : NNReal) (A : n → n → NNReal)
     (Mdchi Mdu Md2chi Mu : NNReal) :
-    parabolicMatrixCutoffCommutatorSupConst A Mdchi
+    matrixCutoffCommutatorSupConst A Mdchi
         (d * Mdu) Md2chi (d * Mu) =
-      d * parabolicMatrixCutoffCommutatorSupConst A Mdchi Mdu Md2chi Mu := by
-  unfold parabolicMatrixCutoffCommutatorSupConst
+      d * matrixCutoffCommutatorSupConst A Mdchi Mdu Md2chi Mu := by
+  unfold matrixCutoffCommutatorSupConst
   rw [mul_add]
   congr 1
   · rw [Finset.mul_sum]
@@ -76,14 +63,14 @@ omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
 theorem parabolicMatrixCutoffCommutatorHolderConst_add
     (A Ka : n → n → NNReal) (Kdchi Kd2chi Mdchi Md2chi : NNReal)
     (Kdu₁ Kdu₂ Ku₁ Ku₂ Mdu₁ Mdu₂ Mu₁ Mu₂ : NNReal) :
-    parabolicMatrixCutoffCommutatorHolderConst A Ka Kdchi
+    matrixCutoffCommutatorHolderConst A Ka Kdchi
         (Kdu₁ + Kdu₂) Kd2chi (Ku₁ + Ku₂) Mdchi
         (Mdu₁ + Mdu₂) Md2chi (Mu₁ + Mu₂) =
-      parabolicMatrixCutoffCommutatorHolderConst A Ka Kdchi
+      matrixCutoffCommutatorHolderConst A Ka Kdchi
           Kdu₁ Kd2chi Ku₁ Mdchi Mdu₁ Md2chi Mu₁ +
-        parabolicMatrixCutoffCommutatorHolderConst A Ka Kdchi
+        matrixCutoffCommutatorHolderConst A Ka Kdchi
           Kdu₂ Kd2chi Ku₂ Mdchi Mdu₂ Md2chi Mu₂ := by
-  unfold parabolicMatrixCutoffCommutatorHolderConst
+  unfold matrixCutoffCommutatorHolderConst
   simp only [mul_add, add_mul, Finset.sum_add_distrib]
   ring
 
@@ -92,11 +79,11 @@ omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
 theorem parabolicMatrixCutoffCommutatorHolderConst_nnreal_mul
     (d : NNReal) (A Ka : n → n → NNReal)
     (Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu : NNReal) :
-    parabolicMatrixCutoffCommutatorHolderConst A Ka Kdchi
+    matrixCutoffCommutatorHolderConst A Ka Kdchi
         (d * Kdu) Kd2chi (d * Ku) Mdchi (d * Mdu) Md2chi (d * Mu) =
-      d * parabolicMatrixCutoffCommutatorHolderConst A Ka Kdchi
+      d * matrixCutoffCommutatorHolderConst A Ka Kdchi
         Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu := by
-  unfold parabolicMatrixCutoffCommutatorHolderConst
+  unfold matrixCutoffCommutatorHolderConst
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
@@ -122,10 +109,10 @@ theorem norm_parabolicMatrixCutoffCommutator_le
     (huNorm : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu)
     (p : ParabolicPoint (Estimate.Euc n)) (hp : p ∈ Q) :
     ‖parabolicMatrixCutoffCommutator a dchi d2chi u du p‖ ≤
-      parabolicMatrixCutoffCommutatorSupConst A Mdchi Mdu Md2chi Mu := by
+      matrixCutoffCommutatorSupConst A Mdchi Mdu Md2chi Mu := by
   unfold parabolicMatrixCutoffCommutator
   refine (norm_sum_le _ _).trans ?_
-  rw [parabolicMatrixCutoffCommutatorSupConst, NNReal.coe_add]
+  rw [matrixCutoffCommutatorSupConst, NNReal.coe_add]
   push_cast
   calc
     ∑ i, ‖∑ j,
@@ -225,7 +212,7 @@ theorem eSupNormOn_parabolicMatrixCutoffCommutator_le
     (hd2chiNorm : ∀ p, p ∈ Q → ‖d2chi p‖ ≤ Md2chi)
     (huNorm : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu) :
     eSupNormOn Q (parabolicMatrixCutoffCommutator a dchi d2chi u du) ≤
-      parabolicMatrixCutoffCommutatorSupConst A Mdchi Mdu Md2chi Mu := by
+      matrixCutoffCommutatorSupConst A Mdchi Mdu Md2chi Mu := by
   rw [eSupNormOn_le]
   intro p hp
   rw [ENNReal.ofReal_le_coe]
@@ -254,7 +241,7 @@ theorem parabolicMatrixCutoffCommutator_holderWith_restrict
     (hduNorm : ∀ p, p ∈ Q → ‖du p‖ ≤ Mdu)
     (hd2chiNorm : ∀ p, p ∈ Q → ‖d2chi p‖ ≤ Md2chi)
     (huNorm : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu) :
-    HolderWith (parabolicMatrixCutoffCommutatorHolderConst A Ka
+    HolderWith (matrixCutoffCommutatorHolderConst A Ka
       Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu) alpha
       (Q.domRestrict (parabolicMatrixCutoffCommutator a dchi d2chi u du)) := by
   classical
@@ -463,7 +450,7 @@ theorem parabolicMatrixCutoffCommutator_holderWith_restrict
             u p.1.time p.1.space))
     (fun i _hi ↦ hinner i)
   convert hall using 1
-  · simp only [parabolicMatrixCutoffCommutatorHolderConst, C, D, two_mul,
+  · simp only [matrixCutoffCommutatorHolderConst, C, D, two_mul,
       add_assoc]
   · rfl
 
@@ -491,7 +478,7 @@ theorem parabolicMatrixCutoffCommutator_holderWith_restrict_of_eq_zero_outside
     (huNorm : ∀ p, p ∈ Q → p ∈ U → ‖u p.time p.space‖ ≤ Mu)
     (hdchiZero : ∀ p, p ∈ Q → p ∉ U → dchi p = 0)
     (hd2chiZero : ∀ p, p ∈ Q → p ∉ U → d2chi p = 0) :
-    HolderWith (parabolicMatrixCutoffCommutatorHolderConst A Ka
+    HolderWith (matrixCutoffCommutatorHolderConst A Ka
       Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu) alpha
       (Q.domRestrict (parabolicMatrixCutoffCommutator a dchi d2chi u du)) := by
   classical
@@ -724,7 +711,7 @@ theorem parabolicMatrixCutoffCommutator_holderWith_restrict_of_eq_zero_outside
           (EuclideanSpace.basisFun n Real j)) • u p.1.time p.1.space))
     (fun i _hi ↦ hinner i)
   convert hall using 1
-  · simp only [parabolicMatrixCutoffCommutatorHolderConst, C, D, two_mul,
+  · simp only [matrixCutoffCommutatorHolderConst, C, D, two_mul,
       add_assoc]
   · rfl
 
@@ -732,14 +719,14 @@ def parabolicCutoffOperatorCommutatorSupConst
     (A : n → n → NNReal) (MdtimeChi Mdchi Mdu Md2chi Mu : NNReal) :
     NNReal :=
   MdtimeChi * Mu +
-    parabolicMatrixCutoffCommutatorSupConst A Mdchi Mdu Md2chi Mu
+    matrixCutoffCommutatorSupConst A Mdchi Mdu Md2chi Mu
 
 def parabolicCutoffOperatorCommutatorHolderConst
     (A Ka : n → n → NNReal)
     (KdtimeChi Kdchi Kdu Kd2chi Ku MdtimeChi Mdchi Mdu Md2chi Mu :
       NNReal) : NNReal :=
   MdtimeChi * Ku + Mu * KdtimeChi +
-    parabolicMatrixCutoffCommutatorHolderConst A Ka
+    matrixCutoffCommutatorHolderConst A Ka
       Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu
 
 omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
@@ -899,14 +886,14 @@ theorem parabolicCutoffOperatorCommutator_holderWith_restrict
     a dchi d2chi u du A Ka Mdchi Mdu Md2chi Mu ha hdchi hdu hd2chi hu
       haNorm hdchiNorm hduNorm hd2chiNorm huNorm
   have hmatrixNeg : HolderWith
-      (parabolicMatrixCutoffCommutatorHolderConst A Ka
+      (matrixCutoffCommutatorHolderConst A Ka
         Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu) alpha
       (fun p : Q ↦ -parabolicMatrixCutoffCommutator
         a dchi d2chi u du p.1) := by
     intro p q
     let h : edist (parabolicMatrixCutoffCommutator a dchi d2chi u du p.1)
         (parabolicMatrixCutoffCommutator a dchi d2chi u du q.1) ≤
-          (parabolicMatrixCutoffCommutatorHolderConst A Ka
+          (matrixCutoffCommutatorHolderConst A Ka
             Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu : ENNReal) *
               edist p q ^ (alpha : Real) := hmatrix p q
     simpa only [edist_neg_neg] using h
@@ -1009,7 +996,7 @@ theorem parabolicCutoffOperatorCommutator_holderWith_restrict_of_eq_zero_outside
       a dchi d2chi u du A Ka Mdchi Mdu Md2chi Mu ha hdchi hdu hd2chi hu
       haNorm hdchiNorm hduNorm hd2chiNorm huNorm hdchiZero hd2chiZero
   have hmatrixNeg : HolderWith
-      (parabolicMatrixCutoffCommutatorHolderConst A Ka
+      (matrixCutoffCommutatorHolderConst A Ka
         Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu) alpha
       (Q.domRestrict (fun p ↦ -parabolicMatrixCutoffCommutator
         a dchi d2chi u du p)) := by

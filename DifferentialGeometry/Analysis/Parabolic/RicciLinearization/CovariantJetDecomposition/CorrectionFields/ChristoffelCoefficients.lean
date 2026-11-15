@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.RiemannFixedFrameBicontraction
 public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
@@ -951,22 +952,16 @@ theorem correctionField_raisedKoszulFib_metricPerturbationPath_jointContMDiffOn 
   intro om
   exact correctionField_raisedKoszulFibAppOm_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' om
 
-noncomputable def correctionFieldChristoffelCoeff1Fib (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SBundle.Tensor0SSpace 3 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x :=
-  (show Tensor0SBundle.Tensor0SSpace 1 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-      raisedKoszulFib (I := I) g₀ g₁ x).comp
-    (cometricDoubleTraceFib (I := I) g₁ 1 x)
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem correctionFieldChristoffelCoeff1Fib_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (D : Tensor0SBundle.Tensor0SSpace 3 I x) :
-    correctionFieldChristoffelCoeff1Fib (I := I) g₀ g₁ x D =
+    linearizedRicciFirstOrderFib (I := I) g₀ g₁ x D =
       (show Tensor0SBundle.Tensor0SSpace 1 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
           raisedKoszulFib (I := I) g₀ g₁ x)
         (cometricDoubleTraceFib (I := I) g₁ 1 x D) := by
-  rw [correctionFieldChristoffelCoeff1Fib, ContinuousLinearMap.comp_apply]
+  rw [linearizedRicciFirstOrderFib, ContinuousLinearMap.comp_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [SigmaCompactSpace M] in
@@ -975,14 +970,14 @@ theorem correctionFieldChristoffelCoeff1Fib_contMDiff (g₀ g₁ : SmoothRiemann
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 3 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 3 2 ℝ E)
         (E := fun z : M => Tensor0SBundle.TensorRSSpace 3 2 I z) x
-        (correctionFieldChristoffelCoeff1Fib (I := I) g₀ g₁ x)) := by
+        (linearizedRicciFirstOrderFib (I := I) g₀ g₁ x)) := by
   classical
   apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
     (F₁ := Tensor0SBundle.Tensor0SModel 3 ℝ E)
       (V₁ := fun x : M => Tensor0SBundle.Tensor0SSpace 3 I x)
     (F₂ := Tensor0SBundle.Tensor0SModel 2 ℝ E)
       (V₂ := fun x : M => Tensor0SBundle.Tensor0SSpace 2 I x)
-    (φ := fun x : M => correctionFieldChristoffelCoeff1Fib (I := I) g₀ g₁ x)
+    (φ := fun x : M => linearizedRicciFirstOrderFib (I := I) g₀ g₁ x)
   intro Y
   have hdt : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 1 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 1 ℝ E)
@@ -1004,7 +999,7 @@ noncomputable def correctionFieldChristoffelCoeff1 (g₀ g₁ : SmoothRiemannian
     SmoothCcTensor g₀ 3 2 where
   toSection :=
     { toFun := fun x : M =>
-        (show Tensor0SBundle.TensorRSSpace 3 2 I x from correctionFieldChristoffelCoeff1Fib (I := I) g₀ g₁
+        (show Tensor0SBundle.TensorRSSpace 3 2 I x from linearizedRicciFirstOrderFib (I := I) g₀ g₁
           x)
       contMDiff_toFun := correctionFieldChristoffelCoeff1Fib_contMDiff (I := I) g₀ g₁ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
@@ -1015,7 +1010,7 @@ omit [I.Boundaryless] in
 @[simp] theorem correctionFieldChristoffelCoeff1_toSection (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (correctionFieldChristoffelCoeff1 (I := I) (M := M) g₀ g₁).toSection x =
       (show Tensor0SBundle.TensorRSSpace 3 2 I x from
-        correctionFieldChristoffelCoeff1Fib (I := I) g₀ g₁ x) :=
+        linearizedRicciFirstOrderFib (I := I) g₀ g₁ x) :=
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -1037,7 +1032,7 @@ theorem correctionFieldChristoffelCoeff1_metricPerturbationPath_jointSmooth (g�
       (V₂ := fun x : M => Tensor0SBundle.Tensor0SSpace 2 I x)
     (φ := fun p : M × ℝ =>
       (show Tensor0SBundle.Tensor0SSpace 3 I p.1 →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I p.1 from
-        correctionFieldChristoffelCoeff1Fib (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1))
+        linearizedRicciFirstOrderFib (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1))
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun Y => by
       have hZ := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 1) g₀ T T' hδ
