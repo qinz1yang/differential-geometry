@@ -14,7 +14,16 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
+end DifferentialGeometry.Geometry.Metric.Comparison
+
+open DifferentialGeometry.Geometry.Metric.Comparison
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -51,7 +60,7 @@ private theorem openPullbackMetric_rm04
   rfl
 
 omit [SigmaCompactSpace M] in
-theorem MetricComparisonOn.secLower_image
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.secLower_image
     {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {A : Set N} {times : Set ℝ}
     {order : ℕ} {eps c K : ℝ} (P : MetricComparisonOn h g F A times order eps)
@@ -111,4 +120,4 @@ theorem MetricComparisonOn.secLower_image
   rw [haU, hbU] at hh
   exact hh
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Curvature

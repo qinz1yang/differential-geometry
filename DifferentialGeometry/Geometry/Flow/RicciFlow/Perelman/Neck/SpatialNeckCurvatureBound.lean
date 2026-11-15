@@ -13,7 +13,10 @@ open Set Manifold
 open scoped Manifold ContDiff
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -76,4 +79,4 @@ theorem SpatialNeck.sqrt_rmNormSq_map_le {M : Type*} [TopologicalSpace M]
   rw [inv_mul_le_iff₀ hQ] at hb
   linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

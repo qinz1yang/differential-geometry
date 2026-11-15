@@ -20,7 +20,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -127,4 +130,4 @@ theorem SpatialNeck.metricRm04_section_lower_bound
   erw [hd, hd]
   exact metricRm04_map_horizontal_lower_bound nk heps x u v
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

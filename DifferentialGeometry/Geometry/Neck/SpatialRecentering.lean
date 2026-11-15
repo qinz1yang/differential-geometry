@@ -62,7 +62,10 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open Geometry.Curvature CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Surgery.Topology (Sphere ThreeSpace)
@@ -234,6 +237,6 @@ theorem SpatialNeck.exists_at_coordinate_of_scalar_close
     comparison := Geometry.Metric.MetricComparisonOn.mono shifted (subset_refl _) horder le_rfl }
   exact ⟨out, rfl, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end

@@ -21,7 +21,10 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
@@ -48,13 +51,15 @@ private theorem CapCore.nonempty_preimage_open {X : Set M} (cap : CapCore X)
   change y ∈ inc.target
   exact hinc_target.symm ▸ hXO hy
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Topology.SphericalCapping
 
 open Set _root_.Metric
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 local instance CylindricalCoreCapping.cellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
@@ -80,7 +85,7 @@ private theorem isPoincareStandard_component_of_capCore_union_cap
     change C.cap b x ∈ N.componentSet c
     rw [← hcover]
     exact Or.inr (mem_range_self x)
-  obtain ⟨capU⟩ := cap.nonempty_preimage_open U hKU
+  obtain ⟨capU⟩ := DifferentialGeometry.Geometry.Neck.CapCore.nonempty_preimage_open cap U hKU
   let f : ClosedCell 3 → U := fun x => ⟨C.cap b x, hfU x⟩
   have hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f := by
     apply DifferentialGeometry.Topology.isSmoothEmbedding_of_lift_through_localDiffeomorph

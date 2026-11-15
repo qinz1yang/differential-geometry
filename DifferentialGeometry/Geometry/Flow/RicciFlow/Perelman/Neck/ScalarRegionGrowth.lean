@@ -10,7 +10,10 @@ set_option autoImplicit false
 open Set
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -43,7 +46,7 @@ theorem SpatialNeck.scalar_le_on_union_slab
     (hP : P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹))
     {B : ℝ} (hB : ∀ x ∈ W, metricScalarAt g x ≤ B) :
     ∀ x ∈ V, metricScalarAt g x ≤ (1 + 4323 * eps) * B :=
-  nk.scalar_le_on_union_region hV.subset hp hP hB
+  DifferentialGeometry.Geometry.Neck.SpatialNeck.scalar_le_on_union_region nk hV.subset hp hP hB
 
 theorem scalar_le_mul_prod_of_neck_region_growth
     (W A : ℕ → Set M) (eps : ℕ → ℝ) (p : ℕ → M)
@@ -58,7 +61,7 @@ theorem scalar_le_mul_prod_of_neck_region_growth
   induction n with
   | zero => simpa only [Finset.range_zero, Finset.prod_empty, one_mul] using hinitial
   | succ n ih =>
-    have hstep := (nk n).scalar_le_on_union_region (hnext n) (hcenter n) (hcontrolled n) ih
+    have hstep := DifferentialGeometry.Geometry.Neck.SpatialNeck.scalar_le_on_union_region (nk n) (hnext n) (hcenter n) (hcontrolled n) ih
     intro x hx
     rw [Finset.prod_range_succ]
     exact (hstep x hx).trans (le_of_eq (by ring))
@@ -76,4 +79,4 @@ theorem scalar_le_mul_pow_of_neck_region_growth
     scalar_le_mul_prod_of_neck_region_growth W A (fun _ => eps) p nk
       hnext hcenter hcontrolled hinitial
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

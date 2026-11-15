@@ -15,6 +15,12 @@ noncomputable section
 open Set Bundle Filter
 open scoped Manifold ContDiff Topology
 
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
+end DifferentialGeometry.Geometry.Metric.Comparison
+
+open DifferentialGeometry.Geometry.Metric.Comparison
+
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -139,6 +145,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Geometry.Metric (riemannianBallOf_subset_interior_riemannianClosedBallOf)
 
 section Comparison
@@ -151,7 +158,7 @@ variable {P : Type*} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifol
   {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 omit [SigmaCompactSpace L] in
-theorem WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞)
+theorem _root_.DifferentialGeometry.Geometry.Neck.WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞)
     {K : Set L} (hK : IsCompact K) (hKG : K ⊆ G.source)
     (A : Tensor0SField (I := ThreeSpaceModel) (M := M) (n := ∞) 2) :
     ∃ B : Tensor0SField (I := ThreeSpaceModel) (M := L) (n := ∞) 2, ∀ y ∈ K,
@@ -171,7 +178,7 @@ theorem WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback (G : Part
   funext j
   exact DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo G subset_rfl _ (v j)
 
-def MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+def _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel Q} {F : P → Q} {U : Set P} {times : Set ℝ} {order : ℕ}
     {eps : ℝ} (C : MetricComparisonOn h g F U times order eps) (Ψ : L ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ P)
     (g' : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞)
@@ -183,7 +190,7 @@ def MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemannianMetri
     MetricComparisonOn (fun s => DifferentialGeometry.Diffeomorph.pullbackMetricCross (h s) Ψ)
       g' G (Ψ ⁻¹' U) times order eps := by
   classical
-  have hB := fun s => WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback G hK hKG
+  have hB := fun s => DifferentialGeometry.Geometry.Neck.WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback G hK hKG
     (metricTensorField (I := ThreeSpaceModel) (g' s))
   choose B hB using hB
   refine
@@ -230,7 +237,7 @@ def MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemannianMetri
     exact C.close a b hab s hs (Ψ y) hy
 
 omit [SigmaCompactSpace L] [T2Space P] [SigmaCompactSpace P] in
-theorem riemannianClosedBallOf_pullbackMetricCross_symm
+theorem _root_.DifferentialGeometry.Geometry.Neck.riemannianClosedBallOf_pullbackMetricCross_symm
     (g : SmoothRiemannianMetric ThreeSpaceModel P) (Ψ : L ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ P) (p : P) (r : ℝ) :
     riemannianClosedBallOf (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Ψ)
         (Ψ.symm p) r = Ψ ⁻¹' riemannianClosedBallOf g p r := by
@@ -239,7 +246,7 @@ theorem riemannianClosedBallOf_pullbackMetricCross_symm
       (Ψ.symm p) y ≤ _ ↔ riemannianEDistOf g p (Ψ y) ≤ _
   rw [DifferentialGeometry.riemannianEDistOf_pullbackMetricCross, Diffeomorph.apply_symm_apply]
 
-private theorem preservesTangentOrientationAt_comp {A B C : Type*} [TopologicalSpace A]
+private theorem _root_.DifferentialGeometry.Geometry.Neck.preservesTangentOrientationAt_comp {A B C : Type*} [TopologicalSpace A]
     [ChartedSpace ThreeSpace A] [IsManifold ThreeSpaceModel ∞ A] [TopologicalSpace B] [ChartedSpace ThreeSpace B]
     [IsManifold ThreeSpaceModel ∞ B] [TopologicalSpace C] [ChartedSpace ThreeSpace C] [IsManifold ThreeSpaceModel ∞ C]
     {oA : TangentOrientationSection A} {oB : TangentOrientationSection B}
@@ -354,7 +361,7 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
     have hK := hcpt
     have hKG := hGsub
     rw [hballs] at hK hKG ⊢
-    refine W.comparison.transportLocalIsometry Ψ g' G hK hKG ?_
+    refine DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.transportLocalIsometry W.comparison Ψ g' G hK hKG ?_
     intro s hs y hy v w
     have hFd : MDifferentiableAt ThreeSpaceModel ThreeSpaceModel W.embedding (Ψ y) :=
       W.embedding.mdifferentiableAt (by decide) (hsmall hy)

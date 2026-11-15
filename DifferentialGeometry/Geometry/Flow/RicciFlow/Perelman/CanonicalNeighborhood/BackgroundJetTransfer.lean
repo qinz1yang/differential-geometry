@@ -60,12 +60,19 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology BigOperators
 
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
+end DifferentialGeometry.Geometry.Metric.Comparison
+
+open DifferentialGeometry.Geometry.Metric.Comparison
+
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -82,11 +89,11 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance dischargeMidC1 : IsManifold ThreeSpaceModel 1 P :=
+private local instance _root_.DifferentialGeometry.Geometry.Metric.Comparison.dischargeMidC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [T2Space P] [SigmaCompactSpace P] in
-theorem jet_zero_eq_metric_difference {h : ℝ → SmoothRiemannianMetric J N}
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.jet_zero_eq_metric_difference {h : ℝ → SmoothRiemannianMetric J N}
     {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P} {U : Set N} {times : Set ℝ} {order : ℕ} {alpha : ℝ}
     (Phi : N ≃ₘ⟮J, ThreeSpaceModel⟯ P)
     (c₁ : MetricComparisonOn h k (Phi : N → P) U times order alpha) (s : ℝ) :
@@ -267,7 +274,7 @@ def StrongNeck.transportOfComparisons {Dm : RealTimeInterval}
       (DifferentialGeometry.Geometry.Metric.MetricComparisonOn.mono nk.comparison hsub horder2 le_rfl) hUopen hV horder heps ha halpha' hdiff)
     hsmall hKeps hbase hcore hVsource htime hjet
 
-def SpatialNeck.transportOfComparisons {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
+def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.transportOfComparisons {gm : SmoothRiemannianMetric ThreeSpaceModel P} {p : P}
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M} {alpha eps : ℝ} {V : Set P} {order' : ℕ}
     (nk : SpatialNeck gm alpha p) (hQ : 0 < metricScalarAt g x)
     (Fmap : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P M ∞)

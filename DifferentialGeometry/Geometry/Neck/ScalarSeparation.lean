@@ -11,7 +11,10 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -42,10 +45,11 @@ theorem SpatialNeck.edist_lower_bound_of_scalar_gt
   filter_upwards [Ioo_mem_nhdsLT (inv_pos.mpr nk.eps_pos)] with r hr
   exact hb r hr.1 hr.2
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -74,7 +78,7 @@ theorem endpoint_distance_lower_bound_of_spatial_necks_of_scalar_tendsto_atTop
         ENNReal.ofReal (ell n) := by
     filter_upwards [hnecks, hdist, hhigh, hlow] with n hn hd hb ha
     obtain ⟨nk⟩ := hn
-    exact (nk.edist_lower_bound_of_scalar_gt
+    exact (DifferentialGeometry.Geometry.Neck.SpatialNeck.edist_lower_bound_of_scalar_gt nk
       ((mul_lt_mul_of_pos_left ha hfactor).trans hb)).trans hd
   have hleft : Tendsto (fun n => ENNReal.ofReal
       (eps⁻¹ * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt (g n) (x n)))) atTop
@@ -89,7 +93,10 @@ theorem endpoint_distance_lower_bound_of_spatial_necks_of_scalar_tendsto_atTop
 
 end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -120,10 +127,11 @@ private theorem window_radius_lt_half_neck_depth
       have h := mul_lt_mul_of_pos_left hminus (inv_pos.mpr heps)
       linarith
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -189,7 +197,10 @@ theorem eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
 
 end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -209,7 +220,7 @@ theorem SpatialNeck.completion_dist_lower_bound_of_scalar_tendsto_atTop
   have hsep : ∀ᶠ i in l,
       eps⁻¹ * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g x) ≤ dist x (y i) := by
     filter_upwards [hscalar.eventually_gt_atTop ((1 + 4323 * eps) * metricScalarAt g x)] with i hi
-    have hbound := nk.edist_lower_bound_of_scalar_gt hi
+    have hbound := DifferentialGeometry.Geometry.Neck.SpatialNeck.edist_lower_bound_of_scalar_gt nk hi
     rw [← hmetric, edist_dist] at hbound
     exact (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp hbound
   apply ge_of_tendsto ((tendsto_const_nhds (x := (x : UniformSpace.Completion M))).dist hy)
@@ -224,7 +235,7 @@ theorem SpatialNeck.scalar_mul_completion_dist_sq_lower_bound_of_scalar_tendsto_
       metricScalarAt g x * dist (x : UniformSpace.Completion M) q ^ 2 := by
   have heps1 : eps < 1 := nk.eps_small.trans (by norm_num)
   have hroot := (div_le_iff₀ (Real.sqrt_pos.mpr nk.Q_pos)).mp
-    (nk.completion_dist_lower_bound_of_scalar_tendsto_atTop hmetric hy hscalar)
+    (DifferentialGeometry.Geometry.Neck.SpatialNeck.completion_dist_lower_bound_of_scalar_tendsto_atTop nk hmetric hy hscalar)
   have hsq := pow_le_pow_left₀
     (mul_nonneg (inv_nonneg.mpr nk.eps_pos.le) (Real.sqrt_nonneg (1 - eps))) hroot 2
   rw [mul_pow, mul_pow, Real.sq_sqrt (by linarith : 0 ≤ 1 - eps),
@@ -233,4 +244,4 @@ theorem SpatialNeck.scalar_mul_completion_dist_sq_lower_bound_of_scalar_tendsto_
 
 end
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

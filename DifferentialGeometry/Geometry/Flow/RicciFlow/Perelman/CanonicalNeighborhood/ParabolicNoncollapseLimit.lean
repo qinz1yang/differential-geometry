@@ -14,12 +14,19 @@ open Set Filter
 open scoped Topology ContDiff ENNReal
 
 
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
+end DifferentialGeometry.Geometry.Metric.Comparison
+
+open DifferentialGeometry.Geometry.Metric.Comparison
+
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
 open scoped _root_.Manifold
 
 universe u
@@ -30,10 +37,10 @@ variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeSpaceModel ∞ M] [IsManifold ThreeSpaceModel ∞ N] [T2Space M] [T2Space N] [SigmaCompactSpace N]
 
-private local instance comparisonTransferSourceC1 : IsManifold ThreeSpaceModel 1 M :=
+private local instance _root_.DifferentialGeometry.Geometry.Neck.comparisonTransferSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-theorem MetricComparisonOn.rmNormSq_image_le_of_rmNormSq_le
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_image_le_of_rmNormSq_le
     (g₀ : SmoothRiemannianMetric ThreeSpaceModel N) (hcomplete : RiemannianMetricComplete g₀)
     (p : N) {R : ℝ} (hR : 0 < R)
     {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
@@ -185,7 +192,7 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
       change r ^ 4 * normSq0S (S.base.metric s) y 4 (metricRm04At (S.base.metric s) y) ≤ 1
         at hlim
       linarith only [hlim]
-    have htr := C.rmNormSq_image_le_of_rmNormSq_le (S.base.metric t) hcomplete p hr heps.le
+    have htr := DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_image_le_of_rmNormSq_le (S.base.metric t) hcomplete p hr C heps.le
       heps10 hepsK le_rfl (hsub hs) (hsrc hyr) hyr hrm
     change (r / 5) ^ 4 * normSq0S ((X.term (f i)).S.base.metric s) (G y) 4
       (metricRm04At ((X.term (f i)).S.base.metric s) (G y)) ≤ 1

@@ -12,9 +12,14 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open CheegerGromovCompactness Geometry.Curvature Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem SpatialNeck.exists_restrict_target
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
@@ -173,15 +178,15 @@ theorem exists_spatial_neck_frontier_on_connectedComponent
       exact mem_iUnion₂.mpr ⟨i.val, i.property, ⟨(neck i.val).center, rfl⟩⟩
     have hxc : x ∈ connectedComponent c := hcomponent (hW.isClosed.frontier_subset hxfront)
     have hxp : x ∈ connectedComponent (point i.val) :=
-      (neck i.val).controlled_range_subset_connectedComponent
+      DifferentialGeometry.Geometry.Neck.SpatialNeck.controlled_range_subset_connectedComponent (neck i.val)
         ⟨((neck i.val).center, level i.val), hcontrolled i _, rfl⟩
     have heq : connectedComponent (point i.val) = connectedComponent c :=
       (connectedComponent_eq hxp).trans (connectedComponent_eq hxc).symm
     change _ ⊆ connectedComponent c
     rw [← heq]
-    exact (neck i.val).controlled_range_subset_connectedComponent
+    exact DifferentialGeometry.Geometry.Neck.SpatialNeck.controlled_range_subset_connectedComponent (neck i.val)
   choose hp nk hspec using
-    fun i : {i // i ∈ b} => (neck i.val).exists_restrict_target U (hcapture i)
+    fun i : {i // i ∈ b} => DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_restrict_target (neck i.val) U (hcapture i)
   have hcenter (i : {i // i ∈ b}) : (nk i).center = (neck i.val).center :=
     (hspec i).1
   have hmap (i : {i // i ∈ b}) (z : Cylinder)
@@ -219,4 +224,4 @@ theorem exists_spatial_neck_frontier_on_connectedComponent
     rw [hrange, hrange]
     exact (hdisjoint i.property j.property (fun h => hij (Subtype.ext h))).preimage _
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

@@ -9,7 +9,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -31,9 +34,9 @@ def SpatialCanonicalWitness.HasMargins {g : SmoothRiemannianMetric ThreeSpaceMod
 variable {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 m : ℝ} {x : M}
 
 theorem SpatialCanonicalWitness.HasMargins.enlarge_constants
-    {W : SpatialCanonicalWitness g eps C1 C2 x} (h : W.HasMargins m)
+    {W : SpatialCanonicalWitness g eps C1 C2 x} (h : DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.HasMargins W m)
     {C1' C2' : ℝ} (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
-    (W.enlargeConstants h1 h2).HasMargins m := by
+    DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.HasMargins (W.enlargeConstants h1 h2) m := by
   obtain ⟨hshape, hrad, hin, hout, hdeep⟩ := h
   have halt : (W.enlargeConstants h1 h2).alternative =
       W.alternative.monoConstant (zero_lt_one.trans_le W.one_le_comparison_constant) h2
@@ -62,4 +65,4 @@ theorem SpatialCanonicalWitness.HasMargins.enlarge_constants
       rw [hW] at heq
       cases heq
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

@@ -10,6 +10,12 @@ set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
+end DifferentialGeometry.Geometry.Metric.Comparison
+
+open DifferentialGeometry.Geometry.Metric.Comparison
+
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open _root_.Bundle Filter Set DifferentialGeometry.Tensor0SBundle
@@ -28,7 +34,7 @@ variable {N M : Type u}
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace N] in
-private theorem slabOpenPullback_ricci
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.slabOpenPullback_ricci
     (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
     (U : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ F.source)
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (y : U) (v w : TangentSpace ThreeSpaceModel y) :
@@ -76,7 +82,7 @@ private theorem slabOpenPullback_ricci
     _ = ricciTensor (I := ThreeSpaceModel) g (F (y : N))
           (mfderiv ThreeSpaceModel ThreeSpaceModel F (y : N) v) (mfderiv ThreeSpaceModel ThreeSpaceModel F (y : N) w) := rfl
 
-theorem MetricComparisonOn.ricciQuadratic_sub_le
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.ricciQuadratic_sub_le
     {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {K : Set N} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} (P : MetricComparisonOn h g F K times order eps)
@@ -171,7 +177,7 @@ theorem slabComparison_ricciQuadratic_tendstoUniformlyOn
   have hU : (U : Set L.space.M) ⊆ (L.maps.partialDiffeomorph (k i)).source :=
     hUK.trans (hm (k i) (hmi.trans (StrictMono.le_apply hk)))
   intro t ht
-  have hb := P.ricciQuadratic_sub_le U hU hUK le_rfl heps.le heps1 hsmall ht ⟨x, hx⟩ v
+  have hb := DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.ricciQuadratic_sub_le P U hU hUK le_rfl heps.le heps1 hsmall ht ⟨x, hx⟩ v
   change |mappedRicciCoefficient L k x v v i t - ricciTensor (I := ThreeSpaceModel) (g t) x v v| ≤
     d * (432 * eps) * (g t).inner x v v at hb
   have hscale : d * (432 * eps) * (g t).inner x v v ≤ A * eps := by
@@ -244,7 +250,7 @@ variable {N M : Type u}
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M]
 
-private theorem MetricComparisonOn.metricDerivNorm_eq_jet_of_pullback_inner
+private theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.metricDerivNorm_eq_jet_of_pullback_inner
     {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {K : Set N} {times : Set ℝ}
     {order : ℕ} {eps : ℝ} (P : MetricComparisonOn h g F K times order eps)
@@ -363,7 +369,7 @@ private theorem exists_slice_convergence_of_comparison
   have hnorm :
       metricDerivNorm a D.pullbackMetric D.limitMetric D.referenceMetric y =
         tensor02CovDerivNormWith a (Q.jet 0 t) (g t) (g t) (y : P.M) :=
-    MetricComparisonOn.metricDerivNorm_eq_jet_of_pullback_inner
+    DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.metricDerivNorm_eq_jet_of_pullback_inner
       (N := P.M) (M := (X.term (f i)).M) (h := g)
       (g := fun s => (X.term (f i)).S.base.metric s) (F := F.partialDiffeomorph i)
       Q W hW t D.pullbackMetric hA U hUW hUK a yu

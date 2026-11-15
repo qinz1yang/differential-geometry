@@ -10,7 +10,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
@@ -107,11 +110,11 @@ theorem tendsto_metricScalarAt_of_comparisons
     nlinarith
   filter_upwards [hsource, hcompare delta hdelta] with i hi hcmp
   obtain ⟨C⟩ := hcmp
-  have hh := (C.scalar_sub_le_of_ricci_bound U hi (subset_refl _) hs hdelta.le
+  have hh := (DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.scalar_sub_le_of_ricci_bound C U hi (subset_refl _) hs hdelta.le
     (by linarith) horder hp hRic).trans (scalarComparisonC_le (n := 3) hdelta.le hdsmall hKb)
   rw [Real.dist_eq]
   exact hh.trans_lt (by norm_num at *; exact hderr)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 end

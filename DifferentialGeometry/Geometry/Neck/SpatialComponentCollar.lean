@@ -12,7 +12,10 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -43,10 +46,11 @@ theorem SpatialNeck.signed_collar_connectedComponentIn
   · exact hinterior
   · simpa only [mul_zero, add_zero] using hzero
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -134,7 +138,7 @@ theorem spatial_neck_component_union_meeting
     rw [connectedComponentIn_eq hzy]
     exact (hF i).subset_connectedComponentIn hzF hFW
   have hCsub : connectedComponentIn W y ⊆ R := subset_iUnion₂_of_subset y hyL subset_rfl
-  obtain ⟨hclosedside, hopenSide⟩ := (neck i).signed_collar_connectedComponentIn
+  obtain ⟨hclosedside, hopenSide⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeck.signed_collar_connectedComponentIn (neck i)
     hsource hside hinside (fun q => hFC (mem_range_self q))
   constructor
   · intro q t ht

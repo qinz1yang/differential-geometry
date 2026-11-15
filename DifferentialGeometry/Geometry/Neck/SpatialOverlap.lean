@@ -17,7 +17,10 @@ open DifferentialGeometry.CheegerGromovCompactness
 open Set Bundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -103,7 +106,7 @@ private theorem spatial_unit_slab_subset_closed_slab_of_common_point
     (hxnq : x ∈ nq.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) :
     np.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ⊆ nq.map '' (univ ×ˢ Icc (-B) B) := by
   intro y hy
-  apply nq.ball_subset_closed_slab (zero_lt_one.trans hB) ((lt_add_one B).trans hBinv)
+  apply DifferentialGeometry.Geometry.Neck.SpatialNeck.ball_subset_closed_slab nq (zero_lt_one.trans hB) ((lt_add_one B).trans hBinv)
   let gq := scaleMetric (metricScalarAt g q) nq.Q_pos g
   have hqx := himage q nq x hxnq
   have hpx := (scaled_edist_le_twice g nq.Q_pos np.Q_pos hscalar p x).trans
@@ -276,7 +279,7 @@ theorem exists_spatial_neck_overlap_tolerance :
     intro z hz
     exact ⟨hz.1, (neg_lt_neg hunit).trans_le hz.2.1, hz.2.2.trans_lt hunit⟩
   have h₁₀ : p₁ ∈ nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) := by
-    apply nk₀.ball_subset_closed_slab (by norm_num : (0 : ℝ) < 1) hunit
+    apply DifferentialGeometry.Geometry.Neck.SpatialNeck.ball_subset_closed_slab nk₀ (by norm_num : (0 : ℝ) < 1) hunit
     exact hnear.trans ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 1 / 2)).mpr
       (by norm_num))
   have h₁₁ : p₁ ∈ nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1) :=
@@ -288,7 +291,7 @@ theorem exists_spatial_neck_overlap_tolerance :
     apply (div_le_iff₀ nk₀.Q_pos).mp
     linarith [heps.trans_lt heta_small]
   have h₀₁ : p₀ ∈ nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1) := by
-    apply nk₁.ball_subset_closed_slab (by norm_num : (0 : ℝ) < 1) hunit
+    apply DifferentialGeometry.Geometry.Neck.SpatialNeck.ball_subset_closed_slab nk₁ (by norm_num : (0 : ℝ) < 1) hunit
     change riemannianEDistOf (scaleMetric (metricScalarAt g p₁) nk₁.Q_pos g) p₁ p₀ < _
     rw [intrinsic_edist_comm _ p₁ p₀]
     have hle := scaled_edist_le_twice g nk₁.Q_pos nk₀.Q_pos hscalar p₀ p₁
@@ -718,10 +721,11 @@ theorem SpatialNeck.image_slab_subset_of_center_mem_slab
     (div_pos (lt_of_le_of_lt (by positivity) hroot) (Real.sqrt_pos.mpr nk₀.Q_pos))).mpr
     (div_lt_div_of_pos_right hroot (Real.sqrt_pos.mpr nk₀.Q_pos)))
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -743,7 +747,7 @@ theorem SpatialNeck.exists_graph_in_nearby_neck
     neck_slab_subset_window (by linarith : eps⁻¹ / 10 < eps⁻¹) ⟨mem_univ _, ht⟩
   have htarget (p : Sphere 2) :
       (nk₁.cylindricalChart.chart ⟨(p, t), hsection p⟩ : M) ∈ nk₀.cylindricalChart.target :=
-    nk₀.image_slab_subset_of_center_mem_slab nk₁ hsmall
+    DifferentialGeometry.Geometry.Neck.SpatialNeck.image_slab_subset_of_center_mem_slab nk₀ nk₁ hsmall
       (by positivity) (by positivity) le_rfl le_rfl hy ⟨(p, t), ⟨mem_univ _, ht⟩, rfl⟩
   obtain ⟨eta, a, ha, hmem, heq, _⟩ :=
     nk₁.cylindricalChart.exists_smoothTwoSidedCollar_of_full_cross_section_of_metric_close
@@ -752,4 +756,4 @@ theorem SpatialNeck.exists_graph_in_nearby_neck
       (fun _ => mem_univ _) (fun _ => mem_univ _) (by norm_num : (0 : ℝ) < 1)
   exact ⟨eta, a, ha, fun p => (hmem p).2, heq⟩
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Geometry.Neck

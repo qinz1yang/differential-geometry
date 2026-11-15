@@ -60,10 +60,12 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
-theorem exists_isometry_roundSphereThree_of_constantCurvature
+theorem _root_.DifferentialGeometry.Geometry.Curvature.exists_isometry_roundSphereThree_of_constantCurvature
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold ThreeSpaceModel ∞ Z]
     [T2Space Z] [CompactSpace Z] [SimplyConnectedSpace Z]
     (h : SmoothRiemannianMetric ThreeSpaceModel Z)
@@ -89,7 +91,7 @@ theorem exists_isometry_roundSphereThree_of_constantCurvature
   rw [hΦ z v w]
   ring
 
-theorem ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_roundSphereThree_univ :
+theorem _root_.DifferentialGeometry.Geometry.Curvature.ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_roundSphereThree_univ :
     ENNReal.ofReal (8 * Real.sqrt 6 * Real.pi) ≤
       riemannianVolumeMeasure ThreeSpaceModel RoundSphereThree roundSphereThreeMetric univ := by
   have hround := ofReal_four_pi_div_three_le_riemannianVolumeMeasure_roundMetric_univ
@@ -110,7 +112,7 @@ theorem ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_roundSphereThree
   rw [hscale, hpow, hconst, ENNReal.ofReal_mul (by positivity)]
   exact mul_le_mul' le_rfl hround
 
-theorem ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constantCurvature
+theorem _root_.DifferentialGeometry.Geometry.Curvature.ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constantCurvature
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold ThreeSpaceModel ∞ Z]
     [T2Space Z] [CompactSpace Z] [SimplyConnectedSpace Z]
     (h : SmoothRiemannianMetric ThreeSpaceModel Z)
@@ -141,7 +143,7 @@ theorem ofReal_eight_sqrt_six_mul_pi_le_riemannianVolumeMeasure_univ_of_constant
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem SpatialRoundComponent.volume_lower_of_simplyConnected
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialRoundComponent.volume_lower_of_simplyConnected
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M} {U : Set M}
     (D : SpatialRoundComponent g eps x U) [SimplyConnectedSpace U] :
     ENNReal.ofReal (4 * Real.sqrt 3 * Real.pi /
