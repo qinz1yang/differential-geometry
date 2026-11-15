@@ -87,7 +87,7 @@ theorem exists_chartAtlasPOU_dominated_cutoff
       exact Analysis.smoothStep.le_four_mul hρ_nonneg
   · intro x hx
     exact Analysis.smoothStep.one_of_half_le hx
-  · have h_zero : DifferentialGeometry.Analysis.smoothStep 0 = 0 := dominatedCutoffProfile.zero
+  · have h_zero : DifferentialGeometry.Analysis.smoothStep 0 = 0 := Analysis.smoothStep.zero
     have h_subset : tsupport (DifferentialGeometry.Analysis.smoothStep ∘ (ρ : M → ℝ)) ⊆
         tsupport (ρ : M → ℝ) :=
       tsupport_comp_subset h_zero (ρ : M → ℝ)
