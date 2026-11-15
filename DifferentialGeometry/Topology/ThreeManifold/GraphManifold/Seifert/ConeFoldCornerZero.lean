@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerBlend
 public import DifferentialGeometry.Analysis.Complex.NormSq
@@ -737,7 +738,7 @@ theorem det_fderiv_cornerZero_ne_zero (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a 
 
 theorem cornerZero_eq_bridgeZero {a b : ℝ} (hab : a < b) {z : ℂ} (hz : 0 < z.im)
     (hX : b ≤ horoX z) : σ.cornerZero a b z = σ.bridgeZero z := by
-  have hp := DifferentialGeometry.Analysis.halfArg_polar (σ.holeModulus_pos z) (σ.three_halves_hole_pos hz)
+  have hp := DifferentialGeometry.Geometry.Euclidean.halfArg_polar (σ.holeModulus_pos z) (σ.three_halves_hole_pos hz)
     (σ.bridgeZero_hole_sq hz)
   rw [cornerZero, angleHole, coneStep_eq_one hab hX]
   simp only [one_mul, sub_self, zero_mul, add_zero]

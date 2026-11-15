@@ -10605,6 +10605,7 @@ public import DifferentialGeometry.Geometry.DifferentialForm.ModelDifferentialFo
 public import DifferentialGeometry.Geometry.DifferentialForm.Poincare
 public import DifferentialGeometry.Geometry.DifferentialForm.Pullback
 public import DifferentialGeometry.Geometry.DifferentialForm.ZeroForm
+public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Geometry.EuclideanDisk.CountablePunctures
 public import DifferentialGeometry.Geometry.EuclideanDisk.FinitePunctures

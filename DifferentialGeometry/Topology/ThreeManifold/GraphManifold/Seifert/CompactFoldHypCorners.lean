@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypAngles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
@@ -622,7 +623,7 @@ theorem polar_of_norm_sub' {u : ℂ} {c S : ℝ} (hS : 0 < S) (hn : ‖u - c‖ 
     rw [← hn, Complex.sq_norm, normSq_apply]
     simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
     ring
-  rw [← DifferentialGeometry.Analysis.halfArg_polar hS hpos hsq]
+  rw [← DifferentialGeometry.Geometry.Euclidean.halfArg_polar hS hpos hsq]
   apply Complex.ext <;> simp
 
 omit h in

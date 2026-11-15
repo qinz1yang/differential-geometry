@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeAngles
 
@@ -40,7 +41,7 @@ theorem discAngle_mul_exp {w : ℂ} (hw0 : w ≠ 0) (hpos : 0 < ‖w‖ + w.re) 
   have hS : 0 < ‖w‖ := norm_pos_iff.2 hw0
   have hsq : w.re ^ 2 + w.im ^ 2 = ‖w‖ ^ 2 := by
     rw [Complex.sq_norm, normSq_apply]; ring
-  have hp := DifferentialGeometry.Analysis.halfArg_polar hS hpos hsq
+  have hp := DifferentialGeometry.Geometry.Euclidean.halfArg_polar hS hpos hsq
   have hw0' : w = (‖w‖ : ℂ) * exp ((discAngle w : ℂ) * I) := by
     rw [discAngle, ← hp]
   have e : w * exp ((t : ℂ) * I) =
@@ -60,7 +61,7 @@ theorem halfArg_polar_self {w : ℂ} (hw0 : w ≠ 0) (hpos : 0 < ‖w‖ + w.re)
   have hS : 0 < ‖w‖ := norm_pos_iff.2 hw0
   have hsq : w.re ^ 2 + w.im ^ 2 = ‖w‖ ^ 2 := by
     rw [Complex.sq_norm, normSq_apply]; ring
-  rw [discAngle, ← DifferentialGeometry.Analysis.halfArg_polar hS hpos hsq]
+  rw [discAngle, ← DifferentialGeometry.Geometry.Euclidean.halfArg_polar hS hpos hsq]
 
 theorem exists_hasDerivAt_coneRadial {p : ℕ} (hp : 1 ≤ p) {a b y₁ K η : ℝ} (hab : a < b)
     (hy₁ : 0 < y₁) (hK : 0 < K) (hη : y₁ < η) :
@@ -263,7 +264,7 @@ theorem cornerCone_eq_bridgeTwo (hθ : σ.θ₂ = 0) (p : ℕ) {a b φa φb : �
     simpa using this
   have hpos := σ.bridgeTwo_cone_pos hθ hz
   rw [sub_neg_eq_add] at hpos
-  have hp := DifferentialGeometry.Analysis.halfArg_polar hG hpos hsq
+  have hp := DifferentialGeometry.Geometry.Euclidean.halfArg_polar hG hpos hsq
   rw [cornerCone, angleCone, angleConeBlend, coneLambda, coneRadial, coneStep_eq_one hab hη,
     coneStep_eq_one hφ hl]
   simp only [sub_self, zero_mul, one_mul, zero_add, zero_div]

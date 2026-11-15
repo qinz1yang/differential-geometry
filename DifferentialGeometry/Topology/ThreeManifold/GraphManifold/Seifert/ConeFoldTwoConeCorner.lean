@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneCone
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeAngles
@@ -221,7 +222,7 @@ theorem cornerConeC_eq_bridgeTwoC (hθ : 0 < σ.θ₂) (p : ℕ) {a b φa φb : 
     simpa using this
   have hpos := σ.bridgeTwoC_cone_pos hθ hz
   rw [sub_neg_eq_add] at hpos
-  have hp := DifferentialGeometry.Analysis.halfArg_polar hG hpos hsq
+  have hp := DifferentialGeometry.Geometry.Euclidean.halfArg_polar hG hpos hsq
   rw [cornerConeC, angleConeC, angleConeBlendC, coneLambda, coneRadial, coneStep_eq_one hab hη,
     coneStep_eq_one hφ hl]
   simp only [sub_self, zero_mul, one_mul, zero_add, zero_div]

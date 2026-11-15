@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldHeights
@@ -48,7 +49,7 @@ theorem outerModulus_pos (z : ℂ) : 0 < 3 / 2 + coneProfile σ.constK z.im := b
 theorem bridgeZero_polar {z : ℂ} (hz : 0 < z.im) :
     σ.bridgeZero z = ((3 / 2 + coneProfile σ.constK z.im : ℝ) : ℂ) *
       exp ((σ.angleZeroInf z : ℂ) * I) := by
-  have h := DifferentialGeometry.Analysis.halfArg_polar (σ.outerModulus_pos z)
+  have h := DifferentialGeometry.Geometry.Euclidean.halfArg_polar (σ.outerModulus_pos z)
     (by linarith [σ.outerModulus_pos z, σ.bridgeZero_re_pos hz]) (σ.bridgeZero_sq hz)
   rw [angleZeroInf, ← h]
 
