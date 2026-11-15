@@ -150,7 +150,7 @@ private lemma metricPerturbationPath_cometric_difference_ratio_le (t δ : ℝ)
       mul_le_mul_of_nonneg_left hinv hA
     _ = (3 / 2) * ((1 - t) * (δ / (1 - δ))) := by ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 set_option backward.isDefEq.respectTransparency false in
 private theorem deTurckPhiTotPath_integrand_fibreSupremum_le
     (g₀ : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g₀ 0 2)

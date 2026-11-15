@@ -942,7 +942,7 @@ private lemma palatiniTermSlot_sub (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
   rw [sub_apply, slotInsertEndoFib_sub_left, sub_apply,
     Tensor0SSpace.toModel_sub, sub_apply]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma palatiniTermSlot2_sub_le
     (g₀ : SmoothRiemannianMetric I M)
     (A : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞

@@ -469,8 +469,7 @@ lemma toModel_apply_tangent {n : ℕ} (x : M)
 
 end NormedToModelApply
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem cotangentCov_linearizedKoszul_eval
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
@@ -812,7 +811,7 @@ private lemma lkc_eq_endpoint_flat
   rw [hinner, smul_eq_mul]
   field_simp
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma metricSharp_linearizedKoszulCovec_contMDiff
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
@@ -834,8 +833,7 @@ private lemma metricSharp_linearizedKoszulCovec_contMDiff
   intro α j
   exact contMDiffOn_linearizedKoszulCovec_chartBasisVecFiber (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs Y Z α j
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem covDerivLinearizedConn_inner_towers
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)

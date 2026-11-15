@@ -285,7 +285,7 @@ private theorem termAsm_shifted_jetSum_le (g₀ : SmoothRiemannianMetric I M) (b
   rw [Finset.mem_range]
   omega
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem termAsm_operatorFieldApplication_jet_window (g₀ : SmoothRiemannianMetric I M) (base c : ℕ)
     (Φ : SmoothCcTensor g₀ (2 + base) c) :
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
@@ -301,7 +301,7 @@ theorem termAsm_operatorFieldApplication_jet_window (g₀ : SmoothRiemannianMetr
   rw [show p + 1 + base = p + base + 1 from by omega] at hsh
   exact hsh
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem exists_homTensorRSFieldApply_iteratedCovGrad_shiftedJetWindow_bound (g₀ : SmoothRiemannianMetric I M)
     (base c : ℕ)
     (Q : HomTensorRSField (E := E) (M := M) 0 (2 + base) c I) :
@@ -319,7 +319,7 @@ theorem exists_homTensorRSFieldApply_iteratedCovGrad_shiftedJetWindow_bound (g�
   rw [show p + 1 + base = p + base + 1 from by omega] at hsh
   exact hsh
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem exists_operatorFieldApplication_homTensorRSFieldApply_iteratedCovGrad_jetWindow_bound (g₀ : SmoothRiemannianMetric I M)
     (base b2 c2 : ℕ) (Q : HomTensorRSField (E := E) (M := M) 0 (2 + base) b2 I)
     (Φ : SmoothCcTensor g₀ b2 c2) :
@@ -348,7 +348,7 @@ theorem exists_operatorFieldApplication_homTensorRSFieldApply_iteratedCovGrad_je
   rw [show p + 1 + base = p + base + 1 from by omega] at hwin
   exact hwin
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem termAsm_covGrad_operatorFieldApplication_jet_window (g₀ : SmoothRiemannianMetric I M) (base : ℕ)
     (Φ : SmoothCcTensor g₀ (2 + base) (2 + base)) :
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ (u₀ : SmoothCcTensor g₀ 0 2) (p : ℕ),
@@ -460,7 +460,7 @@ theorem termAsm_transport_pairing_jet_le (g₀ : SmoothRiemannianMetric I M)
           (∑ j ∈ Finset.range (NB + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
         ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem termSwap_oneMinusConnLapSmooth_comm (g : SmoothRiemannianMetric I M) (t : ℕ)
     (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
     (hF : ∀ (x : M) (T : TensorRSSpace 0 (t + 2) I x) (D : Tensor0SSpace 0 I x)
@@ -482,7 +482,7 @@ private theorem termSwap_oneMinusConnLapSmooth_comm (g : SmoothRiemannianMetric 
     homTensorRSFieldApply_sub_right (I := I) (M := M) g t F U
       (rawTensorConnLapSmooth (I := I) g 0 (t + 2) U)]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem termSwap_iterL_comm (g : SmoothRiemannianMetric I M) (t : ℕ)
     (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
     (hF : ∀ (x : M) (T : TensorRSSpace 0 (t + 2) I x) (D : Tensor0SSpace 0 I x)

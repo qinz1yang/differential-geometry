@@ -3624,6 +3624,7 @@ lemma lieCorrectionZero_riemannianFiberNormSq_iteratedCovGrad_slotExtendIter_le 
       rw [pow_succ]
       ring
 
+omit [I.Boundaryless] in
 lemma lieCorrectionZero_normSq_iteratedCovGrad_slotExtendIter_le (g₀ : SmoothRiemannianMetric I M)
     (b₀ s₀ : ℕ) (w : ℕ) (K : SmoothCcTensor g₀ b₀ s₀) (q : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ (b₀ + w) (s₀ + w) q
@@ -3784,6 +3785,7 @@ section LieCorrectionZeroBoundsF2
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
+omit [I.Boundaryless] in
 theorem lieCorrectionZero_composition_bounds (g₀ : SmoothRiemannianMetric I M)
     (p a b : ℕ) (amax : ℕ)
     (Φ : SmoothCcTensor g₀ a b) (W : SmoothCcTensor g₀ p a)
@@ -3863,6 +3865,7 @@ theorem lieCorrectionZero_reindex_bounds (g₀ : SmoothRiemannianMetric I M) (r 
     refine le_trans (le_of_eq (Finset.sum_congr rfl fun q _ =>
       norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ r s R σ q)) (hF i hi)
 
+omit [I.Boundaryless] in
 theorem lieCorrectionZero_slotExtendIter_bounds (g₀ : SmoothRiemannianMetric I M)
     (b₀ s₀ w : ℕ) (K : SmoothCcTensor g₀ b₀ s₀) (Λ : ℝ) (F : ℕ → ℝ) (amax : ℕ)
     (h0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ b₀ s₀ x (K.toSection x) ≤ Λ)
@@ -4485,6 +4488,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
   (convexPerturbation convexPerturbation_gFibreOpBound_abs metricPerturbationPath_inner_of_mem)
 
+omit [I.Boundaryless] in
 lemma lieCorrectionZero_normSq_iteratedCovGrad_bothCongr_eq (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (σ' : Equiv.Perm (Fin r)) (σ : Equiv.Perm (Fin s)) (R : SmoothCcTensor g₀ r s) (q : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ r s q

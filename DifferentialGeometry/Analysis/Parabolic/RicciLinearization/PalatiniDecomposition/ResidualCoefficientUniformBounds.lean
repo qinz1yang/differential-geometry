@@ -203,7 +203,7 @@ private lemma koszulResidual_four_terms_normSq_le
     (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ r s x _ _)
     (riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ r s x _ _)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma koszulResidual_weightedTerm_normSq_le
     (g₀ g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (x : M) (τ : Equiv.Perm (Fin 6)) {CD K : ℝ}
@@ -242,7 +242,7 @@ private lemma koszulResidual_weightedTerm_normSq_le
   exact koszulResidual_comp_normSq_le_caps (I := I) (M := M) g₀ 0 6 4 _ _ x
     hD hZperm hCD
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma koszulResidual_slotExtendTwo_perm_normSq_le
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 4)
     (x : M) (τ : Equiv.Perm (Fin 6)) {C : ℝ}

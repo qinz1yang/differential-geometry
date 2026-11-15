@@ -959,7 +959,7 @@ lemma unitModel_sub_apply (g : SmoothRiemannianMetric I M) (s : ℕ)
       unitModel (I := I) (M := M) g s A x v - unitModel (I := I) (M := M) g s B x v := by
   rw [unitModel_sub, sub_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma sharpRaisedKoszulVec_eq_connectionDifference (g₀ g₁ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -984,7 +984,7 @@ private lemma sharpRaisedKoszulVec_eq_connectionDifference (g₀ g₁ : SmoothRi
             (covGrad (I := I) (M := M) g₀ 0 2 P) x) ![a, b, c] := rfl
   rw [hunit ζ u z, hunit u ζ z, hunit z ζ u]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma connectionDifference_quadratic_kernel_split (g₀ g₁ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),

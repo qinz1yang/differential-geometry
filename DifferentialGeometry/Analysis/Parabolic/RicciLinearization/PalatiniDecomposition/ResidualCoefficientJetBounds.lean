@@ -358,7 +358,7 @@ private lemma palatiniPairCell_le_boundedWindow (b : ℕ → ℝ) (hb : ∀ j, 0
   refine le_trans hle ?_
   exact Combinatorics.boundedFactorGrid_le_boundedFactorGridWindow b hb (by omega)
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma sharpGradKoszulRaw_gridWindow (g₀ : SmoothRiemannianMetric I M) :
     ∃ CZ : ℕ → ℝ, (∀ w, 0 ≤ CZ w) ∧
       ∀ (τ : Equiv.Perm (Fin 6)) (T : SmoothCcTensor g₀ 0 2) (w K : ℕ), w + 1 ≤ K →

@@ -870,6 +870,7 @@ theorem h2_grid_tame
       nlinarith [mul_nonneg (Real.sqrt_nonneg (Q0 R))
         (mul_nonneg (Real.sqrt_nonneg (Q1 R)) hA)]
 
+omit [I.Boundaryless] in
 theorem slotIter_l2
     (g : SmoothRiemannianMetric I M) (r s w i : ℕ)
     (Φ : SmoothCcTensor g r s) :
@@ -903,6 +904,7 @@ theorem slotIter_l2
   rw [MeasureTheory.integral_const_mul, hint] at hsq
   exact hsq
 
+omit [I.Boundaryless] in
 theorem slotIter_h2
     (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (Φ : SmoothCcTensor g r s) :
@@ -918,6 +920,7 @@ theorem slotIter_h2
       Finset.sum_le_sum fun i _ => slotIter_l2 (I := I) (M := M) g r s w i Φ
     _ = _ := by rw [Finset.mul_sum]
 
+omit [I.Boundaryless] in
 theorem slotIter_h1
     (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (Φ : SmoothCcTensor g r s) :
@@ -933,6 +936,7 @@ theorem slotIter_h1
       Finset.sum_le_sum fun i _ => slotIter_l2 (I := I) (M := M) g r s w i Φ
     _ = _ := by rw [Finset.mul_sum]
 
+omit [I.Boundaryless] in
 theorem slotIter_h2b
     (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (Φ : SmoothCcTensor g r s) (A : ℝ)
@@ -954,6 +958,7 @@ theorem slotIter_h2b
     _ = (Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w) * A) ^ 2 := by
       rw [mul_pow, Real.sq_sqrt hf]
 
+omit [I.Boundaryless] in
 theorem slotIter_h1b
     (g : SmoothRiemannianMetric I M) (r s w : ℕ)
     (Φ : SmoothCcTensor g r s) (A : ℝ)

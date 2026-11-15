@@ -1178,8 +1178,7 @@ noncomputable def harmonicMapFlowMassSmooth
     ENNReal.toReal_nonneg
     (harmonicMapFlowMassH1_diag_le (I := I) (M := M) q h C hC0 hCtop hvol) S T
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-  [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 @[simp] theorem harmonicMapFlowMassSm_apply
     (q h : SmoothRiemannianMetric I M) (C : ℝ≥0∞)
     (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
@@ -1223,7 +1222,7 @@ noncomputable def harmonicMapFlowFormSmooth
     (harmonicMapFlowFormH1_diag_le (I := I) (M := M)
       q h C hC0 hCtop hvol k htie hδ_lt hδ_nn hδ) S T
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 @[simp] theorem harmonicMapFlowFormSm_apply
     (q h : SmoothRiemannianMetric I M) (C : ℝ≥0∞)
     (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
@@ -1326,8 +1325,7 @@ noncomputable def harmonicMapFlowMassCompl
   harmonicMapFlowExtend (I := I) (M := M) q
     (harmonicMapFlowMassSmooth (I := I) (M := M) q h C hC0 hCtop hvol)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-  [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem harmonicMapFlowMassCompl_coe
     (q h : SmoothRiemannianMetric I M) (C : ℝ≥0∞)
     (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
@@ -1355,7 +1353,7 @@ noncomputable def harmonicMapFlowFormCompl
     (harmonicMapFlowFormSmooth (I := I) (M := M) q h C hC0 hCtop hvol
       k htie hδ_half hδ_nn hδ)
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem harmonicMapFlowFormCompl_coe
     (q h : SmoothRiemannianMetric I M) (C : ℝ≥0∞)
     (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
@@ -1374,7 +1372,7 @@ theorem harmonicMapFlowFormCompl_coe
       harmonicMapFlowFormH1 (I := I) (M := M) q h S T := by
   rw [harmonicMapFlowFormCompl, harmonicMapFlowExtend_coe, harmonicMapFlowFormSm_apply]
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem harmonicMapFlowCompl_coercive
     (q h : SmoothRiemannianMetric I M) (C : ℝ≥0∞)
     (hC0 : C ≠ 0) (hCtop : C ≠ ⊤)
@@ -1457,7 +1455,7 @@ theorem exists_harmonic_map_flow_volume_equivalence_and_metric_difference_bound
     (I := I) (M := M) q g (c := a + T) hTb hcont
   exact ⟨T, C, hT, hTb, hC0, hCtop, fun t ht => ⟨hvol t ht, hop t ht⟩⟩
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem harmonicMapFlowEdge_coercive
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M) {a T : ℝ} (C : ℝ≥0∞)

@@ -236,7 +236,7 @@ private theorem ricciSelf_riemannianFiberNormSq_le
   linarith [hkey,
     riemannianFiberNormSq_nonneg (I := I) (M := M) g 4 (2 + i) x PC]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem ricciSelf_grid
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
@@ -271,7 +271,7 @@ private theorem ricciSelf_grid
       simp only [selfTraceC, Nat.succ_ne_zero, ite_false] at htrace ⊢
       linarith
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem phiSelf_grid
     (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x

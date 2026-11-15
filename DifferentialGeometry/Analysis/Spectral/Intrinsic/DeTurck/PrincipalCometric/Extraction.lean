@@ -820,7 +820,7 @@ theorem ricciDeTurckPrincipalCoefficient_sub_add_self_eq_reindex_sum
     ContinuousMultilinearMap.domDomCongr_apply]
   ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 lemma riemannianFiberNormSq_iteratedCovGrad_ricciDeTurckPrincipalCoefficient_sub_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i) x
@@ -968,7 +968,7 @@ private lemma slotInsertEndoCc_succ_eq_reindex_slotExtend_local
         m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ (Fin.succ k₂)))
       rw [Equiv.swap_apply_of_ne_of_ne hne0 hne1]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_succ_le
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -997,7 +997,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_succ_le
   exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ (s + 1) (s + 1)
     (endoSlotZeroCcTensor (I := I) (M := M) g₀ s Λ) i x
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_succ_succ_le
     (g₀ : SmoothRiemannianMetric I M)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -1059,7 +1059,7 @@ private lemma real_parallel_diagonal_grid_le
     _ = a * K * c * ∑ l ∈ Finset.range (i + 1), h l := by
         simp only [mul_assoc]
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma riemannianFiberNormSq_iteratedCovGrad_deTurckPrincipalCometricCoeff_le
     (g₀ g₁ : SmoothRiemannianMetric I M) {K : ℝ} (hK_nn : 0 ≤ K)
     (hK_bound : ∀ b : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 b
@@ -1114,7 +1114,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_deTurckPrincipalCometricCoef
     (diagonalGridGrowthFactor (E := E) i) K (n ^ 2)
     happ_nn hK_nn hA0 hA_succ hB_nn hB_bound
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem pcc_riemannianFiberNormSq_of_bound
     (g₀ g₁ : SmoothRiemannianMetric I M) {K : ℝ} (hK : 0 ≤ K)
     (hKb : ∀ b : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 b
@@ -1131,6 +1131,7 @@ theorem pcc_riemannianFiberNormSq_of_bound
   riemannianFiberNormSq_iteratedCovGrad_deTurckPrincipalCometricCoeff_le
     (I := I) (M := M) g₀ g₁ hK hKb i x
 
+omit [I.Boundaryless] in
 theorem exists_ricciDeTurckPrincipalCoefficient_sub_pointwise_jet_bound
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧ ∀ (g₁ : SmoothRiemannianMetric I M) (i : ℕ) (x : M),
@@ -1173,6 +1174,7 @@ theorem exists_ricciDeTurckPrincipalCoefficient_sub_pointwise_jet_bound
                   (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x) := by
         simp only [mul_assoc]
 
+omit [I.Boundaryless] in
 theorem exists_deTurckPrincipalCometricCoeff_pointwise_jet_bound
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧ ∀ (g₁ : SmoothRiemannianMetric I M) (i : ℕ) (x : M),
@@ -1198,6 +1200,7 @@ private lemma real_mul_cube_pair (n k v : ℝ) :
     (n * k) * (n ^ 2 * v) = (n ^ 3 * k) * v := by
   ring
 
+omit [I.Boundaryless] in
 theorem coeff_grad_riemannianFiberNormSq_le
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (g₁ : SmoothRiemannianMetric I M) (x : M),
@@ -1270,6 +1273,7 @@ theorem coeff_grad_riemannianFiberNormSq_le
               (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x) :=
       real_mul_cube_pair n K _
 
+omit [I.Boundaryless] in
 theorem coeff_jet_l2_sq
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧ ∀ (g₁ : SmoothRiemannianMetric I M) (i : ℕ),

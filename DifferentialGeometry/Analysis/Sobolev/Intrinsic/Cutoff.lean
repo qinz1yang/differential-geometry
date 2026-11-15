@@ -182,7 +182,7 @@ theorem hasWeakRiemannianGradLp_of_lipschitz_of_hasCompactSupport
       by_contra hχx
       have hχzero : χ x = 0 := Function.notMem_support.mp hχx
       exact hx (by
-        simp [Yχ, smoothSmul_apply, hχzero]
+        simp [Yχ, hχzero]
         rfl)
     have hYχcs : HasCompactSupport (fun x : M => (Yχ x : E)) :=
       HasCompactSupport.of_support_subset_isCompact hχcs.isCompact

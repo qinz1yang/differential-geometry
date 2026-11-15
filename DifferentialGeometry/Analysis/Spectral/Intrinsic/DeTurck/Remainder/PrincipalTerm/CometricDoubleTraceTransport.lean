@@ -134,7 +134,7 @@ private lemma operatorFieldComposition_cometricDoubleTrace_apply (g : SmoothRiem
 
 omit [BoundarylessManifold I M] in
 open DifferentialGeometry.Tensor0SBundle in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma rawTensorConnLap_toSection_eq_cometricDoubleTrace (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (x : M) :
     (rawTensorConnLapSmooth (I := I) g r s Φ).toSection x =
@@ -158,7 +158,7 @@ private lemma rawTensorConnLap_toSection_eq_cometricDoubleTrace (g : SmoothRiema
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i))).symm
 
 omit [BoundarylessManifold I M] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem rawTensorConnLapSmooth_eq_operatorFieldComposition_cometricDoubleTrace_rs
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (Φ : SmoothCcTensor g r s) :
     rawTensorConnLapSmooth (I := I) g r s Φ =

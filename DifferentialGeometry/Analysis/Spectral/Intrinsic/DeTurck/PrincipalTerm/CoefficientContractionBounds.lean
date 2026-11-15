@@ -465,6 +465,7 @@ lemma coeffContract_Hs_bound
   choose CE hCE_nn hCE using hstep
   exact ⟨CE, hCE_nn, fun p T₀ hball Φ hΦ W hW j => hCE j p T₀ hball Φ hΦ W hW⟩
 
+omit [I.Boundaryless] in
 lemma iteratedCovGrad_slotExtend_norm_le (g₀ : SmoothRiemannianMetric I M) (r s i : ℕ)
     (Φ : SmoothCcTensor g₀ r s) :
     ‖iteratedCovGrad (I := I) g₀ (r + 1) (s + 1) i

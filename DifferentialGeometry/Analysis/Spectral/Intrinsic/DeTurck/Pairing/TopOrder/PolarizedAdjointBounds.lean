@@ -184,7 +184,7 @@ private lemma edgeRaise_one_mul (g : SmoothRiemannianMetric I M) :
     _ = D * (W1 * P0 + P1) := by simp only [D]; ring
     _ = _ := rfl
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem topOrderBilinearPairingCoefficient_uniform_norm_bound :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (g gm : SmoothRiemannianMetric I M)
@@ -255,7 +255,7 @@ theorem topOrderBilinearPairingCoefficient_uniform_norm_bound :
         riemannianFiberNormSq (I := I) (M := M) g 0 2 x
           (V.toSection x) := by simp only [C]; ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
     ∃ K : Real, 0 ≤ K ∧
       ∀ (g : SmoothRiemannianMetric I M)
@@ -428,7 +428,7 @@ theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
       (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
       (Real.sqrt_nonneg _))
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem topOrderBilinearPairingAdjoint_norm_bound (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (gm : SmoothRiemannianMetric I M)
