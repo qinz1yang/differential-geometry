@@ -56,6 +56,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecSides
 
 @[expose] public section
 
@@ -715,12 +716,10 @@ variable (D : BaseMorseData B)
 
 def lvlEps (l : Fin 2) : ℝ := if l.val = 1 then -1 else 1
 
-def lvlOf (b : Bool) : Fin 2 := if b then 1 else 0
-
 private theorem eq_lvlOf_of_level_eq (a b : ℝ) (hab : a < b) (l : Fin 2) (d : Bool)
-    (h : (if (lvlOf d).val = 1 then b else a) = (if decide (l.val = 1) then b else a)) :
-    l = lvlOf d := by
-  cases d <;> fin_cases l <;> simp_all [lvlOf, hab.ne, Ne.symm hab.ne]
+    (h : (if (sideCopy d).val = 1 then b else a) = (if decide (l.val = 1) then b else a)) :
+    l = sideCopy d := by
+  cases d <;> fin_cases l <;> simp_all [sideCopy, hab.ne, Ne.symm hab.ne]
 
 theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i x₀)
     (c : Fin 2 → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
@@ -807,11 +806,11 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     rw [hcval, collarClamp_of_mem (halfZero_mem_circleCollarSource t)]
     change c l (t, lvlEps l * 0) = c l (t, 0)
     rw [mul_zero]
-  have hlvl : ∀ b : Bool, (lvlOf b).val = 1 ↔ b = true := fun b => by
-    cases b <;> simp [lvlOf]
+  have hlvl : ∀ b : Bool, (sideCopy b).val = 1 ↔ b = true := fun b => by
+    cases b <;> simp [sideCopy]
   let col : Bool → PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × EuclideanHalfSpace 1)
-      (slabSet mobiusHeight 0 2) ∞ := fun b => (hc (lvlOf b)).trans sd.e.toPartialDiffeomorph
-  have hcolapp : ∀ b q, col b q = sd.e (hc (lvlOf b) q) := fun b q => rfl
+      (slabSet mobiusHeight 0 2) ∞ := fun b => (hc (sideCopy b)).trans sd.e.toPartialDiffeomorph
+  have hcolapp : ∀ b q, col b q = sd.e (hc (sideCopy b) q) := fun b q => rfl
   have hsrcC : ∀ b, (col b).source = circleCollarSource := fun b =>
     Set.ext fun q => ⟨fun h => h.1, fun h => ⟨h, mem_univ _⟩⟩
   have hfL : ∀ (l : Fin 2) (y : compSet D i x₀), pieceFun D.f (slabOpens D i x₀) y.val =
@@ -826,18 +825,18 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
   have hlevC : ∀ b t, mobiusHeight (col b (t, halfZero)) = if b then 2 else 0 := by
     intro b t
     rw [hcolapp]
-    have h1 := hfL (lvlOf b) (hc (lvlOf b) (t, halfZero)) (by
-      change D.f (opensVal _ (hc (lvlOf b) (t, halfZero)).val) = _
+    have h1 := hfL (sideCopy b) (hc (sideCopy b) (t, halfZero)) (by
+      change D.f (opensVal _ (hc (sideCopy b) (t, halfZero)).val) = _
       rw [hc0, hcf _ t 0 (by norm_num) (by norm_num), mul_zero, add_zero])
     rw [h1]
-    cases b <;> simp [lvlOf]
+    cases b <;> simp [sideCopy]
   have htgtC : ∀ b, ∀ x ∈ (col b).target,
       mobiusHeight x < 1 / 4 ∨ 2 - 1 / 4 < mobiusHeight x := by
     intro b x hx
-    have hx' : sd.e.symm x ∈ (hc (lvlOf b)).target := hx.2
+    have hx' : sd.e.symm x ∈ (hc (sideCopy b)).target := hx.2
     rw [hctgt] at hx'
     have habs := abs_sub_lt_of_mem_target (hcs _) (hκl _) (hcf _) hx'
-    have hκ := hκD (lvlOf b)
+    have hκ := hκD (sideCopy b)
     have hxe : sd.e (sd.e.symm x) = x := sd.e.apply_symm_apply x
     by_contra hcon
     push Not at hcon
@@ -846,39 +845,39 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     have hb1 : D.level i.castSucc + D.κ < D.f (opensVal _ (sd.e.symm x).val) := hb.1
     have hb2 : D.f (opensVal _ (sd.e.symm x).val) < D.level i.succ - D.κ := hb.2
     rw [abs_lt] at habs
-    cases b <;> simp [lvlOf] at habs hκ <;>
+    cases b <;> simp [sideCopy] at habs hκ <;>
       linarith only [hκ, hb1, hb2, habs.1, habs.2]
   have hcovC : ∀ b (x : slabSet mobiusHeight 0 2), mobiusHeight x = (if b then 2 else 0) →
       ∃ t, col b (t, halfZero) = x := by
     intro b x hx
     have hxe : sd.e (sd.e.symm x) = x := sd.e.apply_symm_apply x
     have hy : D.f (opensVal _ (sd.e.symm x).val) =
-        if (lvlOf b).val = 1 then D.level i.succ else D.level i.castSucc := by
+        if (sideCopy b).val = 1 then D.level i.succ else D.level i.castSucc := by
       cases b
       · have h : pieceFun D.f (slabOpens D i x₀) (sd.e.symm x).val = D.level i.castSucc :=
           (sd.he (sd.e.symm x)).1.mpr (by rw [hxe]; simpa using hx)
-        simp only [lvlOf, Bool.false_eq_true, ↓reduceIte, Fin.isValue, Fin.val_zero,
+        simp only [sideCopy, Bool.false_eq_true, ↓reduceIte, Fin.isValue, Fin.val_zero,
           zero_ne_one]
         exact h
       · have h : pieceFun D.f (slabOpens D i x₀) (sd.e.symm x).val = D.level i.succ :=
           (sd.he (sd.e.symm x)).2.mpr (by rw [hxe]; simpa using hx)
-        simp only [lvlOf, ↓reduceIte, Fin.isValue, Fin.val_one]
+        simp only [sideCopy, ↓reduceIte, Fin.isValue, Fin.val_one]
         exact h
     obtain ⟨l', t₁, ht₁⟩ := lc.cover (sd.e.symm x) (by
       rw [hy]; split_ifs <;> simp)
-    have hl' : l' = lvlOf b := by
+    have hl' : l' = sideCopy b := by
       have h1 := lc.level l' t₁
       rw [ht₁, hy] at h1
-      change (if (lvlOf b).val = 1 then D.level i.succ else D.level i.castSucc) =
+      change (if (sideCopy b).val = 1 then D.level i.succ else D.level i.castSucc) =
         (if decide (l'.val = 1) then D.level i.succ else D.level i.castSucc) at h1
       exact eq_lvlOf_of_level_eq _ _ hab l' b h1
     subst hl'
-    obtain ⟨t', ht'⟩ := hcov (lvlOf b) t₁
-    have hy' : hc (lvlOf b) (t', halfZero) = sd.e.symm x := by
+    obtain ⟨t', ht'⟩ := hcov (sideCopy b) t₁
+    have hy' : hc (sideCopy b) (t', halfZero) = sd.e.symm x := by
       apply Subtype.ext
       apply (isOpenEmbedding_opensVal _).injective
       rw [hc0, ht']
-      change opensVal _ (lc.γ (lvlOf b) t₁).val = _
+      change opensVal _ (lc.γ (sideCopy b) t₁).val = _
       rw [ht₁]
     exact ⟨t', by rw [hcolapp, hy', hxe]⟩
   obtain ⟨ιM₀, Q, ιQ₀, cK, jc, lv, hkind, hembM, hembQ, hcKs, hband, hKcov, hov, hMcol,
@@ -1025,9 +1024,9 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
   let jl : Fin 2 → Fin 3 := fun l => Classical.choose (hex (decide (l.val = 1)))
   have hjl : ∀ l, jl l ≠ jc ∧ lv (jl l) = decide (l.val = 1) := fun l =>
     Classical.choose_spec (hex (decide (l.val = 1)))
-  have hlvlOf : ∀ l : Fin 2, lvlOf (decide (l.val = 1)) = l := by decide
-  have hdec : ∀ b : Bool, decide ((lvlOf b).val = 1) = b := by decide
-  have hjlOf : ∀ j, j ≠ jc → jl (lvlOf (lv j)) = j := fun j hj =>
+  have hlvlOf : ∀ l : Fin 2, sideCopy (decide (l.val = 1)) = l := by decide
+  have hdec : ∀ b : Bool, decide ((sideCopy b).val = 1) = b := by decide
+  have hjlOf : ∀ j, j ≠ jc → jl (sideCopy (lv j)) = j := fun j hj =>
     hlvinj _ _ (hjl _).1 hj (by rw [(hjl _).2, hdec])
   refine ⟨G ∘ ιM₀, Q, G ∘ ιQ₀, cc, jc, jl, hMemb, hQemb, hccs, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -1048,11 +1047,11 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
   · intro j
     by_cases hj : j = jc
     · exact Or.inl hj
-    · exact Or.inr ⟨lvlOf (lv j), hjlOf j hj⟩
+    · exact Or.inr ⟨sideCopy (lv j), hjlOf j hj⟩
   · intro l
     obtain ⟨σ, hσ⟩ := hQlev (jl l) (hjl l).1
     refine ⟨σ, fun t s hs hs1 => ?_⟩
-    have hlv : lvlOf (lv (jl l)) = l := by rw [(hjl l).2, hlvlOf]
+    have hlv : sideCopy (lv (jl l)) = l := by rw [(hjl l).2, hlvlOf]
     change (G (ιQ₀ (Q.collar (jl l) (t, halfSpacePoint s hs)))).val = _
     rw [hσ t s hs hs1, hcolapp, hGval, sd.e.symm_apply_apply, hcval]
     have hcl : collarClamp (σ t, halfSpacePoint s hs) = s := by
@@ -1089,7 +1088,7 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
         rw [← hy]
         exact (sd.he _).2.mp (by rw [← hxv]; exact h)
     obtain ⟨j, t, hj, hxj⟩ := hbdry x hh
-    exact ⟨lvlOf (lv j), t, by rw [hjlOf j hj]; exact hxj⟩
+    exact ⟨sideCopy (lv j), t, by rw [hjlOf j hj]; exact hxj⟩
   · intro x x' hxx
     have hinj : ιM₀ x = ιQ₀ x' :=
       sd.e.symm.injective (injective_pieceToCore D hab hreg x₀ ha hxx)

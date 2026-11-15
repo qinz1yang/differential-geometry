@@ -55,6 +55,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.AnnulusLongCollar
 
 @[expose] public section
 
@@ -1023,17 +1024,6 @@ end Marks
 
 section Product
 
-def torusCollarReorder : (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel,
-    circleCollarModel.prod (𝓡 1)⟯ ((Circle × EuclideanHalfSpace 1) × Circle) where
-  toFun p := ((p.1.1, p.2), p.1.2)
-  invFun q := ((q.1.1, q.2), q.1.2)
-  left_inv _ := rfl
-  right_inv _ := rfl
-  contMDiff_toFun := ((contMDiff_fst.comp contMDiff_fst).prodMk contMDiff_snd).prodMk
-    (contMDiff_snd.comp contMDiff_fst)
-  contMDiff_invFun := ((contMDiff_fst.comp contMDiff_fst).prodMk contMDiff_snd).prodMk
-    (contMDiff_snd.comp contMDiff_fst)
-
 variable {S : CompactSurface.{u}} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G} {N : Type*} [TopologicalSpace N]
   [ChartedSpace G N]
@@ -1042,7 +1032,7 @@ def trivCollar (b : PartialDiffeomorph circleCollarModel (SurfaceModel.model S.k
       (Circle × EuclideanHalfSpace 1) S.Carrier ∞)
     (Θ : (S.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model S.kind).prod (𝓡 1), J⟯ N) :
     PartialDiffeomorph halfCollarModel J (Torus × EuclideanHalfSpace 1) N ∞ :=
-  torusCollarReorder.toPartialDiffeomorph.trans
+  DifferentialGeometry.Topology.ThreeManifold.Seifert.torusCollarSwap.toPartialDiffeomorph.trans
     ((DifferentialGeometry.Topology.PartialDiffeomorph.prod b
       (Diffeomorph.refl (𝓡 1) Circle ∞).toPartialDiffeomorph).trans Θ.toPartialDiffeomorph)
 
@@ -1745,15 +1735,10 @@ def contractKeptDiffeomorph (j : Fin Sᶜ.card) :
               T.ContractCut S hext hk → T.cutCarrier.Carrier) y) := h
     exact h2.comp contMDiff_subtype_val
 
-def contractKeptLift : (T.contract S hext hk hconn).Side → T.Side
-  | .inl k => .inl (T.nonInternal S k).val
-  | .inr (.inl k) => .inr (.inl (T.nonInternal S k).val)
-  | .inr (.inr e) => .inr (.inr e)
-
 theorem contractKeptLift_injective :
-    Function.Injective (T.contractKeptLift S hext hk hconn) := by
+    Function.Injective (T.contractLiftSide S hext hk hconn) := by
   rintro (k | k | e) (k' | k' | e') h <;>
-    simp only [contractKeptLift, reduceCtorEq, Sum.inl.injEq, Sum.inr.injEq] at h
+    simp only [contractLiftSide, reduceCtorEq, Sum.inl.injEq, Sum.inr.injEq] at h
   · obtain rfl : k = k' :=
       (Fintype.equivFin (T.NonInternal S)).symm.injective (Subtype.ext h)
     rfl
@@ -1775,7 +1760,7 @@ theorem castSucc_subIndexOf_eq_iff {j : Fin Sᶜ.card} {i : Fin T.components.cou
 theorem contract_sidePiece_eq_keptIndex_iff (j : Fin Sᶜ.card)
     (s : (T.contract S hext hk hconn).Side) :
     (T.contract S hext hk hconn).sidePiece s = T.contractKeptIndex S hext hk hconn j ↔
-      T.sidePiece (T.contractKeptLift S hext hk hconn s) = T.subIndex Sᶜ j := by
+      T.sidePiece (T.contractLiftSide S hext hk hconn s) = T.subIndex Sᶜ j := by
   have hjS : T.subIndex Sᶜ j ∉ S := Finset.mem_compl.mp (T.subIndex_mem Sᶜ j)
   rcases s with k | k | e
   · change T.contractLeftPiece S k = j.castSucc ↔ T.leftPiece (T.nonInternal S k).val = _
@@ -1795,7 +1780,7 @@ theorem card_contract_ownedSide_kept (j : Fin Sᶜ.card) :
       (T.contractKeptIndex S hext hk hconn j)) =
         Fintype.card (T.OwnedSide (T.subIndex Sᶜ j)) := by
   have hjS : T.subIndex Sᶜ j ∉ S := Finset.mem_compl.mp (T.subIndex_mem Sᶜ j)
-  refine Fintype.card_congr (Equiv.ofBijective (fun s => ⟨T.contractKeptLift S hext hk hconn s.val,
+  refine Fintype.card_congr (Equiv.ofBijective (fun s => ⟨T.contractLiftSide S hext hk hconn s.val,
     (T.contract_sidePiece_eq_keptIndex_iff S hext hk hconn j s.val).mp s.property⟩) ⟨?_, ?_⟩)
   · intro a b h
     exact Subtype.ext (T.contractKeptLift_injective S hext hk hconn (congrArg Subtype.val h))
@@ -1804,7 +1789,7 @@ theorem card_contract_ownedSide_kept (j : Fin Sᶜ.card) :
     · have hk' : ¬(T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S) := fun h => hjS (hs ▸ h.1)
       let k'' : Fin (T.contract S hext hk hconn).pairing.count :=
         Fintype.equivFin (T.NonInternal S) ⟨k, hk'⟩
-      have hlift : T.contractKeptLift S hext hk hconn (.inl k'') = .inl k := by
+      have hlift : T.contractLiftSide S hext hk hconn (.inl k'') = .inl k := by
         change Sum.inl (T.nonInternal S (Fintype.equivFin (T.NonInternal S) ⟨k, hk'⟩)).val = _
         rw [nonInternal_equivFin]
       refine ⟨⟨.inl k'', (T.contract_sidePiece_eq_keptIndex_iff S hext hk hconn j _).mpr
@@ -1812,7 +1797,7 @@ theorem card_contract_ownedSide_kept (j : Fin Sᶜ.card) :
     · have hk' : ¬(T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S) := fun h => hjS (hs ▸ h.2)
       let k'' : Fin (T.contract S hext hk hconn).pairing.count :=
         Fintype.equivFin (T.NonInternal S) ⟨k, hk'⟩
-      have hlift : T.contractKeptLift S hext hk hconn (.inr (.inl k'')) = .inr (.inl k) := by
+      have hlift : T.contractLiftSide S hext hk hconn (.inr (.inl k'')) = .inr (.inl k) := by
         change Sum.inr (Sum.inl (T.nonInternal S
           (Fintype.equivFin (T.NonInternal S) ⟨k, hk'⟩)).val) = _
         rw [nonInternal_equivFin]

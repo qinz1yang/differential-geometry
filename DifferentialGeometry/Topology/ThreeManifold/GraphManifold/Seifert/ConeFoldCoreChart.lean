@@ -16,12 +16,8 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem discInv_im (a : ℂ) {w : ℂ} (hw : ‖w‖ < 1) :
-    (discInv a w).im = a.im * (1 - normSq w) / normSq (1 - w) := by
-  exact cayleyTransformInv_im a hw
-
 theorem discInv_im_pos {a w : ℂ} (ha : 0 < a.im) (hw : ‖w‖ < 1) : 0 < (discInv a w).im := by
-  rw [discInv_im a hw]
+  rw [cayleyTransformInv_im a hw]
   have h1 : normSq w < 1 := by
     rw [← Complex.sq_norm]; nlinarith [norm_nonneg w]
   have h2 : 0 < normSq (1 - w) := normSq_pos.2 (one_sub_ne_of_norm_lt hw)

@@ -17,7 +17,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-open DifferentialGeometry.Geometry.Hyperbolic (norm_mob_ofReal_lt_one norm_mob_ofReal_sq bracket_identity_real canon_add_aux bracketCof_pos cay uncay cay_pos radTan oplus_radTan)
+open DifferentialGeometry.Geometry.Hyperbolic (norm_mob_ofReal_lt_one norm_mob_ofReal_sq bracket_identity_real canon_add_aux bracketCof bracketCof_pos cay uncay cay_pos radTan oplus_radTan)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -71,11 +71,6 @@ theorem radTan_pos {a b c : ℝ} (ha0 : -1 < a) (ha1 : a < 1) (hb0 : -1 < b) (hb
   apply uncay_pos
   rw [Real.lt_sqrt zero_le_one, one_pow, one_lt_div pc, cay_mul_cay ha0 ha1 hb0 hb1]
   exact cay_lt_cay hab1 h
-
-def bracketCof (t X Y r m : ℝ) : ℝ :=
-  (1 - t * m) / (r + X) +
-    (1 - t ^ 2) * (1 - 2 * t * X + t ^ 2) /
-      (((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) * (m * (1 - t * X) + t - X))
 
 theorem bracketCof_eq (t X Y r m : ℝ) :
     bracketCof t X Y r m =

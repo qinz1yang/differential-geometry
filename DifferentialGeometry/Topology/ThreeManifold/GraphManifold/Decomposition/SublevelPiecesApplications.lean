@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelPieces
 
 @[expose] public section
 
@@ -24,16 +25,10 @@ variable (W : CompactCarrier.{u}) (f : W.Carrier → ℝ) (c : ℝ)
   (hreg : ∀ x, f x = c → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
   (hint : ∀ x, f x = c → x ∈ W.interior)
 
-def carrierSublevelOpenPart (hfc : Continuous f) : TopologicalSpace.Opens {x : W.Carrier // f x ≤ c} :=
-  ⟨{y | f y.1 < c}, isOpen_lt (hfc.comp continuous_subtype_val) continuous_const⟩
-
-def carrierStrictSublevel (hfc : Continuous f) : TopologicalSpace.Opens W.Carrier :=
-  ⟨{x | f x < c}, isOpen_lt hfc continuous_const⟩
-
 def carrierSublevelOpenPartDiffeomorph :
     letI := carrierSublevelChartedSpace W f c hf hreg hint
-    carrierSublevelOpenPart W f c hf.continuous ≃ₘ⟮𝓡∂ 3, W.model⟯
-      carrierStrictSublevel W f c hf.continuous := by
+    DifferentialGeometry.Topology.Manifold.regularSublevelOpenPart W f c hf.continuous ≃ₘ⟮𝓡∂ 3, W.model⟯
+      DifferentialGeometry.Topology.Manifold.regularStrictSublevel W f c hf.continuous := by
   letI := carrierSublevelChartedSpace W f c hf hreg hint
   exact
     { toFun := fun v => ⟨v.1.1, v.2⟩
@@ -42,21 +37,13 @@ def carrierSublevelOpenPartDiffeomorph :
       right_inv := fun _ => rfl
       contMDiff_toFun :=
         (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
-          (carrierStrictSublevel W f c hf.continuous) _).mp
+          (DifferentialGeometry.Topology.Manifold.regularStrictSublevel W f c hf.continuous) _).mp
           ((carrierSublevel_contMDiff_val W f c hf hreg hint).comp contMDiff_subtype_val)
       contMDiff_invFun :=
         (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
-          (carrierSublevelOpenPart W f c hf.continuous) _).mp
+          (DifferentialGeometry.Topology.Manifold.regularSublevelOpenPart W f c hf.continuous) _).mp
           ((slice_contMDiff_iff (d := 2) (DifferentialGeometry.Topology.Manifold.regularSublevel_sliceCharts W f c hf hreg hint)
             le_rfl).mpr contMDiff_subtype_val) }
-
-theorem isLocalDiffeomorphAt_carrierSublevel_val (y : {x : W.Carrier // f x ≤ c})
-    (hy : f y.1 < c) :
-    letI := carrierSublevelChartedSpace W f c hf hreg hint
-    IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞
-      (Subtype.val : {x : W.Carrier // f x ≤ c} → W.Carrier) y :=
-  DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_regularSublevel_val
-    W f c hf hreg hint y hy
 
 theorem carrierSublevelPiece_isLocalDiffeomorphAt
     (i : ConnectedComponents {x : W.Carrier // f x ≤ c})

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldPolar
+public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 
 @[expose] public section
 
@@ -111,102 +112,6 @@ theorem hasDerivAt_negHalfArg_of_sq {R J : ℝ → ℝ} {S R' J' t₀ : ℝ} (hR
     exact negHalfArg_deriv_on hS hJ0 hR0
   · exact negHalfArg_deriv_off hS hSR hc0 hd hJ0
 
-theorem hasDerivAt_halfArg_twoCircle {a b A₀ : ℝ} {B w P : ℝ → ℝ} {B' w' t₀ : ℝ}
-    (hab : a ≠ b) (hA₀ : 0 < A₀) (hB : HasDerivAt B B' t₀) (hw : HasDerivAt w w' t₀)
-    (hP : DifferentiableAt ℝ P t₀) (hP0 : ∀ᶠ t in 𝓝 t₀, 0 < P t)
-    (hH : ∀ᶠ t in 𝓝 t₀,
-      ((A₀ + B t) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A₀ - B t) ^ 2) = w t ^ 2 * P t)
-    (hpos : 0 < A₀ + ((twoCircle a b A₀ (B t₀) (w t₀) (P t₀)).re - a)) :
-    HasDerivAt (fun t => halfArg A₀ ((twoCircle a b A₀ (B t) (w t) (P t)).re - a)
-        (twoCircle a b A₀ (B t) (w t) (P t)).im)
-      (if w t₀ = 0 then w' * Real.sqrt (P t₀) / (2 * |b - a| * A₀)
-        else 2 * |b - a| * (B t₀ * B') / ((b - a) * w t₀ * Real.sqrt (P t₀))) t₀ := by
-  have hd : b - a ≠ 0 := sub_ne_zero.2 (Ne.symm hab)
-  have habs : 0 < |b - a| := abs_pos.2 hd
-  have hPt := hP0.self_of_nhds
-  have hsq := Real.sqrt_pos.2 hPt
-  have hR := hasDerivAt_twoCircle_re (a := a) (b := b) (A₀ := A₀) w P hB
-  have hJ := hasDerivAt_twoCircle_im (a := a) (b := b) (A₀ := A₀) (B := B) hw hP hPt
-  have hc : ∀ᶠ t in 𝓝 t₀, ((twoCircle a b A₀ (B t) (w t) (P t)).re - a) ^ 2 +
-      (twoCircle a b A₀ (B t) (w t) (P t)).im ^ 2 = A₀ ^ 2 := by
-    filter_upwards [hP0, hH] with t ht1 ht2
-    exact sq_add_sq_of_twoCircle hab ht1.le ht2
-  have h := hasDerivAt_halfArg_of_sq hR hJ hA₀ hpos hc
-  refine h.congr_deriv ?_
-  have him0 : (twoCircle a b A₀ (B t₀) (w t₀) (P t₀)).im = 0 ↔ w t₀ = 0 := by
-    rw [twoCircle_im]
-    constructor
-    · intro h0
-      have : w t₀ * Real.sqrt (P t₀) = 0 := by
-        rcases div_eq_zero_iff.1 h0 with h1 | h1
-        · exact h1
-        · exfalso
-          linarith
-      rcases mul_eq_zero.1 this with h1 | h1
-      · exact h1
-      · exfalso
-        linarith
-    · intro h0
-      rw [h0]
-      simp
-  by_cases hw0 : w t₀ = 0
-  · have h1 : (twoCircle a b A₀ (B t₀) (w t₀) (P t₀)).im = 0 := him0.2 hw0
-    simp only [h1, ↓reduceIte]
-    simp only [hw0, ↓reduceIte, zero_mul, add_zero]
-    field_simp
-  · have h1 : (twoCircle a b A₀ (B t₀) (w t₀) (P t₀)).im ≠ 0 := fun h' => hw0 (him0.1 h')
-    simp only [h1, ↓reduceIte]
-    simp only [hw0, ↓reduceIte, twoCircle_im]
-    field_simp
-
-theorem hasDerivAt_negHalfArg_twoCircle {a b A₀ : ℝ} {B w P : ℝ → ℝ} {B' w' t₀ : ℝ}
-    (hab : a ≠ b) (hA₀ : 0 < A₀) (hB : HasDerivAt B B' t₀) (hw : HasDerivAt w w' t₀)
-    (hP : DifferentiableAt ℝ P t₀) (hP0 : ∀ᶠ t in 𝓝 t₀, 0 < P t)
-    (hH : ∀ᶠ t in 𝓝 t₀,
-      ((A₀ + B t) ^ 2 - (b - a) ^ 2) * ((b - a) ^ 2 - (A₀ - B t) ^ 2) = w t ^ 2 * P t)
-    (hpos : 0 < A₀ - ((twoCircle a b A₀ (B t₀) (w t₀) (P t₀)).re - a)) :
-    HasDerivAt (fun t => negHalfArg A₀ ((twoCircle a b A₀ (B t) (w t) (P t)).re - a)
-        (twoCircle a b A₀ (B t) (w t) (P t)).im)
-      (if w t₀ = 0 then -(w' * Real.sqrt (P t₀) / (2 * |b - a| * A₀))
-        else 2 * |b - a| * (B t₀ * B') / ((b - a) * w t₀ * Real.sqrt (P t₀))) t₀ := by
-  have hd : b - a ≠ 0 := sub_ne_zero.2 (Ne.symm hab)
-  have habs : 0 < |b - a| := abs_pos.2 hd
-  have hPt := hP0.self_of_nhds
-  have hsq := Real.sqrt_pos.2 hPt
-  have hR := hasDerivAt_twoCircle_re (a := a) (b := b) (A₀ := A₀) w P hB
-  have hJ := hasDerivAt_twoCircle_im (a := a) (b := b) (A₀ := A₀) (B := B) hw hP hPt
-  have hc : ∀ᶠ t in 𝓝 t₀, ((twoCircle a b A₀ (B t) (w t) (P t)).re - a) ^ 2 +
-      (twoCircle a b A₀ (B t) (w t) (P t)).im ^ 2 = A₀ ^ 2 := by
-    filter_upwards [hP0, hH] with t ht1 ht2
-    exact sq_add_sq_of_twoCircle hab ht1.le ht2
-  have h := hasDerivAt_negHalfArg_of_sq hR hJ hA₀ hpos hc
-  refine h.congr_deriv ?_
-  have him0 : (twoCircle a b A₀ (B t₀) (w t₀) (P t₀)).im = 0 ↔ w t₀ = 0 := by
-    rw [twoCircle_im]
-    constructor
-    · intro h0
-      have : w t₀ * Real.sqrt (P t₀) = 0 := by
-        rcases div_eq_zero_iff.1 h0 with h1 | h1
-        · exact h1
-        · exfalso
-          linarith
-      rcases mul_eq_zero.1 this with h1 | h1
-      · exact h1
-      · exfalso
-        linarith
-    · intro h0
-      rw [h0]
-      simp
-  by_cases hw0 : w t₀ = 0
-  · have h1 : (twoCircle a b A₀ (B t₀) (w t₀) (P t₀)).im = 0 := him0.2 hw0
-    simp only [h1, ↓reduceIte]
-    simp only [hw0, ↓reduceIte, zero_mul, add_zero]
-    field_simp
-  · have h1 : (twoCircle a b A₀ (B t₀) (w t₀) (P t₀)).im ≠ 0 := fun h' => hw0 (him0.1 h')
-    simp only [h1, ↓reduceIte]
-    simp only [hw0, ↓reduceIte, twoCircle_im]
-    field_simp
-
 theorem hasDerivAt_halfArg_twoCircle' {a b A₀ : ℝ} {B w P : ℝ → ℝ} {κ w' t₀ : ℝ}
     (hab : a ≠ b) (hA₀ : 0 < A₀) (hB : HasDerivAt B (w t₀ * κ) t₀) (hw : HasDerivAt w w' t₀)
     (hP : DifferentiableAt ℝ P t₀) (hP0 : ∀ᶠ t in 𝓝 t₀, 0 < P t)
@@ -217,7 +122,7 @@ theorem hasDerivAt_halfArg_twoCircle' {a b A₀ : ℝ} {B w P : ℝ → ℝ} {κ
         (twoCircle a b A₀ (B t) (w t) (P t)).im)
       (if w t₀ = 0 then w' * Real.sqrt (P t₀) / (2 * |b - a| * A₀)
         else 2 * |b - a| * B t₀ * κ / ((b - a) * Real.sqrt (P t₀))) t₀ := by
-  refine (hasDerivAt_halfArg_twoCircle hab hA₀ hB hw hP hP0 hH hpos).congr_deriv ?_
+  refine (DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle hab hA₀ hB hw hP hP0 hH hpos).congr_deriv ?_
   split_ifs with h0
   · rfl
   · have hd : b - a ≠ 0 := sub_ne_zero.2 (Ne.symm hab)
@@ -234,7 +139,7 @@ theorem hasDerivAt_negHalfArg_twoCircle' {a b A₀ : ℝ} {B w P : ℝ → ℝ} 
         (twoCircle a b A₀ (B t) (w t) (P t)).im)
       (if w t₀ = 0 then -(w' * Real.sqrt (P t₀) / (2 * |b - a| * A₀))
         else 2 * |b - a| * B t₀ * κ / ((b - a) * Real.sqrt (P t₀))) t₀ := by
-  refine (hasDerivAt_negHalfArg_twoCircle hab hA₀ hB hw hP hP0 hH hpos).congr_deriv ?_
+  refine (DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle hab hA₀ hB hw hP hP0 hH hpos).congr_deriv ?_
   split_ifs with h0
   · rfl
   · have hd : b - a ≠ 0 := sub_ne_zero.2 (Ne.symm hab)

@@ -136,6 +136,7 @@ import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Neighborhoods
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreTube
 
 @[expose] public section
 
@@ -157,12 +158,9 @@ variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.mo
 variable (h3 : {p | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
 variable (hI : φ.target ⊆ G.cutCarrier.interior)
 
-def retainedInteriorPoint : G.cutCarrier.interior :=
-  ⟨φ (ULift.up 0, 1), hI (φ.toPartialEquiv.map_source (h3 (by simp)))⟩
-
 def retainedInteriorReconstructionPD :
     PartialDiffeomorph G.cutCarrier.model W.model G.cutCarrier.Carrier W.Carrier ∞ :=
-  let x := G.retainedInteriorPoint φ h3 hI
+  let x := G.tubeInteriorPoint φ h3 hI
   let a := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
     G.cutCarrier.model G.cutCarrier.interior ⟨x⟩
   let b := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
@@ -171,7 +169,7 @@ def retainedInteriorReconstructionPD :
 
 private theorem retainedInteriorReconstructionPD_source :
     (G.retainedInteriorReconstructionPD φ h3 hI).source = G.cutCarrier.interior := by
-  let x := G.retainedInteriorPoint φ h3 hI
+  let x := G.tubeInteriorPoint φ h3 hI
   let a := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
     G.cutCarrier.model G.cutCarrier.interior ⟨x⟩
   let b := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
@@ -187,7 +185,7 @@ private theorem retainedInteriorReconstructionPD_source :
 private theorem retainedInteriorReconstructionPD_apply (y : G.cutCarrier.Carrier)
     (hy : y ∈ G.cutCarrier.interior) :
     G.retainedInteriorReconstructionPD φ h3 hI y = G.reconstruction (G.pairing.quotientMap y) := by
-  let x := G.retainedInteriorPoint φ h3 hI
+  let x := G.tubeInteriorPoint φ h3 hI
   change (G.interiorDiffeomorph
     ((DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
       G.cutCarrier.model G.cutCarrier.interior ⟨x⟩).symm y)).val = _

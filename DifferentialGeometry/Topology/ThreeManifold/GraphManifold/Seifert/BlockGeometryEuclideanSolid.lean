@@ -806,10 +806,6 @@ section AbsorbedTubeLedger
 
 variable {W : CompactCarrier.{u}} {d : SeifertData}
 
-def SeifertBlockCharts.solidAbsorbedRegion (C : SeifertBlockCharts W d)
-    (m : Fin d.fillingCount) : TopologicalSpace.Opens W.Carrier :=
-  C.productRegion ⊔ ⟨(C.tube m).target, (C.tube m).open_target⟩
-
 def SeifertBlockCharts.solidRetainedTube (C : SeifertBlockCharts W d)
     (n : Fin d.fillingCount) (η : ℝ) :
     PartialDiffeomorph PlaneCircleModel W.model (ℂ × Circle) W.Carrier ∞ :=
@@ -836,7 +832,7 @@ theorem SeifertBlockCharts.solidRetainedTube_apply (C : SeifertBlockCharts W d)
 
 theorem SeifertBlockCharts.solidRetainedTube_overlap (C : SeifertBlockCharts W d)
     (m n : Fin d.fillingCount) (hmn : m ≠ n) {η : ℝ} (hη : η ≤ C.ε) :
-    (C.solidRetainedTube n η).target ∩ (C.solidAbsorbedRegion m : Set W.Carrier) =
+    (C.solidRetainedTube n η).target ∩ (C.selectedFilledRegion m : Set W.Carrier) =
       C.solidRetainedTube n η '' {y : ℂ × Circle | 1 < ‖y.1‖ ∧ ‖y.1‖ < 1 + η} := by
   ext x
   constructor
@@ -872,7 +868,7 @@ theorem SeifertBlockCharts.solidRetainedTube_overlap (C : SeifertBlockCharts W d
 theorem SeifertBlockCharts.solidRetainedTube_covers (C : SeifertBlockCharts W d)
     (hf : d.fillingCount = 2) (m n : Fin d.fillingCount) (hmn : m ≠ n)
     {η : ℝ} (hη0 : 0 < η) (x : W.Carrier) (hx : x ∈ W.interior) :
-    x ∈ C.solidAbsorbedRegion m ∨ x ∈ (C.solidRetainedTube n η).target := by
+    x ∈ C.selectedFilledRegion m ∨ x ∈ (C.solidRetainedTube n η).target := by
   rcases C.covers x hx with hp | ⟨a, ha⟩
   · exact Or.inl (Or.inl hp)
   · have hamn : a = m ∨ a = n := by

@@ -187,13 +187,11 @@ theorem screwAt_hyperbolicProduct_two (hm : ConnectionModel.hyperbolicProduct.ba
   simp [hyperboloidMap, hyperboloidInv, coordinateShift, coordinateShiftLinear, fibreShift]
   ring
 
-def hypDiscInv (w : ℂ) : ℂ := 2 * w / ((1 - normSq w : ℝ) : ℂ)
-
 theorem hypDisc_hypDiscInv {w : ℂ} (hw : ‖w‖ < 1) :
-    Complex.poincareDisk (hypDiscInv w) = w := by
-  simpa [hypDiscInv, Complex.poincareDiskInv] using Complex.poincareDisk_poincareDiskInv hw
+    Complex.poincareDisk (Complex.poincareDiskInv w) = w := by
+  simpa [Complex.poincareDiskInv] using Complex.poincareDisk_poincareDiskInv hw
 
-def hypVertex (w : ℂ) : ModelCoordinates := ofPlane (hypDiscInv w) 0
+def hypVertex (w : ℂ) : ModelCoordinates := ofPlane (Complex.poincareDiskInv w) 0
 
 theorem hb_hypVertex {w : ℂ} (hw : ‖w‖ < 1) : hb (hypVertex w) = w := by
   rw [hb, hypVertex, planeOf_ofPlane, hypDisc_hypDiscInv hw]
@@ -216,8 +214,8 @@ theorem normSq_hypDisc (p : ℂ) :
       normSq p / (1 + Real.sqrt (1 + normSq p)) ^ 2 := by
   exact Complex.normSq_poincareDisk p
 
-theorem hypDiscInv_hypDisc (p : ℂ) : hypDiscInv (Complex.poincareDisk p) = p := by
-  simpa [hypDiscInv, Complex.poincareDiskInv] using Complex.poincareDiskInv_poincareDisk p
+theorem hypDiscInv_hypDisc (p : ℂ) : Complex.poincareDiskInv (Complex.poincareDisk p) = p := by
+  simpa [Complex.poincareDiskInv] using Complex.poincareDiskInv_poincareDisk p
 
 theorem contDiff_normSq : ContDiff ℝ ∞ (fun u : ℂ => normSq u) := by
   have : (fun u : ℂ => normSq u) = fun u => u.re * u.re + u.im * u.im := by
@@ -229,12 +227,12 @@ theorem contDiff_hypDisc : ContDiff ℝ ∞ Complex.poincareDisk := by
   exact Complex.contDiff_poincareDisk
 
 theorem hypDiscInv_eq_smul (w : ℂ) :
-    hypDiscInv w = (2 / (1 - normSq w)) • w := by
-  simpa [hypDiscInv, Complex.poincareDiskInv] using Complex.poincareDiskInv_eq_smul w
+    Complex.poincareDiskInv w = (2 / (1 - normSq w)) • w := by
+  simpa [Complex.poincareDiskInv] using Complex.poincareDiskInv_eq_smul w
 
 theorem contDiffAt_hypDiscInv {w : ℂ} (hw : normSq w ≠ 1) :
-    ContDiffAt ℝ ∞ hypDiscInv w := by
-  have : hypDiscInv = fun w => (2 / (1 - normSq w)) • w := funext hypDiscInv_eq_smul
+    ContDiffAt ℝ ∞ Complex.poincareDiskInv w := by
+  have : Complex.poincareDiskInv = fun w => (2 / (1 - normSq w)) • w := funext hypDiscInv_eq_smul
   rw [this]
   exact (contDiffAt_const.div (contDiffAt_const.sub contDiff_normSq.contDiffAt)
     (sub_ne_zero.mpr (Ne.symm hw))).smul contDiffAt_id

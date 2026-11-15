@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBaseLayers
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopVertexFaces
 
 @[expose] public section
 
@@ -12,11 +13,8 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Decomposition
 
-def loopFaceLayerIndex : Fin standardLoopBallHandleCycle.len :=
-  ⟨0,standardLoopBallHandleCycle.len_pos⟩
-
 private theorem loopFaceLayer_single (k : Fin standardLoopBallHandleCycle.len) :
-    k = loopFaceLayerIndex := by
+    k = loopVertexIndex := by
   apply Fin.ext
   have hbound : standardLoopBallHandleCycle.len ≤ 1 := by
     rw [standardLoopBallHandleCycle_len]
@@ -70,10 +68,10 @@ def loopHandleEndLayer : HandleEndLayer (NoCuts.carrier standardThreeSphereLift.
     intro _h b p hp
     change p ∈ loopBallWholeFace
     cases b
-    · exact standardLoopBallHandleCycle.start_face loopFaceLayerIndex hp
-    · have hf := standardLoopBallHandleCycle.end_face loopFaceLayerIndex hp
+    · exact standardLoopBallHandleCycle.start_face loopVertexIndex hp
+    · have hf := standardLoopBallHandleCycle.end_face loopVertexIndex hp
       rw [loopFaceLayer_single (finRotate standardLoopBallHandleCycle.len
-        loopFaceLayerIndex)] at hf
+        loopVertexIndex)] at hf
       exact hf
   endDisk_disjoint := by
     intro h b h' b' hne
@@ -82,7 +80,7 @@ def loopHandleEndLayer : HandleEndLayer (NoCuts.carrier standardThreeSphereLift.
       exact hne (Prod.ext (@Subsingleton.elim (Fin 1) inferInstance h h') he)
     apply Set.disjoint_left.mpr
     rintro p ⟨w,hw⟩ ⟨w',hw'⟩
-    have he := (standardLoopBallHandleCycle.handle loopFaceLayerIndex).injective
+    have he := (standardLoopBallHandleCycle.handle loopVertexIndex).injective
       (hw.trans hw'.symm)
     have ht := congrArg (fun v : ClosedCell 2 × Set.Icc (0 : ℝ) 1 => v.2.val) he
     cases b <;> cases b'
@@ -102,38 +100,38 @@ def loopRimChartLayer : RimChartLayer (NoCuts.carrier standardThreeSphereLift.{0
       · exact finTwoEquiv.symm.injective he
     · intro k
       exact ⟨((0 : Fin 1),finTwoEquiv k),finTwoEquiv.symm_apply_apply k⟩
-  rimChart := fun _h b => standardLoopBallHandleCycle.rimChart loopFaceLayerIndex b
-  rim_source := fun _h b => standardLoopBallHandleCycle.rim_source loopFaceLayerIndex b
+  rimChart := fun _h b => standardLoopBallHandleCycle.rimChart loopVertexIndex b
+  rim_source := fun _h b => standardLoopBallHandleCycle.rim_source loopVertexIndex b
   rim_proj := by
     intro _h b p hp
-    have hv := (standardLoopBallHandleCycle.rim_source loopFaceLayerIndex b).mp hp
+    have hv := (standardLoopBallHandleCycle.rim_source loopVertexIndex b).mp hp
     refine ⟨loopRegionRim_domain b p.1 p.2 hv,?_⟩
     change loopCircleProjection ⟨standardLoopBallHandleCycle.rimChart
-      loopFaceLayerIndex b p,loopRegionRim_domain b p.1 p.2 hv⟩ =
+      loopVertexIndex b p,loopRegionRim_domain b p.1 p.2 hv⟩ =
       loopBaseCorner (finTwoEquiv (finTwoEquiv.symm b)) p.2
     rw [finTwoEquiv.apply_symm_apply]
     exact loopRegionRim_projection b p.1 p.2 hv
-  rim_label := fun _h b => standardLoopBallHandleCycle.rim_label loopFaceLayerIndex b
+  rim_label := fun _h b => standardLoopBallHandleCycle.rim_label loopVertexIndex b
   rim_disjoint := by
     intro h b h' b' hne
     have hb : b ≠ b' := by
       intro he
       exact hne (Prod.ext (@Subsingleton.elim (Fin 1) inferInstance h h') he)
-    apply standardLoopBallHandleCycle.rim_disjoint loopFaceLayerIndex b loopFaceLayerIndex b'
+    apply standardLoopBallHandleCycle.rim_disjoint loopVertexIndex b loopVertexIndex b'
     exact fun he => hb (congrArg Prod.snd he)
 
 theorem loopRimRegionLayer : RimRegionLayer (NoCuts.carrier standardThreeSphereLift.{0})
     loopVertexLayer loopEdgeLayer loopCircleRegionData loopHandleEndLayer loopRimChartLayer where
   rim_vertex := by
     intro _h b p hp
-    have hh := standardLoopBallHandleCycle.rim_ball loopFaceLayerIndex b hp
+    have hh := standardLoopBallHandleCycle.rim_ball loopVertexIndex b hp
     rw [loopFaceLayer_single (rimBall standardLoopBallHandleCycle.len
-      loopFaceLayerIndex b)] at hh
+      loopVertexIndex b)] at hh
     exact hh
-  rim_handle := fun _h b => standardLoopBallHandleCycle.rim_handle loopFaceLayerIndex b
+  rim_handle := fun _h b => standardLoopBallHandleCycle.rim_handle loopVertexIndex b
   rim_region := by
     intro _h b p hp
-    have hv := (standardLoopBallHandleCycle.rim_source loopFaceLayerIndex b).mp hp
+    have hv := (standardLoopBallHandleCycle.rim_source loopVertexIndex b).mp hp
     exact loopCircleRegion_rim b p.1 hv
 
 theorem loopProtectionLayer : ProtectionLayer (NoCuts.carrier standardThreeSphereLift.{0})

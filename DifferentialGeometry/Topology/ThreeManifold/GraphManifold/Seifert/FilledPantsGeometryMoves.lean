@@ -122,15 +122,12 @@ open ConeShape
 
 variable (σ : ConeShape)
 
-def glOfDet' (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : 0 < A.det) : GL (Fin 2) ℝ :=
-  Matrix.GeneralLinearGroup.mkOfDetNeZero A hA.ne'
-
 theorem glOfDet'_det_pos (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : 0 < A.det) :
-    0 < (glOfDet' A hA).det.val := by
-  simpa [glOfDet', Matrix.GeneralLinearGroup.mkOfDetNeZero] using hA
+    0 < (glOfDet A hA).det.val := by
+  simpa [glOfDet, Matrix.GeneralLinearGroup.mkOfDetNeZero] using hA
 
 theorem coe_glOfDet'_smul (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : 0 < A.det) (z : ℍ) :
-    ((glOfDet' A hA • z : ℍ) : ℂ) = (A 0 0 * (z : ℂ) + A 0 1) / (A 1 0 * z + A 1 1) := by
+    ((glOfDet A hA • z : ℍ) : ℂ) = (A 0 0 * (z : ℂ) + A 0 1) / (A 1 0 * z + A 1 1) := by
   rw [UpperHalfPlane.coe_smul_of_det_pos (glOfDet'_det_pos A hA)]
   rfl
 
@@ -146,17 +143,17 @@ theorem circleMatrix_det : 0 < (circleMatrix σ).det := by
   nlinarith
 
 def moveTrans (t : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
-  pairingDiffeo (glOfDet' (transMatrix 0) (transMatrix_det 0))
+  pairingDiffeo (glOfDet (transMatrix 0) (transMatrix_det 0))
     (glOfDet'_det_pos _ (transMatrix_det 0)) t
 
 def rhoZero (c : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates := foldFlip c
 
 def rhoOne : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
-  (foldFlip 0).trans (pairingDiffeo (glOfDet' (transMatrix (2 * σ.width))
+  (foldFlip 0).trans (pairingDiffeo (glOfDet (transMatrix (2 * σ.width))
     (transMatrix_det _)) (glOfDet'_det_pos _ (transMatrix_det _)) 0)
 
 def rhoTwo (c : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
-  (foldFlip c).trans (pairingDiffeo (glOfDet' (circleMatrix σ) (circleMatrix_det σ))
+  (foldFlip c).trans (pairingDiffeo (glOfDet (circleMatrix σ) (circleMatrix_det σ))
     (glOfDet'_det_pos _ (circleMatrix_det σ)) 0)
 
 theorem zOf_mobiusLogMap (g' : GL (Fin 2) ℝ) (t : ℝ) (p : ModelCoordinates) :

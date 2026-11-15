@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereG
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitTools
 
 @[expose] public section
 
@@ -25,13 +26,11 @@ theorem distinctHandles : firstHandle ≠ secondHandle := by
   change (0 : ℕ) = 1 at hv
   exact Nat.zero_ne_one hv
 
-def middleTime : Icc (0 : ℝ) 1 := ⟨1 / 2, by norm_num, by norm_num⟩
-
 theorem centre_mem_registeredDisk :
-    (sphereCertificate.1.handle firstHandle).map (closedCellCenter 2, middleTime) ∈
+    (sphereCertificate.1.handle firstHandle).map (closedCellCenter 2, iccMid) ∈
       spherePrepared.rows.edge.disk (spherePrepared.rows.edgeModels.intervalBase
-        (sphereAdapted.components.handleEquiv firstHandle) middleTime) := by
-  rw [← sphereCertificate_disk firstHandle middleTime]
+        (sphereAdapted.components.handleEquiv firstHandle) iccMid) := by
+  rw [← sphereCertificate_disk firstHandle iccMid]
   exact mem_range_self (closedCellCenter 2)
 
 theorem distinctComponents :
@@ -58,10 +57,10 @@ theorem product_and_fibre : sphereCertificate.1.RimProduct ∧
   ⟨sphereCertificate_rimProduct, sphereCertificate_fibre⟩
 
 theorem firstMiddleRim : ∃ b : sphereCertificate.1.circ.Base,
-    (fun w => (sphereCertificate.1.handle firstHandle).map (w, middleTime)) ''
+    (fun w => (sphereCertificate.1.handle firstHandle).map (w, iccMid)) ''
       diskRim =
       Subtype.val '' (sphereCertificate.1.circ.proj ⁻¹' {b}) :=
-  sphereCertificate.1.vertical_fibre firstHandle middleTime
+  sphereCertificate.1.vertical_fibre firstHandle iccMid
 
 theorem firstVerticalRegistration :
     sphereAdapted.labelled.globalFaces.faceOfDefining

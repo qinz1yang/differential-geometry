@@ -154,16 +154,6 @@ def reflectDiffeo (c : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelC
 theorem reflectDiffeo_apply (c : ℝ) (p : ModelCoordinates) : reflectDiffeo c p = reflectMap c p :=
   rfl
 
-def conjPairDiffeo : (ℂ × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯ (ℂ × Circle) where
-  toFun := conjPair
-  invFun := conjPair
-  left_inv := conjPair_conjPair
-  right_inv := conjPair_conjPair
-  contMDiff_toFun := (Complex.conjCLE.contDiff.contMDiff.comp contMDiff_fst).prodMk
-    (contMDiff_snd.inv)
-  contMDiff_invFun := (Complex.conjCLE.contDiff.contMDiff.comp contMDiff_fst).prodMk
-    (contMDiff_snd.inv)
-
 end Reflect
 
 theorem outerFwd_conjPair (P : ℕ) (p q a b : ℤ) (y : ℂ × Circle) :
@@ -708,7 +698,7 @@ theorem isLocalDiffeomorphAt_liftM {x : ModelCoordinates}
     rw [reflectDiffeo_apply, planeOf_reflectMap]; exact hm
   have h1 := IsLocalDiffeomorphAt.comp (hf := (reflectDiffeo K.c₀).isLocalDiffeomorph x)
     (hg := K.isLocalDiffeomorphAt_liftP hm')
-  exact IsLocalDiffeomorphAt.comp (hf := h1) (hg := conjPairDiffeo.isLocalDiffeomorph _)
+  exact IsLocalDiffeomorphAt.comp (hf := h1) (hg := TwoConeFold.Fold.conjPairDiffeo.isLocalDiffeomorph _)
 
 theorem contDiffOn_betaOne : ContDiffOn ℝ ∞ K.betaOne (discOne K.D) := by
   intro z hz

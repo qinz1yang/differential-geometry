@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialFaceIndex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialSafeNeighbourhoods
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecSides
 
 @[expose] public section
 
@@ -30,16 +31,14 @@ def radialTorusSharedEquiv : Fin 1 ≃
   left_inv _ := Subsingleton.elim _ _
   right_inv _ := Subtype.ext (radial_shared_indices_unique _ _)
 
-def radialTorusOwner (b : Bool) : Fin 2 := if b then 1 else 0
-
 def radialTorusFace (b : Bool) : ModelBoundaryFace (radialVertices.vertex
-    (radialTorusOwner b)).piece := by
+    (sideCopy b)).piece := by
   cases b
   · exact cuspModelFace true
   · exact slimModelFace false
 
 def radialTorusParam (b : Bool) : Torus →
-    (radialVertices.vertex (radialTorusOwner b)).piece.Piece := by
+    (radialVertices.vertex (sideCopy b)).piece.Piece := by
   cases b
   · exact radialCuspSideParam
   · exact radialSlimSideParam
@@ -59,7 +58,7 @@ def radialSeamFaceLink : SeamFacesLink radialRows radialVertices radialVertexLin
   sphereSideParam_range c := Fin.elim0 c
   sphereSide_map c := Fin.elim0 c
   sphere_closure c := Fin.elim0 c
-  torusOwner _ b := radialTorusOwner b
+  torusOwner _ b := sideCopy b
   torusSide_eq _ _ := rfl
   torus_slim c := radialSharedCollar_zero.trans (radial_shared_level _).symm
   torus_neighbour c := by

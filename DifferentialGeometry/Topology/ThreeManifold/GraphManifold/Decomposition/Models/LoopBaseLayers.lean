@@ -15,16 +15,13 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Decomposition
 
-def loopBaseLayerIndex : Fin standardLoopBallHandleCycle.len :=
-  ⟨0,standardLoopBallHandleCycle.len_pos⟩
-
 def loopVertexLayer : VertexLayer (NoCuts.carrier standardThreeSphereLift.{0}) where
   vertexCount := 2
   vertex := loopCertificateVertex
 
 def loopEdgeLayer : EdgeLayer (NoCuts.carrier standardThreeSphereLift.{0}) where
   handleCount := 1
-  handle := fun _ => standardLoopBallHandleCycle.handle loopBaseLayerIndex
+  handle := fun _ => standardLoopBallHandleCycle.handle loopVertexIndex
   edgeCircleCount := 0
   edgeCircle := fun e => e.elim0
 
@@ -71,7 +68,7 @@ theorem loopCoverLayer : CoverLayer (NoCuts.carrier standardThreeSphereLift.{0})
   edgeCircle_vertex_disjoint := fun e => e.elim0
   edgeCircle_handle_disjoint := fun e => e.elim0
   circ_vertex_disjoint := loopCertificateVertex_region_disjoint
-  circ_handle_disjoint := fun _h => loopCircleRegion_handle_disjoint loopBaseLayerIndex
+  circ_handle_disjoint := fun _h => loopCircleRegion_handle_disjoint loopVertexIndex
   circ_edgeCircle_disjoint := fun e => e.elim0
 
 theorem loopVerticalLayer : VerticalLayer (NoCuts.carrier standardThreeSphereLift.{0})

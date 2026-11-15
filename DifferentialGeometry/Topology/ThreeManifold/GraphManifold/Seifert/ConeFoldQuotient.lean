@@ -112,6 +112,7 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneCone
 
 @[expose] public section
 
@@ -172,11 +173,9 @@ theorem mem_domain_iff {z : ℂ} :
     · exact Or.inl h
     · exact Or.inr ⟨_, h, σ.refl_zero_refl_zero z⟩
 
-theorem re_nonneg_of_mem_triangle {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ z.re := hz.2 0
-
 theorem foldExt_of_mem_triangle (f : ℂ → ℂ) {z : ℂ} (hz : z ∈ σ.triangle) :
     σ.foldExt f z = f z := by
-  simp only [foldExt, σ.re_nonneg_of_mem_triangle hz, ↓reduceIte]
+  simp only [foldExt, σ.re_nonneg_of_triangle hz, ↓reduceIte]
 
 theorem pairRel_refl (z : ℂ) : σ.PairRel z z := Or.inl rfl
 
@@ -196,7 +195,7 @@ theorem foldExt_of_refl_mem
     {z : ℂ} (hz : σ.refl 0 z ∈ σ.triangle) : σ.foldExt f z = conj (f (σ.refl 0 z)) := by
   by_cases h : 0 ≤ z.re
   · simp only [foldExt, h, ↓reduceIte]
-    have h2 := σ.re_nonneg_of_mem_triangle hz
+    have h2 := σ.re_nonneg_of_triangle hz
     rw [re_refl_zero] at h2
     have hre : z.re = 0 := le_antisymm (by linarith) h
     have hz0 : 0 < z.im := by

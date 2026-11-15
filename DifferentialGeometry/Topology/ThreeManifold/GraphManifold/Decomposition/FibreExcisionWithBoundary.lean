@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.Manifold.TubeExcision
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
+public import DifferentialGeometry.Topology.Manifold.BallComplement
 
 @[expose] public section
 
@@ -141,16 +143,10 @@ private theorem boundedRetainedPatch_apply (x : C.Carrier) (hx : x ∈ boundedRe
     else boundedExcisionPoint C φ hφ).val = x
   rw [dite_eq_left (boundedRetained_subset C φ hx)]
 
-def twicePlane : PlaneLift.{u} ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ PlaneLift.{u} :=
-  (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ).symm.trans
-    (((ContinuousLinearEquiv.smulLeft (R₁ := ℝ) (M₁ := ℂ)
-      (Units.mk0 (2 : ℝ) (by norm_num))).toDiffeomorph).trans
-        (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ))
-
 def boundedTwiceTube :
     (PlaneLift.{u} × Circle) ≃ₘ⟮(𝓘(ℝ, ℂ).prod (𝓡 1)),
       (𝓘(ℝ, ℂ).prod (𝓡 1))⟯ (PlaneLift.{u} × Circle) :=
-  twicePlane.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)
+  CompactSurface.twicePlane.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)
 
 def annulusAmbient :
     PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
@@ -892,18 +888,10 @@ theorem fibreExcisionBoundaryRetained_inclusion (x : C.Carrier)
     fibreExcisionBoundaryInclusion C φ hφ (fibreExcisionBoundaryRetained C φ hφ x) = x :=
   boundedRetainedPatch_apply C φ hφ x hx
 
-def boundedTorusInv : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus where
-  toFun t := (t.1⁻¹, t.2)
-  invFun t := (t.1⁻¹, t.2)
-  left_inv t := by simp
-  right_inv t := by simp
-  contMDiff_toFun := ((contMDiff_inv (𝓡 1) ∞).comp contMDiff_fst).prodMk contMDiff_snd
-  contMDiff_invFun := ((contMDiff_inv (𝓡 1) ∞).comp contMDiff_fst).prodMk contMDiff_snd
-
 def boundedCollarInv :
     (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
       (Torus × EuclideanHalfSpace 1) :=
-  boundedTorusInv.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
+  torusMonodromyTwist.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
 
 def fibreExcisionBoundaryCollar :
     PartialDiffeomorph halfCollarModel (fibreExcisionBoundaryCarrier C φ hφ).model

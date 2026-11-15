@@ -38,6 +38,7 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Tactic.Ring.RingNF
 import all Mathlib.Topology.Neighborhoods
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGerms
 
 @[expose] public section
 
@@ -55,10 +56,6 @@ namespace ClosedTriangle
 namespace Sph
 
 open TwoConeFold
-
-def apexOneS (σ : CompactShape) (z : ℂ) : ℂ := 3 / 2 + σ.rotOne z ^ σ.p₁ / 2
-
-def apexTwoS (σ : CompactShape) (z : ℂ) : ℂ := -(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2
 
 theorem disc_of_sph {σ : CompactShape} (hσ : σ.curv = .spherical) (v z : ℂ) :
     σ.disc v z = discV v z := by
@@ -95,14 +92,14 @@ theorem rotTwo_conj_sph {σ : CompactShape} (hσ : σ.curv = .spherical) (z : �
   linear_combination (conj (discV σ.vertexTwo z)) * e
 
 theorem apexOneS_refl_one {σ : CompactShape} (hσ : σ.curv = .spherical) (z : ℂ) :
-    apexOneS σ (σ.refl 1 z) = conj (apexOneS σ z) := by
-  unfold apexOneS
+    CompactShape.sphApexOne σ (σ.refl 1 z) = conj (CompactShape.sphApexOne σ z) := by
+  unfold CompactShape.sphApexOne
   rw [CompactShape.rotOne_refl_one_sph hσ]
   simp only [map_add, map_div₀, map_pow, map_ofNat]
 
 theorem apexTwoS_conj {σ : CompactShape} (hσ : σ.curv = .spherical) (z : ℂ) :
-    apexTwoS σ (conj z) = conj (apexTwoS σ z) := by
-  unfold apexTwoS
+    CompactShape.sphApexTwo σ (conj z) = conj (CompactShape.sphApexTwo σ z) := by
+  unfold CompactShape.sphApexTwo
   have hp : (σ.p₂ : ℂ) ≠ 0 := by
     have : 0 < σ.p₂ := by have := σ.two_le_p₂; omega
     exact_mod_cast this.ne'
@@ -162,9 +159,9 @@ def liftP (x : ModelCoordinates) : ℂ × Circle :=
 protected def liftM (x : ModelCoordinates) : ℂ × Circle := conjPair (K.liftP (reflectMap K.c₀ x))
 
 def betaHatOne (z : ℂ) : ℝ :=
-  -(K.k₂ * phaseArg (-(3 / 2)) (apexOneS K.σ z) - Real.pi * K.phase.e) / (2 * Real.pi)
+  -(K.k₂ * phaseArg (-(3 / 2)) (CompactShape.sphApexOne K.σ z) - Real.pi * K.phase.e) / (2 * Real.pi)
 
-def betaHatTwo (z : ℂ) : ℝ := -(K.k₁ * phaseArg (3 / 2) (apexTwoS K.σ z)) / (2 * Real.pi)
+def betaHatTwo (z : ℂ) : ℝ := -(K.k₁ * phaseArg (3 / 2) (CompactShape.sphApexTwo K.σ z)) / (2 * Real.pi)
 
 def betaOne (z : ℂ) : ℝ := -psiS K.σ.vertexOne z / K.ℓ + K.betaHatOne z
 
@@ -231,7 +228,7 @@ theorem closing_phase : K.ℓ * K.phase.e = K.σ.θ₁ + K.σ.θ₂ + K.σ.θ₃
   rfl
 
 theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates}
-    (hf : K.D.f (planeOf x) = apexOneS K.σ (planeOf x))
+    (hf : K.D.f (planeOf x) = CompactShape.sphApexOne K.σ (planeOf x))
     (hn : ‖K.σ.rotOne (planeOf x)‖ ^ K.σ.p₁ ≤ 1)
     (hs : K.σ.rotOne (planeOf x) ≠ 0 ∧ -(K.σ.θ₁ / 2) < arg (K.σ.rotOne (planeOf x)) ∧
       arg (K.σ.rotOne (planeOf x)) < 3 * K.σ.θ₁ / 2) :
@@ -255,7 +252,7 @@ theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates}
   · rw [hfz]
     push_cast
     ring
-  have hapex : apexOneS K.σ z = 3 / 2 + η ^ K.σ.p₁ / 2 := rfl
+  have hapex : CompactShape.sphApexOne K.σ z = 3 / 2 + η ^ K.σ.p₁ / 2 := rfl
   rw [psiC, hθ, hfz, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₁_mul
@@ -267,7 +264,7 @@ theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates}
   linear_combination (-(K.ℓ * arg η)) * hk
 
 theorem liftP_eq_seamFwd_tubeTwo {x : ModelCoordinates}
-    (hf : K.D.f (planeOf x) = apexTwoS K.σ (planeOf x))
+    (hf : K.D.f (planeOf x) = CompactShape.sphApexTwo K.σ (planeOf x))
     (hn : ‖K.σ.rotTwo (planeOf x)‖ ^ K.σ.p₂ ≤ 1)
     (hs : K.σ.rotTwo (planeOf x) ≠ 0 ∧ -(K.σ.θ₂ / 2) < arg (K.σ.rotTwo (planeOf x)) ∧
       arg (K.σ.rotTwo (planeOf x)) < 3 * K.σ.θ₂ / 2) :
@@ -291,7 +288,7 @@ theorem liftP_eq_seamFwd_tubeTwo {x : ModelCoordinates}
   · rw [hfz]
     push_cast
     ring
-  have hapex : apexTwoS K.σ z = -(3 / 2) + η ^ K.σ.p₂ / 2 := rfl
+  have hapex : CompactShape.sphApexTwo K.σ z = -(3 / 2) + η ^ K.σ.p₂ / 2 := rfl
   rw [psiC, hθ, hfz, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₂_mul
@@ -373,26 +370,26 @@ theorem liftM_eq_liftP {x : ModelCoordinates} (hV : planeOf x ∈ K.D.V 0)
   field_simp
   linear_combination K.ℓ * hθ
 
-theorem betaTwo_conj {z : ℂ} (hre : (apexTwoS K.σ z).re < 3 / 2)
+theorem betaTwo_conj {z : ℂ} (hre : (CompactShape.sphApexTwo K.σ z).re < 3 / 2)
     (hz : 1 + conj K.σ.vertexTwo * z ∈ slitPlane) :
     K.betaTwo (conj z) = -K.betaTwo z - K.k₁ := by
-  have ha : apexTwoS K.σ (conj z) = conj (apexTwoS K.σ z) := apexTwoS_conj K.hσ z
+  have ha : CompactShape.sphApexTwo K.σ (conj z) = conj (CompactShape.sphApexTwo K.σ z) := apexTwoS_conj K.hσ z
   simp only [betaTwo, betaHatTwo, ha, phaseArg_conj_of_gt hre, K.psi_vertexTwo_conj hz]
   have hℓ := K.ℓ_ne
   field_simp
   ring
 
-theorem betaOne_refl_one {z : ℂ} (hre : -(3 / 2) < (apexOneS K.σ z).re)
+theorem betaOne_refl_one {z : ℂ} (hre : -(3 / 2) < (CompactShape.sphApexOne K.σ z).re)
     (hz : 1 + conj K.σ.vertexOne * z ∈ slitPlane) :
     K.betaOne (K.σ.refl 1 z) = -K.betaOne z + K.phase.e := by
-  have ha : apexOneS K.σ (K.σ.refl 1 z) = conj (apexOneS K.σ z) := apexOneS_refl_one K.hσ z
+  have ha : CompactShape.sphApexOne K.σ (K.σ.refl 1 z) = conj (CompactShape.sphApexOne K.σ z) := apexOneS_refl_one K.hσ z
   simp only [betaOne, betaHatOne, ha, phaseArg_conj_of_lt hre, K.psi_vertexOne_refl_one hz]
   have hℓ := K.ℓ_ne
   field_simp
   ring
 
 theorem conjPair_tubeTwo_reflect {x : ModelCoordinates}
-    (hre : (apexTwoS K.σ (planeOf x)).re < 3 / 2)
+    (hre : (CompactShape.sphApexTwo K.σ (planeOf x)).re < 3 / 2)
     (hz : 1 + conj K.σ.vertexTwo * planeOf x ∈ slitPlane) :
     conjPair (K.tubeTwo (reflectMap K.c₀ x)) = K.tubeTwo x := by
   set z := planeOf x with hzdef
@@ -484,7 +481,7 @@ def rotThreeInv (x : ModelCoordinates) : ModelCoordinates :=
   ofPlane (K.σ.refl 1 (conj (planeOf x))) (x 2 + K.ℓ * K.k₃)
 
 theorem conjPair_tubeOne_reflect {x : ModelCoordinates}
-    (hre : -(3 / 2) < (apexOneS K.σ (conj (planeOf x))).re)
+    (hre : -(3 / 2) < (CompactShape.sphApexOne K.σ (conj (planeOf x))).re)
     (hz : 1 + conj K.σ.vertexOne * conj (planeOf x) ∈ slitPlane) :
     conjPair (K.tubeOne (reflectMap K.c₀ x)) = K.tubeOne (K.rotThreeInv x) := by
   set w := conj (planeOf x) with hw
@@ -531,11 +528,11 @@ theorem contDiffOn_rotTwo {O : Set ℂ} (hO : IsOpen O)
 
 theorem contDiffOn_betaOne {O : Set ℂ} (hO : IsOpen O)
     (hOv : ∀ z ∈ O, 1 + conj K.σ.vertexOne * z ∈ slitPlane)
-    (hre : ∀ z ∈ O, -(3 / 2) < (apexOneS K.σ z).re) : ContDiffOn ℝ ∞ K.betaOne O := by
+    (hre : ∀ z ∈ O, -(3 / 2) < (CompactShape.sphApexOne K.σ z).re) : ContDiffOn ℝ ∞ K.betaOne O := by
   intro z hz
   have hrot := (K.contDiffOn_rotOne hO fun w hw => slitPlane_ne_zero (hOv w hw)).contDiffAt
     (hO.mem_nhds hz)
-  have hap : ContDiffAt ℝ ∞ (apexOneS K.σ) z :=
+  have hap : ContDiffAt ℝ ∞ (CompactShape.sphApexOne K.σ) z :=
     contDiffAt_const.add ((hrot.pow _).div_const _)
   have hph := (contDiffAt_phaseArg (c := -(3 / 2)) (mem_phaseDomain_of_re_ne
     (ne_of_gt (hre z hz)))).comp z hap
@@ -545,11 +542,11 @@ theorem contDiffOn_betaOne {O : Set ℂ} (hO : IsOpen O)
 
 theorem contDiffOn_betaTwo {O : Set ℂ} (hO : IsOpen O)
     (hOv : ∀ z ∈ O, 1 + conj K.σ.vertexTwo * z ∈ slitPlane)
-    (hre : ∀ z ∈ O, (apexTwoS K.σ z).re < 3 / 2) : ContDiffOn ℝ ∞ K.betaTwo O := by
+    (hre : ∀ z ∈ O, (CompactShape.sphApexTwo K.σ z).re < 3 / 2) : ContDiffOn ℝ ∞ K.betaTwo O := by
   intro z hz
   have hrot := (K.contDiffOn_rotTwo hO fun w hw => slitPlane_ne_zero (hOv w hw)).contDiffAt
     (hO.mem_nhds hz)
-  have hap : ContDiffAt ℝ ∞ (apexTwoS K.σ) z :=
+  have hap : ContDiffAt ℝ ∞ (CompactShape.sphApexTwo K.σ) z :=
     contDiffAt_const.add ((hrot.pow _).div_const _)
   have hph := (contDiffAt_phaseArg (c := 3 / 2) (mem_phaseDomain_of_re_ne
     (ne_of_lt (hre z hz)))).comp z hap
@@ -559,7 +556,7 @@ theorem contDiffOn_betaTwo {O : Set ℂ} (hO : IsOpen O)
 
 theorem isLocalDiffeomorphAt_tubeOne {O : Set ℂ} (hO : IsOpen O)
     (hOv : ∀ z ∈ O, 1 + conj K.σ.vertexOne * z ∈ slitPlane)
-    (hre : ∀ z ∈ O, -(3 / 2) < (apexOneS K.σ z).re) {x : ModelCoordinates}
+    (hre : ∀ z ∈ O, -(3 / 2) < (CompactShape.sphApexOne K.σ z).re) {x : ModelCoordinates}
     (hx : planeOf x ∈ O) : IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.tubeOne x := by
   have hμ : -exp (-((K.σ.θ₃ : ℂ) * I)) ≠ 0 := neg_ne_zero.2 (Complex.exp_ne_zero _)
   have hβ : ContDiffOn ℝ ∞ (fun z => -psiS K.σ.vertexOne z / K.ℓ + K.betaHatOne z) O :=
@@ -571,7 +568,7 @@ theorem isLocalDiffeomorphAt_tubeOne {O : Set ℂ} (hO : IsOpen O)
 
 theorem isLocalDiffeomorphAt_tubeTwo {O : Set ℂ} (hO : IsOpen O)
     (hOv : ∀ z ∈ O, 1 + conj K.σ.vertexTwo * z ∈ slitPlane)
-    (hre : ∀ z ∈ O, (apexTwoS K.σ z).re < 3 / 2) {x : ModelCoordinates}
+    (hre : ∀ z ∈ O, (CompactShape.sphApexTwo K.σ z).re < 3 / 2) {x : ModelCoordinates}
     (hx : planeOf x ∈ O) : IsLocalDiffeomorphAt (𝓡 3) PlaneCircleModel ∞ K.tubeTwo x := by
   have hμ : -exp ((K.σ.θ₂ : ℂ) * I) ≠ 0 := neg_ne_zero.2 (Complex.exp_ne_zero _)
   have hβ : ContDiffOn ℝ ∞ (fun z => -psiS K.σ.vertexTwo z / K.ℓ + K.betaHatTwo z) O :=
@@ -626,7 +623,7 @@ theorem isLocalDiffeomorphAt_liftM {O : Set ℂ} (hO : IsOpen O) (hOU : O ⊆ K.
     rw [reflectDiffeo_apply, planeOf_reflectMap]; exact hx
   have h1' := IsLocalDiffeomorphAt.comp (hf := (reflectDiffeo K.c₀).isLocalDiffeomorph x)
     (hg := K.isLocalDiffeomorphAt_liftP hO hOU hph h1 h2 hv hm')
-  exact IsLocalDiffeomorphAt.comp (hf := h1') (hg := conjPairDiffeo.isLocalDiffeomorph _)
+  exact IsLocalDiffeomorphAt.comp (hf := h1') (hg := TwoConeFold.Fold.conjPairDiffeo.isLocalDiffeomorph _)
 
 end Smooth
 

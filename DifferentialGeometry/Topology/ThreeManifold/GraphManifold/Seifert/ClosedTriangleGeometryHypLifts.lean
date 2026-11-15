@@ -60,6 +60,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGerms
 
 @[expose] public section
 
@@ -177,10 +178,6 @@ def pnatOf {p : ℕ} (h : 2 ≤ p) : ℕ+ := ⟨p, by omega⟩
 
 theorem coe_pnatOf {p : ℕ} (h : 2 ≤ p) : ((pnatOf h : ℕ) : ℝ) = p := rfl
 
-def hypApexOne (σ : CompactShape) (z : ℂ) : ℂ := 3 / 2 + σ.rotOne z ^ σ.p₁ / 2
-
-def hypApexTwo (σ : CompactShape) (z : ℂ) : ℂ := -(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2
-
 structure HypDatum where
   σ : CompactShape
   hσ : σ.curv = .hyperbolic
@@ -243,10 +240,10 @@ protected def liftM (x : ModelCoordinates) : ℂ × Circle := conjPair (K.liftP 
 
 def betaOne (z : ℂ) : ℝ :=
   -(K.ψ₁ z / K.ℓ) -
-    (K.k₂ * phaseArg (-(3 / 2)) (hypApexOne K.σ z) - Real.pi * K.phase.e) / (2 * Real.pi)
+    (K.k₂ * phaseArg (-(3 / 2)) (CompactShape.sphApexOne K.σ z) - Real.pi * K.phase.e) / (2 * Real.pi)
 
 def betaTwo (z : ℂ) : ℝ :=
-  -(K.ψ₂ z / K.ℓ) - K.k₁ * phaseArg (3 / 2) (hypApexTwo K.σ z) / (2 * Real.pi)
+  -(K.ψ₂ z / K.ℓ) - K.k₁ * phaseArg (3 / 2) (CompactShape.sphApexTwo K.σ z) / (2 * Real.pi)
 
 def betaThree : ℝ := K.k₃ + K.phase.e / 2
 
@@ -328,7 +325,7 @@ theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates} (hd : hb x ∈ discOne K
   · rw [hfz]
     push_cast
     ring
-  have hapex : hypApexOne K.σ z = 3 / 2 + η ^ K.σ.p₁ / 2 := rfl
+  have hapex : CompactShape.sphApexOne K.σ z = 3 / 2 + η ^ K.σ.p₁ / 2 := rfl
   rw [psiC, hθ, hfz, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₁_mul
@@ -362,7 +359,7 @@ theorem liftP_eq_seamFwd_tubeTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K
   · rw [hfz]
     push_cast
     ring
-  have hapex : hypApexTwo K.σ z = -(3 / 2) + η ^ K.σ.p₂ / 2 := rfl
+  have hapex : CompactShape.sphApexTwo K.σ z = -(3 / 2) + η ^ K.σ.p₂ / 2 := rfl
   rw [psiC, hθ, hfz, DifferentialGeometry.Topology.ThreeManifold.Seifert.TwoConeFold.Fold.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
   congr 1
   have hk := K.k₂_mul
@@ -436,26 +433,26 @@ theorem liftM_eq_liftP {x : ModelCoordinates} (hV : hb x ∈ K.D.V 0)
   field_simp
   linear_combination K.ℓ * hθ
 
-theorem apexTwo_conj (z : ℂ) : hypApexTwo K.σ (conj z) = conj (hypApexTwo K.σ z) := by
+theorem apexTwo_conj (z : ℂ) : CompactShape.sphApexTwo K.σ (conj z) = conj (CompactShape.sphApexTwo K.σ z) := by
   have hr : K.σ.rotTwo (conj z) = exp (2 * (K.σ.θ₂ : ℂ) * I) * conj (K.σ.rotTwo z) :=
     HypFold.rotTwo_refl_zero K.hσ z
-  simp only [hypApexTwo, hr, mul_pow, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_pow_eq_one (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ), one_mul,
+  simp only [CompactShape.sphApexTwo, hr, mul_pow, _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.EuclidShape.exp_pow_eq_one (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph K.σ), one_mul,
     map_add, map_div₀, map_pow, map_ofNat, map_neg]
 
 theorem apexOne_refl_one (z : ℂ) :
-    hypApexOne K.σ (K.σ.refl 1 z) = conj (hypApexOne K.σ z) := by
-  simp only [hypApexOne, HypFold.rotOne_refl_one K.hσ, map_add, map_div₀, map_pow, map_ofNat]
+    CompactShape.sphApexOne K.σ (K.σ.refl 1 z) = conj (CompactShape.sphApexOne K.σ z) := by
+  simp only [CompactShape.sphApexOne, HypFold.rotOne_refl_one K.hσ, map_add, map_div₀, map_pow, map_ofNat]
 
-theorem re_apexTwo_lt {z : ℂ} (hd : z ∈ discTwo K.D) : (hypApexTwo K.σ z).re < 3 / 2 := by
+theorem re_apexTwo_lt {z : ℂ} (hd : z ∈ discTwo K.D) : (CompactShape.sphApexTwo K.σ z).re < 3 / 2 := by
   have := re_f_of_mem_discTwo K.hσ hd
   rw [(f_of_mem_discTwo K.hσ hd).2] at this
-  change (hypApexTwo K.σ z).re ≤ -1 at this
+  change (CompactShape.sphApexTwo K.σ z).re ≤ -1 at this
   linarith
 
-theorem re_apexOne_gt {z : ℂ} (hd : z ∈ discOne K.D) : -(3 / 2) < (hypApexOne K.σ z).re := by
+theorem re_apexOne_gt {z : ℂ} (hd : z ∈ discOne K.D) : -(3 / 2) < (CompactShape.sphApexOne K.σ z).re := by
   have := re_f_of_mem_discOne K.hσ hd
   rw [(f_of_mem_discOne K.hσ hd).2] at this
-  change 1 ≤ (hypApexOne K.σ z).re at this
+  change 1 ≤ (CompactShape.sphApexOne K.σ z).re at this
   linarith
 
 theorem betaTwo_conj {z : ℂ} (hd : z ∈ discTwo K.D) :
@@ -685,7 +682,7 @@ theorem isLocalDiffeomorphAt_liftM {x : ModelCoordinates}
     rw [reflectDiffeo_apply, hb_reflectMap]; exact hm
   have h1 := IsLocalDiffeomorphAt.comp (hf := (reflectDiffeo K.c₀).isLocalDiffeomorph x)
     (hg := K.isLocalDiffeomorphAt_liftP hm')
-  exact IsLocalDiffeomorphAt.comp (hf := h1) (hg := conjPairDiffeo.isLocalDiffeomorph _)
+  exact IsLocalDiffeomorphAt.comp (hf := h1) (hg := TwoConeFold.Fold.conjPairDiffeo.isLocalDiffeomorph _)
 
 theorem injective_fderiv_of_hasDerivAt {f : ℂ → ℂ} {f' z : ℂ} (h : HasDerivAt f f' z)
     (hne : f' ≠ 0) : Function.Injective (fderiv ℝ f z) := by
@@ -744,7 +741,7 @@ theorem contDiffOn_betaOne : ContDiffOn ℝ ∞ K.betaOne (discOne K.D) := by
   have hb : z ∈ Metric.ball (0 : ℂ) 1 := mem_ball_zero_iff.2 hz.1
   have hr : ContDiffAt ℝ ∞ K.σ.rotOne z :=
     K.contDiffOn_rotOne.contDiffAt (Metric.isOpen_ball.mem_nhds hb)
-  have ha : ContDiffAt ℝ ∞ (hypApexOne K.σ) z :=
+  have ha : ContDiffAt ℝ ∞ (CompactShape.sphApexOne K.σ) z :=
     contDiffAt_const.add ((hr.pow _).div_const _)
   have hph := contDiffAt_phaseArg (c := -(3 / 2)) (mem_phaseDomain_of_re_ne
     (ne_of_gt (K.re_apexOne_gt hz)))
@@ -758,7 +755,7 @@ theorem contDiffOn_betaTwo : ContDiffOn ℝ ∞ K.betaTwo (discTwo K.D) := by
   have hb : z ∈ Metric.ball (0 : ℂ) 1 := mem_ball_zero_iff.2 hz.1
   have hr : ContDiffAt ℝ ∞ K.σ.rotTwo z :=
     K.contDiffOn_rotTwo.contDiffAt (Metric.isOpen_ball.mem_nhds hb)
-  have ha : ContDiffAt ℝ ∞ (hypApexTwo K.σ) z :=
+  have ha : ContDiffAt ℝ ∞ (CompactShape.sphApexTwo K.σ) z :=
     contDiffAt_const.add ((hr.pow _).div_const _)
   have hph := contDiffAt_phaseArg (c := 3 / 2) (mem_phaseDomain_of_re_ne
     (ne_of_lt (K.re_apexTwo_lt hz)))

@@ -23,10 +23,6 @@ open SplitTube
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool}
 
-def boundedPlugSideHost (h : E.IsSplitSeam j b) : Fin 3 :=
-  (E.standardPort (E.hostPiece j b) h.2.1).symm
-    ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩
-
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
 
@@ -112,8 +108,8 @@ open SplitTube
 variable (hlin : E.IsLinearSeam j)
 
 def boundedPlugSideLevel (t : Bool) (q : ℂ × Circle) : ℝ :=
-  stripLevel (E.boundedPlugSideHost h)
-    ((sideData (E.boundedPlugSideHost h) t).point (q.2, ‖q.1‖))
+  stripLevel (E.plugHostSide h)
+    ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖))
 
 def boundedPlugSideDom (t : Bool) (q : ℂ × Circle) : Prop :=
   ‖q.1‖ ≤ 3 ∧ -3 < sgnR t * E.boundedPlugSideLevel h t q
@@ -125,8 +121,8 @@ def boundedPlugSideFibre (q : ℂ × Circle) : Circle :=
 def boundedPlugSideLiftPoint (t : Bool) (q : ℂ × Circle) : E.toTorus.cutCarrier.Carrier :=
   if ‖q.1‖ ≤ 3 / 2 then E.boundedPlugSideSolidPoint h ((2 : ℝ) • q.1) (q.2 ^
     (E.boundedSplitCharts h hlin).e₀)
-  else E.boundedPlugSideHostPoint h (hostChart (E.boundedPlugSideHost h) ((sideData
-    (E.boundedPlugSideHost h) t).point (q.2, ‖q.1‖)))
+  else E.boundedPlugSideHostPoint h (hostChart (E.plugHostSide h) ((sideData
+    (E.plugHostSide h) t).point (q.2, ‖q.1‖)))
     (E.boundedPlugSideFibre h hlin q)
 
 def boundedPlugSideLiftMap (t : Bool) (q : ℂ × Circle) : W.Carrier :=
@@ -138,14 +134,14 @@ theorem boundedPlugSideLiftMap_eq_cutMap (t : Bool) (q : ℂ × Circle) :
 
 theorem boundedPlugSide_point_ne_zero {t : Bool} {q : ℂ × Circle} (hq : E.boundedPlugSideDom h
     t q) :
-    (E.boundedPlugSideHost h).val ≠ 0 → (sideData (E.boundedPlugSideHost h) t).point (q.2,
+    (E.plugHostSide h).val ≠ 0 → (sideData (E.plugHostSide h) t).point (q.2,
       ‖q.1‖) ≠ 0 := fun hl =>
   ne_zero_of_level _ t hl hq.2 (le_norm_point_sub _ t (q := (q.2, ‖q.1‖)) (norm_nonneg _) hq.1).1
 
 theorem boundedPlugSide_hostPoint_planar {t : Bool} {q : ℂ × Circle} (hq : E.boundedPlugSideDom
     h t q)
     (h32 : 3 / 2 ≤ ‖q.1‖) :
-    hostChart (E.boundedPlugSideHost h) ((sideData (E.boundedPlugSideHost h) t).point (q.2,
+    hostChart (E.plugHostSide h) ((sideData (E.plugHostSide h) t).point (q.2,
       ‖q.1‖)) ∈
       planarModel 3 :=
   hostChart_mem_planarModel _ t (E.boundedPlugSide_point_ne_zero h hq)
@@ -155,7 +151,7 @@ theorem boundedPlugSide_hostPoint_planar {t : Bool} {q : ℂ × Circle} (hq : E.
 theorem boundedPlugSide_hostPoint_interior {t : Bool} {q : ℂ × Circle} (hq :
     E.boundedPlugSideDom h t q)
     (h32 : 3 / 2 < ‖q.1‖) (h3 : ‖q.1‖ < 3) :
-    hostChart (E.boundedPlugSideHost h) ((sideData (E.boundedPlugSideHost h) t).point (q.2,
+    hostChart (E.plugHostSide h) ((sideData (E.plugHostSide h) t).point (q.2,
       ‖q.1‖)) ∈
       pantsInterior :=
   hostChart_mem_pantsInterior _ t (E.boundedPlugSide_point_ne_zero h hq)
@@ -163,33 +159,33 @@ theorem boundedPlugSide_hostPoint_interior {t : Bool} {q : ℂ × Circle} (hq :
     ((le_norm_point_sub _ t (q := (q.2, ‖q.1‖)) (norm_nonneg _) hq.1).2 h3) hq.2
 
 theorem boundedPlugSide_isOpen_domain (t : Bool) :
-    IsOpen {q : ℂ × Circle | ‖q.1‖ < 3 ∧ -3 < sgnR t * stripLevel (E.boundedPlugSideHost h)
-      ((sideData (E.boundedPlugSideHost h) t).point (q.2, ‖q.1‖))} := by
+    IsOpen {q : ℂ × Circle | ‖q.1‖ < 3 ∧ -3 < sgnR t * stripLevel (E.plugHostSide h)
+      ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖))} := by
   have hcn : Continuous fun q : ℂ × Circle => ‖q.1‖ := continuous_norm.comp continuous_fst
-  have hc : ContinuousOn (fun q : ℂ × Circle => sgnR t * stripLevel (E.boundedPlugSideHost h)
-      ((sideData (E.boundedPlugSideHost h) t).point (q.2, ‖q.1‖))) {q | ‖q.1‖ < 3} := by
+  have hc : ContinuousOn (fun q : ℂ × Circle => sgnR t * stripLevel (E.plugHostSide h)
+      ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖))) {q | ‖q.1‖ < 3} := by
     refine continuousOn_const.mul ((contDiff_stripLevel _).continuous.comp_continuousOn ?_)
-    refine (sideData (E.boundedPlugSideHost h) t).continuousOn_point.comp
+    refine (sideData (E.plugHostSide h) t).continuousOn_point.comp
       (continuous_snd.prodMk hcn).continuousOn fun q hq => ⟨mem_univ _, norm_nonneg _, le_of_lt hq⟩
   have := hc.isOpen_inter_preimage (isOpen_lt hcn continuous_const)
     (isOpen_lt (continuous_const (y := (-3 : ℝ))) continuous_id)
   exact this
 
 def boundedPlugSidePort (t : Bool) : E.toTorus.Side :=
-  (E.standardPort (E.hostPiece j b) h.2.1 (sidePort (E.boundedPlugSideHost h) t)).val
+  (E.standardPort (E.hostPiece j b) h.2.1 (sidePort (E.plugHostSide h) t)).val
 
 theorem boundedPlugSidePort_owner (t : Bool) :
     E.toTorus.sidePiece (E.boundedPlugSidePort h t) = E.hostPiece j b :=
-  (E.standardPort (E.hostPiece j b) h.2.1 (sidePort (E.boundedPlugSideHost h) t)).property
+  (E.standardPort (E.hostPiece j b) h.2.1 (sidePort (E.plugHostSide h) t)).property
 
 theorem boundedPlugSidePort_ne_host (t : Bool) : E.boundedPlugSidePort h t ≠ E.seamSide j (!b) := by
   intro he
-  have h1 : E.standardPort (E.hostPiece j b) h.2.1 (sidePort (E.boundedPlugSideHost h) t) =
-      E.standardPort (E.hostPiece j b) h.2.1 (E.boundedPlugSideHost h) := by
-    unfold boundedPlugSideHost
+  have h1 : E.standardPort (E.hostPiece j b) h.2.1 (sidePort (E.plugHostSide h) t) =
+      E.standardPort (E.hostPiece j b) h.2.1 (E.plugHostSide h) := by
+    unfold plugHostSide
     rw [Equiv.apply_symm_apply]
     exact Subtype.ext he
-  exact sidePort_ne (E.boundedPlugSideHost h) t ((E.standardPort (E.hostPiece j b)
+  exact sidePort_ne (E.plugHostSide h) t ((E.standardPort (E.hostPiece j b)
     h.2.1).injective h1)
 
 theorem boundedPlugSidePort_injective : Injective (E.boundedPlugSidePort h) := by
@@ -324,9 +320,9 @@ theorem boundedPlugSideLiftPoint_injective {t : Bool} {q q' : ℂ × Circle} (hq
     obtain ⟨e1, e2⟩ := E.boundedPlugSideHostPoint_injective h
       (E.boundedPlugSide_hostPoint_planar h hq h1.le)
       (E.boundedPlugSide_hostPoint_planar h hq' h1'.le) he
-    have e3 := congrArg (hostInv (E.boundedPlugSideHost h)) e1
+    have e3 := congrArg (hostInv (E.plugHostSide h)) e1
     rw [hostInv_hostChart, hostInv_hostChart] at e3
-    have e4 := (sideData (E.boundedPlugSideHost h) t).point_injOn ⟨mem_univ _, norm_nonneg _, hq.1⟩
+    have e4 := (sideData (E.plugHostSide h) t).point_injOn ⟨mem_univ _, norm_nonneg _, hq.1⟩
       ⟨mem_univ _, norm_nonneg _, hq'.1⟩ e3
     have e5 : q.2 = q'.2 := congrArg Prod.fst e4
     have e6 : ‖q.1‖ = ‖q'.1‖ := congrArg Prod.snd e4
@@ -508,8 +504,8 @@ theorem boundedPlugSideCharts_liftMap_val (t : Bool) {q : ℂ × Circle}
   · rw [SplitCharts.liftMap_of_gt _ t (lt_of_not_ge h2)]
     have hh := E.boundedPlugSide_hostPoint_interior h hq (lt_of_not_ge h2) h3
     change boundedSplitInteriorVal W ((E.boundedPlugSideCharts h hlin).hostMap
-      (hostChart (E.boundedPlugSideHost h)
-        ((sideData (E.boundedPlugSideHost h) t).point (q.2, ‖q.1‖)),
+      (hostChart (E.plugHostSide h)
+        ((sideData (E.plugHostSide h) t).point (q.2, ‖q.1‖)),
         E.boundedPlugSideFibre h hlin q)) = _
     rw [E.boundedPlugSideCharts_host_val h hlin _ hh]
     change E.toTorus.cutMap _ = E.toTorus.cutMap (E.boundedPlugSideLiftPoint h hlin t q)
@@ -542,8 +538,8 @@ theorem boundedPlugSideLiftMap_local (t : Bool) (q : ℂ × Circle)
   apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hg)
   have hopen := E.boundedPlugSide_isOpen_domain h t
   have hmem : q ∈ {p : ℂ × Circle | ‖p.1‖ < 3 ∧
-      -3 < sgnR t * stripLevel (E.boundedPlugSideHost h)
-        ((sideData (E.boundedPlugSideHost h) t).point (p.2, ‖p.1‖))} := ⟨h3, hq.2⟩
+      -3 < sgnR t * stripLevel (E.plugHostSide h)
+        ((sideData (E.plugHostSide h) t).point (p.2, ‖p.1‖))} := ⟨h3, hq.2⟩
   filter_upwards [hopen.mem_nhds hmem] with p hp
   exact (E.boundedPlugSideCharts_liftMap_val h hlin t ⟨hp.1.le, hp.2⟩ hp.1).symm
 

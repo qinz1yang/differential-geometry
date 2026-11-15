@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycleOfBallAndHandle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleInstance
 
 @[expose] public section
 
@@ -42,13 +43,6 @@ def loopHandle : EdgeHandle (NoCuts.carrier standardThreeSphereLift.{0}) where
 def loopRim (b : Bool) : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ))
     (𝓡 3) (Circle × (ℝ × ℝ)) SphereCarrier.{0} ∞ :=
   standardCycleRim.trans (loopForm.neck 0 b)
-
-def loopUnion : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
-  Piece := solidTorusSet.{0}
-  map := Subtype.val
-  smooth := contMDiff_solidTorus_val
-  mfderiv_bijective := solidTorusAtlas.mfderiv_subtypeVal_bijective
-  injective := Subtype.val_injective
 
 private theorem loopRim_source (b : Bool) : (loopRim b).source = univ ×ˢ rimBox 2 := by
   apply subset_antisymm
@@ -168,8 +162,8 @@ private theorem loopRounding_pullback (b : Bool) (p : Circle × (ℝ × ℝ))
 
 theorem loopRim_union {b : Bool} {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (loopRim b).source) :
-    loopRim b p ∈ range loopUnion.map ↔ standardRimRounding p.2 ≤ 0 := by
-  rw [show range loopUnion.map = solidTorusSet.{0} from Subtype.range_coe]
+    loopRim b p ∈ range cycleInstanceUnion.map ↔ standardRimRounding p.2 ≤ 0 := by
+  rw [show range cycleInstanceUnion.map = solidTorusSet.{0} from Subtype.range_coe]
   change loopForm.neck 0 b (standardCycleRim p) ∈ solidTorusSet ↔ _
   rw [loopForm.neck_union 0 b (loopRim_coordinates hp).1]
   change standardRimRounding ((‖(standardCycleRim p).1‖ - 1) / (1 / 16),
@@ -189,7 +183,7 @@ private theorem loop_singleton_union (f : Fin 1 → Set SphereCarrier.{0}) :
     exact he ▸ hk
   · exact fun hz => mem_iUnion.mpr ⟨0, hz⟩
 
-theorem loopUnion_away : range loopUnion.map \ (⋃ b, (loopRim b).target) =
+theorem loopUnion_away : range cycleInstanceUnion.map \ (⋃ b, (loopRim b).target) =
     (range loopBall.map ∪ range loopHandle.map) \ (⋃ b, (loopRim b).target) := by
   ext z
   constructor
@@ -261,7 +255,7 @@ def standardLoopBallHandleCycle : BallHandleCycle (NoCuts.carrier standardThreeS
       change loopRounding (loopRim b p) = 1 * standardRimRounding p.2
       rw [one_mul]
       exact loopRounding_pullback b p hp)
-    loopUnion (fun _b _p hp => loopRim_union hp) loopUnion_away
+    cycleInstanceUnion (fun _b _p hp => loopRim_union hp) loopUnion_away
 
 theorem standardLoopBallHandleCycle_len : standardLoopBallHandleCycle.len = 1 := rfl
 

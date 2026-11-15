@@ -14,16 +14,14 @@ open DifferentialGeometry.Topology.ThreeManifold.SolidTorus
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-def loopBallArcHeight (t : Set.Icc (0 : ℝ) 1) : ℝ := -3 / 5 + (6 / 5) * t.val
-
 theorem loopBallArcHeight_bounds (t : Set.Icc (0 : ℝ) 1) :
-    -3 / 5 ≤ loopBallArcHeight t ∧ loopBallArcHeight t ≤ 3 / 5 := by
+    -3 / 5 ≤ latitudeHeight t ∧ latitudeHeight t ≤ 3 / 5 := by
   have ht := t.property
-  unfold loopBallArcHeight
+  unfold latitudeHeight
   constructor <;> linarith [ht.1, ht.2]
 
 def arcPlaneRadius (t : Set.Icc (0 : ℝ) 1) : ℝ :=
-  Real.sqrt (1 - loopBallArcHeight t ^ 2)
+  Real.sqrt (1 - latitudeHeight t ^ 2)
 
 private theorem arcPlaneRadius_pos (t : Set.Icc (0 : ℝ) 1) : 0 < arcPlaneRadius t := by
   apply Real.sqrt_pos.mpr
@@ -31,18 +29,18 @@ private theorem arcPlaneRadius_pos (t : Set.Icc (0 : ℝ) 1) : 0 < arcPlaneRadiu
   nlinarith [mul_nonneg (sub_nonneg.mpr ht.1) (sub_nonneg.mpr ht.2)]
 
 private theorem arcPlaneRadius_sq (t : Set.Icc (0 : ℝ) 1) :
-    arcPlaneRadius t ^ 2 = 1 - loopBallArcHeight t ^ 2 := by
+    arcPlaneRadius t ^ 2 = 1 - latitudeHeight t ^ 2 := by
   apply Real.sq_sqrt
   have ht := loopBallArcHeight_bounds t
   nlinarith [mul_nonneg (sub_nonneg.mpr ht.1) (sub_nonneg.mpr ht.2)]
 
 private theorem latitudeCoord (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
     ballCoord (loopBallLatitudePoint θ t).val =
-      (arcPlaneRadius t • planeOfCircle θ, loopBallArcHeight t) :=
+      (arcPlaneRadius t • planeOfCircle θ, latitudeHeight t) :=
   loopBallLatitudePoint_coordinates θ t
 
 def loopBallArcImageRadius (t : Set.Icc (0 : ℝ) 1) : ℝ :=
-  ballRadius (1 / 16) (arcPlaneRadius t) (loopBallArcHeight t)
+  ballRadius (1 / 16) (arcPlaneRadius t) (latitudeHeight t)
 
 theorem loopBallArcImageRadius_pos (t : Set.Icc (0 : ℝ) 1) : 0 < loopBallArcImageRadius t :=
   mul_pos (arcPlaneRadius_pos t) (ballRatioSq_pos (by norm_num) (by norm_num) _ _)
@@ -60,7 +58,7 @@ theorem loopBallArcImageRadius_le (t : Set.Icc (0 : ℝ) 1) : loopBallArcImageRa
 
 theorem loopBallAnnulus_model (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
     loopBallAnnulus (θ, t) =
-      cliffordParametrization.{0} 1 (loopBallArcImageRadius t • planeOfCircle θ, -loopBallArcHeight t) := by
+      cliffordParametrization.{0} 1 (loopBallArcImageRadius t • planeOfCircle θ, -latitudeHeight t) := by
   change cliffordParametrization.{0} 1
     (ballMap (1 / 16) (modelBase (0 : Fin 1)) (loopBallLatitudePoint θ t).val) = _
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
@@ -71,7 +69,7 @@ theorem loopBallAnnulus_model (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
   rw [hn, smul_smul]
   congr 1
   apply Prod.ext
-  · change (ballRatioSq (1 / 16) (arcPlaneRadius t ^ 2) (loopBallArcHeight t) *
+  · change (ballRatioSq (1 / 16) (arcPlaneRadius t ^ 2) (latitudeHeight t) *
       arcPlaneRadius t) • planeOfCircle θ = loopBallArcImageRadius t • planeOfCircle θ
     rw [loopBallArcImageRadius, ballRadius, mul_comm]
   · ring
@@ -87,7 +85,7 @@ theorem loopBallAnnulus_domain (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
   change sphereFirst (loopBallAnnulus (θ, t)) ≠ 0
   rw [loopBallAnnulus_model]
   have hf := sphereFirst_modelSphere.{0} 1
-    (p := (loopBallArcImageRadius t • planeOfCircle θ, -loopBallArcHeight t)) hs
+    (p := (loopBallArcImageRadius t • planeOfCircle θ, -latitudeHeight t)) hs
   rw [hf, modelFirst]
   apply smul_ne_zero (by positivity)
   rw [← modelPlaneComplex.map_zero]
@@ -118,15 +116,15 @@ theorem loopBallAnnulus_orbit_inverse (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
       modelPlaneComplex.symm (sphereSecond (loopBallAnnulus (1, t)))
     rw [loopBallAnnulus_model θ t, loopBallAnnulus_model 1 t]
     have hfθ := sphereSecond_modelSphere.{0} 1
-      (p := (loopBallArcImageRadius t • planeOfCircle θ, -loopBallArcHeight t)) (hs θ)
+      (p := (loopBallArcImageRadius t • planeOfCircle θ, -latitudeHeight t)) (hs θ)
     have hf1 := sphereSecond_modelSphere.{0} 1
-      (p := (loopBallArcImageRadius t • planeOfCircle 1, -loopBallArcHeight t)) (hs 1)
+      (p := (loopBallArcImageRadius t • planeOfCircle 1, -latitudeHeight t)) (hs 1)
     rw [hfθ, hf1]
     simp only [modelSecond, hn]
   · change unitOf (sphereFirst (loopBallAnnulus (θ, t))) = θ
     rw [loopBallAnnulus_model]
     have hf := sphereFirst_modelSphere.{0} 1
-      (p := (loopBallArcImageRadius t • planeOfCircle θ, -loopBallArcHeight t)) (hs θ)
+      (p := (loopBallArcImageRadius t • planeOfCircle θ, -latitudeHeight t)) (hs θ)
     rw [hf, modelFirst, map_smul,
       show modelPlaneComplex (planeOfCircle θ) = (θ : ℂ) from
         LinearIsometryEquiv.symm_apply_apply _ _, smul_smul]

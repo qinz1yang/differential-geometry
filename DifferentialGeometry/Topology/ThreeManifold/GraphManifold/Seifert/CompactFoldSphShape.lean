@@ -171,11 +171,6 @@ theorem θ₂_mul_sph : σ.θ₂ * σ.p₂ = Real.pi := by
   unfold θ₂
   field_simp
 
-theorem θ₃_mul_sph : σ.θ₃ * σ.p₃ = Real.pi := by
-  have := EuclidShape.p_pos_aux σ.two_le_p₃
-  unfold θ₃
-  field_simp
-
 theorem sin_θ₁_pos_sph : 0 < Real.sin σ.θ₁ := EuclidShape.sin_pos_aux σ.θ₁_pos_sph σ.θ₁_le_sph
 
 theorem sin_θ₂_pos_sph : 0 < Real.sin σ.θ₂ := EuclidShape.sin_pos_aux σ.θ₂_pos_sph σ.θ₂_le_sph
