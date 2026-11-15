@@ -105,7 +105,7 @@ theorem terminal_limit_compactness_frontier_of_terminal_limit_exists {kappa sigm
   exact ⟨P, L.canonical_domains, L.connected, L.capture, L.precompact, L.connected_domains,
     L.nested, ⟨L.orientation, L.orientation_preserved⟩, L.noncollapse⟩
 
-theorem exists_metricScalarAt_upper_bound_of_compactSpace
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.exists_metricScalarAt_upper_bound_of_compactSpace
     (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) [CompactSpace P.M] :
     ∃ C : ℝ, ∀ x : P.M, metricScalarAt P.metric x ≤ C := by
   obtain ⟨x₀, -, hmax⟩ := isCompact_univ.exists_isMaxOn ⟨P.basepoint, Set.mem_univ _⟩

@@ -81,7 +81,7 @@ section Capture
 variable {X : PointedRiemannianSeq.{u, 0, 0} (I := ThreeSpaceModel)}
 variable {Lp : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)} {phi : ℕ → ℕ}
 
-theorem metricSourceCapture_of_metricComparisonOn
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricSourceCapture_of_metricComparisonOn
     (F : PointedRiemannianConvergenceMaps (I := ThreeSpaceModel) X Lp phi)
     (hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) Lp.metric)
     (h : ℝ → SmoothRiemannianMetric ThreeSpaceModel Lp.M) (hzero : h 0 = Lp.metric)
@@ -138,7 +138,7 @@ theorem metricSourceCapture_of_metricComparisonOn
 
 end Capture
 
-noncomputable def pointedRiemannianConvergenceMapsSelf
+noncomputable def _root_.DifferentialGeometry.CheegerGromovCompactness.pointedRiemannianConvergenceMapsSelf
     (P : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)) :
     PointedRiemannianConvergenceMaps (I := ThreeSpaceModel)
       (⟨fun _ : ℕ => P⟩ : PointedRiemannianSeq.{u, 0, 0} (I := ThreeSpaceModel)) P id where
@@ -153,7 +153,7 @@ noncomputable def pointedRiemannianConvergenceMapsSelf
   base_mem _ := Set.mem_univ _
   basepoint_map _ := rfl
 
-theorem metricSourceCapture_self (P : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricSourceCapture_self (P : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
     (hcomplete : RiemannianMetricComplete (I := ThreeSpaceModel) P.metric) :
     MetricSourceCapture (pointedRiemannianConvergenceMapsSelf P) := by
   refine metricSourceCapture_of_metricComparisonOn (pointedRiemannianConvergenceMapsSelf P)
@@ -163,7 +163,7 @@ theorem metricSourceCapture_self (P : PointedRiemannianManifold.{u, 0, 0} (I := 
   exact ⟨Set.subset_univ K,
     ⟨Geometry.Metric.Comparison.metricComparisonOnRefl (fun _ => P.metric) K (Set.Icc (-A) 0) order heta⟩⟩
 
-theorem orientedConvergenceMaps_self (P : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.orientedConvergenceMaps_self (P : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
     (o : TangentOrientationSection P.M) :
     ∃ ori : TangentOrientationSection P.M, ∀ i y, y ∈
         ((pointedRiemannianConvergenceMapsSelf P).partialDiffeomorph i).source →

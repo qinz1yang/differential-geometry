@@ -13,11 +13,12 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (metricDerivNorm_localPullMetric_of_injective)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.CheegerGromovCompactness (metricDerivNorm_localPullMetric_of_injective)
 
 section ShiftedConvergenceAtZero
 
@@ -186,6 +187,6 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz
 
 end ShiftedConvergenceAtZero
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.CheegerGromovCompactness
 
 end

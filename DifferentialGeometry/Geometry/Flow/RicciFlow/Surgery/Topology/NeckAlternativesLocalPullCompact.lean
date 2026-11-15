@@ -14,7 +14,9 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe v
 
@@ -177,4 +179,4 @@ theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitnes
       exact hy'
     exact hcpt.of_isClosed_subset isClosed_connectedComponent hsub
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

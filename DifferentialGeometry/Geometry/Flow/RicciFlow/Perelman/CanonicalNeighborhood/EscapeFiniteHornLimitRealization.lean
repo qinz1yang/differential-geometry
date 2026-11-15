@@ -15,6 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
@@ -185,7 +186,7 @@ theorem escapeFiniteHornRealization_iff_hornOnLimitRealization
       nonempty_realizedFiniteHorn_iff_exists_cheegerGromovLimit_horn.mpr
         (hmain eps hp hle X hX)⟩
 
-theorem not_nonempty_finiteHorn_of_ricciTensor_eq_zero
+theorem _root_.DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_of_ricciTensor_eq_zero
     {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold ThreeSpaceModel ∞ W]
     (g : SmoothRiemannianMetric ThreeSpaceModel W)
     (hric : ∀ x (v w : TangentSpace ThreeSpaceModel x), ricciTensor g x v w = 0) :
@@ -201,7 +202,7 @@ theorem not_nonempty_finiteHorn_of_ricciTensor_eq_zero
   rw [hzero] at hpos
   exact lt_irrefl 0 hpos
 
-theorem not_nonempty_finiteHorn_euclideanMetric :
+theorem _root_.DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_euclideanMetric :
     ¬ Nonempty (FiniteHorn (euclideanMetric (E := ThreeSpace))) :=
   not_nonempty_finiteHorn_of_ricciTensor_eq_zero (euclideanMetric (E := ThreeSpace))
     (fun x v w => _root_.DifferentialGeometry.Geometry.euclideanMetric_ricciTensor x v w)

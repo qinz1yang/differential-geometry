@@ -23,6 +23,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometric_on_compact_ball)
 open KappaSolutions
+open DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (opensInclusion opensInclusion_symm_apply windowedModelWitnessOfLimitComparison mfderiv_restrict_open_apply scaleMetric_restrictOpen_eq)
 
@@ -36,7 +37,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private theorem localPullMetric_inner_of_eq_partialDiffeomorph
+private theorem _root_.DifferentialGeometry.Geometry.Neck.localPullMetric_inner_of_eq_partialDiffeomorph
     {A B : Type u} [TopologicalSpace A] [ChartedSpace ThreeSpace A] [IsManifold ThreeSpaceModel ∞ A]
     [T2Space A] [TopologicalSpace B] [ChartedSpace ThreeSpace B] [IsManifold ThreeSpaceModel ∞ B]
     (U : Opens A) (g : SmoothRiemannianMetric ThreeSpaceModel B)
@@ -286,7 +287,7 @@ section Conversion
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private theorem exists_neck_of_cast_metric {g g' : SmoothRiemannianMetric ThreeSpaceModel M} (hg : g = g')
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_cast_metric {g g' : SmoothRiemannianMetric ThreeSpaceModel M} (hg : g = g')
     {ε C1 C2 : ℝ} {x : M} (W : SpatialCanonicalWitness g ε C1 C2 x)
     (hW : W.capTubeHasNeckChart ε) :
     ∃ W' : SpatialCanonicalWitness g' ε C1 C2 x, W'.capTubeHasNeckChart ε ∧
@@ -295,7 +296,7 @@ private theorem exists_neck_of_cast_metric {g g' : SmoothRiemannianMetric ThreeS
   subst hg
   exact ⟨W, hW, id, rfl⟩
 
-private theorem exists_neck_of_cast_point {g : SmoothRiemannianMetric ThreeSpaceModel M} {ε C1 C2 : ℝ}
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_cast_point {g : SmoothRiemannianMetric ThreeSpaceModel M} {ε C1 C2 : ℝ}
     {p q : M} (hpq : p = q) (W : SpatialCanonicalWitness g ε C1 C2 p)
     (h : ∃ n, (hpq ▸ W : SpatialCanonicalWitness g ε C1 C2 q).alternative = .neck n) :
     ∃ n, W.alternative = .neck n := by
@@ -303,7 +304,7 @@ private theorem exists_neck_of_cast_point {g : SmoothRiemannianMetric ThreeSpace
   exact h
 
 omit [SigmaCompactSpace M] in
-private theorem exists_neck_of_alternative_pushforward_eq_neck
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_alternative_pushforward_eq_neck
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
     [T2Space N] {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {h : SmoothRiemannianMetric ThreeSpaceModel N} {eps C : ℝ} {x : N} {V : Set N}
@@ -324,7 +325,7 @@ private theorem exists_neck_of_alternative_pushforward_eq_neck
   | positive whole data sec => cases heq
   | round whole data => cases heq
 
-private theorem domain_subset_of_ball_subset {N : Type u} [TopologicalSpace N]
+private theorem _root_.DifferentialGeometry.Geometry.Neck.domain_subset_of_ball_subset {N : Type u} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
     {h : SmoothRiemannianMetric ThreeSpaceModel N} {eps C1 C2 : ℝ} {x : N}
     (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
@@ -335,7 +336,7 @@ private theorem domain_subset_of_ball_subset {N : Type u} [TopologicalSpace N]
   exact le_of_lt (lt_trans hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR))
 
 omit [SigmaCompactSpace M] in
-private theorem metricDistance_le_image {N : Type u} [TopologicalSpace N]
+private theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_le_image {N : Type u} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {h : SmoothRiemannianMetric ThreeSpaceModel N} {eps C1 C2 : ℝ} {x : N}
     (W : SpatialCanonicalWitness h eps C1 C2 x) (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
@@ -356,7 +357,7 @@ private theorem metricDistance_le_image {N : Type u} [TopologicalSpace N]
     exact ⟨y, W.inside_ball hy, rfl⟩
   exact lt_trans hy2 ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR)
 
-private theorem exists_neck_of_witness_pushforward_eq_neck
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_witness_pushforward_eq_neck
     {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
     [T2Space N] [SigmaCompactSpace N] {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {h : SmoothRiemannianMetric ThreeSpaceModel N} {eps C1 C2 : ℝ} {x : N}
@@ -377,7 +378,7 @@ private theorem exists_neck_of_witness_pushforward_eq_neck
   exact exists_neck_of_alternative_pushforward_eq_neck heq
 
 omit [SigmaCompactSpace M] in
-private theorem exists_neck_of_alternative_scaleMetric_eq_neck
+private theorem _root_.DifferentialGeometry.Geometry.Neck.exists_neck_of_alternative_scaleMetric_eq_neck
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C : ℝ} {x : M} {V : Set M} {c : ℝ} {hc : 0 < c}
     {A : SpatialCanonicalAlternative g eps C x V}
     {n : SpatialLocalNeck (scaleMetric c hc g) eps x V}

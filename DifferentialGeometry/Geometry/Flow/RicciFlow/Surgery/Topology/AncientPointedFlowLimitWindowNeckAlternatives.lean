@@ -14,10 +14,11 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.CheegerGromovCompactness
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe w
 
@@ -393,4 +394,4 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
     hneck
   exact hcases.imp_right Or.inl
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.CheegerGromovCompactness

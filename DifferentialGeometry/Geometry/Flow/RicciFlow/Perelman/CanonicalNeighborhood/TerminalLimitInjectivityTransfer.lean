@@ -30,7 +30,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private theorem hasInjRadiusAt_of_injOn_expMap
+private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.hasInjRadiusAt_of_injOn_expMap
     (X : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)) (p : X.M)
     {rho : ℝ} (hpos : 0 < rho)
     (hinj : Set.InjOn (fun v : TangentSpace ThreeSpaceModel p =>
@@ -40,7 +40,7 @@ private theorem hasInjRadiusAt_of_injOn_expMap
   exact DifferentialGeometry.CheegerGromovCompactness.hasInjRadiusAt_of_expMap_injOn
     (I := ThreeSpaceModel) X p hpos hinj
 
-private theorem riemannianMetricComplete_of_metricComplete
+private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.riemannianMetricComplete_of_metricComplete
     (X : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel))
     (h : MetricComplete (I := ThreeSpaceModel) X) :
     DifferentialGeometry.RiemannianMetricComplete (I := ThreeSpaceModel) X.metric := by

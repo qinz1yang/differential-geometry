@@ -30,11 +30,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance opensSigmaCompactShifted {Y : Type*} [TopologicalSpace Y]
+private local instance _root_.DifferentialGeometry.CheegerGromovCompactness.opensSigmaCompactShifted {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
 
-private theorem metricDerivNorm_localPullMetric_of_injective {M N : Type*} [TopologicalSpace M]
+private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_localPullMetric_of_injective {M N : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
     (g g' g'' : SmoothRiemannianMetric ThreeSpaceModel N) {e : M → N} (he : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ e)
@@ -206,7 +206,7 @@ theorem abs_derivWithin_scalar_le_of_local_flow_limit_of_shrinking_sliver
   rw [Real.norm_eq_abs, Real.coe_toNNReal _ (by positivity)] at hnorm
   exact hnorm.trans (le_of_eq (by ring))
 
-theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz
     {X : PointedRiemannianSeq.{w, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
     {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
@@ -355,7 +355,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz
   exact (metricDerivNorm_triangle a A B _ g₁ x).trans (add_le_add
     ((derivNorm_le_sup hK ha A B g₁ hx).trans hswapK) (derivNorm_le_sup hK ha B _ g₁ hx))
 
-theorem neck_alternatives_of_local_flow_limit_at_shifted_times {alpha : ℝ} (halpha : 0 < alpha)
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.neck_alternatives_of_local_flow_limit_at_shifted_times {alpha : ℝ} (halpha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11)
     {X : PointedRiemannianSeq.{w, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}

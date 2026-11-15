@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (metricDerivNorm_localPullMetric_of_injective)
+open DifferentialGeometry.CheegerGromovCompactness (metricDerivNorm_localPullMetric_of_injective)
 open TopologicalSpace DifferentialGeometry.CheegerGromovCompactness
 
 universe w
@@ -26,7 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance opensSigmaCompactWindowTransfer {Y : Type*} [TopologicalSpace Y]
+private local instance _root_.DifferentialGeometry.CheegerGromovCompactness.opensSigmaCompactWindowTransfer {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
 
@@ -189,7 +189,7 @@ theorem abs_derivWithin_scalar_le_of_local_flow_limit_of_shrinking_sliver_on_win
     hT'pos hconv' (fun i => hE (f (ψ i))) (hζ.comp hfψ) hdiff' hderiv' hf0
     t htT' hxq
 
-theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_window
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_window
     {X : PointedRiemannianSeq.{w, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
     {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)} {f : ℕ → ℕ} (hf : StrictMono f)
@@ -347,7 +347,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_wind
   exact (metricDerivNorm_triangle a A B _ g₁ x).trans (add_le_add
     ((derivNorm_le_sup hK ha A B g₁ hx).trans hswapK) (derivNorm_le_sup hK ha B _ g₁ hx))
 
-theorem curvatureOperator_nonnegative_of_local_pinching_limit_on_window
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.curvatureOperator_nonnegative_of_local_pinching_limit_on_window
     {X : PointedRiemannianSeq.{w, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M} {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)}
     {f : ℕ → ℕ} (hf : StrictMono f) {V : ℕ → Opens P.M} (hV : Monotone V)

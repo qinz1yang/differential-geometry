@@ -188,7 +188,7 @@ theorem ancient_extension_of_halfLineAncientLimitFrontier {kappa sigma : ℝ} {P
   exact ancientExtension_nonempty_of_halfLineAncientLimitFrontier B
     (hmain eps heps hle X L delta hd B)
 
-theorem exists_slab_not_subset_closedInterval {delta : ℝ} (hd : 0 < delta) :
+theorem _root_.DifferentialGeometry.Geometry.Curvature.exists_slab_not_subset_closedInterval {delta : ℝ} (hd : 0 < delta) :
     ∃ a b : ℝ, a ≤ b ∧ Set.Icc a b ⊆ ancientTimeInterval.carrier ∧
       ¬ (Set.Icc a b ⊆ (RealTimeInterval.closed (-delta) 0 (by linarith)).carrier) := by
   refine ⟨-delta - 1, 0, by linarith, ?_, ?_⟩

@@ -14,7 +14,9 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe v
 
@@ -155,6 +157,6 @@ theorem exists_neckAlternatives_localPull_of_metric_lower :
     rw [hsc, hsc]
     exact hall (f y) (hf.contMDiff.continuous.image_connectedComponent_subset z ⟨y, hy, rfl⟩)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 end

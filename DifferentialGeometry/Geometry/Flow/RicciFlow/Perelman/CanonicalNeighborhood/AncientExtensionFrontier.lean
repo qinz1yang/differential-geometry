@@ -33,7 +33,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem iUnion_windowInterval_carrier_eq_ancientTimeInterval :
+theorem _root_.DifferentialGeometry.Geometry.Curvature.iUnion_windowInterval_carrier_eq_ancientTimeInterval :
     (⋃ n : ℕ, (KappaSolutions.windowInterval n).carrier) = ancientTimeInterval.carrier := by
   rw [KappaSolutions.iUnion_windowInterval_carrier, ancientTimeInterval_carrier]
 

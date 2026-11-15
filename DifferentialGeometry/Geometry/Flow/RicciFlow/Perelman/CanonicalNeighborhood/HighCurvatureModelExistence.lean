@@ -158,12 +158,12 @@ private theorem mixedCurvatureNorm_zero_zero_eq (t : ℝ) (y : M) :
       (metricRm04At (I := ThreeSpaceModel) (S.base.metric t) y)) := rfl
 
 omit [SigmaCompactSpace M] in
-private theorem iterCov_metricRm04_zero (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M) :
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.iterCov_metricRm04_zero (g : SmoothRiemannianMetric ThreeSpaceModel M) (x : M) :
     (iterCov (I := ThreeSpaceModel) g 4 (metricRm04 (I := ThreeSpaceModel) g) 0) x =
       metricRm04At (I := ThreeSpaceModel) g x := rfl
 
 omit [SigmaCompactSpace M] in
-private theorem curvatureNormScale (g : SmoothRiemannianMetric ThreeSpaceModel M) (h : ℝ) (hh : 0 < h)
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.curvatureNormScale (g : SmoothRiemannianMetric ThreeSpaceModel M) (h : ℝ) (hh : 0 < h)
     (x : M) :
     Real.sqrt (normSq0S (I := ThreeSpaceModel) (scaleMetric (I := ThreeSpaceModel) (h ^ 2) (pow_pos hh 2) g) x 4
         (metricRm04At (I := ThreeSpaceModel) (scaleMetric (I := ThreeSpaceModel) (h ^ 2) (pow_pos hh 2) g) x)) =

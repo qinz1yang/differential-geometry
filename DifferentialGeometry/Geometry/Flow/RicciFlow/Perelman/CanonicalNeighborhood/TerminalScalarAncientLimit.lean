@@ -408,7 +408,7 @@ theorem
   obtain ⟨eps, ⟨nk⟩⟩ := hj x hx t ht hhigh
   exact (nk.scalar_derivWithin_pos (hS n j) (hjreg x hx t ht hhigh)).le
 
-private theorem sqrt_rmNormSq_le_of_curvatureOperator_nonnegative_of_scalar_le
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.sqrt_rmNormSq_le_of_curvatureOperator_nonnegative_of_scalar_le
     (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel)
     (G : ℝ → SmoothRiemannianMetric ThreeSpaceModel P.M) (t : ℝ) (x : P.M) (C : ℝ)
     (hcone : metricAlgebraicCurvatureTensorAt (G t) x ∈

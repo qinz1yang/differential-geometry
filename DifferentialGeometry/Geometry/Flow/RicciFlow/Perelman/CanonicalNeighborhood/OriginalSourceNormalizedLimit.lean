@@ -28,7 +28,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 section
 
-private theorem exists_canonical_metric_convergence_refl
+private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.exists_canonical_metric_convergence_refl
     (P : PointedRiemannianManifold ThreeSpaceModel) (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel P.M)
     (hconv : MetricCInfConvergenceOnCompacts G P.metric P.metric) :
     let X : PointedRiemannianSeq ThreeSpaceModel := ⟨fun i => { P with metric := G i }⟩
@@ -55,7 +55,7 @@ private theorem exists_canonical_metric_convergence_refl
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle ThreeSpaceModel M)]
 
-private theorem metricScalarAt_tendsto_of_metricCInfConvergenceOnCompacts
+private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_tendsto_of_metricCInfConvergenceOnCompacts
     (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel M) (g r : SmoothRiemannianMetric ThreeSpaceModel M)
     (hconv : MetricCInfConvergenceOnCompacts G g r) (x : M) :
     Tendsto (fun i => metricScalarAt (G i) x) atTop (𝓝 (metricScalarAt g x)) := by
@@ -67,7 +67,7 @@ private theorem metricScalarAt_tendsto_of_metricCInfConvergenceOnCompacts
   have h := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains C hC x
   simpa only [hF, id_eq, P] using h
 
-private theorem secLower_zero_of_metricCInf_admissible_pinching
+private theorem _root_.DifferentialGeometry.CheegerGromovCompactness.secLower_zero_of_metricCInf_admissible_pinching
     (G : ℕ → SmoothRiemannianMetric ThreeSpaceModel M) (g r : SmoothRiemannianMetric ThreeSpaceModel M)
     (hconv : MetricCInfConvergenceOnCompacts G g r)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)

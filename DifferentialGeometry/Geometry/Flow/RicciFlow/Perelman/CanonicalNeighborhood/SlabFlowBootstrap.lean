@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
-private theorem slabGram_model_to_manifold
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.slabGram_model_to_manifold
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (p : M)
     (i j : Fin (Module.finrank ℝ E))
     (hmodel : ContDiffOn ℝ ∞
@@ -63,7 +63,7 @@ private theorem slabGram_model_to_manifold
   rw [(extChartAt I p).left_inv hxsrc]
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
-private theorem slabMetricCLM_Ioo
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.slabMetricCLM_Ioo
     (g : ℝ → SmoothRiemannianMetric I M) (a b : ℝ)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
@@ -78,7 +78,7 @@ private theorem slabMetricCLM_Ioo
   exact DifferentialGeometry.Geometry.Metric.metricCLMSection_jointContMDiffOn_of_chartGram_Ioo (I := I) g a b hgram
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
-private theorem slabMetricFrame_Ioo
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.slabMetricFrame_Ioo
     (g : ℝ → SmoothRiemannianMetric I M) (a b : ℝ)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
@@ -119,7 +119,7 @@ private theorem slabMetricFrame_Ioo
   exact hpx.2
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] in
-private theorem slabMetricFamilySmooth_of_gram
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.slabMetricFamilySmooth_of_gram
     (g : ℝ → SmoothRiemannianMetric I M) {a b : ℝ} (hab : a ≤ b)
     (hgram : ∀ (p : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞

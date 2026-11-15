@@ -19,6 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.PartialDiffeomorph (image_riemannianBall_eq_of_isometric_on_compact_ball)
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 
@@ -30,7 +31,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
   [T2Space N] [SigmaCompactSpace N]
   {eps C1 C2 m alpha : ℝ}
 
-theorem exists_hasMargins_cast_metric {g g' : SmoothRiemannianMetric ThreeSpaceModel M} (hg : g = g')
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_cast_metric {g g' : SmoothRiemannianMetric ThreeSpaceModel M} (hg : g = g')
     {x : M} (W : SpatialCanonicalWitness g eps C1 C2 x) (hW : W.capTubeHasNeckChart alpha)
     (hM : W.HasMargins m) :
     ∃ W' : SpatialCanonicalWitness g' eps C1 C2 x, W'.capTubeHasNeckChart alpha ∧
@@ -38,7 +39,7 @@ theorem exists_hasMargins_cast_metric {g g' : SmoothRiemannianMetric ThreeSpaceM
   subst hg
   exact ⟨W, hW, hM, rfl⟩
 
-theorem exists_hasMargins_cast_point {g : SmoothRiemannianMetric ThreeSpaceModel M} {p q : M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.exists_hasMargins_cast_point {g : SmoothRiemannianMetric ThreeSpaceModel M} {p q : M}
     (hpq : p = q) (W : SpatialCanonicalWitness g eps C1 C2 p) (hW : W.capTubeHasNeckChart alpha)
     (hM : W.HasMargins m) :
     ∃ W' : SpatialCanonicalWitness g eps C1 C2 q, W'.capTubeHasNeckChart alpha ∧
@@ -46,7 +47,7 @@ theorem exists_hasMargins_cast_point {g : SmoothRiemannianMetric ThreeSpaceModel
   subst hpq
   exact ⟨W, hW, hM⟩
 
-theorem hasMargins_scaleMetric {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.hasMargins_scaleMetric {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
     (c : ℝ) (hc : 0 < c) {W : SpatialCanonicalWitness g eps C1 C2 x} (h : W.HasMargins m) :
     (W.scaleMetric c hc).HasMargins m := by
   obtain ⟨hshape, hrad, hin, hout, hdeep⟩ := h
@@ -107,7 +108,7 @@ theorem hasMargins_scaleMetric {g : SmoothRiemannianMetric ThreeSpaceModel M} {x
       cases heq
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem domain_subset_of_ball_subset {h : SmoothRiemannianMetric ThreeSpaceModel N} {x : N}
+theorem _root_.DifferentialGeometry.Geometry.Neck.domain_subset_of_ball_subset {h : SmoothRiemannianMetric ThreeSpaceModel N} {x : N}
     (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
     (hsrc : riemannianClosedBallOf h x R ⊆ S) : W.domain.carrier ⊆ S := by
   have hr : 0 < W.radius :=
@@ -116,7 +117,7 @@ theorem domain_subset_of_ball_subset {h : SmoothRiemannianMetric ThreeSpaceModel
   exact le_of_lt (lt_trans hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR))
 
 omit [SigmaCompactSpace M] in
-theorem metricDistance_le_image {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_le_image {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {h : SmoothRiemannianMetric ThreeSpaceModel N} {x : N} (W : SpatialCanonicalWitness h eps C1 C2 x)
     (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
@@ -137,7 +138,7 @@ theorem metricDistance_le_image {g : SmoothRiemannianMetric ThreeSpaceModel M}
   exact lt_trans hy2 ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR)
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
-theorem pushforward_shape {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.pushforward_shape {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {h : SmoothRiemannianMetric ThreeSpaceModel N} {C : ℝ} {x : N} {V : Set N}
     (A : SpatialCanonicalAlternative h eps C x V) (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
@@ -158,7 +159,7 @@ theorem pushforward_shape {g : SmoothRiemannianMetric ThreeSpaceModel M}
   | round whole data =>
     rcases hshape with ⟨_, hn⟩ | ⟨_, _, hn⟩ <;> cases hn
 
-theorem hasMargins_pushforward {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.hasMargins_pushforward {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {h : SmoothRiemannianMetric ThreeSpaceModel N} {x : N} {W : SpatialCanonicalWitness h eps C1 C2 x}
     (hM : W.HasMargins m) (hm0 : 0 < m) (hm1 : m ≤ 1 / 2) (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
@@ -220,7 +221,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
 open scoped TopologicalSpace.Opens
 
 omit [SigmaCompactSpace M] in
-theorem scaleMetric_restrictOpen_eq (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Opens M) {c : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Neck.scaleMetric_restrictOpen_eq (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Opens M) {c : ℝ}
     (hc : 0 < c) :
     scaleMetric c hc (g.restrictOpen W) = (scaleMetric c hc g).restrictOpen W :=
   DifferentialGeometry.scaleMetric_restrictOpen g W hc

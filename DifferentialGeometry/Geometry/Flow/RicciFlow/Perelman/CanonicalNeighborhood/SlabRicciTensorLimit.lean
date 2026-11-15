@@ -34,7 +34,7 @@ private def mappedRicciQuadraticField (L : StaticTerminalLimit X depthBound) (k 
     (V : ∀ x : L.space.M, TangentSpace ThreeSpaceModel x) (i : ℕ) (p : ℝ × L.space.M) : ℝ :=
   mappedRicciCoefficient L k p.2 (V p.2) (V p.2) i p.1
 
-private theorem slabRicciTensor_eval_slots
+private theorem _root_.DifferentialGeometry.Geometry.Curvature.slabRicciTensor_eval_slots
     {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
     [T2Space N] (g : SmoothRiemannianMetric ThreeSpaceModel N) (x : N)
     (slots : Fin 2 → TangentSpace ThreeSpaceModel x) :
