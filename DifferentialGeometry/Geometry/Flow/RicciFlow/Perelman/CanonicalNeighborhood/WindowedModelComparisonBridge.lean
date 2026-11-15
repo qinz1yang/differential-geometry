@@ -10,7 +10,19 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -76,7 +88,7 @@ def MetricComparisonOn.toModelComparison {eps : ℝ}
     (C : MetricComparisonOn h ghat (F : N → M)
       (riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps))
       (Set.Icc (-(modelDepth eps)) 0) (modelOrder eps) eps)
-    (hext : C.SourcePastExtension)
+    (hext : MetricComparisonOn.SourcePastExtension C)
     (hball : riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps + 1) ⊆ F.source)
     (hbase : F p = x)
     (hcap : riemannianBallOf (I := ThreeSpaceModel) (ghat 0) x (modelRadius eps - 1) ⊆ F '' F.source) :
@@ -102,11 +114,11 @@ theorem MetricComparisonOn.toModelComparison_pullback {eps : ℝ}
     (C : MetricComparisonOn h ghat (F : N → M)
       (riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps))
       (Set.Icc (-(modelDepth eps)) 0) (modelOrder eps) eps)
-    (hext : C.SourcePastExtension)
+    (hext : MetricComparisonOn.SourcePastExtension C)
     (hball : riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps + 1) ⊆ F.source)
     (hbase : F p = x)
     (hcap : riemannianBallOf (I := ThreeSpaceModel) (ghat 0) x (modelRadius eps - 1) ⊆ F '' F.source) :
-    (C.toModelComparison hext hball hbase hcap).pullback = C.pullback :=
+    (MetricComparisonOn.toModelComparison C hext hball hbase hcap).pullback = C.pullback :=
   rfl
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -116,11 +128,11 @@ theorem MetricComparisonOn.toModelComparison_jet {eps : ℝ}
     (C : MetricComparisonOn h ghat (F : N → M)
       (riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps))
       (Set.Icc (-(modelDepth eps)) 0) (modelOrder eps) eps)
-    (hext : C.SourcePastExtension)
+    (hext : MetricComparisonOn.SourcePastExtension C)
     (hball : riemannianClosedBallOf (I := ThreeSpaceModel) (h 0) p (modelRadius eps + 1) ⊆ F.source)
     (hbase : F p = x)
     (hcap : riemannianBallOf (I := ThreeSpaceModel) (ghat 0) x (modelRadius eps - 1) ⊆ F '' F.source) :
-    (C.toModelComparison hext hball hbase hcap).jet = C.jet :=
+    (MetricComparisonOn.toModelComparison C hext hball hbase hcap).jet = C.jet :=
   rfl
 
 def modelComparisonRefl (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (p : M) {eps : ℝ}
@@ -155,4 +167,4 @@ def modelComparisonRefl (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (
                jet_succ_future := by intro b s hs y v; simp [C] })
     (fun y _ => Set.mem_univ y) rfl (fun y _ => ⟨y, Set.mem_univ y, rfl⟩)
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric.Comparison

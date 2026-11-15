@@ -14,7 +14,19 @@ open Set
 open scoped Manifold ContDiff ENNReal
 
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Connection
@@ -27,7 +39,7 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
   {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-theorem MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound
     {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
     {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ}
     {delta K : ℝ} (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order delta)
@@ -64,7 +76,7 @@ theorem MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound
   norm_num
 
 omit [SigmaCompactSpace N] in
-theorem MetricComparisonOn.rmNormSq_image_le_of_mem_opens
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_image_le_of_mem_opens
     {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
     {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ}
     {delta K : ℝ} (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order delta)
@@ -414,7 +426,8 @@ private theorem rm_image_le_of_comparison
     have h0 := normSq0S_nonneg g y 4 (metricRm04At g y)
     have h1 := Real.sq_sqrt h0
     nlinarith [Real.sqrt_nonneg (normSq0S g y 4 (metricRm04At g y))]
-  have h := C.rmNormSq_image_le_of_mem_opens hUF hδ0 hδ hK horder hy hB
+  have h := Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_image_le_of_mem_opens
+    C hUF hδ0 hδ hK horder hy hB
   calc Real.sqrt (normSq0S g' (F y) 4 (metricRm04At g' (F y))) ≤ Real.sqrt ((18 * K) ^ 2) :=
         Real.sqrt_le_sqrt (by nlinarith)
     _ = 18 * K := Real.sqrt_sq (by positivity)
@@ -537,7 +550,7 @@ private theorem neck_window_subset_closedBall {g : SmoothRiemannianMetric ThreeS
     ∀ y ∈ (univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹ : Set Cylinder),
       nk.map y ∈ riemannianClosedBallOf (I := ThreeSpaceModel) g x s := by
   intro y hy
-  have h := nk.map_mem_closedBall_of_mem_window heps hy
+  have h := Geometry.Neck.SpatialNeck.map_mem_closedBall_of_mem_window nk heps hy
   have hai : 0 < alpha⁻¹ := inv_pos.mpr (nk.eps_pos.trans_le heps)
   have hsqv : 0 ≤ Real.sqrt (metricScalarAt g v) := Real.sqrt_nonneg _
   have h32 : Real.sqrt (1 + eps) ≤ 3 / 2 := by
@@ -746,7 +759,7 @@ private theorem transport_cap_alternative {g : SmoothRiemannianMetric ThreeSpace
     rw [c.union_eq]
     exact Or.inr hvtube
   obtain ⟨nk', hmap⟩ := hnecktr v hvD nk
-  let chain := c.singleNeckChain F nk hz nk' hmap
+  let chain := Geometry.Neck.SpatialLocalCap.singleNeckChain c F nk hz nk' hmap
   let L' := c.pushforward F hDF hD chain
   refine ⟨.cap L' hdepth, ?_⟩
   intro cap depth h
@@ -855,7 +868,7 @@ theorem SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
     intro y hy
     have hrm := W.rm_bound y hy
     rw [metricRm04_apply] at hrm
-    have h := C.abs_metricScalarAt_sub_le_of_rm_bound hUF hδ0.le
+    have h := Geometry.Metric.Comparison.MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound C hUF hδ0.le
       (hδ10.trans (by norm_num)) horder2
       (hdomU hy) hrm
     have e : A * δ * metricScalarAt g x = 243 * (δ * (Rlow⁻¹ * metricScalarAt g x) +
@@ -910,4 +923,4 @@ theorem SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
       (hW c d hcd) hnecktr hdepth
     exact hbuild A' hA'
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

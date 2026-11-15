@@ -16,7 +16,18 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -323,13 +334,13 @@ theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η
     L'.core_inside (interior_subset L'.center_inside)
   have hinner : riemannianBallOf g x (r + 4 / 5 * b) ⊆ Ψ '' W.domain.carrier := by
     rw [hγ_eq]
-    refine L.ball_subset_of_level_two nk hnk heta W.domain.compact.isClosed
+    refine Geometry.Neck.SpatialLocalCap.ball_subset_of_level_two L nk hnk heta W.domain.compact.isClosed
       (by linarith only [ha, har]) ?_ hxint hfront'
     rw [hr_def]
     exact W.ball_inside
   have houter : Ψ '' W.domain.carrier ⊆ riemannianBallOf g x (2 * r + 101 / 100 * b) := by
     rw [hδ_eq]
-    refine nk.subset_ball_of_levels heta (by linarith only [ha, har]) ?_ hlev1 hΨU
+    refine Geometry.Neck.SpatialNeck.subset_ball_of_levels nk heta (by linarith only [ha, har]) ?_ hlev1 hΨU
     rw [hr_def]
     exact W.inside_ball
   have hdepth : ∀ y ∈ L'.tube,
@@ -337,7 +348,7 @@ theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η
     intro y hy
     rw [hL'tube] at hy
     obtain ⟨⟨θ, t⟩, ht, rfl⟩ := hy
-    have h := L.depth_add_of_level nk hnk heta (by positivity) deep θ ht.2
+    have h := Geometry.Neck.SpatialLocalCap.depth_add_of_level L nk hnk heta (by positivity) deep θ ht.2
     have h2 : (10000 + m0) / Real.sqrt (metricScalarAt g x) =
         10000 / Real.sqrt (metricScalarAt g x) + m0 * a := by
       rw [ha_def]
@@ -349,7 +360,7 @@ theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η
       10000 / Real.sqrt (metricScalarAt g x) ≤ metricDistance g x y := fun y hy =>
     (div_le_div_of_nonneg_right (by linarith only [hm0]) hsQ.le).trans (hdepth y hy)
   have hvol : W.alternative.requiresVolume := by rw [hA]; trivial
-  obtain ⟨hsc, hrm⟩ := nk.extension_bounds heta hC2 hQ hQvb W.scalar_bounds W.rm_bound hΨU
+  obtain ⟨hsc, hrm⟩ := Geometry.Neck.SpatialNeck.extension_bounds nk heta hC2 hQ hQvb W.scalar_bounds W.rm_bound hΨU
   let D' : CompactDomain M := W.domain.map Ψ.toPartialDiffeomorph (fun y _ => mem_univ y)
   have hD'c : D'.carrier = Ψ '' W.domain.carrier := rfl
   have hR0 : 0 ≤ R := le_trans (mul_pos (by linarith only [hm0]) ha).le hN1
@@ -424,4 +435,4 @@ theorem exists_hasMargins_of_cap {η η' C1 C2 m : ℝ} (hη : 13000 * η ≤ η
   cases heq
   exact ⟨v', nk', hnk'⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

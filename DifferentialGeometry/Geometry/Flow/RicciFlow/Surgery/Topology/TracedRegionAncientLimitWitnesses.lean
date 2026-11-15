@@ -16,7 +16,20 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
@@ -91,7 +104,7 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.localPullOfInjective
     (hchart : ∀ c d, W.alternative = .cap c d → ∀ (v : M) (nk : SpatialNeck g alpha v),
       (∀ z, c.tubeMap z = nk.map z) →
         ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ range f) :
-    (W.localPullOfInjective hf hinj hR hcpt hsrc hneck hcap).capTubeHasNeckChart alpha := by
+    (Geometry.Neck.SpatialCanonicalWitness.localPullOfInjective hf hinj W hR hcpt hsrc hneck hcap).capTubeHasNeckChart alpha := by
   have hspec := Classical.choose_spec (exists_isometric_inverse_of_injective g hf hinj w)
   set e := Classical.choose (exists_isometric_inverse_of_injective g hf hinj w)
   have hsrc' : riemannianClosedBallOf g (f w) R ⊆ e.source := by rw [hspec.1]; exact hsrc
@@ -114,8 +127,8 @@ theorem exists_spatialCanonicalWitness_scaleMetric_localPullMetric
         ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ range f) :
     ∃ W' : SpatialCanonicalWitness (scaleMetric c hc (localPullMetric g f hf)) eps C1 C2 w,
       W'.capTubeHasNeckChart alpha :=
-  ⟨((W.localPullOfInjective hf hinj hR hcpt hsrc hneck hcap).scaleMetric c hc),
-    (hW.localPullOfInjective hf hinj hR hcpt hsrc hneck hcap hchart).scaleMetric c hc⟩
+  ⟨((Geometry.Neck.SpatialCanonicalWitness.localPullOfInjective hf hinj W hR hcpt hsrc hneck hcap).scaleMetric c hc),
+    (Geometry.Neck.SpatialCanonicalWitness.capTubeHasNeckChart.localPullOfInjective hf hinj hW hR hcpt hsrc hneck hcap hchart).scaleMetric c hc⟩
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem abs_derivWithin_parabolic_le_of_abs_derivWithin_le {φ : ℝ → ℝ} {t Q C s : ℝ}
@@ -186,7 +199,7 @@ theorem abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric
   exact abs_derivWithin_parabolic_le_of_abs_derivWithin_le
     (φ := fun v => metricScalarAt (G v) (f z)) hQ hC hb
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -195,6 +208,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of
 universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace ObservedHistory
 
@@ -271,7 +285,7 @@ theorem abs_derivWithin_scalar_le_of_survivor_maps (H : ObservedHistory.{u})
     have h1 : R * qD < R * metricScalarAt (h s) z := mul_lt_mul_of_pos_left hz hR
     rw [hRz, ← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at h1
     exact hqD.trans_lt h1
-  exact abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric (hf j) hR hC hev hs0 z
+  exact Geometry.Neck.abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric (hf j) hR hC hev hs0 z
     (hstage v hvt' hreg' (f j z) hqz)
 
 end ObservedHistory

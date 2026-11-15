@@ -18,7 +18,20 @@ open scoped Manifold ContDiff ENNReal Topology NNReal
 
 universe u
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -87,12 +100,13 @@ theorem SpatialCanonicalWitness.nonempty_spatialNeck_of_minimizing_segment
   | positive whole _ _ => exact absurd (whole ▸ hcomp) hnotA
   | round whole _ => exact absurd (whole ▸ hcomp) hnotA
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 variable {P : OrientedThreeStage.{u}} {a b : ℝ}
 
@@ -135,7 +149,8 @@ theorem ClosedSlab.nonempty_scaled_spatialNeck_of_minimizing_segment (A : P.Clos
   have hls : Real.sqrt Q * (l / Real.sqrt Q) = l := mul_div_cancel₀ l hs.ne'
   have hrs : Real.sqrt Q * (r / Real.sqrt Q) = r := mul_div_cancel₀ r hs.ne'
   obtain ⟨W, hWn⟩ := hW (γ t).val hq
-  obtain ⟨nk⟩ := W.nonempty_spatialNeck_of_minimizing_segment hWn halpha heps
+  obtain ⟨nk⟩ := Geometry.Neck.SpatialCanonicalWitness.nonempty_spatialNeck_of_minimizing_segment
+    W hWn halpha heps
     (a := l / Real.sqrt Q) (t := t / Real.sqrt Q) (b := r / Real.sqrt Q) (γ := γc)
     (div_lt_div_of_pos_right hlt hs) (div_lt_div_of_pos_right htr hs) hmin'
     (by simp only [γc, hts]) (by simp only [γc, hls]; exact hleft)

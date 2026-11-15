@@ -17,7 +17,20 @@ open Set
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Riemannian
@@ -106,7 +119,7 @@ private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric ThreeSpace
   · exact ⟨a, hla, hT hpT, hdist ell ⟨hellpos.le, hla⟩⟩
   · exact absurd (hT hyT) (disjoint_left.mp hWW' hyW)
 
-theorem SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
     {D r : ℝ} (hD : 28 ≤ D) (hr : 3 * (D / Real.sqrt (metricScalarAt g x)) < r)
     (hK : IsCompact (riemannianClosedBallOf g x r)) {U V : Set M} (hU : IsOpen U)
@@ -126,12 +139,13 @@ theorem SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
     (M := M) nk hD hr hK nk.central_sphere_subset_closedBall hU hV hUV hcover
     hyU hzV hy hy' hz hz'
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -171,7 +185,7 @@ theorem exists_strongNeck_threshold_of_locally_separating_centralSphere
   have heps0 := nk.eps_pos
   have hg : RiemannianMetricComplete (G.flow.base.metric t) := RiemannianMetricComplete.of_compact _
   rcases lt_or_ge (9 * D) eps⁻¹ with hsmall | hlarge
-  · obtain ⟨arms, ell, hell, hlen, hang⟩ := nk.exists_axial_minimizingArms hg hD hsmall
+  · obtain ⟨arms, ell, hell, hlen, hang⟩ := Geometry.Neck.SpatialNeck.exists_axial_minimizingArms hg nk hD hsmall
     refine hthr P a s G x t hts hQ hwin hpinch hnc arms ell hell hlen (le_trans ?_ hang)
     refine le_of_not_gt fun hlt => ?_
     have hpos := Real.arccos_lt_pi_div_two.mp hlt
@@ -190,7 +204,7 @@ theorem exists_strongNeck_threshold_of_locally_separating_centralSphere
       (isClosed_le (continuous_riemannianEDist (G.flow.base.metric t) x)
         continuous_const).isCompact
     obtain ⟨arms, ell, hell, hlen, hang⟩ :=
-      nk.exists_minimizingArms_of_locally_separating_centralSphere (by linarith) hr hK hU hV hUV
+      Geometry.Neck.SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere nk (by linarith) hr hK hU hV hUV
         hcover hyU hzV hy hy' hz hz'
     exact hthr P a s G x t hts hQ hwin hpinch hnc arms ell hell hlen hang
 
@@ -470,7 +484,7 @@ theorem exists_minimizingArms_of_horn_point :
       ENNReal.ofReal (4 * A / Real.sqrt (metricScalarAt D.terminal.metric N.center)) :=
     (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
       (div_lt_div_of_pos_right (by linarith) hsQ)
-  exact nk.exists_minimizingArms_of_locally_separating_centralSphere hA hr hK4
+  exact Geometry.Neck.SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere nk hA hr hK4
     isClosed_closure.isOpen_compl hVo (disjoint_compl_left_iff_subset.mpr subset_closure) hcover
     (fun hcl => disjoint_left.mp hleft ⟨a, ha, rfl⟩ hcl) ⟨b, hb, rfl⟩
     (hda ▸ hlo2) (hda ▸ hhi2) (hdb ▸ hlo2) (hdb ▸ hhi2)

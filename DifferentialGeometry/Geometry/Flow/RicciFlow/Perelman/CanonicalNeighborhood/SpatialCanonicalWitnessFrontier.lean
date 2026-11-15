@@ -11,7 +11,19 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -78,13 +90,13 @@ theorem SpatialLocalCap.isPreconnected_frontier (c : SpatialLocalCap g eps x U) 
 theorem SpatialCanonicalWitness.alternative_ne_neck_of_isPreconnected_frontier
     (W : SpatialCanonicalWitness g eps C1 C2 x) (h : IsPreconnected (frontier W.domain.carrier))
     (n : SpatialLocalNeck g eps x W.domain.carrier) : W.alternative ≠ .neck n :=
-  fun _ => n.not_isPreconnected_frontier h
+  fun _ => Geometry.Neck.SpatialLocalNeck.not_isPreconnected_frontier n h
 
 theorem SpatialCanonicalWitness.isPreconnected_frontier_of_alternative_eq_cap
     (W : SpatialCanonicalWitness g eps C1 C2 x) {c : SpatialLocalCap g eps x W.domain.carrier}
     {d : ∀ y ∈ c.tube, 10000 / Real.sqrt (metricScalarAt g x) ≤ metricDistance g x y}
     (_h : W.alternative = .cap c d) : IsPreconnected (frontier W.domain.carrier) :=
-  c.isPreconnected_frontier
+  Geometry.Neck.SpatialLocalCap.isPreconnected_frontier c
 
 theorem SpatialCanonicalWitness.isPreconnected_frontier_of_not_neck {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -94,7 +106,7 @@ theorem SpatialCanonicalWitness.isPreconnected_frontier_of_not_neck {M : Type u}
   have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace ThreeSpace M
   cases hW : W.alternative with
   | neck n => exact absurd hW (h n)
-  | cap c d => exact W.isPreconnected_frontier_of_alternative_eq_cap hW
+  | cap c d => exact Geometry.Neck.SpatialCanonicalWitness.isPreconnected_frontier_of_alternative_eq_cap W hW
   | positive whole _ _ =>
     rw [whole, isClopen_connectedComponent.frontier_eq]
     exact isPreconnected_empty
@@ -126,7 +138,7 @@ theorem SpatialCanonicalWitness.pushforwardOfInjectiveULift_domain_carrier {f : 
     (W : SpatialCanonicalWitness (localPullMetric gP f hf) eps C1 C2 z) {R : ℝ}
     (hR : 2 * W.radius < R)
     (hcpt : IsCompact (riemannianClosedBallOf (localPullMetric gP f hf) z R)) :
-    (W.pushforwardOfInjectiveULift hf hinj hR hcpt).domain.carrier = f '' W.domain.carrier := by
+    (Geometry.Neck.SpatialCanonicalWitness.pushforwardOfInjectiveULift hf hinj W hR hcpt).domain.carrier = f '' W.domain.carrier := by
   have key : ∀ {a b : P} (h : a = b) (W' : SpatialCanonicalWitness gP eps C1 C2 a),
       (h ▸ W').domain.carrier = W'.domain.carrier := by
     intro a b h W'
@@ -161,10 +173,10 @@ theorem SpatialCanonicalWitness.isPreconnected_frontier_pushforwardOfInjectiveUL
     (hR : 2 * W.radius < R)
     (hcpt : IsCompact (riemannianClosedBallOf (localPullMetric gP f hf) z R))
     (h : IsPreconnected (frontier W.domain.carrier)) :
-    IsPreconnected (frontier (W.pushforwardOfInjectiveULift hf hinj hR hcpt).domain.carrier) := by
-  rw [W.pushforwardOfInjectiveULift_domain_carrier hf hinj hR hcpt]
+    IsPreconnected (frontier (Geometry.Neck.SpatialCanonicalWitness.pushforwardOfInjectiveULift hf hinj W hR hcpt).domain.carrier) := by
+  rw [Geometry.Neck.SpatialCanonicalWitness.pushforwardOfInjectiveULift_domain_carrier hf hinj W hR hcpt]
   exact isPreconnected_frontier_image_of_injective hf hinj W.domain.compact h
 
 end Pushforward
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

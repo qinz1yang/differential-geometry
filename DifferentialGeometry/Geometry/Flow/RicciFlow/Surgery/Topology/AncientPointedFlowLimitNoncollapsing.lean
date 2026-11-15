@@ -17,7 +17,19 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
@@ -59,7 +71,7 @@ variable {N M : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsMani
   [T2Space N] [SigmaCompactSpace N] [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem MetricComparisonOn.volume_ball_ge_of_image_parabolic_volume_bound
+theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.volume_ball_ge_of_image_parabolic_volume_bound
     {G : ℝ → SmoothRiemannianMetric ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
     {E : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞} {t r eps κ : ℝ} {p : N}
     (C : MetricComparisonOn G g E (riemannianClosedBallOf (G t) p r) (Icc (t - r ^ 2) t) 2 eps)
@@ -172,7 +184,7 @@ private theorem localPullMetric_inner_eq_partialDiffeomorph
   simp only [DifferentialGeometry.mfderiv_restrict_open]
   rfl
 
-theorem isKappaNoncollapsed_of_local_flow_limit
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.isKappaNoncollapsed_of_local_flow_limit
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
     {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)}
@@ -341,11 +353,12 @@ theorem isKappaNoncollapsed_of_local_flow_limit
       hB.2 s hs y hy
   refine ⟨div_pos hκ (by norm_num), ?_⟩
   rw [hdim]
-  exact C.volume_ball_ge_of_image_parabolic_volume_bound hr (hcomplete t ht0)
+  exact Geometry.Metric.Comparison.MetricComparisonOn.volume_ball_ge_of_image_parabolic_volume_bound
+    C hr (hcomplete t ht0)
     (hKV.trans (hsrcE i)) heps heps10 hepsK hκ.le hcurvG
     (hti.2.2.2 t htk (E i p) (r / 5) (div_pos hr (by norm_num)) hti.2.2.1 hwin5)
 
-theorem parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
     {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)}
@@ -383,7 +396,7 @@ theorem parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit
   ⟨hρ, fun _ B _ hB => isKappaNoncollapsed_of_local_flow_limit hsol hκ hradii hnc hf F hVmono
     hVcover hVF φ hφ hφF hG hcomplete hψ hconv B hB⟩
 
-theorem parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
     {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeSpaceModel (W k n)}
@@ -449,4 +462,4 @@ theorem parabolicallyKappaNoncollapsedBelowScale_of_local_pinching_flow_limit
   exact parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit hsol hκ hradii hnc hf F hmono
     hcover hVF φ hφ hφF hG hcomplete hψ hconv ρ hρ
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

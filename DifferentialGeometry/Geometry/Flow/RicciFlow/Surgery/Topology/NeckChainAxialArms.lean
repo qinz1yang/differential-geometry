@@ -12,7 +12,20 @@ open Set
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -152,7 +165,7 @@ theorem metricDistance_ge_of_separating_slices {g : SmoothRiemannianMetric Three
   exact h
 
 omit [SigmaCompactSpace M] in
-theorem SpatialNeck.metricDistance_center_axial_bounds {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.metricDistance_center_axial_bounds {g : SmoothRiemannianMetric ThreeSpaceModel M}
     {eps : ℝ} {x : M} (nk : SpatialNeck g eps x) {L : ℝ} (hL : 0 < L) (hLeps : L < eps⁻¹) :
     riemannianEDistOf g x (nk.map (nk.center, L)) ≠ ⊤ ∧
       Real.sqrt (1 - eps) * L / Real.sqrt (metricScalarAt g x) ≤
@@ -255,7 +268,7 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric ThreeS
     intro k hk
     simp only [ell']
     rw [hstep k hk]
-    exact (nk k).metricDistance_center_axial_bounds hL hLeps
+    exact Geometry.Neck.SpatialNeck.metricDistance_center_axial_bounds (nk k) hL hLeps
   have hell0 : ∀ k < m, 0 ≤ ell' k := fun k _ => ENNReal.toReal_nonneg
   have heδ : ∀ k < m, 2 * e k ≤ δ * ell' k := by
     intro k hk
@@ -438,7 +451,7 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric ThreeS
     · rw [Real.arccos_eq_zero.mpr (by linarith only [hδ1])]
       exact Real.arccos_nonneg _
 
-theorem exists_minimizingArms_of_strongNeckNecklace {J : RealTimeInterval}
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.exists_minimizingArms_of_strongNeckNecklace {J : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps L D t : ℝ}
     (hg : RiemannianMetricComplete (S.base.metric t)) (hL : 0 < L) (hLeps : L < eps⁻¹)
     (hLD : 3 * L ≤ D) (c : ℕ → M) (nk : ∀ k, StrongNeck S eps (c k) t) {i₀ m : ℕ}
@@ -460,12 +473,13 @@ theorem exists_minimizingArms_of_strongNeckNecklace {J : RealTimeInterval}
   exists_minimizingArms_of_neckNecklace hg hL hLeps hLD c (fun k => (nk k).toSpatialNeck) hi₀
     hstep hscalar hsep hlow hhigh
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -509,7 +523,7 @@ theorem exists_strongNeck_threshold_of_neckNecklace
   have hcomplete := RiemannianMetricComplete.of_compact (G.flow.base.metric t)
   rcases lt_or_ge (9 * D) ((3000 : ℝ)⁻¹)⁻¹ with hsmall | hlarge
   · obtain ⟨arms, ell, hell, hlen, hang⟩ :=
-      (nk i₀).exists_axial_minimizingArms hcomplete hD hsmall
+      Geometry.Neck.SpatialNeck.exists_axial_minimizingArms hcomplete (nk i₀) hD hsmall
     refine hthr P a s G (c i₀) t hts hQ hwin hpinch hnc arms ell hell hlen
       ((pi_div_two_le_arccos_of_nonpos ?_).trans hang)
     apply div_nonpos_of_nonpos_of_nonneg <;> norm_num
@@ -517,7 +531,7 @@ theorem exists_strongNeck_threshold_of_neckNecklace
       rw [inv_inv] at hlarge
       linarith
     obtain ⟨arms, ell, hell, hlen, hang⟩ :=
-      exists_minimizingArms_of_neckNecklace hcomplete (by norm_num : (0 : ℝ) < 100)
+      Topology.ThreeManifold.exists_minimizingArms_of_neckNecklace hcomplete (by norm_num : (0 : ℝ) < 100)
         (by norm_num : (100 : ℝ) < ((3000 : ℝ)⁻¹)⁻¹) hLD c nk hi₀ hstep hscalar hsep hlow
         hhigh
     refine hthr P a s G (c i₀) t hts hQ hwin hpinch hnc arms ell hell hlen

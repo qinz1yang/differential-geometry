@@ -19,7 +19,20 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
@@ -188,7 +201,7 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_near_minimizing
       rw [data.union_eq]
       exact Or.inl hy
     have hxt : gamma t ∈ interior data.core.carrier := by
-      apply data.ball_subset_interior_core deep W.Q_pos
+      apply Geometry.Neck.SpatialLocalCap.ball_subset_interior_core data deep W.Q_pos
       exact hnear
     have hband : gamma t ∈ nk.map '' (univ ×ˢ Icc (-50 : ℝ) 50) :=
       minimizer_mem_boundary_neck_band nk hepssmall hfront
@@ -254,9 +267,10 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_near_minimizing
       exact this
     norm_num at this
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -336,7 +350,7 @@ theorem slice_traced_of_near_segment
     exact (not_lt.mpr (mul_le_mul' le_rfl hge)) hnear
   have hv0 : (0 : ℝ) < v / Real.sqrt c := div_pos hv hsc
   have hvL' : v / Real.sqrt c < L / Real.sqrt c := div_lt_div_of_pos_right hvL hsc
-  obtain ⟨nk, hnk⟩ := W.alternative_eq_neck_of_near_minimizing
+  obtain ⟨nk, hnk⟩ := Geometry.Neck.SpatialCanonicalWitness.alternative_eq_neck_of_near_minimizing W
     (gamma := fun σ => gamma (Real.sqrt c * σ)) hW Γf.epsilon_cone
     hv0 hvL' hmin' hnear' (by rw [hgv]; exact hratio) (by rw [hg0]; exact hleft)
     (by rw [hgL]; exact hright)

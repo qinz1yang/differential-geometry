@@ -11,7 +11,20 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -20,7 +33,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric ThreeSpaceModel M}
 
-theorem SpatialCanonicalWitness.alternative_monoEps_neck {eps eps' C1 C2 : ℝ} {x : M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.alternative_monoEps_neck {eps eps' C1 C2 : ℝ} {x : M}
     (W : SpatialCanonicalWitness g eps C1 C2 x) (heps : eps ≤ eps') (hsmall : eps' < 1 / 11)
     {nk' : SpatialLocalNeck g eps' x W.domain.carrier}
     (h : (W.monoEps heps hsmall).alternative = SpatialCanonicalAlternative.neck nk') :
@@ -44,12 +57,13 @@ theorem SpatialCanonicalWitness.alternative_monoEps_neck {eps eps' C1 C2 : ℝ} 
     rw [halt] at h
     cases h
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness
 
 open Filter DifferentialGeometry MeasureTheory DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ENNReal
 
@@ -67,7 +81,7 @@ theorem strongCanonicalSupply_monoEps_and_constants {P : OrientedThreeStage.{u}}
   refine ⟨T, fun s hs x hR => ?_⟩
   obtain ⟨W, hWc, hWn⟩ := hT s hs x hR
   refine ⟨W.monoEps hε hsmall, hWc.mono_eps hε hsmall hε hsmall, fun nk' heq => ?_⟩
-  obtain ⟨nk, hnk, -⟩ := W.alternative_monoEps_neck hε hsmall heq
+  obtain ⟨nk, hnk, -⟩ := Geometry.Neck.SpatialCanonicalWitness.alternative_monoEps_neck W hε hsmall heq
   obtain ⟨U, hxU, a, E, S, ha, hS, hpull, hrestr, ⟨nkS⟩⟩ := hWn nk hnk
   exact ⟨U, hxU, a, E, S, ha, hS, hpull, hrestr, ⟨nkS.mono hε hsmall⟩⟩
 

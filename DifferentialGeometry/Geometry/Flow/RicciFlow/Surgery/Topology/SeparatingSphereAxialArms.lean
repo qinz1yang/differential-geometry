@@ -13,11 +13,24 @@ open Set
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (exists_minimizingArm_of_edist_ne_top)
+open DifferentialGeometry.Topology.ThreeManifold (exists_minimizingArm_of_edist_ne_top)
 
 universe u
 
@@ -197,7 +210,7 @@ private theorem exists_minimizingArms_of_separating_centralSphere_of_le
     have hnp := div_nonpos_of_nonpos_of_nonneg hnum hden
     linarith
 
-theorem SpatialNeck.exists_minimizingArms_of_separating_centralSphere
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_minimizingArms_of_separating_centralSphere
     {g : SmoothRiemannianMetric ThreeSpaceModel M} (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (heps : eps ≤ 1 / 252) {D : ℝ} (hD : 0 < D) {y z : M}
     (hy : D ≤ Real.sqrt (metricScalarAt g x) * metricDistance g x y)
@@ -210,7 +223,7 @@ theorem SpatialNeck.exists_minimizingArms_of_separating_centralSphere
         (metricDistance g ((arms 0).point (ell 0)) ((arms 1).point (ell 1))) := by
   have heps0 := nk.eps_pos
   rcases lt_or_ge (9 * D) eps⁻¹ with hsmall | hlarge
-  · obtain ⟨arms, ell, hell, hlen, hang⟩ := nk.exists_axial_minimizingArms hg hD hsmall
+  · obtain ⟨arms, ell, hell, hlen, hang⟩ := Geometry.Neck.SpatialNeck.exists_axial_minimizingArms hg nk hD hsmall
     refine ⟨arms, ell, hell, hlen, le_trans ?_ hang⟩
     refine le_of_not_gt fun hlt => ?_
     have hpos := Real.arccos_lt_pi_div_two.mp hlt
@@ -222,12 +235,13 @@ theorem SpatialNeck.exists_minimizingArms_of_separating_centralSphere
       exact heps
     exact exists_minimizingArms_of_separating_centralSphere_of_le hg nk (by linarith) hy hz hsep
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -256,8 +270,8 @@ theorem exists_strongNeck_threshold_of_separating_centralSphere
   refine ⟨D, Q₀, theta, hD, hQ₀, htheta, ?_⟩
   intro P a s G x t hts hQ hwin hpinch hnc eps nk heps y z hy hz hsep
   obtain ⟨arms, ell, hell, hlen, hang⟩ :=
-    nk.exists_minimizingArms_of_separating_centralSphere
-      (RiemannianMetricComplete.of_compact _) heps hD hy hz hsep
+    Geometry.Neck.SpatialNeck.exists_minimizingArms_of_separating_centralSphere
+      (RiemannianMetricComplete.of_compact _) nk heps hD hy hz hsep
   exact hthr P a s G x t hts hQ hwin hpinch hnc arms ell hell hlen hang
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

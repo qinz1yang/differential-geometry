@@ -21,7 +21,20 @@ noncomputable section
 open Set Manifold Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Topology
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -69,7 +82,7 @@ theorem SpatialLocalCap.mem_truncated_core_on_tube
       s ≤ c := by
   constructor
   · rintro (hcore | ⟨z, hz, hzeq⟩)
-    · have hzero := (cap.tubeMap_mem_core_iff hs).mp hcore
+    · have hzero := (Geometry.Neck.SpatialLocalCap.tubeMap_mem_core_iff cap hs).mp hcore
       exact hzero ▸ hc.1.le
     · have heq := cap.tubeMap.injOn
         (cap.tube_domain ⟨hz.1, hz.2.1, hz.2.2.trans hc.2.le⟩)
@@ -87,7 +100,7 @@ theorem SpatialLocalCap.nonempty_capCore_truncated_core
   · have hsub : cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c) ⊆ cap.core.carrier := by
       rintro y ⟨⟨q, a⟩, ⟨_, ha⟩, rfl⟩
       have ha0 : a = 0 := by rw [hc0] at ha; exact le_antisymm ha.2 ha.1
-      exact (cap.tubeMap_mem_core_iff (by rw [ha0]; exact ⟨le_rfl, zero_le_one⟩)).mpr ha0
+      exact (Geometry.Neck.SpatialLocalCap.tubeMap_mem_core_iff cap (by rw [ha0]; exact ⟨le_rfl, zero_le_one⟩)).mpr ha0
     simpa only [union_eq_self_of_subset_right hsub] using ⟨cap.coreModel⟩
   have hcpos : 0 < c := lt_of_le_of_ne hc.1 (Ne.symm hc0)
   let A : ℝ ≃ₘ[ℝ] ℝ :=
@@ -115,7 +128,7 @@ theorem SpatialLocalCap.nonempty_capCore_truncated_core
     have hca : c * a ∈ Icc (0 : ℝ) 1 :=
       ⟨mul_nonneg hc.1 ha.1,
         (mul_le_mul_of_nonneg_left ha.2 hc.1).trans (by simpa using hc.2)⟩
-    exact (mul_eq_zero.mp ((cap.tubeMap_mem_core_iff hca).mp hm)).resolve_left hc0
+    exact (mul_eq_zero.mp ((Geometry.Neck.SpatialLocalCap.tubeMap_mem_core_iff cap hca).mp hm)).resolve_left hc0
   have himage : T '' (univ ×ˢ Icc (0 : ℝ) 1) =
       cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c) := by
     ext y
@@ -140,7 +153,7 @@ theorem SpatialLocalCap.exists_truncated_compactDomain
   have hside : ∀ z t, t ∈ Ioo (0 : ℝ) c → cap.tubeMap (z, t) ∉ cap.core.carrier := by
     intro z t ht hmem
     have ht0 : t = 0 :=
-      (cap.tubeMap_mem_core_iff ⟨le_of_lt ht.1, ht.2.le.trans hc.2.le⟩).mp hmem
+      (Geometry.Neck.SpatialLocalCap.tubeMap_mem_core_iff cap ⟨le_of_lt ht.1, ht.2.le.trans hc.2.le⟩).mp hmem
     exact (ne_of_gt ht.1) ht0
   have hU : cap.core.carrier ∪ cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c) ⊆ U := by
     have hsub : cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) c) ⊆ cap.tube := by
@@ -182,7 +195,7 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt {y :
   | positive whole data hsec => exact (hproper whole).elim
   | round whole data => exact (hproper whole).elim
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
@@ -190,6 +203,7 @@ open DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -316,7 +330,7 @@ theorem TerminalLimitMetric.eventually_spatial_neck_or_cap
     (L.tendsto_metricScalarAt x) hscalar
   filter_upwards [hc] with t ht
   intro W
-  exact W.alternative_eq_neck_or_cap_of_mul_scalar_lt hy ht
+  exact Geometry.Neck.SpatialCanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt W hy ht
 
 theorem TerminalLimitMetric.eventually_spatial_neck_or_cap_of_not_isCompact
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
@@ -668,7 +682,7 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck_of_spat
   have he (q : Sphere 2) : (e q).val = cap.tubeMap (q, 1 / 2) :=
     (congrArg Subtype.val (N.cylindricalChart_chart_apply _)).trans (hmap _)
   obtain ⟨K₀, hK₀, hx₀, hK₀U, hfront₀⟩ :=
-    cap.exists_truncated_compactDomain (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1)
+    Geometry.Neck.SpatialLocalCap.exists_truncated_compactDomain cap (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1)
   let K := K₀.restrictOpen G.terminalRegularOpen (hK₀U.trans hU)
   have hK : Subtype.val '' K.carrier = cap.core.carrier ∪
       cap.tubeMap '' (univ ×ˢ Icc (0 : ℝ) (1 / 2)) :=
@@ -740,7 +754,7 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck_of_spat
     have hs : 1 / 2 + (q.2 : ℝ) ∈ Icc (0 : ℝ) 1 := by
       have hc' : c'.radius < 1 / 4 := hc
       constructor <;> linarith only [hc', q.2.property.1, q.2.property.2]
-    rw [cap.mem_truncated_core_on_tube (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1) q.1 hs]
+    rw [Geometry.Neck.SpatialLocalCap.mem_truncated_core_on_tube cap (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1) q.1 hs]
     constructor <;> intro h <;> linarith only [h]
 
 theorem TerminalLimitMetric.eventually_spatial_cap_midpoint_region

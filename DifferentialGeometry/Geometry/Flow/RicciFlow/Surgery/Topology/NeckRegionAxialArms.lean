@@ -12,7 +12,20 @@ open Set
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -75,7 +88,7 @@ private theorem toReal_bounds_of_ofReal_mul {E : ℝ≥0∞} {c lo hi : ℝ} (hc
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem SpatialNeck.axial_metricDistance_bounds {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.axial_metricDistance_bounds {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ}
     {x : M} (nk : SpatialNeck g eps x) (z : Sphere 2) {H : ℝ} (hH : 0 < H)
     (hHeps : 6 * H < eps⁻¹) {a b : ℝ} (ha : |a| ≤ H) (hb : |b| ≤ H) :
     riemannianEDistOf g (nk.map (z, a)) (nk.map (z, b)) ≠ ⊤ ∧
@@ -213,7 +226,7 @@ private theorem axial_comparisonAngle_lower_bound {eps H a b c : ℝ}
     _ ≤ (3 * eps - 1) * (2 * (a * b)) := hB
     _ = (3 * eps - 1) * (2 * a * b) := by ring
 
-theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric ThreeSpaceModel M}
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric ThreeSpaceModel M}
     (hg : RiemannianMetricComplete g) {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
     {D : ℝ} (hD : 0 < D) (hDeps : 9 * D < eps⁻¹) :
     ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm g x) (ell : Fin 2 → ℝ),
@@ -239,7 +252,7 @@ theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric Thre
     rw [h, abs_zero] at this
     linarith only [this, hH]
   have hbd := fun a b (ha : |a| ≤ 3 * D / 2) (hb : |b| ≤ 3 * D / 2) =>
-    nk.axial_metricDistance_bounds nk.center hH hHeps ha hb
+    Geometry.Neck.SpatialNeck.axial_metricDistance_bounds nk nk.center hH hHeps ha hb
   have hsrc : ∀ c : ℝ, |c| ≤ 3 * D / 2 → ((nk.center, c) : Cylinder) ∈ nk.map.source := by
     intro c hc
     refine nk.domain ⟨mem_univ _, abs_lt.mp (lt_of_le_of_lt hc ?_)⟩
@@ -286,7 +299,7 @@ theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric Thre
     exact axial_comparisonAngle_lower_bound heps0 heps1 hH
       (mul_pos hsQ (arms 0).length_pos) (mul_pos hsQ (arms 1).length_pos) hhi0 hhi1 hlo2
 
-theorem StrongNeck.exists_axial_minimizingArms {J : RealTimeInterval}
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.StrongNeck.exists_axial_minimizingArms {J : RealTimeInterval}
     {S : SolutionOn (I := ThreeSpaceModel) (M := M) J} {eps : ℝ} {x : M} {t : ℝ} (nk : StrongNeck S eps x t)
     (hg : RiemannianMetricComplete (S.base.metric t)) {D : ℝ} (hD : 0 < D)
     (hDeps : 9 * D < eps⁻¹) :
@@ -295,14 +308,16 @@ theorem StrongNeck.exists_axial_minimizingArms {J : RealTimeInterval}
       (∀ j, Real.sqrt (S.scalar t x) * ell j ∈ Icc D (2 * D)) ∧
       Real.arccos ((3 * eps - 1) / (1 + eps)) ≤ comparisonAngle (ell 0) (ell 1)
         (metricDistance (S.base.metric t) ((arms 0).point (ell 0)) ((arms 1).point (ell 1))) :=
-  nk.toSpatialNeck.exists_axial_minimizingArms hg hD hDeps
+  Geometry.Neck.SpatialNeck.exists_axial_minimizingArms hg nk.toSpatialNeck hD hDeps
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -330,7 +345,8 @@ theorem exists_strongNeck_threshold_of_spatialNeck
     rw [inv_inv]
     linarith
   obtain ⟨arms, ell, hell, hlen, hang⟩ :=
-    nk.exists_axial_minimizingArms (RiemannianMetricComplete.of_compact _) hD hDeps
+    Geometry.Neck.SpatialNeck.exists_axial_minimizingArms (RiemannianMetricComplete.of_compact _) nk
+      hD hDeps
   exact hthr P a s G x t hts hQ hwin hpinch hnc arms ell hell hlen
     ((pi_div_two_le_arccos_neck_cosine nk.eps_pos.le (by linarith [nk.eps_small])).trans hang)
 

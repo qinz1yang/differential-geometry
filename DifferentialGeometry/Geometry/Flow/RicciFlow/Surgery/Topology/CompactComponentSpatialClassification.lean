@@ -19,7 +19,20 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Topology
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -46,10 +59,12 @@ theorem SpatialCanonicalWitness.exists_capCore_with_neck_frontier
       riemannianBallOf g x (1000 / Real.sqrt (metricScalarAt g x)) ⊆ interior V.carrier := by
   obtain ⟨v, nk, hmap⟩ := hchart cap hdepth htag
   obtain ⟨V, hV, hxV, hVU, hVfront⟩ :=
-    cap.exists_truncated_compactDomain (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1)
+    Geometry.Neck.SpatialLocalCap.exists_truncated_compactDomain cap
+      (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1)
   have hmodel : Nonempty (CapCore V.carrier) := by
     rw [hV]
-    exact cap.nonempty_capCore_truncated_core (by norm_num : (1 / 2 : ℝ) ∈ Icc 0 1)
+    exact Geometry.Neck.SpatialLocalCap.nonempty_capCore_truncated_core cap
+      (by norm_num : (1 / 2 : ℝ) ∈ Icc 0 1)
   refine ⟨V, v, nk, hmodel, hV, hxV, hVU, ?_, fun z => (hmap z).symm, ?_⟩
   · rw [hVfront]
     congr 1
@@ -80,7 +95,7 @@ theorem SpatialCanonicalWitness.exists_capCore_on_connectedComponent
       riemannianBallOf (g.restrictOpen U) xU
         (1000 / Real.sqrt (metricScalarAt (g.restrictOpen U) xU)) ⊆ interior K.carrier := by
   obtain ⟨K, v, nk, hmodel, hK, hxK, _, hfront, hmap, hballM⟩ :=
-    W.exists_capCore_with_neck_frontier hchart cap hdepth htag
+    Geometry.Neck.SpatialCanonicalWitness.exists_capCore_with_neck_frontier W hchart cap hdepth htag
   have hKU : K.carrier ⊆ U := by
     rw [hU]
     exact K.connected.subset_connectedComponent (interior_subset hxK)
@@ -219,12 +234,13 @@ theorem SpatialCanonicalWitness.spatial_cap_or_whole_on_connectedComponent_of_no
     exact Or.inr (Or.inl ⟨SpatialRoundComponent.restrictOpen U xU (hdom ▸ data)⟩)
   | cap data depth =>
     obtain ⟨K, v, nk, hmodel, hfront, hball⟩ :=
-      W.exists_capCore_on_connectedComponent U xU hU hchart data depth htag
+      Geometry.Neck.SpatialCanonicalWitness.exists_capCore_on_connectedComponent U xU hU W hchart
+        data depth htag
     refine Or.inr (Or.inr ⟨K, v, nk, 1 / 2, ?_, hmodel, by norm_num, hfront, hball⟩)
     rw [metricScalarAt_restrictOpen]
     exact W.Q_pos
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -232,6 +248,7 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -281,8 +298,8 @@ theorem exists_compact_component_spatial_poincareStandard_tolerance :
   have hU : (U : Set M.Carrier) = connectedComponent (xU : M.Carrier) := by
     change M.componentSet c = connectedComponent (xU : M.Carrier)
     rw [← xU.property, ClosedOrientedManifold.componentSet_mk]
-  rcases (W x).spatial_cap_or_whole_on_connectedComponent_of_not_spatial_neck
-      U xU hU (hchart x) hx with hp | hr | hc
+  rcases Geometry.Neck.SpatialCanonicalWitness.spatial_cap_or_whole_on_connectedComponent_of_not_spatial_neck
+      U xU hU (W x) (hchart x) hx with hp | hr | hc
   · exact Or.inl hp
   · exact Or.inr (Or.inl
       (admitsConstantPositiveSectionalCurvature_of_spatialRoundComponent (M.component c) hr.some))

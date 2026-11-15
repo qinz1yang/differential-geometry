@@ -11,7 +11,19 @@ noncomputable section
 open Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Metric.Comparison
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
@@ -112,7 +124,7 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
   [T2Space N] [SigmaCompactSpace N]
 
 omit [T2Space N] [SigmaCompactSpace N] in
-theorem SpatialRoundComponent.transport {g : SmoothRiemannianMetric ThreeSpaceModel P}
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialRoundComponent.transport {g : SmoothRiemannianMetric ThreeSpaceModel P}
     {g' : SmoothRiemannianMetric ThreeSpaceModel N} {epsR : ℝ} {x : P} {U : Set P}
     (R : SpatialRoundComponent g epsR x U) (F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞)
     (hQ' : 0 < metricScalarAt g' (F x)) {order' : ℕ} {eps : ℝ}
@@ -268,7 +280,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
     rwa [metricRm04_apply] at h
   have hscal0 : ∀ y ∈ connectedComponent x,
       |metricScalarAt g' (F y) - metricScalarAt g y| ≤ 243 * (δ + δ * (3 * (C2 * Q))) :=
-    fun y hy => C.abs_metricScalarAt_sub_le_of_rm_bound (U := U) hsrc hδ0 (by linarith) horder2
+    fun y hy => Geometry.Metric.Comparison.MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound C (U := U) hsrc hδ0 (by linarith) horder2
       hy (hrmW y hy)
   have hscal : ∀ y ∈ connectedComponent x,
       |metricScalarAt g' (F y) - metricScalarAt g y| ≤ 1 / (2 * C2) * Q := by
@@ -355,7 +367,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
       have h0 := normSq0S_nonneg g y 4 (metricRm04At g y)
       have h1 := Real.sq_sqrt h0
       nlinarith [Real.sqrt_nonneg (normSq0S g y 4 (metricRm04At g y)), hrmW y hyc]
-    have h := C.rmNormSq_image_le_of_mem_opens (U := U) hsrc hδ0 hδ1 hK horder2 hyc hB
+    have h := Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_image_le_of_mem_opens C (U := U) hsrc hδ0 hδ1 hK horder2 hyc hB
     rw [metricRm04_apply]
     have h18 : Real.sqrt (normSq0S g' (F y) 4 (metricRm04At g' (F y))) ≤ 18 * (C2 * Q) := by
       calc Real.sqrt (normSq0S g' (F y) 4 (metricRm04At g' (F y)))
@@ -373,7 +385,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
       rw [hdim]
       exact (round_weight_real hRlow hRx hQ'4 hδ0 (hscal0 x hxc) ha).trans hδc))
     (le_of_eq whole) le_rfl le_rfl
-  obtain ⟨R'⟩ := R.transport F hQ' cmp order eps' horderR heps0 hsmall horder hepsc hge
+  obtain ⟨R'⟩ := Geometry.Neck.SpatialRoundComponent.transport R F hQ' cmp order eps' horderR heps0 hsmall horder hepsc hge
     horder' heps'half hdomF
   have heps'0 : 0 < eps' := by
     have : 0 ≤ Geometry.Metric.backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * epsc :=
@@ -407,7 +419,7 @@ theorem exists_round_wholeComponent_transport {C1 C2 Rlow δ : ℝ} (hC1 : 1 ≤
 
 end RoundTransport
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -504,7 +516,7 @@ theorem wholeComponent_round_transfer (E : MetricCutCapEvent P Q a s) {p : P.Car
   obtain ⟨n, ⟨W, hround⟩, ⟨C⟩, hlo⟩ := (hfine.and_eventually (hcmpn.and hlow)).exists
   have horderR : order ≤ ⌈ηfine⁻¹⌉₊ := Nat.ceil_mono (inv_anti₀ hη0 hηlt.le)
   subst hJ
-  exact exists_round_wholeComponent_transport hC1 hC2 (half_pos hQ) hδ.le hδ1 hδθ hδK hδc
+  exact Geometry.Metric.Comparison.exists_round_wholeComponent_transport hC1 hC2 (half_pos hQ) hδ.le hδ1 hδθ hδK hδc
     _ p W hround hlo E.outputMetric J (le_max_left _ _) hsub C order horderR hη0 hsmall
     (le_max_right _ _) hge le_rfl hηhalf h1 h2 hgrad
 

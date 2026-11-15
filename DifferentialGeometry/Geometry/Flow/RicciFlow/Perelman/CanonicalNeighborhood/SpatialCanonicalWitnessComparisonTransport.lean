@@ -10,8 +10,19 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -117,8 +128,8 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
   have hmodel : neckModelTolerance alpha < 1 / 11 :=
     (neckModelTolerance_le alpha).trans_lt (by linarith)
   have htr := fun i : Fin L.chain.count =>
-    ((L.chain.necks i).mono heps hmodel).exists_transport_tolerance_of_metricComparisonOn
-      ha hsmall U (hout i)
+    Geometry.Neck.SpatialNeck.exists_transport_tolerance_of_metricComparisonOn
+      ((L.chain.necks i).mono heps hmodel) ha hsmall U (hout i)
   choose delta hdelta htr using htr
   obtain ⟨deltaD, hdeltaD, hdepth⟩ := Geometry.Metric.Comparison.exists_tolerance_depth_image_of_metricComparisonOn
     (fun _ => g) 0 x hmargin hQ hrho hroom hcpt htube hdeep
@@ -169,8 +180,8 @@ theorem SpatialCanonicalAlternative.exists_transport_tolerance_of_metricComparis
   · have hmodel : neckModelTolerance alpha < 1 / 11 :=
       (neckModelTolerance_le alpha).trans_lt (by linarith)
     obtain ⟨delta, hdelta, htr⟩ :=
-      (n.neck.mono heps hmodel).exists_transport_tolerance_of_metricComparisonOn ha hsmall U
-        (hneck n rfl)
+      Geometry.Neck.SpatialNeck.exists_transport_tolerance_of_metricComparisonOn
+        (n.neck.mono heps hmodel) ha hsmall U (hneck n rfl)
     refine ⟨delta, hdelta, ?_⟩
     intro N _ _ _ _ _ g' F hUF Cmp
     obtain ⟨nk', hmap⟩ := htr N g' F hUF Cmp
@@ -184,11 +195,12 @@ theorem SpatialCanonicalAlternative.exists_transport_tolerance_of_metricComparis
         hmap, partialDiffeomorph_image_trans]
       exact congrArg (fun s => F '' s) n.boundary_eq
   · obtain ⟨hout, hmargin, hrho, hroom, hcpt, hball, htube, hdeep⟩ := hcap c d rfl
-    obtain ⟨delta, hdelta, htr⟩ := c.exists_deep_transport_tolerance_of_metricComparisonOn ha
-      hsmall heps U hWU hWc hout hQ hmargin hrho hroom hcpt hball htube hdeep
+    obtain ⟨delta, hdelta, htr⟩ :=
+      Geometry.Neck.SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn c ha
+        hsmall heps U hWU hWc hout hQ hmargin hrho hroom hcpt hball htube hdeep
     refine ⟨delta, hdelta, ?_⟩
     intro N _ _ _ _ _ g' F hUF Cmp
     obtain ⟨L', -, -, hdeep'⟩ := htr N g' F hUF Cmp
     exact ⟨.cap L' hdeep'⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
