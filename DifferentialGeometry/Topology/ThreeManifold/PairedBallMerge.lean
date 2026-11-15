@@ -367,11 +367,15 @@ theorem mergePuncturedFactorHomeomorph_some
       Sum.inr ⟨v, ⟨x.val, hx⟩⟩ := rfl
 
 private abbrev RVertex := {v // v ≠ endpoint s false ∧ v ≠ endpoint s true}
-abbrev PairedBallMerge.LFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s false}
-abbrev PairedBallMerge.RFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s true}
+namespace PairedBallDistinctLocalMaps
+
+abbrev LFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s false}
+abbrev RFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s true}
+
+end PairedBallDistinctLocalMaps
 
 private def mergeSplitVal
-    (b : PairedBallMerge.LFlag endpoint s ⊕ PairedBallMerge.RFlag endpoint s →
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s →
       OrientedBallChart (mergeFactor N endpoint chart s a none).toClosedOrientedManifold) :
     ({x : (mergeFactor N endpoint chart s a none).Carrier //
         x ∉ ⋃ p, (b p).chart '' ball (0 : PairedBallMerge.E3) 1} ⊕
@@ -380,7 +384,7 @@ private def mergeSplitVal
   Sum.elim (fun x => Sum.inl x.val) (fun p => Sum.inr ⟨p.fst.val, p.snd.val⟩)
 
 private theorem mergeSplitVal_injective
-    (b : PairedBallMerge.LFlag endpoint s ⊕ PairedBallMerge.RFlag endpoint s →
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s →
       OrientedBallChart (mergeFactor N endpoint chart s a none).toClosedOrientedManifold) :
     Function.Injective (mergeSplitVal N endpoint chart s a b) := by
   rintro (x | ⟨v, x⟩) (y | ⟨w, y⟩) h
@@ -406,7 +410,7 @@ private def mergeAmbientSplit :
   | ⟨some v, x⟩ => Sum.inr ⟨v.val, x⟩
 
 private theorem mergePuncturedFactorHomeomorph_val
-    (b : PairedBallMerge.LFlag endpoint s ⊕ PairedBallMerge.RFlag endpoint s →
+    (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s →
       OrientedBallChart (mergeFactor N endpoint chart s a none).toClosedOrientedManifold)
     (hends : endpoint s false ≠ endpoint s true)
     (x : Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
@@ -423,7 +427,7 @@ theorem exists_merge_homeomorph
       Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallMerge.E3) 2)
         (flagMap N endpoint chart q '' closedBall (0 : PairedBallMerge.E3) 2))
     (hends : endpoint s false ≠ endpoint s true) :
-    ∃ b : PairedBallMerge.LFlag endpoint s ⊕ PairedBallMerge.RFlag endpoint s →
+    ∃ b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s →
       OrientedBallChart (mergeFactor N endpoint chart s a none).toClosedOrientedManifold,
       (∀ p x, x ∈ closedBall (0 : PairedBallMerge.E3) 2 →
         ∃ hx : (remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x ∉

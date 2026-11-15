@@ -379,8 +379,8 @@ theorem hasPuncturedCoreCutChain_of_hasPuncturedCoreCutSystem
     (h : E.HasPuncturedCoreCutSystem) : E.HasPuncturedCoreCutChain :=
   fun c hpar => (h c hpar).elim fun d => ⟨d.toCutChain, d.base⟩
 
-theorem hasPuncturedCoreCutSystem_of_middleSphereCuttingSeparation
-    (h : E.middleSphereCuttingSeparation) : E.HasPuncturedCoreCutSystem :=
+theorem hasPuncturedCoreCutSystem_of_componentwisePuncturedCoreOfParent
+    (h : E.ComponentwisePuncturedCoreOfParent) : E.HasPuncturedCoreCutSystem :=
   fun c hpar =>
     let hsc : SimplyConnectedSpace
         ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c)) := h c hpar

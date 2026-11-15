@@ -90,8 +90,6 @@ theorem hopfMap_lift_ambient (x : Metric.sphere (0 : E4) 1) :
       (standardThreeSphereLiftDiffeomorph.{0}.symm_apply_apply x)
   exact (hopfMap_ambient _).trans (congrArg ambientHopf hdown)
 
-def quaternionEightHopfAxis : Quaternion ℝ := ⟨0, 0, 0, 1⟩
-
 theorem quaternionEightHom_a_value (i : Fin 4) :
     (quaternionEightHom (QuaternionGroup.a i) : Quaternion ℝ) =
       ![(1 : Quaternion ℝ), ⟨0, 1, 0, 0⟩, -1, ⟨0, -1, 0, 0⟩] i := by

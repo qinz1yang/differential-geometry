@@ -88,7 +88,7 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
   have hc (i : Fin 3) : Continuous fun p : ModelCoordinates => p i := (coord i).continuous
   have hKclosed : IsClosed Kmid :=
     ((((((((isClosed_le continuous_const (hc 0)).inter (isClosed_le (hc 0) continuous_const)).inter
-      (isClosed_le continuous_const ((σ.wallSide_continuous 2).comp hL))).inter
+      (isClosed_le continuous_const ((σ.continuous_wallSide 2).comp hL))).inter
       (isClosed_le continuous_const (hc 1))).inter (isClosed_le (hc 1) continuous_const)).inter
       (isClosed_le continuous_const continuous_cuspZeroHeight_logPoint)).inter
       (isClosed_le continuous_const (hc 2))).inter (isClosed_le (hc 2) continuous_const))

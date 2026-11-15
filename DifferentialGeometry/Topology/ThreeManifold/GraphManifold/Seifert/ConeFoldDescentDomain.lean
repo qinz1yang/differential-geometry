@@ -129,7 +129,7 @@ namespace ConeShape
 
 variable (σ : ConeShape)
 
-theorem wallSide_continuous (i : Fin 3) : Continuous (σ.wallSide i) := by
+theorem continuous_wallSide (i : Fin 3) : Continuous (σ.wallSide i) := by
   fin_cases i
   · exact continuous_re
   · exact continuous_const.sub continuous_re
@@ -227,7 +227,7 @@ theorem isOpen_patchInt : IsOpen σ.patchInt := by
     simp [patchInt]
   rw [this]
   exact (isOpen_lt continuous_const continuous_im).inter
-    (isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (σ.wallSide_continuous i))
+    (isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (σ.continuous_wallSide i))
 
 theorem re_pos_of_mem_patchInt {z : ℂ} (hz : z ∈ σ.patchInt) : 0 < z.re := hz.2 0
 
@@ -353,10 +353,10 @@ theorem isOpen_patchZero : IsOpen D.patchZero := by
   have e2 : ∀ᶠ w in 𝓝 z, |w.re| < σ.width :=
     (continuous_abs.comp continuous_re).continuousAt.eventually_lt continuousAt_const h1
   have e3 : ∀ᶠ w in 𝓝 z, 0 < σ.wallSide 2 w :=
-    continuousAt_const.eventually_lt (σ.wallSide_continuous 2).continuousAt h2
+    continuousAt_const.eventually_lt (σ.continuous_wallSide 2).continuousAt h2
   have e4 : ∀ᶠ w in 𝓝 z, 0 < σ.wallSide 2 (σ.refl 0 w) :=
     continuousAt_const.eventually_lt
-      ((σ.wallSide_continuous 2).continuousAt.comp (σ.continuousAt_refl_of_im_pos hz 0)) h3
+      ((σ.continuous_wallSide 2).continuousAt.comp (σ.continuousAt_refl_of_im_pos hz 0)) h3
   have e5 : D.V 0 ∈ 𝓝 z := (D.isOpen_V 0).mem_nhds h4
   have e6 : ∀ᶠ w in 𝓝 z, |foldSplit w| < σ.width / 3 :=
     (continuous_abs.continuousAt.comp (ConeShape.continuousAt_foldSplit hz0)).eventually_lt
@@ -372,10 +372,10 @@ theorem isOpen_patchOne : IsOpen D.patchOne := by
   have e3 : ∀ᶠ w in 𝓝 z, w.re < 2 * σ.width :=
     continuous_re.continuousAt.eventually_lt continuousAt_const h2
   have e4 : ∀ᶠ w in 𝓝 z, 0 < σ.wallSide 2 w :=
-    continuousAt_const.eventually_lt (σ.wallSide_continuous 2).continuousAt h3
+    continuousAt_const.eventually_lt (σ.continuous_wallSide 2).continuousAt h3
   have e5 : ∀ᶠ w in 𝓝 z, 0 < σ.wallSide 2 (σ.refl 1 w) :=
     continuousAt_const.eventually_lt
-      ((σ.wallSide_continuous 2).continuousAt.comp (σ.continuousAt_refl_of_im_pos hz 1)) h4
+      ((σ.continuous_wallSide 2).continuousAt.comp (σ.continuousAt_refl_of_im_pos hz 1)) h4
   have e6 : D.V 1 ∈ 𝓝 z := (D.isOpen_V 1).mem_nhds h5
   have e7 : σ.foldFar ∈ 𝓝 z := σ.isOpen_foldFar.mem_nhds h6
   have e8 : ∀ᶠ w in 𝓝 z, σ.refl 1 w ∈ σ.foldFar :=

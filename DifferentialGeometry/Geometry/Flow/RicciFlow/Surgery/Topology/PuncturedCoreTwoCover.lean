@@ -199,20 +199,16 @@ def HasPuncturedCoreCutChain : Prop :=
       ∃ d : E.trace.tubes.PuncturedCoreCutChain (E.childCoreComponent c),
         SimplyConnectedSpace ↥(d.W 0)
 
-theorem middleSphereCuttingSeparation_of_hasPuncturedCoreCutChain
-    (h : E.HasPuncturedCoreCutChain) : E.middleSphereCuttingSeparation :=
+theorem componentwisePuncturedCoreOfParent_of_hasPuncturedCoreCutChain
+    (h : E.HasPuncturedCoreCutChain) : E.ComponentwisePuncturedCoreOfParent :=
   fun c hparent =>
     (h c hparent).elim fun d hbase =>
       E.trace.tubes.simplyConnectedSpace_puncturedCoreComponent_of_cutChain d hbase
 
-theorem componentwisePuncturedCoreOfParent_of_hasPuncturedCoreCutChain
-    (h : E.HasPuncturedCoreCutChain) : E.ComponentwisePuncturedCoreOfParent :=
-  E.middleSphereCuttingSeparation_of_hasPuncturedCoreCutChain h
-
 theorem childCoreSimplyConnectedOfParent_of_hasPuncturedCoreCutChain
     (h : E.HasPuncturedCoreCutChain) : E.childCoreSimplyConnectedOfParent :=
-  E.childCoreSimplyConnectedOfParent_of_middleSphereCuttingSeparation
-    (E.middleSphereCuttingSeparation_of_hasPuncturedCoreCutChain h)
+  E.childCoreSimplyConnectedOfParent_of_componentwisePuncturedCoreOfParent
+    (E.componentwisePuncturedCoreOfParent_of_hasPuncturedCoreCutChain h)
 
 end SmoothCutCapTransition
 

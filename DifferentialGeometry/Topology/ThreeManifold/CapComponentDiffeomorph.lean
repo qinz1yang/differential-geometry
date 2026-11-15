@@ -17,12 +17,11 @@ universe u
 abbrev CapComponentDiffeomorph.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
-abbrev CapComponentDiffeomorph.hd := E.pairwise_disjoint_capComponentBallChart_image
 abbrev N := E.capped.component
 abbrev ep := E.cutCapVertex
 abbrev ch := fun a t => E.capComponentBallChart (a,t)
 abbrev Raw := Quot (fun x y => ∃ a,
-  PairedBallGluing.seamRel (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E) a boundaryAttachment x y)
+  PairedBallGluing.seamRel (N E) (ep E) (ch E) (CapComponentQuotient.hd E) a boundaryAttachment x y)
 
 private def uncappingSeamCoordinates :
     Diffeomorph IC IC SelfAttachment.directSeamDomain ConnectedSumQuotient.CollarDomain ∞ where
@@ -100,7 +99,7 @@ theorem pairedBallUncappingHomeomorph_allSeam (a : E.tubes.Index)
     exact h
 
 theorem allCore_val_mem_uncappingInterior
-    (x : PairedBallGluing.allCore (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)) :
+    (x : PairedBallGluing.allCore (N E) (ep E) (ch E) (CapComponentQuotient.hd E)) :
     x.val.snd.val.val ∈ E.capping.uncappingInterior := by
   intro hx
   obtain ⟨⟨a,t⟩, z, hz, hzx⟩ := mem_iUnion.mp hx
@@ -129,18 +128,18 @@ theorem allCore_val_mem_uncappingInterior
         rfl
     exact hi hsig
 
-def capAllCoreMap : PairedBallGluing.allCore (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E) →
+def capAllCoreMap : PairedBallGluing.allCore (N E) (ep E) (ch E) (CapComponentQuotient.hd E) →
     E.capping.uncappingInterior :=
   fun x => ⟨x.val.snd.val.val, allCore_val_mem_uncappingInterior E x⟩
 
 @[simp] theorem capAllCoreMap_val
-    (x : PairedBallGluing.allCore (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)) :
+    (x : PairedBallGluing.allCore (N E) (ep E) (ch E) (CapComponentQuotient.hd E)) :
     (E.capAllCoreMap x).val = x.val.snd.val.val := rfl
 
 theorem pairedBallUncappingHomeomorph_allCore
-    (x : PairedBallGluing.allCore (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)) :
+    (x : PairedBallGluing.allCore (N E) (ep E) (ch E) (CapComponentQuotient.hd E)) :
     E.pairedBallUncappingHomeomorph
-      (PairedBallGluing.allCoreInclusion (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)
+      (PairedBallGluing.allCoreInclusion (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
         (fun _ => boundaryAttachment) x) =
       E.capping.uncappingInteriorProjection (E.capAllCoreMap x) := by
   change E.pairedBallUncappingHomeomorph (Quot.mk _ x.val) = _
@@ -203,7 +202,7 @@ theorem isLocalDiffeomorph_capAllCoreMap :
   apply DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
     (V := E.capping.uncappingInterior) (allCore_val_mem_uncappingInterior E)
   exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val
-    (PairedBallGluing.allCore (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)) x).comp
+    (PairedBallGluing.allCore (N E) (ep E) (ch E) (CapComponentQuotient.hd E)) x).comp
       (𝓡 3) E.capped.Carrier hg
 
 private theorem capRaw_homeomorph_local
@@ -213,12 +212,12 @@ private theorem capRaw_homeomorph_local
         (PairedBallGluing.PuncturedFactor (N E) (ep E) (ch E) K) := fun K => (C K).toChartedSpace
       let _ := charts
       IsLocalDiffeomorph (𝓡∂ 3) (𝓡 3) ∞
-        (PairedBallGluing.allCoreInclusion (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)
+        (PairedBallGluing.allCoreInclusion (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
           (fun _ => boundaryAttachment)))
     (hseam :
       let _ := charts
       ∀ a z, IsLocalDiffeomorphAt IC (𝓡 3) ∞
-        (PairedBallGluing.allSeamChart (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)
+        (PairedBallGluing.allSeamChart (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
           (fun _ => boundaryAttachment) a)
         ⟨(z,0),mem_univ _,by norm_num [SelfAttachment.directSeamDomain]⟩) :
     let _ := charts
@@ -231,30 +230,30 @@ private theorem capRaw_homeomorph_local
   change ∃ H : (Raw E) ≃ₜ M.Carrier, IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ H
   refine ⟨H, ?_⟩
   intro q
-  rcases PairedBallGluing.all_local_maps_cover (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)
+  rcases PairedBallGluing.all_local_maps_cover (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
       (fun _ => boundaryAttachment) q with ⟨x,hx⟩ | ⟨a,z,hz⟩
   · subst q
-    have heq : H ∘ PairedBallGluing.allCoreInclusion (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)
+    have heq : H ∘ PairedBallGluing.allCoreInclusion (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
         (fun _ => boundaryAttachment) = E.capping.uncappingInteriorMap U ∘ E.capAllCoreMap := by
       funext x
       exact congrArg U (E.pairedBallUncappingHomeomorph_allCore x)
     have hg := (E.isLocalDiffeomorph_capAllCoreMap C x).comp (𝓡 3) M.Carrier
       (hUi (E.capAllCoreMap x))
     have hh : IsLocalDiffeomorphAt (𝓡∂ 3) (𝓡 3) ∞
-        (H ∘ PairedBallGluing.allCoreInclusion (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)
+        (H ∘ PairedBallGluing.allCoreInclusion (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
           (fun _ => boundaryAttachment)) x := heq.symm ▸ hg
     exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp hh (hcore x)
   · subst q
     let p : SelfAttachment.directSeamDomain :=
       ⟨(z,0),mem_univ _,by norm_num [SelfAttachment.directSeamDomain]⟩
-    have heq : H ∘ PairedBallGluing.allSeamChart (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)
+    have heq : H ∘ PairedBallGluing.allSeamChart (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
         (fun _ => boundaryAttachment) a =
           (U ∘ E.capping.uncappingSeam a) ∘ uncappingSeamCoordinates := by
       funext x
       exact congrArg U (E.pairedBallUncappingHomeomorph_allSeam a x)
     have hg := (uncappingSeamCoordinates.isLocalDiffeomorph p).comp (𝓡 3) M.Carrier (hUs a z)
     have hh : IsLocalDiffeomorphAt IC (𝓡 3) ∞
-        (H ∘ PairedBallGluing.allSeamChart (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)
+        (H ∘ PairedBallGluing.allSeamChart (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
           (fun _ => boundaryAttachment) a) p := heq.symm ▸ hg
     exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp hh (hseam a z)
 
@@ -265,12 +264,12 @@ theorem exists_pairedBallQuotient_diffeomorph
         (PairedBallGluing.PuncturedFactor (N E) (ep E) (ch E) K) := fun K => (C K).toChartedSpace
       let _ := charts
       IsLocalDiffeomorph (𝓡∂ 3) (𝓡 3) ∞
-        (PairedBallGluing.allCoreInclusion (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)
+        (PairedBallGluing.allCoreInclusion (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
           (fun _ => boundaryAttachment)))
     (hseam :
       let _ := charts
       ∀ a z, IsLocalDiffeomorphAt IC (𝓡 3) ∞
-        (PairedBallGluing.allSeamChart (N E) (ep E) (ch E) (CapComponentDiffeomorph.hd E)
+        (PairedBallGluing.allSeamChart (N E) (ep E) (ch E) (CapComponentQuotient.hd E)
           (fun _ => boundaryAttachment) a)
         ⟨(z,0),mem_univ _,by norm_num [SelfAttachment.directSeamDomain]⟩) :
     let _ := charts

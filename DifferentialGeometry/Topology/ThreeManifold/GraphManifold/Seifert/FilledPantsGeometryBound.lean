@@ -85,7 +85,7 @@ theorem isClosed_triangle (hθ : 0 < σ.θ₂) : IsClosed σ.triangle := by
       exact ⟨lt_of_lt_of_le (low_pos hθ) h1, h2⟩
   rw [h]
   exact (isClosed_le continuous_const continuous_im).inter
-    (isClosed_iInter fun i => isClosed_le continuous_const (σ.wallSide_continuous i))
+    (isClosed_iInter fun i => isClosed_le continuous_const (σ.continuous_wallSide i))
 
 theorem continuous_refl_zero : Continuous (σ.refl 0) := by
   change Continuous fun z : ℂ => -conj z

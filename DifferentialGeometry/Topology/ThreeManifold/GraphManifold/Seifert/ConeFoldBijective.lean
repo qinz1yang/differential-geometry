@@ -295,13 +295,6 @@ variable (σ : ConeShape)
 
 def openTarget : Set ℂ := {u | ‖u‖ < 3 ∧ 0 < u.im ∧ (σ.θ₂ = 0 → 1 / 2 < ‖u + 3 / 2‖)}
 
-theorem continuous_wallSide (i : Fin 3) : Continuous (σ.wallSide i) := by
-  fin_cases i
-  · exact Complex.continuous_re
-  · exact continuous_const.sub Complex.continuous_re
-  · change Continuous fun z : ℂ => (z.re - σ.centre) ^ 2 + z.im ^ 2 - 1 / 16
-    fun_prop
-
 theorem isOpen_triangleInterior : IsOpen σ.patchInt := by
   have : σ.patchInt = {z | 0 < z.im} ∩ ⋂ i, {z | 0 < σ.wallSide i z} := by
     ext z

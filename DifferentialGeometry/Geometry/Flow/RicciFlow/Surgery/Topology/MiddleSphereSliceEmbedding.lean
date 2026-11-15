@@ -175,18 +175,9 @@ namespace SmoothCutCapTransition
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-def middleSphereCuttingSeparation : Prop :=
-  ∀ c : ConnectedComponents Q.Carrier,
-    SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
-      SimplyConnectedSpace ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
-
-theorem childCoreSimplyConnectedOfParent_of_middleSphereCuttingSeparation
-    (hsep : E.middleSphereCuttingSeparation) : E.childCoreSimplyConnectedOfParent :=
-  fun c hpar => E.simplyConnectedSpace_childCore_of_puncturedCoreComponent c (hsep c hpar)
-
-theorem componentwisePuncturedCoreOfParent_of_middleSphereCuttingSeparation
-    (hsep : E.middleSphereCuttingSeparation) : E.ComponentwisePuncturedCoreOfParent :=
-  fun c hpar => hsep c hpar
+theorem childCoreSimplyConnectedOfParent_of_componentwisePuncturedCoreOfParent
+    (h : E.ComponentwisePuncturedCoreOfParent) : E.childCoreSimplyConnectedOfParent :=
+  fun c hpar => E.simplyConnectedSpace_childCore_of_puncturedCoreComponent c (h c hpar)
 
 end SmoothCutCapTransition
 

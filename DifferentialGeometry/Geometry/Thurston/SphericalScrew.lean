@@ -233,10 +233,14 @@ def quatIm (w : Quaternion ℝ) : EuclideanSpace ℝ (Fin 3) := !₂[w.imI, w.im
 
 def vecQuat (n : EuclideanSpace ℝ (Fin 3)) : Quaternion ℝ := ⟨0, n 0, n 1, n 2⟩
 
-def quatK : Quaternion ℝ := ⟨0, 0, 0, 1⟩
+namespace QuaternionProjective
+
+def quaternionEightHopfAxis : Quaternion ℝ := ⟨0, 0, 0, 1⟩
+
+end QuaternionProjective
 
 def hopfS3 (u : EuclideanSpace ℝ (Fin 4)) : EuclideanSpace ℝ (Fin 3) :=
-  quatIm (s3Quat u * quatK * star (s3Quat u))
+  quatIm (s3Quat u * QuaternionProjective.quaternionEightHopfAxis * star (s3Quat u))
 
 def coneAxis (v : ModelCoordinates) : EuclideanSpace ℝ (Fin 3) :=
   (1 + planeDot v v)⁻¹ • !₂[2 * v 0, 2 * v 1, 1 - planeDot v v]
@@ -252,15 +256,15 @@ theorem norm_coneAxis (v : ModelCoordinates) : ‖coneAxis v‖ = 1 := by
 private theorem vecQuat_quatIm {w : Quaternion ℝ} (h : w.re = 0) : vecQuat (quatIm w) = w := by
   ext <;> simp [vecQuat, quatIm, h]
 
-private theorem re_conj_quatK (q : Quaternion ℝ) : (q * quatK * star q).re = 0 := by
-  simp [quatK]
+private theorem re_conj_quatK (q : Quaternion ℝ) : (q * QuaternionProjective.quaternionEightHopfAxis * star q).re = 0 := by
+  simp [QuaternionProjective.quaternionEightHopfAxis]
   ring
 
 private theorem s3FibreUnit_quatK (t : ℝ) :
-    s3FibreUnit t * quatK * star (s3FibreUnit t) = quatK := by
+    s3FibreUnit t * QuaternionProjective.quaternionEightHopfAxis * star (s3FibreUnit t) = QuaternionProjective.quaternionEightHopfAxis := by
   have hs := Unitary.mul_star_self_of_mem (s3FibreUnit_mem t)
-  have hc : s3FibreUnit t * quatK = quatK * s3FibreUnit t := by
-    ext <;> simp [s3FibreUnit, quatK]
+  have hc : s3FibreUnit t * QuaternionProjective.quaternionEightHopfAxis = QuaternionProjective.quaternionEightHopfAxis * s3FibreUnit t := by
+    ext <;> simp [s3FibreUnit, QuaternionProjective.quaternionEightHopfAxis]
   rw [hc, mul_assoc, hs, mul_one]
 
 def quatRotate (g : unitary (Quaternion ℝ)) (n : EuclideanSpace ℝ (Fin 3)) :
@@ -270,14 +274,14 @@ def quatRotate (g : unitary (Quaternion ℝ)) (n : EuclideanSpace ℝ (Fin 3)) :
 
 theorem hopfS3_s3Act (x : S3Lift) (u : EuclideanSpace ℝ (Fin 4)) :
     hopfS3 (s3Act x u) = quatRotate x.1 (hopfS3 u) := by
-  have key : s3Quat (s3Act x u) * quatK * star (s3Quat (s3Act x u)) =
-      (x.1 : Quaternion ℝ) * (s3Quat u * quatK * star (s3Quat u)) * star (x.1 : Quaternion ℝ) := by
+  have key : s3Quat (s3Act x u) * QuaternionProjective.quaternionEightHopfAxis * star (s3Quat (s3Act x u)) =
+      (x.1 : Quaternion ℝ) * (s3Quat u * QuaternionProjective.quaternionEightHopfAxis * star (s3Quat u)) * star (x.1 : Quaternion ℝ) := by
     rw [s3Act_apply, star_mul, star_mul]
     have he := s3FibreUnit_quatK (Multiplicative.toAdd x.2)
-    calc (x.1 : Quaternion ℝ) * s3Quat u * s3FibreUnit (Multiplicative.toAdd x.2) * quatK *
+    calc (x.1 : Quaternion ℝ) * s3Quat u * s3FibreUnit (Multiplicative.toAdd x.2) * QuaternionProjective.quaternionEightHopfAxis *
           (star (s3FibreUnit (Multiplicative.toAdd x.2)) *
             (star (s3Quat u) * star (x.1 : Quaternion ℝ)))
-        = (x.1 : Quaternion ℝ) * s3Quat u * (s3FibreUnit (Multiplicative.toAdd x.2) * quatK *
+        = (x.1 : Quaternion ℝ) * s3Quat u * (s3FibreUnit (Multiplicative.toAdd x.2) * QuaternionProjective.quaternionEightHopfAxis *
             star (s3FibreUnit (Multiplicative.toAdd x.2))) *
               (star (s3Quat u) * star (x.1 : Quaternion ℝ)) := by
           simp only [mul_assoc]
@@ -285,17 +289,17 @@ theorem hopfS3_s3Act (x : S3Lift) (u : EuclideanSpace ℝ (Fin 4)) :
   change quatIm _ = quatRotate x.1 (quatIm _)
   rw [key]
   unfold quatRotate
-  rw [show (⟨0, (quatIm (s3Quat u * quatK * star (s3Quat u))) 0,
-      (quatIm (s3Quat u * quatK * star (s3Quat u))) 1,
-      (quatIm (s3Quat u * quatK * star (s3Quat u))) 2⟩ : Quaternion ℝ) =
-      vecQuat (quatIm (s3Quat u * quatK * star (s3Quat u))) from rfl,
+  rw [show (⟨0, (quatIm (s3Quat u * QuaternionProjective.quaternionEightHopfAxis * star (s3Quat u))) 0,
+      (quatIm (s3Quat u * QuaternionProjective.quaternionEightHopfAxis * star (s3Quat u))) 1,
+      (quatIm (s3Quat u * QuaternionProjective.quaternionEightHopfAxis * star (s3Quat u))) 2⟩ : Quaternion ℝ) =
+      vecQuat (quatIm (s3Quat u * QuaternionProjective.quaternionEightHopfAxis * star (s3Quat u))) from rfl,
     vecQuat_quatIm (re_conj_quatK _)]
   rfl
 
 private theorem hopfS3_smul (c : ℝ) (u : EuclideanSpace ℝ (Fin 4)) :
     hopfS3 (c • u) = c ^ 2 • hopfS3 u := by
   ext i
-  fin_cases i <;> simp [hopfS3, quatIm, quatK] <;> ring
+  fin_cases i <;> simp [hopfS3, quatIm, QuaternionProjective.quaternionEightHopfAxis] <;> ring
 
 theorem hopfS3_hopfParam (v : ModelCoordinates) : hopfS3 (hopfParam v) = coneAxis v := by
   have hD := stereoDenom_pos v
@@ -306,7 +310,7 @@ theorem hopfS3_hopfParam (v : ModelCoordinates) : hopfS3 (hopfParam v) = coneAxi
   rw [coneAxis, ← hden]
   congr 1
   ext i
-  fin_cases i <;> simp [hopfS3, quatIm, quatK, hopfFrame, planeDot]
+  fin_cases i <;> simp [hopfS3, quatIm, QuaternionProjective.quaternionEightHopfAxis, hopfFrame, planeDot]
   · linear_combination 2 * v 0 * hsc
   · linear_combination 2 * v 1 * hsc
   · linear_combination (1 - v 0 ^ 2 - v 1 ^ 2) * hsc
@@ -458,7 +462,7 @@ private theorem s3Quat_hopfAmbient_rotation (x : ModelCoordinates) (θ : ℝ) :
     | linear_combination Real.sin (x 2) * hsc
 
 private theorem axis_mul_of_fibre (v : ModelCoordinates) (θ : ℝ) (q : Quaternion ℝ)
-    (hq : star q * q = 1) (hk : q * quatK * star q = vecQuat (coneAxis v)) :
+    (hq : star q * q = 1) (hk : q * QuaternionProjective.quaternionEightHopfAxis * star q = vecQuat (coneAxis v)) :
     (axisQuat (coneAxis v) (norm_coneAxis v) θ : Quaternion ℝ) * q =
       q * s3FibreUnit (-(θ / 2)) := by
   have hdecomp : (axisQuat (coneAxis v) (norm_coneAxis v) θ : Quaternion ℝ) =
@@ -466,9 +470,9 @@ private theorem axis_mul_of_fibre (v : ModelCoordinates) (θ : ℝ) (q : Quatern
         (Real.sin (θ / 2) : Quaternion ℝ) * vecQuat (coneAxis v) := by
     ext <;> simp [axisQuat, vecQuat]
   have hfib : s3FibreUnit (-(θ / 2)) =
-      (Real.cos (θ / 2) : Quaternion ℝ) + (Real.sin (θ / 2) : Quaternion ℝ) * quatK := by
-    ext <;> simp [s3FibreUnit, quatK]
-  have hn : vecQuat (coneAxis v) * q = q * quatK := by
+      (Real.cos (θ / 2) : Quaternion ℝ) + (Real.sin (θ / 2) : Quaternion ℝ) * QuaternionProjective.quaternionEightHopfAxis := by
+    ext <;> simp [s3FibreUnit, QuaternionProjective.quaternionEightHopfAxis]
+  have hn : vecQuat (coneAxis v) * q = q * QuaternionProjective.quaternionEightHopfAxis := by
     rw [← hk, mul_assoc, mul_assoc, hq, mul_one]
   rw [hdecomp, hfib, add_mul, mul_add, mul_assoc, hn, Quaternion.coe_commutes, ← mul_assoc,
     Quaternion.coe_commutes, mul_assoc]
@@ -478,7 +482,7 @@ private theorem coneAxis_add_fibreShift (v : ModelCoordinates) (t : ℝ) :
   simp [coneAxis, planeDot]
 
 private theorem conj_quatK_hopfParam (v : ModelCoordinates) :
-    s3Quat (hopfAmbient v) * quatK * star (s3Quat (hopfAmbient v)) = vecQuat (coneAxis v) := by
+    s3Quat (hopfAmbient v) * QuaternionProjective.quaternionEightHopfAxis * star (s3Quat (hopfAmbient v)) = vecQuat (coneAxis v) := by
   rw [← hopfS3_hopfParam v]
   exact (vecQuat_quatIm (re_conj_quatK _)).symm
 

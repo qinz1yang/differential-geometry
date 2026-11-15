@@ -31,8 +31,6 @@ variable {V : Type v} {E : Type w}
       (flagMap N endpoint chart q '' closedBall (0 : PairedBallDistinctLocalMaps.E3) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
 
-abbrev PairedBallDistinctLocalMaps.LFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s false}
-abbrev PairedBallDistinctLocalMaps.RFlag := {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s true}
 abbrev PairedBallDistinctLocalMaps.CS := (smoothConnectedSum (N (endpoint s false)) (N (endpoint s true))
   (chart s false) (chart s true) a).toConnectedClosedOrientedManifold
 
@@ -424,8 +422,6 @@ variable {V : Type v} {E : Type w}
       (flagMap N endpoint chart q '' closedBall (0 : PairedBallDistinctLocalMaps.E3) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
 
-abbrev PairedBallDistinctLocalMaps.Rest := {v // v ≠ endpoint s false ∧ v ≠ endpoint s true}
-
 variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.CS N endpoint chart s a).toClosedOrientedManifold)
   (C : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
     {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
@@ -433,7 +429,7 @@ variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinc
   (D : SmoothBoundaryAtlas (𝓡 3) 3 (⋃ p, (b p).chart '' ball (0 : PairedBallDistinctLocalMaps.E3) 1)ᶜ)
   (H : Quot (seamRel N endpoint chart hdisj s a) →
     ↥((⋃ p, (b p).chart '' ball (0 : PairedBallDistinctLocalMaps.E3) 1)ᶜ) ⊕
-      (Σ v : PairedBallDistinctLocalMaps.Rest endpoint s, PuncturedFactor N endpoint chart v.val))
+      (Σ v : PairedBallMerge.RemainingVertex endpoint s, PuncturedFactor N endpoint chart v.val))
   (hL : ∀ x : PuncturedFactor N endpoint chart (endpoint s false),
     ∃ y, H (Quot.mk _ ⟨endpoint s false, x⟩) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inl (chart s false).toBallChart (chart s true).toBallChart
@@ -442,7 +438,7 @@ variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinc
     ∃ y, H (Quot.mk _ ⟨endpoint s true, x⟩) = Sum.inl y ∧
       y.val = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
         a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s true hends x).val)
-  (hu : ∀ (v : PairedBallDistinctLocalMaps.Rest endpoint s) (x : PuncturedFactor N endpoint chart v.val),
+  (hu : ∀ (v : PairedBallMerge.RemainingVertex endpoint s) (x : PuncturedFactor N endpoint chart v.val),
     H (Quot.mk _ ⟨v.val, x⟩) = Sum.inr ⟨v, x⟩)
 
 include hdisj hends hL hR hu in
@@ -500,7 +496,7 @@ theorem isLocalDiffeomorph_core_comp_of_factor_representatives
     have hcomp := (DifferentialGeometry.isLocalDiffeomorph_subtype_val U yU).comp
       (𝓡∂ 3) _ hF
     have hsum := hcomp.comp (𝓡∂ 3) _ (isLocalDiffeomorph_sum_inl (I := 𝓡∂ 3)
-      (N := Σ v : PairedBallDistinctLocalMaps.Rest endpoint s, PuncturedFactor N endpoint chart v.val) (F y))
+      (N := Σ v : PairedBallMerge.RemainingVertex endpoint s, PuncturedFactor N endpoint chart v.val) (F y))
     have heq : G ∘ lift = Sum.inl ∘ F ∘ (Subtype.val : U → _) := by
       funext z
       exact leftFactorMap_rep N endpoint chart hdisj s a hends b H hL z.val
@@ -518,17 +514,17 @@ theorem isLocalDiffeomorph_core_comp_of_factor_representatives
       have hcomp := (DifferentialGeometry.isLocalDiffeomorph_subtype_val U yU).comp
         (𝓡∂ 3) _ hF
       have hsum := hcomp.comp (𝓡∂ 3) _ (isLocalDiffeomorph_sum_inl (I := 𝓡∂ 3)
-        (N := Σ v : PairedBallDistinctLocalMaps.Rest endpoint s, PuncturedFactor N endpoint chart v.val) (F y))
+        (N := Σ v : PairedBallMerge.RemainingVertex endpoint s, PuncturedFactor N endpoint chart v.val) (F y))
       have heq : G ∘ lift = Sum.inl ∘ F ∘ (Subtype.val : U → _) := by
         funext z
         exact rightFactorMap_rep N endpoint chart hdisj s a hends b H hR z.val
       simpa only [heq] using hsum
-    · let vr : PairedBallDistinctLocalMaps.Rest endpoint s := ⟨v,hv,hv'⟩
+    · let vr : PairedBallMerge.RemainingVertex endpoint s := ⟨v,hv,hv'⟩
       have hcomp := (DifferentialGeometry.isLocalDiffeomorph_subtype_val U yU).comp (𝓡∂ 3) _
         (isLocalDiffeomorph_sigmaMk (I := 𝓡∂ 3)
-          (M := fun v : PairedBallDistinctLocalMaps.Rest endpoint s => PuncturedFactor N endpoint chart v.val) vr y)
+          (M := fun v : PairedBallMerge.RemainingVertex endpoint s => PuncturedFactor N endpoint chart v.val) vr y)
       have hsum := hcomp.comp (𝓡∂ 3) _ (isLocalDiffeomorph_sum_inr (I := 𝓡∂ 3)
-        (M := Σ v : PairedBallDistinctLocalMaps.Rest endpoint s, PuncturedFactor N endpoint chart v.val)
+        (M := Σ v : PairedBallMerge.RemainingVertex endpoint s, PuncturedFactor N endpoint chart v.val)
         (N := ↥((⋃ p, (b p).chart '' ball (0 : PairedBallDistinctLocalMaps.E3) 1)ᶜ)) ⟨vr,y⟩)
       have heq : G ∘ lift = Sum.inr ∘ Sigma.mk vr ∘ (Subtype.val : U → _) := by
         funext z

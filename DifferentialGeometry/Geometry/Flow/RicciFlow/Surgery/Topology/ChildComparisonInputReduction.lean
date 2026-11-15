@@ -63,9 +63,9 @@ namespace SmoothCutCapTransition
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-theorem puncturedCoreCutChainExists_iff_middleSphereCuttingSeparation :
-    E.HasPuncturedCoreCutChain ↔ E.middleSphereCuttingSeparation :=
-  ⟨E.middleSphereCuttingSeparation_of_hasPuncturedCoreCutChain, fun h c hpar =>
+theorem puncturedCoreCutChainExists_iff_componentwisePuncturedCoreOfParent :
+    E.HasPuncturedCoreCutChain ↔ E.ComponentwisePuncturedCoreOfParent :=
+  ⟨E.componentwisePuncturedCoreOfParent_of_hasPuncturedCoreCutChain, fun h c hpar =>
     ⟨TubeSystem.PuncturedCoreCutChain.ofSimplyConnectedComponent E.trace.tubes
       (E.childCoreComponent c) (h c hpar), h c hpar⟩⟩
 
@@ -73,9 +73,9 @@ theorem childSimplicityFrontier_iff_childCollaredStarCoverExists_and_puncturedCo
     E.ChildSimplicityFrontier ↔ E.childCollaredStarCoverExists ∧ E.HasPuncturedCoreCutChain := by
   constructor
   · rintro ⟨hcover, hsep⟩
-    exact ⟨hcover, E.puncturedCoreCutChainExists_iff_middleSphereCuttingSeparation.mpr hsep⟩
+    exact ⟨hcover, E.puncturedCoreCutChainExists_iff_componentwisePuncturedCoreOfParent.mpr hsep⟩
   · rintro ⟨hcover, hchain⟩
-    exact ⟨hcover, E.puncturedCoreCutChainExists_iff_middleSphereCuttingSeparation.mp hchain⟩
+    exact ⟨hcover, E.puncturedCoreCutChainExists_iff_componentwisePuncturedCoreOfParent.mp hchain⟩
 
 theorem not_nonempty_childCarrierCollaredStarCover_of_not_simplyConnectedSpace
     (c : ConnectedComponents Q.Carrier) (hcore : SimplyConnectedSpace (E.ChildCore c))
@@ -91,14 +91,14 @@ theorem not_nonempty_childCarrierCollaredStarCover_of_capRange_eq_univ
   E.not_nonempty_childCarrierCollaredStarCover_of_not_simplyConnectedSpace c hcore
     (not_simplyConnectedSpace_childCarrier_of_capRange_eq_univ E c hne huniv)
 
-theorem not_nonempty_childCarrierCollaredStarCover_of_middleSphereCuttingSeparation
-    (hmiddle : E.middleSphereCuttingSeparation) (c : ConnectedComponents Q.Carrier)
+theorem not_nonempty_childCarrierCollaredStarCover_of_componentwisePuncturedCoreOfParent
+    (hpc : E.ComponentwisePuncturedCoreOfParent) (c : ConnectedComponents Q.Carrier)
     [SimplyConnectedSpace (P.component (E.childParent c)).Carrier]
     {b₁ b₂ : E.ChildCapBoundary c} (hne : b₁ ≠ b₂)
     (huniv : (⋃ b : E.ChildCapBoundary c, Set.range (E.childCap c b)) = Set.univ) :
     ¬ Nonempty (E.ChildCarrierCollaredStarCover c) :=
   E.not_nonempty_childCarrierCollaredStarCover_of_capRange_eq_univ c hne huniv
-    ((E.simplyConnectedSpace_puncturedCoreComponent_iff_childCore c).mp (hmiddle c inferInstance))
+    ((E.simplyConnectedSpace_puncturedCoreComponent_iff_childCore c).mp (hpc c inferInstance))
 
 end SmoothCutCapTransition
 
@@ -419,11 +419,11 @@ run_cmd do
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   for n in [``DifferentialGeometry.Topology.exists_eq_zsmul_and_exists_linearMap_eq_one_not_pos,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem.PuncturedCoreCutChain.ofSimplyConnectedComponent,
-      ``_root_.DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.puncturedCoreCutChainExists_iff_middleSphereCuttingSeparation,
+      ``_root_.DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.puncturedCoreCutChainExists_iff_componentwisePuncturedCoreOfParent,
       ``_root_.DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.childSimplicityFrontier_iff_childCollaredStarCoverExists_and_puncturedCoreCutChainExists,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.not_nonempty_childCarrierCollaredStarCover_of_not_simplyConnectedSpace,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.not_nonempty_childCarrierCollaredStarCover_of_capRange_eq_univ,
-      ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.not_nonempty_childCarrierCollaredStarCover_of_middleSphereCuttingSeparation,
+      ``DifferentialGeometry.RicciFlow.Surgery.Topology.SmoothCutCapTransition.not_nonempty_childCarrierCollaredStarCover_of_componentwisePuncturedCoreOfParent,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ChildComparisonReducedInputs,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ChildComparisonInputs.toReducedInputs,
       ``DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.rfs_child_comparison_of_reducedInputs,
